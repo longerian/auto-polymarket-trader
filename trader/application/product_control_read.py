@@ -45,6 +45,21 @@ fixed: candidates by ``(updated_at DESC, candidate_id ASC)``, jobs by
 activity by ``(recorded_at DESC, receipt_id ASC)``, and publications
 inside one activity by ``(prepared_at ASC, publication_id ASC)``.
 
+V3-04C adds the candidate explanation query over the same contract:
+``explain_candidate`` serves one candidate's exact current read
+model, typed origin, exact lineage anchor, total complete event
+count, and one bounded page of its ordered safe event reads, carried
+on the snapshot as typed timeline evidence the store adapter derives
+inside its existing one-transaction strict capture. Event identity is
+the typed ``(candidate_id, result_version)`` pair — never a
+delimiter string and never the SQLite row id — and the safe event
+projection structurally omits the command idempotency key, the
+actor, the raw evidence refs, and the row id from fields, ``repr``,
+and ``asdict``. The query decides no policy: the current action is
+only the authoritative projection of the exact current candidate,
+and the legal-chain proof remains the store capture's shared
+reconstruction and kernel replay, never re-implemented here.
+
 Every public value is a frozen/slots dataclass that accepts only its
 exact declared types: bool is never an int, naive or non-UTC
 datetimes are rejected, tuples (never lists) are required, duplicate
@@ -80,7 +95,7 @@ from enum import StrEnum
 from typing import NoReturn, Protocol
 
 from trader.agents.contracts import AgentResult
-from trader.domain.candidate import Candidate, CandidateState
+from trader.domain.candidate import Candidate, CandidateState, TerminalReason
 from trader.domain.candidate_actions import (
     CandidateRequiredAction,
     project_candidate_required_action,
@@ -88,6 +103,8 @@ from trader.domain.candidate_actions import (
 from trader.jobs.errors import ErrorClassification
 from trader.jobs.job import DomainJob, JobStatus, JobSubjectType
 from trader.persistence import (
+    ORIGIN_LEGACY_IMPORT,
+    ORIGIN_NATIVE,
     AgentAcceptanceReceipt,
     AgentPublicationRecord,
     AgentPublicationState,
@@ -118,6 +135,23 @@ class ProductControlResource(StrEnum):
     CANDIDATES = "candidates"
     JOBS = "jobs"
     AGENT_ACTIVITY = "agent_activity"
+    CANDIDATE_EXPLANATION = "candidate_explanation"
+
+
+class CandidateOrigin(StrEnum):
+    """Typed candidate lineage origin vocabulary.
+
+    Exactly the two recorded origins, anchored to the existing
+    persistence origin constants — the same strings the strict
+    projection decoder admits — so this vocabulary invents no second
+    storage meaning. A native lineage anchors at the discovered
+    snapshot; a ``legacy_import`` lineage anchors at the exact
+    snapshot its proven linked legacy exports establish, which may
+    legitimately start at a later state and version.
+    """
+
+    NATIVE = ORIGIN_NATIVE
+    LEGACY_IMPORT = ORIGIN_LEGACY_IMPORT
 
 
 class ProductControlFailureCode(StrEnum):
@@ -150,6 +184,204 @@ class ProductControlSourceCorrupt(ProductControlSourceError):
 
 
 @dataclass(frozen=True, slots=True)
+class CandidateTimelineEventRead:
+    """One safe candidate transition event read (V3-04C).
+
+    The safe projection of one already validated
+    ``CandidateTransitionEvent`` plus its stored semantic fingerprint
+    and ``recorded_at`` recording time. Typed event identity is the
+    pair ``candidate_id``/``result_version`` — never a
+    delimiter-joined string and never the SQLite row id. Exposes
+    exactly the event schema version, the prior/result state and
+    version pair, the occurrence and recording times, the input
+    fingerprint, the ordered evidence SHA-256 digests (never the raw
+    refs), the semantic fingerprint, the typed terminal reason, the
+    strategy id, the approval fingerprint, the originating job id and
+    attempt, and the occurrence id. It structurally omits the command
+    idempotency key, the actor, the raw evidence refs, and the row id
+    from its fields, ``repr``, and ``asdict``, and it adds no prose,
+    summary, inferred reason, retry/action/eligibility field, or
+    per-event required action. Construction checks only exact field
+    shapes — never a second domain truth: chain adjacency is proven
+    by :class:`CandidateTimeline` and, authoritatively, by the store
+    capture's shared reconstruction and kernel replay.
+    """
+
+    contract_version: int
+    candidate_id: str
+    result_version: int
+    schema_version: int
+    prior_state: CandidateState
+    result_state: CandidateState
+    prior_version: int
+    occurred_at: datetime
+    recorded_at: datetime
+    input_fingerprint: str
+    evidence_sha256: tuple[str, ...]
+    semantic_fingerprint: str
+    terminal_reason: TerminalReason | None
+    strategy_id: str | None
+    approval_fingerprint: str | None
+    originating_job_id: str | None
+    originating_attempt: int | None
+    occurrence_id: str | None
+
+    def __post_init__(self) -> None:
+        _require_contract_version("contract_version", self.contract_version)
+        _require_projected_text("candidate_id", self.candidate_id)
+        _require_nonnegative_int("result_version", self.result_version)
+        _require_nonnegative_int("schema_version", self.schema_version)
+        if type(self.prior_state) is not CandidateState:
+            _reject("prior_state must be a CandidateState member")
+        if type(self.result_state) is not CandidateState:
+            _reject("result_state must be a CandidateState member")
+        _require_nonnegative_int("prior_version", self.prior_version)
+        _require_utc("occurred_at", self.occurred_at)
+        _require_utc("recorded_at", self.recorded_at)
+        _require_hex64("input_fingerprint", self.input_fingerprint)
+        _require_digest_tuple(
+            "evidence_sha256", self.evidence_sha256
+        )
+        _require_hex64("semantic_fingerprint", self.semantic_fingerprint)
+        if self.terminal_reason is not None and type(
+            self.terminal_reason
+        ) is not TerminalReason:
+            _reject("terminal_reason must be a TerminalReason")
+        _require_optional_projected_text("strategy_id", self.strategy_id)
+        _require_optional_hex64(
+            "approval_fingerprint", self.approval_fingerprint
+        )
+        _require_optional_projected_text(
+            "originating_job_id", self.originating_job_id
+        )
+        if self.originating_attempt is not None:
+            if (
+                type(self.originating_attempt) is not int
+                or self.originating_attempt < 1
+            ):
+                _reject("originating_attempt must be a positive integer")
+        _require_optional_projected_text(
+            "occurrence_id", self.occurrence_id
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class CandidateTimeline:
+    """One candidate's complete strictly validated event history.
+
+    The typed timeline evidence the V3-04B store capture derives in
+    the same transaction that proves the lineage: the typed origin,
+    the exact lineage anchor ``Candidate`` (native at the discovered
+    version-0 snapshot; imported at the proven legacy snapshot, which
+    may start later), and the ordered safe event reads ascending by
+    ``result_version``. Construction proves the timeline-internal
+    chain from its anchor — every event binds the timeline's
+    candidate id, each step advances exactly one version, and every
+    prior state/version equals the preceding snapshot's — while
+    candidate linkage (no orphans, no duplicates, exact head
+    agreement with the current candidate) is proven by
+    :class:`ProductControlSnapshot`. Zero-event timelines are valid:
+    an anchored candidate that has not transitioned carries its
+    anchor and an empty event tuple.
+    """
+
+    contract_version: int
+    candidate_id: str
+    origin: CandidateOrigin
+    anchor: Candidate
+    events: tuple[CandidateTimelineEventRead, ...]
+
+    def __post_init__(self) -> None:
+        _require_contract_version("contract_version", self.contract_version)
+        _require_projected_text("candidate_id", self.candidate_id)
+        if type(self.origin) is not CandidateOrigin:
+            _reject("origin must be a CandidateOrigin member")
+        if type(self.anchor) is not Candidate:
+            _reject("anchor must be a Candidate")
+        if self.anchor.identity.candidate_id != self.candidate_id:
+            _reject("anchor must bind the timeline candidate id")
+        if self.origin is CandidateOrigin.NATIVE:
+            # The exact native anchor is the discovered snapshot of the
+            # same identity at the anchor's created_at — therefore
+            # DISCOVERED, version 0, created_at == updated_at, and no
+            # attachments — proven through the domain value contract,
+            # never a copied legality or action table. The imported
+            # origin gets no second proof here: the store capture's
+            # linked-export anchor proof remains authoritative.
+            anchor_failed = False
+            try:
+                discovered = Candidate.discovered(
+                    self.anchor.identity, occurred_at=self.anchor.created_at
+                )
+            except (ValueError, TypeError):
+                anchor_failed = True
+            if anchor_failed or discovered != self.anchor:
+                _reject(
+                    "a native timeline must anchor at the exact"
+                    " discovered snapshot"
+                )
+        _require_tuple_of(
+            "events",
+            self.events,
+            CandidateTimelineEventRead,
+            "CandidateTimelineEventRead",
+        )
+        current_version = self.anchor.version
+        current_state = self.anchor.state
+        for event in self.events:
+            if event.candidate_id != self.candidate_id:
+                _reject("events must bind the timeline candidate id")
+            if event.prior_version != current_version:
+                _reject("events must chain with no version gap")
+            if event.prior_state is not current_state:
+                _reject("events must chain with exact prior states")
+            if event.result_version != event.prior_version + 1:
+                _reject("events must advance exactly one version")
+            current_version = event.result_version
+            current_state = event.result_state
+
+
+def _timeline_head(timeline: CandidateTimeline) -> Candidate:
+    """The mechanically projected head ``Candidate`` of one timeline.
+
+    Pure value projection — no transition legality, no action policy:
+    a zero-event head is the exact anchor; a nonzero head preserves the
+    anchor's identity and ``created_at`` and takes its state, version,
+    terminal reason, strategy id, approval fingerprint, and
+    ``updated_at`` (the final event's ``occurred_at``) from the final
+    safe event, exactly as the authoritative kernel folds its result.
+    A head that cannot even construct as a valid ``Candidate`` is
+    disagreement: it can never equal the exact current candidate.
+    """
+
+    if not timeline.events:
+        return timeline.anchor
+    final = timeline.events[-1]
+    anchor = timeline.anchor
+    head_failed = False
+    head: Candidate | None = None
+    try:
+        head = Candidate(
+            identity=anchor.identity,
+            state=final.result_state,
+            version=final.result_version,
+            created_at=anchor.created_at,
+            updated_at=final.occurred_at,
+            terminal_reason=final.terminal_reason,
+            strategy_id=final.strategy_id,
+            approval_fingerprint=final.approval_fingerprint,
+        )
+    except (ValueError, TypeError):
+        head_failed = True
+    if head_failed or head is None:
+        _reject(
+            "candidate_timelines must agree with the exact current"
+            " candidate"
+        )
+    return head
+
+
+@dataclass(frozen=True, slots=True)
 class ProductControlSnapshot:
     """One immutable cross-resource Product Control source snapshot.
 
@@ -163,6 +395,20 @@ class ProductControlSnapshot:
     both receipt id and semantic fingerprint, a receipt present in the
     same snapshot. A mismatch between a requested snapshot id
     and the returned one is corruption, never a rebinding.
+
+    V3-04C adds the trailing ``candidate_timelines`` tuple, defaulting
+    empty for backward-compatible V1 callers and constructors. The
+    existing list/get operations ignore it. Whenever timelines are
+    present they are proven: no orphan timeline (its candidate must be
+    present), no duplicate timeline for one candidate, and no timeline
+    whose mechanically projected head ``Candidate`` — the exact anchor
+    for zero events, else the anchor's identity/``created_at`` with
+    the final event's state, version, attachments, and
+    ``occurred_at`` — disagrees with the exact current candidate. An
+    empty tuple is constructible — a port or fake that supplies no
+    timeline evidence simply makes every ``explain_candidate`` of a
+    present candidate fail closed as source corruption, never
+    silently succeed.
     """
 
     snapshot_id: str
@@ -171,6 +417,7 @@ class ProductControlSnapshot:
     jobs: tuple[DomainJob, ...]
     receipts: tuple[AgentAcceptanceReceipt, ...]
     publications: tuple[AgentPublicationRecord, ...]
+    candidate_timelines: tuple[CandidateTimeline, ...] = ()
 
     def __post_init__(self) -> None:
         _require_snapshot_id("snapshot_id", self.snapshot_id)
@@ -200,6 +447,33 @@ class ProductControlSnapshot:
             "publications",
             [item.publication_id for item in self.publications],
         )
+        _require_tuple_of(
+            "candidate_timelines",
+            self.candidate_timelines,
+            CandidateTimeline,
+            "CandidateTimeline",
+        )
+        _require_unique(
+            "candidate_timelines",
+            [timeline.candidate_id for timeline in self.candidate_timelines],
+        )
+        candidates_by_id = {
+            candidate.identity.candidate_id: candidate
+            for candidate in self.candidates
+        }
+        for timeline in self.candidate_timelines:
+            candidate = candidates_by_id.get(timeline.candidate_id)
+            if candidate is None:
+                _reject(
+                    "candidate_timelines must bind a candidate present"
+                    " in the snapshot"
+                )
+            head = _timeline_head(timeline)
+            if head != candidate:
+                _reject(
+                    "candidate_timelines must agree with the exact"
+                    " current candidate"
+                )
         receipt_fingerprints = {
             receipt.receipt_id: receipt.semantic_fingerprint
             for receipt in self.receipts
@@ -279,6 +553,52 @@ class CandidateRead:
                 "required_action must equal the projected action of"
                 " the exact candidate"
             )
+
+
+@dataclass(frozen=True, slots=True)
+class CandidateExplanationRead:
+    """One candidate explanation read model (V3-04C).
+
+    Binds the exact current :class:`CandidateRead` (the same
+    self-verifying model the candidate detail read serves, so the
+    action is only the authoritative projection), the typed lineage
+    origin, the exact lineage anchor ``Candidate``, the total count
+    of the complete validated event history, and exactly one bounded
+    page of the ordered safe event reads. The page is a slice of the
+    complete history — never a partial validation of it — and the
+    anchor and every event bind the same candidate id.
+    """
+
+    contract_version: int
+    candidate: CandidateRead
+    origin: CandidateOrigin
+    anchor: Candidate
+    total_event_count: int
+    events: tuple[CandidateTimelineEventRead, ...]
+
+    def __post_init__(self) -> None:
+        _require_contract_version("contract_version", self.contract_version)
+        if type(self.candidate) is not CandidateRead:
+            _reject("candidate must be a CandidateRead")
+        if type(self.origin) is not CandidateOrigin:
+            _reject("origin must be a CandidateOrigin member")
+        if type(self.anchor) is not Candidate:
+            _reject("anchor must be a Candidate")
+        _require_nonnegative_int("total_event_count", self.total_event_count)
+        _require_tuple_of(
+            "events",
+            self.events,
+            CandidateTimelineEventRead,
+            "CandidateTimelineEventRead",
+        )
+        candidate_id = self.candidate.candidate.identity.candidate_id
+        if self.anchor.identity.candidate_id != candidate_id:
+            _reject("anchor must bind the explained candidate")
+        if len(self.events) > self.total_event_count:
+            _reject("events must be one page of the complete history")
+        for event in self.events:
+            if event.candidate_id != candidate_id:
+                _reject("events must bind the explained candidate")
 
 
 @dataclass(frozen=True, slots=True)
@@ -623,6 +943,34 @@ class GetAgentActivityRequest:
         _require_optional_snapshot_id("snapshot_id", self.snapshot_id)
 
 
+@dataclass(frozen=True, slots=True)
+class ExplainCandidateRequest:
+    """One immutable candidate explanation request (V3-04C).
+
+    ``candidate_id`` follows the existing bounded query-text rules;
+    ``page_size`` remains the bounded 1..200 integer. ``snapshot_id``
+    and ``cursor`` are mutually exclusive pins: construction validates
+    each field's exact shape only, and the facade enforces the
+    exclusion — after the version check and before any port call —
+    as the typed ``INVALID_CURSOR`` failure, so an invalid combination
+    never reaches the port and the precedence of an unsupported
+    version over it stays observable.
+    """
+
+    contract_version: int
+    candidate_id: str
+    page_size: int = PRODUCT_CONTROL_DEFAULT_PAGE_SIZE
+    snapshot_id: str | None = None
+    cursor: ProductControlCursor | None = None
+
+    def __post_init__(self) -> None:
+        _require_exact_int("contract_version", self.contract_version)
+        _require_query_text("candidate_id", self.candidate_id)
+        _require_page_size("page_size", self.page_size)
+        _require_optional_snapshot_id("snapshot_id", self.snapshot_id)
+        _require_optional_cursor("cursor", self.cursor)
+
+
 # -- responses ---------------------------------------------------------------
 
 
@@ -756,6 +1104,62 @@ class GetAgentActivityResponse:
             value_type=AcceptedAgentActivityRead,
             failure=self.failure,
         )
+
+
+@dataclass(frozen=True, slots=True)
+class ExplainCandidateResponse:
+    """Candidate explanation or typed failure; shapes are exclusive.
+
+    Success carries exactly one ``CandidateExplanationRead`` — a
+    nominal success with the snapshot fields but no explanation is the
+    fixed secret-safe rejection, never an empty page — and a present
+    ``next_cursor`` must bind this response's exact candidate query:
+    the explanation's canonical candidate-id-only fingerprint, a
+    nonempty returned page, and an advancing offset strictly below the
+    total complete event count, in addition to the shared
+    version/resource/snapshot/positive-offset checks.
+    """
+
+    contract_version: int
+    snapshot_id: str | None = None
+    captured_at: datetime | None = None
+    explanation: CandidateExplanationRead | None = None
+    next_cursor: ProductControlCursor | None = None
+    failure: ProductControlFailure | None = None
+
+    def __post_init__(self) -> None:
+        if self.failure is None and self.explanation is None:
+            _reject(
+                "candidate explanation success requires exactly one"
+                " CandidateExplanationRead"
+            )
+        _require_list_response_shape(
+            kind="candidate explanation",
+            resource=ProductControlResource.CANDIDATE_EXPLANATION,
+            contract_version=self.contract_version,
+            snapshot_id=self.snapshot_id,
+            captured_at=self.captured_at,
+            items=() if self.explanation is None else (self.explanation,),
+            item_type=CandidateExplanationRead,
+            item_name="CandidateExplanationRead",
+            next_cursor=self.next_cursor,
+            failure=self.failure,
+        )
+        if self.failure is not None or self.next_cursor is None:
+            return
+        if (
+            not self.explanation.events
+            or self.next_cursor.next_offset
+            >= self.explanation.total_event_count
+            or self.next_cursor.query_fingerprint
+            != _candidate_explanation_fingerprint(
+                self.explanation.candidate.candidate.identity.candidate_id
+            )
+        ):
+            _reject(
+                "candidate explanation next_cursor must bind this"
+                " response's next page"
+            )
 
 
 # -- port and facade ---------------------------------------------------------
@@ -1074,6 +1478,106 @@ class ProductControlReadFacade:
             failure=_failure_not_found(),
         )
 
+    # -- candidate explanation (V3-04C) ---------------------------------------
+
+    def explain_candidate(
+        self, request: ExplainCandidateRequest
+    ) -> ExplainCandidateResponse:
+        """Explain one candidate: current truth plus bounded event page.
+
+        One deterministic query over the same pinned snapshot the
+        list/get reads serve: the exact current candidate read model,
+        the typed origin, the exact lineage anchor, the total complete
+        event count, and one bounded page of the ordered safe event
+        reads sliced from the timeline the snapshot already carries.
+        The complete history is validated before any page is sliced —
+        by the snapshot's own construction and the store capture
+        behind it — and a present candidate without exactly one
+        complete matching timeline fails closed as source corruption,
+        never as absence (L-012) and never as a partial explanation.
+        """
+
+        _require_request(request, ExplainCandidateRequest, "explain_candidate")
+        failure = _unsupported_version_failure(request)
+        if failure is not None:
+            return ExplainCandidateResponse(
+                contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+                failure=failure,
+            )
+        if request.cursor is not None and request.snapshot_id is not None:
+            return ExplainCandidateResponse(
+                contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+                failure=_failure_invalid_cursor(),
+            )
+        fingerprint = _explain_query_fingerprint(request)
+        pinned = _cursor_binding(
+            request.cursor,
+            ProductControlResource.CANDIDATE_EXPLANATION,
+            fingerprint,
+        )
+        if isinstance(pinned, ProductControlFailure):
+            return ExplainCandidateResponse(
+                contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+                failure=pinned,
+            )
+        pinned_id = request.snapshot_id if pinned is None else pinned
+        snapshot, source_failure = self._load_snapshot(pinned_id)
+        if source_failure is not None:
+            return ExplainCandidateResponse(
+                contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+                failure=source_failure,
+            )
+        candidate = None
+        for item in snapshot.candidates:
+            if item.identity.candidate_id == request.candidate_id:
+                candidate = item
+                break
+        if candidate is None:
+            return ExplainCandidateResponse(
+                contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+                failure=_failure_not_found(),
+            )
+        timeline = None
+        for item in snapshot.candidate_timelines:
+            if item.candidate_id == request.candidate_id:
+                timeline = item
+                break
+        if timeline is None:
+            return ExplainCandidateResponse(
+                contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+                failure=ProductControlFailure(
+                    ProductControlFailureCode.SOURCE_CORRUPT
+                ),
+            )
+        events = list(timeline.events)
+        page, next_offset = _page(events, request.cursor, request.page_size)
+        return ExplainCandidateResponse(
+            contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+            snapshot_id=snapshot.snapshot_id,
+            captured_at=snapshot.captured_at,
+            explanation=CandidateExplanationRead(
+                contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+                candidate=CandidateRead(
+                    contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+                    candidate=candidate,
+                    required_action=project_candidate_required_action(
+                        candidate
+                    ),
+                ),
+                origin=timeline.origin,
+                anchor=timeline.anchor,
+                total_event_count=len(events),
+                events=tuple(page),
+            ),
+            next_cursor=_next_cursor(
+                ProductControlResource.CANDIDATE_EXPLANATION,
+                snapshot.snapshot_id,
+                next_offset,
+                fingerprint,
+                events,
+            ),
+        )
+
     # -- shared loading ------------------------------------------------------
 
     def _load_snapshot(
@@ -1138,7 +1642,8 @@ def _unsupported_version_failure(
     | ListJobsRequest
     | GetJobRequest
     | ListAgentActivityRequest
-    | GetAgentActivityRequest,
+    | GetAgentActivityRequest
+    | ExplainCandidateRequest,
 ) -> ProductControlFailure | None:
     if (
         request.contract_version
@@ -1283,6 +1788,23 @@ def _activity_read(
 
 def _failure_not_found() -> ProductControlFailure:
     return ProductControlFailure(ProductControlFailureCode.NOT_FOUND)
+
+
+def _failure_invalid_cursor() -> ProductControlFailure:
+    return ProductControlFailure(ProductControlFailureCode.INVALID_CURSOR)
+
+
+def _candidate_explanation_fingerprint(candidate_id: str) -> str:
+    # The explanation query identity is exactly the candidate id; page
+    # size is not query identity, consistent with every existing page.
+    return _query_fingerprint(
+        ProductControlResource.CANDIDATE_EXPLANATION,
+        {"candidate_id": candidate_id},
+    )
+
+
+def _explain_query_fingerprint(request: ExplainCandidateRequest) -> str:
+    return _candidate_explanation_fingerprint(request.candidate_id)
 
 
 def _candidate_query_fingerprint(request: ListCandidatesRequest) -> str:
@@ -1461,6 +1983,20 @@ def _require_hex64(name: str, value: str) -> None:
         or any(char not in _HEX_DIGITS for char in value)
     ):
         _reject(f"{name} must be a lowercase SHA-256 hex digest")
+
+
+def _require_digest_tuple(name: str, value: tuple[str, ...]) -> None:
+    """Ordered evidence digests: an exact non-empty tuple of hex64."""
+
+    if type(value) is not tuple or not value:
+        _reject(f"{name} must be a non-empty tuple")
+    for digest in value:
+        if (
+            type(digest) is not str
+            or len(digest) != 64
+            or any(char not in _HEX_DIGITS for char in digest)
+        ):
+            _reject(f"{name} must contain lowercase SHA-256 hex digests")
 
 
 def _require_optional_hex64(name: str, value: str | None) -> None:

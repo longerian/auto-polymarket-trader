@@ -68,7 +68,12 @@ ids, every event bound to a present job, the complete chain and head
 proof for every job through the shared chain validator, and every due
 selection's none/event link proven through the shared semantic link
 validator) — so every current capture either reconstructs the whole
-authoritative truth or fails closed.
+authoritative truth or fails closed. V3-04C derives each proven
+candidate's typed timeline — origin, anchor, and the ordered safe
+event reads — from that same completed lineage proof inside the same
+transaction, with no second decode, query, connection, or policy;
+the timelines are deterministic projections of the same raw rows and
+never alter the source digest or the minted snapshot id.
 """
 
 from __future__ import annotations
@@ -87,6 +92,10 @@ from types import TracebackType
 from typing import NoReturn
 
 from trader.application.product_control_read import (
+    PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+    CandidateOrigin,
+    CandidateTimeline,
+    CandidateTimelineEventRead,
     ProductControlSnapshot,
     ProductControlSourceCorrupt,
     ProductControlSourceUnavailable,
@@ -208,6 +217,7 @@ _CapturedValues = tuple[
     tuple[DomainJob, ...],
     tuple[AgentAcceptanceReceipt, ...],
     tuple[AgentPublicationRecord, ...],
+    tuple[CandidateTimeline, ...],
     str,
 ]
 
@@ -460,7 +470,7 @@ class ProductControlStoreSnapshotAdapter:
                 )
                 _require_clean_foreign_keys(connection)
                 rows = _read_authoritative_rows(connection)
-                candidates = _reconstruct_candidates(rows)
+                candidates, timelines = _reconstruct_candidates(rows)
                 jobs = _reconstruct_jobs(rows)
                 receipts = _reconstruct_receipts(rows)
                 publications = _reconstruct_publications(rows)
@@ -470,6 +480,7 @@ class ProductControlStoreSnapshotAdapter:
                     jobs,
                     receipts,
                     publications,
+                    timelines,
                     digest,
                 )
             except (sqlite3.Error, _SourceBindingLost):
@@ -487,7 +498,7 @@ class ProductControlStoreSnapshotAdapter:
         if captured is None:
             # Unreachable when failure is None; fail closed regardless.
             _raise_source_corrupt()
-        candidates, jobs, receipts, publications, digest = captured
+        candidates, jobs, receipts, publications, timelines, digest = captured
         if (
             self._current_snapshot is not None
             and digest == self._current_digest
@@ -514,6 +525,7 @@ class ProductControlStoreSnapshotAdapter:
                 jobs=jobs,
                 receipts=receipts,
                 publications=publications,
+                candidate_timelines=timelines,
             )
         except (ValueError, TypeError):
             snapshot = None
@@ -1009,7 +1021,9 @@ def _required_table_capture(rows: object, table: str) -> _TableCapture:
     raise _SourceProofRejected()
 
 
-def _reconstruct_candidates(rows: object) -> tuple[Candidate, ...]:
+def _reconstruct_candidates(
+    rows: object,
+) -> tuple[tuple[Candidate, ...], tuple[CandidateTimeline, ...]]:
     """Strictly reconstruct every candidate and its full lineage.
 
     Requires the exact bundle with exactly one ``candidates``,
@@ -1025,23 +1039,28 @@ def _reconstruct_candidates(rows: object) -> tuple[Candidate, ...]:
     reconstructed command semantics through the shared kernel with an
     exactly equal event and an exactly equal recomputed semantic
     fingerprint, and the final replayed snapshot equals the projection.
-    Any ordinary decode or replay failure becomes the proof-rejected
-    sentinel only after the handler has fully exited.
+    The same completed proof derives each candidate's typed timeline —
+    origin, anchor, and the ordered safe event reads — inside this
+    same capture, never a second decode or query. Any ordinary decode,
+    replay, or timeline-construction failure becomes the
+    proof-rejected sentinel only after the handler has fully exited.
     """
 
     reconstruction_failed = False
     try:
-        candidates = _reconstructed_candidates(rows)
+        candidates, timelines = _reconstructed_candidates(rows)
     except _RECONSTRUCTION_FAILURES:
         reconstruction_failed = True
     if reconstruction_failed:
         # Raised from plain control flow after the handler exited, so
         # the sentinel carries no exception context.
         raise _SourceProofRejected()
-    return candidates
+    return candidates, timelines
 
 
-def _reconstructed_candidates(rows: object) -> tuple[Candidate, ...]:
+def _reconstructed_candidates(
+    rows: object,
+) -> tuple[tuple[Candidate, ...], tuple[CandidateTimeline, ...]]:
     """Decode every captured candidate, event, and legacy-import row."""
 
     projections: list[CandidateProjectionRecord] = []
@@ -1074,7 +1093,7 @@ def _reconstructed_candidates(rows: object) -> tuple[Candidate, ...]:
         linked_by_candidate.setdefault(imported.candidate_id, []).append(
             imported
         )
-    return tuple(
+    reconstructed = [
         _reconstructed_candidate(
             projection,
             events_by_candidate.get(
@@ -1085,6 +1104,10 @@ def _reconstructed_candidates(rows: object) -> tuple[Candidate, ...]:
             ),
         )
         for projection in projections
+    ]
+    return (
+        tuple(candidate for candidate, _ in reconstructed),
+        tuple(timeline for _, timeline in reconstructed),
     )
 
 
@@ -1116,7 +1139,7 @@ def _reconstructed_candidate(
     projection: CandidateProjectionRecord,
     event_records: list[CandidateTransitionEventRecord],
     linked_rows: list[LegacyImportRow],
-) -> Candidate:
+) -> tuple[Candidate, CandidateTimeline]:
     """Prove one candidate's projection against its whole lineage."""
 
     candidate = projection.candidate
@@ -1139,9 +1162,10 @@ def _reconstructed_candidate(
         # The strict decoder admits exactly the two recorded origins.
         raise _SourceProofRejected()
     current = anchor
-    for record in sorted(
+    ordered_records = sorted(
         event_records, key=lambda record: record.event.result_version
-    ):
+    )
+    for record in ordered_records:
         event = record.event
         if (
             event.prior_version != current.version
@@ -1151,7 +1175,51 @@ def _reconstructed_candidate(
         current = _proved_transition_result(current, record)
     if current != candidate:
         raise _SourceProofRejected()
-    return candidate
+    timeline = CandidateTimeline(
+        contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+        candidate_id=candidate.identity.candidate_id,
+        origin=CandidateOrigin(origin),
+        anchor=anchor,
+        events=tuple(_timeline_event_read(record) for record in ordered_records),
+    )
+    return candidate, timeline
+
+
+def _timeline_event_read(
+    record: CandidateTransitionEventRecord,
+) -> CandidateTimelineEventRead:
+    """Derive one safe event read from an already proven record.
+
+    Pure projection of the validated ``CandidateTransitionEvent`` plus
+    its stored semantic fingerprint and ``recorded_at``: the typed
+    ``(candidate_id, result_version)`` identity and the safe fields
+    only — the command idempotency key, the actor, the raw evidence
+    refs (only their ordered SHA-256 digests survive), and the SQLite
+    row id are structurally absent. No decode, no policy, no second
+    truth.
+    """
+
+    event = record.event
+    return CandidateTimelineEventRead(
+        contract_version=PRODUCT_CONTROL_READ_CONTRACT_VERSION,
+        candidate_id=event.candidate_id,
+        result_version=event.result_version,
+        schema_version=event.schema_version,
+        prior_state=event.prior_state,
+        result_state=event.result_state,
+        prior_version=event.prior_version,
+        occurred_at=event.occurred_at,
+        recorded_at=record.recorded_at,
+        input_fingerprint=event.input_fingerprint,
+        evidence_sha256=tuple(ref.sha256 for ref in event.evidence),
+        semantic_fingerprint=record.semantic_fingerprint,
+        terminal_reason=event.terminal_reason,
+        strategy_id=event.strategy_id,
+        approval_fingerprint=event.approval_fingerprint,
+        originating_job_id=event.originating_job_id,
+        originating_attempt=event.originating_attempt,
+        occurrence_id=event.occurrence_id,
+    )
 
 
 def _imported_anchor(

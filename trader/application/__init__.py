@@ -8,7 +8,8 @@ continuation cursor, the one explicitly injected
 ``ProductControlReadPort`` Protocol returning one immutable
 cross-resource source snapshot, and the one deterministic
 ``ProductControlReadFacade`` over candidate, job, and
-accepted-agent-activity list/get reads.
+accepted-agent-activity list/get reads, plus the V3-04C additive
+candidate explanation query with its typed timeline evidence.
 
 The boundary is pre-cutover and grants no authority: it mutates
 nothing, decides no policy, and is imported by no production module.
@@ -28,7 +29,13 @@ from trader.application.product_control_read import (
     PRODUCT_CONTROL_SNAPSHOT_ID_MAX_LENGTH,
     AcceptedAgentActivityRead,
     AgentPublicationRead,
+    CandidateExplanationRead,
+    CandidateOrigin,
     CandidateRead,
+    CandidateTimeline,
+    CandidateTimelineEventRead,
+    ExplainCandidateRequest,
+    ExplainCandidateResponse,
     GetAgentActivityRequest,
     GetAgentActivityResponse,
     GetCandidateRequest,
@@ -68,7 +75,13 @@ __all__ = [
     "PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
+    "CandidateExplanationRead",
+    "CandidateOrigin",
     "CandidateRead",
+    "CandidateTimeline",
+    "CandidateTimelineEventRead",
+    "ExplainCandidateRequest",
+    "ExplainCandidateResponse",
     "GetAgentActivityRequest",
     "GetAgentActivityResponse",
     "GetCandidateRequest",
