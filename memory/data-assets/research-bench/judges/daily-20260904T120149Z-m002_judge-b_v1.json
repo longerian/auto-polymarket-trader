@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m002",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:f832d37a697e5dbfdea3a6f899059ce6de3c4c1d0831b942df25f256b0143a77",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-bein-sports",
+    "evidence-1-bundesliga-com",
+    "evidence-2-sofascore",
+    "evidence-6-flashscore"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. All four evidence items come from reputable outlets (beIN Sports, official Bundesliga.com, Sofascore, Flashscore), are recent (within a week of the cutoff), and are directly relevant to the fixture. The evidence is appropriately two-sided: it supports the home-win thesis via Union's long injury list and defensive transition, while evidence-6 explicitly flags Union's set-piece threat and mentality as a case for 'away'/draw — the researcher did not cherry-pick. The limitations section is candid and substantive: one-match season sample, dual new-coach transitions, unconfirmed final squad availability, and absence of an xG model are all disclosed, and the stated medium confidence is consistent with those limitations. The forecast (0.58/0.24/0.18) is a plausible mapping of squad-quality differential, home advantage, H2H dominance, and injuries; it is not overconfident and leaves a meaningful 42% for non-home outcomes, matching the contrary_case's strength. The contrary case itself is genuinely argued (Union's H2H win in Feb 2026, Leverkusen's defensive errors, set-piece exposure) rather than a strawman. Minor deductions: no primary confirmation of the injury list 24h before kickoff, H2H figures and squad-turnover claims are not independently cited, and 'market_consistency: aligned' is asserted without a stated market price snapshot. None of these rise to WATCH-level concern; they are typical residuals for a pre-match qualitative forecast. Verdict: CLEAR, medium-high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:3fea65ae-8bd7-4359-b9f7-cee805435707",
+    "run_id": "3fea65ae-8bd7-4359-b9f7-cee805435707",
+    "model": "glm-5.2"
+  }
+}

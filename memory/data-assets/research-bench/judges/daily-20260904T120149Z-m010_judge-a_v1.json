@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m010",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:5fd3b5fda6aa0e0ee328cbd9efb819cd8bfa9bc2eb1353acc1972d2c48b479a6",
+  "label": "CLEAR",
+  "confidence": 0.9,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-manchester-city-f-c-season",
+    "evidence-1-espn-coventry-0-1-hull-match-report-and-standings",
+    "evidence-2-premier-league-official-match-report-arsenal-3-0-coventry",
+    "evidence-3-dimers-manchester-city-vs-coventry-prediction"
+  ],
+  "rationale": "The research demonstrates strong evidentiary support for its home-win ranking. Multiple independent, reliable sources (Wikipedia season record corroborated by ESPN, official Premier League match report, and an independent quantitative model with bookmaker consensus) converge on the same conclusion: an overwhelming quality, form, and venue gap favoring Manchester City (~80-84% win probability). The evidence is internally consistent, properly dated before cutoff, and includes both qualitative form data and quantitative pricing. Notable strengths: (1) the assessment explicitly acknowledges its limitations (thin 2-match sample, no top-flight baseline for Coventry, no decision-time market prices, potential UCL rotation); (2) a genuine contrary case is articulated (Coventry's Championship dominance, pre-season wins over Espanyol/Monaco, domination vs Hull, Awoniyi addition, City's Community Shield loss and new-manager transition); (3) contrary evidence [evidence-4, evidence-5] was considered rather than suppressed. The forecast distribution (0.80/0.13/0.07) closely tracks the Dimers model and bookmaker implied probabilities, showing the probability estimate is grounded rather than exaggerated. Minor caveats preventing even higher confidence: the early-season sample is thin, one contrary evidence item mixes transfer news with performance observation, and 'high' confidence with only two matchweeks of data is slightly aggressive — but the ranking itself (home > draw > away) is robustly supported. No signs of cherry-picking, source fabrication red flags, or reasoning gaps material enough to warrant WATCH or VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:29fbb7fe-9936-4156-8d5c-7a18993779b1",
+    "run_id": "29fbb7fe-9936-4156-8d5c-7a18993779b1",
+    "model": "glm-5.2"
+  }
+}

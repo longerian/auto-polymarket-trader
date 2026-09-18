@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m014",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7b5251eeec1aa6a51a07f5455516430b0efebf7b4df40be792ee23894c49d59c",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-page",
+    "evidence-2-fotmob-match-page",
+    "evidence-4-sports-mole-data-analysis"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. It draws on multiple independent source types (ESPN official stats, FotMob injury feed cross-confirmed by Fox Sports, Sportskeeda preview cross-confirmed against ESPN/FotMob form guides, and a proprietary statistical model used only as a sanity check). The reasoning correctly identifies Inter as clear-but-not-overwhelming favorites: strong xG profile (2.54 xG / 0.77 xGA), near-full squad vs Napoli's depleted back line and managerial transition, while honestly weighing the strong recent draw history (4 of last 6 H2H level) and Napoli's residual attacking quality via De Bruyne. The forecast (0.50/0.27/0.23) is coherent with the independent model (52.5/24.9/22.6) and appropriately assigns elevated draw probability. Limitations are candidly stated (two-round sample, T-24 squad uncertainty, tactical variance under Allegri), and a substantive contrary case is included rather than ignored. No overconfidence, no market-price leakage, no vetoes claimed. Minor deductions: heavy reliance on Sports Mole for both the model and the counter-argument, and the small early-season sample makes fine-grained probability distinctions somewhat noisy — hence CLEAR rather than perfect confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:cac6990d-8cda-4720-9b30-3299c07a4573",
+    "run_id": "cac6990d-8cda-4720-9b30-3299c07a4573",
+    "model": "glm-5.2"
+  }
+}

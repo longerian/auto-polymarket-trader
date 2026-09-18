@@ -1,0 +1,22 @@
+{
+  "case_id": "edge-sized-v2:20260903T000536Z:3772744",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:7e8ea30cab73a42eaca8c430fdb499f78aaf7c2edf3fa440d50c6eeb98a130ac",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-goal-com",
+    "evidence-1-sportsmole-espn",
+    "evidence-2-transfermarkt-worldfootball-net",
+    "evidence-3-yahoo-sports-get-french-football-news",
+    "evidence-4-fotmob-starting11-com",
+    "evidence-6-sportsmole-the-athletic"
+  ],
+  "rationale": "The research is well-sourced and balanced. Evidence draws from reputable outlets (ESPN, The Athletic, Transfermarkt, Sportsmole, Yahoo/GFFN, FotMob) covering league standings, H2H history, injury news for BOTH sides, and underlying performance stats. Notable strengths: (1) it avoids one-sided framing — evidence supports both 'home' (PSG possession dominance, CL champions pedigree) and 'away' (Monaco's perfect start, recent H2H edge, PSG defensive absences); (2) limitations section is unusually candid about small sample size (only 2 matchdays), T-24 lineup uncertainty, conflicting Nuno Mendes reports, and untested away form; (3) a contrary_case explicitly articulates the case against the favorite; (4) the summary assigns a calibrated, hedged forecast (PSG slight favorites, draw strong second, Monaco win credible) consistent with 'medium' confidence. No leaked outcome information, no overstated claims, no unreliable sources. Minor deductions: evidence-6's 'reigning Champions League winners' framing and home-opener streak is mild narrative bias, and early-season possession/field-tilt stats are noisy, but these are acknowledged in limitations. Evidence quality and reasoning adequacy meet the bar for CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1afef801-934a-4519-8771-9cd849a6a9a1",
+    "run_id": "1afef801-934a-4519-8771-9cd849a6a9a1",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m015",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-goal-com-preview-bavarian-football-works",
+      "evidence-1-goal-com-preview-yahoo-sports-predicted-lineups",
+      "evidence-2-bundesliga-com-club-page-espn-standings",
+      "evidence-3-fcbayern-com-match-facts",
+      "evidence-4-fotmob-the-athletic-injury-report-bulinews",
+      "evidence-5-espn-match-page"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

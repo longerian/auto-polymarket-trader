@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m013",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-forebet",
+      "evidence-1-forebet",
+      "evidence-2-rg-org",
+      "evidence-3-rg-org",
+      "evidence-4-toffeeweb",
+      "evidence-5-yahoo-sports-playmakerstats"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

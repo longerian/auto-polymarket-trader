@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260904T120149Z-m013",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:38c154fec16eae0ca641e5f82c5bbd8065d865302ee4bf33f718cf90276b7a00",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-forebet",
+    "evidence-1-forebet",
+    "evidence-2-rg-org",
+    "evidence-3-rg-org",
+    "evidence-4-toffeeweb",
+    "evidence-5-yahoo-sports-playmakerstats"
+  ],
+  "rationale": "The research is a well-constructed, market-blind assessment. Evidence is multi-sourced (Forebet, RG.org, Toffeeweb, Yahoo/Playmakerstats) and internally consistent: Lens' strong attacking output (league-best goals and xG), dominant recent home H2H (5 wins in last 6 home vs Lorient), and Lorient's winless, goal-shy start after losing top scorer Dieng all converge on the home pick. Crucially, the packet does not cherry-pick: it explicitly surfaces contrary evidence (Lens' defensive injury list incl. Gradit, Baidoo, Gurtner, Chavez; Edouard/Abdulhamid doubtful; the Strasbourg collapse) and incorporates it into the forecast (home 0.62 / draw 0.23 / away 0.15), which is a reasonable probability shape for a strong home favourite with defensive rotation risk. Limitations are candidly stated (two-round sample noise, no decision-time market prices). Sources are mid-tier (aggregator/prediction sites and betting-analysis outlets) but adequate for the claims made, and the medium-confidence rating with no veto is calibrated to that. No signs of hindsight leakage, circular reasoning, or overweighting weak evidence; the contrary case is genuinely articulated rather than perfunctory. Minor deduction: reliance on an aggregator (Forebet) for both table position and H2H, and a small early-season xG sample; neither is disqualifying.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:bc16c86f-c9a4-4627-b895-598cb186b0dc",
+    "run_id": "bc16c86f-c9a4-4627-b895-598cb186b0dc",
+    "model": "glm-5.2"
+  }
+}

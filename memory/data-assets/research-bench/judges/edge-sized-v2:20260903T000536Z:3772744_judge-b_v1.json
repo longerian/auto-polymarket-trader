@@ -1,0 +1,19 @@
+{
+  "case_id": "edge-sized-v2:20260903T000536Z:3772744",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7e8ea30cab73a42eaca8c430fdb499f78aaf7c2edf3fa440d50c6eeb98a130ac",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-2-transfermarkt-worldfootball-net",
+    "evidence-1-sportsmole-espn",
+    "evidence-3-yahoo-sports-get-french-football-news"
+  ],
+  "rationale": "Sources are generally reliable (ESPN, Transfermarkt, The Athletic/Sportsmole, FotMob) and the packet balances home- and away-supporting evidence with a genuine contrary case, which is good practice. However, material internal inconsistencies prevent a CLEAR label. (1) evidence-2 (H2H) claims Monaco are 'unbeaten in their last 3 meetings' while itself listing a PSG win (2-3 UCL Feb 2026) within those last 3 encounters — the last three meetings are W/D/L, so the unbeaten claim is factually wrong by the packet's own data, and the summary propagates this error ('unbeaten in last 3 vs PSG'). (2) evidence-1 states PSG 'drew both matches... conceded late and no first-half goal yet' while also noting >70% possession — the tension is acknowledged in limitations, which is good, but the summary leans on small-sample form (2 matchdays) for both teams. (3) Nuno Mendes status is conflicting (suspension vs hamstring) though outcome-neutral. Reasoning otherwise adequate: limitations section is candid about T-24 lineup uncertainty, small samples, and noisy early-season data; the forecast (PSG slight favorite, draw strong second) is a defensible reading of the evidence. No fabrication red flags severe enough for VETO; the contradictory H2H framing and small-sample reliance warrant WATCH with a confidence penalty.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d2a89bac-470e-4cbd-8467-de6974c9dc46",
+    "run_id": "d2a89bac-470e-4cbd-8467-de6974c9dc46",
+    "model": "glm-5.2"
+  }
+}

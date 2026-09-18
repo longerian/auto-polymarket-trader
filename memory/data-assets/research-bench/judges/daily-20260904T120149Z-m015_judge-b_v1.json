@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m015",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-preview-bavarian-football-works",
+    "evidence-1-goal-com-preview-yahoo-sports-predicted-lineups",
+    "evidence-2-bundesliga-com-club-page-espn-standings",
+    "evidence-4-fotmob-the-athletic-injury-report-bulinews",
+    "evidence-5-espn-match-page"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Six evidence items come from established, independent outlets (Goal.com, Yahoo Sports, bundesliga.com/ESPN, fcbayern.com, FotMob/The Athletic, ESPN match stats), with H2H and form claims cross-corroborated. The core away thesis is strongly supported: a 12-match H2H winning streak (21-0 aggregate over last five), Bayern's 11 goals in three competitive openers, Schalke's 0-3 MD1 loss, and asymmetric injury lists (Schalke missing several attackers; Bayern's absences covered by depth). Contrary evidence (Schalke's 14-match home unbeaten run) is included and correctly discounted as second-tier data untested against top opposition, and the forecast appropriately allocates draw/home probability rather than treating Bayern as a lock (0.78/0.14/0.08). Limitations are honestly stated (one-matchday sample, Musiala late call, market-blind probabilities). The ESPN xG figures are flagged as small-sample directional signal only, which is the right epistemic treatment. The 0.78 away probability is consistent with typical market pricing for a top side away at a newly promoted club, so the 'aligned' consistency claim is credible. No cherry-picking, no fabricated sources, no overconfidence in the tails. Nothing rises to WATCH/VETO level. Minor deduction for reliance on May-2023 H2H data (stale rosters) and single-match xG, both acknowledged in limitations.",
+  "packet_digest": "sha256:6907f919768c9a7ce28adc146bf3e7d221728118a0b8f55b820445d3ef104253",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:beab85c1-d8ce-4fa5-a122-ef3cfeea4c45",
+    "run_id": "beab85c1-d8ce-4fa5-a122-ef3cfeea4c45",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m015",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.86,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-preview-bavarian-football-works",
+    "evidence-1-goal-com-preview-yahoo-sports-predicted-lineups",
+    "evidence-2-bundesliga-com-club-page-espn-standings",
+    "evidence-4-fotmob-the-athletic-injury-report-bulinews",
+    "evidence-3-fcbayern-com-match-facts"
+  ],
+  "rationale": "The research is thorough, well-sourced, and internally coherent. Six evidence items span independent, reputable sources (Goal/Bavarian Football Works, Yahoo Sports, bundesliga.com, fcbayern.com official match facts, FotMob/The Athletic, ESPN) with clear cross-corroboration of key claims (H2H record, Bayern's early-season form, injury lists). The core thesis — Bayern as a heavy away favorite (~0.78) — is supported by multiple independent lines: a 12-match H2H winning streak with 21-0 aggregate over the last five, Bayern's 11 goals in three competitive openers, Schalke's 0-3 MD1 loss, and asymmetric injury/suspension lists that hurt the promoted side more. Notably strong: the packet does not cherry-pick — it includes the contrary case (Schalke's 14-match home unbeaten run, second-tier-best defense, sold-out Veltins-Arena) and correctly discounts it by noting the run was compiled in Bundesliga 2 and untested against top-tier opposition, while channeling it toward a draw rather than a home win. Limitations are honestly flagged (single-matchday sample, Musiala late call, market-blind probability estimation), and the ESPN xG stats are appropriately down-weighted as directional-only given the tiny sample. The probability distribution (0.78/0.14/0.08) is consistent with the evidence weight and avoids overconfidence. No unsupported claims, no source-quality concerns, no reasoning gaps material enough to warrant escalation beyond CLEAR. Minor caveat only: probabilities rest on judgment rather than market prices, and the H2H record's most recent data point is from May 2023 (pre-dating squad turnover), but neither rises to WATCH level.",
+  "packet_digest": "sha256:6907f919768c9a7ce28adc146bf3e7d221728118a0b8f55b820445d3ef104253",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:142566c0-dc49-4cf2-a2f7-ade2d1cd5ce4",
+    "run_id": "142566c0-dc49-4cf2-a2f7-ade2d1cd5ce4",
+    "model": "glm-5.2"
+  }
+}

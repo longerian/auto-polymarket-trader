@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m010",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:5fd3b5fda6aa0e0ee328cbd9efb819cd8bfa9bc2eb1353acc1972d2c48b479a6",
+  "label": "CLEAR",
+  "confidence": 0.9,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-manchester-city-f-c-season",
+    "evidence-1-espn-coventry-0-1-hull-match-report-and-standings",
+    "evidence-3-dimers-manchester-city-vs-coventry-prediction",
+    "evidence-5-sports-mole-man-city-vs-coventry-preview-team-news"
+  ],
+  "rationale": "The research demonstrates strong evidentiary quality and methodological soundness. The core home-win thesis is supported by multiple independent, high-reliability sources: structured season records (Wikipedia, corroborated by ESPN), official Premier League match data with underlying metrics (xGOT, shot counts), an independent quantitative model (Dimers ~79.9%) and bookmaker consensus (~84% implied) that closely corroborate the forecast of 0.80/0.13/0.07. The probability estimates are well-calibrated against external benchmarks rather than inflated beyond them, and the ranking (home > draw > away) is internally consistent with both the evidence and market consensus. Notable strengths: the packet explicitly acknowledges and addresses the contrary case (Coventry's signings, City's Community Shield loss, rotation risk before UCL), documents material limitations (thin two-round sample, no decision-time market prices, newly promoted opponent without top-flight baseline), and correctly avoids circular market-blind reasoning by labeling odds as pre-match consensus estimates rather than Polymarket prices. Team-news verification (Doku out, Nunes doubtful, full-strength core intact) appropriately checks for material availability risks that could undermine the thesis. No veto triggers are present: no reliance on unverifiable claims, no result-leakage indicators, no single-source dependency for the decisive conclusion, and confidence is calibrated to the evidence rather than overstated. Minor deduction only for the thin early-season sample inherent to the fixture date, which the packet itself flags. Overall this is a clean, well-sourced, well-reasoned assessment.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:e29f8bef-9ee5-4517-8398-bfad96f694bd",
+    "run_id": "e29f8bef-9ee5-4517-8398-bfad96f694bd",
+    "model": "glm-5.2"
+  }
+}

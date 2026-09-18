@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m002",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:f832d37a697e5dbfdea3a6f899059ce6de3c4c1d0831b942df25f256b0143a77",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-bein-sports",
+    "evidence-1-bundesliga-com",
+    "evidence-2-sofascore",
+    "evidence-6-flashscore"
+  ],
+  "rationale": "The research meets a high quality bar. All four evidence items come from reputable sources (beIN Sports, official Bundesliga.com, Sofascore, Flashscore) with appropriate reliability notes, including candid caveats (e.g., the injury list may partially resolve by matchday 2). The reasoning is well-balanced: it correctly identifies home win as the modal outcome on squad quality, home advantage, and H2H dominance, while surfacing a substantive contrary case (Leverkusen's new-coach defensive wobble, Union's set-piece threat, upset dynamics). Forecast probabilities (0.58/0.24/0.18) are internally consistent with the ranking and a medium confidence level. Limitations are honestly disclosed — one-match season sample, dual coaching transitions, no xG model output — and the researcher did not overclaim precision. Market consistency is stated as aligned. No veto triggers are present and no weaknesses rise to WATCH level; the identified risks are acknowledged and priced into the medium confidence rather than ignored.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:6fc7f2f7-d891-4ffc-a8e6-15338bdd8a48",
+    "run_id": "6fc7f2f7-d891-4ffc-a8e6-15338bdd8a48",
+    "model": "glm-5.2"
+  }
+}

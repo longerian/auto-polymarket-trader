@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m013",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:38c154fec16eae0ca641e5f82c5bbd8065d865302ee4bf33f718cf90276b7a00",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-forebet",
+    "evidence-3-rg-org",
+    "evidence-4-toffeeweb"
+  ],
+  "rationale": "The research is coherent and well-hedged. The home-favorite conclusion is supported by multiple semi-independent signals: dominant recent home H2H (evidence-1), league-leading goals/xG through two rounds (evidence-3), and Lorient's winless, goal-shy start compounded by the loss of top scorer Dieng (evidence-4, evidence-5, evidence-6). Crucially, the packet does not cherry-pick: it surfaces the countervailing evidence-3-rg-org injury report and explicitly articulates a contrary case (defensive absences, Strasbourg collapse, Lorient's compactness) in the limitations. The 0.62/0.23/0.15 forecast is a plausible football-judgment prior given these facts, and 'medium' confidence with 'aligned' market consistency is appropriately calibrated to a two-round sample. Weaknesses: heavy reliance on aggregator/betting-preview sources (Forebet, RG.org, Toffeeweb) rather than primary reporting, a small early-season sample, and no decision-time market prices to anchor the probabilities. These are adequately disclosed and do not undermine the directional soundness of the reasoning. No veto triggers present; the analysis is transparent about its own noise. Label CLEAR with moderately high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:61793f7e-14d9-47e5-94a0-0f3daf878dcb",
+    "run_id": "61793f7e-14d9-47e5-94a0-0f3daf878dcb",
+    "model": "glm-5.2"
+  }
+}

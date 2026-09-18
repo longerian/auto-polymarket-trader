@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m014",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-page",
+    "evidence-2-fotmob-match-page",
+    "evidence-4-sports-mole-data-analysis"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Evidence quality is good: ESPN and FotMob are high-reliability statistical/aggregation sources for form (evidence-0) and injury news (evidence-2, with the McTominay surgery independently corroborated by Fox Sports), while the Sports Mole model (evidence-4) serves as an independent quantitative sanity check whose 52.5/24.9/22.6 split closely matches the analyst's 0.50/0.27/0.23 forecast — indicating the forecast is grounded rather than invented. Reasoning adequacy is strong: the home ranking is supported by Inter's dominant xG profile, near-full squad vs. Napoli's four defensive absences, and Napoli's managerial transition; the analyst appropriately tempered the home case via the H2H draw history (4 of last 6 level) and Napoli's residual attacking quality (evidence-5), keeping the draw elevated rather than defaulting to an overconfident favorite. Limitations are candidly stated (two-round sample, T-24 squad uncertainty, market-blind contract) and no veto triggers exist. The medium confidence with a 50% home forecast is proportionate to the evidence. Minor deductions: the editorial Sportskeeda preview (evidence-1) is a weaker source, and form claims rest on a small early-season sample against weak opposition, so the evidence supports a modestly favored home side but not more — which the forecast correctly reflects. No overstatement, no fabrication indicators, no market leakage.",
+  "packet_digest": "sha256:7b5251eeec1aa6a51a07f5455516430b0efebf7b4df40be792ee23894c49d59c",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:d1e178d8-9cb1-4605-9d04-49bf0f86402c",
+    "run_id": "d1e178d8-9cb1-4605-9d04-49bf0f86402c",
+    "model": "glm-5.2"
+  }
+}
