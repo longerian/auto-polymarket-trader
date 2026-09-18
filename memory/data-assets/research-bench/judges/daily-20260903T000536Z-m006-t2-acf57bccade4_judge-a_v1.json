@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260903T000536Z-m006-t2-acf57bccade4",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:144eaac83cc30f3cc30c09f5e9e851a8c0ebf1d6c239f358a1e19eb64f03f319",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-culturepsg",
+    "evidence-1-le-parisien",
+    "evidence-4-whoscored"
+  ],
+  "rationale": "研究质量整体扎实：核心论据（伤停对比）由三个独立来源交叉验证——CulturePSG（本地专业跟队，引用现场训练观察）、Le Parisien（主流大报首发预测，缺席名单一致）、WhoScored（独立统计站点，名单再次确认），多源一致性强。PSG 官方赛程页+天气数据属一手来源，排除了场地/旅行干扰项。研究明确区分了主观判断（首发预测）与客观事实（赛果、积分，可由官方积分榜复核）。反例部分处理诚实充分：摩纳哥两连胜、上赛季双杀 PSG、巴黎左路客串的结构性弱点均被记录并在 contrary_case 中展开，且直接解释了为何置信度止步于 medium——这是合理的校准而非证据缺陷。limitations 亦如实披露了官方首发未公布、关键球员可用性仍可能微调。不足之处：evidence-2（Bolavip）属低权威聚合源但仅承载可复核的客观事实，影响有限；伤停类信息对赛果的因果权重本身有噪声。综上，证据链可靠、推理完整、校准审慎，排序 home > draw > away 与市场 0.72-0.73 一致且有独立证据支撑，判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a14d11a4-9549-482a-8bfd-98842d2bbdf0",
+    "run_id": "a14d11a4-9549-482a-8bfd-98842d2bbdf0",
+    "model": "glm-5.2"
+  }
+}

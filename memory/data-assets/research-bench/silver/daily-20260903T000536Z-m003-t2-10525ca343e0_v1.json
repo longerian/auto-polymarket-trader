@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260903T000536Z-m003-t2-10525ca343e0",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-la-gazzetta-dello-sport-2026-09-04-12-25",
+      "evidence-1-sky-sport-italia",
+      "evidence-3-corriere-dello-sport"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

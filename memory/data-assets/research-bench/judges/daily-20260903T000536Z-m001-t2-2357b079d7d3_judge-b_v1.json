@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260903T000536Z-m001-t2-2357b079d7d3",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:b850ee0c63c41267b3690bd9755eeef6db8172b0de038585c375266df3dd04d8",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-eurosport-france",
+    "evidence-1-whoscored",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "该研究论证充分、证据链完整。核心判断（里昂主场优势）由三条独立来源交叉支撑：Eurosport France 提供里昂近乎完整阵容与预计首发（本地主流媒体，T-2 最新梯队），WhoScored 独立确认欧塞尔 6 人伤停与两连败垫底，Sports Mole 提供 H2H（里昂主场近 7 场不败）与积分数据，三者相互印证且与 Yahoo/Playmakerstats 的首发记录一致。数据类证据（伤停名单、H2H、积分）可交叉验证，非单一来源孤证。天气因素已核查并正确判定为无实质影响。研究诚实地列出限制（未抓取官方页面、临场变阵不确定性、截止于 T-2 probable lineups）并构建了明确的 contrary_case（里昂状态波动：平勒阿弗尔、欧冠出局），这正是将置信度定为 medium 而非 high 的合理理由。市场一致性 aligned 且 0.68-0.69 的定价与 medium 置信度的主胜判断相符，无市场操纵或定价异常迹象。无 veto 理由。唯一轻微保留是全部证据都支持同一方向且依赖预览类媒体而非官方渠道，但已有交叉印证，不构成 WATCH 级疑虑。综合评为 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:23e81b9c-f6ae-4fd3-b081-b26f67026651",
+    "run_id": "23e81b9c-f6ae-4fd3-b081-b26f67026651",
+    "model": "glm-5.2"
+  }
+}

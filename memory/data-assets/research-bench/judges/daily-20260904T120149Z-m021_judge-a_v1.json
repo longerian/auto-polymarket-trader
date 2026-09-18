@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m021",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:14bf8bfd4adeb6c54d018774ede53d0c626d83bf368b6cd64c8592163315caab",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-preview",
+    "evidence-1-ap-wire-via-bozeman-daily-chronicle",
+    "evidence-4-yahoo-sports-playmakerstats-preview"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Evidence quality is good: the Villarreal form claim (Sports Mole preview, cross-confirmed with LaLiga official results) and the Deportivo/Aubameyang claim (AP wire, corroborated by two other previews) are independent and consistent. The lineup evidence is appropriately flagged as predicted-at-T-24 rather than confirmed. Reasoning is adequate: the assessment explicitly weighs squad quality and underlying numbers (58.6% possession, 7 SOT/game) against current form (Villarreal winless, Deportivo unbeaten), states a calibrated 0.55/0.26/0.19 distribution with medium confidence consistent with the market-consistency 'aligned' note, and includes an honest contrary_case and substantive limitations (small 3-round sample, stale H2H, GK injury uncertainty, unconfirmed lineups). The verdict (home/draw/away) is a defensible moderate-favorite read given the evidence; nothing relies on hindsight-leaked or unverifiable claims. Minor caveats — reliance on predicted lineups and early-season noise — are disclosed, so WATCH-level concern is not warranted. Label: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:d4b23d79-983b-42aa-883f-308d62363612",
+    "run_id": "d4b23d79-983b-42aa-883f-308d62363612",
+    "model": "glm-5.2"
+  }
+}

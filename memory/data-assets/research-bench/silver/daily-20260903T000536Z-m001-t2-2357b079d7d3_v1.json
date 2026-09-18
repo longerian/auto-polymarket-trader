@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260903T000536Z-m001-t2-2357b079d7d3",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.8,
+    "material_evidence_ids": [
+      "evidence-0-eurosport-france",
+      "evidence-1-whoscored",
+      "evidence-2-sports-mole"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

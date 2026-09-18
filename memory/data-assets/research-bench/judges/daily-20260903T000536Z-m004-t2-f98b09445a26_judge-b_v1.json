@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260903T000536Z-m004-t2-f98b09445a26",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:ba91cc5cb397dce8ff4a21914c4aec64330d4d56b7097f0fa92a779bc5cbbe27",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-liverpool-fc-redmen-tv-andoni-iraola-press-conference",
+    "evidence-0-sports-mole-team-news",
+    "evidence-2-goal-com-matchday-broadcast-team-news"
+  ],
+  "rationale": "The research demonstrates solid process and adequate evidentiary support for its away > draw > home ranking at medium confidence. Strengths: (1) a primary source — the manager's own pre-match press conference — resolves the key T-24 uncertainty (Gomez) with direct quotes rather than speculation; (2) two independent major-outlet secondary sources (Sports Mole, Goal.com) cross-corroborate injury lists and projected XIs, and the reliability notes explicitly state this cross-checking; (3) a benign-weather check was completed with venue-specific live data; (4) limitations are candid and substantive (Liverpool's 8-game streak of conceding 1+, winless start, only 2 PL matchdays of form data) rather than boilerplate; (5) a genuine contrary case is articulated (Sportsmole's model ~44% for Ipswich, home advantage under Friday lights), showing the researcher engaged with disconfirming evidence rather than confirmation-seeking; (6) market consistency is claimed as aligned (~0.64-0.65 implied for Liverpool vs a medium-confidence lean), which is a reasonable mapping rather than overclaiming. No veto triggers are present: no single-source claims of outsized weight, no cherry-picking evident, no stale or contradicted data left unresolved (the Gomez T-24 hint was explicitly corrected at T-2). Residual weaknesses keeping this short of a higher-confidence CLEAR: the small two-match form sample means squad-quality inference does most of the work, the ranking of draw vs home is weakly supported, and no tactical or referee/motivation-angle checks appear — acceptable given the missing-signals register reportedly has no EPL entries, but it leaves the middle of the ranking soft. Overall the judgment (medium confidence, aligned market) is proportionate to the evidence; nothing in the packet's reasoning or sourcing is unreliable or inadequate enough to warrant WATCH-level concern.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:854a88de-3627-4539-9890-132aa694f761",
+    "run_id": "854a88de-3627-4539-9890-132aa694f761",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260903T000536Z-m003-t2-10525ca343e0",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:c94f7fd79a89769a0260a2ec0febae61ddc5c0a320b7e660b4a3611aeb7d192e",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-la-gazzetta-dello-sport-2026-09-04-12-25",
+    "evidence-1-sky-sport-italia",
+    "evidence-3-corriere-dello-sport"
+  ],
+  "rationale": "研究质量良好：核心结论（away > draw > home）建立在三层可靠意大利来源（Gazzetta 官方概率阵容、Sky Sport、Corriere dello Sport）的交叉验证之上，阵容、伤停、停赛信息多源一致，且包含比赛日当天（cutoff 前 ~6 小时）的最新更新。来源层级明确（主流权威体育媒体 > 本地报道），GenovaToday 仅用作状态背景而非核心依据，用法恰当。推理诚实：明确登记了三项限制（官方首发未公布、ballottaggio 轮换不确定性、Genoa 战绩未从权威表格源核验）和反方论据（Ferraris 主场氛围、Como 欧冠临近的轮换动机），并将 confidence 恰当地定为 medium 而非 high。与市场定价（0.56/0.26/0.16）aligned，无 hindsight 痕迹，无 veto 理由。唯一轻微不足是天气因素未获稳定数据源、home 侧核验较弱，但这些已被自身限制条款覆盖，不构成 WATCH 级别的流程缺陷。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:df35dcf8-71cb-46ac-8050-a7aeb465436d",
+    "run_id": "df35dcf8-71cb-46ac-8050-a7aeb465436d",
+    "model": "glm-5.2"
+  }
+}

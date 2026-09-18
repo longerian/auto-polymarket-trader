@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260903T000536Z-m005-t2-665b30918e5e",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sports-illustrated-si-com-f-tbol-edici-n-espa-ol",
+    "evidence-1-sport-sport-es",
+    "evidence-2-sports-illustrated-si-com-f-tbol-edici-n-espa-ol",
+    "evidence-3-espn-deportes",
+    "evidence-4-real-madrid-official-site"
+  ],
+  "rationale": "The research demonstrates strong evidentiary quality and adequate reasoning. The core thesis (Real Madrid favored away) is supported by five independent, reputable sources: two SI.com articles, Sport (sport.es), ESPN Deportes, and the official Real Madrid club site. Lineup claims are corroborated by at least two independent outlets (sport.es and ESPN Deportes), satisfying the cross-verification standard. Claims are specific and falsifiable (form: 3/3 wins, Mbappé 4 goals; Betis absentees: Abde, Ceballos, Lo Celso; Betis' 2-5 loss to Levante), not vague sentiment. A primary/official source (realmadrid.com) confirms schedule and no new setbacks. The assessment is transparent about weaknesses: lineups unconfirmed at T-2, short squad with 7 absences, Champions League debut next week creating rotation risk, and the neutral-ish La Cartuja venue only indirectly covered. A genuine contrary case is articulated (rotation risk, Betis home support, Riquelme form, ~0.17-18 draw price), and market consistency is noted (~0.66/0.18/0.14) rather than claiming the market is wrong. Medium confidence is appropriately calibrated given unconfirmed lineups. Weather evidence is immaterial and correctly discounted. No red flags: no single-source dependency for the material claim, no cherry-picking contrary evidence away, no overconfidence, no fabricated-looking citations. Minor deduction: the venue change to La Cartuja is under-researched, and official lineup confirmation pending at cutoff — these are acknowledged limitations, not defects justifying WATCH.",
+  "packet_digest": "sha256:31f1ef96a82a42650a613f9f959ddefdddef18675597aef74741e0e40a52d341",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:85abc6f7-d605-4019-9c44-940981672bfd",
+    "run_id": "85abc6f7-d605-4019-9c44-940981672bfd",
+    "model": "glm-5.2"
+  }
+}

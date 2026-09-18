@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m021",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:14bf8bfd4adeb6c54d018774ede53d0c626d83bf368b6cd64c8592163315caab",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-preview",
+    "evidence-1-ap-wire-via-bozeman-daily-chronicle",
+    "evidence-4-yahoo-sports-playmakerstats-preview"
+  ],
+  "rationale": "The research demonstrates adequate evidence quality and sound reasoning. Sources are reliable: an established match-preview outlet (Sports Mole) cross-confirmed against official league results, an AP wire report corroborated by multiple independent previews, and a reputable stats-based preview (Yahoo/Playmakerstats). Facts are internally consistent across sources (Villarreal's 2 points from 3 games; Deportivo's 5 points and Aubameyang's 3 goals in 3 matches). The reasoning is honest and balanced: it acknowledges the noisy 3-round sample, the stale H2H, unconfirmed lineups at T-24, and the GK injury uncertainty, and it explicitly articulates a contrary case for the away/draw outcomes. The final probabilistic stance (home 0.55 / draw 0.26 / away 0.19, medium confidence) is a defensible synthesis of squad quality, home advantage, and underlying process metrics against Deportivo's momentum, and the medium confidence with 'aligned' market consistency is appropriately calibrated rather than overconfident. Minor weakness: some supporting statistics cited in the summary (possession percentages, shots on target) are not tied to specific evidence items, but these are low-stakes contextual figures consistent with the cited sources. No red flags warranting WATCH or VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:37c275c7-2475-483a-b089-b883b254620a",
+    "run_id": "37c275c7-2475-483a-b089-b883b254620a",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260903T000536Z-m006-t2-acf57bccade4",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:144eaac83cc30f3cc30c09f5e9e851a8c0ebf1d6c239f358a1e19eb64f03f319",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-culturepsg",
+    "evidence-1-le-parisien",
+    "evidence-4-whoscored",
+    "evidence-2-bolavip"
+  ],
+  "rationale": "The research demonstrates strong evidentiary discipline. Injury/availability claims (PSG only missing Mendes to suspension, Dembélé returning, Monaco missing Salisu/Minamino/Fati/Diop with Balogun doubtful) are triangulated across three independent sources of different tiers: a dedicated local outlet with direct training observation (CulturePSG, citing named reporter), a major national newspaper's probable XI (Le Parisien), and an independent stats site (WhoScored) — all mutually consistent. Objective facts (form, H2H) are verifiable against official standings, and contextual checks (venue, referee, weather) came from a primary club source. Crucially, the assessment does not ignore inconvenient data: the contrary case is explicitly and accurately stated (Monaco's perfect start, Filipe Luis's four-win run, last season's double over PSG, PSG's structural left-side weakness with Mendes suspended and counterattack exposure), and this risk is correctly reflected in the medium confidence rather than an inflated rating. Ranking (home > draw > away) matches market consistency and is logically derived from the availability asymmetry (Monaco's attacking core depleted away vs. PSG near-full-strength at home) while tempering for form/H2H. Limitations (official lineups ~1h before kickoff, probable XI only) are honestly registered. No hindsight contamination detected, no veto triggers present. Minor deduction: evidence-3's weather/venue item is contextually useful but not decision-critical, and the contrary-case strength arguably could justify slightly lower confidence; neither rises to WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:4161130f-c0d9-4d18-8000-cae665ed5f45",
+    "run_id": "4161130f-c0d9-4d18-8000-cae665ed5f45",
+    "model": "glm-5.2"
+  }
+}

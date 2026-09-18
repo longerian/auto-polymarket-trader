@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260903T000536Z-m005-t2-665b30918e5e",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-sports-illustrated-si-com-f-tbol-edici-n-espa-ol",
+      "evidence-1-sport-sport-es",
+      "evidence-2-sports-illustrated-si-com-f-tbol-edici-n-espa-ol",
+      "evidence-3-espn-deportes",
+      "evidence-4-real-madrid-official-site"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

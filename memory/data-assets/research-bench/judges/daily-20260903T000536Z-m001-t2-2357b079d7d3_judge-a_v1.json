@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260903T000536Z-m001-t2-2357b079d7d3",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:b850ee0c63c41267b3690bd9755eeef6db8172b0de038585c375266df3dd04d8",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-eurosport-france",
+    "evidence-1-whoscored",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "研究质量良好。核心证据链完整且相互印证：(1) Eurosport France 作为法语主流体育媒体提供双方 probable lineups 与伤停信息，属可靠的本地主证据；(2) WhoScored 独立数据站点给出欧塞尔 6 人伤停名单，并与 Yahoo/Playmakerstats 的 Senaya 腿筋伤情交叉印证；(3) Sports Mole 提供 H2H（里昂主场近 7 场不败）与积分数据，与 Yahoo 报道一致。多来源交叉验证降低了单一来源错误的风险。排序（home > draw > away）与证据方向一致：里昂阵容近乎完整、欧塞尔两连败垫底且伤停严重、H2H 有利。天气证据（evidence-4）仅作排除性验证，非决策关键。推理上体现了自我校准：明确给出 medium 而非 high 的理由（里昂近期状态波动：平勒阿弗尔、欧冠出局），并记录了 contrary_case 与 limitations（T-2 时点 probable lineups、Will Still 战术变阵不确定性、未直接抓取官方页面），说明研究并非确认偏误驱动。市场一致性声明为 aligned，与判断自洽。无明显证据缺陷、来源污染或 hindsight 痕迹，判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:26cd1368-b085-438a-ba42-dc43015177ac",
+    "run_id": "26cd1368-b085-438a-ba42-dc43015177ac",
+    "model": "glm-5.2"
+  }
+}

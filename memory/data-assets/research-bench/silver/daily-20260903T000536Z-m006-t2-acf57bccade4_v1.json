@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260903T000536Z-m006-t2-acf57bccade4",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-culturepsg",
+      "evidence-1-le-parisien",
+      "evidence-2-bolavip",
+      "evidence-4-whoscored"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]
