@@ -1,5 +1,6 @@
 import json
 from decimal import Decimal
+import builtins
 import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -886,6 +887,50 @@ def test_issue55_claim_is_ordered_by_kickoff_and_bounded(operations):
         operations, now=NOW + timedelta(hours=8, minutes=2), batch_size=2
     )
     assert [job.market_id for job in late.claimed] == ["market-late"]
+
+
+def test_pr259_r3_p1_capture_hook_import_failure_still_returns_claims(
+    operations, monkeypatch, caplog
+):
+    """PR #259 final-review R3 P1: the T2 dispatch-capture hook import
+    must be fail-open — if ``trader.replay.pipeline_hooks`` fails to
+    import, ``claim_due_t2_work`` still returns ALL claimed jobs (the
+    leases have been granted); no exception may escape the claim path."""
+    _persist_scheduled_market(operations, "market-1", NOW + timedelta(hours=6))
+    _persist_scheduled_market(operations, "market-2", NOW + timedelta(hours=7))
+
+    real_import = builtins.__import__
+
+    def poisoned_import(name, *args, **kwargs):
+        if name == "trader.replay.pipeline_hooks":
+            raise ImportError("simulated broken capture hook module")
+        return real_import(name, *args, **kwargs)
+
+    import logging
+
+    monkeypatch.setattr(builtins, "__import__", poisoned_import)
+    with caplog.at_level(logging.ERROR, logger="trader.automation"):
+        claim = claim_due_t2_work(
+            operations, now=NOW + timedelta(hours=5, minutes=5), batch_size=2
+        )
+
+    # Both leases were granted and MUST be returned to the caller.
+    assert [job.market_id for job in claim.claimed] == [
+        "market-1",
+        "market-2",
+    ]
+    assert all(job.claim_count == 1 for job in claim.claimed)
+    # The import failure is logged (fail-open diagnostics), and no
+    # exception escaped.
+    assert any(
+        "capture hook import failed" in record.message
+        for record in caplog.records
+    )
+    # Capture was skipped: no sidecar directories were written.
+    rows = operations.conn.execute(
+        "SELECT status, claim_count FROM automation_runs"
+    ).fetchall()
+    assert all(row["status"] == "running" for row in rows)
 
 
 def test_issue55_overlapping_dispatcher_ticks_cannot_double_claim(tmp_path):

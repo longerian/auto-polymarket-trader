@@ -765,12 +765,29 @@ def claim_due_t2_work(
     # jobs in the same batch (the previous whole-loop try/except let one
     # job's DispatchCaptureConflictError silently skip every later
     # job's capture). Each failure is journaled per job.
-    from trader.replay.pipeline_hooks import (
-        _default_runs_dir,
-        persist_t2_dispatch_capture,
-        record_capture_failure,
-    )
-    from trader.replay.readiness import CAPTURE_HOOK_EXCEPTION
+    # PR #259 final-review R3 P1: the capture-hook import itself must
+    # be fail-open too — if the import raises (broken install, syntax
+    # error in the module, etc.) the function must still return the
+    # already-claimed jobs; a lease has been granted for each and the
+    # caller would otherwise lose the claim result. Capture is skipped
+    # and the failure journaled fail-open.
+    try:
+        from trader.replay.pipeline_hooks import (
+            _default_runs_dir,
+            persist_t2_dispatch_capture,
+            record_capture_failure,
+        )
+        from trader.replay.readiness import CAPTURE_HOOK_EXCEPTION
+    except Exception:  # noqa: BLE001 — import must never block claims
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "T2 dispatch capture hook import failed "
+            "(reason: capture_hook_import_failure; fail-open — "
+            "returning claimed jobs, capture silently skipped for "
+            "this batch)"
+        )
+        return T2DispatchClaim(claimed=tuple(claimed), missed=tuple(missed))
 
     for job in claimed:
         try:
