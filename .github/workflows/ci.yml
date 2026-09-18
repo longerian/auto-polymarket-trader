@@ -45,6 +45,21 @@ jobs:
           tests/test_replay_capture.py
           -q
 
+  bump-guard:
+    name: bump-guard (edge_sized_v2)
+    runs-on: self-hosted
+    # Guard only makes sense for PRs (compare against master).
+    if: github.event_name == 'pull_request'
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: EDGE_SIZED_V2 bump guard (#274)
+        run: |
+          git fetch origin master
+          python3 scripts/check_edge_sized_bump.py --base origin/master --head HEAD
+
   full-suite:
     name: full-suite
     runs-on: self-hosted
