@@ -315,6 +315,67 @@ class LessonRegistry:
             at=at,
         )
 
+    def supersede_lesson(
+        self,
+        lesson_id: str,
+        *,
+        superseded_by: str,
+        reason: str,
+        evidence: dict[str, Any],
+        at: str,
+    ) -> dict[str, Any]:
+        """#269: mark ``lesson_id`` superseded by ``superseded_by``.
+
+        The old record is NEVER deleted or rewritten — the append-only
+        ``lesson_superseded`` event keeps the full audit chain and the
+        projection simply annotates the old entry with
+        ``superseded_by`` (and stops offering it to consumers: it is
+        excluded from injection and can no longer serve as evolution
+        evidence or a valid lesson-ref dereference).
+
+        Fail-closed contract:
+
+        - both lessons must exist (created events);
+        - ``lesson_id != superseded_by``;
+        - a lesson may be superseded at most ONCE (repeat calls raise
+          ``RegistryError`` — idempotency is the CALLER's job: the
+          caller must re-read the log and see the existing chain
+          before deciding to supersede again).
+        """
+        if lesson_id == superseded_by:
+            raise RegistryError("a lesson cannot supersede itself")
+        events = self._load_events()
+        known = {
+            e["lesson_id"]
+            for e in events
+            if e["event_type"] == "lesson_created"
+        }
+        for lid in (lesson_id, superseded_by):
+            if lid not in known:
+                raise RegistryError(f"unknown lesson {lid!r} (create first)")
+        for event in events:
+            if (
+                event["event_type"] == "lesson_superseded"
+                and event["lesson_id"] == lesson_id
+            ):
+                raise RegistryError(
+                    f"lesson {lesson_id!r} is already superseded by "
+                    f"{event['payload']['superseded_by']!r} — never "
+                    "supersede twice; supersede the chain tail instead"
+                )
+        event = self.append_event(
+            "lesson_superseded",
+            lesson_id=lesson_id,
+            payload={
+                "superseded_by": superseded_by,
+                "reason": reason,
+                "evidence": evidence,
+            },
+            at=at,
+        )
+        self.rebuild_projection()
+        return event
+
     # -- projection --------------------------------------------------------
 
     @staticmethod
@@ -364,6 +425,7 @@ class LessonRegistry:
         lessons: dict[str, dict[str, Any]] = {}
         last_validation: dict[str, dict[str, Any]] = {}
         last_supporting: dict[str, dict[str, Any]] = {}
+        superseded_by: dict[str, str] = {}
         for event in events:
             lid = event["lesson_id"]
             if event["event_type"] == "lesson_created":
@@ -398,6 +460,10 @@ class LessonRegistry:
                 lessons[lid].pop("stale_reason", None)
                 lessons[lid].pop("stale_evidence", None)
                 lessons[lid].pop("stale_at", None)
+            elif event["event_type"] == "lesson_superseded":
+                # #269: audit chain — old lesson stays in the log and
+                # the projection, annotated with its successor.
+                superseded_by[lid] = event["payload"]["superseded_by"]
 
         now_dt = _parse_ts(now) if now else datetime.now(UTC)
         # P1-A.4 (convergence review): retry/backoff schedule for
@@ -444,6 +510,13 @@ class LessonRegistry:
             entry["expired"] = expired
             attempt_streak = streak.get(lid, 0)
             entry["inconclusive_attempt_streak"] = attempt_streak
+            # #269 version-chain annotations: superseded_by is the
+            # SSOT event projection; supersedes is frozen on the
+            # successor lesson at creation. A superseded lesson is
+            # never usable as evolution evidence (its information
+            # lives on in the successor).
+            entry["superseded_by"] = superseded_by.get(lid)
+            entry["supersedes"] = lesson.get("supersedes")
             next_retry_at = None
             if (
                 val is not None
@@ -466,6 +539,7 @@ class LessonRegistry:
                 and val is not None
                 and supporting is not None
                 and not expired
+                and lid not in superseded_by
             )
             entries.append(entry)
 
@@ -584,6 +658,10 @@ class LessonRegistry:
         entry = entries.get(lesson_id)
         if entry is None:
             return False, "unknown_lesson"
+        if entry.get("superseded_by"):
+            # #269: a superseded lesson is historical audit trail —
+            # its evidence moved into the successor generation.
+            return False, "superseded_lesson_reference"
         val = entry.get("last_supporting_validation")
         if val is None or val.get("validation_id") != validation_id:
             return False, "unknown_validation"

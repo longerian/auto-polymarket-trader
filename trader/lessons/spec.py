@@ -175,6 +175,18 @@ class Lesson(BaseModel):
     #: Intervention-surface hint (追加裁定 §2). Optional: lessons that
     #: cannot map onto tunable parameters may omit it.
     actionability: Actionability | None = None
+    #: #269 version-chain link, frozen at creation: the lesson this
+    #: one supersedes (same population/metric, materially moved
+    #: evidence). Audit SSOT is the ``lesson_superseded`` EVENT in
+    #: the registry log; this field records the creation-time intent
+    #: and must agree with it.
+    supersedes: str | None = None
+    #: #269: discovery-side observed statistics that motivated the
+    #: lesson (e.g. the hindsight calibration snapshot). Advisory
+    #: metadata only — NOT part of :func:`hypothesis_fingerprint`
+    #: (which stays structural) and NOT projected into research
+    #: prompts (the #253 injection whitelist drops it).
+    observed_stats: dict[str, Any] | None = None
 
 
 def _canonical(obj: Any) -> str:
