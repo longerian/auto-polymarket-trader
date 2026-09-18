@@ -451,3 +451,137 @@ def test_supersede_delta_is_above_emission_floor() -> None:
     # emission floor so a freshly-qualifying near-floor lesson does
     # not immediately re-chain, and be ≤ 1σ at n=100 (0.5/√100).
     assert 0.03 < SUPERSEDE_DELTA <= 0.05
+
+
+# ── review fixes: P2 fallback warning + P3 skip-reason granularity ───────
+
+
+def test_resolve_regime_boundaries_fallback_warns(
+    monkeypatch, caplog
+) -> None:
+    # P2 (review): config load failure must degrade to the
+    # drift-guarded DEFAULT_BOUNDARIES fail-open fallback — but NOT
+    # silently: a warning with the exception is logged.
+    import logging
+
+    import trader.lessons.hindsight_v2 as hv
+    from trader.calibration_shadow import DEFAULT_BOUNDARIES
+
+    def _boom(*_a, **_k):
+        raise RuntimeError("config kaboom")
+
+    monkeypatch.setattr("trader.config.load_config", _boom)
+    with caplog.at_level(logging.WARNING, logger="trader.lessons.hindsight_v2"):
+        resolved = hv.resolve_regime_boundaries()
+    assert resolved == list(DEFAULT_BOUNDARIES)
+    warnings = [
+        r for r in caplog.records
+        if r.name == "trader.lessons.hindsight_v2"
+        and r.levelno == logging.WARNING
+    ]
+    assert len(warnings) == 1
+    assert "DEFAULT_BOUNDARIES" in warnings[0].getMessage()
+    assert "config kaboom" in warnings[0].getMessage()
+
+
+def _legacy_tail_lesson(lesson_id: str) -> Lesson:
+    # pre-#269 hindsight snapshot: no observed_stats, no regime, and
+    # a statement that does NOT match the strict legacy magnitude
+    # regex → the signed error is permanently unrecoverable.
+    return Lesson(
+        lesson_id=lesson_id,
+        statement="legacy cross-regime calibration snapshot (no numbers)",
+        lesson_type=LessonType.MODEL_CALIBRATION,
+        hypothesis=HypothesisSpec(
+            population=Population(),
+            metric="calibration_error",
+            comparator=Comparator(type="constant", value=0.0),
+            direction="greater",
+            min_effect=0.03,
+            params={"source": "v2_forecast_ledger"},
+        ),
+        discovery=Discovery(
+            source="v2-hindsight-shadow", cutoff="2026-01-01T00:00:00+00:00"
+        ),
+        origin="v2-hindsight-shadow",
+        created_at=NOW,
+    )
+
+
+def test_hindsight_unparsable_legacy_tail_annotates_reason(
+    tmp_path: Path,
+) -> None:
+    # P3-a (review): an unparsable legacy tail is permanently
+    # skipped (behavior unchanged) but the report must say so.
+    root = tmp_path / "registry"
+    registry = LessonRegistry(root)
+    registry.create_lesson(_legacy_tail_lesson("v2cal-legacy"))
+
+    store = _ledger(tmp_path / "led", _samples_regime_a(40, 32))  # +0.25
+    report = emit_v2_hindsight_lessons(
+        root, store.path, as_of=NOW, boundaries=BOUNDARIES
+    )
+    assert report["reason"] == "unparsable_legacy_tail"
+    assert report["skip_reasons"] and all(
+        r == "unparsable_legacy_tail" for r in report["skip_reasons"].values()
+    )
+    # no supersede event appended; old lesson kept as-is
+    assert _event_counts(root).get("lesson_superseded", 0) == 0
+    entries = {e["lesson_id"]: e for e in registry.lesson_entries(now=NOW)}
+    assert entries["v2cal-legacy"]["superseded_by"] is None
+
+
+def test_hindsight_skip_reasons_distinguish_causes(tmp_path: Path) -> None:
+    # P3-b (review): skip reasons are machine-separable — identical
+    # re-run (fingerprint already present) vs. a genuinely new but
+    # below-threshold shift.
+    root = tmp_path / "registry"
+    store_v1 = _ledger(tmp_path / "v1", _samples_regime_a(40, 32))  # +0.25
+    emit_v2_hindsight_lessons(
+        root, store_v1.path, as_of=NOW, boundaries=BOUNDARIES
+    )
+    # identical re-run → fingerprint already exists
+    again = emit_v2_hindsight_lessons(
+        root, store_v1.path, as_of=NOW, boundaries=BOUNDARIES
+    )
+    assert again["created"] == []
+    assert all(
+        r == "skipped_existing_fingerprint"
+        for r in again["skip_reasons"].values()
+    )
+    # near-threshold shift (Δ = 0.0375 < 0.05) with a chain_seq'd
+    # tail → a genuinely below-threshold skip (fresh fingerprint)
+    tail = Lesson(
+        lesson_id="v2cal-seq9",
+        statement="regime A calibration snapshot",
+        lesson_type=LessonType.MODEL_CALIBRATION,
+        hypothesis=HypothesisSpec(
+            population=Population(),
+            metric="calibration_error",
+            comparator=Comparator(type="constant", value=0.0),
+            direction="greater",
+            min_effect=0.03,
+            params={
+                "source": "v2_forecast_ledger",
+                "regime": "A",
+                "chain_seq": 9,
+            },
+        ),
+        discovery=Discovery(
+            source="v2-hindsight-shadow", cutoff="2026-01-01T00:00:00+00:00"
+        ),
+        origin="v2-hindsight-shadow",
+        created_at=NOW,
+        observed_stats={"regime": "A", "calibration_error": 0.25},
+    )
+    root2 = tmp_path / "registry2"
+    LessonRegistry(root2).create_lesson(tail)
+    store_v2 = _ledger(tmp_path / "v2", _samples_regime_a(40, 32))  # +0.25
+    shifted = emit_v2_hindsight_lessons(
+        root2, store_v2.path, as_of=NOW, boundaries=BOUNDARIES
+    )
+    assert shifted["created"] == []
+    assert all(
+        r == "skipped_delta_below_threshold"
+        for r in shifted["skip_reasons"].values()
+    )

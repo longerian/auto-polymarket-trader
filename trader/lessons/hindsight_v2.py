@@ -145,7 +145,18 @@ def resolve_regime_boundaries(
         from trader.config import load_config
 
         return load_boundaries(load_config("config.toml"))
-    except Exception:  # noqa: BLE001 — fallback only, never block
+    except Exception as exc:  # noqa: BLE001 — fallback only, never block
+        # P2 (review): keep the fail-open DEFAULT_BOUNDARIES fallback
+        # but never silently — ops must be able to see that the
+        # config-resolution path degraded.
+        import logging
+
+        logging.getLogger(__name__).warning(
+            "resolve_regime_boundaries: config 解析失败降级 "
+            "DEFAULT_BOUNDARIES (%s: %s)",
+            type(exc).__name__,
+            exc,
+        )
         from trader.calibration_shadow import DEFAULT_BOUNDARIES
 
         return list(DEFAULT_BOUNDARIES)
@@ -397,6 +408,11 @@ def emit_v2_hindsight_lessons(
     report: dict[str, Any] = {
         "created": [],
         "skipped": [],
+        # P3-b (review): per-lesson machine-readable skip reason
+        # (skipped_existing_fingerprint / skipped_delta_below_threshold
+        # / unparsable_legacy_tail) — report layer only, the event
+        # stream is untouched.
+        "skip_reasons": {},
         "superseded": {},
         "candidates": len(lessons),
     }
@@ -418,10 +434,21 @@ def emit_v2_hindsight_lessons(
             if tail_error is None:
                 # legacy snapshot with unrecoverable magnitude: keep
                 # the old lesson, never supersede on a guess.
+                # P3-a (review): surface the permanent skip so ops can
+                # spot the deadlock risk instead of a silent no-op.
                 report["skipped"].append(lesson.lesson_id)
+                report["skip_reasons"][lesson.lesson_id] = (
+                    "unparsable_legacy_tail"
+                )
+                report["reason"] = "unparsable_legacy_tail"
                 continue
             if abs(new_error - tail_error) < SUPERSEDE_DELTA:
                 report["skipped"].append(lesson.lesson_id)
+                report["skip_reasons"][lesson.lesson_id] = (
+                    "skipped_existing_fingerprint"
+                    if hypothesis_fingerprint(lesson) in existing
+                    else "skipped_delta_below_threshold"
+                )
                 continue
         # fingerprint collision can only be with a SUPERSEDED older
         # generation (same regime+direction, error cycled back into
