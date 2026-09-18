@@ -760,10 +760,20 @@ def claim_due_t2_work(
     # worker — occurrence-scoped (automation run id) with the claim
     # count as the attempt analogue, same fence semantics as the T24
     # dispatch sidecar. Capture NEVER blocks the claim path.
-    try:
-        from trader.replay.pipeline_hooks import persist_t2_dispatch_capture
+    # PR #259 final-review P2: PER-JOB isolation — a poisoned/conflicting
+    # sidecar for one job must never abort the capture of the remaining
+    # jobs in the same batch (the previous whole-loop try/except let one
+    # job's DispatchCaptureConflictError silently skip every later
+    # job's capture). Each failure is journaled per job.
+    from trader.replay.pipeline_hooks import (
+        _default_runs_dir,
+        persist_t2_dispatch_capture,
+        record_capture_failure,
+    )
+    from trader.replay.readiness import CAPTURE_HOOK_EXCEPTION
 
-        for job in claimed:
+    for job in claimed:
+        try:
             persist_t2_dispatch_capture(
                 run_id=job.run_id,
                 workflow_id=job.workflow_id,
@@ -774,12 +784,36 @@ def claim_due_t2_work(
                 scheduled_for=job.scheduled_for.isoformat(),
                 lease_expires_at=job.lease_expires_at.isoformat(),
             )
-    except Exception:  # noqa: BLE001 — capture must never block claims
-        import logging
+        except Exception:  # noqa: BLE001 — capture must never block claims
+            import logging
 
-        logging.getLogger(__name__).exception(
-            "T2 dispatch capture sidecar failed (fail-open)"
-        )
+            logging.getLogger(__name__).exception(
+                "T2 dispatch capture sidecar failed for run %s market %s "
+                "(fail-open, per-job isolation)",
+                job.run_id,
+                job.market_id,
+            )
+            try:
+                record_capture_failure(
+                    runs_dir=_default_runs_dir(),
+                    run_id=job.run_id,
+                    bundle_id="unknown",
+                    lineage_key=f"{job.run_id}:{job.market_id}",
+                    market_id=job.market_id,
+                    reason_code=CAPTURE_HOOK_EXCEPTION,
+                    detail=(
+                        "T2 dispatch capture sidecar failed for claimed "
+                        f"job {job.run_id} (market {job.market_id}, "
+                        f"claim_count={job.claim_count})"
+                    ),
+                )
+            except Exception:  # noqa: BLE001 — journal is fail-open too
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    "T2 dispatch capture-failure journal write failed "
+                    "(fail-open)"
+                )
     return T2DispatchClaim(claimed=tuple(claimed), missed=tuple(missed))
 
 

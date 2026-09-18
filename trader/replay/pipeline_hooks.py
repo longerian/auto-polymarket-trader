@@ -28,9 +28,11 @@ backup contract.
   size-capped/excerpt-degraded, secret-refused), delegation receipt
   (ledger lookup bound into the bundle), feature snapshot into
   ``run_v2_decision`` bundles (durable evidence chain: receipt
-  status + envelope input_ref + hash-verified warehouse row),
-  retrieval references (envelope context manifest frozen as
-  content-addressed evidence), strategy-plan sidecars
+  status + envelope input_ref + hash-verified warehouse row, bound
+  as the EXACT inline decision-time bytes — #259 P1-3),
+  retrieval references (envelope context manifest frozen as its own
+  references-only evidence artifact, NOT counted as retrieval
+  content — #259 P1-4), strategy-plan sidecars
   (``persist_strategy_plan_capture`` at the T-24/T-2 plan write
   points) and the T-2 dispatcher claim sidecar
   (``persist_t2_dispatch_capture`` — occurrence + claim-count
@@ -57,6 +59,7 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from typing import Any
 
+from trader.dbpaths import repo_root
 from trader.replay.capture import (
     _BUNDLE_ID_SANITIZE,
     DecisionTimeCapture,
@@ -73,7 +76,18 @@ from trader.replay.readiness import (
 
 logger = logging.getLogger(__name__)
 
-_REPO_ROOT = Path(__file__).resolve().parent.parent
+# PR #259 final-review P1-1: this module lives at
+# ``<repo>/trader/replay/pipeline_hooks.py`` — ``parent.parent``
+# resolved to ``<repo>/trader`` and the default store/runs roots
+# pointed at ``<repo>/trader/data`` / ``<repo>/trader/runs`` (outside
+# the PR-B backup contract, never created by production). Resolve the
+# repo root via the SSOT helper instead of path arithmetic.
+_REPO_ROOT = repo_root()
+
+
+def _default_runs_dir() -> Path:
+    """Default runs tree (SSOT with the hook signatures' default)."""
+    return _REPO_ROOT / "runs"
 CAPTURE_DIRNAME = "capture"
 
 #: Poison marker written into a dispatch sidecar when the SAME
@@ -829,7 +843,7 @@ def _resolve_feature_snapshot(
             ),
         )
         return None
-    payload_hash, _payload_json = evidence
+    payload_hash, payload_json = evidence
     if payload_hash != ref.get("payload_hash"):
         _fail_open(
             record_capture_failure,
@@ -845,39 +859,27 @@ def _resolve_feature_snapshot(
             ),
         )
         return None
-    # The manifest contract binds the FootballFeatureSnapshotV1 SSOT
-    # (trader/football/snapshot.py) — a DETERMINISTIC rebuild from the
-    # same warehouse rows visible at the input_ref cutoff (pure
-    # function of (fixture, cutoff), #138 Done Gate #1). The rebuild
-    # carries its own self-verifying snapshot_hash; the provider
-    # wrapper payload (features.py representation, persisted in the
-    # warehouse row) is cross-checked above via payload_hash.
+    # PR #259 final-review P1-3: bind the EXACT decision-time bytes —
+    # the inline warehouse-row ``payload_json`` that the hash column
+    # above already verifies against the envelope input_ref. The
+    # previous implementation DISCARDED those bytes and re-derived a
+    # FootballFeatureSnapshotV1 from the CURRENT warehouse; any
+    # post-decision backfill (rows with observed_at ≤ cutoff appended
+    # later) would silently drift the "bound" snapshot away from the
+    # bytes the producer actually consumed — reconstruction must
+    # never impersonate decision-time capture. The inline payload is
+    # additionally self-verified (its own canonical hash must equal
+    # the row's hash column — a tampered/corrupt row is journaled and
+    # refused, never bound).
     try:
-        import sqlite3
+        from trader.football.features import feature_snapshot_hash
 
-        from trader.football.snapshot import build_snapshot_from_warehouse
-        from trader.football.timeutil import canonical_utc
-        from trader.football.warehouse import (
-            FootballWarehouse,
-            guard_live_football_db,
-            resolve_football_db_path,
-        )
-
-        db_path = guard_live_football_db(resolve_football_db_path(None))
-        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-        try:
-            wh = FootballWarehouse(conn)
-            snap = build_snapshot_from_warehouse(
-                wh,
-                str(ref["fixture_id"]),
-                canonical_utc(str(ref["decision_at"])),
+        payload_bytes = payload_json.encode("utf-8")
+        if feature_snapshot_hash(json.loads(payload_json)) != payload_hash:
+            raise ValueError(
+                "row payload does not hash to its own payload_hash column"
             )
-        finally:
-            conn.close()
-    except Exception:  # noqa: BLE001 — passive observer
-        logger.exception(
-            "feature snapshot rebuild from warehouse failed (fail-open)"
-        )
+    except (ValueError, TypeError) as exc:
         _fail_open(
             record_capture_failure,
             runs_dir=runs_dir,
@@ -887,12 +889,13 @@ def _resolve_feature_snapshot(
             market_id=market_id,
             reason_code=FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
             detail=(
-                "FootballFeatureSnapshotV1 rebuild failed for fixture "
-                f"{ref.get('fixture_id')!r} @ {ref.get('decision_at')!r}"
+                f"warehouse feature snapshot row self-hash check failed "
+                f"for fixture {ref.get('fixture_id')!r} @ "
+                f"{ref.get('decision_at')!r}: {exc}"
             ),
         )
         return None
-    return snap.model_dump_json().encode(), "ok"
+    return payload_bytes, "ok"
 
 
 def _bind_sidecar_evidence(cap: DecisionTimeCapture, rd: Path) -> dict[str, Any] | None:
@@ -1077,7 +1080,7 @@ def capture_v2_decision_bundle(
     root = Path(store_root) if store_root else _REPO_ROOT / "data"
     store = BundleStore(root)
     if runs_dir is None:
-        runs_dir = _REPO_ROOT / "runs"
+        runs_dir = _default_runs_dir()
     cap = DecisionTimeCapture(
         store=store,
         market_id=market_id,
@@ -1193,26 +1196,20 @@ def capture_v2_decision_bundle(
                     feature_snapshot_payload = resolved[0]
                     if feature_snapshot_status is None:
                         feature_snapshot_status = resolved[1]
-            # (d) retrieval producer evidence: the envelope's context
-            # manifest is the parent-side record of what retrieval
-            # context was (or was NOT) injected into the producer's
-            # session — frozen references-only (queries/ids/tools);
-            # the producer-side retrieval BYTES live inside the
-            # specialist session and are honestly declared TODO(#236)
-            # PR-C3 (no parent-side bytes exist to freeze today).
+            # (d) retrieval producer evidence (#259 final-review P1-4):
+            # the envelope's context_manifest is a REFERENCES-ONLY
+            # parent-side record (queries/ids/tools) — NOT retrieval
+            # content. It is frozen as its own manifest-evidence
+            # artifact (``inputs/context-manifest/…``) but deliberately
+            # NOT registered via ``capture_retrieval``: readiness's
+            # ``has_retrieval_content`` must reflect REAL retrieval
+            # bytes that entered the producer context, and an empty
+            # reference manifest must never flip
+            # ``missing_retrieval_content`` to satisfied. Producer-
+            # session retrieval bytes stay TODO(#236) PR-C3.
             if envelope is not None and "context_manifest" in envelope:
-                cap.capture_retrieval(
-                    content=_j(envelope["context_manifest"]),
-                    tool="context_manifest",
-                    capture_level="search_result",
-                    meta={
-                        "kind": "envelope_context_manifest",
-                        "note": (
-                            "references-only parent-side retrieval "
-                            "evidence; producer-session retrieval bytes "
-                            "are TODO(#236) PR-C3"
-                        ),
-                    },
+                cap.capture_context_manifest(
+                    _j(envelope["context_manifest"])
                 )
         cap.capture_research_schema(research_schema_bytes)
         cap.capture_decision_config(config_bytes)
@@ -1672,15 +1669,16 @@ def persist_strategy_plan_capture(
     same plan file ⇒ same sidecar, different bytes ⇒ conflict
     poison, never overwrite).
 
-    Layout: ``<runs>/capture/strategy-plans/<plan relpath>.json``.
-    The plan is a RUN-scoped artifact (many markets per plan);
+    Layout: ``<runs>/capture/strategy-plans/<phase>-<slug>/strategy-plan.json``
+    (one EXCLUSIVE per-plan sidecar directory — see the P1-2 note
+    at the publish site). The plan is a RUN-scoped artifact (many markets per plan);
     per-market bundle binding of the plan slice stays with the
     T2-phase bundle assembly (deferred to PR-C3 with v1 forecast
     outputs — see the PR body scope statement).
     """
     if phase not in ("T24", "T2"):
         raise ValueError(f"phase must be T24 or T2: {phase!r}")
-    root = Path(runs_dir) if runs_dir else _REPO_ROOT / "runs"
+    root = Path(runs_dir) if runs_dir else _default_runs_dir()
     if not _guard_live_runs_capture(root):
         return None
     plan = Path(plan_path).resolve()
@@ -1692,8 +1690,17 @@ def persist_strategy_plan_capture(
         rel = Path(plan.parent.name) / plan.name
     slug = "-".join(rel.with_suffix("").parts) or "plan"
     slug = _BUNDLE_ID_SANITIZE.sub("-", slug)[:120]
-    d = root / CAPTURE_DIRNAME / "strategy-plans"
-    target = d / f"{phase.lower()}-{slug}.json"
+    # PR #259 final-review P1-2: each plan sidecar owns an EXCLUSIVE
+    # per-plan directory (``capture/strategy-plans/<key>/``) — the
+    # previous shared-directory layout made the staging→target
+    # whole-DIRECTORY rename structurally impossible for any second,
+    # different plan (rename onto a NON-EMPTY existing dir fails)
+    # which silently killed every later plan capture after the first
+    # (fail-open at the caller). Per-plan dirs restore the atomic
+    # whole-directory publish with the SAME write-once + conflict
+    # poison fence (per-plan scope, no relaxation).
+    d = root / CAPTURE_DIRNAME / "strategy-plans" / f"{phase.lower()}-{slug}"
+    target = d / "strategy-plan.json"
     _write_once_conflict_poisoned(
         d=d,
         files={target.name: plan.read_bytes()},
@@ -1732,7 +1739,7 @@ def persist_t2_dispatch_capture(
     per-occurrence automation run id) with the claim count as the
     attempt analogue. Same write-once fence as PR-C1.
     """
-    root = Path(runs_dir) if runs_dir else _REPO_ROOT / "runs"
+    root = Path(runs_dir) if runs_dir else _default_runs_dir()
     if not _guard_live_runs_capture(root):
         return None
     d = (

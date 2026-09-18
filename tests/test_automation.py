@@ -3381,3 +3381,43 @@ def test_i127_r4_p07_snapshot_missing_finalizes_owned_tail(tmp_path, monkeypatch
     finding = json.loads(row["finding_json"])
     assert finding.get("auto_execute_terminal") == "auto_snapshot_unavailable"
     storage.close()
+
+
+def test_pr259_t2_capture_isolated_per_job(operations, monkeypatch, tmp_path):
+    """PR #259 P2: the T2 dispatch-capture loop must isolate EACH job —
+    a poisoned/conflicting sidecar for the FIRST claimed job must never
+    silently skip the capture of the remaining jobs in the same batch
+    (the old whole-loop try/except let one DispatchCaptureConflictError
+    abort every later job's capture). The failure is journaled per job."""
+    import trader.replay.pipeline_hooks as ph
+
+    calls: list[str] = []
+
+    def _fake_capture(**kwargs):
+        calls.append(kwargs["run_id"])
+        if len(calls) == 1:
+            raise ph.DispatchCaptureConflictError("poisoned first job")
+        return tmp_path / "sidecars" / kwargs["run_id"]
+
+    monkeypatch.setattr(ph, "persist_t2_dispatch_capture", _fake_capture)
+    monkeypatch.setattr(ph, "_default_runs_dir", lambda: tmp_path / "runs")
+
+    kickoff = NOW + timedelta(hours=6)
+    _persist_scheduled_market(operations, "market-1", kickoff)
+    _persist_scheduled_market(operations, "market-2", kickoff)
+    claim = claim_due_t2_work(
+        operations, now=NOW + timedelta(hours=4), batch_size=2
+    )
+    assert sorted(job.market_id for job in claim.claimed) == [
+        "market-1",
+        "market-2",
+    ]
+    # BOTH jobs were handed to the capture hook despite the first raise
+    assert calls == [claim.claimed[0].run_id, claim.claimed[1].run_id]
+    # the first job's failure is durably journaled (per job)
+    failures = ph.read_capture_failures(
+        tmp_path / "runs", claim.claimed[0].run_id
+    )
+    assert any(
+        f["reason_code"] == "capture_hook_exception" for f in failures
+    )

@@ -15,7 +15,8 @@ Mount points exercised (see the PR body scope statement):
    hash-verified warehouse row); build_failed honest marker; hash
    mismatch journaled and refused.
 4. retrieval references — the envelope ``context_manifest`` frozen
-   as content-addressed evidence (``capture_level=search_result``).
+   as its own references-only evidence artifact (NOT counted as
+   retrieval content, #259 P1-4).
 5. strategy-plan + T2-dispatch sidecars — write-once at the real
    production write points, idempotent, conflict-poisoned, and the
    live-runs test-mode guard.
@@ -411,8 +412,36 @@ class TestBundleGate0Bindings:
         assert "outputs/delegation-receipt.json" in files
         assert "outputs/raw-producer-response.bin" in files
         assert "inputs/football-feature-snapshot.json" in files
-        retrieval = [p for p in files if p.startswith("inputs/context/")]
-        assert retrieval, "context manifest must be frozen as retrieval"
+        # #259 P1-4: the context manifest is frozen as references-only
+        # evidence under inputs/context-manifest/ — it must NOT appear
+        # as retrieval content under inputs/context/ (readiness's
+        # has_retrieval_content must reflect REAL retrieval bytes).
+        manifest_evidence = [
+            p for p in files if p.startswith("inputs/context-manifest/")
+        ]
+        assert manifest_evidence, "context manifest must be frozen"
+        assert not [p for p in files if p.startswith("inputs/context/")]
+        from trader.replay.contract import BundleStore
+
+        manifest = BundleStore(data).load_manifest(
+            "T24-m002-m002-T24-a1-a1"
+        )
+        assert manifest.retrieval_refs == []
+        classification = BundleStore(data).readiness(
+            "T24-m002-m002-T24-a1-a1"
+        )
+        assert "missing_retrieval_content" in classification.reasons
+        # #259 P1-3: the bound feature snapshot is the EXACT inline
+        # decision-time payload (hash-verified warehouse row bytes),
+        # not a rebuilt representation.
+        snap_bytes = (
+            data
+            / "replay-bundles"
+            / "T24-m002-m002-T24-a1-a1"
+            / "inputs"
+            / "football-feature-snapshot.json"
+        ).read_bytes()
+        assert snap_bytes == payload_json.encode()
 
     def test_missing_receipt_journals_not_blocks(
         self, tmp_path: Path
@@ -552,6 +581,176 @@ class TestPlanAndT2DispatchSidecars:
         assert RAW_PRODUCER_RESPONSE_DEGRADED in ALL_REASON_CODES
         assert DELEGATION_RECEIPT_NOT_FOUND in ALL_REASON_CODES
         assert FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED in ALL_REASON_CODES
+
+
+# ---------------------------------------------------------------------------
+# PR #259 final review fixes: 4×P1 + 1×P2
+# ---------------------------------------------------------------------------
+
+
+class TestPR259FinalReviewFixes:
+    def test_repo_root_resolves_to_repo_layout(self) -> None:
+        """P1-1: ``_REPO_ROOT`` must be the REPO root (parent of
+        ``trader/``), never ``<repo>/trader`` — the default
+        ``data``/``runs`` roots must land inside the PR-B backup-
+        covered repository tree."""
+        import trader.replay.pipeline_hooks as ph
+        from trader.dbpaths import repo_root
+
+        assert ph._REPO_ROOT == repo_root()
+        assert ph._REPO_ROOT == Path(ph.__file__).resolve().parents[2]
+        assert ph._REPO_ROOT != Path(ph.__file__).resolve().parents[1]
+        # the repo-root layout (committed data/ tree) exists there
+        assert (ph._REPO_ROOT / "data").is_dir()
+        # the buggy resolution's tree must not exist / be used
+        assert not (ph._REPO_ROOT / "trader" / "data").exists()
+        assert not (ph._REPO_ROOT / "trader" / "runs").exists()
+
+    def test_two_different_plans_publish_independently(
+        self, tmp_path: Path
+    ) -> None:
+        """P1-2 counter-example: after plan A is published, a
+        DIFFERENT plan B must still publish successfully — B lands,
+        A's bytes stay unchanged, nothing raises, nothing journals
+        (the old shared-directory rename structurally killed every
+        plan after the first)."""
+        runs = tmp_path / "runs"
+        plan_a = runs / RUN_ID / "strategy-plan.json"
+        plan_a.parent.mkdir(parents=True)
+        plan_a.write_bytes(b'{"plan":"A"}')
+        target_a = persist_strategy_plan_capture(
+            runs_dir=runs, phase="T24", plan_path=plan_a
+        )
+        assert target_a is not None
+        assert target_a.read_bytes() == b'{"plan":"A"}'
+
+        plan_b = (
+            runs / RUN_ID / "t2" / "attempt-1" / "t2-strategy-plan.json"
+        )
+        plan_b.parent.mkdir(parents=True)
+        plan_b.write_bytes(b'{"plan":"B","markets":["m1","m2"]}')
+        target_b = persist_strategy_plan_capture(  # must NOT raise
+            runs_dir=runs, phase="T2", plan_path=plan_b
+        )
+        assert target_b is not None
+        assert (
+            target_b.read_bytes() == b'{"plan":"B","markets":["m1","m2"]}'
+        )
+        assert target_a.read_bytes() == b'{"plan":"A"}'  # untouched
+        assert target_a != target_b  # per-plan exclusive sidecar dirs
+        assert read_capture_failures(runs, RUN_ID) == []
+
+    def test_feature_snapshot_binds_exact_decision_time_bytes(
+        self, tmp_path: Path, monkeypatch
+    ) -> None:
+        """P1-3: the bound bytes must be the INLINE hash-verified
+        warehouse-row payload — never a rebuild from the current
+        warehouse (post-decision backfill with observed_at ≤ cutoff
+        could otherwise silently drift the "bound" snapshot away
+        from what the producer actually consumed)."""
+        payload_hash, payload_json = _warehouse_with_snapshot(
+            tmp_path, monkeypatch, "f-p13", "2026-09-16T08:00:00Z"
+        )
+        # guard: any regression to the rebuild path must fail loudly
+        import trader.football.snapshot as snap_mod
+
+        def _no_rebuild(*_a, **_k):
+            raise AssertionError(
+                "build_snapshot_from_warehouse must not be used to "
+                "resolve the decision-time feature snapshot bytes"
+            )
+
+        monkeypatch.setattr(
+            snap_mod, "build_snapshot_from_warehouse", _no_rebuild
+        )
+        from trader.replay.pipeline_hooks import _resolve_feature_snapshot
+
+        resolved = _resolve_feature_snapshot(
+            runs_dir=tmp_path / "runs",
+            run_id=RUN_ID,
+            lineage_key="lk",
+            market_id="m",
+            receipt={"feature_snapshot_status": "ok"},
+            envelope={
+                "input_refs": [
+                    {
+                        "type": "football_feature_snapshot_v1",
+                        "fixture_id": "f-p13",
+                        "decision_at": "2026-09-16T08:00:00Z",
+                        "payload_hash": payload_hash,
+                    }
+                ]
+            },
+        )
+        assert resolved is not None
+        assert resolved[0] == payload_json.encode()  # EXACT inline bytes
+        assert resolved[1] == "ok"
+
+    def test_feature_snapshot_tampered_row_refused(
+        self, tmp_path: Path, monkeypatch
+    ) -> None:
+        """P1-3 defense in depth: a warehouse row whose inline payload
+        does not hash to its own payload_hash column (tampered/corrupt)
+        is journaled and refused — never bound as decision-time bytes."""
+        import sqlite3
+
+        _payload_hash, _payload_json = _warehouse_with_snapshot(
+            tmp_path, monkeypatch, "f-p13t", "2026-09-16T08:00:00Z"
+        )
+        conn = sqlite3.connect(tmp_path / "football.db")
+        conn.execute(
+            "UPDATE football_feature_snapshots SET payload_json = ? "
+            "WHERE fixture_id = 'f-p13t'",
+            ('{"tampered":true}',),
+        )
+        conn.commit()
+        conn.close()
+        from trader.replay.pipeline_hooks import _resolve_feature_snapshot
+
+        resolved = _resolve_feature_snapshot(
+            runs_dir=tmp_path / "runs",
+            run_id=RUN_ID,
+            lineage_key="lk",
+            market_id="m",
+            receipt={"feature_snapshot_status": "ok"},
+            envelope={
+                "input_refs": [
+                    {
+                        "type": "football_feature_snapshot_v1",
+                        "fixture_id": "f-p13t",
+                        "decision_at": "2026-09-16T08:00:00Z",
+                        "payload_hash": _payload_hash,
+                    }
+                ]
+            },
+        )
+        assert resolved is None
+        failures = read_capture_failures(tmp_path / "runs", RUN_ID)
+        assert any(
+            f["reason_code"] == FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED
+            for f in failures
+        )
+
+    def test_empty_context_manifest_does_not_satisfy_retrieval(
+        self, tmp_path: Path
+    ) -> None:
+        """P1-4: even an EMPTY reference manifest must not flip
+        readiness's missing_retrieval_content — the classification is
+        a pure function of LineageFacts and has_retrieval_content
+        must stay False without real retrieval bytes."""
+        from trader.replay.readiness import (
+            LineageFacts,
+            classify_lineage,
+        )
+
+        classification = classify_lineage(LineageFacts())
+        assert "missing_retrieval_content" in classification.reasons
+        assert (
+            "missing_retrieval_content"
+            in classify_lineage(
+                LineageFacts(has_retrieval_content=False)
+            ).reasons
+        )
 
 
 # ---------------------------------------------------------------------------

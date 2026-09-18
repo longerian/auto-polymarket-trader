@@ -339,12 +339,11 @@ class DecisionTimeCapture:
         Issue §2.3: exact bytes of what entered the model context,
         content-addressed under ``inputs/context/`` with metadata.
 
-        #236 PR-C2 wiring status: the bundle binds the envelope's
-        ``context_manifest`` (references-only parent-side evidence,
-        capture_level=search_result). The producer-SESSION retrieval
-        bytes live inside the specialist session and have no
-        parent-side production call point today — content-level
-        capture stays TODO(#236) PR-C3.
+        #259 final-review P1-4: the envelope ``context_manifest`` is
+        deliberately NOT captured through this method — a references-
+        only manifest is not retrieval content (see
+        :meth:`capture_context_manifest`). Only real retrieval bytes
+        (producer-session capture, TODO(#236) PR-C3) belong here.
         """
         if capture_level not in ("full_content", "excerpt", "search_result"):
             raise ValueError(f"invalid capture_level: {capture_level!r}")
@@ -398,6 +397,24 @@ class DecisionTimeCapture:
             )
             return False
         return True
+
+    def capture_context_manifest(self, content: bytes) -> bool:
+        """Freeze the envelope's context manifest (references-only).
+
+        #259 final-review P1-4: a context manifest is a REFERENCE
+        LIST (queries/ids/tools), not retrieval content — it must
+        never be registered as ``retrieval_refs`` evidence, because
+        readiness's ``has_retrieval_content`` then means "real
+        retrieval bytes that entered the producer context exist".
+        Frozen here as its own content-addressed artifact instead;
+        producer-session retrieval bytes stay TODO(#236) PR-C3.
+        """
+        if not content:
+            return False
+        digest = sha256_bytes(content)
+        return self._put(
+            f"inputs/context-manifest/{digest[:2]}/{digest}.json", content
+        )
 
     # ---------------- outputs (frozen at validation time) -------------
 

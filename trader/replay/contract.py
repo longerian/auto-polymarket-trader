@@ -951,6 +951,27 @@ def _feature_snapshot_problems(data: bytes) -> list[str]:
     try:
         snap = FootballFeatureSnapshotV1.model_validate(obj)
     except Exception as exc:
+        # PR #259 final-review P1-3: the slot may carry the EXACT
+        # decision-time PROVIDER payload (the features.py
+        # representation persisted in the append-only warehouse row
+        # and hash-bound to the envelope input_ref) instead of a
+        # rebuilt FootballFeatureSnapshotV1. Reconstruction must
+        # never impersonate decision-time bytes, so the exact bytes
+        # are preferred — but they are only accepted when they
+        # SELF-VERIFY (the payload reproduces its own recorded
+        # canonical payload_hash); ``build_status == "ok"`` alone
+        # remains insufficient evidence (P1-B).
+        try:
+            from trader.football.features import feature_snapshot_hash
+
+            if (
+                isinstance(obj, dict)
+                and isinstance(obj.get("payload_hash"), str)
+                and feature_snapshot_hash(obj) == obj["payload_hash"]
+            ):
+                return []  # exact self-verifying decision-time payload
+        except Exception:  # noqa: BLE001 — fall through to the error
+            pass
         return [
             "feature_snapshot: payload does not parse as "
             f"FootballFeatureSnapshotV1: {exc}"
