@@ -790,10 +790,19 @@ class StrategyV2SettlementHook:
     keeps the v1.1.1 settlement path byte-for-byte unchanged.
     """
 
-    def __init__(self, config: Any, ledgers: LedgerStore, storage: Any = None) -> None:
+    def __init__(
+        self,
+        config: Any,
+        ledgers: LedgerStore,
+        storage: Any = None,
+        lesson_registry_dir: str | Path | None = None,
+    ) -> None:
         self.config = config
         self.ledgers = ledgers
         self.storage = storage
+        # Issue #253: registry root for v2 shadow-review lesson
+        # events; None = the default `data/lesson-registry` (#215).
+        self.lesson_registry_dir = lesson_registry_dir
 
     def on_market_resolved(self, market_id: str, winning_outcome: str) -> None:
         if not self.config.strategy_v2.enabled:
@@ -813,6 +822,30 @@ class StrategyV2SettlementHook:
         # R4 (PR #118 P1-3): regenerate the v1-vs-v2 head-to-head
         # report from the REAL forward data after every resolution —
         # the promotion loop reads this artifact, not unit tests.
+        # Issue #253: after the ledgers committed, emit a structured
+        # shadow-review lesson event into the #215 registry (fail-
+        # open: a registry problem must never break settlement).
+        try:
+            from trader.lessons.v2_experience import (
+                DEFAULT_V2_LESSON_REGISTRY_DIR,
+                emit_v2_shadow_lesson_event,
+            )
+
+            emit_v2_shadow_lesson_event(
+                self.lesson_registry_dir or DEFAULT_V2_LESSON_REGISTRY_DIR,
+                market_id=market_id,
+                settled_forecast_rows=self.ledgers.forecast_records(
+                    market_id=market_id
+                ),
+            )
+        except Exception:  # noqa: BLE001 — fail-open, isolated
+            import logging
+
+            logging.getLogger(__name__).exception(
+                "v2 shadow-review lesson emission failed for market %s "
+                "(fail-open, issue #253)",
+                market_id,
+            )
         if self.storage is not None:
             from trader.promotion_metrics_v2 import head_to_head_report
 

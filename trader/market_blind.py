@@ -130,6 +130,7 @@ def build_t24_envelope_v2(
     attempt: int = 1,
     dispatch_id: str | None = None,
     feature_snapshot: dict | None = None,
+    lesson_context: dict | None = None,
 ) -> tuple[str, Path]:
     """Render the Phase A v2 (market-blind) T-24 envelope.
 
@@ -205,6 +206,13 @@ def build_t24_envelope_v2(
     # leaves the envelope unchanged. Attached BEFORE the blindness
     # assert so a leaky future feature payload fails closed here.
     attach_feature_snapshot(envelope, feature_snapshot)
+    # Issue #253: validated league-relevant lessons from the #215
+    # registry, projected onto a market-blind whitelist by
+    # ``trader.lessons.v2_experience.research_lesson_context``.
+    # Attached BEFORE the blindness assert so a leaky future lesson
+    # payload fails closed here too (defense in depth).
+    if lesson_context is not None:
+        envelope["experience_context"] = lesson_context
     assert_market_blind(envelope)
     lines = [_ENVELOPE_HEADER_V2, json.dumps(envelope, indent=2, sort_keys=True)]
     if dispatch_id:

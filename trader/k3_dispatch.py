@@ -1574,6 +1574,20 @@ def delegate_t24_candidate(
     )
 
     if contract_is_v2:
+        # Issue #253: league-relevant validated lessons for the
+        # market-blind prompt (fail-open retrieval — never blocks
+        # the delegation).
+        try:
+            from trader.lessons.v2_experience import (
+                DEFAULT_V2_LESSON_REGISTRY_DIR,
+                research_lesson_context,
+            )
+
+            lesson_context_v2 = research_lesson_context(
+                DEFAULT_V2_LESSON_REGISTRY_DIR, candidate.competition
+            )
+        except Exception:  # noqa: BLE001 — fail-open
+            lesson_context_v2 = None
         _, message_path = build_t24_envelope_v2(
             run_id=run_id,
             workflow_id=workflow_id,
@@ -1583,6 +1597,7 @@ def delegate_t24_candidate(
             now=now,
             dispatch_id=dispatch_id,
             feature_snapshot=feature_snapshot_wiring,
+            lesson_context=lesson_context_v2,
         )
     else:
         _, message_path = build_t24_envelope(
@@ -2053,6 +2068,7 @@ def delegate_t24_candidate(
                 attempt=2,
                 dispatch_id=dispatch_id,
                 feature_snapshot=feature_snapshot_wiring,
+                lesson_context=lesson_context_v2,
             )
             # PR-C (#236, #249 R1 P0-1): the attempt-2 semantic-retry
             # round persists its OWN dispatch-scoped sidecar — a
