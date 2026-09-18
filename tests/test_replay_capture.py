@@ -1203,7 +1203,27 @@ class TestPR249R1Regressions:
         cap = _full_capture(
             store2, market_id="555", capture_level="exact"
         )
-        cap.safe_finalize()
+        # #236 PR-C3: exact now REQUIRES the gate-consumed state
+        # evidence — the post-gate builder binds it via
+        # mark_postgate_exact (one-way upgrade).
+        cap.mark_postgate_exact(
+            {
+                "schema_version": 1,
+                "stage": "post_gate",
+                "gate_consumed": True,
+                "commitment_recovery": False,
+                "orders_today": 0,
+                "circuit_breaker": {"ok": True},
+                "risk_caps": {
+                    "per_market_cap_usd": "10",
+                    "daily_originated_cap_usd": "50",
+                    "unresolved_cap_usd": "100",
+                },
+                "risk_decision": {"ok": True, "reasons": []},
+            }
+        )
+        result = cap.safe_finalize()
+        assert result.ok, [p.detail for p in result.problems]
         assert (
             store2.readiness(cap.bundle_id).level
             is ReadinessLevel.FULL_RESEARCH_REPLAY

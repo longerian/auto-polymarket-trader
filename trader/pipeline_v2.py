@@ -289,8 +289,9 @@ def run_v2_decision(
 
     # PR-C (#236): passive replay-bundle capture at decision-freeze
     # time (fail-open — capture NEVER blocks the trading path).
+    cap = None  # #236 PR-C3: begun capture; None until/unless assembly succeeds
     try:
-        from trader.replay.pipeline_hooks import capture_v2_decision_bundle
+        from trader.replay.pipeline_hooks import begin_v2_decision_capture
 
         def _m(mapping: dict) -> dict[str, str]:
             return {
@@ -307,7 +308,7 @@ def run_v2_decision(
         )
         _lineage = f"{research_run_id}:{market.market_id}"
         _zero = {"home": "0", "draw": "0", "away": "0"}
-        capture_v2_decision_bundle(
+        cap = begin_v2_decision_capture(
             research_run_id=research_run_id,
             market_id=market.market_id,
             lineage_key=_lineage,
@@ -332,15 +333,11 @@ def run_v2_decision(
             attempt=provenance.attempt,
             # #249 R1 P0-2 (option b, honest downgrade): the
             # strategy-identity roles below are hand-assembled at
-            # decision-freeze time, BEFORE the sizing/risk gates —
-            # they lack orders_today, live exposures, risk caps,
-            # recovery state and the real gate inputs. Such a bundle
-            # must NEVER classify FULL_STRATEGY_REPLAY; the manifest
-            # carries capture_level="assembled_partial" and the
-            # verifier downgrades it to PARTIAL. PR-C2 will move the
-            # capture mount past the gates and capture the exact
-            # consumed state (TODO #236).
-            capture_level="assembled_partial",
+            # decision-freeze time; #236 PR-C3 defers the finalize to
+            # the decision-path exit so the post-gate exact upgrade
+            # can bind the gate-consumed state when the gates ran.
+            # Without that evidence the bundle honestly stays
+            # capture_level=assembled_partial.
             research_json=research.model_dump_json().encode(),
             forecast_payload=__import__("json").dumps(
                 {
@@ -421,10 +418,11 @@ def run_v2_decision(
             # #236 PR-C2: the remaining Gate-0 roles are resolved
             # INSIDE the hook from durable evidence (delegation
             # receipt, raw producer response sidecar, feature
-            # snapshot evidence chain, envelope context manifest) —
-            # no further payload threading needed here. Deferred to
-            # PR-C3: post-gate capture_level=exact builder and
-            # producer-session retrieval bytes.
+            # snapshot evidence chain, envelope context manifest,
+            # producer-session retrieval bytes) — no further payload
+            # threading needed here. #236 PR-C3: the finalize is
+            # deferred to the decision-path exit (exact upgrade on
+            # gate-consumed paths).
         )
     except Exception:  # noqa: BLE001 — capture must never block trades
         import logging
@@ -452,8 +450,35 @@ def run_v2_decision(
                 "capture failure journal write failed (fail-open)"
             )
 
+    # #236 PR-C3: deferred finalize at the decision-path exit.
+    # fail-open like the begin hook; the exact upgrade happens only
+    # on gate-consumed paths (see _gate_state below).
+    def _finalize_capture(gate_state: dict | None = None) -> None:
+        if cap is None:
+            return
+        try:
+            from trader.replay.pipeline_hooks import (
+                finalize_v2_decision_capture,
+            )
+
+            finalize_v2_decision_capture(
+                cap,
+                runs_dir=Path(__file__).resolve().parent.parent / "runs",
+                research_run_id=research_run_id,
+                lineage_key=f"{research_run_id}:{market.market_id}",
+                market_id=market.market_id,
+                gate_state=gate_state,
+            )
+        except Exception:  # noqa: BLE001 — capture never blocks trades
+            import logging
+
+            logging.getLogger(__name__).exception(
+                "replay capture finalize failed (fail-open)"
+            )
+
     # 7. executable gate: no positive net edge -> no order, data kept
     if best is None:
+        _finalize_capture()
         return V2Decision(
             market_id=market.market_id,
             status="no_edge",
@@ -473,6 +498,7 @@ def run_v2_decision(
         tick_size=tick_size,
     )
     if sized is None:
+        _finalize_capture()
         return V2Decision(
             market_id=market.market_id,
             status="size_zero",
@@ -483,172 +509,238 @@ def run_v2_decision(
             decision_ts=decision_ts,
         )
 
-    # R10 (final review blocker): recovery-first retry. A retry of
-    # the SAME deterministic lineage whose canonical commitment is
-    # ALREADY on the books (commitment landed, Executed projection
-    # crashed) must NOT re-run the risk/count gates against itself —
-    # the existing commitment already consumed them, and re-evaluating
-    # would double-count the max_loss (amount-cap false block) and
-    # trip the 200/day breaker at the high-water mark. Existence +
-    # canonical paper identity are verified here; the FULL immutable
-    # content verification (and fail-closed drift rejection) stays in
-    # record_v2_paper_commitment. Only a DISTINCT new lineage walks
-    # the gates below.
-    from trader.paper_execution import existing_paper_order
-    from trader.strategy_versions import EDGE_SIZED_V2_ID_PREFIX
+    # #236 PR-C3 (P0-2): the exact gate-consumed state, serialized at
+    # the consumption point inside THIS synchronous decision call —
+    # only when this occurrence actually walked the gates (a
+    # commitment-recovery retry did NOT; its bundle honestly stays
+    # assembled_partial with the ORIGINAL lineage's bundle carrying
+    # the exact state).
+    def _gate_state(execution: dict | None = None) -> dict | None:
+        if _commitment_recovery:
+            return None
+        state = {
+            "schema_version": 1,
+            "stage": "post_gate",
+            "gate_consumed": True,
+            "commitment_recovery": False,
+            "orders_today": orders_today,
+            "circuit_breaker": {"ok": True, "generation": "edge_sized_v2"},
+            "risk_caps": {
+                "per_market_cap_usd": str(v2.per_market_cap_usd),
+                "daily_originated_cap_usd": str(
+                    v2.daily_originated_cap_usd
+                ),
+                "unresolved_cap_usd": str(v2.unresolved_cap_usd),
+            },
+            "risk_decision": {
+                "ok": bool(risk_decision.ok),
+                "reasons": list(risk_decision.reasons),
+            },
+            "selected_outcome": selected.value,
+            "net_edge": str(best.net_edge),
+            "equity": str(equity),
+            "sized_order": {
+                "size": str(sized.size),
+                "max_loss": str(sized.max_loss),
+                "p_trade": str(best.p_trade),
+                "entry_cost": str(best.entry_cost),
+            },
+        }
+        if execution is not None:
+            state["execution"] = execution
+        return state
 
-    lineage_key = f"{research_run_id}:{market.market_id}:{selected.value}"
-    _existing_order = existing_paper_order(
-        storage,
-        idempotency_key=f"{EDGE_SIZED_V2_ID_PREFIX}{lineage_key}",
-    )
-    if _existing_order is not None and (
-        _existing_order["status"] != "PAPER"
-        or not str(_existing_order["remote_order_id"] or "").startswith(
-            "paper-"
-        )
-    ):
-        raise V2PipelineError(
-            f"existing order for v2 lineage {lineage_key!r} is not a "
-            "canonical paper commitment (recovery verify failed)"
-        )
-    _commitment_recovery = _existing_order is not None
-    if not _commitment_recovery:
-        # R5 (PR #118 P1-3): the generation-scoped operational breaker
-        # REALLY guards the v2 paper book — order count is not an economic
-        # gate (risk_v2 below owns that), it is the runaway kill switch:
-        # duplicate submissions / scheduler loops / strategy explosion
-        # fail CLOSED with a durable diagnostic.
-        from trader.risk_v2 import (
-            check_order_circuit_breaker,
-            generation_order_count,
-        )
+    # #236 PR-C3: the gates below consume real risk state — any
+    # crash still finalizes the capture (honest assembled_partial)
+    # before re-raising; no decision loses its bundle to a gate
+    # exception, and capture never blocks the trading path.
+    try:
+        # R10 (final review blocker): recovery-first retry. A retry of
+        # the SAME deterministic lineage whose canonical commitment is
+        # ALREADY on the books (commitment landed, Executed projection
+        # crashed) must NOT re-run the risk/count gates against itself —
+        # the existing commitment already consumed them, and re-evaluating
+        # would double-count the max_loss (amount-cap false block) and
+        # trip the 200/day breaker at the high-water mark. Existence +
+        # canonical paper identity are verified here; the FULL immutable
+        # content verification (and fail-closed drift rejection) stays in
+        # record_v2_paper_commitment. Only a DISTINCT new lineage walks
+        # the gates below.
+        from trader.paper_execution import existing_paper_order
+        from trader.strategy_versions import EDGE_SIZED_V2_ID_PREFIX
 
-        orders_today = generation_order_count(
+        lineage_key = f"{research_run_id}:{market.market_id}:{selected.value}"
+        _existing_order = existing_paper_order(
             storage,
-            decision_ts.date(),
-            generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+            idempotency_key=f"{EDGE_SIZED_V2_ID_PREFIX}{lineage_key}",
         )
-        breaker_ok, breaker_reason = check_order_circuit_breaker(
-            "paper", orders_today=orders_today
-        )
-        if not breaker_ok:
-            try:
-                storage.record_audit(
-                    "order_circuit_breaker",
-                    {
-                        "book": "edge_sized_v2_paper",
-                        "orders_today": orders_today,
-                        "reason": breaker_reason,
-                    },
-                    decision_ts,
-                )
-            except Exception:  # noqa: BLE001 — diagnostic best-effort
-                pass
+        if _existing_order is not None and (
+            _existing_order["status"] != "PAPER"
+            or not str(_existing_order["remote_order_id"] or "").startswith(
+                "paper-"
+            )
+        ):
             raise V2PipelineError(
-                "v2 paper book operational circuit breaker fail-closed: "
-                f"{breaker_reason}"
+                f"existing order for v2 lineage {lineage_key!r} is not a "
+                "canonical paper commitment (recovery verify failed)"
+            )
+        _commitment_recovery = _existing_order is not None
+        if not _commitment_recovery:
+            # R5 (PR #118 P1-3): the generation-scoped operational breaker
+            # REALLY guards the v2 paper book — order count is not an economic
+            # gate (risk_v2 below owns that), it is the runaway kill switch:
+            # duplicate submissions / scheduler loops / strategy explosion
+            # fail CLOSED with a durable diagnostic.
+            from trader.risk_v2 import (
+                check_order_circuit_breaker,
+                generation_order_count,
             )
 
-        # 9. risk v2 hard gate (fail-closed, pre-submit authority).
-        #    R4: the evaluation is GENERATION-SCOPED — only EDGE_SIZED_V2
-        #    commitments consume the v2 challenger book, so the v1/v2
-        #    head-to-head can never depend on execution order.
-        caps = RiskCapsV2(
-            per_market_cap_usd=v2.per_market_cap_usd,
-            daily_originated_cap_usd=v2.daily_originated_cap_usd,
-            unresolved_cap_usd=v2.unresolved_cap_usd,
-        )
-        risk_decision = evaluate_risk_v2(
-            storage,
-            market_id=market.market_id,
-            proposed_max_loss=sized.max_loss,
-            day=decision_ts.date(),
-            caps=caps,
-            generation=ImplementationGeneration.EDGE_SIZED_V2.value,
-        )
-        if not risk_decision.ok:
-            return V2Decision(
+            orders_today = generation_order_count(
+                storage,
+                decision_ts.date(),
+                generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+            )
+            breaker_ok, breaker_reason = check_order_circuit_breaker(
+                "paper", orders_today=orders_today
+            )
+            if not breaker_ok:
+                try:
+                    storage.record_audit(
+                        "order_circuit_breaker",
+                        {
+                            "book": "edge_sized_v2_paper",
+                            "orders_today": orders_today,
+                            "reason": breaker_reason,
+                        },
+                        decision_ts,
+                    )
+                except Exception:  # noqa: BLE001 — diagnostic best-effort
+                    pass
+                raise V2PipelineError(
+                    "v2 paper book operational circuit breaker fail-closed: "
+                    f"{breaker_reason}"
+                )
+
+            # 9. risk v2 hard gate (fail-closed, pre-submit authority).
+            #    R4: the evaluation is GENERATION-SCOPED — only EDGE_SIZED_V2
+            #    commitments consume the v2 challenger book, so the v1/v2
+            #    head-to-head can never depend on execution order.
+            caps = RiskCapsV2(
+                per_market_cap_usd=v2.per_market_cap_usd,
+                daily_originated_cap_usd=v2.daily_originated_cap_usd,
+                unresolved_cap_usd=v2.unresolved_cap_usd,
+            )
+            risk_decision = evaluate_risk_v2(
+                storage,
                 market_id=market.market_id,
-                status="risk_blocked",
-                selected_outcome=selected.value,
-                reasons=risk_decision.reasons,
-                net_edge=best.net_edge,
-                size=sized.size,
-                max_loss=sized.max_loss,
-                forecast_id=forecast_id,
-                decision_ts=decision_ts,
+                proposed_max_loss=sized.max_loss,
+                day=decision_ts.date(),
+                caps=caps,
+                generation=ImplementationGeneration.EDGE_SIZED_V2.value,
             )
+            if not risk_decision.ok:
+                _finalize_capture(_gate_state())
+                return V2Decision(
+                    market_id=market.market_id,
+                    status="risk_blocked",
+                    selected_outcome=selected.value,
+                    reasons=risk_decision.reasons,
+                    net_edge=best.net_edge,
+                    size=sized.size,
+                    max_loss=sized.max_loss,
+                    forecast_id=forecast_id,
+                    decision_ts=decision_ts,
+                )
 
-    # 10. v2 paper execution — SAME-CALIBER semantics as the v1
-    # paper path (R4): the fill is the executable best ask observed
-    # at decision time and the fee is computed by the SHARED
-    # platform-fee model (``trader.fees.platform_fee``) from the
-    # config-declared descriptor — never a hand-assumed fee=0. The
-    # paper fill is projected into the executed ledger ONLY AFTER the
-    # canonical commitment lands: an authority write failure must
-    # never leave an "executed" analysis row without its order.
-    fill_price = best.best_ask
-    paper_fee = platform_fee(
-        PlatformFeeDescriptor(
-            rate=v2.paper_fee_rate,
-            exponent=v2.paper_fee_exponent,
-            taker_only=v2.paper_fee_taker_only,
-        ),
-        price=fill_price,
-        shares=sized.size,
-        liquidity_role="taker",
-    )
-    # R2 (PR #118 P0-3): single risk SSOT — the paper execution ALSO
-    # lands a canonical strategy/order/risk commitment (with the
-    # REGISTERED EDGE_SIZED_V2 generation) in trader.db, which is
-    # exactly what the generation-scoped risk_v2 authority reads.
-    # Without this, consecutive v2 orders would be invisible to each
-    # other and the caps could be pierced. The ledgers.db rows stay
-    # as an analysis projection.
-    storage.record_v2_paper_commitment(
-        market=market,
-        research_payload_json=research.model_dump_json(),
-        market_id=market.market_id,
-        research_run_id=research_run_id,
-        lineage_key=lineage_key,
-        decision_ts=decision_ts,
-        snapshot_ts=join.snapshot_ts,
-        outcome=selected.value,
-        size=sized.size,
-        entry_cost=best.entry_cost,
-        net_edge=best.net_edge,
-        max_loss=sized.max_loss,
-        fill_price=fill_price,
-        fee=paper_fee,
-        snapshot_id=snapshot_id,
-        research_lineage_id=research_lineage_id,
-    )
-    executed_id = ledgers.record_executed(
-        market_id=market.market_id,
-        decision_ts=decision_ts,
-        snapshot_ts=join.snapshot_ts,
-        snapshot_id=snapshot_id,
-        lineage_key=lineage_key,
-        outcome=selected.value,
-        planned_entry_cost=best.entry_cost,
-        net_edge=best.net_edge,
-        size=sized.size,
-        fill_price=fill_price,
-        fee=paper_fee,
-    )
-    return V2Decision(
-        market_id=market.market_id,
-        status="paper_order",
-        selected_outcome=selected.value,
-        reasons=(),
-        net_edge=best.net_edge,
-        size=sized.size,
-        max_loss=sized.max_loss,
-        forecast_id=forecast_id,
-        executed_id=executed_id,
-        decision_ts=decision_ts,
-    )
+        # 10. v2 paper execution — SAME-CALIBER semantics as the v1
+        # paper path (R4): the fill is the executable best ask observed
+        # at decision time and the fee is computed by the SHARED
+        # platform-fee model (``trader.fees.platform_fee``) from the
+        # config-declared descriptor — never a hand-assumed fee=0. The
+        # paper fill is projected into the executed ledger ONLY AFTER the
+        # canonical commitment lands: an authority write failure must
+        # never leave an "executed" analysis row without its order.
+        fill_price = best.best_ask
+        paper_fee = platform_fee(
+            PlatformFeeDescriptor(
+                rate=v2.paper_fee_rate,
+                exponent=v2.paper_fee_exponent,
+                taker_only=v2.paper_fee_taker_only,
+            ),
+            price=fill_price,
+            shares=sized.size,
+            liquidity_role="taker",
+        )
+        # R2 (PR #118 P0-3): single risk SSOT — the paper execution ALSO
+        # lands a canonical strategy/order/risk commitment (with the
+        # REGISTERED EDGE_SIZED_V2 generation) in trader.db, which is
+        # exactly what the generation-scoped risk_v2 authority reads.
+        # Without this, consecutive v2 orders would be invisible to each
+        # other and the caps could be pierced. The ledgers.db rows stay
+        # as an analysis projection.
+        storage.record_v2_paper_commitment(
+            market=market,
+            research_payload_json=research.model_dump_json(),
+            market_id=market.market_id,
+            research_run_id=research_run_id,
+            lineage_key=lineage_key,
+            decision_ts=decision_ts,
+            snapshot_ts=join.snapshot_ts,
+            outcome=selected.value,
+            size=sized.size,
+            entry_cost=best.entry_cost,
+            net_edge=best.net_edge,
+            max_loss=sized.max_loss,
+            fill_price=fill_price,
+            fee=paper_fee,
+            snapshot_id=snapshot_id,
+            research_lineage_id=research_lineage_id,
+        )
+        executed_id = ledgers.record_executed(
+            market_id=market.market_id,
+            decision_ts=decision_ts,
+            snapshot_ts=join.snapshot_ts,
+            snapshot_id=snapshot_id,
+            lineage_key=lineage_key,
+            outcome=selected.value,
+            planned_entry_cost=best.entry_cost,
+            net_edge=best.net_edge,
+            size=sized.size,
+            fill_price=fill_price,
+            fee=paper_fee,
+        )
+        _finalize_capture(
+            _gate_state(
+                {
+                    "fill_price": str(fill_price),
+                    "fee": str(paper_fee),
+                    "size": str(sized.size),
+                    "max_loss": str(sized.max_loss),
+                    "executed_id": executed_id,
+                    "lineage_key": lineage_key,
+                }
+            )
+        )
+        return V2Decision(
+            market_id=market.market_id,
+            status="paper_order",
+            selected_outcome=selected.value,
+            reasons=(),
+            net_edge=best.net_edge,
+            size=sized.size,
+            max_loss=sized.max_loss,
+            forecast_id=forecast_id,
+            executed_id=executed_id,
+            decision_ts=decision_ts,
+        )
+    except Exception:
+        # honest degrade: the gates crashed mid-consumption — the
+        # bundle is finalized assembled_partial (never a fake exact)
+        # and the original exception propagates untouched.
+        _finalize_capture()
+        raise
+
 
 
 def settle_v2_market(
