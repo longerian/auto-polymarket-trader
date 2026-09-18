@@ -13,14 +13,17 @@
        (receipt→envelope input_ref→warehouse 行内 payload_json+payload_hash，
         附「错 hash → journal 拒绝」篡改演示)
   MP4  context_manifest 独立证据  (inputs/context-manifest/，不计 retrieval_refs)
-  MP5  retrieval content 语义     (空 manifest 不翻转 has_retrieval_content)
+  MP5  retrieval content 语义     (生产同构检索字节入包，retrieval_refs 非空；
+                                   references-only context_manifest 仍不翻转
+                                   has_retrieval_content)
 
 外加：settlement label 追加 + 哈希链验证 + bundle 字节不变断言。
 
-PR-C3 扩展位：retrieval 生产端字节捕获（``capture_retrieval`` 挂载点）
-——见 :func:`_capture_retrieval_extension_point`。该挂载点入库后，
-在此处一键补验（把 readiness 语义检查从「空 manifest 不翻转」升级为
-「捕获字节入包 + manifest.retrieval_refs 非空」）。
+PR-C3 扩展位（已随 #236 PR-C3 接线）：retrieval 生产端字节捕获
+（``capture_retrieval`` 挂载点，生产端 ``persist_retrieval_capture``）
+——见 :func:`_capture_retrieval_extension_point`。canary 预写生产同构
+sidecar 检索 blob，把 readiness 语义检查从「空 manifest 不翻转」升级为
+「捕获字节入包 + manifest.retrieval_refs 非空 + 不再报告缺检索内容」。
 
 安全护栏（fail-closed）：
   * 所有写入路径必须落在 ``<prefix>`` 命名空间内（runs/<prefix>-*/，
@@ -96,17 +99,58 @@ class CanaryNamespaceError(RuntimeError):
     """写入路径逃逸出 canary 命名空间 — fail-closed 拒绝。"""
 
 
-def _capture_retrieval_extension_point() -> None:
+def _capture_retrieval_extension_point(
+    self: CanaryWiring, sidecar_dir: Path
+) -> Path | None:
     """PR-C3 retrieval 生产端字节捕获扩展位（issue #263 / #236）.
 
-    ``capture_retrieval`` 挂载点入库后，在 :func:`run_canary` 的 MP5
-    段落替换当前的「空 manifest 语义」检查：届时 canary 应携带真实
-    捕获的检索字节（sidecar → bundle ``inputs/retrieval/``），验证
-    manifest.retrieval_refs 非空且 hash 绑定，readiness 不再因缺检索
-    内容而降级。当前实现保留该检查的语义边界（空 manifest 不翻转
-    has_retrieval_content），确保扩展位接入时行为差异可被立即观测。
+    ``capture_retrieval`` 挂载点已随 #236 PR-C3 入库（生产端
+    :func:`persist_retrieval_capture` 在 dispatch 返回时冻结专家
+    session 的检索字节，bundle 端在 begin_v2_decision_capture 里把
+    sidecar ``retrieval/`` 下的内容寻址 blob 绑定为
+    ``inputs/context/`` + ``retrieval_refs``）。canary 在此补验：
+    按**生产同构布局**预写一个合成检索 blob（每 digest 独占子目录
+    ``retrieval/<sha>/<sha>.bin`` + 同目录 ``<sha>.json`` meta，
+    #236 PR-C3 review P1-1 的多 blob 布局），随后真实走
+    capture_v2_decision_bundle
+    解析链，验证 retrieval_refs 非空、hash 绑定、readiness 不再因
+    缺检索内容降级（见 MP4/MP5 检查）。
+
+    护栏语义不放松：references-only 的 context_manifest 仍不计入
+    retrieval_refs（见 MP4 检查）——只有真实捕获字节才能翻转
+    has_retrieval_content。
     """
-    return None
+    import hashlib
+
+    content = f"canary-retrieval-bytes-{self.prefix}".encode()
+    digest = hashlib.sha256(content).hexdigest()
+    ret_dir = sidecar_dir / "retrieval" / digest
+    self.guard_write(ret_dir)
+    if self.dry_run:
+        self.planned.extend(
+            [("write", ret_dir / f"{digest}.bin"),
+             ("write", ret_dir / f"{digest}.json")]
+        )
+        return None
+    ret_dir.mkdir(parents=True, exist_ok=True)
+    (ret_dir / f"{digest}.bin").write_bytes(content)
+    (ret_dir / f"{digest}.json").write_text(
+        json.dumps(
+            {
+                "tool": "web_search",
+                "query": f"{self.prefix} synthetic retrieval",
+                "url": None,
+                "fetched_at": DECISION_AT,
+                "dispatch_id": self.dispatch,
+                "attempt": 1,
+                "sha256": digest,
+                "bytes": len(content),
+            },
+            sort_keys=True,
+        ),
+        encoding="utf-8",
+    )
+    return ret_dir / f"{digest}.bin"
 
 
 class CanaryWiring:
@@ -670,6 +714,9 @@ class CanaryWiring:
             str(d1),
             [str(d1)],
         )
+        # PR-C3 扩展位接线：生产同构的合成检索 blob，随 sidecar 进入
+        # capture_v2_decision_bundle 的 retrieval 解析链（见 MP5）。
+        _ret_blob = _capture_retrieval_extension_point(self, d1)
 
         # ===== MP3+MP4+MP5: capture_v2_decision_bundle 走真实解析链 =====
         bundle_root = data / "replay-bundles" / self.bundle_id
@@ -722,7 +769,8 @@ class CanaryWiring:
             evidence=[str(fs_path)],
         )
 
-        # MP4: context_manifest 独立证据，不计 retrieval_refs
+        # MP4: context_manifest 独立证据，不计 retrieval_refs（护栏不
+        # 放松：references-only manifest 永不翻转 has_retrieval_content）
         cm_files = [
             f for f in manifest.files if f.path.startswith("inputs/context-manifest/")
         ]
@@ -733,9 +781,12 @@ class CanaryWiring:
             [str(bundle_root / cm_files[0].path)] if cm_files else [],
         )
         self.check(
-            "MP4 manifest.retrieval_refs 不含 context-manifest (空 manifest 不翻转)",
-            manifest.retrieval_refs == []
-            and not [f for f in manifest.files if f.path.startswith("inputs/context/")],
+            "MP4 manifest.retrieval_refs 不含 context-manifest (references-only 不计入)",  # noqa: E501
+            all(
+                "context-manifest" not in (r.path or "")
+                for r in manifest.retrieval_refs
+            ),
+            f"retrieval_refs={len(manifest.retrieval_refs)}",
         )
 
         # delegation receipt + raw response 入包
@@ -749,8 +800,17 @@ class CanaryWiring:
             "outputs/raw-producer-response.bin" in files_p,
         )
 
-        # MP5: retrieval 语义（PR-C3 扩展位：capture_retrieval 入库后升级此检查）
-        _capture_retrieval_extension_point()
+        # MP5: retrieval 语义（PR-C3 扩展位已接线：生产同构检索字节入包）
+        ctx_files = [
+            f for f in manifest.files if f.path.startswith("inputs/context/")
+        ]
+        self.check(
+            "MP5 检索字节入包 inputs/context/ + retrieval_refs 非空",
+            len(manifest.retrieval_refs) >= 1
+            and len(ctx_files) >= 2,  # blob + 描述 json
+            f"retrieval_refs={len(manifest.retrieval_refs)} ctx_files={len(ctx_files)}",
+            [str(bundle_root / f.path) for f in ctx_files[:2]],
+        )
         cls = store.readiness(self.bundle_id)
         self.check(
             "MP5 readiness assembled_partial 不达 FULL",
@@ -758,8 +818,11 @@ class CanaryWiring:
             f"level={cls.level.value}",
         )
         self.check(
-            "MP5 缺检索内容仍被如实报告",
-            any("retrieval" in str(r) for r in getattr(cls, "reasons", ()) or ()),
+            "MP5 捕获字节后不再报告缺检索内容",
+            not any(
+                "missing_retrieval_content" in str(r)
+                for r in getattr(cls, "reasons", ()) or ()
+            ),
             str(cls),
         )
 

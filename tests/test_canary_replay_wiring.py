@@ -200,16 +200,26 @@ def test_settlement_label_hash_chain_and_bundle_immutable(full_run):
 
 
 def test_retrieval_semantics_preserved(full_run):
-    _, results, *_ = full_run
+    wiring, results, runs_dir, data_dir, _db = full_run
     assert _by_name(
         results, "MP4 context_manifest 独立证据落 inputs/context-manifest/"
     ).ok
     assert _by_name(
         results,
-        "MP4 manifest.retrieval_refs 不含 context-manifest (空 manifest 不翻转)",
+        "MP4 manifest.retrieval_refs 不含 context-manifest (references-only 不计入)",
+    ).ok
+    # #236 PR-C3：canary 携带生产同构检索字节 → retrieval_refs 非空、
+    # inputs/context/ 绑定、readiness 不再报告缺检索内容；
+    # assembled_partial 仍不达 FULL（诚实降级语义不放松）。
+    assert _by_name(
+        results, "MP5 检索字节入包 inputs/context/ + retrieval_refs 非空"
     ).ok
     assert _by_name(results, "MP5 readiness assembled_partial 不达 FULL").ok
-    assert _by_name(results, "MP5 缺检索内容仍被如实报告").ok
+    assert _by_name(results, "MP5 捕获字节后不再报告缺检索内容").ok
+    bundle_ctx = (
+        data_dir / "replay-bundles" / wiring.bundle_id / "inputs" / "context"
+    )
+    assert any(bundle_ctx.rglob("*.bin")), "检索 blob 应入包"
 
 
 # ---------- P2-1: guard_write 白名单收窄 ----------

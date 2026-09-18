@@ -59,6 +59,12 @@ from trader.replay.contract import (
 
 logger = logging.getLogger(__name__)
 
+#: reason-code label reused by the gate-state invariant (kept in
+#: sync with ``readiness.GATE_STATE_MISSING_FOR_EXACT``; imported
+#: lazily-free literal to avoid a module-level cycle — the SSOT
+#: remains ``trader.replay.readiness``).
+GATE_STATE_MISSING_FOR_EXACT_LABEL = "gate_state_missing_for_exact"
+
 #: Sub-directory (inside the store root, OUTSIDE ``bundles/``-style
 #: bundle dirs) holding the per-bundle settlement label chains.
 LABELS_DIRNAME = ".labels"
@@ -398,6 +404,78 @@ class DecisionTimeCapture:
             return False
         return True
 
+    def capture_gate_state(self, payload: bytes) -> bool:
+        """Freeze the exact gate-consumed state (post-gate builder).
+
+        #236 PR-C3 (P0-2): the post-gate exact builder captures the
+        exact sizing/risk-gate state the decision actually consumed
+        (orders_today, risk caps, exposures, breaker / risk-gate
+        outcomes, commitment-recovery flag, sized order) at the
+        decision-path exit point — the values are serialized at the
+        consumption point inside the SAME synchronous decision call,
+        never re-derived after the fact (the #259 R1 P1-3 lesson:
+        reconstruction must never impersonate decision-time capture).
+        ``capture_level=exact`` is only legal with this evidence
+        bound (see :meth:`mark_postgate_exact` and the contract-level
+        ``inputs/gate-state.json`` verification).
+        """
+        if not payload:
+            # journal-only refusal (#236 PR-C3): the caller (the
+            # finalize wrapper) journals ``gate_state_missing_for_exact``;
+            # recording a FATAL problem here would lose the whole bundle
+            # over a degradable capture gap — the honest degradation is
+            # "stays assembled_partial", never "no bundle at all".
+            return False
+        if not self._put("inputs/gate-state.json", payload):
+            return False
+        self._gate_state_captured = True
+        return True
+
+    def mark_postgate_exact(
+        self, gate_state: dict[str, Any] | bytes
+    ) -> bool:
+        """One-way upgrade to ``capture_level=exact`` (post-gate).
+
+        Requires the gate-consumed state evidence; without it the
+        capture stays ``assembled_partial`` (honest degradation — a
+        fake FULL is never published). One-way: once exact, always
+        exact (and the gate-state bytes are write-once like every
+        other artifact).
+        """
+        if self._finalized:
+            self._record(
+                "evidence_binding_failed",
+                "mark_postgate_exact after finalize",
+            )
+            return False
+        payload = (
+            gate_state
+            if isinstance(gate_state, bytes)
+            else json.dumps(gate_state, sort_keys=True).encode()
+        )
+        # #236 PR-C3 review P2: validate the payload structure with
+        # the SAME SSOT validator the verify leg uses BEFORE switching
+        # the capture to exact — a non-empty but malformed gate-state
+        # (wrong shape / missing the fields the gates consumed) must
+        # degrade honestly to assembled_partial + journal (via the
+        # finalize wrapper's gate_state_missing_for_exact), NEVER
+        # sink the whole bundle at verify time. Nothing is written
+        # and no problem is recorded here: recording would make the
+        # strict finalize fatal and lose the bundle over a degradable
+        # capture gap.
+        from trader.replay.contract import validate_gate_state_payload
+
+        if validate_gate_state_payload(payload):
+            logger.warning(
+                "mark_postgate_exact: malformed gate-state refused — "
+                "bundle stays assembled_partial (#236 PR-C3 P2)"
+            )
+            return False
+        if not self.capture_gate_state(payload):
+            return False
+        self._manifest_kwargs["capture_level"] = "exact"
+        return True
+
     def capture_context_manifest(self, content: bytes) -> bool:
         """Freeze the envelope's context manifest (references-only).
 
@@ -552,6 +630,24 @@ class DecisionTimeCapture:
         need_bytes(
             "outputs/counterfactuals.json", "missing_counterfactual_rows"
         )
+        # #236 PR-C3: ``capture_level=exact`` is only legal with the
+        # gate-consumed state evidence bound — fail-closed at strict
+        # finalize (safe_finalize journals
+        # ``gate_state_missing_for_exact`` and the bundle either
+        # degrades honestly or is not published).
+        if self._manifest_kwargs["capture_level"] == "exact" and not getattr(
+            self, "_gate_state_captured", False
+        ):
+            problems.append(
+                CaptureProblem(
+                    reason_code=GATE_STATE_MISSING_FOR_EXACT_LABEL,
+                    detail=(
+                        "capture_level=exact requires the gate-consumed "
+                        "state evidence (inputs/gate-state.json) — "
+                        "refusing to publish a fake FULL (#236 PR-C3)"
+                    ),
+                )
+            )
         return problems
 
     def _build_manifest(self) -> ReplayBundleManifestV1:
@@ -681,6 +777,7 @@ class DecisionTimeCapture:
                 "missing_model_provenance",
                 "missing_counterfactual_rows",
                 "hash_mismatch",
+                GATE_STATE_MISSING_FOR_EXACT_LABEL,
             ):
                 if candidate_code in detail:
                     code = candidate_code

@@ -115,6 +115,22 @@ DELEGATION_RECEIPT_NOT_FOUND = "delegation_receipt_not_found"
 #: warehouse hash disagrees with the envelope's input_ref hash.
 FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED = "feature_snapshot_evidence_unresolved"
 
+# -- added by the PR #236 PR-C3 wiring (post-gate exact builder +
+#    producer-session retrieval capture) --
+#: Journal-only: the producer-session retrieval sidecar could not be
+#: captured (session index unresolvable / event stream unreadable /
+#: no matching attempt sidecar). Fail-open: the decision proceeds and
+#: readiness honestly keeps reporting ``missing_retrieval_content``.
+RETRIEVAL_CAPTURE_FAILED = "retrieval_capture_failed"
+#: Journal-only: one retrieval blob was skipped (oversize beyond the
+#: per-blob cap or secret-pattern refusal) — the bundle binds every
+#: remaining blob; the gap is journaled, never silently dropped.
+RETRIEVAL_CAPTURE_DEGRADED = "retrieval_capture_degraded"
+#: Journal-only: a post-gate ``capture_level=exact`` upgrade was
+#: attempted without the gate-consumed state evidence — the bundle
+#: honestly stays ``assembled_partial`` (never a fake FULL).
+GATE_STATE_MISSING_FOR_EXACT = "gate_state_missing_for_exact"
+
 JOURNAL_REASON_CODES: frozenset[str] = frozenset(
     {
         DISPATCH_CAPTURE_DIR_NOT_FOUND,
@@ -123,6 +139,9 @@ JOURNAL_REASON_CODES: frozenset[str] = frozenset(
         RAW_PRODUCER_RESPONSE_DEGRADED,
         DELEGATION_RECEIPT_NOT_FOUND,
         FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
+        RETRIEVAL_CAPTURE_FAILED,
+        RETRIEVAL_CAPTURE_DEGRADED,
+        GATE_STATE_MISSING_FOR_EXACT,
     }
 )
 

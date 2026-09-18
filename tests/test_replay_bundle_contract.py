@@ -55,6 +55,37 @@ FEATURE_SNAPSHOT_BYTES = football_canonical_json(
     _FEATURE_SNAPSHOT.model_dump(mode="json")
 ).encode()
 
+#: #236 PR-C3: the post-gate exact builder's gate-consumed state
+#: (models what ``run_v2_decision`` serializes at the gate exit).
+GATE_STATE_PAYLOAD = {
+    "schema_version": 1,
+    "stage": "post_gate",
+    "gate_consumed": True,
+    "commitment_recovery": False,
+    "orders_today": 0,
+    "circuit_breaker": {"ok": True, "generation": "edge_sized_v2"},
+    "risk_caps": {
+        "per_market_cap_usd": "10",
+        "daily_originated_cap_usd": "50",
+        "unresolved_cap_usd": "100",
+    },
+    "risk_decision": {"ok": True, "reasons": []},
+    "risk_exposure": {
+        "market_used": "0",
+        "daily_used": "0",
+        "unresolved_used": "0",
+    },
+    "selected_outcome": "home",
+    "net_edge": "0.02",
+    "equity": "1000",
+    "sized_order": {
+        "size": "10",
+        "max_loss": "4",
+        "p_trade": "0.55",
+        "entry_cost": "0.45",
+    },
+}
+
 FORECAST_PAYLOAD = {
     "market_id": "4158960",
     "snapshot_id": 101407,
@@ -185,6 +216,7 @@ def _manifest(bundle_id="mkt-4158960-T24-0001", **overrides):
             {"path": "inputs/account-risk-snapshot.json", "bytes": 0, "sha256": None},
             {"path": "outputs/validated-research.json", "bytes": 0, "sha256": None},
             {"path": "inputs/context/evidence-1.bin", "bytes": 0, "sha256": None},
+            _file("inputs/gate-state.json"),
             _file("outputs/forecast.json"),
             _file("outputs/counterfactuals.json"),
         ],
@@ -264,6 +296,9 @@ def bundle_files():
         "inputs/account-risk-snapshot.json": b'{"bankroll": "1000"}',
         "outputs/validated-research.json": b'{"forecast_probabilities": {}}',
         "inputs/context/evidence-1.bin": b"FROZEN WEB EVIDENCE",
+        # #236 PR-C3: exact manifests must bind the gate-consumed
+        # state evidence (fixture models the post-gate builder).
+        "inputs/gate-state.json": json.dumps(GATE_STATE_PAYLOAD).encode(),
         "outputs/forecast.json": _forecast_bytes(),
         "outputs/counterfactuals.json": _cf_bytes(),
     }

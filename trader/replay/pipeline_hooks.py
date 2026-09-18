@@ -68,10 +68,14 @@ from trader.replay.capture import (
 from trader.replay.contract import BundleStore, sha256_bytes
 from trader.replay.readiness import (
     ALL_REASON_CODES,
+    CAPTURE_HOOK_EXCEPTION,
     DELEGATION_RECEIPT_NOT_FOUND,
     DISPATCH_CAPTURE_CONFLICT,
     FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
+    GATE_STATE_MISSING_FOR_EXACT,
     RAW_PRODUCER_RESPONSE_DEGRADED,
+    RETRIEVAL_CAPTURE_DEGRADED,
+    RETRIEVAL_CAPTURE_FAILED,
 )
 
 logger = logging.getLogger(__name__)
@@ -668,6 +672,263 @@ def persist_raw_producer_response(
 
 
 # ----------------------------------------------------------------------
+# 1c. producer-session retrieval capture (#236 PR-C3 Gate-0 mount
+#     point — the capture_retrieval producer side)
+# ----------------------------------------------------------------------
+
+#: Session tools whose results constitute producer retrieval content
+#: (issue #236 §2.3). Everything else (exec/read/...) is NOT retrieval
+#: evidence and is never captured through this mount point.
+RETRIEVAL_TOOLS = frozenset(
+    {"web_search", "web_fetch", "tavily_search", "tavily_extract"}
+)
+#: Per-blob ceiling for one frozen retrieval payload — mirroring the
+#: raw-producer-response cap, an oversize blob is SKIPPED with a
+#: journaled degradation (never silently truncated).
+RETRIEVAL_MAX_BYTES = 512 * 1024
+
+
+def extract_retrieval_events(session_file: Path) -> list[dict[str, Any]]:
+    """Extract the retrieval tool results from a specialist session.
+
+    The producer (polymarket-specialist OpenClaw agent) performs its
+    web research inside the dispatch-scoped session; the session
+    event stream records every ``toolCall`` (query/url arguments)
+    and the matching ``toolResult`` (the payload that actually
+    entered the producer context). This parser pairs them by
+    ``toolCallId`` and returns one record per retrieval result:
+    ``{tool, query, url, fetched_at, content}`` — the EXACT bytes
+    the producer consumed, never a re-fetch.
+    """
+    calls: dict[str, tuple[str, dict[str, Any]]] = {}
+    events: list[dict[str, Any]] = []
+    for line in Path(session_file).read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(event, dict) or event.get("type") != "message":
+            continue
+        message = event.get("message")
+        if not isinstance(message, dict):
+            continue
+        ts = event.get("timestamp")
+        if message.get("role") == "assistant":
+            for part in message.get("content") or []:
+                if (
+                    isinstance(part, dict)
+                    and part.get("type") == "toolCall"
+                    and part.get("name") in RETRIEVAL_TOOLS
+                ):
+                    args = (
+                        part.get("arguments")
+                        if isinstance(part.get("arguments"), dict)
+                        else {}
+                    )
+                    calls[str(part.get("id"))] = (str(part.get("name")), args)
+        elif message.get("role") == "toolResult":
+            name = message.get("toolName")
+            if name not in RETRIEVAL_TOOLS:
+                continue
+            texts = [
+                str(part.get("text"))
+                for part in (message.get("content") or [])
+                if isinstance(part, dict)
+                and part.get("type") == "text"
+                and part.get("text")
+            ]
+            if not texts:
+                continue
+            tool, args = calls.get(
+                str(message.get("toolCallId")), (str(name), {})
+            )
+            events.append(
+                {
+                    "tool": tool,
+                    "query": args.get("query"),
+                    "url": args.get("url"),
+                    "fetched_at": ts,
+                    "content": "\n".join(texts).encode("utf-8"),
+                }
+            )
+    return events
+
+
+def persist_retrieval_capture(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    dispatch_id: str,
+    attempt: int,
+    session_key: str,
+    sessions_root: str | Path | None = None,
+) -> list[Path] | None:
+    """Write-once freeze of the producer-session retrieval bytes.
+
+    #236 PR-C3 Gate-0 mount point (capture_retrieval producer side):
+    right after the specialist spawn returns, the dispatch-scoped
+    session event stream is resolved (same session-key → sessionId
+    index discipline as ``k3_route_proof``) and every retrieval tool
+    result is persisted content-addressed under the SAME
+    ``dispatch_id + attempt`` sidecar scope as the envelope/prompt
+    triple (``retrieval/<sha256>.bin`` + ``<sha256>.json`` meta with
+    query/url/tool/fetched_at).
+
+    Fail-open like every capture hook (a failure journals
+    ``retrieval_capture_failed`` and NEVER blocks the dispatch); the
+    decision-side bundle assembler later binds the blobs via
+    ``DecisionTimeCapture.capture_retrieval`` so readiness's
+    ``has_retrieval_content`` reflects real producer-context bytes.
+
+    Semantic boundary (declared in the PR body): retrieval bytes are
+    PRODUCER RESEARCH INPUTS — they may legitimately quote price-ish
+    web content the specialist fetched; the market-blind contract
+    guards the PARENT research/decision composition against
+    market-price exposure pre-decision and is untouched here.
+    """
+    from trader.k3_route_proof import resolve_session_file
+
+    resolved = resolve_session_file(session_key, sessions_root)
+    if resolved is None:
+        _fail_open(
+            record_capture_failure,
+            runs_dir=Path(runs_dir),
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=f"{run_id}:{task_id}",
+            market_id=task_id,
+            reason_code=RETRIEVAL_CAPTURE_FAILED,
+            detail=(
+                f"session {session_key!r} unresolvable in the OpenClaw "
+                "session index — retrieval bytes not captured"
+            ),
+        )
+        return None
+    session_file, _session_id, _matched = resolved
+    try:
+        events = extract_retrieval_events(session_file)
+    except OSError as exc:
+        _fail_open(
+            record_capture_failure,
+            runs_dir=Path(runs_dir),
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=f"{run_id}:{task_id}",
+            market_id=task_id,
+            reason_code=RETRIEVAL_CAPTURE_FAILED,
+            detail=f"session event stream unreadable: {exc}",
+        )
+        return None
+    sidecar = _attempt_dir(runs_dir, run_id, task_id, dispatch_id, attempt)
+    if not sidecar.is_dir():
+        # #236 PR-C3 review P3-2: missing pre-spawn sidecar is an
+        # observable capture gap — journal it like an unresolvable
+        # session instead of silently dropping the retrieval bytes.
+        _fail_open(
+            record_capture_failure,
+            runs_dir=Path(runs_dir),
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=f"{run_id}:{task_id}",
+            market_id=task_id,
+            reason_code=RETRIEVAL_CAPTURE_FAILED,
+            detail=(
+                f"attempt sidecar {sidecar} does not exist — no pre-spawn "
+                "scope to attach retrieval bytes to"
+            ),
+        )
+        return None
+    blobs: list[Path] = []
+    for ev in events:
+        content = ev["content"]
+        if len(content) > RETRIEVAL_MAX_BYTES:
+            _fail_open(
+                record_capture_failure,
+                runs_dir=Path(runs_dir),
+                run_id=run_id,
+                bundle_id="unknown",
+                lineage_key=f"{run_id}:{task_id}",
+                market_id=task_id,
+                reason_code=RETRIEVAL_CAPTURE_DEGRADED,
+                detail=(
+                    f"retrieval blob skipped: {len(content)} bytes exceed "
+                    f"the {RETRIEVAL_MAX_BYTES}-byte cap (tool="
+                    f"{ev['tool']!r})"
+                ),
+            )
+            continue
+        if _secret_in_raw(content):
+            _fail_open(
+                record_capture_failure,
+                runs_dir=Path(runs_dir),
+                run_id=run_id,
+                bundle_id="unknown",
+                lineage_key=f"{run_id}:{task_id}",
+                market_id=task_id,
+                reason_code=RETRIEVAL_CAPTURE_DEGRADED,
+                detail=(
+                    "retrieval blob refused: secret-pattern hit "
+                    f"(tool={ev['tool']!r})"
+                ),
+            )
+            continue
+        digest = sha256_bytes(content)
+        meta = {
+            "tool": ev["tool"],
+            "query": ev["query"],
+            "url": ev["url"],
+            "fetched_at": ev["fetched_at"],
+            "dispatch_id": dispatch_id,
+            "attempt": attempt,
+            "session_file_sha256": sha256_bytes(session_file.read_bytes()),
+            "sha256": digest,
+            "bytes": len(content),
+        }
+        d = sidecar / "retrieval" / digest
+        # #236 PR-C3 review P1-1: EVERY digest owns an EXCLUSIVE
+        # subdirectory — the #259 strategy-plan P1-2 lesson. Publishing
+        # all blobs into one shared directory reuses the whole-dir
+        # first-publish rename, so the SECOND distinct blob would
+        # fail the (already non-empty) target rename, lose its
+        # evidence and leave readiness masked by the first blob.
+        try:
+            _write_once_conflict_poisoned(
+                d=d,
+                files={f"{digest}.bin": content, f"{digest}.json": _j(meta)},
+                scope_id=f"{dispatch_id}:retrieval:{digest}",
+                lineage_key=f"{run_id}:{task_id}",
+                market_id=task_id,
+                runs_dir=Path(runs_dir),
+                run_id=run_id,
+            )
+        except DispatchCaptureConflictError:
+            continue  # already poisoned + journaled by the fence
+        except Exception as exc:  # noqa: BLE001
+            # #236 PR-C3 review P1-1: a publish failure of ONE blob
+            # must be durable (journal), never a bare log line at the
+            # k3 outer handler — and must not lose the other blobs.
+            _fail_open(
+                record_capture_failure,
+                runs_dir=Path(runs_dir),
+                run_id=run_id,
+                bundle_id="unknown",
+                lineage_key=f"{run_id}:{task_id}",
+                market_id=task_id,
+                reason_code=RETRIEVAL_CAPTURE_FAILED,
+                detail=(
+                    f"retrieval blob publish failed for {digest[:12]} "
+                    f"(tool={ev['tool']!r}): {exc}"
+                ),
+            )
+            continue
+        blobs.append(d / f"{digest}.bin")
+    return blobs
+
+
+# ----------------------------------------------------------------------
 # 2. decision-side bundle assembly (pipeline_v2)
 # ----------------------------------------------------------------------
 
@@ -1022,7 +1283,7 @@ def _j(*a: Any) -> bytes:
     return json.dumps(a[0] if len(a) == 1 else a, sort_keys=True).encode()
 
 
-def capture_v2_decision_bundle(
+def begin_v2_decision_capture(
     *,
     store_root: str | Path | None = None,
     runs_dir: str | Path | None = None,
@@ -1037,7 +1298,6 @@ def capture_v2_decision_bundle(
     candidate_key: str | None = None,
     dispatch_id: str | None = None,
     attempt: int | None = None,
-    capture_level: str = "assembled_partial",
     research_json: bytes,
     forecast_payload: bytes,
     counterfactual_rows: list[dict[str, Any]],
@@ -1051,32 +1311,109 @@ def capture_v2_decision_bundle(
     research_schema_bytes: bytes,
     feature_snapshot_payload: bytes | None = None,
     feature_snapshot_status: str | None = None,
-) -> bool:
-    """Assemble + publish the decision bundle. Never raises (logged)
-    — with ONE explicit exception: passing a ``capture_level`` other
-    than "assembled_partial" is refused with ``ValueError`` (#249
-    R2 P1-1); production wiring catches even that fail-open.
+    hold_lock: bool = False,
+) -> DecisionTimeCapture | None:
+    """Assemble (but do NOT finalize) the decision capture (#236 PR-C3).
+
+    Split out of :func:`capture_v2_decision_bundle` so the pipeline
+    can begin the capture at decision-freeze time (where the
+    forecast/counterfactual/sidecar roles are bound) and finalize
+    LATER — at the decision-path exit — with the post-gate exact
+    upgrade when the sizing/risk gates were actually consumed
+    (P0-2 post-gate exact builder). Roles assembled here are the
+    exact decision-time bytes; the strategy-identity roles stay
+    ``assembled_partial`` unless :meth:`mark_postgate_exact`
+    binds the gate-consumed state evidence.
+
+    Fail-open: any unexpected assembly failure journals
+    ``capture_hook_exception`` and returns ``None`` (the trading
+    path is never blocked).
 
     #249 R1 P0-1: ``dispatch_id``/``attempt`` select the WINNING
     physical occurrence's sidecar (from the final delegation receipt
-    lineage). #249 R1 P0-2: the bundle honestly marks the
-    strategy-identity roles as hand-assembled — such a bundle
-    verifies but can never classify FULL_STRATEGY_REPLAY.
-
-    #249 R2 P1-1: this hook is a HAND-ASSEMBLED pre-gate builder and
-    can therefore NEVER produce ``capture_level="exact"`` — passing
-    anything other than "assembled_partial" is refused. ``exact``
-    is reserved for the future post-gate builder (PR-C2, TODO
-    #236) which captures the exact gate-consumed state.
+    lineage). #249 R1 P0-2: the strategy-identity roles are
+    hand-assembled at decision-freeze time and the capture stays
+    ``assembled_partial`` until the post-gate exact upgrade — such a
+    bundle can never classify FULL_STRATEGY_REPLAY without the
+    gate-state evidence (#236 PR-C3).
     """
-    if capture_level != "assembled_partial":
-        raise ValueError(
-            "capture_v2_decision_bundle is a hand-assembled pre-gate "
-            "hook and can never emit capture_level="
-            f"{capture_level!r}; only 'assembled_partial' is accepted "
-            "(exact is reserved for the post-gate builder, PR-C2 / "
-            "TODO #236) — refused (#249 R2 P1-1)"
+    try:
+        return _begin_v2_decision_capture_body(
+            store_root=store_root,
+            runs_dir=runs_dir,
+            research_run_id=research_run_id,
+            market_id=market_id,
+            lineage_key=lineage_key,
+            decision_at=decision_at,
+            decision_cutoff=decision_cutoff,
+            research_regime=research_regime,
+            repo_sha=repo_sha,
+            workflow_id=workflow_id,
+            candidate_key=candidate_key,
+            dispatch_id=dispatch_id,
+            attempt=attempt,
+            research_json=research_json,
+            forecast_payload=forecast_payload,
+            counterfactual_rows=counterfactual_rows,
+            market_snapshot=market_snapshot,
+            snapshot_id=snapshot_id,
+            config_bytes=config_bytes,
+            strategy_bytes=strategy_bytes,
+            sizing_bytes=sizing_bytes,
+            risk_snapshot_bytes=risk_snapshot_bytes,
+            calibration_version=calibration_version,
+            research_schema_bytes=research_schema_bytes,
+            feature_snapshot_payload=feature_snapshot_payload,
+            feature_snapshot_status=feature_snapshot_status,
+            hold_lock=hold_lock,
         )
+    except Exception:  # noqa: BLE001 — capture never blocks trades
+        logger.exception("decision capture assembly failed (fail-open)")
+        _fail_open(
+            record_capture_failure,
+            runs_dir=(
+                Path(runs_dir) if runs_dir else _default_runs_dir()
+            ),
+            run_id=research_run_id,
+            bundle_id="unknown",
+            lineage_key=lineage_key,
+            market_id=market_id,
+            reason_code=CAPTURE_HOOK_EXCEPTION,
+            detail="begin_v2_decision_capture raised unexpectedly",
+        )
+        return None
+
+
+def _begin_v2_decision_capture_body(
+    **kwargs: Any,
+) -> DecisionTimeCapture:
+    research_run_id = kwargs["research_run_id"]
+    market_id = kwargs["market_id"]
+    lineage_key = kwargs["lineage_key"]
+    candidate_key = kwargs["candidate_key"]
+    dispatch_id = kwargs["dispatch_id"]
+    attempt = kwargs["attempt"]
+    runs_dir = kwargs["runs_dir"]
+    store_root = kwargs["store_root"]
+    decision_at = kwargs["decision_at"]
+    decision_cutoff = kwargs["decision_cutoff"]
+    research_regime = kwargs["research_regime"]
+    repo_sha = kwargs["repo_sha"]
+    workflow_id = kwargs["workflow_id"]
+    research_schema_bytes = kwargs["research_schema_bytes"]
+    hold_lock = bool(kwargs.get("hold_lock"))
+    config_bytes = kwargs["config_bytes"]
+    strategy_bytes = kwargs["strategy_bytes"]
+    sizing_bytes = kwargs["sizing_bytes"]
+    risk_snapshot_bytes = kwargs["risk_snapshot_bytes"]
+    calibration_version = kwargs["calibration_version"]
+    research_json = kwargs["research_json"]
+    forecast_payload = kwargs["forecast_payload"]
+    counterfactual_rows = kwargs["counterfactual_rows"]
+    market_snapshot = kwargs["market_snapshot"]
+    snapshot_id = kwargs["snapshot_id"]
+    feature_snapshot_payload = kwargs["feature_snapshot_payload"]
+    feature_snapshot_status = kwargs["feature_snapshot_status"]
     root = Path(store_root) if store_root else _REPO_ROOT / "data"
     store = BundleStore(root)
     if runs_dir is None:
@@ -1113,59 +1450,256 @@ def capture_v2_decision_bundle(
     # EXCLUSION. The pre-finalize re-check below additionally
     # catches a lock-bypassing (rogue) writer that drops the marker
     # directly on disk: such a bundle is still never published.
-    with ExitStack() as _stack:
-        if rd is not None:
-            _stack.enter_context(sidecar_exclusive_lock(rd))
-        if rd is None:
-            if candidate_key is not None:
-                # #236 review P0-1 / #249 R1 P0-1: NEVER guess a
-                # sidecar — record the mismatch as a first-class
-                # readiness problem (the bundle degrades to
-                # PARTIAL/no-envelope instead of binding the WRONG
-                # occurrence's envelope/prompt bytes).
+    # #236 PR-C3: when ``hold_lock`` (the one-shot pre-gate entry),
+    # the per-attempt exclusive lock is NOT released at the end of the
+    # assembly section — it rides on the capture and is released by
+    # ``finalize_v2_decision_capture`` after publication, keeping the
+    # #249 R3 P0 check-then-act window closed across the begin/finalize
+    # split. The deferred production path (hold_lock=False) releases
+    # here and finalize RE-LOCKS + RE-CHECKS (a poison landing in the
+    # gap is caught and honestly refuses publication).
+    _lock_stack = ExitStack()
+    if rd is not None:
+        _lock_stack.enter_context(sidecar_exclusive_lock(rd))
+    if hold_lock and rd is not None:
+        cap._pipeline_sidecar_lock_stack = _lock_stack  # noqa: SLF001
+    try:
+            if rd is None:
+                if candidate_key is not None:
+                    # #236 review P0-1 / #249 R1 P0-1: NEVER guess a
+                    # sidecar — record the mismatch as a first-class
+                    # readiness problem (the bundle degrades to
+                    # PARTIAL/no-envelope instead of binding the WRONG
+                    # occurrence's envelope/prompt bytes).
+                    cap.record_problem(
+                        "dispatch_capture_dir_not_found",
+                        (
+                            f"no dispatch capture sidecar for candidate "
+                            f"{candidate_key!r} under run {research_run_id!r} "
+                            f"at dispatch {dispatch_id!r} attempt {attempt!r} "
+                            f"(expected "
+                            f"{research_run_id}-t24-{candidate_key}/"
+                            f"{dispatch_id}/attempt-{attempt or 1})"
+                        ),
+                    )
+            else:
+                envelope = _bind_sidecar_evidence(cap, rd)
+                # ---- #236 PR-C2 Gate-0 remaining mount points ------------
+                # (a) raw producer response: the write-once sidecar pair
+                # persisted right after the spawn; the bundle binds the
+                # captured bytes (full or excerpt — degradation is already
+                # journaled at persist time).
+                raw_p = rd / _RAW_RESPONSE_NAME
+                if raw_p.is_file():
+                    cap.capture_raw_producer_response(raw_p.read_bytes())
+                # (a2) producer-session retrieval bytes (#236 PR-C3,
+                # capture_retrieval mount point): the content-addressed
+                # blobs frozen from the specialist session event stream
+                # at dispatch time (persist_retrieval_capture) are bound
+                # as REAL retrieval content under ``inputs/context/``
+                # and registered into ``retrieval_refs`` — readiness's
+                # ``has_retrieval_content`` flips only on these bytes,
+                # never on the references-only context manifest (d).
+                ret_dir = rd / "retrieval"
+                if ret_dir.is_dir():
+                    # #236 PR-C3 review P1-1: blobs live in per-digest
+                    # EXCLUSIVE subdirectories (retrieval/<sha>/<sha>.bin)
+                    # — bind EVERY published blob, not just the first.
+                    for meta_p in sorted(ret_dir.glob("*/*.json")):
+                        try:
+                            rmeta = json.loads(meta_p.read_bytes())
+                        except (OSError, ValueError):
+                            rmeta = {}
+                        blob_p = meta_p.with_suffix(".bin")
+                        if not blob_p.is_file():
+                            continue
+                        cap.capture_retrieval(
+                            content=blob_p.read_bytes(),
+                            query=rmeta.get("query"),
+                            url=rmeta.get("url"),
+                            tool=rmeta.get("tool"),
+                            fetched_at=rmeta.get("fetched_at"),
+                        )
+                # (b) delegation receipt: the terminal ledger record of the
+                # WINNING (dispatch_id, attempt) — validation/promote
+                # outcome bound into the manifest as an outputs artifact.
+                _task_id = (
+                    f"{research_run_id}-t24-{candidate_key}"
+                    if candidate_key is not None
+                    else None
+                )
+                receipt = (
+                    _load_winning_receipt(
+                        Path(runs_dir),
+                        research_run_id,
+                        _task_id,
+                        dispatch_id,
+                        attempt,
+                    )
+                    if _task_id is not None
+                    else None
+                )
+                if receipt is not None:
+                    cap.capture_delegation_receipt(_j(receipt))
+                elif _task_id is not None:
+                    _fail_open(
+                        record_capture_failure,
+                        runs_dir=Path(runs_dir),
+                        run_id=research_run_id,
+                        bundle_id=cap.bundle_id,
+                        lineage_key=lineage_key,
+                        market_id=market_id,
+                        reason_code=DELEGATION_RECEIPT_NOT_FOUND,
+                        detail=(
+                            "no COMPLETED_VALID delegation receipt for task "
+                            f"{_task_id} at "
+                            f"dispatch {dispatch_id!r} attempt {attempt!r}"
+                        ),
+                    )
+                # (c) feature snapshot from the REAL decision-time provider
+                # evidence chain (receipt status + envelope input_ref +
+                # hash-verified warehouse row).
+                if feature_snapshot_payload is None:
+                    resolved = _resolve_feature_snapshot(
+                        runs_dir=Path(runs_dir),
+                        run_id=research_run_id,
+                        lineage_key=lineage_key,
+                        market_id=market_id,
+                        receipt=receipt,
+                        envelope=envelope,
+                    )
+                    if resolved is not None:
+                        feature_snapshot_payload = resolved[0]
+                        if feature_snapshot_status is None:
+                            feature_snapshot_status = resolved[1]
+                # (d) retrieval producer evidence (#259 final-review P1-4):
+                # the envelope's context_manifest is a REFERENCES-ONLY
+                # parent-side record (queries/ids/tools) — NOT retrieval
+                # content. It is frozen as its own manifest-evidence
+                # artifact (``inputs/context-manifest/…``) but deliberately
+                # NOT registered via ``capture_retrieval``: readiness's
+                # ``has_retrieval_content`` must reflect REAL retrieval
+                # bytes that entered the producer context, and an empty
+                # reference manifest must never flip
+                # ``missing_retrieval_content`` to satisfied. Producer-
+                # session retrieval bytes stay TODO(#236) PR-C3.
+                if envelope is not None and "context_manifest" in envelope:
+                    cap.capture_context_manifest(
+                        _j(envelope["context_manifest"])
+                    )
+            cap.capture_research_schema(research_schema_bytes)
+            cap.capture_decision_config(config_bytes)
+            cap.capture_strategy_definition(strategy_bytes)
+            cap.capture_sizing(sizing_bytes)
+            cap.capture_account_risk_snapshot(risk_snapshot_bytes)
+            cap.capture_calibration(
+                version=calibration_version,
+                payload=_j({"version": calibration_version}),
+            )
+            cap.capture_market_snapshot(
+                snapshot_id=snapshot_id,
+                payload=_j(market_snapshot),
+            )
+            if feature_snapshot_payload is not None:
+                cap.capture_feature_snapshot(
+                    payload=feature_snapshot_payload,
+                    build_status=feature_snapshot_status or "ok",
+                )
+            cap.capture_validated_research(research_json)
+            cap.capture_forecast(forecast_payload)
+            cap.capture_counterfactuals(
+                _j(
+                    {
+                        "market_id": market_id,
+                        "snapshot_id": snapshot_id,
+                        "decision_at": decision_at,
+                        "lineage_key": lineage_key,
+                        "rows": counterfactual_rows,
+                    }
+                )
+            )
+            # #249 R3 P0: final marker re-check STILL UNDER THE LOCK,
+            # immediately before the assembly section ends — mutual
+            # exclusion already keeps lock-respecting writers out; this
+            # catches any writer that dropped the marker without the
+            # lock. A poisoned sidecar NEVER reaches publication (the
+            # problem recorded here is fatal at finalize time).
+            if rd is not None and _conflict_marker_present(rd):
                 cap.record_problem(
-                    "dispatch_capture_dir_not_found",
+                    DISPATCH_CAPTURE_CONFLICT,
                     (
-                        f"no dispatch capture sidecar for candidate "
-                        f"{candidate_key!r} under run {research_run_id!r} "
-                        f"at dispatch {dispatch_id!r} attempt {attempt!r} "
-                        f"(expected "
-                        f"{research_run_id}-t24-{candidate_key}/"
-                        f"{dispatch_id}/attempt-{attempt or 1})"
+                        f"dispatch capture sidecar {rd} was POISONED "
+                        f"(write-once conflict, {CONFLICT_MARKER_NAME}) "
+                        "before finalize; refusing to publish (#249 R3 P0)"
                     ),
                 )
-        else:
-            envelope = _bind_sidecar_evidence(cap, rd)
-            # ---- #236 PR-C2 Gate-0 remaining mount points ------------
-            # (a) raw producer response: the write-once sidecar pair
-            # persisted right after the spawn; the bundle binds the
-            # captured bytes (full or excerpt — degradation is already
-            # journaled at persist time).
-            raw_p = rd / _RAW_RESPONSE_NAME
-            if raw_p.is_file():
-                cap.capture_raw_producer_response(raw_p.read_bytes())
-            # (b) delegation receipt: the terminal ledger record of the
-            # WINNING (dispatch_id, attempt) — validation/promote
-            # outcome bound into the manifest as an outputs artifact.
-            _task_id = (
-                f"{research_run_id}-t24-{candidate_key}"
-                if candidate_key is not None
-                else None
-            )
-            receipt = (
-                _load_winning_receipt(
-                    Path(runs_dir),
-                    research_run_id,
-                    _task_id,
-                    dispatch_id,
-                    attempt,
-                )
-                if _task_id is not None
-                else None
-            )
-            if receipt is not None:
-                cap.capture_delegation_receipt(_j(receipt))
-            elif _task_id is not None:
+    finally:
+        if not (hold_lock and rd is not None):
+            _lock_stack.close()
+    # #236 PR-C3: finalize is DEFERRED to the decision-path exit
+    # (see finalize_v2_decision_capture) so the post-gate exact
+    # upgrade can bind the gate-consumed state first. The sidecar
+    # dir rides along for the finalize-time re-lock + re-check.
+    cap._pipeline_sidecar_dir = rd  # noqa: SLF001 — same package
+    return cap
+
+
+def finalize_v2_decision_capture(
+    cap: DecisionTimeCapture | None,
+    *,
+    runs_dir: str | Path | None = None,
+    research_run_id: str,
+    lineage_key: str,
+    market_id: str,
+    gate_state: dict[str, Any] | None = None,
+) -> bool:
+    """Finalize a begun decision capture at the decision-path exit.
+
+    #236 PR-C3 (P0-2 post-gate exact builder): when ``gate_state``
+    carries the exact gate-consumed state (orders_today, risk caps,
+    gate outcomes, commitment-recovery flag — the values serialized
+    at the consumption point inside the same synchronous decision
+    call), the capture is upgraded one-way to
+    ``capture_level=exact`` and may classify FULL; without it (or on
+    any upgrade failure) the bundle honestly stays
+    ``assembled_partial`` (``gate_state_missing_for_exact`` is
+    journaled, never a fake FULL).
+
+    Never raises: every failure path journals a readiness reason and
+    returns ``False`` (fail-open for the trading path).
+    """
+    if cap is None:
+        return False
+    if runs_dir is None:
+        runs_dir = _default_runs_dir()
+    rd = getattr(cap, "_pipeline_sidecar_dir", None)
+    held_lock = getattr(cap, "_pipeline_sidecar_lock_stack", None)
+    try:
+        with ExitStack() as _stack:
+            if held_lock is not None:
+                # #236 PR-C3 one-shot path: the lock held since the
+                # begin section is released HERE after publication —
+                # the #249 R3 P0 check-then-act window stays closed
+                # across the begin/finalize split (no re-entry: a
+                # second flock on the same file would self-deadlock).
+                _stack.callback(held_lock.close)
+            elif rd is not None:
+                # #249 R3 P0 discipline at finalize time too: the
+                # poison-marker re-check and the publication run
+                # under the SAME per-attempt exclusive lock.
+                _stack.enter_context(sidecar_exclusive_lock(rd))
+                if _conflict_marker_present(rd):
+                    cap.record_problem(
+                        DISPATCH_CAPTURE_CONFLICT,
+                        (
+                            f"dispatch capture sidecar {rd} was POISONED "
+                            f"(write-once conflict, {CONFLICT_MARKER_NAME}) "
+                            "before finalize; refusing to publish"
+                        ),
+                    )
+            if gate_state is not None and not cap.mark_postgate_exact(
+                gate_state
+            ):
                 _fail_open(
                     record_capture_failure,
                     runs_dir=Path(runs_dir),
@@ -1173,112 +1707,138 @@ def capture_v2_decision_bundle(
                     bundle_id=cap.bundle_id,
                     lineage_key=lineage_key,
                     market_id=market_id,
-                    reason_code=DELEGATION_RECEIPT_NOT_FOUND,
+                    reason_code=GATE_STATE_MISSING_FOR_EXACT,
                     detail=(
-                        "no COMPLETED_VALID delegation receipt for task "
-                        f"{_task_id} at "
-                        f"dispatch {dispatch_id!r} attempt {attempt!r}"
+                        "post-gate exact upgrade refused (invalid/missing "
+                        "gate-state evidence); bundle stays "
+                        "assembled_partial (#236 PR-C3)"
                     ),
                 )
-            # (c) feature snapshot from the REAL decision-time provider
-            # evidence chain (receipt status + envelope input_ref +
-            # hash-verified warehouse row).
-            if feature_snapshot_payload is None:
-                resolved = _resolve_feature_snapshot(
-                    runs_dir=Path(runs_dir),
-                    run_id=research_run_id,
-                    lineage_key=lineage_key,
-                    market_id=market_id,
-                    receipt=receipt,
-                    envelope=envelope,
+            result = cap.safe_finalize()
+            if not result.ok:
+                logger.info(
+                    "replay bundle %s not finalized (readiness PARTIAL):"
+                    " %s",
+                    cap.bundle_id,
+                    "; ".join(p.detail for p in result.problems)[:500],
                 )
-                if resolved is not None:
-                    feature_snapshot_payload = resolved[0]
-                    if feature_snapshot_status is None:
-                        feature_snapshot_status = resolved[1]
-            # (d) retrieval producer evidence (#259 final-review P1-4):
-            # the envelope's context_manifest is a REFERENCES-ONLY
-            # parent-side record (queries/ids/tools) — NOT retrieval
-            # content. It is frozen as its own manifest-evidence
-            # artifact (``inputs/context-manifest/…``) but deliberately
-            # NOT registered via ``capture_retrieval``: readiness's
-            # ``has_retrieval_content`` must reflect REAL retrieval
-            # bytes that entered the producer context, and an empty
-            # reference manifest must never flip
-            # ``missing_retrieval_content`` to satisfied. Producer-
-            # session retrieval bytes stay TODO(#236) PR-C3.
-            if envelope is not None and "context_manifest" in envelope:
-                cap.capture_context_manifest(
-                    _j(envelope["context_manifest"])
-                )
-        cap.capture_research_schema(research_schema_bytes)
-        cap.capture_decision_config(config_bytes)
-        cap.capture_strategy_definition(strategy_bytes)
-        cap.capture_sizing(sizing_bytes)
-        cap.capture_account_risk_snapshot(risk_snapshot_bytes)
-        cap.capture_calibration(
-            version=calibration_version,
-            payload=_j({"version": calibration_version}),
+                # #249 R1 P1-5: durable, lineage-keyed capture-failure
+                # journal — "a decision happened but capture failed"
+                # is auditable from disk, not just from logs.
+                for p in result.problems:
+                    _fail_open(
+                        record_capture_failure,
+                        runs_dir=Path(runs_dir),
+                        run_id=research_run_id,
+                        bundle_id=cap.bundle_id,
+                        lineage_key=lineage_key,
+                        market_id=market_id,
+                        reason_code=p.reason_code,
+                        detail=p.detail,
+                    )
+        return result.ok
+    except Exception:  # noqa: BLE001 — capture never blocks trades
+        logger.exception("decision capture finalize failed (fail-open)")
+        _fail_open(
+            record_capture_failure,
+            runs_dir=Path(runs_dir),
+            run_id=research_run_id,
+            bundle_id=getattr(cap, "bundle_id", "unknown"),
+            lineage_key=lineage_key,
+            market_id=market_id,
+            reason_code=CAPTURE_HOOK_EXCEPTION,
+            detail="finalize_v2_decision_capture raised unexpectedly",
         )
-        cap.capture_market_snapshot(
-            snapshot_id=snapshot_id,
-            payload=_j(market_snapshot),
+        return False
+
+
+def capture_v2_decision_bundle(
+    *,
+    store_root: str | Path | None = None,
+    runs_dir: str | Path | None = None,
+    research_run_id: str,
+    market_id: str,
+    lineage_key: str,
+    decision_at: str,
+    decision_cutoff: str,
+    research_regime: str,
+    repo_sha: str,
+    workflow_id: str | None = None,
+    candidate_key: str | None = None,
+    dispatch_id: str | None = None,
+    attempt: int | None = None,
+    capture_level: str = "assembled_partial",
+    research_json: bytes,
+    forecast_payload: bytes,
+    counterfactual_rows: list[dict[str, Any]],
+    market_snapshot: dict[str, Any],
+    snapshot_id: int | str,
+    config_bytes: bytes,
+    strategy_bytes: bytes,
+    sizing_bytes: bytes,
+    risk_snapshot_bytes: bytes,
+    calibration_version: str,
+    research_schema_bytes: bytes,
+    feature_snapshot_payload: bytes | None = None,
+    feature_snapshot_status: str | None = None,
+) -> bool:
+    """Assemble + publish the decision bundle in one shot (never
+    raises; failures journal and return ``False``).
+
+    Kept as the pre-gate one-shot entry for callers that finalize at
+    decision-freeze time (no_edge/size_zero paths, tests, canary).
+    With ONE explicit exception: passing a ``capture_level`` other
+    than "assembled_partial" is refused with ``ValueError`` (#249
+    R2 P1-1) — this hook is a HAND-ASSEMBLED pre-gate builder and
+    can never emit ``exact``; the exact upgrade belongs to the
+    post-gate path (``begin_v2_decision_capture`` +
+    ``finalize_v2_decision_capture(gate_state=…)``, #236 PR-C3).
+    """
+    if capture_level != "assembled_partial":
+        raise ValueError(
+            "capture_v2_decision_bundle is a hand-assembled pre-gate "
+            "hook and can never emit capture_level="
+            f"{capture_level!r}; only 'assembled_partial' is accepted "
+            "(exact is reserved for the post-gate builder — "
+            "finalize_v2_decision_capture, #236 PR-C3); refused "
+            "(#249 R2 P1-1)"
         )
-        if feature_snapshot_payload is not None:
-            cap.capture_feature_snapshot(
-                payload=feature_snapshot_payload,
-                build_status=feature_snapshot_status or "ok",
-            )
-        cap.capture_validated_research(research_json)
-        cap.capture_forecast(forecast_payload)
-        cap.capture_counterfactuals(
-            _j(
-                {
-                    "market_id": market_id,
-                    "snapshot_id": snapshot_id,
-                    "decision_at": decision_at,
-                    "lineage_key": lineage_key,
-                    "rows": counterfactual_rows,
-                }
-            )
-        )
-        # #249 R3 P0: final marker re-check STILL UNDER THE LOCK,
-        # immediately before publication — mutual exclusion already
-        # keeps lock-respecting writers out of the section; this
-        # catches any writer that dropped the marker without the
-        # lock. A poisoned sidecar NEVER reaches publication.
-        if rd is not None and _conflict_marker_present(rd):
-            cap.record_problem(
-                DISPATCH_CAPTURE_CONFLICT,
-                (
-                    f"dispatch capture sidecar {rd} was POISONED "
-                    f"(write-once conflict, {CONFLICT_MARKER_NAME}) "
-                    "before finalize; refusing to publish (#249 R3 P0)"
-                ),
-            )
-        result = cap.safe_finalize()
-        if not result.ok:
-            logger.info(
-                "replay bundle %s not finalized (readiness PARTIAL): %s",
-                cap.bundle_id,
-                "; ".join(p.detail for p in result.problems)[:500],
-            )
-            # #249 R1 P1-5: durable, lineage-keyed capture-failure
-            # journal — "a decision happened but capture failed" is
-            # auditable from disk, not just from logs. Journal writes
-            # are themselves fail-open (never block the trading path).
-            for p in result.problems:
-                _fail_open(
-                    record_capture_failure,
-                    runs_dir=Path(runs_dir),
-                    run_id=research_run_id,
-                    bundle_id=cap.bundle_id,
-                    lineage_key=lineage_key,
-                    market_id=market_id,
-                    reason_code=p.reason_code,
-                    detail=p.detail,
-                )
-    return result.ok
+    cap = begin_v2_decision_capture(
+        hold_lock=True,  # #249 R3 P0: keep the lock through finalize
+        store_root=store_root,
+        runs_dir=runs_dir,
+        research_run_id=research_run_id,
+        market_id=market_id,
+        lineage_key=lineage_key,
+        decision_at=decision_at,
+        decision_cutoff=decision_cutoff,
+        research_regime=research_regime,
+        repo_sha=repo_sha,
+        workflow_id=workflow_id,
+        candidate_key=candidate_key,
+        dispatch_id=dispatch_id,
+        attempt=attempt,
+        research_json=research_json,
+        forecast_payload=forecast_payload,
+        counterfactual_rows=counterfactual_rows,
+        market_snapshot=market_snapshot,
+        snapshot_id=snapshot_id,
+        config_bytes=config_bytes,
+        strategy_bytes=strategy_bytes,
+        sizing_bytes=sizing_bytes,
+        risk_snapshot_bytes=risk_snapshot_bytes,
+        calibration_version=calibration_version,
+        research_schema_bytes=research_schema_bytes,
+        feature_snapshot_payload=feature_snapshot_payload,
+        feature_snapshot_status=feature_snapshot_status,
+    )
+    return finalize_v2_decision_capture(
+        cap,
+        runs_dir=runs_dir,
+        research_run_id=research_run_id,
+        lineage_key=lineage_key,
+        market_id=market_id,
+    )
 
 
 # ----------------------------------------------------------------------

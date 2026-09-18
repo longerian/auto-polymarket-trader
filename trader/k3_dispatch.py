@@ -1710,6 +1710,28 @@ def delegate_t24_candidate(
         logging.getLogger(__name__).exception(
             "raw producer response capture failed (fail-open)"
         )
+    # #236 PR-C3 (producer-session retrieval bytes): fail-open
+    # write-once freeze of the retrieval tool results from the
+    # dispatch-scoped specialist session — same sidecar scope, the
+    # exact bytes the producer context consumed.
+    try:
+        from trader.replay.pipeline_hooks import persist_retrieval_capture
+
+        persist_retrieval_capture(
+            runs_dir=runs_dir,
+            run_id=run_id,
+            task_id=task_id,
+            dispatch_id=dispatch_id,
+            attempt=1,
+            session_key=t24_session_key(task_id, dispatch_id, 1),
+            sessions_root=sessions_root,
+        )
+    except Exception:  # noqa: BLE001 — capture never blocks dispatch
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "retrieval capture failed (fail-open)"
+        )
     # Issue #112 R3: a proven mid-session K3→GLM native provider
     # fallback (quota/rate-limit/auth/provider/timeout inside the
     # SAME dispatch-scoped session) is normalized to the truthful
@@ -2151,6 +2173,29 @@ def delegate_t24_candidate(
                 logging.getLogger(__name__).exception(
                     "attempt-2 raw producer response capture failed "
                     "(fail-open)"
+                )
+            # #236 PR-C3 (producer-session retrieval bytes, attempt-2
+            # semantic-retry round): same fail-open capture under the
+            # attempt-2 sidecar scope.
+            try:
+                from trader.replay.pipeline_hooks import (
+                    persist_retrieval_capture,
+                )
+
+                persist_retrieval_capture(
+                    runs_dir=runs_dir,
+                    run_id=run_id,
+                    task_id=task_id,
+                    dispatch_id=dispatch_id,
+                    attempt=2,
+                    session_key=t24_session_key(task_id, dispatch_id, 2),
+                    sessions_root=sessions_root,
+                )
+            except Exception:  # noqa: BLE001 — capture never blocks retry
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    "attempt-2 retrieval capture failed (fail-open)"
                 )
             _merge_execution_identity(
                 runs_dir=runs_dir,

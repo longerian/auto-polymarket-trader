@@ -1161,6 +1161,25 @@ class ReplayBundleManifestV1(_StrictModel):
         return v if v is None else _require_utc(v, info.field_name)
 
     @model_validator(mode="after")
+    def _exact_requires_gate_state_file(self) -> Self:
+        """#236 PR-C3: ``capture_level=exact`` demands the gate-consumed
+        state evidence as a bound file — a manifest claiming exact
+        without ``inputs/gate-state.json`` fails validation (the
+        contract leg of the three-place exact judgment chain:
+        capture refuses to build it, the contract refuses to parse
+        it, readiness refuses to upgrade it)."""
+        if self.capture_level == "exact" and not any(
+            e.path == "inputs/gate-state.json" for e in self.files
+        ):
+            raise ValueError(
+                "capture_level=exact requires inputs/gate-state.json in "
+                "the manifest file list (post-gate exact builder, #236 "
+                "PR-C3) — an exact claim without the gate-consumed "
+                "state evidence is a fake FULL"
+            )
+        return self
+
+    @model_validator(mode="after")
     def _file_list_covers_references(self) -> Self:
         """Bind every typed ref to its ``files[]`` entry (P1-B).
 
@@ -1329,6 +1348,108 @@ class ReplayBundleManifestV1(_StrictModel):
         return sha256_bytes(canonical_json(data).encode("utf-8"))
 
 
+def validate_gate_state_payload(data: bytes | None) -> list[str]:
+    """Content-check the post-gate exact-capture state (#236 PR-C3).
+
+    ``capture_level=exact`` is only honest when the gate-consumed
+    state is bound AND parseable with the fields the sizing/risk
+    gates actually consume (orders_today, the three risk caps, the
+    commitment-recovery flag and the gate outcome). Anything missing
+    or malformed is a verification problem — the bundle can never
+    rest a FULL classification on it.
+    """
+    if data is None:
+        return [
+            "gate_state: capture_level=exact requires "
+            "inputs/gate-state.json in the bundle"
+        ]
+    try:
+        state = json.loads(data)
+    except ValueError:
+        return ["gate_state: inputs/gate-state.json is not valid JSON"]
+    if not isinstance(state, dict):
+        return ["gate_state: inputs/gate-state.json is not a JSON object"]
+    problems: list[str] = []
+    if state.get("gate_consumed") is not True:
+        problems.append(
+            "gate_state: gate_consumed must be true for an exact capture"
+        )
+    if not isinstance(state.get("commitment_recovery"), bool):
+        problems.append("gate_state: commitment_recovery must be a boolean")
+    orders_today = state.get("orders_today")
+    if not isinstance(orders_today, int) or isinstance(orders_today, bool):
+        problems.append(
+            "gate_state: orders_today must be an integer (gate input)"
+        )
+    caps = state.get("risk_caps")
+    if not isinstance(caps, dict) or not {
+        "per_market_cap_usd",
+        "daily_originated_cap_usd",
+        "unresolved_cap_usd",
+    } <= set(caps):
+        problems.append(
+            "gate_state: risk_caps must carry all three v2 caps "
+            "(per_market/daily_originated/unresolved)"
+        )
+    breaker_block = state.get("risk_not_run_due_to_breaker")
+    if breaker_block is not None and not isinstance(breaker_block, bool):
+        problems.append(
+            "gate_state: risk_not_run_due_to_breaker must be a boolean"
+        )
+    if "risk_decision" not in state and breaker_block is not True:
+        problems.append(
+            "gate_state: risk_decision outcome missing (gate output)"
+        )
+    # #236 PR-C3 review P1-2: a breaker fail-closed IS a real,
+    # deterministic gate outcome — the honest serialization records
+    # stage=risk_not_run_due_to_breaker (with the failing breaker
+    # triple) instead of a risk verdict that never ran. Accept that
+    # shape explicitly; anything else must carry the full verdict.
+    if breaker_block is True:
+        if state.get("stage") != "breaker_blocked":
+            problems.append(
+                "gate_state: risk_not_run_due_to_breaker requires "
+                "stage=breaker_blocked"
+            )
+        cb = state.get("circuit_breaker")
+        if not isinstance(cb, dict) or cb.get("ok") is not False:
+            problems.append(
+                "gate_state: a breaker-blocked state must carry the "
+                "failing circuit_breaker triple (ok=false)"
+            )
+        if "risk_decision" in state or "risk_exposure" in state:
+            problems.append(
+                "gate_state: breaker-blocked state must not fabricate a "
+                "risk verdict that never ran"
+            )
+    else:
+        # #236 PR-C3 review P1-2: FULL can never rest on a state that
+        # lacks the exposures the risk gate actually consumed — the
+        # three used values must be present, finite and non-negative.
+        exposure = state.get("risk_exposure")
+        exp_keys = {"market_used", "daily_used", "unresolved_used"}
+        if not isinstance(exposure, dict) or not exp_keys <= set(exposure):
+            problems.append(
+                "gate_state: risk_exposure must carry all three used "
+                "exposures (market_used/daily_used/unresolved_used) "
+                "the risk gate consumed"
+            )
+        else:
+            from decimal import InvalidOperation
+
+            for key in sorted(exp_keys):
+                try:
+                    value = Decimal(str(exposure[key]))
+                except (InvalidOperation, ValueError, TypeError):
+                    value = None
+                if value is None or not value.is_finite() or value < 0:
+                    problems.append(
+                        f"gate_state: risk_exposure.{key} must be a "
+                        "finite non-negative decimal"
+                    )
+    return problems
+
+
 class BundleStore:
     """Write-once, content-addressed bundle store.
 
@@ -1444,6 +1565,14 @@ class BundleStore:
         snapshot payloads. Any problem makes the bundle unverifiable
         (a FULL readiness can never rest on unverified facts)."""
         problems: list[str] = []
+        # #236 PR-C3: exact claims rest on the gate-state evidence —
+        # verified (not merely present) before anything else.
+        if manifest.capture_level == "exact":
+            problems.extend(
+                validate_gate_state_payload(
+                    contents.get("inputs/gate-state.json")
+                )
+            )
         forecast_data = contents.get(manifest.forecast.payload_path)
         if forecast_data is None:
             return ["forecast payload missing from bundle"]
@@ -1949,6 +2078,7 @@ __all__ = [
     "validate_bundle_rel_path",
     "validate_counterfactual_payload",
     "validate_forecast_payload",
+    "validate_gate_state_payload",
     "validate_market_snapshot_binding",
     # re-exported for the reason-code universe assertions
     "REASON_CODES",
