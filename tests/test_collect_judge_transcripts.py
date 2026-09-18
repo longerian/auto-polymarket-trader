@@ -354,6 +354,23 @@ def test_collect_include_topic_rejects_sessionkey_mismatch(bench):
     assert "case-2/judge-a" in missing
 
 
+def test_trajectory_session_key_malformed_raises(tmp_path):
+    """P3-1: explicit sessionKey validation — malformed shape must raise a
+    clear error instead of silently indexing the wrong split segment."""
+    from scripts.collect_judge_transcripts import _trajectory_session_key
+    sess = tmp_path / "sess.jsonl"
+    sess.write_text("{}", encoding="utf-8")
+    traj = tmp_path / "sess.trajectory.jsonl"
+    traj.write_text(
+        '{"sessionKey": "agent:judge-a:weird"}', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="malformed sessionKey"):
+        _trajectory_session_key(sess, agent="judge-a")
+    # default path (no agent constraint): malformed keys are skipped, not
+    # adopted — same effective behavior as the old strict-regex filter
+    assert _trajectory_session_key(sess) is None
+
+
 def test_main_include_topic_flag(bench, tmp_path):
     tmp, plan_path, root = bench
     ja = root / "polymarket-judge-a" / "sessions"

@@ -30,9 +30,7 @@ from pathlib import Path
 CASE_ID_RE = re.compile(r"\*\*Case ID:\*\*\s*(\S+)")
 FENCED_JSON_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)```")
 UUID_STEM_RE = re.compile(r"^[0-9a-fA-F-]{8,}$")
-SESSION_KEY_IN_TRAJECTORY_RE = re.compile(
-    r'"sessionKey": ?"(agent:polymarket-judge-[ab]:subagent:[0-9a-fA-F-]+)"'
-)
+SESSION_KEY_IN_TRAJECTORY_RE = re.compile(r'"sessionKey": ?"([^"]+)"')
 
 
 def _trajectory_session_key(session_file: Path, agent: str | None = None) -> str | None:
@@ -59,7 +57,20 @@ def _trajectory_session_key(session_file: Path, agent: str | None = None) -> str
     # agent (issue #256: a -topic- session must not adopt another judge's
     # sessionKey — the rescue logic validated the real recorded key).
     key = m.group(1)
-    if agent is not None and key.split(":")[1] != agent:
+    # Explicit shape validation (review P3-1): expected
+    # 'agent:<name>:subagent:<uuid>' — exactly 4 colon-separated parts.
+    parts = key.split(":")
+    well_formed = len(parts) == 4 and parts[0] == "agent" and parts[2] == "subagent"
+    if not well_formed and agent is not None:
+        raise ValueError(
+            f"malformed sessionKey {key!r} in {traj.name}: "
+            "expected 'agent:<name>:subagent:<uuid>' (4 colon-separated parts)"
+        )
+    if not well_formed:
+        return None
+    if agent is not None and parts[1] != agent:
+        # issue #256: a session must not adopt another judge's
+        # sessionKey — the rescue logic validated the real recorded key.
         return None
     return key
 
