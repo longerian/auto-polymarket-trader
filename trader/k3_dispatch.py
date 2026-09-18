@@ -1446,6 +1446,7 @@ def delegate_t24_candidate(
     research_contract: str = "v1",
     promote_lock: threading.Lock | None = None,
     feature_snapshot_provider: Callable[[], dict | None] | None = None,
+    lesson_context_provider: Callable[[], dict | None] | None = None,
 ) -> DelegationRecord:
     """Full deterministic lifecycle for ONE k3-on T-24 candidate.
 
@@ -1573,6 +1574,19 @@ def delegate_t24_candidate(
         else None
     )
 
+    # #253: V2 experience-loop wiring — market-blind lesson context
+    # from the #215 registry into the v2 research delegation prompt.
+    # Fail-open: a provider-side failure degrades the delegation (no
+    # lesson block, status "unavailable") and NEVER blocks it.
+    lesson_context_wiring: dict | None = None
+    if lesson_context_provider is not None:
+        try:
+            lesson_context_wiring = lesson_context_provider()
+        except Exception:  # noqa: BLE001 — fail-open, never block
+            from trader.lessons.injection import STATUS_UNAVAILABLE
+
+            lesson_context_wiring = {"status": STATUS_UNAVAILABLE}
+
     if contract_is_v2:
         _, message_path = build_t24_envelope_v2(
             run_id=run_id,
@@ -1583,6 +1597,7 @@ def delegate_t24_candidate(
             now=now,
             dispatch_id=dispatch_id,
             feature_snapshot=feature_snapshot_wiring,
+            lesson_context=lesson_context_wiring,
         )
     else:
         _, message_path = build_t24_envelope(
