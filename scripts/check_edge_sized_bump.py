@@ -27,18 +27,27 @@ import re
 import subprocess
 import sys
 
-#: Files that feed the v2-engine code_revision content hash.
-PROTECTED_FILES: tuple[str, ...] = (
+#: Files that feed the v2-engine code_revision content hash
+#: (trader/strategy_versions.py::_code_revision_for_generation).
+#: The hash reads exactly these five files; config.py is defensive
+#: redundancy (historical incidents #254/#273 touched it alongside
+#: the pipeline and its flags shape downstream behaviour).
+HASH_INPUT_FILES: tuple[str, ...] = (
+    "trader/edge_engine.py",
+    "trader/sizing_v2.py",
+    "trader/risk_v2.py",
     "trader/pipeline_v2.py",
-    "trader/config.py",
+    "trader/calibration.py",
 )
+#: Guarded superset = hash inputs + defensive config.py.
+PROTECTED_FILES: tuple[str, ...] = (*HASH_INPUT_FILES, "trader/config.py")
 #: SSOT file carrying the v2 version constant.
 VERSION_FILE = "trader/strategy_versions.py"
 #: The constant that must change when protected files change.
 VERSION_CONST = "EDGE_SIZED_V2_VERSION"
 
 _VERSION_RE = re.compile(
-    rf'^{re.escape(VERSION_CONST)}\s*=\s*["\']([^"\']+)["\']',
+    rf'^{re.escape(VERSION_CONST)}(?:\s*:\s*str)?\s*=\s*\(?\s*["\']([^"\']+)["\']',
     re.MULTILINE,
 )
 
@@ -62,10 +71,25 @@ def _git(repo: str, *args: str) -> str:
 
 
 def changed_files(repo: str, base: str, head: str) -> set[str]:
-    """File names changed between merge-base(base, head) and head."""
+    """Paths touched between merge-base(base, head) and head.
+
+    Uses --name-status so deletions and renames surface under their
+    OLD path too (a renamed/deleted hash input changes the hash just
+    as an edit does; plain --name-only would miss it, see review P2).
+    """
     merge_base = _git(repo, "merge-base", base, head).strip()
-    out = _git(repo, "diff", "--name-only", merge_base, head)
-    return {line.strip() for line in out.splitlines() if line.strip()}
+    out = _git(repo, "diff", "--name-status", merge_base, head)
+    touched: set[str] = set()
+    for line in out.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split("\t")
+        if len(parts) >= 2:
+            touched.add(parts[1])
+        # Rename lines: R100<TAB>old<TAB>new — count both ends.
+        if len(parts) >= 3:
+            touched.add(parts[2])
+    return touched
 
 
 def version_value(repo: str, ref: str, path: str) -> str | None:
@@ -92,6 +116,14 @@ def check(repo: str, base: str, head: str) -> tuple[bool, str]:
         )
     base_v = version_value(repo, base, VERSION_FILE)
     head_v = version_value(repo, head, VERSION_FILE)
+    if head_v is None:
+        # Fail closed: the constant is missing/unparseable at head —
+        # that is itself a fingerprint-input change, never a pass.
+        return False, (
+            f"changed {hot} but {VERSION_CONST} could not be parsed at "
+            f"{head} ({VERSION_FILE}) — missing or malformed constant is "
+            "not a valid bump."
+        )
     if base_v is not None and base_v == head_v:
         return False, (
             f"changed {hot} and touched {VERSION_FILE} but {VERSION_CONST} is "
