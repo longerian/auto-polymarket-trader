@@ -53,6 +53,13 @@ DEFAULT_TRANSCRIPTS_DIR = PROJECT_ROOT / "data" / "research-bench" / "judges"
 
 TRANSCRIPT_SUFFIX = "_v1.json"
 
+# P3 (#265 review): fallback agent_id for spawn entries that carry only a
+# judge_id. This hardcodes the upstream naming convention established by
+# prepare_dual_judge's DEFAULT_AGENT_IDS (``polymarket-{judge_id}``); keep in
+# sync if that contract changes. Only used for legacy on-disk filename
+# variants — canonical judge_id matching is unaffected.
+FALLBACK_AGENT_PREFIX = "polymarket-"
+
 EXIT_GREEN = 0
 EXIT_MISMATCH = 1
 EXIT_INPUT_MISSING = 2
@@ -81,9 +88,18 @@ def load_plan(plan_path: Path) -> dict[str, Any]:
     return plan
 
 
-def expected_spawn_entries(plan: dict[str, Any]) -> list[dict[str, str]]:
-    """Flatten every case's ``spawn`` list into (case_id, judge_id, agent_id)."""
+def expected_spawn_entries(
+    plan: dict[str, Any],
+) -> tuple[list[dict[str, str]], list[str]]:
+    """Flatten every case's ``spawn`` list into (entries, warnings).
+
+    Malformed spawn entries missing both ``agent_id`` and ``judge_id`` are
+    skipped; each skip yields a WARN record so the malformation stays visible
+    instead of silently deflating the expected count (P3-1, #265 review).
+    WARN records are informational only — they never flip MISMATCH/GREEN.
+    """
     entries: list[dict[str, str]] = []
+    warnings: list[str] = []
     for case in plan.get("cases", []):
         case_id = case.get("case_id")
         if not case_id:
@@ -92,15 +108,22 @@ def expected_spawn_entries(plan: dict[str, Any]) -> list[dict[str, str]]:
             agent_id = spawn.get("agent_id")
             judge_id = spawn.get("judge_id")
             if not agent_id and not judge_id:
+                warnings.append(
+                    f"WARN-SPAWN-MALFORMED: case {case_id} spawn entry missing "
+                    "both agent_id and judge_id; skipped (not counted)"
+                )
                 continue
             entries.append(
                 {
                     "case_id": case_id,
                     "judge_id": judge_id or "",
-                    "agent_id": agent_id or f"polymarket-{judge_id}",
+                    # P3-2 (#265 review): fallback assumes prepare_dual_judge's
+                    # DEFAULT_AGENT_IDS convention ``polymarket-{judge_id}``.
+                    # Canonical (judge_id) filename matching is unaffected.
+                    "agent_id": agent_id or f"{FALLBACK_AGENT_PREFIX}{judge_id}",
                 }
             )
-    return entries
+    return entries, warnings
 
 
 def check_plan_bookkeeping(
@@ -160,13 +183,13 @@ def audit(plan_path: Path, transcripts_dir: Path) -> tuple[int, dict[str, Any]]:
         return EXIT_INPUT_MISSING, report
 
     if not transcripts_dir.is_dir():
-        entries = expected_spawn_entries(plan)
+        entries, spawn_warnings = expected_spawn_entries(plan)
         report = {
             "status": "INPUT-MISSING",
             "exit_code": EXIT_INPUT_MISSING,
             "plan_path": str(plan_path),
             "transcripts_dir": str(transcripts_dir),
-            "problems": [f"TRANSCRIPT-DIR-MISSING: {transcripts_dir}"],
+            "problems": [f"TRANSCRIPT-DIR-MISSING: {transcripts_dir}"] + spawn_warnings,
             "expected_spawn_count": len(entries),
             "actual_transcript_count": None,
             "missing_transcripts": [
@@ -175,8 +198,12 @@ def audit(plan_path: Path, transcripts_dir: Path) -> tuple[int, dict[str, Any]]:
         }
         return EXIT_INPUT_MISSING, report
 
-    entries = expected_spawn_entries(plan)
+    entries, spawn_warnings = expected_spawn_entries(plan)
     problems = check_plan_bookkeeping(plan, entries)
+
+    # WARN- records are visibility-only: they must never flip GREEN->MISMATCH.
+    problems = problems + spawn_warnings
+    blocking = [p for p in problems if not p.startswith("WARN-")]
 
     present = scan_transcripts(transcripts_dir)
     missing: list[str] = []
@@ -186,7 +213,7 @@ def audit(plan_path: Path, transcripts_dir: Path) -> tuple[int, dict[str, Any]]:
         )):
             missing.append(expected_transcript_name(e["case_id"], e["judge_id"]))
 
-    if problems or missing:
+    if blocking or missing:
         if missing:
             problems.append(
                 f"SPAWN-COUNT-MISMATCH: expected {len(entries)} transcripts, "
@@ -213,6 +240,8 @@ def audit(plan_path: Path, transcripts_dir: Path) -> tuple[int, dict[str, Any]]:
         "expected_spawn_count": len(entries),
         "actual_transcript_count": len(entries),
         "missing_transcripts": [],
+        # WARN- records may still be present on GREEN (visibility only).
+        "problems": spawn_warnings,
     }
     return EXIT_GREEN, report
 
@@ -229,7 +258,10 @@ def human_line(report: dict[str, Any]) -> str:
     if status == "INPUT-MISSING":
         first = report["problems"][0]
         return f"SPAWN-AUDIT {status}: {first} — fail-visible (issue #260)"
-    first = report["problems"][-1]
+    first = next(
+        (p for p in report["problems"] if not p.startswith("WARN-")),
+        report["problems"][-1],
+    )
     return f"SPAWN-AUDIT MISMATCH: {first} (issue #260)"
 
 

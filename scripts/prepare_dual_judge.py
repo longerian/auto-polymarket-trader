@@ -69,6 +69,9 @@ from trader.dual_judge import (  # noqa: E402
 )
 
 # Dedicated isolated judge agent ids (sidecar prompt Step 5b contract).
+# NOTE (P3-2, #265 review): the ``polymarket-{judge_id}`` naming here is the
+# upstream contract assumed by audit_spawn_vs_transcripts.py's fallback
+# agent_id derivation (FALLBACK_AGENT_PREFIX). Keep in sync if this changes.
 DEFAULT_AGENT_IDS = {"judge-a": "polymarket-judge-a", "judge-b": "polymarket-judge-b"}
 DEFAULT_JUDGE_IDS = ("judge-a", "judge-b")
 ATTACHMENT_NAME = "blind-packet.md"

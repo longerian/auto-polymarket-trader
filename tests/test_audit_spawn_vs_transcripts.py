@@ -239,3 +239,36 @@ def test_canonical_judge_id_naming_accepted(tmp_path):
     (tdir / f"{cid}_judge-b_v1.json").write_text("{}", encoding="utf-8")
     code, report = audit(plan_path, tdir)
     assert code == EXIT_GREEN
+
+
+def test_malformed_spawn_entry_skipped_with_warn(tmp_path):
+    """P3-1 (#265 review): a spawn entry missing both agent_id and judge_id
+    is skipped, but a WARN record appears in problems for visibility — and
+    does NOT flip the audit to MISMATCH by itself."""
+    plan_obj = _plan(ready=1)
+    plan_obj["cases"][0]["spawn"].append({"note": "malformed: no ids"})
+    plan_path, tdir = _setup(tmp_path, plan_obj)
+    _write_transcripts(tdir, [plan_obj["cases"][0]["case_id"]], plan_obj["judge_ids"])
+    code, report = audit(plan_path, tdir)
+    assert code == EXIT_GREEN
+    assert report["status"] == "GREEN"
+    # the malformed entry was skipped (still 2 expected, not 3)
+    assert report["expected_spawn_count"] == 2
+    # ...but the skip is visible as a WARN record
+    warn = [p for p in report["problems"] if p.startswith("WARN-")]
+    assert len(warn) == 1
+    assert "missing both agent_id and judge_id" in warn[0]
+
+
+def test_malformed_spawn_warn_kept_on_mismatch_report(tmp_path):
+    """WARN records also surface on MISMATCH reports without masking the
+    blocking problem (WARN never counts as blocking itself)."""
+    plan_obj = _plan(ready=1)
+    plan_obj["cases"][0]["spawn"].append({"note": "malformed: no ids"})
+    plan_path, tdir = _setup(tmp_path, plan_obj)
+    # write no transcripts -> MISMATCH
+    code, report = audit(plan_path, tdir)
+    assert code == EXIT_MISMATCH
+    assert report["status"] == "MISMATCH"
+    assert any(p.startswith("WARN-") for p in report["problems"])
+    assert any(p.startswith("SPAWN-COUNT-MISMATCH") for p in report["problems"])
