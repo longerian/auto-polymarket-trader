@@ -28,6 +28,9 @@ PR-C3 扩展位：retrieval 生产端字节捕获（``capture_retrieval`` 挂载
     data/.labels/<prefix>-*，warehouse 中 fixture_id/comp/team 均带前缀）；
   * 只写 runs/capture、data/replay-bundles、data/.labels 与 warehouse 的
     canary 合成 fixture 行，绝不触碰真实市场数据；
+  * guard_write 是白名单断言检查（非沙箱）：replay-bundles/.labels 整目录
+    根内限 prefix 派生 bundle_id，strategy-plans 根内限 run_id 派生目录；
+  * 本脚本依赖完整 monorepo checkout（复用 tests/test_replay_capture 构造器）；
   * ``--dry-run`` 只打印将要写入的路径与动作，零写入。
 
 用法（生产 canary，默认前缀 ``canary``）::
@@ -156,9 +159,18 @@ class CanaryWiring:
     # ---------- 安全护栏 ----------
 
     def _allowed_roots(self) -> list[Path]:
+        # 白名单根（见 guard_write 的边界说明）：
+        #   * runs/<run_id>、runs/capture/<run_id>          — 前缀派生命名空间
+        #   * runs/capture/strategy-plans/<phase>-<slug>   — MP2 生产 hook 真实落点
+        #     （slug 由 plan 在 runs 树内的相对路径派生 → 必含 run_id/prefix，
+        #      guard_write 对该根加目录名前缀断言）
+        #   * data/replay-bundles、data/.labels            — 整目录根，但
+        #     guard_write 断言一级子路径必须是 prefix 派生的 bundle_id
+        #   * warehouse db — 只允许 canary fixture 行（id 白名单见 guard_namespace）
         return [
             (self.runs_dir / self.run_id).resolve(),
             (self.runs_dir / "capture" / self.run_id).resolve(),
+            (self.runs_dir / "capture" / "strategy-plans").resolve(),
             (self.data_dir / "replay-bundles").resolve(),
             (self.data_dir / ".labels").resolve(),
             # warehouse：只允许 canary fixture 行（upsert/record 按 id 白名单，
@@ -166,18 +178,57 @@ class CanaryWiring:
             self.db_path,
         ]
 
+    def _assert_root_scope(self, root: Path, resolved: Path) -> None:
+        """对匹配到的允许根做根内 id 收窄断言（P2-1）."""
+        rel = resolved.relative_to(root).parts
+        if root.name in ("replay-bundles", ".labels"):
+            # replay-bundles / .labels 允许的是整目录根：断言一级子路径
+            # 必须以 prefix 派生的 bundle_id 开头，任何其他 bundle id 拒绝
+            allowed_ids = {self.bundle_id, self.bundle_id2}
+            if rel and rel[0] not in allowed_ids:
+                raise CanaryNamespaceError(
+                    f"canary 写入 {resolved} 的 bundle id {rel[0]!r} 非 prefix "
+                    f"{self.prefix!r} 派生（允许 {sorted(allowed_ids)}）"
+                )
+        elif root.name == "strategy-plans":
+            # MP2 sidecar 目录名 <phase>-<slug>，slug 派生自 runs 树内 plan
+            # 路径 → 必含 run_id（即含 prefix），否则拒绝
+            if rel and self.run_id not in rel[0]:
+                raise CanaryNamespaceError(
+                    f"canary 写入 {resolved} 的 strategy-plan 目录 {rel[0]!r} "
+                    f"未落在 run_id {self.run_id!r} 派生命名空间内"
+                )
+
     def guard_write(self, path: Path) -> None:
-        """断言写入路径在 canary 命名空间允许的根之内，否则 fail-closed。"""
+        """断言写入路径在 canary 命名空间允许的根之内，否则 fail-closed。
+
+        边界说明（review P2-1）：guard 是**白名单断言检查**（caller 在写
+        前显式过 guard），不是沙箱——它不能拦截绕过本函数的写入。其覆盖
+        边界：本脚本自身的全部写入（含 mkdir，见 ``_guard_mkdir``）必须
+        先过 guard；生产 hook 在 guard 之后的自身落盘由 pipeline_hooks 的
+        write-once fence（conflict poison）保护，不在本 guard 的职责内。
+        """
         if self.dry_run:
             self.planned.append(("write", path))
             return
         resolved = path.resolve()
-        for root in self._allowed_roots():
+        roots = self._allowed_roots()
+        for root in roots:
             if resolved == root or root in resolved.parents:
+                self._assert_root_scope(root, resolved)
                 return
         raise CanaryNamespaceError(
-            f"canary 写入路径逃逸 {resolved} 不在允许根 "
-            f"{[str(r) for r in self._allowed_roots()]}"
+            f"canary 写入路径逃逸 {resolved} 不在允许根 {[str(r) for r in roots]}"
+        )
+
+    def _guard_mkdir(self, d: Path) -> None:
+        """mkdir 前的等效 guard（P3-1）：目录必须是允许根本身或其祖先。"""
+        resolved = d.resolve()
+        for root in self._allowed_roots():
+            if resolved == root or resolved in root.parents:
+                return
+        raise CanaryNamespaceError(
+            f"canary mkdir 路径逃逸 {resolved}：不是任何允许根或其祖先"
         )
 
     def guard_namespace(self) -> None:
@@ -259,12 +310,23 @@ class CanaryWiring:
         if self.dry_run:
             return self.dry_run_plan()
 
-        # 生产挂载点（真实 wiring）
-        from test_replay_capture import (
-            _counterfactual_bytes,
-            _forecast_bytes,
-            _snapshot_bytes,
-        )
+        # 生产挂载点（真实 wiring）。
+        # P3-2 monorepo 依赖边界：canary 脚本不是独立产物——它直接复用
+        # 仓库 tests/ 目录下 test_replay_capture.py 的合成载荷构造器
+        # （sys.path 注入 tests/），因此运行前提是完整 monorepo checkout
+        # （tests 目录必须存在）。import 失败时给出清晰提示而非裸 ImportError。
+        try:
+            from test_replay_capture import (
+                _counterfactual_bytes,
+                _forecast_bytes,
+                _snapshot_bytes,
+            )
+        except ImportError as exc:  # pragma: no cover — 防御性提示
+            raise RuntimeError(
+                "canary 依赖 monorepo 的 tests/test_replay_capture.py 合成载荷"
+                "构造器（tests/ 目录必须随仓库存在）；import 失败说明当前不是"
+                f"完整 checkout 或 sys.path 异常: {exc}"
+            ) from exc
 
         from trader.delegation import (
             DelegationRecord,
@@ -290,10 +352,13 @@ class CanaryWiring:
             read_capture_failures,
         )
 
-        # pipeline_hooks 的只读 evidence 查询走 env 解析 db 路径——
-        # 在本次 canary 运行期间指向我们解析的 db（结束时恢复）。
+        # P3-3：pipeline_hooks 的只读 evidence 查询走 env 解析 db 路径，
+        # 且生产 hook **不支持 env/db_path 传参**（内部 resolve_football_db_path(None)
+        # 只读 os.environ）——因此这里必须临时改写全局 env，但把窗口缩到
+        # 最小（仅包住 _run_body）并在 finally 中恢复原值/删除。
         prior_env = os.environ.get(FOOTBALL_DB_ENV)
-        os.environ[FOOTBALL_DB_ENV] = str(self.db_path)
+        if prior_env != str(self.db_path):
+            os.environ[FOOTBALL_DB_ENV] = str(self.db_path)
         try:
             return self._run_body(
                 append_delegation_record=append_delegation_record,
@@ -340,13 +405,31 @@ class CanaryWiring:
                 return [_align(x, lineage) for x in obj]
             return obj
 
+        def _aligned(obj, lineage: str):
+            """_align + fail-loud 断言（P2-2）：替换未生效即抛错。
+
+            _align 依赖 tests/test_replay_capture 构造器中的字面量
+            （"m002-T24-a1" / "2026-09-16T09:00:00Z"）；fixture 一旦变更，
+            字面量替换会静默失效 → bundle 身份错乱。这里在改写后断言
+            产物确含 canary lineage 与决策时刻，杜绝静默耦合。
+            """
+            out = _align(obj, lineage)
+            blob = json.dumps(out)
+            if lineage not in blob or DECISION_AT not in blob:
+                raise CanaryNamespaceError(
+                    f"_align 未生效：构造器产物不含 canary lineage "
+                    f"{lineage!r} 或决策时刻 {DECISION_AT!r}（tests/"
+                    "test_replay_capture 构造器字面量已变更？）"
+                )
+            return out
+
         def _fc(mkt: str, sid: int, lineage: str) -> bytes:
             return json.dumps(
-                _align(json.loads(fn["forecast_bytes"](mkt, sid)), lineage)
+                _aligned(json.loads(fn["forecast_bytes"](mkt, sid)), lineage)
             ).encode()
 
         def _cf(mkt: str, sid: int, lineage: str):
-            return _align(json.loads(fn["counterfactual_bytes"](mkt, sid)), lineage)[
+            return _aligned(json.loads(fn["counterfactual_bytes"](mkt, sid)), lineage)[
                 "rows"
             ]
 
@@ -354,6 +437,9 @@ class CanaryWiring:
             return json.loads(fn["snapshot_bytes"](mkt, sid))
 
         runs, data = self.runs_dir, self.data_dir
+        # P3-1：根目录 mkdir 同样过等效 guard（不允许任何写入绕过护栏）
+        self._guard_mkdir(runs)
+        self._guard_mkdir(data)
         runs.mkdir(parents=True, exist_ok=True)
         data.mkdir(parents=True, exist_ok=True)
 
@@ -443,8 +529,7 @@ class CanaryWiring:
             ).resolve()
             and (t2dir / "prompt-message.bin").read_bytes()
             == (
-                f"canary-t2-claim-prompt-{self.prefix}: "
-                "escalate research for candA"
+                f"canary-t2-claim-prompt-{self.prefix}: escalate research for candA"
             ).encode()
             and ident["kind"] == "t2_dispatch_claim"
             and ident["run_id"] == self.run_id

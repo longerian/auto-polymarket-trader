@@ -210,3 +210,101 @@ def test_retrieval_semantics_preserved(full_run):
     ).ok
     assert _by_name(results, "MP5 readiness assembled_partial 不达 FULL").ok
     assert _by_name(results, "MP5 缺检索内容仍被如实报告").ok
+
+
+# ---------- P2-1: guard_write 白名单收窄 ----------
+
+
+def _wiring(tmp_path):
+    return CanaryWiring(
+        prefix="canary-t263",
+        runs_dir=tmp_path / "runs",
+        data_dir=tmp_path / "data",
+        db_path=tmp_path / "football.db",
+    )
+
+
+def test_guard_write_allows_strategy_plans_scoped_to_run_id(tmp_path):
+    """P2-1：strategy-plans 允许根内，目录名必须含 run_id（prefix 派生）。"""
+    w = _wiring(tmp_path)
+    good = (
+        tmp_path
+        / "runs"
+        / "capture"
+        / "strategy-plans"
+        / f"t24-{w.run_id}-strategy-plan-a"
+    )
+    w.guard_write(good / "strategy-plan.json")  # 不抛
+    # 他人（非 canary run 派生）的 sidecar 目录被拒
+    with pytest.raises(CanaryNamespaceError, match="strategy-plan"):
+        w.guard_write(
+            tmp_path / "runs" / "capture" / "strategy-plans" / "t24-real-run-x"
+        )
+
+
+def test_guard_write_bundles_and_labels_scoped_to_derived_ids(tmp_path):
+    """P2-1：replay-bundles/.labels 整目录根内限 prefix 派生 bundle_id。"""
+    w = _wiring(tmp_path)
+    for root in ("replay-bundles", ".labels"):
+        # 派生 bundle_id 允许
+        w.guard_write(tmp_path / "data" / root / w.bundle_id / "manifest.json")
+        w.guard_write(tmp_path / "data" / root / w.bundle_id2 / "label-0001.json")
+        # 任意其他 bundle id 被拒（fail-closed）
+        with pytest.raises(CanaryNamespaceError, match="bundle id"):
+            w.guard_write(tmp_path / "data" / root / "T24-real-market-x-a1" / "m")
+
+
+# ---------- P3-1: mkdir 等效 guard ----------
+
+
+def test_guard_mkdir_rejects_escape(tmp_path):
+    """P3-1：根目录 mkdir 必须过等效 guard，逃逸拒绝。"""
+    w = _wiring(tmp_path)
+    w._guard_mkdir(w.runs_dir)  # 允许根本身的祖先，不抛
+    w._guard_mkdir(w.data_dir)
+    with pytest.raises(CanaryNamespaceError, match="mkdir"):
+        w._guard_mkdir(tmp_path / "elsewhere")
+
+
+# ---------- P2-2: _align fail-loud ----------
+
+
+def test_align_fails_loud_when_constructor_literals_change(tmp_path, monkeypatch):
+    """P2-2：tests 构造器字面量变更时 _align 必须报错，不得静默失效。"""
+    import test_replay_capture
+
+    original = test_replay_capture._forecast_bytes
+
+    def mutated(market_id: str, snapshot_id: int) -> bytes:
+        blob = json.loads(original(market_id, snapshot_id))
+        blob["lineage_key"] = "m003-T24-b9"  # 模拟 fixture 变更后旧字面量失配
+        return json.dumps(blob).encode()
+
+    monkeypatch.setattr(test_replay_capture, "_forecast_bytes", mutated)
+    w = _wiring(tmp_path)
+    with pytest.raises(CanaryNamespaceError, match="_align 未生效"):
+        w.run()
+
+
+# ---------- P3-4: check FAIL → exit 1 ----------
+
+
+def test_main_returns_1_when_any_check_fails(tmp_path, capsys, monkeypatch):
+    """P3-4：任一 check FAIL 时报告 FAIL 且退出码 1。
+
+    直接篡改 bundle 字节会触发上游 verify 的硬异常（write-once/哈希链
+    fence 的设计行为），因此这里以确定性方式注入一个失败 check，回归
+    「报告 FAIL → _summary → exit 1」这条通路本身。
+    """
+    import scripts.canary_replay_wiring as crw
+
+    monkeypatch.setattr(
+        crw,
+        "run_canary",
+        lambda **kw: [crw.CheckResult("注入的失败检查", False, "tampered")],
+    )
+    rc = crw.main(["--prefix", "canary-t263"])
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "❌ 注入的失败检查" in out
+    assert "FAILED: ['注入的失败检查']" in out
