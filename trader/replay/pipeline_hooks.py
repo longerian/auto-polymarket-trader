@@ -824,7 +824,23 @@ def persist_retrieval_capture(
         return None
     sidecar = _attempt_dir(runs_dir, run_id, task_id, dispatch_id, attempt)
     if not sidecar.is_dir():
-        return None  # no pre-spawn sidecar — nothing to scope to
+        # #236 PR-C3 review P3-2: missing pre-spawn sidecar is an
+        # observable capture gap — journal it like an unresolvable
+        # session instead of silently dropping the retrieval bytes.
+        _fail_open(
+            record_capture_failure,
+            runs_dir=Path(runs_dir),
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=f"{run_id}:{task_id}",
+            market_id=task_id,
+            reason_code=RETRIEVAL_CAPTURE_FAILED,
+            detail=(
+                f"attempt sidecar {sidecar} does not exist — no pre-spawn "
+                "scope to attach retrieval bytes to"
+            ),
+        )
+        return None
     blobs: list[Path] = []
     for ev in events:
         content = ev["content"]

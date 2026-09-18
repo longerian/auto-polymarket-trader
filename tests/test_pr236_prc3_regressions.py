@@ -488,3 +488,98 @@ class TestGateStateContract:
         with pytest.raises(Exception) as ei:
             store.verify_bundle(cap.bundle_id)
         assert "gate-state" in str(ei.value) or "exact" in str(ei.value)
+
+
+# -- #236 PR-C3 review P3 regressions ---------------------------------------
+
+
+class TestGateStateRuntimeBreaker:
+    """P3-1: the gate-state circuit_breaker fields must come from the
+    runtime consumption point (breaker_ok/breaker_reason/actual
+    generation), never a hardcoded constant."""
+
+    def test_breaker_values_from_runtime_not_constant(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        import test_issue110_r1_pipeline as r1
+
+        import trader.replay.pipeline_hooks as hooks
+        import trader.risk_v2 as risk_v2_mod
+        from trader.strategy_versions import (
+            ImplementationGeneration,
+        )
+
+        captured: dict = {}
+        monkeypatch.setattr(
+            hooks,
+            "begin_v2_decision_capture",
+            lambda **_kwargs: object(),  # non-None sentinel cap
+        )
+
+        def _fake_finalize(_cap, **kwargs) -> None:
+            captured["gate_state"] = kwargs.get("gate_state")
+
+        monkeypatch.setattr(
+            hooks, "finalize_v2_decision_capture", _fake_finalize
+        )
+        monkeypatch.setattr(
+            risk_v2_mod,
+            "generation_order_count",
+            lambda *_a, **_k: 137,
+        )
+        monkeypatch.setattr(
+            risk_v2_mod,
+            "check_order_circuit_breaker",
+            lambda *_a, **_k: (True, "runtime-observed-ok"),
+        )
+
+        decision = r1._run(tmp_path)
+        assert decision.status == "paper_order"
+        state = captured["gate_state"]
+        assert state is not None
+        assert state["orders_today"] == 137
+        cb = state["circuit_breaker"]
+        # every breaker field traces to the runtime observation, not
+        # the pre-fix hardcoded {"ok": True, "generation":
+        # "edge_sized_v2"} triple
+        assert cb["ok"] is True
+        assert cb["reason"] == "runtime-observed-ok"
+        assert cb["generation"] == (
+            ImplementationGeneration.EDGE_SIZED_V2.value
+        )
+
+
+class TestPersistRetrievalCaptureMissingSidecar:
+    """P3-2: a missing pre-spawn attempt sidecar journals a durable
+    capture failure (same discipline as an unresolvable session)
+    instead of silently returning None."""
+
+    def test_missing_attempt_sidecar_journaled(self, tmp_path: Path):
+        runs = tmp_path / "runs"
+        runs.mkdir()  # NO attempt sidecar seeded
+        root = _fake_sessions_root(
+            tmp_path, "sk-1", b""
+        )  # resolvable but empty stream
+        assert (
+            persist_retrieval_capture(
+                runs_dir=runs,
+                run_id="run-1",
+                task_id="task-1",
+                dispatch_id="d-1",
+                attempt=1,
+                session_key="sk-1",
+                sessions_root=root,
+            )
+            is None
+        )
+        failures = read_capture_failures(runs, "run-1")
+        recs = [
+            f
+            for f in failures
+            if f["reason_code"] == "retrieval_capture_failed"
+            and "attempt sidecar" in str(f.get("detail", ""))
+        ]
+        assert recs, (
+            "missing pre-spawn sidecar must journal a durable "
+            f"retrieval_capture_failed record, got {failures}"
+        )

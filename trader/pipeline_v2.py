@@ -515,6 +515,13 @@ def run_v2_decision(
     # commitment-recovery retry did NOT; its bundle honestly stays
     # assembled_partial with the ORIGINAL lineage's bundle carrying
     # the exact state).
+    # #236 PR-C3 review P3-1: holder for the REAL breaker values
+    # observed at the consumption point (late-bound by _gate_state);
+    # pre-gate default is the fail-open ok triple.
+    breaker_ok: bool = True
+    breaker_reason: str | None = None
+    breaker_generation: str | None = None
+
     def _gate_state(execution: dict | None = None) -> dict | None:
         if _commitment_recovery:
             return None
@@ -524,7 +531,15 @@ def run_v2_decision(
             "gate_consumed": True,
             "commitment_recovery": False,
             "orders_today": orders_today,
-            "circuit_breaker": {"ok": True, "generation": "edge_sized_v2"},
+            "circuit_breaker": {
+                "ok": bool(breaker_ok),
+                "reason": breaker_reason,
+                "generation": (
+                    breaker_generation
+                    if breaker_generation is not None
+                    else ImplementationGeneration.EDGE_SIZED_V2.value
+                ),
+            },
             "risk_caps": {
                 "per_market_cap_usd": str(v2.per_market_cap_usd),
                 "daily_originated_cap_usd": str(
@@ -604,6 +619,7 @@ def run_v2_decision(
             breaker_ok, breaker_reason = check_order_circuit_breaker(
                 "paper", orders_today=orders_today
             )
+            breaker_generation = ImplementationGeneration.EDGE_SIZED_V2.value
             if not breaker_ok:
                 try:
                     storage.record_audit(
