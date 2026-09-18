@@ -1427,6 +1427,24 @@ class CodexTraderApp:
 
             return _provider
 
+        def _t24_lesson_context_provider(candidate, at):
+            # #253: lazy per-candidate lesson retrieval from the #215
+            # registry. Fail-open by construction inside
+            # retrieve_lesson_context (missing registry / tampered log /
+            # zero injectable lessons → status "unavailable", no lesson
+            # block); the delegation is never blocked.
+            def _provider():
+                from trader.lessons.injection import retrieve_lesson_context
+                from trader.lessons.registry import DEFAULT_REGISTRY_ROOT
+
+                return retrieve_lesson_context(
+                    DEFAULT_REGISTRY_ROOT,
+                    league=candidate.competition,
+                    now=at.isoformat() if hasattr(at, "isoformat") else None,
+                )
+
+            return _provider
+
         records_by_key: dict[str, object] = {}
         worker_error: BaseException | None = None
 
@@ -1458,6 +1476,18 @@ class CodexTraderApp:
                     if getattr(
                         self.config.strategy_v2,
                         "feature_snapshot_in_research",
+                        False,
+                    )
+                    else None
+                ),
+                # #253: default-OFF lesson-context wiring (V2 research
+                # experience loop). Same fail-open provider pattern as
+                # the feature snapshot.
+                lesson_context_provider=(
+                    _t24_lesson_context_provider(candidate, now)
+                    if getattr(
+                        self.config.strategy_v2,
+                        "lesson_context_in_research",
                         False,
                     )
                     else None

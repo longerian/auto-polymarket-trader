@@ -657,6 +657,7 @@ def settle_v2_market(
     market_id: str,
     winning_outcome: str,
     bundle_store_root: str | Path | None = None,
+    lesson_registry_root: str | Path | None = None,
 ) -> dict[str, list[int]]:
     """Settle every unsettled v2 ledger row for a resolved market.
 
@@ -778,6 +779,28 @@ def settle_v2_market(
 
         logging.getLogger(__name__).exception(
             "settlement label capture failed (fail-open)"
+        )
+    # #253: V2 shadow retrospective — after the ledgers committed,
+    # the settled samples feed the hindsight lesson emission into the
+    # #215 registry (register is the only machine ingest; the emitted
+    # lessons are RAW hypotheses for later validation). Fail-open and
+    # strictly AFTER settlement: a registry problem can never block
+    # or roll back settlement.
+    try:
+        from trader.lessons.hindsight_v2 import emit_v2_hindsight_lessons
+        from trader.lessons.registry import DEFAULT_REGISTRY_ROOT
+
+        emit_v2_hindsight_lessons(
+            lesson_registry_root
+            if lesson_registry_root is not None
+            else DEFAULT_REGISTRY_ROOT,
+            ledgers.path,
+        )
+    except Exception:  # noqa: BLE001 — fail-open, never block
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "v2 hindsight lesson emission failed (fail-open)"
         )
     return settled
 

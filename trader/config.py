@@ -255,6 +255,12 @@ class StrategyV2Config(BaseModel):
     # Snapshot build failures NEVER block a delegation (fail-closed,
     # recorded as feature_snapshot_status="build_failed:<reason>").
     feature_snapshot_in_research: bool = False
+    # #253: market-blind lesson-context injection into the V2 T-24
+    # research delegation prompt (default OFF — the envelope stays
+    # byte-identical until the flag is explicitly flipped). Lesson
+    # retrieval/whitelisting is fail-open: a missing registry degrades
+    # the delegation (no lesson block), it never blocks it.
+    lesson_context_in_research: bool = False
     # #126 Phase D: the UTC instant research regime B became
     # effective (feature_snapshot_in_research flipped ON at/after
     # this instant). REPORTING-ONLY provenance: the head-to-head
