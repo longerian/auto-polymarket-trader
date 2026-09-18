@@ -556,3 +556,59 @@ def test_prepare_packet_integrity_failure_excludes_case_from_ready(monkeypatch):
     assert plan["counts"]["ready"] + plan["counts"]["unjudgeable"] == 1
     # Determinism guard: reason embeds the specific structural cause.
     assert "MULTI_OR_MISSING_PACKET_HEADER" in unj["reason"]
+
+
+def test_prepare_cli_stdout_summary_contract(monkeypatch, tmp_path, capsys):
+    """Review P3 pin (PR #257 / #255): the prepare CLI's stdout must contain
+    a ``SUMMARY: ready=<N> unjudgeable=<N>`` line — the LLM orchestrator's
+    spawn-count self-check parses this exact format to derive the expected
+    number of judge sessions. If this contract ever changes, this test goes
+    red so the self-check prompt is updated in lockstep."""
+    import scripts.prepare_dual_judge as prep_mod
+
+    cutoff = "2026-08-09T12:00:00Z"
+    entry = dict(_case())
+    entry.update({
+        "status": "PENDING",
+        "case_id": "match-1-t2",
+        "cutoff_at": cutoff,
+        "template_version": "1",
+        "case_hash": "sha256:deadbeef",
+    })
+
+    def fake_discover(*args, **kwargs):
+        return [entry]
+
+    monkeypatch.setattr(prep_mod, "discover_pending_judge_cases", fake_discover)
+
+    db = tmp_path / "trader.db"
+    db.write_text("")
+    import trader.dbpaths as dbpaths_mod
+    monkeypatch.setattr(dbpaths_mod, "resolve_db_path", lambda p=None: db)
+
+    bench = tmp_path / "bench"
+    plan_path = tmp_path / "plan.json"
+
+    import sys
+    monkeypatch.setattr(
+        sys, "argv",
+        [
+            "prepare_dual_judge.py",
+            "--db", str(db),
+            "--bench-root", str(bench),
+            "--plan", str(plan_path),
+            "--bootstrap-state",
+        ],
+    )
+    rc = prep_mod.main()
+
+    assert rc == 0, "CLI must succeed on a valid READY case"
+    out = capsys.readouterr().out
+    # Contract pin: exact machine-parseable summary line the orchestrator
+    # self-check depends on (see orchestrator prompt / SPAWN-COUNT-MISMATCH).
+    import re
+    m = re.search(r"^SUMMARY: ready=(\d+) unjudgeable=(\d+)$", out, re.MULTILINE)
+    assert m is not None, f"stdout missing 'SUMMARY: ready=' contract line: {out!r}"
+    assert m.group(1) == "1", f"expected ready=1 for one valid case, got {m.group(1)}"
+    assert m.group(2) == "0"
+    assert plan_path.exists()
