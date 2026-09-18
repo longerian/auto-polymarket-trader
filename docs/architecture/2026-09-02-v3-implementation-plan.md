@@ -10,6 +10,19 @@ Baseline commit: `cc5a5cd3a5198a9529f86d7e89cdbc4d22dc01cc`
 
 Primary RFC: [issue #143](https://github.com/longerian/auto-polymarket-trader/issues/143)
 
+Amendment 2026-09-18 (branch `codex/v3-plan-alignment-l014-l015`, base `v3`
+@ `52e68530f108748c559906d74e575a89805eb970`): plan/contract alignment with
+the latest owner guidance on #143/#181 — the V3-04V vertical bridge, the
+L-015 operational/semantic duality invariant, L-001 amendments, L-003
+timing provenance, L-005/L-006 governance, and the L-014 decision
+evidence/replay architecture. This alignment is documentation/contract only.
+Behavior change: no. Production behavior change: no. It changes no code,
+schema, prompt, cron, config, database, runtime, V2, strategy, research
+regime, risk, approval, or execution behavior, and it does not implement
+L-014 or L-015. Production authority remains V2 until V3-10. All completed
+V3-01 through V3-04C history, names, and contracts are preserved exactly:
+nothing completed is renumbered, rewritten, or reinterpreted.
+
 ## 1. Decision and two-gate model
 
 `master` remains the stable V2 architecture line. V3 work branches from and merges
@@ -147,6 +160,60 @@ review, and rollout; it is not part of #143.
    service used by the conversational console.
 10. Strategy, sizing, risk, supported competitions, and 90-minute market scope
     are frozen throughout the architecture migration.
+11. Operational/runtime completion is orthogonal to semantic/domain health
+    (L-015). A process exit 0 or a Prefect `COMPLETED` state is operational
+    evidence only and is never sufficient for a GREEN semantic outcome.
+    A GREEN claim requires machine-readable semantic outcome evidence,
+    independently verified, with the expected source/provider/candidate
+    coverage actually met; outcomes must distinguish truthfully among
+    success, degraded, partial, no-op, and unknown (the exact public type
+    names are a later contract, not these words). Stale or missing evidence
+    resolves to unknown and fails closed. An evaluation/reference baseline
+    may be advanced only after an independently verified GREEN outcome.
+    Future Product Control status/runtime/failure reads must expose the
+    operational and semantic dimensions separately rather than collapse
+    them into one bit.
+
+### 3.1 Owner-lesson amendments (issue #181)
+
+These amendments extend lessons already partially consumed by V3-03C1
+(L-001, L-008, L-009) and L-012 by the 04A–C reads. They are binding plan
+guidance for every later slice; none of them is implemented by this
+alignment.
+
+- **L-001 amendments (durable continuation and delivery):**
+  - a session yield (`sessions_yield` or any equivalent conversational
+    hand-back) is not durable continuation — continuation across process,
+    session, or agent restarts must be owned by durable DomainJob/runtime
+    state, never by an in-memory Agent wakeup or a prompt-loop promise;
+  - an in-band self-check cannot cover runtime non-execution — the runtime
+    that did not execute cannot report that it did not execute, so
+    completeness must be provable without trusting the absent executor;
+  - critical side-effect completeness (spawns, artifacts, deliveries) must
+    be reconstructable by an out-of-band deterministic reconciler from
+    durable evidence alone (#142/#226);
+  - delivery authorization covers every path at the final publish boundary
+    — a gate that verifies only one of several delivery paths authorizes
+    nothing (#255/#260);
+  - caller parameters cannot bypass the approved backend routing/fallback
+    policy (#238) — the policy is owned where it is approved, and call
+    sites select among approved options at most.
+- **L-003 (decision-time scope provenance):** season, competition, and
+  provider scope is decision-time/config-time provenance — deterministically
+  derived (for example an in-progress season computed from the competition
+  calendar) or explicitly supplied — with boundary tests at the rollover
+  edges; a stale literal season must never survive as a permanent default
+  (#223).
+- **L-005/L-006 (research-regime governance):** predictor-visible lesson
+  injection remains a Research Regime Promotion Gate change even when the
+  injected material is labeled `reference_only`; post-settlement RAW lesson
+  emission alone does not change the research regime; and the
+  strategy-definition code-revision bump enforcement and research-regime
+  promotion are distinct gates — one may be satisfied while the other is
+  not, and neither implies the other.
+- **L-014 and L-015** are recorded as architecture sections rather than
+  ledger bullets: decision evidence/replay in section 4.7, and the
+  operational/semantic duality as invariant 11 above.
 
 ## 4. Target boundaries
 
@@ -222,6 +289,19 @@ Required command families, introduced only in later PRs:
 - operational: pause/resume, safe-job retry, refresh research, acknowledge alert;
 - policy: set runtime policy;
 - live capital: approve the exact current action.
+
+Sequencing amendment (2026-09-18): further horizontal Product Control
+expansion is explicitly deferred until the V3-04V vertical bridge
+(section 4.6.1) has established the semantic/runtime truth these surfaces
+must report. Deferred: `system_status`, `get_runtime_health`,
+`list_failures`, `get_performance`, `get_daily_report`, the northbound
+transports (HTTP/console adapters), and the command families above. The
+completed V3-04A/04B/04C reads remain valid and unchanged — their
+candidate/job/accepted-agent-activity list, get, and explanation contracts
+keep their published semantics — and the deferred surfaces return as
+separately contracted slices over the same boundary. Per invariant 11
+(L-015), the future status/runtime/failure reads must expose operational
+completion and semantic health as separate dimensions.
 
 The API is initially an in-process Python interface. HTTP is a transport adapter,
 not the domain boundary. This avoids making URL handlers or OpenClaw prompts the
@@ -885,10 +965,119 @@ risk, or replace SQLite leases/idempotency. `trader.db` stores only opaque
 Prefect deployment/flow/task references needed for audit.
 
 Prefect has a separate database and credentials from production business state.
-Its first POC is the post-delivery daily-review sidecar from #142. Migration
-order after acceptance is sidecar, core daily review, recovery dispatcher, base
-scan, and T-2 last. T-2 cannot migrate until dense-cohort, duplicate-invocation,
-deadline, lease-loss, and restart tests are green.
+Its first POC is the post-delivery daily-review sidecar from #142, whose
+deterministic mechanics are owned first by V3-04V (section 4.6.1): the V3-05
+POC proves the operational adapter around those mechanics and never redefines
+them. Migration order after acceptance is sidecar, core daily review, recovery
+dispatcher, base scan, and T-2 last. T-2 cannot migrate until dense-cohort,
+duplicate-invocation, deadline, lease-loss, and restart tests are green.
+
+### 4.6.1 Near-term visible vertical bridge (V3-04V)
+
+V3-04V is the explicit near-term visible-vertical/convergence bridge
+interposed before the V3-05 Prefect POC. It is not a Product Control phase:
+the completed Product Control work (V3-04A–C) remains historical with its
+names and contracts unchanged, and the remaining horizontal Product Control
+expansion stays deferred behind the bridge. It reconciles the #143 umbrella
+narrative (whose original V3-4/V3-5 wording predates the completed Product
+Control slices) with repository history: the next authority to build is the
+deterministic vertical the deferred horizontal reads depend on. V3-04V owns
+the deterministic daily-review-sidecar mechanics, as isolated
+Python/V3-store authority over recorded inputs and fixtures:
+
+- **Durable prepare/spawn/collect/finalize continuation.** The sidecar
+  occurrence is represented by one or more DomainJobs plus durable
+  checkpoint/evidence state in the isolated V3 store; every continuation
+  boundary across prepare/spawn/collect/finalize is durable and
+  runtime/job-owned. The exact one-job-versus-multiple-job decomposition is
+  decided by the V3-04V implementation contract/ADR, not by this plan.
+  Continuation is never an OpenClaw `sessions_yield`, an in-memory Agent
+  wakeup, or any prompt-loop promise (L-001 amendment). A process exit, a
+  session loss, or an agent restart resumes from durable job/checkpoint
+  state or fails closed — it never silently abandons the run (#142/#226
+  zero-spawn and non-finalize failures).
+- **Independent deterministic completeness reconciliation/audit.** An
+  out-of-band reconciler reconstructs expected versus actual side-effect
+  completeness — spawned judges, produced artifacts, deliveries — from
+  durable evidence alone. The in-band self-check cannot cover runtime
+  non-execution and is never the completeness authority (L-001 amendment).
+- **Final delivery manifest/digest gate at the actual publish boundary.**
+  Delivery is authorized only by a manifest that covers every delivery path,
+  with content digests verified at the moment of publish. A gate over one of
+  several paths authorizes nothing (#255/#260).
+- **Centrally owned backend routing/fallback policy.** The approved
+  routing/fallback policy is owned where it is approved; call sites select
+  among approved options at most and their parameters cannot bypass it
+  (#238).
+
+V3-04V is isolated by construction: it takes no production authority, never
+registers, replaces, disables, or retires production cron, writes only to the
+isolated V3 data root, and cannot affect trading or T-2. It may decompose
+into sub-slices (V3-04V1, V3-04V2, …), each still changing at most one
+authority boundary. Horizontal Product Control expansion (section 4.2
+deferral) waits behind this bridge: the deferred reads report semantic and
+runtime truth that only the vertical can establish. V3-04V is not a Prefect
+slice — the V3-05 POC schedules these mechanics later.
+
+### 4.7 Decision evidence and replay (L-014)
+
+L-014 adds a Decision Evidence / Replay architecture as a later-phase
+delivery plan. It is recorded here as target architecture only: nothing in
+it is implemented by this alignment, and it is explicitly not part of the
+V3-04V vertical bridge — its implementation lands in the later
+replay/evaluation/data-continuity/cutover-hardening slices (V3-09A/V3-09B in
+section 9).
+
+- **Capture at the consumption point.** Decision-time inputs are captured
+  where they are consumed: repository/code revision is captured as an
+  identity (the repo SHA / code revision), while configuration, prompt,
+  schema, and the producer/retrieval inputs are captured as exact bytes
+  plus hashes as applicable — together with the requested/effective model
+  and fallback path, session/delegation evidence, market snapshot, feature
+  snapshot, retrieval/web evidence bytes, raw producer output, validated
+  output, strategy definition/config/calibration identity, and the
+  gate/risk/sizing/account state actually used, each as applicable to the
+  decision kind. Missing decision-time inputs may not later be
+  reconstructed and presented as exact.
+- **Capture failure downgrades, never rewrites.** A capture failure may
+  only truthfully downgrade replay readiness to PARTIAL or NON_REPLAYABLE
+  as appropriate; it must not change the original trading/decision
+  outcome.
+- **Two replay modes, never conflated.** Deterministic strategy replay
+  (frozen inputs, no LLM, no network) and frozen-context research replay
+  (the full producer-visible context, re-runnable offline against a new
+  model) are distinct capabilities with distinct completeness requirements;
+  the exact V3 enum/type names that encode the distinction are deferred to
+  V3-09A.
+- **Verifier-derived readiness.** Replay readiness is computed by an
+  independent verifier from bound observable facts and is never a producer
+  self-report. The plan-level readiness vocabulary is exactly
+  FULL/PARTIAL/NON_REPLAYABLE; exact V3 enum/type names are deferred to
+  V3-09A.
+- **Hindsight exclusion.** Settlement and hindsight labels are append-only
+  and physically excluded from replay inputs; suspected leakage downgrades
+  readiness rather than being repaired away.
+- **Write-once, content-addressed evidence.** Decision evidence is stored
+  write-once and content-addressed with exact lineage binding. The same
+  identity with different content is a conflict that poisons the identity:
+  the conflicting evidence is quarantined, never silently replaced, repaired,
+  or averaged into validity.
+- **Backup acceptance.** A backup is accepted only with an online-consistent
+  backup (never a mid-write copy), a recorded manifest with content hashes,
+  independent verification of a second copy, a scratch restore plus
+  `quick_check`, and reference-safe retention — backups are
+  manifest-referenced evidence and never an authority that can shadow live
+  truth.
+
+The existing V2 replay work (#236 PR-A on `master`: replay-readiness SSOT,
+`ReplayBundleV1`, audit CLI) is semantic precedent and a fixture source,
+not vocabulary or implementation authority.
+Current V2 paths, cron, Feishu delivery, and pipeline glue must not become
+V3 authority by relabeling: V3 implements its own evidence/replay slices
+inside its isolated boundary, and any reuse is a deliberate, reviewed
+reimplementation decision. Baseline advancement under replay evidence
+remains governed by invariant 11 (L-015): only an independently verified
+GREEN outcome advances a baseline.
 
 ## 5. Current-to-target code map
 
@@ -915,6 +1104,11 @@ deadline, lease-loss, and restart tests are green.
 | `openclaw/cron/cron-manifest.yaml` | Repository mirror of deployed schedules, not runtime truth | Initially unchanged. Later generated/validated deployment manifest; deployed runtime remains explicitly observable. |
 
 ## 6. Database migration strategy
+
+Decision-time evidence continuity (L-014, section 4.7) is part of this
+strategy: the V3-09A/V3-09B slices extend the same additive, isolated, and
+reversible discipline to decision evidence, replay readiness, and backup
+acceptance.
 
 ### 6.1 Additive V3 schema
 
@@ -990,6 +1184,11 @@ compatibility projections. Production V2 remains sole authority until V3-10.
 
 - Run a WAL-consistent backup and restore drill before the V3-10 production
   import/authority switch. No pre-V3-10 phase expands the live V2 schema.
+- Backup acceptance (L-014) requires an online-consistent backup (never a
+  mid-write file copy), a recorded manifest with content hashes, independent
+  verification of a second copy, a scratch restore plus `quick_check`,
+  and reference-safe retention — backups are manifest-referenced evidence,
+  never an authority that can shadow live truth.
 - Run migration/backfill against a copied fixture or a DB selected through
   `AUTO_POLYMARKET_DB_PATH`; never relocate `data/` to isolate a test.
 - A pre-switch rollback is a code rollback because new tables are additive.
@@ -1053,6 +1252,13 @@ If a phase still crosses more than one authority boundary or cannot be reviewed
 and reverted independently, split it into sequential sub-PRs without pulling
 later-phase scope forward.
 
+Numbering note (2026-09-18): the #143 umbrella body still narrates an older
+V3-4/V3-5 sequence. Repository history is authoritative: V3-04A–C are
+completed and unchanged Product Control phases, and V3-04V is an interposed
+visible-vertical/convergence bridge — not a Product Control phase — before
+V3-05; the remaining Product Control work is deferred behind it (section
+4.2). No completed phase is renumbered or reinterpreted.
+
 | PR | Scope | Dependency and exit gate |
 |---|---|---|
 | V3-00 | Architecture foundation and characterization: ADRs, module/dependency map, typed contract drafts, current-behavior characterization tests, compatibility/migration/rollback plan, and SSOT boundaries | No schema authority, cron, research output, risk, or execution change. Architecture review is the gate for V3-01. |
@@ -1064,12 +1270,15 @@ later-phase scope forward.
 | V3-04A | Product Control read boundary: one typed transport-neutral read-only in-process application contract — injected `ProductControlReadPort` snapshot plus deterministic `ProductControlReadFacade` for candidate/job/accepted-agent-activity list/get reads with typed cursors and fail-closed failures | Split from V3-04: no store/repository adapter (the real V3-store snapshot adapter is separately reviewable 04B), no commands, authorization, idempotency or audit plane, and no HTTP/Web UI/CLI/OpenClaw change. |
 | V3-04B | Real read-only Product Control V3-store snapshot adapter implementing the 04A port with one atomic cross-resource SQLite snapshot, deterministic snapshot ids, and bounded in-process exact-replay cache | Explicit already-validated isolated CandidateStore only; strict all-row/domain reconstruction and corrupt/unavailable/snapshot-unavailable mapping; no schema migration, durable snapshot authority, transport, production composition, mutation, policy, or V2 behavior. |
 | V3-04C | Product Control candidate explanation read: the additive `explain_candidate` query over the same 04A contract and 04B snapshot — typed timeline evidence derived in the existing one-transaction capture plus strict origin/timeline/safe-event read models with bounded event pagination | Contract version stays 1 and every existing 04A/04B request, response, ordering, cursor, and snapshot identity semantic is unchanged; complete strictly validated history before any page is sliced, safe event projection omits idempotency key/actor/evidence refs/row id, present-candidate-without-complete-timeline is corruption, and no action/transition policy is duplicated. No schema/migration, repository/domain, durable snapshot, transport, production composition, or V2 change. |
-| V3-04 | Product Control API: one typed northbound boundary for OpenClaw Console and Web Console, command risk classes, authorization, idempotency, and audit | UI/LLM cannot bypass Kernel authority. Start read-only; privileged commands remain behind existing gates. |
-| V3-05 | Isolated Prefect POC for `daily-review-sidecar` only | May be developed independently of #142 production convergence. Prove schedule, retry, timeout, crash/restart, history, observability, separate runtime store, and failure isolation. POC can be removed without changing Kernel design; production takeover remains gated. |
+| V3-04 | Product Control API: one typed northbound boundary for OpenClaw Console and Web Console, command risk classes, authorization, idempotency, and audit | UI/LLM cannot bypass Kernel authority. Start read-only; privileged commands remain behind existing gates. Horizontal remainder (`system_status`, `get_runtime_health`, `list_failures`, `get_performance`, `get_daily_report`, northbound transports, command families) is deferred behind V3-04V; completed 04A–C stay valid and unchanged. |
+| V3-04V | Interposed visible-vertical/convergence bridge (not a Product Control phase): deterministic daily-review-sidecar mechanics in the isolated V3 runtime — durable prepare/spawn/collect/finalize continuation over one or more DomainJobs plus durable checkpoint/evidence state (never `sessions_yield`/in-memory wakeup; one-vs-multiple-job decomposition decided by the V3-04V contract/ADR), independent out-of-band completeness reconciliation/audit, final delivery manifest/digest gate at the actual publish boundary, and centrally owned backend routing/fallback policy call sites cannot override | Precedes V3-05. Isolated only: no production authority, no production cron registration/replacement/disable/retire, no trading or T-2 effect; runs against recorded inputs/fixtures and writes only to the isolated V3 data root. Sub-slices V3-04V1… allowed, one authority boundary each. Deferred horizontal Product Control reads wait behind it (section 4.2). |
+| V3-05 | Isolated Prefect POC for `daily-review-sidecar` only | May be developed independently of #142 production convergence; it schedules the V3-04V mechanics and never owns or redefines them. Prove schedule, retry, timeout, crash/restart, history, observability, separate runtime store, and failure isolation. POC can be removed without changing Kernel design; production takeover remains gated. |
 | V3-06 | Web Console V3 read models and UI: candidate, job, agent, runtime, risk/execution, review/eval/performance views | Preserve existing console and `DESIGN.md`. Prefer read-only; any safe operation uses V3-04 and a separate authorization review. |
 | V3-07 | Operational scheduler adapters and migration rehearsal: sidecar, maintenance/backup/settlement helper, recovery, base, then T-2 last | One flow per sub-PR in an isolated runtime with recorded inputs or read-only exports, deterministic equivalence, observation, and rollback. It never registers, replaces, disables, or retires production cron; that happens only in V3-10. T-2 requires deadline/capacity evidence. |
 | V3-08 | `PydanticAIBackend` shadow A/B on a non-critical cognitive task | Never replaces critical production research without a separate evidence gate. Compare validity, quality, latency, cost, provenance, and failure recovery. |
-| V3-09 | Production hardening and cutover preparation: physical isolation, backup/restore and DB migration rehearsals, failure injection, unavailable-runtime fail-closed behavior, paper shadow, console consistency, and rollback runbook | Preparation only. It does not switch production cron, DB authority, or live execution. |
+| V3-09A | Decision evidence capture and deterministic replay (L-014): decision-time inputs captured at each consumption point (repo/code-revision identity plus config/prompt/schema/model/fallback/session/market/feature/retrieval/raw-producer/validated-output/strategy/gate-risk-sizing bytes and hashes, as applicable), write-once/content-addressed evidence with conflict poisoning and exact lineage, hindsight exclusion, and verifier-derived readiness (FULL/PARTIAL/NON_REPLAYABLE; exact V3 enum/type names are this slice's deliverable) | Later-phase slice, not part of V3-04V. No current V2 path, cron, Feishu delivery, or pipeline glue becomes V3 authority; V2 #236 PR-A work is semantic precedent/fixtures only. Isolated evidence stores only; no production routing, research regime, strategy, risk, approval, or execution change. |
+| V3-09B | Replay-backed evaluation, data continuity, and backup acceptance (L-014/L-015): replay-invariant evaluation and baseline advancement only after independently verified GREEN, decision-evidence continuity tiers, online-consistent backup with manifest/hash, independent second-copy verification, scratch restore plus `quick_check`, and reference-safe retention | Depends on V3-09A. Cutover-hardening preparation only: does not switch production cron, DB authority, or live execution, and does not change the research regime or any gate semantics. |
+| V3-09 | Production hardening and cutover preparation: physical isolation, backup/restore and DB migration rehearsals, failure injection, unavailable-runtime fail-closed behavior, paper shadow, console consistency, and rollback runbook | Preparation only. It does not switch production cron, DB authority, or live execution. Backup/restore rehearsals absorb the V3-09A/V3-09B acceptance evidence. |
 | V3-10 | Explicit production cutover | Separate Go/No-Go decision after required observation. Freeze V2 baseline, back up state, explicitly migrate runtime, and preserve the `master`/V2 rollback path. Never automatic. |
 
 PR numbers are sequencing gates, not permission to merge concurrently. A phase
@@ -1122,6 +1331,9 @@ characterization/regression coverage and an exact-head full-suite result.
    fallback provenance, and duplicate callback.
 7. **Runtime adapter tests:** Prefect restart, task replay, timeout and duplicate
    invocation with SQLite truth unchanged; no real credentials or live database.
+   The V3-04V sidecar mechanics — durable continuation, out-of-band
+   reconciliation, delivery gate, routing/fallback policy — are proven
+   deterministically before and independently of the Prefect POC.
 8. **Web tests:** read-model snapshots, route/method safety, content-security
    headers, keyboard/focus/accessibility, stale/unavailable evidence, and no
    client-side business-rule derivation.
@@ -1155,6 +1367,14 @@ store and fake workers/providers.
 | #127 | Side-effect-aware execution outcomes, claim-token fencing, and account trust halt/unhalt remain exact. |
 | #119 | No test or dev path can touch, relocate, or replace the live database. |
 | #54/#55 | Bounded T-24 batches and fixed durable T-2 dispatch survive timeout/restart without dynamic one-shot jobs. |
+| #142/#226 (async continuation) | Sidecar prepare/spawn/collect/finalize continuation is durable (DomainJob/runtime-owned over one or more jobs plus checkpoint/evidence state, never `sessions_yield` or in-memory wakeup); process exit or session loss resumes from durable state or fails closed. |
+| #142/#226 (zero-spawn/non-finalize) | A run that spawned nothing or never finalized cannot report success: the out-of-band deterministic reconciler reconstructs completeness from durable evidence and the run degrades/fails closed (L-001/L-015). |
+| #233/#247 (operational-complete, semantic-degraded) | Operational completion (exit 0 / job completed) is never semantic GREEN: stale or missing machine-readable outcome evidence resolves to unknown and fails closed (L-015). |
+| #233/#247 (stale/missing outcome, source-set shrink) | Outcome verification checks the expected source/provider/candidate coverage; a shrunk or stale expected set cannot requalify as coverage, and the outcome is reported as degraded/partial truthfully. |
+| #236 (frozen replay bytes/readiness/tamper/restore) | Decision evidence is frozen at consumption; readiness is verifier-derived; hash/tamper divergence poisons the evidence; restore plus `quick_check` proves the backup before acceptance (L-014). |
+| #238 (fallback bypass) | Call-site parameters cannot bypass the approved backend routing/fallback policy; an out-of-policy fallback is a fail-closed violation, never a success. |
+| #255/#260 (out-of-band completeness/delivery gate) | Delivery authorization covers every path at the actual publish boundary through the manifest/digest gate; partial-path verification authorizes nothing. |
+| #223 (season rollover) | Season/competition/provider scope is decision-time/config-time provenance, deterministically derived or explicitly supplied with rollover boundary tests — never a stale literal default (L-003). |
 
 ### 10.3 Merge and rollout gates
 
@@ -1190,6 +1410,22 @@ V3-0 should record the following decisions before their dependent PR begins:
 6. Prefect deployment/storage topology and production isolation.
 7. Read-model versioning and Web Console compatibility lifetime.
 8. Command authentication/threat model before any console mutation.
+9. Decision evidence capture and replay topology (L-014): what identity and
+   which exact bytes-plus-hashes are captured at each consumption point, the
+   write-once/content-addressed evidence store with conflict poisoning and
+   exact lineage binding, the hindsight-exclusion boundary, and the
+   verifier-derived FULL/PARTIAL/NON_REPLAYABLE readiness classification
+   with its exact V3 enum/type names. Recommended: treat #236 PR-A as
+   semantic precedent and a fixture source — not vocabulary authority — and
+   implement V3-owned V3-09A/V3-09B slices.
+10. Operational versus semantic outcome duality (L-015): the public typed
+    outcome vocabulary (success/degraded/partial/no-op/unknown — exact names
+    are this ADR's deliverable) and the dual-dimension Product Control
+    status/runtime/failure read models.
+11. Daily-review-sidecar deterministic mechanics ownership (V3-04V): the
+    DomainJob continuation model, the out-of-band completeness reconciler,
+    the delivery manifest/digest gate, and the non-overridable
+    routing/fallback policy as the pre-Prefect vertical.
 
 ## 12. Completion criteria
 
@@ -1208,6 +1444,15 @@ V3 is architecture-stable only when:
   restore drill, and production canaries are green;
 - live execution, approval, strategy, risk, and 90-minute market behavior are
   demonstrably unchanged;
+- no operational completion — process exit 0 or Prefect `COMPLETED` — is ever
+  reported as semantic GREEN without machine-readable, independently verified
+  outcome evidence and expected source/provider/candidate coverage, and
+  baselines advance only after independently verified GREEN (L-015);
+- decision-time evidence is captured at the consumption point, replay
+  readiness is verifier-derived with hindsight physically excluded, and
+  evidence is write-once/content-addressed with conflict poisoning (L-014);
+- delivery is authorized only through the final publish-boundary
+  manifest/digest gate covering every path (L-001 amendment); and
 - obsolete compatibility writers and prompt control flow are removed only after
   their consumers and rollback windows are exhausted.
 
