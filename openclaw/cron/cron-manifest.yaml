@@ -325,3 +325,36 @@
     滚动 7 天保守最大值窗口，仅 GREEN 时滚动更新；首跑 GREEN 自动
     --save-baseline），完整证据报告原样投递 #233 跟进线程。
     绝不自行重跑 ingest / 改 baseline / 建 cron。
+
+- name: "i260-audit-spawn-vs-transcripts"
+  id: "i260-audit-spawn-vs-transcripts"  # operator-assigned UUID on registration
+  schedule:
+    kind: cron
+    expr: "10 23 * * *"  # 每日 23:10，两轮 judge 运行 + transcript 采集之后
+    tz: Asia/Shanghai
+  sessionTarget: isolated
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1536535757907566652"  # #evolve
+  deleteAfterRun: false
+  timeoutSeconds: 300
+  prompt_file: prompts/audit-spawn-vs-transcripts.md
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1536535757907566652"  # #evolve
+    cooldownMs: 3600000
+  description: >
+    Issue #260：spawn-count 审计的确定性代码层兜底（#255 Option 2），
+    独立于任何 LLM 运行时 —— 纯 Python 脚本
+    scripts/audit_spawn_vs_transcripts.py，无 LLM 调用。每日 23:10
+    （两轮 judge 运行 + collect_judge_transcripts 采集之后）在生产主目录
+    只读核对：judge-plan.json 的 spawn 条目数（期望 = counts.ready ×
+    judge_ids 数）vs data/research-bench/judges/ 实际落盘 transcript 数
+    （canonical 命名契约 <case_id>_<judge_id>_v1.json，见 prepare_dual_judge；
+    兼容早期 <case_id>_<agent_id>_v1.json 变体）。任何缺失 → MISMATCH，
+    exit 1，结构化 JSON 报告 + 人话一行原样投递 #evolve（沿用 PR #257
+    的 SPAWN-COUNT-MISMATCH fail-visible 政策）；不静默、不自动重试、
+    不自动修复。plan/目录缺失 → exit 2 INPUT-MISSING，同样投递。
+    绝不写任何生产数据路径，绝不自行重跑 pipeline 或建 cron。
