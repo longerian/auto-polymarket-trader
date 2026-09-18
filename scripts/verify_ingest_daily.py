@@ -72,6 +72,51 @@ def _fail_closed(reason: str, *, problem: str = "data-bad") -> int:
     return 1
 
 
+def _commit_baseline_if_changed(baseline_path: Path) -> None:
+    """Commit + push the rolling baseline after a GREEN run (issue
+    #247 follow-up): the baseline is now a tracked asset, so every
+    GREEN day's roll-forward must land in git to keep the master
+    working tree clean. NEVER called on NOT GREEN runs (a bad day's
+    on-disk state stays dirty on purpose for forensics). Git
+    failures are warnings only — a failed push must not turn a GREEN
+    verdict red, and must not be silently swallowed either.
+    Skipped when the file is unchanged or the path is not inside a
+    git work tree (e.g. pytest sandboxes)."""
+    import subprocess as _sp
+
+    repo_root = baseline_path.parent
+    def _git(*git_args: str) -> _sp.CompletedProcess:
+        return _sp.run(["git", "-C", str(repo_root), *git_args],
+                       capture_output=True, text=True)
+
+    inside = _git("rev-parse", "--is-inside-work-tree")
+    if inside.returncode != 0 or inside.stdout.strip() != "true":
+        return
+    status = _git("status", "--porcelain", "--", str(baseline_path))
+    if status.returncode != 0 or not status.stdout.strip():
+        return  # unchanged (or status failed) — nothing to commit
+    add = _git("add", "--", str(baseline_path))
+    if add.returncode != 0:
+        print(f"WARNING: baseline git-add failed; {add.stderr.strip()}",
+              file=sys.stderr)
+        return
+    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    commit = _git("commit", "-m", f"chore(#247): "
+                  f"roll ingest-outcome baseline ({date} GREEN run)")
+    if commit.returncode != 0:
+        print(f"WARNING: baseline git-commit failed; {commit.stderr.strip()}",
+              file=sys.stderr)
+        return
+    push = _git("push")
+    if push.returncode != 0:
+        print(f"WARNING: baseline git-push failed (committed locally); "
+              f"{push.stderr.strip()}", file=sys.stderr)
+        return
+    sha = _git("rev-parse", "--short", "HEAD").stdout.strip()
+    print(f"NOTE (issue #247): rolling baseline committed & pushed "
+          f"({sha}) from this GREEN run.")
+
+
 def _content_timestamp(path: Path) -> float | None:
     """Generation time recorded INSIDE the outcomes JSON (review P3:
     mtime-only freshness is spoofable/brittle — copies, rsync, checkouts
@@ -172,6 +217,7 @@ def main(argv: list[str] | None = None) -> int:
                     f"NOTE (issue #247 first run): baseline initialized "
                     f"at {baseline_path}; future runs verify against it."
                 )
+                _commit_baseline_if_changed(baseline_path)
             else:
                 print(
                     f"WARNING: baseline capture failed "
@@ -200,6 +246,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"NOTE (issue #247): rolling baseline updated "
                 f"({baseline_path}) from this GREEN run."
             )
+            _commit_baseline_if_changed(baseline_path)
         else:
             print(
                 f"WARNING: rolling baseline update failed "
