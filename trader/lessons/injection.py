@@ -76,13 +76,24 @@ INJECTABLE_SUPPORT_STATUSES: frozenset[str] = frozenset(
 #: Regex over whitelisted free text: decision-time market-price
 #: vocabulary. Case-insensitive, word-ish boundaries. A match fails
 #  the WHOLE lesson closed (excluded from injection).
+#: English vocabulary: case-insensitive, word boundaries
+#: (``\bprice\b`` etc. — bare ``price``/``prices``/``quote``/
+#: ``quotes``/``mid`` are decision-time market words too, #253 PR
+#: review; ``\bmid\b`` keeps "midfield"/"middle" intact).
 _MARKET_PRICE_CONTENT_PATTERN = re.compile(
-    r"(?i)\b("
-    r"q[ _-]?mid|qmid|midpoint|best[ _-]?bid|best[ _-]?ask|"
-    r"\bbid\b|\basks?\b|\bspread\b|\bbook\b|order[ _-]?book|"
-    r"implied[ _-]?prob|market[ _-]?(price|prob|quote)|"
-    r"\bodds\b|decimal[ _-]?odds|favourite|favorite"
-    r")\b"
+    r"(?i)(?:"
+    r"\b(?:q[ _-]?mid|qmid|midpoint|best[ _-]?bid|best[ _-]?ask|"
+    r"bid|asks?|spread|book|order[ _-]?book|"
+    r"implied[ _-]?prob|market[ _-]?(?:price|prob|quote)|"
+    r"prices?|quotes?|mids?|"
+    r"odds|decimal[ _-]?odds|favourite|favorite)\b"
+    r")"
+)
+
+#: 中文价格词：``\b`` 对 CJK 无效（\w 含 CJK 字符，词边界永不触
+#: 发），必须用子串匹配（#253 PR review: 裸中文价格词一律拦）。
+_MARKET_PRICE_CONTENT_ZH_PATTERN = re.compile(
+    "赔率|盘口|价格|水位|均价|水价"
 )
 
 #: Honesty note injected next to the lesson block: lessons are
@@ -112,7 +123,10 @@ def _now_iso() -> str:
 
 def statement_is_market_blind(statement: str) -> bool:
     """True when the free text carries no market-price vocabulary."""
-    return _MARKET_PRICE_CONTENT_PATTERN.search(statement or "") is None
+    text = statement or ""
+    if _MARKET_PRICE_CONTENT_ZH_PATTERN.search(text):
+        return False
+    return _MARKET_PRICE_CONTENT_PATTERN.search(text) is None
 
 
 def project_lesson_market_blind(entry: dict[str, Any]) -> dict[str, Any] | None:

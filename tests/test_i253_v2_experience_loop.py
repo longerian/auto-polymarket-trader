@@ -60,6 +60,7 @@ def _lesson(
     *,
     statement: str = "draw rate above peers",
     league: str | None = None,
+    min_effect: float = 0.03,
 ) -> Lesson:
     return Lesson(
         lesson_id=lesson_id,
@@ -70,7 +71,7 @@ def _lesson(
             metric="draw_rate",
             comparator=Comparator(type="constant", value=0.25),
             direction="greater",
-            min_effect=0.03,
+            min_effect=min_effect,
         ),
         discovery=Discovery(source="test", cutoff="2026-01-01T00:00:00+00:00"),
         created_at=NOW,
@@ -232,6 +233,44 @@ def test_projection_excludes_refuted_and_price_statements() -> None:
     assert statement_is_market_blind("q_mid implies a draw") is False
 
 
+def test_statement_market_blind_bare_english_price_words() -> None:
+    """#253 PR review P1: bare price/quote/mid must fail closed.
+
+    The deny-list keys existed but the regex only matched composed
+    forms (``market price``); the bare words slipped through.
+    """
+    # every bare English price word, one assertion per word
+    assert statement_is_market_blind("home win price around 0.60") is False
+    assert statement_is_market_blind("prices drift late") is False
+    assert statement_is_market_blind("the quote moved after news") is False
+    assert statement_is_market_blind("the quotes favour the home side") is False
+    assert statement_is_market_blind("the mid was 0.55") is False
+    assert statement_is_market_blind("model trails when the mids widen") is False
+    # composed forms still caught
+    assert statement_is_market_blind("market price is stale") is False
+    assert statement_is_market_blind("market quote widens") is False
+
+
+def test_statement_market_blind_word_boundaries_no_overreach() -> None:
+    """Bare-mid \b must NOT swallow midfield/middle/midweek."""
+    assert statement_is_market_blind("middle of the table teams draw more") is True
+    assert statement_is_market_blind("midfield pressing lifts draw rate") is True
+    assert statement_is_market_blind("midweek fixtures rotate squads") is True
+    assert statement_is_market_blind("draw rate above peers") is True
+
+
+def test_statement_market_blind_chinese_price_words() -> None:
+    """#253 PR review P1: 中文价格词一律拦（\b 对 CJK 无效）."""
+    assert statement_is_market_blind("赔率2.5") is False
+    assert statement_is_market_blind("盘口偏主队") is False
+    assert statement_is_market_blind("价格接近公允") is False
+    assert statement_is_market_blind("水位下降后模型偏离") is False
+    assert statement_is_market_blind("均价约0.6") is False
+    assert statement_is_market_blind("水价偏高时平局更多") is False
+    # 中文非价格表述仍放行
+    assert statement_is_market_blind("主场平局率高于同侪") is True
+
+
 def test_retrieve_filters_by_league_and_orders_supported_first(
     tmp_path: Path,
 ) -> None:
@@ -254,6 +293,70 @@ def test_retrieve_missing_registry_fails_open(tmp_path: Path) -> None:
     )
     assert wiring["status"] == "unavailable"
     assert wiring["lessons"] == []
+
+
+def test_retrieve_tampered_registry_returns_registry_error(
+    tmp_path: Path,
+) -> None:
+    """Tampered event log → status=unavailable + registry_error reason.
+
+    Never raises out of retrieve (fail-open: the delegation proceeds
+    without the lesson block).
+    """
+    root = _registry(tmp_path, _lesson("L-tamper", league="eng.1"))
+    events = root / "lesson-events.jsonl"
+    events.write_text(
+        events.read_text(encoding="utf-8") + "{not json\n",
+        encoding="utf-8",
+    )
+    wiring = retrieve_lesson_context(root, league="eng.1", now=NOW)
+    assert wiring["status"] == "unavailable"
+    assert wiring["lessons"] == []
+    assert str(wiring["reason"]).startswith("registry_error:")
+
+
+def test_retrieve_league_match_is_case_insensitive(tmp_path: Path) -> None:
+    root = _registry(tmp_path, _lesson("L-case", league="ENG.1"))
+    wiring = retrieve_lesson_context(root, league="eng.1", now=NOW)
+    assert wiring["status"] == "ok"
+    assert [item["lesson_id"] for item in wiring["lessons"]] == ["L-case"]
+    assert wiring["excluded"]["league"] == 0
+
+
+def test_retrieve_empty_registry_yields_no_injectable_lessons(
+    tmp_path: Path,
+) -> None:
+    """Events file exists but has zero events → no_injectable_lessons."""
+    root = tmp_path / "lesson-registry"
+    root.mkdir()
+    (root / "lesson-events.jsonl").write_text("", encoding="utf-8")
+    wiring = retrieve_lesson_context(root, league="eng.1", now=NOW)
+    assert wiring["status"] == "unavailable"
+    assert wiring["reason"] == "no_injectable_lessons"
+    assert wiring["lessons"] == []
+
+
+def test_retrieve_counts_refuted_lessons_in_excluded(tmp_path: Path) -> None:
+    """refuted lessons are counted in excluded['refuted'], not injected."""
+    root = _registry(
+        tmp_path,
+        _lesson("L-good", league="eng.1"),
+        _lesson("L-bad", league="eng.1", min_effect=0.05),
+    )
+    from trader.lessons.registry import LessonRegistry
+
+    registry = LessonRegistry(root)
+    registry.append_event(
+        "lesson_refuted",
+        lesson_id="L-bad",
+        payload={"validation_id": "v-refute"},
+        at=NOW,
+    )
+    registry.rebuild_projection(now=NOW)
+    wiring = retrieve_lesson_context(root, league="eng.1", now=NOW)
+    assert wiring["status"] == "ok"
+    assert [item["lesson_id"] for item in wiring["lessons"]] == ["L-good"]
+    assert wiring["excluded"]["refuted"] == 1
 
 
 # ── injection: envelope wiring stays market-blind ────────────────────────
