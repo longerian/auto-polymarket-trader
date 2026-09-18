@@ -102,3 +102,60 @@ def test_commit_baseline_noop_outside_git(tmp_path, capsys):
 
     vid._commit_baseline_if_changed(baseline)  # must not raise
     assert capsys.readouterr().out == ""
+
+
+def test_commit_baseline_retries_push_when_local_ahead(tmp_path, capsys):
+    """P1-1: commit succeeded but push failed previously -> next call
+    must retry the push even though the working tree is clean."""
+    import subprocess as sp
+
+    data_dir = _git_repo_with_baseline(tmp_path)
+    baseline = data_dir / "ingest-outcome-baseline.json"
+    baseline.write_text('{"history": []}', encoding="utf-8")
+    # first call: commit + push (remote reachable)
+    vid._commit_baseline_if_changed(baseline)
+    capsys.readouterr()
+    # simulate a failed push: local-only commit ahead of remote
+    baseline.write_text('{"history": [1]}', encoding="utf-8")
+    sp.run(["git", "-C", str(tmp_path), "add", "--", str(baseline)], check=True)
+    sp.run(["git", "-C", str(tmp_path), "commit", "-q", "-m", "local-only"],
+           check=True)
+    ahead_count = sp.run(
+        ["git", "-C", str(tmp_path), "rev-list", "--count",
+         "@{upstream}..HEAD"],
+        capture_output=True, text=True, check=True).stdout.strip()
+    assert ahead_count == "1"  # locale-safe ahead check
+    # second call: file unchanged vs HEAD but local ahead -> retry push
+    vid._commit_baseline_if_changed(baseline)
+    out = capsys.readouterr().out
+    assert "retried push landed" in out
+    assert "local-only" in sp.run(
+        ["git", "-C", str(tmp_path), "log", "origin/main", "-1", "--format=%s"],
+        capture_output=True, text=True, check=True).stdout
+
+
+def test_commit_baseline_does_not_sweep_other_staged_changes(tmp_path, capsys):
+    """P1-2: a staged foreign file must NOT be swept into the baseline
+    commit (git commit --only with explicit pathspec)."""
+    import subprocess as sp
+
+    data_dir = _git_repo_with_baseline(tmp_path)
+    baseline = data_dir / "ingest-outcome-baseline.json"
+    baseline.write_text('{"history": []}', encoding="utf-8")
+    foreign = tmp_path / "README.md"
+    foreign.write_text("foreign staged change", encoding="utf-8")
+    sp.run(["git", "-C", str(tmp_path), "add", "--", str(foreign)], check=True)
+
+    vid._commit_baseline_if_changed(baseline)
+
+    # baseline committed & pushed
+    assert "committed & pushed" in capsys.readouterr().out
+    commit_files = sp.run(
+        ["git", "-C", str(tmp_path), "show", "--name-only", "--format=", "HEAD"],
+        capture_output=True, text=True, check=True).stdout.split()
+    assert "data/ingest-outcome-baseline.json" in commit_files
+    assert "README.md" not in commit_files
+    # foreign change still staged, untouched
+    assert "M  README.md" in sp.run(
+        ["git", "-C", str(tmp_path), "status", "--porcelain"],
+        capture_output=True, text=True, check=True).stdout

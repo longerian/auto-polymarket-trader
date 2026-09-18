@@ -72,6 +72,20 @@ def _fail_closed(reason: str, *, problem: str = "data-bad") -> int:
     return 1
 
 
+def _ahead_of_upstream(_git) -> bool:
+    """True if the current branch has commits its upstream lacks
+    (i.e. a previous baseline commit never got pushed). Uses
+    rev-list --count, NOT `git status -sb` text — status output is
+    localized (e.g. "[领先 1]" on zh locale) and "ahead" would miss it."""
+    count = _git("rev-list", "--count", "@{upstream}..HEAD")
+    if count.returncode != 0:
+        return False
+    try:
+        return int(count.stdout.strip()) > 0
+    except ValueError:
+        return False
+
+
 def _commit_baseline_if_changed(baseline_path: Path) -> None:
     """Commit + push the rolling baseline after a GREEN run (issue
     #247 follow-up): the baseline is now a tracked asset, so every
@@ -93,16 +107,37 @@ def _commit_baseline_if_changed(baseline_path: Path) -> None:
     if inside.returncode != 0 or inside.stdout.strip() != "true":
         return
     status = _git("status", "--porcelain", "--", str(baseline_path))
-    if status.returncode != 0 or not status.stdout.strip():
-        return  # unchanged (or status failed) — nothing to commit
+    if status.returncode != 0:
+        return
+    changed = bool(status.stdout.strip())
+    if not changed:
+        # nothing new to commit — but a previous run may have committed
+        # locally with a FAILED push (review P1: without this retry the
+        # unpushed commit would linger forever because the tree is clean)
+        ahead = _ahead_of_upstream(_git)
+        if not ahead:
+            return
+        push = _git("push")
+        if push.returncode != 0:
+            print(f"WARNING: baseline git-push retry failed "
+                  f"(local commits still unpushed); {push.stderr.strip()}",
+                  file=sys.stderr)
+            return
+        sha = _git("rev-parse", "--short", "HEAD").stdout.strip()
+        print(f"NOTE (issue #247): retried push landed previous "
+              f"baseline commit(s) ({sha}).")
+        return
     add = _git("add", "--", str(baseline_path))
     if add.returncode != 0:
         print(f"WARNING: baseline git-add failed; {add.stderr.strip()}",
               file=sys.stderr)
         return
     date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    commit = _git("commit", "-m", f"chore(#247): "
-                  f"roll ingest-outcome baseline ({date} GREEN run)")
+    # review P1: --only + explicit pathspec so a dirty index from any
+    # OTHER staged change can never be swept into the baseline commit
+    commit = _git("commit", "--only", "-m", f"chore(#247): "
+                  f"roll ingest-outcome baseline ({date} GREEN run)",
+                  "--", str(baseline_path))
     if commit.returncode != 0:
         print(f"WARNING: baseline git-commit failed; {commit.stderr.strip()}",
               file=sys.stderr)
