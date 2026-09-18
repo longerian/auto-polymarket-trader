@@ -22,6 +22,7 @@ backups/
 # Runtime eval telemetry (Class B — not committed to Git)
 data/eval-traces/
 data/eval-reports/
+data/four-gates/
 data/research-bench/
 
 # Runtime candidate queue (Class C — local until promoted)
