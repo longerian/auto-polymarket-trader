@@ -1,0 +1,881 @@
+#!/usr/bin/env python
+"""Replay-wiring canary recipe, productized (issue #263).
+
+固化 #249/#259 两次生产合成 canary 的执行配方：真实生产 wiring
+（直接调用 ``trader.replay.pipeline_hooks`` 的生产挂载点函数）+
+合成 canary 身份（全量标识落在 ``--prefix`` 命名空间内）。
+
+五个挂载点全部打穿：
+  MP1  T2 dispatch capture        (persist_t2_dispatch_capture)
+  MP2  strategy plan sidecar      (persist_strategy_plan_capture，双 plan
+                                   + write-once 幂等 + 字节冲突毒化演示)
+  MP3  feature snapshot 决策时精确字节
+       (receipt→envelope input_ref→warehouse 行内 payload_json+payload_hash，
+        附「错 hash → journal 拒绝」篡改演示)
+  MP4  context_manifest 独立证据  (inputs/context-manifest/，不计 retrieval_refs)
+  MP5  retrieval content 语义     (空 manifest 不翻转 has_retrieval_content)
+
+外加：settlement label 追加 + 哈希链验证 + bundle 字节不变断言。
+
+PR-C3 扩展位：retrieval 生产端字节捕获（``capture_retrieval`` 挂载点）
+——见 :func:`_capture_retrieval_extension_point`。该挂载点入库后，
+在此处一键补验（把 readiness 语义检查从「空 manifest 不翻转」升级为
+「捕获字节入包 + manifest.retrieval_refs 非空」）。
+
+安全护栏（fail-closed）：
+  * 所有写入路径必须落在 ``<prefix>`` 命名空间内（runs/<prefix>-*/，
+    runs/capture/<prefix>-*/，data/replay-bundles/T24-<prefix>-*，
+    data/.labels/<prefix>-*，warehouse 中 fixture_id/comp/team 均带前缀）；
+  * 只写 runs/capture、data/replay-bundles、data/.labels 与 warehouse 的
+    canary 合成 fixture 行，绝不触碰真实市场数据；
+  * ``--dry-run`` 只打印将要写入的路径与动作，零写入。
+
+用法（生产 canary，默认前缀 ``canary``）::
+
+    python scripts/canary_replay_wiring.py
+
+隔离命名空间 + 自定义落点::
+
+    python scripts/canary_replay_wiring.py --prefix canary-prXXX \
+        --repo-sha "$(git rev-parse HEAD)"
+
+干跑（零写入）::
+
+    python scripts/canary_replay_wiring.py --dry-run
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+sys.path.insert(0, str(_REPO_ROOT / "tests"))  # 复用 test_replay_capture 构造器
+
+DECISION_AT = "2026-09-18T01:00:00Z"
+
+
+def _default_repo_sha() -> str:
+    """默认取当前 checkout 的 HEAD sha（bundle 要求 40-hex git sha）。"""
+    import subprocess
+
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=_REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return out.stdout.strip()
+    except Exception:  # noqa: BLE001 — 无 git 环境时回退全零占位
+        return "0" * 40
+
+
+REPO_SHA_DEFAULT: str | None = None  # None → 运行时 git rev-parse HEAD
+
+
+@dataclass
+class CheckResult:
+    name: str
+    ok: bool
+    detail: str = ""
+    evidence: list[str] = field(default_factory=list)
+
+
+class CanaryNamespaceError(RuntimeError):
+    """写入路径逃逸出 canary 命名空间 — fail-closed 拒绝。"""
+
+
+def _capture_retrieval_extension_point() -> None:
+    """PR-C3 retrieval 生产端字节捕获扩展位（issue #263 / #236）.
+
+    ``capture_retrieval`` 挂载点入库后，在 :func:`run_canary` 的 MP5
+    段落替换当前的「空 manifest 语义」检查：届时 canary 应携带真实
+    捕获的检索字节（sidecar → bundle ``inputs/retrieval/``），验证
+    manifest.retrieval_refs 非空且 hash 绑定，readiness 不再因缺检索
+    内容而降级。当前实现保留该检查的语义边界（空 manifest 不翻转
+    has_retrieval_content），确保扩展位接入时行为差异可被立即观测。
+    """
+    return None
+
+
+class CanaryWiring:
+    """一次 canary 合成运行的完整配方（可参数化、可干跑）。"""
+
+    def __init__(
+        self,
+        *,
+        prefix: str = "canary",
+        runs_dir: Path | None = None,
+        data_dir: Path | None = None,
+        db_path: Path | None = None,
+        repo_sha: str | None = None,
+        dry_run: bool = False,
+    ) -> None:
+        if not prefix or not prefix.replace("-", "").replace("_", "").isalnum():
+            raise CanaryNamespaceError(
+                f"非法 canary 前缀 {prefix!r}：须为字母数字/-/_ 且非空"
+            )
+        self.prefix = prefix
+        self.dry_run = dry_run
+        self.repo_sha = repo_sha or _default_repo_sha()
+        # 全部合成标识统一由前缀派生（#249/#259 配方）
+        self.run_id = f"{prefix}-wiring"
+        self.mkt = f"{prefix}-wiring-canary-mkt"
+        self.mkt2 = f"{prefix}-wiring-canary-mkt2"
+        self.lineage = f"{self.run_id}:canary-mkt"
+        self.lineage2 = f"{self.run_id}:canary-mkt2"
+        self.cand = "candA"
+        self.task = f"{self.run_id}-t24-{self.cand}"
+        self.dispatch = f"d-{prefix}"
+        self.dispatch_bad = f"d-{prefix}-bad"
+        self.fixture = f"{prefix}-wiring-fx1"
+        self.comp = f"{prefix}-wiring-comp"
+        self.home = f"{prefix}-wiring-home"
+        self.away = f"{prefix}-wiring-away"
+        self.bundle_id = f"T24-{self.mkt}-{self.lineage.replace(':', '-')}-a1".replace(
+            ":", "-"
+        )
+        self.bundle_id2 = f"T24-{self.mkt2}-{self.lineage2.replace(':', '-')}-a1"
+        self.results: list[CheckResult] = []
+        self.planned: list[tuple[str, Path]] = []
+
+        from trader.football.warehouse import resolve_football_db_path
+
+        self.runs_dir = (runs_dir or (_REPO_ROOT / "runs")).resolve()
+        self.data_dir = (data_dir or (_REPO_ROOT / "data")).resolve()
+        self.db_path = (db_path or resolve_football_db_path(None)).resolve()
+
+    # ---------- 安全护栏 ----------
+
+    def _allowed_roots(self) -> list[Path]:
+        return [
+            (self.runs_dir / self.run_id).resolve(),
+            (self.runs_dir / "capture" / self.run_id).resolve(),
+            (self.data_dir / "replay-bundles").resolve(),
+            (self.data_dir / ".labels").resolve(),
+            # warehouse：只允许 canary fixture 行（upsert/record 按 id 白名单，
+            # DB 文件本身必须是显式传入或生产默认路径）
+            self.db_path,
+        ]
+
+    def guard_write(self, path: Path) -> None:
+        """断言写入路径在 canary 命名空间允许的根之内，否则 fail-closed。"""
+        if self.dry_run:
+            self.planned.append(("write", path))
+            return
+        resolved = path.resolve()
+        for root in self._allowed_roots():
+            if resolved == root or root in resolved.parents:
+                return
+        raise CanaryNamespaceError(
+            f"canary 写入路径逃逸 {resolved} 不在允许根 "
+            f"{[str(r) for r in self._allowed_roots()]}"
+        )
+
+    def guard_namespace(self) -> None:
+        """全部合成标识必须携带 canary 前缀；warehouse fixture 行同理。"""
+        ids = [
+            self.run_id,
+            self.mkt,
+            self.mkt2,
+            self.lineage,
+            self.lineage2,
+            self.task,
+            self.fixture,
+            self.comp,
+            self.home,
+            self.away,
+            self.bundle_id,
+            self.bundle_id2,
+        ]
+        bad = [i for i in ids if self.prefix not in i]
+        if bad:
+            raise CanaryNamespaceError(f"合成标识未带前缀 {self.prefix!r}: {bad}")
+        # 绝不触碰 canary-pr249 / canary-pr259 既有证据与真实数据命名空间：
+        # 派生标识只允许出现在 <prefix>-* 树内（由 guard_write 路径断言兜底）。
+
+    def check(
+        self, name: str, ok: bool, detail: str = "", evidence: list[str] | None = None
+    ) -> None:
+        self.results.append(CheckResult(name, bool(ok), detail, evidence or []))
+        print(
+            f"[{'PASS' if ok else 'FAIL'}] {name}" + (f" — {detail}" if detail else "")
+        )
+
+    # ---------- 配方 ----------
+
+    def dry_run_plan(self) -> list[CheckResult]:
+        """--dry-run：只打印将要写入的路径与动作，零写入。"""
+        roots = self._allowed_roots()
+        print(f"dry-run: prefix={self.prefix} repo_sha={self.repo_sha}")
+        for root in roots:
+            print(f"  [would-write-under] {root}")
+        planned = [
+            ("write-once sidecar", self.runs_dir / self.run_id / "strategy"),
+            ("write-once sidecar (T2)", self.runs_dir / self.run_id / "strategy"),
+            (
+                "write-once sidecar",
+                self.runs_dir
+                / "capture"
+                / self.run_id
+                / "t2-dispatch"
+                / self.mkt
+                / "attempt-1",
+            ),
+            ("canary fixture 行", self.db_path),
+            (
+                "dispatch sidecar",
+                self.runs_dir / "capture" / self.run_id / "t24-dispatch",
+            ),
+            ("bundle 发布", self.data_dir / "replay-bundles" / self.bundle_id),
+            (
+                "bundle 发布（错 hash 演示）",
+                self.data_dir / "replay-bundles" / self.bundle_id2,
+            ),
+            ("settlement labels 追加", self.data_dir / ".labels" / self.bundle_id),
+        ]
+        for action, path in planned:
+            print(f"  [would-do] {action}: {path}")
+        print("dry-run: 零写入，未调用任何生产挂载点。")
+        return [
+            CheckResult(
+                "dry-run 零写入",
+                True,
+                "只打印路径，未写入",
+                [str(p) for _, p in planned],
+            )
+        ]
+
+    def run(self) -> list[CheckResult]:
+        self.guard_namespace()
+        if self.dry_run:
+            return self.dry_run_plan()
+
+        # 生产挂载点（真实 wiring）
+        from test_replay_capture import (
+            _counterfactual_bytes,
+            _forecast_bytes,
+            _snapshot_bytes,
+        )
+
+        from trader.delegation import (
+            DelegationRecord,
+            DelegationStatus,
+            append_delegation_record,
+        )
+        from trader.football.features import feature_snapshot_hash
+        from trader.football.timeutil import canonical_utc
+        from trader.football.warehouse import (
+            FOOTBALL_DB_ENV,
+            FootballWarehouse,
+            guard_live_football_db,
+        )
+        from trader.replay.capture import verify_settlement_labels
+        from trader.replay.contract import BundleStore
+        from trader.replay.pipeline_hooks import (
+            capture_settlement_label,
+            capture_v2_decision_bundle,
+            persist_dispatch_capture,
+            persist_raw_producer_response,
+            persist_strategy_plan_capture,
+            persist_t2_dispatch_capture,
+            read_capture_failures,
+        )
+
+        # pipeline_hooks 的只读 evidence 查询走 env 解析 db 路径——
+        # 在本次 canary 运行期间指向我们解析的 db（结束时恢复）。
+        prior_env = os.environ.get(FOOTBALL_DB_ENV)
+        os.environ[FOOTBALL_DB_ENV] = str(self.db_path)
+        try:
+            return self._run_body(
+                append_delegation_record=append_delegation_record,
+                DelegationRecord=DelegationRecord,
+                DelegationStatus=DelegationStatus,
+                verify_settlement_labels=verify_settlement_labels,
+                BundleStore=BundleStore,
+                capture_settlement_label=capture_settlement_label,
+                capture_v2_decision_bundle=capture_v2_decision_bundle,
+                persist_dispatch_capture=persist_dispatch_capture,
+                persist_raw_producer_response=persist_raw_producer_response,
+                persist_strategy_plan_capture=persist_strategy_plan_capture,
+                persist_t2_dispatch_capture=persist_t2_dispatch_capture,
+                read_capture_failures=read_capture_failures,
+                feature_snapshot_hash=feature_snapshot_hash,
+                canonical_utc=canonical_utc,
+                FootballWarehouse=FootballWarehouse,
+                guard_live_football_db=guard_live_football_db,
+                forecast_bytes=_forecast_bytes,
+                counterfactual_bytes=_counterfactual_bytes,
+                snapshot_bytes=_snapshot_bytes,
+            )
+        finally:
+            if prior_env is None:
+                os.environ.pop(FOOTBALL_DB_ENV, None)
+            else:
+                os.environ[FOOTBALL_DB_ENV] = prior_env
+
+    def _run_body(self, **fn) -> list[CheckResult]:
+        def _align(obj, lineage: str):
+            """把测试构造器里圆化的 lineage/decision_at 改写成 canary 命名空间。"""
+            if isinstance(obj, dict):
+                return {
+                    k: (
+                        lineage
+                        if k == "lineage_key" and v == "m002-T24-a1"
+                        else DECISION_AT
+                        if k == "decision_at" and v == "2026-09-16T09:00:00Z"
+                        else _align(v, lineage)
+                    )
+                    for k, v in obj.items()
+                }
+            if isinstance(obj, list):
+                return [_align(x, lineage) for x in obj]
+            return obj
+
+        def _fc(mkt: str, sid: int, lineage: str) -> bytes:
+            return json.dumps(
+                _align(json.loads(fn["forecast_bytes"](mkt, sid)), lineage)
+            ).encode()
+
+        def _cf(mkt: str, sid: int, lineage: str):
+            return _align(json.loads(fn["counterfactual_bytes"](mkt, sid)), lineage)[
+                "rows"
+            ]
+
+        def _sn(mkt: str, sid: int):
+            return json.loads(fn["snapshot_bytes"](mkt, sid))
+
+        runs, data = self.runs_dir, self.data_dir
+        runs.mkdir(parents=True, exist_ok=True)
+        data.mkdir(parents=True, exist_ok=True)
+
+        # ===== MP2: strategy plan sidecar（双 plan + 毒化演示）=====
+        plan_a = runs / self.run_id / "strategy" / "plan-a.json"
+        plan_b = runs / self.run_id / "strategy" / "plan-b.json"
+        plan_c = runs / self.run_id / "strategy" / "plan-c.json"
+        self.guard_write(plan_a)
+        self.guard_write(plan_b)
+        plan_a.parent.mkdir(parents=True, exist_ok=True)
+        plan_a.write_text(
+            json.dumps({"canary": self.prefix, "plan": "A", "stake": "0.01"}, indent=2)
+        )
+        plan_b.write_text(
+            json.dumps({"canary": self.prefix, "plan": "B", "stake": "0.02"}, indent=2)
+        )
+        sa = fn["persist_strategy_plan_capture"](
+            runs_dir=runs, phase="T24", plan_path=plan_a
+        )
+        sb = fn["persist_strategy_plan_capture"](
+            runs_dir=runs, phase="T2", plan_path=plan_b
+        )
+        self.check(
+            "MP2 plan sidecar 路径独立",
+            sa
+            and sb
+            and sa != sb
+            and sa.parent.name.startswith("t24-")
+            and sb.parent.name.startswith("t2-"),
+            f"{sa} | {sb}",
+            [str(sa), str(sb)],
+        )
+        self.check(
+            "MP2 planA 字节精确回读",
+            bool(sa and sa.read_bytes() == plan_a.read_bytes()),
+        )
+        self.check(
+            "MP2 planB 字节精确回读",
+            bool(sb and sb.read_bytes() == plan_b.read_bytes()),
+        )
+        sa2 = fn["persist_strategy_plan_capture"](
+            runs_dir=runs, phase="T24", plan_path=plan_a
+        )
+        self.check("MP2 write-once 幂等(同字节 no-op)", sa2 == sa)
+        # 冲突围栏演示：同 plan 改字节 → poison + 异常
+        self.guard_write(plan_c)
+        plan_c.write_text('{"canary":"' + self.prefix + '","plan":"C1"}')
+        sc = fn["persist_strategy_plan_capture"](
+            runs_dir=runs, phase="T24", plan_path=plan_c
+        )
+        plan_c.write_text('{"canary":"' + self.prefix + '","plan":"C2-CONFLICT"}')
+        poisoned = False
+        try:
+            fn["persist_strategy_plan_capture"](
+                runs_dir=runs, phase="T24", plan_path=plan_c
+            )
+        except Exception:  # noqa: BLE001 — 演示围栏抛错
+            poisoned = True
+        self.check(
+            "MP2 冲突围栏(不同字节→poison+拒绝)",
+            poisoned and (sc.parent / "conflict.json").is_file(),
+            evidence=[str(sc.parent / "conflict.json")],
+        )
+
+        # ===== MP1: T2 dispatch capture =====
+        self.guard_write(
+            runs / "capture" / self.run_id / "t2-dispatch" / self.mkt / "attempt-1"
+        )
+        t2dir = fn["persist_t2_dispatch_capture"](
+            runs_dir=runs,
+            run_id=self.run_id,
+            workflow_id=self.run_id,
+            market_id=self.mkt,
+            attempt=1,
+            prompt=f"canary-t2-claim-prompt-{self.prefix}: escalate research for candA",
+            command=f"python trader.py daily-execute --run {self.run_id}",
+            scheduled_for="2026-09-18T02:00:00+00:00",
+            lease_expires_at="2026-09-18T02:15:00+00:00",
+        )
+        ident = json.loads((t2dir / "identity.json").read_bytes())
+        self.check(
+            "MP1 t2-dispatch 落点+identity",
+            t2dir
+            and t2dir.resolve()
+            == (
+                runs / "capture" / self.run_id / "t2-dispatch" / self.mkt / "attempt-1"
+            ).resolve()
+            and (t2dir / "prompt-message.bin").read_bytes()
+            == (
+                f"canary-t2-claim-prompt-{self.prefix}: "
+                "escalate research for candA"
+            ).encode()
+            and ident["kind"] == "t2_dispatch_claim"
+            and ident["run_id"] == self.run_id
+            and ident["attempt"] == 1
+            and ident["market_id"] == self.mkt,
+            str(t2dir),
+            [str(t2dir / "identity.json")],
+        )
+
+        # ===== MP3 前置: 生产 warehouse 写入 canary 合成行 =====
+        self.guard_write(self.db_path)
+        db = fn["guard_live_football_db"](self.db_path)
+        wh = fn["FootballWarehouse"].open(db)
+        wh.upsert_competition(
+            self.comp,
+            f"{self.prefix} Canary League",
+            kind="league",
+            country="Canary",
+            tier=9,
+            now="2026-09-17T12:00:00+00:00",
+        )
+        for t in (self.home, self.away):
+            wh.upsert_team(t, t.title(), "Canary", now="2026-09-17T12:00:00+00:00")
+        wh.upsert_fixture(
+            self.fixture,
+            self.comp,
+            "2026-09-20T19:00:00+00:00",
+            self.home,
+            self.away,
+            provider="canary",
+            provider_fixture_id=self.fixture,
+            provider_observed_at="2026-09-17T12:00:00+00:00",
+            now="2026-09-17T12:00:00+00:00",
+            season="2026-27",
+            occurrence_key=f"{self.prefix}-wiring",
+        )
+        cutoff = fn["canonical_utc"](DECISION_AT)
+        payload = {
+            "schema_version": 1,
+            "fixture_id": self.fixture,
+            "decision_at": cutoff,
+            "kickoff_at": "2026-09-20T19:00:00+00:00",
+            "home": {"team_id": self.home, "elo": None, "recent_form": None},
+            "away": {"team_id": self.away, "elo": None, "recent_form": None},
+            "injuries": None,
+            "lineups": None,
+            "canary_note": f"synthetic {self.prefix} decision-time exact bytes",
+        }
+        payload["payload_hash"] = fn["feature_snapshot_hash"](payload)
+        canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+        wh.record_feature_snapshot(
+            fixture_id=self.fixture,
+            decision_at=cutoff,
+            payload_hash=payload["payload_hash"],
+            payload_json=canonical,
+            now=cutoff,  # 幂等重放安全
+        )
+        wh.close()
+        self.check("MP3 前置 warehouse canary 行", db.is_file(), str(db), [str(db)])
+
+        # ===== T24 dispatch sidecar（input_refs + context_manifest）=====
+        deleg_path = runs / self.run_id / "delegations.jsonl"
+        self.guard_write(deleg_path)
+        fn["append_delegation_record"](
+            fn["DelegationRecord"](
+                task_id=self.task,
+                phase="t24_research",
+                subject_id=self.cand,
+                run_id=self.run_id,
+                workflow_id=self.run_id,
+                dispatch_id=self.dispatch,
+                attempt=1,
+                requested_model="kimi/k3",
+                effective_model="kimi/k3",
+                status=fn["DelegationStatus"].COMPLETED_VALID,
+                validation_result="valid",
+                research_regime="B",
+                feature_snapshot_status="ok",
+            ),
+            deleg_path,
+        )
+        envelope_body = {
+            "task_id": self.task,
+            "input_refs": [
+                {
+                    "type": "football_feature_snapshot_v1",
+                    "fixture_id": self.fixture,
+                    "decision_at": cutoff,
+                    "payload_hash": payload["payload_hash"],
+                }
+            ],
+            "context_manifest": {
+                "queries": [],
+                "tools": [f"{self.prefix}-refs-only"],
+                "refs": [],
+            },
+            "canary": f"{self.prefix}-merge",
+        }
+        env_path = runs / self.run_id / f"env-{self.dispatch}.json"
+        msg_path = runs / self.run_id / f"msg-{self.dispatch}.bin"
+        self.guard_write(env_path)
+        self.guard_write(msg_path)
+        env_path.parent.mkdir(parents=True, exist_ok=True)
+        env_path.write_bytes(
+            (
+                "# delegation envelope (canary)\n"
+                + json.dumps(envelope_body, indent=2, sort_keys=True)
+            ).encode()
+        )
+        msg_path.write_bytes(f"canary-prompt-bytes-{self.prefix}".encode())
+        d1 = fn["persist_dispatch_capture"](
+            runs_dir=runs,
+            run_id=self.run_id,
+            task_id=self.task,
+            envelope_path=env_path,
+            message_path=msg_path,
+            requested_model="kimi/k3",
+            effective_model="kimi/k3",
+            fallback_used=False,
+            attempt=1,
+            dispatch_id=self.dispatch,
+        )
+        rr = fn["persist_raw_producer_response"](
+            runs_dir=runs,
+            run_id=self.run_id,
+            task_id=self.task,
+            dispatch_id=self.dispatch,
+            attempt=1,
+            raw=json.dumps(
+                {"canary": self.prefix, "producer": "synthetic-k3", "stdout": "exact"}
+            ).encode(),
+        )
+        self.check(
+            "T24 sidecar + raw producer response",
+            d1.is_dir()
+            and rr is not None
+            and (d1 / "raw-producer-response.bin").is_file(),
+            str(d1),
+            [str(d1)],
+        )
+
+        # ===== MP3+MP4+MP5: capture_v2_decision_bundle 走真实解析链 =====
+        bundle_root = data / "replay-bundles" / self.bundle_id
+        self.guard_write(bundle_root)
+        ok = fn["capture_v2_decision_bundle"](
+            runs_dir=runs,
+            store_root=data,
+            research_run_id=self.run_id,
+            market_id=self.mkt,
+            lineage_key=self.lineage,
+            decision_at=DECISION_AT,
+            decision_cutoff="2026-09-20T18:30:00+00:00",
+            research_regime="B",
+            repo_sha=self.repo_sha,
+            workflow_id=self.run_id,
+            candidate_key=self.cand,
+            dispatch_id=self.dispatch,
+            attempt=1,
+            research_json=b'{"forecast_probabilities":{}}',
+            forecast_payload=_fc(self.mkt, 4259, self.lineage),
+            counterfactual_rows=_cf(self.mkt, 4259, self.lineage),
+            market_snapshot=_sn(self.mkt, 4259),
+            snapshot_id=4259,
+            config_bytes=b'{"kelly_discount":"0.25"}',
+            strategy_bytes=b'{"strategy":"football_1x2"}',
+            sizing_bytes=b'{"tick_size":"0.01"}',
+            risk_snapshot_bytes=b'{"equity":"1000"}',
+            calibration_version=f"{self.prefix}-wiring",
+            research_schema_bytes=b'{"type":"object","required":["forecast_probabilities"]}',
+        )
+        self.check(
+            "bundle 发布于 data/replay-bundles",
+            ok and bundle_root.is_dir(),
+            self.bundle_id,
+            [str(bundle_root)],
+        )
+        store = fn["BundleStore"](data)
+        manifest = store.verify_bundle(self.bundle_id)  # 字节级验证
+
+        # MP3: feature snapshot = 决策时行内精确字节
+        fs_path = bundle_root / "inputs" / "football-feature-snapshot.json"
+        self.check(
+            "MP3 feature snapshot 行内精确字节+自校验 hash",
+            fs_path.is_file()
+            and fs_path.read_bytes() == canonical.encode()
+            and manifest.feature_snapshot is not None
+            and manifest.feature_snapshot.build_status == "ok"
+            and json.loads(fs_path.read_bytes())["payload_hash"]
+            == payload["payload_hash"],
+            evidence=[str(fs_path)],
+        )
+
+        # MP4: context_manifest 独立证据，不计 retrieval_refs
+        cm_files = [
+            f for f in manifest.files if f.path.startswith("inputs/context-manifest/")
+        ]
+        self.check(
+            "MP4 context_manifest 独立证据落 inputs/context-manifest/",
+            len(cm_files) == 1,
+            cm_files[0].path if cm_files else "none",
+            [str(bundle_root / cm_files[0].path)] if cm_files else [],
+        )
+        self.check(
+            "MP4 manifest.retrieval_refs 不含 context-manifest (空 manifest 不翻转)",
+            manifest.retrieval_refs == []
+            and not [f for f in manifest.files if f.path.startswith("inputs/context/")],
+        )
+
+        # delegation receipt + raw response 入包
+        files_p = [f.path for f in manifest.files]
+        self.check(
+            "MP-extra delegation receipt 入包",
+            "outputs/delegation-receipt.json" in files_p,
+        )
+        self.check(
+            "MP-extra raw producer response 入包",
+            "outputs/raw-producer-response.bin" in files_p,
+        )
+
+        # MP5: retrieval 语义（PR-C3 扩展位：capture_retrieval 入库后升级此检查）
+        _capture_retrieval_extension_point()
+        cls = store.readiness(self.bundle_id)
+        self.check(
+            "MP5 readiness assembled_partial 不达 FULL",
+            "FULL" not in cls.level.value,
+            f"level={cls.level.value}",
+        )
+        self.check(
+            "MP5 缺检索内容仍被如实报告",
+            any("retrieval" in str(r) for r in getattr(cls, "reasons", ()) or ()),
+            str(cls),
+        )
+
+        # ===== MP3 篡改演示（只读）：错 payload_hash → journal + 拒绝 =====
+        bad_env = runs / self.run_id / f"env-{self.dispatch_bad}.json"
+        bad_msg = runs / self.run_id / f"msg-{self.dispatch_bad}.bin"
+        self.guard_write(bad_env)
+        self.guard_write(bad_msg)
+        fn["append_delegation_record"](
+            fn["DelegationRecord"](
+                task_id=self.task,
+                phase="t24_research",
+                subject_id=self.cand,
+                run_id=self.run_id,
+                workflow_id=self.run_id,
+                dispatch_id=self.dispatch_bad,
+                attempt=1,
+                requested_model="kimi/k3",
+                effective_model="kimi/k3",
+                status=fn["DelegationStatus"].COMPLETED_VALID,
+                validation_result="valid",
+                research_regime="B",
+                feature_snapshot_status="ok",
+            ),
+            deleg_path,
+        )
+        bad_body = dict(envelope_body)
+        bad_body["task_id"] = self.task
+        bad_body["input_refs"] = [
+            dict(envelope_body["input_refs"][0], payload_hash="0" * 64)
+        ]
+        bad_env.write_bytes(
+            (
+                "# delegation envelope (canary bad)\n"
+                + json.dumps(bad_body, indent=2, sort_keys=True)
+            ).encode()
+        )
+        bad_msg.write_bytes(f"canary-prompt-bytes-{self.prefix}-bad".encode())
+        fn["persist_dispatch_capture"](
+            runs_dir=runs,
+            run_id=self.run_id,
+            task_id=self.task,
+            envelope_path=bad_env,
+            message_path=bad_msg,
+            requested_model="kimi/k3",
+            effective_model="kimi/k3",
+            fallback_used=False,
+            attempt=1,
+            dispatch_id=self.dispatch_bad,
+        )
+        bundle_root2 = data / "replay-bundles" / self.bundle_id2
+        self.guard_write(bundle_root2)
+        ok2 = fn["capture_v2_decision_bundle"](
+            runs_dir=runs,
+            store_root=data,
+            research_run_id=self.run_id,
+            market_id=self.mkt2,
+            lineage_key=self.lineage2,
+            decision_at=DECISION_AT,
+            decision_cutoff="2026-09-20T18:30:00+00:00",
+            research_regime="B",
+            repo_sha=self.repo_sha,
+            workflow_id=self.run_id,
+            candidate_key=self.cand,
+            dispatch_id=self.dispatch_bad,
+            attempt=1,
+            research_json=b'{"forecast_probabilities":{}}',
+            forecast_payload=_fc(self.mkt2, 4260, self.lineage2),
+            counterfactual_rows=_cf(self.mkt2, 4260, self.lineage2),
+            market_snapshot=_sn(self.mkt2, 4260),
+            snapshot_id=4260,
+            config_bytes=b'{"kelly_discount":"0.25"}',
+            strategy_bytes=b'{"strategy":"football_1x2"}',
+            sizing_bytes=b'{"tick_size":"0.01"}',
+            risk_snapshot_bytes=b'{"equity":"1000"}',
+            calibration_version=f"{self.prefix}-wiring",
+            research_schema_bytes=b'{"type":"object","required":["forecast_probabilities"]}',
+        )
+        m2 = store.verify_bundle(self.bundle_id2)
+        jrn = fn["read_capture_failures"](runs, self.run_id)
+        hash_disagree = [
+            r
+            for r in jrn
+            if r["reason_code"] == "feature_snapshot_evidence_unresolved"
+            and "disagrees" in r["detail"]
+        ]
+        self.check(
+            "MP3 篡改演示: hash 不符 → journal 拒绝且 bundle 不绑快照",
+            ok2 and m2.feature_snapshot is None and len(hash_disagree) >= 1,
+            hash_disagree[-1]["detail"][:120] if hash_disagree else "no journal record",
+            [str(runs / "capture" / self.run_id / "failures.jsonl")],
+        )
+
+        # ===== settlement label: 追加 + 哈希链 + bundle 字节不变 =====
+        def bundle_digest(bid: str) -> str:
+            import hashlib
+
+            h = hashlib.sha256()
+            for p in sorted((data / "replay-bundles" / bid).rglob("*")):
+                if p.is_file():
+                    h.update(str(p.relative_to(data)).encode())
+                    h.update(p.read_bytes())
+            return h.hexdigest()
+
+        before = bundle_digest(self.bundle_id)
+        label_root = data / ".labels" / self.bundle_id
+        self.guard_write(label_root)
+        fn["capture_settlement_label"](
+            store_root=data,
+            bundle_id=self.bundle_id,
+            label={
+                "canary": True,
+                "result": "draw",
+                "settled_ids": [f"{self.prefix}-1"],
+            },
+            idempotent=True,
+        )
+        fn["capture_settlement_label"](
+            store_root=data,
+            bundle_id=self.bundle_id,
+            label={
+                "canary": True,
+                "result": "home",
+                "settled_ids": [f"{self.prefix}-1", f"{self.prefix}-2"],
+            },
+            idempotent=True,
+        )
+        labels = fn["verify_settlement_labels"](data, self.bundle_id)
+        after = bundle_digest(self.bundle_id)
+        self.check(
+            "settlement label 追加+哈希链验证通过",
+            len(labels) == 2
+            and labels[0]["previous_label_sha256"] is None
+            and labels[1]["previous_label_sha256"] is not None,
+            evidence=[str(label_root)],
+        )
+        self.check("label 追加后 bundle 字节不变", before == after)
+
+        return self.results
+
+
+def run_canary(**kwargs) -> list[CheckResult]:
+    """构造并执行一次 canary（模块入口，供测试/CLI 复用）。"""
+    return CanaryWiring(**kwargs).run()
+
+
+def _summary(results: list[CheckResult]) -> int:
+    print("\n===== SUMMARY =====")
+    for r in results:
+        print(
+            f"{'✅' if r.ok else '❌'} {r.name}"
+            + (f"  evidence: {r.evidence}" if r.evidence else "")
+        )
+    fails = [r.name for r in results if not r.ok]
+    print(f"\n{len(results) - len(fails)}/{len(results)} passed")
+    if fails:
+        print("FAILED:", fails)
+        return 1
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="replay-wiring canary 配方（issue #263）")
+    ap.add_argument(
+        "--prefix", default="canary", help="canary 命名空间前缀（默认 canary）"
+    )
+    ap.add_argument(
+        "--dry-run", action="store_true", help="只打印将要写入的路径，零写入"
+    )
+    ap.add_argument(
+        "--runs-dir", type=Path, default=None, help="runs 根目录（默认 <repo>/runs）"
+    )
+    ap.add_argument(
+        "--data-dir", type=Path, default=None, help="data 根目录（默认 <repo>/data）"
+    )
+    ap.add_argument(
+        "--db-path",
+        type=Path,
+        default=None,
+        help="football warehouse db（默认生产解析路径）",
+    )
+    ap.add_argument(
+        "--repo-sha",
+        default=None,
+        help="记录进 bundle 的 repo sha（默认 git rev-parse HEAD）",
+    )
+    args = ap.parse_args(argv)
+    try:
+        results = run_canary(
+            prefix=args.prefix,
+            runs_dir=args.runs_dir,
+            data_dir=args.data_dir,
+            db_path=args.db_path,
+            repo_sha=args.repo_sha,
+            dry_run=args.dry_run,
+        )
+    except CanaryNamespaceError as exc:
+        print(f"[FAIL] 命名空间护栏拒绝: {exc}")
+        return 2
+    return _summary(results)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
