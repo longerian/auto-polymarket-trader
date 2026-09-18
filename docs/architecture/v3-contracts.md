@@ -36,6 +36,12 @@ isolated `trader/agents/` package, in its own section below.
 Legacy V2 database reads and runtime routing stay pending and isolated
 from production.
 
+The 2026-09-18 plan alignment adds planning-only sections for V3-04V
+(deterministic daily-review-sidecar mechanics), L-015 (operational versus
+semantic outcome duality), and L-014 (decision evidence and replay). They
+state contracts for later slices; none of them is implemented, and none of
+them modifies any completed contract in this document.
+
 These shapes define boundary ownership. Field names and serialization versions
 are finalized in their implementation phase. They do not authorize schema or
 runtime changes in V3-00.
@@ -1479,6 +1485,16 @@ health, recent failures, performance and daily reports. Commands include bounded
 pause/resume/retry/refresh/acknowledgement and, only behind existing strongest
 gates, policy or exact live approval actions.
 
+Sequencing (2026-09-18): the horizontal remainder of this boundary — system
+status, runtime health, recent failures, performance, daily-report reads, the
+northbound transports, and the command families — is deferred behind the
+V3-04V vertical bridge (implementation plan section 4.6.1) until that bridge
+establishes the semantic/runtime truth these reads must report. The completed
+V3-04A/B/C read contracts are final and unchanged. When the deferred reads
+return as separately contracted slices, they must — per L-015 — expose
+operational completion and semantic health as separate dimensions rather
+than collapse them into one bit.
+
 Every command carries actor, transport, request/idempotency key, risk class,
 target and expected version, authorization/confirmation evidence, and audit
 metadata. Risk classes are:
@@ -1623,6 +1639,105 @@ authoritative contract and acceptance matrix are in
 change: yes, additive isolated application query/read models and
 snapshot timeline evidence; production behavior change: no.
 
+## Daily-review sidecar deterministic mechanics (V3-04V, planned)
+
+This section states the contract the V3-04V vertical bridge will deliver
+before the V3-05 Prefect POC. It is planning only: no part of it is
+implemented, and it grants no production authority, production cron
+registration/replacement, trading, or T-2 reach. It runs against recorded
+inputs and fixtures and writes only to the isolated V3 data root.
+
+- **Continuation is durable and job-owned.** The sidecar occurrence is
+  represented by one or more DomainJobs plus durable checkpoint/evidence
+  state in the isolated V3 store; every continuation boundary across
+  prepare/spawn/collect/finalize is durable and runtime/job-owned, and the
+  exact one-job-versus-multiple-job decomposition is decided by the V3-04V
+  implementation contract/ADR. Continuation across process exit, session
+  loss, or agent restart resumes from durable job/checkpoint state or
+  fails closed — it is never an OpenClaw `sessions_yield`, an in-memory
+  Agent wakeup, or a prompt-loop promise (L-001 amendment; #142/#226
+  zero-spawn and non-finalize).
+- **Completeness is out-of-band and deterministic.** An independent
+  reconciler reconstructs expected versus actual side-effect completeness
+  (spawned judges, produced artifacts, deliveries) from durable evidence
+  alone; the in-band self-check cannot cover runtime non-execution and is
+  never the completeness authority.
+- **Delivery authorization happens at the actual publish boundary.** A
+  manifest covering every delivery path, with content digests verified at
+  publish time, is the only delivery authorization; verification of one of
+  several paths authorizes nothing (#255/#260).
+- **Routing/fallback policy is centrally owned.** Call sites select among
+  approved routing/fallback options at most; their parameters cannot bypass
+  the approved policy (#238).
+
+The V3-05 Prefect POC schedules these mechanics and never redefines them.
+
+## Operational versus semantic outcome (L-015, planned)
+
+Operational/runtime completion is orthogonal to semantic/domain health. A
+process exit 0 or a Prefect `COMPLETED` state is operational evidence only
+and is never sufficient for a GREEN semantic outcome. A GREEN claim
+requires machine-readable semantic outcome evidence, independently
+verified, with the expected source/provider/candidate coverage actually
+met. Outcomes must distinguish truthfully among success, degraded,
+partial, no-op, and unknown; the exact public type names are a later
+contract (ADR 10), not these words. Stale or missing evidence resolves to
+unknown and fails closed, and an evaluation/reference baseline advances
+only after an independently verified GREEN outcome. This duality is an
+invariant of the plan (invariant 11), not an implemented contract: the
+future Product Control status/runtime/failure reads must expose both
+dimensions, and the outcome vocabulary will be frozen in its own
+separately contracted slice.
+
+## Decision evidence and replay (L-014, planned)
+
+This section states the L-014 decision evidence/replay architecture as a
+later-phase contract (V3-09A/V3-09B slices); it is not implemented, and it
+is explicitly not part of the V3-04V vertical bridge.
+
+- **Capture at the consumption point.** Decision-time inputs are captured
+  where consumed: repository/code revision as an identity (the repo SHA /
+  code revision), while configuration, prompt, schema, and the
+  producer/retrieval inputs are captured as exact bytes plus hashes as
+  applicable — together with the requested/effective model and fallback
+  path, session/delegation evidence, market snapshot, feature snapshot,
+  retrieval/web evidence bytes, raw producer output, validated output,
+  strategy definition/config/calibration identity, and the
+  gate/risk/sizing/account state actually used, each as applicable to the
+  decision kind. Missing decision-time inputs may not later be
+  reconstructed and presented as exact.
+- **Capture failure downgrades, never rewrites.** A capture failure may
+  only truthfully downgrade readiness to PARTIAL or NON_REPLAYABLE as
+  appropriate; it must not change the original trading/decision outcome.
+- **Two replay modes.** Deterministic strategy replay (frozen inputs, no
+  LLM, no network) and frozen-context research replay (full
+  producer-visible context re-runnable offline against a new model) are
+  distinct capabilities with distinct completeness requirements and are
+  never conflated; the exact V3 enum/type names that encode the
+  distinction are deferred to V3-09A.
+- **Verifier-derived readiness.** Replay readiness is computed by an
+  independent verifier from bound observable facts, never a producer
+  self-report. The plan-level readiness vocabulary is exactly
+  FULL/PARTIAL/NON_REPLAYABLE; exact V3 enum/type names are deferred to
+  V3-09A.
+- **Hindsight exclusion.** Settlement/hindsight labels are append-only and
+  physically excluded from replay inputs; suspected leakage downgrades
+  readiness rather than being repaired away.
+- **Write-once, content-addressed, exact lineage.** Evidence is stored
+  write-once and content-addressed; the same identity with different
+  content is a conflict that poisons the identity — the conflicting
+  evidence is quarantined, never silently replaced or repaired.
+- **Backup acceptance.** Online-consistent backup, a manifest with content
+  hashes, independent second-copy verification, scratch restore plus
+  `quick_check`, and reference-safe retention; backups are
+  manifest-referenced evidence, never an authority that can shadow live
+  truth.
+
+The V2 #236 PR-A implementation on `master` (replay-readiness SSOT,
+`ReplayBundleV1`, audit CLI) is semantic precedent and a fixture source,
+not vocabulary or implementation authority: no current V2 path, cron, Feishu
+delivery, or pipeline glue becomes V3 authority by relabeling.
+
 ## Compatibility projection
 
 Existing CLI command names/JSON envelopes, run artifacts, dashboard GET routes,
@@ -1648,3 +1763,11 @@ UI projections may restart at cutover.
 A fresh V3 store never means deleting, moving, renaming, or overwriting the V2
 live database. The V2 database remains a read-only historical source and the V3
 cutover records an explicit timestamp and import manifest.
+
+Decision-time evidence (L-014, planned V3-09A/V3-09B) joins these tiers:
+exact decision-time bytes captured at the consumption point, with
+verifier-derived replay readiness, are continuity facts — gaps are
+classified honestly (PARTIAL/NON_REPLAYABLE), never back-filled — and
+backup acceptance requires online-consistent backup, manifest/hash,
+independent second-copy verification, scratch restore plus `quick_check`,
+and reference-safe retention as described in the L-014 section above.
