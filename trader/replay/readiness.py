@@ -102,11 +102,27 @@ DISPATCH_CAPTURE_DIR_NOT_FOUND = "dispatch_capture_dir_not_found"
 CAPTURE_HOOK_EXCEPTION = "capture_hook_exception"
 DISPATCH_CAPTURE_CONFLICT = "dispatch_capture_conflict"
 
+# -- added by the PR #236 PR-C2 wiring (Gate-0 remaining mount points) --
+#: Journal-only: raw producer response persisted only as an EXCERPT
+#: (size cap) or refused entirely (secret-pattern hit) — the bundle's
+#: raw-response evidence is degraded, not exact bytes.
+RAW_PRODUCER_RESPONSE_DEGRADED = "raw_producer_response_degraded"
+#: Journal-only: no COMPLETED_VALID delegation receipt bound to the
+#: winning (dispatch_id, attempt) — the receipt could not be captured.
+DELEGATION_RECEIPT_NOT_FOUND = "delegation_receipt_not_found"
+#: Journal-only: the feature-snapshot evidence chain (receipt status /
+#: envelope input_ref / warehouse row) could not be resolved or the
+#: warehouse hash disagrees with the envelope's input_ref hash.
+FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED = "feature_snapshot_evidence_unresolved"
+
 JOURNAL_REASON_CODES: frozenset[str] = frozenset(
     {
         DISPATCH_CAPTURE_DIR_NOT_FOUND,
         CAPTURE_HOOK_EXCEPTION,
         DISPATCH_CAPTURE_CONFLICT,
+        RAW_PRODUCER_RESPONSE_DEGRADED,
+        DELEGATION_RECEIPT_NOT_FOUND,
+        FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
     }
 )
 

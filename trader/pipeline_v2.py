@@ -418,11 +418,13 @@ def run_v2_decision(
             research_schema_bytes=__import__("json").dumps(
                 current_research_v2_json_schema(), sort_keys=True
             ).encode(),
-            # TODO(#236) PR-C2 Gate-0 gaps (not wired into this call
-            # yet): feature_snapshot_payload, retrieval producer
-            # evidence, raw producer response, strategy plan and the
-            # final delegation receipt — see issue #236 comment
-            # 5697467271; PR-C1 ships 3 of the 6 mount points.
+            # #236 PR-C2: the remaining Gate-0 roles are resolved
+            # INSIDE the hook from durable evidence (delegation
+            # receipt, raw producer response sidecar, feature
+            # snapshot evidence chain, envelope context manifest) —
+            # no further payload threading needed here. Deferred to
+            # PR-C3: post-gate capture_level=exact builder and
+            # producer-session retrieval bytes.
         )
     except Exception:  # noqa: BLE001 — capture must never block trades
         import logging

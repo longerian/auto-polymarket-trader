@@ -339,10 +339,11 @@ class DecisionTimeCapture:
         Issue §2.3: exact bytes of what entered the model context,
         content-addressed under ``inputs/context/`` with metadata.
 
-        TODO(#236) PR-C2 Gate-0 gap: this mount point is NOT yet
-        wired into a production path (retrieval producer wiring is
-        deferred — see issue #236 comment 5697467271); bundles built
-        by the current pipeline never carry retrieval evidence.
+        #259 final-review P1-4: the envelope ``context_manifest`` is
+        deliberately NOT captured through this method — a references-
+        only manifest is not retrieval content (see
+        :meth:`capture_context_manifest`). Only real retrieval bytes
+        (producer-session capture, TODO(#236) PR-C3) belong here.
         """
         if capture_level not in ("full_content", "excerpt", "search_result"):
             raise ValueError(f"invalid capture_level: {capture_level!r}")
@@ -397,24 +398,44 @@ class DecisionTimeCapture:
             return False
         return True
 
+    def capture_context_manifest(self, content: bytes) -> bool:
+        """Freeze the envelope's context manifest (references-only).
+
+        #259 final-review P1-4: a context manifest is a REFERENCE
+        LIST (queries/ids/tools), not retrieval content — it must
+        never be registered as ``retrieval_refs`` evidence, because
+        readiness's ``has_retrieval_content`` then means "real
+        retrieval bytes that entered the producer context exist".
+        Frozen here as its own content-addressed artifact instead;
+        producer-session retrieval bytes stay TODO(#236) PR-C3.
+        """
+        if not content:
+            return False
+        digest = sha256_bytes(content)
+        return self._put(
+            f"inputs/context-manifest/{digest[:2]}/{digest}.json", content
+        )
+
     # ---------------- outputs (frozen at validation time) -------------
 
     def capture_raw_producer_response(self, raw: bytes) -> bool:
-        # TODO(#236) PR-C2 Gate-0 gap: raw producer response capture
-        # is not yet wired into the k3 dispatch path (issue #236).
+        """Exact spawn stdout bytes (#236 PR-C2: wired via the
+        write-once dispatch sidecar ``raw-producer-response.bin``;
+        size-capped to excerpt with the degradation journaled)."""
         return self._put("outputs/raw-producer-response.bin", raw)
 
     def capture_validated_research(self, research_bytes: bytes) -> bool:
         return self._put("outputs/validated-research.json", research_bytes)
 
     def capture_strategy_plan(self, plan_bytes: bytes) -> bool:
-        # TODO(#236) PR-C2 Gate-0 gap: strategy-plan capture is not
-        # yet wired into the T2 finalize path (issue #236).
+        # #236 PR-C2: the exact plan bytes are frozen at the production
+        # write points via ``persist_strategy_plan_capture``; per-market
+        # bundle binding is deferred to PR-C3 (T2 bundle assembly).
         return self._put("outputs/strategy-plan.json", plan_bytes)
 
     def capture_delegation_receipt(self, receipt_bytes: bytes) -> bool:
-        # TODO(#236) PR-C2 Gate-0 gap: the final delegation receipt is
-        # not yet captured from the ledger into bundles (issue #236).
+        # #236 PR-C2: wired — the terminal ledger record of the winning
+        # (dispatch_id, attempt) is bound into the bundle at assembly.
         return self._put("outputs/delegation-receipt.json", receipt_bytes)
 
     def capture_forecast(self, forecast_bytes: bytes) -> bool:

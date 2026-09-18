@@ -189,7 +189,14 @@ def prompt_template_hash(
 
 @dataclass(frozen=True)
 class SpawnOutcome:
-    """Machine-readable result of one specialist spawn invocation."""
+    """Machine-readable result of one specialist spawn invocation.
+
+    #236 PR-C2: ``raw_response`` carries the exact producer stdout
+    bytes (CLI ``--json`` payload) for fail-open decision-time
+    capture; ``None`` on failure/timeout paths where no trusted
+    payload exists. Never logged, never persisted unbounded — the
+    capture layer caps/excerpt-degrades and secret-scans it.
+    """
 
     returncode: int
     effective_model: str
@@ -197,6 +204,7 @@ class SpawnOutcome:
     fallback_layer: FallbackLayer
     fallback_reason: FallbackReason | None
     raw_trace: dict | None
+    raw_response: bytes | None = None
 
 
 def k3_t24_enabled(config) -> bool:
@@ -982,7 +990,9 @@ def spawn_specialist(
             raw_trace=None,
         )
     trace = None
+    raw_response: bytes | None = None
     if completed.returncode == 0:
+        raw_response = (completed.stdout or "").encode("utf-8", "replace")
         try:
             payload = json.loads(completed.stdout)
             trace = _find_execution_trace(payload)
@@ -996,6 +1006,14 @@ def spawn_specialist(
             fallback_layer=FallbackLayer.NONE,
             fallback_reason=FallbackReason.PROVIDER,
             raw_trace=None,
+            # #236 PR-C2: rc!=0 / trace-unparseable stdout is still
+            # exact negative evidence — persisted (bounded) by the
+            # capture layer for Gate-0 audits.
+            raw_response=(
+                completed.stdout.encode("utf-8", "replace")
+                if completed.stdout
+                else None
+            ),
         )
     effective, fallback_used, layer = _trace_model(trace)
     reason = FallbackReason.PROVIDER if fallback_used else None
@@ -1006,6 +1024,7 @@ def spawn_specialist(
         fallback_layer=layer,
         fallback_reason=reason,
         raw_trace=trace,
+        raw_response=raw_response,
     )
 
 
@@ -1656,6 +1675,26 @@ def delegate_t24_candidate(
         spawn, task_id, message_path, spawn_timeout_1,
         attempt=1, dispatch_id=dispatch_id,
     )
+    # #236 PR-C2 (raw producer response): fail-open write-once
+    # capture of the exact spawn stdout bytes, SAME dispatch_id +
+    # attempt sidecar scope as the envelope/prompt triple.
+    try:
+        from trader.replay.pipeline_hooks import persist_raw_producer_response
+
+        persist_raw_producer_response(
+            runs_dir=runs_dir,
+            run_id=run_id,
+            task_id=task_id,
+            dispatch_id=dispatch_id,
+            attempt=1,
+            raw=getattr(outcome, "raw_response", None),
+        )
+    except Exception:  # noqa: BLE001 — capture must never block dispatch
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "raw producer response capture failed (fail-open)"
+        )
     # Issue #112 R3: a proven mid-session K3→GLM native provider
     # fallback (quota/rate-limit/auth/provider/timeout inside the
     # SAME dispatch-scoped session) is normalized to the truthful
@@ -2077,6 +2116,27 @@ def delegate_t24_candidate(
                 attempt=2,
                 dispatch_id=dispatch_id,
             )
+            # #236 PR-C2 (raw producer response, attempt-2 round):
+            try:
+                from trader.replay.pipeline_hooks import (
+                    persist_raw_producer_response,
+                )
+
+                persist_raw_producer_response(
+                    runs_dir=runs_dir,
+                    run_id=run_id,
+                    task_id=task_id,
+                    dispatch_id=dispatch_id,
+                    attempt=2,
+                    raw=getattr(outcome, "raw_response", None),
+                )
+            except Exception:  # noqa: BLE001 — capture never blocks retry
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    "attempt-2 raw producer response capture failed "
+                    "(fail-open)"
+                )
             _merge_execution_identity(
                 runs_dir=runs_dir,
                 run_id=run_id,

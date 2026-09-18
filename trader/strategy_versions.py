@@ -64,6 +64,14 @@ class ImplementationGeneration(StrEnum):
 
 #: R4: canonical identity of the strategy-v2 paper challenger.
 EDGE_SIZED_V2_STRATEGY_KEY = "football_1x2_edge_sized"
+#: 2.3.0 (2026-09-17, #236 PR-C2 Gate-0 wiring): the capture wiring
+#: again touched pipeline_v2.py (PR-C2 mount-point doc/status update in
+#: the decision-bundle call), changing the v2-engine code_revision
+#: content hash. 2.2.0's immutable registration is preserved as the
+#: historical row; 2.3.0 is the current paper challenger. Engine
+#: generation is UNCHANGED (EDGE_SIZED_V2) — decision logic is
+#: untouched, this is capture wiring only (same pattern as the 2.2.0
+#: hotfix e92ccb3 / 219f80b precedent; see #254).
 #: 2.2.0 (2026-09-17, PR #249 PR-C settlement-label wiring): the
 #: replay/capture wiring touched pipeline_v2.py, changing the v2-engine
 #: code_revision content hash. 2.1.0's immutable registration is
@@ -78,7 +86,7 @@ EDGE_SIZED_V2_STRATEGY_KEY = "football_1x2_edge_sized"
 #: challenger. Engine generation is UNCHANGED (EDGE_SIZED_V2) —
 #: decision logic is untouched, this is a research-input + reporting
 #: change (see #138 regime-change policy).
-EDGE_SIZED_V2_VERSION = "2.2.0"
+EDGE_SIZED_V2_VERSION = "2.3.0"
 #: Deterministic id prefix for canonical v2 commitments (generation
 #: SSOT; replaces the retired ``v2:`` magic prefix).
 EDGE_SIZED_V2_ID_PREFIX = "edge-sized-v2:"

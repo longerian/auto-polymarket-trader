@@ -525,6 +525,23 @@ def finalize_daily_run(
     _atomic_write(plan_json, plan.model_dump_json(indent=2) + "\n")
     _atomic_write(plan_markdown, _strategy_plan_markdown(plan))
     _atomic_write(fingerprint_path, input_fingerprint + "\n")
+    # #236 PR-C2 (strategy-plan mount point): fail-open write-once
+    # sidecar of the exact T-24 plan bytes at the real production
+    # write point (capture NEVER blocks the finalize path).
+    try:
+        from trader.replay.pipeline_hooks import persist_strategy_plan_capture
+
+        persist_strategy_plan_capture(
+            runs_dir=Path(runs_dir),
+            phase="T24",
+            plan_path=plan_json,
+        )
+    except Exception:  # noqa: BLE001 — capture must never block finalize
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "T24 strategy-plan capture sidecar failed (fail-open)"
+        )
     if v2_enabled and not (run_dir / "v2-decisions.json").is_file():
         # R2 (PR #118 P0-2): the v2 pass runs the REAL v2 pipeline
         # (run_v2_decision) over the SAME frozen research artifacts
@@ -919,6 +936,22 @@ def finalize_t2_run(
         f"python trader.py daily-execute --run {run_id} # strategy ",
     )
     _atomic_write(plan_markdown, markdown)
+    # #236 PR-C2 (strategy-plan mount point, T-2 phase): fail-open
+    # write-once sidecar of the exact T-2 plan bytes.
+    try:
+        from trader.replay.pipeline_hooks import persist_strategy_plan_capture
+
+        persist_strategy_plan_capture(
+            runs_dir=Path(runs_dir),
+            phase="T2",
+            plan_path=plan_json,
+        )
+    except Exception:  # noqa: BLE001 — capture must never block finalize
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "T2 strategy-plan capture sidecar failed (fail-open)"
+        )
     return T2FinalizeResult(
         run_id=run_id,
         run_dir=run_dir,

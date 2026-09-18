@@ -20,16 +20,30 @@ backup contract.
 
 #236 PR-C mount-point status (#249 R1 P1-3 honest scope statement):
 
-- WIRED (PR-C1): dispatch sidecar (``persist_dispatch_capture``),
+- WIRED (PR-C1, #249): dispatch sidecar (``persist_dispatch_capture``),
   decision bundle (``capture_v2_decision_bundle``), settlement
   label (``capture_settlement_label``).
-- TODO(#236) PR-C2 Gate-0 gaps (NOT wired into a production path
-  yet — see issue #236 comment 5697467271): T2-phase capture,
-  retrieval producer evidence (``capture_retrieval``), raw producer
-  response (``capture_raw_producer_response``), strategy plan
-  (``capture_strategy_plan``), final delegation receipt
-  (``capture_delegation_receipt``) and the feature snapshot wired
-  from ``run_v2_decision``.
+- WIRED (PR-C2, #236): raw producer response
+  (``persist_raw_producer_response`` — spawn stdout, write-once,
+  size-capped/excerpt-degraded, secret-refused), delegation receipt
+  (ledger lookup bound into the bundle), feature snapshot into
+  ``run_v2_decision`` bundles (durable evidence chain: receipt
+  status + envelope input_ref + hash-verified warehouse row, bound
+  as the EXACT inline decision-time bytes — #259 P1-3),
+  retrieval references (envelope context manifest frozen as its own
+  references-only evidence artifact, NOT counted as retrieval
+  content — #259 P1-4), strategy-plan sidecars
+  (``persist_strategy_plan_capture`` at the T-24/T-2 plan write
+  points) and the T-2 dispatcher claim sidecar
+  (``persist_t2_dispatch_capture`` — occurrence + claim-count
+  scoped, same fence semantics as T24; the T-2 escalation research
+  branch reuses the T24 dispatch sidecar).
+- TODO(#236) PR-C3: post-gate ``capture_level=exact`` builder (the
+  full gate-consumed state: orders_today, three exposure classes,
+  risk caps, generation/recovery state, real schema/calibrator
+  bytes); producer-SESSION retrieval bytes (the parent only sees
+  the references manifest today); per-market T2-phase bundle
+  assembly with v1 forecast outputs.
 """
 
 from __future__ import annotations
@@ -45,19 +59,35 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from typing import Any
 
+from trader.dbpaths import repo_root
 from trader.replay.capture import (
+    _BUNDLE_ID_SANITIZE,
     DecisionTimeCapture,
     append_settlement_label,
 )
 from trader.replay.contract import BundleStore, sha256_bytes
 from trader.replay.readiness import (
     ALL_REASON_CODES,
+    DELEGATION_RECEIPT_NOT_FOUND,
     DISPATCH_CAPTURE_CONFLICT,
+    FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
+    RAW_PRODUCER_RESPONSE_DEGRADED,
 )
 
 logger = logging.getLogger(__name__)
 
-_REPO_ROOT = Path(__file__).resolve().parent.parent
+# PR #259 final-review P1-1: this module lives at
+# ``<repo>/trader/replay/pipeline_hooks.py`` — ``parent.parent``
+# resolved to ``<repo>/trader`` and the default store/runs roots
+# pointed at ``<repo>/trader/data`` / ``<repo>/trader/runs`` (outside
+# the PR-B backup contract, never created by production). Resolve the
+# repo root via the SSOT helper instead of path arithmetic.
+_REPO_ROOT = repo_root()
+
+
+def _default_runs_dir() -> Path:
+    """Default runs tree (SSOT with the hook signatures' default)."""
+    return _REPO_ROOT / "runs"
 CAPTURE_DIRNAME = "capture"
 
 #: Poison marker written into a dispatch sidecar when the SAME
@@ -484,8 +514,451 @@ def _fallback_now_iso() -> str:
 
 
 # ----------------------------------------------------------------------
+# 1b. raw producer response capture (#236 PR-C2 Gate-0 mount point)
+# ----------------------------------------------------------------------
+
+#: Full-capture ceiling for one raw producer response. At or below
+#: this the exact spawn stdout bytes are persisted; above it the
+#: capture degrades to a head EXCERPT (:data:`RAW_EXCERPT_BYTES`)
+#: with the degradation recorded in the sidecar meta and the capture
+#: failure journal (never silently truncated).
+RAW_RESPONSE_MAX_BYTES = 256 * 1024
+#: Excerpt size when the raw response exceeds the full-capture cap.
+RAW_EXCERPT_BYTES = 64 * 1024
+_RAW_RESPONSE_NAME = "raw-producer-response.bin"
+_RAW_RESPONSE_META_NAME = "raw-producer-response.meta.json"
+
+
+def _secret_in_raw(raw: bytes) -> bool:
+    """Reuse the capture-layer secret patterns (SSOT) on raw bytes."""
+    from trader.replay.capture import _SECRET_KEY_PATTERNS
+
+    text = raw.decode("utf-8", "replace")
+    return any(p.search(text) for p in _SECRET_KEY_PATTERNS)
+
+
+def persist_raw_producer_response(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    dispatch_id: str,
+    attempt: int,
+    raw: bytes | None,
+) -> Path | None:
+    """Write-once capture of the exact spawn stdout bytes (#236 PR-C2).
+
+    Persisted into the SAME ``dispatch_id + attempt`` sidecar scope
+    as the envelope/prompt/identity triple, right after the spawn
+    returns. Bounded and honest about degradation:
+
+    - ``raw`` empty/None → nothing written (meta records ``empty``);
+    - secret-pattern hit → the BYTES ARE REFUSED (never persisted;
+      meta records ``refused_secret``) — same conservatism as
+      retrieval-blob secret rejection;
+    - over :data:`RAW_RESPONSE_MAX_BYTES` → head excerpt persisted,
+      meta records ``excerpt`` + the FULL-payload sha256/bytes so an
+      audit can prove what was dropped;
+    - same bytes re-persisted → idempotent no-op; DIFFERENT bytes
+      for the same (dispatch_id, attempt) → the sidecar scope is
+      POISONED exactly like an envelope conflict (#249 R2 P0 fence
+      semantics, zero relaxation).
+    """
+    if not dispatch_id:
+        raise ValueError("persist_raw_producer_response requires dispatch_id")
+    d = _attempt_dir(runs_dir, run_id, task_id, dispatch_id, attempt)
+    if not d.is_dir():
+        return None  # sidecar not published (pre-spawn capture failed)
+    total = len(raw or b"")
+    if total == 0:
+        level, captured = "empty", b""
+    elif _secret_in_raw(raw or b""):  # type: ignore[arg-type]
+        level, captured = "refused_secret", b""
+    elif total > RAW_RESPONSE_MAX_BYTES:
+        level, captured = "excerpt", (raw or b"")[:RAW_EXCERPT_BYTES]  # type: ignore[index]
+    else:
+        level, captured = "full", raw or b""
+    meta = {
+        "capture_level": level,
+        "bytes_total": total,
+        "captured_bytes": len(captured),
+        "sha256_total": sha256_bytes(raw or b""),
+        "sha256_captured": sha256_bytes(captured),
+        "dispatch_id": dispatch_id,
+        "attempt": attempt,
+        "recorded_at": _fallback_now_iso(),
+    }
+    # #249 R3/R4: same per-attempt exclusive lock + write-once fence
+    # discipline as identity-fallback.json — the resolver can never
+    # observe a half-written raw-response pair.
+    with sidecar_exclusive_lock(d):
+        meta_p = d / _RAW_RESPONSE_META_NAME
+        raw_p = d / _RAW_RESPONSE_NAME
+        if raw_p.is_file() or meta_p.is_file():
+            prev_meta = None
+            try:
+                prev_meta = json.loads(meta_p.read_bytes())
+            except (OSError, ValueError):
+                prev_meta = None
+            same = (
+                prev_meta is not None
+                and prev_meta.get("sha256_total") == meta["sha256_total"]
+                and (
+                    raw_p.read_bytes() == captured
+                    if raw_p.is_file()
+                    else len(captured) == 0
+                )
+            )
+            if same:
+                return raw_p if raw_p.is_file() else None  # idempotent
+            files = {
+                _RAW_RESPONSE_NAME: captured,
+                _RAW_RESPONSE_META_NAME: _j(meta),
+            }
+            conflict_files = [
+                name
+                for name, data in files.items()
+                if not (d / name).is_file()
+                or (d / name).read_bytes() != data
+            ]
+            _poison_sidecar_conflict(
+                d,
+                files,
+                conflict_files,
+                dispatch_id=dispatch_id,
+                attempt=attempt,
+            )
+            _fail_open(
+                record_capture_failure,
+                runs_dir=Path(runs_dir),
+                run_id=run_id,
+                bundle_id="unknown",
+                lineage_key=f"{run_id}:{task_id}",
+                market_id=task_id,
+                reason_code=DISPATCH_CAPTURE_CONFLICT,
+                detail=(
+                    f"conflicting raw producer response for dispatch "
+                    f"{dispatch_id!r} attempt {attempt}"
+                ),
+            )
+            raise DispatchCaptureConflictError(
+                f"raw producer response conflict for dispatch "
+                f"{dispatch_id!r} attempt {attempt}; sidecar poisoned"
+            )
+        if captured:
+            _durable_create(raw_p, captured)
+        _durable_create(meta_p, _j(meta))
+        _fsync_dir(d)
+    if level in ("excerpt", "refused_secret"):
+        _fail_open(
+            record_capture_failure,
+            runs_dir=Path(runs_dir),
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=f"{run_id}:{task_id}",
+            market_id=task_id,
+            reason_code=RAW_PRODUCER_RESPONSE_DEGRADED,
+            detail=(
+                f"raw producer response capture_level={level} "
+                f"(bytes_total={total}) for dispatch {dispatch_id!r} "
+                f"attempt {attempt}"
+            ),
+        )
+    return raw_p if raw_p.is_file() else None
+
+
+# ----------------------------------------------------------------------
 # 2. decision-side bundle assembly (pipeline_v2)
 # ----------------------------------------------------------------------
+
+
+def _load_winning_receipt(
+    runs_dir: Path,
+    run_id: str,
+    task_id: str,
+    dispatch_id: str | None,
+    attempt: int | None,
+) -> dict[str, Any] | None:
+    """Load the terminal delegation receipt for the WINNING occurrence.
+
+    #236 PR-C2 Gate-0 mount point (delegation receipt 入包): the
+    exact ledger record (task_id + dispatch_id + attempt,
+    COMPLETED_VALID) that promoted the consumed research artifact.
+    Read-only ledger parse; any miss/mismatch returns ``None``
+    (NEVER a guess — the wiring layer journals the gap).
+    """
+    from trader.delegation import default_ledger_path, parse_ledger
+
+    ledger = default_ledger_path(runs_dir, run_id)
+    if not ledger.is_file():
+        return None
+    try:
+        for record in reversed(list(parse_ledger(ledger))):
+            if (
+                record.task_id == task_id
+                and record.dispatch_id == dispatch_id
+                and (record.attempt or 1) == (attempt or 1)
+                and record.status.value == "completed_valid"
+            ):
+                return record.model_dump(mode="json")
+    except Exception:  # noqa: BLE001 — passive observer
+        logger.exception("delegation receipt lookup failed (fail-open)")
+    return None
+
+
+def _parse_envelope_json(envelope_bytes: bytes) -> dict[str, Any] | None:
+    """Parse the sidecar envelope message (header line + JSON body)."""
+    try:
+        text = envelope_bytes.decode("utf-8", "replace")
+        _, _, body = text.partition("\n")
+        payload = json.loads(body or text)
+        return payload if isinstance(payload, dict) else None
+    except ValueError:
+        return None
+
+
+def _football_snapshot_evidence_ro(
+    fixture_id: str, decision_at: str
+) -> tuple[str, str] | None:
+    """READ-ONLY warehouse lookup of a persisted feature snapshot.
+
+    Passive observer discipline: opens the football DB with sqlite
+    ``mode=ro`` URI (no migrate, no write, no lock upgrade) after the
+    standard live-DB guard. Any failure returns ``None`` (fail-open).
+    """
+    import sqlite3
+
+    from trader.football.warehouse import (
+        guard_live_football_db,
+        resolve_football_db_path,
+    )
+
+    path = guard_live_football_db(resolve_football_db_path(None))
+    if not path.is_file():
+        return None
+    try:
+        from trader.football.timeutil import canonical_utc
+
+        decision_at_key = canonical_utc(decision_at)
+    except (ValueError, TypeError):
+        decision_at_key = decision_at
+    conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        row = conn.execute(
+            "SELECT payload_hash, payload_json FROM "
+            "football_feature_snapshots WHERE fixture_id = ? "
+            "AND decision_at = ?",
+            (fixture_id, decision_at_key),
+        ).fetchone()
+    finally:
+        conn.close()
+    return None if row is None else (str(row[0]), str(row[1]))
+
+
+def _resolve_feature_snapshot(
+    *,
+    runs_dir: Path,
+    run_id: str,
+    lineage_key: str,
+    market_id: str,
+    receipt: dict[str, Any] | None,
+    envelope: dict[str, Any] | None,
+) -> tuple[bytes, str] | None:
+    """Resolve the decision-time feature snapshot from DURABLE evidence.
+
+    #236 PR-C2 Gate-0 mount point (feature snapshot 接入
+    run_v2_decision): the snapshot was built by the REAL provider at
+    T-24 dispatch time (#126 Phase D); the decision-side bundle
+    re-derives the exact payload + build status from the durable
+    chain — receipt ``feature_snapshot_status`` + envelope
+    ``input_refs`` entry + the append-only warehouse row — with the
+    envelope's ``payload_hash`` VERIFIED against the warehouse row
+    (a mismatch is journaled, never silently accepted).
+
+    Returns ``(payload_bytes, build_status)`` or ``None`` (regime A /
+    flag OFF / unresolvable — ``None`` never blocks the bundle).
+    """
+    if receipt is None or envelope is None:
+        return None
+    status = receipt.get("feature_snapshot_status")
+    if not status:
+        return None  # regime A / flag OFF — no snapshot by design
+    if str(status).startswith("build_failed"):
+        # honest fail-closed marker: no snapshot was built; the
+        # manifest ref carries build_status=build_failed so Gate-0
+        # accounting refuses to count it as consumption (§2.1)
+        return (
+            _j(
+                {
+                    "feature_snapshot_status": status,
+                    "note": "no snapshot built (build_failed)",
+                }
+            ),
+            "build_failed",
+        )
+    refs = envelope.get("input_refs")
+    ref = None
+    if isinstance(refs, list):
+        for candidate in refs:
+            if (
+                isinstance(candidate, dict)
+                and candidate.get("type") == "football_feature_snapshot_v1"
+            ):
+                ref = candidate
+                break
+    if ref is None:
+        _fail_open(
+            record_capture_failure,
+            runs_dir=runs_dir,
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=lineage_key,
+            market_id=market_id,
+            reason_code=FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
+            detail=(
+                "receipt feature_snapshot_status=ok but the envelope "
+                "carries no football_feature_snapshot_v1 input_ref"
+            ),
+        )
+        return None
+    try:
+        evidence = _football_snapshot_evidence_ro(
+            str(ref["fixture_id"]), str(ref["decision_at"])
+        )
+    except Exception:  # noqa: BLE001 — passive observer
+        logger.exception("feature snapshot evidence lookup failed")
+        evidence = None
+    if evidence is None:
+        _fail_open(
+            record_capture_failure,
+            runs_dir=runs_dir,
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=lineage_key,
+            market_id=market_id,
+            reason_code=FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
+            detail=(
+                f"warehouse row missing for fixture {ref.get('fixture_id')!r}"
+                f" @ {ref.get('decision_at')!r}"
+            ),
+        )
+        return None
+    payload_hash, payload_json = evidence
+    if payload_hash != ref.get("payload_hash"):
+        _fail_open(
+            record_capture_failure,
+            runs_dir=runs_dir,
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=lineage_key,
+            market_id=market_id,
+            reason_code=FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
+            detail=(
+                f"warehouse payload_hash {payload_hash!r} disagrees with "
+                f"envelope input_ref {ref.get('payload_hash')!r}"
+            ),
+        )
+        return None
+    # PR #259 final-review P1-3: bind the EXACT decision-time bytes —
+    # the inline warehouse-row ``payload_json`` that the hash column
+    # above already verifies against the envelope input_ref. The
+    # previous implementation DISCARDED those bytes and re-derived a
+    # FootballFeatureSnapshotV1 from the CURRENT warehouse; any
+    # post-decision backfill (rows with observed_at ≤ cutoff appended
+    # later) would silently drift the "bound" snapshot away from the
+    # bytes the producer actually consumed — reconstruction must
+    # never impersonate decision-time capture. The inline payload is
+    # additionally self-verified (its own canonical hash must equal
+    # the row's hash column — a tampered/corrupt row is journaled and
+    # refused, never bound).
+    try:
+        from trader.football.features import feature_snapshot_hash
+
+        payload_bytes = payload_json.encode("utf-8")
+        if feature_snapshot_hash(json.loads(payload_json)) != payload_hash:
+            raise ValueError(
+                "row payload does not hash to its own payload_hash column"
+            )
+    except (ValueError, TypeError) as exc:
+        _fail_open(
+            record_capture_failure,
+            runs_dir=runs_dir,
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=lineage_key,
+            market_id=market_id,
+            reason_code=FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
+            detail=(
+                f"warehouse feature snapshot row self-hash check failed "
+                f"for fixture {ref.get('fixture_id')!r} @ "
+                f"{ref.get('decision_at')!r}: {exc}"
+            ),
+        )
+        return None
+    return payload_bytes, "ok"
+
+
+def _bind_sidecar_evidence(cap: DecisionTimeCapture, rd: Path) -> dict[str, Any] | None:
+    """Bind the dispatch sidecar's envelope/prompt/identity into ``cap``.
+
+    Returns the parsed envelope dict (for downstream input_refs /
+    context-manifest consumers) or ``None``. Shared by the T24 and
+    T2 bundle assemblers (#236 PR-C2 refactor, no behavior change).
+    """
+    if _conflict_marker_present(rd):
+        cap.record_problem(
+            DISPATCH_CAPTURE_CONFLICT,
+            (
+                f"dispatch capture sidecar {rd} is POISONED by a "
+                f"write-once conflict ({CONFLICT_MARKER_NAME}); "
+                "refusing to bind its envelope/prompt/identity "
+                "bytes (#249 R2 P0)"
+            ),
+        )
+        return None
+    env = rd / "envelope.json"
+    msg = rd / "prompt-message.bin"
+    ident_p = rd / "identity.json"
+    # #236 P1-1: a proven native fallback appends the TRUTHFUL
+    # post-fallback identity (write-once sidecar record).
+    fb_p = rd / "identity-fallback.json"
+    fb: dict[str, Any] = {}
+    if fb_p.is_file():
+        try:
+            fb = json.loads(fb_p.read_bytes())
+        except (OSError, ValueError):
+            logger.exception(
+                "unreadable identity-fallback.json in %s (ignored)", rd
+            )
+            fb = {}
+    if env.is_file() and msg.is_file():
+        cap.capture_envelope(env.read_bytes())
+        cap.capture_prompt_template(msg.read_bytes())
+    if ident_p.is_file():
+        ident = json.loads(ident_p.read_bytes())
+        cap.capture_model_provenance(
+            requested_model=ident.get("requested_model") or "unknown",
+            effective_model=(
+                fb.get("effective_model")
+                or ident.get("effective_model")
+                or "unknown"
+            ),
+            fallback_used=bool(
+                fb.get("fallback_used", ident.get("fallback_used"))
+            ),
+            attempt=int(ident.get("attempt") or 1),
+            dispatch_id=ident.get("dispatch_id"),
+            fallback_reason=(
+                fb.get("fallback_reason")
+                if "fallback_reason" in fb
+                else ident.get("fallback_reason")
+            ),
+            sampling=ident.get("sampling"),
+        )
+    envelope: dict[str, Any] | None = None
+    if env.is_file():
+        envelope = _parse_envelope_json(env.read_bytes())
+    return envelope
 
 
 def _dispatch_capture_dir(
@@ -607,7 +1080,7 @@ def capture_v2_decision_bundle(
     root = Path(store_root) if store_root else _REPO_ROOT / "data"
     store = BundleStore(root)
     if runs_dir is None:
-        runs_dir = _REPO_ROOT / "runs"
+        runs_dir = _default_runs_dir()
     cap = DecisionTimeCapture(
         store=store,
         market_id=market_id,
@@ -662,67 +1135,82 @@ def capture_v2_decision_bundle(
                     ),
                 )
         else:
-            # #249 R2 P0: a poisoned (conflicted) sidecar is NEVER
-            # consumed as bundle evidence — fail-closed for the
-            # evidence chain: record the conflict as a readiness
-            # problem (fatal → no bundle published) instead of
-            # binding stale/mixed bytes.
-            if _conflict_marker_present(rd):
-                cap.record_problem(
-                    DISPATCH_CAPTURE_CONFLICT,
-                    (
-                        f"dispatch capture sidecar {rd} is POISONED by a "
-                        f"write-once conflict ({CONFLICT_MARKER_NAME}); "
-                        "refusing to bind its envelope/prompt/identity "
-                        "bytes (#249 R2 P0)"
+            envelope = _bind_sidecar_evidence(cap, rd)
+            # ---- #236 PR-C2 Gate-0 remaining mount points ------------
+            # (a) raw producer response: the write-once sidecar pair
+            # persisted right after the spawn; the bundle binds the
+            # captured bytes (full or excerpt — degradation is already
+            # journaled at persist time).
+            raw_p = rd / _RAW_RESPONSE_NAME
+            if raw_p.is_file():
+                cap.capture_raw_producer_response(raw_p.read_bytes())
+            # (b) delegation receipt: the terminal ledger record of the
+            # WINNING (dispatch_id, attempt) — validation/promote
+            # outcome bound into the manifest as an outputs artifact.
+            _task_id = (
+                f"{research_run_id}-t24-{candidate_key}"
+                if candidate_key is not None
+                else None
+            )
+            receipt = (
+                _load_winning_receipt(
+                    Path(runs_dir),
+                    research_run_id,
+                    _task_id,
+                    dispatch_id,
+                    attempt,
+                )
+                if _task_id is not None
+                else None
+            )
+            if receipt is not None:
+                cap.capture_delegation_receipt(_j(receipt))
+            elif _task_id is not None:
+                _fail_open(
+                    record_capture_failure,
+                    runs_dir=Path(runs_dir),
+                    run_id=research_run_id,
+                    bundle_id=cap.bundle_id,
+                    lineage_key=lineage_key,
+                    market_id=market_id,
+                    reason_code=DELEGATION_RECEIPT_NOT_FOUND,
+                    detail=(
+                        "no COMPLETED_VALID delegation receipt for task "
+                        f"{_task_id} at "
+                        f"dispatch {dispatch_id!r} attempt {attempt!r}"
                     ),
                 )
-            else:
-                env = rd / "envelope.json"
-                msg = rd / "prompt-message.bin"
-                ident_p = rd / "identity.json"
-                # #236 P1-1: a proven native fallback appends the
-                # TRUTHFUL post-fallback identity (write-once sidecar
-                # record).
-                fb_p = rd / "identity-fallback.json"
-                fb: dict[str, Any] = {}
-                if fb_p.is_file():
-                    try:
-                        fb = json.loads(fb_p.read_bytes())
-                    except (OSError, ValueError):
-                        logger.exception(
-                            "unreadable identity-fallback.json in %s "
-                            "(ignored)",
-                            rd,
-                        )
-                        fb = {}
-                if env.is_file() and msg.is_file():
-                    cap.capture_envelope(env.read_bytes())
-                    cap.capture_prompt_template(msg.read_bytes())
-                if ident_p.is_file():
-                    ident = json.loads(ident_p.read_bytes())
-                    cap.capture_model_provenance(
-                        requested_model=ident.get("requested_model")
-                        or "unknown",
-                        effective_model=(
-                            fb.get("effective_model")
-                            or ident.get("effective_model")
-                            or "unknown"
-                        ),
-                        fallback_used=bool(
-                            fb.get(
-                                "fallback_used", ident.get("fallback_used")
-                            )
-                        ),
-                        attempt=int(ident.get("attempt") or 1),
-                        dispatch_id=ident.get("dispatch_id"),
-                        fallback_reason=(
-                            fb.get("fallback_reason")
-                            if "fallback_reason" in fb
-                            else ident.get("fallback_reason")
-                        ),
-                        sampling=ident.get("sampling"),
-                    )
+            # (c) feature snapshot from the REAL decision-time provider
+            # evidence chain (receipt status + envelope input_ref +
+            # hash-verified warehouse row).
+            if feature_snapshot_payload is None:
+                resolved = _resolve_feature_snapshot(
+                    runs_dir=Path(runs_dir),
+                    run_id=research_run_id,
+                    lineage_key=lineage_key,
+                    market_id=market_id,
+                    receipt=receipt,
+                    envelope=envelope,
+                )
+                if resolved is not None:
+                    feature_snapshot_payload = resolved[0]
+                    if feature_snapshot_status is None:
+                        feature_snapshot_status = resolved[1]
+            # (d) retrieval producer evidence (#259 final-review P1-4):
+            # the envelope's context_manifest is a REFERENCES-ONLY
+            # parent-side record (queries/ids/tools) — NOT retrieval
+            # content. It is frozen as its own manifest-evidence
+            # artifact (``inputs/context-manifest/…``) but deliberately
+            # NOT registered via ``capture_retrieval``: readiness's
+            # ``has_retrieval_content`` must reflect REAL retrieval
+            # bytes that entered the producer context, and an empty
+            # reference manifest must never flip
+            # ``missing_retrieval_content`` to satisfied. Producer-
+            # session retrieval bytes stay TODO(#236) PR-C3.
+            if envelope is not None and "context_manifest" in envelope:
+                cap.capture_context_manifest(
+                    _j(envelope["context_manifest"])
+                )
         cap.capture_research_schema(research_schema_bytes)
         cap.capture_decision_config(config_bytes)
         cap.capture_strategy_definition(strategy_bytes)
@@ -1049,3 +1537,242 @@ def capture_settlement_label(
     return _fail_open(
         append_settlement_label, root, bundle_id, label, idempotent=idempotent
     )
+
+
+# ----------------------------------------------------------------------
+# 4. strategy-plan + T2-dispatch sidecars (#236 PR-C2 Gate-0)
+# ----------------------------------------------------------------------
+
+
+def _guard_live_runs_capture(root: Path) -> bool:
+    """Skip default-runs-tree sidecar writes under pytest (#119 pattern).
+
+    Production (non-test) is a no-op pass. Under ``PYTEST_CURRENT_TEST``
+    a hook that would write into THIS checkout's live ``runs/`` tree
+    (default-runs callers like the T-2 dispatcher claim wiring) is
+    skipped instead — tests either pass an explicit tmp ``runs_dir``
+    or stay hermetic; the live data tree is never polluted.
+    """
+    from trader.dbpaths import is_test_mode, repo_root
+
+    if not is_test_mode():
+        return True
+    return root.resolve() != (repo_root() / "runs").resolve()
+
+
+def _semantically_same(existing: bytes, incoming: bytes) -> bool:
+    """Byte-identical, or JSON-identical ignoring volatile
+    ``recorded_at`` stamps (legitimate retries re-stamp; the SEMANTIC
+    fields decide conflict — same rule as identity-fallback.json)."""
+    if existing == incoming:
+        return True
+    try:
+        a = json.loads(existing)
+        b = json.loads(incoming)
+    except ValueError:
+        return False
+    if not isinstance(a, dict) or not isinstance(b, dict):
+        return False
+    a.pop("recorded_at", None)
+    b.pop("recorded_at", None)
+    return a == b
+
+
+def _write_once_conflict_poisoned(
+    *,
+    d: Path,
+    files: dict[str, bytes],
+    scope_id: str,
+    lineage_key: str,
+    market_id: str,
+    runs_dir: Path,
+    run_id: str,
+) -> None:
+    """Write-once publish of ``files`` into ``d`` (PR-C1 fence reused).
+
+    Same bytes → idempotent no-op; DIFFERENT bytes → durable conflict
+    marker + journal + :class:`DispatchCaptureConflictError` (the
+    scope is poisoned; zero relaxation of the #249 R2 P0 fence).
+    """
+    d.mkdir(parents=True, exist_ok=True)
+    conflict_files = [
+        name
+        for name, data in files.items()
+        if (d / name).is_file()
+        and not _semantically_same((d / name).read_bytes(), data)
+    ]
+    if not conflict_files and all(
+        (d / name).is_file() for name in files
+    ):
+        return  # idempotent re-publish of identical bytes
+    if conflict_files:
+        with sidecar_exclusive_lock(d):
+            _poison_sidecar_conflict(
+                d, files, conflict_files, dispatch_id=scope_id, attempt=1
+            )
+        _fail_open(
+            record_capture_failure,
+            runs_dir=runs_dir,
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=lineage_key,
+            market_id=market_id,
+            reason_code=DISPATCH_CAPTURE_CONFLICT,
+            detail=f"conflicting capture bytes in {d}: {conflict_files}",
+        )
+        raise DispatchCaptureConflictError(
+            f"capture sidecar {d} already holds DIFFERENT bytes for "
+            f"{conflict_files}; scope poisoned (write-once fence)"
+        )
+    staging = d.parent / f".staging-{uuid.uuid4().hex}"
+    staging.mkdir()
+    try:
+        for name, data in files.items():
+            _durable_create(staging / name, data)
+        _fsync_dir(staging)
+        try:
+            os.rename(staging, d)
+        except OSError:
+            if not d.is_dir():
+                raise
+            shutil.rmtree(staging, ignore_errors=True)
+            # raced a concurrent identical publish: verify then no-op
+            raced = [
+                name
+                for name, data in files.items()
+                if not (d / name).is_file()
+                or not _semantically_same((d / name).read_bytes(), data)
+            ]
+            if raced:
+                raise
+            return
+        _fsync_dir(d.parent)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging, ignore_errors=True)
+
+
+def persist_strategy_plan_capture(
+    *,
+    runs_dir: str | Path | None = None,
+    plan_path: str | Path,
+    phase: str,
+) -> Path | None:
+    """Write-once sidecar of the EXACT strategy-plan bytes (#236 PR-C2).
+
+    #236 PR-C2 Gate-0 mount point (strategy plan): the T-24 / T-2
+    finalize writes ``strategy-plan.json`` / ``t2-strategy-plan.json``
+    — this hook durably freezes the exact bytes at the REAL
+    production write point. The sidecar is keyed by the plan file's
+    OWN location under ``runs/`` (scoped T-2 attempt plans live in
+    per-fingerprint attempt dirs and are each frozen separately —
+    same plan file ⇒ same sidecar, different bytes ⇒ conflict
+    poison, never overwrite).
+
+    Layout: ``<runs>/capture/strategy-plans/<phase>-<slug>/strategy-plan.json``
+    (one EXCLUSIVE per-plan sidecar directory — see the P1-2 note
+    at the publish site). The plan is a RUN-scoped artifact (many markets per plan);
+    per-market bundle binding of the plan slice stays with the
+    T2-phase bundle assembly (deferred to PR-C3 with v1 forecast
+    outputs — see the PR body scope statement).
+    """
+    if phase not in ("T24", "T2"):
+        raise ValueError(f"phase must be T24 or T2: {phase!r}")
+    root = Path(runs_dir) if runs_dir else _default_runs_dir()
+    if not _guard_live_runs_capture(root):
+        return None
+    plan = Path(plan_path).resolve()
+    try:
+        rel = plan.relative_to(root.resolve())
+    except ValueError:
+        # plan outside the runs tree (component tests): fall back to a
+        # flat sanitized key so the hook stays usable hermetically
+        rel = Path(plan.parent.name) / plan.name
+    slug = "-".join(rel.with_suffix("").parts) or "plan"
+    slug = _BUNDLE_ID_SANITIZE.sub("-", slug)[:120]
+    # PR #259 final-review P1-2: each plan sidecar owns an EXCLUSIVE
+    # per-plan directory (``capture/strategy-plans/<key>/``) — the
+    # previous shared-directory layout made the staging→target
+    # whole-DIRECTORY rename structurally impossible for any second,
+    # different plan (rename onto a NON-EMPTY existing dir fails)
+    # which silently killed every later plan capture after the first
+    # (fail-open at the caller). Per-plan dirs restore the atomic
+    # whole-directory publish with the SAME write-once + conflict
+    # poison fence (per-plan scope, no relaxation).
+    d = root / CAPTURE_DIRNAME / "strategy-plans" / f"{phase.lower()}-{slug}"
+    target = d / "strategy-plan.json"
+    _write_once_conflict_poisoned(
+        d=d,
+        files={target.name: plan.read_bytes()},
+        scope_id=f"strategy-plan:{rel}",
+        lineage_key=f"strategy-plan:{rel}",
+        market_id=f"strategy-plan:{rel}",
+        runs_dir=root,
+        run_id=rel.parts[0] if rel.parts else "unknown",
+    )
+    return target
+
+
+def persist_t2_dispatch_capture(
+    *,
+    runs_dir: str | Path | None = None,
+    run_id: str,
+    workflow_id: str,
+    market_id: str,
+    attempt: int,
+    prompt: str,
+    command: str,
+    scheduled_for: str,
+    lease_expires_at: str,
+) -> Path | None:
+    """Write-once sidecar of the T-2 dispatcher claim prompt (#236 PR-C2).
+
+    #236 PR-C2 Gate-0 mount point (T2 dispatch capture): the T-2
+    dispatcher tick hands the automation worker the EXACT directive
+    prompt + command for one claimed candidate — the T2-phase
+    producer payload (the T-2 escalation research runs inside the
+    agent session; the k3-dispatch escalation branch reuses the T24
+    dispatch sidecar, same ``dispatch_id + attempt`` scope).
+
+    Scope: ``<runs>/capture/<run_id>/t2-dispatch/<market_id>/
+    attempt-<claim_count>/`` — occurrence-scoped (``run_id`` is the
+    per-occurrence automation run id) with the claim count as the
+    attempt analogue. Same write-once fence as PR-C1.
+    """
+    root = Path(runs_dir) if runs_dir else _default_runs_dir()
+    if not _guard_live_runs_capture(root):
+        return None
+    d = (
+        root
+        / CAPTURE_DIRNAME
+        / run_id
+        / "t2-dispatch"
+        / market_id
+        / f"attempt-{max(1, int(attempt))}"
+    )
+    files = {
+        "prompt-message.bin": prompt.encode(),
+        "identity.json": _j(
+            {
+                "kind": "t2_dispatch_claim",
+                "run_id": run_id,
+                "workflow_id": workflow_id,
+                "market_id": market_id,
+                "attempt": max(1, int(attempt)),
+                "scheduled_for": scheduled_for,
+                "lease_expires_at": lease_expires_at,
+                "command": command,
+                "recorded_at": _fallback_now_iso(),
+            }
+        ),
+    }
+    _write_once_conflict_poisoned(
+        d=d,
+        files=files,
+        scope_id=f"{run_id}:{market_id}",
+        lineage_key=f"{run_id}:{market_id}",
+        market_id=market_id,
+        runs_dir=root,
+        run_id=run_id,
+    )
+    return d
