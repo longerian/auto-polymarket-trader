@@ -83,9 +83,9 @@ INJECTABLE_SUPPORT_STATUSES: frozenset[str] = frozenset(
 _MARKET_PRICE_CONTENT_PATTERN = re.compile(
     r"(?i)(?:"
     r"\b(?:q[ _-]?mid|qmid|midpoint|best[ _-]?bid|best[ _-]?ask|"
-    r"bid|asks?|spread|book|order[ _-]?book|"
+    r"pric(?:es?|ed|ing)|quot(?:es?|ed|ing)|bids?|asks?|spread|book|order[ _-]?book|"
     r"implied[ _-]?prob|market[ _-]?(?:price|prob|quote)|"
-    r"prices?|quotes?|mids?|"
+    r"mids?|"
     r"odds|decimal[ _-]?odds|favourite|favorite)\b"
     r")"
 )
@@ -93,7 +93,7 @@ _MARKET_PRICE_CONTENT_PATTERN = re.compile(
 #: 中文价格词：``\b`` 对 CJK 无效（\w 含 CJK 字符，词边界永不触
 #: 发），必须用子串匹配（#253 PR review: 裸中文价格词一律拦）。
 _MARKET_PRICE_CONTENT_ZH_PATTERN = re.compile(
-    "赔率|盘口|价格|水位|均价|水价"
+    r"赔率|赔\s*率|盘口|盤口|亚盘|价格|价\s*格|水位|水\s*位|水价|均价|市价|报价|欧赔"
 )
 
 #: Honesty note injected next to the lesson block: lessons are

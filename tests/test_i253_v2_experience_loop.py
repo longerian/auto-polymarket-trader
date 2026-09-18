@@ -271,6 +271,37 @@ def test_statement_market_blind_chinese_price_words() -> None:
     assert statement_is_market_blind("主场平局率高于同侪") is True
 
 
+def test_statement_market_blind_r2_residual_vocabulary() -> None:
+    """#268 R2 复审：market-blind 词表长尾残留绕过收紧.
+
+    只扩词表：新增中文 市价/报价/欧赔/亚盘/盤口 与带空格变体
+    （水 位/赔 率/价 格），English 扩展 priced/pricing/quoting/
+    quoted 及 bids（对齐 asks）。
+    全半角分隔符变体（水-位/价_格）留长尾，不在本修复范围。
+    """
+    # CJK additions, one assertion per word
+    assert statement_is_market_blind("市价0.6") is False
+    assert statement_is_market_blind("报价偏高") is False
+    assert statement_is_market_blind("欧赔1.85") is False
+    assert statement_is_market_blind("亚盘升盘") is False
+    assert statement_is_market_blind("盤口偏主") is False
+    # spaced CJK variants (原无空格形式保持兼容)
+    assert statement_is_market_blind("水 位偏高") is False
+    assert statement_is_market_blind("赔 率回落") is False
+    assert statement_is_market_blind("价 格接近公允") is False
+    # English inflection extensions
+    assert statement_is_market_blind("priced at 0.55") is False
+    assert statement_is_market_blind("pricing model trails") is False
+    assert statement_is_market_blind("quoting the market") is False
+    assert statement_is_market_blind("quoted 0.55") is False
+    assert statement_is_market_blind("bids narrow") is False
+    # no overreach: benign CJK/English statements still pass
+    assert statement_is_market_blind("评价很高") is True
+    assert statement_is_market_blind("无价之宝") is True
+    assert statement_is_market_blind("middle of the table") is True
+    assert statement_is_market_blind("midfield pressing") is True
+
+
 def test_retrieve_filters_by_league_and_orders_supported_first(
     tmp_path: Path,
 ) -> None:
