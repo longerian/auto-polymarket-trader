@@ -1563,6 +1563,66 @@ contract and acceptance matrix are in
 `v3-04b-product-control-store-snapshot-plan.md`. Behavior change: yes,
 additive isolated application adapter; production behavior change: no.
 
+### V3-04C product control candidate explanation
+
+V3-04C adds the candidate explanation query to the 04A read boundary:
+`ProductControlReadFacade.explain_candidate` serves one candidate's
+exact current `CandidateRead`, typed lineage origin (`native` /
+`legacy_import`, anchored to the recorded persistence origin
+constants), exact lineage anchor `Candidate`, total complete event
+count, and one bounded page of ordered safe event reads — sliced from
+typed timeline evidence the 04B adapter now derives inside its
+existing one-transaction strict capture, reusing the already decoded
+projection, origin, imported-anchor proof, ordered event records,
+semantic fingerprints, and recording times with no second decode,
+query, connection, transaction, or policy. Typed event identity is
+the `(candidate_id, result_version)` pair — never a delimiter string
+and never the SQLite row id — complete history order is ascending
+`result_version` with exact prior/result state and version adjacency
+from one exact anchor to the current head, zero-event timelines are
+valid, and the native anchor is the exact discovered version-0
+snapshot (proven at timeline construction through the domain value
+contract) while an imported anchor may legitimately start later under
+the capture's linked-export proof. The
+`ProductControlSnapshot` gains the trailing default-empty
+`candidate_timelines` tuple: existing V1 callers, constructors, and
+list/get semantics are unchanged, timelines present are proven (no
+orphans, no duplicates, exact agreement with the mechanically
+projected head `Candidate` — the exact anchor for zero events, else
+the anchor's identity and `created_at` with the final event's state,
+version, attachments, and `occurred_at`), and explaining a
+present candidate without exactly one complete matching timeline —
+including a legacy default-empty snapshot — fails closed as
+`SOURCE_CORRUPT`, never as absence (L-012). The safe event projection
+exposes only schema version, prior/result state and version,
+occurrence/recording times, input fingerprint, ordered evidence
+SHA-256 digests (never raw refs), semantic fingerprint, typed
+terminal reason, strategy id, approval fingerprint, originating job
+id/attempt, and occurrence id — structurally omitting the command
+idempotency key, actor, raw evidence refs, and row id — and adds no
+prose, summary, inferred reason, retry/action/eligibility field, or
+per-event required action; the current action is only the
+authoritative projection of the exact current candidate. The
+contract version stays 1, the request pins `snapshot_id` or a
+`candidate_explanation`-bound cursor (never both) with a
+candidate-id-only query fingerprint, page size stays bounded 1..200,
+a success carries exactly one `CandidateExplanationRead` whose
+present continuation cursor binds that exact fingerprint, a nonempty
+returned page, and an offset strictly below the total event count,
+the complete history is validated before any page is sliced, and the
+fixed failure precedence (TypeError, unsupported version, request/
+binding invalidity, one load, load failures over absence, corruption
+for a present candidate without a complete timeline, success only on
+exact linkage) never falls back on corruption. Snapshot identity is
+unchanged: timelines are deterministic projections of the same raw
+rows and never alter the content-addressed source digest or the
+`pcv1-` envelope, and unchanged-truth reuse, cache-only pinned
+replay, retention/eviction, and restart behavior remain exact. The
+authoritative contract and acceptance matrix are in
+`v3-04c-product-control-candidate-explanation-plan.md`. Behavior
+change: yes, additive isolated application query/read models and
+snapshot timeline evidence; production behavior change: no.
+
 ## Compatibility projection
 
 Existing CLI command names/JSON envelopes, run artifacts, dashboard GET routes,
