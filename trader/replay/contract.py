@@ -1391,10 +1391,62 @@ def validate_gate_state_payload(data: bytes | None) -> list[str]:
             "gate_state: risk_caps must carry all three v2 caps "
             "(per_market/daily_originated/unresolved)"
         )
-    if "risk_decision" not in state:
+    breaker_block = state.get("risk_not_run_due_to_breaker")
+    if breaker_block is not None and not isinstance(breaker_block, bool):
+        problems.append(
+            "gate_state: risk_not_run_due_to_breaker must be a boolean"
+        )
+    if "risk_decision" not in state and breaker_block is not True:
         problems.append(
             "gate_state: risk_decision outcome missing (gate output)"
         )
+    # #236 PR-C3 review P1-2: a breaker fail-closed IS a real,
+    # deterministic gate outcome — the honest serialization records
+    # stage=risk_not_run_due_to_breaker (with the failing breaker
+    # triple) instead of a risk verdict that never ran. Accept that
+    # shape explicitly; anything else must carry the full verdict.
+    if breaker_block is True:
+        if state.get("stage") != "breaker_blocked":
+            problems.append(
+                "gate_state: risk_not_run_due_to_breaker requires "
+                "stage=breaker_blocked"
+            )
+        cb = state.get("circuit_breaker")
+        if not isinstance(cb, dict) or cb.get("ok") is not False:
+            problems.append(
+                "gate_state: a breaker-blocked state must carry the "
+                "failing circuit_breaker triple (ok=false)"
+            )
+        if "risk_decision" in state or "risk_exposure" in state:
+            problems.append(
+                "gate_state: breaker-blocked state must not fabricate a "
+                "risk verdict that never ran"
+            )
+    else:
+        # #236 PR-C3 review P1-2: FULL can never rest on a state that
+        # lacks the exposures the risk gate actually consumed — the
+        # three used values must be present, finite and non-negative.
+        exposure = state.get("risk_exposure")
+        exp_keys = {"market_used", "daily_used", "unresolved_used"}
+        if not isinstance(exposure, dict) or not exp_keys <= set(exposure):
+            problems.append(
+                "gate_state: risk_exposure must carry all three used "
+                "exposures (market_used/daily_used/unresolved_used) "
+                "the risk gate consumed"
+            )
+        else:
+            from decimal import InvalidOperation
+
+            for key in sorted(exp_keys):
+                try:
+                    value = Decimal(str(exposure[key]))
+                except (InvalidOperation, ValueError, TypeError):
+                    value = None
+                if value is None or not value.is_finite() or value < 0:
+                    problems.append(
+                        f"gate_state: risk_exposure.{key} must be a "
+                        "finite non-negative decimal"
+                    )
     return problems
 
 

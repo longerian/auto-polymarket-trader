@@ -54,7 +54,11 @@ from trader.research_v2 import (
     load_research_v2,
     load_research_v2_payload,
 )
-from trader.risk_v2 import RiskCapsV2, evaluate_risk_v2
+from trader.risk_v2 import (
+    RiskCapsV2,
+    RiskDecisionV2,
+    evaluate_risk_v2,
+)
 from trader.sizing_v2 import SizingConfigV2, size_order_v2
 from trader.strategy_versions import ImplementationGeneration
 
@@ -453,7 +457,19 @@ def run_v2_decision(
     # #236 PR-C3: deferred finalize at the decision-path exit.
     # fail-open like the begin hook; the exact upgrade happens only
     # on gate-consumed paths (see _gate_state below).
+    # once-guard (#236 PR-C3 review P1-2): a breaker fail-closed
+    # finalizes its OWN honest gate-state before raising — this flag
+    # keeps the generic except handler from double-finalizing.
+    _capture_finalized_once: bool = False
+
     def _finalize_capture(gate_state: dict | None = None) -> None:
+        # #236 PR-C3 review P1-2: a breaker fail-closed now finalizes
+        # its OWN honest gate-state before raising — guard so the
+        # generic except below can never double-finalize the capture.
+        nonlocal _capture_finalized_once
+        if _capture_finalized_once:
+            return
+        _capture_finalized_once = True
         if cap is None:
             return
         try:
@@ -521,13 +537,21 @@ def run_v2_decision(
     breaker_ok: bool = True
     breaker_reason: str | None = None
     breaker_generation: str | None = None
+    # #236 PR-C3 review P1-2: the risk-gate verdict (with the three
+    # used exposures it actually consumed) is late-bound too — None
+    # until the gate really ran (a breaker block honestly serializes
+    # risk_not_run_due_to_breaker instead of a fabricated verdict).
+    risk_decision: RiskDecisionV2 | None = None
 
     def _gate_state(execution: dict | None = None) -> dict | None:
         if _commitment_recovery:
             return None
-        state = {
+        risk_not_run = risk_decision is None
+        state: dict = {
             "schema_version": 1,
-            "stage": "post_gate",
+            "stage": (
+                "breaker_blocked" if risk_not_run else "post_gate"
+            ),
             "gate_consumed": True,
             "commitment_recovery": False,
             "orders_today": orders_today,
@@ -547,10 +571,6 @@ def run_v2_decision(
                 ),
                 "unresolved_cap_usd": str(v2.unresolved_cap_usd),
             },
-            "risk_decision": {
-                "ok": bool(risk_decision.ok),
-                "reasons": list(risk_decision.reasons),
-            },
             "selected_outcome": selected.value,
             "net_edge": str(best.net_edge),
             "equity": str(equity),
@@ -561,6 +581,27 @@ def run_v2_decision(
                 "entry_cost": str(best.entry_cost),
             },
         }
+        if risk_not_run:
+            # #236 PR-C3 review P1-2: a breaker fail-closed is a REAL,
+            # deterministic gate outcome — serialize it honestly
+            # (no fabricated risk verdict; the contract accepts this
+            # shape instead of treating the block as a gate crash).
+            state["risk_not_run_due_to_breaker"] = True
+        else:
+            state["risk_decision"] = {
+                "ok": bool(risk_decision.ok),
+                "reasons": list(risk_decision.reasons),
+            }
+            # #236 PR-C3 review P1-2: the three used exposures the
+            # risk gate really aggregated at the consumption point
+            # (returned by evaluate_risk_v2 on the SAME verdict —
+            # never re-queried/rebuilt after the gate). A state
+            # without these cannot honestly claim FULL.
+            state["risk_exposure"] = {
+                "market_used": str(risk_decision.market_used),
+                "daily_used": str(risk_decision.daily_used),
+                "unresolved_used": str(risk_decision.unresolved_used),
+            }
         if execution is not None:
             state["execution"] = execution
         return state
@@ -633,6 +674,14 @@ def run_v2_decision(
                     )
                 except Exception:  # noqa: BLE001 — diagnostic best-effort
                     pass
+                # #236 PR-C3 review P1-2: a breaker fail-closed is a
+                # REAL deterministic gate outcome — finalize the honest
+                # breaker-blocked gate-state (risk_not_run_due_to_breaker)
+                # BEFORE raising, so the block is exactly replayable
+                # instead of degrading to an opaque "gate crashed"
+                # partial. The once-guard keeps the generic except
+                # below from double-finalizing.
+                _finalize_capture(_gate_state())
                 raise V2PipelineError(
                     "v2 paper book operational circuit breaker fail-closed: "
                     f"{breaker_reason}"

@@ -1220,6 +1220,11 @@ class TestPR249R1Regressions:
                     "unresolved_cap_usd": "100",
                 },
                 "risk_decision": {"ok": True, "reasons": []},
+                "risk_exposure": {
+                    "market_used": "0",
+                    "daily_used": "0",
+                    "unresolved_used": "0",
+                },
             }
         )
         result = cap.safe_finalize()

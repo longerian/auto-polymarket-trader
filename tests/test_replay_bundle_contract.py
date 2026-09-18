@@ -70,6 +70,11 @@ GATE_STATE_PAYLOAD = {
         "unresolved_cap_usd": "100",
     },
     "risk_decision": {"ok": True, "reasons": []},
+    "risk_exposure": {
+        "market_used": "0",
+        "daily_used": "0",
+        "unresolved_used": "0",
+    },
     "selected_outcome": "home",
     "net_edge": "0.02",
     "equity": "1000",

@@ -109,8 +109,10 @@ def _capture_retrieval_extension_point(
     session 的检索字节，bundle 端在 begin_v2_decision_capture 里把
     sidecar ``retrieval/`` 下的内容寻址 blob 绑定为
     ``inputs/context/`` + ``retrieval_refs``）。canary 在此补验：
-    按**生产同构布局**预写一个合成检索 blob（``retrieval/<sha>.bin``
-    + ``<sha>.json`` meta），随后真实走 capture_v2_decision_bundle
+    按**生产同构布局**预写一个合成检索 blob（每 digest 独占子目录
+    ``retrieval/<sha>/<sha>.bin`` + 同目录 ``<sha>.json`` meta，
+    #236 PR-C3 review P1-1 的多 blob 布局），随后真实走
+    capture_v2_decision_bundle
     解析链，验证 retrieval_refs 非空、hash 绑定、readiness 不再因
     缺检索内容降级（见 MP4/MP5 检查）。
 
@@ -122,7 +124,7 @@ def _capture_retrieval_extension_point(
 
     content = f"canary-retrieval-bytes-{self.prefix}".encode()
     digest = hashlib.sha256(content).hexdigest()
-    ret_dir = sidecar_dir / "retrieval"
+    ret_dir = sidecar_dir / "retrieval" / digest
     self.guard_write(ret_dir)
     if self.dry_run:
         self.planned.extend(

@@ -453,6 +453,24 @@ class DecisionTimeCapture:
             if isinstance(gate_state, bytes)
             else json.dumps(gate_state, sort_keys=True).encode()
         )
+        # #236 PR-C3 review P2: validate the payload structure with
+        # the SAME SSOT validator the verify leg uses BEFORE switching
+        # the capture to exact — a non-empty but malformed gate-state
+        # (wrong shape / missing the fields the gates consumed) must
+        # degrade honestly to assembled_partial + journal (via the
+        # finalize wrapper's gate_state_missing_for_exact), NEVER
+        # sink the whole bundle at verify time. Nothing is written
+        # and no problem is recorded here: recording would make the
+        # strict finalize fatal and lose the bundle over a degradable
+        # capture gap.
+        from trader.replay.contract import validate_gate_state_payload
+
+        if validate_gate_state_payload(payload):
+            logger.warning(
+                "mark_postgate_exact: malformed gate-state refused — "
+                "bundle stays assembled_partial (#236 PR-C3 P2)"
+            )
+            return False
         if not self.capture_gate_state(payload):
             return False
         self._manifest_kwargs["capture_level"] = "exact"

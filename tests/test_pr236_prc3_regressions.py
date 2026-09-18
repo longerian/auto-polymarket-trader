@@ -58,6 +58,41 @@ GATE_STATE = {
         "unresolved_cap_usd": "100",
     },
     "risk_decision": {"ok": True, "reasons": []},
+    "risk_exposure": {
+        "market_used": "0",
+        "daily_used": "0",
+        "unresolved_used": "0",
+    },
+}
+
+#: #236 PR-C3 review P1-2: a breaker fail-closed serializes the
+#: honest no-verdict shape (risk never ran — replayable block).
+BREAKER_GATE_STATE = {
+    "schema_version": 1,
+    "stage": "breaker_blocked",
+    "gate_consumed": True,
+    "commitment_recovery": False,
+    "orders_today": 250,
+    "circuit_breaker": {
+        "ok": False,
+        "reason": "order circuit breaker tripped",
+        "generation": "edge_sized_v2",
+    },
+    "risk_caps": {
+        "per_market_cap_usd": "10",
+        "daily_originated_cap_usd": "50",
+        "unresolved_cap_usd": "100",
+    },
+    "risk_not_run_due_to_breaker": True,
+    "selected_outcome": "home",
+    "net_edge": "0.02",
+    "equity": "1000",
+    "sized_order": {
+        "size": "10",
+        "max_loss": "4",
+        "p_trade": "0.55",
+        "entry_cost": "0.45",
+    },
 }
 
 
@@ -254,7 +289,7 @@ class TestPersistRetrievalCapture:
         )
         assert blobs and len(blobs) == 1
         digest = hashlib.sha256(content).hexdigest()
-        ret_dir = sidecar / "retrieval"
+        ret_dir = sidecar / "retrieval" / digest
         assert (ret_dir / f"{digest}.bin").read_bytes() == content
         meta = json.loads((ret_dir / f"{digest}.json").read_bytes())
         assert meta["tool"] == "tavily_search"
@@ -337,6 +372,268 @@ class TestPersistRetrievalCapture:
         assert any(
             f["reason_code"] == "retrieval_capture_degraded"
             for f in failures
+        )
+
+
+def _session_body(*pairs: tuple[str, str, str]) -> bytes:
+    """Build a session event stream of retrieval toolCall/toolResult
+    pairs: ``(call_id, tool, text)``."""
+    lines = []
+    for cid, tool, text in pairs:
+        lines.append(
+            json.dumps(
+                {
+                    "type": "message",
+                    "timestamp": "2026-09-18T01:00:00Z",
+                    "message": {
+                        "role": "assistant",
+                        "content": [
+                            {
+                                "type": "toolCall",
+                                "id": cid,
+                                "name": tool,
+                                "arguments": {"query": f"q-{cid}"},
+                            }
+                        ],
+                    },
+                }
+            )
+        )
+        lines.append(
+            json.dumps(
+                {
+                    "type": "message",
+                    "message": {
+                        "role": "toolResult",
+                        "toolCallId": cid,
+                        "toolName": tool,
+                        "content": [{"type": "text", "text": text}],
+                    },
+                }
+            )
+        )
+    return ("\n".join(lines) + "\n").encode()
+
+
+class TestPersistRetrievalCaptureMultiBlob:
+    """#236 PR-C3 review P1-1: the shared-directory whole-dir rename
+    silently lost every retrieval blob after the first. Per-digest
+    exclusive subdirectories must land ALL blobs byte-exactly."""
+
+    def test_two_distinct_blobs_both_persist_byte_exact(
+        self, tmp_path: Path
+    ):
+        runs = tmp_path / "runs"
+        sidecar = _seed_attempt_dir(runs)
+        first, second = b"FIRST RETRIEVAL BYTES", b"SECOND OTHER BYTES"
+        root = _fake_sessions_root(
+            tmp_path,
+            "sk-1",
+            _session_body(
+                ("c1", "tavily_search", first.decode()),
+                ("c2", "web_fetch", second.decode()),
+            ),
+        )
+        blobs = persist_retrieval_capture(
+            runs_dir=runs,
+            run_id="run-1",
+            task_id="task-1",
+            dispatch_id="d-1",
+            attempt=1,
+            session_key="sk-1",
+            sessions_root=root,
+        )
+        # BOTH blobs frozen — the pre-fix second rename failure is gone
+        assert blobs is not None and len(blobs) == 2
+        frozen = {}
+        for content in (first, second):
+            digest = hashlib.sha256(content).hexdigest()
+            blob_dir = sidecar / "retrieval" / digest
+            assert (blob_dir / f"{digest}.bin").read_bytes() == content
+            meta = json.loads((blob_dir / f"{digest}.json").read_bytes())
+            frozen[digest] = meta
+        assert len(frozen) == 2  # mutually distinct digests
+
+    def test_rerun_same_session_is_idempotent(self, tmp_path: Path):
+        runs = tmp_path / "runs"
+        _seed_attempt_dir(runs)
+        root = _fake_sessions_root(
+            tmp_path,
+            "sk-1",
+            _session_body(
+                ("c1", "tavily_search", "AAA"),
+                ("c2", "web_fetch", "BBB"),
+            ),
+        )
+        kwargs = dict(
+            runs_dir=runs,
+            run_id="run-1",
+            task_id="task-1",
+            dispatch_id="d-1",
+            attempt=1,
+            session_key="sk-1",
+            sessions_root=root,
+        )
+        first = persist_retrieval_capture(**kwargs)
+        second = persist_retrieval_capture(**kwargs)
+        assert first is not None and second is not None
+        assert [p.name for p in first] == [p.name for p in second]
+        for p in first:
+            assert p.is_file() and p.read_bytes() == p.read_bytes()
+
+    def test_tampered_third_blob_poisoned_and_journaled(
+        self, tmp_path: Path
+    ):
+        """A pre-tampered digest subdirectory (different bytes at the
+        content address) must poison that scope with a DURABLE journal
+        — and the other two blobs still land."""
+        runs = tmp_path / "runs"
+        sidecar = _seed_attempt_dir(runs)
+        third = b"THIRD TAMPER-INTENDED BYTES"
+        digest3 = hashlib.sha256(third).hexdigest()
+        # adversary pre-writes DIFFERENT bytes at the same address
+        poisoned = sidecar / "retrieval" / digest3
+        poisoned.mkdir(parents=True)
+        (poisoned / f"{digest3}.bin").write_bytes(b"EVIL SWAPPED BYTES")
+        root = _fake_sessions_root(
+            tmp_path,
+            "sk-1",
+            _session_body(
+                ("c1", "tavily_search", "FIRST"),
+                ("c2", "web_fetch", "SECOND"),
+                ("c3", "web_fetch", third.decode()),
+            ),
+        )
+        blobs = persist_retrieval_capture(
+            runs_dir=runs,
+            run_id="run-1",
+            task_id="task-1",
+            dispatch_id="d-1",
+            attempt=1,
+            session_key="sk-1",
+            sessions_root=root,
+        )
+        # honest scope rejection: the tampered digest is refused…
+        assert blobs is not None and len(blobs) == 2
+        assert (
+            sidecar / "retrieval" / digest3 / f"{digest3}.bin"
+        ).read_bytes() == b"EVIL SWAPPED BYTES"  # write-once, not overwritten
+        # …with a durable journal, never a silent drop
+        failures = read_capture_failures(runs, "run-1")
+        assert any(
+            f["reason_code"] == "dispatch_capture_conflict"
+            for f in failures
+        )
+
+    def test_publish_failure_journaled_not_swallowed(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ):
+        """An unexpected publish error on ONE blob leaves a durable
+        journal record and does not lose the others (fail-open)."""
+        import trader.replay.pipeline_hooks as hooks
+
+        runs = tmp_path / "runs"
+        _seed_attempt_dir(runs)
+        root = _fake_sessions_root(
+            tmp_path,
+            "sk-1",
+            _session_body(
+                ("c1", "tavily_search", "FIRST"),
+                ("c2", "web_fetch", "SECOND"),
+            ),
+        )
+        real = hooks._write_once_conflict_poisoned
+        calls = {"n": 0}
+
+        def _flaky(**kwargs):
+            calls["n"] += 1
+            if calls["n"] == 2:
+                raise OSError("disk simulated failure")
+            return real(**kwargs)
+
+        monkeypatch.setattr(hooks, "_write_once_conflict_poisoned", _flaky)
+        blobs = persist_retrieval_capture(
+            runs_dir=runs,
+            run_id="run-1",
+            task_id="task-1",
+            dispatch_id="d-1",
+            attempt=1,
+            session_key="sk-1",
+            sessions_root=root,
+        )
+        assert blobs is not None and len(blobs) == 1  # survivor kept
+        failures = read_capture_failures(runs, "run-1")
+        assert any(
+            f["reason_code"] == "retrieval_capture_failed"
+            and "publish failed" in str(f.get("detail", ""))
+            for f in failures
+        )
+
+    def test_same_content_different_metadata_poisons_deterministically(
+        self, tmp_path: Path
+    ):
+        """Identical bytes under a DIFFERENT call metadata (query) hit
+        the same content address with different meta → deterministic
+        write-once conflict (poison + journal), never an overwrite."""
+        runs = tmp_path / "runs"
+        sidecar = _seed_attempt_dir(runs)
+        content = b"SAME CONTENT TWO CALLS"
+        lines = []
+        for cid, query in (("c1", "q-one"), ("c2", "q-two")):
+            lines.append(
+                json.dumps(
+                    {
+                        "type": "message",
+                        "message": {
+                            "role": "assistant",
+                            "content": [
+                                {
+                                    "type": "toolCall",
+                                    "id": cid,
+                                    "name": "tavily_search",
+                                    "arguments": {"query": query},
+                                }
+                            ],
+                        },
+                    }
+                )
+            )
+            lines.append(
+                json.dumps(
+                    {
+                        "type": "message",
+                        "message": {
+                            "role": "toolResult",
+                            "toolCallId": cid,
+                            "toolName": "tavily_search",
+                            "content": [
+                                {"type": "text", "text": content.decode()}
+                            ],
+                        },
+                    }
+                )
+            )
+        root = _fake_sessions_root(
+            tmp_path, "sk-1", ("\n".join(lines) + "\n").encode()
+        )
+        blobs = persist_retrieval_capture(
+            runs_dir=runs,
+            run_id="run-1",
+            task_id="task-1",
+            dispatch_id="d-1",
+            attempt=1,
+            session_key="sk-1",
+            sessions_root=root,
+        )
+        digest = hashlib.sha256(content).hexdigest()
+        assert blobs is not None and len(blobs) == 1  # first publish wins
+        meta = json.loads(
+            (sidecar / "retrieval" / digest / f"{digest}.json").read_bytes()
+        )
+        assert meta["query"] == "q-one"  # never overwritten
+        failures = read_capture_failures(runs, "run-1")
+        assert any(
+            f["reason_code"] == "dispatch_capture_conflict" for f in failures
         )
 
 
@@ -461,6 +758,160 @@ class TestGateStateContract:
         problems = validate_gate_state_payload(payload)
         assert problems and marker in problems[0]
 
+    @pytest.mark.parametrize(
+        "payload,marker",
+        [
+            # #236 PR-C3 review P1-2: a verdict WITHOUT the exposures
+            # the gate consumed can never support an exact/FULL claim
+            (
+                json.dumps(
+                    {
+                        k: v
+                        for k, v in GATE_STATE.items()
+                        if k != "risk_exposure"
+                    }
+                ).encode(),
+                "risk_exposure",
+            ),
+            (
+                json.dumps(
+                    {
+                        **GATE_STATE,
+                        "risk_exposure": {
+                            "market_used": "0",
+                            "daily_used": "0",
+                        },
+                    }
+                ).encode(),
+                "risk_exposure",
+            ),
+            (
+                json.dumps(
+                    {
+                        **GATE_STATE,
+                        "risk_exposure": {
+                            "market_used": "-1",
+                            "daily_used": "0",
+                            "unresolved_used": "0",
+                        },
+                    }
+                ).encode(),
+                "non-negative",
+            ),
+            (
+                json.dumps(
+                    {
+                        **GATE_STATE,
+                        "risk_exposure": {
+                            "market_used": "NaN",
+                            "daily_used": "0",
+                            "unresolved_used": "0",
+                        },
+                    }
+                ).encode(),
+                "finite",
+            ),
+            # breaker-blocked shape: honest no-verdict replay
+            (
+                json.dumps(
+                    {**BREAKER_GATE_STATE, "stage": "post_gate"}
+                ).encode(),
+                "breaker_blocked",
+            ),
+            (
+                json.dumps(
+                    {
+                        **BREAKER_GATE_STATE,
+                        "circuit_breaker": {"ok": True},
+                    }
+                ).encode(),
+                "failing circuit_breaker",
+            ),
+            (
+                json.dumps(
+                    {
+                        **BREAKER_GATE_STATE,
+                        "risk_decision": {"ok": True, "reasons": []},
+                    }
+                ).encode(),
+                "fabricate",
+            ),
+        ],
+    )
+    def test_exposure_and_breaker_semantics_flagged(self, payload, marker):
+        problems = validate_gate_state_payload(payload)
+        assert problems and marker in " ".join(problems)
+
+    def test_breaker_blocked_payload_is_valid(self):
+        assert (
+            validate_gate_state_payload(
+                json.dumps(BREAKER_GATE_STATE).encode()
+            )
+            == []
+        )
+
+    def test_finalize_missing_exposure_degrades_partial_and_journals(
+        self, tmp_path: Path
+    ):
+        """P1-2 end-to-end: a gate-state WITHOUT exposures must
+        degrade to assembled_partial + journal — never FULL."""
+        runs = tmp_path / "runs"
+        store = _store(tmp_path)
+        cap = _full_capture(store, capture_level="assembled_partial")
+        stripped = {
+            k: v for k, v in GATE_STATE.items() if k != "risk_exposure"
+        }
+        ok = finalize_v2_decision_capture(
+            cap,
+            runs_dir=runs,
+            research_run_id="run-1",
+            lineage_key="m002-T24-a1",
+            market_id="4192785",
+            gate_state=stripped,
+        )
+        assert ok  # published
+        manifest = store.verify_bundle(cap.bundle_id)
+        assert manifest.capture_level == "assembled_partial"  # honest
+        assert "FULL" not in store.readiness(cap.bundle_id).level.value
+        failures = read_capture_failures(runs, "run-1")
+        assert any(
+            f["reason_code"] == "gate_state_missing_for_exact"
+            for f in failures
+        )
+
+    def test_finalize_malformed_gate_state_publishes_partial(
+        self, tmp_path: Path
+    ):
+        """P2 end-to-end: a NON-EMPTY but structurally wrong gate-state
+        must not sink the bundle — validate-before-upgrade degrades to
+        a normally published assembled_partial + journal."""
+        runs = tmp_path / "runs"
+        store = _store(tmp_path)
+        cap = _full_capture(store, capture_level="assembled_partial")
+        ok = finalize_v2_decision_capture(
+            cap,
+            runs_dir=runs,
+            research_run_id="run-1",
+            lineage_key="m002-T24-a1",
+            market_id="4192785",
+            gate_state={"stage": "post_gate", "junk": True},
+        )
+        assert ok  # the bundle still publishes (never crashes)
+        manifest = store.verify_bundle(cap.bundle_id)
+        assert manifest.capture_level == "assembled_partial"
+        assert "FULL" not in store.readiness(cap.bundle_id).level.value
+        # nothing was written for the refused state
+        assert not (
+            store.root / "replay-bundles" / cap.bundle_id
+            / "inputs"
+            / "gate-state.json"
+        ).exists()
+        failures = read_capture_failures(runs, "run-1")
+        assert any(
+            f["reason_code"] == "gate_state_missing_for_exact"
+            for f in failures
+        )
+
     def test_exact_manifest_without_gate_state_file_rejected(
         self, tmp_path: Path
     ):
@@ -546,6 +997,120 @@ class TestGateStateRuntimeBreaker:
         assert cb["reason"] == "runtime-observed-ok"
         assert cb["generation"] == (
             ImplementationGeneration.EDGE_SIZED_V2.value
+        )
+
+
+class TestGateStateRuntimeExposure:
+    """P1-2: the serialized risk_exposure must be the values the risk
+    gate actually computed and consumed at the consumption point."""
+
+    def test_exposure_from_runtime_risk_authority(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        import test_issue110_r1_pipeline as r1
+
+        import trader.pipeline_v2 as p2
+        import trader.replay.pipeline_hooks as hooks
+
+        captured: dict = {}
+        monkeypatch.setattr(
+            hooks, "begin_v2_decision_capture", lambda **_k: object()
+        )
+        monkeypatch.setattr(
+            hooks,
+            "finalize_v2_decision_capture",
+            lambda _cap, **kwargs: captured.update(
+                gate_state=kwargs.get("gate_state")
+            ),
+        )
+        real_eval = p2.evaluate_risk_v2
+
+        def _spy(*args, **kwargs):
+            decision = real_eval(*args, **kwargs)
+            captured["returned"] = decision
+            return decision
+
+        monkeypatch.setattr(p2, "evaluate_risk_v2", _spy)
+
+        decision = r1._run(tmp_path)
+        assert decision.status == "paper_order"
+        state = captured["gate_state"]
+        assert state is not None
+        # the serialized bytes ARE the verdict the authority returned
+        ret = captured["returned"]
+        assert state["risk_exposure"] == {
+            "market_used": str(ret.market_used),
+            "daily_used": str(ret.daily_used),
+            "unresolved_used": str(ret.unresolved_used),
+        }
+        assert validate_gate_state_payload(
+            json.dumps(state).encode()
+        ) == []
+
+
+class TestBreakerBlockedHonestGateState:
+    """P1-2: a breaker fail-closed serializes the honest
+    risk_not_run_due_to_breaker state — replayable block, not a
+    fabricated verdict and not an opaque partial."""
+
+    def test_breaker_block_finalizes_honest_state(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        import test_issue110_r1_pipeline as r1
+
+        import trader.replay.pipeline_hooks as hooks
+        import trader.risk_v2 as risk_v2_mod
+        from trader.pipeline_v2 import V2PipelineError
+
+        captured: dict = {}
+        monkeypatch.setattr(
+            hooks, "begin_v2_decision_capture", lambda **_k: object()
+        )
+        monkeypatch.setattr(
+            hooks,
+            "finalize_v2_decision_capture",
+            lambda _cap, **kwargs: captured.update(
+                gate_state=kwargs.get("gate_state")
+            ),
+        )
+        monkeypatch.setattr(
+            risk_v2_mod,
+            "generation_order_count",
+            lambda *_a, **_k: 999,
+        )
+        monkeypatch.setattr(
+            risk_v2_mod,
+            "check_order_circuit_breaker",
+            lambda *_a, **_k: (False, "order circuit breaker tripped"),
+        )
+
+        with pytest.raises(V2PipelineError):
+            r1._run(tmp_path)
+
+        state = captured["gate_state"]
+        assert state is not None
+        assert state["stage"] == "breaker_blocked"
+        assert state["risk_not_run_due_to_breaker"] is True
+        assert state["circuit_breaker"]["ok"] is False
+        assert "risk_decision" not in state
+        assert "risk_exposure" not in state
+        # the honest shape is contract-valid and upgrades exact
+        assert (
+            validate_gate_state_payload(json.dumps(state).encode()) == []
+        )
+        store = _store(tmp_path)
+        cap = _full_capture(store, capture_level="assembled_partial")
+        ok = finalize_v2_decision_capture(
+            cap,
+            runs_dir=tmp_path / "runs",
+            research_run_id="run-1",
+            lineage_key="m002-T24-a1",
+            market_id="4192785",
+            gate_state=state,
+        )
+        assert ok
+        assert (
+            store.verify_bundle(cap.bundle_id).capture_level == "exact"
         )
 
 

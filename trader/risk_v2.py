@@ -79,6 +79,13 @@ class RiskCapsV2(BaseModel):
 class RiskDecisionV2:
     ok: bool
     reasons: tuple[str, ...]
+    # #236 PR-C3 review P1-2: the exposures the gate ACTUALLY
+    # aggregated and consumed when deciding — returned (never
+    # re-queried after the gate) so the post-gate exact builder can
+    # serialize the real decision-time inputs into gate-state.
+    market_used: Decimal = ZERO
+    daily_used: Decimal = ZERO
+    unresolved_used: Decimal = ZERO
 
 
 def _order_max_loss(row: Any) -> Decimal:
@@ -250,7 +257,16 @@ def evaluate_risk_v2(
             f"{unresolved_used} + {proposed_max_loss} > "
             f"{caps.unresolved_cap_usd}"
         )
-    return RiskDecisionV2(ok=not reasons, reasons=tuple(reasons))
+    # #236 PR-C3 review P1-2: the three used-exposure values the
+    # decision consumed ride WITH the verdict (single SSOT — the
+    # gate-state serializer uses these, never a re-query).
+    return RiskDecisionV2(
+        ok=not reasons,
+        reasons=tuple(reasons),
+        market_used=market_used,
+        daily_used=daily_used,
+        unresolved_used=unresolved_used,
+    )
 
 
 def generation_order_count(

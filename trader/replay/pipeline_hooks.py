@@ -887,7 +887,13 @@ def persist_retrieval_capture(
             "sha256": digest,
             "bytes": len(content),
         }
-        d = sidecar / "retrieval"
+        d = sidecar / "retrieval" / digest
+        # #236 PR-C3 review P1-1: EVERY digest owns an EXCLUSIVE
+        # subdirectory — the #259 strategy-plan P1-2 lesson. Publishing
+        # all blobs into one shared directory reuses the whole-dir
+        # first-publish rename, so the SECOND distinct blob would
+        # fail the (already non-empty) target rename, lose its
+        # evidence and leave readiness masked by the first blob.
         try:
             _write_once_conflict_poisoned(
                 d=d,
@@ -900,6 +906,24 @@ def persist_retrieval_capture(
             )
         except DispatchCaptureConflictError:
             continue  # already poisoned + journaled by the fence
+        except Exception as exc:  # noqa: BLE001
+            # #236 PR-C3 review P1-1: a publish failure of ONE blob
+            # must be durable (journal), never a bare log line at the
+            # k3 outer handler — and must not lose the other blobs.
+            _fail_open(
+                record_capture_failure,
+                runs_dir=Path(runs_dir),
+                run_id=run_id,
+                bundle_id="unknown",
+                lineage_key=f"{run_id}:{task_id}",
+                market_id=task_id,
+                reason_code=RETRIEVAL_CAPTURE_FAILED,
+                detail=(
+                    f"retrieval blob publish failed for {digest[:12]} "
+                    f"(tool={ev['tool']!r}): {exc}"
+                ),
+            )
+            continue
         blobs.append(d / f"{digest}.bin")
     return blobs
 
@@ -1478,7 +1502,10 @@ def _begin_v2_decision_capture_body(
                 # never on the references-only context manifest (d).
                 ret_dir = rd / "retrieval"
                 if ret_dir.is_dir():
-                    for meta_p in sorted(ret_dir.glob("*.json")):
+                    # #236 PR-C3 review P1-1: blobs live in per-digest
+                    # EXCLUSIVE subdirectories (retrieval/<sha>/<sha>.bin)
+                    # — bind EVERY published blob, not just the first.
+                    for meta_p in sorted(ret_dir.glob("*/*.json")):
                         try:
                             rmeta = json.loads(meta_p.read_bytes())
                         except (OSError, ValueError):
