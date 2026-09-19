@@ -3344,6 +3344,11 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         print(_canonical_json(result))
         return 0
 
+    if args.command == "four-gates":
+        from trader.four_gates import run_cli
+
+        return run_cli(args)
+
     app = app or CodexTraderApp()
     if args.command in {"execute", "daily-execute"}:
         if app.config.trading.mode is ExecutionMode.AUTO:
@@ -3761,6 +3766,22 @@ def _build_parser() -> argparse.ArgumentParser:
     report.add_argument("--days", type=int, default=30)
     report.add_argument("--strategy-key")
     report.add_argument("--strategy-version")
+
+    four_gates = subcommands.add_parser(
+        "four-gates",
+        help=(
+            "KPI four-gate evaluation scorecard (issue #231); READ-ONLY "
+            "— evaluates settled canonical samples, writes report "
+            "artifacts only"
+        ),
+    )
+    four_gates.add_argument("--db", default=None)
+    four_gates.add_argument("--ledgers-db", default=None)
+    four_gates.add_argument("--runs-dir", default=None)
+    four_gates.add_argument("--bundles-root", default=None)
+    four_gates.add_argument("--report", action="store_true")
+    four_gates.add_argument("--report-dir", default=None)
+    four_gates.add_argument("--json", action="store_true")
 
     performance_summary = subcommands.add_parser(
         "performance-summary",
