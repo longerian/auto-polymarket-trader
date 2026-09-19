@@ -209,6 +209,7 @@ def retrieve_lesson_context(
     wiring: dict[str, Any] = {
         "status": STATUS_UNAVAILABLE,
         "league_query": league,
+        "league_canonical": None,
         "lessons": [],
         "excluded": {},
         "built_at": now or _now_iso(),
@@ -227,7 +228,21 @@ def retrieve_lesson_context(
         wiring["reason"] = f"registry_error:{type(exc).__name__}"
         return wiring
 
+    from trader.lessons.league_mapping import (
+        canonical_league,
+        resolve_league_query,
+    )
+
     excluded = {"refuted": 0, "market_content": 0, "league": 0, "superseded": 0}
+    wiring["league_canonical"] = canonical_league(league)
+    # #271: the league match runs on canonicalized values — the
+    # candidate competition (Polymarket human-readable name) is
+    # mapped to its warehouse code, and the frozen population league
+    # is resolved through the SAME idempotent map. Frozen fields are
+    # never rewritten; unmappable competitions resolve to a string
+    # that cannot equal any canonical code (clean skip, never a
+    # match-everything widening).
+    league_key = resolve_league_query(league)
     selected: list[dict[str, Any]] = []
     for entry in entries:
         # #269: only the LATEST generation of a lesson chain is
@@ -242,11 +257,11 @@ def retrieve_lesson_context(
             continue
         hypothesis = entry.get("hypothesis") or {}
         lesson_league = (hypothesis.get("population") or {}).get("league")
+        lesson_league_key = resolve_league_query(lesson_league)
         if (
-            lesson_league is not None
-            and league is not None
-            and str(lesson_league).strip().lower()
-            != str(league).strip().lower()
+            lesson_league_key is not None
+            and league_key is not None
+            and lesson_league_key != league_key
         ):
             excluded["league"] += 1
             continue
