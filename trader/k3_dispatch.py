@@ -81,6 +81,10 @@ from trader.k3_route_proof import (
     NativeFallbackProof,
     prove_native_fallback,
 )
+from trader.lessons.injection import (  # #253 wiring / #270 provenance
+    STATUS_UNAVAILABLE,
+    lesson_ledger_provenance,
+)
 from trader.market_blind import build_t24_envelope_v2
 from trader.provenance import (
     REPO_ROOT,
@@ -1482,6 +1486,18 @@ def delegate_t24_candidate(
     # receipt/lineage machinery sees an identical layout.
     contract_is_v2 = research_contract == "v2"
     task_id = t24_task_id(run_id, candidate.candidate_key)
+    # #270 Phase A: ledger-side lesson-treatment provenance — stamped
+    # on EVERY delegation row, flag ON and OFF alike. Flag-OFF rows
+    # (provider absent → status "unavailable", reason "wiring_off")
+    # are the durable ground truth of the future lesson-off control
+    # group. Refreshed after the provider call below. Injection-side
+    # metadata ONLY — never market/price material.
+    lesson_provenance = lesson_ledger_provenance(
+        None,
+        competition=candidate.competition,
+        provider_present=lesson_context_provider is not None,
+        unwired_reason="wiring_off",
+    )
     # Issue #116 R1 blocker 2: the whole-run deadline constrains EVERY
     # real spawn, not just the candidate outer loop. Re-check right
     # here — the loop's pre-candidate check is stale once a previous
@@ -1520,6 +1536,7 @@ def delegate_t24_candidate(
                 research_regime=(
                     "B" if feature_snapshot_provider is not None else "A"
                 ),
+                **lesson_provenance,
             )
     else:
         spawn_timeout_1 = time_budget_seconds
@@ -1583,9 +1600,15 @@ def delegate_t24_candidate(
         try:
             lesson_context_wiring = lesson_context_provider()
         except Exception:  # noqa: BLE001 — fail-open, never block
-            from trader.lessons.injection import STATUS_UNAVAILABLE
-
-            lesson_context_wiring = {"status": STATUS_UNAVAILABLE}
+            lesson_context_wiring = {
+                "status": STATUS_UNAVAILABLE,
+                "reason": "provider_error",
+            }
+    lesson_provenance = lesson_ledger_provenance(
+        lesson_context_wiring,
+        competition=candidate.competition,
+        provider_present=lesson_context_provider is not None,
+    )
 
     if contract_is_v2:
         _, message_path = build_t24_envelope_v2(
@@ -1629,6 +1652,7 @@ def delegate_t24_candidate(
             started_at=utc_now_iso(),
             research_regime=research_regime,
             feature_snapshot_status=feature_snapshot_status,
+            **lesson_provenance,
         ),
         ledger,
     )
@@ -2063,6 +2087,7 @@ def delegate_t24_candidate(
                     # window for a regime-B delegation.
                     research_regime=research_regime,
                     feature_snapshot_status=feature_snapshot_status,
+                    **lesson_provenance,
                 ),
                 ledger,
             )
@@ -2328,6 +2353,7 @@ def delegate_t24_candidate(
         finished_at=utc_now_iso(),
         research_regime=research_regime,
         feature_snapshot_status=feature_snapshot_status,
+        **lesson_provenance,
     )
     append_delegation_record(record, ledger)
     # 6b. completed marker ONLY after a successful promote AND its

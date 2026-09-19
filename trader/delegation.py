@@ -30,14 +30,13 @@ Model references:
 
 from __future__ import annotations
 
-import json
-import os
 import hashlib
+import json
 import logging
+import os
 import re
 import threading
-from datetime import date
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from enum import StrEnum
 from pathlib import Path
 
@@ -254,6 +253,21 @@ class DelegationRecord(BaseModel):
     # #126 Phase D fail-closed audit: "ok" | "build_failed:<reason>"
     # | None (flag OFF / pre-wiring). Never blocks the delegation.
     feature_snapshot_status: str | None = None
+    # #270 Phase A: lesson-wiring TREATMENT provenance — stamped on
+    # EVERY row (flag ON and OFF alike) so the retro segmentation
+    # (#270) has a durable control-group ground truth. Injection-side
+    # metadata ONLY (status / reason / injected count / canonical
+    # league / exclusion counters) — never market-price material.
+    # ``None`` = pre-#270 rows.
+    lesson_context_status: str | None = None
+    # "wiring_off" (flag OFF control group) | "registry_missing" |
+    # "no_injectable_lessons" | "registry_error:*" | "provider_error"
+    lesson_context_reason: str | None = None
+    lesson_injected_count: int | None = None
+    lesson_league_canonical: str | None = None
+    # exclusion counters (refuted / market_content / league /
+    # superseded) from the injection-side retrieval wiring.
+    lesson_excluded: dict[str, int] | None = None
 
     @model_validator(mode="after")
     def reject_secret_like_content(self) -> DelegationRecord:
@@ -328,7 +342,7 @@ class DelegationRecord(BaseModel):
         if self.status == DelegationStatus.COMPLETED_INVALID:
             if self.validation_result == "valid":
                 raise ValueError(
-                    f"status=COMPLETED_INVALID contradicts validation_result='valid'"
+                    "status=COMPLETED_INVALID contradicts validation_result='valid'"
                 )
         # native_provider fallback: requested/effective must differ and the
         # effective model must be the authoritative GLM ref (R3).
@@ -1625,7 +1639,7 @@ def t2_ambiguity_id(
     if not normalized:
         raise T2EscalationError("ambiguity question must be non-empty")
     digest = hashlib.sha256(
-        f"{market_id}|{ambiguity_class}|{normalized}".encode("utf-8")
+        f"{market_id}|{ambiguity_class}|{normalized}".encode()
     ).hexdigest()
     return f"amb-{digest[:16]}"
 
@@ -1813,7 +1827,7 @@ class _T2ResolutionEnvelope(BaseModel):
     resolution: _T2ResolutionBody | None = None
 
     @model_validator(mode="after")
-    def resolution_presence_matches_resolved(self) -> "_T2ResolutionEnvelope":
+    def resolution_presence_matches_resolved(self) -> _T2ResolutionEnvelope:
         if self.resolved and self.resolution is None:
             raise ValueError(
                 "resolved=True requires a resolution body"
