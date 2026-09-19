@@ -274,6 +274,33 @@ def test_stale_ledger_is_pending_not_pass(tmp_path: Path) -> None:
     assert checklist["exit_code"] == EXIT_NOT_READY
 
 
+def test_recency_cutoff_boundary_is_inclusive(tmp_path: Path) -> None:
+    """P3(R2): pin the exact cutoff semantics — a row stamped at
+    precisely ``now - RECENCY_WINDOW_DAYS`` counts as recent (>=),
+    one second older is stale. Prevents silent off-by-one drift in
+    the control-group accumulation check."""
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    # NOW = 2026-09-19T00:00:00+00:00 → cutoff = 2026-09-05T00:00:00+00:00
+    at_cutoff = "2026-09-05T00:00:00+00:00"
+    _ledger(runs_dir, started_at=at_cutoff, finished_at=at_cutoff)
+    checklist = build_checklist(_config_off(tmp_path), registry_root, runs_dir, now=NOW)
+    provenance = checklist["checks"]["delegation_provenance_stamped"]
+    assert provenance["status"] == "PASS"
+    assert provenance["details"]["recent_record_count"] == 2
+
+    one_second_older = "2026-09-04T23:59:59+00:00"
+    runs_dir_older = tmp_path / "runs-older"
+    _ledger(runs_dir_older, started_at=one_second_older, finished_at=one_second_older)
+    checklist = build_checklist(
+        _config_off(tmp_path), registry_root, runs_dir_older, now=NOW
+    )
+    provenance = checklist["checks"]["delegation_provenance_stamped"]
+    assert provenance["status"] == "PENDING"
+    assert provenance["details"]["recent_record_count"] == 0
+
+
 def test_cli_exit_codes(tmp_path: Path, capsys) -> None:
     registry_root = tmp_path / "registry"
     _registry(registry_root)
