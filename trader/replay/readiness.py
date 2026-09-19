@@ -131,6 +131,14 @@ RETRIEVAL_CAPTURE_DEGRADED = "retrieval_capture_degraded"
 #: honestly stays ``assembled_partial`` (never a fake FULL).
 GATE_STATE_MISSING_FOR_EXACT = "gate_state_missing_for_exact"
 
+# -- added by the PR #284 review (T-2 evidence granularity) --------
+#: Journal-only: no ``t2-dispatch`` claim sidecar for the market —
+#: the T-2 producer REQUEST evidence is missing. Distinct from the
+#: T24 ``dispatch_capture_dir_not_found`` (the escalation's reused
+#: T24 dispatch lineage): same family, different source; the journal
+#: ``detail`` notes which sidecar was missing.
+T2_DISPATCH_CAPTURE_DIR_NOT_FOUND = "t2_dispatch_capture_dir_not_found"
+
 JOURNAL_REASON_CODES: frozenset[str] = frozenset(
     {
         DISPATCH_CAPTURE_DIR_NOT_FOUND,
@@ -142,6 +150,7 @@ JOURNAL_REASON_CODES: frozenset[str] = frozenset(
         RETRIEVAL_CAPTURE_FAILED,
         RETRIEVAL_CAPTURE_DEGRADED,
         GATE_STATE_MISSING_FOR_EXACT,
+        T2_DISPATCH_CAPTURE_DIR_NOT_FOUND,
     }
 )
 

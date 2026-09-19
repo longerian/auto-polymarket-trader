@@ -883,6 +883,32 @@ def finalize_t2_run(
             plan = DailyStrategyPlan.model_validate_json(
                 plan_json.read_text(encoding="utf-8")
             )
+            # #284 review P2-1: the idempotent early-exit must still
+            # attempt the decision-bundle capture ONCE — a crash after
+            # the plan write but before capture would otherwise
+            # silently lose the bundle on retry. Reusing the plan's
+            # own created_at keeps the retry byte-identical (the
+            # write-once store republishes idempotently); every
+            # failure mode stays fail-open (journal only).
+            try:
+                _capture_t2_decision_bundles(
+                    storage=storage,
+                    runs_dir=Path(runs_dir),
+                    daily_run_dir=daily_run_dir,
+                    run_dir=run_dir,
+                    research_folder="research",
+                    manifest=manifest,
+                    decisions=plan.candidates,
+                    now=plan.created_at,
+                    plan_path=plan_json,
+                )
+            except Exception:  # noqa: BLE001 — capture never blocks
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    "T-2 decision bundle retry-capture failed "
+                    "(idempotent early-exit; fail-open)"
+                )
             return T2FinalizeResult(
                 run_id=run_id,
                 run_dir=run_dir,
@@ -952,6 +978,29 @@ def finalize_t2_run(
         logging.getLogger(__name__).exception(
             "T2 strategy-plan capture sidecar failed (fail-open)"
         )
+    # #281 PR-B (G1): T-2 phase decision-side bundle assembly — the
+    # T-2 escalation's V2 probability revision now produces a
+    # per-market decision-side bundle attempt (phase="T2"). Fail-open
+    # at EVERY level (import included, PR#259 R3 precedent): assembly
+    # failure only journals, it never blocks the T-2 finalize path.
+    try:
+        _capture_t2_decision_bundles(
+            storage=storage,
+            runs_dir=Path(runs_dir),
+            daily_run_dir=daily_run_dir,
+            run_dir=run_dir,
+            research_folder=research_folder,
+            manifest=manifest,
+            decisions=decisions,
+            now=now,
+            plan_path=plan_json,
+        )
+    except Exception:  # noqa: BLE001 — capture never blocks finalize
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "T-2 decision bundle capture failed (fail-open)"
+        )
     return T2FinalizeResult(
         run_id=run_id,
         run_dir=run_dir,
@@ -959,6 +1008,273 @@ def finalize_t2_run(
         plan_markdown=plan_markdown,
         plan=plan,
     )
+
+
+def _capture_t2_decision_bundles(
+    *,
+    storage,
+    runs_dir: Path,
+    daily_run_dir: Path,
+    run_dir: Path,
+    research_folder: str,
+    manifest: "DailyManifest",
+    decisions: tuple[DailyCandidateDecision, ...],
+    now: datetime,
+    plan_path: Path,
+) -> None:
+    """#281 PR-B (G1): assemble one decision-side bundle per candidate
+    at the T-2 decision point (phase="T2").
+
+    Import-level fail-open (PR#259 R3 precedent): a broken capture
+    module never blocks the T-2 finalize path. Per-candidate
+    fail-open: a candidate without honest evidence (no v2 research
+    artifact / no persisted market snapshot / incomplete quotes) is
+    SKIPPED — the wiring never guesses quotes or probabilities.
+    Assembly failures inside the hook journal precise readiness
+    reasons (visible to the Gate-0 audit); nothing here raises.
+    """
+    import logging
+
+    log = logging.getLogger(__name__)
+    try:
+        from trader.replay.pipeline_hooks import (
+            capture_v2_t2_decision_bundle,
+            next_t2_bundle_attempt,
+        )
+        from trader.research_v2 import (
+            current_research_v2_json_schema,
+            load_research_v2,
+        )
+    except Exception:  # noqa: BLE001 — import-level fail-open (#281)
+        log.exception("T-2 bundle capture import failed (fail-open)")
+        return
+    try:
+        from trader.provenance import git_head_revision
+
+        repo_sha = git_head_revision()
+    except Exception:  # noqa: BLE001
+        log.exception("git revision unavailable (fail-open)")
+        return
+    if len(repo_sha or "") != 40:
+        # an honest bundle requires a real repo sha (an invalid one is
+        # fatal at finalize); skip rather than journal per candidate
+        log.warning("T-2 bundle capture skipped: no valid repo sha")
+        return
+    decision_at = now.isoformat()
+    plan_bytes = plan_path.read_bytes() if plan_path.is_file() else None
+    # the T24 dispatch sidecar + journal live under the DAILY run
+    # id (capture/<daily_run_id>/...) — resolve against that id, not
+    # the scoped T-2 attempt dir name (a fingerprint).
+    research_run_id = manifest.run_id
+    for candidate, decision in zip(manifest.candidates, decisions):
+        try:
+            research_path = (
+                run_dir / research_folder / f"{candidate.candidate_key}.json"
+            )
+            if not research_path.is_file():
+                continue  # no revision evidence to bundle
+            try:
+                research = load_research_v2(
+                    research_path, candidate.market_id
+                )
+            except Exception:  # noqa: BLE001 — not a v2 artifact
+                continue
+            try:
+                (
+                    snapshot_id,
+                    _snapshot_ts,
+                    market,
+                ) = storage.latest_market_snapshot(candidate.market_id)
+            except LookupError:
+                continue  # no quotes evidence; nothing honest to freeze
+            quotes = {q.outcome.value: q for q in market.quotes}
+            if any(
+                quotes.get(o) is None
+                or quotes[o].best_bid is None
+                or quotes[o].best_ask is None
+                for o in ("home", "draw", "away")
+            ):
+                continue  # incomplete quotes; never guessed
+            probs = research.forecast_probabilities
+            p_raw = {
+                "home": str(probs.home),
+                "draw": str(probs.draw),
+                "away": str(probs.away),
+            }
+            q_mid: dict[str, str] = {}
+            best_bid: dict[str, str] = {}
+            best_ask: dict[str, str] = {}
+            spread: dict[str, str] = {}
+            for o in ("home", "draw", "away"):
+                bid = quotes[o].best_bid
+                ask = quotes[o].best_ask
+                assert bid is not None and ask is not None
+                best_bid[o] = str(bid)
+                best_ask[o] = str(ask)
+                q_mid[o] = str((bid + ask) / Decimal(2))
+                spread[o] = str(ask - bid)
+            zero = {"home": "0", "draw": "0", "away": "0"}
+            lineage_key = f"{manifest.run_id}:{candidate.market_id}:t2"
+            # #284 review P2-3: a second T-2 recheck of the same
+            # run+market must leave its OWN bundle (the lineage stays
+            # the stable T24-compatible key; the attempt ordinal
+            # separates occurrences, and an idempotent retry of the
+            # same occurrence reuses its attempt → identical bytes).
+            bundle_attempt = next_t2_bundle_attempt(
+                market_id=candidate.market_id,
+                lineage_key=lineage_key,
+                decision_at=decision_at,
+            )
+            cf_rows = [
+                {
+                    "outcome": o,
+                    "q_mid": q_mid[o],
+                    "best_bid": best_bid[o],
+                    "best_ask": best_ask[o],
+                    "entry_cost": best_ask[o],
+                    "spread": spread[o],
+                    "fees": "0",
+                    "p_raw": p_raw[o],
+                    "p_trade": p_raw[o],
+                    "forecast_edge": str(
+                        Decimal(p_raw[o]) - Decimal(best_ask[o])
+                    ),
+                    "net_edge": str(
+                        Decimal(p_raw[o]) - Decimal(best_ask[o])
+                    ),
+                    "size": "0",
+                    "stake": "0",
+                    "lineage_key": lineage_key,
+                }
+                for o in ("home", "draw", "away")
+            ]
+            t24_probs: dict[str, Any] | None = None
+            t24_path = (
+                daily_run_dir / "research" / f"{candidate.candidate_key}.json"
+            )
+            if t24_path.is_file():
+                try:
+                    t24_payload = json.loads(t24_path.read_bytes())
+                    t24_probs = t24_payload.get("forecast_probabilities")
+                except (OSError, ValueError):
+                    t24_probs = None
+            revision = json.dumps(
+                {
+                    "kind": "t2_probability_revision",
+                    "run_id": manifest.run_id,
+                    "candidate_key": candidate.candidate_key,
+                    "market_id": candidate.market_id,
+                    "t2_probabilities": p_raw,
+                    "t24_probabilities": t24_probs,
+                    "decision": decision.decision,
+                    "blockers": list(decision.blockers),
+                    "produced_at": decision_at,
+                },
+                sort_keys=True,
+            ).encode()
+            capture_v2_t2_decision_bundle(
+                runs_dir=runs_dir,
+                research_run_id=research_run_id,
+                market_id=candidate.market_id,
+                lineage_key=lineage_key,
+                attempt=bundle_attempt,
+                decision_at=decision_at,
+                decision_cutoff=(
+                    candidate.kickoff_utc.isoformat()
+                    if getattr(candidate, "kickoff_utc", None) is not None
+                    else decision_at
+                ),
+                research_regime="unknown",
+                repo_sha=repo_sha,
+                candidate_key=candidate.candidate_key,
+                research_json=research_path.read_bytes(),
+                forecast_payload=json.dumps(
+                    {
+                        "market_id": candidate.market_id,
+                        "snapshot_id": snapshot_id,
+                        "decision_at": decision_at,
+                        "lineage_key": lineage_key,
+                        "p_raw": p_raw,
+                        "p_calibrated": dict(p_raw),
+                        "calibration_note": (
+                            "no recalibration applied on the T-2 "
+                            "revision path; p_calibrated mirrors p_raw"
+                        ),
+                        "q_mid": q_mid,
+                        "best_bid": best_bid,
+                        "best_ask": best_ask,
+                        "spread": spread,
+                        "fees": zero,
+                        "fees_basis": (
+                            "t2_plan_path: no fee model at T-2 plan time"
+                        ),
+                    },
+                    sort_keys=True,
+                ).encode(),
+                counterfactual_rows=cf_rows,
+                market_snapshot={
+                    "market_id": candidate.market_id,
+                    "snapshot_id": snapshot_id,
+                    "quotes": [
+                        {
+                            "outcome": o,
+                            "q_mid": q_mid[o],
+                            "best_bid": best_bid[o],
+                            "best_ask": best_ask[o],
+                        }
+                        for o in ("home", "draw", "away")
+                    ],
+                },
+                snapshot_id=snapshot_id,
+                config_bytes=json.dumps(
+                    {
+                        "phase": "T2",
+                        "wiring": "t2_finalize_v1_plan",
+                        "run_id": manifest.run_id,
+                    },
+                    sort_keys=True,
+                ).encode(),
+                strategy_bytes=json.dumps(
+                    {
+                        "strategy": "football_1x2_bounded_loss",
+                        "phase": "T2",
+                        "plan_kind": "t2-revision-evidence",
+                    },
+                    sort_keys=True,
+                ).encode(),
+                sizing_bytes=json.dumps(
+                    {
+                        "size": "0",
+                        "stake": "0",
+                        "note": (
+                            "T-2 revision path performs no sizing; "
+                            "counterfactual rows carry zero size/stake"
+                        ),
+                    },
+                    sort_keys=True,
+                ).encode(),
+                risk_snapshot_bytes=json.dumps(
+                    {
+                        "equity": None,
+                        "note": (
+                            "T-2 revision wiring binds no sizing "
+                            "context (no order at plan time)"
+                        ),
+                    },
+                    sort_keys=True,
+                ).encode(),
+                calibration_version="none:t2-revision",
+                research_schema_bytes=json.dumps(
+                    current_research_v2_json_schema(), sort_keys=True
+                ).encode(),
+                t2_revision_evidence=revision,
+                t2_strategy_plan_bytes=plan_bytes,
+            )
+        except Exception:  # noqa: BLE001 — per-candidate fail-open
+            log.exception(
+                "T-2 bundle capture failed for %s (fail-open)",
+                candidate.candidate_key,
+            )
 
 
 def _v2_effective_provenance(
