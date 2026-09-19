@@ -1,0 +1,293 @@
+"""#272: regime C (lesson_context_in_research) promotion checklist.
+
+Hermetic, deterministic — no network, no provider keys, no live DB.
+
+Contract under test (``scripts/check_regime_c_readiness.py``):
+
+1. Hard refusal: flag already ON → check FAIL + exit code 2, the
+   remaining checks are skipped as PENDING, never run.
+2. Missing registry → FAIL (not a crash); tampered event chain →
+   FAIL (not a crash).
+3. All-green path → every check PASS, ``promotion_ready=true``,
+   exit code 0.
+4. READ-ONLY: running the checklist creates/writes/updates NOTHING
+   (byte-identical filesystem snapshot before/after).
+5. Hash preview: the in-memory shadow rehearsal changes the
+   decision identity, and the on-disk config is untouched.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.check_regime_c_readiness import (  # noqa: E402
+    EXIT_FLAG_ALREADY_ON,
+    EXIT_NOT_READY,
+    EXIT_READY,
+    build_checklist,
+)
+from scripts.check_regime_c_readiness import (  # noqa: E402
+    main as readiness_main,
+)
+from trader.lessons.registry import LessonRegistry  # noqa: E402
+from trader.lessons.spec import (  # noqa: E402
+    Comparator,
+    Discovery,
+    HypothesisSpec,
+    Lesson,
+    LessonType,
+    Population,
+)
+
+NOW = "2026-09-19T00:00:00+00:00"
+
+
+# ── fixtures ──────────────────────────────────────────────────────────────
+
+
+def _config_off(tmp_path: Path) -> Path:
+    """Repo config untouched — the flag is absent → default OFF."""
+    path = tmp_path / "config-off.toml"
+    path.write_text((ROOT / "config.toml").read_text(encoding="utf-8"))
+    return path
+
+
+def _config_on(tmp_path: Path) -> Path:
+    text = (ROOT / "config.toml").read_text(encoding="utf-8")
+    assert "[strategy_v2]" in text
+    path = tmp_path / "config-on.toml"
+    path.write_text(
+        text.replace(
+            "[strategy_v2]",
+            "[strategy_v2]\nlesson_context_in_research = true",
+            1,
+        ),
+        encoding="utf-8",
+    )
+    return path
+
+
+def _lesson(lesson_id: str, *, league: str | None = None, seq: int = 1) -> Lesson:
+    return Lesson(
+        lesson_id=lesson_id,
+        statement="eng.1 draw rate above peers",
+        lesson_type=LessonType.RATE_COMPARISON,
+        hypothesis=HypothesisSpec(
+            population=Population(league=league),
+            metric="draw_rate",
+            comparator=Comparator(type="constant", value=0.25),
+            direction="greater",
+            min_effect=0.03 * seq,
+        ),
+        discovery=Discovery(source="test", cutoff="2026-01-01T00:00:00+00:00"),
+        created_at=NOW,
+    )
+
+
+def _registry(root: Path) -> LessonRegistry:
+    registry = LessonRegistry(root)
+    registry.create_lesson(_lesson("L001", league="eng_1"))
+    registry.create_lesson(_lesson("L002", league=None, seq=2))
+    return registry
+
+
+def _ledger(runs_dir: Path, *, status: str | None = "unavailable") -> Path:
+    records = [
+        {
+            "subject_id": "s-001",
+            "status": "COMPLETED",
+            "lesson_context_status": status,
+            "lesson_context_reason": "wiring_off" if status else None,
+            "lesson_injected_count": 0 if status else None,
+            "lesson_league_canonical": "eng_1" if status else None,
+        },
+        {
+            "subject_id": "s-002",
+            "status": "COMPLETED",
+            "lesson_context_status": status,
+            "lesson_context_reason": "wiring_off" if status else None,
+            "lesson_injected_count": 0 if status else None,
+            "lesson_league_canonical": "eng_1" if status else None,
+        },
+    ]
+    ledger = runs_dir / "run-2026-09-19" / "delegations.jsonl"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_text(
+        "\n".join(json.dumps(r) for r in records) + "\n", encoding="utf-8"
+    )
+    return ledger
+
+
+def _fs_snapshot(root: Path) -> dict[Path, tuple[bytes | None, float]]:
+    snap: dict[Path, tuple[bytes | None, float]] = {}
+    for path in sorted(root.rglob("*")):
+        if path.is_file():
+            snap[path] = (path.read_bytes(), path.stat().st_mtime)
+        elif path.is_dir():
+            snap[path] = (None, path.stat().st_mtime)
+    return snap
+
+
+# ── 1. hard refusal: flag already ON ─────────────────────────────────────
+
+
+def test_flag_on_hard_refusal(tmp_path: Path) -> None:
+    checklist = build_checklist(
+        _config_on(tmp_path), tmp_path / "registry", tmp_path / "runs"
+    )
+    assert checklist["checks"]["flag_lesson_context_off"]["status"] == "FAIL"
+    # every remaining check is skipped as PENDING — never run
+    for name in (
+        "registry_loadable",
+        "registry_chain_healthy",
+        "injectable_lesson_buckets",
+        "delegation_provenance_stamped",
+        "hash_preview_changed",
+    ):
+        check = checklist["checks"][name]
+        assert check["status"] == "PENDING"
+        assert check["details"]["reason"] == "skipped_flag_on"
+    assert checklist["promotion_ready"] is False
+    assert checklist["exit_code"] == EXIT_FLAG_ALREADY_ON
+
+
+# ── 2. missing / damaged registry → FAIL, never a crash ──────────────────
+
+
+def test_registry_missing_fails_cleanly(tmp_path: Path) -> None:
+    checklist = build_checklist(
+        _config_off(tmp_path), tmp_path / "registry", tmp_path / "runs"
+    )
+    assert checklist["checks"]["registry_loadable"]["status"] == "FAIL"
+    assert (
+        checklist["checks"]["registry_loadable"]["details"]["reason"]
+        == "registry_missing"
+    )
+    # downstream registry checks degrade to PENDING (skipped), not crash
+    assert checklist["checks"]["registry_chain_healthy"]["status"] == "PENDING"
+    assert checklist["checks"]["injectable_lesson_buckets"]["status"] == "PENDING"
+    assert checklist["promotion_ready"] is False
+    assert checklist["exit_code"] == EXIT_NOT_READY
+
+
+def test_registry_tampered_chain_fails_cleanly(tmp_path: Path) -> None:
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    events = registry_root / "lesson-events.jsonl"
+    first = json.loads(events.read_text(encoding="utf-8").splitlines()[0])
+    first["payload"] = {"tampered": True}  # break the hash, keep JSON valid
+    events.write_text(
+        json.dumps(first, sort_keys=True, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    checklist = build_checklist(_config_off(tmp_path), registry_root, tmp_path / "runs")
+    assert checklist["checks"]["registry_loadable"]["status"] == "FAIL"
+    assert checklist["checks"]["registry_chain_healthy"]["status"] == "FAIL"
+    assert checklist["promotion_ready"] is False
+
+
+# ── 3. all-green path ────────────────────────────────────────────────────
+
+
+def test_all_green_promotion_ready(tmp_path: Path) -> None:
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)  # lesson_off control group accumulating (flag OFF)
+    checklist = build_checklist(_config_off(tmp_path), registry_root, runs_dir)
+
+    assert checklist["checks"]["flag_lesson_context_off"]["status"] == "PASS"
+    assert checklist["checks"]["registry_loadable"]["status"] == "PASS"
+    assert checklist["checks"]["registry_chain_healthy"]["status"] == "PASS"
+    buckets = checklist["checks"]["injectable_lesson_buckets"]["details"]
+    assert buckets["total_injectable"] == 2
+    assert set(buckets["buckets"]) == {"eng_1", "league_agnostic"}
+    provenance = checklist["checks"]["delegation_provenance_stamped"]
+    assert provenance["status"] == "PASS"
+    assert provenance["details"]["lesson_off_control_accumulating"] is True
+    assert checklist["checks"]["hash_preview_changed"]["status"] == "PASS"
+    assert checklist["promotion_ready"] is True
+    assert checklist["exit_code"] == EXIT_READY
+
+
+def test_no_ledger_records_is_pending_not_fail(tmp_path: Path) -> None:
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    checklist = build_checklist(_config_off(tmp_path), registry_root, tmp_path / "runs")
+    assert checklist["checks"]["delegation_provenance_stamped"]["status"] == "PENDING"
+    assert checklist["promotion_ready"] is False
+
+
+def test_cli_exit_codes(tmp_path: Path, capsys) -> None:
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)
+    # all green → 0
+    assert (
+        readiness_main(
+            [
+                "--config",
+                str(_config_off(tmp_path)),
+                "--registry-root",
+                str(registry_root),
+                "--runs-dir",
+                str(runs_dir),
+                "--json",
+            ]
+        )
+        == EXIT_READY
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["promotion_ready"] is True
+    assert payload["read_only"] is True
+    # flag already ON → hard refusal 2
+    assert (
+        readiness_main(
+            [
+                "--config",
+                str(_config_on(tmp_path)),
+                "--registry-root",
+                str(registry_root),
+                "--runs-dir",
+                str(runs_dir),
+            ]
+        )
+        == EXIT_FLAG_ALREADY_ON
+    )
+
+
+# ── 4. read-only contract ────────────────────────────────────────────────
+
+
+def test_checklist_writes_nothing(tmp_path: Path) -> None:
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)
+    config = _config_off(tmp_path)
+    before = _fs_snapshot(tmp_path)
+    build_checklist(config, registry_root, runs_dir)
+    after = _fs_snapshot(tmp_path)
+    assert before == after  # no file created/written/touched anywhere
+
+
+def test_hash_preview_leaves_config_untouched(tmp_path: Path) -> None:
+    config = _config_off(tmp_path)
+    text_before = config.read_text(encoding="utf-8")
+    stat_before = config.stat().st_mtime_ns
+    checklist = build_checklist(config, tmp_path / "registry", tmp_path / "runs")
+    assert config.read_text(encoding="utf-8") == text_before
+    assert config.stat().st_mtime_ns == stat_before
+    preview = checklist["checks"]["hash_preview_changed"]
+    assert preview["details"]["changed"] is True
+    assert (
+        preview["details"]["current_revision"] != preview["details"]["shadow_revision"]
+    )
+    assert preview["details"]["current_revision"].startswith("sha256:")
