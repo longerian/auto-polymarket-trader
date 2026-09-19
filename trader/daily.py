@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -1436,6 +1437,40 @@ def _run_v2_decisions(
                 "(effective model / prompt hash / config revision) "
                 "unavailable"
             )
+            # #281 PR-C (G2): the skip stays fail-closed, but the
+            # gap is now ALSO journaled durably (fail-open — a
+            # journaling failure must never block the decision
+            # loop) so the Gate-0 audit can enumerate "decision "
+            # point reached, capture impossible" lineages instead
+            # of them being invisible outside v2-decisions.json.
+            try:
+                from trader.replay.pipeline_hooks import (
+                    _default_runs_dir,
+                    record_capture_failure,
+                )
+                from trader.replay.readiness import PROVENANCE_MISSING_SKIPPED
+
+                record_capture_failure(
+                    runs_dir=runs_dir or _default_runs_dir(),
+                    run_id=manifest.run_id,
+                    bundle_id="unknown",
+                    lineage_key=f"{manifest.run_id}:{candidate.market_id}",
+                    market_id=candidate.market_id,
+                    reason_code=PROVENANCE_MISSING_SKIPPED,
+                    detail=(
+                        "daily V2 decision skip: no truthful provenance "
+                        f"(candidate {candidate.candidate_key}, no "
+                        "COMPLETED_VALID delegation receipt) — no sample "
+                        "persisted; journaled for Gate-0 visibility (#281 G2)"
+                    ),
+                )
+            except Exception:  # noqa: BLE001 — journal write is fail-open
+                logging.getLogger(__name__).exception(
+                    "provenance-missing skip journal failed (fail-open) "
+                    "for run %s market %s",
+                    manifest.run_id,
+                    candidate.market_id,
+                )
             continue
         try:
             decision = run_v2_decision(
