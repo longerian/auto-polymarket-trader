@@ -71,6 +71,7 @@ from trader.replay.readiness import (
     CAPTURE_HOOK_EXCEPTION,
     DELEGATION_RECEIPT_NOT_FOUND,
     DISPATCH_CAPTURE_CONFLICT,
+    DISPATCH_CAPTURE_DIR_NOT_FOUND,
     FEATURE_SNAPSHOT_EVIDENCE_UNRESOLVED,
     GATE_STATE_MISSING_FOR_EXACT,
     RAW_PRODUCER_RESPONSE_DEGRADED,
@@ -2336,3 +2337,269 @@ def persist_t2_dispatch_capture(
         run_id=run_id,
     )
     return d
+
+
+# ----------------------------------------------------------------------
+# 5. T-2 phase decision-side bundle assembler (#281 PR-B, G1)
+# ----------------------------------------------------------------------
+
+
+def resolve_t2_producer_request(
+    runs_dir: str | Path | None = None,
+    *,
+    market_id: str,
+) -> tuple[bytes, bytes] | None:
+    """Resolve the LATEST T-2 dispatcher claim sidecar for a market.
+
+    #281 PR-B (G1): the T-2 escalation's producer request evidence is
+    the write-once ``t2-dispatch`` claim sidecar
+    (``persist_t2_dispatch_capture``). This read-only resolver picks
+    the highest ``(run_id, attempt-N)`` sidecar holding
+    ``prompt-message.bin`` and returns ``(prompt_bytes,
+    identity_bytes)``; ``None`` when no claim sidecar exists. Never
+    raises (evidence resolution is fail-open).
+    """
+    try:
+        root = Path(runs_dir) if runs_dir else _default_runs_dir()
+        base = root / CAPTURE_DIRNAME
+        if not base.is_dir():
+            return None
+        latest: tuple[str, Path] | None = None
+        for run_cand in base.iterdir():
+            if not run_cand.is_dir():
+                continue
+            mdir = run_cand / "t2-dispatch" / market_id
+            if not mdir.is_dir():
+                continue
+            for att in mdir.iterdir():
+                if not att.is_dir():
+                    continue
+                if not (att / "prompt-message.bin").is_file():
+                    continue
+                key = f"{run_cand.name}/{att.name}"
+                if latest is None or key > latest[0]:
+                    latest = (key, att)
+        if latest is None:
+            return None
+        att = latest[1]
+        prompt = (att / "prompt-message.bin").read_bytes()
+        ident_p = att / "identity.json"
+        ident = ident_p.read_bytes() if ident_p.is_file() else b"{}"
+        return prompt, ident
+    except Exception:  # noqa: BLE001 — evidence resolution is fail-open
+        logger.exception(
+            "t2 producer-request resolution failed for %s (fail-open)",
+            market_id,
+        )
+        return None
+
+
+def capture_v2_t2_decision_bundle(
+    *,
+    store_root: str | Path | None = None,
+    runs_dir: str | Path | None = None,
+    research_run_id: str,
+    market_id: str,
+    lineage_key: str,
+    decision_at: str,
+    decision_cutoff: str,
+    research_regime: str,
+    repo_sha: str,
+    workflow_id: str | None = None,
+    candidate_key: str | None = None,
+    attempt: int | None = None,
+    research_json: bytes,
+    forecast_payload: bytes,
+    counterfactual_rows: list[dict[str, Any]],
+    market_snapshot: dict[str, Any],
+    snapshot_id: int | str,
+    config_bytes: bytes,
+    strategy_bytes: bytes,
+    sizing_bytes: bytes,
+    risk_snapshot_bytes: bytes,
+    calibration_version: str,
+    research_schema_bytes: bytes,
+    t2_revision_evidence: bytes | None = None,
+    t2_strategy_plan_bytes: bytes | None = None,
+    t2_producer_request_bytes: bytes | None = None,
+    t2_producer_request_identity: bytes | None = None,
+    feature_snapshot_payload: bytes | None = None,
+    feature_snapshot_status: str | None = None,
+) -> bool:
+    """Assemble + publish the T-2 phase decision-side bundle (#281
+    PR-B, G1) — one shot, never raises (failures journal and return
+    ``False``).
+
+    Completely independent of ``run_v2_decision`` /
+    ``begin_v2_decision_capture`` (whose phase stays hardcoded
+    "T24"): a NEW function, no existing signature touched, zero
+    ``pipeline_v2`` changes (bump-guard boundary of #236).
+
+    Producer evidence chain (fail-open, honest degrades):
+
+    - envelope/prompt/model-provenance: resolved from the T-24
+      dispatch-capture sidecar of the same candidate (the T-2
+      escalation branch reuses the T24 dispatch lineage — module
+      docstring section 2). A poisoned sidecar is refused
+      (#249 R2 P0 conflict fence); a missing sidecar journals
+      ``dispatch_capture_dir_not_found``.
+    - the T-2 producer REQUEST: the write-once ``t2-dispatch`` claim
+      sidecar bytes (``prompt-message.bin`` + ``identity.json``),
+      bound as ``inputs/t2-producer-request.bin`` — pass
+      ``t2_producer_request_bytes`` explicitly or let the resolver
+      find the latest sidecar.
+    - the probability-revision evidence chain:
+      ``t2_revision_evidence`` (caller-supplied JSON bytes, e.g.
+      T-24 vs T-2 probability maps) is bound as
+      ``inputs/t2-revision-evidence.json``.
+
+    The bundle lands in the EXISTING store layout
+    (``data/replay-bundles/<bundle_id>``) via the same write-once
+    BundleStore contract; a conflicting re-publication raises
+    BundleConflictError inside ``safe_finalize`` -> journaled, the
+    OLD bundle is preserved untouched (PR#249 R2 lesson).
+    """
+    root = Path(store_root) if store_root else _REPO_ROOT / "data"
+    if runs_dir is None:
+        runs_dir = _default_runs_dir()
+    rd_runs = Path(runs_dir)
+    try:
+        cap = DecisionTimeCapture(
+            store=BundleStore(root),
+            market_id=market_id,
+            phase="T2",
+            lineage_key=lineage_key,
+            decision_at=decision_at,
+            decision_cutoff=decision_cutoff,
+            research_regime=research_regime,
+            repo_sha=repo_sha,
+            workflow_id=workflow_id,
+            run_id=research_run_id,
+            candidate_key=candidate_key,
+            attempt=attempt or 1,
+            capture_level="assembled_partial",
+        )
+        # ---- producer evidence: T24 dispatch sidecar (envelope /
+        # prompt / model identity), read under the per-attempt
+        # exclusive lock (same fence discipline as the T24 body).
+        rd = _dispatch_capture_dir(rd_runs, research_run_id, candidate_key)
+        if rd is None:
+            if candidate_key is not None:
+                cap.record_problem(
+                    DISPATCH_CAPTURE_DIR_NOT_FOUND,
+                    (
+                        "no T24 dispatch capture sidecar for candidate "
+                        f"{candidate_key!r} under run {research_run_id!r} "
+                        "(T-2 escalation reuses the T24 dispatch lineage)"
+                    ),
+                )
+        else:
+            with sidecar_exclusive_lock(rd):
+                _bind_sidecar_evidence(cap, rd)
+                if _conflict_marker_present(rd):
+                    cap.record_problem(
+                        DISPATCH_CAPTURE_CONFLICT,
+                        (
+                            f"dispatch capture sidecar {rd} is POISONED "
+                            f"({CONFLICT_MARKER_NAME}); refusing to "
+                            "publish the T-2 bundle (#249 R2 P0)"
+                        ),
+                    )
+        # ---- T-2 producer request (t2-dispatch claim sidecar) ----
+        request = t2_producer_request_bytes
+        request_ident = t2_producer_request_identity
+        if request is None:
+            resolved = resolve_t2_producer_request(
+                rd_runs, market_id=market_id
+            )
+            if resolved is not None:
+                request, request_ident = resolved
+        if request is not None:
+            cap._put(  # noqa: SLF001 — wiring layer, same package family
+                "inputs/t2-producer-request.bin", request
+            )
+            if request_ident:
+                cap._put(  # noqa: SLF001 — wiring layer, same package family
+                    "inputs/t2-producer-request-identity.json",
+                    request_ident,
+                )
+        else:
+            cap.record_problem(
+                DISPATCH_CAPTURE_DIR_NOT_FOUND,
+                (
+                    "no t2-dispatch claim sidecar for market "
+                    f"{market_id!r} — T-2 producer request evidence "
+                    "missing (bundle degrades; never guessed)"
+                ),
+            )
+        # ---- T-2 revision evidence + plan slice --------------------
+        if t2_revision_evidence is not None:
+            cap._put(  # noqa: SLF001 — wiring layer, same package family
+                "inputs/t2-revision-evidence.json", t2_revision_evidence
+            )
+        if t2_strategy_plan_bytes is not None:
+            cap.capture_strategy_plan(t2_strategy_plan_bytes)
+        # ---- shared identity / evidence roles -----------------------
+        cap.capture_research_schema(research_schema_bytes)
+        cap.capture_decision_config(config_bytes)
+        cap.capture_strategy_definition(strategy_bytes)
+        cap.capture_sizing(sizing_bytes)
+        cap.capture_account_risk_snapshot(risk_snapshot_bytes)
+        cap.capture_calibration(
+            version=calibration_version,
+            payload=_j({"version": calibration_version}),
+        )
+        cap.capture_market_snapshot(
+            snapshot_id=snapshot_id,
+            payload=_j(market_snapshot),
+        )
+        if feature_snapshot_payload is not None:
+            cap.capture_feature_snapshot(
+                payload=feature_snapshot_payload,
+                build_status=feature_snapshot_status or "ok",
+            )
+        cap.capture_validated_research(research_json)
+        cap.capture_forecast(forecast_payload)
+        cap.capture_counterfactuals(
+            _j(
+                {
+                    "market_id": market_id,
+                    "snapshot_id": snapshot_id,
+                    "decision_at": decision_at,
+                    "lineage_key": lineage_key,
+                    "rows": counterfactual_rows,
+                }
+            )
+        )
+        result = cap.safe_finalize()
+        if not result.ok:
+            logger.info(
+                "T-2 replay bundle %s not finalized: %s",
+                cap.bundle_id,
+                "; ".join(p.detail for p in result.problems)[:500],
+            )
+            for p in result.problems:
+                _fail_open(
+                    record_capture_failure,
+                    runs_dir=rd_runs,
+                    run_id=research_run_id,
+                    bundle_id=cap.bundle_id,
+                    lineage_key=lineage_key,
+                    market_id=market_id,
+                    reason_code=p.reason_code,
+                    detail=p.detail,
+                )
+        return result.ok
+    except Exception:  # noqa: BLE001 — capture never blocks trades
+        logger.exception("T-2 decision bundle assembly failed (fail-open)")
+        _fail_open(
+            record_capture_failure,
+            runs_dir=rd_runs,
+            run_id=research_run_id,
+            bundle_id="unknown",
+            lineage_key=lineage_key,
+            market_id=market_id,
+            reason_code=CAPTURE_HOOK_EXCEPTION,
+            detail="capture_v2_t2_decision_bundle raised unexpectedly",
+        )
+        return False
