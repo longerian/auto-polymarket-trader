@@ -25,10 +25,10 @@ python scripts/check_regime_c_readiness.py --json   # 仅 JSON
 | # | 检查项 | 判定 | 证据 | 谁来裁定 | 谁执行 |
 |---|--------|------|------|----------|--------|
 | 1 | `flag_lesson_context_off` | flag 当前必须 OFF；ON 即硬拒绝（退出码 2，后续项跳过） | `config.toml` 加载后的 `strategy_v2.lesson_context_in_research` | 用户 | 脚本（自动） |
-| 2 | `registry_loadable` | #215 注册入口可用（`data/lesson-registry/lesson-events.jsonl` 存在且投影可构建）；缺失 = FAIL（fail-open 会让每次注入退化为 unavailable，promotion 无意义） | registry 投影条目数 | 用户（确认 registry 所在地） | 脚本（自动） |
-| 3 | `registry_chain_healthy` | 事件哈希链整链校验通过 + #269 supersede 链无孤儿目标（`superseded_by` 必须指向存在的 lesson）；篡改/断链/孤儿 = FAIL（不崩溃） | `LessonRegistry._load_events` 整链重哈希 + 孤儿扫描 | 用户 | 脚本（自动） |
-| 4 | `injectable_lesson_buckets` | 经 #253 market-blind 过滤后可注入 lesson 数（按 #271 canonical league 分桶 + support status）；≥1 = PASS，0 = PENDING（空处理无意义，先积累证据） | 注入桶统计 | 用户 | 脚本（自动） |
-| 5 | `delegation_provenance_stamped` | 最近 delegation ledger 行带 #270 treatment provenance（`lesson_context_status != None`），且 OFF flag 下 lesson_off 对照组在自动积累（reason=`wiring_off`）；无记录 = PENDING | `runs/*/delegations.jsonl` 分治疗统计 | 用户 | 脚本（自动） |
+| 2 | `registry_loadable` | #215 注册入口可用（`data/lesson-registry/lesson-events.jsonl` 存在且投影可构建）；**缺失**（路径不存在）= FAIL（`reason=registry_missing`）；**存在但校验失败/损坏** = FAIL（`reason=registry_tampered`）——两种 FAIL 原因机器可分，不混用；fail-open 会让每次注入退化为 unavailable，promotion 无意义 | registry 投影条目数 + 机器可读 reason | 用户（确认 registry 所在地） | 脚本（自动） |
+| 3 | `registry_chain_healthy` | 事件哈希链整链校验通过 + #269 supersede 链无孤儿目标（`superseded_by` 必须指向存在的 lesson）；断链/篡改 = FAIL（`reason=registry_tampered`）、孤儿 = FAIL（`reason=supersede_orphan_targets`），均不崩溃 | `LessonRegistry._load_events` 整链重哈希 + 孤儿扫描 | 用户 | 脚本（自动） |
+| 4 | `injectable_lesson_buckets` | 经 #253 market-blind 过滤后可注入 lesson 数，按 #271 canonical league 分桶 × support status（每桶含 `entries`/`injectable`/`by_support` 细分）；**可注入 ≥1 = PASS，0 = PENDING**（空处理无意义，先积累证据）——判定与声明严格一致 | 注入桶统计（含 by_support） | 用户 | 脚本（自动） |
+| 5 | `delegation_provenance_stamped` | **近 14 天**（`RECENCY_WINDOW_DAYS`）delegation ledger 行带 #270 treatment provenance（`lesson_context_status != None`），且 OFF flag 下 lesson_off 对照组在自动积累（reason=`wiring_off`）；无记录 = PENDING；有记录但近 14 天无新时间戳记录 = PENDING（数据未积累，绝不 PASS） | `runs/*/delegations.jsonl` 分治疗统计（近期窗口内计数） | 用户 | 脚本（自动） |
 | 6 | `hash_preview_changed` | 纯内存预演：当前身份哈希 vs flag-ON 影子哈希**必须不同**（相同 = flag 未参与决策身份，违反 #272 契约 = FAIL）。实现：`config.strategy_v2.model_copy(update=...)` 内存副本 + `ab_decision_config_revision`，**不改 config.py 默认值、不写任何文件** | 双哈希对比 + 重冻结消费方清单 | 用户 | 脚本（自动） |
 
 ## Issue #272 原有三项 → 本检查单落点

@@ -26,11 +26,13 @@ Checks (each maps to docs/regime-c-promotion-checklist.md):
    (#271) and support status. Zero injectable → PENDING (the wiring
    would be a no-op treatment — accumulate more registry evidence
    first), ≥1 → PASS.
-5. ``delegation_provenance_stamped`` — recent delegation ledger rows
+5. ``delegation_provenance_stamped`` — recent (last
+   :data:`RECENCY_WINDOW_DAYS` = 14 days) delegation ledger rows
    carry the #270 treatment provenance
    (``lesson_context_status != None``), i.e. the lesson_off control
    group is automatically accumulating under the current OFF flag.
-   Zero stamped rows → PENDING (pre-#270 ledgers only).
+   Empty ledger / no rows inside the window → PENDING (data not
+   accumulated), never PASS.
 6. ``hash_preview_changed`` — pure in-memory rehearsal of the
    identity change: current ``ab_decision_config_revision`` vs the
    shadow (flag ON) revision. MUST differ (PASS); an unchanged hash
@@ -48,6 +50,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -139,18 +142,26 @@ def check_registry(
         registry = LessonRegistry(registry_root)
         entries = registry.lesson_entries()
     except (EventChainTamperedError, RegistryError) as exc:
+        # P1 (#272 review): a registry that EXISTS but fails hash-chain
+        # verification / projection is TAMPERED, not missing. The two
+        # FAIL causes must stay machine-distinguishable
+        # (``registry_tampered`` vs ``registry_missing``) so the
+        # checklist semantics match docs/regime-c-promotion-checklist.md
+        # item 2/3 (缺失 vs 篡改/断链).
         return (
             _result(
                 FAIL,
-                f"lesson registry 读取失败（{type(exc).__name__}）",
+                (f"lesson registry 损坏（存在但校验失败，{type(exc).__name__}）"),
                 registry_root=str(registry_root),
                 error=str(exc),
+                reason="registry_tampered",
             ),
             _result(
                 FAIL,
                 f"事件链不可读：{exc}",
                 registry_root=str(registry_root),
                 error=str(exc),
+                reason="registry_tampered",
             ),
             None,
         )
@@ -176,6 +187,7 @@ def check_registry(
             f"supersede 链有孤儿目标（superseded_by 指向不存在的 lesson）：{orphans}",
             registry_root=str(registry_root),
             orphan_supersede_targets=orphans,
+            reason="supersede_orphan_targets",
         )
     else:
         superseded = sum(1 for e in entries if e.get("superseded_by"))
@@ -192,8 +204,16 @@ def check_injectable_buckets(
     entries: list[dict[str, Any]] | None,
 ) -> dict[str, Any]:
     """Bucket the injectable (market-blind-filtered) lessons by
-    canonical league + support status — the #253 retrieval semantics,
-    league-agnostic view."""
+    canonical league (#271) × support status — the #253 retrieval
+    semantics, league-agnostic view.
+
+    P2-1 (#272 review): the docs/regime-c-promotion-checklist.md item
+    4 promises league buckets **+ support status**; each bucket now
+    carries a ``by_support`` breakdown so the declared dimension and
+    the emitted evidence cannot drift apart. Verdict semantics stay
+    as documented: 0 injectable → PENDING (empty treatment), ≥1 →
+    PASS.
+    """
     from trader.lessons.injection import project_lesson_market_blind
     from trader.lessons.league_mapping import resolve_league_query
 
@@ -201,15 +221,19 @@ def check_injectable_buckets(
         return _result(
             PENDING,
             "registry 不可读——注入桶统计跳过（先修复 registry）",
-            reason="skipped_registry_missing",
+            reason="skipped_registry_unloadable",
         )
-    buckets: dict[str, dict[str, int]] = {}
+    buckets: dict[str, dict[str, Any]] = {}
     total_injectable = 0
     for entry in entries:
         league = (entry.get("hypothesis") or {}).get("population", {}).get("league")
         bucket_key = resolve_league_query(league) or "league_agnostic"
-        bucket = buckets.setdefault(bucket_key, {"entries": 0, "injectable": 0})
+        bucket = buckets.setdefault(
+            bucket_key, {"entries": 0, "injectable": 0, "by_support": {}}
+        )
         bucket["entries"] += 1
+        support = str(entry.get("support_status") or "unknown")
+        bucket["by_support"][support] = bucket["by_support"].get(support, 0) + 1
         if entry.get("superseded_by") or entry.get("support_status") == "refuted":
             continue
         if project_lesson_market_blind(entry) is not None:
@@ -230,10 +254,42 @@ def check_injectable_buckets(
     )
 
 
-def check_delegation_provenance(runs_dir: Path) -> dict[str, Any]:
+#: P2-2 (#272 review): provenance evidence must be CURRENT — a ledger
+#: whose newest stamped rows predate this window reads as "data not
+#: accumulating" (PENDING), never as PASS.
+RECENCY_WINDOW_DAYS = 14
+
+
+def _record_time(record: dict[str, Any]) -> datetime | None:
+    """Best-effort ledger-row timestamp (finished_at, else started_at).
+
+    Unparseable/missing timestamps return None — such rows count as
+    NOT recent (fail-closed: no timestamp, no evidence of recency).
+    """
+    for key in ("finished_at", "started_at"):
+        raw = record.get(key)
+        if not raw:
+            continue
+        try:
+            parsed = datetime.fromisoformat(str(raw))
+        except ValueError:
+            continue
+        if parsed.tzinfo is not None:
+            return parsed
+    return None
+
+
+def check_delegation_provenance(
+    runs_dir: Path, *, now: str | None = None
+) -> dict[str, Any]:
     """#270 provenance stamping: recent ledger rows must carry
     ``lesson_context_status`` (the lesson_off control group accrues
-    automatically under the OFF flag)."""
+    automatically under the OFF flag).
+
+    P2-2 (#272 review): an empty ledger — or one with no rows inside
+    the :data:`RECENCY_WINDOW_DAYS` window — is data that has not
+    (yet) accumulated: PENDING, never PASS.
+    """
     from scripts.run_lesson_retro_segments import load_ledger_records
     from trader.lessons.retro_segments import (
         TREATMENT_LESSON_OFF,
@@ -249,43 +305,77 @@ def check_delegation_provenance(runs_dir: Path) -> dict[str, Any]:
             f"无 delegation ledger 记录（{runs_dir}）——provenance 检查跳过",
             runs_dir=str(runs_dir),
             record_count=0,
+            recent_window_days=RECENCY_WINDOW_DAYS,
+            reason="no_ledger_records",
+        )
+    as_of = datetime.fromisoformat(now) if now else datetime.now(tz=UTC)
+    cutoff = as_of - timedelta(days=RECENCY_WINDOW_DAYS)
+    recent: list[dict[str, Any]] = []
+    stale = 0
+    for record in records:
+        when = _record_time(record)
+        if when is not None and when >= cutoff:
+            recent.append(record)
+        else:
+            stale += 1
+    if not recent:
+        return _result(
+            PENDING,
+            (
+                f"ledger 有 {len(records)} 条记录但近 "
+                f"{RECENCY_WINDOW_DAYS} 天无任何带时间戳的新记录——"
+                "对照组未在积累，provenance 证据不足"
+            ),
+            runs_dir=str(runs_dir),
+            record_count=len(records),
+            recent_record_count=0,
+            stale_or_untimestamped=stale,
+            recent_window_days=RECENCY_WINDOW_DAYS,
+            reason="no_recent_records",
         )
     counts = {
         TREATMENT_LESSON_ON: 0,
         TREATMENT_LESSON_OFF: 0,
         TREATMENT_PRE_WIRING: 0,
     }
-    for record in records:
+    for record in recent:
         counts[treatment_of(record)] += 1
     stamped = counts[TREATMENT_LESSON_ON] + counts[TREATMENT_LESSON_OFF]
-    if stamped == 0:
-        n_pre = counts[TREATMENT_PRE_WIRING]
-        return _result(
-            PENDING,
-            f"{n_pre} 条记录均为 pre_wiring（早于 #270 stamping）",
-            runs_dir=str(runs_dir),
-            treatment_counts=counts,
-            ledger_files_skipped=skipped,
-        )
     details = {
         "runs_dir": str(runs_dir),
         "treatment_counts": counts,
         "ledger_files_skipped": skipped,
+        "recent_record_count": len(recent),
+        "stale_or_untimestamped": stale,
+        "recent_window_days": RECENCY_WINDOW_DAYS,
         "lesson_off_control_accumulating": counts[TREATMENT_LESSON_OFF] > 0,
     }
+    if stamped == 0:
+        return _result(
+            PENDING,
+            (
+                f"近 {RECENCY_WINDOW_DAYS} 天 {len(recent)} 条记录均为 "
+                f"pre_wiring（早于 #270 stamping）"
+            ),
+            reason="no_stamped_recent_records",
+            **details,
+        )
     if counts[TREATMENT_LESSON_OFF] > 0:
         return _result(
             PASS,
             (
-                f"{stamped} 条记录带 #270 treatment provenance，其中 "
-                f"{counts[TREATMENT_LESSON_OFF]} 条 lesson_off 对照组"
-                "在自动积累"
+                f"近 {RECENCY_WINDOW_DAYS} 天 {stamped} 条记录带 #270 "
+                f"treatment provenance，其中 {counts[TREATMENT_LESSON_OFF]} "
+                "条 lesson_off 对照组在自动积累"
             ),
             **details,
         )
     return _result(
         PENDING,
-        "provenance 已 stamp 但尚无 lesson_off 对照样本——对照组需在 OFF flag 下积累",
+        (
+            "provenance 已 stamp 但近期尚无 lesson_off 对照样本——"
+            "对照组需在 OFF flag 下积累"
+        ),
         **details,
     )
 
@@ -339,6 +429,8 @@ def build_checklist(
     config_path: Path,
     registry_root: Path,
     runs_dir: Path,
+    *,
+    now: str | None = None,
 ) -> dict[str, Any]:
     from datetime import UTC, datetime
 
@@ -371,7 +463,9 @@ def build_checklist(
         checks["registry_loadable"] = loadable
         checks["registry_chain_healthy"] = chain
         checks["injectable_lesson_buckets"] = check_injectable_buckets(entries)
-        checks["delegation_provenance_stamped"] = check_delegation_provenance(runs_dir)
+        checks["delegation_provenance_stamped"] = check_delegation_provenance(
+            runs_dir, now=now
+        )
         checks["hash_preview_changed"] = check_hash_preview(config_path)
         statuses = [c["status"] for c in checks.values()]
         ready = all(s == PASS for s in statuses)

@@ -6,20 +6,28 @@ Contract under test (``scripts/check_regime_c_readiness.py``):
 
 1. Hard refusal: flag already ON → check FAIL + exit code 2, the
    remaining checks are skipped as PENDING, never run.
-2. Missing registry → FAIL (not a crash); tampered event chain →
-   FAIL (not a crash).
+2. Missing registry → FAIL with reason ``registry_missing`` (not a
+   crash); tampered event chain → FAIL with reason
+   ``registry_tampered`` (not a crash, NEVER misreported as
+   missing); supersede orphan targets → FAIL with reason
+   ``supersede_orphan_targets``.
 3. All-green path → every check PASS, ``promotion_ready=true``,
    exit code 0.
 4. READ-ONLY: running the checklist creates/writes/updates NOTHING
    (byte-identical filesystem snapshot before/after).
 5. Hash preview: the in-memory shadow rehearsal changes the
    decision identity, and the on-disk config is untouched.
+6. Injectable buckets carry the declared league × support-status
+   dimension (per-bucket ``by_support`` breakdown).
+7. Provenance recency: empty ledger → PENDING; ledger with no rows
+   inside the 14-day window → PENDING (never PASS).
 """
 
 from __future__ import annotations
 
 import json
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,24 +105,25 @@ def _registry(root: Path) -> LessonRegistry:
     return registry
 
 
-def _ledger(runs_dir: Path, *, status: str | None = "unavailable") -> Path:
+def _ledger(
+    runs_dir: Path,
+    *,
+    status: str | None = "unavailable",
+    started_at: str = NOW,
+    finished_at: str = NOW,
+) -> Path:
     records = [
         {
-            "subject_id": "s-001",
+            "subject_id": f"s-{i:03d}",
             "status": "COMPLETED",
             "lesson_context_status": status,
             "lesson_context_reason": "wiring_off" if status else None,
             "lesson_injected_count": 0 if status else None,
             "lesson_league_canonical": "eng_1" if status else None,
-        },
-        {
-            "subject_id": "s-002",
-            "status": "COMPLETED",
-            "lesson_context_status": status,
-            "lesson_context_reason": "wiring_off" if status else None,
-            "lesson_injected_count": 0 if status else None,
-            "lesson_league_canonical": "eng_1" if status else None,
-        },
+            "started_at": started_at,
+            "finished_at": finished_at,
+        }
+        for i in (1, 2)
     ]
     ledger = runs_dir / "run-2026-09-19" / "delegations.jsonl"
     ledger.parent.mkdir(parents=True, exist_ok=True)
@@ -186,10 +195,20 @@ def test_registry_tampered_chain_fails_cleanly(tmp_path: Path) -> None:
         json.dumps(first, sort_keys=True, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
-    checklist = build_checklist(_config_off(tmp_path), registry_root, tmp_path / "runs")
-    assert checklist["checks"]["registry_loadable"]["status"] == "FAIL"
-    assert checklist["checks"]["registry_chain_healthy"]["status"] == "FAIL"
+    checklist = build_checklist(
+        _config_off(tmp_path), registry_root, tmp_path / "runs", now=NOW
+    )
+    loadable = checklist["checks"]["registry_loadable"]
+    chain = checklist["checks"]["registry_chain_healthy"]
+    assert loadable["status"] == "FAIL"
+    assert chain["status"] == "FAIL"
+    # P1 regression: an EXISTING registry that fails verification is
+    # tampered — it must never be reported as registry_missing.
+    assert loadable["details"]["reason"] == "registry_tampered"
+    assert chain["details"]["reason"] == "registry_tampered"
+    assert loadable["details"]["reason"] != "registry_missing"
     assert checklist["promotion_ready"] is False
+    assert checklist["exit_code"] == EXIT_NOT_READY
 
 
 # ── 3. all-green path ────────────────────────────────────────────────────
@@ -200,7 +219,7 @@ def test_all_green_promotion_ready(tmp_path: Path) -> None:
     _registry(registry_root)
     runs_dir = tmp_path / "runs"
     _ledger(runs_dir)  # lesson_off control group accumulating (flag OFF)
-    checklist = build_checklist(_config_off(tmp_path), registry_root, runs_dir)
+    checklist = build_checklist(_config_off(tmp_path), registry_root, runs_dir, now=NOW)
 
     assert checklist["checks"]["flag_lesson_context_off"]["status"] == "PASS"
     assert checklist["checks"]["registry_loadable"]["status"] == "PASS"
@@ -208,9 +227,17 @@ def test_all_green_promotion_ready(tmp_path: Path) -> None:
     buckets = checklist["checks"]["injectable_lesson_buckets"]["details"]
     assert buckets["total_injectable"] == 2
     assert set(buckets["buckets"]) == {"eng_1", "league_agnostic"}
+    # P2-1: the declared league × support-status dimension is real —
+    # every bucket carries a by_support breakdown.
+    for bucket in buckets["buckets"].values():
+        assert bucket["by_support"] == {"raw": 1}
+        assert bucket["entries"] == 1
+        assert bucket["injectable"] == 1
     provenance = checklist["checks"]["delegation_provenance_stamped"]
     assert provenance["status"] == "PASS"
     assert provenance["details"]["lesson_off_control_accumulating"] is True
+    assert provenance["details"]["recent_record_count"] == 2
+    assert provenance["details"]["stale_or_untimestamped"] == 0
     assert checklist["checks"]["hash_preview_changed"]["status"] == "PASS"
     assert checklist["promotion_ready"] is True
     assert checklist["exit_code"] == EXIT_READY
@@ -219,16 +246,42 @@ def test_all_green_promotion_ready(tmp_path: Path) -> None:
 def test_no_ledger_records_is_pending_not_fail(tmp_path: Path) -> None:
     registry_root = tmp_path / "registry"
     _registry(registry_root)
-    checklist = build_checklist(_config_off(tmp_path), registry_root, tmp_path / "runs")
-    assert checklist["checks"]["delegation_provenance_stamped"]["status"] == "PENDING"
+    checklist = build_checklist(
+        _config_off(tmp_path), registry_root, tmp_path / "runs", now=NOW
+    )
+    provenance = checklist["checks"]["delegation_provenance_stamped"]
+    assert provenance["status"] == "PENDING"
+    assert provenance["details"]["reason"] == "no_ledger_records"
     assert checklist["promotion_ready"] is False
+
+
+def test_stale_ledger_is_pending_not_pass(tmp_path: Path) -> None:
+    """P2-2: rows exist but NONE inside the 14-day recency window —
+    the control group is not accumulating: PENDING, never PASS."""
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    stale = "2026-01-01T00:00:00+00:00"  # far outside the window
+    _ledger(runs_dir, started_at=stale, finished_at=stale)
+    checklist = build_checklist(_config_off(tmp_path), registry_root, runs_dir, now=NOW)
+    provenance = checklist["checks"]["delegation_provenance_stamped"]
+    assert provenance["status"] == "PENDING"
+    assert provenance["details"]["reason"] == "no_recent_records"
+    assert provenance["details"]["stale_or_untimestamped"] == 2
+    assert provenance["details"]["recent_record_count"] == 0
+    assert checklist["checks"]["registry_loadable"]["status"] == "PASS"
+    assert checklist["promotion_ready"] is False
+    assert checklist["exit_code"] == EXIT_NOT_READY
 
 
 def test_cli_exit_codes(tmp_path: Path, capsys) -> None:
     registry_root = tmp_path / "registry"
     _registry(registry_root)
     runs_dir = tmp_path / "runs"
-    _ledger(runs_dir)
+    # CLI path uses wall-clock now — stamp the fixture with fresh
+    # timestamps so the recency window (P2-2) sees them.
+    fresh = datetime.now(tz=UTC).isoformat(timespec="seconds")
+    _ledger(runs_dir, started_at=fresh, finished_at=fresh)
     # all green → 0
     assert (
         readiness_main(
@@ -273,7 +326,7 @@ def test_checklist_writes_nothing(tmp_path: Path) -> None:
     _ledger(runs_dir)
     config = _config_off(tmp_path)
     before = _fs_snapshot(tmp_path)
-    build_checklist(config, registry_root, runs_dir)
+    build_checklist(config, registry_root, runs_dir, now=NOW)
     after = _fs_snapshot(tmp_path)
     assert before == after  # no file created/written/touched anywhere
 
