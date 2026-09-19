@@ -194,8 +194,10 @@ def retrieve_lesson_context(
     (``league is None`` — strategy-wide lessons). Returns the wiring
     dict consumed by :func:`attach_lesson_context`:
 
-    - ``{"status": "ok", "league_query": ..., "lessons": [...],
-      "excluded": {"refuted": n, "market_content": n, "league": n}}``
+    - ``{"status": "ok", ..., "excluded": {"refuted": n,
+      "market_content": n, "league": n, "superseded": n}}``
+      (superseded counts #269 chain ancestors dropped in favor of
+      their chain tail)
     - ``{"status": "unavailable", ...}`` when the registry is absent
       or yields zero injectable lessons (fail-open — the delegation
       proceeds WITHOUT the lesson block, never blocks).
@@ -225,9 +227,16 @@ def retrieve_lesson_context(
         wiring["reason"] = f"registry_error:{type(exc).__name__}"
         return wiring
 
-    excluded = {"refuted": 0, "market_content": 0, "league": 0}
+    excluded = {"refuted": 0, "market_content": 0, "league": 0, "superseded": 0}
     selected: list[dict[str, Any]] = []
     for entry in entries:
+        # #269: only the LATEST generation of a lesson chain is
+        # injected. A superseded lesson is historical audit trail —
+        # its information lives on in the chain tail (which, by
+        # construction, is the entry NOT carrying superseded_by).
+        if entry.get("superseded_by"):
+            excluded["superseded"] += 1
+            continue
         if entry.get("support_status") == SupportStatus.REFUTED.value:
             excluded["refuted"] += 1
             continue

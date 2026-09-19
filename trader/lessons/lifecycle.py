@@ -148,6 +148,11 @@ def due_lesson_ids(
     for entry in registry.lesson_entries(now=now):
         lid = entry["lesson_id"]
         support = entry["support_status"]
+        if entry.get("superseded_by"):
+            # #269: a superseded lesson is audit trail; its evidence
+            # moved into the successor — never spend validation
+            # budget on a dead generation.
+            continue
         if lid in queued_seasonal:
             due_ids.append(lid)
             continue
