@@ -29,9 +29,14 @@ from trader.four_gates import (
     brier_score,
     build_v1_archival_card,
     build_v2_scorecard,
+    default_report_dir,
+    default_runs_dir,
     evaluate_gate1,
     evaluate_gate2,
     evaluate_gate3,
+    favorite_benchmark_pnl,
+    gate0_summary,
+    load_v2_forecast_samples,
     log_loss,
     paired_t_test,
     scan_gate0_evidence,
@@ -145,11 +150,31 @@ def test_gate2_excess_computation_and_threshold() -> None:
     hit = {f"m{i}": False for i in range(MIN_SAMPLES)}
     cost = {f"m{i}": 0.5 for i in range(MIN_SAMPLES)}
     result = evaluate_gate2(rows, hit, cost)
-    assert result["verdict"] == VERDICT_INSUFFICIENT or result["n"] == MIN_SAMPLES
+    assert result["n"] == MIN_SAMPLES
     assert result["strategy_roi"] == pytest.approx(0.2)
     # favorite always misses ⇒ benchmark ROI = -1 ⇒ strategy excess > 0
     assert result["favorite_benchmark_roi"] == pytest.approx(-1.0)
+    # constant per-market advantage ⇒ zero-variance diffs ⇒ p = 0
+    assert result["paired_roi_test"]["p_value"] == 0.0
     assert result["verdict"] == VERDICT_PASS
+
+
+def test_gate2_positive_excess_without_significance_fails() -> None:
+    # P2-2 regression: noisy ±~0.5 per-market diffs around a tiny +0.01
+    # mean → point estimates positive but p >> 0.05 ⇒ FAIL, never PASS
+    rows = [
+        PaperRow(f"m{i}", 0.51 if i % 2 == 0 else -0.49, 1.0)
+        for i in range(MIN_SAMPLES)
+    ]
+    hit = {f"m{i}": True for i in range(MIN_SAMPLES)}
+    cost = {f"m{i}": 1.0 for i in range(MIN_SAMPLES)}
+    result = evaluate_gate2(rows, hit, cost)
+    # benchmark: hit at cost 1.0 ⇒ pnl 0 ⇒ roi 0; strategy mean roi +0.01
+    assert result["strategy_roi"] == pytest.approx(0.01, abs=1e-9)
+    assert result["strategy_roi"] > 0.0
+    assert result["excess_roi"] > 0.0
+    assert result["paired_roi_test"]["p_value"] > 0.05
+    assert result["verdict"] == VERDICT_FAIL
 
 
 def test_gate2_all_favorite_matches_strategy_zero_excess() -> None:
@@ -170,6 +195,13 @@ def test_gate2_all_favorite_matches_strategy_zero_excess() -> None:
 def test_gate2_no_match_insufficient() -> None:
     result = evaluate_gate2([PaperRow("mX", 1.0, 1.0)], {}, {})
     assert result["verdict"] == VERDICT_INSUFFICIENT
+
+
+def test_favorite_benchmark_pnl_shared_implementation() -> None:
+    # P3-2: single shared benchmark-pnl implementation used by Gate 2
+    assert favorite_benchmark_pnl(0.4, True) == pytest.approx(0.6)
+    assert favorite_benchmark_pnl(0.4, False) == pytest.approx(-0.4)
+    assert favorite_benchmark_pnl(1.0, True) == pytest.approx(0.0)
 
 
 # -- Gate 3 ------------------------------------------------------------------
@@ -207,6 +239,18 @@ def test_gate3_perfect_calibration_passes() -> None:
 def test_gate3_low_sample_insufficient() -> None:
     result = evaluate_gate3(_samples(5))
     assert result["verdict"] == VERDICT_INSUFFICIENT
+
+
+def test_gate3_pair_count_cannot_substitute_for_markets() -> None:
+    # P2-1 regression: 10 markets × 3 outcome pairs = 30 pairs must NOT
+    # satisfy the n≥30 floor — only independent markets count
+    samples = _samples(10, perfect=True)
+    assert len(samples) == 10  # distinct market ids m0..m9
+    result = evaluate_gate3(samples)
+    assert result["n_pairs"] >= MIN_SAMPLES
+    assert result["n_markets"] == 10
+    assert result["verdict"] == VERDICT_INSUFFICIENT
+    assert "independent markets=10 < 30" in result["insufficient_reason"]
 
 
 def test_gate3_zero_samples() -> None:
@@ -314,6 +358,30 @@ def test_gate0_scan_failure_journal(tmp_path: Path) -> None:
 def test_gate0_scan_no_evidence_anywhere(tmp_path: Path) -> None:
     records = scan_gate0_evidence(tmp_path, tmp_path)
     assert records == {}
+
+
+def test_gate0_journal_bundle_conflict_counted(tmp_path: Path) -> None:
+    # P3-1 regression: a market with BOTH an exact bundle and capture-
+    # failure journal entries is surfaced as a conflict, not silent
+    _write_bundle(tmp_path, "m1")
+    journal = tmp_path / "capture" / "run1" / "failures.jsonl"
+    journal.parent.mkdir(parents=True)
+    journal.write_text(
+        json.dumps({"market_id": "m1", "reason_code": "late_capture"})
+        + "\n",
+        encoding="utf-8",
+    )
+    records = scan_gate0_evidence(tmp_path, tmp_path)
+    assert records["m1"].gate0_ok  # bundle evidence still governs status
+    assert records["m1"].journal_reason_codes == ("late_capture",)
+    summary = gate0_summary(records)
+    assert summary["journal_bundle_conflicts"] == 1
+    # journal-only market is a lineage failure, not a conflict
+    with journal.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"market_id": "m9", "reason_code": "timeout"}) + "\n")
+    records = scan_gate0_evidence(tmp_path, tmp_path)
+    assert gate0_summary(records)["journal_bundle_conflicts"] == 1
+    assert records["m9"].status.startswith("journal:")
 
 
 def test_gate0_feature_field_audit_counts(tmp_path: Path) -> None:
@@ -474,6 +542,10 @@ def test_four_gates_cli_end_to_end(tmp_path, monkeypatch) -> None:
     from trader.cli import main
 
     report_dir = tmp_path / "four-gates"
+    # defaults must resolve against the repo root, not the caller's cwd
+    monkeypatch.chdir(tmp_path)
+    assert default_runs_dir() == PROJECT_ROOT / "runs"
+    assert default_report_dir() == PROJECT_ROOT / "data" / "four-gates"
     exit_code = main(
         [
             "four-gates",
@@ -497,3 +569,32 @@ def test_four_gates_cli_end_to_end(tmp_path, monkeypatch) -> None:
     assert (report_dir / "report-latest.md").read_text(encoding="utf-8").startswith(
         "# Four-Gate Evaluation Scorecard"
     )
+    # P3-7: atomic writes leave no tmp leftovers
+    assert list(report_dir.glob("*.tmp")) == []
+
+
+def test_load_v2_forecast_samples_skips_incomplete_prob_columns(
+    tmp_path, caplog
+) -> None:
+    # P3-6 regression: a settled row missing an H/D/A probability key
+    # is skipped with a logged warning instead of silently scoring the
+    # missing outcome at 0.0
+    ledgers_db = tmp_path / "ledgers.db"
+    _seed_ledgers_db(ledgers_db, _samples(2, perfect=True))
+    conn = sqlite3.connect(ledgers_db)
+    conn.row_factory = sqlite3.Row
+    row = conn.execute(
+        "SELECT id, p_raw FROM forecast_ledger ORDER BY id"
+    ).fetchone()
+    broken = json.loads(row["p_raw"])
+    broken.pop("away")
+    conn.execute(
+        "UPDATE forecast_ledger SET p_raw = ? WHERE id = ?",
+        (json.dumps(broken), row["id"]),
+    )
+    conn.commit()
+    conn.close()
+    with caplog.at_level("WARNING", logger="trader.four_gates"):
+        samples = load_v2_forecast_samples(ledgers_db)
+    assert len(samples) == 1
+    assert any("missing outcome key" in r.message for r in caplog.records)

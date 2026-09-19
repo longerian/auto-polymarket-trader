@@ -37,7 +37,9 @@ shadow side-by-side); V1 has no independent probability distribution
 from __future__ import annotations
 
 import json
+import logging
 import math
+import os
 import sqlite3
 from collections import Counter
 from dataclasses import dataclass, field
@@ -49,6 +51,8 @@ from trader.dbpaths import guard_live_db, repo_root, resolve_db_path
 from trader.performance_query import canonical_result_rows, SCOPE_PAPER
 
 OUTCOMES = ("home", "draw", "away")
+
+logger = logging.getLogger(__name__)
 
 #: statistical significance floor (issue #231: n≥30 before any claim)
 MIN_SAMPLES = 30
@@ -94,6 +98,9 @@ class Gate0Record:
     research_regime: str | None = None
     feature_snapshot_path: Path | None = None
     reason_codes: tuple[str, ...] = ()
+    #: capture-failure journal codes seen for a market that ALSO has a
+    #: replay bundle — surfaced as a conflict count in the summary
+    journal_reason_codes: tuple[str, ...] = ()
 
     @property
     def gate0_ok(self) -> bool:
@@ -166,10 +173,19 @@ def scan_gate0_evidence(bundles_root: Path, runs_dir: Path) -> dict[str, Gate0Re
                     journal.setdefault(market_id, []).append(code)
 
     for market_id, codes in journal.items():
-        if market_id not in records:
+        existing = records.get(market_id)
+        unique = tuple(sorted(set(codes)))
+        if existing is None:
             records[market_id] = Gate0Record(
-                status=f"journal:{','.join(sorted(set(codes))[:3])}",
-                reason_codes=tuple(sorted(set(codes))),
+                status=f"journal:{','.join(unique[:3])}",
+                reason_codes=unique,
+                journal_reason_codes=unique,
+            )
+        else:
+            # bundle evidence AND journal failures for the same market:
+            # keep the bundle-based status but surface the conflict
+            existing.journal_reason_codes = tuple(
+                sorted(set(existing.journal_reason_codes) | set(unique))
             )
     return records
 
@@ -254,6 +270,11 @@ def gate0_summary(records: Mapping[str, Gate0Record]) -> dict[str, Any]:
         "lineages_audited": len(records),
         "gate0_ok_count": counts.get(GATE0_REASON_OK, 0),
         "snapshot_build_ok_count": fixtures,
+        "journal_bundle_conflicts": sum(
+            1
+            for rec in records.values()
+            if rec.bundle_id is not None and rec.journal_reason_codes
+        ),
         "failure_reason_distribution": dict(counts),
         "feature_field_audit": audit_feature_fields(list(records.values())),
     }
@@ -417,8 +438,11 @@ def evaluate_gate3(
 
     Each settled event contributes three (predicted, observed) pairs
     (home/draw/away); buckets with at least ``min_bin`` pairs are
-    eligible.
+    eligible. The sample-size floor counts *independent markets*
+    (one settled event per market_id), not outcome pairs — three pairs
+    per market would otherwise let 10 markets masquerade as n=30.
     """
+    markets = {s.market_id for s in samples}
     buckets: dict[int, list[int]] = {}
     for s in samples:
         for o in OUTCOMES:
@@ -445,12 +469,18 @@ def evaluate_gate3(
     result = {
         "gate": 3,
         "n_pairs": n,
+        "n_markets": len(markets),
         "bins": bin_stats,
         "tolerance_pp": tolerance_pp,
         "min_bin_samples": min_bin,
     }
-    if n < min_samples or not eligible:
+    if n < min_samples or len(markets) < min_samples or not eligible:
         result["verdict"] = VERDICT_INSUFFICIENT
+        if len(markets) < min_samples <= n:
+            result["insufficient_reason"] = (
+                f"independent markets={len(markets)} < {min_samples} "
+                f"(n_pairs={n} counts 3 pairs per market)"
+            )
         return result
     worst = max(b["deviation_pp"] for b in eligible)
     result["max_deviation_pp"] = worst
@@ -470,18 +500,15 @@ class PaperRow:
     executed_cost: float
 
 
-def favorite_benchmark_pnl(q_mid: Mapping[str, float]) -> tuple[str, float]:
-    """Blind-favorite benchmark for one market.
+def favorite_benchmark_pnl(cost: float, hit: bool) -> float:
+    """Settled pnl per share staked on the blind favorite.
 
-    Returns ``(favorite_outcome, pnl_per_dollar_staked)``: buy one
-    share of the argmax-``q_mid`` outcome at its mid price — the price
-    the paper pipeline's fill model would quote — and settle at $1/$0.
-    (Platform fee defaults to the paper default rate 0; callers can
-    pass a fee rate when the paper ledger charges one.)
+    Buy one share of the argmax-``q_mid`` outcome at its mid price
+    (``cost``) — the price the paper pipeline's fill model would quote
+    — and settle at $1 (``hit``) or $0. Single shared implementation
+    used by Gate 2 so the benchmark math cannot drift.
     """
-    favorite = max(OUTCOMES, key=lambda o: float(q_mid.get(o, 0.0)))
-    cost = float(q_mid.get(favorite, 0.0))
-    return favorite, -cost  # pnl replaced by caller with settlement
+    return (1.0 - cost) if hit else -cost
 
 
 def evaluate_gate2(
@@ -510,9 +537,9 @@ def evaluate_gate2(
     strategy_pnl = sum(row.realized_pnl for row in matched)
     strategy_cost = sum(row.executed_cost for row in matched)
     bench_pnl = sum(
-        (1.0 - favorite_cost[row.market_id])
-        if favorite_hit[row.market_id]
-        else -favorite_cost[row.market_id]
+        favorite_benchmark_pnl(
+            favorite_cost[row.market_id], favorite_hit[row.market_id]
+        )
         for row in matched
     )
     bench_cost = sum(favorite_cost[row.market_id] for row in matched)
@@ -534,9 +561,33 @@ def evaluate_gate2(
         result["verdict"] = VERDICT_INSUFFICIENT
         result["insufficient_reason"] = f"n={n} < {min_samples}"
         return result
+    # paired significance on per-market ROI differences: PASS requires
+    # positive excess that survives a two-sided paired test, not just a
+    # positive point estimate (P2-2)
+    diffs = []
+    for row in matched:
+        s_roi = (
+            row.realized_pnl / row.executed_cost if row.executed_cost else 0.0
+        )
+        cost = favorite_cost[row.market_id]
+        b_roi = (
+            favorite_benchmark_pnl(cost, favorite_hit[row.market_id]) / cost
+            if cost
+            else 0.0
+        )
+        diffs.append(s_roi - b_roi)
+    test = paired_t_test(diffs)
+    result["paired_roi_test"] = test
+    significant = (
+        test["p_value"] is not None
+        and test["p_value"] < SIGNIFICANCE_ALPHA
+        and (test["mean_diff"] or 0.0) > 0.0
+    )
     result["verdict"] = (
         VERDICT_PASS
-        if strategy_roi > 0.0 and strategy_roi > bench_roi
+        if strategy_roi > 0.0
+        and strategy_roi > bench_roi
+        and significant
         else VERDICT_FAIL
     )
     return result
@@ -639,15 +690,8 @@ def build_v2_scorecard(
     }
 
 
-_NO_EVIDENCE_CACHE: dict[str, Gate0Record] = {}
-
-
 def _no_evidence(market_id: str) -> Gate0Record:
-    record = _NO_EVIDENCE_CACHE.get(market_id)
-    if record is None:
-        record = Gate0Record(status=GATE0_REASON_NO_EVIDENCE)
-        _NO_EVIDENCE_CACHE[market_id] = record
-    return record
+    return Gate0Record(status=GATE0_REASON_NO_EVIDENCE)
 
 
 def _favorite_hit(sample: ForecastSample) -> bool:
@@ -706,7 +750,12 @@ def _ro_connect(path: Path) -> sqlite3.Connection:
 
 def _parse_prob_column(raw: Any) -> dict[str, float]:
     data = json.loads(raw) if isinstance(raw, str) else dict(raw or {})
-    return {o: float(data[o]) for o in OUTCOMES if o in data}
+    missing = [o for o in OUTCOMES if o not in data]
+    if missing:
+        raise ValueError(
+            f"probability column missing outcome key(s): {','.join(missing)}"
+        )
+    return {o: float(data[o]) for o in OUTCOMES}
 
 
 def load_v2_forecast_samples(ledgers_db: Path) -> list[ForecastSample]:
@@ -723,6 +772,7 @@ def load_v2_forecast_samples(ledgers_db: Path) -> list[ForecastSample]:
     finally:
         conn.close()
     samples = []
+    skipped = 0
     for row in rows:
         regime = None
         try:
@@ -730,18 +780,37 @@ def load_v2_forecast_samples(ledgers_db: Path) -> list[ForecastSample]:
             regime = provenance.get("research_regime")
         except (ValueError, TypeError):
             pass
+        try:
+            p_raw = _parse_prob_column(row["p_raw"])
+            p_calibrated = _parse_prob_column(row["p_calibrated"])
+            q_mid = _parse_prob_column(row["q_mid"])
+        except (ValueError, TypeError) as exc:
+            skipped += 1
+            logger.warning(
+                "skipping settled forecast %s (market %s): %s",
+                row["lineage_key"],
+                row["market_id"],
+                exc,
+            )
+            continue
         samples.append(
             ForecastSample(
                 market_id=str(row["market_id"]),
                 lineage_key=str(row["lineage_key"]),
                 decision_ts=str(row["decision_ts"]),
                 settled_at=str(row["settled_at"]),
-                p_raw=_parse_prob_column(row["p_raw"]),
-                p_calibrated=_parse_prob_column(row["p_calibrated"]),
-                q_mid=_parse_prob_column(row["q_mid"]),
+                p_raw=p_raw,
+                p_calibrated=p_calibrated,
+                q_mid=q_mid,
                 outcome=str(row["outcome"]),
                 research_regime=regime,
             )
+        )
+    if skipped:
+        logger.warning(
+            "load_v2_forecast_samples: skipped %d malformed row(s) "
+            "(incomplete H/D/A probability keys)",
+            skipped,
         )
     return samples
 
@@ -810,6 +879,10 @@ def render_markdown(scorecards: Sequence[Mapping[str, Any]]) -> str:
                 f"snapshot build ok: {audit['snapshot_build_ok_count']}",
                 f"- failure reasons: "
                 f"{audit['failure_reason_distribution'] or '{}'}",
+                f"- journal/bundle conflicts: "
+                f"{audit.get('journal_bundle_conflicts', 0)} "
+                "(markets with both exact-bundle evidence and capture-failure "
+                "journal entries)",
                 f"- feature field audit over "
                 f"{audit['feature_field_audit']['snapshots_audited']} "
                 "snapshot(s):",
@@ -886,6 +959,22 @@ def default_ledgers_db() -> Path:
     return repo_root() / "data" / "strategy-v2" / "ledgers.db"
 
 
+def default_runs_dir() -> Path:
+    return repo_root() / "runs"
+
+
+def default_report_dir() -> Path:
+    return repo_root() / "data" / "four-gates"
+
+
+def _atomic_write(path: Path, text: str) -> None:
+    """Write via tmp file + ``os.replace`` so readers never see a
+    torn/partial artifact (P3-7)."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def run_cli(args: Any) -> int:
     """``trader.py four-gates`` entry point (read-only)."""
     trader_db = Path(
@@ -898,7 +987,7 @@ def run_cli(args: Any) -> int:
         if getattr(args, "ledgers_db", None)
         else default_ledgers_db()
     )
-    runs_dir = Path(getattr(args, "runs_dir", None) or "runs")
+    runs_dir = Path(getattr(args, "runs_dir", None) or default_runs_dir())
     bundles_root = Path(getattr(args, "bundles_root", None) or repo_root() / "data")
 
     gate0_records = scan_gate0_evidence(bundles_root, runs_dir)
@@ -921,20 +1010,21 @@ def run_cli(args: Any) -> int:
     markdown = render_markdown(scorecards)
 
     if getattr(args, "report", False):
-        report_dir = Path(getattr(args, "report_dir", None) or "data/four-gates")
+        report_dir = Path(
+            getattr(args, "report_dir", None) or default_report_dir()
+        )
         report_dir.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         json_path = report_dir / f"scorecard-{stamp}.json"
         md_path = report_dir / f"report-{stamp}.md"
-        json_path.write_text(
-            json.dumps(scorecards, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
+        scorecard_json = json.dumps(scorecards, indent=2, ensure_ascii=False)
+        _atomic_write(json_path, scorecard_json + "\n")
+        _atomic_write(md_path, markdown)
+        _atomic_write(
+            report_dir / "scorecard-latest.json",
+            json_path.read_text(encoding="utf-8"),
         )
-        md_path.write_text(markdown, encoding="utf-8")
-        (report_dir / "scorecard-latest.json").write_text(
-            json_path.read_text(encoding="utf-8"), encoding="utf-8"
-        )
-        (report_dir / "report-latest.md").write_text(markdown, encoding="utf-8")
+        _atomic_write(report_dir / "report-latest.md", markdown)
         print(f"report written: {md_path}")
         print(f"scorecard json: {json_path}")
 
