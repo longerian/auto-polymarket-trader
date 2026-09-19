@@ -627,17 +627,26 @@ def build_v2_scorecard(
     numbers are reported with ``UNINTERPRETABLE_GATE0_FAILED`` and
     ``promotion_eligible: false``.
     """
-    ok_samples = [s for s in forecast_samples if gate0_records.get(s.market_id, _no_evidence(s.market_id)).gate0_ok]
-    failed_samples = [
-        s for s in forecast_samples if s not in ok_samples
+    ok_samples = [
+        s for s in forecast_samples
+        if gate0_records.get(s.market_id, _no_evidence(s.market_id)).gate0_ok
     ]
+    # identity-based partitioning (issue #281 review P3-1): O(n) via
+    # id-sets instead of O(n²) list membership; ForecastSample is an
+    # eq-dataclass (unhashable), and each ledger row is a distinct
+    # object, so id() is the correct discriminator.
+    ok_ids = {id(s) for s in ok_samples}
+    failed_samples = [s for s in forecast_samples if id(s) not in ok_ids]
     # issue #281 PR-A (G4): pre-wiring lineages are structurally
     # unrecoverable (no bundle capture existed before the wiring
     # epoch) — counted separately inside the gate0_failed cohort so
     # the post-wiring accumulable base is not diluted by history that
     # can never grow evidence.
     pre_wiring_samples = [s for s in failed_samples if is_pre_wiring(s.decision_ts)]
-    post_wiring_gap_samples = [s for s in failed_samples if s not in pre_wiring_samples]
+    pre_wiring_ids = {id(s) for s in pre_wiring_samples}
+    post_wiring_gap_samples = [
+        s for s in failed_samples if id(s) not in pre_wiring_ids
+    ]
     favorite_hit = {s.market_id: _favorite_hit(s) for s in forecast_samples}
     favorite_cost = {
         s.market_id: max(float(s.q_mid.get(o, 0.0)) for o in OUTCOMES)
@@ -746,6 +755,12 @@ def is_pre_wiring(decision_ts: str) -> bool:
     available). Unparseable/missing timestamps count as post-wiring —
     the honest default is the stricter "true gap" cohort, never a
     silent escape into the unrecoverable bucket.
+
+    Timezone-NAIVE timestamps are likewise refused (issue #281 review
+    P2): assuming the epoch's tz (+08) would misclassify naive-UTC
+    inputs within ±8h of the epoch, so naive inputs fall through to
+    the same stricter post-wiring true-gap default instead of a
+    silently assumed offset.
     """
     if not decision_ts:
         return False
@@ -754,7 +769,7 @@ def is_pre_wiring(decision_ts: str) -> bool:
     except ValueError:
         return False
     if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=WIRING_EPOCH.tzinfo)
+        return False
     return parsed < WIRING_EPOCH
 
 

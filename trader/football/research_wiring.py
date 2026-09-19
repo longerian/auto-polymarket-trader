@@ -251,7 +251,16 @@ def _failed(
     envelope) plus the underlying exception message — enough to triage
     a ``fixture_unresolved`` without re-deriving the candidate.
     """
-    detail: dict[str, Any] = {}
+    detail: dict[str, Any] = {
+        # stable shape (issue #281 review P3-3): keys always present,
+        # ``None`` when the candidate/exception is unavailable — an
+        # early failure (candidate=None) still yields a triageable
+        # detail block instead of an empty dict.
+        "raw_home": None,
+        "raw_away": None,
+        "kickoff_utc": None,
+        "message": None,
+    }
     if candidate is not None:
         detail["raw_home"] = getattr(candidate, "home_team", None)
         detail["raw_away"] = getattr(candidate, "away_team", None)

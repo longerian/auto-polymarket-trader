@@ -55,10 +55,20 @@ class TestIsPreWiring:
         ts = (WIRING_EPOCH + timedelta(seconds=1)).isoformat()
         assert is_pre_wiring(ts) is False
 
-    def test_naive_timestamp_before_epoch_is_pre_wiring(self) -> None:
-        # naive timestamps are interpreted in the epoch's tz
-        assert is_pre_wiring("2026-09-01T00:00:00") is True
+    def test_naive_timestamps_are_refused_not_tz_assumed(self) -> None:
+        # issue #281 review P2: assuming the epoch tz (+08) would
+        # misclassify naive-UTC inputs within ±8h of the epoch; naive
+        # timestamps fall to the stricter post-wiring true-gap cohort
+        # — both well before and well after the epoch.
+        assert is_pre_wiring("2026-09-01T00:00:00") is False
         assert is_pre_wiring("2026-09-19T00:00:00") is False
+
+    def test_explicit_tz_offsets_classify_correctly(self) -> None:
+        # tz-aware UTC vs +08 representations of the same instant
+        assert is_pre_wiring("2026-09-01T00:00:00+00:00") is True
+        assert is_pre_wiring("2026-09-19T00:00:00+00:00") is False
+        # same wall-clock, different offsets, same verdicts
+        assert is_pre_wiring("2026-09-01T08:00:00+08:00") is True
 
     def test_unparseable_or_empty_is_post_wiring(self) -> None:
         # honest default: the stricter true-gap cohort, never a silent
@@ -156,6 +166,29 @@ class TestCohortSplit:
         assert WIRING_EPOCH.isoformat() in md
         assert "accumulable" in md
 
+    def test_field_equal_duplicate_samples_counted_once_each(self) -> None:
+        # issue #281 review P3-1: partitioning is identity-based (id
+        # sets); field-equal DISTINCT samples must not leak between
+        # cohorts nor collapse into one another.
+        dup1 = _sample("dup", PRE_TS)
+        dup2 = _sample("dup", PRE_TS)  # field-equal, distinct object
+        ok = _sample("ok1", PRE_TS)
+        card = build_v2_scorecard(
+            label="V2-test",
+            forecast_samples=[dup1, dup2, ok],
+            paper_rows=[],
+            gate0_records={
+                "dup": Gate0Record(
+                    status="ok", capture_level="exact",
+                    feature_build_status="ok",
+                )
+            },
+        )
+        assert card["cohorts"][COHORT_GATE0_OK]["sample_count"] == 2
+        failed = card["cohorts"][COHORT_GATE0_FAILED]
+        assert failed["sample_count"] == 1
+        assert failed["pre_wiring_unrecoverable_count"] == 1
+
     def test_boundary_second_split(self) -> None:
         before = (WIRING_EPOCH - timedelta(seconds=1)).isoformat()
         after = (WIRING_EPOCH + timedelta(seconds=1)).isoformat()
@@ -225,7 +258,23 @@ class TestFailureDetailDiagnostics:
         assert detail["kickoff_utc"] == datetime.fromisoformat(
             "2026-09-20T00:00:00+00:00"
         )
-        assert "message" in detail
+        assert isinstance(detail["message"], str)
+
+    def test_failure_detail_stable_when_candidate_missing(self) -> None:
+        # issue #281 review P3-3: early failures (candidate=None) must
+        # still produce a stable, triageable detail block.
+        from trader.football.research_wiring import _failed
+
+        result = _failed("fixture_unresolved")
+        detail = result["detail"]
+        assert detail == {
+            "raw_home": None,
+            "raw_away": None,
+            "kickoff_utc": None,
+            "message": None,
+        }
+        assert result["status"] == f"{BUILD_FAILED_PREFIX}fixture_unresolved"
+        assert result["feature_snapshot"] is None
 
     def test_no_warehouse_fixture_message_includes_raw_names(self) -> None:
         from trader.football.research_wiring import (
@@ -316,7 +365,7 @@ class TestAliasAddOnlyPatch:
             ("SV 07 Elversberg", "Elversberg"),
             ("Stade Brestois 29", "Brest"),
             ("Paris Saint-Germain FC", "Paris SG"),
-            ("Bayern Munich", "Bayern Munich"),
+            ("FC Bayern München", "Bayern Munich"),
             ("Le Mans FC", "Le Mans"),
         ],
     )
