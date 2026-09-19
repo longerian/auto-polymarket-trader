@@ -21,6 +21,7 @@ NOT registered.
 from __future__ import annotations
 
 import json
+import logging
 import re
 from pathlib import Path
 from typing import Any
@@ -36,8 +37,11 @@ from trader.lessons.spec import (
     Lesson,
     LessonType,
     hypothesis_fingerprint,
+    is_warehouse_league,
     spec_contract_violation,
 )
+
+logger = logging.getLogger(__name__)
 
 _ID_PATTERN = re.compile(r"^L(\d+)$")
 
@@ -110,6 +114,27 @@ def register_candidate(
     violation = spec_contract_violation(lesson)
     if violation is not None:
         raise ValueError(f"candidate rejected: {violation}")
+    # P3-2 (#271 review): defensive canonical-league audit at the
+    # registration entry. DESIGN CHOICE: warning + proceed, NOT
+    # fail-closed — the #215/#253/#269 registration paths are a
+    # fail-open-by-intent contract, and existing producers (e.g.
+    # seed lessons for kor.1 / bra.1 outside the warehouse coverage
+    # set) legitimately register non-warehouse leagues. Rejecting
+    # here would break those legacy paths; instead we emit a
+    # defensive warning so drift toward non-canonical populations
+    # is visible in logs. ``league is None`` (league-agnostic
+    # lessons) is always fine. Read-side retrieval never widens a
+    # non-canonical frozen league into a match (see league_mapping).
+    candidate_league = candidate.hypothesis.population.league
+    if candidate_league is not None and not is_warehouse_league(candidate_league):
+        logger.warning(
+            "lesson candidate %s registers non-canonical league %r "
+            "(not in WAREHOUSE_LEAGUES); registering anyway "
+            "(fail-open contract), injection-side matching will only "
+            "hit queries resolving to the identical value",
+            lesson.lesson_id,
+            candidate_league,
+        )
     registry = load_or_bootstrap(registry_root)
     lesson = lesson.model_copy(update={"lesson_id": next_lesson_id(registry)})
     try:

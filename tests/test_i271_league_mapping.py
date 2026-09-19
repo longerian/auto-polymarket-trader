@@ -213,3 +213,84 @@ def test_missing_registry_fails_open_with_alias_query(
     )
     assert wiring["status"] == "unavailable"
     assert wiring["reason"] == "registry_missing"
+
+
+# ── P3-1 (#271 review): parenthesized country-qualifier variants ─────────
+
+
+def test_paren_variants_resolve_to_canonical() -> None:
+    assert canonical_league("Premier League (England)") == "eng.1"
+    assert canonical_league("Championship (England)") == "eng.2"
+    assert canonical_league("Serie A (Italy)") == "ita.1"
+    assert canonical_league("La Liga (Spain)") == "esp.1"
+    assert canonical_league("Ligue 1  (France)") == "fra.1"  # extra space
+
+
+def test_paren_variants_match_injection_side(tmp_path: Path) -> None:
+    root = _registry(tmp_path, _lesson("L-paren", league="eng.1"))
+    wiring = retrieve_lesson_context(
+        root, league="Premier League (England)", now=NOW
+    )
+    assert wiring["status"] == "ok"
+    assert wiring["league_canonical"] == "eng.1"
+    assert wiring["lessons"][0]["lesson_id"] == "L-paren"
+
+
+def test_canonical_codes_unaffected_by_paren_stripping() -> None:
+    """Idempotence/identity: canonical codes never contain parens and
+    must pass through the paren logic byte-identical."""
+    for code in WAREHOUSE_LEAGUES:
+        assert canonical_league(code) == code
+        assert resolve_league_query(code) == code
+
+
+def test_non_qualifier_parens_not_stripped() -> None:
+    """"Serie A (Brazil)" must NOT collapse to ita.1 — only the six
+    warehouse countries' qualifiers are strippable."""
+    assert canonical_league("Serie A (Brazil)") is None
+    assert resolve_league_query("Serie A (Brazil)") != "ita.1"
+    assert canonical_league("Premier League (2025/26)") is None
+
+
+# ── P3-2 (#271 review): registration-side canonical audit ────────────────
+
+
+def _candidate_payload(league: str | None) -> dict:
+    return {
+        "statement": "draw rate above peers",
+        "lesson_type": "rate_comparison",
+        "hypothesis": {
+            "population": {"league": league},
+            "metric": "draw_rate",
+            "comparator": {"type": "constant", "value": 0.25},
+            "direction": "greater",
+            "min_effect": 0.03,
+        },
+        "discovery": {"source": "test", "cutoff": NOW},
+    }
+
+
+def test_register_warns_but_proceeds_on_non_canonical_league(
+    tmp_path: Path, caplog
+) -> None:
+    from trader.lessons.candidates import register_candidate
+
+    with caplog.at_level("WARNING", logger="trader.lessons.candidates"):
+        result = register_candidate(tmp_path, _candidate_payload("kor.1"))
+    assert result["registered"] is True
+    assert any("non-canonical league" in r.message for r in caplog.records)
+
+
+def test_register_canonical_and_none_leagues_no_warning(
+    tmp_path: Path, caplog
+) -> None:
+    from trader.lessons.candidates import register_candidate
+
+    with caplog.at_level("WARNING", logger="trader.lessons.candidates"):
+        assert register_candidate(tmp_path, _candidate_payload("eng.1"))[
+            "registered"
+        ]
+        assert register_candidate(tmp_path, _candidate_payload(None))[
+            "registered"
+        ]
+    assert not [r for r in caplog.records if "non-canonical" in r.message]

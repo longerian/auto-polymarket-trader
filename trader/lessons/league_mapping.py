@@ -96,10 +96,52 @@ UNMAPPABLE_COMPETITION_EXAMPLES: frozenset[str] = frozenset(
 
 _WHITESPACE = re.compile(r"\s+")
 
+#: Parenthetical qualifier terms that may safely be stripped during
+#: normalization (P3-1). DESIGN TRADE-OFF: the alternative —
+#: stripping ANY parenthesized segment generically — would wrongly
+#: map e.g. "Serie A (Brazil)" → "serie a" → ita.1 (a Brazilian
+#: competition becoming Italian). So stripping is restricted to a
+#: whitelist of England/Germany/Spain/Italy/France country &
+#: nationality qualifiers, which can only ever confirm the base
+#: name's own league family. Canonical codes contain no
+#: parentheses at all, so the identity mapping is untouched by
+#: construction (regression-tested below).
+_PAREN_QUALIFIERS: frozenset[str] = frozenset(
+    {
+        "england",
+        "english",
+        "germany",
+        "german",
+        "spain",
+        "spanish",
+        "italy",
+        "italian",
+        "france",
+        "french",
+    }
+)
+
+_PAREN_SEGMENT = re.compile(r"\s*\(([^)]*)\)\s*")
+
 
 def _key(competition: str) -> str:
     """Lowercase + collapsed-whitespace lookup key."""
     return _WHITESPACE.sub(" ", competition.strip().lower())
+
+
+def _strip_qualified_parens(key: str) -> str:
+    """Remove whitelisted country-qualifier paren segments from a key.
+
+    Only segments whose content is in :data:`_PAREN_QUALIFIERS` are
+    removed; any other parenthetical content keeps the key intact
+    (see the design note on :data:`_PAREN_QUALIFIERS`).
+    """
+
+    def _drop(match: re.Match[str]) -> str:
+        content = match.group(1).strip().lower()
+        return "" if content in _PAREN_QUALIFIERS else match.group(0)
+
+    return _WHITESPACE.sub(" ", _PAREN_SEGMENT.sub(_drop, key)).strip()
 
 
 def canonical_league(competition: str | None) -> str | None:
@@ -114,7 +156,13 @@ def canonical_league(competition: str | None) -> str | None:
     """
     if competition is None:
         return None
-    return LEAGUE_ALIASES.get(_key(competition))
+    key = _key(competition)
+    hit = LEAGUE_ALIASES.get(key)
+    if hit is None:
+        # P3-1: qualified variants like "Premier League (England)"
+        # fall through to the paren-stripped lookup.
+        hit = LEAGUE_ALIASES.get(_strip_qualified_parens(key))
+    return hit
 
 
 def resolve_league_query(competition: str | None) -> str | None:
@@ -132,7 +180,17 @@ def resolve_league_query(competition: str | None) -> str | None:
     if competition is None:
         return None
     key = _key(competition)
-    return LEAGUE_ALIASES.get(key, key)
+    hit = LEAGUE_ALIASES.get(key)
+    if hit is None:
+        stripped = _strip_qualified_parens(key)
+        if stripped != key:
+            hit = LEAGUE_ALIASES.get(stripped)
+    if hit is not None:
+        return hit
+    # Unmappable: keep the ORIGINAL key (parens intact) so the
+    # fallback string stays distinct per competition and can never
+    # equal a canonical code.
+    return key
 
 
 __all__ = [
