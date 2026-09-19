@@ -230,8 +230,10 @@ def test_provider_exception_stamps_unavailable_provider_error(tmp_path):
 
 
 def test_budget_deferred_row_stamps_provenance(tmp_path):
-    """The budget-deferred early return carries provenance too — with
-    the provider present but never called, reason records not_wired."""
+    """The budget-deferred early return carries provenance too — the
+    delegation never reached the wiring stage, so the reason is the
+    explicit "budget_deferred" (flag state irrelevant; the row is
+    still lesson_off via status="unavailable")."""
     spawn = _WritingSpawn()
     record = delegate_t24_candidate(
         run_id="run-1",
@@ -246,8 +248,9 @@ def test_budget_deferred_row_stamps_provenance(tmp_path):
     )
     assert record.status is DelegationStatus.DEFERRED_BUDGET
     assert record.lesson_context_status == "unavailable"
-    assert record.lesson_context_reason == "not_wired"
+    assert record.lesson_context_reason == "budget_deferred"
     assert record.lesson_league_canonical == "eng.1"
+    assert treatment_of(record) == TREATMENT_LESSON_OFF
 
 
 # -- 2. provenance is injection-side metadata ONLY --------------------------
@@ -440,3 +443,256 @@ def test_ledger_rows_roundtrip_through_report(tmp_path, provider_factory):
     report = build_segmented_retro_report(rows)
     assert report["provenance"]["records_total"] == len(rows)
     assert report["provenance"]["treatment_counts"][TREATMENT_PRE_WIRING] == 0
+
+
+# -- 5. PR #283 review fixes -------------------------------------------------
+
+
+def _valid_v1_research_payload(market_id: str) -> dict[str, object]:
+    return {
+        "market_id": market_id,
+        "researched_at": "2027-08-26T00:00:00Z",
+        "ranking": ["home", "draw", "away"],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+            {
+                "claim": "home side favored",
+                "source_url": "https://example.com/x",
+                "source_name": "example",
+                "published_at": "2027-08-25T00:00:00Z",
+            }
+        ],
+        "veto_reasons": [],
+        "limitations": [],
+        "contrary_case": "away side may steal a point",
+        "summary": "home favored on form",
+    }
+
+
+def _reconcile_with_spawned_row(
+    tmp_path, *, spawned_extra: dict | None
+):
+    """Simulate a hard crash after the SPAWNED intent row (with the
+    given #270 provenance fields) was persisted but before the
+    terminal row; reconciliation then completes the task from a
+    staged artifact + durable sidecar identity."""
+    from datetime import timedelta
+    from types import SimpleNamespace
+
+    from trader.delegation import (
+        DelegationRecord,
+        append_delegation_record,
+        research_staging_path,
+    )
+    from trader.k3_dispatch import (
+        _persist_spawn_identity,
+        reconcile_terminal_accounting,
+        t24_task_id,
+    )
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    ledger = default_ledger_path(runs_dir, "run-1")
+    append_delegation_record(
+        DelegationRecord(
+            task_id=t24_task_id("run-1", "epl-alpha-beta"),
+            phase="t24_research",
+            subject_id="epl-alpha-beta",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            started_at="2027-08-26T00:00:00+00:00",
+            **(spawned_extra or {}),
+        ),
+        ledger,
+    )
+    staging = research_staging_path(research_dir, "epl-alpha-beta")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(
+        json.dumps(_valid_v1_research_payload("market-1")), encoding="utf-8"
+    )
+    _persist_spawn_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=t24_task_id("run-1", "epl-alpha-beta"),
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=K3_MODEL_REF,
+            fallback_used=False,
+            fallback_layer="none",
+            fallback_reason=None,
+            raw_trace={},
+        ),
+    )
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(key="epl-alpha-beta"),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+        now=datetime(2027, 8, 26, 0, 0, tzinfo=UTC) + timedelta(hours=1),
+    )
+    rows = parse_ledger(ledger)
+    return record, rows
+
+
+def test_reconcile_terminal_row_inherits_spawned_lesson_provenance(tmp_path):
+    """PR #283 review P1 regression: a crash-recovered terminal row
+    inherits the dangling SPAWNED row's REAL wiring state — never a
+    bare None that treatment_of() would misfile as pre_wiring."""
+    record, rows = _reconcile_with_spawned_row(
+        tmp_path,
+        spawned_extra={
+            "lesson_context_status": "unavailable",
+            "lesson_context_reason": "wiring_off",
+            "lesson_injected_count": 0,
+            "lesson_league_canonical": "eng.1",
+            "lesson_excluded": {},
+        },
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.lesson_context_status == "unavailable"
+    assert record.lesson_context_reason == "wiring_off"
+    assert record.lesson_league_canonical == "eng.1"
+    assert treatment_of(record) == TREATMENT_LESSON_OFF
+    for row in rows:
+        assert row.lesson_context_status is not None
+
+
+def test_reconcile_terminal_row_pre270_spawn_falls_back_to_control_group(
+    tmp_path,
+):
+    """PR #283 review P1 regression: a pre-#270 SPAWNED row carries no
+    provenance to inherit; the reconciled terminal row — written by
+    the current build in the flag-OFF era — falls back to the
+    lesson_off control group (unavailable / wiring_off), NEVER None
+    (which would be misclassified as pre_wiring)."""
+    record, rows = _reconcile_with_spawned_row(tmp_path, spawned_extra=None)
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.lesson_context_status == "unavailable"
+    assert record.lesson_context_reason == "wiring_off"
+    assert treatment_of(record) == TREATMENT_LESSON_OFF
+    terminal_rows = [
+        r for r in rows if r.status is not DelegationStatus.SPAWNED
+    ]
+    assert all(
+        r.lesson_context_status == "unavailable" for r in terminal_rows
+    )
+
+
+def test_segment_samples_counted_once_per_subject_by_terminal_row():
+    """PR #283 review P2 regression: samples are deduplicated per
+    SUBJECT (intent + terminal rows count once), and cohort
+    attribution follows the TERMINAL row."""
+
+    def _sample():
+        return {
+            "selected_outcome": "home",
+            "outcome": "home",
+            "brier_score": "0.10",
+            "p_calibrated": {"home": 0.7, "draw": 0.2, "away": 0.1},
+            "decision_ts": "2027-08-26T00:00:00+00:00",
+        }
+
+    def _ledger_row(subject, ledger_status, lesson_status):
+        row = _row(lesson_status, None, "eng.1", subject=subject)
+        row["status"] = ledger_status
+        return row
+
+    records = [
+        # subject a: same-segment double count — intent + terminal
+        # both lesson_on → samples counted ONCE
+        _ledger_row("a", "SPAWNED", "ok"),
+        _ledger_row("a", "COMPLETED_VALID", "ok"),
+        # subject b: intent says ok, terminal says wiring_off → the
+        # TERMINAL row decides (lesson_off), intent never double-counts
+        _ledger_row("b", "SPAWNED", "ok"),
+        _ledger_row("b", "COMPLETED_VALID", "unavailable"),
+    ]
+    samples = {"a": [_sample(), _sample()], "b": [_sample()]}
+    report = build_segmented_retro_report(
+        records, samples_by_subject=samples
+    )
+    on = report["dimensions"]["treatment"][TREATMENT_LESSON_ON]
+    off = report["dimensions"]["treatment"][TREATMENT_LESSON_OFF]
+    # records still count per row (row-level n) — subject b's ok
+    # INTENT row counts as a record, but its samples stay with the
+    # terminal row's segment (lesson_off)
+    assert on["n_records"] == 3
+    assert on["n_samples"] == 2  # NOT 4 — deduped to subject a only
+    assert off["n_records"] == 1
+    assert off["n_samples"] == 1  # subject b attributed by terminal row
+
+
+def test_flag_off_envelope_bytes_contain_no_lesson_material(tmp_path):
+    """PR #283 review P3: direct BYTE-level flag-OFF check — the
+    on-disk delegation message contains no lesson bytes at all, and
+    is byte-identical to a reference envelope built with
+    lesson_context=None (the pre-#270 shape)."""
+    from trader.k3_dispatch import build_t24_envelope_v2
+
+    class _CapturingSpawn(_WritingSpawn):
+        def __init__(self):
+            super().__init__()
+            self.raw: bytes = b""
+
+        def __call__(self, task_id, message_path, timeout_seconds=None, *,
+                     model_override=None, attempt=1, dispatch_id=None):
+            self.raw = Path(message_path).read_bytes()
+            return super().__call__(
+                task_id,
+                message_path,
+                timeout_seconds=timeout_seconds,
+                model_override=model_override,
+                attempt=attempt,
+                dispatch_id=dispatch_id,
+            )
+
+    fixed_now = datetime(2027, 8, 26, 1, 0, tzinfo=UTC)
+    spawn = _CapturingSpawn()
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        research_contract="v2",
+        lesson_context_provider=None,
+        time_budget_seconds=600,
+        now=fixed_now,
+        spawn=spawn,
+    )
+    assert record.lesson_context_reason == "wiring_off"
+    ledger = parse_ledger(default_ledger_path(tmp_path / "runs", "run-1"))
+    spawned_row = next(r for r in ledger if r.dispatch_id)
+    _, reference_path = build_t24_envelope_v2(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        time_budget_seconds=600,
+        now=fixed_now,
+        dispatch_id=spawned_row.dispatch_id,
+        lesson_context=None,
+    )
+    reference = reference_path.read_bytes()
+    # byte-level: no lesson key/material anywhere in the artifact
+    assert b"lesson" not in spawn.raw
+    assert b"lesson" not in reference
+    # byte-identical to the pre-#270 shape: identical EXCEPT the
+    # wall-clock ``created_at`` (stamped at write time by the builder
+    # regardless of ``now``) — canonical sorted-key byte comparison
+    # with that one field masked
+    def _payload(raw: bytes) -> dict:
+        # message file = opaque header line + JSON payload
+        return json.loads(raw.decode("utf-8").split("\n", 1)[1])
+
+    got = _payload(spawn.raw)
+    want = _payload(reference)
+    got.pop("created_at")
+    want.pop("created_at")
+    assert set(got) == set(want)
+    assert json.dumps(got, sort_keys=True) == json.dumps(want, sort_keys=True)

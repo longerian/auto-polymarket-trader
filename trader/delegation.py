@@ -30,13 +30,14 @@ Model references:
 
 from __future__ import annotations
 
-import hashlib
 import json
-import logging
 import os
+import hashlib
+import logging
 import re
 import threading
-from datetime import UTC, date, datetime
+from datetime import date
+from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
 
@@ -260,8 +261,11 @@ class DelegationRecord(BaseModel):
     # league / exclusion counters) — never market-price material.
     # ``None`` = pre-#270 rows.
     lesson_context_status: str | None = None
-    # "wiring_off" (flag OFF control group) | "registry_missing" |
-    # "no_injectable_lessons" | "registry_error:*" | "provider_error"
+    # "wiring_off" (flag OFF control group; provider absent) |
+    # "budget_deferred" (deferred before wiring; either flag state) |
+    # "not_wired" (provider present, wiring never reached) |
+    # "registry_missing" | "no_injectable_lessons" |
+    # "registry_error:*" | "provider_error"
     lesson_context_reason: str | None = None
     lesson_injected_count: int | None = None
     lesson_league_canonical: str | None = None
@@ -342,7 +346,7 @@ class DelegationRecord(BaseModel):
         if self.status == DelegationStatus.COMPLETED_INVALID:
             if self.validation_result == "valid":
                 raise ValueError(
-                    "status=COMPLETED_INVALID contradicts validation_result='valid'"
+                    f"status=COMPLETED_INVALID contradicts validation_result='valid'"
                 )
         # native_provider fallback: requested/effective must differ and the
         # effective model must be the authoritative GLM ref (R3).
@@ -1639,7 +1643,7 @@ def t2_ambiguity_id(
     if not normalized:
         raise T2EscalationError("ambiguity question must be non-empty")
     digest = hashlib.sha256(
-        f"{market_id}|{ambiguity_class}|{normalized}".encode()
+        f"{market_id}|{ambiguity_class}|{normalized}".encode("utf-8")
     ).hexdigest()
     return f"amb-{digest[:16]}"
 
@@ -1827,7 +1831,7 @@ class _T2ResolutionEnvelope(BaseModel):
     resolution: _T2ResolutionBody | None = None
 
     @model_validator(mode="after")
-    def resolution_presence_matches_resolved(self) -> _T2ResolutionEnvelope:
+    def resolution_presence_matches_resolved(self) -> "_T2ResolutionEnvelope":
         if self.resolved and self.resolution is None:
             raise ValueError(
                 "resolved=True requires a resolution body"

@@ -305,8 +305,16 @@ def lesson_ledger_provenance(
     input, but the market-blind hygiene is kept anyway.
 
     ``unwired_reason`` lets the caller distinguish a delegation that
-    never reached the wiring stage (budget-deferred) from plain
-    flag-off.
+    never reached the wiring stage from a plain flag-off spawn:
+    - "wiring_off" (default): flag OFF control group — provider
+      absent, wiring never attempted (the normal flag-OFF spawn);
+    - "budget_deferred": the delegation was deferred before the
+      wiring stage (budget gate) — provider presence is irrelevant;
+    - "not_wired": provider present but the wiring stage was never
+      reached for any other reason (kept for API completeness;
+      currently no call site produces it).
+    All three remain status "unavailable" → lesson_off cohort; the
+    reason breakdown in the retro report keeps them apart.
     """
     from trader.lessons.league_mapping import canonical_league
 
@@ -318,9 +326,10 @@ def lesson_ledger_provenance(
         "lesson_excluded": {},
     }
     if wiring is None:
-        provenance["lesson_context_reason"] = (
-            unwired_reason if not provider_present else "not_wired"
-        )
+        # caller-controlled reason — the caller knows WHY the wiring
+        # stage produced nothing (flag off / deferred / never wired);
+        # "not_wired" is only produced when a caller passes it.
+        provenance["lesson_context_reason"] = unwired_reason
         return provenance
     status = wiring.get("status", "unknown")
     provenance["lesson_context_status"] = status

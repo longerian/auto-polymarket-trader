@@ -106,16 +106,59 @@ def _subject_of(record: Any) -> Any:
     return _field(record, "subject_id")
 
 
+def _authoritative_records(
+    records: list[Any],
+) -> dict[Any, Any]:
+    """One authoritative record per subject — the dedup + cohort
+    attribution rule for sample statistics (PR #283 review P2).
+
+    A delegation subject typically has MULTIPLE ledger rows (the
+    intent SPAWNED row + the terminal row). Sample attribution:
+
+    - the TERMINAL row (any non-SPAWNED status) decides which
+      segment the subject's settled samples belong to — the intent
+      row never double-counts the same subject in the same or any
+      other segment;
+    - a subject with no terminal row (dangling spawn / legacy
+      intent) keeps its last-seen row as authoritative.
+    """
+    authoritative: dict[Any, Any] = {}
+    for record in records:
+        subject = _subject_of(record)
+        if subject is None:
+            continue
+        status = _field(record, "status")
+        is_terminal = status is not None and str(status) != "SPAWNED"
+        if subject not in authoritative or is_terminal:
+            authoritative[subject] = record
+    return authoritative
+
+
 def _segment_value(
     records: list[Any],
     samples_by_subject: Mapping[Any, list[dict[str, Any]]] | None,
+    authoritative: Mapping[Any, Any],
 ) -> dict[str, Any]:
     """One segment's descriptive value — counts, optional stats, NEVER
-    an effect/significance claim."""
+    an effect/significance claim.
+
+    Sample stats are counted once per DISTINCT subject, and only via
+    the subject's authoritative (terminal) record — a subject's
+    intent + terminal rows never double-count its samples, and a
+    subject whose intent and terminal rows fall in different
+    segments is attributed to the terminal row's segment.
+    """
     samples: list[dict[str, Any]] = []
     if samples_by_subject:
+        seen_subjects: set[Any] = set()
         for record in records:
-            samples.extend(samples_by_subject.get(_subject_of(record), []))
+            subject = _subject_of(record)
+            if subject is None or subject in seen_subjects:
+                continue
+            if authoritative.get(subject) is not record:
+                continue  # intent row: the terminal row carries samples
+            seen_subjects.add(subject)
+            samples.extend(samples_by_subject.get(subject, []))
     value: dict[str, Any] = {
         "n_records": len(records),
         "n_samples": len(samples),
@@ -152,9 +195,13 @@ def build_segmented_retro_report(
     settled forecast samples keyed by delegation ``subject_id`` —
     each sample dict carries the settled-row shape consumed by the
     #269 regime stats (selected_outcome / outcome / brier_score /
-    p_calibrated).
+    p_calibrated). Samples are counted ONCE per distinct subject and
+    attributed by the subject's TERMINAL row (see
+    ``_authoritative_records``) — intent + terminal rows of the same
+    subject never double-count.
     """
     materialized = list(records)
+    authoritative = _authoritative_records(materialized)
     by_treatment: dict[str, list[Any]] = {t: [] for t in TREATMENTS}
     by_league: dict[str, list[Any]] = {}
     by_scenario: dict[str, list[Any]] = {}
@@ -167,15 +214,15 @@ def build_segmented_retro_report(
 
     dimensions: dict[str, Any] = {
         "treatment": {
-            treatment: _segment_value(rows, samples_by_subject)
+            treatment: _segment_value(rows, samples_by_subject, authoritative)
             for treatment, rows in by_treatment.items()
         },
         "league": {
-            league: _segment_value(rows, samples_by_subject)
+            league: _segment_value(rows, samples_by_subject, authoritative)
             for league, rows in sorted(by_league.items())
         },
         "scenario": {
-            key: _segment_value(rows, samples_by_subject)
+            key: _segment_value(rows, samples_by_subject, authoritative)
             for key, rows in sorted(by_scenario.items())
         },
     }
