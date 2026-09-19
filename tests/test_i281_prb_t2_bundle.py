@@ -70,12 +70,17 @@ def _sidecars(runs, *, poisoned: bool = False) -> None:
     )
 
 
-def _forecast(lineage: str, *, p: str = "0.45") -> bytes:
+def _forecast(
+    lineage: str,
+    *,
+    p: str = "0.45",
+    decision_at: str = "2026-09-19T10:00:00+00:00",
+) -> bytes:
     return json.dumps(
         {
             "market_id": MARKET,
             "snapshot_id": 7,
-            "decision_at": "2026-09-19T10:00:00+00:00",
+            "decision_at": decision_at,
             "lineage_key": lineage,
             "p_raw": {"home": p, "draw": "0.30", "away": "0.25"},
             "p_calibrated": {"home": p, "draw": "0.30", "away": "0.25"},
@@ -516,3 +521,297 @@ def test_finalize_t2_run_survives_capture_import_failure(
         plan_path=tmp_path / "runs" / "plan.json",
     ) is None
     assert "trader.replay.pipeline_hooks" in sys.modules
+
+
+# ── #284 review regressions ────────────────────────────────────────
+
+
+def test_p22_attempt_ordinal_compares_numerically(tmp_path):
+    """attempt-10 must beat attempt-2 (never a lexicographic sort)."""
+    runs = tmp_path / "runs"
+    for n, prompt in ((2, "attempt two"), (10, "attempt ten")):
+        persist_t2_dispatch_capture(
+            runs_dir=runs,
+            run_id="occ-a",
+            workflow_id="wf",
+            market_id=MARKET,
+            attempt=n,
+            prompt=prompt,
+            command="tick",
+            scheduled_for="2026-09-19T10:00:00+00:00",
+            lease_expires_at="2026-09-19T10:30:00+00:00",
+        )
+    resolved = resolve_t2_producer_request(runs, market_id=MARKET)
+    assert resolved is not None and resolved[0] == b"attempt ten"
+
+
+def test_p22_cross_run_latest_by_recorded_at_not_run_name(tmp_path):
+    """The cross-run winner is the LATEST claim (recorded_at), never
+    the lexicographically-largest run name — another run's claim for
+    the same market must not be bound."""
+    runs = tmp_path / "runs"
+    persist_t2_dispatch_capture(  # later claim, lexicographically SMALLER run
+        runs_dir=runs,
+        run_id="aaa-early-name",
+        workflow_id="wf",
+        market_id=MARKET,
+        attempt=1,
+        prompt="newest claim",
+        command="tick",
+        scheduled_for="2026-09-19T10:00:00+00:00",
+        lease_expires_at="2026-09-19T10:30:00+00:00",
+    )
+    persist_t2_dispatch_capture(  # older claim, lexicographically larger run
+        runs_dir=runs,
+        run_id="zzz-late-name",
+        workflow_id="wf",
+        market_id=MARKET,
+        attempt=1,
+        prompt="older claim",
+        command="tick",
+        scheduled_for="2026-09-19T09:00:00+00:00",
+        lease_expires_at="2026-09-19T09:30:00+00:00",
+    )
+    _set_recorded_at(runs, "aaa-early-name", MARKET, "2026-09-19T10:05:00Z")
+    _set_recorded_at(runs, "zzz-late-name", MARKET, "2026-09-19T09:05:00Z")
+    resolved = resolve_t2_producer_request(runs, market_id=MARKET)
+    assert resolved is not None and resolved[0] == b"newest claim"
+    # run_id narrowing: a caller that knows its occurrence run only
+    # ever resolves that run's claim
+    narrowed = resolve_t2_producer_request(
+        runs, market_id=MARKET, run_id="zzz-late-name"
+    )
+    assert narrowed is not None and narrowed[0] == b"older claim"
+
+
+def _set_recorded_at(runs, run_id, market, stamp):
+    """Pin a claim sidecar's identity recorded_at (deterministic
+    cross-run ordering even when both claims persist in the same
+    test instant)."""
+    ident = (
+        runs / "capture" / run_id / "t2-dispatch" / market / "attempt-1"
+    ) / "identity.json"
+    payload = json.loads(ident.read_text("utf-8"))
+    payload["recorded_at"] = stamp
+    ident.write_text(json.dumps(payload), "utf-8")
+
+
+def test_p23_next_t2_bundle_attempt_reuse_and_advance(tmp_path):
+    from trader.replay.pipeline_hooks import next_t2_bundle_attempt
+
+    store = tmp_path / "store"
+    store.mkdir()
+    lineage = "l-p23"
+    # empty store → attempt 1
+    assert (
+        next_t2_bundle_attempt(
+            store, market_id=MARKET, lineage_key=lineage
+        )
+        == 1
+    )
+    # publish occurrence 1 (same decision_at as the retry below)
+    assert (
+        _call(tmp_path, store, lineage=lineage, p="0.45") is True
+    )
+    # idempotent retry (same decision_at) → reuse attempt 1
+    assert (
+        next_t2_bundle_attempt(
+            store,
+            market_id=MARKET,
+            lineage_key=lineage,
+            decision_at="2026-09-19T10:00:00+00:00",
+        )
+        == 1
+    )
+    # a SECOND review (new decision_at → new evidence) → attempt 2
+    assert (
+        next_t2_bundle_attempt(
+            store,
+            market_id=MARKET,
+            lineage_key=lineage,
+            decision_at="2026-09-19T11:30:00+00:00",
+        )
+        == 2
+    )
+
+
+def test_p23_second_recheck_keeps_both_bundles(tmp_path):
+    """A second T-2 review of the same run+market publishes its OWN
+    bundle (a2) instead of dying on the attempt-1 BundleConflict."""
+    from trader.replay.pipeline_hooks import next_t2_bundle_attempt
+
+    store = tmp_path / "store"
+    store.mkdir()
+    lineage = "l-p23b"
+    assert _call(tmp_path / "trees", store, lineage=lineage, p="0.45") is True
+    attempt2 = next_t2_bundle_attempt(
+        store,
+        market_id=MARKET,
+        lineage_key=lineage,
+        decision_at="2026-09-19T11:30:00+00:00",  # a NEW occurrence
+    )
+    assert attempt2 == 2
+    second_at = "2026-09-19T11:30:00+00:00"
+    ok = capture_v2_t2_decision_bundle(
+        store_root=store,
+        runs_dir=tmp_path / "trees" / "runs",
+        research_run_id=RUN,
+        market_id=MARKET,
+        lineage_key=lineage,
+        attempt=attempt2,
+        decision_at=second_at,
+        decision_cutoff="2026-09-19T12:00:00+00:00",
+        research_regime="B",
+        repo_sha=SHA,
+        candidate_key="m001",
+        research_json=b'{"market_id": "m-t2-001"}',
+        forecast_payload=_forecast(
+            lineage, p="0.47", decision_at=second_at
+        ),
+        counterfactual_rows=_cf_rows(lineage, p="0.47"),
+        market_snapshot=_market_snapshot(),
+        snapshot_id=7,
+        config_bytes=b'{"phase": "T2"}',
+        strategy_bytes=b'{"strategy": "football_1x2_bounded_loss"}',
+        sizing_bytes=b'{"size": "0"}',
+        risk_snapshot_bytes=b'{"equity": null}',
+        calibration_version="none:t2-revision",
+        research_schema_bytes=b'{"type": "object"}',
+        t2_revision_evidence=b'{"kind": "t2_probability_revision", "n": 2}',
+        t2_strategy_plan_bytes=b'{"phase": "T2"}',
+    )
+    assert ok is True
+    bundles = sorted(
+        (store / "replay-bundles").iterdir(),
+        key=lambda d: d.name,
+    )
+    assert len(bundles) == 2
+    assert bundles[0].name.endswith("-a1")
+    assert bundles[1].name.endswith("-a2")
+    assert read_capture_failures(tmp_path / "trees" / "runs", RUN) == []
+
+
+def test_p21_early_exit_retry_recaptures_lost_bundle(
+    tmp_path, storage, monkeypatch
+):
+    """P2-1: a crash after the plan write but before capture must not
+    silently lose the bundle — the idempotent early-exit retries the
+    capture and republishes it (byte-identical, attempt 1)."""
+    runs, run_id, result = _t2_flow(tmp_path, storage, monkeypatch)
+    store = tmp_path / "data" / "replay-bundles"
+    bundles = list(store.iterdir())
+    assert len(bundles) == 1
+    import shutil
+
+    shutil.rmtree(bundles[0])  # simulate the crash-lost bundle
+    from trader.daily import finalize_t2_run as _finalize
+
+    retry = _finalize(
+        storage,
+        _config(),
+        runs,
+        run_id,
+        NOW + timedelta(hours=4),
+        lambda sid, now: _preflight(sid, now),
+        candidate_key="m001",
+    )
+    assert retry.plan.phase == "T2"  # early-exit still returns the plan
+    republished = list(store.iterdir())
+    assert len(republished) == 1  # bundle recaptured, exactly once
+    manifest = json.loads(
+        (republished[0] / "manifest.json").read_text("utf-8")
+    )
+    assert manifest["lineage_key"] == f"{run_id}:m1:t2"
+    assert read_capture_failures(runs, run_id) == []
+
+
+def test_p31_poisoned_sidecar_journals_conflict_once(tmp_path):
+    """P3-1: the poison marker is journaled exactly ONCE (the inner
+    _bind_sidecar_evidence choke-point), never duplicated."""
+    store, runs = tmp_path / "store", tmp_path / "trees"
+    store.mkdir()
+    assert _call(runs, store, poisoned=True) is False
+    entries = [
+        r
+        for r in read_capture_failures(runs / "runs", RUN)
+        if r["reason_code"] == "dispatch_capture_conflict"
+    ]
+    assert len(entries) == 1
+
+
+def test_p32_public_t2_evidence_entry(tmp_path):
+    """P3-2: DecisionTimeCapture.capture_t2_evidence is the public
+    typed entry (no private _put from the wiring layer); non-T2
+    paths are refused with a recorded reason."""
+    from trader.replay.capture import DecisionTimeCapture
+    from trader.replay.contract import BundleStore
+
+    cap = DecisionTimeCapture(
+        store=BundleStore(tmp_path / "store"),
+        market_id=MARKET,
+        phase="T2",
+        lineage_key="l-p32",
+        decision_at="2026-09-19T10:00:00+00:00",
+        decision_cutoff="2026-09-19T12:00:00+00:00",
+        research_regime="B",
+        repo_sha=SHA,
+    )
+    assert cap.capture_t2_evidence("inputs/t2-revision-evidence.json", b"x")
+    assert cap.capture_t2_evidence(
+        "inputs/t2-revision-evidence.json", b"x"
+    )  # idempotent
+    assert not cap.capture_t2_evidence("inputs/other.bin", b"x")
+    assert any(
+        p.reason_code == "evidence_binding_failed"
+        for p in cap._problems  # noqa: SLF001 — white-box assertion
+    )
+
+
+def test_p33_missing_t2_claim_sidecar_has_own_reason_code(tmp_path):
+    """P3-3: a missing t2-dispatch CLAIM sidecar journals the distinct
+    t2_dispatch_capture_dir_not_found (detail names the source), kept
+    apart from the T24 dispatch_capture_dir_not_found."""
+    store, runs = tmp_path / "store", tmp_path / "trees"
+    store.mkdir()
+    # T24 sidecar present, but NO t2-dispatch claim sidecar
+    _sidecars(runs / "runs")
+    t2dir = runs / "runs" / "capture" / "occ-1" / "t2-dispatch"
+    import shutil
+
+    shutil.rmtree(t2dir)
+    ok = capture_v2_t2_decision_bundle(
+        store_root=store,
+        runs_dir=runs / "runs",
+        research_run_id=RUN,
+        market_id=MARKET,
+        lineage_key="l-p33",
+        decision_at="2026-09-19T10:00:00+00:00",
+        decision_cutoff="2026-09-19T12:00:00+00:00",
+        research_regime="B",
+        repo_sha=SHA,
+        candidate_key="m001",
+        research_json=b'{"market_id": "m-t2-001"}',
+        forecast_payload=_forecast("l-p33"),
+        counterfactual_rows=_cf_rows("l-p33"),
+        market_snapshot=_market_snapshot(),
+        snapshot_id=7,
+        config_bytes=b'{"phase": "T2"}',
+        strategy_bytes=b'{"strategy": "football_1x2_bounded_loss"}',
+        sizing_bytes=b'{"size": "0"}',
+        risk_snapshot_bytes=b'{"equity": null}',
+        calibration_version="none:t2-revision",
+        research_schema_bytes=b'{"type": "object"}',
+        t2_revision_evidence=b'{"kind": "t2_probability_revision"}',
+        t2_strategy_plan_bytes=b'{"phase": "T2"}',
+    )
+    assert ok is False
+    entries = read_capture_failures(runs / "runs", RUN)
+    codes = {r["reason_code"] for r in entries}
+    assert "t2_dispatch_capture_dir_not_found" in codes
+    assert "dispatch_capture_dir_not_found" not in codes  # T24 was there
+    detail = next(
+        r["detail"]
+        for r in entries
+        if r["reason_code"] == "t2_dispatch_capture_dir_not_found"
+    )
+    assert "t2-dispatch claim sidecar" in detail

@@ -258,6 +258,22 @@ class DecisionTimeCapture:
         self._files[path] = data
         return True
 
+    def capture_t2_evidence(self, path: str, data: bytes) -> bool:
+        """Bind a T-2 phase evidence artifact (#281 PR-B; #284 P3-2).
+
+        Public typed entry for the T-2 wiring layer: producer-request
+        bytes, producer-request identity and probability-revision
+        evidence land under ``inputs/t2-*`` — callers no longer touch
+        the private ``_put``.
+        """
+        if not path.startswith("inputs/t2-"):
+            self._record(
+                "evidence_binding_failed",
+                f"capture_t2_evidence path outside inputs/t2-*: {path!r}",
+            )
+            return False
+        return self._put(path, data)
+
     def capture_envelope(self, envelope_bytes: bytes) -> bool:
         """Exact producer envelope bytes (pre-dispatch)."""
         if not self._put("inputs/producer-envelope.bin", envelope_bytes):

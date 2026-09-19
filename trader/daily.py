@@ -883,6 +883,32 @@ def finalize_t2_run(
             plan = DailyStrategyPlan.model_validate_json(
                 plan_json.read_text(encoding="utf-8")
             )
+            # #284 review P2-1: the idempotent early-exit must still
+            # attempt the decision-bundle capture ONCE — a crash after
+            # the plan write but before capture would otherwise
+            # silently lose the bundle on retry. Reusing the plan's
+            # own created_at keeps the retry byte-identical (the
+            # write-once store republishes idempotently); every
+            # failure mode stays fail-open (journal only).
+            try:
+                _capture_t2_decision_bundles(
+                    storage=storage,
+                    runs_dir=Path(runs_dir),
+                    daily_run_dir=daily_run_dir,
+                    run_dir=run_dir,
+                    research_folder="research",
+                    manifest=manifest,
+                    decisions=plan.candidates,
+                    now=plan.created_at,
+                    plan_path=plan_json,
+                )
+            except Exception:  # noqa: BLE001 — capture never blocks
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    "T-2 decision bundle retry-capture failed "
+                    "(idempotent early-exit; fail-open)"
+                )
             return T2FinalizeResult(
                 run_id=run_id,
                 run_dir=run_dir,
@@ -1013,6 +1039,7 @@ def _capture_t2_decision_bundles(
     try:
         from trader.replay.pipeline_hooks import (
             capture_v2_t2_decision_bundle,
+            next_t2_bundle_attempt,
         )
         from trader.research_v2 import (
             current_research_v2_json_schema,
@@ -1088,6 +1115,16 @@ def _capture_t2_decision_bundles(
                 spread[o] = str(ask - bid)
             zero = {"home": "0", "draw": "0", "away": "0"}
             lineage_key = f"{manifest.run_id}:{candidate.market_id}:t2"
+            # #284 review P2-3: a second T-2 recheck of the same
+            # run+market must leave its OWN bundle (the lineage stays
+            # the stable T24-compatible key; the attempt ordinal
+            # separates occurrences, and an idempotent retry of the
+            # same occurrence reuses its attempt → identical bytes).
+            bundle_attempt = next_t2_bundle_attempt(
+                market_id=candidate.market_id,
+                lineage_key=lineage_key,
+                decision_at=decision_at,
+            )
             cf_rows = [
                 {
                     "outcome": o,
@@ -1140,6 +1177,7 @@ def _capture_t2_decision_bundles(
                 research_run_id=research_run_id,
                 market_id=candidate.market_id,
                 lineage_key=lineage_key,
+                attempt=bundle_attempt,
                 decision_at=decision_at,
                 decision_cutoff=(
                     candidate.kickoff_utc.isoformat()

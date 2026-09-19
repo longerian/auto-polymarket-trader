@@ -52,6 +52,7 @@ import fcntl
 import json
 import logging
 import os
+import re
 import shutil
 import uuid
 from collections.abc import Iterator
@@ -64,6 +65,7 @@ from trader.replay.capture import (
     _BUNDLE_ID_SANITIZE,
     DecisionTimeCapture,
     append_settlement_label,
+    derive_bundle_id,
 )
 from trader.replay.contract import BundleStore, sha256_bytes
 from trader.replay.readiness import (
@@ -77,6 +79,7 @@ from trader.replay.readiness import (
     RAW_PRODUCER_RESPONSE_DEGRADED,
     RETRIEVAL_CAPTURE_DEGRADED,
     RETRIEVAL_CAPTURE_FAILED,
+    T2_DISPATCH_CAPTURE_DIR_NOT_FOUND,
 )
 
 logger = logging.getLogger(__name__)
@@ -100,6 +103,10 @@ CAPTURE_DIRNAME = "capture"
 #: R2 P0). Its presence makes the sidecar unusable as bundle
 #: evidence: the resolver refuses to publish a bundle from it.
 CONFLICT_MARKER_NAME = "conflict.json"
+
+#: ``attempt-<n>`` claim-sidecar directory name (``n`` numeric).
+#: Numeric ordinals, never lexicographic comparisons (#284 P2-2).
+_T2_ATTEMPT_DIR_RE = re.compile(r"^attempt-(\d+)$")
 
 #: Per-attempt sidecar lock file (#249 R3 P0). The resolver's
 #: "confirm-no-conflict → read → finalize" and every conflict
@@ -2348,40 +2355,61 @@ def resolve_t2_producer_request(
     runs_dir: str | Path | None = None,
     *,
     market_id: str,
+    run_id: str | None = None,
 ) -> tuple[bytes, bytes] | None:
     """Resolve the LATEST T-2 dispatcher claim sidecar for a market.
 
     #281 PR-B (G1): the T-2 escalation's producer request evidence is
     the write-once ``t2-dispatch`` claim sidecar
     (``persist_t2_dispatch_capture``). This read-only resolver picks
-    the highest ``(run_id, attempt-N)`` sidecar holding
-    ``prompt-message.bin`` and returns ``(prompt_bytes,
-    identity_bytes)``; ``None`` when no claim sidecar exists. Never
-    raises (evidence resolution is fail-open).
+    the latest claim sidecar holding ``prompt-message.bin`` and
+    returns ``(prompt_bytes, identity_bytes)``; ``None`` when no
+    claim sidecar exists. Never raises (evidence resolution is
+    fail-open).
+
+    Selection (#284 review P2-2): attempt ordinals compare
+    NUMERICALLY (``attempt-10`` beats ``attempt-2`` — never a
+    lexicographic ``attempt-N`` string sort), candidates narrow to
+    ``run_id`` when given, and the cross-run winner is the claim
+    with the latest ``recorded_at`` identity stamp (falling back to
+    the run name) — the most recent authorization actually granted
+    for this market, never another run's claim picked by name sort.
     """
     try:
         root = Path(runs_dir) if runs_dir else _default_runs_dir()
         base = root / CAPTURE_DIRNAME
         if not base.is_dir():
             return None
-        latest: tuple[str, Path] | None = None
+        best: tuple[tuple[str, str, int], Path] | None = None
         for run_cand in base.iterdir():
             if not run_cand.is_dir():
                 continue
+            if run_id is not None and run_cand.name != run_id:
+                continue  # narrowed to one occurrence run (#284 P2-2)
             mdir = run_cand / "t2-dispatch" / market_id
             if not mdir.is_dir():
                 continue
             for att in mdir.iterdir():
-                if not att.is_dir():
+                m = _T2_ATTEMPT_DIR_RE.match(att.name)
+                if m is None or not att.is_dir():
                     continue
                 if not (att / "prompt-message.bin").is_file():
                     continue
-                key = f"{run_cand.name}/{att.name}"
-                if latest is None or key > latest[0]:
-                    latest = (key, att)
-        if latest is None:
+                recorded = ""
+                try:
+                    recorded = str(
+                        json.loads(
+                            (att / "identity.json").read_bytes()
+                        ).get("recorded_at", "")
+                    )
+                except (OSError, ValueError):
+                    recorded = ""
+                key = (recorded, run_cand.name, int(m.group(1)))
+                if best is None or key > best[0]:
+                    best = (key, att)
+        if best is None:
             return None
-        att = latest[1]
+        att = best[1]
         prompt = (att / "prompt-message.bin").read_bytes()
         ident_p = att / "identity.json"
         ident = ident_p.read_bytes() if ident_p.is_file() else b"{}"
@@ -2392,6 +2420,56 @@ def resolve_t2_producer_request(
             market_id,
         )
         return None
+
+
+def next_t2_bundle_attempt(
+    store_root: str | Path | None = None,
+    *,
+    market_id: str,
+    lineage_key: str,
+    decision_at: str | None = None,
+) -> int:
+    """First reusable-or-free T-2 bundle attempt ordinal (#284 P2-3).
+
+    The T-2 lineage (``{run}:{market}:t2``) may legitimately fire
+    more than once (a second T-2 recheck of the same run+market must
+    leave its own evidence — one write-once bundle per occurrence,
+    never a ``BundleConflictError`` that journals away the new
+    evidence). Returns the first attempt ``N >= 1`` whose bundle dir
+    is absent, or — when ``decision_at`` matches an existing
+    occurrence's manifest — that attempt (an idempotent retry of the
+    SAME occurrence republishes identical bytes). Fail-open: any
+    error degrades to ``1`` (the caller's write-once fence still
+    arbitrates races).
+    """
+    try:
+        store = BundleStore(
+            Path(store_root) if store_root else _REPO_ROOT / "data"
+        )
+        for attempt in range(1, 1000):
+            d = store.bundle_dir(
+                derive_bundle_id(
+                    phase="T2",
+                    market_id=market_id,
+                    lineage_key=lineage_key,
+                    attempt=attempt,
+                )
+            )
+            if not d.is_dir():
+                return attempt
+            if decision_at is not None:
+                try:
+                    manifest = json.loads(
+                        (d / "manifest.json").read_bytes()
+                    )
+                    if manifest.get("decision_at") == decision_at:
+                        return attempt  # same occurrence: idempotent
+                except (OSError, ValueError):
+                    pass  # unreadable manifest: keep scanning
+        return 1000
+    except Exception:  # noqa: BLE001 — attempt selection is fail-open
+        logger.exception("next_t2_bundle_attempt failed (fail-open)")
+        return 1
 
 
 def capture_v2_t2_decision_bundle(
@@ -2495,16 +2573,10 @@ def capture_v2_t2_decision_bundle(
                 )
         else:
             with sidecar_exclusive_lock(rd):
+                # poison check happens INSIDE _bind_sidecar_evidence
+                # (single choke-point; #284 P3-1 removed the outer
+                # duplicate journal entry)
                 _bind_sidecar_evidence(cap, rd)
-                if _conflict_marker_present(rd):
-                    cap.record_problem(
-                        DISPATCH_CAPTURE_CONFLICT,
-                        (
-                            f"dispatch capture sidecar {rd} is POISONED "
-                            f"({CONFLICT_MARKER_NAME}); refusing to "
-                            "publish the T-2 bundle (#249 R2 P0)"
-                        ),
-                    )
         # ---- T-2 producer request (t2-dispatch claim sidecar) ----
         request = t2_producer_request_bytes
         request_ident = t2_producer_request_identity
@@ -2515,26 +2587,28 @@ def capture_v2_t2_decision_bundle(
             if resolved is not None:
                 request, request_ident = resolved
         if request is not None:
-            cap._put(  # noqa: SLF001 — wiring layer, same package family
+            cap.capture_t2_evidence(
                 "inputs/t2-producer-request.bin", request
             )
             if request_ident:
-                cap._put(  # noqa: SLF001 — wiring layer, same package family
+                cap.capture_t2_evidence(
                     "inputs/t2-producer-request-identity.json",
                     request_ident,
                 )
         else:
             cap.record_problem(
-                DISPATCH_CAPTURE_DIR_NOT_FOUND,
+                T2_DISPATCH_CAPTURE_DIR_NOT_FOUND,
                 (
                     "no t2-dispatch claim sidecar for market "
                     f"{market_id!r} — T-2 producer request evidence "
-                    "missing (bundle degrades; never guessed)"
+                    "missing (source: t2-dispatch claim sidecar, "
+                    "distinct from the T24 dispatch capture sidecar; "
+                    "bundle degrades; never guessed)"
                 ),
             )
         # ---- T-2 revision evidence + plan slice --------------------
         if t2_revision_evidence is not None:
-            cap._put(  # noqa: SLF001 — wiring layer, same package family
+            cap.capture_t2_evidence(
                 "inputs/t2-revision-evidence.json", t2_revision_evidence
             )
         if t2_strategy_plan_bytes is not None:
