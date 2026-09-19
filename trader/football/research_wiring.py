@@ -138,7 +138,8 @@ def resolve_fixture_for_candidate(
     if not rows:
         raise LookupError(
             "fixture_unresolved: no warehouse fixture for "
-            f"{home_id} vs {away_id}"
+            f"{home_id} vs {away_id} "
+            f"(raw: {candidate.home_team!r} vs {candidate.away_team!r})"
         )
     kickoff = candidate.kickoff_utc
     if not isinstance(kickoff, datetime):
@@ -159,12 +160,14 @@ def resolve_fixture_for_candidate(
     if not matches:
         raise LookupError(
             "fixture_unresolved: no kickoff revision within the match "
-            f"window for {home_id} vs {away_id}"
+            f"window for {home_id} vs {away_id} "
+            f"(raw: {candidate.home_team!r} vs {candidate.away_team!r})"
         )
     if len(matches) > 1:
         raise ValueError(
             f"fixture_ambiguous: {len(matches)} fixtures match "
-            f"{home_id} vs {away_id} near {kickoff.isoformat()}"
+            f"{home_id} vs {away_id} near {kickoff.isoformat()} "
+            f"(raw: {candidate.home_team!r} vs {candidate.away_team!r})"
         )
     return matches[0]
 
@@ -195,20 +198,30 @@ def build_candidate_feature_snapshot(
     try:
         fixture_id = resolve_fixture_for_candidate(warehouse, candidate)
     except LookupError as exc:
-        return _failed(str(exc).split(":", 1)[0] or "fixture_unresolved")
+        return _failed(
+            str(exc).split(":", 1)[0] or "fixture_unresolved",
+            exc=exc,
+            candidate=candidate,
+        )
     except ValueError as exc:
-        return _failed(str(exc).split(":", 1)[0] or "fixture_ambiguous")
+        return _failed(
+            str(exc).split(":", 1)[0] or "fixture_ambiguous",
+            exc=exc,
+            candidate=candidate,
+        )
     try:
         payload = build_feature_snapshot_v1(
             warehouse, fixture_id=fixture_id, decision_at=decision_at
         )
         persist_feature_snapshot_v1(warehouse, payload, now=decision_at)
-    except UnknownFixtureError:
-        return _failed("unknown_fixture")
-    except FeatureSnapshotDriftError:
-        return _failed("snapshot_drift")
+    except UnknownFixtureError as exc:
+        return _failed("unknown_fixture", exc=exc, candidate=candidate)
+    except FeatureSnapshotDriftError as exc:
+        return _failed("snapshot_drift", exc=exc, candidate=candidate)
     except Exception as exc:  # noqa: BLE001 — fail-closed, never block
-        return _failed(f"build_error:{type(exc).__name__}")
+        return _failed(
+            f"build_error:{type(exc).__name__}", exc=exc, candidate=candidate
+        )
     return {
         "status": "ok",
         "regime": RESEARCH_REGIME_B,
@@ -222,12 +235,44 @@ def build_candidate_feature_snapshot(
     }
 
 
-def _failed(reason: str) -> dict[str, Any]:
+def _failed(
+    reason: str,
+    *,
+    exc: BaseException | None = None,
+    candidate: Any = None,
+) -> dict[str, Any]:
+    """Fail-closed wiring result (issue #281 PR-A diagnostics).
+
+    Existing keys (status/regime/input_ref/feature_snapshot) keep their
+    exact pre-#281 shape; the ``detail`` block is ADDITIVE so callers
+    and tests that only read the old fields are unaffected. It carries
+    the raw market display-name pair (previously only canonical ids
+    reached the error string, and nothing at all reached the wiring
+    envelope) plus the underlying exception message — enough to triage
+    a ``fixture_unresolved`` without re-deriving the candidate.
+    """
+    detail: dict[str, Any] = {
+        # stable shape (issue #281 review P3-3): keys always present,
+        # ``None`` when the candidate/exception is unavailable — an
+        # early failure (candidate=None) still yields a triageable
+        # detail block instead of an empty dict.
+        "raw_home": None,
+        "raw_away": None,
+        "kickoff_utc": None,
+        "message": None,
+    }
+    if candidate is not None:
+        detail["raw_home"] = getattr(candidate, "home_team", None)
+        detail["raw_away"] = getattr(candidate, "away_team", None)
+        detail["kickoff_utc"] = getattr(candidate, "kickoff_utc", None)
+    if exc is not None:
+        detail["message"] = str(exc)
     return {
         "status": f"{BUILD_FAILED_PREFIX}{reason}",
         "regime": RESEARCH_REGIME_B,
         "input_ref": None,
         "feature_snapshot": None,
+        "detail": detail,
     }
 
 
