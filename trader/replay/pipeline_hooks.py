@@ -96,6 +96,16 @@ _REPO_ROOT = repo_root()
 def _default_runs_dir() -> Path:
     """Default runs tree (SSOT with the hook signatures' default)."""
     return _REPO_ROOT / "runs"
+
+
+def default_runs_dir() -> Path:
+    """Public alias of :func:`_default_runs_dir` (#281 review P3-3).
+
+    Cross-module callers (e.g. ``trader.daily``) must not reach into
+    the ``_``-private name; the private name stays for backwards
+    compatibility with intra-module call sites.
+    """
+    return _default_runs_dir()
 CAPTURE_DIRNAME = "capture"
 
 #: Poison marker written into a dispatch sidecar when the SAME

@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -1436,6 +1437,60 @@ def _run_v2_decisions(
                 "(effective model / prompt hash / config revision) "
                 "unavailable"
             )
+            # #281 PR-C (G2): the skip stays fail-closed, but the
+            # gap is now ALSO journaled durably (fail-open — a
+            # journaling failure must never block the decision
+            # loop) so the Gate-0 audit can enumerate "decision "
+            # point reached, capture impossible" lineages instead
+            # of them being invisible outside v2-decisions.json.
+            try:
+                from trader.replay.pipeline_hooks import (
+                    default_runs_dir,
+                    read_capture_failures,
+                    record_capture_failure,
+                )
+                from trader.replay.readiness import PROVENANCE_MISSING_SKIPPED
+
+                journal_runs_dir = runs_dir or default_runs_dir()
+                lineage_key = f"{manifest.run_id}:{candidate.market_id}"
+                # #281 review P3-1: a same-run crash-rerun must not
+                # APPEND duplicate provenance_missing_skipped records
+                # for the same lineage — same lineage_key + market +
+                # reason code already journaled → skip (read is also
+                # fail-open: inside this same try block, a read
+                # failure falls through to a write attempt, never
+                # blocks the decision loop).
+                already = read_capture_failures(
+                    journal_runs_dir, manifest.run_id
+                )
+                if not any(
+                    rec.get("reason_code") == PROVENANCE_MISSING_SKIPPED
+                    and rec.get("lineage_key") == lineage_key
+                    and rec.get("market_id") == candidate.market_id
+                    for rec in already
+                ):
+                    record_capture_failure(
+                        runs_dir=journal_runs_dir,
+                        run_id=manifest.run_id,
+                        bundle_id="unknown",
+                        lineage_key=lineage_key,
+                        market_id=candidate.market_id,
+                        reason_code=PROVENANCE_MISSING_SKIPPED,
+                        detail=(
+                            "daily V2 decision skip: no truthful provenance "
+                            f"(candidate {candidate.candidate_key}, no "
+                            "COMPLETED_VALID delegation receipt) — no "
+                            "sample persisted; journaled for Gate-0 "
+                            "visibility (#281 G2)"
+                        ),
+                    )
+            except Exception:  # noqa: BLE001 — journal write is fail-open
+                logging.getLogger(__name__).exception(
+                    "provenance-missing skip journal failed (fail-open) "
+                    "for run %s market %s",
+                    manifest.run_id,
+                    candidate.market_id,
+                )
             continue
         try:
             decision = run_v2_decision(

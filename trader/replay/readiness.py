@@ -139,6 +139,17 @@ GATE_STATE_MISSING_FOR_EXACT = "gate_state_missing_for_exact"
 #: ``detail`` notes which sidecar was missing.
 T2_DISPATCH_CAPTURE_DIR_NOT_FOUND = "t2_dispatch_capture_dir_not_found"
 
+# -- added by issue #281 PR-C (G2 skip-path visibility) ------------
+#: Journal-only: a candidate reached the daily V2 decision point
+#: but was SKIPPED because truthful provenance was unavailable
+#: (no COMPLETED_VALID delegation receipt bound to the T-24 task).
+#: The skip itself stays fail-closed (no sample without lineage);
+#: this record only makes the gap VISIBLE to the Gate-0 audit —
+#: previously the skip existed solely in ``v2-decisions.json``
+#: status text and the journal-based "decision happened, capture
+#: failed" enumeration missed it entirely (#281 G2).
+PROVENANCE_MISSING_SKIPPED = "provenance_missing_skipped"
+
 JOURNAL_REASON_CODES: frozenset[str] = frozenset(
     {
         DISPATCH_CAPTURE_DIR_NOT_FOUND,
@@ -151,6 +162,7 @@ JOURNAL_REASON_CODES: frozenset[str] = frozenset(
         RETRIEVAL_CAPTURE_DEGRADED,
         GATE_STATE_MISSING_FOR_EXACT,
         T2_DISPATCH_CAPTURE_DIR_NOT_FOUND,
+        PROVENANCE_MISSING_SKIPPED,
     }
 )
 
