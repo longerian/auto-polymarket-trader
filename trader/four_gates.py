@@ -72,6 +72,22 @@ VERDICT_UNINTERPRETABLE = "UNINTERPRETABLE_GATE0_FAILED"
 COHORT_GATE0_OK = "gate0_ok"
 COHORT_GATE0_FAILED = "gate0_failed"
 
+#: producer→provenance wiring epoch (issue #281, G4): replay-bundle
+#: capture was only wired end-to-end into the production decision path
+#: when PR #275 (PR-C3, exact-retrieval wiring, merge commit f43074e,
+#: preceded by PR #259 PR-C2 @ 52a4f59) merged on 2026-09-18. V2
+#: decisions whose decision_ts is EARLIER than this constant can never
+#: grow a verifiable replay bundle — their missing evidence is
+#: structurally unrecoverable history, not a live capture gap. They
+#: are reported as the ``pre_wiring_unrecoverable`` cohort and do NOT
+#: dilute the post-wiring accumulable sample base.
+WIRING_EPOCH = datetime.fromisoformat("2026-09-18T20:31:26+08:00")
+
+#: Gate-0 cohort label for pre-wiring (structurally unrecoverable)
+#: lineages — a segment of the gate0_failed cohort, counted separately
+#: in the audit summary (issue #281 PR-A).
+GATE0_REASON_PRE_WIRING = "pre_wiring_unrecoverable"
+
 _CAPTURE_LEVEL_RANK = {"exact": 2, "assembled_partial": 1}
 
 # -- Gate 0 ---------------------------------------------------------------
@@ -615,6 +631,13 @@ def build_v2_scorecard(
     failed_samples = [
         s for s in forecast_samples if s not in ok_samples
     ]
+    # issue #281 PR-A (G4): pre-wiring lineages are structurally
+    # unrecoverable (no bundle capture existed before the wiring
+    # epoch) — counted separately inside the gate0_failed cohort so
+    # the post-wiring accumulable base is not diluted by history that
+    # can never grow evidence.
+    pre_wiring_samples = [s for s in failed_samples if is_pre_wiring(s.decision_ts)]
+    post_wiring_gap_samples = [s for s in failed_samples if s not in pre_wiring_samples]
     favorite_hit = {s.market_id: _favorite_hit(s) for s in forecast_samples}
     favorite_cost = {
         s.market_id: max(float(s.q_mid.get(o, 0.0)) for o in OUTCOMES)
@@ -648,6 +671,25 @@ def build_v2_scorecard(
         {m: gate0_records.get(m, _no_evidence(m)) for m in
          {s.market_id for s in forecast_samples}}
     )
+    # issue #281: pre-wiring cohort reporting — separate count + note,
+    # accumulable base excludes the unrecoverable history.
+    pre_wiring_markets = {s.market_id for s in pre_wiring_samples}
+    summary[GATE0_REASON_PRE_WIRING] = {
+        "count": len(pre_wiring_markets),
+        "wiring_epoch": WIRING_EPOCH.isoformat(),
+        "wiring_ref": (
+            "PR #275 merge f43074e (2026-09-18), "
+            "preceded by PR #259 @ 52a4f59"
+        ),
+        "note": (
+            "decisions made before the producer→provenance wiring "
+            "epoch; bundle evidence is structurally unrecoverable and "
+            "does not dilute the post-wiring accumulable sample base"
+        ),
+    }
+    summary["accumulable_lineage_base"] = (
+        summary["lineages_audited"] - len(pre_wiring_markets)
+    )
     promotion_gate0 = (
         summary["lineages_audited"] > 0
         and summary["gate0_ok_count"] == summary["lineages_audited"]
@@ -666,6 +708,8 @@ def build_v2_scorecard(
             },
             COHORT_GATE0_FAILED: {
                 "sample_count": len(failed_samples),
+                "pre_wiring_unrecoverable_count": len(pre_wiring_samples),
+                "post_wiring_evidence_gap_count": len(post_wiring_gap_samples),
                 "gate1": failed_gate1,
                 "gate2": failed_gate2,
                 "gate3": failed_gate3,
@@ -692,6 +736,26 @@ def build_v2_scorecard(
 
 def _no_evidence(market_id: str) -> Gate0Record:
     return Gate0Record(status=GATE0_REASON_NO_EVIDENCE)
+
+
+def is_pre_wiring(decision_ts: str) -> bool:
+    """True iff the decision predates the wiring epoch (issue #281).
+
+    Boundary semantics: ``decision_ts == WIRING_EPOCH`` counts as
+    POST-wiring (a decision at exactly the merge instant had the wiring
+    available). Unparseable/missing timestamps count as post-wiring —
+    the honest default is the stricter "true gap" cohort, never a
+    silent escape into the unrecoverable bucket.
+    """
+    if not decision_ts:
+        return False
+    try:
+        parsed = datetime.fromisoformat(str(decision_ts))
+    except ValueError:
+        return False
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=WIRING_EPOCH.tzinfo)
+    return parsed < WIRING_EPOCH
 
 
 def _favorite_hit(sample: ForecastSample) -> bool:
@@ -879,6 +943,19 @@ def render_markdown(scorecards: Sequence[Mapping[str, Any]]) -> str:
                 f"snapshot build ok: {audit['snapshot_build_ok_count']}",
                 f"- failure reasons: "
                 f"{audit['failure_reason_distribution'] or '{}'}",
+            ]
+            pre = audit.get(GATE0_REASON_PRE_WIRING)
+            if pre:
+                lines += [
+                    f"- pre-wiring unrecoverable cohort: "
+                    f"**{pre['count']}** lineage(ies) decided before "
+                    f"{pre['wiring_epoch']} ({pre['wiring_ref']}) — "
+                    "structurally unrecoverable, excluded from the "
+                    f"accumulable base "
+                    f"(accumulable lineages: "
+                    f"{audit.get('accumulable_lineage_base', 'n/a')})",
+                ]
+            lines += [
                 f"- journal/bundle conflicts: "
                 f"{audit.get('journal_bundle_conflicts', 0)} "
                 "(markets with both exact-bundle evidence and capture-failure "
@@ -900,6 +977,15 @@ def render_markdown(scorecards: Sequence[Mapping[str, Any]]) -> str:
                 f"(n={blocks.get('sample_count')})",
                 "",
             ]
+            if blocks.get("pre_wiring_unrecoverable_count"):
+                lines += [
+                    f"- pre-wiring unrecoverable: "
+                    f"{blocks['pre_wiring_unrecoverable_count']}, "
+                    f"post-wiring evidence gap: "
+                    f"{blocks.get('post_wiring_evidence_gap_count', 'n/a')} "
+                    "(issue #281 — only the latter can still grow "
+                    "evidence)",
+                ]
             for gate_name in ("gate1", "gate2", "gate3"):
                 block = blocks.get(gate_name) or {}
                 lines.append(

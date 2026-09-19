@@ -44,8 +44,10 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"manchester united", "man utd", "man united",
                "manchester utd", "manchester united fc"}),
     frozenset({"manchester city", "man city", "manchester city fc"}),
-    frozenset({"newcastle united", "newcastle", "newcastle utd"}),
-    frozenset({"tottenham hotspur", "tottenham", "spurs"}),
+    frozenset({"newcastle united", "newcastle", "newcastle utd",
+               "newcastle united fc"}),
+    frozenset({"tottenham hotspur", "tottenham", "spurs",
+               "tottenham hotspur fc"}),
     frozenset({"wolverhampton wanderers", "wolves",
                "wolverhampton"}),
     frozenset({"brighton and hove albion", "brighton",
@@ -60,6 +62,13 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"crystal palace fc", "crystal palace"}),
     frozenset({"ipswich town fc", "ipswich town", "ipswich"}),
     frozenset({"aston villa fc", "aston villa"}),
+    # issue #281 PR-A (G3, add-only): variants observed in production
+    # T-24 candidates that resolve to EXISTING warehouse teams but
+    # previously fell through to team_unresolved.
+    frozenset({"everton", "everton fc"}),
+    frozenset({"bournemouth", "afc bournemouth"}),
+    frozenset({"brentford", "brentford fc"}),
+    frozenset({"leeds", "leeds united", "leeds united fc"}),
     frozenset({"sunderland afc", "sunderland"}),
     frozenset({"hull city afc", "hull city", "hull"}),
     frozenset({"coventry city fc", "coventry city", "coventry"}),
@@ -67,7 +76,8 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
                "nott m forest", "nottm forest",
                "nottingham forest fc"}),
     # -- Italy ----------------------------------------------------------------
-    frozenset({"internazionale", "inter", "inter milan"}),
+    frozenset({"internazionale", "inter", "inter milan",
+               "fc internazionale milano"}),
     frozenset({"ac milan", "milan"}),
     frozenset({"as roma", "roma"}),
     frozenset({"ss lazio", "lazio"}),
@@ -77,6 +87,16 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"ssc napoli", "napoli"}),
     frozenset({"bologna fc 1909", "bologna fc", "bologna"}),
     frozenset({"ac monza", "monza"}),
+    # issue #281 PR-A (G3, add-only): Italy variants observed in
+    # production candidates (warehouse teams that lacked a group).
+    frozenset({"fiorentina", "acf fiorentina"}),
+    frozenset({"como", "como 1907"}),
+    frozenset({"genoa", "genoa cfc"}),
+    frozenset({"torino", "torino fc"}),
+    frozenset({"udinese", "udinese calcio"}),
+    frozenset({"venezia", "venezia fc"}),
+    frozenset({"frosinone", "frosinone calcio"}),
+    frozenset({"parma", "parma calcio 1913"}),
     frozenset({"us lecce", "lecce"}),
     frozenset({"us sassuolo calcio", "sassuolo calcio", "sassuolo"}),
     # -- France ---------------------------------------------------------------
@@ -88,7 +108,15 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"as monaco", "monaco", "as monaco fc"}),
     frozenset({"lille osc", "lille"}),
     frozenset({"rc lens", "lens", "racing club de lens"}),
-    frozenset({"stade rennais fc", "rennes"}),
+    frozenset({"stade rennais fc", "rennes", "stade rennais fc 1901"}),
+    # issue #281 PR-A (G3, add-only): France variants observed in
+    # production candidates (warehouse teams that lacked a group).
+    frozenset({"auxerre", "aj auxerre"}),
+    frozenset({"lorient", "fc lorient"}),
+    frozenset({"le havre", "le havre ac"}),
+    frozenset({"angers", "angers sco"}),
+    frozenset({"nice", "ogc nice"}),
+    frozenset({"toulouse", "toulouse fc"}),
     frozenset({"stade brestois 29", "stade brestois", "brest"}),
     frozenset({"saint etienne", "st etienne",
                "as saint etienne"}),
@@ -104,7 +132,8 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"vfl wolfsburg", "wolfsburg"}),
     frozenset({"fsv mainz 05", "mainz 05", "mainz",
                "1 fsv mainz 05"}),
-    frozenset({"1899 hoffenheim", "tsg hoffenheim", "hoffenheim"}),
+    frozenset({"1899 hoffenheim", "tsg hoffenheim", "hoffenheim",
+               "tsg 1899 hoffenheim"}),
     frozenset({"fc augsburg", "augsburg"}),
     frozenset({"vfl bochum", "bochum"}),
     frozenset({"1 fc heidenheim", "fc heidenheim", "heidenheim"}),
@@ -126,6 +155,9 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"fc schalke 04", "schalke 04", "schalke"}),
     frozenset({"hertha bsc", "hertha berlin", "hertha"}),
     frozenset({"1 fc koln", "koln", "fc koln"}),
+    # issue #281 PR-A (G3, add-only): Germany variant observed in a
+    # production candidate (warehouse team lacked a group).
+    frozenset({"union berlin", "1 fc union berlin"}),
     # -- Spain ----------------------------------------------------------------
     frozenset({"real madrid", "madrid", "real madrid cf"}),
     frozenset({"atletico de madrid", "atletico madrid",
@@ -151,7 +183,7 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"rd mallorca", "mallorca"}),
     frozenset({"deportivo alaves", "alaves"}),
     frozenset({"deportivo la coruna", "deportivo", "la coruna",
-               "deportivo de la coruna"}),
+               "deportivo de la coruna", "rc deportivo a coruna"}),
     frozenset({"cagliari calcio", "cagliari"}),
     frozenset({"malaga cf", "malaga"}),
     frozenset({"levante ud", "levante"}),
