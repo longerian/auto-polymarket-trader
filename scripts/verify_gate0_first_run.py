@@ -29,7 +29,11 @@ What this script does (and never does):
          settled production run exists yet — nothing to accept);
     1  — verdict FAIL: a true readiness gap (journal-only / missing
          bundle / partial below threshold) or a journal conflict;
-    2  — operational error (unreadable DB, corrupt journal, bad args).
+    2  — operational error (unreadable DB, bad args);
+    3  — corrupt capture-failure journal (strict fail-closed read
+         refused the journal — distinct from a TRUE readiness gap
+         (#281 review P2-2) so CI can tell data damage apart from
+         a real Gate-0 gap).
 
 Usage::
 
@@ -54,6 +58,7 @@ from trader.four_gates import (
     WIRING_EPOCH,
     is_pre_wiring,
     load_v2_forecast_samples,
+    parse_decision_ts,
     scan_gate0_evidence,
 )
 from trader.replay.pipeline_hooks import (
@@ -64,6 +69,10 @@ from trader.replay.pipeline_hooks import (
 EXIT_OK = 0
 EXIT_GAP = 1
 EXIT_ERROR = 2
+#: corrupt capture-failure journal — data damage, not a true gap (#281
+#: review P2-2): the strict fail-closed journal read refused to
+#: interpret the journal, so CI must NOT report a readiness verdict.
+EXIT_CORRUPT = 3
 
 READINESS_ASSEMBLED_FULL = "assembled_full"
 READINESS_ASSEMBLED_PARTIAL = "assembled_partial"
@@ -97,6 +106,24 @@ def _run_of(lineage_key: str) -> str:
 
 def _is_canary(run_id: str) -> bool:
     return "canary" in run_id.lower()
+
+
+def _decision_sort_key(sample) -> tuple:
+    """Tz-aware first-run selection key (#281 review P3-2).
+
+    Naive string comparison of ``decision_ts`` mis-orders mixed
+    timezone suffixes ("...T03:30:00Z" < "...T11:00:00+08:00" as
+    strings even though the +08 instant is EARLIER). Parse with the
+    same tz-aware semantics as ``trader.four_gates.is_pre_wiring``
+    (naive/unparseable → ``None``); aware samples sort by true
+    instant, naive/unparseable ones sort AFTER all aware ones
+    (string fallback, deterministic) — they are already counted as
+    post-wiring by the same SSOT semantics.
+    """
+    parsed = parse_decision_ts(sample.decision_ts)
+    if parsed is None:
+        return (1, WIRING_EPOCH, str(sample.decision_ts))
+    return (0, parsed, str(sample.decision_ts))
 
 
 def verify(
@@ -133,12 +160,18 @@ def verify(
         report["verdict"] = "WAITING"
         return report
 
-    first_run = min(production, key=lambda s: s.decision_ts)
+    first_run = min(production, key=_decision_sort_key)
     run_id = _run_of(first_run.lineage_key)
     run_samples = [s for s in production if _run_of(s.lineage_key) == run_id]
     markets = sorted({s.market_id for s in run_samples})
 
-    gate0 = scan_gate0_evidence(data_dir, runs_dir)
+    # P2-1: journal evidence must be scoped to the SELECTED run —
+    # scan_gate0_evidence's per-market index aggregates journals
+    # across every run by default, so another run's (or a canary
+    # run's) capture failure for the same market would fake a
+    # journal_gap / fake a bundle∩journal conflict for THIS run's
+    # verdict. Bundle evidence stays aggregated (best capture wins).
+    gate0 = scan_gate0_evidence(data_dir, runs_dir, journal_run_ids={run_id})
     distribution: Counter[str] = Counter()
     per_market: dict[str, dict] = {}
     for market_id in markets:
@@ -154,8 +187,9 @@ def verify(
             else [],
         }
 
-    # strict (fail-closed) journal read for the selected run: a corrupt
-    # journal raises CaptureJournalError → operational error (exit 2)
+    # strict (fail-closed) journal read for the selected run: a
+    # corrupt journal raises CaptureJournalError → exit 3 (corrupt
+    # journal, distinct from operational error, #281 review P2-2)
     failures = read_capture_failures(runs_dir, run_id)
     journal_codes: Counter[str] = Counter(f["reason_code"] for f in failures)
 
@@ -247,7 +281,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     except CaptureJournalError as exc:
         print(f"error: corrupt capture-failure journal: {exc}", file=sys.stderr)
-        return EXIT_ERROR
+        return EXIT_CORRUPT
     except Exception as exc:  # noqa: BLE001 — operational failure, fail closed
         print(f"error: verification failed: {type(exc).__name__}: {exc}",
               file=sys.stderr)

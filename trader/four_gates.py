@@ -123,11 +123,26 @@ class Gate0Record:
         return self.status == GATE0_REASON_OK
 
 
-def scan_gate0_evidence(bundles_root: Path, runs_dir: Path) -> dict[str, Gate0Record]:
+def scan_gate0_evidence(
+    bundles_root: Path,
+    runs_dir: Path,
+    *,
+    journal_run_ids: set[str] | None = None,
+) -> dict[str, Gate0Record]:
     """Scan replay bundles + capture-failure journals into a per-market index.
 
     Read-only filesystem walk. Keyed by ``market_id`` (str); when several
     bundles exist for one market the best capture level wins.
+
+    ``journal_run_ids`` (#281 review P2-1): when given, ONLY the
+    capture-failure journals of those runs contribute journal
+    evidence — the per-market index aggregates journals across ALL
+    runs by default, which would let another run's (or a canary
+    run's) capture failure for the SAME market pollute a
+    single-run Gate-0 verdict with a fake ``journal_gap`` / fake
+    bundle∩journal conflict. Bundle evidence stays aggregated (best
+    capture level wins) regardless. ``None`` keeps the historical
+    aggregate-everything behavior for existing callers.
     """
     bundles_root = Path(bundles_root)
     runs_dir = Path(runs_dir)
@@ -174,6 +189,11 @@ def scan_gate0_evidence(bundles_root: Path, runs_dir: Path) -> dict[str, Gate0Re
     capture_dir = runs_dir / "capture"
     if capture_dir.is_dir():
         for failures in capture_dir.glob("*/failures.jsonl"):
+            if (
+                journal_run_ids is not None
+                and failures.parent.name not in journal_run_ids
+            ):
+                continue
             try:
                 lines = failures.read_text(encoding="utf-8").splitlines()
             except OSError:
@@ -747,6 +767,27 @@ def _no_evidence(market_id: str) -> Gate0Record:
     return Gate0Record(status=GATE0_REASON_NO_EVIDENCE)
 
 
+def parse_decision_ts(decision_ts: str | None) -> datetime | None:
+    """Parse a decision timestamp; tz-AWARE results only (#281 P3-2).
+
+    Same-source parsing as :func:`is_pre_wiring` (PR #282 review
+    semantics): naive/unparseable/missing timestamps return ``None``
+    rather than a silently offset-assumed datetime, so callers (e.g.
+    the first-run selection sort in scripts/verify_gate0_first_run)
+    never mis-order mixed timezone suffixes via naive string
+    comparison.
+    """
+    if not decision_ts:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(decision_ts))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed
+
+
 def is_pre_wiring(decision_ts: str) -> bool:
     """True iff the decision predates the wiring epoch (issue #281).
 
@@ -762,13 +803,8 @@ def is_pre_wiring(decision_ts: str) -> bool:
     the same stricter post-wiring true-gap default instead of a
     silently assumed offset.
     """
-    if not decision_ts:
-        return False
-    try:
-        parsed = datetime.fromisoformat(str(decision_ts))
-    except ValueError:
-        return False
-    if parsed.tzinfo is None:
+    parsed = parse_decision_ts(decision_ts)
+    if parsed is None:
         return False
     return parsed < WIRING_EPOCH
 

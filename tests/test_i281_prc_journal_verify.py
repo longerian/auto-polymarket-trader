@@ -386,7 +386,7 @@ def test_first_run_selection_earliest_decision(tmp_path) -> None:
     assert report["selected_run"]["settled_markets"] == 1
 
 
-def test_corrupt_journal_is_operational_error(tmp_path) -> None:
+def test_corrupt_journal_is_exit_3(tmp_path) -> None:
     _record_settled_forecast(
         tmp_path / "ledgers.db",
         market_id="m1",
@@ -397,9 +397,189 @@ def test_corrupt_journal_is_operational_error(tmp_path) -> None:
     cap = tmp_path / "runs" / "capture" / RUN
     cap.mkdir(parents=True)
     # writer lock exists (anomalous hand-built journal) but the body
-    # is corrupt → strict read refuses → operational failure (exit 2)
+    # is corrupt → strict read refuses → corrupt journal (exit 3,
+    # DISTINCT from operational error / true gap — #281 review P2-2)
     (cap / "failures.jsonl.lock").write_text("", encoding="utf-8")
     (cap / "failures.jsonl").write_text("not-json\n", encoding="utf-8")
     proc = _run_script(tmp_path)
-    assert proc.returncode == 2
+    assert proc.returncode == 3
     assert "corrupt" in proc.stderr.lower()
+    # no verdict was emitted — data damage is not a readiness result
+    assert proc.stdout.strip() == ""
+
+
+def test_operational_error_is_exit_2(tmp_path) -> None:
+    # unreadable ledgers DB → operational error (exit 2), not 3
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(PROJECT_ROOT / "scripts" / "verify_gate0_first_run.py"),
+            "--ledgers-db",
+            str(tmp_path / "missing-ledgers.db"),
+            "--runs-dir",
+            str(tmp_path / "runs"),
+            "--data-dir",
+            str(tmp_path / "data"),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=PROJECT_ROOT,
+    )
+    assert proc.returncode == 2
+    assert "ledgers DB not found" in proc.stderr
+
+
+# ── P2-1: cross-run journal pollution (#281 PR-C review) ────────────
+
+
+def test_other_run_journal_failure_does_not_pollute(tmp_path) -> None:
+    # first production run: settled + full bundle → must PASS even
+    # though a LATER production run journaled a capture failure for
+    # the SAME market (cross-run aggregation would fake a conflict)
+    later = "20260919T090000Z"
+    _record_settled_forecast(
+        tmp_path / "ledgers.db",
+        market_id="m1",
+        lineage_key=f"{RUN}:m1",
+        decision_ts=POST_WIRING,
+    )
+    _bundle(tmp_path / "data", "m1")
+    _journal_failure(tmp_path / "runs", later, "m1")
+    proc = _run_script(tmp_path)
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["verdict"] == "PASS"
+    assert report["readiness_distribution"] == {"assembled_full": 1}
+    assert report["conflict_market_count"] == 0
+
+
+def test_canary_journal_failure_does_not_pollute(tmp_path) -> None:
+    # a canary run's journal failure for the same market must not
+    # fake a journal_gap (or conflict) for the selected production run
+    _record_settled_forecast(
+        tmp_path / "ledgers.db",
+        market_id="m1",
+        lineage_key=f"{RUN}:m1",
+        decision_ts=POST_WIRING,
+    )
+    _bundle(tmp_path / "data", "m1")
+    _journal_failure(tmp_path / "runs", "canary-pr281", "m1")
+    proc = _run_script(tmp_path)
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["verdict"] == "PASS"
+    assert report["readiness_distribution"] == {"assembled_full": 1}
+    assert report["conflict_market_count"] == 0
+
+
+def test_selected_run_journal_failure_still_fails(tmp_path) -> None:
+    # the filter must not over-exclude: a failure journaled by the
+    # SELECTED run itself still yields a true conflict (FAIL)
+    _record_settled_forecast(
+        tmp_path / "ledgers.db",
+        market_id="m1",
+        lineage_key=f"{RUN}:m1",
+        decision_ts=POST_WIRING,
+    )
+    _bundle(tmp_path / "data", "m1")
+    _journal_failure(tmp_path / "runs", RUN, "m1")
+    proc = _run_script(tmp_path)
+    assert proc.returncode == 1
+    report = json.loads(proc.stdout)
+    assert report["conflict_market_count"] == 1
+    assert report["verdict"] == "FAIL"
+
+
+# ── P3-2: tz-aware first-run selection (#281 PR-C review) ───────────
+
+
+def test_first_run_selection_tz_aware(tmp_path) -> None:
+    # mixed timezone suffixes: run "a" decided 11:00+08 (=03:00Z,
+    # EARLIER instant) vs run "b" decided 03:30Z — naive string
+    # comparison picks "b" ("03:30..." < "11:00..."); tz-aware
+    # parsing must pick "a"
+    run_a = "20260919-a"
+    run_b = "20260919-b"
+    _record_settled_forecast(
+        tmp_path / "ledgers.db",
+        market_id="m1",
+        lineage_key=f"{run_a}:m1",
+        decision_ts=datetime.fromisoformat("2026-09-19T11:00:00+08:00"),
+    )
+    _record_settled_forecast(
+        tmp_path / "ledgers.db",
+        market_id="m2",
+        lineage_key=f"{run_b}:m2",
+        decision_ts=datetime.fromisoformat("2026-09-19T03:30:00+00:00"),
+    )
+    _bundle(tmp_path / "data", "m1")
+    _bundle(tmp_path / "data", "m2")
+    proc = _run_script(tmp_path)
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["selected_run"]["run_id"] == run_a
+    assert report["selected_run"]["settled_markets"] == 1
+
+
+# ── P3-1: crash-rerun journal dedupe (#281 PR-C review) ─────────────
+
+
+def test_provenance_missing_skip_dedupe_on_rerun(tmp_path, monkeypatch) -> None:
+    # simulate a crash-rerun: the same run's journal ALREADY carries
+    # the provenance_missing_skipped record for this lineage — the
+    # skip path must NOT append a duplicate (read-before-write,
+    # fail-open). Distinct lineages still append.
+    from test_issue110_r4_closeout import (
+        NOW,
+        _config,
+        _initialized_storage,
+        _preflight_ok,
+        _prepare_run,
+    )
+
+    from trader.daily import finalize_daily_run
+    from trader.replay.pipeline_hooks import (
+        read_capture_failures,
+        record_capture_failure,
+    )
+    from trader.replay.readiness import PROVENANCE_MISSING_SKIPPED
+
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    (tmp_path / "runs" / prepared.run_id / "delegations.jsonl").unlink()
+    monkeypatch.setattr(
+        "trader.daily.DEFAULT_LEDGERS_PATH", tmp_path / "ledgers.sqlite3"
+    )
+    # pre-seed: a previous attempt of THIS run already journaled the
+    # skip for market m1 (same lineage + reason + market)
+    record_capture_failure(
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        bundle_id="unknown",
+        lineage_key=f"{prepared.run_id}:m1",
+        market_id="m1",
+        reason_code=PROVENANCE_MISSING_SKIPPED,
+        detail="previous attempt of the same run (#281 P3-1 test)",
+    )
+    result = finalize_daily_run(
+        storage=storage,
+        config=_config(),
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        now=NOW,
+        preflight_strategy=_preflight_ok,
+    )
+    v2 = json.loads(
+        (result.run_dir / "v2-decisions.json").read_text(encoding="utf-8")
+    )
+    assert v2[0]["status"] == "skipped"
+    records = read_capture_failures(tmp_path / "runs", prepared.run_id)
+    matches = [
+        r
+        for r in records
+        if r["reason_code"] == PROVENANCE_MISSING_SKIPPED
+        and r["market_id"] == "m1"
+    ]
+    assert len(matches) == 1, records
+    # the seeded record is preserved (no duplicate append happened)
+    assert matches[0]["detail"] == "previous attempt of the same run (#281 P3-1 test)"
