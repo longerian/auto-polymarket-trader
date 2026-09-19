@@ -286,6 +286,70 @@ def retrieve_lesson_context(
     return wiring
 
 
+def lesson_ledger_provenance(
+    wiring: dict[str, Any] | None,
+    *,
+    competition: str | None,
+    provider_present: bool,
+    unwired_reason: str = "wiring_off",
+) -> dict[str, Any]:
+    """#270 Phase A: ledger-side treatment provenance for ONE delegation.
+
+    Stamped on EVERY delegation ledger row — flag ON and OFF alike.
+    The flag-OFF rows (``wiring=None, provider_present=False``) are
+    the durable ground truth of the future lesson-off CONTROL GROUP:
+    ``status="unavailable", reason="wiring_off"``. Injection-side
+    metadata ONLY (status / reason / injected count / canonical
+    league / exclusion counters); no lesson content, no market or
+    price material — the ledger is decision-side, not a research
+    input, but the market-blind hygiene is kept anyway.
+
+    ``unwired_reason`` lets the caller distinguish a delegation that
+    never reached the wiring stage from a plain flag-off spawn:
+    - "wiring_off" (default): flag OFF control group — provider
+      absent, wiring never attempted (the normal flag-OFF spawn);
+    - "budget_deferred": the delegation was deferred before the
+      wiring stage (budget gate) — provider presence is irrelevant;
+    - "not_wired": provider present but the wiring stage was never
+      reached for any other reason (kept for API completeness;
+      currently no call site produces it).
+    All three remain status "unavailable" → lesson_off cohort; the
+    reason breakdown in the retro report keeps them apart.
+    """
+    from trader.lessons.league_mapping import canonical_league
+
+    provenance: dict[str, Any] = {
+        "lesson_context_status": STATUS_UNAVAILABLE,
+        "lesson_context_reason": None,
+        "lesson_injected_count": 0,
+        "lesson_league_canonical": canonical_league(competition),
+        "lesson_excluded": {},
+    }
+    if wiring is None:
+        # caller-controlled reason — the caller knows WHY the wiring
+        # stage produced nothing (flag off / deferred / never wired);
+        # "not_wired" is only produced when a caller passes it.
+        provenance["lesson_context_reason"] = unwired_reason
+        return provenance
+    status = wiring.get("status", "unknown")
+    provenance["lesson_context_status"] = status
+    if wiring.get("reason"):
+        provenance["lesson_context_reason"] = str(wiring["reason"])
+    lessons = wiring.get("lessons") or []
+    provenance["lesson_injected_count"] = (
+        len(lessons) if status == "ok" else 0
+    )
+    if wiring.get("league_canonical") is not None:
+        provenance["lesson_league_canonical"] = wiring.get(
+            "league_canonical"
+        )
+    excluded = wiring.get("excluded") or {}
+    provenance["lesson_excluded"] = {
+        str(key): int(value) for key, value in excluded.items()
+    }
+    return provenance
+
+
 def attach_lesson_context(
     envelope: dict[str, Any], wiring: dict[str, Any] | None
 ) -> None:
@@ -320,6 +384,7 @@ __all__ = [
     "MAX_INJECTED_LESSONS",
     "STATUS_UNAVAILABLE",
     "attach_lesson_context",
+    "lesson_ledger_provenance",
     "project_lesson_market_blind",
     "retrieve_lesson_context",
     "statement_is_market_blind",

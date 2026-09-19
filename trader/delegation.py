@@ -254,6 +254,24 @@ class DelegationRecord(BaseModel):
     # #126 Phase D fail-closed audit: "ok" | "build_failed:<reason>"
     # | None (flag OFF / pre-wiring). Never blocks the delegation.
     feature_snapshot_status: str | None = None
+    # #270 Phase A: lesson-wiring TREATMENT provenance — stamped on
+    # EVERY row (flag ON and OFF alike) so the retro segmentation
+    # (#270) has a durable control-group ground truth. Injection-side
+    # metadata ONLY (status / reason / injected count / canonical
+    # league / exclusion counters) — never market-price material.
+    # ``None`` = pre-#270 rows.
+    lesson_context_status: str | None = None
+    # "wiring_off" (flag OFF control group; provider absent) |
+    # "budget_deferred" (deferred before wiring; either flag state) |
+    # "not_wired" (provider present, wiring never reached) |
+    # "registry_missing" | "no_injectable_lessons" |
+    # "registry_error:*" | "provider_error"
+    lesson_context_reason: str | None = None
+    lesson_injected_count: int | None = None
+    lesson_league_canonical: str | None = None
+    # exclusion counters (refuted / market_content / league /
+    # superseded) from the injection-side retrieval wiring.
+    lesson_excluded: dict[str, int] | None = None
 
     @model_validator(mode="after")
     def reject_secret_like_content(self) -> DelegationRecord:
