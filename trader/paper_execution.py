@@ -133,9 +133,15 @@ def existing_paper_orders_for_market_phase(
     )
     params: list[Any] = [market_id, decision_phase]
     if exclude_generation is not None:
+        # NULL-safe (issue #296 P2): a row whose payload carries NO
+        # generation is NOT excludable — `json_extract(...) IS NOT ?`
+        # evaluates to NULL for a NULL generation and silently DROPPED
+        # the row, leaking it past the duplicate gate. Fail-closed: an
+        # unknown/missing generation counts toward the gate; only a
+        # row explicitly tagged with the excluded generation is dropped.
         sql += (
-            " AND json_extract(o.payload_json, '$.generation')"
-            " IS NOT ?"
+            " AND COALESCE(json_extract(o.payload_json, '$.generation'),"
+            " '') <> ?"
         )
         params.append(exclude_generation)
     return storage.conn.execute(sql, params).fetchall()

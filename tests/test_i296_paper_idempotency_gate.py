@@ -147,6 +147,76 @@ def test_t24_catchup_infix_drift_does_not_duplicate_paper_order(
 
 
 # ---------------------------------------------------------------------------
+# a2) P2 regression: a NULL-generation T-24 order must NOT be
+#     silently dropped by the exclude_generation filter — the gate
+#     still hits for (market, T24) even when the existing order's
+#     payload carries no `generation` key.
+# ---------------------------------------------------------------------------
+
+
+def test_null_generation_t24_order_is_not_silently_dropped(
+    tmp_path, monkeypatch
+):
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    _first, _ = _finalize(tmp_path, storage, prepared, monkeypatch)
+
+    # strip `generation` from the landed order's payload: the SQL
+    # `json_extract(...) IS NOT ?` form evaluates to NULL for these
+    # rows and silently EXCLUDED them from the duplicate gate
+    # (fail-open). The COALESCE fix must count them instead.
+    row = storage.conn.execute(
+        "SELECT id, payload_json FROM orders"
+        " WHERE status = 'PAPER' AND remote_order_id LIKE 'paper-%'"
+    ).fetchone()
+    payload = json.loads(row["payload_json"])
+    assert "generation" in payload  # sanity: key exists pre-strip
+    payload.pop("generation")
+    storage.conn.execute(
+        "UPDATE orders SET payload_json = ? WHERE id = ?",
+        (json.dumps(payload), row["id"]),
+    )
+    storage.conn.commit()
+
+    # direct unit check: the gate lookup still sees the NULL-
+    # generation row (it is NOT excludable by exclude_generation)
+    from trader.paper_execution import (
+        existing_paper_orders_for_market_phase,
+    )
+
+    seen = existing_paper_orders_for_market_phase(
+        storage,
+        market_id="m1",
+        decision_phase="T24",
+        exclude_generation="edge_sized_v2",
+    )
+    assert len(seen) == 1, (
+        "a NULL-generation paper order must count toward the "
+        "duplicate gate, not be silently dropped"
+    )
+
+    # end-to-end: the drifted re-finalize is still gated — no second
+    # T-24 paper commitment, duplicate blocker present
+    drifted = dict(RESEARCH_V2)
+    drifted["summary"] = "home favorite (rewritten research)"
+    (prepared.research_dir / "m001.json").write_text(
+        json.dumps(drifted), encoding="utf-8"
+    )
+    second, _ = _finalize(
+        tmp_path, storage, prepared, monkeypatch, at=NOW + timedelta(hours=1)
+    )
+    assert len(
+        _paper_orders(storage, market_id="m1", decision_phase="T24")
+    ) == 1
+    decision = second.plan.candidates[0]
+    assert decision.decision == "no_trade"
+    assert any(
+        "duplicate paper commitment" in blocker
+        for blocker in decision.blockers
+    ), decision.blockers
+
+
+# ---------------------------------------------------------------------------
 # c) the T-2 channel is exempt from the T-24 duplicate gate
 # ---------------------------------------------------------------------------
 
