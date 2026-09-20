@@ -1863,6 +1863,7 @@ def _finalize_candidate(
             from trader.models import Outcome as _Outcome
             from trader.paper_execution import (
                 existing_paper_order,
+                existing_paper_orders_for_market_phase,
                 paper_fill_quote,
                 paper_order_idempotency_key,
                 record_paper_order_and_fill,
@@ -1925,6 +1926,84 @@ def _finalize_candidate(
                         max_loss=_max_loss,
                     )
                 else:
+                    # Issue #296 duplicate gate: the T-24 catch-up path
+                    # re-finalizes the WHOLE plan under a NEW input
+                    # fingerprint, which renames the candidate
+                    # strategy_id (``-t24-<hash>`` infix) and therefore
+                    # the paper idempotency key — the per-strategy
+                    # lookup above misses the ALREADY-LANDED order and
+                    # a second T-24 paper commitment for the same
+                    # market used to land. Gate at (market, phase)
+                    # level, invariant to the infix drift. The T-2
+                    # channel is EXEMPT: one paper order per channel
+                    # per market is the designed dual-channel shape.
+                    if phase == "T24":
+                        # Same-RUN lineage only: the drift duplicate is
+                        # the SAME daily run re-finalized under a new
+                        # fingerprint (strategy ids share the
+                        # ``daily-{run_id}-`` prefix). A DIFFERENT run
+                        # re-deciding the same market is the designed
+                        # risk-capped path (per-market caps govern
+                        # cross-run commitments, see the PR #118 R7
+                        # book-isolation contract) — never gated here.
+                        _run_prefix = f"daily-{run_id}-"
+                        _dupes = [
+                            row
+                            for row in existing_paper_orders_for_market_phase(
+                                storage,
+                                market_id=candidate.market_id,
+                                decision_phase="T24",
+                                exclude_generation=(
+                                    ImplementationGeneration
+                                    .EDGE_SIZED_V2.value
+                                ),
+                            )
+                            if str(row["strategy_id"] or "").startswith(
+                                _run_prefix
+                            )
+                        ]
+                        if _dupes:
+                            try:
+                                storage.record_audit(
+                                    "paper_duplicate_commitment_gate",
+                                    {
+                                        "market_id": candidate.market_id,
+                                        "decision_phase": "T24",
+                                        "strategy_id": (
+                                            conservative.strategy_id
+                                        ),
+                                        "existing_paper_orders": [
+                                            {
+                                                "order_id": row["id"],
+                                                "strategy_id": row[
+                                                    "strategy_id"
+                                                ],
+                                                "remote_order_id": row[
+                                                    "remote_order_id"
+                                                ],
+                                            }
+                                            for row in _dupes
+                                        ],
+                                    },
+                                    now,
+                                )
+                            except Exception:  # noqa: BLE001 — diagnostic
+                                pass
+                            return DailyCandidateDecision(
+                                candidate_key=candidate.candidate_key,
+                                market_id=candidate.market_id,
+                                match=match,
+                                research_status="accepted",
+                                research=research,
+                                decision="no_trade",
+                                blockers=(
+                                    "duplicate paper commitment for "
+                                    "market/phase (idempotency infix "
+                                    "drift)",
+                                ),
+                                strategies=comparison_tuple,
+                                recommended_strategy_id=None,
+                            )
                     # R7 (PR #118, item 2): the v1.1.1 baseline paper book
                     # is an ISOLATED generation-scoped risk book (same
                     # shape as the v2 challenger book): only V1_PAPER_BASELINE

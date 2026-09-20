@@ -99,6 +99,48 @@ def existing_paper_order(
     ).fetchone()
 
 
+def existing_paper_orders_for_market_phase(
+    storage: Any,
+    *,
+    market_id: str,
+    decision_phase: str,
+    exclude_generation: str | None = None,
+) -> list:
+    """Existing canonical PAPER orders for a (market, decision phase).
+
+    Issue #296: the paper order idempotency key is derived from the
+    candidate strategy_id, and the T-24 catch-up path appends a
+    per-plan fingerprint infix to that id — when the research input
+    is back-filled and the whole plan is re-finalized, the SAME
+    economic commitment reappears under a NEW strategy_id, so the
+    per-strategy idempotency lookup misses and a duplicate paper
+    order lands. This read-only lookup gives the T-24 paper branch
+    a market/phase-level duplicate gate that is invariant to the
+    infix drift. Only live canonical paper commitments count
+    (``status = 'PAPER'`` with a ``paper-`` remote order id); void/
+    cancelled/failed terminal rows are excluded. ``exclude_generation``
+    drops a specific generation book (e.g. the EDGE_SIZED_V2
+    challenger) whose per-market order is a designed separate
+    commitment, not a duplicate of the gated book.
+    """
+    sql = (
+        "SELECT o.id, o.strategy_id, o.status, o.remote_order_id,"
+        " o.payload_json FROM orders o"
+        " JOIN strategies s ON s.id = o.strategy_id"
+        " WHERE s.market_id = ? AND s.decision_phase = ?"
+        " AND o.status = 'PAPER'"
+        " AND o.remote_order_id LIKE 'paper-%'"
+    )
+    params: list[Any] = [market_id, decision_phase]
+    if exclude_generation is not None:
+        sql += (
+            " AND json_extract(o.payload_json, '$.generation')"
+            " IS NOT ?"
+        )
+        params.append(exclude_generation)
+    return storage.conn.execute(sql, params).fetchall()
+
+
 def verify_paper_order_recovery(
     row: Any,
     *,
