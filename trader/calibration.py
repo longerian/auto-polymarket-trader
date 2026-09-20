@@ -48,7 +48,7 @@ class ForecastProvenance(BaseModel):
     research_schema_version: int = Field(ge=1)
     calibration_version: NonEmptyString
     # requested (routed) model vs effective producer — a GLM fallback
-    # keeps requested_model=kimi/k3 while model=zai/glm-5.2
+    # keeps requested_model=kimi/kimi-for-coding while model=zai/glm-5.2
     requested_model: str | None = None
     # durable delegation lineage (runs/<id>/delegations.jsonl)
     dispatch_id: str | None = None

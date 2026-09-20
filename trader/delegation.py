@@ -15,8 +15,10 @@ Scope guards (issue #77 hard boundaries):
 
 Model references:
 
-- specialist primary is ``kimi/k3`` (provider=kimi, model id=k3). The
-  Kimi Coding Plan context ceiling is 262144 tokens — that is a
+- specialist primary is ``kimi/kimi-for-coding`` (K2.8 Preview,
+  Coding Plan base tier — issue #287; config-driven via
+  ``[k3_specialists].model_ref``, see :func:`resolve_k3_model_ref`).
+  The Kimi Coding Plan context ceiling is 262144 tokens — that is a
   deployment constraint, NOT part of the model name; never append
   context-size suffixes to the model id.
 - the K3→GLM native provider failover (Layer A) happens INSIDE the
@@ -47,7 +49,14 @@ from trader.models import ResearchAssessment
 from trader.research import load_research
 
 # Model references (issue #77 amendment: the model id is exactly "k3").
+# Issue #287: K3_MODEL_REF stays as the LEGACY fallback default for
+# config-less paths (historical receipts, unit-test stub configs). The
+# production primary since 2026-09-20 is kimi/kimi-for-coding (K2.8
+# Preview, Coding Plan base tier, 1M context); the live value is
+# config-driven ([k3_specialists].model_ref) - metadata only, never a
+# spawn parameter.
 K3_MODEL_REF = "kimi/k3"
+KIMI_FOR_CODING_MODEL_REF = "kimi/kimi-for-coding"
 # Authoritative GLM fallback ref lives in openclaw/model-task-mapping.md
 # (do not guess a different string here; update both together).
 GLM_FALLBACK_MODEL_REF = "zai/glm-5.2"
@@ -56,6 +65,23 @@ SPECIALIST_AGENT_ID = "polymarket-specialist"
 K3_CONTEXT_LIMIT_TOKENS = 262144
 
 LEDGER_FILE_NAME = "delegations.jsonl"
+
+
+def resolve_k3_model_ref(config: object | None) -> str:
+    """Issue #287: resolve the K3 delegation metadata model_ref.
+
+    Single authority is ``[k3_specialists].model_ref`` in the loaded
+    config (schema default ``kimi/kimi-for-coding``, matching the
+    production primary since 2026-09-20). When the config object is
+    absent or predates the field, fall back to the legacy constant
+    :data:`K3_MODEL_REF` so historical behavior is preserved. The
+    resolved value is METADATA ONLY (delegation envelope model_ref and
+    ledger requested_model); it is NEVER passed as a spawn ``model``
+    parameter - the actually executed model is decided by the OpenClaw
+    agent config (spawn passes agentId only).
+    """
+    ref = getattr(getattr(config, "k3_specialists", None), "model_ref", None)
+    return ref if ref else K3_MODEL_REF
 
 logger = logging.getLogger(__name__)
 

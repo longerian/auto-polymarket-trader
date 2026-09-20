@@ -32,6 +32,7 @@ from trader.delegation import (
     default_ledger_path,
     parse_ledger,
 )
+from trader.delegation import KIMI_FOR_CODING_MODEL_REF
 from trader.k3_dispatch import (
     K3_MODEL_REF,
     GLM_FALLBACK_MODEL_REF,
@@ -195,10 +196,18 @@ class _ModuleSpawn:
     import surface: writes a valid staged artifact and returns a K3
     success (or GLM-fallback / failure) outcome."""
 
-    def __init__(self, payload_by_market: dict[str, str], *, fallback=False, rc=0):
+    def __init__(
+        self,
+        payload_by_market: dict[str, str],
+        *,
+        fallback=False,
+        rc=0,
+        success_effective_model=K3_MODEL_REF,
+    ):
         self.payload_by_market = payload_by_market
         self.fallback = fallback
         self.rc = rc
+        self.success_effective_model = success_effective_model
         self.calls: list[str] = []
 
     def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
@@ -233,7 +242,7 @@ class _ModuleSpawn:
             )
         return SimpleNamespace(
             returncode=0,
-            effective_model=K3_MODEL_REF,
+            effective_model=self.success_effective_model,
             fallback_used=False,
             fallback_layer=FallbackLayer.NONE,
             fallback_reason=None,
@@ -273,7 +282,10 @@ def test_k3_on_cli_dispatch_end_to_end(tmp_path, capsys, monkeypatch):
     assert len(stub.calls) == len(out["batch_keys"])
     for result in out["results"]:
         assert result["status"] == "completed_valid"
-        assert result["requested_model"] == K3_MODEL_REF
+        # Issue #287: requested_model metadata follows config
+        # ([k3_specialists].model_ref, schema default kimi/kimi-for-coding);
+        # effective_model stays the trace-derived execution identity.
+        assert result["requested_model"] == KIMI_FOR_CODING_MODEL_REF
         assert result["effective_model"] == K3_MODEL_REF
     run_id = out["manifest_run_id"]
     ledger = parse_ledger(default_ledger_path(tmp_path / "runs", run_id))
@@ -697,3 +709,50 @@ def test_k3_dispatch_no_workflow_id_uses_canonical_selector(
     assert out["results"], "no-workflow-id path reached batch dispatch"
     for result in out["results"]:
         assert result["status"] == "completed_valid"
+
+
+def test_route_proven_accepts_kimi_for_coding_primary(tmp_path, capsys, monkeypatch):
+    """Issue #287 review P1: ``route_proven`` must classify ANY
+    K3-family primary success as ``k3_primary`` — including the
+    production primary ``kimi/kimi-for-coding`` — not just the legacy
+    ``kimi/k3`` trace value. A hardcoded legacy comparison
+    misclassifies real K3 primary delegations as ``unproven`` and
+    pollutes #90/#112 canary acceptance."""
+    import trader.k3_dispatch as k3mod
+    from trader.cli import main
+    from trader.k3_route_proof import K3_FAMILY_MODEL_REFS
+
+    assert KIMI_FOR_CODING_MODEL_REF in K3_FAMILY_MODEL_REFS
+
+    app, actions, service, now, wf = _prepare_workflow(tmp_path, capsys)
+    view = service.scan_batch_view(wf, now=now)
+    assert view.batch_keys, "workflow must have a pending batch"
+
+    # specialist stub reports the CURRENT production primary identity
+    stub = _ModuleSpawn({}, success_effective_model=KIMI_FOR_CODING_MODEL_REF)
+    monkeypatch.setattr(k3mod, "spawn_specialist", stub)
+
+    assert (
+        main(
+            [
+                "k3-dispatch",
+                "--workflow",
+                wf,
+                "--run-started-at-epoch",
+                str(now.timestamp()),
+                "--json",
+            ],
+            app=app,
+        )
+        == 0
+    )
+    out = json.loads(capsys.readouterr().out)
+    assert out["results"]
+    for result in out["results"]:
+        assert result["status"] == "completed_valid"
+        assert result["effective_model"] == KIMI_FOR_CODING_MODEL_REF
+        assert result["fallback_used"] is False
+        # regression: K3 primary success under the new model ref must
+        # be proven — a legacy hardcoded "kimi/k3" comparison would
+        # misreport these as "unproven"
+        assert result["route_proven"] == "k3_primary"

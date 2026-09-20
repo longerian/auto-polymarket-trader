@@ -10,10 +10,14 @@
 ## 0. 常量与模型引用
 
 - specialist agent：`agentId = "polymarket-specialist"`
-- K3 model ref：**`kimi/k3`**（provider=kimi, model id=k3）
-  - ⚠️ 256K / 262144 只是 Kimi Coding Plan 的 context 上限，**不是模型名**；
-    严禁在模型名上附加任何 context 大小后缀（如 `256k`/`256` 之类写法）
-  - context budget 按 262144 tokens 上限设计；上限不是目标
+- K3 model ref：**`kimi/kimi-for-coding`**（provider=kimi，Kimi K2.8 Preview、
+  Coding Plan 基础档、1M 上下文；2026-09-20 网关把 polymarket-specialist
+  primary 从 `kimi/k3` 切换至此，Issue #287）
+  - ref 由 `config.toml` `[k3_specialists].model_ref` 配置（schema 默认
+    `kimi/kimi-for-coding`）；实际执行模型由 OpenClaw agent 配置决定
+  - ⚠️ context 数字（262144 / 1M）只是 Kimi Coding Plan 的 context 上限，
+    **不是模型名**；严禁在模型名上附加任何 context 大小后缀
+  - context budget 按 262144 tokens 上限设计（envelope 契约不变）；上限不是目标
 - GLM fallback：复用当前生产主 orchestrator 模型
   （权威 ref 见 `openclaw/model-task-mapping.md`，当前 zai/glm-5.2）；
   fallback 是 **turn-local** —— 下一个新 specialist task 仍从 K3 primary 开始
@@ -29,7 +33,7 @@
 | `phase` | 委派阶段（Phase 1 仅 `t24_research`） |
 | `parent_run_id` / `workflow_id` | 父 run / workflow 标识（审计关联） |
 | `subject_id` | 委派对象（T-24 = candidate key；1 candidate = 1 task） |
-| `model_ref` | `kimi/k3`（specialist profile primary；**仅 ledger/审计元数据**，见下方 spawn 铁律，禁止作为 spawn 的 model 参数传递） |
+| `model_ref` | `[k3_specialists].model_ref`（默认 `kimi/kimi-for-coding`，specialist profile primary；**仅 ledger/审计元数据**，见下方 spawn 铁律，禁止作为 spawn 的 model 参数传递） |
 | `reasoning_effort` | 本次任务的推理预算档位（显式声明，不默认） |
 | `input_refs` | 最小充分输入清单（见 §2；引用路径，不内联全文） |
 | `cutoff` / `deadline` | 决策 cutoff（kickoff−60s）与本次 task 的绝对 deadline |
@@ -363,7 +367,7 @@ schema）：
    question)`（market+class+归一化问题内容哈希，同 class 不同问题
    id 不同）；request/artifact/validator/promoted path/ledger 全链
    绑定同一 id
-4. gate 通过才 spawn（agent profile 的 kimi/k3→zai/glm-5.2 native
+4. gate 通过才 spawn（agent profile 的 kimi/kimi-for-coding→zai/glm-5.2 native
    fallback 已由 2026-08-23 smoke 验证），并传入 bounded time budget
 
 ### 信封（在 Phase 1 通用信封之上）
@@ -421,7 +425,8 @@ sources；source 只允许 url/published_at/note——**任何其他字段
    <market_id> --t2-ambiguity-id <ambiguity_id> --t2-workflow
    <owning_workflow_id> --record-json '...'`
    → `data/t2-escalations/delegations.jsonl`（workflow_id 必填且必须
-   等于所属 T-2 workflow，缺失/错误必拒）；requested=kimi/k3，
+   等于所属 T-2 workflow，缺失/错误必拒）；requested=config 的 model_ref
+   （默认 kimi/kimi-for-coding；历史行 kimi/k3 仍有效），
    effective=实际模型，fallback observability 复用既有 infrastructure
 
 ### 不改变
@@ -448,7 +453,7 @@ cross_model_independent = effective_model_A != effective_model_B
   cross-model evidence → NO SILVER → review（insufficient-independent-judges）
 - 严禁在模型名上附加任何 context-size 后缀等旧 RFC 写法（全仓库
   regression 禁止该字面量）；真实 profile：
-  `kimi/k3`（primary）/ `zai/glm-5.2`（fallback）
+  `kimi/kimi-for-coding`（primary）/ `zai/glm-5.2`（fallback）
 - 绝不为了凑第二模型无限 retry/ping-pong
 
 ### Judge 隔离（§3）
