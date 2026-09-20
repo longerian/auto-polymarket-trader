@@ -24,12 +24,19 @@ from trader.research import ResearchError, load_research
 from trader.research_guidance import competition_research_guidance
 from trader.risk import strategy_expiry
 from trader.ledgers import DEFAULT_LEDGERS_PATH, LedgerStore
+from trader.risk_v2 import (
+    check_idempotency_skip_circuit_breaker,
+    idempotency_skip_count,
+)
 from trader.strategy_versions import (
     STRATEGY_KEY,
     build_versioned_candidate,
     research_blockers_for_definition,
     strategy_code_revision,
 )
+
+
+logger = logging.getLogger(__name__)
 
 BEIJING = timezone(timedelta(hours=8), "Asia/Shanghai")
 RUN_ID_FORMAT = "%Y%m%dT%H%M%SZ"
@@ -1956,32 +1963,97 @@ def _finalize_candidate(
                         )
                     )
                     if _market_phase_order is not None:
-                        storage.record_audit(
-                            "paper_order_idempotency_skip",
-                            {
-                                "book": "v1_1_1_paper_baseline",
-                                "market_id": candidate.market_id,
-                                "decision_phase": phase,
-                                "existing_order_id": (
-                                    _market_phase_order["id"]
-                                ),
-                                "existing_strategy_id": (
-                                    _market_phase_order["strategy_id"]
-                                ),
-                                "skipped_strategy_id": (
-                                    conservative.strategy_id
-                                ),
-                                "reason": (
-                                    "existing v1 paper order for "
-                                    "(market, decision_phase); duplicate "
-                                    "placement skipped (issue #296)"
-                                ),
-                            },
-                            now,
+                        # P2-1 (issue #296 review): the gate is
+                        # SKIP-based, so a fingerprint-drift loop
+                        # lands no orders the order-count breaker can
+                        # see. The skip journal itself restores
+                        # "duplicate submission is detectable": count
+                        # today's skips for THIS book and trip a
+                        # dedicated breaker on a runaway loop.
+                        _skips_today = idempotency_skip_count(
+                            storage, now.date()
                         )
-                        import logging
-
-                        logging.getLogger(__name__).warning(
+                        _skip_breaker_ok, _skip_breaker_reason = (
+                            check_idempotency_skip_circuit_breaker(
+                                _skips_today
+                            )
+                        )
+                        if not _skip_breaker_ok:
+                            try:
+                                storage.record_audit(
+                                    "idempotency_skip_circuit_breaker",
+                                    {
+                                        "book": "v1_1_1_paper_baseline",
+                                        "skips_today": _skips_today,
+                                        "reason": _skip_breaker_reason,
+                                    },
+                                    now,
+                                )
+                            except Exception:  # noqa: BLE001 — diagnostic
+                                pass
+                            return DailyCandidateDecision(
+                                candidate_key=candidate.candidate_key,
+                                market_id=candidate.market_id,
+                                match=match,
+                                research_status="accepted",
+                                research=research,
+                                decision="no_trade",
+                                blockers=(
+                                    "v1 paper book idempotency skip "
+                                    "circuit breaker fail-closed",
+                                    _skip_breaker_reason or "",
+                                ),
+                                strategies=comparison_tuple,
+                                recommended_strategy_id=None,
+                            )
+                        try:
+                            storage.record_audit(
+                                "paper_order_idempotency_skip",
+                                {
+                                    "book": "v1_1_1_paper_baseline",
+                                    "market_id": candidate.market_id,
+                                    "decision_phase": phase,
+                                    "existing_order_id": (
+                                        _market_phase_order["id"]
+                                    ),
+                                    "existing_strategy_id": (
+                                        _market_phase_order["strategy_id"]
+                                    ),
+                                    "skipped_strategy_id": (
+                                        conservative.strategy_id
+                                    ),
+                                    "reason": (
+                                        "existing v1 paper order for "
+                                        "(market, decision_phase); duplicate "
+                                        "placement skipped (issue #296)"
+                                    ),
+                                },
+                                now,
+                            )
+                        except Exception as exc:  # noqa: BLE001 — fail closed
+                            # P3-2: WITHOUT the durable skip journal the
+                            # duplicate-placement detection property
+                            # (P2-1) is gone — downgrade the skip to
+                            # no_trade. Distinct blocker text separates
+                            # this failure mode from the clean
+                            # idempotency-skip no_trade below.
+                            return DailyCandidateDecision(
+                                candidate_key=candidate.candidate_key,
+                                market_id=candidate.market_id,
+                                match=match,
+                                research_status="accepted",
+                                research=research,
+                                decision="no_trade",
+                                blockers=(
+                                    "v1 paper idempotency skip journal "
+                                    "write failed (fail-closed downgrade "
+                                    "to no_trade): "
+                                    f"{type(exc).__name__}",
+                                ),
+                                strategies=comparison_tuple,
+                                recommended_strategy_id=None,
+                            )
+                        logger.warning(
                             "issue #296 idempotency gate: market %s "
                             "phase %s already has v1 paper order %s "
                             "(strategy %s); skipping duplicate "
@@ -1991,6 +2063,39 @@ def _finalize_candidate(
                             _market_phase_order["id"],
                             _market_phase_order["strategy_id"],
                             conservative.strategy_id,
+                        )
+                        # P1-1 (issue #296 review blocker): the skip
+                        # must NOT surface as a "recommend" without a
+                        # covering order — the new fingerprint
+                        # strategy has NO order and NO generation
+                        # marker, so the #110 C1/C2 cash-execution
+                        # guard (reject_ab_rollout_cash_execution)
+                        # cannot see it and an operator following the
+                        # recommend guidance with --approve would open
+                        # REAL duplicate cash exposure. Return no_trade
+                        # (recommended_strategy_id=None): the plan
+                        # markdown then emits no manual-execution
+                        # guidance at all, and the blocker names the
+                        # existing commitment for audit.
+                        return DailyCandidateDecision(
+                            candidate_key=candidate.candidate_key,
+                            market_id=candidate.market_id,
+                            match=match,
+                            research_status="accepted",
+                            research=research,
+                            decision="no_trade",
+                            blockers=(
+                                "issue #296 idempotency gate: v1 paper "
+                                f"order {_market_phase_order['id']} "
+                                f"(strategy "
+                                f"{_market_phase_order['strategy_id']}) "
+                                "already committed for this market + "
+                                f"{phase} phase; duplicate placement "
+                                f"for strategy {conservative.strategy_id} "
+                                "skipped",
+                            ),
+                            strategies=comparison_tuple,
+                            recommended_strategy_id=None,
                         )
                     else:
                         # R7 (PR #118, item 2): the v1.1.1 baseline paper book
@@ -2079,15 +2184,10 @@ def _finalize_candidate(
                                 recommended_strategy_id=None,
                             )
 
-                if _market_phase_order is not None:
-                    # Issue #296 gate hit: the (market, phase)
-                    # commitment is already on the books — the
-                    # duplicate placement is skipped (journaled
-                    # above); the decision below still recommends the
-                    # strategy WITHOUT re-landing an order.
-                    pass
-                else:
-                    record_paper_order_and_fill(
+                # a #296 gate hit already returned no_trade above;
+                # here the market+phase is uncommitted — land the ONE
+                # v1 baseline paper order for it
+                record_paper_order_and_fill(
                         storage,
                         config=config,
                         strategy_id=conservative.strategy_id,

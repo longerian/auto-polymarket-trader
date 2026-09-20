@@ -615,7 +615,9 @@ def test_v1_v2_paper_risk_books_are_isolated(tmp_path, monkeypatch):
     result_b, _ = _finalize(
         tmp_b, storage_b, prepared_b, monkeypatch, preflight=small_preflight
     )
-    v2_ml_b = _book_max_loss_for(storage_b, ImplementationGeneration.EDGE_SIZED_V2.value)
+    v2_ml_b = _book_max_loss_for(
+        storage_b, ImplementationGeneration.EDGE_SIZED_V2.value
+    )
     cap_b = v2_ml_b * 2 - Decimal("0.01")
     assert Decimal("0.40") * 2 <= cap_b, "test premise: v1 fits twice"
 

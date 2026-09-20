@@ -31,7 +31,6 @@ from test_issue110_r7_crashcloseout import (
     NOW,
     RESEARCH_V2,
     _FakePublic,
-    _config,
     _finalize,
     _initialized_storage,
     _market,
@@ -98,9 +97,18 @@ def test_t24_research_rewrite_refinalize_lands_exactly_one_order(
     result2, _ = _finalize(
         tmp_path, storage, prepared, monkeypatch, at=RETRY_AT
     )
-    # the re-finalized plan still recommends (the commitment already
-    # exists), but the v1 book still holds exactly ONE T-24 order
-    assert result2.plan.candidates[0].decision == "recommend"
+    # P1-1: a gate hit must NOT surface as a "recommend" without
+    # a covering order — the re-finalized plan returns no_trade and
+    # points the operator at the EXISTING commitment instead of the
+    # unguarded new fingerprint strategy, while the v1 book still
+    # holds exactly ONE T-24 order
+    skipped = result2.plan.candidates[0]
+    assert skipped.decision == "no_trade"
+    assert skipped.recommended_strategy_id is None
+    assert any(
+        f"order {first_order_id}" in blocker
+        for blocker in skipped.blockers
+    ), skipped.blockers
     orders2 = _v1_paper_orders(storage)
     assert [row["decision_phase"] for row in orders2] == ["T24"]
     assert orders2[0]["id"] == first_order_id, "duplicate T-24 order landed"
@@ -131,8 +139,10 @@ def test_t2_channel_is_independent_of_the_t24_gate(tmp_path, monkeypatch):
     market per phase): a T-2-phase paper order for the same market
     neither trips nor is disturbed by the T-24 (market, phase) gate,
     and a T-2 recheck finalize is unaffected."""
+    from test_daily import _config as _t2_config
+    from test_daily import _write_research
+
     from trader.daily import finalize_t2_run, prepare_t2_run
-    from test_daily import _config as _t2_config, _write_research
 
     storage = _initialized_storage(tmp_path / "trader.db")
     market = _market()
@@ -231,7 +241,9 @@ def test_t2_channel_is_independent_of_the_t24_gate(tmp_path, monkeypatch):
     result2, _ = _finalize(
         tmp_path, storage, prepared, monkeypatch, at=NOW + timedelta(hours=1)
     )
-    assert result2.plan.candidates[0].decision == "recommend"
+    # P1-1: the gate hit is a no_trade, not an orderless recommend
+    assert result2.plan.candidates[0].decision == "no_trade"
+    assert result2.plan.candidates[0].recommended_strategy_id is None
     t24_orders2 = _v1_paper_orders(storage)
     assert [row["decision_phase"] for row in t24_orders2] == ["T24"]
     assert t24_orders2[0]["id"] == t24_orders[0]["id"]
@@ -245,7 +257,6 @@ def test_t2_channel_is_independent_of_the_t24_gate(tmp_path, monkeypatch):
 def _t2_preflight(strategy_id, now):
     """A ready preflight shaped like test_daily's report."""
     from types import SimpleNamespace
-    from decimal import Decimal
 
     return SimpleNamespace(
         ready=True,
@@ -428,3 +439,156 @@ def test_market_phase_query_ignores_v2_book_and_scopes_by_phase(
         storage, market_id="mk", decision_phase="T2"
     )
     assert hit_t2 is not None and hit_t2["strategy_id"] == "s-legacy"
+
+
+# ---------------------------------------------------------------------------
+# 5) P1-1 regression: a skip is a no_trade — the plan markdown must
+#    NOT carry manual-execution guidance for an orderless strategy,
+#    and the #110 C1/C2 cash-execution guard is intact for every
+#    strategy that DOES carry an A/B paper order
+# ---------------------------------------------------------------------------
+
+
+def test_skip_surfaces_no_execution_guidance_and_guard_stands(
+    tmp_path, monkeypatch
+):
+    from trader.execution import (
+        ExecutionRejected,
+        reject_ab_rollout_cash_execution,
+    )
+
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    result, _ = _finalize(tmp_path, storage, prepared, monkeypatch)
+    first_strategy_id = _v1_paper_orders(storage)[0]["strategy_id"]
+
+    # sanity: the committed strategy is exactly what the #110 C1/C2
+    # guard structurally rejects from the cash/remote path
+    try:
+        reject_ab_rollout_cash_execution(storage, first_strategy_id)
+    except ExecutionRejected:
+        pass
+    else:  # pragma: no cover — guard regression
+        raise AssertionError("guard must reject an A/B paper strategy")
+
+    rewritten = dict(RESEARCH_V2)
+    rewritten["summary"] = "home favorite (revised catch-up rewrite)"
+    (prepared.research_dir / "m001.json").write_text(
+        json.dumps(rewritten), encoding="utf-8"
+    )
+    result2, _ = _finalize(
+        tmp_path, storage, prepared, monkeypatch, at=RETRY_AT
+    )
+    candidate = result2.plan.candidates[0]
+    assert candidate.decision == "no_trade"
+    assert candidate.recommended_strategy_id is None
+
+    # the re-finalized plan markdown carries NO manual-execution
+    # guidance: an operator can never be pointed at the orderless
+    # new fingerprint strategy with --strategy/--approve (P1-1)
+    plan_md = result2.plan_markdown.read_text(encoding="utf-8")
+    assert "--strategy" not in plan_md, plan_md
+    assert "--approve" not in plan_md, plan_md
+    assert "Manual execution after operator approval" not in plan_md
+
+
+# ---------------------------------------------------------------------------
+# 6) P3-2 regression: a skip-journal write failure is fail-closed —
+#    no_trade with a DISTINCT blocker reason (not a silent skip)
+# ---------------------------------------------------------------------------
+
+
+def test_skip_journal_write_failure_downgrades_to_no_trade(
+    tmp_path, monkeypatch
+):
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    _finalize(tmp_path, storage, prepared, monkeypatch)
+
+    rewritten = dict(RESEARCH_V2)
+    rewritten["summary"] = "home favorite (revised catch-up rewrite)"
+    (prepared.research_dir / "m001.json").write_text(
+        json.dumps(rewritten), encoding="utf-8"
+    )
+
+    real = storage.record_audit
+
+    def flaky(kind, payload, created_at):
+        if kind == "paper_order_idempotency_skip":
+            raise RuntimeError("journal down")
+        return real(kind, payload, created_at)
+
+    monkeypatch.setattr(storage, "record_audit", flaky)
+    result2, _ = _finalize(
+        tmp_path, storage, prepared, monkeypatch, at=RETRY_AT
+    )
+    candidate = result2.plan.candidates[0]
+    assert candidate.decision == "no_trade"
+    assert candidate.recommended_strategy_id is None
+    assert any(
+        "skip journal write failed" in blocker
+        for blocker in candidate.blockers
+    ), candidate.blockers
+    # still exactly ONE T-24 order — the duplicate never landed
+    assert len(_v1_paper_orders(storage)) == 1
+
+
+# ---------------------------------------------------------------------------
+# 7) P2-1 regression: the skip journal itself restores the
+#    duplicate-submission detection property — a fingerprint-drift
+#    loop tripping the skip breaker 50 times/day fails closed
+# ---------------------------------------------------------------------------
+
+
+def test_idempotency_skip_circuit_breaker_thresholds():
+    from trader.risk_v2 import check_idempotency_skip_circuit_breaker
+
+    ok, reason = check_idempotency_skip_circuit_breaker(49)
+    assert ok and reason is None
+    ok, reason = check_idempotency_skip_circuit_breaker(50)
+    assert not ok and "idempotency skip circuit breaker tripped" in reason
+
+
+def test_skip_breaker_trips_on_runaway_drift_loop(tmp_path, monkeypatch):
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    _finalize(tmp_path, storage, prepared, monkeypatch)
+
+    # pre-seed the journal with 50 skip events TODAY for the v1
+    # baseline book: the fingerprint-drift loop signature
+    conn = storage.conn
+    for i in range(50):
+        conn.execute(
+            "INSERT INTO audit_events(created_at, kind, payload_json)"
+            " VALUES (?, 'paper_order_idempotency_skip', ?)",
+            (
+                NOW.isoformat(),
+                json.dumps({"book": "v1_1_1_paper_baseline"}),
+            ),
+        )
+    conn.commit()
+
+    rewritten = dict(RESEARCH_V2)
+    rewritten["summary"] = "home favorite (revised catch-up rewrite)"
+    (prepared.research_dir / "m001.json").write_text(
+        json.dumps(rewritten), encoding="utf-8"
+    )
+    result2, _ = _finalize(
+        tmp_path, storage, prepared, monkeypatch, at=RETRY_AT
+    )
+    candidate = result2.plan.candidates[0]
+    assert candidate.decision == "no_trade"
+    assert any(
+        "idempotency skip circuit breaker" in blocker
+        for blocker in candidate.blockers
+    ), candidate.blockers
+    # the trip itself is journaled as a durable diagnostic
+    tripped = conn.execute(
+        "SELECT COUNT(*) FROM audit_events"
+        " WHERE kind = 'idempotency_skip_circuit_breaker'"
+    ).fetchone()[0]
+    assert tripped == 1
+    # and the skip journal is NOT extended past the trip (still 50)
+    assert len(_skip_events(storage)) == 50
+    # still exactly ONE T-24 order
+    assert len(_v1_paper_orders(storage)) == 1
