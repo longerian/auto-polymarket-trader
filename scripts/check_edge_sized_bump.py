@@ -91,6 +91,14 @@ def changed_files(repo: str, base: str, head: str) -> set[str]:
     Uses --name-status so deletions and renames surface under their
     OLD path too (a renamed/deleted hash input changes the hash just
     as an edit does; plain --name-only would miss it, see review P2).
+
+    Newly ADDED files (status A/C) are excluded: a path that does not
+    exist in the base tree cannot have contributed to the base digest,
+    so its introduction cannot cause fingerprint drift (guard
+    bootstrap, e.g. the PR that creates
+    trader/code_revision_manifest.py itself — #294). Later MODIFIED
+    occurrences of the same path keep status M and are guarded
+    normally.
     """
     merge_base = _git(repo, "merge-base", base, head).strip()
     out = _git(repo, "diff", "--name-status", merge_base, head)
@@ -99,6 +107,11 @@ def changed_files(repo: str, base: str, head: str) -> set[str]:
         if not line.strip():
             continue
         parts = line.split("\t")
+        status = parts[0][:1] if parts else ""
+        if status in {"A", "C"}:
+            # Added/copied: absent from the base tree — cannot drift the
+            # base fingerprint; skip entirely (both ends of a copy pair).
+            continue
         if len(parts) >= 2:
             touched.add(parts[1])
         # Rename lines: R100<TAB>old<TAB>new — count both ends.

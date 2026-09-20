@@ -314,3 +314,57 @@ def test_manifest_entries_exist_and_unique() -> None:
     for entry in ALL_HASH_INPUTS:
         assert entry.startswith("trader/")
         assert (REPO_ROOT / entry).is_file(), entry
+
+
+def test_bootstrap_addition_of_protected_file_passes(tmp_path: Path) -> None:
+    """#294 bootstrap: ADDING a protected file absent from the base tree
+    (e.g. the PR that introduces trader/code_revision_manifest.py itself)
+    cannot drift the base digest — guard must pass even when the version
+    constant is only comment-touched and unchanged."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-b", "main")
+    (repo / "trader").mkdir()
+    for name in ALL_PROTECTED:
+        (repo / "trader" / name).write_text(f"# {name} placeholder\n")
+    (repo / "trader" / "strategy_versions.py").write_text(BASE_VERSIONS)
+    # NOTE: trader/code_revision_manifest.py deliberately ABSENT at base.
+    _commit_all(repo, "base without manifest")
+    _git(repo, "checkout", "-b", "feature")
+    (repo / "trader" / "code_revision_manifest.py").write_text(
+        "EDGE_SIZED_V2_HASH_INPUTS = ()  # placeholder\n"
+    )
+    (repo / "trader" / "strategy_versions.py").write_text(
+        "#: refreshed comment\n" + BASE_VERSIONS
+    )
+    _commit_all(repo, "bootstrap: add manifest SSOT")
+    result = _run(repo)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "OK" in result.stdout
+
+
+def test_post_bootstrap_modification_of_manifest_fails(tmp_path: Path) -> None:
+    """After bootstrap, MODIFYING (status M) the manifest without a version
+    bump must still be caught — the A-status exemption is bootstrap-only."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-b", "main")
+    (repo / "trader").mkdir()
+    for name in ALL_PROTECTED:
+        (repo / "trader" / name).write_text(f"# {name} placeholder\n")
+    (repo / "trader" / "code_revision_manifest.py").write_text(
+        "EDGE_SIZED_V2_HASH_INPUTS = ()  # v1\n"
+    )
+    (repo / "trader" / "strategy_versions.py").write_text(BASE_VERSIONS)
+    _commit_all(repo, "base with manifest")
+    _git(repo, "checkout", "-b", "feature")
+    (repo / "trader" / "code_revision_manifest.py").write_text(
+        "EDGE_SIZED_V2_HASH_INPUTS = ()  # v2 edited\n"
+    )
+    (repo / "trader" / "strategy_versions.py").write_text(
+        "#: comment-only edit\n" + BASE_VERSIONS
+    )
+    _commit_all(repo, "edit manifest, no bump")
+    result = _run(repo)
+    assert result.returncode == 1
+    assert "VIOLATION" in result.stdout
