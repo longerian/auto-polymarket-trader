@@ -15,8 +15,10 @@ Scope guards (issue #77 hard boundaries):
 
 Model references:
 
-- specialist primary is ``kimi/k3`` (provider=kimi, model id=k3). The
-  Kimi Coding Plan context ceiling is 262144 tokens — that is a
+- specialist primary is ``kimi/kimi-for-coding`` (K2.8 Preview,
+  Coding Plan base tier — issue #287; config-driven via
+  ``[k3_specialists].model_ref``, see :func:`resolve_k3_model_ref`).
+  The Kimi Coding Plan context ceiling is 262144 tokens — that is a
   deployment constraint, NOT part of the model name; never append
   context-size suffixes to the model id.
 - the K3→GLM native provider failover (Layer A) happens INSIDE the

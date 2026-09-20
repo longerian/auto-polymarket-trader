@@ -41,10 +41,10 @@ from trader.dual_judge import (
     validate_judge_output,
 )
 
-#: Effective-model identity rule (Phase 5 §4): the K3 specialist profile
-#: is kimi/k3 primary with zai/glm-5.2 native fallback. Never use legacy
-#: strings like "k3-256k".
-K3_REQUESTED_MODEL = "kimi/k3"
+#: Effective-model identity rule (Phase 5 §4): the K3 specialist
+#: primary is kimi/kimi-for-coding with zai/glm-5.2 native fallback
+#: (issue #287; see trader/delegation.py for the model-ref constants).
+#: Never use legacy strings like "k3-256k".
 GLM_EFFECTIVE_MODEL = "zai/glm-5.2"
 
 _SECRET_PATTERN = re.compile(r"(api[_-]?key|secret|token|password|auth)", re.I)

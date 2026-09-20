@@ -1457,6 +1457,7 @@ class CodexTraderApp:
         # a spawn model parameter; the executed model is decided by
         # the OpenClaw agent config.
         from trader.delegation import resolve_k3_model_ref
+        from trader.k3_route_proof import K3_FAMILY_MODEL_REFS
 
         k3_metadata_model_ref = resolve_k3_model_ref(self.config)
 
@@ -1634,7 +1635,8 @@ class CodexTraderApp:
                     "k3_primary"
                     if (
                         record.status.value == "completed_valid"
-                        and record.effective_model == "kimi/k3"
+                        and record.effective_model
+                        in K3_FAMILY_MODEL_REFS
                         and not record.fallback_used
                     )
                     else "native_fallback"
