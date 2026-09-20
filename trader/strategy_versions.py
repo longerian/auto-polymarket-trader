@@ -13,6 +13,11 @@ from trader.bounded_loss_strategy_v1_1 import (
 from trader.bounded_loss_strategy_v1_1 import (
     research_blockers as v1_1_research_blockers,
 )
+from trader.code_revision_manifest import (
+    EDGE_SIZED_V2_HASH_INPUTS,
+    MARKET_CONSENSUS_V1_1_HASH_INPUTS,
+    hash_input_paths,
+)
 from trader.config import StrategyDefinitionConfig
 from trader.models import (
     FootballMarket,
@@ -426,22 +431,16 @@ def _code_revision_for_generation(
         return BOUNDED_LOSS_V1_0_CODE_REVISION
     if gen is ImplementationGeneration.EDGE_SIZED_V2:
         # content hash of the v2 engine: research/join → edge → sizing
-        # → risk → pipeline wiring
+        # → risk → pipeline wiring. SSOT manifest (#294): the file list
+        # lives in trader/code_revision_manifest.py and is shared with
+        # scripts/check_edge_sized_bump.py.
         return _content_revision(
-            (
-                Path(__file__).with_name("edge_engine.py"),
-                Path(__file__).with_name("sizing_v2.py"),
-                Path(__file__).with_name("risk_v2.py"),
-                Path(__file__).with_name("pipeline_v2.py"),
-                Path(__file__).with_name("calibration.py"),
-            )
+            hash_input_paths(EDGE_SIZED_V2_HASH_INPUTS)
         )
     # MARKET_CONSENSUS_V1_1 — content hash of the engine files
-    paths = (
-        Path(__file__).with_name("bounded_loss_strategy.py"),
-        Path(__file__).with_name("bounded_loss_strategy_v1_1.py"),
+    return _content_revision(
+        hash_input_paths(MARKET_CONSENSUS_V1_1_HASH_INPUTS)
     )
-    return _content_revision(paths)
 
 
 def _content_revision(paths: tuple[Path, ...]) -> str:
