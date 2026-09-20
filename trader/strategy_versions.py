@@ -64,6 +64,17 @@ class ImplementationGeneration(StrEnum):
 
 #: R4: canonical identity of the strategy-v2 paper challenger.
 EDGE_SIZED_V2_STRATEGY_KEY = "football_1x2_edge_sized"
+#: 2.6.0 (2026-09-20, #287 model-ref config wiring): PR #288 made the
+#: K3 delegation model_ref config-driven (kimi/k3 → kimi/kimi-for-coding
+#: switch), touching calibration.py / cli.py / delegation.py /
+#: cross_judge.py / k3_dispatch.py — all covered by the v2-engine
+#: code_revision content hash, but bypassing the #274 bump-guard
+#: (which only watches pipeline_v2.py / config.py). 2.5.0's immutable
+#: registration is preserved as the historical row; 2.6.0 is the
+#: current paper challenger. Engine generation is UNCHANGED
+#: (EDGE_SIZED_V2) — decision logic is untouched, this is delegation
+#: metadata wiring only (same pattern as the 2.5.0/2.4.0/2.3.0/2.2.0
+#: hotfixes; see #254 family).
 #: 2.5.0 (2026-09-18, #236 PR-C3 wiring): the capture wiring
 #: touched pipeline_v2.py (begin/finalize decision-capture split +
 #: post-gate exact builder) after hotfix 7b62c7e had already
@@ -103,7 +114,7 @@ EDGE_SIZED_V2_STRATEGY_KEY = "football_1x2_edge_sized"
 #: challenger. Engine generation is UNCHANGED (EDGE_SIZED_V2) —
 #: decision logic is untouched, this is a research-input + reporting
 #: change (see #138 regime-change policy).
-EDGE_SIZED_V2_VERSION = "2.5.0"
+EDGE_SIZED_V2_VERSION = "2.6.0"
 #: Deterministic id prefix for canonical v2 commitments (generation
 #: SSOT; replaces the retired ``v2:`` magic prefix).
 EDGE_SIZED_V2_ID_PREFIX = "edge-sized-v2:"
