@@ -1112,6 +1112,22 @@ class CodexTraderApp:
                 f"workflow {wf} has no prepared T24 manifest"
             )
 
+        # Issue #292: effective budget anchor. Batch mode keeps the
+        # #116 run-start anchor unchanged; single-candidate catch-up
+        # mode re-anchors at THIS dispatch invocation (each catch-up
+        # gets its own independent 1800s window) so a delegation hours
+        # after workflow creation is no longer mathematically
+        # impossible. Missing anchor (either path) → None → fail closed.
+        from trader.k3_dispatch import budget_anchor_epoch_for_dispatch
+
+        budget_anchor_epoch, budget_anchor_kind = (
+            budget_anchor_epoch_for_dispatch(
+                candidate_key=candidate_key,
+                run_started_at_epoch=run_started_at_epoch,
+                dispatch_started_epoch=now.timestamp(),
+            )
+        )
+
         # Issue #121: single-candidate catch-up mode — the sanctioned
         # producer entry for the T-2 dispatcher's research_t24 branch.
         # Binds (workflow, manifest run) + candidate_key exactly like
@@ -1143,6 +1159,8 @@ class CodexTraderApp:
                     "already_completed": True,
                     "budget_guard": {
                         "run_started_at_epoch": run_started_at_epoch,
+                        "budget_anchor": budget_anchor_kind,
+                        "budget_anchor_epoch": budget_anchor_epoch,
                         "whole_run_budget_seconds": (
                             whole_run_budget_seconds
                             if whole_run_budget_seconds is not None
@@ -1243,7 +1261,7 @@ class CodexTraderApp:
             pending_count=len(batch_keys),
             per_delegation_seconds=per_delegation_seconds,
             remaining_seconds=whole_run_budget_remaining(
-                run_started_at_epoch=run_started_at_epoch,
+                run_started_at_epoch=budget_anchor_epoch,
                 now_epoch=self._wall_clock().timestamp(),
                 whole_run_budget_seconds=whole_run_budget_seconds,
             ),
@@ -1264,7 +1282,7 @@ class CodexTraderApp:
 
         def _wall_remaining() -> float | None:
             return whole_run_budget_remaining(
-                run_started_at_epoch=run_started_at_epoch,
+                run_started_at_epoch=budget_anchor_epoch,
                 now_epoch=self._wall_clock().timestamp(),
                 whole_run_budget_seconds=whole_run_budget_seconds,
             )
@@ -1286,6 +1304,10 @@ class CodexTraderApp:
 
         budget_guard: dict[str, Any] = {
             "run_started_at_epoch": run_started_at_epoch,
+            # Issue #292 observability: which anchor produced the
+            # budget window (run_start vs this dispatch invocation).
+            "budget_anchor": budget_anchor_kind,
+            "budget_anchor_epoch": budget_anchor_epoch,
             "whole_run_budget_seconds": (
                 whole_run_budget_seconds
                 if whole_run_budget_seconds is not None

@@ -124,7 +124,7 @@ direct authoritative writes are quarantined into `.routing-violations/` by the
 single-candidate catch-up producer:
 
 ```text
-python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch <epoch> --json
+python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch $(date +%s) --json
 ```
 
 which routes through the SAME `delegate_t24_candidate()` envelope →

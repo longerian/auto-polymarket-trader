@@ -430,7 +430,7 @@ def build_t2_directive(
             "this candidate's T-24 research is missing: run the sanctioned "
             "single-candidate producer `python trader.py k3-dispatch "
             f"--workflow {workflow_id} --candidate-key <candidate_key> "
-            "--run-started-at-epoch <epoch> --json` (envelope → specialist "
+            "--run-started-at-epoch $(date +%s) --json` (envelope → specialist "
             "staging → schema/provenance validation → atomic promote). NEVER "
             "write research/<candidate>.json yourself — direct authoritative "
             "writes are quarantined into .routing-violations/. If the producer "
