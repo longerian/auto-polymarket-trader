@@ -243,6 +243,68 @@ def whole_run_budget_remaining(
     return float(budget) - (float(now_epoch) - float(run_started_at_epoch))
 
 
+CATCHUP_BUDGET_ANCHOR_RUN_START = "run_start"
+CATCHUP_BUDGET_ANCHOR_DISPATCH_SESSION = "dispatch_session"
+
+
+def budget_anchor_epoch_for_dispatch(
+    *,
+    candidate_key: str | None,
+    run_started_at_epoch: float | None,
+    dispatch_started_epoch: float | None,
+) -> tuple[float | None, str]:
+    """Issue #292: effective whole-run budget anchor for one k3-dispatch.
+
+    Structural fix for the catch-up deadlock: the #116 anchor (workflow
+    run start, 1800s cron-session budget) was designed for the ORIGINAL
+    scan cron session. Durable T-2 candidates delegate their T-24
+    catch-up HOURS after that anchor, so ``remaining = 1800 - elapsed``
+    was mathematically negative for every catch-up delegation past the
+    30-minute mark (issue #292: -37,553s observed 19h after run start).
+
+    Resolution (preferred direction from the issue):
+
+    * ``candidate_key is None`` (batch mode, the original scan cron
+      session): anchor is UNCHANGED — the caller's
+      ``run_started_at_epoch`` (#116 semantics, ``None`` → fail
+      closed). No relaxation of the in-session budget.
+    * ``candidate_key is not None`` (#121 single-candidate catch-up
+      producer, invoked by the T-2 dispatcher long after workflow
+      creation): each k3-dispatch invocation gets its OWN independent
+      budget window anchored at ``dispatch_started_epoch`` (the
+      command-entry wall clock), still sized by the same
+      ``whole_run_budget_seconds`` (default 1800) and the same
+      ``MIN_NEW_DELEGATION_REMAINING_SECONDS`` floor — never an
+      unbounded budget.
+
+    Fail-closed is preserved on both paths: an anchor that is missing
+    (``None``) propagates as ``None`` and callers must refuse every
+    new delegation.
+
+    Design note (issue #292 review, P3-2): the per-dispatch budget
+    reset is INTENTIONAL (operator ruling 2026-09-20) — a failed
+    catch-up candidate may retry on a later dispatch with a fresh
+    1800s window. Total catch-up spend stays bounded by the outer
+    schedulers, not by this budget: T-2 claim caps (3 claims per
+    candidate) plus kickoff-window expiry (window_passed) terminate
+    retries; ``already_completed`` idempotency blocks re-dispatch of
+    promoted research. A global catch-up budget cap is deliberately
+    NOT added here; reopen #292 if retry storms are ever observed.
+
+    Returns ``(anchor_epoch_or_None, anchor_kind)`` where anchor_kind
+    is :data:`CATCHUP_BUDGET_ANCHOR_RUN_START` or
+    :data:`CATCHUP_BUDGET_ANCHOR_DISPATCH_SESSION` (observability:
+    budget_guard consumers record which anchor produced the window).
+    """
+    if candidate_key is not None:
+        if dispatch_started_epoch is None:
+            return None, CATCHUP_BUDGET_ANCHOR_DISPATCH_SESSION
+        return float(dispatch_started_epoch), CATCHUP_BUDGET_ANCHOR_DISPATCH_SESSION
+    if run_started_at_epoch is None:
+        return None, CATCHUP_BUDGET_ANCHOR_RUN_START
+    return float(run_started_at_epoch), CATCHUP_BUDGET_ANCHOR_RUN_START
+
+
 def budget_allows_new_delegation(remaining: float | None) -> bool:
     """Issue #116 fail-safe gate: start a NEW delegation only when the
     remaining budget is known AND >= the 240s floor."""

@@ -317,20 +317,35 @@ def test_producer_invalid_artifact_leaves_candidate_pending(
 def test_producer_insufficient_budget_leaves_candidate_pending(
     tmp_path, monkeypatch
 ):
-    """Insufficient whole-run budget: no spawn at all, no promote,
-    candidate stays pending for the next occurrence."""
+    """Insufficient budget within the CATCH-UP session: no spawn at
+    all, no promote, candidate stays pending for the next occurrence.
+
+    Issue #292 note: the catch-up budget window is anchored at the
+    dispatch invocation itself, so a stale workflow-creation epoch no
+    longer exhausts it (see test_issue292_*). Insufficient budget is
+    therefore exercised via an explicitly tiny whole-run budget."""
     app, actions, service, wf, t2_due, token = _i121_env(tmp_path)
     stub = _ModuleSpawn({})
     monkeypatch.setattr(k3mod, "spawn_specialist", stub)
-    # anchor the run start so the whole-run budget is long exhausted
     at = t2_due + timedelta(seconds=40)
-    out = _k3_dispatch(
-        app,
-        wf=wf,
-        candidate_key="m001",
-        at=at,
-        epoch=at - timedelta(seconds=10_000),
-    )
+    app._wall_clock = lambda: at
+    cap = _Cap()
+    with contextlib.redirect_stdout(cap._buf):
+        rc = main(
+            [
+                "k3-dispatch",
+                "--workflow",
+                wf,
+                "--candidate-key",
+                "m001",
+                "--whole-run-budget-seconds",
+                "120",
+                "--json",
+            ],
+            app=app,
+        )
+    assert rc == 0
+    out = json.loads(cap.readouterr().out)
     assert out["results"] == []
     assert out["budget_guard"]["stopped_reason"] in (
         "remaining_below_threshold",

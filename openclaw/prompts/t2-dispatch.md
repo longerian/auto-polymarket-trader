@@ -35,7 +35,9 @@
      research/<candidate>.json**（直接 authoritative 写入会被
      #112/#114 routing validator quarantine 到 .routing-violations/）。
      唯一合法通道是单候选 sanctioned producer：
-     `python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch <epoch> --json`
+     `python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch $(date +%s) --json`
+     （#292：追补委派的预算窗口锚定在本次 k3-dispatch 发起时刻，每追补一次
+     独立 1800s；传当前时间即可，绝传 workflow 创建时刻的陈旧 epoch）
      （envelope → specialist staging → schema/provenance 校验 →
      原子 promote，与 batch dispatch 同一 delegate_t24_candidate
      生命周期）。promote 成功后重跑本 directive 原始的 candidate-scoped

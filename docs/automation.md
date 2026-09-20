@@ -508,7 +508,14 @@ schema/route/model-fallback provenance checks. The single sanctioned
 catch-up channel is the deterministic single-candidate producer:
 
 ```text
-python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch <epoch> --json
+python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch $(date +%s) --json
+```
+
+(``$(date +%s)`` is the dispatcher command-entry wall clock — the #292
+catch-up anchor. In single-candidate mode the budget window is anchored
+at THIS dispatch invocation, not the workflow-creation epoch, so a
+catch-up delegation hours after run start still gets its own full 1800s
+window. Batch mode (#116) semantics are unchanged.)
 ```
 
 It binds workflow/manifest-run + candidate_key and routes through the SAME
