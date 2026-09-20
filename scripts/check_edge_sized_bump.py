@@ -48,8 +48,14 @@ from trader.code_revision_manifest import EDGE_SIZED_V2_HASH_INPUTS  # noqa: E40
 #: incidents #254/#273 touched it alongside the pipeline and its flags
 #: shape downstream behaviour).
 HASH_INPUT_FILES: tuple[str, ...] = EDGE_SIZED_V2_HASH_INPUTS
-#: Guarded superset = hash inputs + defensive config.py.
-PROTECTED_FILES: tuple[str, ...] = (*HASH_INPUT_FILES, "trader/config.py")
+#: Guarded superset = hash inputs + the SSOT manifest itself (editing
+#: the manifest changes both generations' digests → immutability gate,
+#: review P2) + defensive config.py.
+PROTECTED_FILES: tuple[str, ...] = (
+    *HASH_INPUT_FILES,
+    "trader/code_revision_manifest.py",
+    "trader/config.py",
+)
 #: SSOT file carrying the v2 version constant.
 VERSION_FILE = "trader/strategy_versions.py"
 #: The constant that must change when protected files change.
@@ -118,7 +124,7 @@ def suggested_next_version(version: str) -> str:
     the message stays useful without guessing semantics.
     """
     parts = version.strip().split(".")
-    if len(parts) == 3 and parts[2].isdigit():
+    if len(parts) == 3 and all(p.isdigit() for p in parts):
         return f"{parts[0]}.{parts[1]}.{int(parts[2]) + 1}"
     return "<bump-patch>"
 

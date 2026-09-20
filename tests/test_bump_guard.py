@@ -285,13 +285,19 @@ def test_no_hardcoded_hash_file_lists_outside_manifest() -> None:
         "bounded_loss_strategy.py",
         "bounded_loss_strategy_v1_1.py",
     )
-    for source in (
-        REPO_ROOT / "trader" / "strategy_versions.py",
-        SCRIPT,
-    ):
+    scan_targets = [
+        p
+        for p in sorted((REPO_ROOT / "trader").glob("*.py"))
+        # the manifest module is the SSOT home — it legitimately lists them
+        if p.name != "code_revision_manifest.py"
+    ]
+    scan_targets.extend(
+        p for p in sorted((REPO_ROOT / "scripts").glob("*.py"))
+    )
+    for source in scan_targets:
         text = source.read_text(encoding="utf-8")
         for name in hashed_names:
-            assert f'"{name}"' not in text, (
+            assert f'"{name}"' not in text and f"'{name}'" not in text, (
                 f"{source.name} hardcodes {name!r}; route it through "
                 "trader/code_revision_manifest.py (SSOT, #294)"
             )
