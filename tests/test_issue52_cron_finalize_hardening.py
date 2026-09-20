@@ -196,7 +196,7 @@ def test_prompt_finalizes_daily_report_at_step7() -> None:
     # carries the tail steps' final status.
     fmt = prompt.split("## 报告格式", 1)[1]
     fmt_flat = "".join(fmt.split())
-    assert "追加第9/9a步的最终状态" in fmt_flat
+    assert "追加第9/9a/9b步的最终状态" in fmt_flat
 
 
 def test_prompt_routes_step9_status_to_delivery_summary_only() -> None:
