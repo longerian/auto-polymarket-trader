@@ -101,6 +101,14 @@ class K3SpecialistsConfig(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    # Issue #287: metadata-only model reference stamped into delegation
+    # envelopes and ledger rows (requested_model). NEVER passed as a
+    # spawn model parameter - the actually executed model is decided
+    # by the OpenClaw agent config (spawn passes agentId only).
+    # Default matches production since 2026-09-20 (gateway switched
+    # polymarket-specialist primary from kimi/k3 to kimi/kimi-for-coding
+    # - K2.8 Preview, Coding Plan base tier, 1M context).
+    model_ref: NonEmptyString = "kimi/kimi-for-coding"
     enabled: bool = False
     t24_research: bool = True
     # Phase 2 (issue #77): single wrong-market hindsight attribution

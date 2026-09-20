@@ -54,8 +54,14 @@ from trader.delegation import (
     FallbackReason,
     GLM_FALLBACK_MODEL_REF,
     K3_MODEL_REF,
+    KIMI_FOR_CODING_MODEL_REF,
 )
 from trader.provenance import file_sha256
+
+#: Issue #287: the K3-family request target is either the legacy
+#: kimi/k3 ref or the production primary since 2026-09-20
+#: (kimi/kimi-for-coding). Both count as the K3 leg of the route.
+K3_FAMILY_MODEL_REFS = frozenset({K3_MODEL_REF, KIMI_FOR_CODING_MODEL_REF})
 
 #: Production OpenClaw session store for the polymarket-specialist agent.
 DEFAULT_SESSIONS_ROOT = (
@@ -70,7 +76,7 @@ SESSIONS_INDEX_NAME = "sessions.json"
 #: route (K3 request target, or the single GLM fallback). Anything else
 #: (any provider or model id) is an unsanctioned model → fail closed.
 SANCTIONED_ROUTE_MODELS = frozenset(
-    {K3_MODEL_REF, GLM_FALLBACK_MODEL_REF, "kimi", "zai"}
+    {*K3_FAMILY_MODEL_REFS, GLM_FALLBACK_MODEL_REF, "kimi", "zai"}
 )
 
 #: Structured provider-error type classification → deterministic
@@ -303,9 +309,10 @@ def prove_native_fallback_chain(
 
     Chain requirements (all in file order, one event stream):
 
-    1. K3 START: a ``model_change`` to ``kimi/k3`` AND at least one
-       assistant message executed on ``kimi/k3`` (K3 actually started,
-       not merely requested).
+    1. K3 START: a ``model_change`` to a K3-family ref (``kimi/k3`` or,
+       since Issue #287 / 2026-09-20, ``kimi/kimi-for-coding``) AND at
+       least one assistant message executed on that ref (K3 actually
+       started, not merely requested).
     2. STRUCTURED K3 ERROR: after the K3 start, an assistant message on
        ``kimi/k3`` with ``stopReason == "error"`` and a non-empty
        structured ``errorMessage`` classifiable to a FallbackReason.
@@ -347,7 +354,7 @@ def prove_native_fallback_chain(
 
         if (
             event.get("type") == "model_change"
-            and identity == K3_MODEL_REF
+            and identity in K3_FAMILY_MODEL_REFS
         ):
             k3_change_seen = True
 
@@ -356,7 +363,7 @@ def prove_native_fallback_chain(
             if not (isinstance(message, dict) and message.get("role") == "assistant"):
                 continue
             last_assistant = message
-            if identity == K3_MODEL_REF:
+            if identity in K3_FAMILY_MODEL_REFS:
                 k3_assistant_seen = True
                 if error_reason is None and message.get("stopReason") == "error":
                     raw_error = message.get("errorMessage")

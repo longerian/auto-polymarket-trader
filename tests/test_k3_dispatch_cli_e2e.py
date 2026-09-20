@@ -32,6 +32,7 @@ from trader.delegation import (
     default_ledger_path,
     parse_ledger,
 )
+from trader.delegation import KIMI_FOR_CODING_MODEL_REF
 from trader.k3_dispatch import (
     K3_MODEL_REF,
     GLM_FALLBACK_MODEL_REF,
@@ -273,7 +274,10 @@ def test_k3_on_cli_dispatch_end_to_end(tmp_path, capsys, monkeypatch):
     assert len(stub.calls) == len(out["batch_keys"])
     for result in out["results"]:
         assert result["status"] == "completed_valid"
-        assert result["requested_model"] == K3_MODEL_REF
+        # Issue #287: requested_model metadata follows config
+        # ([k3_specialists].model_ref, schema default kimi/kimi-for-coding);
+        # effective_model stays the trace-derived execution identity.
+        assert result["requested_model"] == KIMI_FOR_CODING_MODEL_REF
         assert result["effective_model"] == K3_MODEL_REF
     run_id = out["manifest_run_id"]
     ledger = parse_ledger(default_ledger_path(tmp_path / "runs", run_id))

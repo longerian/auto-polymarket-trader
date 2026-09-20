@@ -42,6 +42,12 @@ codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fi
 # unchanged). Schema default is OFF (fail-safe); repo activation state
 # is controlled by Issue #90 rollout. When enabled=true, phase flags cascade.
 # See openclaw/prompts/specialist-delegation.md and Issue #90.
+# Issue #287: metadata-only model ref for delegation envelopes/ledger
+# (requested_model). Never a spawn parameter - the executed model is
+# decided by the OpenClaw agent config. Production primary since
+# 2026-09-20: kimi/kimi-for-coding (K2.8 Preview, Coding Plan base
+# tier, 1M context).
+model_ref = "kimi/kimi-for-coding"
 enabled = true
 t24_research = true
 # Phase 2 rollout gate: independent of t24_research; default OFF.

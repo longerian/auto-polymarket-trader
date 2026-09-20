@@ -57,6 +57,7 @@ from typing import NamedTuple
 from trader.delegation import (
     GLM_FALLBACK_MODEL_REF,
     K3_MODEL_REF,
+    KIMI_FOR_CODING_MODEL_REF,
     SPECIALIST_AGENT_ID,
     DelegationOutcome,
     DelegationRecord,
@@ -922,7 +923,15 @@ def _trustworthy_identity(outcome: SpawnOutcome) -> bool:
     fallback). An empty / unrecognized winner means the CLI exited 0
     without a trustworthy ``executionTrace`` — never a success path.
     """
-    sanctioned = {K3_MODEL_REF, GLM_FALLBACK_MODEL_REF}
+    # Issue #287: the sanctioned K3 request target is either the legacy
+    # kimi/k3 ref or the production primary since 2026-09-20
+    # (kimi/kimi-for-coding) — both recognized K3-family request
+    # targets alongside the single GLM fallback.
+    sanctioned = {
+        K3_MODEL_REF,
+        KIMI_FOR_CODING_MODEL_REF,
+        GLM_FALLBACK_MODEL_REF,
+    }
     return outcome.effective_model in sanctioned
 
 
@@ -1451,6 +1460,12 @@ def delegate_t24_candidate(
     promote_lock: threading.Lock | None = None,
     feature_snapshot_provider: Callable[[], dict | None] | None = None,
     lesson_context_provider: Callable[[], dict | None] | None = None,
+    # Issue #287: metadata-only model ref (envelope model_ref + ledger
+    # requested_model). The CLI entry resolves [k3_specialists].model_ref
+    # from config and passes it down; None falls back to the legacy
+    # K3_MODEL_REF constant. NEVER a spawn ``model`` parameter — the
+    # executed model is decided by the OpenClaw agent config.
+    model_ref: str | None = None,
 ) -> DelegationRecord:
     """Full deterministic lifecycle for ONE k3-on T-24 candidate.
 
@@ -1479,6 +1494,9 @@ def delegate_t24_candidate(
         raise ValueError(
             f"unknown research_contract {research_contract!r} (v1|v2)"
         )
+    # Issue #287: config-driven metadata model ref (metadata ONLY —
+    # never passed to spawn as a model parameter).
+    k3_ref = model_ref or K3_MODEL_REF
     # R2 (PR #118 P0-2): the T-24 delegation dispatches the market-
     # blind v2 envelope (schema descriptor + market_blind_contract)
     # when the v2 strategy generation is enabled; the artifact still
@@ -1536,8 +1554,8 @@ def delegate_t24_candidate(
                 subject_id=candidate.candidate_key,
                 run_id=run_id,
                 workflow_id=workflow_id,
-                requested_model=K3_MODEL_REF,
-                effective_model=K3_MODEL_REF,
+                requested_model=k3_ref,
+                effective_model=k3_ref,
                 status=DelegationStatus.DEFERRED_BUDGET,
                 error_class=error_class,
                 started_at=utc_now_iso(),
@@ -1640,6 +1658,7 @@ def delegate_t24_candidate(
             # budget-clamped execution window, not the nominal request.
             time_budget_seconds=spawn_timeout_1,
             now=now,
+            model_ref=k3_ref,
             dispatch_id=dispatch_id,
             feature_snapshot=feature_snapshot_wiring,
         )
@@ -1652,8 +1671,8 @@ def delegate_t24_candidate(
             subject_id=candidate.candidate_key,
             run_id=run_id,
             workflow_id=workflow_id,
-            requested_model=K3_MODEL_REF,
-            effective_model=K3_MODEL_REF,
+            requested_model=k3_ref,
+            effective_model=k3_ref,
             status=DelegationStatus.SPAWNED,
             dispatch_id=dispatch_id,
             attempt=1,
@@ -1684,7 +1703,7 @@ def delegate_t24_candidate(
         authoritative_stat=pre_stat,
         attempt=1,
         dispatch_id=dispatch_id,
-        requested_model=K3_MODEL_REF,
+        requested_model=k3_ref,
         message_path=message_path,
         session_key=t24_session_key(task_id, dispatch_id, 1),
     )
@@ -1700,8 +1719,8 @@ def delegate_t24_candidate(
             task_id=task_id,
             envelope_path=message_path,
             message_path=message_path,
-            requested_model=K3_MODEL_REF,
-            effective_model=K3_MODEL_REF,
+            requested_model=k3_ref,
+            effective_model=k3_ref,
             fallback_used=False,
             attempt=1,
             dispatch_id=dispatch_id,
@@ -1786,7 +1805,7 @@ def delegate_t24_candidate(
     # capture sidecar (write-once ``identity-fallback.json``) so the
     # replay bundle never misattributes the producer. Fail-open:
     # capture bookkeeping must never block the dispatch lifecycle.
-    if outcome.fallback_used or outcome.effective_model != K3_MODEL_REF:
+    if outcome.fallback_used or outcome.effective_model != k3_ref:
         try:
             from trader.replay.pipeline_hooks import (
                 record_dispatch_capture_fallback,
@@ -2077,7 +2096,7 @@ def delegate_t24_candidate(
                     subject_id=candidate.candidate_key,
                     run_id=run_id,
                     workflow_id=workflow_id,
-                    requested_model=K3_MODEL_REF,
+                    requested_model=k3_ref,
                     effective_model=GLM_FALLBACK_MODEL_REF,
                     status=DelegationStatus.SPAWNED,
                     fallback_used=True,
@@ -2139,7 +2158,7 @@ def delegate_t24_candidate(
                     task_id=task_id,
                     envelope_path=message_path,
                     message_path=message_path,
-                    requested_model=K3_MODEL_REF,
+                    requested_model=k3_ref,
                     effective_model=GLM_FALLBACK_MODEL_REF,
                     fallback_used=True,
                     attempt=2,
@@ -2341,8 +2360,8 @@ def delegate_t24_candidate(
         workflow_id=workflow_id,
         dispatch_id=dispatch_id,
         attempt=2 if semantic_retry_used else 1,
-        requested_model=K3_MODEL_REF,
-        effective_model=effective or K3_MODEL_REF,
+        requested_model=k3_ref,
+        effective_model=effective or k3_ref,
         status=terminal_status,
         fallback_used=fallback_used,
         fallback_layer=(
@@ -2385,7 +2404,10 @@ def candidate_has_valid_delegation_receipt(
     """True when the ledger holds a fully-valid t24 receipt (R1 P1-5).
 
     The complete #96 acceptance invariant requires more than a
-    ``COMPLETED_VALID`` status row: ``requested_model == kimi/k3``, a
+    ``COMPLETED_VALID`` status row: ``requested_model`` matching the
+    K3-family primary ref (legacy ``kimi/k3`` receipts, or the
+    config-driven ``kimi/kimi-for-coding`` primary since Issue #287 /
+    2026-09-20), a
     matching workflow identity (when provided), and an
     ``output_artifact`` that resolves to the authoritative research
     artifact for this candidate.
@@ -2401,7 +2423,8 @@ def candidate_has_valid_delegation_receipt(
             and record.phase == T24_DELEGATION_PHASE
             and record.subject_id == candidate_key
             and record.status is DelegationStatus.COMPLETED_VALID
-            and record.requested_model == K3_MODEL_REF
+            and record.requested_model
+            in (K3_MODEL_REF, KIMI_FOR_CODING_MODEL_REF)
             and record.output_artifact == authoritative
             and (workflow_id is None or record.workflow_id == workflow_id)
         ):
@@ -2551,6 +2574,9 @@ def reconcile_terminal_accounting(
     marker: Callable[[str, str], None] | None = None,
     sessions_root: str | Path | None = None,
     research_contract: str = "v1",
+    # Issue #287: config-driven metadata model ref (requested_model on
+    # reconciled rows). Metadata ONLY — never a spawn parameter.
+    model_ref: str | None = None,
 ) -> DelegationRecord | None:
     """Idempotently repair a crash between promote and terminal record.
 
@@ -2573,6 +2599,8 @@ def reconcile_terminal_accounting(
     task, the #54 ``completed`` marker is closed idempotently.
     """
     now = now or datetime.now(UTC)
+    # Issue #287: config-driven metadata model ref (metadata ONLY).
+    k3_ref = model_ref or K3_MODEL_REF
     ledger = default_ledger_path(runs_dir, run_id)
     task_id = t24_task_id(run_id, candidate.candidate_key)
     records = (
@@ -2683,7 +2711,7 @@ def reconcile_terminal_accounting(
     identity_trusted = (
         identity is not None
         and str(identity.get("effective_model") or "")
-        in (K3_MODEL_REF, GLM_FALLBACK_MODEL_REF)
+        in (K3_MODEL_REF, KIMI_FOR_CODING_MODEL_REF, GLM_FALLBACK_MODEL_REF)
         and not route_mismatch
     )
     if semantic_retry_intent and identity_trusted:
@@ -2753,7 +2781,7 @@ def reconcile_terminal_accounting(
             workflow_id=workflow_id,
             dispatch_id=occurrence_dispatch_id,
             attempt=attempt,
-            requested_model=K3_MODEL_REF,
+            requested_model=k3_ref,
             effective_model=UNKNOWN_IDENTITY_MODEL_REF,
             status=status,
             fallback_used=False,
@@ -2821,7 +2849,7 @@ def reconcile_terminal_accounting(
             workflow_id=workflow_id,
             dispatch_id=occurrence_dispatch_id,
             attempt=attempt,
-            requested_model=K3_MODEL_REF,
+            requested_model=k3_ref,
             # truthful identity on the route-mismatch path: GLM
             # executed, fallback NOT proven (never the unknown marker
             # and never a fabricated K3 identity)
@@ -2848,7 +2876,7 @@ def reconcile_terminal_accounting(
         return record
 
     if identity is not None:
-        effective = str(identity.get("effective_model") or "") or K3_MODEL_REF
+        effective = str(identity.get("effective_model") or "") or k3_ref
         fallback_used = bool(identity.get("fallback_used"))
         fallback_layer = FallbackLayer(
             identity.get("fallback_layer") or FallbackLayer.NONE.value
@@ -3007,7 +3035,7 @@ def reconcile_terminal_accounting(
         workflow_id=workflow_id,
         dispatch_id=occurrence_dispatch_id,
         attempt=attempt,
-        requested_model=K3_MODEL_REF,
+        requested_model=k3_ref,
         effective_model=effective,
         status=status,
         fallback_used=fallback_used,

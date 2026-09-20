@@ -887,7 +887,11 @@ class CodexTraderApp:
             candidate = by_key.get(key)
             if candidate is None:
                 continue
+            # Issue #287: config-driven metadata model ref.
+            from trader.delegation import resolve_k3_model_ref
+
             record = reconcile_terminal_accounting(
+                model_ref=resolve_k3_model_ref(self.config),
                 run_id=run_id,
                 workflow_id=workflow_id,
                 candidate=candidate,
@@ -1448,8 +1452,17 @@ class CodexTraderApp:
         records_by_key: dict[str, object] = {}
         worker_error: BaseException | None = None
 
+        # Issue #287: config-driven metadata model ref (envelope
+        # model_ref + ledger requested_model). Metadata ONLY — never
+        # a spawn model parameter; the executed model is decided by
+        # the OpenClaw agent config.
+        from trader.delegation import resolve_k3_model_ref
+
+        k3_metadata_model_ref = resolve_k3_model_ref(self.config)
+
         def _delegate_worker(key: str, candidate):
             return delegate_t24_candidate(
+                model_ref=k3_metadata_model_ref,
                 run_id=run_id,
                 workflow_id=wf,
                 candidate=candidate,
