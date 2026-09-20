@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m014-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:28d4d9eab3d8085c471340316fd9ad50402635e8390febca3ee2926ee42ca79b",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-page",
+    "evidence-2-fotmob-match-page",
+    "evidence-4-sports-mole-data-analysis"
+  ],
+  "rationale": "The research meets a reasonable quality bar for a T-24 pre-match forecast. Strengths: (1) multi-source corroboration — match results from ESPN cross-confirmed by Sportskeeda/FotMob form guides, injury feed partially corroborated by an independent report on McTominay; (2) quantitatively grounded — xG/xGA aggregates and an independent statistical model (52.5/24.9/22.6) closely align with the stated forecast (0.50/0.27/0.23); (3) honest uncertainty handling — limitations explicitly flag the two-round sample noise, Napoli's managerial transition variance, and unconfirmed matchday squads; (4) a substantive contrary_case (strong recent H2H draw record, De Bruyne form, weak-quality opposition caveat) rather than one-sided advocacy; (5) market-blind compliance is explicitly stated and the forecast appears model-driven rather than price-derived. Weaknesses are modest: evidence-1 (Sportskeeda editorial preview) is a lower-reliability secondary source, and all form signals rest on only two rounds — but these are disclosed, not concealed. Nothing suggests fabrication, cutoff violation, or confirmation bias. Label: CLEAR with medium-high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:919fee42-da5d-49f6-b7cc-7abdc00e2220",
+    "run_id": "919fee42-da5d-49f6-b7cc-7abdc00e2220",
+    "model": "glm-5.2"
+  }
+}

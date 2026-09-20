@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m014-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-page",
+    "evidence-2-fotmob-match-page",
+    "evidence-4-sports-mole-data-analysis"
+  ],
+  "rationale": "Research is internally consistent and well-sourced. Matched the contract: market-blind (no prices observed), evidence all published before cutoff, claims traceable to named URLs. Core home-favoring case rests on official-stats form (ESPN), a cross-confirmed injury differential (FotMob, with McTominay surgery independently corroborated), and an independent model output (52.5/24.9/22.6) that closely matches the researcher's own 0.50/0.27/0.23 forecast — good calibration discipline. Weaknesses are acknowledged rather than hidden: two-round sample noise, Allegri transition variance, unconfirmed matchday squads, and soft opposition for Inter's wins. Contrary case is substantive (4 of last 6 H2H draws, De Bruyne form) and correctly reflected in an elevated draw probability rather than a lopsided forecast. Sportskeeda/Sports Mole are mid-tier editorial sources, but key factual claims are cross-confirmed; nothing rises to WATCH/VETO level. No hindsight leakage indicators, no fabricated sourcing, probabilities coherent and sum to ~1.0.",
+  "packet_digest": "sha256:28d4d9eab3d8085c471340316fd9ad50402635e8390febca3ee2926ee42ca79b",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0d722cec-8e95-44ff-a425-b523489c7952",
+    "run_id": "0d722cec-8e95-44ff-a425-b523489c7952",
+    "model": "glm-5.2"
+  }
+}

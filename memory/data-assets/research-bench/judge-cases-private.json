@@ -1,160 +1,4 @@
 {
-  "daily-20260903T123017Z-m001-t2-7bce00dde353": {
-    "market_id": "3791921",
-    "researched_at": "2026-09-05T09:40:00Z",
-    "ranking": [
-      "home",
-      "away",
-      "draw"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "T-2 伤停刷新（Newcastle）：Dan Burn（踝）、William Osula（脚）、Joelinton（大腿/腹股沟）、Livramento（小腿）四人继续缺阵，无新增停赛或伤情；Sports Mole 9月4-5日最新 team news 与 The Football Faithful 交叉一致",
-        "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/team-news/newcastle-vs-bournemouth-injury-suspension-list-predicted-xis_604332.html",
-        "source_name": "Sports Mole (team news, matchweek 3 updated)",
-        "published_at": "2026-09-04T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "英超伤停权威汇总站，预测首发与 sportsgambler/starting11/FotMob 一致；与 thefootballfaithful.com 独立交叉确认同一伤停四人组"
-      },
-      {
-        "claim": "Newcastle 开局状态：上轮客场 2-0 胜热刺（Sky Sports form 确认），首轮主场平利物浦，Jaissle 体系下联赛开局不败；本轮回到 St James' Park 主场早场",
-        "source_url": "https://sports.yahoo.com/articles/preview-newcastle-vs-bournemouth-team-113500687.html",
-        "source_name": "Yahoo Sports (match preview)",
-        "published_at": "2026-09-04T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "主流预览，赛果与 Sky Sports form 页逐场核验一致（Spurs 0-2、Liverpool 1-1）"
-      },
-      {
-        "claim": "Bournemouth T-2 伤停刷新：Kroupi（脚）、Adli（小腿）、Milosavljevic（膝）、Araujo（大腿）缺阵，门将 Gregorio 因转会谈判缺阵；上轮 1-1 平埃弗顿、首轮负曼城，Marco Rose 带队两轮仅 1 分",
-        "source_url": "https://starting11.com/fixtures/newcastle-vs-bournemouth",
-        "source_name": "Starting11 (lineups & injuries tracker)",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "阵容/伤停追踪站，伤停名单与 Sports Mole、sportsgambler 多源一致"
-      },
-      {
-        "claim": "预测首发（开赛前约1小时才官宣）：Newcastle 4-3-3/4-2-3-1：Hornicek; Dedic, Thiaw, Botman, Hall; Gonzalez, Miley, Willock; Elanga, Wissa, Barnes；Bournemouth：Petrovic; Smith, Hill, Silva, Truffert; Cook, Scott; Rayan, Kluivert, Tavernier; Evanilson——双方均沿用上轮主力框架，无轮换/停赛类临场变数信号",
-        "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-bournemouth-prediction-team-news-lineups_604329.html",
-        "source_name": "Sports Mole (preview & predicted XIs)",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "预测首发与 Yahoo/WhoScored/sportsgambler 高度一致；国际比赛日后双方休息对等，无行程不利"
-      },
-      {
-        "claim": "状态对比（Sky Sports form 页核验）：Newcastle 近5场正式比赛 2胜2平1负仅输杯赛轮换阵容前的友谊赛计法外，联赛2轮4分排第7；Bournemouth 联赛2轮1分排第15，上赛季末段也仅1胜",
-        "source_url": "https://www.skysports.com/football/newcastle-united-vs-bournemouth/559472",
-        "source_name": "Sky Sports (form & H2H stats)",
-        "published_at": "2026-09-04T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "官方赛果数据，可独立核验"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "英国 Newcastle 当日逐小时天气未从气象源直接核验（搜索命中同名城市），但所有主流预览均未提及天气/场地风险，判断为非实质",
-      "官方首发开赛前约1小时公布，研究时点为多源一致的预测首发；若官宣与预测大幅偏离需人工复核",
-      "missing-signals 登记表（workspace 权威副本）中无 EPL 场景的『未查』类必查项，无需注入额外检索；本次已按契约刷新伤停/轮换/首发三类临场信号"
-    ],
-    "contrary_case": "历史交锋对 Bournemouth 有利：FotMob 全历史 H2H 8 平（5胜5平8负平局占比最高），上次交手 Bournemouth 2-1 取胜，且 sportsgambler 预览明确推荐 Bournemouth +0.25 亚盘并看好客场不败——平局/客胜尾部风险高于一般主胜场景",
-    "summary": "Newcastle 主场作战，Jaissle 时代开局状态强（平利物浦、客胜热刺），而 Bournemouth 换帅 Rose 后两轮仅1分且四名一线队球员缺阵；T-2 临场刷新（伤停/首发/轮换）未出现任何改变主力框架的信号。倾向 home 胜，排序 home > away > draw 与市场（home 0.46 / away 0.28 / draw 0.25）一致；但 H2H 平局占比高（8/18）且上次交手客胜，置信度取 medium 而非 high。",
-    "id": "daily-20260903T123017Z-m001-t2-7bce00dde353",
-    "case_id": "daily-20260903T123017Z-m001-t2-7bce00dde353",
-    "cutoff_at": "2026-09-05T09:40:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-05T09:34:32.571850Z",
-    "case_hash": "sha256:f95781cf331f1948",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260904T120149Z-m002-t24-5e7b95136b14": {
-    "market_id": "3791970",
-    "researched_at": "2026-09-04T12:20:00Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Leverkusen lost their 2026-27 Bundesliga opener 2-3 away at newly promoted SV Elversberg despite outshooting them on xG 1.88 to 1.27; captain Tapsoba's errors gifted two early goals, and late goals from Schick and Kofane nearly rescued a point. New coach Carles Martínez publicly demanded a response against Union Berlin.",
-        "source_url": "https://www.beinsports.com/en-us/soccer/bundesliga/articles/leverkusen-got-the-basics-wrong-laments-martinez-2026-08-30",
-        "source_name": "beIN Sports",
-        "published_at": "2026-08-30T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Major sports broadcaster match report; xG figures and coach quotes reliable."
-      },
-      {
-        "claim": "Union Berlin drew 3-3 at home with Eintracht Frankfurt on matchday 1, conceding a hat-trick to Ebnoutalib through individual defensive errors before a 92nd-minute Skarke equalizer completed a comeback; new coach Lustrinelli is transitioning the side from a back-five to a back-four and acknowledged defensive compactness is a work in progress.",
-        "source_url": "https://www.bundesliga.com/en/bundesliga/news/union-berlin-eintracht-frankfurt-match-report-highlights-matchday-1-38873",
-        "source_name": "Bundesliga.com",
-        "published_at": "2026-08-29T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Official league match report; highly reliable for scoreline and goal sequence."
-      },
-      {
-        "claim": "Union Berlin carry a long injury list into the fixture: Andrej Ilić (illness), Andrik Markgraf (cruciate ligament), Marvin Friedrich, Oliver Burke (Achilles), Robert Skov (muscle), and Stanley Nsoki (calf) are all out; Ilyas Ansah is pending a transfer.",
-        "source_url": "https://www.sofascore.com/news/union-berlin-vs-eintracht-frankfurt-preview-h2h-form-and-players-to-watch",
-        "source_name": "Sofascore",
-        "published_at": "2026-08-29T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Reputable live-data provider; injury list from matchweek 1 preview, may partially resolve by matchday 2."
-      },
-      {
-        "claim": "Head-to-head strongly favors Leverkusen: in the last 16 meetings Leverkusen won 9, drew 5, lost only 2. At BayArena, Leverkusen beat Union 2-0 in October 2025. Union's most recent win was a 1-0 home result in February 2026.",
-        "source_url": "https://www.worldfootball.net/match-report/co12/germany-bundesliga/ma11199875/bayer-leverkusen_1-fc-union-berlin/head-to-head",
-        "source_name": "worldfootball.net",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Established results database; H2H records verifiable across multiple sources (365scores, FotMob agree on 9-5-2)."
-      },
-      {
-        "claim": "Leverkusen's squad retains high-end attacking quality (Schick, Boniface back at the club, Tillman, Maza, Diaby and Doué among summer signings) and they won 4 of their last 5 preseason/friendly fixtures; their underlying chance creation (1.88 xG vs Elversberg, 60% possession) remained strong despite the opening defeat.",
-        "source_url": "https://www.bundesliga.com/en/bundesliga/clubs/bayer-04-leverkusen",
-        "source_name": "Bundesliga.com",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Official club page for squad/stats; friendly results cross-checked with aiscore."
-      },
-      {
-        "claim": "Union finished 11th in the Bundesliga last season and only narrowly avoided relegation trouble the year before; their away form has historically been weak, and their preseason included losses to Ipswich (2-4), Dynamo Dresden (1-2) and Aarau (1-2).",
-        "source_url": "https://www.aiscore.com/head-to-head/soccer-1-fc-union-berlin-vs-bayer-04-leverkusen",
-        "source_name": "AiScore",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Aggregated fixture database; preseason results consistent across sources."
-      },
-      {
-        "claim": "Union showed fighting spirit and set-piece threat in the 3-3 with Frankfurt (goals from Latte Lath, Querfeld, Skarke; two assists from Juranović), suggesting they remain dangerous from dead balls even while their open-play defense adapts to the new back-four.",
-        "source_url": "https://www.flashscore.com/news/soccer-bundesliga-union-berlin-eintracht-frankfurt-report-august-29-2026/WYXCGCto",
-        "source_name": "Flashscore",
-        "published_at": "2026-08-29T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Reputable live-score outlet match report; consistent with official Bundesliga report."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Season sample is one matchweek: both teams have played only one competitive league match in 2026-27, so current-season form signal is extremely thin.",
-      "Both clubs are under new head coaches (Carles Martínez at Leverkusen, Mauro Lustrinelli at Union) with tactical systems in transition; early-season volatility is elevated.",
-      "Leverkusen's opening 2-3 shock loss at newly promoted Elversberg revealed defensive individual errors despite winning the xG battle 1.88-1.27, so their true defensive level under the new coach is uncertain.",
-      "Union's injury list is long (Ilić, Markgraf, Friedrich, Burke, Skov, Nsoki all out), but the exact matchday squad availability 24h before kickoff is not fully confirmed.",
-      "No xG-based model output available for this specific fixture; probabilities are derived from H2H history, squad quality differential, home advantage, and situational context."
-    ],
-    "contrary_case": "The case against a Leverkusen home win is real: (1) Leverkusen just lost to a newly promoted side and their new-coach defensive structure produced three soft goals, with Tapsoba's errors symptomatic of a back line still learning Martínez's system — Union's direct set-piece threat (Juranović delivery, Querfeld aerial power, as seen vs Frankfurt) is exactly the kind of weapon that punishes disorganized defenses. (2) Union won the most recent H2H 1-0 in February 2026 and have drawn 5 of the last 16 meetings, so they are not historically overmatched to the degree the table suggests. (3) Leverkusen may be without full fluency after another summer of heavy squad turnover (Palacios departed, multiple new signings integrating), and early-season favorites with new coaches are a classic upset spot. (4) Union's 92nd-minute comeback equalizer shows strong mentality under Lustrinelli. A draw or narrow Union win is plausible if Leverkusen's defensive errors persist.",
-    "summary": "Bundesliga matchweek 2 at BayArena. Leverkusen (new coach Carles Martínez) come off a shock 2-3 opening loss at newly promoted Elversberg in which they won the xG battle 1.88-1.27 but were punished by individual defensive errors; the coach has publicly demanded a response and the squad (Schick, Boniface, Tillman, Maza, Diaby, Doué) is materially stronger than Union's. Union Berlin (new coach Lustrinelli, transitioning back-5 to back-4) drew 3-3 at home with Frankfurt after conceding a hat-trick through defensive mistakes, and travel with a long injury list (Ilić, Markgraf, Friedrich, Burke, Skov, Nsoki out). H2H is heavily Leverkusen-sided (9W-5D-2L in last 16; 2-0 Leverkusen at BayArena last October), though Union won the most recent meeting 1-0 in Berlin. Weighing squad quality, home advantage, H2H dominance, and Union's depleted/transitional defense against Leverkusen's own early-season defensive wobble and new-coach uncertainty: home win is the clear modal outcome, draw the live secondary. Forecast: home 0.58 / draw 0.24 / away 0.18, medium confidence given the one-match season sample and dual coaching transitions.",
-    "id": "daily-20260904T120149Z-m002-t24-5e7b95136b14",
-    "case_id": "daily-20260904T120149Z-m002-t24-5e7b95136b14",
-    "cutoff_at": "2026-09-04T12:20:00+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-05T11:00:05.822172Z",
-    "case_hash": "sha256:5eaafd92d7873a9b",
-    "template_version": "1",
-    "status": "PENDING"
-  },
   "daily-20260904T120149Z-m003-t24-5e7b95136b14": {
     "market_id": "3791987",
     "researched_at": "2026-09-05T00:13:30Z",
@@ -241,9 +85,164 @@
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260904T120149Z-m005-t24-5e7b95136b14": {
-    "market_id": "3791936",
-    "researched_at": "2026-09-05T00:09:30Z",
+  "daily-20260904T120149Z-m013-t24-5e7b95136b14": {
+    "market_id": "3791912",
+    "researched_at": "2026-09-04T12:25:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Lens sit 7th with 3 points after two rounds (beat Auxerre 5-2, lost 1-2 at Strasbourg); Lorient sit 14th with 1 point (0-0 vs Nice, 1-2 home loss to Troyes) and are winless.",
+        "source_url": "https://www.forebet.com/en/football/matches/lens-lorient-2495947",
+        "source_name": "Forebet",
+        "published_at": "2026-09-04T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Aggregated stats/prediction site; early-season table."
+      },
+      {
+        "claim": "Lens have won 5 of the last 6 home Ligue 1 meetings vs Lorient, winning by 2+ goals in their last 3 home H2H and scoring 2+ in each of the last 5 home H2H; unbeaten in last 6 home vs Lorient.",
+        "source_url": "https://www.forebet.com/en/football/matches/lens-lorient-2495947",
+        "source_name": "Forebet",
+        "published_at": "2026-09-04T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "H2H trend stats; historical pattern, not a guarantee."
+      },
+      {
+        "claim": "Lens lead Ligue 1 in goals (6 in two matches) and expected goals (7.34 xG); Florian Thauvin has 3 goals and leads the league in xG (2.43).",
+        "source_url": "https://rg.org/news/soccer/psg-vs-monaco-lens-vs-lorient-ligue-1-matchweek-3-odds-best-bets",
+        "source_name": "RG.org",
+        "published_at": "2026-09-03T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Betting/analysis outlet citing Opta-style xG; two-round sample."
+      },
+      {
+        "claim": "Lens injury list: Jhoanner Chavez, Samson Baidoo, Regis Gurtner and Jonathan Gradit (lower leg fracture) out; Odsonne Edouard and Saud Abdulhamid carrying knocks.",
+        "source_url": "https://rg.org/news/soccer/psg-vs-monaco-lens-vs-lorient-ligue-1-matchweek-3-odds-best-bets",
+        "source_name": "RG.org",
+        "published_at": "2026-09-03T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "Injury news; raises downside risk for the home side."
+      },
+      {
+        "claim": "Lorient opened with a goalless draw vs Nice and showed little attacking ambition; they remain winless after two rounds and lost 1-2 at home to Troyes.",
+        "source_url": "https://www.toffeeweb.com/ng/lens-vs-lorient-predictions-picks-odds-05-09-2026",
+        "source_name": "Toffeeweb",
+        "published_at": "2026-09-04T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Preview/analysis; consistent with Lorient's low attacking output."
+      },
+      {
+        "claim": "Lorient's squad lost forward Bamba Dieng (15 goals last season) on a free at the end of the prior campaign, weakening their attack.",
+        "source_url": "https://sports.yahoo.com/soccer/teams/lorient",
+        "source_name": "Yahoo Sports / Playmakerstats",
+        "published_at": "2026-08-01T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Departure news; reduces Lorient's goal threat."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Season sample is only two rounds for both clubs; early-season form is noisy.",
+      "Lens carry a meaningful defensive injury list (Chavez, Baidoo, Gurtner, Gradit out; Edouard and Abdulhamid doubtful), which raises draw/away variance relative to a full-strength baseline.",
+      "No decision-time market prices were used; probabilities are football-judgment estimates only."
+    ],
+    "contrary_case": "Lens are missing multiple defenders (Gradit, Baidoo, Gurtner, Chavez) and may be without Edouard/Abdulhamid, so a makeshift back line could concede and drop points. Lens also just lost to Strasbourg despite scoring first, showing fragility when leading. Lorient are defensively organized (0-0 vs Nice) and historically competitive in this fixture (narrow all-time H2H edge), so a low-scoring draw or a smash-and-grab away win is a live outcome if Lens' injuries bite and their finishing regresses.",
+    "summary": "Market-blind T-24 read: Lens are clear home favourites. They top Ligue 1 for goals and xG through two rounds, are strong at Stade Bollaert-Delelis, and dominate the recent home H2H vs Lorient (5 wins in last 6, 2+ goals in last 5). Lorient are winless, goal-shy, and missing departed talisman Bamba Dieng. The main risk to a home win is Lens' lengthy defensive injury list and their late collapse vs Strasbourg, which keeps draw (and to a lesser extent an away upset) credible. Forecast: home 0.62 / draw 0.23 / away 0.15, medium confidence, no veto.",
+    "id": "daily-20260904T120149Z-m013-t24-5e7b95136b14",
+    "case_id": "daily-20260904T120149Z-m013-t24-5e7b95136b14",
+    "cutoff_at": "2026-09-04T12:25:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-05T11:00:05.822172Z",
+    "case_hash": "sha256:92b601f43158cd24",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260904T120149Z-m014-t24-5e7b95136b14": {
+    "market_id": "3789626",
+    "researched_at": "2026-09-04T12:35:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Inter are defending Serie A champions and opened 2026-27 with two wins (4-1 vs Monza, 1-0 at Cagliari), posting ~2.54 xG and 0.77 xGA per game with 68% average possession.",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401874937/napoli-internazionale",
+        "source_name": "ESPN match page",
+        "published_at": "2026-09-04T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Official-stats-based season aggregates; two-round sample only."
+      },
+      {
+        "claim": "Napoli under new manager Massimiliano Allegri beat Genoa 2-0 then lost 1-2 at home to Como in round 2, an uneven start to the campaign.",
+        "source_url": "https://www.sportskeeda.com/football/inter-milan-vs-napoli-prediction-betting-tips-september-5th-2026",
+        "source_name": "Sportskeeda preview",
+        "published_at": "2026-09-03T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Editorial preview; results cross-confirmed by ESPN and FotMob form guides."
+      },
+      {
+        "claim": "Napoli are without Scott McTominay (heart surgery), Alessandro Buongiorno (meniscus, out until early October), Benoit Badiashile and Luca Marianucci; Inter miss only Djed Spence.",
+        "source_url": "https://www.fotmob.com/matches/inter-vs-napoli/2u0kq3",
+        "source_name": "FotMob match page",
+        "published_at": "2026-09-04T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Aggregated injury feed; McTominay surgery independently reported by Fox Sports."
+      },
+      {
+        "claim": "Head-to-head is exceptionally draw-heavy: the last six league meetings produced one Inter win, four draws and one Napoli win, with the last three San Siro league meetings finishing 1-1, 1-1 and 2-2; both teams scored in each of the last five meetings.",
+        "source_url": "https://www.transfermarkt.us/vergleich/bilanzdetail/verein/46/gegner_id/6195",
+        "source_name": "Transfermarkt H2H record",
+        "published_at": null,
+        "supports": "draw",
+        "reliability_note": "Historical results database; cross-checked against AiScore and 365scores H2H listings."
+      },
+      {
+        "claim": "Independent statistical model rates the match Inter 52.5%, draw 24.9%, Napoli 22.6%, with most likely scorelines 1-0, 2-1, 2-0 and likeliest draw 1-1.",
+        "source_url": "https://www.sportsmole.co.uk/football/serie-a/inter-milan-vs-napoli_game_257092.html",
+        "source_name": "Sports Mole data analysis",
+        "published_at": "2026-09-03T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Proprietary model output; used as a sanity check, not as a market price."
+      },
+      {
+        "claim": "Kevin De Bruyne is Napoli's early-season top scorer (3 goals) and their attack retains enough quality to punish a home side, keeping an away result live despite the absences.",
+        "source_url": "https://www.sportsmole.co.uk/football/serie-a/inter-milan-vs-napoli_game_257092.html",
+        "source_name": "Sports Mole match guide",
+        "published_at": "2026-09-03T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Player-stat aggregation over a two-round sample."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Early-season sample: only two Serie A rounds played by each side, so current-season form signals are noisy.",
+      "Napoli are in a managerial transition (Allegri's third competitive match) and their tactical identity is not yet settled, raising variance.",
+      "Exact return dates and matchday squads not yet confirmed at T-24; late fitness news (especially Napoli's depleted back line) could shift probabilities.",
+      "Research conducted under market-blind contract: no decision-time market prices were observed or inferred."
+    ],
+    "contrary_case": "The draw is a strongly live outcome: four of the last six H2H meetings ended level, including 2-2 in January 2026, and Allegri teams are historically pragmatic in big away fixtures. Napoli still field elite attacking talent (De Bruyne in form), and Inter's two wins came against Monza and Cagliari, far weaker opposition. If Napoli's makeshift back line holds early and the game compresses into a low-event tactical battle, a draw or even a Napoli smash-and-grab is entirely plausible, making the home win far from safe.",
+    "summary": "Serie A Round 3, San Siro: champions Inter (2/2 wins, dominant xG profile, near-full squad) host a Napoli side in transition under Allegri, coming off a home defeat to Como and missing McTominay, Buongiorno, Badiashile and Marianucci. Inter are clear but not overwhelming favorites; the fixture's strong recent draw history (4 of last 6, three straight 1-1/2-2 at San Siro) and Napoli's residual attacking quality keep the draw elevated. Forecast: home 0.50, draw 0.27, away 0.23, medium confidence, no vetoes.",
+    "id": "daily-20260904T120149Z-m014-t24-5e7b95136b14",
+    "case_id": "daily-20260904T120149Z-m014-t24-5e7b95136b14",
+    "cutoff_at": "2026-09-04T12:35:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-05T11:00:05.822172Z",
+    "case_hash": "sha256:a3a6c8be31a4858f",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260904T120149Z-m015-t24-5e7b95136b14": {
+    "market_id": "3792005",
+    "researched_at": "2026-09-04T12:10:00Z",
     "ranking": [
       "away",
       "draw",
@@ -253,83 +252,162 @@
     "market_consistency": "aligned",
     "evidence": [
       {
-        "claim": "RB Leipzig opened 2026/27 with a 3-0 home win over Borussia Mönchengladbach (goals from Baku, Nusa, Reitz) after a 6-0 DFB-Pokal win over Eintracht Trier — nine goals without reply across their first two competitive matches under new coach Martin Demichelis.",
-        "source_url": "https://www.sportskeeda.com/football/werder-bremen-vs-rb-leipzig-prediction-betting-tips-5th-september-2026",
-        "source_name": "Sportskeeda",
+        "claim": "Bayern have won the last 12 consecutive meetings with Schalke, including a 6-0 win in the most recent meeting (May 2023); across the last five meetings Bayern outscored Schalke 21-0.",
+        "source_url": "https://www.goal.com/en/news/schalke-bayern-munich-bundesliga-preview/blt57d6c8f50474e115",
+        "source_name": "Goal.com preview / Bavarian Football Works",
         "published_at": "2026-09-03T00:00:00Z",
         "supports": "away",
-        "reliability_note": "Mainstream sports media; results cross-confirmed by multiple outlets."
+        "reliability_note": "Established football news outlet; H2H record corroborated by AiScore historical listing."
       },
       {
-        "claim": "Werder Bremen lost their Bundesliga opener 4-1 at home to SC Freiburg (Suzuki hat-trick, Matanović; Stalmach consolation), leaving them 16th with 0 points and a -3 goal difference.",
-        "source_url": "https://www.werder.de/en/news/first-team/2026-2027/preview-svwrbl-04092026",
-        "source_name": "Werder Bremen official site",
-        "published_at": "2026-09-04T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Club official source; result itself is factual."
-      },
-      {
-        "claim": "Leipzig are unbeaten against Werder across the last six shared Bundesliga seasons (last Werder win 18 May 2019); RBL have won 13 of 19 total meetings and both 2025/26 fixtures, including a 2-1 win at the Weserstadion.",
-        "source_url": "https://sports.yahoo.com/articles/rbl-look-continue-strong-start-104000706.html",
-        "source_name": "Yahoo Sports / RB Leipzig",
+        "claim": "Bayern opened 2026-27 with a 5-1 Bundesliga win over Stuttgart, a 2-1 Supercup win over Dortmund, and a 4-1 DFB-Pokal win at Osnabrück — 11 goals in three competitive matches; Kane, Olise, Díaz, Kimmich all available.",
+        "source_url": "https://sports.yahoo.com/articles/preview-schalke-04-vs-bayern-164500237.html",
+        "source_name": "Goal.com preview / Yahoo Sports predicted lineups",
         "published_at": "2026-09-03T00:00:00Z",
         "supports": "away",
-        "reliability_note": "H2H record corroborated by Werder's own official preview."
+        "reliability_note": "Multiple corroborating outlets on Bayern's early-season form."
       },
       {
-        "claim": "Werder suffer a severe injury crisis: Jens Stage (thigh, out until ~2027), Justin Njinmah (out for weeks/months), Felix Agu (calf, mid-September), Mitchell Weiser and Keke Topp (cruciate, long-term); Samuel Mbangula also left on loan to Bologna.",
-        "source_url": "https://www.getfootballnewsgermany.com/2026/jens-stage-injury-2027",
-        "source_name": "Get German Football News",
+        "claim": "Schalke, newly promoted as Bundesliga 2 champions, lost their MD1 Bundesliga opener 0-3 away at FC Augsburg and sit 16th/17th with a -3 goal difference.",
+        "source_url": "https://www.bundesliga.com/en/bundesliga/clubs/fc-schalke-04",
+        "source_name": "bundesliga.com club page / ESPN standings",
         "published_at": "2026-09-01T00:00:00Z",
         "supports": "away",
-        "reliability_note": "Specialist German football outlet; injury list cross-confirmed by FotMob and Yahoo previews."
+        "reliability_note": "Official league source."
       },
       {
-        "claim": "Leipzig also have absences (Baumgartner thigh, Ouédraogo shoulder, Rômulo knee, Nyland foot), but their matchday-1 XI (Vandevoordt; Baku, Lukeba, Orbán, Raum; Seiwald, Reitz, Banzuzi; Gruda, Gomis, Nusa) kept a clean sheet and their squad depth is materially greater than Werder's.",
-        "source_url": "https://onefootball.com/en/news/preview-werder-bremen-vs-rb-leipzig-team-news-lineups-predictions-bundesliga-0509-43394906",
-        "source_name": "OneFootball / Playmakerstats",
-        "published_at": "2026-09-03T00:00:00Z",
+        "claim": "Schalke are unbeaten in their last 14 competitive home matches (11 wins, 3 draws) dating to September 2025, and had the best defense in Bundesliga 2 last season (31 goals conceded); the Veltins-Arena crowd is expected to be a factor in their first home top-flight match back.",
+        "source_url": "https://fcbayern.com/en/news/2026/09/facts-on-fc-schalke-04-vs.-fc-bayern-bundesliga-md-2",
+        "source_name": "fcbayern.com match facts",
+        "published_at": "2026-09-03T13:20:00Z",
+        "supports": "home",
+        "reliability_note": "Club official site; the home-unbeaten run was compiled in the second tier, limiting its transferability."
+      },
+      {
+        "claim": "Schalke absences: Ron Schallenberg (red-card suspension), Kenan Karaman (hip, doubtful), Adrian Gantenbein (ankle), Bryan Lasme (calf), Ayman Gülasi (long-term). Bayern absences: Serge Gnabry (thigh, out), Lennart Karl (thigh, out), Jamal Musiala (illness, late call/doubtful).",
+        "source_url": "https://www.fotmob.com/matches/bayern-munchen-vs-schalke-04/3b89j1",
+        "source_name": "FotMob / The Athletic injury report / Bulinews",
+        "published_at": "2026-09-04T00:00:00Z",
         "supports": "away",
-        "reliability_note": "Aggregated lineup/injury data; consistent across sources."
+        "reliability_note": "Aggregated injury listings consistent across FotMob, The Athletic, and Bulinews; Bayern's depth covers their absences more easily than Schalke's."
       },
       {
-        "claim": "Werder scored only 37 league goals last season (second-fewest in the Bundesliga) and have now lost their most dependable scorer (Stage, 10 goals in each of the past two seasons), weakening their ability to punish Leipzig at home.",
-        "source_url": "https://footballwhispers.com/blog/werder-bremen-vs-rb-leipzig-prediction-05-09-2026",
-        "source_name": "Football Whispers",
-        "published_at": "2026-09-03T00:00:00Z",
+        "claim": "ESPN match-page team stats: Bayern averaging 5.0 goals scored and 3.93 xG per match early in the season versus Schalke's 0.0 goals scored and 1.54 xG, with Schalke conceding 3.52 xGA.",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401884801/bayern-munich-schalke-04",
+        "source_name": "ESPN match page",
+        "published_at": "2026-09-04T00:00:00Z",
         "supports": "away",
-        "reliability_note": "Stats-based preview; goal tally is verifiable historical data."
-      },
-      {
-        "claim": "Werder are at home at the Weserstadion for their first home game of the season, and home crowd backing plus a likely aggressive response after a 4-1 humiliation gives them a plausible path to at least a point; Leipzig have not won their last two Bundesliga away fixtures dating to last season.",
-        "source_url": "https://www.sportsmole.co.uk/football/werder-bremen/bundesliga-title-race/preview/werder-bremen-vs-rb-leipzig-prediction-team-news-lineups_604380.html",
-        "source_name": "Sports Mole",
-        "published_at": "2026-09-03T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": "Mainstream preview; away-form caveat is factual but a small sample."
+        "reliability_note": "Very small early-season sample (one league match each); directional signal only."
       }
     ],
     "veto_reasons": [],
     "limitations": [
-      "Sample of competitive 2026/27 fixtures is only one Bundesliga matchday plus one DFB-Pokal tie for each side; early-season form signals are noisy.",
-      "No access to decision-time market prices (market-blind contract); probabilities derived from football fundamentals only.",
-      "Werder's injury list is long and fluid; exact starting XI and Thioune's tactical adjustments after the 4-1 Freiburg defeat are not confirmed at research time.",
-      "Leipzig are integrating a new head coach (Demichelis) and several new signings; two strong results may flatter underlying performance."
+      "Season sample is one Bundesliga matchday (MD2); both teams' 2026-27 league form is based on a single match plus cup fixtures.",
+      "Musiala availability is a late call (illness/neurological precaution); his return would strengthen Bayern further, his absence is already priced into this assessment.",
+      "Schalke's 14-match competitive home unbeaten run was built entirely in Bundesliga 2 and pre-season; it has not been tested against top-tier opposition this season (lost 0-3 to Real Madrid and Atalanta in home friendlies).",
+      "No decision-time market prices were visible to the producer (market-blind contract); probabilities are model judgment only."
     ],
-    "contrary_case": "The case for Werder (home win or draw) rests on: (1) home advantage at the Weserstadion in their first home match of the season with a motivated crowd; (2) a likely intense reaction from Thioune's side after the 4-1 Freiburg humiliation — new coaches/teams often bounce back tactically; (3) Leipzig's own absentees (Baumgartner, Ouédraogo, Rômulo, Nyland) and the integration risk of a new coach and new signings with only two competitive matches as evidence; (4) Leipzig's away form at the end of 2025/26 was productive in attack but they failed to win their last two Bundesliga road games, and early-season matches are historically volatile. If Werder score first and sit compact, a draw or narrow home upset is a live possibility.",
-    "summary": "Bundesliga MD2: SV Werder Bremen host RB Leipzig at the Weserstadion on 2026-09-05. All football-fundamental signals point to Leipzig: they have scored nine goals without reply across their first two competitive matches under new coach Demichelis (3-0 vs Gladbach, 6-0 Pokal vs Trier), while Werder were thrashed 4-1 at home by Freiburg and are mired in an injury crisis — Stage (out until ~2027), Njinmah (weeks), Agu, Weiser, Topp all sidelined, with Mbangula sold. H2H is overwhelmingly one-sided: Leipzig unbeaten vs Werder since May 2019, winning 13 of 19 meetings including both last season (2-1 at this venue). Werder's attack was already the league's second-weakest (37 goals) before losing its top scorer. Countervailing factors keeping confidence at medium rather than high: only one league matchday of evidence, Leipzig's own injury list and new-coach integration risk, home crowd effect, and early-season volatility. Forecast: away win 0.56, draw 0.24, home win 0.20 — ranking away > draw > home.",
-    "id": "daily-20260904T120149Z-m005-t24-5e7b95136b14",
-    "case_id": "daily-20260904T120149Z-m005-t24-5e7b95136b14",
-    "cutoff_at": "2026-09-05T00:09:30+00:00",
+    "contrary_case": "Schalke return to a sold-out Veltins-Arena where they are unbeaten in 14 straight competitive matches, and their promotion was built on the second tier's best defense (31 conceded). Bayern are without Musiala (late call), Gnabry, and Karl, and have occasionally started slowly away after cup weeks. A compact low block plus a raucous crowd could frustrate Bayern into a draw or narrow game — but even in that script, Schalke's depleted attack (Karaman doubtful, Schallenberg suspended) makes a home win a long shot.",
+    "summary": "Bundesliga MD2: newly promoted Schalke host Bayern at the Veltins-Arena. Bayern arrive in dominant form (5-1 Stuttgart, Supercup and Pokal wins, 11 goals in 3 competitive games) and have won 12 straight H2H meetings with a 21-0 aggregate across the last five. Schalke lost their opener 0-3 at Augsburg and miss Schallenberg (suspended) plus several attackers, though their 14-match home unbeaten run and strong defensive identity give them a puncher's chance at a draw. Forecast: away win 0.78, draw 0.14, home win 0.08 — Bayern a heavy but not lock-level favorite given the hostile away atmosphere and early-season sample.",
+    "id": "daily-20260904T120149Z-m015-t24-5e7b95136b14",
+    "case_id": "daily-20260904T120149Z-m015-t24-5e7b95136b14",
+    "cutoff_at": "2026-09-04T12:10:00+00:00",
     "phase": "T24",
     "created_at": "2026-09-05T11:00:05.822172Z",
-    "case_hash": "sha256:67987d6947968ac3",
+    "case_hash": "sha256:a9463d662ae6df63",
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260904T120149Z-m008-t24-5e7b95136b14": {
-    "market_id": "3791994",
-    "researched_at": "2026-09-05T00:20:00Z",
+  "daily-20260904T120149Z-m016-t24-5e7b95136b14": {
+    "market_id": "3792016",
+    "researched_at": "2026-09-05T00:12:30Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Hull City won their opening two Premier League matches 2-0 vs Manchester United (home) and 1-0 at Coventry City, sitting 2nd with 6 points and zero goals conceded.",
+        "source_url": "https://www.premierleague.com/en/clubs/88/hull-city/overview",
+        "source_name": "Premier League official club page",
+        "published_at": "2026-08-29T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Official league source; standings and results as of matchweek 2."
+      },
+      {
+        "claim": "Aston Villa lost 0-4 at Brighton and 0-1 at home to Arsenal, sitting 19th with 0 points, 0 goals scored and 5 conceded.",
+        "source_url": "https://www.premierleague.com/en/clubs/7/aston-villa/overview",
+        "source_name": "Premier League official club page",
+        "published_at": "2026-08-31T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Official league source; standings and results as of matchweek 2."
+      },
+      {
+        "claim": "Aston Villa's summer exodus removed goalkeeper Emi Martinez, defender Ezri Konsa, midfielders Youri Tielemans and Morgan Rogers, and striker Ollie Watkins; Villa were hammered 4-0 by Brighton in the opener amid 'an air of despondency' and a major rebuild under Emery.",
+        "source_url": "https://abcnews.com/Sports/wireStory/aston-villa-turmoil-after-big-departures-arsenal-premier-136006094",
+        "source_name": "ABC News (AP wire)",
+        "published_at": "2026-08-29T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Wire report ahead of the Arsenal matchweek 2 fixture; documents squad turnover and early crisis."
+      },
+      {
+        "claim": "Hull are without injured Butland (shoulder), Zambrano (hamstring), Matazo (knee), Gyabi (thigh) and Hughes (groin), with Crooks (quad) to be assessed; Hull are on a seven-game unbeaten home league run (W4 D3) but have won only one of their last 16 meetings with Aston Villa (D4 L11).",
+        "source_url": "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-aston-villa-prediction-team-news-lineups_604337.html",
+        "source_name": "Sportsmole match preview",
+        "published_at": "2026-09-03T00:00:00Z",
+        "supports": null,
+        "reliability_note": "Established preview outlet; team news collated from press conferences. H2H record mostly pre-2017, low relevance."
+      },
+      {
+        "claim": "Aston Villa will be without suspended Joao Gomes and injured Amadou Onana, with Johan Manzambi and Brian Madjo also expected to miss out; Nicolas Jackson should lead the attack again after an encouraging debut vs Arsenal.",
+        "source_url": "https://sports.yahoo.com/articles/hull-city-vs-aston-villa-185000521.html",
+        "source_name": "Yahoo Sports preview",
+        "published_at": "2026-09-03T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Syndicated preview; consistent with other outlets on Villa absences."
+      },
+      {
+        "claim": "Bookmaker-sourced preview prices Aston Villa as moderate favorites (~51% moneyline vs Hull 24%, draw 26%) despite Villa's poor start, and Villa face a Champions League trip to Club Brugge on September 8, three days after this match.",
+        "source_url": "https://sports.yahoo.com/articles/hull-city-vs-aston-villa-173200780.html",
+        "source_name": "Yahoo Sports / DraftKings predictions and ESPN fixtures",
+        "published_at": "2026-09-02T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Market-implied probabilities used only as a quality-prior cross-check, not as decision-time Polymarket data; fixture list confirms UCL congestion."
+      },
+      {
+        "claim": "Hull won promotion via the Championship play-offs (6th place, no goals conceded in three play-off matches) under Sergej Jakirovic, whose compact, aggressive 4-2-3-1/5-4-1 structure has carried into the top flight.",
+        "source_url": "https://www.nytimes.com/athletic/7363190/2026/06/19/hull-city-premier-league-fixtures-2026-27-schedule",
+        "source_name": "The Athletic / Sports Gambling Podcast season preview",
+        "published_at": "2026-06-19T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Background context on Hull's tactical identity and promotion pedigree."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Two-match season sample for both teams; promoted-side early form and crisis-club early collapse are both noisy signals prone to regression.",
+      "Conflicting reports on Boubacar Kamara's availability (one older article cited a 10-week ankle injury; recent predicted lineups include him) — squad status not fully verified.",
+      "Head-to-head record (Hull 1 win in last 16 vs Villa) is heavily dated (mostly pre-2017) and of limited relevance given both squads have been completely rebuilt.",
+      "No access to verified xG models or confirmed lineups at research time; Villa's UCL fixture congestion impact is speculative.",
+      "Kamara/Goretzka midfield pairing and Jackson-led attack have minimal playing time together; chemistry estimates are uncertain."
+    ],
+    "contrary_case": "Hull City have won their opening two Premier League matches without conceding (2-0 vs Manchester United at home, 1-0 away at Coventry), are unbeaten in seven home league games (W4 D3), and face an Aston Villa side in genuine crisis: zero points, zero goals scored and five conceded across two matches, a summer exodus that removed Martinez, Konsa, Tielemans, Rogers and Watkins, a suspension for Joao Gomes, injuries to Onana, Manzambi and Madjo, and a Champions League trip to Club Brugge three days later that may force rotation. If Hull's compact 5-4-1/3-4-3 block holds and Villa's rebuilt attack fails to click again, a home win or a low-scoring draw is entirely plausible — the away-favorite case rests heavily on squad-quality priors rather than any current-season evidence.",
+    "summary": "Newly promoted Hull City (2nd, 6 pts, 3-0 goal difference, clean sheets in both matches) host a decimated Aston Villa (19th, 0 pts, 0 goals for, 5 against) at the MKM Stadium. Villa lost their entire spine in the summer window and have additional absences (Joao Gomes suspended; Onana, Manzambi, Madjo injured), with a UCL opener at Club Brugge on Sep 8 creating rotation risk. Hull miss five players (Butland, Zambrano, Matazo, Gyabi, Hughes; Crooks doubtful) but their defensive structure under Jakirovic has been flawless so far. Villa retain a clear individual quality edge (Jackson, Garnacho, McGinn, Barkley, Buendia, Pau Torres) and bookmaker-implied consensus still leans away (~51% per DraftKings-sourced preview), but current form, momentum, home advantage and Villa's attacking dysfunction narrow the gap substantially. Forecast leans away win as modal outcome on squad-quality priors, with elevated draw mass reflecting Villa's likely caution and Hull's containment strength.",
+    "id": "daily-20260904T120149Z-m016-t24-5e7b95136b14",
+    "case_id": "daily-20260904T120149Z-m016-t24-5e7b95136b14",
+    "cutoff_at": "2026-09-05T00:12:30+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-05T11:00:05.822172Z",
+    "case_hash": "sha256:3a0a48e6643df0b7",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260904T120149Z-m019-t24-5e7b95136b14": {
+    "market_id": "3791959",
+    "researched_at": "2026-09-05T00:14:30Z",
     "ranking": [
       "home",
       "draw",
@@ -339,146 +417,70 @@
     "market_consistency": "aligned",
     "evidence": [
       {
-        "claim": "Head-to-head record strongly favors Brighton: 12 wins vs 4 for Leeds in the last 22 meetings, with 6 draws; Brighton won the most recent home meeting 3-0 (Nov 2025), while Leeds took the last overall meeting 1-0 at Elland Road via a 96th-minute Calvert-Lewin goal (May 2026)",
-        "source_url": "https://footystats.org/england/brighton-hove-albion-fc-vs-leeds-united-fc-h2h-stats",
-        "source_name": "FootyStats H2H",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Aggregated historical results; consistent with BBC match archive"
-      },
-      {
-        "claim": "Brighton are in strong early-season form: 4-0 home win vs Aston Villa (Aug 23), 4-0 vs Tromso in Conference League qualifying, and a 4-3 away win at Chelsea (Aug 30), placing them near the top of the early Premier League table",
-        "source_url": "https://www.skysports.com/football/brighton-and-hove-albion-vs-leeds-united/559466",
-        "source_name": "Sky Sports form guide",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Official match results; high reliability"
-      },
-      {
-        "claim": "Leeds are unbeaten to start the 2026-27 Premier League season (1-1 at Nottingham Forest, 1-1 at home to Brentford) plus a Carabao Cup win at Forest, showing resilience but also a propensity for draws against mid-table opposition",
-        "source_url": "https://www.skysports.com/football/brighton-and-hove-albion-vs-leeds-united/559466",
-        "source_name": "Sky Sports form guide",
-        "published_at": null,
+        "claim": "Nice sit 17th in Ligue 1 with 1 point from 2 rounds and have scored 0 goals (0-0 vs Lorient at home, 0-3 away at Paris FC); they rank 18th in goals scored per game (0.00) but 3rd in possession (56.9%) and field tilt (67%), indicating territorial control without finishing.",
+        "source_url": "https://www.nytimes.com/athletic/football/game/le-mans-vs-nice/dEaT2Z3VqumSjGpl",
+        "source_name": "The Athletic match page (Nice vs Le Mans)",
+        "published_at": "2026-09-04T00:00:00Z",
         "supports": "draw",
-        "reliability_note": "Official match results; high reliability"
+        "reliability_note": "Reputable outlet; season stats consistent across ESPN/Wikipedia standings."
       },
       {
-        "claim": "Leeds defensive availability is compromised: Joe Rodon (thigh) out after injury on Aug 30, with Gabriel Gudmundsson, Ilia Gruev and Mateo Joseph also missing, forcing a back-line reshuffle at the Amex",
-        "source_url": "https://www.365scores.com/en-us/football/match/premier-league-7/brighton-leeds-united-36-38-7",
-        "source_name": "365Scores match page (missing players)",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Team-news aggregation pre-lineup confirmation; moderate reliability"
-      },
-      {
-        "claim": "Brighton have multiple attacking absentees: Kaoru Mitoma (hamstring, mid-Sept), Yankuba Minteh (leg, mid-Nov), Evan Ferguson (ankle, early Oct), Stefanos Tzimas (ACL), and Georginio Rutter doubtful with physical discomfort, thinning forward depth despite strong overall form",
-        "source_url": "https://www.fotmob.com/matches/leeds-vs-brighton/2vqp9d",
-        "source_name": "FotMob injury news",
-        "published_at": null,
+        "claim": "Le Mans, newly promoted to Ligue 1 after a 17-year absence, are 13th with 1 point: 2-2 home vs Brest and 2-3 away at Rennes; they have scored 4 and conceded 5, playing courageously but leaving space behind.",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1",
+        "source_name": "Wikipedia 2026-27 Ligue 1 / ESPN standings",
+        "published_at": "2026-09-04T00:00:00Z",
         "supports": "away",
-        "reliability_note": "Injury-list aggregation; return dates are estimates"
+        "reliability_note": "Standings/results cross-verified with ESPN table."
       },
       {
-        "claim": "Brighton beat Leeds 2-0 in the last Amex meeting between the sides and Leeds have historically struggled at the Amex; pundit previews point to a controlled home win with under 2.5 goals as a common script",
-        "source_url": "https://www.mightytips.com/football-predictions/brighton-vs-leeds-united-prediction-05-09-2026",
-        "source_name": "MightyTips preview (updated 2026-09-03)",
+        "claim": "Nice absentees include Moise Bombito, Laurent Abergel, Morgan Sanson, Ali Abdi and Mohamed Amoura (injuries); Le Mans travel without suspended Djibril Sidibe, first-choice GK Nicolas Kocik hurt his ankle on matchday two, and Yohou/Colas/Larouci are also doubts.",
+        "source_url": "https://www.sportsmole.co.uk/football/nice/preview/nice-vs-le-mans-prediction-team-news-lineups_604318.html",
+        "source_name": "Sportsmole preview (Nice vs Le Mans)",
+        "published_at": "2026-09-04T00:00:00Z",
+        "supports": null,
+        "reliability_note": "Established preview outlet; injury lists corroborated by dailysports and thefootballfaithful previews."
+      },
+      {
+        "claim": "Le Mans forward Louis Mafouta scored a brace vs Rennes and is joint-top of the Ligue 1 scoring chart with 3 goals (plus an assist), making him the visitors' clear danger man against a Nice defence that conceded 3 at Paris FC.",
+        "source_url": "https://www.sportsmole.co.uk/football/nice/preview/nice-vs-le-mans-prediction-team-news-lineups_604318.html",
+        "source_name": "Sportsmole preview / The Athletic team leaders",
+        "published_at": "2026-09-04T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Consistent across two independent sources."
+      },
+      {
+        "claim": "Nice have earned at least a point in their last five top-flight home games against Le Mans, though this is their first home league meeting since 2009; squad strength ratings favour Nice (StatsUltra: Nice 64.4 vs Le Mans 53.9; Le Mans carry the highest relegation probability at 72%).",
+        "source_url": "https://statsultra.com/forecasts/ligue-1",
+        "source_name": "Sportsmole preview / StatsUltra Ligue 1 forecasts",
         "published_at": "2026-09-03T00:00:00Z",
         "supports": "home",
-        "reliability_note": "Editorial punditry; qualitative only, used as directional color not probability source"
+        "reliability_note": "Model-based strength ratings; H2H sample is stale."
+      },
+      {
+        "claim": "Published pundit previews lean toward a narrow Nice home win (commonly 1-0) but repeatedly flag the draw as a live outcome given Nice's inability to break teams down and Le Mans' scoring form; one preview (Sportskeeda) outright predicts 2-2.",
+        "source_url": "https://tips.gg/article/nice-vs-le-mans-05-09-2026",
+        "source_name": "Tips.GG / Sportskeeda / ToffeeWeb previews",
+        "published_at": "2026-09-04T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Pundit consensus, not a market price; used as qualitative signal only."
       }
     ],
     "veto_reasons": [],
     "limitations": [
-      "Market-blind contract (issue #110): no decision-time market prices, bookmaker odds, or Polymarket book state were consulted in producing this forecast",
-      "Lineups not confirmed at research time; Brighton attacking availability (Rutter doubtful) and Leeds defensive reshuffle could materially shift the balance",
-      "Leeds unbeaten start is a small 2-match league sample plus cup; promoted-team away form at elite venues historically volatile"
+      "Season sample is only two rounds for both clubs; early-season ratings are noisy and Le Mans' Ligue 1 baseline is still being established after promotion from Ligue 2.",
+      "Nice's attacking output (0 goals in 2 league games, goalless across recent fixtures in all competitions) makes their true scoring rate highly uncertain; squad-quality priors may overstate current attacking form.",
+      "Team news is pre-matchday-squad reporting; Le Mans goalkeeper Kocik's ankle injury status and Nice's late-window signings' readiness (Amoura, Nkounkou) were not fully confirmed at research time.",
+      "No xG-based model output was available for this specific fixture; probability split relies on published preview consensus, strength-rating models (e.g., StatsUltra 64.4 vs 53.9) and qualitative form reading.",
+      "Head-to-head history is stale (last top-flight home meeting vs Le Mans was 2009) and of limited predictive value."
     ],
-    "contrary_case": "Leeds arrive unbeaten and organized under Farke, having taken points on the road at Forest, and won the most recent H2H (1-0 in May 2026 via Calvert-Lewin). Brighton's attack is significantly depleted (Mitoma, Minteh, Ferguson out; Rutter doubtful), which could blunt their usual home dominance and turn this into a grind — if Leeds' patched back line holds early, an away draw or even a smash-and-grab away win is entirely credible.",
-    "summary": "Brighton host Leeds at the Amex in a strong early-season moment (4-0 vs Villa, 4-3 at Chelsea) with a dominant long-run H2H record (12W-6D-4L over 22 meetings) and a 3-0 win in the last home fixture against Leeds. Leeds are unbeaten but draw-prone (1-1, 1-1) and travel without first-choice defender Rodon plus Gudmundsson/Gruev/Joseph. Offsetting this, Brighton's forward depth is badly hit (Mitoma/Minteh/Ferguson/Tzimas out, Rutter doubtful). Weighing home venue + superior squad form + H2H base rate against Leeds' resilience and Brighton's attacking absences, we forecast home 0.50 / draw 0.27 / away 0.23 with medium confidence; no vetoes (market-blind contract, no decision-time prices consulted).",
-    "id": "daily-20260904T120149Z-m008-t24-5e7b95136b14",
-    "case_id": "daily-20260904T120149Z-m008-t24-5e7b95136b14",
-    "cutoff_at": "2026-09-05T00:20:00+00:00",
+    "contrary_case": "Nice have failed to score in four straight matches in all competitions and their attack is genuinely broken right now, not just unlucky; Le Mans arrive fearless, score freely (4 goals in 2 rounds, Mafouta joint-top scorer), and face a Nice side missing Bombito, Sanson, Abdi, Abergel and possibly Amoura, with off-pitch INEOS-ownership noise adding instability. If Nice's goal drought persists, the most likely outcomes shift toward a low-scoring draw or a Le Mans smash-and-grab on the break, making away-or-draw the combined majority outcome.",
+    "summary": "Ligue 1 Round 3 at Allianz Riviera: established top-flight Nice (17th, 0 goals scored, multiple injuries, dominant possession without end product) host newly promoted Le Mans (13th, fearless 4-goals-in-2 attack led by Mafouta but 5 conceded, missing suspended Sidibe and injured GK Kocik). Market-blind assessment: Nice's squad quality, home advantage and Le Mans' defensive fragility make the home win the single most likely outcome, but Nice's scoring drought and Le Mans' counterattacking threat keep the draw and away win genuinely live. Forecast: home 0.46 / draw 0.29 / away 0.25, medium confidence, no vetoes.",
+    "id": "daily-20260904T120149Z-m019-t24-5e7b95136b14",
+    "case_id": "daily-20260904T120149Z-m019-t24-5e7b95136b14",
+    "cutoff_at": "2026-09-05T00:14:30+00:00",
     "phase": "T24",
     "created_at": "2026-09-05T11:00:05.822172Z",
-    "case_hash": "sha256:ddf23896aa8d7d41",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260904T120149Z-m010-t24-5e7b95136b14": {
-    "market_id": "3792010",
-    "researched_at": "2026-09-04T12:15:00Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "high",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Manchester City sit top of the 2026-27 Premier League with two wins from two (2-1 vs Bournemouth at home, 4-1 away at Crystal Palace), scoring six goals; Haaland scored twice and Cherki delivered a standout creative performance at Selhurst Park.",
-        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Manchester_City_F.C._season",
-        "source_name": "Wikipedia - 2026-27 Manchester City F.C. season",
-        "published_at": "2026-08-28T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Structured season record; corroborated by ESPN results feed."
-      },
-      {
-        "claim": "Coventry City, back in the top flight for the first time since 2001 as Championship champions, have lost both opening Premier League fixtures (0-3 at Arsenal, 0-1 at home to Hull) and sit 17th with zero points, zero goals scored and four conceded.",
-        "source_url": "https://www.espn.com/soccer/match/_/gameId/401879316/hull-city-coventry-city",
-        "source_name": "ESPN - Coventry 0-1 Hull match report and standings",
-        "published_at": "2026-08-29T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Match report plus league table; corroborated by premierleague.com club page."
-      },
-      {
-        "claim": "Coventry were outclassed by Arsenal in the season opener (3-0, xGOT faced 2.44, only 4 shots), indicating a significant gap between their squad and elite Premier League opposition.",
-        "source_url": "https://www.premierleague.com/en/match/2645195/arsenal-vs-coventry-city",
-        "source_name": "Premier League official match report - Arsenal 3-0 Coventry",
-        "published_at": "2026-08-21T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Official league match report."
-      },
-      {
-        "claim": "Statistical model (Dimers) prices Manchester City at 79.9% to win, draw 13.1%, Coventry 7.0%; bookmaker moneyline around Man City -525 (roughly 84% implied), the strongest favourite profile of the matchweek.",
-        "source_url": "https://www.dimers.com/epl/predictions/2026_3_mnc_covn",
-        "source_name": "Dimers - Manchester City vs Coventry prediction",
-        "published_at": "2026-09-02T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Independent quantitative model; bookmaker odds referenced are pre-match consensus estimates, not Polymarket decision-time prices."
-      },
-      {
-        "claim": "Coventry strengthened with Premier League-experienced signings (Awoniyi from Nottingham Forest, Hamer, Rushworth, Tchaouna, Amenda, Yirenkyi) and dominated long spells of their home game vs Hull, suggesting they are competitive enough to occasionally frustrate stronger sides.",
-        "source_url": "https://www.bbc.com/sport/football/articles/cvgjjr90l0lo",
-        "source_name": "BBC Sport - Coventry sign Awoniyi",
-        "published_at": "2026-08-16T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": "BBC transfer report; performance observation from ESPN Hull match report."
-      },
-      {
-        "claim": "Manchester City have minor availability concerns: Jeremy Doku is sidelined with a calf injury and Matheus Nunes is doubtful, but the predicted XI still features Haaland, Cherki, Foden and a full-strength defence at the Etihad.",
-        "source_url": "https://www.sportsmole.co.uk/football/man-city/preview/man-city-vs-coventry-prediction-team-news-lineups_604324.html",
-        "source_name": "Sports Mole - Man City vs Coventry preview/team news",
-        "published_at": "2026-09-03T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Standard preview outlet; injury list corroborated by Evening Standard predicted-XI piece."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Only two rounds of 2026-27 Premier League played; early-season sample is thin for both clubs.",
-      "Coventry are newly promoted, so no recent top-flight baseline exists for them; their Championship dominance may not translate.",
-      "No access to decision-time market prices (market-blind contract); probabilities are model/forecast estimates only.",
-      "Man City may rotate with a Champions League league-phase campaign starting mid-September, though a home match vs a promoted side before the UCL opener makes heavy rotation less likely."
-    ],
-    "contrary_case": "Coventry are not a soft touch despite two losses: they won the Championship, beat Espanyol and Monaco in pre-season, dominated long stretches at home vs Hull, and now field a Premier League-tested striker in Awoniyi plus an experienced manager in Lampard. Manchester City lost 0-3 to Arsenal in the Community Shield, are integrating a new manager (Maresca) and new signings, and could rotate or start flat with the Champions League league phase looming; a compact low block plus a set-piece or counter could plausibly produce a draw, and promoted sides occasionally steal famous early-season results at the Etihad.",
-    "summary": "Manchester City (top, 2/2 wins, 6 goals, Haaland and Cherki in form, home at the Etihad) host newly promoted Coventry City (0 points, 0 goals scored, 4 conceded after losses to Arsenal and Hull). The quality, form, squad-depth and venue gap is among the largest of the matchweek; independent models and bookmaker consensus put a City win around 80-84%. Forecast: home 0.80 / draw 0.13 / away 0.07, high confidence, no vetoes. Ranking (derived): home > draw > away.",
-    "id": "daily-20260904T120149Z-m010-t24-5e7b95136b14",
-    "case_id": "daily-20260904T120149Z-m010-t24-5e7b95136b14",
-    "cutoff_at": "2026-09-04T12:15:00+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-05T11:00:05.822172Z",
-    "case_hash": "sha256:8811fc4089004cac",
+    "case_hash": "sha256:d4f2ebd6107f8406",
     "template_version": "1",
     "status": "PENDING"
   }

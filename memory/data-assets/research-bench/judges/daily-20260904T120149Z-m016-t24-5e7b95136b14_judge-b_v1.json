@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m016-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7966c500c6a51ae91c8f8dc6ac063e49d824772abbb076ae8227b9cf7b49537a",
+  "label": "WATCH",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-0-premier-league-official-club-page",
+    "evidence-1-premier-league-official-club-page",
+    "evidence-2-abc-news-ap-wire",
+    "evidence-4-yahoo-sports-preview",
+    "evidence-5-yahoo-sports-draftkings-predictions-and-espn-fixtures"
+  ],
+  "rationale": "Evidence quality is strong: two official Premier League sources for current standings/form, an AP wire report documenting Villa's squad exodus and crisis, and two syndicated match previews with consistent team news. Source reliability is high and all items are pre-cutoff. However, the reasoning has a material internal tension that warrants WATCH rather than CLEAR: of the seven evidence items, four explicitly support 'home' and only one (the DraftKings bookmaker preview) supports 'away', yet the final ranking places 'away' first. The stated justification rests on squad-quality priors and a single market-implied probability (~51% Villa) rather than any current-season performance evidence, while the packet's own contrary_case and limitations concede that a two-match sample is noisy and the away-favorite case lacks direct evidentiary support. The ranking is not inconsistent with the evidence — market priors are a legitimate quality cross-check and the analyst transparently flags the conflict, elevates draw mass, and rates confidence medium — but the conclusion is prior-driven and only weakly anchored by the packet's own directional evidence. No fabricated claims, no veto triggers, schema and market binding are coherent. Adequate but not fully persuasive: WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:9e09e863-c33d-44e5-8025-c937b9d94cfa",
+    "run_id": "9e09e863-c33d-44e5-8025-c937b9d94cfa",
+    "model": "glm-5.2"
+  }
+}

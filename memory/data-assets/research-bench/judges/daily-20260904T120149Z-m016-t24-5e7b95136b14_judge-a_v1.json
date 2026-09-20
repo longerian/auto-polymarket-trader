@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m016-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:7966c500c6a51ae91c8f8dc6ac063e49d824772abbb076ae8227b9cf7b49537a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-premier-league-official-club-page",
+    "evidence-1-premier-league-official-club-page",
+    "evidence-2-abc-news-ap-wire",
+    "evidence-5-yahoo-sports-draftkings-predictions-and-espn-fixtures"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Standings and form claims for both clubs come from the Premier League's official club pages (highest reliability), squad-exodus and crisis context is corroborated by an AP wire report, and team news comes from established preview outlets (Sportsmole, Yahoo) that are mutually consistent on Villa's absences (Joao Gomes suspended; Onana/Manzambi/Madjo out) and Hull's injury list. Critically, the analyst did not anchor on the salient early-form narrative: despite Hull's flawless start and Villa's crisis, the ranking (away > draw > home) follows the independent bookmaker-implied prior (~51% away) while acknowledging it as a prior rather than decision-time market data, and the summary explicitly assigns elevated draw mass. The reasoning surfaces the strongest contrary case in detail, and the limitations section is honest and substantive (small sample noise, conflicting Kamara reports, dated H2H, unverified lineups, speculative UCL-rotation impact). The H2H statistic is properly discounted in the reliability note, and market_consistency='aligned' is consistent with the bookmaker cross-check. No cherry-picking, no unsupported causal leaps, no hindsight leakage detected. Minor deduction: the away lean rests on squad-quality priors against all current-season signals, and the analyst flags this tension themselves rather than resolving it quantitatively — a fair but not fully decisive justification. This warrants CLEAR with high (not maximal) confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:51084549-9924-4864-9726-6aa65a17d5b4",
+    "run_id": "51084549-9924-4864-9726-6aa65a17d5b4",
+    "model": "glm-5.2"
+  }
+}

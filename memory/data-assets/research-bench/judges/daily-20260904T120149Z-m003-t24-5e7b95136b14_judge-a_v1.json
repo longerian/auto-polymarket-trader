@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m003-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0153c15e337280cfb95de9e9d62662f8e4b5db1332a143fac2cc4352c769e9d8",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-bundesliga-com-match-report",
+    "evidence-2-espn-match-statistics",
+    "evidence-4-bundesliga-com-season-preview",
+    "evidence-6-transfermarkt-club-profile",
+    "evidence-0-sports-mole-football-whispers-match-previews"
+  ],
+  "rationale": "The research meets a high evidentiary standard for a pre-match forecast. Core factual claims are anchored to primary or high-reliability sources: official Bundesliga.com match report and season preview, ESPN match statistics, and Transfermarkt squad data. The reasoning is balanced and internally consistent — it correctly identifies that Elversberg's headline 3-2 win over Leverkusen outran its underlying numbers (xG 1.12 vs 1.98, 33% possession, near-equalizer in stoppage time), while also flagging that Gladbach's 0-3 defeat came away at a strong Leipzig side, so both form signals are appropriately discounted. The limitations section is honest and substantive (single-matchday sample, no H2H, no away track record for the promoted side), and a genuine contrary_case is articulated rather than strawmanned. The forecast (home 0.52 / draw 0.26 / away 0.22, medium confidence) is a defensible modal outcome consistent with the evidence mix — home strength (reported 7-match home unbeaten run, Kleindienst return, structural squad-value gap) versus defensive fragility and opponent momentum. Weak points are minor and do not rise to WATCH: the 7-match home unbeaten streak is single-sourced from a betting-preview outlet and unverified (evidence-3), and injury aggregation (evidence-5) relies on secondary preview outlets, but neither is load-bearing for the direction of the conclusion. No fabrication indicators, no leakage of post-cutoff information, ranking consistent with the stated probabilities, no vetoes claimed or warranted.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:bdb5cc60-dfdd-4b73-9650-f29f3509fe3c",
+    "run_id": "bdb5cc60-dfdd-4b73-9650-f29f3509fe3c",
+    "model": "glm-5.2"
+  }
+}
