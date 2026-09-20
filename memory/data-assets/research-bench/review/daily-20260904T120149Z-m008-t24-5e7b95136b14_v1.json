@@ -1,0 +1,24 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m008-t24-5e7b95136b14",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-5-mightytips-preview-updated-2026-09-03"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-5-mightytips-preview-updated-2026-09-03"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement"
+  }
+]

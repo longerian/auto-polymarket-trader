@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260903T123017Z-m001-t2-7bce00dde353",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole-team-news-matchweek-3-updated",
+      "evidence-2-starting11-lineups-injuries-tracker",
+      "evidence-4-sky-sports-form-h2h-stats"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

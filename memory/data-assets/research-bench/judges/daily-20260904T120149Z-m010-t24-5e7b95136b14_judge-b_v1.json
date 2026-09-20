@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m010-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:ce5c52ba002b2a752bc7b82984f1a9477b798ded788b2fbaa14e12725c20f13e",
+  "label": "CLEAR",
+  "confidence": 0.9,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-manchester-city-f-c-season",
+    "evidence-1-espn-coventry-0-1-hull-match-report-and-standings",
+    "evidence-3-dimers-manchester-city-vs-coventry-prediction",
+    "evidence-5-sports-mole-man-city-vs-coventry-preview-team-news"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Multiple independent, high-reliability sources (Wikipedia season record corroborated by ESPN, official Premier League match report with underlying shot/xGOT data, an independent quantitative model at Dimers, and a standard preview outlet for team news) all converge on the same conclusion: a large quality/form/venue gap favoring Manchester City at home against a newly promoted side with zero points and zero goals. The forecast (home 0.80 / draw 0.13 / away 0.07) is well-supported by both the model estimate (79.9%) and bookmaker consensus (~84% implied), placing the assigned probabilities within a defensible band. Notable strengths: contrary evidence was actively sought and documented (Coventry signings, Hull-match dominance, City's Community Shield loss and rotation risk), limitations are candidly stated (thin two-round sample, no decision-time market prices, UCL rotation risk), and no cherry-picking or single-source dependence is apparent. Minor caveats: reliance on only two matchweeks of form data and the absence of market prices are inherent design constraints rather than research failures, and the early-season context means tail risk (draw/away) is slightly higher than a mid-season equivalent fixture — but the 0.13/0.07 allocations reasonably accommodate this. No red flags, no material information gaps that would undermine the conclusion. Label: CLEAR with high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:865b95b1-8c80-43fc-bb09-22721877d0a1",
+    "run_id": "865b95b1-8c80-43fc-bb09-22721877d0a1",
+    "model": "glm-5.2"
+  }
+}

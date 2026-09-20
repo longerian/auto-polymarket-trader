@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m005-t24-5e7b95136b14",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-sportskeeda",
+      "evidence-1-werder-bremen-official-site",
+      "evidence-2-yahoo-sports-rb-leipzig",
+      "evidence-3-get-german-football-news",
+      "evidence-5-football-whispers"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

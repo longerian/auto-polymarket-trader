@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m002-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:755cc8897758bf9f90110a039f1a958204cee0182230015ba9f4b3252e49809b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-bein-sports",
+    "evidence-1-bundesliga-com",
+    "evidence-2-sofascore",
+    "evidence-6-flashscore"
+  ],
+  "rationale": "The research is well-sourced and epistemically honest. All four evidence items come from reputable outlets (beIN Sports, official Bundesliga.com, Sofascore, Flashscore), are directly relevant, recent (within a week of cutoff), and internally consistent — e.g., the Flashscore set-piece observation complements rather than contradicts the official match report. The reasoning correctly weighs the key factors available at cutoff: Leverkusen's superior squad quality, home advantage, and dominant H2H (9W-5D-2L in last 16) against genuine counter-signals (Leverkusen's shock loss at Elversberg with defensive errors, dual new-coach transitions, Union's set-piece threat and late equalizer showing resilience). The probability forecast (0.58/0.24/0.18) is plausible and near market-typical for a strong home favorite with volatility factors; confidence is appropriately capped at medium given the one-matchweek sample, and the limitations section candidly flags the thin season sample, unconfirmed matchday availability for injured Union players, and the absence of an xG model. The contrary_case is substantive and not strawmanned. No hindsight leakage, no overclaimed certainty, no source of dubious reliability. Minor nit: injury data is from matchweek 1 and may be stale for matchday 2, but this is explicitly acknowledged. No grounds for WATCH or VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:aebdaec2-85b6-4ae0-9378-e58fa6fbfc9e",
+    "run_id": "aebdaec2-85b6-4ae0-9378-e58fa6fbfc9e",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m010-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:ce5c52ba002b2a752bc7b82984f1a9477b798ded788b2fbaa14e12725c20f13e",
+  "label": "CLEAR",
+  "confidence": 0.86,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-manchester-city-f-c-season",
+    "evidence-1-espn-coventry-0-1-hull-match-report-and-standings",
+    "evidence-2-premier-league-official-match-report-arsenal-3-0-coventry",
+    "evidence-3-dimers-manchester-city-vs-coventry-prediction",
+    "evidence-5-sports-mole-man-city-vs-coventry-preview-team-news"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Five of six evidence items directly support the home-first ranking: form (City 2/2 wins, 6 scored) is corroborated by Wikipedia plus ESPN; Coventry's 0 points / 0 goals start is confirmed by ESPN and the official Premier League match report; and the 79.9%/84% model-and-bookmaker convergence (Dimers) provides independent quantitative backing consistent with the stated 0.80/0.13/0.07 forecast. Source reliability is high: official league report, Wikipedia/ESPN corroboration, and an independent model, with only standard preview outlets for team news. The limitations section is candid (small 2-round sample, no decision-time market prices, rotation risk) and the contrary case is genuinely steelmanned (Coventry's Championship title, preseason wins, Awoniyi signing, City's Community Shield loss and managerial transition) rather than perfunctory. The draw-supporting evidence [4] is appropriately weighted as secondary. Market consistency is stated as aligned. No unsupported claims, no hindsight leakage indicators, no overconfident extrapolation beyond what the ~80% favourite profile justifies. Minor deductions: thin early-season sample and reliance on a single quantitative model for calibration, keeping this CLEAR rather than a maximally confident clear.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:aaeb981b-bb9c-45b8-90b1-259a84aeb971",
+    "run_id": "aaeb981b-bb9c-45b8-90b1-259a84aeb971",
+    "model": "glm-5.2"
+  }
+}

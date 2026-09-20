@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260904T120149Z-m008-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0fa50b231483e1d6ed8b5411c8bcc40ee80abdb93f1c74461a583221c1dcc994",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-5-mightytips-preview-updated-2026-09-03"
+  ],
+  "rationale": "The forecast (home 0.50 / draw 0.27 / away 0.23, medium confidence) is a plausible, internally coherent read of the situation: home venue, strong early-season form, and a dominant long-run H2H base rate weighed against Leeds' unbeaten-but-draw-prone start and Brighton's significant attacking absences. The contrary case and limitations sections are honest and well-constructed, explicitly acknowledging lineup uncertainty, small-sample concerns, and the market-blind contract. However, the formal evidence base is thin: only a single evidence item is cited, it is editorial punditry explicitly flagged as 'directional color not probability source,' and the summary's load-bearing factual claims (H2H record 12W-6D-4L, 4-0 vs Villa, injury lists, Rodon absence, May 2026 H2H result) are presented without any cited source URLs, making them unverifiable from the packet alone. There are no red flags of fabrication or hindsight contamination, and no vetoes were claimed — appropriately. But single-source, low-reliability sourcing for a medium-confidence probability forecast falls short of the CLEAR bar. WATCH: acceptable to proceed, but the case would benefit from corroborating statistical or lineup sources before being treated as high quality.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2cbd2aa9-56fb-42bc-b1cb-a14a42b9a043",
+    "run_id": "2cbd2aa9-56fb-42bc-b1cb-a14a42b9a043",
+    "model": "glm-5.2"
+  }
+}

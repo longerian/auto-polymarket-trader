@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m005-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sportskeeda",
+    "evidence-1-werder-bremen-official-site",
+    "evidence-2-yahoo-sports-rb-leipzig",
+    "evidence-3-get-german-football-news",
+    "evidence-5-football-whispers"
+  ],
+  "rationale": "The research demonstrates strong evidentiary support for its away-first ranking. Material claims rest on verifiable, low-contestability facts: (1) both teams' MD1 and Pokal results, confirmed by mainstream and club-official sources (evidence-0, evidence-1 — Werder's own site confirming the 4-1 Freiburg defeat is about as reliable as it gets); (2) a long-run H2H record (13/19 Leipzig wins, unbeaten since May 2019) corroborated across two independent sources (evidence-2, cross-checked by Werder's preview); (3) a specific, cross-confirmed injury crisis at Werder (evidence-3, confirmed by FotMob and Yahoo per the reliability note); and (4) historical scoring weakness compounded by loss of Stage (evidence-5). Contrary evidence (home advantage, bounce-back effect, Leipzig away form and integration risk) is not only cited but explicitly weighed in the limitations and contrary_case sections, and appropriately suppresses confidence to medium and the away probability to 0.56 rather than an overconfident figure — calibrated rather than one-sided. Sources are a reasonable mix (official club site, specialist German outlet, mainstream previews) with publication dates all at or before the cutoff and no apparent hindsight leakage. Reasoning adequacy is high: the probability split (0.56/0.24/0.20) is consistent with the stated evidence strength and known early-season volatility. No veto triggers; no overstated claims; no reliance on unverifiable or single-source rumor. Minor deduction: predictive sources (Sportskeeda, Football Whispers) are lower-tier for forecasting, but they are used here only for factual corroboration, not prophecy, so impact is limited. Verdict: CLEAR.",
+  "packet_digest": "sha256:8eaba346f592a960e1351741635de9cafa90f5a374d6d7514634f614ba72152c",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:187f7043-471d-42db-9db9-0aaa7430077f",
+    "run_id": "187f7043-471d-42db-9db9-0aaa7430077f",
+    "model": "glm-5.2"
+  }
+}

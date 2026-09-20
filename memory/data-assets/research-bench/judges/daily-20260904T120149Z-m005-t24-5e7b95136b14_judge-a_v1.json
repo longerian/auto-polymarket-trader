@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m005-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8eaba346f592a960e1351741635de9cafa90f5a374d6d7514634f614ba72152c",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-1-werder-bremen-official-site",
+    "evidence-3-get-german-football-news",
+    "evidence-2-yahoo-sports-rb-leipzig",
+    "evidence-0-sportskeeda",
+    "evidence-5-football-whispers"
+  ],
+  "rationale": "The research is well-sourced, internally consistent, and transparent about its limitations. Key factual claims are anchored to reliable sources: Werder's 4-1 opening defeat is confirmed by the club's own official site (evidence-1), the injury crisis is documented by a specialist German outlet and cross-confirmed by FotMob/Yahoo (evidence-3), and the lopsided H2H (no Werder win since May 2019, 13/19 Leipzig wins) is corroborated by both Yahoo and Werder's own preview (evidence-2). Supporting form data (evidence-0, evidence-5) comes from mainstream/stats-based previews and is verifiable. The reasoning correctly synthesizes form, H2H, injuries, and squad depth into an 'away > draw > home' ranking with a moderate 0.56 away probability — appropriately tempered to medium confidence given the small early-season sample, Leipzig's own absences and new-coach integration risk. A genuine contrary case for home/draw (crowd effect, bounce-back reaction, Leipzig's winless last two away games) is documented via evidence-6 rather than dismissed, and limitations are candidly stated including market-blindness. No cherry-picking, no unreliable or single-sourced material claims, no overconfidence. Evidence quality and reasoning adequacy are sufficient; nothing rises to WATCH or VETO level.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a6a9c32d-90a4-4324-a802-c52199f1ac2e",
+    "run_id": "a6a9c32d-90a4-4324-a802-c52199f1ac2e",
+    "model": "glm-5.2"
+  }
+}

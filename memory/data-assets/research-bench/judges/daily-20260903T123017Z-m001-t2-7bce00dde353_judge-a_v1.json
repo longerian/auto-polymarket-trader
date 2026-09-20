@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260903T123017Z-m001-t2-7bce00dde353",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:32cbddbf4460e1f08141b396a46cf09591f1afd2b6a4d5db3bfc77048e10d66d",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-team-news-matchweek-3-updated",
+    "evidence-2-starting11-lineups-injuries-tracker",
+    "evidence-4-sky-sports-form-h2h-stats"
+  ],
+  "rationale": "研究流程规范、证据链完整：伤停信息经 Sports Mole、Starting11、sportsgambler、The Football Faithful 多源交叉一致（evidence-0、evidence-2），赛果/状态类主张经 Sky Sports form 页独立核验（evidence-4、evidence-1），来源均为权威或主流媒体且发布时间贴近截止。临场信号（伤停/轮换/首发）按要求刷新，无未查必查项残留。反方论证（contrary_case）诚实呈现：H2H 平局占比高（8/18）、上次交手客胜、sportsgambler 看好客队不败，并据此将置信度从 high 下调至 medium——这种与市场一致但自我保守校准的推理是恰当的。局限性登记（天气未直核、官宣首发未出）合理且非实质。排序 home > away > draw 与市场价格结构一致，推理无明显跳跃或选择性引用。未发现幻觉迹象或来源可靠性缺陷，故判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2214e80e-8c8b-4c1e-a54f-927cffcbb5c7",
+    "run_id": "2214e80e-8c8b-4c1e-a54f-927cffcbb5c7",
+    "model": "glm-5.2"
+  }
+}

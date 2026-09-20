@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260904T120149Z-m008-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:0fa50b231483e1d6ed8b5411c8bcc40ee80abdb93f1c74461a583221c1dcc994",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-5-mightytips-preview-updated-2026-09-03"
+  ],
+  "rationale": "The forecast is internally coherent and appropriately calibrated. The reasoning correctly synthesizes multiple factors available at cutoff: Brighton's strong early-season form, a dominant long-run H2H base rate at the Amex, and Leeds' unbeaten but draw-prone start, while honestly discounting for Brighton's significant attacking absences (Mitoma, Minteh, Ferguson out; Rutter doubtful) and Leeds' defensive reshuffle. The probability distribution (0.50/0.27/0.23) with medium confidence is a defensible middle ground — home advantage and squad form justify favoring Brighton, but not heavily given the injury depletion. Strengths: (1) a genuine contrary_case is articulated rather than ignored; (2) limitations are explicit, including the market-blind contract, unconfirmed lineups, and small sample sizes; (3) the lone evidence item is properly downgraded as 'directional color, not probability source' rather than overweighted. Weaknesses: only one formally cited evidence item (soft punditry), and the H2H/injury facts in the summary are not individually source-attributed, which slightly lowers confidence in reproducibility. These are quality-of-documentation issues, not analytical errors — no veto triggers, and nothing suggests hindsight leakage or result-conditional reasoning. Label CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ebecbdbe-1f27-49e4-97c9-bc6dcd8d76de",
+    "run_id": "ebecbdbe-1f27-49e4-97c9-bc6dcd8d76de",
+    "model": "glm-5.2"
+  }
+}

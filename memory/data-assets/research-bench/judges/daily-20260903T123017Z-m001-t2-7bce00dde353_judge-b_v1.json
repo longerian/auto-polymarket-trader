@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260903T123017Z-m001-t2-7bce00dde353",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:32cbddbf4460e1f08141b396a46cf09591f1afd2b6a4d5db3bfc77048e10d66d",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-team-news-matchweek-3-updated",
+    "evidence-2-starting11-lineups-injuries-tracker",
+    "evidence-4-sky-sports-form-h2h-stats"
+  ],
+  "rationale": "The research is thorough and internally consistent: injury/team-news claims for both sides are sourced from Sports Mole with independent cross-confirmation (The Football Faithful, sportsgambler, Starting11), form claims are verified against official results via Sky Sports, and predicted lineups from multiple outlets agree. Sources are mainstream and appropriate for the claim types, with publication dates within the T-2 window. Reasoning is well-calibrated rather than overconfident: the contrary case (H2H draw-heavy 8/18, last meeting won by Bournemouth, sportsgambler backing Bournemouth +0.25) is explicitly surfaced, and confidence is set to medium instead of high, consistent with the elevated draw/away tail risk. Ranking home > away > draw matches the stated market alignment, and one notable nuance: given the high H2H draw share, ranking draw last is mildly aggressive, but the current-season form gap and Bournemouth's absentees reasonably justify it. Limitations are honestly disclosed (weather not directly verified, lineups still predictions at cutoff) and neither is material. No unstated assumptions, no veto triggers, no evidence of hindsight leakage. Minor deductions: ranking draw below away despite the draw-heavy H2H signal is the weakest link in the reasoning chain, and the weather gap, while immaterial, is unverified — hence CLEAR at moderate-to-good rather than high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ea36002e-da34-402c-a5d0-d1360be1d045",
+    "run_id": "ea36002e-da34-402c-a5d0-d1360be1d045",
+    "model": "glm-5.2"
+  }
+}

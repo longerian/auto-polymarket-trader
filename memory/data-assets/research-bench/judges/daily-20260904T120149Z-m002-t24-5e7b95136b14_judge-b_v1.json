@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m002-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:755cc8897758bf9f90110a039f1a958204cee0182230015ba9f4b3252e49809b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-bein-sports",
+    "evidence-1-bundesliga-com",
+    "evidence-2-sofascore",
+    "evidence-6-flashscore"
+  ],
+  "rationale": "The research demonstrates adequate evidentiary support and honest uncertainty handling. All four evidence items come from reputable sources (beIN Sports, official Bundesliga.com, Sofascore, Flashscore), are directly relevant to the fixture, and are correctly reliability-noted, including the caveat that the injury list (evidence-2) comes from a matchday-1 preview and may partially resolve. The reasoning chain is transparent: home-lean forecast (0.58/0.24/0.18) is grounded in squad-quality differential, home advantage, H2H dominance (9W-5D-2L last 16), and Union's long injury list, while a substantive contrary_case explicitly argues the against side (Leverkusen's defensive errors under a new coach, Union's set-piece threat, Union winning the most recent H2H, upset-spot dynamics). Limitations are candid and material: one-match season sample, dual coaching transitions, unconfirmed matchday squad availability, and no xG model output. The 0.58 home probability with medium confidence is well-calibrated against these uncertainties — it does not overstate the favorite. Evidence covers both teams' form, injuries, tactical context, and H2H; no fabricated or post-cutoff information is apparent. Nothing in the packet suggests unreliable sourcing or inadequate reasoning; the case is sound as of the cutoff.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:1d6e41dc-2e97-4f77-8cbd-d6152d4f7783",
+    "run_id": "1d6e41dc-2e97-4f77-8cbd-d6152d4f7783",
+    "model": "glm-5.2"
+  }
+}

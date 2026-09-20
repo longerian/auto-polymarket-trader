@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m010-t24-5e7b95136b14",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.86,
+    "material_evidence_ids": [
+      "evidence-0-wikipedia-2026-27-manchester-city-f-c-season",
+      "evidence-1-espn-coventry-0-1-hull-match-report-and-standings",
+      "evidence-2-premier-league-official-match-report-arsenal-3-0-coventry",
+      "evidence-3-dimers-manchester-city-vs-coventry-prediction",
+      "evidence-5-sports-mole-man-city-vs-coventry-preview-team-news"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]
