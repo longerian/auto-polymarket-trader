@@ -47,7 +47,7 @@ t24_research = true
 # Phase 2 rollout gate: independent of t24_research; default OFF.
 hindsight_attribution = true
 # Phase 3 rollout gate: evolution review synthesis delegation; default OFF.
-evolution_review = false
+evolution_review = true
 # Phase 4 rollout gate: T-2 selective K3 escalation (GLM default; K3 only
 # for material ambiguity behind the deterministic deadline gate); default OFF.
 t2_escalation = false
