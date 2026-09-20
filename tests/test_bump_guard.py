@@ -248,7 +248,11 @@ def test_guard_file_list_derives_from_manifest() -> None:
 
     guard = _load_guard_module()
     assert guard.HASH_INPUT_FILES == EDGE_SIZED_V2_HASH_INPUTS
-    assert guard.PROTECTED_FILES == (*EDGE_SIZED_V2_HASH_INPUTS, "trader/config.py")
+    assert guard.PROTECTED_FILES == (
+        *EDGE_SIZED_V2_HASH_INPUTS,
+        "trader/code_revision_manifest.py",
+        "trader/config.py",
+    )
 
 
 def test_manifest_feeds_actual_hash_computation() -> None:
