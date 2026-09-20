@@ -133,6 +133,40 @@ is the deterministic, **alert-only** verifier for exactly that class:
   `python scripts/verify_daily_delivery.py` and forwards the alert on
   nonzero exit. No new gateway cron is added by this repository.
 
+## Daily-review artifact watchdog (Issue #297)
+
+The #142 P1-C verifier still only sees run status / delivery flags. The
+2026-09-16..09-20 incident class is one level deeper: five consecutive
+nights the 21:00 core cron (dec9d961) finished `status=ok` but the LLM in
+the isolated session silently under-executed the prompt checklist — step 7
+(the daily report write) was skipped, near-zero text output, and the
+artifact never landed on disk. `scripts/verify_daily_review_artifact.py`
+is the deterministic, **artifact-level** fail-closed verifier for that
+class:
+
+- Checks that `~/.openclaw/workspace/memory/polymarket/reviews/
+  YYYY-MM-DD_daily.md` (the workspace authoritative copy, per the #52
+  memory write contract — never the repo rsync backup) exists and is
+  non-trivial (default minimum 200 bytes, guarding against empty/
+  placeholder stubs). Default date: today, Asia/Shanghai. `--date` and
+  `--reviews-dir` overrides exist for replay/testing.
+- Exit codes: `0` OK / `1` MISSING / `2` INVALID / `3` INPUT_ERROR —
+  fail-closed, structured JSON + human-readable line on stdout.
+  Zero LLM, zero network, read-only.
+- **Alert-only**: it never writes, never reruns any business workflow,
+  never repairs the artifact. Fixing is always an operator decision.
+- Wiring (two layers, mirroring the #260 cron-fallback pattern):
+  1. In-cron closing hardening: `openclaw/prompts/daily-review.md` step 9b
+     now runs the verifier after 9a and records OK/failure in the final
+     delivery message's 「✅ 执行状态汇总」 (per the #52 "closing failures
+     do not escalate" contract — no abort, no skipped delivery).
+  2. Independent watchdog cron (prompt: `openclaw/prompts/
+     daily-review-watchdog.md`, deliberately **not registered by this
+     repository**): recommended config `5 23 * * *` Asia/Shanghai,
+     sessionTarget isolated, delivery #polymarket — on nonzero exit it
+     posts an explicit 🔴 missing-artifact alert; on success it stays
+     silent (literal `NO_REPLY`, zero-noise).
+
 ## Hindsight Gap feedback loop (PR #74)
 
 The 21:00 review cron's step 3a mines, for every wrong prediction,

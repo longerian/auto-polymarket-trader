@@ -336,13 +336,21 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    熔断变更目前仅存在于 workspace 权威副本，仓库权威副本待下一次 backup
    补同步，次日 run 需复查；不回写 daily report 文件，契约第 5 条）；
    核心报告与第一次备份均已落盘，不受影响。
+9b. 日报产物确定性自检（Issue #297，最后一步，紧跟 9a）：执行
+   `python scripts/verify_daily_review_artifact.py`（默认检查今天北京时间
+   的 reviews/YYYY-MM-DD_daily.md；纯确定性、零 LLM、零网络）。
+   **以工具退出码为准**：退出码 0 → 在最终投递消息的「✅ 执行状态汇总」
+   记「日报自检 OK」；非 0（MISSING/INVALID/INPUT_ERROR）→ 在「✅ 执行状态汇总」
+   显式标注「⚠️ 日报自检失败：<status/problem>」。沿用 #52 契约第 4 条
+   「收尾失败不升级」：不中止 run、不放弃投递、不重写日报文件（契约第 5 条）；
+   23:05 的 daily-review-watchdog cron 会在 run 外做独立告警。
 
 ## 报告格式（中文，队名中英对照，北京时间）
 # 📊 每日复盘 YYYY-MM-DD（📝纸盘模式）
 
 ### ✅ 执行状态汇总
 （日报文件中的此节覆盖第 1–7 步；最终投递消息中的此节在此基础上追加
-第 9/9a 步的最终状态——日报文件不因收尾结果回写，契约第 5 条）
+第 9/9a/9b 步的最终状态——日报文件不因收尾结果回写，契约第 5 条）
 ### 今日结算
 ### 归因分析
 ### 🔍 Hindsight Gap（错误样本、登记表新增条目、pending 剩余数）
