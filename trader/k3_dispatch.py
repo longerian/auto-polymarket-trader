@@ -281,6 +281,16 @@ def budget_anchor_epoch_for_dispatch(
     (``None``) propagates as ``None`` and callers must refuse every
     new delegation.
 
+    Design note (issue #292 review, P3-2): the per-dispatch budget
+    reset is INTENTIONAL (operator ruling 2026-09-20) — a failed
+    catch-up candidate may retry on a later dispatch with a fresh
+    1800s window. Total catch-up spend stays bounded by the outer
+    schedulers, not by this budget: T-2 claim caps (3 claims per
+    candidate) plus kickoff-window expiry (window_passed) terminate
+    retries; ``already_completed`` idempotency blocks re-dispatch of
+    promoted research. A global catch-up budget cap is deliberately
+    NOT added here; reopen #292 if retry storms are ever observed.
+
     Returns ``(anchor_epoch_or_None, anchor_kind)`` where anchor_kind
     is :data:`CATCHUP_BUDGET_ANCHOR_RUN_START` or
     :data:`CATCHUP_BUDGET_ANCHOR_DISPATCH_SESSION` (observability:
