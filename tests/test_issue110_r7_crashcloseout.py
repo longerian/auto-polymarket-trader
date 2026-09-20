@@ -483,20 +483,97 @@ def test_v1_v2_paper_risk_books_are_isolated(tmp_path, monkeypatch):
     ) == Decimal("0")
     assert storage.risk_totals(NOW.date())[1] == Decimal("0")
 
-    # ---- run 2 (next day, same market): per-market cap tight enough to
-    # block whichever book hits it, proving the two books accumulate
-    # independently of each other.
+    # ---- run 2 (next day): issue #296 — a same-market T-24 re-commit
+    # is now an idempotency SKIP, not a new risk walk, so each run-2
+    # scenario uses its OWN market with the OTHER book's prior
+    # per-market risk seeded to mirror run 1 exactly (proving the two
+    # books accumulate independently of each other).
+    def _seed_book_risk(store, *, market_id, generation, max_loss):
+        # the prior commitment is seeded with decision_phase='T2': it
+        # consumes the per-market cap exactly like a real prior order,
+        # but does NOT trip the issue #296 (market, phase='T24')
+        # idempotency gate — which would (correctly) skip the whole
+        # risk walk this test exercises.
+        conn = store.conn
+        conn.execute(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (?, 'seed-event', 'epl', 'seed', ?, '',
+                      1, 0, '{}')
+            """,
+            (market_id, NOW.isoformat()),
+        )
+        conn.execute(
+            """
+            INSERT INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES (?, ?, 'T2', ?, '{}')
+            """,
+            (f"seed-r-{market_id}", market_id, NOW.isoformat()),
+        )
+        conn.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, market_snapshot_id,
+                decision_phase, created_at
+            ) VALUES (?, ?, ?, 'conservative', 0, 'candidate',
+                      ?, '{}', NULL, 'T2', ?)
+            """,
+            (
+                f"seed-s-{generation}-{market_id}",
+                f"seed-r-{market_id}",
+                market_id,
+                NOW.isoformat(),
+                NOW.isoformat(),
+            ),
+        )
+        conn.execute(
+            """
+            INSERT INTO orders(
+                idempotency_key, strategy_id, status, remote_order_id,
+                created_at, updated_at, payload_json
+            ) VALUES (?, ?, 'PAPER', ?, ?, ?, ?)
+            """,
+            (
+                f"seed-{generation}-{market_id}",
+                f"seed-s-{generation}-{market_id}",
+                f"paper-seed-{generation}-{market_id}",
+                NOW.isoformat(),
+                NOW.isoformat(),
+                json.dumps(
+                    {
+                        "paper_trading": True,
+                        "generation": generation,
+                        "max_loss": str(max_loss),
+                    },
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ),
+            ),
+        )
+        conn.commit()
+
     now2 = NOW + timedelta(days=1)
-    prepared2 = _prepare_run(
-        tmp_path, storage,
-        prepare_now=now2,
-        market=_market(kickoff=now2 + timedelta(days=2)),
-    )
 
     # (a) cap blocks the v1 book (2*v1_ml exceeds it) while the v2
     #     book still fits twice
     cap_a = v1_ml * 2 - Decimal("0.01")
     assert v2_ml * 2 <= cap_a, "test premise: v2 stake fits twice"
+    _seed_book_risk(
+        storage,
+        market_id="m2",
+        generation=V1_PAPER_GENERATION,
+        max_loss=v1_ml,
+    )
+    prepared2 = _prepare_run(
+        tmp_path, storage,
+        prepare_now=now2,
+        market=_market("m2", kickoff=now2 + timedelta(days=2)),
+        research={**RESEARCH_V2, "market_id": "m2"},
+    )
     config_a = _config(per_market_cap_usd=str(cap_a))
     result_a, _ = _finalize(
         tmp_path, storage, prepared2, monkeypatch, at=now2, config=config_a
@@ -512,12 +589,13 @@ def test_v1_v2_paper_risk_books_are_isolated(tmp_path, monkeypatch):
     assert v2[0]["status"] == "paper_order", (
         "v2 book must be unaffected by the v1 book cap"
     )
-    # the blocked v1 attempt landed NO new order
+    # the blocked v1 attempt landed NO new order (run 1's order + the
+    # seeded prior commitment are the only v1-book rows)
     assert storage.conn.execute(
         "SELECT COUNT(*) FROM orders WHERE"
         " json_extract(payload_json, '$.generation') = ?",
         (V1_PAPER_GENERATION,),
-    ).fetchone()[0] == 1
+    ).fetchone()[0] == 2
 
     # (b) fresh environment: cap blocks the v2 book while the v1 book
     #     still fits (tiny preflight max_loss)
@@ -542,10 +620,17 @@ def test_v1_v2_paper_risk_books_are_isolated(tmp_path, monkeypatch):
     assert Decimal("0.40") * 2 <= cap_b, "test premise: v1 fits twice"
 
     now2_b = NOW + timedelta(days=1)
+    _seed_book_risk(
+        storage_b,
+        market_id="m2",
+        generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+        max_loss=v2_ml_b,
+    )
     prepared_b2 = _prepare_run(
         tmp_b, storage_b,  # same runs root
         prepare_now=now2_b,
-        market=_market(kickoff=now2_b + timedelta(days=2)),
+        market=_market("m2", kickoff=now2_b + timedelta(days=2)),
+        research={**RESEARCH_V2, "market_id": "m2"},
     )
     config_b = _config(per_market_cap_usd=str(cap_b))
     result_b2, _ = _finalize(

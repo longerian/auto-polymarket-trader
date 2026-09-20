@@ -99,6 +99,47 @@ def existing_paper_order(
     ).fetchone()
 
 
+def existing_v1_paper_order_for_market_phase(
+    storage: Any, *, market_id: str, decision_phase: str
+) -> Any:
+    """Issue #296: the (market_id, decision_phase) idempotency gate.
+
+    The v1.1.1 paper baseline's order-level idempotency key
+    (``paper-fill:{strategy_id}``) is keyed on the strategy id, whose
+    T-24/T-2 catch-up forms embed the input fingerprint
+    (``-t24-<hash>``). A research-file rewrite changes the fingerprint,
+    re-finalizes the whole plan under NEW strategy ids, and the old
+    idempotency key no longer matches — the duplicate-order root
+    cause of issue #296 (three recurrence waves).
+
+    The ECONOMIC commitment identity is (market, decision_phase): one
+    v1 baseline paper order per market per phase. This query finds
+    ANY already-landed v1.1.1 baseline paper order for that pair so
+    the caller can skip a re-placement (fail-closed: a query error
+    propagates and blocks the order). It deliberately does NOT match
+    the v2 (EDGE_SIZED_V2) experiment book — the two books are
+    independent — nor non-paper (live) orders.
+    """
+    return storage.conn.execute(
+        "SELECT o.id, o.strategy_id, o.status, o.remote_order_id,"
+        " o.payload_json"
+        " FROM orders o"
+        " JOIN strategies s ON s.id = o.strategy_id"
+        " WHERE s.market_id = ?"
+        " AND s.decision_phase = ?"
+        " AND o.status = 'PAPER'"
+        " AND o.remote_order_id LIKE 'paper-%'"
+        " AND ("
+        " json_extract(o.payload_json, '$.generation') ="
+        " 'v1_1_1_paper_baseline'"
+        " OR json_extract(o.payload_json, '$.ab_rollout') IS NOT NULL"
+        " )"
+        " ORDER BY o.id"
+        " LIMIT 1",
+        (market_id, decision_phase),
+    ).fetchone()
+
+
 def verify_paper_order_recovery(
     row: Any,
     *,

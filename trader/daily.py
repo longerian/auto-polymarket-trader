@@ -1863,6 +1863,7 @@ def _finalize_candidate(
             from trader.models import Outcome as _Outcome
             from trader.paper_execution import (
                 existing_paper_order,
+                existing_v1_paper_order_for_market_phase,
                 paper_fill_quote,
                 paper_order_idempotency_key,
                 record_paper_order_and_fill,
@@ -1911,6 +1912,11 @@ def _finalize_candidate(
                         conservative.strategy_id
                     ),
                 )
+                # Issue #296: (market, decision_phase) gate result —
+                # set by the NEW-commitment branch below; stays None
+                # on a same-lineage recovery retry (unchanged
+                # crash-recovery semantics).
+                _market_phase_order = None
                 if _existing_paper is not None:
                     _recovery_token_id, _ = paper_fill_quote(
                         market, _outcome
@@ -1925,118 +1931,188 @@ def _finalize_candidate(
                         max_loss=_max_loss,
                     )
                 else:
-                    # R7 (PR #118, item 2): the v1.1.1 baseline paper book
-                    # is an ISOLATED generation-scoped risk book (same
-                    # shape as the v2 challenger book): only V1_PAPER_BASELINE
-                    # commitments consume it — never the v2 experiment
-                    # budget and never the real portfolio authority.
-                    _v2cfg = config.strategy_v2
-                    _risk = evaluate_risk_v2(
-                        storage,
-                        market_id=candidate.market_id,
-                        proposed_max_loss=_max_loss,
-                        day=now.date(),
-                        caps=RiskCapsV2(
-                            per_market_cap_usd=_v2cfg.per_market_cap_usd,
-                            daily_originated_cap_usd=(
-                                _v2cfg.daily_originated_cap_usd
-                            ),
-                            unresolved_cap_usd=_v2cfg.unresolved_cap_usd,
-                        ),
-                        generation=(
-                            ImplementationGeneration.V1_PAPER_BASELINE.value
-                        ),
-                    )
-                    if not _risk.ok:
-                        return DailyCandidateDecision(
-                            candidate_key=candidate.candidate_key,
+                    # Issue #296: order-level idempotency keyed on
+                    # (market_id, decision_phase), NOT strategy_id.
+                    # A research rewrite changes the T-24 fingerprint
+                    # suffix in strategy_id, so the lineage key above
+                    # misses and a catch-up re-finalize used to land a
+                    # DUPLICATE paper order. One v1 baseline commitment
+                    # per (market, phase) is the economic identity; a
+                    # hit means this market+phase is ALREADY on the
+                    # books — skip the placement (auditable journal
+                    # below) and skip the risk/count gates (the
+                    # existing commitment already consumed them;
+                    # re-running would double-count its own max_loss).
+                    # Fail-closed: a query error propagates to the
+                    # outer handler and blocks the order entirely.
+                    # The SAME-lineage crash-recovery branch above is
+                    # untouched; T-2's independent channel is keyed by
+                    # decision_phase and still lands its own order.
+                    _market_phase_order = (
+                        existing_v1_paper_order_for_market_phase(
+                            storage,
                             market_id=candidate.market_id,
-                            match=match,
-                            research_status="accepted",
-                            research=research,
-                            decision="no_trade",
-                            blockers=(
-                                "v1 paper risk book blocked",
-                                *_risk.reasons,
-                            ),
-                            strategies=comparison_tuple,
-                            recommended_strategy_id=None,
+                            decision_phase=phase,
                         )
-                    # R8 (PR #118, P1-2): the SAME generation-scoped
-                    # operational runaway breaker as the v2 book (#110
-                    # acceptance 7): order count is NOT an economic gate —
-                    # it detects duplicate submissions / scheduler loops
-                    # — and it fails CLOSED with a durable diagnostic.
-                    from trader.risk_v2 import (
-                        check_order_circuit_breaker,
-                        generation_order_count,
                     )
+                    if _market_phase_order is not None:
+                        storage.record_audit(
+                            "paper_order_idempotency_skip",
+                            {
+                                "book": "v1_1_1_paper_baseline",
+                                "market_id": candidate.market_id,
+                                "decision_phase": phase,
+                                "existing_order_id": (
+                                    _market_phase_order["id"]
+                                ),
+                                "existing_strategy_id": (
+                                    _market_phase_order["strategy_id"]
+                                ),
+                                "skipped_strategy_id": (
+                                    conservative.strategy_id
+                                ),
+                                "reason": (
+                                    "existing v1 paper order for "
+                                    "(market, decision_phase); duplicate "
+                                    "placement skipped (issue #296)"
+                                ),
+                            },
+                            now,
+                        )
+                        import logging
 
-                    _orders_today = generation_order_count(
-                        storage,
-                        now.date(),
-                        generation=(
-                            ImplementationGeneration.V1_PAPER_BASELINE.value
-                        ),
-                    )
-                    _breaker_ok, _breaker_reason = check_order_circuit_breaker(
-                        "paper", orders_today=_orders_today
-                    )
-                    if not _breaker_ok:
-                        try:
-                            storage.record_audit(
-                                "order_circuit_breaker",
-                                {
-                                    "book": "v1_1_1_paper_baseline",
-                                    "orders_today": _orders_today,
-                                    "reason": _breaker_reason,
-                                },
-                                now,
+                        logging.getLogger(__name__).warning(
+                            "issue #296 idempotency gate: market %s "
+                            "phase %s already has v1 paper order %s "
+                            "(strategy %s); skipping duplicate "
+                            "placement for strategy %s",
+                            candidate.market_id,
+                            phase,
+                            _market_phase_order["id"],
+                            _market_phase_order["strategy_id"],
+                            conservative.strategy_id,
+                        )
+                    else:
+                        # R7 (PR #118, item 2): the v1.1.1 baseline paper book
+                        # is an ISOLATED generation-scoped risk book (same
+                        # shape as the v2 challenger book): only V1_PAPER_BASELINE
+                        # commitments consume it — never the v2 experiment
+                        # budget and never the real portfolio authority.
+                        _v2cfg = config.strategy_v2
+                        _risk = evaluate_risk_v2(
+                            storage,
+                            market_id=candidate.market_id,
+                            proposed_max_loss=_max_loss,
+                            day=now.date(),
+                            caps=RiskCapsV2(
+                                per_market_cap_usd=_v2cfg.per_market_cap_usd,
+                                daily_originated_cap_usd=(
+                                    _v2cfg.daily_originated_cap_usd
+                                ),
+                                unresolved_cap_usd=_v2cfg.unresolved_cap_usd,
+                            ),
+                            generation=(
+                                ImplementationGeneration.V1_PAPER_BASELINE.value
+                            ),
+                        )
+                        if not _risk.ok:
+                            return DailyCandidateDecision(
+                                candidate_key=candidate.candidate_key,
+                                market_id=candidate.market_id,
+                                match=match,
+                                research_status="accepted",
+                                research=research,
+                                decision="no_trade",
+                                blockers=(
+                                    "v1 paper risk book blocked",
+                                    *_risk.reasons,
+                                ),
+                                strategies=comparison_tuple,
+                                recommended_strategy_id=None,
                             )
-                        except Exception:  # noqa: BLE001 — diagnostic
-                            pass
-                        return DailyCandidateDecision(
-                            candidate_key=candidate.candidate_key,
-                            market_id=candidate.market_id,
-                            match=match,
-                            research_status="accepted",
-                            research=research,
-                            decision="no_trade",
-                            blockers=(
-                                "v1 paper book operational circuit breaker "
-                                "fail-closed",
-                                _breaker_reason or "",
-                            ),
-                            strategies=comparison_tuple,
-                            recommended_strategy_id=None,
+                        # R8 (PR #118, P1-2): the SAME generation-scoped
+                        # operational runaway breaker as the v2 book (#110
+                        # acceptance 7): order count is NOT an economic gate —
+                        # it detects duplicate submissions / scheduler loops
+                        # — and it fails CLOSED with a durable diagnostic.
+                        from trader.risk_v2 import (
+                            check_order_circuit_breaker,
+                            generation_order_count,
                         )
 
-                record_paper_order_and_fill(
-                    storage,
-                    config=config,
-                    strategy_id=conservative.strategy_id,
-                    market=market,
-                    outcome=_outcome,
-                    size=_size,
-                    limit_price=conservative.limit_price,
-                    max_loss=_max_loss,
-                    decision_ts=now,
-                    payload_extra={
-                        "ab_rollout": "v1.1.1-baseline",
-                        "generation": (
-                            ImplementationGeneration.V1_PAPER_BASELINE.value
-                        ),
-                        # R7 (item 5): reverse-lookup lineage — the
-                        # SAME frozen research artifact hash + frozen
-                        # snapshot id the v2 challenger persists.
-                        "research_lineage_id": _research_lineage_id(
-                            research_path
-                        ),
-                        "market_snapshot_id": (
-                            frozen_snapshot[0] if frozen_snapshot else None
-                        ),
-                    },
-                )
+                        _orders_today = generation_order_count(
+                            storage,
+                            now.date(),
+                            generation=(
+                                ImplementationGeneration.V1_PAPER_BASELINE.value
+                            ),
+                        )
+                        _breaker_ok, _breaker_reason = check_order_circuit_breaker(
+                            "paper", orders_today=_orders_today
+                        )
+                        if not _breaker_ok:
+                            try:
+                                storage.record_audit(
+                                    "order_circuit_breaker",
+                                    {
+                                        "book": "v1_1_1_paper_baseline",
+                                        "orders_today": _orders_today,
+                                        "reason": _breaker_reason,
+                                    },
+                                    now,
+                                )
+                            except Exception:  # noqa: BLE001 — diagnostic
+                                pass
+                            return DailyCandidateDecision(
+                                candidate_key=candidate.candidate_key,
+                                market_id=candidate.market_id,
+                                match=match,
+                                research_status="accepted",
+                                research=research,
+                                decision="no_trade",
+                                blockers=(
+                                    "v1 paper book operational circuit breaker "
+                                    "fail-closed",
+                                    _breaker_reason or "",
+                                ),
+                                strategies=comparison_tuple,
+                                recommended_strategy_id=None,
+                            )
+
+                if _market_phase_order is not None:
+                    # Issue #296 gate hit: the (market, phase)
+                    # commitment is already on the books — the
+                    # duplicate placement is skipped (journaled
+                    # above); the decision below still recommends the
+                    # strategy WITHOUT re-landing an order.
+                    pass
+                else:
+                    record_paper_order_and_fill(
+                        storage,
+                        config=config,
+                        strategy_id=conservative.strategy_id,
+                        market=market,
+                        outcome=_outcome,
+                        size=_size,
+                        limit_price=conservative.limit_price,
+                        max_loss=_max_loss,
+                        decision_ts=now,
+                        payload_extra={
+                            "ab_rollout": "v1.1.1-baseline",
+                            "generation": (
+                                ImplementationGeneration.V1_PAPER_BASELINE.value
+                            ),
+                            # R7 (item 5): reverse-lookup lineage — the
+                            # SAME frozen research artifact hash + frozen
+                            # snapshot id the v2 challenger persists.
+                            "research_lineage_id": _research_lineage_id(
+                                research_path
+                            ),
+                            "market_snapshot_id": (
+                                frozen_snapshot[0] if frozen_snapshot else None
+                            ),
+                        },
+                    )
             except Exception as exc:  # noqa: BLE001 — fail closed
                 return DailyCandidateDecision(
                     candidate_key=candidate.candidate_key,

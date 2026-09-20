@@ -615,12 +615,26 @@ def test_p1_2_v1_paper_baseline_circuit_breaker_fails_closed(
     prepared = _prepare_run(tmp_path, storage)
 
     # seed the V1_PAPER_BASELINE book at the 200/day high-water mark
+    # (issue #296: the seed lives on its OWN market — a (market,
+    # phase) seed on the finalize market would now be treated as an
+    # already-committed duplicate — idempotency skip — instead of
+    # walking the breaker this test exercises)
     conn = storage.conn
+    conn.execute(
+        """
+        INSERT INTO markets(
+            market_id, event_id, league, title, starts_at, rules,
+            rules_verified, neg_risk, payload_json
+        ) VALUES ('seed-market', 'seed-event', 'epl', 'seed', ?, '',
+                  1, 0, '{}')
+        """,
+        (NOW.isoformat(),),
+    )
     conn.execute(
         """
         INSERT INTO research_runs(
             id, market_id, phase, created_at, assessment_json
-        ) VALUES ('seed-r', 'm1', 'T24', ?, '{}')
+        ) VALUES ('seed-r', 'seed-market', 'T24', ?, '{}')
         """,
         (NOW.isoformat(),),
     )
@@ -630,8 +644,8 @@ def test_p1_2_v1_paper_baseline_circuit_breaker_fails_closed(
             id, research_id, market_id, mode, is_baseline, status,
             valid_until, payload_json, market_snapshot_id,
             decision_phase, created_at
-        ) VALUES ('seed-s', 'seed-r', 'm1', 'conservative', 0, 'candidate',
-                  ?, '{}', NULL, 'T24', ?)
+        ) VALUES ('seed-s', 'seed-r', 'seed-market', 'conservative', 0,
+                  'candidate', ?, '{}', NULL, 'T24', ?)
         """,
         (NOW.isoformat(), NOW.isoformat()),
     )
