@@ -1,0 +1,39 @@
+{
+  "market_id": "3989324",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "1. FC Köln and Werder Bremen drew 1-1 (Maina 11', assist Skhiri; Füllkrug 69') at RheinEnergieStadion on 2026-09-12, Bundesliga Matchday 3.",
+      "post_match_source_url": "https://www.kicker.de/koeln-gegen-bremen-2026-bundesliga-5226834/schema",
+      "post_match_source_name": "kicker.de (German professional football media, match report/schema)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T21:30:00+02:00",
+      "reliability_note": "kicker is Germany's leading professional football publication; published timestamp approximate (post-match same evening, CET), scoreline corroborated by multiple independent sources."
+    },
+    {
+      "post_match_claim": "Köln missed a penalty through Dallinga in the 8th minute before taking the lead via Maina (11'); Füllkrug's 69th-minute poacher's equalizer earned Bremen a point and Man of the Match — a game of fine margins rather than a dominant Bremen or Köln performance.",
+      "post_match_source_url": "https://www.bundesliga.com/en/bundesliga/news/cologne-werder-bremen-match-report-highlights-matchday-3-fullkrug-39165",
+      "post_match_source_name": "Bundesliga.com (official league match report)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-12T20:15:00Z",
+      "reliability_note": "Official league website report; timestamp approximate (published within ~90 min of final whistle), content includes scorers, missed penalty, lineups context."
+    },
+    {
+      "post_match_claim": "Box score confirms 1-1: Köln scored in the 1st half (1-0), Bremen equalized in the 2nd half (0-1); heavy second-half substitution usage from both benches.",
+      "post_match_source_url": "https://www.foxsports.com/soccer/bundesliga-fc-koln-vs-werder-bremen-sep-12-2026-game-boxscore-912571",
+      "post_match_source_name": "FOX Sports (structured match data / box score)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-12T18:25:00Z",
+      "reliability_note": "Structured box score data, timestamp approximate (final whistle ~18:20Z after 16:30Z kickoff); scoreline identical to kicker and bundesliga.com."
+    },
+    {
+      "post_match_claim": "Pre-match context was consistent with an evenly-matched fixture: Köln made four changes (Bülter, Skhiri, Moore, Dallinga in; Moore and Dallinga first Bundesliga starts), while Bremen fielded an unchanged XI that had just beaten RB Leipzig — no pre-cutoff factor clearly separated the sides, and the single-goal margin game swung on a missed penalty and one set-piece/box finish.",
+      "post_match_source_url": "https://www.bundesliga.com/en/bundesliga/news/cologne-werder-bremen-match-report-highlights-matchday-3-fullkrug-39165",
+      "post_match_source_name": "Bundesliga.com (official league match report)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-12T20:15:00Z",
+      "reliability_note": "Lineup/rotation facts stated in official report; supports variance interpretation — outcome hinged on in-match events (Dallinga penalty miss, Füllkrug 69' finish) not on any pre-match informational asymmetry."
+    }
+  ],
+  "missing_signal_candidates": []
+}

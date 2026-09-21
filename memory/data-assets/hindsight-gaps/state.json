@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-15T15:45:00Z",
-  "note": "2026-09-15 run: drained 3 old pending via k3 specialist delegation — Mainz-Frankfurt & Crystal Palace-Ipswich = match_variance; Aston Villa-Forest = research_gap (3 verified missing signals, 1 post-mortem obs); no new error markets today (Como-Parma, Villarreal-Betis both hit). Pending 6.",
+  "updated_at": "2026-09-21T13:11:00Z",
+  "note": "2026-09-21 run: drained 3 pending (all match_variance, no missing signals); appended 8 new error markets from 9/20 batch. Pending now 11.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -250,24 +250,30 @@
       "match": "Aston Villa vs Nottingham Forest",
       "date": "2026-09-12",
       "class": "research_gap"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "3989324",
       "match": "Köln vs Werder Bremen",
-      "date": "2026-09-12"
+      "date": "2026-09-12",
+      "class": "match_variance",
+      "note": "drained 2026-09-21 via k3 specialist; promoted attribution consumed; no missing signal"
     },
     {
       "market_id": "4019518",
       "match": "Osasuna vs Espanyol",
-      "date": "2026-09-12"
+      "date": "2026-09-12",
+      "class": "match_variance",
+      "note": "drained 2026-09-21 via k3 specialist; promoted attribution consumed; no missing signal"
     },
     {
       "market_id": "4019521",
       "match": "Athletic Club vs Elche",
-      "date": "2026-09-12"
-    },
+      "date": "2026-09-12",
+      "class": "match_variance",
+      "note": "drained 2026-09-21 via k3 specialist; promoted attribution consumed; no missing signal"
+    }
+  ],
+  "pending": [
     {
       "market_id": "4019529",
       "match": "Celta de Vigo vs Málaga",
@@ -282,6 +288,46 @@
       "market_id": "4046404",
       "match": "Sassuolo vs Juventus",
       "date": "2026-09-13"
+    },
+    {
+      "market_id": "4312322",
+      "match": "Fiorentina vs Napoli",
+      "date": "2026-09-20"
+    },
+    {
+      "market_id": "4312329",
+      "match": "Frosinone vs Como",
+      "date": "2026-09-20"
+    },
+    {
+      "market_id": "4319487",
+      "match": "Nice vs Lille",
+      "date": "2026-09-20"
+    },
+    {
+      "market_id": "4319490",
+      "match": "Schalke 04 vs Elversberg",
+      "date": "2026-09-20"
+    },
+    {
+      "market_id": "4319528",
+      "match": "Fulham vs Manchester United",
+      "date": "2026-09-20"
+    },
+    {
+      "market_id": "4319505",
+      "match": "Paderborn vs Hoffenheim",
+      "date": "2026-09-20"
+    },
+    {
+      "market_id": "4323343",
+      "match": "Atlético Madrid vs Real Madrid",
+      "date": "2026-09-20"
+    },
+    {
+      "market_id": "4323357",
+      "match": "Deportivo La Coruña vs Betis",
+      "date": "2026-09-20"
     }
   ]
 }

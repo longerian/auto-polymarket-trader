@@ -1,0 +1,47 @@
+{
+  "market_id": "4019518",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Espanyol beat Osasuna 0-2 at El Sadar on 2026-09-12 (La Liga jornada 5), with both goals scored by Roberto Fernández in the first half.",
+      "post_match_source_url": "https://www.osasuna.es/osasuna-espanyol-cronica-12-09-2026",
+      "post_match_source_name": "CA Osasuna official site — 'Derrota en El Sadar (0-2)'",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-12T21:30:00+02:00",
+      "reliability_note": "First-party official club match report; losing-side source with no incentive to overstate opponent quality. Publication time approximated to evening of match day (club reports post within hours of final whistle)."
+    },
+    {
+      "post_match_claim": "The result was decided by defensive gifts: Rockson Yeboah was caught flat-footed for the opener (Roberto converting Marcos' low cross), and Roberto added a second inside 17 minutes; a catalogue of home defensive errors, not sustained away dominance, paved the win.",
+      "post_match_source_url": "https://www.besoccer.com/new/osasuna-0-2-espanyol-defensive-gifts-pave-the-way-for-ruthless-roberto-1429542",
+      "post_match_source_name": "BeSoccer — 'Osasuna 0-2 Espanyol: Defensive gifts pave the way for ruthless Roberto'",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T23:00:00+02:00",
+      "reliability_note": "Aggregator match report; consistent with club report and TV broadcast narrative on goal sequence. Publication time approximated to post-match evening."
+    },
+    {
+      "post_match_claim": "Fine margins compounded the defensive errors: Osasuna were denied a clear-looking penalty when Riedel fouled Raúl García de Haro (referee and VAR declined to act), and a Rubén García goal right after the 0-2 was disallowed for the ball crossing the byline first.",
+      "post_match_source_url": "https://www.besoccer.com/new/osasuna-0-2-espanyol-defensive-gifts-pave-the-way-for-ruthless-roberto-1429542",
+      "post_match_source_name": "BeSoccer — 'Osasuna 0-2 Espanyol: Defensive gifts pave the way for ruthless Roberto'",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T23:00:00+02:00",
+      "reliability_note": "Same report; VAR non-call and disallowed goal are observable on broadcast video. Both incidents, if converted, could have changed outcome direction — supports variance classification."
+    },
+    {
+      "post_match_claim": "Osasuna actually dominated volume metrics (61% possession, 11 shots vs 6, 4 on target vs 3, 413 completed passes vs 253), yet lost — underlying chance quality (xG 0.87 vs 1.42) still favored Espanyol.",
+      "post_match_source_url": "https://www.espn.cl/futbol/partido/_/juegoId/401882882/espanyol-osasuna",
+      "post_match_source_name": "ESPN match page (Opta data) — Osasuna 0-2 Espanyol, 12 Sep 2026",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-12T23:59:00+02:00",
+      "reliability_note": "Structured Opta-sourced match data; highest reliability for objective stats. Possession/shot dominance vs xG deficit indicates a low-chance-quality home performance — a match-execution issue, not a pre-match information gap."
+    },
+    {
+      "post_match_claim": "Spanish TV post-match analysis (Marcador) described Osasuna as having 'falta muchísimo fútbol, muy flojo' — especially lost in the second half until substitutions — while crediting Espanyol's midfield control and Dmitrovic's reliability; pundit view was the away win was deserved.",
+      "post_match_source_url": "https://www.youtube.com/watch?v=l2e9oPXSkXY",
+      "post_match_source_name": "Movistar 'Marcador' — Análisis del Osasuna 0-2 Espanyol (12/09/26)",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-09-12T23:00:00+02:00",
+      "reliability_note": "Main Spanish football TV post-match show; punditry but broadcast within hours of full-time. Publish time approximated to broadcast evening slot."
+    }
+  ],
+  "missing_signal_candidates": []
+}

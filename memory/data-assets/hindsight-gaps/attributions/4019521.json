@@ -1,0 +1,45 @@
+{
+  "task_id": "2026-09-12-hindsight-4019521-a1",
+  "phase": "hindsight_attribution",
+  "generated_at": "2026-09-19T21:20:00+08:00",
+  "market_id": "4019521",
+  "match": "Athletic Club vs Elche CF, LaLiga EA Sports Jornada 5, 2026-09-12 21:30 CEST, San Mamés (kickoff ~19:30 UTC; 90-minute 1x2 market, home pick)",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Research ranked home (Athletic) first; actual winning outcome was draw (1-1). Post-match sources across the ladder (official club report, Cadena SER, AS live, ESPN) uniformly describe Athletic as the dominant side ('clearly inferior' Elche, 'Apenas había inquietado el Elche en todo el partido', 'The Lions deserved to win, but failed to find the back of Dituro's net'), with the 0-1 arriving from a penalty on Elche's first and practically only attack (Areso foul on Valera, Buonanotte 50' P) and the 1-1 rescued via a deflected/own-goal finish (Chust OG 79', Berenguer move). The draw was driven by conversion/finishing variance and goalkeeping (Dituro saves) against the run of play, not by a mis-signal about relative team strength — the model's core logic (strong home favorite) held. No verifiable pre-match signal was identified whose absence changed the ranking; classification: match_variance, no missing-signal candidates.",
+  "decision_cutoff_note": "The exact decision-time research artifact for market 4019521 could not be re-opened this run (no shell tooling to enumerate runs/<RUN_ID>/research/*.json; RUN_ID format %Y%m%dT%H%M%SZ with non-guessable seconds). This does not affect the classification: match_variance is a non-research_gap class, so missing_signal_candidates is empty by contract and no decision_cutoff_at-gated entry is emitted (fail-closed on cutoff verification by design).",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Final score Athletic Club 1-1 Elche CF (J5 LaLiga 2026/27, 12/09/2026, San Mamés, 47,287 spectators). Official club report: Athletic drew against a 'clearly inferior' Elche side that 'came close to taking all three points' via a Buonanotte penalty on the visitors' 'first, and practically only' foray toward Simón's goal; 'The Lions deserved to win, but failed to find the back of Dituro's net' — Dituro later saved from Nico's curler and Maroan missed in front of goal.",
+      "post_match_source_url": "https://www.athletic-club.eus/en/teams/athletic-club/2026-27/undefined/matches/athletic-club-vs-elche-cf/1_8576",
+      "post_match_source_name": "Athletic Club official match report (athletic-club.eus)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-09-12T23:00:00+02:00",
+      "reliability_note": "First rung of the source ladder (official club). Content fetched and verified this run; publication timestamp approximate to match night (Spanish crónica of the same fixture at https://www.athletic-club.eus/equipos/athletic-club/2026-27/partidos/1_8576/cronica); exact minute not displayed on page."
+    },
+    {
+      "post_match_claim": "Goal sequence: 48' penalty awarded to Elche (Areso foul on Germán Valera), 50' Facundo Buonanotte converts (0-1) — 'Apenas había inquietado el Elche en todo el partido' (Elche had barely troubled Athletic all match). First half was one-way traffic: Iñaki missed from close range, Nico and Laport(e) chances, a Nico Williams goal disallowed for offside (Sancet). Second half: Elche 'resistencia total' (total resistance).",
+      "post_match_source_url": "https://as.com/futbol/primera/athletic-club-elche-en-directo-laliga-ea-sports-en-vivo-hoy-f202609-d",
+      "post_match_source_name": "AS.com live chronicle (Athletic Club - Elche, LaLiga J5)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T23:30:00+02:00",
+      "reliability_note": "Major Spanish sports daily, same-day live blog (URL dated f202609-d, 12/09/2026); minute-by-minute quotes verified this run. Timestamp approximate post-final-whistle."
+    },
+    {
+      "post_match_claim": "The 79' equalizer is credited differently across sources: the official club report lists it as a Víctor Chust own goal (79' o.g.) finishing a move set up by Alex Berenguer (Nico Williams involvement per report narrative), while Cadena SER/AS live narrative credits the Iñaki Williams/Berenguer left-side move with Iñaki Williams equalizing at 79'. Either way it is a scrappy/deflected late rescue, not a clean conversion of dominance.",
+      "post_match_source_url": "https://www.athletic-club.eus/en/teams/athletic-club/2026-27/undefined/matches/athletic-club-vs-elche-cf/1_8576",
+      "post_match_source_name": "Athletic Club official match report (goal attribution) vs Cadena SER Carrusel Deportivo (https://cadenaser.com/nacional/2026/09/12/athletic-club-1-1-elche-resumen-resultado-y-goles-del-partido-de-la-jornada-5-de-laliga-ea-sports-cadena-ser)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-09-12T23:00:00+02:00",
+      "reliability_note": "Discrepancy explicitly recorded: official club page shows '79' (o.g.) Víctor Chust'; Cadena SER/ESPN snippets credit Iñaki Williams 79'. Official-club attribution preferred; the variance classification does not depend on the scorer."
+    },
+    {
+      "post_match_claim": "Structured match data confirms final 1-1, J5 2026-09-12, and standings context: Elche arrived bottom-region (0W 1D 3L, 1 pt, -7 GD, 4 GP) and Athletic 2W 0D 2L (6 pts) with recent league losses 3-2 vs Real Sociedad and 3-2 at Racing — i.e. the pre-match favorite/market-leader frame was Athletic at home, and the draw kept Athletic on 7 pts with Elche second-from-bottom on 2.",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401882886/elche-athletic-club",
+      "post_match_source_name": "ESPN match page & LaLiga standings (gameId 401882886)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-12T21:30:00+02:00",
+      "reliability_note": "Structured data rung; live page updated post-match. Timestamp = approximate final whistle; pre-match form lines (RSO/RAC losses, Elche 1 pt) are pre-match-known facts restated here for context, not post-decision information used as gap evidence."
+    }
+  ],
+  "missing_signal_candidates": []
+}
