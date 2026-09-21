@@ -69,6 +69,15 @@ class ImplementationGeneration(StrEnum):
 
 #: R4: canonical identity of the strategy-v2 paper challenger.
 EDGE_SIZED_V2_STRATEGY_KEY = "football_1x2_edge_sized"
+#: 2.6.1 (2026-09-21, #296 order-idempotency gate): the duplicate
+#: commitment gate wiring touched trader/risk_v2.py — covered by the
+#: v2-engine code_revision content hash (bump-guard #294 SSOT),
+#: changing the hash without a version bump. 2.6.0's immutable
+#: registration is preserved as the historical row; 2.6.1 is the
+#: current paper challenger. Engine generation is UNCHANGED
+#: (EDGE_SIZED_V2) — decision logic is untouched, this is order-level
+#: idempotency gating only (same pattern as prior hotfixes; see #254
+#: family).
 #: 2.6.0 (2026-09-20, #287 model-ref config wiring): PR #288 made the
 #: K3 delegation model_ref config-driven (kimi/k3 → kimi/kimi-for-coding
 #: switch), touching calibration.py / cli.py / delegation.py /
@@ -119,7 +128,7 @@ EDGE_SIZED_V2_STRATEGY_KEY = "football_1x2_edge_sized"
 #: challenger. Engine generation is UNCHANGED (EDGE_SIZED_V2) —
 #: decision logic is untouched, this is a research-input + reporting
 #: change (see #138 regime-change policy).
-EDGE_SIZED_V2_VERSION = "2.6.0"
+EDGE_SIZED_V2_VERSION = "2.6.1"
 #: Deterministic id prefix for canonical v2 commitments (generation
 #: SSOT; replaces the retired ``v2:`` magic prefix).
 EDGE_SIZED_V2_ID_PREFIX = "edge-sized-v2:"
