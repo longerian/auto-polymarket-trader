@@ -21,7 +21,19 @@ from trader.lessons.datasources import (
     load_settled_counterfactuals,
     load_settled_forecasts,
 )
-from trader.lessons.spec import Lesson
+from trader.lessons.market_words import statement_is_market_blind
+from trader.lessons.spec import (
+    DIRECTION_WORDLIST,
+    DOMAIN_INSIGHT_LEAGUE_EXTENSIONS,
+    DOMAIN_INSIGHT_N_MIN,
+    DOMAIN_INSIGHT_PROFILE_REVALIDATE_EVERY_DAYS,
+    DOMAIN_INSIGHT_REVALIDATE_EVERY_DAYS,
+    EVIDENCE_SOURCE_RELIABILITY_WORDLIST,
+    SCENE_WORDLIST,
+    WAREHOUSE_LEAGUES,
+    DomainInsightLesson,
+    Lesson,
+)
 from trader.lessons.stats import (
     beta_beta_diff_gt,
     beta_posterior_gt,
@@ -1188,3 +1200,145 @@ def run_validator(lesson: Lesson, ctx: ValidationContext) -> dict[str, Any]:
             reason="validator_not_available",
         )
     return fn(lesson, ctx)
+
+
+# -- #302 domain_insight -----------------------------------------------------
+
+
+def journal_domain_insight_drop(payload: dict[str, Any]) -> None:
+    """#302 PR-D1 接口预留，PR-D2 实现：fail-open 丢弃路径的 journal
+    钩子（提炼器异常/词表外丢弃只写 operation-failures.log，不阻塞
+    复盘主链）。PR-D1 纯库层不写任何日志 — 本函数当前为 no-op，
+    签名冻结供 PR-D2 挂接。"""
+    # PR-D2: append to operation-failures.log (fail-open, never raise)
+    return None
+
+
+def domain_insight_contract_violation(
+    lesson: DomainInsightLesson,
+) -> str | None:
+    """#302 domain_insight 结构契约校验（fail-closed，镜像统计类
+    ``spec_contract_violation`` 的 reason 语义）。返回机器可读违规
+    原因，或 None 表示通过。
+
+    校验项（#302 设计稿 §3.2/§4）：
+
+    - scene / direction 在受控词表内（词表外 → 拒绝）；
+    - league 在 WAREHOUSE_LEAGUES 或显式扩展域内；
+    - evidence_chain 非空且每条含 market_id + pre/post claim hash
+      引用 + source_reliability ∈ 受控词表；
+    - judgement.statement 过市场词 fail-closed 校验（复用 #253
+      价格词表，命中整条拒绝，绝不部分删改成误导文本）。
+    """
+    h = lesson.hypothesis
+    if h.scenario.scene not in SCENE_WORDLIST:
+        return f"invalid_spec:scene_not_in_wordlist:{h.scenario.scene}"
+    if h.judgement.direction not in DIRECTION_WORDLIST:
+        return (
+            f"invalid_spec:direction_not_in_wordlist:{h.judgement.direction}"
+        )
+    if h.scenario.league not in (
+        WAREHOUSE_LEAGUES | DOMAIN_INSIGHT_LEAGUE_EXTENSIONS
+    ):
+        return f"invalid_spec:league_outside_domain:{h.scenario.league}"
+    if not h.evidence_chain:
+        return "invalid_spec:evidence_chain_empty"
+    for item in h.evidence_chain:
+        if not item.market_id:
+            return "invalid_spec:evidence_chain_missing_market_id"
+        if not item.pre_match_claim_ref:
+            return "invalid_spec:evidence_chain_missing_pre_match_claim_ref"
+        if not item.post_match_claim_ref:
+            return "invalid_spec:evidence_chain_missing_post_match_claim_ref"
+        if item.source_reliability not in EVIDENCE_SOURCE_RELIABILITY_WORDLIST:
+            return (
+                "invalid_spec:source_reliability_not_in_wordlist:"
+                f"{item.source_reliability}"
+            )
+    if not statement_is_market_blind(h.judgement.statement):
+        return "invalid_spec:price_vocabulary_in_statement"
+    if not h.judgement.confidence_basis:
+        return "invalid_spec:missing_confidence_basis"
+    # P2-1 (review): n_min 冻结锚定 — 必须等于 DOMAIN_INSIGHT_N_MIN，
+    # 防止构造方把 n_min 调低自证（pydantic Field ge=1 允许 1~9）。
+    if h.validation.n_min != DOMAIN_INSIGHT_N_MIN:
+        return f"invalid_spec:n_min_not_frozen:{h.validation.n_min}"
+    # P2-2 (review): revalidate_every_days 冻结锚定 — 白名单仅两值：
+    # team_profile 为空 → 180；非空 → 90。任意值拒绝。
+    expected_revalidate = (
+        DOMAIN_INSIGHT_PROFILE_REVALIDATE_EVERY_DAYS
+        if h.scenario.team_profile
+        else DOMAIN_INSIGHT_REVALIDATE_EVERY_DAYS
+    )
+    if h.validation.revalidate_every_days != expected_revalidate:
+        return (
+            "invalid_spec:revalidate_every_days_not_frozen:"
+            f"{h.validation.revalidate_every_days}!={expected_revalidate}"
+        )
+    return None
+
+
+def validate_domain_insight(
+    lesson: DomainInsightLesson, ctx: ValidationContext
+) -> dict[str, Any]:
+    """#302 domain_insight 单条结构校验器（cohort 门控见 gate.py 的
+    ``evaluate_scenario_cohort_gate``，PR-D1 不做数据侧 cohort 统计 —
+    那需要 PR-D2 的提炼器喂入 evidence_chain）。结构违规 →
+    ok=False + reason；通过则返回 n=evidence_chain 长度的占位 outcome
+    （gate 判定由 scenario_cohort 聚合驱动，此处仅记录链长）。"""
+    from trader.lessons.spec import domain_insight_fingerprint
+
+    violation = domain_insight_contract_violation(lesson)
+    if violation is not None:
+        journal_domain_insight_drop(
+            {"event": "domain_insight_rejected", "reason": violation}
+        )
+        return {
+            "validator": "domain_insight",
+            "ok": False,
+            "reason": violation,
+            "n": 0,
+            "effect_estimate": None,
+            "min_effect": None,
+            "ci_95": None,
+            "p_value": None,
+            "posterior_probability_effect_gt_min": None,
+            "point_estimate": None,
+            "baseline": None,
+            "aux": {
+                # P3-4 (review): 任何 contract 违规统一不计算
+                # fingerprint（置 None）— 指纹只对结构合法的 lesson
+                # 有意义，消除「仅 league 违规才置 None」的不对称。
+                "fingerprint": None,
+                "evidence_chain_length": len(lesson.hypothesis.evidence_chain),
+            },
+            "windows": {"discovery_cutoff": lesson.discovery.cutoff},
+            "holdout": None,
+            "data_sources": [],
+            "drift_reference": None,
+        }
+    return {
+        "validator": "domain_insight",
+        "ok": True,
+        "reason": None,
+        "n": len(lesson.hypothesis.evidence_chain),
+        "effect_estimate": None,
+        "min_effect": None,
+        "ci_95": None,
+        "p_value": None,
+        "posterior_probability_effect_gt_min": None,
+        "point_estimate": None,
+        "baseline": None,
+        "aux": {
+            "fingerprint": domain_insight_fingerprint(lesson),
+            "evidence_chain_length": len(lesson.hypothesis.evidence_chain),
+            "validation_method": lesson.hypothesis.validation.method,
+            "n_min": lesson.hypothesis.validation.n_min,
+        },
+        "windows": {"discovery_cutoff": lesson.discovery.cutoff},
+        "holdout": None,
+        "data_sources": [
+            f"attribution:{i.market_id}" for i in lesson.hypothesis.evidence_chain
+        ],
+        "drift_reference": None,
+    }
