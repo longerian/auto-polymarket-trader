@@ -197,3 +197,32 @@ def test_input_error_permission_denied(tmp_path):
         os.chmod(d, 0o755)
     assert code == EXIT_INPUT_ERROR
     assert report["status"] == "INPUT_ERROR"
+
+
+def test_directory_at_artifact_path_is_invalid(tmp_path):
+    """Regression: a directory (or symlink to a directory) at the artifact path
+    must be INVALID (not a regular file), never EXIT_OK."""
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from verify_daily_review_artifact import EXIT_INVALID, verify
+
+    reviews = tmp_path / "reviews"
+    reviews.mkdir()
+    # a directory whose st_size >= 200 would previously be judged OK
+    artifact = reviews / "2026-09-20_daily.md"
+    artifact.mkdir()
+    (artifact / "filler.txt").write_text("x" * 500)
+    code, report = verify(reviews_dir=reviews, date_str="2026-09-20")
+    assert code == EXIT_INVALID
+    assert "not a regular file" in report["problem"]
+
+    # symlink pointing to a directory: same semantics
+    reviews2 = tmp_path / "reviews2"
+    reviews2.mkdir()
+    dir_target = tmp_path / "some_dir"
+    dir_target.mkdir()
+    (reviews2 / "2026-09-20_daily.md").symlink_to(dir_target)
+    code2, report2 = verify(reviews_dir=reviews2, date_str="2026-09-20")
+    assert code2 == EXIT_INVALID
+    assert "not a regular file" in report2["problem"]

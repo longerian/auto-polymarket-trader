@@ -150,20 +150,26 @@ def verify(
         return EXIT_INVALID, report
 
     try:
-        size = path.stat().st_size
+        artifact_stat = path.stat()
     except OSError as exc:
         report.update(
             status=STATUS_INPUT_ERROR,
             problem=f"cannot stat daily review artifact: {exc}",
         )
         return EXIT_INPUT_ERROR, report
-    report["size_bytes"] = size
-    if size < min_valid_bytes:
+    report["size_bytes"] = artifact_stat.st_size
+    if not stat.S_ISREG(artifact_stat.st_mode):
+        report.update(
+            status=STATUS_INVALID,
+            problem=f"daily review artifact is not a regular file: {path.name}",
+        )
+        return EXIT_INVALID, report
+    if artifact_stat.st_size < min_valid_bytes:
         report.update(
             status=STATUS_INVALID,
             problem=(
                 f"daily review artifact exists but is empty/too small "
-                f"({size} bytes < {min_valid_bytes}): {path.name}"
+                f"({artifact_stat.st_size} bytes < {min_valid_bytes}): {path.name}"
             ),
         )
         return EXIT_INVALID, report
