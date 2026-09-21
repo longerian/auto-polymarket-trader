@@ -41,6 +41,10 @@ class LessonType(StrEnum):
     MODEL_CALIBRATION = "model_calibration"
     TRADING_EDGE = "trading_edge"
     PROCESS_INVARIANT = "process_invariant"
+    #: #302 域内经验通道（PR-D1 纯库层）：六类，走独立
+    #: ``DomainInsightLesson`` 结构（不进统计类 LESSON_TYPE_CONTRACTS
+    #: / ``run_validator``，二者对该类型保持 fail-closed 拒绝）。
+    DOMAIN_INSIGHT = "domain_insight"
 
 
 class SupportStatus(StrEnum):
@@ -222,6 +226,195 @@ def hypothesis_fingerprint(lesson: Lesson) -> str:
 def is_warehouse_league(league: str) -> bool:
     """True when the league is inside the football-data coverage set."""
     return league in WAREHOUSE_LEAGUES
+
+
+# -- #302 domain_insight: 受控词表 + 结构 -----------------------------------
+
+#: #302 §3.2: scene 受控词表（v1 七个，先窄后宽；扩词表须 bump）。
+SCENE_WORDLIST: frozenset[str] = frozenset(
+    {
+        "rotation_heavy_week",
+        "unchanged_xi_streak",
+        "derby",
+        "european_fixture_congestion",
+        "relegation_pressure",
+        "manager_change",
+        "squad_injury_crisis",
+    }
+)
+
+#: #302 §3.2.1: direction 受控词表（v2 十八个，分五族）。
+DIRECTION_FAMILY_OUTCOME = frozenset(
+    {
+        "draw_risk_underestimated",
+        "home_advantage_overrated",
+        "away_strength_underestimated",
+        "variance_narrower_than_priced",
+        "variance_wider_than_priced",
+    }
+)
+DIRECTION_FAMILY_SQUAD = frozenset(
+    {
+        "rotation_impact_underestimated",
+        "key_player_absence_underestimated",
+        "key_player_return_overestimated",
+        "injury_crisis_depth_mismatch",
+    }
+)
+DIRECTION_FAMILY_TACTICS = frozenset(
+    {
+        "tactical_mismatch_decisive",
+        "set_piece_decisive",
+        "pressing_fatigue_second_half",
+        "defensive_line_vulnerability",
+    }
+)
+DIRECTION_FAMILY_PLAYER = frozenset(
+    {
+        "clinical_finishing_gap",
+        "goalkeeper_overperformance",
+        "penalty_fine_margins",
+        "emerging_talent_breakout",
+    }
+)
+DIRECTION_FAMILY_MOTIVATION = frozenset({"motivation_gap_decisive"})
+
+DIRECTION_WORDLIST: frozenset[str] = (
+    DIRECTION_FAMILY_OUTCOME
+    | DIRECTION_FAMILY_SQUAD
+    | DIRECTION_FAMILY_TACTICS
+    | DIRECTION_FAMILY_PLAYER
+    | DIRECTION_FAMILY_MOTIVATION
+)
+
+#: direction 五族映射（gate 验证按 scene+direction 精确匹配；族级
+#: 聚合只用于观察长尾 direction 的族级命中趋势，不参与 gate）。
+DIRECTION_FAMILY: dict[str, frozenset[str]] = {
+    "outcome": DIRECTION_FAMILY_OUTCOME,
+    "squad": DIRECTION_FAMILY_SQUAD,
+    "tactics": DIRECTION_FAMILY_TACTICS,
+    "player": DIRECTION_FAMILY_PLAYER,
+    "motivation": DIRECTION_FAMILY_MOTIVATION,
+}
+
+#: evidence_chain.source_reliability 受控词表（#302 §4 证据层：
+#: official_match_report / professional_media 可单独支撑，
+#: match_data 仅旁证）。
+EVIDENCE_SOURCE_RELIABILITY_WORDLIST: frozenset[str] = frozenset(
+    {"official_match_report", "professional_media", "match_data"}
+)
+
+#: #302: league 须在 WAREHOUSE_LEAGUES 或显式扩展域内（默认空，
+#: 扩展须显式 bump 此常量，绝不静默放行仓库外联赛）。
+DOMAIN_INSIGHT_LEAGUE_EXTENSIONS: frozenset[str] = frozenset()
+
+#: #302 §4: 场景层 cohort 样本下限（统计类 30 → 域内 10，理由：
+#: 每条 evidence_chain 保留完整可审计链路，人工抽检可补统计强度）。
+DOMAIN_INSIGHT_N_MIN = 10
+
+#: #302 §4 时效层：默认 180 天；team_profile 非空时更短（90 天）。
+DOMAIN_INSIGHT_REVALIDATE_EVERY_DAYS = 180
+DOMAIN_INSIGHT_PROFILE_REVALIDATE_EVERY_DAYS = 90
+
+
+class DomainScenario(BaseModel):
+    """#302 §3.1 scenario：结构化场景（fingerprint 匹配键）。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    league: str
+    scene: str
+    #: 可选画像（如 "unchanged_xi_on_win_streak"）；进 fingerprint。
+    team_profile: str | None = None
+    #: 仅记录，不作为匹配键（避免过拟合单队）；不进 fingerprint。
+    participants: tuple[str, ...] = ()
+
+
+class DomainJudgement(BaseModel):
+    """#302 §3.1 judgement：判断方向 + 自然语言陈述。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    direction: str
+    #: 自由文本，但必须过市场词 fail-closed 校验（见 validators）。
+    statement: str
+    #: 赛后证据的归因质量分类（如 "fine_margins"）。
+    confidence_basis: str
+
+
+class EvidenceChainItem(BaseModel):
+    """#302 §3.1 evidence_chain 单条：单场可审计证据链。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    market_id: str
+    #: 赛前研究 evidence claim 摘要（hash 引用）。
+    pre_match_claim_ref: str
+    #: 赛后 attribution claim（hash 引用）。
+    post_match_claim_ref: str
+    source_reliability: str
+
+
+class DomainInsightValidation(BaseModel):
+    """#302 §3.1 validation：scenario_cohort 验证参数（冻结）。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    method: Literal["scenario_cohort"]
+    n_min: int = Field(default=DOMAIN_INSIGHT_N_MIN, ge=1)
+    revalidate_every_days: int = Field(
+        default=DOMAIN_INSIGHT_REVALIDATE_EVERY_DAYS, ge=1
+    )
+
+
+class DomainInsightHypothesis(BaseModel):
+    """#302 §3.1 domain_insight 冻结假设（hypothesis 冻结，同 §1 契约）。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    scenario: DomainScenario
+    judgement: DomainJudgement
+    evidence_chain: tuple[EvidenceChainItem, ...] = ()
+    validation: DomainInsightValidation = Field(
+        default_factory=lambda: DomainInsightValidation(
+            method="scenario_cohort"
+        )
+    )
+
+
+class DomainInsightLesson(BaseModel):
+    """#302 domain_insight lesson 载体：复用 registry 的
+    register/fingerprint/supersede/lifecycle 机制所需的顶层字段。
+    与统计类 ``Lesson`` 平行（后者假设必须是 ``HypothesisSpec``），
+    验证走 ``validate_domain_insight`` + scenario_cohort gate。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    lesson_id: str
+    lesson_type: Literal[LessonType.DOMAIN_INSIGHT] = LessonType.DOMAIN_INSIGHT
+    hypothesis: DomainInsightHypothesis
+    discovery: Discovery
+    origin: str = "hindsight-attribution"
+    created_at: str
+    supersedes: str | None = None
+
+
+def domain_insight_fingerprint(lesson: DomainInsightLesson) -> str:
+    """#302 §3.1：对 scenario（league+scene+team_profile）+
+    judgement.direction 结构字段哈希 — 与统计类
+    :func:`hypothesis_fingerprint` 同源机制（结构字段 only，叙述性
+    statement / participants / evidence_chain 一律排除），同场景同
+    方向自动去重合并（增量 evidence_chain 追加走 #269 supersede 链）。
+    """
+    h = lesson.hypothesis
+    payload = {
+        "lesson_type": LessonType.DOMAIN_INSIGHT.value,
+        "league": h.scenario.league,
+        "scene": h.scenario.scene,
+        "team_profile": h.scenario.team_profile,
+        "direction": h.judgement.direction,
+    }
+    return "sha256:" + hashlib.sha256(_canonical(payload).encode()).hexdigest()
 
 
 #: P2-2 (final review): strict per-LessonType metric/comparator

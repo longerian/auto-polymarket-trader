@@ -24,9 +24,62 @@ from __future__ import annotations
 
 from typing import Any
 
+from trader.lessons.stats import binom_upper_tail
+
 POSTERIOR_SUPPORT_THRESHOLD = 0.90
 POSTERIOR_REFUTE_THRESHOLD = 0.05
 Q_THRESHOLD = 0.05
+
+# -- #302 domain_insight: scenario_cohort gate ------------------------------
+
+#: #302 §4 场景层阈值：同 scenario（league+scene+direction）cohort
+#: n≥10 后判定「判断方向与赛果一致」的比率。
+SCENARIO_COHORT_N_MIN = 10
+SCENARIO_COHORT_SUPPORT_RATE = 0.65
+SCENARIO_COHORT_REFUTE_RATE = 0.35
+SCENARIO_COHORT_ALPHA = 0.05
+
+#: n < n_min 不判（四态中的 PENDING：等待聚合，非 INCONCLUSIVE —
+#: 二者语义不同，PENDING 的 cohort 未来可能判出任何一态）。
+SCENARIO_COHORT_PENDING = "PENDING"
+
+
+def evaluate_scenario_cohort_gate(
+    *,
+    n: int,
+    hits: int,
+    n_min: int = SCENARIO_COHORT_N_MIN,
+) -> tuple[str, list[str]]:
+    """#302 §4 scenario_cohort 四态门控。
+
+    输入为同 scenario（league+scene+direction）cohort 中「判断方向
+    与赛果一致」的命中数 ``hits`` / 样本数 ``n``：
+
+    - ``PENDING``    — n < n_min（默认 10），不判；
+    - ``SUPPORTED``  — 命中率 ≥0.65 且二项检验 p<0.05（对 0.5）；
+    - ``INCONCLUSIVE`` — 命中率在 [0.35, 0.65)，或 ≥0.65 但未过
+      显著性检验；
+    - ``REFUTED``    — 命中率 < 0.35。
+    """
+    if n < n_min:
+        return SCENARIO_COHORT_PENDING, [f"insufficient_sample:{n}<{n_min}"]
+    if hits < 0 or hits > n:
+        return "INCONCLUSIVE", ["invalid_hits_out_of_range"]
+    rate = hits / n
+    if rate >= SCENARIO_COHORT_SUPPORT_RATE:
+        p_value = binom_upper_tail(hits, n, 0.5)
+        if p_value < SCENARIO_COHORT_ALPHA:
+            return "SUPPORTED", [
+                f"cohort_hit_rate:{rate:.3f}",
+                f"binom_p:{p_value:.4f}",
+            ]
+        return "INCONCLUSIVE", [
+            f"cohort_hit_rate:{rate:.3f}",
+            f"binom_p_not_significant:{p_value:.4f}",
+        ]
+    if rate < SCENARIO_COHORT_REFUTE_RATE:
+        return "REFUTED", [f"cohort_hit_rate:{rate:.3f}"]
+    return "INCONCLUSIVE", [f"cohort_hit_rate:{rate:.3f}"]
 
 
 def evaluate_gate(
