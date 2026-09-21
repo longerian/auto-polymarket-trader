@@ -132,19 +132,6 @@ WHERE strategy_results.execution_status IN ('executed', 'fee_incomplete')
   """ + market_clause
 
 
-def _paper_ids_sql() -> str:
-    """Paper attribution projection (issue #92): every paper_settled
-    strategy id, including superseded paper lineages — superseded paper
-    strategies carrying paper P&L stay visible in paper_cash."""
-    return """
-SELECT strategy_results.strategy_id
-FROM strategy_results
-JOIN strategies ON strategies.id = strategy_results.strategy_id
-WHERE strategy_results.execution_status = 'paper_settled'
-  AND strategies.is_baseline = 0
-"""
-
-
 _RESULT_COLUMNS = """
 SELECT strategy_results.strategy_id,
        strategy_results.market_id,
@@ -170,6 +157,130 @@ JOIN markets ON markets.market_id = strategies.market_id
 LEFT JOIN strategy_definitions
   ON strategy_definitions.id = strategies.strategy_definition_id
 """
+
+
+def _paper_settled_ranked_sql() -> str:
+    """Issue #296 fingerprint-variant dedup (read-side only).
+
+    The #296 incident: after the quota incident the backfilled research
+    rewrite changed input fingerprints, strategy ids gained
+    ``-t24-<fingerprint>`` suffixes, order idempotency keys stopped
+    colliding, and the same ``(market, phase)`` decision opportunity was
+    paper-settled once per fingerprint variant (three waves: 9/5, 9/13,
+    9/19 — e.g. market 4273050 carries two T24 settled variants that
+    double-counted ~-7.61 PnL).
+
+    Deterministic canonical rule: within every lineage group
+    ``(market, phase, strategy_definition_id, mode, is_baseline)`` keep
+    only the **earliest** ``paper_settled`` row (ORDER BY resolved_at,
+    created_at, strategy_id) — the first settlement is the real one;
+    re-settlements of a fingerprint sibling are reporting artifacts.
+
+    P3 hardening (PR #301 review): ``resolved_at`` / ``created_at`` are
+    TEXT timestamps whose stored formats have drifted across writers
+    (``...Z`` suffix, ``+00:00`` offsets, fractional seconds — the live
+    ledger carries all of them). Lexical string ordering is NOT
+    chronology across those formats, so both rank keys are normalized
+    through SQLite ``julianday()`` (which accepts ISO-8601 with ``T`` or
+    space separators, optional timezone suffix/offset, and fractional
+    seconds) before comparison; ``strategy_id`` remains the unique
+    final tie-break so the ordering is a deterministic total order even
+    for unparseable/NULL timestamps (``julianday`` NULL groups sort
+    first under ASC).
+
+    Legitimate multiplicity is never collapsed because the group key is
+    the same lineage identity the phase projection uses: different
+    strategy definitions (versions), different modes (A/B paper books),
+    baselines, and different phases (T24 vs T2 multi-channel) each keep
+    their own settled rows. Only fingerprint-suffix variants — same
+    definition + mode + phase — collapse. Superseded-but-sole settled
+    lineages (issue #92 R2) stay visible: a group with a single settled
+    row keeps it regardless of ``strategies.status``.
+
+    DB rows are never modified: duplicates stay in the ledger and are
+    retrievable (marked ``duplicate: True``) via
+    :func:`paper_duplicate_result_rows` for audit/diagnostics.
+    """
+    return """
+WITH paper_settled AS (
+    SELECT strategies.id AS strategy_id,
+           strategies.created_at,
+           ROW_NUMBER() OVER w AS settle_rank,
+           FIRST_VALUE(strategies.id) OVER w AS canonical_strategy_id
+    FROM strategy_results
+    JOIN strategies ON strategies.id = strategy_results.strategy_id
+    JOIN research_runs ON research_runs.id = strategies.research_id
+    WHERE strategy_results.execution_status = 'paper_settled'
+      AND strategies.is_baseline = 0
+    WINDOW w AS (
+        PARTITION BY strategies.market_id,
+                     COALESCE(strategies.decision_phase,
+                              research_runs.phase),
+                     strategies.strategy_definition_id,
+                     strategies.mode,
+                     strategies.is_baseline
+        ORDER BY julianday(strategy_results.resolved_at) ASC,
+                 julianday(strategies.created_at) ASC,
+                 strategies.id ASC
+    )
+)
+"""
+
+
+def _paper_ids_sql() -> str:
+    """Paper attribution projection (issue #92 + #296): the canonical
+    (earliest) ``paper_settled`` row per lineage group — fingerprint-variant
+    siblings of the same definition/mode/phase (#296) are excluded from
+    statistics but remain in the ledger, marked as duplicates via
+    :func:`paper_duplicate_result_rows`."""
+    return _paper_settled_ranked_sql() + """
+SELECT strategy_id FROM paper_settled WHERE settle_rank = 1
+"""
+
+
+def paper_duplicate_result_rows(
+    conn: Any, market_id: str | None = None
+) -> tuple[dict[str, Any], ...]:
+    """Issue #296 audit view: the fingerprint-variant ``paper_settled``
+    rows excluded from canonical paper statistics, each annotated with
+    ``duplicate: True`` (and ``duplicate_reason``) plus a
+    ``duplicate_of_strategy_id`` link to the canonical (earliest) row of
+    its lineage group, so diagnostic/detail output stays fully
+    auditable against the untouched ledger without re-deriving the
+    group by hand. Rows are ordered chronologically by the same
+    ``julianday(resolved_at)`` normalization the canonical ranking uses
+    (not by raw TEXT ordering). Read-only."""
+    sql = (
+        _paper_settled_ranked_sql()
+        + "SELECT base.*, ps_noncanon.canonical_strategy_id"
+        " AS duplicate_of_strategy_id\nFROM (\n"
+        + _RESULT_COLUMNS
+        + ") AS base\n"
+        "JOIN paper_settled ps_noncanon\n"
+        "  ON ps_noncanon.strategy_id = base.strategy_id"
+        "\n AND ps_noncanon.settle_rank > 1\nWHERE 1=1"
+    )
+    params: tuple[Any, ...] = ()
+    if market_id is not None:
+        sql += " AND base.market_id = ?"
+        params = (market_id,)
+    sql += (
+        " ORDER BY julianday(base.resolved_at), "
+        "base.resolved_at, base.strategy_id"
+    )
+    rows = conn.execute(sql, params).fetchall()
+    marked: list[dict[str, Any]] = []
+    for row in rows:
+        item = dict(row)
+        item["duplicate"] = True
+        item["duplicate_reason"] = (
+            "issue296_fingerprint_variant_settlement: superseded by the "
+            "earliest paper_settled row of the same "
+            "(market, phase, definition, mode) lineage group"
+        )
+        marked.append(item)
+    return tuple(marked)
+
 
 SCOPE_PHASE = "phase"
 SCOPE_FINAL = "final"
@@ -262,10 +373,13 @@ def canonical_result_rows(
         ctes += _CTE_FINAL
         ids_sql = _execution_ids_sql("")
     elif scope == SCOPE_PAPER:
-        # Issue #92: paper projection deliberately reuses the same CTE
-        # chain shape but selects ALL paper_settled ids — including
-        # superseded paper lineages — without the final dedup, because
-        # paper_cash must keep superseded paper P&L visible.
+        # Issue #92 + #296: paper projection selects the canonical
+        # (earliest) paper_settled id per lineage group — including
+        # superseded paper lineages (a group with a sole settled row
+        # keeps it) — while fingerprint-variant siblings of the same
+        # (market, phase, definition, mode) group collapse to one
+        # settled observation (#296); duplicates remain visible via
+        # paper_duplicate_result_rows().
         ids_sql = _paper_ids_sql()
     else:
         raise ValueError(f"unknown canonical scope: {scope!r}")
@@ -382,6 +496,18 @@ def performance_summary(
         if row["execution_status"] == "paper_settled"
         and row["realized_pnl"] is not None
     ]
+    # Issue #296: fingerprint-variant duplicate settlements excluded from
+    # the canonical counts above stay auditable here (counts + excluded
+    # PnL only — the ledger rows themselves are never modified).
+    paper_duplicates = paper_duplicate_result_rows(conn)
+    duplicate_excluded_pnl = sum(
+        (
+            _decimal(row["realized_pnl"])
+            for row in paper_duplicates
+            if row["realized_pnl"] is not None
+        ),
+        Decimal("0"),
+    )
     by_phase: dict[str, int] = {}
     hits = 0
     cumulative = Decimal("0")
@@ -499,6 +625,10 @@ def performance_summary(
                         Decimal("0"),
                     )
                 ),
+                "duplicate_settlements": {
+                    "excluded_count": len(paper_duplicates),
+                    "excluded_realized_pnl": str(duplicate_excluded_pnl),
+                },
             },
         },
         "invariant": {
