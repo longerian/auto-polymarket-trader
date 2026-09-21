@@ -394,3 +394,140 @@ def test_296_distinct_modes_both_counted(tmp_path) -> None:
     paper = performance_summary(conn)["canonical"]["paper_cash"]
     assert paper["settled_count"] == 2
     assert paper["duplicate_settlements"]["excluded_count"] == 0
+
+
+# ---------------------------------------------------------------------------
+# P3 hardening (PR #301 review): resolved_at is TEXT and its stored format
+# has drifted across writers ("...Z" suffix, "+00:00" offsets, fractional
+# seconds — the live ledger carries all three). Lexical string ordering is
+# not chronology across those formats, so canonical selection and audit
+# ordering must compare normalized timestamps (julianday), not raw TEXT.
+# ---------------------------------------------------------------------------
+
+def _seed_variant_pair(
+    conn: sqlite3.Connection,
+    market_id: str,
+    early_id: str,
+    early_resolved_at: str,
+    dup_id: str,
+    dup_resolved_at: str,
+) -> None:
+    """Two T24 fingerprint variants of one lineage group with
+    caller-controlled resolved_at TEXT formats."""
+    _seed_market(conn, market_id)
+    _seed_definition(conn)
+    for sid, resolved_at, created_at in (
+        (early_id, early_resolved_at, "2026-09-18T00:00:00Z"),
+        (dup_id, dup_resolved_at, "2026-09-19T00:00:00Z"),
+    ):
+        _seed_strategy(
+            conn, sid, market_id, phase="T24", created_at=created_at
+        )
+        _seed_paper_result(
+            conn, sid, market_id,
+            realized_pnl="-1.0", executed_cost="2.0",
+            resolved_at=resolved_at,
+        )
+    conn.commit()
+
+
+def test_296_offset_timestamp_ranks_chronologically(tmp_path) -> None:
+    """P3-1: a "+08:00" offset row that lexically sorts AFTER a later
+    "Z" row still ranks as the EARLIEST settlement (canonical)."""
+    conn = _make_db(tmp_path)
+    # 01:00+08:00 == 2026-09-18T17:00Z (earliest instant) but its TEXT
+    # sorts after "2026-09-19T00:30:00Z" — lexical order would invert.
+    _seed_variant_pair(
+        conn, "m-fmt1",
+        early_id="s-offset-early",
+        early_resolved_at="2026-09-19T01:00:00+08:00",
+        dup_id="s-z-late",
+        dup_resolved_at="2026-09-19T00:30:00Z",
+    )
+    ids = {
+        r["strategy_id"]
+        for r in canonical_result_rows(conn, scope=SCOPE_PAPER)
+    }
+    assert ids == {"s-offset-early"}
+    dups = paper_duplicate_result_rows(conn)
+    assert len(dups) == 1
+    assert dups[0]["strategy_id"] == "s-z-late"
+
+
+def test_296_fractional_seconds_rank_after_whole_seconds(tmp_path) -> None:
+    """P3-1: '.' (0x2E) sorts before 'Z' (0x5A), so lexically
+    "...:00.500Z" < "...:00Z" — the 0.5s-LATER fractional row must not
+    win the canonical slot through string comparison."""
+    conn = _make_db(tmp_path)
+    _seed_variant_pair(
+        conn, "m-fmt2",
+        early_id="s-whole-second",
+        early_resolved_at="2026-09-19T09:00:00Z",
+        dup_id="s-fractional-late",
+        dup_resolved_at="2026-09-19T09:00:00.500Z",
+    )
+    ids = {
+        r["strategy_id"]
+        for r in canonical_result_rows(conn, scope=SCOPE_PAPER)
+    }
+    assert ids == {"s-whole-second"}
+    assert paper_duplicate_result_rows(conn)[0]["strategy_id"] == (
+        "s-fractional-late"
+    )
+
+
+def test_296_audit_view_orders_chronologically_mixed_formats(
+    tmp_path,
+) -> None:
+    """P3-2: the audit view's own ORDER BY must use the same
+    normalized-timestamp ordering, not raw TEXT."""
+    conn = _make_db(tmp_path)
+    _seed_market(conn, "m-fmt3")
+    _seed_definition(conn)
+    variants = (
+        # (id, resolved_at TEXT, chronological position)
+        ("s-canonical", "2026-09-19T00:00:00Z", 0),
+        # fractional-late: lexically FIRST but chronologically second
+        ("s-dup-frac", "2026-09-19T10:00:00.500Z", 1),
+        # offset row: 12:00+08:00 == 04:00Z — chronologically between
+        ("s-dup-offset", "2026-09-19T12:00:00+08:00", 2),
+    )
+    for sid, resolved_at, _pos in variants:
+        _seed_strategy(
+            conn, sid, "m-fmt3", phase="T24",
+            created_at="2026-09-18T00:00:00Z",
+        )
+        _seed_paper_result(
+            conn, sid, "m-fmt3",
+            realized_pnl="-1.0", executed_cost="2.0",
+            resolved_at=resolved_at,
+        )
+    conn.commit()
+
+    # chronological: offset (==04:00Z) before fractional (10:00:00.5Z);
+    # raw TEXT order would invert them ("10:00:00.5..." < "12:00:00+08:00")
+    dups = paper_duplicate_result_rows(conn, "m-fmt3")
+    assert [row["strategy_id"] for row in dups] == [
+        "s-dup-offset",
+        "s-dup-frac",
+    ]
+
+
+def test_296_duplicate_rows_link_canonical_strategy_id(tmp_path) -> None:
+    """P3-3: audit completeness — each duplicate row carries
+    duplicate_of_strategy_id pointing at the canonical (earliest)
+    settlement of its lineage group."""
+    conn = _make_db(tmp_path)
+    _seed_296_fixture(conn)
+
+    dups = paper_duplicate_result_rows(conn)
+    assert len(dups) == 1
+    assert dups[0]["duplicate_of_strategy_id"] == (
+        "daily-20260918T000408Z-m007-1_1_1-conservative"
+    )
+    # and the canonical row itself is not its own duplicate target
+    canonical_ids = {
+        r["strategy_id"]
+        for r in canonical_result_rows(conn, scope=SCOPE_PAPER)
+    }
+    assert dups[0]["duplicate_of_strategy_id"] in canonical_ids
