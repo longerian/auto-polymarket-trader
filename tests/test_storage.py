@@ -30,6 +30,7 @@ from trader.strategy_versions import (
     BOUNDED_LOSS_V1_0_DEFINITION,
     BOUNDED_LOSS_V1_1_0_DEFINITION,
     DEFAULT_STRATEGY_DEFINITION,
+    EDGE_SIZED_V2_VERSION,
     STRATEGY_KEY,
     strategy_code_revision,
 )
@@ -354,9 +355,9 @@ def test_initialize_registers_live_and_shadow_definitions(tmp_path: Path) -> Non
         ("1.0.0", "live"),
         ("1.1.0", "shadow"),
         # R5 (PR #118 P1-1): the always-registered v2 paper challenger
-        # (2.6.0 since #287 model-ref config wiring; 2.0.0~2.5.0 rows
-        # in existing DBs remain untouched legacy registrations)
-        ("2.6.0", "paper"),
+        # (tracks EDGE_SIZED_V2_VERSION; 2.0.0+ legacy rows in existing
+        # DBs remain untouched historical registrations)
+        (EDGE_SIZED_V2_VERSION, "paper"),
     ]
 
 

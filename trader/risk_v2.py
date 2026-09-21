@@ -289,6 +289,57 @@ def generation_order_count(
     )
 
 
+#: P2-1 (issue #296 review): the (market, decision_phase)
+#: idempotency gate is SKIP-based, so a fingerprint-drift loop
+#: (research rewrites regenerating strategy ids) no longer lands
+#: the duplicate orders the order-count breaker watches. The skip
+#: journal itself restores the duplicate-submission detection
+#: property: too many skip events for ONE book in ONE day means a
+#: drift loop is spinning and this breaker trips. High runaway
+#: threshold — NOT an alpha parameter.
+IDEMPOTENCY_SKIP_BREAKER_LIMIT = 50
+
+
+def idempotency_skip_count(
+    storage: Any, day: date, *, book: str = "v1_1_1_paper_baseline"
+) -> int:
+    """Journal count of issue #296 idempotency skips for *day*/*book*.
+
+    The audit trail of ``paper_order_idempotency_skip`` events is the
+    detectable signal of a fingerprint-drift duplicate-submission
+    loop (the placements themselves are skipped, so the order-count
+    breaker is blind to them).
+    """
+    return int(
+        storage.conn.execute(
+            "SELECT COUNT(*) FROM audit_events"
+            " WHERE kind = 'paper_order_idempotency_skip'"
+            " AND substr(created_at, 1, 10) = ?"
+            " AND json_extract(payload_json, '$.book') = ?",
+            (day.isoformat(), book),
+        ).fetchone()[0]
+    )
+
+
+def check_idempotency_skip_circuit_breaker(
+    skips_today: int,
+) -> tuple[bool, str | None]:
+    """Runaway breaker for fingerprint-drift skip loops (issue #296).
+
+    Same shape as :func:`check_order_circuit_breaker`: operational
+    anomaly detection, NOT an eligibility gate — trip means open a
+    diagnostic and fail-closed.
+    """
+    if skips_today >= IDEMPOTENCY_SKIP_BREAKER_LIMIT:
+        return False, (
+            f"idempotency skip circuit breaker tripped: {skips_today} "
+            f"skip events today >= {IDEMPOTENCY_SKIP_BREAKER_LIMIT} — "
+            "treat as a fingerprint-drift duplicate-submission loop "
+            "(issue #296): open a diagnostic and fail-closed"
+        )
+    return True, None
+
+
 def check_order_circuit_breaker(
     mode: str, *, orders_today: int
 ) -> tuple[bool, str | None]:
