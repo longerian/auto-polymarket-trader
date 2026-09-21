@@ -25,7 +25,7 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Any
 
-from trader.lessons.stats import binom_upper_tail
+from trader.lessons.stats import binom_lower_tail, binom_upper_tail
 
 POSTERIOR_SUPPORT_THRESHOLD = 0.90
 POSTERIOR_REFUTE_THRESHOLD = 0.05
@@ -72,7 +72,9 @@ def evaluate_scenario_cohort_gate(
     - ``SUPPORTED``  — 命中率 ≥0.65 且二项检验 p<0.05（对 0.5）；
     - ``INCONCLUSIVE`` — 命中率在 [0.35, 0.65)，或 ≥0.65 但未过
       显著性检验；
-    - ``REFUTED``    — 命中率 < 0.35。
+    - ``REFUTED``    — 命中率 <0.35 且下尾二项检验 p<0.05（对 0.5）。
+      未过下尾检验的低命中率降为 ``INCONCLUSIVE``（继续积累样本，
+      噪声不判死 —— P3-1 对称性裁定）；
 
     调用契约违规（review P3-3）：``n < 0`` / ``hits < 0`` /
     ``hits > n`` 属于程序性错误而非数据不足，与统计量越界同路径
@@ -97,7 +99,20 @@ def evaluate_scenario_cohort_gate(
             f"binom_p_not_significant:{p_value:.4f}",
         ]
     if rate < SCENARIO_COHORT_REFUTE_RATE:
-        return ScenarioCohortGate.REFUTED, [f"cohort_hit_rate:{rate:.3f}"]
+        # P3-1（用户裁定 2026-09-21）：REFUTED 对称加下尾显著性检验
+        # （对 0.5）——n 小时低命中率可能只是运气差，而 REFUTED 意味着
+        # 永不注入，代价不对称，不允许噪声判死；未过检验降为
+        # INCONCLUSIVE 继续积累样本。
+        p_value = binom_lower_tail(hits, n, 0.5)
+        if p_value < SCENARIO_COHORT_ALPHA:
+            return ScenarioCohortGate.REFUTED, [
+                f"cohort_hit_rate:{rate:.3f}",
+                f"binom_p:{p_value:.4f}",
+            ]
+        return ScenarioCohortGate.INCONCLUSIVE, [
+            f"cohort_hit_rate:{rate:.3f}",
+            f"binom_p_not_significant:{p_value:.4f}",
+        ]
     return ScenarioCohortGate.INCONCLUSIVE, [f"cohort_hit_rate:{rate:.3f}"]
 
 

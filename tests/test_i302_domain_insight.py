@@ -437,7 +437,21 @@ def test_gate_inconclusive_middle_band():
 def test_gate_refuted_low_rate():
     verdict, reasons = evaluate_scenario_cohort_gate(n=20, hits=5)  # 0.25
     assert verdict == "REFUTED"
-    assert reasons == ["cohort_hit_rate:0.250"]
+    assert reasons[0] == "cohort_hit_rate:0.250"
+    assert any(r.startswith("binom_p:") for r in reasons)
+
+
+def test_gate_refuted_requires_lower_tail_significance():
+    # P3-1（用户裁定 2026-09-21）：REFUTED 对称加下尾二项检验。
+    # n=10 hits=3（0.30）下尾 p≈0.172 > 0.05 —— 可能只是运气差，
+    # 降为 INCONCLUSIVE 继续积累，噪声不判死。
+    verdict, reasons = evaluate_scenario_cohort_gate(n=10, hits=3)
+    assert verdict == "INCONCLUSIVE"
+    assert any("not_significant" in r for r in reasons)
+    # n=20 hits=5（0.25）下尾 p≈0.021 < 0.05 —— 真拒绝。
+    assert evaluate_scenario_cohort_gate(n=20, hits=5)[0] == "REFUTED"
+    # n=12 hits=2（0.167）下尾 p≈0.019 < 0.05 —— 小样本但足够极端仍拒。
+    assert evaluate_scenario_cohort_gate(n=12, hits=2)[0] == "REFUTED"
 
 
 def test_gate_invalid_hits_fail_closed():
