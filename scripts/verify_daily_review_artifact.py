@@ -44,11 +44,14 @@ Usage::
     python scripts/verify_daily_review_artifact.py --date 2026-09-20
     python scripts/verify_daily_review_artifact.py \
         --reviews-dir /tmp/fake-reviews --date 2026-09-20
+    python scripts/verify_daily_review_artifact.py --min-bytes 100
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import stat
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -63,7 +66,7 @@ DEFAULT_REVIEWS_DIR = (
 
 # Placeholder guard: a real daily report (even a minimal one) is comfortably
 # above this; empty files / one-line stubs fail.
-MIN_VALID_BYTES = 200
+MIN_VALID_BYTES = 200  # default; overridable via --min-bytes
 
 EXIT_OK = 0
 EXIT_MISSING = 1
@@ -90,7 +93,11 @@ def artifact_path(reviews_dir: Path, date_str: str) -> Path:
     return reviews_dir / f"{date_str}_daily.md"
 
 
-def verify(reviews_dir: Path, date_str: str) -> tuple[int, dict[str, Any]]:
+def verify(
+    reviews_dir: Path,
+    date_str: str,
+    min_valid_bytes: int = MIN_VALID_BYTES,
+) -> tuple[int, dict[str, Any]]:
     """Deterministic check. Returns (exit_code, structured_report)."""
     path = artifact_path(reviews_dir, date_str)
 
@@ -98,31 +105,65 @@ def verify(reviews_dir: Path, date_str: str) -> tuple[int, dict[str, Any]]:
         "date": date_str,
         "reviews_dir": str(reviews_dir),
         "artifact_path": str(path),
-        "min_valid_bytes": MIN_VALID_BYTES,
+        "min_valid_bytes": min_valid_bytes,
     }
 
-    if not reviews_dir.is_dir():
+    try:
+        dir_ok = reviews_dir.is_dir()
+    except OSError as exc:
+        report.update(
+            status=STATUS_INPUT_ERROR,
+            problem=f"cannot access reviews directory: {exc}",
+        )
+        return EXIT_INPUT_ERROR, report
+
+    if not dir_ok:
         report.update(
             status=STATUS_INPUT_ERROR,
             problem=f"reviews directory not found/unreadable: {reviews_dir}",
         )
         return EXIT_INPUT_ERROR, report
 
-    if not path.exists():
+    # lstat sees the path entry itself; stat follows symlinks. A symlink whose
+    # target is gone is a *dangling* symlink — a broken artifact present at
+    # the expected path, distinctly worse than a plain missing file.
+    try:
+        lstat_result = os.lstat(path)
+    except FileNotFoundError:
         report.update(
             status=STATUS_MISSING,
             problem=f"daily review artifact missing: {path.name}",
         )
         return EXIT_MISSING, report
+    except OSError as exc:
+        report.update(
+            status=STATUS_INPUT_ERROR,
+            problem=f"cannot access artifact path: {exc}",
+        )
+        return EXIT_INPUT_ERROR, report
 
-    size = path.stat().st_size
+    if stat.S_ISLNK(lstat_result.st_mode) and not path.exists():
+        report.update(
+            status=STATUS_INVALID,
+            problem=f"daily review artifact is a dangling symlink: {path.name}",
+        )
+        return EXIT_INVALID, report
+
+    try:
+        size = path.stat().st_size
+    except OSError as exc:
+        report.update(
+            status=STATUS_INPUT_ERROR,
+            problem=f"cannot stat daily review artifact: {exc}",
+        )
+        return EXIT_INPUT_ERROR, report
     report["size_bytes"] = size
-    if size < MIN_VALID_BYTES:
+    if size < min_valid_bytes:
         report.update(
             status=STATUS_INVALID,
             problem=(
                 f"daily review artifact exists but is empty/too small "
-                f"({size} bytes < {MIN_VALID_BYTES}): {path.name}"
+                f"({size} bytes < {min_valid_bytes}): {path.name}"
             ),
         )
         return EXIT_INVALID, report
@@ -158,6 +199,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="Review date YYYY-MM-DD (default: today, Asia/Shanghai)",
     )
     parser.add_argument(
+        "--min-bytes",
+        type=int,
+        default=MIN_VALID_BYTES,
+        help=(
+            "Minimum artifact size in bytes to count as valid "
+            f"(default: {MIN_VALID_BYTES})"
+        ),
+    )
+    parser.add_argument(
         "--reviews-dir",
         default=None,
         help=(
@@ -186,7 +236,7 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_INPUT_ERROR
 
     reviews_dir = Path(args.reviews_dir) if args.reviews_dir else DEFAULT_REVIEWS_DIR
-    code, report = verify(reviews_dir, date_str)
+    code, report = verify(reviews_dir, date_str, min_valid_bytes=args.min_bytes)
     print(json.dumps(report, ensure_ascii=False))
     print(human_line(code, report))
     return code

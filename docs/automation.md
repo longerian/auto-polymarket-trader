@@ -167,6 +167,25 @@ class:
      posts an explicit 🔴 missing-artifact alert; on success it stays
      silent (literal `NO_REPLY`, zero-noise).
 
+### Post-registration checklist: verifying the watchdog actually works
+
+Because the watchdog cron is deliberately registered **outside** this repo,
+registration can silently drift (wrong schedule, wrong sessionTarget, prompt
+path typo). After registering (or changing) the watchdog, verify it works:
+
+1. **Dry-run the script** from the exact working dir the prompt uses:
+   `cd ~/Documents/auto-polymarket-trader && python3 scripts/verify_daily_review_artifact.py`
+   — expect exit 0 (artifact valid) during normal days; the same command with
+   `--date 2000-01-01` must exit 1 (MISSING) as a negative control.
+2. **Inspect the cron entry**: `openclaw cron list` (or the gateway config)
+   shows the 23:05 Asia/Shanghai entry with the `daily-review-watchdog`
+   prompt and #polymarket delivery target — confirm no typo in paths.
+3. **Check the session log** after the first scheduled fire: a session ran,
+   executed the verifier, and exited without traceback.
+4. **Negative test once**: temporarily point a test cron at
+   `--reviews-dir /tmp/definitely-missing` and confirm the 🔴 alert actually
+   lands in #polymarket; then remove the test cron.
+
 ## Hindsight Gap feedback loop (PR #74)
 
 The 21:00 review cron's step 3a mines, for every wrong prediction,

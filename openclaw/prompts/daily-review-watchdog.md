@@ -15,7 +15,7 @@
 ## 角色（强制）
 本 cron 是**只读 watchdog**，零业务逻辑、零修复行为：
 1. **只做一件事**：执行
-   `cd ~/Documents/auto-polymarket-trader && python scripts/verify_daily_review_artifact.py`
+   `cd ~/Documents/auto-polymarket-trader && python3 scripts/verify_daily_review_artifact.py`
    （默认检查今天北京时间 `~/.openclaw/workspace/memory/polymarket/reviews/YYYY-MM-DD_daily.md`，
    无需传参；脚本纯确定性，零 LLM、零网络）
 2. **以脚本退出码为唯一判据**：

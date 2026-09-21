@@ -56,7 +56,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    前序步骤落盘）。
 5. **日报一次成型**（PR #69 review 4970736571 P1-1）：reviews/ 下的
    YYYY-MM-DD_daily.md 在第 7 步整文件写入、第 8 步随记忆备份固化，即为
-   本次 run 的最终版本；第 7 步之后禁止再次写入或改写该文件。第 9/9a 步
+   本次 run 的最终版本；第 7 步之后禁止再次写入或改写该文件。第 9/9a/9b 步
    的最终成功/失败状态只进入**最终投递消息**的「✅ 执行状态汇总」（投递
    消息在全部收尾完成后输出，可以也应当携带收尾状态），绝不回写日报
    文件——回写违反第 2 条「同文件单次写入」，且会使已备份快照与实际
@@ -68,7 +68,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    Dual-Judge、human-review 通知（原 Step 5/5a/5b/5c）全部属于
    daily-review-sidecar cron（21:30），本 run 不执行、不等待、不消费其结果。
 2. **投递独立**：日报投递不依赖任何 eval/judge 状态。本 run 完成第 7/8 步
-   （报告落盘+首次备份）后即具备投递资格；第 9/9a 步失败也只记入投递消息
+   （报告落盘+首次备份）后即具备投递资格；第 9/9a/9b 步失败也只记入投递消息
    的「✅ 执行状态汇总」（#52 契约第 4/5 条继续有效）。
 3. **不可回写**：日报文件一次成型（第 7 步唯一一次写入）；
    sidecar 也永远不得改写本 run 的日报。
@@ -316,7 +316,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 7. 聚合报告（核心产出，先于调优落盘固化）：生成
    ~/.openclaw/workspace/memory/polymarket/reviews/YYYY-MM-DD_daily.md
    （此 write 即该文件本次 run 的唯一一次写入：写入后不得再次写入或改写，
-   第 9/9a 步状态只进投递消息，契约第 5 条）
+   第 9/9a/9b 步状态只进投递消息，契约第 5 条）
 8. 记忆备份：bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh
    （把 workspace 权威副本同步进仓库 memory/ 并 commit；至此本次 run 的
    核心产出全部落盘，后续收尾步骤失败也不再丢失报告/备份）
