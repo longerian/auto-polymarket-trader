@@ -22,6 +22,7 @@ Everything else is ``INCONCLUSIVE`` (which includes
 """
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import Any
 
 from trader.lessons.stats import binom_upper_tail
@@ -41,7 +42,19 @@ SCENARIO_COHORT_ALPHA = 0.05
 
 #: n < n_min 不判（四态中的 PENDING：等待聚合，非 INCONCLUSIVE —
 #: 二者语义不同，PENDING 的 cohort 未来可能判出任何一态）。
-SCENARIO_COHORT_PENDING = "PENDING"
+
+
+class ScenarioCohortGate(StrEnum):
+    """#302 PR-D1 review P3-2：scenario_cohort 四态常量（StrEnum，
+    与字符串字面量相等可比，消费方零改动）。"""
+
+    PENDING = "PENDING"
+    SUPPORTED = "SUPPORTED"
+    INCONCLUSIVE = "INCONCLUSIVE"
+    REFUTED = "REFUTED"
+
+
+SCENARIO_COHORT_PENDING = ScenarioCohortGate.PENDING
 
 
 def evaluate_scenario_cohort_gate(
@@ -49,7 +62,7 @@ def evaluate_scenario_cohort_gate(
     n: int,
     hits: int,
     n_min: int = SCENARIO_COHORT_N_MIN,
-) -> tuple[str, list[str]]:
+) -> tuple[ScenarioCohortGate, list[str]]:
     """#302 §4 scenario_cohort 四态门控。
 
     输入为同 scenario（league+scene+direction）cohort 中「判断方向
@@ -60,26 +73,32 @@ def evaluate_scenario_cohort_gate(
     - ``INCONCLUSIVE`` — 命中率在 [0.35, 0.65)，或 ≥0.65 但未过
       显著性检验；
     - ``REFUTED``    — 命中率 < 0.35。
+
+    调用契约违规（review P3-3）：``n < 0`` / ``hits < 0`` /
+    ``hits > n`` 属于程序性错误而非数据不足，与统计量越界同路径
+    直接 ``ValueError``（fail-closed，绝不静默降级为 INCONCLUSIVE）。
     """
+    if n < 0:
+        raise ValueError(f"invalid_n_negative:{n}")
+    if hits < 0 or hits > n:
+        raise ValueError(f"invalid_hits_out_of_range:{hits}/{n}")
     if n < n_min:
         return SCENARIO_COHORT_PENDING, [f"insufficient_sample:{n}<{n_min}"]
-    if hits < 0 or hits > n:
-        return "INCONCLUSIVE", ["invalid_hits_out_of_range"]
     rate = hits / n
     if rate >= SCENARIO_COHORT_SUPPORT_RATE:
         p_value = binom_upper_tail(hits, n, 0.5)
         if p_value < SCENARIO_COHORT_ALPHA:
-            return "SUPPORTED", [
+            return ScenarioCohortGate.SUPPORTED, [
                 f"cohort_hit_rate:{rate:.3f}",
                 f"binom_p:{p_value:.4f}",
             ]
-        return "INCONCLUSIVE", [
+        return ScenarioCohortGate.INCONCLUSIVE, [
             f"cohort_hit_rate:{rate:.3f}",
             f"binom_p_not_significant:{p_value:.4f}",
         ]
     if rate < SCENARIO_COHORT_REFUTE_RATE:
-        return "REFUTED", [f"cohort_hit_rate:{rate:.3f}"]
-    return "INCONCLUSIVE", [f"cohort_hit_rate:{rate:.3f}"]
+        return ScenarioCohortGate.REFUTED, [f"cohort_hit_rate:{rate:.3f}"]
+    return ScenarioCohortGate.INCONCLUSIVE, [f"cohort_hit_rate:{rate:.3f}"]
 
 
 def evaluate_gate(

@@ -53,6 +53,7 @@ def _lesson(
     ),
     participants: tuple[str, ...] = ("Köln", "Werder Bremen"),
     evidence: tuple[EvidenceChainItem, ...] | None = None,
+    validation: DomainInsightValidation | None = None,
 ) -> DomainInsightLesson:
     return DomainInsightLesson(
         lesson_id="DI-test-001",
@@ -78,7 +79,9 @@ def _lesson(
                     source_reliability="official_match_report",
                 ),
             ),
-            validation=DomainInsightValidation(method="scenario_cohort"),
+            validation=validation
+            if validation is not None
+            else DomainInsightValidation(method="scenario_cohort"),
         ),
         discovery={  # type: ignore[arg-type]
             "source": "test",
@@ -225,6 +228,38 @@ def test_clean_statement_accepted():
     )
 
 
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "implied probability of draw is 40%",
+        "implied-probability suggests home win",
+        "bookies price it 2.5",
+        "the bookmaker trimmed the line",
+        "a bookie told me the draw is live",
+        "check the bookies' numbers",
+    ],
+)
+def test_statement_price_bypass_variants_blocked(statement):
+    # P2-3 (review): implied probability 词形 + bookie/bookmaker 词形
+    # 旁路补拦（新词形只扩大拦截面，不改既有通过例）。
+    assert not statement_is_market_blind(statement)
+    assert domain_insight_contract_violation(
+        _lesson(statement=statement)
+    ) == "invalid_spec:price_vocabulary_in_statement"
+
+
+def test_statement_clean_variants_still_pass():
+    # 旁路修补不得误伤非价格语义文本（含 "probable"/"probably"/
+    # "textbook" 等近形词）。
+    for statement in (
+        "draw rate above peers",
+        "a probable upset is on the cards",
+        "the textbook pressing scheme failed",
+        "they booked their finals spot",  # booked ≠ bookie/bookmaker
+    ):
+        assert statement_is_market_blind(statement), statement
+
+
 # -- fingerprint 去重稳定性 ---------------------------------------------------
 
 
@@ -269,6 +304,106 @@ def test_fingerprint_deterministic():
     )
 
 
+# -- validation 参数冻结锚定（review P2-1 / P2-2） --------------------------
+
+
+@pytest.mark.parametrize("bad_n_min", [1, 9, 11, 30])
+def test_n_min_must_equal_frozen_constant(bad_n_min):
+    # P2-1 (review)：pydantic ge=1 允许 1~9 绕过，contract 校验锚定
+    # n_min == DOMAIN_INSIGHT_N_MIN（10），否则拒绝。
+    from trader.lessons.spec import DOMAIN_INSIGHT_N_MIN
+
+    assert DOMAIN_INSIGHT_N_MIN == 10
+    lesson = _lesson(
+        validation=DomainInsightValidation(
+            method="scenario_cohort", n_min=bad_n_min
+        )
+    )
+    assert domain_insight_contract_violation(lesson) == (
+        f"invalid_spec:n_min_not_frozen:{bad_n_min}"
+    )
+
+
+def test_n_min_at_frozen_constant_accepted():
+    lesson = _lesson(
+        validation=DomainInsightValidation(method="scenario_cohort", n_min=10)
+    )
+    assert domain_insight_contract_violation(lesson) is None
+
+
+@pytest.mark.parametrize("bad_days", [1, 89, 91, 179, 181, 365])
+def test_revalidate_days_whitelist_rejected_without_profile(bad_days):
+    # P2-2 (review)：team_profile 为空 → 必须 180，其余拒绝。
+    lesson = _lesson(
+        validation=DomainInsightValidation(
+            method="scenario_cohort", revalidate_every_days=bad_days
+        )
+    )
+    assert domain_insight_contract_violation(lesson) == (
+        f"invalid_spec:revalidate_every_days_not_frozen:"
+        f"{bad_days}!=180"
+    )
+
+
+@pytest.mark.parametrize("bad_days", [89, 179, 180, 181, 365])
+def test_revalidate_days_whitelist_rejected_with_profile(bad_days):
+    # P2-2 (review)：team_profile 非空 → 必须 90，其余（含 180）拒绝。
+    lesson = _lesson(
+        team_profile="relegation_bound",
+        validation=DomainInsightValidation(
+            method="scenario_cohort", revalidate_every_days=bad_days
+        ),
+    )
+    assert domain_insight_contract_violation(lesson) == (
+        f"invalid_spec:revalidate_every_days_not_frozen:"
+        f"{bad_days}!=90"
+    )
+
+
+def test_revalidate_days_whitelist_accepted():
+    assert domain_insight_contract_violation(_lesson()) is None  # 180
+    assert domain_insight_contract_violation(
+        _lesson(
+            team_profile="relegation_bound",
+            validation=DomainInsightValidation(
+                method="scenario_cohort", revalidate_every_days=90
+            ),
+        )
+    ) is None
+
+
+def test_fingerprint_none_on_any_contract_violation():
+    # P3-4 (review)：任何 contract 违规统一 fingerprint=None，消除
+    # 「仅 league 违规才置 None」的不对称。
+    for lesson in (
+        _lesson(direction="not_a_direction"),
+        _lesson(league="bra.1"),
+        _lesson(scene="random_new_scene"),
+        _lesson(evidence=()),
+        _lesson(
+            validation=DomainInsightValidation(
+                method="scenario_cohort", n_min=1
+            )
+        ),
+        _lesson(
+            validation=DomainInsightValidation(
+                method="scenario_cohort", revalidate_every_days=42
+            )
+        ),
+    ):
+        outcome = validate_domain_insight(lesson, ValidationContext())
+        assert outcome["ok"] is False
+        assert outcome["aux"]["fingerprint"] is None
+
+
+def test_fingerprint_computed_when_contract_ok():
+    outcome = validate_domain_insight(_lesson(), ValidationContext())
+    assert outcome["ok"] is True
+    assert outcome["aux"]["fingerprint"] == domain_insight_fingerprint(
+        _lesson()
+    )
+
+
 # -- scenario_cohort gate 四态 ------------------------------------------------
 
 
@@ -306,9 +441,47 @@ def test_gate_refuted_low_rate():
 
 
 def test_gate_invalid_hits_fail_closed():
-    verdict, reasons = evaluate_scenario_cohort_gate(n=10, hits=11)
-    assert verdict == "INCONCLUSIVE"
-    assert reasons == ["invalid_hits_out_of_range"]
+    # P3-3 (review): hits 越界是程序性调用错误，fail-closed 直接
+    # ValueError，不静默降级为 INCONCLUSIVE。
+    with pytest.raises(ValueError, match="invalid_hits_out_of_range"):
+        evaluate_scenario_cohort_gate(n=10, hits=11)
+    with pytest.raises(ValueError, match="invalid_hits_out_of_range"):
+        evaluate_scenario_cohort_gate(n=10, hits=-1)
+
+
+def test_gate_negative_n_fail_closed():
+    # P3-3 (review): n 为负数与 hits 越界同路径，ValueError。
+    with pytest.raises(ValueError, match="invalid_n_negative"):
+        evaluate_scenario_cohort_gate(n=-1, hits=-1)
+    with pytest.raises(ValueError, match="invalid_n_negative"):
+        evaluate_scenario_cohort_gate(n=-5, hits=0)
+
+
+def test_gate_verdicts_are_scenario_cohort_gate_enum():
+    # P3-2 (review): 四态返回统一 StrEnum 常量，行为不变。
+    from trader.lessons.gate import ScenarioCohortGate
+
+    assert issubclass(ScenarioCohortGate, str)
+    assert {m.value for m in ScenarioCohortGate} == {
+        "PENDING",
+        "SUPPORTED",
+        "INCONCLUSIVE",
+        "REFUTED",
+    }
+    assert evaluate_scenario_cohort_gate(n=9, hits=9)[0] is (
+        ScenarioCohortGate.PENDING
+    )
+    assert evaluate_scenario_cohort_gate(n=10, hits=9)[0] is (
+        ScenarioCohortGate.SUPPORTED
+    )
+    assert evaluate_scenario_cohort_gate(n=20, hits=10)[0] is (
+        ScenarioCohortGate.INCONCLUSIVE
+    )
+    assert evaluate_scenario_cohort_gate(n=20, hits=5)[0] is (
+        ScenarioCohortGate.REFUTED
+    )
+    # StrEnum 与字符串字面量相等可比（消费方零改动）
+    assert ScenarioCohortGate.PENDING == "PENDING"
 
 
 def test_gate_custom_n_min():

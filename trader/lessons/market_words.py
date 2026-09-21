@@ -24,8 +24,9 @@ import re
 MARKET_PRICE_CONTENT_PATTERN: re.Pattern[str] = re.compile(
     r"(?i)(?:"
     r"\b(?:q[ _-]?mid|qmid|midpoint|best[ _-]?bid|best[ _-]?ask|"
-    r"pric(?:es?|ed|ing)|quot(?:es?|ed|ing)|bids?|asks?|spread|book|order[ _-]?book|"
-    r"implied[ _-]?prob|market[ _-]?(?:price|prob|quote)|"
+    r"pric(?:es?|ed|ing)|quot(?:es?|ed|ing)|bids?|asks?|spread|"
+    r"book(?:ie|ies|maker|makers)?|order[ _-]?book|"
+    r"implied[ _-]?prob(?:ability)?\b|market[ _-]?(?:price|prob|quote)|"
     r"mids?|"
     r"odds|decimal[ _-]?odds|favourite|favorite)\b"
     r")"

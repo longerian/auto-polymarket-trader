@@ -25,6 +25,9 @@ from trader.lessons.market_words import statement_is_market_blind
 from trader.lessons.spec import (
     DIRECTION_WORDLIST,
     DOMAIN_INSIGHT_LEAGUE_EXTENSIONS,
+    DOMAIN_INSIGHT_N_MIN,
+    DOMAIN_INSIGHT_PROFILE_REVALIDATE_EVERY_DAYS,
+    DOMAIN_INSIGHT_REVALIDATE_EVERY_DAYS,
     EVIDENCE_SOURCE_RELIABILITY_WORDLIST,
     SCENE_WORDLIST,
     WAREHOUSE_LEAGUES,
@@ -1256,6 +1259,22 @@ def domain_insight_contract_violation(
         return "invalid_spec:price_vocabulary_in_statement"
     if not h.judgement.confidence_basis:
         return "invalid_spec:missing_confidence_basis"
+    # P2-1 (review): n_min 冻结锚定 — 必须等于 DOMAIN_INSIGHT_N_MIN，
+    # 防止构造方把 n_min 调低自证（pydantic Field ge=1 允许 1~9）。
+    if h.validation.n_min != DOMAIN_INSIGHT_N_MIN:
+        return f"invalid_spec:n_min_not_frozen:{h.validation.n_min}"
+    # P2-2 (review): revalidate_every_days 冻结锚定 — 白名单仅两值：
+    # team_profile 为空 → 180；非空 → 90。任意值拒绝。
+    expected_revalidate = (
+        DOMAIN_INSIGHT_PROFILE_REVALIDATE_EVERY_DAYS
+        if h.scenario.team_profile
+        else DOMAIN_INSIGHT_REVALIDATE_EVERY_DAYS
+    )
+    if h.validation.revalidate_every_days != expected_revalidate:
+        return (
+            "invalid_spec:revalidate_every_days_not_frozen:"
+            f"{h.validation.revalidate_every_days}!={expected_revalidate}"
+        )
     return None
 
 
@@ -1287,11 +1306,10 @@ def validate_domain_insight(
             "point_estimate": None,
             "baseline": None,
             "aux": {
-                "fingerprint": (
-                    None
-                    if violation.startswith("invalid_spec:league")
-                    else domain_insight_fingerprint(lesson)
-                ),
+                # P3-4 (review): 任何 contract 违规统一不计算
+                # fingerprint（置 None）— 指纹只对结构合法的 lesson
+                # 有意义，消除「仅 league 违规才置 None」的不对称。
+                "fingerprint": None,
                 "evidence_chain_length": len(lesson.hypothesis.evidence_chain),
             },
             "windows": {"discovery_cutoff": lesson.discovery.cutoff},
