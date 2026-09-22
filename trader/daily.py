@@ -1506,7 +1506,17 @@ def _run_v2_decisions(
                 ledgers=LedgerStore(DEFAULT_LEDGERS_PATH),
                 market=market,
                 research_artifact=research,
-                research_run_id=run_dir.name if run_dir.name else "run",
+                # Issue #304: the capture run key is the CANONICAL
+                # manifest run id (the key persist_dispatch_capture
+                # writes under: capture/<manifest_run_id>/…), never
+                # the attempt-dir name — on the T-24 re-finalize
+                # (t24-attempts/<input-fingerprint>) and scoped T-2
+                # attempt paths run_dir.name is the input
+                # fingerprint, which made every dispatch-capture
+                # sidecar lookup miss (dispatch_capture_dir_not_found
+                # + missing_envelope ×4, journal_gap for all four
+                # settled markets of run 8e27b68b…).
+                research_run_id=manifest.run_id,
                 # R7 (item 5): the SAME frozen research artifact hash
                 # the v1 baseline persists — one shared lineage id.
                 research_lineage_id=_research_lineage_id(research_path),
