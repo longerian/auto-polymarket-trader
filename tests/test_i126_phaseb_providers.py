@@ -17,14 +17,18 @@ Locks the #138 Stage 3 Done Gate:
 
 from __future__ import annotations
 
+import hashlib
 import json
+import sqlite3
 from pathlib import Path
 
 import pytest
 
+from scripts.football_ingest import resolve_raw_root
 from trader.football.identity import canonical_fixture_id
 from trader.football.providers import (
     FOOTBALL_DATA_DIVISIONS,
+    ProviderDataError,
     ProviderFetchError,
     RawArtifactConflictError,
     archive_upcoming_fixture_snapshots,
@@ -43,14 +47,26 @@ from trader.football.providers import (
 from trader.football.providers.base import raw_payload_hash
 from trader.football.providers.clubelo import clubelo_url
 from trader.football.providers.football_data import (
+    _parse_date,
     football_data_csv_url,
 )
 from trader.football.providers.open_meteo import (
+    MODEL_RUN_AVAILABILITY_LAG_HOURS,
+    WEATHER_MODEL,
     build_forecast_url,
+    build_pit_forecast_url,
+    forecast_date_window,
+    latest_available_model_run_instant,
     parse_forecast_payload,
+    previous_model_run_instant,
+    run_initialised_at,
 )
 from trader.football.snapshot import load_football_snapshot
-from trader.football.warehouse import FootballWarehouse
+from trader.football.warehouse import (
+    FOOTBALL_WAREHOUSE_SCHEMA_VERSION,
+    FootballWarehouse,
+    SnapshotAuditDriftError,
+)
 
 NOW = "2026-03-14T12:00:00+00:00"
 
@@ -646,3 +662,933 @@ def test_divisions_registry_shape():
         assert 2 <= len(division) <= 3 and division[0].isalpha()
         assert division[-1].isdigit()
         assert tier >= 1
+
+
+# ===========================================================================
+# PR #141 review regressions (reviews 5493798191 / 5494972393 /
+# 5495549623), merged from per-review files: Football-Data DST &
+# date-only kickoff precision, Open-Meteo PIT availability semantics,
+# ClubElo normalization, snapshot-archive cross-run_id idempotence,
+# and raw-artifact byte-exact provenance.
+# ===========================================================================
+
+PR141_NOW = "2026-09-01T12:00:00+00:00"
+
+
+def _fd_csv(rows: list[tuple[str, str, str, str]]) -> str:
+    """rows: (date, time, home, away) — no scores (unplayed)."""
+    lines = [
+        "Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HS,AS,HST,AST"
+    ]
+    lines += [f"E0,{d},{t},{h},{a},,,,,,," for d, t, h, a in rows]
+    return "\n".join(lines) + "\n"
+
+
+
+def _pit_two_point_payload(
+    run_init: str, kickoff_hour: str, temperature=11.5
+) -> str:
+    return json.dumps(
+        {
+            "hourly": {
+                "time": [run_init, kickoff_hour],
+                "temperature_2m": [temperature, temperature],
+                "precipitation": [0.0, 0.0],
+                "wind_speed_10m": [10.0, 10.0],
+                "relative_humidity_2m": [70, 70],
+                "cloud_cover": [40, 40],
+            }
+        }
+    )
+
+
+
+class TestP01Timezones:
+    def _kickoff(self, warehouse, tmp_path, *, division, date, time):
+        ingest_football_data_season(
+            warehouse,
+            _fd_csv([(date, time, "Arsenal", "Chelsea")]),
+            division=division,
+            season_label="2025-26",
+            fetched_at=PR141_NOW,
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+        )
+        comp = {
+            "E0": "eng.1", "D1": "ger.1",
+        }[division]
+        fx = canonical_fixture_id(
+            comp, "arsenal", "chelsea",
+            season="2025-26", occurrence_key="league",
+        )
+        return fx, warehouse.get_fixture(fx)
+
+    def test_e0_summer_bst(self, wh, tmp_path):
+        """09 Aug (BST=UTC+1): 20:00 local -> 19:00Z."""
+        fx, fixture = self._kickoff(
+            wh, tmp_path, division="E0",
+            date="09/08/2025", time="20:00",
+        )
+        assert fixture["kickoff_at"] == "2025-08-09T19:00:00+00:00"
+        assert fixture["kickoff_precision"] == "exact"
+
+    def test_e0_winter_gmt(self, wh, tmp_path):
+        """15 Nov (GMT=UTC+0): 20:00 local -> 20:00Z."""
+        fx, fixture = self._kickoff(
+            wh, tmp_path, division="E0",
+            date="15/11/2025", time="20:00",
+        )
+        assert fixture["kickoff_at"] == "2025-11-15T20:00:00+00:00"
+
+    def test_d1_summer_cest(self, wh, tmp_path):
+        """Bundesliga August (CEST=UTC+2): 20:00 local -> 18:00Z."""
+        ingest_football_data_season(
+            wh,
+            _fd_csv([("09/08/2025", "20:00", "Bayern Munich", "Dortmund")]),
+            division="D1",
+            season_label="2025-26",
+            fetched_at=PR141_NOW,
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+        )
+        fx = canonical_fixture_id(
+            "ger.1", "bayern-munich", "dortmund",
+            season="2025-26", occurrence_key="league",
+        )
+        fixture = wh.get_fixture(fx)
+        assert fixture["kickoff_at"] == "2025-08-09T18:00:00+00:00"
+        assert fixture["kickoff_precision"] == "exact"
+
+    def test_d1_winter_cet(self, wh, tmp_path):
+        """Bundesliga November (CET=UTC+1): 20:00 local -> 19:00Z."""
+        ingest_football_data_season(
+            wh,
+            _fd_csv([("15/11/2025", "20:00", "Bayern Munich", "Dortmund")]),
+            division="D1",
+            season_label="2025-26",
+            fetched_at=PR141_NOW,
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+        )
+        fx = canonical_fixture_id(
+            "ger.1", "bayern-munich", "dortmund",
+            season="2025-26", occurrence_key="league",
+        )
+        assert (
+            wh.get_fixture(fx)["kickoff_at"]
+            == "2025-11-15T19:00:00+00:00"
+        )
+
+    def test_date_only_never_fabricates_cutoff(self, wh, tmp_path):
+        """Missing Time: flagged anchor; archive derives NO cutoff."""
+        ingest_football_data_season(
+            wh,
+            _fd_csv([("15/03/2026", "", "Arsenal", "Chelsea")]),
+            division="E0",
+            season_label="2025-26",
+            fetched_at="2026-03-01T12:00:00+00:00",
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+        )
+        fx = canonical_fixture_id(
+            "eng.1", "arsenal", "chelsea",
+            season="2025-26", occurrence_key="league",
+        )
+        assert wh.kickoff_precision(fx) == "date_only"
+        report = archive_upcoming_fixture_snapshots(
+            wh, cutoff_at="2026-03-14T12:00:00+00:00",
+            runs_dir=tmp_path / "runs", run_id="r1", now=PR141_NOW,
+        )
+        assert report.written == []
+        assert any(
+            "kickoff_precision" in s for s in report.skipped
+        ), report.skipped
+
+    def test_parse_date_two_digit_year(self):
+
+        assert _parse_date("17/08/25") == (2025, 8, 17)
+        assert _parse_date("17/08/2025") == (2025, 8, 17)
+        assert _parse_date("01/02/99") == (1999, 2, 1)
+        with pytest.raises(ProviderDataError):
+            _parse_date("17/08/005")  # 3-digit year: rejected
+
+
+class TestP02PitWeather:
+    KICKOFF = "2026-03-15T15:00:00+00:00"
+    CUTOFF = "2026-03-14T15:00:00+00:00"  # T-24h
+
+    def test_previous_model_run_instant(self):
+        assert (
+            previous_model_run_instant("2026-03-14T15:00:00+00:00")
+            == "2026-03-14T12:00"
+        )
+        # before 06:00 of its day -> the same day's 00Z run
+        assert (
+            previous_model_run_instant("2026-03-14T03:10:00+00:00")
+            == "2026-03-14T00:00"
+        )
+        # exactly on a canonical init hour -> that run itself
+        assert (
+            previous_model_run_instant("2026-03-14T06:00:00+00:00")
+            == "2026-03-14T06:00"
+        )
+
+    def test_historical_forecast_api_unreachable(self):
+        with pytest.raises(ValueError, match="hindsight"):
+            build_forecast_url(
+                51.5, -0.12, start_date="2026-03-14", historical=True
+            )
+
+    def test_pit_url_carries_run_anchor(self):
+        url, run_init = build_pit_forecast_url(
+            51.5, -0.12,
+            kickoff_at=self.KICKOFF, decision_cutoff_at=self.CUTOFF,
+        )
+        assert "single-runs-api.open-meteo.com" in url
+        # re-review 5494972393 P0-2: at a 15:00Z cutoff the 12Z run is
+        # not yet publicly available (documented lag) — 06Z is the
+        # newest available run and the URL carries it.
+        assert "run=2026-03-14T06%3A00" in url
+        assert run_init <= "2026-03-14T15:00"
+
+    def test_pit_ingest_initialisation_at_or_before_cutoff(self, wh, tmp_path):
+        """T-24 replay: the selected run's initialisation is at/before
+        the decision cutoff AND the run is publicly available there."""
+        url, run_init = build_pit_forecast_url(
+            51.5, -0.12,
+            kickoff_at=self.KICKOFF, decision_cutoff_at=self.CUTOFF,
+        )
+        assert run_init == "2026-03-14T06:00"
+        payload = _pit_two_point_payload(
+            "2026-03-14T06:00", "2026-03-15T15:00"
+        )
+        outcome = ingest_weather_forecast(
+            wh, payload,
+            fixture_id="fx-pit",
+            kickoff_at=self.KICKOFF,
+            fetched_at=PR141_NOW,
+            source_url=url,
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+            decision_cutoff_at=self.CUTOFF,
+            run_init=run_init,
+        )
+        assert outcome.status == "fresh"
+        # Phase A P0-1 acquisition boundary: backfilled PIT forecasts
+        # are invisible at cutoffs before their fetched_at — assert
+        # against a post-fetch cutoff (the honest replay view).
+        obs = wh.observation_as_of(
+            entity_type="fixture", entity_id="fx-pit",
+            feature_key="weather", cutoff_at=PR141_NOW,
+        )
+        # observed_at is the model run initialisation, which is
+        # <= cutoff and available there
+        assert obs["observed_at"] == "2026-03-14T06:00:00+00:00"
+        assert obs["observed_at"] <= self.CUTOFF
+        value = json.loads(obs["value_json"])
+        assert value["model_run_initialised_at"] == (
+            "2026-03-14T06:00:00+00:00"
+        )
+
+    def test_pit_rejects_mismatched_run(self, wh, tmp_path):
+        """Stitched series (no run anchor) can't masquerade as PIT."""
+        url, run_init = build_pit_forecast_url(
+            51.5, -0.12,
+            kickoff_at=self.KICKOFF, decision_cutoff_at=self.CUTOFF,
+        )
+        payload = _pit_two_point_payload(
+            "2026-03-14T00:00", "2026-03-15T15:00"
+        )  # horizon starts at a different run -> not a single run
+        with pytest.raises(ProviderDataError, match="not at the requested"):
+            ingest_weather_forecast(
+                wh, payload,
+                fixture_id="fx-bad",
+                kickoff_at=self.KICKOFF,
+                fetched_at=PR141_NOW,
+                source_url=url,
+                now=PR141_NOW,
+                raw_root=tmp_path / "raw",
+                decision_cutoff_at=self.CUTOFF,
+                run_init=run_init,
+            )
+
+    def test_pit_rejects_future_issuance(self, wh, tmp_path):
+        """Issuance after the decision cutoff is hindsight: rejected."""
+        url, _ = build_pit_forecast_url(
+            51.5, -0.12,
+            kickoff_at=self.KICKOFF, decision_cutoff_at=self.CUTOFF,
+        )
+        payload = _pit_two_point_payload(
+            "2026-03-14T18:00", "2026-03-15T15:00"
+        )
+        with pytest.raises(ProviderDataError, match="AFTER"):
+            ingest_weather_forecast(
+                wh, payload,
+                fixture_id="fx-future",
+                kickoff_at=self.KICKOFF,
+                fetched_at=PR141_NOW,
+                source_url=url,
+                now=PR141_NOW,
+                raw_root=tmp_path / "raw",
+                decision_cutoff_at=self.CUTOFF,
+                run_init="2026-03-14T18:00",  # claims > cutoff
+            )
+
+
+class TestP03ClubElo:
+    def test_decimal_elo_and_blank_rank(self, wh, tmp_path):
+        csv_text = (
+            "Rank,Club,Country,Level,From,To,Elo\n"
+            ",Arsenal,ENG,1,2026-02-01,2026-03-14,1950.37\n"
+            "1,Man City,ENG,,2026-02-08,2026-03-14,1912\n"
+        )
+        ingest_clubelo_ratings(
+            wh, csv_text, fetched_at=PR141_NOW, now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+        )
+        obs = wh.observation_as_of(
+            entity_type="team", entity_id="arsenal",
+            feature_key="elo", cutoff_at=PR141_NOW,
+        )
+        value = json.loads(obs["value_json"])
+        assert value["elo"] == 1950.37  # float, not truncated
+        assert "rank" not in value  # blank Rank tolerated
+        obs_mc = wh.observation_as_of(
+            entity_type="team", entity_id="man-city",
+            feature_key="elo", cutoff_at=PR141_NOW,
+        )
+        value_mc = json.loads(obs_mc["value_json"])
+        assert value_mc["rank"] == 1 and "level" not in value_mc
+
+    def test_malformed_payload_fails_whole_provider_atomically(
+        self, wh, tmp_path
+    ):
+        csv_text = (
+            "Rank,Club,Country,Level,From,To,Elo\n"
+            "1,Arsenal,ENG,1,2026-02-01,2026-03-14,1950\n"
+            "2,Man City,ENG,1,2026-02-08,2026-03-14,nineteen\n"
+        )
+        with pytest.raises(ProviderDataError):
+            ingest_clubelo_ratings(
+                wh, csv_text, fetched_at=PR141_NOW, now=PR141_NOW,
+                raw_root=tmp_path / "raw",
+            )
+        # validate-then-write: NOTHING from the batch landed
+        assert wh.observation_as_of(
+            entity_type="team", entity_id="arsenal",
+            feature_key="elo", cutoff_at=PR141_NOW,
+        ) is None
+
+    def test_malformed_clubelo_does_not_block_others(self, wh, tmp_path):
+        """ClubElo garbage: only clubelo fails; FD + weather land."""
+        fd_csv = _fd_csv(
+            [("17/08/2025", "15:00", "Arsenal", "Chelsea")]
+        )
+        bad_clubelo = (
+            "Rank,Club,Country,Level,From,To,Elo\n"
+            "1,Arsenal,ENG,1,2026-02-01,2026-03-14,oops\n"
+        )
+        weather = _pit_two_point_payload(
+            "2026-09-01T12:00", "2026-09-01T15:00"
+        )
+        start, end = forecast_date_window("2026-09-01T15:00:00+00:00")
+        fetch = _fetch_ok(
+            {
+                football_data_csv_url("E0", "2025-26"): fd_csv,
+                clubelo_url(): bad_clubelo,
+                build_forecast_url(
+                    51.5, -0.12,
+                    start_date=start, end_date=end,
+                ): weather,
+            }
+        )
+        report = ingest_free_providers(
+            wh, fetched_at=PR141_NOW, now=PR141_NOW,
+            divisions=("E0",), season_label="2025-26",
+            elo_source="clubelo",
+            weather_targets=[("fx-ok", "2026-09-01T15:00:00+00:00", 51.5, -0.12)],
+            raw_root=tmp_path / "raw", fetch=fetch,
+        )
+        by_provider = {o.provider: o for o in report.outcomes}
+        assert by_provider["clubelo"].status == "fetch_failed"
+        assert by_provider["football-data"].status == "fresh"
+        # FD data landed
+        fx = canonical_fixture_id(
+            "eng.1", "arsenal", "chelsea",
+            season="2025-26", occurrence_key="league",
+        )
+        assert wh.get_fixture(fx) is not None
+        # weather still landed despite the clubelo data defect
+        obs = wh.observation_as_of(
+            entity_type="fixture", entity_id="fx-ok",
+            feature_key="weather", cutoff_at=PR141_NOW,
+        )
+        assert obs is not None and obs["source_status"] == "fresh"
+
+
+class TestP04ArchiveCrossRunId:
+    def _seed(self, warehouse, kickoff="2026-03-15T15:00:00+00:00"):
+        warehouse.upsert_competition(
+            "eng.1", "Premier League", kind="league",
+            country="eng", tier=1, now=PR141_NOW,
+        )
+        warehouse.upsert_team("arsenal", "Arsenal", "eng", now=PR141_NOW)
+        warehouse.upsert_team("chelsea", "Chelsea", "eng", now=PR141_NOW)
+        fx = canonical_fixture_id(
+            "eng.1", "arsenal", "chelsea",
+            season="2025-26", occurrence_key="league",
+        )
+        warehouse.upsert_fixture(
+            fx, "eng.1", kickoff, "arsenal", "chelsea",
+            provider="football-data",
+            provider_fixture_id="2526:arsenal:chelsea",
+            provider_observed_at="2026-03-13T12:00:00+00:00",
+            now=PR141_NOW, season="2025-26", occurrence_key="league",
+        )
+        return fx
+
+    def test_two_run_ids_one_audit_row_no_path_drift(self, wh, tmp_path):
+        fx = self._seed(wh)
+        cutoff = "2026-03-14T12:00:00+00:00"
+        first = build_and_persist_snapshot(
+            wh, fx, cutoff,
+            runs_dir=tmp_path / "runs", run_id="run-alpha",
+        )
+        second = build_and_persist_snapshot(
+            wh, fx, cutoff,
+            runs_dir=tmp_path / "runs", run_id="run-beta",
+        )
+        # no exception; SAME audit row, SAME hash, no path drift
+        assert second.snapshot_hash == first.snapshot_hash
+        assert second.artifact_path == first.artifact_path
+        rows = wh.conn.execute(
+            "SELECT snapshot_hash, artifact_path FROM snapshots "
+            "WHERE canonical_fixture_id = ? AND decision_cutoff_at = ?",
+            (fx, cutoff),
+        ).fetchall()
+        assert len(rows) == 1  # exactly one audit row
+        assert rows[0][0] == first.snapshot_hash
+        # and exactly one artifact file on disk under the original path
+        artifacts = list((tmp_path / "runs").rglob("*.json"))
+        assert len(artifacts) == 1
+        assert artifacts[0] == Path(first.artifact_path)
+
+    def test_drift_under_immutable_audit_key_fails_closed(self, wh, tmp_path):
+        fx = self._seed(wh)
+        cutoff = "2026-03-14T12:00:00+00:00"
+        build_and_persist_snapshot(
+            wh, fx, cutoff,
+            runs_dir=tmp_path / "runs", run_id="run-alpha",
+        )
+        # warehouse contents visible at the cutoff change under the
+        # immutable audit key -> real drift -> fail closed
+        wh.conn.execute(
+            "UPDATE snapshots SET snapshot_hash = 'sha256:0' || "
+            "substr(snapshot_hash, 10) WHERE canonical_fixture_id = ?",
+            (fx,),
+        )
+        wh.conn.commit()
+        with pytest.raises(SnapshotAuditDriftError):
+            build_and_persist_snapshot(
+                wh, fx, cutoff,
+                runs_dir=tmp_path / "runs", run_id="run-beta",
+            )
+
+
+class TestP11ByteExactHash:
+    def test_hash_covers_exact_response_bytes(self):
+        raw = "café".encode("latin-1")  # b'caf\xe9'
+        assert raw_payload_hash(raw) == (
+            "sha256:" + hashlib.sha256(raw).hexdigest()
+        )
+        # bytes and the same-bytes-as-utf8-str hash identically
+        assert raw_payload_hash(b"abc") == raw_payload_hash("abc")
+        # latin-1 bytes vs the equivalent str (which utf-8-encodes
+        # differently) are DISTINCT provenance — no lossy round trip
+        assert raw_payload_hash(raw) != raw_payload_hash("café")
+
+    def test_persist_raw_artifact_accepts_bytes(self, tmp_path):
+        payload = "café".encode("latin-1")
+        path = persist_raw_artifact(
+            tmp_path, "clubelo", payload, name="2026-08-31.csv"
+        )
+        assert path.read_bytes() == payload
+        # idempotent re-persist of identical bytes
+        assert persist_raw_artifact(
+            tmp_path, "clubelo", payload, name="2026-08-31.csv"
+        ) == path
+        # different bytes at the same path -> conflict
+        with pytest.raises(Exception):
+            persist_raw_artifact(
+                tmp_path, "clubelo", b"other", name="2026-08-31.csv"
+            )
+
+
+class TestP12RawDirDefault:
+    def test_explicit_flag_wins(self):
+
+        assert (
+            resolve_raw_root("/tmp/x/football.db", "/custom/raw")
+            == "/custom/raw"
+        )
+
+    def test_default_derived_from_db_parent(self):
+
+        assert (
+            resolve_raw_root("/tmp/smoke/football.db")
+            == "/tmp/smoke/raw"
+        )
+        # canonical DB keeps the canonical default location
+        assert (
+            resolve_raw_root("data/football/football.db")
+            == "data/football/raw"
+        )
+
+
+
+PR141_FX = canonical_fixture_id(
+    "eng.1", "arsenal", "chelsea",
+    season="2025-26", occurrence_key="league",
+)
+
+
+def _single_run_payload(run_init: str, kickoff_hour: str) -> str:
+    """Minimal Single Runs hourly payload starting exactly at run_init."""
+    from datetime import datetime, timedelta
+
+    start = datetime.fromisoformat(run_init)
+    times, temps, precs = [], [], []
+    stamp = start
+    end = datetime.fromisoformat(kickoff_hour) + timedelta(hours=2)
+    while stamp <= end:
+        times.append(stamp.strftime("%Y-%m-%dT%H:%M"))
+        temps.append(11.5)
+        precs.append(0.0)
+        stamp += timedelta(hours=1)
+    return json.dumps(
+        {
+            "hourly": {
+                "time": times,
+                "temperature_2m": temps,
+                "precipitation": precs,
+                "wind_speed_10m": [10.0] * len(times),
+                "relative_humidity_2m": [80.0] * len(times),
+                "cloud_cover": [50.0] * len(times),
+            }
+        }
+    )
+
+
+class TestP01PitKickoffPrecision:
+    """T1 date-only revision -> T2 exact revision sequence."""
+
+    KICKOFF = "2026-03-15T15:00:00+00:00"
+    T1_FETCH = "2026-03-01T12:00:00+00:00"   # date-only knowledge
+    T2_FETCH = "2026-03-14T18:00:00+00:00"   # exact time published
+
+    def _ingest_t1_then_t2(self, warehouse, tmp_path):
+        ingest_football_data_season(
+            warehouse,
+            _fd_csv([("15/03/2026", "", "Arsenal", "Chelsea")]),
+            division="E0",
+            season_label="2025-26",
+            fetched_at=self.T1_FETCH,
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+        )
+        ingest_football_data_season(
+            warehouse,
+            _fd_csv([("15/03/2026", "15:00", "Arsenal", "Chelsea")]),
+            division="E0",
+            season_label="2025-26",
+            fetched_at=self.T2_FETCH,
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw2",
+        )
+
+    def test_t1_date_only_revision_recorded(self, wh, tmp_path):
+        """Regression point 1: T1 lands as a date_only revision."""
+        ingest_football_data_season(
+            wh,
+            _fd_csv([("15/03/2026", "", "Arsenal", "Chelsea")]),
+            division="E0",
+            season_label="2025-26",
+            fetched_at=self.T1_FETCH,
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+        )
+        assert (
+            wh.kickoff_precision_as_of(PR141_FX, "2026-03-02T00:00:00+00:00")
+            == "date_only"
+        )
+
+    def test_t2_exact_upgrade_is_pit_scoped(self, wh, tmp_path):
+        """Regression points 2-4: precision follows the cutoff-visible
+        revision, never today's latest projection."""
+        self._ingest_t1_then_t2(wh, tmp_path)
+        # (2) T2 lands as an exact revision visible from T2 on
+        assert (
+            wh.kickoff_precision_as_of(PR141_FX, "2026-03-14T19:00:00+00:00")
+            == "exact"
+        )
+        # (4) cutoff after T2 uses exact
+        assert (
+            wh.kickoff_precision_as_of(PR141_FX, "2026-03-15T14:00:00+00:00")
+            == "exact"
+        )
+        # (3) historical cutoff between T1/T2 is STILL date_only even
+        # though the latest projection (fixtures row) is exact now
+        assert wh.kickoff_precision(PR141_FX) == "exact"  # latest projection
+        assert (
+            wh.kickoff_precision_as_of(PR141_FX, "2026-03-05T12:00:00+00:00")
+            == "date_only"
+        )
+
+    def test_no_fabricated_cutoff_between_t1_and_t2(self, wh, tmp_path):
+        """Regression point 3: an archive run whose cutoff lies between
+        T1/T2 cannot mint any precise T-offset snapshot."""
+        self._ingest_t1_then_t2(wh, tmp_path)
+        report = archive_upcoming_fixture_snapshots(
+            wh,
+            cutoff_at="2026-03-05T12:00:00+00:00",
+            runs_dir=tmp_path / "runs",
+            run_id="r1",
+            now=PR141_NOW,
+        )
+        assert report.written == []
+        assert any(
+            "kickoff_precision" in s for s in report.skipped
+        ), report.skipped
+
+    def test_t_offset_straddling_the_upgrade_is_split(self, wh, tmp_path):
+        """The decisive hindsight case: archive runs AFTER T2, kickoff
+        is exact today, but T-24 itself falls between T1/T2 — the
+        T-24 cutoff-visible revision is date_only, so T-24 must be
+        skipped while T-2 (after T2) is honestly minted."""
+        self._ingest_t1_then_t2(wh, tmp_path)
+        report = archive_upcoming_fixture_snapshots(
+            wh,
+            cutoff_at="2026-03-15T14:00:00+00:00",  # T-1h
+            runs_dir=tmp_path / "runs",
+            run_id="r1",
+            now=PR141_NOW,
+        )
+        written_cutoffs = sorted(r.decision_cutoff_at for r in report.written)
+        # T-24 = 2026-03-14T15:00 lies between T1 and T2 -> skipped
+        assert "2026-03-14T15:00:00+00:00" not in written_cutoffs
+        assert any(
+            "kickoff_precision" in s and "T-cutoff" in s
+            for s in report.skipped
+        ), report.skipped
+        # T-2 = 2026-03-15T13:00 is after T2 -> exact, minted
+        assert "2026-03-15T13:00:00+00:00" in written_cutoffs
+
+    def test_cutoff_after_t2_mints_t_offsets(self, wh, tmp_path):
+        """Regression point 4: with only exact knowledge at every
+        involved cutoff, T-offsets are derived normally."""
+        ingest_football_data_season(
+            wh,
+            _fd_csv([("15/03/2026", "15:00", "Arsenal", "Chelsea")]),
+            division="E0",
+            season_label="2025-26",
+            fetched_at="2026-03-13T18:00:00+00:00",
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+        )
+        report = archive_upcoming_fixture_snapshots(
+            wh,
+            cutoff_at="2026-03-15T14:00:00+00:00",
+            runs_dir=tmp_path / "runs",
+            run_id="r1",
+            now=PR141_NOW,
+        )
+        written_cutoffs = sorted(r.decision_cutoff_at for r in report.written)
+        assert "2026-03-14T15:00:00+00:00" in written_cutoffs  # T-24
+        assert "2026-03-15T13:00:00+00:00" in written_cutoffs  # T-2
+
+    def test_revision_row_carries_precision(self, wh, tmp_path):
+        """The revision-level representation itself: each revision row
+        stores its own precision flag."""
+        self._ingest_t1_then_t2(wh, tmp_path)
+        rows = wh.conn.execute(
+            "SELECT kickoff_at, kickoff_precision FROM "
+            "fixture_kickoff_revisions WHERE canonical_fixture_id = ? "
+            "ORDER BY observed_at",
+            (PR141_FX,),
+        ).fetchall()
+        assert [r[1] for r in rows] == ["date_only", "exact"]
+
+
+class TestP01bSchemaVersion:
+    def test_fresh_db_is_user_version_4(self, tmp_path):
+        # v4 semantics preserved; later ADDITIVE migrations may bump
+        # the constant (v5: football_feature_snapshots, #126 Phase D)
+        # so pin to the live SSOT constant instead of a literal.
+        db = tmp_path / "fresh.db"
+        warehouse = FootballWarehouse.open(db)
+        version = warehouse.conn.execute(
+            "PRAGMA user_version"
+        ).fetchone()[0]
+        assert version == FOOTBALL_WAREHOUSE_SCHEMA_VERSION >= 4
+        rev_cols = {
+            r[1] for r in warehouse.conn.execute(
+                "PRAGMA table_info(fixture_kickoff_revisions)"
+            )
+        }
+        assert "kickoff_precision" in rev_cols
+        warehouse.close()
+        # reopen is idempotent: no re-entry into the <4 branch, no
+        # rejection of a true v4 DB
+        reopened = FootballWarehouse.open(db)
+        assert reopened.conn.execute(
+            "PRAGMA user_version"
+        ).fetchone()[0] == FOOTBALL_WAREHOUSE_SCHEMA_VERSION
+        reopened.close()
+
+    def test_v3_db_migrates_to_v4(self, tmp_path):
+        db = tmp_path / "v3.db"
+        conn = sqlite3.connect(str(db))
+        conn.executescript(
+            """
+            CREATE TABLE fixtures (
+                canonical_fixture_id TEXT PRIMARY KEY,
+                competition_id TEXT NOT NULL,
+                kickoff_at TEXT NOT NULL,
+                home_team_id TEXT NOT NULL,
+                away_team_id TEXT NOT NULL,
+                season TEXT NOT NULL,
+                occurrence_key TEXT NOT NULL,
+                provider TEXT NOT NULL,
+                provider_fixture_id TEXT,
+                provider_observed_at TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                kickoff_precision TEXT NOT NULL DEFAULT 'exact'
+            );
+            CREATE TABLE fixture_kickoff_revisions (
+                canonical_fixture_id TEXT NOT NULL,
+                kickoff_at TEXT NOT NULL,
+                observed_at TEXT NOT NULL,
+                provider TEXT NOT NULL,
+                PRIMARY KEY (canonical_fixture_id, observed_at)
+            );
+            PRAGMA user_version = 3;
+            """
+        )
+        conn.commit()
+        conn.close()
+        warehouse = FootballWarehouse.open(db)
+        assert warehouse.conn.execute(
+            "PRAGMA user_version"
+        ).fetchone()[0] == FOOTBALL_WAREHOUSE_SCHEMA_VERSION
+        rev_cols = {
+            r[1] for r in warehouse.conn.execute(
+                "PRAGMA table_info(fixture_kickoff_revisions)"
+            )
+        }
+        assert "kickoff_precision" in rev_cols
+        # kickoff revision precision contract present (functional):
+        # a v3-era revision row reads as 'exact' after migration
+        warehouse.upsert_fixture(
+            PR141_FX, "eng.1", "2026-03-15T15:00:00+00:00",
+            "arsenal", "chelsea",
+            provider="football-data",
+            provider_fixture_id=None,
+            provider_observed_at="2026-03-01T12:00:00+00:00",
+            now=PR141_NOW, season="2025-26", occurrence_key="league",
+            kickoff_precision="exact",
+        )
+        assert (
+            warehouse.kickoff_precision_as_of(
+                PR141_FX, "2026-03-02T00:00:00+00:00"
+            )
+            == "exact"
+        )
+        warehouse.close()
+        # reopen idempotent after migration
+        reopened = FootballWarehouse.open(db)
+        assert reopened.conn.execute(
+            "PRAGMA user_version"
+        ).fetchone()[0] == FOOTBALL_WAREHOUSE_SCHEMA_VERSION
+        reopened.close()
+
+
+class TestP02AvailabilityTime:
+    KICKOFF = "2026-03-15T15:00:00+00:00"
+
+    def test_not_yet_available_run_is_rejected(self):
+        """Review counterexample: cutoff 15:00Z vs the 12Z global run.
+        12:00 <= 15:00 only proves initialisation; with the documented
+        4-6h computation/distribution lag the 12Z run is NOT publicly
+        available at 15:00 — the selector must fall back to 06Z."""
+        assert (
+            latest_available_model_run_instant(
+                "2026-03-14T15:00:00+00:00"
+            )
+            == "2026-03-14T06:00"
+        )
+
+    def test_cutoff_shortly_after_init_rejects_fresh_run(self):
+        """A cutoff 30 minutes after a 12Z init still cannot see the
+        12Z run (or even, conservatively, nothing newer than 06Z)."""
+        assert (
+            latest_available_model_run_instant(
+                "2026-03-14T12:30:00+00:00"
+            )
+            == "2026-03-14T06:00"
+        )
+
+    def test_run_becomes_selectable_after_lag(self):
+        """12Z init + documented lag is available from 18:00Z on."""
+        assert (
+            latest_available_model_run_instant(
+                "2026-03-14T18:00:00+00:00"
+            )
+            == "2026-03-14T12:00"
+        )
+
+    def test_pit_url_pins_model_and_available_run(self):
+        url, run_init = build_pit_forecast_url(
+            51.5, -0.12,
+            kickoff_at=self.KICKOFF,
+            decision_cutoff_at="2026-03-14T15:00:00+00:00",
+        )
+        assert run_init == "2026-03-14T06:00"  # NOT the 12Z run
+        assert "models=" in url  # explicit model pin, not a blend
+
+    def test_pit_ingest_rejects_not_yet_available_run(self, wh, tmp_path):
+        """Fail-closed: a caller that forces the 12Z single run at a
+        15:00Z cutoff is rejected — initialisation time is not public
+        availability time."""
+        payload = _single_run_payload(
+            "2026-03-14T12:00", "2026-03-15T15:00"
+        )
+        with pytest.raises(ProviderDataError, match="availab"):
+            ingest_weather_forecast(
+                wh, payload,
+                fixture_id="fx-na",
+                kickoff_at=self.KICKOFF,
+                fetched_at=PR141_NOW,
+                source_url="https://single-runs-api.example/run",
+                now=PR141_NOW,
+                raw_root=tmp_path / "raw",
+                decision_cutoff_at="2026-03-14T15:00:00+00:00",
+                run_init="2026-03-14T12:00",
+            )
+
+    def test_pit_ingest_accepts_available_run(self, wh, tmp_path):
+        """The 06Z run is available by 15:00Z (06+6h <= 15h) and is a
+        legal PIT replay; the value stamps the run INITIALISATION
+        under its honest name."""
+        payload = _single_run_payload(
+            "2026-03-14T06:00", "2026-03-15T15:00"
+        )
+        outcome = ingest_weather_forecast(
+            wh, payload,
+            fixture_id="fx-ok",
+            kickoff_at=self.KICKOFF,
+            fetched_at=PR141_NOW,
+            source_url="https://single-runs-api.example/run",
+            now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+            decision_cutoff_at="2026-03-14T15:00:00+00:00",
+            run_init="2026-03-14T06:00",
+        )
+        assert outcome.status == "fresh"
+        obs = wh.observation_as_of(
+            entity_type="fixture", entity_id="fx-ok",
+            feature_key="weather", cutoff_at=PR141_NOW,
+        )
+        value = json.loads(obs["value_json"])
+        assert value["model_run_initialised_at"] == (
+            "2026-03-14T06:00:00+00:00"
+        )
+
+    def test_run_initialised_at_names_what_it_is(self):
+        """run_initialised_at is the horizon-start (initialisation)
+        reader; no public-availability claim is attached to it."""
+        payload = json.loads(
+            _single_run_payload("2026-03-14T06:00", "2026-03-15T15:00")
+        )
+        assert run_initialised_at(payload) == "2026-03-14T06:00:00+00:00"
+
+
+class TestP03ClubEloLiteralNone:
+    def test_literal_none_rank_level_is_missing(self, wh, tmp_path):
+        """The provider's real missing-value format is the literal
+        string "None" (soccerdata maps it to NaN before casting); a
+        row with Rank=None and Level=None must ingest without rank/
+        level — never reject the batch."""
+        csv_text = (
+            "Rank,Club,Country,Level,From,To,Elo\n"
+            "None,Arsenal,ENG,None,2026-01-01,2026-05-01,1950.37\n"
+            "1,Chelsea,ENG,1,2026-01-01,2026-05-01,1900.12\n"
+        )
+        outcome = ingest_clubelo_ratings(
+            wh, csv_text,
+            fetched_at=PR141_NOW, now=PR141_NOW,
+            raw_root=tmp_path / "raw",
+        )
+        assert outcome.status == "fresh"
+        assert outcome.teams_written == 2
+        obs = wh.observation_as_of(
+            entity_type="team",
+            entity_id="arsenal",
+            feature_key="elo",
+            cutoff_at=PR141_NOW,
+        )
+        value = json.loads(obs["value_json"])
+        assert value["elo"] == 1950.37
+        assert "rank" not in value
+        assert "level" not in value
+        chelsea = json.loads(
+            wh.observation_as_of(
+                entity_type="team", entity_id="chelsea",
+                feature_key="elo", cutoff_at=PR141_NOW,
+            )["value_json"]
+        )
+        assert chelsea["rank"] == 1
+        assert chelsea["level"] == 1
+
+
+
+class TestReview5495549623CrossUtcDateBoundary:
+    """Boundary regressions at the 00Z/06Z seam, review-provided cases.
+
+    All four use the pinned model's documented availability lag, so each
+    expected run satisfies ``init + lag <= cutoff`` (the availability
+    invariant the selector must preserve).
+    """
+
+    def test_cutoff_03z_selects_previous_day_18z(self):
+        # 18:00 + 6h = 00:00 <= 03:00 -> previous-day 18Z is available;
+        # same-day 00Z (00:00 + 6h = 06:00 > 03:00) is not.
+        assert (
+            latest_available_model_run_instant("2026-03-15T03:00:00+00:00")
+            == "2026-03-14T18:00"
+        )
+
+    def test_cutoff_00z_selects_previous_day_18z(self):
+        # Exactly the boundary: previous-day 18Z + 6h == 00:00Z cutoff.
+        assert (
+            latest_available_model_run_instant("2026-03-15T00:00:00+00:00")
+            == "2026-03-14T18:00"
+        )
+
+    def test_cutoff_0559z_selects_previous_day_18z(self):
+        # One minute before same-day 00Z becomes available.
+        assert (
+            latest_available_model_run_instant("2026-03-15T05:59:00+00:00")
+            == "2026-03-14T18:00"
+        )
+
+    def test_cutoff_06z_selects_same_day_00z(self):
+        # 00Z + 6h == 06:00Z cutoff -> the seam flips to same-day 00Z.
+        assert (
+            latest_available_model_run_instant("2026-03-15T06:00:00+00:00")
+            == "2026-03-15T00:00"
+        )
+
+    def test_pinned_model_lag_unchanged(self):
+        # Guard the arithmetic above against silent lag/model changes.
+        assert WEATHER_MODEL == "gfs_seamless"
+        assert MODEL_RUN_AVAILABILITY_LAG_HOURS == 6.0
