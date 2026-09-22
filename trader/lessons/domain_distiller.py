@@ -1197,9 +1197,17 @@ def _emit_inner(
     # P2-2 (review): persist the consumption watermark (audit runs
     # never write — drops journaled to operation-failures.log only,
     # the P3-2 observability contract).
+    # P3-B (R2 review 5770445455): the watermark save shares the
+    # registry writer_lock — read-merge-write of consumed_state is
+    # atomic against overlapping runs (no last-writer-wins loss).
     if newly_consumed and not audit:
-        consumed_state.update(newly_consumed)
-        _save_consumed_state(registry_root, consumed_state)
+        if registry is not None:
+            with registry.writer_lock():
+                consumed_state.update(newly_consumed)
+                _save_consumed_state(registry_root, consumed_state)
+        else:
+            consumed_state.update(newly_consumed)
+            _save_consumed_state(registry_root, consumed_state)
         report.consumed.extend(newly_consumed)
     if report.reason is None and not report.created and not report.skipped:
         report.reason = "all_dropped"

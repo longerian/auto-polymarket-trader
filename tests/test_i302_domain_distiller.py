@@ -1055,3 +1055,88 @@ def test_p3_5_journal_suppressed_under_pytest_flag(tmp_path, monkeypatch):
 
     journal_domain_insight_drop({"event": "domain_insight_drop", "reason": "y"})
     assert not (tmp_path / "logs" / "operation-failures.log").exists()
+
+
+def test_p3a_registry_rejects_contract_violating_lesson(env):
+    """P3-A (R2 review): the registry is the only machine ingest —
+    a wordlist-violating lesson passed DIRECTLY to
+    create_domain_insight_lesson must fail-closed, not just be
+    dropped upstream in the distiller."""
+    from trader.lessons.registry import RegistryError
+    from trader.lessons.spec import (
+        DomainInsightHypothesis,
+        DomainInsightValidation,
+        DomainJudgement,
+        DomainScenario,
+        EvidenceChainItem,
+    )
+
+    lesson = DomainInsightLesson(
+        lesson_id="DI-p3a-001",
+        hypothesis=DomainInsightHypothesis(
+            scenario=DomainScenario(
+                league="ger.1",
+                scene="scene_not_in_wordlist",
+                participants=("Köln",),
+            ),
+            judgement=DomainJudgement(
+                direction="draw_risk_underestimated",
+                statement="词表外场景的陈述",
+                confidence_basis="fine_margins",
+            ),
+            evidence_chain=(
+                EvidenceChainItem(
+                    market_id=MARKET,
+                    pre_match_claim_ref="sha256:pre:abc",
+                    post_match_claim_ref="sha256:post:def",
+                    source_reliability="official_match_report",
+                ),
+            ),
+            validation=DomainInsightValidation(method="scenario_cohort"),
+        ),
+        discovery={"source": "test", "cutoff": "2026-01-01T00:00:00Z"},  # type: ignore[arg-type]
+        created_at="2026-01-02T00:00:00Z",
+    )
+    registry = LessonRegistry(env["registry_root"])
+    with pytest.raises(RegistryError, match="scene_not_in_wordlist"):
+        registry.create_domain_insight_lesson(lesson)
+    # fail-closed: nothing was appended
+    assert registry.lesson_entries(now=AS_OF) == []
+
+
+def test_p3b_watermark_save_holds_writer_lock(env, monkeypatch):
+    """P3-B (R2 review): the consumption watermark save (read-merge-
+    write of domain-distill-state.json) must happen INSIDE the
+    registry writer_lock so overlapping runs cannot last-writer-win
+    each other's consumption records."""
+    from contextlib import contextmanager
+
+    import trader.lessons.domain_distiller as dd
+
+    captured = _capture_case(env, monkeypatch)
+    _llm_ok.case = captured  # type: ignore[attr-defined]
+
+    lock_state = {"held": False, "save_inside": None}
+
+    @contextmanager
+    def flag_lock(self):
+        lock_state["held"] = True
+        try:
+            yield
+        finally:
+            lock_state["held"] = False
+
+    monkeypatch.setattr(LessonRegistry, "writer_lock", flag_lock)
+
+    real_save = dd._save_consumed_state
+
+    def probe_save(root, state):
+        lock_state["save_inside"] = lock_state["held"]
+        return real_save(root, state)
+
+    monkeypatch.setattr(dd, "_save_consumed_state", probe_save)
+
+    report = _run(env, _llm_ok)
+    assert report["created"], report
+    assert (env["registry_root"] / "domain-distill-state.json").exists()
+    assert lock_state["save_inside"] is True

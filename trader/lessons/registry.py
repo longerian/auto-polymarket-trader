@@ -286,7 +286,21 @@ class LessonRegistry:
         """
         from trader.lessons.spec import domain_insight_fingerprint
 
+        # P3-A (R2 review 5770445455): inline wordlist contract
+        # validation — the registry is the ONLY machine ingest, so
+        # contract enforcement must live HERE, not only in the
+        # distiller (future direct writers cannot bypass the
+        # fail-closed wordlists / market-blind checks).
+        from trader.lessons.validators import (
+            domain_insight_contract_violation,
+        )
+
         with self.writer_lock():
+            violation = domain_insight_contract_violation(lesson)
+            if violation is not None:
+                raise RegistryError(
+                    f"domain_insight contract violation: {violation}"
+                )
             events = self._load_events()
             fingerprint = domain_insight_fingerprint(lesson)
             same_fingerprint_holders: set[str] = set()
