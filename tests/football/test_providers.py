@@ -84,7 +84,7 @@ from trader.football.warehouse import (
 )
 
 NOW = "2026-03-14T12:00:00+00:00"
-UNOW = "2026-09-12T12:00:00+00:00"
+UNDERSTAT_NOW = "2026-09-12T12:00:00+00:00"
 
 FD_CSV = "\n".join(
     [
@@ -151,7 +151,7 @@ def wh_fd_universe(tmp_path: Path) -> FootballWarehouse:
         ("Liverpool", "liverpool", "eng"),
         ("Everton", "everton", "eng"),
     ):
-        warehouse.upsert_team(team_id, name, country, now=UNOW)
+        warehouse.upsert_team(team_id, name, country, now=UNDERSTAT_NOW)
         warehouse.alias_team("football-data", name, team_id)
     yield warehouse
     warehouse.close()
@@ -1802,8 +1802,8 @@ class TestIngestUnderstat:
             DATES_DATA_JSON,
             league="EPL",
             season_year=SEASON_YEAR,
-            fetched_at=UNOW,
-            now=UNOW,
+            fetched_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
             raw_root=raw_root,
         )
         assert outcome.status == "fresh"
@@ -1845,7 +1845,7 @@ class TestIngestUnderstat:
             "draw": pytest.approx(0.22),
             "away_win": pytest.approx(0.17),
         }
-        assert fc_rows[0]["observed_at"] == UNOW
+        assert fc_rows[0]["observed_at"] == UNDERSTAT_NOW
 
         # unplayed match: schedule identity only, NEVER a fabricated xg
         fixture_liv = canonical_fixture_id(
@@ -1864,8 +1864,8 @@ class TestIngestUnderstat:
         args = dict(
             league="EPL",
             season_year=SEASON_YEAR,
-            fetched_at=UNOW,
-            now=UNOW,
+            fetched_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
             raw_root=raw_root,
         )
         first = ingest_understat_league(wh_fd_universe, DATES_DATA_JSON, **args)
@@ -1888,8 +1888,8 @@ class TestIngestUnderstat:
                 json.dumps(bad),
                 league="EPL",
                 season_year=SEASON_YEAR,
-                fetched_at=UNOW,
-                now=UNOW,
+                fetched_at=UNDERSTAT_NOW,
+                now=UNDERSTAT_NOW,
                 raw_root=tmp_path / "raw",
             )
         # two-pass (P0-3): the batch failed BEFORE any warehouse write
@@ -1925,8 +1925,8 @@ class TestIngestUnderstat:
             payload,
             league="EPL",
             season_year=SEASON_YEAR,
-            fetched_at=UNOW,
-            now=UNOW,
+            fetched_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
         )
         assert outcome.fixtures_written == 0
         pending = wh_fd_universe.conn.execute(
@@ -1951,8 +1951,8 @@ class TestOrchestratorIsolation:
     def test_understat_failure_never_blocks_free_pass(self, wh_fd_universe, tmp_path):
         report = ingest_free_providers(
             wh_fd_universe,
-            fetched_at=UNOW,
-            now=UNOW,
+            fetched_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
             season_label=SEASON_LABEL,
             divisions=(),  # skip football-data network fetch
             elo_source=None,
@@ -1970,8 +1970,8 @@ class TestOrchestratorIsolation:
     def test_unknown_league_slug_isolated_not_fatal(self, wh_fd_universe, tmp_path):
         report = ingest_free_providers(
             wh_fd_universe,
-            fetched_at=UNOW,
-            now=UNOW,
+            fetched_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
             season_label=SEASON_LABEL,
             divisions=(),
             elo_source=None,
@@ -2046,7 +2046,7 @@ class TestKickoffStandardTimeSemantics:
     ):
         for name in {home, away}:
             team_id = canonical_team_id(name)
-            wh_fd_universe.upsert_team(team_id, name, country, now=UNOW)
+            wh_fd_universe.upsert_team(team_id, name, country, now=UNDERSTAT_NOW)
             wh_fd_universe.alias_team("football-data", name, team_id)
         payload = json.dumps(
             [_match(match_id, home, away, is_result=False, kickoff_utc=raw)]
@@ -2068,8 +2068,8 @@ class TestKickoffStandardTimeSemantics:
             canonical_team_id(away),
             provider="football-data",
             provider_fixture_id=f"csv:{match_id}",
-            provider_observed_at=UNOW,
-            now=UNOW,
+            provider_observed_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
             season=SEASON_LABEL,
             occurrence_key="league",
         )
@@ -2078,8 +2078,8 @@ class TestKickoffStandardTimeSemantics:
             payload,
             league=league,
             season_year=2025,
-            fetched_at=UNOW,
-            now=UNOW,
+            fetched_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
             raw_root=tmp_path / "raw",
         )
         fixture = wh_fd_universe.get_fixture(fid)
@@ -2124,7 +2124,7 @@ class TestKickoffDriftIsolation:
     def _seed_football_data_kickoff(self, warehouse, fixture_id, kickoff_utc):
         for name in ("Arsenal", "Coventry"):
             warehouse.upsert_team(
-            canonical_team_id(name), name, "eng", now=UNOW
+            canonical_team_id(name), name, "eng", now=UNDERSTAT_NOW
         )
         warehouse.alias_team("football-data", "Coventry", "coventry")
         # football-data wrote the (correct) kickoff first, at the
@@ -2137,8 +2137,8 @@ class TestKickoffDriftIsolation:
             "coventry",
             provider="football-data",
             provider_fixture_id="E0:2026-27:3",
-            provider_observed_at=UNOW,
-            now=UNOW,
+            provider_observed_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
             season="2026-27",
             occurrence_key="league",
         )
@@ -2161,8 +2161,8 @@ class TestKickoffDriftIsolation:
         )
         report = ingest_free_providers(
             wh_fd_universe,
-            fetched_at=UNOW,
-            now=UNOW,
+            fetched_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
             season_label=SEASON_LABEL,
             divisions=(),
             elo_source=None,
@@ -2193,8 +2193,8 @@ class TestKickoffDriftIsolation:
         )
         report = ingest_free_providers(
             wh_fd_universe,
-            fetched_at=UNOW,
-            now=UNOW,
+            fetched_at=UNDERSTAT_NOW,
+            now=UNDERSTAT_NOW,
             season_label=SEASON_LABEL,
             divisions=(),
             elo_source=None,
@@ -2221,8 +2221,8 @@ class TestKickoffDriftIsolation:
     def test_direct_ingest_drift_still_fails_closed(self, wh_fd_universe, tmp_path):
         from trader.football.warehouse import KickoffRevisionDriftError
 
-        args = dict(league="EPL", season_year=SEASON_YEAR, fetched_at=UNOW,
-                    now=UNOW, raw_root=tmp_path / "raw")
+        args = dict(league="EPL", season_year=SEASON_YEAR, fetched_at=UNDERSTAT_NOW,
+                    now=UNDERSTAT_NOW, raw_root=tmp_path / "raw")
         ingest_understat_league(wh_fd_universe, DATES_DATA_JSON, **args)
         shifted = json.dumps(
             [_match("26748", "Arsenal", "Chelsea", is_result=True,
