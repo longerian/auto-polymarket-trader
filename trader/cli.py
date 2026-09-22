@@ -1456,6 +1456,17 @@ class CodexTraderApp:
             # retrieve_lesson_context (missing registry / tampered log /
             # zero injectable lessons → status "unavailable", no lesson
             # block); the delegation is never blocked.
+            #
+            # #302 PR-D3 / #308 review (P3-2): ``scene`` is
+            # deliberately NOT derived here — the current T-24 market
+            # metadata snapshot carries no scene field yet, so
+            # production retrieval is league-only by design (宁可宽
+            # 检索也不臆造 scene, #302 设计裁定). Once the candidate /
+            # market metadata exposes a derivable scene (e.g. a
+            # rotation-week / derby classification on the feature
+            # snapshot), pass it through here to activate the
+            # exact-match narrowing in retrieve_lesson_context; the
+            # parameter is tested and ready, not speculative.
             def _provider():
                 from trader.lessons.injection import retrieve_lesson_context
                 from trader.lessons.registry import DEFAULT_REGISTRY_ROOT

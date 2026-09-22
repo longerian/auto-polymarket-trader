@@ -296,8 +296,13 @@ class DelegationRecord(BaseModel):
     lesson_injected_count: int | None = None
     lesson_league_canonical: str | None = None
     # exclusion counters (refuted / market_content / league /
-    # superseded) from the injection-side retrieval wiring.
+    # superseded / domain_support / scene — #302 PR-D3) from the
+    # injection-side retrieval wiring.
     lesson_excluded: dict[str, int] | None = None
+    # #302 PR-D3: 注入发生时每条 lesson 的 id/type/support 引用
+    # （metadata ONLY，无 statement、无价格/概率材料）。
+    # ``None`` = pre-D3 / 未注入行（flag OFF 对照组不变）。
+    lesson_refs: list[dict[str, str]] | None = None
 
     @model_validator(mode="after")
     def reject_secret_like_content(self) -> DelegationRecord:

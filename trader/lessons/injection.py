@@ -63,6 +63,24 @@ MARKET_BLIND_LESSON_FIELDS: tuple[str, ...] = (
     "valid_until",
 )
 
+#: #302 PR-D3: domain_insight 白名单投影字段。scenario.team_profile /
+#: participants 与 evidence_chain（含 market_id）一律不投影——
+#: team_profile/participants 过拟合单队，evidence_chain 是审计链路
+#: 不是研究输入；cohort 规模只以 ``n_market``（链长计数）进入。
+DOMAIN_INSIGHT_LESSON_FIELDS: tuple[str, ...] = (
+    "lesson_id",
+    "lesson_type",
+    "statement",
+    "league",
+    "scene",
+    "direction",
+    "support_status",
+    "n_market",
+    "validated_at",
+    "freshness_status",
+    "valid_until",
+)
+
 #: Support statuses eligible for injection. ``refuted`` lessons are
 #: never injected (they are negative knowledge for the evolution
 #: loop, not research guidance); ``raw`` / ``inconclusive`` inject
@@ -104,8 +122,6 @@ def _now_iso() -> str:
     return datetime.now(tz=UTC).isoformat()
 
 
-
-
 def project_lesson_market_blind(entry: dict[str, Any]) -> dict[str, Any] | None:
     """Project ONE registry entry to the whitelist, or None (excluded).
 
@@ -122,12 +138,15 @@ def project_lesson_market_blind(entry: dict[str, Any]) -> dict[str, Any] | None:
     support = entry.get("support_status")
     if support not in INJECTABLE_SUPPORT_STATUSES:
         return None
-    # #302 PR-D2 (review P1-2): domain_insight entries have no
-    # top-level statement — and D2 output has no downstream
-    # consumer by design (D3 will own injection semantics), so the
-    # #253 channel skips them instead of injecting an empty stem.
+    # #302 PR-D3: domain_insight 走独立白名单投影——只有 SUPPORTED
+    # 可注入（raw/inconclusive 默认不注入，与统计类的 reference_only
+    # 通道不同；域内叙述性 lesson 未过 scenario_cohort 验证前，
+    # 不作为研究 prior），statement 在此处仍独立复验 market-blind
+    # （defense in depth：PR-D2 契约层已拦一道，注入层再拦一道）。
     if entry.get("lesson_type") == "domain_insight":
-        return None
+        if support != SupportStatus.SUPPORTED.value:
+            return None
+        return _project_domain_insight(entry, support)
     hypothesis = entry.get("hypothesis") or {}
     population = hypothesis.get("population") or {}
     statement = str(entry.get("statement") or "")
@@ -162,10 +181,53 @@ def project_lesson_market_blind(entry: dict[str, Any]) -> dict[str, Any] | None:
     return projected
 
 
+def _project_domain_insight(
+    entry: dict[str, Any], support: str
+) -> dict[str, Any] | None:
+    """#302 PR-D3: project ONE domain_insight entry, or None.
+
+    Exclusion is fail-closed on: empty statement, or a statement
+    that fails the independent :func:`statement_is_market_blind`
+    re-verification (PR-D2 已在 registry ingest 拦一道，这里再拦
+    一道——defense in depth). ``team_profile`` / ``participants`` /
+    ``confidence_basis`` / ``evidence_chain``（含 market_id）从不
+    投影；cohort 规模只以链长计数 ``n_market`` 出现。
+    """
+    hypothesis = entry.get("hypothesis") or {}
+    scenario = hypothesis.get("scenario") or {}
+    judgement = hypothesis.get("judgement") or {}
+    statement = str(judgement.get("statement") or "")
+    if not statement.strip():
+        return None
+    if not statement_is_market_blind(statement):
+        return None
+    supporting = entry.get("last_supporting_validation") or entry.get("last_validation")
+    projected: dict[str, Any] = {
+        "lesson_id": entry.get("lesson_id"),
+        "lesson_type": entry.get("lesson_type"),
+        "statement": statement,
+        "league": scenario.get("league"),
+        "scene": scenario.get("scene"),
+        "direction": judgement.get("direction"),
+        "support_status": support,
+        "n_market": len(hypothesis.get("evidence_chain") or ()),
+        "validated_at": (supporting or {}).get("completed_at"),
+        "freshness_status": entry.get("freshness_status"),
+        "valid_until": entry.get("valid_until"),
+        # 只有 SUPPORTED 走到这里——注入即 validated，非参考性。
+        "reference_only": False,
+    }
+    from trader.market_blind import assert_market_blind
+
+    assert_market_blind(projected)
+    return projected
+
+
 def retrieve_lesson_context(
     registry_dir: str | Path | None,
     *,
     league: str | None,
+    scene: str | None = None,
     now: str | None = None,
     max_lessons: int = MAX_INJECTED_LESSONS,
 ) -> dict[str, Any]:
@@ -173,9 +235,16 @@ def retrieve_lesson_context(
 
     Retrieval is by league/scenario: a lesson is relevant when its
     frozen population league matches the candidate competition
-    (case-insensitive equality) OR its population is league-agnostic
-    (``league is None`` — strategy-wide lessons). Returns the wiring
-    dict consumed by :func:`attach_lesson_context`:
+    (case-insensitive equality, #271 canonical mapping) OR its
+    population is league-agnostic (``league is None`` — strategy-wide
+    lessons). #302 PR-D3: domain_insight lessons match on
+    ``hypothesis.scenario.league`` through the SAME canonical map,
+    plus ``scene`` when the caller can derive one from market
+    metadata (``scene=None`` → league-only match, per the #302
+    设计裁定). Only SUPPORTED domain lessons inject; they share the
+    SAME injection block, cap and honesty note as statistical
+    lessons. Returns the wiring dict consumed by
+    :func:`attach_lesson_context`:
 
     - ``{"status": "ok", ..., "excluded": {"refuted": n,
       "market_content": n, "league": n, "superseded": n}}``
@@ -197,9 +266,10 @@ def retrieve_lesson_context(
         "excluded": {},
         "built_at": now or _now_iso(),
     }
-    if registry_dir is None or not (
-        Path(registry_dir) / "lesson-events.jsonl"
-    ).exists():
+    if (
+        registry_dir is None
+        or not (Path(registry_dir) / "lesson-events.jsonl").exists()
+    ):
         wiring["reason"] = "registry_missing"
         return wiring
     from trader.lessons.registry import LessonRegistry
@@ -216,7 +286,22 @@ def retrieve_lesson_context(
         resolve_league_query,
     )
 
-    excluded = {"refuted": 0, "market_content": 0, "league": 0, "superseded": 0}
+    excluded = {
+        "refuted": 0,
+        "market_content": 0,
+        "league": 0,
+        "superseded": 0,
+        "domain_support": 0,
+        "scene": 0,
+        # #302 PR #308 review (P3-1): structurally malformed domain
+        # entries (scenario.league missing — the registry ingest
+        # contract forbids them, so their presence means a tampered
+        # or hand-edited log) get their OWN counter, distinct from
+        # genuine market-content violations — the audit口径 must
+        # not conflate "registry structure broken" with "statement
+        # carried price language".
+        "malformed": 0,
+    }
     wiring["league_canonical"] = canonical_league(league)
     # #271: the league match runs on canonicalized values — the
     # candidate competition (Polymarket human-readable name) is
@@ -239,7 +324,28 @@ def retrieve_lesson_context(
             excluded["refuted"] += 1
             continue
         hypothesis = entry.get("hypothesis") or {}
-        lesson_league = (hypothesis.get("population") or {}).get("league")
+        if entry.get("lesson_type") == "domain_insight":
+            # #302 PR-D3: domain lessons match on scenario.league
+            # (NOT population); a domain entry without a scenario
+            # league is structurally malformed (registry contract
+            # forbids it) — skip fail-closed, never league-agnostic.
+            scenario = hypothesis.get("scenario") or {}
+            lesson_league = scenario.get("league")
+            if lesson_league is None:
+                excluded["malformed"] += 1
+                continue
+            # raw/inconclusive domain lessons 默认不注入（#302 设计
+            # 裁定）：未过 scenario_cohort 验证的叙述不进研究输入。
+            if entry.get("support_status") != SupportStatus.SUPPORTED.value:
+                excluded["domain_support"] += 1
+                continue
+            # scene 可从市场元数据判定则精确匹配；判不了（None）则
+            # 只按 league 检索（设计裁定：宁可宽检索也不臆造 scene）。
+            if scene is not None and scenario.get("scene") != scene:
+                excluded["scene"] += 1
+                continue
+        else:
+            lesson_league = (hypothesis.get("population") or {}).get("league")
         lesson_league_key = resolve_league_query(lesson_league)
         if (
             lesson_league_key is not None
@@ -257,9 +363,7 @@ def retrieve_lesson_context(
     # Stable ordering: supported first, then by lesson_id — the
     # rendered prompt block is deterministic for identical registry
     # state.
-    selected.sort(
-        key=lambda item: (item["reference_only"], str(item["lesson_id"]))
-    )
+    selected.sort(key=lambda item: (item["reference_only"], str(item["lesson_id"])))
     wiring["lessons"] = selected[:max_lessons]
     wiring["excluded"] = excluded
     if wiring["lessons"]:
@@ -283,7 +387,8 @@ def lesson_ledger_provenance(
     the durable ground truth of the future lesson-off CONTROL GROUP:
     ``status="unavailable", reason="wiring_off"``. Injection-side
     metadata ONLY (status / reason / injected count / canonical
-    league / exclusion counters); no lesson content, no market or
+    league / exclusion counters / per-lesson id-type-support refs —
+    #302 PR-D3); no lesson content, no market or
     price material — the ledger is decision-side, not a research
     input, but the market-blind hygiene is kept anyway.
 
@@ -319,17 +424,25 @@ def lesson_ledger_provenance(
     if wiring.get("reason"):
         provenance["lesson_context_reason"] = str(wiring["reason"])
     lessons = wiring.get("lessons") or []
-    provenance["lesson_injected_count"] = (
-        len(lessons) if status == "ok" else 0
-    )
+    provenance["lesson_injected_count"] = len(lessons) if status == "ok" else 0
     if wiring.get("league_canonical") is not None:
-        provenance["lesson_league_canonical"] = wiring.get(
-            "league_canonical"
-        )
+        provenance["lesson_league_canonical"] = wiring.get("league_canonical")
     excluded = wiring.get("excluded") or {}
     provenance["lesson_excluded"] = {
         str(key): int(value) for key, value in excluded.items()
     }
+    if status == "ok":
+        # #302 PR-D3: 注入发生时的决策证据——每条注入 lesson 记
+        # id/type/support（metadata ONLY，无 statement、无价格/
+        # 概率材料），镜像 #270 Phase A 的注入侧 provenance 模式。
+        provenance["lesson_refs"] = [
+            {
+                "lesson_id": str(item.get("lesson_id")),
+                "lesson_type": str(item.get("lesson_type")),
+                "support_status": str(item.get("support_status")),
+            }
+            for item in lessons
+        ]
     return provenance
 
 
@@ -361,6 +474,7 @@ def attach_lesson_context(
 
 
 __all__ = [
+    "DOMAIN_INSIGHT_LESSON_FIELDS",
     "INJECTABLE_SUPPORT_STATUSES",
     "LESSON_CONTEXT_NOTE",
     "MARKET_BLIND_LESSON_FIELDS",

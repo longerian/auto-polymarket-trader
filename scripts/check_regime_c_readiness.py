@@ -39,6 +39,11 @@ Checks (each maps to docs/regime-c-promotion-checklist.md):
    means the flag does not participate in the decision identity —
    a contract violation of #272. The preview also lists the frozen
    consumers that the change will trigger re-freeze on.
+7. ``domain_injectable_lessons`` — #302 PR-D3: 至少 1 条 SUPPORTED
+   且过 market-blind 投影的 domain_insight lesson（用户 2026-09-22
+   裁定：domain 注入与统计类同 flag 同批激活，故 domain 证据也是
+   开旗前置条件）。0 条 → PENDING（积累域内证据）；scene/direction
+   词表覆盖只作观察项输出，不作硬门槛。
 
 Usage:
     python scripts/check_regime_c_readiness.py            # repo defaults
@@ -63,8 +68,9 @@ from trader.config import (  # noqa: E402
     load_config,
 )
 
-#: Checklist schema id (additive versioning).
-REGIME_C_READINESS_SCHEMA = "regime_c_readiness/1"
+#: Checklist schema id (additive versioning; /2 adds the #302
+#: PR-D3 domain-side check "domain_injectable_lessons").
+REGIME_C_READINESS_SCHEMA = "regime_c_readiness/2"
 
 #: Exit codes: 0 = promotion ready; 1 = not ready (FAIL/PENDING);
 #: 2 = hard refusal (flag already ON).
@@ -225,7 +231,14 @@ def check_injectable_buckets(
         )
     buckets: dict[str, dict[str, Any]] = {}
     total_injectable = 0
+    domain_entries = 0
     for entry in entries:
+        if entry.get("lesson_type") == "domain_insight":
+            # #302 PR-D3: domain lessons live under their OWN check
+            # (check_domain_injectable) — their scenario league is not
+            # a statistical population, keep the buckets statistical.
+            domain_entries += 1
+            continue
         league = (entry.get("hypothesis") or {}).get("population", {}).get("league")
         bucket_key = resolve_league_query(league) or "league_agnostic"
         bucket = buckets.setdefault(
@@ -251,6 +264,90 @@ def check_injectable_buckets(
         f"可注入 lesson 共 {total_injectable} 条（按 canonical league 分桶）",
         buckets=buckets,
         total_injectable=total_injectable,
+        domain_entries_excluded=domain_entries,
+    )
+
+
+def check_domain_injectable(
+    entries: list[dict[str, Any]] | None,
+) -> dict[str, Any]:
+    """#302 PR-D3: domain-side Regime C condition.
+
+    ≥1 domain_insight lesson that is SUPPORTED, not superseded, and
+    survives the market-blind projection → PASS; 0 → PENDING (域内
+    证据未积累——与统计类同 flag 同批激活，故域内证据是开旗前置
+    条件)。scene/direction 词表覆盖只作观察项（details），不作硬
+    门槛——词表外的 lesson 在 registry ingest 已被 fail-closed 拒绝。
+    词表覆盖口径（#308 review P3-3）：分母/分子只在「可注入候选
+    池」上统计——非 superseded 且 SUPPORTED 的 domain entries。
+    superseded 链祖先是审计痕迹（信息活在链尾），非 SUPPORTED
+    条目按 #302 裁定不注入；把它们计入只会让覆盖率观测值失真
+    （偏低）。
+    """
+    from trader.lessons.injection import project_lesson_market_blind
+    from trader.lessons.spec import DIRECTION_WORDLIST, SCENE_WORDLIST
+
+    if entries is None:
+        return _result(
+            PENDING,
+            "registry 不可读——domain 侧检查跳过（先修复 registry）",
+            reason="skipped_registry_unloadable",
+        )
+    domain_total = 0
+    eligible_total = 0
+    supported_injectable = 0
+    scene_wordlist_hits = 0
+    direction_wordlist_hits = 0
+    for entry in entries:
+        if entry.get("lesson_type") != "domain_insight":
+            continue
+        domain_total += 1
+        if entry.get("superseded_by"):
+            continue
+        if entry.get("support_status") != "supported":
+            continue
+        eligible_total += 1
+        hypothesis = entry.get("hypothesis") or {}
+        scenario = hypothesis.get("scenario") or {}
+        judgement = hypothesis.get("judgement") or {}
+        if scenario.get("scene") in SCENE_WORDLIST:
+            scene_wordlist_hits += 1
+        if judgement.get("direction") in DIRECTION_WORDLIST:
+            direction_wordlist_hits += 1
+        if project_lesson_market_blind(entry) is not None:
+            supported_injectable += 1
+    details = {
+        "domain_entries": domain_total,
+        "supported_injectable": supported_injectable,
+        # 观察项：词表覆盖审计（registry ingest 已 fail-closed，
+        # 这里只做漂移观测，不作门槛）。#308 review P3-3：口径
+        # 只统计可注入候选池（非 superseded 且 SUPPORTED），
+        # 不含 superseded / 非 SUPPORTED 条目。
+        "scene_wordlist_coverage": {
+            "hits": scene_wordlist_hits,
+            "total": eligible_total,
+        },
+        "direction_wordlist_coverage": {
+            "hits": direction_wordlist_hits,
+            "total": eligible_total,
+        },
+    }
+    if supported_injectable == 0:
+        return _result(
+            PENDING,
+            (
+                "无可注入 SUPPORTED domain lesson——domain 注入与统计类"
+                "同批激活（#302 裁定），先积累域内 scenario_cohort 证据"
+            ),
+            **details,
+        )
+    return _result(
+        PASS,
+        (
+            f"SUPPORTED 可注入 domain lesson 共 {supported_injectable} 条"
+            "（词表覆盖为观察项，不作门槛）"
+        ),
+        **details,
     )
 
 
@@ -450,6 +547,9 @@ def build_checklist(
         checks["injectable_lesson_buckets"] = _result(
             PENDING, "flag 已开——后续检查跳过（硬拒绝）", reason="skipped_flag_on"
         )
+        checks["domain_injectable_lessons"] = _result(
+            PENDING, "flag 已开——后续检查跳过（硬拒绝）", reason="skipped_flag_on"
+        )
         checks["delegation_provenance_stamped"] = _result(
             PENDING, "flag 已开——后续检查跳过（硬拒绝）", reason="skipped_flag_on"
         )
@@ -463,6 +563,7 @@ def build_checklist(
         checks["registry_loadable"] = loadable
         checks["registry_chain_healthy"] = chain
         checks["injectable_lesson_buckets"] = check_injectable_buckets(entries)
+        checks["domain_injectable_lessons"] = check_domain_injectable(entries)
         checks["delegation_provenance_stamped"] = check_delegation_provenance(
             runs_dir, now=now
         )
