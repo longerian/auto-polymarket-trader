@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m019-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:6f4219732a2e69f22d38b6235a6d2d8040993c6e71e2b9a108021bcc8960a742",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-the-athletic-match-page-nice-vs-le-mans",
+    "evidence-2-sportsmole-preview-nice-vs-le-mans",
+    "evidence-4-sportsmole-preview-statsultra-ligue-1-forecasts"
+  ],
+  "rationale": "Evidence quality is good: standings/results are cross-verified across ESPN, Wikipedia, and The Athletic; injury/team news is corroborated by multiple preview outlets; quantitative strength ratings (StatsUltra) and pundit consensus are used with appropriate caveats (explicitly labeled qualitative, H2H flagged as stale). Reasoning is internally coherent: the home-first ranking is supported by squad-quality ratings and home advantage, while the explicitly stated contrary case (Nice's goal drought, Le Mans' counterattacking form) justifies keeping draw/away live and the moderate 0.46/0.29/0.25 split with medium confidence. Limitations are honestly disclosed (2-round sample, no xG model, unconfirmed GK/late-signing availability). Minor weaknesses — evidence-0's 'supports: draw' attribution is loosely argued (it supports the drought narrative rather than a draw probability per se), and no fixture-specific model output exists — but these do not undermine the overall soundness. No vetoes were raised and none are warranted. Label: CLEAR, noting the small-sample and no-xG caveats keep confidence below high.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:d2fafdc7-368b-4592-aeca-7891ab80b1a0",
+    "run_id": "d2fafdc7-368b-4592-aeca-7891ab80b1a0",
+    "model": "glm-5.2"
+  }
+}

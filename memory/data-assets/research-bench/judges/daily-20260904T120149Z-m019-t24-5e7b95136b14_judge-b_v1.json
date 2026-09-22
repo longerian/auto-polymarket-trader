@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m019-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:6f4219732a2e69f22d38b6235a6d2d8040993c6e71e2b9a108021bcc8960a742",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-the-athletic-match-page-nice-vs-le-mans",
+    "evidence-2-sportsmole-preview-nice-vs-le-mans",
+    "evidence-4-sportsmole-preview-statsultra-ligue-1-forecasts",
+    "evidence-1-wikipedia-2026-27-ligue-1-espn-standings"
+  ],
+  "rationale": "Evidence quality is solid: standings and season stats are cross-verified across independent reputable sources (The Athletic, Wikipedia/ESPN), injury/team news comes from an established preview outlet corroborated by others, and model-based ratings (StatsUltra) are labeled as such. The reasoning is balanced and self-aware: it weighs Nice's squad-quality prior and home advantage against a genuine contrary case (goal drought, Le Mans' scoring form, both sides' absences), flags stale H2H and tiny 2-round samples as limitations, and honestly notes the absence of xG-based fixture-specific modeling. Probability split (0.46/0.29/0.25) is coherent with the mixed evidence and medium confidence is appropriately calibrated — the 0.46 home share sits slightly above what pundit consensus alone would justify, but is defensible given the strength-rating gap and Le Mans' 5 goals conceded plus GK injury doubts. No schema or market-blind violations detected; ranking order matches the forecast. Residual concerns (no xG model, unconfirmed keeper status, pundit sources like tips.gg given only qualitative weight) cap confidence but do not warrant WATCH. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:23cf8b6a-4758-4532-a97e-42a1c676be4b",
+    "run_id": "23cf8b6a-4758-4532-a97e-42a1c676be4b",
+    "model": "glm-5.2"
+  }
+}

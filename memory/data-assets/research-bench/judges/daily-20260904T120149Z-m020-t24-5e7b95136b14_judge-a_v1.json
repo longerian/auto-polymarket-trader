@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m020-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:39d491d7bb251f7e6a7eba944a6e103c2d2421526cf29833ed6103ca939690b2",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-as-roma-season",
+    "evidence-2-mightytips-preview",
+    "evidence-4-fotmob-match-page",
+    "evidence-6-sports-mole-match-guide"
+  ],
+  "rationale": "The research is broadly sound but not fully CLEAR. Strengths: multiple independent sources converge on Roma's strong form (evidence-0 cross-checked against ESPN standings), home-form data (evidence-1), injury status from an aggregator (evidence-4), and a quantitative model anchor (evidence-6) that roughly matches the researcher's own 0.47/0.27/0.26 split — good calibration discipline. The packet honestly surfaces a strong contrary case (Atalanta's H2H dominance: unbeaten in 4 meetings, one loss in 12 at the Olimpico) and reconciles it explicitly rather than ignoring it. Downgrades to WATCH: (1) an unresolved factual conflict on Roma's opening-round opponents (ESPN vs FotMob) — the aggregate record is consistent but the discrepancy signals imperfect source verification; (2) Atalanta's xG of ~0.68/game rests on a single betting-preview source and is material to the away-side assessment; (3) both samples are only two rounds deep, and the acknowledged weak-opposition caveat on Roma's 8-0 start is plausible but unquantified. None of these rise to VETO — no fabrication, no hindsight leakage, no market-blind violation, and the medium confidence is appropriately conservative for the stated uncertainty — but the single-source xG figure and the opponent-identity conflict are material enough to warrant WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:874ea9dd-c043-4973-bc7a-1ad1ac4483f5",
+    "run_id": "874ea9dd-c043-4973-bc7a-1ad1ac4483f5",
+    "model": "glm-5.2"
+  }
+}

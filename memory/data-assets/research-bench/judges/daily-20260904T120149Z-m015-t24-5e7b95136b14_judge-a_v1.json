@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m015-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:544d3b4c9f013a52ef157bd2b889935956d9f708881612105bb6fd308d1840b6",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-preview-bavarian-football-works",
+    "evidence-1-goal-com-preview-yahoo-sports-predicted-lineups",
+    "evidence-2-bundesliga-com-club-page-espn-standings",
+    "evidence-4-fotmob-the-athletic-injury-report-bulinews"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. The core away-win thesis rests on multiple independent, established outlets (Goal/Bavarian Football Works, Yahoo, bundesliga.com/ESPN, FotMob/The Athletic), with the strongest signals — 12 straight H2H Bayern wins with 21-0 aggregate over the last five, Bayern's 11 goals in 3 competitive matches, and Schalke's depleted squad (Schallenberg suspended, multiple attackers out/doubtful) — corroborated across sources. Contrary evidence (Schalke's 14-match home unbeaten run, Bundesliga 2 best defense, sold-out Veltins return) is explicitly surfaced and correctly discounted as second-tier, untested against top opposition, with home friendly losses noted. Limitations are honestly stated (one-matchday sample, Musiala late call, market-blind with no decision-time prices). The 0.78/0.14/0.08 forecast with 'medium' confidence and 'heavy but not lock-level favorite' framing is a calibrated fit to the evidence; the tiny-sample ESPN xG stats are properly flagged as directional only. No veto triggers, no unsupported claims, no hindsight leakage. Minor deduction: evidence-5's per-match averages inflate Bayern's output by mixing cup fixtures, but this is disclosed and not load-bearing.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b583dedd-af58-4898-adc6-43975975188e",
+    "run_id": "b583dedd-af58-4898-adc6-43975975188e",
+    "model": "glm-5.2"
+  }
+}

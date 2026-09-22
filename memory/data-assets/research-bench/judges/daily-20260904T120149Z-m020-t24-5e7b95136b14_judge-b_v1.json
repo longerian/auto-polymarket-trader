@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m020-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:39d491d7bb251f7e6a7eba944a6e103c2d2421526cf29833ed6103ca939690b2",
+  "label": "CLEAR",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-as-roma-season",
+    "evidence-1-sportsgambler-match-preview",
+    "evidence-6-sports-mole-match-guide"
+  ],
+  "rationale": "The research is internally coherent and methodologically sound. Six evidence items span multiple independent source types (community-maintained encyclopedia cross-checked against ESPN, two distinct preview outlets, aggregated injury data, a proprietary statistical model), with per-item reliability notes that correctly discount low-tier betting sites and treat the model output as one anchor rather than ground truth. The final probability allocation (home 0.47 / draw 0.27 / away 0.26) closely tracks the independent statistical model (47.8/26.6/25.6), indicating the quantitative anchor was not discarded or overriden arbitrarily. Strengths: explicit limitations section (two-round sample depth, weak opposition inflation, xG fragility of Atalanta's perfect start, lineup uncertainty, unverified opponent identities); a substantive contrary_case that identifies the strongest counter-signal (Atalanta's unbeaten last-4 H2H and 1-loss-in-12 at the Olimpico) and explains why current form, home strength, injury asymmetry, and the Gasperini/de Roon angle were weighted more heavily; veto_reasons empty with no evidence of forced conclusions. Weaknesses preventing higher confidence: (a) unresolved contradiction on Roma's opening opponents (ESPN vs FotMob) is acknowledged but not resolved, leaving form-quality partially unverified; (b) the H2H record — the single strongest contrary datum — comes from a single unnamed source and its weight in the final numbers is not explicitly calibrated; (c) xG ~0.68 figure rests on one preview source. None of these rise to a WATCH-level integrity concern: they are disclosed, directionally consistent, and the conclusion remains defensible under reasonable alternative weightings (even leaning on H2H would still leave a close home/draw/away contest consistent with medium confidence). No schema violations, market-blind compliance maintained, cutoff respected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:26ffa145-58fe-4a43-8653-ed9c762aa5dd",
+    "run_id": "26ffa145-58fe-4a43-8653-ed9c762aa5dd",
+    "model": "glm-5.2"
+  }
+}

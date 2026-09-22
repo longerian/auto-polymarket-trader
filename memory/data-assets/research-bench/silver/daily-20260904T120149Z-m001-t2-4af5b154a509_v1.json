@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m001-t2-4af5b154a509",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-tuttofantacalcio",
+      "evidence-1-la-gazzetta-dello-sport",
+      "evidence-2-dazn-news-italia",
+      "evidence-4-yahoo-sports-playmakerstats"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m001-t2-4af5b154a509",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-tuttofantacalcio",
+    "evidence-1-la-gazzetta-dello-sport",
+    "evidence-2-dazn-news-italia",
+    "evidence-4-yahoo-sports-playmakerstats"
+  ],
+  "rationale": "证据质量高且来源可靠：阵容/伤停信息由三家意大利权威源（Tuttofantacalcio、Gazzetta、DAZN Italia）交叉一致确认（双方无停赛、Fiorentina 仅缺 Parisi、Torino 缺 Casadei），时效均在 T-2 内。推理充分：结论 home>draw>away 与市场方向一致且明确降为 medium confidence，理由具体（Fiorentina 状态低谷、Grosso 对 Torino 三战全败、上次交锋 2-2），contrary_case 被正面陈述而非回避，limitations 诚实标注了首发未公布与个别伤情未官方确认。唯一弱点是排名方向与市场完全对齐（aligned），独立增量信息有限，且部分证据（evidence-3 Sports Mole、evidence-5 Viola Nation）仅为佐证性，但这不足以构成 WATCH 级疑点。综合判定 CLEAR。",
+  "packet_digest": "sha256:69d8a05c450cdf4f5573c7c8d0016cb1fc961d11e117a67f0be92b496c7b65d5",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:12936165-93e9-4b50-9dda-bb32bf943edd",
+    "run_id": "12936165-93e9-4b50-9dda-bb32bf943edd",
+    "model": "glm-5.2"
+  }
+}

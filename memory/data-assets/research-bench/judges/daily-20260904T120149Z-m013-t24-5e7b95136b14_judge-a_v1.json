@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m013-t24-5e7b95136b14",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:fb9353f8bf4d167b134da1683e654ff3ae879dbf458cd6335fdc647b413fd8a5",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-forebet",
+    "evidence-2-rg-org",
+    "evidence-3-rg-org",
+    "evidence-5-yahoo-sports-playmakerstats"
+  ],
+  "rationale": "The research presents a coherent, well-sourced case for ranking home > draw > away. Multiple independent sources (Forebet, RG.org, Toffeeweb, Yahoo/Playmakerstats) converge on the same picture: Lens dominant in recent home H2H, league-leading attacking output, Lorient winless and weakened by Dieng's departure. Reasoning quality is good: the conclusion follows from the evidence, key contrary factors (Lens' defensive injury list, Strasbourg collapse, Lorient's defensive organization) are explicitly surfaced in limitations and contrary_case, and the 0.62/0.23/0.15 forecast is a reasonable probabilistic translation rather than overconfident certainty. Confidence is correctly tempered to medium given the two-round sample. No veto triggers. Deductions: (1) all evidence favors the home side in direction, with only the injury note (evidence-3-rg-org) supporting draw — the draw/away legs rest on reasoning rather than direct evidence; (2) sources are largely betting/aggregator outlets rather than primary club or Opta releases, though they are internally consistent; (3) no decision-time market prices were used, so the 'aligned' market_consistency claim is unverifiable from the packet itself; (4) early-season xG figures (evidence-2-rg-org) are noisy at a two-match sample. None of these rise to WATCH-level concern; they are normal epistemic caveats for a T-24 read.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:c2fa6901-dd80-416a-8f48-02d381f737db",
+    "run_id": "c2fa6901-dd80-416a-8f48-02d381f737db",
+    "model": "glm-5.2"
+  }
+}

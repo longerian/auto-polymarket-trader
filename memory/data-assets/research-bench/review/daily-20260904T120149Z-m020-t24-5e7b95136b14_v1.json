@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m020-t24-5e7b95136b14",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0-wikipedia-2026-27-as-roma-season",
+          "evidence-2-mightytips-preview",
+          "evidence-4-fotmob-match-page",
+          "evidence-6-sports-mole-match-guide"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.65,
+        "material_evidence_ids": [
+          "evidence-0-wikipedia-2026-27-as-roma-season",
+          "evidence-1-sportsgambler-match-preview",
+          "evidence-6-sports-mole-match-guide"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "human",
+      "adjudicated_at": "2026-09-21T14:26:03+00:00",
+      "final_label": "WATCH",
+      "method": "user-direct",
+      "authorized": "2026-09-21 Discord #evolve 用户亲自裁定（judge-a WATCH 0.60 vs judge-b CLEAR 0.65 言辞分歧，留用户裁决）",
+      "note": "Roma vs Atalanta（market 3789630）：采纳 judge-a 的严标准——单源 xG≈0.68/场、Roma 开季对手身份 ESPN/FotMob 冲突未解决、两轮弱队样本，单源依赖与源冲突属 material 瑕疵；实际赛果 Roma 主胜（预测命中 0.47 与独立模型 47.8 重合）但结果正确不豁免流程瑕疵，判 WATCH 保留单源依赖观察标本"
+    }
+  }
+]

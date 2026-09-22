@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m001-t2-4af5b154a509",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:69d8a05c450cdf4f5573c7c8d0016cb1fc961d11e117a67f0be92b496c7b65d5",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-tuttofantacalcio",
+    "evidence-1-la-gazzetta-dello-sport",
+    "evidence-2-dazn-news-italia",
+    "evidence-4-yahoo-sports-playmakerstats"
+  ],
+  "rationale": "证据基础扎实：伤停/阵容信息由三家意大利权威源（Tuttofantacalcio、Gazzetta、DAZN）交叉一致，均处于 T-2 至 T-3 时间窗内，时效性好；排名与市场盘口一致（home>draw>away，约 0.48/0.28/0.22）且明确标注为 aligned。推理上有两点值得肯定：(1) 主动纳入反方证据（evidence-4：Grosso 对 Torino 三战全败、上次交锋 2-2、Fiorentina 两连败状态低谷），contrary_case 书写完整诚实；(2) 尽管排名与市场一致，仍因状态与历史反证将 confidence 降为 medium 而非机械给 high，显示出独立校准而非跟盘。局限性披露充分（首发未公布、Kean/Israel 状态未官方确认）。轻微不足：evidence-3（Sports Mole）与 evidence-5（球迷社区源）对方向性判断贡献有限，后者自认非独立战术源，但均未夸大权重；证据整体偏 home 方向与反证单条偏弱略有不平衡，属常见预览结构而非缺陷。综合判断研究质量与推理达标，无虚构迹象、无关键信号遗漏、无 market-blind 违规，给予 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:04cc313e-83ad-4857-9167-ae78d2e8b2d9",
+    "run_id": "04cc313e-83ad-4857-9167-ae78d2e8b2d9",
+    "model": "glm-5.2"
+  }
+}

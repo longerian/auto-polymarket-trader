@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m013-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:fb9353f8bf4d167b134da1683e654ff3ae879dbf458cd6335fdc647b413fd8a5",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-forebet",
+    "evidence-1-forebet",
+    "evidence-2-rg-org",
+    "evidence-3-rg-org",
+    "evidence-5-yahoo-sports-playmakerstats"
+  ],
+  "rationale": "Research is internally consistent and contract-compliant. The home-first ranking is supported by multiple semi-independent evidence threads: early-season table/form (evidence-0, evidence-4), dominant home H2H record (evidence-1), league-leading goals/xG with named top scorer (evidence-2), and Lorient's weakened attack after Dieng's departure (evidence-5). Crucially, the assessment does not ignore contradicting signals: the defensive injury list is explicitly logged (evidence-3) and worked into both the limitations and a genuine contrary_case, and the forecast (0.62/0.23/0.15) is a plausible probability shape rather than an overconfident point call — medium confidence is appropriately calibrated. Weaknesses are minor: sources are mid-reliability (aggregator Forebet, betting-preview RG.org, tertiary Toffeeweb), the form/xG sample is only two rounds, and no decision-time market prices anchor the probabilities. These justify withholding full confidence but not a WATCH flag, as all limitations were self-disclosed and none undermine the reasoning chain. No veto triggers present.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:40a51197-85cd-4e43-8f84-4670784b46f7",
+    "run_id": "40a51197-85cd-4e43-8f84-4670784b46f7",
+    "model": "glm-5.2"
+  }
+}

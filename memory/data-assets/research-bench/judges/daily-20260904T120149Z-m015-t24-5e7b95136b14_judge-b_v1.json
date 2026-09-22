@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260904T120149Z-m015-t24-5e7b95136b14",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:544d3b4c9f013a52ef157bd2b889935956d9f708881612105bb6fd308d1840b6",
+  "label": "CLEAR",
+  "confidence": 0.9,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-preview-bavarian-football-works",
+    "evidence-1-goal-com-preview-yahoo-sports-predicted-lineups",
+    "evidence-2-bundesliga-com-club-page-espn-standings",
+    "evidence-4-fotmob-the-athletic-injury-report-bulinews",
+    "evidence-5-espn-match-page",
+    "evidence-3-fcbayern-com-match-facts"
+  ],
+  "rationale": "Research quality is high and internally coherent. Six distinct evidence items from reputable, mutually corroborating sources (Goal/Bavarian Football Works, Yahoo, bundesliga.com/ESPN, fcbayern.com, FotMob/The Athletic/Bulinews, ESPN match page), each with explicit reliability notes and honest flagging of weaknesses (small one-match xG sample; second-tier home-unbeaten run with noted poor transferability; cup fixtures vs league). The H2H (12 straight wins, 21-0 last five) and current-form asymmetry (11 goals in 3 vs 0-3 opening loss) strongly support the 'away' ranking, and the injury/availability comparison (Schalke missing Schallenberg plus multiple attackers vs Bayern missing coverable Gnabry/Karl with Musiala a late call) reinforces it. The assessment correctly weighs the principal contrary case (hostile Veltins atmosphere, promotion built on defense, Bayern post-cup away slow starts) while explaining why it caps at a draw scenario rather than a home win — consistent with the 0.78/0.14/0.08 forecast, which is aggressive but defensible for a heavy favorite and honestly labeled 'not lock-level'. Limitations section is candid (single-matchday sample, market-blind probability basis, Musiala late call). Ranking, confidence, and evidence directionality are consistent; no schema, sourcing, or reasoning defects found.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d9a3d521-ad83-4068-97a5-1640bccd3952",
+    "run_id": "d9a3d521-ad83-4068-97a5-1640bccd3952",
+    "model": "glm-5.2"
+  }
+}
