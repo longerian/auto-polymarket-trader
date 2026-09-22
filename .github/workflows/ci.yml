@@ -44,6 +44,8 @@ jobs:
           tests/test_packaging.py
           tests/test_replay_capture.py
           -q
+          -n auto
+          --timeout=120
 
   bump-guard:
     name: bump-guard (edge_sized_v2)
@@ -72,5 +74,8 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -e ".[dev]"
-      - name: Full test suite
+      - name: Full test suite (parallel, #307)
+        run: pytest -q -n auto --timeout=120
+      - name: Full test suite (serial, optional regression)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: pytest -q

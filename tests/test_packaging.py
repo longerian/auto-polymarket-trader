@@ -44,6 +44,8 @@ def test_dev_dependencies_are_available_as_installable_extra() -> None:
     assert set(pyproject["project"]["optional-dependencies"]["dev"]) == {
         "pytest>=8.3,<10",
         "pytest-cov>=6,<8",
+        "pytest-timeout>=2.3,<3",
+        "pytest-xdist>=3.6,<4",
         "ruff>=0.9,<1",
     }
 
