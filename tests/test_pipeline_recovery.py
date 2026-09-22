@@ -1475,13 +1475,6 @@ def test_p1_2_v1_paper_baseline_circuit_breaker_fails_closed(
 # R9 round 2: v1-pass frozen context + no-live-gateway paper path
 # ===========================================================================
 
-FRESHNESS = {"max_market_snapshot_age_seconds": 120}
-
-
-def _fresh_config(**overrides):
-    return _config(**FRESHNESS, **overrides)
-
-
 def _paper_service(storage, market):
     """A REAL ExecutionService whose live gateway is a paper-safe
     placeholder — the dual-paper finalize must never need it."""

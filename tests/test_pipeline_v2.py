@@ -385,7 +385,6 @@ def test_tripped_breaker_opens_durable_diagnostic() -> None:
 # R2 review regressions: 4 P0 + 3 P1 fixes
 # ===========================================================================
 
-NOW = datetime(2026, 8, 29, 12, tzinfo=UTC)
 SNAPSHOT_TS = NOW - timedelta(seconds=60)
 
 RESEARCH_R2 = {
@@ -869,7 +868,6 @@ def test_p0_4_executed_drifted_size_fails_closed(tmp_path) -> None:
 # R5 review regressions: blocking-review correctness/SSOT contract
 # ===========================================================================
 
-NOW = datetime(2026, 8, 29, 12, tzinfo=UTC)
 SNAPSHOT_TS = NOW - timedelta(seconds=60)
 
 EVIDENCE = [
