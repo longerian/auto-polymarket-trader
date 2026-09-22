@@ -16,29 +16,29 @@ from pydantic import BaseModel
 from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
-    _parse_timestamp as _parse_ts,
-    t2_fence_root_cause,
-    validate_t2_claim_token,
-    renew_t2_claim_lease,
-    t2_tail_allows_tokenless_finalize,
-    automation_run_id,
-    finalize_auto_execute_t2_tail,
     HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS,
     HEAVY_RESEARCH_MIN_SECONDS,
     HEAVY_RESEARCH_REQUIRED_ACTIONS,
-    requeue_budget_deferred_t2_occurrence,
-    t2_tick_budget,
     T2_DISPATCH_DEFAULT_BATCH,
+    automation_run_id,
     dispatch_due_t2_work,
+    finalize_auto_execute_t2_tail,
     inspect_t2_dispatch_state,
     reconcile_t2_occurrences,
+    renew_t2_claim_lease,
+    requeue_budget_deferred_t2_occurrence,
     t2_directive_usable_until,
-    t2_occurrence_session_action,  # compat re-export
+    t2_fence_root_cause,
     t2_occurrence_outcome,
+    t2_tail_allows_tokenless_finalize,
+    t2_tick_budget,
+    validate_t2_claim_token,
+)
+from trader.automation import (
+    _parse_timestamp as _parse_ts,
 )
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
-from trader.fuse import load_fused_competitions
 from trader.config import load_config
 from trader.daily import (
     BASE_SCAN_HORIZON_HOURS,
@@ -57,6 +57,7 @@ from trader.execution import (
     RemoteSubmissionUnknown,
     SafeOperatorError,
 )
+from trader.fuse import load_fused_competitions
 from trader.models import (
     ExecutionMode,
     FootballMarket,
@@ -70,8 +71,8 @@ from trader.operations import (
     is_retry_later_error,
 )
 from trader.operations_models import (
-    DiagnosticSeverity,
     NON_TERMINAL_T2_REQUIRED_ACTIONS,
+    DiagnosticSeverity,
     WorkflowSource,
 )
 from trader.operations_storage import OperationsStorage
@@ -1013,15 +1014,11 @@ class CodexTraderApp:
 
         from trader.k3_dispatch import (
             T24_DELEGATION_PHASE,
-            task_recovery_used,
-            candidate_has_valid_delegation_receipt,
-            dangling_spawned_tasks,
+            budget_allows_new_delegation,
             delegate_t24_candidate,
             k3_t24_enabled,
-            quarantine_unauthorized_artifact,
-            reconcile_terminal_accounting,
+            task_recovery_used,
             whole_run_budget_remaining,
-            budget_allows_new_delegation,
         )
 
         if not k3_t24_enabled(self.config):
@@ -1368,8 +1365,8 @@ class CodexTraderApp:
         import threading as _threading
 
         from trader.k3_dispatch import (
-            T24InflightRegistry,
             T24_MARKER_DRAIN_TIMEOUT_SECONDS,
+            T24InflightRegistry,
             concurrency_adjusted_remaining,
         )
 
@@ -3374,6 +3371,9 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
                 all_lessons=args.all,
                 now=args.now,
                 file=getattr(args, "file", None),
+                audit=getattr(args, "audit", False),
+                attributions_dir=getattr(args, "attributions_dir", None),
+                trader_db=getattr(args, "trader_db", None),
             )
         except (ValueError, OSError) as exc:
             print(f"{type(exc).__name__}: lessons command rejected", file=sys.stderr)
@@ -3859,14 +3859,17 @@ def _build_parser() -> argparse.ArgumentParser:
     retire.add_argument("--version", required=True)
     lessons = subcommands.add_parser(
         "lessons",
-        help="lesson confidence registry (issue #215; register is the only machine ingest)",
+        help=(
+            "lesson confidence registry (issue #215; register is the "
+            "only machine ingest)"
+        ),
     )
     lessons.add_argument(
         "action",
         nargs="?",
         choices=[
             "validate", "status", "render", "funnel", "scan-drift",
-            "register",
+            "register", "emit-domain-insight",
         ],
         default="status",
     )
@@ -3884,6 +3887,25 @@ def _build_parser() -> argparse.ArgumentParser:
         help="candidate JSON for 'lessons register' (P1-A, #215)",
     )
     lessons.add_argument("--json", action="store_true")
+    lessons.add_argument(
+        "--audit",
+        action="store_true",
+        help="#302 PR-D2: emit-domain-insight dry run (report only, "
+             "no registry writes)",
+    )
+    lessons.add_argument(
+        "--attributions-dir",
+        default=None,
+        help="#302 PR-D2: hindsight attribution zone for "
+             "emit-domain-insight",
+    )
+    lessons.add_argument(
+        "--trader-db",
+        default=None,
+        help="#302 PR-D2: trader.db path (market league metadata); "
+             "default = AUTO_POLYMARKET_DB_PATH override or "
+             "data/trader.db (P2-1, review)",
+    )
     subcommands.add_parser(
         "notify",
         help="send a digest of new fills, settlements, and diagnostics",

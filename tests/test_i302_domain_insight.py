@@ -49,7 +49,7 @@ def _lesson(
     direction: str = "draw_risk_underestimated",
     statement: str = (
         "德甲轮换周：大轮换方 vs 连胜不变阵方，赛前看似均势实则"
-        "方差收窄，平局概率被低估"
+        "方差收窄，平局出现频率系统性偏高"
     ),
     participants: tuple[str, ...] = ("Köln", "Werder Bremen"),
     evidence: tuple[EvidenceChainItem, ...] | None = None,

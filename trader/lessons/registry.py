@@ -21,13 +21,17 @@ projections over events. ``revalidated`` is an event, never a status.
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from trader.lessons.spec import (
+    DomainInsightLesson,
     FreshnessStatus,
     Lesson,
     SupportStatus,
@@ -53,6 +57,11 @@ EVENTS_FILE = "lesson-events.jsonl"
 PROJECTION_FILE = "lessons.json"
 VALIDATIONS_DIRNAME = "validations"
 VIEW_FILE = "lessons-view.md"
+#: P2-3 (PR-D2 review): cross-process exclusive writer lock file
+#: (``fcntl.flock`` — same pattern as ``trader/lifecycle_lock.py``
+#: and the #119 trader.db reservation locks). Never part of the
+#: event log; safe to delete when the registry is at rest.
+REGISTRY_LOCK_FILE = ".registry.lock"
 
 #: P1-A.4 (convergence review): exponential retry backoff for
 #: INCONCLUSIVE validation attempts (source_not_available, …) —
@@ -110,6 +119,47 @@ class LessonRegistry:
         # dereference_lesson_ref / projection call.
         self._events_cache: list[dict[str, Any]] | None = None
         self._events_cache_key: tuple[int, int] | None = None
+        # P2-3 (PR-D2 review): per-instance writer-lock reentrancy
+        # depth (mutators nest: create → append_event → …; the
+        # distiller holds one lock across its read-tail → create →
+        # supersede sequence). Cross-process exclusion is the flock.
+        self._writer_lock_depth: int = 0
+
+    # -- write serialization (P2-3, PR-D2 review) -------------------------
+
+    @contextmanager
+    def writer_lock(self) -> Iterator[None]:
+        """Exclusive cross-process writer lock (``flock``).
+
+        Without it, two overlapping runs (21:40 cron vs manual CLI)
+        could both read the same chain tail and race their
+        create/supersede appends — leaving an un-superseded duplicate
+        holder or a broken sequence. Reentrant within one instance
+        (depth counter) so public mutators can each take the lock
+        while callers already hold it; the flock serializes
+        processes. Readers do NOT take the lock (append-only log +
+        hash chain makes torn tail reads detectable, and the mtime
+        cache re-reads on any append).
+        """
+        if self._writer_lock_depth:
+            self._writer_lock_depth += 1
+            try:
+                yield
+            finally:
+                self._writer_lock_depth -= 1
+            return
+        self.root.mkdir(parents=True, exist_ok=True)
+        lock_fh = (self.root / REGISTRY_LOCK_FILE).open("a+")
+        try:
+            fcntl.flock(lock_fh, fcntl.LOCK_EX)
+            self._writer_lock_depth = 1
+            try:
+                yield
+            finally:
+                self._writer_lock_depth = 0
+                fcntl.flock(lock_fh, fcntl.LOCK_UN)
+        finally:
+            lock_fh.close()
 
     # -- events ------------------------------------------------------------
 
@@ -151,7 +201,13 @@ class LessonRegistry:
         self, event_type: str, *, lesson_id: str, payload: dict[str, Any],
         at: str,
     ) -> dict[str, Any]:
-        """Append one event; the log is only ever appended to."""
+        """Append one event; the log is only ever appended to.
+
+        P2-3 (PR-D2 review): callers must hold :meth:`writer_lock`
+        (every public mutator below acquires it; internal reentrant
+        calls are depth-counted) so check-then-append sequences stay
+        atomic across processes.
+        """
         if event_type not in EVENT_TYPES:
             raise RegistryError(f"unknown event type {event_type!r}")
         events = self._load_events()
@@ -173,42 +229,135 @@ class LessonRegistry:
     # -- lessons -----------------------------------------------------------
 
     def create_lesson(self, lesson: Lesson) -> dict[str, Any]:
-        events = self._load_events()
-        fingerprint = hypothesis_fingerprint(lesson)
-        for event in events:
-            if (
-                event["event_type"] == "lesson_created"
-                and event["payload"]["lesson"]["lesson_id"] == lesson.lesson_id
-            ):
+        with self.writer_lock():
+            events = self._load_events()
+            fingerprint = hypothesis_fingerprint(lesson)
+            for event in events:
+                if (
+                    event["event_type"] == "lesson_created"
+                    and event["payload"]["lesson"]["lesson_id"] == lesson.lesson_id
+                ):
+                    raise RegistryError(
+                        f"lesson {lesson.lesson_id!r} already exists "
+                        "(append-only: never re-create; supersede instead)"
+                    )
+                if (
+                    event["event_type"] == "lesson_created"
+                    and event["payload"].get("hypothesis_fingerprint") == fingerprint
+                ):
+                    # P2-5 (review): structural dedup — the same frozen
+                    # hypothesis cannot re-enter under a fresh lesson_id
+                    # (that would silently dilute the BH-FDR batch).
+                    # Supersede explicitly instead.
+                    raise RegistryError(
+                        f"lesson {lesson.lesson_id!r} duplicates the frozen "
+                        f"hypothesis of existing lesson "
+                        f"{event['payload']['lesson']['lesson_id']!r} "
+                        "(same hypothesis_fingerprint; supersede explicitly "
+                        "instead of re-registering)"
+                    )
+            payload = {
+                "lesson": json.loads(lesson.model_dump_json()),
+                "hypothesis_fingerprint": fingerprint,
+            }
+            return self.append_event(
+                "lesson_created",
+                lesson_id=lesson.lesson_id,
+                payload=payload,
+                at=lesson.created_at,
+            )
+
+    def create_domain_insight_lesson(
+        self, lesson: DomainInsightLesson
+    ) -> dict[str, Any]:
+        """#302 PR-D2: the ONLY machine ingest for domain_insight
+        lessons (mirror of :meth:`create_lesson`, same append-only /
+        hash-chain / structural-dedup guarantees).
+
+        Same-fingerprint dedup is relaxed in exactly ONE case: the
+        candidate carries ``supersedes`` pointing at a chain holder
+        of that fingerprint — the #269 growth-continuation contract
+        (a new generation is a NEW lesson, never an in-place
+        rewrite). The distiller only issues such candidates on real
+        evidence growth; this method enforces the structural
+        preconditions fail-closed — including (P3-3, PR-D2 review)
+        that the ``supersedes`` target is the CURRENT chain tail,
+        not an already-superseded historical holder.
+        """
+        from trader.lessons.spec import domain_insight_fingerprint
+
+        # P3-A (R2 review 5770445455): inline wordlist contract
+        # validation — the registry is the ONLY machine ingest, so
+        # contract enforcement must live HERE, not only in the
+        # distiller (future direct writers cannot bypass the
+        # fail-closed wordlists / market-blind checks).
+        from trader.lessons.validators import (
+            domain_insight_contract_violation,
+        )
+
+        with self.writer_lock():
+            violation = domain_insight_contract_violation(lesson)
+            if violation is not None:
                 raise RegistryError(
-                    f"lesson {lesson.lesson_id!r} already exists "
-                    "(append-only: never re-create; supersede instead)"
+                    f"domain_insight contract violation: {violation}"
                 )
-            if (
-                event["event_type"] == "lesson_created"
-                and event["payload"].get("hypothesis_fingerprint") == fingerprint
-            ):
-                # P2-5 (review): structural dedup — the same frozen
-                # hypothesis cannot re-enter under a fresh lesson_id
-                # (that would silently dilute the BH-FDR batch).
-                # Supersede explicitly instead.
+            events = self._load_events()
+            fingerprint = domain_insight_fingerprint(lesson)
+            same_fingerprint_holders: set[str] = set()
+            for event in events:
+                if event["event_type"] != "lesson_created":
+                    continue
+                if (
+                    event["payload"].get("hypothesis_fingerprint") == fingerprint
+                ):
+                    same_fingerprint_holders.add(
+                        event["payload"]["lesson"]["lesson_id"]
+                    )
+            superseded_ids = {
+                e["lesson_id"]
+                for e in events
+                if e["event_type"] == "lesson_superseded"
+            }
+            for event in events:
+                if event["event_type"] != "lesson_created":
+                    continue
+                existing_id = event["payload"]["lesson"]["lesson_id"]
+                if existing_id == lesson.lesson_id:
+                    raise RegistryError(
+                        f"lesson {lesson.lesson_id!r} already exists "
+                        "(append-only: never re-create; supersede instead)"
+                    )
+                if existing_id not in same_fingerprint_holders:
+                    continue
+                # explicit #269 chain continuation: the candidate
+                # supersedes a member of this fingerprint's chain —
+                # and (P3-3) that member must STILL be the live tail,
+                # never an already-superseded historical generation.
+                if lesson.supersedes in same_fingerprint_holders:
+                    if lesson.supersedes in superseded_ids:
+                        raise RegistryError(
+                            f"lesson {lesson.lesson_id!r} supersedes "
+                            f"{lesson.supersedes!r}, which is already "
+                            "superseded — continuation must target the "
+                            "CURRENT chain tail"
+                        )
+                    continue
                 raise RegistryError(
                     f"lesson {lesson.lesson_id!r} duplicates the frozen "
-                    f"hypothesis of existing lesson "
-                    f"{event['payload']['lesson']['lesson_id']!r} "
-                    "(same hypothesis_fingerprint; supersede explicitly "
-                    "instead of re-registering)"
+                    f"hypothesis of existing lesson {existing_id!r} "
+                    "(same fingerprint; supersede explicitly instead of "
+                    "re-registering)"
                 )
-        payload = {
-            "lesson": json.loads(lesson.model_dump_json()),
-            "hypothesis_fingerprint": fingerprint,
-        }
-        return self.append_event(
-            "lesson_created",
-            lesson_id=lesson.lesson_id,
-            payload=payload,
-            at=lesson.created_at,
-        )
+            payload = {
+                "lesson": json.loads(lesson.model_dump_json()),
+                "hypothesis_fingerprint": fingerprint,
+            }
+            return self.append_event(
+                "lesson_created",
+                lesson_id=lesson.lesson_id,
+                payload=payload,
+                at=lesson.created_at,
+            )
 
     def next_validation_id(self, lesson_id: str) -> str:
         n = len(
@@ -230,89 +379,91 @@ class LessonRegistry:
         previously-supported-then-stale lesson re-validates SUPPORTED
         — revalidation is an EVENT, not a status, #215 §6).
         """
-        artifact = dict(artifact)
-        artifact["validation_hash"] = validation_artifact_hash(artifact)
-        lesson_id = artifact["lesson_id"]
-        vdir = self.validations_dir / lesson_id
-        vdir.mkdir(parents=True, exist_ok=True)
-        vpath = vdir / f"{artifact['validation_id']}.json"
-        if vpath.exists():
-            raise RegistryError(
-                f"validation artifact {vpath} already exists "
-                "(immutable evidence, fail-closed)"
-            )
-        vpath.write_text(
-            _canonical(artifact) + "\n", encoding="utf-8"
-        )
-        events = self._load_events()
-        prior_support = self._support_from_events(events, lesson_id)
-        prior_freshness = self._freshness_from_events(events, lesson_id)
-        at = artifact["computed_at"]
-        self.append_event(
-            "validation_completed",
-            lesson_id=lesson_id,
-            payload={
-                "validation_id": artifact["validation_id"],
-                "validation_hash": artifact["validation_hash"],
-                "gate": artifact["gate"],
-                "batch_id": artifact.get("batch_id"),
-                "q_value": artifact["stats"].get("q_value"),
-                # P1-A.4 (convergence review): record the machine
-                # reason so the projection can schedule
-                # retry/backoff (next_retry_at) for inconclusive /
-                # source_not_available attempts.
-                "reason": (
-                    artifact.get("stats", {}).get("reason")
-                    or (artifact.get("gate_reasons") or [None])[0]
-                ),
-            },
-            at=at,
-        )
-        gate = artifact["gate"]
-        if gate == "SUPPORTED":
-            if prior_support == "supported" and prior_freshness == "stale":
-                self.append_event(
-                    "lesson_revalidated", lesson_id=lesson_id, payload={}, at=at
+        with self.writer_lock():
+            artifact = dict(artifact)
+            artifact["validation_hash"] = validation_artifact_hash(artifact)
+            lesson_id = artifact["lesson_id"]
+            vdir = self.validations_dir / lesson_id
+            vdir.mkdir(parents=True, exist_ok=True)
+            vpath = vdir / f"{artifact['validation_id']}.json"
+            if vpath.exists():
+                raise RegistryError(
+                    f"validation artifact {vpath} already exists "
+                    "(immutable evidence, fail-closed)"
                 )
-            else:
+            vpath.write_text(
+                _canonical(artifact) + "\n", encoding="utf-8"
+            )
+            events = self._load_events()
+            prior_support = self._support_from_events(events, lesson_id)
+            prior_freshness = self._freshness_from_events(events, lesson_id)
+            at = artifact["computed_at"]
+            self.append_event(
+                "validation_completed",
+                lesson_id=lesson_id,
+                payload={
+                    "validation_id": artifact["validation_id"],
+                    "validation_hash": artifact["validation_hash"],
+                    "gate": artifact["gate"],
+                    "batch_id": artifact.get("batch_id"),
+                    "q_value": artifact["stats"].get("q_value"),
+                    # P1-A.4 (convergence review): record the machine
+                    # reason so the projection can schedule
+                    # retry/backoff (next_retry_at) for inconclusive /
+                    # source_not_available attempts.
+                    "reason": (
+                        artifact.get("stats", {}).get("reason")
+                        or (artifact.get("gate_reasons") or [None])[0]
+                    ),
+                },
+                at=at,
+            )
+            gate = artifact["gate"]
+            if gate == "SUPPORTED":
+                if prior_support == "supported" and prior_freshness == "stale":
+                    self.append_event(
+                        "lesson_revalidated", lesson_id=lesson_id, payload={}, at=at
+                    )
+                else:
+                    self.append_event(
+                        "lesson_supported",
+                        lesson_id=lesson_id,
+                        payload={"validation_id": artifact["validation_id"]},
+                        at=at,
+                    )
+            elif gate == "REFUTED":
                 self.append_event(
-                    "lesson_supported",
+                    "lesson_refuted",
                     lesson_id=lesson_id,
                     payload={"validation_id": artifact["validation_id"]},
                     at=at,
                 )
-        elif gate == "REFUTED":
-            self.append_event(
-                "lesson_refuted",
-                lesson_id=lesson_id,
-                payload={"validation_id": artifact["validation_id"]},
-                at=at,
-            )
-        elif artifact.get("stats", {}).get("reason") == "source_not_available":
-            # P2-2 (review): a missing data source is NOT evidence
-            # against the lesson. Revalidation that cannot even read
-            # its data must leave the prior support state untouched
-            # (only the validation_completed event above is recorded).
-            pass
-        else:
-            self.append_event(
-                "lesson_inconclusive",
-                lesson_id=lesson_id,
-                payload={"validation_id": artifact["validation_id"]},
-                at=at,
-            )
-        self.rebuild_projection()
-        return artifact
+            elif artifact.get("stats", {}).get("reason") == "source_not_available":
+                # P2-2 (review): a missing data source is NOT evidence
+                # against the lesson. Revalidation that cannot even read
+                # its data must leave the prior support state untouched
+                # (only the validation_completed event above is recorded).
+                pass
+            else:
+                self.append_event(
+                    "lesson_inconclusive",
+                    lesson_id=lesson_id,
+                    payload={"validation_id": artifact["validation_id"]},
+                    at=at,
+                )
+            self.rebuild_projection()
+            return artifact
 
     def mark_stale(
         self, lesson_id: str, *, reason: str, evidence: dict[str, Any],
         at: str,
     ) -> dict[str, Any]:
-        return self.append_event(
-            "lesson_marked_stale",
-            lesson_id=lesson_id,
-            payload={"reason": reason, "evidence": evidence},
-            at=at,
+        with self.writer_lock():
+            return self.append_event(
+                "lesson_marked_stale",
+                lesson_id=lesson_id,
+                payload={"reason": reason, "evidence": evidence},
+                at=at,
         )
 
     def supersede_lesson(
@@ -342,39 +493,40 @@ class LessonRegistry:
           caller must re-read the log and see the existing chain
           before deciding to supersede again).
         """
-        if lesson_id == superseded_by:
-            raise RegistryError("a lesson cannot supersede itself")
-        events = self._load_events()
-        known = {
-            e["lesson_id"]
-            for e in events
-            if e["event_type"] == "lesson_created"
-        }
-        for lid in (lesson_id, superseded_by):
-            if lid not in known:
-                raise RegistryError(f"unknown lesson {lid!r} (create first)")
-        for event in events:
-            if (
-                event["event_type"] == "lesson_superseded"
-                and event["lesson_id"] == lesson_id
-            ):
-                raise RegistryError(
-                    f"lesson {lesson_id!r} is already superseded by "
-                    f"{event['payload']['superseded_by']!r} — never "
-                    "supersede twice; supersede the chain tail instead"
-                )
-        event = self.append_event(
-            "lesson_superseded",
-            lesson_id=lesson_id,
-            payload={
-                "superseded_by": superseded_by,
-                "reason": reason,
-                "evidence": evidence,
-            },
-            at=at,
-        )
-        self.rebuild_projection()
-        return event
+        with self.writer_lock():
+            if lesson_id == superseded_by:
+                raise RegistryError("a lesson cannot supersede itself")
+            events = self._load_events()
+            known = {
+                e["lesson_id"]
+                for e in events
+                if e["event_type"] == "lesson_created"
+            }
+            for lid in (lesson_id, superseded_by):
+                if lid not in known:
+                    raise RegistryError(f"unknown lesson {lid!r} (create first)")
+            for event in events:
+                if (
+                    event["event_type"] == "lesson_superseded"
+                    and event["lesson_id"] == lesson_id
+                ):
+                    raise RegistryError(
+                        f"lesson {lesson_id!r} is already superseded by "
+                        f"{event['payload']['superseded_by']!r} — never "
+                        "supersede twice; supersede the chain tail instead"
+                    )
+            event = self.append_event(
+                "lesson_superseded",
+                lesson_id=lesson_id,
+                payload={
+                    "superseded_by": superseded_by,
+                    "reason": reason,
+                    "evidence": evidence,
+                },
+                at=at,
+            )
+            self.rebuild_projection()
+            return event
 
     # -- projection --------------------------------------------------------
 
@@ -497,9 +649,18 @@ class LessonRegistry:
             entry["last_supporting_validation"] = supporting
             valid_until = None
             if supporting is not None:
-                days = entry.get("hypothesis", {}).get(
-                    "revalidate_every_days", 365
-                )
+                hyp = entry.get("hypothesis", {})
+                days = hyp.get("revalidate_every_days")
+                if days is None:
+                    # #302 domain_insight nests the revalidation TTL
+                    # inside ``hypothesis.validation`` (P2-4, review:
+                    # without this fallback the 365d statistical
+                    # default applied and domain chains NEVER expired
+                    # — so the revalidation hook had nothing to do).
+                    days = (hyp.get("validation") or {}).get(
+                        "revalidate_every_days"
+                    )
+                days = days if days is not None else 365
                 valid_until = (
                     _parse_ts(supporting["completed_at"]) + timedelta(days=days)
                 ).isoformat()
@@ -551,12 +712,13 @@ class LessonRegistry:
 
     def rebuild_projection(self, *, now: str | None = None) -> dict[str, Any]:
         """Rebuild ``lessons.json`` from the event log (SSOT → view)."""
-        projection = self._build_projection(self._load_events(), now=now)
-        self.root.mkdir(parents=True, exist_ok=True)
-        self.projection_path.write_text(
-            _canonical(projection) + "\n", encoding="utf-8"
-        )
-        return projection
+        with self.writer_lock():
+            projection = self._build_projection(self._load_events(), now=now)
+            self.root.mkdir(parents=True, exist_ok=True)
+            self.projection_path.write_text(
+                _canonical(projection) + "\n", encoding="utf-8"
+            )
+            return projection
 
     def projection(self, *, now: str | None = None) -> dict[str, Any]:
         """Current projection, ALWAYS rebuilt in memory from the SSOT.

@@ -122,6 +122,12 @@ def project_lesson_market_blind(entry: dict[str, Any]) -> dict[str, Any] | None:
     support = entry.get("support_status")
     if support not in INJECTABLE_SUPPORT_STATUSES:
         return None
+    # #302 PR-D2 (review P1-2): domain_insight entries have no
+    # top-level statement — and D2 output has no downstream
+    # consumer by design (D3 will own injection semantics), so the
+    # #253 channel skips them instead of injecting an empty stem.
+    if entry.get("lesson_type") == "domain_insight":
+        return None
     hypothesis = entry.get("hypothesis") or {}
     population = hypothesis.get("population") or {}
     statement = str(entry.get("statement") or "")
