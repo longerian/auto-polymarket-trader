@@ -278,6 +278,12 @@ def test_retry_attempt_dir_binds_sidecar_under_manifest_run_id(
     )
     # the capture lineage/run key is the manifest run id, NOT the
     # attempt-dir fingerprint (the #304 regression)
+    # NOTE: this also documents the lineage-key MIGRATION — pre-#305
+    # retry path wrote lineage entries keyed by the input fingerprint
+    # (see P2 in PR review); two historical PAPER orders from the 9/20
+    # run carry fingerprint keys. Both markets are settled and cannot
+    # re-finalize, so the mismatch is dormant; new writes always use
+    # manifest run id.
     assert run_id in manifest_json.get("run_id", "")
     assert ATTEMPT_FINGERPRINT not in manifest_json.get("run_id", "")
     # envelope sidecar actually bound (the missing_envelope half of #304)
