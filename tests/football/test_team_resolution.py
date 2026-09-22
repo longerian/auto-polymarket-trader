@@ -1,4 +1,7 @@
-"""Issue #126 — T-24 candidate team-name resolution regression.
+"""Canonical football T-24 candidate team-name resolution tests (#126).
+
+Merged from the per-issue file ``test_i126_t24_team_name_resolution.py``
+(all scenarios preserved).
 
 The 2026-09-12 20:00 T-24 run went 8/8 ``fixture_unresolved``
 because ``resolve_fixture_for_candidate`` naive-slugged Polymarket

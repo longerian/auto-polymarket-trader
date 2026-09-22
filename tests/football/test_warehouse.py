@@ -1,4 +1,7 @@
-"""Issue #126 Phase A (per #138 Stage 2): warehouse / identity tests.
+"""Canonical football warehouse / identity tests (#126 Phase A, per #138 Stage 2).
+
+Merged from the per-issue file ``test_i126_phasea_football_warehouse.py``
+(all scenarios preserved).
 
 Hermetic — tmp_path SQLite files only, no network, no live DB, no
 trader.db access. Locks:
@@ -53,7 +56,7 @@ FX = canonical_fixture_id(
 
 @pytest.fixture()
 def repo_git_root() -> Path:
-    return Path(__file__).resolve().parents[1]
+    return Path(__file__).resolve().parents[2]
 
 
 def _wh(tmp_path: Path) -> FootballWarehouse:

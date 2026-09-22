@@ -1,4 +1,7 @@
-"""Issue #126 Phase A (per #138 Stage 2): snapshot contract tests.
+"""Canonical football snapshot contract tests (#126 Phase A, per #138 Stage 2).
+
+Merged from the per-issue file ``test_i126_phasea_football_snapshot.py``
+(all scenarios preserved).
 
 Hermetic, deterministic — no network, no provider keys, no real data,
 no live DB. Locks the #138 Stage 2 Done Gate:

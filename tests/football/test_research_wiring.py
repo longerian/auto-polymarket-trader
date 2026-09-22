@@ -1,4 +1,9 @@
-"""Issue #126 Phase D (second slice): wire FootballFeatureSnapshotV1
+"""Canonical football research-wiring tests (#126 Phase D, second slice).
+
+Merged from the per-issue file ``test_i126_phased_research_wiring.py``
+(all scenarios preserved).
+
+Wire FootballFeatureSnapshotV1
 into the T-24 research delegation inputs behind a default-OFF flag.
 
 Hermetic, deterministic — no network, no provider keys, no live DB.

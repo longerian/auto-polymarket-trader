@@ -1,4 +1,7 @@
-"""Issue #126 Phase D prerequisite: future-fixtures feed tests (hermetic).
+"""Canonical football fixtures-feed ingestion tests (#126 Phase D prerequisite).
+
+Merged from the per-issue file ``test_i126_future_fixtures_feed.py``
+(all scenarios preserved).
 
 Locks for the ``football-data-fixtures`` provider adapter
 (:mod:`trader.football.providers.football_data_fixtures`):
@@ -19,13 +22,11 @@ Locks for the ``football-data-fixtures`` provider adapter
 from __future__ import annotations
 
 import sqlite3
-import sys
 from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import football_ingest  # noqa: E402
+from scripts import football_ingest
 
 from trader.football.identity import canonical_fixture_id
 from trader.football.warehouse import (
