@@ -27,7 +27,7 @@ import json
 from datetime import timedelta
 from decimal import Decimal
 
-from test_issue110_r7_crashcloseout import (
+from test_pipeline_recovery import (
     NOW,
     RESEARCH_V2,
     _FakePublic,
