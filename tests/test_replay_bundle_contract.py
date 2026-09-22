@@ -8,6 +8,12 @@ import threading
 from pathlib import Path
 
 import pytest
+from test_replay_capture import (  # noqa: E402
+    BREAKER_GATE_STATE,
+    GATE_STATE,
+    _full_capture,
+    _store,
+)
 
 from trader.football.snapshot import (
     FootballFeatureSnapshotV1,
@@ -15,12 +21,6 @@ from trader.football.snapshot import (
 )
 from trader.football.snapshot import (
     canonical_json as football_canonical_json,
-)
-from test_replay_capture import (  # noqa: E402
-    BREAKER_GATE_STATE,
-    GATE_STATE,
-    _full_capture,
-    _store,
 )
 from trader.replay.contract import (
     BundleConflictError,
@@ -1538,56 +1538,6 @@ def test_crash_orphan_with_extra_files_fails_closed_before_publish(
 # malformed shape. Merged from test_pr236_prc3_regressions.py; the
 # GATE_STATE fixtures are shared via test_replay_capture.
 # ===========================================================================
-
-
-GATE_STATE = {
-    "schema_version": 1,
-    "stage": "post_gate",
-    "gate_consumed": True,
-    "commitment_recovery": False,
-    "orders_today": 0,
-    "circuit_breaker": {"ok": True, "generation": "edge_sized_v2"},
-    "risk_caps": {
-        "per_market_cap_usd": "10",
-        "daily_originated_cap_usd": "50",
-        "unresolved_cap_usd": "100",
-    },
-    "risk_decision": {"ok": True, "reasons": []},
-    "risk_exposure": {
-        "market_used": "0",
-        "daily_used": "0",
-        "unresolved_used": "0",
-    },
-}
-
-
-BREAKER_GATE_STATE = {
-    "schema_version": 1,
-    "stage": "breaker_blocked",
-    "gate_consumed": True,
-    "commitment_recovery": False,
-    "orders_today": 250,
-    "circuit_breaker": {
-        "ok": False,
-        "reason": "order circuit breaker tripped",
-        "generation": "edge_sized_v2",
-    },
-    "risk_caps": {
-        "per_market_cap_usd": "10",
-        "daily_originated_cap_usd": "50",
-        "unresolved_cap_usd": "100",
-    },
-    "risk_not_run_due_to_breaker": True,
-    "selected_outcome": "home",
-    "net_edge": "0.02",
-    "equity": "1000",
-    "sized_order": {
-        "size": "10",
-        "max_loss": "4",
-        "p_trade": "0.55",
-        "entry_cost": "0.45",
-    },
-}
 
 
 class TestGateStateContract:

@@ -37,9 +37,9 @@ from trader.replay.contract import (
     validate_gate_state_payload,
 )
 from trader.replay.pipeline_hooks import (
+    CONFLICT_MARKER_NAME,
     RAW_EXCERPT_BYTES,
     RAW_RESPONSE_MAX_BYTES,
-    CONFLICT_MARKER_NAME,
     CaptureJournalError,
     DispatchCaptureConflictError,
     capture_v2_decision_bundle,
@@ -2719,7 +2719,9 @@ class TestJournalReaderSharedLock:
 
         def _writer() -> None:
             try:
-                record_capture_failure(**_journal_kwargs(runs, detail="pending-write-detail"))
+                record_capture_failure(
+                **_journal_kwargs(runs, detail="pending-write-detail")
+            )
             except Exception as exc:  # pragma: no cover
                 writer_error.append(exc)
 
@@ -2782,7 +2784,9 @@ class TestJournalReaderSharedLock:
         monkeypatch.setattr(ph, "_journal_append_lock", _pausing_lock)
 
         writer_t = threading.Thread(
-            target=lambda: record_capture_failure(**_journal_kwargs(runs, detail="pending-write-detail"))
+            target=lambda: record_capture_failure(
+                **_journal_kwargs(runs, detail="pending-write-detail")
+            )
         )
         writer_t.start()
         assert before_create.wait(10)
@@ -2901,7 +2905,6 @@ class TestJournalReadIsPure:
         finally:
             lock.chmod(0o644)  # restore for tmp cleanup
         # and the open flags are exactly read-only + nofollow
-        real_open = _os.open
         seen: list[int] = []
 
         import trader.replay.pipeline_hooks as _ph

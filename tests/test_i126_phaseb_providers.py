@@ -24,8 +24,8 @@ from pathlib import Path
 
 import pytest
 
-from trader.football.identity import canonical_fixture_id
 from scripts.football_ingest import resolve_raw_root
+from trader.football.identity import canonical_fixture_id
 from trader.football.providers import (
     FOOTBALL_DATA_DIVISIONS,
     ProviderDataError,
@@ -805,9 +805,6 @@ class TestP01Timezones:
         ), report.skipped
 
     def test_parse_date_two_digit_year(self):
-        from trader.football.providers.football_data import (
-            _parse_date,
-        )
 
         assert _parse_date("17/08/25") == (2025, 8, 17)
         assert _parse_date("17/08/2025") == (2025, 8, 17)
@@ -994,9 +991,6 @@ class TestP03ClubElo:
         weather = _pit_two_point_payload(
             "2026-09-01T12:00", "2026-09-01T15:00"
         )
-        from trader.football.providers.open_meteo import (
-            forecast_date_window,
-        )
         start, end = forecast_date_window("2026-09-01T15:00:00+00:00")
         fetch = _fetch_ok(
             {
@@ -1082,7 +1076,7 @@ class TestP04ArchiveCrossRunId:
     def test_drift_under_immutable_audit_key_fails_closed(self, wh, tmp_path):
         fx = self._seed(wh)
         cutoff = "2026-03-14T12:00:00+00:00"
-        first = build_and_persist_snapshot(
+        build_and_persist_snapshot(
             wh, fx, cutoff,
             runs_dir=tmp_path / "runs", run_id="run-alpha",
         )
@@ -1132,7 +1126,6 @@ class TestP11ByteExactHash:
 
 class TestP12RawDirDefault:
     def test_explicit_flag_wins(self):
-        from scripts.football_ingest import resolve_raw_root
 
         assert (
             resolve_raw_root("/tmp/x/football.db", "/custom/raw")
@@ -1140,7 +1133,6 @@ class TestP12RawDirDefault:
         )
 
     def test_default_derived_from_db_parent(self):
-        from scripts.football_ingest import resolve_raw_root
 
         assert (
             resolve_raw_root("/tmp/smoke/football.db")

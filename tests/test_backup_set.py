@@ -1276,7 +1276,9 @@ class TestBackupSchemaVersionAware:
             "schema_version"
         ] == "backup-set/v2"
 
-    def test_v3_missing_labels_tree_rejected(self, tmp_path: Path, fake_repo: Path) -> None:
+    def test_v3_missing_labels_tree_rejected(
+        self, tmp_path: Path, fake_repo: Path
+    ) -> None:
         """v3 manifests MUST carry the labels tree — removing it
         (digest honestly recomputed) is a required-tree-set mismatch."""
         result = prb.build_backup_set(
@@ -1296,7 +1298,9 @@ class TestBackupSchemaVersionAware:
         ):
             prb.verify_backup_set(result.backup_set_dir)
 
-    def test_v2_with_labels_tree_rejected(self, tmp_path: Path, fake_repo: Path) -> None:
+    def test_v2_with_labels_tree_rejected(
+        self, tmp_path: Path, fake_repo: Path
+    ) -> None:
         """v2's required set is FROZEN — a v2 manifest that carries
         the labels tree is also a mismatch (exact-set semantics)."""
         result = prb.build_backup_set(
