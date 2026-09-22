@@ -49,15 +49,23 @@ def run_lessons_command(
     )
     if action == "emit-domain-insight":
         # #302 PR-D2: bounded distill entry point for the (future,
-        # user-adjudicated) 21:40 cron. ``--audit`` is the read-only
-        # dry run (same counters, zero registry writes).
+        # user-adjudicated) 21:40 cron. ``--audit`` mirrors the full
+        # pipeline with ZERO REGISTRY WRITES; drops still journal to
+        # logs/operation-failures.log (P3-2, review — observability
+        # contract, not a fully read-only dry run).
         from pathlib import Path as _P
+
+        from trader.lessons.domain_distiller import default_trader_db
 
         return emit_v2_domain_insight_lessons(
             registry_root,
             _P(ledgers_db) if ledgers_db else default_ledgers_db(),
             attributions_dir=attributions_dir or default_attributions_dir(),
-            trader_db=trader_db,
+            # P2-1 (review): default the trader db through the #119
+            # resolver instead of silently dropping every case on a
+            # missing flag; an absent default fails explicitly with
+            # the ``trader_db_unavailable`` drop reason.
+            trader_db=trader_db or default_trader_db(),
             football_db=football_db,
             as_of=now,
             audit=audit,

@@ -1262,9 +1262,21 @@ def domain_insight_contract_violation(
         return f"invalid_spec:league_outside_domain:{h.scenario.league}"
     if not h.evidence_chain:
         return "invalid_spec:evidence_chain_empty"
+    # P0 (review 5769882915): duplicate market_ids inside one chain
+    # would inflate the cohort n without statistical strength —
+    # fail-closed here too (the distiller drops earlier with
+    # ``evidence_chain_duplicate_market``; this is the registry-side
+    # defense in depth for direct machine ingest).
+    seen_markets: set[str] = set()
     for item in h.evidence_chain:
         if not item.market_id:
             return "invalid_spec:evidence_chain_missing_market_id"
+        if item.market_id in seen_markets:
+            return (
+                "invalid_spec:evidence_chain_duplicate_market:"
+                f"{item.market_id}"
+            )
+        seen_markets.add(item.market_id)
         if not item.pre_match_claim_ref:
             return "invalid_spec:evidence_chain_missing_pre_match_claim_ref"
         if not item.post_match_claim_ref:

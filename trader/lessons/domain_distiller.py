@@ -26,13 +26,18 @@ enforced by :func:`trader.delegation.validate_hindsight_attribution`):
      and must match verbatim; ``source_reliability`` must equal
      the deterministic strongest-source mapping of the
      attribution's ``post_match_source_type`` items;
+   - evidence_chain ``market_id`` UNIQUENESS (P0, review
+     5769882915): the same frozen item duplicated N times inflates
+     the cohort n — duplicates are dropped
+     (``evidence_chain_duplicate_market``), never counted;
    - registry entry is idempotent: same fingerprint + no new
-     evidence markets → clean skip; new evidence markets → #269
-     supersede chain (new generation lesson + ``lesson_superseded``
-     event, evidence_chain merged append-only, cohort support
-     recomputed via ``evaluate_scenario_cohort_gate``). Cohort
-     hit-rate shifts ≥ ``SUPERSEDE_DELTA`` alone (no new markets)
-     also re-chain, mirroring hindsight_v2.
+    evidence markets → clean skip; new evidence markets → #269
+    supersede chain (new generation lesson + ``lesson_superseded``
+    event, evidence_chain merged append-only, cohort support
+    recomputed via ``evaluate_scenario_cohort_gate``). Re-chaining
+    requires REAL evidence growth (new markets); cohort drift on
+    an existing chain is handled by the revalidation hook below,
+    not by re-chaining.
 
 Any per-item failure → ``journal_domain_insight_drop`` (append to
 ``logs/operation-failures.log``, never raises) + counted drop; the
@@ -50,8 +55,29 @@ attribution text). No new data ingest, zero changes to the
 injection / research-prompt paths (D2 output has no downstream
 consumer yet — direct ON, no flag, no shadow).
 
-``--audit`` mode is a read-only dry run: same pipeline, same
-reports/counters, zero registry writes.
+``--audit`` mode: same pipeline, same reports/counters, ZERO
+REGISTRY WRITES (P3-2, review: it is not a fully read-only dry
+run — drops still journal to ``logs/operation-failures.log`` by
+design, the observability contract of the fail-open path).
+
+Budget/consumption (P2-2, review): the attribution zone is
+DRAINED via a consumption watermark persisted next to the
+registry (``domain-distill-state.json``). A case that reached a
+terminal outcome (lesson created / chain continued / idempotent
+skip / LLM ``reject``) is never re-spawned on later runs — it
+neither occupies the per-run case budget nor burns a specialist
+call. Transient failures (LLM call failed / unparseable /
+schema-invalid output) stay unconsumed and retry next run.
+Candidates are ordered newest-attribution-first so fresh
+attributions are never starved by legacy files.
+
+Revalidation (P2-4, review): SUPPORTED domain lessons are
+re-adjudicated here (validate_all skips domain_insight by
+design). At the top of every run, every stale/expired
+non-superseded SUPPORTED domain lesson gets its scenario_cohort
+gate RECOMPUTED from the current settled data: SUPPORTED →
+``lesson_revalidated`` (fresh again), REFUTED → refuted;
+unmappable/lost-data cohorts stay stale (never a guessed flip).
 """
 from __future__ import annotations
 
@@ -94,13 +120,6 @@ DOMAIN_DISTILL_ORIGIN = "hindsight-attribution"
 
 #: Deterministic lesson-id prefix + fingerprint slice.
 _LESSON_ID_PREFIX = "didom"
-
-#: #269-style supersede threshold for the cohort hit rate: a signed
-#: cohort hit-rate shift of at least this magnitude re-chains the
-#: lesson generation even without new evidence markets (mirrors
-#: ``hindsight_v2.SUPERSEDE_DELTA``; registered per the 2026-09-22
-#: D2 design contract).
-SUPERSEDE_DELTA = 0.05
 
 #: Bounded per-run distill budget (the attribution zone is drained
 #: a few cases per 21:40 cron run, mirroring the ≤3 hindsight bound).
@@ -187,6 +206,12 @@ class DistillReport:
     drops: list[dict[str, str]] = field(default_factory=list)
     wordlist_hits: int = 0
     market_blind_violations: int = 0
+    #: P2-2 (review): attribution market_ids drained by the
+    #: consumption watermark this run (terminal outcomes only).
+    consumed: list[str] = field(default_factory=list)
+    #: P2-4 (review): SUPPORTED domain lessons re-adjudicated
+    #: (revalidated or refuted) by the run's revalidation hook.
+    revalidated: list[str] = field(default_factory=list)
     reason: str | None = None
 
     def drop(self, market_id: str, reason: str) -> None:
@@ -213,6 +238,8 @@ class DistillReport:
                 "wordlist_hits": self.wordlist_hits,
                 "market_blind_violations": self.market_blind_violations,
             },
+            "consumed": list(self.consumed),
+            "revalidated": list(self.revalidated),
             "reason": self.reason,
         }
 
@@ -416,6 +443,58 @@ def default_attributions_dir() -> Path:
     )
 
 
+def default_trader_db() -> Path:
+    """P2-1 (review): the trader.db league-metadata default.
+
+    Resolves through the canonical #119 path machinery
+    (``AUTO_POLYMARKET_DB_PATH`` override → ``data/trader.db``) so
+    the CLI no longer silently drops every case when ``--trader-db``
+    is omitted. If the resolved file does not exist the loader
+    drops with the explicit ``trader_db_unavailable`` reason
+    instead of the misleading league-domain message.
+    """
+    from trader.dbpaths import resolve_db_path
+
+    return resolve_db_path()
+
+
+#: P2-2 (review): consumption watermark file, persisted INSIDE the
+#: registry root (registry-adjacent state, never in the read-only
+#: attribution zone). Maps market_id → terminal outcome record.
+DISTILL_STATE_FILE = "domain-distill-state.json"
+
+
+def _load_consumed_state(
+    registry_root: str | Path,
+) -> dict[str, dict[str, Any]]:
+    path = Path(registry_root) / DISTILL_STATE_FILE
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    consumed = data.get("consumed") if isinstance(data, dict) else None
+    return consumed if isinstance(consumed, dict) else {}
+
+
+def _save_consumed_state(
+    registry_root: str | Path, consumed: dict[str, dict[str, Any]]
+) -> None:
+    path = Path(registry_root) / DISTILL_STATE_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(
+        json.dumps(
+            {"version": 1, "consumed": consumed},
+            sort_keys=True, ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    tmp.replace(path)
+
+
 def load_distill_cases(
     ledgers_db: str | Path,
     *,
@@ -423,18 +502,30 @@ def load_distill_cases(
     trader_db: str | Path | None = None,
     football_db: str | Path | None = None,
     max_cases: int = DISTILL_MAX_CASES_PER_RUN,
+    skip_market_ids: frozenset[str] | None = None,
 ) -> tuple[list[DistillCase], DistillReport]:
-    """Join attribution artifacts with settled samples (read-only)."""
+    """Join attribution artifacts with settled samples (read-only).
+
+    ``skip_market_ids`` (P2-2): consumption-watermark drainage —
+    terminal-outcome markets never re-enter the candidate pool nor
+    the per-run budget. Candidates are ordered newest attribution
+    file first so legacy files cannot starve fresh ones.
+    """
     from trader.delegation import validate_hindsight_attribution
 
     report = DistillReport()
     adir = Path(attributions_dir) if attributions_dir else default_attributions_dir()
     settled = _settled_canonical_by_market(ledgers_db)
-    paths = sorted(adir.glob("*.json")) if adir.exists() else []
+    paths = list(adir.glob("*.json")) if adir.exists() else []
+    paths.sort(key=lambda p: (p.stat().st_mtime_ns, p.name), reverse=True)
+    skip = skip_market_ids or frozenset()
     report.attribution_files = len(paths)
     cases: list[DistillCase] = []
     for path in paths:
         market_id = path.stem
+        if market_id in skip:
+            report.consumed.append(market_id)
+            continue
         try:
             attribution = validate_hindsight_attribution(path, market_id)
         except Exception as exc:  # noqa: BLE001 — per-file fail-open
@@ -443,6 +534,14 @@ def load_distill_cases(
         row = settled.get(market_id)
         if row is None:
             report.drop(market_id, "not_settled")
+            continue
+        # P2-1 (review): an absent trader.db must fail EXPLICITLY,
+        # never as a misleading per-market league drop.
+        if trader_db is None:
+            report.drop(market_id, "trader_db_required")
+            continue
+        if not Path(trader_db).exists():
+            report.drop(market_id, "trader_db_unavailable")
             continue
         league = (
             _market_league(trader_db, market_id) if trader_db else None
@@ -638,28 +737,36 @@ def default_distill_call(
 
 def _parse_proposal(
     raw: str, case: DistillCase, report: DistillReport
-) -> DomainInsightHypothesis | None:
-    """LLM raw text → DomainInsightHypothesis (fail-closed per case)."""
+) -> tuple[DomainInsightHypothesis | None, bool]:
+    """LLM raw text → (hypothesis, terminal) (fail-closed per case).
+
+    ``terminal`` marks outcomes the consumption watermark may drain
+    (P2-2): an explicit LLM ``reject`` (``no_generalizable_pattern``)
+    is a permanent verdict for this attribution — re-spawning the
+    specialist on later runs would burn budget for a decision the
+    model already made. Parse/schema failures stay non-terminal
+    (transient LLM misbehavior retries next run).
+    """
     try:
         parsed = json.loads(_extract_json_block(raw))
     except (ValueError, json.JSONDecodeError):
         report.drop(case.market_id, "llm_output_unparseable")
-        return None
+        return None, False
     if not isinstance(parsed, dict):
         report.drop(case.market_id, "llm_output_unparseable")
-        return None
+        return None, False
     if parsed.get("reject"):
         report.drop(case.market_id, f"llm_rejected:{parsed['reject']}")
-        return None
+        return None, True
     try:
         hypothesis = DomainInsightHypothesis.model_validate(parsed)
     except Exception as exc:  # noqa: BLE001 — pydantic ValidationError etc.
         report.drop(
             case.market_id, f"llm_schema_invalid:{type(exc).__name__}"
         )
-        return None
+        return None, False
     report.llm_proposals += 1
-    return hypothesis
+    return hypothesis, False
 
 
 def _verify_evidence_integrity(
@@ -669,6 +776,10 @@ def _verify_evidence_integrity(
 
     - evidence must reference exactly this case's market (no
       invented markets, no cross-case contamination);
+    - evidence_chain market_id UNIQUENESS (P0, review 5769882915):
+      the same frozen item duplicated N times would inflate the
+      cohort n to n_min without any statistical strength — any
+      duplicate market_id is a drop, never a dedup;
     - claim refs must equal the recomputed hashes verbatim;
     - source_reliability must equal the deterministic strongest
       mapping (an LLM-invented reliability is a drop, not a fix).
@@ -682,7 +793,14 @@ def _verify_evidence_integrity(
     if not hypothesis.evidence_chain:
         report.drop(case.market_id, "evidence_chain_empty")
         return False
+    seen_markets: set[str] = set()
     for item in hypothesis.evidence_chain:
+        if item.market_id in seen_markets:
+            report.drop(
+                case.market_id, "evidence_chain_duplicate_market"
+            )
+            return False
+        seen_markets.add(item.market_id)
         actual = {
             "market_id": item.market_id,
             "pre_match_claim_ref": item.pre_match_claim_ref,
@@ -865,23 +983,48 @@ def _emit_inner(
 
     as_of_iso = as_of or datetime.now(tz=UTC).isoformat()
     call = distill_call or default_distill_call
+    # P2-2 (review): consumption watermark — terminal-outcome
+    # attributions never re-enter the candidate pool or the budget.
+    consumed_state = _load_consumed_state(registry_root)
     cases, load_report = load_distill_cases(
         ledgers_db,
         attributions_dir=attributions_dir,
         trader_db=trader_db,
         football_db=football_db,
         max_cases=max_cases,
+        skip_market_ids=frozenset(consumed_state),
     )
     report.attribution_files = load_report.attribution_files
     report.candidates = load_report.candidates
+    report.consumed.extend(load_report.consumed)
     report.drop_reasons.update(load_report.drop_reasons)
     report.drops.extend(load_report.drops)
-    if not cases:
-        report.reason = "no_cases"
-        return report.as_dict()
 
     registry = None if audit else LessonRegistry(Path(registry_root))
     settled_by_market = _settled_canonical_by_market(ledgers_db)
+
+    # P2-4 (review): re-adjudicate stale/expired SUPPORTED domain
+    # chains (validate_all skips domain_insight by design). Runs even
+    # when there is nothing new to distill; audit only counts.
+    reval_registry = registry
+    if reval_registry is None:
+        from trader.lessons.registry import LessonRegistry as _LR
+
+        reval_registry = _LR(Path(registry_root))
+    _revalidate_supported_domain_lessons(
+        reval_registry, settled_by_market, as_of_iso, report,
+        write=not audit,
+    )
+
+    if not cases:
+        report.reason = (
+            "all_consumed" if report.consumed else "no_cases"
+        )
+        return report.as_dict()
+
+    #: Terminal outcomes recorded this run → persisted to the
+    #: consumption watermark at the end (never in audit mode).
+    newly_consumed: dict[str, dict[str, Any]] = {}
 
     for case in cases:
         try:
@@ -889,7 +1032,11 @@ def _emit_inner(
         except Exception as exc:  # noqa: BLE001 — LLM layer fail-open
             report.drop(case.market_id, f"llm_call_failed:{type(exc).__name__}")
             continue
-        hypothesis = _parse_proposal(raw, case, report)
+        hypothesis, rejected = _parse_proposal(raw, case, report)
+        if rejected:
+            newly_consumed[case.market_id] = {
+                "at": as_of_iso, "outcome": "llm_rejected"
+            }
         if hypothesis is None:
             continue
         if not _verify_evidence_integrity(hypothesis, case, report):
@@ -914,115 +1061,146 @@ def _emit_inner(
         lesson_id = f"{_LESSON_ID_PREFIX}-{fingerprint[-12:]}"
         lesson = lesson.model_copy(update={"lesson_id": lesson_id})
 
-        events = (
-            [] if registry is None else registry._load_events()
-        )
-        tail = _existing_chain_tail(events, fingerprint)
-        if tail is None:
-            # Fresh fingerprint — but a fully-superseded historical
-            # chain may still own it: the registry's structural dedup
-            # is relaxed ONLY for an explicit supersede continuation.
+        if registry is None:
+            # --audit: report-only mirror of the write paths below
+            # (reads the real chain so would-* reasons are accurate).
+            events = reval_registry._load_events()
+            tail = _existing_chain_tail(events, fingerprint)
             head = _chain_head_superseded(events, fingerprint)
-            if head is not None and not audit:
-                lesson = lesson.model_copy(
-                    update={"supersedes": head["lesson_id"]}
-                )
-                registry.create_domain_insight_lesson(lesson)
-                registry.supersede_lesson(
-                    head["lesson_id"],
-                    superseded_by=lesson.lesson_id,
-                    reason="chain_continuation",
-                    evidence={"fingerprint": fingerprint},
-                    at=as_of_iso,
-                )
-                report.superseded[head["lesson_id"]] = lesson.lesson_id
-                report.created.append(lesson_id)
-                _record_cohort_validation(
-                    registry, lesson, settled_by_market, as_of_iso
-                )
-            elif head is not None and audit:
-                report.skipped.append(lesson_id)
-                report.reason = "audit_dry_run_would_chain_continue"
-            elif audit:
+            if tail is None and head is None:
                 report.skipped.append(lesson_id)
                 report.reason = "audit_dry_run_would_create"
+            elif tail is None:
+                report.skipped.append(lesson_id)
+                report.reason = "audit_dry_run_would_chain_continue"
             else:
-                registry.create_domain_insight_lesson(lesson)
-                report.created.append(lesson_id)
-                _record_cohort_validation(
-                    registry, lesson, settled_by_market, as_of_iso
-                )
+                report.skipped.append(lesson_id)
+                report.reason = "audit_dry_run_would_supersede"
             continue
 
-        # Existing live tail: supersede only on material growth.
-        merged = _merged_evidence(
-            tail,
-            [item.model_dump() for item in hypothesis.evidence_chain],
-        )
-        new_markets = len(merged) - len(
-            (tail.get("hypothesis") or {}).get("evidence_chain") or []
-        )
-        tail_stats = _cohort_hit_rate(
-            DomainInsightLesson.model_validate(tail), settled_by_market
-        )
-        new_lesson = lesson.model_copy(
-            update={
-                "hypothesis": lesson.hypothesis.model_copy(
-                    update={
-                        "evidence_chain": tuple(
-                            EvidenceChainItem.model_validate(item)
-                            for item in merged
-                        )
+        # P2-3 (review): one writer_lock section per case — the
+        # read-tail → create → supersede → record sequence is atomic
+        # against overlapping runs (21:40 cron vs manual CLI).
+        with registry.writer_lock():
+            # P3-4 (review): load the event log ONCE per section —
+            # no repeated chain re-reads inside the id loop.
+            events = registry._load_events()
+            tail = _existing_chain_tail(events, fingerprint)
+            if tail is None:
+                # Fresh fingerprint — but a fully-superseded
+                # historical chain may still own it: the registry's
+                # structural dedup is relaxed ONLY for an explicit
+                # supersede continuation.
+                head = _chain_head_superseded(events, fingerprint)
+                if head is not None:
+                    lesson = lesson.model_copy(
+                        update={"supersedes": head["lesson_id"]}
+                    )
+                    registry.create_domain_insight_lesson(lesson)
+                    registry.supersede_lesson(
+                        head["lesson_id"],
+                        superseded_by=lesson.lesson_id,
+                        reason="chain_continuation",
+                        evidence={"fingerprint": fingerprint},
+                        at=as_of_iso,
+                    )
+                    report.superseded[head["lesson_id"]] = lesson.lesson_id
+                    report.created.append(lesson_id)
+                    _record_cohort_validation(
+                        registry, lesson, settled_by_market, as_of_iso
+                    )
+                    newly_consumed[case.market_id] = {
+                        "at": as_of_iso, "outcome": "chain_continuation"
                     }
-                ),
-                "supersedes": tail["lesson_id"],
-            }
-        )
-        new_stats = _cohort_hit_rate(new_lesson, settled_by_market)
-        rate_delta = 0.0
-        if tail_stats and new_stats and tail_stats[0] and new_stats[0]:
-            rate_delta = abs(
-                new_stats[1] / new_stats[0] - tail_stats[1] / tail_stats[0]
+                else:
+                    registry.create_domain_insight_lesson(lesson)
+                    report.created.append(lesson_id)
+                    _record_cohort_validation(
+                        registry, lesson, settled_by_market, as_of_iso
+                    )
+                    newly_consumed[case.market_id] = {
+                        "at": as_of_iso, "outcome": "created"
+                    }
+                continue
+
+            # Existing live tail: supersede ONLY on real evidence
+            # growth (new markets). The old "cohort hit-rate shift
+            # ≥ delta alone re-chains" branch was dead code (P3-1,
+            # review): with new_markets == 0 the merged chain equals
+            # the tail and both rates are recomputed from the SAME
+            # settled rows, so rate_delta is always 0. Cohort drift
+            # on a live chain is now owned by the P2-4 revalidation
+            # hook above.
+            merged = _merged_evidence(
+                tail,
+                [item.model_dump() for item in hypothesis.evidence_chain],
             )
-        if new_markets == 0 and rate_delta < SUPERSEDE_DELTA:
-            report.skipped.append(lesson_id)
-            report.reason = "idempotent_no_new_evidence"
-            continue
-        if audit:
-            report.skipped.append(lesson_id)
-            report.reason = "audit_dry_run_would_supersede"
-            continue
-        seq = 2
-        candidate = new_lesson
-        while any(
-            e["event_type"] == "lesson_created"
-            and e["payload"]["lesson"]["lesson_id"] == candidate.lesson_id
-            for e in registry._load_events()
-        ):
-            candidate = new_lesson.model_copy(
+            new_markets = len(merged) - len(
+                (tail.get("hypothesis") or {}).get("evidence_chain") or []
+            )
+            if new_markets == 0:
+                report.skipped.append(lesson_id)
+                report.reason = "idempotent_no_new_evidence"
+                newly_consumed[case.market_id] = {
+                    "at": as_of_iso, "outcome": "idempotent_no_new_evidence"
+                }
+                continue
+            new_lesson = lesson.model_copy(
                 update={
-                    "lesson_id": f"{_LESSON_ID_PREFIX}-{fingerprint[-12:]}-{seq}"
+                    "hypothesis": lesson.hypothesis.model_copy(
+                        update={
+                            "evidence_chain": tuple(
+                                EvidenceChainItem.model_validate(item)
+                                for item in merged
+                            )
+                        }
+                    ),
+                    "supersedes": tail["lesson_id"],
                 }
             )
-            seq += 1
-        registry.create_domain_insight_lesson(candidate)
-        registry.supersede_lesson(
-            tail["lesson_id"],
-            superseded_by=candidate.lesson_id,
-            reason="evidence_growth_or_cohort_shift",
-            evidence={
-                "fingerprint": fingerprint,
-                "new_evidence_markets": new_markets,
-                "cohort_rate_delta": rate_delta,
-                "threshold": SUPERSEDE_DELTA,
-            },
-            at=as_of_iso,
-        )
-        report.created.append(candidate.lesson_id)
-        report.superseded[tail["lesson_id"]] = candidate.lesson_id
-        _record_cohort_validation(
-            registry, candidate, settled_by_market, as_of_iso
-        )
+            existing_ids = {
+                e["payload"]["lesson"]["lesson_id"]
+                for e in events
+                if e["event_type"] == "lesson_created"
+            }
+            seq = 2
+            candidate = new_lesson
+            while candidate.lesson_id in existing_ids:
+                candidate = new_lesson.model_copy(
+                    update={
+                        "lesson_id": (
+                            f"{_LESSON_ID_PREFIX}-{fingerprint[-12:]}-{seq}"
+                        )
+                    }
+                )
+                seq += 1
+            registry.create_domain_insight_lesson(candidate)
+            registry.supersede_lesson(
+                tail["lesson_id"],
+                superseded_by=candidate.lesson_id,
+                reason="evidence_growth",
+                evidence={
+                    "fingerprint": fingerprint,
+                    "new_evidence_markets": new_markets,
+                },
+                at=as_of_iso,
+            )
+            report.created.append(candidate.lesson_id)
+            report.superseded[tail["lesson_id"]] = candidate.lesson_id
+            _record_cohort_validation(
+                registry, candidate, settled_by_market, as_of_iso
+            )
+            newly_consumed[case.market_id] = {
+                "at": as_of_iso, "outcome": "superseded"
+            }
+
+    # P2-2 (review): persist the consumption watermark (audit runs
+    # never write — drops journaled to operation-failures.log only,
+    # the P3-2 observability contract).
+    if newly_consumed and not audit:
+        consumed_state.update(newly_consumed)
+        _save_consumed_state(registry_root, consumed_state)
+        report.consumed.extend(newly_consumed)
     if report.reason is None and not report.created and not report.skipped:
         report.reason = "all_dropped"
     return report.as_dict()
@@ -1060,19 +1238,85 @@ def _record_cohort_validation(
     registry.record_validation(artifact)
 
 
+def _revalidate_supported_domain_lessons(
+    registry: Any,
+    settled_by_market: dict[str, dict[str, Any]],
+    as_of_iso: str,
+    report: DistillReport,
+    *,
+    write: bool,
+) -> None:
+    """P2-4 (review): re-adjudicate stale/expired SUPPORTED chains.
+
+    ``validate_all`` skips domain_insight by design (its validators
+    are statistical); without this hook a SUPPORTED domain lesson
+    that went stale would stay inert forever. The scenario_cohort
+    gate is recomputed deterministically from the CURRENT settled
+    data: SUPPORTED → revalidation artifact (the registry emits
+    ``lesson_revalidated`` and the chain is fresh again); REFUTED →
+    refuted. Unmappable cohorts (lost settled rows / non-outcome
+    directions) stay stale — never a guessed flip. ``write=False``
+    (``--audit``) only counts.
+    """
+    for entry in registry.lesson_entries(now=as_of_iso):
+        if entry.get("lesson_type") != "domain_insight":
+            continue
+        if entry.get("superseded_by"):
+            continue
+        if entry["support_status"] != "supported":
+            continue
+        if entry["freshness_status"] == "fresh" and not entry.get("expired"):
+            continue
+        try:
+            lesson = DomainInsightLesson.model_validate(
+                {
+                    k: v
+                    for k, v in entry.items()
+                    if k in DomainInsightLesson.model_fields
+                }
+            )
+        except Exception:  # noqa: BLE001 — malformed entry: skip
+            continue
+        gate, _reasons, stats = _cohort_gate_and_reasons(
+            lesson, settled_by_market
+        )
+        if gate not in ("SUPPORTED", "REFUTED"):
+            continue
+        if write:
+            artifact = {
+                "validation_id": registry.next_validation_id(
+                    lesson.lesson_id
+                ),
+                "lesson_id": lesson.lesson_id,
+                "lesson_type": "domain_insight",
+                "hypothesis_fingerprint": domain_insight_fingerprint(lesson),
+                "statement": lesson.hypothesis.judgement.statement,
+                "computed_at": as_of_iso,
+                "batch_id": (
+                    "domain-revalidate-"
+                    + sha256(lesson.lesson_id.encode()).hexdigest()[:8]
+                ),
+                "gate": gate,
+                "gate_reasons": _reasons,
+                "stats": stats,
+            }
+            registry.record_validation(artifact)
+        report.revalidated.append(lesson.lesson_id)
+
+
 __all__ = [
     "DISTILLER_REPORT_SCHEMA",
     "DISTILL_MAX_CASES_PER_RUN",
     "DOMAIN_DISTILL_ORIGIN",
     "OUTCOME_MAPPABLE_DIRECTIONS",
     "SOURCE_TYPE_TO_RELIABILITY",
-    "SUPERSEDE_DELTA",
     "DistillCase",
     "DistillReport",
     "build_distill_prompt",
     "compute_post_match_claim_ref",
     "compute_pre_match_claim_ref",
     "default_attributions_dir",
+    "default_trader_db",
     "default_distill_call",
     "emit_v2_domain_insight_lessons",
     "expected_source_reliability",

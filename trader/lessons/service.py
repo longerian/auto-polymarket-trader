@@ -43,10 +43,32 @@ def load_or_bootstrap(
     """Open the registry, bootstrapping seed lessons on first run."""
     registry = LessonRegistry(root)
     if not registry.events_path.exists():
-        for lesson in seeds if seeds is not None else seed_lessons():
-            registry.create_lesson(lesson)
-        registry.rebuild_projection()
+        # P2-3 (PR-D2 review): bootstrap under the cross-process
+        # writer lock — two concurrent bootstraps must not interleave
+        # seed creates.
+        with registry.writer_lock():
+            if not registry.events_path.exists():
+                for lesson in seeds if seeds is not None else seed_lessons():
+                    registry.create_lesson(lesson)
+                registry.rebuild_projection()
     return registry
+
+
+def _entry_statement(entry: dict[str, Any]) -> str:
+    """Top-level statement, with #302 domain_insight fallback.
+
+    Domain lessons carry the statement INSIDE the frozen hypothesis
+    (``hypothesis.judgement.statement``) — their projection entries
+    have no top-level ``statement`` key (review P1-2: the old
+    ``entry["statement"]`` reads crashed ``render_view`` / daily
+    ``validate_all`` the moment the first domain lesson landed).
+    """
+    statement = entry.get("statement")
+    if statement:
+        return str(statement)
+    hypothesis = entry.get("hypothesis") or {}
+    judgement = hypothesis.get("judgement") or {}
+    return str(judgement.get("statement") or "")
 
 
 def _lesson_from_entry(entry: dict[str, Any]) -> Lesson:
@@ -161,7 +183,7 @@ def validate_all(
             "lesson_id": entry["lesson_id"],
             "lesson_type": entry["lesson_type"],
             "hypothesis_fingerprint": hypothesis_fingerprint(lesson),
-            "statement": entry["statement"],
+            "statement": _entry_statement(entry),
             "computed_at": now,
             "batch_id": batch_id,
             "gate": gate,
@@ -277,8 +299,16 @@ def scan_drift(
             continue
         stats = artifact.get("stats", {})
         recent_after = val["completed_at"]
-        lesson = _lesson_from_entry(entry)
         lesson_type = entry["lesson_type"]
+        # P1-2 (PR-D2 review): domain_insight lessons have no
+        # statistical drift detectors (and no top-level ``statement``
+        # for ``_lesson_from_entry``) — their drift signal is the
+        # cohort revalidation hook in the distiller, skip here
+        # instead of crashing the whole scan on the first SUPPORTED
+        # domain lesson.
+        if lesson_type == "domain_insight":
+            continue
+        lesson = _lesson_from_entry(entry)
         if lesson_type in ("rate_comparison", "conditional_rate"):
             # P1-3 (convergence review 5190285322): non-constant
             # comparators monitor the frozen RELATIVE effect
@@ -398,7 +428,21 @@ def render_view(registry: LessonRegistry, *, now: str | None = None) -> Path:
                 f" ({val['completed_at'][:10]}, gate={val['gate']}, "
                 f"validation={val['validation_id']})"
             )
-        lines.append(f"### {entry['lesson_id']} {entry['statement']}")
+        # P1-2 (PR-D2 review): domain_insight entries have no
+        # top-level ``statement`` — render the frozen hypothesis
+        # judgement.statement instead of crashing (KeyError) on the
+        # first domain lesson in the registry.
+        statement = _entry_statement(entry)
+        lines.append(f"### {entry['lesson_id']} {statement}")
+        if entry.get("lesson_type") == "domain_insight":
+            hypothesis = entry.get("hypothesis") or {}
+            scenario = hypothesis.get("scenario") or {}
+            judgement = hypothesis.get("judgement") or {}
+            lines.append(
+                f"- 域内经验: {scenario.get('scene')} / "
+                f"{judgement.get('direction')} @ {scenario.get('league')} "
+                f"(scenario_cohort)"
+            )
         lines.append(f"- 验证: {badge}{stats}")
         lines.append(
             f"- usable_as_evolution_evidence: "

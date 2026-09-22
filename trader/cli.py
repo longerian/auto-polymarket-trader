@@ -3902,7 +3902,9 @@ def _build_parser() -> argparse.ArgumentParser:
     lessons.add_argument(
         "--trader-db",
         default=None,
-        help="#302 PR-D2: trader.db path (market league metadata)",
+        help="#302 PR-D2: trader.db path (market league metadata); "
+             "default = AUTO_POLYMARKET_DB_PATH override or "
+             "data/trader.db (P2-1, review)",
     )
     subcommands.add_parser(
         "notify",
