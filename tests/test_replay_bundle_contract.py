@@ -16,6 +16,12 @@ from trader.football.snapshot import (
 from trader.football.snapshot import (
     canonical_json as football_canonical_json,
 )
+from test_replay_capture import (  # noqa: E402
+    BREAKER_GATE_STATE,
+    GATE_STATE,
+    _full_capture,
+    _store,
+)
 from trader.replay.contract import (
     BundleConflictError,
     BundlePathError,
@@ -25,6 +31,11 @@ from trader.replay.contract import (
     canonical_json,
     json_schema,
     sha256_bytes,
+    validate_gate_state_payload,
+)
+from trader.replay.pipeline_hooks import (
+    finalize_v2_decision_capture,
+    read_capture_failures,
 )
 
 SCHEMA_PATH = (
@@ -1519,3 +1530,285 @@ def test_crash_orphan_with_extra_files_fails_closed_before_publish(
     # nothing was published and the smuggled file was left alone
     assert not (bdir / "manifest.json").exists()
     assert (bdir / "inputs" / "smuggled.json").read_bytes() == b"{}"
+
+
+# ===========================================================================
+# Gate-state contract leg (#236 PR-C3): ``exact`` manifests require a
+# valid inputs/gate-state.json; validate_gate_state_payload flags every
+# malformed shape. Merged from test_pr236_prc3_regressions.py; the
+# GATE_STATE fixtures are shared via test_replay_capture.
+# ===========================================================================
+
+
+GATE_STATE = {
+    "schema_version": 1,
+    "stage": "post_gate",
+    "gate_consumed": True,
+    "commitment_recovery": False,
+    "orders_today": 0,
+    "circuit_breaker": {"ok": True, "generation": "edge_sized_v2"},
+    "risk_caps": {
+        "per_market_cap_usd": "10",
+        "daily_originated_cap_usd": "50",
+        "unresolved_cap_usd": "100",
+    },
+    "risk_decision": {"ok": True, "reasons": []},
+    "risk_exposure": {
+        "market_used": "0",
+        "daily_used": "0",
+        "unresolved_used": "0",
+    },
+}
+
+
+BREAKER_GATE_STATE = {
+    "schema_version": 1,
+    "stage": "breaker_blocked",
+    "gate_consumed": True,
+    "commitment_recovery": False,
+    "orders_today": 250,
+    "circuit_breaker": {
+        "ok": False,
+        "reason": "order circuit breaker tripped",
+        "generation": "edge_sized_v2",
+    },
+    "risk_caps": {
+        "per_market_cap_usd": "10",
+        "daily_originated_cap_usd": "50",
+        "unresolved_cap_usd": "100",
+    },
+    "risk_not_run_due_to_breaker": True,
+    "selected_outcome": "home",
+    "net_edge": "0.02",
+    "equity": "1000",
+    "sized_order": {
+        "size": "10",
+        "max_loss": "4",
+        "p_trade": "0.55",
+        "entry_cost": "0.45",
+    },
+}
+
+
+class TestGateStateContract:
+    def test_valid_payload_passes(self):
+        assert validate_gate_state_payload(
+            json.dumps(GATE_STATE).encode()
+        ) == []
+
+    @pytest.mark.parametrize(
+        "payload,marker",
+        [
+            (None, "requires inputs/gate-state.json"),
+            (b"not-json", "not valid JSON"),
+            (b"[]", "not a JSON object"),
+            (b"{}", "gate_consumed"),
+            (b'{"gate_consumed":true}', "commitment_recovery"),
+            (
+                b'{"gate_consumed":true,"commitment_recovery":false}',
+                "orders_today",
+            ),
+            (
+                b'{"gate_consumed":true,"commitment_recovery":false,'
+                b'"orders_today":0}',
+                "risk_caps",
+            ),
+            (
+                b'{"gate_consumed":true,"commitment_recovery":false,'
+                b'"orders_today":0,"risk_caps":{"per_market_cap_usd":"1"}}',
+                "risk_caps",
+            ),
+            (
+                b'{"gate_consumed":true,"commitment_recovery":false,'
+                b'"orders_today":0,"risk_caps":{'
+                b'"per_market_cap_usd":"1","daily_originated_cap_usd":"2",'
+                b'"unresolved_cap_usd":"3"}}',
+                "risk_decision",
+            ),
+        ],
+    )
+    def test_malformed_payloads_flagged(self, payload, marker):
+        problems = validate_gate_state_payload(payload)
+        assert problems and marker in problems[0]
+
+    @pytest.mark.parametrize(
+        "payload,marker",
+        [
+            # #236 PR-C3 review P1-2: a verdict WITHOUT the exposures
+            # the gate consumed can never support an exact/FULL claim
+            (
+                json.dumps(
+                    {
+                        k: v
+                        for k, v in GATE_STATE.items()
+                        if k != "risk_exposure"
+                    }
+                ).encode(),
+                "risk_exposure",
+            ),
+            (
+                json.dumps(
+                    {
+                        **GATE_STATE,
+                        "risk_exposure": {
+                            "market_used": "0",
+                            "daily_used": "0",
+                        },
+                    }
+                ).encode(),
+                "risk_exposure",
+            ),
+            (
+                json.dumps(
+                    {
+                        **GATE_STATE,
+                        "risk_exposure": {
+                            "market_used": "-1",
+                            "daily_used": "0",
+                            "unresolved_used": "0",
+                        },
+                    }
+                ).encode(),
+                "non-negative",
+            ),
+            (
+                json.dumps(
+                    {
+                        **GATE_STATE,
+                        "risk_exposure": {
+                            "market_used": "NaN",
+                            "daily_used": "0",
+                            "unresolved_used": "0",
+                        },
+                    }
+                ).encode(),
+                "finite",
+            ),
+            # breaker-blocked shape: honest no-verdict replay
+            (
+                json.dumps(
+                    {**BREAKER_GATE_STATE, "stage": "post_gate"}
+                ).encode(),
+                "breaker_blocked",
+            ),
+            (
+                json.dumps(
+                    {
+                        **BREAKER_GATE_STATE,
+                        "circuit_breaker": {"ok": True},
+                    }
+                ).encode(),
+                "failing circuit_breaker",
+            ),
+            (
+                json.dumps(
+                    {
+                        **BREAKER_GATE_STATE,
+                        "risk_decision": {"ok": True, "reasons": []},
+                    }
+                ).encode(),
+                "fabricate",
+            ),
+        ],
+    )
+    def test_exposure_and_breaker_semantics_flagged(self, payload, marker):
+        problems = validate_gate_state_payload(payload)
+        assert problems and marker in " ".join(problems)
+
+    def test_breaker_blocked_payload_is_valid(self):
+        assert (
+            validate_gate_state_payload(
+                json.dumps(BREAKER_GATE_STATE).encode()
+            )
+            == []
+        )
+
+    def test_finalize_missing_exposure_degrades_partial_and_journals(
+        self, tmp_path: Path
+    ):
+        """P1-2 end-to-end: a gate-state WITHOUT exposures must
+        degrade to assembled_partial + journal — never FULL."""
+        runs = tmp_path / "runs"
+        store = _store(tmp_path)
+        cap = _full_capture(store, capture_level="assembled_partial")
+        stripped = {
+            k: v for k, v in GATE_STATE.items() if k != "risk_exposure"
+        }
+        ok = finalize_v2_decision_capture(
+            cap,
+            runs_dir=runs,
+            research_run_id="run-1",
+            lineage_key="m002-T24-a1",
+            market_id="4192785",
+            gate_state=stripped,
+        )
+        assert ok  # published
+        manifest = store.verify_bundle(cap.bundle_id)
+        assert manifest.capture_level == "assembled_partial"  # honest
+        assert "FULL" not in store.readiness(cap.bundle_id).level.value
+        failures = read_capture_failures(runs, "run-1")
+        assert any(
+            f["reason_code"] == "gate_state_missing_for_exact"
+            for f in failures
+        )
+
+    def test_finalize_malformed_gate_state_publishes_partial(
+        self, tmp_path: Path
+    ):
+        """P2 end-to-end: a NON-EMPTY but structurally wrong gate-state
+        must not sink the bundle — validate-before-upgrade degrades to
+        a normally published assembled_partial + journal."""
+        runs = tmp_path / "runs"
+        store = _store(tmp_path)
+        cap = _full_capture(store, capture_level="assembled_partial")
+        ok = finalize_v2_decision_capture(
+            cap,
+            runs_dir=runs,
+            research_run_id="run-1",
+            lineage_key="m002-T24-a1",
+            market_id="4192785",
+            gate_state={"stage": "post_gate", "junk": True},
+        )
+        assert ok  # the bundle still publishes (never crashes)
+        manifest = store.verify_bundle(cap.bundle_id)
+        assert manifest.capture_level == "assembled_partial"
+        assert "FULL" not in store.readiness(cap.bundle_id).level.value
+        # nothing was written for the refused state
+        assert not (
+            store.root / "replay-bundles" / cap.bundle_id
+            / "inputs"
+            / "gate-state.json"
+        ).exists()
+        failures = read_capture_failures(runs, "run-1")
+        assert any(
+            f["reason_code"] == "gate_state_missing_for_exact"
+            for f in failures
+        )
+
+    def test_exact_manifest_without_gate_state_file_rejected(
+        self, tmp_path: Path
+    ):
+        store = _store(tmp_path)
+        cap = _full_capture(store, capture_level="assembled_partial")
+        finalize_v2_decision_capture(
+            cap,
+            runs_dir=tmp_path / "runs",
+            research_run_id="run-1",
+            lineage_key="m002-T24-a1",
+            market_id="4192785",
+            gate_state=GATE_STATE,
+        )
+        # surgically drop the gate-state file + manifest entry → the
+        # contract must refuse the now-fake exact claim
+        bdir = store.root / "replay-bundles" / cap.bundle_id
+        gs = bdir / "inputs" / "gate-state.json"
+        manifest_p = bdir / "manifest.json"
+        manifest = json.loads(manifest_p.read_bytes())
+        manifest["files"] = [
+            f for f in manifest["files"] if f["path"] != "inputs/gate-state.json"
+        ]
+        gs.unlink()
+        manifest_p.write_bytes(json.dumps(manifest, sort_keys=True).encode())
+        with pytest.raises(Exception) as ei:
+            store.verify_bundle(cap.bundle_id)
+        assert "gate-state" in str(ei.value) or "exact" in str(ei.value)

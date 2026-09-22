@@ -20,6 +20,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from trader.replay import backup as prb  # noqa: E402
+from trader.replay.capture import (  # noqa: E402
+    append_settlement_label,
+    verify_settlement_labels,
+)
 
 
 def _make_db(path: Path, rows: int = 3) -> None:
@@ -1154,3 +1158,176 @@ class TestCLI:
             capture_output=True, text=True,
         )
         assert proc.returncode == 0
+
+
+# ===========================================================================
+# Settlement-label tree in the backup contract (#249 R3 P1-1) and
+# version-aware backup schema v2/v3 (#249 R4 P1-1), merged from the
+# per-review regression modules. Reuses this module's fake_repo
+# fixture, _rewrite_manifest tamper helper, and prb import.
+# ===========================================================================
+
+
+class TestLabelsInBackupContract:
+    def test_labels_tree_is_required(self) -> None:
+        assert "data/.labels" in prb.FILE_TREE_SPECS
+        assert "data/.labels" in prb.REQUIRED_TREE_NAMES
+
+    def test_backup_missing_labels_tree_fails_closed(
+        self, tmp_path: Path, fake_repo: Path
+    ) -> None:
+        repo = fake_repo
+        import shutil
+
+        shutil.rmtree(repo / "data" / ".labels")
+        with pytest.raises(prb.BackupSetError, match=r"data/\.labels"):
+            prb.build_backup_set(repo, tmp_path / "backup-root")
+
+    def test_real_backup_restore_round_trip_preserves_label_chain(
+        self, tmp_path: Path, fake_repo: Path
+    ) -> None:
+        from test_replay_capture import _full_capture
+
+        from trader.replay.contract import BundleStore
+
+        repo = fake_repo
+        data = repo / "data"
+
+        # a REAL published bundle (stock full capture) + a REAL
+        # 2-label hash chain
+        store = BundleStore(data)
+        cap = _full_capture(store)
+        assert cap.safe_finalize().ok
+        bid = cap.bundle_id
+        append_settlement_label(
+            data, bid,
+            {"winning_outcome": "home",
+             "settled_ids": {"forecast": [1], "counterfactual": [],
+                             "executed": []}},
+        )
+        append_settlement_label(
+            data, bid,
+            {"winning_outcome": "home",
+             "settled_ids": {"forecast": [1], "counterfactual": [2],
+                             "executed": []}},
+        )
+        original = verify_settlement_labels(data, bid)
+        assert len(original) == 2
+
+        # REAL PR-B backup → second copy off-site → restore rehearsal
+        result = prb.build_backup_set(
+            repo, tmp_path / "backup-root",
+            second_copy_root=tmp_path / "second-root",
+        )
+        by_name = {t["name"]: t for t in result.manifest["file_trees"]}
+        assert by_name["data/.labels"]["file_count"] == 2
+        report = prb.restore_rehearsal(
+            result.backup_set_dir, tmp_path / "restore-target"
+        )
+        assert report["status"] == "ok"
+        restored_labels_root = (
+            tmp_path / "restore-target" / "files" / "data"
+        )
+        restored = verify_settlement_labels(restored_labels_root, bid)
+        assert restored == original  # chain intact, hash-linked
+        # byte-for-byte equality of every label file
+        for i in (1, 2):
+            src = data / ".labels" / bid / f"label-{i:04d}.json"
+            dst = (
+                tmp_path / "restore-target" / "files" / "data" / ".labels"
+                / bid / f"label-{i:04d}.json"
+            )
+            assert dst.read_bytes() == src.read_bytes()
+
+
+class TestBackupSchemaVersionAware:
+    def test_current_writer_emits_v3(self, tmp_path: Path, fake_repo: Path) -> None:
+        result = prb.build_backup_set(
+            fake_repo, tmp_path / "backup-root"
+        )
+        assert result.manifest["schema_version"] == "backup-set/v3"
+        assert prb.verify_backup_set(result.backup_set_dir)["status"] == "ok"
+
+    def test_pre_labels_v2_fixture_verifies_and_restores(
+        self, tmp_path: Path, fake_repo: Path
+    ) -> None:
+        """A REAL pre-labels v2 backup (v3 build back-ported to the
+        historical v2 manifest shape: schema downgraded, labels tree
+        removed, digest recomputed) still verifies AND restores
+        under the new code."""
+        repo = fake_repo
+        result = prb.build_backup_set(repo, tmp_path / "backup-root")
+
+        def _to_v2(manifest: dict) -> None:
+            manifest["schema_version"] = "backup-set/v2"
+            manifest["file_trees"] = [
+                t for t in manifest["file_trees"]
+                if t["name"] != "data/.labels"
+            ]
+
+        _rewrite_manifest(result.backup_set_dir, _to_v2)
+        report = prb.verify_backup_set(result.backup_set_dir)
+        assert report["status"] == "ok"
+        restore = prb.restore_rehearsal(
+            result.backup_set_dir, tmp_path / "restore-target"
+        )
+        assert restore["status"] == "ok"
+        assert prb.load_manifest(result.backup_set_dir)[
+            "schema_version"
+        ] == "backup-set/v2"
+
+    def test_v3_missing_labels_tree_rejected(self, tmp_path: Path, fake_repo: Path) -> None:
+        """v3 manifests MUST carry the labels tree — removing it
+        (digest honestly recomputed) is a required-tree-set mismatch."""
+        result = prb.build_backup_set(
+            fake_repo, tmp_path / "backup-root"
+        )
+
+        def _drop_labels(manifest: dict) -> None:
+            manifest["file_trees"] = [
+                t for t in manifest["file_trees"]
+                if t["name"] != "data/.labels"
+            ]
+
+        _rewrite_manifest(result.backup_set_dir, _drop_labels)
+        with pytest.raises(
+            prb.VerificationError,
+            match=r"required tree set mismatch.*backup-set/v3",
+        ):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_v2_with_labels_tree_rejected(self, tmp_path: Path, fake_repo: Path) -> None:
+        """v2's required set is FROZEN — a v2 manifest that carries
+        the labels tree is also a mismatch (exact-set semantics)."""
+        result = prb.build_backup_set(
+            fake_repo, tmp_path / "backup-root"
+        )
+
+        def _to_v2_keep_trees(manifest: dict) -> None:
+            manifest["schema_version"] = "backup-set/v2"
+
+        _rewrite_manifest(result.backup_set_dir, _to_v2_keep_trees)
+        with pytest.raises(prb.VerificationError, match=r"tree set mismatch"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_unknown_schema_rejected(self, tmp_path: Path, fake_repo: Path) -> None:
+        result = prb.build_backup_set(
+            fake_repo, tmp_path / "backup-root"
+        )
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda m: m.__setitem__("schema_version", "backup-set/v9"),
+        )
+        with pytest.raises(prb.VerificationError, match="unsupported"):
+            prb.load_manifest(result.backup_set_dir)
+
+    def test_bootstrap_labels_dir_exists_in_repo(self) -> None:
+        """Deployment bootstrap: the repo carries an empty (gitkeep'd)
+        ``data/.labels`` so the FIRST v3 backup does not fail-closed
+        on a missing tree."""
+        import trader.replay.pipeline_hooks as ph
+
+        repo_root = Path(ph.__file__).resolve().parent.parent.parent
+        labels = repo_root / "data" / ".labels"
+        assert labels.is_dir()
+        assert any(labels.iterdir()), "data/.labels must keep a .gitkeep"
