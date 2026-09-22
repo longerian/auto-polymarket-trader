@@ -47,6 +47,11 @@ from trader.lessons.registry import LessonRegistry  # noqa: E402
 from trader.lessons.spec import (  # noqa: E402
     Comparator,
     Discovery,
+    DomainInsightHypothesis,
+    DomainInsightLesson,
+    DomainJudgement,
+    DomainScenario,
+    EvidenceChainItem,
     HypothesisSpec,
     Lesson,
     LessonType,
@@ -102,7 +107,61 @@ def _registry(root: Path) -> LessonRegistry:
     registry = LessonRegistry(root)
     registry.create_lesson(_lesson("L001", league="eng_1"))
     registry.create_lesson(_lesson("L002", league=None, seq=2))
+    # #302 PR-D3: domain 侧开旗条件——registry 带一条 SUPPORTED
+    # domain lesson，全绿路径才成立。
+    registry.create_domain_insight_lesson(_domain_lesson("DI-001"))
+    registry.append_event(
+        "validation_completed",
+        lesson_id="DI-001",
+        payload={
+            "validation_id": "v-di-001",
+            "validation_hash": "sha256:x",
+            "gate": "SUPPORTED",
+            "batch_id": None,
+            "q_value": None,
+            "completed_at": NOW,
+        },
+        at=NOW,
+    )
+    registry.append_event(
+        "lesson_supported",
+        lesson_id="DI-001",
+        payload={"validation_id": "v-di-001"},
+        at=NOW,
+    )
     return registry
+
+
+def _domain_lesson(lesson_id: str) -> DomainInsightLesson:
+    return DomainInsightLesson(
+        lesson_id=lesson_id,
+        hypothesis=DomainInsightHypothesis(
+            scenario=DomainScenario(
+                league="eng.1",
+                scene="rotation_heavy_week",
+            ),
+            judgement=DomainJudgement(
+                direction="draw_risk_underestimated",
+                statement=(
+                    "密集赛程轮换周：大轮换方平局出现频率系统性偏高"
+                ),
+                confidence_basis="fine_margins",
+            ),
+            evidence_chain=(
+                EvidenceChainItem(
+                    market_id="3989324",
+                    pre_match_claim_ref="sha256:pre:abc",
+                    post_match_claim_ref="sha256:post:def",
+                    source_reliability="official_match_report",
+                ),
+            ),
+        ),
+        discovery={  # type: ignore[arg-type]
+            "source": "test",
+            "cutoff": "2026-01-01T00:00:00+00:00",
+        },
+        created_at=NOW,
+    )
 
 
 def _ledger(
@@ -156,6 +215,7 @@ def test_flag_on_hard_refusal(tmp_path: Path) -> None:
         "registry_loadable",
         "registry_chain_healthy",
         "injectable_lesson_buckets",
+        "domain_injectable_lessons",
         "delegation_provenance_stamped",
         "hash_preview_changed",
     ):
@@ -239,6 +299,13 @@ def test_all_green_promotion_ready(tmp_path: Path) -> None:
     assert provenance["details"]["recent_record_count"] == 2
     assert provenance["details"]["stale_or_untimestamped"] == 0
     assert checklist["checks"]["hash_preview_changed"]["status"] == "PASS"
+    domain = checklist["checks"]["domain_injectable_lessons"]
+    assert domain["status"] == "PASS"
+    assert domain["details"]["supported_injectable"] == 1
+    # 统计桶不被 domain 条目污染（domain 走独立检查项）
+    assert checklist["checks"]["injectable_lesson_buckets"]["details"][
+        "domain_entries_excluded"
+    ] == 1
     assert checklist["promotion_ready"] is True
     assert checklist["exit_code"] == EXIT_READY
 
@@ -341,6 +408,27 @@ def test_cli_exit_codes(tmp_path: Path, capsys) -> None:
         )
         == EXIT_FLAG_ALREADY_ON
     )
+
+
+
+# ── 3b. #302 PR-D3: zero SUPPORTED domain lessons → PENDING ────────────
+
+
+def test_zero_domain_lessons_is_pending_not_pass(tmp_path: Path) -> None:
+    """domain 证据未积累 → domain 检查项 PENDING，整体不 ready。"""
+    registry_root = tmp_path / "registry"
+    registry = LessonRegistry(registry_root)
+    registry.create_lesson(_lesson("L001", league="eng_1"))
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)
+    checklist = build_checklist(_config_off(tmp_path), registry_root, runs_dir, now=NOW)
+    domain = checklist["checks"]["domain_injectable_lessons"]
+    assert domain["status"] == "PENDING"
+    assert domain["details"]["supported_injectable"] == 0
+    # 观察项存在但不作门槛
+    assert "scene_wordlist_coverage" in domain["details"]
+    assert checklist["promotion_ready"] is False
+    assert checklist["exit_code"] == EXIT_NOT_READY
 
 
 # ── 4. read-only contract ────────────────────────────────────────────────

@@ -267,6 +267,7 @@ def test_provenance_carries_no_market_price_material():
         "lesson_injected_count",
         "lesson_league_canonical",
         "lesson_excluded",
+        "lesson_refs",
     }
     assert set(provenance) == allowed
     # the market-blind whitelist fields are the ceiling: provenance

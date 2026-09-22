@@ -2622,6 +2622,10 @@ def _reconcile_lesson_provenance(
         "lesson_injected_count": spawned.lesson_injected_count,
         "lesson_league_canonical": spawned.lesson_league_canonical,
         "lesson_excluded": dict(spawned.lesson_excluded or {}),
+        # #302 PR-D3: per-lesson refs survive reconciliation (the
+        # terminal row inherits the intent row's injection refs).
+        "lesson_refs": [dict(ref) for ref in (spawned.lesson_refs or ())]
+        or None,
     }
 
 
