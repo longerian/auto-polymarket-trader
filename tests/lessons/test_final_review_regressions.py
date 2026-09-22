@@ -15,6 +15,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from _helpers import lesson_entry as _entry
 
 from trader.evolution_evidence import _collect_validated_lessons
 from trader.football.warehouse import FootballWarehouse
@@ -152,12 +153,6 @@ def _rate_lesson(
         discovery=Discovery(source="test", cutoff=cutoff),
         created_at=NOW,
     )
-
-
-def _entry(registry: LessonRegistry, lesson_id: str, *, now: str = NOW):
-    return {
-        e["lesson_id"]: e for e in registry.lesson_entries(now=now)
-    }[lesson_id]
 
 
 def _typed_ref(registry: LessonRegistry, lesson_id: str) -> LessonRef:
@@ -330,7 +325,7 @@ def test_p1_2_drift_scan_wired_into_daily_review_never_breaks_it(
     """#215 acceptance: the daily evolution-review job runs the drift
     scan; a drift failure is a warning payload and the main workflow
     (evidence collection + exit 0) survives."""
-    repo = Path(__file__).resolve().parents[1]
+    repo = Path(__file__).resolve().parents[2]
     (tmp_path / "data" / "evolution").mkdir(parents=True)
     (tmp_path / "data" / "evolution" / ".enabled").write_text("")
     registry_root = tmp_path / "data" / "lesson-registry"
@@ -1077,6 +1072,7 @@ def test_p1_1_canonical_v2_proposal_passes_submit_dry_run(
     the canonical schema-v2 proposal (refs copied verbatim from the
     evidence collector) passes scripts/submit_proposal.py dry-run."""
     from conftest import write_sanitized_config
+
     from scripts import submit_proposal as sp_mod
     from scripts.submit_proposal import submit_proposal
 
