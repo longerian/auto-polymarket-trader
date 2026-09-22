@@ -479,3 +479,144 @@ def test_checklist_domain_check_pass_and_pending() -> None:
     none = check_domain_injectable(None)
     assert none["status"] == "PENDING"
     assert none["details"]["reason"] == "skipped_registry_unloadable"
+
+
+# ── 6. #308 独立 review 对抗性回归（P1/P2/P3） ───────────────────────────
+
+
+def test_review_308_p1_zh_price_semantic_variants_blocked() -> None:
+    """P1-1: review 实测绕过的中文价格语义变体——现在必须整条拒绝。
+
+    「市场低估了X」与「平局被低估」(#302 PR-D2 P1-1 定案口径)
+    携带完全相同的决策时市场语义；修复前词表只拦 contiguous
+    ``被低估``，双层（契约+注入）同漏——词表是共享承重墙，
+    这里逐条锚定 review 原始绕过语句。
+    """
+    from trader.lessons.validators import domain_insight_contract_violation
+
+    for bad in (
+        "市场低估了轮换影响",
+        "市场明显低估了主队",
+        "轮换的影响被市场低估",
+        # 族内近邻变体（同语义结构）
+        "市场普遍高估了连胜方的稳定性",
+        "换门效应被市场长期低估",
+    ):
+        # 词表层
+        assert statement_is_market_blind(bad) is False, bad
+        # 契约层（ingest fail-closed）
+        assert (
+            domain_insight_contract_violation(_domain_lesson("DI-p1", statement=bad))
+            == "invalid_spec:price_vocabulary_in_statement"
+        ), bad
+        # 注入层复验（defense in depth）
+        assert (
+            project_lesson_market_blind(
+                _domain_entry(
+                    hypothesis=json.loads(
+                        _domain_lesson("DI-p1", statement=bad).model_dump_json()
+                    )["hypothesis"]
+                )
+            )
+            is None
+        ), bad
+
+
+def test_review_308_p1_legit_domain_baselines_still_pass() -> None:
+    """词表修补不得误伤合法域内表述（PR-D2 改写基线 + 纯足球叙述）。"""
+    from trader.lessons.validators import domain_insight_contract_violation
+
+    for good in (
+        "平局出现频率系统性偏高",
+        "主队实力被看低一线",
+        "德甲轮换周方差收窄，平局出现频率系统性偏高",
+    ):
+        assert statement_is_market_blind(good) is True, good
+        assert (
+            domain_insight_contract_violation(_domain_lesson("DI-ok", statement=good))
+            is None
+        ), good
+
+
+def test_review_308_p2_space_and_fullwidth_variants_blocked() -> None:
+    """P2-1: 空格/全角变体绕过——NFKC 归一化 + ``盘\\s*口`` 补齐。"""
+    from trader.lessons.validators import domain_insight_contract_violation
+
+    for bad in (
+        "盘 口偏高",  # 盘口 原无 \s* 变体（同文件自相不一致）
+        "盤 口偏主",
+        "ＯＤＤＳ ｌｏｗ",  # 全角——(?i) 不覆盖全角字形
+        "ｐｒｉｃｅｄ ａｔ ０．５５",  # 全角 + 全角句点数字
+    ):
+        assert statement_is_market_blind(bad) is False, bad
+        assert (
+            domain_insight_contract_violation(_domain_lesson("DI-p2", statement=bad))
+            == "invalid_spec:price_vocabulary_in_statement"
+        ), bad
+        assert (
+            project_lesson_market_blind(
+                _domain_entry(
+                    hypothesis=json.loads(
+                        _domain_lesson("DI-p2", statement=bad).model_dump_json()
+                    )["hypothesis"]
+                )
+            )
+            is None
+        ), bad
+
+
+def test_review_308_p3_1_malformed_counter_separate_from_market_content(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """P3-1: scenario.league 缺失的结构畸形条目计入独立 ``malformed``
+    计数器，不再混同真正的 statement 市场内容违规（审计口径）。"""
+    root = _registry(
+        tmp_path,
+        [("DI-ok", _domain_lesson("DI-ok"), True)],
+    )
+    # 畸形 domain 条目（scenario.league=None）无法经由正常 ingest 落进
+    # registry（契约禁止）；测试在 retrieve 入口边界注入投影形状的
+    # 畸形条目（篡改日志的投影后果），验证计数器口径。
+    malformed = json.loads(_domain_lesson("DI-malformed").model_dump_json())
+    malformed["hypothesis"]["scenario"]["league"] = None
+    malformed["support_status"] = "supported"
+
+    original = LessonRegistry.lesson_entries
+
+    def _patched(self, *, now=None):
+        return original(self, now=now) + [malformed]
+
+    monkeypatch.setattr(LessonRegistry, "lesson_entries", _patched)
+
+    wiring = retrieve_lesson_context(root, league="Bundesliga", now=NOW)
+    assert wiring["status"] == "ok"
+    assert [i["lesson_id"] for i in wiring["lessons"]] == ["DI-ok"]
+    # 畸形计数独立；market_content 保持 0（没有真实价格语句违规）
+    assert wiring["excluded"]["malformed"] == 1
+    assert wiring["excluded"]["market_content"] == 0
+
+
+def test_review_308_p3_3_coverage_pool_excludes_superseded_and_unsupported(
+    tmp_path: Path,
+) -> None:
+    """P3-3: 词表覆盖率口径只在可注入候选池（非 superseded 且
+    SUPPORTED）上统计，分母不再混入 superseded / 非 SUPPORTED 条目。"""
+    from scripts.check_regime_c_readiness import check_domain_injectable
+
+    good = _domain_entry()
+    superseded = _domain_entry(
+        lesson_id="DI-sup",
+    )
+    superseded["superseded_by"] = "DI-tail"
+    raw = _domain_entry(support_status="raw")
+
+    result = check_domain_injectable([good, superseded, raw])
+    assert result["status"] == "PASS"
+    assert result["details"]["domain_entries"] == 3
+    assert result["details"]["supported_injectable"] == 1
+    # 口径修正：覆盖率分母是候选池（1），不是全量 domain entries（3）
+    assert result["details"]["scene_wordlist_coverage"] == {"hits": 1, "total": 1}
+    assert result["details"]["direction_wordlist_coverage"] == {
+        "hits": 1,
+        "total": 1,
+    }

@@ -278,6 +278,11 @@ def check_domain_injectable(
     证据未积累——与统计类同 flag 同批激活，故域内证据是开旗前置
     条件)。scene/direction 词表覆盖只作观察项（details），不作硬
     门槛——词表外的 lesson 在 registry ingest 已被 fail-closed 拒绝。
+    词表覆盖口径（#308 review P3-3）：分母/分子只在「可注入候选
+    池」上统计——非 superseded 且 SUPPORTED 的 domain entries。
+    superseded 链祖先是审计痕迹（信息活在链尾），非 SUPPORTED
+    条目按 #302 裁定不注入；把它们计入只会让覆盖率观测值失真
+    （偏低）。
     """
     from trader.lessons.injection import project_lesson_market_blind
     from trader.lessons.spec import DIRECTION_WORDLIST, SCENE_WORDLIST
@@ -289,6 +294,7 @@ def check_domain_injectable(
             reason="skipped_registry_unloadable",
         )
     domain_total = 0
+    eligible_total = 0
     supported_injectable = 0
     scene_wordlist_hits = 0
     direction_wordlist_hits = 0
@@ -296,6 +302,11 @@ def check_domain_injectable(
         if entry.get("lesson_type") != "domain_insight":
             continue
         domain_total += 1
+        if entry.get("superseded_by"):
+            continue
+        if entry.get("support_status") != "supported":
+            continue
+        eligible_total += 1
         hypothesis = entry.get("hypothesis") or {}
         scenario = hypothesis.get("scenario") or {}
         judgement = hypothesis.get("judgement") or {}
@@ -303,24 +314,22 @@ def check_domain_injectable(
             scene_wordlist_hits += 1
         if judgement.get("direction") in DIRECTION_WORDLIST:
             direction_wordlist_hits += 1
-        if entry.get("superseded_by"):
-            continue
-        if entry.get("support_status") != "supported":
-            continue
         if project_lesson_market_blind(entry) is not None:
             supported_injectable += 1
     details = {
         "domain_entries": domain_total,
         "supported_injectable": supported_injectable,
         # 观察项：词表覆盖审计（registry ingest 已 fail-closed，
-        # 这里只做漂移观测，不作门槛）。
+        # 这里只做漂移观测，不作门槛）。#308 review P3-3：口径
+        # 只统计可注入候选池（非 superseded 且 SUPPORTED），
+        # 不含 superseded / 非 SUPPORTED 条目。
         "scene_wordlist_coverage": {
             "hits": scene_wordlist_hits,
-            "total": domain_total,
+            "total": eligible_total,
         },
         "direction_wordlist_coverage": {
             "hits": direction_wordlist_hits,
-            "total": domain_total,
+            "total": eligible_total,
         },
     }
     if supported_injectable == 0:

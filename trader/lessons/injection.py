@@ -293,6 +293,14 @@ def retrieve_lesson_context(
         "superseded": 0,
         "domain_support": 0,
         "scene": 0,
+        # #302 PR #308 review (P3-1): structurally malformed domain
+        # entries (scenario.league missing — the registry ingest
+        # contract forbids them, so their presence means a tampered
+        # or hand-edited log) get their OWN counter, distinct from
+        # genuine market-content violations — the audit口径 must
+        # not conflate "registry structure broken" with "statement
+        # carried price language".
+        "malformed": 0,
     }
     wiring["league_canonical"] = canonical_league(league)
     # #271: the league match runs on canonicalized values — the
@@ -324,7 +332,7 @@ def retrieve_lesson_context(
             scenario = hypothesis.get("scenario") or {}
             lesson_league = scenario.get("league")
             if lesson_league is None:
-                excluded["market_content"] += 1
+                excluded["malformed"] += 1
                 continue
             # raw/inconclusive domain lessons 默认不注入（#302 设计
             # 裁定）：未过 scenario_cohort 验证的叙述不进研究输入。
