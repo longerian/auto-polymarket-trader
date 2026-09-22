@@ -8,6 +8,7 @@ rate vs 0.5 (#215 §2 explicit note).
 """
 from __future__ import annotations
 
+import json
 import math
 import sqlite3
 from dataclasses import dataclass
@@ -1206,11 +1207,29 @@ def run_validator(lesson: Lesson, ctx: ValidationContext) -> dict[str, Any]:
 
 
 def journal_domain_insight_drop(payload: dict[str, Any]) -> None:
-    """#302 PR-D1 接口预留，PR-D2 实现：fail-open 丢弃路径的 journal
-    钩子（提炼器异常/词表外丢弃只写 operation-failures.log，不阻塞
-    复盘主链）。PR-D1 纯库层不写任何日志 — 本函数当前为 no-op，
-    签名冻结供 PR-D2 挂接。"""
-    # PR-D2: append to operation-failures.log (fail-open, never raise)
+    """#302 PR-D2 fail-open 丢弃路径的 journal 钩子：提炼器异常/
+    词表外丢弃只写 ``logs/operation-failures.log``（JSON 行，与
+    diag_log 同文件、不同格式），绝不抛出、绝不阻塞复盘主链。
+    pytest 下不落盘（同 diag_log 契约，防测试污染真实日志）。"""
+    import os
+
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return
+    try:
+        from datetime import UTC, datetime
+        from pathlib import Path
+
+        line = (
+            datetime.now(tz=UTC).isoformat()
+            + " domain_insight_drop "
+            + json.dumps(payload, sort_keys=True, ensure_ascii=False)
+            + "\n"
+        )
+        Path("logs").mkdir(parents=True, exist_ok=True)
+        with open("logs/operation-failures.log", "a", encoding="utf-8") as fh:
+            fh.write(line)
+    except OSError:
+        return
     return None
 
 

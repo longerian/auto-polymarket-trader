@@ -11,6 +11,10 @@ from typing import Any
 
 from trader.lessons.candidates import register_candidate
 from trader.lessons.datasources import default_football_db, default_ledgers_db
+from trader.lessons.domain_distiller import (
+    default_attributions_dir,
+    emit_v2_domain_insight_lessons,
+)
 from trader.lessons.funnel import funnel_report
 from trader.lessons.lineage import LineageStore
 from trader.lessons.registry import DEFAULT_REGISTRY_ROOT, LessonRegistry
@@ -34,12 +38,30 @@ def run_lessons_command(
     all_lessons: bool,
     now: str | None,
     file: str | None = None,
+    audit: bool = False,
+    attributions_dir: str | None = None,
+    trader_db: str | None = None,
 ) -> dict[str, Any]:
     ctx = ValidationContext(
         football_db=Path(football_db) if football_db else default_football_db(),
         ledgers_db=Path(ledgers_db) if ledgers_db else default_ledgers_db(),
         now=now or now_utc(),
     )
+    if action == "emit-domain-insight":
+        # #302 PR-D2: bounded distill entry point for the (future,
+        # user-adjudicated) 21:40 cron. ``--audit`` is the read-only
+        # dry run (same counters, zero registry writes).
+        from pathlib import Path as _P
+
+        return emit_v2_domain_insight_lessons(
+            registry_root,
+            _P(ledgers_db) if ledgers_db else default_ledgers_db(),
+            attributions_dir=attributions_dir or default_attributions_dir(),
+            trader_db=trader_db,
+            football_db=football_db,
+            as_of=now,
+            audit=audit,
+        )
     if action == "register":
         # P1-A (convergence review): the ONLY machine registration
         # path — a deterministic, Pydantic-validated, dedup-checked
@@ -113,3 +135,4 @@ def run_lessons_command(
 
 
 __all__ = ["run_lessons_command", "DEFAULT_REGISTRY_ROOT"]
+

@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any
 
 from trader.lessons.spec import (
+    DomainInsightLesson,
     FreshnessStatus,
     Lesson,
     SupportStatus,
@@ -199,6 +200,68 @@ class LessonRegistry:
                     "(same hypothesis_fingerprint; supersede explicitly "
                     "instead of re-registering)"
                 )
+        payload = {
+            "lesson": json.loads(lesson.model_dump_json()),
+            "hypothesis_fingerprint": fingerprint,
+        }
+        return self.append_event(
+            "lesson_created",
+            lesson_id=lesson.lesson_id,
+            payload=payload,
+            at=lesson.created_at,
+        )
+
+    def create_domain_insight_lesson(
+        self, lesson: DomainInsightLesson
+    ) -> dict[str, Any]:
+        """#302 PR-D2: the ONLY machine ingest for domain_insight
+        lessons (mirror of :meth:`create_lesson`, same append-only /
+        hash-chain / structural-dedup guarantees).
+
+        Same-fingerprint dedup is relaxed in exactly ONE case: the
+        candidate carries ``supersedes`` pointing at a chain holder
+        of that fingerprint — the #269 growth-continuation contract
+        (a new generation is a NEW lesson, never an in-place
+        rewrite). The distiller only issues such candidates on real
+        evidence growth / cohort shift; this method merely enforces
+        the structural precondition (fail-closed).
+        """
+        from trader.lessons.spec import domain_insight_fingerprint
+
+        events = self._load_events()
+        fingerprint = domain_insight_fingerprint(lesson)
+        same_fingerprint_holders: set[str] = set()
+        for event in events:
+            if event["event_type"] != "lesson_created":
+                continue
+            if (
+                event["payload"].get("hypothesis_fingerprint") == fingerprint
+            ):
+                same_fingerprint_holders.add(
+                    event["payload"]["lesson"]["lesson_id"]
+                )
+        for event in events:
+            if event["event_type"] != "lesson_created":
+                continue
+            existing_id = event["payload"]["lesson"]["lesson_id"]
+            if existing_id == lesson.lesson_id:
+                raise RegistryError(
+                    f"lesson {lesson.lesson_id!r} already exists "
+                    "(append-only: never re-create; supersede instead)"
+                )
+            if existing_id not in same_fingerprint_holders:
+                continue
+            # explicit #269 chain continuation: the candidate
+            # supersedes a member of this fingerprint's chain (the
+            # distiller guarantees it is the current tail).
+            if lesson.supersedes in same_fingerprint_holders:
+                continue
+            raise RegistryError(
+                f"lesson {lesson.lesson_id!r} duplicates the frozen "
+                f"hypothesis of existing lesson {existing_id!r} "
+                "(same fingerprint; supersede explicitly instead of "
+                "re-registering)"
+            )
         payload = {
             "lesson": json.loads(lesson.model_dump_json()),
             "hypothesis_fingerprint": fingerprint,

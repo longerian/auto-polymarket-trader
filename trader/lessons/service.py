@@ -119,6 +119,14 @@ def validate_all(
 
     outcomes: list[tuple[dict[str, Any], dict[str, Any]]] = []
     for entry in due:
+        # #302: domain_insight lessons validate through their own
+        # scenario_cohort lifecycle (PR-D1 gate + PR-D2 distiller),
+        # never the statistical Lesson validators — their hypothesis
+        # is a DomainInsightHypothesis, which run_validator is
+        # fail-closed against by design. Zero behavior change for
+        # the five statistical lesson types.
+        if entry.get("lesson_type") == "domain_insight":
+            continue
         lesson = _lesson_from_entry(entry)
         outcome = run_validator(lesson, run_ctx)
         outcomes.append((entry, outcome))
