@@ -67,7 +67,14 @@ when diagnosing an anomaly.
 
 After continuous eval, normalize any new raw traces with the deterministic
 batch adapter (Issue #136). Do **not** hand-roll a `for raw/*.jsonl` shell
-loop in the Agent prompt; discovery and control flow live in Python:
+loop in the Agent prompt; discovery and control flow live in Python.
+
+> **Retired from nightly (Issue #323, 2026-09-23):** the trace-normalization
+> step (Step 5a, including `scripts/run_production_trajectory.py` auto-grading)
+> is no longer executed by the daily-review eval sidecar — `data/eval-traces/raw`
+> has had no new sources since 2026-09-16, so nightly runs only produced a
+> deterministic NOOP line. The CLI below (and the trajectory grader) is
+> retained **for manual provenance tracing only**.
 
 ```bash
 python scripts/normalize_openclaw_trace.py \
@@ -91,9 +98,10 @@ production trajectory PASS from fixture smoke. Production trajectory profiles
 The SCAN profile is verified against real trace 9b306280.
 
 Dual-Judge is wired into the daily-review sidecar cron (Issue #142 P0-A split; formerly the 21:00 daily-review cron). The eval pipeline is:
-collection → normalization → continuous eval → trajectory grading →
-dual-judge adjudication → Silver/human-review. The "collection/normalization
-only" limitation has been lifted.
+collection → ~~normalization~~ → continuous eval → ~~trajectory grading~~ →
+dual-judge adjudication → Silver/human-review (normalization + trajectory
+grading retired from nightly by Issue #323; scripts kept for manual tracing).
+The "collection/normalization only" limitation has been lifted.
 
 ### Agent-behavior changes in this repository
 

@@ -25,6 +25,15 @@ scripts/normalize_openclaw_trace.py
 scripts/mine_eval_candidates.py
 ```
 
+> **Note (Issue #323, 2026-09-23):** the nightly trace-normalization layer
+> (sidecar Step 5a: `scripts/normalize_openclaw_trace.py` batch run +
+> `scripts/run_production_trajectory.py` auto-grading) is **retired from the
+> nightly eval sidecar** — `data/eval-traces/raw` has had no new sources since
+> 2026-09-16 and nightly execution only emitted a deterministic NOOP line.
+> Both scripts remain tracked here and are retained solely for manual
+> provenance tracing. Artifact classification and retention policy below are
+> unchanged.
+
 ### B. Runtime telemetry — NOT committed to Git
 
 These are reproducible from DB/runtime evidence and should not pollute Git history:

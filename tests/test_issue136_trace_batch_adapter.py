@@ -314,10 +314,30 @@ def test_prompt_has_no_agent_side_raw_glob_traversal() -> None:
     prompt = PROMPT.read_text(encoding="utf-8")
     assert "遍历 data/eval-traces/raw/*.jsonl" not in prompt
     assert "data/eval-traces/raw/<run-id>.jsonl" not in prompt
-    # Step 5a must invoke the deterministic batch CLI instead.
-    assert "--raw-dir data/eval-traces/raw" in prompt
-    assert "--normalized-dir data/eval-traces/normalized" in prompt
-    assert "禁止自行遍历" in prompt
+
+
+def test_prompt_step5a_retired_no_nightly_invocation() -> None:
+    """Issue #323 (方案 A): Step 5a retired from the nightly sidecar run.
+
+    The prompt must carry the retirement note (scripts retained for manual
+    provenance tracing) and must NOT contain the old batch CLI / production
+    trajectory auto-grading invocations — the nightly report no longer
+    emits the daily deterministic trace NOOP line.
+    """
+    prompt = PROMPT.read_text(encoding="utf-8")
+    # Retirement note present, with scripts kept for manual provenance.
+    assert "已退役" in prompt
+    assert "#323" in prompt
+    assert "scripts/normalize_openclaw_trace.py" in prompt
+    assert "scripts/run_production_trajectory.py" in prompt
+    # Old nightly invocations and artifacts are gone from the prompt.
+    assert ".venv/bin/python scripts/normalize_openclaw_trace.py" not in prompt
+    assert "--raw-dir data/eval-traces/raw" not in prompt
+    assert "--normalized-dir data/eval-traces/normalized" not in prompt
+    assert "run_production_trajectory.py --db" not in prompt
+    assert "trajectory-latest.json" not in prompt
+    # 5b dependency wording updated: no longer "after Trace Normalization".
+    assert "Trace Normalization 后执行" not in prompt
 
 
 # --- 8. prompt: Steps 5/5a/5b/5c non-fatal eval sidecar contract (issue #142 P0-A: asserted against the SIDECAR prompt) -----------
