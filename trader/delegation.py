@@ -1187,8 +1187,23 @@ def validate_hindsight_attribution(
             raise HindsightValidationError(
                 f"missing_signal_candidates[{index}] must be an object"
             )
+        # Issue #316 one-shot compat: early daily-review LLM runs named
+        # the linked claim field ``linked_post_match_claim`` instead of
+        # the canonical ``post_match_claim``. Read-time fallback for
+        # validation only — the staging file is never rewritten here.
+        # Semantics (intentional): the fallback fires whenever the
+        # canonical value is absent OR blank — a blank canonical claim
+        # carries no signal, so an empty string must not block recovery
+        # of a well-formed legacy value.
+        claim_value = item.get("post_match_claim")
+        if not (isinstance(claim_value, str) and claim_value.strip()):
+            legacy_value = item.get("linked_post_match_claim")
+            if isinstance(legacy_value, str) and legacy_value.strip():
+                claim_value = legacy_value
         for field in _HINDSIGHT_BACKSEARCH_FIELDS:
-            value = item.get(field)
+            value = (
+                claim_value if field == "post_match_claim" else item.get(field)
+            )
             if not isinstance(value, str) or not value.strip():
                 raise HindsightValidationError(
                     f"missing_signal_candidates[{index}] missing '{field}'"
@@ -1202,7 +1217,7 @@ def validate_hindsight_attribution(
                 "must be one of 未查/被淹没/源质量 (观察 is post-mortem-only "
                 "and may not enter the register)"
             )
-        if item.get("post_match_claim") not in evidence_claims:
+        if claim_value not in evidence_claims:
             raise HindsightValidationError(
                 f"missing_signal_candidates[{index}] post_match_claim "
                 "not found in post_match_evidence (chain broken)"

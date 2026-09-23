@@ -1057,6 +1057,108 @@ def test_hindsight_candidate_missing_original_evidence_ref_rejected(tmp_path: Pa
         validate_hindsight_attribution(staging, "3435015")
 
 
+# Issue #316: LLM field-name drift (linked_post_match_claim) regressions
+def test_hindsight_candidate_missing_post_match_claim_rejected(
+    tmp_path: Path,
+) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    del payload["missing_signal_candidates"][0]["post_match_claim"]
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(
+        HindsightValidationError, match="missing 'post_match_claim'"
+    ):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_candidate_legacy_linked_name_validates(tmp_path: Path) -> None:
+    from trader.delegation import (
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    candidate = payload["missing_signal_candidates"][0]
+    candidate["linked_post_match_claim"] = candidate["post_match_claim"]
+    del candidate["post_match_claim"]
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(payload, ensure_ascii=False, indent=2)
+    staging.write_text(raw, encoding="utf-8")
+    result = validate_hindsight_attribution(staging, "3435015")
+    assert result["attribution_class"] == "research_gap"
+    # read-only: the staging file itself is never rewritten by the validator
+    assert staging.read_text(encoding="utf-8") == raw
+
+
+def test_hindsight_candidate_both_claim_names_missing_rejected(
+    tmp_path: Path,
+) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    candidate = payload["missing_signal_candidates"][0]
+    del candidate["post_match_claim"]
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(payload, ensure_ascii=False)
+    staging.write_text(raw, encoding="utf-8")
+    with pytest.raises(
+        HindsightValidationError, match="missing 'post_match_claim'"
+    ):
+        validate_hindsight_attribution(staging, "3435015")
+    assert staging.read_text(encoding="utf-8") == raw  # fail leaves file intact
+
+
+def test_hindsight_validator_never_mutates_staging_bytes(tmp_path: Path) -> None:
+    from trader.delegation import (
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    raw = json.dumps(payload, ensure_ascii=False)
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(raw, encoding="utf-8")
+    validate_hindsight_attribution(staging, "3435015")
+    assert staging.read_text(encoding="utf-8") == raw
+
+
+def test_daily_review_pins_missing_signal_candidates_field_schema() -> None:
+    """Issue #316 hermetic guard: the §3a prompt field-name block must
+    stay a subset of (here: exactly) ``_HINDSIGHT_BACKSEARCH_FIELDS``
+    so the LLM producer contract cannot drift from the validator."""
+    import re
+
+    from trader.delegation import _HINDSIGHT_BACKSEARCH_FIELDS
+
+    review = Path(
+        __file__).resolve().parents[1] / "openclaw" / "prompts" / "daily-review.md"
+    text = review.read_text(encoding="utf-8")
+    marker = "missing_signal_candidates 逐字段 schema"
+    block_start = text.index(marker)
+    fenced = re.findall(r"```\n(.*?)\n?```", text[block_start:], re.DOTALL)
+    assert fenced, "§3a must pin the field schema in a fenced block"
+    pinned = {
+        line.strip() for line in fenced[0].splitlines() if line.strip()
+    }
+    assert pinned == set(_HINDSIGHT_BACKSEARCH_FIELDS)
+    # The forbidden-variant clause must name the drifted alias explicitly.
+    assert "linked_post_match_claim" in text[block_start:]
+
+
 def test_daily_review_prompt_pins_deterministic_hindsight_gate() -> None:
     review = Path(
         __file__).resolve().parents[1] / "openclaw" / "prompts" / "daily-review.md"
