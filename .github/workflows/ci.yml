@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [master]
+  schedule:
+    # 19:00 UTC = 03:00 Beijing (next day). Nightly full regression on master (#320).
+    - cron: "0 19 * * *"
 
 # No secrets needed: everything below is hermetic (fixtures/tmp_path).
 # No real providers, no production DB, no trading, no remote writes.
@@ -11,13 +14,27 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # Nightly runs get their own group so a late-night master push cannot
+  # silently cancel the nightly full regression (#320 review P1).
+  group: ci-${{ github.event_name == 'schedule' && 'nightly' || github.ref }}
   cancel-in-progress: true
+
+# Shared setup for self-hosted persistent venv (#320):
+# reuse ~/.cache/ci-venv/py312 across runs; only reinstall deps when
+# pyproject.toml hash changes. Single runner executes jobs serially,
+# so a shared venv path is race-free.
+env:
+  # NOTE: workflow env blocks do not support $HOME interpolation; this path
+  # is intentionally bound to the runner user (single-user self-hosted homelab).
+  # If the runner user ever changes, this simply creates a fresh venv.
+  CI_VENV: /home/longerian/.cache/ci-venv/py312
 
 jobs:
   focused-tests:
     name: focused-tests
     runs-on: self-hosted
+    # Nightly full-suite is a superset; skip the redundant focused pass (#320 review P3).
+    if: github.event_name != 'schedule'
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -25,8 +42,27 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install dependencies
-        run: pip install -e ".[dev]"
+      - name: Restore persistent venv
+        run: |
+          mkdir -p "$(dirname "$CI_VENV")"
+          if [ ! -x "$CI_VENV/bin/python" ]; then
+            python -m venv "$CI_VENV"
+          fi
+          echo "$CI_VENV/bin" >> "$GITHUB_PATH"
+          "$CI_VENV/bin/python" -m pip install -q --upgrade pip
+      - name: Install dependencies (idempotent)
+        run: |
+          HASH="$(sha256sum pyproject.toml | cut -d' ' -f1)"
+          STAMP="$CI_VENV/.pyproject.sha256"
+          if [ "$(cat "$STAMP" 2>/dev/null || true)" = "$HASH" ]; then
+            echo "pyproject.toml unchanged -> skipping full install"
+            # Repoint the editable install at the current checkout (seconds).
+            "$CI_VENV/bin/pip" install -q --no-deps -e .
+          else
+            echo "pyproject.toml changed -> full install"
+            "$CI_VENV/bin/pip" install -e ".[dev]"
+            echo "$HASH" > "$STAMP"
+          fi
       - name: Focused deterministic contract tests
         run: >
           pytest tests/test_delegation.py
@@ -65,6 +101,9 @@ jobs:
   full-suite:
     name: full-suite
     runs-on: self-hosted
+    # PRs: parallel full suite. master push: skip entirely (focused-tests only,
+    # #320). Nightly schedule: full parallel + serial regression on master.
+    if: github.event_name == 'pull_request' || github.event_name == 'schedule'
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -72,10 +111,28 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install dependencies
-        run: pip install -e ".[dev]"
+      - name: Restore persistent venv
+        run: |
+          mkdir -p "$(dirname "$CI_VENV")"
+          if [ ! -x "$CI_VENV/bin/python" ]; then
+            python -m venv "$CI_VENV"
+          fi
+          echo "$CI_VENV/bin" >> "$GITHUB_PATH"
+          "$CI_VENV/bin/python" -m pip install -q --upgrade pip
+      - name: Install dependencies (idempotent)
+        run: |
+          HASH="$(sha256sum pyproject.toml | cut -d' ' -f1)"
+          STAMP="$CI_VENV/.pyproject.sha256"
+          if [ "$(cat "$STAMP" 2>/dev/null || true)" = "$HASH" ]; then
+            echo "pyproject.toml unchanged -> skipping full install"
+            "$CI_VENV/bin/pip" install -q --no-deps -e .
+          else
+            echo "pyproject.toml changed -> full install"
+            "$CI_VENV/bin/pip" install -e ".[dev]"
+            echo "$HASH" > "$STAMP"
+          fi
       - name: Full test suite (parallel, #307)
         run: pytest -q -n auto --timeout=120
-      - name: Full test suite (serial, optional regression)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      - name: Full test suite (serial, nightly regression #320)
+        if: github.event_name == 'schedule'
         run: pytest -q
