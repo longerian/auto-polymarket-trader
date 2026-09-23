@@ -93,6 +93,11 @@ Contract (mandatory):
 - Base your judgment ONLY on the evidence quality, source reliability, and reasoning adequacy stated in the packet.
 - Your ENTIRE response must be the output JSON described in the packet — no prose outside the JSON block.
 - You must copy the packet's `**Packet Digest:**` value verbatim into the `packet_digest` field of your output JSON (finalize hard-verifies it; mismatch = case discarded).
+- The `material_evidence_ids` in your output JSON must be copied
+  CHARACTER-FOR-CHARACTER from the `evidence_id` fields in the packet above.
+  Do NOT retype, abbreviate, spell-correct, translate, or invent evidence
+  IDs — finalize hard-verifies each ID against the packet and rejects the
+  whole case on any mismatch (Issue #318).
 
 --- BEGIN BLIND PACKET (inlined; relay verbatim) ---
 """

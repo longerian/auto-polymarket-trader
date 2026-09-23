@@ -849,6 +849,10 @@ Review the above research assessment and provide your judgment.
 - You must NOT use any information that was not available at the cutoff time.
 - Do NOT search for or reference the final score, match result, or realized PnL.
 - Base your judgment ONLY on the evidence quality, source reliability, and reasoning adequacy.
+- `material_evidence_ids` must be copied CHARACTER-FOR-CHARACTER from the
+  `evidence_id` fields in this packet — no retyping, abbreviating,
+  spell-correcting, or inventing IDs (Issue #318: finalize rejects the
+  whole case on any ID mismatch).
 
 **Output (JSON only, no prose outside JSON):**
 ```json

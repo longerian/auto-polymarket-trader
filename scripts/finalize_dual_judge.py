@@ -55,6 +55,114 @@ from trader.dual_judge import (  # noqa: E402
 )
 from trader.dual_judge_delivery import compose_delivery  # noqa: E402
 
+# Issue #318: structured journal for evidence-id spelling drift.  The
+# fail-closed rejection itself is UNCHANGED (per-case error, case stays
+# retryable); this journal only adds post-hoc observability so drift
+# incidents (e.g. playmakerstats -> playakerstats) can be counted without
+# grepping stderr CASE-ERROR lines.
+EVIDENCE_DRIFT_JOURNAL_NAME = "evidence-drift-journal.jsonl"
+EVIDENCE_DRIFT_MAX_EDIT_DISTANCE = 2
+
+
+def _edit_distance_bounded(
+    a: str, b: str, cap: int = EVIDENCE_DRIFT_MAX_EDIT_DISTANCE
+) -> int:
+    """Levenshtein distance, early-exit once it exceeds ``cap``.
+
+    Returns ``cap + 1`` when the distance is above the cap.  Evidence ids
+    are short strings, so the O(len*a*len*b) loop is fine here.
+    """
+    if abs(len(a) - len(b)) > cap:
+        return cap + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        best = i
+        for j, cb in enumerate(b, 1):
+            cost = 0 if ca == cb else 1
+            val = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+            cur.append(val)
+            best = min(best, val)
+        if best > cap:
+            return cap + 1
+        prev = cur
+    return prev[-1] if prev[-1] <= cap else cap + 1
+
+
+def _journal_evidence_drift(
+    bench_root: Path,
+    case_id: str,
+    cutoff_at: str | None,
+    case_entry: dict[str, Any],
+    raw_outputs: list[Any],
+    judge_ids: list[str],
+) -> list[str]:
+    """Append one structured JSONL record per drifted evidence id.
+
+    Best-effort observability ONLY (Issue #318): any exception is swallowed
+    — journaling must never change the finalize verdict or crash the batch.
+    A drift record is emitted only for a reported id that is NOT in the
+    valid packet set but sits within a small edit distance of one that is
+    (i.e. looks like a typo, not an invention).
+    """
+    from trader.dual_judge import prepare_blind_packet
+
+    records: list[str] = []
+    try:
+        effective_cutoff = (
+            cutoff_at or case_entry.get("cutoff_at") or case_entry.get("researched_at")
+        )
+        if not effective_cutoff:
+            return records
+        blind = prepare_blind_packet(case_entry, cutoff_at=effective_cutoff)
+        valid_ids = sorted(
+            str(item.get("evidence_id"))
+            for item in blind.get("evidence", [])
+            if isinstance(item, dict) and item.get("evidence_id")
+        )
+        if not valid_ids:
+            return records
+        import time
+
+        for judge_id, raw in zip(judge_ids, raw_outputs):
+            if not isinstance(raw, dict):
+                continue
+            reported = raw.get("material_evidence_ids")
+            if not isinstance(reported, list):
+                continue
+            for rid in reported:
+                rid = str(rid)
+                if rid in valid_ids:
+                    continue
+                for vid in valid_ids:
+                    dist = _edit_distance_bounded(rid, vid)
+                    if dist <= EVIDENCE_DRIFT_MAX_EDIT_DISTANCE:
+                        record = {
+                            "recorded_at": time.strftime(
+                                "%Y-%m-%dT%H:%M:%SZ", time.gmtime()
+                            ),
+                            "issue": "318",
+                            "kind": "evidence_id_spelling_drift",
+                            "case_id": case_id,
+                            "judge_id": judge_id,
+                            "reported_id": rid,
+                            "closest_valid_id": vid,
+                            "edit_distance": dist,
+                        }
+                        records.append(
+                            json.dumps(record, ensure_ascii=False)
+                        )
+                        break
+        if records:
+            journal_path = bench_root / EVIDENCE_DRIFT_JOURNAL_NAME
+            journal_path.parent.mkdir(parents=True, exist_ok=True)
+            with journal_path.open("a", encoding="utf-8") as fh:
+                for line in records:
+                    fh.write(line + "\n")
+    except Exception:  # observability only — never fail the batch
+        return []
+    return records
+
 
 def _load_inputs(path: Path | None) -> list[dict[str, Any]]:
     if path is not None:
@@ -236,6 +344,12 @@ def finalize_from_plan(
             per_case_errors.append(
                 f"{case_id}: validation/adjudication error(s): "
                 + "; ".join(result.errors)
+            )
+            # Issue #318: post-hoc drift observability.  The rejection is
+            # unchanged (case stays retryable); only journaling is added.
+            _journal_evidence_drift(
+                bench_root, case_id, entry.get("cutoff_at"), case_entry,
+                raw_outputs, judge_ids,
             )
             continue
 

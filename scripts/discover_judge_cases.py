@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sqlite3
 import sys
 from datetime import datetime, timezone
@@ -67,6 +68,42 @@ def _normalize_case_hash(value: str | None) -> str | None:
 # Status constants for discovered cases
 STATUS_PENDING = "PENDING"
 STATUS_UNJUDGEABLE = "UNJUDGEABLE"
+
+
+def _is_terminal_resolution(entry: dict[str, Any] | None) -> bool:
+    """True when a state entry records a TERMINAL human adjudication.
+
+    Issue #318: entries carrying ``resolution`` (e.g. "human CLEAR ...") or
+    ``human_adjudication`` (e.g. "CLEAR"/"WATCH") are terminally decided by
+    a human.  These legacy human entries often lack ``case_hash`` /
+    ``template_version``, so the strict hash-match idempotency check never
+    suppressed them — the case was re-discovered as READY every night.
+    A terminal human decision is final: suppress regardless of hash.
+    """
+    if not isinstance(entry, dict):
+        return False
+    return bool(entry.get("resolution") or entry.get("human_adjudication"))
+
+
+_VARIANT_SUFFIX_RE = re.compile(r"-t(?:2|24)-[0-9a-f]{6,}$")
+
+
+def _variant_base(case_id: str) -> str:
+    """Strip a ``-t2-<hex>`` / ``-t24-<hex>`` variant suffix from a case id.
+
+    Issue #318: the same market is researched at several phases (t0, T-2,
+    T-24) producing sibling case ids like ``daily-...-m021`` and
+    ``daily-...-m021-t24-5e7b95136b14``.  A terminal human resolution on
+    ANY sibling closes the market's case family: every variant must be
+    suppressed from further judge spawning.  Ids without a variant suffix
+    (including the ``edge-sized-v2:*`` namespace) map to themselves.
+    """
+    return _VARIANT_SUFFIX_RE.sub("", case_id)
+
+
+def _state_key_base(state_key: str) -> str:
+    """Strip the trailing ``_v<template_version>`` from a state key."""
+    return re.sub(r"_v\d+$", "", state_key)
 
 
 def _parse_cutoff(assessment: dict[str, Any]) -> str | None:
@@ -184,6 +221,19 @@ def discover_pending_judge_cases(
 
     from trader.dbpaths import guard_live_db
 
+    # Issue #318: family-wide terminal-resolution index.  Any state entry
+    # (any template version, any phase variant) carrying a terminal human
+    # resolution closes the whole case family: sibling t0/t2/t24 variants
+    # of the same market must never be re-listed as READY.  Real-world
+    # case: daily-20260904T120149Z-m021_v1 held "resolution: human CLEAR
+    # 2026-09-18" while the t24 sibling kept re-entering the nightly plan,
+    # inflating expected_spawn_count and firing #260 SPAWN-COUNT-MISMATCH.
+    terminal_bases: set[str] = {
+        _state_key_base(state_key)
+        for state_key, val in completed_state.items()
+        if _is_terminal_resolution(val)
+    }
+
     guard_live_db(db_path)
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
@@ -248,6 +298,12 @@ def discover_pending_judge_cases(
         state_key = f"{case_id}_v{template_version}"
         if use_completion_state:
             entry = completed_state.get(state_key)
+            # Issue #318: terminal human resolution dominates — suppress even
+            # when the legacy human entry lacks case_hash/template_version
+            # (the strict hash-match below could never fire for those, so
+            # human-adjudicated cases were re-discovered as READY nightly).
+            if _is_terminal_resolution(entry):
+                continue
             if (
                 entry
                 and entry.get("completed") is True
@@ -255,6 +311,10 @@ def discover_pending_judge_cases(
                 and _normalize_case_hash(entry.get("case_hash"))
                 == _normalize_case_hash(case_hash)
             ):
+                continue
+            # Issue #318: a terminal resolution on ANY sibling variant
+            # (t0/t2/t24) closes this case's family — suppress.
+            if _variant_base(case_id) in terminal_bases:
                 continue
         else:
             # Fallback: check judge file existence
