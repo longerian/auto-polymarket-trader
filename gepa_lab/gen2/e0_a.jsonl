@@ -1,0 +1,30 @@
+{"market_id":"3312945","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无任何赔率/胜率数字，输出均衡 0.33/0.33/0.33（和为1）"}
+{"market_id":"4182978","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"4192785","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"4192775","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"3989249","forecast_probabilities":{"home":0.58,"draw":0.22,"away":0.20},"confidence":"medium","reasoning_brief":"Sports Mole 模型 57.87/22.14/19.96 归一化（锚：模型胜率）"}
+{"market_id":"3452509","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"3965726","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"仅 xG/历史数据，非赔率或胜率，均衡分布"}
+{"market_id":"3791987","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"仅赛果/xG 数据，无赔率报价，均衡分布"}
+{"market_id":"4208332","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"仅 xG 数据，无赔率报价，均衡分布"}
+{"market_id":"4016612","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"3977558","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"3618949","forecast_probabilities":{"home":0.78,"draw":0.15,"away":0.07},"confidence":"high","reasoning_brief":"跨书 1X2 赔率区间取中值 1.22/6.50/13.25，隐含概率去水归一化（锚：博彩赔率）"}
+{"market_id":"3653999","forecast_probabilities":{"home":0.44,"draw":0.26,"away":0.30},"confidence":"medium","reasoning_brief":"wincomparator 模型 41.5% + Polymarket 45.5% + 贴士共识 44/26/30 三源均值归一化（锚：多源市场概率）"}
+{"market_id":"4019510","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"仅战术描述无概率数字，均衡分布"}
+{"market_id":"3684972","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"xG 投影与 BTTS 非 1X2 胜率，均衡分布"}
+{"market_id":"3977525","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"仅赛果/xG 数据，无赔率报价，均衡分布"}
+{"market_id":"3989251","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"仅 xG/控球数据，无赔率报价，均衡分布"}
+{"market_id":"4312337","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"4111390","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"Elo 分差非赔率/胜率报价，均衡分布"}
+{"market_id":"3977521","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"3832912","forecast_probabilities":{"home":0.13,"draw":0.17,"away":0.70},"confidence":"high","reasoning_brief":"Dimers 模型 Barcelona 70.0/17.5/12.6，映射为 home(Valencia)12.6/draw17.5/away(Barca)70.0 归一化（锚：模型胜率）"}
+{"market_id":"3304498","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"仅 xG/关键传球数据，无赔率报价，均衡分布"}
+{"market_id":"3977549","forecast_probabilities":{"home":0.47,"draw":0.24,"away":0.29},"confidence":"medium","reasoning_brief":"独立模型 46.6/24.4/29.0 归一化（锚：模型胜率）"}
+{"market_id":"4016607","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"power rank 非 1X2 概率，均衡分布"}
+{"market_id":"3755906","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"仅战绩/xG 数据，无赔率报价，均衡分布"}
+{"market_id":"4192759","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"xG 投影与定性 favorite 非 1X2 概率，均衡分布"}
+{"market_id":"3305245","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"3300145","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"4019521","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}
+{"market_id":"3829927","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"无赔率/概率报价，均衡分布"}

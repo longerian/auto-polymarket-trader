@@ -1,0 +1,30 @@
+{"market_id":"4223138","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无任何赔率/胜率报价，输出无锚默认 0.33/0.33/0.33"}
+{"market_id":"3474300","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率数字（0.62 ask 仅见于 contrary_case，禁用），输出无锚默认"}
+{"market_id":"3792010","forecast_probabilities":{"home":0.82,"draw":0.12,"away":0.06},"confidence":"high","reasoning_brief":"锚：Dimers 模型 79.9/13.1/7.0 与 bookmaker -525(≈84%) 均值，home≈0.82，draw/away 按 Dimers 比例分配"}
+{"market_id":"4223147","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"证据仅 xG/战绩，无赔率或胜率报价，无锚默认"}
+{"market_id":"3989284","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"证据仅 xG 数据，无赔率/胜率报价，无锚默认"}
+{"market_id":"3305524","forecast_probabilities":{"home":0.25,"draw":0.24,"away":0.51},"confidence":"medium","reasoning_brief":"锚：Transfermarkt 博赔 Vancouver 客胜 1.94(隐含≈51%)，仅有客胜单边报价，剩余 0.49 均分主/平"}
+{"market_id":"3625681","forecast_probabilities":{"home":0.51,"draw":0.26,"away":0.23},"confidence":"high","reasoning_brief":"锚：博彩赔率 1.82-1.87/3.60-3.80/4.00-4.20 与 SmartBet 平局 27.41% 取均值后归一化"}
+{"market_id":"3791978","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"证据仅防守 xG 统计，无赔率/胜率报价，无锚默认"}
+{"market_id":"3757656","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"3312948","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"4016609","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"3438312","forecast_probabilities":{"home":0.69,"draw":0.14,"away":0.17},"confidence":"high","reasoning_brief":"锚：bookmaker 皇马 -210(≈68%)、Espanyol +630(≈13.7%)、平局 +470(≈17.5%)，去水归一化"}
+{"market_id":"3977564","forecast_probabilities":{"home":0.85,"draw":0.07,"away":0.08},"confidence":"medium","reasoning_brief":"锚：多个预测市场报价拜仁胜 mid-80s%、Bodø/Glimt 个位数%，取 85/8，平局取残差"}
+{"market_id":"3868710","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价（仅伤病描述），无锚默认"}
+{"market_id":"3304918","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"证据仅战绩/积分描述，无赔率/胜率报价，无锚默认"}
+{"market_id":"3684977","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"3791955","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"3791970","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"证据仅 xG/阵容，无赔率/胜率报价，无锚默认"}
+{"market_id":"3316731","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"仅历史'0.60 热门'的旧例引用，非本场报价，无锚默认"}
+{"market_id":"3791994","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"4223178","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"4277502","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"证据仅 H2H 与 xG 预期(1.43-1.22)，非胜率报价，无锚默认"}
+{"market_id":"4273111","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"4223165","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"证据仅 xG 比分投影(1.55-0.95)，非胜率报价，无锚默认"}
+{"market_id":"3476550","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"4046416","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"3791936","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"证据仅战绩/H2H，无赔率/胜率报价，无锚默认"}
+{"market_id":"4240210","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"证据仅球员评分/进球数，非胜率报价，无锚默认"}
+{"market_id":"3545723","forecast_probabilities":{"home":0.33,"draw":0.33,"away":0.34},"confidence":"low","reasoning_brief":"frozen_evidence 无赔率/胜率报价，无锚默认"}
+{"market_id":"3291143","forecast_probabilities":{"home":0.64,"draw":0.18,"away":0.18},"confidence":"medium","reasoning_brief":"锚：Squawka 62% 与市场 0.65 的均值 home≈0.64，剩余 0.36 均分平/客"}
