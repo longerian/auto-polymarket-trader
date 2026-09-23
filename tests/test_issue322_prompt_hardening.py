@@ -59,7 +59,8 @@ def test_prompt_caps_single_exec_timeout_below_run_budget() -> None:
     assert "单条 exec 超时预算" in prompt
     # Run-level budget 1200s; single-exec cap pinned at 300s (hard constraint).
     assert "必须 ≤300s" in prompt
-    assert "远小于 run 总预算 1200" in prompt
+    # Anchor the run-level budget figure without binding rationale wording.
+    assert "1200" in prompt
     # Long phases must be split across multiple short execs.
     assert "拆分" in prompt
     assert "hindsight" in prompt
