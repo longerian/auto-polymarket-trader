@@ -793,7 +793,7 @@ for i in range(10):
     procs = [
         subprocess.Popen(
             [sys.executable, "-c", script, str(tmp_path / "reg"), tag],
-            cwd=Path(__file__).resolve().parents[1],
+            cwd=Path(__file__).resolve().parents[2],
         )
         for tag in ("a", "b")
     ]

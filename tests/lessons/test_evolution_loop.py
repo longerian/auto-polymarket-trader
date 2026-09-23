@@ -25,6 +25,7 @@ import json
 from pathlib import Path
 
 import pytest
+from _helpers import lesson_entry as _entry
 
 from trader.evolution_evidence import _collect_validated_lessons
 from trader.experiment_tracker import register_experiment
@@ -146,12 +147,6 @@ def _supported_setup(tmp_path: Path, lesson_id: str = "L900") -> LessonRegistry:
     )
     assert report["results"][0]["gate"] == "SUPPORTED", report["results"]
     return registry
-
-
-def _entry(registry: LessonRegistry, lesson_id: str, *, now: str = NOW):
-    return {
-        e["lesson_id"]: e for e in registry.lesson_entries(now=now)
-    }[lesson_id]
 
 
 def _typed_ref(registry: LessonRegistry, lesson_id: str) -> LessonRef:
