@@ -137,6 +137,23 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      official_match_report|professional_media|beat_reporter|
      tactical_analysis|match_data）/ post_match_published_at /
      reliability_note / observed_match_fact（可选，xG/阵容/红牌/换人事实）
+   - **missing_signal_candidates 逐字段 schema（与 validator
+     `trader/delegation.py` `_HINDSIGHT_BACKSEARCH_FIELDS` 逐字一致，
+     字段名不得有任何同义变体）**：每个 candidate 必须且仅需包含
+     以下字段：
+     ```
+     post_match_claim
+     pre_match_source_url
+     pre_match_published_at
+     decision_cutoff_at
+     evidence_diff_class
+     original_evidence_ref
+     ```
+     禁止使用变体字段名（如 `linked_post_match_claim`、`claim`、
+     `linked_claim`、`signal` 等）；字段名不同即为 schema 违规，
+     验证器 fail closed 卡 staging。`post_match_claim` 的值必须
+     与 post_match_evidence[].post_match_claim 中的某一条完全一致
+     （链条闭合），且 pre_match_published_at <= decision_cutoff_at
    - 对比决策时 research JSON 的 evidence[]，逐项记录，形成
      **赛后原因 → 赛前反查 → 原 evidence[] diff 的完整链条**：
      1. 从赛后专业资料提炼 post_match_claim（如"首回合大比分领先，本场
