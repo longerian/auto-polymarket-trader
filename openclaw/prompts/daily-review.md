@@ -11,7 +11,7 @@
 ## 时间要求
 - 所有时间必须用北京时间（Asia/Shanghai）
 - **单条 exec 超时预算**：整个 run 的 timeoutSeconds=1200 是总预算；
-  任何单条 shell exec 的 timeoutSeconds 必须远小于 1200（建议 ≤300s），
+  任何单条 shell exec 的 timeoutSeconds 必须 ≤300s（硬约束，远小于 run 总预算 1200），
   长耗时段落（3a hindsight 多源检索、结算结果搜索等）必须拆分为
   多条短 exec 分段执行，禁止用一条长命令试图覆盖全部工作——
   9/22、9/23 已实测连续两晚因单工具卡满触发 cron 级超时（issue #322）

@@ -35,8 +35,8 @@ def test_prompt_forbids_inline_shell_loops_over_runs() -> None:
 
     assert "禁止临场内联 shell 循环" in prompt
     # The forbidden pattern is named concretely.
-    assert "python -c" in prompt
-    assert "for" in prompt
+    assert "for ... in runs/" in prompt
+    assert "禁止在 shell 里临场拼装" in prompt
     # Root cause references the incident.
     assert "2026-09-23" in prompt
     assert "#322" in prompt
@@ -56,10 +56,10 @@ def test_prompt_provides_safe_alternatives_for_batch_reads() -> None:
 def test_prompt_caps_single_exec_timeout_below_run_budget() -> None:
     prompt = _read(PROMPT)
 
-    assert "单条 exec 超时预算" in prompt or "timeoutSeconds" in prompt
-    # The run-level budget is 1200s and single execs must stay well below it.
-    assert "1200" in prompt
-    assert "远小于" in prompt
+    assert "单条 exec 超时预算" in prompt
+    # Run-level budget 1200s; single-exec cap pinned at 300s (hard constraint).
+    assert "必须 ≤300s" in prompt
+    assert "远小于 run 总预算 1200" in prompt
     # Long phases must be split across multiple short execs.
     assert "拆分" in prompt
     assert "hindsight" in prompt
