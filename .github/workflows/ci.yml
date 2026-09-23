@@ -14,7 +14,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # Nightly runs get their own group so a late-night master push cannot
+  # silently cancel the nightly full regression (#320 review P1).
+  group: ci-${{ github.event_name == 'schedule' && 'nightly' || github.ref }}
   cancel-in-progress: true
 
 # Shared setup for self-hosted persistent venv (#320):
@@ -22,12 +24,17 @@ concurrency:
 # pyproject.toml hash changes. Single runner executes jobs serially,
 # so a shared venv path is race-free.
 env:
+  # NOTE: workflow env blocks do not support $HOME interpolation; this path
+  # is intentionally bound to the runner user (single-user self-hosted homelab).
+  # If the runner user ever changes, this simply creates a fresh venv.
   CI_VENV: /home/longerian/.cache/ci-venv/py312
 
 jobs:
   focused-tests:
     name: focused-tests
     runs-on: self-hosted
+    # Nightly full-suite is a superset; skip the redundant focused pass (#320 review P3).
+    if: github.event_name != 'schedule'
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
