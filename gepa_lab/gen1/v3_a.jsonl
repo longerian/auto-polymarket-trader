@@ -1,0 +1,30 @@
+{"market_id": "3312945", "forecast_probabilities": {"home": 0.55, "draw": 0.26, "away": 0.19}, "confidence": "medium", "reasoning_brief": "América榜首且主力完整，San Luis联赛阵容存疑且Leagues Cup惨败，客队近0.19高于下限"}
+{"market_id": "4182978", "forecast_probabilities": {"home": 0.54, "draw": 0.27, "away": 0.19}, "confidence": "medium", "reasoning_brief": "Atletico主场强且H2H碾压，但一周三赛+德比在即的轮换风险推高平局"}
+{"market_id": "4192785", "forecast_probabilities": {"home": 0.26, "draw": 0.29, "away": 0.45}, "confidence": "medium", "reasoning_brief": "Salzburg强势但4名以上防守主力缺阵含一门，触发弱势方地板规则，Levski主场不败上调至0.26"}
+{"market_id": "4192775", "forecast_probabilities": {"home": 0.28, "draw": 0.30, "away": 0.42}, "confidence": "medium", "reasoning_brief": "Rennes法甲第2略优，但双方实力接近差<0.10，平局上调至0.30"}
+{"market_id": "3989249", "forecast_probabilities": {"home": 0.50, "draw": 0.25, "away": 0.25}, "confidence": "medium", "reasoning_brief": "多特6人伤停+模型给客队0.20，双重信号触发Paderborn上调至0.25"}
+{"market_id": "3452509", "forecast_probabilities": {"home": 0.45, "draw": 0.28, "away": 0.27}, "confidence": "medium", "reasoning_brief": "Tijuana刚击败Cruz Azul列积分榜前列，触发信号(1)上调至0.27，Liga MX主胜定价常偏高平局"}
+{"market_id": "3965726", "forecast_probabilities": {"home": 0.38, "draw": 0.32, "away": 0.30}, "confidence": "low", "reasoning_brief": "双方同分且H2H近6场4平，风格保守，平局地板上调至0.32"}
+{"market_id": "3791987", "forecast_probabilities": {"home": 0.45, "draw": 0.27, "away": 0.28}, "confidence": "medium", "reasoning_brief": "Elversberg刚击败强于主队的Leverkusen，触发信号(1)上调至0.28，但Gladbach主场7轮不败"}
+{"market_id": "4208332", "forecast_probabilities": {"home": 0.50, "draw": 0.29, "away": 0.21}, "confidence": "medium", "reasoning_brief": "Betis主场零封强势，Getafe低-block客场难赢，平局随保守风格上调"}
+{"market_id": "4016612", "forecast_probabilities": {"home": 0.18, "draw": 0.25, "away": 0.57}, "confidence": "medium", "reasoning_brief": "Coventry三连败零进球，Brighton火力强，主队保留下限0.18"}
+{"market_id": "3977558", "forecast_probabilities": {"home": 0.42, "draw": 0.27, "away": 0.31}, "confidence": "medium", "reasoning_brief": "Como意甲榜首状态佳，Leipzig伤停多但有欧战经验底蕴，客队0.31"}
+{"market_id": "3618949", "forecast_probabilities": {"home": 0.73, "draw": 0.17, "away": 0.10}, "confidence": "high", "reasoning_brief": "赔率1.20隐含约80%属极端实力差，允许破下限，但Parma近9场H2H有7场进球留小概率"}
+{"market_id": "3653999", "forecast_probabilities": {"home": 0.42, "draw": 0.28, "away": 0.30}, "confidence": "medium", "reasoning_brief": "模型/ tips共识主队约42-45%，Schalke回归后实力被认可至0.30"}
+{"market_id": "4019510", "forecast_probabilities": {"home": 0.50, "draw": 0.28, "away": 0.22}, "confidence": "medium", "reasoning_brief": "Valencia垫底+伤病潮，但上季客场2-0胜Sevilla的H2H让客队保持0.22"}
+{"market_id": "3684972", "forecast_probabilities": {"home": 0.20, "draw": 0.25, "away": 0.55}, "confidence": "medium", "reasoning_brief": "Roma H2H近17场14胜且xG模型一边倒，Lecce揭幕赢球保住0.20"}
+{"market_id": "3977525", "forecast_probabilities": {"home": 0.42, "draw": 0.27, "away": 0.31}, "confidence": "medium", "reasoning_brief": "皇马7人伤缺触发信号(2)，国米卫冕冠军全胜开局，客队升至0.31"}
+{"market_id": "3989251", "forecast_probabilities": {"home": 0.55, "draw": 0.27, "away": 0.18}, "confidence": "medium", "reasoning_brief": "Fulham零分但利物浦Anfield三连平趋势推高平局至0.27"}
+{"market_id": "4312337", "forecast_probabilities": {"home": 0.47, "draw": 0.28, "away": 0.25}, "confidence": "medium", "reasoning_brief": "米兰主场近4败+欧战轮换翻车， Lecce状态平稳触发信号上调至0.25"}
+{"market_id": "4111390", "forecast_probabilities": {"home": 0.12, "draw": 0.18, "away": 0.70}, "confidence": "high", "reasoning_brief": "Elo差345分属极端实力差距允许破下限，皇马0.70但Elche近两轮各进2球留0.12"}
+{"market_id": "3977521", "forecast_probabilities": {"home": 0.50, "draw": 0.26, "away": 0.24}, "confidence": "medium", "reasoning_brief": "威斯特法伦主场堡垒+多特开局全胜，Villarreal底蕴强于排名给0.24"}
+{"market_id": "3832912", "forecast_probabilities": {"home": 0.17, "draw": 0.20, "away": 0.63}, "confidence": "medium", "reasoning_brief": "独立模型巴萨70%，瓦伦伤病危机，但上季Mestalla主场3-1胜巴萨留0.17"}
+{"market_id": "3304498", "forecast_probabilities": {"home": 0.48, "draw": 0.27, "away": 0.25}, "confidence": "low", "reasoning_brief": "休斯顿xG联盟第2但银河大幅补强+H2H占优，触发弱势方上调至0.25"}
+{"market_id": "3977549", "forecast_probabilities": {"home": 0.46, "draw": 0.25, "away": 0.29}, "confidence": "medium", "reasoning_brief": "独立模型46.6/24.4/29.0直接采纳，马竞状态火热但锋线无正印中锋"}
+{"market_id": "4016607", "forecast_probabilities": {"home": 0.54, "draw": 0.26, "away": 0.20}, "confidence": "medium", "reasoning_brief": "Lille实力占优+Ueda五连进球，Troyes刚2-6惨败但客场韧性留0.20"}
+{"market_id": "3755906", "forecast_probabilities": {"home": 0.22, "draw": 0.27, "away": 0.51}, "confidence": "medium", "reasoning_brief": "Lille对Toulouse四连胜，Toulouse开局不胜留0.22高于下限"}
+{"market_id": "4192759", "forecast_probabilities": {"home": 0.30, "draw": 0.28, "away": 0.42}, "confidence": "medium", "reasoning_brief": "Dinamo状态更好为热门，但主队主场1-0胜红星触发信号(1)上调至0.30"}
+{"market_id": "3305245", "forecast_probabilities": {"home": 0.55, "draw": 0.26, "away": 0.19}, "confidence": "medium", "reasoning_brief": "博彩线-192隐含0.63略偏高，Portland客场2-6-1低迷，平局保守上调"}
+{"market_id": "3300145", "forecast_probabilities": {"home": 0.23, "draw": 0.29, "away": 0.48}, "confidence": "low", "reasoning_brief": "Villarreal预计最强阵容为热门，但升班马揭幕战方差大平局上调至0.29"}
+{"market_id": "4019521", "forecast_probabilities": {"home": 0.46, "draw": 0.29, "away": 0.25}, "confidence": "medium", "reasoning_brief": "Athletic伤病名单5人+4人存疑触发信号(2)，Elche上调至0.25，平局随主队轮换风险升高"}
+{"market_id": "3829927", "forecast_probabilities": {"home": 0.45, "draw": 0.26, "away": 0.29}, "confidence": "medium", "reasoning_brief": "阿森纳缺Saliba/Timber防线重组，切尔西新三叉戟火力强，客队0.29"}

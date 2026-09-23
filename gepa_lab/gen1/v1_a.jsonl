@@ -1,0 +1,30 @@
+{"market_id":"3312945","forecast_probabilities":{"home":0.57,"draw":0.24,"away":0.19},"confidence":"medium","reasoning_brief":"América榜首+主力完整支持小幅上调主胜，San Luis出局+Griezmann存疑压低客胜"}
+{"market_id":"4182978","forecast_probabilities":{"home":0.62,"draw":0.24,"away":0.14},"confidence":"medium","reasoning_brief":"H2H与Osasuna客场负净胜球支持主胜上调，赛程密集轮换风险部分抵消"}
+{"market_id":"4192785","forecast_probabilities":{"home":0.25,"draw":0.28,"away":0.47},"confidence":"medium","reasoning_brief":"Salzburg12场不败强势为锚，但后防多人伤停+Levski主场韧性使客胜小幅下调"}
+{"market_id":"4192775","forecast_probabilities":{"home":0.25,"draw":0.26,"away":0.49},"confidence":"medium","reasoning_brief":"Rennes法甲第2+全员健康支持客胜上调，Sturm主场氛围仅部分对冲"}
+{"market_id":"3989249","forecast_probabilities":{"home":0.58,"draw":0.22,"away":0.20},"confidence":"medium","reasoning_brief":"采用Sports Mole模型57.9/22.1/20.0为锚，双方证据与模型基本一致不偏离"}
+{"market_id":"3452509","forecast_probabilities":{"home":0.58,"draw":0.22,"away":0.20},"confidence":"medium","reasoning_brief":"0.63主胜锚上，Tijuana近4轮3胜的强势状态构成数据性偏离依据下调主胜"}
+{"market_id":"3965726","forecast_probabilities":{"home":0.47,"draw":0.33,"away":0.20},"confidence":"low","reasoning_brief":"Union两场丢7球+H2H近6次4平支持平局上调，Schalke零进球限制客胜"}
+{"market_id":"3791987","forecast_probabilities":{"home":0.58,"draw":0.24,"away":0.18},"confidence":"medium","reasoning_brief":"Gladbach主场7轮不败+Elversberg赢球但xG劣势，主胜小幅上调"}
+{"market_id":"4208332","forecast_probabilities":{"home":0.60,"draw":0.26,"away":0.14},"confidence":"medium","reasoning_brief":"Betis主场xG1.16vs0.58+Getafe客场三连败，主胜上调偏离"}
+{"market_id":"4016612","forecast_probabilities":{"home":0.20,"draw":0.25,"away":0.55},"confidence":"medium","reasoning_brief":"Coventry三连败零进球支持客胜上调，Mitoma伤疑使偏离幅度收敛"}
+{"market_id":"3977558","forecast_probabilities":{"home":0.47,"draw":0.25,"away":0.28},"confidence":"medium","reasoning_brief":"Como意甲榜首4-1大胜+Leipzig伤病与主场强势，主胜自0.44锚小幅上调"}
+{"market_id":"3618949","forecast_probabilities":{"home":0.78,"draw":0.15,"away":0.07},"confidence":"high","reasoning_brief":"博彩1.20-1.24隐含去水约0.78，H2H与首轮战绩同向，不偏离"}
+{"market_id":"3653999","forecast_probabilities":{"home":0.44,"draw":0.26,"away":0.30},"confidence":"medium","reasoning_brief":"tip共识44/26/30与Polymarket45.5%交叉验证为锚，MD1无新数据偏离"}
+{"market_id":"4019510","forecast_probabilities":{"home":0.53,"draw":0.29,"away":0.18},"confidence":"medium","reasoning_brief":"Valencia榜尾+大面积伤停上调主胜，其5-4-1低位防守倾向抬高平局"}
+{"market_id":"3684972","forecast_probabilities":{"home":0.21,"draw":0.26,"away":0.53},"confidence":"medium","reasoning_brief":"H2H近17场14胜+xG模型0.90-1.75支持客胜上调"}
+{"market_id":"3977525","forecast_probabilities":{"home":0.44,"draw":0.27,"away":0.29},"confidence":"medium","reasoning_brief":"皇马7人伤停+Inter三连胜+Mourinho对Inter1胜5负构成主胜下调依据"}
+{"market_id":"3989251","forecast_probabilities":{"home":0.60,"draw":0.24,"away":0.16},"confidence":"medium","reasoning_brief":"Fulham三连败支持主胜，但Anfield连续3平+新帅磨合限制偏离幅度"}
+{"market_id":"4312337","forecast_probabilities":{"home":0.56,"draw":0.26,"away":0.18},"confidence":"medium","reasoning_brief":"联赛不败+H2H五连胜支持主胜，欧战主场0-2失利与主场四败压低偏离"}
+{"market_id":"4111390","forecast_probabilities":{"home":0.10,"draw":0.20,"away":0.70},"confidence":"high","reasoning_brief":"Elo差345+皇马近10场7胜20球，证据与强客胜锚完全同向"}
+{"market_id":"3977521","forecast_probabilities":{"home":0.50,"draw":0.25,"away":0.25},"confidence":"medium","reasoning_brief":"主场81k堡垒支持主胜但Konstantelias重伤+Villarreal实力高于排名对冲，维持锚"}
+{"market_id":"3832912","forecast_probabilities":{"home":0.13,"draw":0.17,"away":0.70},"confidence":"medium","reasoning_brief":"Dimers模型70/17.5/12.6为锚，Valencia伤病危机与巴萨三连胜同向，不偏离"}
+{"market_id":"3304498","forecast_probabilities":{"home":0.55,"draw":0.25,"away":0.20},"confidence":"low","reasoning_brief":"0.55主胜锚，Houston高xG但转化差且Galaxy补强信息缺失，证据不足不偏离"}
+{"market_id":"3977549","forecast_probabilities":{"home":0.45,"draw":0.25,"away":0.30},"confidence":"medium","reasoning_brief":"模型46.6/24.4/29.0为锚，Liverpool三伤+Atletico状态火热小幅下调主胜"}
+{"market_id":"4016607","forecast_probabilities":{"home":0.55,"draw":0.25,"away":0.20},"confidence":"medium","reasoning_brief":"Lille不败vs升班马为锚，Troyes客场3胜1平1负与Lille欧战疲劳对冲，维持"}
+{"market_id":"3755906","forecast_probabilities":{"home":0.24,"draw":0.28,"away":0.48},"confidence":"medium","reasoning_brief":"Lille不败+H2H四连胜上调客胜，卖锋线+短轮换限制偏离幅度"}
+{"market_id":"4192759","forecast_probabilities":{"home":0.28,"draw":0.24,"away":0.48},"confidence":"medium","reasoning_brief":"Dinamo联赛强势+欧战级别差支持客胜，被Viking淘汰与Sheva主场欧战韧性对冲"}
+{"market_id":"3305245","forecast_probabilities":{"home":0.59,"draw":0.21,"away":0.20},"confidence":"medium","reasoning_brief":"-192去水约0.61为锚，积分仅差1分+Chicago多线轮换小幅下调主胜"}
+{"market_id":"3300145","forecast_probabilities":{"home":0.25,"draw":0.28,"away":0.47},"confidence":"low","reasoning_brief":"首轮无联赛数据，仅Villarreal无伤停可全主力出战维持客胜锚，证据不足不偏离"}
+{"market_id":"4019521","forecast_probabilities":{"home":0.58,"draw":0.26,"away":0.16},"confidence":"medium","reasoning_brief":"两连胜+主场堡垒支持主胜，Athletic伤病名单（Vivian/Prados等）压低偏离幅度"}
+{"market_id":"3829927","forecast_probabilities":{"home":0.55,"draw":0.24,"away":0.21},"confidence":"medium","reasoning_brief":"Emirates五连胜H2H与双方状态对冲Arsenal后防伤病，维持锚不偏离"}
