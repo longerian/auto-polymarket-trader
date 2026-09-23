@@ -37,6 +37,8 @@ def test_prompt_forbids_inline_shell_loops_over_runs() -> None:
     # The forbidden pattern is named concretely.
     assert "for ... in runs/" in prompt
     assert "禁止在 shell 里临场拼装" in prompt
+    # The concrete failing command form from the 2026-09-23 incident is listed.
+    assert "*.json; do python -c" in prompt
     # Root cause references the incident.
     assert "2026-09-23" in prompt
     assert "#322" in prompt

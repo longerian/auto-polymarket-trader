@@ -18,8 +18,10 @@
 
 ## 🚫 禁止临场内联 shell 循环（Issue #322，硬约束）
 - **禁止在 shell 里临场拼装** `for ... in runs/...; do ... python -c "..."`
-  之类的内联循环去批量读 runs/ JSON 或做 DB 派生统计。shell 转义/引号
-  在临场拼装下极易出错，2026-09-23 21:28 cron 重试即因此整条 exec
+  之类的内联循环去批量读 runs/ JSON 或做 DB 派生统计，例如 2026-09-23
+  21:28 实际失败形态：`for f in runs/<run>/.../*.json; do python -c
+  "import json,sys; ..." "$f"; done` 这种多段引号/`$` 变量嵌套写法。
+  shell 转义/引号在临场拼装下极易出错，当晅 cron 重试即因此整条 exec
   失败（issue #322）。
 - 需要批量读 runs/ 或做 DB 派生数据时，只允许两种方式：
   1. **写临时脚本文件**：先把完整 Python 代码 `write` 到 `/tmp/xxx.py`，
