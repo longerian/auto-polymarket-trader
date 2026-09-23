@@ -1,0 +1,612 @@
+{
+  "generated_at": "2026-09-23T08:19:32.671251+00:00",
+  "db": "/home/longerian/Documents/gepa-lab-data/trader-snapshot.db",
+  "n_samples": 21,
+  "edge_threshold": 0.05,
+  "stake": 3.81,
+  "brier": 0.4158,
+  "log_loss": 0.749,
+  "market_baseline_brier": 0.3285,
+  "brier_beats_market": false,
+  "simulated": {
+    "total_pnl": -61.45,
+    "total_bets": 36,
+    "hit_rate": 0.0833
+  },
+  "per_sample": [
+    {
+      "market_id": "3688206",
+      "probs": {
+        "home": 0.27,
+        "draw": 0.25,
+        "away": 0.48
+      },
+      "prices": {
+        "home": 0.15,
+        "draw": 0.23,
+        "away": 0.64
+      },
+      "winning_outcome": "away",
+      "brier": 0.4058,
+      "market_brier": 0.2113,
+      "bets": [
+        {
+          "outcome": "home",
+          "edge": 0.12,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "3772660",
+      "probs": {
+        "home": 0.3,
+        "draw": 0.27,
+        "away": 0.43
+      },
+      "prices": {
+        "home": 0.17,
+        "draw": 0.2,
+        "away": 0.64
+      },
+      "winning_outcome": "away",
+      "brier": 0.4878,
+      "market_brier": 0.2017,
+      "bets": [
+        {
+          "outcome": "home",
+          "edge": 0.13,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "draw",
+          "edge": 0.07,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "3772744",
+      "probs": {
+        "home": 0.46,
+        "draw": 0.27,
+        "away": 0.27
+      },
+      "prices": {
+        "home": 0.7,
+        "draw": 0.18,
+        "away": 0.13
+      },
+      "winning_outcome": "away",
+      "brier": 0.8174,
+      "market_brier": 1.2712,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.09,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.14,
+          "won": true,
+          "pnl": 25.4977
+        }
+      ]
+    },
+    {
+      "market_id": "3977532",
+      "probs": {
+        "home": 0.72,
+        "draw": 0.17,
+        "away": 0.11
+      },
+      "prices": {
+        "home": 0.9,
+        "draw": 0.07,
+        "away": 0.034
+      },
+      "winning_outcome": "home",
+      "brier": 0.1194,
+      "market_brier": 0.0167,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.076,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "3977536",
+      "probs": {
+        "home": 0.58,
+        "draw": 0.23,
+        "away": 0.19
+      },
+      "prices": {
+        "home": 0.79,
+        "draw": 0.13,
+        "away": 0.09
+      },
+      "winning_outcome": "home",
+      "brier": 0.2654,
+      "market_brier": 0.072,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "3989249",
+      "probs": {
+        "home": 0.57,
+        "draw": 0.24,
+        "away": 0.19
+      },
+      "prices": {
+        "home": 0.8,
+        "draw": 0.14,
+        "away": 0.08
+      },
+      "winning_outcome": "home",
+      "brier": 0.2786,
+      "market_brier": 0.0715,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.11,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "3989338",
+      "probs": {
+        "home": 0.22,
+        "draw": 0.26,
+        "away": 0.52
+      },
+      "prices": {
+        "home": 0.12,
+        "draw": 0.22,
+        "away": 0.67
+      },
+      "winning_outcome": "away",
+      "brier": 0.3464,
+      "market_brier": 0.1749,
+      "bets": [
+        {
+          "outcome": "home",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4016659",
+      "probs": {
+        "home": 0.22,
+        "draw": 0.28,
+        "away": 0.5
+      },
+      "prices": {
+        "home": 0.08,
+        "draw": 0.15,
+        "away": 0.79
+      },
+      "winning_outcome": "away",
+      "brier": 0.3768,
+      "market_brier": 0.0786,
+      "bets": [
+        {
+          "outcome": "home",
+          "edge": 0.14,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "draw",
+          "edge": 0.13,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4046412",
+      "probs": {
+        "home": 0.6,
+        "draw": 0.24,
+        "away": 0.16
+      },
+      "prices": {
+        "home": 0.81,
+        "draw": 0.15,
+        "away": 0.06
+      },
+      "winning_outcome": "home",
+      "brier": 0.2432,
+      "market_brier": 0.0675,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.09,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4053133",
+      "probs": {
+        "home": 0.33,
+        "draw": 0.28,
+        "away": 0.39
+      },
+      "prices": {
+        "home": 0.51,
+        "draw": 0.25,
+        "away": 0.26
+      },
+      "winning_outcome": "away",
+      "brier": 0.5594,
+      "market_brier": 0.8652,
+      "bets": [
+        {
+          "outcome": "away",
+          "edge": 0.13,
+          "won": true,
+          "pnl": 10.8438
+        }
+      ]
+    },
+    {
+      "market_id": "4192762",
+      "probs": {
+        "home": 0.38,
+        "draw": 0.27,
+        "away": 0.35
+      },
+      "prices": {
+        "home": 0.6,
+        "draw": 0.23,
+        "away": 0.19
+      },
+      "winning_outcome": "home",
+      "brier": 0.5798,
+      "market_brier": 0.2551,
+      "bets": [
+        {
+          "outcome": "away",
+          "edge": 0.16,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4192765",
+      "probs": {
+        "home": 0.48,
+        "draw": 0.27,
+        "away": 0.25
+      },
+      "prices": {
+        "home": 0.71,
+        "draw": 0.19,
+        "away": 0.11
+      },
+      "winning_outcome": "home",
+      "brier": 0.4058,
+      "market_brier": 0.1355,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.08,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.14,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4192768",
+      "probs": {
+        "home": 0.68,
+        "draw": 0.2,
+        "away": 0.12
+      },
+      "prices": {
+        "home": 0.86,
+        "draw": 0.1,
+        "away": 0.05
+      },
+      "winning_outcome": "home",
+      "brier": 0.1568,
+      "market_brier": 0.0343,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.07,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4192793",
+      "probs": {
+        "home": 0.33,
+        "draw": 0.29,
+        "away": 0.38
+      },
+      "prices": {
+        "home": 0.12,
+        "draw": 0.19,
+        "away": 0.7
+      },
+      "winning_outcome": "home",
+      "brier": 0.6774,
+      "market_brier": 1.2922,
+      "bets": [
+        {
+          "outcome": "home",
+          "edge": 0.21,
+          "won": true,
+          "pnl": 27.94
+        },
+        {
+          "outcome": "draw",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4223138",
+      "probs": {
+        "home": 0.48,
+        "draw": 0.27,
+        "away": 0.25
+      },
+      "prices": {
+        "home": 0.7,
+        "draw": 0.19,
+        "away": 0.12
+      },
+      "winning_outcome": "home",
+      "brier": 0.4058,
+      "market_brier": 0.1437,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.08,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.13,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4223178",
+      "probs": {
+        "home": 0.6,
+        "draw": 0.25,
+        "away": 0.15
+      },
+      "prices": {
+        "home": 0.8,
+        "draw": 0.14,
+        "away": 0.08
+      },
+      "winning_outcome": "home",
+      "brier": 0.245,
+      "market_brier": 0.0715,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.11,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.07,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4237382",
+      "probs": {
+        "home": 0.72,
+        "draw": 0.15,
+        "away": 0.13
+      },
+      "prices": {
+        "home": 0.93,
+        "draw": 0.05,
+        "away": 0.03
+      },
+      "winning_outcome": "home",
+      "brier": 0.1178,
+      "market_brier": 0.0096,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.1,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4319490",
+      "probs": {
+        "home": 0.34,
+        "draw": 0.28,
+        "away": 0.38
+      },
+      "prices": {
+        "home": 0.48,
+        "draw": 0.26,
+        "away": 0.27
+      },
+      "winning_outcome": "draw",
+      "brier": 0.7784,
+      "market_brier": 0.8487,
+      "bets": [
+        {
+          "outcome": "away",
+          "edge": 0.11,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4319528",
+      "probs": {
+        "home": 0.42,
+        "draw": 0.28,
+        "away": 0.3
+      },
+      "prices": {
+        "home": 0.28,
+        "draw": 0.26,
+        "away": 0.48
+      },
+      "winning_outcome": "draw",
+      "brier": 0.7848,
+      "market_brier": 0.852,
+      "bets": [
+        {
+          "outcome": "home",
+          "edge": 0.14,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4312337",
+      "probs": {
+        "home": 0.55,
+        "draw": 0.25,
+        "away": 0.2
+      },
+      "prices": {
+        "home": 0.78,
+        "draw": 0.16,
+        "away": 0.08
+      },
+      "winning_outcome": "home",
+      "brier": 0.305,
+      "market_brier": 0.0861,
+      "bets": [
+        {
+          "outcome": "draw",
+          "edge": 0.09,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "away",
+          "edge": 0.12,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    },
+    {
+      "market_id": "4319506",
+      "probs": {
+        "home": 0.24,
+        "draw": 0.26,
+        "away": 0.5
+      },
+      "prices": {
+        "home": 0.13,
+        "draw": 0.18,
+        "away": 0.71
+      },
+      "winning_outcome": "away",
+      "brier": 0.3752,
+      "market_brier": 0.1398,
+      "bets": [
+        {
+          "outcome": "home",
+          "edge": 0.11,
+          "won": false,
+          "pnl": -3.81
+        },
+        {
+          "outcome": "draw",
+          "edge": 0.08,
+          "won": false,
+          "pnl": -3.81
+        }
+      ]
+    }
+  ]
+}
