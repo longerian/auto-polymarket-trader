@@ -84,8 +84,9 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 
 ## 🧱 P0-A 交付隔离契约（Issue #142，2026-09-11 拆分）
 本 cron 是 daily-review **core**：唯一职责是产出并投递当日复盘日报。
-1. **禁止执行 eval sidecar 工作**：Continuous Eval、trace normalization、
-   Dual-Judge、human-review 通知（原 Step 5/5a/5b/5c）全部属于
+1. **禁止执行 eval sidecar 工作**：Continuous Eval、trace normalization
+   （已于 #323 退役，脚本仅存手动溯源）、Dual-Judge、human-review 通知
+   （原 Step 5/5a/5b/5c）全部属于
    daily-review-sidecar cron（21:30），本 run 不执行、不等待、不消费其结果。
 2. **投递独立**：日报投递不依赖任何 eval/judge 状态。本 run 完成第 7/8 步
    （报告落盘+首次备份）后即具备投递资格；第 9/9a/9b 步失败也只记入投递消息

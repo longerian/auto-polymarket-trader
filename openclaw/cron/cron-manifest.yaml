@@ -217,8 +217,9 @@
     cooldownMs: 3600000
   prompt_file: prompts/daily-review-sidecar.md
   description: >
-    Issue #142 P0-A 物理拆分：原 daily-review Step 5/5a/5b/5c（Continuous
-    Eval / Trace Normalization / Dual-Judge / Human-review 通知）迁移至本
+    Issue #142 P0-A 物理拆分：原 daily-review Step 5/5b/5c（Continuous
+    Eval / Dual-Judge / Human-review 通知；原 5a Trace Normalization 已于
+    #323 退役，脚本仅存手动溯源）迁移至本
     独立 cron。独立 session、独立失败域：对本 run 的任何失败只产生 eval
     状态/告警，结构上无法取消 core（21:00）的日报投递。禁止写入/改写
     reviews/YYYY-MM-DD_daily.md（core 一次成型定稿）；前置输入只来自

@@ -5,8 +5,8 @@
 # Delivery: #evolve (discord:1536535757907566652)（零噪音规则：无事可报时最终响应为字面 NO_REPLY）
 # Source of truth: 实际 cron message（此文件仅为灾备参考）
 #
-# ⚠️ Issue #226 方案 B（2026-09-16）：本 run 只执行 Step 5 / 5a / 5b 的
-# prepare+spawn。Step 5b 的采集/finalize/审计/投递与 Step 5c 由 22:15 的
+# ⚠️ Issue #226 方案 B（2026-09-16）：本 run 只执行 Step 5 / 5b 的
+# prepare+spawn（Step 5a 已于 #323 退役，见下方说明）。Step 5b 的采集/finalize/审计/投递与 Step 5c 由 22:15 的
 # Run 2（daily-review-judge-collect.md）承接。原因：cron isolated run 中
 # `sessions_yield` 等不到 subagent 完成事件唤醒（2026-09-15 21:30 事故：
 # run 表面 ok、实际断在半路）。**本 run spawn 完即收尾，禁止任何等待/轮询
@@ -21,7 +21,7 @@
 2. **禁止触碰核心产物**：**绝不写入/改写** `reviews/` 或
    `memory/reviews/` 下的 `YYYY-MM-DD_daily.md`（core 已一次成型定稿）；
    也不得改写 lessons-learned.md / AUTO_TUNING_RULES.md 等 core 记忆文件。
-   本 run 唯一可写目录：`data/eval-reports/`、`data/eval-traces/normalized/`、
+   本 run 唯一可写目录：`data/eval-reports/`、
    `data/research-bench/`（judges/silver/review/adjudication-state/pending）、
    `data/hindsight-gaps/attributions/`（如契约要求）。
 3. **只依赖持久状态**：所有前置输入只来自 DB/磁盘（trader.db、
@@ -39,10 +39,11 @@
 3. 读取 `.agents/skills/run-polymarket-daily/references/evals.md`
 4. 之后仅在本 Polymarket 项目任务内遵循上述项目规则
 
-## 执行步骤（Run 1：Step 5 / 5a / 5b-prepare+spawn）
+## 执行步骤（Run 1：Step 5 / 5b-prepare+spawn）
 5. Continuous Eval（替代旧 run_agent_evals.py）：
    - **eval sidecar 非致命契约（Issue #136，强制）**：Step 5 / 5a / 5b
-     均属于 observational eval sidecar / best-effort 收尾链。任一子步骤发生
+     均属于 observational eval sidecar / best-effort 收尾链
+     （5a 已于 #323 退役为占位段，不再执行 nightly 轨迹导入/评分）。任一子步骤发生
      exec error、空输入（含 raw trace 目录为空/不存在）、trajectory FAIL、
      judge partial/validation error、通知失败等，均只能记录到最终投递消息的
      「✅ 执行状态汇总」，继续后续步骤；不得中止 daily-review run，
@@ -52,25 +53,16 @@
    - 产出：data/eval-reports/production-latest.json + evals/candidates/generated/ 下的 review-only 候选用例
    - 将 PASS/FAIL、pass_rate、失败 workflow 和失败 check 写入本 run 的状态汇总（随 announce 投递 #evolve，不进入日报）
    - Eval FAIL 只触发调查/记录，不授权重试交易、修改 live 参数、删除失败 case 或降低阈值
-5a. Trace Normalization + Auto-Grading（Continuous Eval 后执行；eval sidecar / best-effort 收尾链）:
-   - **只调用确定性 batch CLI，禁止自行遍历**（Issue #136：Agent 不得自行
-     `for ... data/eval-traces/raw/*.jsonl` 逐个判断/normalize；trace discovery
-     与控制流全部由 Python adapter 决定）:
-     .venv/bin/python scripts/normalize_openclaw_trace.py --raw-dir data/eval-traces/raw --normalized-dir data/eval-traces/normalized --skip-if-active
-   - Agent 只读取 batch CLI 的 stdout 状态输出（NOOP / NORMALIZE / SKIP /
-     RE-NORMALIZE / ERROR / SUMMARY）并写入「✅ 执行状态汇总」；
-     raw 目录为空或不存在时 CLI 返回确定性 NOOP + exit 0，这是正常状态，
-     不是错误，绝不据此中止或重试
-   - 活跃 trace（无 run_ended 事件）由 CLI 自动 SKIP，下次运行再处理；
-     已 normalized 且 raw 无更新的由 CLI 自动 SKIP；raw 追加 run_ended 后
-     由 CLI 自动 re-normalize 覆盖
-   - 注意：当前 smoke.json 为 fixture，不得用 fixture smoke PASS 声称真实 production trajectory PASS
-   - 执行 Production Trajectory 自动评分：
-     .venv/bin/python scripts/run_production_trajectory.py --db data/trader.db
-   - 自动评分会：扫描 normalized traces，自动选择 profile，验证 scenario predicates（decision/workflow mode/status），关联 DB facts
-   - 产出：data/eval-reports/trajectory-latest.json
-   - 将 trajectory PASS/FAIL、profile 选择、失败 check 写入本 run 的状态汇总（随 announce 投递 #evolve，不进入日报）
-5b. Dual-Judge Run 1（Trace Normalization 后执行；Issue #142 P1-D 确定性 prepare 适配器 + Issue #226 方案 B 拆分）:
+5a. （已退役，Issue #323，2026-09-23）Trace Normalization + Production
+    Trajectory 自动评分不再于 nightly 执行：`data/eval-traces/raw` 自
+    2026-09-16 后无任何新来源（导出端从未挂进 nightly，#36 时代一次性手动
+    导入耗尽即断供），该层职责已由 dual-judge 盲评 + Gate 0 结构化 bundle
+    证据 + #260 spawn 审计取代；夜间执行只会产出每日确定性 NOOP 噪声。
+    脚本本体保留供未来手动溯源（手动运行属人工操作，不属于本 run，正常
+    状态无输出/NOOP，不写入本 run 状态汇总）：
+    - scripts/normalize_openclaw_trace.py
+    - scripts/run_production_trajectory.py
+5b. Dual-Judge Run 1（Continuous Eval 后执行；Issue #142 P1-D 确定性 prepare 适配器 + Issue #226 方案 B 拆分）:
   - **分工边界（强制）**：所有确定性控制流——case 发现、adjudication-state 幂等检查、cutoff 过滤、blind packet 物化与非空校验（a2 门控）——全部由 Python CLI 适配器完成。LLM 编排器（本 run）的动态职责只剩两件事：**运行 prepare CLI → 按计划逐 case spawn 两个隔离 judge agent（task 正文内联盲包）**。采集/finalize/审计/投递一律不属于本 run（Run 2 承接）。Python 不 spawn judge；LLM 不重实现发现/物化。
   - **Step 1 — prepare（确定性）**：
     .venv/bin/python scripts/prepare_dual_judge.py --db data/trader.db --plan data/research-bench/judge-plan.json --max-batch 6
@@ -99,8 +91,8 @@
 
 ## 投递与零噪音（Run 1）
 - 本 run 的 announce 投 #evolve（discord:1536535757907566652）：仅一条
-  「✅ 执行状态汇总」（eval PASS/FAIL、trace 状态、prepare ready/unjudgeable
-  计数、spawn 计数、pending 剩余）。
+  「✅ 执行状态汇总」（eval PASS/FAIL、prepare ready/unjudgeable
+  计数、spawn 计数、pending 剩余；无 trace 状态项——Step 5a 已于 #323 退役）。
 - **零 judge 内容**：silver/review/error 行、human-review 通知、manifest、
   audit 结果全部由 Run 2 投递，本 run 一概不发。
 - **零噪音**：本次 run 无 eval 状态变化且 prepare NOOP 且 0 spawn 时，
