@@ -1,31 +1,31 @@
-{"market_id":"4158957","forecast_probabilities":{"home":0.20,"draw":0.25,"away":0.55},"confidence":"medium","reasoning_brief":"Sparta的联赛级别与阵容质量明显高一档，尽管国内状态起伏且远征埃里温，客场仍是清晰热门"}
-{"market_id":"4158960","forecast_probabilities":{"home":0.27,"draw":0.30,"away":0.43},"confidence":"medium","reasoning_brief":"Celta纸面实力更强但本赛季一胜难求（场均0.5球），Omonia主场攻势正盛，客场小热门优势打折"}
-{"market_id":"4182978","forecast_probabilities":{"home":0.62,"draw":0.24,"away":0.14},"confidence":"medium","reasoning_brief":"马竞主场强势、H2H近28次赢20+，奥萨苏纳刚客场2-4失利；仅赛程拥挤带来轮换风险"}
-{"market_id":"4192759","forecast_probabilities":{"home":0.30,"draw":0.28,"away":0.42},"confidence":"medium","reasoning_brief":"萨格勒布迪纳摩状态与xG模型均小幅占优，但贝尔谢巴主场曾胜红星，客场优势有限"}
-{"market_id":"4192775","forecast_probabilities":{"home":0.33,"draw":0.28,"away":0.39},"confidence":"medium","reasoning_brief":"雷恩法甲第2且全员健康略占优，但格拉茨风暴主场堡垒属性使三方接近"}
-{"market_id":"4192785","forecast_probabilities":{"home":0.24,"draw":0.27,"away":0.49},"confidence":"medium","reasoning_brief":"萨尔茨红牛赛季不败、近8场赢7，实力与状态双优；列夫斯基主场不败提供一定对冲"}
-{"market_id":"4192793","forecast_probabilities":{"home":0.30,"draw":0.26,"away":0.44},"confidence":"medium","reasoning_brief":"霍芬海姆德甲级别占优但防守糟糕，OFI状态火热（3胜1负、希腊杯冠军），客场小幅热门"}
-{"market_id":"4208332","forecast_probabilities":{"home":0.60,"draw":0.26,"away":0.14},"confidence":"medium","reasoning_brief":"贝蒂斯联赛第3主场全胜零封，赫塔菲客场三连败；博尔达拉斯式铁桶阵是主要风险"}
-{"market_id":"4223138","forecast_probabilities":{"home":0.50,"draw":0.26,"away":0.24},"confidence":"low","reasoning_brief":"水晶宫英超级别更高但主力中锋缺阵+主场近5场仅1胜，波兹南资格赛火力凶猛"}
-{"market_id":"4223147","forecast_probabilities":{"home":0.56,"draw":0.25,"away":0.19},"confidence":"medium","reasoning_brief":"贝西克塔斯主场全胜xG占优+弗拉霍维奇在状态，马赛三连败客场零进球危机"}
-{"market_id":"4223165","forecast_probabilities":{"home":0.55,"draw":0.26,"away":0.19},"confidence":"medium","reasoning_brief":"凯尔特人连胜+xG模型1.55-0.95占优，费伦茨瓦罗斯状态火热且凯尔特人多名缺阵作对冲"}
-{"market_id":"4223178","forecast_probabilities":{"home":0.66,"draw":0.22,"away":0.12},"confidence":"medium","reasoning_brief":"尤文主场对NEC实力差距悬殊，尽管伤病名单长；NEC荷甲近3轮不胜且欧战被博德闪耀1-6淘汰"}
-{"market_id":"4223191","forecast_probabilities":{"home":0.44,"draw":0.31,"away":0.25},"confidence":"low","reasoning_brief":"利勒斯特罗姆实力评级68.9 vs 41.7明显占优但主场疲弱，Forebet甚至倾向平局，向均势回归"}
-{"market_id":"4208336","forecast_probabilities":{"home":0.25,"draw":0.33,"away":0.42},"confidence":"low","reasoning_brief":"比利亚雷亚尔Elo与xG明显占优但同样一胜难求且防线漏，马拉加主场两连平，平局权重高"}
-{"market_id":"4237381","forecast_probabilities":{"home":0.58,"draw":0.24,"away":0.18},"confidence":"medium","reasoning_brief":"摩纳哥不败+朗斯换帅且中卫危机严重；新帅效应与摩纳哥攻击线伤病小幅对冲"}
-{"market_id":"4240210","forecast_probabilities":{"home":0.52,"draw":0.28,"away":0.20},"confidence":"medium","reasoning_brief":"西班牙人主场对升班马埃尔切（联赛垫底不胜）质量与状态双优，但自身近况也平庸"}
-{"market_id":"4273026","forecast_probabilities":{"home":0.42,"draw":0.30,"away":0.28},"confidence":"low","reasoning_brief":"双方均一胜难求且伤病满营，热刺主场略优但xG糟糕，接近均势主队小热"}
-{"market_id":"4273050","forecast_probabilities":{"home":0.23,"draw":0.26,"away":0.51},"confidence":"medium","reasoning_brief":"阿森纳榜首+Elo差220客场明显热门，但布莱顿主场不败火力凶猛且萨利巴缺阵"}
-{"market_id":"4273069","forecast_probabilities":{"home":0.52,"draw":0.28,"away":0.20},"confidence":"medium","reasoning_brief":"纽卡纸面强+圣詹姆斯公园主场，但赫尔城四轮不败防守顶级且刚逼平切尔西，优势打折"}
-{"market_id":"4273088","forecast_probabilities":{"home":0.48,"draw":0.31,"away":0.21},"confidence":"medium","reasoning_brief":"埃弗顿不败防守扎实，伊普斯维奇场均失2.5球；太妃糖4场3平使平局权重高"}
-{"market_id":"4277502","forecast_probabilities":{"home":0.54,"draw":0.28,"away":0.18},"confidence":"medium","reasoning_brief":"毕尔巴鄂H2H 17胜7负+圣马姆斯主场传统，阿拉维斯排名更高但刚两连败"}
-{"market_id":"4273111","forecast_probabilities":{"home":0.56,"draw":0.27,"away":0.17},"confidence":"medium","reasoning_brief":"考文垂4轮0分0进球10失球，森林上轮客胜维拉；森林主场零进球仅压制胜率"}
-{"market_id":"4277516","forecast_probabilities":{"home":0.42,"draw":0.32,"away":0.26},"confidence":"low","reasoning_brief":"塞尔塔防守尚可+桑坦德客场20年不胜于巴拉伊多斯，但塞尔塔攻击力垫底且阿斯帕斯伤缺，平局风险高"}
-{"market_id":"4312322","forecast_probabilities":{"home":0.25,"draw":0.26,"away":0.49},"confidence":"medium","reasoning_brief":"那不勒斯Elo差177+H2H近6次5胜，但缺6名主力+佛罗伦萨范oli上任两连胜势头"}
-{"market_id":"4323335","forecast_probabilities":{"home":0.46,"draw":0.32,"away":0.22},"confidence":"low","reasoning_brief":"Elo几乎持平(1486 vs 1485)但赫塔费H2H近6次赢4且马拉加伤兵满营+赛季不胜，赫塔费小幅热门"}
-{"market_id":"4312329","forecast_probabilities":{"home":0.28,"draw":0.28,"away":0.44},"confidence":"medium","reasoning_brief":"科莫Elo差234+四连胜强势客场热门，但弗罗西诺内主场坚韧+科莫一周三赛疲劳"}
-{"market_id":"4319462","forecast_probabilities":{"home":0.72,"draw":0.17,"away":0.11},"confidence":"high","reasoning_brief":"曼城4战全胜+对桑德兰8连胜，两个独立模型均给出72-73%主胜"}
-{"market_id":"4319487","forecast_probabilities":{"home":0.21,"draw":0.35,"away":0.44},"confidence":"medium","reasoning_brief":"里尔Elo差179+近10场6胜状态优，但尼斯10场7平是平局机器且H2H上回合0-0"}
-{"market_id":"4323350","forecast_probabilities":{"home":0.53,"draw":0.28,"away":0.19},"confidence":"medium","reasoning_brief":"比利亚雷亚尔Elo差125+xG占优+H2H碾压，刚获首胜；莱万特客场全平但火力弱"}
-{"market_id":"4312337","forecast_probabilities":{"home":0.63,"draw":0.23,"away":0.14},"confidence":"medium","reasoning_brief":"米兰意甲不败+对莱切H2H五连胜零封多，欧战轮换失利与主场4败仅作修正"}
-{"market_id":"4319506","forecast_probabilities":{"home":0.22,"draw":0.24,"away":0.54},"confidence":"medium","reasoning_brief":"PSG整体实力与H2H碾压（含5-0）为客场热门，马赛三连败+周中欧战惨败，仅韦洛德罗姆主场氛围对冲"}
+{"market_id":"4158957","forecast_probabilities":{"home":0.25,"draw":0.27,"away":0.48},"confidence":"medium","reasoning_brief":"Sparta明显等级优势（捷克联赛vs亚美尼亚、欧战经验），但客场状态差且阿勒特主场淘汰基辅，客胜为主"}
+{"market_id":"4158960","forecast_probabilities":{"home":0.28,"draw":0.30,"away":0.42},"confidence":"medium","reasoning_brief":"塞尔塔纸面实力更强但本赛季不胜且客场0.5球/场，奥莫尼亚主场有攻击力，客胜略降、平局偏高"}
+{"market_id":"4182978","forecast_probabilities":{"home":0.58,"draw":0.24,"away":0.18},"confidence":"medium","reasoning_brief":"马竞主场强势+对奥萨苏纳H2H近28场赢20+，虽有轮换风险仍主胜"}
+{"market_id":"4192759","forecast_probabilities":{"home":0.28,"draw":0.24,"away":0.48},"confidence":"medium","reasoning_brief":"萨格勒布迪纳摩联赛状态好且xG占优(1.34 vs 1.09)，贝尔谢巴主场曾胜红星，客胜为主"}
+{"market_id":"4192775","forecast_probabilities":{"home":0.28,"draw":0.27,"away":0.45},"confidence":"medium","reasoning_brief":"雷恩法甲第2且阵容齐整，格拉茨风暴有伤且欧战级别略低，但主场氛围是均势器"}
+{"market_id":"4192785","forecast_probabilities":{"home":0.23,"draw":0.27,"away":0.50},"confidence":"medium","reasoning_brief":"萨尔茨堡赛季不败12场9胜，莱夫斯基虽主场坚韧但欧战被AEK双杀，客胜"}
+{"market_id":"4192793","forecast_probabilities":{"home":0.30,"draw":0.25,"away":0.45},"confidence":"medium","reasoning_brief":"霍芬海姆德甲级别优势明显，但防守漏洞大(3场丢6球)且OFI状态佳，客胜微调降"}
+{"market_id":"4208332","forecast_probabilities":{"home":0.57,"draw":0.27,"away":0.16},"confidence":"medium","reasoning_brief":"贝蒂斯联赛第3、主场两战全胜零封，赫塔费客场三连败，仅博尔达拉斯式抢分留平局空间"}
+{"market_id":"4223138","forecast_probabilities":{"home":0.46,"draw":0.27,"away":0.27},"confidence":"medium","reasoning_brief":"水晶宫级别更高但马埃塔伤缺+主场近5仅1胜，波兹南欧资格赛火力强，主胜收窄"}
+{"market_id":"4223147","forecast_probabilities":{"home":0.52,"draw":0.25,"away":0.23},"confidence":"medium","reasoning_brief":"贝西克塔斯主场完美+弗拉霍维奇火热，马赛三连败客场零进球但阵容价值高，主胜"}
+{"market_id":"4223165","forecast_probabilities":{"home":0.50,"draw":0.27,"away":0.23},"confidence":"medium","reasoning_brief":"凯尔特人连胜在序、xG 1.55-0.95，但多名伤缺+德比轮换风险，费伦茨瓦罗斯7-0状态好"}
+{"market_id":"4223178","forecast_probabilities":{"home":0.60,"draw":0.24,"away":0.16},"confidence":"medium","reasoning_brief":"尤文伤病严重但NEC荷甲三连败且同样多人伤缺，意甲vs荷甲级别差明显，主胜"}
+{"market_id":"4223191","forecast_probabilities":{"home":0.44,"draw":0.31,"away":0.25},"confidence":"medium","reasoning_brief":"利勒斯特姆级别与实力评级(68.9 vs 41.7)占优，但主场近6输4、Forebet倾向平局，托伦塞斯仅凭杯赛黑马属性"}
+{"market_id":"4208336","forecast_probabilities":{"home":0.25,"draw":0.30,"away":0.45},"confidence":"medium","reasoning_brief":"Elo差133分支持比利亚雷亚尔，但两队均不胜、黄潜防线漏且一周双赛，客胜降、平局升"}
+{"market_id":"4237381","forecast_probabilities":{"home":0.55,"draw":0.25,"away":0.20},"confidence":"medium","reasoning_brief":"摩纳哥赛季不败，朗斯换帅+中卫危机+近4轮1胜，虽有新帅反弹效应仍主胜"}
+{"market_id":"4240210","forecast_probabilities":{"home":0.50,"draw":0.28,"away":0.22},"confidence":"medium","reasoning_brief":"西班牙人主场对升班马埃尔切(联赛垫底不胜)，费尔南德斯6球个人能力突出，主胜"}
+{"market_id":"4273026","forecast_probabilities":{"home":0.42,"draw":0.30,"away":0.28},"confidence":"low","reasoning_brief":"双方均不胜、伤兵满营，热刺xG差(-0.88/场)但维拉积分更少，高度不确定向均势回归"}
+{"market_id":"4273050","forecast_probabilities":{"home":0.26,"draw":0.26,"away":0.48},"confidence":"medium","reasoning_brief":"阿森纳英超榜首4连胜+Elo差220，但布莱顿主场不败且萨利巴缺阵，客胜微调"}
+{"market_id":"4273069","forecast_probabilities":{"home":0.50,"draw":0.27,"away":0.23},"confidence":"medium","reasoning_brief":"纽卡阵容级别更高坐镇主场，但赫尔城四轮不败防守体系硬且纽卡多人伤缺、刚1-4惨败"}
+{"market_id":"4273088","forecast_probabilities":{"home":0.44,"draw":0.31,"away":0.25},"confidence":"medium","reasoning_brief":"埃弗顿不败且防守评级占优(58.1 vs 42.0)，但4轮3平转化率低，伊普斯维奇有客场赢球能力，平局权重高"}
+{"market_id":"4277502","forecast_probabilities":{"home":0.50,"draw":0.28,"away":0.22},"confidence":"medium","reasoning_brief":"毕尔巴鄂H2H 17胜7负+主场对阿拉维斯长期统治，刚3-0胜马竞；阿拉维斯积分反超但近期两连败"}
+{"market_id":"4273111","forecast_probabilities":{"home":0.52,"draw":0.28,"away":0.20},"confidence":"medium","reasoning_brief":"考文垂四轮0分0进球且锋线伤停，森林主场未进球是隐忧，主胜但收窄"}
+{"market_id":"4277516","forecast_probabilities":{"home":0.46,"draw":0.29,"away":0.25},"confidence":"medium","reasoning_brief":"塞尔塔防守好但攻击力联赛最弱且阿斯帕斯伤缺，桑坦德攻强守烂(场均丢2.67)，倾向主胜不确定性高"}
+{"market_id":"4312322","forecast_probabilities":{"home":0.30,"draw":0.26,"away":0.44},"confidence":"medium","reasoning_brief":"那不勒斯Elo高177分且H2H碾压，但6人伤缺；佛罗伦萨范尼新政两连胜，主胜尾巴实"}
+{"market_id":"4323335","forecast_probabilities":{"home":0.42,"draw":0.32,"away":0.26},"confidence":"medium","reasoning_brief":"Elo几乎相同(1486.5 vs 1485.4)但马拉加伤停危机严重且不胜，赫塔费H2H占优但状态差，格拉达式低分主胜"}
+{"market_id":"4312329","forecast_probabilities":{"home":0.25,"draw":0.27,"away":0.48},"confidence":"medium","reasoning_brief":"科莫Elo高234分、近10场7胜且客场胜那不勒斯，福洛西诺内开局不错+一周休整留主场尾巴"}
+{"market_id":"4319462","forecast_probabilities":{"home":0.73,"draw":0.17,"away":0.10},"confidence":"high","reasoning_brief":"曼城榜首4连胜+对桑德兰8连胜，独立模型一致给出~73/17/10，桑德兰周四欧战后疲劳"}
+{"market_id":"4319487","forecast_probabilities":{"home":0.23,"draw":0.32,"away":0.45},"confidence":"medium","reasoning_brief":"里尔Elo高179分且近10场6胜，尼斯12轮不胜但10场7平极难被击败+上次H2H 0-0，平局权重高"}
+{"market_id":"4323350","forecast_probabilities":{"home":0.55,"draw":0.26,"away":0.19},"confidence":"medium","reasoning_brief":"黄潜刚获首胜、H2H碾压(上次5-1)、Elo差125，莱万特客场2连0-0顽强但进攻乏力"}
+{"market_id":"4312337","forecast_probabilities":{"home":0.52,"draw":0.27,"away":0.21},"confidence":"medium","reasoning_brief":"米兰意甲不败+对莱切5连胜零封2球，但主场4败、周中欧战0-2本菲卡士气差，主胜收窄"}
+{"market_id":"4319506","forecast_probabilities":{"home":0.20,"draw":0.25,"away":0.55},"confidence":"medium","reasoning_brief":"马赛三连败+周中欧战1-4惨败，PSG近期H2H碾压(5-0/3-0)，主场氛围与PSG法甲低迷留变数"}
