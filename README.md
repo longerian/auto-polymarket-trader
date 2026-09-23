@@ -719,10 +719,17 @@ orders, trades, and positions.
 
 ## CI (GitHub Actions)
 
-Every PR and push to `master` runs two CI checks (`.github/workflows/ci.yml`; this private
+Every in-repository PR and push to `master` runs three CI checks
+(`.github/workflows/ci.yml`; this private
 repo cannot enforce branch-protection required checks, so treat a green CI as the de-facto
-merge gate):
+merge gate). Jobs run on the dedicated self-hosted WSL runner
+(`auto-polymarket-v3-ci-wsl01`); topology and operations are documented in
+`docs/ci-self-hosted-runner.md`. Fork PRs are skipped — untrusted code never runs on
+the self-hosted runner — and a skipped check is not green: it must never be treated
+as merge evidence.
 
+- `v3-characterization` — behavior-preserving V3 characterization baseline.
+  Fully hermetic (fixtures/`tmp_path`).
 - `focused-tests` — fast deterministic contract suite: delegation/K3 routing,
   automation/T-2 scheduler, risk/execution safety, strategy/proposal
   validators, packaging contracts. Fully hermetic (fixtures/`tmp_path`).
@@ -733,6 +740,8 @@ merge gate):
 
 ```bash
 pip install -e ".[dev]"
+# v3 characterization (same marker as CI)
+pytest -m v3_characterization -q
 # focused (same file set as CI)
 pytest tests/test_delegation.py tests/test_hindsight_gap_contracts.py \
   tests/test_automation.py tests/test_auto_execution.py tests/test_risk.py \
