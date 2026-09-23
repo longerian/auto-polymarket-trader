@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m005-t2-c1a1bde10386",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-sv-werder-bremen-vorbericht-werder-de",
+      "evidence-1-rblive-rb-leipzig",
+      "evidence-2-oddschecker-yahoo-espn-foxsports",
+      "evidence-3-whoscored-missing-players",
+      "evidence-4-kicker"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

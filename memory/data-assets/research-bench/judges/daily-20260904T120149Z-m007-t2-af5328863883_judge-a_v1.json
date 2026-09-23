@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m007-t2-af5328863883",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:97d31d8f356d2f24bd2114b0e5f59415a08c79f2867619859edbca271b282c47",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-brentford-fc-official-site-press-conference-head-coach-keith-andrews",
+    "evidence-1-sports-mole-ben-knapton",
+    "evidence-3-whoscored-statistical-preview"
+  ],
+  "rationale": "证据质量高且来源多元：俱乐部官方发布会（一手、T-2 时效内）、权威聚合媒体（Sports Mole）与独立数据源（WhoScored）互相印证伤病、状态与历史交锋；本地跟队媒体提供客队视角。排序 home>draw>away 与市场 0.56/0.24/0.18 一致，confidence 定为 medium 恰当——已识别主队中场伤病堆积与客队低位防守风险作为降级理由，contrary_case 与 limitations 诚实登记（新援可用性冲突、首发未公布）。轻微扣分点：五条证据全部 supports=home 存在一定单方向偏差（尤其天气条证关联性较弱），且未量化与市场隐含概率的偏离，仅确认 aligned。但整体推理链完整、来源可靠、无越界信息，足以支持 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e23c722f-4928-459f-9e27-ef4d0cb985f6",
+    "run_id": "e23c722f-4928-459f-9e27-ef4d0cb985f6",
+    "model": "glm-5.2"
+  }
+}

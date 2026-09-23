@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m005-t2-c1a1bde10386",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:8fb3c38ed8c24160da385b44ebd393ec7f569eb813813c9ce921f98396637c7d",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sv-werder-bremen-vorbericht-werder-de",
+    "evidence-1-rblive-rb-leipzig",
+    "evidence-3-whoscored-missing-players",
+    "evidence-4-kicker"
+  ],
+  "rationale": "研究质量高，来源结构符合 source ladder：俱乐部官方一手源（werder.de 赛前发布会伤停汇总）、对手侧本地跟队媒体（RBLive）、权威专业媒体（kicker）、独立数据站（WhoScored）四方交叉互证，且 Werder 伤停名单在官方源与 WhoScored 间一致。核心推理链完整：主队 6-7 人缺阵+首轮 1-4 惨败+近 4 连败 vs 客队首轮 3-0（xG≈3.95）+H2H 近 14 场不败，away 第一的排序有充分证据支撑。反证处理得当：明确列出主场之利、Füllkrug 支点、Reitz 缺阵、轮换风险等最强反方论点，并以之合理压低 confidence 至 medium 而非推翻排序——这是恰当的不确定性校准而非证据不足。limitations 诚实标注了 Gruda/Lynen/首发不确定性与轮换可能。无越权引用未公开信息，时间线（T-2 至 cutoff）合规。轻微扣分点：evidence-2/3/4/5/6 的 published_at 均为 2026-09-04T00:00:00Z 整点，疑为页面抓取时间的粗略归一而非精确发布时间，但不影响事实内容的可靠性判断。综合评级 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0ad6e755-9352-4e56-93e5-8e34635379fe",
+    "run_id": "0ad6e755-9352-4e56-93e5-8e34635379fe",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m005-t2-c1a1bde10386",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8fb3c38ed8c24160da385b44ebd393ec7f569eb813813c9ce921f98396637c7d",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sv-werder-bremen-vorbericht-werder-de",
+    "evidence-1-rblive-rb-leipzig",
+    "evidence-2-oddschecker-yahoo-espn-foxsports",
+    "evidence-3-whoscored-missing-players"
+  ],
+  "rationale": "证据链质量高且多源交叉：官方俱乐部一手源（werder.de，T-2 最新发布会信息）确认 Werder 约 6-7 人伤停；莱比锡本地跟队媒体（RBLive）确认客队仅 Reitz 确定缺阵、Nkunku 回归；WhoScored 伤停名单与官方报告互证；Oddschecker 聚合的 H2H（近 14 场不败）与状态差（首轮 3-0 xG≈3.95 vs 1-4 惨败、4 连败）为 away 第一提供独立数据支撑。kicker 预计首发进一步落地阵容判断。推理过程考虑了反证（主场、Füllkrug 支点、Reitz 缺阵、欧冠轮换可能）并据此将 confidence 压至 medium、draw 排 home 之前，逻辑自洽。所有证据 supports 方向一致（away），market_consistency 标注 aligned，无 veto 理由。不足之处：evidence-2/4/5 的 published_at 均为 T-1 的粗略日期戳，且 Oddschecker 的预测部分被正确降权为参考而非独立证据；Gruda/Lynen 不确定性已在 limitations 中如实披露。整体达到 CLEAR 标准：来源可靠、推理充分、不确定性处理诚实。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:56c88814-2be4-430f-a5bf-1522af4e7337",
+    "run_id": "56c88814-2be4-430f-a5bf-1522af4e7337",
+    "model": "glm-5.2"
+  }
+}

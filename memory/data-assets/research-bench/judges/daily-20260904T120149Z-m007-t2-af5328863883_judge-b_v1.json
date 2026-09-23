@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m007-t2-af5328863883",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-brentford-fc-official-site-press-conference-head-coach-keith-andrews",
+    "evidence-1-sports-mole-ben-knapton",
+    "evidence-3-whoscored-statistical-preview"
+  ],
+  "rationale": "证据质量高且多源交叉印证：官方发布会（一手、T-2 内）确认主力框架恢复且无新增伤病；Sports Mole 独立聚合伤停清单与官方信息一致并补充 1987 年以来客场不胜的历史；WhoScored 提供客队客场弱势的量化佐证；Sunderland Echo 提供独立客队视角；天气源为英国官方气象局，属中性确认。推理结构完整：排序 home > draw > away 与市场报价一致（market_consistency: aligned），confidence 定为 medium 而非 high，明确反映了中场伤病堆积与客队低位防守的 contrarian 风险，且 contrary_case 与 limitations（新援源间冲突、首发未公布）披露诚实、比例得当。未发现契约违规、market-blind 泄露或证据与结论脱节的问题。轻微保留：历史交锋记录跨越数十年，对单场预测的边际信息量有限，但未被过度加权。综合判定 CLEAR。",
+  "packet_digest": "sha256:97d31d8f356d2f24bd2114b0e5f59415a08c79f2867619859edbca271b282c47",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d074abde-d131-4862-999f-662b02bf0ff3",
+    "run_id": "d074abde-d131-4862-999f-662b02bf0ff3",
+    "model": "glm-5.2"
+  }
+}
