@@ -10,6 +10,24 @@
 
 ## 时间要求
 - 所有时间必须用北京时间（Asia/Shanghai）
+- **单条 exec 超时预算**：整个 run 的 timeoutSeconds=1200 是总预算；
+  任何单条 shell exec 的 timeoutSeconds 必须远小于 1200（建议 ≤300s），
+  长耗时段落（3a hindsight 多源检索、结算结果搜索等）必须拆分为
+  多条短 exec 分段执行，禁止用一条长命令试图覆盖全部工作——
+  9/22、9/23 已实测连续两晚因单工具卡满触发 cron 级超时（issue #322）
+
+## 🚫 禁止临场内联 shell 循环（Issue #322，硬约束）
+- **禁止在 shell 里临场拼装** `for ... in runs/...; do ... python -c "..."`
+  之类的内联循环去批量读 runs/ JSON 或做 DB 派生统计。shell 转义/引号
+  在临场拼装下极易出错，2026-09-23 21:28 cron 重试即因此整条 exec
+  失败（issue #322）。
+- 需要批量读 runs/ 或做 DB 派生数据时，只允许两种方式：
+  1. **写临时脚本文件**：先把完整 Python 代码 `write` 到 `/tmp/xxx.py`，
+     再 `python /tmp/xxx.py` 执行（文件内容不经过 shell 转义）
+  2. **直接使用已有确定性脚本/CLI**：paper_settle.py、
+     `trader.py performance-summary`、verify_daily_review_artifact.py 等
+- 例外：prompt 中明确写出的确定性单行 `python -c` gate 命令（如 3a 的
+  K3 gate）可照常执行，但不得在其基础上临场扩展成多行/循环变体
 
 ## 项目上下文引导（必须）
 OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加载该仓库的
