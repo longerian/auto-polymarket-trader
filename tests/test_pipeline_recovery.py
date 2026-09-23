@@ -29,9 +29,9 @@ from types import SimpleNamespace
 import pytest
 
 from trader.config import (
+    AppConfig,
     AutoTradingConfig,
     CompetitionConfig,
-    AppConfig,
     RiskConfig,
     StrategyV2Config,
 )
@@ -95,12 +95,6 @@ def _market(market_id: str = "m1", kickoff=None) -> FootballMarket:
 
 
 def _config(**v2_overrides) -> AppConfig:
-    from trader.config import (
-        AutoTradingConfig,
-        CompetitionConfig,
-        RiskConfig,
-    )
-    from trader.models import ExecutionMode
 
     overrides = {"enabled": True}
     overrides.update(v2_overrides)
@@ -433,7 +427,6 @@ def test_v1_v2_paper_risk_books_are_isolated(tmp_path, monkeypatch):
     """v1/v2 paper books accumulate to their OWN caps independently;
     neither consumes the other book or the real (live/cash) book."""
     from trader.risk_v2 import (
-        daily_originated_risk,
         per_market_originated_risk,
     )
     from trader.strategy_versions import ImplementationGeneration
@@ -1238,6 +1231,7 @@ def test_p1_1_head_to_head_pairs_only_same_research_lineage(
     research artifact hash must NOT be mis-paired; lineage-less dirty
     rows stay unpaired diagnostics only."""
     from test_pipeline_v2 import _settled_pair
+
     from trader.ledgers import LedgerStore as _LedgerStore
     from trader.promotion_metrics_v2 import head_to_head_report
 
@@ -1600,7 +1594,6 @@ def test_p0_1_crash_mid_v1_pass_retry_uses_frozen_decision_context(
     ).fetchall()
     assert len(v1_rows) == 1 and len(v2_rows) == 1
     v1_payload = json.loads(v1_rows[0]["payload_json"])
-    v2_payload = json.loads(v2_rows[0]["payload_json"])
     assert v1_payload["created_at"] == NOW.isoformat()
     from trader.ledgers import LedgerStore
 
@@ -1613,7 +1606,6 @@ def test_p0_1_crash_mid_v1_pass_retry_uses_frozen_decision_context(
 
 
 def test_p0_1_v1_decision_config_drift_fails_closed(tmp_path, monkeypatch):
-    from trader.config import RiskConfig
 
     market = _market_with_min()
     crash = tmp_path / "crash"
@@ -1784,6 +1776,7 @@ def test_p0_2_daily_finalize_cli_lands_both_paper_books_without_live(
     tmp_path, monkeypatch
 ):
     from test_end_to_end import FakePublic
+
     from trader.cli import CodexTraderApp, main
 
     monkeypatch.setattr(
@@ -1831,6 +1824,7 @@ def test_p0_2_daily_run_operations_finalize_lands_both_paper_books(
     tmp_path, monkeypatch
 ):
     from test_end_to_end import FakePublic
+
     from trader.cli import CodexTraderApp
 
     monkeypatch.setattr(
