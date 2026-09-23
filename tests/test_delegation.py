@@ -1154,7 +1154,6 @@ def test_daily_review_pins_missing_signal_candidates_field_schema() -> None:
     pinned = {
         line.strip() for line in fenced[0].splitlines() if line.strip()
     }
-    assert pinned <= set(_HINDSIGHT_BACKSEARCH_FIELDS)
     assert pinned == set(_HINDSIGHT_BACKSEARCH_FIELDS)
     # The forbidden-variant clause must name the drifted alias explicitly.
     assert "linked_post_match_claim" in text[block_start:]

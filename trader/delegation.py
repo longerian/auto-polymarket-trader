@@ -1191,6 +1191,10 @@ def validate_hindsight_attribution(
         # the linked claim field ``linked_post_match_claim`` instead of
         # the canonical ``post_match_claim``. Read-time fallback for
         # validation only — the staging file is never rewritten here.
+        # Semantics (intentional): the fallback fires whenever the
+        # canonical value is absent OR blank — a blank canonical claim
+        # carries no signal, so an empty string must not block recovery
+        # of a well-formed legacy value.
         claim_value = item.get("post_match_claim")
         if not (isinstance(claim_value, str) and claim_value.strip()):
             legacy_value = item.get("linked_post_match_claim")
