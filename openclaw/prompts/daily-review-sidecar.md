@@ -42,7 +42,8 @@
 ## 执行步骤（Run 1：Step 5 / 5b-prepare+spawn）
 5. Continuous Eval（替代旧 run_agent_evals.py）：
    - **eval sidecar 非致命契约（Issue #136，强制）**：Step 5 / 5a / 5b
-     均属于 observational eval sidecar / best-effort 收尾链。任一子步骤发生
+     均属于 observational eval sidecar / best-effort 收尾链
+     （5a 已于 #323 退役为占位段，不再执行 nightly 轨迹导入/评分）。任一子步骤发生
      exec error、空输入（含 raw trace 目录为空/不存在）、trajectory FAIL、
      judge partial/validation error、通知失败等，均只能记录到最终投递消息的
      「✅ 执行状态汇总」，继续后续步骤；不得中止 daily-review run，
