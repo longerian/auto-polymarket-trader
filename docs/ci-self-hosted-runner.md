@@ -31,6 +31,7 @@ status with the health-check and acceptance commands in this document.
 | Labels | `self-hosted`, `Linux`, `X64`, `auto-polymarket-v3-ci` — all four required by `runs-on` and verified in UI/API/workflow. Only the custom `auto-polymarket-v3-ci` label is passed to `config.sh`; GitHub automatically assigns the `self-hosted`, `Linux`, `X64` defaults from runner detection, so OS/arch are never asserted manually. Never generic `self-hosted` alone, never the existing generic `m5-ultra` runner |
 | Runner user | `github-runner` — dedicated, non-login, no sudo, no password |
 | Install dir | `/opt/github-actions-runner/auto-polymarket-v3` (with its `_work/` and `_diag/`) |
+| Keeper task | Windows Scheduled Task `AutoPolymarketV3CIRunnerWake`, ONLOGON trigger (exact action and lifecycle commands in Service and lifecycle) |
 | Concurrency | one runner process, one job at a time (serial) |
 
 ## Physical isolation
@@ -210,14 +211,40 @@ provisioning only.
 - The runner runs as a systemd service inside the distro, managed through
   `svc.sh` (`install`/`start`/`stop`/`status`/`uninstall`), running as
   `github-runner`.
-- Windows may wake this distro at logon via a Scheduled Task that runs only
-  `wsl.exe --distribution auto-polymarket-v3-ci --exec /bin/true` (systemd
-  then starts the service). The task must touch only this named distro and
-  must not pass secrets or mount host paths.
+- A Windows logon Scheduled Task keeps this distro alive with a persistent,
+  non-privileged keeper: `wsl.exe --distribution auto-polymarket-v3-ci
+  --user github-runner --exec /usr/bin/sleep infinity`. The task's exact
+  name is `AutoPolymarketV3CIRunnerWake`; from the Windows operator shell
+  (cmd or PowerShell), create or replace it and start it now — `/F` lets
+  the same command replace an existing task of that name:
+
+  ```bat
+  schtasks /Create /TN AutoPolymarketV3CIRunnerWake /TR "wsl.exe --distribution auto-polymarket-v3-ci --user github-runner --exec /usr/bin/sleep infinity" /SC ONLOGON /F
+  schtasks /Run /TN AutoPolymarketV3CIRunnerWake
+  ```
+
+  A one-shot wake
+  such as `--exec /bin/true` is insufficient on WSL2: the distro exits as
+  soon as the invoking `wsl.exe` command ends, and systemd then stops the
+  otherwise-enabled runner service, leaving the three required jobs queued.
+  The keeper's only role is to hold this named WSL distro alive; the GitHub
+  runner remains controlled solely by its systemd service, and stopping or
+  terminating the distro stops both. The task must touch only this named
+  distro, run the keeper as the unprivileged `github-runner` user, and pass
+  no secrets or mount host paths.
 - Drain deliberately before maintenance: let the current job finish, stop
   assigning new work (take the runner offline in the GitHub UI), then
-  `sudo ./svc.sh stop`. Keep the routing change and runner removal ordered
-  as in Rollback.
+  `sudo ./svc.sh stop`. Stopping the service does not stop the keeper: when
+  maintenance requires the distro itself to be down, also end the keeper
+  task instance so the keeper exits; re-run it (or re-logon) to bring the
+  distro back, using the exact task name:
+
+  ```bat
+  schtasks /End /TN AutoPolymarketV3CIRunnerWake
+  schtasks /Run /TN AutoPolymarketV3CIRunnerWake
+  ```
+
+  Keep the routing change and runner removal ordered as in Rollback.
 - No invisible production dependency: production OpenClaw/trading runs
   elsewhere and must not depend on this distro; the runner likewise does not
   depend on any production component.
@@ -358,6 +385,10 @@ provisioning only.
     (`gh api repos/longerian/auto-polymarket-trader/actions/runners`).
   - Job routing: the Actions jobs API for a run reports `runner_name:
     auto-polymarket-v3-ci-wsl01` with those labels.
+  - Keeper task: `schtasks /Query /TN AutoPolymarketV3CIRunnerWake` shows
+    the keeper task as Running (the running
+    `wsl.exe ... --exec /usr/bin/sleep infinity` holds the distro — and
+    with it the runner service — alive).
   - WSL isolation still holds: no DrvFs Windows drive mount and no other
     writable or broad host mount (only platform-only mounts such as the
     read-only `/usr/lib/wsl/drivers`, WSL-managed `/mnt/wsl` and
@@ -394,7 +425,14 @@ provisioning only.
 2. Only then drain: take the runner offline in the GitHub UI, let the last
    job finish, `sudo ./svc.sh stop`.
 3. Unregister and remove: `sudo ./svc.sh uninstall` and delete the runner
-   entry in the GitHub UI; then stop/terminate the distro.
+   entry in the GitHub UI; then end and delete the keeper task and
+   terminate the distro, so a later logon cannot relaunch it:
+
+   ```bat
+   schtasks /End /TN AutoPolymarketV3CIRunnerWake
+   schtasks /Delete /TN AutoPolymarketV3CIRunnerWake /F
+   wsl.exe --terminate auto-polymarket-v3-ci
+   ```
 4. Never remove the runner first: checks still routed to the label would
    queue indefinitely and strand the merge gate.
 
