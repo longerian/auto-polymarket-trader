@@ -109,6 +109,29 @@ def _journal_evidence_drift(
 
     records: list[str] = []
     try:
+        # Issue #318 review P3-1: retryable cases re-run every night; without
+        # dedup the journal would grow by the same drift records on each
+        # retry.  Skip (case_id, judge_id, reported_id) triples already
+        # journaled.
+        journal_path = bench_root / EVIDENCE_DRIFT_JOURNAL_NAME
+        seen: set[tuple[str, str, str]] = set()
+        if journal_path.exists():
+            for line in journal_path.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    prior = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(prior, dict):
+                    seen.add(
+                        (
+                            str(prior.get("case_id", "")),
+                            str(prior.get("judge_id", "")),
+                            str(prior.get("reported_id", "")),
+                        )
+                    )
         effective_cutoff = (
             cutoff_at or case_entry.get("cutoff_at") or case_entry.get("researched_at")
         )
@@ -137,24 +160,24 @@ def _journal_evidence_drift(
                 for vid in valid_ids:
                     dist = _edit_distance_bounded(rid, vid)
                     if dist <= EVIDENCE_DRIFT_MAX_EDIT_DISTANCE:
-                        record = {
-                            "recorded_at": time.strftime(
-                                "%Y-%m-%dT%H:%M:%SZ", time.gmtime()
-                            ),
-                            "issue": "318",
-                            "kind": "evidence_id_spelling_drift",
-                            "case_id": case_id,
-                            "judge_id": judge_id,
-                            "reported_id": rid,
-                            "closest_valid_id": vid,
-                            "edit_distance": dist,
-                        }
-                        records.append(
-                            json.dumps(record, ensure_ascii=False)
-                        )
+                        if (case_id, judge_id, rid) not in seen:
+                            record = {
+                                "recorded_at": time.strftime(
+                                    "%Y-%m-%dT%H:%M:%SZ", time.gmtime()
+                                ),
+                                "issue": "318",
+                                "kind": "evidence_id_spelling_drift",
+                                "case_id": case_id,
+                                "judge_id": judge_id,
+                                "reported_id": rid,
+                                "closest_valid_id": vid,
+                                "edit_distance": dist,
+                            }
+                            records.append(
+                                json.dumps(record, ensure_ascii=False)
+                            )
                         break
         if records:
-            journal_path = bench_root / EVIDENCE_DRIFT_JOURNAL_NAME
             journal_path.parent.mkdir(parents=True, exist_ok=True)
             with journal_path.open("a", encoding="utf-8") as fh:
                 for line in records:
@@ -162,6 +185,17 @@ def _journal_evidence_drift(
     except Exception:  # observability only — never fail the batch
         return []
     return records
+
+
+def _mentions_evidence_ids(errors: tuple[str, ...] | list[str]) -> bool:
+    """Issue #318 review P3-2: does any validation error concern evidence ids?
+
+    Only evidence-id-related failures (e.g. ``material_evidence_ids contain
+    unknown IDs``) justify recomputing the blind packet for drift journaling;
+    unrelated failures (digest echo mismatch, structural errors, empty
+    packet) are out of scope and must not trigger the recompute.
+    """
+    return any("evidence_id" in str(err) for err in errors)
 
 
 def _load_inputs(path: Path | None) -> list[dict[str, Any]]:
@@ -347,10 +381,15 @@ def finalize_from_plan(
             )
             # Issue #318: post-hoc drift observability.  The rejection is
             # unchanged (case stays retryable); only journaling is added.
-            _journal_evidence_drift(
-                bench_root, case_id, entry.get("cutoff_at"), case_entry,
-                raw_outputs, judge_ids,
-            )
+            # Review P3-2: trigger only on evidence-id-related errors so
+            # unrelated validation failures (digest echo, structural, ...)
+            # do not recompute the blind packet every night.  Journaling
+            # itself stays best-effort / fail-open.
+            if _mentions_evidence_ids(result.errors):
+                _journal_evidence_drift(
+                    bench_root, case_id, entry.get("cutoff_at"), case_entry,
+                    raw_outputs, judge_ids,
+                )
             continue
 
         # Persistence (judge files with externally-bound provenance,

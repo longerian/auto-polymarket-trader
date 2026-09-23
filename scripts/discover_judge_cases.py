@@ -79,6 +79,12 @@ def _is_terminal_resolution(entry: dict[str, Any] | None) -> bool:
     ``template_version``, so the strict hash-match idempotency check never
     suppressed them — the case was re-discovered as READY every night.
     A terminal human decision is final: suppress regardless of hash.
+
+    Note (issue #318 review P3-3): terminality depends ONLY on the human
+    resolution being present — the ``completed`` flag is deliberately NOT
+    consulted.  A human terminal adjudication is terminal even when the
+    entry was never marked completed (legacy entries often predate the
+    completion-marking machinery), so ``completed=False`` still suppresses.
     """
     if not isinstance(entry, dict):
         return False
@@ -228,8 +234,14 @@ def discover_pending_judge_cases(
     # case: daily-20260904T120149Z-m021_v1 held "resolution: human CLEAR
     # 2026-09-18" while the t24 sibling kept re-entering the nightly plan,
     # inflating expected_spawn_count and firing #260 SPAWN-COUNT-MISMATCH.
+    # Also apply _variant_base(): real adjudication-state.json keys can be
+    # variant keys WITHOUT the ``_v<version>`` suffix (e.g.
+    # ``daily-20260829T000519Z-m001-t2-7e966fcb8985``).  Stripping only the
+    # template suffix (P1 fix) would leave the t2/t24 suffix behind, so a
+    # terminal resolution on such a sibling failed to close the family and
+    # the siblings re-entered the nightly plan.
     terminal_bases: set[str] = {
-        _state_key_base(state_key)
+        _variant_base(_state_key_base(state_key))
         for state_key, val in completed_state.items()
         if _is_terminal_resolution(val)
     }
@@ -303,6 +315,15 @@ def discover_pending_judge_cases(
             # (the strict hash-match below could never fire for those, so
             # human-adjudicated cases were re-discovered as READY nightly).
             if _is_terminal_resolution(entry):
+                continue
+            # Exact-key fallback for variant keys stored WITHOUT the
+            # ``_v<version>`` suffix (see terminal_bases note above): a
+            # terminal resolution under the bare case_id key also
+            # suppresses the case itself (the family check below covers
+            # the siblings).
+            if entry is None and _is_terminal_resolution(
+                completed_state.get(case_id)
+            ):
                 continue
             if (
                 entry

@@ -14,13 +14,10 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 from pathlib import Path
 
-import pytest
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-import sys
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -35,7 +32,6 @@ from trader.dual_judge import (  # noqa: E402
     format_blind_packet_for_prompt,
     run_dual_judge_offline,
 )
-
 
 # ---------------------------------------------------------------------------
 # Hermetic fixture helpers
@@ -94,7 +90,8 @@ def _make_db(tmp_path: Path, case_ids: list[str]) -> Path:
     )
     for i, case_id in enumerate(case_ids):
         conn.execute(
-            "INSERT INTO research_runs (id, market_id, phase, created_at, assessment_json) "
+            "INSERT INTO research_runs "
+            "(id, market_id, phase, created_at, assessment_json) "
             "VALUES (?, ?, 'T24', '2026-09-04T12:00:00Z', ?)",
             (case_id, f"mkt-{i}", _ASSESSMENT),
         )
@@ -139,7 +136,7 @@ def test_terminal_exact_key_entry_with_resolution_is_suppressed(tmp_path: Path) 
     assert [c["case_id"] for c in pending if c["status"] == "PENDING"] == []
 
 
-def test_terminal_exact_key_entry_with_human_adjudication_is_suppressed(tmp_path: Path) -> None:
+def test_terminal_exact_key_human_adjudication_is_suppressed(tmp_path: Path) -> None:
     """The ``human_adjudication`` form (also missing case_hash) suppresses too."""
     db = _make_db(tmp_path, ["daily-20260830T000603Z-m001"])
     state = {
@@ -156,7 +153,7 @@ def test_terminal_exact_key_entry_with_human_adjudication_is_suppressed(tmp_path
     assert [c["case_id"] for c in pending if c["status"] == "PENDING"] == []
 
 
-def test_terminal_resolution_on_base_case_suppresses_variant_siblings(tmp_path: Path) -> None:
+def test_terminal_on_base_case_suppresses_variant_siblings(tmp_path: Path) -> None:
     """The m021 production shape: t0 case resolved → t24 variant suppressed."""
     db = _make_db(
         tmp_path,
@@ -392,5 +389,166 @@ def test_finalize_from_plan_journals_drift_on_rejection(tmp_path: Path) -> None:
     assert payload["case_id"] == "case-e2e"
     assert payload["edit_distance"] == 1
     # No transcripts/silver persisted for the rejected case.
-    assert not (tmp_path / "judges").exists() or not list((tmp_path / "judges").iterdir())
+    judges_dir = tmp_path / "judges"
+    assert not judges_dir.exists() or not list(judges_dir.iterdir())
     assert not results[0].silver
+
+
+# ---------------------------------------------------------------------------
+# Review P1: variant state key WITHOUT `_v1` must still close the family
+# ---------------------------------------------------------------------------
+
+def test_terminal_variant_key_without_v1_suppresses_whole_family(
+    tmp_path: Path,
+) -> None:
+    """P1 regression: a state key like ``daily-...-m001-t2-<hex>`` (no
+    ``_v1`` suffix) carrying human_adjudication must suppress the variant
+    itself, its t0 base, AND the other sibling variant."""
+    db = _make_db(
+        tmp_path,
+        [
+            "daily-20260829T000519Z-m001",
+            "daily-20260829T000519Z-m001-t2-7e966fcb8985",
+            "daily-20260829T000519Z-m001-t24-1a2b3c4d5e6f",
+        ],
+    )
+    state = {
+        # production shape: variant key WITHOUT `_v1`, human adjudicated
+        "daily-20260829T000519Z-m001-t2-7e966fcb8985": {
+            "completed": False,
+            "all_succeeded": False,
+            "review_count": 1,
+            "error_count": 0,
+            "human_adjudication": "CLEAR",
+        }
+    }
+    pending = _discover(db, tmp_path, state)
+    assert [c["case_id"] for c in pending if c["status"] == "PENDING"] == []
+
+
+def test_completed_without_resolution_does_not_suppress(
+    tmp_path: Path,
+) -> None:
+    """Control: an ordinary completed entry (no resolution/human_adjudication)
+    must NOT suppress — terminality requires a human terminal decision."""
+    db = _make_db(tmp_path, ["daily-20260910T000000Z-m009"])
+    state = {
+        "daily-20260910T000000Z-m009_v1": {
+            "completed": True,
+            "all_succeeded": True,
+            "case_hash": "sha256:deadbeef",  # mismatched → rediscovered
+            "template_version": "1",
+        }
+    }
+    pending = _discover(db, tmp_path, state)
+    ready = [c["case_id"] for c in pending if c["status"] == "PENDING"]
+    assert ready == ["daily-20260910T000000Z-m009"]
+
+
+# ---------------------------------------------------------------------------
+# Review P3-1: journal dedup across nightly retries
+# ---------------------------------------------------------------------------
+
+def test_journal_evidence_drift_dedupes_across_retries(tmp_path: Path) -> None:
+    """P3-1 regression: calling journal twice (simulating nightly retries of
+    the same retryable case) must not append duplicate records."""
+    case = json.loads(_ASSESSMENT)
+    case["id"] = "case-dup"
+    case["case_id"] = "case-dup"
+    raw = {
+        "case_id": "case-dup",
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [_DRIFTED_ID],
+        "rationale": "ok",
+    }
+    for _ in range(2):  # two nightly attempts
+        _journal_evidence_drift(
+            tmp_path, "case-dup", "2026-09-04T12:16:37Z", case,
+            [raw], ["judge-a"],
+        )
+    journal = tmp_path / "evidence-drift-journal.jsonl"
+    lines = journal.read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 1  # deduped by (case_id, judge_id, reported_id)
+
+
+# ---------------------------------------------------------------------------
+# Review P3-2: journaling triggered only by evidence-id-related errors
+# ---------------------------------------------------------------------------
+
+def test_mentions_evidence_ids_narrows_journal_trigger() -> None:
+    from scripts.finalize_dual_judge import _mentions_evidence_ids
+
+    assert _mentions_evidence_ids(
+        ("judge a: material_evidence_ids contain unknown IDs: ['x']",)
+    )
+    assert not _mentions_evidence_ids(
+        ("judge a: missing packet_digest echo; cannot verify relay",)
+    )
+    assert not _mentions_evidence_ids(
+        ("UNJUDGEABLE: zero retained pre-cutoff evidence",)
+    )
+    assert not _mentions_evidence_ids(())
+
+
+def test_digest_mismatch_rejection_does_not_journal(tmp_path: Path) -> None:
+    """Non-evidence-id validation failures (digest echo mismatch) must NOT
+    trigger the blind-packet recompute / drift journal (fail-open kept)."""
+    case = json.loads(_ASSESSMENT)
+    case["id"] = "case-dig"
+    case["case_id"] = "case-dig"
+    from trader.dual_judge import compute_blind_packet_digest, prepare_blind_packet
+
+    blind = prepare_blind_packet(case, cutoff_at="2026-09-04T12:16:37Z")
+    good_digest = compute_blind_packet_digest(blind)
+
+    plan = {
+        "template_version": "1",
+        "judge_ids": ["judge-a", "judge-b"],
+        "cases": [
+            {
+                "case_id": "case-dig",
+                "case_hash": "sha256:abcdabcdabcdabcd",
+                "template_version": "1",
+                "cutoff_at": "2026-09-04T12:16:37Z",
+                "judge_ids": ["judge-a", "judge-b"],
+                "spawn": [
+                    {
+                        "judge_id": jid,
+                        "agent_id": f"polymarket-{jid}",
+                        "blind_packet_md": f"**Packet Digest:** {good_digest}\n",
+                    }
+                    for jid in ("judge-a", "judge-b")
+                ],
+            }
+        ],
+        "counts": {"ready": 1, "unjudgeable": 0},
+    }
+
+    def _collected(judge_id: str) -> dict:
+        return {
+            "case_id": "case-dig",
+            "judge_id": judge_id,
+            "output": {
+                "case_id": "case-dig",
+                "judge_id": judge_id,
+                "packet_digest": "sha256:" + "0" * 64,  # wrong digest
+                "label": "CLEAR",
+                "confidence": 0.78,
+                "material_evidence_ids": [_GOOD_ID],
+                "rationale": "ok",
+            },
+            "provenance": {"session_key": "s", "run_id": "r", "model": "m"},
+        }
+
+    _, _, per_case_errors = finalize_from_plan(
+        plan,
+        [_collected("judge-a"), _collected("judge-b")],
+        bench_root=tmp_path,
+        cases={"case-dig": case},
+    )
+    assert per_case_errors, "digest mismatch must still reject the case"
+    assert not any("unknown IDs" in e for e in per_case_errors)
+    journal = tmp_path / "evidence-drift-journal.jsonl"
+    assert not journal.exists()  # P3-2: unrelated error → no journal
