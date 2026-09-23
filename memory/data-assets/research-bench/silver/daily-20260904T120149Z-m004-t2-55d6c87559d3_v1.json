@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m004-t2-55d6c87559d3",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-yahoo-sports-club-presser-reporting",
+      "evidence-1-fox-sports-match-page",
+      "evidence-2-sc-freiburg",
+      "evidence-4-sports-mole-preview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m004-t2-55d6c87559d3",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:545a493de285a3c6446b0caeef3148d1e3bb8c27bcb551d99de896df686fc5a4",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-club-presser-reporting",
+    "evidence-2-sc-freiburg",
+    "evidence-1-fox-sports-match-page",
+    "evidence-4-sports-mole-preview"
+  ],
+  "rationale": "证据链完整且多源交叉一致：帕德博恩 6 人缺阵来自俱乐部赛前发布会一手通报（T-2 窗口，evidence-0），弗赖堡伤停仅限边缘轮换由官网一手德语报道确认（evidence-2），两队状态差异由独立统计站（evidence-1）与预览站预计首发（evidence-4，且注明与 WhoScored/Yahoo 一致）交叉支撑，本地媒体（evidence-3）提供升班马语境。推论路径清晰：阵容深度不对称 + 近期状态差距 → away 首选，与市场方向一致且置信度校准为 medium 合理。contrary_case 与 limitations 实质性地列出了主要不确定性（欧战疲劳、主场首秀氛围、历史对阵劣势），未发现过度自信或选择性引用。天气证据被正确降级为共同背景条件。证据均落在截止时间之前，无泄漏迹象，无 schema 或 market-blind 违规。理由充分、来源可靠、推理诚实，判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:8d469e6a-ece5-4760-a1ac-228085edb8e1",
+    "run_id": "8d469e6a-ece5-4760-a1ac-228085edb8e1",
+    "model": "glm-5.2"
+  }
+}

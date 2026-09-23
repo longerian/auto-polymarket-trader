@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m003-t2-f1953fc71cd9",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:45c8159d3a063a1a42cc7cceded55fa88483f084ae5eebd4a84210bb6cea8bb6",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-flashscore-de-matchday",
+    "evidence-1-kicker",
+    "evidence-2-espn",
+    "evidence-3-sports-mole",
+    "evidence-4-fussballdaten-de"
+  ],
+  "rationale": "研究质量良好：6 条证据覆盖伤停/首发（kicker、Flashscore、fussballdaten 三源交叉且德语一级本地源）、两队近期状态（ESPN 客观数据）、对手视角预览（Sports Mole）和环境复核（yr.no），来源多样且可靠性说明清晰。推理结构合理：明确承认反向证据（埃尔沃斯堡 3-2 胜勒沃库森、格拉德巴赫首轮 0-3 负莱比锡、Forebet 倾向客胜），contrary_case 完整呈现反方论点，最终排序 home > draw > away 与市场一致并相应降为 medium 置信而非过度自信，这是恰当的认知校准。limitations 诚实列出官方首发未公布、升班马样本小、单一预测站不采信等约束。无 veto 理由，无过度依赖单一来源或循环引用市场的问题。天气证据被正确标注为非方向性环境复核。综合判断 CLEAR：证据充分、来源可靠、推理与置信度匹配。轻微保留（未达 0.9+）：H2H 样本缺失导致主胜 edge 的论证主要依赖市场一致性而非独立量化优势，但 medium 置信已反映此局限。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:5bc1c301-9b35-4933-8f05-2b19a73028b7",
+    "run_id": "5bc1c301-9b35-4933-8f05-2b19a73028b7",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m002-t2-e78a5b32a121",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-fotmob",
+      "evidence-1-the-athletic-match-box-score",
+      "evidence-2-sports-mole",
+      "evidence-4-espn-bundesliga-com"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

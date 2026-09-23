@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m002-t2-e78a5b32a121",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-fotmob",
+    "evidence-1-the-athletic-match-box-score",
+    "evidence-2-sports-mole",
+    "evidence-4-espn-bundesliga-com"
+  ],
+  "rationale": "Evidence quality is high: five independent, reputable sources (FotMob aggregator, The Athletic, Sports Mole, Yahoo wire, ESPN/bundesliga.com) with two-way corroboration of the injury lists (FotMob cross-checked vs The Athletic, Sports Mole lineups consistent with matchday data). The core thesis — deep Union Berlin availability crisis vs a near-full-strength Leverkusen — is supported by multiple converging items, and the ranking home > draw > away at medium confidence is appropriately calibrated given Leverkusen's own round-1 defensive wobble (3 conceded at Elversberg, 0 points) and Union's 3 goals vs Frankfurt, both of which are candidly surfaced in the contrary_case rather than ignored. Market consistency is 'aligned' (~0.70 home) with no hint of chasing price. The known Rønnow conflict between Yahoo and FotMob is explicitly disclosed as a limitation and reasonably judged not outcome-decisive. Limitations section is honest (no verbatim press-conference text at T-2), but the two independent preview/aggregator sources adequately cover lineup risk. No cherry-picking, no overclaiming, no hindsight leakage detected. Minor deductions: reliance on syndicated wire previews for team news and absence of official club/league confirmation keep this slightly below full confidence, but nothing rises to WATCH-level concern.",
+  "packet_digest": "sha256:c4f867737dff9b8d9986cddee7c2ef980a283afc08d9df43f167ee39c33fed0e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:eb7036c6-1be5-4f24-9ede-def203636d7d",
+    "run_id": "eb7036c6-1be5-4f24-9ede-def203636d7d",
+    "model": "glm-5.2"
+  }
+}

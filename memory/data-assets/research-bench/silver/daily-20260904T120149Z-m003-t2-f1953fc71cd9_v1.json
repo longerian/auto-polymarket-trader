@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m003-t2-f1953fc71cd9",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-flashscore-de-matchday",
+      "evidence-1-kicker",
+      "evidence-2-espn",
+      "evidence-3-sports-mole",
+      "evidence-4-fussballdaten-de"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

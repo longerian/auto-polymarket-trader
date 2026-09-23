@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m002-t2-e78a5b32a121",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-fotmob",
+    "evidence-1-the-athletic-match-box-score",
+    "evidence-2-sports-mole",
+    "evidence-4-espn-bundesliga-com"
+  ],
+  "rationale": "The research demonstrates solid evidentiary practice. Five independent sources (FotMob, The Athletic, Sports Mole, Yahoo wire, ESPN/bundesliga.com) corroborate the central thesis: a lopsided availability gap with Leverkusen near full strength and Union missing 6-7 players. Cross-source agreement is explicitly documented (FotMob × The Athletic on injury lists; Sports Mole lineups consistent with FotMob). The known conflict (Rønnow doubtful vs back in goal) is surfaced honestly in limitations and correctly assessed as non-decisive. The ranking (home > draw > away) is consistent with all cited evidence and market alignment is stated (~0.70 home). Confidence is appropriately capped at medium, with a genuine contrary_case articulated (Leverkusen defensive wobble, 0 points, Union's recent H2H win and 3 goals vs Frankfurt). Minor deductions: reliance on only two sources for probable lineups without official club/press-conference text, and evidence items [4] and [5] partially pull in mixed directions (Union scoring form) — but the researcher disclosed and weighed these rather than cherry-picking. No blind spots material enough to trigger WATCH; the causal chain from squad depth differential to home-favoring ranking is sound and proportionate to the medium confidence.",
+  "packet_digest": "sha256:c4f867737dff9b8d9986cddee7c2ef980a283afc08d9df43f167ee39c33fed0e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1238ca82-d164-466b-a35a-55da2b1e2092",
+    "run_id": "1238ca82-d164-466b-a35a-55da2b1e2092",
+    "model": "glm-5.2"
+  }
+}

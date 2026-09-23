@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m003-t2-f1953fc71cd9",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:45c8159d3a063a1a42cc7cceded55fa88483f084ae5eebd4a84210bb6cea8bb6",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-flashscore-de-matchday",
+    "evidence-1-kicker",
+    "evidence-2-espn",
+    "evidence-3-sports-mole",
+    "evidence-4-fussballdaten-de"
+  ],
+  "rationale": "证据基础扎实：伤停与预计首发经 kicker/Flashscore/Sports Mole/fussballdaten 四个独立德英源交叉一致，两队各有有利与不利证据被均衡收录（主队阵容完整 vs 客队掀翻勒沃库森的火热状态），contrary_case 明确陈述反向论点，limitations 诚实披露预计首发未官宣、升班马样本小、Forebet 反向预测等问题。结论 home > draw > away 与市场定价一致，置信度 medium 的自我标定与反向证据强度相称，无过度自信。两处小瑕疵不影响裁决：(1) evidence-5 的 supports 标注为 home 但可靠性备注自述'不构成方向性证据'，字段与陈述不一致；(2) 各证据 published_at 集中于同一天，属赛前汇总惯例而非缺陷。推理链完整、源可靠、无后视偏差迹象，评 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:6f926346-db30-47cc-85bf-25323d0e792d",
+    "run_id": "6f926346-db30-47cc-85bf-25323d0e792d",
+    "model": "glm-5.2"
+  }
+}

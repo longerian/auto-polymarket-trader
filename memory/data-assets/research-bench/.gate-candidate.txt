@@ -1,1 +1,1 @@
-(gate candidate cleared 2026-09-21 run2)
+⚠️ daily-20260904T120149Z-m007-t2-af5328863883：eval pipeline error（保留 retry）

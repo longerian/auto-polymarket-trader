@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m004-t2-55d6c87559d3",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:545a493de285a3c6446b0caeef3148d1e3bb8c27bcb551d99de896df686fc5a4",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-club-presser-reporting",
+    "evidence-2-sc-freiburg",
+    "evidence-4-sports-mole-preview"
+  ],
+  "rationale": "研究质量良好。核心论点（弗赖堡状态火热、伤停轻微 vs 帕德博恩六人缺阵、进攻乏力）由多条独立、时效性强（T-1/T-2 窗口）且类型互补的证据支撑：evidence-0 引自主队赛前发布会一手伤停通报，evidence-2 为客队俱乐部官网一手来源（德语本地权威），evidence-4 的预计首发与 WhoScored/Yahoo 交叉一致。来源层级合理（俱乐部一手 > 本地媒体 Die Glocke > 统计/预览站），均直接支持 away 排序。反向论据（主场首秀氛围、欧战疲劳、历史交锋劣势）被显式记录于 contrary_case 与 limitations，未回避不利信息。排名 away > draw > home 与市场 away ~0.50 一致，medium 置信与残余不确定性（欧战轮换、非官方首发）相称，无过度自信。天气仅作背景且正确标注为共同条件。未发现 schema 违规、market_id 绑定错误或 market-blind 违规。轻微保留：evidence-1 的 Fox Sports 页面为赛果汇总类来源，对'状态'判断有一定后视风险，但同信息可由其他证据独立支撑；evidence-5 天气来源权威性一般且对裁决无实质影响。整体证据链完整、推理透明，评级 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:95aee838-d7ea-4445-896e-639b81407283",
+    "run_id": "95aee838-d7ea-4445-896e-639b81407283",
+    "model": "glm-5.2"
+  }
+}
