@@ -50,6 +50,7 @@ def main():
 
     outcomes = json.loads((BACKFILL_DIR / "backfill_outcomes.json").read_text())
     con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
     prices = load_prices(con)
 
     n = b_sum = mb_sum = 0.0
