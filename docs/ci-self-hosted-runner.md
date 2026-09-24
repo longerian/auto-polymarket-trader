@@ -221,14 +221,46 @@ provisioning only.
 - A Windows logon Scheduled Task keeps this distro alive with a persistent,
   non-privileged keeper: `wsl.exe --distribution auto-polymarket-v3-ci
   --user github-runner --exec /usr/bin/sleep infinity`. The task's exact
-  name is `AutoPolymarketV3CIRunnerWake`; from the Windows operator shell
-  (cmd or PowerShell), create or replace it and start it now — `/F` lets
-  the same command replace an existing task of that name:
+  name is `AutoPolymarketV3CIRunnerWake`; from the Windows operator shell,
+  create or replace it, then apply its required settings and start it —
+  `/F` lets the same command replace an existing task of that name, and the
+  settings step below redefines settings only: the task action, ONLOGON
+  trigger, task name, and unprivileged `github-runner` keeper user stay
+  exactly as created by this line:
 
   ```bat
   schtasks /Create /TN AutoPolymarketV3CIRunnerWake /TR "wsl.exe --distribution auto-polymarket-v3-ci --user github-runner --exec /usr/bin/sleep infinity" /SC ONLOGON /F
-  schtasks /Run /TN AutoPolymarketV3CIRunnerWake
   ```
+
+  That line alone leaves Task Scheduler's defaults in place — no restart
+  on failure, a 72-hour execution time limit, and no start on battery
+  power — so a keeper crash, the default duration expiring, or a
+  power-mode transition can silently end the keeper, terminate the
+  distro, stop the runner service, and leave the three required checks
+  queued with nothing red in GitHub. From the Windows operator shell
+  (PowerShell), apply the exact hardened settings, then start the task:
+
+  ```powershell
+  $settings = New-ScheduledTaskSettingsSet `
+    -RestartCount 999 `
+    -RestartInterval (New-TimeSpan -Minutes 1) `
+    -ExecutionTimeLimit (New-TimeSpan -Seconds 0) `
+    -AllowStartIfOnBatteries `
+    -DontStopIfGoingOnBatteries `
+    -StartWhenAvailable `
+    -MultipleInstances IgnoreNew
+  Set-ScheduledTask -TaskName 'AutoPolymarketV3CIRunnerWake' -Settings $settings
+  Start-ScheduledTask -TaskName 'AutoPolymarketV3CIRunnerWake'
+  ```
+
+  These exact settings are part of the approved topology: `RestartCount
+  999` with a one-minute `RestartInterval` relaunches the keeper after a
+  crash (999 is bounded, and `MultipleInstances IgnoreNew` keeps a restart
+  from stacking a second keeper), `ExecutionTimeLimit` of `PT0S` means no
+  execution time limit at all — the default duration can never terminate
+  this persistent keeper — and the battery and `StartWhenAvailable` flags
+  keep power-mode transitions and missed logon starts from silently
+  stranding the queue.
 
   A one-shot wake
   such as `--exec /bin/true` is insufficient on WSL2: the distro exits as
@@ -250,6 +282,11 @@ provisioning only.
   schtasks /End /TN AutoPolymarketV3CIRunnerWake
   schtasks /Run /TN AutoPolymarketV3CIRunnerWake
   ```
+
+  The commands stay valid and in this exact order under the hardened
+  settings: an explicit `schtasks /End` is an operator stop, not a task
+  failure, so the restart-on-failure policy does not relaunch the keeper
+  by itself — only this `/Run` (or a re-logon) starts it again.
 
   Keep the routing change and runner removal ordered as in Rollback.
 - No invisible production dependency: production OpenClaw/trading runs
@@ -393,10 +430,17 @@ provisioning only.
     (`gh api repos/longerian/auto-polymarket-trader/actions/runners`).
   - Job routing: the Actions jobs API for a run reports `runner_name:
     auto-polymarket-v3-ci-wsl01` with those labels.
-  - Keeper task: `schtasks /Query /TN AutoPolymarketV3CIRunnerWake` shows
-    the keeper task as Running (the running
-    `wsl.exe ... --exec /usr/bin/sleep infinity` holds the distro — and
-    with it the runner service — alive).
+  - Keeper task: `Get-ScheduledTask -TaskName AutoPolymarketV3CIRunnerWake`
+    reports `State` `Running` and `.Settings` still carries every exact
+    hardened value — `RestartCount` 999, `RestartInterval` `PT1M`,
+    `ExecutionTimeLimit` `PT0S`, `DisallowStartIfOnBatteries` `False`,
+    `StopIfGoingOnBatteries` `False`, `StartWhenAvailable` `True`, and
+    `MultipleInstances` `IgnoreNew` (`schtasks /Query /TN
+    AutoPolymarketV3CIRunnerWake` likewise shows the task as Running; the
+    running `wsl.exe ... --exec /usr/bin/sleep infinity` holds the distro
+    — and with it the runner service — alive). Any non-Running state or
+    setting drift is an operational blocker: re-apply the exact settings
+    from Service and lifecycle before trusting the checks queue again.
   - WSL isolation still holds: no DrvFs Windows drive mount and no other
     writable or broad host mount (only platform-only mounts such as the
     read-only `/usr/lib/wsl/drivers`, WSL-managed `/mnt/wsl` and
