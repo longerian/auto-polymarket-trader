@@ -1,6 +1,21 @@
 # V3-04V1 daily-review sidecar durable occurrence/checkpoint foundation
 
-Status: **Codex-owned implementation contract — frozen; implementation deferred at operator request**
+Status: **Implemented by Claude Code; Codex independent review PASS; required PR CI pending**
+
+Codex review record (2026-09-24): the first implementation at `bd1d3f8`
+was rejected on four blocking findings: pair-scoped replay lacked an
+occurrence binding, new append did not revalidate the stored parent
+fingerprint, a running final authorized attempt was incorrectly fenced, and
+the domain types did not enforce the frozen exact-class contract. Claude Code
+implemented the requested corrections in `8d30ca8`. Codex then reviewed the
+exact diff and independently reproduced the focused sidecar suite on Windows
+and Linux (72 passed on each), packaging/error-taxonomy boundaries (71
+passed), the complete V3 selection (3639 passed, 10 skipped), Linux
+characterization (15 passed), Linux focused CI selection (468 passed), Ruff,
+and the fixture-only Agent smoke harness (5/5). No production database,
+provider, remote write, or trading path was used. Merge remains gated on the
+exact PR head's required `v3-characterization`, `focused-tests`, and
+`full-suite` checks.
 
 Amendment R1 (2026-09-24, after independent review of the first
 implementation): three clauses were internally inconsistent with the
