@@ -247,6 +247,8 @@ def _downgrade_to_v5(path: Path) -> Path:
     _mutate(
         path,
         "DELETE FROM v3_schema_migrations WHERE version >= 6",
+        "DROP TABLE daily_review_sidecar_checkpoints",
+        "DROP TABLE daily_review_sidecar_occurrences",
         "DROP TABLE agent_publication_commits",
         "DROP TABLE agent_publication_intents",
         "DROP TABLE agent_acceptance_receipts",
@@ -323,6 +325,7 @@ FULL_LEDGER = [
     (6, "job-deadline-due-selection-v1"),
     (7, "agent-acceptance-receipts-v1"),
     (8, "agent-artifact-publications-v1"),
+    (9, "daily-review-sidecar-checkpoints-v1"),
 ]
 
 
@@ -331,7 +334,7 @@ FULL_LEDGER = [
 
 def test_fresh_store_initializes_the_selection_ledger_shape(tmp_path):
     with _open(tmp_path) as store:
-        assert V3_SCHEMA_VERSION == 8
+        assert V3_SCHEMA_VERSION == 9
         repo = store.job_repository()
         repo.create(_scheduled_job())
 
@@ -635,7 +638,7 @@ def test_concurrent_exact_v5_upgrades_both_opens_succeed(tmp_path, monkeypatch):
         )
         assert (
             conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0]
-            == 8
+            == 9
         )
     finally:
         conn.close()
@@ -668,13 +671,13 @@ def test_v6_store_fences_older_binaries_and_a_newer_ledger_fences_this_one(
             assert excinfo.value.reason == "newer_schema"
         finally:
             monkeypatch.undo()
-        assert _ledger(path)[-1] == (8, "agent-artifact-publications-v1")
+        assert _ledger(path)[-1] == (9, "daily-review-sidecar-checkpoints-v1")
 
     # A future v9 ledger equally fences this binary.
     _mutate(
         path,
         "INSERT INTO v3_schema_migrations(version, name, applied_at) "
-        "VALUES (9, 'future', '2027-01-01T00:00:00Z')",
+        "VALUES (10, 'future', '2027-01-01T00:00:00Z')",
     )
     with pytest.raises(V3StoreIdentityError) as excinfo:
         CandidateStore.open(path)

@@ -1655,8 +1655,19 @@ inputs and fixtures and writes only to the isolated V3 data root.
   implementation contract/ADR. V3-04V1 has frozen that decomposition as one
   occurrence-scoped parent `DomainJob` plus the exact ordered
   `intent`/`completed` checkpoint chain specified in
-  `v3-04v1-daily-review-sidecar-foundation-plan.md`; the implementation is
-  still pending. Continuation across process exit, session
+  `v3-04v1-daily-review-sidecar-foundation-plan.md`, and delivered that
+  foundation: the pure sidecar occurrence/checkpoint contracts in
+  `trader/jobs/daily_review_sidecar.py`, the canonical checkpoint
+  codec and the private `DailyReviewSidecarRepository`
+  (`register`/`get`/`get_by_job_id`/`append_checkpoint`, reachable only
+  through `CandidateStore.sidecar_repository()`) in
+  `trader/persistence/`, and isolated schema generation 9
+  (`daily-review-sidecar-checkpoints-v1`) with its two append-only
+  tables and the frozen genuine-v8 migration. This foundation records
+  facts only — it executes no phase, calls no Agent backend, reconciles
+  no completeness, authorizes no delivery, selects no routing, and
+  exposes no Product Control surface; the later V3-04V sub-slices own
+  those boundaries. Continuation across process exit, session
   loss, or agent restart resumes from durable job/checkpoint state or
   fails closed — it is never an OpenClaw `sessions_yield`, an in-memory
   Agent wakeup, or a prompt-loop promise (L-001 amendment; #142/#226

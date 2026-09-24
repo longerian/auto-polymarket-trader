@@ -15,13 +15,35 @@ closed transition table, and the typed secret-safe
 ``TransitionInvariantRejection`` domain rejections. The kernel is
 deterministic, side-effect-free, and clock-free; it performs no
 persistence, replay/deduplication, transaction, compare-and-swap,
-claim/reclaim, or fencing (V3-02C+). The package imports no V2
-production module (operations, storage, automation, CLI, execution)
+claim/reclaim, or fencing (V3-02C+). It also exposes the V3-04V1 pure
+daily-review sidecar occurrence/checkpoint contracts: the exact
+``SidecarPhase``/``SidecarCheckpointKind`` vocabularies, the one fixed
+``SIDECAR_CHECKPOINT_SEQUENCE`` chain, the frozen/slots
+``SidecarEvidenceRef``/``SidecarCheckpointCommand``/
+``SidecarCheckpointRecord``/``DailyReviewSidecarOccurrence`` values,
+and the sidecar parent-job identity contract — value shapes only; the
+canonical fingerprints, derived ids, strict row codecs, and the private
+repository are owned by ``trader.persistence``. The package imports no
+V2 production module (operations, storage, automation, CLI, execution)
 and is imported by no V2 production module. ``DomainJob`` is a data
 snapshot, not an order-submission abstraction. Production authority
 remains V2 until the V3-10 cutover.
 """
 
+from trader.jobs.daily_review_sidecar import (
+    DAILY_REVIEW_SIDECAR_JOB_TYPE,
+    SIDECAR_CHECKPOINT_SCHEMA_VERSION,
+    SIDECAR_CHECKPOINT_SEQUENCE,
+    SIDECAR_OCCURRENCE_SCHEMA_VERSION,
+    DailyReviewSidecarOccurrence,
+    SidecarCheckpointCommand,
+    SidecarCheckpointKind,
+    SidecarCheckpointRecord,
+    SidecarEvidenceRef,
+    SidecarPhase,
+    require_sidecar_parent_contract,
+    sidecar_boundary_for_sequence,
+)
 from trader.jobs.errors import (
     ErrorClass,
     ErrorClassification,
@@ -45,6 +67,8 @@ from trader.jobs.job_transitions import (
 )
 
 __all__ = [
+    "DAILY_REVIEW_SIDECAR_JOB_TYPE",
+    "DailyReviewSidecarOccurrence",
     "DomainJob",
     "ErrorClass",
     "ErrorClassification",
@@ -57,7 +81,17 @@ __all__ = [
     "JobTransitionKind",
     "JobTransitionRejection",
     "JobTransitionResult",
+    "SIDECAR_CHECKPOINT_SCHEMA_VERSION",
+    "SIDECAR_CHECKPOINT_SEQUENCE",
+    "SIDECAR_OCCURRENCE_SCHEMA_VERSION",
+    "SidecarCheckpointCommand",
+    "SidecarCheckpointKind",
+    "SidecarCheckpointRecord",
+    "SidecarEvidenceRef",
+    "SidecarPhase",
     "StaleAttemptRejection",
     "TransitionInvariantRejection",
     "apply_job_transition",
+    "require_sidecar_parent_contract",
+    "sidecar_boundary_for_sequence",
 ]

@@ -2,11 +2,12 @@
 
 Every error message is built only from ids, paths, table/column names,
 and typed reasons, so it is safe to persist and surface in diagnostics.
-The job-store, agent-acceptance, agent-publication, candidate-row, and
-legacy-import corruption failures additionally use fixed secret-safe
-text that never echoes job or task ids, idempotency keys, refs, tokens,
-hashes, paths, payloads, or SQLite text; the publication failures
-expose only closed reason/stage enums plus that fixed text.
+The job-store, agent-acceptance, agent-publication, sidecar-occurrence,
+sidecar-checkpoint, candidate-row, and legacy-import corruption
+failures additionally use fixed secret-safe text that never echoes job
+or task ids, idempotency keys, refs, tokens, hashes, paths, payloads,
+or SQLite text; the publication failures expose only closed
+reason/stage enums plus that fixed text.
 """
 
 from __future__ import annotations
@@ -312,3 +313,59 @@ class AgentPublicationFilesystemError(AgentPublicationError):
         stage: AgentPublicationStage,
     ) -> None:
         super().__init__(self.FILESYSTEM_TEXT, reason=reason, stage=stage)
+
+
+class SidecarRegistrationRejection(PersistenceError):
+    """register() received a request outside the sidecar parent contract.
+
+    A non-DomainJob, a wrong job type/subject, an unpersisted parent
+    job, or a parent that is no longer the initially reachable
+    scheduled attempt-zero snapshot is rejected before any occurrence
+    row is written.
+    """
+
+
+class SidecarOccurrenceConflict(PersistenceError):
+    """The occurrence registration conflicts with durable facts.
+
+    The same occurrence already bound to another parent job, the same
+    job already registered for another occurrence, or changed immutable
+    parent semantics under an existing registration: nothing is
+    adopted, overwritten, or repaired.
+    """
+
+
+class SidecarCheckpointRejection(PersistenceError):
+    """append_checkpoint() cannot authorize a new checkpoint row.
+
+    An unknown predecessor, a non-next boundary, a stale owner or
+    attempt, a claimed-not-running or terminal parent, exhausted
+    attempts, or a lease/deadline boundary violation rejects the write
+    before any row is inserted.
+    """
+
+
+class SidecarCheckpointConflict(PersistenceError):
+    """The checkpoint conflicts with durable chain facts.
+
+    The same (occurrence, idempotency key) recorded with different
+    semantic content, or a different key colliding with an already
+    occupied phase/kind boundary: nothing is appended or replaced.
+    """
+
+
+class SidecarOccurrenceCorruption(PersistenceError):
+    """A persisted sidecar occurrence registration does not reconstruct."""
+
+
+class SidecarCheckpointCorruption(PersistenceError):
+    """A persisted sidecar checkpoint row or chain does not reconstruct."""
+
+
+class SidecarStoreError(PersistenceError):
+    """A sidecar transaction's outcome is unknown; no value is returned.
+
+    The failure may sit exactly at a commit boundary, so durable state
+    is never reported as absent: the caller resolves it only by exact
+    replay or read.
+    """
