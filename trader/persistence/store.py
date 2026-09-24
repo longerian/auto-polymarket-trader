@@ -43,6 +43,10 @@ from trader.persistence.repository import (
     _REPOSITORY_CAPABILITY,
     CandidateRepository,
 )
+from trader.persistence.sidecar_repository import (
+    _SIDECAR_REPOSITORY_CAPABILITY,
+    DailyReviewSidecarRepository,
+)
 
 
 class CandidateStore:
@@ -50,7 +54,8 @@ class CandidateStore:
 
     One connection, one store authority: the candidate repository, the
     narrower scheduled-job repository, the V3-03C2a agent acceptance
-    repository, and the V3-03C2b publication repository (constructed
+    repository, the V3-04V1 daily-review sidecar repository, and the
+    V3-03C2b publication repository (constructed
     per explicit root through ``publication_repository(root)``) share
     the same validated connection; there is no second SQLite truth.
     """
@@ -62,12 +67,14 @@ class CandidateStore:
         repository: CandidateRepository,
         job_repository: JobRepository,
         acceptance_repository: AgentAcceptanceRepository,
+        sidecar_repository: DailyReviewSidecarRepository,
     ) -> None:
         self.conn = conn
         self.path = path
         self._repository = repository
         self._job_repository = job_repository
         self._acceptance_repository = acceptance_repository
+        self._sidecar_repository = sidecar_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
@@ -100,11 +107,19 @@ class CandidateStore:
             acceptance_repository = AgentAcceptanceRepository(
                 conn, _ACCEPTANCE_REPOSITORY_CAPABILITY
             )
+            sidecar_repository = DailyReviewSidecarRepository(
+                conn, _SIDECAR_REPOSITORY_CAPABILITY
+            )
         except BaseException:
             conn.close()
             raise
         return cls(
-            conn, store_path, repository, job_repository, acceptance_repository
+            conn,
+            store_path,
+            repository,
+            job_repository,
+            acceptance_repository,
+            sidecar_repository,
         )
 
     def repository(self) -> CandidateRepository:
@@ -117,6 +132,15 @@ class CandidateStore:
     def acceptance_repository(self) -> AgentAcceptanceRepository:
         """The narrow V3-03C2a agent acceptance repository."""
         return self._acceptance_repository
+
+    def sidecar_repository(self) -> DailyReviewSidecarRepository:
+        """The narrow V3-04V1 daily-review sidecar repository.
+
+        Constructed from this store's same validated isolated V3
+        connection; it owns only durable sidecar occurrence/checkpoint
+        facts and never a second SQLite truth.
+        """
+        return self._sidecar_repository
 
     def publication_repository(self, root: str | Path) -> AgentPublicationRepository:
         """The narrow V3-03C2b immutable publication repository.

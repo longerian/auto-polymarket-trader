@@ -211,9 +211,12 @@ def test_package_exports_exactly_the_contract_surface():
     import trader.jobs.errors
 
     # V3-02B1 extends the package with the immutable job snapshot
-    # contracts and V3-02B2 with the pure lifecycle transition kernel;
-    # the error-taxonomy surface itself is unchanged.
+    # contracts, V3-02B2 with the pure lifecycle transition kernel, and
+    # V3-04V1 with the pure daily-review sidecar occurrence/checkpoint
+    # contracts; the error-taxonomy surface itself is unchanged.
     assert sorted(trader.jobs.__all__) == [
+        "DAILY_REVIEW_SIDECAR_JOB_TYPE",
+        "DailyReviewSidecarOccurrence",
         "DomainJob",
         "ErrorClass",
         "ErrorClassification",
@@ -226,16 +229,33 @@ def test_package_exports_exactly_the_contract_surface():
         "JobTransitionKind",
         "JobTransitionRejection",
         "JobTransitionResult",
+        "SIDECAR_CHECKPOINT_SCHEMA_VERSION",
+        "SIDECAR_CHECKPOINT_SEQUENCE",
+        "SIDECAR_OCCURRENCE_SCHEMA_VERSION",
+        "SidecarCheckpointCommand",
+        "SidecarCheckpointKind",
+        "SidecarCheckpointRecord",
+        "SidecarEvidenceRef",
+        "SidecarPhase",
         "StaleAttemptRejection",
         "TransitionInvariantRejection",
         "apply_job_transition",
+        "require_sidecar_parent_contract",
+        "sidecar_boundary_for_sequence",
     ]
-    # The package namespace carries exactly the fifteen contracts plus
+    # The package namespace carries exactly the contracts plus
     # the unavoidable submodule bindings Python adds for its modules.
     package_public = {
         name for name in vars(trader.jobs) if not name.startswith("_")
     }
-    assert package_public - {"errors", "job", "job_transitions"} == {
+    assert package_public - {
+        "errors",
+        "job",
+        "job_transitions",
+        "daily_review_sidecar",
+    } == {
+        "DAILY_REVIEW_SIDECAR_JOB_TYPE",
+        "DailyReviewSidecarOccurrence",
         "DomainJob",
         "ErrorClass",
         "ErrorClassification",
@@ -248,9 +268,19 @@ def test_package_exports_exactly_the_contract_surface():
         "JobTransitionKind",
         "JobTransitionRejection",
         "JobTransitionResult",
+        "SIDECAR_CHECKPOINT_SCHEMA_VERSION",
+        "SIDECAR_CHECKPOINT_SEQUENCE",
+        "SIDECAR_OCCURRENCE_SCHEMA_VERSION",
+        "SidecarCheckpointCommand",
+        "SidecarCheckpointKind",
+        "SidecarCheckpointRecord",
+        "SidecarEvidenceRef",
+        "SidecarPhase",
         "StaleAttemptRejection",
         "TransitionInvariantRejection",
         "apply_job_transition",
+        "require_sidecar_parent_contract",
+        "sidecar_boundary_for_sequence",
     }
     # The error-taxonomy module still defines exactly its three
     # contracts; imported helpers (the dataclass decorator) are
@@ -272,6 +302,9 @@ ALLOWED_JOBS_IMPORTS = frozenset(
         "trader.jobs.errors",
         "trader.jobs.job",
         "trader.jobs.job_transitions",
+        # Narrowly extended (V3-04V1) to recognize the own-package pure
+        # daily-review sidecar occurrence/checkpoint contracts.
+        "trader.jobs.daily_review_sidecar",
     }
 )
 FORBIDDEN_IMPORT_ROOTS = (
@@ -300,6 +333,7 @@ def test_jobs_imports_stay_within_the_exact_stdlib_boundary():
         "errors.py",
         "job.py",
         "job_transitions.py",
+        "daily_review_sidecar.py",
     } <= {path.name for path in paths}
 
     violations: list[str] = []

@@ -14,7 +14,8 @@ routing. It owns a completely isolated V3-only SQLite store:
   mixed-marker, malformed, and newer-schema files;
 - reachable as a repository only through ``CandidateStore.repository()``,
   ``CandidateStore.job_repository()``,
-  ``CandidateStore.acceptance_repository()``, and
+  ``CandidateStore.acceptance_repository()``,
+  ``CandidateStore.sidecar_repository()``, and
   ``CandidateStore.publication_repository(root)``: none of the repository
   classes is part of the package public API, and each constructor
   itself fails closed — an arbitrary, unvalidated, V2, mixed,
@@ -40,18 +41,33 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``agent_publication_intents``/``agent_publication_commits`` pair for
   the V3-03C2b immutable filesystem publication authority (durable
   intent committed before any filesystem mutation, derived COMMITTED
-  state, and no Candidate/Job foreign keys), each with
+  state, and no Candidate/Job foreign keys), and schema v9
+  (``daily-review-sidecar-checkpoints-v1``) adds the V3-04V1
+  ``daily_review_sidecar_occurrences``/
+  ``daily_review_sidecar_checkpoints`` pair — one immutable
+  occurrence-scoped registration row per ``daily_review.sidecar``
+  parent ``DomainJob`` plus the append-only fixed-order
+  intent/completed checkpoint ledger — each with
   an additive, transactional, concurrent-safe migration. The committed
   receipt value itself, ``AgentAcceptanceReceipt``, is the package's
   one public acceptance handoff: the read-only durable evidence type
   restart, audit, and the publication protocol consume without
   resubmitting anything to the gateway; ``AgentPublicationRecord`` is
-  the matching public publication handoff;
+  the matching public publication handoff; the sidecar read handoffs
+  ``DailyReviewSidecarOccurrence`` and ``SidecarCheckpointRecord``
+  (with their command/evidence input types) are re-exported from the
+  frozen ``trader.jobs`` domain contracts;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
 """
 
+from trader.jobs import (
+    DailyReviewSidecarOccurrence,
+    SidecarCheckpointCommand,
+    SidecarCheckpointRecord,
+    SidecarEvidenceRef,
+)
 from trader.persistence.agent_publication import (
     AgentPublicationRecord,
     AgentPublicationState,
@@ -85,6 +101,13 @@ from trader.persistence.errors import (
     JobTransitionConflict,
     LegacyExportConflict,
     PersistenceError,
+    SidecarCheckpointConflict,
+    SidecarCheckpointCorruption,
+    SidecarCheckpointRejection,
+    SidecarOccurrenceConflict,
+    SidecarOccurrenceCorruption,
+    SidecarRegistrationRejection,
+    SidecarStoreError,
     V3StoreIdentityError,
     V3StorePathError,
 )
@@ -137,6 +160,7 @@ __all__ = [
     "CandidateIdentityConflict",
     "CandidateNotFound",
     "CandidateStore",
+    "DailyReviewSidecarOccurrence",
     "ImportedCandidateTradeForbidden",
     "JobCreateConflict",
     "JobCreateRejection",
@@ -151,6 +175,16 @@ __all__ = [
     "LegacyExportConflict",
     "LegacyImportOutcome",
     "PersistenceError",
+    "SidecarCheckpointConflict",
+    "SidecarCheckpointCommand",
+    "SidecarCheckpointCorruption",
+    "SidecarCheckpointRecord",
+    "SidecarCheckpointRejection",
+    "SidecarEvidenceRef",
+    "SidecarOccurrenceConflict",
+    "SidecarOccurrenceCorruption",
+    "SidecarRegistrationRejection",
+    "SidecarStoreError",
     "V3StoreIdentityError",
     "V3StorePathError",
     "derive_candidate_id",
