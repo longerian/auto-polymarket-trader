@@ -115,15 +115,22 @@ provisioning only.
    in the runner/service context, `cmd.exe` not resolvable or
    executable, and no Windows entries in PATH.
 3. Fresh-host prerequisites: install only the minimal Ubuntu packages the
-   runner needs for download, checksum verification, and extraction —
-   nothing more. In particular, install no Docker and add the runner user
-   to no privileged group (no `docker`, no `sudo` membership):
+   runner needs for download, checksum verification, and extraction, plus
+   the system Node.js the dashboard asset tests invoke — nothing more. In
+   particular, install no Docker and add the runner user to no privileged
+   group (no `docker`, no `sudo` membership):
 
    ```bash
    sudo apt-get update
    sudo apt-get install -y --no-install-recommends \
-     ca-certificates curl git tar gzip xz-utils
+     ca-certificates curl git tar gzip xz-utils nodejs
    ```
+
+   `nodejs` is required by the existing dashboard asset tests, which
+   invoke `node --input-type=module`; a fresh distro ships no system
+   `node` on PATH. It must be the distro-managed system runtime
+   (`/usr/bin/node`) — never a symlink to the Actions runner's private
+   bundled Node, which is a runner-internal implementation detail.
 
 4. Create the runner user (no sudo membership, no password, no login):
 
@@ -372,8 +379,9 @@ provisioning only.
 
 - Runner self-update: keep the runner's automatic self-update enabled; for a
   manual upgrade, drain, `sudo ./svc.sh stop`, upgrade, restart.
-- OS security updates: apply deliberately — drain, update, restart the
-  distro — never mid-job.
+- OS package maintenance (security updates and the distro-managed
+  `nodejs` package alike): apply deliberately — drain, update, restart
+  the distro — never mid-job.
 - Logs: `journalctl` for the runner service (unit
   `actions.runner.longerian-auto-polymarket-trader.auto-polymarket-v3-ci-wsl01.service`)
   and
@@ -402,6 +410,11 @@ provisioning only.
   - Runner user privileges: `id github-runner` shows no sudo groups,
     `sudo -l -U github-runner` shows no rights, and its environment carries
     no Windows imports or secrets.
+  - System Node.js runtime: in a `github-runner` shell
+    (`sudo -u github-runner /bin/bash`), `command -v node` resolves
+    exactly `/usr/bin/node` — the distro-managed runtime the dashboard
+    asset tests require, never a symlink to the Actions runner's private
+    bundled Node — and `node --version` succeeds.
   - A controlled smoke PR from an in-repo branch (no product changes) runs
     all three jobs on the runner.
   - Post-job cleanup hook: in that smoke job's log, the **Complete runner**
