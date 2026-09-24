@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m016-t24-2094f991323b",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-premier-league-official-club-page",
+    "evidence-1-premier-league-official-club-page",
+    "evidence-2-abc-news-ap-wire",
+    "evidence-4-yahoo-sports-preview",
+    "evidence-5-yahoo-sports-draftkings-predictions-and-espn-fixtures"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Official league pages anchor both teams' current form (Hull 2nd with 6 pts and no goals conceded; Villa 19th with 0 pts, 0 scored, 5 conceded), and the AP wire corroborates Villa's squad exodus and crisis context. Injury/suspension news comes from two independent preview outlets (Sportsmole, Yahoo) that are consistent with each other, and fixture congestion is confirmed via the ESPN fixture list. Notably, the evidence corpus mostly favors the home side, yet the analyst correctly recognized this and issued a ranking of away > draw > home based on squad-quality priors cross-checked against bookmaker-implied probabilities (~51% away) — using market data only as a quality prior, not as decision-time Polymarket data, which respects market-blind discipline. Limitations are candidly disclosed (two-match sample noise, unresolved Kamara availability, dated H2H, no xG/confirmed lineups), and a substantive contrary_case is articulated rather than suppressed. No veto triggers, no reliance on post-cutoff or result information, no overconfident claims (confidence 'medium' is appropriate given early-season noise). Minor deductions: reliance on syndicated previews for team news rather than primary club/press-conference sources, and the away-lean rests on priors the packet itself flags as uncertain (new midfield chemistry, Jackson's minimal integration) — but these are disclosed, not hidden. Adequate for Clear with moderately high confidence.",
+  "packet_digest": "sha256:8c74b2e0e35998d40b788a394a1b47c8ab27fb4cfe0c353d8ae5c622565c44e5",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5997f3ce-6ae7-4fe5-99ef-438f8368dd1e",
+    "run_id": "5997f3ce-6ae7-4fe5-99ef-438f8368dd1e",
+    "model": "glm-5.2"
+  }
+}

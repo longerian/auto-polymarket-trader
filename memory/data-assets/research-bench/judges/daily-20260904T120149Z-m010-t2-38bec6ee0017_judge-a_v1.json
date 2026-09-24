@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m010-t2-38bec6ee0017",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:b27a49bc9c4cd3c0c6e18eb670896d030f328a8bbb01f0e39030cbdc518adc2f",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-goal-com",
+    "evidence-1-sports-mole-team-news-t-2",
+    "evidence-2-football-whispers"
+  ],
+  "rationale": "证据结构完整且多源独立：Goal.com（积分榜+伤停）、Sports Mole Team News（T-2 时效性好的 beat 媒体伤停刷新）、Football Whispers（市场定价）三者相互印证，方向一致指向主胜。推理与市场定价（约82-84% 主胜）对齐，且研究方诚实披露了模型-市场概率差距（65.7% vs ~82%）与 T-2 无 confirmed XI 的局限。天气核实（evidence-3-weatherapi）与独立统计模型（evidence-4-sports-mole-match-guide）为支持性证据，方向一致。contrary_case 有实质内容（曼城近期主场波动、考文垂客场战绩）但不足以推翻多源一致的结论。轻微扣分点：(1) contrary_case 引用的 Forebet 数据未列入 evidence 清单、无可溯源 URL；(2) evidence-2 与 evidence-1 之间对 Coventry 伤员名单表述略有出入（确定缺阵 vs 伤疑），属可容忍的时效差异。总体证据质量高、来源可靠、推理充分，CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:4794d620-155d-4a61-a060-1c8e3a91f386",
+    "run_id": "4794d620-155d-4a61-a060-1c8e3a91f386",
+    "model": "glm-5.2"
+  }
+}

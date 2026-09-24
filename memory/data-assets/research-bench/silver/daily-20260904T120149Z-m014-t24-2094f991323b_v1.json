@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m014-t24-2094f991323b",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn-match-page",
+      "evidence-1-sportskeeda-preview",
+      "evidence-2-fotmob-match-page",
+      "evidence-4-sports-mole-data-analysis"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

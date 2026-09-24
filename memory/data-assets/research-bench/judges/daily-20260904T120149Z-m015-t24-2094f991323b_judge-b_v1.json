@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m015-t24-2094f991323b",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-preview-bavarian-football-works",
+    "evidence-1-goal-com-preview-yahoo-sports-predicted-lineups",
+    "evidence-2-bundesliga-com-club-page-espn-standings",
+    "evidence-4-fotmob-the-athletic-injury-report-bulinews"
+  ],
+  "rationale": "The research is well-sourced and internally consistent. The core away thesis rests on multiple corroborating facts from distinct, reliable outlets: the 12-match H2H streak with 21-0 aggregate over the last five (Goal.com/Bavarian Football Works, corroborated by AiScore), Bayern's 11 goals in three competitive 2026-27 matches (Goal/Yahoo, multiple outlets), and Schalke's 0-3 opening loss and 16th/17th standing (official bundesliga.com + ESPN). Injury/availability data is cross-checked across FotMob, The Athletic, and Bulinews, and notably the asymmetry in squad depth is acknowledged rather than overstated. Reasoning quality is high: contrary evidence (Schalke's 14-match home unbeaten run, best Bundesliga 2 defense, sold-out Veltins return) is explicitly surfaced and correctly discounted for being second-tier-only, with the packet even noting friendly losses to Real Madrid and Atalanta. Limitations are candidly stated (one-matchday sample, Musiala late call, no decision-time market prices), and the probability assignment (0.78/0.14/0.08) is consistent with the evidence weight — a heavy favorite but not a lock, which the hostile-venue and early-sample caveats justify. Weak spots are minor: evidence-5's xG figures are explicitly flagged as a one-match directional signal and were appropriately not treated as decisive, and evidence-3 (home-unbeaten run) is from Bayern's own club site, which is a promotional source, though the fact itself is plausible and its transferability limitation was disclosed. No veto triggers, no overconfidence beyond evidentiary support, no hindsight leakage detected. Label: CLEAR.",
+  "packet_digest": "sha256:8743946c279db15089d289eed448527d50000eb6950b7c925da12c2787f83ae3",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:35ca8e7f-6d1e-474d-8030-baebd9d70425",
+    "run_id": "35ca8e7f-6d1e-474d-8030-baebd9d70425",
+    "model": "glm-5.2"
+  }
+}

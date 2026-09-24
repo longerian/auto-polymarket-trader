@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m016-t24-2094f991323b",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-premier-league-official-club-page",
+    "evidence-1-premier-league-official-club-page",
+    "evidence-2-abc-news-ap-wire",
+    "evidence-4-yahoo-sports-preview",
+    "evidence-5-yahoo-sports-draftkings-predictions-and-espn-fixtures"
+  ],
+  "rationale": "Research quality is high. Core factual claims (Hull's 6 pts / 0 conceded; Villa's 0 pts / 0 GF / 5 GA) are sourced to official Premier League club pages — the most authoritative available source for standings/results. Squad-turnover and injury/suspension claims are corroborated across independent outlets (AP wire, Sportsmole, Yahoo), showing source triangulation rather than single-source reliance. Reasoning is adequate and honest: the ranking (away > draw > home) with medium confidence is explicitly grounded in squad-quality priors cross-checked against bookmaker-implied probabilities (~51/26/24), while the contrary case for home/draw is documented in detail (form, momentum, Villa dysfunction, UCL rotation risk). Limitations are candidly stated — two-match sample noise, unverified Kamara status, dated H2H, no xG/confirmed lineups — and the H2H signal was correctly down-weighted as low-relevance in the reliability note. The bookmaker data is properly framed as a quality-prior cross-check, not decision-time market data, maintaining market-blind integrity. No evidence of hindsight leakage or overclaiming; confidence level (medium) is calibrated to the acknowledged noise. Minor deduction only: no advanced stats (xG) and one unresolved conflicting report (Kamara), which the packet itself flags. These are scope limits, not defects, so the case is CLEAR rather than WATCH.",
+  "packet_digest": "sha256:8c74b2e0e35998d40b788a394a1b47c8ab27fb4cfe0c353d8ae5c622565c44e5",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9ace5484-72d5-4c6d-aba8-5ea7c5173aa6",
+    "run_id": "9ace5484-72d5-4c6d-aba8-5ea7c5173aa6",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m015-t24-2094f991323b",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8743946c279db15089d289eed448527d50000eb6950b7c925da12c2787f83ae3",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-preview-bavarian-football-works",
+    "evidence-1-goal-com-preview-yahoo-sports-predicted-lineups",
+    "evidence-2-bundesliga-com-club-page-espn-standings",
+    "evidence-4-fotmob-the-athletic-injury-report-bulinews"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. The away-favorable conclusion rests on multiple independent, reliable signals: (1) an extreme H2H record (12 straight Bayern wins, 21-0 aggregate over last five) corroborated across outlets; (2) Bayern's strong early-season form (11 goals in 3 competitive matches) reported by multiple corroborating sources; (3) Schalke's poor top-flight opener (0-3 at Augsburg) from an official league source; and (4) injury/suspension asymmetry aggregated from FotMob, The Athletic, and Bulinews. Contrary evidence (Schalke's 14-match home unbeaten run, best Bundesliga 2 defense) is acknowledged and correctly discounted — the packet itself notes the run was compiled in the second tier and untested against top opposition this season. Limitations are honestly stated: one-matchday sample, Musiala late call, market-blind probability estimation. The forecast (away 0.78 / draw 0.14 / home 0.08) is a reasonable model judgment consistent with the evidence weight; ranking order matches. The small-sample ESPN xG stats (evidence-5) are appropriately flagged as directional only and are not material. No schema issues, no hindsight leakage, no unsupported claims. Minor caveat: the probability of 0.78 for away is a judgment call the market could price higher or lower, but nothing in the packet makes the reasoning inadequate. Cleared with high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e680d000-cc07-45d1-8e3a-0b3ec08bb621",
+    "run_id": "e680d000-cc07-45d1-8e3a-0b3ec08bb621",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m016-t24-2094f991323b",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-premier-league-official-club-page",
+      "evidence-1-premier-league-official-club-page",
+      "evidence-2-abc-news-ap-wire",
+      "evidence-4-yahoo-sports-preview",
+      "evidence-5-yahoo-sports-draftkings-predictions-and-espn-fixtures"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

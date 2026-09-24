@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260904T120149Z-m017-t24-2094f991323b",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:b4f9e6cbbc322c1092d2b1112ec1e034ec716ca50c361c141814717c2beb6751",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-1-reuters-espn-yahoo-sports-playmaker-stats",
+    "evidence-2-fotmob-bbc-sport",
+    "evidence-4-sportsmole-the-stats-zone-toffeeweb-previews",
+    "evidence-5-sportsmole-footballwhispers-previews",
+    "evidence-7-espn-match-statistics"
+  ],
+  "rationale": "The research is well-grounded and internally coherent. Core factual claims (standings, results for both teams) are corroborated by multiple high-reliability outlets (ESPN, Reuters, FotMob/BBC). The severe Rayo injury list is triangulated across three independent previews, and Racing's absences are also accounted for, showing the assessment weighed both sides. The probability lean (home 0.40 / draw 0.29 / away 0.31) is consistent with the evidence tension: strong case for the away/draw side (Rayo winless, GD -4, key absences) versus home-favorite factors (venue, top-flight experience, single-match xG of 2.00 at Sevilla). The ranking 'home > away > draw' is only weakly differentiated and the near-flat distribution honestly reflects genuine uncertainty, with 'medium' confidence appropriately calibrated. Limitations are candidly stated (3-round sample, thin xG data, preview-based injury lists, venue metadata conflict), and the contrary_case is substantive rather than perfunctory. Minor deductions: evidence-7's single-match xG carries limited inferential weight, and editorial sources (evidence-3, evidence-6) are rightly rated medium, but neither is relied on materially. No market-blind violations, no unsupported claims, no leaked outcome information detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:35236d3e-ad16-4f15-8cb9-92e752dc22e0",
+    "run_id": "35236d3e-ad16-4f15-8cb9-92e752dc22e0",
+    "model": "glm-5.2"
+  }
+}

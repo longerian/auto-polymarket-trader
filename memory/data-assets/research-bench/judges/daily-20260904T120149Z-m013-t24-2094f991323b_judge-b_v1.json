@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m013-t24-2094f991323b",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:1d8df9fda6e97796aa414077e0092a7929ef6d3dd2f479914eec7c93cbac1d53",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-forebet",
+    "evidence-1-forebet",
+    "evidence-2-rg-org",
+    "evidence-3-rg-org",
+    "evidence-5-yahoo-sports-playmakerstats"
+  ],
+  "rationale": "The research is coherent, internally consistent, and adequately sourced for a market-blind T-24 read. The home-favourite conclusion rests on multiple independent lines: (1) early-season table and form gap (evidence-0), (2) a strong recent home H2H pattern of 5 wins in 6 with 2+ goals scored in the last 5 (evidence-1), (3) league-leading attacking output and xG (evidence-2), and (4) Lorient's weakened attack after Dieng's departure (evidence-5). Crucially, the assessment does not overstate its case: it surfaces the material counter-evidence — Lens' defensive injury list including Gradit's fracture and doubtful Edouard/Abdulhamid (evidence-3) — in both the evidence set and an explicit contrary_case, and prices draw/away at a combined 0.38 rather than dismissing them. Limitations are honestly stated (two-round sample noise, no decision-time market prices). The 0.62/0.23/0.15 forecast is plausible for a strong home favourite with defensive absences. Sources are mid-tier (aggregator Forebet, betting outlet RG.org, preview site Toffeeweb, Yahoo/Playmakerstats for transfer news) — adequate for context but none primary/official, and injury status could shift at team-news stage, which caps confidence below CLEAR-with-high-certainty. No schema violations, no hindsight leakage detected, no veto triggers present. Minor deduction: reliance on early-season xG over a two-match sample and absence of market-price anchoring leave room for calibration error, but reasoning adequacy and contrary-case treatment meet the bar for CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:521bbe4c-2cbf-4511-aa48-da81ed3c446a",
+    "run_id": "521bbe4c-2cbf-4511-aa48-da81ed3c446a",
+    "model": "glm-5.2"
+  }
+}

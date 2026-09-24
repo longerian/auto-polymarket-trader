@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m017-t24-2094f991323b",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-espn",
+      "evidence-1-reuters-espn-yahoo-sports-playmaker-stats",
+      "evidence-2-fotmob-bbc-sport",
+      "evidence-4-sportsmole-the-stats-zone-toffeeweb-previews",
+      "evidence-5-sportsmole-footballwhispers-previews",
+      "evidence-7-espn-match-statistics"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

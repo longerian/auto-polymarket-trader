@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m017-t24-2094f991323b",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:b4f9e6cbbc322c1092d2b1112ec1e034ec716ca50c361c141814717c2beb6751",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-1-reuters-espn-yahoo-sports-playmaker-stats",
+    "evidence-4-sportsmole-the-stats-zone-toffeeweb-previews",
+    "evidence-5-sportsmole-footballwhispers-previews",
+    "evidence-7-espn-match-statistics"
+  ],
+  "rationale": "The research is well-grounded and internally honest. Core factual claims (standings, results, injuries) are corroborated by multiple independent, reputable outlets (ESPN standings, Reuters/FotMob match reports, three converging preview sources for the absence lists), satisfying the reliability bar. The reasoning demonstrates adequate calibration: it acknowledges the strong contrary case (Rayo winless, GD -4, severe absences including first-choice GK and best attacker), weighs offsetting factors on both sides (Racing missing top scorer Andres Martin; Rayo's 2.00 xG at Sevilla suggesting underlying form better than results), and assigns a near-coinflip draw/away mass (0.29/0.31) consistent with 'medium' confidence rather than overclaiming. Ranking (home/away/draw) matches the stated probabilities. Limitations are candidly disclosed (3-round sample, sparse xG, venue metadata conflict, late fitness tests) and none undermine the home lean beyond what the probability spread already prices in. Evidence-7's single-match xG is properly flagged as small-sample; the stale H2H is appropriately discounted. No vetoes, no unsupported leaps, no hindsight leakage. Minor weakness: reliance on editorial previews for squad-strength comparison, but this is disclosed and weighted as medium reliability. Overall: evidence quality, source reliability, and reasoning adequacy all meet the standard; CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:99c26afb-2308-4a0c-8023-9d4d77d83b0c",
+    "run_id": "99c26afb-2308-4a0c-8023-9d4d77d83b0c",
+    "model": "glm-5.2"
+  }
+}

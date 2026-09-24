@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260904T120149Z-m014-t24-2094f991323b",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-2-fotmob-match-page",
+    "evidence-4-sports-mole-data-analysis",
+    "evidence-0-espn-match-page"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Evidence quality is good: ESPN provides official-stats-based form and xG aggregates for Inter; FotMob's injury feed is corroborated by independent reporting on McTominay (Fox Sports); Sportskeeda's editorial preview is cross-confirmed against ESPN and FotMob form guides, mitigating single-source risk. The independent statistical model (52.5/24.9/22.6) closely matches the researcher's own forecast (0.50/0.27/0.23), demonstrating calibration rather than overconfidence, and the medium confidence rating is appropriate given only a two-round early-season sample. Reasoning is balanced: limitations honestly flag small sample size, Napoli's managerial transition variance, and unconfirmed matchday squads; the contrary_case substantively engages the draw (4 of last 6 H2H level, Allegri pragmatism, De Bruyne form) and an away smash-and-grab scenario, showing genuine two-sided analysis rather than confirmation bias. Market-blind compliance is explicitly stated. No veto triggers present. Minor deductions: small-sample xG numbers and a two-round scoring sample are weak signals, and the proprietary model's methodology is opaque — hence CLEAR rather than an unqualified pass at higher confidence.",
+  "packet_digest": "sha256:bd8d23d0d4ead3469fb388a9f947b1ca45df04b8e7b335988acda1d159cae626",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:0d618c3f-b8ea-44f6-9ff0-c58e3c55dc40",
+    "run_id": "0d618c3f-b8ea-44f6-9ff0-c58e3c55dc40",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m013-t24-2094f991323b",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:1d8df9fda6e97796aa414077e0092a7929ef6d3dd2f479914eec7c93cbac1d53",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-forebet",
+    "evidence-2-rg-org",
+    "evidence-3-rg-org",
+    "evidence-4-toffeeweb"
+  ],
+  "rationale": "The home-favourite conclusion is well supported by converging, mutually consistent evidence: (1) early-season table/form gap (Lens 3 pts, Lorient winless); (2) strong home H2H pattern (5 wins in last 6, 2+ goals in last 5 home meetings); (3) league-leading goals and xG from an Opta-style betting analysis outlet; (4) independent confirmation of Lorient's low attacking output from a second preview source; plus supporting context on Dieng's departure. Source diversity is adequate (Forebet, RG.org, Toffeeweb, Yahoo/Playmakerstats), all published before the 2026-09-04T12:25Z cutoff, and each item carries honest reliability notes acknowledging small samples. Reasoning quality is high: the assessment includes a genuine contrary_case (defensive injuries, Strasbourg collapse) and explicit limitations (two-round sample, injury variance, no market prices used), and the forecast (0.62/0.23/0.15, medium confidence) is proportionate to the evidence rather than overconfident. The injury evidence (evidence-3-rg-org) is properly surfaced as draw-supporting rather than buried. Minor deductions: reliance on aggregated/prediction sites for H2H and table data that could not be primary-verified, and a two-match sample underlying the xG claims; these temper confidence but do not rise to WATCH-level concerns since the assessment itself flags them. No hallucination indicators, no market-blind violations, no hindsight leakage detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:f6609294-4b44-44d0-89b9-e04795ea998e",
+    "run_id": "f6609294-4b44-44d0-89b9-e04795ea998e",
+    "model": "glm-5.2"
+  }
+}

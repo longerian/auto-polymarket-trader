@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m014-t24-2094f991323b",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-page",
+    "evidence-1-sportskeeda-preview",
+    "evidence-2-fotmob-match-page",
+    "evidence-4-sports-mole-data-analysis"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Core claims rest on reputable, stats-based sources: ESPN match data for Inter's form and xG profile, FotMob's aggregated injury feed (with McTominay's surgery independently corroborated), and a Sportskeeda preview cross-confirmed against ESPN/FotMob form guides. A proprietary statistical model (Sports Mole) is used appropriately as a sanity check rather than a market price, and its 52.5/24.9/22.6 split aligns closely with the researcher's own 0.50/0.27/0.23 forecast, supporting 'market_consistency: aligned' without price observation. Reasoning quality is strong: the summary correctly frames Inter as clear but not overwhelming favorites; the contrary_case genuinely engages the draw risk (4 of last 6 H2H level, recent 1-1/2-2 at San Siro, Allegri pragmatism) and includes away-supporting evidence (De Bruyne form) rather than one-sided selection. Limitations are honest and material — two-round sample noise, managerial transition variance, unconfirmed matchday squads at T-24 — and the medium confidence rating is appropriate for those uncertainties. No red flags: no fabricated citations, no hindsight leakage, no overconfident probability claims, veto list empty with justification. The away-side evidence (evidence-5) is a two-round sample and rightly weighted lightly, so it is not judged material to the ranking. Residual concerns (source dates clustered at T-1/T-0, possibility of late team news) are acknowledged in limitations and do not warrant escalation.",
+  "packet_digest": "sha256:bd8d23d0d4ead3469fb388a9f947b1ca45df04b8e7b335988acda1d159cae626",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:667ca6f3-7cc1-4460-a277-e69392e6cff0",
+    "run_id": "667ca6f3-7cc1-4460-a277-e69392e6cff0",
+    "model": "glm-5.2"
+  }
+}

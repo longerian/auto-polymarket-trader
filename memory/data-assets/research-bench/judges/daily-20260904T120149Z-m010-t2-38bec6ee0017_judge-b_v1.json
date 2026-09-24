@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m010-t2-38bec6ee0017",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:b27a49bc9c4cd3c0c6e18eb670896d030f328a8bbb01f0e39030cbdc518adc2f",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-goal-com",
+    "evidence-1-sports-mole-team-news-t-2",
+    "evidence-2-football-whispers",
+    "evidence-4-sports-mole-match-guide"
+  ],
+  "rationale": "证据链完整且多源交叉一致：Goal.com 与 Sports Mole 独立确认双方积分/状态与伤停（考文垂三名主力缺阵、曼城仅 Doku 缺阵且 Nunes 复出），T-2 时效性好；Football Whispers 提供市场定价（≈84% 主胜）与状态对照；Sports Mole 独立统计模型（65.7% 主胜）方向一致。天气证据核实为无实质影响，正确排除。contrary_case 有实质内容（曼城近期主场曾负、考文垂客场战绩不差），且 limitations 诚实披露了无 confirmed XI 和模型-市场概率差距（65.7% vs ~82%），说明研究者考虑了反向情形而非单边叙事。排名 home>draw>away 与全部证据方向一致。唯一小瑕疵：contrary_case 引用的 Forebet 0-3 负伯恩茅斯未列入正式 evidence 条目，仅作反向检查，不构成否决理由。综合判断：CLEAR，扣分项为模型-市场差距使 high confidence 定级略显激进（更稳妥为 medium-high），以及反向证据未结构化。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:12b10fd9-b2f2-47a1-b5a2-07f71c955474",
+    "run_id": "12b10fd9-b2f2-47a1-b5a2-07f71c955474",
+    "model": "glm-5.2"
+  }
+}
