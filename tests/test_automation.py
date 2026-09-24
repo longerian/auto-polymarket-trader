@@ -1915,12 +1915,6 @@ def test_issue63_r3_legacy_expired_lease_fused_row_not_reclaimed_same_tick(
 def test_issue63_r3_auto_execute_clean_terminal_stops_session(
     tmp_path, monkeypatch
 ):
-    # Hermetic (issue #87): the auto-execute path builds the live
-    # gateway eagerly; inject FAKE credentials so this test never
-    # depends on a real environment (same pattern as test_polymarket_live).
-    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)  # valid-hex fake key
-    monkeypatch.setenv("POLYMARKET_FUNDER_ADDRESS", "0x0000000000000000000000000000000000000001")
-    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
     """R2 review P1-1: in a REAL auto-enabled flow with a sibling
     pending, after a clean auto execution (submitted + synchronized) the
     current occurrence's output must STOP the session —
@@ -1985,11 +1979,13 @@ def test_issue63_r3_auto_execute_clean_terminal_stops_session(
         _write_research(actions, candidate_key, phase="T2")
     assert gated is not None and gated.required_action == "approve_trade"
 
-    # Real app, auto mode: fake only the execution service seam; the
-    # CLI session-signal layer under test is fully real.
+    # Real app, auto mode: fake only the execution service seam (plus
+    # the inert live gateway the eagerly built approval service needs);
+    # the CLI session-signal layer under test is fully real.
     app = CodexTraderApp(
         config_path=_auto_enabled_config(tmp_path),
         db_path=tmp_path / "trader.db",
+        live_builder=lambda: _InertLiveGateway(),
         operations_builder=lambda a, hours: service,
         wall_clock=lambda: scheduled_for,
     )
@@ -2060,6 +2056,21 @@ def test_issue63_r3_auto_execute_clean_terminal_stops_session(
     assert sibling["status"] == "scheduled"
     assert int(sibling["claim_count"]) == 0
     storage.close()
+
+
+class _InertLiveGateway:
+    """Smallest hermetic live gateway for the auto-execute scenarios
+    (issue #87 follow-up): the approval service is constructed with
+    app.live eagerly, so an app built without live_builder would run
+    the real build_live_gateway_from_env — reading .env.local and
+    deriving CLOB credentials over the network. Fake POLYMARKET_* env
+    strings never made that hermetic. These scenarios fake execution
+    at the AutoExecutionService seam, so surviving construction is all
+    the gateway must do; any attribute access fails loudly instead of
+    letting a scenario pass while silently depending on a live seam."""
+
+    def __getattr__(self, attribute):
+        raise AssertionError(f"inert live gateway must not be used: {attribute}")
 
 
 def _auto_enabled_config(tmp_path):
@@ -2609,15 +2620,6 @@ def test_i127_p03_presubmission_failure_returns_to_durable_t2_retry(
     from trader.execution import PreSubmissionFailure
     from trader.models import ExecutionMode
 
-    # Hermetic (issue #87): the auto-execute path builds the live gateway
-    # eagerly; inject FAKE credentials (same pattern as the #63 test).
-    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)
-    monkeypatch.setenv(
-        "POLYMARKET_FUNDER_ADDRESS",
-        "0x0000000000000000000000000000000000000001",
-    )
-    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
-
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()
     operations = OperationsStorage(storage)
@@ -2665,6 +2667,7 @@ def test_i127_p03_presubmission_failure_returns_to_durable_t2_retry(
     app = CodexTraderApp(
         config_path=_auto_enabled_config(tmp_path),
         db_path=tmp_path / "trader.db",
+        live_builder=lambda: _InertLiveGateway(),
         operations_builder=lambda a, hours: service,
         wall_clock=lambda: scheduled_for,
     )
@@ -2787,13 +2790,6 @@ def _i127_r3_drive_to_approval(tmp_path, monkeypatch, auto_execute=True):
     from trader.cli import CodexTraderApp
     from trader.models import ExecutionMode
 
-    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)
-    monkeypatch.setenv(
-        "POLYMARKET_FUNDER_ADDRESS",
-        "0x0000000000000000000000000000000000000001",
-    )
-    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
-
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()
     operations = OperationsStorage(storage)
@@ -2836,6 +2832,7 @@ def _i127_r3_drive_to_approval(tmp_path, monkeypatch, auto_execute=True):
     app = CodexTraderApp(
         config_path=_auto_enabled_config(tmp_path),
         db_path=tmp_path / "trader.db",
+        live_builder=lambda: _InertLiveGateway(),
         operations_builder=lambda a, hours: service,
         wall_clock=lambda: scheduled_for,
     )
