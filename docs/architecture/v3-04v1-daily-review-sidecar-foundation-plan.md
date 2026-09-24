@@ -2,6 +2,22 @@
 
 Status: **Codex-owned implementation contract — frozen; implementation deferred at operator request**
 
+Amendment R1 (2026-09-24, after independent review of the first
+implementation): three clauses were internally inconsistent with the
+schema/replay contract this document itself freezes and are corrected
+here. (a) `SidecarCheckpointCommand` now carries an exact bounded
+nonblank `occurrence_id` — the schema and §6 promise replay uniqueness
+by `(occurrence_id, idempotency_key)`, which a command lacking the
+occurrence binding could never resolve; every append/replay decision
+is scoped inside that occurrence and the identifier participates in
+the semantic fingerprint. (b) A new append strictly revalidates the
+stored registration fingerprint against the current immutable parent
+projection (typed corruption, never a coexisting wrong fingerprint).
+(c) "Exhausted attempts" in §11 fences attempt *consumption*
+(claim/reclaim), not a parent already `RUNNING` on its final
+authorized attempt: `attempt_count == max_attempts` while running
+remains valid checkpoint authority.
+
 Date: 2026-09-24
 
 Baseline: `c0fcdb9c28a0d722de12ff5e5d5fd6acf86142b0` (PR #326)
@@ -132,6 +148,7 @@ SidecarEvidenceRef
   ref / sha256
 
 SidecarCheckpointCommand
+  occurrence_id               # identity/binding to the registered occurrence
   phase / kind
   idempotency_key
   operation_key
@@ -250,7 +267,12 @@ absence, a shorter prefix, a normalized value, or a repair.
 
 `append_checkpoint` uses one `BEGIN IMMEDIATE` transaction. Before any replay or
 write it validates the complete occurrence, parent job chain, and checkpoint
-chain.
+chain. Every decision is resolved strictly inside the occurrence the command's
+`occurrence_id` names: an unregistered occurrence is a typed rejection, the
+stored registration fingerprint is revalidated against the current immutable
+parent projection (a mismatch is typed corruption, never a coexisting wrong
+fingerprint), and corruption in an unrelated occurrence can never block a
+healthy occurrence's append.
 
 - An existing `(occurrence, idempotency_key)` is exact replay only when every
   incoming semantic field reconstructs the same fingerprint. It returns the
@@ -263,7 +285,10 @@ chain.
 - A new write requires the parent job currently `RUNNING`, the command's exact
   current positive attempt count, the exact current claim token, and
   `scheduled_at <= occurred_at < lease_until <= deadline_at`. A stale owner after
-  requeue/reclaim cannot append.
+  requeue/reclaim cannot append. A parent already `RUNNING` on its final
+  authorized attempt (`attempt_count == max_attempts`) remains valid checkpoint
+  authority: the attempt budget fences claim/reclaim consumption, never a
+  running authorized owner recording durable facts.
 - `authorized_attempt_count` may increase across a phase intent/completion when
   a replacement owner proves and completes an earlier durable intent. It can
   never decrease or exceed the parent job's current attempt count.
@@ -399,7 +424,12 @@ trajectory proof.
 6. Claim token, attempt, lease and deadline boundaries are exact. Equality at
    lease expiry cannot append under the old owner; reclaim/start with a rotated
    token can resume. Old owner, stale attempt, claimed-not-running parent,
-   terminal parent, exhausted attempts, and at/after deadline fail closed.
+   terminal parent, and at/after deadline fail closed. "Exhausted attempts"
+   fences attempt consumption — a parent with no unconsumed attempt left to
+   claim can never newly reach running ownership — while a parent already
+   running on its final authorized attempt (`attempt_count == max_attempts`)
+   can still record its checkpoints; impossible over-budget stored data is
+   rejected by strict reconstruction.
 7. Reclaim after an intent preserves that exact intent; replacement completion
    may bind it with the newer attempt. Conflicting operation/evidence cannot
    replace it. Unprovable post-effect/pre-completion state stays incomplete.

@@ -107,6 +107,7 @@ def _prepare_intent_command(
     *, key: str = "pi-1", operation: str = "op-prepare"
 ) -> SidecarCheckpointCommand:
     return SidecarCheckpointCommand(
+        occurrence_id="occ-dr-1",
         phase=SidecarPhase.PREPARE,
         kind=SidecarCheckpointKind.INTENT,
         idempotency_key=key,
@@ -218,6 +219,7 @@ def test_sidecar_evidence_ref_is_strict_and_non_coercing() -> None:
 def test_command_rejects_non_members_and_coercions() -> None:
     def build(**overrides):
         payload = dict(
+            occurrence_id="occ-dr-1",
             phase=SidecarPhase.PREPARE,
             kind=SidecarCheckpointKind.INTENT,
             idempotency_key="pi-1",
@@ -231,6 +233,8 @@ def test_command_rejects_non_members_and_coercions() -> None:
         payload.update(overrides)
         return SidecarCheckpointCommand(**payload)
 
+    with pytest.raises(ValueError, match="occurrence_id"):
+        build(occurrence_id="  ")
     with pytest.raises(ValueError, match="phase must be a SidecarPhase"):
         build(phase="prepare")
     with pytest.raises(ValueError, match="kind must be a SidecarCheckpointKind"):
@@ -259,9 +263,130 @@ def test_command_rejects_non_members_and_coercions() -> None:
         build(evidence=_evidence("one", "one"))
 
 
+class _StrSub(str):
+    pass
+
+
+class _IntSub(int):
+    pass
+
+
+class _DateTimeSub(datetime):
+    pass
+
+
+def test_exact_builtin_types_are_required_not_subclasses() -> None:
+    # A str subclass is not a valid ref or digest carrier.
+    with pytest.raises(ValueError, match="ref must be bounded non-empty"):
+        SidecarEvidenceRef(ref=_StrSub("evidence://x"), sha256=SHA_B)
+    with pytest.raises(ValueError, match="sha256 must be a lowercase"):
+        SidecarEvidenceRef(ref="evidence://x", sha256=_StrSub(SHA_B))
+    # A datetime subclass with a perfect UTC zone is still not the
+    # exact built-in datetime.
+    with pytest.raises(ValueError, match="occurred_at must be a UTC-aware"):
+        _prepare_intent_command().__class__(
+            occurrence_id="occ-dr-1",
+            phase=SidecarPhase.PREPARE,
+            kind=SidecarCheckpointKind.INTENT,
+            idempotency_key="pi-1",
+            operation_key="op-prepare",
+            expected_attempt_count=1,
+            occurred_at=_DateTimeSub(2026, 9, 24, 12, 5, tzinfo=UTC),
+            claim_token="token",
+            predecessor_checkpoint_id=None,
+            evidence=_evidence("one"),
+        )
+    with pytest.raises(ValueError, match="UTC-aware"):
+        _record_with(
+            recorded_at=_DateTimeSub(2026, 9, 24, 12, 10, tzinfo=UTC)
+        )
+    # An int subclass (including bool) is not an exact counter.
+    with pytest.raises(ValueError, match="expected_attempt_count must be"):
+        _prepare_intent_command().__class__(
+            occurrence_id="occ-dr-1",
+            phase=SidecarPhase.PREPARE,
+            kind=SidecarCheckpointKind.INTENT,
+            idempotency_key="pi-1",
+            operation_key="op-prepare",
+            expected_attempt_count=_IntSub(1),
+            occurred_at=LATER,
+            claim_token="token",
+            predecessor_checkpoint_id=None,
+            evidence=_evidence("one"),
+        )
+    with pytest.raises(ValueError, match="authorized_attempt_count must be"):
+        _record_with(authorized_attempt_count=_IntSub(1))
+    # Subclass identifier text is not the exact str.
+    with pytest.raises(ValueError, match="occurrence_id"):
+        _record_with(occurrence_id=_StrSub("occ-dr-1"))
+
+
+def test_exact_value_classes_are_required_not_subclasses() -> None:
+    class _EvidenceSub(SidecarEvidenceRef):
+        pass
+
+    subclassed = _EvidenceSub(ref="evidence://one", sha256=SHA_B)
+    assert isinstance(subclassed, SidecarEvidenceRef)
+    with pytest.raises(ValueError, match="evidence items must be"):
+        _prepare_intent_command().__class__(
+            occurrence_id="occ-dr-1",
+            phase=SidecarPhase.PREPARE,
+            kind=SidecarCheckpointKind.INTENT,
+            idempotency_key="pi-1",
+            operation_key="op-prepare",
+            expected_attempt_count=1,
+            occurred_at=LATER,
+            claim_token="token",
+            predecessor_checkpoint_id=None,
+            evidence=(subclassed,),
+        )
+    with pytest.raises(ValueError, match="evidence items must be"):
+        _record_with(evidence=(subclassed,))
+
+    import dataclasses as dc
+
+    class _RecordSub(SidecarCheckpointRecord):
+        pass
+
+    record = _record()
+    subclassed_record = _RecordSub(
+        **{f.name: getattr(record, f.name) for f in dc.fields(record)}
+    )
+    assert isinstance(subclassed_record, SidecarCheckpointRecord)
+    with pytest.raises(ValueError, match="checkpoints items must be"):
+        _occurrence((subclassed_record,))
+
+    from dataclasses import replace
+
+    class _JobSub(DomainJob):
+        pass
+
+    base_job = _sidecar_job()
+    subclassed_job = _JobSub(
+        **{f.name: getattr(base_job, f.name) for f in dc.fields(base_job)}
+    )
+    assert isinstance(subclassed_job, DomainJob)
+    with pytest.raises(ValueError, match="parent_job must be a DomainJob"):
+        _occurrence().__class__(
+            occurrence_id="occ-dr-1",
+            occurrence_schema_version=SIDECAR_OCCURRENCE_SCHEMA_VERSION,
+            parent_job=subclassed_job,
+            parent_job_fingerprint=SHA_C,
+            registered_at=NOW,
+            checkpoints=(),
+        )
+    with pytest.raises(ValueError, match="must be DomainJob"):
+        require_sidecar_parent_contract(subclassed_job)
+    # The exact-class checks do not disturb the honest equality-based
+    # parent-contract proof.
+    require_sidecar_parent_contract(_sidecar_job())
+    assert replace(_sidecar_job(), attempt_count=1) is not None
+
+
 def test_command_predecessor_is_null_exactly_for_prepare_intent() -> None:
     with pytest.raises(ValueError, match="null exactly for the prepare intent"):
         SidecarCheckpointCommand(
+            occurrence_id="occ-dr-1",
             phase=SidecarPhase.SPAWN,
             kind=SidecarCheckpointKind.INTENT,
             idempotency_key="si-1",
@@ -274,6 +399,7 @@ def test_command_predecessor_is_null_exactly_for_prepare_intent() -> None:
         )
     with pytest.raises(ValueError, match="null exactly for the prepare intent"):
         SidecarCheckpointCommand(
+            occurrence_id="occ-dr-1",
             phase=SidecarPhase.PREPARE,
             kind=SidecarCheckpointKind.INTENT,
             idempotency_key="pi-1",
@@ -445,7 +571,7 @@ def test_occurrence_binds_parent_contract_and_prefix() -> None:
 
 def test_require_sidecar_parent_contract() -> None:
     require_sidecar_parent_contract(_sidecar_job())
-    with pytest.raises(ValueError, match="must be a DomainJob"):
+    with pytest.raises(ValueError, match="must be DomainJob"):
         require_sidecar_parent_contract("job")
     with pytest.raises(ValueError, match="daily_review.sidecar job type"):
         require_sidecar_parent_contract(
@@ -560,6 +686,7 @@ def test_semantic_fingerprint_excludes_id_key_and_recorded_at() -> None:
     # recorded_at and the derived identity are not semantic inputs at
     # all; the command key changes the id, never the fingerprint.
     command = SidecarCheckpointCommand(
+        occurrence_id="occ-dr-1",
         phase=SidecarPhase.PREPARE,
         kind=SidecarCheckpointKind.INTENT,
         idempotency_key="any-key",
@@ -573,7 +700,6 @@ def test_semantic_fingerprint_excludes_id_key_and_recorded_at() -> None:
     assert (
         sidecar_command_semantic_fingerprint(
             command,
-            occurrence_id="occ-dr-1",
             parent_job_id="job-dr-1",
             sequence=1,
             predecessor_fingerprint=None,
@@ -582,6 +708,7 @@ def test_semantic_fingerprint_excludes_id_key_and_recorded_at() -> None:
     )
     # The claim token never participates.
     other_token = SidecarCheckpointCommand(
+        occurrence_id="occ-dr-1",
         phase=SidecarPhase.PREPARE,
         kind=SidecarCheckpointKind.INTENT,
         idempotency_key="any-key",
@@ -595,7 +722,6 @@ def test_semantic_fingerprint_excludes_id_key_and_recorded_at() -> None:
     assert (
         sidecar_command_semantic_fingerprint(
             other_token,
-            occurrence_id="occ-dr-1",
             parent_job_id="job-dr-1",
             sequence=1,
             predecessor_fingerprint=None,
@@ -603,6 +729,29 @@ def test_semantic_fingerprint_excludes_id_key_and_recorded_at() -> None:
         == base
     )
     # Every included semantic does.
+    from trader.jobs import SidecarCheckpointCommand as _Command
+
+    other_occurrence = _Command(
+        occurrence_id="occ-dr-2",
+        phase=SidecarPhase.PREPARE,
+        kind=SidecarCheckpointKind.INTENT,
+        idempotency_key="any-key",
+        operation_key="op-prepare",
+        expected_attempt_count=1,
+        occurred_at=LATER,
+        claim_token="capability",
+        predecessor_checkpoint_id=None,
+        evidence=_evidence("one"),
+    )
+    assert (
+        sidecar_command_semantic_fingerprint(
+            other_occurrence,
+            parent_job_id="job-dr-1",
+            sequence=1,
+            predecessor_fingerprint=None,
+        )
+        != base
+    )
     for mutate in (
         dict(sequence=2, kind=SidecarCheckpointKind.COMPLETED),
         dict(phase=SidecarPhase.SPAWN, sequence=3),
@@ -941,6 +1090,7 @@ def test_domain_rejections_never_echo_values_in_tracebacks() -> None:
         assert SECRET not in formatted
     try:
         SidecarCheckpointCommand(
+            occurrence_id="occ-dr-1",
             phase=SidecarPhase.PREPARE,
             kind=SidecarCheckpointKind.INTENT,
             idempotency_key=SECRET,

@@ -1663,7 +1663,13 @@ inputs and fixtures and writes only to the isolated V3 data root.
   through `CandidateStore.sidecar_repository()`) in
   `trader/persistence/`, and isolated schema generation 9
   (`daily-review-sidecar-checkpoints-v1`) with its two append-only
-  tables and the frozen genuine-v8 migration. This foundation records
+  tables and the frozen genuine-v8 migration. Every append/replay
+  decision is scoped inside the occurrence the command's
+  `occurrence_id` binds (the pair-scoped replay edge), a new append
+  strictly revalidates the stored registration fingerprint against the
+  current immutable parent projection, and a parent already running on
+  its final authorized attempt remains valid checkpoint authority. This
+  foundation records
   facts only — it executes no phase, calls no Agent backend, reconciles
   no completeness, authorizes no delivery, selects no routing, and
   exposes no Product Control surface; the later V3-04V sub-slices own

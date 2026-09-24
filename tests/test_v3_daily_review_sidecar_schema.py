@@ -999,6 +999,7 @@ def test_sidecar_over_the_migrated_v8_store(tmp_path):
         )
         record = sidecar.append_checkpoint(
             SidecarCheckpointCommand(
+                occurrence_id="occ-dr-v8",
                 phase=SidecarPhase.PREPARE,
                 kind=SidecarCheckpointKind.INTENT,
                 idempotency_key="pi-v8",

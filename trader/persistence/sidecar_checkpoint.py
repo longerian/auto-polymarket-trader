@@ -164,23 +164,24 @@ def sidecar_checkpoint_semantic_fingerprint(
 def sidecar_command_semantic_fingerprint(
     command: SidecarCheckpointCommand,
     *,
-    occurrence_id: str,
     parent_job_id: str,
     sequence: int,
     predecessor_fingerprint: str | None,
 ) -> str:
     """Fingerprint one command's semantics at its recorded chain position.
 
-    The command's ``expected_attempt_count`` is the authorized attempt
-    the append would record, and the predecessor fingerprint is the
-    stored head's (a command carries only the predecessor id); every
-    other semantic field comes from the command itself. An exact
-    re-issue of the original command reconstructs the stored
-    fingerprint even after the parent job later advanced.
+    The command's ``occurrence_id`` is the identity/binding of the
+    occurrence it targets and participates in the fingerprint exactly
+    as stored; the command's ``expected_attempt_count`` is the
+    authorized attempt the append would record, and the predecessor
+    fingerprint is the stored head's (a command carries only the
+    predecessor id); every other semantic field comes from the command
+    itself. An exact re-issue of the original command reconstructs the
+    stored fingerprint even after the parent job later advanced.
     """
 
     return sidecar_checkpoint_semantic_fingerprint(
-        occurrence_id=occurrence_id,
+        occurrence_id=command.occurrence_id,
         parent_job_id=parent_job_id,
         sequence=sequence,
         phase=command.phase,
@@ -541,7 +542,7 @@ def _decode_evidence(raw: str) -> tuple[SidecarEvidenceRef, ...]:
 
 
 def _evidence_text(value: Any) -> str:
-    if not isinstance(value, str) or not value:
+    if type(value) is not str or not value:
         raise ValueError("sidecar evidence text fields must be non-empty")
     return value
 

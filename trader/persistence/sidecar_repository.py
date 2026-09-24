@@ -38,19 +38,23 @@ The public method set is exactly ``register``/``get``/``get_by_job_id``/
   corruption, never a new occurrence truth.
 - ``append_checkpoint(command)`` opens ``BEGIN IMMEDIATE`` and proves
   the complete occurrence, parent job chain, and checkpoint chain
-  before any replay or write decision. A recorded
-  ``(occurrence, idempotency_key)`` is exact replay only when every
-  incoming semantic field reconstructs the stored fingerprint — it
-  returns the original record even after the parent later advanced,
-  with no current lease needed because replay grants no new write or
-  side effect; the same key with different semantics is a typed
-  conflict. A new key must be the exact next row of the fixed chain:
-  a different key colliding with an occupied phase/kind is a conflict,
-  and any other non-next boundary is rejected. A new write additionally
-  requires the parent job currently ``RUNNING``, the command's exact
-  current positive attempt count, the exact current claim token, and
-  ``scheduled_at <= occurred_at < lease_until <= deadline_at``, so a
-  stale owner after requeue/reclaim can never append. The transaction
+  before any replay or write decision, resolved strictly inside the
+  occurrence the command's ``occurrence_id`` names — corruption in an
+  unrelated occurrence can never block a healthy occurrence's append.
+  A recorded ``(occurrence, idempotency_key)`` pair is exact replay
+  only when every incoming semantic field reconstructs the stored
+  fingerprint — it returns the original record even after the parent
+  later advanced, with no current lease needed because replay grants no
+  new write or side effect; the same key with different semantics is a
+  typed conflict. A new key must be the exact next row of the fixed
+  chain: a different key colliding with an occupied phase/kind is a
+  conflict, and any other non-next boundary is rejected. A new write
+  additionally requires the parent job currently ``RUNNING``, the
+  command's exact current positive attempt count, the exact current
+  claim token, and ``scheduled_at <= occurred_at < lease_until <=
+  deadline_at`` (a running final authorized attempt remains valid
+  checkpoint authority), so a stale owner after requeue/reclaim can
+  never append. The transaction
   appends exactly one row and returns only after commit; lock, decode,
   write, or commit failure returns no record, and best-effort rollback
   never replaces the primary fixed-text failure. The claim token is an
@@ -177,7 +181,7 @@ class DailyReviewSidecarRepository:
         conflict. A failed call never returns an occurrence; only a
         committed registration does.
         """
-        if not isinstance(parent_job, DomainJob):
+        if type(parent_job) is not DomainJob:
             raise TypeError("register requires a DomainJob snapshot")
         try:
             require_sidecar_parent_contract(parent_job)
@@ -279,13 +283,18 @@ class DailyReviewSidecarRepository:
 
         One ``BEGIN IMMEDIATE`` transaction proves the complete
         occurrence, parent job chain, and checkpoint chain before any
-        replay or write decision. A recorded command key replays only
-        with identical semantics; a new key must be the exact next
-        boundary of the fixed chain and must prove current ownership of
-        the running parent job. Exactly one row commits, and the record
-        is returned only after commit; every failure returns no record.
+        replay or write decision, resolved strictly inside the
+        occurrence the command's ``occurrence_id`` binds. A recorded
+        ``(occurrence, idempotency_key)`` pair replays only with
+        identical semantics; a new key must be the exact next boundary
+        of the fixed chain and must prove current ownership of the
+        running parent job — a running final authorized attempt
+        (``attempt_count == max_attempts``) remains valid checkpoint
+        authority, because claim/reclaim fencing already guards attempt
+        consumption. Exactly one row commits, and the record is
+        returned only after commit; every failure returns no record.
         """
-        if not isinstance(command, SidecarCheckpointCommand):
+        if type(command) is not SidecarCheckpointCommand:
             raise TypeError("append_checkpoint requires a checkpoint command")
         conn = self._conn
         try:
@@ -310,58 +319,38 @@ class DailyReviewSidecarRepository:
     def _append_locked(
         self, command: SidecarCheckpointCommand
     ) -> SidecarCheckpointRecord:
-        """Decide replay or the one authorized new row under the lock."""
+        """Decide replay or the one authorized new row under the lock.
 
-        # Replay resolution first: a command key recorded on exactly one
-        # occurrence chain is the replay candidate for that occurrence.
-        key_rows = self._conn.execute(
-            "SELECT * FROM daily_review_sidecar_checkpoints "
-            "WHERE idempotency_key = ?",
-            (command.idempotency_key,),
-        ).fetchall()
-        if len(key_rows) > 1:
-            raise SidecarCheckpointConflict(
-                "the checkpoint idempotency key is already recorded on "
-                "more than one sidecar occurrence; the append refuses to "
-                "guess which chain owns it"
-            )
-        if key_rows:
-            return self._replay_checkpoint(command, key_rows[0])
+        Every decision is scoped to the occurrence the command's
+        ``occurrence_id`` names: an unregistered occurrence is a typed
+        rejection, the replay edge is the exact
+        ``(occurrence_id, idempotency_key)`` pair, and a new write
+        strictly reconstructs that occurrence's registration (including
+        the stored immutable parent fingerprint), parent projection and
+        event chain, and complete checkpoint chain before any insert.
+        Corruption in an unrelated occurrence can never block this
+        occurrence's append.
+        """
 
-        # New write: resolve the one occurrence the command's ownership
-        # capability and lineage bind. A command carrying a predecessor
-        # resolves through that globally unique checkpoint id; the chain
-        # anchor resolves through the unique currently owned occurrence.
-        target_occurrence_id: str | None = None
-        if command.predecessor_checkpoint_id is not None:
-            predecessor_row = self._checkpoint_row(
-                command.predecessor_checkpoint_id
-            )
-            if predecessor_row is None:
-                raise SidecarCheckpointRejection(
-                    "the checkpoint command references a predecessor that "
-                    "does not exist in this store"
-                )
-            target_occurrence_id = str(predecessor_row["occurrence_id"])
-        candidates = self._owned_occurrences(command)
-        if target_occurrence_id is not None:
-            candidates = [
-                pair for pair in candidates if pair[0] == target_occurrence_id
-            ]
-        if len(candidates) != 1:
+        occurrence_id = command.occurrence_id
+        registration_row = self._occurrence_row("occurrence_id", occurrence_id)
+        if registration_row is None:
             raise SidecarCheckpointRejection(
-                "the checkpoint command does not identify exactly one "
-                "sidecar occurrence currently owned by this claim"
+                "the checkpoint command references a sidecar occurrence "
+                "that is not registered in this store"
             )
-        occurrence_id, parent_job = candidates[0]
+        key_row = self._conn.execute(
+            "SELECT * FROM daily_review_sidecar_checkpoints "
+            "WHERE occurrence_id = ? AND idempotency_key = ?",
+            (occurrence_id, command.idempotency_key),
+        ).fetchone()
+        if key_row is not None:
+            return self._replay_checkpoint(command)
+
+        occurrence = self._load_occurrence_row(registration_row)
+        parent_job = occurrence.parent_job
         job_id = parent_job.identity.job_id
-        records = self._checkpoint_records(occurrence_id, job_id)
-        validate_sidecar_checkpoint_chain(
-            records,
-            occurrence_id=occurrence_id,
-            parent_job_id=job_id,
-            parent_job=parent_job,
-        )
+        records = occurrence.checkpoints
 
         if any(
             record.phase is command.phase and record.kind is command.kind
@@ -412,7 +401,7 @@ class DailyReviewSidecarRepository:
             if command.predecessor_checkpoint_id != head.checkpoint_id:
                 raise SidecarCheckpointRejection(
                     "the command's predecessor does not bind the current "
-                    "checkpoint chain head"
+                    "checkpoint chain head of this occurrence"
                 )
             predecessor_checkpoint_id = head.checkpoint_id
             predecessor_fingerprint = head.semantic_fingerprint
@@ -421,6 +410,9 @@ class DailyReviewSidecarRepository:
             predecessor_fingerprint = None
 
         # Ownership and window proofs against the current parent head.
+        # A running final authorized attempt is legitimate work: only
+        # claim/reclaim consume the attempt budget, so no append-time
+        # exhaustion fence exists here.
         if command.expected_attempt_count < 1:
             raise SidecarCheckpointRejection(
                 "a checkpoint append requires a positive attempt count"
@@ -439,11 +431,6 @@ class DailyReviewSidecarRepository:
             raise SidecarCheckpointRejection(
                 "the command's claim token does not match the parent job's "
                 "current lease"
-            )
-        if parent_job.attempt_count >= parent_job.max_attempts:
-            raise SidecarCheckpointRejection(
-                "the parent job's attempt budget is exhausted; no further "
-                "checkpoint may be authorized"
             )
         if command.occurred_at < parent_job.scheduled_at:
             raise SidecarCheckpointRejection(
@@ -470,7 +457,6 @@ class DailyReviewSidecarRepository:
 
         fingerprint = sidecar_command_semantic_fingerprint(
             command,
-            occurrence_id=occurrence_id,
             parent_job_id=job_id,
             sequence=sequence,
             predecessor_fingerprint=predecessor_fingerprint,
@@ -500,21 +486,21 @@ class DailyReviewSidecarRepository:
         return record
 
     def _replay_checkpoint(
-        self, command: SidecarCheckpointCommand, key_row: sqlite3.Row
+        self, command: SidecarCheckpointCommand
     ) -> SidecarCheckpointRecord:
         """Prove the recorded key's chain and return the original record.
 
-        The complete occurrence, parent job chain, and checkpoint chain
-        are strictly decoded and validated first; a mutated chain fails
-        closed on replay too and never returns a stale recorded result.
-        The incoming semantics must reconstruct the stored fingerprint
+        The complete occurrence the command's ``occurrence_id`` binds,
+        its parent job chain, and its checkpoint chain are strictly
+        decoded and validated first; a mutated chain fails closed on
+        replay too and never returns a stale recorded result. The
+        incoming semantics must reconstruct the stored fingerprint
         exactly — the command's attempt count is the authorized attempt
         the original append recorded — and no current lease is needed
         because replay grants no new write or side effect.
         """
-        occurrence_id = str(key_row["occurrence_id"])
         occurrence = self._load_occurrence_row(
-            self._occurrence_row("occurrence_id", occurrence_id)
+            self._occurrence_row("occurrence_id", command.occurrence_id)
         )
         record = next(
             record
@@ -523,7 +509,6 @@ class DailyReviewSidecarRepository:
         )
         fingerprint = sidecar_command_semantic_fingerprint(
             command,
-            occurrence_id=occurrence_id,
             parent_job_id=occurrence.parent_job.identity.job_id,
             sequence=record.sequence,
             predecessor_fingerprint=record.predecessor_fingerprint,
@@ -593,32 +578,6 @@ class DailyReviewSidecarRepository:
                 "the registration request carries different immutable "
                 "parent semantics than the stored occurrence registration"
             )
-
-    def _owned_occurrences(
-        self, command: SidecarCheckpointCommand
-    ) -> list[tuple[str, DomainJob]]:
-        """Resolve the occurrences the command's capability owns now.
-
-        A sidecar occurrence is owned when its parent job is currently
-        ``RUNNING`` carrying the command's exact claim token and
-        expected attempt count. Every occurrence row is strictly
-        decoded and every parent chain proven before ownership is
-        decided, so a corrupt row anywhere fails the resolution.
-        """
-        owned: list[tuple[str, DomainJob]] = []
-        rows = self._conn.execute(
-            "SELECT * FROM daily_review_sidecar_occurrences"
-        ).fetchall()
-        for row in rows:
-            registration = decode_sidecar_occurrence_row(row)
-            parent_job = self._load_proven_job(registration[2])
-            if (
-                parent_job.status is JobStatus.RUNNING
-                and parent_job.claim_token == command.claim_token
-                and parent_job.attempt_count == command.expected_attempt_count
-            ):
-                owned.append((registration[0], parent_job))
-        return owned
 
     def _load_proven_job(self, job_id: str) -> DomainJob:
         """Strictly decode one parent job and prove its event chain.
@@ -735,13 +694,6 @@ class DailyReviewSidecarRepository:
             "SELECT * FROM daily_review_sidecar_occurrences "
             f"WHERE {column} = ?",
             (value,),
-        ).fetchone()
-
-    def _checkpoint_row(self, checkpoint_id: str) -> sqlite3.Row | None:
-        return self._conn.execute(
-            "SELECT * FROM daily_review_sidecar_checkpoints "
-            "WHERE checkpoint_id = ?",
-            (checkpoint_id,),
         ).fetchone()
 
     def _job_event_records(self, job_id: str) -> list:

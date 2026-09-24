@@ -148,6 +148,7 @@ def _command(
     kind: SidecarCheckpointKind,
     *,
     key: str,
+    occurrence_id: str = "occ-dr-1",
     attempt: int = 1,
     owner: tuple[str, str] = OWNER_A,
     occurred_at: datetime = CLAIMED_AT,
@@ -156,6 +157,7 @@ def _command(
     evidence_step: str | None = None,
 ) -> SidecarCheckpointCommand:
     return SidecarCheckpointCommand(
+        occurrence_id=occurrence_id,
         phase=phase,
         kind=kind,
         idempotency_key=key,
@@ -613,6 +615,224 @@ def test_different_key_cannot_alias_occupied_phase_kind(tmp_path):
         assert len(_checkpoint_rows(tmp_path / "sidecar.db")) == 1
 
 
+def test_two_occurrences_sharing_one_key_replay_independently(tmp_path):
+    # The replay edge is the (occurrence_id, idempotency_key) pair, so
+    # two independently registered/running occurrences may legitimately
+    # record the same key: both exact replays work, and neither row can
+    # be confused with the other.
+    path = tmp_path / "shared-key.db"
+    store = _open(tmp_path, "shared-key.db")
+    with store:
+        repo = store.job_repository()
+        sidecar = store.sidecar_repository()
+        for job_id, occurrence_id in (
+            ("job-a", "occ-a"),
+            ("job-b", "occ-b"),
+        ):
+            job = _sidecar_job(job_id=job_id, occurrence_id=occurrence_id)
+            repo.create(job)
+            sidecar.register(job)
+            repo.apply_transition(job_id, _claim(job_id, "claim-1", OWNER_A))
+            repo.apply_transition(job_id, _start(job_id, "start-1", OWNER_A))
+        first = sidecar.append_checkpoint(
+            _command(
+                SidecarPhase.PREPARE,
+                SidecarCheckpointKind.INTENT,
+                key="shared-key",
+                occurrence_id="occ-a",
+                evidence_step="occ-a-step-1",
+            )
+        )
+        second = sidecar.append_checkpoint(
+            _command(
+                SidecarPhase.PREPARE,
+                SidecarCheckpointKind.INTENT,
+                key="shared-key",
+                occurrence_id="occ-b",
+                evidence_step="occ-b-step-1",
+            )
+        )
+        assert first.occurrence_id == "occ-a"
+        assert second.occurrence_id == "occ-b"
+        assert first.checkpoint_id != second.checkpoint_id
+        assert first.semantic_fingerprint != second.semantic_fingerprint
+        # Both exact replays resolve through their own occurrence.
+        replayed_first = sidecar.append_checkpoint(
+            _command(
+                SidecarPhase.PREPARE,
+                SidecarCheckpointKind.INTENT,
+                key="shared-key",
+                occurrence_id="occ-a",
+                evidence_step="occ-a-step-1",
+            )
+        )
+        replayed_second = sidecar.append_checkpoint(
+            _command(
+                SidecarPhase.PREPARE,
+                SidecarCheckpointKind.INTENT,
+                key="shared-key",
+                occurrence_id="occ-b",
+                evidence_step="occ-b-step-1",
+            )
+        )
+        assert replayed_first == first
+        assert replayed_second == second
+        occurrence_a = sidecar.get("occ-a")
+        occurrence_b = sidecar.get("occ-b")
+        assert len(occurrence_a.checkpoints) == 1
+        assert len(occurrence_b.checkpoints) == 1
+        assert occurrence_a.checkpoints[0] == first
+        assert occurrence_b.checkpoints[0] == second
+    rows = _checkpoint_rows(path)
+    assert [row[3] for row in rows] == ["shared-key", "shared-key"]
+
+    # Cross-occurrence semantics cannot alias: occurrence A's key
+    # re-issued with occurrence B's evidence under A's binding is a
+    # different-semantics conflict on A, never a jump to B's row.
+    with _open(tmp_path, "shared-key.db") as reopened:
+        sidecar = reopened.sidecar_repository()
+        with pytest.raises(SidecarCheckpointConflict):
+            sidecar.append_checkpoint(
+                _command(
+                    SidecarPhase.PREPARE,
+                    SidecarCheckpointKind.INTENT,
+                    key="shared-key",
+                    occurrence_id="occ-a",
+                    evidence_step="occ-b-step-1",
+                )
+            )
+        assert len(_checkpoint_rows(path)) == 2
+
+
+def test_append_to_unregistered_occurrence_is_rejected(tmp_path):
+    path = tmp_path / "unknown-occurrence.db"
+    with _registered_running(tmp_path, "unknown-occurrence.db") as (store, _):
+        with pytest.raises(SidecarCheckpointRejection):
+            store.sidecar_repository().append_checkpoint(
+                _command(
+                    SidecarPhase.PREPARE,
+                    SidecarCheckpointKind.INTENT,
+                    key="k-1",
+                    occurrence_id="occ-NOT-REGISTERED",
+                )
+            )
+        assert len(_checkpoint_rows(path)) == 0
+
+
+def test_registration_fingerprint_corruption_blocks_new_appends(tmp_path):
+    # A syntactically valid but wrong stored registration fingerprint
+    # can never coexist with a newly committed checkpoint: the strict
+    # occurrence reconstruction rejects the append as typed corruption
+    # and inserts nothing.
+    name = "wrong-registration-fingerprint.db"
+    with _registered_running(tmp_path, name) as (store, _):
+        first = store.sidecar_repository().append_checkpoint(
+            _command(
+                SidecarPhase.PREPARE,
+                SidecarCheckpointKind.INTENT,
+                key="k-1",
+                evidence_step="step-1",
+            )
+        )
+    _mutate(
+        tmp_path / name,
+        "UPDATE daily_review_sidecar_occurrences "
+        "SET parent_job_fingerprint = '" + "e" * 64 + "'",
+    )
+    with _open(tmp_path, name) as store:
+        with pytest.raises(SidecarOccurrenceCorruption):
+            store.sidecar_repository().append_checkpoint(
+                _command(
+                    SidecarPhase.PREPARE,
+                    SidecarCheckpointKind.COMPLETED,
+                    key="k-2",
+                    predecessor=first.checkpoint_id,
+                    evidence_step="step-2",
+                )
+            )
+        assert len(_checkpoint_rows(tmp_path / name)) == 1
+
+
+def test_unrelated_occurrence_corruption_does_not_block_healthy_append(
+    tmp_path,
+):
+    name = "isolated-corruption.db"
+    store = _open(tmp_path, name)
+    with store:
+        repo = store.job_repository()
+        sidecar = store.sidecar_repository()
+        for job_id, occurrence_id in (
+            ("job-a", "occ-a"),
+            ("job-b", "occ-b"),
+        ):
+            job = _sidecar_job(job_id=job_id, occurrence_id=occurrence_id)
+            repo.create(job)
+            sidecar.register(job)
+            repo.apply_transition(job_id, _claim(job_id, "claim-1", OWNER_A))
+            repo.apply_transition(job_id, _start(job_id, "start-1", OWNER_A))
+        first = sidecar.append_checkpoint(
+            _command(
+                SidecarPhase.PREPARE,
+                SidecarCheckpointKind.INTENT,
+                key="k-1",
+                occurrence_id="occ-a",
+                evidence_step="occ-a-step-1",
+            )
+        )
+    _mutate(
+        tmp_path / name,
+        "UPDATE daily_review_sidecar_occurrences "
+        "SET parent_job_fingerprint = '" + "e" * 64 + "' "
+        "WHERE occurrence_id = 'occ-b'",
+    )
+    with _open(tmp_path, name) as store:
+        sidecar = store.sidecar_repository()
+        # The healthy occurrence appends and replays normally.
+        second = sidecar.append_checkpoint(
+            _command(
+                SidecarPhase.PREPARE,
+                SidecarCheckpointKind.COMPLETED,
+                key="k-2",
+                occurrence_id="occ-a",
+                predecessor=first.checkpoint_id,
+                evidence_step="occ-a-step-2",
+            )
+        )
+        assert second.sequence == 2
+        # The corrupted occurrence still fails closed on read.
+        with pytest.raises(SidecarOccurrenceCorruption):
+            sidecar.get("occ-b")
+
+
+def test_exact_public_argument_classes_are_required(tmp_path):
+    import dataclasses as dc
+
+    class _CommandSub(SidecarCheckpointCommand):
+        pass
+
+    class _JobSub(DomainJob):
+        pass
+
+    with _registered_running(tmp_path, "exact-classes.db") as (store, job):
+        base = _command(
+            SidecarPhase.PREPARE,
+            SidecarCheckpointKind.INTENT,
+            key="k-1",
+            evidence_step="step-1",
+        )
+        subclassed_command = _CommandSub(
+            **{f.name: getattr(base, f.name) for f in dc.fields(base)}
+        )
+        with pytest.raises(TypeError):
+            store.sidecar_repository().append_checkpoint(subclassed_command)
+        subclassed_job = _JobSub(
+            **{f.name: getattr(job, f.name) for f in dc.fields(job)}
+        )
+        with pytest.raises(TypeError):
+            store.sidecar_repository().register(subclassed_job)
+        assert len(_checkpoint_rows(tmp_path / "exact-classes.db")) == 0
+
+
 def test_operation_key_rule_is_enforced(tmp_path):
     with _registered_running(tmp_path) as (store, _):
         sidecar = store.sidecar_repository()
@@ -1046,9 +1266,7 @@ def test_ownership_and_window_boundaries_are_exact(tmp_path):
         assert len(_checkpoint_rows(path)) == 0
 
 
-def test_claimed_not_running_terminal_and_exhausted_parents_fail_closed(
-    tmp_path,
-):
+def test_claimed_not_running_and_terminal_parents_fail_closed(tmp_path):
     # Claimed but not started.
     path = tmp_path / "claimed.db"
     with _open(tmp_path, "claimed.db") as store:
@@ -1117,20 +1335,44 @@ def test_claimed_not_running_terminal_and_exhausted_parents_fail_closed(
                 )
             assert len(_checkpoint_rows(tmp_path / name)) == 0
 
-    # Exhausted attempts: the final attempt is running but no further
-    # checkpoint may be authorized.
+    # A running final authorized attempt (max_attempts == 1, running
+    # attempt_count == 1) is legitimate work: both boundaries of the
+    # phase append normally, while stale attempts stay fenced by the
+    # exact attempt check.
     with _registered_running(
-        tmp_path, "exhausted.db", max_attempts=1
+        tmp_path, "final-attempt.db", max_attempts=1
     ) as (store, _):
+        sidecar = store.sidecar_repository()
+        first = sidecar.append_checkpoint(
+            _command(
+                SidecarPhase.PREPARE,
+                SidecarCheckpointKind.INTENT,
+                key="k-1",
+                evidence_step="step-1",
+            )
+        )
+        assert first.authorized_attempt_count == 1
+        second = sidecar.append_checkpoint(
+            _command(
+                SidecarPhase.PREPARE,
+                SidecarCheckpointKind.COMPLETED,
+                key="k-2",
+                predecessor=first.checkpoint_id,
+                evidence_step="step-2",
+            )
+        )
+        assert second.sequence == 2
         with pytest.raises(SidecarCheckpointRejection):
-            store.sidecar_repository().append_checkpoint(
+            sidecar.append_checkpoint(
                 _command(
-                    SidecarPhase.PREPARE,
+                    SidecarPhase.SPAWN,
                     SidecarCheckpointKind.INTENT,
-                    key="k-1",
+                    key="k-3",
+                    attempt=2,
+                    predecessor=second.checkpoint_id,
                 )
             )
-        assert len(_checkpoint_rows(tmp_path / "exhausted.db")) == 0
+        assert len(_checkpoint_rows(tmp_path / "final-attempt.db")) == 2
 
     # A lease exactly at the deadline: an occurrence at the deadline
     # boundary cannot append.

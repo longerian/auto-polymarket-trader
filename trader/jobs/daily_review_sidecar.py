@@ -29,27 +29,32 @@ repair exists):
     8 finalize completed  <- 7
 
 ``SidecarEvidenceRef`` is the opaque ref/sha256 evidence pair,
-``SidecarCheckpointCommand`` is the append request (the claim token is
-an ownership capability input: excluded from ``repr`` and from every
-persisted payload, fingerprint, and record), ``SidecarCheckpointRecord``
-is the immutable typed read of one committed checkpoint, and
-``DailyReviewSidecarOccurrence`` is the immutable typed read of one
-registration plus its ordered checkpoint prefix. Direct construction is
-strict and non-coercing: enums require actual members, integers reject
-``bool``, times require UTC-aware datetimes, digests are lowercase
-SHA-256, identifiers are bounded nonblank strings, evidence is an exact
-non-empty tuple with no duplicate or conflicting ref, nested objects
-require their exact class, and every record binds the fixed
-sequence/phase/kind row and the paired predecessor fields. Rejections
-are fixed text that never echoes the rejected value, so a mistyped
-secret-bearing payload cannot leak into logs. The module imports only
-the standard library and its own ``trader.jobs`` contracts; the
-canonical fingerprints, derived checkpoint ids, and strict row codecs
-live in :mod:`trader.persistence.sidecar_checkpoint`.
+``SidecarCheckpointCommand`` is the append request — it carries the
+``occurrence_id`` identity/binding of the registered occurrence it
+targets, and the claim token is an ownership capability input excluded
+from ``repr`` and from every persisted payload, fingerprint, and record
+— ``SidecarCheckpointRecord`` is the immutable typed read of one
+committed checkpoint, and ``DailyReviewSidecarOccurrence`` is the
+immutable typed read of one registration plus its ordered checkpoint
+prefix. Direct construction is strict and non-coercing: exact built-in
+``str``/``int``/``datetime`` types only (never subclasses or ``bool``),
+datetimes carry the exact ``timezone`` UTC zone, enums require their
+exact member classes, digests are lowercase SHA-256, identifiers are
+bounded nonblank strings, evidence is an exact non-empty tuple of exact
+``SidecarEvidenceRef`` values with no duplicate or conflicting ref,
+nested objects require their exact class (``DomainJob``,
+``SidecarEvidenceRef``, ``SidecarCheckpointRecord``), and every record
+binds the fixed sequence/phase/kind row and the paired predecessor
+fields. Rejections are fixed text that never echoes the rejected value,
+so a mistyped secret-bearing payload cannot leak into logs. The module
+imports only the standard library and its own ``trader.jobs``
+contracts; the canonical fingerprints, derived checkpoint ids, and
+strict row codecs live in
+:mod:`trader.persistence.sidecar_checkpoint`.
 """
 
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from enum import StrEnum
 
 from trader.jobs.job import DomainJob, JobSubjectType
@@ -125,12 +130,18 @@ class SidecarEvidenceRef:
 class SidecarCheckpointCommand:
     """One immutable checkpoint append request; fail-closed on construction.
 
-    The claim token is an ownership capability input only: it is never
-    rendered (excluded from ``repr``) and never persisted, fingerprinted,
-    or exposed by any read value. ``predecessor_checkpoint_id`` is null
-    exactly for the prepare intent, the only chain anchor.
+    ``occurrence_id`` is the identity/binding of the registered
+    occurrence the append targets: every replay and write decision is
+    resolved inside exactly that occurrence, it participates in the
+    checkpoint semantic fingerprint, and it must agree with the stored
+    registration. The claim token is an ownership capability input
+    only: it is never rendered (excluded from ``repr``) and never
+    persisted, fingerprinted, or exposed by any read value.
+    ``predecessor_checkpoint_id`` is null exactly for the prepare
+    intent, the only chain anchor.
     """
 
+    occurrence_id: str
     phase: SidecarPhase
     kind: SidecarCheckpointKind
     idempotency_key: str
@@ -142,9 +153,10 @@ class SidecarCheckpointCommand:
     evidence: tuple[SidecarEvidenceRef, ...]
 
     def __post_init__(self) -> None:
-        if not isinstance(self.phase, SidecarPhase):
+        _require_text("occurrence_id", self.occurrence_id)
+        if type(self.phase) is not SidecarPhase:
             raise ValueError("phase must be a SidecarPhase member")
-        if not isinstance(self.kind, SidecarCheckpointKind):
+        if type(self.kind) is not SidecarCheckpointKind:
             raise ValueError("kind must be a SidecarCheckpointKind member")
         _require_text("idempotency_key", self.idempotency_key)
         _require_text("operation_key", self.operation_key)
@@ -212,9 +224,9 @@ class SidecarCheckpointRecord:
             SIDECAR_CHECKPOINT_SEQUENCE
         ):
             raise ValueError("sequence must be an integer in the fixed chain 1..8")
-        if not isinstance(self.phase, SidecarPhase):
+        if type(self.phase) is not SidecarPhase:
             raise ValueError("phase must be a SidecarPhase member")
-        if not isinstance(self.kind, SidecarCheckpointKind):
+        if type(self.kind) is not SidecarCheckpointKind:
             raise ValueError("kind must be a SidecarCheckpointKind member")
         if sidecar_boundary_for_sequence(self.sequence) != (self.phase, self.kind):
             raise ValueError(
@@ -278,7 +290,7 @@ class DailyReviewSidecarOccurrence:
                 "occurrence_schema_version must be the exact sidecar "
                 "occurrence schema version"
             )
-        if not isinstance(self.parent_job, DomainJob):
+        if type(self.parent_job) is not DomainJob:
             raise ValueError("parent_job must be a DomainJob")
         _require_hex64("parent_job_fingerprint", self.parent_job_fingerprint)
         _require_utc("registered_at", self.registered_at)
@@ -292,7 +304,7 @@ class DailyReviewSidecarOccurrence:
         if type(self.checkpoints) is not tuple:
             raise ValueError("checkpoints must be a tuple")
         for position, record in enumerate(self.checkpoints, start=1):
-            if not isinstance(record, SidecarCheckpointRecord):
+            if type(record) is not SidecarCheckpointRecord:
                 raise ValueError("checkpoints items must be checkpoint records")
             if record.occurrence_id != self.occurrence_id:
                 raise ValueError(
@@ -318,8 +330,8 @@ def require_sidecar_parent_contract(job: DomainJob) -> None:
     is rejected with fixed text before any registration write.
     """
 
-    if not isinstance(job, DomainJob):
-        raise ValueError("a sidecar occurrence parent must be a DomainJob")
+    if type(job) is not DomainJob:
+        raise ValueError("a sidecar occurrence parent must be DomainJob")
     identity = job.identity
     if identity.job_type != DAILY_REVIEW_SIDECAR_JOB_TYPE:
         raise ValueError(
@@ -337,7 +349,7 @@ def _require_evidence(evidence: tuple[SidecarEvidenceRef, ...]) -> None:
         raise ValueError("evidence must be a non-empty tuple of evidence refs")
     seen: set[str] = set()
     for item in evidence:
-        if not isinstance(item, SidecarEvidenceRef):
+        if type(item) is not SidecarEvidenceRef:
             raise ValueError("evidence items must be SidecarEvidenceRef values")
         if item.ref in seen:
             raise ValueError("evidence refs must not repeat")
@@ -346,7 +358,7 @@ def _require_evidence(evidence: tuple[SidecarEvidenceRef, ...]) -> None:
 
 def _require_text(name: str, value: str) -> None:
     if (
-        not isinstance(value, str)
+        type(value) is not str
         or not value.strip()
         or len(value) > SIDECAR_IDENTIFIER_MAX_LENGTH
     ):
@@ -359,14 +371,17 @@ def _require_optional_text(name: str, value: str | None) -> None:
 
 
 def _require_utc(name: str, value: datetime) -> None:
-    offset = value.utcoffset() if isinstance(value, datetime) else None
-    if offset != timedelta(0):
+    if (
+        type(value) is not datetime
+        or type(value.tzinfo) is not timezone
+        or value.utcoffset() != timedelta(0)
+    ):
         raise ValueError(f"{name} must be a UTC-aware datetime")
 
 
 def _require_hex64(name: str, value: str) -> None:
     if (
-        not isinstance(value, str)
+        type(value) is not str
         or len(value) != 64
         or any(char not in "0123456789abcdef" for char in value)
     ):
@@ -379,5 +394,5 @@ def _require_optional_hex64(name: str, value: str | None) -> None:
 
 
 def _require_counter(name: str, value: int) -> None:
-    if isinstance(value, bool) or not isinstance(value, int):
+    if type(value) is not int:
         raise ValueError(f"{name} must be an integer")
