@@ -1652,7 +1652,11 @@ inputs and fixtures and writes only to the isolated V3 data root.
   state in the isolated V3 store; every continuation boundary across
   prepare/spawn/collect/finalize is durable and runtime/job-owned, and the
   exact one-job-versus-multiple-job decomposition is decided by the V3-04V
-  implementation contract/ADR. Continuation across process exit, session
+  implementation contract/ADR. V3-04V1 has frozen that decomposition as one
+  occurrence-scoped parent `DomainJob` plus the exact ordered
+  `intent`/`completed` checkpoint chain specified in
+  `v3-04v1-daily-review-sidecar-foundation-plan.md`; the implementation is
+  still pending. Continuation across process exit, session
   loss, or agent restart resumes from durable job/checkpoint state or
   fails closed — it is never an OpenClaw `sessions_yield`, an in-memory
   Agent wakeup, or a prompt-loop promise (L-001 amendment; #142/#226

@@ -991,6 +991,10 @@ Python/V3-store authority over recorded inputs and fixtures:
   boundary across prepare/spawn/collect/finalize is durable and
   runtime/job-owned. The exact one-job-versus-multiple-job decomposition is
   decided by the V3-04V implementation contract/ADR, not by this plan.
+  V3-04V1 has now frozen that decision as one occurrence-scoped parent
+  `DomainJob` plus an append-only intent/completed checkpoint/evidence chain;
+  see `v3-04v1-daily-review-sidecar-foundation-plan.md`. The contract is
+  landed but implementation remains pending.
   Continuation is never an OpenClaw `sessions_yield`, an in-memory Agent
   wakeup, or any prompt-loop promise (L-001 amendment). A process exit, a
   session loss, or an agent restart resumes from durable job/checkpoint
