@@ -78,7 +78,15 @@ inputs; every remaining task field equals those inputs. The routed
 handoff additionally carries a module-private capability minted only
 by the central factory and bound to that exact snapshot/task pair, so
 a directly constructed lookalike — even with equal public fields —
-rejects and can never become an approved V3-04V2b binding input.
+rejects and can never become an approved V3-04V2b binding input. That
+capability privately retains the pair's mint-time semantic
+fingerprints and is immutable under ordinary supported operations,
+and the module-private ``_validate_routed_agent_task_for_binding``
+handoff lets V3-04V2b re-prove the capability, the mint-time
+snapshot/task semantics, the reconstructed route fingerprint, the
+still-active current registry resolution, and the task's policy-owned
+fields before any backend binding — without exposing the private
+registry or adding another public task factory.
 
 Resolution fails closed with fixed secret-safe rejections and never
 normalizes: an unknown role/key/version has no approved policy
@@ -350,13 +358,24 @@ class _CentralFactoryCapability:
     Bound by object identity to the exact :class:`AgentRouteSnapshot`
     and :class:`AgentTask` of that one routing, so a capability
     replayed against a different snapshot/task pair carries no proof.
-    It has no public constructor, factory, or export: the class and
-    its token are reachable only outside the supported Python API,
+    It is privately strengthened for V3-04V2b to also retain the
+    mint-time semantic fingerprints of that exact pair — the snapshot's
+    route fingerprint and the canonical digest of the complete task —
+    so a later route-aware binding can re-prove neither value drifted
+    after minting, and it is immutable under ordinary supported Python
+    operations: attribute assignment and deletion reject with fixed
+    text. It has no public constructor, factory, or export: the class
+    and its token are reachable only outside the supported Python API,
     and like every authority boundary here this is not a sandbox
     against reflection.
     """
 
-    __slots__ = ("_snapshot", "_task")
+    __slots__ = (
+        "_snapshot",
+        "_task",
+        "_snapshot_fingerprint",
+        "_task_digest",
+    )
 
     def __init__(
         self,
@@ -369,8 +388,20 @@ class _CentralFactoryCapability:
                 "routed task capability is minted only by the central"
                 " factory"
             )
-        self._snapshot = snapshot
-        self._task = task
+        object.__setattr__(self, "_snapshot", snapshot)
+        object.__setattr__(self, "_task", task)
+        object.__setattr__(
+            self, "_snapshot_fingerprint", snapshot.route_fingerprint
+        )
+        object.__setattr__(
+            self, "_task_digest", _routed_task_binding_digest(task)
+        )
+
+    def __setattr__(self, name: str, value: object) -> NoReturn:
+        _reject("the central factory capability is immutable")
+
+    def __delattr__(self, name: str) -> NoReturn:
+        _reject("the central factory capability is immutable")
 
 
 @dataclass(frozen=True, slots=True)
@@ -654,6 +685,206 @@ def _carries_central_factory_capability(
         capability._snapshot is routed.snapshot
         and capability._task is routed.task
     )
+
+
+#: Domain-separating schema tag of the mint-time routed-task digest
+#: retained by the private central-factory capability (V3-04V2b).
+_ROUTED_TASK_BINDING_SCHEMA = "v3.agent.routed-task-binding.v1"
+
+
+def _routed_task_binding_digest(task: AgentTask) -> str:
+    """Mint-time canonical digest of one complete routed ``AgentTask``.
+
+    Covers every task field — nested identity, complete model request
+    with its ordered fallback tuple, ordered input refs/hashes, the
+    UTC timing window, ordered tool capabilities, output schema, and
+    the complete expected provenance — over deterministic canonical
+    JSON, so any post-mint drift in any covered value changes it.
+    """
+
+    payload = {
+        "$schema": _ROUTED_TASK_BINDING_SCHEMA,
+        "contract_version": task.contract_version,
+        "identity": {
+            "task_id": task.identity.task_id,
+            "task_type": task.identity.task_type,
+            "subject_id": task.identity.subject_id,
+        },
+        "model_request": {
+            "primary": {
+                "provider": task.model_request.primary.provider,
+                "model": task.model_request.primary.model,
+            },
+            "capability": task.model_request.capability,
+            "fallbacks": [
+                {
+                    "provider": fallback.provider,
+                    "model": fallback.model,
+                }
+                for fallback in task.model_request.fallbacks
+            ],
+        },
+        "input_refs": [
+            [ref.ref, ref.sha256] for ref in task.input_refs
+        ],
+        "timing": {
+            "created_at": task.created_at.isoformat(),
+            "decision_cutoff": task.decision_cutoff.isoformat(),
+            "deadline": task.deadline.isoformat(),
+        },
+        "tool_capabilities": [
+            capability.value
+            for capability in task.tool_policy.capabilities
+        ],
+        "output_schema": {
+            "name": task.output_schema.name,
+            "version": task.output_schema.version,
+            "sha256": task.output_schema.sha256,
+        },
+        "expected_provenance": {
+            "invocation_id": (
+                task.expected_provenance.invocation_id
+            ),
+            "prompt": {
+                "ref": task.expected_provenance.prompt.ref,
+                "sha256": task.expected_provenance.prompt.sha256,
+            },
+            "code_revision": task.expected_provenance.code_revision,
+        },
+    }
+    return _SHA256(
+        _canonical_json(payload).encode("utf-8")
+    ).hexdigest()
+
+
+def _validate_routed_agent_task_for_binding(
+    routed: RoutedAgentTask,
+) -> None:
+    """Module-private V2a validation handoff consumed by V3-04V2b.
+
+    Proves — before any profile-source, profile-verifier, or transport
+    call is allowed — that ``routed`` is one genuine, current central-
+    factory handoff: (1) it is the exact :class:`RoutedAgentTask`
+    class carrying this module's private capability minted for that
+    exact snapshot/task pair; (2) the capability's mint-time snapshot
+    and complete task semantics still equal the supplied values, so
+    nothing drifted after minting; (3) reconstructing the complete
+    snapshot succeeds and its route fingerprint recomputes exactly
+    from every covered field; (4) the snapshot identity still resolves
+    against the module-owned private current registry, the route is
+    still the one active version for its role, and the resolved
+    snapshot equals the supplied one; and (5) reconstructing the
+    complete task succeeds and its policy-owned fields — task type,
+    primary and ordered fallbacks, tools, schema, and prompt binding —
+    exactly equal the current route snapshot. Every failure is one
+    fixed secret-safe rejection; no registry, current-route query,
+    alternate constructor, repair, latest-version selection, or silent
+    upgrade is exposed.
+    """
+
+    if type(routed) is not _ROUTED_TASK_TYPE:
+        _reject("routed must be a RoutedAgentTask")
+    if not _carries_central_factory_capability(routed):
+        _reject("routed task requires the central factory capability")
+    capability = routed._capability
+    snapshot = routed.snapshot
+    task = routed.task
+
+    # (2)/(3) the covered policy shape is still exact, and the route
+    # fingerprint still recomputes from the snapshot's own fields and
+    # equals the capability's mint-time fingerprint.
+    _require_route_policy_shape(
+        contract_version=snapshot.contract_version,
+        identity=snapshot.identity,
+        task_type=snapshot.task_type,
+        backend=snapshot.backend,
+        agent_profile_id=snapshot.agent_profile_id,
+        model_request=snapshot.model_request,
+        tool_policy=snapshot.tool_policy,
+        output_schema=snapshot.output_schema,
+        prompt_policy=snapshot.prompt_policy,
+    )
+    try:
+        rebuilt_snapshot = _ROUTE_SNAPSHOT_TYPE(
+            contract_version=snapshot.contract_version,
+            identity=snapshot.identity,
+            task_type=snapshot.task_type,
+            backend=snapshot.backend,
+            agent_profile_id=snapshot.agent_profile_id,
+            model_request=snapshot.model_request,
+            tool_policy=snapshot.tool_policy,
+            output_schema=snapshot.output_schema,
+            prompt_policy=snapshot.prompt_policy,
+            route_fingerprint=snapshot.route_fingerprint,
+        )
+    except Exception:
+        _reject("route snapshot must reconstruct exactly with its fingerprint")
+    if rebuilt_snapshot != snapshot:
+        _reject("route snapshot must reconstruct exactly with its fingerprint")
+    if rebuilt_snapshot.route_fingerprint != capability._snapshot_fingerprint:
+        _reject(
+            "route snapshot no longer matches its mint-time fingerprint"
+        )
+
+    # (4) the identity still resolves against the module-owned private
+    # current registry as the active version of its role, and the
+    # resolved complete snapshot equals the supplied one.
+    policy = _resolve_route_policy(
+        snapshot.identity,
+        _APPROVED_ROUTE_POLICIES,
+        _APPROVED_ACTIVE_ROUTE_IDENTITIES,
+    )
+    if _derive_agent_route_snapshot(policy) != snapshot:
+        _reject("route snapshot must equal the current approved active route")
+
+    # (5) reconstructing the complete task succeeds, its semantics
+    # still equal the capability's mint-time digest, and its
+    # policy-owned fields exactly equal the current route snapshot.
+    try:
+        rebuilt_task = _AGENT_TASK_TYPE(
+            contract_version=task.contract_version,
+            identity=task.identity,
+            model_request=task.model_request,
+            input_refs=task.input_refs,
+            created_at=task.created_at,
+            decision_cutoff=task.decision_cutoff,
+            deadline=task.deadline,
+            tool_policy=task.tool_policy,
+            output_schema=task.output_schema,
+            expected_provenance=task.expected_provenance,
+        )
+        digest = _routed_task_binding_digest(rebuilt_task)
+    except Exception:
+        _reject("routed task must reconstruct exactly with its semantics")
+    if rebuilt_task != task:
+        _reject("routed task must reconstruct exactly with its semantics")
+    if digest != capability._task_digest:
+        _reject("routed task no longer matches its mint-time semantics")
+    if rebuilt_task.identity.task_type != snapshot.task_type:
+        _reject("routed task type must equal the current route snapshot")
+    if rebuilt_task.model_request != snapshot.model_request:
+        _reject(
+            "routed task model request must equal the current route"
+            " snapshot"
+        )
+    if rebuilt_task.tool_policy != snapshot.tool_policy:
+        _reject(
+            "routed task tool policy must equal the current route"
+            " snapshot"
+        )
+    if rebuilt_task.output_schema != snapshot.output_schema:
+        _reject(
+            "routed task output schema must equal the current route"
+            " snapshot"
+        )
+    if (
+        rebuilt_task.expected_provenance.prompt
+        != snapshot.prompt_policy.prompt
+    ):
+        _reject(
+            "routed task prompt must equal the current route snapshot"
+            " prompt"
+        )
 
 
 def _resolve_route_policy(

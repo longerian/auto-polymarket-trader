@@ -2350,15 +2350,26 @@ def test_backends_package_surface_is_exact() -> None:
             "OPENCLAW_MAX_INPUT_REFS",
             "OPENCLAW_MAX_RESPONSE_BYTES",
             "OPENCLAW_MAX_TOOL_CAPABILITIES",
+            # Narrow V3-04V2b extension: the route-aware binding
+            # surface re-exported from openclaw_route.py.
+            "OPENCLAW_PROFILE_EVIDENCE_FINGERPRINT_SCHEMA",
             "OPENCLAW_REQUEST_SCHEMA",
             "OPENCLAW_RESPONSE_SCHEMA",
+            "OPENCLAW_ROUTE_BINDING_PROOF_KEY",
+            "OPENCLAW_ROUTE_BINDING_PROOF_SCHEMA",
             "OPENCLAW_TRANSPORT_CONTRACT_VERSION",
             "OpenClawBackend",
             "OpenClawBackendClock",
+            "OpenClawRouteBoundTransport",
+            "OpenClawRouteBoundTransportRequest",
+            "OpenClawRuntimeProfileEvidence",
+            "OpenClawRuntimeProfileEvidenceSource",
+            "OpenClawRuntimeProfileEvidenceVerifier",
             "OpenClawTransport",
             "OpenClawTransportError",
             "OpenClawTransportErrorCode",
             "OpenClawTransportRequest",
+            "RouteAwareOpenClawFacade",
             "derive_openclaw_session_key",
             "render_openclaw_envelope",
         ]
@@ -2418,6 +2429,9 @@ def test_in_memory_fakes_do_no_io() -> None:
 def test_backend_modules_import_only_stdlib_and_own_contracts() -> None:
     root = Path(__file__).resolve().parents[1]
     allowed = {
+        # Narrow V3-04V2b extension: the shared private dispatch helper
+        # types its injected request factory with collections.abc.
+        "collections.abc",
         "dataclasses",
         "datetime",
         "enum",
@@ -2425,6 +2439,9 @@ def test_backend_modules_import_only_stdlib_and_own_contracts() -> None:
         "json",
         "typing",
         "trader.agents.backends.openclaw",
+        # Narrow V3-04V2b extension: the route-aware binding module
+        # re-exported by the package surface.
+        "trader.agents.backends.openclaw_route",
         "trader.agents.contracts",
     }
     for relative in BACKENDS_MODULES:

@@ -1,6 +1,73 @@
 # V3-04V2b route-aware OpenClaw backend/profile binding
 
-Status: **Codex implementation contract / ADR approved for implementation**
+Status: **Implemented by Claude Code; Codex implementation review PASS after R1 corrections; awaiting the required exact-PR-head self-hosted checks**
+
+Implementation record (2026-09-25): delivered as the route-aware
+facade module `trader/agents/backends/openclaw_route.py` (the strict
+frozen `OpenClawRuntimeProfileEvidence` value with its
+domain-separated fingerprint and injectable source/verifier ports,
+the capability-gated `OpenClawRouteBoundTransportRequest`, the
+invocation-local binding capability/bound backend/route-proof
+verifier decorator, and `RouteAwareOpenClawFacade` delegating
+acceptance to the unchanged `AgentGateway`), the minimal private
+strengthening of `trader/agents/routing.py` (mint-time semantic
+fingerprints on the immutable central-factory capability plus the
+module-private `_validate_routed_agent_task_for_binding` handoff),
+the minimal private shared-dispatch helper extraction in
+`trader/agents/backends/openclaw.py` (public fixed-profile behavior
+unchanged), additive exports from `trader/agents/backends/__init__.py`
+and `trader/agents/__init__.py`, and the focused adversarial suite
+`tests/test_v3_openclaw_route_binding.py`. The existing V3-03/V2a
+module-set and import-boundary checks were narrowly extended to
+recognize the new own-package module. Behavior change: yes (isolated
+V3 route-aware backend binding capability only). Production behavior
+change: no.
+
+Amendment R1 (2026-09-25, per Codex adversarial review of the first
+implementation): (a) `OpenClawRouteBoundTransportRequest`
+construction is now capability-gated — the module-private
+`_RouteBinding` (token-minted only on the facade proof path) is the
+sole construction authority, every field must be exactly the
+binding's own proven value (snapshot/evidence/task by identity,
+profile/route/evidence digests and source proof by equality with the
+binding's own fields, session key/envelope as the deterministic
+renderings), so no caller can supply, rebuild, or replace any
+profile, route, or profile-proof value; (b) the request now carries
+the exact complete `AgentRouteSnapshot` and complete accepted
+`OpenClawRuntimeProfileEvidence` of the binding as audit/proof
+material derived solely from the binding — no standalone
+model/provider/fallback/tool override field exists — so a one-method
+transport renders the complete route-binding execution proof from
+the request alone, and the hermetic fake transport now derives the
+proof solely from the received request with no constructor-supplied
+snapshot/evidence; (c) the facade declares and exports the distinct
+`OpenClawRouteBoundTransport` port (`run` of the exact route-bound
+request) instead of the reviewed V3-03C1 `OpenClawTransport` port —
+neither public port is redefined or widened, and the private shared
+dispatch helper is typed through a module-private generic one-call
+protocol; (d) profile-evidence freshness is re-proven against the
+existing backend dispatch clock read immediately before request
+construction (the shared helper hands the already-read dispatch time
+to the request factory/guard) with equality at `valid_until`
+rejecting and zero transport calls — the earlier binding-time check
+remains as an early proof but is never the final freshness
+authority, and the fixed-profile backend's behavior is unchanged.
+
+Codex independent review (2026-09-25): **PASS**. The R1 tree was
+reviewed against every authority and forbidden-surface clause in this
+contract, including adversarial construction/replacement of the bound
+request, complete request-local proof material, separation of the
+route-bound and fixed-profile transport ports, dispatch-time expiry,
+execution-proof parsing/hash binding, C2a/C2b reuse, and import/IO
+fences. Independent local validation recorded 56 focused V2b tests,
+2,099 affected tests (2 skipped), 3,758 all-V3 tests (10 skipped), 15
+characterization tests, Ruff, `git diff --check`, and the 5/5
+fixture-only smoke as passing. The Windows-compatible full collection
+recorded 6,195 passed and 15 skipped; its 17 failures are the known
+pre-existing Windows-only path/locale/`fcntl` incompatibilities and
+do not touch this diff. This PASS is the implementation review verdict,
+not merge authorization: the exact PR head must still pass all three
+required Linux self-hosted checks before issue updates or merge.
 
 Date: 2026-09-25
 

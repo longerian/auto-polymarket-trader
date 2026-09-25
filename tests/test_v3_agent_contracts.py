@@ -49,7 +49,10 @@ acceptance matrix:
    ``trader/agents/backends/`` adapter subpackage, its exports, and
    the stdlib ``json`` module its canonical rendering uses, then again
    (V3-04V2a) to recognize the own-package
-   ``trader/agents/routing.py`` module and its exports — while
+   ``trader/agents/routing.py`` module and its exports, then again
+   (V3-04V2b) to recognize the own-package
+   ``trader/agents/backends/openclaw_route.py`` module and its
+   exports — while
    keeping every no-production-consumer check;
 7. validation itself runs in the phase workflow (focused, all-V3,
    characterization, smoke, Ruff, diff) and is recorded by Codex.
@@ -1807,6 +1810,20 @@ def test_package_exports_exactly_the_contract_surface() -> None:
         "PromptPolicyBinding",
         "RoutedAgentTask",
         "route_agent_task",
+    } | {
+        # Narrow V3-04V2b extension: the route-aware OpenClaw binding
+        # surface — the strict profile-evidence value/ports and the
+        # facade plus its route-bound request. The binding capability,
+        # bound backend, and verifier decorator stay module-private.
+        "OPENCLAW_PROFILE_EVIDENCE_FINGERPRINT_SCHEMA",
+        "OPENCLAW_ROUTE_BINDING_PROOF_KEY",
+        "OPENCLAW_ROUTE_BINDING_PROOF_SCHEMA",
+        "OpenClawRouteBoundTransport",
+        "OpenClawRouteBoundTransportRequest",
+        "OpenClawRuntimeProfileEvidence",
+        "OpenClawRuntimeProfileEvidenceSource",
+        "OpenClawRuntimeProfileEvidenceVerifier",
+        "RouteAwareOpenClawFacade",
     }
     assert sorted(trader.agents.__all__) == sorted(expected_exports)
     package_public = {
@@ -1857,6 +1874,7 @@ ALLOWED_AGENTS_IMPORTS = frozenset(
         "trader.agents.backend",
         "trader.agents.backends",
         "trader.agents.backends.openclaw",
+        "trader.agents.backends.openclaw_route",
         "trader.agents.gateway",
         "trader.agents.routing",
     }
@@ -1887,11 +1905,13 @@ def test_agents_package_is_exactly_the_contract_and_gateway_modules() -> None:
         "gateway.py",
         "routing.py",
     }
-    # Narrow V3-03C1 extension: the own-package adapter subpackage.
+    # Narrow V3-03C1 extension: the own-package adapter subpackage,
+    # extended (V3-04V2b) by the route-aware binding module.
     backends_root = agents_root / "backends"
     assert {path.name for path in backends_root.glob("*.py")} == {
         "__init__.py",
         "openclaw.py",
+        "openclaw_route.py",
     }
 
 

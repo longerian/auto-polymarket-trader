@@ -1003,7 +1003,16 @@ Python/V3-store authority over recorded inputs and fixtures:
   `v3-04v2a-central-agent-routing-policy-plan.md`) — the immutable approved
   route registry, deterministic route fingerprints, and the override-free
   central `route_agent_task` factory that closes the #238 call-site
-  override shape; route-aware backend binding remains V3-04V2b.
+  override shape; V3-04V2b has additionally landed the route-aware
+  backend binding as the isolated pre-cutover facade
+  `trader/agents/backends/openclaw_route.py` (see
+  `v3-04v2b-route-aware-openclaw-backend-binding-plan.md`) — only a
+  genuine current routed task may bind, the approved snapshot's exact
+  dedicated profile must be proven from strict read-only runtime
+  profile evidence before the transport is called, the outbound
+  request has no explicit model/provider/fallback override, and the
+  complete route/profile proof rides inside the hashed execution
+  evidence through unchanged gateway/C2a/C2b acceptance.
   Continuation is never an OpenClaw `sessions_yield`, an in-memory Agent
   wakeup, or any prompt-loop promise (L-001 amendment). A process exit, a
   session loss, or an agent restart resumes from durable job/checkpoint

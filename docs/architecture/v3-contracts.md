@@ -1731,9 +1731,73 @@ inputs and fixtures and writes only to the isolated V3 data root.
   routing — binding the accepted handoff to a route-aware backend that
   proves the configured runtime profile matches the approved snapshot
   (never the fixed `polymarket-specialist` backend, never an explicit
-  spawn model argument) is separately contracted V3-04V2b, and until then
-  a routed task is inert. Behavior change: yes — a new isolated V3
+  spawn model argument) is the separately contracted V3-04V2b boundary,
+  and a routed task stays inert until that facade binds it. Behavior
+  change: yes — a new isolated V3
   routing-policy contract API; production behavior change: no.
+
+  V3-04V2b has delivered that binding boundary as
+  `trader/agents/backends/openclaw_route.py` per the authoritative
+  `v3-04v2b-route-aware-openclaw-backend-binding-plan.md`: the
+  `RouteAwareOpenClawFacade` holds only injected ports, its one public
+  invocation accepts exactly one genuine current `RoutedAgentTask`
+  (re-proven before any port call through the V2a module-private
+  `_validate_routed_agent_task_for_binding` handoff over the
+  strengthened mint-time capability fingerprints), reads the strict
+  frozen read-only `OpenClawRuntimeProfileEvidence` exactly once
+  through the injected source and requires exact profile/primary/
+  ordered-fallback/ordered-tool equality with the approved snapshot,
+  a validity window covering the one trusted clock read, and the
+  verifier's exact boolean `True` — every missing, stale, future,
+  conflicting, wrong, corrupt, or unprovable evidence value fails
+  closed with fixed secret-safe text before the transport is called,
+  with no profile or route fallback; freshness is additionally
+  re-proven against the backend dispatch clock read immediately
+  before request construction, so evidence expiring between the
+  binding proof and the dispatch rejects with zero transport calls.
+  The outbound `OpenClawRouteBoundTransportRequest` is
+  capability-gated: the module-private invocation-local binding is
+  the sole construction authority and every field must be exactly
+  the binding's own proven value, so no caller can supply, rebuild,
+  or replace any profile, route, or profile-proof value. It carries
+  the transport contract version, the approved profile id, the
+  deterministic session key, the task and its canonical envelope,
+  the route/profile-evidence fingerprints, and — as complete
+  audit/proof material derived solely from the binding, never as
+  overrides — the exact complete `AgentRouteSnapshot` and the exact
+  complete accepted profile evidence, so the southbound transport
+  renders the complete route-binding execution proof from the request
+  alone. No model, provider, fallback, tool, schema, or task-type
+  override field exists, so the historical explicit call-site model
+  spawn of #238 is structurally unrepresentable and the envelope's
+  model facts stay audit metadata only. The facade's southbound port
+  is the distinct `OpenClawRouteBoundTransport` (one `run` of the
+  exact route-bound request) — separate from the reviewed V3-03C1
+  `OpenClawTransport` fixed-profile port, with neither public port
+  redefined or widened. The
+  invocation-local bound backend reuses the exact OpenClaw
+  clock/deadline/one-call/exception/decode/result semantics through
+  one shared private dispatch helper in the C1 adapter (public
+  fixed-profile behavior unchanged), and the invocation-local
+  verifier decorator re-proves the complete route snapshot, profile
+  evidence, route fingerprint, and approved profile id from the
+  digest-checked execution bytes before delegating the unchanged
+  bytes to the existing execution-evidence verifier — so the
+  unchanged `AgentGateway` acceptance, C2a receipt semantic
+  fingerprint, and C2b publication binding carry an authenticated
+  content-addressed link to the complete route/profile proof with no
+  schema change. The facade holds no mutable route/profile/evidence/
+  session state: every call re-proves and rebinds, routes A and B may
+  run concurrently or repeatedly through one facade, each physical
+  invocation still requires a fresh business-input invocation id, and
+  effective-model/fallback authority stays entirely with the existing
+  `AgentResult`/gateway rules. The capability is pre-cutover,
+  uncomposed, and hermetic: no concrete production profile source or
+  verifier exists, no V2 or production runtime, profile, prompt,
+  cron, config, database, strategy, research regime, risk, approval,
+  or execution behavior changes, and `#229` fairness/capacity policy
+  is not consumed. Behavior change: yes — an isolated V3 route-aware
+  backend binding capability only; production behavior change: no.
 
 The V3-05 Prefect POC schedules these mechanics and never redefines them.
 
