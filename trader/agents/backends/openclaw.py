@@ -68,6 +68,14 @@ IO, and this module tests that port with hermetic fakes only.
    result — never repaired, promoted, or retried, and no rejected value
    or decoder exception text reaches the result.
 
+Steps 2-7 of that sequence live in one module-private shared dispatch
+helper, so the fixed-profile backend here and the V3-04V2b
+invocation-local route-bound backend in
+``trader.agents.backends.openclaw_route`` execute the exact same
+clock/deadline/one-call/exception/decode/result semantics without a
+second decoder or result kernel; the public ``OpenClawBackend``
+behavior is unchanged.
+
 The canonical request envelope is deterministic UTF-8 JSON (sorted
 keys, compact separators, ``ensure_ascii``, no NaN, trailing newline)
 under the exact schema ``v3.agent.openclaw-request.v1``. It carries
@@ -114,6 +122,7 @@ opaque staging references are evidence, not path authority. The module
 imports only the standard library and its own package's contracts.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from enum import StrEnum
@@ -426,38 +435,93 @@ class OpenClawBackend:
 
         if type(task) is not AgentTask:
             _reject("task must be an AgentTask")
-        started_at = self._read_clock()
-        if started_at >= task.deadline:
-            _reject("dispatch clock read must precede the task deadline")
-        request = OpenClawTransportRequest(
-            transport_contract_version=OPENCLAW_TRANSPORT_CONTRACT_VERSION,
-            agent_profile_id=OPENCLAW_AGENT_PROFILE_ID,
-            session_key=derive_openclaw_session_key(task),
-            task=task,
-            envelope=render_openclaw_envelope(task),
+        return _dispatch_openclaw_invocation(
+            self.transport,
+            self.clock,
+            task,
+            lambda dispatch_time: OpenClawTransportRequest(
+                transport_contract_version=OPENCLAW_TRANSPORT_CONTRACT_VERSION,
+                agent_profile_id=OPENCLAW_AGENT_PROFILE_ID,
+                session_key=derive_openclaw_session_key(task),
+                task=task,
+                envelope=render_openclaw_envelope(task),
+            ),
         )
-        try:
-            payload = self.transport.run(request)
-        except Exception as error:
-            finished_at = self._read_clock(started_at)
-            mapped = _typed_transport_result(error)
-            if mapped is None:
-                return _attempt_failure_result(
-                    task,
-                    started_at,
-                    finished_at,
-                    ResultStatus.FAILED,
-                    (SafeErrorCode.INTERNAL,),
-                )
-            status, errors = mapped
-            return _attempt_failure_result(
-                task, started_at, finished_at, status, errors
-            )
-        finished_at = self._read_clock(started_at)
-        receipt = _decode_response(
-            payload, task, request.session_key, started_at, finished_at
-        )
-        if receipt is None:
+
+
+def _read_openclaw_clock(
+    clock: OpenClawBackendClock, previous: datetime | None = None
+) -> datetime:
+    """Read the injected backend clock once; bad/backward reads reject."""
+
+    try:
+        value = clock.now()
+    except Exception:
+        # A raising clock port is one fixed secret-safe rejection —
+        # never an escaped dependency exception — and a
+        # ``BaseException`` still propagates untouched.
+        _reject("clock read must not raise")
+    if (
+        type(value) is not datetime
+        or type(value.tzinfo) is not timezone
+        or value.utcoffset() != timedelta(0)
+    ):
+        _reject("clock must return a UTC-aware datetime")
+    if previous is not None and value < previous:
+        _reject("clock reads must not move backwards")
+    return value
+
+
+class _OneCallTransport[TransportRequest](Protocol):
+    """Module-private structural typing for the shared dispatch helper.
+
+    One ``run`` method taking the exact request type of the calling
+    backend and returning receipt bytes: the public fixed-profile
+    :class:`OpenClawTransport` port and the V3-04V2b route-bound
+    transport port each satisfy it for their own request type without
+    either public port being redefined or widened. Typing only — no
+    runtime surface exists here.
+    """
+
+    def run(self, request: TransportRequest) -> bytes:
+        """Execute exactly one invocation request."""
+
+        ...
+
+
+def _dispatch_openclaw_invocation[TransportRequest](
+    transport: _OneCallTransport[TransportRequest],
+    clock: OpenClawBackendClock,
+    task: AgentTask,
+    request_factory: Callable[[datetime], TransportRequest],
+) -> AgentResult:
+    """Run the one shared OpenClaw transport dispatch sequence.
+
+    The exact V3-03C1 closed sequence after task validation, shared
+    unchanged by the fixed-profile :class:`OpenClawBackend` and the
+    V3-04V2b invocation-local route-bound backend: read the injected
+    clock once, reject a dispatch at or after the task deadline with
+    fixed safe text, construct the exact request through the injected
+    factory — handing it the already-read dispatch time so a caller
+    may guard dispatch-time preconditions against that same read —
+    call ``transport.run(request)`` exactly once, re-read the clock
+    immediately after the one call (also after a transport exception),
+    map the one typed transport exception class, strictly decode the
+    receipt against the request's session key, and build the one
+    ``AgentResult`` — with no retry, alternate dispatch path, or
+    behavior branch of any kind.
+    """
+
+    started_at = _read_openclaw_clock(clock)
+    if started_at >= task.deadline:
+        _reject("dispatch clock read must precede the task deadline")
+    request = request_factory(started_at)
+    try:
+        payload = transport.run(request)
+    except Exception as error:
+        finished_at = _read_openclaw_clock(clock, started_at)
+        mapped = _typed_transport_result(error)
+        if mapped is None:
             return _attempt_failure_result(
                 task,
                 started_at,
@@ -465,27 +529,23 @@ class OpenClawBackend:
                 ResultStatus.FAILED,
                 (SafeErrorCode.INTERNAL,),
             )
-        return _build_result(task, started_at, finished_at, receipt)
-
-    def _read_clock(self, previous: datetime | None = None) -> datetime:
-        """Read the injected clock once; bad or backward reads reject."""
-
-        try:
-            value = self.clock.now()
-        except Exception:
-            # A raising clock port is one fixed secret-safe rejection —
-            # never an escaped dependency exception — and a
-            # ``BaseException`` still propagates untouched.
-            _reject("clock read must not raise")
-        if (
-            type(value) is not datetime
-            or type(value.tzinfo) is not timezone
-            or value.utcoffset() != timedelta(0)
-        ):
-            _reject("clock must return a UTC-aware datetime")
-        if previous is not None and value < previous:
-            _reject("clock reads must not move backwards")
-        return value
+        status, errors = mapped
+        return _attempt_failure_result(
+            task, started_at, finished_at, status, errors
+        )
+    finished_at = _read_openclaw_clock(clock, started_at)
+    receipt = _decode_response(
+        payload, task, request.session_key, started_at, finished_at
+    )
+    if receipt is None:
+        return _attempt_failure_result(
+            task,
+            started_at,
+            finished_at,
+            ResultStatus.FAILED,
+            (SafeErrorCode.INTERNAL,),
+        )
+    return _build_result(task, started_at, finished_at, receipt)
 
 
 _TRANSPORT_ERROR_RESULTS: dict[

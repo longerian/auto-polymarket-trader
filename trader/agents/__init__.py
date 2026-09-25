@@ -41,7 +41,24 @@ exposes no parameter through which a call site could provide or
 replace any of them (issue #238). A routed task is inert handoff
 evidence only — it invokes no backend, binds no transport, and
 grants no spawn, completion, delivery, or trading authority; the
-route-aware backend binding is separately contracted V3-04V2b work.
+route-aware backend binding is delivered by the V3-04V2b surface in
+``trader.agents.backends.openclaw_route``: the strict frozen read-only
+``OpenClawRuntimeProfileEvidence`` value with its injectable
+``OpenClawRuntimeProfileEvidenceSource``/``Verifier`` ports, the
+distinct ``OpenClawRouteBoundTransport`` southbound port, the
+capability-gated ``OpenClawRouteBoundTransportRequest`` carrying the
+complete route snapshot and accepted profile evidence of its private
+binding as proof material (no explicit model/provider/fallback
+override field), and the
+``RouteAwareOpenClawFacade`` whose one public invocation accepts only
+a genuine current ``RoutedAgentTask``, proves the approved snapshot's
+exact dedicated profile from authenticated evidence, reuses the
+existing OpenClaw transport semantics through the shared private
+dispatch helper, and delegates acceptance to the existing
+``AgentGateway`` with a route-proof verifier decorator — so the
+execution evidence, unchanged C2a receipts, and unchanged C2b
+publication carry an authenticated content-addressed link to the
+complete route/profile proof (issue #238).
 
 Construction is strict, non-coercing, and fail-closed: every
 rejection site routes through one central fixed-message helper raising
@@ -89,15 +106,24 @@ from trader.agents.backends import (
     OPENCLAW_MAX_INPUT_REFS,
     OPENCLAW_MAX_RESPONSE_BYTES,
     OPENCLAW_MAX_TOOL_CAPABILITIES,
+    OPENCLAW_PROFILE_EVIDENCE_FINGERPRINT_SCHEMA,
     OPENCLAW_REQUEST_SCHEMA,
     OPENCLAW_RESPONSE_SCHEMA,
+    OPENCLAW_ROUTE_BINDING_PROOF_KEY,
+    OPENCLAW_ROUTE_BINDING_PROOF_SCHEMA,
     OPENCLAW_TRANSPORT_CONTRACT_VERSION,
     OpenClawBackend,
     OpenClawBackendClock,
+    OpenClawRouteBoundTransport,
+    OpenClawRouteBoundTransportRequest,
+    OpenClawRuntimeProfileEvidence,
+    OpenClawRuntimeProfileEvidenceSource,
+    OpenClawRuntimeProfileEvidenceVerifier,
     OpenClawTransport,
     OpenClawTransportError,
     OpenClawTransportErrorCode,
     OpenClawTransportRequest,
+    RouteAwareOpenClawFacade,
     derive_openclaw_session_key,
     render_openclaw_envelope,
 )
@@ -184,11 +210,19 @@ __all__ = [
     "OPENCLAW_MAX_INPUT_REFS",
     "OPENCLAW_MAX_RESPONSE_BYTES",
     "OPENCLAW_MAX_TOOL_CAPABILITIES",
+    "OPENCLAW_PROFILE_EVIDENCE_FINGERPRINT_SCHEMA",
     "OPENCLAW_REQUEST_SCHEMA",
     "OPENCLAW_RESPONSE_SCHEMA",
+    "OPENCLAW_ROUTE_BINDING_PROOF_KEY",
+    "OPENCLAW_ROUTE_BINDING_PROOF_SCHEMA",
     "OPENCLAW_TRANSPORT_CONTRACT_VERSION",
     "OpenClawBackend",
     "OpenClawBackendClock",
+    "OpenClawRouteBoundTransport",
+    "OpenClawRouteBoundTransportRequest",
+    "OpenClawRuntimeProfileEvidence",
+    "OpenClawRuntimeProfileEvidenceSource",
+    "OpenClawRuntimeProfileEvidenceVerifier",
     "OpenClawTransport",
     "OpenClawTransportError",
     "OpenClawTransportErrorCode",
@@ -198,6 +232,7 @@ __all__ = [
     "PromptPolicyBinding",
     "ResultProvenance",
     "ResultStatus",
+    "RouteAwareOpenClawFacade",
     "RoutedAgentTask",
     "SafeErrorCode",
     "SchemaIdentity",
