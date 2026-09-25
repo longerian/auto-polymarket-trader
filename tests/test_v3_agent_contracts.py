@@ -47,7 +47,9 @@ acceptance matrix:
    ``trader/agents/gateway.py`` module and its exports, then again
    (V3-03C1) to recognize the own-package
    ``trader/agents/backends/`` adapter subpackage, its exports, and
-   the stdlib ``json`` module its canonical rendering uses — while
+   the stdlib ``json`` module its canonical rendering uses, then again
+   (V3-04V2a) to recognize the own-package
+   ``trader/agents/routing.py`` module and its exports — while
    keeping every no-production-consumer check;
 7. validation itself runs in the phase workflow (focused, all-V3,
    characterization, smoke, Ruff, diff) and is recorded by Codex.
@@ -1789,12 +1791,28 @@ def test_package_exports_exactly_the_contract_surface() -> None:
         "OpenClawTransportRequest",
         "derive_openclaw_session_key",
         "render_openclaw_envelope",
+    } | {
+        # Narrow V3-04V2a extension: the central routing-policy
+        # surface — the approved selection/input/snapshot/handoff
+        # values and the single central factory. The approved
+        # registry/active identities stay module-private.
+        "AGENT_ROUTE_POLICY_CONTRACT_VERSION",
+        "AgentBackendKind",
+        "AgentRole",
+        "AgentRouteIdentity",
+        "AgentRoutePolicy",
+        "AgentRouteSelection",
+        "AgentRouteSnapshot",
+        "AgentTaskBusinessInputs",
+        "PromptPolicyBinding",
+        "RoutedAgentTask",
+        "route_agent_task",
     }
     assert sorted(trader.agents.__all__) == sorted(expected_exports)
     package_public = {
         name for name in vars(trader.agents) if not name.startswith("_")
     }
-    submodules = {"backend", "backends", "contracts", "gateway"}
+    submodules = {"backend", "backends", "contracts", "gateway", "routing"}
     assert package_public - submodules == expected_exports
     defined = {
         name
@@ -1840,6 +1858,7 @@ ALLOWED_AGENTS_IMPORTS = frozenset(
         "trader.agents.backends",
         "trader.agents.backends.openclaw",
         "trader.agents.gateway",
+        "trader.agents.routing",
     }
 )
 FORBIDDEN_IMPORT_ROOTS = (
@@ -1866,6 +1885,7 @@ def test_agents_package_is_exactly_the_contract_and_gateway_modules() -> None:
         "backend.py",
         "contracts.py",
         "gateway.py",
+        "routing.py",
     }
     # Narrow V3-03C1 extension: the own-package adapter subpackage.
     backends_root = agents_root / "backends"

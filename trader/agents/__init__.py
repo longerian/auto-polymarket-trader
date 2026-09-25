@@ -24,7 +24,24 @@ kernel in ``trader.agents.gateway`` (``AgentGateway`` over the trusted
 ``OpenClawTransportError``/``OpenClawTransportErrorCode`` vocabulary,
 the concrete ``OpenClawBackend``, the deterministic
 ``render_openclaw_envelope``/``derive_openclaw_session_key`` helpers,
-and the explicit transport limit and schema-name constants).
+and the explicit transport limit and schema-name constants) — plus the
+V3-04V2a central Agent routing/fallback policy in
+``trader.agents.routing`` (the ``AgentRole``/``AgentBackendKind``
+vocabularies; the frozen/slots ``AgentRouteIdentity``,
+``PromptPolicyBinding``, ``AgentRoutePolicy``,
+``AgentRouteSelection``, ``AgentTaskBusinessInputs``,
+``AgentRouteSnapshot``, and ``RoutedAgentTask`` records over route
+policy contract version 1; and the single public central factory
+``route_agent_task``). The immutable module-owned registry is the
+sole authority that may turn an approved role/route selection plus
+business inputs into an ``AgentTask``: it owns backend identity,
+Agent profile, primary model, native fallback chain, tool policy,
+output schema, task type, and prompt/policy binding, and the factory
+exposes no parameter through which a call site could provide or
+replace any of them (issue #238). A routed task is inert handoff
+evidence only — it invokes no backend, binds no transport, and
+grants no spawn, completion, delivery, or trading authority; the
+route-aware backend binding is separately contracted V3-04V2b work.
 
 Construction is strict, non-coercing, and fail-closed: every
 rejection site routes through one central fixed-message helper raising
@@ -119,13 +136,34 @@ from trader.agents.gateway import (
     SchemaSource,
     ValidatedBundle,
 )
+from trader.agents.routing import (
+    AGENT_ROUTE_POLICY_CONTRACT_VERSION,
+    AgentBackendKind,
+    AgentRole,
+    AgentRouteIdentity,
+    AgentRoutePolicy,
+    AgentRouteSelection,
+    AgentRouteSnapshot,
+    AgentTaskBusinessInputs,
+    PromptPolicyBinding,
+    RoutedAgentTask,
+    route_agent_task,
+)
 
 __all__ = [
     "AGENT_CONTRACT_VERSION",
+    "AGENT_ROUTE_POLICY_CONTRACT_VERSION",
     "AgentBackend",
+    "AgentBackendKind",
     "AgentGateway",
     "AgentResult",
+    "AgentRole",
+    "AgentRouteIdentity",
+    "AgentRoutePolicy",
+    "AgentRouteSelection",
+    "AgentRouteSnapshot",
     "AgentTask",
+    "AgentTaskBusinessInputs",
     "ArtifactContent",
     "ArtifactRef",
     "ArtifactSource",
@@ -157,8 +195,10 @@ __all__ = [
     "OpenClawTransportRequest",
     "OutputArtifact",
     "OutputValidator",
+    "PromptPolicyBinding",
     "ResultProvenance",
     "ResultStatus",
+    "RoutedAgentTask",
     "SafeErrorCode",
     "SchemaIdentity",
     "SchemaSource",
@@ -170,4 +210,5 @@ __all__ = [
     "ValidationState",
     "derive_openclaw_session_key",
     "render_openclaw_envelope",
+    "route_agent_task",
 ]

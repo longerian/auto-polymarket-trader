@@ -1689,7 +1689,51 @@ inputs and fixtures and writes only to the isolated V3 data root.
   several paths authorizes nothing (#255/#260).
 - **Routing/fallback policy is centrally owned.** Call sites select among
   approved routing/fallback options at most; their parameters cannot bypass
-  the approved policy (#238).
+  the approved policy (#238). V3-04V2a has delivered the pure half of this
+  boundary as `trader/agents/routing.py` per the authoritative
+  `v3-04v2a-central-agent-routing-policy-plan.md`: a versioned immutable
+  module-owned registry (route policy contract version 1; one active route
+  per role, validated once at import, no registration/mutation API) is the
+  sole authority that turns an approved `AgentRouteSelection` plus
+  `AgentTaskBusinessInputs` — the entire caller-controlled boundary, which
+  contains no task type, backend, profile, model, fallback, tool, schema,
+  prompt, policy, or fingerprint field — into an `AgentTask` through the
+  single public central factory `route_agent_task`. The approved registry
+  and its active-identity view are module-private constants, and the
+  factory path validates and constructs only through frozen private
+  bindings, so reassigning any public module or package name can neither
+  swap the approved policy nor alter a routed output (the #238
+  central-policy bypass closure); registry construction requires exact
+  `AgentRole` coverage with contiguous per-role 1..N versions, no
+  duplicate version, the active route being the highest registered
+  version, and route keys reused only across versions of one role's
+  family, never across roles. The registry version 1
+  pins the two daily-review judge routes: Judge A on dedicated profile
+  `polymarket-judge-a` with primary `kimi/k3` and the one native fallback
+  `zai/glm-5.2`, Judge B on dedicated profile `polymarket-judge-b` with
+  primary `zai/glm-5.2` and no fallback, both `read_input`-only, both
+  bound to the same dual-judge output schema identity and the same
+  versioned judge prompt plus project eval policy digest literals (the
+  eval policy being the daily-operator skill's eval policy reference
+  pinned by its exact baseline digest; never read at runtime). Every
+  covered policy dimension is proven by a deterministic
+  lowercase-SHA-256 route fingerprint over
+  domain-separated canonical JSON; the snapshot re-proves it, and the
+  returned `RoutedAgentTask` carries a module-private capability minted
+  only by the central factory and bound to that exact snapshot/task pair,
+  so a constructed lookalike rejects. Unknown role/key/version, stale
+  versions, duplicate/reused/conflicting registry entries, corrupt
+  fingerprints, and business-input defects fail closed with fixed
+  secret-safe text; a pure upgrade validator enforces append-only route
+  versioning while old selections stay stale. The slice constructs
+  immutable in-memory values only: it invokes no `AgentGateway.run`, calls
+  no backend, binds no transport/profile, and changes no production or V2
+  routing — binding the accepted handoff to a route-aware backend that
+  proves the configured runtime profile matches the approved snapshot
+  (never the fixed `polymarket-specialist` backend, never an explicit
+  spawn model argument) is separately contracted V3-04V2b, and until then
+  a routed task is inert. Behavior change: yes — a new isolated V3
+  routing-policy contract API; production behavior change: no.
 
 The V3-05 Prefect POC schedules these mechanics and never redefines them.
 

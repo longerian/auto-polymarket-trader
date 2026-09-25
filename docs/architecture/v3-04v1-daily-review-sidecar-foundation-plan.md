@@ -1,6 +1,12 @@
 # V3-04V1 daily-review sidecar durable occurrence/checkpoint foundation
 
-Status: **Implemented by Claude Code; Codex independent review PASS; required PR CI pending**
+Status: **Merged in PR #327; Codex independent review PASS; all required CI green**
+
+Merge record (2026-09-24): PR #327 merged to `v3` at
+`204bddd20941524bd21283e490be6e902c92b30c` from exact reviewed head
+`a5344987f1faca1006ed91b26ce3bb952e351eb9`. The required self-hosted
+`v3-characterization`, `focused-tests`, and `full-suite` checks all passed in
+run `36009256695`.
 
 Codex review record (2026-09-24): the first implementation at `bd1d3f8`
 was rejected on four blocking findings: pair-scoped replay lacked an
@@ -13,9 +19,7 @@ and Linux (72 passed on each), packaging/error-taxonomy boundaries (71
 passed), the complete V3 selection (3639 passed, 10 skipped), Linux
 characterization (15 passed), Linux focused CI selection (468 passed), Ruff,
 and the fixture-only Agent smoke harness (5/5). No production database,
-provider, remote write, or trading path was used. Merge remains gated on the
-exact PR head's required `v3-characterization`, `focused-tests`, and
-`full-suite` checks.
+provider, remote write, or trading path was used.
 
 Amendment R1 (2026-09-24, after independent review of the first
 implementation): three clauses were internally inconsistent with the
