@@ -1,6 +1,6 @@
 # V3-04V2a central Agent routing/fallback policy
 
-Status: **Implemented by Claude Code on this branch; Codex review R1 corrections applied; awaiting Codex re-review and the required PR-head self-hosted checks**
+Status: **Implemented by Claude Code; Codex REVIEW PASS at implementation head `0c3ddbabd823ffd559bdaeeafa9d85f4d2f2172e`; all three required self-hosted checks green in run `36098435842`; PR #328 awaiting merge to `v3`**
 
 Implementation record (2026-09-25): delivered as the pure module
 `trader/agents/routing.py` (contracts, immutable approved registry
@@ -33,6 +33,17 @@ its exact baseline digest
 `08a7b5bf26365b5c7b5f674a1cfec58af3015d2e548b7fadc03ab452bd7019fc`
 (previously mis-bound to the judge rubric); the file is never read at
 runtime.
+
+Codex review decision (2026-09-25): **PASS**. Codex independently reviewed
+the post-R1/R2 diff and validation evidence at implementation head
+`0c3ddbabd823ffd559bdaeeafa9d85f4d2f2172e`. Required self-hosted run
+`36098435842` completed green on that exact head: `full-suite`,
+`focused-tests`, and `v3-characterization`. Local evidence additionally
+included 1,407 focused routing/contract tests; 611 affected
+Agent/OpenClaw/sidecar/cross-judge/dual-judge/packaging tests (2 skipped);
+3,684 all-V3 tests (10 skipped); Ruff; `git diff --check`; and the
+fixture-only Agent smoke at 5/5. The smoke remains hermetic fixture evidence,
+not production proof. No unresolved review findings remain.
 
 Date: 2026-09-25
 
