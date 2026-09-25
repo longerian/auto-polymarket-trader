@@ -1,0 +1,75 @@
+{
+  "issue": 238,
+  "classification": "call-site routing/fallback policy bypass",
+  "recorded": "2026-09-25",
+  "source_of_truth": "docs/architecture/v3-04v2a-central-agent-routing-policy-plan.md and openclaw/prompts/cross-judge-run.md",
+  "incident": {
+    "description": "A call site spawned a judge sub-agent with an explicit per-call model argument on the shared polymarket-specialist profile instead of letting the approved profile policy own the model and its native fallback chain.",
+    "historical_call_shapes": [
+      {
+        "transport": "openclaw sessions_spawn",
+        "agentId": "polymarket-specialist",
+        "mode": "run"
+      },
+      {
+        "transport": "openclaw sessions_spawn",
+        "agentId": "polymarket-specialist",
+        "mode": "run",
+        "model": "zai/glm-5.2"
+      }
+    ],
+    "bypassed_profile_policy": {
+      "profile": "polymarket-specialist",
+      "native_primary_model": "kimi/k3",
+      "native_fallback_chain": ["zai/glm-5.2"]
+    },
+    "effect": "An explicit model argument bypasses the profile's native fallback chain semantics: the requested/effective model policy of the invocation is decided by the call site instead of the approved route authority, and requested=kimi/k3 with effective=zai/glm-5.2 native fallback is no longer distinguishable from an out-of-policy explicit override."
+  },
+  "v3_04v2a_ruling": {
+    "central_factory": "trader.agents.route_agent_task",
+    "factory_parameters": ["selection", "inputs"],
+    "caller_controllable_input_fields": [
+      "task_id",
+      "subject_id",
+      "input_refs",
+      "created_at",
+      "decision_cutoff",
+      "deadline",
+      "invocation_id",
+      "code_revision"
+    ],
+    "override_parameters_structurally_absent": [
+      "model",
+      "agentId",
+      "agent_profile_id",
+      "profile",
+      "backend",
+      "fallback",
+      "fallbacks",
+      "tools",
+      "tool_policy",
+      "schema",
+      "output_schema",
+      "prompt",
+      "policy",
+      "task_type",
+      "registry",
+      "policies"
+    ],
+    "approved_route_v1": {
+      "daily_review.judge_a": {
+        "route_key": "daily-review-judge-a-openclaw",
+        "agent_profile_id": "polymarket-judge-a",
+        "primary_model": "kimi/k3",
+        "fallback_models": ["zai/glm-5.2"]
+      },
+      "daily_review.judge_b": {
+        "route_key": "daily-review-judge-b-openclaw",
+        "agent_profile_id": "polymarket-judge-b",
+        "primary_model": "zai/glm-5.2",
+        "fallback_models": []
+      }
+    },
+    "residual_authority": "Real backend/profile binding is V3-04V2b: it must never translate ModelRequest.primary into an explicit spawn model argument."
+  }
+}

@@ -996,8 +996,14 @@ Python/V3-store authority over recorded inputs and fixtures:
   see `v3-04v1-daily-review-sidecar-foundation-plan.md`. The contract is
   landed and the V3-04V1 foundation (pure sidecar contracts, private
   repository, and schema generation 9) is implemented; phase execution,
-  completeness reconciliation, delivery, routing, and Product Control
-  exposure remain later sub-slices.
+  completeness reconciliation, delivery, and Product Control
+  exposure remain later sub-slices. V3-04V2a has additionally landed the
+  centrally owned routing/fallback policy contracts
+  (`trader/agents/routing.py`; see
+  `v3-04v2a-central-agent-routing-policy-plan.md`) — the immutable approved
+  route registry, deterministic route fingerprints, and the override-free
+  central `route_agent_task` factory that closes the #238 call-site
+  override shape; route-aware backend binding remains V3-04V2b.
   Continuation is never an OpenClaw `sessions_yield`, an in-memory Agent
   wakeup, or any prompt-loop promise (L-001 amendment). A process exit, a
   session loss, or an agent restart resumes from durable job/checkpoint

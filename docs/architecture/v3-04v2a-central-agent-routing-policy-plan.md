@@ -1,6 +1,38 @@
 # V3-04V2a central Agent routing/fallback policy
 
-Status: **Codex-owned implementation contract; published before implementation**
+Status: **Implemented by Claude Code on this branch; Codex review R1 corrections applied; awaiting Codex re-review and the required PR-head self-hosted checks**
+
+Implementation record (2026-09-25): delivered as the pure module
+`trader/agents/routing.py` (contracts, immutable approved registry
+version 1, deterministic route fingerprint, central factory
+`route_agent_task`, registry/upgrade validators), additive
+`trader/agents/__init__.py` exports, the hermetic #238 fixture
+`tests/fixtures/issue238_route_override.json`, and the focused suite
+`tests/test_v3_agent_routing.py`. The existing V3-03/V3-04V1
+module-set and import-boundary checks were narrowly extended to
+recognize the new own-package module. Behavior change: yes (isolated
+V3 central routing-policy capability only). Production behavior
+change: no.
+
+Amendment R1 (2026-09-25, per Codex adversarial review of the first
+implementation): (a) the approved registry and its active-identity
+view are module-private constants (`_APPROVED_ROUTE_POLICIES` /
+`_APPROVED_ACTIVE_ROUTE_IDENTITIES`), and every type check,
+construction, and fingerprint on the factory path runs through frozen
+private bindings — no public or package-level registry/active name
+exists to reassign, closing the public-name central-policy bypass
+(#238) with a dedicated reassignment regression; (b) the registry
+rules now require exact coverage of every `AgentRole` member with
+contiguous per-role 1..N versions, no duplicate version, and the
+active route being the highest registered version; the same route key
+across versions of one role's family is the legal upgrade shape and
+the §9 conflict clause was amended from "another role/version" to
+"another role"; (c) the route policy binds the project eval policy
+`.agents/skills/run-polymarket-daily/references/evals.md` pinned by
+its exact baseline digest
+`08a7b5bf26365b5c7b5f674a1cfec58af3015d2e548b7fadc03ab452bd7019fc`
+(previously mis-bound to the judge rubric); the file is never read at
+runtime.
 
 Date: 2026-09-25
 
@@ -306,7 +338,7 @@ Resolution distinguishes:
 - **duplicate policy**: two entries carry the same role/key/version, even if
   byte-equal; registry construction rejects;
 - **conflicting policy**: more than one active identity for a role, a route key
-  reused by another role/version, or an active identity not present in the
+  reused by another role, or an active identity not present in the
   immutable policy set; registry construction rejects;
 - **corrupt snapshot/fingerprint**: direct reconstruction disagrees; fixed
   rejection;
