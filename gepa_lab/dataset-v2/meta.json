@@ -1,0 +1,26 @@
+{
+ "created": "2026-09-25",
+ "version": "v2-pilot",
+ "n_train": 194,
+ "n_holdout": 56,
+ "n_total": 250,
+ "label_dist": {
+  "away": 80,
+  "draw": 48,
+  "home": 113,
+  "abstain": 9
+ },
+ "split": "holdout pinned to v1 holdout ∩ v2 pool (comparability)",
+ "changes_vs_v1": [
+  "market-leak scrub (claims+summary dropped)",
+  "structured header (elo/xg when joinable)",
+  "soft labels 0.70/0.15/0.15",
+  "abstain gold: low confidence & <3 clean claims"
+ ],
+ "stats": {
+  "leaked_claims_dropped": 75,
+  "kept": 250,
+  "no_assessment": 35,
+  "abstain_gold": 9
+ }
+}
