@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m019-t24-2094f991323b",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:997634c976a2d7f6ba2fd3080c9f723a58fc71fa69739d1b2ce18e34461cd1d1",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-the-athletic-match-page-nice-vs-le-mans",
+    "evidence-1-wikipedia-2026-27-ligue-1-espn-standings",
+    "evidence-4-sportsmole-preview-statsultra-ligue-1-forecasts",
+    "evidence-5-tips-gg-sportskeeda-toffeeweb-previews"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Standings, results and goal tallies (evidence-0, evidence-1) are cross-verified across The Athletic, Wikipedia and ESPN — reputable, low-risk factual claims. Team news (evidence-2, evidence-3) comes from Sportsmole with corroboration from other previews, acceptable reliability though pre-squad-list and thus slightly time-fragile. The home-first ranking is supported by squad-strength models and pundit consensus (evidence-4, evidence-5), while honest weight is given to the contrary case (Nice's goal drought, injuries, Le Mans' counterattack), justifying the 0.46/0.29/0.25 split rather than an overconfident home read. Limitations are candid: 2-round sample, no xG model, stale H2H, unconfirmed goalkeeper/late-signing status — none of which, alone or jointly, rises to a veto-level flaw. Draw and away remain 'live' per the summary, so the assessment is not outcome-blind. The reasoning chain from evidence to ranking and probability split is adequate for a medium-confidence CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a8625ebd-dee4-4b9e-8dc4-219c481718d1",
+    "run_id": "a8625ebd-dee4-4b9e-8dc4-219c481718d1",
+    "model": "glm-5.2"
+  }
+}

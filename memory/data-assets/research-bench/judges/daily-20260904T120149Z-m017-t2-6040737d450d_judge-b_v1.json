@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m017-t2-6040737d450d",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:5ae6b2dc57b547a91e924cdef912cb20636b423c304e18c56a7b8a317ee07a91",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-eldesmarque",
+    "evidence-1-sports-mole",
+    "evidence-2-espn-laliga",
+    "evidence-3-yahoo-sports-fansided",
+    "evidence-4-365scores-h2h"
+  ],
+  "rationale": "证据链质量良好：五条证据来自相互独立的信源（西班牙语当地媒体、英媒预览、ESPN 数据、Yahoo 聚合预览、365Scores H2H），伤停名单在 ElDesmarque/Sports Mole/Yahoo 三方交叉一致，积分与赛果由 ESPN 独立数据层验证。推理过程平衡：既纳入支持 home 的 H2H 与主场因素（evidence-4），也如实呈现不利因素（Rayo 伤停危机、开季不胜、Racing 士气火力），并给出明确的 contrary_case 与 only-medium 置信度，结论（home 微弱优先、draw 有真实竞争力）与证据强度相称，未夸大。limitations 部分诚实披露了场地标注冲突（按多数信源解决）与天气为推断而非专门信源，均不实质影响研判。未发现选择性采信、信源矛盾未处理或过度自信问题。无 veto 理由。小瑕疵：天气推断缺直接信源、Kumbulla/Pablo Ramón 最后一刻名单风险仅登记未量化，故不给满分置信度。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:3c94944d-b4ab-457c-8adb-e0175880501c",
+    "run_id": "3c94944d-b4ab-457c-8adb-e0175880501c",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m009-t2-cbf226d3f654",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:4d35d816ad3ad8aa45946e68ccc0926a4d1c04730a5ec86354c1b35cf02bf823",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-matt-law-team-news",
+    "evidence-1-last-word-on-sports-quote-of-sage-pre-match-presser",
+    "evidence-2-toffeeweb-picks-page-aggregating-form-odds",
+    "evidence-4-sports-mole-preview-lineup-confirmation-caveat"
+  ],
+  "rationale": "Research is well-constructed and internally consistent. Injury evidence (evidence-0, evidence-1) comes from an established UK outlet and a direct quote from the Palace manager's pre-match presser, with cross-corroboration noted — the strongest material supporting the 'home' ranking. Form context (evidence-2) is from a weaker aggregator but is explicitly downweighted by the researcher and corroborated elsewhere. The lineup-uncertainty caveat (evidence-4) is honestly flagged and correctly supports only the weaker 'draw' leg, not the primary thesis. Weather (evidence-5) is properly assessed as non-material. Crucially, the researcher surfaced a genuine contrary case (H2H strongly favoring Palace, Fulham winless) and calibrated confidence to 'medium' rather than overclaiming — the home > away > draw ranking with medium confidence is adequately supported by the asymmetry in squad availability and form. Limitations (no official team-news page, predicted XIs only at T-2, odds timestamp) are candidly disclosed. No hindsight leakage, no schema violations, market-blind discipline maintained. No grounds for VETO or WATCH; evidence quality and reasoning adequacy meet the CLEAR bar.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:cf6de320-ae58-4b56-aba3-e7eeb0c62cec",
+    "run_id": "cf6de320-ae58-4b56-aba3-e7eeb0c62cec",
+    "model": "glm-5.2"
+  }
+}

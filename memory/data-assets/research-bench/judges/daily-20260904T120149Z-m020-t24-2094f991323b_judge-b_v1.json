@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260904T120149Z-m020-t24-2094f991323b",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:f40c475c1f679079b22092b4f43f7bae338d3042223181e27b30f42873cde8e8",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-as-roma-season",
+    "evidence-1-sportsgambler-match-preview",
+    "evidence-2-mightytips-preview",
+    "evidence-4-fotmob-match-page",
+    "evidence-5-sports-mole-preview",
+    "evidence-6-sports-mole-match-guide"
+  ],
+  "rationale": "The research demonstrates solid analytical practice: it triangulates current form (Roma 8:0 GD, 10-game home unbeaten run), lineup/injury context (FotMob aggregation), a narrative-tactical angle (Gasperini facing his former club), and a quantitative model anchor (47.8/26.6/25.6), arriving at home/draw/away probabilities (0.47/0.27/0.26) that closely track the model while being independently reasoned. Strengths include an explicit contrary_case built on the strongest opposing signal (Atalanta's dominant H2H: unbeaten in last 4 meetings, 1 loss in 12 at the Olimpico), a candid limitations section flagging the two-round sample depth, the unverified opponent identities across sources (ESPN vs FotMob conflict), and the fragility of Atalanta's low-xG 6-point start. This self-awareness is exactly what a good forecast should exhibit. However, three factors keep this at WATCH rather than CLEAR: (1) source mix is dominated by betting-preview/aggregator sites (SportsGambler, MightyTips, Sports Mole) rather than primary or high-authority outlets, and the xG ~0.68 figure rests on a single unverified preview; (2) the unresolved conflict over Roma's opening-round opponents indicates incomplete cross-verification of even basic facts, though the aggregate 8:0 record is consistent everywhere; (3) the H2H signal is acknowledged but never quantified or integrated into the final probabilities — the forecast essentially adopts the statistical model's shape without demonstrating how the H2H hex was weighed against it, leaving the 0.47 home probability mildly under-justified. No veto is warranted: no fabricated-looking claims, no overconfidence (medium confidence is appropriate given the uncertainty), no market-blind violations, and the evidence_ids bind correctly to market 3789630's home/draw/away framing. Verdict: WATCH — sound process with adequate but not airtight evidentiary support.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:cb655199-dfaf-4c44-bb48-bf1d041be4f6",
+    "run_id": "cb655199-dfaf-4c44-bb48-bf1d041be4f6",
+    "model": "glm-5.2"
+  }
+}

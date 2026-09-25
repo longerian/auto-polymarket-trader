@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m008-t2-1a5e186d9f65",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:1e84027b9dd59e773bcbd7e59aa27cbee471ed793e98db098b580b4524bc0c34",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-preview-gameweek-3-updated-pre-match",
+    "evidence-1-premier-league-official-match-page-club-news-hurzeler-andres-available-azeez-ruled-out",
+    "evidence-2-last-word-on-sports-team-news-predicted-lineups-2026-09-04",
+    "evidence-3-last-word-on-sports-preview-odds-sports-mole-prediction"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Evidence quality is strong: the injury picture comes from an established UK outlet (Sports Mole) corroborated by FotMob/365Scores, the Hurzeler availability update is a primary official-league source, and the predicted lineups are cross-corroborated by Sports Mole and SportsGambler. Reasoning is adequate and appropriately hedged: the home-first ranking is supported by venue, form base, dominant H2H, and directional market alignment (Brighton 1/1), while the deteriorating injury list correctly tempers confidence from high to medium. The contrary case is genuinely engaged (Leeds unbeaten, settled back line, plausible draw/away tail) and limitations honestly flag unconfirmed lineups, the Wieffer lineup conflict, Rutter/Ayari game-time doubts, and the small promoted-team sample. The market-blind constraint is respected (odds used only as editorial quotes, not market state). Weather evidence is explicitly non-material and excluded. No fabrication, no leakage of post-cutoff information, and veto_reasons is empty with none warranted. Minor deduction: reliance on predicted rather than confirmed XIs and an unresolved source conflict on Wieffer leave some residual uncertainty, but this does not rise to WATCH given the medium-confidence calibration already accounts for it.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:59442ce3-fb0e-4913-8e75-9c2ba6e1b0f4",
+    "run_id": "59442ce3-fb0e-4913-8e75-9c2ba6e1b0f4",
+    "model": "glm-5.2"
+  }
+}

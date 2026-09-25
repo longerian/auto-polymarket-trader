@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m014-t2-54128774b001",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-football-italia-sky-sport-italia",
+      "evidence-1-la-gazzetta-dello-sport-probabili-formazioni-2026-09-05-07-29",
+      "evidence-2-draftkings-network-xg",
+      "evidence-3-fcinter1908-gazzetto-dello-sport-sky"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

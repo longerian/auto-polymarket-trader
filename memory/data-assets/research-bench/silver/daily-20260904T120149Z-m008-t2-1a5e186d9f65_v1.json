@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m008-t2-1a5e186d9f65",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole-match-preview-gameweek-3-updated-pre-match",
+      "evidence-1-premier-league-official-match-page-club-news-hurzeler-andres-available-azeez-ruled-out",
+      "evidence-2-last-word-on-sports-team-news-predicted-lineups-2026-09-04",
+      "evidence-3-last-word-on-sports-preview-odds-sports-mole-prediction"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m017-t2-6040737d450d",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:5ae6b2dc57b547a91e924cdef912cb20636b423c304e18c56a7b8a317ee07a91",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-eldesmarque",
+    "evidence-1-sports-mole",
+    "evidence-2-espn-laliga",
+    "evidence-3-yahoo-sports-fansided",
+    "evidence-4-365scores-h2h"
+  ],
+  "rationale": "证据质量良好：伤停名单由三方独立信源（西语当地媒体 ElDesmarque、英媒 Sports Mole、聚合预览 Yahoo）交叉一致；积分/状态来自 ESPN 独立数据层并与赛程结果互证；H2H 与场地信息有独立统计源支撑。推理充分：研究正确识别 Rayo 伤停危机与开季低迷对市场 home 0.47 定价的削弱作用，仍按主场与 H2H 保留 home 微弱优先，排名与市场方向一致（aligned）且置信度恰当地设为 medium 而非高。反方观点（contrary_case）被显式陈述并权衡，局限性（场地信息冲突、临场名单风险、无专门气象源）均如实登记且不影响结论方向。未发现过度自信、信源冲突未披露或与市场方向背离的结论。缺陷均为轻微（venue 标注冲突已按多数采信解决），不足以降级为 WATCH。判定 CLEAR，置信度 0.72（非更高，因 medium 置信度下 draw 竞争力的量化支撑较弱，且个别信源为聚合转载性质）。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:eb30923b-bd7f-4b32-ae40-fcc0cf263d71",
+    "run_id": "eb30923b-bd7f-4b32-ae40-fcc0cf263d71",
+    "model": "glm-5.2"
+  }
+}

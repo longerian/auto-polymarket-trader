@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m009-t2-cbf226d3f654",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:4d35d816ad3ad8aa45946e68ccc0926a4d1c04730a5ec86354c1b35cf02bf823",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-matt-law-team-news",
+    "evidence-1-last-word-on-sports-quote-of-sage-pre-match-presser",
+    "evidence-2-toffeeweb-picks-page-aggregating-form-odds",
+    "evidence-3-sports-mole-preview"
+  ],
+  "rationale": "Research quality is high: injury picture for both sides is corroborated across multiple independent outlets (Sports Mole, Last Word quoting the Sage presser directly, with Oddschecker/Squawka/Yahoo noted), form claims are consistent, and the conclusion (modest home edge, medium confidence) is well-calibrated rather than overconfident. Ranking home > away > draw is supported by Palace's absences (Mateta, Sarr, Riad), bottom-of-table form, and Fulham's home scoring, while the contrary case (H2H 4-of-6 to Palace, Fulham winless) is explicitly acknowledged and justifies the medium-not-high confidence — honest reasoning, not result-fitting. Deductions: no official club/league team-news page retrieved directly; lineups unconfirmed at T-2 (explicitly flagged as a limitation); the form/goals aggregator (Toffeeweb) is a secondary source, though corroborated; odds are ~17h stale. Weather evidence is non-material by its own claim and excluded from material IDs; the lineup-uncertainty caveat is a fairness flag, not a defect. No schema or market-binding issues; market-blind and hindsight-stripped. Nothing warrants WATCH or VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:bd0a02ee-ff52-4ab7-b07f-40ed15fff142",
+    "run_id": "bd0a02ee-ff52-4ab7-b07f-40ed15fff142",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m008-t2-1a5e186d9f65",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:1e84027b9dd59e773bcbd7e59aa27cbee471ed793e98db098b580b4524bc0c34",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-preview-gameweek-3-updated-pre-match",
+    "evidence-1-premier-league-official-match-page-club-news-hurzeler-andres-available-azeez-ruled-out",
+    "evidence-2-last-word-on-sports-team-news-predicted-lineups-2026-09-04",
+    "evidence-3-last-word-on-sports-preview-odds-sports-mole-prediction"
+  ],
+  "rationale": "The assessment demonstrates adequate evidence quality, sourcing, and reasoning. (1) Source reliability is strong: a dedicated Sports Mole match preview, an official Premier League club-channel update (primary source on Hurzeler's team news), and corroborated predicted lineups from an independent editorial outlet — the packet explicitly notes cross-source corroboration (FotMob/365Scores, SportsGambler). (2) The home > draw > away ranking is internally coherent: Brighton retain venue, a strong form base, dominant long-run H2H at the Amex, and a defensive reinforcement (Andres back), while the heaviest contrary signal — the lengthened injury list — is fully surfaced, itemized, and reflected in a downgrade from high to medium confidence rather than suppressed. (3) Reasoning honesty is notable: an explicit contrary_case articulates the away/draw tail, limitations flag the lineup-confirmation gap (~90 min pre-kickoff), the Wieffer lineup conflict, Rutter/Ayari game-time uncertainty, and small-sample Leeds volatility, and market-blind compliance is stated with odds treated as directional editorial quotes only — consistent with the packet's stated contract. (4) Weather evidence is correctly assessed as non-material and excluded from material support. The 'supports' fields are individually defensible even where a single source feeds multiple directional readings (e.g., the odds/prediction item supports home-first with draw-second acknowledged). No fabrication, no hindsight leakage indicators, no unsourced claims. Minor deduction for reliance on predicted (unconfirmed) XIs and one unresolved cross-source conflict, but these are disclosed rather than hidden. CLEAR, high confidence in that label.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:783e863d-fa94-423b-844c-89b134f4337d",
+    "run_id": "783e863d-fa94-423b-844c-89b134f4337d",
+    "model": "glm-5.2"
+  }
+}

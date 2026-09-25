@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m014-t2-54128774b001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:9bf90574148075236212fb399635b05a8c8d2e02d87895c9c688e28dcc7c5328",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-football-italia-sky-sport-italia",
+    "evidence-1-la-gazzetta-dello-sport-probabili-formazioni-2026-09-05-07-29",
+    "evidence-2-draftkings-network-xg",
+    "evidence-3-fcinter1908-gazzetto-dello-sport-sky"
+  ],
+  "rationale": "研究质量良好。核心论点（Inter 主场优势 + 防守数据顶级 vs Napoli 伤停严重、状态回落）由多条独立来源支撑：Football Italia（援引 Sky Sport Italia）与 Gazzetta 官方 Probabili Formazioni 开赛日刷新互洽确认 McTominay 缺阵与 Napoli 防线减员；FCInter1908（同属 Gazzetta 网络）提供首发细节交叉验证；DraftKings Network 的 xG/射门数据与战绩叙述自洽且声明与他源交叉一致。推理结构完整：明确陈述 contrary case（对阵历史 Inter 近3主场对 Napoli 全平、Napoli 近5交锋不败），并以据此将置信度从 high 降为 medium，体现了与市场定价（0.58/0.25/0.16）一致的 calibrated 判断而非过度自信。limitations 诚实标注了预测首发 vs 官方名单的时滞风险及 missing-signals 登记表缺口并做了 T-2 补查。天气条目仅作环境核验未被用于方向性论证。无外部信息依赖、无 hindsight 污染迹象、无与市场方向背离的隐藏风险。扣分点：DraftKings 为博彩内容站点（可靠性略降但已注明数据交叉验证）；全部方向性证据集中于伤停/状态面，对平局历史风险的量化处理仅停留于定性。综合评定 CLEAR，置信度 0.82。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:523bafb1-d727-4624-a23d-9b25030077e5",
+    "run_id": "523bafb1-d727-4624-a23d-9b25030077e5",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m014-t2-54128774b001",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:9bf90574148075236212fb399635b05a8c8d2e02d87895c9c688e28dcc7c5328",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-football-italia-sky-sport-italia",
+    "evidence-1-la-gazzetta-dello-sport-probabili-formazioni-2026-09-05-07-29",
+    "evidence-2-draftkings-network-xg",
+    "evidence-3-fcinter1908-gazzetto-dello-sport-sky"
+  ],
+  "rationale": "证据链质量高且互洽：(a) Napoli 伤停核心事实（McTominay 心脏手术缺阵、防线多人缺阵）由 Football Italia 援引 Sky Sport Italia 于开赛日报道，时效性强；(b) Gazzetta 官方 Probabili Formazioni 开赛日早晨刷新，与 FCInter1908/Sky 的首发预测互洽（Inter 框架稳定 vs Napoli 减员），来源为意大利权威本地体育媒体；(c) 状态/数据面（Inter 两连胜、防守数据联赛顶级 vs Napoli 上轮负 Como、xG 倒数）含独立统计并声明与 ESPN/Fox 交叉一致。结论方向（home>draw>away）与多源证据一致且与市场定价对齐（market_consistency: aligned），未发现依赖单一低质源的杠杆点。反向论点被明确陈述（对阵历史：Napoli 近5交锋不败、Inter 近3主场对 Napoli 全平），且置信度相应降为 medium——这是恰当的校准而非过度自信。局限登记完整（首发名单未官方确认、赛程动机核查已做）。天气条目（evidence-4）仅作环境核验且自身标注非方向性，不计入实质证据。整体证据充分、来源可靠、推理与置信度校准得当，判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:7e3f2eb2-3955-425a-a6d7-dfa69054200c",
+    "run_id": "7e3f2eb2-3955-425a-a6d7-dfa69054200c",
+    "model": "glm-5.2"
+  }
+}

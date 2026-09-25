@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m020-t24-2094f991323b",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:f40c475c1f679079b22092b4f43f7bae338d3042223181e27b30f42873cde8e8",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-as-roma-season",
+    "evidence-1-sportsgambler-match-preview",
+    "evidence-2-mightytips-preview",
+    "evidence-6-sports-mole-match-guide"
+  ],
+  "rationale": "The research demonstrates adequate multi-source corroboration, honest limitation disclosure, and a well-reasoned contrary case, supporting a CLEAR label. Strengths: (1) core factual claims (Roma 6 pts, 8:0 GD; Atalanta 6 pts, 3:1 GD) are cross-checked across at least two independent sources (Wikipedia/ESPN, MightyTips, SportsGambler); (2) the assessment explicitly surfaces the strongest counter-signal — Atalanta's dominant H2H record (unbeaten in 4, one loss in 12 at the Olimpico) — rather than burying it, and reconciles it with current form in the probability estimate (0.47/0.27/0.26 keeps draw and away jointly at 0.53); (3) limitations are unusually candid, including the unresolved discrepancy in opening-round opponents across sources, the two-round sample depth, injury uncertainty, and the single-source xG figure (~0.68) flagged as fragile; (4) injury data is neutral (supports: null) and used symmetrically for both sides. Weaknesses preventing higher confidence: the xG anchor rests on one preview site, the conflicting opponent-identity reports were noted but never resolved, and the model output (47.8% home) is proprietary and unaudited — but the analyst correctly treats it as one anchor, not ground truth. The final 0.47 home probability is moderate, appropriately below what raw form alone would imply, and consistent with medium stated confidence and market alignment. No vetoes were raised and none are warranted: no fabrication red flags, no hindsight leakage, and reasoning quality is sound for a Round 3 fixture with inherently thin samples.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:c2d5fd80-4c12-4154-842c-f6dfea8d094d",
+    "run_id": "c2d5fd80-4c12-4154-842c-f6dfea8d094d",
+    "model": "glm-5.2"
+  }
+}
