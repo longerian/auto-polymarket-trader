@@ -1,6 +1,14 @@
 # V3-04V2a central Agent routing/fallback policy
 
-Status: **Implemented by Claude Code; Codex REVIEW PASS at implementation head `0c3ddbabd823ffd559bdaeeafa9d85f4d2f2172e`; all three required self-hosted checks green in run `36098435842`; PR #328 awaiting merge to `v3`**
+Status: **Merged in PR #328; Codex independent REVIEW PASS; all required CI green**
+
+Merge record (2026-09-25): PR #328 merged to `v3` at
+`e580dc0a48d08c2f553850c9d358466f723e078b` from final docs-only head
+`6a95adbb6bbaf7d432fae430522ce41d9a2a6179`. The required self-hosted
+`v3-characterization`, `focused-tests`, and `full-suite` checks all passed in
+run `36099687253`. The implementation head
+`0c3ddbabd823ffd559bdaeeafa9d85f4d2f2172e` had already passed the same three
+required checks in run `36098435842`.
 
 Implementation record (2026-09-25): delivered as the pure module
 `trader/agents/routing.py` (contracts, immutable approved registry
