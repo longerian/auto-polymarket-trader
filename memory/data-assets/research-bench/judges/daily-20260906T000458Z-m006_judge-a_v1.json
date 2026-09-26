@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260906T000458Z-m006",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-yahoo-sports-playmakerstats",
+    "evidence-2-barca-universal-citing-mundo-deportivo-via-yahoo-sports",
+    "evidence-5-dimers"
+  ],
+  "rationale": "Research is well-grounded and internally consistent. Core claims (Barcelona's 3W start, 12:2 goal record, top of table; Valencia's 1-pt, 17th position) come from established outlets (Sports Mole, Yahoo/Playmakerstats) with cross-confirmation noted. The away-side conclusion is corroborated by multiple independent lines: standings/form, injury asymmetry, H2H record, and a quantitative model (Dimers ~70/17.5/12.6) that closely matches the researcher's own distribution (0.69/0.18/0.13). Reasoning is honest and balanced: the contrary_case seriously engages the May 2026 Mestalla upset and Barcelona's defensive leak in transitions, limitations candidly flag the 3-matchday sample, single-source injury reporting (Mundo Deportivo chain), unconfirmed lineups, and absence of xG/closing-line data, and confidence is appropriately capped at medium. The only material-quality weakness is evidence-2 (single-source injury chain), which the researcher itself discloses; evidence-4 and evidence-5 are secondary/supplementary. Market consistency is 'aligned', no veto conditions. Nothing in the packet's sourcing, reasoning, or calibration warrants escalation beyond CLEAR.",
+  "packet_digest": "sha256:9307544ce9d61a3d0e10e3058c1afb7f5c8117b30d0aaf956831abf77037ad6a",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:f8b7486b-7f95-4bcf-b1a8-9f82b1941d3a",
+    "run_id": "f8b7486b-7f95-4bcf-b1a8-9f82b1941d3a",
+    "model": "glm-5.2"
+  }
+}

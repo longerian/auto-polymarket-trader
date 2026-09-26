@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260904T120149Z-m016-t2-8ffbcd71b4b3",
+  "judge_id": "judge-b",
+  "label": "Clear",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-aston-villa-official-club-site-pre-match-team-news",
+    "evidence-1-yahoo-sports-premier-league-syndicated-match-preview",
+    "evidence-2-whoscored-match-preview-missing-players-team-news",
+    "evidence-3-sports-mole-match-guide-data-analysis",
+    "evidence-4-sportsgambler-betting-preview",
+    "evidence-5-yahoo-sports-epl-index-predicted-lineups"
+  ],
+  "rationale": "The research is well-executed and internally honest. Team-news claims rest on the highest-quality available sources (official club press conference cross-validated by WhoScored and BBC), with both teams' absence lists corroborated by at least two independent outlets. The assessment candidly acknowledges the core epistemic conflict — Hull's perfect defensive form and sold-out venue versus Villa's superior squad-quality priors and bookmaker consensus — and correctly assigns low confidence rather than overclaiming. The ranking (away>home>draw) is consistent with the market's ordering even as the researcher disputes its magnitude (0.42 vs 0.52 for away), and that disagreement is explicitly grounded in an identified quantitative model (Sports Mole) whose limitations are flagged rather than hidden. Limitations section is unusually thorough (small sample, unconfirmed lineups, single unverified model, no direct Kamara quote). Minor deductions: the 'market_consistency: aligned' label slightly understates the magnitude disagreement with market pricing, and evidence-4 (SportsGambler) is a single low-tier betting site appropriately down-weighted by the researcher; neither rises to WATCH. No fabrication signals, no hindsight leakage, all evidence pre-cutoff and source-attributed. Weather evidence [6] is properly recorded as non-material.",
+  "packet_digest": "sha256:ccc768940bd4d757b4fdfb132878eaeba7f98193b6282176fbf8fcc2c81e0604",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0513ce42-7f08-4497-bce1-8a027ee72388",
+    "run_id": "0513ce42-7f08-4497-bce1-8a027ee72388",
+    "model": "glm-5.2"
+  }
+}

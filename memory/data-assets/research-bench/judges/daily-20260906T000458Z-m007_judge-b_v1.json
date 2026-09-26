@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260906T000458Z-m007",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:4e1567fb87aadac282542258bd89736015c14dfbf8555a277562620b96034282",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-forebet-sportsmole-playmakerstats-previews",
+    "evidence-2-sportsmole-preview-wikipedia-2026-27-stade-rennais-season",
+    "evidence-3-ligue1-com-official-match-report-flashscore-feature",
+    "evidence-4-sportsmole-preview-besoccer-injury-list",
+    "evidence-5-sportskeeda-prediction-ligue1-com-report",
+    "evidence-6-playmakerstats-yahoo-sports-preview"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Core claims (H2H history, standings after two rounds, Lepaul's scoring streak) are corroborated by multiple outlets including the official Ligue1.com match report, giving good source diversity (official league site, mainstream previews, statistical sites). Ranking (away > draw > home) is supported by convergent evidence: Rennes' H2H dominance, Angers' winless home run and low home scoring, and Lepaul's form. Importantly, the packet does not overstate its case: contrary evidence (Samba injury, Rennes blowing two-goal leads twice, Angers' 3-1 win at Auxerre) is explicitly included in limitations and a contrary_case, and the draw probability is elevated accordingly — good calibration rather than one-sided narrative. Confidence 'medium' is appropriately honest given the two-matchday sample. Minor weaknesses: reliance on preview/aggregator sites for H2H and home-form stats (no direct primary data), and evidence-1's home-form numbers span mixed windows ('winless in previous seven' vs 'last 10 home' including 2 wins) which is slightly muddled but not misleading in direction. No hindsight contamination or unverifiable claims detected. Clears review.",
+  "packet_digest_echo": "sha256:4e1567fb87aadac282542258bd89736015c14dfbf8555a277562620b96034282",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:011a2c4b-b1a7-488b-bd9c-1dffaa5aac71",
+    "run_id": "011a2c4b-b1a7-488b-bd9c-1dffaa5aac71",
+    "model": "glm-5.2"
+  }
+}

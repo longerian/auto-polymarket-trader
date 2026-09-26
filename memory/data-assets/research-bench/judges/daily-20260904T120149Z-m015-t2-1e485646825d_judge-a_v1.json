@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m015-t2-1e485646825d",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:f3565ce842d070d37e4bb6b5e67dcd19c66d1445d06ea38baf4dd220bfe813fa",
+  "label": "CLEAR",
+  "confidence": 0.88,
+  "material_evidence_ids": [
+    "evidence-0-inside-schalke",
+    "evidence-1-fotmob-opta",
+    "evidence-2-football-whispers",
+    "evidence-3-bavarian-football-works-sbn"
+  ],
+  "rationale": "评审依据仅限包内材料。证据链质量高且来源多元：(1) 沙尔克本地跟队媒体对赛前发布会的一手转述确认 Schallenberg 停赛缺阵（evidence-0），与 Opta 驱动的 FotMob 缺席名单交叉一致（evidence-1），两独立来源互相印证；(2) 拜仁侧伤病/轮换信息来自垂直媒体且与官方训练图集一致（evidence-3）；(3) 状态与历史战绩（八连胜、对沙尔克长期不败、博彩价约1.20）由独立统计聚合源提供并与 ESPN 战绩表交叉核实（evidence-2）。结论 away > draw > home 的推理充分：双方阵容质量差距、沙尔克升班马首轮0-3惨败且中后场缺4-5人、拜仁深度足以覆盖 Musiala/Gnabry 缺阵。反方论点（拜仁疲劳/轮换、主场氛围）已被识别并合理权衡。天气证据（evidence-4）明确标注为非决策性，处理得当。limitations 诚实披露了首发名单未公布与 Musiala 口径波动，且这些不确定性不足以动摇方向性判断。排序与市场价格（away 0.84/0.85）一致，置信度 'high' 与证据强度匹配。无 veto 理由，无 hindsight 污染迹象，market-blind 合规。综合判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:340acd39-c4b3-4368-9abf-7a5900cd53ee",
+    "run_id": "340acd39-c4b3-4368-9abf-7a5900cd53ee",
+    "model": "glm-5.2"
+  }
+}

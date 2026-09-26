@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260904T120149Z-m016-t2-8ffbcd71b4b3",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:ccc768940bd4d757b4fdfb132878eaeba7f98193b6282176fbf8fcc2c81e0604",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-aston-villa-official-club-site-pre-match-team-news",
+    "evidence-1-yahoo-sports-premier-league-syndicated-match-preview",
+    "evidence-2-whoscored-match-preview-missing-players-team-news",
+    "evidence-3-sports-mole-match-guide-data-analysis",
+    "evidence-5-yahoo-sports-epl-index-predicted-lineups"
+  ],
+  "rationale": "The research meets quality standards. Team-news claims are anchored in an official club source (Emery press conference, evidence-0) and independently cross-checked by WhoScored's missing-players panel and a syndicated match preview (evidence-1, evidence-2), with no unresolved contradictions. Sources span official, statistical, and predictive outlet types with candid reliability notes (e.g., SportsGambler explicitly downgraded to a contrary lead). The reasoning is internally coherent: the packet acknowledges the genuine conflict between current form (Hull 6 pts, 0 conceded) and squad-quality/H2H priors, prices away ~0.42 vs market ~0.52, and correctly self-assigns low confidence rather than overclaiming a fade on a single unverified model (Sports Mole). Limitations are specific and honest (2-match sample, unconfirmed lineups at T-2, unresolved Kamara quote gap, no EPL hits in missing-signals register). A well-developed contrary_case is present. Minor deductions: the supports field on evidence-0/evidence-2 (absence news tagged 'home') is slightly loose — absences cut against Villa but the tagging conflates injury news with directional lean — and one contrary model plus form optics are the entire quantitative basis for the 10-point probability discount, which is thin but is appropriately reflected in the low-confidence label. No hindsight leakage detected; all sources predate the cutoff. Overall adequate and auditable: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:94cc9be2-365d-45ed-b2e1-8f78a1278d45",
+    "run_id": "94cc9be2-365d-45ed-b2e1-8f78a1278d45",
+    "model": "glm-5.2"
+  }
+}

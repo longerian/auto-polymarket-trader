@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m020-t2-f13c3baaa177",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:4e9a7f8c3eabd96687f567f3f51c2e1cfdc6ce4f81a4f2a662d5716237aca3e6",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-the-football-faithful-roma-predicted-lineup-and-team-news",
+    "evidence-1-sky-sport-italia-probabile-formazione-real-time-matchday",
+    "evidence-2-dazn-news-italia-serie-a-3-9-4",
+    "evidence-3-toffeeweb-roma-vs-atalanta-predictions-picks-odds"
+  ],
+  "rationale": "证据链完整且来源可靠：Yahoo/Sky/DAZN 均为赛前 48h 内的主流权威渠道，伤停与阵容信息多源交叉一致（Sky 与 TuttoASRoma 在 Ndicka 首发上的分歧被如实披露并恰当降级为非决定性）。排名 home > away > draw 的推理与证据方向一致：Roma 两轮 8-0 的状态、主场、Dybala/Malen 齐整（evidence-0/1），Atalanta Hien/Sulemana 缺阵削弱防线深度（evidence-2），而 H2H 客队压制被纳入 contrary_case 并用于压低 confidence 至 medium（evidence-3），处理审慎。limitations 诚实列出临场名单不确定性，未发现过度自信、选择性引用或虚构迹象；天气项（evidence-4）自述仅排除扰动、非方向性，不计入 material。与市场 aligned，无 veto 理由。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e48ed816-6870-4c9e-b0b7-f89853a1566b",
+    "run_id": "e48ed816-6870-4c9e-b0b7-f89853a1566b",
+    "model": "glm-5.2"
+  }
+}

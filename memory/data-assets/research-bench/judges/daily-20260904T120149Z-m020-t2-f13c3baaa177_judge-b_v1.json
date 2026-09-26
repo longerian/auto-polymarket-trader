@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m020-t2-f13c3baaa177",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-the-football-faithful-roma-predicted-lineup-and-team-news",
+    "evidence-1-sky-sport-italia-probabile-formazione-real-time-matchday",
+    "evidence-2-dazn-news-italia-serie-a-3-9-4",
+    "evidence-3-toffeeweb-roma-vs-atalanta-predictions-picks-odds"
+  ],
+  "rationale": "证据链覆盖阵容/伤停（Sky Sport 赛日实时、DAZN 伤停汇总、Yahoo 赛前队报）与环境排除项（yr.no 场地级天气），来源以意大利权威体育媒体为主且声称多源交叉一致，时效性均在 cutoff 前 48h 内。推理过程诚实：明确列出 Ndicka 临场首发两源分歧、未获官方最终名单、裁判因素未纳入等局限，并主动陈述了支持客队的反面论据（H2H 近 4 战 Atalanta 3 胜 1 平、近 6 场 5 零封）。ranking home>away>draw 与 confidence medium 是对'主队状态火热 vs 客队历史压制'这一张力的合理折中，且与市场定价方向一致（aligned），无过度自信迹象。扣分点：H2H/防守统计仅依赖 ToffeeWeb 这一层级较低的聚合源（虽声称与 WhoScored 一致但未给出原始引用）；'Sarri 打法克制 Gasperini 体系'的论断缺乏独立证据支撑；天气证据明确自述为非方向性，仅作排除项。综合判断证据充分、来源可靠、推理透明，缺陷不足以降级到 WATCH。",
+  "packet_digest": "sha256:4e9a7f8c3eabd96687f567f3f51c2e1cfdc6ce4f81a4f2a662d5716237aca3e6",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:eb360266-f2d6-406c-8771-ed00d45de0b1",
+    "run_id": "eb360266-f2d6-406c-8771-ed00d45de0b1",
+    "model": "glm-5.2"
+  }
+}

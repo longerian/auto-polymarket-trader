@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260906T000458Z-m001",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:64331b7f8a488a6b963eaf50325f2711f7f528ced0b88099cd9e82ee37105373",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-bbc-sport",
+    "evidence-1-espn-footballwhispers",
+    "evidence-3-fotmob-yahoo-sports",
+    "evidence-7-dimers"
+  ],
+  "rationale": "The assessment is internally coherent and well-sourced. Core claims rest on official match results (evidence-0, evidence-1; high reliability) and are corroborated by independent team-news (evidence-3, moderate-high) and a quantitative model (evidence-7, moderate) that directionally supports the 'away' top ranking. Ranking 'away > home > draw' is consistent with the weighted evidence: United's superior attacking quality and the Dimers 42.1% away-win probability versus Everton's 33.8%, partially offset by injuries and Everton's defensive start — an appropriately hedged medium confidence. The packet includes genuine limitations (early-season sample, unquantified new-stadium advantage, no xG) and a substantive contrary_case for the home side, showing the reasoning considered disconfirming evidence rather than one-sided confirmation. market_consistency 'aligned' with the slight-favorite framing is plausible given the model output. Minor flaws only, none disqualifying: (a) a source-name/URL mismatch (evidence-5 labeled 'YouTube preview / Al Jazeera' but URL is aljazeera.com), (b) inconsistent spelling 'Dialo' vs 'Diallo' between evidence-3 and contrary_case, (c) the H2H statistic (98-72) and November 2025 Everton win in summary/contrary_case lack a cited evidence item, and (d) evidence-6's URL is a raw YouTube link — weakest sourcing in the set but used only for venue context, not outcome claims. None of these undermine the evidentiary basis for the ranking. No veto triggers, no hindsight leakage detected, and the conclusion is adequately supported for a medium-confidence 'aligned' call.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:34526409-28cf-42b4-b4a7-b8daf7e55e61",
+    "run_id": "34526409-28cf-42b4-b4a7-b8daf7e55e61",
+    "model": "glm-5.2"
+  }
+}

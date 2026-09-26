@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260904T120149Z-m015-t2-1e485646825d",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:f3565ce842d070d37e4bb6b5e67dcd19c66d1445d06ea38baf4dd220bfe813fa",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-inside-schalke",
+    "evidence-1-fotmob-opta",
+    "evidence-2-football-whispers",
+    "evidence-3-bavarian-football-works-sbn"
+  ],
+  "rationale": "证据链完整且相互独立：本地跟队媒体一手转述发布会确认 Schallenberg 停赛与阵容替代方案（evidence-0），Opta 驱动的缺席名单与之交叉一致（evidence-1），拜仁状态与历史交锋（evidence-2）及拜仁侧伤病/轮换信息（evidence-3）覆盖双方视角，均来自可靠垂直或数据源且在 T-2 至当日发布，时效性好。排名 away > draw > home 与市场价一致（away 0.84/0.85），置信度'高'有充分证据支撑。反方观点（Musiala/Gnabry 缺阵、一周双赛疲劳、主场氛围）已被识别并合理评估——阵容深度差距与状态差确实压倒这些因素。limitations 诚实披露了首发预测的不确定性（Laimer 口径不一、Musiala 疑似到确定），但这些不改变方向性结论。天气证据（evidence-4）仅为排除性核验，非决策性，不列入 material。无 veto 理由，无过度自信或单源依赖。裁定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:434e378a-a740-45fe-bca8-73fd9469f975",
+    "run_id": "434e378a-a740-45fe-bca8-73fd9469f975",
+    "model": "glm-5.2"
+  }
+}

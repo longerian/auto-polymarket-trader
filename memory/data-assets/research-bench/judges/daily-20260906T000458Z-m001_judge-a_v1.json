@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260906T000458Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:64331b7f8a488a6b963eaf50325f2711f7f528ced0b88099cd9e82ee37105373",
+  "label": "WATCH",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-1-espn-footballwhispers",
+    "evidence-3-fotmob-yahoo-sports",
+    "evidence-7-dimers"
+  ],
+  "rationale": "Sources are properly cited, dated pre-cutoff, and include a mix of official match results (high reliability) and preview/model content (moderate reliability). However, there is a notable internal tension: 5 of 7 evidence items are tagged as supporting 'home' (Everton), yet the final ranking favors 'away' (Man United) first. The away pick rests mainly on the Dimers model (42.1% vs 33.8%) and qualitative attacking-quality claims, while the packet's own contrary_case concedes Everton's case is substantial (unbeaten, best defensive record, home advantage, 5 United absences, Everton won the last H2H). A 42/34/24 model split implies a genuinely competitive fixture, and the summary itself concludes 'narrow United win or a draw' — consistent with 'medium' confidence but making the away-over-home ordering weakly justified rather than clearly wrong. Early-season small sample, no xG data, and unquantified new-stadium effect are honestly flagged in limitations. This is defensible but thinly-supported directional reasoning: not veto-worthy (no fabrication, no hindsight leak, sources plausible and consistent), but not CLEAR either (the evidence weight does not clearly support the stated ranking order). WATCH with medium-high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:29728422-4b6e-4794-8e77-52f8d6855d7d",
+    "run_id": "29728422-4b6e-4794-8e77-52f8d6855d7d",
+    "model": "glm-5.2"
+  }
+}

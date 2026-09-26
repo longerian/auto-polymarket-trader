@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m015-t2-1e485646825d",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-inside-schalke",
+      "evidence-1-fotmob-opta",
+      "evidence-2-football-whispers",
+      "evidence-3-bavarian-football-works-sbn"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

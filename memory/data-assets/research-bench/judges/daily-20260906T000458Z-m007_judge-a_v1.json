@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m007",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:4e1567fb87aadac282542258bd89736015c14dfbf8555a277562620b96034282",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-forebet-sportsmole-playmakerstats-previews",
+    "evidence-1-sportsgambler-toffeeweb-match-previews",
+    "evidence-2-sportsmole-preview-wikipedia-2026-27-stade-rennais-season",
+    "evidence-3-ligue1-com-official-match-report-flashscore-feature",
+    "evidence-5-sportskeeda-prediction-ligue1-com-report"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. The away-favor ranking rests on multiple converging, independently corroborated signals: (a) heavily one-sided H2H (Rennes unbeaten in last 7, 15/23 wins) aggregated across at least three preview outlets; (b) Angers' documented home scoring weakness (winless in 7 home games, ~0.6-0.9 goals/home match) confirmed by two outlets; (c) verifiable standings/results from official records; and (d) an official Ligue1.com match report on Lepaul's scoring streak, the highest-reliability source in the packet. Crucially, the assessment does not cherry-pick: contrary evidence (Samba injury, Rennes' repeated surrendered leads, Angers' 3-1 win at Auxerre) is included and reflected in a meaningful draw probability (0.27) and a non-trivial home probability (0.24), plus an explicit contrary_case and limitations section. Calibrated probabilities (0.49/0.27/0.24) with medium confidence appropriately match the thin two-matchday sample. No veto reasons were asserted and none are warranted: no signs of hindsight leakage, source fabrication indicators, or reasoning gaps material enough to flag. Minor deduction from full confidence only because several claims rest on betting-preview aggregators (Forebet, SportsGambler, Sportskeeda) rather than primary sources, and the home-form statistics span an unclear window. Material evidence: items 0, 1, 2, 3, and 5 (defensive fragility, which shapes the draw hedge); items 4 and 6 are supportive but not decisive for the ranking.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:6c3a6c36-c4a6-4d35-b6f6-ab54bc386a33",
+    "run_id": "6c3a6c36-c4a6-4d35-b6f6-ab54bc386a33",
+    "model": "glm-5.2"
+  }
+}
