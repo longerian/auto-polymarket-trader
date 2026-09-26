@@ -1,6 +1,11 @@
 # V3-04V2b route-aware OpenClaw backend/profile binding
 
-Status: **Implemented by Claude Code; Codex implementation review PASS after R1 corrections; awaiting the required exact-PR-head self-hosted checks**
+Status: **Merged in PR #329; Codex implementation review PASS after R1 corrections; all required CI green**
+
+Merge record (2026-09-26): PR #329 merged to `v3` as
+`dca0908d45ef4ad0d21943ae4ebf14f05604776e` after Codex review PASS
+with all three required self-hosted checks (`v3-characterization`,
+`focused-tests`, and `full-suite`) green.
 
 Implementation record (2026-09-25): delivered as the route-aware
 facade module `trader/agents/backends/openclaw_route.py` (the strict

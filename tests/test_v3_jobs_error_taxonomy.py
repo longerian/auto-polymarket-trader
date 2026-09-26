@@ -211,11 +211,13 @@ def test_package_exports_exactly_the_contract_surface():
     import trader.jobs.errors
 
     # V3-02B1 extends the package with the immutable job snapshot
-    # contracts, V3-02B2 with the pure lifecycle transition kernel, and
+    # contracts, V3-02B2 with the pure lifecycle transition kernel,
     # V3-04V1 with the pure daily-review sidecar occurrence/checkpoint
-    # contracts; the error-taxonomy surface itself is unchanged.
+    # contracts, and V3-04V3a with the pure deterministic continuation
+    # projection; the error-taxonomy surface itself is unchanged.
     assert sorted(trader.jobs.__all__) == [
         "DAILY_REVIEW_SIDECAR_JOB_TYPE",
+        "DailyReviewSidecarContinuationProjection",
         "DailyReviewSidecarOccurrence",
         "DomainJob",
         "ErrorClass",
@@ -234,12 +236,17 @@ def test_package_exports_exactly_the_contract_surface():
         "SIDECAR_OCCURRENCE_SCHEMA_VERSION",
         "SidecarCheckpointCommand",
         "SidecarCheckpointKind",
+        "SidecarCheckpointProgress",
         "SidecarCheckpointRecord",
+        "SidecarContinuationAction",
+        "SidecarContinuationReason",
         "SidecarEvidenceRef",
+        "SidecarOperationalPrerequisite",
         "SidecarPhase",
         "StaleAttemptRejection",
         "TransitionInvariantRejection",
         "apply_job_transition",
+        "project_daily_review_sidecar_continuation",
         "require_sidecar_parent_contract",
         "sidecar_boundary_for_sequence",
     ]
@@ -253,8 +260,10 @@ def test_package_exports_exactly_the_contract_surface():
         "job",
         "job_transitions",
         "daily_review_sidecar",
+        "daily_review_sidecar_continuation",
     } == {
         "DAILY_REVIEW_SIDECAR_JOB_TYPE",
+        "DailyReviewSidecarContinuationProjection",
         "DailyReviewSidecarOccurrence",
         "DomainJob",
         "ErrorClass",
@@ -273,12 +282,17 @@ def test_package_exports_exactly_the_contract_surface():
         "SIDECAR_OCCURRENCE_SCHEMA_VERSION",
         "SidecarCheckpointCommand",
         "SidecarCheckpointKind",
+        "SidecarCheckpointProgress",
         "SidecarCheckpointRecord",
+        "SidecarContinuationAction",
+        "SidecarContinuationReason",
         "SidecarEvidenceRef",
+        "SidecarOperationalPrerequisite",
         "SidecarPhase",
         "StaleAttemptRejection",
         "TransitionInvariantRejection",
         "apply_job_transition",
+        "project_daily_review_sidecar_continuation",
         "require_sidecar_parent_contract",
         "sidecar_boundary_for_sequence",
     }
@@ -305,6 +319,9 @@ ALLOWED_JOBS_IMPORTS = frozenset(
         # Narrowly extended (V3-04V1) to recognize the own-package pure
         # daily-review sidecar occurrence/checkpoint contracts.
         "trader.jobs.daily_review_sidecar",
+        # Narrowly extended (V3-04V3a) to recognize the own-package pure
+        # deterministic sidecar continuation projection.
+        "trader.jobs.daily_review_sidecar_continuation",
     }
 )
 FORBIDDEN_IMPORT_ROOTS = (

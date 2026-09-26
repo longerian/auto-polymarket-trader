@@ -23,7 +23,16 @@ daily-review sidecar occurrence/checkpoint contracts: the exact
 ``SidecarCheckpointRecord``/``DailyReviewSidecarOccurrence`` values,
 and the sidecar parent-job identity contract — value shapes only; the
 canonical fingerprints, derived ids, strict row codecs, and the private
-repository are owned by ``trader.persistence``. The package imports no
+repository are owned by ``trader.persistence``. It also exposes the
+V3-04V3a pure deterministic continuation projection: the exact
+``SidecarCheckpointProgress``/``SidecarContinuationAction``/
+``SidecarOperationalPrerequisite``/``SidecarContinuationReason``
+vocabularies, the frozen/slots matrix-validated
+``DailyReviewSidecarContinuationProjection`` record, and the one pure
+``project_daily_review_sidecar_continuation`` projector over one
+already strictly reconstructed occurrence — interpretation only; the
+projector executes no phase, writes no checkpoint, and owns no
+runtime/Agent/persistence authority. The package imports no
 V2 production module (operations, storage, automation, CLI, execution)
 and is imported by no V2 production module. ``DomainJob`` is a data
 snapshot, not an order-submission abstraction. Production authority
@@ -43,6 +52,14 @@ from trader.jobs.daily_review_sidecar import (
     SidecarPhase,
     require_sidecar_parent_contract,
     sidecar_boundary_for_sequence,
+)
+from trader.jobs.daily_review_sidecar_continuation import (
+    DailyReviewSidecarContinuationProjection,
+    SidecarCheckpointProgress,
+    SidecarContinuationAction,
+    SidecarContinuationReason,
+    SidecarOperationalPrerequisite,
+    project_daily_review_sidecar_continuation,
 )
 from trader.jobs.errors import (
     ErrorClass,
@@ -68,6 +85,7 @@ from trader.jobs.job_transitions import (
 
 __all__ = [
     "DAILY_REVIEW_SIDECAR_JOB_TYPE",
+    "DailyReviewSidecarContinuationProjection",
     "DailyReviewSidecarOccurrence",
     "DomainJob",
     "ErrorClass",
@@ -86,12 +104,17 @@ __all__ = [
     "SIDECAR_OCCURRENCE_SCHEMA_VERSION",
     "SidecarCheckpointCommand",
     "SidecarCheckpointKind",
+    "SidecarCheckpointProgress",
     "SidecarCheckpointRecord",
+    "SidecarContinuationAction",
+    "SidecarContinuationReason",
     "SidecarEvidenceRef",
+    "SidecarOperationalPrerequisite",
     "SidecarPhase",
     "StaleAttemptRejection",
     "TransitionInvariantRejection",
     "apply_job_transition",
+    "project_daily_review_sidecar_continuation",
     "require_sidecar_parent_contract",
     "sidecar_boundary_for_sequence",
 ]
