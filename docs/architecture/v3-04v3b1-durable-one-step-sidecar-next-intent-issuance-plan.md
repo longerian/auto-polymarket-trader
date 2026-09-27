@@ -140,6 +140,7 @@ SidecarIntentIssuanceDisposition
   ownership_or_time_fence_rejected
 
 SidecarIntentIssuanceResult
+  occurrence_id: bounded non-empty exact str
   disposition
   projection
   checkpoint: SidecarCheckpointRecord | None
@@ -149,7 +150,12 @@ The record is present exactly for `appended`. All other dispositions are
 zero-write outcomes and carry no checkpoint. Direct construction must validate
 this relationship and the relevant projector action/prerequisite matrix; a
 caller cannot forge an appended result, downgrade reconciliation into issuance,
-or attach a record from another occurrence/phase/kind.
+or attach a record from another occurrence/phase/kind. `occurrence_id` is the
+result's explicit identity binding: for `appended`, the record must carry that
+exact occurrence id; the service always copies it from the strict request and
+the strictly reconstructed occurrence. This additive identity field corrects
+an otherwise impossible validation gap because the reused V3-04V3a projection
+intentionally contains no occurrence identity.
 
 Mapping before any append:
 
@@ -178,9 +184,13 @@ the one strict read, or an absent occurrence remains a typed fixed-text failure;
 it is never converted to absence, success, or a shorter prefix. Exact durable
 facts win over exception classification when the post-failure read proves that
 the service's minted intent committed; in that case the service may return the
-exact committed record as `appended`. It must compare the complete minted
-identity/semantics available in the record and never infer success merely from
-the phase/kind slot being occupied.
+exact committed record as `appended`, even if later durable checkpoints were
+appended before the resolution read. Resolution therefore inspects the exact
+next slot selected by the original projection whenever the current chain has
+advanced by one or more rows; it does not require the minted intent to remain
+the chain head. It must compare the complete minted identity/semantics available
+in the record and never infer success merely from the phase/kind slot being
+occupied.
 
 ## 6. One-step algorithm
 
