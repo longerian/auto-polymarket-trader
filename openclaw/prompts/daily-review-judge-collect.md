@@ -11,7 +11,14 @@
 # finalize → SpawnAudit → 投递闸门 → #evolve 投递 → human-review 通知。
 # 之所以拆两个 run：cron isolated run 中 `sessions_yield` 等不到 subagent
 # 完成事件唤醒（2026-09-15 21:30 事故）。本 run 自己 spawn 的 judge 一律
-# 不存在——**本 run 从不 spawn、从不等待任何 subagent**。
+# 不存在——本 run 从不主动首发 spawn（Issue #331 起唯一例外：C2.5 的
+# **有界补发**，且补发决策由确定性 CLI 给出，LLM 只逐字转发）。
+
+## ⚠️ Issue #331 缺失自动补发（2026-09-27）：C2 采集后若 missing>0，
+# 执行 C2.5：调用 `scripts/respawn_missing_judges.py`（确定性核对+预算+journal），
+# 按 respawn-tasks.json 逐字 sessions_spawn 补发，有界等待后重采集一次，
+# 然后照常 finalize。单 (case, judge) 最多 2 次补发，超出 fail-closed 留在
+# journal 与状态汇总。
 
 ## 角色与失败域（Issue #142 P0-A，强制）
 本 cron 是 daily-review sidecar 的 Run 2：独立 session、独立 run、独立失败域。
@@ -53,10 +60,47 @@
   provenance（session_key/run_id/model，来自 transcript 元数据，非模型自报），
   写出 finalize `--inputs` schema。
 - stdout 汇总 `COLLECT: ok=N missing=M`：ok=0 且 missing>0（judge 全没跑完）
-  → 记入状态汇总，**跳过 finalize**，本 run 以状态汇总收尾（case 留
-  pending，明晚自然重试）。missing 部分（如 12 缺 2）属正常——finalize 对
-  缺失 judge 按 case 级 retryable error 处理，继续。
+  → 先走 C2.5 补发，补发窗口后重采集仍 ok=0 → 记入状态汇总，**跳过
+  finalize**，本 run 以状态汇总收尾（case 留 pending，明晚自然重试）。
+  missing 部分（如 12 缺 2）属正常——finalize 对缺失 judge 按 case 级
+  retryable error 处理，继续。
 - **exit ≠ 0（PLAN-MISSING 等）**：记入状态汇总，跳过 finalize，收尾。
+
+### Step C2.5 — 缺失自动补发（Issue #331，确定性 CLI + 有界重试，强制）
+- 触发条件：C2 stdout `missing > 0`。单命令运行：
+  .venv/bin/python scripts/respawn_missing_judges.py --plan data/research-bench/judge-plan.json
+- 适配器职责（全部确定性，LLM 不做任何判断）：复用 C2 同源核对逻辑算出
+  missing 清单；按 respawn-journal（`data/research-bench/respawn-journal.jsonl`，
+  追加式 JSONL、幂等去重）内单 (plan, case, judge) 已补发次数执行预算——
+  不足 2 次者写入 `respawn-tasks.json`（含 plan 里原封不动的
+  `spawn_task_text`，逐字节复用、禁止重新生成盲包）；超预算者 fail-closed
+  写 journal（含 case_id、judge_id、重试次数、原因）并不再补发。
+- stdout `RESPAWN: missing=N emit=K exhausted=M`：
+  - `emit=0`（含 exhausted）→ 不 spawn，按 C2 出口规则继续（finalize 或收尾），
+    exhausted 清单如实记入状态汇总。
+  - `emit>0` → 用 OpenClaw 的 `read` 工具逐字读取 respawn-tasks.json，对每条
+    任务以 `sessions_spawn` 补发（`agentId` 取条目的 agent_id、`mode:"run"`，
+    task 正文 = 条目的 `spawn_task_text` **逐字复制，禁止拼装/摘要/截断/
+    改写/重新生成**——与 Run 1 b2 契约同源；禁止 attachments 参数）。
+  - 补发全部发出后，**逐条核对 sessions_spawn 均已成功发出**，随后单命令运行
+    respawn CLI 的确认子命令（同一 --plan，另加 `--confirm-emitted`，幂等）：
+    .venv/bin/python scripts/respawn_missing_judges.py --plan data/research-bench/judge-plan.json --confirm-emitted
+    ——它按 respawn-tasks.json 逐条补写 `respawn-emitted` journal 事件，确认
+    实际 spawn 已完成（区别于规划期写入的 `respawn-planned`）；重复运行
+    不会重复计数。若某条 spawn 失败，不得运行确认子命令覆盖该条，如实
+    记入状态汇总。
+  - 确认完成后进入**有界等待**：等待约 15 分钟（例如单 exec `sleep 900`，
+    该 exec **必须显式设置 timeout 预算 ≥960s（如 1000s）**，避免默认超时
+    截断有界等待——与 #322 prompt 硬化先例一致；不等任何事件、不轮询
+    sessions_yield），随后**单命令重跑一次 C2 的
+    collect CLI（同一命令、同一输出文件）**，再单命令重跑一次本步 respawn
+    CLI——若仍 missing 且预算未尽，只允许再补发一轮、再等待一轮，此后无论
+    结果如何照常进入 C3（总等待硬上限 45 分钟，超限立即停止等待进 C3）。
+  - 补发/等待/重采集全部动作与计数记入状态汇总（EMIT/EXHAUSTED 行、
+    两轮 COLLECT 对比）；补发的 judge transcript 进入重采集结果后，
+    finalize / C4 审计自动覆盖，#260 审计口径不变。
+- **respawn CLI exit ≠ 0（PLAN-MISSING）**：记入状态汇总，按 C2 出口规则收尾。
+- 本步补发是本 run 唯一允许的 spawn（见 D4 例外）；首发 spawn 仍属 Run 1。
 
 ### Step C3 — finalize（确定性）
 - 单命令运行：
@@ -122,8 +166,9 @@
 | 出口条件 | C3 finalize | C4 audit | C5 投递 | C6 通知 |
 |---|---|---|---|---|
 | C1 plan 陈旧/缺失/空 cases | 跳过 | 跳过 | 跳过 | 跳过，最终响应 NO_REPLY |
-| C2 COLLECT ok=0（且 missing>0） | 跳过 | 跳过 | 跳过 | 跳过，状态汇总收尾 |
+| C2 COLLECT ok=0（且 missing>0） | 先 C2.5；两轮补发+重采后仍 ok=0 → 跳过 | 跳过 | 跳过 | 跳过，状态汇总收尾 |
 | C2 collect CLI exit≠0 | 跳过 | 跳过 | 跳过 | 跳过，状态汇总收尾 |
+| C2.5 respawn emit=0（预算尽） | 照常（缺失按 retryable） | 执行（只读） | 照常 | 照常 |
 | C3 finalize exit≠0 | — | 执行（只读） | 跳过 | 跳过，状态汇总收尾 |
 | C4 audit FAIL | — | — | 照常（不阻断） | 照常 |
 | C5 某条 DENY/GATE-ERROR | — | — | 丢弃该条，其余照常 | 照常 |
@@ -155,4 +200,6 @@
   适配器 CLI 失败（collect/finalize/gate/audit exit ≠ 0）按各 Step 的出口
   规则跳过后续对应步骤，run 不升级 error、照常收尾。
 - **禁止本 run spawn 任何 subagent / 等待任何事件**（`sessions_yield` /
-  轮询均禁止）——本 run 的全部输入都是磁盘上的既成事实。
+  轮询均禁止）——唯一例外：C2.5 按 respawn CLI 的 respawn-tasks.json 逐字
+  补发（Issue #331 有界重试，最多两轮），等待只允许单 exec `sleep`，
+  禁止事件等待/轮询；本 run 的其余全部输入都是磁盘上的既成事实。
