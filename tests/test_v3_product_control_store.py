@@ -2156,13 +2156,16 @@ def test_product_control_read_allowlist_is_unchanged():
         assert banned_text not in source, banned_text
 
 
-def test_package_imports_exactly_the_two_application_modules():
+def test_package_imports_exactly_the_declared_application_modules():
     package_imports = _imported_modules(
         REPO_ROOT / "trader" / "application" / "__init__.py"
     )
+    # V3-04V3b1 added the additive sidecar-intent issuance module to
+    # the two V3-04A/04B package modules.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
+        "trader.application.sidecar_intent_issuance",
     }
     source = (REPO_ROOT / "trader" / "application" / "__init__.py").read_text(
         encoding="utf-8"

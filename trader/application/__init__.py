@@ -18,6 +18,19 @@ The V3-04B store snapshot adapter in
 ``ProductControlReadPort`` implementation over one explicitly
 supplied isolated V3 ``CandidateStore``; northbound transports (Web
 Console, OpenClaw Console) are later phases.
+
+It also exposes the additive V3-04V3b1 one-step daily-review sidecar
+next-intent issuance boundary in
+``trader.application.sidecar_intent_issuance``: the frozen public
+``IssueSidecarNextIntentRequest`` and
+``SidecarIntentIssuanceResult``/``SidecarIntentIssuanceDisposition``
+values, the narrow ``SidecarIntentIssuancePort`` Protocol over the
+existing strict sidecar repository ``get``/``append_checkpoint``
+semantics, and the one ``SidecarNextIntentIssuanceService`` that mints
+the domain-separated intent operation/idempotency keys and attempts at
+most one exact-next ``INTENT`` append per invocation. The boundary is
+pre-cutover and grants no phase-effect, completion, or production
+authority.
 """
 
 from trader.application.product_control_read import (
@@ -64,6 +77,17 @@ from trader.application.product_control_store import (
     PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA,
     ProductControlStoreSnapshotAdapter,
 )
+from trader.application.sidecar_intent_issuance import (
+    SIDECAR_INTENT_IDEMPOTENCY_KEY_PREFIX,
+    SIDECAR_INTENT_IDEMPOTENCY_KEY_SCHEMA,
+    SIDECAR_INTENT_OPERATION_KEY_PREFIX,
+    SIDECAR_INTENT_OPERATION_KEY_SCHEMA,
+    IssueSidecarNextIntentRequest,
+    SidecarIntentIssuanceDisposition,
+    SidecarIntentIssuancePort,
+    SidecarIntentIssuanceResult,
+    SidecarNextIntentIssuanceService,
+)
 
 __all__ = [
     "PRODUCT_CONTROL_DEFAULT_PAGE_SIZE",
@@ -73,6 +97,10 @@ __all__ = [
     "PRODUCT_CONTROL_READ_CONTRACT_VERSION",
     "PRODUCT_CONTROL_SNAPSHOT_ID_MAX_LENGTH",
     "PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA",
+    "SIDECAR_INTENT_IDEMPOTENCY_KEY_PREFIX",
+    "SIDECAR_INTENT_IDEMPOTENCY_KEY_SCHEMA",
+    "SIDECAR_INTENT_OPERATION_KEY_PREFIX",
+    "SIDECAR_INTENT_OPERATION_KEY_SCHEMA",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "CandidateExplanationRead",
@@ -88,6 +116,7 @@ __all__ = [
     "GetCandidateResponse",
     "GetJobRequest",
     "GetJobResponse",
+    "IssueSidecarNextIntentRequest",
     "JobRead",
     "ListAgentActivityRequest",
     "ListAgentActivityResponse",
@@ -106,4 +135,8 @@ __all__ = [
     "ProductControlSourceError",
     "ProductControlSourceUnavailable",
     "ProductControlStoreSnapshotAdapter",
+    "SidecarIntentIssuanceDisposition",
+    "SidecarIntentIssuancePort",
+    "SidecarIntentIssuanceResult",
+    "SidecarNextIntentIssuanceService",
 ]

@@ -2104,6 +2104,13 @@ def test_product_control_does_not_read_the_sidecar_tables():
         Path(__file__).resolve().parents[1] / "trader" / "application"
     )
     for path in sorted(application_root.glob("*.py")):
+        # V3-04V3b1 added the one authorized sidecar consumer module
+        # (the intent-issuance service) and its additive re-export in
+        # the package initializer; every other application module —
+        # the Product Control read/store boundary this fence was
+        # written for — still must not touch sidecar tables.
+        if path.name in ("__init__.py", "sidecar_intent_issuance.py"):
+            continue
         source = path.read_text(encoding="utf-8")
         assert "sidecar" not in source.lower(), path.name
 
