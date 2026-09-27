@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260906T000458Z-m008",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:5030dfddcbda9fd6ab5b9779c9caca0b1bd4d19844e71f6ce89dc594ab8e7faf",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-get-german-football-news",
+    "evidence-3-bundesliga-com-season-preview",
+    "evidence-4-bundesliga-com-season-preview",
+    "evidence-6-sportsmole-data-analysis"
+  ],
+  "rationale": "Evidence base is adequate for a medium-confidence read. Two items come from Bundesliga.com (official league site, high reliability for roster/season facts), one from a reputable specialist outlet (Get German Football News) with direct match-report sourcing, and the Sportsmole model aggregate is correctly treated as a sanity anchor rather than a primary input. The reasoning chain is coherent: Frankfurt's attacking form (MD1 hat-trick, cup rout) supports home preference, while defensive fragility (3 conceded, 0-7 Brentford, Koch injury doubt) and Augsburg's clean-sheet momentum justify keeping away/draw probabilities substantial (0.55 combined). Limitations are honestly disclosed — only one matchday played, Augsburg's win vs likely-weak Schalke, Koch's pending diagnosis, no xG feed. A contrary case is articulated rather than ignored. The final split (0.45/0.26/0.29) is a modest home tilt relative to the model anchor (0.42/0.26/0.32), within defensible judgment bounds given H2H edge and home advantage. No schema issues, market_id bound, no hindsight leakage detected, no veto triggers. Ranking (home>away>draw) is consistent with the stated probabilities.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:fff8a46e-1631-4e50-9af3-627b9ff0a334",
+    "run_id": "fff8a46e-1631-4e50-9af3-627b9ff0a334",
+    "model": "glm-5.2"
+  }
+}

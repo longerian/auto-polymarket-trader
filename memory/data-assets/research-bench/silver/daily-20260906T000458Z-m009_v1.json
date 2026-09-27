@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m009",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-yahoo-sports-arsenal-vs-chelsea-complete-head-to-head-record",
+      "evidence-2-sports-mole-arsenal-vs-chelsea-preview",
+      "evidence-3-sports-mole-evening-standard-chelsea-team-news",
+      "evidence-4-evening-standard-chelsea-xi-vs-arsenal",
+      "evidence-5-sports-mole-arsenal-vs-chelsea-preview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

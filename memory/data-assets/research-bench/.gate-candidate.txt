@@ -1,1 +1,1 @@
-🧑⚖️ daily-20260906T000458Z-m001 — judge-a:WATCH 0.65 | judge-b:CLEAR 0.78 → human-review (judge_disagreement) | evidence: evidence-0-espn-bbc-sport, evidence-1-espn-footballwhispers, evidence-3-fotmob-yahoo-sports, evidence-7-dimers
+⚠️ daily-20260906T000458Z-m001-t2-c3b094b60ad4：eval pipeline error（保留 retry）
