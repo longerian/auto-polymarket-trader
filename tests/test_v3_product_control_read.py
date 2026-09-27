@@ -1921,11 +1921,13 @@ def test_module_imports_only_allowed_dependencies():
     package_imports = _imported_modules(
         REPO_ROOT / "trader" / "application" / "__init__.py"
     )
-    # V3-04B added exactly one more package module import; the 04A
+    # V3-04B added exactly one more package module import and V3-04V3b1
+    # added the additive sidecar-intent issuance module; the 04A
     # module's own dependency fence above is unchanged.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
+        "trader.application.sidecar_intent_issuance",
     }
 
 
