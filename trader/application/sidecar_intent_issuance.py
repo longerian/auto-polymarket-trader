@@ -50,21 +50,24 @@ prefix and evidence. The two keys use distinct domain separators; no
 secret or raw evidence content appears in any key, ``repr``,
 exception, or outcome.
 
-The frozen :class:`SidecarIntentIssuanceResult` carries one closed
+The frozen :class:`SidecarIntentIssuanceResult` carries the exact
+occurrence id it binds, one closed
 :class:`SidecarIntentIssuanceDisposition`, the exact V3-04V3a
 projection, and — exactly for a proven committed append — the exact
 ``SidecarCheckpointRecord``; direct construction re-derives the
-projector action/prerequisite matrix for the carried cell, so an
-appended result cannot be forged against a non-issuance projection, a
-reconciliation cannot be downgraded into issuance, and a record cannot
-be attached to a foreign phase/kind/boundary (the service additionally
+projector action/prerequisite matrix for the carried cell and proves an
+appended record carries that exact occurrence id, so an appended result
+cannot be forged against a non-issuance projection, a reconciliation
+cannot be downgraded into issuance, and a record cannot be attached to
+a foreign occurrence/phase/kind/boundary (the service additionally
 proves the record's occurrence binding before returning it). Every
 non-appended disposition is a zero-write outcome. Corruption, an
 unavailable store, an unresolvable unknown commit outcome, and an
 absent occurrence remain typed fixed-text failures — never absence,
 success, or a shorter prefix — and exact durable facts win over
 exception classification: a post-failure read that proves the service's
-minted intent committed returns exactly that committed record.
+minted intent committed returns exactly that committed record, even
+when later checkpoints were appended before that read.
 
 The service receives a narrow :class:`SidecarIntentIssuancePort`
 Protocol exposing only the existing strict ``get(occurrence_id)`` and
@@ -199,21 +202,26 @@ class SidecarIntentIssuanceResult:
     """One immutable typed issuance outcome; fail-closed on forging.
 
     ``checkpoint`` is present exactly for the ``appended`` disposition.
-    Direct construction re-derives the projector matrix for the carried
-    projection cell: an appended result must sit on the append-eligible
-    cell (even incomplete prefix, running parent, append action, no
-    prerequisite, ``INTENT`` target) and its record must bind that
-    cell's exact next boundary, phase, and kind; every zero-write
-    disposition must carry the cell the projector rules for it and no
-    checkpoint. The service proves the returned record's occurrence
-    binding on top of these construction proofs.
+    ``occurrence_id`` is the result's explicit identity binding: the
+    reused projection intentionally carries no occurrence identity, so
+    construction itself must prove an appended record binds this exact
+    occurrence. Direct construction re-derives the projector matrix for
+    the carried projection cell: an appended result must sit on the
+    append-eligible cell (even incomplete prefix, running parent, append
+    action, no prerequisite, ``INTENT`` target) and its record must bind
+    that cell's exact next boundary, phase, kind, and occurrence id;
+    every zero-write disposition must carry the cell the projector rules
+    for it and no checkpoint. The service proves the returned record's
+    occurrence binding on top of these construction proofs.
     """
 
+    occurrence_id: str
     disposition: SidecarIntentIssuanceDisposition
     projection: DailyReviewSidecarContinuationProjection
     checkpoint: SidecarCheckpointRecord | None
 
     def __post_init__(self) -> None:
+        _require_text("occurrence_id", self.occurrence_id)
         if type(self.disposition) is not SidecarIntentIssuanceDisposition:
             _reject(
                 "disposition must be a SidecarIntentIssuanceDisposition "
@@ -245,6 +253,11 @@ class SidecarIntentIssuanceResult:
                 _reject(
                     "the appended disposition carries only an INTENT "
                     "checkpoint"
+                )
+            if record.occurrence_id != self.occurrence_id:
+                _reject(
+                    "the appended record must carry the result's exact "
+                    "occurrence id"
                 )
             if record.sequence != self.projection.checkpoint_count + 1:
                 _reject(
@@ -391,6 +404,7 @@ class SidecarNextIntentIssuanceService:
         disposition = _pre_append_disposition(projection)
         if disposition is not None:
             return SidecarIntentIssuanceResult(
+                occurrence_id=request.occurrence_id,
                 disposition=disposition,
                 projection=projection,
                 checkpoint=None,
@@ -419,6 +433,7 @@ class SidecarNextIntentIssuanceService:
         if not _proves_minted_intent(record, minted, request):
             raise SidecarCheckpointConflict(_UNPROVEN_RECORD_TEXT) from None
         return SidecarIntentIssuanceResult(
+            occurrence_id=request.occurrence_id,
             disposition=SidecarIntentIssuanceDisposition.APPENDED,
             projection=projection,
             checkpoint=record,
@@ -433,10 +448,12 @@ class SidecarNextIntentIssuanceService:
         """One strict read-only resolution of the current durable state.
 
         Never a second append: the exact durable facts decide. If the
-        service's minted intent provably committed, its exact record is
-        returned as ``appended``; otherwise the current projection maps
-        to the typed zero-write outcome. Corruption or unavailability
-        of this read propagates as the typed fixed-text failure.
+        service's minted intent provably committed — even when a later
+        owner appended further checkpoints before this read — its exact
+        record is returned as ``appended``; otherwise the current
+        projection maps to the typed zero-write outcome. Corruption or
+        unavailability of this read propagates as the typed fixed-text
+        failure.
         """
 
         current = self._port.get(request.occurrence_id)
@@ -445,16 +462,18 @@ class SidecarNextIntentIssuanceService:
         current_projection = project_daily_review_sidecar_continuation(current)
         if (
             current_projection.checkpoint_count
-            == projection.checkpoint_count + 1
+            >= projection.checkpoint_count + 1
         ):
-            candidate = current.checkpoints[-1]
+            candidate = current.checkpoints[projection.checkpoint_count]
             if _proves_minted_intent(candidate, minted, request):
                 return SidecarIntentIssuanceResult(
+                    occurrence_id=request.occurrence_id,
                     disposition=SidecarIntentIssuanceDisposition.APPENDED,
                     projection=projection,
                     checkpoint=candidate,
                 )
         return SidecarIntentIssuanceResult(
+            occurrence_id=request.occurrence_id,
             disposition=_post_failure_disposition(
                 current_projection, projection.checkpoint_count
             ),

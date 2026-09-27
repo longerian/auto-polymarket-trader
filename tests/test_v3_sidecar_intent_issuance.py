@@ -436,6 +436,49 @@ class _FailingAppendPort(_HookPort):
         raise SidecarStoreError("injected pre-commit failure")
 
 
+class _UncertainCommitThenRivalRowPort(_HookPort):
+    """Delegates the append — it commits — then reports an unknown
+    outcome; before the service's one resolution read, a rival
+    connection appends the following ``COMPLETED`` checkpoint on top of
+    the committed intent.
+    """
+
+    def __init__(self, repository, tmp_path, name: str) -> None:
+        super().__init__(repository)
+        self._tmp_path = tmp_path
+        self._name = name
+
+    def append_checkpoint(
+        self, command: SidecarCheckpointCommand
+    ):
+        self.append_calls += 1
+        self.commands.append(command)
+        self._repository.append_checkpoint(command)
+        raise SidecarStoreError("injected unknown commit outcome")
+
+    def get(self, occurrence_id: str) -> DailyReviewSidecarOccurrence | None:
+        if self.get_calls == 1:
+            rival = _open(self._tmp_path, self._name)
+            try:
+                repo = rival.sidecar_repository()
+                chain = repo.get(occurrence_id).checkpoints
+                phase = SIDECAR_CHECKPOINT_SEQUENCE[len(chain)][0]
+                repo.append_checkpoint(
+                    _repo_command(
+                        phase,
+                        SidecarCheckpointKind.COMPLETED,
+                        key="rival-completed-key",
+                        operation=chain[-1].operation_key,
+                        predecessor=chain[-1].checkpoint_id,
+                        evidence_step="rival-completed",
+                    )
+                )
+            finally:
+                rival.close()
+        self.get_calls += 1
+        return self._repository.get(occurrence_id)
+
+
 def _checkpoint_rows(path: Path) -> list[tuple]:
     conn = sqlite3.connect(str(path))
     try:
@@ -992,6 +1035,87 @@ def test_unknown_outcome_without_commit_reports_the_fence(tmp_path):
         assert _checkpoint_rows(tmp_path / name) == []
 
 
+@pytest.mark.parametrize("prefix", [0, 2, 4, 6])
+def test_uncertain_commit_then_later_row_resolves_to_exact_intent(
+    tmp_path, prefix
+):
+    name = f"uncertain-then-later-{prefix}.db"
+    with _occurrence(tmp_path, name, chain=prefix) as store:
+        repository = store.sidecar_repository()
+        port = _UncertainCommitThenRivalRowPort(repository, tmp_path, name)
+        result = SidecarNextIntentIssuanceService(port).issue_next_intent(
+            _request()
+        )
+        # The committed intent is proven at the exact slot the original
+        # projection selected, even though a later owner's COMPLETED row
+        # advanced the chain head before the resolution read.
+        assert result.disposition is SidecarIntentIssuanceDisposition.APPENDED
+        committed = repository.get("occ-dr-1").checkpoints[prefix]
+        assert result.checkpoint == committed
+        assert result.checkpoint.sequence == prefix + 1
+        assert result.projection.checkpoint_count == prefix
+        head = repository.get("occ-dr-1").checkpoints[-1]
+        assert head.kind is SidecarCheckpointKind.COMPLETED
+        assert head is not result.checkpoint
+        assert port.append_calls == 1
+        assert port.get_calls == 2
+        assert len(_checkpoint_rows(tmp_path / name)) == prefix + 2
+
+
+def test_foreign_intent_then_later_row_is_not_the_service_commit(tmp_path):
+    name = "foreign-then-later.db"
+    with _occurrence(tmp_path, name) as store:
+        rival = _open(tmp_path, name)
+
+        def land_foreign_intent_then_completion() -> None:
+            repo = rival.sidecar_repository()
+            # Same phase, kind, evidence, attempt, token, and occurrence
+            # time as the service's minted command — only the identity
+            # keys are foreign.
+            foreign = repo.append_checkpoint(
+                _repo_command(
+                    SidecarPhase.PREPARE,
+                    SidecarCheckpointKind.INTENT,
+                    key="foreign-key",
+                    operation="foreign-op",
+                    predecessor=None,
+                    evidence_step="service-intent",
+                )
+            )
+            repo.append_checkpoint(
+                _repo_command(
+                    SidecarPhase.PREPARE,
+                    SidecarCheckpointKind.COMPLETED,
+                    key="foreign-completed-key",
+                    operation="foreign-op",
+                    predecessor=foreign.checkpoint_id,
+                    evidence_step="service-intent",
+                )
+            )
+
+        try:
+            port = _HookPort(
+                store.sidecar_repository(),
+                before_append=land_foreign_intent_then_completion,
+            )
+            result = SidecarNextIntentIssuanceService(port).issue_next_intent(
+                _request()
+            )
+            assert (
+                result.disposition
+                is SidecarIntentIssuanceDisposition.CURRENT_STATE_CHANGED
+            )
+            assert result.checkpoint is None
+            assert result.projection.checkpoint_count == 2
+            assert port.append_calls == 1
+            assert port.get_calls == 2
+            rows = _checkpoint_rows(tmp_path / name)
+            assert len(rows) == 2
+            assert rows[0][3] == "foreign-key"
+        finally:
+            rival.close()
+
+
 # -- genuine two-connection races -------------------------------------------
 
 
@@ -1286,6 +1410,7 @@ def test_result_direct_construction_matrix(tmp_path):
 
         # A valid appended pair constructs.
         assert SidecarIntentIssuanceResult(
+            occurrence_id="occ-dr-1",
             disposition=SidecarIntentIssuanceDisposition.APPENDED,
             projection=running_prefix0,
             checkpoint=record,
@@ -1294,6 +1419,7 @@ def test_result_direct_construction_matrix(tmp_path):
         # Forgery matrix: every mismatch rejects with fixed text.
         with pytest.raises(ValueError, match="exactly one checkpoint record"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition=SidecarIntentIssuanceDisposition.APPENDED,
                 projection=running_prefix0,
                 checkpoint=None,
@@ -1302,12 +1428,14 @@ def test_result_direct_construction_matrix(tmp_path):
         assert after.checkpoint_count == 1
         with pytest.raises(ValueError, match="append-eligible"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition=SidecarIntentIssuanceDisposition.APPENDED,
                 projection=after,
                 checkpoint=record,
             )
         with pytest.raises(ValueError, match="only the appended disposition"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition=(
                     SidecarIntentIssuanceDisposition.RECONCILIATION_REQUIRED
                 ),
@@ -1316,12 +1444,14 @@ def test_result_direct_construction_matrix(tmp_path):
             )
         with pytest.raises(ValueError, match="intent-only"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition=SidecarIntentIssuanceDisposition.RECONCILIATION_REQUIRED,
                 projection=running_prefix0,
                 checkpoint=None,
             )
         with pytest.raises(ValueError, match="member"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition="appended",
                 projection=running_prefix0,
                 checkpoint=None,
@@ -1331,12 +1461,14 @@ def test_result_direct_construction_matrix(tmp_path):
         failed_even = _projection_for(store)
         assert failed_even.parent_status is JobStatus.FAILED
         assert SidecarIntentIssuanceResult(
+            occurrence_id="occ-dr-1",
             disposition=SidecarIntentIssuanceDisposition.TERMINAL_INCOMPLETE,
             projection=failed_even,
             checkpoint=None,
         )
         with pytest.raises(ValueError, match="ownership-pending"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition=(
                     SidecarIntentIssuanceDisposition.RUNNING_OWNERSHIP_REQUIRED
                 ),
@@ -1345,6 +1477,7 @@ def test_result_direct_construction_matrix(tmp_path):
             )
         with pytest.raises(ValueError, match="append-eligible current"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition=(
                     SidecarIntentIssuanceDisposition.OWNERSHIP_OR_TIME_FENCE_REJECTED
                 ),
@@ -1358,6 +1491,7 @@ def test_result_direct_construction_matrix(tmp_path):
         scheduled = _projection_for(store)
         assert scheduled.parent_status is JobStatus.SCHEDULED
         assert SidecarIntentIssuanceResult(
+            occurrence_id="occ-dr-1",
             disposition=(
                 SidecarIntentIssuanceDisposition.RUNNING_OWNERSHIP_REQUIRED
             ),
@@ -1370,6 +1504,7 @@ def test_result_chain_complete_requires_the_complete_chain(tmp_path):
     with _occurrence(tmp_path, "matrix-8.db", chain=8) as store:
         complete = _projection_for(store)
         assert SidecarIntentIssuanceResult(
+            occurrence_id="occ-dr-1",
             disposition=SidecarIntentIssuanceDisposition.CHAIN_COMPLETE,
             projection=complete,
             checkpoint=None,
@@ -1379,6 +1514,7 @@ def test_result_chain_complete_requires_the_complete_chain(tmp_path):
     ):
         complete_failed = _projection_for(store)
         assert SidecarIntentIssuanceResult(
+            occurrence_id="occ-dr-1",
             disposition=SidecarIntentIssuanceDisposition.CHAIN_COMPLETE,
             projection=complete_failed,
             checkpoint=None,
@@ -1387,6 +1523,7 @@ def test_result_chain_complete_requires_the_complete_chain(tmp_path):
         incomplete = _projection_for(store)
         with pytest.raises(ValueError, match="complete checkpoint"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition=SidecarIntentIssuanceDisposition.CHAIN_COMPLETE,
                 projection=incomplete,
                 checkpoint=None,
@@ -1407,16 +1544,95 @@ def test_result_rejects_foreign_boundary_records(tmp_path):
         # result, and a post-append projection is not issuance-eligible.
         with pytest.raises(ValueError, match="exact next boundary"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition=SidecarIntentIssuanceDisposition.APPENDED,
                 projection=prefix2,
                 checkpoint=repository.get("occ-dr-1").checkpoints[0],
             )
         with pytest.raises(ValueError, match="append-eligible"):
             SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
                 disposition=SidecarIntentIssuanceDisposition.APPENDED,
                 projection=_projection_for(store),
                 checkpoint=spawn_intent,
             )
+
+
+def test_result_binds_occurrence_identity_and_rejects_cross_occurrence_forgery(
+    tmp_path,
+):
+    with _occurrence(tmp_path, "cross-occurrence.db") as store:
+        repository = store.sidecar_repository()
+        second_job = _sidecar_job(job_id="job-dr-2", occurrence_id="occ-dr-2")
+        store.job_repository().create(second_job)
+        store.sidecar_repository().register(second_job)
+        _running_owner(store, "job-dr-2")
+        prefix0 = _projection_for(store)
+        # The projection deliberately carries no occurrence identity, so
+        # a same-boundary record from another occurrence is invisible to
+        # every other construction check.
+        rival = SidecarNextIntentIssuanceService(repository).issue_next_intent(
+            _request(occurrence_id="occ-dr-2")
+        )
+        foreign_record = rival.checkpoint
+        assert foreign_record.occurrence_id == "occ-dr-2"
+        assert foreign_record.sequence == 1
+        assert foreign_record.phase is SidecarPhase.PREPARE
+        assert foreign_record.kind is SidecarCheckpointKind.INTENT
+
+        result = SidecarNextIntentIssuanceService(repository).issue_next_intent(
+            _request()
+        )
+        assert result.disposition is SidecarIntentIssuanceDisposition.APPENDED
+        assert result.occurrence_id == "occ-dr-1"
+        assert result.checkpoint.occurrence_id == "occ-dr-1"
+        names = [field.name for field in dataclasses.fields(result)]
+        assert names == [
+            "occurrence_id",
+            "disposition",
+            "projection",
+            "checkpoint",
+        ]
+        assert repr(result).startswith("SidecarIntentIssuanceResult(")
+        with pytest.raises((FrozenInstanceError, AttributeError, TypeError)):
+            result.occurrence_id = "occ-dr-2"
+
+        assert SidecarIntentIssuanceResult(
+            occurrence_id="occ-dr-1",
+            disposition=SidecarIntentIssuanceDisposition.APPENDED,
+            projection=prefix0,
+            checkpoint=result.checkpoint,
+        )
+        with pytest.raises(ValueError, match="exact occurrence"):
+            SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-1",
+                disposition=SidecarIntentIssuanceDisposition.APPENDED,
+                projection=prefix0,
+                checkpoint=foreign_record,
+            )
+        with pytest.raises(ValueError, match="exact occurrence"):
+            SidecarIntentIssuanceResult(
+                occurrence_id="occ-dr-2",
+                disposition=SidecarIntentIssuanceDisposition.APPENDED,
+                projection=prefix0,
+                checkpoint=result.checkpoint,
+            )
+        for malformed in (
+            _StrSub("occ-dr-1"),
+            "",
+            "   ",
+            "x" * 257,
+            123,
+        ):
+            with pytest.raises(ValueError, match="bounded non-empty text"):
+                SidecarIntentIssuanceResult(
+                    occurrence_id=malformed,
+                    disposition=(
+                        SidecarIntentIssuanceDisposition.OWNERSHIP_OR_TIME_FENCE_REJECTED
+                    ),
+                    projection=prefix0,
+                    checkpoint=None,
+                )
 
 
 # -- closed source and import surface ---------------------------------------
