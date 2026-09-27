@@ -7,6 +7,24 @@ Date: 2026-09-27
 Baseline: `d9fdafc362ce18bec313eedc984206aac497509a` (PR #330 merged to
 `v3`; all required self-hosted checks green)
 
+Codex implementation review record (2026-09-27): **PASS** at reviewed
+implementation head `086fade9`. The first implementation was rejected on two
+blocking findings: commit-uncertainty resolution inspected only a one-row
+advance and could miss its proven intent after a later completion, and the
+result DTO lacked occurrence identity so direct construction could attach a
+same-boundary record from another occurrence. Codex amended the output contract
+with the minimal explicit occurrence binding in `b3393896`; Claude Code fixed
+both findings in `086fade9` and added adversarial tests across all four even
+prefixes plus the cross-occurrence forgery. Codex independently reviewed the
+exact implementation diff and reproduced: focused issuance 113 passed; all V3
+3905 passed / 10 skipped; packaging 7 passed; Windows-compatible
+characterization 15 passed; fixture-only Agent smoke 5/5; changed-file Ruff and
+diff check clean. The Windows full suite reached 6343 passed / 15 skipped with
+16 pre-existing platform-only failures (`fcntl`, path separators/temp-path
+spelling, and CRLF-derived hashes), none in this PR's modules; the required
+self-hosted Linux checks remain the merge authority. Fixture smoke is harness
+evidence only, not production trajectory proof.
+
 Branch: `codex/v3-04v3b1-sidecar-intent-issuance`; one PR targeting
 **v3 only**
 
