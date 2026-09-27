@@ -15,7 +15,12 @@ import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from scripts.respawn_missing_judges import load_journal, main, plan_respawns
+from scripts.respawn_missing_judges import (
+    confirm_emitted,
+    load_journal,
+    main,
+    plan_respawns,
+)
 
 
 def _plan(case_ids, with_spawn_text=True):
@@ -126,7 +131,7 @@ def test_missing_auto_respawn_emits_verbatim_task(tmp_path):
     assert t["spawn_task_text"] == "SPAWN-TASK-VERBATIM::judge-b::payload"
     assert t["attempt"] == 1
     events = load_journal(journal)
-    assert [e["event"] for e in events] == ["respawn-emitted"]
+    assert [e["event"] for e in events] == ["respawn-planned"]
     assert events[0]["case_id"] == "case-1" and events[0]["judge_id"] == "judge-b"
 
 
@@ -152,7 +157,7 @@ def test_nothing_missing_no_respawn(tmp_path):
     assert missing == ["case-1/judge-b"]
     assert len(tasks) == 1
     assert not journal.exists() or all(
-        e["event"] == "respawn-emitted" for e in load_journal(journal)
+        e["event"] == "respawn-planned" for e in load_journal(journal)
     )
     # real full-coverage case: rewrite judge-b with a valid transcript
     _write_transcript(jb, "9e30ebb1-541a-4334-a74f-561b83cf0ea1", "case-1")
@@ -229,9 +234,15 @@ def test_bounded_retry_then_fail_closed(tmp_path):
 
 
 def test_journal_idempotent_dedup_same_attempt(tmp_path):
+    """Re-planning the same attempt never double-counts (P2-2 / P3-4).
+
+    A crashed orchestrator may have journaled an attempt-1 plan but never
+    spawned. The next invocation re-reads the journal, dedups the SAME
+    attempt number, and only emits attempt 2 when the budget allows — never
+    a duplicate attempt-1 event.
+    """
     plan_path, root, journal, since = _bench(tmp_path, ["case-1"])
-    # simulate a prior journal with attempt 1 already recorded (e.g. crashed
-    # run appended but orchestrator never spawned); rebuild identical state
+    # first invocation: plans attempt 1 for both judges
     plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
@@ -239,17 +250,10 @@ def test_journal_idempotent_dedup_same_attempt(tmp_path):
         max_attempts=2,
         since=since,
     )
-    n_events_after_first = len(load_journal(journal))
-    # reconstruct: run again but pretend collect unchanged and journal reset
-    # to only the first event → dedup check via _has_event
     events = load_journal(journal)
-    assert n_events_after_first == 2
-    # same-attempt duplicate protection: re-run with journal reset to only
-    # the first events → attempt-1 events not duplicated; each judge emits
-    # exactly one attempt-2 event
-    journal.write_text(
-        "\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8"
-    )
+    assert len(events) == 2  # one respawn-planned per judge, attempt 1
+    # second invocation with the journal intact: same-attempt dedup applies,
+    # so each judge gets exactly one attempt-2 event (second-round emit)
     plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
@@ -258,7 +262,7 @@ def test_journal_idempotent_dedup_same_attempt(tmp_path):
         since=since,
     )
     evs = load_journal(journal)
-    attempts = sorted(e["attempt"] for e in evs if e["event"] == "respawn-emitted")
+    attempts = sorted(e["attempt"] for e in evs if e["event"] == "respawn-planned")
     assert attempts == [1, 1, 2, 2]
 
 
@@ -351,3 +355,150 @@ def test_new_plan_resets_retry_budget(tmp_path):
     assert len(tasks) == 2
     assert exhausted == []
     assert all(t["attempt"] == 1 for t in tasks)
+
+
+def test_corrupt_journal_line_counts_as_attempt(tmp_path, capsys):
+    """P2-1: unparsable journal lines fail CLOSED — printed as PROBLEM and
+    conservatively counted toward the pair's prior budget (never skipped)."""
+    plan_path, root, journal, since = _bench(tmp_path, ["case-1"])
+    # pre-existing plan: one valid attempt-1 event for case-1/judge-a, one
+    # corrupt line whose key is still extractable (attributed to judge-b),
+    # and one corrupt line with NO recoverable key (counts for all pairs)
+    plan_sha = __import__("hashlib").sha256(plan_path.read_bytes()).hexdigest()
+    k12 = f"{plan_sha[:12]}"
+    valid = json.dumps(
+        {
+            "key": f"{k12}/case-1/judge-a",
+            "event": "respawn-planned",
+            "attempt": 1,
+        }
+    )
+    corrupt_keyed = f'{{"key": "{k12}/case-1/judge-b", "event": "respawn-pla'
+    corrupt_keyless = "{ this is not json at all"
+    journal.write_text(
+        "\n".join([valid, corrupt_keyed, corrupt_keyless]) + "\n",
+        encoding="utf-8",
+    )
+    tasks, exhausted, _ = plan_respawns(
+        plan_path=plan_path,
+        sessions_root=root,
+        journal_path=journal,
+        max_attempts=2,
+        since=since,
+    )
+    # judge-a prior = 1 (valid) + 1 (keyless corrupt) = 2 → exhausted
+    # judge-b prior = 1 (keyed corrupt) + 1 (keyless corrupt) = 2 → exhausted
+    assert tasks == []
+    assert {e["reason"] for e in exhausted} == {"max-respawn-exhausted"}
+    out = capsys.readouterr().out
+    assert out.count("PROBLEM: unparsable journal line") == 2
+
+
+def test_corrupt_journal_keyed_line_only_affects_its_pair(tmp_path):
+    """P2-1: a corrupt line with a recoverable key is attributed ONLY to that
+    pair — other pairs' budgets are untouched."""
+    plan_path, root, journal, since = _bench(tmp_path, ["case-1"])
+    plan_sha = __import__("hashlib").sha256(plan_path.read_bytes()).hexdigest()
+    corrupt_keyed = (
+        f'{{"key": "{plan_sha[:12]}/case-1/judge-a", "event": "respawn-pla'
+    )
+    journal.write_text(corrupt_keyed + "\n", encoding="utf-8")
+    tasks, exhausted, _ = plan_respawns(
+        plan_path=plan_path,
+        sessions_root=root,
+        journal_path=journal,
+        max_attempts=2,
+        since=since,
+    )
+    by_pair = {(t["case_id"], t["judge_id"]): t["attempt"] for t in tasks}
+    # judge-a: prior 1 (corrupt) → attempt 2; judge-b: prior 0 → attempt 1
+    assert by_pair == {("case-1", "judge-a"): 2, ("case-1", "judge-b"): 1}
+
+
+def test_confirm_emitted_idempotent_after_spawn(tmp_path):
+    """P2-2: respawn-planned is written at plan time; --confirm-emitted
+    (confirm_emitted) idempotently journals actual spawn completion as a
+    separate respawn-emitted event — one per task, no duplicates on rerun."""
+    plan_path, root, journal, since = _bench(tmp_path, ["case-1"])
+    tasks, _, _ = plan_respawns(
+        plan_path=plan_path,
+        sessions_root=root,
+        journal_path=journal,
+        max_attempts=2,
+        since=since,
+    )
+    assert len(tasks) == 2
+    tasks_out = tmp_path / "respawn-tasks.json"
+    tasks_out.write_text(json.dumps(tasks), encoding="utf-8")
+    rc = confirm_emitted(journal, tasks_out, plan_path)
+    assert rc == 0
+    evs = load_journal(journal)
+    emitted = [e for e in evs if e["event"] == "respawn-emitted"]
+    planned = [e for e in evs if e["event"] == "respawn-planned"]
+    assert len(emitted) == 2 and len(planned) == 2
+    assert {e["attempt"] for e in emitted} == {1}
+    # rerun → fully idempotent, no new events
+    rc2 = confirm_emitted(journal, tasks_out, plan_path)
+    assert rc2 == 0
+    assert (
+        len([e for e in load_journal(journal) if e["event"] == "respawn-emitted"])
+        == 2
+    )
+    # confirmation never adds budget: attempts still counted from planned only
+    tasks2, exhausted2, _ = plan_respawns(
+        plan_path=plan_path,
+        sessions_root=root,
+        journal_path=journal,
+        max_attempts=2,
+        since=since,
+    )
+    assert [t["attempt"] for t in tasks2] == [2, 2]
+    assert exhausted2 == []
+
+
+def test_case_id_containing_slash_attributes_judge_id_safely(tmp_path):
+    """P3-1: case_id may contain '/'; rsplit attributes the LAST segment as
+    judge_id so journal budget attribution stays per-(case, judge)."""
+    plan = _plan(["league/2026/match-7"])
+    plan_path = tmp_path / "judge-plan.json"
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+    old = time.time() - 3600
+    os.utime(plan_path, (old, old))
+    root = tmp_path / "agents"
+    journal = tmp_path / "respawn-journal.jsonl"
+    tasks, exhausted, missing = plan_respawns(
+        plan_path=plan_path,
+        sessions_root=root,
+        journal_path=journal,
+        max_attempts=2,
+        since=datetime.now(UTC) - timedelta(hours=2),
+    )
+    assert missing == [
+        "league/2026/match-7/judge-a",
+        "league/2026/match-7/judge-b",
+    ]
+    by_pair = {(t["case_id"], t["judge_id"]) for t in tasks}
+    assert by_pair == {
+        ("league/2026/match-7", "judge-a"),
+        ("league/2026/match-7", "judge-b"),
+    }
+
+
+def test_agent_id_fallback_matches_prepare_construction(tmp_path):
+    """P3-2: when plan lacks agent_ids, respawn falls back to the bare
+    judge_id — the SAME construction as prepare_dual_judge.py's top-level
+    ``agent_ids.get(jid, jid)`` — not "polymarket-{judge_id}"."""
+    plan_path, root, journal, since = _bench(tmp_path, ["case-1"])
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    del plan["agent_ids"]
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+    old = time.time() - 3600
+    os.utime(plan_path, (old, old))
+    tasks, _, _ = plan_respawns(
+        plan_path=plan_path,
+        sessions_root=root,
+        journal_path=journal,
+        max_attempts=2,
+        since=since,
+    )
+    assert {t["agent_id"] for t in tasks} == {"judge-a", "judge-b"}

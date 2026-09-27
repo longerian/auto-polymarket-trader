@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -50,18 +51,39 @@ def _journal_key(plan_sha256: str, case_id: str, judge_id: str) -> str:
 
 
 def load_journal(journal_path: Path) -> list[dict]:
+    """Load journal events, failing CLOSED on corruption (P2-1, #331 review).
+
+    An unparsable line is never silently skipped: it prints a PROBLEM line
+    to stdout and is counted as a conservative synthetic ``respawn-planned``
+    attempt. If the corrupt line's ``key`` is still extractable, the attempt
+    is attributed to that (plan, case, judge) pair; otherwise it carries
+    ``key=None`` and counts toward EVERY pair's budget — conservative in the
+    fail-closed direction (budget may be consumed early, never exceeded).
+    """
     if not journal_path.is_file():
         return []
     events = []
-    for line in journal_path.read_text(encoding="utf-8").splitlines():
+    for lineno, line in enumerate(
+        journal_path.read_text(encoding="utf-8").splitlines(), start=1
+    ):
         line = line.strip()
         if not line:
             continue
         try:
             events.append(json.loads(line))
         except json.JSONDecodeError:
-            # corrupt line: skip (journal must never break the pipeline)
-            continue
+            print(
+                f"PROBLEM: unparsable journal line {lineno} in {journal_path}; "
+                "counted conservatively as one planned respawn attempt"
+            )
+            m = re.search(r'"key"\s*:\s*"([^"]+)"', line)
+            events.append(
+                {
+                    "key": m.group(1) if m else None,
+                    "event": "respawn-planned",
+                    "corrupt": True,
+                }
+            )
     return events
 
 
@@ -79,6 +101,21 @@ def append_event(journal_path: Path, event: dict) -> None:
     journal_path.parent.mkdir(parents=True, exist_ok=True)
     with journal_path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+
+def _prior_attempts(events: list[dict], key: str) -> int:
+    """Planned-attempt count for a pair key (P2-2 semantics).
+
+    Counts every ``respawn-planned`` event for this key, PLUS corrupt-line
+    synthetic attempts whose key could not be recovered (key is None) — they
+    count toward every pair's budget as a fail-closed conservative measure.
+    """
+    return sum(
+        1
+        for e in events
+        if e.get("event") == "respawn-planned"
+        and (e.get("key") == key or e.get("key") is None and e.get("corrupt"))
+    )
 
 
 def _spawn_text_for(plan: dict, case_id: str, judge_id: str) -> str | None:
@@ -115,17 +152,26 @@ def plan_respawns(
         plan_path, sessions_root, since, include_topic=include_topic
     )
 
+    # Race-safety note (P3-3, #331 review; accepted-by-review, documented):
+    # the collect() "missing" detection below may observe a judge transcript
+    # mid-write (half-written JSONL). That is benign here: (a) collect dedups
+    # sessions latest-mtime-wins, so a completed rewrite supersedes the
+    # half-written snapshot on re-collection; (b) this planner is idempotent
+    # per (key, event, attempt) — a spurious extra emission caused by a
+    # half-written transcript still consumes one bounded attempt and the
+    # fail-closed journal prevents unbounded retry; (c) actual spawn
+    # confirmation is recorded separately via --confirm-emitted, so a planned
+    # attempt is never confused with a spawned one.
     events = load_journal(journal_path)
     tasks = []
     exhausted = []
     for pair in sorted(missing):
-        case_id, judge_id = pair.split("/", 1)
+        # rsplit not split (P3-1): case_id may itself contain '/' (paths,
+        # composite ids) while judge_id never does; taking the LAST '/'
+        # segment as judge_id keeps attribution safe either way.
+        case_id, judge_id = pair.rsplit("/", 1)
         key = _journal_key(plan_sha256, case_id, judge_id)
-        prior = sum(
-            1
-            for e in events
-            if e.get("key") == key and e.get("event") == "respawn-emitted"
-        )
+        prior = _prior_attempts(events, key)
         if prior < max_attempts:
             task_text = _spawn_text_for(plan, case_id, judge_id)
             if not task_text:
@@ -153,12 +199,17 @@ def plan_respawns(
                 )
                 continue
             attempt = prior + 1
-            if not _has_event(events, key, "respawn-emitted", attempt):
+            if not _has_event(events, key, "respawn-planned", attempt):
+                # P2-2 semantics: this event is written at PLAN time (before
+                # the orchestrator actually spawns). Actual spawn completion
+                # is confirmed separately and idempotently via the CLI
+                # ``--confirm-emitted`` step, which appends a
+                # ``respawn-emitted`` event for the same attempt.
                 append_event(
                     journal_path,
                     {
                         "key": key,
-                        "event": "respawn-emitted",
+                        "event": "respawn-planned",
                         "plan_sha256": plan_sha256,
                         "case_id": case_id,
                         "judge_id": judge_id,
@@ -168,15 +219,18 @@ def plan_respawns(
                     },
                 )
                 events.append(
-                    {"key": key, "event": "respawn-emitted", "attempt": attempt}
+                    {"key": key, "event": "respawn-planned", "attempt": attempt}
                 )
             tasks.append(
                 {
                     "case_id": case_id,
                     "judge_id": judge_id,
-                    "agent_id": plan.get("agent_ids", {}).get(
-                        judge_id, f"polymarket-{judge_id}"
-                    ),
+                    # P3-2: fallback must match prepare_dual_judge.py's
+                    # top-level ``agent_ids`` construction
+                    # (``agent_ids.get(jid, jid)`` — plain judge_id, NOT
+                    # "polymarket-{judge_id}") so respawn and Run 1 spawn
+                    # target the same agent id either way.
+                    "agent_id": plan.get("agent_ids", {}).get(judge_id, judge_id),
                     "spawn_task_text": task_text,
                     "attempt": attempt,
                     "respawn": True,
@@ -207,6 +261,56 @@ def plan_respawns(
     return tasks, exhausted, missing
 
 
+def confirm_emitted(
+    journal_path: Path,
+    tasks_path: Path,
+    plan_path: Path,
+    now: datetime | None = None,
+) -> int:
+    """P2-2: idempotently confirm that planned respawns were actually spawned.
+
+    Called by the orchestrator (CLI ``--confirm-emitted``) AFTER every
+    sessions_spawn relay of respawn-tasks.json entries. For each task whose
+    (key, "respawn-emitted", attempt) is not already journaled, append one
+    ``respawn-emitted`` event. Re-running is a no-op (dedup per
+    (key, event, attempt)).
+    """
+    now = now or datetime.now(UTC)
+    if not tasks_path.is_file():
+        print(f"CONFIRM: tasks file missing: {tasks_path}", file=sys.stderr)
+        return 2
+    if not plan_path.is_file():
+        print(f"PLAN-MISSING: {plan_path}", file=sys.stderr)
+        return 2
+    plan_sha = hashlib.sha256(plan_path.read_bytes()).hexdigest()
+    tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
+    events = load_journal(journal_path)
+    confirmed = 0
+    for t in tasks:
+        key = _journal_key(plan_sha, t["case_id"], t["judge_id"])
+        attempt = t.get("attempt")
+        if _has_event(events, key, "respawn-emitted", attempt):
+            continue
+        append_event(
+            journal_path,
+            {
+                "key": key,
+                "event": "respawn-emitted",
+                "plan_sha256": plan_sha,
+                "case_id": t["case_id"],
+                "judge_id": t["judge_id"],
+                "attempt": attempt,
+                "ts": now.isoformat(),
+            },
+        )
+        events.append(
+            {"key": key, "event": "respawn-emitted", "attempt": attempt}
+        )
+        confirmed += 1
+    print(f"CONFIRM: emitted-confirmed={confirmed} total={len(tasks)}")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument(
@@ -234,7 +338,19 @@ def main(argv=None):
         "--since", type=str, default=None, help="ISO datetime; default: plan mtime"
     )
     ap.add_argument("--include-topic", action="store_true")
+    ap.add_argument(
+        "--confirm-emitted",
+        action="store_true",
+        help=(
+            "post-spawn confirmation mode: idempotently journal one "
+            "respawn-emitted event per entry of --tasks-out "
+            "(run by the orchestrator after sessions_spawn relays)"
+        ),
+    )
     args = ap.parse_args(argv)
+
+    if args.confirm_emitted:
+        return confirm_emitted(args.journal, args.tasks_out, args.plan)
 
     plan_path: Path = args.plan
     if not plan_path.is_file():

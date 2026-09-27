@@ -82,8 +82,17 @@
     任务以 `sessions_spawn` 补发（`agentId` 取条目的 agent_id、`mode:"run"`，
     task 正文 = 条目的 `spawn_task_text` **逐字复制，禁止拼装/摘要/截断/
     改写/重新生成**——与 Run 1 b2 契约同源；禁止 attachments 参数）。
-  - 补发全部发出后**有界等待**：等待约 15 分钟（例如单 exec `sleep 900`，
-    不等任何事件、不轮询 sessions_yield），随后**单命令重跑一次 C2 的
+  - 补发全部发出后，**逐条核对 sessions_spawn 均已成功发出**，随后单命令运行
+    respawn CLI 的确认子命令（同一 --plan，另加 `--confirm-emitted`，幂等）：
+    .venv/bin/python scripts/respawn_missing_judges.py --plan data/research-bench/judge-plan.json --confirm-emitted
+    ——它按 respawn-tasks.json 逐条补写 `respawn-emitted` journal 事件，确认
+    实际 spawn 已完成（区别于规划期写入的 `respawn-planned`）；重复运行
+    不会重复计数。若某条 spawn 失败，不得运行确认子命令覆盖该条，如实
+    记入状态汇总。
+  - 确认完成后进入**有界等待**：等待约 15 分钟（例如单 exec `sleep 900`，
+    该 exec **必须显式设置 timeout 预算 ≥960s（如 1000s）**，避免默认超时
+    截断有界等待——与 #322 prompt 硬化先例一致；不等任何事件、不轮询
+    sessions_yield），随后**单命令重跑一次 C2 的
     collect CLI（同一命令、同一输出文件）**，再单命令重跑一次本步 respawn
     CLI——若仍 missing 且预算未尽，只允许再补发一轮、再等待一轮，此后无论
     结果如何照常进入 C3（总等待硬上限 45 分钟，超限立即停止等待进 C3）。
