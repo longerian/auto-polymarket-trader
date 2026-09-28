@@ -31,6 +31,20 @@ the domain-separated intent operation/idempotency keys and attempts at
 most one exact-next ``INTENT`` append per invocation. The boundary is
 pre-cutover and grants no phase-effect, completion, or production
 authority.
+
+It also exposes the additive V3-04V3b2a read-only collect phase-effect
+proof foundation in ``trader.application.sidecar_collect_effect_proof``:
+the frozen public ``VerifySidecarCollectEffectRequest``, the derived
+``SidecarCollectPublicationFact``/``SidecarCollectReceiptFact``/
+``SidecarPhaseEffectProof`` values minted only through the
+module-private verifier capability, the typed fixed-secret-safe
+``SidecarPhaseEffectProofRejection``, the narrow read-only
+``SidecarPhaseEffectProofSource`` Protocol over the strict occurrence,
+C2a receipt, and C2b publication reads, and the one deterministic
+``SidecarCollectPublicationVerifier``. A proof asserts only that every
+output of every C2a receipt named by one exact persisted COLLECT INTENT
+has an exact C2b COMMITTED publication fact; it grants no completion,
+global-completeness, run-health, or production authority.
 """
 
 from trader.application.product_control_read import (
@@ -77,6 +91,22 @@ from trader.application.product_control_store import (
     PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA,
     ProductControlStoreSnapshotAdapter,
 )
+from trader.application.sidecar_collect_effect_proof import (
+    SIDECAR_COLLECT_COMMIT_DIGEST_SCHEMA,
+    SIDECAR_COLLECT_PROOF_FINGERPRINT_SCHEMA,
+    SIDECAR_COLLECT_PROOF_ID_SCHEMA,
+    SIDECAR_COLLECT_PUBLICATION_VERIFIER_VERSION,
+    SIDECAR_PHASE_EFFECT_PROOF_CONTRACT_VERSION,
+    SIDECAR_PHASE_EFFECT_PROOF_ID_PREFIX,
+    SidecarCollectPublicationFact,
+    SidecarCollectPublicationVerifier,
+    SidecarCollectReceiptFact,
+    SidecarPhaseEffectProof,
+    SidecarPhaseEffectProofRejection,
+    SidecarPhaseEffectProofSource,
+    SidecarPhaseEffectVerifierIdentity,
+    VerifySidecarCollectEffectRequest,
+)
 from trader.application.sidecar_intent_issuance import (
     SIDECAR_INTENT_IDEMPOTENCY_KEY_PREFIX,
     SIDECAR_INTENT_IDEMPOTENCY_KEY_SCHEMA,
@@ -97,10 +127,16 @@ __all__ = [
     "PRODUCT_CONTROL_READ_CONTRACT_VERSION",
     "PRODUCT_CONTROL_SNAPSHOT_ID_MAX_LENGTH",
     "PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA",
+    "SIDECAR_COLLECT_COMMIT_DIGEST_SCHEMA",
+    "SIDECAR_COLLECT_PROOF_FINGERPRINT_SCHEMA",
+    "SIDECAR_COLLECT_PROOF_ID_SCHEMA",
+    "SIDECAR_COLLECT_PUBLICATION_VERIFIER_VERSION",
     "SIDECAR_INTENT_IDEMPOTENCY_KEY_PREFIX",
     "SIDECAR_INTENT_IDEMPOTENCY_KEY_SCHEMA",
     "SIDECAR_INTENT_OPERATION_KEY_PREFIX",
     "SIDECAR_INTENT_OPERATION_KEY_SCHEMA",
+    "SIDECAR_PHASE_EFFECT_PROOF_CONTRACT_VERSION",
+    "SIDECAR_PHASE_EFFECT_PROOF_ID_PREFIX",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "CandidateExplanationRead",
@@ -135,8 +171,16 @@ __all__ = [
     "ProductControlSourceError",
     "ProductControlSourceUnavailable",
     "ProductControlStoreSnapshotAdapter",
+    "SidecarCollectPublicationFact",
+    "SidecarCollectPublicationVerifier",
+    "SidecarCollectReceiptFact",
     "SidecarIntentIssuanceDisposition",
     "SidecarIntentIssuancePort",
     "SidecarIntentIssuanceResult",
     "SidecarNextIntentIssuanceService",
+    "SidecarPhaseEffectProof",
+    "SidecarPhaseEffectProofRejection",
+    "SidecarPhaseEffectProofSource",
+    "SidecarPhaseEffectVerifierIdentity",
+    "VerifySidecarCollectEffectRequest",
 ]
