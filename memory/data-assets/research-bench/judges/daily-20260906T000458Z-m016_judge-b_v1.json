@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260906T000458Z-m016",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-sportskeeda-match-preview",
+    "evidence-1-sportskeeda-match-preview",
+    "evidence-3-the-stats-zone-preview"
+  ],
+  "rationale": "The research is internally coherent and appropriately calibrated. Evidence is drawn from mainstream, cross-verifiable match previews (Sportskeeda, The Stats Zone) published one day before cutoff, covering both teams' early-season form, head-to-head context, and injury situations. Reasoning quality is above baseline: the assessment explicitly acknowledges the tiny 2-round sample, flags that Lecce's 4-0 Roma loss may overstate weakness given Roma's elite form, includes a substantive contrary_case (Lecce's away structure and prior 2-0 win at this ground), and offers moderate probabilities (home 0.44 / draw 0.29 / away 0.27) consistent with 'medium' confidence rather than overconfident point estimates. Injury doubts are correctly weighted as a limitation with a re-verification note rather than treated as confirmed. Weaknesses — only three evidence items, reliance on preview aggregators rather than primary data, and absence of decision-time odds/lineups — are all self-disclosed in limitations and do not undermine the reasoning's soundness. No hallucination indicators, no hindsight leakage, no unsupported claims. Meets the bar for CLEAR.",
+  "packet_digest": "sha256:7c95a036072de0917f2a44fe7db08701337831266b7fafec0965c419cb8a5555",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ed8db053-2b00-4338-9e2b-c67d75a02b53",
+    "run_id": "ed8db053-2b00-4338-9e2b-c67d75a02b53",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m016",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.75,
+        "material_evidence_ids": [
+          "evidence-0-sportskeeda-match-preview",
+          "evidence-1-sportskeeda-match-preview",
+          "evidence-3-the-stats-zone-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0-sportskeeda-match-preview",
+          "evidence-1-sportskeeda-match-preview",
+          "evidence-3-the-stats-zone-preview"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement"
+  }
+]

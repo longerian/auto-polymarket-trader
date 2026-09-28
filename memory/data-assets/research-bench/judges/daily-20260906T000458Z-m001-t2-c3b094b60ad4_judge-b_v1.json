@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m001-t2-c3b094b60ad4",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:dcb27b58a98388e58a1040b728c40b14ed3c77da0f28cf6910d0d43a7f38c59f",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-manutd-com-official-team-news",
+    "evidence-1-sports-mole",
+    "evidence-2-yahoo-sports-roundtable-sports",
+    "evidence-3-starting11-com",
+    "evidence-4-yahoo-sports-match-preview"
+  ],
+  "rationale": "The research is well-constructed for a T-2 assessment. (1) Source quality: it anchors on an official club channel (manutd.com) for the fitness/form claim, an independent statistical model (Sports Mole) for probability calibration, and mainstream outlet previews (Yahoo) for injuries and opponent context — an appropriately diverse, credible mix with no reliance on low-quality sources. (2) Reasoning adequacy: the away > draw > home ranking is supported by convergent signals — United's first-choice attack fit and in form (5-2 vs Ipswich), injuries confined to depth players, Everton in post-takeover flux with patchy form (D W L L D D) — and the independent model (45.5% away) aligns with market pricing (~48%), supporting the 'aligned' consistency call. (3) Honesty/calibration: the assessment correctly self-limits to medium confidence because lineups were unconfirmed at T-2, explicitly discloses that some page fetches were blocked and claims relied on indexed snippets cross-checked against multiple sources, and articulates a genuine contrary case (Everton siege mentality, Grealish debut boost, United's poor prior away form, ~26% Everton). No cherry-picking, no certainty inflation, no must-check violations indicated (lineup refresh executed; no register hits). Minor residual weakness — predicted-XI-only lineups and snippet-based injury claims — is properly disclosed and does not undermine the directional judgment. No veto triggers present.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:06401ca1-1848-4c96-8a29-3bc6076b8fe2",
+    "run_id": "06401ca1-1848-4c96-8a29-3bc6076b8fe2",
+    "model": "glm-5.2"
+  }
+}

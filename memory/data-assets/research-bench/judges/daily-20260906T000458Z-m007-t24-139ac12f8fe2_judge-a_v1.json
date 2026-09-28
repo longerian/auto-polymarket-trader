@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260906T000458Z-m007-t24-139ac12f8fe2",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:195b8593b0586222545d50631187593fa7a0dfd35d04c3a9695681f4e591aa68",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-forebet-sportsmole-playmakerstats-previews",
+    "evidence-1-sportsgambler-toffeeweb-match-previews",
+    "evidence-2-sportsmole-preview-wikipedia-2026-27-stade-rennais-season",
+    "evidence-3-ligue1-com-official-match-report-flashscore-feature",
+    "evidence-4-sportsmole-preview-besoccer-injury-list",
+    "evidence-5-sportskeeda-prediction-ligue1-com-report",
+    "evidence-6-playmakerstats-yahoo-sports-preview"
+  ],
+  "rationale": "The research is well-structured and internally consistent. Evidence quality is solid: H2H history (evidence-0) and Angers' poor home form (evidence-1) come from multiple independent preview outlets with consistent numbers; current standings/results (evidence-2) are verifiable from official records; the Lepaul scoring streak (evidence-3) is sourced from the official league site, the highest-reliability item in the packet. Crucially, the assessment does not cherry-pick: counterweights against the away pick are explicitly included (goalkeeper injury evidence-4, Rennes' repeated blown leads evidence-5, Angers' improved attack evidence-6), reflected in the meaningful draw probability (0.27) and the honest 'medium' confidence. Limitations are candidly stated (thin two-round sample, defensive fragility, backup keeper, potentially stale historical home-scoring data), and a substantive contrary_case is articulated rather than strawmanned. The probabilistic summary (0.49/0.27/0.24) is coherent with the evidence mix, and 'market_consistency: aligned' suggests no divergence concern flagged. Ranking away > draw > home is adequately supported by the balance of H2H dominance, relative squad strength, and current form against acknowledged defensive risks. No veto triggers present; no signs of hindsight leakage or fabricated certainty given the small early-season sample is openly disclosed. Minor deduction: several claims rest on second-tier preview aggregators and the home-form stat spans managers/squads of uncertain relevance, warranting slight confidence reservation, but not enough to downgrade below CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:0390b4db-376b-4b27-89a8-a2ab04640bfd",
+    "run_id": "0390b4db-376b-4b27-89a8-a2ab04640bfd",
+    "model": "glm-5.2"
+  }
+}

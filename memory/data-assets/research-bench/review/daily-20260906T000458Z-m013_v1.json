@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m013",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-reuters-footballwebpages-co-uk",
+          "evidence-1-footballwebpages-co-uk",
+          "evidence-3-sportskeeda-match-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.68,
+        "material_evidence_ids": [
+          "evidence-0-reuters-footballwebpages-co-uk",
+          "evidence-1-footballwebpages-co-uk",
+          "evidence-3-sportskeeda-match-preview"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

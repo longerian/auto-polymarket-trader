@@ -1,168 +1,4 @@
 {
-  "daily-20260906T000458Z-m008": {
-    "market_id": "3829936",
-    "researched_at": "2026-09-06T00:14:30Z",
-    "ranking": [
-      "home",
-      "away",
-      "draw"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Eintracht Frankfurt drew 3-3 away at Union Berlin on Bundesliga MD1 (2026-08-29), with new striker Younes Ebnoutalib scoring a hat-trick; attack looks potent but defense conceded three.",
-        "source_url": "https://www.getfootballnewsgermany.com/2026/ebnoutalib-eintracht-hat-trick",
-        "source_name": "Get German Football News",
-        "published_at": "2026-08-30T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Reputable German football outlet; match report with post-match quotes from Ebnoutalib and Hütter."
-      },
-      {
-        "claim": "FC Augsburg won 3-0 at home vs Schalke on MD1 (2026-08-30); Michael Gregoritsch scored the club's first Bundesliga goal of the season.",
-        "source_url": "https://www.sportsmole.co.uk/football/bundesliga/eintracht-frankfurt-vs-augsburg_game_257272.html",
-        "source_name": "Sportsmole match guide",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Aggregated match guide; result corroborated by multiple sources."
-      },
-      {
-        "claim": "Head-to-head is historically balanced: across 28-30 meetings since 2008, Frankfurt have 9-10 wins, Augsburg 8-9 wins, 11 draws; Frankfurt won the two most recent meetings (1-0 home Dec 2025, 3-1 in the latest encounter).",
-        "source_url": "https://footystats.org/germany/eintracht-frankfurt-vs-fc-augsburg-h2h-stats",
-        "source_name": "FootyStats H2H",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Statistical aggregator; H2H counts consistent across FootyStats, AiScore and FotMob."
-      },
-      {
-        "claim": "Frankfurt finished 8th in 2025-26 (44 pts, second-worst in a decade) and hired Adi Hütter; pre-season included five high-scoring wins plus a 0-7 loss to Brentford, and an 11-0 DFB Cup win over St. Tönis with a Burkardt hat-trick.",
-        "source_url": "https://www.bundesliga.com/en/bundesliga/news/eintracht-frankfurt-2026-27-season-preview-europe-hutter-onyedika-burkardt-38769",
-        "source_name": "Bundesliga.com season preview",
-        "published_at": "2026-08-01T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Official league site; high reliability for facts, neutral tone."
-      },
-      {
-        "claim": "Augsburg finished 9th in 2025-26 after a strong second half under Manuel Baum; Gregoritsch (6 goals in 17 league apps after January loan) signed permanently for ~€700k and Ribeiro for €5m; squad largely kept together and targeting Europe.",
-        "source_url": "https://www.bundesliga.com/en/bundesliga/news/augsburg-2026-27-season-preview-michael-gregoritsch-manuel-baum-38845",
-        "source_name": "Bundesliga.com season preview",
-        "published_at": "2026-08-01T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Official league site; high reliability."
-      },
-      {
-        "claim": "Frankfurt injury list: Knauff (thigh, out to mid-September), Ngankam (thigh), Larsson (muscle, 1-2 weeks), Collins (back, 1-2 weeks); captain Koch suffered a cervical spine knock vs Brentford with diagnosis pending. Augsburg: Sima Suso and Breithaupt out; Kade and Brackelmann doubtful.",
-        "source_url": "https://www.fotmob.com/teams/9810/squad/eintracht-frankfurt",
-        "source_name": "FotMob squad/injury page + WhoScored preview",
-        "published_at": null,
-        "supports": "away",
-        "reliability_note": "Live squad pages; injury statuses can change before kickoff."
-      },
-      {
-        "claim": "Public model aggregate (Sportsmole data analysis) prices Frankfurt ~42%, draw ~26%, Augsburg ~32%, with most likely scorelines 2-1 (8.9%) home, 1-1 (11.44%) draw; BTTS ~59%.",
-        "source_url": "https://www.sportsmole.co.uk/football/bundesliga/eintracht-frankfurt-vs-augsburg_game_257272.html",
-        "source_name": "Sportsmole data analysis",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Proprietary model output; used as a sanity anchor, not a primary input."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Only one Bundesliga matchday played in 2026-27; both teams' form signals rest heavily on MD1 and pre-season, which are noisy.",
-      "Frankfurt captain Robin Koch's cervical spine injury status (dizzy, examined in London) was still pending diagnosis at research time; his absence would weaken an already leaky defense (3 conceded at Union Berlin).",
-      "Augsburg's 3-0 MD1 win came against Schalke, likely one of the weakest sides in the league; the signal value of that result is limited.",
-      "No xG or advanced-metrics feed was available for the new season at research time; probability split relies on qualitative form, H2H, and public model aggregates."
-    ],
-    "contrary_case": "Augsburg won their opener 3-0, kept a clean sheet, and carried strong late-2025/26 momentum under Baum into the new season with a settled squad. Frankfurt's defense conceded three at Union Berlin, lost 0-7 to Brentford in pre-season, and may be without captain Koch plus four other injured players; the H2H record is historically near-even (9-10 vs 8-9 wins), so an Augsburg away win or a draw is entirely plausible if Frankfurt's defensive fragility persists.",
-    "summary": "Bundesliga MD2: Eintracht Frankfurt host FC Augsburg at Deutsche Bank Park. Frankfurt's attack is firing (Ebnoutalib MD1 hat-trick, Burkardt fit and scoring in the Cup) under new coach Adi Hütter, and they hold a slight recent H2H edge (1-0 and 3-1 wins in the last two meetings). However, their defense leaked three goals at Union Berlin and captain Koch is a doubt. Augsburg arrive confident after a 3-0 MD1 win over Schalke with a settled, reinforced squad under Baum. Net: Frankfurt moderate home favorites — home 0.45 / draw 0.26 / away 0.29, medium confidence, no vetoes.",
-    "id": "daily-20260906T000458Z-m008",
-    "case_id": "daily-20260906T000458Z-m008",
-    "cutoff_at": "2026-09-06T00:14:30+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-06T00:19:42.167894Z",
-    "case_hash": "sha256:a15464ad02f36e3b",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260906T000458Z-m009": {
-    "market_id": "3829927",
-    "researched_at": "2026-09-06T00:12:30Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Arsenal have won the last five home meetings against Chelsea at the Emirates, including 5-0 (Apr 2024), 1-0 (Mar 2025) and 2-1 (Mar 2026); Chelsea have not won at the Emirates in years.",
-        "source_url": "https://sports.yahoo.com/articles/arsenal-vs-chelsea-complete-head-060001855.html",
-        "source_name": "Yahoo Sports - Arsenal vs Chelsea complete head-to-head record",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Established H2H record across multiple seasons; strong venue-specific signal."
-      },
-      {
-        "claim": "Both sides have won their opening two Premier League matches; Arsenal with back-to-back clean sheets (latest 1-0 at Aston Villa, Saka 59'), Chelsea as joint-top scorers on seven goals after a 4-3 win over Brighton.",
-        "source_url": "https://www.premierleague.com/en/news/4706310/ten-key-questions-for-matchweek-3s-fixtures",
-        "source_name": "Premier League - Ten key questions for Matchweek 3",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Official league source; frames attack-vs-defence narrative but only two-match sample."
-      },
-      {
-        "claim": "Arsenal are without William Saliba (back, out for months) and Jurrien Timber (groin); Cristhian Mosquera is a hamstring doubt, with new signing Ezri Konsa expected to start at centre-back alongside Gabriel.",
-        "source_url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-chelsea-prediction-team-news-lineups_604458.html",
-        "source_name": "Sports Mole - Arsenal vs Chelsea preview",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Consistent across multiple outlets; weakens Arsenal's first-choice defence despite clean-sheet run."
-      },
-      {
-        "claim": "Chelsea sold Enzo Fernandez to Manchester City late in the window and Moises Caicedo aggravated an injury against Brighton and is not guaranteed to feature; Romeo Lavia likely partners a reshaped midfield with Reece James possibly used centrally.",
-        "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-arsenal-confirmed-team-news-predicted-lineup-injury-update-premier-league-b1295513.html",
-        "source_name": "Sports Mole / Evening Standard - Chelsea team news",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Midfield disruption reduces Chelsea's ability to control possession away at a strong pressing side."
-      },
-      {
-        "claim": "Chelsea's new front three of Morgan Rogers, Cole Palmer and Joao Pedro has started the season in strong scoring form, and Emiliano Martinez has taken the goalkeeper's shirt after signing.",
-        "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-arsenal-confirmed-team-news-predicted-lineup-injury-update-premier-league-b1295513.html",
-        "source_name": "Evening Standard - Chelsea XI vs Arsenal",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Chelsea carry genuine attacking threat even with midfield turnover; supports a non-trivial away/draw probability."
-      },
-      {
-        "claim": "Arsenal failed to add attacking reinforcements on deadline day after exits of Gabriel Jesus, Nwaneri and Martinelli; Kai Havertz retains the centre-forward role with Viktor Gyokeres yet to play a league minute.",
-        "source_url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-chelsea-prediction-team-news-lineups_604458.html",
-        "source_name": "Sports Mole - Arsenal vs Chelsea preview",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": "Thin attacking depth raises the chance Arsenal control the game without converting dominance into goals."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Early-season sample (2 matches each) limits signal on true team strength; both sides unbeaten but against modest opposition.",
-      "Arsenal centre-back availability (Saliba out, Timber out, Mosquera doubt) introduces defensive uncertainty not yet reflected in results (two clean sheets).",
-      "Chelsea midfield reshaped by late-window departure of Enzo Fernandez and a fresh Caicedo injury doubt; chemistry of the new pivot is untested in a high-press away derby.",
-      "No access to confirmed starting XIs at research time; predicted lineups used."
-    ],
-    "contrary_case": "Chelsea win or draw if their in-form front three (Palmer, Rogers, Joao Pedro) exploit an Arsenal back line missing Saliba and Timber and possibly Mosquera; Konsa-Gabriel is an untested pairing in a high-tempo derby, Chelsea have scored seven in two games, and Arsenal's thinned attack (no deadline-day reinforcement) may fail to turn territorial edge into goals, leaving the game open to a Chelsea counter-attacking away win or a score draw.",
-    "summary": "Arsenal host Chelsea at the Emirates (Sun 6 Sep 2026, 15:30 UTC) with both sides on two wins from two. Arsenal's case rests on a dominant venue-specific H2H (five straight Emirates wins over Chelsea), a defence yet to concede this season, and Chelsea's disrupted midfield after Enzo Fernandez's late sale plus a Caicedo injury doubt. Against that, Arsenal are missing Saliba and Timber (Mosquera doubtful) at centre-back and did not replace departed attackers, while Chelsea arrive as joint-top scorers with Palmer/Rogers/Joao Pedro in form. Balancing Arsenal's strong home edge and defensive structure against their depleted back line and Chelsea's attacking threat, I rate Arsenal moderate favourites but short of overwhelming: home 0.52, draw 0.26, away 0.22, medium confidence.",
-    "id": "daily-20260906T000458Z-m009",
-    "case_id": "daily-20260906T000458Z-m009",
-    "cutoff_at": "2026-09-06T00:12:30+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-06T00:19:42.167894Z",
-    "case_hash": "sha256:bbba68f615048c6d",
-    "template_version": "1",
-    "status": "PENDING"
-  },
   "daily-20260906T000458Z-m010": {
     "market_id": "3825449",
     "researched_at": "2026-09-06T00:20:00Z",
@@ -471,6 +307,170 @@
     "phase": "T2",
     "created_at": "2026-09-06T11:01:24.729115Z",
     "case_hash": "sha256:1c0e40285615ec76",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260906T000458Z-m006-t24-139ac12f8fe2": {
+    "market_id": "3832912",
+    "researched_at": "2026-09-06T00:09:30Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Barcelona have won all three opening La Liga matches of 2026-27 (5-0 vs Elche, 2-0 vs Athletic Club, 5-2 vs Rayo Vallecano) and sit top of the table with a 12:2 goal record.",
+        "source_url": "https://www.sportsmole.co.uk/football/barcelona/head-to-head/valencia-vs-barcelona-head-to-head-record-and-past-meetings_550422.html",
+        "source_name": "Sports Mole",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Established sports outlet; results cross-confirmed by Yahoo/Playmakerstats preview."
+      },
+      {
+        "claim": "Valencia are 17th with one point from three games (D-L-L), losing 3-1 to Deportivo in their most recent outing.",
+        "source_url": "https://sports.yahoo.com/articles/preview-valencia-cf-vs-barcelona-142000700.html",
+        "source_name": "Yahoo Sports / Playmakerstats",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Syndicated preview; standings consistent across multiple sources."
+      },
+      {
+        "claim": "Valencia face a severe injury crisis: Guido Rodriguez, Jonathan Copete, Umar Sadiq, Justin de Haas, Diego Lopez and Sergi Canos are all ruled out, with Dimitri Foulquier, Luis Rioja and Kayne van Oevelen doubtful.",
+        "source_url": "https://sports.yahoo.com/articles/opponent-watch-valencia-injury-crisis-101000528.html",
+        "source_name": "Barca Universal (citing Mundo Deportivo) via Yahoo Sports",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Single-source chain (Mundo Deportivo); plausible but not independently confirmed for every name."
+      },
+      {
+        "claim": "Barcelona are without long-term absentees Frenkie de Jong (meniscus, expected early October) and Roony Bardghji (ACL, out until 2027), but Gavi has recovered from his knock and is expected to be available.",
+        "source_url": "https://sports.yahoo.com/articles/opponent-watch-valencia-injury-crisis-101000528.html",
+        "source_name": "Barca Universal via Yahoo Sports / FotMob",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Cross-confirmed by FotMob injury listing; de Jong/Bardghji absences are well established."
+      },
+      {
+        "claim": "Recent H2H is heavily Barcelona-skewed (7-1 in Jan 2025, 6-0 in Sep 2025), but Valencia won the most recent Mestalla meeting 3-1 in May 2026 against the champions.",
+        "source_url": "https://www.sportsmole.co.uk/football/barcelona/head-to-head/valencia-vs-barcelona-head-to-head-record-and-past-meetings_550422.html",
+        "source_name": "Sports Mole H2H",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Historical results are factual; May 2026 result shows Mestalla can produce an upset."
+      },
+      {
+        "claim": "An independent statistical model (Dimers) projects Barcelona win probability at 70.0%, draw 17.5%, Valencia 12.6%, with most likely scorelines 0-2, 1-2, 0-1.",
+        "source_url": "https://www.dimers.com/la-liga/news/valencia-vs-barcelona-prediction-09-06-2026-ac",
+        "source_name": "Dimers",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Proprietary simulation model; used as a quantitative anchor, not as ground truth."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Early-season sample (3 matchdays) makes current form a noisy estimator of true team strength.",
+      "Predicted lineups are pre-match media projections; confirmed XIs only arrive ~1h before kickoff, after this T-24 research snapshot.",
+      "Valencia's lengthy absentee list is sourced from a single report (Mundo Deportivo via Barca Universal); exact availability of the three doubtful players (Foulquier, Rioja, van Oevelen) is unresolved at research time.",
+      "No access to xG models or closing-line information; probabilities are judgmental, anchored on an independent statistical model (Dimers) plus qualitative factors."
+    ],
+    "contrary_case": "Valencia won the most recent Mestalla H2H 3-1 in May 2026, proving they can beat this Barcelona side at home. Mestalla is historically one of Spain's more intimidating away venues, and Barcelona's high defensive line under Flick has leaked goals in transitions (2 conceded vs Rayo, 8 conceded across their last 5 away games per form data). Barcelona are missing their first-choice pivot (de Jong) and a rotation winger (Bardghji), and early-season blowout wins against Elche/Rayo may flatter them. If Valencia's patched-up side sits deep and counters through Hugo Duro, a draw or narrow home win is a live outcome — hence home+draw is held at a combined ~31% rather than lower.",
+    "summary": "La Liga Matchday 4 at Mestalla pits a perfect-start Barcelona (3W, 12:2, top of table) against a winless Valencia (1 pt, 17th) in the grip of an injury crisis with six players ruled out and three more doubtful. Barcelona's own absences (de Jong, Bardghji) are long-term and already priced into their strong early results; Gavi returns. Recent H2H is lopsided toward Barcelona (7-1, 6-0) except for Valencia's 3-1 Mestalla win in May 2026, which anchors the upset tail. An independent model projects ~70/17.5/12.6 away/draw/home; my distribution (away 0.69, draw 0.18, home 0.13) aligns closely, with a slight bump to the draw for Mestalla away-game variance. Confidence is medium: form, squad availability and H2H all point the same way, but the early-season sample and single-source injury reporting cap conviction. No veto conditions met.",
+    "id": "daily-20260906T000458Z-m006-t24-139ac12f8fe2",
+    "case_id": "daily-20260906T000458Z-m006-t24-139ac12f8fe2",
+    "cutoff_at": "2026-09-06T00:09:30+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-06T11:17:02.317551Z",
+    "case_hash": "sha256:7fe6a5d21535e217",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260906T000458Z-m007-t24-139ac12f8fe2": {
+    "market_id": "3829933",
+    "researched_at": "2026-09-06T00:12:30Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Rennes are unbeaten in their last 7 Ligue 1 meetings against Angers and have won 15 of the last 23 head-to-head encounters; the most recent meeting ended in a Rennes win (2-1).",
+        "source_url": "https://www.forebet.com/en/football/matches/angers-rennes-2495951",
+        "source_name": "Forebet / Sportsmole / Playmakerstats previews",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Aggregated H2H statistics from multiple independent preview outlets; consistent across sources."
+      },
+      {
+        "claim": "Angers are winless in their previous seven home games at Stade Raymond Kopa (5 losses, 3 draws, 2 wins in last 10 home), averaging roughly 0.6-0.9 goals scored per home match.",
+        "source_url": "https://www.sportsgambler.com/betting-tips/football/angers-vs-rennes-prediction-lineups-odds-2026-09-06",
+        "source_name": "SportsGambler / Toffeeweb match previews",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Statistical preview site; home-form numbers consistent across two independent outlets."
+      },
+      {
+        "claim": "Rennes sit 5th with 4 points after two rounds (2-2 vs PSG after leading 2-0, 3-2 win over Le Mans), while Angers are 9th with 3 points (won 3-1 at Auxerre after an opening defeat).",
+        "source_url": "https://www.sportsmole.co.uk/football/angers/preview/angers-vs-rennes-prediction-team-news-lineups_604479.html",
+        "source_name": "Sportsmole preview / Wikipedia 2026-27 Stade Rennais season",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Standings and results verifiable from official Ligue 1 records."
+      },
+      {
+        "claim": "Rennes striker Esteban Lepaul, last season's Ligue 1 top scorer (21 goals), has scored in each of Rennes' last seven matches including a brace vs Le Mans; he leads the Rennes attack.",
+        "source_url": "https://ligue1.com/en/articles/l1_article_5773-lepaul-at-the-double-as-rennes-edge-le-mans",
+        "source_name": "Ligue1.com official match report / Flashscore feature",
+        "published_at": "2026-08-30T18:00:00Z",
+        "supports": "away",
+        "reliability_note": "Official league site; high reliability."
+      },
+      {
+        "claim": "Rennes first-choice goalkeeper Brice Samba is sidelined with a muscular injury; Nicolas Lemaitre is expected to start in goal.",
+        "source_url": "https://www.sportsmole.co.uk/football/angers/preview/angers-vs-rennes-prediction-team-news-lineups_604479.html",
+        "source_name": "Sportsmole preview / BeSoccer injury list",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Consistent across two outlets; a modest downgrade to Rennes' defensive floor."
+      },
+      {
+        "claim": "Rennes have surrendered two-goal leads in both of their opening matches (2-2 vs PSG, and a nervy 3-2 vs promoted Le Mans decided only by a 90+6' penalty), indicating defensive fragility despite attacking strength.",
+        "source_url": "https://www.sportskeeda.com/football/angers-vs-rennes-prediction-betting-tips-september-6th-2026",
+        "source_name": "Sportskeeda prediction / Ligue1.com report",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "Match reports confirm the pattern; supports elevated draw/home-comeback probability."
+      },
+      {
+        "claim": "Angers won 3-1 away at Auxerre last weekend, their best attacking showing of the young season, with Amine El Ouazzani leading the line at home.",
+        "source_url": "https://sports.yahoo.com/articles/preview-angers-vs-rennes-team-152000058.html",
+        "source_name": "Playmakerstats / Yahoo Sports preview",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Verified result; supports a non-trivial home scoring chance."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Only two matchdays of the 2026-27 Ligue 1 season completed; current-season form sample is thin and heavily weighted on last season and head-to-head history.",
+      "Rennes have conceded multi-goal leads in both opening matches (2-0 up vs PSG, ended 2-2; nervy 3-2 vs promoted Le Mans), so their defensive reliability away from home is uncertain.",
+      "Rennes first-choice goalkeeper Brice Samba is out with a muscular problem; backup Nicolas Lemaitre starts, which slightly weakens the away side.",
+      "Angers showed an improved attacking display in their 3-1 win at Auxerre last weekend, which may not be fully captured by their poor historical home scoring numbers."
+    ],
+    "contrary_case": "Angers could plausibly win or draw: they just produced their best attacking display of the season (3-1 at Auxerre), Rennes have blown two-goal leads in both opening matches and are missing first-choice goalkeeper Brice Samba, and Angers' squad (Lopes in goal, Van den Boomen in midfield, El Ouazzani up top) is competitive at home. If Rennes' defensive fragility persists, Angers' improving attack could punish them, and Rennes' historical dominance may be partly priced on older squads.",
+    "summary": "Ligue 1 matchday 3 at Stade Raymond Kopa. Rennes (5th, 4 pts) arrive as the stronger side: they led PSG 2-0 before drawing 2-2 and beat Le Mans 3-2, with last season's Ligue 1 top scorer Esteban Lepaul scoring in seven consecutive matches. Head-to-head is heavily one-sided — Rennes unbeaten in the last 7 against Angers, 15 wins in the last 23 meetings. Angers (9th, 3 pts) did win 3-1 at Auxerre last weekend but are winless in seven straight home league games and scored under a goal per home game historically. Counterweights: Rennes' defense has surrendered two-goal leads twice in two games and backup keeper Lemaitre replaces the injured Samba. Net assessment favors an away win (0.49), with a meaningful draw probability (0.27) given Rennes' game-management issues, and home win the least likely outcome (0.24). Medium confidence given the thin two-round season sample.",
+    "id": "daily-20260906T000458Z-m007-t24-139ac12f8fe2",
+    "case_id": "daily-20260906T000458Z-m007-t24-139ac12f8fe2",
+    "cutoff_at": "2026-09-06T00:12:30+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-06T11:17:02.317551Z",
+    "case_hash": "sha256:ed54f47fcf088ee0",
     "template_version": "1",
     "status": "PENDING"
   }

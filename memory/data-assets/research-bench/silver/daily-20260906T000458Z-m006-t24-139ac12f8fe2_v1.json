@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m006-t24-139ac12f8fe2",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole",
+      "evidence-1-yahoo-sports-playmakerstats",
+      "evidence-2-barca-universal-citing-mundo-deportivo-via-yahoo-sports",
+      "evidence-3-barca-universal-via-yahoo-sports-fotmob",
+      "evidence-4-sports-mole-h2h",
+      "evidence-5-dimers"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

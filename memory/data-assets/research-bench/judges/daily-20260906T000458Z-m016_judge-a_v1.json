@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260906T000458Z-m016",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:7c95a036072de0917f2a44fe7db08701337831266b7fafec0965c419cb8a5555",
+  "label": "WATCH",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0-sportskeeda-match-preview",
+    "evidence-1-sportskeeda-match-preview",
+    "evidence-3-the-stats-zone-preview"
+  ],
+  "rationale": "The research is coherent, internally consistent, and transparent about its weaknesses, but falls short of CLEAR on evidentiary grounds. Strengths: (1) both form claims are cross-verifiable mainstream facts (two rounds played, both sides 1W-1L) and the source is a standard match preview whose reliability note correctly flags it as such; (2) the assessment explicitly prices in the main counterargument — that Lecce's 0-4 Roma loss came against an elite opponent while their 2-0 away win at Venezia and last season's 2-0 win at this exact ground indicate viable away structure — so the home favourite call is not merely recency-anchored; (3) limitations are candid (two-round sample, no decision-time odds or confirmed lineups) and no vetoes were claimed. Weaknesses justifying WATCH: (1) the evidence base is only two items from a single preview outlet plus one team-news aggregator, with no independent corroboration of the injury picture, which the researcher himself flags as needing re-verification before kickoff — this is the single most outcome-relevant uncertainty and it is unresolved at cutoff; (2) the 0.44/0.29/0.27 forecast is asserted without any underlying model, odds benchmark, or historical base rate cited, so its calibration cannot be audited from the packet; (3) sample size (two matches) is extremely thin and the researcher acknowledges probabilities are pre-match estimates subject to revision. No integrity concerns, no market-blindness violations, no hindsight leakage; the ranking and summary are consistent with the cited evidence. Verdict: honest, adequately reasoned work with unresolved material uncertainty (injuries, unbenchmarkable probabilities) — WATCH, not VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:6f410084-0aad-4aab-be3f-8952068fe377",
+    "run_id": "6f410084-0aad-4aab-be3f-8952068fe377",
+    "model": "glm-5.2"
+  }
+}

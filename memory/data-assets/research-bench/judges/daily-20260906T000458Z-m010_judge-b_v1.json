@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260906T000458Z-m010",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:3c2500f9681d6f7f1c48dc91bd35841a5b24ac590027045670d5739272ec3156",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-2-football-italia",
+    "evidence-4-dailysports"
+  ],
+  "rationale": "Evidence quality is good: three independent, established outlets (Sports Mole, Football Italia, Dailysports) with specific, verifiable detail (scorelines, goal timing, shot counts) and noted cross-corroboration (Transfermarkt, FotMob, worldfootball.net). Published dates all precede the 2026-09-06T00:20Z cutoff. Reasoning is transparent and self-critical: an explicit contrary_case, honest limitations (small sample, unproven rebuilt attack, unconfirmed rotation/fatigue, no lineups at T-24), and a probabilistic rather than categorical forecast. However, two issues keep this at WATCH rather than CLEAR: (1) the evidence supports-tags skew toward 'away' (two items) and 'draw' (one item), while no evidence item is tagged as directly supporting the top-ranked 'home' outcome — the home lean rests on H2H streak, home advantage, and defensive solidity cited only in the summary/contrary narrative, so the ranking-evidence linkage is weaker than ideal; (2) the two most probative recent-form items both favor the opponent, meaning the headline ranking partially overrides the strongest evidence. Nothing rises to a veto: no unreliable sourcing, no hindsight leakage, no contract violations. This is a defensible medium-confidence call that merits monitoring rather than clearance or rejection.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f0e47045-e96c-427e-9515-46d7e33c4125",
+    "run_id": "f0e47045-e96c-427e-9515-46d7e33c4125",
+    "model": "glm-5.2"
+  }
+}

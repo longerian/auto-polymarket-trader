@@ -1,0 +1,27 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m010",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0-sports-mole",
+          "evidence-2-football-italia"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.55,
+        "material_evidence_ids": [
+          "evidence-0-sports-mole",
+          "evidence-2-football-italia",
+          "evidence-4-dailysports"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260906T000458Z-m010",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:3c2500f9681d6f7f1c48dc91bd35841a5b24ac590027045670d5739272ec3156",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-2-football-italia"
+  ],
+  "rationale": "Evidence quality is good: three independent, dated sources with corroborated reliability notes (Sports Mole and Football Italia are established outlets; H2H trend independently checkable via worldfootball.net). Limitations are candidly stated (two matchdays of data, unconfirmed lineups, Sassuolo fatigue uncertainty). However, there is a material tension between evidence and ranking: two of the three evidence items explicitly support 'away' (Sassuolo's superior attacking output, Bologna's zero goals/shots), none directly supports 'home', yet the ranking places home first. The home lean rests on H2H streak, home advantage, and defensive solidity cited in the summary but not carried as tagged evidence, and the packet itself concedes the H2H edge was built under a different squad and coach. Probability spread (0.42/0.31/0.27) is appropriately tight and confidence is self-rated medium, which tempers the concern, and the contrary_case is well developed rather than strawmanned. This is not a VETO — no factual error, fabrication, or overconfidence is apparent — but the top-ranked outcome is under-evidenced relative to the packet's own tagged evidence, warranting WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:964d1876-ffa7-4d88-b702-bfca93bb04c5",
+    "run_id": "964d1876-ffa7-4d88-b702-bfca93bb04c5",
+    "model": "glm-5.2"
+  }
+}

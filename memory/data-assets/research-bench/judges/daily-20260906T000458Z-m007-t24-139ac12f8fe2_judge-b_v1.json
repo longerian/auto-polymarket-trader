@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260906T000458Z-m007-t24-139ac12f8fe2",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:195b8593b0586222545d50631187593fa7a0dfd35d04c3a9695681f4e591aa68",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-forebet-sportsmole-playmakerstats-previews",
+    "evidence-1-sportsgambler-toffeeweb-match-previews",
+    "evidence-2-sportsmole-preview-wikipedia-2026-27-stade-rennais-season",
+    "evidence-3-ligue1-com-official-match-report-flashscore-feature",
+    "evidence-4-sportsmole-preview-besoccer-injury-list",
+    "evidence-5-sportskeeda-prediction-ligue1-com-report",
+    "evidence-6-playmakerstats-yahoo-sports-preview"
+  ],
+  "rationale": "The research meets quality standards. (1) Evidence quality: 7 evidence items span independent outlet families (Forebet/Sportsmole/Playmakerstats, SportsGambler, Ligue1.com official, Sportskeeda, Yahoo), with cross-source consistency explicitly noted; the strongest claims (standings, Lepaul scoring streak, Samba injury) trace to official or high-reliability sources and are internally consistent with each other. (2) Reasoning: the away-first ranking is directly supported by the H2H dominance, Angers' winless home run, and Rennes' form/attacking profile; the draw ranked second is a defensible response to documented defensive fragility (two surrendered two-goal leads) plus the backup keeper, rather than an arbitrary hedge. (3) Balance: contrary_case and limitations genuinely engage the counter-evidence (Angers' 3-1 at Auxerre, Samba absence, thin 2-round sample) and the assessment correctly self-limits to medium confidence. No signs of fabrication, no cherry-picking that ignores disconfirming evidence, no leakage of post-cutoff information, and no vetoes. Minor caveat: several statistics derive from betting-preview aggregators with modest reliability, which the reliability_notes acknowledge; this is not enough to downgrade below CLEAR. Confidence 0.85 reflects residual uncertainty about aggregated-preview statistics rather than process failure.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:bf75979e-88ad-4734-98cb-1d5f501dbb37",
+    "run_id": "bf75979e-88ad-4734-98cb-1d5f501dbb37",
+    "model": "glm-5.2"
+  }
+}

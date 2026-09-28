@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260906T000458Z-m006-t24-139ac12f8fe2",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-yahoo-sports-playmakerstats",
+    "evidence-2-barca-universal-citing-mundo-deportivo-via-yahoo-sports",
+    "evidence-3-barca-universal-via-yahoo-sports-fotmob",
+    "evidence-4-sports-mole-h2h",
+    "evidence-5-dimers"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Ranking (away > draw > home) is directly supported by the evidence: Barcelona's perfect start (12:2, top of table) vs Valencia's winless record plus a six-man injury crisis, all sourced to established outlets (Sports Mole, Yahoo/Playmakerstats) with cross-confirmation noted. The probability distribution (0.69/0.18/0.13) is transparently anchored on an independent model (Dimers 70/17.5/12.6) with a modest, explained draw bump. Strengths: contrary case is genuinely engaged (Valencia's May 2026 Mestalla win, Barcelona's away defensive leaks and de Jong absence), limitations are candid (3-matchday sample, single-source injury chain via Mundo Deportivo, no confirmed XIs, no xG/closing lines), and market_consistency 'aligned' is plausible given the lopsided fundamentals. Weaknesses are real but capped appropriately: evidence-2's single-source injury chain is the softest item, and early-season form is a noisy estimator — both are explicitly disclosed rather than hidden, and confidence is correctly held at medium. No signs of fabrication, no unsupported leaps, no veto conditions. Residual risk is an overconfident away lean if Valencia's doubtful players return, but the ~31% combined home+draw tail adequately covers this. Verdict: CLEAR with medium-high confidence.",
+  "packet_digest": "sha256:296baecd9206936ec00d2f902417e9023f9939c290183133127b7f3b45c54f2c",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:8f5cc165-dd5a-42a1-96eb-d37ae1890e82",
+    "run_id": "8f5cc165-dd5a-42a1-96eb-d37ae1890e82",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260906T000458Z-m006-t24-139ac12f8fe2",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:296baecd9206936ec00d2f902417e9023f9939c290183133127b7f3b45c54f2c",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-yahoo-sports-playmakerstats",
+    "evidence-2-barca-universal-citing-mundo-deportivo-via-yahoo-sports",
+    "evidence-5-dimers"
+  ],
+  "rationale": "The research is internally coherent and adequately sourced for its conclusion. Core factual claims (Barcelona's 3W start, 12:2 goal record; Valencia's 1-point, 17th-place standing) are cross-confirmed across two independent outlets (Sports Mole and Yahoo/Playmakerstats), giving the form basis reasonable reliability. The Valencia injury crisis is the weakest link — a single-source chain (Mundo Deportivo via Barca Universal, a club-focused outlet with potential slant) — but it is explicitly flagged as such in both the reliability note and limitations, and it is corroborative rather than load-bearing: even discounting it entirely, form, H2H baseline, and the quantitative anchor (Dimers ~70/17.5/12.6, consistent with the analyst's 0.69/0.18/0.13 distribution) independently support the away-first ranking. The reasoning shows genuine calibration rather than narrative-chasing: the contrary case is substantive (Valencia's May 2026 Mestalla win, Barcelona's away defensive leakage, de Jong absence), the draw is bumped slightly above the model for venue variance, and confidence is correctly held at medium given the 3-matchday sample noise and pre-match lineup uncertainty. Limitations section is candid and specific, matching the actual evidentiary gaps. No veto conditions present, and no overstatement of evidence strength detected. Minor deduction for reliance on one proprietary model as the sole quantitative anchor and the unconfirmed injury list; neither rises to WATCH level given honest disclosure.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:bd0dedb4-b463-486a-b934-21d103dc3332",
+    "run_id": "bd0dedb4-b463-486a-b934-21d103dc3332",
+    "model": "glm-5.2"
+  }
+}

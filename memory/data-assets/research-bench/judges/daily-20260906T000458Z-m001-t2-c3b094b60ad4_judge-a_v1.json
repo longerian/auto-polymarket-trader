@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m001-t2-c3b094b60ad4",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-manutd-com-official-team-news",
+    "evidence-1-sports-mole",
+    "evidence-2-yahoo-sports-roundtable-sports",
+    "evidence-3-starting11-com",
+    "evidence-4-yahoo-sports-match-preview"
+  ],
+  "rationale": "Research quality is high and internally consistent. Evidence base spans an official club channel (team news/training confirmation), an independent statistical model (Sports Mole: away 45.47% vs home 25.94%), a cross-checked injury aggregator, a lineup aggregator, and a major-outlet match preview — five distinct sources with correct URLs and timestamps all before the 2026-09-06T11:08:30Z cutoff. The away>draw>home ranking is corroborated by two independent lines (model output and market pricing ~48% away, flagged as aligned). The researcher correctly held confidence to medium because lineups were unconfirmed at T-2, executed the required lineup refresh, and explicitly documented limitations (blocked fetches mitigated via cross-checking, no weather signal) plus a genuine contrary case (Everton siege mentality, United depth injuries, ~26% home win probability). No cherry-picking, no hindsight leakage indicators, no veto triggers, and schema/market_id binding are all compliant. Only minor deductions: predicted-XI source is lower-authority and Yahoo claims relied partly on indexed snippets, but these were disclosed and cross-verified. No basis for WATCH or VETO.",
+  "packet_digest": "sha256:dcb27b58a98388e58a1040b728c40b14ed3c77da0f28cf6910d0d43a7f38c59f",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:229bd675-c89b-4205-8f6b-b13df3118709",
+    "run_id": "229bd675-c89b-4205-8f6b-b13df3118709",
+    "model": "glm-5.2"
+  }
+}

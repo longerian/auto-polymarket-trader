@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260906T000458Z-m013",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-reuters-footballwebpages-co-uk",
+    "evidence-1-footballwebpages-co-uk",
+    "evidence-3-sportskeeda-match-preview"
+  ],
+  "rationale": "Research is well-grounded and internally consistent. Ranking (home > draw > away) is directly supported by the evidence: Marseille's 4-0 home win over Strasbourg (official result, reliable) and the home/away split correctly framed by the Monaco away loss (evidence-1) as not downgrading home strength. Quality-of-opposition caveat for Paris FC's unbeaten start (evidence-3) is analytically sound rather than result-driven. Source mix is adequate: official match results and an official league preview for context, plus editorial previews for form. Limitations honestly flag the thin matchday-3 sample, high variance, and missing lineups/prices; confidence 'medium' matches this. The contrary_case is substantive (Paris unbeaten, 2-2 H2H, Marseille defensive fragility), showing genuine two-sided analysis. Minor weakness: the summary cites home xG (1.86 for / 0.70 against) that is not tied to any evidence item or source — an uncited statistic — and evidence-5's H2H is from a different context with low signal. Neither weakness undermines the overall reasoning adequacy. No vetoes; label CLEAR with slightly reduced confidence due to the uncited xG figure and very early-season noise.",
+  "packet_digest": "sha256:b41b8b1440f4a56a02479d367b8e8670e002a2c1423c05211fb09b77caaaaf88",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:67c55291-b90f-42df-aa89-16882dda6987",
+    "run_id": "67c55291-b90f-42df-aa89-16882dda6987",
+    "model": "glm-5.2"
+  }
+}
