@@ -12,11 +12,21 @@ Covered scenarios:
 - --dry-run writes nothing (report, --out, dirs),
 - fail-closed: missing DB → DB_ERROR, no report written; bad --date →
   INPUT_ERROR.
+- atomic report/JSON writes (P2-1): interrupted write leaves no partial
+  file behind, so a re-run regenerates instead of SKIPPED_EXISTING;
+- fail-closed catch-all (P2-2): any unexpected exception (e.g.
+  decimal.InvalidOperation) → DB_ERROR exit 3 with structured JSON;
+- --dry-run still shows skeleton_preview when the report already exists
+  (P3-3);
+- SKIPPED_EXISTING path handles --out write failure (P3-4).
 """
 
 from __future__ import annotations
 
+import argparse
+import decimal
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -128,6 +138,32 @@ def _run(tmp_path: Path, *extra: str) -> tuple[int, dict, Path | None]:
     )
     payload = json.loads(proc.stdout)
     return proc.returncode, payload, reviews / f"{REVIEW_DATE}_daily.md"
+
+
+def _load_module():
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "daily_review_pipeline", SCRIPT
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _make_args(mod, tmp_path: Path, **overrides) -> argparse.Namespace:
+    base = {
+        "date": REVIEW_DATE,
+        "db": str(tmp_path / "trader.db"),
+        "reviews_dir": str(tmp_path / "reviews"),
+        "hindsight_dir": str(tmp_path / "hindsight-gaps"),
+        "out": None,
+        "dry_run": False,
+        "force": False,
+    }
+    base.update(overrides)
+    return argparse.Namespace(**base)
 
 
 def test_normal_settlement_day_writes_report_and_stats(tmp_path) -> None:
@@ -298,17 +334,125 @@ def test_hindsight_zone_missing_is_reported_not_fatal(tmp_path) -> None:
 
 
 def test_beijing_window_utc_bounds() -> None:
-    sys.path.insert(0, str(REPO_ROOT / "scripts"))
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location(
-        "daily_review_pipeline", SCRIPT
-    )
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    mod = _load_module()
 
     start, end = mod.beijing_window_utc("2026-09-26")
     assert (start, end) == (
         "2026-09-25T16:00:00Z",
         "2026-09-26T16:00:00Z",
     )
+
+
+def test_atomic_write_interrupted_leaves_no_partial_report(
+    tmp_path, monkeypatch
+) -> None:
+    """P2-1: a crash between tmp write and os.replace must not leave a
+    truncated report behind — otherwise SKIPPED_EXISTING would permanently
+    lock in the broken file."""
+    mod = _load_module()
+    db = tmp_path / "trader.db"
+    _seed_db(db)
+    _seed_hindsight(tmp_path / "hindsight-gaps")
+    report = tmp_path / "reviews" / f"{REVIEW_DATE}_daily.md"
+
+    def boom(src, dst):
+        raise OSError("simulated crash between tmp write and replace")
+
+    monkeypatch.setattr(mod.os, "replace", boom)
+    code, payload = mod.run_pipeline(_make_args(mod, tmp_path))
+    assert code == 4
+    assert payload["status"] == "WRITE_ERROR"
+    # no half-written report and no leftover tmp file — re-run can regenerate
+    assert not report.exists()
+    assert not (tmp_path / "reviews" / f".{REVIEW_DATE}_daily.md.tmp").exists()
+    assert list((tmp_path / "reviews").glob("*.tmp")) == []
+
+    monkeypatch.undo()
+    code2, payload2 = mod.run_pipeline(_make_args(mod, tmp_path))
+    assert code2 == 0
+    assert payload2["status"] == "OK"
+    assert report.exists()
+
+
+def test_atomic_out_json_interrupted_leaves_no_partial(tmp_path, monkeypatch) -> None:
+    """P2-1: --out JSON gets the same atomic write treatment."""
+    mod = _load_module()
+    db = tmp_path / "trader.db"
+    _seed_db(db)
+    _seed_hindsight(tmp_path / "hindsight-gaps")
+    out = tmp_path / "result.json"
+
+    real_replace = os.replace
+    state = {"n": 0}
+
+    def replace_only_report(src, dst):
+        # allow the report replace, fail the --out replace
+        state["n"] += 1
+        if state["n"] == 2:
+            raise OSError("simulated crash writing --out JSON")
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(mod.os, "replace", replace_only_report)
+    code, payload = mod.run_pipeline(_make_args(mod, tmp_path, out=str(out)))
+    assert code == 4
+    assert payload["status"] == "WRITE_ERROR"
+    assert not out.exists()
+    assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_unexpected_exception_fail_closed_db_error(tmp_path, monkeypatch) -> None:
+    """P2-2: any unexpected exception (here decimal.InvalidOperation from
+    performance_summary) → structured JSON, status DB_ERROR, exit 3."""
+    mod = _load_module()
+    db = tmp_path / "trader.db"
+    _seed_db(db)
+    _seed_hindsight(tmp_path / "hindsight-gaps")
+
+    def boom(conn):
+        raise decimal.InvalidOperation("simulated canonical stats blow-up")
+
+    monkeypatch.setattr(mod, "performance_summary", boom)
+    code, payload = mod.run_pipeline(_make_args(mod, tmp_path))
+
+    assert code == 3
+    assert payload["status"] == "DB_ERROR"
+    assert "InvalidOperation" in payload["error"]
+    # fail-closed: no report written
+    assert not (tmp_path / "reviews").exists()
+
+
+def test_dry_run_with_existing_report_still_previews_skeleton(tmp_path) -> None:
+    """P3-3: --dry-run on a day whose report already exists must still
+    include skeleton_preview (skip check happens, preview is not lost)."""
+    code1, payload1, report = _run(tmp_path)
+    assert code1 == 0 and payload1["status"] == "OK"
+    before = report.read_text(encoding="utf-8")
+
+    code2, payload2, _ = _run(tmp_path, "--dry-run")
+
+    assert code2 == 0
+    assert payload2["status"] == "SKIPPED_EXISTING"
+    assert "skeleton_preview" in payload2
+    assert "1 条 strategy_results 新 resolved 行" in payload2["skeleton_preview"]
+    # nothing was overwritten
+    assert report.read_text(encoding="utf-8") == before
+
+
+def test_skipped_existing_out_write_failure_is_write_error(tmp_path) -> None:
+    """P3-4: on the SKIPPED_EXISTING path an --out write failure must be
+    reported as WRITE_ERROR exit 4 (consistent with the main path), not
+    crash with a traceback."""
+    code1, payload1, report = _run(tmp_path)
+    assert code1 == 0 and payload1["status"] == "OK"
+    original = report.read_text(encoding="utf-8")
+
+    # make --out un-writable: point it at an existing directory
+    out_dir = tmp_path / "out-as-dir"
+    out_dir.mkdir()
+    code2, payload2, _ = _run(tmp_path, "--out", str(out_dir))
+
+    assert code2 == 4
+    assert payload2["status"] == "WRITE_ERROR"
+    assert "failed to write --out JSON" in payload2["error"]
+    # the existing report is untouched
+    assert report.read_text(encoding="utf-8") == original

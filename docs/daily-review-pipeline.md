@@ -46,8 +46,12 @@ python scripts/daily_review_pipeline.py --date YYYY-MM-DD
 | 0 | `NO_DATA` | 空窗日（0 结算是合法结果，骨架照常产出） |
 | 0 | `SKIPPED_EXISTING` | 日报已存在且未给 `--force` |
 | 2 | `INPUT_ERROR` | `--date` 格式错误 |
-| 3 | `DB_ERROR` | DB 缺失/不可读/损坏（**不写日报**——坏库不得伪装成空窗日） |
+| 3 | `DB_ERROR` | DB 缺失/不可读/损坏（**不写日报**——坏库不得伪装成空窗日）；亦为未预期异常的兜底状态（任何异常都输出结构化 JSON，退出码必在 0/2/3/4 内） |
 | 4 | `WRITE_ERROR` | 落盘失败 |
+
+落盘保证：日报与 `--out` JSON 均为 **tmp 文件 + `os.replace` 原子写**——写入中断
+不会留下截断半成品，也就不会被 `SKIPPED_EXISTING` 幂等保护永久锁死；重跑即可
+重新生成。
 
 ## LLM 编排层规则（cron prompt 必须遵守）
 

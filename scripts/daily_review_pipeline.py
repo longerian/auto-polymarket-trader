@@ -64,6 +64,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -123,9 +124,12 @@ def query_day_settlements(
     view — includes paper_settled and every execution_status; the canonical
     dedup lives in the cumulative stats section). ``resolved_at`` is stored
     as normalized ISO-8601 ``...Z`` UTC text (``_normalize_timestamp``),
-    so lexical comparison against the ``Z``-suffixed UTC bounds is exact;
-    ``julianday`` is kept as a defensive normalizer for legacy drifted
-    formats (see performance_query P3 hardening)."""
+    but the window filter deliberately uses a **double-sided
+    ``julianday`` comparison** (``julianday(resolved_at) >= julianday(start)
+    AND < julianday(end)``) rather than raw lexical text comparison:
+    ``julianday`` normalizes legacy drifted timestamp formats so the
+    window bounds stay exact even for non-canonical rows (see
+    performance_query P3 hardening)."""
     sql = """
     SELECT strategy_results.strategy_id,
            strategy_results.market_id,
@@ -309,15 +313,23 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
         result["status"] = STATUS_DB_ERROR
         result["error"] = f"DB read failed: {exc}"
         return EXIT_DB_ERROR, result
+    except Exception as exc:  # noqa: BLE001 — fail-closed catch-all (P2-2)
+        result["status"] = STATUS_DB_ERROR
+        result["error"] = f"unexpected pipeline failure: {type(exc).__name__}: {exc}"
+        return EXIT_DB_ERROR, result
 
-    hindsight = read_hindsight_pending(Path(args.hindsight_dir))
+    try:
+        hindsight = read_hindsight_pending(Path(args.hindsight_dir))
+        skeleton = render_skeleton(args.date, day_rows, canonical, hindsight)
+    except Exception as exc:  # noqa: BLE001 — fail-closed catch-all (P2-2)
+        result["status"] = STATUS_DB_ERROR
+        result["error"] = f"unexpected pipeline failure: {type(exc).__name__}: {exc}"
+        return EXIT_DB_ERROR, result
     result["day_settlements"] = day_rows
     result["resolved_count"] = len(day_rows)
     result["hit_count"] = sum(r["decision_hit"] for r in day_rows)
     result["canonical"] = canonical
     result["hindsight"] = hindsight
-
-    skeleton = render_skeleton(args.date, day_rows, canonical, hindsight)
     result["skeleton_bytes"] = len(skeleton.encode("utf-8"))
 
     report_path = Path(args.reviews_dir) / f"{args.date}_daily.md"
@@ -328,8 +340,22 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
         result["note"] = (
             "report already exists; pass --force to overwrite (idempotent)"
         )
-        if not args.dry_run and args.out:
-            _write_out(args.out, result)
+        if args.dry_run:
+            # P3-3: dry-run must still surface the skeleton preview even
+            # when the report already exists (nothing is written).
+            result["skeleton_preview"] = skeleton
+            result["note"] = (
+                "dry-run: report already exists; nothing written, "
+                "skeleton preview shown"
+            )
+            return EXIT_OK, result
+        if args.out:
+            try:  # P3-4: OSError handling consistent with the main path
+                _write_out(args.out, result)
+            except OSError as exc:
+                result["status"] = STATUS_WRITE_ERROR
+                result["error"] = f"failed to write --out JSON: {exc}"
+                return EXIT_WRITE_ERROR, result
         return EXIT_OK, result
 
     if args.dry_run:
@@ -342,7 +368,7 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
 
     try:
         Path(args.reviews_dir).mkdir(parents=True, exist_ok=True)
-        report_path.write_text(skeleton, encoding="utf-8")
+        _atomic_write_text(report_path, skeleton)
     except OSError as exc:
         result["status"] = STATUS_WRITE_ERROR
         result["error"] = f"failed to write report: {exc}"
@@ -362,10 +388,28 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
 def _write_out(out_path: str, payload: dict[str, Any]) -> None:
     path = Path(out_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
+    _atomic_write_text(
+        path,
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
     )
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    """Write ``text`` to ``path`` atomically (P2-1): write to a temp file
+    in the same directory, then ``os.replace``. A crash mid-write can
+    never leave a truncated file at ``path`` — which would otherwise be
+    permanently locked in by the SKIPPED_EXISTING idempotency guard."""
+    tmp_path = path.with_name(f".{path.name}.tmp")
+    try:
+        tmp_path.write_text(text, encoding="utf-8")
+        os.replace(tmp_path, path)
+    except BaseException:
+        # never leave a half-written temp file behind
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+        raise
 
 
 def build_parser() -> argparse.ArgumentParser:
