@@ -1,6 +1,6 @@
 # V3-04V3b2a deterministic collect phase-effect proof foundation
 
-Status: **Codex-owned implementation contract / ADR; approved for implementation**
+Status: **Implemented; Codex independent review PASS**
 
 Date: 2026-09-28
 
@@ -457,3 +457,37 @@ Production behavior change: no
 Only after exact-head local evidence and all three required self-hosted checks
 are green may Codex update #143/#181, merge the one PR into `v3`, and clean the
 feature branch/worktree.
+
+## 14. Implementation and review record
+
+Implementation commit `f7e1a17f0094880738126d146297c38688308ceb` was produced
+by local Claude Code under this frozen Codex-owned contract. Codex's first
+adversarial review found missing public fact exports, four lint findings, and
+insufficient explicit rejection coverage for Gateway/process/bare-result/route
+observations; those findings were returned to Claude Code and corrected before
+this record was written.
+
+Codex independently reviewed the corrected implementation and records
+**REVIEW PASS**. The exact implementation head preserves the approved boundary:
+only an exact persisted sequence-5 COLLECT INTENT plus strict C2a receipts and
+strict C2b COMMITTED publications may mint the private-capability proof. Direct,
+mapping/duck, subclass, Gateway outcome, process-status, bare Agent result, and
+route-only observations cannot mint it. No production adapter, effect, append,
+schema, V2 path, or broader completeness claim was added.
+
+Local validation on that implementation head:
+
+- targeted collect-effect proof tests: 44 passed;
+- affected sidecar/C2a/C2b/Agent/Gateway/routing/Product Control/packaging
+  suite: 2,351 passed, 3 skipped;
+- all V3 plus packaging: 3,938 passed, 10 skipped;
+- Windows-compatible characterization: 15 passed, 6,403 deselected;
+- fixture-only Agent smoke: 5/5 passed (harness wiring only);
+- changed-file Ruff and `git diff --check`: passed;
+- full Windows suite: 6,386 passed, 15 skipped, with 17 known baseline-identical
+  platform failures (path separators, locale/newline behavior, and unavailable
+  POSIX `fcntl`). The same 17 node IDs fail on unmodified baseline
+  `7415975f745f42d7ac8eac5d20f6eb564b8e5cb9`.
+
+Merge remains contingent on exact PR-head self-hosted `v3-characterization`,
+`focused-tests`, and `full-suite` checks all succeeding.
