@@ -43,8 +43,8 @@ EXIT_NO_RESOLUTION = 3
 def fetch_settlement_facts(db_path: Path, market_id: str) -> dict[str, object]:
     """Return the settlement facts block for one market.
 
-    Raises ``sqlite3`` errors and ``KeyError``-free misses via return value:
-    an empty dict means no resolution row exists (fail closed upstream).
+    Raises no exception for a missing row: a missing row is signaled
+    by returning an empty dict (fail closed upstream via exit 3).
     """
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
@@ -101,7 +101,19 @@ def main(argv: list[str] | None = None) -> int:
         )
         return EXIT_USAGE
 
-    facts = fetch_settlement_facts(db_path, args.market_id)
+    try:
+        facts = fetch_settlement_facts(db_path, args.market_id)
+    except sqlite3.Error as exc:
+        # DB-level failure (corrupt file, lock, etc.). Undefined exit-1
+        # tracebacks would leave the orchestrating LLM without a branch
+        # rule — route everything to EXIT_USAGE so "non-zero => no spawn"
+        # holds unconditionally (#333 review P2-1).
+        print(
+            json.dumps({"error": "db_error", "detail": str(exc)}),
+            file=sys.stderr,
+        )
+        return EXIT_USAGE
+
     if not facts:
         print(
             json.dumps(

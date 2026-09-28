@@ -240,9 +240,11 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
        - **结算事实确定性注入（#333，禁止手写赛果）**：spawn 前必须执行
          `python scripts/hindsight_envelope_facts.py --market-id <id>`，
          把 stdout JSON **逐字**贴进委派信封（含 winning_outcome/
-         resolved_at/source/score）；exit 3（无结算行）→ 不 spawn、
-         该 market 留 pending；**禁止 LLM 手写任何 winning/赛果表述**——
-         9/27 4016640「实际 home 胜」幻觉（真实 draw 2-2）即手写事故
+         resolved_at/source/score）；**任何非 0 退出码（exit 2 参数/DB 错误、
+         exit 3 无结算行）→ 一律不 spawn、该 market 留 pending**；score 为
+         可选字段（payload 无比分时省略，不属输出不完整）；**禁止 LLM
+         手写任何 winning/赛果表述**——9/27 4016640「实际 home 胜」幻觉
+         （真实 draw 2-2）即手写事故
        - **consume-before-analyzed（顺序强制）**：promote 成功 ≠ 完成。
           必须按以下顺序推进，任何一步失败该 market 保持 pending、
           daily review 主体继续（不中止 run）：

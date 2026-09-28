@@ -105,6 +105,17 @@ class TestFailClosed:
         )
         assert rc == 2
 
+    def test_corrupt_db_sqlite_error_routes_to_exit_2(self, tmp_path, capsys):
+        # P2-1 (#333 review): a corrupt/unreadable DB must not crash with
+        # an undefined exit 1 — every non-zero exit must be 2 or 3 so the
+        # orchestrating LLM has a deterministic "non-zero => no spawn"
+        # branch rule.
+        bad = tmp_path / "corrupt.db"
+        bad.write_bytes(b"not a sqlite file at all")
+        rc = mod.main(["--market-id", "4016640", "--db", str(bad)])
+        assert rc == 2
+        assert "db_error" in capsys.readouterr().err
+
     def test_market_id_required(self, capsys):
         with pytest.raises(SystemExit) as exc:
             mod.main([])

@@ -216,8 +216,9 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
   优先于委派决策，不在 specialist 内部执行）
 - **结算事实确定性注入（#333）**：信封必须携带
   `python scripts/hindsight_envelope_facts.py --market-id <id>` 的
-  stdout JSON 逐字块（winning_outcome/resolved_at/source/score）；
-  脚本 exit 3（无结算行）→ 不 spawn、market 留 pending。编排 LLM
+  stdout JSON 逐字块（winning_outcome/resolved_at/source，score 为
+  可选字段、payload 无比分时省略）；任何非 0 退出码（exit 2 参数/DB
+  错误、exit 3 无结算行）→ 不 spawn、market 留 pending。编排 LLM
   禁止手写任何 winning/赛果表述（9/27 4016640「实际 home 胜」幻觉、
   真实 draw 2-2 即手写事故）；specialist 以信封内该 JSON 块为
   结算事实唯一来源，归因不得依赖信封里的自然语言赛果描述
