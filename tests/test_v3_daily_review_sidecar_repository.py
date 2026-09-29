@@ -2108,13 +2108,17 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # (the intent-issuance service) and its additive re-export in
         # the package initializer; V3-04V3b2a added the read-only
         # collect phase-effect proof module over the same public
-        # sidecar/C2a/C2b value contracts; every other application
-        # module — the Product Control read/store boundary this fence
-        # was written for — still must not touch sidecar tables.
+        # sidecar/C2a/C2b value contracts; V3-04V3b2b added the
+        # proof-gated collect completion module over the same public
+        # contracts and the existing repository port; every other
+        # application module — the Product Control read/store boundary
+        # this fence was written for — still must not touch sidecar
+        # tables.
         if path.name in (
             "__init__.py",
             "sidecar_intent_issuance.py",
             "sidecar_collect_effect_proof.py",
+            "sidecar_collect_completion.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")
