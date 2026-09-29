@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260906T000458Z-m007-t24-bee46c335bed",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-forebet-sportsmole-playmakerstats-previews",
+    "evidence-1-sportsgambler-toffeeweb-match-previews",
+    "evidence-2-sportsmole-preview-wikipedia-2026-27-stade-rennais-season",
+    "evidence-3-ligue1-com-official-match-report-flashscore-feature",
+    "evidence-4-sportsmole-preview-besoccer-injury-list",
+    "evidence-5-sportskeeda-prediction-ligue1-com-report",
+    "evidence-6-playmakerstats-yahoo-sports-preview"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. The away-first ranking is supported by multiple independent, mutually corroborating evidence streams: heavily one-sided H2H (Rennes unbeaten in last 7, 15/23 wins), Angers' poor home form (winless in 7 straight home league games, sub-1 goal/match), current standings/results verifiable from official records, and an in-form striker (Lepaul, 7-match scoring streak) sourced from the official league site — the highest-reliability item in the packet. Crucially, the assessment does not cherry-pick: contrary evidence (Samba injury, Rennes blowing two-goal leads in both openers, Angers' improved 3-1 win at Auxerre) is explicitly included, reflected in the limitations, and given weight in the probability distribution (draw 0.27, home 0.24 rather than a lopsided away-lean). The 'medium' confidence is appropriately calibrated given only two matchdays of current-season data, and the contrary_case is substantive rather than perfunctory. Minor deductions: heavy reliance on preview/aggregator sites (Forebet, SportsGambler, Sportskeeda) of moderate reliability, small current-season sample, and some evidence is dated from last season's H2H history which may reflect older squads — but these weaknesses are acknowledged rather than hidden. No market-blind violations, no veto triggers, evidence IDs and sources are coherent with claims. Verdict: CLEAR.",
+  "packet_digest": "sha256:297eabba223facc05748893eb6b2ecb071b17611de8d95f3e80ecee366803848",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:ac5ec01b-42a3-48fe-ab78-2f3089bc3480",
+    "run_id": "ac5ec01b-42a3-48fe-ab78-2f3089bc3480",
+    "model": "glm-5.2"
+  }
+}

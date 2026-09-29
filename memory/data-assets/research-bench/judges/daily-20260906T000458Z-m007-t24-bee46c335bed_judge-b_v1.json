@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m007-t24-bee46c335bed",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:297eabba223facc05748893eb6b2ecb071b17611de8d95f3e80ecee366803848",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-forebet-sportsmole-playmakerstats-previews",
+    "evidence-2-sportsmole-preview-wikipedia-2026-27-stade-rennais-season",
+    "evidence-3-ligue1-com-official-match-report-flashscore-feature",
+    "evidence-4-sportsmole-preview-besoccer-injury-list",
+    "evidence-5-sportskeeda-prediction-ligue1-com-report"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. The away-lean conclusion rests on verifiable, independently corroborated facts: heavily one-sided H2H (Rennes unbeaten in last 7, 15/23 wins), Angers' winless home streak with sub-1-goal-per-game home scoring, current standings/results, and an in-form striker (Lepaul, 7-match scoring streak) sourced from the official league site. Critically, the assessment does not overstate its case: it explicitly surfaces contrary evidence (Samba injury, Rennes blowing two-goal leads in both openers, Angers' improved 3-1 win at Auxerre), assigns a meaningful draw probability (0.27), sets medium confidence appropriate to a two-matchday sample, and documents limitations and a contrary_case. Sources are a reasonable mix of statistical preview aggregators and at least one high-reliability official source; no veto triggers present. Minor deductions: preview/betting sites dominate the sourcing (moderate reliability), season form sample is thin, and the probability spread (0.49/0.27/0.24) is plausible but not rigorously derived — hence CLEAR rather than exemplary, with confidence slightly below maximum.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:17c3ff21-0c50-4685-a93c-e2c7c956aa12",
+    "run_id": "17c3ff21-0c50-4685-a93c-e2c7c956aa12",
+    "model": "glm-5.2"
+  }
+}

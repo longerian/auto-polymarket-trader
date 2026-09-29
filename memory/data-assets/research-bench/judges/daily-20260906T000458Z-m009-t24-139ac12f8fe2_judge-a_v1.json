@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260906T000458Z-m009-t24-139ac12f8fe2",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:1e82adbdebca0d9da40d41ee2524fe1f852bcf05064bb9b815850dcc77f06675",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-arsenal-vs-chelsea-complete-head-to-head-record",
+    "evidence-2-sports-mole-arsenal-vs-chelsea-preview",
+    "evidence-3-sports-mole-evening-standard-chelsea-team-news",
+    "evidence-4-evening-standard-chelsea-xi-vs-arsenal",
+    "evidence-5-sports-mole-arsenal-vs-chelsea-preview"
+  ],
+  "rationale": "The assessment demonstrates balanced, well-sourced reasoning. Evidence spans multiple independent outlets (Yahoo Sports, Premier League official, Sports Mole, Evening Standard), all with named URLs and publication dates within 24h of cutoff. The H2H evidence (evidence-0) is a multi-season venue-specific record, a strong and durable signal, correctly weighted toward home. Counter-evidence is genuinely engaged rather than dismissed: Arsenal's defensive absences (evidence-2) and Chelsea's attacking form (evidence-4) are cited and reflected in the sub-0.55 home probability. The probability vector (0.52/0.26/0.22) is coherent with the stated evidence balance, and 'medium' confidence with 'aligned' market consistency is appropriately calibrated to the acknowledged limitations (2-match sample, unconfirmed XIs, reshaped midfields on both sides). The contrary_case is substantive and specific, not pro-forma. Limitations section is honest and identifies the main epistemic gaps. No evidence of hindsight leakage, result-anchoring, or one-sided narrative. Minor deductions: reliance on predicted lineups and the small early-season sample slightly cap confidence, but these are disclosed rather than hidden. Overall the research quality clears the bar.",
+  "packet_digest_field": "sha256:1e82adbdebca0d9da40d41ee2524fe1f852bcf05064bb9b815850dcc77f06675",
+  "packet_digest_final": "sha256:1e82adbdebca0d9da40d41ee2524fe1f852bcf05064bb9b815850dcc77f06675",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:83bf86fe-e3e6-4a87-b21c-a5a59986f4bc",
+    "run_id": "83bf86fe-e3e6-4a87-b21c-a5a59986f4bc",
+    "model": "glm-5.2"
+  }
+}

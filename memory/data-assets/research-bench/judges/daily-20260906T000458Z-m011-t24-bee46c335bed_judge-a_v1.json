@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260906T000458Z-m011-t24-bee46c335bed",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:93e2b7193d1ff80df230bf875aa0381d605b6fe02993e5b920790bda57e8b8b7",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-1-sportskeeda-prediction-article",
+    "evidence-5-sportskeeda-prediction-article"
+  ],
+  "rationale": "The research is internally consistent and honest about its weaknesses. Sources are mid-tier preview outlets (Sports Mole, Sportskeeda, Football Whispers) but key facts are cross-confirmed: standings corroborated by BBC/ESPN tables, and the H2H streak (Osasuna unbeaten in last 10 league visits to Mendizorroza) is corroborated against a separate H2H record. The final ranking (home > draw > away, low confidence) is a defensible synthesis: it leans on current-season home form (Alaves 2/2 home wins, strong defensive record) while explicitly acknowledging the stronger historical signal favoring Osasuna via a well-developed contrary_case and a near-flat probability distribution (0.36/0.33/0.31) that reflects genuine uncertainty. Limitations are candid: 3-round sample, expected rather than confirmed lineups, H2H-vs-form conflict flagged, market-blindness stated. No fabricated precision, no cherry-picking, no veto triggers. The two most material evidence items are the Osasuna H2H dominance (evidence-1) and the Alaves home form (evidence-5), since the forecast is essentially a weighing of these two conflicting signals. Minor deduction for reliance on secondary sources and a FootyStats defensive split cited without direct link, but this does not rise to WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:51060d2b-3bd5-41a1-92c3-5792dbd8a68e",
+    "run_id": "51060d2b-3bd5-41a1-92c3-5792dbd8a68e",
+    "model": "glm-5.2"
+  }
+}

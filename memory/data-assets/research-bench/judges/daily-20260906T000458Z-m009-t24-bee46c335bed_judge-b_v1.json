@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260906T000458Z-m009-t24-bee46c335bed",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:aa496e6b1db66190b2ef6c233adfcf96da2bd33cf4e1608d18056af05ccaccbd",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-arsenal-vs-chelsea-complete-head-to-head-record",
+    "evidence-2-sports-mole-arsenal-vs-chelsea-preview",
+    "evidence-3-sports-mole-evening-standard-chelsea-team-news"
+  ],
+  "rationale": "The research is well-sourced and internally balanced. Key evidence: a verifiable venue-specific H2H (five straight Arsenal home wins vs Chelsea, with dated match examples) from an established outlet (evidence-0); Arsenal defensive absences (Saliba, Timber, Mosquera doubt) from a preview outlet with cross-outlet consistency noted (evidence-2); and Chelsea's midfield disruption after the Enzo Fernandez sale plus Caicedo injury doubt (evidence-3). Sources are mainstream sports media (Yahoo Sports, official Premier League site, Sports Mole, Evening Standard) — reasonable reliability for team news and H2H facts, all published at 2026-09-05, before the cutoff. Reasoning is adequate: the researcher explicitly built a contrary_case (Chelsea's in-form front three vs an untested Konsa-Gabriel pairing), acknowledged limitations (2-match early-season sample, no confirmed XIs, untested Chelsea pivot), and arrived at a moderate home-favourite probability (0.52/0.26/0.22) with medium confidence — a calibrated conclusion that engages both supporting and opposing evidence rather than cherry-picking. Ranking (home > draw > away) is consistent with the evidence weighting. No market-blindness violations, no veto triggers, and the limitations honestly bound the claim strength. Minor deduction: predicted rather than confirmed lineups and reliance on a small season sample, but these are disclosed and do not undermine the judgment. Case passes review.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:25d90a63-0df7-470e-94ce-4104dccee97d",
+    "run_id": "25d90a63-0df7-470e-94ce-4104dccee97d",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m008-t24-bee46c335bed",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:e5dd6b5101374ba90bb5917aca5009785b101e8bc4d3d374cbf22b63fdb22f65",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-get-german-football-news",
+    "evidence-1-sportsmole-match-guide",
+    "evidence-3-bundesliga-com-season-preview",
+    "evidence-4-bundesliga-com-season-preview",
+    "evidence-6-sportsmole-data-analysis"
+  ],
+  "rationale": "Research quality is good. Sources are reliable: two Bundesliga.com official season previews (high factual reliability), a reputable German outlet match report, and a public model aggregate used appropriately as a sanity anchor rather than a primary input. Reasoning is balanced: home-favorite ranking is supported by Frankfurt's attacking form (Ebnoutalib MD1 hat-trick, Burkardt cup form, recent H2H edge), while contrary factors (Frankfurt's defensive leaks, Koch injury doubt, Augsburg's 3-0 opener and settled squad) are explicitly surfaced in limitations and a genuine contrary_case. Limitations are honest and specific (only one MD1 played, weak opponent for Augsburg's win, no xG data, pending Koch diagnosis). Medium confidence is appropriately calibrated given early-season noise. Minor deduction: summary probabilities (0.45/0.26/0.29) diverge slightly from the cited model aggregate (~42/26/32) without explicit reconciliation, and pre-season results (0-7 Brentford loss, 11-0 cup rout) are low-signal; neither rises to WATCH level. No vetoes, no unsupported claims, market consistency consistent throughout.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:ee70d4b2-2db7-426d-8a59-bd7bf9f0d4a9",
+    "run_id": "ee70d4b2-2db7-426d-8a59-bd7bf9f0d4a9",
+    "model": "glm-5.2"
+  }
+}

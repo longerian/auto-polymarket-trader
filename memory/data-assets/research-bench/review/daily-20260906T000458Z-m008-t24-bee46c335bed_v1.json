@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m008-t24-bee46c335bed",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-get-german-football-news",
+      "evidence-1-sportsmole-match-guide",
+      "evidence-3-bundesliga-com-season-preview",
+      "evidence-4-bundesliga-com-season-preview",
+      "evidence-6-sportsmole-data-analysis"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ],
+    "review_reason": "structural_check_failed",
+    "structural_checks": {
+      "ranking_complete": true,
+      "contrary_case_present": true,
+      "evidence_count": true,
+      "independent_publishers": true,
+      "evidence_grounded": true,
+      "evidence_freshness": false,
+      "no_post_cutoff_evidence": true
+    }
+  }
+]

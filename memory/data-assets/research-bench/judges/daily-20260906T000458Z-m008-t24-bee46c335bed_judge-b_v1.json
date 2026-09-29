@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m008-t24-bee46c335bed",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:e5dd6b5101374ba90bb5917aca5009785b101e8bc4d3d374cbf22b63fdb22f65",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-get-german-football-news",
+    "evidence-1-sportsmole-match-guide",
+    "evidence-3-bundesliga-com-season-preview",
+    "evidence-4-bundesliga-com-season-preview",
+    "evidence-6-sportsmole-data-analysis"
+  ],
+  "rationale": "Research meets contract requirements. Ranking (home>away>draw) is supported by cited evidence: Frankfurt's attacking form (Ebnoutalib hat-trick, Burkardt cup goals) and slight H2H edge vs Augsburg's 3-0 win over a weak Schalke side. Sources are reliable (two official Bundesliga.com previews, reputable German football outlet, corroborated match guide), all pre-cutoff, with the proprietary model aggregate appropriately flagged as a sanity anchor rather than a primary input. Stated probabilities (0.45/0.26/0.29) are broadly consistent with the model anchor (~42/26/32) with modest defensible adjustments. Strengths: explicit limitations (small sample of MD1, Koch injury uncertainty, no xG data, Schalke-opponent quality caveat) and a genuine contrary_case acknowledging Augsburg's momentum and Frankfurt's defensive fragility. Minor deductions: evidence is thin on Augsburg's away form specifically, and the home probability edge leans heavily on noisy pre-season/MD1 signals; medium confidence is appropriately calibrated. No vetoes, no unsupported claims, no hindsight leakage detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0e00126b-122c-484b-823e-ca177b1abcd5",
+    "run_id": "0e00126b-122c-484b-823e-ca177b1abcd5",
+    "model": "glm-5.2"
+  }
+}

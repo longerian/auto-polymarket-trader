@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m011-t24-bee46c335bed",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole-match-preview",
+      "evidence-1-sportskeeda-prediction-article",
+      "evidence-5-sportskeeda-prediction-article"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

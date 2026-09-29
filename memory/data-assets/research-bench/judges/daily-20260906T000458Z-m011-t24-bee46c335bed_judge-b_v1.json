@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260906T000458Z-m011-t24-bee46c335bed",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:93e2b7193d1ff80df230bf875aa0381d605b6fe02993e5b920790bda57e8b8b7",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-preview",
+    "evidence-1-sportskeeda-prediction-article",
+    "evidence-5-sportskeeda-prediction-article"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. (1) Source quality: the anchor factual claim (both sides unbeaten, 7 points, standings positions) comes from Sports Mole, an established preview outlet, and is explicitly cross-confirmed against BBC/ESPN tables — the strongest corroboration practice in the packet. Secondary sources (Sportskeeda, Football Whispers) are appropriately flagged as such. (2) Reasoning adequacy: the forecast probability spread (0.36/0.33/0.31) correctly reflects the genuinely conflicting signals — Alavés' perfect current home form and defensive record versus Osasuna's deep H2H dominance (unbeaten in last 10 league visits, 1 Alavés win in last 14 meetings) and Budimir's H2H scoring record. Rather than picking one narrative, the producer priced the tension into a near-flat distribution, which is the epistemically honest response to conflicting evidence. (3) Calibration: 'low' confidence is correctly chosen given only three rounds of season data, expected (not confirmed) lineups, and the H2H-vs-form conflict. (4) Market-blind compliance is asserted and no market prices leak into the reasoning. (5) A substantive contrary_case is provided rather than ignored, and limitations are candid (thin sample, possible defensive regression, unconfirmed team news). One minor deduction: two of four evidence items share a single Sportskeeda URL and no primary/statistical source (e.g., direct xG data citation) backs the 1.75-vs-1.35 xG split mentioned in the summary, but these weaknesses are disclosed and do not undermine the overall soundness. No cherry-picking, no hindsight contamination, no veto triggers.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:523f3b1d-7d26-4882-a5f4-e1ba904a9138",
+    "run_id": "523f3b1d-7d26-4882-a5f4-e1ba904a9138",
+    "model": "glm-5.2"
+  }
+}

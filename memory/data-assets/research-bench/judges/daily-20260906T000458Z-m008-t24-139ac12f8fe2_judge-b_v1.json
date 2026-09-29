@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m008-t24-139ac12f8fe2",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:0497f60c610d8ff09ce85790dd16f0225189713da1c5560ab70d3497b8cd74e3",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-get-german-football-news",
+    "evidence-3-bundesliga-com-season-preview",
+    "evidence-4-bundesliga-com-season-preview",
+    "evidence-6-sportsmole-data-analysis"
+  ],
+  "rationale": "Research quality is solid and internally consistent. (1) Source reliability: two official Bundesliga.com season previews (high reliability for club facts), a reputable German outlet match report, and a public model aggregate explicitly flagged as a sanity anchor, not a primary input — appropriate epistemic hygiene. (2) Reasoning adequacy: the home-lean ranking is well supported by Frankfurt's attacking form (MD1 3-3 with Ebnoutalib hat-trick, 11-0 Cup win, Burkardt scoring) and slight recent H2H edge, while the 0.45/0.26/0.29 split correctly avoids overstating the favorite given Augsburg's clean-sheet opener and settled squad. (3) Hindsight-proofing: the packet explicitly acknowledges its own weaknesses — small sample (one matchday), Schalke's weakness limiting Augsburg's signal, Koch's pending injury diagnosis, missing xG data — and includes a genuine contrary_case rather than one-sided framing. No veto_reasons, limitations are candid, market_consistency noted as aligned. Minor deductions: reliance on pre-season form (noisy, e.g., 0-7 Brentford loss cuts both ways) and no advanced-metrics feed, but these are disclosed rather than hidden. Evidence [2] (Sportsmole match guide) is excluded from material_evidence_ids as its content duplicates Augsburg's MD1 result already covered by the season preview and adds little independent weight. Overall: adequate evidence, reliable sourcing, calibrated medium confidence — CLEAR.",
+  "note_field_order": "packet_digest is also echoed here per instruction to end with digest: sha256:0497f60c610d8ff09ce85790dd16f0225189713da1c5560ab70d3497b8cd74e3",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:2bead6ce-077d-4146-8b87-f0df2ea6237e",
+    "run_id": "2bead6ce-077d-4146-8b87-f0df2ea6237e",
+    "model": "glm-5.2"
+  }
+}

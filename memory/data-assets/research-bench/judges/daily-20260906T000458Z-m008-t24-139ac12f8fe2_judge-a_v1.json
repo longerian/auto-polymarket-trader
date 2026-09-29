@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m008-t24-139ac12f8fe2",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0497f60c610d8ff09ce85790dd16f0225189713da1c5560ab70d3497b8cd74e3",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-get-german-football-news",
+    "evidence-1-sportsmole-match-guide",
+    "evidence-3-bundesliga-com-season-preview",
+    "evidence-4-bundesliga-com-season-preview",
+    "evidence-6-sportsmole-data-analysis"
+  ],
+  "rationale": "The research meets a solid quality bar. Evidence covers both sides symmetrically: two official Bundesliga.com season previews (high reliability) for baseline squad/season context, a reputable German outlet match report for Frankfurt's MD1, a corroborated match-guide result for Augsburg's MD1, and a public model aggregate used explicitly as a sanity anchor rather than a primary input. Sources are cited with URLs, publication dates, and reliability notes. Reasoning shows good epistemic hygiene: an explicit contrary_case arguing the away/draw thesis, limitations flagging small-sample MD1/pre-season noise, the weak opponent behind Augsburg's 3-0 win, the unresolved Koch injury, and the absence of xG data — all material uncertainties disclosed. The final split (home 0.45 / draw 0.26 / away 0.29) is directionally consistent with the cited model anchor (0.42/0.26/0.32); the modest home uplift is plausibly justified by the stated recent H2H edge and home advantage, though it is a slight extrapolation beyond the anchor — this keeps confidence below 0.85 but does not warrant WATCH. No unexplained jumps, no source treated as stronger than its stated reliability, no veto triggers present.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:420c08d4-0530-474f-b893-ab9605072874",
+    "run_id": "420c08d4-0530-474f-b893-ab9605072874",
+    "model": "glm-5.2"
+  }
+}
