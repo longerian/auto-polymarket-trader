@@ -45,6 +45,25 @@ C2a receipt, and C2b publication reads, and the one deterministic
 output of every C2a receipt named by one exact persisted COLLECT INTENT
 has an exact C2b COMMITTED publication fact; it grants no completion,
 global-completeness, run-health, or production authority.
+
+It also exposes the additive V3-04V3b2b one-step proof-gated COLLECT
+completion boundary in ``trader.application.sidecar_collect_completion``:
+the frozen public ``CompleteSidecarCollectRequest`` and
+``SidecarCollectCompletionResult``/
+``SidecarCollectCompletionDisposition`` values, the narrow
+``SidecarCollectCompletionPort`` Protocol over the existing strict
+sidecar repository ``get``/``append_checkpoint`` semantics, the typed
+fixed-secret-safe ``SidecarCollectCommitUnknown`` unresolved-commit
+failure, and the one ``SidecarCollectCompletionService`` that consumes
+an exact genuine collect phase-effect proof (re-validated by the
+private proof handoff at both request construction and service entry),
+re-proves the current durable sequence-5 COLLECT INTENT binding, mints
+the domain-separated completion idempotency identity, and attempts at
+most one exact sequence-6 COLLECT ``COMPLETED`` append per invocation;
+a committed result is minted only by the service over the complete
+proven result semantics. The boundary is
+pre-cutover and grants no phase-effect, next-intent, parent-finalization,
+or production authority.
 """
 
 from trader.application.product_control_read import (
@@ -91,6 +110,16 @@ from trader.application.product_control_store import (
     PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA,
     ProductControlStoreSnapshotAdapter,
 )
+from trader.application.sidecar_collect_completion import (
+    SIDECAR_COLLECT_COMPLETION_IDEMPOTENCY_KEY_PREFIX,
+    SIDECAR_COLLECT_COMPLETION_IDEMPOTENCY_KEY_SCHEMA,
+    CompleteSidecarCollectRequest,
+    SidecarCollectCommitUnknown,
+    SidecarCollectCompletionDisposition,
+    SidecarCollectCompletionPort,
+    SidecarCollectCompletionResult,
+    SidecarCollectCompletionService,
+)
 from trader.application.sidecar_collect_effect_proof import (
     SIDECAR_COLLECT_COMMIT_DIGEST_SCHEMA,
     SIDECAR_COLLECT_PROOF_FINGERPRINT_SCHEMA,
@@ -128,6 +157,8 @@ __all__ = [
     "PRODUCT_CONTROL_SNAPSHOT_ID_MAX_LENGTH",
     "PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA",
     "SIDECAR_COLLECT_COMMIT_DIGEST_SCHEMA",
+    "SIDECAR_COLLECT_COMPLETION_IDEMPOTENCY_KEY_PREFIX",
+    "SIDECAR_COLLECT_COMPLETION_IDEMPOTENCY_KEY_SCHEMA",
     "SIDECAR_COLLECT_PROOF_FINGERPRINT_SCHEMA",
     "SIDECAR_COLLECT_PROOF_ID_SCHEMA",
     "SIDECAR_COLLECT_PUBLICATION_VERIFIER_VERSION",
@@ -144,6 +175,7 @@ __all__ = [
     "CandidateRead",
     "CandidateTimeline",
     "CandidateTimelineEventRead",
+    "CompleteSidecarCollectRequest",
     "ExplainCandidateRequest",
     "ExplainCandidateResponse",
     "GetAgentActivityRequest",
@@ -171,6 +203,11 @@ __all__ = [
     "ProductControlSourceError",
     "ProductControlSourceUnavailable",
     "ProductControlStoreSnapshotAdapter",
+    "SidecarCollectCommitUnknown",
+    "SidecarCollectCompletionDisposition",
+    "SidecarCollectCompletionPort",
+    "SidecarCollectCompletionResult",
+    "SidecarCollectCompletionService",
     "SidecarCollectPublicationFact",
     "SidecarCollectPublicationVerifier",
     "SidecarCollectReceiptFact",

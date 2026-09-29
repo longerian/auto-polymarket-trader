@@ -211,6 +211,11 @@ _COMMITTED_EARLY_TEXT = (
     "publication is not the authorized collect effect"
 )
 
+_NOT_GENUINE_PROOF_TEXT = (
+    "the supplied value is not an exact genuine collect phase-effect "
+    "proof minted by the verifier over proven durable facts"
+)
+
 
 class SidecarPhaseEffectVerifierIdentity(StrEnum):
     """Closed identity of one supported phase-effect verifier.
@@ -561,6 +566,46 @@ class SidecarPhaseEffectProof:
                 "a proof is minted only by the verifier over proven durable "
                 "facts"
             )
+
+
+def _validate_genuine_collect_proof(
+    proof: SidecarPhaseEffectProof,
+) -> None:
+    """Module-private genuine-proof validation handoff (V3-04V3b2b).
+
+    The minimum private handoff the one sibling application completion
+    service consumes before any durable read or append attempt. It
+    requires the exact proof class (never a subclass, mapping, tuple,
+    duck type, or scalar) and then re-runs the complete frozen
+    proof-value invariants from their single source of truth — the
+    proof class's own ``__post_init__`` — over the supplied value's
+    current fields: every exact field shape (so an equal-valued
+    subclass of the parent identity, an evidence ref, a receipt fact,
+    or any text/tuple field rejects exactly as at construction), the
+    frozen proof contract version, the collect verifier identity and
+    version, the exact collect phase, the canonical fingerprint
+    re-derivation over the complete proof semantics, the separately
+    domain-separated proof-id re-derivation, and the module-private
+    mint capability bound to exactly those semantics. Every validation
+    failure — including a reflectively tampered malformed field that
+    would raise a raw type or attribute error inside the derivation —
+    is normalized to the one typed fixed-secret-safe rejection with
+    suppressed cause and context, so no source message, value, ref,
+    hash, or secret can leak. It mints nothing, creates no proof,
+    source, receipt, or public alternate constructor, and changes no
+    public constructor validation taxonomy.
+    """
+
+    if type(proof) is not SidecarPhaseEffectProof:
+        _reject_typed(_NOT_GENUINE_PROOF_TEXT)
+    try:
+        # The single source of truth for every proof-value invariant,
+        # canonical fingerprint/proof-id derivation, and the exact
+        # private mint-capability binding, re-run over the current
+        # field values of the already constructed instance.
+        SidecarPhaseEffectProof.__post_init__(proof)
+    except Exception:
+        _reject_typed(_NOT_GENUINE_PROOF_TEXT)
 
 
 class SidecarPhaseEffectProofSource(Protocol):
