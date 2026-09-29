@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260906T000458Z-m009-t2-ff65a85863ab",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:663617ff41227fd90c002cbe34d62f4e88ee725f9590c83ad5110c7df846b036",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-chelsea-fc-official-site",
+    "evidence-0-sports-mole",
+    "evidence-2-evening-standard"
+  ],
+  "rationale": "研究质量良好。核心方向性证据链完整且相互独立：切尔西官网一手发布会确认 Caicedo 伤情存疑（evidence-1，最高可靠性一手来源，直接支持主队优势判断）；Sports Mole 提供阿森纳侧官方伤停与阵容缺口分析（evidence-0，Konsa 替补 Saliba 的论证具体）；Evening Standard 跟队记者预测阵容进一步佐证双方部署（evidence-2）。SI（evidence-3）作为第二独立出版商交叉印证，天气项（evidence-4）为排除性核查、非方向性材料。推理结构健全：明确列出 contrary_case（切尔西最强攻击线 + Arsenal 缺 Saliba/Timber 的客队取胜路径），limitations 诚实披露 T-2 首发未定与 Caicedo 最终可用性待定，据此选择 medium 置信而非高置信，判断与证据强度匹配。ranking（home>away>draw）与市场一致且无越权升级。未发现夸大、选择性引用或超出截止时间的信息。扣分点：weather25 为低权威数据源（但仅用于排除性核查，影响有限），且 Caicedo 出场与否在截止时仍未确定，方向性判断存在单一关键变量的不确定性——不足以降级为 WATCH，标注 CLEAR 并保留适度置信。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:31e5f77e-873a-443c-9703-465ca804c7e5",
+    "run_id": "31e5f77e-873a-443c-9703-465ca804c7e5",
+    "model": "glm-5.2"
+  }
+}

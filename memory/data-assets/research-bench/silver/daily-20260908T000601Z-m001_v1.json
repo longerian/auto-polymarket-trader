@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260908T000601Z-m001",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn-barcelona-results",
+      "evidence-1-fotmob-feyenoord-overview",
+      "evidence-2-yahoo-sports-mundo-deportivo-the-athletic-injury-report",
+      "evidence-3-the-athletic-match-injury-report",
+      "evidence-4-goal-com-match-preview",
+      "evidence-5-fotmob-feyenoord-overview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

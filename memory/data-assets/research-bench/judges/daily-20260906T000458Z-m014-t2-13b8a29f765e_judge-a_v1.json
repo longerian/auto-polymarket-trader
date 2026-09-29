@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260906T000458Z-m014-t2-13b8a29f765e",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:aef3ebb4488f5a9bcff55bc4f9d4e4e8ec0b89b64894463aadd0029ed2f02408",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-italia-report-dalla-continassa",
+    "evidence-1-fotmob-injured-suspended-panel-alimentato-da-opta",
+    "evidence-2-virgilio-sport-statistiche-stagionali-serie-a",
+    "evidence-3-sky-sport-italia",
+    "evidence-4-eurosport-italia",
+    "evidence-5-bwin-it"
+  ],
+  "rationale": "The assessment demonstrates high evidence quality and sound reasoning within the cutoff. Six independent, reputable sources (Goal.com Italia direct from Continassa, FotMob/Opta injury panel, Virgilio league stats, Sky Sport lineups, Eurosport H2H, bwin odds) are internally consistent and were freshness-checked within 24-48h of the match. Reasoning is balanced: the home>draw>away ranking with medium confidence is explicitly justified by Juventus' defensive record and market alignment, while the contrary case (Juve injury crisis, 4 of last 7 H2H ending 0-0, draw ranked second) is candidly articulated rather than suppressed. Limitations are honest and specific (unverified match-day weather, probable-vs-official lineups) and correctly flagged as non-material with residual uncertainty. No hindsight leakage, no fabricated claims, no overconfidence. The bookmaker source is appropriately demoted to a sanity check rather than autonomous proof. No veto triggers present. Minor deduction in confidence reflects reliance on 'probabili' lineups and the unverified weather factor, which the packet itself acknowledges. Verdict: CLEAR. packet_digest: sha256:aef3ebb4488f5a9bcff55bc4f9d4e4e8ec0b89b64894463aadd0029ed2f02408",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:f540f037-d70d-408a-9aeb-424dbd7ce78e",
+    "run_id": "f540f037-d70d-408a-9aeb-424dbd7ce78e",
+    "model": "glm-5.2"
+  }
+}

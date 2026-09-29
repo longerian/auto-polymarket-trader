@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260908T000601Z-m001",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:6b2b5aa681739e395f3469f40dafd879318b8f5b0f7ff9cdbfd266b5e361a855",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-espn-barcelona-results",
+    "evidence-1-fotmob-feyenoord-overview",
+    "evidence-2-yahoo-sports-mundo-deportivo-the-athletic-injury-report",
+    "evidence-3-the-athletic-match-injury-report",
+    "evidence-4-goal-com-match-preview",
+    "evidence-5-fotmob-feyenoord-overview"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. (1) Evidence quality: six items spanning official/aggregated results (ESPN, FotMob), mainstream previews (Goal.com), and reputable injury reporting (Yahoo/Mundo Deportivo, The Athletic). Reliability notes are honest and calibrated, e.g., downweighting the pre-season friendly as low-signal. (2) Reasoning adequacy: the forecast (home 0.72 / draw 0.17 / away 0.11) follows coherently from the stated fundamentals — Barcelona's 4W start with 17:2 GD, home advantage at Camp Nou, individual-quality edge — tempered by acknowledged defensive absences (Eric Garcia suspension, Gavi, de Jong) and Feyenoord's counter-attacking threat. Medium confidence is appropriately conservative given no confirmed XIs and a 4-match league sample. (3) Market-blind compliance: limitations explicitly note probabilities are fundamentals-only with no price visibility; no leak indicators. (4) Contrary case is substantive rather than boilerplate, covering the transition-vulnerability and slow-start scenarios. Evidence is mutually corroborative (Feyenoord form appears in both [2] and [6] with consistent framing: unbeaten, potent attack, defensively leaky). No inconsistencies, fabricated-seeming claims, or unsupported probability jumps detected. Minor note: published_at dates for FotMob items (2026-09-01) slightly predate the 4-match sample narrative but are plausibly aggregated pages; not material. No veto grounds exist. Label: CLEAR with high confidence in that assessment.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:a5a73745-0b80-4dc2-b3b5-04d73c1464e8",
+    "run_id": "a5a73745-0b80-4dc2-b3b5-04d73c1464e8",
+    "model": "glm-5.2"
+  }
+}

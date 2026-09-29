@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260906T000458Z-m019-t2-f0932ac7f3b2",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:2cf05989e4369191ddb0a330fced2866d5ea881917dd53a290566c1a8428dd36",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-mightytips-aggregating-league-results",
+    "evidence-1-yahoo-sports-zerozero-preview",
+    "evidence-2-mundo-deportivo",
+    "evidence-3-f-tbolfantasy-convocatoria",
+    "evidence-4-the-football-faithful"
+  ],
+  "rationale": "研究质量良好，判定 CLEAR。(1) 证据链完整覆盖核心论点：主队状态崩坏（evidence-0，3轮1分丢9球且给出xG细节）、客队状态回升（evidence-1）、主队伤病/阵容动荡与主力中卫离队（evidence-2）、客队伤情有限且有官方大名单级确认（evidence-3）、市场交叉验证（evidence-4）。(2) 来源多元且可交叉验证：聚合预览、主流媒体（Yahoo）、西班牙本地权威媒体（Mundo Deportivo）、专业名单跟踪站（FútbolFantasy）、独立博彩预览，多数可靠性注记注明与他源一致，无明显单点依赖。(3) 推理过程诚实地列出了 limitations（首发未官宣、客队可能轮换、主队新援尾部风险）和 contrary_case（Elche 主场韧性、客队客场战绩一般），并将 confidence 恰当地定为 medium 而非 high——这种克制与市场价格（away 0.46-0.47）相符，未过度自信。(4) veto_reasons 为空且确实无合理的否决理由；evidence-5（场地/天气）仅作背景、不构成实质证据，故不计入 material。不足之处：证据方向全部偏向 away，缺乏对主队爆冷情景的独立量化证据（仅以市场价格间接覆盖），但 contrary_case 的存在弥补了这一缺陷，不构成降级理由。",
+  "packet_digest_check": "sha256:2cf05989e4369191ddb0a330fced2866d5ea881917dd53a290566c1a8428dd36",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:6ea5c10b-6084-400c-a98d-8f4d368f5ccf",
+    "run_id": "6ea5c10b-6084-400c-a98d-8f4d368f5ccf",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m007-t2-3f045d6c0a61",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.82,
+        "material_evidence_ids": [
+          "evidence-0-sport-fr",
+          "evidence-1-sportsgambler",
+          "evidence-2-incroyable-angers-sco",
+          "evidence-3-transfermarkt-france",
+          "evidence-4-onefootball-fr"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-sport-fr",
+          "evidence-1-sportsgambler",
+          "evidence-3-transfermarkt-france",
+          "evidence-4-onefootball-fr"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

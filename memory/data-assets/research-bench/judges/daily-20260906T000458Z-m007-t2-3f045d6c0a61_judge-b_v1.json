@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260906T000458Z-m007-t2-3f045d6c0a61",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-sport-fr",
+    "evidence-1-sportsgambler",
+    "evidence-3-transfermarkt-france",
+    "evidence-4-onefootball-fr"
+  ],
+  "rationale": "证据基础扎实：五个独立来源（法国主流媒体、阵容聚合站、球迷页转发的官方20人名单、Transfermarkt 数据、OneFootball 本地报道）相互交叉印证，均支持 away 排序第一。论据链完整：战绩（2战4分 vs 3分）、阵容深度（身价与缺阵对比）、锋线状态（Lepaul 连续破门）与市场定价（away≈0.51）方向一致。研究诚实记录了反面情形（雷恩两场先丢球、门将 Samba 伤疑、昂热主场历史不怯战）并将其作为限制 medium 置信度的理由，推理自洽。局限性披露恰当（缺一手官方首发、无气象数据但车程仅1.5h 影响甚微）。evidence-2 为二手转发，仅作互证，未列为 material。扣分点：赛季仅2轮样本极小、预测首发未获官方确认、'主场0-2负里尔'与'上轮客场3-1胜欧塞尔'的近期状态信号混杂，故不给更高置信度，但整体达到 CLEAR 标准。",
+  "packet_digest": "sha256:979bb71df9c9b4c25117e1c28031683c6f7d8b565ebda425ada4be32350e5ee3",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:92f4b0a9-c3ae-45a6-8ff2-430acb20b027",
+    "run_id": "92f4b0a9-c3ae-45a6-8ff2-430acb20b027",
+    "model": "glm-5.2"
+  }
+}

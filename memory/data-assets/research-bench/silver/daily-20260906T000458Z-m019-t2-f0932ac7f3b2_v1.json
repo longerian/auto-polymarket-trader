@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m019-t2-f0932ac7f3b2",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-mightytips-aggregating-league-results",
+      "evidence-1-yahoo-sports-zerozero-preview",
+      "evidence-2-mundo-deportivo",
+      "evidence-3-f-tbolfantasy-convocatoria",
+      "evidence-4-the-football-faithful"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

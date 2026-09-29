@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m014-t2-13b8a29f765e",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:aef3ebb4488f5a9bcff55bc4f9d4e4e8ec0b89b64894463aadd0029ed2f02408",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-italia-report-dalla-continassa",
+    "evidence-1-fotmob-injured-suspended-panel-alimentato-da-opta",
+    "evidence-2-virgilio-sport-statistiche-stagionali-serie-a",
+    "evidence-3-sky-sport-italia",
+    "evidence-4-eurosport-italia"
+  ],
+  "rationale": "Evidence base is solid and internally consistent. Injury/availability claims come from a major outlet with direct training-ground reporting (Goal.com Continassa report) and are corroborated by an independent Opta-fed data panel (FotMob) updated matchday. Season statistics (both teams on 6 pts, Juventus 0 goals conceded) are neutral league data from a major portal. Lineups are cross-confirmed by Sky, Gazzetta, Goal, and PianetaMilan. The bookmaker quote (evidence-5) is properly hedged as a sanity check only, not autonomous proof — good methodological hygiene, hence excluded from material evidence. Reasoning is adequate: the home>draw>away ranking is supported by the defensive record, home advantage, and market alignment, while confidence is appropriately capped at medium because the research acknowledges a genuine contrary case (Juventus injury emergency, 4 of last 7 H2H ending 0-0, more productive Milan attack). Limitations are honestly disclosed (unverified point weather forecast, probable rather than official lineups with ~1h to confirmation); neither rises to a veto given the residual uncertainty is explicitly framed as non-material. No hindsight leakage detected: all sources pre-date the 2026-09-06T16:50Z cutoff, and the assessment contains no result-dependent language. No veto reasons filed. Minor deduction: weather gap is a real, if small, unresolved input; and the contrary case is strong enough that 'medium' confidence is the correct call rather than an under-hedge. Overall: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f197add4-072c-4870-93f4-336406e7617a",
+    "run_id": "f197add4-072c-4870-93f4-336406e7617a",
+    "model": "glm-5.2"
+  }
+}

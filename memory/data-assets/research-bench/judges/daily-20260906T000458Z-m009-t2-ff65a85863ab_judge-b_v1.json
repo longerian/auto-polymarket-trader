@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260906T000458Z-m009-t2-ff65a85863ab",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-chelsea-fc-official-site",
+    "evidence-2-evening-standard",
+    "evidence-3-sports-illustrated"
+  ],
+  "rationale": "研究质量整体扎实，判 CLEAR。(1) 来源可靠性：五条证据中包含俱乐部官方一手发布会报道（Chelsea FC Official Site）与三家独立主流媒体（Sports Mole、Evening Standard、Sports Illustrated），其中 Evening Standard 与 SI 构成跨出版商独立佐证，weather25 仅用于排除性天气核查、未作为方向性证据，处理恰当。(2) 证据与结论的绑定：所有方向性证据均一致指向 home（Arsenal 主场、两连胜零封、防线缺口有成熟替补 Konsa；对手核心后腰 Caicedo 存疑、防守开局混乱 4-3），ranking（home>away>draw）与置信度 medium 同证据强度匹配——存在明确 contrary_case（切尔西 12 球最强攻击线、Saliba/Timber 缺阵、Caicedo 复出路径），未过度外推，market_consistency=aligned 但结论非简单照抄市场，给出独立论证链。(3) 推理充分性：limitations 诚实披露了 T-2 时点官方首发未公布、关键球员（Caicedo/Mosquera/Rice/Guimaraes）可用性待定，且无 missing-signal 命中但已重刷全部必查项，符合契约的诚实降级要求。weather 证据（evidence-4）未列入 material 因其为排除性核查而非支持方向的实质证据。未发现 hindsight 泄漏、schema 违规或 market_id 绑定问题。扣分项仅在于关键球员状态依赖赛前最后一练，方向性判断存在被推翻的现实路径，故不给满分置信。",
+  "packet_digest": "sha256:663617ff41227fd90c002cbe34d62f4e88ee725f9590c83ad5110c7df846b036",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d659e2cb-d0ed-4bfc-b9e2-0043ca32ed32",
+    "run_id": "d659e2cb-d0ed-4bfc-b9e2-0043ca32ed32",
+    "model": "glm-5.2"
+  }
+}

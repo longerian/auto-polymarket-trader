@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m007-t2-3f045d6c0a61",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:979bb71df9c9b4c25117e1c28031683c6f7d8b565ebda425ada4be32350e5ee3",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sport-fr",
+    "evidence-1-sportsgambler",
+    "evidence-2-incroyable-angers-sco",
+    "evidence-3-transfermarkt-france",
+    "evidence-4-onefootball-fr"
+  ],
+  "rationale": "证据链完整且相互独立：Sport.fr（本地主流媒体）与 SportsGambler（聚合站）两家独立出版方的预计首发高度一致；球迷页转发的官方20人名单（evidence-2）与 Sport.fr 的 Raolisoa 回归报道互证；Transfermarkt 提供战绩/身价的独立数据交叉验证。研究正确识别了支持 away 的核心因素（雷恩状态、阵容质量、昂热缺阵），并通过 contrary_case 与 limitations 诚实披露反面线索（雷恩防线两场丢4球、Samba 伤疑、昂热主场对雷恩历史不落下风），这与 medium 置信度和与市场一致的 away>draw>home 排序相称——未过度外推至 high，也未与定价脱节。未见单一来源依赖、无 veto 理由，推理与证据支持力度匹配。所有五条证据对结论均有实质贡献，故全部列为 material。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:3db79eff-167b-4dc6-927b-7d8de182d18b",
+    "run_id": "3db79eff-167b-4dc6-927b-7d8de182d18b",
+    "model": "glm-5.2"
+  }
+}

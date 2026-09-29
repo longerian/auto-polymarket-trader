@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260908T000601Z-m001",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-barcelona-results",
+    "evidence-1-fotmob-feyenoord-overview",
+    "evidence-2-yahoo-sports-mundo-deportivo-the-athletic-injury-report",
+    "evidence-3-the-athletic-match-injury-report"
+  ],
+  "rationale": "Research quality is high. Sources are reputable (ESPN official results, FotMob aggregate stats, The Athletic injury listings, mainstream previews), all published before the 2026-09-08T00:12:30Z cutoff, and each claim is internally consistent with the overall forecast. Reasoning is balanced: it credits Barcelona's 4W/17:2 domestic form and home advantage while explicitly weighing mitigating factors (Eric Garcia suspension, Gavi/De Jong injuries, Feyenoord's counter-attacking threat via Ueda/Hadj Moussa) and includes a genuine contrary_case plus honest limitations (no confirmed XIs, small 4-match sample, no recent H2H). The 0.72/0.17/0.11 home/draw/away distribution with medium confidence is proportionate to the evidence: dominant form and quality gap justify a strong home lean, and the acknowledged defensive depletion justifies not going higher. No unverified claims, no market leakage, no hindsight contamination detected. Minor deductions: friendly result (Atalanta 2-1) is low-signal and correctly flagged; reliance on aggregated data for Feyenoord's defensive profile is adequate but not deep. No grounds for WATCH or VETO.",
+  "packet_digest": "sha256:6b2b5aa681739e395f3469f40dafd879318b8f5b0f7ff9cdbfd266b5e361a855",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a59ac723-a10d-4492-ab39-97efab8c2021",
+    "run_id": "a59ac723-a10d-4492-ab39-97efab8c2021",
+    "model": "glm-5.2"
+  }
+}

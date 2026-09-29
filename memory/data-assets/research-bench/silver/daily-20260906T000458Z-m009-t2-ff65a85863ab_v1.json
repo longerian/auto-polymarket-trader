@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m009-t2-ff65a85863ab",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole",
+      "evidence-1-chelsea-fc-official-site",
+      "evidence-2-evening-standard",
+      "evidence-3-sports-illustrated"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

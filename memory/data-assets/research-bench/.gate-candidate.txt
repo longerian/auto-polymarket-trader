@@ -1,1 +1,1 @@
-🧑⚖️ daily-20260906T000458Z-m008-t24-bee46c335bed — judge-a:CLEAR 0.80 | judge-b:CLEAR 0.78 → human-review (structural_check_failed) | evidence: evidence-0-get-german-football-news, evidence-1-sportsmole-match-guide, evidence-3-bundesliga-com-season-preview, evidence-4-bundesliga-com-season-preview, evidence-6-sportsmole-data-analysis
+⚠️ daily-20260908T000601Z-m002：eval pipeline error（保留 retry）

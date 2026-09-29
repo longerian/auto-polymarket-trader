@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260906T000458Z-m019-t2-f0932ac7f3b2",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:2cf05989e4369191ddb0a330fced2866d5ea881917dd53a290566c1a8428dd36",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-mightytips-aggregating-league-results",
+    "evidence-1-yahoo-sports-zerozero-preview",
+    "evidence-2-mundo-deportivo",
+    "evidence-3-f-tbolfantasy-convocatoria",
+    "evidence-4-the-football-faithful"
+  ],
+  "rationale": "研究质量良好，符合 CLEAR 标准。证据覆盖面完整：战绩/积分（evidence-0，与 WhoScored/FOX 可交叉验证）、近期状态与主帅复出（evidence-1，主流媒体）、主队伤停与后防重组（evidence-2，西班牙本地主流媒体，细节具体）、客队官方大名单级伤停信息（evidence-3，权威名单跟踪站）、市场赔率一致性（evidence-4，带时间戳报价）。排序 away > home > draw 与多源赔率及 Polymarket 价格一致，market_consistency 标注为 aligned 属实。推理克制恰当：confidence 定为 medium 而非 high，理由明确（首发未官宣、客队可能轮换、主队新援尾部风险）；contrary_case 实质性地列出了主队主场韧性、客队客场疲软与少休一天的反对论据，非敷衍填充。limitations 具体且诚实（T-2 时点阵容均为预测、轮换幅度未确认）。evidence-5（天气）仅作背景，未计入 material。未发现过度自信、市场锚定或选择性采信的缺陷。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:491cf8fe-8205-4303-9109-a89acee1838f",
+    "run_id": "491cf8fe-8205-4303-9109-a89acee1838f",
+    "model": "glm-5.2"
+  }
+}
