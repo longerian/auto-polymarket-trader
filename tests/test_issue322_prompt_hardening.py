@@ -33,13 +33,17 @@ def _read(path: Path) -> str:
 def test_prompt_forbids_inline_shell_loops_over_runs() -> None:
     prompt = _read(PROMPT)
 
-    assert "禁止临场内联 shell 循环" in prompt
-    # The forbidden pattern is named concretely.
-    assert "for ... in runs/" in prompt
-    assert "禁止在 shell 里临场拼装" in prompt
-    # The concrete failing command form from the 2026-09-23 incident is listed.
-    assert "*.json; do python -c" in prompt
-    # Root cause references the incident.
+    # Issue #338 renamed and strengthened the #322 section: all improvised
+    # shell data-fetching is banned, data access goes through script
+    # entrypoints only.
+    assert "数据获取只经脚本入口" in prompt
+    assert "禁止 LLM 直接拼 shell 命令做数据获取" in prompt
+    # The historically failing patterns are named concretely.
+    assert "内联" in prompt
+    assert "heredoc" in prompt
+    assert "/tmp" in prompt
+    assert "#338" in prompt
+    # The #322 incident reference is preserved.
     assert "2026-09-23" in prompt
     assert "#322" in prompt
 
@@ -47,9 +51,10 @@ def test_prompt_forbids_inline_shell_loops_over_runs() -> None:
 def test_prompt_provides_safe_alternatives_for_batch_reads() -> None:
     prompt = _read(PROMPT)
 
-    # Two sanctioned paths: temp .py file in /tmp, or deterministic scripts.
-    assert "/tmp/" in prompt
-    assert "python /tmp/" in prompt or "/tmp/xxx.py" in prompt
+    # Issue #338: single deterministic pipeline entrypoint + whitelisted
+    # scripts; /tmp scripts are no longer a sanctioned path.
+    assert "daily_review_pipeline.py" in prompt
+    assert "--step" in prompt
     assert "paper_settle.py" in prompt
     assert "performance-summary" in prompt
     assert "verify_daily_review_artifact.py" in prompt

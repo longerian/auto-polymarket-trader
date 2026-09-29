@@ -16,20 +16,28 @@
   多条短 exec 分段执行，禁止用一条长命令试图覆盖全部工作——
   9/22、9/23 已实测连续两晚因单工具卡满触发 cron 级超时（issue #322）
 
-## 🚫 禁止临场内联 shell 循环（Issue #322，硬约束）
-- **禁止在 shell 里临场拼装** `for ... in runs/...; do ... python -c "..."`
-  之类的内联循环去批量读 runs/ JSON 或做 DB 派生统计，例如 2026-09-23
-  21:28 实际失败形态：`for f in runs/<run>/.../*.json; do python -c
-  "import json,sys; ..." "$f"; done` 这种多段引号/`$` 变量嵌套写法。
-  shell 转义/引号在临场拼装下极易出错，当晚 cron 重试即因此整条 exec
-  失败（issue #322）。
-- 需要批量读 runs/ 或做 DB 派生数据时，只允许两种方式：
-  1. **写临时脚本文件**：先把完整 Python 代码 `write` 到 `/tmp/xxx.py`，
-     再 `python /tmp/xxx.py` 执行（文件内容不经过 shell 转义）
-  2. **直接使用已有确定性脚本/CLI**：paper_settle.py、
-     `trader.py performance-summary`、verify_daily_review_artifact.py 等
-- 例外：prompt 中明确写出的确定性单行 `python -c` gate 命令（如 3a 的
-  K3 gate）可照常执行，但不得在其基础上临场扩展成多行/循环变体
+## 🚫 数据获取只经脚本入口（Issue #338，硬约束，取代 #322 旧例）
+- **禁止 LLM 直接拼 shell 命令做数据获取**：禁止链式命令（`&&`、`|`、
+  `;`、`||`、`$()`）、内联 `python -c`、python heredoc（`python - <<EOF`）、
+  `for` 循环、写 /tmp 脚本再执行（9/27、9/28 连续两晚违规复发，
+  2026-09-23 首次形态见 #322，本条为 issue #338 根治升级）。
+- **一切批量读 runs/、DB 派生统计、T-2 容量检查、日报骨架、备份**
+  只经 `python scripts/daily_review_pipeline.py --step ...`（详见下文
+  步骤 4/6b/8/9a）；结算统计与 canonical 胜率统计也由该管线输出，
+  LLM 只读取结构化 JSON 结果。
+- 允许的 exec 白名单（仅限这些形态）：
+  1. `python scripts/daily_review_pipeline.py ...`（含 --step 子步）
+  2. `python scripts/paper_settle.py ...`（步骤 2 结算）
+  3. `python scripts/run_evolution_review.py ...` / `submit_proposal.py` /
+     `run_conformance_pipeline.py`（步骤 6a，原样调用）
+  4. `python scripts/hindsight_envelope_facts.py --market-id <id>`（3a）
+  5. `python scripts/openclaw_delegation.py ...`（3a ledger writer）
+  6. `python trader.py performance-summary --json`（可选复核，与管线
+     输出交叉验证）
+  7. `python scripts/verify_daily_review_artifact.py`（步骤 9b）
+  8. prompt 中明确写出的确定性单行 `python -c` gate 命令（如 3a 的
+     K3 gate）可照常执行，但不得在其基础上临场扩展成多行/循环变体
+- 读文件（read 工具）不受限；受限的是**用 shell 拼命令做数据处理**
 
 ## 项目上下文引导（必须）
 OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加载该仓库的
@@ -91,7 +99,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 2. **投递独立**：日报投递不依赖任何 eval/judge 状态。本 run 完成第 7/8 步
    （报告落盘+首次备份）后即具备投递资格；第 9/9a/9b 步失败也只记入投递消息
    的「✅ 执行状态汇总」（#52 契约第 4/5 条继续有效）。
-3. **不可回写**：日报文件一次成型（第 7 步唯一一次写入）；
+3. **不可回写**：日报文件一次成型（第 7 步 LLM 定稿写入）；
    sidecar 也永远不得改写本 run 的日报。
 
 ## 完整流程
@@ -265,10 +273,26 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
           task_id/attempt 区分；**不是幂等追加**；不得手写 JSONL 绕过
           validator）；task_id 格式
           `<YYYY-MM-DD>-hindsight-<market_id>-a<attempt>`
-4. 量化统计：`python trader.py performance-summary --json` 读取 canonical
-   统计并更新 lessons-learned.md（canonical projection 是统计唯一事实源，
-   禁止 raw ad-hoc COUNT(strategy_results)；更新遵循「记忆文件写入契约」：
-   读全文 → 一次整文件重写 workspace 副本）
+4. 量化统计 + 确定性骨架（Issue #338，单一脚本入口）：
+   `python scripts/daily_review_pipeline.py --date YYYY-MM-DD`
+   （可选 `--out <path>.json` 落盘结构化结果）。该管线一次性产出：
+   - 今日结算窗口统计（北京时间当日 [00:00,24:00) 新 resolved 行）
+   - canonical 累计统计（performance_query SCOPE_FINAL 投影，#82 口径）
+   - T-2 双 lane 容量检查结果（原 6b，含扩容判据 verdict）
+   - 市场热门基准对照行（reporting_baseline，含真实覆盖率）
+   - hindsight pending 清单（只读）
+   - 日报骨架 ~/.openclaw/workspace/memory/polymarket/reviews/
+     YYYY-MM-DD_daily.md（workspace 权威副本，统计段已确定性填好，
+     含 `<!-- LLM:FILL:... -->` 占位标记；幂等：已存在则跳过，
+     除非 --force）
+   LLM 职责：读取 JSON/骨架 → 填充占位段（归因/调优/进化/经验教训）
+   → 按「记忆文件写入契约」落盘最终日报。**退出码非 0 时不自行用
+   shell 重算数据**，改按 fail-closed 处理并在执行状态汇总报错；
+   也不得绕开骨架手拼统计表。
+   lessons-learned.md 更新遵循「记忆文件写入契约」：读全文 → 一次整
+   文件重写 workspace 副本（canonical projection 仍是统计唯一事实源，
+   禁止 raw ad-hoc COUNT(strategy_results)）
+
 4a. 新经验注册（Issue #215 P1-A，机器注册入口）：当本次复盘形成
    **新的观察性经验**（可被统计验证的假设，如“某条件下平局率偏高”、
    “某概率区间校准偏移”）时，除更新 lessons-learned.md（仅人类记忆视图）
@@ -326,53 +350,41 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      - 这会导致 previous_status 被覆盖，READY→HOLD/REJECT 回归检测失效
    - 将 evolution review 结果写入当日报告的「🧬 进化复盘」部分
    - **安全边界**：不修改 config.toml、不自动 promote、不弱化阈值、不绕过 .enabled sentinel
-6b. T-2 双 lane 容量监控（2026-08-30 新增，确定性 SQL，DB 是唯一事实源）：
-   - 用 python + sqlite3 对 data/trader.db 执行聚合（禁止 AI 估算数字）。
-     **时间窗口必须确定性转换**：先用 `ZoneInfo('Asia/Shanghai')` 计算本地
-     当日 `[00:00, 次日00:00)`，转换为 UTC 后缀 `Z` 的两个时刻，作为 SQL
-     `[start, end)` 参数过滤 `scheduled_for`；禁止对原始 UTC 字符串直接
-     截取日期/小时当日界。展示 slot 时间时再转回北京时间。
-   - 聚合指标（统计窗口内的 automation_runs(kind='t2')，按
-     scheduled_for 前 16 字符分桶）：
-     1. **同 slot 峰值**：各 bucket 任务数最大值
-     2. **状态分布**：COUNT by status，必须覆盖全部状态
-        `scheduled/running/completed/failed/missed`（running 正是容量
-        判断需要看到的状态，不得遗漏）
-     3. **排空指标区分 drained / not_drained**：
-        - drained slot（bucket 内全部任务均已到达终态
-          completed/failed/missed）：drain duration =
-          MAX(最后一次终态时间) - MIN(scheduled_for)，报最大值
-        - not_drained slot（仍有 scheduled/running）：不计算 drain
-          duration，改报 age（now - MIN(scheduled_for)，未到点
-          slot 记 0）与 outstanding 任务数；**age > 90 分钟即命中容量告警**，
-          此时报告不得写“双 lane 充足”
-     4. **当日新增容量类诊断**：diagnostics 表中 code IN
-        ('t2_capacity_pressure','t2_capacity_overload') 且
-        `first_seen_at` 落在当日 [start,end) 窗口（新增口径，不是
-        last_seen_at 更新口径）、`severity='critical'`、
-        status != 'resolved' 的条目
-   - **扩容判据（三条任一命中才建议扩容，否则结论写“双 lane 充足”）：**
-     * 单 slot 任务数 > 8
-     * slot 服务时间 > 90 分钟（统一口径：drained slot 取
-       drain duration > 90min，或 not_drained slot age > 90min）
-     * 当日新增未 resolved 的 t2_capacity critical 诊断
-   - 结果写入报告「🚦 T-2 容量监控」小节（slot 峰值/排空最大值或
-     not_drained 明细/全状态分布/是否触发扩容判据）；本步只读不写 DB，
-     失败不中止 run
-7. 聚合报告（核心产出，先于调优落盘固化）：生成
+6b. T-2 双 lane 容量监控（Issue #338 起由确定性管线承担，LLM 只解读）：
+   - 已由步骤 4 的 `daily_review_pipeline.py` 一并产出（`t2_capacity`
+     字段）：窗口确定性转换（ZoneInfo Asia/Shanghai → UTC Z）、
+     slot 分桶（scheduled_for 前 16 字符）、全五状态分布
+     （scheduled/running/completed/failed/missed）、drained/not_drained
+     区分（drain duration 或 age+outstanding）、当日新增未 resolved 的
+     t2_capacity critical 诊断、三条扩容判据（slot 峰值>8 /
+     服务时间>90min / 新增 critical 诊断）与 verdict
+     （lanes_sufficient / suggest_scale_up）
+   - 也可单独重跑：`python scripts/daily_review_pipeline.py --date
+     YYYY-MM-DD --step t2-capacity`（只读、不写报告）
+   - LLM 职责：把 verdict 与命中判据写入报告「🚦 T-2 容量监控」小节
+     （骨架已预填确定性摘要）；age > 90 分钟命中时报告不得写“双 lane
+     充足”。本步失败不中止 run，在执行状态汇总报错
+
+7. 聚合报告（核心产出，先于调优落盘固化）：以步骤 4 管线生成的骨架为
+   基底，填充全部 `<!-- LLM:FILL:... -->` 占位段后，一次整文件写入
    ~/.openclaw/workspace/memory/polymarket/reviews/YYYY-MM-DD_daily.md
-   （此 write 即该文件本次 run 的唯一一次写入：写入后不得再次写入或改写，
-   第 9/9a/9b 步状态只进投递消息，契约第 5 条）
-8. 记忆备份：bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh
-   （把 workspace 权威副本同步进仓库 memory/ 并 commit；至此本次 run 的
-   核心产出全部落盘，后续收尾步骤失败也不再丢失报告/备份）
+   （LLM 定稿写入后不得再改写该文件：定稿落盘后第 9/9a/9b 步状态只进投递消息，
+   契约第 5 条；骨架里的统计段保持原样，
+   禁止 LLM 重算/改写数字）
+8. 记忆备份（Issue #338 起经脚本入口）：
+   `python scripts/daily_review_pipeline.py --step backup`
+   （内部执行 backup_memory.sh：把 workspace 权威副本同步进仓库 memory/
+   并 commit；至此本次 run 的核心产出全部落盘，后续收尾步骤失败也不再
+   丢失报告/备份）。以脚本退出码为准：0 → OK；非 0（含 5 BACKUP_ERROR，
+   脚本缺失/失败/超时）→ 记入「✅ 执行状态汇总」，不中止 run
 9. 策略调优落盘（Issue #52，最后一步）：把第 6 步评估出的规则变更写入
    AUTO_TUNING_RULES.md——读当前全文 → 一次整文件重写 workspace 权威副本
    （契约见上）。本步失败不得中止 run（契约第 4 条）；本步的最终成功/
    失败状态只记入最终投递消息的「✅ 执行状态汇总」，不回写已定型的
    daily report 文件（契约第 5 条）。
 9a. 调优后二次同步（fuse 即时生效，紧跟第 9 步执行）：重新执行
-   bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh。
+   `python scripts/daily_review_pipeline.py --step backup`（与第 8 步同一
+   脚本入口，内部即 backup_memory.sh）。
    trader/fuse.py 只认仓库副本 memory/patterns/AUTO_TUNING_RULES.md 为熔断
    权威（每次 dispatcher invocation 重读）；本次 run 新触发/解除的熔断必须
    对下一次 dispatcher invocation 即时可见，不允许留到下一个 12h 扫描
@@ -405,5 +417,6 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 ### 🚦 T-2 容量监控（双 lane 利用率与扩容判据）
 ### 📈 胜率追踪（DB 聚合数据，末尾必附对照行：
 「本期命中率 X% vs 市场热门基准 Y% vs 超额 Zpp（热门=结算时点市场概率最高 outcome）」；
-市场价格不完整时如实标注覆盖率，baseline 统计用 trader/reporting_baseline.py）
+对照行由步骤 4 管线产出（`baseline.control_line`，reporting_baseline 口径），
+LLM 直接引用，不重算；市场价格不完整时保留管线附带的覆盖率标注）
 ### 经验教训

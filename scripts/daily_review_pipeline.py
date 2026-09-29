@@ -28,11 +28,28 @@ report skeleton; no network, no LLM):
    ``data/hindsight-gaps/state.json`` (issue #250 zone). A missing or
    corrupt hindsight zone is reported as an error field, not fatal: the
    settlement stats and report skeleton remain valid.
-4. **Daily report skeleton** — write ``memory/reviews/YYYY-MM-DD_daily.md``
+4. **Daily report skeleton** — write the workspace-authoritative
+   ``~/.openclaw/workspace/memory/polymarket/reviews/YYYY-MM-DD_daily.md``
    with the statistical sections filled deterministically and explicit
    ``<!-- LLM:FILL:... -->`` placeholder markers where the LLM orchestration
    layer must add attribution / tuning narrative. Idempotent: an existing
    file is never overwritten unless ``--force`` is passed.
+5. **T-2 dual-lane capacity check** (issue #338, prompt step 6b) —
+   deterministic SQL aggregation over ``automation_runs(kind='t2')`` for
+   the Beijing-day window: per-slot peak, full status distribution
+   (scheduled/running/completed/failed/missed), drained/not_drained
+   metrics, fresh critical ``t2_capacity_*`` diagnostics, and the
+   three-part scale-up verdict.
+6. **Market-favorite baseline control line** (prompt step 7 「📈 胜率追踪」)
+   — computed through ``trader.reporting_baseline`` (cumulative canonical
+   projection), rendered via ``format_control_line``; coverage gaps are
+   reported honestly, never estimated.
+7. **Memory backup** (prompt steps 8/9a, ``--step backup``) — invoke
+   ``backup_memory.sh`` as a subprocess and report its exit code and
+   output tail. The script itself stays the single rsync+commit authority.
+
+``--step`` selects a subset (default ``all`` = stats + t2-capacity +
+baseline; ``backup`` always runs alone because it writes to the repo).
 
 ``--dry-run`` prints the full structured JSON result and the skeleton but
 writes nothing (neither the report nor ``--out``).
@@ -49,6 +66,12 @@ Exit codes / statuses (fail-closed: any doubt → nonzero, nothing written)
                          no report written on a DB error, so a broken DB
                          can never masquerade as an "empty day").
 - ``4`` ``WRITE_ERROR``— report write failed.
+- ``5`` ``BACKUP_ERROR`` — backup step: script missing/failed.
+- ``6`` ``INTERNAL_ERROR`` — unexpected non-DB exception outside the
+                       DB read stage (e.g. skeleton rendering). Distinct
+                       from ``DB_ERROR`` so triage does not chase the DB
+                       when the DB itself was read fine; still fail-closed
+                       (nothing written).
 
 Usage::
 
@@ -60,13 +83,16 @@ Usage::
         --db /tmp/t/trader.db --reviews-dir /tmp/t/reviews \\
         --hindsight-dir /tmp/t/hindsight-gaps --out /tmp/t/result.json
 """
+
 from __future__ import annotations
 
 import argparse
 import json
 import os
 import sqlite3
+import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -78,16 +104,24 @@ from trader.dbpaths import guard_live_db, resolve_db_path  # noqa: E402
 from trader.performance_query import (  # noqa: E402
     performance_summary,
 )
+from trader.reporting_baseline import (  # noqa: E402
+    baseline_stats,
+    format_control_line,
+)
 
 TZ = ZoneInfo("Asia/Shanghai")
 
-DEFAULT_REVIEWS_DIR = PROJECT_ROOT / "memory" / "reviews"
+DEFAULT_REVIEWS_DIR = (
+    Path.home() / ".openclaw" / "workspace" / "memory" / "polymarket" / "reviews"
+)
 DEFAULT_HINDSIGHT_DIR = PROJECT_ROOT / "memory" / "data-assets" / "hindsight-gaps"
 
 EXIT_OK = 0
 EXIT_INPUT_ERROR = 2
 EXIT_DB_ERROR = 3
 EXIT_WRITE_ERROR = 4
+EXIT_BACKUP_ERROR = 5
+EXIT_INTERNAL_ERROR = 6
 
 STATUS_OK = "OK"
 STATUS_NO_DATA = "NO_DATA"
@@ -95,17 +129,32 @@ STATUS_SKIPPED_EXISTING = "SKIPPED_EXISTING"
 STATUS_INPUT_ERROR = "INPUT_ERROR"
 STATUS_DB_ERROR = "DB_ERROR"
 STATUS_WRITE_ERROR = "WRITE_ERROR"
+STATUS_BACKUP_ERROR = "BACKUP_ERROR"
+STATUS_INTERNAL_ERROR = "INTERNAL_ERROR"
+
+T2_TERMINAL_STATUSES = ("completed", "failed", "missed")
+T2_ALL_STATUSES = ("scheduled", "running") + T2_TERMINAL_STATUSES
+DEFAULT_BACKUP_SCRIPT = (
+    Path.home()
+    / ".openclaw"
+    / "workspace"
+    / "memory"
+    / "polymarket"
+    / "backup_memory.sh"
+)
 
 
 def beijing_window_utc(date_str: str) -> tuple[str, str]:
     """Return the UTC ISO ``Z`` bounds of the Beijing [00:00,24:00) window
     of ``date_str`` (``YYYY-MM-DD``). Beijing is UTC+8, no DST."""
-    from datetime import datetime, timedelta
+    from datetime import timedelta
 
     day = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=TZ)
     start_utc = day.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
-    end_utc = (day + timedelta(days=1)).astimezone(ZoneInfo("UTC")).strftime(
-        "%Y-%m-%dT%H:%M:%SZ"
+    end_utc = (
+        (day + timedelta(days=1))
+        .astimezone(ZoneInfo("UTC"))
+        .strftime("%Y-%m-%dT%H:%M:%SZ")
     )
     return start_utc, end_utc
 
@@ -192,20 +241,211 @@ def read_hindsight_pending(hindsight_dir: Path) -> dict[str, Any]:
     }
 
 
+def _minutes_between(a_utc: str, b_utc: str) -> float:
+    """Elapsed minutes from ``a_utc`` to ``b_utc`` (ISO ...Z text).
+
+    Uses ``julianday`` on both sides so legacy drifted timestamp formats
+    are normalized the same way the settlement window filter does.
+    """
+    conn = sqlite3.connect(":memory:")
+    try:
+        row = conn.execute(
+            "SELECT (julianday(?) - julianday(?)) * 1440.0", (b_utc, a_utc)
+        ).fetchone()
+    finally:
+        conn.close()
+    return float(row[0])
+
+
+def t2_capacity_check(
+    conn: sqlite3.Connection,
+    start_utc: str,
+    end_utc: str,
+    now_utc: str,
+) -> dict[str, Any]:
+    """Deterministic T-2 dual-lane capacity aggregation (prompt step 6b).
+
+    Read-only. Buckets ``automation_runs(kind='t2')`` scheduled inside the
+    Beijing-day window by ``scheduled_for`` prefix (UTC, 16 chars),
+    computes per-slot status distribution, drained/not_drained metrics,
+    fresh critical capacity diagnostics, and the three-part scale-up
+    verdict. No estimation — every number is a SQL aggregation result.
+    """
+    rows = conn.execute(
+        """
+        SELECT status, scheduled_for, completed_at, claimed_at
+          FROM automation_runs
+        WHERE kind = 't2'
+          AND julianday(scheduled_for) >= julianday(?)
+          AND julianday(scheduled_for) < julianday(?)
+        """,
+        (start_utc, end_utc),
+    ).fetchall()
+
+    buckets: dict[str, list[sqlite3.Row]] = {}
+    for row in rows:
+        buckets.setdefault(str(row["scheduled_for"])[:16], []).append(row)
+
+    slots: list[dict[str, Any]] = []
+    criteria_hit: list[str] = []
+    for slot in sorted(buckets):
+        entries = buckets[slot]
+        by_status = {s: 0 for s in T2_ALL_STATUSES}
+        for e in entries:
+            by_status[str(e["status"])] = by_status.get(str(e["status"]), 0) + 1
+        drained = all(str(e["status"]) in T2_TERMINAL_STATUSES for e in entries)
+        info: dict[str, Any] = {
+            "slot_utc": slot,
+            "task_count": len(entries),
+            "status_distribution": by_status,
+            "drained": drained,
+        }
+        if drained:
+            # P3-b (i338 review): terminal automation rows always carry a
+            # completed_at — trader/automation.py (~:1531) sets
+            # completed_at=now for every terminal transition, so the
+            # claimed_at/scheduled_for fallbacks below are purely defensive
+            # against hand-edited or legacy rows. Falling back to
+            # scheduled_for would understate drain duration (it equals
+            # first_scheduled for the slot), so treat such rows as
+            # corrupted and exclude them from the drain-duration metric
+            # rather than reporting a misleading 0-minute drain.
+            timestamps = [
+                str(e["completed_at"] or e["claimed_at"])
+                for e in entries
+                if e["completed_at"] or e["claimed_at"]
+            ]
+            if timestamps:
+                last_terminal = max(timestamps)
+                first_scheduled = min(str(e["scheduled_for"]) for e in entries)
+                drain_minutes = round(
+                    _minutes_between(first_scheduled, last_terminal), 1
+                )
+                info["drain_duration_minutes"] = drain_minutes
+                if drain_minutes > 90:
+                    criteria_hit.append(
+                        f"slot {slot} drain_duration {drain_minutes}min > 90"
+                    )
+            else:
+                # defensive: legacy terminal rows without any completion
+                # timestamp — cannot compute a meaningful drain duration
+                info["drain_duration_minutes"] = None
+                info["drain_duration_note"] = (
+                    "terminal rows lack completed_at/claimed_at; "
+                    "drain duration unavailable"
+                )
+        else:
+            outstanding = sum(
+                1 for e in entries if str(e["status"]) not in T2_TERMINAL_STATUSES
+            )
+            first_scheduled = min(str(e["scheduled_for"]) for e in entries)
+            age_minutes = round(max(0.0, _minutes_between(first_scheduled, now_utc)), 1)
+            info["outstanding"] = outstanding
+            info["age_minutes"] = age_minutes
+            if age_minutes > 90:
+                criteria_hit.append(
+                    f"slot {slot} not_drained age {age_minutes}min > 90"
+                )
+        slots.append(info)
+
+    peak = max((s["task_count"] for s in slots), default=0)
+    if peak > 8:
+        criteria_hit.append(f"slot peak {peak} > 8")
+
+    fresh_critical = conn.execute(
+        """
+        SELECT COUNT(*) FROM diagnostics
+        WHERE code IN ('t2_capacity_pressure', 't2_capacity_overload')
+          AND severity = 'critical'
+          AND status != 'resolved'
+          AND julianday(first_seen_at) >= julianday(?)
+          AND julianday(first_seen_at) < julianday(?)
+        """,
+        (start_utc, end_utc),
+    ).fetchone()[0]
+    if fresh_critical:
+        criteria_hit.append(
+            f"{fresh_critical} fresh unresolved t2_capacity critical diagnostics"
+        )
+
+    return {
+        "window_utc": [start_utc, end_utc],
+        "slot_count": len(slots),
+        "slot_peak": peak,
+        "slots": slots,
+        "fresh_critical_capacity_diagnostics": fresh_critical,
+        "scale_up_criteria_hit": criteria_hit,
+        "verdict": ("suggest_scale_up" if criteria_hit else "lanes_sufficient"),
+    }
+
+
+def compute_baseline(conn: sqlite3.Connection) -> dict[str, Any]:
+    """Cumulative market-favorite baseline control line (prompt step 7).
+
+    Numbers come exclusively from ``trader.reporting_baseline`` — the
+    same module the CLI uses. No estimation, coverage reported honestly.
+    """
+    stats = baseline_stats(conn)
+    return {
+        "sample_count": stats.sample_count,
+        "covered_count": stats.covered_count,
+        "our_hit_count": stats.our_hit_count,
+        "favorite_hit_count": stats.favorite_hit_count,
+        "coverage": str(stats.coverage),
+        "control_line": format_control_line(stats),
+    }
+
+
+def run_backup(backup_script: Path) -> dict[str, Any]:
+    """Invoke ``backup_memory.sh`` and report exit code + output tail.
+
+    The shell script stays the single rsync+commit authority; this only
+    wraps it so the LLM never composes shell itself. Fail-closed: a
+    missing script or nonzero exit → BACKUP_ERROR (exit 5).
+
+    P3-d (i338 review): the 280s subprocess timeout stays under the
+    prompt's hard single-exec cap of ≤300s so the pipeline backup step
+    can never outlive the exec budget that launched it."""
+    if not backup_script.is_file():
+        return {
+            "backup_script": str(backup_script),
+            "exit_code": None,
+            "error": f"backup script not found: {backup_script}",
+        }
+    try:
+        proc = subprocess.run(
+            ["bash", str(backup_script)],
+            capture_output=True,
+            text=True,
+            timeout=280,
+        )
+    except subprocess.TimeoutExpired:
+        return {
+            "backup_script": str(backup_script),
+            "exit_code": None,
+            "error": "backup script timed out after 280s",
+        }
+    return {
+        "backup_script": str(backup_script),
+        "exit_code": proc.returncode,
+        "output_tail": (proc.stdout + proc.stderr)[-2000:],
+    }
+
+
 def render_skeleton(
     date_str: str,
     day_rows: list[dict[str, Any]],
     canonical: dict[str, Any],
     hindsight: dict[str, Any],
+    t2: dict[str, Any] | None = None,
+    baseline: dict[str, Any] | None = None,
 ) -> str:
     """Deterministic report skeleton: stats filled, LLM sections left as
     explicit placeholder markers."""
     final = canonical["canonical"]["final_production_decision"]
     paper = canonical["canonical"]["paper_cash"]
     hit_rate_pct = (
-        f"{float(final['hit_rate']) * 100:.1f}%"
-        if final["sample_count"]
-        else "n/a"
+        f"{float(final['hit_rate']) * 100:.1f}%" if final["sample_count"] else "n/a"
     )
     hits = sum(r["decision_hit"] for r in day_rows)
     miss_rows = [r for r in day_rows if not r["decision_hit"]]
@@ -276,6 +516,52 @@ def render_skeleton(
     lines.append("### 🎚️ 策略调优")
     lines.append("<!-- LLM:FILL:TUNING 当日调优评估、参数变更、熔断状态 -->")
     lines.append("")
+    lines.append("### 🧬 进化复盘")
+    lines.append("<!-- LLM:FILL:EVOLUTION evolution review 结果（6a） -->")
+    lines.append("")
+    lines.append("### 🚦 T-2 容量监控")
+    if t2 is None:
+        lines.append("<!-- LLM:FILL:T2_CAPACITY 本步未由管线执行 -->")
+    else:
+        verdict_cn = (
+            "建议扩容" if t2["verdict"] == "suggest_scale_up" else "双 lane 充足"
+        )
+        lines.append(
+            f"- 当日 slot 数 {t2['slot_count']}，slot 峰值 {t2['slot_peak']}，"
+            f"结论：**{verdict_cn}**"
+        )
+        for s in t2["slots"]:
+            if s["drained"]:
+                lines.append(
+                    f"- slot {s['slot_utc']}（UTC）：{s['task_count']} 任务，"
+                    f"已排空，drain {s['drain_duration_minutes']} 分钟"
+                )
+            else:
+                lines.append(
+                    f"- slot {s['slot_utc']}（UTC）：{s['task_count']} 任务，"
+                    f"未排空，outstanding {s['outstanding']}，"
+                    f"age {s['age_minutes']} 分钟"
+                )
+        dist_total = {}
+        for s in t2["slots"]:
+            for k, v in s["status_distribution"].items():
+                dist_total[k] = dist_total.get(k, 0) + v
+        lines.append(
+            "- 全状态分布："
+            + "，".join(f"{k}={dist_total.get(k, 0)}" for k in T2_ALL_STATUSES)
+        )
+        if t2["scale_up_criteria_hit"]:
+            lines.append("- 扩容判据命中：" + "；".join(t2["scale_up_criteria_hit"]))
+    lines.append("")
+    lines.append("### 📈 胜率追踪")
+    if baseline is None:
+        lines.append("<!-- LLM:FILL:BASELINE 本步未由管线执行 -->")
+    else:
+        lines.append(f"- **{baseline['control_line']}**")
+    lines.append("### 经验教训")
+    lines.append(
+        "<!-- LLM:FILL:LESSONS 当日经验教训（数据须可追溯 canonical 输出） -->"
+    )
     lines.append("### 📌 遗留观察")
     lines.append("<!-- LLM:FILL:WATCHLIST 遗留观察项 -->")
     lines.append("")
@@ -289,7 +575,25 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
         "date": args.date,
         "db": str(args.db),
         "dry_run": args.dry_run,
+        "step": args.step,
     }
+
+    if args.step == "backup":
+        info = run_backup(Path(args.backup_script))
+        result["backup"] = info
+        if info.get("error") or info.get("exit_code") != 0:
+            result["status"] = STATUS_BACKUP_ERROR
+            result["error"] = info.get("error") or (
+                f"backup script exited {info.get('exit_code')}"
+            )
+            return EXIT_BACKUP_ERROR, result
+        result["status"] = STATUS_OK
+        return EXIT_OK, result
+
+    want_stats = args.step in ("all", "stats")
+    want_t2 = args.step in ("all", "t2-capacity")
+    want_baseline = args.step in ("all", "baseline")
+    now_utc = args.now or datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         start_utc, end_utc = beijing_window_utc(args.date)
     except ValueError as exc:
@@ -306,8 +610,10 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
     try:
         guard_live_db(db_path)
         conn = _ro_connect(db_path)
-        day_rows = query_day_settlements(conn, start_utc, end_utc)
-        canonical = performance_summary(conn)
+        day_rows = query_day_settlements(conn, start_utc, end_utc) if want_stats else []
+        canonical = performance_summary(conn) if want_stats else None
+        t2 = t2_capacity_check(conn, start_utc, end_utc, now_utc) if want_t2 else None
+        baseline = compute_baseline(conn) if want_baseline else None
         conn.close()
     except sqlite3.Error as exc:
         result["status"] = STATUS_DB_ERROR
@@ -320,26 +626,58 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
 
     try:
         hindsight = read_hindsight_pending(Path(args.hindsight_dir))
-        skeleton = render_skeleton(args.date, day_rows, canonical, hindsight)
-    except Exception as exc:  # noqa: BLE001 — fail-closed catch-all (P2-2)
-        result["status"] = STATUS_DB_ERROR
-        result["error"] = f"unexpected pipeline failure: {type(exc).__name__}: {exc}"
-        return EXIT_DB_ERROR, result
-    result["day_settlements"] = day_rows
-    result["resolved_count"] = len(day_rows)
-    result["hit_count"] = sum(r["decision_hit"] for r in day_rows)
-    result["canonical"] = canonical
-    result["hindsight"] = hindsight
-    result["skeleton_bytes"] = len(skeleton.encode("utf-8"))
+        skeleton = (
+            render_skeleton(args.date, day_rows, canonical, hindsight, t2, baseline)
+            if want_stats
+            else None
+        )
+    except Exception as exc:  # noqa: BLE001 — fail-closed catch-all
+        # P3-a (i338 review): the DB itself was read fine; a blow-up in
+        # hindsight/skeleton rendering is NOT a DB error. Report it as
+        # INTERNAL_ERROR (exit 6) so triage does not chase the DB.
+        result["status"] = STATUS_INTERNAL_ERROR
+        result["error"] = (
+            f"unexpected pipeline failure in render stage: "
+            f"{type(exc).__name__}: {exc}"
+        )
+        return EXIT_INTERNAL_ERROR, result
+    if want_stats:
+        result["day_settlements"] = day_rows
+        result["resolved_count"] = len(day_rows)
+        result["hit_count"] = sum(r["decision_hit"] for r in day_rows)
+        result["canonical"] = canonical
+        result["hindsight"] = hindsight
+        result["skeleton_bytes"] = len(skeleton.encode("utf-8"))
+    if want_t2:
+        result["t2_capacity"] = t2
+    if want_baseline:
+        result["baseline"] = baseline
+
+    if not want_stats:
+        # data-only steps: structured JSON out, no report write
+        result["status"] = STATUS_OK
+        if args.dry_run:
+            # P2 (i338 review): --dry-run writes nothing — including --out.
+            # The JSON on stdout is the preview; no disk write happens.
+            result["note"] = (
+                "dry-run: nothing written (report and --out both skipped)"
+            )
+            return EXIT_OK, result
+        if args.out:
+            try:
+                _write_out(args.out, result)
+            except OSError as exc:
+                result["status"] = STATUS_WRITE_ERROR
+                result["error"] = f"failed to write --out JSON: {exc}"
+                return EXIT_WRITE_ERROR, result
+        return EXIT_OK, result
 
     report_path = Path(args.reviews_dir) / f"{args.date}_daily.md"
     result["report_path"] = str(report_path)
 
     if report_path.exists() and not args.force:
         result["status"] = STATUS_SKIPPED_EXISTING
-        result["note"] = (
-            "report already exists; pass --force to overwrite (idempotent)"
-        )
+        result["note"] = "report already exists; pass --force to overwrite (idempotent)"
         if args.dry_run:
             # P3-3: dry-run must still surface the skeleton preview even
             # when the report already exists (nothing is written).
@@ -359,9 +697,7 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
         return EXIT_OK, result
 
     if args.dry_run:
-        result["status"] = (
-            STATUS_NO_DATA if not day_rows else STATUS_OK
-        )
+        result["status"] = STATUS_NO_DATA if not day_rows else STATUS_OK
         result["skeleton_preview"] = skeleton
         result["note"] = "dry-run: nothing written"
         return EXIT_OK, result
@@ -424,8 +760,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--db",
         default=None,
-        help="trader DB path (default: AUTO_POLYMARKET_DB_PATH env or "
-        "data/trader.db)",
+        help="trader DB path (default: AUTO_POLYMARKET_DB_PATH env or data/trader.db)",
     )
     parser.add_argument(
         "--reviews-dir",
@@ -436,6 +771,25 @@ def build_parser() -> argparse.ArgumentParser:
         "--hindsight-dir",
         default=str(DEFAULT_HINDSIGHT_DIR),
         help=f"hindsight-gaps zone (default: {DEFAULT_HINDSIGHT_DIR})",
+    )
+    parser.add_argument(
+        "--step",
+        default="all",
+        choices=["all", "stats", "t2-capacity", "baseline", "backup"],
+        help="pipeline step to run (default: all = stats + t2-capacity + "
+        "baseline; backup runs alone, no DB needed)",
+    )
+    parser.add_argument(
+        "--backup-script",
+        default=str(DEFAULT_BACKUP_SCRIPT),
+        help=f"backup_memory.sh path for --step backup "
+        f"(default: {DEFAULT_BACKUP_SCRIPT})",
+    )
+    parser.add_argument(
+        "--now",
+        default=None,
+        help="override 'now' for T-2 age computation, ISO ...Z UTC "
+        "(mainly for deterministic tests)",
     )
     parser.add_argument(
         "--out", default=None, help="optional path for the structured JSON"
