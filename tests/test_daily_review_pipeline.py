@@ -19,6 +19,18 @@ Covered scenarios:
 - --dry-run still shows skeleton_preview when the report already exists
   (P3-3);
 - SKIPPED_EXISTING path handles --out write failure (P3-4).
+
+#338 additions:
+- ``--step t2-capacity``: deterministic slot aggregation, status
+  distribution covering all five statuses, drained/not_drained metrics,
+  scale-up criteria (slot peak > 8, not_drained age > 90 via ``--now``,
+  fresh critical diagnostics), and no report write on data-only steps;
+- ``--step baseline``: control line from ``trader.reporting_baseline``
+  with honest coverage reporting;
+- ``--step backup``: exit-code passthrough (0 / nonzero / missing
+  script → BACKUP_ERROR exit 5), no DB required;
+- default ``--step all`` embeds the T-2 section and the control line
+  into the report skeleton.
 """
 
 from __future__ import annotations
@@ -39,6 +51,7 @@ REVIEW_DATE = "2026-09-26"
 # Beijing [00:00,24:00) of 2026-09-26 == UTC [09-25T16:00Z, 09-26T16:00Z).
 IN_WINDOW_AT = "2026-09-26T08:30:00Z"
 OUT_OF_WINDOW_AT = "2026-09-27T01:00:00Z"
+NOW_OVERRIDE = "2026-09-26T23:00:00Z"
 
 
 def _seed_db(db_path: Path) -> None:
@@ -108,6 +121,48 @@ def _seed_hindsight(hindsight_dir: Path) -> None:
     )
 
 
+def _seed_t2_runs(db_path: Path, *, now_slot_running: bool = False) -> None:
+    """Insert automation_runs(kind='t2') rows for the review window.
+
+    Beijing 2026-09-26 == UTC [09-25T16:00Z, 09-26T16:00Z).
+    - slot ``2026-09-26T08:30`` (UTC): 3 tasks, all completed within 40
+      minutes → drained, well under the 90-minute criterion
+    - slot ``2026-09-26T12:00`` (UTC): 2 tasks still ``running`` →
+      not_drained; with ``NOW_OVERRIDE`` = 23:00Z their age is ~11h > 90min
+    """
+    conn = sqlite3.connect(db_path)
+    conn.execute(
+        "INSERT INTO workflow_runs(id, source, status, stage, created_at,"
+        " updated_at) VALUES ('wf-1', 'automation', 'completed', 't2',"
+        " '2026-09-25T10:00:00Z', '2026-09-25T10:00:00Z')"
+    )
+    rows = [
+        # drained slot, fast drain
+        ("a-1", "mk1", "2026-09-26T08:30:00Z", "completed", "2026-09-26T09:10:00Z"),
+        ("a-2", "mk2", "2026-09-26T08:30:00Z", "completed", "2026-09-26T08:55:00Z"),
+        ("a-3", "mk3", "2026-09-26T08:30:00Z", "missed", "2026-09-26T09:00:00Z"),
+        # not-drained slot (stuck running)
+        ("a-4", "mk4", "2026-09-26T12:00:00Z", "running", None),
+        ("a-5", "mk5", "2026-09-26T12:00:00Z", "scheduled", None),
+    ]
+    conn.executemany(
+        "INSERT INTO automation_runs(id, kind, workflow_id, scope_key,"
+        " scheduled_for, status, completed_at, finding_json)"
+        " VALUES (?, 't2', 'wf-1', ?, ?, ?, ?, '{}')",
+        rows,
+    )
+    conn.execute(
+        "INSERT INTO diagnostics(code, severity, scope_type, scope_id,"
+        " status, approval_required, evidence_json, recommendation,"
+        " first_seen_at, last_seen_at, occurrence_count)"
+        " VALUES ('t2_capacity_pressure', 'critical', 'market', 'mk',"
+        " 'open', 0, '{}', '', '2026-09-26T05:00:00Z',"
+        " '2026-09-26T05:00:00Z', 1)"
+    )
+    conn.commit()
+    conn.close()
+
+
 def _run(tmp_path: Path, *extra: str) -> tuple[int, dict, Path | None]:
     db = tmp_path / "trader.db"
     _seed_db(db)
@@ -144,9 +199,7 @@ def _load_module():
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
     import importlib.util
 
-    spec = importlib.util.spec_from_file_location(
-        "daily_review_pipeline", SCRIPT
-    )
+    spec = importlib.util.spec_from_file_location("daily_review_pipeline", SCRIPT)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -161,6 +214,9 @@ def _make_args(mod, tmp_path: Path, **overrides) -> argparse.Namespace:
         "out": None,
         "dry_run": False,
         "force": False,
+        "step": "all",
+        "backup_script": "/nonexistent/backup_memory.sh",
+        "now": None,
     }
     base.update(overrides)
     return argparse.Namespace(**base)
@@ -194,7 +250,9 @@ def test_normal_settlement_day_writes_report_and_stats(tmp_path) -> None:
 
 def test_empty_window_day_is_valid_no_data(tmp_path) -> None:
     code, payload, report = _run(
-        tmp_path, "--date", "2026-09-28"  # no resolves inside that window
+        tmp_path,
+        "--date",
+        "2026-09-28",  # no resolves inside that window
     )
 
     assert code == 0
@@ -456,3 +514,188 @@ def test_skipped_existing_out_write_failure_is_write_error(tmp_path) -> None:
     assert "failed to write --out JSON" in payload2["error"]
     # the existing report is untouched
     assert report.read_text(encoding="utf-8") == original
+
+
+def test_step_t2_capacity_aggregation_and_criteria(tmp_path) -> None:
+    db = tmp_path / "trader.db"
+    _seed_db(db)
+    _seed_t2_runs(db)
+    out = tmp_path / "t2.json"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--date",
+            REVIEW_DATE,
+            "--step",
+            "t2-capacity",
+            "--now",
+            NOW_OVERRIDE,
+            "--db",
+            str(db),
+            "--reviews-dir",
+            str(tmp_path / "reviews"),
+            "--hindsight-dir",
+            str(tmp_path / "hindsight-gaps"),
+            "--out",
+            str(out),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+    )
+    payload = json.loads(proc.stdout)
+
+    assert proc.returncode == 0
+    assert payload["status"] == "OK"
+    t2 = payload["t2_capacity"]
+    assert t2["slot_count"] == 2
+    assert t2["slot_peak"] == 3
+    assert t2["fresh_critical_capacity_diagnostics"] == 1
+    slots = {s["slot_utc"]: s for s in t2["slots"]}
+    drained = slots["2026-09-26T08:30"]
+    assert drained["drained"] is True
+    assert drained["drain_duration_minutes"] == 40.0
+    stuck = slots["2026-09-26T12:00"]
+    assert stuck["drained"] is False
+    assert stuck["outstanding"] == 2
+    assert stuck["age_minutes"] == 660.0  # 12:00Z → 23:00Z
+    # all five statuses present in the distribution contract
+    total = {}
+    for s in t2["slots"]:
+        total.update(s["status_distribution"])
+    assert set(total) == {
+        "scheduled",
+        "running",
+        "completed",
+        "failed",
+        "missed",
+    }
+    # age > 90 and fresh critical diagnostic both hit
+    assert t2["verdict"] == "suggest_scale_up"
+    joined = " ".join(t2["scale_up_criteria_hit"])
+    assert "age 660.0min > 90" in joined
+    assert "critical diagnostics" in joined
+    # data-only step: no report written even though the run succeeded
+    assert not (tmp_path / "reviews").exists()
+    assert json.loads(out.read_text(encoding="utf-8"))["status"] == "OK"
+
+
+def test_step_t2_capacity_sufficient_day(tmp_path) -> None:
+    db = tmp_path / "trader.db"
+    _seed_db(db)  # no t2 rows at all → empty day, lanes sufficient
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--date",
+            REVIEW_DATE,
+            "--step",
+            "t2-capacity",
+            "--db",
+            str(db),
+            "--reviews-dir",
+            str(tmp_path / "reviews"),
+            "--hindsight-dir",
+            str(tmp_path / "hindsight-gaps"),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+    )
+    payload = json.loads(proc.stdout)
+
+    assert proc.returncode == 0
+    assert payload["t2_capacity"]["slot_count"] == 0
+    assert payload["t2_capacity"]["verdict"] == "lanes_sufficient"
+    assert payload["t2_capacity"]["scale_up_criteria_hit"] == []
+
+
+def test_step_baseline_control_line(tmp_path) -> None:
+    code, payload, _ = _run(tmp_path, "--step", "baseline")
+
+    assert code == 0
+    baseline = payload["baseline"]
+    assert baseline["sample_count"] == 2
+    # seeded DB has no market_snapshots → zero coverage, honestly reported
+    assert baseline["covered_count"] == 0
+    assert "本期命中率" in baseline["control_line"]
+    assert "热门基准覆盖率 0/2" in baseline["control_line"]
+    # data-only step: no report written
+    assert not (tmp_path / "reviews").exists()
+
+
+def test_step_backup_passthrough_and_fail_closed(tmp_path) -> None:
+    good = tmp_path / "backup_good.sh"
+    good.write_text("#!/bin/bash\necho backup-ok\n", encoding="utf-8")
+    bad = tmp_path / "backup_bad.sh"
+    bad.write_text("#!/bin/bash\necho oops >&2\nexit 3\n", encoding="utf-8")
+
+    def run(script: str) -> tuple[int, dict]:
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPT),
+                "--step",
+                "backup",
+                "--backup-script",
+                script,
+            ],
+            capture_output=True,
+            text=True,
+            cwd=REPO_ROOT,
+        )
+        return proc.returncode, json.loads(proc.stdout)
+
+    code, payload = run(str(good))
+    assert code == 0
+    assert payload["status"] == "OK"
+    assert payload["backup"]["exit_code"] == 0
+    assert "backup-ok" in payload["backup"]["output_tail"]
+
+    code, payload = run(str(bad))
+    assert code == 5
+    assert payload["status"] == "BACKUP_ERROR"
+    assert payload["backup"]["exit_code"] == 3
+    assert "oops" in payload["backup"]["output_tail"]
+
+    code, payload = run(str(tmp_path / "missing.sh"))
+    assert code == 5
+    assert payload["status"] == "BACKUP_ERROR"
+    assert "not found" in payload["backup"]["error"]
+
+
+def test_step_all_embeds_t2_and_baseline_in_skeleton(tmp_path) -> None:
+    db = tmp_path / "trader.db"
+    _seed_db(db)
+    _seed_t2_runs(db)
+    reviews = tmp_path / "reviews"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--date",
+            REVIEW_DATE,
+            "--now",
+            NOW_OVERRIDE,
+            "--db",
+            str(db),
+            "--reviews-dir",
+            str(reviews),
+            "--hindsight-dir",
+            str(tmp_path / "hindsight-gaps"),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+    )
+    payload = json.loads(proc.stdout)
+
+    assert proc.returncode == 0
+    text = (reviews / f"{REVIEW_DATE}_daily.md").read_text(encoding="utf-8")
+    assert "### 🚦 T-2 容量监控" in text
+    assert "### 📈 胜率追踪" in text
+    assert "本期命中率" in text
+    assert "建议扩容" in text  # seeded stuck slot + critical diagnostic
+    assert payload["t2_capacity"]["verdict"] == "suggest_scale_up"
+    assert "control_line" in payload["baseline"]
