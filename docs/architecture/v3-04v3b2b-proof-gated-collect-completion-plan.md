@@ -1,6 +1,6 @@
 # V3-04V3b2b proof-gated COLLECT COMPLETED checkpoint append
 
-Status: **Codex-owned implementation contract / ADR; approved for implementation**
+Status: **Implemented; Codex independent review PASS**
 
 Date: 2026-09-28
 
@@ -435,3 +435,74 @@ Production behavior change: no
 Only after exact-head local validation and all three required self-hosted checks
 are green may Codex update #143/#181, merge the one PR to `v3`, and clean the
 feature branch/worktree.
+
+## 16. Implementation and review record
+
+Implementation commit `9107c270601af3302b3f0a303d9047d2a3bd0bdd` was produced
+by local Claude Code under this frozen Codex-owned contract. Codex's
+adversarial review ran three rounds before this record was written:
+
+1. The first round found a committed-result forgery gap — a caller could
+   replace a valid record's idempotency key with any other well-shaped
+   completion-prefixed key (the record value class does not re-derive the
+   persistence fingerprint/id) and directly construct a committed result, and
+   zero-write results did not universally bind the proof's occurrence id —
+   plus a request invariant gap: the request validated only the exact proof
+   type instead of genuine proofness. Corrections: direct construction now
+   requires the module-private committed-result capability bound to the
+   complete result semantics (the exact minted completion identity, not just
+   its shape), every disposition binds the proof's exact occurrence id, and
+   request construction re-runs the private genuine-proof handoff, with the
+   service re-validating at entry as defense in depth.
+2. The second round found that the private genuine-proof handoff could leak
+   raw `TypeError`/`AttributeError` from reflectively tampered malformed
+   fields, and that equal-valued subclasses of nested proof fields could
+   preserve the canonical digest and mint binding while skipping the exact
+   value-shape invariants. Correction: the handoff re-runs the proof value
+   source of truth (the proof class's own construction invariants, including
+   the canonical fingerprint/proof-id derivations and the exact private mint
+   binding) and normalizes every failure to the one typed fixed-secret-safe
+   rejection; no public constructor validation taxonomy changed.
+3. The third round found one protocol classification edge: after a
+   `SidecarStoreError`, a successful resolution read returning `None` was
+   classified as the ordinary absence rejection instead of the unresolved
+   commit outcome. Correction: only the unknown-outcome resolution path now
+   classifies a successful `None` read as `SidecarCollectCommitUnknown`;
+   initial-read absence and proved-no-write rejection/conflict resolution
+   behavior are unchanged.
+
+Codex independently reviewed the corrected implementation and records
+**REVIEW PASS**. The exact implementation head preserves the approved
+boundary: one application-level, one-step proof-gated sequence-6 COLLECT
+`COMPLETED` append only, authorized solely by an exact genuine current
+sequence-5 COLLECT INTENT proof plus current running ownership, through the
+unchanged V3-04V1 atomic boundary with at most one append call, one
+post-failure strict read, typed distinct mismatch/not-at-collect/advanced/
+ownership/terminal/fence/changed/commit-unknown outcomes, and the exact
+original slot proven under commit uncertainty even after a later sequence-7
+row. No INTENT append, phase effect, external publication re-verification,
+parent finalization, next-phase iteration, retry/reclaim policy, or broader
+authority was added. The semantic accounting and explicit exclusions of
+section 14 stand unchanged: #260 and #229 are not consumed;
+prepare/spawn/finalize proof and completion, phase execution, parent
+finalization, delivery, Prefect/Product Control composition, and the V3-10
+production cutover all remain unimplemented, and V2 remains production
+authority.
+
+Local validation on that implementation head:
+
+- focused completion tests: 75 passed;
+- affected sidecar/proof/issuance/C2a/C2b/Agent/routing/application/
+  packaging suite: 3,438 passed, 10 skipped;
+- Windows-compatible characterization: 15 passed, 6,478 deselected (after
+  excluding the four pre-existing Linux-only `fcntl` collection modules);
+- fixture-only Agent smoke: 5/5 passed (harness wiring only, not a
+  production trajectory proof);
+- changed-file Ruff and `git diff --check`: passed;
+- CI-focused local run: 466 passed, 2 failed solely on Windows
+  path-separator assertions; those exact two failures reproduce on the
+  unmodified baseline `a7880660e11c8a78d38bc7fbd5f768885538aaf5`.
+
+Merge remains contingent on the exact PR-head self-hosted
+`v3-characterization`, `focused-tests`, and `full-suite` checks all
+succeeding. No CI run or merge is claimed by this record.
