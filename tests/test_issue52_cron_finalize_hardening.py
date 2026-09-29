@@ -190,7 +190,10 @@ def test_prompt_finalizes_daily_report_at_step7() -> None:
     step7 = flow.find("7. 聚合报告")
     assert step7 != -1, "aggregate report step must exist in the flow"
     step7_clause = "".join(flow[step7 : step7 + 400].split())
-    assert "唯一一次写入" in step7_clause
+    # i338 review P3-c: under the dual-write model (pipeline skeleton +
+    # LLM finalize) "唯一一次写入" is literally false; pin the accurate
+    # post-finalize immutability wording instead.
+    assert "LLM定稿写入后不得再改写" in step7_clause
 
     # The report format notes the delivered summary is the superset that
     # carries the tail steps' final status.

@@ -699,3 +699,150 @@ def test_step_all_embeds_t2_and_baseline_in_skeleton(tmp_path) -> None:
     assert "建议扩容" in text  # seeded stuck slot + critical diagnostic
     assert payload["t2_capacity"]["verdict"] == "suggest_scale_up"
     assert "control_line" in payload["baseline"]
+
+
+def test_dry_run_data_step_does_not_write_out(tmp_path) -> None:
+    """P2 (i338 review): --dry-run must write NOTHING — including --out on
+    data-only steps (t2-capacity). The structured JSON on stdout is the
+    preview; --out is skipped entirely (help text: 'writes nothing')."""
+    db = tmp_path / "trader.db"
+    _seed_db(db)
+    _seed_t2_runs(db)
+    out = tmp_path / "t2.json"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--date",
+            REVIEW_DATE,
+            "--step",
+            "t2-capacity",
+            "--now",
+            NOW_OVERRIDE,
+            "--db",
+            str(db),
+            "--reviews-dir",
+            str(tmp_path / "reviews"),
+            "--hindsight-dir",
+            str(tmp_path / "hindsight-gaps"),
+            "--out",
+            str(out),
+            "--dry-run",
+        ],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+    )
+    payload = json.loads(proc.stdout)
+
+    assert proc.returncode == 0
+    assert payload["status"] == "OK"
+    assert payload["t2_capacity"]["slot_count"] == 2
+    assert "dry-run" in payload["note"]
+    assert "nothing written" in payload["note"]
+    # fail-closed on the help-text contract: not a single byte hit the disk
+    assert not out.exists()
+    assert not (tmp_path / "reviews").exists()
+    assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_render_stage_unexpected_exception_is_internal_error(
+    tmp_path, monkeypatch
+) -> None:
+    """P3-a (i338 review): a blow-up in hindsight/skeleton rendering is
+    NOT a DB error — the DB was read fine. Status/exit must say
+    INTERNAL_ERROR/6 so triage does not chase the DB; still fail-closed
+    (nothing written)."""
+    mod = _load_module()
+    db = tmp_path / "trader.db"
+    _seed_db(db)
+    _seed_hindsight(tmp_path / "hindsight-gaps")
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("simulated skeleton rendering blow-up")
+
+    monkeypatch.setattr(mod, "render_skeleton", boom)
+    code, payload = mod.run_pipeline(_make_args(mod, tmp_path))
+
+    assert code == 6
+    assert payload["status"] == "INTERNAL_ERROR"
+    assert "render stage" in payload["error"]
+    assert "RuntimeError" in payload["error"]
+    # fail-closed: no report written
+    assert not (tmp_path / "reviews").exists()
+
+
+def test_drain_duration_fallback_does_not_use_scheduled_for(tmp_path) -> None:
+    """P3-b (i338 review): falling back to scheduled_for for terminal rows
+    would understate drain duration (it equals first_scheduled → 0min).
+    Legacy terminal rows without completed_at/claimed_at must surface as
+    drain_duration_minutes=None with an explanatory note instead."""
+    mod = _load_module()
+    db = tmp_path / "trader.db"
+    _seed_db(db)
+    conn = sqlite3.connect(db)
+    conn.execute(
+        "INSERT INTO workflow_runs(id, source, status, stage, created_at,"
+        " updated_at) VALUES ('wf-2', 'automation', 'completed', 't2',"
+        " '2026-09-25T10:00:00Z', '2026-09-25T10:00:00Z')"
+    )
+    # terminal rows with no completed_at / claimed_at at all
+    conn.executemany(
+        "INSERT INTO automation_runs(id, kind, workflow_id, scope_key,"
+        " scheduled_for, status, completed_at, finding_json)"
+        " VALUES (?, 't2', 'wf-2', ?, ?, 'completed', NULL, '{}')",
+        [
+            ("b-1", "mk1", "2026-09-26T08:30:00Z"),
+            ("b-2", "mk2", "2026-09-26T08:30:00Z"),
+        ],
+    )
+    conn.commit()
+    conn.close()
+
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+    t2 = mod.t2_capacity_check(
+        conn, "2026-09-25T16:00:00Z", "2026-09-26T16:00:00Z", NOW_OVERRIDE
+    )
+    conn.close()
+    slot = t2["slots"][0]
+    assert slot["drained"] is True
+    assert slot["drain_duration_minutes"] is None
+    assert "drain duration unavailable" in slot["drain_duration_note"]
+    # normal rows still work: re-run with timestamps yields a real duration
+    conn = sqlite3.connect(db)
+    conn.execute(
+        "UPDATE automation_runs SET completed_at='2026-09-26T09:00:00Z'"
+    )
+    conn.commit()
+    conn.close()
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+    t2b = mod.t2_capacity_check(
+        conn, "2026-09-25T16:00:00Z", "2026-09-26T16:00:00Z", NOW_OVERRIDE
+    )
+    conn.close()
+    assert t2b["slots"][0]["drain_duration_minutes"] == 30.0
+
+
+def test_backup_timeout_capped_under_single_exec_budget(
+    tmp_path, monkeypatch
+) -> None:
+    """P3-d (i338 review): the backup subprocess timeout must stay under
+    the prompt's hard single-exec cap of ≤300s (pinned at 280s), and a
+    TimeoutExpired must surface as BACKUP_ERROR with the accurate figure."""
+    mod = _load_module()
+    script = tmp_path / "backup_slow.sh"
+    script.write_text("#!/bin/bash\necho slow\n", encoding="utf-8")
+
+    seen = {}
+
+    def fake_run(cmd, **kwargs):
+        seen.update(kwargs)
+        raise subprocess.TimeoutExpired(cmd="bash", timeout=kwargs["timeout"])
+
+    monkeypatch.setattr(mod.subprocess, "run", fake_run)
+    result = mod.run_backup(script)
+
+    assert seen["timeout"] == 280  # ≤300s single-exec hard cap (prompt)
+    assert "timed out after 280s" in result["error"]

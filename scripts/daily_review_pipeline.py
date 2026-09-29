@@ -67,6 +67,11 @@ Exit codes / statuses (fail-closed: any doubt → nonzero, nothing written)
                          can never masquerade as an "empty day").
 - ``4`` ``WRITE_ERROR``— report write failed.
 - ``5`` ``BACKUP_ERROR`` — backup step: script missing/failed.
+- ``6`` ``INTERNAL_ERROR`` — unexpected non-DB exception outside the
+                       DB read stage (e.g. skeleton rendering). Distinct
+                       from ``DB_ERROR`` so triage does not chase the DB
+                       when the DB itself was read fine; still fail-closed
+                       (nothing written).
 
 Usage::
 
@@ -116,6 +121,7 @@ EXIT_INPUT_ERROR = 2
 EXIT_DB_ERROR = 3
 EXIT_WRITE_ERROR = 4
 EXIT_BACKUP_ERROR = 5
+EXIT_INTERNAL_ERROR = 6
 
 STATUS_OK = "OK"
 STATUS_NO_DATA = "NO_DATA"
@@ -124,6 +130,7 @@ STATUS_INPUT_ERROR = "INPUT_ERROR"
 STATUS_DB_ERROR = "DB_ERROR"
 STATUS_WRITE_ERROR = "WRITE_ERROR"
 STATUS_BACKUP_ERROR = "BACKUP_ERROR"
+STATUS_INTERNAL_ERROR = "INTERNAL_ERROR"
 
 T2_TERMINAL_STATUSES = ("completed", "failed", "missed")
 T2_ALL_STATUSES = ("scheduled", "running") + T2_TERMINAL_STATUSES
@@ -294,16 +301,38 @@ def t2_capacity_check(
             "drained": drained,
         }
         if drained:
-            last_terminal = max(
-                str(e["completed_at"] or e["claimed_at"] or e["scheduled_for"])
+            # P3-b (i338 review): terminal automation rows always carry a
+            # completed_at — trader/automation.py (~:1531) sets
+            # completed_at=now for every terminal transition, so the
+            # claimed_at/scheduled_for fallbacks below are purely defensive
+            # against hand-edited or legacy rows. Falling back to
+            # scheduled_for would understate drain duration (it equals
+            # first_scheduled for the slot), so treat such rows as
+            # corrupted and exclude them from the drain-duration metric
+            # rather than reporting a misleading 0-minute drain.
+            timestamps = [
+                str(e["completed_at"] or e["claimed_at"])
                 for e in entries
-            )
-            first_scheduled = min(str(e["scheduled_for"]) for e in entries)
-            drain_minutes = round(_minutes_between(first_scheduled, last_terminal), 1)
-            info["drain_duration_minutes"] = drain_minutes
-            if drain_minutes > 90:
-                criteria_hit.append(
-                    f"slot {slot} drain_duration {drain_minutes}min > 90"
+                if e["completed_at"] or e["claimed_at"]
+            ]
+            if timestamps:
+                last_terminal = max(timestamps)
+                first_scheduled = min(str(e["scheduled_for"]) for e in entries)
+                drain_minutes = round(
+                    _minutes_between(first_scheduled, last_terminal), 1
+                )
+                info["drain_duration_minutes"] = drain_minutes
+                if drain_minutes > 90:
+                    criteria_hit.append(
+                        f"slot {slot} drain_duration {drain_minutes}min > 90"
+                    )
+            else:
+                # defensive: legacy terminal rows without any completion
+                # timestamp — cannot compute a meaningful drain duration
+                info["drain_duration_minutes"] = None
+                info["drain_duration_note"] = (
+                    "terminal rows lack completed_at/claimed_at; "
+                    "drain duration unavailable"
                 )
         else:
             outstanding = sum(
@@ -372,7 +401,11 @@ def run_backup(backup_script: Path) -> dict[str, Any]:
 
     The shell script stays the single rsync+commit authority; this only
     wraps it so the LLM never composes shell itself. Fail-closed: a
-    missing script or nonzero exit → BACKUP_ERROR (exit 5)."""
+    missing script or nonzero exit → BACKUP_ERROR (exit 5).
+
+    P3-d (i338 review): the 280s subprocess timeout stays under the
+    prompt's hard single-exec cap of ≤300s so the pipeline backup step
+    can never outlive the exec budget that launched it."""
     if not backup_script.is_file():
         return {
             "backup_script": str(backup_script),
@@ -384,13 +417,13 @@ def run_backup(backup_script: Path) -> dict[str, Any]:
             ["bash", str(backup_script)],
             capture_output=True,
             text=True,
-            timeout=600,
+            timeout=280,
         )
     except subprocess.TimeoutExpired:
         return {
             "backup_script": str(backup_script),
             "exit_code": None,
-            "error": "backup script timed out after 600s",
+            "error": "backup script timed out after 280s",
         }
     return {
         "backup_script": str(backup_script),
@@ -598,10 +631,16 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
             if want_stats
             else None
         )
-    except Exception as exc:  # noqa: BLE001 — fail-closed catch-all (P2-2)
-        result["status"] = STATUS_DB_ERROR
-        result["error"] = f"unexpected pipeline failure: {type(exc).__name__}: {exc}"
-        return EXIT_DB_ERROR, result
+    except Exception as exc:  # noqa: BLE001 — fail-closed catch-all
+        # P3-a (i338 review): the DB itself was read fine; a blow-up in
+        # hindsight/skeleton rendering is NOT a DB error. Report it as
+        # INTERNAL_ERROR (exit 6) so triage does not chase the DB.
+        result["status"] = STATUS_INTERNAL_ERROR
+        result["error"] = (
+            f"unexpected pipeline failure in render stage: "
+            f"{type(exc).__name__}: {exc}"
+        )
+        return EXIT_INTERNAL_ERROR, result
     if want_stats:
         result["day_settlements"] = day_rows
         result["resolved_count"] = len(day_rows)
@@ -617,6 +656,13 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
     if not want_stats:
         # data-only steps: structured JSON out, no report write
         result["status"] = STATUS_OK
+        if args.dry_run:
+            # P2 (i338 review): --dry-run writes nothing — including --out.
+            # The JSON on stdout is the preview; no disk write happens.
+            result["note"] = (
+                "dry-run: nothing written (report and --out both skipped)"
+            )
+            return EXIT_OK, result
         if args.out:
             try:
                 _write_out(args.out, result)
