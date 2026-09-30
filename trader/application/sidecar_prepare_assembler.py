@@ -649,6 +649,53 @@ class SidecarPrepareAssemblyResult:
             )
 
 
+#: Fixed secret-safe text of the one genuine-result failure the
+#: module-private sibling handoff (V3-04V3c2b) normalizes every
+#: non-genuine outcome to.
+_NOT_GENUINE_RESULT_TEXT = (
+    "the supplied value is not an exact genuine prepare assembly result "
+    "minted by the assembler over its complete assembly semantics"
+)
+
+
+def _validate_genuine_prepare_assembly_result(
+    result: SidecarPrepareAssemblyResult,
+) -> None:
+    """Module-private genuine-result validation handoff (V3-04V3c2b).
+
+    The minimum private handoff the one sibling application persistence
+    service consumes before any durable read or acceptance attempt. It
+    requires the exact result class — never a subclass, tuple, mapping,
+    duck type, manifest, command, or lookalike — and then re-runs the
+    complete frozen result invariants from their single source of
+    truth, the result class's own ``__post_init__``, over the supplied
+    value's current fields: the closed assembler contract version, the
+    exact work-plan bytes and their digest, the fact-set fingerprint
+    shape, the exact C1 manifest and command classes, the
+    command-to-manifest identity binding, the manifest-to-plan digest
+    binding, the one occurrence binding, and the module-private
+    assembler capability bound to exactly those objects and semantics.
+    Every validation failure — including a reflectively tampered field
+    that would raise a raw type or attribute error inside the
+    derivation — is normalized to the one typed fixed-secret-safe
+    assembly rejection with suppressed cause and context, so no source
+    message, value, ref, hash, token, or secret can leak. It mints
+    nothing, creates no result or public alternate constructor, and
+    changes no public constructor validation taxonomy.
+    """
+
+    if type(result) is not SidecarPrepareAssemblyResult:
+        _assembly_reject(_NOT_GENUINE_RESULT_TEXT)
+    try:
+        # The single source of truth for every result-value invariant
+        # and the exact private assembler-capability binding, re-run
+        # over the current field values of the already constructed
+        # instance.
+        SidecarPrepareAssemblyResult.__post_init__(result)
+    except Exception:
+        _assembly_reject(_NOT_GENUINE_RESULT_TEXT)
+
+
 #: Module-private frozen approved Judge A route selection (V3-04V2a).
 #: The exact identity is pinned here on purpose: the assembler never
 #: selects "latest", copies registry fields, or degrades to a caller

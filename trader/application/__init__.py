@@ -81,6 +81,24 @@ exact V3-04V3c1 manifest, and the exact C1 acceptance command — never
 calling ``accept_prepare_manifest`` and performing no persistence or
 external effect. The boundary is pre-cutover and grants no proof,
 completion, checkpoint, SPAWN, or production authority.
+
+It also exposes the additive V3-04V3c2b one-step PREPARE persistence
+application boundary in
+``trader.application.sidecar_prepare_persistence``: the narrow
+``SidecarPreparePersistencePort`` Protocol over the existing strict
+sidecar repository ``get``/``accept_prepare_manifest``/
+``get_prepare_manifest`` semantics, the typed fixed-secret-safe
+``SidecarPrepareCommitUnknown`` unresolved-commit failure, and the one
+``SidecarPreparePersistenceService`` that accepts only an exact
+genuine V3-04V3c2a assembly result (revalidated by the module-private
+genuine-result handoff before any port call), reads the named
+occurrence once, submits the result's exact existing C1 acceptance
+command by identity at most once to the unchanged V3-04V3c1
+transaction, returns the exact strictly reconstructed C1 record, and
+resolves an unknown store outcome with at most one strict manifest read
+that proves success only by the exact content-addressed c2a manifest.
+The boundary is pre-cutover and grants no checkpoint, proof,
+completion, SPAWN, or production authority.
 """
 
 from trader.application.product_control_read import (
@@ -178,6 +196,11 @@ from trader.application.sidecar_prepare_assembler import (
     SidecarPrepareAssemblyResult,
     assemble_sidecar_prepare_manifest,
 )
+from trader.application.sidecar_prepare_persistence import (
+    SidecarPrepareCommitUnknown,
+    SidecarPreparePersistencePort,
+    SidecarPreparePersistenceService,
+)
 
 __all__ = [
     "PRODUCT_CONTROL_DEFAULT_PAGE_SIZE",
@@ -261,6 +284,9 @@ __all__ = [
     "SidecarPhaseEffectVerifierIdentity",
     "SidecarPrepareAssemblyRejection",
     "SidecarPrepareAssemblyResult",
+    "SidecarPrepareCommitUnknown",
+    "SidecarPreparePersistencePort",
+    "SidecarPreparePersistenceService",
     "VerifySidecarCollectEffectRequest",
     "assemble_sidecar_prepare_manifest",
 ]

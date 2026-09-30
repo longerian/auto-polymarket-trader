@@ -2112,16 +2112,19 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # proof-gated collect completion module over the same public
         # contracts and the existing repository port; V3-04V3c2a added
         # the pure deterministic prepare assembler over the same public
-        # sidecar/C1 values (no persistence, no tables); every other
-        # application module — the Product Control read/store boundary
-        # this fence was written for — still must not touch sidecar
-        # tables.
+        # sidecar/C1 values (no persistence, no tables); V3-04V3c2b
+        # added the prepare persistence application module over the
+        # same public contracts and the unchanged repository port;
+        # every other application module — the Product Control
+        # read/store boundary this fence was written for — still must
+        # not touch sidecar tables.
         if path.name in (
             "__init__.py",
             "sidecar_intent_issuance.py",
             "sidecar_collect_effect_proof.py",
             "sidecar_collect_completion.py",
             "sidecar_prepare_assembler.py",
+            "sidecar_prepare_persistence.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")
