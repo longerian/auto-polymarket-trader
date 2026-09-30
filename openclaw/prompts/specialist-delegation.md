@@ -222,7 +222,14 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
   禁止手写任何 winning/赛果表述（9/27 4016640「实际 home 胜」幻觉、
   真实 draw 2-2 即手写事故）；specialist 以信封内该 JSON 块为
   结算事实唯一来源，归因不得依赖信封里的自然语言赛果描述
-- `output_path`（staging）：`data/hindsight-gaps/.staging/<market_id>.json`
+- `output_path`（staging）：**必须使用编排层经
+  `python scripts/hindsight_staging_lifecycle.py resolve --market-id <id>`
+  确认的仓库绝对路径**（#341：2026-09-29 事故中相对路径
+  `data/hindsight-gaps/.staging/<market_id>.json` 被 specialist 沙盒解析到
+  `~/.openclaw/workspace-polymarket-specialist/...`，staging 滞留沙盒、
+  永远无法 promote）。信封里禁止出现任何 repo 相对 staging 路径；
+  specialist 写入后必须用 read 工具回读该绝对路径自检文件确实存在
+  （路径断言：回读 ENOENT = 任务未完成，禁止上报成功）
 - `output_contract`：结构化归因产物 —— `market_id`、四分类之一
   `attribution_class`（research_gap | execution_of_known_risk |
   match_variance | post_decision_information）、非空
@@ -241,9 +248,11 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
   id/引用或明确的 "absent" 标记），且 pre_match_published_at <=
   decision_cutoff_at 可验证，否则整条 fail closed 不入登记表。两个
   时间戳必须带 timezone（Z 或 ±HH:MM），naive 时间戳直接拒绝）
-- 确定性验证：`trader.delegation.validate_hindsight_attribution`；
-  通过后 `promote_hindsight_attribution` 原子 promote 到
-  `data/hindsight-gaps/attributions/<market_id>.json`
+- 确定性验证：`python scripts/hindsight_staging_lifecycle.py promote --market-id <id>`
+  （内部即 `trader.delegation.promote_hindsight_attribution`：先
+  `validate_hindsight_attribution` 再原子 promote 到
+  `data/hindsight-gaps/attributions/<market_id>.json`）；编排层禁止手工
+  拼 shell 做 validate/promote，只允许跑该脚本入口（#338 同模式）
 - 权威完成事实 = promote 后的 authoritative artifact；staging 不是
   checkpoint，验证失败且无 retry 预算 → `discard_staged_research`，
   market 保持 pending 留给下一次复盘 run
