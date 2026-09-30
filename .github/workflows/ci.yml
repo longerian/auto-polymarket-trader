@@ -19,20 +19,32 @@ concurrency:
   group: ci-${{ github.event_name == 'schedule' && 'nightly' || github.ref }}
   cancel-in-progress: true
 
-# Shared setup for self-hosted persistent venv (#320):
-# reuse ~/.cache/ci-venv/py312 across runs; only reinstall deps when
-# pyproject.toml hash changes. Single runner executes jobs serially,
-# so a shared venv path is race-free.
-env:
-  # NOTE: workflow env blocks do not support $HOME interpolation; this path
-  # is intentionally bound to the runner user (single-user self-hosted homelab).
-  # If the runner user ever changes, this simply creates a fresh venv.
-  CI_VENV: /home/longerian/.cache/ci-venv/py312
+# Runner routing (#344):
+#   - Master CI (this workflow) runs ONLY on m5-ultra: runs-on
+#     [self-hosted, m5-ultra]. m5-ultra must carry the custom `m5-ultra`
+#     label in addition to the default `self-hosted` label.
+#   - wsl01 (V3 development machine) must be re-registered with the custom
+#     `auto-polymarket-v3-ci` label added via config.sh --labels (the default
+#     `self-hosted,<OS>,<arch>` labels cannot be removed that way; that is
+#     fine because master CI requires BOTH `self-hosted` AND `m5-ultra`,
+#     which wsl01 never carries). It serves exclusively the V3 development
+#     workflow, which should pin runs-on: [self-hosted, auto-polymarket-v3-ci].
+#   - The two pools never compete for jobs (#344: PR #343 focused-tests
+#     was randomly assigned to wsl01 and failed on /home/longerian perms).
+#
+# Shared setup for self-hosted persistent venv (#320, #344):
+# reuse $HOME/.cache/ci-venv/py312 across runs; only reinstall deps when
+# pyproject.toml hash changes. Each machine (m5-ultra / wsl01) resolves
+# CI_VENV inside its own home directory at job start, so venvs are
+# per-machine and never pollute each other (#344).
+# NOTE: workflow-level `env` blocks cannot interpolate $HOME (GitHub
+# limitation, see #321 P2), so CI_VENV is exported per-job via GITHUB_ENV
+# in the "Resolve CI_VENV" step instead of being hardcoded here.
 
 jobs:
   focused-tests:
     name: focused-tests
-    runs-on: self-hosted
+    runs-on: [self-hosted, m5-ultra]
     # Nightly full-suite is a superset; skip the redundant focused pass (#320 review P3).
     if: github.event_name != 'schedule'
     timeout-minutes: 15
@@ -42,6 +54,10 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Resolve CI_VENV (#344 per-machine isolation)
+        # Workflow env blocks cannot expand $HOME; resolve it per-job so each
+        # machine (m5-ultra / wsl01) keeps its own venv under its own home.
+        run: echo "CI_VENV=$HOME/.cache/ci-venv/py312" >> "$GITHUB_ENV"
       - name: Restore persistent venv
         run: |
           mkdir -p "$(dirname "$CI_VENV")"
@@ -85,7 +101,7 @@ jobs:
 
   bump-guard:
     name: bump-guard (edge_sized_v2)
-    runs-on: self-hosted
+    runs-on: [self-hosted, m5-ultra]
     # Guard only makes sense for PRs (compare against master).
     if: github.event_name == 'pull_request'
     timeout-minutes: 5
@@ -100,7 +116,7 @@ jobs:
 
   full-suite:
     name: full-suite
-    runs-on: self-hosted
+    runs-on: [self-hosted, m5-ultra]
     # PRs: parallel full suite. master push: skip entirely (focused-tests only,
     # #320). Nightly schedule: full parallel + serial regression on master.
     if: github.event_name == 'pull_request' || github.event_name == 'schedule'
@@ -111,6 +127,8 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Resolve CI_VENV (#344 per-machine isolation)
+        run: echo "CI_VENV=$HOME/.cache/ci-venv/py312" >> "$GITHUB_ENV"
       - name: Restore persistent venv
         run: |
           mkdir -p "$(dirname "$CI_VENV")"
