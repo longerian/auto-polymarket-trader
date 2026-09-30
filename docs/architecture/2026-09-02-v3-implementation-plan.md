@@ -1013,6 +1013,28 @@ Python/V3-store authority over recorded inputs and fixtures:
   request has no explicit model/provider/fallback override, and the
   complete route/profile proof rides inside the hashed execution
   evidence through unchanged gateway/C2a/C2b acceptance.
+  V3-04V3a has additionally landed the pure deterministic continuation
+  projection, V3-04V3b1 the durable one-step next-intent issuance, and
+  V3-04V3b2a/b2b the COLLECT effect-proof foundation and its
+  proof-gated completion. V3-04V3c1 status/handoff: the isolated
+  durable PREPARE manifest foundation is implemented on branch
+  `codex/v3-04v3c1-prepare-manifest` from the exact v3 baseline
+  `f081ac9` and has passed local Codex exact-head adversarial review
+  (see
+  `2026-09-29-v3-04v3c1-durable-prepare-manifest-foundation-plan.md`).
+  It provides exactly one immutable, content-addressed daily-review
+  PREPARE manifest fact per occurrence and per bound sequence-1
+  prepare intent — ordered inputs, one content-addressed work plan,
+  ordered work items/tasks with route and blind-packet bindings, and
+  ordered output expectations — accepted and strictly read through the
+  V3-04V1 repository under schema generation 10. The stored manifest is
+  effect-output registration only: it proves no prepare work executed
+  and appends no checkpoint. The deterministic PREPARE producer, the
+  PREPARE effect proof/completion, SPAWN, #260 completeness, #229
+  fairness, and production composition remain future separately
+  reviewed slices, and merge remains gated on all three required
+  self-hosted checks (`v3-characterization`, `focused-tests`,
+  `full-suite`) being green.
   Continuation is never an OpenClaw `sessions_yield`, an in-memory Agent
   wakeup, or any prompt-loop promise (L-001 amendment). A process exit, a
   session loss, or an agent restart resumes from durable job/checkpoint

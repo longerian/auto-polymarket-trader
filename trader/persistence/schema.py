@@ -89,6 +89,21 @@ unique edges over ``(occurrence_id, sequence)``,
 idempotency_key)``). Registration references ``jobs`` and checkpoints
 reference the registration; domain reconstruction remains the final
 authority.
+Schema v10 (``daily-review-sidecar-prepare-manifests-v1``) adds the
+V3-04V3c1 ``daily_review_sidecar_prepare_manifests`` table: exactly one
+immutable, content-addressed daily-review PREPARE manifest fact per
+occurrence and per bound intent — the opaque derived manifest id (exact
+primary key), the unique occurrence and unique foreign-keyed sequence-1
+intent checkpoint bindings, the exact manifest schema version, the
+closed producer contract and version, the redundant indexed lineage
+columns (parent job id/fingerprint, intent fingerprint, operation and
+idempotency keys, work-plan id/digest), the exact nonnegative counters,
+the positive authorized attempt count, the acceptance/recording times,
+and the canonical payload text that is the exact fingerprint preimage.
+CHECK constraints are the write-path half of the fence (exact versions,
+strict lowercase digests, exact integers); the read path recomputes and
+compares every redundant column, so domain reconstruction remains the
+final authority here too.
 A
 fresh store initializes the cumulative
 schema and every exact ledger row in one transaction; an exact older
@@ -126,7 +141,7 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 9
+V3_SCHEMA_VERSION = 10
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
@@ -137,6 +152,7 @@ V3_MIGRATION_V6 = (6, "job-deadline-due-selection-v1")
 V3_MIGRATION_V7 = (7, "agent-acceptance-receipts-v1")
 V3_MIGRATION_V8 = (8, "agent-artifact-publications-v1")
 V3_MIGRATION_V9 = (9, "daily-review-sidecar-checkpoints-v1")
+V3_MIGRATION_V10 = (10, "daily-review-sidecar-prepare-manifests-v1")
 
 #: The exact complete ledger history a current-version store must show.
 V3_LEDGER_HISTORY = (
@@ -149,6 +165,7 @@ V3_LEDGER_HISTORY = (
     V3_MIGRATION_V7,
     V3_MIGRATION_V8,
     V3_MIGRATION_V9,
+    V3_MIGRATION_V10,
 )
 
 #: Tables introduced by each ledger version, in order. The v4 and v5
@@ -174,6 +191,7 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
     9: frozenset(
         {"daily_review_sidecar_occurrences", "daily_review_sidecar_checkpoints"}
     ),
+    10: frozenset({"daily_review_sidecar_prepare_manifests"}),
 }
 
 #: The V3 store's own migration ledger table.
@@ -402,6 +420,32 @@ REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
             "evidence_json",
         }
     ),
+    "daily_review_sidecar_prepare_manifests": frozenset(
+        {
+            "manifest_id",
+            "occurrence_id",
+            "manifest_schema_version",
+            "producer_contract",
+            "producer_contract_version",
+            "parent_job_id",
+            "parent_job_fingerprint",
+            "intent_checkpoint_id",
+            "intent_fingerprint",
+            "intent_operation_key",
+            "intent_idempotency_key",
+            "manifest_fingerprint",
+            "work_plan_id",
+            "work_plan_sha256",
+            "input_count",
+            "work_item_count",
+            "task_count",
+            "output_expectation_count",
+            "authorized_attempt_count",
+            "accepted_at",
+            "recorded_at",
+            "payload_json",
+        }
+    ),
 }
 
 #: Unique key shapes that the repository's concurrency and idempotency
@@ -453,6 +497,12 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("occurrence_id", "phase", "kind"),
         ("occurrence_id", "idempotency_key"),
     ),
+    # One manifest fact per occurrence and one per bound intent; the
+    # primary key alone anchors the content-addressed identity.
+    "daily_review_sidecar_prepare_manifests": (
+        ("occurrence_id",),
+        ("intent_checkpoint_id",),
+    ),
 }
 
 #: Non-unique lookup indexes the declared schema requires. Validated by
@@ -464,6 +514,7 @@ REQUIRED_LOOKUP_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("subject_type", "subject_id"),
         ("status", "deadline_at"),
     ),
+    "daily_review_sidecar_prepare_manifests": (("parent_job_id",),),
 }
 
 #: Primary-key shapes that anchor row identity. A table rebuilt with the
@@ -484,6 +535,7 @@ REQUIRED_PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "agent_publication_commits": ("publication_id",),
     "daily_review_sidecar_occurrences": ("occurrence_id",),
     "daily_review_sidecar_checkpoints": ("checkpoint_id",),
+    "daily_review_sidecar_prepare_manifests": ("manifest_id",),
 }
 
 #: Foreign-key edges the repository's integrity guarantees rely on:
@@ -517,6 +569,23 @@ REQUIRED_FOREIGN_KEYS: dict[str, tuple[tuple[str, str, str], ...]] = {
             "occurrence_id",
             "daily_review_sidecar_occurrences",
             "occurrence_id",
+        ),
+    ),
+    # A prepare manifest must reference the registered sidecar
+    # occurrence it belongs to and the checkpoint row of the exact
+    # sequence-1 prepare intent it binds; the proof that the bound
+    # checkpoint is that intent is a same-transaction domain
+    # validation, not a SQL constraint.
+    "daily_review_sidecar_prepare_manifests": (
+        (
+            "occurrence_id",
+            "daily_review_sidecar_occurrences",
+            "occurrence_id",
+        ),
+        (
+            "intent_checkpoint_id",
+            "daily_review_sidecar_checkpoints",
+            "checkpoint_id",
         ),
     ),
 }
@@ -969,6 +1038,95 @@ def _daily_review_sidecar_ddl_statements() -> tuple[str, ...]:
     )
 
 
+def _sidecar_prepare_manifests_ddl_statements() -> tuple[str, ...]:
+    """The schema-v10 statements: one immutable manifest table.
+
+    Every row freezes exactly one accepted daily-review PREPARE
+    manifest fact: the opaque derived manifest id (exact primary
+    key), the unique occurrence binding (foreign-keyed to the sidecar
+    registration), the unique foreign-keyed intent checkpoint binding,
+    the exact manifest schema version, the closed producer contract
+    and version, the deliberately redundant indexed lineage columns,
+    the exact nonnegative counters, the positive authorized attempt
+    count, the acceptance/recording times, and the canonical payload
+    text that is the exact fingerprint preimage. The CHECK
+    constraints are the write-path half of the fail-closed guarantee
+    (exact versions and integers, strict lowercase digests); the
+    write path computes every redundant column from the validated
+    payload and the read path recomputes and compares each one, so
+    domain reconstruction — not the constraint — is the final
+    authority. The proof that the bound checkpoint is the exact
+    sequence-1 prepare intent of that occurrence is a
+    same-transaction domain validation, never a SQL constraint.
+    """
+    return (
+        """
+        CREATE TABLE daily_review_sidecar_prepare_manifests (
+          manifest_id TEXT PRIMARY KEY,
+          occurrence_id TEXT NOT NULL UNIQUE REFERENCES
+            daily_review_sidecar_occurrences(occurrence_id),
+          manifest_schema_version INTEGER NOT NULL CHECK (
+            typeof(manifest_schema_version) = 'integer'
+            AND manifest_schema_version = 1
+          ),
+          producer_contract TEXT NOT NULL CHECK (
+            producer_contract = 'daily_review.dual_judge.prepare'
+          ),
+          producer_contract_version INTEGER NOT NULL CHECK (
+            typeof(producer_contract_version) = 'integer'
+            AND producer_contract_version = 1
+          ),
+          parent_job_id TEXT NOT NULL,
+          parent_job_fingerprint TEXT NOT NULL CHECK (
+            length(parent_job_fingerprint) = 64
+            AND parent_job_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          intent_checkpoint_id TEXT NOT NULL UNIQUE REFERENCES
+            daily_review_sidecar_checkpoints(checkpoint_id),
+          intent_fingerprint TEXT NOT NULL CHECK (
+            length(intent_fingerprint) = 64
+            AND intent_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          intent_operation_key TEXT NOT NULL,
+          intent_idempotency_key TEXT NOT NULL,
+          manifest_fingerprint TEXT NOT NULL CHECK (
+            length(manifest_fingerprint) = 64
+            AND manifest_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          work_plan_id TEXT NOT NULL,
+          work_plan_sha256 TEXT NOT NULL CHECK (
+            length(work_plan_sha256) = 64
+            AND work_plan_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          input_count INTEGER NOT NULL CHECK (
+            typeof(input_count) = 'integer' AND input_count >= 1
+          ),
+          work_item_count INTEGER NOT NULL CHECK (
+            typeof(work_item_count) = 'integer' AND work_item_count >= 0
+          ),
+          task_count INTEGER NOT NULL CHECK (
+            typeof(task_count) = 'integer' AND task_count >= 0
+          ),
+          output_expectation_count INTEGER NOT NULL CHECK (
+            typeof(output_expectation_count) = 'integer'
+            AND output_expectation_count >= 0
+          ),
+          authorized_attempt_count INTEGER NOT NULL CHECK (
+            typeof(authorized_attempt_count) = 'integer'
+            AND authorized_attempt_count >= 1
+          ),
+          accepted_at TEXT NOT NULL,
+          recorded_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL
+        )
+        """,
+        """
+        CREATE INDEX idx_sidecar_prepare_manifests_parent_job
+        ON daily_review_sidecar_prepare_manifests(parent_job_id)
+        """,
+    )
+
+
 def _ddl_statements() -> tuple[str, ...]:
     states = _state_values()
     return (
@@ -1070,6 +1228,7 @@ def _ddl_statements() -> tuple[str, ...]:
         *_agent_acceptance_receipts_ddl_statements(),
         *_agent_publications_ddl_statements(),
         *_daily_review_sidecar_ddl_statements(),
+        *_sidecar_prepare_manifests_ddl_statements(),
     )
 
 
@@ -1087,8 +1246,9 @@ def initialize_store(conn: sqlite3.Connection) -> None:
     ``agent_acceptance_receipts`` ledger, the ``agent_publication_intents``
     and ``agent_publication_commits`` pair, the
     ``daily_review_sidecar_occurrences`` and
-    ``daily_review_sidecar_checkpoints`` pair, and one ledger row per
-    applied migration — inside one transaction.
+    ``daily_review_sidecar_checkpoints`` pair, the
+    ``daily_review_sidecar_prepare_manifests`` table, and one ledger row
+    per applied migration — inside one transaction.
     """
     conn.execute("BEGIN IMMEDIATE")
     try:
@@ -1121,15 +1281,18 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
     Each registered generation upgrade runs as its own exact
     ``BEGIN IMMEDIATE`` transaction with the DDL and its ledger row
     committing together, so an exact v1 store walks v1 -> v2 -> v3 ->
-    v4 -> v5 -> v6 -> v7 -> v8 -> v9, an exact v2 store upgrades straight
-    through to v9, an exact v3 store gains the v4/v5 capability-marker
-    ledger rows and the v6, v7, v8 and v9 ledgers, an exact v4 store
-    gains v5, v6, v7, v8 and v9, an exact v5 store gains v6, v7, v8
-    and v9, an exact v6 store gains the v7, v8 and v9 ledgers, an
-    exact v7 store gains the v8 publication pair and the v9 sidecar
-    pair, and an exact v8 store gains only the v9 daily-review sidecar
-    pair; existing candidate, event, import,
-    job, and receipt rows are preserved byte-for-byte. Before any
+    v4 -> v5 -> v6 -> v7 -> v8 -> v9 -> v10, an exact v2 store upgrades
+    straight through to v10, an exact v3 store gains the v4/v5
+    capability-marker ledger rows and the v6, v7, v8, v9 and v10
+    ledgers, an exact v4 store gains v5, v6, v7, v8, v9 and v10, an
+    exact v5 store gains v6, v7, v8, v9 and v10, an exact v6 store
+    gains the v7, v8, v9 and v10 ledgers, an exact v7 store gains the
+    v8 publication pair and the v9 and v10 sidecar generations, an
+    exact v8 store gains the v9 daily-review sidecar pair and the v10
+    prepare-manifest table, and an exact v9 store gains only the v10
+    prepare-manifest table; existing candidate, event, import, job,
+    receipt, publication, and sidecar rows are preserved
+    byte-for-byte. Before any
     lower migration writes, the ledger prefix is preflighted against
     every later registered generation's tables: a store already
     carrying a table its ledger has not reached is rejected with the
@@ -1207,6 +1370,19 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
         V3_MIGRATION_V8,
     ]:
         _upgrade_v8_to_v9(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [
+        V3_MIGRATION_V1,
+        V3_MIGRATION_V2,
+        V3_MIGRATION_V3,
+        V3_MIGRATION_V4,
+        V3_MIGRATION_V5,
+        V3_MIGRATION_V6,
+        V3_MIGRATION_V7,
+        V3_MIGRATION_V8,
+        V3_MIGRATION_V9,
+    ]:
+        _upgrade_v9_to_v10(conn)
     # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
@@ -1338,6 +1514,28 @@ def _upgrade_v8_to_v9(conn: sqlite3.Connection) -> None:
         validate_prior=_validate_v8_identity,
         ddl=_daily_review_sidecar_ddl_statements(),
         ledger_row=V3_MIGRATION_V9,
+    )
+
+
+def _upgrade_v9_to_v10(conn: sqlite3.Connection) -> None:
+    # The V3-04V3c1 prepare-manifest generation: the one new table
+    # and the ledger row, committed atomically together.
+    _apply_registered_migration(
+        conn,
+        prior_history=(
+            V3_MIGRATION_V1,
+            V3_MIGRATION_V2,
+            V3_MIGRATION_V3,
+            V3_MIGRATION_V4,
+            V3_MIGRATION_V5,
+            V3_MIGRATION_V6,
+            V3_MIGRATION_V7,
+            V3_MIGRATION_V8,
+            V3_MIGRATION_V9,
+        ),
+        validate_prior=_validate_v9_identity,
+        ddl=_sidecar_prepare_manifests_ddl_statements(),
+        ledger_row=V3_MIGRATION_V10,
     )
 
 
@@ -1510,6 +1708,20 @@ def _validate_v8_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     _validate_unique_indexes(conn, scope=v8_scope)
     _validate_lookup_indexes(conn, scope=v8_scope)
     _validate_foreign_keys(conn, scope=v8_scope)
+
+
+def _validate_v9_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v9 store shape, the ledger table included.
+
+    The v10 prepare-manifest upgrade re-proves this exact shape under
+    the write lock before the new table and ledger row commit.
+    """
+    v9_scope = _tables_through(9) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v9_scope)
+    _validate_primary_keys(conn, scope=v9_scope)
+    _validate_unique_indexes(conn, scope=v9_scope)
+    _validate_lookup_indexes(conn, scope=v9_scope)
+    _validate_foreign_keys(conn, scope=v9_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:

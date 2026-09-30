@@ -157,6 +157,7 @@ def _downgrade_to_v1(path: Path) -> Path:
     _mutate(
         path,
         "DELETE FROM v3_schema_migrations WHERE version >= 2",
+        "DROP TABLE daily_review_sidecar_prepare_manifests",
         "DROP TABLE daily_review_sidecar_checkpoints",
         "DROP TABLE daily_review_sidecar_occurrences",
         "DROP TABLE agent_publication_commits",
@@ -174,6 +175,7 @@ def _downgrade_to_v2(path: Path) -> Path:
     _mutate(
         path,
         "DELETE FROM v3_schema_migrations WHERE version >= 3",
+        "DROP TABLE daily_review_sidecar_prepare_manifests",
         "DROP TABLE daily_review_sidecar_checkpoints",
         "DROP TABLE daily_review_sidecar_occurrences",
         "DROP TABLE agent_publication_commits",
@@ -261,7 +263,7 @@ def _dump_candidate_tables(path: Path) -> dict[str, list[tuple]]:
 
 def test_fresh_store_initializes_v3_job_schema_and_ledger(tmp_path):
     with _open(tmp_path, "v3.db") as store:
-        assert V3_SCHEMA_VERSION == 9
+        assert V3_SCHEMA_VERSION == 10
         app_id = store.conn.execute("PRAGMA application_id").fetchone()[0]
         assert app_id == V3_APPLICATION_ID
 
@@ -278,6 +280,7 @@ def test_fresh_store_initializes_v3_job_schema_and_ledger(tmp_path):
             (7, "agent-acceptance-receipts-v1"),
             (8, "agent-artifact-publications-v1"),
             (9, "daily-review-sidecar-checkpoints-v1"),
+            (10, "daily-review-sidecar-prepare-manifests-v1"),
         ]
 
         columns = {
@@ -372,6 +375,7 @@ def test_exact_v1_store_upgrades_to_current_preserving_candidate_data(
             (7, "agent-acceptance-receipts-v1"),
             (8, "agent-artifact-publications-v1"),
             (9, "daily-review-sidecar-checkpoints-v1"),
+            (10, "daily-review-sidecar-prepare-manifests-v1"),
         ]
         assert "jobs" in _table_names(path)
         assert "job_transition_events" in _table_names(path)
@@ -422,6 +426,7 @@ def test_migration_rolls_back_ddl_and_ledger_together(tmp_path):
             (7, "agent-acceptance-receipts-v1"),
             (8, "agent-artifact-publications-v1"),
             (9, "daily-review-sidecar-checkpoints-v1"),
+            (10, "daily-review-sidecar-prepare-manifests-v1"),
         ]
 
 
@@ -548,7 +553,7 @@ def test_concurrent_exact_v1_upgrades_both_opens_succeed(
         ).fetchone()[0] == 1
         assert conn.execute(
             "SELECT COUNT(*) FROM v3_schema_migrations"
-        ).fetchone()[0] == 9
+        ).fetchone()[0] == 10
         assert conn.execute(
             "SELECT COUNT(*) FROM sqlite_master "
             "WHERE type = 'index' AND tbl_name = 'jobs' "
@@ -577,7 +582,7 @@ def test_v2_ledger_with_missing_jobs_table_rejected(tmp_path):
 def test_newer_gapped_duplicated_and_unknown_ledger_rejected(tmp_path):
     cases = {
         "newer": ("INSERT INTO v3_schema_migrations(version, name, "
-                  "applied_at) VALUES (10, 'future', '2027-01-01T00:00:00Z')"),
+                  "applied_at) VALUES (11, 'future', '2027-01-01T00:00:00Z')"),
         "gapped": "DELETE FROM v3_schema_migrations WHERE version = 1",
         "unknown-name": ("UPDATE v3_schema_migrations SET name = 'other' "
                          "WHERE version = 2"),

@@ -218,7 +218,8 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
             (6, "job-deadline-due-selection-v1"),
             (7, "agent-acceptance-receipts-v1"),
             (8, "agent-artifact-publications-v1"),
-            (V3_SCHEMA_VERSION, "daily-review-sidecar-checkpoints-v1"),
+            (9, "daily-review-sidecar-checkpoints-v1"),
+            (V3_SCHEMA_VERSION, "daily-review-sidecar-prepare-manifests-v1"),
         ]
         assert store.path == path
 

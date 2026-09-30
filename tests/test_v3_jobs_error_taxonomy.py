@@ -216,9 +216,14 @@ def test_package_exports_exactly_the_contract_surface():
     # contracts, and V3-04V3a with the pure deterministic continuation
     # projection; the error-taxonomy surface itself is unchanged.
     assert sorted(trader.jobs.__all__) == [
+        "AcceptSidecarPrepareManifestCommand",
+        "DAILY_REVIEW_PREPARE_MANIFEST_SCHEMA_VERSION",
+        "DAILY_REVIEW_PREPARE_PRODUCER_CONTRACT",
+        "DAILY_REVIEW_PREPARE_PRODUCER_CONTRACT_VERSION",
         "DAILY_REVIEW_SIDECAR_JOB_TYPE",
         "DailyReviewSidecarContinuationProjection",
         "DailyReviewSidecarOccurrence",
+        "DailyReviewSidecarPrepareManifest",
         "DomainJob",
         "ErrorClass",
         "ErrorClassification",
@@ -234,6 +239,15 @@ def test_package_exports_exactly_the_contract_surface():
         "SIDECAR_CHECKPOINT_SCHEMA_VERSION",
         "SIDECAR_CHECKPOINT_SEQUENCE",
         "SIDECAR_OCCURRENCE_SCHEMA_VERSION",
+        "SIDECAR_PREPARE_BLIND_PACKET_ID_PREFIX",
+        "SIDECAR_PREPARE_BLIND_PACKET_ID_SCHEMA",
+        "SIDECAR_PREPARE_MANIFEST_IDENTITY_SCHEMA",
+        "SIDECAR_PREPARE_MANIFEST_ID_PREFIX",
+        "SIDECAR_PREPARE_MANIFEST_SEMANTIC_SCHEMA",
+        "SIDECAR_PREPARE_ROUTE_ID_PREFIX",
+        "SIDECAR_PREPARE_ROUTE_ID_SCHEMA",
+        "SIDECAR_PREPARE_WORK_PLAN_ID_PREFIX",
+        "SIDECAR_PREPARE_WORK_PLAN_ID_SCHEMA",
         "SidecarCheckpointCommand",
         "SidecarCheckpointKind",
         "SidecarCheckpointProgress",
@@ -243,12 +257,26 @@ def test_package_exports_exactly_the_contract_surface():
         "SidecarEvidenceRef",
         "SidecarOperationalPrerequisite",
         "SidecarPhase",
+        "SidecarPrepareBlindPacketRef",
+        "SidecarPrepareInputRef",
+        "SidecarPrepareManifestRecord",
+        "SidecarPrepareOutputExpectation",
+        "SidecarPrepareRouteRef",
+        "SidecarPrepareTask",
+        "SidecarPrepareWorkItem",
+        "SidecarPrepareWorkPlanRef",
         "StaleAttemptRejection",
         "TransitionInvariantRejection",
         "apply_job_transition",
+        "derive_sidecar_prepare_blind_packet_id",
+        "derive_sidecar_prepare_manifest_id",
+        "derive_sidecar_prepare_route_id",
+        "derive_sidecar_prepare_work_plan_id",
         "project_daily_review_sidecar_continuation",
         "require_sidecar_parent_contract",
         "sidecar_boundary_for_sequence",
+        "sidecar_prepare_manifest_payload",
+        "sidecar_prepare_manifest_payload_json",
     ]
     # The package namespace carries exactly the contracts plus
     # the unavoidable submodule bindings Python adds for its modules.
@@ -261,10 +289,15 @@ def test_package_exports_exactly_the_contract_surface():
         "job_transitions",
         "daily_review_sidecar",
         "daily_review_sidecar_continuation",
+        "daily_review_sidecar_prepare",
     } == {
+        "DAILY_REVIEW_PREPARE_MANIFEST_SCHEMA_VERSION",
+        "DAILY_REVIEW_PREPARE_PRODUCER_CONTRACT",
+        "DAILY_REVIEW_PREPARE_PRODUCER_CONTRACT_VERSION",
         "DAILY_REVIEW_SIDECAR_JOB_TYPE",
         "DailyReviewSidecarContinuationProjection",
         "DailyReviewSidecarOccurrence",
+        "DailyReviewSidecarPrepareManifest",
         "DomainJob",
         "ErrorClass",
         "ErrorClassification",
@@ -280,6 +313,16 @@ def test_package_exports_exactly_the_contract_surface():
         "SIDECAR_CHECKPOINT_SCHEMA_VERSION",
         "SIDECAR_CHECKPOINT_SEQUENCE",
         "SIDECAR_OCCURRENCE_SCHEMA_VERSION",
+        "SIDECAR_PREPARE_BLIND_PACKET_ID_PREFIX",
+        "SIDECAR_PREPARE_BLIND_PACKET_ID_SCHEMA",
+        "SIDECAR_PREPARE_MANIFEST_ID_PREFIX",
+        "SIDECAR_PREPARE_MANIFEST_IDENTITY_SCHEMA",
+        "SIDECAR_PREPARE_MANIFEST_SEMANTIC_SCHEMA",
+        "SIDECAR_PREPARE_ROUTE_ID_PREFIX",
+        "SIDECAR_PREPARE_ROUTE_ID_SCHEMA",
+        "SIDECAR_PREPARE_WORK_PLAN_ID_PREFIX",
+        "SIDECAR_PREPARE_WORK_PLAN_ID_SCHEMA",
+        "AcceptSidecarPrepareManifestCommand",
         "SidecarCheckpointCommand",
         "SidecarCheckpointKind",
         "SidecarCheckpointProgress",
@@ -289,12 +332,26 @@ def test_package_exports_exactly_the_contract_surface():
         "SidecarEvidenceRef",
         "SidecarOperationalPrerequisite",
         "SidecarPhase",
+        "SidecarPrepareBlindPacketRef",
+        "SidecarPrepareInputRef",
+        "SidecarPrepareManifestRecord",
+        "SidecarPrepareOutputExpectation",
+        "SidecarPrepareRouteRef",
+        "SidecarPrepareTask",
+        "SidecarPrepareWorkItem",
+        "SidecarPrepareWorkPlanRef",
         "StaleAttemptRejection",
         "TransitionInvariantRejection",
         "apply_job_transition",
+        "derive_sidecar_prepare_blind_packet_id",
+        "derive_sidecar_prepare_manifest_id",
+        "derive_sidecar_prepare_route_id",
+        "derive_sidecar_prepare_work_plan_id",
         "project_daily_review_sidecar_continuation",
         "require_sidecar_parent_contract",
         "sidecar_boundary_for_sequence",
+        "sidecar_prepare_manifest_payload",
+        "sidecar_prepare_manifest_payload_json",
     }
     # The error-taxonomy module still defines exactly its three
     # contracts; imported helpers (the dataclass decorator) are
@@ -309,7 +366,9 @@ def test_package_exports_exactly_the_contract_surface():
 
 
 JOBS_PACKAGE_DIR = Path("trader", "jobs")
-ALLOWED_STDLIB_IMPORTS = frozenset({"__future__", "dataclasses", "datetime", "enum"})
+ALLOWED_STDLIB_IMPORTS = frozenset(
+    {"__future__", "dataclasses", "datetime", "enum", "hashlib", "json"}
+)
 ALLOWED_JOBS_IMPORTS = frozenset(
     {
         "trader.jobs",
@@ -322,6 +381,9 @@ ALLOWED_JOBS_IMPORTS = frozenset(
         # Narrowly extended (V3-04V3a) to recognize the own-package pure
         # deterministic sidecar continuation projection.
         "trader.jobs.daily_review_sidecar_continuation",
+        # Narrowly extended (V3-04V3c1) to recognize the own-package
+        # pure daily-review PREPARE manifest contracts.
+        "trader.jobs.daily_review_sidecar_prepare",
     }
 )
 FORBIDDEN_IMPORT_ROOTS = (
@@ -351,6 +413,7 @@ def test_jobs_imports_stay_within_the_exact_stdlib_boundary():
         "job.py",
         "job_transitions.py",
         "daily_review_sidecar.py",
+        "daily_review_sidecar_prepare.py",
     } <= {path.name for path in paths}
 
     violations: list[str] = []

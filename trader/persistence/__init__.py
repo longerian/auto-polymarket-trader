@@ -47,7 +47,13 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``daily_review_sidecar_checkpoints`` pair — one immutable
   occurrence-scoped registration row per ``daily_review.sidecar``
   parent ``DomainJob`` plus the append-only fixed-order
-  intent/completed checkpoint ledger — each with
+  intent/completed checkpoint ledger — and schema v10
+  (``daily-review-sidecar-prepare-manifests-v1``) adds the V3-04V3c1
+  ``daily_review_sidecar_prepare_manifests`` table: exactly one
+  immutable, content-addressed daily-review PREPARE manifest fact per
+  occurrence and per bound sequence-1 prepare intent (effect-output
+  registration only — it proves no execution and authorizes no
+  checkpoint), each with
   an additive, transactional, concurrent-safe migration. The committed
   receipt value itself, ``AgentAcceptanceReceipt``, is the package's
   one public acceptance handoff: the read-only durable evidence type
@@ -55,7 +61,10 @@ routing. It owns a completely isolated V3-only SQLite store:
   resubmitting anything to the gateway; ``AgentPublicationRecord`` is
   the matching public publication handoff; the sidecar read handoffs
   ``DailyReviewSidecarOccurrence`` and ``SidecarCheckpointRecord``
-  (with their command/evidence input types) are re-exported from the
+  (with their command/evidence input types) and the prepare-manifest
+  handoffs ``DailyReviewSidecarPrepareManifest``,
+  ``AcceptSidecarPrepareManifestCommand``, and
+  ``SidecarPrepareManifestRecord`` are re-exported from the
   frozen ``trader.jobs`` domain contracts;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
