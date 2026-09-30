@@ -38,6 +38,7 @@ import hashlib
 import logging
 import re
 import threading
+import time
 from datetime import date
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -1239,6 +1240,111 @@ def validate_hindsight_attribution(
                 "is after decision_cutoff_at (hindsight leakage, fail closed)"
             )
     return payload
+
+
+def await_hindsight_staging(
+    staging_path: str | Path,
+    timeout_seconds: float = 0.0,
+    poll_interval_seconds: float = 2.0,
+) -> dict[str, object]:
+    """Bounded wait for a specialist staging file to appear (#341).
+
+    The 21:00 review cron previously had no escape hatch while waiting
+    for a specialist sub-session: when the staging artifact landed in the
+    sandbox instead of the repo, the orchestration layer waited until the
+    whole 1200s run budget burned out. This helper enforces the repair
+    contract: the wait itself is bounded by ``timeout_seconds`` (default 0
+    = single existence check, never blocks) and the caller is always
+    returned an honest state to bail out with.
+
+    Never raises for a missing file — absence is a reportable state
+    (``staging_exists: False``), not an exception.
+    """
+    path = Path(staging_path)
+    deadline = time.monotonic() + max(0.0, timeout_seconds)
+    while True:
+        if path.is_file():
+            return {
+                "staging_exists": True,
+                "staging_path": str(path),
+                "waited_seconds": 0.0,
+            }
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return {
+                "staging_exists": False,
+                "staging_path": str(path),
+                "waited_seconds": round(max(0.0, timeout_seconds - remaining), 1),
+            }
+        time.sleep(min(poll_interval_seconds, remaining))
+
+
+def hindsight_staging_divergence_report(
+    repo_data_dir: str | Path,
+    sandbox_roots: list[str | Path] | tuple[str | Path, ...] = (),
+) -> dict[str, object]:
+    """Deterministic post-hoc diagnosis of sandbox-vs-repo staging drift
+    (#341 root cause 3 / promote-miss detection).
+
+    Compares hindsight staging files stranded in specialist sandbox roots
+    against the repo hindsight zone and reports, per sandbox root:
+
+    - ``sandbox_stranded``: staging files present in the sandbox whose
+      market is neither staged nor promoted in the repo — i.e. work the
+      orchestrator can never promote (the 9/20–9/29 forensics pattern:
+      the specialist succeeded, the artifact was unreachable).
+    - ``already_promoted``: sandbox staging whose market is already
+      authoritative in the repo (safe to discard).
+    - ``repo_staged_unpromoted``: repo staging files without a matching
+      authoritative artifact — candidates for promote or discard.
+
+    Read-only; never mutates anything. Missing roots/dirs are reported
+    as empty lists, not errors (a clean environment is a valid state).
+    """
+    repo_root = hindsight_gaps_root(repo_data_dir)
+    repo_staging_dir = repo_root / HINDSIGHT_STAGING_DIRNAME
+    repo_authoritative_dir = repo_root / HINDSIGHT_ATTRIBUTIONS_DIRNAME
+
+    def _market_ids(directory: Path) -> set[str]:
+        if not directory.is_dir():
+            return set()
+        return {
+            p.name[: -len(".json")]
+            for p in directory.glob("*.json")
+            if p.name.endswith(".json")
+        }
+
+    repo_staged = _market_ids(repo_staging_dir)
+    repo_promoted = _market_ids(repo_authoritative_dir)
+
+    per_root: list[dict[str, object]] = []
+    total_stranded = 0
+    for root in sandbox_roots:
+        sandbox_dir = (
+            Path(root) / HINDSIGHT_GAPS_DIRNAME / HINDSIGHT_STAGING_DIRNAME
+        )
+        sandbox_ids = _market_ids(sandbox_dir)
+        stranded = sorted(sandbox_ids - repo_staged - repo_promoted)
+        already = sorted(sandbox_ids & repo_promoted)
+        per_root.append(
+            {
+                "sandbox_root": str(root),
+                "sandbox_staging_dir": str(sandbox_dir),
+                "sandbox_staging_exists": sandbox_dir.is_dir(),
+                "sandbox_staged_markets": sorted(sandbox_ids),
+                "sandbox_stranded": stranded,
+                "already_promoted": already,
+            }
+        )
+        total_stranded += len(stranded)
+
+    return {
+        "repo_root": str(repo_root),
+        "repo_staged_unpromoted": sorted(repo_staged - repo_promoted),
+        "repo_promoted_count": len(repo_promoted),
+        "sandbox_roots": per_root,
+        "sandbox_stranded_total": total_stranded,
+    }
 
 
 def _parse_iso_or_none(value: object) -> datetime | None:

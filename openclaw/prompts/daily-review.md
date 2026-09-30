@@ -240,7 +240,15 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
        web/search 归因 cognition（不跑 source ladder、不做正/反向
        search），只做编排**，按 specialist-delegation.md §7 委派
        `polymarket-specialist`（1 market = 1 task）：
-       - spawn → specialist 写 staging → 编排层确定性验证 →
+     按下述确定性入口推进（#341：禁止 LLM 手拼路径/轮询/promote shell）：
+       - **spawn 前 resolve（#341 沙盒逃生）**：spawn 前必须执行
+         `python scripts/hindsight_staging_lifecycle.py resolve --market-id <id>`，
+         把 stdout JSON 里的**仓库绝对路径** `staging_path` 逐字贴进委派信封
+         `output_path`（禁止信封内出现 repo 相对 staging 路径——9/29 事故中
+         相对路径被 specialist 沙盒解析到 workspace-polymarket-specialist，
+         staging 滞留沙盒无法 promote）；specialist 写入后必须回读该绝对
+         路径断言文件存在
+       - spawn → specialist 写 staging（绝对路径）→ 编排层确定性验证 →
          promote 到 `data/hindsight-gaps/attributions/<market_id>.json`
          （spawn 时只指定 agentId=polymarket-specialist，**不传显式
          model 参数**，见 #238：显式 model 会旁路 K3→GLM native
@@ -254,17 +262,38 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
          手写任何 winning/赛果表述**——9/27 4016640「实际 home 胜」幻觉
          （真实 draw 2-2）即手写事故
        - **consume-before-analyzed（顺序强制）**：promote 成功 ≠ 完成。
-          必须按以下顺序推进，任何一步失败该 market 保持 pending、
+          任何一步失败该 market 保持 pending、
           daily review 主体继续（不中止 run）：
-          1. spawn → specialist 写 staging → 编排层确定性验证 →
-             promote 到 `data/hindsight-gaps/attributions/<market_id>.json`
-          2. 主 GLM **读取 promoted artifact**（权威产物）
-          3. 把 attribution 写入日报「🔍 Hindsight Gap」小节（含
+          1. spawn（信封携 resolve 出的绝对 staging 路径 + #333 结算事实块）
+             → **有界等待**：
+             `python scripts/hindsight_staging_lifecycle.py check --market-id <id> --timeout 120`
+             （单 market 等待子预算 ≤120s，单次 exec ≤300s 契约不变）。
+             **#341 逃生铁律：check 返回 pending（超时未现 staging，含
+             specialist 已报成功但 staging 缺失的沙盒滞留情形）→ 立即
+             bail-out**：向 ledger 写诚实 attempt row（status 非 success、
+             error_class=sandbox_escape_or_timeout）、在日报「🔍 Hindsight
+             Gap」小节如实记录该 market 仍 pending 及原因、继续跑后续步骤
+             （4 及之后）；**禁止任何形式的无界等待/轮询烧满 1200s run
+             预算**（9/29 21:00 run 即烧满超时并引发 22:00 重试
+             CronSessionLifecycleClaimError 竞态）
+          2. check 返回 staged →
+             `python scripts/hindsight_staging_lifecycle.py promote --market-id <id>`
+             原子 promote（exit 3 staging 缺失/exit 4 验证失败 → 该 market
+             留 pending，同上 bail-out 语义）
+          3. 主 GLM **读取 promoted artifact**（权威产物）
+          4. 把 attribution 写入日报「🔍 Hindsight Gap」小节（含
              attribution_class 与结构化 evidence 摘要）
-          4. 若有合格 `missing_signal_candidates`（仅 research_gap），按
+          5. 若有合格 `missing_signal_candidates`（仅 research_gap），按
              既有 missing-signals schema 更新 workspace 登记表
-          5. 以上全部完成后才把该 market 从 pending 划入 analyzed；
-             spawn/validation/消费任一失败 → 该 market 留 pending
+          6. 以上全部完成后才把该 market 从 pending 划入 analyzed；
+             spawn/check/validation/消费任一失败 → 该 market 留 pending
+       - **3a 收尾诊断（#341 promote 缺失检测，强制）**：3a 结束前执行
+          `python scripts/hindsight_staging_lifecycle.py diagnose`，把
+          stdout JSON 的 `sandbox_stranded_total`（沙盒滞留 staging）与
+          `repo_staged_unpromoted`（仓库 staging 未 promote）摘要写入
+          日报「📌 遗留观察」；只记录不处置（消费/重跑由人决定），
+          gateway 侧 CronSessionLifecycleClaimError 重试竞态在 #341
+          登记为观察项，仓库侧不修
        - **ledger writer（确定性命令，绕过即违规）**：每 task 恰好一条
           attempt row，经
           `python scripts/openclaw_delegation.py --hindsight-date <YYYY-MM-DD> --record-json '<JSON>'`
