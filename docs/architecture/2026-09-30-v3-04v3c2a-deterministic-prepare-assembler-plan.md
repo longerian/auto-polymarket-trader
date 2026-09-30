@@ -143,6 +143,10 @@ PrepareCandidateFact
 
 DailyReviewPrepareFactSet
   contract_version
+  occurrence_id              # exact sidecar occurrence binding
+  parent_job_fingerprint     # exact immutable parent binding
+  intent_checkpoint_id       # exact sequence-1 PREPARE INTENT binding
+  intent_fingerprint         # exact durable INTENT semantics binding
   source_facts: ordered non-empty tuple[PrepareSourceFact, ...]
   evaluated_candidate_count: exact nonnegative int
   candidates: ordered tuple[PrepareCandidateFact, ...]
@@ -175,6 +179,10 @@ arbitrary artifact location in the public input.
 `DailyReviewPrepareFactSet` is the complete already-validated discovery result
 for this assembler invocation, not a partial page:
 
+- its occurrence id, parent-job fingerprint, intent-checkpoint id, and intent
+  fingerprint must equal the exact durable occurrence/sequence-1 PREPARE INTENT
+  supplied to the assembler; facts produced for another occurrence, parent, or
+  intent reject rather than being rebound by the assembler;
 - `evaluated_candidate_count == len(candidates)` exactly;
 - candidate ordinals must be the contiguous tuple order `0..N-1`;
 - candidate ids and source digests are unique;
@@ -191,7 +199,8 @@ for this assembler invocation, not a partial page:
 - missing/invalid cutoff and missing/zero-retained pre-cutoff evidence stay
   distinct typed dispositions matching the reviewed production semantics; and
 - the domain-separated canonical `fact_set_fingerprint` covers the version,
-  ordered sources, declared count, and every ordered candidate field.
+  exact occurrence/parent/intent bindings, ordered sources, declared count, and
+  every ordered candidate field.
 
 There is no `complete=True` or `success=True` bit. Completeness is the closed
 fact-set shape and count/ordinal/source proof. c2a does not authenticate that an
@@ -283,7 +292,7 @@ separators, `ensure_ascii=False`, and explicit arrays preserving semantic
 tuple order. Its domain-separated versioned payload covers:
 
 - occurrence/parent/sequence-1 INTENT identity;
-- fact-set version and fingerprint;
+- fact-set version, exact occurrence/parent/intent bindings, and fingerprint;
 - every ordered source fact;
 - every ordered candidate, including non-ready dispositions;
 - for every ready candidate, both generated tasks in fixed A/B order, route
@@ -376,8 +385,9 @@ For one request the assembler performs this bounded pure flow:
 3. require the V3-04V3a prefix-1 PREPARE reconciliation projection and current
    parent `RUNNING` ownership; compare exact attempt/token and deterministic
    scheduled/intent/lease/deadline time fences as fail-fast checks;
-4. re-prove the complete fact-set fingerprint and all source/candidate/packet
-   invariants;
+4. require the fact set's exact occurrence/parent/sequence-1 INTENT bindings,
+   then re-prove the complete fact-set fingerprint and all source/candidate/
+   packet invariants;
 5. derive ordered C1 input refs;
 6. for every ready candidate, call the V2a route factory exactly once for A and
    once for B, then derive tasks, output expectations, and one work item;
