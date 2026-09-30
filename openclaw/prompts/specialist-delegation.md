@@ -222,6 +222,21 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
   禁止手写任何 winning/赛果表述（9/27 4016640「实际 home 胜」幻觉、
   真实 draw 2-2 即手写事故）；specialist 以信封内该 JSON 块为
   结算事实唯一来源，归因不得依赖信封里的自然语言赛果描述
+- **input_refs 消费契约（#347，evidence diff 必经通道）**：上述信封
+  结算事实块同步携带 `input_refs` 对象（同一脚本 stdout 的一部分）：
+  - `input_refs.research_artifact` 非空时：specialist **必须用 read 工具
+    读取该仓库绝对路径**（沙盒内相对路径不可达，只能用绝对路径），
+    从中取出决策时真实 `evidence[]`，执行四分类 evidence diff
+    （未查|被淹没|源质量|观察；定义同 daily-review.md 3a 第 4 步），
+    作为 `missing_signal_candidates[].evidence_diff_class` 与
+    `original_evidence_ref` 的唯一依据；禁止凭记忆或想象填 diff 结果
+  - `input_refs` 为 `null`（带 `input_refs_reason`）时：fail closed——
+    evidence diff 不可做，禁止猜测/编造 artifact 路径或 evidence 内容，
+    该市场只能归入 match_variance / post_decision_information 类别，
+    并必须在 output summary 中注明
+    「input_refs null（<reason>）：evidence diff 不可用」
+  - specialist 不得重新搜索/推导 artifact 路径，不得用相对路径或
+    自拼路径替代信封内的绝对路径（同 #341 沙盒逃生铁律）
 - `output_path`（staging）：**必须使用编排层经
   `python scripts/hindsight_staging_lifecycle.py resolve --market-id <id>`
   确认的仓库绝对路径**（#341：2026-09-29 事故中相对路径

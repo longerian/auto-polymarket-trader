@@ -120,3 +120,126 @@ class TestFailClosed:
         with pytest.raises(SystemExit) as exc:
             mod.main([])
         assert exc.value.code == 2
+
+
+@pytest.fixture()
+def runs(tmp_path: Path) -> Path:
+    runs_dir = tmp_path / "runs"
+    t24 = runs_dir / "20260912T120522Z" / "research"
+    t24.mkdir(parents=True)
+    (t24 / "m007.json").write_text(
+        json.dumps(
+            {"market_id": "4016640", "researched_at": "2026-09-12T20:12:00+00:00"}
+        ),
+        encoding="utf-8",
+    )
+    # Unrelated market in the same run must not match.
+    (t24 / "m008.json").write_text(
+        json.dumps(
+            {"market_id": "4182973", "researched_at": "2026-09-12T20:13:00+00:00"}
+        ),
+        encoding="utf-8",
+    )
+    t2 = runs_dir / "20260913T100000Z" / "research"
+    t2.mkdir(parents=True)
+    (t2 / "m007.json").write_text(
+        json.dumps(
+            {"market_id": "4016640", "researched_at": "2026-09-13T10:00:00+00:00"}
+        ),
+        encoding="utf-8",
+    )
+    # Staging files must NEVER be selected as decision artifacts.
+    staging = runs_dir / "20260913T100000Z" / "research" / ".staging"
+    staging.mkdir()
+    (staging / "m007.v2.attempt-1.json").write_text(
+        json.dumps(
+            {"market_id": "4016640", "researched_at": "2026-09-14T99:99:99"}
+        ),
+        encoding="utf-8",
+    )
+    return runs_dir
+
+
+class TestInputRefs:
+    """Issue #347: envelope carries the decision research artifact path."""
+
+    def test_input_refs_present_and_absolute(self, db, runs, capsys):
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        payload = json.loads(capsys.readouterr().out)
+        refs = payload["input_refs"]
+        assert refs is not None
+        assert Path(refs["research_artifact"]).is_absolute()
+        assert Path(refs["research_artifact"]).is_file()
+        assert "input_refs_reason" not in payload
+
+    def test_t2_overrides_t24_selection(self, db, runs, capsys):
+        # The 2026-09-13 T-2 artifact supersedes the 2026-09-12 T-24 one.
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs["run_id"] == "20260913T100000Z"
+        assert refs["candidate_key"] == "m007"
+        assert refs["researched_at"] == "2026-09-13T10:00:00+00:00"
+        assert "T-2" in refs["selection_rule"]
+
+    def test_no_artifact_fail_closed_null(self, db, tmp_path, capsys):
+        empty_runs = tmp_path / "runs"
+        empty_runs.mkdir()
+        rc = mod.main(
+            [
+                "--market-id",
+                "4016640",
+                "--db",
+                str(db),
+                "--runs-dir",
+                str(empty_runs),
+            ]
+        )
+        assert rc == 0  # settlement facts still gate the spawn
+        payload = json.loads(capsys.readouterr().out)
+        assert payload["input_refs"] is None
+        assert payload["input_refs_reason"] == "no_research_artifact"
+        # No fabricated path anywhere in the payload.
+        assert "research_artifact" not in json.dumps(payload["input_refs"])
+
+    def test_missing_runs_dir_fail_closed_null(self, db, tmp_path, capsys):
+        rc = mod.main(
+            [
+                "--market-id",
+                "4016640",
+                "--db",
+                str(db),
+                "--runs-dir",
+                str(tmp_path / "no-such-runs"),
+            ]
+        )
+        assert rc == 0
+        payload = json.loads(capsys.readouterr().out)
+        assert payload["input_refs"] is None
+        assert payload["input_refs_reason"] == "no_research_artifact"
+
+    def test_corrupt_artifact_skipped_not_fatal(self, db, runs, capsys):
+        bad = runs / "20260913T100000Z" / "research" / "m999.json"
+        bad.write_text("not-json", encoding="utf-8")
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs["run_id"] == "20260913T100000Z"
+
+    def test_legacy_fields_unchanged(self, db, runs, capsys):
+        # Old consumers (validators, cron branches) key on these fields;
+        # #347 only ADDS keys to the payload.
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        payload = json.loads(capsys.readouterr().out)
+        for key in ("market_id", "winning_outcome", "resolved_at", "source"):
+            assert payload[key]

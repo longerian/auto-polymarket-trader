@@ -9,9 +9,22 @@ market 4016640 while the DB resolution (and every post-match source) said
 envelope — the wrong value was an LLM transcription hallucination.
 
 Fix direction: settlement facts in the envelope must come from the DB via
-this deterministic script (single source of truth: ``market_resolutions``),
+deterministic script (single source of truth: ``market_resolutions``),
 and the orchestrator pastes the JSON output **verbatim**. The LLM never
 hand-writes a winning outcome again.
+
+Issue #347 extension — ``input_refs``: the specialist sandbox cannot see
+the repo ``runs/`` tree, so the evidence[] diff step of hindsight
+attribution was impossible and every attribution failed closed into
+``match_variance``. The script now also resolves the research artifact
+**actually used by the decision** (same selection rule as the 3a error
+sample definition: latest ``researched_at`` per market — a T-2 artifact
+overrides the T-24 one because T-2 fires later) and emits it as an
+absolute repo path under ``input_refs.research_artifact``. When no
+artifact exists, ``input_refs`` is explicitly ``null`` with a machine
+readable ``input_refs_reason`` — a path is NEVER fabricated. The CLI
+invocation form is unchanged (``--market-id <id> [--db ...]``) for exec
+whitelist compatibility; only the output payload grows.
 
 Contract:
     exit 0  -> stdout is a single JSON object with the settlement facts
@@ -21,8 +34,8 @@ Contract:
                the market pending)
 
 Usage:
-    python scripts/hindsight_envelope_facts.py --market-id 4016640 \
-        [--db data/trader.db]
+    ["--market-id", "4016640", "--db", "data/trader.db"]
+)  # noqa: E501
 """
 
 from __future__ import annotations
@@ -38,6 +51,70 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 #: Distinct exit codes so callers (and cron prompts) can branch reliably.
 EXIT_USAGE = 2
 EXIT_NO_RESOLUTION = 3
+
+#: Reason codes for ``input_refs`` fail-closed output (#347).
+INPUT_REFS_REASON_NO_ARTIFACT = "no_research_artifact"
+
+
+def resolve_research_artifact(
+    runs_dir: Path, market_id: str
+) -> dict[str, object] | None:
+    """Resolve the research artifact the decision actually used (#347).
+
+    Selection rule (identical to the 3a error-sample definition in
+    ``daily-review.md``): scan every ``runs/<RUN_ID>/research/<key>.json``
+    (dot-dirs like ``.staging`` are skipped — staging is not a decision
+    artifact) whose ``market_id`` matches, then keep the one with the
+    **latest ``researched_at``**. A T-2 escalation fires after the T-24
+    research, so "T-2 overrides T-24" reduces to latest-researched_at
+    with no separate phase bookkeeping needed.
+
+    Returns a dict with the absolute repo path + lineage identifiers, or
+    ``None`` when no artifact exists (fail closed — never fabricate).
+    Scan-level filesystem errors never raise: they degrade to ``None``
+    (the caller emits the explicit fail-closed reason).
+    """
+    if not runs_dir.is_dir():
+        return None
+    best: tuple[str, str, str, dict[str, object]] | None = None
+    try:
+        for run_dir in sorted(runs_dir.iterdir()):
+            research_dir = run_dir / "research"
+            if not run_dir.is_dir() or not research_dir.is_dir():
+                continue
+            for art in sorted(research_dir.glob("*.json")):
+                try:
+                    payload = json.loads(art.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    continue
+                if not isinstance(payload, dict):
+                    continue
+                if str(payload.get("market_id", "")) != market_id:
+                    continue
+                researched_at = str(payload.get("researched_at", ""))
+                # Tie-break: same researched_at across runs -> later run id.
+                key = (researched_at, run_dir.name, art.name)
+                if best is None or key > (
+                    best[0],
+                    best[1],
+                    best[2],
+                ):
+                    best = (
+                        researched_at,
+                        run_dir.name,
+                        art.name,
+                        {
+                            "research_artifact": str(art.resolve()),
+                            "researched_at": researched_at,
+                            "run_id": run_dir.name,
+                            "candidate_key": art.stem,
+                            "selection_rule": "latest_researched_at"
+                            " (T-2 overrides T-24)",
+                        },
+                    )
+    except OSError:
+        return None
+    return best[3] if best is not None else None
 
 
 def fetch_settlement_facts(db_path: Path, market_id: str) -> dict[str, object]:
@@ -91,6 +168,11 @@ def main(argv: list[str] | None = None) -> int:
         default=str(PROJECT_ROOT / "data" / "trader.db"),
         help="path to trader.db (default: data/trader.db)",
     )
+    parser.add_argument(
+        "--runs-dir",
+        default=str(PROJECT_ROOT / "runs"),
+        help="repo runs/ dir for research artifact lookup (default: runs/)",
+    )
     args = parser.parse_args(argv)
 
     db_path = Path(args.db)
@@ -122,6 +204,18 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return EXIT_NO_RESOLUTION
+
+    # #347: research artifact input ref (absolute repo path). Missing
+    # runs/ or a missing artifact is NOT a spawn blocker — settlement
+    # facts (above) are the gate — but the payload must say so explicitly
+    # so the specialist fails the evidence diff closed instead of
+    # guessing a path.
+    artifact = resolve_research_artifact(Path(args.runs_dir), args.market_id)
+    if artifact is not None:
+        facts["input_refs"] = artifact
+    else:
+        facts["input_refs"] = None
+        facts["input_refs_reason"] = INPUT_REFS_REASON_NO_ARTIFACT
 
     json.dump(facts, sys.stdout, ensure_ascii=False)
     sys.stdout.write("\n")
