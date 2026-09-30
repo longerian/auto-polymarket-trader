@@ -3,8 +3,9 @@
 Every error message is built only from ids, paths, table/column names,
 and typed reasons, so it is safe to persist and surface in diagnostics.
 The job-store, agent-acceptance, agent-publication, sidecar-occurrence,
-sidecar-checkpoint, candidate-row, and legacy-import corruption
-failures additionally use fixed secret-safe text that never echoes job
+sidecar-checkpoint, sidecar-prepare-manifest, candidate-row, and
+legacy-import corruption failures additionally use fixed secret-safe
+text that never echoes job
 or task ids, idempotency keys, refs, tokens, hashes, paths, payloads,
 or SQLite text; the publication failures expose only closed
 reason/stage enums plus that fixed text.
@@ -360,6 +361,36 @@ class SidecarOccurrenceCorruption(PersistenceError):
 
 class SidecarCheckpointCorruption(PersistenceError):
     """A persisted sidecar checkpoint row or chain does not reconstruct."""
+
+
+class SidecarPrepareManifestRejection(PersistenceError):
+    """accept_prepare_manifest() cannot authorize a new manifest row.
+
+    A request, intent binding, prefix, ownership, or time outside the
+    acceptance contract — an unregistered occurrence, a stale or
+    foreign intent binding, a chain that is not exactly the one-row
+    sequence-1 prepare intent, a stale owner or attempt, or a
+    lease/deadline boundary violation — rejects the write before any
+    manifest row is inserted.
+    """
+
+
+class SidecarPrepareManifestConflict(PersistenceError):
+    """The manifest conflicts with durable manifest facts.
+
+    The same occurrence or bound intent already recorded with changed
+    manifest semantics: nothing is adopted, overwritten, quarantined,
+    or repaired.
+    """
+
+
+class SidecarPrepareManifestCorruption(PersistenceError):
+    """A persisted prepare-manifest row does not reconstruct.
+
+    A row, canonical payload, redundant column, or lineage binding
+    that does not reconstruct canonically fails closed; it never
+    becomes absence, a partial value, a normalization, or a repair.
+    """
 
 
 class SidecarStoreError(PersistenceError):

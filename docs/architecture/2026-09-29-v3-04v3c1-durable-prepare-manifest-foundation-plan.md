@@ -23,6 +23,29 @@ commit contains exactly this ADR and no implementation, code, test,
 config, schema, or runtime change. Every section below is written to be
 normative and implementation-ready for the one later implementation PR.
 
+Codex review amendment R1 (2026-09-29, exact-head adversarial review of
+the first implementation): the acceptance fence list of §8.1 step 4 is
+clarified to carry one more **fail-closed consistency fence with no new
+authority**. The acceptance transaction samples exactly one
+store-observed `recorded_at = datetime.now(UTC)` inside the already
+required locked path before the insert, a new acceptance additionally
+requires `command.occurred_at <= recorded_at` — a command whose event
+time is in the future relative to the store's own commit clock rejects
+with typed `SidecarPrepareManifestRejection` before any row is written,
+and the sampled value is the exact `recorded_at` stored in the row.
+Without this fence, a future `occurred_at` that still satisfies every
+scheduled/lease/deadline/intent fence could commit a row that the §8.3
+read contract immediately classifies as corruption
+(`recorded_at < accepted_at`), leaving an accepted-but-unreadable row.
+Correspondingly, the public `SidecarPrepareManifestRecord` value and
+the strict row codec enforce the same stable invariant
+(`recorded_at >= accepted_at`), so direct invalid record construction
+and corrupted rows fail closed. Equality (`occurred_at ==
+recorded_at`) remains acceptable. This is a consistency fence only: it
+grants no new authority and changes no replay rule, uniqueness rule,
+derived identity, schema shape, or boundary ownership; every other
+decision in this document is preserved unchanged.
+
 ## 1. Decision and sole authority boundary
 
 V3-04V3c1 owns exactly one new authority boundary:
@@ -796,3 +819,49 @@ Only after exact-head local validation and all three required self-hosted
 checks (`v3-characterization`, `focused-tests`, `full-suite`) are green
 may Codex update #143/#181, merge the one PR into `v3`, and clean the
 feature branch/worktree.
+
+## 18. Implementation and review outcome (2026-09-30)
+
+Implementation is complete on branch `codex/v3-04v3c1-prepare-manifest`
+from the exact v3 baseline `f081ac986d3ae01f5ad80575f52766221e72ba6f`.
+Codex exact-head independent adversarial review records **PASS**, with
+two findings fixed before the PASS:
+
+- **R1**: a future `occurred_at` that still satisfied every
+  scheduled/lease/deadline/intent fence could commit a row that the
+  section 8.3 read contract immediately classifies as corruption
+  (`recorded_at < accepted_at`) — a self-corrupting time pair. Fixed by
+  the fail-closed consistency fence recorded as review amendment R1
+  above.
+- **R2**: embedded legacy `JobIdentity` scalar subclasses and unbounded
+  text could enter the new manifest contract. Fixed by enforcing the
+  section 5 exact-type and identifier-bound rules on the embedded
+  identity, so no legacy scalar subclass or unbounded text can
+  construct, accept, or reconstruct a manifest fact.
+
+Exact-head local validation evidence:
+
+1. focused manifest tests: 65 passed;
+2. sidecar/schema/taxonomy: 455 passed;
+3. modified regression set: 336 passed, 3 skipped;
+4. packaging/import: 71 passed;
+5. fixture-only Agent smoke: 5/5 with `PYTHONIOENCODING=utf-8`, as
+   harness wiring evidence only — never production trajectory proof;
+6. Windows characterization selection: 15 passed, with the 4 known
+   Unix-only `fcntl` pytest collection errors;
+7. exact-head full suite: 6527 passed, 15 skipped, 17 failed, and 4
+   collection errors in 636.70 s; all 17 failing node IDs and all 4
+   collection errors were independently reproduced on the exact
+   unmodified baseline `f081ac9`, so no new regression;
+8. changed-file Ruff and `git diff --check`: passed; and
+9. frozen v9 fixture `tests/fixtures/v3_schema_v9.sql` SHA256
+   `f1faeec9387d3cdea5076affc51220242549af3994d7d8dc7927ca4befe21ddf`
+   exactly matches the baseline v9 DDL bytes.
+
+No `data/` or `data/trader.db` path was touched. Production, V2,
+runtime, Agent, IO, and trading behavior remains structurally
+unreachable from the new surface. Local PASS does not claim remote CI:
+the merge gate remains pending the required self-hosted
+`v3-characterization`, `focused-tests`, and `full-suite` checks
+(section 17); issue updates, merge, and cleanup remain later Codex
+responsibilities.

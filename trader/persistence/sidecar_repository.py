@@ -15,7 +15,8 @@ parent job, never calls an Agent backend, never reconciles
 completeness, never authorizes delivery, and never selects routing.
 
 The public method set is exactly ``register``/``get``/``get_by_job_id``/
-``append_checkpoint``:
+``append_checkpoint``/``accept_prepare_manifest``/
+``get_prepare_manifest``:
 
 - ``register(parent_job)`` opens ``BEGIN IMMEDIATE``, reloads and
   strictly proves the exact stored parent job and its complete job
@@ -61,6 +62,56 @@ The public method set is exactly ``register``/``get``/``get_by_job_id``/
   ownership capability input only: it is never persisted, rendered, or
   exposed by any read value.
 
+- ``accept_prepare_manifest(command)`` opens ``BEGIN IMMEDIATE`` and
+  in that same transaction strictly reloads and validates the
+  occurrence registration, the complete parent ``DomainJob``
+  projection and transition chain, and the complete checkpoint chain
+  through the existing V3-04V1 decoders — never a second decoder.
+  Replay is decided first: an existing manifest row for the command's
+  occurrence is strictly decoded with full lineage revalidation and,
+  when the incoming manifest reconstructs the stored fingerprint and
+  identity, the original record is returned — including its original
+  acceptance metadata, even after reclaim or checkpoint-chain
+  advancement — with no current lease, attempt, or prefix required,
+  because replay grants no new write or side effect; changed manifest
+  semantics under the same occurrence is a typed conflict and nothing
+  is adopted. A new acceptance must equal durable truth on every
+  parent and intent binding, must find the checkpoint chain exactly
+  the one-row sequence-1 prepare intent prefix (no late backfill once
+  the chain has advanced), and must prove current ownership of the
+  running parent — the exact current positive attempt count and claim
+  token, ``scheduled_at <= occurred_at < lease_until`` and
+  ``occurred_at < deadline_at``, with equality at lease expiry or the
+  deadline rejecting, the acceptance never predating the intent it
+  binds, and the acceptance never exceeding the one store clock time
+  sampled inside the same locked transaction
+  (``occurred_at <= recorded_at``; a future event time is never
+  accepted, so no row can commit that its own read contract would
+  classify as corrupt); a parent running its final authorized attempt
+  remains valid
+  acceptance authority exactly as claim/reclaim fence attempt
+  consumption. Exactly one immutable row — the canonical payload plus
+  the redundant lineage columns computed from it — commits, and the
+  record is returned only after commit; lock, decode, write, or
+  commit failure returns no record, and best-effort rollback never
+  replaces the primary fixed-text failure. The stored manifest is
+  effect-output registration only: the repository never decides
+  whether prepare work was correct or complete, never appends or
+  authorizes any checkpoint through it, and never makes any SPAWN,
+  Agent, backend, IO, runtime, scheduler, delivery, or trading
+  decision.
+- ``get_prepare_manifest(occurrence_id)`` uses one strict read
+  transaction and returns the record, or ``None`` only when no row
+  exists. A present row fully revalidates the occurrence registration,
+  parent job/event chain, immutable parent fingerprint, the exact
+  sequence-1 prepare intent and every manifest intent binding against
+  it, the canonical payload with duplicate-key and exact-key-set
+  rejection plus re-encoding equality, the recomputed fingerprint,
+  identity, and derived ids, and every redundant column;
+  present-but-invalid data raises typed fixed-text corruption and
+  never becomes absence, a partial value, a normalization, or a
+  repair.
+
 The repository is constructed only through
 :meth:`CandidateStore.sidecar_repository`, which shares the one
 already validated isolated V3 connection; an arbitrary connection can
@@ -76,12 +127,14 @@ from trader.jobs import (
     SIDECAR_CHECKPOINT_SCHEMA_VERSION,
     SIDECAR_CHECKPOINT_SEQUENCE,
     SIDECAR_OCCURRENCE_SCHEMA_VERSION,
+    AcceptSidecarPrepareManifestCommand,
     DailyReviewSidecarOccurrence,
     DomainJob,
     JobStatus,
     SidecarCheckpointCommand,
     SidecarCheckpointKind,
     SidecarCheckpointRecord,
+    SidecarPrepareManifestRecord,
     require_sidecar_parent_contract,
     sidecar_boundary_for_sequence,
 )
@@ -91,6 +144,9 @@ from trader.persistence.errors import (
     SidecarCheckpointRejection,
     SidecarOccurrenceConflict,
     SidecarOccurrenceCorruption,
+    SidecarPrepareManifestConflict,
+    SidecarPrepareManifestCorruption,
+    SidecarPrepareManifestRejection,
     SidecarRegistrationRejection,
     SidecarStoreError,
     V3StoreIdentityError,
@@ -112,6 +168,10 @@ from trader.persistence.sidecar_checkpoint import (
     sidecar_command_semantic_fingerprint,
     validate_sidecar_checkpoint_chain,
 )
+from trader.persistence.sidecar_prepare_manifest import (
+    decode_sidecar_prepare_manifest_row,
+    sidecar_prepare_manifest_row,
+)
 
 
 class _SidecarRepositoryCapability:
@@ -125,6 +185,17 @@ _SIDECAR_REPOSITORY_CAPABILITY = _SidecarRepositoryCapability()
 _READ_ERROR_TEXT = (
     "the daily-review sidecar occurrence could not be read; no row was "
     "created or changed"
+)
+
+_PREPARE_READ_ERROR_TEXT = (
+    "the daily-review sidecar prepare manifest could not be read; no "
+    "row was created or changed"
+)
+
+_PREPARE_ACCEPT_ERROR_TEXT = (
+    "the daily-review sidecar prepare-manifest outcome is unknown; no "
+    "record is returned; durable state must be resolved by exact replay "
+    "or read"
 )
 
 
@@ -520,6 +591,342 @@ class DailyReviewSidecarRepository:
             )
         return record
 
+    # -- prepare-manifest acceptance and read ---------------------------------
+
+    def accept_prepare_manifest(
+        self, command: AcceptSidecarPrepareManifestCommand
+    ) -> SidecarPrepareManifestRecord:
+        """Accept exactly one immutable, content-addressed manifest fact.
+
+        One ``BEGIN IMMEDIATE`` transaction strictly reloads and
+        validates the occurrence registration, the complete parent job
+        projection and transition chain, and the complete checkpoint
+        chain through the existing V3-04V1 decoders before any replay
+        or write decision. Replay is decided first and returns the
+        original record with no current lease, attempt, or prefix
+        required; a new acceptance must equal durable truth on every
+        parent and intent binding, must find the exact one-row
+        sequence-1 prepare intent prefix, and must prove current
+        ownership of the running parent. Exactly one row commits, and
+        the record is returned only after commit; every failure
+        returns no record. The stored fact is effect-output
+        registration only — it appends and authorizes no checkpoint
+        and decides nothing downstream.
+        """
+        if type(command) is not AcceptSidecarPrepareManifestCommand:
+            raise TypeError(
+                "accept_prepare_manifest requires a prepare-manifest command"
+            )
+        conn = self._conn
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            record = self._accept_prepare_locked(command)
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(_PREPARE_ACCEPT_ERROR_TEXT) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _accept_prepare_locked(
+        self, command: AcceptSidecarPrepareManifestCommand
+    ) -> SidecarPrepareManifestRecord:
+        """Decide replay or the one authorized new row under the lock.
+
+        Every decision is scoped to the occurrence the command's
+        ``occurrence_id`` names: an unregistered occurrence is a typed
+        rejection, the full lineage is strictly revalidated in this
+        transaction before any replay or ownership decision, the
+        replay edge is the occurrence's one recorded manifest row, and
+        a new write additionally requires the exact intent binding,
+        the exact one-row prepare intent prefix, and current
+        ownership. Corruption in an unrelated occurrence can never
+        block this occurrence's acceptance.
+        """
+
+        occurrence_id = command.occurrence_id
+        registration_row = self._occurrence_row("occurrence_id", occurrence_id)
+        if registration_row is None:
+            raise SidecarPrepareManifestRejection(
+                "the prepare-manifest command references a sidecar "
+                "occurrence that is not registered in this store"
+            )
+        occurrence = self._load_occurrence_row(registration_row)
+        records = occurrence.checkpoints
+
+        # Replay first: an existing row decides before any ownership
+        # or prefix requirement, so an exact re-issue succeeds even
+        # after reclaim or checkpoint-chain advancement.
+        existing = self._manifest_row("occurrence_id", occurrence_id)
+        if existing is not None:
+            return self._replay_prepare_manifest(command, occurrence, existing)
+
+        if not records:
+            raise SidecarPrepareManifestRejection(
+                "a prepare-manifest acceptance requires the occurrence's "
+                "sequence-1 prepare intent checkpoint to exist first"
+            )
+        if not _prepare_manifest_binding_matches(command.manifest, occurrence):
+            raise SidecarPrepareManifestRejection(
+                "the manifest's occurrence, parent, or intent binding does "
+                "not equal the durable sidecar truth; drift is never "
+                "adopted"
+            )
+        if len(records) >= 2:
+            raise SidecarPrepareManifestRejection(
+                "the sidecar checkpoint chain has advanced beyond the "
+                "sequence-1 prepare intent; no late manifest registration "
+                "or backfill exists"
+            )
+
+        # Ownership and window proofs against the current parent head.
+        # A running final authorized attempt is legitimate work: only
+        # claim/reclaim consume the attempt budget, so no
+        # acceptance-time exhaustion fence exists here.
+        parent_job = occurrence.parent_job
+        if parent_job.status is not JobStatus.RUNNING:
+            raise SidecarPrepareManifestRejection(
+                "a prepare-manifest acceptance requires the parent job to "
+                "be currently running"
+            )
+        if parent_job.attempt_count != command.expected_attempt_count:
+            raise SidecarPrepareManifestRejection(
+                "the command's expected attempt count is not the parent "
+                "job's current attempt count"
+            )
+        if parent_job.claim_token != command.claim_token:
+            raise SidecarPrepareManifestRejection(
+                "the command's claim token does not match the parent job's "
+                "current lease"
+            )
+        if command.occurred_at < parent_job.scheduled_at:
+            raise SidecarPrepareManifestRejection(
+                "the acceptance occurred_at cannot precede the parent "
+                "job's scheduled_at"
+            )
+        if command.occurred_at >= parent_job.lease_until:
+            raise SidecarPrepareManifestRejection(
+                "the acceptance occurred_at must precede the parent job's "
+                "lease_until; equality at lease expiry cannot accept"
+            )
+        if command.occurred_at >= parent_job.deadline_at:
+            raise SidecarPrepareManifestRejection(
+                "the acceptance occurred_at must precede the parent job's "
+                "deadline"
+            )
+        if command.occurred_at < records[0].occurred_at:
+            raise SidecarPrepareManifestRejection(
+                "the acceptance cannot predate the prepare intent it binds"
+            )
+
+        # The one store clock sample of this acceptance: taken inside
+        # the locked path before the insert, fenced against a future
+        # command event time, and used verbatim as the stored
+        # recorded_at, so no accepted row can ever violate the stable
+        # recorded_at >= accepted_at read invariant against itself.
+        recorded_at = datetime.now(UTC)
+        if command.occurred_at > recorded_at:
+            raise SidecarPrepareManifestRejection(
+                "the acceptance occurred_at must not be later than the "
+                "store's own clock sampled for this commit; a future "
+                "event time is never accepted"
+            )
+        values = sidecar_prepare_manifest_row(
+            command.manifest,
+            authorized_attempt_count=command.expected_attempt_count,
+            accepted_at=command.occurred_at,
+            recorded_at=recorded_at,
+        )
+        self._conn.execute(
+            """
+            INSERT INTO daily_review_sidecar_prepare_manifests (
+              manifest_id, occurrence_id, manifest_schema_version,
+              producer_contract, producer_contract_version, parent_job_id,
+              parent_job_fingerprint, intent_checkpoint_id,
+              intent_fingerprint, intent_operation_key,
+              intent_idempotency_key, manifest_fingerprint, work_plan_id,
+              work_plan_sha256, input_count, work_item_count, task_count,
+              output_expectation_count, authorized_attempt_count,
+              accepted_at, recorded_at, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                      ?, ?, ?, ?)
+            """,
+            (
+                values["manifest_id"],
+                values["occurrence_id"],
+                values["manifest_schema_version"],
+                values["producer_contract"],
+                values["producer_contract_version"],
+                values["parent_job_id"],
+                values["parent_job_fingerprint"],
+                values["intent_checkpoint_id"],
+                values["intent_fingerprint"],
+                values["intent_operation_key"],
+                values["intent_idempotency_key"],
+                values["manifest_fingerprint"],
+                values["work_plan_id"],
+                values["work_plan_sha256"],
+                values["input_count"],
+                values["work_item_count"],
+                values["task_count"],
+                values["output_expectation_count"],
+                values["authorized_attempt_count"],
+                values["accepted_at"],
+                values["recorded_at"],
+                values["payload_json"],
+            ),
+        )
+        return decode_sidecar_prepare_manifest_row(
+            self._manifest_row("manifest_id", values["manifest_id"])
+        )
+
+    def _replay_prepare_manifest(
+        self,
+        command: AcceptSidecarPrepareManifestCommand,
+        occurrence: DailyReviewSidecarOccurrence,
+        row: sqlite3.Row,
+    ) -> SidecarPrepareManifestRecord:
+        """Prove the recorded row's full lineage and return the original.
+
+        The stored row is strictly decoded with every redundant column
+        and payload cross-validation, and its occurrence, parent, and
+        intent binding must still equal the strictly revalidated
+        durable truth; a mutated lineage fails closed on replay too
+        and never returns a stale recorded result. The incoming
+        manifest must reconstruct the stored fingerprint and identity
+        exactly; changed semantics under the same occurrence is a
+        typed conflict, and no current lease, attempt, or prefix is
+        required because replay grants no new write or side effect.
+        """
+
+        record = decode_sidecar_prepare_manifest_row(row)
+        self._revalidate_prepare_manifest_record(record, occurrence)
+        if (
+            command.manifest.manifest_fingerprint
+            != record.manifest.manifest_fingerprint
+            or command.manifest.manifest_id != record.manifest.manifest_id
+        ):
+            raise SidecarPrepareManifestConflict(
+                "the sidecar occurrence already carries a recorded prepare "
+                "manifest with different semantics; nothing is adopted, "
+                "overwritten, or repaired"
+            )
+        return record
+
+    def get_prepare_manifest(
+        self, occurrence_id: str
+    ) -> SidecarPrepareManifestRecord | None:
+        """Return the strictly decoded manifest record, or ``None`` if
+        absent.
+
+        One read transaction over the registration, the parent job and
+        its complete transition chain, the checkpoint chain, the
+        canonical payload, and every redundant column. Present-but-
+        invalid data is typed corruption, never absence or a partial
+        value. The lookup never writes.
+        """
+        _require_text("occurrence_id", occurrence_id)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN")
+            row = self._manifest_row("occurrence_id", occurrence_id)
+            record = None if row is None else self._read_manifest_row(row)
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(_PREPARE_READ_ERROR_TEXT) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _read_manifest_row(self, row: sqlite3.Row) -> SidecarPrepareManifestRecord:
+        """Strictly decode one persisted manifest row with proven context.
+
+        The referenced occurrence registration is proven with its
+        parent job chain and immutable fingerprint, the exact
+        sequence-1 prepare intent is revalidated against every
+        manifest intent binding, and the row itself is decoded with
+        full payload and redundant-column cross-validation before the
+        read value is assembled.
+        """
+
+        occurrence_row = self._occurrence_row(
+            "occurrence_id", row["occurrence_id"]
+        )
+        if occurrence_row is None:
+            raise SidecarPrepareManifestCorruption(
+                "the persisted prepare-manifest row references a sidecar "
+                "occurrence registration that does not exist in this store"
+            )
+        occurrence = self._load_occurrence_row(occurrence_row)
+        record = decode_sidecar_prepare_manifest_row(row)
+        self._revalidate_prepare_manifest_record(record, occurrence)
+        return record
+
+    def _revalidate_prepare_manifest_record(
+        self,
+        record: SidecarPrepareManifestRecord,
+        occurrence: DailyReviewSidecarOccurrence,
+    ) -> None:
+        """Revalidate one decoded manifest record against durable truth.
+
+        The record's occurrence, parent, and intent binding must equal
+        the strictly revalidated registration, parent projection, and
+        sequence-1 prepare intent, and the acceptance metadata must
+        stay inside the stable bounds the acceptance contract froze:
+        the authorized attempt count between the bound intent's and
+        the parent's current attempt count (attempts never decrease),
+        the acceptance time at or after the intent's own occurrence
+        time, and the store-observed commit time at or after the
+        acceptance time. Every rejection is typed fixed-text
+        corruption; nothing is repaired.
+        """
+
+        if not _prepare_manifest_binding_matches(record.manifest, occurrence):
+            raise SidecarPrepareManifestCorruption(
+                "the persisted prepare-manifest row does not bind the "
+                "exact registration, parent job, or sequence-1 prepare "
+                "intent of its occurrence; corrupt rows are never "
+                "normalized or repaired"
+            )
+        intent = occurrence.checkpoints[0]
+        if record.authorized_attempt_count < intent.authorized_attempt_count:
+            raise SidecarPrepareManifestCorruption(
+                "the persisted prepare-manifest row authorizes an attempt "
+                "below its bound intent's authorized attempt count"
+            )
+        if record.authorized_attempt_count > occurrence.parent_job.attempt_count:
+            raise SidecarPrepareManifestCorruption(
+                "the persisted prepare-manifest row authorizes an attempt "
+                "beyond the parent job's current attempt count"
+            )
+        if record.accepted_at < intent.occurred_at:
+            raise SidecarPrepareManifestCorruption(
+                "the persisted prepare-manifest row records an acceptance "
+                "time that predates the prepare intent it binds"
+            )
+        if record.recorded_at < record.accepted_at:
+            raise SidecarPrepareManifestCorruption(
+                "the persisted prepare-manifest row records a store commit "
+                "time that predates its acceptance time"
+            )
+
+    def _manifest_row(self, column: str, value: str) -> sqlite3.Row | None:
+        return self._conn.execute(
+            "SELECT * FROM daily_review_sidecar_prepare_manifests "
+            f"WHERE {column} = ?",
+            (value,),
+        ).fetchone()
+
     # -- internals ----------------------------------------------------------
 
     def _register_new(self, parent_job: DomainJob, current: DomainJob) -> None:
@@ -747,3 +1154,31 @@ class DailyReviewSidecarRepository:
 def _require_text(name: str, value: str) -> None:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{name} must be non-empty text")
+
+
+def _prepare_manifest_binding_matches(
+    manifest, occurrence: DailyReviewSidecarOccurrence
+) -> bool:
+    """Whether the manifest binds the occurrence's exact durable truth.
+
+    The complete parent ``JobIdentity``, the stored immutable parent
+    fingerprint, and every intent field — checkpoint id, fingerprint,
+    operation key, idempotency key, and the ordered evidence — must
+    equal the strictly revalidated sequence-1 prepare intent record.
+    An occurrence whose chain carries no checkpoints has no intent to
+    bind. Pure comparison only; it constructs and mutates nothing.
+    """
+
+    records = occurrence.checkpoints
+    if not records:
+        return False
+    intent = records[0]
+    return (
+        manifest.parent_job_identity == occurrence.parent_job.identity
+        and manifest.parent_job_fingerprint == occurrence.parent_job_fingerprint
+        and manifest.intent_checkpoint_id == intent.checkpoint_id
+        and manifest.intent_fingerprint == intent.semantic_fingerprint
+        and manifest.intent_operation_key == intent.operation_key
+        and manifest.intent_idempotency_key == intent.idempotency_key
+        and manifest.intent_evidence == intent.evidence
+    )
