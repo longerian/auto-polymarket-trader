@@ -1,0 +1,42 @@
+{
+  "market_id": "4046404",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Sassuolo beat Juventus 3-2 with Vasilije Adzic scoring the winner with the last kick of the game in the fourth minute of stoppage time (90+4), after Edon Zhegrova's brace had twice equalized for Juventus; all five goals came in the second half, four of them after the 65th minute.",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401874750",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-13T21:30:00Z",
+      "reliability_note": "Cross-confirmed by Reuters (https://www.reuters.com/sports/soccer/wrapup-soccer-sassuolo-beat-juventus-3-2-after-late-drama-napoli-return-winning-2026-09-13/, 2026-09-13), beIN Sports, Yahoo Sports/Football Italia, and BBC live page (goal timeline: Esposito 65', Bowie 89', Adzic 90+4; Zhegrova 82' and 90+1). High reliability; wire-service and multiple independent outlets agree on the timeline.",
+      "observed_match_fact": "Final score Sassuolo 3-2 Juventus; winning goal scored 90+4, the final touch of the match."
+    },
+    {
+      "post_match_claim": "Juventus actually outperformed Sassuolo on underlying match metrics: Juventus had 19 total shots to Sassuolo's 10, 8 shots on target to 6, 58% possession, and a higher xG (approx 1.10 vs 1.02 per FotMob; 1.00 vs 0.67 per Sofascore) — the upset was a finishing/clinch result, not domination by Sassuolo.",
+      "post_match_source_url": "https://www.sofascore.com/news/sassuolo-3-2-juventus-late-goals-decide-it",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-13T22:00:00Z",
+      "reliability_note": "Cross-confirmed by FotMob match page (https://www.fotmob.com/matches/sassuolo-vs-juventus/2mml13: xG 1.02-1.10, possession 42%-58%, shots 10-19) and Flashscore stats (same figures). Two independent data providers agree within rounding; discrepancy in absolute xG between providers noted but direction (Juventus higher) is consistent.",
+      "observed_match_fact": "Shots 10-19, shots on target 6-8, possession 42%-58%, xG 1.02-1.10 (FotMob) — all favoring Juventus."
+    },
+    {
+      "post_match_claim": "Juventus entered the match in a severe, pre-match-known injury crisis with nine first-team players unavailable (Locatelli out 4-6 months after meniscus surgery, plus Yildiz, Khephren Thuram, Boga, McKennie, Cambiaso, among others), forcing an improvised lineup (Vicario; Kalulu, Bremer, Lucumi, Celik; Douglas Luiz, Koopmeiners; Conceicao, Nico Gonzalez, Alajbegovic; Kolo Muani) — the first Juventus starting XI in club history without a single Italian player.",
+      "post_match_source_url": "https://www.livescore.com/en/news/football/team/juventus/daily/sunday-juventus-daily-news-20260913/",
+      "post_match_source_name": "LiveScore (Sunday Juventus Daily News)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-13T09:00:00Z",
+      "reliability_note": "Injury list cross-confirmed by Yahoo/Football Italia match report (https://sports.yahoo.com/articles/serie-sassuolo-3-2-juventus-204500658.html), Gazzetta pre-match piece (https://www.gazzetta.it/en/football/teams/juventus/news/13-09-2026/juventus-injury-crisis-kolo-muani-to-lead-the-bianconeri.shtml, 2026-09-13), Supersport/AFP, and Football Italia (https://football-italia.net/juventus-history-fail-start-a-single-italian/). Lineup cross-confirmed by official line-ups pieces from Football Italia and WhoScored. Note: this information was fully public before kickoff (pre-match odds still made Juventus ~-154 favorites, implying ~60% away win), so it was a known factor at decision time, not new information.",
+      "observed_match_fact": "Juventus starting XI vs Sassuolo: Vicario; Kalulu, Bremer, Lucumi, Celik; Douglas Luiz, Koopmeiners; Conceicao, Nico Gonzalez, Alajbegovic; Kolo Muani (no Italians started, club first)."
+    },
+    {
+      "post_match_claim": "Coach Luciano Spalletti attributed the defeat to Juventus losing defensive balance 'through desire to win' in the closing stages (eight players pushed too far forward, Kolo Muani dispossessed by Matic launching the 90+4 counter won by Adzic), and took responsibility; goalkeeper Vicario demanded accountability after the late defensive chaos.",
+      "post_match_source_url": "https://www.juvefc.com/juventus-sassuolo-defeat/",
+      "post_match_source_name": "Juvefc.com (Spalletti presser coverage)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-09-14T00:00:00Z",
+      "reliability_note": "Cross-confirmed by Yahoo Sports (https://sports.yahoo.com/articles/spalletti-juventus-lost-balance-desire-211000377.html and https://sports.yahoo.com/articles/spalletti-takes-responsibility-juventus-defeat-110000847.html, both citing the post-match press conference), LiveScore/Juvefc, and Goal.com on Vicario's interview (https://www.goal.com/en/lists/guglielmo-vicario-juventus-sassuolo/bltf09bb84b9a5e4716). The decisive goal sequence (Matic dispossessing Kolo Muani, Lauriente feeding Adzic) is independently described by Black & White & Read All Over and 365scores live commentary.",
+      "observed_match_fact": "Winning goal originated from Kolo Muani losing possession deep in Sassuolo's half during a Juventus all-out attack; Sassuolo broke with numbers up and Adzic finished at 90+4."
+    }
+  ]
+}

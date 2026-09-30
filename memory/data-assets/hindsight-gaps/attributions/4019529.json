@@ -1,0 +1,58 @@
+{
+  "market_id": "4019529",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Celta de Vigo 1-1 Málaga CF: Celta led via Ferran Jutglà (41', assist Hugo González) but Málaga equalized in the 83rd minute when Adrián Niño headed in a corner taken by Pablo Martínez, ending 1-1 at Balaídos (Jornada 5, LaLiga EA Sports 2026/27).",
+      "post_match_source_url": "https://www.europapress.es/deportes/estadisticas-deportivas/noticia-celta-vigo-malaga-resumen-goles-resultado-partido-hoy-20260913160123.html",
+      "post_match_source_name": "Europa Press",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-13T16:01:23+02:00",
+      "reliability_note": "Spanish national news agency match report; goal minutes and scorers cross-confirmed by Marca, Cadena SER, COPE, and RC Celta official site.",
+      "observed_match_fact": "Goals: 1-0 Jutglà min.41; 1-1 Adrián Niño min.83 (corner, header)."
+    },
+    {
+      "post_match_claim": "RC Celta's official match report confirms the points were shared 1-1, with Málaga equalizing in the 83rd minute when Adrián Niño capitalized on a corner (1-0 Jutglà 41'; 1-1 Adrián Niño 83').",
+      "post_match_source_url": "https://rccelta.es/equipo/actualidad/reparto-de-puntos-en-abanca-balaidos-celta-1-1-malaga-cf/",
+      "post_match_source_name": "RC Celta official website (rccelta.es)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-09-15T00:00:00+02:00",
+      "reliability_note": "First-party official club report; top of source ladder. Independently corroborated by Europa Press and Cadena SER.",
+      "observed_match_fact": "Final score 1-1; equalizer from a corner in min. 83."
+    },
+    {
+      "post_match_claim": "Cadena SER: Celta again let a victory escape; a corner and an Adrián Niño header in the 83rd minute took two essential points from the Galicians (Jornada 5).",
+      "post_match_source_url": "https://cadenaser.com/nacional/2026/09/13/celta-de-vigo-1-1-malaga-cf-resumen-resultado-y-goles-del-partido-de-la-jornada-5-de-laliga-ea-sports-cadena-ser/",
+      "post_match_source_name": "Cadena SER",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-13T00:00:00+02:00",
+      "reliability_note": "Major Spanish radio broadcaster's post-match summary; consistent with agency and club reports on scorers and minutes."
+    },
+    {
+      "post_match_claim": "Marca crónica 'No saben ganar': a single Adrián Niño goal (83') salvaged a draw for Málaga; Celta could not close out the game despite Jutglà's first-half lead, with Málaga relatively comfortable at Balaídos before the opener.",
+      "post_match_source_url": "https://www.marca.com/futbol/primera-division/cronica/2026/09/13/ganar.html",
+      "post_match_source_name": "Marca",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-13T00:00:00+02:00",
+      "reliability_note": "Leading Spanish sports daily match report; cross-confirmed by COPE and El Correo Gallego/EFE wire.",
+      "observed_match_fact": "Celta 1-1 Málaga; Niño 83' equalizer."
+    },
+    {
+      "post_match_claim": "Sofascore match data: Celta finished ahead in expected goals 1.78 to Málaga's 0.48 (FotMob: xG 1.90 vs 0.5; possession 46-54), a gap reflecting shot quality rather than the scoreline; Málaga keeper Alfonso Herrero stood tall while Celta failed to convert dominance into a second goal.",
+      "post_match_source_url": "https://www.sofascore.com/news/celta-vigo-1-1-malaga-cf-herrero-stands-tall-at-balaidos",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-13T00:00:00+02:00",
+      "reliability_note": "Structured match-data provider; xG figures broadly consistent with FotMob (1.90 vs ~0.5) and possession 46-54 per multiple aggregators.",
+      "observed_match_fact": "xG Celta ~1.78-1.90 vs Málaga ~0.48-0.5; Celta dominance did not translate to a second goal; equalizer conceded from a late set piece."
+    },
+    {
+      "post_match_claim": "Xinhua round-up: Adrian Nino scored an 83rd-minute header from a corner to rescue a point for Malaga away to Celta Vigo, after Ferran Jutgla had given Celta the lead.",
+      "post_match_source_url": "https://english.news.cn/20260914/5581813e974c460ba3b8b25f0a5c8c2a/c.html",
+      "post_match_source_name": "Xinhua (English)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-14T00:00:00+08:00",
+      "reliability_note": "State news agency round-up; independent international corroboration of the goal sequence."
+    }
+  ]
+}
