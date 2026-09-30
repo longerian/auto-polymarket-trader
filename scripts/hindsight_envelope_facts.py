@@ -34,8 +34,8 @@ Contract:
                the market pending)
 
 Usage:
-    ["--market-id", "4016640", "--db", "data/trader.db"]
-)  # noqa: E501
+    python scripts/hindsight_envelope_facts.py --market-id 4016640
+        [--db data/trader.db] [--runs-dir runs]
 """
 
 from __future__ import annotations
@@ -44,6 +44,7 @@ import argparse
 import json
 import sqlite3
 import sys
+from datetime import datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -76,7 +77,8 @@ def resolve_research_artifact(
     """
     if not runs_dir.is_dir():
         return None
-    best: tuple[str, str, str, dict[str, object]] | None = None
+    best_key: tuple | None = None
+    best_payload: dict[str, object] | None = None
     try:
         for run_dir in sorted(runs_dir.iterdir()):
             research_dir = run_dir / "research"
@@ -91,30 +93,30 @@ def resolve_research_artifact(
                     continue
                 if str(payload.get("market_id", "")) != market_id:
                     continue
-                researched_at = str(payload.get("researched_at", ""))
+                raw_ts = str(payload.get("researched_at", ""))
+                # Parse to datetime for cross-format ordering; bare string
+                # compare misorders near-identical timestamps across formats.
+                try:
+                    researched_at = datetime.fromisoformat(
+                        raw_ts.replace("Z", "+00:00")
+                    )
+                except ValueError:
+                    researched_at = None
                 # Tie-break: same researched_at across runs -> later run id.
-                key = (researched_at, run_dir.name, art.name)
-                if best is None or key > (
-                    best[0],
-                    best[1],
-                    best[2],
-                ):
-                    best = (
-                        researched_at,
-                        run_dir.name,
-                        art.name,
-                        {
+                key = (researched_at is not None, researched_at, run_dir.name, art.name)
+                if best_key is None or key > best_key:
+                    best_key = key
+                    best_payload = {
                             "research_artifact": str(art.resolve()),
-                            "researched_at": researched_at,
+                            "researched_at": raw_ts,
                             "run_id": run_dir.name,
                             "candidate_key": art.stem,
                             "selection_rule": "latest_researched_at"
                             " (T-2 overrides T-24)",
-                        },
-                    )
+                    }
     except OSError:
         return None
-    return best[3] if best is not None else None
+    return best_payload
 
 
 def fetch_settlement_facts(db_path: Path, market_id: str) -> dict[str, object]:
