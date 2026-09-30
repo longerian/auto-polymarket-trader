@@ -25,6 +25,12 @@ legal, but content addressing is enforced structurally —
 ``manifest_id`` from the semantic fields and rejects any mismatch, so
 a forged identity/fingerprint pair cannot construct, and no private
 mint capability exists.
+:func:`build_daily_review_sidecar_prepare_manifest` is the one pure
+producer-side builder over the exact semantic fields: it single-sources
+the canonical payload builder, fingerprint, and manifest-id derivation
+through the same helpers every reader uses (the V3-04V3c2a ADR §7.1
+minimal extraction), changes no value/codec/persistence semantics, and
+grants no acceptance or effect authority.
 
 Direct construction is strict and non-coercing: exact built-in
 ``str``/``int``/``tuple`` types only (never subclasses, ``bool``,
@@ -134,28 +140,38 @@ def _sha256_hex(text: str) -> str:
     return sha256(text.encode("utf-8")).hexdigest()
 
 
-def sidecar_prepare_manifest_payload(manifest: "DailyReviewSidecarPrepareManifest"):
-    """Build the canonical ``$schema``-tagged semantic payload object.
+def _manifest_semantic_payload(
+    *,
+    manifest_schema_version: int,
+    producer_contract: str,
+    producer_contract_version: int,
+    occurrence_id: str,
+    parent_job_identity: JobIdentity,
+    parent_job_fingerprint: str,
+    intent_checkpoint_id: str,
+    intent_fingerprint: str,
+    intent_operation_key: str,
+    intent_idempotency_key: str,
+    intent_evidence: tuple,
+    inputs: tuple,
+    work_plan: "SidecarPrepareWorkPlanRef",
+    work_items: tuple,
+) -> dict:
+    """The one single-sourced canonical semantic payload over exact fields.
 
-    Covers the manifest schema version, the producer contract/version,
-    the occurrence id, the complete parent ``JobIdentity`` fields plus
-    the parent fingerprint, the complete intent binding with the
-    ordered intent evidence, the ordered inputs, the work-plan
-    binding, and every ordered work item/task/route/blind-packet/
-    output field. Ownership and time are deliberately excluded: the
-    authorized attempt count, acceptance times, and the claim token
-    never participate, so the identical manifest accepted by a
-    replacement owner after reclaim stays byte/semantically identical
-    and replays.
+    Both the public manifest payload helper and the pure manifest
+    builder below build their payload exclusively through this
+    function, so the payload text, the fingerprint preimage, and the
+    manifest identity derivation can never drift apart.
     """
 
-    identity = manifest.parent_job_identity
+    identity = parent_job_identity
     return {
         "$schema": SIDECAR_PREPARE_MANIFEST_SEMANTIC_SCHEMA,
-        "manifest_schema_version": manifest.manifest_schema_version,
-        "producer_contract": manifest.producer_contract,
-        "producer_contract_version": manifest.producer_contract_version,
-        "occurrence_id": manifest.occurrence_id,
+        "manifest_schema_version": manifest_schema_version,
+        "producer_contract": producer_contract,
+        "producer_contract_version": producer_contract_version,
+        "occurrence_id": occurrence_id,
         "parent_job_identity": {
             "job_id": identity.job_id,
             "job_type": identity.job_type,
@@ -163,14 +179,14 @@ def sidecar_prepare_manifest_payload(manifest: "DailyReviewSidecarPrepareManifes
             "subject_id": identity.subject_id,
             "idempotency_key": identity.idempotency_key,
         },
-        "parent_job_fingerprint": manifest.parent_job_fingerprint,
-        "intent_checkpoint_id": manifest.intent_checkpoint_id,
-        "intent_fingerprint": manifest.intent_fingerprint,
-        "intent_operation_key": manifest.intent_operation_key,
-        "intent_idempotency_key": manifest.intent_idempotency_key,
+        "parent_job_fingerprint": parent_job_fingerprint,
+        "intent_checkpoint_id": intent_checkpoint_id,
+        "intent_fingerprint": intent_fingerprint,
+        "intent_operation_key": intent_operation_key,
+        "intent_idempotency_key": intent_idempotency_key,
         "intent_evidence": [
             {"ref": item.ref, "sha256": item.sha256}
-            for item in manifest.intent_evidence
+            for item in intent_evidence
         ],
         "inputs": [
             {
@@ -178,12 +194,12 @@ def sidecar_prepare_manifest_payload(manifest: "DailyReviewSidecarPrepareManifes
                 "ref": item.ref,
                 "sha256": item.sha256,
             }
-            for item in manifest.inputs
+            for item in inputs
         ],
         "work_plan": {
-            "plan_id": manifest.work_plan.plan_id,
-            "ref": manifest.work_plan.ref,
-            "sha256": manifest.work_plan.sha256,
+            "plan_id": work_plan.plan_id,
+            "ref": work_plan.ref,
+            "sha256": work_plan.sha256,
         },
         "work_items": [
             {
@@ -213,9 +229,42 @@ def sidecar_prepare_manifest_payload(manifest: "DailyReviewSidecarPrepareManifes
                     for task in item.tasks
                 ],
             }
-            for item in manifest.work_items
+            for item in work_items
         ],
     }
+
+
+def sidecar_prepare_manifest_payload(manifest: "DailyReviewSidecarPrepareManifest"):
+    """Build the canonical ``$schema``-tagged semantic payload object.
+
+    Covers the manifest schema version, the producer contract/version,
+    the occurrence id, the complete parent ``JobIdentity`` fields plus
+    the parent fingerprint, the complete intent binding with the
+    ordered intent evidence, the ordered inputs, the work-plan
+    binding, and every ordered work item/task/route/blind-packet/
+    output field. Ownership and time are deliberately excluded: the
+    authorized attempt count, acceptance times, and the claim token
+    never participate, so the identical manifest accepted by a
+    replacement owner after reclaim stays byte/semantically identical
+    and replays.
+    """
+
+    return _manifest_semantic_payload(
+        manifest_schema_version=manifest.manifest_schema_version,
+        producer_contract=manifest.producer_contract,
+        producer_contract_version=manifest.producer_contract_version,
+        occurrence_id=manifest.occurrence_id,
+        parent_job_identity=manifest.parent_job_identity,
+        parent_job_fingerprint=manifest.parent_job_fingerprint,
+        intent_checkpoint_id=manifest.intent_checkpoint_id,
+        intent_fingerprint=manifest.intent_fingerprint,
+        intent_operation_key=manifest.intent_operation_key,
+        intent_idempotency_key=manifest.intent_idempotency_key,
+        intent_evidence=manifest.intent_evidence,
+        inputs=manifest.inputs,
+        work_plan=manifest.work_plan,
+        work_items=manifest.work_items,
+    )
 
 
 def sidecar_prepare_manifest_payload_json(
@@ -282,6 +331,77 @@ def derive_sidecar_prepare_blind_packet_id(sha256: str) -> str:
     payload = {"$schema": SIDECAR_PREPARE_BLIND_PACKET_ID_SCHEMA, "sha256": sha256}
     return SIDECAR_PREPARE_BLIND_PACKET_ID_PREFIX + _sha256_hex(
         _canonical_json(payload)
+    )
+
+
+def build_daily_review_sidecar_prepare_manifest(
+    *,
+    occurrence_id: str,
+    parent_job_identity: JobIdentity,
+    parent_job_fingerprint: str,
+    intent_checkpoint_id: str,
+    intent_fingerprint: str,
+    intent_operation_key: str,
+    intent_idempotency_key: str,
+    intent_evidence: tuple[SidecarEvidenceRef, ...],
+    inputs: "tuple[SidecarPrepareInputRef, ...]",
+    work_plan: "SidecarPrepareWorkPlanRef",
+    work_items: "tuple[SidecarPrepareWorkItem, ...]",
+) -> "DailyReviewSidecarPrepareManifest":
+    """Build one manifest from its exact semantic fields (V3-04V3c2a §7.1).
+
+    The minimal pure producer-side extraction permitted by the frozen
+    ADR: the caller supplies only the manifest's semantic fields — the
+    schema version, producer contract, and producer contract version
+    are the frozen C1 constants, and the manifest fingerprint and id
+    are derived here through the same single-sourced payload builder
+    and identity helpers every other reader uses. The returned strict
+    constructor re-proves the complete content addressing, so the
+    builder can never mint a manifest the repository would reject as
+    forged. It grants no persistence, acceptance, or effect authority.
+    """
+
+    manifest_fingerprint = _sha256_hex(
+        _canonical_json(
+            _manifest_semantic_payload(
+                manifest_schema_version=(DAILY_REVIEW_PREPARE_MANIFEST_SCHEMA_VERSION),
+                producer_contract=DAILY_REVIEW_PREPARE_PRODUCER_CONTRACT,
+                producer_contract_version=(
+                    DAILY_REVIEW_PREPARE_PRODUCER_CONTRACT_VERSION
+                ),
+                occurrence_id=occurrence_id,
+                parent_job_identity=parent_job_identity,
+                parent_job_fingerprint=parent_job_fingerprint,
+                intent_checkpoint_id=intent_checkpoint_id,
+                intent_fingerprint=intent_fingerprint,
+                intent_operation_key=intent_operation_key,
+                intent_idempotency_key=intent_idempotency_key,
+                intent_evidence=intent_evidence,
+                inputs=inputs,
+                work_plan=work_plan,
+                work_items=work_items,
+            )
+        )
+    )
+    return DailyReviewSidecarPrepareManifest(
+        manifest_schema_version=DAILY_REVIEW_PREPARE_MANIFEST_SCHEMA_VERSION,
+        producer_contract=DAILY_REVIEW_PREPARE_PRODUCER_CONTRACT,
+        producer_contract_version=DAILY_REVIEW_PREPARE_PRODUCER_CONTRACT_VERSION,
+        occurrence_id=occurrence_id,
+        parent_job_identity=parent_job_identity,
+        parent_job_fingerprint=parent_job_fingerprint,
+        intent_checkpoint_id=intent_checkpoint_id,
+        intent_fingerprint=intent_fingerprint,
+        intent_operation_key=intent_operation_key,
+        intent_idempotency_key=intent_idempotency_key,
+        intent_evidence=intent_evidence,
+        inputs=inputs,
+        work_plan=work_plan,
+        work_items=work_items,
+        manifest_fingerprint=manifest_fingerprint,
+        manifest_id=derive_sidecar_prepare_manifest_id(
+            intent_checkpoint_id, manifest_fingerprint
+        ),
     )
 
 

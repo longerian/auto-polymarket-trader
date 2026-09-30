@@ -2110,7 +2110,9 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # collect phase-effect proof module over the same public
         # sidecar/C2a/C2b value contracts; V3-04V3b2b added the
         # proof-gated collect completion module over the same public
-        # contracts and the existing repository port; every other
+        # contracts and the existing repository port; V3-04V3c2a added
+        # the pure deterministic prepare assembler over the same public
+        # sidecar/C1 values (no persistence, no tables); every other
         # application module — the Product Control read/store boundary
         # this fence was written for — still must not touch sidecar
         # tables.
@@ -2119,6 +2121,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_intent_issuance.py",
             "sidecar_collect_effect_proof.py",
             "sidecar_collect_completion.py",
+            "sidecar_prepare_assembler.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")
