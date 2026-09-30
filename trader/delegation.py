@@ -1011,7 +1011,13 @@ def hindsight_staging_path(data_dir: str | Path, market_id: str) -> Path:
     ``data/hindsight-gaps/.staging/<market_id>.json`` — invisible to the
     pending/resume checkpoint semantics of ``state.json``; only a
     validated+promoted attribution counts as analyzed.
+
+    ``market_id`` must be a clean single path component (same discipline
+    as ``t2_staging_path`` / ``evolution_staging_path``): a ``../`` in the
+    id is a path-traversal escape out of the staging zone (review #341
+    P1-2), so it raises ``ValueError`` instead of composing a path.
     """
+    _require_clean_component(market_id, "market_id")
     return (
         hindsight_gaps_root(data_dir)
         / HINDSIGHT_STAGING_DIRNAME
@@ -1020,6 +1026,12 @@ def hindsight_staging_path(data_dir: str | Path, market_id: str) -> Path:
 
 
 def hindsight_authoritative_path(data_dir: str | Path, market_id: str) -> Path:
+    """Authoritative path for a promoted hindsight attribution.
+
+    Same clean-component discipline as :func:`hindsight_staging_path`
+    (review #341 P1-2): ``market_id`` traversal raises ``ValueError``.
+    """
+    _require_clean_component(market_id, "market_id")
     return (
         hindsight_gaps_root(data_dir)
         / HINDSIGHT_ATTRIBUTIONS_DIRNAME
@@ -1261,20 +1273,25 @@ def await_hindsight_staging(
     (``staging_exists: False``), not an exception.
     """
     path = Path(staging_path)
-    deadline = time.monotonic() + max(0.0, timeout_seconds)
+    started = time.monotonic()
+    deadline = started + max(0.0, timeout_seconds)
     while True:
+        # honest elapsed-time reporting (review #341 P3-1): measure from
+        # loop entry, never hard-code — the hit-after-wait branch used to
+        # report a fictional ``waited_seconds: 0.0``.
+        elapsed = time.monotonic() - started
         if path.is_file():
             return {
                 "staging_exists": True,
                 "staging_path": str(path),
-                "waited_seconds": 0.0,
+                "waited_seconds": round(elapsed, 1),
             }
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             return {
                 "staging_exists": False,
                 "staging_path": str(path),
-                "waited_seconds": round(max(0.0, timeout_seconds - remaining), 1),
+                "waited_seconds": round(max(0.0, elapsed), 1),
             }
         time.sleep(min(poll_interval_seconds, remaining))
 

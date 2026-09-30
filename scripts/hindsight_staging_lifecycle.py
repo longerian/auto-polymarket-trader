@@ -102,11 +102,68 @@ def _emit(payload: dict[str, Any], exit_code: int) -> int:
     return exit_code
 
 
+def _resolve_data_dir(data_dir_arg: str) -> Path:
+    """Anchor ``--data-dir`` at the repo root, never the CWD (#341 P2-3).
+
+    A relative ``--data-dir`` resolved against the CWD is exactly the
+    sandbox-drift failure mode this script exists to eliminate (the
+    orchestration layer may run from anywhere); the repo root is the
+    only deterministic anchor.
+    """
+    raw = Path(data_dir_arg).expanduser()
+    if not raw.is_absolute():
+        raw = PROJECT_ROOT / raw
+    return raw.resolve()
+
+
+def _guarded_lifecycle_paths(
+    data_dir_arg: str, market_id: str
+) -> tuple[Path, Path, Path, list[str]]:
+    """Shared fail-closed path guard for resolve/check/promote.
+
+    Enforces (review #341 P1-2 / P2-3), honoring the resolve docstring's
+    "escapes repo root fail closed" promise:
+
+    - ``market_id`` must be a clean single path component (delegation
+      level, same discipline as t2/evolution staging) — kills
+      ``--market-id ../../evil`` traversal;
+    - ``--data-dir`` must resolve inside the repo root — a data dir
+      outside the repo (e.g. ``--data-dir /tmp``) is the staging-escape
+      channel itself;
+    - both final paths must stay contained in the resolved data dir.
+
+    Returns ``(data_dir, staging, authoritative, problems)``; on
+    ``problems`` the caller must exit 2 without touching the FS.
+    """
+    problems: list[str] = []
+    data_dir = _resolve_data_dir(data_dir_arg)
+    try:
+        staging = hindsight_staging_path(data_dir, market_id)
+        authoritative = hindsight_authoritative_path(data_dir, market_id)
+    except ValueError as exc:
+        problems.append(f"invalid --market-id ({exc}); fail closed")
+        return data_dir, Path("."), Path("."), problems
+    repo_root = PROJECT_ROOT.resolve()
+    if not data_dir.is_relative_to(repo_root):
+        problems.append(
+            f"--data-dir must resolve inside the repo root {repo_root} "
+            f"(got {data_dir}); paths outside the repo are the #341 "
+            "staging-escape channel, refusing"
+        )
+    for label, path in (
+        ("staging_path", staging),
+        ("authoritative_path", authoritative),
+    ):
+        if not path.is_relative_to(data_dir):
+            problems.append(f"{label} {path} escapes --data-dir {data_dir}")
+    return data_dir, staging, authoritative, problems
+
+
 def cmd_resolve(args: argparse.Namespace) -> int:
     market_id = args.market_id
-    data_dir = Path(args.data_dir).resolve()
-    staging = hindsight_staging_path(data_dir, market_id).resolve()
-    authoritative = hindsight_authoritative_path(data_dir, market_id).resolve()
+    data_dir, staging, authoritative, problems = _guarded_lifecycle_paths(
+        args.data_dir, market_id
+    )
     repo_root = PROJECT_ROOT.resolve()
 
     payload: dict[str, Any] = {
@@ -119,17 +176,10 @@ def cmd_resolve(args: argparse.Namespace) -> int:
     # Path containment guard (#341 root cause 1): the staging channel
     # must NOT resolve inside a specialist sandbox home — that is exactly
     # the drift that stranded artifacts in
-    # ~/.openclaw/workspace-polymarket-specialist on 9/29. Also refuse a
-    # relative --data-dir (relative resolution is the sandbox-escape
-    # failure mode itself). Fail closed instead of handing the envelope a
-    # path the orchestrator can never validate/promote.
+    # ~/.openclaw/workspace-polymarket-specialist on 9/29. Fail closed
+    # instead of handing the envelope a path the orchestrator can never
+    # validate/promote.
     sandbox_root = Path(args.sandbox_root).expanduser().resolve()
-    problems: list[str] = []
-    if not Path(args.data_dir).is_absolute():
-        problems.append(
-            "--data-dir must be an absolute repo path (relative resolution "
-            "is the #341 sandbox-escape failure mode)"
-        )
     if sandbox_root in staging.parents:
         problems.append(
             f"staging path {staging} resolves inside specialist sandbox "
@@ -144,9 +194,18 @@ def cmd_resolve(args: argparse.Namespace) -> int:
 
 
 def cmd_check(args: argparse.Namespace) -> int:
-    data_dir = Path(args.data_dir).resolve()
-    staging = hindsight_staging_path(data_dir, args.market_id)
-    authoritative = hindsight_authoritative_path(data_dir, args.market_id)
+    data_dir, staging, authoritative, problems = _guarded_lifecycle_paths(
+        args.data_dir, args.market_id
+    )
+    if problems:
+        return _emit(
+            {
+                "command": "check",
+                "market_id": args.market_id,
+                "error": "; ".join(problems),
+            },
+            EXIT_INPUT_ERROR,
+        )
     wait = await_hindsight_staging(
         staging, timeout_seconds=args.timeout, poll_interval_seconds=args.interval
     )
@@ -174,13 +233,30 @@ def cmd_check(args: argparse.Namespace) -> int:
 
 
 def cmd_promote(args: argparse.Namespace) -> int:
-    data_dir = Path(args.data_dir).resolve()
-    staging = hindsight_staging_path(data_dir, args.market_id)
+    data_dir, staging, authoritative, problems = _guarded_lifecycle_paths(
+        args.data_dir, args.market_id
+    )
     payload: dict[str, Any] = {
         "command": "promote",
         "market_id": args.market_id,
         "staging_path": str(staging),
     }
+    if problems:
+        payload["state"] = "input_error"
+        payload["error"] = "; ".join(problems)
+        return _emit(payload, EXIT_INPUT_ERROR)
+    # Idempotent promote (review #341 P2-2): if the authoritative
+    # artifact is already there, the promote contract is satisfied —
+    # report success instead of a misleading staging_missing /
+    # sandbox-escape diagnosis on retries.
+    if authoritative.is_file():
+        payload["state"] = "already_promoted"
+        payload["authoritative_path"] = str(authoritative)
+        payload["note"] = (
+            "authoritative artifact already present; promote is "
+            "idempotent, market stays promoted"
+        )
+        return _emit(payload, EXIT_OK)
     if not staging.is_file():
         payload["state"] = "staging_missing"
         payload["note"] = (
@@ -188,6 +264,31 @@ def cmd_promote(args: argparse.Namespace) -> int:
             "run 'diagnose' for the divergence report; market stays pending"
         )
         return _emit(payload, EXIT_STAGING_MISSING)
+    # Symlink TOCTOU re-check (review #341 P2-1): the guarded paths above
+    # are lexical; a symlinked staging/authoritative directory component
+    # can redirect the actual inode outside the data dir between the
+    # check and os.replace. Re-verify the *resolved* final landing spots
+    # are still contained in the resolved data dir immediately before
+    # promote; fail closed (exit 2) and journal the attempt.
+    resolved_data_dir = data_dir.resolve()
+    late_problems = [
+        f"{label} resolves to {resolved} — escapes --data-dir "
+        f"{resolved_data_dir}"
+        for label, resolved in (
+            ("staging_path", staging.resolve()),
+            ("authoritative_path", authoritative.resolve()),
+        )
+        if not resolved.is_relative_to(resolved_data_dir)
+    ]
+    if late_problems:
+        payload["state"] = "path_guard_violated"
+        payload["error"] = "; ".join(late_problems)
+        payload["note"] = (
+            "TOCTOU symlink guard: resolved promote landing spot escaped "
+            "--data-dir between path check and promote; refused to write, "
+            "journal this attempt and investigate the symlink"
+        )
+        return _emit(payload, EXIT_INPUT_ERROR)
     try:
         final = promote_hindsight_attribution(staging, data_dir, args.market_id)
     except HindsightValidationError as exc:
@@ -209,7 +310,13 @@ def cmd_promote(args: argparse.Namespace) -> int:
 
 def cmd_diagnose(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir).resolve()
-    roots = [Path(p).expanduser() for p in args.sandbox_root]
+    # P1-1: bare ``diagnose`` must inspect the default specialist sandbox
+    # home (the 9/29 forensic path) — an empty default produced an empty
+    # report that hid stranded artifacts. Explicit --sandbox-root values
+    # are used as given (tests pin their own roots).
+    roots = [Path(p).expanduser() for p in args.sandbox_root] or [
+        DEFAULT_SANDBOX_ROOT
+    ]
     report = hindsight_staging_divergence_report(data_dir, roots)
     report["command"] = "diagnose"
     return _emit(report, EXIT_OK)
