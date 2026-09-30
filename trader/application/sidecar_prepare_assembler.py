@@ -41,7 +41,14 @@ and the four distinct ``unjudgeable`` dispositions — with the ordinal,
 candidate identity, source binding, cutoff/deadline, and the exact
 packet tuple. The
 :class:`DailyReviewPrepareFactSet` is the complete already-validated
-discovery result, never a partial page: the declared count equals the
+discovery result for exactly one durable scene, never a partial page
+and never rebindable: it names its exact occurrence id, immutable
+parent-job fingerprint, and sequence-1 PREPARE INTENT checkpoint id
+and fingerprint, the assembler requires all four to equal the exact
+durable occurrence and intent supplied (facts produced for another
+occurrence, parent, or intent reject with one typed fixed-secret-safe
+``SidecarPrepareAssemblyRejection`` and are never rebound), the
+declared count equals the
 tuple length, ordinals are the contiguous tuple order ``0..N-1``,
 candidate ids and source digests are unique, every candidate digest
 names exactly one source fact, one source id never names two digests
@@ -54,7 +61,8 @@ blind-packet namespace — equal packets are duplicate work), every
 non-ready disposition carries no deadline and an empty packet tuple,
 and the
 domain-separated canonical ``fact_set_fingerprint`` covers the
-version, ordered sources, declared count, and every ordered candidate
+version, the exact occurrence/parent/intent bindings, ordered
+sources, declared count, and every ordered candidate
 field — construction recomputes and re-proves it, so a forged
 fingerprint cannot exist and the assembler independently re-proves it
 again. There is no ``complete``/``success`` boolean, dict, filesystem
@@ -69,7 +77,10 @@ PREPARE reconciliation cell sits under current parent ``RUNNING``
 ownership; the deterministic fail-fast attempt/token and
 scheduled/intent/lease/deadline time fences (never a replacement for
 the C1 transaction, which remains the later authoritative recheck);
-the fact-set fingerprint re-proof; module-derived ordered C1 input
+the fact set's exact occurrence/parent/sequence-1 INTENT binding
+requirement — facts produced for another occurrence, parent, or
+intent reject and are never rebound; the fact-set fingerprint
+re-proof; module-derived ordered C1 input
 refs; per ready candidate exactly two inert routed tasks through the
 public V2a factory under module-private frozen approved Judge A/B
 route identities — never a caller route, "latest" selection, or
@@ -371,18 +382,28 @@ class DailyReviewPrepareFactSet:
     """One immutable complete validated prepare fact set.
 
     The complete already-validated discovery result for exactly one
-    assembler invocation, never a partial page: count/ordinal/source
-    proofs hold by construction and the canonical
+    assembler invocation, never a partial page: it carries its exact
+    durable scene binding — the sidecar occurrence id, the immutable
+    parent-job fingerprint, and the exact sequence-1 PREPARE INTENT
+    checkpoint id and fingerprint it was produced for — and the
+    assembler requires those bindings to equal the exact occurrence
+    and intent supplied, so facts produced for another occurrence,
+    parent, or intent reject rather than being rebound. Count/ordinal/
+    source proofs hold by construction and the canonical
     ``fact_set_fingerprint`` is recomputed and re-proven over the
-    version, ordered sources, declared count, and every ordered
-    candidate field, so a forged fingerprint cannot construct. There
-    is no ``complete`` or ``success`` boolean; completeness is this
-    closed shape. An ordered empty ``candidates`` tuple with a
-    non-empty source tuple is the legitimate zero-discovered-candidate
-    fact set.
+    version, the exact occurrence/parent/intent bindings, the ordered
+    sources, the declared count, and every ordered candidate field, so
+    a forged fingerprint cannot construct. There is no ``complete`` or
+    ``success`` boolean; completeness is this closed shape. An ordered
+    empty ``candidates`` tuple with a non-empty source tuple is the
+    legitimate zero-discovered-candidate fact set.
     """
 
     contract_version: int
+    occurrence_id: str
+    parent_job_fingerprint: str
+    intent_checkpoint_id: str
+    intent_fingerprint: str
     source_facts: tuple[PrepareSourceFact, ...]
     evaluated_candidate_count: int
     candidates: tuple[PrepareCandidateFact, ...]
@@ -394,6 +415,10 @@ class DailyReviewPrepareFactSet:
             or self.contract_version != DAILY_REVIEW_PREPARE_FACT_SET_VERSION
         ):
             _reject("contract_version must be the exact prepare fact-set version")
+        _require_text("occurrence_id", self.occurrence_id)
+        _require_hex64("parent_job_fingerprint", self.parent_job_fingerprint)
+        _require_text("intent_checkpoint_id", self.intent_checkpoint_id)
+        _require_hex64("intent_fingerprint", self.intent_fingerprint)
         if type(self.source_facts) is not tuple or not self.source_facts:
             _reject("source_facts must be a non-empty tuple of source facts")
         source_ids: set[str] = set()
@@ -673,7 +698,9 @@ def assemble_sidecar_prepare_manifest(
     validation, the V3-04V3a prefix-1 PREPARE reconciliation projection
     and current running ownership requirement, the deterministic
     attempt/token and scheduled/intent/lease/deadline fail-fast fences,
-    the independent fact-set fingerprint re-proof, module-derived
+    the fact set's exact durable occurrence/parent/intent binding
+    requirement, the independent fact-set fingerprint re-proof,
+    module-derived
     ordered C1 input refs, exactly two inert V2a-routed Judge A/B
     tasks per ready candidate, the canonical work-plan bytes and
     digest, the exact C1 manifest through the single-sourced C1
@@ -692,6 +719,7 @@ def assemble_sidecar_prepare_manifest(
     intent = _require_prepare_intent_prefix(occurrence)
     _require_running_continuation_cell(occurrence)
     _require_ownership_and_time_fences(occurrence, intent, request)
+    _require_fact_set_durable_bindings(occurrence, intent, facts)
     _reprove_fact_set_fingerprint(facts)
 
     inputs = tuple(_source_input_ref(fact) for fact in facts.source_facts)
@@ -858,6 +886,45 @@ def _require_ownership_and_time_fences(
     if request.occurred_at < intent.occurred_at:
         _assembly_reject(
             "the request occurred_at cannot predate the durable prepare intent it binds"
+        )
+
+
+def _require_fact_set_durable_bindings(
+    occurrence: DailyReviewSidecarOccurrence,
+    intent,
+    facts: DailyReviewPrepareFactSet,
+) -> None:
+    """Require the fact set's exact durable scene binding.
+
+    The fact set names the exact occurrence, immutable parent-job
+    fingerprint, and sequence-1 PREPARE INTENT checkpoint id and
+    fingerprint it was produced for; all four must equal the exact
+    durable truth supplied to this assembly. Facts produced for
+    another occurrence, parent, or intent reject here — before any
+    route resolution, identity derivation, or result is minted — and
+    are never silently rebound. The C1 transaction remains the later
+    authoritative lineage recheck.
+    """
+
+    if facts.occurrence_id != occurrence.occurrence_id:
+        _assembly_reject(
+            "the fact set's occurrence binding must equal the exact "
+            "durable sidecar occurrence"
+        )
+    if facts.parent_job_fingerprint != occurrence.parent_job_fingerprint:
+        _assembly_reject(
+            "the fact set's parent binding must equal the exact immutable "
+            "parent-job fingerprint"
+        )
+    if facts.intent_checkpoint_id != intent.checkpoint_id:
+        _assembly_reject(
+            "the fact set's intent binding must equal the exact sequence-1 "
+            "prepare intent checkpoint"
+        )
+    if facts.intent_fingerprint != intent.semantic_fingerprint:
+        _assembly_reject(
+            "the fact set's intent semantics must equal the exact durable "
+            "prepare intent fingerprint"
         )
 
 
@@ -1110,6 +1177,10 @@ def _render_work_plan_bytes(
             },
             "fact_set": {
                 "fact_set_version": facts.contract_version,
+                "occurrence_id": facts.occurrence_id,
+                "parent_job_fingerprint": facts.parent_job_fingerprint,
+                "intent_checkpoint_id": facts.intent_checkpoint_id,
+                "intent_fingerprint": facts.intent_fingerprint,
                 "fact_set_fingerprint": facts.fact_set_fingerprint,
                 "evaluated_candidate_count": facts.evaluated_candidate_count,
             },
@@ -1223,11 +1294,20 @@ def _task_binding_payload(
 
 
 def _fact_set_payload(facts: DailyReviewPrepareFactSet) -> dict:
-    """The canonical domain-separated fact-set fingerprint payload."""
+    """The canonical domain-separated fact-set fingerprint payload.
+
+    Covers the version, the exact occurrence/parent/intent bindings,
+    the ordered sources, the declared count, and every ordered
+    candidate field.
+    """
 
     return {
         "$schema": SIDECAR_PREPARE_FACT_SET_FINGERPRINT_SCHEMA,
         "fact_set_version": facts.contract_version,
+        "occurrence_id": facts.occurrence_id,
+        "parent_job_fingerprint": facts.parent_job_fingerprint,
+        "intent_checkpoint_id": facts.intent_checkpoint_id,
+        "intent_fingerprint": facts.intent_fingerprint,
         "sources": [
             [fact.source_id, fact.source_sha256] for fact in facts.source_facts
         ],

@@ -185,7 +185,8 @@ def _manifest_semantic_payload(
         "intent_operation_key": intent_operation_key,
         "intent_idempotency_key": intent_idempotency_key,
         "intent_evidence": [
-            {"ref": item.ref, "sha256": item.sha256} for item in intent_evidence
+            {"ref": item.ref, "sha256": item.sha256}
+            for item in intent_evidence
         ],
         "inputs": [
             {
@@ -297,7 +298,9 @@ def derive_sidecar_prepare_manifest_id(
         "intent_checkpoint_id": intent_checkpoint_id,
         "manifest_fingerprint": manifest_fingerprint,
     }
-    return SIDECAR_PREPARE_MANIFEST_ID_PREFIX + _sha256_hex(_canonical_json(payload))
+    return SIDECAR_PREPARE_MANIFEST_ID_PREFIX + _sha256_hex(
+        _canonical_json(payload)
+    )
 
 
 def derive_sidecar_prepare_work_plan_id(sha256: str) -> str:
@@ -305,7 +308,9 @@ def derive_sidecar_prepare_work_plan_id(sha256: str) -> str:
 
     _require_hex64("sha256", sha256)
     payload = {"$schema": SIDECAR_PREPARE_WORK_PLAN_ID_SCHEMA, "sha256": sha256}
-    return SIDECAR_PREPARE_WORK_PLAN_ID_PREFIX + _sha256_hex(_canonical_json(payload))
+    return SIDECAR_PREPARE_WORK_PLAN_ID_PREFIX + _sha256_hex(
+        _canonical_json(payload)
+    )
 
 
 def derive_sidecar_prepare_route_id(route_fingerprint: str) -> str:
@@ -433,7 +438,8 @@ class SidecarPrepareWorkPlanRef:
         _require_text("plan_id", self.plan_id)
         if self.plan_id != derive_sidecar_prepare_work_plan_id(self.sha256):
             raise ValueError(
-                "plan_id must be the derived work-plan identity of the work-plan digest"
+                "plan_id must be the derived work-plan identity of the "
+                "work-plan digest"
             )
 
 
@@ -453,9 +459,12 @@ class SidecarPrepareRouteRef:
     def __post_init__(self) -> None:
         _require_hex64("route_fingerprint", self.route_fingerprint)
         _require_text("route_id", self.route_id)
-        if self.route_id != derive_sidecar_prepare_route_id(self.route_fingerprint):
+        if self.route_id != derive_sidecar_prepare_route_id(
+            self.route_fingerprint
+        ):
             raise ValueError(
-                "route_id must be the derived route identity of the route fingerprint"
+                "route_id must be the derived route identity of the route "
+                "fingerprint"
             )
 
 
@@ -469,7 +478,9 @@ class SidecarPrepareBlindPacketRef:
     def __post_init__(self) -> None:
         _require_hex64("sha256", self.sha256)
         _require_text("blind_packet_id", self.blind_packet_id)
-        if self.blind_packet_id != derive_sidecar_prepare_blind_packet_id(self.sha256):
+        if self.blind_packet_id != derive_sidecar_prepare_blind_packet_id(
+            self.sha256
+        ):
             raise ValueError(
                 "blind_packet_id must be the derived blind-packet identity "
                 "of the packet digest"
@@ -520,7 +531,9 @@ class SidecarPrepareTask:
         if type(self.blind_packet) is not SidecarPrepareBlindPacketRef:
             raise ValueError("blind_packet must be a SidecarPrepareBlindPacketRef")
         if type(self.outputs) is not tuple or not self.outputs:
-            raise ValueError("outputs must be a non-empty tuple of output expectations")
+            raise ValueError(
+                "outputs must be a non-empty tuple of output expectations"
+            )
         for output in self.outputs:
             if type(output) is not SidecarPrepareOutputExpectation:
                 raise ValueError(
@@ -645,7 +658,9 @@ class DailyReviewSidecarPrepareManifest:
             if item.input_id in input_ids:
                 raise ValueError("input ids must be unique within the inputs")
             if item.ref in input_refs:
-                raise ValueError("input refs must not repeat, even when byte-identical")
+                raise ValueError(
+                    "input refs must not repeat, even when byte-identical"
+                )
             input_ids.add(item.input_id)
             input_refs.add(item.ref)
         if type(self.work_plan) is not SidecarPrepareWorkPlanRef:
@@ -664,7 +679,9 @@ class DailyReviewSidecarPrepareManifest:
                     "work_items items must be SidecarPrepareWorkItem values"
                 )
             if item.work_item_id in work_item_ids:
-                raise ValueError("work item ids must be unique within the work items")
+                raise ValueError(
+                    "work item ids must be unique within the work items"
+                )
             work_item_ids.add(item.work_item_id)
             for task in item.tasks:
                 if task.task_id in task_ids:
@@ -687,7 +704,8 @@ class DailyReviewSidecarPrepareManifest:
                 for output in task.outputs:
                     if output.output_id in output_ids:
                         raise ValueError(
-                            "output ids must be unique across the entire manifest"
+                            "output ids must be unique across the entire "
+                            "manifest"
                         )
                     output_ids.add(output.output_id)
                     previous = output_contract_digests.setdefault(
@@ -742,10 +760,13 @@ class AcceptSidecarPrepareManifestCommand:
         _require_utc("occurred_at", self.occurred_at)
         _require_text("claim_token", self.claim_token)
         if type(self.manifest) is not DailyReviewSidecarPrepareManifest:
-            raise ValueError("manifest must be a DailyReviewSidecarPrepareManifest")
+            raise ValueError(
+                "manifest must be a DailyReviewSidecarPrepareManifest"
+            )
         if self.manifest.occurrence_id != self.occurrence_id:
             raise ValueError(
-                "the command occurrence id must equal the manifest occurrence binding"
+                "the command occurrence id must equal the manifest "
+                "occurrence binding"
             )
 
 
@@ -771,7 +792,9 @@ class SidecarPrepareManifestRecord:
 
     def __post_init__(self) -> None:
         if type(self.manifest) is not DailyReviewSidecarPrepareManifest:
-            raise ValueError("manifest must be a DailyReviewSidecarPrepareManifest")
+            raise ValueError(
+                "manifest must be a DailyReviewSidecarPrepareManifest"
+            )
         if type(self.authorized_attempt_count) is not int:
             raise ValueError("authorized_attempt_count must be an integer")
         if self.authorized_attempt_count < 1:

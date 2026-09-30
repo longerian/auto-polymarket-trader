@@ -432,10 +432,18 @@ def _oracle_fact_set_fingerprint(
     *,
     version: int = DAILY_REVIEW_PREPARE_FACT_SET_VERSION,
     count: int | None = None,
+    occurrence_id: str = OCCURRENCE_ID,
+    parent_job_fingerprint: str = PARENT_FINGERPRINT,
+    intent_checkpoint_id: str = INTENT_ID,
+    intent_fingerprint: str = INTENT_FINGERPRINT,
 ) -> str:
     payload = {
         "$schema": "v3.daily-review-sidecar.prepare-fact-set.fingerprint.v1",
         "fact_set_version": version,
+        "occurrence_id": occurrence_id,
+        "parent_job_fingerprint": parent_job_fingerprint,
+        "intent_checkpoint_id": intent_checkpoint_id,
+        "intent_fingerprint": intent_fingerprint,
         "sources": [[fact.source_id, fact.source_sha256] for fact in sources],
         "evaluated_candidate_count": (len(candidates) if count is None else count),
         "candidates": [
@@ -452,16 +460,32 @@ def _oracle_fact_set_fingerprint(
 def _facts(
     candidates,
     sources: tuple[PrepareSourceFact, ...] | None = None,
+    *,
+    occurrence_id: str = OCCURRENCE_ID,
+    parent_job_fingerprint: str = PARENT_FINGERPRINT,
+    intent_checkpoint_id: str = INTENT_ID,
+    intent_fingerprint: str = INTENT_FINGERPRINT,
 ) -> DailyReviewPrepareFactSet:
     candidate_tuple = tuple(candidates)
     if sources is None:
         sources = _sources_for(candidate_tuple)
     return DailyReviewPrepareFactSet(
         contract_version=DAILY_REVIEW_PREPARE_FACT_SET_VERSION,
+        occurrence_id=occurrence_id,
+        parent_job_fingerprint=parent_job_fingerprint,
+        intent_checkpoint_id=intent_checkpoint_id,
+        intent_fingerprint=intent_fingerprint,
         source_facts=sources,
         evaluated_candidate_count=len(candidate_tuple),
         candidates=candidate_tuple,
-        fact_set_fingerprint=_oracle_fact_set_fingerprint(sources, candidate_tuple),
+        fact_set_fingerprint=_oracle_fact_set_fingerprint(
+            sources,
+            candidate_tuple,
+            occurrence_id=occurrence_id,
+            parent_job_fingerprint=parent_job_fingerprint,
+            intent_checkpoint_id=intent_checkpoint_id,
+            intent_fingerprint=intent_fingerprint,
+        ),
     )
 
 
@@ -914,24 +938,115 @@ def test_manifest_binds_the_exact_durable_intent_and_parent_truth():
     assert manifest.intent_evidence == intent.evidence
 
 
-def test_cross_occurrence_bindings_cannot_construct_or_confuse():
+def test_cross_occurrence_facts_reject_instead_of_rebinding():
     foreign_record = _intent_record(occurrence_id="occ-other", job_id="job-x")
     with pytest.raises(ValueError, match="bound to a different occurrence"):
         _occurrence(checkpoints=(foreign_record,))
 
-    # A second valid scene assembles its own distinct manifest; the two
-    # results bind their own occurrence truth and never alias.
+    # A second valid scene: its own correctly bound fact set assembles
+    # its own distinct manifest, while the first scene's fact object —
+    # bound to the first occurrence, parent, and intent — is never
+    # rebound to the second scene and rejects before any result exists.
     other_job = _sidecar_job(job_id="job-dr-2", occurrence_id="occ-dr-2")
+    other_intent = _intent_record(occurrence_id="occ-dr-2", job_id="job-dr-2")
     other_occurrence = _occurrence(
         job=other_job,
-        checkpoints=(_intent_record(occurrence_id="occ-dr-2", job_id="job-dr-2"),),
+        checkpoints=(other_intent,),
+        fingerprint="e" * 64,
     )
-    other = assemble_sidecar_prepare_manifest(_request(occurrence=other_occurrence))
     mine = _assemble()
+    with pytest.raises(SidecarPrepareAssemblyRejection) as excinfo:
+        assemble_sidecar_prepare_manifest(
+            _request(
+                occurrence=other_occurrence,
+                facts=_facts([_ready_candidate(0, "cand-1")]),
+            )
+        )
+    assert "occurrence binding must equal" in str(excinfo.value)
+    assert excinfo.value.__cause__ is None
+
+    other_facts = _facts(
+        [_ready_candidate(0, "cand-1")],
+        occurrence_id="occ-dr-2",
+        parent_job_fingerprint="e" * 64,
+        intent_checkpoint_id=other_intent.checkpoint_id,
+        intent_fingerprint=other_intent.semantic_fingerprint,
+    )
+    other = assemble_sidecar_prepare_manifest(
+        _request(occurrence=other_occurrence, facts=other_facts)
+    )
     assert other.manifest.occurrence_id == "occ-dr-2"
     assert other.manifest.manifest_id != mine.manifest.manifest_id
     assert other.work_plan_bytes != mine.work_plan_bytes
     assert other.accept_command.occurrence_id == "occ-dr-2"
+    assert other.fact_set_fingerprint != mine.fact_set_fingerprint
+
+
+def test_every_durable_binding_drift_rejects_fail_closed():
+    ready = [_ready_candidate(0, "cand-1")]
+
+    def rejects(facts, fragment):
+        with pytest.raises(SidecarPrepareAssemblyRejection) as excinfo:
+            _assemble(facts=facts)
+        text = str(excinfo.value)
+        assert fragment in text
+        assert SENTINEL_TOKEN not in text
+        assert excinfo.value.__cause__ is None
+
+    # Cross-occurrence facts.
+    rejects(
+        _facts(ready, occurrence_id="occ-dr-9"),
+        "occurrence binding must equal",
+    )
+    # Cross-parent facts: the same occurrence with a different parent
+    # fingerprint in the fact set.
+    rejects(
+        _facts(ready, parent_job_fingerprint=_digest("f", 9)),
+        "parent binding must equal",
+    )
+    # A changed sequence-1 intent checkpoint binding.
+    rejects(
+        _facts(ready, intent_checkpoint_id="drscp_" + "9" * 64),
+        "intent binding must equal",
+    )
+    # A changed durable intent fingerprint binding.
+    rejects(
+        _facts(ready, intent_fingerprint=_digest("c", 9)),
+        "intent semantics must equal",
+    )
+    # The binding drift rejects before any fact-set shape complaint:
+    # even a fact set that is otherwise completely valid never reaches
+    # routing or minting against another scene.
+    assert (
+        _facts(ready).fact_set_fingerprint
+        != _facts(ready, intent_fingerprint=_digest("c", 9)).fact_set_fingerprint
+    )
+    # Shape exactness of the binding fields themselves.
+    ready_fact = _ready_candidate(0, "cand-1")
+    sources = _sources_for([ready_fact])
+    for mutation in (
+        {"occurrence_id": " "},
+        {"occurrence_id": "x" * 257},
+        {"parent_job_fingerprint": _digest("f", 1).upper()},
+        {"intent_checkpoint_id": "  "},
+        {"intent_fingerprint": "c" * 63},
+    ):
+        bindings = {
+            "occurrence_id": OCCURRENCE_ID,
+            "parent_job_fingerprint": PARENT_FINGERPRINT,
+            "intent_checkpoint_id": INTENT_ID,
+            "intent_fingerprint": INTENT_FINGERPRINT,
+        }
+        bindings.update(mutation)
+        with pytest.raises(ValueError):
+            DailyReviewPrepareFactSet(
+                contract_version=1,
+                **bindings,
+                source_facts=sources,
+                evaluated_candidate_count=1,
+                candidates=(ready_fact,),
+                fact_set_fingerprint="0" * 64,
+            )
 
 
 def test_request_must_be_the_exact_class():
@@ -1008,6 +1123,10 @@ def test_request_and_fact_set_version_gates_fail_closed():
         with pytest.raises(ValueError, match="contract_version"):
             DailyReviewPrepareFactSet(
                 contract_version=bad,
+                occurrence_id=OCCURRENCE_ID,
+                parent_job_fingerprint=PARENT_FINGERPRINT,
+                intent_checkpoint_id=INTENT_ID,
+                intent_fingerprint=INTENT_FINGERPRINT,
                 source_facts=_sources_for([ready]),
                 evaluated_candidate_count=1,
                 candidates=(ready,),
@@ -1143,6 +1262,10 @@ def test_hindsight_and_result_objects_are_unrepresentable_or_rejected():
     ]
     assert [f.name for f in dataclasses.fields(DailyReviewPrepareFactSet)] == [
         "contract_version",
+        "occurrence_id",
+        "parent_job_fingerprint",
+        "intent_checkpoint_id",
+        "intent_fingerprint",
         "source_facts",
         "evaluated_candidate_count",
         "candidates",
@@ -1158,6 +1281,10 @@ def test_hindsight_and_result_objects_are_unrepresentable_or_rejected():
         with pytest.raises(ValueError):
             DailyReviewPrepareFactSet(
                 contract_version=1,
+                occurrence_id=OCCURRENCE_ID,
+                parent_job_fingerprint=PARENT_FINGERPRINT,
+                intent_checkpoint_id=INTENT_ID,
+                intent_fingerprint=INTENT_FINGERPRINT,
                 source_facts=(hostile,),
                 evaluated_candidate_count=0,
                 candidates=(),
@@ -1177,6 +1304,10 @@ def test_hindsight_and_result_objects_are_unrepresentable_or_rejected():
     with pytest.raises(ValueError):
         DailyReviewPrepareFactSet(
             contract_version=1,
+            occurrence_id=OCCURRENCE_ID,
+            parent_job_fingerprint=PARENT_FINGERPRINT,
+            intent_checkpoint_id=INTENT_ID,
+            intent_fingerprint=INTENT_FINGERPRINT,
             source_facts=(_SourceFactSub(source_id="s", source_sha256=SRC_A),),
             evaluated_candidate_count=0,
             candidates=(),
@@ -1214,6 +1345,10 @@ def test_fact_set_namespace_rules_reject_duplicates_and_gaps():
     def build(sources, candidates, count=None):
         return DailyReviewPrepareFactSet(
             contract_version=1,
+            occurrence_id=OCCURRENCE_ID,
+            parent_job_fingerprint=PARENT_FINGERPRINT,
+            intent_checkpoint_id=INTENT_ID,
+            intent_fingerprint=INTENT_FINGERPRINT,
             source_facts=sources,
             evaluated_candidate_count=(len(candidates) if count is None else count),
             candidates=candidates,
@@ -1670,6 +1805,10 @@ def test_partial_and_hidden_candidate_fact_sets_reject():
     with pytest.raises(ValueError, match="candidate tuple length"):
         DailyReviewPrepareFactSet(
             contract_version=1,
+            occurrence_id=OCCURRENCE_ID,
+            parent_job_fingerprint=PARENT_FINGERPRINT,
+            intent_checkpoint_id=INTENT_ID,
+            intent_fingerprint=INTENT_FINGERPRINT,
             source_facts=sources,
             evaluated_candidate_count=1,
             candidates=(),
@@ -1678,6 +1817,10 @@ def test_partial_and_hidden_candidate_fact_sets_reject():
     with pytest.raises(ValueError, match="candidates must be a tuple"):
         DailyReviewPrepareFactSet(
             contract_version=1,
+            occurrence_id=OCCURRENCE_ID,
+            parent_job_fingerprint=PARENT_FINGERPRINT,
+            intent_checkpoint_id=INTENT_ID,
+            intent_fingerprint=INTENT_FINGERPRINT,
             source_facts=sources,
             evaluated_candidate_count=0,
             candidates=[],
@@ -2106,6 +2249,8 @@ _PLAN_KEY_VOCABULARY = frozenset(
         "idempotency_key",
         "parent_job_fingerprint",
         "intent",
+        "intent_checkpoint_id",
+        "intent_fingerprint",
         "checkpoint_id",
         "semantic_fingerprint",
         "operation_key",
