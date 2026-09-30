@@ -23,10 +23,12 @@ concurrency:
 #   - Master CI (this workflow) runs ONLY on m5-ultra: runs-on
 #     [self-hosted, m5-ultra]. m5-ultra must carry the custom `m5-ultra`
 #     label in addition to the default `self-hosted` label.
-#   - wsl01 (V3 development machine) must be re-registered with ONLY the
-#     `auto-polymarket-v3-ci` label (do NOT keep the generic `self-hosted`
-#     default label for this repo, or it may pick up master CI jobs).
-#     It serves exclusively the V3 development workflow.
+#   - wsl01 (V3 development machine) must be re-registered with the custom
+#     `auto-polymarket-v3-ci` label added via config.sh --labels (the default
+#     `self-hosted,<OS>,<arch>` labels cannot be removed that way; that is
+#     fine because master CI requires BOTH `self-hosted` AND `m5-ultra`,
+#     which wsl01 never carries). It serves exclusively the V3 development
+#     workflow, which should pin runs-on: [self-hosted, auto-polymarket-v3-ci].
 #   - The two pools never compete for jobs (#344: PR #343 focused-tests
 #     was randomly assigned to wsl01 and failed on /home/longerian perms).
 #
