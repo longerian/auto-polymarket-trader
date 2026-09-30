@@ -64,6 +64,23 @@ a committed result is minted only by the service over the complete
 proven result semantics. The boundary is
 pre-cutover and grants no phase-effect, next-intent, parent-finalization,
 or production authority.
+
+It also exposes the additive V3-04V3c2a deterministic PREPARE
+assembler in ``trader.application.sidecar_prepare_assembler``: the
+frozen public closed-version constants, the strict
+content-addressed prepare facts (``PrepareSourceFact``,
+``PrepareBlindPacketFact``, ``PrepareCandidateFact``,
+``DailyReviewPrepareFactSet``, ``PrepareCandidateDisposition``), the
+frozen ``AssembleSidecarPrepareManifestRequest``, the genuine
+private-capability ``SidecarPrepareAssemblyResult``, the typed
+fixed-secret-safe ``SidecarPrepareAssemblyRejection``, and the one
+``assemble_sidecar_prepare_manifest`` operation that consumes the
+V3-04V2a central route factory for the fixed Judge A/B roles and
+deterministically mints the canonical work-plan bytes/digest, the
+exact V3-04V3c1 manifest, and the exact C1 acceptance command — never
+calling ``accept_prepare_manifest`` and performing no persistence or
+external effect. The boundary is pre-cutover and grants no proof,
+completion, checkpoint, SPAWN, or production authority.
 """
 
 from trader.application.product_control_read import (
@@ -147,6 +164,20 @@ from trader.application.sidecar_intent_issuance import (
     SidecarIntentIssuanceResult,
     SidecarNextIntentIssuanceService,
 )
+from trader.application.sidecar_prepare_assembler import (
+    DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
+    DAILY_REVIEW_PREPARE_FACT_SET_VERSION,
+    DAILY_REVIEW_PREPARE_WORK_PLAN_VERSION,
+    AssembleSidecarPrepareManifestRequest,
+    DailyReviewPrepareFactSet,
+    PrepareBlindPacketFact,
+    PrepareCandidateDisposition,
+    PrepareCandidateFact,
+    PrepareSourceFact,
+    SidecarPrepareAssemblyRejection,
+    SidecarPrepareAssemblyResult,
+    assemble_sidecar_prepare_manifest,
+)
 
 __all__ = [
     "PRODUCT_CONTROL_DEFAULT_PAGE_SIZE",
@@ -156,6 +187,9 @@ __all__ = [
     "PRODUCT_CONTROL_READ_CONTRACT_VERSION",
     "PRODUCT_CONTROL_SNAPSHOT_ID_MAX_LENGTH",
     "PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA",
+    "DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION",
+    "DAILY_REVIEW_PREPARE_FACT_SET_VERSION",
+    "DAILY_REVIEW_PREPARE_WORK_PLAN_VERSION",
     "SIDECAR_COLLECT_COMMIT_DIGEST_SCHEMA",
     "SIDECAR_COLLECT_COMPLETION_IDEMPOTENCY_KEY_PREFIX",
     "SIDECAR_COLLECT_COMPLETION_IDEMPOTENCY_KEY_SCHEMA",
@@ -170,12 +204,14 @@ __all__ = [
     "SIDECAR_PHASE_EFFECT_PROOF_ID_PREFIX",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
+    "AssembleSidecarPrepareManifestRequest",
     "CandidateExplanationRead",
     "CandidateOrigin",
     "CandidateRead",
     "CandidateTimeline",
     "CandidateTimelineEventRead",
     "CompleteSidecarCollectRequest",
+    "DailyReviewPrepareFactSet",
     "ExplainCandidateRequest",
     "ExplainCandidateResponse",
     "GetAgentActivityRequest",
@@ -192,6 +228,10 @@ __all__ = [
     "ListCandidatesResponse",
     "ListJobsRequest",
     "ListJobsResponse",
+    "PrepareBlindPacketFact",
+    "PrepareCandidateDisposition",
+    "PrepareCandidateFact",
+    "PrepareSourceFact",
     "ProductControlCursor",
     "ProductControlFailure",
     "ProductControlFailureCode",
@@ -219,5 +259,8 @@ __all__ = [
     "SidecarPhaseEffectProofRejection",
     "SidecarPhaseEffectProofSource",
     "SidecarPhaseEffectVerifierIdentity",
+    "SidecarPrepareAssemblyRejection",
+    "SidecarPrepareAssemblyResult",
     "VerifySidecarCollectEffectRequest",
+    "assemble_sidecar_prepare_manifest",
 ]

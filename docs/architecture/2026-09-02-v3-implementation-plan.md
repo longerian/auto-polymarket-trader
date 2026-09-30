@@ -1035,6 +1035,24 @@ Python/V3-store authority over recorded inputs and fixtures:
   reviewed slices, and merge remains gated on all three required
   self-hosted checks (`v3-characterization`, `focused-tests`,
   `full-suite`) being green.
+  V3-04V3c2a status/handoff: the pure deterministic PREPARE assembler
+  is implemented on branch `codex/v3-04v3c2a-prepare-assembler` from
+  the exact v3 baseline `084e36a` under the frozen ADR
+  `2026-09-30-v3-04v3c2a-deterministic-prepare-assembler-plan.md`
+  (plan-only commit `dff7a01`). It accepts one exact sequence-1
+  PREPARE INTENT occurrence, one closed content-addressed prepare fact
+  set, and the current ownership/time inputs, consumes the V3-04V2a
+  central route factory for the two fixed Judge A/B roles, and
+  deterministically mints the canonical work-plan bytes/digest, the
+  exact V3-04V3c1 manifest, and the exact C1 acceptance command
+  through the single-sourced C1 builder extraction — performing no
+  persistence, no Agent/backend call, and no checkpoint, proof,
+  completion, SPAWN, fairness, capacity, or delivery authority. The
+  upstream validated-fact producer, the c2b persistence application,
+  PREPARE effect proof/completion, and production composition remain
+  future separately reviewed slices, and merge remains gated on all
+  three required self-hosted checks being green plus Codex exact-head
+  review PASS.
   Continuation is never an OpenClaw `sessions_yield`, an in-memory Agent
   wakeup, or any prompt-loop promise (L-001 amendment). A process exit, a
   session loss, or an agent restart resumes from durable job/checkpoint
