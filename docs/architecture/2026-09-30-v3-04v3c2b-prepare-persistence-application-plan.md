@@ -457,3 +457,46 @@ Only after exact-head local validation and all three required self-hosted
 checks are green may Codex update #143/#181, merge the one PR into `v3`, and
 clean the feature branch/worktree. This task stops after V3-04V3c2b and must
 not begin the next slice.
+
+## 16. Implementation and review outcome (2026-10-02)
+
+Implementation is complete on branch `codex/v3-04v3c2b-prepare-persistence`
+from the exact v3 baseline `3d5afe0ea4318e6fb112a9fa98b42e3476da32c9`:
+plan-only commit `e609a5cf411d5587f816562c5ef706a304092020`,
+implementation commit `121d7e5814c56d9d999c56c49f19aae6aeb2b4b3`, and
+correction commit `38ad2170f026f0b4233d47da332328527aead0fc` — the exact
+reviewed implementation head. Codex exact-head independent adversarial
+review records **PASS** with exactly one blocking finding, corrected
+before the PASS:
+
+- **R1**: an exact-class clone of a genuine assembly result could reuse
+  the genuine module-private assembler capability and persist. Fixed by
+  binding the capability once to its one original result object, with
+  direct clone, `dataclasses.replace`, and `__init__`-bypass
+  regressions. No other findings were recorded.
+
+Exact-head local validation evidence:
+
+1. focused C1/c2a/c2b tests: 158 passed;
+2. complete V3 plus packaging/import-boundary selection: 4172 passed,
+   10 skipped;
+3. Windows-compatible v3 characterization selection: 15 passed,
+   6637 deselected;
+4. CI focused selection: 466 passed, with the same 2 Windows
+   path-separator failures already independently reproduced on the exact
+   unmodified baseline `e609a5c`; and
+5. changed-file Ruff and `git diff --check`: passed.
+
+Prior implementing-session full-suite evidence at the pre-correction head
+`121d7e5`: 6618 passed, 15 skipped, 17 failed versus the exact unmodified
+baseline `e609a5c` at 6582 passed, 15 skipped, and the same exact 17
+failing node IDs; the +36 differential was the original new c2b module.
+The correction commit `38ad217` is covered by the later focused and
+V3+packaging passes above. The required Linux self-hosted
+`focused-tests`, `v3-characterization`, and `full-suite` checks remain
+pending and are the merge gate.
+
+No `data/` or `data/trader.db` path was touched. Behavior change: **yes
+(isolated V3 PREPARE persistence application capability only)**.
+Production behavior change: **no**. Every unconsumed scope in sections
+13 and 14 remains unchanged and unimplemented.
