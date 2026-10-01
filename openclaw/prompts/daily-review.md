@@ -260,7 +260,14 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
          exit 3 无结算行）→ 一律不 spawn、该 market 留 pending**；score 为
          可选字段（payload 无比分时省略，不属输出不完整）；**禁止 LLM
          手写任何 winning/赛果表述**——9/27 4016640「实际 home 胜」幻觉
-         （真实 draw 2-2）即手写事故
+         （真实 draw 2-2）即手写事故。stdout 同一 JSON 块还携带
+         `input_refs`（#347）：`research_artifact` 为该市场决策实际采用的
+         research artifact 仓库绝对路径（选取规则与 3a 错误样本定义同一：
+         最新 researched_at，T-2 覆盖 T-24 取 T-2），须一并逐字贴入信封，
+         specialist 按其消费契约做 evidence diff（见
+         specialist-delegation.md §7 input_refs 段）；`input_refs` 为 null
+         （带 input_refs_reason）时同样逐字贴入——fail closed 明示，
+         禁止编造路径
        - **consume-before-analyzed（顺序强制）**：promote 成功 ≠ 完成。
           任何一步失败该 market 保持 pending、
           daily review 主体继续（不中止 run）：
