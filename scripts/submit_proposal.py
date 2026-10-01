@@ -322,7 +322,56 @@ def submit_proposal(
             "experiment_id": None,
         }
 
-    # ── Check for active shadow (redundant with #39 but explicit) ──────
+    # ── Issue #353: fail-closed lineage gate (pre-shadow) ──────────
+    # The citation record MUST exist BEFORE the shadow is created:
+    # previously the lineage-experiment check ran AFTER materialization
+    # and only warned, so a proposal whose cited lessons never landed
+    # in the lineage (evo-20261001-001) created a shadow with a lineage
+    # gap. Now: no typed lesson_refs (or schema v1 surface) → blocked
+    # here, exit non-zero, no shadow. A citation-record write failure
+    # is equally fatal (fail-closed, never warning-only).
+    typed_refs = tuple(getattr(proposal.evidence, "lesson_refs", ()) or ())
+    if proposal.proposal_schema_version < 2 or not typed_refs:
+        return {
+            "status": "invalid",
+            "proposal_id": proposal.proposal_id,
+            "fingerprint": mat_result.fingerprint,
+            "message": (
+                "lineage fail-closed (#353): proposal must use schema v2 "
+                "and cite at least one typed lesson_ref in "
+                "evidence.lesson_refs (copied verbatim from "
+                "validated_lessons in the evolution evidence JSON); "
+                "free-text lesson mentions are not lineage evidence"
+            ),
+            "budget": budget.to_dict(),
+            "shadow_version": None,
+            "experiment_id": None,
+        }
+    try:
+        LineageStore(LESSONS_REGISTRY_ROOT).record_proposal(
+            proposal.proposal_id,
+            lesson_refs=[
+                {
+                    "lesson_id": ref.lesson_id,
+                    "validation_id": ref.validation_id,
+                    "validation_hash": ref.validation_hash,
+                }
+                for ref in typed_refs
+            ],
+            at=proposal.created_at,
+        )
+    except Exception as exc:  # noqa: BLE001 - fail-closed by design
+        return {
+            "status": "invalid",
+            "proposal_id": proposal.proposal_id,
+            "fingerprint": mat_result.fingerprint,
+            "message": f"lineage fail-closed (#353): {type(exc).__name__}: {exc}",
+            "budget": budget.to_dict(),
+            "shadow_version": None,
+            "experiment_id": None,
+        }
+
+    # ── Check for active shadow (redundant with #39 but explicit) ──
     existing_active = find_active_by_strategy_key(proposal.strategy_key, tracker_dir)
     if existing_active is not None:
         return {
@@ -383,7 +432,9 @@ def submit_proposal(
         experiment_id = existing.experiment_id if existing else None
 
     # ── P1-2 (final review): accepted proposal + experiment into the
-    # intervention lineage (idempotent replays, warning-only on failure)
+    # intervention lineage (idempotent replays, warning-only on failure).
+    # The citation record itself was already written fail-closed by the
+    # #353 pre-shadow gate above; this re-record is an idempotent no-op.
     lineage_warning = _record_lineage_proposal(
         proposal, mat_result_write.fingerprint, accepted=True
     )

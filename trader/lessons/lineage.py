@@ -53,6 +53,29 @@ def _record_hash(record: dict[str, Any]) -> str:
     return "sha256:" + hashlib.sha256(_canonical(payload).encode("utf-8")).hexdigest()
 
 
+def _validate_ref_shape(ref: dict[str, Any]) -> None:
+    """Issue #353: a citation ref is either *validated* (the #215
+    canonical shape: lesson_id + validation_id + validation_hash,
+    dereferenceable against the lesson registry) or *observational*
+    (citation_kind="observational": lesson_id + source + source_hash,
+    pointing at a human-reviewed observational record, e.g. the
+    numbered entries in memory/patterns/lessons-learned.md).
+
+    Observational citations exist ONLY so already-run experiments can
+    record what their hypothesis actually relied on (backfill truth,
+    #353); they are NOT produced by the submission firewall —
+    submit_proposal.py still requires validated typed refs and the
+    budget validator still fail-closes on anything the #215 registry
+    cannot dereference.
+    """
+    if ref.get("citation_kind", "validated") == "observational":
+        required = {"lesson_id", "source", "source_hash"}
+    else:
+        required = {"lesson_id", "validation_id", "validation_hash"}
+    if not required <= set(ref):
+        raise LineageError(f"incomplete lesson ref {ref!r}")
+
+
 class LineageStore:
     """Append-only Lesson→Proposal→Experiment→Outcome lineage."""
 
@@ -116,8 +139,7 @@ class LineageStore:
         if not proposal_id or not lesson_refs:
             raise LineageError("proposal_id and lesson_refs are required")
         for ref in lesson_refs:
-            if not {"lesson_id", "validation_id", "validation_hash"} <= set(ref):
-                raise LineageError(f"incomplete lesson ref {ref!r}")
+            _validate_ref_shape(ref)
         for record in self._load():
             if (
                 record["record_type"] == "proposal_cited_lessons"
@@ -311,8 +333,9 @@ class LineageStore:
                 for ref in record["lesson_refs"]:
                     if ref["lesson_id"] == lesson_id:
                         ref_seen.add(
-                            (record["proposal_id"], ref["validation_id"],
-                             ref["validation_hash"])
+                            (record["proposal_id"],
+                             ref.get("validation_id", ref.get("source", "")),
+                             ref.get("validation_hash", ref.get("source_hash", "")))
                         )
                         proposals.setdefault(
                             record["proposal_id"],
@@ -363,7 +386,10 @@ class LineageStore:
                     out.append(
                         {
                             "lesson_id": ref["lesson_id"],
-                            "validation_id": ref["validation_id"],
+                            "validation_id": ref.get("validation_id"),
+                            "citation_kind": ref.get(
+                                "citation_kind", "validated"
+                            ),
                             "proposal_id": record["proposal_id"],
                             "experiment_id": record["experiment_id"],
                             "outcome": record["outcome"],
