@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260908T000601Z-m002",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:c9bb8fadb2c5e218553e45911c5b92076af280ca425f6b5b48100550ef170213",
+  "label": "WATCH",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-transfermarkt-betting-tips",
+    "evidence-1-sports-mole-match-guide",
+    "evidence-3-uefa-com-matchday-1-team-news",
+    "evidence-4-espn-viking-fk-results",
+    "evidence-5-wikipedia-2026-viking-fk-season-fotmob",
+    "evidence-6-the-stats-zone-preview"
+  ],
+  "rationale": "The research is broadly solid: seven sourced evidence items spanning official (UEFA lineup/injury news, club site), statistical (Sports Mole model), and records-based (ESPN results, Wikipedia/FotMob table) sources; explicit limitations; a genuine contrary_case; and a coherent summary estimate. Source reliability notes are honest (e.g., flagging that indicative odds are context-only and that the away probability looks elevated). However, two issues keep this at WATCH rather than CLEAR. (1) Probability calibration tension: the researcher's final estimate (home 0.58 / away 0.19) sits well below both the Sports Mole model (~45/32) and the referenced market-consensus odd (~1.26 ≈ 79% implied) without explicit reconciliation — the researcher neither adopts nor explains the gap beyond implicitly discounting Viking, and under market-blind conditions the rationale for deviating from the best available model estimate is thin. (2) Materiality of the uncertainty acknowledged: Stuttgart's extensive injury list (evidence-3) plus Viking's unbeaten run and Zagreb play-off success (evidence-4, evidence-5) are correctly surfaced, but the researcher's away-side downgrade from ~32% to 0.19 rests on squad-quality/league-coefficient priors rather than cited quantitative evidence. Evidence IDs listed as material are those that substantively drove the direction and calibration risk of the call (evidence-2 official-site form data is consistent but corroborative only). No integrity, fabrication, or hindsight concerns; no veto grounds.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5a100972-0395-4d66-b92c-bf60218a9897",
+    "run_id": "5a100972-0395-4d66-b92c-bf60218a9897",
+    "model": "glm-5.2"
+  }
+}

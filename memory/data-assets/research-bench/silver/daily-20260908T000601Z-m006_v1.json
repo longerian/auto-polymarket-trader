@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260908T000601Z-m006",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.75,
+    "material_evidence_ids": [
+      "evidence-0-uefa-premierleague-com-match-centre",
+      "evidence-1-uefa-com-predicted-line-ups-matchday-1",
+      "evidence-2-fotmob-via-facebook-post-bbc-live-text-sporting-cp-vs-alverca",
+      "evidence-3-legit-ng-match-report",
+      "evidence-4-sports-mole-galatasaray-preview-squawka-match-preview-fotmob-match-page"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

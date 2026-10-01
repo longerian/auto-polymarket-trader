@@ -1,371 +1,4 @@
 {
-  "daily-20260906T000458Z-m007-t2-3f045d6c0a61": {
-    "market_id": "3829933",
-    "researched_at": "2026-09-06T13:22:00Z",
-    "ranking": [
-      "away",
-      "draw",
-      "home"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "雷恩近两轮连胜（含 3-2 逆转勒芒），5粒进球领跑攻击端，5轮不胜终结者 Lepaul 延续进球势头（本轮前已连续多轮破门，赛季2轮3球），雷恩被视为大热门（约54%对19%）",
-        "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-sco-angers-stade-rennais-dimanche-a-17h15-1479464.shtm",
-        "source_name": "Sport.fr",
-        "published_at": "2026-09-06T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "法国主流体育媒体，T-2 当日更新的阵容与缺席信息，与 Sportsgambler 阵容高度一致"
-      },
-      {
-        "claim": "雷恩预计首发（4-3-3）：Lemaître – Frankowski, Cresswell, Aït-Boudlal, Merlin – Szymanski, Rongier, Thomasson – Al-Tamari, Lepaul, Soumaré；主力门将 Samba 伤疑由 Lemaître 顶替，Jacquet/Embolo/Brassier 已离队；昂热预计首发 Lopes – Raolisoa/Arcus, Camara, Lefort, Kalulu – van den Boomen(伤疑)/Belkhdim – Allevinah, Sbai, Bermont – El Ouazzani，Belkebla、Koffi、Ekomié、Koyalipou 等缺阵",
-        "source_url": "https://www.sportsgambler.com/betting-tips/football/angers-vs-rennes-prediction-lineups-odds-2026-09-06",
-        "source_name": "SportsGambler",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "阵容数据聚合站，与 Sport.fr 法语本地报道交叉一致；作为独立第二出版方使用，不作为单一预测依据"
-      },
-      {
-        "claim": "昂热主帅 Stéphane Gilli 公布 20 人比赛名单，右后卫 Raolisoa 伤愈回归，缓解后防缺人（Ekomié 等缺阵）；昂热上轮客场 3-1 胜欧塞尔，但主场 0-2 负里尔，主场表现不稳",
-        "source_url": "https://www.facebook.com/IncroyableAngersSCO/posts/1693784269419147",
-        "source_name": "Incroyable Angers SCO（球迷页转发官方比赛名单）",
-        "published_at": "2026-09-06T10:00:00Z",
-        "supports": "away",
-        "reliability_note": "T-2 当日官方 20 人名单的二手转发，与 Sport.fr 的 Raolisoa 回归报道互证"
-      },
-      {
-        "claim": "积分榜：雷恩 2 战 4 分（+1）第 6，昂热 2 战 3 分（0）第 11，雷恩阵容身价与纸面实力明显占优（Lepaul 身价 3500 万欧为全场最高）",
-        "source_url": "https://www.transfermarkt.fr/spielbericht/index/spielbericht/4894918",
-        "source_name": "Transfermarkt France",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "独立数据统计源，用于战绩与身价交叉验证"
-      },
-      {
-        "claim": "Lepaul 回到昂热面对旧主，自上赛季末起连续多轮进球，转会上雷恩后仍是锋线核心；雷恩两场联赛均先丢/被追平后再逆转（3-2、3-2），防线波动大",
-        "source_url": "https://onefootball.com/fr/news/angers-stade-rennais-lepaul-attendu-de-pied-ferme-par-ses-anciens-coequipiers-43408499",
-        "source_name": "OneFootball (FR)",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "本地新闻聚合，提供雷恩防线脆弱性这一反面线索"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "未获取雷恩官方 club 站或 Ligue1.com 一手首发（开赛前约 1 小时才公布官方阵容），首发基于两家独立出版方一致的 probable XI",
-      "场地天气（雷恩→昂热约 1.5h 车程，无旅行疲劳问题）未单独检索到气象报道，预计无实质影响"
-    ],
-    "contrary_case": "雷恩两连胜均为先被追平再绝杀的逆转局，暴露防线稳定性问题（两场丢 4 球）；主力门将 Samba 伤疑；昂热上轮客场 3-1 击败欧塞尔状态回暖，且 Raymond-Kopa 主场历史上对雷恩并不怯战（2025-08 主场 1-1）——这些因素支撑约 25% 的平局与约 24% 的主胜定价，限制 away 的置信上限",
-    "summary": "雷恩纸面与状态均占优（2 战 4 分、攻击群 Lepaul/Szymanski 火力充足），昂热多名主力缺阵且主场曾 0-2 负里尔；市场定价 away≈0.51/draw≈0.245/home≈0.235 与证据排序一致。排序 away > draw > home，中等置信度：雷恩为合理 favorite 但防线波动与客场因素使平局风险不可忽视，不足以支撑 high。",
-    "id": "daily-20260906T000458Z-m007-t2-3f045d6c0a61",
-    "case_id": "daily-20260906T000458Z-m007-t2-3f045d6c0a61",
-    "cutoff_at": "2026-09-06T13:22:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-06T13:16:36.027476Z",
-    "case_hash": "sha256:7218d6d825721c02",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260906T000458Z-m009-t2-ff65a85863ab": {
-    "market_id": "3829927",
-    "researched_at": "2026-09-06T13:35:00Z",
-    "ranking": [
-      "home",
-      "away",
-      "draw"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Arsenal 主场作战且开局两连胜并保持连续零封，防线（White/Gabriel/Calafiori）未受 Saliba/Timber 缺阵实质影响；官方伤停：Saliba(背伤)、Timber(腹股沟) 缺阵，Mosquera/Rice/Guimaraes 存疑但预计可出战，Konsa 有望首发中卫",
-        "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/arsenal-vs-chelsea-injury-suspension-list-predicted-xis_604464.html",
-        "source_name": "Sports Mole",
-        "published_at": "2026-09-04T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Sports Mole 为长期可靠的英国主流体育媒体，逐场伤停与预测阵容专栏，含官方发布会引述"
-      },
-      {
-        "claim": "切尔西核心后腰 Caicedo 伤情存疑（对 Brighton 替补 13 分钟伤退，复发旧伤），主帅 Alonso 在官方发布会上确认周六最后一练后决定；Henderson(腕伤)、Palestra 缺阵；切尔西开局两战攻入 12 球为联赛最佳攻击，但防守端 4-3 险胜 Brighton 露出混乱",
-        "source_url": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-team-news-ahead-of-arsenal",
-        "source_name": "Chelsea FC Official Site",
-        "published_at": "2026-09-04T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "俱乐部官网一手发布会报道，最高可靠性的一手来源"
-      },
-      {
-        "claim": "Arsenal 预计 XI（4-2-3-1）：Raya; White, Konsa, Gabriel, Calafiori; Rice, Lewis-Skelly; Saka, Odegaard, Tzolis; Havertz；Saka 开季状态火热，Havertz 大战优先于 Gyokeres；切尔西预计 3-4-2-1 且 Caicedo 若缺阵由 James 内收搭档 Lavia（Enzo 已离队无替代）",
-        "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-chelsea-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1295570.html",
-        "source_name": "Evening Standard",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "伦敦主流大报，两队跟队记者的赛前确认阵容专栏"
-      },
-      {
-        "claim": "SI 赛前预览：本场为'最佳防守(Arsenal) vs 最佳进攻(Chelsea)'，Arsenal 主场 1-0 胜 Villa、Chelsea 4-3 混乱胜 Brighton；Arsenal 防线伤病未破坏平衡，切尔西中场若 Caicedo 缺阵战力受损",
-        "source_url": "https://www.si.com/soccer/arsenal-vs-chelsea-preview-predictions-lineups-9-6-26",
-        "source_name": "Sports Illustrated",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "美国主流体育媒体独立预览，可作为第二独立出版商佐证"
-      },
-      {
-        "claim": "天气核查：伦敦 9 月 6 日周日阴天、无降水（约 21-24°C / 14°C，降水 0mm，微风），Emirates 为室内级草皮管理，天气不构成实质影响；无异常旅行因素（同城伦敦德比）",
-        "source_url": "https://www.weather25.com/europe/united-kingdom/london?page=month&month=September",
-        "source_name": "weather25.com",
-        "published_at": "2026-09-06T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "天气预报数据源，用于排除性核查，非方向性证据"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "开赛前 2 小时官方首发尚未公布，Caicedo 与 Arsenal 侧 Mosquera/Rice/Guimaraes 的最终可用性以周六最后一练后官方名单为准",
-      "无同联赛 missing-signal 命中（登记表仅 UEL 场景条目），但已按 T-2 契约重刷伤停/首发/发布会/天气全部必查项"
-    ],
-    "contrary_case": "切尔西是联赛开局最强攻击线（两场 12 球，Palmer/Rogers/Joao Pedro 状态火热），Arsenal 缺 Saliba/Timber 两名主力后卫；若 Caicedo 及时复出且切尔西高强度逼抢奏效，客场取分甚至取胜的现实路径存在",
-    "summary": "Arsenal 主场作战、开局两连胜零封、阵容缺口有成熟替补（Konsa），且切尔西关键后腰 Caicedo 严重存疑、防守端开局混乱（4-3 胜 Brighton），主队综合占优但优势不足以支撑高置信；判 home 第一、away 第二、draw 第三，中等置信，与市场方向一致。",
-    "id": "daily-20260906T000458Z-m009-t2-ff65a85863ab",
-    "case_id": "daily-20260906T000458Z-m009-t2-ff65a85863ab",
-    "cutoff_at": "2026-09-06T13:35:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-06T13:31:57.324857Z",
-    "case_hash": "sha256:0ed16e10ad7c6160",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260906T000458Z-m014-t2-13b8a29f765e": {
-    "market_id": "3825453",
-    "researched_at": "2026-09-06T16:50:00Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Juventus senza Yildiz (piede operato, fuori fino a fine novembre), K. Thuram (ginocchio, fuori fino all'anno nuovo), Cabal ed Ekhator; McKennie e Cambiaso in forte dubbio con lavoro differenziato — emergenza infortuni che decima la squadra di Spalletti",
-        "source_url": "https://www.goal.com/it/liste/woltemade-sarr-cambiaso-e-mckennie-convocati-per-juventus-milan-chi-recupera-per-il-posticipo-le-ultime-dalla-continassa/blt7d9c9091196c738e",
-        "source_name": "Goal.com Italia (report dalla Continassa)",
-        "published_at": "2026-09-05T10:00:00Z",
-        "supports": "away",
-        "reliability_note": "Testata sportiva major con report diretto dal ritiro juventino, coerente con FotMob e PianetaMilan"
-      },
-      {
-        "claim": "Milan privo di Giménez e Leão (lesioni alla coscia); nessuno squalificato; Pulisic a disposizione ma gestito con cautela in panchina dopo l'infortunio ai Mondiali",
-        "source_url": "https://www.fotmob.com/it/matches/milan-vs-juventus/2tc0mu",
-        "source_name": "FotMob (injured & suspended panel, alimentato da Opta)",
-        "published_at": "2026-09-06T12:00:00Z",
-        "supports": "home",
-        "reliability_note": "Pannello dati indipendente con lista indisponibili aggiornata al giorno della partita, confermato da Eurosport"
-      },
-      {
-        "claim": "Entrambe a 6 punti dopo 2 giornate: Juventus 2V con 3-0 e 2 clean sheet, Milan 2V con 4-1; Juventus finora impermeabile in difesa (0 gol subiti)",
-        "source_url": "https://sport.virgilio.it/juventus-milan-probabili-formazioni-indisponibili-arbitro-statistiche-970363",
-        "source_name": "Virgilio Sport (statistiche stagionali Serie A)",
-        "published_at": "2026-09-05T18:00:00Z",
-        "supports": "home",
-        "reliability_note": "Statistiche ufficiali di lega rielaborate da portale major; dati neutrali verificabili"
-      },
-      {
-        "claim": "Probabili formazioni confermate da più testate: Juventus 4-2-3-1 (Vicario; Kalulu, Bremer, Lucumí, Çelik; Locatelli, Douglas Luiz; Conceição, Nico González, Boga; Kolo Muani); Milan 3-4-2-1 (Maignan; Gila, De Winter, Pavlović; Chukwueze, Modrić, Musah, Bartesaghi; Rabiot, Cissè; Ramos). Nessuna squalifica per entrambe",
-        "source_url": "https://sport.sky.it/calcio/serie-a/2026/09/05/juventus-milan-probabili-formazioni-3-giornata",
-        "source_name": "Sky Sport Italia",
-        "published_at": "2026-09-05T20:00:00Z",
-        "supports": "home",
-        "reliability_note": "Emittente sportiva principale in italiano, formazioni allineate con Gazzetta/Goal/PianetaMilan; Infobetting conferma 'nessuno squalificato' alle 16:30 del 05/09"
-      },
-      {
-        "claim": "Precedenti bloccati: 4 degli ultimi 7 Juventus-Milan finiti 0-0, comprese le ultime due sfide di campionato della scorsa stagione",
-        "source_url": "https://www.eurosport.it/scommesse/juventus-milan-pronostico-consigli-sulle-scommesse-e-quote",
-        "source_name": "Eurosport Italia",
-        "published_at": "2026-09-05T16:00:00Z",
-        "supports": "draw",
-        "reliability_note": "Testata major con storico H2H verificabile"
-      },
-      {
-        "claim": "Quote di mercato favoriscono chiaramente la Juventus in casa (bwin: 'bianconeri favoriti, occhio a Kolo Muani'), coerente con l'allineamento del ranking",
-        "source_url": "https://www.bwin.it/it/news/calcio/quote-juventus-milan-scommesse-pronostico-6-9-2026",
-        "source_name": "bwin.it",
-        "published_at": "2026-09-05T12:00:00Z",
-        "supports": "home",
-        "reliability_note": "Bookmaker per il solo confronto del prezzo relativo; usato come sanity check di coerenza, non come prova autonoma"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Meteo di Torino per la sera del 6/9 non verificato da una previsione puntuale affidabile (ricerche meteo hanno restituito previsioni di settimane diverse); nessuna segnalazione di maltempo materiale nelle anteprime locali — impatto ritenuto non materiale, resta incertezza residua",
-      "Le formazioni al momento della ricerca sono 'probabili' (conferme ufficiali attese ~1h prima del calcio d'inizio); ultimi ballottaggi Juve (Kelly-Lucumí, Boga-Alajbegović) e Milan (Moreira-Chukwueze, Estupiñán-Bartesaghi) possono modificare l'assetto ma non il quadro d'insieme"
-    ],
-    "contrary_case": "La Juventus è decimata: senza Yildiz, Thuram, Cabal, Ekhator e con McKennie/Cambiaso in dubbio, attacco e centro ridimensionati; gli ultimi due campionato Juventus-Milan sono finiti 0-0 e il Milan ha l'attacco più produttivo (4 gol) con Ramos e Rabiot in condizione — il pareggio a reti bianche resta lo scenario contrario più plausibile",
-    "summary": "Big match di punta a quota 6: Juventus favorita in casa per difesa impenetrabile (0 gol subiti), mercato allineato; ma emergenza infortuni juventina e H2H ricco di 0-0 frenano la confidenza. Ranking home>draw>away, confidenza media. Nessuna squalifica, Milan senza Leão e Giménez.",
-    "id": "daily-20260906T000458Z-m014-t2-13b8a29f765e",
-    "case_id": "daily-20260906T000458Z-m014-t2-13b8a29f765e",
-    "cutoff_at": "2026-09-06T16:50:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-06T16:47:05.162885Z",
-    "case_hash": "sha256:ab4c897491d07f7f",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260906T000458Z-m019-t2-f0932ac7f3b2": {
-    "market_id": "3868710",
-    "researched_at": "2026-09-07T17:38:00Z",
-    "ranking": [
-      "away",
-      "home",
-      "draw"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Elche 无胜开局：3 轮仅 1 分（1 平 2 负，含 0-5 负巴萨、2-3 负 Racing Santander），3 轮丢 9 球，排名第 19；对 Racing 一役 60% 控球、18 次射门仅 1.03 xG，防守端持续脆弱",
-        "source_url": "https://www.mightytips.com/football-predictions/elche-vs-real-sociedad-prediction-07-09-2026",
-        "source_name": "MightyTips (aggregating league results)",
-        "published_at": "2026-09-06T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "聚合预览，赛果与积分数据与 WhoScored/FOX 一致，可交叉验证"
-      },
-      {
-        "claim": "Real Sociedad 近期状态更稳：近两轮 2-1 胜 Espanyol、0-0 平 Celta（4 分，第 14），上季交锋 3-1 胜 Elche；主帅 Matarazzo 停赛复出回归指挥",
-        "source_url": "https://sports.yahoo.com/articles/preview-elche-cf-vs-real-193500811.html",
-        "source_name": "Yahoo Sports / Zerozero preview",
-        "published_at": "2026-09-06T19:35:00Z",
-        "supports": "away",
-        "reliability_note": "主流媒体预览，比分/积分与 Sportsgambler、FOX 一致"
-      },
-      {
-        "claim": "Elche T-2 伤病与阵容动荡：Yago Santiago（膝伤）确定缺阵；Adam Boayar（肌肉伤）刚恢复合练存疑；Thomas Lemar（新援，原因未明）存疑；Fer Niño 周中训练退场存疑；主力中卫 Affengruber 转会窗关闭前售予 Fulham（约 €12M），后防需重组；FútbolFantasy 标注主帅 Anselmi「Sin rotaciones」但队伍有 4 名压哨新援待融入",
-        "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/elche-vs-real-sociedad-pronostico-cuotas-y-alineaciones-posibles-laliga",
-        "source_name": "Mundo Deportivo",
-        "published_at": "2026-09-06T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "西班牙主流体育媒体本地源，伤停与转会细节具体且与他源一致"
-      },
-      {
-        "claim": "Real Sociedad 伤情有限：Odriozola（十字韧带，长期）与 Pablo Marín（肌肉伤）缺阵；Jon Pacheco 已回归大名单（22 人名单公布，1 人待裁）；FútbolFantasy 官方名单含 Remiro/Zubeldia/Oyarzabal/Kubo/Sučić/Sadiq 等主力；预计 4-2-3-1，Oyarzabal（2 助攻）领衔进攻",
-        "source_url": "https://www.futbolfantasy.com/partidos/22455-elche-real-sociedad",
-        "source_name": "FútbolFantasy（赛程/名单页，含官方 convocatoria）",
-        "published_at": "2026-09-07T15:00:00Z",
-        "supports": "away",
-        "reliability_note": "西班牙本地权威名单/伤停跟踪站，名单级数据可信度高"
-      },
-      {
-        "claim": "博彩市场方向：主流报价 home≈3.09 / draw≈3.50 / away≈2.46，与 Polymarket away 0.46-0.47 明显领先一致；多家预览推荐 X2（客队不败）双选",
-        "source_url": "https://thefootballfaithful.com/elche-vs-real-sociedad-prediction-betting-tips-07-09-2026",
-        "source_name": "The Football Faithful",
-        "published_at": "2026-09-06T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "独立预览站，赔率记录带时间戳，与 MightyTips/Parimatch 报价一致"
-      },
-      {
-        "claim": "场地条件：Estadio Martínez Valero 周一晚约 28°C（西班牙 9 月初夜间偏热），无极端天气；无欧战行程，双方均正常备战，旅行因素不重大",
-        "source_url": "https://www.futbolfantasy.com/partidos/22455-elche-real-sociedad",
-        "source_name": "FútbolFantasy（比赛页场地/天气信息）",
-        "published_at": "2026-09-07T15:00:00Z",
-        "supports": "away",
-        "reliability_note": "场地级天气数据，仅作背景，无重大影响"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "官方首发要到开赛前约 1 小时才公布，T-2 时点各方均为预测阵容（多家自标 low confidence），Elche 5-4-1/4-4-2 与 Real Sociedad 锋线人选（Sadiq/Óskarsson/Guedes）仍有变数",
-      "Matarazzo 周四对 Celta 后可能轮换（FútbolFantasy 标注「Rotaciones」），幅度未确认",
-      "Elche 压哨 4 新援（含 Lemar）融入度未知，主队方向尾部风险难量化"
-    ],
-    "contrary_case": "Elche 上季 81% 积分来自主场，主场韧性历来强；Real Sociedad 客场战绩一般（近 5 个客场联赛仅 1 胜），且周中多赛一场（周四 vs Celta）休息少一天；若 Fer Niño 伤愈首发 + 新援即插即用，主队有爆冷拿分空间（市场 home 0.26-0.27 亦非可忽略）",
-    "summary": "T-2 复核维持客队优势判断：Elche 开局 3 轮 1 分丢 9 球、主力中卫转会离队、多名前锋伤疑、4 名压哨新援待磨合；Real Sociedad 状态回升（近两轮 4 分）、伤停影响有限（Odriozola/Marín 非主力轮换核心）、主帅解禁复出。排名 away > home > draw 与市场价格（away 0.46-0.47）一致，但双方首发均未官宣且客队存在轮换可能，confidence 定为 medium 而非 high。",
-    "id": "daily-20260906T000458Z-m019-t2-f0932ac7f3b2",
-    "case_id": "daily-20260906T000458Z-m019-t2-f0932ac7f3b2",
-    "cutoff_at": "2026-09-07T17:38:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-07T17:31:01.771974Z",
-    "case_hash": "sha256:fef24b869504e258",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260908T000601Z-m001": {
-    "market_id": "3977532",
-    "researched_at": "2026-09-08T00:12:30Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Barcelona opened the 2026-27 La Liga season with four straight wins: 5-0 at Elche, 2-0 vs Athletic Club, 5-2 vs Rayo Vallecano, 5-0 at Valencia — 17 goals scored, 2 conceded.",
-        "source_url": "https://www.espn.com/soccer/team/results/_/id/83/barcelona",
-        "source_name": "ESPN Barcelona Results",
-        "published_at": "2026-09-07T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Official results listing; high reliability."
-      },
-      {
-        "claim": "Feyenoord's 2026-27 Eredivisie start under Giovanni van Bronckhorst: 1-0 win at Sparta Rotterdam, 2-2 vs Go Ahead Eagles, 5-2 win at Cambuur, 2-2 vs ADO Den Haag — unbeaten (2W-2D) but defensively leaky, conceding in 3 of 4 league matches.",
-        "source_url": "https://www.fotmob.com/teams/10235/overview/feyenoord",
-        "source_name": "FotMob Feyenoord overview",
-        "published_at": "2026-09-01T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Aggregated fixture data; moderate-high reliability."
-      },
-      {
-        "claim": "Barcelona will be without Eric Garcia (suspended for the UCL opener per UEFA Article 63.01), Gavi (knee), Frenkie de Jong (MCL), and Roony Bardghji (ACL).",
-        "source_url": "https://sports.yahoo.com/articles/key-barcelona-defender-set-miss-125500702.html",
-        "source_name": "Yahoo Sports / Mundo Deportivo; The Athletic injury report",
-        "published_at": "2026-09-07T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Club-affiliated media report; moderate reliability. Absences weaken Barcelona's midfield/defensive depth but the attacking core (Lamine Yamal, Raphinha) remains intact."
-      },
-      {
-        "claim": "Feyenoord travel without defender Gernot Trauner (knee) and midfielder Quinten Timber (foot), weakening their defensive spine and midfield ball-winning for a Camp Nou away fixture.",
-        "source_url": "https://www.nytimes.com/athletic/football/game/barcelona-vs-feyenoord/BAcmgZeAn744sQmZ",
-        "source_name": "The Athletic match injury report",
-        "published_at": "2026-09-07T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Reputable outlet injury listing; moderate-high reliability."
-      },
-      {
-        "claim": "Match is the 2026-27 UEFA Champions League league-phase opener at Spotify Camp Nou, Barcelona, on 2026-09-09 16:45 GMT; Hansi Flick's Barcelona are reigning back-to-back La Liga champions with a high-tempo front-foot style under Flick.",
-        "source_url": "https://www.goal.com/en/news/barcelona-feyenoord-uefa-champions-league-preview/bltf11a2a24731207fc",
-        "source_name": "Goal.com match preview",
-        "published_at": "2026-09-07T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Mainstream preview; moderate reliability."
-      },
-      {
-        "claim": "Feyenoord's attacking threats (Ayase Ueda 3 goals, Gjivai Zechiel 3 goals, Anis Hadj Moussa) give them genuine counter-attacking quality; they scored 10 goals in 4 league games and beat Atalanta 2-1 in a pre-season friendly.",
-        "source_url": "https://www.fotmob.com/teams/10235/overview/feyenoord",
-        "source_name": "FotMob Feyenoord overview",
-        "published_at": "2026-09-01T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Aggregated stats; moderate-high reliability. Friendly result is low-signal."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "No confirmed starting XIs available at research time; Barcelona's defensive absences (Eric Garcia suspended, plus injuries) could alter the back line.",
-      "Feyenoord's early-season Eredivisie sample is only 4 matches, two of which were draws against mid-table opposition.",
-      "No recent competitive head-to-head between these clubs in the modern era; historical H2H is not decision-relevant.",
-      "Research conducted without any market price visibility per market-blind contract; probabilities are fundamentals-only."
-    ],
-    "contrary_case": "Feyenoord are unbeaten this season with a potent attack (10 goals in 4 Eredivisie games) and a coach in van Bronckhorst who knows how to organize underdog European sides. Barcelona's defense is materially weakened: Eric Garcia suspended, plus Gavi and Frenkie de Jong out, stripping midfield control and defensive cover. Barcelona's high line under Flick is vulnerable to pace in transition — exactly the profile of Ueda and Hadj Moussa. If Feyenoord score first and force Barcelona to chase, a draw or even an away upset is live; Barcelona also have a history of slow starts in early-season European fixtures after international breaks.",
-    "summary": "UCL league-phase opener at Camp Nou. Barcelona arrive in scintillating domestic form (4 wins, 17:2 goal difference) with a clear individual-quality edge and home advantage, but miss Eric Garcia (suspended), Gavi, and Frenkie de Jong. Feyenoord are unbeaten but defensively porous (2W-2D, goals conceded in 3 of 4) and travel without Trauner and Timber. Fundamentals point to a comfortable Barcelona win in a high-tempo game, with the draw the main alternative if Feyenoord's counter-attack exploits Barcelona's depleted back line. Forecast: home 0.72 / draw 0.17 / away 0.11, medium confidence, no vetoes.",
-    "id": "daily-20260908T000601Z-m001",
-    "case_id": "daily-20260908T000601Z-m001",
-    "cutoff_at": "2026-09-08T00:12:30+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-08T00:22:55.448661Z",
-    "case_hash": "sha256:5488d5333a3a5e89",
-    "template_version": "1",
-    "status": "PENDING"
-  },
   "daily-20260908T000601Z-m002": {
     "market_id": "3977536",
     "researched_at": "2026-09-08T00:13:30Z",
@@ -450,6 +83,412 @@
     "phase": "T24",
     "created_at": "2026-09-08T00:22:55.448661Z",
     "case_hash": "sha256:505a18b56e97a8ab",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260908T000601Z-m003": {
+    "market_id": "3977549",
+    "researched_at": "2026-09-08T00:20:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Liverpool beat Ipswich Town 2-0 away on 2026-09-04 in the Premier League and have scored in 40 consecutive Premier League fixtures, the second-longest streak in division history, indicating a reliably productive attack under new manager Andoni Iraola.",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/364/liverpool",
+        "source_name": "ESPN Liverpool Results",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Official match results; high reliability."
+      },
+      {
+        "claim": "Liverpool's all-competitions form line reads W D D W D L, indicating a strong but not dominant start with some dropped points, consistent with a side still integrating a new manager and new signings (Isak, Wirtz).",
+        "source_url": "https://www.sportsmole.co.uk/football/champions-league/liverpool-vs-atletico-madrid_game_257442.html",
+        "source_name": "Sportsmole Match Guide",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": null,
+        "reliability_note": "Aggregated form guide; moderate reliability."
+      },
+      {
+        "claim": "Atletico Madrid won 3-1 away at Sevilla on the weekend before this match, with Alex Baena scoring twice and Ademola Lookman also scoring, moving provisionally top of La Liga; however Simeone noted the side lost energy in the second half as Sevilla's pressure grew.",
+        "source_url": "https://sports.yahoo.com/articles/baena-brace-fires-atl-tico-160000059.html",
+        "source_name": "Yahoo Sports / MARCA report",
+        "published_at": "2026-09-06T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Match report based on MARCA live coverage; high reliability for the result, moderate for tactical interpretation."
+      },
+      {
+        "claim": "Atletico are projected to line up in Simeone's 4-4-2 with Alex Baena and Ademola Lookman as a front two and no recognized striker, reflecting an unsettled center-forward situation that has persisted all season.",
+        "source_url": "https://www.rotowire.com/soccer/article/liverpool-vs-atletico-madrid-prediction-predicted-lineups-team-news-132749",
+        "source_name": "RotoWire Match Preview",
+        "published_at": "2026-09-06T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Projected lineups from a preview analyst; moderate reliability, lineups not confirmed."
+      },
+      {
+        "claim": "Head-to-head: Liverpool and Atletico Madrid have met 11 times since 2008 with 4 wins each and 3 draws; at Anfield Liverpool hold 3 wins to Atletico's 2 with 1 draw, including Liverpool wins in the 2021 UCL group stage (2-0 home, 3-2 away) but also a 2-3 Atletico win at Anfield in the 2020 UCL round of 16.",
+        "source_url": "https://www.aiscore.com/head-to-head/soccer-atletico-madrid-vs-liverpool",
+        "source_name": "AiScore Head-to-Head",
+        "published_at": null,
+        "supports": null,
+        "reliability_note": "Historical record; high reliability for past results, limited predictive weight given squad and manager changes."
+      },
+      {
+        "claim": "An independent data-analysis model estimates the 1X2 distribution at roughly Liverpool 46.6%, Draw 24.4%, Atletico Madrid 29.0%, with the most likely scorelines 2-1, 1-0, 2-0 (Liverpool) and 1-1 (draw), indicating a moderate home favorite rather than a runaway one.",
+        "source_url": "https://www.sportsmole.co.uk/football/champions-league/liverpool-vs-atletico-madrid_game_257442.html",
+        "source_name": "Sportsmole Data Analysis",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Proprietary statistical model output; moderate reliability, used as a cross-check rather than a primary input."
+      },
+      {
+        "claim": "Liverpool are without long-term absentees Hugo Ekitike, Giovanni Leoni and Conor Bradley, all expected to be out for an extended period, reducing depth in attack and defense.",
+        "source_url": "https://sports.yahoo.com/articles/fantastic-news-liverpool-expect-surprise-114000964.html",
+        "source_name": "Yahoo Sports (The Times report)",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Injury reporting citing The Times; moderate-to-high reliability."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "No access to decision-time market prices or bookmaker odds (market-blind contract); probabilities are model-and-form based only.",
+      "Liverpool are in a managerial transition season under Andoni Iraola; this is his first European home match, adding tactical uncertainty not fully captured by recent domestic form.",
+      "Atletico Madrid's center-forward situation is unsettled (Baena/Lookman as a front two, no recognized striker), making their attacking output less predictable.",
+      "Liverpool have three long-term injury absentees (Ekitike, Leoni, Bradley); squad depth at center-back and striker is reduced.",
+      "Early-season sample sizes are small (3-4 league matches for both clubs), so form signals are noisy."
+    ],
+    "contrary_case": "The case against a Liverpool home win is real: Atletico Madrid arrive provisionally top of La Liga after a 3-1 away win at Sevilla with Baena and Lookman in strong form, and Simeone's 4-4-2 low-block-plus-transition structure has historically frustrated Liverpool — Atletico won 2-3 at Anfield in the 2020 UCL knockout and the all-time H2H is dead even at 4-4-3. Liverpool are in their first European home match under a new manager (Iraola), are missing three long-term injured players, and their early-season form (W D D W D L) shows dropped points and defensive wobble. If Atletico keep the game low-scoring and tight into the final half hour, a draw or a smash-and-grab away win is well within range; the away and draw tails here are fatter than a typical home-favorite spot.",
+    "summary": "Liverpool host Atletico Madrid at Anfield in the 2026-09-09 Champions League league-phase opener. Liverpool, in their first European night under Andoni Iraola, bring a reliably scoring attack (40 straight PL games with a goal, 2-0 win at Ipswich) and home edge, tempered by three long-term injuries and a mixed early form line. Atletico arrive provisionally top of La Liga after a 3-1 win at Sevilla but with an unsettled striker situation (Baena/Lookman front two) and a historically even H2H at Anfield. I assess Liverpool as a moderate home favorite: home 0.48 / draw 0.26 / away 0.26, medium confidence, no vetoes. The ranking is home > draw = away (draw and away close), with the main risk being a Simeone-style low-scoring containment game.",
+    "id": "daily-20260908T000601Z-m003",
+    "case_id": "daily-20260908T000601Z-m003",
+    "cutoff_at": "2026-09-08T00:20:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-08T00:22:55.448661Z",
+    "case_hash": "sha256:59a8aeab5632de64",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260908T000601Z-m005": {
+    "market_id": "3977546",
+    "researched_at": "2026-09-08T00:17:30Z",
+    "ranking": [
+      "away",
+      "home",
+      "draw"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Napoli have multiple key absences: Alessandro Buongiorno and Luca Marianucci (knee), Scott McTominay (abdomen/heart) and Giovane are all ruled out, thinning Napoli's defense and holding midfield.",
+        "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-napoli-vs-arsenal-09-09-26-champions-league",
+        "source_name": "Squawka match preview",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Consistent across multiple independent previews (Squawka, tips.gg, starting11)."
+      },
+      {
+        "claim": "Arsenal are also missing defenders William Saliba (back), Jurrien Timber (ankle/groin) and Cristhian Mosquera (strain), plus Gabriel Jesus, but retain a deeper attacking squad (Saka, Odegaard, Havertz, Rice).",
+        "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/injuries-and-suspensions/mosquera-timber-latest-arsenal-injury-suspension-list-vs-napoli_604606.html",
+        "source_name": "Sports Mole Arsenal injury list",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "Arsenal absences are concentrated in defense, which tempers but does not erase their edge given Napoli's own defensive losses."
+      },
+      {
+        "claim": "Arsenal are defending Premier League champions and opened 2026-27 strongly: 3-0 vs Coventry, 1-0 at Aston Villa, 2-1 vs Chelsea, plus a 3-0 Community Shield win over Manchester City.",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/359/arsenal",
+        "source_name": "ESPN Arsenal results",
+        "published_at": "2026-09-06T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Official results; Arsenal in strong early-season form and were 2025-26 UCL beaten finalists."
+      },
+      {
+        "claim": "Napoli threw away a 2-0 lead to lose 3-2 at Inter on 2026-09-05 (Politano, Hojlund scored; Lautaro brace + Thuram completed Inter's comeback), leaving Napoli on 3 points from 3 Serie A games.",
+        "source_url": "https://www.espn.com/soccer/report/_/gameId/401874937",
+        "source_name": "ESPN Inter vs Napoli report",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Collapse raises questions about Napoli's game management, though the attacking output (2 goals at San Siro) shows they remain dangerous."
+      },
+      {
+        "claim": "The match is at Stadio Diego Armando Maradona, a strong home venue, and Napoli's attack (Hojlund, Politano, De Bruyne, Neres) is largely intact even with defensive absences.",
+        "source_url": "https://www.uefa.com/uefachampionsleague/match/2049563--napoli-vs-arsenal",
+        "source_name": "UEFA match page",
+        "published_at": "2026-09-08T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Home advantage and Napoli's retained attacking quality keep the home/draw outcomes live."
+      },
+      {
+        "claim": "Arsenal have won 3 of the last 4 meetings between the sides; the teams last met in the 2018-19 Europa League.",
+        "source_url": "https://starting11.com/fixtures/napoli-vs-arsenal",
+        "source_name": "starting11 head-to-head note",
+        "published_at": "2026-09-08T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "H2H is dated (2019) and of limited predictive weight given squad turnover."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Market-blind: no decision-time price, bookmaker odds, or q/bid/ask was visible to the producer; probabilities are model estimates only.",
+      "Early-season sample (3 Serie A / 3 PL rounds) limits the reliability of current-form signals.",
+      "Arsenal's exact back-line availability (Saliba back, Timber ankle/groin, Mosquera strain) was not fully confirmed at research time; a full-strength Arsenal defense would push the away probability higher.",
+      "Napoli's new-manager (Allegri) tactical identity is still settling after a 2-0 lead was lost 3-2 to Inter, introducing variance."
+    ],
+    "contrary_case": "Napoli at the Maradona with an intact attack (Hojlund, Politano, De Bruyne) can absolutely hurt an Arsenal side missing Saliba, Timber and Mosquera in defense. Napoli led Inter 2-0 at San Siro four days earlier, showing real attacking ceiling, and Arsenal's own defensive absences plus a raucous home crowd make a Napoli win or a draw entirely plausible; the away favorite case rests on squad-depth and form signals that are only three games old.",
+    "summary": "Arsenal (away) are the stronger side on current form and squad depth: defending PL champions, perfect league start, and a 2025-26 UCL final run, facing a Napoli side missing Buongiorno, Marianucci, McTominay and Giovane and coming off a 3-2 collapse at Inter. Arsenal's own defensive absences (Saliba, Timber, Mosquera) and the Maradona home factor keep this from being one-sided. Market-blind 1X2 estimate: home 0.27 / draw 0.26 / away 0.47, medium confidence, no vetoes.",
+    "id": "daily-20260908T000601Z-m005",
+    "case_id": "daily-20260908T000601Z-m005",
+    "cutoff_at": "2026-09-08T00:17:30+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-08T00:22:55.448661Z",
+    "case_hash": "sha256:9931c9cfc9ff6a2f",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260908T000601Z-m006": {
+    "market_id": "3977543",
+    "researched_at": "2026-09-08T00:22:30Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Match is UEFA Champions League League Stage Round 1, Sporting CP vs Galatasaray at Estádio José Alvalade, Lisbon, Wednesday 2026-09-09 19:00 UTC; referee Espen Eskås.",
+        "source_url": "https://www.premierleague.com/es/match/2685378/sporting-cp-vs-galatasaray",
+        "source_name": "UEFA / premierleague.com match centre",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": null,
+        "reliability_note": "Official competition match page; fixture/venue/highly reliable."
+      },
+      {
+        "claim": "UEFA predicted lineups (Matchday 1 team news, published 2026-09-07): Sporting CP out — Nuno Santos (muscular), João Simões (foot); doubtful — Ba (knock). Possible XI: Rui Silva; Fresneda, Gonçalo Inácio, Debast, Araújo; Doumbia, Sergi Altimira; Catamo, Zalazar, Flávio Gonçalves; Suárez.",
+        "source_url": "https://www.uefa.com/uefachampionsleague/news/02a9-2188cf675017-df8325ec95c3-1000--champions-league-predicted-line-ups-matchday-1-team-news-",
+        "source_name": "UEFA.com predicted line-ups Matchday 1",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "UEFA editorial team-news piece; predicted (not confirmed) XIs, but injury/doubt designations are reliable."
+      },
+      {
+        "claim": "Luis Suárez has contributed 7 goals and 2 assists across his last five games for Sporting CP in all competitions; scored in the 60th minute of the 2026-08-22 Primeira Liga win over Alverca.",
+        "source_url": "https://www.bbc.com/sport/football/live/cr5ywelj3d64t",
+        "source_name": "FotMob (via Facebook post) + BBC live text Sporting CP vs Alverca",
+        "published_at": "2026-08-22T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "BBC live text is primary-reliable for the Alverca goal; the 7G/2A aggregate comes from FotMob social, directionally reliable but not official."
+      },
+      {
+        "claim": "Victor Osimhen scored twice to rescue Galatasaray from an opening-day home defeat, a 2-2 draw vs newly promoted Çorum FK in the 2026/27 Süper Lig opener — attacking threat elite, but defensive vulnerability vs a debutant top-flight side.",
+        "source_url": "https://www.legit.ng/sports/football/1725203-victor-osimhen-scored-goal-202627-super-lig-season-corum-fk",
+        "source_name": "Legit.ng match report",
+        "published_at": "2026-08-10T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Secondary Nigerian sports outlet; scoreline and Osimhen brace corroborated by multiple highlight sources."
+      },
+      {
+        "claim": "Galatasaray early-season Süper Lig form is mixed (pattern D/W/W across first three league games per Sports Mole preview); Davinson Sánchez is a card/fitness doubt needing management; Osimhen, Gabriel Sara and Yunus Akgün all expected to feature; Rafael Leão is unavailable (injury).",
+        "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-sporting-cp-vs-galatasaray-09-09-26-champions-league",
+        "source_name": "Sports Mole Galatasaray preview + Squawka match preview + FotMob match page",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": null,
+        "reliability_note": "Squawka/FotMob previews are editorially reliable for availability; form pattern from Sports Mole is a small early-season sample."
+      },
+      {
+        "claim": "Squawka tactical framing: Sporting lean on Suárez's finishing and Araújo's chance creation at home; Galatasaray travel with Osimhen's shot volume and Sara's passing range — a contrast that supports both a home edge and a live draw/away-threat tail.",
+        "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-sporting-cp-vs-galatasaray-09-09-26-champions-league",
+        "source_name": "Squawka match preview",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Analytical editorial; useful for structure, not a primary data source."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "No league-phase UCL form exists yet for either side (Round 1); assessment leans on domestic early-season form and squad news.",
+      "No meaningful recent head-to-head sample between Sporting CP and Galatasaray.",
+      "Galatasaray defensive line availability (Davinson Sánchez card-doubt) could shift the away/draw balance late.",
+      "Producer is market-blind by contract; no decision-time price, bookmaker odds, or market leader was consulted or inferred."
+    ],
+    "contrary_case": "Galatasaray's attacking ceiling is genuinely high: Osimhen is already scoring (brace on opening day), Gabriel Sara and Yunus Akgün supply creation, and Sporting are without Nuno Santos and João Simões with Ba doubtful — a depleted wide/depth profile that a front line of Osimhen/Sané/Akgün can exploit. Sporting's early domestic form has come against mid/lower-table Primeira Liga opposition, and they have no UCL league-phase rhythm yet; if Galatasaray's defense holds shape away from home, an away win or a score-draw (both teams' attacking profiles point to goals) is a realistic outcome, making the draw and away legs materially more probable than a confident home-favorite read would imply.",
+    "summary": "Market-blind T-24 read on Sporting CP vs Galatasaray (UCL League Stage R1, José Alvalade, 2026-09-09 19:00 UTC). Sporting are the rightful home favorite: Suárez is in excellent early-season scoring form, the squad core (Inácio, Catamo, Araújo, Zalazar) is intact, and home European nights at Alvalade are a real edge — but they miss Nuno Santos and João Simões. Galatasaray bring elite attacking threat via Osimhen (already 2 goals this season) with Sara/Akgün support, but showed defensive fragility in a 2-2 home draw with newly promoted Çorum FK and carry a Davinson Sánchez doubt plus Rafael Leão's absence. Forecast: home 0.50 / draw 0.26 / away 0.24, medium confidence, no vetoes. Ranking is derived deterministically by the validator; no market price was seen or inferred.",
+    "id": "daily-20260908T000601Z-m006",
+    "case_id": "daily-20260908T000601Z-m006",
+    "cutoff_at": "2026-09-08T00:22:30+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-08T00:22:55.448661Z",
+    "case_hash": "sha256:b7307dce3373908c",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "edge-sized-v2:20260908T000601Z:3977532": {
+    "market_id": "3977532",
+    "researched_at": "2026-09-08T00:12:30Z",
+    "forecast_probabilities": {
+      "home": "0.72",
+      "draw": "0.17",
+      "away": "0.11"
+    },
+    "confidence": "medium",
+    "evidence": [
+      {
+        "claim": "Barcelona opened the 2026-27 La Liga season with four straight wins: 5-0 at Elche, 2-0 vs Athletic Club, 5-2 vs Rayo Vallecano, 5-0 at Valencia — 17 goals scored, 2 conceded.",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/83/barcelona",
+        "source_name": "ESPN Barcelona Results",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Official results listing; high reliability."
+      },
+      {
+        "claim": "Feyenoord's 2026-27 Eredivisie start under Giovanni van Bronckhorst: 1-0 win at Sparta Rotterdam, 2-2 vs Go Ahead Eagles, 5-2 win at Cambuur, 2-2 vs ADO Den Haag — unbeaten (2W-2D) but defensively leaky, conceding in 3 of 4 league matches.",
+        "source_url": "https://www.fotmob.com/teams/10235/overview/feyenoord",
+        "source_name": "FotMob Feyenoord overview",
+        "published_at": "2026-09-01T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Aggregated fixture data; moderate-high reliability."
+      },
+      {
+        "claim": "Barcelona will be without Eric Garcia (suspended for the UCL opener per UEFA Article 63.01), Gavi (knee), Frenkie de Jong (MCL), and Roony Bardghji (ACL).",
+        "source_url": "https://sports.yahoo.com/articles/key-barcelona-defender-set-miss-125500702.html",
+        "source_name": "Yahoo Sports / Mundo Deportivo; The Athletic injury report",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": null,
+        "reliability_note": "Club-affiliated media report; moderate reliability. Absences weaken Barcelona's midfield/defensive depth but the attacking core (Lamine Yamal, Raphinha) remains intact."
+      },
+      {
+        "claim": "Feyenoord travel without defender Gernot Trauner (knee) and midfielder Quinten Timber (foot), weakening their defensive spine and midfield ball-winning for a Camp Nou away fixture.",
+        "source_url": "https://www.nytimes.com/athletic/football/game/barcelona-vs-feyenoord/BAcmgZeAn744sQmZ",
+        "source_name": "The Athletic match injury report",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Reputable outlet injury listing; moderate-high reliability."
+      },
+      {
+        "claim": "Match is the 2026-27 UEFA Champions League league-phase opener at Spotify Camp Nou, Barcelona, on 2026-09-09 16:45 GMT; Hansi Flick's Barcelona are reigning back-to-back La Liga champions with a high-tempo front-foot style under Flick.",
+        "source_url": "https://www.goal.com/en/news/barcelona-feyenoord-uefa-champions-league-preview/bltf11a2a24731207fc",
+        "source_name": "Goal.com match preview",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Mainstream preview; moderate reliability."
+      },
+      {
+        "claim": "Feyenoord's attacking threats (Ayase Ueda 3 goals, Gjivai Zechiel 3 goals, Anis Hadj Moussa) give them genuine counter-attacking quality; they scored 10 goals in 4 league games and beat Atalanta 2-1 in a pre-season friendly.",
+        "source_url": "https://www.fotmob.com/teams/10235/overview/feyenoord",
+        "source_name": "FotMob Feyenoord overview",
+        "published_at": "2026-09-01T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Aggregated stats; moderate-high reliability. Friendly result is low-signal."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "No confirmed starting XIs available at research time; Barcelona's defensive absences (Eric Garcia suspended, plus injuries) could alter the back line.",
+      "Feyenoord's early-season Eredivisie sample is only 4 matches, two of which were draws against mid-table opposition.",
+      "No recent competitive head-to-head between these clubs in the modern era; historical H2H is not decision-relevant.",
+      "Research conducted without any market price visibility per market-blind contract; probabilities are fundamentals-only."
+    ],
+    "contrary_case": "Feyenoord are unbeaten this season with a potent attack (10 goals in 4 Eredivisie games) and a coach in van Bronckhorst who knows how to organize underdog European sides. Barcelona's defense is materially weakened: Eric Garcia suspended, plus Gavi and Frenkie de Jong out, stripping midfield control and defensive cover. Barcelona's high line under Flick is vulnerable to pace in transition — exactly the profile of Ueda and Hadj Moussa. If Feyenoord score first and force Barcelona to chase, a draw or even an away upset is live; Barcelona also have a history of slow starts in early-season European fixtures after international breaks.",
+    "summary": "UCL league-phase opener at Camp Nou. Barcelona arrive in scintillating domestic form (4 wins, 17:2 goal difference) with a clear individual-quality edge and home advantage, but miss Eric Garcia (suspended), Gavi, and Frenkie de Jong. Feyenoord are unbeaten but defensively porous (2W-2D, goals conceded in 3 of 4) and travel without Trauner and Timber. Fundamentals point to a comfortable Barcelona win in a high-tempo game, with the draw the main alternative if Feyenoord's counter-attack exploits Barcelona's depleted back line. Forecast: home 0.72 / draw 0.17 / away 0.11, medium confidence, no vetoes.",
+    "id": "edge-sized-v2:20260908T000601Z:3977532",
+    "case_id": "edge-sized-v2:20260908T000601Z:3977532",
+    "cutoff_at": "2026-09-08T00:12:30+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-08T00:22:55.448661Z",
+    "case_hash": "sha256:e1fa32fa181cd24b",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "edge-sized-v2:20260908T000601Z:3977536": {
+    "market_id": "3977536",
+    "researched_at": "2026-09-08T00:13:30Z",
+    "forecast_probabilities": {
+      "home": "0.58",
+      "draw": "0.23",
+      "away": "0.19"
+    },
+    "confidence": "medium",
+    "evidence": [
+      {
+        "claim": "Stuttgart are strong favourites at home; prediction models and market consensus point to a home win (indicative home odd ~1.26), reflecting Stuttgart's superior squad quality and home pedigree against lower-ranked opposition.",
+        "source_url": "https://www.transfermarkt.com/betting/tips/vfb-stuttgart-vs-viking-fk-prediction-09-09-2026",
+        "source_name": "Transfermarkt betting tips",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Aggregator preview; indicative odds referenced for context only, not used as decision-time price."
+      },
+      {
+        "claim": "Sports Mole's model gives Stuttgart ~44.75% to win, draw ~23.29%, Viking ~31.93%, with BTTS ~59% and Over 2.5 ~59%; most likely scorelines 2-1, 1-0, 2-0 for Stuttgart.",
+        "source_url": "https://www.sportsmole.co.uk/football/champions-league/stuttgart-vs-viking-fk_game_257435.html",
+        "source_name": "Sports Mole match guide",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Statistical model output; away probability appears elevated relative to squad-quality gap."
+      },
+      {
+        "claim": "Stuttgart beat 1. FC Köln 4-1 at home in their first home match of the season (El Khannouss, Prömel, Demirovic, Vagnoman scored), after a 1-5 opening loss at Bayern Munich; they finished 4th in the 2025/26 Bundesliga and reached the Europa League last 16.",
+        "source_url": "https://www.vfb.de/en",
+        "source_name": "VfB Stuttgart official site / Bundesliga season preview",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Club official site for the Köln result; Bundesliga.com preview for season context."
+      },
+      {
+        "claim": "Stuttgart have multiple absentees: Nikolas Nartey suspended; Tiago Tomás, Luca Jaquez, Jeremy Arevalo, Daniel Seimen, Jamie Diehl injured; Dan-Axel Zagadou doubtful. UEFA predicted XI: Bredlow; Vagnoman, Jeltsch, Chabot, Mittelstädt; Prömel, Stiller; Leweling, Undav, Führich; Pejčinović.",
+        "source_url": "https://www.uefa.com/uefachampionsleague/news/02a9-2188cf675017-df8325ec95c3-1000--champions-league-predicted-line-ups-matchday-1-team-news-",
+        "source_name": "UEFA.com matchday 1 team news",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": null,
+        "reliability_note": "Official UEFA predicted lineups; injury list reduces Stuttgart's depth, especially in attack/defense rotation."
+      },
+      {
+        "claim": "Viking FK qualified for the league phase by beating Dinamo Zagreb 5-3 on aggregate (2-2 away, 3-1 home) in the play-off round, showing they can compete in Europe, including away from home.",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/510/viking-fk",
+        "source_name": "ESPN Viking FK results",
+        "published_at": "2026-08-27T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Official results record; play-off success indicates quality but against Croatian, not German, opposition."
+      },
+      {
+        "claim": "Viking sit 2nd in the 2026 Eliteserien (13W-1D-3L, 40:17 GD+23 after 17 matches) and are unbeaten in their last five across all competitions (W vs Aalesund 2-1, W vs Brodd 3-1 Cup, D at Sandefjord 1-1, plus the Zagreb play-off results).",
+        "source_url": "https://en.wikipedia.org/wiki/2026_Viking_FK_season",
+        "source_name": "Wikipedia 2026 Viking FK season / FotMob",
+        "published_at": "2026-09-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "League table as of mid-August; recent form from FotMob/ESPN. Strong domestic season but at a lower league coefficient."
+      },
+      {
+        "claim": "Viking have defensive doubts: Henrik Falchener (thigh) and Nick D'Agostino potentially unavailable, and they sold Edvin Austbo to West Ham after qualifying.",
+        "source_url": "https://www.thestatszone.com/stuttgart-vs-viking-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-222924",
+        "source_name": "The Stats Zone preview",
+        "published_at": "2026-09-07T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Preview article; Viking's defensive absences weaken them against Stuttgart's attack."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "No decision-time market price visible (market-blind contract); probabilities are model estimates only.",
+      "Stuttgart injury list is significant (Nartey suspended; Tomás, Jaquez, Arevalo, Seimen, Diehl out; Zagadou doubtful) and predicted lineups vary across sources, introducing lineup uncertainty.",
+      "Viking FK are Champions League group-stage newcomers; their true level against top-five-league opposition is untested beyond the Dinamo Zagreb play-off.",
+      "Stuttgart's Bundesliga sample this season is only two matches (1-5 loss at Bayern, 4-1 win vs Köln), a noisy form signal.",
+      "Norwegian Eliteserien is mid-season (matchday ~20), so Viking carry match rhythm but also fixture congestion (Cup Sep 2, league Sep 4, UCL Sep 9)."
+    ],
+    "contrary_case": "Viking FK are in strong form, unbeaten in five across all competitions, and just eliminated Croatian champions Dinamo Zagreb 5-3 on aggregate — including a 2-2 draw in Zagreb, proving they can score away in Europe. They sit 2nd in the Eliteserien with a +23 goal difference and carry full match rhythm from a mid-season schedule, while Stuttgart are only two games into their Bundesliga campaign and were thrashed 1-5 by Bayern. Stuttgart's extensive injury list (Nartey suspended; Tomás, Jaquez, Arevalo, Seimen, Diehl out; Zagadou doubtful) removes significant squad depth, and Viking's front three (Tripić, Moi, Christiansen) have been scoring freely. If Stuttgart's makeshift lineup lacks cohesion or underestimates the Norwegian newcomers, Viking have the momentum and attacking quality to take a draw or even a narrow away win — the Sports Mole model gives Viking ~32%, a non-trivial probability.",
+    "summary": "Stuttgart are clear favourites at the MHPArena: a 4th-placed Bundesliga side with a 4-1 home win over Köln in their last home match, facing Champions League group-stage debutants. Viking, however, arrive with genuine momentum — a 5-3 aggregate play-off win over Dinamo Zagreb and an unbeaten five-match run — and Stuttgart are missing several players through injury and suspension. Weighing Stuttgart's superior squad quality, home advantage, and Viking's defensive doubts (Falchener, D'Agostino) against Viking's form and Stuttgart's absentees, I estimate home 0.58 / draw 0.23 / away 0.19, medium confidence, no vetoes.",
+    "id": "edge-sized-v2:20260908T000601Z:3977536",
+    "case_id": "edge-sized-v2:20260908T000601Z:3977536",
+    "cutoff_at": "2026-09-08T00:13:30+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-08T00:22:55.448661Z",
+    "case_hash": "sha256:9dfcff3010cd9bbc",
     "template_version": "1",
     "status": "PENDING"
   }

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260908T000601Z-m006",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:b1cbf48c8f310fcb68608c2116c8a20f9af5d43daa0ebcaf72d15da876211f10",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-uefa-com-predicted-line-ups-matchday-1",
+    "evidence-2-fotmob-via-facebook-post-bbc-live-text-sporting-cp-vs-alverca",
+    "evidence-3-legit-ng-match-report",
+    "evidence-4-sports-mole-galatasaray-preview-squawka-match-preview-fotmob-match-page"
+  ],
+  "rationale": "The research is internally coherent and market-blind as claimed. Source quality is adequate: fixture/venue from an official match page (evidence-0), team news from UEFA editorial (evidence-1, reliable for injury designations), player-form claims anchored by BBC live text (evidence-2) and a corroborated match report (evidence-3, secondary but scoreline corroborated), availability/form from editorial previews (evidence-4, 5). The home-favorite conclusion (0.50/0.26/0.24, medium confidence) is proportionate to the evidence: Suárez's scoring form and an intact Sporting core versus Galatasaray's demonstrated defensive fragility against a newly promoted side and a Sánchez doubt. The packet honestly acknowledges the contrary case (Osimhen's ceiling, Sporting's wide-depth absences) and its limitations (no UCL league-phase form, no H2H sample, small domestic samples). No fabrication, no market information leakage, no vetoes needed. Minor deductions: evidence-2's aggregate stat (7G/2A) comes from social-media relay rather than an official source, and evidence-3 relies on a secondary outlet — neither is disqualifying since neither is the sole basis for the ranking. Confidence 'medium' is appropriately calibrated. Overall: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9edcf456-f554-4027-ab25-e08ba886a975",
+    "run_id": "9edcf456-f554-4027-ab25-e08ba886a975",
+    "model": "glm-5.2"
+  }
+}

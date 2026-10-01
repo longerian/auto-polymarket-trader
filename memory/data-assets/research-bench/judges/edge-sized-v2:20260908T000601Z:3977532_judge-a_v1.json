@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260908T000601Z:3977532",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:2b76c027393cb57cd060891082dc06eb5812075f406f1c99c9956c78f0520cb1",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-barcelona-results",
+    "evidence-2-yahoo-sports-mundo-deportivo-the-athletic-injury-report",
+    "evidence-3-the-athletic-match-injury-report",
+    "evidence-4-goal-com-match-preview"
+  ],
+  "rationale": "The research is well-structured and internally consistent. Evidence quality is good: primary form data from ESPN (high reliability), injury/availability reporting from The Athletic and Yahoo/Mundo Deportivo (moderate-high), and a mainstream match preview establishing fixture context (competition, venue, date). All evidence is dated at or before the cutoff and is market-blind per the stated limitations. Reasoning is balanced: the home-side case rests on Barcelona's 17:2 domestic form plus Feyenoord's defensive porosity and absences (Trauner, Timber), while the contrary case and limitations sections genuinely engage the countervailing factors (Barcelona's own absences, no confirmed XIs, small 4-match Feyenoord sample, low-signal friendly). The 0.72/0.17/0.11 forecast with medium confidence is a reasonable fundamentals-derived calibration given that evidence, and no vetoes were claimed. Minor deductions: Feyenoord evidence comes from a single aggregator (FotMob), the friendly result is correctly flagged as low-signal, and no head-to-head or competition-specific baseline (e.g., typical UCL home-win rates for elites) was cited — but these are adequacy gaps, not disqualifying flaws. No fabrication, schema, or market-blind violations detected. Label CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:c41a96fa-baa3-4160-9df5-598587fc0626",
+    "run_id": "c41a96fa-baa3-4160-9df5-598587fc0626",
+    "model": "glm-5.2"
+  }
+}

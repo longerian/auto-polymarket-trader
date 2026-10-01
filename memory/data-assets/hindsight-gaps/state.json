@@ -271,17 +271,19 @@
       "date": "2026-09-12",
       "class": "match_variance",
       "note": "drained 2026-09-21 via k3 specialist; promoted attribution consumed; no missing signal"
+    },
+    {
+      "market_id": "4016640",
+      "match": "Le Mans vs Lens",
+      "date": "2026-09-13",
+      "class": "match_variance",
+      "note": "manual rerun 2026-09-30 (a2) via k3 specialist + lifecycle promote; promoted attribution consumed; no missing signal; league label correction suggested (Ligue 1, not Ligue 2)"
     }
   ],
   "pending": [
     {
       "market_id": "4019529",
       "match": "Celta de Vigo vs Málaga",
-      "date": "2026-09-13"
-    },
-    {
-      "market_id": "4016640",
-      "match": "Le Mans vs Lens",
       "date": "2026-09-13"
     },
     {

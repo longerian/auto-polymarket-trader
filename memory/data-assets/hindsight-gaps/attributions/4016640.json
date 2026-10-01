@@ -1,0 +1,63 @@
+{
+  "market_id": "4016640",
+  "match": "Le Mans vs Lens",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Le Mans 2-2 Lens：升班马 Le Mans 上半场 2-0 领先（Bourabaa 32' 头球补射、Calodat 44'），Lens 在半场结束前与下半场开场后 7 分钟内由 Sima (45+2') 和 Ivanović (51') 连扳两球扳平，最终战平。",
+      "post_match_source_url": "https://www.reuters.com/sports/soccer/lille-go-top-lens-rally-draw-2-2-le-mans-2026-09-13/",
+      "post_match_source_name": "Reuters",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-13T17:44:00Z",
+      "reliability_note": "国际通讯社一手赛果报道，与结算事实 score=2-2、winning_outcome=draw 一致；高可靠性。",
+      "observed_match_fact": "final_score 2-2; goals: Bourabaa 32', Calodat 44', Sima 45+2', Ivanović 51'"
+    },
+    {
+      "post_match_claim": "RC Lens 官方赛后报告以《Résilients》（坚韧）为题，确认球队在 0-2 落后情况下于 Le Mans 客场抢回 1 分，避免败局。",
+      "post_match_source_url": "https://www.rclens.fr/fr/compte-rendu-lemansfc-rclens-ligue1-20260913",
+      "post_match_source_name": "rclens.fr (RC Lens 官方官网)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-09-13T19:30:00+02:00",
+      "reliability_note": "参赛俱乐部官方一手 match report，明确标注发布时间 13/09/2026 19:30；最高可靠性。",
+      "observed_match_fact": "Lens 0-2 落后扳为 2-2，第 4 轮仅获 1 分"
+    },
+    {
+      "post_match_claim": "结构化数据显示 Le Mans 占优：控球 52%-48%（Sofascore 口径）/54%-46%（FoxSports 口径），xG 约 2.49 vs 1.24（Sofascore）或 Le Mans 1.82（FoxSports），Le Mans 上半场创造的机会质量显著高于 Lens。",
+      "post_match_source_url": "https://www.sofascore.com/news/le-mans-2-2-rc-lens-en-ligue-1-calodat-shines",
+      "post_match_source_name": "Sofascore News",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-13T22:00:00Z",
+      "reliability_note": "结构化比赛数据提供商赛后分析；xG 两家口径有差异（2.49/1.24 vs 1.82），但方向一致：Le Mans 机会质量占优。交叉验证：https://www.foxsports.com/soccer/ligue1-le-mans-fc-vs-lens-sep-13-2026-game-boxscore-878566（控球 54-46、射门 9-13、射正 4-6、xG 1.82）。",
+      "observed_match_fact": "possession ~52-54% Le Mans; xG Le Mans 1.82-2.49 vs Lens 1.24; shots 9-13, SOG 4-6"
+    },
+    {
+      "post_match_claim": "进球时间线：32' Bourabaa (1-0)、44' Calodat (2-0)、45+2' Sima (2-1)、51' Ivanović (2-2)；四个进球集中在 32' 至 51' 的约 19 分钟内，比赛走势为高波动拉锯而非一边倒。",
+      "post_match_source_url": "https://www.windrawwin.com/results/lens/",
+      "post_match_source_name": "WinDrawWin (Lens 赛果统计页)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-13T20:00:00Z",
+      "reliability_note": "结构化赛果数据库，进球时间线与 Reuters/L'Équipe live 及 Sky Sports 阵容页（https://www.skysports.com/football/le-mans-vs-rc-lens/teams/557027）一致；发布时间为赛后入库的近似值。",
+      "observed_match_fact": "goal minutes 32', 44', 45+2', 51'; HT 2-1, FT 2-2"
+    },
+    {
+      "post_match_claim": "法职媒 Get French Football News 赛后评分指出：Le Mans 离队史重返顶级联赛首胜只差一步，Lens 靠 Thauvin 等人的个人能力才避免冷门败局；Le Mans 全场表现配得上至少 1 分。",
+      "post_match_source_url": "https://www.getfootballnewsfrance.com/2026/player-ratings-le-mans-2-2-lens-les-lensois-fight-back-to-deny-le-mans-first-win/",
+      "post_match_source_name": "Get French Football News",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-13T18:00:00Z",
+      "reliability_note": "法语区专注法甲的专业媒体赛后评分（镜像：https://ca.sports.yahoo.com/news/player-ratings-le-mans-2-171500100.html）；发布时间为当日 approximate。",
+      "observed_match_fact": "Lens avoid upset loss; Le Mans denied first Ligue 1 win of the season"
+    },
+    {
+      "post_match_claim": "赛后两天 Lens 即解雇主帅 Toppmöller（9/15 官宣），其直接诱因包括本场 2-2：赛季前 4 轮仅 1 胜，球队联赛状态远低于上赛季亚军水准——该状态滑坡在赛前已可通过联赛开局战绩（含 9/5 主场 0-1 负 Lorient）公开观察到。",
+      "post_match_source_url": "https://sports.yahoo.com/articles/lens-set-sack-dino-toppm-100000311.html",
+      "post_match_source_name": "Yahoo Sports / GFFN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-15T10:00:00Z",
+      "reliability_note": "赛后 2 日报道，属事后信息；其中'联赛开局低迷'部分赛前即可从公开战绩表验证（观察，非增量信息）。",
+      "observed_match_fact": "Lens 4 轮 1 胜积 4 分；Toppmöller 赛后被解雇"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "summary": "预测为非 draw（倾向 Lens 取胜），实际 2-2 平局。赛后证据显示这是一场高波动拉锯战：Le Mans（升班马）上半场 2-0 领先且 xG 明显占优（约 1.82-2.49 vs 1.24），Lens 在 45+2' 与 51' 两次闪电反击扳平，任一方获胜与战平的差距都在单球级别。反向核查赛前公开信息：Lens 联赛开局低迷（4 轮 1 胜、此前主场 0-1 负 Lorient）、周中刚踢完欧冠（9/10 布拉格 3-2，疲劳与情绪消耗）、Le Mans 开季连续平局且主场韧性强等 draw 倾向信号在 cutoff（约 9/11-12）前均可公开获得（Sports Mole preview 9/11、WhichBookie 9/10 伤停信息、Forebet 主场不败数据）——即这些信号属'赛前可知'。但同期高质量赛前分析（如 Sports Mole 数据模型）同样给出 Lens 胜为最可能结果，说明基于 cutoff 前可得证据，非 draw 并非明显错误判断；而平局由 19 分钟内 4 球的高方差比赛进程决定（2-0 领先被 7 分钟内扳平）。在无法获取原 research artifact 以证明这些信号被遗漏或被低估的前提下，按 fail-closed 原则归因为 match_variance；draw 倾向信号（Lens 状态滑坡+欧战疲劳+Le Mans 平局倾向）赛前可知这一点作为观察记录于 post_match_evidence 与本 summary，供后续 lesson 提炼参考。"
+}

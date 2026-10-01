@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260908T000601Z-m003",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn-liverpool-results",
+      "evidence-2-yahoo-sports-marca-report",
+      "evidence-3-rotowire-match-preview",
+      "evidence-5-sportsmole-data-analysis",
+      "evidence-6-yahoo-sports-the-times-report"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

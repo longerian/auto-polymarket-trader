@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260908T000601Z:3977532",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:2b76c027393cb57cd060891082dc06eb5812075f406f1c99c9956c78f0520cb1",
+  "label": "Clear",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-barcelona-results",
+    "evidence-1-fotmob-feyenoord-overview",
+    "evidence-2-yahoo-sports-mundo-deportivo-the-athletic-injury-report",
+    "evidence-3-the-athletic-match-injury-report",
+    "evidence-4-goal-com-match-preview"
+  ],
+  "rationale": "研究质量总体扎实，判定为 Clear。优点：(1) 证据来源多元且可靠——ESPN 官方赛果、FotMob 聚合数据、The Athletic/Yahoo 伤病报道、Goal.com 赛前预览，均为行业主流渠道，时效性良好（多数发布于截止日前 1 天内）；(2) 论证双向平衡——既给出巴萨 4 连胜 17:2 的强势基本面，也通过 contrary_case 认真呈现费耶诺德反击威胁与巴萨防线减员的对冲逻辑；(3) 概率分布 0.72/0.17/0.11 与所引证据的力度相称，主场+实力差+对手防线漏洞支撑高主胜概率，同时保留平局为主要替代情景，未过度自信；(4) limitations 诚实披露了无首发阵容、样本仅 4 轮、无近期交锋等关键缺口。保留意见（不影响 Clear 判定）：evidence-5 中的季前友谊赛结果被正确标注为低信号，处理得当；伤病影响的量化略偏定性（如缺少德容缺席对中场控制的具体影响程度），confidence 标注 medium 与此相匹配。无 veto 理由，无 market-blind 违规迹象。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:9c3f02e4-b2f5-4aaa-b846-16b3089de80f",
+    "run_id": "9c3f02e4-b2f5-4aaa-b846-16b3089de80f",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260908T000601Z-m005",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:425dabcb8b0f6f71df28cc3ad7a55a6deb5c61487b8d67c9ee6165163c25c330",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-squawka-match-preview",
+    "evidence-1-sports-mole-arsenal-injury-list",
+    "evidence-2-espn-arsenal-results",
+    "evidence-3-espn-inter-vs-napoli-report"
+  ],
+  "rationale": "The research is methodologically sound and well-calibrated to its evidence base. Sources are reputable (ESPN official results, UEFA match page, Sports Mole injury lists, Squawka preview) with dates at or before the 2026-09-08 cutoff, and the injury/availability claims are corroborated across multiple independent previews per the reliability notes. The reasoning correctly synthesizes Napoli's defensive absences (evidence-0), Arsenal's strong early-season form as defending PL champions (evidence-2), and Napoli's 3-2 collapse at Inter (evidence-3) into an away-first ranking of medium confidence, while tempering it with Arsenal's own defensive absences (evidence-1), the Maradona home factor, and Napoli's intact attack (evidence-4) — reflected in the non-extreme 0.47/0.27/0.26 estimate. Notable strengths: an explicit contrary_case, honest limitations (small early-season sample, unconfirmed Arsenal back-line, new-manager variance, market-blind design), and appropriate discounting of the dated 2019 H2H (evidence-5, excluded from material set). No unsupported claims, no vetoes, and the confidence level is proportionate to the evidence. Minor deduction: Arsenal's defensive availability uncertainty is material to the probability estimate, but it is disclosed rather than hidden. No grounds for WATCH or VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1199e7a6-efa7-45dc-9b45-e23e0b889407",
+    "run_id": "1199e7a6-efa7-45dc-9b45-e23e0b889407",
+    "model": "glm-5.2"
+  }
+}

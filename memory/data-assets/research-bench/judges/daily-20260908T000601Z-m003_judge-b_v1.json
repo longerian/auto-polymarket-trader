@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260908T000601Z-m003",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:857a488b24eafd1c726cbc46cf9f147e5051889f425ca41d29d65d777c990494",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-espn-liverpool-results",
+    "evidence-2-yahoo-sports-marca-report",
+    "evidence-3-rotowire-match-preview",
+    "evidence-5-sportsmole-data-analysis",
+    "evidence-6-yahoo-sports-the-times-report"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Evidence quality is good: match results are drawn from high-reliability sources (ESPN official results; Yahoo/MARCA match report), injuries are sourced via The Times reporting (moderate-to-high), and the only speculative item (RotoWire projected lineups) is explicitly flagged as unconfirmed and moderate reliability. Reasoning is balanced and honest: the assessment acknowledges a genuine contrary case (Atletico's form, even H2H, Simeone's historical containment success at Anfield, Liverpool's managerial transition and injury absences) and does not overstate the home edge — the 0.48/0.26/0.26 distribution with medium confidence aligns with the cited independent model (46.6/24.4/29.0). Limitations are candidly disclosed, including market-blindness, small early-season samples, and tactical uncertainty under a new manager. The ranking (home > draw = away) is coherent with the evidence mix and the probability estimates. No cherry-picking, no fabricated certainty, no veto triggers present. Minor deduction: reliance on a proprietary model as a cross-check and unconfirmed lineup projections are small weaknesses, but both are flagged appropriately. Overall the research meets the standard for a CLEAR rating.",
+  "packet_digest_note": "Verified final field echo below.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:6f977b75-56e8-405d-b430-1a82a052bc46",
+    "run_id": "6f977b75-56e8-405d-b430-1a82a052bc46",
+    "model": "glm-5.2"
+  }
+}

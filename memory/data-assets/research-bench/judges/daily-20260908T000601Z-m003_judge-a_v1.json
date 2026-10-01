@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260908T000601Z-m003",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-liverpool-results",
+    "evidence-2-yahoo-sports-marca-report",
+    "evidence-5-sportsmole-data-analysis",
+    "evidence-6-yahoo-sports-the-times-report"
+  ],
+  "rationale": "The research is well-structured and internally consistent. It draws on multiple independent, reputable sources (ESPN official results, Yahoo/MARCA and Yahoo/The Times reporting, Sportsmole model output, RotoWire lineup projections), each with a reasonable reliability note. Reasoning is balanced: home-favorite case rests on verifiable form facts (40-game PL scoring streak, 2-0 away win) and a moderate quantitative model (~46.6% home), while contrary factors (Atletico top of La Liga, even H2H, Liverpool injuries, managerial transition, small early-season samples) are explicitly surfaced in limitations and a genuine contrary_case rather than suppressed. Probability assignment (0.48/0.26/0.26) is consistent with the cited model after adjustment, confidence is appropriately 'medium', and no evidence of hindsight leakage, market-blind violation, or unsupported claims is present. Minor caveats: the H2H and 2020 Anfield result cited in the contrary case lack a linked evidence item, and the ranking states draw = away while probabilities also show them equal — a tie in ranking is slightly under-specified but not a contract violation. No veto triggers. Material evidence selected: the primary form fact (evidence-0), the opposing-form counterweight (evidence-2), the quantitative model anchoring the probability split (evidence-5), and the injury context (evidence-6); the form guide (evidence-1) is corroborative and the projected lineups (evidence-3) are explicitly unconfirmed, so neither is material on its own.",
+  "packet_digest": "sha256:857a488b24eafd1c726cbc46cf9f147e5051889f425ca41d29d65d777c990494",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:68fb3895-8d61-4e5b-985a-a94c6d488f5e",
+    "run_id": "68fb3895-8d61-4e5b-985a-a94c6d488f5e",
+    "model": "glm-5.2"
+  }
+}

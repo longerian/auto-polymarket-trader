@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260908T000601Z-m005",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:425dabcb8b0f6f71df28cc3ad7a55a6deb5c61487b8d67c9ee6165163c25c330",
+  "label": "Clear",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-squawka-match-preview",
+    "evidence-1-sports-mole-arsenal-injury-list",
+    "evidence-2-espn-arsenal-results",
+    "evidence-3-espn-inter-vs-napoli-report"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Injury claims for both sides (evidence-0, evidence-1) come from dedicated previews/injury lists cross-corroborated across multiple outlets; form evidence (evidence-2) uses official ESPN results; the Inter collapse (evidence-3) is a match report with verifiable detail. Reasoning is balanced: the producer explicitly includes a contrary case (Maradona home factor, Napoli's intact attack per evidence-4, Arsenal's own defensive absences) and rates confidence medium rather than high. Limitations are honest — market-blind, small early-season sample, unconfirmed Arsenal back-line, and new-manager variance. The away-lean 1X2 estimate (0.47/0.26/0.27) is proportionate to the stated evidence and not overconfident. The dated H2H (evidence-5) is appropriately discounted by the producer. No schema inconsistencies, market_id is bound, and no veto triggers exist. Minor deduction: form signals rest on only three league rounds and the ranking's separation of home vs draw is thin given evidence-4, but this is acknowledged, not concealed. Verdict: Clear.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:19af1c1d-2348-4295-bb4e-aa4374e33a7c",
+    "run_id": "19af1c1d-2348-4295-bb4e-aa4374e33a7c",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260908T000601Z-m002",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:c9bb8fadb2c5e218553e45911c5b92076af280ca425f6b5b48100550ef170213",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-1-sports-mole-match-guide",
+    "evidence-2-vfb-stuttgart-official-site-bundesliga-season-preview",
+    "evidence-3-uefa-com-matchday-1-team-news",
+    "evidence-4-espn-viking-fk-results",
+    "evidence-5-wikipedia-2026-viking-fk-season-fotmob"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. It draws on a mix of official/primary sources (VfB official site for the Köln result, UEFA.com for team news and predicted lineups, ESPN for Viking's results) and reputable secondary sources (Sports Mole model output, Wikipedia/FotMob table and form, Transfermarkt and Stats Zone previews), each with candid reliability notes flagging aggregator noise and model quirks (e.g., the noted elevation of Viking's ~32% model probability). The ranking (home > draw > away) is consistent with the balance of evidence: Stuttgart's superior squad quality, home advantage, 4th-place Bundesliga pedigree and 4-1 home win versus a CL debutant — appropriately tempered by Viking's genuine form (2nd in Eliteserien, unbeaten in five, Zagreb elimination) and Stuttgart's injury list. The assessment explicitly quantifies this tension (0.58/0.23/0.19, medium confidence) and includes a substantive contrary_case plus five honest limitations (market-blind price gap, lineup uncertainty, small Bundesliga sample, untested newcomer level, fixture congestion). No vetoes, no signs of hindsight leakage or unsupported claims; the probability estimate sits reasonably between the aggressive market-implied ~79% and the softer statistical model ~45%, showing independent calibration rather than anchor-copying. No disqualifying defects found.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:da3f406e-c44e-469c-8cce-98513fc71021",
+    "run_id": "da3f406e-c44e-469c-8cce-98513fc71021",
+    "model": "glm-5.2"
+  }
+}

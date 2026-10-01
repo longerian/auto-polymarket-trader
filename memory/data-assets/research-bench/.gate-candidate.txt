@@ -1,1 +1,1 @@
-⚠️ daily-20260908T000601Z-m002：eval pipeline error（保留 retry）
+Dual-Judge：processed=6 / Silver=3 / human-review=2 / errors=1；详情已路由 #evolve

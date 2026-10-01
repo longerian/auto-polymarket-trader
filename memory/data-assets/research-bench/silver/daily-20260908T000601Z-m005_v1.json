@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260908T000601Z-m005",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-squawka-match-preview",
+      "evidence-1-sports-mole-arsenal-injury-list",
+      "evidence-2-espn-arsenal-results",
+      "evidence-3-espn-inter-vs-napoli-report"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

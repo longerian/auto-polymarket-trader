@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260908T000601Z-m006",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:b1cbf48c8f310fcb68608c2116c8a20f9af5d43daa0ebcaf72d15da876211f10",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0-uefa-premierleague-com-match-centre",
+    "evidence-1-uefa-com-predicted-line-ups-matchday-1",
+    "evidence-2-fotmob-via-facebook-post-bbc-live-text-sporting-cp-vs-alverca",
+    "evidence-3-legit-ng-match-report",
+    "evidence-4-sports-mole-galatasaray-preview-squawka-match-preview-fotmob-match-page"
+  ],
+  "rationale": "The home-favorite read is adequately supported by the packet's own evidence. Fixture/venue facts rest on an official competition source (highest reliability). Team-news (Sporting absences, Galatasaray doubts) comes from UEFA editorial and reputable previews, and both sides' key attacker form (Suárez hot streak, Osimhen brace) is corroborated by multiple sources with honestly-flagged reliability tiers. The 0.50/0.26/0.24 forecast with medium confidence is a calibrated, modest home edge — not an overconfident read — and the contrary_case and limitations sections genuinely engage the away/draw tail (elite Osimhen ceiling, Sporting depleted wide depth, no UCL rhythm), so the reasoning is two-sided rather than motivated. Market-blind compliance is explicitly stated and the evidence contains no price/odds references. Weaknesses are minor and disclosed: evidence-2 mixes a social-media aggregate (FotMob via Facebook) with BBC primary reporting; evidence-4 bundles multiple sources behind one URL with a small-sample form pattern; and evidence-5 is analytical editorial, not data. None of these undermine the directional conclusion. No schema, market_id-binding, or market-blind violations found. CLEAR at 0.75 confidence — solid but not exemplary sourcing on the form aggregates keeps this below the top band.",
+  "packet_digest_check": "sha256:b1cbf48c8f310fcb68608c2116c8a20f9af5d43daa0ebcaf72d15da876211f10",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:20573197-2791-429e-932b-521bd9fe6119",
+    "run_id": "20573197-2791-429e-932b-521bd9fe6119",
+    "model": "glm-5.2"
+  }
+}

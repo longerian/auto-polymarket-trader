@@ -1,0 +1,33 @@
+[
+  {
+    "case_id": "daily-20260908T000601Z-m002",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.82,
+        "material_evidence_ids": [
+          "evidence-1-sports-mole-match-guide",
+          "evidence-2-vfb-stuttgart-official-site-bundesliga-season-preview",
+          "evidence-3-uefa-com-matchday-1-team-news",
+          "evidence-4-espn-viking-fk-results",
+          "evidence-5-wikipedia-2026-viking-fk-season-fotmob"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0-transfermarkt-betting-tips",
+          "evidence-1-sports-mole-match-guide",
+          "evidence-3-uefa-com-matchday-1-team-news",
+          "evidence-4-espn-viking-fk-results",
+          "evidence-5-wikipedia-2026-viking-fk-season-fotmob",
+          "evidence-6-the-stats-zone-preview"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement"
+  }
+]
