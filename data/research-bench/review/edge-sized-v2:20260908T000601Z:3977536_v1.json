@@ -1,0 +1,39 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260908T000601Z:3977536",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-1-sports-mole-match-guide",
+          "evidence-2-vfb-stuttgart-official-site-bundesliga-season-preview",
+          "evidence-4-espn-viking-fk-results",
+          "evidence-5-wikipedia-2026-viking-fk-season-fotmob"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-1-sports-mole-match-guide",
+          "evidence-2-vfb-stuttgart-official-site-bundesliga-season-preview",
+          "evidence-3-uefa-com-matchday-1-team-news",
+          "evidence-5-wikipedia-2026-viking-fk-season-fotmob",
+          "evidence-6-the-stats-zone-preview"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "human-final-review",
+      "adjudicated_at": "2026-10-01T22:51:33+00:00",
+      "final_label": "CLEAR",
+      "method": "user-final",
+      "authorized": "用户 Discord #evolve 2026-10-02 06:51 终审裁定「全部 clear」",
+      "note": "斯图加特 vs 维京（欧冠，market 3977536）edge-sized lineage，双判一致 CLEAR 0.78/0.70，低置信触发；同场 daily-m002 lineage 已于 9/30 裁 WATCH，按同场不同 lineage 独立评判先例由用户独立终审"
+    }
+  }
+]
