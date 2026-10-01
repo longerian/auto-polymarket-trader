@@ -100,6 +100,10 @@ from zoneinfo import ZoneInfo
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+# #352：复用同目录对账脚本入口（默认 dry-run，只报告 pending→analyzed
+# 漂移差异，不落盘）。scripts/ 不是包，用 importlib 按路径加载。
+import importlib.util as _ilu  # noqa: E402
+
 from trader.dbpaths import guard_live_db, resolve_db_path  # noqa: E402
 from trader.performance_query import (  # noqa: E402
     performance_summary,
@@ -108,6 +112,13 @@ from trader.reporting_baseline import (  # noqa: E402
     baseline_stats,
     format_control_line,
 )
+
+_RECONCILE_PATH = Path(__file__).with_name("reconcile_hindsight_checkpoint.py")
+_recon_spec = _ilu.spec_from_file_location(
+    "reconcile_hindsight_checkpoint", _RECONCILE_PATH
+)
+reconcile_hindsight_checkpoint = _ilu.module_from_spec(_recon_spec)
+_recon_spec.loader.exec_module(reconcile_hindsight_checkpoint)
 
 TZ = ZoneInfo("Asia/Shanghai")
 
@@ -439,6 +450,7 @@ def render_skeleton(
     hindsight: dict[str, Any],
     t2: dict[str, Any] | None = None,
     baseline: dict[str, Any] | None = None,
+    hindsight_reconcile: dict[str, Any] | None = None,
 ) -> str:
     """Deterministic report skeleton: stats filled, LLM sections left as
     explicit placeholder markers."""
@@ -505,6 +517,25 @@ def render_skeleton(
         lines.append("<!-- LLM:FILL:ATTRIBUTION 当日无未命中样本或空窗，按需说明 -->")
     lines.append("")
     lines.append("### 🔍 Hindsight Gap")
+    if hindsight_reconcile is not None:
+        # #352：对账结果小节（dry-run 差异报告）
+        if hindsight_reconcile.get("status") == "STATE_ERROR":
+            lines.append(
+                f"- ⚠️ 对账 fail-closed：{hindsight_reconcile['error']}（不阻塞）"
+            )
+        elif hindsight_reconcile.get("candidates"):
+            lines.append(
+                f"- ⚠️ 对账检测到 {len(hindsight_reconcile['candidates'])} 场"
+                "漂移（已消费未迁移，dry-run 仅报告；"
+                "运行 reconcile_hindsight_checkpoint.py --apply 修复）："
+            )
+            for c in hindsight_reconcile["candidates"]:
+                lines.append(
+                    f"  - market={c['market_id']} {c.get('match') or ''}"
+                    f" 来源={c['source']} 动作={c['action']}"
+                )
+        else:
+            lines.append("- 对账一致：无 pending→analyzed 漂移（#352）")
     if hindsight.get("error"):
         lines.append(
             f"- ⚠️ hindsight 状态不可读：{hindsight['error']}（fail-noted，不阻塞）"
@@ -625,9 +656,29 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
         return EXIT_DB_ERROR, result
 
     try:
+        # #352 前置步骤：读取 pending 之前先对账（dry-run，只打印差异，
+        # 不落盘；报告骨架中输出对账结果小节）。
+        reconcile_info = reconcile_hindsight_checkpoint.reconcile(
+            Path(args.hindsight_dir), apply=False
+        )
+        if reconcile_info.get("candidates"):
+            print(
+                "[hindsight-reconcile] 检测到漂移 "
+                + reconcile_hindsight_checkpoint._render_report(reconcile_info),
+                file=sys.stderr,
+            )
+        result["hindsight_reconcile"] = reconcile_info
         hindsight = read_hindsight_pending(Path(args.hindsight_dir))
         skeleton = (
-            render_skeleton(args.date, day_rows, canonical, hindsight, t2, baseline)
+            render_skeleton(
+                args.date,
+                day_rows,
+                canonical,
+                hindsight,
+                t2,
+                baseline,
+                hindsight_reconcile=reconcile_info,
+            )
             if want_stats
             else None
         )

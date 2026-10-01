@@ -1,0 +1,259 @@
+"""hindsight state.json 对账脚本（issue #352）。
+
+背景
+----
+hindsight-gaps 的 ``state.json`` 中 ``pending → analyzed`` 迁移此前不在任何
+代码里，由复盘 agent 手工编辑 state.json。而 attribution 消费侧（复盘
+agent 读 delegations-*.jsonl 判断哪些 subject 已完成归因并落盘
+attributions/*.json）与手工迁移之间零原子性保障，导致 2026-09-30 出现
+1 天漂移（issue #352）。
+
+本脚本以 delegations jsonl + attributions 落盘工件为**事实源**做对账：
+凡 ``status=completed_valid`` 且 attribution 工件存在、却仍留在
+state.json pending 里的 subject_id，一律迁移到 analyzed。
+
+Scope 纪律（#352 评审约定）：
+- 不碰 ``hindsight_staging_lifecycle.py`` 的 pending→staged→promoted 生命周期；
+- 默认 dry-run（只报告不动文件），``--apply`` 才落盘；
+- 落盘走 tmp + ``os.replace`` 原子写（与 daily_review_pipeline.py 的
+  ``_atomic_write_text`` 同一模式）；
+- 对账幂等：重复跑无副作用；
+- state.json 缺失/损坏 → fail-closed：结构化报错退出，不写任何文件。
+
+用法::
+
+    python3 scripts/reconcile_hindsight_checkpoint.py            # dry-run
+    python3 scripts/reconcile_hindsight_checkpoint.py --apply    # 落盘
+    python3 scripts/reconcile_hindsight_checkpoint.py \
+        --data-dir memory/data-assets/hindsight-gaps
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+DEFAULT_DATA_DIR = (
+    Path(__file__).resolve().parents[1] / "memory" / "data-assets" / "hindsight-gaps"
+)
+
+EXIT_OK = 0
+EXIT_STATE_ERROR = 2  # state.json 缺失/损坏 → fail-closed
+EXIT_WRITE_ERROR = 3
+
+
+def collect_consumed_subjects(data_dir: Path) -> dict[str, dict[str, Any]]:
+    """扫描 delegations-*.jsonl，返回「已被消费」的 subject 信息。
+
+    判定标准（事实源）：delegation 记录 ``status=completed_valid`` 且
+    对应的 ``attributions/{subject_id}.json`` 工件存在。返回
+    ``{subject_id: {"source": <jsonl 文件名>, "artifact": <工件路径>}}``。
+    后写覆盖先写（同 subject 多次委派时以最新一条为准，jsonl 按文件名
+    逐行顺序扫描即为时间序）。
+    """
+    consumed: dict[str, dict[str, Any]] = {}
+    for jsonl in sorted(data_dir.glob("delegations-*.jsonl")):
+        try:
+            text = jsonl.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for line in text.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if rec.get("status") != "completed_valid":
+                continue
+            subject = str(rec.get("subject_id") or "")
+            if not subject:
+                continue
+            artifact = data_dir / "attributions" / f"{subject}.json"
+            if not artifact.is_file():
+                continue
+            consumed[subject] = {
+                "source": jsonl.name,
+                "artifact": str(artifact),
+            }
+    return consumed
+
+
+def load_state(state_path: Path) -> dict[str, Any]:
+    """读取 state.json；缺失/损坏 → raise ValueError（fail-closed）。"""
+    if not state_path.is_file():
+        raise ValueError(f"state.json not found at {state_path}")
+    try:
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"failed to read state.json: {exc}") from exc
+    if not isinstance(state, dict):
+        raise ValueError("state.json root is not a JSON object")
+    return state
+
+
+def _read_attribution_class(artifact_path: Path) -> str | None:
+    """从 attribution 工件提取 attribution_class，损坏则返回 None。"""
+    try:
+        art = json.loads(artifact_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    cls = art.get("attribution_class")
+    return str(cls) if cls else None
+
+
+def reconcile(
+    data_dir: Path, *, apply: bool = False
+) -> dict[str, Any]:
+    """对账入口：比对消费事实源与 state.json pending，报告/执行迁移。
+
+    返回结构化结果 dict（供 daily_review_pipeline 前置步骤复用）::
+
+        {
+          "status": "OK" | "STATE_ERROR",
+          "error": ...,           # 仅 STATE_ERROR 时存在
+          "data_dir": str,
+          "candidates": [         # 待迁移明细（market、来源、动作）
+              {"market_id": ..., "match": ..., "source": ...,
+               "action": "pending→analyzed"}
+          ],
+          "migrated": int,        # 本次实际迁移数（dry-run 恒为 0）
+          "applied": bool,
+          "pending_before": int, "pending_after": int,
+        }
+    """
+    result: dict[str, Any] = {
+        "data_dir": str(data_dir),
+        "candidates": [],
+        "migrated": 0,
+        "applied": apply,
+        "pending_before": 0,
+        "pending_after": 0,
+    }
+    try:
+        state = load_state(data_dir / "state.json")
+    except ValueError as exc:
+        return {
+            **result,
+            "status": "STATE_ERROR",
+            "error": str(exc),
+        }
+
+    pending = state.get("pending", [])
+    analyzed = state.get("analyzed", [])
+    if not isinstance(pending, list) or not isinstance(analyzed, list):
+        return {
+            **result,
+            "status": "STATE_ERROR",
+            "error": "state.json pending/analyzed is not a list",
+        }
+    result["pending_before"] = len(pending)
+
+    consumed = collect_consumed_subjects(data_dir)
+    candidates: list[dict[str, Any]] = []
+    kept_pending: list[Any] = []
+    new_analyzed: list[Any] = []
+    for entry in pending:
+        subject = str(entry.get("market_id", "")) if isinstance(entry, dict) else ""
+        if subject and subject in consumed:
+            info = consumed[subject]
+            cls = _read_attribution_class(Path(info["artifact"]))
+            migrated = dict(entry)
+            if cls:
+                migrated["class"] = cls
+            new_analyzed.append(migrated)
+            candidates.append(
+                {
+                    "market_id": subject,
+                    "match": entry.get("match"),
+                    "source": info["source"],
+                    "action": "pending→analyzed",
+                }
+            )
+        else:
+            kept_pending.append(entry)
+
+    result["candidates"] = candidates
+    result["pending_after"] = len(kept_pending)
+
+    if apply and candidates:
+        state["pending"] = kept_pending
+        state["analyzed"] = analyzed + new_analyzed
+        state["updated_at"] = datetime.now(UTC).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"
+        )
+        try:
+            _atomic_write_text(
+                data_dir / "state.json",
+                json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+            )
+        except OSError as exc:
+            return {**result, "status": "WRITE_ERROR", "error": str(exc)}
+        result["migrated"] = len(candidates)
+    return {**result, "status": "OK"}
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    """原子写：先写同目录 tmp，再 ``os.replace``（P2-1 同款模式）。"""
+    tmp_path = path.with_name(f".{path.name}.tmp")
+    tmp_path.write_text(text, encoding="utf-8")
+    os.replace(tmp_path, path)
+
+
+def _render_report(result: dict[str, Any]) -> str:
+    """人类可读对账明细（对账明细：market、来源、动作）。"""
+    lines: list[str] = []
+    if result.get("status") == "STATE_ERROR":
+        lines.append(f"❌ state.json 对账失败（fail-closed）：{result['error']}")
+        return "\n".join(lines)
+    lines.append(
+        f"对账目录：{result['data_dir']}（applied={result['applied']}）"
+    )
+    lines.append(
+        f"待迁移 {len(result['candidates'])} 场"
+        f"（pending {result['pending_before']} → {result['pending_after']}，"
+        f"实际迁移 {result['migrated']}）"
+    )
+    for c in result["candidates"]:
+        lines.append(
+            f"- market={c['market_id']} match={c.get('match')}"
+            f" 来源={c['source']} 动作={c['action']}"
+        )
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="对账 hindsight state.json pending→analyzed（#352，默认 dry-run）"
+    )
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=DEFAULT_DATA_DIR,
+        help=f"hindsight-gaps 数据目录（默认 {DEFAULT_DATA_DIR}）",
+    )
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help="落盘迁移（默认 dry-run 只报告不动文件）",
+    )
+    args = parser.parse_args(argv)
+
+    result = reconcile(args.data_dir, apply=args.apply)
+    print(_render_report(result))
+    status = result.get("status")
+    if status == "STATE_ERROR":
+        return EXIT_STATE_ERROR
+    if status == "WRITE_ERROR":
+        return EXIT_WRITE_ERROR
+    return EXIT_OK
+
+
+if __name__ == "__main__":
+    sys.exit(main())
