@@ -825,7 +825,7 @@ class TestGap6CliBootstrap:
         )
         assert result.returncode == 0, f"stderr: {result.stderr}"
         assert "Status: created" in result.stdout
-        assert "1.2.0" in result.stdout
+        assert "1.3.0" in result.stdout
 
     def test_cli_invalid_proposal_fails(
         self, tmp_path: Path
@@ -1248,7 +1248,7 @@ class TestR2Gap4BlockedRetrySemantics:
             receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
         )
         assert r3.status is MaterializationStatus.CREATED
-        assert r3.shadow_version == "1.2.0"
+        assert r3.shadow_version == "1.3.0"
 
     def test_invalid_receipt_does_not_block_retry(
         self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
