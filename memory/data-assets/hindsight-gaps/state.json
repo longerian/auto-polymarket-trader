@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-21T13:11:00Z",
-  "note": "2026-09-21 run: drained 3 pending (all match_variance, no missing signals); appended 8 new error markets from 9/20 batch. Pending now 11.",
+  "updated_at": "2026-10-01T13:10:00Z",
+  "note": "2026-10-01 run: reconciled 4019529/4046404 (attributions promoted & consumed by 2026-09-30 run but left in pending by checkpoint miss) into analyzed; draining 9/20 batch backlog.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -278,19 +278,23 @@
       "date": "2026-09-13",
       "class": "match_variance",
       "note": "manual rerun 2026-09-30 (a2) via k3 specialist + lifecycle promote; promoted attribution consumed; no missing signal; league label correction suggested (Ligue 1, not Ligue 2)"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "4019529",
       "match": "Celta de Vigo vs Málaga",
-      "date": "2026-09-13"
+      "date": "2026-09-13",
+      "class": "match_variance",
+      "note": "promoted & consumed by 2026-09-30 run (k3 specialist); checkpoint reconciliation 2026-10-01"
     },
     {
       "market_id": "4046404",
       "match": "Sassuolo vs Juventus",
-      "date": "2026-09-13"
-    },
+      "date": "2026-09-13",
+      "class": "match_variance",
+      "note": "promoted & consumed by 2026-09-30 run (k3 specialist); checkpoint reconciliation 2026-10-01"
+    }
+  ],
+  "pending": [
     {
       "market_id": "4312322",
       "match": "Fiorentina vs Napoli",
