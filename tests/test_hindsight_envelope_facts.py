@@ -153,7 +153,7 @@ def runs(tmp_path: Path) -> Path:
     staging.mkdir()
     (staging / "m007.v2.attempt-1.json").write_text(
         json.dumps(
-            {"market_id": "4016640", "researched_at": "2026-09-14T99:99:99"}
+            {"market_id": "4016640", "researched_at": "2026-09-14T12:00:00+00:00"}
         ),
         encoding="utf-8",
     )
@@ -243,3 +243,46 @@ class TestInputRefs:
         payload = json.loads(capsys.readouterr().out)
         for key in ("market_id", "winning_outcome", "resolved_at", "source"):
             assert payload[key]
+
+    def test_naive_aware_timestamp_mix_no_crash(self, db, runs, capsys):
+        # Review P2-1: naive (no offset) and aware (with offset) timestamps
+        # in different runs must compare without TypeError, ordering by
+        # real instant (naive treated as UTC).
+        naive_dir = runs / "20260913T120000Z" / "research"
+        naive_dir.mkdir(parents=True)
+        (naive_dir / "m007.json").write_text(
+            json.dumps(
+                {"market_id": "4016640", "researched_at": "2026-09-13T12:00:00"}
+            ),
+            encoding="utf-8",
+        )
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        # Naive 12:00 UTC is later than aware 10:00+00:00 -> naive wins.
+        assert refs["run_id"] == "20260913T120000Z"
+        assert refs["researched_at"] == "2026-09-13T12:00:00"
+
+    def test_unparseable_only_artifact_marks_parse_false(self, db, tmp_path, capsys):
+        # Review P3-1: when the only artifact carries an unparseable
+        # researched_at, the payload must flag it instead of silently
+        # passing the raw string through as an ordering guarantee.
+        runs_dir = tmp_path / "runs"
+        art_dir = runs_dir / "20260913T100000Z" / "research"
+        art_dir.mkdir(parents=True)
+        (art_dir / "m007.json").write_text(
+            json.dumps(
+                {"market_id": "4016640", "researched_at": "not-a-timestamp"}
+            ),
+            encoding="utf-8",
+        )
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(db), "--runs-dir", str(runs_dir)]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs is not None
+        assert refs["researched_at"] == "not-a-timestamp"
+        assert refs["researched_at_parse"] is False

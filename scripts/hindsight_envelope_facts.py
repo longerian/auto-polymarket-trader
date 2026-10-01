@@ -44,7 +44,7 @@ import argparse
 import json
 import sqlite3
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -102,6 +102,11 @@ def resolve_research_artifact(
                     )
                 except ValueError:
                     researched_at = None
+                # Normalize naive -> UTC-aware: mixing naive and aware
+                # datetimes in tuple comparison raises TypeError (review
+                # P2-1); same instant must compare equal either way.
+                if researched_at is not None and researched_at.tzinfo is None:
+                    researched_at = researched_at.replace(tzinfo=timezone.utc)
                 # Tie-break: same researched_at across runs -> later run id.
                 key = (researched_at is not None, researched_at, run_dir.name, art.name)
                 if best_key is None or key > best_key:
@@ -109,6 +114,11 @@ def resolve_research_artifact(
                     best_payload = {
                             "research_artifact": str(art.resolve()),
                             "researched_at": raw_ts,
+                            # Explicit parse-status marker (review P3-1):
+                            # when the only artifacts carry unparseable
+                            # timestamps, consumers must not trust
+                            # ``researched_at`` as an ordering guarantee.
+                            "researched_at_parse": researched_at is not None,
                             "run_id": run_dir.name,
                             "candidate_key": art.stem,
                             "selection_rule": "latest_researched_at"
