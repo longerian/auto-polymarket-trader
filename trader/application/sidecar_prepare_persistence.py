@@ -33,7 +33,8 @@ result-class check and the complete frozen ``__post_init__`` invariants
 fact-set fingerprint shape, exact C1 manifest and command classes,
 command-to-manifest identity binding, manifest-to-plan digest binding,
 occurrence binding, and the module-private assembler capability bound
-to exactly those objects and semantics — over the supplied value's
+to exactly those objects and semantics and to exactly the one original
+result object it was minted for — over the supplied value's
 current fields, so a subclass, direct construction, mapping, tuple,
 duck type, fake manifest/command pair, copied or wrong capability, or
 reflectively tampered field rejects with the one typed fixed-secret-safe

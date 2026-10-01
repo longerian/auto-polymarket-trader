@@ -870,6 +870,46 @@ def test_reflective_mutation_of_every_field_fails_before_any_port_call(
         assert record.manifest == genuine.manifest
 
 
+def test_exact_class_clone_with_the_exact_genuine_capability_fails_before_any_port_call(
+    tmp_path,
+):
+    # Codex review regression: constructing a second exact-class result
+    # from every genuine field plus the exact genuine capability object
+    # used to pass validation and persist. Construction now fails closed,
+    # and even an __init__-bypassing exact-class smuggle carrying the
+    # same bound capability is rejected by the private genuine-result
+    # validator before any port call.
+    with _Scene(tmp_path, "clone.db") as scene:
+        genuine = _genuine_result(scene)
+        port = _HookPort(scene.repository)
+        with pytest.raises(ValueError, match="exactly one genuine"):
+            SidecarPrepareAssemblyResult(
+                assembler_contract_version=genuine.assembler_contract_version,
+                fact_set_fingerprint=genuine.fact_set_fingerprint,
+                work_plan_bytes=genuine.work_plan_bytes,
+                work_plan_sha256=genuine.work_plan_sha256,
+                manifest=genuine.manifest,
+                accept_command=genuine.accept_command,
+                _capability=genuine._capability,
+            )
+        smuggled = object.__new__(SidecarPrepareAssemblyResult)
+        for name in _RESULT_FIELD_NAMES:
+            object.__setattr__(smuggled, name, getattr(genuine, name))
+        assert type(smuggled) is SidecarPrepareAssemblyResult
+        with pytest.raises(SidecarPrepareAssemblyRejection) as excinfo:
+            SidecarPreparePersistenceService(port).persist_prepare(smuggled)
+        assert str(excinfo.value) == assembler_module._NOT_GENUINE_RESULT_TEXT
+        assert port.get_calls == 0
+        assert port.accept_calls == 0
+        assert port.read_calls == 0
+        assert _manifest_rows(tmp_path / "clone.db") == []
+        # The one original genuine result still validates and persists.
+        assembler_module._validate_genuine_prepare_assembly_result(genuine)
+        record = SidecarPreparePersistenceService(port).persist_prepare(genuine)
+        assert record.manifest == genuine.manifest
+        assert port.accept_calls == 1
+
+
 # -- matrix 7: presence, corruption, and store unavailability -----------------------
 
 
