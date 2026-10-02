@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260908T000601Z:3977536",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:e0fca758b4192734ec225d1b7e9318b19445960a7faa2bb5244b713e989147da",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-sports-mole-match-guide",
+    "evidence-2-vfb-stuttgart-official-site-bundesliga-season-preview",
+    "evidence-4-espn-viking-fk-results",
+    "evidence-5-wikipedia-2026-viking-fk-season-fotmob"
+  ],
+  "rationale": "The research is well-sourced and balanced. Evidence spans official/primary sources (VfB official site, UEFA.com team news, ESPN results) and reputable secondary sources (Sports Mole model, Transfermarkt aggregator, Wikipedia/FotMob league table), all published before the cutoff. The researcher correctly flagged reliability caveats (aggregator odds not used as decision-time price, Sports Mole's elevated away probability, Viking's untested level vs top-five-league opposition) and built a genuine contrary_case (Viking's unbeaten run, Zagreb play-off win, Stuttgart injuries) rather than one-sided confirmation. The final estimate (home 0.58 / draw 0.23 / away 0.19) sits defensibly between the market-implied favourite probability and the Sports Mole model — a reasoned synthesis, not a copy of either. Limitations section is honest about market-blindness, lineup uncertainty, small Bundesliga sample, and fixture congestion. No veto triggers present; medium confidence is appropriate given lineup uncertainty and Viking's unknown ceiling. Minor deductions: no source directly quantifies Viking's away defensive strength vs top-tier attacks, and the summary probability adjustment from the cited models is not derived explicitly — hence WATCH-adjacent but overall CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:f11e6931-5ab5-4cb4-bdbc-444e36ddd85c",
+    "run_id": "f11e6931-5ab5-4cb4-bdbc-444e36ddd85c",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260907T000302Z-m003",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:926a8c109bfc039f49c2dad93773d698f2f612021745a32e342958b8445e7101",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-borussia-dortmund-season",
+    "evidence-1-fear-the-wall-dortmund-community",
+    "evidence-2-laliga-official-site"
+  ],
+  "rationale": "Research is well-grounded and internally consistent. Evidence draws on a Wikipedia season article (reliable for results), an official league source (LaLiga.com) for Villarreal's form, and a club-community injury report corroborated by multiple outlets. The home-leaning ranking with medium confidence is proportionate: Dortmund's early results and home advantage support 'home', while the assessment honestly weighs contrary factors (Villarreal's 3rd-place finish last season, away-draw at Atlético, small sample size, Konstantelias ACL loss, Supercup defensive lapse) in both limitations and contrary_case. Probabilities (0.52/0.26/0.22) are plausible and coherent with the reasoning. No schema or market-blind violations; market_id binding intact. Minor caveats: evidence count is small (3 items), no H2H or lineup/rotation data, and the injury item is from a community site — but these are disclosed and do not rise to WATCH. packet_digest: sha256:926a8c109bfc039f49c2dad93773d698f2f612021745a32e342958b8445e7101",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:c0af01af-25e7-4dd2-9c1c-cdae2c95fb4c",
+    "run_id": "c0af01af-25e7-4dd2-9c1c-cdae2c95fb4c",
+    "model": "glm-5.2"
+  }
+}

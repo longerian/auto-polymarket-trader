@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260907T000302Z-m003-t2-7e26430dc64e",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0d17098be882200163ed8cd1fbfb2a56bf64a68e5824f9c03dfe078eef72ea4d",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-page-recent-results",
+    "evidence-1-bulinews-rune-gjerulff",
+    "evidence-2-el-pa-s-matchday-lineups-page",
+    "evidence-3-sports-mole-preview",
+    "evidence-4-toffeeweb-odds-compilation-1xbet-stake-bc-game"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Core form evidence (evidence-0, ESPN) comes from a major data provider with concrete recent results for both sides. Team news (evidence-1, buliNews) is from a reliable German beat outlet and is corroborated by Sports Mole (evidence-3). Matchday lineups (evidence-2, EL PAÍS, published 17:00Z, just before the 17:08Z cutoff) confirm actual XIs, resolving most of the pre-match uncertainty and directly informing the Villarreal GK-rotation observation. Odds (evidence-4) corroborate that the home>draw>away ranking is market-aligned, not a contrarian leap. Weather (evidence-5) is properly assessed as non-material. Reasoning quality is above average: contrary_case honestly presents the depleted Dortmund back line and Villarreal's attacking upside; limitations flag the Romero lineup conflict, date-level timestamp precision, and defensive absences; medium confidence is appropriately calibrated given those caveats. Deductions: the odds source is a low-tier aggregator (1xBet/Stake/bc.game compilation) rather than a sharp-book snapshot; the Romero availability conflict between El Periódico Mediterráneo and the EL PAÍS lineup is noted but not resolved within the packet; a minor typo ('ankkle') hints at light copy-editing but does not affect substance. None of these rise to a WATCH-level integrity concern; no fabricated signals, no hindsight leakage, no veto grounds. Evidence IDs for items 0-4 are material; the weather item (evidence-5) is explicitly non-material and excluded.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a37b585c-b36e-403d-847f-d520165097b3",
+    "run_id": "a37b585c-b36e-403d-847f-d520165097b3",
+    "model": "glm-5.2"
+  }
+}

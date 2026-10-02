@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260907T000302Z-m006",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:55c7c7d33fd9d9a8ccc1b12bbb320148d1b73a3632ab4acf12e5dcb59c70865b",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-espn-the-athletic",
+    "evidence-1-espn",
+    "evidence-3-fotmob-managing-madrid",
+    "evidence-4-yahoo-sports-tips-gg"
+  ],
+  "rationale": "The research is well-sourced and internally consistent. All four evidence items come from mainstream outlets (ESPN, FotMob, Yahoo) with URLs and publication dates preceding the cutoff, covering both teams' form, squad availability, and fixture context. Reasoning is balanced: it acknowledges the materially live away/draw case (Inter perfect start, near-full fitness vs Madrid's heavy defensive injuries) and caps confidence at medium, with a calibrated forecast (0.52/0.26/0.22) that is plausibly consistent with the evidence rather than overconfident. Limitations are candid (early-season sample, transition under new manager, stale H2H, no market prices used). Two minor weaknesses keep this from full confidence rather than warranting WATCH: (1) the summary's '6W-1D-0L H2H' and 'base rates for elite home sides' claims are not backed by a cited evidence item, and (2) the Mourinho-vs-Inter 1W-5L record is cited but then somewhat double-counted as supporting 'home' via venue narrative while also being flagged against. Neither rises to a contract violation; the evidence-to-conclusion chain is otherwise adequate. The injury evidence (evidence-3) is the single most material item and appropriately tempers the home lean.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:12798dfe-43aa-4cd5-9525-09f037a35c0c",
+    "run_id": "12798dfe-43aa-4cd5-9525-09f037a35c0c",
+    "model": "glm-5.2"
+  }
+}

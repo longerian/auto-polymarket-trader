@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260907T000302Z-m003-t2-7e26430dc64e",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:0d17098be882200163ed8cd1fbfb2a56bf64a68e5824f9c03dfe078eef72ea4d",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-page-recent-results",
+    "evidence-1-bulinews-rune-gjerulff",
+    "evidence-2-el-pa-s-matchday-lineups-page",
+    "evidence-4-toffeeweb-odds-compilation-1xbet-stake-bc-game"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. The form-gap claim (evidence-0, ESPN) is a verifiable results table from a major data provider. Team news (evidence-1, buliNews beat reporter) is corroborated by Sports Mole, and matchday lineups (evidence-2, EL PAÍS) are the strongest evidence class — an official lineup feed published 8 minutes before cutoff — confirming Dortmund's core intact while Villarreal rotates GK and benches key creators. The conclusion home > draw > away is corroborated independently by the odds snapshot (evidence-4) at ~1.8/4.0/4.2, and the research correctly reports market_consistency=aligned rather than overclaiming divergence. Reasoning adequacy is good: limitations honestly flag the Foyth/Romero lineup conflict (partially resolved by the EL PAÍS lineup showing Romero starting), the unusual Gulácsi rotation, date-level timestamp precision, and Dortmund's own defensive absences; the contrary_case articulates a genuine downside (depleted back line, Villarreal attacking talent) that justifies the medium rather than high confidence. H2H (evidence-3) is thin (single match) and weather (evidence-5) is self-declared non-material, so neither is load-bearing. No schema, market_id-binding, or market-blind violations detected; no veto grounds. Residual weaknesses — an unresolved source conflict on Villarreal's right-back, reliance on soft book odds from secondary aggregators — are disclosed, which is why this is CLEAR at moderate rather than high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f3e34860-18bc-42b8-9494-a40c7f1ae1a2",
+    "run_id": "f3e34860-18bc-42b8-9494-a40c7f1ae1a2",
+    "model": "glm-5.2"
+  }
+}

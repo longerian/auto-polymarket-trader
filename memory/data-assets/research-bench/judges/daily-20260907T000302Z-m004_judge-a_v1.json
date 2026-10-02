@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260907T000302Z-m004",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:bb7470d9f55e254c4035ca1ba66db30bd5fef65d4bc490d5b2a1389ff1b2925a",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-the-athletic-manchester-city-schedule",
+    "evidence-1-sports-mole-porto-vs-man-city-preview",
+    "evidence-2-racing-post-onefootball-espn-team-news",
+    "evidence-3-sports-mole-man-city-injury-list",
+    "evidence-5-sports-mole-porto-vs-man-city-preview",
+    "evidence-6-the-athletic-2026-27-champions-league-teams-ranked"
+  ],
+  "rationale": "The research demonstrates solid evidentiary practice: six evidence items from reputable outlets (The Athletic, Sports Mole, Racing Post/OneFootball/ESPN), each with URL, publication date, directional support, and reliability notes. Multi-source convergence on the Porto absence list (Aghehowa ACL, Bednarek suspension, Froholdt concussion) strengthens the most decision-relevant evidence. The reasoning is balanced: it supports the away pick (City 3/3 form, Haaland in form, Porto absences) while honestly weighing contrary factors (Porto 5/5 domestic start, Dragao home advantage, City's poor UCL away record of 2W in last 9, new-manager variance under Maresca). The contrary_case is substantive rather than perfunctory. Limitations are candidly stated (unofficial lineups, small-sample rebuild variance, no market prices incorporated). The 0.53/0.25/0.22 forecast with 'medium' confidence and 'aligned' market consistency is internally coherent and appropriately hedged given the acknowledged variance. No cherry-picking, no hindsight leakage, no overclaiming. Minor deduction: absence of decision-time market odds is a real gap for calibration, but it is disclosed rather than hidden, so it does not warrant WATCH. Verdict: CLEAR, high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:c3ddd9cf-bbab-4004-be34-280f0d220173",
+    "run_id": "c3ddd9cf-bbab-4004-be34-280f0d220173",
+    "model": "glm-5.2"
+  }
+}
