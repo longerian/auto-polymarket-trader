@@ -2124,6 +2124,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_collect_effect_proof.py",
             "sidecar_collect_completion.py",
             "sidecar_prepare_assembler.py",
+            "sidecar_prepare_fact_producer.py",
             "sidecar_prepare_persistence.py",
         ):
             continue

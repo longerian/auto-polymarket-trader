@@ -3,7 +3,12 @@
 Adversarial coverage for the frozen ADR
 ``docs/architecture/2026-09-30-v3-04v3c2a-deterministic-prepare-assembler-plan.md``
 (section 12 matrix plus the section 13 V2 characterization
-fixtures):
+fixtures), updated for the V3-04V3c3a genuine producer handoff:
+every assembly-intended fact set is minted through the validated
+producer over authenticated captures, while direct construction
+stays the tool of the purely structural fact-set tests and is
+additionally proven to reject at the assembly boundary before any
+fence, route, or result.
 
 1. identical exact inputs assemble equal fact-set/work-plan/task/
    work/output/manifest identities, canonical bytes, and acceptance
@@ -100,6 +105,8 @@ from trader.agents import (
 )
 from trader.application import (
     DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
+    DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+    DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION,
     DAILY_REVIEW_PREPARE_FACT_SET_VERSION,
     DAILY_REVIEW_PREPARE_WORK_PLAN_VERSION,
     AssembleSidecarPrepareManifestRequest,
@@ -107,10 +114,15 @@ from trader.application import (
     PrepareBlindPacketFact,
     PrepareCandidateDisposition,
     PrepareCandidateFact,
+    PrepareCapturedSource,
     PrepareSourceFact,
+    PrepareSourceInventoryEntry,
+    ProduceDailyReviewPrepareFactsRequest,
     SidecarPrepareAssemblyRejection,
     SidecarPrepareAssemblyResult,
+    SidecarPrepareFactProductionRejection,
     assemble_sidecar_prepare_manifest,
+    produce_daily_review_prepare_facts,
 )
 from trader.application import sidecar_prepare_assembler as assembler_module
 from trader.jobs import (
@@ -161,6 +173,11 @@ INTENT_FINGERPRINT = "c" * 64
 PARENT_FINGERPRINT = "f" * 64
 INTENT_EVIDENCE = (SidecarEvidenceRef(ref="evidence://prepare", sha256="e" * 64),)
 
+CUTOFF_TEXT = CUTOFF.isoformat()
+DEADLINE_TEXT = DEADLINE.isoformat()
+PRE_CUTOFF_TEXT = (CUTOFF - timedelta(hours=1)).isoformat()
+POST_CUTOFF_TEXT = (CUTOFF + timedelta(hours=1)).isoformat()
+
 
 def _digest(char: str, index: int) -> str:
     return (char * 63 + str(index))[:64]
@@ -169,22 +186,6 @@ def _digest(char: str, index: int) -> str:
 SRC_A = _digest("9", 1)
 SRC_B = _digest("9", 2)
 SRC_C = _digest("9", 3)
-
-
-def _pkt(ordinal: int, judge: str) -> str:
-    """A distinct packet digest per candidate ordinal and judge."""
-
-    return "4" * 58 + f"{ordinal:05d}" + judge
-
-
-def _src(index: int) -> str:
-    """A distinct source digest per fixture index."""
-
-    return "6" * 58 + f"{index:05d}" + "e"
-
-
-PKT_A = _pkt(0, "a")
-PKT_B = _pkt(0, "b")
 
 
 # -- scene builders --------------------------------------------------------------
@@ -257,9 +258,11 @@ def _intent_record(
     occurred_at: datetime = INTENT_AT,
     occurrence_id: str = OCCURRENCE_ID,
     job_id: str = JOB_ID,
+    checkpoint_id: str = INTENT_ID,
+    semantic_fingerprint: str = INTENT_FINGERPRINT,
 ) -> SidecarCheckpointRecord:
     return SidecarCheckpointRecord(
-        checkpoint_id=INTENT_ID,
+        checkpoint_id=checkpoint_id,
         schema_version=1,
         occurrence_id=occurrence_id,
         parent_job_id=job_id,
@@ -268,7 +271,7 @@ def _intent_record(
         kind=SidecarCheckpointKind.INTENT,
         idempotency_key="pi-1",
         operation_key="op-prepare",
-        semantic_fingerprint=INTENT_FINGERPRINT,
+        semantic_fingerprint=semantic_fingerprint,
         authorized_attempt_count=1,
         occurred_at=occurred_at,
         recorded_at=occurred_at,
@@ -319,6 +322,214 @@ def _occurrence(
         registered_at=NOW,
         checkpoints=checkpoints,
     )
+
+
+# -- genuine producer fixtures (V3-04V3c3a handoff) -------------------------------
+
+
+def _evidence_item(
+    published_at: str = PRE_CUTOFF_TEXT, **overrides
+) -> dict:
+    item = {
+        "claim": "fixture claim",
+        "source_url": "https://example.test/report",
+        "source_name": "Fixture Wire",
+        "published_at": published_at,
+        "supports": "home",
+    }
+    item.update(overrides)
+    return item
+
+
+def _ready_research(evidence=None, **overrides) -> dict:
+    research = {
+        "ranking": "home",
+        "confidence": "medium",
+        "summary": "fixture summary",
+        "evidence": [_evidence_item()] if evidence is None else evidence,
+    }
+    research.update(overrides)
+    return research
+
+
+def _envelope(
+    source_id: str,
+    candidate,
+    *,
+    schema: str = DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+    occurrence_id: str = OCCURRENCE_ID,
+    parent_job_fingerprint: str = PARENT_FINGERPRINT,
+    intent_checkpoint_id: str = INTENT_ID,
+    intent_fingerprint: str = INTENT_FINGERPRINT,
+) -> dict:
+    return {
+        "$schema": schema,
+        "source_id": source_id,
+        "occurrence_id": occurrence_id,
+        "parent_job_fingerprint": parent_job_fingerprint,
+        "intent_checkpoint_id": intent_checkpoint_id,
+        "intent_fingerprint": intent_fingerprint,
+        "candidate": candidate,
+    }
+
+
+def _capture_bytes(envelope: dict) -> bytes:
+    return json.dumps(
+        envelope, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+
+
+def _capture(source_id: str, candidate, **kwargs) -> PrepareCapturedSource:
+    return PrepareCapturedSource(
+        source_id=source_id,
+        content_bytes=_capture_bytes(_envelope(source_id, candidate, **kwargs)),
+    )
+
+
+def _produced(occurrence: DailyReviewSidecarOccurrence, captures):
+    inventory = tuple(
+        PrepareSourceInventoryEntry(
+            source_id=capture.source_id,
+            captured_sha256=sha256(capture.content_bytes).hexdigest(),
+        )
+        for capture in captures
+    )
+    return produce_daily_review_prepare_facts(
+        ProduceDailyReviewPrepareFactsRequest(
+            producer_contract_version=(
+                DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION
+            ),
+            occurrence=occurrence,
+            source_inventory=inventory,
+            captures=tuple(captures),
+        )
+    )
+
+
+def _ready_spec(
+    candidate_id: str = "cand-1",
+    ordinal: int = 0,
+    *,
+    cutoff_text: str = CUTOFF_TEXT,
+    deadline_text: str = DEADLINE_TEXT,
+    research=None,
+) -> dict:
+    return {
+        "ordinal": ordinal,
+        "candidate_id": candidate_id,
+        "terminally_suppressed": False,
+        "decision_cutoff": cutoff_text,
+        "deadline": deadline_text,
+        "research": research if research is not None else _ready_research(),
+    }
+
+
+def _suppressed_spec(candidate_id: str, ordinal: int = 0) -> dict:
+    return {
+        "ordinal": ordinal,
+        "candidate_id": candidate_id,
+        "terminally_suppressed": True,
+        "decision_cutoff": None,
+        "deadline": None,
+        "research": {},
+    }
+
+
+def _cutoff_spec(
+    candidate_id: str, ordinal: int, cutoff_text, disposition
+) -> dict:
+    research = {} if disposition is None else _ready_research()
+    return {
+        "ordinal": ordinal,
+        "candidate_id": candidate_id,
+        "terminally_suppressed": False,
+        "decision_cutoff": cutoff_text,
+        "deadline": DEADLINE_TEXT,
+        "research": research,
+    }
+
+
+def _no_evidence_spec(candidate_id: str, ordinal: int = 0) -> dict:
+    return {
+        "ordinal": ordinal,
+        "candidate_id": candidate_id,
+        "terminally_suppressed": False,
+        "decision_cutoff": CUTOFF_TEXT,
+        "deadline": DEADLINE_TEXT,
+        "research": {"ranking": "home", "evidence": []},
+    }
+
+
+def _no_pre_cutoff_spec(candidate_id: str, ordinal: int = 0) -> dict:
+    return {
+        "ordinal": ordinal,
+        "candidate_id": candidate_id,
+        "terminally_suppressed": False,
+        "decision_cutoff": CUTOFF_TEXT,
+        "deadline": DEADLINE_TEXT,
+        "research": _ready_research(
+            evidence=[_evidence_item(published_at=POST_CUTOFF_TEXT)]
+        ),
+    }
+
+
+_DEFAULT_SPECS = {"source-0": _ready_spec("cand-1")}
+
+
+def _genuine(
+    occurrence: DailyReviewSidecarOccurrence | None = None,
+    specs: dict | None = None,
+):
+    """Mint one genuine production result over the exact durable scene.
+
+    The envelope lineage of every capture binds the exact occurrence
+    supplied, so genuine facts for drifted or second scenes carry that
+    scene's truth (and therefore reject rebinding at assembly).
+    """
+
+    if occurrence is None:
+        occurrence = _occurrence()
+    if specs is None:
+        specs = _DEFAULT_SPECS
+    intent = occurrence.checkpoints[0]
+    return _produced(
+        occurrence,
+        [
+            _capture(
+                source_id,
+                candidate,
+                occurrence_id=occurrence.occurrence_id,
+                parent_job_fingerprint=occurrence.parent_job_fingerprint,
+                intent_checkpoint_id=intent.checkpoint_id,
+                intent_fingerprint=intent.semantic_fingerprint,
+            )
+            for source_id, candidate in specs.items()
+        ],
+    )
+
+
+def _genuine_facts(
+    occurrence: DailyReviewSidecarOccurrence | None = None,
+    specs: dict | None = None,
+) -> DailyReviewPrepareFactSet:
+    return _genuine(occurrence, specs).fact_set
+
+
+def _packet_digests(production, candidate_id: str) -> dict:
+    return {
+        packet.role: packet.sha256
+        for packet in production.blind_packets
+        if packet.candidate_id == candidate_id
+    }
+
+
+# -- direct-construction structural fixtures ---------------------------------------
+
+
+def _pkt(ordinal: int, judge: str) -> str:
+    """A distinct packet digest per candidate ordinal and judge."""
+
+    return "4" * 58 + f"{ordinal:05d}" + judge
 
 
 def _packet(
@@ -466,6 +677,8 @@ def _facts(
     intent_checkpoint_id: str = INTENT_ID,
     intent_fingerprint: str = INTENT_FINGERPRINT,
 ) -> DailyReviewPrepareFactSet:
+    """One directly constructed (structurally valid, non-genuine) fact set."""
+
     candidate_tuple = tuple(candidates)
     if sources is None:
         sources = _sources_for(candidate_tuple)
@@ -499,7 +712,7 @@ def _request(
     code_revision: str = CODE_REVISION,
 ) -> AssembleSidecarPrepareManifestRequest:
     if facts is None:
-        facts = _facts([_ready_candidate(0, "cand-1")])
+        facts = _genuine_facts(occurrence)
     return AssembleSidecarPrepareManifestRequest(
         assembler_contract_version=DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
         occurrence=occurrence if occurrence is not None else _occurrence(),
@@ -519,20 +732,18 @@ def _assemble(**kwargs) -> SidecarPrepareAssemblyResult:
 
 
 def test_identical_inputs_assemble_identical_results_across_repeated_calls():
-    candidates = [
-        _ready_candidate(0, "cand-1"),
-        _non_ready_candidate(
-            1,
-            "cand-2",
-            PrepareCandidateDisposition.UNJUDGEABLE_NO_EVIDENCE,
-            source=SRC_B,
-        ),
-        _ready_candidate(2, "cand-3", source=SRC_C),
-    ]
-    request = _request(facts=_facts(candidates))
+    specs = {
+        "source-0": _ready_spec("cand-1"),
+        "source-1": _no_evidence_spec("cand-2", ordinal=1),
+        "source-2": _ready_spec("cand-3", ordinal=2),
+    }
+    facts = _genuine_facts(specs=specs)
+    request = _request(facts=facts)
     first = assemble_sidecar_prepare_manifest(request)
     second = assemble_sidecar_prepare_manifest(request)
-    third = assemble_sidecar_prepare_manifest(_request(facts=_facts(candidates)))
+    third = assemble_sidecar_prepare_manifest(
+        _request(facts=_genuine_facts(specs=specs))
+    )
 
     assert first == second
     assert hash(first) == hash(second)
@@ -557,10 +768,10 @@ def test_identical_inputs_assemble_identical_results_across_repeated_calls():
             o.output_id for t in item_second.tasks for o in t.outputs
         ]
         assert item_first.semantic_sha256 == item_second.semantic_sha256
-    # The fact-set fingerprint equals the independent oracle derivation.
-    sources = _sources_for(candidates)
+    # The fact-set fingerprint equals the independent oracle derivation
+    # over the produced fact values.
     assert first.fact_set_fingerprint == _oracle_fact_set_fingerprint(
-        sources, tuple(candidates)
+        facts.source_facts, facts.candidates
     )
     # The acceptance command carries the exact request ownership facts.
     assert first.accept_command.expected_attempt_count == 1
@@ -572,12 +783,16 @@ def test_frozen_public_versions_are_exact():
     assert DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION == 1
     assert DAILY_REVIEW_PREPARE_FACT_SET_VERSION == 1
     assert DAILY_REVIEW_PREPARE_WORK_PLAN_VERSION == 1
+    assert DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION == 1
 
 
 # -- matrix 2/3: semantic change propagation and ordering ------------------------
 
 
-def test_source_reordering_is_semantic_and_changes_every_downstream_identity():
+def test_source_identity_and_order_are_semantic_in_every_identity():
+    # Structural proof: the fact-set fingerprint covers the ordered
+    # source tuple, so reversing the same sources is a different fact
+    # set even before any assembly.
     ready = _ready_candidate(0, "cand-1", source=SRC_A)
     suppressed = _non_ready_candidate(
         1,
@@ -586,32 +801,55 @@ def test_source_reordering_is_semantic_and_changes_every_downstream_identity():
         source=SRC_B,
     )
     sources = _sources_for([ready, suppressed])
-    original = _assemble(facts=_facts([ready, suppressed], sources))
-    reordered = _assemble(facts=_facts([ready, suppressed], tuple(reversed(sources))))
-    assert original.fact_set_fingerprint != reordered.fact_set_fingerprint
-    assert original.work_plan_bytes != reordered.work_plan_bytes
-    assert original.work_plan_sha256 != reordered.work_plan_sha256
-    assert original.manifest.manifest_fingerprint != (
-        reordered.manifest.manifest_fingerprint
+    forward = _facts([ready, suppressed], sources)
+    reversed_sources = tuple(reversed(sources))
+    flipped = _facts([ready, suppressed], reversed_sources)
+    assert forward.fact_set_fingerprint != flipped.fact_set_fingerprint
+    # Genuine assembly proof: which source id carries which candidate is
+    # semantic, and every downstream identity covers it.
+    a = _assemble(
+        facts=_genuine_facts(
+            specs={
+                "source-0": _ready_spec("cand-1"),
+                "source-1": _suppressed_spec("cand-2", ordinal=1),
+            }
+        )
     )
-    assert original.manifest.manifest_id != reordered.manifest.manifest_id
+    b = _assemble(
+        facts=_genuine_facts(
+            specs={
+                "source-0": _suppressed_spec("cand-2"),
+                "source-1": _ready_spec("cand-1", ordinal=1),
+            }
+        )
+    )
+    assert a.fact_set_fingerprint != b.fact_set_fingerprint
+    assert a.work_plan_bytes != b.work_plan_bytes
+    assert a.work_plan_sha256 != b.work_plan_sha256
+    assert a.manifest.manifest_fingerprint != b.manifest.manifest_fingerprint
+    assert a.manifest.manifest_id != b.manifest.manifest_id
 
 
 def test_candidate_reordering_is_a_deliberate_identity_change():
-    first = _ready_candidate(0, "cand-1", source=SRC_A)
-    second = _ready_candidate(1, "cand-2", source=SRC_B)
-    original = _assemble(facts=_facts([first, second]))
+    original = _assemble(
+        facts=_genuine_facts(
+            specs={
+                "source-0": _ready_spec("cand-1"),
+                "source-1": _ready_spec("cand-2", ordinal=1),
+            }
+        )
+    )
     deliberate = _assemble(
-        facts=_facts(
-            [
-                _ready_candidate(0, "cand-2", source=SRC_B),
-                _ready_candidate(1, "cand-1", source=SRC_A),
-            ]
+        facts=_genuine_facts(
+            specs={
+                "source-0": _ready_spec("cand-2"),
+                "source-1": _ready_spec("cand-1", ordinal=1),
+            }
         )
     )
     assert original.fact_set_fingerprint != deliberate.fact_set_fingerprint
     assert original.manifest.manifest_id != deliberate.manifest.manifest_id
-    # Work-item order follows the candidate tuple order (stable
+    # Work-item order follows the candidate ordinal order (stable
     # handoff), and every moved candidate's identity legitimately
     # changes: the ordinal participates in the work-item/task/output
     # derivations, so a deliberate reorder is never a silent swap.
@@ -626,9 +864,9 @@ def test_candidate_reordering_is_a_deliberate_identity_change():
         "cand-1",
     ]
     assert len(deliberate.manifest.work_items) == len(original.manifest.work_items)
-    assert {item.semantic_sha256 for item in deliberate.manifest.work_items}.isdisjoint(
-        {item.semantic_sha256 for item in original.manifest.work_items}
-    )
+    assert {
+        item.semantic_sha256 for item in deliberate.manifest.work_items
+    }.isdisjoint({item.semantic_sha256 for item in original.manifest.work_items})
 
 
 def test_candidate_ordinal_order_drift_rejects_rather_than_normalizing():
@@ -650,30 +888,33 @@ def test_candidate_ordinal_order_drift_rejects_rather_than_normalizing():
                 _ready_candidate(2, "cand-2", source=SRC_B),
             ]
         )
+    # The producer kernel keeps the same rule at the envelope level.
+    with pytest.raises(SidecarPrepareFactProductionRejection):
+        _genuine(
+            specs={
+                "source-0": _ready_spec("cand-1", ordinal=1),
+                "source-1": _ready_spec("cand-2", ordinal=2),
+            }
+        )
 
 
 def test_disposition_cutoff_deadline_and_packet_changes_are_all_semantic():
-    ready = _ready_candidate(0, "cand-1")
-    baseline = _assemble(facts=_facts([ready]))
+    baseline = _assemble(facts=_genuine_facts())
 
-    other_family = _facts(
-        [
-            _non_ready_candidate(
-                0, "cand-1", PrepareCandidateDisposition.UNJUDGEABLE_NO_EVIDENCE
-            ),
-        ],
-        (PrepareSourceFact("source-0", SRC_A),),
+    changed_disposition = _assemble(
+        facts=_genuine_facts(specs={"source-0": _no_evidence_spec("cand-1")})
     )
-    changed_disposition = _assemble(facts=other_family)
     assert baseline.fact_set_fingerprint != changed_disposition.fact_set_fingerprint
     assert baseline.manifest.manifest_id != changed_disposition.manifest.manifest_id
 
     cutoff_moved = CUTOFF + timedelta(minutes=30)
     moved = _assemble(
-        facts=_facts(
-            [
-                _ready_candidate(0, "cand-1", cutoff=cutoff_moved),
-            ]
+        facts=_genuine_facts(
+            specs={
+                "source-0": _ready_spec(
+                    "cand-1", cutoff_text=cutoff_moved.isoformat()
+                )
+            }
         )
     )
     assert baseline.fact_set_fingerprint != moved.fact_set_fingerprint
@@ -691,39 +932,60 @@ def test_disposition_cutoff_deadline_and_packet_changes_are_all_semantic():
     )
 
     deadline_moved = _assemble(
-        facts=_facts(
-            [
-                _ready_candidate(0, "cand-1", deadline=DEADLINE + timedelta(hours=1)),
-            ]
+        facts=_genuine_facts(
+            specs={
+                "source-0": _ready_spec(
+                    "cand-1",
+                    deadline_text=(DEADLINE + timedelta(hours=1)).isoformat(),
+                )
+            }
         )
     )
     assert baseline.manifest.manifest_fingerprint != (
         deadline_moved.manifest.manifest_fingerprint
     )
 
-    packet_changed = _assemble(
-        facts=_facts(
-            [
-                _ready_candidate(0, "cand-1", packet_b=_pkt(9, "b")),
-            ]
-        )
+    baseline_production = _genuine()
+    packet_changed_production = _genuine(
+        specs={
+            "source-0": _ready_spec(
+                "cand-1",
+                research=_ready_research(
+                    evidence=[_evidence_item(claim="changed fixture claim")]
+                ),
+            )
+        }
     )
+    packet_changed = _assemble(facts=packet_changed_production.fact_set)
     assert baseline.manifest.manifest_fingerprint != (
         packet_changed.manifest.manifest_fingerprint
+    )
+    baseline_digests = _packet_digests(baseline_production, "cand-1")
+    changed_digests = _packet_digests(packet_changed_production, "cand-1")
+    assert (
+        baseline_digests[AgentRole.DAILY_REVIEW_JUDGE_B]
+        != changed_digests[AgentRole.DAILY_REVIEW_JUDGE_B]
     )
     assert (
         baseline.manifest.work_items[0].tasks[1].blind_packet.blind_packet_id
         != packet_changed.manifest.work_items[0].tasks[1].blind_packet.blind_packet_id
     )
 
-    retargeted = _facts(
-        [_ready_candidate(0, "cand-1", source=SRC_B)],
-        (PrepareSourceFact("source-0", SRC_B),),
+    # Retargeting the candidate to a different source changes the
+    # source-bound identities: the manifest input addresses the other
+    # source's derived decision-source digest.
+    retarget_production = _genuine(
+        specs={"source-1": _ready_spec("cand-1")}
     )
-    retarget = _assemble(facts=retargeted)
+    retarget = _assemble(facts=retarget_production.fact_set)
     assert baseline.fact_set_fingerprint != retarget.fact_set_fingerprint
-    assert baseline.manifest.work_items[0].tasks[0].blind_packet.sha256 == PKT_A
-    assert retarget.manifest.inputs[0].sha256 == SRC_B
+    assert retarget.manifest.inputs[0].sha256 == (
+        retarget_production.decision_sources[0].sha256
+    )
+    assert retarget.manifest.inputs[0].sha256 != baseline.manifest.inputs[0].sha256
+    assert baseline.manifest.work_items[0].tasks[0].blind_packet.sha256 == (
+        baseline_digests[AgentRole.DAILY_REVIEW_JUDGE_A]
+    )
 
 
 def test_code_revision_change_changes_plan_and_every_task_identity():
@@ -799,10 +1061,13 @@ def _task_spec_oracle(
 
 
 def test_task_spec_digest_genuinely_covers_business_inputs_and_route_policy():
-    candidate = _ready_candidate(0, "cand-1")
-    result = _assemble(facts=_facts([candidate]))
+    production = _genuine()
+    facts = production.fact_set
+    result = _assemble(facts=facts)
     task = result.manifest.work_items[0].tasks[0]
+    candidate = facts.candidates[0]
     packet = candidate.blind_packets[0]
+    source_digest = production.decision_sources[0].sha256
 
     binding = _task_binding(candidate, packet)
     tagged = assembler_module._tagged_digest
@@ -823,14 +1088,14 @@ def test_task_spec_digest_genuinely_covers_business_inputs_and_route_policy():
     )
     source_ref = assembler_module.SIDECAR_PREPARE_SOURCE_REF_PREFIX + tagged(
         assembler_module.SIDECAR_PREPARE_SOURCE_REF_SCHEMA,
-        {"source_id": "source-0", "source_sha256": SRC_A},
+        {"source_id": "source-0", "source_sha256": source_digest},
     )
     oracle = _task_spec_oracle(
         task_id=task.task_id,
         subject_id=subject_id,
         input_refs=(
             (packet_ref, packet.packet_sha256),
-            (source_ref, SRC_A),
+            (source_ref, source_digest),
         ),
         created_at=INTENT_AT,
         decision_cutoff=CUTOFF,
@@ -848,7 +1113,7 @@ def test_task_spec_digest_genuinely_covers_business_inputs_and_route_policy():
     for mutation in (
         {"task_id": "drsptk_" + "0" * 64},
         {"subject_id": "drspst_" + "0" * 64},
-        {"input_refs": [[packet_ref, PKT_A], ["drsprf_" + "0" * 64, SRC_A]]},
+        {"input_refs": [[packet_ref, "0" * 64], ["drsprf_" + "0" * 64, source_digest]]},
         {"created_at": (INTENT_AT + MICROSECOND).isoformat()},
         {"decision_cutoff": (CUTOFF + MICROSECOND).isoformat()},
         {"deadline": (DEADLINE + MICROSECOND).isoformat()},
@@ -858,7 +1123,10 @@ def test_task_spec_digest_genuinely_covers_business_inputs_and_route_policy():
         fields = {
             "task_id": task.task_id,
             "subject_id": subject_id,
-            "input_refs": [[packet_ref, PKT_A], [source_ref, SRC_A]],
+            "input_refs": [
+                [packet_ref, packet.packet_sha256],
+                [source_ref, source_digest],
+            ],
             "created_at": INTENT_AT.isoformat(),
             "decision_cutoff": CUTOFF.isoformat(),
             "deadline": DEADLINE.isoformat(),
@@ -873,7 +1141,7 @@ def test_task_spec_digest_genuinely_covers_business_inputs_and_route_policy():
     wrong_route = _task_spec_oracle(
         task_id=task.task_id,
         subject_id=subject_id,
-        input_refs=((packet_ref, PKT_A), (source_ref, SRC_A)),
+        input_refs=((packet_ref, packet.packet_sha256), (source_ref, source_digest)),
         created_at=INTENT_AT,
         decision_cutoff=CUTOFF,
         deadline=DEADLINE,
@@ -896,8 +1164,8 @@ def test_task_spec_digest_genuinely_covers_business_inputs_and_route_policy():
             task_id=task.task_id,
             subject_id=subject_id,
             input_refs=(
-                ArtifactRef(ref=packet_ref, sha256=PKT_A),
-                ArtifactRef(ref=source_ref, sha256=SRC_A),
+                ArtifactRef(ref=packet_ref, sha256=packet.packet_sha256),
+                ArtifactRef(ref=source_ref, sha256=source_digest),
             ),
             created_at=INTENT_AT,
             decision_cutoff=CUTOFF,
@@ -914,13 +1182,14 @@ def test_task_spec_digest_genuinely_covers_business_inputs_and_route_policy():
 
 
 def test_empty_and_advanced_prefixes_reject_before_any_result():
+    facts = _genuine_facts()
     with pytest.raises(SidecarPrepareAssemblyRejection) as empty:
-        _assemble(occurrence=_occurrence(checkpoints=()))
+        _assemble(occurrence=_occurrence(checkpoints=()), facts=facts)
     assert "sequence-1 prepare" in str(empty.value)
     intent = _intent_record()
     advanced = _occurrence(checkpoints=(intent, _completed_record(intent)))
     with pytest.raises(SidecarPrepareAssemblyRejection) as grown:
-        _assemble(occurrence=_occurrence(checkpoints=advanced.checkpoints))
+        _assemble(occurrence=_occurrence(checkpoints=advanced.checkpoints), facts=facts)
     assert "sequence-1 prepare" in str(grown.value)
 
 
@@ -943,10 +1212,11 @@ def test_cross_occurrence_facts_reject_instead_of_rebinding():
     with pytest.raises(ValueError, match="bound to a different occurrence"):
         _occurrence(checkpoints=(foreign_record,))
 
-    # A second valid scene: its own correctly bound fact set assembles
-    # its own distinct manifest, while the first scene's fact object —
-    # bound to the first occurrence, parent, and intent — is never
-    # rebound to the second scene and rejects before any result exists.
+    # A second valid scene: its own correctly bound genuine fact set
+    # assembles its own distinct manifest, while the first scene's
+    # genuine fact set — bound to the first occurrence, parent, and
+    # intent — is never rebound to the second scene and rejects before
+    # any result exists.
     other_job = _sidecar_job(job_id="job-dr-2", occurrence_id="occ-dr-2")
     other_intent = _intent_record(occurrence_id="occ-dr-2", job_id="job-dr-2")
     other_occurrence = _occurrence(
@@ -959,21 +1229,19 @@ def test_cross_occurrence_facts_reject_instead_of_rebinding():
         assemble_sidecar_prepare_manifest(
             _request(
                 occurrence=other_occurrence,
-                facts=_facts([_ready_candidate(0, "cand-1")]),
+                facts=_genuine_facts(),
             )
         )
     assert "occurrence binding must equal" in str(excinfo.value)
     assert excinfo.value.__cause__ is None
 
-    other_facts = _facts(
-        [_ready_candidate(0, "cand-1")],
-        occurrence_id="occ-dr-2",
-        parent_job_fingerprint="e" * 64,
-        intent_checkpoint_id=other_intent.checkpoint_id,
-        intent_fingerprint=other_intent.semantic_fingerprint,
-    )
     other = assemble_sidecar_prepare_manifest(
-        _request(occurrence=other_occurrence, facts=other_facts)
+        _request(
+            occurrence=other_occurrence,
+            facts=_genuine_facts(
+                other_occurrence, {"source-0": _ready_spec("cand-1")}
+            ),
+        )
     )
     assert other.manifest.occurrence_id == "occ-dr-2"
     assert other.manifest.manifest_id != mine.manifest.manifest_id
@@ -983,44 +1251,56 @@ def test_cross_occurrence_facts_reject_instead_of_rebinding():
 
 
 def test_every_durable_binding_drift_rejects_fail_closed():
-    ready = [_ready_candidate(0, "cand-1")]
+    base = _occurrence()
 
-    def rejects(facts, fragment):
+    def rejects(occurrence, fragment):
         with pytest.raises(SidecarPrepareAssemblyRejection) as excinfo:
-            _assemble(facts=facts)
+            assemble_sidecar_prepare_manifest(
+                _request(
+                    occurrence=base,
+                    facts=_genuine_facts(
+                        occurrence, {"source-0": _ready_spec("cand-1")}
+                    ),
+                )
+            )
         text = str(excinfo.value)
         assert fragment in text
         assert SENTINEL_TOKEN not in text
         assert excinfo.value.__cause__ is None
 
-    # Cross-occurrence facts.
-    rejects(
-        _facts(ready, occurrence_id="occ-dr-9"),
-        "occurrence binding must equal",
+    # Cross-occurrence facts: a genuine production for a different
+    # occurrence identity.
+    other_job = _sidecar_job(job_id="job-dr-9", occurrence_id="occ-dr-9")
+    other_occurrence = _occurrence(
+        job=other_job,
+        checkpoints=(_intent_record(occurrence_id="occ-dr-9", job_id="job-dr-9"),),
     )
-    # Cross-parent facts: the same occurrence with a different parent
-    # fingerprint in the fact set.
+    rejects(other_occurrence, "occurrence binding must equal")
+    # Cross-parent facts: the same occurrence identity under a
+    # different immutable parent fingerprint.
     rejects(
-        _facts(ready, parent_job_fingerprint=_digest("f", 9)),
+        _occurrence(fingerprint=_digest("f", 9)),
         "parent binding must equal",
     )
     # A changed sequence-1 intent checkpoint binding.
     rejects(
-        _facts(ready, intent_checkpoint_id="drscp_" + "9" * 64),
+        _occurrence(
+            checkpoints=(_intent_record(checkpoint_id="drscp_" + "9" * 64),)
+        ),
         "intent binding must equal",
     )
     # A changed durable intent fingerprint binding.
     rejects(
-        _facts(ready, intent_fingerprint=_digest("c", 9)),
+        _occurrence(
+            checkpoints=(_intent_record(semantic_fingerprint=_digest("c", 9)),)
+        ),
         "intent semantics must equal",
     )
-    # The binding drift rejects before any fact-set shape complaint:
-    # even a fact set that is otherwise completely valid never reaches
-    # routing or minting against another scene.
-    assert (
-        _facts(ready).fact_set_fingerprint
-        != _facts(ready, intent_fingerprint=_digest("c", 9)).fact_set_fingerprint
-    )
+    # The binding drift rejects with distinct fact-set identities: a
+    # drifted production never aliases the base scene.
+    assert _genuine_facts(base).fact_set_fingerprint != _genuine_facts(
+        _occurrence(checkpoints=(_intent_record(semantic_fingerprint=_digest("c", 9)),))
+    ).fact_set_fingerprint
     # Shape exactness of the binding fields themselves.
     ready_fact = _ready_candidate(0, "cand-1")
     sources = _sources_for([ready_fact])
@@ -1046,6 +1326,37 @@ def test_every_durable_binding_drift_rejects_fail_closed():
                 evaluated_candidate_count=1,
                 candidates=(ready_fact,),
                 fact_set_fingerprint="0" * 64,
+            )
+
+
+def test_directly_constructed_fact_sets_reject_before_any_fence_or_result():
+    # The structurally valid, correctly fingerprinted, directly
+    # constructed fact set of the pre-c3a fixtures is no longer
+    # genuine: the private handoff rejects it before the occurrence
+    # prefix, ownership fences, or routing could ever run.
+    with pytest.raises(SidecarPrepareAssemblyRejection) as excinfo:
+        _assemble(facts=_facts([_ready_candidate(0, "cand-1")]))
+    assert "not an exact genuine prepare fact set" in str(excinfo.value)
+    assert excinfo.value.__cause__ is None
+    # The rejection fires even for an occurrence that would itself
+    # reject later: non-genuine facts never reach any fence.
+    with pytest.raises(SidecarPrepareAssemblyRejection, match="genuine"):
+        _assemble(
+            facts=_facts([_ready_candidate(0, "cand-1")]),
+            occurrence=_occurrence(checkpoints=()),
+        )
+    # Duck types and non-fact values already reject at request
+    # construction: only an exact-class fact set can reach the gate.
+    for hostile in (None, SimpleNamespace(), {"contract_version": 1}):
+        with pytest.raises(ValueError):
+            AssembleSidecarPrepareManifestRequest(
+                assembler_contract_version=1,
+                occurrence=_occurrence(),
+                facts=hostile,
+                expected_attempt_count=1,
+                occurred_at=ACCEPT_AT,
+                claim_token=SENTINEL_TOKEN,
+                code_revision=CODE_REVISION,
             )
 
 
@@ -1112,7 +1423,7 @@ def test_request_and_fact_set_version_gates_fail_closed():
             AssembleSidecarPrepareManifestRequest(
                 assembler_contract_version=bad,
                 occurrence=_occurrence(),
-                facts=_facts([_ready_candidate(0, "cand-1")]),
+                facts=_genuine_facts(),
                 expected_attempt_count=1,
                 occurred_at=ACCEPT_AT,
                 claim_token=SENTINEL_TOKEN,
@@ -1169,23 +1480,25 @@ def test_fact_values_reject_every_non_exact_shape():
         PrepareSourceFact(source_id="s", source_sha256="a" * 63)
     # packet fact exactness
     with pytest.raises(ValueError, match="role must be an AgentRole member"):
-        _packet("daily_review.judge_a", PKT_A)
+        _packet("daily_review.judge_a", _digest("4", 1))
     with pytest.raises(ValueError, match="role must be an AgentRole member"):
-        _packet(_Str("daily_review.judge_a"), PKT_A)
+        _packet(_Str("daily_review.judge_a"), _digest("4", 1))
     with pytest.raises(ValueError, match="UTC-aware"):
         _packet(
-            AgentRole.DAILY_REVIEW_JUDGE_A, PKT_A, cutoff=CUTOFF.replace(tzinfo=None)
+            AgentRole.DAILY_REVIEW_JUDGE_A,
+            _digest("4", 1),
+            cutoff=CUTOFF.replace(tzinfo=None),
         )
     with pytest.raises(ValueError, match="UTC-aware"):
         _packet(
             AgentRole.DAILY_REVIEW_JUDGE_A,
-            PKT_A,
+            _digest("4", 1),
             cutoff=CUTOFF.replace(tzinfo=timezone(timedelta(hours=8))),
         )
     with pytest.raises((ValueError, TypeError)):
         _packet(
             AgentRole.DAILY_REVIEW_JUDGE_A,
-            PKT_A,
+            _digest("4", 1),
             cutoff=_DatetimeSub(2026, 9, 24, 14, 0, tzinfo=UTC),
         )
     # candidate exactness
@@ -1214,7 +1527,7 @@ def _agent_result_like() -> object:
         contract_version=1,
         identity=TaskIdentity("task-x", "daily_review.dual_judge", "cand-1"),
         model_request=ModelRequest(primary=ModelIdentity(provider="kimi", model="k3")),
-        input_refs=(ArtifactRef(ref="run-x", sha256=PKT_A),),
+        input_refs=(ArtifactRef(ref="run-x", sha256=_digest("4", 1)),),
         created_at=INTENT_AT,
         decision_cutoff=CUTOFF,
         deadline=DEADLINE,
@@ -1222,7 +1535,7 @@ def _agent_result_like() -> object:
         output_schema=SchemaIdentity("dual_judge_output", 1, _digest("5", 1)),
         expected_provenance=ExpectedProvenance(
             invocation_id="inv-x",
-            prompt=ArtifactRef(ref="p", sha256=PKT_B),
+            prompt=ArtifactRef(ref="p", sha256=_digest("4", 2)),
             code_revision=CODE_REVISION,
         ),
     )
@@ -1260,7 +1573,10 @@ def test_hindsight_and_result_objects_are_unrepresentable_or_rejected():
         "deadline",
         "blind_packets",
     ]
-    assert [f.name for f in dataclasses.fields(DailyReviewPrepareFactSet)] == [
+    # V3-04V3c3a adds exactly one private repr/compare-excluded
+    # capability field to the fact set.
+    fields = {f.name: f for f in dataclasses.fields(DailyReviewPrepareFactSet)}
+    assert list(fields) == [
         "contract_version",
         "occurrence_id",
         "parent_job_fingerprint",
@@ -1270,7 +1586,10 @@ def test_hindsight_and_result_objects_are_unrepresentable_or_rejected():
         "evaluated_candidate_count",
         "candidates",
         "fact_set_fingerprint",
+        "_capability",
     ]
+    assert not fields["_capability"].repr
+    assert not fields["_capability"].compare
     for hostile in (
         _agent_result_like(),
         {"source_id": "s", "source_sha256": SRC_A},
@@ -1294,7 +1613,7 @@ def test_hindsight_and_result_objects_are_unrepresentable_or_rejected():
         AssembleSidecarPrepareManifestRequest(
             assembler_contract_version=1,
             occurrence=SimpleNamespace(),
-            facts=_facts([_ready_candidate(0, "cand-1")]),
+            facts=_genuine_facts(),
             expected_attempt_count=1,
             occurred_at=ACCEPT_AT,
             claim_token=SENTINEL_TOKEN,
@@ -1320,11 +1639,11 @@ def test_hindsight_and_result_objects_are_unrepresentable_or_rejected():
             blind_packets=(
                 _PacketFactSub(
                     role=AgentRole.DAILY_REVIEW_JUDGE_A,
-                    packet_sha256=PKT_A,
+                    packet_sha256=_digest("4", 1),
                     decision_cutoff=CUTOFF,
                     source_sha256=SRC_A,
                 ),
-                _packet(AgentRole.DAILY_REVIEW_JUDGE_B, PKT_B),
+                _packet(AgentRole.DAILY_REVIEW_JUDGE_B, _digest("4", 2)),
             ),
         )
 
@@ -1385,8 +1704,8 @@ def test_fact_set_namespace_rules_reject_duplicates_and_gaps():
         build(
             _sources_for([ready, other]),
             (
-                _ready_candidate(0, "cand-1", packet_a=_pkt(1, "a")),
-                _ready_candidate(1, "cand-2", source=SRC_B, packet_a=_pkt(1, "a")),
+                _ready_candidate(0, "cand-1", packet_a=_digest("4", 7)),
+                _ready_candidate(1, "cand-2", source=SRC_B, packet_a=_digest("4", 7)),
             ),
         )
     with pytest.raises(ValueError, match="candidate tuple length"):
@@ -1411,8 +1730,8 @@ def test_ready_candidate_packet_rules_reject_every_deviation():
             blind_packets=packets,
         )
 
-    a = _packet(AgentRole.DAILY_REVIEW_JUDGE_A, PKT_A)
-    b = _packet(AgentRole.DAILY_REVIEW_JUDGE_B, PKT_B)
+    a = _packet(AgentRole.DAILY_REVIEW_JUDGE_A, _digest("4", 1))
+    b = _packet(AgentRole.DAILY_REVIEW_JUDGE_B, _digest("4", 2))
     with pytest.raises(ValueError, match="exactly two blind packet"):
         build((a,))
     with pytest.raises(ValueError, match="exactly two blind packet"):
@@ -1422,14 +1741,14 @@ def test_ready_candidate_packet_rules_reject_every_deviation():
     with pytest.raises(ValueError, match="Judge A then Judge B"):
         build(
             (
-                _packet(AgentRole.DAILY_REVIEW_JUDGE_B, PKT_A),
-                _packet(AgentRole.DAILY_REVIEW_JUDGE_A, PKT_B),
+                _packet(AgentRole.DAILY_REVIEW_JUDGE_B, _digest("4", 1)),
+                _packet(AgentRole.DAILY_REVIEW_JUDGE_A, _digest("4", 2)),
             )
         )
     with pytest.raises(ValueError, match="candidate source digest"):
         build(
             (
-                _packet(AgentRole.DAILY_REVIEW_JUDGE_A, PKT_A, source=SRC_B),
+                _packet(AgentRole.DAILY_REVIEW_JUDGE_A, _digest("4", 1), source=SRC_B),
                 b,
             )
         )
@@ -1437,7 +1756,9 @@ def test_ready_candidate_packet_rules_reject_every_deviation():
         build(
             (
                 _packet(
-                    AgentRole.DAILY_REVIEW_JUDGE_A, PKT_A, cutoff=CUTOFF + MICROSECOND
+                    AgentRole.DAILY_REVIEW_JUDGE_A,
+                    _digest("4", 1),
+                    cutoff=CUTOFF + MICROSECOND,
                 ),
                 b,
             )
@@ -1445,8 +1766,8 @@ def test_ready_candidate_packet_rules_reject_every_deviation():
     with pytest.raises(ValueError, match="digests must be distinct"):
         build(
             (
-                _packet(AgentRole.DAILY_REVIEW_JUDGE_A, PKT_A),
-                _packet(AgentRole.DAILY_REVIEW_JUDGE_B, PKT_A),
+                _packet(AgentRole.DAILY_REVIEW_JUDGE_A, _digest("4", 1)),
+                _packet(AgentRole.DAILY_REVIEW_JUDGE_B, _digest("4", 1)),
             )
         )
     with pytest.raises(ValueError, match="exact decision cutoff"):
@@ -1497,37 +1818,58 @@ def test_non_ready_candidates_reject_packets_and_deadlines():
                 disposition=disposition,
                 decision_cutoff=None,
                 deadline=None,
-                blind_packets=(_packet(AgentRole.DAILY_REVIEW_JUDGE_A, PKT_A),),
+                blind_packets=(
+                    _packet(AgentRole.DAILY_REVIEW_JUDGE_A, _digest("4", 1)),
+                ),
             )
 
 
 def test_ready_deadline_must_strictly_follow_the_durable_intent_time():
+    # The producer owns the ready-deadline fence now: a deadline at or
+    # before the durable intent time it was produced against is a
+    # typed production rejection, never a fact set.
+    for deadline_text in (
+        INTENT_AT.isoformat(),
+        (INTENT_AT - MICROSECOND).isoformat(),
+    ):
+        with pytest.raises(
+            SidecarPrepareFactProductionRejection, match="ready candidate"
+        ):
+            _genuine(
+                specs={
+                    "source-0": _ready_spec("cand-1", deadline_text=deadline_text)
+                }
+            )
+    # The c2a fence stays as the independent durable-truth recheck: a
+    # genuine fact set minted against one intent time never assembles
+    # under a same-identity scene whose durable intent time has moved
+    # past the candidate deadline.
+    drifted_intent = _intent_record(occurred_at=NOW + timedelta(hours=5))
+    drifted_scene = _occurrence(
+        job=_sidecar_job(
+            lease_until=NOW + timedelta(hours=6), deadline=NOW + timedelta(hours=7)
+        ),
+        checkpoints=(drifted_intent,),
+    )
     with pytest.raises(SidecarPrepareAssemblyRejection) as excinfo:
         _assemble(
-            facts=_facts(
-                [
-                    _ready_candidate(0, "cand-1", deadline=INTENT_AT),
-                ]
-            )
+            occurrence=drifted_scene,
+            facts=_genuine_facts(),
+            occurred_at=NOW + timedelta(hours=5, minutes=30),
         )
     assert "strictly after" in str(excinfo.value)
-    with pytest.raises(SidecarPrepareAssemblyRejection):
-        _assemble(
-            facts=_facts(
-                [
-                    _ready_candidate(0, "cand-1", deadline=INTENT_AT - MICROSECOND),
-                ]
-            )
-        )
-    # The business-input boundary agrees: a cutoff after the deadline
-    # fails closed through the V2a-owned task timing rule.
-    with pytest.raises(ValueError, match="decision_cutoff cannot be after"):
-        _assemble(
-            facts=_facts(
-                [
-                    _ready_candidate(0, "cand-1", cutoff=DEADLINE + timedelta(hours=1)),
-                ]
-            )
+    # A cutoff after the deadline now fails closed one boundary
+    # earlier, as the one typed production rejection — the candidate
+    # never becomes a fact the V2a-owned task timing rule could see.
+    with pytest.raises(SidecarPrepareFactProductionRejection, match="ready candidate"):
+        _genuine(
+            specs={
+                "source-0": _ready_spec(
+                    "cand-1",
+                    cutoff_text=(DEADLINE + timedelta(hours=2)).isoformat(),
+                    deadline_text=(DEADLINE + timedelta(hours=1)).isoformat(),
+                )
+            }
         )
 
 
@@ -1535,25 +1877,31 @@ def test_ready_deadline_must_strictly_follow_the_durable_intent_time():
 
 
 def test_ready_candidate_produces_exactly_two_tasks_in_fixed_ab_order():
-    result = _assemble(
-        facts=_facts(
-            [
-                _ready_candidate(0, "cand-1"),
-                _ready_candidate(1, "cand-2", source=SRC_B),
-            ]
-        )
+    production = _genuine(
+        specs={
+            "source-0": _ready_spec("cand-1"),
+            "source-1": _ready_spec("cand-2", ordinal=1),
+        }
     )
+    result = _assemble(facts=production.fact_set)
     assert len(result.manifest.work_items) == 2
     for item in result.manifest.work_items:
         assert len(item.tasks) == 2
-    for item in result.manifest.work_items:
+    for ordinal, item in enumerate(result.manifest.work_items):
+        candidate_id = f"cand-{ordinal + 1}"
+        pa = _packet_digests(production, candidate_id)[
+            AgentRole.DAILY_REVIEW_JUDGE_A
+        ]
+        pb = _packet_digests(production, candidate_id)[
+            AgentRole.DAILY_REVIEW_JUDGE_B
+        ]
         first_task, second_task = item.tasks
         routed_a = route_agent_task(
             assembler_module._JUDGE_A_ROUTE_SELECTION,
             AgentTaskBusinessInputs(
                 task_id=first_task.task_id,
                 subject_id="drspst_" + "0" * 64,
-                input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256=PKT_A),),
+                input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256=pa),),
                 created_at=INTENT_AT,
                 decision_cutoff=CUTOFF,
                 deadline=DEADLINE,
@@ -1566,7 +1914,7 @@ def test_ready_candidate_produces_exactly_two_tasks_in_fixed_ab_order():
             AgentTaskBusinessInputs(
                 task_id=second_task.task_id,
                 subject_id="drspst_" + "0" * 64,
-                input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256=PKT_B),),
+                input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256=pb),),
                 created_at=INTENT_AT,
                 decision_cutoff=CUTOFF,
                 deadline=DEADLINE,
@@ -1590,23 +1938,22 @@ def test_ready_candidate_produces_exactly_two_tasks_in_fixed_ab_order():
         assert first_task.task_id != second_task.task_id
         assert first_task.task_spec_sha256 != second_task.task_spec_sha256
         assert first_task.outputs[0].output_id != (second_task.outputs[0].output_id)
-    # Each candidate binds its own distinct per-judge packets, in the
-    # exact per-candidate order the facts declared.
-    for ordinal, item in enumerate(result.manifest.work_items):
-        assert [task.blind_packet.sha256 for task in item.tasks] == [
-            _pkt(ordinal, "a"),
-            _pkt(ordinal, "b"),
-        ]
+        # Each candidate binds its own distinct per-judge packets, in
+        # the exact per-candidate order the facts declared.
+        assert [task.blind_packet.sha256 for task in item.tasks] == [pa, pb]
 
 
 def test_routes_and_policy_come_only_from_the_central_factory():
-    result = _assemble()
+    production = _genuine()
+    pa = _packet_digests(production, "cand-1")[AgentRole.DAILY_REVIEW_JUDGE_A]
+    pb = _packet_digests(production, "cand-1")[AgentRole.DAILY_REVIEW_JUDGE_B]
+    result = _assemble(facts=production.fact_set)
     snapshot_a = route_agent_task(
         assembler_module._JUDGE_A_ROUTE_SELECTION,
         AgentTaskBusinessInputs(
             task_id="drsptk_" + "0" * 64,
             subject_id="drspst_" + "0" * 64,
-            input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256=PKT_A),),
+            input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256=pa),),
             created_at=INTENT_AT,
             decision_cutoff=CUTOFF,
             deadline=DEADLINE,
@@ -1619,7 +1966,7 @@ def test_routes_and_policy_come_only_from_the_central_factory():
         AgentTaskBusinessInputs(
             task_id="drsptk_" + "0" * 64,
             subject_id="drspst_" + "0" * 64,
-            input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256=PKT_B),),
+            input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256=pb),),
             created_at=INTENT_AT,
             decision_cutoff=CUTOFF,
             deadline=DEADLINE,
@@ -1665,7 +2012,7 @@ def test_assembler_pins_the_frozen_approved_route_identities():
             AgentTaskBusinessInputs(
                 task_id="drsptk_" + "0" * 64,
                 subject_id="drspst_" + "0" * 64,
-                input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256=PKT_A),),
+                input_refs=(ArtifactRef(ref="drsprk_" + "0" * 64, sha256="0" * 64),),
                 created_at=INTENT_AT,
                 decision_cutoff=CUTOFF,
                 deadline=DEADLINE,
@@ -1725,8 +2072,8 @@ def test_no_caller_route_override_surface_exists():
 
 
 def test_zero_candidate_fact_set_is_a_legitimate_explicit_no_work_plan():
-    sources = (PrepareSourceFact("source-0", SRC_A),)
-    facts = _facts([], sources)
+    production = _genuine(specs={"source-0": None})
+    facts = production.fact_set
     assert facts.evaluated_candidate_count == 0
     first = _assemble(facts=facts)
     second = _assemble(facts=facts)
@@ -1736,54 +2083,50 @@ def test_zero_candidate_fact_set_is_a_legitimate_explicit_no_work_plan():
     plan = json.loads(first.work_plan_bytes)
     assert plan["candidates"] == []
     assert plan["fact_set"]["evaluated_candidate_count"] == 0
-    assert plan["sources"] == [["source-0", SRC_A]]
+    assert plan["sources"] == [
+        ["source-0", production.decision_sources[0].sha256]
+    ]
 
     # A different zero-candidate fact set is a distinct no-work plan.
-    other = _assemble(facts=_facts([], (PrepareSourceFact("source-1", SRC_B),)))
+    other_production = _genuine(specs={"source-1": None})
+    other = _assemble(facts=other_production.fact_set)
     assert first.fact_set_fingerprint != other.fact_set_fingerprint
     assert first.work_plan_sha256 != other.work_plan_sha256
     assert first.manifest.manifest_id != other.manifest.manifest_id
 
 
 @pytest.mark.parametrize(
-    "disposition",
+    "spec_builder",
     [
-        PrepareCandidateDisposition.TERMINALLY_SUPPRESSED,
-        PrepareCandidateDisposition.UNJUDGEABLE_MISSING_CUTOFF,
-        PrepareCandidateDisposition.UNJUDGEABLE_INVALID_CUTOFF,
-        PrepareCandidateDisposition.UNJUDGEABLE_NO_EVIDENCE,
-        PrepareCandidateDisposition.UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE,
+        lambda: _suppressed_spec("cand-1"),
+        lambda: _cutoff_spec("cand-1", 0, None, None),
+        lambda: _cutoff_spec("cand-1", 0, "not-a-timestamp", None),
+        lambda: _no_evidence_spec("cand-1"),
+        lambda: _no_pre_cutoff_spec("cand-1"),
     ],
 )
-def test_non_ready_dispositions_stay_explicit_and_produce_no_work(disposition):
-    candidate = _non_ready_candidate(0, "cand-1", disposition)
-    result = _assemble(facts=_facts([candidate]))
+def test_non_ready_dispositions_stay_explicit_and_produce_no_work(spec_builder):
+    production = _genuine(specs={"source-0": spec_builder()})
+    candidate = production.fact_set.candidates[0]
+    result = _assemble(facts=production.fact_set)
     assert result.manifest.work_items == ()
-    text = first_plan_text = result.work_plan_bytes.decode("utf-8")
-    assert disposition.value in text
+    text = result.work_plan_bytes.decode("utf-8")
+    assert candidate.disposition.value in text
     assert candidate.candidate_id in text
-    plan = json.loads(first_plan_text)
-    assert plan["candidates"][0]["disposition"] == disposition.value
+    plan = json.loads(text)
+    assert plan["candidates"][0]["disposition"] == candidate.disposition.value
     assert "tasks" not in plan["candidates"][0]
 
 
 def test_mixed_fact_set_keeps_insufficiency_visible_and_work_exact():
-    candidates = [
-        _ready_candidate(0, "cand-ready", source=SRC_A),
-        _non_ready_candidate(
-            1,
-            "cand-suppressed",
-            PrepareCandidateDisposition.TERMINALLY_SUPPRESSED,
-            source=SRC_B,
-        ),
-        _non_ready_candidate(
-            2,
-            "cand-no-pre-cutoff",
-            PrepareCandidateDisposition.UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE,
-            source=SRC_C,
-        ),
-    ]
-    result = _assemble(facts=_facts(candidates))
+    production = _genuine(
+        specs={
+            "source-0": _ready_spec("cand-ready"),
+            "source-1": _suppressed_spec("cand-suppressed", ordinal=1),
+            "source-2": _no_pre_cutoff_spec("cand-no-pre-cutoff", ordinal=2),
+        }
+    )
+    result = _assemble(facts=production.fact_set)
     assert len(result.manifest.work_items) == 1
     plan = json.loads(result.work_plan_bytes)
     assert [entry["ordinal"] for entry in plan["candidates"]] == [0, 1, 2]
@@ -1916,8 +2259,7 @@ def _c1_oracle_manifest(
             json.dumps(
                 identity_payload,
                 sort_keys=True,
-                separators=(",", ":"),
-                ensure_ascii=False,
+                separators=(",", ":"), ensure_ascii=False
             ).encode("utf-8")
         ).hexdigest()
     )
@@ -1927,14 +2269,14 @@ def _c1_oracle_manifest(
 def _builder_fixture_parts(count: int):
     """Assemble real scenes for empty/single/multi C1 fixtures."""
 
-    candidates = [
-        _ready_candidate(index, f"cand-{index}", source=_src(index))
-        for index in range(count)
-    ]
-    sources = _sources_for(candidates) or (
-        PrepareSourceFact("source-0", _digest("9", 9)),
-    )
-    result = _assemble(facts=_facts(candidates, sources))
+    if count == 0:
+        specs = {"bench-source": None}
+    else:
+        specs = {
+            f"source-{index}": _ready_spec(f"cand-{index}", ordinal=index)
+            for index in range(count)
+        }
+    result = _assemble(facts=_genuine_facts(specs=specs))
     return result.manifest
 
 
@@ -1975,16 +2317,11 @@ def test_c1_builder_is_byte_identical_to_the_frozen_fixture_semantics(count):
 
 def test_assembled_manifest_is_reproducible_by_the_public_c1_builder():
     result = _assemble(
-        facts=_facts(
-            [
-                _ready_candidate(0, "cand-1"),
-                _non_ready_candidate(
-                    1,
-                    "cand-2",
-                    PrepareCandidateDisposition.UNJUDGEABLE_NO_EVIDENCE,
-                    source=SRC_B,
-                ),
-            ]
+        facts=_genuine_facts(
+            specs={
+                "source-0": _ready_spec("cand-1"),
+                "source-1": _no_evidence_spec("cand-2", ordinal=1),
+            }
         )
     )
     rebuilt = build_daily_review_sidecar_prepare_manifest(
@@ -2052,10 +2389,10 @@ def test_direct_construction_and_forged_capabilities_cannot_masquerade():
         )
     # A different genuine result's capability cannot be replayed.
     other = _assemble(
-        facts=_facts(
-            [
-                _ready_candidate(0, "cand-other", source=SRC_B),
-            ]
+        facts=_genuine_facts(
+            specs={
+                "source-0": _ready_spec("cand-other"),
+            }
         )
     )
     with pytest.raises(ValueError):
@@ -2127,7 +2464,7 @@ def test_claim_token_and_sentinels_never_leak():
         AssembleSidecarPrepareManifestRequest(
             assembler_contract_version=1,
             occurrence=_occurrence(),
-            facts=_facts([_ready_candidate(0, "cand-1")]),
+            facts=_genuine_facts(),
             expected_attempt_count=1,
             occurred_at=ACCEPT_AT,
             claim_token="   ",
@@ -2152,6 +2489,9 @@ _ALLOWED_IMPORT_ROOTS = {
     "trader.agents",
     "trader.jobs",
     "trader.jobs.daily_review_sidecar",
+    # The one lazy import of the V3-04V3c3a genuine-fact-set private
+    # validator handoff, inside the public operation only.
+    "trader.application.sidecar_prepare_fact_producer",
 }
 
 
@@ -2343,26 +2683,21 @@ def test_v2_production_prepare_semantics_fixture():
     repeats) without importing any V2 production path.
     """
 
-    ready_first = _ready_candidate(0, "case-001", source=SRC_A)
-    ready_second = _ready_candidate(1, "case-002", source=SRC_B)
-    families = [
-        _non_ready_candidate(
-            ordinal,
-            f"case-unj-{index}",
-            disposition,
-            source=_src(index),
-        )
-        for index, (ordinal, disposition) in enumerate(
-            [
-                (2, PrepareCandidateDisposition.UNJUDGEABLE_MISSING_CUTOFF),
-                (3, PrepareCandidateDisposition.UNJUDGEABLE_INVALID_CUTOFF),
-                (4, PrepareCandidateDisposition.UNJUDGEABLE_NO_EVIDENCE),
-                (5, PrepareCandidateDisposition.UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE),
-                (6, PrepareCandidateDisposition.TERMINALLY_SUPPRESSED),
-            ]
-        )
-    ]
-    result = _assemble(facts=_facts([ready_first, ready_second, *families]))
+    def families_specs():
+        return {
+            "source-0": _ready_spec("case-001"),
+            "source-1": _ready_spec("case-002", ordinal=1),
+            "source-2": _cutoff_spec(
+                "case-unj-0", 2, None, None
+            ),
+            "source-3": _cutoff_spec("case-unj-1", 3, "not-a-timestamp", None),
+            "source-4": _no_evidence_spec("case-unj-2", 4),
+            "source-5": _no_pre_cutoff_spec("case-unj-3", 5),
+            "source-6": _suppressed_spec("case-unj-4", 6),
+        }
+
+    production = _genuine(specs=families_specs())
+    result = _assemble(facts=production.fact_set)
     plan = json.loads(result.work_plan_bytes)
 
     # Stable created-order/ordinal handoff: candidates and work items
@@ -2376,10 +2711,13 @@ def test_v2_production_prepare_semantics_fixture():
 
     # Two tasks per ready case in the fixed judge A then judge B order;
     # packet identity differs per judge task and per case.
-    for ordinal, item in enumerate(result.manifest.work_items):
+    for ordinal, (candidate_id, item) in enumerate(
+        zip(("case-001", "case-002"), result.manifest.work_items)
+    ):
+        digests = _packet_digests(production, candidate_id)
         assert [task.blind_packet.sha256 for task in item.tasks] == [
-            _pkt(ordinal, "a"),
-            _pkt(ordinal, "b"),
+            digests[AgentRole.DAILY_REVIEW_JUDGE_A],
+            digests[AgentRole.DAILY_REVIEW_JUDGE_B],
         ]
     plan_tasks = plan["candidates"][0]["tasks"]
     assert [entry["role"] for entry in plan_tasks] == [
@@ -2423,34 +2761,20 @@ def test_v2_production_prepare_semantics_fixture():
         "spawn_task_text",
         "private",
         "material_evidence",
+        "fixture claim",
+        "https://example.test/report",
     ):
         assert absent not in result.work_plan_bytes.decode("utf-8")
 
     # Identical input truth produces byte-identical plan content.
     assert (
-        _assemble(
-            facts=_facts(
-                [
-                    _ready_candidate(0, "case-001", source=SRC_A),
-                    _ready_candidate(1, "case-002", source=SRC_B),
-                    *[
-                        _non_ready_candidate(
-                            candidate.ordinal,
-                            candidate.candidate_id,
-                            candidate.disposition,
-                            source=candidate.source_sha256,
-                        )
-                        for candidate in families
-                    ],
-                ]
-            )
-        ).work_plan_bytes
+        _assemble(facts=_genuine_facts(specs=families_specs())).work_plan_bytes
         == result.work_plan_bytes
     )
 
 
 def test_no_candidate_run_is_deterministic_no_work_v2_semantics():
-    facts = _facts([], (PrepareSourceFact("bench-source", SRC_A),))
+    facts = _genuine_facts(specs={"bench-source": None})
     first = _assemble(facts=facts)
     second = _assemble(facts=facts)
     assert first.manifest.work_items == ()
