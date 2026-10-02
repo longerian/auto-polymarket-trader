@@ -818,6 +818,9 @@ class TestGap6CliBootstrap:
                 "--receipts-dir", str(receipts_dest),
                 "--lock-dir", str(lock_dest),
                 "--dry-run",
+                # P2-4 (PR #355): explicit override — these tests check
+                # CLI mechanics, not the gate policy
+                "--i-know-this-bypasses-gates",
             ],
             capture_output=True,
             text=True,
@@ -851,6 +854,7 @@ class TestGap6CliBootstrap:
                 "--config", str(config_dest),
                 "--receipts-dir", str(receipts_dest),
                 "--lock-dir", str(lock_dest),
+                "--i-know-this-bypasses-gates",
             ],
             capture_output=True,
             text=True,
@@ -866,6 +870,7 @@ class TestGap6CliBootstrap:
                 sys.executable,
                 str(PROJECT_ROOT / "scripts" / "create_shadow_strategy.py"),
                 "--proposal", str(tmp_path / "nonexistent.json"),
+                "--i-know-this-bypasses-gates",
             ],
             capture_output=True,
             text=True,

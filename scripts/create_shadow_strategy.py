@@ -1,11 +1,22 @@
 #!/usr/bin/env python
 """CLI entry point for creating a shadow strategy from a proposal.
 
+⚠️ BYPASSES GATES (PR #355 review, P2-4): this script skips the #353
+pre-shadow lineage gate, the #41 budget firewall and the #40 evidence
+watermark. It must NOT be used for new submissions — the runbook
+already forbids direct invocation. Use scripts/submit_proposal.py
+(the deterministic firewall) instead. This script is scheduled to be
+absorbed into the firewall; until then it is kept only for historical
+reference and requires an explicit override flag.
+
 Usage:
+    python scripts/submit_proposal.py --proposal <p> --config config.toml
+
+    # (discouraged) direct materializer, explicit gate bypass:
     python scripts/create_shadow_strategy.py \
         --proposal data/evolution/proposals/evo-20260811-001.json \
         --config config.toml \
-        --dry-run
+        --i-know-this-bypasses-gates --dry-run
 """
 
 from __future__ import annotations
@@ -24,7 +35,15 @@ from trader.shadow_materializer import MaterializationStatus, materialize_shadow
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Create a shadow strategy from a validated proposal"
+        description="Create a shadow strategy from a validated proposal "
+                    "(⚠️ bypasses gates — see module docstring)"
+    )
+    parser.add_argument(
+        "--i-know-this-bypasses-gates",
+        action="store_true",
+        help="EXPLICIT OVERRIDE: acknowledge this script bypasses the #353 "
+             "lineage gate, the #41 budget firewall and the #40 evidence "
+             "watermark. Use scripts/submit_proposal.py instead.",
     )
     parser.add_argument(
         "--proposal",
@@ -52,6 +71,20 @@ def main() -> int:
         help="Override lock file directory (default: data/evolution)",
     )
     args = parser.parse_args()
+
+    # P2-4 (PR #355 review): default-deny. This entry point bypasses
+    # the submission firewall — refuse to run unless the caller
+    # explicitly acknowledges the bypass. Scheduled for absorption
+    # into submit_proposal.py; not refactored further in this PR.
+    if not args.i_know_this_bypasses_gates:
+        print(
+            "REFUSED: create_shadow_strategy.py bypasses the #353 lineage "
+            "gate, #41 budget firewall and #40 evidence watermark. Use "
+            "scripts/submit_proposal.py (the deterministic firewall). To "
+            "override anyway, pass --i-know-this-bypasses-gates.",
+            file=sys.stderr,
+        )
+        return 2
 
     # Load proposal
     proposal_path = Path(args.proposal)

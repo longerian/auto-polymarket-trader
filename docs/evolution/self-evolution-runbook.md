@@ -265,10 +265,24 @@ Do not call `create_shadow_strategy.py` directly from Agent orchestration. The s
 ```text
 #39 schema/base/live/allowlist validation
 → #41 mutation-budget validation using authoritative state
+→ #353 lineage integrity gate (fail-closed, pre-shadow)
 → shadow materialization
 → experiment registration
 → evidence-watermark closure
 ```
+
+### Lineage 完整性硬门槛（issue #353）
+
+Budget 验证通过后、shadow 创建**之前**，防火墙会 fail-closed 检查
+lineage 完整性：proposal 必须是 **schema v2** 且
+`evidence.lesson_refs` 至少含一条 typed 引用（逐字复制自 evolution
+evidence JSON 的 `validated_lessons[].validation_ref`），并且
+`proposal_cited_lessons` lineage record 必须写入成功。不满足任一条件
+→ 状态 `invalid`、exit 非零、**不创建 shadow**（不再是创建后告警）。
+`memory/patterns/lessons-learned.md` 里的观察性教训不是 machine 证据；
+若 hypothesis 依赖某条观察，需先走 #215 登记验证流程（参考
+evo-20261001-001 的 observational 补录教训，
+`scripts/backfill_lineage_citations.py`）。
 
 ### First run a dry-run
 
