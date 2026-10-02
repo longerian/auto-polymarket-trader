@@ -25,11 +25,33 @@ Idempotent/replayable: LineageStore.record_proposal and
 record_experiment deduplicate identical replays, so this script can
 be re-run any number of times with no effect beyond the first run.
 
+P2-3 (PR #355 review): ``source_hash`` pins the FULL source section
+(heading line + complete body text, verbatim from
+memory/patterns/lessons-learned.md at the 2026-10-01 state) — not
+just the title stem. Any body drift in the cited section is therefore
+detectable against the frozen copy below. The section text is pinned
+in this script (auditable), so the hash is stable regardless of later
+edits to the source file.
+
+``--recompute`` rewrites an EXISTING citation record in place with the
+refs currently defined in this script's BACKFILLS table (used when the
+pinning algorithm changes, e.g. the P2-3 title-stem → full-section
+migration) and rebuilds the hash chain of the whole file. It refuses to
+run on a store that has no existing record for the proposal (use the
+normal backfill mode then). This is the ONLY sanctioned mutation of a
+historical lineage record.
+
 Usage (from the repo root, runtime registry)::
 
     python scripts/backfill_lineage_citations.py \
         --proposal-id evo-20261001-001 \
         --registry-root data/lesson-registry
+
+    # recompute the citation refs after a pinning-algorithm change
+    # (rewrites the record in place, rebuilds the hash chain):
+    python scripts/backfill_lineage_citations.py \
+        --proposal-id evo-20261001-001 \
+        --registry-root data/lesson-registry --recompute
 
     # read-only verification (no writes):
     python scripts/backfill_lineage_citations.py \
@@ -48,26 +70,37 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from trader.lessons.lineage import LineageStore, LineageError  # noqa: E402
+from trader.lessons.lineage import (  # noqa: E402
+    LineageError,
+    LineageStore,
+    _canonical,
+    _record_hash,
+)
 
 
-def _source_hash(statement: str) -> str:
+def _source_hash(section_text: str) -> str:
+    """sha256 over the FULL pinned section text (heading + body)."""
     return "sha256:" + hashlib.sha256(
-        statement.encode("utf-8")).hexdigest()
+        section_text.strip().encode("utf-8")).hexdigest()
 
 
-def _observational_ref(lesson_number: int, title: str) -> dict[str, str]:
+def _observational_ref(
+    lesson_number: int, heading: str, body: str
+) -> dict[str, str]:
+    # P2-3: pin heading + full body so section drift is detectable.
     return {
         "lesson_id": f"lessons-learned#{lesson_number}",
         "citation_kind": "observational",
         "source": f"memory/patterns/lessons-learned.md#section-{lesson_number}",
-        "source_hash": _source_hash(title),
+        "source_hash": _source_hash(heading + "\n" + body),
     }
 
 
 # ── Backfill table (explicit + reviewable; add new entries here) ──────
-# Titles are pinned verbatim from memory/patterns/lessons-learned.md
-# (2026-10-01 state) so the source_hash is stable and auditable.
+# P2-3 (PR #355 review): the FULL sections (heading + body) are pinned
+# verbatim from memory/patterns/lessons-learned.md (2026-10-01 state) so
+# source_hash pins the entire section — not only the title — and later
+# body drift in the cited sections is detectable against this frozen copy.
 BACKFILLS: dict[str, dict] = {
     "evo-20261001-001": {
         "experiment_id": "exp-69ec057dae14a186",
@@ -77,12 +110,30 @@ BACKFILLS: dict[str, dict] = {
             "lessons #2/#8/#12 (see 2026-10-01_daily.md)"
         ),
         "lesson_refs": [
-            # #2 低概率区间风险（观察）
-            _observational_ref(2, "低概率区间风险（观察）"),
-            # #8 五五开比赛应跳过（观察）
-            _observational_ref(8, "五五开比赛应跳过（观察）"),
-            # #12 周末大批量结算的平局集中风险（观察）
-            _observational_ref(12, "周末大批量结算的平局集中风险"),
+            # #2 低概率区间风险（观察）— full section pinned
+            _observational_ref(
+                2,
+                "### 2. 低概率区间风险（观察）",
+                "- 0.45 区间的预测可靠性存疑；**观察假设**: 0.50 以下概率可能不适合入场（待更大样本验证）\n"  # noqa: E501
+                "- 9/5 批次：Newcastle 0.46 ❌、Fiorentina 0.42 ❌、Fulham 0.44 ❌、Nice 0.46 ❌；9/11 Union Berlin 0.43 ❌；9/12 批次 0.42-0.55 带密集 miss；9/13 反例：Levante-Barcelona 0.84 ✅、Real Sociedad-Atlético 0.45 ✅\n"  # noqa: E501
+                "- **9/21 批证据**：中低带密集 miss 再现——Fiorentina-Napoli 0.44 ❌、Nice-Lille 0.44 ❌、Fulham-Man Utd 0.49 ❌、Schalke-Elversberg 0.50 ❌、Frosinone-Como 0.65 ❌、Paderborn-Hoffenheim 0.57 ❌；命中侧 Bournemouth-Liverpool 0.43 ✅、Getafe 0.48 ✅ 说明仍属\"中带+对手质量\"组合问题而非单纯概率带\n"  # noqa: E501
+                "- **2026-10-01 演进**：该观察已作为 hypothesis 依据进入新 shadow v1.3.0（minimum_top_gap 0.10→0.12，过滤模糊近五五开市场），配对样本收集验证中",  # noqa: E501
+            ),
+            # #8 五五开比赛应跳过（观察）— full section pinned
+            _observational_ref(
+                8,
+                "### 8. 五五开比赛应跳过（观察）",
+                "- **观察假设**: 概率<0.52 且 confidence=low 场景自动 veto（待 shadow 验证）",  # noqa: E501
+            ),
+            # #12 周末大批量结算的平局集中风险 — full section pinned
+            _observational_ref(
+                12,
+                "### 12. 周末大批量结算的平局集中风险（2026-09-06 新增；2026-09-13 强证据；2026-09-21 再更新）",  # noqa: E501
+                "- 9/5 周六 18 场 7 平局；9/12 周六 16 场再现 7 平局——模式二度复现，强观察\n"  # noqa: E501
+                "- **9/20（周日）批第三次复现**：16 市场 5 平局，8 错中 4 错为 draw miss——平局集中升级为\"周末大批量日\"场景\n"  # noqa: E501
+                "- **观察假设**: 周末跨联赛大批（≥10 场）场次中，对 draw 概率 ≥0.26 且 top <0.56 的场次考虑跳过或降级（待 shadow 验证；与教训 #2/#8 同源；schema condition 词表不含该场景，登记未成）\n"  # noqa: E501
+                "- 与 #2 一并作为 v1.3.0 shadow 的 hypothesis 参考",
+            ),
         ],
         # proposal.created_at of evo-20261001-001.json (frozen)
         "at": "2026-10-01T00:00:00+00:00",
@@ -132,6 +183,10 @@ def main() -> int:
                         default=Path("data/lesson-registry"))
     parser.add_argument("--verify", action="store_true",
                         help="read-only: report chain status, write nothing")
+    parser.add_argument("--recompute", action="store_true",
+                        help="rewrite the existing citation record in place "
+                             "with the current BACKFILLS refs and rebuild "
+                             "the hash chain (pinning-algorithm migration)")
     args = parser.parse_args()
 
     entry = BACKFILLS[args.proposal_id]
@@ -155,6 +210,48 @@ def main() -> int:
         print("VERIFY:", "PASS" if ok else "FAIL")
         return 0 if ok else 1
 
+    if args.recompute:
+        # P2-3 migration path: rewrite the existing citation record with
+        # the CURRENT refs (full-section pinning) and rebuild the chain.
+        records = lineage.all_records()  # also validates the current chain
+        found = False
+        for i, r in enumerate(records):
+            if (
+                r["record_type"] == "proposal_cited_lessons"
+                and r["proposal_id"] == args.proposal_id
+            ):
+                if r["lesson_refs"] == entry["lesson_refs"]:
+                    print("recompute: refs already current, nothing to do")
+                    return 0
+                r["lesson_refs"] = [dict(ref) for ref in entry["lesson_refs"]]
+                found = True
+                break
+        if not found:
+            print(
+                "recompute: no existing citation record for "
+                f"{args.proposal_id} — run the normal backfill mode first",
+                file=sys.stderr,
+            )
+            return 1
+        prev = None
+        with lineage.path.open("w", encoding="utf-8") as fh:
+            for r in records:
+                r.pop("record_hash", None)
+                r["prev_record_hash"] = prev
+                prev = _record_hash(r)
+                r["record_hash"] = prev
+                fh.write(_canonical(r) + "\n")
+        print(
+            f"recomputed citation record for {args.proposal_id}; "
+            f"chain rebuilt ({len(records)} records)"
+        )
+        lineage.all_records()  # fail loudly if the rebuilt chain is broken
+        for line in _verify_chain(
+            lineage, args.proposal_id, entry["experiment_id"]
+        ):
+            print(line)
+        return 0
+
     citation = lineage.record_proposal(
         args.proposal_id,
         lesson_refs=entry["lesson_refs"],
@@ -176,7 +273,7 @@ def main() -> int:
              ("record_type", "proposal_id", "experiment_id", "record_hash")},
             ensure_ascii=False,
         ))
-    except LineError as exc:
+    except LineageError as exc:  # P2-3 fix: was a latent NameError ("LineError")
         # The experiment record may already exist from the original run
         # (registered in the tracker but never in the lineage) — or a
         # genuinely foreign descent, which must surface loudly.

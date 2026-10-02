@@ -29,9 +29,14 @@ Definitions:
   ``actionability`` metadata;
 - ``generated_proposals``: distinct proposals the lineage store ever
   saw (accepted or rejected);
-- ``valid_proposals``: proposals whose typed lesson refs passed the
-  deterministic budget-validator dereference (recorded via
-  ``record_proposal``);
+- ``valid_proposals``: proposals whose TYPED (validated) lesson refs
+  passed the deterministic budget-validator dereference (recorded via
+  ``record_proposal`` with citation_kind "validated"), i.e. proposals
+  that could create a shadow experiment through the fail-closed
+  firewall. Observational backfill citations (P2-2, PR #355 review)
+  are counted separately in ``observational_backfill_proposals`` and
+  are NOT valid proposals — they are historical truth records for
+  already-run experiments, not firewall-validated evidence;
 - ``shadow_experiments``: distinct experiments created from those
   proposals;
 - ``statistically_positive_experiments``: experiments whose recorded
@@ -80,10 +85,22 @@ def funnel_report(
     ]
 
     records = lineage.all_records()
-    valid_proposals = {
-        r["proposal_id"] for r in records
-        if r["record_type"] == "proposal_cited_lessons"
-    }
+    typed_valid_proposals: set[str] = set()
+    observational_proposals: set[str] = set()
+    for r in records:
+        if r["record_type"] != "proposal_cited_lessons":
+            continue
+        # P2-2 (PR #355 review): only typed (validated) citations count
+        # as valid proposals — observational backfills are separate.
+        kinds = {
+            ref.get("citation_kind", "validated")
+            for ref in r["lesson_refs"]
+        }
+        if "observational" in kinds:
+            observational_proposals.add(r["proposal_id"])
+        else:
+            typed_valid_proposals.add(r["proposal_id"])
+    valid_proposals = typed_valid_proposals
     rejected_proposals = {
         r["proposal_id"] for r in records
         if r["record_type"] == "proposal_budget_rejected"
@@ -110,9 +127,12 @@ def funnel_report(
         ),
         "supported_lessons": len(supported),
         "actionable_lessons": len(actionable),
-        "generated_proposals": len(valid_proposals | rejected_proposals),
+        "generated_proposals": len(
+            typed_valid_proposals | observational_proposals | rejected_proposals
+        ),
         "budget_rejected_proposals": len(rejected_proposals),
         "valid_proposals": len(valid_proposals),
+        "observational_backfill_proposals": len(observational_proposals),
         "shadow_experiments": len(experiments),
         "statistically_positive_experiments": len(positive),
         "promoted_versions": len(promoted),
@@ -128,8 +148,10 @@ def funnel_report(
         "conversion_ratios": ratios,
         "negative_interventions_recorded": len(lineage.negative_interventions()),
         "note": (
-            "generated_proposals = valid ∪ budget-rejected; only valid "
-            "proposals (typed lesson refs dereferenced OK) can create "
-            "shadow experiments (fail-closed)."
+            "generated_proposals = typed-valid ∪ observational-backfill ∪ "
+            "budget-rejected; only valid proposals (TYPED lesson refs "
+            "dereferenced OK) can create shadow experiments "
+            "(fail-closed). Observational backfills (#353) are counted "
+            "separately and never count as valid proposals."
         ),
     }

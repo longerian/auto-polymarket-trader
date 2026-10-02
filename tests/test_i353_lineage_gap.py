@@ -28,9 +28,13 @@ CUTOFF = "2026-01-01T00:00:00+00:00"
 # producer-contract fixtures
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lessons"))
 from test_final_review_regressions import (  # noqa: E402
+    _rate_lesson,
     _supported_rate_registry,
     _typed_ref,
 )
+
+from trader.lessons.service import validate_all  # noqa: E402
+from trader.lessons.validators import ValidationContext  # noqa: E402
 
 
 @pytest.fixture
@@ -89,40 +93,75 @@ def _proposal_payload(ref: dict | None) -> dict:
 
 
 class TestLineageGate:
-    def test_proposal_with_refs_passes_and_records_lineage(
+    def test_dry_run_writes_no_lineage_then_formal_submit_records(
         self, firewall_env
     ) -> None:
-        """① typed refs → gate passes; citation record exists pre-shadow."""
+        """① P1-1 (PR #355 review): dry-run is ZERO production writes —
+        no citation record — and a later FORMAL submission with REVISED
+        refs still succeeds (the dry-run must not poison the immutable
+        append-only lineage)."""
         registry, tmp_path, config_path = firewall_env
+        from unittest.mock import patch
+
         from scripts.submit_proposal import submit_proposal
 
-        ref_obj = _typed_ref(registry, "L500")
-        ref = {
-            "lesson_id": ref_obj.lesson_id,
-            "validation_id": ref_obj.validation_id,
-            "validation_hash": ref_obj.validation_hash,
-            "expected_status": "supported",
-        }
-        proposal_path = tmp_path / "proposal.json"
-        proposal_path.write_text(json.dumps(_proposal_payload(ref)))
+        # two supported lessons so "revised refs" is a different ref set
+        from test_final_review_regressions import _seed_league
 
+        db = tmp_path / "registry-root" / "football.db"
+        _seed_league(db, "ita.1", draw_pct=33)
+        registry.create_lesson(_rate_lesson("L501", league="ita.1"))
+        validate_all(
+            registry,
+            ValidationContext(football_db=db, now=NOW),
+            now=NOW,
+        )
+
+        ref_v1 = _typed_ref(registry, "L500")
+        ref_v2 = _typed_ref(registry, "L501")
+        payload_v1 = _proposal_payload({
+            "lesson_id": ref_v1.lesson_id,
+            "validation_id": ref_v1.validation_id,
+            "validation_hash": ref_v1.validation_hash,
+            "expected_status": "supported",
+        })
+        payload_v2 = _proposal_payload({
+            "lesson_id": ref_v2.lesson_id,
+            "validation_id": ref_v2.validation_id,
+            "validation_hash": ref_v2.validation_hash,
+            "expected_status": "supported",
+        })
+        p1 = tmp_path / "proposal-v1.json"
+        p1.write_text(json.dumps(payload_v1))
+        p2 = tmp_path / "proposal-v2.json"
+        p2.write_text(json.dumps(payload_v2))
+
+        # dry-run (v1 refs): passes but leaves NO lineage record
         result = submit_proposal(
-            proposal_path,
-            config_path=config_path,
-            dry_run=True,
-            receipts_dir=tmp_path / "receipts",
-            lock_dir=tmp_path / "lock",
+            p1, config_path=config_path, dry_run=True,
+            receipts_dir=tmp_path / "receipts", lock_dir=tmp_path / "lock",
             tracker_dir=tmp_path / "tracker",
         )
         assert result["status"] == "created", result
-        # the cited-lessons record landed in the lineage store
+        assert LineageStore(registry.root).all_records() == []
+
+        # formal submit (REVISED refs, same proposal_id): succeeds and
+        # records the revised citation
+        with patch("scripts.submit_proposal.record_proposal"):
+            result2 = submit_proposal(
+                p2, config_path=config_path, dry_run=False,
+                receipts_dir=tmp_path / "receipts",
+                lock_dir=tmp_path / "lock",
+                tracker_dir=tmp_path / "tracker",
+            )
+        assert result2["status"] == "created", result2
         citations = [
             r for r in LineageStore(registry.root).all_records()
             if r["record_type"] == "proposal_cited_lessons"
             and r["proposal_id"] == "evo-i353-test-001"
         ]
         assert len(citations) == 1
-        assert citations[0]["lesson_refs"][0]["lesson_id"] == "L500"
+        assert citations[0]["lesson_refs"][0]["lesson_id"] == "L501"
 
     def test_proposal_without_refs_fail_closed_blocks_shadow(
         self, firewall_env
@@ -267,3 +306,161 @@ class TestObservationalRefs:
                 }],
                 at=NOW,
             )
+
+
+class TestFullSectionPinning:
+    """P2-3 (PR #355 review): source_hash pins the FULL section."""
+
+    def test_pinned_sections_match_source_file(self):
+        """The frozen section text in BACKFILLS is byte-identical to
+        memory/patterns/lessons-learned.md (2026-10-01 state)."""
+        import hashlib
+        import re
+
+        from scripts.backfill_lineage_citations import BACKFILLS
+
+        repo = Path(__file__).resolve().parents[1]
+        text = (repo / "memory/patterns/lessons-learned.md").read_text(
+            encoding="utf-8"
+        )
+        lines = text.split("\n")
+
+        def section(n: int) -> str:
+            pat = re.compile(rf"^### {n}\. ")
+            out: list[str] = []
+            started = False
+            for line in lines:
+                if started:
+                    if line.startswith("#"):
+                        break
+                    out.append(line)
+                elif pat.match(line):
+                    started = True
+                    out.append(line)
+            while out and not out[-1].strip():
+                out.pop()
+            return "\n".join(out)
+
+        for ref in BACKFILLS["evo-20261001-001"]["lesson_refs"]:
+            n = int(ref["lesson_id"].split("#")[1])
+            real = "sha256:" + hashlib.sha256(
+                section(n).strip().encode("utf-8")
+            ).hexdigest()
+            assert ref["source_hash"] == real, f"section #{n} drifted"
+
+    def test_recompute_rewrites_refs_and_rebuilds_chain(self, tmp_path):
+        """--recompute replaces title-stem refs with full-section refs
+        and rebuilds the hash chain; replay + normal backfill are then
+        stable (idempotent)."""
+        # seed a legacy title-stem-pinned record (the pre-P2-3 state)
+        legacy = LineageStore(tmp_path)
+        legacy.record_proposal(
+            "evo-20261001-001",
+            lesson_refs=[
+                {
+                    "lesson_id": "lessons-learned#2",
+                    "citation_kind": "observational",
+                    "source": (
+                        "memory/patterns/lessons-learned.md#section-2"
+                    ),
+                    "source_hash": "sha256:" + "b" * 64,
+                }
+            ],
+            at=NOW,
+        )
+        legacy.record_experiment(
+            "evo-20261001-001",
+            experiment_id="exp-69ec057dae14a186",
+            at=NOW,
+        )
+        repo = Path(__file__).parents[1]
+
+        def run(*extra: str) -> subprocess.CompletedProcess:
+            return subprocess.run(
+                [
+                    sys.executable,
+                    str(repo / "scripts" / "backfill_lineage_citations.py"),
+                    "--proposal-id", "evo-20261001-001",
+                    "--registry-root", str(tmp_path),
+                    *extra,
+                ],
+                capture_output=True, text=True, cwd=str(repo),
+            )
+        rc = run("--recompute")
+        assert rc.returncode == 0, rc.stderr
+        records = LineageStore(tmp_path).all_records()  # validates chain
+        citation = next(
+            r for r in records
+            if r["record_type"] == "proposal_cited_lessons"
+        )
+        assert len(citation["lesson_refs"]) == 3  # full 3-lesson ref set
+        # replay: nothing changes (byte-identical)
+        snapshot = (tmp_path / "lineage.jsonl").read_text(encoding="utf-8")
+        assert run().returncode == 0
+        assert run("--recompute").returncode == 0
+        assert (tmp_path / "lineage.jsonl").read_text(
+            encoding="utf-8") == snapshot
+        verify = run("--verify")
+        assert "VERIFY: PASS" in verify.stdout
+
+    def test_recompute_refuses_missing_record(self, tmp_path):
+        repo = Path(__file__).parents[1]
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(repo / "scripts" / "backfill_lineage_citations.py"),
+                "--proposal-id", "evo-20261001-001",
+                "--registry-root", str(tmp_path),
+                "--recompute",
+            ],
+            capture_output=True, text=True, cwd=str(repo),
+        )
+        assert proc.returncode != 0
+        assert not (tmp_path / "lineage.jsonl").exists()
+
+
+class TestFunnelObservationalSplit:
+    """P2-2 (PR #355 review): observational backfills ≠ valid proposals."""
+
+    def test_observational_backfill_not_counted_as_valid(self, tmp_path):
+        from trader.lessons.funnel import funnel_report
+        from trader.lessons.registry import LessonRegistry
+
+        registry = LessonRegistry(tmp_path / "registry")
+        lineage = LineageStore(tmp_path / "registry")
+        lineage.record_proposal(
+            "evo-20261001-001",
+            lesson_refs=[{
+                "lesson_id": "lessons-learned#2",
+                "citation_kind": "observational",
+                "source": "memory/patterns/lessons-learned.md#section-2",
+                "source_hash": "sha256:" + "c" * 64,
+            }],
+            at=NOW,
+        )
+        counts = funnel_report(registry, lineage, now=NOW)["counts"]
+        assert counts["valid_proposals"] == 0
+        assert counts["observational_backfill_proposals"] == 1
+        # still visible as a generated proposal
+        assert counts["generated_proposals"] == 1
+
+
+class TestCreateShadowDefaultDeny:
+    """P2-4 (PR #355 review): direct gate bypass is default-denied."""
+
+    def test_default_invocation_refused(self, tmp_path):
+        repo = Path(__file__).parents[1]
+        proposal = tmp_path / "p.json"
+        proposal.write_text("{}")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(repo / "scripts" / "create_shadow_strategy.py"),
+                "--proposal", str(proposal),
+                "--config", str(tmp_path / "config.toml"),
+            ],
+            capture_output=True, text=True,
+        )
+        assert proc.returncode != 0
+        assert "REFUSED" in proc.stderr
+        assert "--i-know-this-bypasses-gates" in proc.stderr

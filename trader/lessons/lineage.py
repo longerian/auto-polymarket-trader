@@ -362,6 +362,11 @@ class LineageStore:
             "lesson_id": lesson_id,
             "cited_by_proposals": sorted(proposals.values(),
                                          key=lambda p: p["proposal_id"]),
+            # P3-5 (PR #355 review): the field NAME says "validated" but the
+            # count INCLUDES observational (backfill) refs — every distinct
+            # (proposal, source, source_hash) triple counts too. Kept as-is
+            # for production-consumer compatibility; do not rely on this
+            # being registry-validated citations only.
             "distinct_validated_refs": len(ref_seen),
         }
 
@@ -386,6 +391,11 @@ class LineageStore:
                     out.append(
                         {
                             "lesson_id": ref["lesson_id"],
+                            # P3-6 (PR #355 review): validation_id is None
+                            # for observational (backfill) citations — they
+                            # cite a human-reviewed source section (source
+                            # + source_hash), not a #215 validation.
+                            # Downstream consumers must tolerate None.
                             "validation_id": ref.get("validation_id"),
                             "citation_kind": ref.get(
                                 "citation_kind", "validated"

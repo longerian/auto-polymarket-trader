@@ -308,10 +308,13 @@ def submit_proposal(
         lesson_registry=lesson_registry,
     )
     if not budget.valid:
-        _record_lineage_proposal(
-            proposal, mat_result.fingerprint, accepted=False,
-            reason=budget.message,
-        )
+        # P1-1 (PR #355 review): dry-run must be ZERO production writes —
+        # budget-rejection lineage records are production state too.
+        if not dry_run:
+            _record_lineage_proposal(
+                proposal, mat_result.fingerprint, accepted=False,
+                reason=budget.message,
+            )
         return {
             "status": "invalid",
             "proposal_id": proposal.proposal_id,
@@ -347,29 +350,39 @@ def submit_proposal(
             "shadow_version": None,
             "experiment_id": None,
         }
-    try:
-        LineageStore(LESSONS_REGISTRY_ROOT).record_proposal(
-            proposal.proposal_id,
-            lesson_refs=[
-                {
-                    "lesson_id": ref.lesson_id,
-                    "validation_id": ref.validation_id,
-                    "validation_hash": ref.validation_hash,
-                }
-                for ref in typed_refs
-            ],
-            at=proposal.created_at,
-        )
-    except Exception as exc:  # noqa: BLE001 - fail-closed by design
-        return {
-            "status": "invalid",
-            "proposal_id": proposal.proposal_id,
-            "fingerprint": mat_result.fingerprint,
-            "message": f"lineage fail-closed (#353): {type(exc).__name__}: {exc}",
-            "budget": budget.to_dict(),
-            "shadow_version": None,
-            "experiment_id": None,
-        }
+    # P1-1 (PR #355 review): in dry-run skip the registry write entirely —
+    # otherwise the dry-run citation record would (a) touch production
+    # lineage and (b) permanently block a later formal submission with
+    # REVISED refs, because record_proposal is append-only/immutable and
+    # raises "already cited different lesson refs". Dry-run validates
+    # ref shape only; the record is written by the formal (non-dry-run)
+    # submission.
+    if not dry_run:
+        try:
+            LineageStore(LESSONS_REGISTRY_ROOT).record_proposal(
+                proposal.proposal_id,
+                lesson_refs=[
+                    {
+                        "lesson_id": ref.lesson_id,
+                        "validation_id": ref.validation_id,
+                        "validation_hash": ref.validation_hash,
+                    }
+                    for ref in typed_refs
+                ],
+                at=proposal.created_at,
+            )
+        except Exception as exc:  # noqa: BLE001 - fail-closed by design
+            return {
+                "status": "invalid",
+                "proposal_id": proposal.proposal_id,
+                "fingerprint": mat_result.fingerprint,
+                "message": (
+                    f"lineage fail-closed (#353): {type(exc).__name__}: {exc}"
+                ),
+                "budget": budget.to_dict(),
+                "shadow_version": None,
+                "experiment_id": None,
+            }
 
     # ── Check for active shadow (redundant with #39 but explicit) ──
     existing_active = find_active_by_strategy_key(proposal.strategy_key, tracker_dir)
