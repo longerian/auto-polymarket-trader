@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260907T000302Z-m004-t2-33458320543a",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-evening-standard",
+      "evidence-1-fc-porto",
+      "evidence-2-espn",
+      "evidence-3-yahoo-sports-o-jogo-record"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

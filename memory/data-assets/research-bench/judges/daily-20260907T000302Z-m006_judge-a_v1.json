@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260907T000302Z-m006",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:55c7c7d33fd9d9a8ccc1b12bbb320148d1b73a3632ab4acf12e5dcb59c70865b",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-1-espn",
+    "evidence-3-fotmob-managing-madrid"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Evidence quality is good: two major-outlet match reports (ESPN/The Athletic) support the form claims for both sides, and the injury picture is sourced from FotMob close to matchday. Reasoning is balanced: it acknowledges the home case (attacking output, xG 3.16 in the Betis loss, full Bernabeu home conditions) while treating the away/draw case as materially live (Inter perfect start, near-full squad, Madrid missing Militao/Mendy/Asencio/Tchouameni), and the medium confidence with a 0.52/0.26/0.22 forecast appropriately reflects the injury-depleted defense and Mourinho's poor personal record against Inter. Limitations are candid: early-season small sample, tactical transition, stale H2H (2020-21), no market prices used, and unconfirmed lineups. The material drivers are Inter's form/fitness (evidence-1-espn) and Madrid's defensive absences (evidence-3-fotmob-managing-madrid). Minor deductions: the Mourinho UCL-home-record and H2H stats rest on the weakest source (Yahoo/tips.gg betting preview) and are small-sample curiosities, and the probability split is asserted rather than derived from an explicit model — but these do not undermine the overall adequacy of the assessment. No schema, market-binding, or market-blindness violations observed.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:34401980-b8df-41a3-a313-ca13714387e8",
+    "run_id": "34401980-b8df-41a3-a313-ca13714387e8",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260907T000302Z-m004-t2-33458320543a",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-2-espn",
+    "evidence-1-fc-porto",
+    "evidence-3-yahoo-sports-o-jogo-record"
+  ],
+  "rationale": "研究质量整体良好：五条证据覆盖实力/状态（Evening Standard）、主队近况与士气（FC Porto 官方一手来源）、双向伤停刷新（ESPN、Yahoo 汇编当地源 O Jogo/Record）与历史交锋统计（Goal.com），来源多元且可靠度说明具体。排序 away > draw > home 与证据方向一致：三条支持 away、一条支持 draw（官方来源）、一条支持 home（轮换+伤缺），结论对反面证据有明确吸收（contrary_case 完整陈述平局/爆冷路径），limitations 诚实披露首发不确定性与天气缺口。市场一致性声明为 aligned，置信度自我设为 medium 而非 high，与研究内在不确定性（轮换幅度、主场韧性）匹配，无过度自信。未发现 schema 缺陷、market_id 绑定错误或 market-blind 违规。判定 CLEAR；扣留部分置信度因证据中阵容轮换幅度在 cutoff 时点仍不完整公开，且部分统计类证据（Goal.com）无法交叉验证。material 证据选定 ESPN 伤停/轮换、波尔图官方 antevisão、Yahoo 波尔图伤停明细，三者对压缩胜率差与置信定级起决定作用。",
+  "packet_digest": "sha256:dff0f97b7a89d571cc35cbbaecaa8b2d1d88e13c5a554cd1bd9e7b8b3f264389",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e8714639-bd07-4190-a6c7-42deb5723be2",
+    "run_id": "e8714639-bd07-4190-a6c7-42deb5723be2",
+    "model": "glm-5.2"
+  }
+}

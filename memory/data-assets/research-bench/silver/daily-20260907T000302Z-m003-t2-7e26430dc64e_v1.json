@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260907T000302Z-m003-t2-7e26430dc64e",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn-match-page-recent-results",
+      "evidence-1-bulinews-rune-gjerulff",
+      "evidence-2-el-pa-s-matchday-lineups-page",
+      "evidence-3-sports-mole-preview",
+      "evidence-4-toffeeweb-odds-compilation-1xbet-stake-bc-game"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

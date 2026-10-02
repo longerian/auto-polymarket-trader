@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260908T000601Z:3977536",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:e0fca758b4192734ec225d1b7e9318b19445960a7faa2bb5244b713e989147da",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-1-sports-mole-match-guide",
+    "evidence-2-vfb-stuttgart-official-site-bundesliga-season-preview",
+    "evidence-3-uefa-com-matchday-1-team-news",
+    "evidence-5-wikipedia-2026-viking-fk-season-fotmob",
+    "evidence-6-the-stats-zone-preview"
+  ],
+  "rationale": "Evidence base is diverse (official club/UEFA sources, statistical model, results records, previews), all published before the 2026-09-08T00:13:30Z cutoff with URLs and dates. Research demonstrates genuine two-sided analysis: contrary_case for Viking is substantive (form, Zagreb play-off win, Stuttgart injuries), limitations honestly flag market-blindness, lineup uncertainty, small Bundesliga sample, and Viking's untested level. Final estimate (home 0.58 / draw 0.23 / away 0.19) sits between the Sports Mole model (44.75/23.29/31.93) and the indicative market price (~1.26 ≈ 79% implied, which research correctly notes was not used as decision-time price), so the 0.58 is a defensible independent blend rather than anchoring on either. No veto triggers: no fabricated sources, no unsupported certainty, no reliance on post-cutoff information. Material evidence list includes the items most load-bearing for the estimate — the model probabilities, Stuttgart home form/season context, injury news, Viking form, and Viking defensive doubts; the Transfermarkt tips (evidence-0) and ESPN Zagreb results (evidence-4) are corroborative rather than material. Minor deduction: the upward adjustment from 44.75% to 58% for home is asserted in the summary without explicit quantitative justification, hence confidence 0.7 rather than higher.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:049360e9-2240-40c0-b6e9-0197f91c1caf",
+    "run_id": "049360e9-2240-40c0-b6e9-0197f91c1caf",
+    "model": "glm-5.2"
+  }
+}

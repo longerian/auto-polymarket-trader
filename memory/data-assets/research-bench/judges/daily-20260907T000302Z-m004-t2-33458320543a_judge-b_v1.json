@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260907T000302Z-m004-t2-33458320543a",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-evening-standard",
+    "evidence-1-fc-porto",
+    "evidence-2-espn"
+  ],
+  "rationale": "研究质量扎实：五条证据覆盖双方状态、伤停、历史交锋与主客场因素，来源多元且可靠（俱乐部官方一手来源、ESPN、伦敦大报、当地媒体聚合、国际足球媒体），发表时间均在 cutoff 前且贴近比赛日（T-2 伤停刷新已执行）。推理过程明确权衡了 contrary_case（波尔图六战全胜仅失 1 球、Dragão 主场氛围、曼城轮换动机与边路伤缺、上次交手 0-0），并据此把置信度从 high 压至 medium，理由链完整且与市场一致（away≈0.58）而非盲从。limitations 诚实披露了首发不确定性与天气信息缺口。排序 away>draw>home 有充分证据支撑：曼城全胜状态与阵容深度（evidence-0-evening-standard）、波尔图进攻端多人伤缺（evidence-3-yahoo-sports-o-jogo-record）、历史交锋攻防对比（evidence-4-goal-com）支撑 away 第一；波尔图主场防守韧性与曼城轮换风险（evidence-1-fc-porto、evidence-2-espn）支撑 draw 升至第二。无虚构、无越权信息、无市场矛盾，无需 WATCH 或 VETO。",
+  "packet_digest": "sha256:dff0f97b7a89d571cc35cbbaecaa8b2d1d88e13c5a554cd1bd9e7b8b3f264389",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:a2848af8-fc11-435d-9672-866b46d8bc51",
+    "run_id": "a2848af8-fc11-435d-9672-866b46d8bc51",
+    "model": "glm-5.2"
+  }
+}

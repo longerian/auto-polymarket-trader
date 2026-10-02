@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260907T000302Z-m004",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-the-athletic-manchester-city-schedule",
+      "evidence-1-sports-mole-porto-vs-man-city-preview",
+      "evidence-2-racing-post-onefootball-espn-team-news",
+      "evidence-3-sports-mole-man-city-injury-list",
+      "evidence-5-sports-mole-porto-vs-man-city-preview",
+      "evidence-6-the-athletic-2026-27-champions-league-teams-ranked"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

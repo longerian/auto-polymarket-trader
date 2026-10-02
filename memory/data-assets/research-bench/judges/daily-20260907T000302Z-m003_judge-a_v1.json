@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260907T000302Z-m003",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:926a8c109bfc039f49c2dad93773d698f2f612021745a32e342958b8445e7101",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-borussia-dortmund-season",
+    "evidence-1-fear-the-wall-dortmund-community",
+    "evidence-2-laliga-official-site"
+  ],
+  "rationale": "The research demonstrates adequate evidence quality, reliable sourcing, and honest reasoning for a medium-confidence home-favoring forecast. Sources are appropriate to claims: Wikipedia season article for Dortmund's recent results (reliable for settled fixtures), official LaLiga site for Villarreal's form/standings (primary source), and a community outlet for the Konstantelias ACL injury, explicitly corroborated by multiple outlets including Bundesliga.com per the reliability note. All three evidence items are material: [1] establishes Dortmund's strong early form and home-side case, [2] tempers it with a significant squad loss, [3] establishes Villarreal's winless away form supporting the home ranking. Reasoning is balanced — the assessment includes a substantive contrary_case (Villarreal's 3rd-place finish last season, away draw vs Atlético, fixture-difficulty caveat), explicit limitations acknowledging the tiny early-season sample (1 Bundesliga match, 3 La Liga matches), no recent H2H, and incomplete injury verification. The forecast distribution (home 0.52 / draw 0.26 / away 0.22) is proportionate to the evidence strength rather than overconfident, and the medium confidence rating is appropriate. No schema violations, market_id binding is consistent, ranking matches the summary's directional lean, and no hindsight leakage or unsupported claims are present. Minor weakness: the injury item's primary source is a fan-community site rather than an official club/league announcement, but the corroboration note mitigates this. Not enough concern for WATCH; no veto grounds whatsoever.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:eae6c40a-0ffe-4d0d-8f10-7be2fdfb0982",
+    "run_id": "eae6c40a-0ffe-4d0d-8f10-7be2fdfb0982",
+    "model": "glm-5.2"
+  }
+}
