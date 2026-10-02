@@ -2074,6 +2074,37 @@ def test_direct_construction_and_forged_capabilities_cannot_masquerade():
     assert len({genuine, _assemble()}) == 1
 
 
+def test_exact_class_clone_with_the_genuine_capability_cannot_construct():
+    # Codex review regression: a second exact-class result carrying
+    # every genuine field and the exact genuine capability object must
+    # fail — the capability is bound to exactly the one original result
+    # object it was minted for, never to equal semantics twice.
+    genuine = _assemble()
+    with pytest.raises(ValueError, match="exactly one genuine"):
+        SidecarPrepareAssemblyResult(
+            assembler_contract_version=genuine.assembler_contract_version,
+            fact_set_fingerprint=genuine.fact_set_fingerprint,
+            work_plan_bytes=genuine.work_plan_bytes,
+            work_plan_sha256=genuine.work_plan_sha256,
+            manifest=genuine.manifest,
+            accept_command=genuine.accept_command,
+            _capability=genuine._capability,
+        )
+    # Identity rebinding through replace() rejects for the same reason.
+    with pytest.raises(ValueError, match="exactly one genuine"):
+        dataclasses.replace(genuine)
+    # The one original result stays valid under repeated validation,
+    # fresh assemblies stay deterministic, and equality/hash/repr are
+    # unchanged by the binding.
+    assembler_module._validate_genuine_prepare_assembly_result(genuine)
+    again = _assemble()
+    assembler_module._validate_genuine_prepare_assembly_result(again)
+    assert genuine == again
+    assert hash(genuine) == hash(again)
+    assert len({genuine, again}) == 1
+    assert repr(genuine) == repr(again)
+
+
 def test_work_plan_bytes_must_be_exact_bytes():
     genuine = _assemble()
     with pytest.raises(ValueError, match="exact bytes"):

@@ -90,8 +90,10 @@ C1 acceptance command. The result is a strict private-capability
 value: :class:`SidecarPrepareAssemblyResult` proves its exact bytes,
 digest, fact-set fingerprint, manifest, and command against a
 module-private capability minted only by this assembler for exactly
-those semantics, so direct construction, a lookalike manifest/command
-pair, or a mismatched capability cannot masquerade. Claim tokens are
+those semantics and exactly that one result object, so direct
+construction, a lookalike manifest/command pair, a mismatched
+capability, or a replayed genuine capability cannot masquerade. Claim
+tokens are
 excluded from ``repr`` and never appear in any payload, digest, or
 error text. This module imports only the standard library, public
 pure ``trader.jobs`` sidecar/C1 values and projector, and public pure
@@ -539,11 +541,18 @@ class _AssemblerCapability:
     Bound by object identity to the exact work-plan bytes, digest,
     fact-set fingerprint, manifest, and acceptance command of that one
     assembly, so a capability replayed against different result values
-    carries no proof. It is immutable under ordinary supported Python
-    operations: attribute assignment and deletion reject with fixed
-    text. It has no public constructor, factory, or export; like every
-    authority boundary here this is a supported-Python-API marker, not
-    a sandbox against reflection.
+    carries no proof. It is additionally bound to exactly the one
+    genuine result object it was minted for: the exact result class's
+    own construction claims it once, revalidating that original result
+    is a no-op, and constructing or revalidating any other exact-class
+    object through it rejects — so replaying the genuine capability
+    cannot prove a second equal-semantics clone. A subclass never
+    claims the binding and is already rejected by every exact-class
+    gate. It is immutable under ordinary supported
+    Python operations: attribute assignment and deletion reject with
+    fixed text. It has no public constructor, factory, or export; like
+    every authority boundary here this is a supported-Python-API
+    marker, not a sandbox against reflection.
     """
 
     __slots__ = (
@@ -552,6 +561,7 @@ class _AssemblerCapability:
         "_fact_set_fingerprint",
         "_manifest",
         "_accept_command",
+        "_result",
     )
 
     def __init__(
@@ -571,6 +581,26 @@ class _AssemblerCapability:
         object.__setattr__(self, "_fact_set_fingerprint", fact_set_fingerprint)
         object.__setattr__(self, "_manifest", manifest)
         object.__setattr__(self, "_accept_command", accept_command)
+        object.__setattr__(self, "_result", None)
+
+    def _bind_result(self, result: "SidecarPrepareAssemblyResult") -> None:
+        """Claim this capability for exactly one genuine result object.
+
+        The one genuine construction performs the first and only bind;
+        revalidating that same original object is a no-op; every other
+        object — including an exact-class clone replaying this exact
+        capability — rejects, so the capability can never prove two
+        result objects.
+        """
+
+        bound = self._result
+        if bound is None:
+            object.__setattr__(self, "_result", result)
+        elif bound is not result:
+            _reject(
+                "the assembler capability is bound to exactly one genuine "
+                "assembly result"
+            )
 
     def __setattr__(self, name: str, value: object) -> NoReturn:
         _reject("the assembler capability is immutable")
@@ -590,9 +620,14 @@ class SidecarPrepareAssemblyResult:
     Construction re-proves the complete result semantics: the digest
     recomputes from the exact bytes, the command binds exactly this
     manifest, the manifest binds exactly this work-plan digest, and
-    the capability was minted for exactly these values. Direct
-    construction, a lookalike manifest/command pair, or a mismatched
-    capability therefore cannot masquerade as a genuine result. The
+    the capability was minted for exactly these values — then (for the
+    exact class only) binds that capability to exactly this one result
+    object, so re-running the same invariants over the original stays
+    valid while a second exact-class construction replaying the genuine
+    capability rejects; a subclass stays unbound and non-genuine.
+    Direct construction, a lookalike manifest/command pair, a
+    mismatched capability, or a replayed genuine capability therefore
+    cannot masquerade as a genuine result. The
     result proves deterministic assembly only — never a PREPARE
     effect, completion, parent transition, or delivery authority.
     """
@@ -647,6 +682,62 @@ class SidecarPrepareAssemblyResult:
                 "the assembler capability does not match this result's "
                 "complete semantics"
             )
+        # The final invariant: the capability is claimed by exactly this
+        # one result object, so an exact-class clone replaying it cannot
+        # construct or revalidate, while the original re-proves
+        # unchanged. Only the exact result class claims the binding: a
+        # subclass constructs unbound exactly as before and remains
+        # rejected by every exact-class gate downstream.
+        if type(self) is SidecarPrepareAssemblyResult:
+            capability._bind_result(self)
+
+
+#: Fixed secret-safe text of the one genuine-result failure the
+#: module-private sibling handoff (V3-04V3c2b) normalizes every
+#: non-genuine outcome to.
+_NOT_GENUINE_RESULT_TEXT = (
+    "the supplied value is not an exact genuine prepare assembly result "
+    "minted by the assembler over its complete assembly semantics"
+)
+
+
+def _validate_genuine_prepare_assembly_result(
+    result: SidecarPrepareAssemblyResult,
+) -> None:
+    """Module-private genuine-result validation handoff (V3-04V3c2b).
+
+    The minimum private handoff the one sibling application persistence
+    service consumes before any durable read or acceptance attempt. It
+    requires the exact result class — never a subclass, tuple, mapping,
+    duck type, manifest, command, or lookalike — and then re-runs the
+    complete frozen result invariants from their single source of
+    truth, the result class's own ``__post_init__``, over the supplied
+    value's current fields: the closed assembler contract version, the
+    exact work-plan bytes and their digest, the fact-set fingerprint
+    shape, the exact C1 manifest and command classes, the
+    command-to-manifest identity binding, the manifest-to-plan digest
+    binding, the one occurrence binding, and the module-private
+    assembler capability bound to exactly those objects and semantics
+    and to exactly the one original result object it was minted for.
+    Every validation failure — including a reflectively tampered field
+    that would raise a raw type or attribute error inside the
+    derivation — is normalized to the one typed fixed-secret-safe
+    assembly rejection with suppressed cause and context, so no source
+    message, value, ref, hash, token, or secret can leak. It mints
+    nothing, creates no result or public alternate constructor, and
+    changes no public constructor validation taxonomy.
+    """
+
+    if type(result) is not SidecarPrepareAssemblyResult:
+        _assembly_reject(_NOT_GENUINE_RESULT_TEXT)
+    try:
+        # The single source of truth for every result-value invariant
+        # and the exact private assembler-capability binding, re-run
+        # over the current field values of the already constructed
+        # instance.
+        SidecarPrepareAssemblyResult.__post_init__(result)
+    except Exception:
+        _assembly_reject(_NOT_GENUINE_RESULT_TEXT)
 
 
 #: Module-private frozen approved Judge A route selection (V3-04V2a).

@@ -1924,9 +1924,11 @@ def test_module_imports_only_allowed_dependencies():
     # V3-04B added exactly one more package module import, V3-04V3b1
     # added the additive sidecar-intent issuance module, V3-04V3b2a
     # added the additive collect phase-effect proof module, V3-04V3b2b
-    # added the additive proof-gated collect completion module, and
+    # added the additive proof-gated collect completion module,
     # V3-04V3c2a added the additive deterministic prepare assembler
-    # module; the 04A module's own dependency fence above is unchanged.
+    # module, and V3-04V3c2b added the additive prepare persistence
+    # application module; the 04A module's own dependency fence above
+    # is unchanged.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
@@ -1934,6 +1936,7 @@ def test_module_imports_only_allowed_dependencies():
         "trader.application.sidecar_collect_effect_proof",
         "trader.application.sidecar_intent_issuance",
         "trader.application.sidecar_prepare_assembler",
+        "trader.application.sidecar_prepare_persistence",
     }
 
 

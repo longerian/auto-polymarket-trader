@@ -1053,6 +1053,32 @@ Python/V3-store authority over recorded inputs and fixtures:
   future separately reviewed slices, and merge remains gated on all
   three required self-hosted checks being green plus Codex exact-head
   review PASS.
+  V3-04V3c2b status/handoff: the one-step PREPARE persistence
+  application is implemented on branch
+  `codex/v3-04v3c2b-prepare-persistence` from the exact v3 baseline
+  `3d5afe0` under the frozen ADR
+  `2026-09-30-v3-04v3c2b-prepare-persistence-application-plan.md`
+  (plan-only commit `e609a5c`; implementation `121d7e5`; correction
+  `38ad217`). The narrow
+  `SidecarPreparePersistenceService` accepts only an exact genuine
+  V3-04V3c2a assembly result — revalidated by the module-private
+  genuine-result handoff before any port call — reads the named
+  occurrence once, submits the result's exact existing C1 acceptance
+  command by identity at most once to the byte/behavior unchanged
+  V3-04V3c1 transaction (schema generation 10 untouched), returns the
+  exact strictly reconstructed C1 record, and resolves an unknown store
+  outcome with at most one strict manifest read that proves success
+  only by the exact content-addressed c2a manifest, failing closed as
+  `SidecarPrepareCommitUnknown` otherwise. It adds no second
+  persistence truth, row, table, schema, checkpoint, or disposition,
+  and grants no proof, completion, SPAWN, fairness, capacity, or
+  production authority. The upstream validated-fact producer, PREPARE
+  effect proof/completion, SPAWN, and production composition remain
+  future separately reviewed slices. Codex exact-head adversarial
+  review has recorded PASS at implementation head `38ad217`; merge
+  remains gated on the three required self-hosted checks
+  (`v3-characterization`, `focused-tests`, `full-suite`) being green on
+  remote CI.
   Continuation is never an OpenClaw `sessions_yield`, an in-memory Agent
   wakeup, or any prompt-loop promise (L-001 amendment). A process exit, a
   session loss, or an agent restart resumes from durable job/checkpoint
