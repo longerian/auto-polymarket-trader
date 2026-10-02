@@ -100,9 +100,7 @@ class TestFailClosed:
         assert "score" not in payload
 
     def test_missing_db_exits_2(self, tmp_path):
-        rc = mod.main(
-            ["--market-id", "4016640", "--db", str(tmp_path / "nope.db")]
-        )
+        rc = mod.main(["--market-id", "4016640", "--db", str(tmp_path / "nope.db")])
         assert rc == 2
 
     def test_corrupt_db_sqlite_error_routes_to_exit_2(self, tmp_path, capsys):
@@ -273,9 +271,7 @@ class TestInputRefs:
         art_dir = runs_dir / "20260913T100000Z" / "research"
         art_dir.mkdir(parents=True)
         (art_dir / "m007.json").write_text(
-            json.dumps(
-                {"market_id": "4016640", "researched_at": "not-a-timestamp"}
-            ),
+            json.dumps({"market_id": "4016640", "researched_at": "not-a-timestamp"}),
             encoding="utf-8",
         )
         rc = mod.main(
@@ -286,3 +282,311 @@ class TestInputRefs:
         assert refs is not None
         assert refs["researched_at"] == "not-a-timestamp"
         assert refs["researched_at_parse"] is False
+
+
+def _insert_strategy(db: Path, research_id: str, market_id: str, created_at: str):
+    conn = sqlite3.connect(db)
+    conn.execute(
+        "INSERT OR REPLACE INTO strategies VALUES (?, ?, ?, 'paper', 0, "
+        "'open', '2026-09-14T00:00:00Z', '{}', ?)",
+        (f"{research_id}:home", research_id, market_id, created_at),
+    )
+    conn.commit()
+    conn.close()
+
+
+@pytest.fixture()
+def lineage_db(db: Path) -> Path:
+    """db + a strategies table carrying one decision row for 4016640
+    whose research_id points at the T-24 run (20260912T120522Z) —
+    i.e. the decision consumed the T-24 artifact and the T-2 run
+    (20260913T100000Z, later researched_at) was a post-decision
+    re-research that the decision did NOT use (#349 scenario).
+
+    Schema note (review P3-3, #357): the production strategies table
+    carries 16 columns; this fixture declares only the 10 the named
+    SELECT in ``fetch_decision_lineage`` needs plus the fixture's own
+    INSERT (id, research_id, market_id, mode, is_baseline, status,
+    valid_until, payload_json, created_at — strategy_definition_id et
+    al. are irrelevant to lineage and deliberately omitted).
+    """
+    conn = sqlite3.connect(db)
+    conn.executescript(
+        """
+        CREATE TABLE research_runs (
+            id TEXT PRIMARY KEY, market_id TEXT, phase TEXT,
+            created_at TEXT, assessment_json TEXT
+        );
+        CREATE TABLE strategies (
+            id TEXT PRIMARY KEY, research_id TEXT NOT NULL,
+            market_id TEXT NOT NULL, mode TEXT NOT NULL,
+            is_baseline INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL,
+            valid_until TEXT NOT NULL, payload_json TEXT NOT NULL,
+            created_at TEXT
+        );
+        """
+    )
+    conn.commit()
+    conn.close()
+    _insert_strategy(
+        db,
+        "edge-sized-v2:20260912T120522Z:4016640",
+        "4016640",
+        "2026-09-12T21:00:00Z",
+    )
+    return db
+
+
+class TestExactLineage:
+    """Issue #349: DB research_id pins the decision's artifact."""
+
+    def test_exact_beats_latest_on_post_decision_reresearch(
+        self, lineage_db, runs, capsys
+    ):
+        # The decision used the T-24 artifact; the T-2 run re-researched
+        # later. Exact lineage must select the T-24 one even though the
+        # T-2 artifact has the latest researched_at (the #349 bug).
+        rc = mod.main(
+            [
+                "--market-id",
+                "4016640",
+                "--db",
+                str(lineage_db),
+                "--runs-dir",
+                str(runs),
+            ]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs["resolution"] == "exact"
+        assert refs["run_id"] == "20260912T120522Z"
+        assert refs["candidate_key"] == "m007"
+        assert refs["researched_at"] == "2026-09-12T20:12:00+00:00"
+        assert "fallback_reason" not in refs
+
+    def test_missing_research_id_falls_back_annotated(self, db, runs, capsys):
+        # No strategies table at all -> no lineage -> heuristic fallback
+        # with an explicit reason (existing #347 selection preserved).
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs["resolution"] == "fallback"
+        assert refs["fallback_reason"] == "no_decision_lineage"
+        assert refs["run_id"] == "20260913T100000Z"  # latest heuristic intact
+
+    def test_exact_artifact_file_missing_falls_back(self, lineage_db, runs, capsys):
+        # research_id points at a run with no artifact for the market.
+        _insert_strategy(
+            lineage_db,
+            "edge-sized-v2:20990101T000000Z:4016640",
+            "4016640",
+            "2026-09-12T21:00:00Z",
+        )
+        rc = mod.main(
+            [
+                "--market-id",
+                "4016640",
+                "--db",
+                str(lineage_db),
+                "--runs-dir",
+                str(runs),
+            ]
+        )
+        assert rc == 0
+        captured = capsys.readouterr()
+        refs = json.loads(captured.out)["input_refs"]
+        assert refs["resolution"] == "fallback"
+        assert refs["fallback_reason"] == "exact_artifact_missing"
+        assert "exact artifact missing" in captured.err
+
+    def test_upper_bound_violation_fails_closed_no_artifact(
+        self, lineage_db, runs, capsys
+    ):
+        # Review P1-1 (#357): artifact researched_at (2026-09-13T10:00Z)
+        # postdates the decision (2026-09-12T21:00Z) — the evidence
+        # trail is corrupted. The fallback heuristic would return the
+        # SAME post-decision artifact, re-introducing the #349
+        # mis-attribution, so input_refs must be null with only the
+        # machine-readable reason surviving (no path to diff against).
+        _insert_strategy(
+            lineage_db,
+            "edge-sized-v2:20260913T100000Z:4016640",
+            "4016640",
+            "2026-09-12T21:00:00Z",
+        )
+        rc = mod.main(
+            [
+                "--market-id",
+                "4016640",
+                "--db",
+                str(lineage_db),
+                "--runs-dir",
+                str(runs),
+            ]
+        )
+        assert rc == 0
+        captured = capsys.readouterr()
+        payload = json.loads(captured.out)
+        assert payload["input_refs"] is None
+        assert payload["input_refs_reason"] == "researched_after_decision"
+        # Statistics visibility preserved: resolution stays observable.
+        assert payload["input_refs_resolution"] == "fallback"
+        assert "research_artifact" not in json.dumps(payload["input_refs"])
+        assert "WARNING upper-bound violation" in captured.err
+
+    def test_unparseable_research_id_falls_back(self, lineage_db, runs, capsys):
+        conn = sqlite3.connect(lineage_db)
+        conn.execute(
+            "UPDATE strategies SET research_id = 'garbage-no-prefix' "
+            "WHERE market_id = '4016640'"
+        )
+        conn.commit()
+        conn.close()
+        rc = mod.main(
+            [
+                "--market-id",
+                "4016640",
+                "--db",
+                str(lineage_db),
+                "--runs-dir",
+                str(runs),
+            ]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs["resolution"] == "fallback"
+        assert refs["fallback_reason"] == "research_id_parse_failed"
+
+    def test_research_id_path_traversal_rejected(self, lineage_db, runs, capsys):
+        # Review P2-1 (#357): run_id / candidate_key segments must be
+        # pure alphanumerics — ``..`` and ``/`` never reach the
+        # filesystem join; the id degrades to parse_failed fallback.
+        conn = sqlite3.connect(lineage_db)
+        conn.execute(
+            "UPDATE strategies SET research_id = "
+            "'edge-sized-v2:../evil:4016640' WHERE market_id = '4016640'"
+        )
+        conn.commit()
+        conn.close()
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(lineage_db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs["fallback_reason"] == "research_id_parse_failed"
+        assert mod._parse_research_id("edge-sized-v2:../../etc:4016640") is None
+        assert mod._parse_research_id("edge-sized-v2:a/b:4016640") is None
+        assert mod._parse_research_id("daily-2026/09/12-m007") is None
+        assert mod._parse_research_id("daily-20260912T120522Z-m0..7") is None
+        # Production shapes still pass: compact timestamp and 64-hex.
+        assert mod._parse_research_id("edge-sized-v2:20260912T120522Z:4016640") == (
+            "20260912T120522Z",
+            None,
+            "4016640",
+        )
+        assert mod._parse_research_id("edge-sized-v2:" + "a" * 64 + ":4016640") == (
+            "a" * 64,
+            None,
+            "4016640",
+        )
+        assert mod._parse_research_id("daily-20260912T120522Z-d1f34db6b66e-t2") == (
+            "20260912T120522Z",
+            "d1f34db6b66e",
+            None,
+        )
+
+    def test_blank_research_id_is_parse_failed_not_missing_lineage(
+        self, lineage_db, runs, capsys
+    ):
+        # Review P3-2 (#357): a present-but-blank research_id is a
+        # lineage-format failure (parse_failed), not an absent lineage.
+        conn = sqlite3.connect(lineage_db)
+        conn.execute(
+            "UPDATE strategies SET research_id = '   ' WHERE market_id = '4016640'"
+        )
+        conn.commit()
+        conn.close()
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(lineage_db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs["resolution"] == "fallback"
+        assert refs["fallback_reason"] == "research_id_parse_failed"
+
+    def test_v2_same_market_multiple_candidates_degrades(
+        self, lineage_db, runs, capsys
+    ):
+        # Review P2-2/P3-3 (#357): a v2 run carrying TWO candidate
+        # artifacts for the same market cannot be disambiguated by the
+        # id — degrade to fallback instead of silently picking latest.
+        (runs / "20260912T120522Z" / "research" / "m009.json").write_text(
+            json.dumps(
+                {"market_id": "4016640", "researched_at": "2026-09-12T20:15:00+00:00"}
+            ),
+            encoding="utf-8",
+        )
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(lineage_db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        captured = capsys.readouterr()
+        refs = json.loads(captured.out)["input_refs"]
+        assert refs["resolution"] == "fallback"
+        assert refs["fallback_reason"] == "exact_ambiguous"
+        assert "ambiguous exact lineage" in captured.err
+
+    def test_superseded_strategy_row_not_used_for_lineage(
+        self, lineage_db, runs, capsys
+    ):
+        # Review P2-3 (#357): a newer superseded row must not pin stale
+        # lineage over the live candidate decision.
+        conn = sqlite3.connect(lineage_db)
+        conn.execute(
+            "INSERT OR REPLACE INTO strategies VALUES (?, ?, ?, 'paper', 0, "
+            "'superseded', '2026-09-14T00:00:00Z', '{}', ?)",
+            (
+                "stale:4016640:home",
+                "edge-sized-v2:20990101T000000Z:4016640",
+                "4016640",
+                "2026-09-14T23:00:00Z",
+            ),
+        )
+        conn.commit()
+        conn.close()
+        rc = mod.main(
+            ["--market-id", "4016640", "--db", str(lineage_db), "--runs-dir", str(runs)]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs["resolution"] == "exact"
+        assert refs["run_id"] == "20260912T120522Z"
+
+    def test_legacy_v1_research_id_exact_hit(self, lineage_db, runs, capsys):
+        # v1 legacy lineage (``daily-<run>-<candidate>[-t24|-t2][-fp]``)
+        # is the dominant historical format — it must resolve exactly
+        # too, pinning the decision's own candidate artifact.
+        _insert_strategy(
+            lineage_db,
+            "daily-20260912T120522Z-m007-t2-d1f34db6b66e",
+            "4016640",
+            "2026-09-13T10:30:00Z",
+        )
+        rc = mod.main(
+            [
+                "--market-id",
+                "4016640",
+                "--db",
+                str(lineage_db),
+                "--runs-dir",
+                str(runs),
+            ]
+        )
+        assert rc == 0
+        refs = json.loads(capsys.readouterr().out)["input_refs"]
+        assert refs["resolution"] == "exact"
+        assert refs["run_id"] == "20260912T120522Z"
+        assert refs["candidate_key"] == "m007"
+        assert refs["researched_at"] == "2026-09-12T20:12:00+00:00"
