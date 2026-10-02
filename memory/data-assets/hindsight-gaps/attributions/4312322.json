@@ -1,0 +1,53 @@
+{
+  "market_id": "4312322",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Napoli opened the scoring through Billy Gilmour in the 23rd minute from a Matteo Politano corner, a training-ground routine that caught Fiorentina's defense unmarked; it was Gilmour's first Serie A goal since September 2025.",
+      "post_match_source_url": "https://football-italia.net/serie-a-fiorentina-1-1-napoli-honours-even/",
+      "post_match_source_name": "Football Italia",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T14:00:00Z",
+      "reliability_note": "English-language Italian football specialist media; match report cross-confirmed by Flashscore, Gazzetta, and Corriere dello Sport.",
+      "observed_match_fact": "Goal: Gilmour 23' (assist Politano corner). Halftime 0-1."
+    },
+    {
+      "post_match_claim": "Fiorentina equalized in the 51st minute through Alex Jimenez, whose driven effort from distance deflected off Rafa Marin and beyond Milinkovic-Savic at the near post.",
+      "post_match_source_url": "https://www.flashscore.com/news/napoli-fiorentina-serie-a-report-september-20-2026/AZyqicjg/",
+      "post_match_source_name": "Flashscore",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T14:30:00Z",
+      "reliability_note": "Major sports data and news provider; live report confirmed by Football Italia and official club match feed.",
+      "observed_match_fact": "Goal: Jimenez 51' (deflected off Marin). Final score 1-1."
+    },
+    {
+      "post_match_claim": "Napoli dominated possession (~70%) but accumulated only 1.45 xG from 13 shots, four fewer than Fiorentina's 17; Allegri criticized the team's lack of cutting edge post-match.",
+      "post_match_source_url": "https://www.beinsports.com/en-us/soccer/serie-a/articles/fiorentina-1-1-napoli-allegris-side-drop-more-points-on-the-road-2026-09-20",
+      "post_match_source_name": "beIN SPORTS",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T15:00:00Z",
+      "reliability_note": "International sports broadcaster; xG and shot data consistent with other structured match data providers.",
+      "observed_match_fact": "Possession ~70% Napoli; xG 1.45; shots 13 vs 17."
+    },
+    {
+      "post_match_claim": "Allegri stated post-match: 'We may be improving, but today we must leave the pitch very angry, because we could have won... it's not enough to have 70% possession if we don't score from the chances,' indicating Napoli's depleted attack lacked finishing quality.",
+      "post_match_source_url": "https://www.gazzetta.it/en/football/teams/napoli/news/20-09-2026/allegri-s-post-fiorentina-napoli-comments-we-need-more-anger.shtml",
+      "post_match_source_name": "Gazzetta.it",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-09-20T16:00:00Z",
+      "reliability_note": "Italy's leading sports daily; direct quotes from post-match press conference, cross-reported by Football Italia and Il Mattino.",
+      "observed_match_fact": "Allegri publicly criticized team's lack of determination and finishing."
+    },
+    {
+      "post_match_claim": "The match was tightly contested with both teams hitting the woodwork and multiple near-misses; the draw was the first for either side in Serie A this season.",
+      "post_match_source_url": "https://sport.quotidiano.net/calcio/fiorentina/fiorentina-napoli-1-1-5f40526f",
+      "post_match_source_name": "Quotidiano.net",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T15:30:00Z",
+      "reliability_note": "Italian local newspaper sports coverage; narrative of balanced match corroborated by multiple outlets.",
+      "observed_match_fact": "Match featured woodwork hits and near-misses from both sides."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "summary": "Research ranked away (Napoli) first at 0.45, with draw second at 0.28. The match ended 1-1. The research correctly identified all major pre-match factors: Napoli's injury crisis (6+ players out), Fiorentina's defensive fragility, Napoli's Elo/H2H edge, and Fiorentina's recent momentum under Vanoli. The contrary_case explicitly described the scenario that unfolded: 'If Napoli's patched-up defense concedes early, the visitors' recent fragility could resurface and the H2H trend could break.' The match was decided by two variance events: (1) a training-ground set-piece routine producing Gilmour's first goal in a year, and (2) a heavily deflected Jimenez equalizer off Rafa Marin. Napoli dominated possession (~70%) but underperformed on xG (1.45 from 13 shots vs Fiorentina's 17 shots), consistent with their depleted attacking options. The draw was the second-most-likely outcome in the research distribution and the match narrative aligns with the identified risks. No pre-match signal was missed that would have materially shifted the probability assignment. Attribution: match_variance — the model logic held, but the outcome was dominated by specific game-state randomness (set-piece execution and a deflection) rather than a systemic research failure."
+}

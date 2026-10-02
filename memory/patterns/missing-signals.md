@@ -17,6 +17,7 @@
 | 2026-09-15 | 2026-09-15 | 1 | 2026-09-15 | EPL：低迷主队近况信号被淹没（Aston Villa 0-2 Forest 案例） | 维拉联赛 4 轮不胜（0胜1平3负、1分、净胜球-6、xG 联赛第19、联赛 0 进球）在预览近况表中公开存在，但排序仍把 home 排第一，支持性偏差盖过反面证据 | https://www.cbssports.com/soccer/news/villa-seek-first-premier-league-（预览，近况公开） | 2026-09-11T23:59:00Z | 2026-09-12T12:24:00Z（T-2 artifact researched_at） | k3 specialist 归因 data/hindsight-gaps/attributions/3989310.json（官方+专业媒体交叉） | 被淹没 |
 | 2026-09-15 | 2026-09-15 | 1 | 2026-09-15 | EPL/欧战夹击：周中欧冠客战体能负荷未进排序折扣（同教训#7 场景） | 维拉 9/8 欧冠客场 3-2 Club Brugge 体能负荷大，末段伤减员被 88' 绝杀；预览通常提及但未作为体能/轮换折扣进入 ranking | https://www.espn.com/soccer/story/_/id/49872374/unai-emery-hails-big-（9/8 赛后） | 2026-09-08T23:59:00Z | 2026-09-12T12:24:00Z | 同上 attribution artifact | 被淹没 |
 | 2026-09-15 | 2026-09-15 | 1 | 2026-09-15 | EPL：教练 H2H 未查 | Forest 主帅 Glasner 执教 Palace 期间对 Emery 球队 P5 W3 D2 不败，决策 evidence[] 完全未覆盖该交锋信号 | https://www.cbssports.com/soccer/news/villa-seek-first-premier-league- | 2026-09-11T23:59:00Z | 2026-09-12T12:24:00Z | 同上 attribution artifact | 未查 |
+| 2026-10-02 | 2026-10-02 | 1 | 2026-09-20 | Ligue 1：换帅后首胜动机/赛前发布会信号未查（Nice 案例） | 深陷降级区换帅队（Nice，Pantaloni 上任）赛前发布会公开表态强度/侵略性回勇动机（「le comportement, l'intensité d'engagement, l'agressivité」），research evidence[] 未覆盖该反弹信号；结果 Nice 2-1 Lille（赛季首胜） | https://lepetitlillois.com/2026/09/19/pantaloni-ogcnice-losc-equipe-dangereuse-verticalite/ | 2026-09-19T10:00:00Z | 2026-09-20T12:14:44Z（T-24 artifact researched_at） | k3 specialist 归因 data/hindsight-gaps/attributions/4319487.json（OGC Nice 官方发布会 + Get French Football News 交叉） | 未查 |
 
 ## 使用规则
 

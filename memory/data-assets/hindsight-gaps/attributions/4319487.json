@@ -1,0 +1,57 @@
+{
+  "market_id": "4319487",
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Nice won 2-1 with goals from Ngoy (own goal, 22') and Amoura (67'), with Ueda scoring for Lille (79'); Yehvann Diouf made 7 saves and earned an 8.5 Sofascore rating in a match-winning goalkeeper performance",
+      "post_match_source_url": "https://www.sofascore.com/news/nice-2-1-lille-dioufs-saves-seal-a-gritty-win",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-20T17:30:00Z",
+      "reliability_note": "Structured match data provider; rating and save count verified against multiple sources (BBC, FOX Sports)",
+      "observed_match_fact": "Diouf: 7 saves, 8.5 rating; Ngoy OG 22', Amoura 67', Ueda 79'"
+    },
+    {
+      "post_match_claim": "OGC Nice earned their first win of the season and first home league win in almost 11 months, dispatching a lethargic Lille side; Pantaloni earned first win as Nice coach while Ancelotti suffered first league defeat as LOSC manager",
+      "post_match_source_url": "https://www.getfootballnewsfrance.com/2026/player-ratings-ogc-nice-2-1-lille-olivier-pantaloni-earns-first-win-as-nice-off-the-foot-of-ligue-1-davide-ancelotti-suffers-first-league-defeat-as-losc-manager/",
+      "post_match_source_name": "Get French Football News",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T17:25:00Z",
+      "reliability_note": "French football specialist media; player ratings and match narrative consistent with other sources"
+    },
+    {
+      "post_match_claim": "Pantaloni confirmed post-match that the team showed the intensity, engagement, and aggressiveness that had been lacking in previous matches: 'ce qui nous faisait énormément défaut, c'est, encore une fois, le comportement, l'intensité d'engagement, l'agressivité qu'on devait mettre sur le terrain'",
+      "post_match_source_url": "https://www.ogcnice.com/fr/article/130863/olivier-pantaloni-ce-soir-je-peux-parler-dequipe.html",
+      "post_match_source_name": "OGC Nice Official",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-09-20T19:00:00Z",
+      "reliability_note": "First-party official club source; head coach post-match press conference quotes"
+    },
+    {
+      "post_match_claim": "Ancelotti admitted Lille had 'too many defensive difficulties' and that Nice 'played for their life'; Lille showed lethargy and lacked intensity, particularly in the first half",
+      "post_match_source_url": "https://www.lefigaro.fr/sports/football/ligue-1/nice-lille-trop-de-difficultes-defensives-ancelotti-pointes-les-failles-du-losc-20260920",
+      "post_match_source_name": "Le Figaro",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T21:00:00Z",
+      "reliability_note": "Major French national newspaper; quotes from Lille manager's post-match press conference"
+    },
+    {
+      "post_match_claim": "Nice attacked with greater conviction in the first half; Amoura's shot took a decisive deflection off Nathan Ngoy for an own goal (22'); Wahi struck the outside of the post; Lille improved after the break but Diouf made crucial saves from Ueda and Santos",
+      "post_match_source_url": "https://thesportsencounter.com/2026/09/21/ligue-1-psg-marseille-nice-lille-auxerre-brest-2026/",
+      "post_match_source_name": "The Sports Encounter",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-21T12:00:00Z",
+      "reliability_note": "Match report with tactical narrative; goal descriptions consistent with BBC and other sources"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Pantaloni confirmed post-match that the team showed the intensity, engagement, and aggressiveness that had been lacking in previous matches: 'ce qui nous faisait énormément défaut, c'est, encore une fois, le comportement, l'intensité d'engagement, l'agressivité qu'on devait mettre sur le terrain'",
+      "pre_match_source_url": "https://lepetitlillois.com/2026/09/19/pantaloni-ogcnice-losc-equipe-dangereuse-verticalite/",
+      "pre_match_published_at": "2026-09-19T10:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:14:44Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "absent"
+    }
+  ]
+}

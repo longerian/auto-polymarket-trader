@@ -1,0 +1,75 @@
+{
+  "market_id": "4312329",
+  "attribution_class": "match_variance",
+  "decision_cutoff_at": "2026-09-20T00:10:45Z",
+  "researched_at": "2026-09-20T00:10:45.103288Z",
+  "winning_outcome": "home",
+  "predicted_top_outcome": "away",
+  "predicted_probabilities": {
+    "home": 0.23,
+    "draw": 0.27,
+    "away": 0.5
+  },
+  "score": "2-0",
+  "resolved_at": "2026-09-20T15:23:12Z",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Como dominated possession (68%) and generated more xG (1.69 vs 1.27) but failed to score, losing 2-0 to Frosinone's clinical counter-attacking.",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401874752/como-frosinone",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-20T15:00:00Z",
+      "reliability_note": "ESPN match data: xG 1.69 vs 1.27, possession 68% vs 32%, shots on goal 6 vs 4. Como was the better side by underlying metrics but lost.",
+      "observed_match_fact": "xG: Frosinone 1.27, Como 1.69; Possession: Frosinone 32%, Como 68%; Shots on goal: Frosinone 4, Como 6"
+    },
+    {
+      "post_match_claim": "Frosinone goalkeeper Lorenzo Palmisani produced a heroic performance with ~7 saves including multiple 'decisive' stops on Nico Paz, Moise Kean, and others, earning a Sofascore rating of 10.",
+      "post_match_source_url": "https://www.sofascore.com/football/match/frosinone-como/eebsbgb",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-20T15:00:00Z",
+      "reliability_note": "Sofascore match data and player ratings: Palmisani rating 10, 7 saves. Cross-confirmed by Gazzetta ('almeno quattro decisive' saves), Goal.com ('Palmisani e un mostro'), Eurosport ('versione Buffon').",
+      "observed_match_fact": "Palmisani: 7 saves, Sofascore rating 10; Gazzetta noted 'at least four decisive' saves"
+    },
+    {
+      "post_match_claim": "Como fielded their strongest available XI (Butez; Couto, Chalobah, Ramon, Valle; Milla, Da Cunha; Diao, Paz, Baturina; Douvikas) with no significant rotation despite fixture congestion; Kean was benched but came on at half-time in a triple substitution.",
+      "post_match_source_url": "https://www.whoscored.com/news/IcVXF-f0Q0Wc4thmRDYcmA/show/20260920-frosinone-vs-como-confirmed-lineup-1789906668",
+      "post_match_source_name": "WhoScored",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-20T12:00:00Z",
+      "reliability_note": "WhoScored confirmed lineups: Como started their first-choice attacking quartet (Diao, Paz, Baturina, Douvikas) with no rotation. Cross-confirmed by Gazzetta and Oddschecker.",
+      "observed_match_fact": "Como starting XI: Butez, Couto, Chalobah, Ramon, Valle, Milla, Da Cunha, Diao, Paz, Baturina, Douvikas"
+    },
+    {
+      "post_match_claim": "Fabregas described the loss as 'Como's first bad game in five months' and a 'masterpiece from Frosinone', acknowledging his players failed to execute the game plan despite fielding a full-strength side.",
+      "post_match_source_url": "https://football-italia.net/fabregas-comos-first-bad-game-in-five-months/",
+      "post_match_source_name": "Football Italia",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-09-20T17:00:00Z",
+      "reliability_note": "Fabregas post-match press conference quotes: 'first bad game in five months', 'masterpiece from Frosinone'. Cross-confirmed by Sky Sport Italia and Yahoo Sports.",
+      "observed_match_fact": "Fabregas: 'Merito al Frosinone. Siamo solo alla 5^ giornata' (Sky Sport)"
+    },
+    {
+      "post_match_claim": "Frosinone scored both goals in the first half via Calo (15') and Kvernadze (45+3') on rapid counter-attacks, with Schmid providing assists for both; Como's triple half-time substitution (Kean, Ricci, Jesus Rodriguez for Douvikas, Da Cunha, Baturina) failed to change the pattern.",
+      "post_match_source_url": "https://www.gazzetta.it/Calcio/Serie-A/20-09-2026/frosinone-como-live-risultato-e-gol-in-diretta-serie-a.shtml",
+      "post_match_source_name": "Gazzetta dello Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T15:30:00Z",
+      "reliability_note": "Gazzetta live report: Calo opened 15', Kvernadze 45+3' (both assisted by Schmid); Fabregas made triple substitution at half-time but 'il canovaccio nel secondo tempo non e cambiato' (Corriere).",
+      "observed_match_fact": "Goals: Calo 15' (assist Schmid), Kvernadze 45+3' (assist Schmid); HT subs: Kean, Ricci, Jesus Rodriguez on for Douvikas, Da Cunha, Baturina"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "attribution_rationale": "Research correctly identified Como as the stronger side (Elo 1692 vs 1458, better form, deeper squad) and assigned 0.50 to away win. The contrary_case explicitly flagged Frosinone's home strength, Como's fixture congestion (3rd match in ~7 days), and rotation risk as upset factors. However, post-match evidence shows: (1) Como did NOT rotate - they fielded their strongest XI (Diao, Paz, Baturina, Douvikas all started); (2) Como dominated the match (68% possession, 1.69 xG vs 1.27) but lost to goalkeeper over-performance (Palmisani: 7 saves, rating 10, 'at least four decisive' per Gazzetta) and their own finishing failure; (3) Frosinone scored 2 goals from ~1.27 xG on clinical counters. The model's underlying logic (Como better on paper) was validated by match data - the outcome was dominated by on-the-day execution variance (keeper heroics + finishing underperformance), not by any pre-match knowable signal. Fabregas himself called it 'Como's first bad game in five months' - a performance-level dip, not a tactical or squad information gap. This is classic match_variance: the prediction was wrong, but the research process was sound; the result was driven by stochastic on-pitch events (Palmisani's exceptional keeping, Como's profligacy) rather than missed information.",
+  "evidence_diff_class": "观察",
+  "evidence_diff_note": "The research artifact's contrary_case correctly identified the upset scenario (Frosinone home strength + Como congestion) but attributed it to rotation risk. Post-match evidence shows rotation did NOT occur - the loss was caused by match-level execution (keeper heroics + finishing variance). No pre-match verifiable signal was missed; the cause was not knowable at decision time. Classified as 观察 (observation) per anti-hindsight rules.",
+  "original_evidence_ref": "absent",
+  "input_refs_consumed": {
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/m007.json",
+    "researched_at": "2026-09-20T00:10:45.103288Z",
+    "run_id": "20260920T000421Z",
+    "candidate_key": "m007",
+    "selection_rule": "db research_id lineage (exact)",
+    "resolution": "exact"
+  }
+}
