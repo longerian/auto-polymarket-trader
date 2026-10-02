@@ -523,19 +523,35 @@ def render_skeleton(
             lines.append(
                 f"- ⚠️ 对账 fail-closed：{hindsight_reconcile['error']}（不阻塞）"
             )
-        elif hindsight_reconcile.get("candidates"):
+        elif hindsight_reconcile.get("status") == "WRITE_ERROR":
+            # #354 P2-4：防御性——pipeline 恒 dry-run，正常不可达；
+            # 与 STATE_ERROR 同样输出错误小节，避免未来复用者静默吞错
             lines.append(
-                f"- ⚠️ 对账检测到 {len(hindsight_reconcile['candidates'])} 场"
-                "漂移（已消费未迁移，dry-run 仅报告；"
-                "运行 reconcile_hindsight_checkpoint.py --apply 修复）："
+                f"- ⚠️ 对账写入失败：{hindsight_reconcile['error']}（不阻塞）"
             )
-            for c in hindsight_reconcile["candidates"]:
-                lines.append(
-                    f"  - market={c['market_id']} {c.get('match') or ''}"
-                    f" 来源={c['source']} 动作={c['action']}"
-                )
         else:
-            lines.append("- 对账一致：无 pending→analyzed 漂移（#352）")
+            if hindsight_reconcile.get("corrupt_lines"):
+                # #354 P1-1：损坏行不得静默——事实源可能不完整
+                corrupt = hindsight_reconcile["corrupt_lines"]
+                lines.append(
+                    f"- ⚠️ delegations jsonl 存在 {len(corrupt)} 行损坏行"
+                    "（已跳过，事实源可能不完整，存在漏迁风险）："
+                )
+                for loc in corrupt:
+                    lines.append(f"  - {loc}")
+            if hindsight_reconcile.get("candidates"):
+                lines.append(
+                    f"- ⚠️ 对账检测到 {len(hindsight_reconcile['candidates'])} 场"
+                    "漂移（已消费未迁移，dry-run 仅报告；"
+                    "运行 reconcile_hindsight_checkpoint.py --apply 修复）："
+                )
+                for c in hindsight_reconcile["candidates"]:
+                    lines.append(
+                        f"  - market={c['market_id']} {c.get('match') or ''}"
+                        f" 来源={c['source']} 动作={c['action']}"
+                    )
+            elif not hindsight_reconcile.get("corrupt_lines"):
+                lines.append("- 对账一致：无 pending→analyzed 漂移（#352）")
     if hindsight.get("error"):
         lines.append(
             f"- ⚠️ hindsight 状态不可读：{hindsight['error']}（fail-noted，不阻塞）"

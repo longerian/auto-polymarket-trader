@@ -15,15 +15,22 @@ state.json pending 里的 subject_id，一律迁移到 analyzed。
 Scope 纪律（#352 评审约定）：
 - 不碰 ``hindsight_staging_lifecycle.py`` 的 pending→staged→promoted 生命周期；
 - 默认 dry-run（只报告不动文件），``--apply`` 才落盘；
-- 落盘走 tmp + ``os.replace`` 原子写（与 daily_review_pipeline.py 的
-  ``_atomic_write_text`` 同一模式）；
+- 落盘走 tempfile（同目录唯一名）+ ``os.replace`` 原子写，写失败清理
+  tmp、绝不残留半写文件（与 daily_review_pipeline.py 的
+  ``_atomic_write_text`` 同款清理模式）；
 - 对账幂等：重复跑无副作用；
-- state.json 缺失/损坏 → fail-closed：结构化报错退出，不写任何文件。
+- state.json 缺失/损坏 → fail-closed：结构化报错退出，不写任何文件；
+- delegations jsonl 损坏行（非法 JSON）→ 跳过但计数，报告输出显著告警
+  （事实源可能不完整）；``--strict`` 下损坏行直接以退出码 2 fail-closed；
+- 评审约定（#354 review P3-7）：daily_review_pipeline 恒以 dry-run 调用
+  本对账（只报告差异），人工 ``--apply`` 落盘迁移是既定评审流程，
+  pipeline 不会自动 apply。
 
 用法::
 
     python3 scripts/reconcile_hindsight_checkpoint.py            # dry-run
     python3 scripts/reconcile_hindsight_checkpoint.py --apply    # 落盘
+    python3 scripts/reconcile_hindsight_checkpoint.py --strict   # 损坏行→exit 2
     python3 scripts/reconcile_hindsight_checkpoint.py \
         --data-dir memory/data-assets/hindsight-gaps
 """
@@ -34,6 +41,7 @@ import argparse
 import json
 import os
 import sys
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -47,28 +55,37 @@ EXIT_STATE_ERROR = 2  # state.json 缺失/损坏 → fail-closed
 EXIT_WRITE_ERROR = 3
 
 
-def collect_consumed_subjects(data_dir: Path) -> dict[str, dict[str, Any]]:
-    """扫描 delegations-*.jsonl，返回「已被消费」的 subject 信息。
+def collect_consumed_subjects(
+    data_dir: Path,
+) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """扫描 delegations-*.jsonl，返回（已消费 subject 表, 损坏行明细）。
 
     判定标准（事实源）：delegation 记录 ``status=completed_valid`` 且
-    对应的 ``attributions/{subject_id}.json`` 工件存在。返回
+    对应的 ``attributions/{subject_id}.json`` 工件存在。消费表为
     ``{subject_id: {"source": <jsonl 文件名>, "artifact": <工件路径>}}``。
-    后写覆盖先写（同 subject 多次委派时以最新一条为准，jsonl 按文件名
-    逐行顺序扫描即为时间序）。
+
+    同 subject 多次委派时以最新一条 completed_valid 为准；后续失败的
+    re-delegation（failed/quarantined 等）**不撤销**已成立的消费事实
+    （工件在即消费）。jsonl 按文件名逐行顺序扫描即为时间序。
+
+    非法 JSON 行被跳过并计入损坏行明细（``"文件名:行号"`` 列表）——
+    损坏意味着事实源可能不完整，调用方必须在报告中告警（#354 P1-1）。
     """
     consumed: dict[str, dict[str, Any]] = {}
+    corrupt_lines: list[str] = []
     for jsonl in sorted(data_dir.glob("delegations-*.jsonl")):
         try:
             text = jsonl.read_text(encoding="utf-8")
         except OSError:
             continue
-        for line in text.splitlines():
+        for lineno, line in enumerate(text.splitlines(), start=1):
             line = line.strip()
             if not line:
                 continue
             try:
                 rec = json.loads(line)
             except json.JSONDecodeError:
+                corrupt_lines.append(f"{jsonl.name}:{lineno}")
                 continue
             if rec.get("status") != "completed_valid":
                 continue
@@ -82,7 +99,7 @@ def collect_consumed_subjects(data_dir: Path) -> dict[str, dict[str, Any]]:
                 "source": jsonl.name,
                 "artifact": str(artifact),
             }
-    return consumed
+    return consumed, corrupt_lines
 
 
 def load_state(state_path: Path) -> dict[str, Any]:
@@ -123,6 +140,7 @@ def reconcile(
               {"market_id": ..., "match": ..., "source": ...,
                "action": "pending→analyzed"}
           ],
+          "corrupt_lines": [...],  # delegations jsonl 损坏行（"文件:行号"）
           "migrated": int,        # 本次实际迁移数（dry-run 恒为 0）
           "applied": bool,
           "pending_before": int, "pending_after": int,
@@ -131,6 +149,7 @@ def reconcile(
     result: dict[str, Any] = {
         "data_dir": str(data_dir),
         "candidates": [],
+        "corrupt_lines": [],
         "migrated": 0,
         "applied": apply,
         "pending_before": 0,
@@ -155,7 +174,8 @@ def reconcile(
         }
     result["pending_before"] = len(pending)
 
-    consumed = collect_consumed_subjects(data_dir)
+    consumed, corrupt_lines = collect_consumed_subjects(data_dir)
+    result["corrupt_lines"] = corrupt_lines
     candidates: list[dict[str, Any]] = []
     kept_pending: list[Any] = []
     new_analyzed: list[Any] = []
@@ -200,10 +220,24 @@ def reconcile(
 
 
 def _atomic_write_text(path: Path, text: str) -> None:
-    """原子写：先写同目录 tmp，再 ``os.replace``（P2-1 同款模式）。"""
-    tmp_path = path.with_name(f".{path.name}.tmp")
-    tmp_path.write_text(text, encoding="utf-8")
-    os.replace(tmp_path, path)
+    """原子写：同目录 tempfile（唯一名，避免并发互踩）写入后
+    ``os.replace``；任何异常清理 tmp 不残留（对齐 daily_review_pipeline
+    的 except BaseException 清理模式，#354 P2-2/P3-6）。"""
+    fd, tmp_name = tempfile.mkstemp(
+        dir=path.parent, prefix=f".{path.name}.", suffix=".tmp"
+    )
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(tmp_path, path)
+    except BaseException:
+        # never leave a half-written temp file behind
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+        raise
 
 
 def _render_report(result: dict[str, Any]) -> str:
@@ -220,6 +254,15 @@ def _render_report(result: dict[str, Any]) -> str:
         f"（pending {result['pending_before']} → {result['pending_after']}，"
         f"实际迁移 {result['migrated']}）"
     )
+    corrupt = result.get("corrupt_lines") or []
+    if corrupt:
+        # #354 P1-1：损坏行不得静默——事实源可能不完整，必须显著告警
+        lines.append(
+            f"⚠️ 警告：delegations jsonl 存在 {len(corrupt)} 行损坏行"
+            "（已跳过，事实源可能不完整，存在漏迁风险）："
+        )
+        for loc in corrupt:
+            lines.append(f"  - {loc}")
     for c in result["candidates"]:
         lines.append(
             f"- market={c['market_id']} match={c.get('match')}"
@@ -243,6 +286,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="落盘迁移（默认 dry-run 只报告不动文件）",
     )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help=(
+            "严格模式：delegations jsonl 存在损坏行时以退出码 2 fail-closed"
+            "（默认仅报告告警、退出码 0）"
+        ),
+    )
     args = parser.parse_args(argv)
 
     result = reconcile(args.data_dir, apply=args.apply)
@@ -252,6 +303,8 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_STATE_ERROR
     if status == "WRITE_ERROR":
         return EXIT_WRITE_ERROR
+    if args.strict and result.get("corrupt_lines"):
+        return EXIT_STATE_ERROR
     return EXIT_OK
 
 
