@@ -301,6 +301,31 @@ def test_strict_mode_fails_closed_on_corrupt_lines(tmp_path: Path) -> None:
     assert (data_dir / "state.json").read_text(encoding="utf-8") == before
 
 
+def test_strict_apply_with_candidates_refuses_write(tmp_path: Path) -> None:
+    """R2 P3：--apply --strict 且既有合法 candidates 又有损坏行 →
+    拒绝写盘（fail-closed-before-write），state.json 原样。"""
+    data_dir = tmp_path / "hindsight-gaps"
+    _write_state(
+        data_dir,
+        pending=[{"market_id": "4019529", "match": "A vs B", "date": "2026-09-30"}],
+    )
+    _write_delegation(
+        data_dir, "delegations-2026-09-30.jsonl", "4019529", "completed_valid"
+    )
+    _write_attribution(data_dir, "4019529", "match_variance")
+    # 同文件追加一行损坏行：既有可迁移 candidate，又有损坏行
+    jsonl = data_dir / "delegations-2026-09-30.jsonl"
+    jsonl.write_text(
+        jsonl.read_text(encoding="utf-8") + "{corrupt!!\n", encoding="utf-8"
+    )
+
+    before = (data_dir / "state.json").read_text(encoding="utf-8")
+    proc = _run(data_dir, "--apply", "--strict")
+    assert proc.returncode == EXIT_STATE_ERROR
+    assert "拒绝写盘" in proc.stdout
+    assert (data_dir / "state.json").read_text(encoding="utf-8") == before
+
+
 def test_no_corrupt_lines_no_warning(tmp_path: Path) -> None:
     """无损坏行时报告不含告警（钉住告警条件，避免误报噪声）。"""
     data_dir = tmp_path / "hindsight-gaps"

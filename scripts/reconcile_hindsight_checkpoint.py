@@ -126,7 +126,7 @@ def _read_attribution_class(artifact_path: Path) -> str | None:
 
 
 def reconcile(
-    data_dir: Path, *, apply: bool = False
+    data_dir: Path, *, apply: bool = False, strict: bool = False
 ) -> dict[str, Any]:
     """对账入口：比对消费事实源与 state.json pending，报告/执行迁移。
 
@@ -203,6 +203,16 @@ def reconcile(
     result["pending_after"] = len(kept_pending)
 
     if apply and candidates:
+        # fail-closed-before-write：--strict 且存在损坏行时拒绝写盘（R2 P3）
+        if strict and corrupt_lines:
+            return {
+                **result,
+                "status": "STRICT_VIOLATION",
+                "error": (
+                    "strict 模式拒绝写盘：delegations 损坏行 "
+                    + ", ".join(corrupt_lines)
+                ),
+            }
         state["pending"] = kept_pending
         state["analyzed"] = analyzed + new_analyzed
         state["updated_at"] = datetime.now(UTC).strftime(
@@ -245,6 +255,9 @@ def _render_report(result: dict[str, Any]) -> str:
     lines: list[str] = []
     if result.get("status") == "STATE_ERROR":
         lines.append(f"❌ state.json 对账失败（fail-closed）：{result['error']}")
+        return "\n".join(lines)
+    if result.get("status") == "STRICT_VIOLATION":
+        lines.append(f"❌ strict 模式拒绝写盘（fail-closed）：{result['error']}")
         return "\n".join(lines)
     lines.append(
         f"对账目录：{result['data_dir']}（applied={result['applied']}）"
@@ -296,13 +309,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    result = reconcile(args.data_dir, apply=args.apply)
+    result = reconcile(args.data_dir, apply=args.apply, strict=args.strict)
     print(_render_report(result))
     status = result.get("status")
     if status == "STATE_ERROR":
         return EXIT_STATE_ERROR
     if status == "WRITE_ERROR":
         return EXIT_WRITE_ERROR
+    if status == "STRICT_VIOLATION":
+        return EXIT_STATE_ERROR
     if args.strict and result.get("corrupt_lines"):
         return EXIT_STATE_ERROR
     return EXIT_OK
