@@ -52,6 +52,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 from datetime import UTC, datetime
@@ -78,16 +79,31 @@ FALLBACK_NO_DECISION_LINEAGE = "no_decision_lineage"
 FALLBACK_RESEARCH_ID_PARSE_FAILED = "research_id_parse_failed"
 FALLBACK_EXACT_ARTIFACT_MISSING = "exact_artifact_missing"
 FALLBACK_RESEARCHED_AFTER_DECISION = "researched_after_decision"
+#: Review P2-2 (#357): v2 exact lineage matched multiple candidates for
+#: the same market inside one run — the id carries no candidate key, so
+#: picking one would be a silent guess. Degrade instead of guessing.
+FALLBACK_EXACT_AMBIGUOUS = "exact_ambiguous"
+
+#: Research id segment whitelist (review P2-1, #357): run ids and
+#: candidate keys only ever contain alphanumerics in production
+#: (compact ISO timestamps or 64-hex fingerprints). Anything else
+#: (``..``, ``/``, ...) is a path-safety hazard and fails the exact path.
+_ID_SEGMENT_RE = re.compile(r"^[A-Za-z0-9]+$")
 
 
 def fetch_decision_lineage(db_path: Path, market_id: str) -> dict[str, str] | None:
     """Latest decision (strategies) row lineage for one market (#349).
 
     Returns ``{"research_id": ..., "decided_at": ...}`` for the most
-    recent strategy row of the market, or ``None`` when the table is
-    absent / the query fails / no row exists. Read-only; any DB-level
-    error degrades to ``None`` (caller falls back to the heuristic —
-    the settlement facts above already validated the DB itself).
+    recent *live* (not superseded) strategy row of the market, or
+    ``None`` when the table is absent / the query fails / no row exists.
+    Superseded rows are excluded so a superseded decision never pins
+    stale lineage over the live one (review P2-3, #357); rows with a
+    blank research_id still return their ``decided_at`` with an empty
+    ``research_id`` so the caller can classify it precisely
+    (research_id_parse_failed, not no_decision_lineage). Read-only;
+    any DB-level error degrades to ``None`` (caller falls back to the
+    heuristic — the settlement facts above already validated the DB).
     """
     try:
         conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
@@ -97,7 +113,7 @@ def fetch_decision_lineage(db_path: Path, market_id: str) -> dict[str, str] | No
         conn.row_factory = sqlite3.Row
         row = conn.execute(
             "SELECT research_id, created_at FROM strategies "
-            "WHERE market_id = ? "
+            "WHERE market_id = ? AND status != 'superseded' "
             "ORDER BY created_at DESC, id DESC LIMIT 1",
             (market_id,),
         ).fetchone()
@@ -105,10 +121,10 @@ def fetch_decision_lineage(db_path: Path, market_id: str) -> dict[str, str] | No
         return None
     finally:
         conn.close()
-    if row is None or not str(row["research_id"] or "").strip():
+    if row is None:
         return None
     return {
-        "research_id": str(row["research_id"]),
+        "research_id": str(row["research_id"] or ""),
         "decided_at": str(row["created_at"] or "").strip(),
     }
 
@@ -125,19 +141,29 @@ def _parse_research_id(research_id: str) -> tuple[str, str | None, str | None] |
     - v1 legacy: ``daily-<run_id>-<candidate_key>[-t24|-t2][-<fp>]``
       (market id is NOT in the id — validated via artifact payload)
 
-    Unknown formats return ``None`` (caller falls back).
+    Unknown/unwhitelisted formats return ``None`` (caller falls back).
+    Path safety (review P2-1, #357): run_id and candidate_key segments
+    must match ``^[A-Za-z0-9]+$`` — production shapes are compact ISO
+    timestamps and 64-hex fingerprints, so anything else (``..``, ``/``,
+    NUL, ...) is rejected before it can reach a filesystem join.
     """
     if research_id.startswith(_RESEARCH_ID_PREFIX):
         tail = research_id[len(_RESEARCH_ID_PREFIX) :]
         run_id, sep, market_id = tail.rpartition(":")
-        if not sep or not run_id or not market_id:
+        if not sep or not run_id or not market_id or not _ID_SEGMENT_RE.match(run_id):
             return None
         return run_id, None, market_id
     if research_id.startswith("daily-"):
         parts = research_id[len("daily-") :].split("-")
         # run_id is a compact ISO timestamp (no dashes), candidate key
         # is mNNN; optional -t24/-t2 phase and fingerprint follow.
-        if len(parts) < 2 or not parts[0] or not parts[1]:
+        if (
+            len(parts) < 2
+            or not parts[0]
+            or not parts[1]
+            or not _ID_SEGMENT_RE.match(parts[0])
+            or not _ID_SEGMENT_RE.match(parts[1])
+        ):
             return None
         return parts[0], parts[1], None
     return None
@@ -164,8 +190,11 @@ def _exact_artifact(
     the exact file is read directly; otherwise the run's research dir
     is scanned for a matching payload ``market_id`` (v2 ids carry no
     candidate key — the file name IS the candidate key). Returns the
-    parsed payload dict plus path metadata, or ``None`` when the
-    run/artifact is missing.
+    parsed payload dict plus path metadata, ``None`` when the
+    run/artifact is missing, or ``{"ambiguous": True}`` when the scan
+    matches MULTIPLE candidate files for the same market in one run
+    (review P2-2, #357) — the v2 id cannot disambiguate them, so the
+    caller must degrade instead of silently picking one.
     """
     research_dir = runs_dir / run_id / "research"
     try:
@@ -188,8 +217,7 @@ def _exact_artifact(
                 "payload": payload,
                 "researched_at_raw": str(payload.get("researched_at", "")),
             }
-        best_key: tuple | None = None
-        best: tuple[Path, dict[str, object], str] | None = None
+        matches: list[tuple[Path, dict[str, object], str]] = []
         for art in sorted(research_dir.glob("*.json")):
             try:
                 payload = json.loads(art.read_text(encoding="utf-8"))
@@ -199,17 +227,14 @@ def _exact_artifact(
                 continue
             if str(payload.get("market_id", "")) != market_id:
                 continue
-            raw_ts = str(payload.get("researched_at", ""))
-            ts = _parse_ts(raw_ts)
-            key = (ts is not None, ts, art.name)
-            if best_key is None or key > best_key:
-                best_key = key
-                best = (art, payload, raw_ts)
+            matches.append((art, payload, str(payload.get("researched_at", ""))))
     except OSError:
         return None
-    if best is None:
+    if not matches:
         return None
-    art, payload, raw_ts = best
+    if len(matches) > 1:
+        return {"ambiguous": True}
+    art, payload, raw_ts = matches[0]
     return {
         "path": art,
         "payload": payload,
@@ -234,11 +259,23 @@ def resolve_research_artifact(
     re-researched the market between decision and settlement (the
     latest-researched_at heuristic would mis-attribute evidence there).
 
-    Fallback (#347 semantics preserved): absent/unparseable research_id,
-    missing artifact file, or an upper-bound violation
+    Fallback (#347 semantics preserved): absent strategies row
+    (no_decision_lineage), blank/unparseable/unsafe research_id
+    (research_id_parse_failed), missing artifact file
+    (exact_artifact_missing), multiple same-market candidates in one
+    run under a v2 id (exact_ambiguous), or an upper-bound violation
     (``researched_at > decided_at`` — impossible for a decision input)
     degrades to the latest-``researched_at`` heuristic with a machine
     readable ``fallback_reason``.
+
+    EXCEPT for the upper-bound violation (review P1-1, #357): that
+    failure mode means the evidence trail itself is corrupted — the
+    heuristic fallback would return the very same post-decision
+    artifact the exact path just rejected, re-introducing the #349
+    mis-attribution. So this reason returns a dict with NO
+    ``research_artifact`` path (``research_artifact: None``) and only
+    the machine-readable reasons; the caller emits ``input_refs: null``
+    so consumers physically cannot diff against polluted evidence.
 
     The returned dict always carries ``resolution``: ``"exact"`` or
     ``"fallback"``. Returns ``None`` when no artifact exists at all
@@ -247,15 +284,26 @@ def resolve_research_artifact(
     fallback_reason: str | None = None
 
     # --- exact lineage path (#349) ---
-    if research_id:
-        parsed = _parse_research_id(research_id)
-        if parsed is None:
+    if research_id is not None:
+        if not str(research_id).strip():
+            # Review P3-2 (#357): a present-but-blank research_id is a
+            # lineage-format failure, not a missing lineage.
             fallback_reason = FALLBACK_RESEARCH_ID_PARSE_FAILED
             print(
-                f"[hindsight] research_id unparseable for market "
-                f"{market_id}: {research_id!r} -> fallback",
+                f"[hindsight] blank research_id for market {market_id} -> fallback",
                 file=sys.stderr,
             )
+            parsed = None
+        else:
+            parsed = _parse_research_id(str(research_id))
+        if parsed is None:
+            if fallback_reason is None:
+                fallback_reason = FALLBACK_RESEARCH_ID_PARSE_FAILED
+                print(
+                    f"[hindsight] research_id unparseable for market "
+                    f"{market_id}: {research_id!r} -> fallback",
+                    file=sys.stderr,
+                )
         else:
             run_id, cand, id_market = parsed
             if id_market is not None and id_market != market_id:
@@ -266,15 +314,21 @@ def resolve_research_artifact(
                     file=sys.stderr,
                 )
             else:
-                hit = _exact_artifact(
-                    runs_dir, run_id, market_id, candidate_key=cand
-                )
+                hit = _exact_artifact(runs_dir, run_id, market_id, candidate_key=cand)
                 if hit is None:
                     fallback_reason = FALLBACK_EXACT_ARTIFACT_MISSING
                     print(
                         f"[hindsight] exact artifact missing for market "
                         f"{market_id}: runs/{run_id}/research/ "
                         f"-> fallback",
+                        file=sys.stderr,
+                    )
+                elif hit.get("ambiguous"):
+                    fallback_reason = FALLBACK_EXACT_AMBIGUOUS
+                    print(
+                        f"[hindsight] ambiguous exact lineage for market "
+                        f"{market_id}: multiple candidates in "
+                        f"runs/{run_id}/research/ -> fallback (no guess)",
                         file=sys.stderr,
                     )
                 else:
@@ -295,6 +349,15 @@ def resolve_research_artifact(
                             file=sys.stderr,
                         )
                         fallback_reason = FALLBACK_RESEARCHED_AFTER_DECISION
+                        # Review P1-1 (#357): do NOT fall through to the
+                        # heuristic here — the latest artifact IS the
+                        # post-decision pollution that the exact path just
+                        # rejected. Fail closed with no path.
+                        return {
+                            "resolution": "fallback",
+                            "fallback_reason": FALLBACK_RESEARCHED_AFTER_DECISION,
+                            "research_artifact": None,
+                        }
                     else:
                         return {
                             "research_artifact": str(art.resolve()),
@@ -456,8 +519,16 @@ def main(argv: list[str] | None = None) -> int:
         research_id=lineage["research_id"] if lineage else None,
         decided_at=lineage["decided_at"] if lineage else None,
     )
-    if artifact is not None:
+    if artifact is not None and artifact.get("research_artifact"):
         facts["input_refs"] = artifact
+    elif artifact is not None:
+        # Resolved-but-pathless fallback (review P1-1, #357): the only
+        # evidence trail is polluted (researched_after_decision) — emit
+        # null with the machine-readable reason; resolution kept so the
+        # exact/fallback statistics stay observable.
+        facts["input_refs"] = None
+        facts["input_refs_reason"] = artifact["fallback_reason"]
+        facts["input_refs_resolution"] = artifact["resolution"]
     else:
         facts["input_refs"] = None
         facts["input_refs_reason"] = INPUT_REFS_REASON_NO_ARTIFACT
