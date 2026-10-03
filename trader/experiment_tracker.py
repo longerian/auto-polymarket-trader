@@ -19,6 +19,7 @@ States:
 from __future__ import annotations
 
 import json
+import sqlite3
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,6 +42,10 @@ RETIRED = "retired"
 PROMOTED = "promoted"
 
 ACTIVE_STATUSES = frozenset({COLLECTING, HOLD, READY_FOR_HUMAN_REVIEW})
+
+# Lifecycles under which a strategy definition may still be evaluated as a
+# paired-experiment candidate (mirrors paired_evaluator's contract).
+CANDIDATE_ACTIVE_LIFECYCLES = frozenset({"shadow", "paper"})
 
 # ── Sample confidence tiers ─────────────────────────────────────────────
 
@@ -191,6 +196,80 @@ def find_active_by_strategy_key(
         ):
             return record
     return None
+
+
+# ── Retired-candidate reconciliation (issue #359) ───────────────────────
+
+
+def candidate_lifecycle(
+    db_path: str | Path,
+    strategy_key: str,
+    version: str,
+) -> str | None:
+    """Look up a strategy definition's lifecycle in the DB (None if absent)."""
+    conn = sqlite3.connect(db_path)
+    try:
+        row = conn.execute(
+            "SELECT lifecycle FROM strategy_definitions"
+            " WHERE strategy_key = ? AND version = ?",
+            (strategy_key, version),
+        ).fetchone()
+        return str(row[0]) if row is not None else None
+    finally:
+        conn.close()
+
+
+def find_stale_active_experiments(
+    db_path: str | Path,
+    tracker_dir: Path | None = None,
+) -> tuple[list[ExperimentRecord], list[ExperimentRecord]]:
+    """Split active experiments into (stale, unverifiable).
+
+    Issue #359: a candidate retired directly via ``strategy-retire`` (or any
+    lifecycle path that bypasses ``apply_promotion.py``) leaves its tracker
+    experiment in an active status. This helper cross-checks every active
+    experiment's candidate definition (``strategy_key``/``shadow_version``)
+    against the DB:
+
+    - ``stale``: candidate lifecycle confirmed outside
+      ``CANDIDATE_ACTIVE_LIFECYCLES`` (e.g. ``retired``) — safe to close.
+    - ``unverifiable``: candidate definition missing from the DB — we cannot
+      judge, so we never auto-close (fail-closed: no silent swallowing).
+    """
+    stale: list[ExperimentRecord] = []
+    unverifiable: list[ExperimentRecord] = []
+    for record in list_experiments(tracker_dir):
+        if record.status not in ACTIVE_STATUSES:
+            continue
+        lifecycle = candidate_lifecycle(
+            db_path, record.strategy_key, record.shadow_version
+        )
+        if lifecycle is None:
+            unverifiable.append(record)
+        elif lifecycle not in CANDIDATE_ACTIVE_LIFECYCLES:
+            stale.append(record)
+    return stale, unverifiable
+
+
+def close_stale_active_experiments(
+    db_path: str | Path,
+    tracker_dir: Path | None = None,
+) -> dict[str, list[str]]:
+    """Close (retire) tracker experiments whose candidate left shadow/paper.
+
+    Idempotent: already-terminal experiments are skipped by definition
+    (only ``ACTIVE_STATUSES`` are considered). Returns a report mapping
+    ``closed`` / ``unverifiable`` experiment IDs for explicit logging.
+    """
+    stale, unverifiable = find_stale_active_experiments(db_path, tracker_dir)
+    closed: list[str] = []
+    for record in stale:
+        retire_experiment(record.experiment_id, tracker_dir=tracker_dir)
+        closed.append(record.experiment_id)
+    return {
+        "closed": closed,
+        "unverifiable": [r.experiment_id for r in unverifiable],
+    }
 
 
 # ── Lifecycle operations ────────────────────────────────────────────────

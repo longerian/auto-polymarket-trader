@@ -83,7 +83,27 @@ def collect_evidence(
 
     strategy_performance = _collect_strategy_performance(db_path, config)
     paired_evaluations = _collect_paired_evaluations(exp_dir)
-    active_experiments = _collect_active_experiments(exp_dir)
+    # Issue #359: cross-check candidate lifecycle in the DB — an experiment
+    # whose candidate definition already left shadow/paper (e.g. retired via
+    # strategy-retire without tracker linkage) must not appear as active,
+    # otherwise evolution review evaluates a retired candidate and crashes.
+    from trader.experiment_tracker import find_stale_active_experiments
+
+    stale, _ = find_stale_active_experiments(
+        db_path, exp_dir / "tracker"
+    )
+    exclude_ids = {r.experiment_id for r in stale}
+    active_experiments = _collect_active_experiments(exp_dir, exclude_ids)
+    skipped_inactive_experiments = [
+        {
+            "experiment_id": r.experiment_id,
+            "strategy_key": r.strategy_key,
+            "candidate_version": r.shadow_version,
+            "status": r.status,
+            "reason": "candidate lifecycle is terminal; experiment should be closed",
+        }
+        for r in stale
+    ]
     eval_results = _collect_eval_results(eva_dir)
     production_evals = _collect_production_evals()
     research_bench = _collect_research_bench()
@@ -98,6 +118,7 @@ def collect_evidence(
         "strategy_performance": strategy_performance,
         "paired_evaluations": paired_evaluations,
         "active_experiments": active_experiments,
+        "skipped_inactive_experiments": skipped_inactive_experiments,
         "eval_results": eval_results,
         "production_evals": production_evals,
         "research_bench": research_bench,
@@ -281,8 +302,16 @@ def _collect_paired_evaluations(experiments_dir: Path) -> list[dict[str, Any]]:
     return results
 
 
-def _collect_active_experiments(experiments_dir: Path) -> list[dict[str, Any]]:
-    """Collect experiment tracker states."""
+def _collect_active_experiments(
+    experiments_dir: Path,
+    exclude_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Collect experiment tracker states.
+
+    ``exclude_ids`` (issue #359) drops experiments whose candidate
+    definition left shadow/paper — they are reported separately in
+    ``skipped_inactive_experiments`` instead of silently vanishing.
+    """
     results: list[dict[str, Any]] = []
     tracker_dir = experiments_dir / "tracker"
     if not tracker_dir.exists():
@@ -295,6 +324,8 @@ def _collect_active_experiments(experiments_dir: Path) -> list[dict[str, Any]]:
                 "hold",
                 "ready_for_human_review",
             ):
+                if exclude_ids and data.get("experiment_id") in exclude_ids:
+                    continue
                 results.append(data)
         except (json.JSONDecodeError, OSError):
             continue
