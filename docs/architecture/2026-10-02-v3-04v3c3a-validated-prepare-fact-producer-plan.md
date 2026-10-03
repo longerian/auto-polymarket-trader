@@ -442,3 +442,23 @@ merge, #143 and #181 must record precisely that c3a consumed authenticated
 bounded-input fact production and the private c3a-to-c2a handoff, while #260,
 #229, PREPARE proof/sequence-2 completion, Agent/runtime composition, later
 phases, and all production/trading behavior remain unconsumed.
+
+## 14. Codex review record
+
+Review PASS. Codex adversarially reviewed implementation head
+`52cdf06b817938b9465a433361c584804132a6e3` after Claude Code corrected the
+five blocking findings from the first review: untrimmed identities,
+non-finite JSON values, unsupported zero-offset timestamp spellings, raw
+depth/size-hostile decode failures, and broad exception assertions at the
+private capability handoff. The resulting code and test changes stay inside
+the authority boundary frozen above; no persistence, runtime, later-phase,
+production, or trading authority was added.
+
+Independent validation on the reviewed implementation tree recorded 260
+passing c3a/c2a/c2b/c1 tests, 260 passing adjacent repository/product-control
+tests with one skip, 101 passing c3a tests under Linux Python 3.12, 15 passing
+V3 characterization tests, and 468 passing focused CI-equivalent tests.
+Self-hosted PR #358 checks were also green on that tree: `focused-tests`,
+`v3-characterization`, and `full-suite`. This review-record-only change does
+not alter the reviewed implementation tree; the required checks must still be
+green on the final PR head before merge.
