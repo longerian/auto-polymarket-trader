@@ -25,7 +25,9 @@ from trader.paired_evaluator import (
     build_evidence_bundle,
 )  # noqa: E402
 from trader.paired_promotion_gate import evaluate_paired_promotion_gate  # noqa: E402
+from trader.experiment_tracker import CANDIDATE_ACTIVE_LIFECYCLES  # noqa: E402
 from trader.promotion_gate import load_eval_evidence  # noqa: E402
+from trader.experiment_tracker import candidate_lifecycle  # noqa: E402
 
 # P0-1: Provenance verification — candidate eval must pass full DB lineage check
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -77,6 +79,27 @@ def main() -> int:
     candidate_eval = (
         load_eval_evidence(args.candidate_eval) if args.candidate_eval else None
     )
+
+    # Issue #359: pre-check candidate lifecycle BEFORE evaluation. A retired
+    # (or otherwise terminal) candidate must SKIP gracefully with an explicit
+    # reason instead of crashing the cron with a ValueError deep in
+    # evaluate_paired. Exit code 3 = skipped (distinct from failure).
+    observed_lifecycle = candidate_lifecycle(
+        args.db, args.strategy_key, args.candidate_version
+    )
+    if observed_lifecycle not in CANDIDATE_ACTIVE_LIFECYCLES:
+        detail = (
+            f"lifecycle='{observed_lifecycle}'"
+            if observed_lifecycle is not None
+            else "definition not found in DB"
+        )
+        print(
+            f"SKIP: candidate {args.strategy_key}/v{args.candidate_version} "
+            f"is not evaluable ({detail}); close the experiment tracker "
+            f"via scripts/close_retired_experiments.py",
+            file=sys.stderr,
+        )
+        return 3
 
     # Run paired evaluation — all DB reads happen inside one read-only
     # transaction in evaluate_paired(), ensuring snapshot consistency.

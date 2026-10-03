@@ -3090,9 +3090,22 @@ class CodexTraderApp:
         new_text = retire_strategy(
             self.config_path.read_text(encoding="utf-8"), key, version
         )
-        return self._apply_strategy_lifecycle(
+        result = self._apply_strategy_lifecycle(
             key=key, version=version, new_text=new_text, action="retired"
         )
+        # Issue #359: retiring a candidate must also close any active
+        # tracker experiment for this strategy key, otherwise evolution
+        # review keeps evaluating a retired candidate and crashes.
+        from trader.experiment_tracker import close_stale_active_experiments
+
+        report = close_stale_active_experiments(self.db_path)
+        if report["closed"] or report["promoted"] or report["unverifiable"]:
+            result += (
+                f"; experiments closed: {report['closed'] or 'none'},"
+                f" promoted: {report['promoted'] or 'none'},"
+                f" unverifiable: {report['unverifiable'] or 'none'}"
+            )
+        return result
 
     def notify(self) -> str:
         from trader.notifications import build_digest, build_notifier_from_env
