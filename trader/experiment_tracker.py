@@ -263,11 +263,22 @@ def close_stale_active_experiments(
     """
     stale, unverifiable = find_stale_active_experiments(db_path, tracker_dir)
     closed: list[str] = []
+    promoted: list[str] = []
     for record in stale:
-        retire_experiment(record.experiment_id, tracker_dir=tracker_dir)
-        closed.append(record.experiment_id)
+        # Distinguish terminal semantics (review P2-1): a candidate that
+        # left shadow/paper by becoming ``live`` was promoted, not retired.
+        lifecycle = candidate_lifecycle(
+            db_path, record.strategy_key, record.shadow_version
+        )
+        if lifecycle == "live":
+            promote_experiment(record.experiment_id, tracker_dir=tracker_dir)
+            promoted.append(record.experiment_id)
+        else:
+            retire_experiment(record.experiment_id, tracker_dir=tracker_dir)
+            closed.append(record.experiment_id)
     return {
         "closed": closed,
+        "promoted": promoted,
         "unverifiable": [r.experiment_id for r in unverifiable],
     }
 

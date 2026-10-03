@@ -77,6 +77,10 @@ python scripts/evaluate_shadow_experiment.py \
   --candidate-eval data/eval-reports/candidate-v1.2.0.json
 ```
 
+退出码约定：0=评估完成；3=SKIP（candidate lifecycle 非 shadow/paper 或定义不在 DB，
+属可预期状态、非失败，编排侧不应当错误上报；处置见
+`scripts/close_retired_experiments.py`）；其余非零=失败。
+
 ### 评估频率控制
 
 不在每次扫描时都运行 gate 评估。只在上述里程碑触发。

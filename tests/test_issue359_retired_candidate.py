@@ -19,6 +19,7 @@ import pytest
 from trader.evolution_evidence import collect_evidence
 from trader.experiment_tracker import (
     ACTIVE_STATUSES,
+    PROMOTED,
     RETIRED,
     ExperimentRecord,
     close_stale_active_experiments,
@@ -83,6 +84,8 @@ def _populate(tracker_dir: Path) -> None:
     save_experiment(_record("exp-unknown", "k_missing"), tracker_dir)
     # Already terminal — untouched.
     save_experiment(_record("exp-closed", "k_retired", status="retired"), tracker_dir)
+    # Candidate promoted to live via CLI — must close as promoted, not retired.
+    save_experiment(_record("exp-live", "k_live"), tracker_dir)
 
 
 # ── 1. Tracker reconciliation ───────────────────────────────────────────
@@ -91,7 +94,7 @@ def _populate(tracker_dir: Path) -> None:
 def test_find_stale_active_experiments(tmp_db: Path, tracker_dir: Path):
     _populate(tracker_dir)
     stale, unverifiable = find_stale_active_experiments(tmp_db, tracker_dir)
-    assert [r.experiment_id for r in stale] == ["exp-retired"]
+    assert sorted(r.experiment_id for r in stale) == ["exp-live", "exp-retired"]
     assert [r.experiment_id for r in unverifiable] == ["exp-unknown"]
 
 
@@ -101,12 +104,14 @@ def test_close_stale_active_experiments_is_idempotent(
     _populate(tracker_dir)
     report = close_stale_active_experiments(tmp_db, tracker_dir)
     assert report["closed"] == ["exp-retired"]
+    assert report["promoted"] == ["exp-live"]
     assert report["unverifiable"] == ["exp-unknown"]
 
     import trader.experiment_tracker as et
 
     records = {r.experiment_id: r for r in et.list_experiments(tracker_dir)}
     assert records["exp-retired"].status == RETIRED
+    assert records["exp-live"].status == PROMOTED
     assert records["exp-shadow"].status in ACTIVE_STATUSES
     assert records["exp-paper"].status in ACTIVE_STATUSES
     assert records["exp-unknown"].status in ACTIVE_STATUSES
@@ -115,6 +120,7 @@ def test_close_stale_active_experiments_is_idempotent(
     # Second run closes nothing (idempotent).
     report2 = close_stale_active_experiments(tmp_db, tracker_dir)
     assert report2["closed"] == []
+    assert report2["promoted"] == []
     assert report2["unverifiable"] == ["exp-unknown"]
 
 
@@ -129,11 +135,12 @@ def test_collect_evidence_excludes_retired_candidate(
     evidence = collect_evidence(tmp_db, experiments_dir=experiments_dir)
     active_ids = {e["experiment_id"] for e in evidence["active_experiments"]}
     assert "exp-retired" not in active_ids
+    assert "exp-live" not in active_ids
     assert {"exp-shadow", "exp-paper", "exp-unknown"} <= active_ids
     skipped = {
         s["experiment_id"] for s in evidence["skipped_inactive_experiments"]
     }
-    assert skipped == {"exp-retired"}
+    assert skipped == {"exp-live", "exp-retired"}
     reason = evidence["skipped_inactive_experiments"][0]["reason"]
     assert "terminal" in reason
 

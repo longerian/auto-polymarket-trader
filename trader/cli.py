@@ -3099,9 +3099,10 @@ class CodexTraderApp:
         from trader.experiment_tracker import close_stale_active_experiments
 
         report = close_stale_active_experiments(self.db_path)
-        if report["closed"] or report["unverifiable"]:
+        if report["closed"] or report["promoted"] or report["unverifiable"]:
             result += (
                 f"; experiments closed: {report['closed'] or 'none'},"
+                f" promoted: {report['promoted'] or 'none'},"
                 f" unverifiable: {report['unverifiable'] or 'none'}"
             )
         return result

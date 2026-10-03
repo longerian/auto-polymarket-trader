@@ -25,6 +25,7 @@ from trader.paired_evaluator import (
     build_evidence_bundle,
 )  # noqa: E402
 from trader.paired_promotion_gate import evaluate_paired_promotion_gate  # noqa: E402
+from trader.experiment_tracker import CANDIDATE_ACTIVE_LIFECYCLES  # noqa: E402
 from trader.promotion_gate import load_eval_evidence  # noqa: E402
 from trader.experiment_tracker import candidate_lifecycle  # noqa: E402
 
@@ -86,7 +87,7 @@ def main() -> int:
     observed_lifecycle = candidate_lifecycle(
         args.db, args.strategy_key, args.candidate_version
     )
-    if observed_lifecycle not in ("shadow", "paper"):
+    if observed_lifecycle not in CANDIDATE_ACTIVE_LIFECYCLES:
         detail = (
             f"lifecycle='{observed_lifecycle}'"
             if observed_lifecycle is not None
