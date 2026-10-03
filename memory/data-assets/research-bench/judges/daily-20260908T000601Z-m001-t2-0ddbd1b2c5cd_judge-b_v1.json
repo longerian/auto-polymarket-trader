@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260908T000601Z-m001-t2-0ddbd1b2c5cd",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:9dff702a715c13393e9054b84d714c66bc3e3d10f4a302c159e168f68e922b63",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-matt-law",
+    "evidence-1-sports-mole-match-guide",
+    "evidence-2-as-usa",
+    "evidence-3-yahoo-sports-mundo-deportivo",
+    "evidence-4-yahoo-sports-playmakerstats"
+  ],
+  "rationale": "研究质量高：五条证据均来自可识别的专业体育媒体（Sports Mole、AS USA、Yahoo 引 Mundo Deportivo），发布时间全部早于 cutoff，且相互交叉一致（伤停名单、预测首发、停赛规则依据 UEFA 63.01）。推理链条完整：主队状态（四连胜、17 进 2 失）、客队减员（缺五名防守球员、联赛两连平）、阵容可用性（锋线三人组不轮换）、H2H 与天气均覆盖，方向一致指向 home。合规性良好：limitations 诚实披露统计模型（62.6%）与市场定价（约 91%）的显著分歧及首发未官宣的事实；contrary_case 实质性地指出高位防线被打身后的风险与 0.91 价位无安全边际，说明研究者未单向 cherry-pick。扣分点：核心结论部分依赖两家同源媒体（Sports Mole 两条）且统计模型与市场大幅分歧未被进一步解释；但就证据质量、来源可靠性与推理充分性而言未发现缺陷，判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:8be1b544-f260-4514-bbfe-4213651fee27",
+    "run_id": "8be1b544-f260-4514-bbfe-4213651fee27",
+    "model": "glm-5.2"
+  }
+}

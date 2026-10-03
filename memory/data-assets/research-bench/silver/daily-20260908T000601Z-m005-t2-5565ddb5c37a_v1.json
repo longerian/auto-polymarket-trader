@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260908T000601Z-m005-t2-5565ddb5c37a",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-al-jazeera-ap",
+      "evidence-1-sky-sport-italia",
+      "evidence-2-adnkronos",
+      "evidence-3-evening-standard"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

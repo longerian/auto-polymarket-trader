@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260907T000302Z-m006-t2-896bec765869",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8932a392d0cf3f0d457722744cd09df420bb6c2ba4dd7a70fd04f95e5c73915a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-afp-pa-match-preview",
+    "evidence-1-evening-standard",
+    "evidence-2-la-gazzetta-dello-sport",
+    "evidence-3-action-network",
+    "evidence-4-the-telegraph-betting-preview"
+  ],
+  "rationale": "证据链完整且来源可靠：通讯社供稿预览（Yahoo/AFP/PA）提供可交叉验证的交锋史事实；Evening Standard、Gazzetta、Action Network、Telegraph 均为主流或权威媒体，伤病/停赛与阵容情报有独立交叉确认（WhoScored、SI、The Athletic、Managing Madrid）。推理质量高：正确识别主胜核心论据（主场、近4次交锋全胜且近3次UCL零封国米、进攻三叉戟齐整），同时如实纳入反向证据（皇马约10人缺阵、刚遭首败、国米14场不败全胜状态），contrary_case 与 limitations 均实质成立而非装饰。结论为 home > draw > away、置信度中等、与市场 aligned，且明确指出市场价 0.61-0.62 已充分定价、无显著错价——这是诚实的判断而非过度自信。所有证据发布时间均在 cutoff（2026-09-08T17:22Z）之前。未发现事后信息污染、schema 违规或 market-blind 违规。瑕疵仅是预计首发存在变数、平局尾部风险略高，均已在 limitations 中披露，不足以降级。综合评定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b595d238-8db6-427b-bddf-fd7bc4d95766",
+    "run_id": "b595d238-8db6-427b-bddf-fd7bc4d95766",
+    "model": "glm-5.2"
+  }
+}

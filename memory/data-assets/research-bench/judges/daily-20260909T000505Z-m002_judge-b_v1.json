@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260909T000505Z-m002",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-nl-times",
+    "evidence-2-fc-shakhtar-donetsk-official-youtube",
+    "evidence-3-soccerpunter"
+  ],
+  "rationale": "Research is adequate and internally consistent. Both teams' current domestic form is documented via reliable sources (established Dutch outlet for PSV; official Shakhtar channel for the away side), and the H2H item is specific and verifiable (2024 UCL meeting at the same venue, PSV unbeaten in H2H). The probabilistic forecast (home 0.58 / draw 0.24 / away 0.18) aligns with the stated ranking and confidence, and the 'aligned' market-consistency note is coherent with a home favorite at a strong Eredivisie venue. Limitations are honestly stated: no confirmed lineups, UPL form as a weak proxy for UCL away performance, Dest's post-injury fitness, and no current-season European form on MD1. A substantive contrary_case (counter-attacking threat, PSV's high line, rotation risk, cagey MD1 dynamics) prevents overconfidence in the home pick. Minor deductions: evidence-5 (Dest) is drawn from a March 2026 injury report with inferred return; the squad-list item is promotional in nature and only weakly directional. These do not undermine the core reasoning. No fabrication signals, no cutoff violations, no market-blindness breaches. Verdict: CLEAR, medium-high confidence.",
+  "packet_digest": "sha256:4a390a7b39d8a6e6b5b4eec591692d849b4f940f7aad4666bb99c1832c27a601",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:b9953c33-75a4-45db-bcb4-20922f904637",
+    "run_id": "b9953c33-75a4-45db-bcb4-20922f904637",
+    "model": "glm-5.2"
+  }
+}

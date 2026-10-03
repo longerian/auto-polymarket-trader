@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260909T000505Z-m002",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-nl-times",
+    "evidence-3-soccerpunter",
+    "evidence-6-shakhtar-donetsk-official-website"
+  ],
+  "rationale": "The research is well-grounded and internally coherent. Ranking (home > draw > away) with forecast 0.58/0.24/0.18 and medium confidence is proportionate to the evidence: (1) PSV's elite domestic form is documented by an established outlet (NL Times) with specific goalscorers and standings; (2) the venue-specific H2H (PSV unbeaten vs Shakhtar, 3-2 comeback in Nov 2024) directly supports home preference at Philips Stadion; (3) Shakhtar's squad depth and UCL registration are confirmed by an official club source. Source reliability is good — two official club sources, one established news outlet, one stats aggregator used only for a verifiable H2H fact. Reasoning adequacy is strong: the assessment explicitly flags the weakest links (UPL form as a proxy for UCL away performance, Dest's post-injury fitness, MD1 unpredictability, no confirmed lineups) in limitations, and the contrary_case is a genuine steelman (counter-attacking Brazilian core, PSV high-line vulnerability, rotation risk) rather than a token gesture. The 0.58 home probability appropriately leaves 42% for draw/away, consistent with acknowledged uncertainties. No overconfidence, no material inconsistencies between claims, no reliance on post-cutoff information (evidence-5's March 2026 injury is dated but its September return is correctly framed as uncertainty, not fact-misuse). Minor deductions: SoccerPunter is a low-tier aggregator and the H2H is ~2 years stale; the video highlights source (evidence-2) confirms Shakhtar form only weakly. These do not rise to WATCH-level concerns.",
+  "packet_digest": "sha256:4a390a7b39d8a6e6b5b4eec591692d849b4f940f7aad4666bb99c1832c27a601",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:034abb47-834a-47d3-afb4-acfc028830fa",
+    "run_id": "034abb47-834a-47d3-afb4-acfc028830fa",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260909T000505Z-m003",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:e88fce63ba7552111e7f8870a9be55ea3d50a2b724a2a5b6d00a83f8c85884d6",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-match-report-genoa-vs-como",
+    "evidence-3-bulinews-match-preview",
+    "evidence-4-bulinews-match-preview"
+  ],
+  "rationale": "The research is internally consistent and well-sourced for a medium-confidence call. The home ranking is supported by convergent, independently plausible signals: (1) Como's current form (1st in Serie A, 4-1 away win) from a mainstream match report (evidence-0); (2) Leipzig's poor momentum (first defeat, 3-1 home loss to Werder) and significant injury list (Baumgartner/Reitz out, Lukeba/Gruda doubtful) from a German specialist outlet with stated verifiability (evidence-3, evidence-4). Context items (evidence-1 UEFA, evidence-2 squad list) are corroborative but not decisive, hence excluded from material set. Strengths: honest limitations section (no European baseline for Como, fluid Leipzig availability, 3-match Demichelis sample, market-blind constraint, ~137s time budget); a substantive contrary_case explicitly acknowledging that away+draw combined (0.56) exceeds home (0.44) — the forecast is a modest favorite call, not overclaiming. Probabilities (0.44/0.27/0.29) sum to 1.0 and are consistent with the stated ranking and 'medium' confidence. No schema violations, no hindsight leakage indicators, no unsupported claims presented as fact (injury status properly caveated as pre-lineup). Residual uncertainty is acknowledged rather than hidden. No grounds for WATCH or VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:2cfc211d-1c78-4947-bc8f-031df855f00f",
+    "run_id": "2cfc211d-1c78-4947-bc8f-031df855f00f",
+    "model": "glm-5.2"
+  }
+}

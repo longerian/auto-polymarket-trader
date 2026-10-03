@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260907T000302Z-m006-t2-896bec765869",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:8932a392d0cf3f0d457722744cd09df420bb6c2ba4dd7a70fd04f95e5c73915a",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-afp-pa-match-preview",
+    "evidence-2-la-gazzetta-dello-sport",
+    "evidence-3-action-network",
+    "evidence-4-the-telegraph-betting-preview"
+  ],
+  "rationale": "该研究满足 CLEAR 标准。(1) 证据质量：5 条证据均来自可识别的主流媒体（AFP/PA 供稿预览、Evening Standard、La Gazzetta dello Sport、Action Network、The Telegraph），发布时间均在 cutoff 之前，且 reliability_note 中标注了交叉验证来源（WhoScored、SI.com、The Athletic、Managing Madrid），可信度较高。(2) 推理充分性：结论（主胜首选、home > draw > away、medium 置信度）与证据支持方向一致——交锋史碾压（近 4 次全胜、近 3 次零封）和国米 Dimarco 缺阵支持主胜，皇马伤停危机被正确识别为下行风险并写入 limitations 与 contrary_case，未回避反向证据。(3) 市场一致性：自评 aligned，且 Action Network 模型（62.8% 主胜）与 Betfred 赔率（约 62.5%）互相印证，研究正确指出市场价 0.61-0.62 已充分定价、无显著错价，避免了在无 edge 处过度自信。(4) 诚实性：limitations 明确指出首发名单未公布、中场大面积缺阵推高平局/爆冷尾部风险，置信度定为 medium 而非 high，与证据的不确定性匹配。唯一轻微保留：evidence-1（皇马伤停）与 evidence-3（国米状态）中部分事实与最终支持方向存在张力，但研究已通过 contrary_case 合理消化，不构成降级理由。综合判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:16c58274-ec8b-4181-9ec6-de53588ecad1",
+    "run_id": "16c58274-ec8b-4181-9ec6-de53588ecad1",
+    "model": "glm-5.2"
+  }
+}

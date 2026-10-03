@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260907T000302Z-m006-t2-896bec765869",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.8,
+    "material_evidence_ids": [
+      "evidence-0-yahoo-sports-afp-pa-match-preview",
+      "evidence-1-evening-standard",
+      "evidence-2-la-gazzetta-dello-sport",
+      "evidence-3-action-network",
+      "evidence-4-the-telegraph-betting-preview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

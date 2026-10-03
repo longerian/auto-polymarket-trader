@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260908T000601Z-m005-t2-5565ddb5c37a",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:12249942764b6043a1706cc750efd07720bb28f37f1b9f85172f10a4046c0014",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-al-jazeera-ap",
+    "evidence-1-sky-sport-italia",
+    "evidence-2-adnkronos",
+    "evidence-3-evening-standard"
+  ],
+  "rationale": "Research is well-grounded and internally consistent. Four independent, reputable sources (Al Jazeera/AP with direct Allegri quotes, Sky Sport Italia T-2 probable lineups, Adnkronos match-day form context, Evening Standard Arsenal beat reporting corroborated by SI/Football365) converge on the same core facts: Napoli's midfield heavily depleted (McTominay, Anguissa out, Neres doubt) while Arsenal's defensive absences were known and already absorbed (Konsa deputising in a derby win over Chelsea). Evidence directly supports the away > draw > home ranking, which is explicitly noted as aligned with market pricing — no contrarian edge being claimed against the market, lowering overconfidence risk. Confidence is appropriately capped at medium, acknowledging unconfirmed XIs ~6h pre-kickoff and late fitness calls (Neres, Timber). A contrary_case is honestly articulated (hostile Maradona crowd, Arsenal CB reshuffle, thin away edge at 0.62-0.63), and limitations disclose the lineup uncertainty. Weather evidence (evidence-4) is properly assessed as immaterial and only weakly supports 'draw' — correctly not overweighted. No veto triggers present; reasoning adequacy and source reliability are both high for a pre-match probabilistic judgment.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:4b827c5f-e517-40d7-b36c-b462f62d6d13",
+    "run_id": "4b827c5f-e517-40d7-b36c-b462f62d6d13",
+    "model": "glm-5.2"
+  }
+}

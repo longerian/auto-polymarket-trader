@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260908T000601Z-m001-t2-0ddbd1b2c5cd",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:9dff702a715c13393e9054b84d714c66bc3e3d10f4a302c159e168f68e922b63",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-matt-law",
+    "evidence-1-sports-mole-match-guide",
+    "evidence-3-yahoo-sports-mundo-deportivo"
+  ],
+  "rationale": "证据质量高：伤停信息来自专业 team news 站点并经多家独立媒体（Sports Mole、AS USA、Yahoo/Mundo Deportivo）交叉一致，含具体规则依据（UEFA 63.01）与预测首发；近期状态数据具体可核（巴萨四连胜 17:2、费耶诺德两连平且缺五名防守球员）。排名 home > draw > away 与市场方向一致，T-2 复核覆盖伤停、首发、H2H、天气、旅行等常规维度，limitations 与 contrary_case 均诚实披露（统计模型 62.6% 显著低于市场 91%、首发未官方确认、0.91 价位无安全边际）。扣分点：(1) 全部五条证据均 supports home，未纳入任何支持 draw/away 的独立信源，反向论证仅停留于自述；(2) 统计模型与市场定价幅度分歧较大而研究未解释该差距。这些不足以触发 WATCH/VETO——推理链完整、来源可靠、无明显矛盾，故判 CLEAR，置信度 0.78。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:f71bda1b-4c74-4e28-a716-1d48b4f57b4d",
+    "run_id": "f71bda1b-4c74-4e28-a716-1d48b4f57b4d",
+    "model": "glm-5.2"
+  }
+}

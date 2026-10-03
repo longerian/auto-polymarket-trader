@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260909T000505Z-m003",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:e88fce63ba7552111e7f8870a9be55ea3d50a2b724a2a5b6d00a83f8c85884d6",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-match-report-genoa-vs-como",
+    "evidence-2-sports-mole-preview-como-official-squad-page",
+    "evidence-3-bulinews-match-preview",
+    "evidence-4-bulinews-match-preview"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Material claims rest on credible sourcing: mainstream match-report confirmation of Como's form and league position (Yahoo), squad depth corroborated by the club's official page (Sports Mole), and Leipzig's recent results plus a specific, time-stamped injury situation from a specialist German outlet (Bulinews, published one day before cutoff). The reasoning is balanced: the forecast (home 0.44 / draw 0.27 / away 0.29) matches the stated 'home modest favorite' conclusion, market-blind compliance is explicitly declared, and the assessment is refreshingly honest about limitations — Como's zero European experience, fluid Leipzig availability, a 3-match sample under a new coach, and a ~137s time budget with no xG/referee checks. A genuine contrary_case is articulated rather than ignored, and it correctly notes away+draw (0.56) exceeds home, showing the medium confidence is earned rather than inflated. No schema issues: probabilities sum to 1.0, ranking matches the forecast, market_id is bound, and all evidence timestamps precede the cutoff. The only knock on a perfect score is mild single-source dependence for team news (Bulinews for both Leipzig items) and no odds anchor to sanity-check the probability split, but neither rises to WATCH-level concern. The evidence supports the direction of the conclusion and the confidence level is appropriately calibrated.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:6ab60be8-838c-42b8-8e40-9ba306ce50f4",
+    "run_id": "6ab60be8-838c-42b8-8e40-9ba306ce50f4",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260908T000601Z-m001-t2-0ddbd1b2c5cd",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole-matt-law",
+      "evidence-1-sports-mole-match-guide",
+      "evidence-2-as-usa",
+      "evidence-3-yahoo-sports-mundo-deportivo",
+      "evidence-4-yahoo-sports-playmakerstats"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

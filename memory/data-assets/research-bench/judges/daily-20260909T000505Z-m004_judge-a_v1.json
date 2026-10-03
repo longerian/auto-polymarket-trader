@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260909T000505Z-m004",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:c83ea97b209a70c0edede97a346edc6495c697f5838f32da2dc9babdf0ab00ff",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-transfermarkt-betting-tips-robinhood-prediction-market-snapshot",
+    "evidence-1-bulinews-match-preview-espn-schalke-report-yahoo-kompany-quotes",
+    "evidence-2-wikipedia-fk-bod-glimt-espn-results"
+  ],
+  "rationale": "Research quality is high. Ranking (home>draw>away) is well-supported: cross-checked market/preview consensus (~mid-80s home), Bayern's strong season start with credible rotation explanation for the Schalke draw (direct Kompany quotes), and venue advantage. Contrary case is genuinely engaged — Bodø/Glimt's UCL R16 pedigree and unbeaten domestic run justify the non-trivial draw (0.13) and away (0.09) tails rather than a near-certainty, which keeps the 0.78 home forecast defensible rather than overconfident despite the 'high' confidence label. Limitations are honestly stated (opening matchday, weak domestic proxy, unconfirmed XI) and none undermine the directional call. Source mix (Transfermarkt/Bulinews/ESPN/Wikipedia) is appropriate for a pre-match forecast; market snapshot is used only as a sanity check, preserving market-blind discipline. No red flags on consistency, timing, or schema. Minor deduction: 'high' confidence on an opener with unconfirmed lineup is slightly aggressive, hence CLEAR rather than perfect score.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:516121ca-8f42-47cf-9724-6af4f4ff26ce",
+    "run_id": "516121ca-8f42-47cf-9724-6af4f4ff26ce",
+    "model": "glm-5.2"
+  }
+}

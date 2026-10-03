@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260908T000601Z-m005-t2-5565ddb5c37a",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:12249942764b6043a1706cc750efd07720bb28f37f1b9f85172f10a4046c0014",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-al-jazeera-ap",
+    "evidence-1-sky-sport-italia",
+    "evidence-2-adnkronos",
+    "evidence-3-evening-standard"
+  ],
+  "rationale": "The research demonstrates strong evidence quality and sourcing: (1) the core injury/availability claims (McTominay heart procedure, Anguissa out, Neres doubtful) come from Al Jazeera/AP with direct Allegri press-conference quotes, and are independently corroborated by Sky Sport Italia's T-2 probable lineups (no Anguissa, Neres doubt) — cross-source agreement on the decisive facts. (2) Sources are authoritative and appropriate to domain: major international outlet, authoritative Italian beat source, Italian news agency, and English club-specific beat reporting (Evening Standard, further corroborated by SI/Football365 per the packet). (3) All evidence is fresh relative to the cutoff (T-2 to match-day) and the weather check is a reasonable hygiene item. (4) Reasoning adequacy is good: the ranking (away > draw > home) follows from the evidence chain (Napoli midfield depletion vs Arsenal's absorbed defensive absences and derby-win form), the conclusion is explicitly aligned with market pricing (no contrarian edge claimed), a genuine contrary_case is articulated (Saliba/Mosquera out, Timber short of fitness, hostile crowd, thin 0.62-0.63 edge), and limitations honestly flag that confirmed XIs were not yet published with open late fitness calls. Confidence is self-graded medium, which is appropriate given the residual lineup uncertainty. No fabricated certainty, no stale sources, no market-inconsistency, and veto_reasons is empty with no justification to add one. Weather evidence (evidence-4) is excluded from material IDs as it explicitly found no material impact. Label: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:094f8ddd-4f1f-47a5-8e27-e08ad4103295",
+    "run_id": "094f8ddd-4f1f-47a5-8e27-e08ad4103295",
+    "model": "glm-5.2"
+  }
+}

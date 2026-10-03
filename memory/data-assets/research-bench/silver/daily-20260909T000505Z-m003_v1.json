@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260909T000505Z-m003",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-yahoo-sports-match-report-genoa-vs-como",
+      "evidence-2-sports-mole-preview-como-official-squad-page",
+      "evidence-3-bulinews-match-preview",
+      "evidence-4-bulinews-match-preview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

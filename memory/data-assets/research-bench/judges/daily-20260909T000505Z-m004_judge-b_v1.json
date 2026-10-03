@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260909T000505Z-m004",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:c83ea97b209a70c0edede97a346edc6495c697f5838f32da2dc9babdf0ab00ff",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-transfermarkt-betting-tips-robinhood-prediction-market-snapshot",
+    "evidence-1-bulinews-match-preview-espn-schalke-report-yahoo-kompany-quotes",
+    "evidence-2-wikipedia-fk-bod-glimt-espn-results"
+  ],
+  "rationale": "Research is well-constructed and internally consistent. Ranking (home > draw > away) is supported by multiple semi-independent sources: market/preview cross-check (evidence-0) anchoring home win in mid-80s percent, recent Bayern form plus direct Kompany quotes explaining rotation (evidence-1), and a fair treatment of the opponent's genuine quality (evidence-2) which properly prevents overconfidence in the tail. The producer explicitly acknowledges contrary-case risk (Bodø/Glimt's UCL R16 pedigree, unbeaten domestic run, Bayern's blunt 0-0 at Schalke) and honest limitations (opening matchday, weak domestic proxy, unconfirmed XI). The 0.78/0.13/0.09 forecast is slightly more conservative than the cited mid-80s market signal, but the divergence is disclosed and directionally reasonable given the documented tail risk — not a red flag. Sources are mainstream (Transfermarkt, Bulinews, ESPN, Wikipedia) with publication dates before cutoff; reliability notes correctly scope the market snapshot as a sanity check rather than leaked Polymarket pricing. No hindsight leakage, no schema anomalies, no veto triggers. Minor deductions: reliance on club-adjacent preview for lineup expectations, and 'historically strong home opener' claim (evidence-3) is asserted without cited data — but neither is material enough to downgrade below CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:bd2a0913-7ab6-497a-9fb8-a5e69f280334",
+    "run_id": "bd2a0913-7ab6-497a-9fb8-a5e69f280334",
+    "model": "glm-5.2"
+  }
+}
