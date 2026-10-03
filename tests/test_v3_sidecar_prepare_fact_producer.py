@@ -65,6 +65,7 @@ from trader.application import (
     PrepareFactProductionResult,
     PrepareSourceInventoryEntry,
     ProduceDailyReviewPrepareFactsRequest,
+    SidecarPrepareAssemblyRejection,
     SidecarPrepareFactProductionRejection,
     assemble_sidecar_prepare_manifest,
     produce_daily_review_prepare_facts,
@@ -728,6 +729,124 @@ def test_duplicate_json_keys_reject_at_every_level():
     )
 
 
+def test_non_finite_json_numeric_values_reject_as_one_fixed_category():
+    occurrence = _occurrence()
+    # json.dumps renders the float sentinels as the non-standard
+    # NaN/Infinity literals inside otherwise valid envelope bytes.
+    for hostile_value in (float("nan"), float("inf"), float("-inf")):
+        research = _ready_research()
+        research["source_count"] = hostile_value
+        candidate = _ready_candidate(research=research)
+        capture = _captured(
+            "source-0", _scene_envelope(occurrence, "source-0", candidate)
+        )
+        text = _rejects(
+            SidecarPrepareFactProductionRejection,
+            occurrence,
+            (capture,),
+            match="finite JSON numeric values",
+        )
+        assert text == producer_module._NON_FINITE_TEXT
+        assert str(hostile_value) not in text
+    # A decimal literal that overflows a finite float is the same
+    # category — hand-written bytes, because json.dumps cannot emit it.
+    overflowing = (
+        '{"$schema":"v3.daily-review-sidecar.prepare-captured-source.v1",'
+        '"source_id":"source-0","occurrence_id":"occ-dr-1",'
+        '"parent_job_fingerprint":"' + "f" * 64 + '",'
+        '"intent_checkpoint_id":"' + "drscp_" + "0" * 64 + '",'
+        '"intent_fingerprint":"' + "c" * 64 + '",'
+        '"candidate":{"ordinal":0,"candidate_id":"cand-1",'
+        '"terminally_suppressed":true,"decision_cutoff":null,'
+        '"deadline":null,"research":{"source_count":1e999}}}'
+    ).encode("utf-8")
+    capture = PrepareCapturedSource(source_id="source-0", content_bytes=overflowing)
+    text = _rejects(
+        SidecarPrepareFactProductionRejection,
+        occurrence,
+        (capture,),
+        match="finite JSON numeric values",
+    )
+    assert text == producer_module._NON_FINITE_TEXT
+
+
+def test_derived_artifacts_remain_strict_json_without_non_finite_tokens():
+    research = _ready_research()
+    research["source_count"] = 2.5
+    production = _produce_specs(
+        specs={"source-0": _ready_candidate(research=research)}
+    )
+
+    def _reject_constant(token):
+        raise AssertionError(f"non-finite token in derived bytes: {token}")
+
+    payloads = [artifact.content_bytes for artifact in production.decision_sources]
+    payloads += [packet.content_bytes for packet in production.blind_packets]
+    payloads.append(_assemble(production).work_plan_bytes)
+    for payload in payloads:
+        json.loads(payload.decode("utf-8"), parse_constant=_reject_constant)
+        assert b"NaN" not in payload
+        assert b"Infinity" not in payload
+    # The finite float itself survives into the derived payload.
+    document = json.loads(production.decision_sources[0].content_bytes)
+    assert document["research"]["source_count"] == 2.5
+
+
+def test_depth_hostile_captures_normalize_to_the_typed_rejection():
+    occurrence = _occurrence()
+    deep_arrays = b'{"x":' + b"[" * 100000 + b"]" * 100000 + b"}"
+    deep_objects = b'{"x":' + b'{"y":' * 50000 + b"1" + b"}" * 50000 + b"}"
+    for hostile in (deep_arrays, deep_objects):
+        capture = PrepareCapturedSource(source_id="source-0", content_bytes=hostile)
+        text = _rejects(
+            SidecarPrepareFactProductionRejection,
+            occurrence,
+            (capture,),
+            match="exact UTF-8 JSON",
+        )
+        assert text == producer_module._CAPTURE_SHAPE_TEXT
+    # An oversized integer literal above the interpreter digit limit
+    # normalizes to the same fixed decode category.
+    oversized = (
+        b'{"$schema":"v3.daily-review-sidecar.prepare-captured-source.v1",'
+        b'"source_id":"source-0","occurrence_id":"occ-dr-1",'
+        b'"parent_job_fingerprint":"' + b"f" * 64 + b'",'
+        b'"intent_checkpoint_id":"drscp_' + b"0" * 64 + b'",'
+        b'"intent_fingerprint":"' + b"c" * 64 + b'",'
+        b'"candidate":{"ordinal":0,"candidate_id":"cand-1",'
+        b'"terminally_suppressed":true,"decision_cutoff":null,'
+        b'"deadline":null,"research":{"source_count":' + b"9" * 5000 + b'}}}'
+    )
+    capture = PrepareCapturedSource(source_id="source-0", content_bytes=oversized)
+    assert _rejects(
+        SidecarPrepareFactProductionRejection,
+        occurrence,
+        (capture,),
+        match="exact UTF-8 JSON",
+    ) == producer_module._CAPTURE_SHAPE_TEXT
+
+
+def test_derivation_recursion_failures_normalize_to_the_typed_rejection(monkeypatch):
+    # A depth-hostile capture that still decodes must surface the typed
+    # rejection at the operation boundary — never a raw
+    # RecursionError — with the chain suppressed.
+    def _depth_hostile(_payload):
+        raise RecursionError("depth-hostile fixture")
+
+    monkeypatch.setattr(producer_module, "_canonical_json", _depth_hostile)
+    occurrence = _occurrence()
+    capture = _captured(
+        "source-0", _scene_envelope(occurrence, "source-0", _ready_candidate())
+    )
+    with pytest.raises(
+        SidecarPrepareFactProductionRejection, match="exact UTF-8 JSON"
+    ) as excinfo:
+        _produce(occurrence, (capture,))
+    assert str(excinfo.value) == producer_module._CAPTURE_SHAPE_TEXT
+    assert excinfo.value.__cause__ is None
+    assert excinfo.value.__suppress_context__ is True
+
+
 def test_same_parsed_json_with_changed_bytes_changes_every_identity():
     occurrence = _occurrence()
     envelope = _scene_envelope(occurrence, "source-0", _ready_candidate())
@@ -779,6 +898,11 @@ def test_same_parsed_json_with_changed_bytes_changes_every_identity():
         "2026-10-02",
         "2026-10-02T11:00:00",
         "2026-10-02T11:00:00+08:00",
+        "2026-10-02T11:00:00+00",
+        "2026-10-02T11:00:00+0000",
+        "2026-10-02T11:00:00-00:00",
+        "2026-10-02T11:00:00+00:00:00",
+        "2026-10-02T11:00:00z",
     ],
 )
 def test_invalid_evidence_timestamps_never_become_forward_evidence(published_at):
@@ -969,6 +1093,31 @@ def test_equivalent_z_and_offset_forms_canonicalize_to_one_utc_form():
     assert z_document["deadline"] == DEADLINE_TEXT
 
 
+@pytest.mark.parametrize(
+    "spelling",
+    [
+        CUTOFF_TEXT.replace("+00:00", "+00"),
+        CUTOFF_TEXT.replace("+00:00", "+0000"),
+        CUTOFF_TEXT.replace("+00:00", "-00:00"),
+        CUTOFF_TEXT.replace("+00:00", "+00:00:00"),
+        CUTOFF_TEXT.replace("+00:00", "z"),
+        CUTOFF_TEXT.replace("+00:00", "Zulu"),
+    ],
+)
+def test_alternative_zero_offset_spellings_are_never_valid_utc(spelling):
+    # Only a terminal ``Z`` or the exact ``+00:00`` suffix is a UTC
+    # designation; every alternative spelling is an invalid cutoff.
+    production = _produce_specs(
+        specs={"source-0": _ready_candidate(cutoff_text=spelling)}
+    )
+    assert production.fact_set.candidates[0].disposition is (
+        PrepareCandidateDisposition.UNJUDGEABLE_INVALID_CUTOFF
+    )
+    document = json.loads(production.decision_sources[0].content_bytes)
+    assert document["decision_cutoff"] is None
+    assert production.blind_packets == ()
+
+
 # -- matrix 7: the hindsight/settlement leakage fence -------------------------------
 
 
@@ -1011,6 +1160,28 @@ def test_hindsight_keys_reject_at_the_top_level_and_nested(forbidden_key):
         ),
         match="hindsight",
     )
+
+
+def test_the_leakage_fence_rejects_keys_at_deep_parseable_nesting():
+    # The fence walks an explicit worklist, so a forbidden key buried
+    # hundreds of containers deep inside an allowed research value is
+    # still rejected without any interpreter recursion failure.
+    occurrence = _occurrence()
+    nested = {FORBIDDEN_KEYS[0]: "2-1"}
+    for _ in range(300):
+        nested = {"level": [nested]}
+    research = _ready_research()
+    research["limitations"] = nested
+    capture = _captured(
+        "source-0",
+        _scene_envelope(occurrence, "source-0", _ready_candidate(research=research)),
+    )
+    assert _rejects(
+        SidecarPrepareFactProductionRejection,
+        occurrence,
+        (capture,),
+        match="hindsight",
+    ) == producer_module._HINDSIGHT_TEXT
 
 
 def test_derived_and_plan_bytes_never_contain_forbidden_keys_or_hindsight_values():
@@ -1192,7 +1363,7 @@ def test_produced_facts_never_rebind_across_scenes_at_assembly():
     production = _produce_specs(
         other_occurrence, {"source-0": _ready_candidate()}
     )
-    with pytest.raises(Exception, match="binding must equal"):
+    with pytest.raises(SidecarPrepareAssemblyRejection, match="binding must equal"):
         assemble_sidecar_prepare_manifest(
             AssembleSidecarPrepareManifestRequest(
                 assembler_contract_version=1,
@@ -1494,6 +1665,37 @@ def test_envelope_schema_and_shape_violations_reject():
     )
 
 
+def test_untrimmed_identities_reject_with_fixed_categories():
+    occurrence = _occurrence()
+    # Inventory and capture identities must be trimmed canonical text.
+    for padded in (" source-0", "source-0 ", " source-0 ", "\tsource-0\n"):
+        with pytest.raises(ValueError, match="bounded non-empty text"):
+            PrepareSourceInventoryEntry(source_id=padded, captured_sha256="0" * 64)
+        with pytest.raises(ValueError, match="bounded non-empty text"):
+            PrepareCapturedSource(source_id=padded, content_bytes=b"{}")
+    # Captured candidate ids follow the same trimmed identity rule and
+    # reject through the typed production category.
+    for padded_id in (" cand-1", "cand-1 ", "cand-1\t"):
+        capture = _captured(
+            "source-0",
+            _scene_envelope(
+                occurrence, "source-0", _ready_candidate(candidate_id=padded_id)
+            ),
+        )
+        assert _rejects(
+            SidecarPrepareFactProductionRejection,
+            occurrence,
+            (capture,),
+            match="exact prepare capture candidate object",
+        ) == producer_module._CANDIDATE_SHAPE_TEXT
+    # The derived artifact identities enforce the same rule.
+    production = _produce_specs()
+    with pytest.raises(ValueError, match="bounded non-empty text"):
+        dataclasses.replace(production.decision_sources[0], source_id=" source-0 ")
+    with pytest.raises(ValueError, match="bounded non-empty text"):
+        dataclasses.replace(production.blind_packets[0], candidate_id=" cand-1 ")
+
+
 def test_unknown_research_keys_reject():
     occurrence = _occurrence()
     for key in ("cutoff_at", "researched_at", "case_id", "market_id", "id", "notes"):
@@ -1523,6 +1725,11 @@ def test_unknown_research_keys_reject():
         "2026-10-02",
         "2026-10-02T16:00:00",
         "2026-10-02T16:00:00+08:00",
+        "2026-10-02T16:00:00+00",
+        "2026-10-02T16:00:00+0000",
+        "2026-10-02T16:00:00-00:00",
+        "2026-10-02T16:00:00+00:00:00",
+        "2026-10-02T16:00:00z",
         INTENT_AT.isoformat(),
         (INTENT_AT - MICROSECOND).isoformat(),
         (CUTOFF - MICROSECOND).isoformat(),
@@ -1733,7 +1940,9 @@ def test_direct_construction_is_structurally_valid_but_never_genuine():
     assert hash(direct) == hash(facts)
     assert "_capability" not in repr(direct)
     assert "_capability" not in repr(facts)
-    with pytest.raises(Exception, match="not an exact genuine") as excinfo:
+    with pytest.raises(
+        SidecarPrepareAssemblyRejection, match="not an exact genuine"
+    ) as excinfo:
         _assemble(PrepareFactProductionResult(
             producer_contract_version=1,
             fact_set=direct,
@@ -1742,7 +1951,8 @@ def test_direct_construction_is_structurally_valid_but_never_genuine():
             artifact_set_fingerprint=production.artifact_set_fingerprint,
         ))
     assert excinfo.value.__cause__ is None
-    with pytest.raises(Exception, match="not an exact genuine"):
+    assert excinfo.value.__suppress_context__ is True
+    with pytest.raises(SidecarPrepareAssemblyRejection, match="not an exact genuine"):
         assemble_sidecar_prepare_manifest(
             AssembleSidecarPrepareManifestRequest(
                 assembler_contract_version=1,
@@ -1772,7 +1982,7 @@ def test_wrong_and_copied_capabilities_reject_before_routing():
     production = _produce_specs()
     genuine = production.fact_set
     # A lookalike capability object on an exact-class clone.
-    with pytest.raises(Exception, match="not an exact genuine"):
+    with pytest.raises(SidecarPrepareAssemblyRejection, match="not an exact genuine"):
         assemble_sidecar_prepare_manifest(
             AssembleSidecarPrepareManifestRequest(
                 assembler_contract_version=1,
@@ -1787,7 +1997,7 @@ def test_wrong_and_copied_capabilities_reject_before_routing():
     # A copied genuine capability from a second production of the same
     # scene: equal semantics, but bound to a different object.
     twin = _produce_specs().fact_set
-    with pytest.raises(Exception, match="not an exact genuine"):
+    with pytest.raises(SidecarPrepareAssemblyRejection, match="not an exact genuine"):
         assemble_sidecar_prepare_manifest(
             AssembleSidecarPrepareManifestRequest(
                 assembler_contract_version=1,
@@ -1803,7 +2013,7 @@ def test_wrong_and_copied_capabilities_reject_before_routing():
     other = _produce_specs(
         specs={"source-0": _suppressed_candidate("cand-1")}
     ).fact_set
-    with pytest.raises(Exception, match="not an exact genuine"):
+    with pytest.raises(SidecarPrepareAssemblyRejection, match="not an exact genuine"):
         assemble_sidecar_prepare_manifest(
             AssembleSidecarPrepareManifestRequest(
                 assembler_contract_version=1,
@@ -1820,7 +2030,7 @@ def test_wrong_and_copied_capabilities_reject_before_routing():
 def test_exact_class_clone_and_replace_with_the_genuine_capability_reject():
     production = _produce_specs()
     genuine = production.fact_set
-    with pytest.raises(Exception, match="not an exact genuine"):
+    with pytest.raises(SidecarPrepareAssemblyRejection, match="not an exact genuine"):
         assemble_sidecar_prepare_manifest(
             AssembleSidecarPrepareManifestRequest(
                 assembler_contract_version=1,
@@ -1832,7 +2042,7 @@ def test_exact_class_clone_and_replace_with_the_genuine_capability_reject():
                 code_revision=CODE_REVISION,
             )
         )
-    with pytest.raises(Exception, match="not an exact genuine"):
+    with pytest.raises(SidecarPrepareAssemblyRejection, match="not an exact genuine"):
         assemble_sidecar_prepare_manifest(
             AssembleSidecarPrepareManifestRequest(
                 assembler_contract_version=1,
@@ -1871,7 +2081,7 @@ def test_reflective_mutation_fails_before_routing():
     # Reflective mutation bypasses frozen slots but can never pass the
     # capability snapshot recheck at the c2a handoff.
     object.__setattr__(genuine, "evaluated_candidate_count", 0)
-    with pytest.raises(Exception, match="not an exact genuine"):
+    with pytest.raises(SidecarPrepareAssemblyRejection, match="not an exact genuine"):
         assemble_sidecar_prepare_manifest(
             AssembleSidecarPrepareManifestRequest(
                 assembler_contract_version=1,
@@ -1989,6 +2199,7 @@ def test_rejection_texts_are_fixed_categories_without_interpolation():
         producer_module._HINDSIGHT_TEXT,
         producer_module._RESEARCH_FIELD_TEXT,
         producer_module._READY_DEADLINE_TEXT,
+        producer_module._NON_FINITE_TEXT,
     }
     assert all(text == text.strip() for text in frozen)
     for text in frozen:
@@ -2068,6 +2279,7 @@ def test_public_surface_exports_exactly_the_frozen_names():
 
 _ALLOWED_IMPORT_ROOTS = {
     "json",
+    "math",
     "re",
     "dataclasses",
     "datetime",

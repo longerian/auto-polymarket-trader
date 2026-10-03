@@ -27,7 +27,9 @@ frozen capture schema ``DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA``. The
 request and nested values are frozen/slotted/hashable, exact-class,
 and non-coercing: exact built-in ``str``/``int``/``tuple``/``bytes``
 values only — ``bool``, subclasses, lists, mappings, iterables,
-bytearrays, memoryviews, duck types, and coercible scalars reject.
+bytearrays, memoryviews, duck types, and coercible scalars reject —
+and every source and candidate identity is trimmed canonical text:
+leading or trailing whitespace rejects.
 The inventory is a bounded caller assertion, never a claim of
 real-world completeness: the producer requires unique inventory ids,
 unique expected capture digests, exactly one digest-authenticated
@@ -37,17 +39,24 @@ rejects the whole request before any fact exists — no partial fact
 set is ever minted. Inventory and capture order are non-semantic; the
 producer sorts by ``source_id``.
 
-Each capture is UTF-8 JSON with duplicate object keys rejected and
-exactly the frozen envelope keys: the capture schema tag, the source
-identity, and the exact occurrence/parent/intent scene lineage.
-Candidate-bearing envelopes carry exactly the frozen candidate keys —
-ordinal, bounded candidate id, exact boolean terminal suppression,
-null-or-string decision cutoff and deadline, and an exact research
-object — with collectively unique candidate ids and contiguous
-ordinals ``0..n-1`` in ordinal order independent of capture order.
+Each capture is strict UTF-8 JSON with duplicate object keys rejected
+and exactly the frozen envelope keys: the capture schema tag, the
+source identity, and the exact occurrence/parent/intent scene
+lineage. Strict JSON means finite numeric values only — the
+non-standard ``NaN``/``Infinity`` constants and every decimal that
+overflows a finite float (``1e999``) reject — and every bounded
+decode failure of hostile bytes (invalid UTF-8, non-JSON text,
+duplicate keys, depth- or size-hostile nesting, oversized numeric
+literals) normalizes to the one typed fixed-secret-safe rejection,
+never a raw interpreter error. Candidate-bearing envelopes carry
+exactly the frozen candidate keys — ordinal, bounded trimmed
+candidate id, exact boolean terminal suppression, null-or-string
+decision cutoff and deadline, and an exact research object — with
+collectively unique candidate ids and contiguous ordinals ``0..n-1``
+in ordinal order independent of capture order.
 Envelope lineage must equal the request scene exactly, so captured
 bytes can never be rebound across a source, candidate scene,
-occurrence, parent, or sequence-1 intent. A recursive structural
+occurrence, parent, or sequence-1 intent. A non-recursive structural
 leakage fence rejects the frozen hindsight/settlement key names
 anywhere in the captured JSON before derivation, and research may
 carry only the allowed prepare research fields with evidence items
@@ -80,11 +89,14 @@ the packet bytes. The decision-source digests become the
 ``PrepareSourceFact`` digests and the packet digests become the two
 ``PrepareBlindPacketFact`` values, so every identity c2a consumes
 addresses derived cutoff-safe forward bytes rather than raw captures.
-Timestamps accept exactly timezone-aware UTC instants (``Z`` and
-``+00:00`` canonicalized to the repository UTC form); date-only,
-naive, and non-UTC text is invalid, and an absent, malformed,
-cutoff-inverted, or not-strictly-after-intent ready deadline is the
-one typed production rejection — never a new disposition.
+Timestamps accept exactly timezone-aware UTC instants whose UTC
+designation is a terminal ``Z`` or the exact ``+00:00`` suffix (both
+canonicalized to the repository UTC form); date-only, naive,
+non-UTC, and every alternative zero-offset spelling — ``+00``,
+``+0000``, ``-00:00``, ``+00:00:00`` — is invalid, and an absent,
+malformed, cutoff-inverted, or not-strictly-after-intent ready
+deadline is the one typed production rejection — never a new
+disposition.
 
 The minted fact set is genuine: the producer privately mints a
 capability bound to exactly one original ``DailyReviewPrepareFactSet``
@@ -113,6 +125,7 @@ scheduler, strategy, risk, CLI, or Web module is imported.
 """
 
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -589,6 +602,9 @@ _READY_DEADLINE_TEXT = (
     "a ready candidate requires a valid UTC deadline at or after the "
     "decision cutoff and strictly after the durable prepare intent time"
 )
+_NON_FINITE_TEXT = (
+    "a captured source must contain only finite JSON numeric values"
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -655,7 +671,7 @@ def produce_daily_review_prepare_facts(
     inventory ids, unique expected digests, exact one-capture
     coverage, and full digest authentication over the bounded
     inventory; strict UTF-8/JSON/unique-key capture decoding; the
-    recursive hindsight/settlement leakage fence; exact envelope
+    non-recursive hindsight/settlement leakage fence; exact envelope
     schema, scene, and candidate shape validation with unique
     contiguous ordinals in ordinal order; the deterministic
     disposition kernel with cutoff-filtered evidence retention;
@@ -665,11 +681,25 @@ def produce_daily_review_prepare_facts(
     exact inputs produce equal results and byte-identical derived
     artifacts across repeated calls and a fresh interpreter. There is
     no cache, retry, loop beyond the bounded tuple assembly, clock
-    read, write, or side effect.
+    read, write, or side effect. Depth-hostile captures that decode
+    but overflow the deterministic derivation normalize to the one
+    typed fixed-secret-safe rejection; no raw interpreter error
+    escapes this boundary.
     """
 
     if type(request) is not ProduceDailyReviewPrepareFactsRequest:
         _production_reject(_NOT_REQUEST_TEXT)
+    try:
+        return _produce_daily_review_prepare_facts(request)
+    except RecursionError:
+        _production_reject(_CAPTURE_SHAPE_TEXT)
+
+
+def _produce_daily_review_prepare_facts(
+    request: ProduceDailyReviewPrepareFactsRequest,
+) -> PrepareFactProductionResult:
+    """The bounded pure production flow behind the public operation."""
+
     occurrence = request.occurrence
     intent = _require_prepare_intent_prefix(occurrence)
     lineage = _SceneLineage(
@@ -878,7 +908,17 @@ def _parse_capture(
 
 
 def _decode_capture_document(content: bytes) -> dict:
-    """Decode exact UTF-8 JSON with duplicate object keys rejected."""
+    """Decode exact UTF-8 strict JSON with duplicate keys rejected.
+
+    Strict JSON only: the non-standard ``NaN``/``Infinity`` constants
+    and every decimal literal that overflows a finite float (such as
+    ``1e999``) reject, so no derived canonical artifact can ever
+    carry a non-standard or non-finite numeric token. Every bounded
+    decode failure of hostile bytes — non-JSON text, duplicate keys,
+    depth-hostile nesting, oversized numeric literals — normalizes to
+    the one typed fixed-secret-safe rejection; no raw
+    ``RecursionError`` or ``ValueError`` escapes the decode.
+    """
 
     try:
         text = content.decode("utf-8")
@@ -893,32 +933,56 @@ def _decode_capture_document(content: bytes) -> dict:
             document[key] = value
         return document
 
+    def _reject_non_finite(token: str) -> NoReturn:
+        _production_reject(_NON_FINITE_TEXT)
+
+    def _finite_float(token: str) -> float:
+        value = float(token)
+        if not math.isfinite(value):
+            _production_reject(_NON_FINITE_TEXT)
+        return value
+
     try:
-        document = json.loads(text, object_pairs_hook=_unique_object)
-    except json.JSONDecodeError:
+        document = json.loads(
+            text,
+            object_pairs_hook=_unique_object,
+            parse_constant=_reject_non_finite,
+            parse_float=_finite_float,
+        )
+    except SidecarPrepareFactProductionRejection:
+        # Hook rejections are already the typed fixed-text outcome.
+        raise
+    except Exception:
+        # Hostile bytes (depth, oversized literals, any other bounded
+        # decode failure) never leak a raw interpreter error.
         _production_reject(_CAPTURE_SHAPE_TEXT)
     if type(document) is not dict:
         _production_reject(_CAPTURE_SHAPE_TEXT)
     return document
 
 
-def _require_no_forbidden_keys(node: object) -> None:
-    """The recursive structural hindsight/settlement leakage fence.
+def _require_no_forbidden_keys(document: object) -> None:
+    """The structural hindsight/settlement leakage fence.
 
     Rejects the frozen hindsight and settlement key names anywhere in
     the captured JSON — including nested values — before any
     derivation, so a capture containing hindsight never becomes safe
-    merely because a later serializer could omit it.
+    merely because a later serializer could omit it. The traversal is
+    an explicit worklist, never recursion, so depth-hostile captures
+    can never surface an interpreter recursion error from this fence.
     """
 
-    if type(node) is dict:
-        for key, value in node.items():
-            if key in _FORBIDDEN_CAPTURE_KEYS:
-                _production_reject(_HINDSIGHT_TEXT)
-            _require_no_forbidden_keys(value)
-    elif type(node) is list:
-        for item in node:
-            _require_no_forbidden_keys(item)
+    # Iterating a list while appending to it also walks the appended
+    # items: one explicit worklist bounded by the decoded document.
+    worklist = [document]
+    for node in worklist:
+        if type(node) is dict:
+            for key, value in node.items():
+                if key in _FORBIDDEN_CAPTURE_KEYS:
+                    _production_reject(_HINDSIGHT_TEXT)
+                worklist.append(value)
+        elif type(node) is list:
+            worklist.extend(node)
 
 
 def _require_candidate_shape(candidate: object) -> None:
@@ -1371,9 +1435,11 @@ def _mint_genuine_fact_set(
 def _parse_utc_instant(text: str) -> datetime | None:
     """Parse exactly one ISO-8601 timezone-aware UTC instant text.
 
-    ``Z`` and ``+00:00`` are the two accepted UTC designations and
-    canonicalize to the repository's UTC form; malformed, date-only,
-    naive, and non-UTC text is invalid. Returns ``None`` for every
+    A terminal ``Z`` or the exact ``+00:00`` suffix are the only two
+    accepted UTC designations, canonicalized to the repository's UTC
+    form; malformed, date-only, naive, and non-UTC text is invalid,
+    and so is every alternative zero-offset spelling — ``+00``,
+    ``+0000``, ``-00:00``, ``+00:00:00``. Returns ``None`` for every
     invalid form — callers own the typed outcome.
     """
 
@@ -1382,6 +1448,8 @@ def _parse_utc_instant(text: str) -> datetime | None:
     candidate = text.strip()
     if candidate.endswith("Z"):
         candidate = candidate[:-1] + "+00:00"
+    elif not candidate.endswith("+00:00"):
+        return None
     try:
         moment = datetime.fromisoformat(candidate)
     except ValueError:
@@ -1410,20 +1478,24 @@ def _value_reject(message: str) -> NoReturn:
 
 
 def _require_source_id(name: str, value: str) -> None:
+    """The trimmed bounded canonical identity rule of source ids."""
+
     if (
         type(value) is not str
-        or not value.strip()
+        or not value
+        or value != value.strip()
         or len(value) > SIDECAR_IDENTIFIER_MAX_LENGTH
     ):
         _value_reject(f"{name} must be bounded non-empty text")
 
 
 def _require_candidate_id_value(value: str) -> None:
-    """The bounded identity rule of envelope candidate ids."""
+    """The trimmed bounded identity rule of envelope candidate ids."""
 
     if (
         type(value) is not str
-        or not value.strip()
+        or not value
+        or value != value.strip()
         or len(value) > SIDECAR_IDENTIFIER_MAX_LENGTH
     ):
         _production_reject(_CANDIDATE_SHAPE_TEXT)
