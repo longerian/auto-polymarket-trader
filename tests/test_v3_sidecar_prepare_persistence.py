@@ -66,21 +66,21 @@ from types import SimpleNamespace
 
 import pytest
 
-from trader.agents import AgentRole
 from trader.application import (
     DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
-    DAILY_REVIEW_PREPARE_FACT_SET_VERSION,
+    DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+    DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION,
     AssembleSidecarPrepareManifestRequest,
     DailyReviewPrepareFactSet,
-    PrepareBlindPacketFact,
-    PrepareCandidateDisposition,
-    PrepareCandidateFact,
-    PrepareSourceFact,
+    PrepareCapturedSource,
+    PrepareSourceInventoryEntry,
+    ProduceDailyReviewPrepareFactsRequest,
     SidecarPrepareAssemblyRejection,
     SidecarPrepareAssemblyResult,
     SidecarPrepareCommitUnknown,
     SidecarPreparePersistenceService,
     assemble_sidecar_prepare_manifest,
+    produce_daily_review_prepare_facts,
 )
 from trader.application import sidecar_prepare_assembler as assembler_module
 from trader.application import sidecar_prepare_persistence as persistence_module
@@ -128,16 +128,6 @@ OCCURRENCE_ID = "occ-dr-1"
 JOB_ID = "job-dr-1"
 SHA_A = "a" * 64
 SHA_B = "b" * 64
-
-
-def _digest(char: str, index: int) -> str:
-    return (char * 63 + str(index))[:64]
-
-
-def _pkt(ordinal: int, judge: str) -> str:
-    """A distinct packet digest per candidate ordinal and judge."""
-
-    return "4" * 58 + f"{ordinal:05d}" + judge
 
 
 # -- durable scene builders (mirrors of the frozen C1 fixtures) --------------------
@@ -252,108 +242,78 @@ class _Scene:
         self.close()
 
 
-# -- genuine c2a result builders (mirrors of the frozen c2a fixtures) --------------
+# -- genuine c2a result builders (producer-backed genuine fact sets) --------------
 
 
-def _ready_candidate(
-    ordinal: int,
+def _ready_capture(
+    source_id: str,
     candidate_id: str,
-    *,
-    source: str,
-) -> PrepareCandidateFact:
-    cutoff = CUTOFF
-    return PrepareCandidateFact(
-        ordinal=ordinal,
-        candidate_id=candidate_id,
-        source_sha256=source,
-        disposition=PrepareCandidateDisposition.READY,
-        decision_cutoff=cutoff,
-        deadline=DEADLINE,
-        blind_packets=(
-            PrepareBlindPacketFact(
-                role=AgentRole.DAILY_REVIEW_JUDGE_A,
-                packet_sha256=_pkt(ordinal, "a"),
-                decision_cutoff=cutoff,
-                source_sha256=source,
-            ),
-            PrepareBlindPacketFact(
-                role=AgentRole.DAILY_REVIEW_JUDGE_B,
-                packet_sha256=_pkt(ordinal, "b"),
-                decision_cutoff=cutoff,
-                source_sha256=source,
-            ),
-        ),
-    )
+    ordinal: int,
+    occurrence,
+    intent,
+) -> bytes:
+    """One canonical ready-candidate capture bound to the exact scene."""
 
-
-def _oracle_fact_set_fingerprint(sources, candidates, *, bindings) -> str:
-    payload = {
-        "$schema": "v3.daily-review-sidecar.prepare-fact-set.fingerprint.v1",
-        "fact_set_version": DAILY_REVIEW_PREPARE_FACT_SET_VERSION,
-        "occurrence_id": bindings["occurrence_id"],
-        "parent_job_fingerprint": bindings["parent_job_fingerprint"],
-        "intent_checkpoint_id": bindings["intent_checkpoint_id"],
-        "intent_fingerprint": bindings["intent_fingerprint"],
-        "sources": [[fact.source_id, fact.source_sha256] for fact in sources],
-        "evaluated_candidate_count": len(candidates),
-        "candidates": [
-            {
-                "ordinal": candidate.ordinal,
-                "candidate_id": candidate.candidate_id,
-                "source_sha256": candidate.source_sha256,
-                "disposition": candidate.disposition.value,
-                "decision_cutoff": candidate.decision_cutoff.isoformat(),
-                "deadline": candidate.deadline.isoformat(),
-                "blind_packets": [
-                    {
-                        "role": packet.role.value,
-                        "packet_sha256": packet.packet_sha256,
-                        "decision_cutoff": packet.decision_cutoff.isoformat(),
-                        "source_sha256": packet.source_sha256,
-                    }
-                    for packet in candidate.blind_packets
-                ],
-            }
-            for candidate in candidates
-        ],
-    }
-    return sha256(
-        json.dumps(
-            payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-        ).encode("utf-8")
-    ).hexdigest()
-
-
-def _facts(occurrence, candidate_ids: list[str]) -> DailyReviewPrepareFactSet:
-    """One complete fact set bound to the exact durable scene truth."""
-
-    intent = occurrence.checkpoints[0]
-    candidates = tuple(
-        _ready_candidate(ordinal, candidate_id, source=_digest("9", ordinal + 1))
-        for ordinal, candidate_id in enumerate(candidate_ids)
-    )
-    sources = tuple(
-        PrepareSourceFact(
-            source_id=f"source-{index}", source_sha256=candidate.source_sha256
-        )
-        for index, candidate in enumerate(candidates)
-    )
-    bindings = {
+    envelope = {
+        "$schema": DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+        "source_id": source_id,
         "occurrence_id": occurrence.occurrence_id,
         "parent_job_fingerprint": occurrence.parent_job_fingerprint,
         "intent_checkpoint_id": intent.checkpoint_id,
         "intent_fingerprint": intent.semantic_fingerprint,
+        "candidate": {
+            "ordinal": ordinal,
+            "candidate_id": candidate_id,
+            "terminally_suppressed": False,
+            "decision_cutoff": CUTOFF.isoformat(),
+            "deadline": DEADLINE.isoformat(),
+            "research": {
+                "ranking": "home",
+                "confidence": "medium",
+                "evidence": [
+                    {
+                        "claim": "fixture claim",
+                        "source_url": "https://example.test/report",
+                        "source_name": "Fixture Wire",
+                        "published_at": (CUTOFF - timedelta(hours=1)).isoformat(),
+                        "supports": "home",
+                    }
+                ],
+            },
+        },
     }
-    return DailyReviewPrepareFactSet(
-        contract_version=DAILY_REVIEW_PREPARE_FACT_SET_VERSION,
-        source_facts=sources,
-        evaluated_candidate_count=len(candidates),
-        candidates=candidates,
-        fact_set_fingerprint=_oracle_fact_set_fingerprint(
-            sources, candidates, bindings=bindings
-        ),
-        **bindings,
-    )
+    return json.dumps(
+        envelope, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+
+
+def _facts(occurrence, candidate_ids: list[str]) -> DailyReviewPrepareFactSet:
+    """One genuine producer-minted fact set for the exact durable scene."""
+
+    intent = occurrence.checkpoints[0]
+    captures = []
+    inventory = []
+    for ordinal, candidate_id in enumerate(candidate_ids):
+        source_id = f"source-{ordinal}"
+        content = _ready_capture(source_id, candidate_id, ordinal, occurrence, intent)
+        captures.append(
+            PrepareCapturedSource(source_id=source_id, content_bytes=content)
+        )
+        inventory.append(
+            PrepareSourceInventoryEntry(
+                source_id=source_id, captured_sha256=sha256(content).hexdigest()
+            )
+        )
+    return produce_daily_review_prepare_facts(
+        ProduceDailyReviewPrepareFactsRequest(
+            producer_contract_version=(
+                DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION
+            ),
+            occurrence=occurrence,
+            source_inventory=tuple(inventory),
+            captures=tuple(captures),
+        )
+    ).fact_set
 
 
 def _genuine_result(scene: _Scene, candidate_id: str = "cand-1"):

@@ -1079,6 +1079,40 @@ Python/V3-store authority over recorded inputs and fixtures:
   remains gated on the three required self-hosted checks
   (`v3-characterization`, `focused-tests`, `full-suite`) being green on
   remote CI.
+  V3-04V3c3a status/handoff: the validated PREPARE fact producer is
+  implemented on branch `codex/v3-04v3c3a-prepare-fact-producer` from
+  the exact v3 baseline `abfa50e` under the frozen ADR
+  `2026-10-02-v3-04v3c3a-validated-prepare-fact-producer-plan.md`
+  (plan-only commit `c2654a0`). The one pure typed operation
+  `produce_daily_review_prepare_facts` accepts an explicitly injected
+  immutable bounded source inventory, the matching captured bytes, and
+  one exact durable sequence-1 PREPARE INTENT scene; authenticates
+  every capture against its declared digest with exact one-capture
+  inventory coverage; enforces the strict UTF-8/unique-key JSON
+  envelope schema and exact scene lineage; rejects the frozen
+  hindsight/settlement key names anywhere in the captured JSON; and
+  derives the canonical cutoff-filtered decision-source bytes and the
+  two role-bound Judge A/B blind-packet bytes whose digests become the
+  `PrepareSourceFact`/`PrepareBlindPacketFact` identities c2a consumes
+  — so every c2a-consumed digest addresses derived cutoff-safe forward
+  bytes rather than raw captures. It privately mints one genuine
+  content-addressed `DailyReviewPrepareFactSet` whose
+  repr/compare-excluded `_capability` binds exactly one object and its
+  complete semantics; the module-private
+  `_validate_genuine_prepare_fact_set` handoff — called at the start
+  of `assemble_sidecar_prepare_manifest` and exported nowhere — is the
+  only c2a change, so directly constructed, cloned, replaced, or
+  reflectively mutated fact sets reject before any fence, route, or
+  result, and c2a semantics stay byte-for-byte unchanged for the same
+  genuine fact semantics. Behavior change: yes, limited to the
+  isolated pre-cutover V3 producer capability and the private
+  c3a-to-c2a handoff; production behavior change: no. PREPARE effect
+  proof/sequence-2 completion, SPAWN, #260 global completeness, #229
+  fairness/capacity, Agent/runtime composition, later phases, and all
+  production/trading behavior remain unconsumed. Codex exact-head
+  adversarial review and the three required self-hosted checks
+  (`v3-characterization`, `focused-tests`, `full-suite`) remain the
+  merge gates.
   Continuation is never an OpenClaw `sessions_yield`, an in-memory Agent
   wakeup, or any prompt-loop promise (L-001 amendment). A process exit, a
   session loss, or an agent restart resumes from durable job/checkpoint

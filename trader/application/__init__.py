@@ -99,6 +99,27 @@ resolves an unknown store outcome with at most one strict manifest read
 that proves success only by the exact content-addressed c2a manifest.
 The boundary is pre-cutover and grants no checkpoint, proof,
 completion, SPAWN, or production authority.
+
+It also exposes the additive V3-04V3c3a validated PREPARE fact
+producer in ``trader.application.sidecar_prepare_fact_producer``: the
+frozen public producer contract and capture schema constants, the
+strict bounded request values (``PrepareSourceInventoryEntry``,
+``PrepareCapturedSource``,
+``ProduceDailyReviewPrepareFactsRequest``), the derived
+content-addressed artifacts
+(``PrepareDecisionSourceArtifact``,``PrepareBlindPacketArtifact``),
+the frozen ``PrepareFactProductionResult``, the typed fixed-secret-safe
+``SidecarPrepareFactProductionRejection``, and the one
+``produce_daily_review_prepare_facts`` operation that authenticates an
+explicitly injected bounded source inventory and its captured bytes,
+derives cutoff-filtered hindsight-free decision-source and Judge A/B
+blind-packet bytes, and mints exactly one genuine
+``DailyReviewPrepareFactSet`` bound to the exact durable PREPARE
+scene. The module-private genuine-fact-set validator is consumed by
+the c2a assembler at the start of its public operation and exported
+nowhere. The boundary is pre-cutover and performs no persistence,
+assembly, acceptance, checkpoint, proof, completion, SPAWN, or
+production effect.
 """
 
 from trader.application.product_control_read import (
@@ -196,6 +217,18 @@ from trader.application.sidecar_prepare_assembler import (
     SidecarPrepareAssemblyResult,
     assemble_sidecar_prepare_manifest,
 )
+from trader.application.sidecar_prepare_fact_producer import (
+    DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+    DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION,
+    PrepareBlindPacketArtifact,
+    PrepareCapturedSource,
+    PrepareDecisionSourceArtifact,
+    PrepareFactProductionResult,
+    PrepareSourceInventoryEntry,
+    ProduceDailyReviewPrepareFactsRequest,
+    SidecarPrepareFactProductionRejection,
+    produce_daily_review_prepare_facts,
+)
 from trader.application.sidecar_prepare_persistence import (
     SidecarPrepareCommitUnknown,
     SidecarPreparePersistencePort,
@@ -211,6 +244,8 @@ __all__ = [
     "PRODUCT_CONTROL_SNAPSHOT_ID_MAX_LENGTH",
     "PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA",
     "DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION",
+    "DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA",
+    "DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION",
     "DAILY_REVIEW_PREPARE_FACT_SET_VERSION",
     "DAILY_REVIEW_PREPARE_WORK_PLAN_VERSION",
     "SIDECAR_COLLECT_COMMIT_DIGEST_SCHEMA",
@@ -251,10 +286,16 @@ __all__ = [
     "ListCandidatesResponse",
     "ListJobsRequest",
     "ListJobsResponse",
+    "PrepareBlindPacketArtifact",
     "PrepareBlindPacketFact",
     "PrepareCandidateDisposition",
     "PrepareCandidateFact",
+    "PrepareCapturedSource",
+    "PrepareDecisionSourceArtifact",
+    "PrepareFactProductionResult",
     "PrepareSourceFact",
+    "PrepareSourceInventoryEntry",
+    "ProduceDailyReviewPrepareFactsRequest",
     "ProductControlCursor",
     "ProductControlFailure",
     "ProductControlFailureCode",
@@ -285,8 +326,10 @@ __all__ = [
     "SidecarPrepareAssemblyRejection",
     "SidecarPrepareAssemblyResult",
     "SidecarPrepareCommitUnknown",
+    "SidecarPrepareFactProductionRejection",
     "SidecarPreparePersistencePort",
     "SidecarPreparePersistenceService",
     "VerifySidecarCollectEffectRequest",
     "assemble_sidecar_prepare_manifest",
+    "produce_daily_review_prepare_facts",
 ]

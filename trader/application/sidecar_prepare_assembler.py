@@ -71,7 +71,11 @@ assertion anywhere in the public input.
 
 The one public operation :func:`assemble_sidecar_prepare_manifest`
 performs the bounded pure flow of the frozen ADR: strict request and
-occurrence validation; the exact sole sequence-1 PREPARE INTENT prefix
+occurrence validation; the V3-04V3c3a exact genuine producer fact-set
+requirement (the producer's module-private validator rejects directly
+constructed, cloned, replaced, or reflectively mutated fact sets
+before any fence, route, or result); the exact sole sequence-1
+PREPARE INTENT prefix
 requirement; the V3-04V3a projection requirement that the prefix-1
 PREPARE reconciliation cell sits under current parent ``RUNNING``
 ownership; the deterministic fail-fast attempt/token and
@@ -399,6 +403,16 @@ class DailyReviewPrepareFactSet:
     ``success`` boolean; completeness is this closed shape. An ordered
     empty ``candidates`` tuple with a non-empty source tuple is the
     legitimate zero-discovered-candidate fact set.
+
+    Since V3-04V3c3a the value carries one private repr-excluded,
+    compare-excluded ``_capability`` token: this constructor stays the
+    structural validator (direct construction remains useful for
+    structural tests), but only the fact producer mints the genuine
+    capability bound to exactly one fact-set object and its complete
+    semantics, and :func:`assemble_sidecar_prepare_manifest` rejects
+    every non-genuine value through the producer's module-private
+    validator before occurrence fences, routing, or any result is
+    minted.
     """
 
     contract_version: int
@@ -410,6 +424,9 @@ class DailyReviewPrepareFactSet:
     evaluated_candidate_count: int
     candidates: tuple[PrepareCandidateFact, ...]
     fact_set_fingerprint: str
+    _capability: object = field(
+        default=None, repr=False, compare=False, kw_only=True
+    )
 
     def __post_init__(self) -> None:
         if (
@@ -786,7 +803,10 @@ def assemble_sidecar_prepare_manifest(
 
     Accepts only the exact request class and performs the one bounded
     pure flow of the frozen ADR: exact request/occurrence/intent
-    validation, the V3-04V3a prefix-1 PREPARE reconciliation projection
+    validation, the V3-04V3c3a genuine producer fact-set requirement
+    (the private c3a-to-c2a handoff rejects every non-genuine fact set
+    before any fence, route, or result), the V3-04V3a prefix-1
+    PREPARE reconciliation projection
     and current running ownership requirement, the deterministic
     attempt/token and scheduled/intent/lease/deadline fail-fast fences,
     the fact set's exact durable occurrence/parent/intent binding
@@ -805,6 +825,7 @@ def assemble_sidecar_prepare_manifest(
 
     if type(request) is not AssembleSidecarPrepareManifestRequest:
         _assembly_reject("assembly requires an AssembleSidecarPrepareManifestRequest")
+    _require_genuine_prepare_facts(request.facts)
     occurrence = request.occurrence
     facts = request.facts
     intent = _require_prepare_intent_prefix(occurrence)
@@ -881,6 +902,27 @@ def assemble_sidecar_prepare_manifest(
             accept_command=accept_command,
         ),
     )
+
+
+def _require_genuine_prepare_facts(facts: DailyReviewPrepareFactSet) -> None:
+    """Require one exact genuine producer-minted fact set (V3-04V3c3a).
+
+    The one private c3a-to-c2a handoff: before occurrence fences,
+    routing, or result minting, the supplied fact set must be the
+    exact class carrying the module-private producer capability bound
+    to exactly that one object and its complete bounded-input
+    production semantics — never a directly constructed, cloned,
+    replaced, subclassed, or reflectively mutated value. The
+    validator lives in and is minted only by the producer module; it
+    is imported lazily here because the producer imports this
+    module's fact classes, and it is exported nowhere.
+    """
+
+    from trader.application.sidecar_prepare_fact_producer import (
+        _validate_genuine_prepare_fact_set,
+    )
+
+    _validate_genuine_prepare_fact_set(facts)
 
 
 def _require_prepare_intent_prefix(
