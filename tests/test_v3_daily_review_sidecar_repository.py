@@ -2115,6 +2115,8 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # sidecar/C1 values (no persistence, no tables); V3-04V3c2b
         # added the prepare persistence application module over the
         # same public contracts and the unchanged repository port;
+        # V3-04V3c3b added the read-only prepare effect-proof module
+        # over the same public values (no persistence, no tables);
         # every other application module — the Product Control
         # read/store boundary this fence was written for — still must
         # not touch sidecar tables.
@@ -2124,6 +2126,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_collect_effect_proof.py",
             "sidecar_collect_completion.py",
             "sidecar_prepare_assembler.py",
+            "sidecar_prepare_effect_proof.py",
             "sidecar_prepare_fact_producer.py",
             "sidecar_prepare_persistence.py",
         ):
