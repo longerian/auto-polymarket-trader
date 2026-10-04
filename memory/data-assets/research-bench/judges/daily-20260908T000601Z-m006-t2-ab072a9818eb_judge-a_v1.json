@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260908T000601Z-m006-t2-ab072a9818eb",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:6227456eeaedca1809bf6182b2793e07da32dd867c29d8ae666e2501bbb4e53c",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-onefootball-turkish-football-com",
+    "evidence-1-h-rriyet-a-spor",
+    "evidence-2-sapo-o-jogo",
+    "evidence-3-observador",
+    "evidence-4-rotowire-a-bola"
+  ],
+  "rationale": "研究质量良好，判定 CLEAR。(1) 核心论据（Galatasaray 缺 Osimhen/Lemina/Singo/Güvenç 四名常规主力；Sporting 近乎满员）由两条相互独立的土耳其本地权威源（OneFootball 转引 Turkish-Football.com、Hürriyet/A Spor）和葡萄牙本地权威源（SAPO/O Jogo、RotoWire 引 A Bola）交叉确认，来源国别覆盖双方球队，无单一来源依赖。(2) T-2 时点有明确的信息刷新（Ba 确认缺阵、Simões 不入名单、无新增停赛），显示研究在 cutoff 前做了时效性复核。(3) 排名 home > draw > away 与市场 0.57-0.58 对齐，标记为 aligned 且未声称市场错价，判断克制。(4) limitations 和 contrary_case 处理诚实：主动披露 Leão 出场状态不确定性、社交媒体轮换传闻（正确降级为非实质）、无 H2H 样本，并给出合理的反向情景（平局风险）。(5) 天气证据（evidence-5）被正确标注为无实质影响，不计入 material。不足之处：预计首发仍属推测性质、Sporting 主场全胜为上季数据外推，故不给更高置信度，但均不足以降到 WATCH。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1a7cb225-8c4c-43e4-8205-42a7a96c729e",
+    "run_id": "1a7cb225-8c4c-43e4-8205-42a7a96c729e",
+    "model": "glm-5.2"
+  }
+}

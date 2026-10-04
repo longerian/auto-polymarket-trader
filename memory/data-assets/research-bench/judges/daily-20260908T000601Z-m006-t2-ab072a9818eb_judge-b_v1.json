@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260908T000601Z-m006-t2-ab072a9818eb",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-onefootball-turkish-football-com",
+    "evidence-1-h-rriyet-a-spor",
+    "evidence-2-sapo-o-jogo",
+    "evidence-4-rotowire-a-bola"
+  ],
+  "rationale": "证据链质量高：核心事实（Galatasaray 缺 Osimhen/Lemina/Singo/Güvench 四名常规主力）由土耳其权威媒体 OneFootball 引 Turkish-Football.com 与 Hürriyet 双源交叉确认；Sporting 近满员阵容由葡萄牙主流体育媒体 SAPO/O Jogo 提供 eleven provável，且 RotoWire 引 A Bola 的 T-2 训练跟踪刷新确认无新增伤停。双侧均使用本地一手/近一手权威源，时间戳均在截止前，时效性好。推理充分：排名 home > draw > away 与市场 0.57-0.58 对齐，结论由伤停不对称 + 主场战绩 + 状态数据（Observador，与 Fotmob/WhoScored 交叉）支撑，且 contrary_case 明确列出平局风险与市场 22% 定价。limitations 处理得当：Leão 出场不确定性、低可靠轮换传闻、H2H 空白均如实披露并评估为非实质。天气证据仅核验性、非决定性，不计入 material。未发现 hindsight 污染、市场盲区违规或选择性引用。证据与结论之间逻辑直接，无过度推断，判 CLEAR。",
+  "packet_digest": "sha256:6227456eeaedca1809bf6182b2793e07da32dd867c29d8ae666e2501bbb4e53c",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:c2010e78-2fb7-4a49-bd1e-02bdf714743f",
+    "run_id": "c2010e78-2fb7-4a49-bd1e-02bdf714743f",
+    "model": "glm-5.2"
+  }
+}

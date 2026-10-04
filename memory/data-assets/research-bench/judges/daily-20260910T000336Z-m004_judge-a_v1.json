@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260910T000336Z-m004",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:ebb4378d767677d3663c9a58b16b85b933c04260fca11f4703ae76100197d89a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-report",
+    "evidence-1-laliga-official-results-sevilla-fc-site",
+    "evidence-2-onefootball-citing-superdeporte-the-stats-zone-preview"
+  ],
+  "rationale": "Research is well-grounded and internally consistent. Core claims rest on tier-1/official sources: ESPN match report for Valencia's 0-5 loss and bottom standing, and LaLiga official results for Sevilla's 7-point start — both unambiguous and corroborated. The decisive probability drivers (Valencia's form collapse plus a severe injury crisis vs Sevilla's thinner absentee list) are supported by named, dated sources, with uncertainty honestly flagged (squad news 1-2 days pre-kickoff, could shift). Reasoning quality is high: limitations section explicitly covers early-season noise, Sevilla's own weak home form, H2H favoring Valencia, and absence of xG models; a genuine contrary_case articulates the draw/away alternative rather than one-sided narrative. Evidence includes items supporting draw and away, so the assessment is not confirmation-biased. The 0.55/0.26/0.19 distribution at medium confidence is proportionate to the stated evidence strength, and market_consistency=aligned with no vetoes is plausible given the form/availability gap. Minor deductions: no advanced metrics, injury evidence is preview-level aggregation, and 4-match sample limits form inference — hence CLEAR rather than elevated confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:cb079bf1-f073-4662-8203-ebea04ae47f4",
+    "run_id": "cb079bf1-f073-4662-8203-ebea04ae47f4",
+    "model": "glm-5.2"
+  }
+}

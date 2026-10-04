@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260910T000336Z-m001",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-bundesliga-com-club-page-forebet-standings",
+      "evidence-1-espn-match-stats-football-republic",
+      "evidence-2-footystats-yahoo-sports-season-preview",
+      "evidence-3-footystats-union-berlin",
+      "evidence-4-forebet-h2h",
+      "evidence-5-fotmob-toffeeweb-injury-roundup"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

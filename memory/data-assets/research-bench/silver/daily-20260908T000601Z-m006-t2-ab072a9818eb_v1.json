@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260908T000601Z-m006-t2-ab072a9818eb",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-onefootball-turkish-football-com",
+      "evidence-1-h-rriyet-a-spor",
+      "evidence-2-sapo-o-jogo",
+      "evidence-3-observador",
+      "evidence-4-rotowire-a-bola"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

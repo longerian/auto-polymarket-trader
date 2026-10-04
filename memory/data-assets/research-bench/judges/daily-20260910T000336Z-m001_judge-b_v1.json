@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260910T000336Z-m001",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-bundesliga-com-club-page-forebet-standings",
+    "evidence-1-espn-match-stats-football-republic",
+    "evidence-3-footystats-union-berlin",
+    "evidence-5-fotmob-toffeeweb-injury-roundup"
+  ],
+  "rationale": "The research demonstrates adequate evidence quality and honest reasoning. Sources are reliable (official league standings, ESPN match stats, FootyStats aggregators, FotMob injury data) and internally consistent: standings (1 pt each), Schalke's 0 goals scored vs Union's home xG 2.30/1.39 all corroborate the home>draw>away ranking. The forecast (0.42/0.33/0.25) is coherently derived from Union's home attacking output tempered by defensive fragility and Schalke's validated low block (0-0 vs Bayern). Strengths: a substantive contrary_case (Schalke's shutout of Bayern, Union's 7 conceded, decimated backline, 67% historical draw rate) is stated rather than suppressed; limitations candidly flag 2-matchday samples, stale 2019-2022 H2H, and bilateral injuries; confidence is correctly marked low. Material evidence: standings baseline [0], Bayern shutout performance [1], Union home xG [3], injury/suspension list [5]. Evidence [2] (season preview) and [4] (H2H) are corroborative but non-material — [4]'s own reliability note correctly discounts its predictive value. No hindsight leakage, no fabricated certainty, ranking consistent with market. Minor deductions: single-game xG samples for both teams and no away-attack model for Schalke leave the draw/away split underdetermined, but this is disclosed. Clears review.",
+  "packet_digest": "sha256:6669252373e27b0d7162f5d9a4b439ee0e81f2a81d61b0b6219da07d42539177",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:da36ce23-113c-4328-a634-c6cb750a7648",
+    "run_id": "da36ce23-113c-4328-a634-c6cb750a7648",
+    "model": "glm-5.2"
+  }
+}

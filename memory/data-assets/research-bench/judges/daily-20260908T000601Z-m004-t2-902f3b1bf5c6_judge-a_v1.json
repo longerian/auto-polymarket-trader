@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260908T000601Z-m004-t2-902f3b1bf5c6",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:420cf18ff1d78ab8115de74cc945c0336e9f34e90337f081c6e0ea8796005c4e",
+  "label": "CLEAR",
+  "confidence": 0.86,
+  "material_evidence_ids": [
+    "evidence-0-get-french-football-news-citing-l-quipe",
+    "evidence-2-goal-com-champions-league-preview",
+    "evidence-3-sports-mole-match-guide",
+    "evidence-4-psg-official-club-match-page"
+  ],
+  "rationale": "Evidence quality is high and mutually corroborating: PSG team news comes from a dedicated French beat outlet citing L'Équipe (evidence-0), the away side's clean injury/suspension bill and poor domestic form from a major outlet preview (evidence-2), form/price cross-check from an independent data source (evidence-3), and a T-2 late-signal refresh against the official club page (evidence-4). All items are cutoff-compliant (latest published 17:00Z vs 17:10Z cutoff). Reasoning is sound and appropriately humble: the researcher correctly identifies no edge over a ~0.94-0.95 market price, declines to trade, and documents a contrary case (PSG's defensive wobble) plus limitations (predicted rather than official XIs). Ranking home > draw > away is consistent with the stated evidence and market alignment. No fabrication signals, no missing material checks (injuries, suspensions, venue, late rotation all covered). Only minor deduction: evidence-1 is an aggregator preview adding little independent value, and the conclusion rests partly on predicted lineups — neither rises above WATCH given the no-trade outcome.",
+  "packet_digest_field_note": "",
+  "packet_digest_final": "sha256:420cf18ff1d78ab8115de74cc945c0336e9f34e90337f081c6e0ea8796005c4e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:46d8cd2c-c2cc-4c1f-bacf-e1fa65d8ffb9",
+    "run_id": "46d8cd2c-c2cc-4c1f-bacf-e1fa65d8ffb9",
+    "model": "glm-5.2"
+  }
+}

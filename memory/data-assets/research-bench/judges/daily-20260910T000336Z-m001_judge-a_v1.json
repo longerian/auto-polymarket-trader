@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260910T000336Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:6669252373e27b0d7162f5d9a4b439ee0e81f2a81d61b0b6219da07d42539177",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-bundesliga-com-club-page-forebet-standings",
+    "evidence-1-espn-match-stats-football-republic",
+    "evidence-2-footystats-yahoo-sports-season-preview",
+    "evidence-3-footystats-union-berlin",
+    "evidence-4-forebet-h2h"
+  ],
+  "rationale": "The research is internally consistent, well-sourced, and epistemically honest. Evidence quality: standings/fixtures come from the official league site (high reliability); the Bayern 0-0 match analysis cites ESPN official match stats; FootyStats xG figures corroborate the qualitative claims. The forecast (home 0.42 / draw 0.33 / away 0.25) is coherent with the evidence: Union's genuine home attacking output (3 goals, 2.30 xG vs Frankfurt) supports home favoritism, while Schalke's elite low-block showing vs Bayern and the 67% H2H draw rate justify an elevated draw probability and a modest away tail. Reasoning adequacy is strong: confidence is correctly set to 'low', four specific limitations are disclosed (2-matchday sample, heavy bilateral injuries, stale H2H from 2019-2022, single-game xG), and a substantive contrary_case articulates the draw/Schalke scenario rather than dismissing it. Ranking (home > draw > away) matches the probability ordering and the declared market_consistency of 'aligned'. Minor deductions: the H2H draw-rate evidence has explicitly limited predictive value and Union's home xG rests on one game, so the numeric probabilities carry wider uncertainty than stated — but the packet acknowledges both weaknesses. No cherry-picking, no unsupported claims, no leakage beyond cutoff. CLEAR, with the caveat that small-sample fragility means the numeric probabilities should be treated as approximate.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:06c4b8de-4281-4118-b734-353e740100e0",
+    "run_id": "06c4b8de-4281-4118-b734-353e740100e0",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260910T000336Z-m004",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn-match-report",
+      "evidence-1-laliga-official-results-sevilla-fc-site",
+      "evidence-2-onefootball-citing-superdeporte-the-stats-zone-preview",
+      "evidence-3-the-stats-zone-match-preview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

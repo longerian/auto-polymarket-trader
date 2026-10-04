@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260908T000601Z-m004-t2-902f3b1bf5c6",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.86,
+  "material_evidence_ids": [
+    "evidence-0-get-french-football-news-citing-l-quipe",
+    "evidence-1-yahoo-sports-football-esports-staff-preview",
+    "evidence-2-goal-com-champions-league-preview",
+    "evidence-3-sports-mole-match-guide",
+    "evidence-4-psg-official-club-match-page"
+  ],
+  "rationale": "The research is well-sourced and internally consistent for a 'no-trade, market-aligned' conclusion. Evidence quality: (1) PSG lineup news from GFFN citing L'Équipe is a reliable beat source published T-3h, corroborated by an independent Yahoo predicted XI — two independent lineup signals agree on a near-full-strength PSG. (2) Slovan team news from Goal.com explicitly confirms no absences and poor domestic form (0-2 loss at DAC), honestly noting the away side's fitness rather than overstating it. (3) Sports Mole provides the quantitative cross-check (~94-95% home price), and the researcher correctly refrained from claiming an edge over a heavily priced favorite. (4) A T-2 missing-signals re-check against the official club page found no late material change — good process hygiene. Reasoning adequacy: the ranking home > draw > away matches both evidence and stated market price; limitations (lineups still predicted, PSG defensive wobble) are candidly disclosed; the contrary_case engages the genuine upset path (PSG's worst defensive run since 2005) rather than dismissing it, and correctly frames it as a tail. No circular reasoning, no cherry-picking, no reliance on post-cutoff information. Minor deductions: none of the sources are primary for Slovan's projected XI (Touré disclosed none, acknowledged), and evidence-1 is an aggregator preview — but both are appropriately weighted in the reliability notes. Decision to abstain (no edge at 0.94-0.95) is the epistemically sound call given the evidence. No veto triggers present.",
+  "packet_digest": "sha256:420cf18ff1d78ab8115de74cc945c0336e9f34e90337f081c6e0ea8796005c4e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:46483a8c-e060-4106-91dd-0fb7cfd05aae",
+    "run_id": "46483a8c-e060-4106-91dd-0fb7cfd05aae",
+    "model": "glm-5.2"
+  }
+}

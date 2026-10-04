@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260909T000505Z-m002-t2-02a09879e4b1",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-bookmaker-ratings",
+    "evidence-2-fakty-ictv-tsn-ua"
+  ],
+  "rationale": "研究质量整体良好。核心证据来自多个独立信源且相互交叉一致：(1) 近期战绩与联赛积分（PSV 13分/5轮、Shakhtar 12分/5轮）有俄语统计站点支持并与其他来源一致；(2) 两家独立乌克兰主流媒体给出几乎相同的主胜赔率（1.41-1.44，隐含概率≈65-70%），与 Polymarket 报价 0.65/0.66 对齐，market_consistency: aligned 的判断有据可依。排序 home > draw > away 与置信度 medium 的定级合理：理由链条明确指出 PSV 后防伤停与场场失球是降级为 medium 而非 high 的原因，limitations 与 contrary_case 部分诚实登记了伤停源间不一致、首发未公布、Shakhtar 新援成色未检验等不确定性，且明确说明 missing-signals 登记表场景（UEL 轮换）不适用于本场 UCL MD1，检查逻辑闭合。弱点（不构成 WATCH/VETO 级别）：evidence-3 历史交锋样本仅1场，自身也标注参考价值有限；evidence-4 天气/场地为非实质因素仅作记录；判断在相当程度上跟随博彩市场共识而非独立优势发现，但这与 medium 置信度和与市场对齐的表述一致，无过度声称。材料与契约一致（market_id 绑定、cutoff 时间、无事后信息），评分维度内无可指摘的重大缺陷。",
+  "packet_digest": "sha256:33c30eb0b7c6a69cd07cc8c709faa9285cf74ee2354964b36bc8c344323af1cf",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:ada237ed-c08f-4ba6-8226-071913d5ae1a",
+    "run_id": "ada237ed-c08f-4ba6-8226-071913d5ae1a",
+    "model": "glm-5.2"
+  }
+}

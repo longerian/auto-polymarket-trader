@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260910T000336Z-m004",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-report",
+    "evidence-1-laliga-official-results-sevilla-fc-site",
+    "evidence-2-onefootball-citing-superdeporte-the-stats-zone-preview",
+    "evidence-3-the-stats-zone-match-preview"
+  ],
+  "rationale": "The home-first ranking is well supported by the packet's evidence. Core form claims rest on a Tier-1 match report (ESPN, 0-5 Barcelona defeat; Valencia bottom with 1 point, 1 goal, -8 GD) and an official league source for Sevilla's 7 points from 4 — the two most reliable items in the packet. The availability asymmetry (Valencia: ~6 out + 3 doubtful vs Sevilla: 2 absent) is sourced from aggregated local beat reporting and preview-level team news, which is appropriately flagged as mutable 1-2 days pre-kickoff. Reasoning quality is good: the assessment explicitly counterweights the form gap against the pro-Valencia H2H (evidence-4, low predictive weight) and Sevilla's own home wobble, calibrating to home 0.55 rather than an overconfident number, and the draw-elevating low-block hypothesis (evidence-5) is treated as inference, not confirmed team news. Limitations are honest and specific (early-season sample noise, no xG model, injury-list volatility), and a genuine contrary case is articulated rather than strawmanned. Minor deductions: reliance on preview-tier sources for the pivotal injury asymmetry, and home edge leans heavily on Valencia's collapse rather than Sevilla's own home strength — hence WATCH-adjacent tail risk, but the medium-confidence calibration and honest limitation set keep this CLEAR. Evidence 4 and 5 are noted but not material to the ranking direction.",
+  "packet_digest": "sha256:ebb4378d767677d3663c9a58b16b85b933c04260fca11f4703ae76100197d89a",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:1e9c8a68-4c03-42f5-af1f-d1170b4ba10e",
+    "run_id": "1e9c8a68-4c03-42f5-af1f-d1170b4ba10e",
+    "model": "glm-5.2"
+  }
+}
