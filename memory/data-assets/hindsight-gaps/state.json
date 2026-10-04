@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-10-01T13:10:00Z",
-  "note": "2026-10-01 run: reconciled 4019529/4046404 (attributions promoted & consumed by 2026-09-30 run but left in pending by checkpoint miss) into analyzed; draining 9/20 batch backlog.",
+  "updated_at": "2026-10-04T13:07:00Z",
+  "note": "2026-10-04 run: drained 4312322/4312329/4319487 (batch of 3) — all three artifacts were already promoted 2026-10-02 by an earlier run but left pending (checkpoint miss, same pattern as 10/01 reconciliation); this run verified facts, consumed attributions, appended ledger rows. 4319487 = research_gap (1 missing-signal candidate). Remaining pending 5; diagnose shows 4319490/4319505/4319528 have repo staging awaiting promote, 4323343/4323357 not started.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -140,7 +140,7 @@
       "match": "Nice vs Le Mans",
       "date": "2026-09-05",
       "class": "execution_of_known_risk",
-      "note": "T24 pick home (medium). 1-1 (ESPN 401876470, beIN highlights, transfermarkt 4894923, The Athletic). Bourabaa 13' long-range rocket, Wahi equalizer (Nice first league goal), Mafouta hit post 86'; xG 1.05-1.27. Pre-match contrary_case explicitly scripted this exact scenario: Nice goal drought persisting -> low-scoring draw or smash-and-grab, away-or-draw majority; Le Mans scoring form flagged -> known risk landed; no missing signal."
+      "note": "T24 pick home (medium). 1-1 (ESPN 401876470, beIN highlights, transfermarkt 4895123, The Athletic). Bourabaa 13' long-range rocket, Wahi equalizer (Nice first league goal), Mafouta hit post 86'; xG 1.05-1.27. Pre-match contrary_case explicitly scripted this exact scenario: Nice goal drought persisting -> low-scoring draw or smash-and-grab, away-or-draw majority; Le Mans scoring form flagged -> known risk landed; no missing signal."
     },
     {
       "market_id": "3796631",
@@ -292,38 +292,47 @@
       "date": "2026-09-13",
       "class": "match_variance",
       "note": "promoted & consumed by 2026-09-30 run (k3 specialist); checkpoint reconciliation 2026-10-01"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "4312322",
       "match": "Fiorentina vs Napoli",
-      "date": "2026-09-20"
+      "date": "2026-09-20",
+      "class": "match_variance",
+      "note": "promoted 2026-10-02 (checkpoint miss); consumed 2026-10-04 run. 1-1: Gilmour 23' corner routine, Jimenez 51' deflected eq; Napoli ~70% poss but 1.45 xG/13 shots vs Fiorentina 17 shots; Allegri criticized finishing. Two variance events (set-piece + deflection); draw was research second-ranked (0.28); no missing signal."
     },
     {
       "market_id": "4312329",
       "match": "Frosinone vs Como",
-      "date": "2026-09-20"
+      "date": "2026-09-20",
+      "class": "match_variance",
+      "note": "promoted 2026-10-02 (checkpoint miss); consumed 2026-10-04 run. 2-0 home: Como fielded strongest XI (no rotation), dominated 68% poss / 1.69 xG vs 1.27 but lost to Palmisani 7 saves (Sofascore 10) + own profligacy; Calo 15'/Kvernadze 45+3' counters. Fabregas: 'first bad game in five months'. Classic keeper/finishing variance; no pre-match knowable signal."
     },
     {
       "market_id": "4319487",
       "match": "Nice vs Lille",
-      "date": "2026-09-20"
-    },
+      "date": "2026-09-20",
+      "class": "research_gap",
+      "note": "promoted 2026-10-02 (checkpoint miss); consumed 2026-10-04 run. 2-1 home: Nice first win of season; Diouf 7 saves; Pantaloni post-match cited intensity/engagement/aggressiveness previously lacking — pre-match Pantaloni presser (lepetitlillois 2026-09-19, before cutoff 2026-09-20T12:14:44Z) was a checkable signal not queried; 1 missing_signal_candidate (evidence_diff_class=未查) registered."
+    }
+  ],
+  "pending": [
     {
       "market_id": "4319490",
       "match": "Schalke 04 vs Elversberg",
-      "date": "2026-09-20"
+      "date": "2026-09-20",
+      "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; awaiting promote+consume next run"
     },
     {
       "market_id": "4319528",
       "match": "Fulham vs Manchester United",
-      "date": "2026-09-20"
+      "date": "2026-09-20",
+      "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; awaiting promote+consume next run"
     },
     {
       "market_id": "4319505",
       "match": "Paderborn vs Hoffenheim",
-      "date": "2026-09-20"
+      "date": "2026-09-20",
+      "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; awaiting promote+consume next run"
     },
     {
       "market_id": "4323343",
