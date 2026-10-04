@@ -1,6 +1,7 @@
 # V3-04V3c3b PREPARE effect-proof foundation
 
-Status: **Plan frozen; implementation pending**
+Status: **Implementation complete; Codex independent review PASS;
+required self-hosted CI pending**
 
 Date: 2026-10-03
 
@@ -780,3 +781,43 @@ None of these receives an implied API from this slice.
 - **Research Regime Promotion Gate:** unchanged. No production route,
   prompt, model, evaluator, research input, threshold, or forward
   cohort is activated.
+
+## 18. Codex review record
+
+Review PASS. Codex adversarially reviewed the V3-04V3c3b
+implementation head `97b8f87` after Claude Code corrected the one
+blocking finding from the first review round. Initial review found
+one blocking R1: reflective nested mutation of the committed
+manifest — a tampered manifest input `ref`, and equivalently deeper
+task/route/blind-packet/output fields — could still pass the private
+genuine-proof handoff, because the module-private capability
+snapshot shared the manifest object and the proof fingerprint
+covered the manifest only through its content address
+(id/fingerprint plus the work-plan digest). Claude Code corrected it
+by re-running
+`DailyReviewSidecarPrepareManifest.__post_init__` as the
+single-source canonical manifest invariant inside proof construction
+and private revalidation, without duplicating the manifest codec
+formula, with nested-manifest-mutation regression coverage and the
+fixed typed secret-safe rejection with suppressed cause and context.
+Codex independently reran the exact exploit against the corrected
+head; the tampered proof now rejects at the private handoff. The
+resulting code and test changes stay inside the authority boundary
+frozen above; no persistence, runtime, later-phase, production, or
+trading authority was added, and the sequence-2 proof-gated
+completion slice remains unimplemented.
+
+Local evidence recorded on implementation head `97b8f87`: the
+focused new suite plus the complete c1/c2a/c2b/c3a suites — 305
+passed; the package/product-control/repository guard modules — 154
+passed, 1 skipped; the explicit all-`test_v3*.py` selection — 4312
+passed, 10 skipped; the Windows-compatible characterization
+selection — 15 passed, 159 deselected; and changed-file Ruff plus
+`git diff --check` — clean. The native Windows full suite remains
+collection-blocked by four unchanged V2-era imports of `fcntl`
+(`test_promotion_decision`, `test_shadow_materializer`,
+`test_shadow_review_gaps`, `test_submit_proposal`); that is not a
+green full-suite result, and the Linux self-hosted full-suite check
+remains the authoritative pending gate. The required self-hosted PR
+checks (`focused-tests`, `v3-characterization`, `full-suite`) must
+be green on the exact reviewed head before merge.
