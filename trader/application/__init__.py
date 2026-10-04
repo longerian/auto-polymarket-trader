@@ -120,6 +120,28 @@ the c2a assembler at the start of its public operation and exported
 nowhere. The boundary is pre-cutover and performs no persistence,
 assembly, acceptance, checkpoint, proof, completion, SPAWN, or
 production effect.
+
+It also exposes the additive V3-04V3c3b read-only PREPARE
+effect-proof foundation in
+``trader.application.sidecar_prepare_effect_proof``: the frozen
+public proof-contract/replay-verifier version, fingerprint/id schema,
+and id-prefix constants, the closed
+``SidecarPrepareEffectVerifierIdentity``, the frozen
+``VerifySidecarPrepareEffectRequest``, the strict bounded
+``SidecarPrepareEffectEvidence`` bundle, the narrow read-only
+``SidecarPrepareEffectProofSource`` Protocol over the strict
+occurrence, committed C1 manifest-record tuple, and bounded evidence
+reads, the derived ``SidecarPrepareSourceEffectFact``, the genuine
+private-capability ``SidecarPrepareEffectProof``, the typed
+fixed-secret-safe ``SidecarPrepareEffectProofRejection``, and the one
+``SidecarPrepareEffectVerifier`` that replays the unchanged c3a
+producer and c2a assembler inside the verifier and proves the
+committed C1 manifest is their exact deterministic result over the
+bounded bundle. A proof asserts only that narrow replay-equivalence
+contract; it grants no sequence-2 completion, global-completeness
+(#260), fairness/capacity (#229), run-health, or production
+authority. The module-private genuine-proof validator for the future
+separately contracted completion slice is exported nowhere.
 """
 
 from trader.application.product_control_read import (
@@ -217,6 +239,21 @@ from trader.application.sidecar_prepare_assembler import (
     SidecarPrepareAssemblyResult,
     assemble_sidecar_prepare_manifest,
 )
+from trader.application.sidecar_prepare_effect_proof import (
+    SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION,
+    SIDECAR_PREPARE_EFFECT_PROOF_FINGERPRINT_SCHEMA,
+    SIDECAR_PREPARE_EFFECT_PROOF_ID_PREFIX,
+    SIDECAR_PREPARE_EFFECT_PROOF_ID_SCHEMA,
+    SIDECAR_PREPARE_REPLAY_VERIFIER_VERSION,
+    SidecarPrepareEffectEvidence,
+    SidecarPrepareEffectProof,
+    SidecarPrepareEffectProofRejection,
+    SidecarPrepareEffectProofSource,
+    SidecarPrepareEffectVerifier,
+    SidecarPrepareEffectVerifierIdentity,
+    SidecarPrepareSourceEffectFact,
+    VerifySidecarPrepareEffectRequest,
+)
 from trader.application.sidecar_prepare_fact_producer import (
     DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
     DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION,
@@ -260,6 +297,11 @@ __all__ = [
     "SIDECAR_INTENT_OPERATION_KEY_SCHEMA",
     "SIDECAR_PHASE_EFFECT_PROOF_CONTRACT_VERSION",
     "SIDECAR_PHASE_EFFECT_PROOF_ID_PREFIX",
+    "SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION",
+    "SIDECAR_PREPARE_EFFECT_PROOF_FINGERPRINT_SCHEMA",
+    "SIDECAR_PREPARE_EFFECT_PROOF_ID_PREFIX",
+    "SIDECAR_PREPARE_EFFECT_PROOF_ID_SCHEMA",
+    "SIDECAR_PREPARE_REPLAY_VERIFIER_VERSION",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "AssembleSidecarPrepareManifestRequest",
@@ -326,10 +368,18 @@ __all__ = [
     "SidecarPrepareAssemblyRejection",
     "SidecarPrepareAssemblyResult",
     "SidecarPrepareCommitUnknown",
+    "SidecarPrepareEffectEvidence",
+    "SidecarPrepareEffectProof",
+    "SidecarPrepareEffectProofRejection",
+    "SidecarPrepareEffectProofSource",
+    "SidecarPrepareEffectVerifier",
+    "SidecarPrepareEffectVerifierIdentity",
     "SidecarPrepareFactProductionRejection",
     "SidecarPreparePersistencePort",
     "SidecarPreparePersistenceService",
+    "SidecarPrepareSourceEffectFact",
     "VerifySidecarCollectEffectRequest",
+    "VerifySidecarPrepareEffectRequest",
     "assemble_sidecar_prepare_manifest",
     "produce_daily_review_prepare_facts",
 ]
