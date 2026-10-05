@@ -92,17 +92,20 @@ The frozen disposition vocabulary distinguishes a proven
 ``committed`` append or exact repository replay from a stale genuine
 proof (``proof_or_state_mismatch``), a prefix before the PREPARE
 INTENT (``not_at_prepare_intent``), an observed sequence-2+
-advancement (``already_advanced`` — a conflicting sequence-2 row or
-any prefix past 2 is advancement, never replay success), an
-advancement observed only by the one post-failure resolution read
-(``current_state_changed``), missing running ownership at the exact
+advancement (``already_advanced`` — a conflicting sequence-2 row and
+any prefix past 2 are advancement, never replay success, even when
+the exact minted record still occupies the old sequence-2 slot under
+a later chain head), an advancement observed only by the one
+post-failure resolution read (``current_state_changed``, under the
+same chain-head rule), missing running ownership at the exact
 prefix-1 cell (``running_ownership_required``), a terminal parent
 (``terminal_parent``), an unchanged prefix under a stale owner or
 crossed lease/deadline fence
 (``ownership_or_time_fence_rejected``, equality at either boundary
 rejects with no grace window), and every other changed current
 state. ``committed`` covers both a fresh append and a proven exact
-prefix-2 replay whose every canonical record semantic —
+prefix-2 replay — recognized only while the current chain ends at
+sequence 2 — whose every canonical record semantic —
 occurrence/parent, slot, predecessor pair, both keys, authorized
 attempt, occurrence time, and the complete three-entry evidence
 tuple — reconstructs the one minted command; it never claims which
@@ -114,10 +117,12 @@ checkpoint exactly for ``committed``; direct construction re-runs
 the genuine-proof handoff, binds the proof's exact occurrence id for
 every disposition, and proves the complete committed-record binding
 matrix together with the module-private committed-result capability
-bound to the complete result semantics, so a foreign occurrence,
+bound to the complete result semantics and to exactly that one
+result object, so a foreign occurrence,
 phase, record, slot, predecessor, proof, manifest, work plan,
-same-shape key, or evidence, or a copied, subclass, or duck-typed
-capability can never be attached to a committed result.
+same-shape key, or evidence, or a copied, cloned, replaced,
+subclass, or duck-typed capability can never be attached to a
+committed result.
 
 Invalid/fake input is a typed fixed-text rejection before any port
 call. Durable corruption and store unavailability propagate as their
@@ -231,6 +236,11 @@ _UNPROVEN_RECORD_TEXT = (
     "completion identity; no committed result is returned"
 )
 
+_RESULT_CAPABILITY_BIND_TEXT = (
+    "the committed-result capability is bound to exactly one committed "
+    "result; a copied or reused capability cannot mint a second result"
+)
+
 
 class SidecarPrepareCompletionDisposition(StrEnum):
     """Typed closed disposition of one completion invocation.
@@ -238,11 +248,13 @@ class SidecarPrepareCompletionDisposition(StrEnum):
     ``committed`` deliberately covers both a fresh append and a proven
     exact replay at prefix 2: the unchanged repository returns the
     same record for both and exposes no insert-versus-replay flag, so
-    the result proves the one exact minted completion exists at
-    sequence 2 instead of claiming which physical transaction
-    inserted it. Every other member is a zero-write outcome of the
-    current durable facts; a prefix past 2 or a conflicting sequence-2
-    row is always advancement, never replay success.
+    the result proves the one exact minted completion exists as the
+    current chain head at sequence 2 instead of claiming which
+    physical transaction inserted it. Every other member is a
+    zero-write outcome of the current durable facts; a conflicting
+    sequence-2 row and any prefix past 2 are always advancement,
+    never replay success — even when the exact minted record still
+    occupies the old sequence-2 slot under a later chain head.
     """
 
     COMMITTED = "committed"
@@ -345,17 +357,21 @@ class _ResultMint:
     fingerprint of that result's complete semantics — the occurrence
     binding, the proof identity, the committed disposition, the exact
     projection cell, and every semantic field of the exact minted
-    sequence-2 record — so a capability replayed against any other
-    result, record, key, slot, projection, or proof carries no
-    authority. It has no public constructor, factory, or export: the
-    class and its token are reachable only outside the supported
-    Python API, and like every authority boundary here this is not a
-    sandbox against reflection. The binding is immutable under
-    ordinary supported Python operations and never renders the
-    semantics it binds.
+    sequence-2 record — and, following the c3b verifier capability's
+    one-object bind discipline, to exactly that one original result
+    object: the one genuine construction performs the first and only
+    bind, revalidating that same original object is a no-op, and every
+    second exact-class clone, ``dataclasses.replace`` copy, shallow
+    copy, subclass, or duck type replaying the capability carries no
+    authority and rejects with the one fixed secret-safe bind text. It
+    has no public constructor, factory, or export: the class and its
+    token are reachable only outside the supported Python API, and
+    like every authority boundary here this is not a sandbox against
+    reflection. The binding is immutable under ordinary supported
+    Python operations and never renders the semantics it binds.
     """
 
-    __slots__ = ("_result_fingerprint",)
+    __slots__ = ("_result_fingerprint", "_result")
 
     def __init__(
         self,
@@ -369,11 +385,26 @@ class _ResultMint:
                 "completion service"
             )
         object.__setattr__(self, "_result_fingerprint", result_fingerprint)
+        object.__setattr__(self, "_result", None)
+
+    def _bind_result(self, result: SidecarPrepareCompletionResult) -> None:
+        """Claim this capability for exactly one genuine result object."""
+
+        bound = self._result
+        if bound is None:
+            object.__setattr__(self, "_result", result)
+        elif bound is not result:
+            _reject(_RESULT_CAPABILITY_BIND_TEXT)
 
     def proves(self, result_fingerprint: str) -> bool:
         """Whether this capability binds exactly this result semantics."""
 
         return self._result_fingerprint == result_fingerprint
+
+    def is_bound_to(self, result: object) -> bool:
+        """Whether this capability is claimed by exactly this object."""
+
+        return self._result is result
 
     def __setattr__(self, name: str, value: object) -> NoReturn:
         _reject("the committed-result capability is immutable")
@@ -396,20 +427,23 @@ class SidecarPrepareCompletionResult:
     persisted PREPARE operation key, the service-minted completion
     idempotency-key shape, and the fixed three-entry proof/manifest/
     work-plan evidence — and the module-private committed-result
-    capability bound to the complete result semantics, so a
-    same-shape foreign key, a swapped record, slot, projection, or
-    proof, a copied or duck-typed capability, or a bare direct
-    construction can never forge a committed result: the exact minted
-    completion identity is proven, not merely its shape. Every
-    disposition additionally binds the proof's exact occurrence id.
+    capability bound to the complete result semantics and to exactly
+    that one result object, so a same-shape foreign key, a swapped
+    record, slot, projection, or proof, a copied, cloned, replaced,
+    subclass, or duck-typed capability, or a bare direct construction
+    can never forge a committed result: the exact minted completion
+    identity is proven, not merely its shape. Every disposition
+    additionally binds the proof's exact occurrence id.
     The projection is the current cell for every zero-write
-    disposition and the original (or current, when the durable chain
-    already carried the completion) cell for ``committed``; direct
-    construction re-runs the genuine-proof handoff and the
-    projection/state matrix for the carried disposition. The service
-    additionally proves the request's authorized attempt/time
-    semantics on every record it returns. The capability is excluded
-    from ``repr``, equality, and hash.
+    disposition; a ``committed`` result carries exactly the prefix-1
+    completion-eligible cell of its own append or the exact prefix-2
+    replay cell — a later durable prefix is advancement and never
+    accompanies ``committed``. Direct construction re-runs the
+    genuine-proof handoff and the projection/state matrix for the
+    carried disposition. The service additionally proves the
+    request's authorized attempt/time semantics on every record it
+    returns. The capability is excluded from ``repr``, equality, and
+    hash.
     """
 
     occurrence_id: str
@@ -460,13 +494,17 @@ class SidecarPrepareCompletionResult:
                 "record"
             )
         projection = self.projection
-        if projection.checkpoint_count < _PREPARE_INTENT_SEQUENCE or (
-            projection.checkpoint_count == _PREPARE_INTENT_SEQUENCE
-            and not _is_completion_cell(projection)
+        if not (
+            projection.checkpoint_count == _PREPARE_COMPLETION_SEQUENCE
+            or (
+                projection.checkpoint_count == _PREPARE_INTENT_SEQUENCE
+                and _is_completion_cell(projection)
+            )
         ):
             _reject(
                 "the committed disposition requires the completion-eligible "
-                "cell or a later durable prefix"
+                "cell or the exact prefix-2 replay cell; a later durable "
+                "prefix is advancement and never accompanies committed"
             )
         if record.occurrence_id != proof.occurrence_id:
             _reject(
@@ -536,6 +574,13 @@ class SidecarPrepareCompletionResult:
                 "a committed result is minted only by the completion "
                 "service over proven durable facts"
             )
+        # The one-object bind, following the c3b verifier capability's
+        # discipline: the service-created original claims the capability
+        # exactly once, revalidating that same object is a no-op, and
+        # every second exact-class clone, ``dataclasses.replace`` copy,
+        # shallow copy, subclass, or duck type replaying it rejects with
+        # the fixed secret-safe bind text.
+        self._mint._bind_result(self)
 
     def _prove_zero_write_matrix(self) -> None:
         projection = self.projection
@@ -696,7 +741,17 @@ class SidecarPrepareCompletionService:
                 SidecarPrepareCompletionDisposition.PROOF_OR_STATE_MISMATCH,
                 occurrence,
             )
-        if len(checkpoints) >= _PREPARE_COMPLETION_SEQUENCE:
+        if len(checkpoints) > _PREPARE_COMPLETION_SEQUENCE:
+            # A prefix past 2 is advancement even when the exact minted
+            # record still occupies the old sequence-2 slot: the old
+            # slot is never treated as replay, and no record is minted
+            # or inspected for it.
+            return self._zero_write(
+                proof,
+                SidecarPrepareCompletionDisposition.ALREADY_ADVANCED,
+                occurrence,
+            )
+        if len(checkpoints) == _PREPARE_COMPLETION_SEQUENCE:
             minted = _mint_completion(occurrence, intent, proof)
             slot = checkpoints[_PREPARE_COMPLETION_SEQUENCE - 1]
             if _proves_minted_completion(slot, minted, request):
@@ -815,12 +870,13 @@ class SidecarPrepareCompletionService:
 
         The repository transaction already proved this invocation
         inserted nothing, so the current durable facts map to the typed
-        zero-write outcome: the exact minted record — when a concurrent
-        equal invocation committed it — proves ``committed``; a
-        sequence-2+ prefix the initial read did not observe is the
-        changed current state; an unchanged prefix-1 cell maps by the
-        parent status, so a stale owner or crossed lease/deadline is
-        the fence outcome, never a retry.
+        zero-write outcome: the exact minted record proves ``committed``
+        only while the current chain still ends at sequence 2; a
+        sequence-2+ prefix the initial read did not observe — including
+        a later advancement standing on top of the exact minted
+        sequence-2 record — is the changed current state; an unchanged
+        prefix-1 cell maps by the parent status, so a stale owner or
+        crossed lease/deadline is the fence outcome, never a retry.
         """
 
         current = self._resolve_current(proof)
@@ -844,7 +900,17 @@ class SidecarPrepareCompletionService:
                 SidecarPrepareCompletionDisposition.PROOF_OR_STATE_MISMATCH,
                 current,
             )
-        if len(checkpoints) >= _PREPARE_COMPLETION_SEQUENCE:
+        if len(checkpoints) > _PREPARE_COMPLETION_SEQUENCE:
+            # A prefix past 2 is advancement — the changed current
+            # state — even when the exact minted record still occupies
+            # the old sequence-2 slot: the old slot is never treated
+            # as replay.
+            return self._zero_write(
+                proof,
+                SidecarPrepareCompletionDisposition.CURRENT_STATE_CHANGED,
+                current,
+            )
+        if len(checkpoints) == _PREPARE_COMPLETION_SEQUENCE:
             slot = checkpoints[_PREPARE_COMPLETION_SEQUENCE - 1]
             if _proves_minted_completion(slot, minted, request):
                 return _committed_result(

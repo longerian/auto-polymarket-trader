@@ -23,6 +23,7 @@ runtime, V2, or production surface is touched.
 
 import ast
 import contextlib
+import copy
 import dataclasses
 import hashlib
 import json
@@ -87,6 +88,7 @@ from trader.jobs import (
 )
 from trader.persistence import CandidateStore
 from trader.persistence.errors import (
+    SidecarCheckpointConflict,
     SidecarCheckpointCorruption,
     SidecarCheckpointRejection,
     SidecarOccurrenceCorruption,
@@ -1146,16 +1148,52 @@ def test_repository_exact_replay_returns_the_one_record(tmp_path):
         assert port.append_calls == 0
         assert port.get_calls == 1
         assert len(_checkpoint_rows(tmp_path / name)) == 2
-        # The service-minted result remains construction-valid under
-        # exact replay.
-        assert SidecarPrepareCompletionResult(
-            occurrence_id="occ-dr-1",
-            proof=scene.proof,
-            disposition=COMMITTED,
-            projection=second.projection,
-            checkpoint=second.checkpoint,
-            _mint=second._mint,
+        # The service-minted results remain ordinary-validation-valid
+        # under exact replay: the one-object capability re-binds to its
+        # own original result as a no-op.
+        first.__post_init__()
+        second.__post_init__()
+
+
+def test_exact_completion_then_sequence3_is_already_advanced(tmp_path):
+    # The service's own exact sequence-2 completion (not a foreign
+    # fixture) followed by a sequence-3 SPAWN INTENT before a new
+    # initial invocation: prefix 3 is advancement even though the old
+    # slot still holds the exact minted record, and the old slot is
+    # never treated as replay.
+    name = "exact-then-seq3.db"
+    with _prepare_scene(tmp_path, name) as scene:
+        repository = scene.repository
+        first = SidecarPrepareCompletionService(
+            repository
+        ).complete_prepare(_request(scene.proof))
+        assert first.disposition is COMMITTED
+        completion_key = first.checkpoint.idempotency_key
+        head = repository.get("occ-dr-1").checkpoints[-1]
+        repository.append_checkpoint(
+            _repo_command(
+                SidecarPhase.SPAWN,
+                SidecarCheckpointKind.INTENT,
+                key="fx-k-3",
+                operation="fx-op-spawn",
+                predecessor=head.checkpoint_id,
+                evidence=_evidence("fx-3"),
+            )
         )
+        port = _HookPort(repository)
+        second = SidecarPrepareCompletionService(port).complete_prepare(
+            _request(scene.proof)
+        )
+        assert second.disposition is ALREADY_ADVANCED
+        assert second.checkpoint is None
+        assert second.projection.checkpoint_count == 3
+        assert port.get_calls == 1
+        assert port.append_calls == 0
+        rows = _checkpoint_rows(tmp_path / name)
+        assert len(rows) == 3
+        # The exact minted record still stands at slot 2 underneath the
+        # advancement — proving it is nevertheless not replay success.
+        assert rows[1][3] == completion_key
 
 
 # -- 2. fake proofs reject before any port call ---------------------------------
@@ -1974,6 +2012,73 @@ def test_foreign_completion_and_spawn_intent_between_read_and_append(tmp_path):
             rival.close()
 
 
+class _EqualRivalThenConflictPort(_HookPort):
+    """An equal concurrent completion plus sequence 3 land before the
+    service's own append reports a typed proved-no-write conflict.
+
+    The rival connection commits the service's exact captured command
+    (the identical deterministic completion identity — the equal
+    concurrent invocation) and then advances the chain head with a
+    sequence-3 SPAWN INTENT; the service's append then reports the
+    typed conflict.
+    """
+
+    def __init__(self, repository, tmp_path, name: str) -> None:
+        super().__init__(repository)
+        self._tmp_path = tmp_path
+        self._name = name
+
+    def append_checkpoint(self, command: SidecarCheckpointCommand):
+        self.append_calls += 1
+        self.commands.append(command)
+        rival = _open(self._tmp_path, self._name)
+        try:
+            repo = rival.sidecar_repository()
+            repo.append_checkpoint(command)
+            head = repo.get("occ-dr-1").checkpoints[-1]
+            repo.append_checkpoint(
+                _repo_command(
+                    SidecarPhase.SPAWN,
+                    SidecarCheckpointKind.INTENT,
+                    key="rival-spawn-key",
+                    operation="rival-op-spawn",
+                    predecessor=head.checkpoint_id,
+                    evidence=_evidence("rival-spawn"),
+                )
+            )
+        finally:
+            rival.close()
+        raise SidecarCheckpointConflict("injected typed conflict")
+
+
+def test_equal_concurrent_command_and_sequence3_is_changed_state(tmp_path):
+    # An equal concurrent command (the exact minted identity) plus a
+    # sequence-3 SPAWN INTENT land between the strict read and a typed
+    # proved-no-write conflict: slot 2 holds this very invocation's
+    # exact record, yet the advancement means the outcome can never be
+    # committed — it is the changed current state.
+    name = "toctou-equal-advance.db"
+    with _prepare_scene(tmp_path, name) as scene:
+        repository = scene.repository
+        port = _EqualRivalThenConflictPort(repository, tmp_path, name)
+        result = SidecarPrepareCompletionService(port).complete_prepare(
+            _request(scene.proof)
+        )
+        assert result.disposition is STATE_CHANGED
+        assert result.checkpoint is None
+        assert result.projection.checkpoint_count == 3
+        assert result.projection.parent_status is JobStatus.RUNNING
+        assert port.append_calls == 1
+        assert port.get_calls == 2
+        rows = _checkpoint_rows(tmp_path / name)
+        assert len(rows) == 3
+        # Slot 2 is the service's own exact minted completion row —
+        # standing under the later advancement — and the sequence-3
+        # row is the rival's SPAWN INTENT.
+        assert rows[1][3] == port.commands[0].idempotency_key
+        assert rows[2][1:4] == ("spawn", "intent", "rival-spawn-key")
+
+
 def test_parent_fails_between_read_and_append_reports_terminal(tmp_path):
     name = "toctou-fail.db"
     with _prepare_scene(tmp_path, name) as scene:
@@ -2046,16 +2151,9 @@ def test_unknown_commit_outcome_resolves_to_the_proven_record(tmp_path):
         assert port.append_calls == 1
         assert port.get_calls == 2
         assert len(_checkpoint_rows(tmp_path / name)) == 2
-        # The service-minted result remains construction-valid under
-        # commit-uncertainty resolution.
-        assert SidecarPrepareCompletionResult(
-            occurrence_id="occ-dr-1",
-            proof=scene.proof,
-            disposition=COMMITTED,
-            projection=result.projection,
-            checkpoint=result.checkpoint,
-            _mint=result._mint,
-        )
+        # The service-minted result remains ordinary-validation-valid
+        # under commit-uncertainty resolution.
+        result.__post_init__()
 
 
 def test_uncertain_commit_then_later_sequence3_stays_commit_unknown(tmp_path):
@@ -2721,8 +2819,9 @@ def test_fixed_failure_texts_are_frozen_secret_safe_categories():
         _ABSENT_TEXT,
         completion_module._UNPROVEN_RECORD_TEXT,
         SidecarPrepareCompletionCommitUnknown.COMMIT_UNKNOWN_TEXT,
+        completion_module._RESULT_CAPABILITY_BIND_TEXT,
     }
-    assert len(frozen) == 3
+    assert len(frozen) == 4
     for text in frozen:
         assert text == text.strip()
         assert "{" not in text and "}" not in text
@@ -2828,31 +2927,26 @@ def test_result_direct_construction_committed_matrix(tmp_path):
         record = result.checkpoint
         assert result.disposition is COMMITTED
 
-        # The service-minted capability proves the exact semantics, so
-        # the identical committed pair reconstructs on the original
-        # cell — and on the current post-append projection with the
-        # repeated call's own cell-bound capability.
-        assert SidecarPrepareCompletionResult(
-            occurrence_id="occ-dr-1",
-            proof=scene.proof,
-            disposition=COMMITTED,
-            projection=eligible,
-            checkpoint=record,
-            _mint=result._mint,
-        )
+        # The service-minted capability proves the exact semantics and
+        # is one-object bound, so each original result keeps
+        # revalidating as a no-op while any reconstruction carrying the
+        # copied capability rejects (proved further below).
+        result.__post_init__()
         repeated = SidecarPrepareCompletionService(
             repository
         ).complete_prepare(_request(scene.proof))
         assert repeated.disposition is COMMITTED
         assert repeated.projection.checkpoint_count == 2
-        assert SidecarPrepareCompletionResult(
-            occurrence_id="occ-dr-1",
-            proof=scene.proof,
-            disposition=COMMITTED,
-            projection=repeated.projection,
-            checkpoint=record,
-            _mint=repeated._mint,
-        )
+        repeated.__post_init__()
+        with pytest.raises(ValueError, match="bound to exactly one"):
+            SidecarPrepareCompletionResult(
+                occurrence_id="occ-dr-1",
+                proof=scene.proof,
+                disposition=COMMITTED,
+                projection=eligible,
+                checkpoint=record,
+                _mint=result._mint,
+            )
 
         # Forgery matrix: every mismatch rejects with fixed text.
         for kwargs, message in (
@@ -2910,6 +3004,35 @@ def test_result_direct_construction_committed_matrix(tmp_path):
         ):
             with pytest.raises(ValueError, match=message):
                 SidecarPrepareCompletionResult(**kwargs)
+
+        # A later durable prefix is advancement and never accompanies
+        # committed: after a sequence-3 append, even the original
+        # result's own capability cannot carry the advanced cell.
+        repository.append_checkpoint(
+            _repo_command(
+                SidecarPhase.SPAWN,
+                SidecarCheckpointKind.INTENT,
+                key="fx-k-3",
+                operation="fx-op-spawn",
+                predecessor=repository.get("occ-dr-1")
+                .checkpoints[-1]
+                .checkpoint_id,
+                evidence=_evidence("fx-3"),
+            )
+        )
+        advanced = _projection_for(scene.store)
+        assert advanced.checkpoint_count == 3
+        with pytest.raises(
+            ValueError, match="never accompanies committed"
+        ):
+            SidecarPrepareCompletionResult(
+                occurrence_id="occ-dr-1",
+                proof=scene.proof,
+                disposition=COMMITTED,
+                projection=advanced,
+                checkpoint=record,
+                _mint=result._mint,
+            )
 
 
 def test_result_committed_rejects_foreign_proof_and_earlier_cell(tmp_path):
@@ -3072,6 +3195,11 @@ def test_committed_result_capability_rejects_copy_subclass_and_duck(
                 checkpoint=record,
             )
         )
+        # The capability is one-object bound to exactly the original
+        # service-minted result.
+        assert result._mint.is_bound_to(result)
+        assert not result._mint.is_bound_to(object())
+        assert not result._mint.is_bound_to(SimpleNamespace())
         for bad_mint in (
             None,
             object(),
@@ -3133,6 +3261,55 @@ def test_committed_result_capability_rejects_copy_subclass_and_duck(
                         checkpoint=second_result.checkpoint,
                         _mint=mint,
                     )
+
+
+def test_committed_result_rejects_clone_replace_and_copies(tmp_path):
+    # The one-object capability bind: only the service-created original
+    # validates; every second exact-class object replaying the same
+    # capability rejects with the one fixed secret-safe bind text.
+    with _prepare_scene(tmp_path, "forge-clone.db") as scene:
+        repository = scene.repository
+        result = SidecarPrepareCompletionService(
+            repository
+        ).complete_prepare(_request(scene.proof))
+        assert result.disposition is COMMITTED
+
+        # An exact-field direct clone replaying the original capability.
+        with pytest.raises(ValueError) as excinfo:
+            SidecarPrepareCompletionResult(
+                occurrence_id=result.occurrence_id,
+                proof=result.proof,
+                disposition=result.disposition,
+                projection=result.projection,
+                checkpoint=result.checkpoint,
+                _mint=result._mint,
+            )
+        assert (
+            str(excinfo.value)
+            == completion_module._RESULT_CAPABILITY_BIND_TEXT
+        )
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__suppress_context__ is True
+
+        # dataclasses.replace re-runs construction with the copied
+        # capability and rejects identically.
+        with pytest.raises(ValueError, match="bound to exactly one"):
+            dataclasses.replace(result)
+
+        # A shallow copy bypasses construction but can never validate:
+        # the capability stays bound to the one original object.
+        shallow = copy.copy(result)
+        assert shallow == result
+        with pytest.raises(ValueError, match="bound to exactly one"):
+            shallow.__post_init__()
+
+        # A deep copy refuses at the non-serializable capability.
+        with pytest.raises(ValueError, match="not serializable"):
+            copy.deepcopy(result)
+
+        # The one original keeps validating after every attack.
+        result.__post_init__()
+        assert result._mint.is_bound_to(result)
 
 
 def test_zero_write_result_binds_the_proof_occurrence(tmp_path):
