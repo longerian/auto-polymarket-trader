@@ -27,6 +27,7 @@ import copy
 import dataclasses
 import hashlib
 import json
+import pickle
 import sqlite3
 import threading
 from dataclasses import FrozenInstanceError
@@ -2820,8 +2821,10 @@ def test_fixed_failure_texts_are_frozen_secret_safe_categories():
         completion_module._UNPROVEN_RECORD_TEXT,
         SidecarPrepareCompletionCommitUnknown.COMMIT_UNKNOWN_TEXT,
         completion_module._RESULT_CAPABILITY_BIND_TEXT,
+        completion_module._RESULT_COPY_FORBIDDEN_TEXT,
+        completion_module._RESULT_NOT_SERIALIZABLE_TEXT,
     }
-    assert len(frozen) == 4
+    assert len(frozen) == 6
     for text in frozen:
         assert text == text.strip()
         assert "{" not in text and "}" not in text
@@ -3264,9 +3267,11 @@ def test_committed_result_capability_rejects_copy_subclass_and_duck(
 
 
 def test_committed_result_rejects_clone_replace_and_copies(tmp_path):
-    # The one-object capability bind: only the service-created original
-    # validates; every second exact-class object replaying the same
-    # capability rejects with the one fixed secret-safe bind text.
+    # The one-object capability bind plus the immediate copy and
+    # serialization boundaries: only the service-created original
+    # validates, and no second committed result can ever exist as an
+    # object — not via construction, replace, shallow copy, deep copy,
+    # or pickle/reduce-style reconstruction.
     with _prepare_scene(tmp_path, "forge-clone.db") as scene:
         repository = scene.repository
         result = SidecarPrepareCompletionService(
@@ -3296,16 +3301,53 @@ def test_committed_result_rejects_clone_replace_and_copies(tmp_path):
         with pytest.raises(ValueError, match="bound to exactly one"):
             dataclasses.replace(result)
 
-        # A shallow copy bypasses construction but can never validate:
-        # the capability stays bound to the one original object.
-        shallow = copy.copy(result)
-        assert shallow == result
-        with pytest.raises(ValueError, match="bound to exactly one"):
-            shallow.__post_init__()
+        # Shallow and deep copies of the committed result reject
+        # immediately — before any second authority-bearing object
+        # exists, never only at a later optional revalidation.
+        for copier in (copy.copy, copy.deepcopy):
+            with pytest.raises(ValueError) as copy_exc:
+                copier(result)
+            assert (
+                str(copy_exc.value)
+                == completion_module._RESULT_COPY_FORBIDDEN_TEXT
+            )
+            assert copy_exc.value.__cause__ is None
+            assert copy_exc.value.__suppress_context__ is True
 
-        # A deep copy refuses at the non-serializable capability.
-        with pytest.raises(ValueError, match="not serializable"):
-            copy.deepcopy(result)
+        # Pickle/reduce-style reconstruction rejects immediately.
+        for reducer in (
+            pickle.dumps,
+            lambda value: pickle.dumps(value, protocol=2),
+            lambda value: value.__reduce__(),
+        ):
+            with pytest.raises(ValueError) as reduce_exc:
+                reducer(result)
+            assert (
+                str(reduce_exc.value)
+                == completion_module._RESULT_NOT_SERIALIZABLE_TEXT
+            )
+
+        # The capability itself refuses copying just the same.
+        for copier in (copy.copy, copy.deepcopy):
+            with pytest.raises(ValueError, match="not serializable"):
+                copier(result._mint)
+
+        # Harmless zero-write results stay freely copyable: they carry
+        # no checkpoint, capability, or authority.
+        eligible = _projection_for(scene.store)
+        zero_write = SidecarPrepareCompletionResult(
+            occurrence_id="occ-dr-1",
+            proof=scene.proof,
+            disposition=MISMATCH,
+            projection=eligible,
+            checkpoint=None,
+        )
+        for copier in (copy.copy, copy.deepcopy):
+            copied = copier(zero_write)
+            assert copied is not zero_write
+            assert copied == zero_write
+            assert copied._mint is None
+            copied.__post_init__()
 
         # The one original keeps validating after every attack.
         result.__post_init__()

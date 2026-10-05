@@ -122,7 +122,11 @@ result object, so a foreign occurrence,
 phase, record, slot, predecessor, proof, manifest, work plan,
 same-shape key, or evidence, or a copied, cloned, replaced,
 subclass, or duck-typed capability can never be attached to a
-committed result.
+committed result — and a committed result is one single
+service-minted object whose shallow copy, deep copy, and
+reduce-style serialization reject immediately with fixed
+secret-safe text, while harmless zero-write results stay freely
+copyable.
 
 Invalid/fake input is a typed fixed-text rejection before any port
 call. Durable corruption and store unavailability propagate as their
@@ -162,6 +166,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass, field
+from dataclasses import replace as dataclass_replace
 from datetime import datetime, timedelta, timezone
 from enum import StrEnum
 from typing import NoReturn, Protocol
@@ -239,6 +244,16 @@ _UNPROVEN_RECORD_TEXT = (
 _RESULT_CAPABILITY_BIND_TEXT = (
     "the committed-result capability is bound to exactly one committed "
     "result; a copied or reused capability cannot mint a second result"
+)
+
+_RESULT_COPY_FORBIDDEN_TEXT = (
+    "a committed result is one single service-minted object; no shallow "
+    "copy or deep copy can produce a second one"
+)
+
+_RESULT_NOT_SERIALIZABLE_TEXT = (
+    "the completion result is not serializable; a committed result "
+    "cannot be reconstructed as a second object"
 )
 
 
@@ -443,7 +458,12 @@ class SidecarPrepareCompletionResult:
     carried disposition. The service additionally proves the
     request's authorized attempt/time semantics on every record it
     returns. The capability is excluded from ``repr``, equality, and
-    hash.
+    hash. A committed result is one single service-minted object:
+    shallow copy, deep copy, and reduce-style serialization of it
+    reject immediately with fixed secret-safe text — only the
+    constructor invariants plus the one-object capability bind decide
+    authority, never an optional later revalidation — while harmless
+    zero-write results stay freely copyable.
     """
 
     occurrence_id: str
@@ -640,6 +660,39 @@ class SidecarPrepareCompletionResult:
         # proof_or_state_mismatch: a genuine proof that does not equal
         # the durable binding can disagree with any current projection
         # cell, so the mismatch disposition carries no narrower matrix.
+
+    def __copy__(self) -> SidecarPrepareCompletionResult:
+        """One immediate shallow-copy boundary on committed authority.
+
+        A committed result is one single service-minted object: copying
+        it rejects right here with fixed secret-safe text, before any
+        second authority-bearing object can exist — never only at a
+        later optional revalidation. A zero-write result carries no
+        checkpoint, capability, or authority, so copying it stays the
+        harmless immutable-value behavior.
+        """
+
+        if self.disposition is SidecarPrepareCompletionDisposition.COMMITTED:
+            _reject(_RESULT_COPY_FORBIDDEN_TEXT)
+        return dataclass_replace(self)
+
+    def __deepcopy__(self, memo) -> SidecarPrepareCompletionResult:
+        """One immediate deep-copy boundary on committed authority."""
+
+        if self.disposition is SidecarPrepareCompletionDisposition.COMMITTED:
+            _reject(_RESULT_COPY_FORBIDDEN_TEXT)
+        return dataclass_replace(self)
+
+    def __reduce__(self) -> NoReturn:
+        """One immediate serialization/reduction boundary.
+
+        No pickle/reduce-style reconstruction of the result value
+        exists: a committed result must never reappear as a second
+        object through any serialization path, and no consumer of
+        this boundary serializes results.
+        """
+
+        _reject(_RESULT_NOT_SERIALIZABLE_TEXT)
 
 
 class SidecarPrepareCompletionPort(Protocol):
