@@ -1,6 +1,6 @@
 # V3-04V3c3c proof-gated PREPARE COMPLETED checkpoint append
 
-Status: **Plan frozen; implementation pending**
+Status: **Implemented; Codex independent review PASS**
 
 Date: 2026-10-05
 
@@ -486,6 +486,58 @@ execute that boundary and grants it no implied API or authority.
 
 ## 16. Codex review record
 
-Pending implementation. This section may be updated only with factual
-implementation commits, findings/corrections, exact reviewed head, local
-validation, and final Codex PASS evidence.
+Codex independently reviewed the exact implementation head
+`5bbf323892747f409f49fb349b3a5a17522cff18` after two correction rounds and
+records **REVIEW PASS**.
+
+The initial Claude Code implementation was committed as
+`dd5b2474532dea2b2ca1ee93193d525d319dd9e0`. R1 found two blocking defects:
+
+1. the initial and post-rejection replay paths inspected the old sequence-2
+   slot under prefixes greater than 2 and could return `committed`, violating
+   the frozen later-advancement ruling; and
+2. the committed-result capability was bound only to equal semantics, so an
+   exact-class clone or `dataclasses.replace` value could reuse the original
+   capability and masquerade as a second committed result.
+
+Claude Code corrected R1 in
+`ced8d197c7512bbbbd86818bd68842418ddd91dc`: committed replay now requires the
+chain to end at sequence 2 in the initial, proved-no-write, result-matrix, and
+commit-unknown paths; prefix 3+ maps only to the specified advancement outcome;
+and the result capability gained a c3b-style one-object bind. New tests prove
+that the service's own exact sequence-2 record followed by sequence-3 SPAWN
+intent is never replay success, including when an equal concurrent command and
+sequence 3 land before a typed conflict.
+
+R2 then found that `copy.copy()` could bypass dataclass construction and create
+a second committed result carrying the original bound capability; optional
+manual revalidation was insufficient. Claude Code corrected R2 in the reviewed
+head `5bbf323892747f409f49fb349b3a5a17522cff18`: committed-result shallow/deep
+copy and reduce/pickle reconstruction now reject immediately with fixed
+secret-safe errors, capability copying rejects, and harmless zero-write values
+remain copyable. Direct clone, replacement, copied capability, shallow/deep
+copy, pickle, replay-after-advancement, concurrent advancement, and original
+object revalidation regressions cover the repaired boundaries.
+
+The reviewed implementation stays inside the approved surface: one new
+application service and focused test module, additive package exports, and
+narrow package/Product-Control/repository guard recognition. V3-04V1 and
+c1/c2a/c2b/c3a/c3b remain unchanged. There is no schema/migration, sequence-3
+SPAWN issuance, task spawn, Agent/backend/runtime composition, Product Control,
+Prefect, scheduler, CLI/API/Web/UI, V2, production data/IO, #260 completeness,
+#229 fairness/capacity, strategy, research-regime, risk, approval, execution,
+settlement, or trading authority.
+
+Claude Code's exact-head local evidence: focused c3c suite 82 passed; affected
+c1/c2a/c2b/c3a/c3b/COLLECT/issuance/sidecar/Product-Control/packaging suites 804
+passed, 1 skipped; all `test_v3*.py` 4,394 passed, 10 skipped;
+Windows-compatible characterization 15 passed, 6,866 deselected; fixture-only
+Agent smoke 5/5; changed-file Ruff and `git diff --check` clean. Its earlier
+full-suite run reported 6,846 passed, 15 skipped, with 17 Windows-environment
+failures reproduced identically on the unmodified plan baseline; the known four
+Unix-only `fcntl` collection errors also remain pre-existing. Codex independently
+reran the c3c/c3b/COLLECT suites (202 passed), the complete c1/c2a/c2b/c3a
+suites (260 passed), changed-file Ruff, and `git diff --check`; all passed.
+
+The required self-hosted `focused-tests`, `v3-characterization`, and
+`full-suite` checks must still be green on the final PR head before merge.
