@@ -2167,8 +2167,9 @@ def test_package_imports_exactly_the_declared_application_modules():
     # V3-04V3c2a the additive pure deterministic prepare assembler
     # module, V3-04V3c2b the additive prepare persistence application
     # module, V3-04V3c3a the additive validated prepare fact
-    # producer module, and V3-04V3c3b the additive read-only prepare
-    # effect-proof module to the two V3-04A/04B package modules.
+    # producer module, V3-04V3c3b the additive read-only prepare
+    # effect-proof module, and V3-04V3c3c the additive proof-gated
+    # prepare completion module to the two V3-04A/04B package modules.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
@@ -2176,6 +2177,7 @@ def test_package_imports_exactly_the_declared_application_modules():
         "trader.application.sidecar_collect_effect_proof",
         "trader.application.sidecar_intent_issuance",
         "trader.application.sidecar_prepare_assembler",
+        "trader.application.sidecar_prepare_completion",
         "trader.application.sidecar_prepare_effect_proof",
         "trader.application.sidecar_prepare_fact_producer",
         "trader.application.sidecar_prepare_persistence",
