@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-10-04T13:07:00Z",
-  "note": "2026-10-04 run: drained 4312322/4312329/4319487 (batch of 3) — all three artifacts were already promoted 2026-10-02 by an earlier run but left pending (checkpoint miss, same pattern as 10/01 reconciliation); this run verified facts, consumed attributions, appended ledger rows. 4319487 = research_gap (1 missing-signal candidate). Remaining pending 5; diagnose shows 4319490/4319505/4319528 have repo staging awaiting promote, 4323343/4323357 not started.",
+  "updated_at": "2026-10-05T13:10:00Z",
+  "note": "2026-10-05 run: attempted promote of 3 repo-staged markets (4319490/4319505/4319528); all failed deterministic validation (post_match_evidence[0] missing post_match_claim, exit 4); ledger rows appended (completed_invalid/staging_schema_invalid); all 5 markets remain pending. 4323343/4323357 untouched (batch cap 3).",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -320,7 +320,7 @@
       "market_id": "4319490",
       "match": "Schalke 04 vs Elversberg",
       "date": "2026-09-20",
-      "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; awaiting promote+consume next run"
+      "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; 2026-10-05 run promote attempt FAILED validation (post_match_evidence[0] missing post_match_claim, exit 4); staging left in place, needs specialist re-dispatch or manual discard decision"
     },
     {
       "market_id": "4319528",
