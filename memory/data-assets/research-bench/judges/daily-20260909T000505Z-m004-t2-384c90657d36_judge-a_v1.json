@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260909T000505Z-m004-t2-384c90657d36",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:3bab18d72a93b81ab875165bd764f2e6c35cfb9355f951629a80ecd131328fda",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-bulinews",
+    "evidence-1-yahoo-sports",
+    "evidence-2-sports-mole",
+    "evidence-3-fotmob",
+    "evidence-4-wettbasis"
+  ],
+  "rationale": "研究质量高：五条证据来自四家以上相互独立的出版方（德语区专业媒体 bulinews、门户聚合 Yahoo Sports、英国赛前面板 Sports Mole、独立数据源 FotMob、德语博彩分析 Wettbasis），核心事实（Bayern 轮换留力、Musiala 复出无限制、Bodø/Glimt 5-6 名主力伤缺且中卫组合拼凑）在多源间交叉一致，伤停与预测首发还与 UEFA 官方德语版印证。推理链条完整：阵容边际差（主队近全勤 vs 客队防线拼凑）+ 历史对挪威球队主场全胜 + 本赛季状态，合理支撑 home > draw > away 的排序，且与市场定价方向一致（market_consistency: aligned），无追价或反向操作的嫌疑。研究者诚实地列出了 T-2 阶段首发未官宣的局限、天气不构成影响的无源性说明，以及反方论据（对沙尔克 0-0 暴露破密集防守乏力、近 4 场 3 失球、Glimt 不败势头与客场进球能力），contrary_case 处理得当而非选择性忽略。所有证据 supports 方向一致均为 home，无削弱主结论的矛盾证据被隐瞒的迹象。veto_reasons 为空且无可触发否决的红旗（无单一来源依赖、无循环引用、无结果泄漏表述）。置信度 high 与证据强度匹配。保留 0.15 不确定性来自：博彩来源（evidence-4）历史数据辅助性质、预测首发尚未官方确认，以及足球单场固有方差——但均不足以降至 WATCH。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e5b1e25a-d7dc-4d30-919f-1390e749a5c7",
+    "run_id": "e5b1e25a-d7dc-4d30-919f-1390e749a5c7",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260911T000548Z-m011",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:5d560654196270fdf24e89691216daff05bfabcc705e8ffe6f0c649eb354bba9",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-3-sports-mole-preview",
+    "evidence-5-sports-mole-preview"
+  ],
+  "rationale": "The reasoning structure is sound: a market-blind 1X2 forecast with explicit probabilities (0.66/0.21/0.13), a coherent ranking, a substantive contrary_case engaging the draw/away tails, and unusually candid limitations (conflicting Fulham form data, unconfirmed lineups, no xG-per-player data). Both evidence items are material: the away-absentee item supports the home bucket and the Anfield three-match draw streak directly justifies the elevated 0.21 draw probability, so both IDs are flagged. However, quality concerns warrant WATCH rather than CLEAR: (1) single-source dependence — both items come from the same Sports Mole preview with no corroborating source and null reliability_notes; (2) the forecast's headline framing (Fulham '2-3 home losses to Chelsea and Palace', '-3 GD from 3', Isak form, Ekitike/Bradley claims) is asserted in summary/contrary_case without attached evidence items or citations, so much of the probability mass rests on unverified narrative; (3) the packet itself admits the Fulham form read may be off by one result, meaning a key input is acknowledged as uncertain yet still drives the ranking. No veto grounds: no internal contradiction between ranking and evidence, no fabrication indicators, and limitations honestly disclose gaps. Confidence in the WATCH label is moderate — the core directional call (home favorite) is well-supported by conventional reasoning, but the evidentiary base is too thin and self-admittedly noisy for CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e439b2a3-8ff8-4734-b956-d1fb68a95329",
+    "run_id": "e439b2a3-8ff8-4734-b956-d1fb68a95329",
+    "model": "glm-5.2"
+  }
+}

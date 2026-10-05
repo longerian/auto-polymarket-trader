@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260909T000505Z-m005-t2-a29cfc887790",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:be8e7c4f8abeaf8eb2b1d95e21c6ddab078061186dba0cc28a2ddcf2a3364950",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-manchester-evening-news",
+    "evidence-1-sports-mole",
+    "evidence-2-yahoo-sport-football-faithful",
+    "evidence-3-al-jazeera-afp",
+    "evidence-4-sportytrader",
+    "evidence-5-last-word-on-football"
+  ],
+  "rationale": "评审基于证据质量、来源可靠性与推理充分性（截止时间前材料）。(1) 来源质量：六条证据覆盖当地权威媒体（MEN，赛前一日训练报道）、专业伤停栏目（Sports Mole，与MEN交叉一致）、通讯社一手发布会实录（Al Jazeera/AFP）、两家独立预览/数据站点，来源多元且独立，伤停信息两源交叉验证，无明显单一来源依赖。(2) 时效性：全部证据发布于2026-09-09至09-10，均在截止时间（09-10T17:12Z）之前，无未来信息泄漏迹象。(3) 推理质量：排序 home > draw > away 与市场定价一致且有独立论据支撑（阵容深度差、预计首发仍强、主帅公开争胜表态、博彩隐含概率≈0.90与市场报价吻合）；contrary_case 完整列出反向论据（曼联零封全无、德比前轮换动机、Sabah 六连胜）并被纳入置信度权衡而非忽略；limitations 诚实披露首发名单未公布、轮换幅度残余不确定性等，未发现过度自信的硬伤。(4) market-blind 合规：研究未引用市场结果或比分，仅以赔率作交叉一致性校验，属允许用法。结论 home≈0.90 场景下证据链完整、反向情形已被合理定价考量。未发现违约、泄密或逻辑断裂，判 CLEAR。置信度不设满值的原因：官方首发截止时未公布，轮换幅度存在残余不确定性（研究自身亦如实披露）。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:4401333c-699d-4caf-b263-2dd04df782d5",
+    "run_id": "4401333c-699d-4caf-b263-2dd04df782d5",
+    "model": "glm-5.2"
+  }
+}

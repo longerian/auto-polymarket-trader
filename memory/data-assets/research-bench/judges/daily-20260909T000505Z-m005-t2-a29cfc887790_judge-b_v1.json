@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260909T000505Z-m005-t2-a29cfc887790",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:be8e7c4f8abeaf8eb2b1d95e21c6ddab078061186dba0cc28a2ddcf2a3364950",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-manchester-evening-news",
+    "evidence-1-sports-mole",
+    "evidence-2-yahoo-sport-football-faithful",
+    "evidence-5-last-word-on-football"
+  ],
+  "rationale": "评审基于材料本身的质量与推理充分性。证据体系完整且交叉一致：(a) 伤停信息由曼彻斯特当地权威媒体（MEN，赛前一日训练报道）与专业伤停栏目（Sports Mole）双源确认，交叉验证充分；(b) 预计首发来自独立预览（Yahoo/Football Faithful），与伤停信息逻辑自洽；(c) 博彩隐含概率（home≈0.90）与市场报价一致，且 Al Jazeera (AFP) 一手发布会引语支持强阵出战意图。反向论点（联赛慢热、近7场零零封、德比前轮换动机、Sabah 近6场全胜）被明确陈述并在 summary 中权衡，未发现选择性忽略不利证据。排序 home>draw>away 与市场一致，confidence=high 有多源支撑，无过度自信迹象。limitations 诚实列出了首发名单未公布与天气信息缺失等剩余不确定性，veto_reasons 为空且合理。保留性说明：主要薄弱点为对赔率的引用带有一定循环性（市场一致性本身不构成独立证据）、官方首发开赛前1小时才公布存在轮换剩余不确定性，以及 Sabah 方面仅依赖单一非本地源——但这些不足以降级为 WATCH，整体研究质量与推理链达到 CLEAR 标准。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:a7e5536e-7190-4ee4-8a9f-92ef9305d984",
+    "run_id": "a7e5536e-7190-4ee4-8a9f-92ef9305d984",
+    "model": "glm-5.2"
+  }
+}

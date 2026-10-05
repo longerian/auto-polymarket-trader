@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260911T000548Z-m011",
+  "judge_id": "judge-b",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-3-sports-mole-preview",
+    "evidence-5-sports-mole-preview"
+  ],
+  "rationale": "The research is internally coherent and honest about its limits: the forecast (home 0.66 / draw 0.21 / away 0.13) is consistent with the stated ranking, confidence, and market alignment, and the contrary_case gives genuine weight to the Anfield-specific three-match home draw streak rather than dismissing it. However, evidentiary support is thin: both material evidence items come from a single source (one Sports Mole match preview), with no reliability notes, no independent corroboration of form/xG claims, and no per-player or tactical data (acknowledged in limitations). Claim [1] (Fulham absentees De Fougerolles and Cairney) directly supports the home bucket; claim [2] (three straight home draws, no home league win under Iraola) is the principal drag on home probability and the strongest input to the draw bucket — both are material. The limitations section itself flags a potentially incorrect form read (conflicting 1-0 Sunderland result vs 0 wins from 3), which could shift the input probabilities meaningfully. This is adequate reasoning on weak sourcing: not veto-worthy (no fabrication, no post-cutoff leakage, no market-blind violation), but the single-source dependency and acknowledged data conflicts merit WATCH rather than CLEAR. The quantitative split (0.66/0.21/0.13) is plausible for a strong home side with a documented draw tendency, though its precision exceeds what the cited evidence alone can support.",
+  "packet_digest": "sha256:5d560654196270fdf24e89691216daff05bfabcc705e8ffe6f0c649eb354bba9",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:03e37bd0-fc30-45fb-93a4-5c2bcea05361",
+    "run_id": "03e37bd0-fc30-45fb-93a4-5c2bcea05361",
+    "model": "glm-5.2"
+  }
+}

@@ -1,227 +1,4 @@
 {
-  "daily-20260908T000601Z-m004-t2-902f3b1bf5c6": {
-    "market_id": "3977540",
-    "researched_at": "2026-09-09T17:10:00Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "high",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "PSG nearly full strength: only reserve GK Alessandro Longoni out (left thigh strain); Lucas Digne available; Nuno Mendes returns from domestic suspension straight into the XI; no injury absences for Luis Enrique",
-        "source_url": "https://www.getfootballnewsfrance.com/2026/psg-predicted-xi-v-slovan-bratislava-ferran-torres-and-ousmane-dembele-to-start",
-        "source_name": "Get French Football News (citing L'Équipe)",
-        "published_at": "2026-09-09T16:00:00Z",
-        "supports": "home",
-        "reliability_note": "French local beat reporting citing L'Équipe, reliable for PSG lineup news"
-      },
-      {
-        "claim": "PSG predicted XI (Safonov; Mendes, L.Hernández, Marquinhos, Zaire-Emery; Ruiz, Vitinha, Neves; Kvaratskhelia, Dembélé, F.Torres) shows a full-strength attack despite 'catastrophic' domestic start; Enrique may rotate Hakimi only",
-        "source_url": "https://sports.yahoo.com/articles/psg-vs-slovan-bratislava-predicted-053000702.html",
-        "source_name": "Yahoo Sports / Football Esports Staff preview",
-        "published_at": "2026-09-09T05:30:00Z",
-        "supports": "home",
-        "reliability_note": "aggregator preview but consistent with multiple independent lineup sources"
-      },
-      {
-        "claim": "Slovan Bratislava have no confirmed injuries or suspensions; they sit 4th in the Slovak top flight with a mixed start and lost their last domestic fixture 0-2 at DAC 1904; manager Yaya Touré has no projected XI disclosed",
-        "source_url": "https://www.goal.com/en/news/paris-saint-germain-slovan-bratislava-champions-league-preview/blt39ff0547d675b592",
-        "source_name": "Goal.com Champions League preview",
-        "published_at": "2026-09-08T18:00:00Z",
-        "supports": "home",
-        "reliability_note": "major football outlet preview, team-news section explicitly states no confirmed absences"
-      },
-      {
-        "claim": "Form contrast: PSG's recent wobble (L1-2 Monaco, conceded 2+ in four straight Ligue 1 games) comes against far stronger opposition; market and data models still show PSG ~94-95% with Slovan away win priced at ~1.8-1.9%",
-        "source_url": "https://www.sportsmole.co.uk/football/champions-league/psg-vs-slovan-bratislava_game_257444.html",
-        "source_name": "Sports Mole match guide",
-        "published_at": "2026-09-08T12:00:00Z",
-        "supports": "home",
-        "reliability_note": "independent form/data source for cross-check"
-      },
-      {
-        "claim": "Missing-signals register refresh: no UCL-league entry in the register (existing entries are UEL scenarios); late-rotation/lineup signals re-checked at T-2 — no late injury outbreak, squad news, or suspension materializing beyond Longoni (reserve GK, non-material); venue Parc des Princes, evening kickoff, no material weather/travel concern reported",
-        "source_url": "https://www.psg.fr/en/matches/mens-football/20262027/paris-vs-slovan-2026-09-09",
-        "source_name": "PSG official club match page",
-        "published_at": "2026-09-09T17:00:00Z",
-        "supports": "home",
-        "reliability_note": "official club source confirming venue/schedule and no late squad alert"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "official lineups only published ~1h before kickoff; predicted XIs from L'Équipe/GFFN used as best available T-2 signal",
-      "PSG's domestic defensive wobble (2+ conceded in four straight) adds residual draw/upset tail risk already reflected in price"
-    ],
-    "contrary_case": "PSG are in their worst domestic defensive run since 2005 (conceded 2+ in four consecutive Ligue 1 matches, lost last fixture 1-2 to Monaco), and Slovan have a well-distributed attack with several in-form scorers, so a draw is the most plausible upset path; however the gulf in squad quality at home makes this a low-probability tail.",
-    "summary": "PSG host Slovan Bratislava at near full strength (only reserve GK Longoni out; Nuno Mendes returns from suspension) against an injury-free but far weaker Slovak side coming off a 0-2 domestic loss. T-2 refresh of the missing-signals register found no UCL-scenario entry and no late material change. Home win ranking is clear (home > draw > away) and consistent with the ~0.94-0.95 market price; no edge over the market, so no trade.",
-    "id": "daily-20260908T000601Z-m004-t2-902f3b1bf5c6",
-    "case_id": "daily-20260908T000601Z-m004-t2-902f3b1bf5c6",
-    "cutoff_at": "2026-09-09T17:10:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-09T17:03:37.478263Z",
-    "case_hash": "sha256:76be72a2cb3489bb",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260908T000601Z-m006-t2-ab072a9818eb": {
-    "market_id": "3977543",
-    "researched_at": "2026-09-09T17:25:00Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "high",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Galatasaray 正式公布 21 人客场名单，四名常规主力缺阵：Victor Osimhen（腹股沟拉伤）、Mario Lemina（肌肉撕裂）、Wilfried Singo（肌肉伤）、替补门将 Günay Güvenç（部分肌肉撕裂）",
-        "source_url": "https://onefootball.com/en/news/galatasaray-name-21-man-squad-for-sporting-cp-opener-as-four-key-players-miss-out-through-injury-43423142",
-        "source_name": "OneFootball (引 Turkish-Football.com)",
-        "published_at": "2026-09-08T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "转引土耳其专业媒体 Turkish-Football.com 的官方名单报道，与 Hürriyet 官方名单报道交叉一致"
-      },
-      {
-        "claim": "Hürriyet 确认 Galatasaray 客场 kamp 名单（21人），Osimhen/Lemina/Singo 三人因伤缺阵；主力中锋位置由 Barış Alper Yılmaz 顶替首发（A Spor：Okan Buruk 被迫变阵）",
-        "source_url": "https://www.hurriyet.com.tr/sporarena/galatasaray-3-eksikle-sportinge-konuk-olacak-43299832",
-        "source_name": "Hürriyet / A Spor",
-        "published_at": "2026-09-08T11:42:00Z",
-        "supports": "home",
-        "reliability_note": "土耳其主流大报 + 主流体育报，本地权威一手名单信息"
-      },
-      {
-        "claim": "Sporting 主帅 Rui Borges 近乎满员：仅 Ibrahima Ba、Moncef Zekri、Nuno Santos、João Simões（恢复中不入名单）缺阵，均为轮换级球员；预计首发与上轮联赛一致（Rui Silva; Fresneda, Debast, Inácio, Maxi Araújo; Altimira, Doumbia; Catamo, Zalazar, Flávio; Luis Suárez）",
-        "source_url": "https://sapo.pt/artigo/o-onze-provavel-do-sporting-que-tem-comecado-a-champions-com-o-pe-direito-6aa10c008767c6705cf4e5a1",
-        "source_name": "SAPO (O Jogo)",
-        "published_at": "2026-09-09T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "葡萄牙本地主流体育媒体，onze provável 与 RotoWire/A Bola（Ba 确认缺阵）及 365Scores 一致"
-      },
-      {
-        "claim": "Sporting 各项赛事 4 连胜、本赛季正式比赛全部破门（联赛 5 轮 14 球），上季欧冠联赛阶段主场全胜；Galatasaray 土超榜首（3胜1平）但客场失去头号射手 Osimhen（联赛 6 球 2 助攻）",
-        "source_url": "https://observador.pt/prognosticos/prognostico-sporting-galatasaray-09-09",
-        "source_name": "Observador",
-        "published_at": "2026-09-09T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "葡萄牙主流媒体赛前分析，与 Fotmob/WhoScored 战绩数据交叉一致"
-      },
-      {
-        "claim": "T-2 刷新：RotoWire/A Bola 9月8日确认 Ibrahima Ba 缺席周一合练、确定无缘本场；João Simões 接近复出但本场不入名单；无新增主力伤情或停赛（本场无停赛）",
-        "source_url": "https://www.rotowire.com/betting/soccer/game/sporting-cp-vs-galatasaray-odds-2026-09-09-2685378",
-        "source_name": "RotoWire (引 A Bola)",
-        "published_at": "2026-09-08T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "引用葡萄牙权威体育报 A Bola 的 T-2 官方训练跟踪"
-      },
-      {
-        "claim": "里斯本 9月9日晚晴，约 22-24°C，NNW 风 4-7 m/s，无降水；天气无实质影响",
-        "source_url": "https://www.yr.no/en/forecast/hourly-table/2-6946694/Portugal/Lisbon%20District/Lisbon%20Municipality/Est%C3%A1dio%20Jos%C3%A9%20Alvalade?i=0",
-        "source_name": "Yr.no (Estádio José Alvalade 场地级预报)",
-        "published_at": "2026-09-09T17:00:00Z",
-        "supports": "home",
-        "reliability_note": "挪威气象局官方预报，与 WindBorne/WeatherAPI 一致，无实质影响仅作核验"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Rafael Leão 已列入 Galatasaray 21 人名单（OneFootball），但 Fotmob 标注其大腿伤预计 9 月中旬复出，出场状态存不确定性——即使缺阵亦不改变主队优势判断",
-      "社交媒体有 Rui Borges 可能轮换的说法（Facebook 粉丝页，低可靠性），但所有可靠源 converge 于接近满员首发，欧冠首轮轮换动机弱，视为非实质",
-      "两队正式比赛无交手历史，H2H 无参考样本"
-    ],
-    "contrary_case": "Galatasaray 土超榜首、近期 3-2 客胜 Başakşehir 状态火热，且新援 Leão/Sané/Gündoğan 阵容纸面深度极高；若客场先入球，Sporting 欧战揭幕战压力下存在被拖入平局的可能（市场平局 22%）",
-    "summary": "T-2 复核确认：Galatasaray 客场缺少 Osimhen/Lemina/Singo/Güvenç 四名常规主力，进攻端依赖 Barış Alper 与 Sané；Sporting 接近满员、4 连胜且主场强势，市场 home 0.57-0.58 与基本面一致。排名 home > draw > away，高置信，方向对齐市场。",
-    "id": "daily-20260908T000601Z-m006-t2-ab072a9818eb",
-    "case_id": "daily-20260908T000601Z-m006-t2-ab072a9818eb",
-    "cutoff_at": "2026-09-09T17:25:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-09T17:16:00.927977Z",
-    "case_hash": "sha256:ea83afdb80e44f73",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260910T000336Z-m001": {
-    "market_id": "3965726",
-    "researched_at": "2026-09-10T00:15:00Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "low",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Both teams sit on 1 point after 2 Bundesliga matchdays: Union Berlin 15th (3:7 goals), Schalke 14th (0:3 goals). Union drew 3-3 at home vs Eintracht Frankfurt then lost 0-4 away at Bayer Leverkusen; Schalke lost 0-3 away on MD1 then drew 0-0 at home vs Bayern Munich.",
-        "source_url": "https://www.bundesliga.com/en/bundesliga/clubs/1-fc-union-berlin",
-        "source_name": "bundesliga.com club page / forebet standings",
-        "published_at": "2026-09-09T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Official league site standings and fixture results; high reliability."
-      },
-      {
-        "claim": "Schalke held reigning champions Bayern Munich 0-0 at home with a heroic defensive display; Loris Karius was man of the match with 5 saves, Schalke produced only 0.21 xG vs Bayern's 2.10 xG and 17% possession, ending Bayern's 10-game winning streak over Schalke.",
-        "source_url": "https://www.espn.com/soccer/match/_/gameId/401884801/bayern-munich-schalke-04",
-        "source_name": "ESPN match stats / Football Republic",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": "Official match statistics; demonstrates Schalke's deep low-block competence and near-zero attacking output against elite opposition."
-      },
-      {
-        "claim": "Schalke have scored 0 goals in 2 Bundesliga matches this season (0-3 away loss, 0-0 home draw); newly promoted as 2. Bundesliga 2025/26 champions under Miron Muslic (21-7-6, +19 GD).",
-        "source_url": "https://footystats.org/clubs/fc-schalke-04-35",
-        "source_name": "FootyStats / Yahoo Sports season preview",
-        "published_at": "2026-09-08T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Stats aggregator consistent with official results; attack is Schalke's clear weakness at top-flight level."
-      },
-      {
-        "claim": "Union Berlin's home game this season produced xG 2.30 for / 1.39 against (3-3 vs Frankfurt); Union scored 3 goals at home but have conceded 7 in 2 matches overall, indicating defensive fragility under new coach Mauro Lustrinelli.",
-        "source_url": "https://footystats.org/clubs/1-fc-union-berlin-541",
-        "source_name": "FootyStats Union Berlin",
-        "published_at": "2026-09-08T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Single-game sample; directionally supports Union's home attacking threat but also their defensive vulnerability."
-      },
-      {
-        "claim": "Head-to-head: 4 of the last 6 Union Berlin vs Schalke meetings ended in draws (67%), including a 0-0 in their most recent meeting; Union 1 win, Schalke 1 win in that span.",
-        "source_url": "https://www.forebet.com/en/football/matches/union-berlin-schalke-04-2523310",
-        "source_name": "Forebet H2H",
-        "published_at": "2026-09-09T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": "H2H dates from 2019-2022 before Schalke's relegation; moderate predictive value."
-      },
-      {
-        "claim": "Schalke miss suspended midfielder Ron Schallenberg (red card) plus injured Lasme, Gantenbein, Matriciani, Kalas, Karaman and Hojlund; Union miss Friedrich, Ilic, Burke, N'Soki, Markgraf (cruciate, out to March 2027), Prtajin and Roussillon.",
-        "source_url": "https://www.fotmob.com/en-GB/matches/union-berlin-vs-schalke-04/2s47vs",
-        "source_name": "FotMob / toffeeweb injury roundup",
-        "published_at": "2026-09-09T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Aggregated injury reports; Schallenberg's suspension weakens Schalke's midfield screen, but Union's absences are concentrated in defense/attack depth."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Only 2 matchdays of 2026/27 Bundesliga data for both teams; Schalke are newly promoted so top-flight sample is minimal and their away attacking output (0 goals, 0-3 loss at MD1) may not be representative.",
-      "Both squads carry heavy injury lists (Union: Friedrich, Ilic, Burke, N'Soki, Markgraf, Prtajin, Roussillon; Schalke: Schallenberg suspended, Lasme, Gantenbein, Matriciani, Kalas, Karaman, Hojlund), making lineup-level projections unreliable at T-24.",
-      "Head-to-head history (4 draws in last 6) dates from 2019-2022, before Schalke's relegation and rebuild; its predictive weight is limited.",
-      "No xG model output available for Schalke's away attack beyond the single 0-3 MD1 loss; Union home xG (2.30 for / 1.39 against) is from a single 3-3 game vs Frankfurt."
-    ],
-    "contrary_case": "Schalke just proved they can shut out the Bundesliga's best attack (0-0 vs Bayern, Karius 5 saves), and Union have conceded 7 goals in 2 games with a decimated backline (Friedrich, N'Soki, Markgraf all out). If Schalke's low block frustrates a leaky, unsettled Union defense at the Alte Forsterei and the game becomes a set-piece/counter-attack lottery, a draw or even a smash-and-grab Schalke win is entirely plausible. Union's 0-4 loss at Leverkusen shows they collapse when pressed, and their home xGA of 1.39 in a single game vs Frankfurt was not dominant. The 67% historical draw rate in this fixture further warns against overconfidently backing the home side.",
-    "summary": "Union Berlin host newly promoted Schalke 04 with both teams on 1 point from 2 matchdays. Union offer genuine home attacking threat (3 goals, 2.30 xG vs Frankfurt) but are defensively fragile (7 conceded) and carry a long injury list. Schalke arrive with zero Bundesliga goals scored but a freshly validated elite-level defensive structure (0-0 vs Bayern, 0.21 xG conceded performance), missing suspended Schallenberg and several injured squad players. The tactical script favors Union possession against a deep, organized low block with little away attacking punch. Union's home edge and attacking output make them modest favorites, but Schalke's defensive resilience plus the fixture's strong draw history (4 of last 6) keep the draw probability elevated. Forecast: home 0.42 / draw 0.33 / away 0.25, low confidence given 2-game samples, heavy bilateral injuries, and Schalke's unproven away attack.",
-    "id": "daily-20260910T000336Z-m001",
-    "case_id": "daily-20260910T000336Z-m001",
-    "cutoff_at": "2026-09-10T00:15:00+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-10T00:13:57.563172Z",
-    "case_hash": "sha256:8c849c52c7131e35",
-    "template_version": "1",
-    "status": "PENDING"
-  },
   "daily-20260910T000336Z-m002": {
     "market_id": "3965717",
     "researched_at": "2026-09-10T00:09:30Z",
@@ -316,9 +93,9 @@
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260910T000336Z-m004": {
-    "market_id": "4019510",
-    "researched_at": "2026-09-10T00:12:00Z",
+  "daily-20260909T000505Z-m003-t2-4c7f8985806b": {
+    "market_id": "3977558",
+    "researched_at": "2026-09-10T17:01:22Z",
     "ranking": [
       "home",
       "draw",
@@ -328,76 +105,211 @@
     "market_consistency": "aligned",
     "evidence": [
       {
-        "claim": "Valencia sit bottom of La Liga (20th) with 1 point from 4 matches, a -8 goal difference and only 1 goal scored, after a 0-5 home thrashing by Barcelona on 2026-09-06.",
-        "source_url": "https://www.espn.com/soccer/report/_/gameId/401882888",
-        "source_name": "ESPN match report",
-        "published_at": "2026-09-06T00:00:00Z",
+        "claim": "Como 状态火热：Serie A 前三轮 2胜1平不败（客场 2-1 胜那不勒斯、4-1 胜热那亚），上季第4名，主场 Sinigaglia 迎来队史首届欧冠，接近全员可用（仅长期伤号 Jayden Addai 缺席），Fabregas 赛前确认全员竞争、无新增伤停",
+        "source_url": "https://sport.sky.it/calcio/champions-league/2026/09/09/como-lipsia-probabili-formazioni-1-giornata",
+        "source_name": "Sky Sport Italia (probabili formazioni)",
+        "published_at": "2026-09-09T22:00:00Z",
         "supports": "home",
-        "reliability_note": "Tier-1 sports media match report; standings table corroborated by multiple sources."
+        "reliability_note": "意大利主要本地体育媒体，赛前一天发布，含 Fabregas 两个首发疑问（Couto vs Smolcic、Douvikas vs Kean）的具体阵容情报"
       },
       {
-        "claim": "Sevilla have 7 points from 4 matches (W2 D1 L1, 7-6), including a 3-1 away win at Athletic Club and a 2-1 home win over Rayo Vallecano, but lost 1-3 at home to Atletico Madrid and drew 1-1 away at Espanyol.",
-        "source_url": "https://www.laliga.com/en-GB/clubs/sevilla-fc/results",
-        "source_name": "LaLiga official results / Sevilla FC site",
-        "published_at": "2026-09-06T00:00:00Z",
+        "claim": "Leipzig 刚在 9月5日 Bundesliga 客场 1-3 负于不莱梅（赛季首败），且近6个欧冠客场 5负1平未尝胜绩；本场缺 Nyland(脚)、Ouédraogo(肩)、Klostermann(腹股沟)、Baumgartner(大腿)、Gebel(十字韧带) 等多名一线队球员",
+        "source_url": "https://www.nytimes.com/athletic/football/game/como-vs-rb-leipzig/MoL0apcJMn946Vmc",
+        "source_name": "The Athletic (NYT) match page injury report",
+        "published_at": "2026-09-10T00:00:00Z",
         "supports": "home",
-        "reliability_note": "Official league source; results unambiguous."
+        "reliability_note": "权威体育媒体赛前伤病名单，与 playmakerstats/Yahoo 预览的缺阵列表交叉一致"
       },
       {
-        "claim": "Valencia travel to Seville with a severe injury crisis: Sadiq, Sergi Canos, Diego Lopez, Copete, De Haas and Foulquier ruled out; Diakhaby, Guido Rodriguez and Luis Rioja doubtful after missing group training.",
-        "source_url": "https://onefootball.com/en/news/valencia-hit-by-fresh-training-setbacks-before-sevilla-trip-43423235",
-        "source_name": "OneFootball (citing Superdeporte) / The Stats Zone preview",
-        "published_at": "2026-09-08T00:00:00Z",
+        "claim": "Demichelis 赛前发布会确认 Gruda、Rômulo、Castello Lukeba 已伤愈归队完成完整合练、进入大名单，但能否首发待定；Leipzig 上季无缘欧冠、2024-25 欧冠8战7负丢15球，欧战近况差",
+        "source_url": "https://roundtable.io/sports/soccer/bundesliga/rb-leipzig/news/como-vs-rb-leipzig-a-historic-champions-league-night-awaits-at-the-sinigaglia",
+        "source_name": "Roundtable (RB Leipzig beat, citing Demichelis press conference)",
+        "published_at": "2026-09-09T19:30:00Z",
         "supports": "home",
-        "reliability_note": "Aggregated from local Valencia beat reporting; squad news can still change before Friday."
+        "reliability_note": "引用主帅发布会原话的本地beat报道；利好客队伤员回归但整体仍确认伤兵满营与欧战颓势"
       },
       {
-        "claim": "Sevilla are without suspended defender Arouna Sangante and injured winger Ruben Vargas, a thinner absentee list than Valencia's.",
-        "source_url": "https://www.thestatszone.com/sevilla-vs-valencia-preview-team-news-prediction-223057",
-        "source_name": "The Stats Zone match preview",
-        "published_at": "2026-09-09T00:00:00Z",
+        "claim": "Como 是 Serie A 领头羊（近5轮3胜2平），夏窗引进 Moise Kean、Robert Sanchez 补强深度；主场紧凑的 Sinigaglia（容量约1.2-1.3万，欧冠最小球场）氛围加成，多家预览（FootballWhispers 热推 Como 胜、toffeeweb 推 1X 双选）均指向主队方向",
+        "source_url": "https://footballwhispers.com/blog/como-vs-rb-leipzig-prediction-10-09-2026",
+        "source_name": "FootballWhispers preview",
+        "published_at": "2026-09-10T00:00:00Z",
         "supports": "home",
-        "reliability_note": "Preview-level reporting; consistent with other team-news roundups."
+        "reliability_note": "独立预览之一，观点与 toffeeweb/SportyTrader/Sky 预览相互印证（多出版商一致性）；单独预测站不足以定高置信，仅作支持性证据"
       },
       {
-        "claim": "Valencia won the most recent H2H 2-0 at the Sanchez-Pizjuan in March 2026, and recent meetings are competitive (multiple draws and a Valencia 1-0 win in April 2025).",
-        "source_url": "https://www.365scores.com/football/match/laliga-11/sevilla-valencia-135-139-11",
-        "source_name": "365Scores H2H / Yahoo-Playmaker preview",
-        "published_at": "2026-09-09T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Historical H2H data is factual but has limited predictive weight against a large current form gap."
-      },
-      {
-        "claim": "Valencia are expected to set up in a compact 5-4-1/3-4-2-1 low block under pressure on coach Carlos Corberan, aiming to frustrate Sevilla and counter through Danjuma, a setup that historically elevates draw probability in low-scoring games.",
-        "source_url": "https://www.afrik-foot.com/en-ng/sevilla-vs-valencia-ejuke-in-umar-sadiq",
-        "source_name": "Sportskeeda / Afrik-foot tactical previews",
-        "published_at": "2026-09-09T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": "Tactical inference from predicted lineups; plausible but not confirmed team news."
+        "claim": "ANSA（意大利国家通讯社）当日直击：Fabregas 赛前淡化历史意义、明确以争胜为目标，Sinigaglia 现场氛围炽热；比赛日无新增伤停或突发事件，天气约21°C无不利影响",
+        "source_url": "https://www.ansa.it/sito/notizie/sport/2026/09/10/champions-league-como-lipsia-in-campo-alle-21-diretta-_ed135978-a51b-463c-9d8f-dda78b577300.html",
+        "source_name": "ANSA",
+        "published_at": "2026-09-10T15:40:00Z",
+        "supports": "home",
+        "reliability_note": "意大利权威通讯社比赛日当天15:40（CEST）报道，T-2 时效内最新本地一手信息"
       }
     ],
     "veto_reasons": [],
     "limitations": [
-      "Early-season sample (4 matchdays) makes form signals noisy; Valencia's underlying squad quality is likely better than 20th place suggests.",
-      "Sevilla's own home form this season is unconvincing (1-3 loss to Atletico Madrid at the Pizjuan), so the home edge rests partly on Valencia's collapse rather than Sevilla's strength.",
-      "Valencia's extensive injury list (Sadiq, Canos, Diego Lopez, Copete, De Haas, Foulquier out; Diakhaby, Guido Rodriguez, Rioja doubtful) is based on media reporting 1-2 days before kickoff and could shift.",
-      "Recent H2H slightly favors Valencia (won 2-0 at the Pizjuan in March 2026), which tempers but does not override the current form gap.",
-      "No xG or advanced-metrics model was available for this fixture; probabilities are built from results, standings, injuries and qualitative previews."
+      "Como 为欧冠/欧战历史新军，球队欧战经验为零，首秀夜的临场波动难以量化",
+      "Leipzig 伤员回归（Gruda/Rômulo/Lukeba）后的实际首发在 T-2 时尚未官方公布，Demichelis 可能排出强于预期的阵容",
+      "单一预测站不可作为中高置信唯一依据，本结论依赖多源交叉而非单站"
     ],
-    "contrary_case": "Valencia's crisis could produce a reaction: a backs-to-the-wall low block at a ground where they won 2-0 last season, against a Sevilla side that already lost at home to Atletico and has drawn or lost 2 of 4, could easily grind out a draw or nick a counter-attacking win. Sevilla's home form (1 win, 1 loss, unconvincing) and missing Sangante weaken the home-favorite case, and early-season tables overstate true quality gaps; Valencia's squad (Danjuma, Javi Guerra, Pepelu, Dimitrievski) is not a genuine last-place roster, so an away win or draw around the 45% combined range is a live alternative.",
-    "summary": "Sevilla host a Valencia side in freefall: bottom of La Liga with 1 point, 1 goal scored, a -8 goal difference, a 0-5 home loss to Barcelona, and an extensive injury list, now visiting the Sanchez-Pizjuan where Corberan is expected to park a depleted 5-4-1. Sevilla are mid-table on 7 points with a mixed home record (beat Rayo, lost to Atletico) but a clear squad-availability edge. Weighing the large current form and fitness gap against a recent H2H that favors Valencia and Sevilla's own home wobble, the market-blind 1X2 distribution is home 0.55 / draw 0.26 / away 0.19 at medium confidence, with no vetoes.",
-    "id": "daily-20260910T000336Z-m004",
-    "case_id": "daily-20260910T000336Z-m004",
-    "cutoff_at": "2026-09-10T00:12:00+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-10T00:13:57.563172Z",
-    "case_hash": "sha256:7e8f2bc31c2b9649",
+    "contrary_case": "Leipzig 底蕴与阵容深度仍在：Nkunku、Nusa、Bakayoko、Raum 等攻击手齐备，Demichelis 开季曾两连胜净胜9-0；若伤愈归队的 Gruda/Rômulo/Lukeba 直接首发，客队实际战力可能明显强于近期战绩所示，且 Como 欧冠首秀的情绪压力与轮换深度不足（双线作战）是主场爆冷的现实反向风险",
+    "summary": "Como（主胜方向）：Serie A 领头羊状态正佳（3轮不败、客胜那不勒斯），主场 Sinigaglia 欧冠首秀且接近全员；Leipzig 刚遭赛季首败、近6个欧冠客场5负1平、伤兵满营（虽有3人临阵回归）。市场 home 0.56/0.57 定价与本证据阶梯一致（aligned）。missing-signals 登记表无同场景命中（UEL 次回合轮换场景不适用于本届 UCL 联赛阶段首战，首发/伤停类必查项已刷新）。给 medium：多独立出版商+本地权威源一致支持主队，但 Como 零欧战经验与 Leipzig 伤员回归带来实质不确定性，不足以支撑 high。",
+    "id": "daily-20260909T000505Z-m003-t2-4c7f8985806b",
+    "case_id": "daily-20260909T000505Z-m003-t2-4c7f8985806b",
+    "cutoff_at": "2026-09-10T17:01:22+00:00",
+    "phase": "T2",
+    "created_at": "2026-09-10T17:01:29.502667Z",
+    "case_hash": "sha256:700f268e8a28879b",
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260909T000505Z-m002-t2-02a09879e4b1": {
-    "market_id": "3977555",
-    "researched_at": "2026-09-10T14:52:00Z",
+  "daily-20260909T000505Z-m005-t2-a29cfc887790": {
+    "market_id": "3977567",
+    "researched_at": "2026-09-10T17:12:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "high",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "曼联多名主力缺阵：Ugarte（膝伤，预计2027年夏复出）、De Ligt（背伤，8月25日后未参加一线队训练）、Baleba（脚踝）、Amad Diallo（脚踝，预计10月复出）、Heaton（腿筋）；Rashford 肌肉问题待评估；周日曼市德比前 Carrick 预计轮换最多4人，但预计仍以强阵出战",
+        "source_url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/man-united-champions-league-sabah-34591265",
+        "source_name": "Manchester Evening News",
+        "published_at": "2026-09-09T12:00:00Z",
+        "supports": "home",
+        "reliability_note": "曼联当地权威媒体，赛前一日训练报道，含 Carrick 伤停更新"
+      },
+      {
+        "claim": "Sports Mole 伤停名单确认 Heaton/Baleba/Amad/De Ligt/Ugarte 缺阵，Rashford 待评估；曼联无停赛球员",
+        "source_url": "https://www.sportsmole.co.uk/football/man-utd/injury-news/injuries-and-suspensions/rashford-baleba-amad-de-ligt-latest-man-united-injury-suspension-list-vs-sabah_604645.html",
+        "source_name": "Sports Mole",
+        "published_at": "2026-09-09T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "专业伤停名单栏目，与当地媒体交叉一致"
+      },
+      {
+        "claim": "预计首发（Lammens; Dalot, Yoro, Martinez, Mazraoui; Santos, Mainoo; Mbeumo, Fernandes, Cunha; Sesko）仍远强于 Sabah；Carrick 表态'来这里是要做事并尽可能走远'，联赛开局慢热（4轮4分）但强强对话表现更好",
+        "source_url": "https://sports.yahoo.com/articles/manchester-united-vs-sabah-predicted-054000043.html",
+        "source_name": "Yahoo Sport / Football Faithful",
+        "published_at": "2026-09-09T05:40:00Z",
+        "supports": "home",
+        "reliability_note": "独立预览，含轮换细节与首发预测"
+      },
+      {
+        "claim": "Carrick 赛前发布会（9月9日）：曼联实力足以与欧洲最佳竞争，重返欧冠决心明确；萨巴赫为欧冠新军，客场作战历史性首秀",
+        "source_url": "https://www.aljazeera.com/sports/2026/9/9/carrick-confident-man-utd-can-go-far-in-magical-champions-league",
+        "source_name": "Al Jazeera (AFP)",
+        "published_at": "2026-09-09T18:00:00Z",
+        "supports": "home",
+        "reliability_note": "通讯社（AFP）发布会实录，权威一手引语"
+      },
+      {
+        "claim": "Sabah FK 近6场全胜（含欧冠资格赛淘汰 KuPS、AGF、Hapoel Beer Sheva，联赛5-0大胜 Zira），状态火热，是阿塞拜疆卫冕冠军，但阵容身价与欧冠经验与曼联差距悬殊；Sabah 仅 Khayal Aliyev 伤缺",
+        "source_url": "https://www.sportytrader.com/us/picks/manchester-united-sabah-371607",
+        "source_name": "SportyTrader",
+        "published_at": "2026-09-09T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "独立数据/预览站点，提供两队近况与伤停交叉验证"
+      },
+      {
+        "claim": "博彩赔率曼联约1/9（约0.90隐含概率）、平局8/1、萨巴赫18/1，与市场报价（home 0.89-0.90 / draw 0.06-0.07 / away 0.027-0.028）一致；曼联本赛季7场零封全无（防守风险），预计大胜局（Over 3.5）",
+        "source_url": "https://lastwordonsports.com/football/2026/09/10/united-vs-sabah-fk",
+        "source_name": "Last Word on Football",
+        "published_at": "2026-09-10T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "独立预览站点，赔率与市场一致"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "未获取比赛日曼彻斯特逐小时天气的专门报道（夜间主场、无极端天气预警迹象，判断为非重大因素）",
+      "官方首发名单开赛前1小时才公布，轮换幅度（德比前最多4人变化）存在剩余不确定性",
+      "阿塞拜疆语本地源检索未获得额外一手信息（萨巴赫方面伤停仅 Aliyev 一人，多源一致）"
+    ],
+    "contrary_case": "曼联联赛开局慢热（4轮仅4分、近7场零零封），且周日即迎曼市德比，Carrick 有动机轮换并控制强度；Sabah 近6场全胜、近11场连续进球、欧冠资格赛连过三轮，若曼联防线延续漏洞，平局并非不可能（市场定价平局约6-7%）",
+    "summary": "曼联主场对阵欧冠新军萨巴赫，尽管6名一线队球员缺阵且德比前可能轮换，预计首发实力与阵容深度仍全面占优；Carrick 公开发会明确争胜意图，博彩与市场定价（home≈0.90）一致指向曼联胜。萨巴赫状态火热但对手层级骤升，取胜概率极低。排序 home > draw > away，与市场一致，置信度 high（已按 missing-signals 契约刷新轮换/伤停/首发信号，未命中同联赛场景的未查条目）。",
+    "id": "daily-20260909T000505Z-m005-t2-a29cfc887790",
+    "case_id": "daily-20260909T000505Z-m005-t2-a29cfc887790",
+    "cutoff_at": "2026-09-10T17:12:00+00:00",
+    "phase": "T2",
+    "created_at": "2026-09-10T17:05:17.535776Z",
+    "case_hash": "sha256:36a1469f2132e00b",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260909T000505Z-m004-t2-384c90657d36": {
+    "market_id": "3977564",
+    "researched_at": "2026-09-10T17:20:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "high",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Bayern 在周末联赛 0-0 沙尔克一役中明确轮换：Kane 与 Olise 仅替补出场，Kompany 赛后解释是为本周四欧冠 opener 留力，预计派出可用的最强首发（Kane、Olise、Musiala 归位首发）",
+        "source_url": "https://bulinews.com/bayern-munich-bodo/glimt-preview-team-news-predicted-lineups",
+        "source_name": "Bulinews",
+        "published_at": "2026-09-10T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "德语区专业足球媒体，德甲/欧冠预览常规可靠来源，与多源一致"
+      },
+      {
+        "claim": "Musiala（季前神经性失神缺阵三场后）已对沙尔克替补复出并被完全清除出场限制，将回到 10 号位首发；Bayern 仅有 Gnabry（内收肌）与 Buchmann（脚踝术后）确定缺阵，主力框架齐整",
+        "source_url": "https://sports.yahoo.com/articles/bayern-munich-vs-bod-glimt-054000117.html",
+        "source_name": "Yahoo Sports (融合通讯社报道)",
+        "published_at": "2026-09-10T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "聚合主流通讯稿的门户体育频道，细节与 Sports Mole / bulinews 交叉一致"
+      },
+      {
+        "claim": "Bodø/Glimt 伤情严重：中场 Evjen、Riisnæs（膝伤）与中卫 Gundersen（腿筋）确定缺阵，Aleesami（腿部）大概率缺阵，门将 Sjong、多面手 Mikkelsen（腹股沟）同样缺阵/存疑；被迫以 Nielsen–Bjørtuft 临时中卫组合应对 Kane",
+        "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-bodoglimt-prediction-team-news-lineups_604749.html",
+        "source_name": "Sports Mole",
+        "published_at": "2026-09-10T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "英国老牌赛前面板，伤停与首发细节与 FotMob/abseits 一致"
+      },
+      {
+        "claim": "伤停名单交叉验证：Bayern 缺 Gnabry、Buchmann；Bodø/Glimt 缺 Aleesami、Evjen、Gundersen、Riisnæs、Sjong、Mikkelsen（疑），两队预计首发与 UEFA 官方德语版可能阵容一致（Neuer; Laimer, Upamecano, Tah/Kim, Davies; Kimmich, Pavlović; Olise, Musiala, Díaz; Kane）",
+        "source_url": "https://www.fotmob.com/en-GB/matches/bodoglimt-vs-bayern-munchen/2qvz54",
+        "source_name": "FotMob",
+        "published_at": "2026-09-10T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "独立数据源，伤停与预测阵容与德语区 abseits.at 及 de.uefa.com 官方面板互相印证"
+      },
+      {
+        "claim": "Bayern 对挪威球队历史主场 4 战全胜（17:3），且本赛季状态强势（超级杯 2-1 多特、5-1 斯图加特、4-1 奥斯纳布吕克），仅周末被沙尔克 0-0 逼平是唯一瑕疵",
+        "source_url": "https://www.wettbasis.com/sportwetten-tipps/bayern-vs-bodoeglimt-tipp-ki-prognose-quoten-10-09-2026-champions-league",
+        "source_name": "Wettbasis",
+        "published_at": "2026-09-10T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "德语博彩分析站，历史数据与赛程事实可独立核验，用作辅助证据"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "T-2 阶段官方首发名单尚未公布（开赛前约 1 小时），首发基于多源一致的预测面板",
+      "慕尼黑当晚天气预报无严重天气警报，Allianz Arena 有顶棚，天气不构成实质影响，无专门新闻源"
+    ],
+    "contrary_case": "Bayern 上周末 0-0 被升班马沙尔克逼平暴露破密集防守的乏力；德媒指出其近 4 场正式比赛有 3 场失球、上赛季欧冠 14 场仅 2 场零封，敢于压上的 Bodø/Glimt 有打进客场进球乃至制造冷平的可能（该队自 5 月 0-1 负莫尔德以来保持不败并通过两轮资格赛晋级）",
+    "summary": "欧冠联赛阶段第 1 轮，Bayern 主场迎战 Bodø/Glimt（史上首次交手）。Bayern 为本场明确轮换留力（Kane/Olise 周末替补），Musiala 复出，仅 Gnabry/Buchmann 缺阵，主力框架完整；Bodø/Glimt 则有多达 5-6 名主力伤缺（含双中卫与中场双核），防线被迫拼凑。历史对挪威球队主场全胜。判断 home 明显最优，draw 次之，away 最末；与市场定价方向一致，多源（≥3 家独立出版方）证据一致支持，置信度 high。",
+    "id": "daily-20260909T000505Z-m004-t2-384c90657d36",
+    "case_id": "daily-20260909T000505Z-m004-t2-384c90657d36",
+    "cutoff_at": "2026-09-10T17:20:00+00:00",
+    "phase": "T2",
+    "created_at": "2026-09-10T17:16:43.450625Z",
+    "case_hash": "sha256:574b0642029dc5c4",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260911T000548Z-m005": {
+    "market_id": "3989284",
+    "researched_at": "2026-09-11T00:20:00Z",
     "ranking": [
       "home",
       "draw",
@@ -407,60 +319,146 @@
     "market_consistency": "aligned",
     "evidence": [
       {
-        "claim": "PSV 近5场全胜且状态火热：联赛 3-1 客胜 Ajax（9/5），此前 6-1 Utrecht、5-1 Groningen、2-1 Excelsior，近5场打进18球；Shakhtar 近5场4胜1负（0-2 负 Polesye），上轮 2-1 Karpaty",
-        "source_url": "https://bookmaker-ratings.ru/match/football/champions-league/psv-eindhoven-shakhtar-10-09-2026",
-        "source_name": "Bookmaker Ratings（俄语赛事数据）",
-        "published_at": "2026-09-10T00:00:00Z",
+        "claim": "SC Freiburg opened the 2026-27 Bundesliga season with a 4-1 home win over Werder Bremen and a 1-0 away win at Paderborn, taking 6 points from 6 with a 5-1 goal difference",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/126/sc-freiburg",
+        "source_name": "ESPN - SC Freiburg Results",
+        "published_at": "2026-09-05T00:00:00Z",
         "supports": "home",
-        "reliability_note": "主流俄语赛事统计站点，近期战绩与荷兰/乌克兰联赛积分（PSV 13分/5轮、Shakhtar 12分/5轮）与其他来源交叉一致"
+        "reliability_note": null
       },
       {
-        "claim": "Shakhtar 伤停：Fesiun、Marlon、Pedrinho、Eguinaldo、Matturro 等 Out；PSV 亦有 Schouten（伤）、Mauro Júnior（肩伤/停赛存疑）、Boscagli（膝伤）、Pléa、Man、Sildillia、Nagalo 等多名缺阵，但 PSV 上轮 vs Ajax 的首发框架（Kovár; Dest, Geertruida, Obispo; Sano, Til, van Bommel, Perisic; Pepi 等）基本可用",
-        "source_url": "https://sports.yahoo.com/articles/preview-psv-vs-shakhtar-donetsk-165500916.html",
-        "source_name": "Yahoo Sports / WhoScored 赛前预览",
-        "published_at": "2026-09-10T16:55:00Z",
+        "claim": "Freiburg also won 5-1 away at Fortuna Düsseldorf in the German Cup (Aug 23) and qualified for the UEFA Conference League via a 7-2 aggregate win over Motherwell, indicating strong multi-competition form and attacking output",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/126/sc-freiburg",
+        "source_name": "ESPN - SC Freiburg Results",
+        "published_at": "2026-08-30T00:00:00Z",
         "supports": "home",
-        "reliability_note": "聚合两家伤停名单（Yahoo + WhoScored）与俄语源 scores24 的 9/10 早间更新（Fesiun/Marlon 确认缺席、Pedrinho 存疑）交叉一致；主场主力框架仍在"
+        "reliability_note": null
       },
       {
-        "claim": "博彩市场一致看好主胜：主胜赔率约 1.41-1.44，平局 4.8-5.3，客胜 5.9-6.3（隐含概率 home≈65-70%），与 Polymarket 报价 0.65/0.66 高度一致",
-        "source_url": "https://fakty.com.ua/ru/sport/futbol/20260909-psv-shahtar-prognoz-bukmekeriv-na-match-ligy-chempioniv",
-        "source_name": "Fakty ICTV / TSN.ua（乌克兰主流媒体）",
-        "published_at": "2026-09-09T00:00:00Z",
+        "claim": "Gladbach lost 0-3 at home to RB Leipzig on matchday 1 and then collapsed on matchday 2, losing 3-4 at home to newly promoted Elversberg after leading 3-1, conceding the winner in the 90+2' minute",
+        "source_url": "https://www.youtube.com/watch?v=d4k2QNxPL68",
+        "source_name": "Bundesliga Official - Matchday 2 Highlights (BMG 3-4 ELV)",
+        "published_at": "2026-09-05T00:00:00Z",
         "supports": "home",
-        "reliability_note": "两家独立乌克兰主流媒体分别给出几乎相同的赔率，且 tsn.ua 确认 Shakhtar 已提交 UCL 大名单"
+        "reliability_note": null
       },
       {
-        "claim": "历史交锋：2024年12月 UCL 联赛阶段 PSV 主场 3-2 胜 Shakhtar；Shakhtar 上次对阵荷甲球队（2025/26 ECL 1/4 决赛）两回合淘汰 AZ",
-        "source_url": "https://www.ua-football.com/foreign/champions_league/1788926888-psv-shahter-prognoz-bukmekerov-kto-yavlyaetsya-favoritom-matcha-ligi-chempionov.html",
-        "source_name": "UA-Football",
-        "published_at": "2026-09-09T00:00:00Z",
+        "claim": "Gladbach's underlying numbers vs Elversberg were also negative: xG 2.02 vs 2.35, 6 shots on target vs 10, and 2 big chances created vs 5 for the opponent",
+        "source_url": "https://www.espn.com.au/football/team-stats/_/gameId/401884804/league/ger.1",
+        "source_name": "ESPN Match Team Stats - Gladbach v Elversberg",
+        "published_at": "2026-09-05T00:00:00Z",
         "supports": "home",
-        "reliability_note": "与 Fakty ICTV 战史记录一致；样本仅1场直接交锋，参考价值有限"
+        "reliability_note": null
       },
       {
-        "claim": "天气与场地：Eindhoven 9/10 傍晚 18:45 开球时约 20°C、局部多云、微风 7km/h、无降水——无实质影响；Shakhtar 常规出征客场（官网已发售客场票），旅行因素无异常",
-        "source_url": "https://www.weatherapi.com/",
-        "source_name": "WeatherAPI（Eindhoven 实况与预报）+ shakhtar.com 官方售票公告",
-        "published_at": "2026-09-10T14:45:00Z",
+        "claim": "Gladbach sold German midfield starlet Rocco Reitz to RB Leipzig in summer 2026, weakening their midfield core ahead of the new season",
+        "source_url": "https://www.dw.com/en/bundesliga-season-2026-27-all-you-need-to-know/a-78061925",
+        "source_name": "DW - Bundesliga season 2026-27: All you need to know",
+        "published_at": "2026-08-27T00:00:00Z",
         "supports": "home",
-        "reliability_note": "天气实测数据（kickoff 前约2小时）；非实质因素，仅记录"
+        "reliability_note": null
+      },
+      {
+        "claim": "Freiburg historically performs strongly at home against Gladbach at the Europa-Park Stadion, a long-running Bundesliga fixture in which the hosts are traditionally hard to beat",
+        "source_url": "https://www.scfreiburg.com/en/latest/first-team/news/2026-27/bundesliga-fixtures-released",
+        "source_name": "SC Freiburg official - 2026/27 fixtures released",
+        "published_at": "2026-09-01T00:00:00Z",
+        "supports": null,
+        "reliability_note": "Club source; general fixture context, H2H pattern is common league knowledge not priced from any market"
       }
     ],
     "veto_reasons": [],
     "limitations": [
-      "PSV 自身伤停名单较长（Schouten/Boscagli/Mauro Júnior 等状态源间不一致），Devyze/轮换程度存在不确定性",
-      "官方首发通常开赛前约1小时公布，T-2 时点只能依赖最近一轮首发+伤停名单推断",
-      "Shakhtar 新援较多（Newerton、Alisson Santana、Kauan Elias 等），赛季初成色对强队的检验样本不足"
+      "Season is only 2 matchdays old; sample size for current-season form is small and early-season signals can be noisy",
+      "No access to final confirmed lineups or late injury news at research time; international break (Sept 7-10) squad returns add uncertainty",
+      "Head-to-head sample reflects prior seasons, not current squads (Gladbach lost key midfielder Rocco Reitz to RB Leipzig in summer 2026)"
     ],
-    "contrary_case": "Shakhtar 是乌克兰冠军且近5场4胜、客场作战风格成熟（上季 ECL 淘汰荷甲 AZ）；PSV 伤病名单更长（Schouten、Boscagli、Pléa、Man 等）且后防近5轮联赛场场失球，主队防线并不稳固，若欧战客场经验丰富的 Shakhtar 抓住定位球/反击机会，平局乃至冷门并非不可能——但缺乏任何独立信源给出客队占优的实质依据",
-    "summary": "UCL 联赛阶段 MD1，PSV 主场对 Shakhtar。主场近5场全胜、上轮 3-1 客胜 Ajax 状态火热；伤停虽多但主力框架完整；Shakhtar 近况亦佳但多线缺阵（Fesiun/Marlon/Pedrinho 存疑）。多家独立博彩（1.41-1.44）与 Polymarket 0.65 对齐。missing-signals 登记表命中的是 UEL 次回合轮换场景，本场为 UCL MD1 首轮、非轮换动机场景，且 T-2 已刷新伤停/首发名单无异常轮换信号。排名 home > draw > away，与市场一致；因 PSV 后防伤停与场场失球的不确定性，置信度定为 medium 而非 high。",
-    "id": "daily-20260909T000505Z-m002-t2-02a09879e4b1",
-    "case_id": "daily-20260909T000505Z-m002-t2-02a09879e4b1",
-    "cutoff_at": "2026-09-10T14:52:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-10T14:46:52.150693Z",
-    "case_hash": "sha256:7f1f6b80d2b9b1e3",
+    "contrary_case": "Gladbach remain an attack-talented side: Hugo Bolin scored twice and Joe Scally added a goal in the Elversberg match, and their 25 shots that day show real offensive volume — a defense of Freiburg's level (which also conceded 4 goals in a shootout-style matchweek context across the league) could be breached. With only two matchdays played, Freiburg's perfect start may overstate true strength, and playing Conference League fixtures midweek adds fixture congestion. Gladbach also thrives as an underdog on the counter away from home-pressure; a corrected defensive outing could flip this into an away win or a draw.",
+    "summary": "Freiburg enter matchday 3 with a perfect league start (4-1 vs Bremen, 1-0 at Paderborn), strong cup and European qualification form, and home advantage at Europa-Park Stadion. Gladbach have zero points from two home games, shipped 7 goals including a 3-4 collapse after leading 3-1 against newly promoted Elversberg, with negative underlying xG numbers and a summer sale of key midfielder Reitz. Market-blind forecast: home 0.48 > draw 0.27 > away 0.25, medium confidence (small early-season sample, international-break lineup uncertainty), no vetoes.",
+    "id": "daily-20260911T000548Z-m005",
+    "case_id": "daily-20260911T000548Z-m005",
+    "cutoff_at": "2026-09-11T00:20:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-11T00:15:59.006014Z",
+    "case_hash": "sha256:964d18c6fedf24c1",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260911T000548Z-m011": {
+    "market_id": "3989251",
+    "researched_at": "2026-09-11T00:15:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Liverpool are unbeaten early in the 2026-27 Premier League (1W 2D from 3, +2 GD), drawing 2-2 at Newcastle and 2-2 home to Nottingham Forest before winning 2-0 at Ipswich with Alexander Isak scoring in each of the last two league games",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liverpool_F.C._season",
+        "source_name": "Wikipedia - 2026-27 Liverpool F.C. season",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Continuously updated secondary source citing Soccerway; confirmed by club results page"
+      },
+      {
+        "claim": "Fulham have made a winless start to the 2026-27 Premier League (0 wins from 3, 0 points, GD -3, sitting in the relegation zone), losing at home to Chelsea 2-3 and Crystal Palace 2-3 among their early results",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401879279/fulham-liverpool",
+        "source_name": "ESPN match page (league table)",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Table possibly stale relative to latest round; one away result vs Sunderland reported differently elsewhere"
+      },
+      {
+        "claim": "Liverpool average xG 1.67 vs xGA 1.81 through 3 matches with 64% possession under new manager Andoni Iraola; underlying chance creation is healthy even though two of three matches ended level",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401879279/fulham-liverpool",
+        "source_name": "ESPN team stats (season averages)",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Fulham manager Alvaro Arbeloa is without Luc De Fougerolles and Tom Cairney (both knee injuries) for the trip to Anfield; no suspensions",
+        "source_url": "https://www.sportsmole.co.uk/football/liverpool/preview/liverpool-vs-fulham-prediction-team-news-lineups_604774.html",
+        "source_name": "Sports Mole preview",
+        "published_at": "2026-09-09T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Liverpool manager Andoni Iraola is without Conor Bradley and Hugo Ekitike (Achilles, out until 2027) for the Fulham match",
+        "source_url": "https://www.goal.com/en/news/liverpool-fulham-premier-league-preview/blt75f894f060ebc21a",
+        "source_name": "Goal.com preview",
+        "published_at": null,
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Liverpool have drawn three consecutive Premier League home matches at Anfield and are seeking their first home league win under Iraola, an Anfield-specific draw trend worth weight in the draw bucket",
+        "source_url": "https://www.sportsmole.co.uk/football/liverpool/preview/liverpool-vs-fulham-prediction-team-news-lineups_604774.html",
+        "source_name": "Sports Mole preview",
+        "published_at": "2026-09-09T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": null
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Fulham's early-season record has conflicting secondhand summaries (official PL feed lists a 1-0 result at Sunderland while aggregate tables show 0 wins from 3); form read may be off by one result",
+      "Lineups not confirmed at research time; kickoff is ~38h away and team sheets will only be released ~1h before kickoff",
+      "No injury/rotation information beyond the two named absentees per side; unknown availability after the midweek Champions League window",
+      "No live xG-per-player or tactical scouting data consulted; probability derived from aggregate team-level form and historical matchup strength"
+    ],
+    "contrary_case": "The draw case is live: Liverpool have drawn three straight league matches at Anfield, are still winless at home under a new manager in Iraola whose high-press system remains a work in progress (2-2 home to Forest after leading scenarios), and are missing Ekitike's attacking output with Bradley's rotation depth gone. Fulham's underlying numbers are not catastrophic (-3 GD from 3, 2-3 one-goal losses to Chelsea and Palace), and they have taken points off big sides in recent seasons. If Fulham absorb pressure in a low block and punish transition moments as Forest did, a third 2-2 of the season at Anfield - or even an away smash-and-grab - is a plausible tail.",
+    "summary": "Market-blind 1X2 forecast for Liverpool vs Fulham (EPL GW4, Anfield, 2026-09-12 14:00 UTC). Liverpool unbeaten (1W 2D, +2 GD) with strong aggregate xG and Isak in scoring form, at home against a Fulham side winless on the season with defensive frailties (2-3 home losses to Chelsea and Palace) and two midfield/defensive absentees. The main drag on home probability is Liverpool's three-match home draw streak and the Iraola transition still settling. Forecast: home 0.66 / draw 0.21 / away 0.13, medium confidence, no vetoes.",
+    "id": "daily-20260911T000548Z-m011",
+    "case_id": "daily-20260911T000548Z-m011",
+    "cutoff_at": "2026-09-11T00:15:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-11T00:15:59.006014Z",
+    "case_hash": "sha256:a5abe1e2e0f17d81",
     "template_version": "1",
     "status": "PENDING"
   }

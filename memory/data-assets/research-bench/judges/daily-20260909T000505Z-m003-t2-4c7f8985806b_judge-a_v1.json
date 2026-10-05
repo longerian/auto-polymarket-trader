@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260909T000505Z-m003-t2-4c7f8985806b",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sky-sport-italia-probabili-formazioni",
+    "evidence-1-the-athletic-nyt-match-page-injury-report",
+    "evidence-2-roundtable-rb-leipzig-beat-citing-demichelis-press-conference",
+    "evidence-4-ansa"
+  ],
+  "rationale": "证据阶梯质量良好：核心主张（Como 状态与近全员、Leipzig 赛季首败+近6欧冠客场不胜+多名一线队缺阵）由多个独立且可靠的来源支撑——The Athletic 伤病报告（权威、与 playmakerstats/Yahoo 交叉一致）、Sky Sport Italia 本地阵容情报（含两个首发疑问的具体细节）、引用主帅发布会原话的 beat 报道，以及比赛日当天 ANSA 国家通讯社的 T-2 时效内一手确认。来源类型多样（通讯社/权威媒体/本地beat），时效覆盖赛前一天至比赛日，相互印证且无明显矛盾。推理与置信度校准恰当：明确承认 Como 零欧战经验、Leipzig 三名伤员归队后首发未定等实质不确定性，正确拒绝仅凭单一预测站抬高置信，contrary_case 与 limitations 具体、非装样子，medium 而非 high 是诚实的校准。market_consistency=aligned 与证据方向一致。evidence-3（FootballWhispers 预览）按其自述仅为支持性证据，非结论的关键支柱，故不计入 material。无 veto 理由，无 hindsight 泄漏迹象。判定 CLEAR。",
+  "packet_digest": "sha256:a352a343a8dcde5f24e1c4a7a4e6e0f82cdb1d580227f6c481857c83bffb422b",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b825c2df-4aec-437b-a83b-67b74e6d2b5f",
+    "run_id": "b825c2df-4aec-437b-a83b-67b74e6d2b5f",
+    "model": "glm-5.2"
+  }
+}

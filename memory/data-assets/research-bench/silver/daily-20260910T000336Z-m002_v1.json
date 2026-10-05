@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260910T000336Z-m002",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-sportsmole-preview-forebet-standings",
+      "evidence-1-onefootball-bein-sports",
+      "evidence-3-wolfbet-tips-forebet-standings",
+      "evidence-4-sportsmole-preview-lines-com",
+      "evidence-5-the-stats-zone-starting11-com-besoccer",
+      "evidence-6-lines-com-starting11-com"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

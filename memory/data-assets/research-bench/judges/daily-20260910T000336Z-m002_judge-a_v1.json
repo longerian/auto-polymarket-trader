@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260910T000336Z-m002",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:305a2a5f9ad871be5021c106b592d735389ca47b934b73a458fd423e62a8c8f3",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sportsmole-preview-forebet-standings",
+    "evidence-3-wolfbet-tips-forebet-standings",
+    "evidence-4-sportsmole-preview-lines-com",
+    "evidence-6-lines-com-starting11-com"
+  ],
+  "rationale": "The assessment demonstrates solid research quality and honest epistemics. Strengths: (1) current form and standings are cross-confirmed by independent sources (Sportsmole + Forebet; Wolfbet + Forebet); (2) key squad-downgrade evidence (Greenwood/Aubameyang departures, Gouiri goal concentration) is materially relevant and sourced from two outlets; (3) the packet explicitly surfaces contrary evidence (evidence-6: Marseille's dominant overall H2H 17-12-8 and two 3-1 wins last season) and reconciles the apparent H2H conflict with evidence-2 plausibly across seasons/competitions rather than suppressing it; (4) a substantive contrary_case and limitations section acknowledges the small early-season sample, stale priors, missing xG data, and unresolved fitness doubts. The conclusion (home 0.42 / draw 0.28 / away 0.30, medium confidence, 'aligned' market consistency) is a measured, modest-favorite call that respects the counterarguments — notably draw/away combined (0.58) exceeding home, consistent with the acknowledged uncertainty. Weaknesses are minor: reliance on betting-preview outlets of moderate reliability, a ~10-day-old source for the Lepaul streak (evidence-1), and internal contradiction on 2025-26 H2H results that was flagged but not fully resolved. None of these rise to WATCH-level concerns given they were disclosed and did not overstate the conclusion. No vetoes; evidence supports the stated ranking and confidence calibration.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a13ed430-003d-45d8-95c1-bd0380c17b57",
+    "run_id": "a13ed430-003d-45d8-95c1-bd0380c17b57",
+    "model": "glm-5.2"
+  }
+}

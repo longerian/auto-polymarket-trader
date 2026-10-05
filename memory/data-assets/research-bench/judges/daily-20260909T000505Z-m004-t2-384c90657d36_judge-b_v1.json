@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260909T000505Z-m004-t2-384c90657d36",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.86,
+  "material_evidence_ids": [
+    "evidence-0-bulinews",
+    "evidence-1-yahoo-sports",
+    "evidence-2-sports-mole",
+    "evidence-3-fotmob"
+  ],
+  "rationale": "证据质量高：≥3 家独立出版方（Bulinews、Yahoo/通讯社、Sports Mole、FotMob）交叉一致，核心事实（Bayern 周末轮换留力、Musiala 复出无限制、Bodø/Glimt 5-6 人伤缺含拼凑中卫组合）彼此印证且来源可靠（德语区专业媒体 + 英国赛前面板 + 独立数据源）。推理链完整：阵容不对称 → 历史对挪威球队主场全胜 → 本季强势状态，均直接支撑 home 排序；limitations 诚实披露了 T-2 无官方首发、天气无实质影响；contrary_case 真实呈现了反方论点（破密集防守乏力、零封率低、Glimt 不败走势）而非稻草人。扣分项：(1) 全部 5 条证据同向 supports=home，缺乏任何支持 draw/away 排序相对位置的独立证据，排序的下半部分依赖单一推断；(2) Wettbasis 为博彩分析站，仅作历史数据辅助，未列入 material_evidence；(3) 市场一致性 'aligned' 但未见具体价格，无法核查 margin。整体符合 high 置信度声明，无幽灵证据或不可核验来源，判 CLEAR。",
+  "packet_digest": "sha256:3bab18d72a93b81ab875165bd764f2e6c35cfb9355f951629a80ecd131328fda",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:499d6a79-02e1-4d18-b7fa-1ff6e16a84c9",
+    "run_id": "499d6a79-02e1-4d18-b7fa-1ff6e16a84c9",
+    "model": "glm-5.2"
+  }
+}

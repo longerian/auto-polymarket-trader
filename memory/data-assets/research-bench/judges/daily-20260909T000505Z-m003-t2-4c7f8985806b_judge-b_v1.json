@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260909T000505Z-m003-t2-4c7f8985806b",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sky-sport-italia-probabili-formazioni",
+    "evidence-1-the-athletic-nyt-match-page-injury-report",
+    "evidence-2-roundtable-rb-leipzig-beat-citing-demichelis-press-conference",
+    "evidence-3-footballwhispers-preview",
+    "evidence-4-ansa"
+  ],
+  "rationale": "研究质量良好，可判 CLEAR。(1) 证据质量与来源可靠性：5条证据覆盖意大利本地权威媒体（Sky Sport Italia 阵容情报）、权威体育媒体伤病报告（The Athletic，且注明与 playmakerstats/Yahoo 交叉一致）、引用主帅发布会原话的 beat 报道（Roundtable）、国家通讯社比赛日直击（ANSA，T-2 时效内），以及一家独立预测站（FootballWhispers，被正确降权为支持性证据而非独立依据）。来源层级多元、时效递进（赛前两天→比赛日当天），且各条相互印证而非重复计数。(2) 推理充分性：结论（home 排序、medium 置信、market aligned）与证据阶梯一致——Como 状态、主场、对手伤病与欧战颓势均有具体可核事实支撑；limitations 明确列出 Como 零欧战经验、Leipzig 伤员回归首发未定、单站不可为据三项，contrary_case 完整陈述反向风险（Nkunku 等攻击手齐备、开季两连胜、首秀情绪压力），显示非确认偏误推理。medium 而非 high 的定级与所述不确定性相称，属诚实校准。(3) 契约合规：schema 完整、market_id 绑定一致、cutoff 前信息、veto 为空且有充分理由（无失信源、无矛盾关键证据、无内幕迹象）。轻微保留：FootballWhispers 类预测站的独立价值有限，且部分说法（如'Serie A 领头羊'）仅单一来源直接陈述，但均有其他证据间接支持，不构成降级理由。",
+  "packet_digest": "sha256:a352a343a8dcde5f24e1c4a7a4e6e0f82cdb1d580227f6c481857c83bffb422b",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:29159ea5-f515-4709-a1b1-3dee2ec2e097",
+    "run_id": "29159ea5-f515-4709-a1b1-3dee2ec2e097",
+    "model": "glm-5.2"
+  }
+}

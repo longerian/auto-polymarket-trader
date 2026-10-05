@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m011",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-3-sports-mole-preview",
+          "evidence-5-sports-mole-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-3-sports-mole-preview",
+          "evidence-5-sports-mole-preview"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

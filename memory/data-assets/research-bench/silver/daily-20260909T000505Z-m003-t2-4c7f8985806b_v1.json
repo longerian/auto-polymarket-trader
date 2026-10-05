@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260909T000505Z-m003-t2-4c7f8985806b",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-sky-sport-italia-probabili-formazioni",
+      "evidence-1-the-athletic-nyt-match-page-injury-report",
+      "evidence-2-roundtable-rb-leipzig-beat-citing-demichelis-press-conference",
+      "evidence-3-footballwhispers-preview",
+      "evidence-4-ansa"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]
