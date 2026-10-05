@@ -142,6 +142,30 @@ contract; it grants no sequence-2 completion, global-completeness
 (#260), fairness/capacity (#229), run-health, or production
 authority. The module-private genuine-proof validator for the future
 separately contracted completion slice is exported nowhere.
+
+It also exposes the additive V3-04V3c3c one-step proof-gated PREPARE
+completion boundary in
+``trader.application.sidecar_prepare_completion``: the frozen public
+completion idempotency-key schema/prefix constants, the frozen
+``CompleteSidecarPrepareRequest`` and
+``SidecarPrepareCompletionResult``/
+``SidecarPrepareCompletionDisposition`` values, the narrow
+``SidecarPrepareCompletionPort`` Protocol over the existing strict
+sidecar repository ``get``/``append_checkpoint`` semantics, the typed
+fixed-secret-safe distinctly named
+``SidecarPrepareCompletionCommitUnknown`` unresolved-commit failure,
+and the one ``SidecarPrepareCompletionService`` that consumes an
+exact genuine prepare effect proof (re-validated by the c3b private
+handoff at both request construction and service entry), re-proves
+the current durable sequence-1 PREPARE INTENT scene bound by the
+proof and its one committed C1 manifest, mints the
+domain-separated completion idempotency identity with the fixed
+three-entry proof/manifest/work-plan evidence, and attempts at most
+one exact sequence-2 PREPARE ``COMPLETED`` append per invocation; a
+committed result is minted only by the service over the complete
+proven result semantics. The boundary is pre-cutover and grants no
+phase effect, sequence-3 SPAWN, next-phase, parent-finalization,
+#260/#229, or production authority.
 """
 
 from trader.application.product_control_read import (
@@ -239,6 +263,16 @@ from trader.application.sidecar_prepare_assembler import (
     SidecarPrepareAssemblyResult,
     assemble_sidecar_prepare_manifest,
 )
+from trader.application.sidecar_prepare_completion import (
+    SIDECAR_PREPARE_COMPLETION_IDEMPOTENCY_KEY_PREFIX,
+    SIDECAR_PREPARE_COMPLETION_IDEMPOTENCY_KEY_SCHEMA,
+    CompleteSidecarPrepareRequest,
+    SidecarPrepareCompletionCommitUnknown,
+    SidecarPrepareCompletionDisposition,
+    SidecarPrepareCompletionPort,
+    SidecarPrepareCompletionResult,
+    SidecarPrepareCompletionService,
+)
 from trader.application.sidecar_prepare_effect_proof import (
     SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION,
     SIDECAR_PREPARE_EFFECT_PROOF_FINGERPRINT_SCHEMA,
@@ -297,6 +331,8 @@ __all__ = [
     "SIDECAR_INTENT_OPERATION_KEY_SCHEMA",
     "SIDECAR_PHASE_EFFECT_PROOF_CONTRACT_VERSION",
     "SIDECAR_PHASE_EFFECT_PROOF_ID_PREFIX",
+    "SIDECAR_PREPARE_COMPLETION_IDEMPOTENCY_KEY_PREFIX",
+    "SIDECAR_PREPARE_COMPLETION_IDEMPOTENCY_KEY_SCHEMA",
     "SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION",
     "SIDECAR_PREPARE_EFFECT_PROOF_FINGERPRINT_SCHEMA",
     "SIDECAR_PREPARE_EFFECT_PROOF_ID_PREFIX",
@@ -311,6 +347,7 @@ __all__ = [
     "CandidateTimeline",
     "CandidateTimelineEventRead",
     "CompleteSidecarCollectRequest",
+    "CompleteSidecarPrepareRequest",
     "DailyReviewPrepareFactSet",
     "ExplainCandidateRequest",
     "ExplainCandidateResponse",
@@ -368,6 +405,11 @@ __all__ = [
     "SidecarPrepareAssemblyRejection",
     "SidecarPrepareAssemblyResult",
     "SidecarPrepareCommitUnknown",
+    "SidecarPrepareCompletionCommitUnknown",
+    "SidecarPrepareCompletionDisposition",
+    "SidecarPrepareCompletionPort",
+    "SidecarPrepareCompletionResult",
+    "SidecarPrepareCompletionService",
     "SidecarPrepareEffectEvidence",
     "SidecarPrepareEffectProof",
     "SidecarPrepareEffectProofRejection",
