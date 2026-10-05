@@ -1,26 +1,34 @@
 [
-  {
-    "case_id": "daily-20260911T000548Z-m011",
-    "judges": [
-      {
-        "judge_id": "judge-a",
-        "label": "WATCH",
-        "confidence": 0.6,
-        "material_evidence_ids": [
-          "evidence-3-sports-mole-preview",
-          "evidence-5-sports-mole-preview"
-        ]
-      },
-      {
-        "judge_id": "judge-b",
-        "label": "WATCH",
-        "confidence": 0.62,
-        "material_evidence_ids": [
-          "evidence-3-sports-mole-preview",
-          "evidence-5-sports-mole-preview"
-        ]
-      }
-    ],
-    "reason": "low_confidence"
+ {
+  "case_id": "daily-20260911T000548Z-m011",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.6,
+    "material_evidence_ids": [
+     "evidence-3-sports-mole-preview",
+     "evidence-5-sports-mole-preview"
+    ]
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "WATCH",
+    "confidence": 0.62,
+    "material_evidence_ids": [
+     "evidence-3-sports-mole-preview",
+     "evidence-5-sports-mole-preview"
+    ]
+   }
+  ],
+  "reason": "low_confidence",
+  "adjudication": {
+   "adjudicated_by": "human-final-review",
+   "adjudicated_at": "2026-10-05T03:04:55.564240+00:00",
+   "final_label": "WATCH",
+   "method": "user-final",
+   "authorized": "用户 Discord #evolve 2026-10-05 11:04 终审裁定 WATCH",
+   "note": "Liverpool vs Fulham（market 3989251）双判一致 WATCH 0.60/0.62 低置信触发程序性复核，用户终审 WATCH"
   }
+ }
 ]
