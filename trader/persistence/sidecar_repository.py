@@ -201,7 +201,8 @@ The public method set is exactly ``register``/``get``/``get_by_job_id``/
   selection. A new row must strictly re-prove its authorization row,
   equal it on every copied binding, prove a non-empty external handle
   globally unclaimed by any other outcome row, and observe a time at
-  or before the one store clock sampled in the transaction. Exactly
+  or after the authorized dispatch time and at or before the one store
+  clock sampled in the transaction. Exactly
   one immutable row commits; an immutable ``UNKNOWN`` fact is never
   rewritten and no reconciliation edge exists.
 - ``get_spawn_provider_outcome(authorization_id)`` uses one strict
@@ -1969,6 +1970,17 @@ class DailyReviewSidecarRepository:
                 "the provider outcome does not bind the exact durable "
                 "authorization semantics; drift is never adopted"
             )
+        # The observation never precedes the dispatch it observes: the
+        # durable authorization's dispatch time is the lower bound of
+        # every outcome time this boundary can record.
+        if outcome.observed_at < (
+            authorization_record.authorization.provider_request.dispatch_at
+        ):
+            raise SidecarSpawnProviderOutcomeRejection(
+                "the outcome observed_at cannot precede the authorized "
+                "dispatch time; an observation before dispatch is never "
+                "recorded"
+            )
         # The one store clock sample of this outcome: the stored
         # recorded_at never predates the observed time, so no committed
         # row can violate its own read invariant.
@@ -2060,6 +2072,14 @@ class DailyReviewSidecarRepository:
                 "the persisted spawn-provider outcome row does not bind "
                 "the exact durable authorization semantics; corrupt rows "
                 "are never normalized or repaired"
+            )
+        if record.outcome.observed_at < (
+            authorization_record.authorization.provider_request.dispatch_at
+        ):
+            raise SidecarSpawnProviderOutcomeCorruption(
+                "the persisted spawn-provider outcome row records an "
+                "observation time that precedes the authorized dispatch "
+                "time; corrupt rows are never normalized or repaired"
             )
         return record
 

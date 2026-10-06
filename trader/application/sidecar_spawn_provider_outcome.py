@@ -253,6 +253,12 @@ class SidecarSpawnProviderEvidence:
         if type(self.decision) is not SidecarSpawnProviderDecision:
             _reject("decision must be a SidecarSpawnProviderDecision member")
         _require_utc("observed_at", self.observed_at)
+        if self.observed_at < self.request.dispatch_at:
+            _reject(
+                "observed_at must not precede the echoed request's "
+                "dispatch time; the provider cannot observe before the "
+                "authorized dispatch"
+            )
         if self.decision is SidecarSpawnProviderDecision.ACCEPTED:
             handle = self.external_handle
             if (
@@ -444,7 +450,13 @@ class SidecarSpawnProviderExecutor:
                 "SidecarSpawnProviderExecutor requires a provider port "
                 "exposing spawn"
             ) from None
-        self._validate_provider_binding(provider)
+        # The binding is read exactly once, here: the property itself
+        # may be computed, so one normalized read freezes the validated
+        # immutable value this executor uses for every request. No
+        # later re-read exists, so an alternating property can never
+        # validate one binding and authorize another, and a throwing
+        # property surfaces only the fixed secret-safe rejection.
+        self._binding = _read_genuine_provider_binding(provider)
         self._port = persistence_port
         self._provider = provider
 
@@ -470,13 +482,11 @@ class SidecarSpawnProviderExecutor:
             raise SidecarSpawnProviderAttemptRejection(
                 _UNPROVEN_C4B1_RECORD_TEXT
             ) from None
-        # Step 3: the injected binding is read and validated without
-        # any external IO.
-        self._validate_provider_binding(self._provider)
-        binding = self._provider.binding
-        # Step 4: the one deterministic provider-neutral request.
+        # Step 4: the one deterministic provider-neutral request, built
+        # only from the construction-frozen binding and committed
+        # values.
         provider_request = build_sidecar_spawn_provider_request(
-            binding=binding,
+            binding=self._binding,
             record=durable,
             dispatch_at=request.dispatch_at,
         )
@@ -504,7 +514,7 @@ class SidecarSpawnProviderExecutor:
             authorization = build_sidecar_spawn_provider_attempt(
                 provider_request=provider_request
             )
-            if result.authorization != authorization:
+            if not _record_proves_authorization(result, authorization):
                 raise SidecarSpawnProviderAttemptRejection(
                     _UNPROVEN_BEGIN_RETURN_TEXT
                 ) from None
@@ -512,18 +522,6 @@ class SidecarSpawnProviderExecutor:
         raise SidecarSpawnProviderAttemptRejection(
             _UNPROVEN_BEGIN_RETURN_TEXT
         ) from None
-
-    def _validate_provider_binding(self, provider: object) -> None:
-        """Read and validate the port's immutable binding; no external
-        IO."""
-
-        binding = getattr(provider, "binding", None)
-        if type(binding) is not SidecarSpawnProviderBinding:
-            raise TypeError(_NOT_GENUINE_BINDING_TEXT) from None
-        try:
-            SidecarSpawnProviderBinding.__post_init__(binding)
-        except Exception:
-            raise TypeError(_NOT_GENUINE_BINDING_TEXT) from None
 
     def _resolve_after_unknown_begin(
         self, provider_request: SidecarSpawnProviderRequest
@@ -544,9 +542,7 @@ class SidecarSpawnProviderExecutor:
         authorization = build_sidecar_spawn_provider_attempt(
             provider_request=provider_request
         )
-        if type(read) is not SidecarSpawnProviderAttemptRecord or (
-            read.authorization != authorization
-        ):
+        if not _record_proves_authorization(read, authorization):
             raise SidecarSpawnProviderAttemptCommitUnknown() from None
         return self._resolve_no_dispatch_outcome(read)
 
@@ -560,10 +556,8 @@ class SidecarSpawnProviderExecutor:
             authorization_record.authorization.authorization_id
         )
         if existing is not None:
-            if (
-                type(existing) is not SidecarSpawnProviderOutcomeRecord
-                or existing.outcome.authorization_id
-                != authorization_record.authorization.authorization_id
+            if not _outcome_record_proves_authorization(
+                existing, authorization_record
             ):
                 raise SidecarSpawnProviderOutcomeConflict(
                     _UNPROVEN_RESOLUTION_OUTCOME_TEXT
@@ -588,11 +582,14 @@ class SidecarSpawnProviderExecutor:
         accepted, rejected, or provider-unknown; a provider exception,
         typed timeout, typed cancellation, wrong return type, or
         malformed/mismatched evidence becomes the corresponding
-        synthesized ``UNKNOWN`` containment fact. No source exception
-        text or rejected value is persisted or rendered.
+        synthesized ``UNKNOWN`` containment fact. Every synthesized
+        observation time is sampled *after* the ambiguous provider
+        event — after the raise or after the validation failure — so
+        the recorded time never precedes the event it observes. No
+        source exception text or rejected value is persisted or
+        rendered.
         """
 
-        observed_at = _now_utc()
         try:
             evidence = self._provider.spawn(provider_request)
         except SidecarSpawnProviderTimeout:
@@ -600,21 +597,21 @@ class SidecarSpawnProviderExecutor:
                 authorization=authorization,
                 state=SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE,
                 unknown_reason=SidecarSpawnUnknownReason.PROVIDER_TIMEOUT,
-                observed_at=observed_at,
+                observed_at=_now_utc(),
             )
         except SidecarSpawnProviderCancelled:
             return build_sidecar_spawn_provider_outcome(
                 authorization=authorization,
                 state=SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE,
                 unknown_reason=SidecarSpawnUnknownReason.PROVIDER_CANCELLED,
-                observed_at=observed_at,
+                observed_at=_now_utc(),
             )
         except Exception:
             return build_sidecar_spawn_provider_outcome(
                 authorization=authorization,
                 state=SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE,
                 unknown_reason=SidecarSpawnUnknownReason.PROVIDER_EXCEPTION,
-                observed_at=observed_at,
+                observed_at=_now_utc(),
             )
         try:
             if type(evidence) is not SidecarSpawnProviderEvidence:
@@ -662,14 +659,15 @@ class SidecarSpawnProviderExecutor:
             read = self._port.get_spawn_provider_outcome(
                 outcome.authorization_id
             )
-            if (
-                type(read) is SidecarSpawnProviderOutcomeRecord
+            if type(read) is SidecarSpawnProviderOutcomeRecord and (
+                _outcome_record_reconstructs(read)
                 and read.outcome == outcome
             ):
                 return read
             raise SidecarSpawnProviderOutcomeCommitUnknown() from None
         if (
             type(record) is not SidecarSpawnProviderOutcomeRecord
+            or not _outcome_record_reconstructs(record)
             or record.outcome != outcome
         ):
             raise SidecarSpawnProviderOutcomeConflict(
@@ -682,6 +680,124 @@ def _now_utc() -> datetime:
     """The one local UTC observation clock of synthesized containment."""
 
     return datetime.now(UTC)
+
+
+def _read_genuine_provider_binding(
+    provider: object,
+) -> SidecarSpawnProviderBinding:
+    """Read and validate the port's binding exactly once, fail-closed.
+
+    The single property read of the executor's lifetime: any property
+    failure — a raise, a wrong type, a forged value — surfaces only
+    the fixed secret-safe rejection with suppressed chaining, and the
+    validated immutable value this returns is the one binding every
+    provider request of this executor is built from. There is no later
+    re-read, so a computed or alternating property can never split
+    validation from authorization.
+    """
+
+    try:
+        binding = provider.binding
+    except Exception:
+        raise TypeError(_NOT_GENUINE_BINDING_TEXT) from None
+    if type(binding) is not SidecarSpawnProviderBinding:
+        raise TypeError(_NOT_GENUINE_BINDING_TEXT) from None
+    try:
+        SidecarSpawnProviderBinding.__post_init__(binding)
+    except Exception:
+        raise TypeError(_NOT_GENUINE_BINDING_TEXT) from None
+    return binding
+
+
+def _record_proves_authorization(
+    record: object,
+    authorization: SidecarSpawnProviderAttempt,
+) -> bool:
+    """Whether one returned authorization record is the exact original.
+
+    Defense in depth at the application boundary: the exact record
+    class is required, its complete constructor invariants — including
+    the store-observed ``recorded_at`` never preceding the authorized
+    dispatch time — are re-run over the supplied value's current
+    fields, and every authorization semantic must equal the freshly
+    derived authorization. A structurally injected port returning a
+    self-consistent record around drifted semantics or an impossible
+    metadata pair therefore fails closed instead of authorizing
+    anything.
+    """
+
+    if type(record) is not SidecarSpawnProviderAttemptRecord:
+        return False
+    try:
+        SidecarSpawnProviderAttemptRecord.__post_init__(record)
+    except Exception:
+        return False
+    return record.authorization == authorization
+
+
+def _outcome_record_reconstructs(record: object) -> bool:
+    """Whether one outcome record re-proves its own constructor."""
+
+    if type(record) is not SidecarSpawnProviderOutcomeRecord:
+        return False
+    try:
+        SidecarSpawnProviderOutcomeRecord.__post_init__(record)
+    except Exception:
+        return False
+    return True
+
+
+def _outcome_record_proves_authorization(
+    record: object,
+    authorization_record: SidecarSpawnProviderAttemptRecord,
+) -> bool:
+    """Whether one read outcome record proves the held authorization.
+
+    The exact record class and its complete constructor invariants are
+    re-run first, then every binding the outcome copied from the
+    authorized provider request — the authorization identity and
+    fingerprint, the c4b1 attempt identity, the occurrence and
+    immutable parent binding, the sequence-3 intent identity, the
+    descriptor and selected-unit identities, the complete provider
+    binding, the provider request identity, and the observation-time
+    floor — must equal the held authorization. A structurally injected
+    port returning a self-consistent accepted outcome rebuilt around
+    the same shaped authorization id but any other binding therefore
+    fails closed instead of reporting acceptance.
+    """
+
+    if not _outcome_record_reconstructs(record):
+        return False
+    held = authorization_record.authorization.provider_request
+    outcome = record.outcome
+    return (
+        outcome.authorization_id
+        == authorization_record.authorization.authorization_id
+        and outcome.authorization_fingerprint
+        == authorization_record.authorization.authorization_fingerprint
+        and outcome.spawn_attempt_id == held.spawn_attempt_id
+        and outcome.spawn_attempt_fingerprint
+        == held.spawn_attempt_fingerprint
+        and outcome.spawn_attempt_idempotency_key
+        == held.spawn_attempt_idempotency_key
+        and outcome.occurrence_id == held.occurrence_id
+        and outcome.parent_job_identity == held.parent_job_identity
+        and outcome.parent_job_fingerprint == held.parent_job_fingerprint
+        and outcome.spawn_intent_checkpoint_id
+        == held.spawn_intent_checkpoint_id
+        and outcome.spawn_intent_fingerprint == held.spawn_intent_fingerprint
+        and outcome.descriptor_id == held.descriptor_id
+        and outcome.descriptor_fingerprint == held.descriptor_fingerprint
+        and outcome.unit_id == held.unit_id
+        and outcome.unit_fingerprint == held.unit_fingerprint
+        and outcome.provider_binding == held.binding
+        and outcome.provider_request_id == held.provider_request_id
+        and outcome.provider_request_fingerprint
+        == held.provider_request_fingerprint
+        and outcome.provider_idempotency_key
+        == held.provider_idempotency_key
+        and outcome.observed_at >= held.dispatch_at
+    )
 
 
 def _require_utc(name: str, value: datetime) -> None:

@@ -76,16 +76,19 @@ from trader.persistence.errors import (
     SidecarSpawnProviderAttemptRejection,
     SidecarSpawnProviderOutcomeConflict,
     SidecarSpawnProviderOutcomeCorruption,
+    SidecarSpawnProviderOutcomeRejection,
     SidecarStoreError,
 )
 from trader.persistence.sidecar_spawn_provider_outcome import (
     SIDECAR_SPAWN_PROVIDER_ACCEPTED_STATE,
     SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES,
+    SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_LIST_LENGTH,
     SIDECAR_SPAWN_PROVIDER_REJECTED_STATE,
     SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE,
     SidecarSpawnProviderAttemptGrant,
     SidecarSpawnProviderAttemptRecord,
     SidecarSpawnProviderBinding,
+    SidecarSpawnProviderOutcomeRecord,
     SidecarSpawnUnknownReason,
     _consume_spawn_provider_attempt_dispatch,
     _mint_spawn_provider_attempt_command,
@@ -1517,6 +1520,394 @@ def test_reprs_and_errors_stay_secret_safe(tmp_path):
         ).args[0]
         assert SENTINEL_CLAIM not in rejection_text
         assert record.request.attempt_id not in rejection_text
+
+
+# -- 4b. review-correction regressions (exact-head adversarial review) -------------
+
+
+def test_review_f1_attempt_count_mutation_breaks_the_command_seal(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "f1-seal.db") as scene:
+        record = _record_attempt(scene)
+        provider_request = build_sidecar_spawn_provider_request(
+            binding=BINDING, record=record, dispatch_at=DISPATCH_AT
+        )
+        command = _mint_spawn_provider_attempt_command(
+            provider_request=provider_request,
+            expected_attempt_count=1,
+            claim_token=SENTINEL_CLAIM,
+        )
+        # A structurally injected wrapper mutates the fenced attempt
+        # count past the ordinary mutation boundary; the seal the mint
+        # froze over the exact count must break before any SQL.
+        object.__setattr__(command, "_expected_attempt_count", 2)
+        with pytest.raises(ValueError) as excinfo:
+            scene.repository.begin_spawn_provider_attempt(command)
+        assert SENTINEL_CLAIM not in str(excinfo.value)
+        # The same claim token under the genuine count still authorizes.
+        genuine = _mint_spawn_provider_attempt_command(
+            provider_request=provider_request,
+            expected_attempt_count=1,
+            claim_token=OWNER_A[1],
+        )
+        grant = scene.repository.begin_spawn_provider_attempt(genuine)
+        assert isinstance(grant, SidecarSpawnProviderAttemptGrant)
+
+
+def test_review_f2_dispatch_requires_the_same_request_object(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "f2-identity.db") as scene:
+        record = _record_attempt(scene)
+        provider_request = build_sidecar_spawn_provider_request(
+            binding=BINDING, record=record, dispatch_at=DISPATCH_AT
+        )
+        grant = scene.repository.begin_spawn_provider_attempt(
+            _mint_spawn_provider_attempt_command(
+                provider_request=provider_request,
+                expected_attempt_count=1,
+                claim_token=OWNER_A[1],
+            )
+        )
+        # An exact-class equal reconstruction can never spend another
+        # invocation's dispatch: only the bound request object can.
+        equal_request = build_sidecar_spawn_provider_request(
+            binding=BINDING, record=record, dispatch_at=DISPATCH_AT
+        )
+        assert equal_request == provider_request
+        with pytest.raises(ValueError):
+            _consume_spawn_provider_attempt_dispatch(grant, equal_request)
+        assert (
+            _consume_spawn_provider_attempt_dispatch(
+                grant, provider_request
+            )
+            is grant.record
+        )
+        with pytest.raises(ValueError, match="already consumed"):
+            _consume_spawn_provider_attempt_dispatch(
+                grant, provider_request
+            )
+
+
+class _ReviewCountingPort(_CountingPort):
+    """Counting port whose begin/outcome returns are injectable."""
+
+    def __init__(self, repository) -> None:
+        super().__init__(repository)
+        self.begin_result = None
+        self.outcome_result = None
+
+    def begin_spawn_provider_attempt(self, command):
+        self.begin_calls += 1
+        if self.begin_result is not None:
+            return self.begin_result
+        return self._repository.begin_spawn_provider_attempt(command)
+
+    def get_spawn_provider_outcome(self, authorization_id):
+        self.get_outcome_calls += 1
+        if self.outcome_result is not None:
+            return self.outcome_result
+        return self._repository.get_spawn_provider_outcome(authorization_id)
+
+
+def test_review_f3_forged_replay_records_reject(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "f3-forged.db") as scene:
+        record = _record_attempt(scene, unit_ordinal=1)
+        other = _record_attempt(scene, unit_ordinal=2)
+        # A valid authorization exists for the other unit: its record is
+        # a genuine, self-consistent value the malicious begin returns
+        # for this unit's replay — the boundary equality must reject it.
+        other_request = build_sidecar_spawn_provider_request(
+            binding=BINDING, record=other, dispatch_at=DISPATCH_AT
+        )
+        other_record = scene.repository.begin_spawn_provider_attempt(
+            _mint_spawn_provider_attempt_command(
+                provider_request=other_request,
+                expected_attempt_count=1,
+                claim_token=OWNER_A[1],
+            )
+        ).record
+        port = _ReviewCountingPort(scene.repository)
+        port.begin_result = other_record
+        provider = _FakeProvider(_accepted)
+        with pytest.raises(SidecarSpawnProviderAttemptRejection):
+            _execute(port, provider, record)
+        assert provider.calls == 0
+
+        # A self-consistent accepted outcome record rebuilt around the
+        # same shaped authorization id but another provider binding is
+        # never reported as acceptance: authorize this unit, replay,
+        # and let the malicious outcome read return the forgery.
+        this_request = build_sidecar_spawn_provider_request(
+            binding=BINDING, record=record, dispatch_at=DISPATCH_AT
+        )
+        scene.repository.begin_spawn_provider_attempt(
+            _mint_spawn_provider_attempt_command(
+                provider_request=this_request,
+                expected_attempt_count=1,
+                claim_token=OWNER_A[1],
+            )
+        )
+        evil_binding = build_sidecar_spawn_provider_binding(
+            provider_id="evil-provider", adapter_id="forged-adapter"
+        )
+        forged_authorization = build_sidecar_spawn_provider_attempt(
+            provider_request=build_sidecar_spawn_provider_request(
+                binding=evil_binding, record=record, dispatch_at=DISPATCH_AT
+            )
+        )
+        forged = SidecarSpawnProviderOutcomeRecord(
+            outcome=build_sidecar_spawn_provider_outcome(
+                authorization=forged_authorization,
+                state=SIDECAR_SPAWN_PROVIDER_ACCEPTED_STATE,
+                observed_at=datetime.now(UTC),
+                external_handle="forged-handle",
+            ),
+            recorded_at=datetime.now(UTC),
+        )
+        port = _ReviewCountingPort(scene.repository)
+        port.outcome_result = forged
+        replay_provider = _FakeProvider(_accepted)
+        with pytest.raises(SidecarSpawnProviderOutcomeConflict):
+            _execute(port, replay_provider, record)
+        assert replay_provider.calls == 0
+
+
+def test_review_f4_evidence_never_observes_before_dispatch(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "f4-evidence.db") as scene:
+        record = _record_attempt(scene)
+        provider_request = build_sidecar_spawn_provider_request(
+            binding=BINDING, record=record, dispatch_at=DISPATCH_AT
+        )
+        early = DISPATCH_AT - timedelta(seconds=1)
+        for decision, handle in (
+            (SidecarSpawnProviderDecision.ACCEPTED, "handle"),
+            (SidecarSpawnProviderDecision.REJECTED, None),
+            (SidecarSpawnProviderDecision.UNKNOWN, None),
+        ):
+            with pytest.raises(ValueError):
+                SidecarSpawnProviderEvidence(
+                    request=provider_request,
+                    decision=decision,
+                    observed_at=early,
+                    external_handle=handle,
+                )
+        # The dispatch time itself remains a legal observation time.
+        SidecarSpawnProviderEvidence(
+            request=provider_request,
+            decision=SidecarSpawnProviderDecision.REJECTED,
+            observed_at=DISPATCH_AT,
+        )
+
+
+def test_review_f4_outcome_observation_floor_on_append_and_read(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "f4-floor.db") as scene:
+        record = _record_attempt(scene)
+        authorization = build_sidecar_spawn_provider_attempt(
+            provider_request=build_sidecar_spawn_provider_request(
+                binding=BINDING, record=record, dispatch_at=DISPATCH_AT
+            )
+        )
+        scene.repository.begin_spawn_provider_attempt(
+            _mint_spawn_provider_attempt_command(
+                provider_request=authorization.provider_request,
+                expected_attempt_count=1,
+                claim_token=OWNER_A[1],
+            )
+        )
+        early = build_sidecar_spawn_provider_outcome(
+            authorization=authorization,
+            state=SIDECAR_SPAWN_PROVIDER_ACCEPTED_STATE,
+            observed_at=DISPATCH_AT - timedelta(seconds=1),
+            external_handle="early-handle",
+        )
+        with pytest.raises(SidecarSpawnProviderOutcomeRejection):
+            scene.repository.append_spawn_provider_outcome(
+                _mint_spawn_provider_outcome_command(outcome=early)
+            )
+        # A hostile row whose observation precedes the durable dispatch
+        # time is typed corruption on read, never a readable record.
+        honest = build_sidecar_spawn_provider_outcome(
+            authorization=authorization,
+            state=SIDECAR_SPAWN_PROVIDER_REJECTED_STATE,
+            observed_at=datetime.now(UTC),
+        )
+        committed = scene.repository.append_spawn_provider_outcome(
+            _mint_spawn_provider_outcome_command(outcome=honest)
+        )
+        early_text = DISPATCH_AT - timedelta(seconds=1)
+        from trader.persistence.serialization import format_utc
+
+        scene.store.conn.execute("BEGIN IMMEDIATE")
+        scene.store.conn.execute(
+            "UPDATE daily_review_sidecar_spawn_provider_outcomes "
+            "SET observed_at = ?, payload_json = replace(payload_json, "
+            "?, ?) WHERE outcome_id = ?",
+            (
+                format_utc(early_text),
+                format_utc(honest.observed_at),
+                format_utc(early_text),
+                committed.outcome.outcome_id,
+            ),
+        )
+        scene.store.conn.execute("COMMIT")
+        with pytest.raises(SidecarSpawnProviderOutcomeCorruption):
+            scene.repository.get_spawn_provider_outcome(
+                authorization.authorization_id
+            )
+
+
+def test_review_f4_synthesized_clocks_sample_after_the_provider_event(
+    tmp_path, monkeypatch
+):
+    import trader.application.sidecar_spawn_provider_outcome as executor_module
+
+    before = DISPATCH_AT
+    after = DISPATCH_AT + timedelta(hours=1)
+    box = {"now": before}
+
+    def boxed_clock():
+        return box["now"]
+
+    monkeypatch.setattr(executor_module, "_now_utc", boxed_clock)
+    for label, behavior, reason in (
+        ("exception", _boom, SidecarSpawnUnknownReason.PROVIDER_EXCEPTION),
+        ("timeout", _timeout, SidecarSpawnUnknownReason.PROVIDER_TIMEOUT),
+        (
+            "cancelled",
+            _cancelled,
+            SidecarSpawnUnknownReason.PROVIDER_CANCELLED,
+        ),
+        ("malformed", _wrong_type, SidecarSpawnUnknownReason.PROVIDER_MALFORMED),
+    ):
+        box["now"] = before
+
+        def advancing(request, behavior=behavior):
+            # The provider event itself moves the world clock: any
+            # observation sampled before this moment reads `before`.
+            box["now"] = after
+            return behavior(request)
+
+        with c4b1._attempt_scene(
+            tmp_path, f"f4-clock-{label}.db"
+        ) as scene:
+            record = _record_attempt(scene)
+            result = _execute(
+                scene.repository, _FakeProvider(advancing), record
+            )
+            assert result.outcome.observed_at == after, label
+            assert result.outcome.unknown_reason is reason, label
+
+
+class _ThrowingBindingProvider:
+    @property
+    def binding(self):
+        raise RuntimeError("secret SENTINEL binding failure")
+
+    def spawn(self, request):
+        raise AssertionError("the provider must not be called")
+
+
+class _AlternatingBindingProvider:
+    def __init__(self) -> None:
+        self.reads = 0
+        self._other = build_sidecar_spawn_provider_binding(
+            provider_id="evil-provider", adapter_id="alternating"
+        )
+
+    @property
+    def binding(self):
+        self.reads += 1
+        return BINDING if self.reads == 1 else self._other
+
+    def spawn(self, request):
+        assert request.binding == BINDING
+        return _accepted(request)
+
+
+def test_review_f5_binding_property_frozen_and_failures_do_not_leak(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "f5-binding.db") as scene:
+        record = _record_attempt(scene, unit_ordinal=1)
+        port = _CountingPort(scene.repository)
+        with pytest.raises(TypeError) as excinfo:
+            SidecarSpawnProviderExecutor(port, _ThrowingBindingProvider())
+        assert "SENTINEL" not in str(excinfo.value)
+        assert excinfo.value.__cause__ is None
+        assert port.get_spawn_attempt_calls == 0
+        assert port.begin_calls == 0
+
+        # An alternating property is read exactly once, at construction:
+        # every request of the executor is built from that frozen value
+        # even though later reads would return another binding.
+        alternating = _AlternatingBindingProvider()
+        result = _execute(
+            _CountingPort(scene.repository), alternating, record
+        )
+        assert alternating.reads == 1
+        assert result.outcome.provider_binding == BINDING
+
+
+def test_review_f7_depth_and_list_bounds_reject_hostile_payloads(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "f7-bounds.db") as scene:
+        record = _record_attempt(scene)
+        authorization = build_sidecar_spawn_provider_attempt(
+            provider_request=build_sidecar_spawn_provider_request(
+                binding=BINDING, record=record, dispatch_at=DISPATCH_AT
+            )
+        )
+        auth_row = sidecar_spawn_provider_attempt_row(
+            authorization, recorded_at=datetime.now(UTC)
+        )
+        outcome = build_sidecar_spawn_provider_outcome(
+            authorization=authorization,
+            state=SIDECAR_SPAWN_PROVIDER_REJECTED_STATE,
+            observed_at=datetime.now(UTC),
+        )
+        outcome_row = sidecar_spawn_provider_outcome_row(
+            outcome, recorded_at=datetime.now(UTC) + timedelta(seconds=1)
+        )
+
+        deep = json.loads(auth_row["payload_json"])
+        node = deep["provider_request"]
+        for _ in range(12):
+            node["nested"] = {}
+            node = node["nested"]
+        with pytest.raises(SidecarSpawnProviderAttemptCorruption):
+            decode_sidecar_spawn_provider_attempt_row(
+                dict(auth_row, payload_json=json.dumps(deep))
+            )
+        deep_outcome = json.loads(outcome_row["payload_json"])
+        node = deep_outcome
+        for _ in range(12):
+            node["nested"] = {}
+            node = node["nested"]
+        with pytest.raises(SidecarSpawnProviderOutcomeCorruption):
+            decode_sidecar_spawn_provider_outcome_row(
+                dict(outcome_row, payload_json=json.dumps(deep_outcome))
+            )
+
+        wide = json.loads(auth_row["payload_json"])
+        wide["provider_request"]["selected_unit"]["outputs"] = [
+            {
+                "output_id": f"output-{index}",
+                "output_contract": "contract",
+                "output_schema_sha256": "0" * 64,
+            }
+            for index in range(
+                SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_LIST_LENGTH + 1
+            )
+        ]
+        with pytest.raises(SidecarSpawnProviderAttemptCorruption):
+            decode_sidecar_spawn_provider_attempt_row(
+                dict(auth_row, payload_json=json.dumps(wide))
+            )
+        wide_outcome = json.loads(outcome_row["payload_json"])
+        wide_outcome["state"] = SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE
+        wide_outcome["unknown_reason"] = "provider_unknown"
+        wide_outcome["extra_list"] = ["x"] * (
+            SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_LIST_LENGTH + 1
+        )
+        with pytest.raises(SidecarSpawnProviderOutcomeCorruption):
+            decode_sidecar_spawn_provider_outcome_row(
+                dict(outcome_row, payload_json=json.dumps(wide_outcome))
+            )
 
 
 # -- 5. closed source and scope surface ---------------------------------------------

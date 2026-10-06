@@ -861,6 +861,71 @@ def test_missing_partial_unique_index_fails_closed(tmp_path):
     assert excinfo.value.reason == "malformed_schema"
 
 
+def test_wrong_partial_index_predicates_fail_closed(tmp_path):
+    # A partial unique index is only as strong as its WHERE clause: a
+    # column-shaped replacement whose predicate covers fewer rows than
+    # ``external_handle IS NOT NULL`` never enforces the required
+    # global non-null handle uniqueness and fails closed on reopen.
+    predicates = {
+        "constant": "external_handle = 'one-handle'",
+        "filtered": (
+            "external_handle IS NOT NULL AND state = 'accepted'"
+        ),
+        "inverted": "external_handle IS NULL",
+        "missing-where": None,
+    }
+    for label, predicate in predicates.items():
+        path = tmp_path / f"predicate-{label}.db"
+        with CandidateStore.open(path):
+            pass
+        conn = sqlite3.connect(str(path))
+        try:
+            conn.execute("BEGIN")
+            conn.execute(
+                "DROP INDEX idx_spawn_provider_outcomes_external_handle"
+            )
+            if predicate is None:
+                conn.execute(
+                    "CREATE UNIQUE INDEX replacement ON "
+                    "daily_review_sidecar_spawn_provider_outcomes("
+                    "external_handle)"
+                )
+            else:
+                conn.execute(
+                    "CREATE UNIQUE INDEX replacement ON "
+                    "daily_review_sidecar_spawn_provider_outcomes("
+                    f"external_handle) WHERE {predicate}"
+                )
+            conn.execute("COMMIT")
+        finally:
+            conn.close()
+        with pytest.raises(V3StoreIdentityError) as excinfo:
+            CandidateStore.open(path)
+        assert excinfo.value.reason == "malformed_schema", label
+
+    # The canonical predicate still reopens, including a rebuilt index
+    # under another name with different casing and spacing.
+    path = tmp_path / "predicate-canonical.db"
+    with CandidateStore.open(path):
+        pass
+    conn = sqlite3.connect(str(path))
+    try:
+        conn.execute("BEGIN")
+        conn.execute(
+            "DROP INDEX idx_spawn_provider_outcomes_external_handle"
+        )
+        conn.execute(
+            "CREATE UNIQUE INDEX replacement ON "
+            "daily_review_sidecar_spawn_provider_outcomes(external_handle) "
+            "where  external_handle  is  not  null"
+        )
+        conn.execute("COMMIT")
+    finally:
+        conn.close()
+    with CandidateStore.open(path):
+        pass
+
+
 def test_mixed_v2_v3_marker_fails_closed(tmp_path):
     mixed = tmp_path / "mixed.db"
     with CandidateStore.open(mixed):

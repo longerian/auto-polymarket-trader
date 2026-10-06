@@ -193,6 +193,18 @@ SIDECAR_SPAWN_PROVIDER_OUTCOME_STATES = frozenset(
 #: never truncated.
 SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES = 32768
 
+#: The one documented fixed maximum nesting depth of each canonical
+#: payload. Hostile nesting beyond it is rejected by the bounded
+#: container walk before any domain reconstruction, never by parser
+#: recursion luck.
+SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_DEPTH = 8
+
+#: The one documented fixed maximum array length of each canonical
+#: payload (the outputs list is the only legitimate array, and its
+#: bound stays far below this). Longer arrays reject before any domain
+#: reconstruction.
+SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_LIST_LENGTH = 64
+
 #: The fixed bound of every non-empty external handle.
 SIDECAR_SPAWN_PROVIDER_EXTERNAL_HANDLE_MAX_LENGTH = 256
 
@@ -1559,6 +1571,7 @@ def _decode_authorization_payload(raw: str) -> SidecarSpawnProviderAttempt:
         object_pairs_hook=_reject_duplicate_keys,
         parse_constant=_reject_non_finite,
     )
+    _validate_container_bounds(payload)
     if type(payload) is not dict or set(payload) != _AUTHORIZATION_KEYS:
         raise ValueError("payload has an unknown field set")
     if payload["$schema"] != SIDECAR_SPAWN_PROVIDER_AUTHORIZATION_SCHEMA:
@@ -1816,6 +1829,7 @@ def _decode_outcome_payload(raw: str) -> SidecarSpawnProviderOutcome:
         object_pairs_hook=_reject_duplicate_keys,
         parse_constant=_reject_non_finite,
     )
+    _validate_container_bounds(payload)
     if type(payload) is not dict or set(payload) != _OUTCOME_KEYS:
         raise ValueError("payload has an unknown field set")
     if payload["$schema"] != SIDECAR_SPAWN_PROVIDER_OUTCOME_SCHEMA:
@@ -2379,7 +2393,14 @@ class _SidecarSpawnProviderAttemptCommand:
         object.__setattr__(self, "_expected_attempt_count", expected_attempt_count)
         object.__setattr__(self, "_claim_token", claim_token)
         object.__setattr__(self, "_token_pin", claim_token)
-        object.__setattr__(self, "_seal", _command_seal(provider_request))
+        object.__setattr__(
+            self,
+            "_seal",
+            _command_seal(
+                provider_request,
+                expected_attempt_count=expected_attempt_count,
+            ),
+        )
         capability = _CommandCapability(token)
         object.__setattr__(self, "_capability", capability)
         capability._bind_command(self)
@@ -2403,12 +2424,26 @@ class _SidecarSpawnProviderAttemptCommand:
         return self._claim_token
 
     def is_bound_original(self) -> bool:
-        """Whether this exact object is the one the capability binds."""
+        """Whether this exact object is the one the capability binds.
+
+        The seal is recomputed over the object's current provider
+        request semantics *and its current expected attempt count*, so
+        a reflectively swapped request or a structurally injected
+        attempt-count replacement — either one made through
+        ``object.__setattr__`` past the ordinary mutation boundary —
+        breaks the seal here and the repository's pre-SQL validation
+        rejects the command. The claim token stays out of every
+        fingerprint; its tamper evidence remains the identity pin.
+        """
 
         return (
             type(self._capability) is _CommandCapability
             and self._capability.is_bound_to(self)
-            and self._seal == _command_seal(self._request)
+            and self._seal
+            == _command_seal(
+                self._request,
+                expected_attempt_count=self._expected_attempt_count,
+            )
             and self._claim_token is self._token_pin
         )
 
@@ -2565,13 +2600,26 @@ def _validate_spawn_provider_outcome_command(command: object) -> None:
         _reject(_COMMAND_NOT_GENUINE_TEXT)
 
 
-def _command_seal(request: SidecarSpawnProviderRequest) -> str:
-    """The domain-separated tamper-evidence seal of one begin command."""
+def _command_seal(
+    request: SidecarSpawnProviderRequest,
+    *,
+    expected_attempt_count: int,
+) -> str:
+    """The domain-separated tamper-evidence seal of one begin command.
+
+    SHA-256 over a versioned canonical tuple of the request's own
+    content-addressed fingerprint, its provider idempotency key, and
+    the exact expected attempt count the command fences: swapping any
+    one of them through any path breaks the seal the mint froze. The
+    fencing claim token is deliberately absent because it is never
+    fingerprinted — its tamper evidence is the mint's identity pin.
+    """
 
     payload = {
         "$schema": _COMMAND_SEAL_SCHEMA,
         "provider_request_fingerprint": request.provider_request_fingerprint,
         "provider_idempotency_key": request.provider_idempotency_key,
+        "expected_attempt_count": expected_attempt_count,
     }
     return sha256_hex(_canonical_dumps(payload))
 
@@ -2664,17 +2712,18 @@ class _SidecarSpawnProviderDispatch:
 
     Created only by the grant mint's token, and bound — exactly once,
     at the genuine construction — to the one original grant object and
-    the one exact provider request: the first ``_bind_grant`` claim
-    wins, rebinding to any other object or request rejects with the one
-    fixed secret-safe bind text, and the single ``_consume`` proves
-    object identity plus complete request equality before flipping its
-    one-use marker — a second consume of any capability rejects with
-    the one fixed secret-safe reuse text. Because the binding is
-    identity, not any copied value, an exact-class clone that copies
-    every slot still fails the consume. Immutable under ordinary
-    supported Python operations, non-serializable, never rendered, and
-    like every authority boundary here not a sandbox against
-    reflection.
+    the one exact provider request *object*: the first ``_bind_grant``
+    claim wins, rebinding to any other object or request rejects with
+    the one fixed secret-safe bind text, and the single ``_consume``
+    proves grant identity plus request object identity before flipping
+    its one-use marker — a second consume of any capability rejects
+    with the one fixed secret-safe reuse text. Because the binding is
+    object identity, not any copied value, an exact-class clone or a
+    directly reconstructed equal request can never consume the dispatch
+    even though it compares equal; only the one original request object
+    the mint bound can. Immutable under ordinary supported Python
+    operations, non-serializable, never rendered, and like every
+    authority boundary here not a sandbox against reflection.
     """
 
     __slots__ = ("_grant", "_request", "_consumed")
@@ -2697,9 +2746,7 @@ class _SidecarSpawnProviderDispatch:
         if bound is None:
             object.__setattr__(self, "_grant", grant)
             object.__setattr__(self, "_request", provider_request)
-        elif bound is not grant or (
-            self._request != provider_request
-        ):
+        elif bound is not grant or self._request is not provider_request:
             _reject(_DISPATCH_BIND_TEXT)
 
     def _consume(
@@ -2707,15 +2754,19 @@ class _SidecarSpawnProviderDispatch:
         grant: SidecarSpawnProviderAttemptGrant,
         provider_request: SidecarSpawnProviderRequest,
     ) -> None:
-        """Consume the one dispatch exactly once for the bound pair."""
+        """Consume the one dispatch exactly once for the bound pair.
+
+        Requires the exact same request object the mint bound — never
+        an equal value — so a directly reconstructed exact-class equal
+        request cannot spend another invocation's dispatch.
+        """
 
         if self._consumed:
             _reject(_DISPATCH_REUSED_TEXT)
         if (
             self._grant is not grant
-            or type(provider_request)
-            is not SidecarSpawnProviderRequest
-            or self._request != provider_request
+            or type(provider_request) is not SidecarSpawnProviderRequest
+            or self._request is not provider_request
         ):
             _reject(_DISPATCH_BIND_TEXT)
         object.__setattr__(self, "_consumed", True)
@@ -2843,8 +2894,10 @@ def _consume_spawn_provider_attempt_dispatch(
     The application's only path from a fresh authorization to the one
     provider call: the grant must be the exact minted class, still the
     bound original object, and the request the exact pure value the
-    capability bound, and the consume is single-use — every second
-    call, copied grant, cloned capability, replaced request, or duck
+    grant's decoded record proves (value equality) *and* the one exact
+    request object the capability bound (object identity), and the
+    consume is single-use — every second call, copied grant, cloned
+    capability, replaced or merely equal reconstructed request, or duck
     type rejects with one of the fixed secret-safe texts before any
     provider call can proceed. Returns the committed authorization
     record the grant proves.
@@ -2858,9 +2911,10 @@ def _consume_spawn_provider_attempt_dispatch(
         or grant.record.authorization.provider_request != provider_request
     ):
         _reject(_DISPATCH_CONSUME_TEXT)
-    # The capability's own consume raises the one fixed secret-safe
-    # bind/reuse texts directly: every text it can raise is already a
-    # frozen constant of this module.
+    # The capability's own consume requires the same request object it
+    # bound and raises the one fixed secret-safe bind/reuse texts
+    # directly: every text it can raise is already a frozen constant of
+    # this module.
     grant._capability._consume(grant, provider_request)
     return grant.record
 
@@ -2923,6 +2977,32 @@ def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
             raise ValueError("payload objects must not repeat a key")
         result[key] = value
     return result
+
+
+def _validate_container_bounds(node: Any, depth: int = 1) -> None:
+    """Reject hostile nesting depth and array length before reconstruction.
+
+    One deterministic bounded walk over the freshly parsed payload:
+    nesting deeper than the fixed documented bound and any array longer
+    than the fixed documented bound reject here — before any key-set,
+    leaf-type, or domain reconstruction runs — so neither the exact-
+    shape decoder nor the parser's own recursion behavior decides those
+    edges. The walk recurses only after proving the child stays within
+    the depth bound, so it can never itself recurse unboundedly.
+    """
+
+    if depth > SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_DEPTH:
+        raise ValueError("payload nesting exceeds the fixed depth bound")
+    if type(node) is list:
+        if len(node) > SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_LIST_LENGTH:
+            raise ValueError(
+                "payload arrays exceed the fixed length bound"
+            )
+        for item in node:
+            _validate_container_bounds(item, depth + 1)
+    elif type(node) is dict:
+        for value in node.values():
+            _validate_container_bounds(value, depth + 1)
 
 
 def _reject_non_finite(value: str) -> NoReturn:

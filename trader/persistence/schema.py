@@ -689,6 +689,23 @@ REQUIRED_PARTIAL_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
     "daily_review_sidecar_spawn_provider_outcomes": (("external_handle",),),
 }
 
+#: The exact predicate each required partial unique index must carry,
+#: compared after case-folding and whitespace collapsing against the
+#: index's stored SQL. A partial unique index is only as strong as its
+#: WHERE clause: an index covering fewer rows — one constant handle, a
+#: state-filtered subset — never enforces the required global non-null
+#: uniqueness, so column shape plus the partial flag alone is not
+#: identity. PRAGMA introspection exposes no predicate, so this one
+#: edge reads the index's stored SQL text and matches the predicate
+#: canonically, never the statement as a whole.
+REQUIRED_PARTIAL_INDEX_PREDICATES: dict[
+    str, dict[tuple[str, ...], str]
+] = {
+    "daily_review_sidecar_spawn_provider_outcomes": {
+        ("external_handle",): "external_handle is not null",
+    },
+}
+
 #: Non-unique lookup indexes the declared schema requires. Validated by
 #: exact column sequence through PRAGMA introspection, never by index
 #: name: a dropped or reshaped lookup edge fails closed on reopen while
@@ -2516,23 +2533,49 @@ def _unique_index_columns(conn: sqlite3.Connection, table: str) -> set[tuple[str
 def _validate_partial_unique_indexes(
     conn: sqlite3.Connection, scope: frozenset[str] = _ALL_TABLES
 ) -> None:
-    """Validate the required partial unique index shapes.
+    """Validate the required partial unique index shapes and predicates.
 
     A partial unique index enforces uniqueness only over the rows its
     WHERE clause matches, so it is validated by exact column shape
     through PRAGMA introspection with its partial flag set — never by
     matching DDL text — and never satisfies a required full unique or
-    lookup key.
+    lookup key. Because the predicate decides which rows the edge
+    actually protects, a column-shaped partial index whose predicate
+    covers fewer rows than the required one (a constant handle, a
+    filtered subset) is an ambiguous weakened shape and fails closed;
+    that one predicate check reads the index's stored SQL and compares
+    the canonicalized WHERE clause only.
     """
     for table, required_indexes in REQUIRED_PARTIAL_UNIQUE_INDEXES.items():
         if table not in scope:
             continue
-        present = _partial_unique_index_columns(conn, table)
+        partials = _partial_unique_indexes(conn, table)
+        required_predicates = REQUIRED_PARTIAL_INDEX_PREDICATES.get(
+            table, {}
+        )
         for required in required_indexes:
-            if required not in present:
+            candidates = [
+                index_name
+                for columns, index_name in partials
+                if columns == required
+            ]
+            if not candidates:
                 raise V3StoreIdentityError(
                     f"V3 table {table!r} lacks the required partial "
                     f"unique index over {required}",
+                    reason="malformed_schema",
+                )
+            expected_predicate = required_predicates.get(required)
+            if expected_predicate is None:
+                continue
+            if not any(
+                _index_predicate(conn, index_name) == expected_predicate
+                for index_name in candidates
+            ):
+                raise V3StoreIdentityError(
+                    f"V3 table {table!r} carries a partial unique index "
+                    f"over {required} whose WHERE clause does not enforce "
+                    "the required uniqueness predicate",
                     reason="malformed_schema",
                 )
 
@@ -2540,7 +2583,15 @@ def _validate_partial_unique_indexes(
 def _partial_unique_index_columns(
     conn: sqlite3.Connection, table: str
 ) -> set[tuple[str, ...]]:
-    indexes: set[tuple[str, ...]] = set()
+    return {columns for columns, _ in _partial_unique_indexes(conn, table)}
+
+
+def _partial_unique_indexes(
+    conn: sqlite3.Connection, table: str
+) -> set[tuple[tuple[str, ...], str]]:
+    """The column shape and name of every unique partial index."""
+
+    indexes: set[tuple[tuple[str, ...], str]] = set()
     for row in conn.execute(f"PRAGMA index_list({table})").fetchall():
         if not row[2] or not (len(row) > 4 and row[4]):
             # Only unique indexes whose WHERE clause makes them
@@ -2549,8 +2600,30 @@ def _partial_unique_index_columns(
         columns = tuple(
             str(item[2]) for item in conn.execute(f"PRAGMA index_info({row[1]})")
         )
-        indexes.add(columns)
+        indexes.add((columns, str(row[1])))
     return indexes
+
+
+def _index_predicate(conn: sqlite3.Connection, index_name: str) -> str | None:
+    """The canonicalized WHERE clause of one stored index, or ``None``.
+
+    Case-folded, whitespace-collapsed lowercase text after the last
+    ``where`` keyword of the index's stored SQL. Compared only against
+    the frozen predicate spellings this module itself declares, never
+    used to parse or match the statement as a whole.
+    """
+
+    row = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'index' AND name = ?",
+        (index_name,),
+    ).fetchone()
+    if row is None or not isinstance(row[0], str):
+        return None
+    normalized = " ".join(str(row[0]).split()).lower()
+    marker = normalized.rfind(" where ")
+    if marker < 0:
+        return None
+    return normalized[marker + len(" where ") :].strip()
 
 
 def _validate_lookup_indexes(
