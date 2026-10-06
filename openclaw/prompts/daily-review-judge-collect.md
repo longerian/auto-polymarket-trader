@@ -19,6 +19,13 @@
 # 按 respawn-tasks.json 逐字 sessions_spawn 补发，有界等待后重采集一次，
 # 然后照常 finalize。单 (case, judge) 最多 2 次补发，超出 fail-closed 留在
 # journal 与状态汇总。
+#
+## ⚠️ Issue #363 补发两缺口修复（2026-10-06）：① 本 prompt 必须与 gateway
+# 实际 cron message 保持同步（live job 5f498581 曾停留在 #331 之前的版本——
+# 从未调用 planner，respawn-journal.jsonl 直到 2026-10-06 人工首跑才存在；
+# 注册契约见 cron-manifest.yaml）；② 新增 C3.5 validation-rejected 补发：
+# finalize 硬拒（transcript 存在但内容被拒，如 #318 evidence ID typo）也
+# 进入同一 bounded respawn 预算。
 
 ## 角色与失败域（Issue #142 P0-A，强制）
 本 cron 是 daily-review sidecar 的 Run 2：独立 session、独立 run、独立失败域。
@@ -75,7 +82,8 @@
   不足 2 次者写入 `respawn-tasks.json`（含 plan 里原封不动的
   `spawn_task_text`，逐字节复用、禁止重新生成盲包）；超预算者 fail-closed
   写 journal（含 case_id、judge_id、重试次数、原因）并不再补发。
-- stdout `RESPAWN: missing=N emit=K exhausted=M`：
+- stdout `RESPAWN: missing=N rejected=K emit=E exhausted=M`（Issue #363 起含
+  rejected 计数；emit>0 时脚本另打印 `RELAY:` 提示行）：
   - `emit=0`（含 exhausted）→ 不 spawn，按 C2 出口规则继续（finalize 或收尾），
     exhausted 清单如实记入状态汇总。
   - `emit>0` → 用 OpenClaw 的 `read` 工具逐字读取 respawn-tasks.json，对每条
@@ -121,6 +129,29 @@
   投递了裸 judge JSON，#218 家族泄漏复发——本 run 的投递必须只来自 composer
   bundle 且逐条过闸）。
 - **exit ≠ 0**：记入状态汇总，跳过投递（C4/C5），继续 C6 收尾。
+
+### Step C3.5 — validation-rejected 自动补发（Issue #363，确定性 CLI，强制）
+- 触发条件：C3 finalize stderr 出现任何 `CASE-ERROR: ...: validation/adjudication
+  error(s): ...` 行（judge 输出校验硬拒——如 #318 unknown evidence ID、#195
+  PACKET_RELAY_DIGEST_*；transcript 存在但内容被拒，C2.5 的 missing 判定
+  覆盖不到这类）。无 CASE-ERROR validation 行 → 跳过本步，直接 C4。
+- finalize 已把 judge 可归因的硬拒结构化落盘
+  `data/research-bench/finalize-validation-errors.jsonl`（含 plan_sha256、
+  case_id、judge_id；case 成功后写 resolved 标记）。本步单命令运行与 C2.5
+  **同一个** planner（自动读取该 journal，与 missing 共用同一 bounded 预算、
+  同一 respawn-journal）：
+  .venv/bin/python scripts/respawn_missing_judges.py --plan data/research-bench/judge-plan.json
+- stdout `RESPAWN: missing=N rejected=K emit=E exhausted=M`；emit>0 时脚本会
+  打印 `RELAY:` 提示行。
+  - `emit=0` → 不 spawn，照常进 C4；exhausted 清单如实记入状态汇总。
+  - `emit>0` → 按 C2.5 同一契约逐字补发：`read` 工具读取 respawn-tasks.json，
+    每条以 `sessions_spawn` 补发（task 正文 = 条目 `spawn_task_text` **逐字
+    复制**，禁止拼装/摘要/截断/改写/重新生成；禁止 attachments）；随后运行
+    `--confirm-emitted` 确认子命令（同 C2.5）；有界等待约 15 分钟（单 exec
+    `sleep 900`，exec timeout 预算 ≥1000s）；然后**各重跑一次** C2 collect
+    与 C3 finalize；**只允许一轮**，无论结果照常进 C4（与 C2.5 共享 45 分钟
+    总等待硬上限，超限立即停止等待进 C4）。
+- planner exit ≠ 0（PLAN-MISSING）：记入状态汇总，照常进 C4。
 
 ### Step C4 — Spawn 事后审计（Issue #195，finalize 后强制执行）
 - 单命令运行：
@@ -169,6 +200,7 @@
 | C2 COLLECT ok=0（且 missing>0） | 先 C2.5；两轮补发+重采后仍 ok=0 → 跳过 | 跳过 | 跳过 | 跳过，状态汇总收尾 |
 | C2 collect CLI exit≠0 | 跳过 | 跳过 | 跳过 | 跳过，状态汇总收尾 |
 | C2.5 respawn emit=0（预算尽） | 照常（缺失按 retryable） | 执行（只读） | 照常 | 照常 |
+| C3.5 validation-rejected emit=0（预算尽/无 rejected） | 已执行 | 执行（只读） | 照常 | 照常 |
 | C3 finalize exit≠0 | — | 执行（只读） | 跳过 | 跳过，状态汇总收尾 |
 | C4 audit FAIL | — | — | 照常（不阻断） | 照常 |
 | C5 某条 DENY/GATE-ERROR | — | — | 丢弃该条，其余照常 | 照常 |
@@ -200,6 +232,8 @@
   适配器 CLI 失败（collect/finalize/gate/audit exit ≠ 0）按各 Step 的出口
   规则跳过后续对应步骤，run 不升级 error、照常收尾。
 - **禁止本 run spawn 任何 subagent / 等待任何事件**（`sessions_yield` /
-  轮询均禁止）——唯一例外：C2.5 按 respawn CLI 的 respawn-tasks.json 逐字
-  补发（Issue #331 有界重试，最多两轮），等待只允许单 exec `sleep`，
-  禁止事件等待/轮询；本 run 的其余全部输入都是磁盘上的既成事实。
+  轮询均禁止）——唯一例外：C2.5（Issue #331 missing-transcript）与 C3.5
+  （Issue #363 validation-rejected）按 respawn CLI 的 respawn-tasks.json
+  逐字补发（同一 bounded 预算；C2.5 最多两轮 + C3.5 最多一轮，共享 45 分钟
+  总等待硬上限），等待只允许单 exec `sleep`，禁止事件等待/轮询；本 run 的
+  其余全部输入都是磁盘上的既成事实。

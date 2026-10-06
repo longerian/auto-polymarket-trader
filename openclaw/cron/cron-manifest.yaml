@@ -229,6 +229,39 @@
     确定性 prepare→spawn→finalize Python 适配器（Issue #142 P1-D）：LLM
     编排器只负责 judge subagent spawn 与投递。
 
+- name: "Polymarket Judge Collect (Run 2)"
+  id: "5f498581-6ebf-40c2-ab31-d859915ab1f3"  # live gateway job id（Issue #363 首次补录 manifest）
+  schedule:
+    kind: cron
+    expr: "15 22 * * *"  # 每天晚 22:15（Run 1 21:30 spawn 后留 45 分钟 judge 窗口）
+    tz: Asia/Shanghai
+  sessionTarget: isolated
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1536535757907566652"  # #evolve
+  deleteAfterRun: false
+  timeoutSeconds: 3000  # Issue #363：C2.5 最多两轮 + C3.5 一轮补发等待（共享 45min 硬上限）+ collect/finalize/audit，600s 默认必不够；live job 注册时必须同步本值
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1535132427918385212"  # #polymarket（ops 频道，与 sidecar 同策略）
+    cooldownMs: 3600000
+  prompt_file: prompts/daily-review-judge-collect.md
+  description: >
+    Issue #226 方案 B / b4c564a 拆分的 Run 2：从 judge subagent transcript
+    确定性采集输出 → finalize → SpawnAudit → 投递闸门 → #evolve 投递 →
+    human-review 通知。⚠️ Issue #363 取证：本 job 长期未录入 manifest，且
+    live gateway message 曾停留在 #331 之前的版本（"从不 spawn"），导致
+    respawn planner 从未被 cron 调用（respawn-journal.jsonl 直到
+    2026-10-06 人工首跑才存在）。契约：① 所有 python 一律
+    .venv/bin/python 单命令直调（planner 已兼容 py3.10，但依赖仍需 venv）；
+    ② C2.5 missing-transcript 补发（#331）与 C3.5 validation-rejected 补发
+    （#363）共用同一 bounded respawn 预算（单 (plan,case,judge) 最多 2 次，
+    exhausted fail-closed）与同一 respawn-journal，LLM 只逐字转发
+    spawn_task_text；③ live job 更新时必须以 prompts/daily-review-judge-collect.md
+    当前版本为准（本 manifest 是防漂移镜像，prompt 文件是灾备参考兼契约源）。
+
 # ⚠️ Issue #142 P1-C：沉默 not-delivered 投递验证器（alert-only，未注册 gateway job）
 # scripts/verify_daily_delivery.py 在 21:00+窗口（默认 45min）后对 core job
 # （dec9d961-20b6-496c-881d-d39ebe05606e）最后一次 occurrence 做
