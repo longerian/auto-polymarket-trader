@@ -100,6 +100,12 @@ def _journal_finalize_validation(
     try:
         journal_path = bench_root / FINALIZE_VALIDATION_ERRORS_JOURNAL_NAME
         seen: set[tuple[str, str, str, str]] = set()
+        # Issue #363 / R1 P2-1: only journal a `resolved` marker when THIS
+        # (plan_sha256, case_id, judge_id) already has a `rejected` record —
+        # the planner only ever consumes resolved as a suppressor for a
+        # prior rejected entry, so unconditional resolved writes are pure
+        # journal noise (unbounded growth + O(n^2) re-reads).
+        prior_rejected: set[tuple[str, str, str]] = set()
         if journal_path.exists():
             for line in journal_path.read_text(encoding="utf-8").splitlines():
                 line = line.strip()
@@ -118,6 +124,14 @@ def _journal_finalize_validation(
                             str(prior.get("error", "")),
                         )
                     )
+                    if prior.get("kind") == "finalize-validation-rejected":
+                        prior_rejected.add(
+                            (
+                                str(prior.get("plan_sha256", "")),
+                                str(prior.get("case_id", "")),
+                                str(prior.get("judge_id", "")),
+                            )
+                        )
         import time
 
         def _append(kind: str, judge_id: str, error: str) -> None:
@@ -143,6 +157,10 @@ def _journal_finalize_validation(
                     _append("finalize-validation-rejected", m.group(1), m.group(2))
         else:
             for jid in judge_ids:
+                # R1 P2-1: emit resolved ONLY to cancel a prior rejected
+                # record for this same (plan_sha256, case_id, judge_id).
+                if (plan_sha256, case_id, jid) not in prior_rejected:
+                    continue
                 _append("finalize-validation-resolved", jid, "")
         if records:
             journal_path.parent.mkdir(parents=True, exist_ok=True)
@@ -353,6 +371,16 @@ def finalize_from_plan(
 
     Returns (delivery_bundle, results, per_case_errors).
     """
+    # R1 P3-5: an empty plan_sha256 silently no-ops the Issue #363 respawn
+    # journaling (planner scope-matches on sha).  Keep the default for
+    # backward compat, but warn loudly so a future call-site that forgets
+    # the argument is observable instead of silently inert.
+    if not plan_sha256:
+        print(
+            "WARNING: finalize_from_plan called without plan_sha256; "
+            "Issue #363 validation-error journaling is inert for this run "
+            "(respawn planner will not see finalize rejections)"
+        )
     # Index collected outputs per case for deterministic lookup.
     by_case: dict[str, dict[str, dict[str, Any]]] = {}
     for item in judge_inputs:

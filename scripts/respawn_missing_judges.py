@@ -179,6 +179,15 @@ def load_validation_rejected(
             rejected.add(pair)
         elif kind == "finalize-validation-resolved":
             resolved.add(pair)
+        else:
+            # R1 P3-4: observability parity with load_journal — never widen
+            # the respawn set on a half-broken record (fail-closed above),
+            # but DO surface it so operators can see journal corruption.
+            print(
+                f"PROBLEM: unrecognized validation-errors record (line "
+                f"{lineno}, kind={kind!r}) in {journal_path}; entry ignored "
+                "(fail-closed, no respawn)"
+            )
     return rejected - resolved
 
 

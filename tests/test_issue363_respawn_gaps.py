@@ -165,6 +165,7 @@ def test_planner_module_imports_without_datetime_utc():
     3.10 fallback so a bare system-python invocation cannot ImportError
     (Issue #363 gap 1附带发现)."""
     import importlib.util
+    import shutil
     import subprocess
     import sys as _sys
 
@@ -180,6 +181,18 @@ def test_planner_module_imports_without_datetime_utc():
         [_sys.executable, "-c", code], capture_output=True, text=True
     )
     assert "IMPORT-OK" in proc.stdout, proc.stderr
+    # R1 P3-3: genuinely exercise the fallback on a real 3.10 interpreter
+    # when one is available (skip otherwise), instead of only asserting the
+    # alias — the ImportError branch must actually be taken somewhere.
+    py310 = shutil.which("python3.10")
+    if py310 is None:
+        import pytest
+
+        pytest.skip("python3.10 not available on this host")
+    proc310 = subprocess.run(
+        [py310, "-c", code], capture_output=True, text=True
+    )
+    assert "IMPORT-OK" in proc310.stdout, proc310.stderr
     # explicit fallback alias check (no 3.11-only attribute dependency)
     from scripts.respawn_missing_judges import UTC as _UTC
 
@@ -512,22 +525,55 @@ def test_finalize_journals_validation_rejected_for_respawn(tmp_path):
     assert len(lines2) == 2
 
 
+def _seed_rejection(bench: Path, plan_sha: str, case_id: str, judge_id: str):
+    """Pre-write a finalize-validation-rejected record (R1 P2-1 regression)."""
+    rec = {
+        "issue": "363",
+        "kind": "finalize-validation-rejected",
+        "plan_sha256": plan_sha,
+        "case_id": case_id,
+        "judge_id": judge_id,
+        "error": "material_evidence_ids contain unknown IDs",
+    }
+    j = bench / FINALIZE_VALIDATION_ERRORS_JOURNAL_NAME
+    j.parent.mkdir(parents=True, exist_ok=True)
+    with j.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec) + "\n")
+
+
 def test_finalize_writes_resolved_marker_on_success(tmp_path):
+    # R1 P2-1: resolved markers exist ONLY to cancel a prior rejected record
+    # for the same (plan_sha256, case_id, judge_id). Sequence:
+    #   run 1 (rejected)  -> rejected records written
+    #   run 2 (success)   -> resolved markers written, cancelling them
+    # A clean-success run with NO prior rejection writes NOTHING (no noise).
     bench = tmp_path
     plan, inputs, cases = _finalize_fixture(bench, _GOOD_ID)
     plan_sha = hashlib.sha256(json.dumps(plan).encode()).hexdigest()
+
+    # clean success with no prior rejection -> zero journal lines (P2-1)
     bundle, results, per_case_errors = finalize_from_plan(
         plan, inputs, bench_root=bench, cases=cases, plan_sha256=plan_sha
     )
     assert not per_case_errors
     journal = bench / FINALIZE_VALIDATION_ERRORS_JOURNAL_NAME
-    assert journal.exists()
+    assert not journal.exists() or not journal.read_text(encoding="utf-8").strip()
+
+    # seed a prior rejection for the SAME plan_sha, then succeed -> resolved
+    _seed_rejection(bench, plan_sha, "case-e2e", "judge-a")
+    _seed_rejection(bench, plan_sha, "case-e2e", "judge-b")
+    bundle, results, per_case_errors = finalize_from_plan(
+        plan, inputs, bench_root=bench, cases=cases, plan_sha256=plan_sha
+    )
+    assert not per_case_errors
     entries = [
         json.loads(l)
         for l in journal.read_text(encoding="utf-8").strip().splitlines()
     ]
-    assert {e["kind"] for e in entries} == {"finalize-validation-resolved"}
-    assert {(e["case_id"], e["judge_id"]) for e in entries} == {
+    # seeds (2 rejected) remain; exactly 2 resolved markers were appended
+    resolved = [e for e in entries if e["kind"] == "finalize-validation-resolved"]
+    assert len(entries) == 4 and len(resolved) == 2
+    assert {(e["case_id"], e["judge_id"]) for e in resolved} == {
         ("case-e2e", "judge-a"),
         ("case-e2e", "judge-b"),
     }
