@@ -2168,8 +2168,10 @@ def test_package_imports_exactly_the_declared_application_modules():
     # module, V3-04V3c2b the additive prepare persistence application
     # module, V3-04V3c3a the additive validated prepare fact
     # producer module, V3-04V3c3b the additive read-only prepare
-    # effect-proof module, and V3-04V3c3c the additive proof-gated
-    # prepare completion module to the two V3-04A/04B package modules.
+    # effect-proof module, V3-04V3c3c the additive proof-gated
+    # prepare completion module, and V3-04V3c4a the additive
+    # spawn-intent issuance module to the two V3-04A/04B package
+    # modules.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
@@ -2181,6 +2183,7 @@ def test_package_imports_exactly_the_declared_application_modules():
         "trader.application.sidecar_prepare_effect_proof",
         "trader.application.sidecar_prepare_fact_producer",
         "trader.application.sidecar_prepare_persistence",
+        "trader.application.sidecar_spawn_intent",
     }
     source = (REPO_ROOT / "trader" / "application" / "__init__.py").read_text(
         encoding="utf-8"

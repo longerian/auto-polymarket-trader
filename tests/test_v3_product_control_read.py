@@ -1929,9 +1929,10 @@ def test_module_imports_only_allowed_dependencies():
     # module, V3-04V3c2b added the additive prepare persistence
     # application module, V3-04V3c3a added the additive validated
     # prepare fact producer module, V3-04V3c3b added the additive
-    # read-only prepare effect-proof module, and V3-04V3c3c added the
-    # additive proof-gated prepare completion module; the 04A module's
-    # own dependency fence above is unchanged.
+    # read-only prepare effect-proof module, V3-04V3c3c added the
+    # additive proof-gated prepare completion module, and V3-04V3c4a
+    # added the additive spawn-intent issuance module; the 04A
+    # module's own dependency fence above is unchanged.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
@@ -1943,6 +1944,7 @@ def test_module_imports_only_allowed_dependencies():
         "trader.application.sidecar_prepare_effect_proof",
         "trader.application.sidecar_prepare_fact_producer",
         "trader.application.sidecar_prepare_persistence",
+        "trader.application.sidecar_spawn_intent",
     }
 
 
