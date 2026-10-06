@@ -1,0 +1,17 @@
+{
+  "case_id": "edge-sized-v2:20260911T000548Z:3989338",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:07697ebf70f8bfca49d316b3c204b8797ba39b50c48dd0b53142b3b7ff9384a2",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "material_evidence_ids": [
+    "evidence-4-sky-sports-fixtures-preview"
+  ],
+  "rationale": "The research is internally coherent and honest about limitations: it correctly flags missing lineup data, no odds/prices (per market-blind contract), and uncertain fatigue impact, and it provides a contrary_case. However, evidence support is thin: only ONE cited source (a contextual Sky Sports season-preview) that supports a 'draw' lean while the headline forecast (0.52 away / 0.26 draw / 0.22 home) rests on form, injuries, and squad claims (Saliba/Timber out, Rice/Guimaraes/Mosquera doubtful, Sunderland 4 pts from 3) that carry NO cited evidence at all. Self-declared 'medium' confidence overstates the cited-evidence basis; the probability spread is plausibly calibrated but unauditable from the packet alone. Not a VETO — no fabrication indicators, contract acknowledged, limitations candid — but the gap between the single contextual citation and the specificity of the injury/form-driven forecast warrants WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:92290247-ed17-4c38-b312-dcc512545cdd",
+    "run_id": "92290247-ed17-4c38-b312-dcc512545cdd",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260911T000548Z:3989338",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.55,
+        "material_evidence_ids": [
+          "evidence-4-sky-sports-fixtures-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-4-sky-sports-fixtures-preview"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]
