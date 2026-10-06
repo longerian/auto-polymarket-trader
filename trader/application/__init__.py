@@ -189,6 +189,33 @@ committed result is minted only by the service over the complete
 proven result semantics. The boundary records intent only: it spawns
 no work, creates no child job or task row, and grants no execution,
 sequence-4, #260/#229, parent-finalization, or production authority.
+
+It also exposes the additive V3-04V3c4b1 durable one-unit spawn-attempt
+request foundation in
+``trader.application.sidecar_spawn_attempt_request``: the frozen
+``RequestSidecarSpawnAttempt`` (the exact genuine committed c4a result,
+the one-based unit ordinal, the positive expected attempt count, the
+exact UTC requested time, and the repr-excluded claim token), the
+narrow ``SidecarSpawnAttemptPersistencePort`` Protocol over the two new
+strict repository semantics ``record_spawn_attempt``/
+``get_spawn_attempt``, the typed fixed-secret-safe distinctly named
+``SidecarSpawnAttemptCommitUnknown`` unresolved store-commit failure,
+and the one ``SidecarSpawnAttemptRequestService`` that revalidates the
+genuine c4a result at request construction and service entry, selects
+exactly one descriptor unit by its one-based global ordinal, derives
+the complete ``REQUESTED`` request semantics through the c4b1
+persistence contract's single-sourced builder, mints the one
+module-private one-object persistence command, records it at most
+once, and resolves an uncertain store commit with at most one strict
+read that succeeds only for the exact original request. The c4b1
+persistence value handoffs (the pure content-addressed request value,
+the public record read handoff, and the schema/prefix constants) are
+re-exported from ``trader.persistence.sidecar_spawn_attempt_request``.
+The boundary persists one request fact only: it performs no external
+spawn, records no provider outcome or handle, creates no child
+``DomainJob``, appends no sequence-4 row, iterates no batch, and
+grants no execution, #260/#229, parent-finalization, or production
+authority.
 """
 
 from trader.application.product_control_read import (
@@ -328,6 +355,12 @@ from trader.application.sidecar_prepare_persistence import (
     SidecarPreparePersistencePort,
     SidecarPreparePersistenceService,
 )
+from trader.application.sidecar_spawn_attempt_request import (
+    RequestSidecarSpawnAttempt,
+    SidecarSpawnAttemptCommitUnknown,
+    SidecarSpawnAttemptPersistencePort,
+    SidecarSpawnAttemptRequestService,
+)
 from trader.application.sidecar_spawn_intent import (
     SIDECAR_SPAWN_DESCRIPTOR_FINGERPRINT_SCHEMA,
     SIDECAR_SPAWN_DESCRIPTOR_ID_PREFIX,
@@ -348,6 +381,17 @@ from trader.application.sidecar_spawn_intent import (
     SidecarSpawnIntentIssuanceService,
     SidecarSpawnIntentResult,
     SidecarSpawnUnitDescriptor,
+)
+from trader.persistence.sidecar_spawn_attempt_request import (
+    SIDECAR_SPAWN_ATTEMPT_ID_PREFIX,
+    SIDECAR_SPAWN_ATTEMPT_ID_SCHEMA,
+    SIDECAR_SPAWN_ATTEMPT_IDEMPOTENCY_KEY_PREFIX,
+    SIDECAR_SPAWN_ATTEMPT_IDEMPOTENCY_KEY_SCHEMA,
+    SIDECAR_SPAWN_ATTEMPT_RECEIPT_SCHEMA_VERSION,
+    SIDECAR_SPAWN_ATTEMPT_REQUEST_SCHEMA,
+    SIDECAR_SPAWN_ATTEMPT_REQUESTED_STATE,
+    SidecarSpawnAttemptRequest,
+    SidecarSpawnAttemptRequestRecord,
 )
 
 __all__ = [
@@ -393,6 +437,13 @@ __all__ = [
     "SIDECAR_SPAWN_UNIT_FINGERPRINT_SCHEMA",
     "SIDECAR_SPAWN_UNIT_ID_PREFIX",
     "SIDECAR_SPAWN_UNIT_ID_SCHEMA",
+    "SIDECAR_SPAWN_ATTEMPT_IDEMPOTENCY_KEY_PREFIX",
+    "SIDECAR_SPAWN_ATTEMPT_IDEMPOTENCY_KEY_SCHEMA",
+    "SIDECAR_SPAWN_ATTEMPT_ID_PREFIX",
+    "SIDECAR_SPAWN_ATTEMPT_ID_SCHEMA",
+    "SIDECAR_SPAWN_ATTEMPT_REQUESTED_STATE",
+    "SIDECAR_SPAWN_ATTEMPT_REQUEST_SCHEMA",
+    "SIDECAR_SPAWN_ATTEMPT_RECEIPT_SCHEMA_VERSION",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "AssembleSidecarPrepareManifestRequest",
@@ -431,6 +482,7 @@ __all__ = [
     "PrepareSourceFact",
     "PrepareSourceInventoryEntry",
     "ProduceDailyReviewPrepareFactsRequest",
+    "RequestSidecarSpawnAttempt",
     "ProductControlCursor",
     "ProductControlFailure",
     "ProductControlFailureCode",
@@ -476,6 +528,11 @@ __all__ = [
     "SidecarPreparePersistencePort",
     "SidecarPreparePersistenceService",
     "SidecarPrepareSourceEffectFact",
+    "SidecarSpawnAttemptCommitUnknown",
+    "SidecarSpawnAttemptPersistencePort",
+    "SidecarSpawnAttemptRequest",
+    "SidecarSpawnAttemptRequestRecord",
+    "SidecarSpawnAttemptRequestService",
     "SidecarSpawnIntentCommitUnknown",
     "SidecarSpawnIntentDescriptor",
     "SidecarSpawnIntentDisposition",

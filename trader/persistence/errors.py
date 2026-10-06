@@ -393,6 +393,39 @@ class SidecarPrepareManifestCorruption(PersistenceError):
     """
 
 
+class SidecarSpawnAttemptRejection(PersistenceError):
+    """record_spawn_attempt() cannot authorize a new request row.
+
+    A request, chain-head, intent/descriptor binding, ownership, or
+    time outside the one-unit request contract — an unregistered
+    occurrence, a chain that does not end exactly at the sequence-3
+    SPAWN INTENT, a stale intent/descriptor/unit binding, a stale
+    owner or attempt, or a lease/deadline/intent-time boundary
+    violation — rejects the write before any request row is inserted.
+    """
+
+
+class SidecarSpawnAttemptConflict(PersistenceError):
+    """The one-unit request conflicts with durable request facts.
+
+    The same idempotency key recorded with different semantic content,
+    a unit id or unit ordinal already claimed under another request,
+    or a request-id collision: nothing is adopted, overwritten, or
+    repaired.
+    """
+
+
+class SidecarSpawnAttemptCorruption(PersistenceError):
+    """A persisted one-unit spawn-attempt request row does not
+    reconstruct.
+
+    A row, canonical payload, redundant column, or occurrence/parent/
+    intent/descriptor binding that does not reconstruct canonically
+    fails closed; it never becomes absence, a partial value, a
+    normalization, or a repair.
+    """
+
+
 class SidecarStoreError(PersistenceError):
     """A sidecar transaction's outcome is unknown; no value is returned.
 
