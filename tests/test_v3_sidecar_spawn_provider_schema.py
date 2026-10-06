@@ -874,7 +874,25 @@ def test_wrong_partial_index_predicates_fail_closed(tmp_path):
         "inverted": "external_handle IS NULL",
         "missing-where": None,
     }
-    for label, predicate in predicates.items():
+    # Lexical bypass shapes: the weakened real predicate hides behind a
+    # forged expected spelling carried in SQL comments, string
+    # literals, or quoted identifiers — every one of those is a form
+    # the supported DDL never produces and rejects outright instead of
+    # trusting any text scan of the stored statement.
+    bypasses = {
+        "line-comment": (
+            "external_handle = 'only' "
+            "-- where external_handle is not null"
+        ),
+        "block-comment": (
+            "external_handle = 'only' "
+            "/* where external_handle is not null */"
+        ),
+        "comment-only-predicate": (
+            "external_handle = 'only' -- external_handle is not null"
+        ),
+    }
+    for label, predicate in {**predicates, **bypasses}.items():
         path = tmp_path / f"predicate-{label}.db"
         with CandidateStore.open(path):
             pass
@@ -902,6 +920,31 @@ def test_wrong_partial_index_predicates_fail_closed(tmp_path):
         with pytest.raises(V3StoreIdentityError) as excinfo:
             CandidateStore.open(path)
         assert excinfo.value.reason == "malformed_schema", label
+
+    # Any quoting character in the stored statement is itself a form
+    # the supported DDL never produces: a quoted identifier spelling of
+    # an otherwise plain index name fails closed through the same
+    # lexical fence even before its predicate is examined.
+    path = tmp_path / "predicate-quoted-name.db"
+    with CandidateStore.open(path):
+        pass
+    conn = sqlite3.connect(str(path))
+    try:
+        conn.execute("BEGIN")
+        conn.execute(
+            "DROP INDEX idx_spawn_provider_outcomes_external_handle"
+        )
+        conn.execute(
+            'CREATE UNIQUE INDEX "replacement" '
+            "ON daily_review_sidecar_spawn_provider_outcomes("
+            "external_handle) WHERE external_handle = 'only'"
+        )
+        conn.execute("COMMIT")
+    finally:
+        conn.close()
+    with pytest.raises(V3StoreIdentityError) as excinfo:
+        CandidateStore.open(path)
+    assert excinfo.value.reason == "malformed_schema"
 
     # The canonical predicate still reopens, including a rebuilt index
     # under another name with different casing and spacing.

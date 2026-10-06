@@ -158,6 +158,7 @@ ledger, which marks a mixed V2/V3 file.
 
 from __future__ import annotations
 
+import re
 import sqlite3
 from datetime import UTC, datetime
 
@@ -2607,10 +2608,19 @@ def _partial_unique_indexes(
 def _index_predicate(conn: sqlite3.Connection, index_name: str) -> str | None:
     """The canonicalized WHERE clause of one stored index, or ``None``.
 
-    Case-folded, whitespace-collapsed lowercase text after the last
-    ``where`` keyword of the index's stored SQL. Compared only against
-    the frozen predicate spellings this module itself declares, never
-    used to parse or match the statement as a whole.
+    Case-folded and whitespace-collapsed lowercase text after the one
+    ``where`` keyword of the index's stored SQL, compared only against
+    the frozen predicate spellings this module itself declares — never
+    used to parse or match the statement as a whole. Fail-closed
+    lexically first: SQL line/block comments and every quoting
+    character are forms the supported DDL never produces, and a stored
+    statement carrying them can hide a forged predicate spelling (in a
+    comment, a string literal, or a quoted identifier) past any text
+    scan, so such a statement is rejected outright rather than parsed.
+    With those forms excluded, a bare token can never contain spaces,
+    so the single standalone ``where`` keyword found on word boundaries
+    is the actual clause introducer; more than one or none at all is
+    equally rejected.
     """
 
     row = conn.execute(
@@ -2619,11 +2629,17 @@ def _index_predicate(conn: sqlite3.Connection, index_name: str) -> str | None:
     ).fetchone()
     if row is None or not isinstance(row[0], str):
         return None
-    normalized = " ".join(str(row[0]).split()).lower()
-    marker = normalized.rfind(" where ")
-    if marker < 0:
+    sql = str(row[0])
+    if any(
+        marker in sql
+        for marker in ("--", "/*", "'", '"', "`", "[", "]")
+    ):
         return None
-    return normalized[marker + len(" where ") :].strip()
+    normalized = " ".join(sql.split()).lower()
+    where_spans = list(re.finditer(r"\bwhere\b", normalized))
+    if len(where_spans) != 1:
+        return None
+    return normalized[where_spans[0].end() :].strip()
 
 
 def _validate_lookup_indexes(
