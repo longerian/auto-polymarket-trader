@@ -1,9 +1,9 @@
 # V3-04V3c4b1 durable one-unit spawn-attempt request foundation
 
-Status: frozen plan; implementation not yet started  
-Date: 2026-10-06  
-Parent: #143  
-Semantic-port ledger: #181  
+Status: implemented; Codex review PASS; ready for CI
+Date: 2026-10-06
+Parent: #143
+Semantic-port ledger: #181
 Predecessor: V3-04V3c4a / PR #365 / merge `765a71a190f2821b092d49cfad1ee80e265f2e2e`
 
 ## 1. Decision and refined slice name
@@ -594,7 +594,7 @@ Explicitly unconsumed:
 - the Research Regime Promotion Gate: no production prompt, route, model,
   research input, evaluator, threshold, strategy, or cohort changes.
 
-Behavior change: yes (isolated V3 durable one-unit request truth only).  
+Behavior change: yes (isolated V3 durable one-unit request truth only).
 Production behavior change: no.
 
 ## 19. Explicit next slice, not started
@@ -613,4 +613,46 @@ a request returned. It is not started or authorized by this ADR.
 
 ## 20. Codex review record
 
-Pending implementation and exact-head independent review.
+**REVIEW PASS** on implementation head
+`8242509362bbd4eb38f445d32055ca9e6e9e36ba`.
+
+Claude Code implemented the frozen plan in commit
+`4cee5243b56e73572a1b7135e8c2b8bd47c71751`. Codex then performed the
+independent review required by this repository and returned two blocking
+findings to the same Claude Code session:
+
+1. An exact-class command clone could reuse value-sealed command fields without
+   being the original authorized command object. Commit
+   `6ab0181c983a3d3f06b522e0fe8420c09ae1557a` introduced a private capability
+   bound by object identity and added clone/capability-reuse rejection tests.
+2. Restart reads accepted a self-consistent stored selected-unit fingerprint
+   without independently recomputing the c4a descriptor identity and
+   scene-bound unit identifier. Commit
+   `8242509362bbd4eb38f445d32055ca9e6e9e36ba` now recomputes both relations
+   from the durable predecessor and rejects drift on new writes, replay, and
+   strict reads, with adversarial rebuilt-row tests.
+
+Codex re-reviewed the exact corrected head and found no remaining blocking
+finding. The implementation remains confined to one immutable one-unit
+`REQUESTED` fact, schema version 11, strict c4a predecessor/scene/route/packet/
+output binding, current-claim fencing, and exact replay/restart uncertainty
+resolution. It does not add a provider call, external handle, outcome state,
+child DomainJob, sequence-4 proof, global completeness, fairness/capacity,
+runtime/UI/V2/trading behavior, or research-regime change.
+
+Independent validation on that implementation head:
+
+- focused c4b1 plus predecessor suites: **861 passed**;
+- every `test_v3*.py`: **4529 passed, 10 skipped**;
+- V3 characterization on Windows with the four known POSIX-only collection
+  modules excluded: **15 passed, 7001 deselected**;
+- real Agent trace fixture smoke: **5/5 passed** using UTF-8 mode;
+- repository-wide Windows suite with the same four known POSIX-only collection
+  modules excluded: **6984 passed, 15 skipped, 17 failed**. All 17 failures
+  reproduce the frozen-plan baseline exactly and are pre-existing Windows
+  path/encoding or `fcntl` compatibility failures; this slice introduces no
+  new repository-wide failure; and
+- Ruff passed for every changed Python implementation/test file.
+
+The later documentation-only review-record commit does not change the reviewed
+implementation. Required self-hosted CI remains the merge gate.
