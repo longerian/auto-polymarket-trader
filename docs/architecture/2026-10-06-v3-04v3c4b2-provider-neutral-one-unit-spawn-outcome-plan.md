@@ -543,3 +543,42 @@ sequence-4 SPAWN `COMPLETED` append.
 That later slice must not equate c4b2 `ACCEPTED` with child semantic success,
 must not infer #260 global completeness, and must not start inside this PR.
 
+## 19. Codex exact-head review record
+
+Codex reviewed the implementation on its exact implementation head
+`006bc1b37593b78064cb5a2d3218ae12a459023d` after two required correction
+rounds. The implementation history under review was:
+
+- `6b23169`: initial Claude Code implementation;
+- `48856ee`: corrected command-seal attempt binding, dispatch-capability object
+  identity, replay binding, observation time ordering, one-time provider
+  binding capture, partial-index validation, and structured-JSON bounds; and
+- `006bc1b`: closed the remaining partial-index predicate lexical bypass for
+  comments, quoted identifiers, and misleading later `where` text.
+
+Codex independently reproduced the predicate bypass before the final fix and
+confirmed that the same malformed schema is rejected as `malformed_schema` on
+the exact implementation head. Exact-head independent validation recorded:
+
+- focused c4b2 outcome/schema: `63 passed`;
+- all V3 tests: `4592 passed, 10 skipped`;
+- V3 characterization on Windows with the four known POSIX-only `fcntl`
+  collection modules explicitly excluded: `15 passed, 7064 deselected`;
+- Agent fixture smoke: `5/5 PASS` (fixture/harness evidence only, not
+  production-trajectory proof);
+- Ruff on changed Python: clean; and
+- full Windows-executable repository suite: `7047 passed, 15 skipped,
+  17 failed`, with the 17 failures matching the pre-existing environment and
+  platform baseline (Windows path separators, locale decoding, and POSIX
+  `fcntl` availability), and no new failure attributable to this slice.
+
+The unmodified exact V3 characterization command cannot collect four
+POSIX-only modules on this Windows host because `fcntl` is unavailable. The
+required protected CI checks on the repository's supported runner remain the
+authoritative cross-platform merge gate.
+
+**Codex review decision: PASS** for implementation head
+`006bc1b37593b78064cb5a2d3218ae12a459023d`. This PASS covers only the c4b2
+boundaries and explicitly unconsumed semantics frozen above. It grants no
+production-call-site, AgentResult, child-execution, reconciliation, sequence-4,
+or trading authority.
