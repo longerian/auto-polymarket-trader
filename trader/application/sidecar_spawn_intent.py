@@ -140,6 +140,7 @@ from trader.application.sidecar_prepare_completion import (
     SidecarPrepareCompletionResult,
 )
 from trader.jobs import (
+    DAILY_REVIEW_SIDECAR_JOB_TYPE,
     DailyReviewSidecarContinuationProjection,
     DailyReviewSidecarOccurrence,
     JobIdentity,
@@ -152,6 +153,9 @@ from trader.jobs import (
     SidecarOperationalPrerequisite,
     SidecarPhase,
     SidecarPrepareOutputExpectation,
+    derive_sidecar_prepare_blind_packet_id,
+    derive_sidecar_prepare_route_id,
+    derive_sidecar_prepare_work_plan_id,
     project_daily_review_sidecar_continuation,
 )
 from trader.jobs.daily_review_sidecar import (
@@ -334,11 +338,17 @@ class SidecarSpawnUnitDescriptor:
     ``output_id``, ``output_contract``, and ``output_schema_sha256``).
     The constructor re-runs the complete exact-class, exact built-in
     type, bounded text, lowercase SHA-256, ordinal, ordering, and
-    canonical fingerprint checks; the unit id is prefix-shaped here and
-    its scene-bound derivation is proven by the enclosing descriptor's
-    own constructor. The value is pure data with zero authority:
-    direct construction and copying stay legal, and no capability
-    exists to forge.
+    canonical fingerprint checks, plus the predecessor contracts'
+    embedded content-addressed identity derivations — the route id
+    must be the derived route identity of the route fingerprint and
+    the blind-packet id the derived blind-packet identity of the
+    packet digest — so a rebuilt value whose own fingerprint and id
+    are recomputed around an inconsistent embedded identity still
+    rejects; the unit id is prefix-shaped here and its scene-bound
+    derivation is proven by the enclosing descriptor's own
+    constructor. The value is pure data with zero authority: direct
+    construction and copying stay legal, and no capability exists to
+    forge.
     """
 
     ordinal: int
@@ -378,6 +388,20 @@ class SidecarSpawnUnitDescriptor:
                     "outputs items must be SidecarPrepareOutputExpectation "
                     "values"
                 )
+        if self.route_id != derive_sidecar_prepare_route_id(
+            self.route_fingerprint
+        ):
+            _reject(
+                "route_id must be the derived route identity of the "
+                "route fingerprint"
+            )
+        if self.blind_packet_id != derive_sidecar_prepare_blind_packet_id(
+            self.blind_packet_sha256
+        ):
+            _reject(
+                "blind_packet_id must be the derived blind-packet identity "
+                "of the packet digest"
+            )
         _require_hex64("unit_fingerprint", self.unit_fingerprint)
         _require_derived_id(
             "unit_id", self.unit_id, SIDECAR_SPAWN_UNIT_ID_PREFIX
@@ -421,9 +445,12 @@ class SidecarSpawnIntentDescriptor:
     permitted — the explicit zero-unit bounded plan, never a
     completeness or success claim). The constructor re-runs every
     shape check plus the positive/gap-free one-based ordinal matrix,
-    the work-item/task ordering, every namespace uniqueness rule, the
-    canonical fingerprint re-derivation over the complete payload
-    including every complete nested unit payload in order, the
+    the work-item/task ordering, every namespace uniqueness rule
+    including the one-output-contract-one-schema-digest rule, the
+    internally consistent exact ``daily_review.sidecar`` occurrence
+    parent binding, the derived work-plan identity of the work-plan
+    digest, the canonical fingerprint re-derivation over the complete
+    payload including every complete nested unit payload in order, the
     scene-bound derived unit ids, and the separately derived
     descriptor id. Pure data with zero authority: direct construction
     and copying stay legal, and no capability exists to forge.
@@ -473,6 +500,16 @@ class SidecarSpawnIntentDescriptor:
         _require_text(
             "parent_job_identity.idempotency_key", identity.idempotency_key
         )
+        if (
+            identity.job_type != DAILY_REVIEW_SIDECAR_JOB_TYPE
+            or identity.subject_type is not JobSubjectType.OCCURRENCE
+            or identity.subject_id != self.occurrence_id
+        ):
+            _reject(
+                "the descriptor parent binding must be internally "
+                "consistent: the exact daily_review.sidecar occurrence "
+                "parent with the occurrence subject id"
+            )
         _require_hex64("parent_job_fingerprint", self.parent_job_fingerprint)
         _require_text(
             "prepare_completion_checkpoint_id",
@@ -503,6 +540,13 @@ class SidecarSpawnIntentDescriptor:
         _require_hex64(
             "prepare_work_plan_sha256", self.prepare_work_plan_sha256
         )
+        if self.prepare_work_plan_id != derive_sidecar_prepare_work_plan_id(
+            self.prepare_work_plan_sha256
+        ):
+            _reject(
+                "prepare_work_plan_id must be the derived work-plan "
+                "identity of the work-plan digest"
+            )
         if type(self.spawn_units) is not tuple:
             _reject("spawn_units must be a tuple of spawn unit descriptors")
         self._prove_unit_matrix()
@@ -544,10 +588,12 @@ class SidecarSpawnIntentDescriptor:
         gap-free; work-item groups are contiguous, each group carries
         one work-item id and semantic digest, and the manifest
         namespace rules — unique task ids, task-spec digests,
-        blind-packet ids, and output ids across the whole inventory —
-        hold. Every unit id is re-derived under its own identity
-        schema from the unit fingerprint plus this descriptor's exact
-        scene binding, so a swapped or forged nested id rejects here.
+        blind-packet ids, and output ids across the whole inventory,
+        with one output-contract name never appearing under two
+        different schema digests — hold. Every unit id is re-derived
+        under its own identity schema from the unit fingerprint plus
+        this descriptor's exact scene binding, so a swapped or forged
+        nested id rejects here.
         """
 
         seen_work_item_ids: set[str] = set()
@@ -555,6 +601,7 @@ class SidecarSpawnIntentDescriptor:
         seen_task_specs: set[str] = set()
         seen_packet_ids: set[str] = set()
         seen_output_ids: set[str] = set()
+        output_contract_digests: dict[str, str] = {}
         seen_unit_fingerprints: set[str] = set()
         seen_unit_ids: set[str] = set()
         expected_work_item_ordinal = 0
@@ -631,6 +678,14 @@ class SidecarSpawnIntentDescriptor:
                         "output ids must be unique across the spawn units"
                     )
                 seen_output_ids.add(output.output_id)
+                previous_digest = output_contract_digests.setdefault(
+                    output.output_contract, output.output_schema_sha256
+                )
+                if previous_digest != output.output_schema_sha256:
+                    _reject(
+                        "one output contract name must not appear with "
+                        "two different schema digests"
+                    )
             if unit.unit_fingerprint in seen_unit_fingerprints:
                 _reject(
                     "spawn unit fingerprints must be unique across the "

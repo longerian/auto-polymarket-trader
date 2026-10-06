@@ -67,6 +67,7 @@ from trader.application import (
     SidecarPrepareEffectVerifier,
     SidecarPrepareEffectVerifierIdentity,
     SidecarSpawnIntentCommitUnknown,
+    SidecarSpawnIntentDescriptor,
     SidecarSpawnIntentDisposition,
     SidecarSpawnIntentIssuanceService,
     SidecarSpawnIntentResult,
@@ -95,6 +96,8 @@ from trader.jobs import (
     SidecarPhase,
     SidecarPrepareManifestRecord,
     SidecarPrepareOutputExpectation,
+    derive_sidecar_prepare_blind_packet_id,
+    derive_sidecar_prepare_route_id,
     project_daily_review_sidecar_continuation,
     sidecar_prepare_manifest_payload,
 )
@@ -1349,9 +1352,9 @@ def _adversarial_unit(**overrides):
         work_item_semantic_sha256="1" * 64,
         task_id='task "id:\\x',
         task_spec_sha256="2" * 64,
-        route_id="drspmr_" + "3" * 64,
+        route_id=derive_sidecar_prepare_route_id("3" * 64),
         route_fingerprint="3" * 64,
-        blind_packet_id="drspmp_" + "4" * 64,
+        blind_packet_id=derive_sidecar_prepare_blind_packet_id("4" * 64),
         blind_packet_sha256="4" * 64,
         outputs=(
             SidecarPrepareOutputExpectation(
@@ -1439,6 +1442,151 @@ def _rebuilt_unit(unit, descriptor, **overrides):
         )
     )
     return SidecarSpawnUnitDescriptor(**fields)
+
+
+def _rebuilt_descriptor(descriptor, **overrides):
+    """One internally rebuilt descriptor with recomputed derived ids.
+
+    Rebuilds the structural content addressing over the overridden
+    semantic fields, so the resulting fingerprint and id match the
+    tampered payload exactly — only the embedded relation, parent
+    contract, or matrix invariant the drift violates can reject.
+    """
+
+    fields = {
+        field.name: getattr(descriptor, field.name)
+        for field in dataclasses.fields(descriptor)
+    }
+    fields.update(overrides)
+    fields["descriptor_fingerprint"] = _oracle_descriptor_fingerprint(
+        SimpleNamespace(**fields)
+    )
+    fields["descriptor_id"] = SIDECAR_SPAWN_DESCRIPTOR_ID_PREFIX + _sha(
+        _canonical(
+            {
+                "$schema": SIDECAR_SPAWN_DESCRIPTOR_ID_SCHEMA,
+                "occurrence_id": fields["occurrence_id"],
+                "prepare_completion_checkpoint_id": fields[
+                    "prepare_completion_checkpoint_id"
+                ],
+                "descriptor_fingerprint": fields["descriptor_fingerprint"],
+            }
+        )
+    )
+    return SidecarSpawnIntentDescriptor(**fields)
+
+
+def test_rebuilt_values_reject_inconsistent_embedded_identities():
+    # Fully self-consistent rebuilds — every fingerprint and id
+    # recomputed over the tampered payload — around invalid embedded
+    # relations: only the embedded identity derivation checks can
+    # reject, with fixed text that never renders the values.
+    for kwargs, message in (
+        ({"route_id": derive_sidecar_prepare_route_id("9" * 64)},
+         "derived route identity"),
+        (
+            {
+                "blind_packet_id": (
+                    derive_sidecar_prepare_blind_packet_id("9" * 64)
+                )
+            },
+            "derived blind-packet identity",
+        ),
+    ):
+        with pytest.raises(ValueError, match=message) as excinfo:
+            _adversarial_unit(**kwargs)
+        assert excinfo.value.__cause__ is None
+        rendered = str(excinfo.value)
+        assert "drspmr_" not in rendered
+        assert "drspmp_" not in rendered
+
+
+def test_rebuilt_descriptors_reject_parent_and_work_plan_drift(tmp_path):
+    with _spawn_scene(tmp_path, "embedded-ids.db") as scene:
+        descriptor = spawn_module._derive_spawn_intent_descriptor(
+            scene.completion
+        )
+        identity = descriptor.parent_job_identity
+        # Parent-contract drift: exact JobIdentity shape, bounded
+        # fields, fingerprint and id recomputed over the drifted
+        # payload — only the exact daily_review.sidecar occurrence
+        # parent binding rejects.
+        for drifted_identity in (
+            dataclasses.replace(identity, job_type="weekly_review.other"),
+            dataclasses.replace(
+                identity, subject_type=JobSubjectType.CANDIDATE
+            ),
+            dataclasses.replace(identity, subject_id="occ-dr-2"),
+        ):
+            with pytest.raises(
+                ValueError, match="internally consistent"
+            ) as excinfo:
+                _rebuilt_descriptor(
+                    descriptor, parent_job_identity=drifted_identity
+                )
+            assert excinfo.value.__cause__ is None
+        # Work-plan identity drift: a well-formed derived-shaped id
+        # that is not the derivation of the digest beside it.
+        with pytest.raises(ValueError, match="derived work-plan identity"):
+            _rebuilt_descriptor(
+                descriptor,
+                prepare_work_plan_id="drspmw_" + "9" * 64,
+            )
+
+
+def test_rebuilt_descriptor_rejects_output_contract_schema_conflict(
+    tmp_path,
+):
+    with _spawn_scene(tmp_path, "output-contract.db") as scene:
+        descriptor = spawn_module._derive_spawn_intent_descriptor(
+            scene.completion
+        )
+        units = descriptor.spawn_units
+        assert len(units) > 1
+        first, second = units[0], units[1]
+        # One fully rebuilt unit whose output reuses the first unit's
+        # output-contract name under a different schema digest: every
+        # derived identity of the unit and the descriptor is
+        # recomputed self-consistently, so only the predecessor
+        # one-contract-one-schema manifest invariant rejects.
+        conflicting = _rebuilt_unit(
+            second,
+            descriptor,
+            outputs=(
+                SidecarPrepareOutputExpectation(
+                    output_id="drspot-conflicting-output",
+                    output_contract=first.outputs[0].output_contract,
+                    output_schema_sha256="7" * 64,
+                ),
+            ),
+        )
+        with pytest.raises(
+            ValueError, match="different schema digests"
+        ) as excinfo:
+            _rebuilt_descriptor(
+                descriptor,
+                spawn_units=(first, conflicting, *units[2:]),
+            )
+        assert excinfo.value.__cause__ is None
+        # The same rebuilt inventory under two different contract
+        # names — the control case — constructs cleanly.
+        renamed = _rebuilt_unit(
+            second,
+            descriptor,
+            outputs=(
+                SidecarPrepareOutputExpectation(
+                    output_id="drspot-renamed-output",
+                    output_contract="contract-renamed",
+                    output_schema_sha256="7" * 64,
+                ),
+            ),
+        )
+        rebuilt = _rebuilt_descriptor(
+            descriptor,
+            spawn_units=(first, renamed, *units[2:]),
+        )
+        assert rebuilt != descriptor
+        rebuilt.__post_init__()
 
 
 def test_descriptor_direct_construction_is_legal_but_drift_rejects(tmp_path):
