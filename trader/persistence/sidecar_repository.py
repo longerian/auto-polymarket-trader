@@ -228,6 +228,7 @@ from trader.persistence.sidecar_spawn_attempt_request import (
     SidecarSpawnAttemptRequestRecord,
     _validate_spawn_attempt_command,
     decode_sidecar_spawn_attempt_request_row,
+    derive_sidecar_spawn_attempt_scene_unit_id,
     sidecar_spawn_attempt_request_row,
 )
 
@@ -1158,6 +1159,24 @@ class DailyReviewSidecarRepository:
                 "the durable sequence-3 intent evidence binds; drift is "
                 "never adopted"
             )
+        # The claimed unit id must be the exact scene-bound c4a unit
+        # identity of its claimed fingerprint under the durable scene:
+        # the occurrence, the immutable parent fingerprint, and the
+        # sequence-2 completion checkpoint the bound intent names as
+        # its non-null predecessor.
+        if request.unit_id != derive_sidecar_spawn_attempt_scene_unit_id(
+            occurrence_id=request.occurrence_id,
+            parent_job_fingerprint=request.parent_job_fingerprint,
+            prepare_completion_checkpoint_id=(
+                intent.predecessor_checkpoint_id
+            ),
+            unit_fingerprint=request.unit_fingerprint,
+        ):
+            raise SidecarSpawnAttemptRejection(
+                "the request's unit id is not the exact scene-bound c4a "
+                "spawn-unit identity of its claimed fingerprint under the "
+                "durable scene; drift is never adopted"
+            )
 
         # Ownership and window proofs against the current parent head.
         # A running final authorized attempt is legitimate work: only
@@ -1380,6 +1399,7 @@ class DailyReviewSidecarRepository:
         if (
             intent.phase is not SidecarPhase.SPAWN
             or intent.kind is not SidecarCheckpointKind.INTENT
+            or intent.predecessor_checkpoint_id is None
             or request.occurrence_id != occurrence.occurrence_id
             or request.parent_job_identity != occurrence.parent_job.identity
             or request.parent_job_fingerprint
@@ -1389,12 +1409,21 @@ class DailyReviewSidecarRepository:
             or request.spawn_intent_operation_key != intent.operation_key
             or request.spawn_intent_idempotency_key != intent.idempotency_key
             or not _spawn_attempt_descriptor_bound(request, intent)
+            or request.unit_id
+            != derive_sidecar_spawn_attempt_scene_unit_id(
+                occurrence_id=request.occurrence_id,
+                parent_job_fingerprint=request.parent_job_fingerprint,
+                prepare_completion_checkpoint_id=(
+                    intent.predecessor_checkpoint_id
+                ),
+                unit_fingerprint=request.unit_fingerprint,
+            )
         ):
             raise SidecarSpawnAttemptCorruption(
                 "the persisted spawn-attempt request row does not bind the "
                 "exact registration, parent job, sequence-3 SPAWN INTENT, "
-                "or descriptor of its occurrence; corrupt rows are never "
-                "normalized or repaired"
+                "descriptor, or scene-bound c4a unit identity of its "
+                "occurrence; corrupt rows are never normalized or repaired"
             )
         if request.authorized_attempt_count < intent.authorized_attempt_count:
             raise SidecarSpawnAttemptCorruption(

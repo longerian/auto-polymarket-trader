@@ -43,8 +43,15 @@ spelling whose re-encoded canonical payload is not the exact stored
 text. The reconstructed request re-derives its own fingerprint,
 attempt id, and idempotency key through construction, proves the
 derived route and blind-packet identities of its embedded digests,
+recomputes the frozen c4a canonical spawn-unit fingerprint over every
+selected-unit semantic while proving the c4a unit-id prefix shape,
 and every redundant column must agree with the semantics it
-summarizes. Corrupt rows raise the typed secret-safe corruption with
+summarizes; the repository additionally proves the scene-bound c4a
+unit id against the durable sequence-3 intent's non-null sequence-2
+predecessor on every write, replay, and strict read, so a hostile
+row rebuilt with every c4b1 outer identity recomputed around drifted
+unit semantics still fails closed. Corrupt rows raise the typed
+secret-safe corruption with
 value-bearing exception chaining suppressed — the fixed message never
 echoes ids, keys, refs, tokens, hashes, payloads, or SQLite text, and
 neither ``__cause__`` nor ``__context__`` can carry a value-bearing
@@ -107,6 +114,26 @@ SIDECAR_SPAWN_ATTEMPT_ATTEMPT_ORDINAL = 1
 #: request family snapshots; it is the one value the c4a descriptor
 #: constructor accepts.
 SIDECAR_SPAWN_ATTEMPT_DESCRIPTOR_CONTRACT_VERSION = 1
+
+#: The frozen c4a canonical spawn-unit fingerprint schema this
+#: contract recomputes over every selected-unit semantic; identical
+#: to V3-04V3c4a's frozen ``SIDECAR_SPAWN_UNIT_FINGERPRINT_SCHEMA``.
+#: Single-sourced here because the persistence contract cannot import
+#: application modules; c4a's ADR froze both spellings.
+SIDECAR_SPAWN_ATTEMPT_UNIT_FINGERPRINT_SCHEMA = (
+    "v3.daily-review-sidecar.spawn-unit.fingerprint.v1"
+)
+
+#: The frozen c4a scene-bound spawn-unit identity schema this
+#: contract recomputes; identical to V3-04V3c4a's frozen
+#: ``SIDECAR_SPAWN_UNIT_ID_SCHEMA``.
+SIDECAR_SPAWN_ATTEMPT_UNIT_ID_SCHEMA = (
+    "v3.daily-review-sidecar.spawn-unit.identity.v1"
+)
+
+#: The opaque fixed prefix of every c4a spawn-unit id; identical to
+#: V3-04V3c4a's frozen ``SIDECAR_SPAWN_UNIT_ID_PREFIX``.
+SIDECAR_SPAWN_ATTEMPT_UNIT_ID_PREFIX = "drssu_"
 
 #: Domain-separation tag of the canonical request identity payload.
 SIDECAR_SPAWN_ATTEMPT_ID_SCHEMA = (
@@ -239,8 +266,16 @@ class SidecarSpawnAttemptRequest:
     exact-class, exact built-in type, bounded text, lowercase
     SHA-256, ordinal-range, derived route and blind-packet identity,
     output-matrix, and canonical fingerprint/id/key re-derivation
-    check, so a mutated or drifted copy rejects before any port call.
-    Pure data with zero authority: direct construction and copying
+    check, and recomputes the frozen c4a spawn-unit fingerprint over
+    every selected-unit semantic while proving the c4a unit-id
+    prefix shape, so a fully self-consistent rebuild around drifted
+    task/route/packet/output semantics — or around a drifted unit
+    fingerprint or unit id — rejects before any port call. The
+    scene-bound c4a unit-id relation needs durable truth and is
+    proven by the repository against the bound sequence-3 intent's
+    non-null sequence-2 predecessor on every write, replay, and
+    strict read. Pure data with zero authority: direct construction
+    and copying
     stay legal, and only the module-private command capability minted
     from the genuine c4a result can cross the repository boundary.
     """
@@ -367,7 +402,9 @@ class SidecarSpawnAttemptRequest:
             )
         _require_positive_int("work_item_ordinal", self.work_item_ordinal)
         _require_positive_int("task_ordinal", self.task_ordinal)
-        _require_text("unit_id", self.unit_id)
+        _require_derived_key(
+            "unit_id", self.unit_id, SIDECAR_SPAWN_ATTEMPT_UNIT_ID_PREFIX
+        )
         _require_hex64("unit_fingerprint", self.unit_fingerprint)
         _require_text("work_item_id", self.work_item_id)
         _require_hex64(
@@ -407,6 +444,31 @@ class SidecarSpawnAttemptRequest:
             if output.output_id in seen_output_ids:
                 _reject("output ids must not repeat within one unit")
             seen_output_ids.add(output.output_id)
+        # The claimed c4a unit identity is recomputed over every
+        # selected-unit semantic — ordinals, work-item/task identity
+        # and digests, route and blind-packet bindings, and the exact
+        # ordered outputs — under the frozen c4a spawn-unit
+        # fingerprint schema, so a rebuilt value whose own outer
+        # fingerprint, id, and key are recomputed around drifted unit
+        # semantics still rejects here.
+        if self.unit_fingerprint != sidecar_spawn_attempt_unit_fingerprint(
+            ordinal=self.unit_ordinal,
+            work_item_ordinal=self.work_item_ordinal,
+            task_ordinal=self.task_ordinal,
+            work_item_id=self.work_item_id,
+            work_item_semantic_sha256=self.work_item_semantic_sha256,
+            task_id=self.task_id,
+            task_spec_sha256=self.task_spec_sha256,
+            route_id=self.route_id,
+            route_fingerprint=self.route_fingerprint,
+            blind_packet_id=self.blind_packet_id,
+            blind_packet_sha256=self.blind_packet_sha256,
+            outputs=self.outputs,
+        ):
+            _reject(
+                "unit_fingerprint must be the canonical c4a spawn-unit "
+                "fingerprint of the selected-unit semantics"
+            )
         _require_positive_int(
             "authorized_attempt_count", self.authorized_attempt_count
         )
@@ -500,6 +562,95 @@ class SidecarSpawnAttemptRequestRecord:
                 "recorded_at must not precede requested_at; the store "
                 "commit time never predates the request it records"
             )
+
+
+# -- the frozen c4a unit-identity recomputation ------------------------------
+
+
+def sidecar_spawn_attempt_unit_fingerprint(
+    *,
+    ordinal: int,
+    work_item_ordinal: int,
+    task_ordinal: int,
+    work_item_id: str,
+    work_item_semantic_sha256: str,
+    task_id: str,
+    task_spec_sha256: str,
+    route_id: str,
+    route_fingerprint: str,
+    blind_packet_id: str,
+    blind_packet_sha256: str,
+    outputs: tuple[SidecarPrepareOutputExpectation, ...],
+) -> str:
+    """Recompute the frozen c4a canonical spawn-unit fingerprint.
+
+    SHA-256 over the exact c4a spawn-unit fingerprint payload — the
+    one-based ordinals, the work-item identity and semantic digest,
+    the task identity and spec digest, the content-addressed route
+    and blind-packet bindings, and the exact ordered output
+    expectations — under c4a's frozen domain-separated schema tag.
+    Single-sourced here so the request value's constructor, the pure
+    builder, and the strict decoder all re-prove the same embedded
+    relation without importing the application module that first
+    defined it; c4a's ADR froze both spellings.
+    """
+
+    payload = {
+        "$schema": SIDECAR_SPAWN_ATTEMPT_UNIT_FINGERPRINT_SCHEMA,
+        "ordinal": ordinal,
+        "work_item_ordinal": work_item_ordinal,
+        "task_ordinal": task_ordinal,
+        "work_item_id": work_item_id,
+        "work_item_semantic_sha256": work_item_semantic_sha256,
+        "task_id": task_id,
+        "task_spec_sha256": task_spec_sha256,
+        "route_id": route_id,
+        "route_fingerprint": route_fingerprint,
+        "blind_packet_id": blind_packet_id,
+        "blind_packet_sha256": blind_packet_sha256,
+        "outputs": [
+            {
+                "output_id": output.output_id,
+                "output_contract": output.output_contract,
+                "output_schema_sha256": output.output_schema_sha256,
+            }
+            for output in outputs
+        ],
+    }
+    return sha256_hex(_canonical_dumps(payload))
+
+
+def derive_sidecar_spawn_attempt_scene_unit_id(
+    *,
+    occurrence_id: str,
+    parent_job_fingerprint: str,
+    prepare_completion_checkpoint_id: str,
+    unit_fingerprint: str,
+) -> str:
+    """Derive the frozen c4a scene-bound spawn-unit id.
+
+    SHA-256 over the exact c4a spawn-unit identity payload — the
+    occurrence id, the immutable parent fingerprint, the exact
+    sequence-2 completion checkpoint id (the non-null predecessor of
+    the bound sequence-3 SPAWN INTENT), and the unit fingerprint —
+    under c4a's frozen domain-separated schema tag, carrying the
+    opaque fixed c4a unit prefix. The repository proves this relation
+    against durable truth on every new write, replay, and strict
+    read, so a persisted unit id that is not the scene-bound c4a
+    identity of its claimed fingerprint is typed corruption or
+    rejection, never a readable record.
+    """
+
+    payload = {
+        "$schema": SIDECAR_SPAWN_ATTEMPT_UNIT_ID_SCHEMA,
+        "occurrence_id": occurrence_id,
+        "parent_job_fingerprint": parent_job_fingerprint,
+        "prepare_completion_checkpoint_id": prepare_completion_checkpoint_id,
+        "unit_fingerprint": unit_fingerprint,
+    }
+    return SIDECAR_SPAWN_ATTEMPT_UNIT_ID_PREFIX + sha256_hex(
+        _canonical_dumps(payload)
+    )
 
 
 # -- construction ------------------------------------------------------------

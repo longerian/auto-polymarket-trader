@@ -81,6 +81,8 @@ from trader.jobs import (
     SidecarEvidenceRef,
     SidecarPhase,
     SidecarPrepareOutputExpectation,
+    derive_sidecar_prepare_blind_packet_id,
+    derive_sidecar_prepare_route_id,
 )
 from trader.persistence import CandidateStore
 from trader.persistence.errors import (
@@ -96,11 +98,15 @@ from trader.persistence.sidecar_spawn_attempt_request import (
     SidecarSpawnAttemptRequest,
     SidecarSpawnAttemptRequestRecord,
     _CommandCapability,
+    _derive_attempt_id,
+    _derive_idempotency_key_values,
     _mint_spawn_attempt_command,
     _SidecarSpawnAttemptCommand,
     build_sidecar_spawn_attempt_request,
+    derive_sidecar_spawn_attempt_scene_unit_id,
     sidecar_spawn_attempt_request_payload_json,
     sidecar_spawn_attempt_request_row,
+    sidecar_spawn_attempt_unit_fingerprint,
 )
 
 NOW = datetime(2026, 10, 5, 10, 0, tzinfo=UTC)
@@ -2181,6 +2187,391 @@ def test_every_hostile_row_shape_raises_fixed_corruption(tmp_path):
         read_expect_corruption()
         reset()
         # The reset row still reads strictly.
+        with CandidateStore.open(path) as store:
+            assert store.sidecar_repository().get_spawn_attempt(
+                "occ-dr-1", record.request.unit_id
+            ) == record
+
+
+def _canonical_test_dumps(payload: dict) -> str:
+    return json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+
+
+def _rewrite_row_fully_consistent(
+    path: Path,
+    record,
+    *,
+    payload: dict,
+    unit_id: str | None = None,
+) -> None:
+    """Rewrite one stored row around a drifted payload, recomputing
+    every c4b1 outer identity and redundant column.
+
+    The hostile update mirrors what an attacker with SQL access could
+    produce: the canonical payload text is re-encoded, the request
+    fingerprint is recomputed as its SHA-256, the attempt id and
+    idempotency key are re-derived over the drifted payload through
+    the codec's own derivations, and every redundant column is
+    rewritten to agree — so only the embedded c4a unit-identity
+    relations can still catch the drift.
+    """
+    text = _canonical_test_dumps(payload)
+    request_fingerprint = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    selected = payload["selected_unit"]
+    parent = payload["parent_job_identity"]
+    intent = payload["spawn_intent"]
+    descriptor = payload["spawn_descriptor"]
+    identity = JobIdentity(
+        job_id=parent["job_id"],
+        job_type=parent["job_type"],
+        subject_type=JobSubjectType(parent["subject_type"]),
+        subject_id=parent["subject_id"],
+        idempotency_key=parent["idempotency_key"],
+    )
+    attempt_id = _derive_attempt_id(
+        occurrence_id=payload["occurrence_id"],
+        spawn_intent_checkpoint_id=intent["checkpoint_id"],
+        spawn_intent_fingerprint=intent["fingerprint"],
+        descriptor_id=descriptor["descriptor_id"],
+        descriptor_fingerprint=descriptor["descriptor_fingerprint"],
+        unit_ordinal=selected["unit_ordinal"],
+        unit_id=selected["unit_id"],
+        unit_fingerprint=selected["unit_fingerprint"],
+        attempt_ordinal=payload["attempt_ordinal"],
+        request_fingerprint=request_fingerprint,
+    )
+    idempotency_key = _derive_idempotency_key_values(
+        occurrence_id=payload["occurrence_id"],
+        parent_job_identity=identity,
+        parent_job_fingerprint=payload["parent_job_fingerprint"],
+        spawn_intent_checkpoint_id=intent["checkpoint_id"],
+        spawn_intent_fingerprint=intent["fingerprint"],
+        spawn_intent_operation_key=intent["operation_key"],
+        spawn_intent_idempotency_key=intent["idempotency_key"],
+        descriptor_contract_version=descriptor["contract_version"],
+        descriptor_id=descriptor["descriptor_id"],
+        descriptor_fingerprint=descriptor["descriptor_fingerprint"],
+        descriptor_unit_count=descriptor["unit_count"],
+        unit_ordinal=selected["unit_ordinal"],
+        unit_id=selected["unit_id"],
+        unit_fingerprint=selected["unit_fingerprint"],
+        attempt_ordinal=payload["attempt_ordinal"],
+    )
+    conn = sqlite3.connect(str(path))
+    try:
+        conn.execute(
+            "UPDATE daily_review_sidecar_spawn_attempt_requests SET "
+            "attempt_id = ?, idempotency_key = ?, unit_ordinal = ?, "
+            "work_item_ordinal = ?, task_ordinal = ?, unit_id = ?, "
+            "unit_fingerprint = ?, work_item_id = ?, "
+            "work_item_semantic_sha256 = ?, task_id = ?, "
+            "task_spec_sha256 = ?, route_id = ?, route_fingerprint = ?, "
+            "blind_packet_id = ?, blind_packet_sha256 = ?, output_count = ?, "
+            "payload_json = ? WHERE attempt_id = ?",
+            (
+                attempt_id,
+                idempotency_key,
+                selected["unit_ordinal"],
+                selected["work_item_ordinal"],
+                selected["task_ordinal"],
+                selected["unit_id"] if unit_id is None else unit_id,
+                selected["unit_fingerprint"],
+                selected["work_item_id"],
+                selected["work_item_semantic_sha256"],
+                selected["task_id"],
+                selected["task_spec_sha256"],
+                selected["route_id"],
+                selected["route_fingerprint"],
+                selected["blind_packet_id"],
+                selected["blind_packet_sha256"],
+                len(selected["outputs"]),
+                text,
+                record.request.attempt_id,
+            ),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def test_self_consistent_row_rebuilds_around_drifted_units_fail_closed(
+    tmp_path,
+):
+    # R2: a hostile row rewritten with every c4b1 outer identity and
+    # redundant column recomputed around drifted selected-unit
+    # semantics still fails the strict restart read, because the
+    # claimed c4a unit fingerprint and scene-bound unit id are
+    # recomputed against the drifted semantics and the durable scene.
+    path = tmp_path / "r2-rows.db"
+    with _attempt_scene(tmp_path, "r2-rows.db") as scene:
+        record = SidecarSpawnAttemptRequestService(
+            scene.repository
+        ).request_spawn_attempt(_request(scene.spawn_result))
+        stored = dict(
+            zip(
+                _row_columns(),
+                _rows(
+                    path, "daily_review_sidecar_spawn_attempt_requests"
+                )[0],
+            )
+        )
+        original_payload = json.loads(stored["payload_json"])
+
+        # Unmodified control: an identical rewrite stays readable.
+        _rewrite_row_fully_consistent(path, record, payload=original_payload)
+        with CandidateStore.open(path) as store:
+            reread = store.sidecar_repository().get_spawn_attempt(
+                "occ-dr-1", record.request.unit_id
+            )
+        assert reread is not None
+        assert reread.request == record.request
+
+        def drifted(mutator, *, unit_id=None, recompute_unit_fingerprint=False):
+            payload = json.loads(_canonical_test_dumps(original_payload))
+            mutator(payload)
+            if recompute_unit_fingerprint:
+                payload["selected_unit"]["unit_fingerprint"] = (
+                    sidecar_spawn_attempt_unit_fingerprint(
+                        ordinal=payload["selected_unit"]["unit_ordinal"],
+                        work_item_ordinal=payload["selected_unit"][
+                            "work_item_ordinal"
+                        ],
+                        task_ordinal=payload["selected_unit"]["task_ordinal"],
+                        work_item_id=payload["selected_unit"]["work_item_id"],
+                        work_item_semantic_sha256=payload["selected_unit"][
+                            "work_item_semantic_sha256"
+                        ],
+                        task_id=payload["selected_unit"]["task_id"],
+                        task_spec_sha256=payload["selected_unit"][
+                            "task_spec_sha256"
+                        ],
+                        route_id=payload["selected_unit"]["route_id"],
+                        route_fingerprint=payload["selected_unit"][
+                            "route_fingerprint"
+                        ],
+                        blind_packet_id=payload["selected_unit"][
+                            "blind_packet_id"
+                        ],
+                        blind_packet_sha256=payload["selected_unit"][
+                            "blind_packet_sha256"
+                        ],
+                        outputs=tuple(
+                            SidecarPrepareOutputExpectation(
+                                output_id=output["output_id"],
+                                output_contract=output["output_contract"],
+                                output_schema_sha256=output[
+                                    "output_schema_sha256"
+                                ],
+                            )
+                            for output in payload["selected_unit"]["outputs"]
+                        ),
+                    )
+                )
+            _rewrite_row_fully_consistent(
+                path, record, payload=payload, unit_id=unit_id
+            )
+            with CandidateStore.open(path) as store:
+                with pytest.raises(SidecarSpawnAttemptCorruption):
+                    store.sidecar_repository().get_spawn_attempt(
+                        "occ-dr-1", record.request.unit_id
+                    )
+
+        # Route/profile identity drift with the derived route id
+        # recomputed around it.
+        def drift_route(payload):
+            payload["selected_unit"]["route_fingerprint"] = "9" * 64
+            payload["selected_unit"]["route_id"] = (
+                derive_sidecar_prepare_route_id("9" * 64)
+            )
+
+        drifted(drift_route)
+
+        # Blind-packet drift with the derived packet id recomputed.
+        def drift_packet(payload):
+            payload["selected_unit"]["blind_packet_sha256"] = "8" * 64
+            payload["selected_unit"]["blind_packet_id"] = (
+                derive_sidecar_prepare_blind_packet_id("8" * 64)
+            )
+
+        drifted(drift_packet)
+
+        # Task-spec drift.
+        drifted(
+            lambda payload: payload["selected_unit"].__setitem__(
+                "task_spec_sha256", "7" * 64
+            )
+        )
+
+        # Ordered output contract/schema drift.
+        drifted(
+            lambda payload: payload["selected_unit"]["outputs"][0].__setitem__(
+                "output_schema_sha256", "6" * 64
+            )
+        )
+
+        # Output order drift (the ordered expectations are semantics).
+        def drift_order(payload):
+            outputs = payload["selected_unit"]["outputs"]
+            if len(outputs) > 1:
+                payload["selected_unit"]["outputs"] = [
+                    outputs[1],
+                    outputs[0],
+                    *outputs[2:],
+                ]
+            else:
+                outputs[0]["output_contract"] = "drifted-contract"
+
+        drifted(drift_order)
+
+        # Unit fingerprint drift with semantics unchanged.
+        drifted(
+            lambda payload: payload["selected_unit"].__setitem__(
+                "unit_fingerprint", "5" * 64
+            )
+        )
+
+        # Unit id drift with semantics and fingerprint unchanged: the
+        # value decodes, so only the durable scene-bound relation can
+        # catch it.
+        drifted(
+            lambda payload: None,
+            unit_id="drssu_" + "4" * 64,
+        )
+
+        # The strongest rebuild: drifted task semantics with the c4a
+        # unit fingerprint recomputed consistently around them — only
+        # the scene-bound unit id relation still fails it.
+        drifted(
+            lambda payload: payload["selected_unit"].__setitem__(
+                "task_spec_sha256", "3" * 64
+            ),
+            recompute_unit_fingerprint=True,
+        )
+
+
+def test_value_construction_around_drifted_unit_semantics_rejects(tmp_path):
+    # The same class of drift rejects at value construction, before
+    # any port call, even with the c4b1 outer identities recomputed
+    # by the single-sourced builder.
+    with _attempt_scene(tmp_path, "r2-values.db") as scene:
+        genuine = _derive_semantics(scene.spawn_result)
+        fields = {
+            field.name: getattr(genuine, field.name)
+            for field in dataclasses.fields(genuine)
+        }
+        builder_fields = {
+            name: value
+            for name, value in fields.items()
+            if name
+            not in (
+                "receipt_schema_version",
+                "state",
+                "attempt_ordinal",
+                "request_fingerprint",
+                "attempt_id",
+                "idempotency_key",
+            )
+        }
+
+        def rebuilt(**overrides):
+            values = dict(builder_fields)
+            values.update(overrides)
+            return build_sidecar_spawn_attempt_request(**values)
+
+        # Unmodified control still constructs.
+        assert rebuilt() == genuine
+        for field, value in (
+            ("task_spec_sha256", "7" * 64),
+            ("route_fingerprint", "9" * 64),
+            ("blind_packet_sha256", "8" * 64),
+            ("unit_fingerprint", "5" * 64),
+            ("work_item_id", "drifted-item"),
+            ("task_id", "drifted-task"),
+        ):
+            overrides = {field: value}
+            if field == "route_fingerprint":
+                overrides["route_id"] = derive_sidecar_prepare_route_id(value)
+            if field == "blind_packet_sha256":
+                overrides["blind_packet_id"] = (
+                    derive_sidecar_prepare_blind_packet_id(value)
+                )
+            with pytest.raises(
+                ValueError,
+                match="c4a spawn-unit fingerprint|derived route identity"
+                "|derived blind-packet identity",
+            ) as excinfo:
+                rebuilt(**overrides)
+            assert excinfo.value.__cause__ is None
+        # Ordinal drift inside the unit snapshot rejects the same way.
+        with pytest.raises(ValueError, match="c4a spawn-unit fingerprint"):
+            rebuilt(task_ordinal=genuine.task_ordinal + 1)
+        # A drifted output expectation list rejects the same way.
+        drifted_outputs = (
+            SidecarPrepareOutputExpectation(
+                output_id=genuine.outputs[0].output_id,
+                output_contract=genuine.outputs[0].output_contract,
+                output_schema_sha256="6" * 64,
+            ),
+            *genuine.outputs[1:],
+        )
+        with pytest.raises(ValueError, match="c4a spawn-unit fingerprint"):
+            rebuilt(outputs=drifted_outputs)
+
+
+def test_scene_unit_id_drift_rejects_at_the_repository_fence(tmp_path):
+    # A drifted unit id constructs as a pure value (it is scene-bound,
+    # not fingerprint-bound) and even mints a genuine command, but the
+    # repository's durable scene check rejects the new write, the
+    # replay, and the strict read.
+    path = tmp_path / "r2-scene.db"
+    with _attempt_scene(tmp_path, "r2-scene.db") as scene:
+        genuine = _derive_semantics(scene.spawn_result)
+        builder_fields = {
+            name: value
+            for name, value in {
+                field.name: getattr(genuine, field.name)
+                for field in dataclasses.fields(genuine)
+            }.items()
+            if name
+            not in (
+                "receipt_schema_version",
+                "state",
+                "attempt_ordinal",
+                "request_fingerprint",
+                "attempt_id",
+                "idempotency_key",
+            )
+        }
+        builder_fields["unit_id"] = "drssu_" + "4" * 64
+        drifted = build_sidecar_spawn_attempt_request(**builder_fields)
+        assert drifted.unit_id != genuine.unit_id
+        command = _mint_spawn_attempt_command(
+            request=drifted, claim_token=OWNER_A[1]
+        )
+        with pytest.raises(
+            SidecarSpawnAttemptRejection, match="scene-bound c4a"
+        ):
+            scene.repository.record_spawn_attempt(command)
+        assert _rows(
+            path, "daily_review_sidecar_spawn_attempt_requests"
+        ) == []
+        # The genuine unit id is exactly the scene-bound c4a identity
+        # derived from the durable sequence-3 intent's non-null
+        # sequence-2 predecessor.
+        intent = scene.repository.get("occ-dr-1").checkpoints[2]
+        assert intent.predecessor_checkpoint_id is not None
+        assert genuine.unit_id == derive_sidecar_spawn_attempt_scene_unit_id(
+            occurrence_id=genuine.occurrence_id,
+            parent_job_fingerprint=genuine.parent_job_fingerprint,
+            prepare_completion_checkpoint_id=intent.predecessor_checkpoint_id,
+            unit_fingerprint=genuine.unit_fingerprint,
+        )
+        # The genuine unit still records and reads strictly.
+        record = SidecarSpawnAttemptRequestService(
+            scene.repository
+        ).request_spawn_attempt(_request(scene.spawn_result))
         with CandidateStore.open(path) as store:
             assert store.sidecar_repository().get_spawn_attempt(
                 "occ-dr-1", record.request.unit_id
