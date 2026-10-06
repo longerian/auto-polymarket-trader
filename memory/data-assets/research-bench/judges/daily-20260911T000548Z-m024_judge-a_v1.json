@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m024",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:5bf71a4428992fb14b6dc311e697cc7b813a0041d469802207385fbb76d480da",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-laliga-preview",
+    "evidence-2-goal-com-laliga-preview",
+    "evidence-5-goal-com-laliga-preview"
+  ],
+  "rationale": "The directional reasoning (home favorite based on form, opponent injuries, H2H) is coherent and internally consistent: the ranking, probability allocation (0.72/0.17/0.11), and contrary_case are mutually compatible, and limitations honestly disclose market-blindness, unconfirmed XI, and lack of xG data. However, all three material evidence items derive from a single source (one Goal.com matchday preview), so the factual claims (form figures, Rayo injuries, H2H characterization) lack independent corroboration; a lone preview article is a moderate-reliability secondary source. 'High' confidence is somewhat aggressive given single-sourcing and acknowledged rotation/defensive-absence risk (Militão, Asencio, Mendy, Tchouaméni out), which the contrary_case itself flags as non-trivial. No fabrication, veto triggers, or cutoff violations detected; ranking and evidence align. Verdict: WATCH rather than CLEAR due to single-source dependency and confidence calibration concerns; not a VETO since reasoning is sound and limitations are transparently disclosed.",
+  "packet_digest_field_note": "packet_digest echoed verbatim above per instruction; canonical value: sha256:5bf71a4428992fb14b6dc311e697cc7b813a0041d469802207385fbb76d480da",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:90c636d9-3c56-4c1c-aeec-1b11bd0559d0",
+    "run_id": "90c636d9-3c56-4c1c-aeec-1b11bd0559d0",
+    "model": "glm-5.2"
+  }
+}

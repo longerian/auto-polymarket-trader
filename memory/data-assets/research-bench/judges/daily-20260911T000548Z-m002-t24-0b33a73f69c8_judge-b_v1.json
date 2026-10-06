@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260911T000548Z-m002-t24-0b33a73f69c8",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:f4700439fe114152b9b2320689e9ed980876d6681f620b820f1b58945b46302f",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0-eintracht-frankfurt-official-club-preview-en-eintracht-de"
+  ],
+  "rationale": "The research is internally coherent and honest about its limits, but the evidentiary base is thin. Only one evidence item is provided: an official Eintracht Frankfurt club preview — a credible primary-adjacent source for fixture context and injury news (notably covering both sides' absences), but it is a single, opponent-side, editorially motivated document with no reliability note. The central claim (Mainz's strong start: 9-0 Pokal win, 0-0 Paderborn, 5-0 at Hamburg, 5th with 4 points) is thus single-sourced. The forecast itself is moderate (home 0.46 / draw 0.27 / away 0.27), consistent with the acknowledged limitations: very young season (2 rounds), no xG or advanced stats, lineup uncertainty on both sides (Zentner doubtful; Doan, Chaibi, Larsson out/doubtful), and a well-articulated contrary_case noting Frankfurt's superior squad quality and Mainz's six-plus absences. Reasoning adequacy is good — limitations and contrary_case substantially offset the weak evidence base — but the 0.46 home probability leans on early-season form from a single source. Not VETO: no fabrication indicators, no market-price leakage claimed, source plausible and published before cutoff. Not CLEAR: single-source evidence, no independent corroboration of results or injury status, no statistical inputs. WATCH is appropriate.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0d33429b-856e-432d-ad40-2b4111d9f939",
+    "run_id": "0d33429b-856e-432d-ad40-2b4111d9f939",
+    "model": "glm-5.2"
+  }
+}

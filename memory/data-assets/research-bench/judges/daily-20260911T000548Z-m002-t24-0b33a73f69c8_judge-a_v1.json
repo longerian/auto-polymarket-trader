@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260911T000548Z-m002-t24-0b33a73f69c8",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:f4700439fe114152b9b2320689e9ed980876d6681f620b820f1b58945b46302f",
+  "label": "WATCH",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-0-eintracht-frankfurt-official-club-preview-en-eintracht-de"
+  ],
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:eab12085-1d93-40b7-8acb-b60913e60747",
+    "run_id": "eab12085-1d93-40b7-8acb-b60913e60747",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260911T000548Z-m005",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:1b71fe704d4fcb722412515b8073263b54ee269daaf30ff46fdf318fbc83a818",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-sc-freiburg-results",
+    "evidence-1-espn-sc-freiburg-results",
+    "evidence-2-bundesliga-official-matchday-2-highlights-bmg-3-4-elv",
+    "evidence-3-espn-match-team-stats-gladbach-v-elversberg",
+    "evidence-4-dw-bundesliga-season-2026-27-all-you-need-to-know"
+  ],
+  "rationale": "The research demonstrates adequate evidence quality, source reliability, and reasoning. Evidence covers both sides of the market: Freiburg's current form (2 league wins, cup win, European qualification) from ESPN results pages, and Gladbach's poor start (0 points, 7 conceded, negative xG vs Elversberg) corroborated by both Bundesliga official highlights and ESPN match stats — two independent sources for the same match data. The Reitz transfer is sourced to DW, a reputable outlet. Sources are mainstream and appropriate for sports claims; the single club-source item (evidence-5) is properly flagged in its reliability note as general context and not counted as market-derived. The reasoning chain supports the home > draw > away ranking with a reasonable probability spread (0.48/0.27/0.25), medium confidence is appropriately calibrated given stated limitations (2-matchday sample, international-break lineup uncertainty). A contrary_case is genuinely articulated (Gladbach's attacking volume, fixture congestion, counter-attacking threat) rather than perfunctory. No circular/market-derived evidence detected, no vetoes asserted, and limitations honestly disclose the small-sample risk. Evidence IDs 0-4 are material to the conclusion; evidence-5 is contextual H2H color with null support direction and is excluded from material IDs. Minor deduction: no lineup/injury verification was possible, and early-season xG from a single match is thin, but these are disclosed rather than hidden — no integrity concern rises to WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:debe39e5-47a4-4c49-ae62-b8c0d25ec4c3",
+    "run_id": "debe39e5-47a4-4c49-ae62-b8c0d25ec4c3",
+    "model": "glm-5.2"
+  }
+}

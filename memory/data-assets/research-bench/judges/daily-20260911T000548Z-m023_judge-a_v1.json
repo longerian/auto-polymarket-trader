@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260911T000548Z-m023",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:90479e32547405824c0de5fbf7a5b4438328f00a363437279bca53ccb31ba63d",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-4-sky-sports-fixtures-preview"
+  ],
+  "rationale": "The reasoning framework is internally coherent and honest: the summary, contrary_case, and limitations properly acknowledge Arsenal's injury/fatigue uncertainty and Sunderland's home form, and the 0.52/0.26/0.22 distribution with 'medium' confidence is a defensible market-blind forecast consistent with the stated context (strong favourite quality vs. significant defensive absences). However, the evidence base is extremely thin: only one item, from a reputable outlet (Sky Sports) but purely contextual (season preview published ~3 months before the match), with no match-specific or player-availability sources cited. The detailed claims about Saliba/Timber being out, Rice/Guimaraes/Mosquera doubtful, Sunderland's 4 points from 3, and Arsenal's 3W record are asserted in the summary without any corroborating evidence_id in the packet. Additionally, the sole evidence item is tagged as supporting 'draw' while the ranking puts 'away' first — a minor but notable tension. None of this rises to a VETO (no fabrication indicators, no market leakage, limitations candidly flag missing lineup data and market-blind constraint), but the unsupported load-bearing factual claims warrant WATCH rather than CLEAR. Insufficient evidence density for a clear pass; not defective enough to reject.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:cd1a32ab-b355-4581-ad75-e1ed3a01e615",
+    "run_id": "cd1a32ab-b355-4581-ad75-e1ed3a01e615",
+    "model": "glm-5.2"
+  }
+}

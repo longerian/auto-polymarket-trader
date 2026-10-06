@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260911T000548Z-m023",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:90479e32547405824c0de5fbf7a5b4438328f00a363437279bca53ccb31ba63d",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "material_evidence_ids": [
+    "evidence-4-sky-sports-fixtures-preview"
+  ],
+  "rationale": "Reasoning is internally coherent and appropriately hedged: away ranked first at only 0.52 with injury/fatigue context (Saliba/Timber out, Rice/Guimaraes/Mosquera doubtful, midweek UCL travel) explicitly acknowledged, and limitations honestly state that lineups and market prices were unavailable. However, evidentiary support is thin: the sole cited source is a reputable Sky Sports fixtures preview that provides only seasonal context (Sunderland's 7th-place finish, home atmosphere) and does not substantiate any of the match-specific claims driving the forecast — Arsenal's perfect record, injury list, or Sunderland's 4 points from 3. These load-bearing facts are asserted without citations. There is also a mild tension: the only formally logged evidence item 'supports: draw' while the ranking places away first, so the primary directional call rests on uncited claims. Not a VETO — no fabricated-looking sources, no overconfidence (medium confidence matches 0.52 probability), contrary case and limitations are candid — but the gap between reasoning depth and cited evidence warrants WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:c3aedf03-ac78-46bb-bf97-5304c79d57b7",
+    "run_id": "c3aedf03-ac78-46bb-bf97-5304c79d57b7",
+    "model": "glm-5.2"
+  }
+}

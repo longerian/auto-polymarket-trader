@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260911T000548Z-m005",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-sc-freiburg-results",
+    "evidence-1-espn-sc-freiburg-results",
+    "evidence-2-bundesliga-official-matchday-2-highlights-bmg-3-4-elv",
+    "evidence-3-espn-match-team-stats-gladbach-v-elversberg",
+    "evidence-4-dw-bundesliga-season-2026-27-all-you-need-to-know"
+  ],
+  "rationale": "The research is internally coherent and well-sourced. Evidence for the home ranking rests on multiple independent, reliable sources: ESPN team results for Freiburg's league/cup/European form (evidence-0, evidence-1), official Bundesliga highlights for Gladbach's two defeats (evidence-2), ESPN match team stats providing underlying xG/shot data that corroborates the collapse narrative rather than relying on scoreline alone (evidence-3), and DW for the Reitz transfer (evidence-4). Evidence-5 (club fixture page) is honestly flagged as non-material context via its reliability_note and is excluded from material IDs. The reasoning correctly balances both sides: contrary_case engages with Gladbach's attacking volume (25 shots vs Elversberg), fixture-congestion risk from Conference League play, and small-sample caveats; limitations explicitly acknowledge the 2-matchday sample, international-break lineup uncertainty, and stale H2H relevance. The 0.48/0.27/0.25 forecast is appropriately conservative given a 'medium' confidence and 'aligned' market consistency, and no vetoes were claimed. Weaknesses are minor: a YouTube highlights URL is a soft citation for match results (though official-channel content), the H2H claim is loosely sourced, and xG from a single chaotic match is weak signal. These temper confidence but do not indicate leakage, fabrication, or inadequate reasoning — no evidence of hindsight contamination is present in the packet.",
+  "packet_digest": "sha256:1b71fe704d4fcb722412515b8073263b54ee269daaf30ff46fdf318fbc83a818",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:83f6ee18-bd92-4fde-a108-4aacf8ad82ec",
+    "run_id": "83f6ee18-bd92-4fde-a108-4aacf8ad82ec",
+    "model": "glm-5.2"
+  }
+}
