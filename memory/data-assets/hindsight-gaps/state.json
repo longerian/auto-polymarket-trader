@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-10-05T13:10:00Z",
-  "note": "2026-10-05 run: attempted promote of 3 repo-staged markets (4319490/4319505/4319528); all failed deterministic validation (post_match_evidence[0] missing post_match_claim, exit 4); ledger rows appended (completed_invalid/staging_schema_invalid); all 5 markets remain pending. 4323343/4323357 untouched (batch cap 3).",
+  "updated_at": "2026-10-06T13:15:00Z",
+  "note": "2026-10-06 run: k3-on. Spawned 2 fresh markets (4323343/4323357) with schema-hint envelopes. 4323357 (Depor-Betis) staged ~10s, promoted+consumed: research_gap, register entry added same run. 4323343 (Atlético-Real): a1 no staging after 120s bounded wait -> #341 bail-out (timed_out ledger row); staging then arrived late, discovered via 3a diagnose, deterministic promote succeeded (a2 completed_valid): research_gap (Huijsen disciplinary/targeting pattern); its register row DEFERRED to next run (same-run single-write contract on missing-signals.md). 3 stale-staging markets (4319490/4319505/4319528) not re-dispatched: stale invalid staging would pass existence check and fail promote again; requires manual discard decision (10/05 note stands).",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -313,6 +313,20 @@
       "date": "2026-09-20",
       "class": "research_gap",
       "note": "promoted 2026-10-02 (checkpoint miss); consumed 2026-10-04 run. 2-1 home: Nice first win of season; Diouf 7 saves; Pantaloni post-match cited intensity/engagement/aggressiveness previously lacking — pre-match Pantaloni presser (lepetitlillois 2026-09-19, before cutoff 2026-09-20T12:14:44Z) was a checkable signal not queried; 1 missing_signal_candidate (evidence_diff_class=未查) registered."
+    },
+    {
+      "market_id": "4323357",
+      "match": "Deportivo La Coruña vs Betis",
+      "date": "2026-09-20",
+      "class": "research_gap",
+      "note": "spawned+promoted+consumed by 2026-10-06 run (k3 specialist, schema-hint envelope; staging appeared ~10s). 1-1: Betis led via Cucho 43' but sat back 2nd half (Marca: conservadurismo), Depor 20-6 shots/2.17 xG after interval, Villares 86' eq; Pellegrini 'el empate es justo'. research_gap: Depor coach Hidalgo disclosed squad virus 9/19 presser (Eldesmarque/Marca, pre-cutoff 2026-09-20T12:13:54Z), Aubameyang benched ~20min + Amatucci excluded; original evidence[7] relied on Aubameyang 5-in-5 form. 1 register entry (La Liga 赛前病毒/illness 阵容风险, 未查). ⚠️ candidate directional logic flagged for human review (Aubameyang absence weakens Depor attack — causal direction vs draw underweight unclear)."
+    },
+    {
+      "market_id": "4323343",
+      "match": "Atlético Madrid vs Real Madrid",
+      "date": "2026-09-20",
+      "class": "research_gap",
+      "note": "2026-10-06 run a1 spawn timed out at 120s (bail-out); staging arrived late, discovered via diagnose, promoted a2. 2-1 home: Huijsen 52' last-man red (VAR upgrade) -> Grimaldo pen 53', Jonathan David 59', Rüdiger 89'; xG 2.38-0.32, 18-8 shots. research_gap: Huijsen 3 straight reds in 52 apps (all last-man) + Atlético targeted him in 9/2025 5-2 derby (The Athletic) + Mourinho pre-match defensive concern (Al Jazeera 9/19, pre-cutoff 12:03:58Z) were knowable but evidence[] did not connect them. 5 time-verified candidates; register row deferred to next run (single-write contract). ⚠️ red-card event carries high inherent variance — class judgment suggested for human review."
     }
   ],
   "pending": [
@@ -320,7 +334,7 @@
       "market_id": "4319490",
       "match": "Schalke 04 vs Elversberg",
       "date": "2026-09-20",
-      "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; 2026-10-05 run promote attempt FAILED validation (post_match_evidence[0] missing post_match_claim, exit 4); staging left in place, needs specialist re-dispatch or manual discard decision"
+      "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; 2026-10-05 run promote attempt FAILED validation (post_match_evidence[0] missing post_match_claim, exit 4); staging left in place; re-dispatch blocked without manual discard (stale staging would pass existence check then fail promote); needs human discard decision"
     },
     {
       "market_id": "4319528",
@@ -333,16 +347,6 @@
       "match": "Paderborn vs Hoffenheim",
       "date": "2026-09-20",
       "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; awaiting promote+consume next run"
-    },
-    {
-      "market_id": "4323343",
-      "match": "Atlético Madrid vs Real Madrid",
-      "date": "2026-09-20"
-    },
-    {
-      "market_id": "4323357",
-      "match": "Deportivo La Coruña vs Betis",
-      "date": "2026-09-20"
     }
   ]
 }

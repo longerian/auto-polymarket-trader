@@ -1,0 +1,80 @@
+{
+  "market_id": "4323357",
+  "match": "Deportivo La Coruña vs Real Betis",
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Betis dominated the first half and led through Cucho Hernández (43'), but Deportivo dominated the second half with 20 shots to Betis's 6 and 2.17 xG, equalizing through Diego Villares (86'/87')",
+      "post_match_source_url": "https://www.sofascore.com/news/deportivo-1-1-real-betis-valles-shines-in-laliga",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-20T20:00:00Z",
+      "reliability_note": "Structured match data provider; xG and shot counts are objective measurements",
+      "observed_match_fact": "Deportivo produced 20 second-half shots to Betis's 6 and posted 2.17 xG after the interval"
+    },
+    {
+      "post_match_claim": "Betis became conservative in the second half and allowed Deportivo to push forward, ultimately conceding the equalizer",
+      "post_match_source_url": "https://www.marca.com/futbol/primera-division/cronica/2026/09/20/villares-castiga-conservadurismo-betis-riazor.html",
+      "post_match_source_name": "Marca",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T19:00:00Z",
+      "reliability_note": "Major Spanish sports daily; match chronicle from dedicated beat reporter",
+      "observed_match_fact": "Marca headline: 'Villares castiga el conservadurismo del Betis en Riazor' — Betis sat back in 2nd half"
+    },
+    {
+      "post_match_claim": "Cucho Hernández should have been sent off for a studs-up challenge on Ximo Navarro shortly after scoring; VAR reviewed but referee Soto Grado only gave a foul, no card",
+      "post_match_source_url": "https://www.marca.com/futbol/betis/2026/09/21/audio-var-desvela-soto-grado-expulso-cucho-toca-balon-ese-jugador-mete-cabeza.html",
+      "post_match_source_name": "Marca",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-21T11:00:00Z",
+      "reliability_note": "VAR audio released by LaLiga; multiple outlets confirmed the controversy",
+      "observed_match_fact": "If Cucho had been sent off, Betis would have played with 10 men for the entire second half"
+    },
+    {
+      "post_match_claim": "Aubameyang and Isco both started on the bench; Aubameyang only played ~20 minutes due to a virus affecting the Deportivo squad",
+      "post_match_source_url": "https://www.marca.com/futbol/deportivo/2026/09/20/aubameyang-jugo-veinte-minutos-culpa-virus.html",
+      "post_match_source_name": "Marca",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T20:30:00Z",
+      "reliability_note": "Major Spanish sports daily; confirmed by multiple sources including EFE",
+      "observed_match_fact": "Aubameyang was benched due to illness; Isco was also surprisingly benched by Pellegrini"
+    },
+    {
+      "post_match_claim": "Pellegrini considered the draw fair, describing it as 'a match of two halves' ('partido claramente de dos tiempos')",
+      "post_match_source_url": "https://www.infobae.com/espana/agencias/2026/09/20/pellegrini-el-empate-es-justo/",
+      "post_match_source_name": "Infobae / EFE",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-09-20T21:00:00Z",
+      "reliability_note": "Official coach press conference reported by news agency EFE",
+      "observed_match_fact": "Pellegrini: 'El empate es justo' — acknowledged Betis faded in the second half"
+    },
+    {
+      "post_match_claim": "Deportivo goalkeeper Álvaro Valles made several crucial saves to keep the score at 0-1 before the equalizer",
+      "post_match_source_url": "https://www.mundodeportivo.com/futbol/laliga/20260920/1004229443/deportivo-real-betis-partido-futbol-hoy-en-directo-laliga-ea-sports-ext-pau.html",
+      "post_match_source_name": "Mundo Deportivo",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T19:30:00Z",
+      "reliability_note": "Major Catalan sports daily; live match report",
+      "observed_match_fact": "Valles's interventions prevented Betis from extending their lead before Villares's equalizer"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Aubameyang and Isco both started on the bench; Aubameyang only played ~20 minutes due to a virus affecting the Deportivo squad",
+      "pre_match_source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20260919/antonio-hidalgo-desvela-virus-deportivo-betis-explica-yeremay-david-mella-adama-traore_18_020214652.html",
+      "pre_match_published_at": "2026-09-19T18:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:13:54Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "evidence[7] — Telecomasia preview cited Aubameyang's 5 goals in 5 games as key home attacking threat, but no mention of virus or bench risk"
+    },
+    {
+      "post_match_claim": "Aubameyang and Isco both started on the bench; Aubameyang only played ~20 minutes due to a virus affecting the Deportivo squad",
+      "pre_match_source_url": "https://www.marca.com/futbol/primera-division/2026/09/20/deportivo-betis-verdiblancos-virus-inquietan-riazor-previa-analisis-pronostico-prediccion.html",
+      "pre_match_published_at": "2026-09-20T08:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:13:54Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "evidence[7] — Telecomasia preview cited Aubameyang's 5 goals in 5 games as key home attacking threat, but no mention of virus or bench risk"
+    }
+  ],
+  "summary": "The model predicted Betis win (0.45) but the match ended 1-1. Post-match analysis reveals a clear 'two halves' pattern: Betis dominated the first half (Cucho 43') but Deportivo dominated the second (20 shots vs 6, 2.17 xG), equalizing through Villares (86'/87'). The critical missing signal was a viral illness affecting Deportivo's squad, disclosed by coach Antonio Hidalgo on 2026-09-19 and widely reported in Spanish media (Eldesmarque, Marca) before the 12:13:54Z cutoff. This virus led to Aubameyang — cited in the original research as Deportivo's key attacking threat (5 goals in 5 games) — being benched, along with Amatucci being excluded from the squad entirely. The research evidence[7] explicitly relied on Aubameyang's form as a contrary_case support but failed to capture the pre-match virus news that neutralized this threat. Additionally, Betis's second-half conservatism (acknowledged by Pellegrini) and a VAR controversy where Cucho Hernández avoided a red card for a studs-up challenge were post-match observations. The attribution is research_gap: the virus signal was available pre-match (published 2026-09-19 and 2026-09-20 morning) but was not captured in the research, leading to an overestimate of Deportivo's attacking strength via Aubameyang and an underestimate of the draw probability."
+}

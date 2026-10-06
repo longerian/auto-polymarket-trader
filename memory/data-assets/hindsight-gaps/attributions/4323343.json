@@ -1,0 +1,113 @@
+{
+  "market_id": "4323343",
+  "match": "Atlético Madrid vs Real Madrid",
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Dean Huijsen was sent off in the 52nd minute after VAR upgraded his yellow card to a straight red for a last-man professional foul on Giuliano Simeone inside the penalty area, conceding a penalty that Grimaldo converted",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401882865",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-20T18:00:00Z",
+      "reliability_note": "ESPN official match report, widely corroborated by Guardian, Al Jazeera, beIN Sports, and Opta Analyst",
+      "observed_match_fact": "Huijsen red card at 52', penalty converted by Grimaldo at 53', Jonathan David scored at 59', Rüdiger consolation at 89'. Atlético won 2-1."
+    },
+    {
+      "post_match_claim": "Huijsen's red card was his third straight red in 52 appearances for Real Madrid, all for last-man fouls — a clear disciplinary pattern",
+      "post_match_source_url": "https://sports.yahoo.com/articles/mourinho-refuses-lose-faith-dean-081000423.html",
+      "post_match_source_name": "Yahoo Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-22T08:10:00Z",
+      "reliability_note": "Yahoo Sports citing Defensa Central; statistic corroborated by AllFootball and multiple post-match analyses",
+      "observed_match_fact": "3 red cards in 52 Real Madrid appearances, all for last-man fouls. Two in La Liga, one in Club World Cup."
+    },
+    {
+      "post_match_claim": "Atlético's tactical plan specifically targeted Huijsen's defensive hesitation and exploited the lack of cover from Vinícius not tracking back, with Giuliano Simeone repeatedly running in behind Huijsen",
+      "post_match_source_url": "https://www.goal.com/en/news/the-fastest-route-to-conquering-real-madrid-how-did-simeone-exploit-mourinho-s-loophole/blt2e07d1fa1ac19502",
+      "post_match_source_name": "Goal.com",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-09-21T10:00:00Z",
+      "reliability_note": "Goal.com tactical analysis citing Marca's match breakdown; corroborated by Managing Madrid and Read Real Madrid tactical reviews",
+      "observed_match_fact": "Giuliano Simeone's channel runs beyond Huijsen created the red-card situation. Atlético's right-flank pressure was a rehearsed pattern."
+    },
+    {
+      "post_match_claim": "In the September 2025 derby at the same venue (Metropolitano), Atlético beat Real Madrid 5-2 and specifically targeted Huijsen, who was defensively poor in that match",
+      "post_match_source_url": "https://www.nytimes.com/athletic/7606914/2026/09/20/atletico-real-madrid-la-liga-analysis-result/",
+      "post_match_source_name": "The Athletic",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-20T20:00:00Z",
+      "reliability_note": "The Athletic post-match analysis explicitly states: 'Last year, Atletico had targeted the youngster, who is excellent in possession but sometimes not the most diligent defensively.'",
+      "observed_match_fact": "Huijsen was the only defensive survivor from the 5-2 loss in the 2026 derby XI. Atlético repeated the targeting strategy successfully."
+    },
+    {
+      "post_match_claim": "Mourinho himself acknowledged defensive issues were a concern pre-match, saying 'I don't like gifting control' after the 3-2 win over Elche",
+      "post_match_source_url": "https://www.aljazeera.com/sports/2026/9/19/atletico-madrid-vs-real-madrid-la-liga-preview-team-news",
+      "post_match_source_name": "Al Jazeera",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-19T00:00:00Z",
+      "reliability_note": "Al Jazeera pre-match preview published before the match; quote from Mourinho's pre-match press conference",
+      "observed_match_fact": "Mourinho's stated concern about defensive control proved prescient — Real conceded a penalty from a defensive error and lost 2-1."
+    },
+    {
+      "post_match_claim": "Huijsen had already been sent off for an identical last-man foul on Mikel Oyarzabal against Real Sociedad in September 2025, just one year before this derby",
+      "post_match_source_url": "https://www.nytimes.com/athletic/6644377/2025/09/20/real-madrid-dean-huijsen-red-card-explained/",
+      "post_match_source_name": "The Athletic",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2025-09-20T00:00:00Z",
+      "reliability_note": "The Athletic detailed breakdown of Huijsen's prior red card; Real Madrid appealed and lost. RFEF upheld the suspension.",
+      "observed_match_fact": "Huijsen was sent off in the 32nd minute vs Real Sociedad on 2025-09-13 for pulling back Oyarzabal as last man. Same pattern repeated in 2026 derby."
+    },
+    {
+      "post_match_claim": "Atlético accumulated 2.38 xG vs Real Madrid's 0.32, outshooting them 18-8, dominating the match especially after the red card",
+      "post_match_source_url": "https://azat.tv/en/atletico-real-madrid-september-2026-analysis/",
+      "post_match_source_name": "Azat.tv",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-21T00:00:00Z",
+      "reliability_note": "Post-match xG data consistent with Opta Analyst and ESPN stats showing Atlético's dominance, especially in the second half",
+      "observed_match_fact": "xG: Atlético 2.38, Real Madrid 0.32. Shots: Atlético 18, Real Madrid 8. Atlético had 59% possession."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Dean Huijsen was sent off in the 52nd minute after VAR upgraded his yellow card to a straight red for a last-man professional foul on Giuliano Simeone inside the penalty area, conceding a penalty that Grimaldo converted",
+      "pre_match_source_url": "https://www.nytimes.com/athletic/6644377/2025/09/20/real-madrid-dean-huijsen-red-card-explained/",
+      "pre_match_published_at": "2025-09-20T00:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:03:58Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "evidence[4] (SI predicted XI lists Huijsen in lineup but no risk flag); contrary_case mentions 'Real's returning-from-injury stars' as risk but misses Huijsen's disciplinary pattern"
+    },
+    {
+      "post_match_claim": "Huijsen's red card was his third straight red in 52 appearances for Real Madrid, all for last-man fouls — a clear disciplinary pattern",
+      "pre_match_source_url": "https://www.football-espana.net/2025/09/14/real-madrid-dean-huijsen-red-card-reaction-cta",
+      "pre_match_published_at": "2025-09-14T00:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:03:58Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "No original evidence item examined Huijsen's disciplinary history or red card pattern"
+    },
+    {
+      "post_match_claim": "Atlético's tactical plan specifically targeted Huijsen's defensive hesitation and exploited the lack of cover from Vinícius not tracking back, with Giuliano Simeone repeatedly running in behind Huijsen",
+      "pre_match_source_url": "https://www.goal.com/en-us/lists/real-madrid-player-ratings-vs-atletico-madrid-dean-huijsen-eder-militao-julian-alvarez-kylian-mbappe/blt3efe1b4a8592bc53",
+      "pre_match_published_at": "2025-09-27T12:24:00Z",
+      "decision_cutoff_at": "2026-09-20T12:03:58Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "evidence[3] and evidence[4] mention the 5-2 result and Huijsen in lineup, but no analysis of how Atlético targeted him or tactical vulnerability"
+    },
+    {
+      "post_match_claim": "In the September 2025 derby at the same venue (Metropolitano), Atlético beat Real Madrid 5-2 and specifically targeted Huijsen, who was defensively poor in that match",
+      "pre_match_source_url": "https://www.espn.com/soccer/report/_/gameId/748210",
+      "pre_match_published_at": "2025-09-27T00:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:03:58Z",
+      "evidence_diff_class": "被淹没",
+      "original_evidence_ref": "evidence[3] (WhoScored) and evidence[4] mention the 5-2 scoreline but frame it as supporting home win generally, without extracting the specific Huijsen defensive weakness signal"
+    },
+    {
+      "post_match_claim": "Mourinho himself acknowledged defensive issues were a concern pre-match, saying 'I don't like gifting control' after the 3-2 win over Elche",
+      "pre_match_source_url": "https://www.aljazeera.com/sports/2026/9/19/atletico-madrid-vs-real-madrid-la-liga-preview-team-news",
+      "pre_match_published_at": "2026-09-19T00:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:03:58Z",
+      "evidence_diff_class": "被淹没",
+      "original_evidence_ref": "evidence[0] cites the same Al Jazeera article for form/team news but does not extract Mourinho's defensive concern quote as a risk signal"
+    }
+  ],
+  "summary": "The original research ranked Real Madrid (away) as most likely outcome at 0.40, with Atlético (home) at 0.32. The match ended 2-1 to Atlético, with the decisive moment being Dean Huijsen's 52nd-minute red card for a last-man foul on Giuliano Simeone, leading to a penalty and leaving Real with 10 men. This was a research gap: Huijsen had a well-documented pattern of identical red cards (3 straight reds in 52 Real Madrid appearances, all last-man fouls, including one vs Real Sociedad in September 2025), and Atlético had specifically targeted him in the 5-2 derby win at the same venue in September 2025. The original research cited the 5-2 result and listed Huijsen in the predicted XI but failed to connect these signals into a risk assessment. The contrary_case focused on Real's returning-from-injury stars as a variance factor but missed the more relevant and knowable Huijsen disciplinary/defensive vulnerability. Pre-match sources including Mourinho's own defensive concerns (Al Jazeera) and post-2025-derby player ratings (Goal.com) provided accessible but unexamined evidence of this risk."
+}
