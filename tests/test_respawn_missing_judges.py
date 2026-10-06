@@ -1,4 +1,4 @@
-"""Tests for respawn_missing_judges (Issue #331).
+"""Tests for respawn_missing_judges (Issues #331 / #363).
 
 Covers: missing-transcript auto-respawn emission with verbatim
 spawn_task_text reuse, bounded retry budget (max 2 per case/judge),
@@ -115,7 +115,7 @@ def test_missing_auto_respawn_emits_verbatim_task(tmp_path):
         "case-1",
     )
 
-    tasks, exhausted, missing = plan_respawns(
+    tasks, exhausted, missing, rejected = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -145,7 +145,7 @@ def test_nothing_missing_no_respawn(tmp_path):
     jb = root / "polymarket-judge-b" / "sessions"
     jb.mkdir(parents=True)
     (jb / "sess.jsonl").write_text("", encoding="utf-8")  # empty foreign file, ignored
-    tasks, exhausted, missing = plan_respawns(
+    tasks, exhausted, missing, rejected = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -167,7 +167,7 @@ def test_nothing_missing_no_respawn(tmp_path):
     (jb / "9e30ebb1-541a-4334-a74f-561b83cf0ea1.trajectory.jsonl").write_text(
         traj_b + "\n", encoding="utf-8"
     )
-    tasks2, exhausted2, missing2 = plan_respawns(
+    tasks2, exhausted2, missing2, _rej2 = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -182,7 +182,7 @@ def test_nothing_missing_no_respawn(tmp_path):
 def test_bounded_retry_then_fail_closed(tmp_path):
     plan_path, root, journal, since = _bench(tmp_path, ["case-1"])
     # attempt 1
-    tasks1, _, _ = plan_respawns(
+    tasks1, _, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -191,7 +191,7 @@ def test_bounded_retry_then_fail_closed(tmp_path):
     )
     assert [t["attempt"] for t in tasks1] == [1, 1]
     # attempt 2 (transcripts still missing on a later invocation)
-    tasks2, exhausted2, _ = plan_respawns(
+    tasks2, exhausted2, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -201,7 +201,7 @@ def test_bounded_retry_then_fail_closed(tmp_path):
     assert [t["attempt"] for t in tasks2] == [2, 2]
     assert exhausted2 == []
     # attempt 3 → budget exhausted → fail-closed journal, no more tasks
-    tasks3, exhausted3, _ = plan_respawns(
+    tasks3, exhausted3, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -218,7 +218,7 @@ def test_bounded_retry_then_fail_closed(tmp_path):
     assert len(exhausted_events) == 2
     assert all(e["attempts"] == 2 for e in exhausted_events)
     # re-run: exhausted journal entries dedup (no duplicates)
-    tasks4, exhausted4, _ = plan_respawns(
+    tasks4, exhausted4, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -270,7 +270,7 @@ def test_spawn_entry_missing_fail_closed_no_improvisation(tmp_path):
     plan_path, root, journal, since = _bench(
         tmp_path, ["case-1"], with_spawn_text=False
     )
-    tasks, exhausted, _ = plan_respawns(
+    tasks, exhausted, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -302,7 +302,7 @@ def test_main_cli_outputs_and_exit_codes(tmp_path, capsys):
     )
     assert rc == 0
     out = capsys.readouterr().out
-    assert "RESPAWN: missing=2 emit=2 exhausted=0" in out
+    assert "RESPAWN: missing=2 rejected=0 emit=2 exhausted=0" in out
     assert "EMIT: case-1/judge-a (attempt 1)" in out
     tasks = json.loads(tasks_out.read_text(encoding="utf-8"))
     assert {t["spawn_task_text"] for t in tasks} == {
@@ -345,7 +345,7 @@ def test_new_plan_resets_retry_budget(tmp_path):
     plan_path.write_text(json.dumps(plan2), encoding="utf-8")
     old = time.time() - 60
     os.utime(plan_path, (old, old))
-    tasks, exhausted, _ = plan_respawns(
+    tasks, exhausted, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -379,7 +379,7 @@ def test_corrupt_journal_line_counts_as_attempt(tmp_path, capsys):
         "\n".join([valid, corrupt_keyed, corrupt_keyless]) + "\n",
         encoding="utf-8",
     )
-    tasks, exhausted, _ = plan_respawns(
+    tasks, exhausted, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -403,7 +403,7 @@ def test_corrupt_journal_keyed_line_only_affects_its_pair(tmp_path):
         f'{{"key": "{plan_sha[:12]}/case-1/judge-a", "event": "respawn-pla'
     )
     journal.write_text(corrupt_keyed + "\n", encoding="utf-8")
-    tasks, exhausted, _ = plan_respawns(
+    tasks, exhausted, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -420,7 +420,7 @@ def test_confirm_emitted_idempotent_after_spawn(tmp_path):
     (confirm_emitted) idempotently journals actual spawn completion as a
     separate respawn-emitted event — one per task, no duplicates on rerun."""
     plan_path, root, journal, since = _bench(tmp_path, ["case-1"])
-    tasks, _, _ = plan_respawns(
+    tasks, _, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -445,7 +445,7 @@ def test_confirm_emitted_idempotent_after_spawn(tmp_path):
         == 2
     )
     # confirmation never adds budget: attempts still counted from planned only
-    tasks2, exhausted2, _ = plan_respawns(
+    tasks2, exhausted2, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -466,7 +466,7 @@ def test_case_id_containing_slash_attributes_judge_id_safely(tmp_path):
     os.utime(plan_path, (old, old))
     root = tmp_path / "agents"
     journal = tmp_path / "respawn-journal.jsonl"
-    tasks, exhausted, missing = plan_respawns(
+    tasks, exhausted, missing, rejected = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,
@@ -494,7 +494,7 @@ def test_agent_id_fallback_matches_prepare_construction(tmp_path):
     plan_path.write_text(json.dumps(plan), encoding="utf-8")
     old = time.time() - 3600
     os.utime(plan_path, (old, old))
-    tasks, _, _ = plan_respawns(
+    tasks, _, _, _ = plan_respawns(
         plan_path=plan_path,
         sessions_root=root,
         journal_path=journal,

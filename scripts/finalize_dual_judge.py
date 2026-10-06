@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -62,6 +63,113 @@ from trader.dual_judge_delivery import compose_delivery  # noqa: E402
 # grepping stderr CASE-ERROR lines.
 EVIDENCE_DRIFT_JOURNAL_NAME = "evidence-drift-journal.jsonl"
 EVIDENCE_DRIFT_MAX_EDIT_DISTANCE = 2
+
+# Issue #363: structured journal for judge-attributable finalize validation
+# hard-rejections (e.g. #318 unknown evidence ID, #195 PACKET_RELAY_DIGEST_*).
+# The fail-closed rejection itself is UNCHANGED (per-case error, case stays
+# retryable); this journal lets respawn_missing_judges.py (same bounded retry
+# budget) decide WHICH (case_id, judge_id) pairs to re-spawn even though the
+# transcript exists on disk — previously such pairs were permanently stuck
+# (planner missing=0 emit=0).  A successfully re-judged case gets a
+# ``finalize-validation-resolved`` marker so the planner stops re-emitting.
+FINALIZE_VALIDATION_ERRORS_JOURNAL_NAME = "finalize-validation-errors.jsonl"
+# Judge-attributable validation errors are prefixed "judge <judge_id>: " by
+# trader.dual_judge.validate_judge_output.  Non-attributable errors
+# (UNJUDGEABLE, structural gate, plan digest integrity, ...) are NOT judge
+# faults and are never journaled — respawning cannot fix them.
+_JUDGE_ERROR_RE = re.compile(r"^judge (\S+?): (.+)$")
+
+
+def _journal_finalize_validation(
+    bench_root: Path,
+    plan_sha256: str,
+    case_id: str,
+    judge_ids: list[str],
+    errors: tuple[str, ...] | list[str] | None = None,
+) -> list[str]:
+    """Append structured rejection/resolved records (Issue #363).
+
+    ``errors`` given → one ``finalize-validation-rejected`` record per
+    judge-attributable error line (deduped).  ``errors=None`` → one
+    ``finalize-validation-resolved`` record per judge (case passed finalize
+    and completed).  Best-effort observability ONLY: any exception is
+    swallowed — journaling must never change the finalize verdict or crash
+    the batch (same policy as the #318 drift journal).
+    """
+    records: list[str] = []
+    try:
+        journal_path = bench_root / FINALIZE_VALIDATION_ERRORS_JOURNAL_NAME
+        seen: set[tuple[str, str, str, str]] = set()
+        # Issue #363 / R1 P2-1: only journal a `resolved` marker when THIS
+        # (plan_sha256, case_id, judge_id) already has a `rejected` record —
+        # the planner only ever consumes resolved as a suppressor for a
+        # prior rejected entry, so unconditional resolved writes are pure
+        # journal noise (unbounded growth + O(n^2) re-reads).
+        prior_rejected: set[tuple[str, str, str]] = set()
+        if journal_path.exists():
+            for line in journal_path.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    prior = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(prior, dict):
+                    seen.add(
+                        (
+                            str(prior.get("case_id", "")),
+                            str(prior.get("judge_id", "")),
+                            str(prior.get("kind", "")),
+                            str(prior.get("error", "")),
+                        )
+                    )
+                    if prior.get("kind") == "finalize-validation-rejected":
+                        prior_rejected.add(
+                            (
+                                str(prior.get("plan_sha256", "")),
+                                str(prior.get("case_id", "")),
+                                str(prior.get("judge_id", "")),
+                            )
+                        )
+        import time
+
+        def _append(kind: str, judge_id: str, error: str) -> None:
+            key = (case_id, judge_id, kind, error)
+            if key in seen:
+                return
+            record = {
+                "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "issue": "363",
+                "kind": kind,
+                "plan_sha256": plan_sha256,
+                "case_id": case_id,
+                "judge_id": judge_id,
+            }
+            if error:
+                record["error"] = error
+            records.append(json.dumps(record, ensure_ascii=False))
+
+        if errors:
+            for err in errors:
+                m = _JUDGE_ERROR_RE.match(str(err))
+                if m and m.group(1) in judge_ids:
+                    _append("finalize-validation-rejected", m.group(1), m.group(2))
+        else:
+            for jid in judge_ids:
+                # R1 P2-1: emit resolved ONLY to cancel a prior rejected
+                # record for this same (plan_sha256, case_id, judge_id).
+                if (plan_sha256, case_id, jid) not in prior_rejected:
+                    continue
+                _append("finalize-validation-resolved", jid, "")
+        if records:
+            journal_path.parent.mkdir(parents=True, exist_ok=True)
+            with journal_path.open("a", encoding="utf-8") as fh:
+                for line in records:
+                    fh.write(line + "\n")
+    except Exception:  # observability only — never fail the batch
+        return []
+    return records
 
 
 def _edit_distance_bounded(
@@ -252,6 +360,7 @@ def finalize_from_plan(
     *,
     bench_root: Path,
     cases: dict[str, dict[str, Any]],
+    plan_sha256: str = "",
 ) -> tuple[dict[str, Any], list[DualJudgeResult], list[str]]:
     """Validate + adjudicate + persist + mark completed for every plan case.
 
@@ -262,6 +371,16 @@ def finalize_from_plan(
 
     Returns (delivery_bundle, results, per_case_errors).
     """
+    # R1 P3-5: an empty plan_sha256 silently no-ops the Issue #363 respawn
+    # journaling (planner scope-matches on sha).  Keep the default for
+    # backward compat, but warn loudly so a future call-site that forgets
+    # the argument is observable instead of silently inert.
+    if not plan_sha256:
+        print(
+            "WARNING: finalize_from_plan called without plan_sha256; "
+            "Issue #363 validation-error journaling is inert for this run "
+            "(respawn planner will not see finalize rejections)"
+        )
     # Index collected outputs per case for deterministic lookup.
     by_case: dict[str, dict[str, dict[str, Any]]] = {}
     for item in judge_inputs:
@@ -365,6 +484,16 @@ def finalize_from_plan(
         )
         results.append(result)
 
+        if result.errors:
+            # Issue #363: journal judge-attributable validation hard-rejections
+            # so the respawn planner (same bounded budget) can re-spawn pairs
+            # whose transcripts exist but were content-refused.  Rejection
+            # verdict itself is UNCHANGED; journaling is best-effort.
+            _journal_finalize_validation(
+                bench_root, plan_sha256, case_id, judge_ids,
+                errors=result.errors,
+            )
+
         # Delivery metadata (review P2): match/date suffix for silver and
         # human-review lines — populated best-effort from the private case
         # payload; absent fields degrade to no suffix (composer handles
@@ -425,6 +554,11 @@ def finalize_from_plan(
                 result,
                 case_hash=entry.get("case_hash"),
                 state_path=bench_root / "adjudication-state.json",
+            )
+            # Issue #363: success marker — tells the respawn planner this
+            # (plan, case, judge) family passed finalize; stop re-spawning.
+            _journal_finalize_validation(
+                bench_root, plan_sha256, case_id, judge_ids
             )
         except Exception as exc:  # best-effort per case
             per_case_errors.append(f"{case_id}: completion refused: {exc}")
@@ -517,6 +651,7 @@ def main() -> int:
     args = parser.parse_args()
 
     plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    plan_sha256 = hashlib.sha256(args.plan.read_bytes()).hexdigest()
     cases_path = args.cases or args.plan.with_name("judge-cases-private.json")
     if not cases_path.exists():
         print(
@@ -536,7 +671,8 @@ def main() -> int:
         return 2
 
     bundle, results, per_case_errors = finalize_from_plan(
-        plan, judge_inputs, bench_root=args.bench_root, cases=cases
+        plan, judge_inputs, bench_root=args.bench_root, cases=cases,
+        plan_sha256=plan_sha256,
     )
 
     if args.bundle_output:

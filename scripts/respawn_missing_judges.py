@@ -34,8 +34,20 @@ import hashlib
 import json
 import re
 import sys
-from datetime import UTC, datetime
+from datetime import datetime, timezone
+
+try:  # Python 3.11+
+    from datetime import UTC
+except ImportError:  # Python 3.10 (Issue #363): system python compat shim
+    UTC = timezone.utc
+
 from pathlib import Path
+
+# Issue #363 gap 2: finalize validation hard-rejections (e.g. #318 unknown
+# evidence ID, #195 packet_digest mismatch) with transcripts PRESENT are
+# also respawnable.  finalize_dual_judge journals them here; this planner
+# reads that journal (same bounded retry budget, same respawn-journal).
+FINALIZE_VALIDATION_ERRORS_JOURNAL_NAME = "finalize-validation-errors.jsonl"
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -128,6 +140,57 @@ def _spawn_text_for(plan: dict, case_id: str, judge_id: str) -> str | None:
     return None
 
 
+def load_validation_rejected(
+    journal_path: Path | None, plan_sha256: str
+) -> set[tuple[str, str]]:
+    """Load (case_id, judge_id) pairs finalize hard-rejected (Issue #363).
+
+    Only entries whose ``plan_sha256`` matches the CURRENT plan count —
+    a fresh Run 1 plan (different sha) never inherits another plan's
+    rejections.  A ``finalize-validation-resolved`` entry for the same
+    (plan_sha256, case_id, judge_id) suppresses the pair: the respawned
+    judge output has since passed finalize, so no further respawn.
+    Unparsable lines fail CLOSED (printed as PROBLEM, pair not respawned)
+    — a corrupt rejection journal never widens the respawn set.
+    """
+    if journal_path is None or not journal_path.is_file():
+        return set()
+    rejected: set[tuple[str, str]] = set()
+    resolved: set[tuple[str, str]] = set()
+    for lineno, line in enumerate(
+        journal_path.read_text(encoding="utf-8").splitlines(), start=1
+    ):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            e = json.loads(line)
+        except json.JSONDecodeError:
+            print(
+                f"PROBLEM: unparsable validation-errors journal line {lineno} "
+                f"in {journal_path}; entry ignored (fail-closed, no respawn)"
+            )
+            continue
+        if not isinstance(e, dict) or e.get("plan_sha256") != plan_sha256:
+            continue
+        pair = (str(e.get("case_id", "")), str(e.get("judge_id", "")))
+        kind = e.get("kind")
+        if kind == "finalize-validation-rejected":
+            rejected.add(pair)
+        elif kind == "finalize-validation-resolved":
+            resolved.add(pair)
+        else:
+            # R1 P3-4: observability parity with load_journal — never widen
+            # the respawn set on a half-broken record (fail-closed above),
+            # but DO surface it so operators can see journal corruption.
+            print(
+                f"PROBLEM: unrecognized validation-errors record (line "
+                f"{lineno}, kind={kind!r}) in {journal_path}; entry ignored "
+                "(fail-closed, no respawn)"
+            )
+    return rejected - resolved
+
+
 def plan_respawns(
     *,
     plan_path: Path,
@@ -137,11 +200,16 @@ def plan_respawns(
     since: datetime,
     include_topic: bool = False,
     now: datetime | None = None,
+    validation_errors_path: Path | None = None,
 ):
-    """Return (tasks, exhausted, missing) after applying the retry budget.
+    """Return (tasks, exhausted, missing, rejected) after applying the budget.
 
     ``tasks`` entries carry the plan's spawn_task_text verbatim. Idempotent:
     repeated invocations without new journal state produce no new emissions.
+    ``rejected`` is the Issue #363 set of finalize hard-rejected (case_id,
+    judge_id) pairs (transcript present, content validation-refused) that
+    entered the respawn decision; they share the SAME bounded retry budget
+    and respawn-journal as missing-transcript pairs.
     """
     now = now or datetime.now(UTC)
     plan_bytes = plan_path.read_bytes()
@@ -163,9 +231,16 @@ def plan_respawns(
     # confirmation is recorded separately via --confirm-emitted, so a planned
     # attempt is never confused with a spawned one.
     events = load_journal(journal_path)
+    validation_rejected = load_validation_rejected(
+        validation_errors_path, plan_sha256
+    )
     tasks = []
     exhausted = []
-    for pair in sorted(missing):
+    # Issue #363: candidates = missing transcripts ∪ finalize hard-rejected
+    # pairs.  Rejected pairs render as "case_id/judge_id" strings so the
+    # shared budget loop below treats both gap kinds identically.
+    candidates = sorted(set(missing) | {f"{c}/{j}" for c, j in validation_rejected})
+    for pair in candidates:
         # rsplit not split (P3-1): case_id may itself contain '/' (paths,
         # composite ids) while judge_id never does; taking the LAST '/'
         # segment as judge_id keeps attribution safe either way.
@@ -214,7 +289,11 @@ def plan_respawns(
                         "case_id": case_id,
                         "judge_id": judge_id,
                         "attempt": attempt,
-                        "reason": "missing-transcript",
+                        "reason": (
+                            "finalize-validation-rejected"
+                            if (case_id, judge_id) in validation_rejected
+                            else "missing-transcript"
+                        ),
                         "ts": now.isoformat(),
                     },
                 )
@@ -225,6 +304,11 @@ def plan_respawns(
                 {
                     "case_id": case_id,
                     "judge_id": judge_id,
+                    "reason": (
+                        "finalize-validation-rejected"
+                        if (case_id, judge_id) in validation_rejected
+                        else "missing-transcript"
+                    ),
                     # P3-2: fallback must match prepare_dual_judge.py's
                     # top-level ``agent_ids`` construction
                     # (``agent_ids.get(jid, jid)`` — plain judge_id, NOT
@@ -258,7 +342,7 @@ def plan_respawns(
                     "reason": "max-respawn-exhausted",
                 }
             )
-    return tasks, exhausted, missing
+    return tasks, exhausted, missing, sorted(validation_rejected)
 
 
 def confirm_emitted(
@@ -325,6 +409,17 @@ def main(argv=None):
         default=Path("data/research-bench/respawn-journal.jsonl"),
     )
     ap.add_argument(
+        "--validation-errors",
+        type=Path,
+        default=Path("data/research-bench") / FINALIZE_VALIDATION_ERRORS_JOURNAL_NAME,
+        help=(
+            "finalize validation-errors journal written by "
+            "finalize_dual_judge.py (Issue #363); judge-attributable hard "
+            "rejections for THIS plan sha enter the same bounded respawn "
+            "budget as missing transcripts"
+        ),
+    )
+    ap.add_argument(
         "--tasks-out",
         type=Path,
         default=Path("data/research-bench/respawn-tasks.json"),
@@ -363,25 +458,40 @@ def main(argv=None):
     else:
         since = datetime.fromtimestamp(plan_path.stat().st_mtime, tz=UTC)
 
-    tasks, exhausted, missing = plan_respawns(
+    tasks, exhausted, missing, rejected = plan_respawns(
         plan_path=plan_path,
         sessions_root=args.sessions_root,
         journal_path=args.journal,
         max_attempts=args.max_attempts,
         since=since,
         include_topic=args.include_topic,
+        validation_errors_path=args.validation_errors,
     )
     args.tasks_out.parent.mkdir(parents=True, exist_ok=True)
     args.tasks_out.write_text(
         json.dumps(tasks, ensure_ascii=False, indent=1), encoding="utf-8"
     )
 
-    summary = f"RESPAWN: missing={len(missing)} emit={len(tasks)} "
+    summary = (
+        f"RESPAWN: missing={len(missing)} rejected={len(rejected)} "
+        f"emit={len(tasks)} "
+    )
     print(summary + f"exhausted={len(exhausted)} journal={args.journal}")
     for t in tasks:
         print(f"EMIT: {t['case_id']}/{t['judge_id']} (attempt {t['attempt']})")
     for e in exhausted:
         print(f"EXHAUSTED: {e['case_id']}/{e['judge_id']} ({e['reason']})")
+    if tasks:
+        # Issue #363: explicit relay instruction — the LLM orchestrator's
+        # ONLY duty is to relay each spawn_task_text VERBATIM (#331/#218
+        # contract; no reassembly, no regeneration, no attachments).
+        print(
+            f"RELAY: {args.tasks_out} has {len(tasks)} entry(ies); read it "
+            "with the OpenClaw read tool and relay each entry's "
+            "spawn_task_text VERBATIM via sessions_spawn "
+            "(agentId = entry agent_id), then run this script again with "
+            "--confirm-emitted"
+        )
     print(f"OUTPUT: {args.tasks_out}")
     return 0
 
