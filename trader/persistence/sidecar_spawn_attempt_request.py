@@ -54,10 +54,13 @@ inferred, or repaired.
 The command capability is minted only by this module's private mint
 after the caller has revalidated the exact genuine committed c4a
 result and selected one unit of its exact ordered descriptor; it is
-immutable, repr-excluded, non-serializable, and copy-rejecting, binds
-exactly the one original command object and its complete semantic
-request, and is revalidated by the concrete repository before any SQL.
-The claim token it carries is transaction fencing input only: it is
+immutable, repr-excluded, non-serializable, and copy-rejecting, and
+carries a module-private capability bound — exactly once, by object
+identity — to the one original command object and its complete
+semantic request, so an exact-class clone with every slot copied, a
+reused or copied capability, a direct construction, a subclass, and
+a duck type all reject in the repository's pre-SQL revalidation. The
+claim token it carries is transaction fencing input only: it is
 never persisted, fingerprinted, returned, or rendered.
 """
 
@@ -1190,6 +1193,11 @@ _COMMAND_NOT_GENUINE_TEXT = (
     "command carrying one complete semantic request"
 )
 
+_COMMAND_CAPABILITY_BIND_TEXT = (
+    "the command capability is bound to exactly one minted command; a "
+    "copied or reused capability cannot mint a second command"
+)
+
 _COMMAND_COPY_FORBIDDEN_TEXT = (
     "a spawn-attempt command is one single minted object; no shallow "
     "copy or deep copy can produce a second one"
@@ -1201,26 +1209,79 @@ _COMMAND_NOT_SERIALIZABLE_TEXT = (
 )
 
 
+class _CommandCapability:
+    """Module-private one-object capability of one minted command.
+
+    Created only by the module-private mint's token, and bound —
+    exactly once, at the genuine construction — to the one original
+    command object it authorizes: the first ``_bind_command`` claim
+    wins, rebinding to any other object rejects with the one fixed
+    secret-safe bind text, and validation later proves object
+    identity through ``is_bound_to``. Because the binding is identity,
+    not any copied value, an exact-class clone that copies every slot
+    — this capability included — still fails validation: the one
+    capability remains bound to the original object. It is immutable,
+    non-serializable, never rendered, and like every authority
+    boundary here not a sandbox against reflection.
+    """
+
+    __slots__ = ("_command",)
+
+    def __init__(self, token: _CommandMintToken) -> None:
+        if token is not _COMMAND_MINT_TOKEN:
+            _reject(_COMMAND_DIRECT_TEXT)
+        object.__setattr__(self, "_command", None)
+
+    def _bind_command(self, command: _SidecarSpawnAttemptCommand) -> None:
+        """Claim this capability for exactly one genuine command object."""
+
+        bound = self._command
+        if bound is None:
+            object.__setattr__(self, "_command", command)
+        elif bound is not command:
+            _reject(_COMMAND_CAPABILITY_BIND_TEXT)
+
+    def is_bound_to(self, command: object) -> bool:
+        """Whether this capability authorizes exactly this object."""
+
+        return self._command is command
+
+    def __setattr__(self, name: str, value: object) -> NoReturn:
+        _reject(_COMMAND_CAPABILITY_BIND_TEXT)
+
+    def __delattr__(self, name: str) -> NoReturn:
+        _reject(_COMMAND_CAPABILITY_BIND_TEXT)
+
+    def __reduce__(self) -> NoReturn:
+        _reject(_COMMAND_NOT_SERIALIZABLE_TEXT)
+
+
 class _SidecarSpawnAttemptCommand:
     """Module-private one-object persistence command (V3-04V3c4b1).
 
     Minted only by :func:`_mint_spawn_attempt_command` over one
     already validated complete semantic request and its transaction
     fencing claim token, and bound to exactly that one original
-    object: construction requires the module-private token, the claim
-    token is excluded from ``repr`` and never persisted, fingerprinted,
-    returned, or rendered, shallow copy, deep copy, and reduce-style
-    serialization reject immediately with fixed secret-safe text, and
-    a domain-separated tamper-evidence seal over the exact request
-    fingerprint and fencing token makes every reflective field
-    mutation fail the repository's pre-SQL revalidation. It has
-    no public constructor, factory, or export: the class and its
-    token are reachable only outside the supported Python API, and
-    like every authority boundary here this is not a sandbox against
-    reflection.
+    object: construction requires the module-private token, the
+    module-private one-object capability is created and bound —
+    exactly once — to this original command, and the repository's
+    pre-SQL validation rechecks that object identity plus the complete
+    semantics, so an exact-class clone that copies every slot, a
+    reused or copied capability, a direct construction, a subclass,
+    and a duck type all reject before any transaction opens. The
+    claim token is excluded from ``repr`` and never persisted,
+    fingerprinted, returned, or rendered; the identity pin holds the
+    very same token object, so tamper evidence for it is object
+    identity, while a domain-separated seal over the request's own
+    content-addressed fingerprint catches a reflectively swapped
+    request; shallow copy, deep copy, and reduce-style serialization
+    reject immediately with fixed secret-safe text. It has no public
+    constructor, factory, or export: the class and its tokens are
+    reachable only outside the supported Python API, and like every
+    authority boundary here this is not a sandbox against reflection.
     """
 
-    __slots__ = ("_request", "_claim_token", "_token_pin", "_seal")
+    __slots__ = ("_request", "_claim_token", "_token_pin", "_seal", "_capability")
 
     def __init__(
         self,
@@ -1238,6 +1299,11 @@ class _SidecarSpawnAttemptCommand:
         # object identity, not a digest.
         object.__setattr__(self, "_token_pin", claim_token)
         object.__setattr__(self, "_seal", _command_seal(request))
+        # The one-object bind: this genuine construction claims the
+        # fresh capability for exactly this original command object.
+        capability = _CommandCapability(token)
+        object.__setattr__(self, "_capability", capability)
+        capability._bind_command(self)
 
     @property
     def request(self) -> SidecarSpawnAttemptRequest:
@@ -1251,18 +1317,22 @@ class _SidecarSpawnAttemptCommand:
 
         return self._claim_token
 
-    def proves_own_seal(self) -> bool:
-        """Whether the carried semantics still match the minted seal.
+    def is_bound_original(self) -> bool:
+        """Whether this exact object is the one the capability binds.
 
         Recomputes the domain-separated seal over the object's current
-        request semantics and re-checks the identity-pinned fencing
-        token, so a reflectively swapped request or token — which
-        ordinary ``__setattr__`` already rejects — fails here and the
-        repository's pre-SQL validation rejects the command.
+        request semantics, re-checks the identity-pinned fencing
+        token, and proves the one-object capability still authorizes
+        exactly this object — so a reflectively swapped request or
+        token and an exact-class clone carrying copied capability
+        state all fail here, and the repository's pre-SQL validation
+        rejects the command.
         """
 
         return (
-            self._seal == _command_seal(self._request)
+            type(self._capability) is _CommandCapability
+            and self._capability.is_bound_to(self)
+            and self._seal == _command_seal(self._request)
             and self._claim_token is self._token_pin
         )
 
@@ -1342,23 +1412,26 @@ def _command_seal(request: SidecarSpawnAttemptRequest) -> str:
 
 
 def _validate_spawn_attempt_command(command: object) -> None:
-    """Revalidate the exact command capability before any SQL.
+    """Revalidate the exact one-object command capability before any SQL.
 
     Requires the exact module-private command class — never a
-    subclass, clone, duck type, or reconstructed value — proves the
-    minted tamper-evidence seal still matches the carried semantics
-    and fencing token, and re-runs the complete frozen request
-    invariants over the semantics it carries, normalizing every
-    failure to the one fixed secret-safe rejection with suppressed
-    cause and context.
+    subclass, duck type, or reconstructed value — proves the
+    module-private capability is bound to exactly this object (an
+    exact-class clone carrying copied capability state, a reused
+    capability, or a direct construction therefore rejects here),
+    proves the minted tamper-evidence seal still matches the carried
+    semantics and identity-pinned fencing token, and re-runs the
+    complete frozen request invariants over the semantics it carries,
+    normalizing every failure to the one fixed secret-safe rejection
+    with suppressed cause and context.
     """
 
     if type(command) is not _SidecarSpawnAttemptCommand:
         _reject(_COMMAND_NOT_GENUINE_TEXT)
     try:
         _require_text("claim_token", command.claim_token)
-        if not command.proves_own_seal():
-            raise ValueError("the command seal does not match its fields")
+        if not command.is_bound_original():
+            raise ValueError("the command is not the bound original object")
         SidecarSpawnAttemptRequest.__post_init__(command.request)
     except Exception:
         _reject(_COMMAND_NOT_GENUINE_TEXT)

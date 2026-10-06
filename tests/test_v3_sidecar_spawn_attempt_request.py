@@ -95,6 +95,7 @@ from trader.persistence.sidecar_spawn_attempt_request import (
     SIDECAR_SPAWN_ATTEMPT_PAYLOAD_MAX_BYTES,
     SidecarSpawnAttemptRequest,
     SidecarSpawnAttemptRequestRecord,
+    _CommandCapability,
     _mint_spawn_attempt_command,
     _SidecarSpawnAttemptCommand,
     build_sidecar_spawn_attempt_request,
@@ -2283,11 +2284,21 @@ def _derive_semantics(spawn_result, unit_ordinal: int = 1):
 def test_command_capability_defenses(tmp_path):
     with _attempt_scene(tmp_path, "capability.db") as scene:
         semantics = _derive_semantics(scene.spawn_result)
+        # The genuine command carries the scene's valid ownership
+        # token; the sentinel-bearing second mint proves the fixed
+        # repr never renders any fencing token.
         command = _mint_spawn_attempt_command(
+            request=semantics, claim_token=OWNER_A[1]
+        )
+        second = _mint_spawn_attempt_command(
             request=semantics, claim_token=SENTINEL_CLAIM
         )
         assert repr(command) == "<private sidecar spawn-attempt command>"
-        assert SENTINEL_CLAIM not in repr(command)
+        assert repr(command) == repr(second)
+        assert SENTINEL_CLAIM not in repr(second)
+        assert OWNER_A[1] not in repr(command)
+        assert command is not second
+        assert command._capability is not second._capability
         # Direct reconstruction without the token rejects.
         with pytest.raises(ValueError, match="module-private mint"):
             _SidecarSpawnAttemptCommand(
@@ -2327,7 +2338,7 @@ def test_command_capability_defenses(tmp_path):
         object.__setattr__(command, "_claim_token", "forged")
         with pytest.raises(ValueError, match="minted sidecar spawn-attempt"):
             scene.repository.record_spawn_attempt(command)
-        object.__setattr__(command, "_claim_token", SENTINEL_CLAIM)
+        object.__setattr__(command, "_claim_token", OWNER_A[1])
         # The repository revalidates the exact capability before SQL:
         # a foreign value, a bare request value, and a subclass all
         # reject before any transaction opens.
@@ -2341,6 +2352,60 @@ def test_command_capability_defenses(tmp_path):
             with pytest.raises(ValueError, match="minted sidecar spawn-attempt"):
                 repository.record_spawn_attempt(foreign)
         assert not repository._conn.in_transaction
+
+        # R1 defenses: the capability is one-object-bound, so an
+        # exact-class clone built through object.__new__ with every
+        # slot copied — the genuine one-object capability included —
+        # still rejects before any SQL, because the copied capability
+        # remains bound to the original object, never the clone.
+        clone = object.__new__(type(command))
+        for slot in (
+            "_request",
+            "_claim_token",
+            "_token_pin",
+            "_seal",
+            "_capability",
+        ):
+            object.__setattr__(clone, slot, getattr(command, slot))
+        assert type(clone) is type(command)
+        assert clone.request == command.request
+        assert clone.claim_token == command.claim_token
+        with pytest.raises(ValueError, match="minted sidecar spawn-attempt"):
+            repository.record_spawn_attempt(clone)
+        assert not repository._conn.in_transaction
+        # A fresh capability cannot be constructed without the mint
+        # token, and the genuine capability can never be rebound to a
+        # second command: capability reuse rejects with the fixed
+        # bind text.
+        with pytest.raises(ValueError, match="module-private mint"):
+            _CommandCapability(object())
+        with pytest.raises(ValueError, match="bound to exactly one"):
+            command._capability._bind_command(second)
+        with pytest.raises(ValueError, match="bound to exactly one"):
+            command._capability._bind_command(clone)
+        # Ordinary assignment on the capability rejects too.
+        with pytest.raises((ValueError, AttributeError, TypeError)):
+            command._capability._command = clone
+        with pytest.raises((ValueError, TypeError, pickle.PickleError)):
+            pickle.dumps(command._capability)
+        assert command._capability.is_bound_to(command)
+        assert not command._capability.is_bound_to(clone)
+        assert command.is_bound_original()
+        assert not clone.is_bound_original()
+        # The original command still validates as the bound object:
+        # the genuinely minted command records through the repository.
+        record = SidecarSpawnAttemptRequestService(
+            repository
+        ).request_spawn_attempt(
+            RequestSidecarSpawnAttempt(
+                spawn_intent_result=scene.spawn_result,
+                unit_ordinal=semantics.unit_ordinal,
+                expected_attempt_count=semantics.authorized_attempt_count,
+                requested_at=semantics.requested_at,
+                claim_token=OWNER_A[1],
+            )
+        )
+        assert record.request == semantics
 
 
 def test_pure_records_copy_but_prove_nothing(tmp_path):
