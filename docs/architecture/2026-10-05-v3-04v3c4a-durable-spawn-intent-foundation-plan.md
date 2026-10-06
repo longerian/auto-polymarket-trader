@@ -580,4 +580,43 @@ authorized here.
 
 ## 17. Codex review record
 
-Pending implementation and exact-head adversarial review.
+Codex independently reviewed the exact corrected implementation head
+`ce9bde3b835a8b18828f6fc70ac02cfe0b0ae3e4` and records **REVIEW PASS**.
+
+Claude Code's initial implementation landed in
+`c8416696c63a8acbfe8c2af2007bba7932906508`. Codex R1 found one blocking
+invariant family in the otherwise bounded service: callers could directly
+rebuild pure descriptor values with self-consistent outer fingerprints and ids
+while violating embedded predecessor relations. The missing checks were the
+exact `daily_review.sidecar` occurrence-parent binding, the derived work-plan,
+route, and blind-packet identities, and the one-output-contract/one-schema-
+digest rule inherited from the committed PREPARE manifest.
+
+Claude Code corrected R1 in the reviewed head `ce9bde3`: the values now reuse
+the existing public pure identity helpers, enforce the exact parent contract,
+and preserve the complete output-contract schema matrix. New adversarial tests
+recompute every outer fingerprint/id around each bad relation and prove the
+invalid value still rejects with fixed secret-safe text; a valid rebuilt control
+continues to construct. No predecessor module, schema, runtime, or production
+surface changed.
+
+Claude Code's exact-head evidence is: focused SPAWN suite 84 passed; affected
+predecessor/guard suites 236 passed with one pre-existing skip; all
+`test_v3*.py` tests 4,479 passed with 10 skipped; changed-file Ruff and
+`git diff --check` clean. Its earlier full-suite run reported 6,930 passed and
+15 skipped with 17 Windows-environment V2 failures reproduced identically on
+the exact plan baseline; the four known Unix-only `fcntl` collection errors are
+also baseline environment limits. Codex independently reran the complete new
+suite plus the c1/c2a/c2b/c3a/c3b/c3c, generic issuance, COLLECT,
+occurrence/repository, and Product Control guards: 850 passed with one existing
+skip. Codex also reran the Windows-compatible characterization selection (15
+passed), fixture Agent smoke (5/5), changed-file Ruff, and `git diff --check`;
+all passed.
+
+The reviewed implementation remains inside the frozen boundary: one pure
+content-addressed bounded descriptor and one at-most-once sequence-3 SPAWN
+INTENT issuance service over the unchanged V3-04V1 writer. It creates no child
+job, spawns or executes no task, appends no sequence 4, adds no schema/table,
+and consumes neither #260 global completeness nor #229 fairness/capacity.
+Exact-head self-hosted `focused-tests`, `v3-characterization`, and `full-suite`
+must still be green on the final PR head before merge.
