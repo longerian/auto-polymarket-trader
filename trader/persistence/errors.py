@@ -426,6 +426,67 @@ class SidecarSpawnAttemptCorruption(PersistenceError):
     """
 
 
+class SidecarSpawnProviderAttemptRejection(PersistenceError):
+    """begin_spawn_provider_attempt() cannot authorize a new attempt row.
+
+    A provider request, c4b1 record binding, ownership, or time outside
+    the pre-call authorization contract — an absent c4b1 request row, a
+    drifted occurrence/parent/intent/descriptor/unit binding, a stale
+    owner or attempt, or a lease/deadline/request-time/store-clock
+    boundary violation — rejects the write before any authorization row
+    is inserted and no dispatch capability is minted.
+    """
+
+
+class SidecarSpawnProviderAttemptConflict(PersistenceError):
+    """The pre-call authorization conflicts with durable attempt facts.
+
+    The same provider idempotency key recorded with different semantic
+    content, or an authorization id or c4b1 spawn-attempt id already
+    claimed by another authorization: nothing is adopted, overwritten,
+    or repaired.
+    """
+
+
+class SidecarSpawnProviderAttemptCorruption(PersistenceError):
+    """A persisted pre-call authorization row does not reconstruct.
+
+    A row, canonical payload, redundant column, or occurrence/parent/
+    intent/descriptor/unit/c4b1 binding that does not reconstruct
+    canonically fails closed; it never becomes absence, a partial value,
+    a normalization, or a repair.
+    """
+
+
+class SidecarSpawnProviderOutcomeRejection(PersistenceError):
+    """append_spawn_provider_outcome() cannot append the outcome fact.
+
+    An outcome whose authorization, occurrence/parent/intent/descriptor/
+    unit/provider binding does not equal the durable authorization row,
+    or whose observation time exceeds the store clock, rejects before
+    any outcome row is inserted.
+    """
+
+
+class SidecarSpawnProviderOutcomeConflict(PersistenceError):
+    """The provider outcome conflicts with durable outcome facts.
+
+    The same provider authorization already carrying a different
+    outcome, or a non-empty external handle already claimed by another
+    outcome: nothing is adopted, overwritten, or repaired.
+    """
+
+
+class SidecarSpawnProviderOutcomeCorruption(PersistenceError):
+    """A persisted provider-outcome row does not reconstruct.
+
+    A row, canonical payload, redundant column, or authorization/
+    predecessor binding that does not reconstruct canonically fails
+    closed; it never becomes absence, a partial value, a normalization,
+    or a repair.
+    """
+
+
 class SidecarStoreError(PersistenceError):
     """A sidecar transaction's outcome is unknown; no value is returned.
 

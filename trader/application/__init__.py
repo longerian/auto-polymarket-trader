@@ -216,6 +216,40 @@ spawn, records no provider outcome or handle, creates no child
 ``DomainJob``, appends no sequence-4 row, iterates no batch, and
 grants no execution, #260/#229, parent-finalization, or production
 authority.
+
+It also exposes the additive V3-04V3c4b2 provider-neutral one-unit
+spawn executor/outcome adapter in
+``trader.application.sidecar_spawn_provider_outcome``: the frozen
+``ExecuteSidecarSpawnAttempt`` (the exact durable c4b1 ``REQUESTED``
+record, the positive current parent attempt count, the exact UTC
+dispatch time, and the repr-excluded claim token), the narrow
+``SidecarSpawnProviderPort`` Protocol exposing exactly one immutable
+provider binding and one ``spawn`` call, the typed closed
+``SidecarSpawnProviderEvidence``/``SidecarSpawnProviderDecision``
+contract (accepted evidence carries one bounded external handle;
+rejected and unknown carry none; no message, payload, transcript,
+path, URL, credential, or metadata bag exists), the typed
+``SidecarSpawnProviderTimeout``/``SidecarSpawnProviderCancelled``
+signals, the fixed secret-safe
+``SidecarSpawnProviderAttemptCommitUnknown`` and
+``SidecarSpawnProviderOutcomeCommitUnknown`` unresolved-commit
+failures, and the one ``SidecarSpawnProviderExecutor`` that proves the
+supplied c4b1 record with exactly one strict equality read, builds the
+one deterministic provider-neutral request from committed values and
+the injected binding alone, crosses the durable pre-call authorization
+boundary at most once, calls ``spawn`` zero or one times only through
+the fresh authorization's single-use dispatch capability, maps exact
+typed evidence — and every exception, timeout, cancellation, wrong
+return type, or malformed/mismatched echo — to one immutable
+``ACCEPTED``/``REJECTED``/``UNKNOWN`` outcome fact, and resolves each
+uncertain commit with at most one strict read. A replayed or
+unresolved authorization makes zero provider calls and appends at most
+one ``UNKNOWN/restart_unresolved`` containment fact that is never
+rewritten; exactly-once external effects are never claimed. The c4b2
+persistence value handoffs (the provider-neutral binding, request,
+authorization, grant, and outcome values plus the closed unknown-reason
+vocabulary and schema constants) are re-exported from
+``trader.persistence.sidecar_spawn_provider_outcome``.
 """
 
 from trader.application.product_control_read import (
@@ -382,6 +416,18 @@ from trader.application.sidecar_spawn_intent import (
     SidecarSpawnIntentResult,
     SidecarSpawnUnitDescriptor,
 )
+from trader.application.sidecar_spawn_provider_outcome import (
+    ExecuteSidecarSpawnAttempt,
+    SidecarSpawnProviderAttemptCommitUnknown,
+    SidecarSpawnProviderCancelled,
+    SidecarSpawnProviderDecision,
+    SidecarSpawnProviderEvidence,
+    SidecarSpawnProviderExecutor,
+    SidecarSpawnProviderOutcomeCommitUnknown,
+    SidecarSpawnProviderPersistencePort,
+    SidecarSpawnProviderPort,
+    SidecarSpawnProviderTimeout,
+)
 from trader.persistence.sidecar_spawn_attempt_request import (
     SIDECAR_SPAWN_ATTEMPT_ID_PREFIX,
     SIDECAR_SPAWN_ATTEMPT_ID_SCHEMA,
@@ -392,6 +438,20 @@ from trader.persistence.sidecar_spawn_attempt_request import (
     SIDECAR_SPAWN_ATTEMPT_REQUESTED_STATE,
     SidecarSpawnAttemptRequest,
     SidecarSpawnAttemptRequestRecord,
+)
+from trader.persistence.sidecar_spawn_provider_outcome import (
+    SIDECAR_SPAWN_PROVIDER_AUTHORIZATION_SCHEMA,
+    SIDECAR_SPAWN_PROVIDER_IDEMPOTENCY_KEY_SCHEMA,
+    SIDECAR_SPAWN_PROVIDER_OUTCOME_SCHEMA,
+    SIDECAR_SPAWN_PROVIDER_OUTCOME_STATES,
+    SIDECAR_SPAWN_PROVIDER_REQUEST_SCHEMA,
+    SidecarSpawnProviderAttemptGrant,
+    SidecarSpawnProviderAttemptRecord,
+    SidecarSpawnProviderBinding,
+    SidecarSpawnProviderOutcomeRecord,
+    SidecarSpawnProviderRequest,
+    SidecarSpawnUnknownReason,
+    build_sidecar_spawn_provider_binding,
 )
 
 __all__ = [
@@ -444,6 +504,11 @@ __all__ = [
     "SIDECAR_SPAWN_ATTEMPT_REQUESTED_STATE",
     "SIDECAR_SPAWN_ATTEMPT_REQUEST_SCHEMA",
     "SIDECAR_SPAWN_ATTEMPT_RECEIPT_SCHEMA_VERSION",
+    "SIDECAR_SPAWN_PROVIDER_AUTHORIZATION_SCHEMA",
+    "SIDECAR_SPAWN_PROVIDER_IDEMPOTENCY_KEY_SCHEMA",
+    "SIDECAR_SPAWN_PROVIDER_OUTCOME_SCHEMA",
+    "SIDECAR_SPAWN_PROVIDER_OUTCOME_STATES",
+    "SIDECAR_SPAWN_PROVIDER_REQUEST_SCHEMA",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "AssembleSidecarPrepareManifestRequest",
@@ -455,6 +520,7 @@ __all__ = [
     "CompleteSidecarCollectRequest",
     "CompleteSidecarPrepareRequest",
     "DailyReviewPrepareFactSet",
+    "ExecuteSidecarSpawnAttempt",
     "ExplainCandidateRequest",
     "ExplainCandidateResponse",
     "GetAgentActivityRequest",
@@ -539,9 +605,25 @@ __all__ = [
     "SidecarSpawnIntentIssuancePort",
     "SidecarSpawnIntentIssuanceService",
     "SidecarSpawnIntentResult",
+    "SidecarSpawnProviderAttemptCommitUnknown",
+    "SidecarSpawnProviderAttemptGrant",
+    "SidecarSpawnProviderAttemptRecord",
+    "SidecarSpawnProviderBinding",
+    "SidecarSpawnProviderCancelled",
+    "SidecarSpawnProviderDecision",
+    "SidecarSpawnProviderEvidence",
+    "SidecarSpawnProviderExecutor",
+    "SidecarSpawnProviderOutcomeCommitUnknown",
+    "SidecarSpawnProviderOutcomeRecord",
+    "SidecarSpawnProviderPersistencePort",
+    "SidecarSpawnProviderPort",
+    "SidecarSpawnProviderRequest",
+    "SidecarSpawnProviderTimeout",
+    "SidecarSpawnUnknownReason",
     "SidecarSpawnUnitDescriptor",
     "VerifySidecarCollectEffectRequest",
     "VerifySidecarPrepareEffectRequest",
     "assemble_sidecar_prepare_manifest",
+    "build_sidecar_spawn_provider_binding",
     "produce_daily_review_prepare_facts",
 ]

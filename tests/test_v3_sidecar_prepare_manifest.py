@@ -2634,6 +2634,12 @@ def test_repository_surface_and_no_checkpoint_authority_in_new_methods():
         # V3-04V3c4b1 added the two narrow one-unit request methods.
         "record_spawn_attempt",
         "get_spawn_attempt",
+        # V3-04V3c4b2 added the four narrow provider attempt/outcome
+        # methods.
+        "begin_spawn_provider_attempt",
+        "get_spawn_provider_attempt",
+        "append_spawn_provider_outcome",
+        "get_spawn_provider_outcome",
     }
     source = Path(repository_module.__file__).read_text(encoding="utf-8")
     tree = ast.parse(source)
@@ -2669,6 +2675,21 @@ def test_repository_surface_and_no_checkpoint_authority_in_new_methods():
             "_read_spawn_attempt_row",
             "_revalidate_spawn_attempt_record",
             "_spawn_attempt_row",
+            # The c4b2 provider attempt/outcome methods own no
+            # checkpoint, manifest, registration, or parent authority
+            # either.
+            "begin_spawn_provider_attempt",
+            "_begin_spawn_provider_locked",
+            "_replay_spawn_provider_attempt",
+            "get_spawn_provider_attempt",
+            "_read_spawn_provider_attempt_row",
+            "_revalidate_spawn_provider_attempt_record",
+            "append_spawn_provider_outcome",
+            "_append_spawn_provider_outcome_locked",
+            "get_spawn_provider_outcome",
+            "_read_spawn_provider_outcome_row",
+            "_spawn_provider_attempt_row",
+            "_spawn_provider_outcome_row",
         }:
             continue
         for inner in ast.walk(node):
@@ -2755,6 +2776,7 @@ FULL_LEDGER = [
     (9, "daily-review-sidecar-checkpoints-v1"),
     (10, "daily-review-sidecar-prepare-manifests-v1"),
     (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
+    (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
 ]
 V9_LEDGER = FULL_LEDGER[:9]
 
@@ -3611,7 +3633,7 @@ def test_fresh_v10_initialization_and_exact_reopen(tmp_path):
 
     path = tmp_path / "fresh-v10.db"
     with CandidateStore.open(path) as store:
-        assert V3_SCHEMA_VERSION == 11
+        assert V3_SCHEMA_VERSION == 12
         columns = {
             str(row[1])
             for row in store.conn.execute(
@@ -3836,7 +3858,7 @@ def test_stale_prelock_ledger_view_sees_v9_migration_completes_exactly_once(
         )
         assert (
             conn.execute("SELECT COUNT(*) FROM v3_schema_migrations"
-            ).fetchone()[0] == 11
+            ).fetchone()[0] == 12
         )
     finally:
         conn.close()
@@ -3889,7 +3911,7 @@ def test_two_thread_v9_open_race_leaves_one_exact_v10_generation(tmp_path):
         )
         assert (
             conn.execute("SELECT COUNT(*) FROM v3_schema_migrations"
-            ).fetchone()[0] == 11
+            ).fetchone()[0] == 12
         )
         assert (
             conn.execute(
@@ -3949,6 +3971,8 @@ def test_partial_v10_shapes_under_lower_ledgers_are_rejected(tmp_path):
         pass
     _mutate(
         incomplete,
+        "DROP TABLE daily_review_sidecar_spawn_provider_outcomes",
+        "DROP TABLE daily_review_sidecar_spawn_provider_attempts",
         "DROP TABLE daily_review_sidecar_spawn_attempt_requests",
         "DROP TABLE daily_review_sidecar_prepare_manifests",
         "DELETE FROM v3_schema_migrations WHERE version = 10",
@@ -3979,7 +4003,7 @@ def test_v10_ledger_gapped_unknown_and_newer_histories_fail_closed(tmp_path):
         ),
         "newer": (
             "INSERT INTO v3_schema_migrations(version, name, applied_at) "
-            "VALUES (12, 'future', '2027-01-01T00:00:00Z')",
+            "VALUES (13, 'future', '2027-01-01T00:00:00Z')",
             "newer_schema",
         ),
     }
