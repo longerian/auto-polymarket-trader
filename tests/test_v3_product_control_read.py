@@ -1946,7 +1946,9 @@ def test_module_imports_only_allowed_dependencies():
         "trader.application.sidecar_prepare_persistence",
         "trader.application.sidecar_spawn_attempt_request",
         "trader.application.sidecar_spawn_intent",
+        "trader.application.sidecar_spawn_provider_outcome",
         "trader.persistence.sidecar_spawn_attempt_request",
+        "trader.persistence.sidecar_spawn_provider_outcome",
     }
 
 

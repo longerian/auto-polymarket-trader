@@ -206,8 +206,10 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
         # expired-lease-reclaim capability marker, V3-02C3c the v6
         # deadline/due selection ledger, V3-03C2a the v7
         # agent-acceptance receipt ledger, V3-03C2b the v8
-        # immutable-publication pair, and V3-04V1 the v9
-        # daily-review sidecar pair; the v1
+        # immutable-publication pair, V3-04V1 the v9
+        # daily-review sidecar pair, V3-04V3c1 the v10 prepare-manifest
+        # entry, V3-04V3c4b1 the v11 spawn-attempt-request entry, and
+        # V3-04V3c4b2 the v12 spawn-provider outcome pair; the v1
         # candidate-store row stays first.
         assert [(row[0], row[1]) for row in ledger] == [
             (1, "candidate-store-v1"),
@@ -220,7 +222,8 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
             (8, "agent-artifact-publications-v1"),
             (9, "daily-review-sidecar-checkpoints-v1"),
             (10, "daily-review-sidecar-prepare-manifests-v1"),
-            (V3_SCHEMA_VERSION, "daily-review-sidecar-spawn-attempt-requests-v1"),
+            (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
+            (V3_SCHEMA_VERSION, "daily-review-sidecar-spawn-provider-outcomes-v1"),
         ]
         assert store.path == path
 

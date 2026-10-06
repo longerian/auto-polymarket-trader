@@ -17,7 +17,9 @@ completeness, never authorizes delivery, and never selects routing.
 The public method set is exactly ``register``/``get``/``get_by_job_id``/
 ``append_checkpoint``/``accept_prepare_manifest``/
 ``get_prepare_manifest``/``record_spawn_attempt``/
-``get_spawn_attempt``:
+``get_spawn_attempt``/``begin_spawn_provider_attempt``/
+``get_spawn_provider_attempt``/``append_spawn_provider_outcome``/
+``get_spawn_provider_outcome``:
 
 - ``register(parent_job)`` opens ``BEGIN IMMEDIATE``, reloads and
   strictly proves the exact stored parent job and its complete job
@@ -159,6 +161,54 @@ The public method set is exactly ``register``/``get``/``get_by_job_id``/
   never becomes absence, normalization, repair, truncation, or a
   shorter prefix.
 
+- ``begin_spawn_provider_attempt(command)`` revalidates the exact
+  private one-object command capability of the c4b2 persistence
+  contract before any SQL, then opens ``BEGIN IMMEDIATE`` and in that
+  same transaction strictly reloads and validates the occurrence
+  registration, the complete parent ``DomainJob`` projection and
+  transition chain, the complete checkpoint chain, and the consumed
+  c4b1 request row through the existing decoders. Replay and collision
+  are decided before any current-owner check: the globally unique
+  provider idempotency key with identical semantics returns the
+  original authorization record — with no dispatch capability, because
+  replay grants no new provider call — while the same key with
+  different semantics and every partially agreeing occupancy is a
+  typed conflict. A new row must embed exactly the durable c4b1
+  record's every field and prove current ownership of the running
+  parent — the exact current positive attempt count and claim token,
+  ``scheduled_at <= dispatch_at < lease_until``, ``dispatch_at <
+  deadline_at``, ``dispatch_at >= requested_at``, and ``dispatch_at``
+  not exceeding the one store clock sampled inside the same locked
+  transaction. Exactly one immutable row commits, and only after the
+  commit does the fresh path mint the module-private one-object
+  dispatch capability over the strictly decoded record; there is no
+  update, delete, replacement, retry, sleep, loop, reclaim, renewal,
+  provider call, or reconciliation edge. This repository never calls a
+  provider: only the application executor, holding the freshly minted
+  capability, may.
+- ``get_spawn_provider_attempt(provider_idempotency_key)`` uses one
+  strict read transaction over the exact globally unique key and
+  returns the record, or ``None`` only when no row exists. A present
+  row fully revalidates its occurrence lineage and the consumed c4b1
+  request row; present-but-invalid data raises typed fixed-text
+  corruption and never becomes absence, normalization, or repair. A
+  returned authorization grants no dispatch capability.
+- ``append_spawn_provider_outcome(command)`` opens ``BEGIN IMMEDIATE``
+  and decides replay first: an existing outcome row for the same
+  authorization replays only with identical semantics and returns the
+  original record, while different evidence for an occupied provider
+  authorization is a typed conflict — never an update or winner
+  selection. A new row must strictly re-prove its authorization row,
+  equal it on every copied binding, prove a non-empty external handle
+  globally unclaimed by any other outcome row, and observe a time at
+  or before the one store clock sampled in the transaction. Exactly
+  one immutable row commits; an immutable ``UNKNOWN`` fact is never
+  rewritten and no reconciliation edge exists.
+- ``get_spawn_provider_outcome(authorization_id)`` uses one strict
+  read transaction over the exact authorization binding and returns
+  the record, or ``None`` only when no row exists, with the same
+  present-but-invalid-is-corruption discipline.
+
 The repository is constructed only through
 :meth:`CandidateStore.sidecar_repository`, which shares the one
 already validated isolated V3 connection; an arbitrary connection can
@@ -199,6 +249,12 @@ from trader.persistence.errors import (
     SidecarSpawnAttemptConflict,
     SidecarSpawnAttemptCorruption,
     SidecarSpawnAttemptRejection,
+    SidecarSpawnProviderAttemptConflict,
+    SidecarSpawnProviderAttemptCorruption,
+    SidecarSpawnProviderAttemptRejection,
+    SidecarSpawnProviderOutcomeConflict,
+    SidecarSpawnProviderOutcomeCorruption,
+    SidecarSpawnProviderOutcomeRejection,
     SidecarStoreError,
     V3StoreIdentityError,
 )
@@ -230,6 +286,21 @@ from trader.persistence.sidecar_spawn_attempt_request import (
     decode_sidecar_spawn_attempt_request_row,
     derive_sidecar_spawn_attempt_scene_unit_id,
     sidecar_spawn_attempt_request_row,
+)
+from trader.persistence.sidecar_spawn_provider_outcome import (
+    SIDECAR_SPAWN_PROVIDER_ATTEMPT_COLUMNS,
+    SIDECAR_SPAWN_PROVIDER_OUTCOME_COLUMNS,
+    SidecarSpawnProviderAttemptGrant,
+    SidecarSpawnProviderAttemptRecord,
+    SidecarSpawnProviderOutcomeRecord,
+    _mint_spawn_provider_attempt_grant,
+    _validate_spawn_provider_attempt_command,
+    _validate_spawn_provider_outcome_command,
+    build_sidecar_spawn_provider_attempt,
+    decode_sidecar_spawn_provider_attempt_row,
+    decode_sidecar_spawn_provider_outcome_row,
+    sidecar_spawn_provider_attempt_row,
+    sidecar_spawn_provider_outcome_row,
 )
 
 
@@ -268,10 +339,44 @@ _SPAWN_ATTEMPT_READ_ERROR_TEXT = (
     "no row was created or changed"
 )
 
+_SPAWN_PROVIDER_BEGIN_ERROR_TEXT = (
+    "the daily-review sidecar spawn-provider authorization outcome is "
+    "unknown; no authorization or dispatch capability is returned; "
+    "durable state must be resolved by exact replay or read"
+)
+
+_SPAWN_PROVIDER_ATTEMPT_READ_ERROR_TEXT = (
+    "the daily-review sidecar spawn-provider authorization could not be "
+    "read; no row was created or changed"
+)
+
+_SPAWN_PROVIDER_OUTCOME_APPEND_ERROR_TEXT = (
+    "the daily-review sidecar spawn-provider outcome commit is unknown; "
+    "no record is returned; durable state must be resolved by exact "
+    "replay or read"
+)
+
+_SPAWN_PROVIDER_OUTCOME_READ_ERROR_TEXT = (
+    "the daily-review sidecar spawn-provider outcome could not be read; "
+    "no row was created or changed"
+)
+
 #: The INSERT column order of one request row: every redundant column
 #: the codec owns, plus the store-observed time and the payload text.
 _SPAWN_ATTEMPT_INSERT_COLUMNS = (
     *SIDECAR_SPAWN_ATTEMPT_REQUEST_COLUMNS,
+    "recorded_at",
+    "payload_json",
+)
+
+#: The INSERT column orders of the c4b2 provider rows.
+_SPAWN_PROVIDER_ATTEMPT_INSERT_COLUMNS = (
+    *SIDECAR_SPAWN_PROVIDER_ATTEMPT_COLUMNS,
+    "recorded_at",
+    "payload_json",
+)
+_SPAWN_PROVIDER_OUTCOME_INSERT_COLUMNS = (
+    *SIDECAR_SPAWN_PROVIDER_OUTCOME_COLUMNS,
     "recorded_at",
     "payload_json",
 )
@@ -1453,6 +1558,529 @@ class DailyReviewSidecarRepository:
             (value,),
         ).fetchone()
 
+    # -- spawn-provider authorization and outcome (V3-04V3c4b2) -------------
+
+    def begin_spawn_provider_attempt(
+        self, command: object
+    ) -> SidecarSpawnProviderAttemptGrant | SidecarSpawnProviderAttemptRecord:
+        """Durably cross the pre-call authorization boundary at most once.
+
+        The exact private command capability is revalidated before any
+        SQL. One ``BEGIN IMMEDIATE`` transaction then strictly reloads
+        and validates the occurrence registration, the complete parent
+        ``DomainJob`` projection and transition chain, the complete
+        checkpoint chain, and the consumed c4b1 request row through the
+        existing decoders, decides exact replay or collision before any
+        current-owner check, and — for a new row — proves every
+        embedded c4b1 field equals the durable request record, proves
+        current ownership of the running parent inside the lease,
+        deadline, request-time, and store-clock fences, and commits
+        exactly one canonical row. Only after the commit does the
+        fresh-insert path mint the module-private one-object dispatch
+        capability over the strictly decoded record; a replay returns
+        the original immutable authorization record with no capability
+        and no second-call authority. Every invocation performs zero or
+        one insert attempt; there is no ``UPDATE``, ``DELETE``,
+        ``INSERT OR REPLACE``, ``ON CONFLICT DO UPDATE``, retry, sleep,
+        loop, reclaim, renewal, provider call, or reconciliation edge.
+        """
+        _validate_spawn_provider_attempt_command(command)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            record, fresh = self._begin_spawn_provider_locked(command)
+            conn.execute("COMMIT")
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(
+                _SPAWN_PROVIDER_BEGIN_ERROR_TEXT
+            ) from None
+        except BaseException:
+            self._rollback()
+            raise
+        if not fresh:
+            return record
+        return _mint_spawn_provider_attempt_grant(
+            record=record,
+            provider_request=command.provider_request,
+        )
+
+    def _begin_spawn_provider_locked(
+        self, command: object
+    ) -> tuple[SidecarSpawnProviderAttemptRecord, bool]:
+        """Decide replay or the one authorized new row under the lock.
+
+        Replay and collision are decided before any current-owner
+        check: the globally unique provider idempotency key is the
+        replay edge, and every other partially agreeing occupancy —
+        the content-addressed authorization id or the unique c4b1
+        spawn-attempt binding under another row — is a typed conflict.
+        A new row strictly re-proves the complete occurrence, parent,
+        and checkpoint chain, strictly decodes the consumed c4b1
+        request row with its full lineage revalidation, requires every
+        embedded c4b1 field of the provider request to equal that
+        durable record, and then applies the running-parent ownership
+        and time fences.
+        """
+
+        request = command.provider_request
+        authorization = build_sidecar_spawn_provider_attempt(
+            provider_request=request
+        )
+        key_row = self._spawn_provider_attempt_row(
+            "provider_idempotency_key", request.provider_idempotency_key
+        )
+        if key_row is not None:
+            return self._replay_spawn_provider_attempt(authorization, key_row)
+        for column, value in (
+            ("authorization_id", authorization.authorization_id),
+            ("spawn_attempt_id", request.spawn_attempt_id),
+        ):
+            row = self._spawn_provider_attempt_row(column, value)
+            if row is not None:
+                raise SidecarSpawnProviderAttemptConflict(
+                    "the spawn-provider authorization collides with an "
+                    "already recorded authorization fact; nothing is "
+                    "adopted, overwritten, or repaired"
+                )
+
+        attempt_row = self._spawn_attempt_row(
+            "attempt_id", request.spawn_attempt_id
+        )
+        if attempt_row is None:
+            raise SidecarSpawnProviderAttemptRejection(
+                "the spawn-provider authorization requires the exact c4b1 "
+                "REQUESTED row to be durable in this store; an absent "
+                "request authorizes no provider call"
+            )
+        occurrence_row = self._occurrence_row(
+            "occurrence_id", request.occurrence_id
+        )
+        if occurrence_row is None:
+            raise SidecarSpawnProviderAttemptRejection(
+                "the spawn-provider authorization references a sidecar "
+                "occurrence that is not registered in this store"
+            )
+        occurrence = self._load_occurrence_row(occurrence_row)
+        attempt_record = decode_sidecar_spawn_attempt_request_row(
+            attempt_row
+        )
+        self._revalidate_spawn_attempt_record(attempt_record, occurrence)
+        if not _spawn_provider_request_bound(request, attempt_record):
+            raise SidecarSpawnProviderAttemptRejection(
+                "the provider request's embedded c4b1 fields do not equal "
+                "the durable spawn-attempt request record; drift is never "
+                "adopted"
+            )
+
+        # Ownership and window proofs against the current parent head.
+        # A running final authorized attempt is legitimate work: only
+        # claim/reclaim consume the attempt budget, so no begin-time
+        # exhaustion fence exists here.
+        parent_job = occurrence.parent_job
+        if parent_job.status is not JobStatus.RUNNING:
+            raise SidecarSpawnProviderAttemptRejection(
+                "a spawn-provider authorization requires the parent job "
+                "to be currently running"
+            )
+        if parent_job.attempt_count != command.expected_attempt_count:
+            raise SidecarSpawnProviderAttemptRejection(
+                "the command's expected attempt count is not the parent "
+                "job's current attempt count"
+            )
+        if parent_job.claim_token != command.claim_token:
+            raise SidecarSpawnProviderAttemptRejection(
+                "the command's claim token does not match the parent "
+                "job's current lease"
+            )
+        if request.dispatch_at < parent_job.scheduled_at:
+            raise SidecarSpawnProviderAttemptRejection(
+                "the dispatch_at cannot precede the parent job's "
+                "scheduled_at"
+            )
+        if request.dispatch_at >= parent_job.lease_until:
+            raise SidecarSpawnProviderAttemptRejection(
+                "the dispatch_at must precede the parent job's "
+                "lease_until; equality at lease expiry cannot authorize"
+            )
+        if request.dispatch_at >= parent_job.deadline_at:
+            raise SidecarSpawnProviderAttemptRejection(
+                "the dispatch_at must precede the parent job's deadline"
+            )
+        if request.dispatch_at < attempt_record.request.requested_at:
+            raise SidecarSpawnProviderAttemptRejection(
+                "the dispatch_at cannot precede the c4b1 request time it "
+                "consumes"
+            )
+        # The one store clock sample of this authorization: taken inside
+        # the locked path before the insert, fenced against a future
+        # dispatch time, and used verbatim as the stored recorded_at, so
+        # no committed row can violate the stable recorded_at >=
+        # dispatch_at read invariant against itself.
+        recorded_at = datetime.now(UTC)
+        if request.dispatch_at > recorded_at:
+            raise SidecarSpawnProviderAttemptRejection(
+                "the dispatch_at must not be later than the store's own "
+                "clock sampled for this commit; a future event time is "
+                "never authorized"
+            )
+        values = sidecar_spawn_provider_attempt_row(
+            authorization, recorded_at=recorded_at
+        )
+        self._conn.execute(
+            f"""
+            INSERT INTO daily_review_sidecar_spawn_provider_attempts (
+              {", ".join(_SPAWN_PROVIDER_ATTEMPT_INSERT_COLUMNS)}
+            ) VALUES (
+              {", ".join("?" for _ in _SPAWN_PROVIDER_ATTEMPT_INSERT_COLUMNS)}
+            )
+            """,
+            tuple(
+                values[column]
+                for column in _SPAWN_PROVIDER_ATTEMPT_INSERT_COLUMNS
+            ),
+        )
+        record = decode_sidecar_spawn_provider_attempt_row(
+            self._spawn_provider_attempt_row(
+                "authorization_id", values["authorization_id"]
+            )
+        )
+        self._revalidate_spawn_provider_attempt_record(
+            record, attempt_record
+        )
+        return record, True
+
+    def _replay_spawn_provider_attempt(
+        self,
+        authorization,
+        row: sqlite3.Row,
+    ) -> tuple[SidecarSpawnProviderAttemptRecord, bool]:
+        """Prove the recorded row's full lineage and return the original.
+
+        The stored row is strictly decoded with every redundant column
+        and payload cross-validation, its occurrence and the consumed
+        c4b1 request row are re-proven, and the incoming authorization
+        must reconstruct the stored semantics exactly. No current lease,
+        attempt, status, or time is required because replay grants no
+        new write, no dispatch capability, and no provider call;
+        changed semantics under the same key is a typed conflict.
+        """
+
+        record = self._read_spawn_provider_attempt_row(row)
+        if record.authorization != authorization:
+            raise SidecarSpawnProviderAttemptConflict(
+                "the spawn-provider authorization idempotency key is "
+                "already recorded with different semantic content; "
+                "nothing is adopted, overwritten, or repaired"
+            )
+        return record, False
+
+    def get_spawn_provider_attempt(
+        self, provider_idempotency_key: str
+    ) -> SidecarSpawnProviderAttemptRecord | None:
+        """Return the strictly decoded authorization, or ``None`` if absent.
+
+        One read transaction over the exact globally unique provider
+        idempotency key. A present row strictly re-proves its occurrence
+        registration, parent job/event chain, the consumed c4b1 request
+        row, and every embedded binding; present-but-invalid data is
+        typed corruption and never becomes absence, normalization, or a
+        repair. A returned authorization proves only that the durable
+        pre-call boundary was crossed — it grants no dispatch
+        capability and answers nothing about a provider call or
+        outcome. The lookup never writes.
+        """
+        _require_text("provider_idempotency_key", provider_idempotency_key)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN")
+            row = self._spawn_provider_attempt_row(
+                "provider_idempotency_key", provider_idempotency_key
+            )
+            record = None if row is None else (
+                self._read_spawn_provider_attempt_row(row)
+            )
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(
+                _SPAWN_PROVIDER_ATTEMPT_READ_ERROR_TEXT
+            ) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _read_spawn_provider_attempt_row(
+        self, row: sqlite3.Row
+    ) -> SidecarSpawnProviderAttemptRecord:
+        """Strictly decode one authorization row with proven context."""
+
+        request = decode_sidecar_spawn_provider_attempt_row(
+            row
+        ).authorization.provider_request
+        occurrence_row = self._occurrence_row(
+            "occurrence_id", request.occurrence_id
+        )
+        if occurrence_row is None:
+            raise SidecarSpawnProviderAttemptCorruption(
+                "the persisted spawn-provider authorization row "
+                "references a sidecar occurrence registration that does "
+                "not exist in this store"
+            )
+        occurrence = self._load_occurrence_row(occurrence_row)
+        attempt_row = self._spawn_attempt_row(
+            "attempt_id", request.spawn_attempt_id
+        )
+        if attempt_row is None:
+            raise SidecarSpawnProviderAttemptCorruption(
+                "the persisted spawn-provider authorization row consumes "
+                "a c4b1 request row that does not exist in this store"
+            )
+        attempt_record = decode_sidecar_spawn_attempt_request_row(
+            attempt_row
+        )
+        self._revalidate_spawn_attempt_record(attempt_record, occurrence)
+        record = decode_sidecar_spawn_provider_attempt_row(row)
+        self._revalidate_spawn_provider_attempt_record(
+            record, attempt_record
+        )
+        return record
+
+    def _revalidate_spawn_provider_attempt_record(
+        self,
+        record: SidecarSpawnProviderAttemptRecord,
+        attempt_record: SidecarSpawnAttemptRequestRecord,
+    ) -> None:
+        """Revalidate one decoded authorization against durable truth.
+
+        Every embedded c4b1 field of the authorization's provider
+        request — the attempt identity, fingerprint, key, state, and
+        ordinals, the authorized parent attempt, the request and record
+        times, the occurrence and immutable parent binding, and every
+        descriptor/unit/work-item/task/route/packet/output semantic —
+        must equal the strictly revalidated durable c4b1 record. Every
+        rejection is typed fixed-text corruption; nothing is repaired.
+        """
+
+        request = record.authorization.provider_request
+        attempt = attempt_record.request
+        if not _spawn_provider_request_bound(request, attempt_record):
+            raise SidecarSpawnProviderAttemptCorruption(
+                "the persisted spawn-provider authorization row does not "
+                "bind the exact c4b1 request record of its occurrence; "
+                "corrupt rows are never normalized or repaired"
+            )
+        if record.recorded_at < attempt.requested_at:
+            raise SidecarSpawnProviderAttemptCorruption(
+                "the persisted spawn-provider authorization row records a "
+                "store commit time that predates the c4b1 request it "
+                "consumes"
+            )
+
+    def append_spawn_provider_outcome(
+        self, command: object
+    ) -> SidecarSpawnProviderOutcomeRecord:
+        """Append exactly one immutable provider outcome evidence fact.
+
+        The exact private command capability is revalidated before any
+        SQL. One ``BEGIN IMMEDIATE`` transaction decides replay first:
+        an existing outcome row for the same authorization replays only
+        with identical semantics and returns the original record even
+        after any later durable change, while different evidence for an
+        occupied provider authorization is a typed conflict — never an
+        update or a winner selection. A new row must strictly re-prove
+        its authorization row, equal it on every copied binding, prove
+        its non-empty external handle globally unclaimed by any other
+        outcome row, and observe a time at or before the one store
+        clock sampled in the transaction. Exactly one row commits;
+        there is no update, delete, rewrite, reconciliation, or retry
+        edge, and an immutable ``UNKNOWN`` fact is never rewritten.
+        """
+        _validate_spawn_provider_outcome_command(command)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            record = self._append_spawn_provider_outcome_locked(command)
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(
+                _SPAWN_PROVIDER_OUTCOME_APPEND_ERROR_TEXT
+            ) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _append_spawn_provider_outcome_locked(
+        self, command: object
+    ) -> SidecarSpawnProviderOutcomeRecord:
+        """Decide replay or the one new outcome row under the lock."""
+
+        outcome = command.outcome
+        existing = self._spawn_provider_outcome_row(
+            "authorization_id", outcome.authorization_id
+        )
+        if existing is not None:
+            record = self._read_spawn_provider_outcome_row(existing)
+            if record.outcome != outcome:
+                raise SidecarSpawnProviderOutcomeConflict(
+                    "the provider authorization already carries a "
+                    "different outcome; an immutable outcome fact is "
+                    "never rewritten, repaired, or re-decided"
+                )
+            return record
+        if outcome.external_handle is not None:
+            alias_row = self._spawn_provider_outcome_row(
+                "external_handle", outcome.external_handle
+            )
+            if alias_row is not None:
+                raise SidecarSpawnProviderOutcomeConflict(
+                    "the external handle is already claimed by another "
+                    "provider outcome; global handle uniqueness is never "
+                    "relaxed, adopted, or repaired"
+                )
+        authorization_row = self._spawn_provider_attempt_row(
+            "authorization_id", outcome.authorization_id
+        )
+        if authorization_row is None:
+            raise SidecarSpawnProviderOutcomeRejection(
+                "the provider outcome references an authorization row "
+                "that is not durable in this store; no authorization "
+                "means no outcome fact"
+            )
+        authorization_record = self._read_spawn_provider_attempt_row(
+            authorization_row
+        )
+        if not _spawn_provider_outcome_bound(
+            outcome, authorization_record
+        ):
+            raise SidecarSpawnProviderOutcomeRejection(
+                "the provider outcome does not bind the exact durable "
+                "authorization semantics; drift is never adopted"
+            )
+        # The one store clock sample of this outcome: the stored
+        # recorded_at never predates the observed time, so no committed
+        # row can violate its own read invariant.
+        recorded_at = datetime.now(UTC)
+        if outcome.observed_at > recorded_at:
+            raise SidecarSpawnProviderOutcomeRejection(
+                "the outcome observed_at must not be later than the "
+                "store's own clock sampled for this commit; a future "
+                "event time is never recorded"
+            )
+        values = sidecar_spawn_provider_outcome_row(
+            outcome, recorded_at=recorded_at
+        )
+        self._conn.execute(
+            f"""
+            INSERT INTO daily_review_sidecar_spawn_provider_outcomes (
+              {", ".join(_SPAWN_PROVIDER_OUTCOME_INSERT_COLUMNS)}
+            ) VALUES (
+              {", ".join("?" for _ in _SPAWN_PROVIDER_OUTCOME_INSERT_COLUMNS)}
+            )
+            """,
+            tuple(
+                values[column]
+                for column in _SPAWN_PROVIDER_OUTCOME_INSERT_COLUMNS
+            ),
+        )
+        return self._read_spawn_provider_outcome_row(
+            self._spawn_provider_outcome_row(
+                "outcome_id", values["outcome_id"]
+            )
+        )
+
+    def get_spawn_provider_outcome(
+        self, authorization_id: str
+    ) -> SidecarSpawnProviderOutcomeRecord | None:
+        """Return the strictly decoded outcome, or ``None`` if absent.
+
+        One read transaction over the exact authorization binding. A
+        present row strictly re-proves its authorization row, its
+        occurrence lineage, and every copied binding; present-but-
+        invalid data is typed corruption and never becomes absence,
+        normalization, or a repair. The lookup never writes.
+        """
+        _require_text("authorization_id", authorization_id)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN")
+            row = self._spawn_provider_outcome_row(
+                "authorization_id", authorization_id
+            )
+            record = None if row is None else (
+                self._read_spawn_provider_outcome_row(row)
+            )
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(
+                _SPAWN_PROVIDER_OUTCOME_READ_ERROR_TEXT
+            ) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _read_spawn_provider_outcome_row(
+        self, row: sqlite3.Row
+    ) -> SidecarSpawnProviderOutcomeRecord:
+        """Strictly decode one outcome row with proven context."""
+
+        record = decode_sidecar_spawn_provider_outcome_row(row)
+        authorization_row = self._spawn_provider_attempt_row(
+            "authorization_id", record.outcome.authorization_id
+        )
+        if authorization_row is None:
+            raise SidecarSpawnProviderOutcomeCorruption(
+                "the persisted spawn-provider outcome row references an "
+                "authorization row that does not exist in this store"
+            )
+        authorization_record = self._read_spawn_provider_attempt_row(
+            authorization_row
+        )
+        if not _spawn_provider_outcome_bound(
+            record.outcome, authorization_record
+        ):
+            raise SidecarSpawnProviderOutcomeCorruption(
+                "the persisted spawn-provider outcome row does not bind "
+                "the exact durable authorization semantics; corrupt rows "
+                "are never normalized or repaired"
+            )
+        return record
+
+    def _spawn_provider_attempt_row(
+        self, column: str, value: str
+    ) -> sqlite3.Row | None:
+        return self._conn.execute(
+            "SELECT * FROM daily_review_sidecar_spawn_provider_attempts "
+            f"WHERE {column} = ?",
+            (value,),
+        ).fetchone()
+
+    def _spawn_provider_outcome_row(
+        self, column: str, value: str
+    ) -> sqlite3.Row | None:
+        return self._conn.execute(
+            "SELECT * FROM daily_review_sidecar_spawn_provider_outcomes "
+            f"WHERE {column} = ?",
+            (value,),
+        ).fetchone()
+
     # -- internals ----------------------------------------------------------
 
     def _register_new(self, parent_job: DomainJob, current: DomainJob) -> None:
@@ -1680,6 +2308,104 @@ class DailyReviewSidecarRepository:
 def _require_text(name: str, value: str) -> None:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{name} must be non-empty text")
+
+
+def _spawn_provider_request_bound(request, attempt_record) -> bool:
+    """Whether the provider request embeds the exact c4b1 record.
+
+    Every field the provider request copied from the durable c4b1
+    ``REQUESTED`` record — the attempt identity, fingerprint, key,
+    state, and ordinals, the authorized parent attempt, both record
+    times, the occurrence and immutable parent binding, and every
+    descriptor/unit/work-item/task/route/packet/output semantic
+    including the exact ordered outputs — must equal that strictly
+    revalidated record. Pure comparison only.
+    """
+
+    attempt = attempt_record.request
+    return (
+        request.spawn_attempt_id == attempt.attempt_id
+        and request.spawn_attempt_fingerprint == attempt.request_fingerprint
+        and request.spawn_attempt_idempotency_key == attempt.idempotency_key
+        and request.spawn_attempt_state == attempt.state
+        and request.spawn_attempt_ordinal == attempt.attempt_ordinal
+        and request.authorized_attempt_count == attempt.authorized_attempt_count
+        and request.spawn_requested_at == attempt.requested_at
+        and request.spawn_recorded_at == attempt_record.recorded_at
+        and request.occurrence_id == attempt.occurrence_id
+        and request.parent_job_identity == attempt.parent_job_identity
+        and request.parent_job_fingerprint == attempt.parent_job_fingerprint
+        and request.spawn_intent_checkpoint_id
+        == attempt.spawn_intent_checkpoint_id
+        and request.spawn_intent_fingerprint == attempt.spawn_intent_fingerprint
+        and request.spawn_intent_operation_key
+        == attempt.spawn_intent_operation_key
+        and request.spawn_intent_idempotency_key
+        == attempt.spawn_intent_idempotency_key
+        and request.descriptor_contract_version
+        == attempt.descriptor_contract_version
+        and request.descriptor_id == attempt.descriptor_id
+        and request.descriptor_fingerprint == attempt.descriptor_fingerprint
+        and request.descriptor_unit_count == attempt.descriptor_unit_count
+        and request.unit_ordinal == attempt.unit_ordinal
+        and request.work_item_ordinal == attempt.work_item_ordinal
+        and request.task_ordinal == attempt.task_ordinal
+        and request.unit_id == attempt.unit_id
+        and request.unit_fingerprint == attempt.unit_fingerprint
+        and request.work_item_id == attempt.work_item_id
+        and request.work_item_semantic_sha256
+        == attempt.work_item_semantic_sha256
+        and request.task_id == attempt.task_id
+        and request.task_spec_sha256 == attempt.task_spec_sha256
+        and request.route_id == attempt.route_id
+        and request.route_fingerprint == attempt.route_fingerprint
+        and request.blind_packet_id == attempt.blind_packet_id
+        and request.blind_packet_sha256 == attempt.blind_packet_sha256
+        and request.outputs == attempt.outputs
+    )
+
+
+def _spawn_provider_outcome_bound(outcome, authorization_record) -> bool:
+    """Whether the outcome binds the exact durable authorization.
+
+    Every binding the outcome copied from the authorized provider
+    request — the authorization identity and fingerprint, the c4b1
+    attempt identity, the occurrence and immutable parent binding, the
+    sequence-3 intent identity, the descriptor and selected-unit
+    identities, the complete provider binding, and the provider request
+    identity, fingerprint, and idempotency key — must equal that
+    strictly revalidated authorization row. Pure comparison only.
+    """
+
+    request = authorization_record.authorization.provider_request
+    return (
+        outcome.authorization_id
+        == authorization_record.authorization.authorization_id
+        and outcome.authorization_fingerprint
+        == authorization_record.authorization.authorization_fingerprint
+        and outcome.spawn_attempt_id == request.spawn_attempt_id
+        and outcome.spawn_attempt_fingerprint
+        == request.spawn_attempt_fingerprint
+        and outcome.spawn_attempt_idempotency_key
+        == request.spawn_attempt_idempotency_key
+        and outcome.occurrence_id == request.occurrence_id
+        and outcome.parent_job_identity == request.parent_job_identity
+        and outcome.parent_job_fingerprint == request.parent_job_fingerprint
+        and outcome.spawn_intent_checkpoint_id
+        == request.spawn_intent_checkpoint_id
+        and outcome.spawn_intent_fingerprint
+        == request.spawn_intent_fingerprint
+        and outcome.descriptor_id == request.descriptor_id
+        and outcome.descriptor_fingerprint == request.descriptor_fingerprint
+        and outcome.unit_id == request.unit_id
+        and outcome.unit_fingerprint == request.unit_fingerprint
+        and outcome.provider_binding == request.binding
+        and outcome.provider_request_id == request.provider_request_id
+        and outcome.provider_request_fingerprint
+        == request.provider_request_fingerprint
+        and outcome.provider_idempotency_key
+        == request.provider_idempotency_key
+    )
 
 
 def _spawn_attempt_descriptor_bound(request, intent) -> bool:
