@@ -166,6 +166,29 @@ committed result is minted only by the service over the complete
 proven result semantics. The boundary is pre-cutover and grants no
 phase effect, sequence-3 SPAWN, next-phase, parent-finalization,
 #260/#229, or production authority.
+
+It also exposes the additive V3-04V3c4a durable sequence-3 SPAWN
+INTENT foundation in ``trader.application.sidecar_spawn_intent``: the
+frozen public descriptor contract version, spawn-unit/descriptor and
+spawn-intent key schema/prefix constants, the pure content-addressed
+``SidecarSpawnUnitDescriptor``/``SidecarSpawnIntentDescriptor`` values
+(zero execution authority; direct construction and copying stay
+legal), the frozen ``IssueSidecarSpawnIntentRequest`` and
+``SidecarSpawnIntentResult``/``SidecarSpawnIntentDisposition``
+values, the narrow ``SidecarSpawnIntentIssuancePort`` Protocol over
+the existing strict sidecar repository ``get``/``append_checkpoint``
+semantics, the typed fixed-secret-safe distinctly named
+``SidecarSpawnIntentCommitUnknown`` unresolved-commit failure, and
+the one ``SidecarSpawnIntentIssuanceService`` that consumes an exact
+genuine committed V3-04V3c3c completion (revalidated through c3c's
+own constructor and one-object capability invariants at request
+construction and service entry), derives the canonical descriptor and
+the domain-separated operation/idempotency keys, and attempts at most
+one exact sequence-3 SPAWN ``INTENT`` append per invocation. A
+committed result is minted only by the service over the complete
+proven result semantics. The boundary records intent only: it spawns
+no work, creates no child job or task row, and grants no execution,
+sequence-4, #260/#229, parent-finalization, or production authority.
 """
 
 from trader.application.product_control_read import (
@@ -305,6 +328,27 @@ from trader.application.sidecar_prepare_persistence import (
     SidecarPreparePersistencePort,
     SidecarPreparePersistenceService,
 )
+from trader.application.sidecar_spawn_intent import (
+    SIDECAR_SPAWN_DESCRIPTOR_FINGERPRINT_SCHEMA,
+    SIDECAR_SPAWN_DESCRIPTOR_ID_PREFIX,
+    SIDECAR_SPAWN_DESCRIPTOR_ID_SCHEMA,
+    SIDECAR_SPAWN_INTENT_DESCRIPTOR_CONTRACT_VERSION,
+    SIDECAR_SPAWN_INTENT_IDEMPOTENCY_KEY_PREFIX,
+    SIDECAR_SPAWN_INTENT_IDEMPOTENCY_KEY_SCHEMA,
+    SIDECAR_SPAWN_INTENT_OPERATION_KEY_PREFIX,
+    SIDECAR_SPAWN_INTENT_OPERATION_KEY_SCHEMA,
+    SIDECAR_SPAWN_UNIT_FINGERPRINT_SCHEMA,
+    SIDECAR_SPAWN_UNIT_ID_PREFIX,
+    SIDECAR_SPAWN_UNIT_ID_SCHEMA,
+    IssueSidecarSpawnIntentRequest,
+    SidecarSpawnIntentCommitUnknown,
+    SidecarSpawnIntentDescriptor,
+    SidecarSpawnIntentDisposition,
+    SidecarSpawnIntentIssuancePort,
+    SidecarSpawnIntentIssuanceService,
+    SidecarSpawnIntentResult,
+    SidecarSpawnUnitDescriptor,
+)
 
 __all__ = [
     "PRODUCT_CONTROL_DEFAULT_PAGE_SIZE",
@@ -338,6 +382,17 @@ __all__ = [
     "SIDECAR_PREPARE_EFFECT_PROOF_ID_PREFIX",
     "SIDECAR_PREPARE_EFFECT_PROOF_ID_SCHEMA",
     "SIDECAR_PREPARE_REPLAY_VERIFIER_VERSION",
+    "SIDECAR_SPAWN_DESCRIPTOR_FINGERPRINT_SCHEMA",
+    "SIDECAR_SPAWN_DESCRIPTOR_ID_PREFIX",
+    "SIDECAR_SPAWN_DESCRIPTOR_ID_SCHEMA",
+    "SIDECAR_SPAWN_INTENT_DESCRIPTOR_CONTRACT_VERSION",
+    "SIDECAR_SPAWN_INTENT_IDEMPOTENCY_KEY_PREFIX",
+    "SIDECAR_SPAWN_INTENT_IDEMPOTENCY_KEY_SCHEMA",
+    "SIDECAR_SPAWN_INTENT_OPERATION_KEY_PREFIX",
+    "SIDECAR_SPAWN_INTENT_OPERATION_KEY_SCHEMA",
+    "SIDECAR_SPAWN_UNIT_FINGERPRINT_SCHEMA",
+    "SIDECAR_SPAWN_UNIT_ID_PREFIX",
+    "SIDECAR_SPAWN_UNIT_ID_SCHEMA",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "AssembleSidecarPrepareManifestRequest",
@@ -358,6 +413,7 @@ __all__ = [
     "GetJobRequest",
     "GetJobResponse",
     "IssueSidecarNextIntentRequest",
+    "IssueSidecarSpawnIntentRequest",
     "JobRead",
     "ListAgentActivityRequest",
     "ListAgentActivityResponse",
@@ -420,6 +476,13 @@ __all__ = [
     "SidecarPreparePersistencePort",
     "SidecarPreparePersistenceService",
     "SidecarPrepareSourceEffectFact",
+    "SidecarSpawnIntentCommitUnknown",
+    "SidecarSpawnIntentDescriptor",
+    "SidecarSpawnIntentDisposition",
+    "SidecarSpawnIntentIssuancePort",
+    "SidecarSpawnIntentIssuanceService",
+    "SidecarSpawnIntentResult",
+    "SidecarSpawnUnitDescriptor",
     "VerifySidecarCollectEffectRequest",
     "VerifySidecarPrepareEffectRequest",
     "assemble_sidecar_prepare_manifest",
