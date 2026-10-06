@@ -2121,7 +2121,9 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # over the same public values and the existing repository
         # port; V3-04V3c4a added the spawn-intent issuance module over
         # the same public values and the existing repository port;
-        # every other application module — the Product Control
+        # V3-04V3c4b1 added the one-unit spawn-attempt request module
+        # over the same public values and the new c4b1 repository
+        # port; every other application module — the Product Control
         # read/store boundary this fence was written for — still must
         # not touch sidecar tables.
         if path.name in (
@@ -2135,6 +2137,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_prepare_fact_producer.py",
             "sidecar_prepare_persistence.py",
             "sidecar_spawn_intent.py",
+            "sidecar_spawn_attempt_request.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")

@@ -1138,6 +1138,15 @@ def test_sidecar_domain_and_codec_import_boundaries() -> None:
                 ("trader.jobs", "trader.persistence")
             ), (path.name, name)
         source = path.read_text(encoding="utf-8")
+        # V3-04V3c4b1 added the append-only
+        # daily_review_sidecar_spawn_attempt_requests table; its exact
+        # ADR-fixed name contains the substring "requests", so the
+        # HTTP-client ban is checked against the source with that one
+        # table name masked. A real HTTP-client import still fails.
+        masked = source.replace(
+            "daily_review_sidecar_spawn_attempt_requests",
+            "daily_review_sidecar_spawn_attempt_rows",
+        )
         for forbidden in (
             "trader.agents",
             "trader.application",
@@ -1166,4 +1175,4 @@ def test_sidecar_domain_and_codec_import_boundaries() -> None:
             "os.unlink",
             "tempfile",
         ):
-            assert forbidden not in source, (path.name, forbidden)
+            assert forbidden not in masked, (path.name, forbidden)

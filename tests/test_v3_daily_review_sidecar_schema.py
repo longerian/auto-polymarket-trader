@@ -150,6 +150,7 @@ FULL_LEDGER = [
     (8, "agent-artifact-publications-v1"),
     (9, "daily-review-sidecar-checkpoints-v1"),
     (10, "daily-review-sidecar-prepare-manifests-v1"),
+    (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
 ]
 V8_LEDGER = FULL_LEDGER[:8]
 
@@ -783,7 +784,7 @@ def test_v8_builder_is_frozen_independently_of_current_ddl_helpers(
 def test_fresh_v9_initialization_and_exact_reopen(tmp_path):
     path = tmp_path / "fresh-v9.db"
     with CandidateStore.open(path) as store:
-        assert V3_SCHEMA_VERSION == 10
+        assert V3_SCHEMA_VERSION == 11
         occurrence_columns = {
             str(row[1])
             for row in store.conn.execute(
@@ -1081,8 +1082,8 @@ def test_concurrent_exact_v8_opens_leave_one_exact_v9_generation(
             == 1
         )
         assert (
-            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0]
-            == 10
+            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations"
+            ).fetchone()[0] == 11
         )
     finally:
         conn.close()
@@ -1175,7 +1176,7 @@ def test_v9_ledger_gapped_unknown_and_newer_histories_fail_closed(tmp_path):
         ),
         "newer": (
             "INSERT INTO v3_schema_migrations(version, name, applied_at) "
-            "VALUES (11, 'future', '2027-01-01T00:00:00Z')",
+            "VALUES (12, 'future', '2027-01-01T00:00:00Z')",
             "newer_schema",
         ),
     }

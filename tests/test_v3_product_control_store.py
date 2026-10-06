@@ -251,6 +251,7 @@ FULL_LEDGER = [
     (8, "agent-artifact-publications-v1"),
     (9, "daily-review-sidecar-checkpoints-v1"),
     (10, "daily-review-sidecar-prepare-manifests-v1"),
+    (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
 ]
 
 
@@ -1037,7 +1038,7 @@ def test_capture_causes_no_logical_mutation_schema_or_ledger_change(tmp_path):
 
     assert dump() == before
     assert sorted(item.name for item in tmp_path.iterdir()) == files_before
-    assert V3_SCHEMA_VERSION == 10
+    assert V3_SCHEMA_VERSION == 11
     ledger = [
         (row[0], row[1])
         for row in store.conn.execute(
@@ -1763,7 +1764,7 @@ def _corrupt_ledger_newer(scene: SimpleNamespace) -> None:
     _sql(
         scene.path,
         "INSERT INTO v3_schema_migrations (version, name, applied_at) "
-        "VALUES (11, 'future-v11', '2026-09-17T00:00:00Z')",
+        "VALUES (12, 'future-v12', '2026-09-17T00:00:00Z')",
     )
 
 
@@ -2169,9 +2170,11 @@ def test_package_imports_exactly_the_declared_application_modules():
     # module, V3-04V3c3a the additive validated prepare fact
     # producer module, V3-04V3c3b the additive read-only prepare
     # effect-proof module, V3-04V3c3c the additive proof-gated
-    # prepare completion module, and V3-04V3c4a the additive
-    # spawn-intent issuance module to the two V3-04A/04B package
-    # modules.
+    # prepare completion module, V3-04V3c4a the additive
+    # spawn-intent issuance module, and V3-04V3c4b1 the additive
+    # one-unit spawn-attempt request module (plus its two additive
+    # c4b1 persistence-contract imports) to the two V3-04A/04B
+    # package modules.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
@@ -2183,7 +2186,9 @@ def test_package_imports_exactly_the_declared_application_modules():
         "trader.application.sidecar_prepare_effect_proof",
         "trader.application.sidecar_prepare_fact_producer",
         "trader.application.sidecar_prepare_persistence",
+        "trader.application.sidecar_spawn_attempt_request",
         "trader.application.sidecar_spawn_intent",
+        "trader.persistence.sidecar_spawn_attempt_request",
     }
     source = (REPO_ROOT / "trader" / "application" / "__init__.py").read_text(
         encoding="utf-8"

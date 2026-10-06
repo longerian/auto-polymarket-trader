@@ -61,11 +61,16 @@ routing. It owns a completely isolated V3-only SQLite store:
   resubmitting anything to the gateway; ``AgentPublicationRecord`` is
   the matching public publication handoff; the sidecar read handoffs
   ``DailyReviewSidecarOccurrence`` and ``SidecarCheckpointRecord``
-  (with their command/evidence input types) and the prepare-manifest
+  (with their command/evidence input types), the prepare-manifest
   handoffs ``DailyReviewSidecarPrepareManifest``,
   ``AcceptSidecarPrepareManifestCommand``, and
-  ``SidecarPrepareManifestRecord`` are re-exported from the
-  frozen ``trader.jobs`` domain contracts;
+  ``SidecarPrepareManifestRecord`` re-exported from the
+  frozen ``trader.jobs`` domain contracts, and the V3-04V3c4b1
+  one-unit ``REQUESTED`` request handoffs
+  ``SidecarSpawnAttemptRequest`` and
+  ``SidecarSpawnAttemptRequestRecord`` re-exported from the c4b1
+  persistence value/codec module are the package's sidecar read
+  surfaces;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -116,6 +121,9 @@ from trader.persistence.errors import (
     SidecarOccurrenceConflict,
     SidecarOccurrenceCorruption,
     SidecarRegistrationRejection,
+    SidecarSpawnAttemptConflict,
+    SidecarSpawnAttemptCorruption,
+    SidecarSpawnAttemptRejection,
     SidecarStoreError,
     V3StoreIdentityError,
     V3StorePathError,
@@ -140,6 +148,10 @@ from trader.persistence.schema import (
 )
 from trader.persistence.serialization import (
     transition_semantic_fingerprint,
+)
+from trader.persistence.sidecar_spawn_attempt_request import (
+    SidecarSpawnAttemptRequest,
+    SidecarSpawnAttemptRequestRecord,
 )
 from trader.persistence.store import CandidateStore
 
@@ -193,6 +205,11 @@ __all__ = [
     "SidecarOccurrenceConflict",
     "SidecarOccurrenceCorruption",
     "SidecarRegistrationRejection",
+    "SidecarSpawnAttemptConflict",
+    "SidecarSpawnAttemptCorruption",
+    "SidecarSpawnAttemptRejection",
+    "SidecarSpawnAttemptRequest",
+    "SidecarSpawnAttemptRequestRecord",
     "SidecarStoreError",
     "V3StoreIdentityError",
     "V3StorePathError",

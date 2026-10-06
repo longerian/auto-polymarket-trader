@@ -104,6 +104,21 @@ CHECK constraints are the write-path half of the fence (exact versions,
 strict lowercase digests, exact integers); the read path recomputes and
 compares every redundant column, so domain reconstruction remains the
 final authority here too.
+Schema v11 (``daily-review-sidecar-spawn-attempt-requests-v1``) adds
+the V3-04V3c4b1 ``daily_review_sidecar_spawn_attempt_requests`` table:
+exactly one immutable, content-addressed durable one-unit ``REQUESTED``
+spawn-attempt request fact per sequence-3 SPAWN intent and selected
+unit — the opaque derived attempt id (exact primary key), the globally
+unique idempotency key (the replay edge), the exact receipt schema
+version and ``requested`` state, the foreign-keyed occurrence and
+sequence-3 intent bindings, the redundant indexed lineage columns, the
+exact one-based ordinal/count/attempt integers, and the canonical
+payload text that is the exact fingerprint preimage, with unique edges
+over the request idempotency key, the ``(intent_checkpoint_id,
+unit_id)`` claim, and the ``(intent_checkpoint_id, unit_ordinal)``
+claim. It intentionally carries no provider handle, child id, mutable
+status, update, delete, or outcome column; a future outcome ledger
+must be append-only and separately reviewed.
 A
 fresh store initializes the cumulative
 schema and every exact ledger row in one transaction; an exact older
@@ -141,7 +156,7 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 10
+V3_SCHEMA_VERSION = 11
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
@@ -153,6 +168,7 @@ V3_MIGRATION_V7 = (7, "agent-acceptance-receipts-v1")
 V3_MIGRATION_V8 = (8, "agent-artifact-publications-v1")
 V3_MIGRATION_V9 = (9, "daily-review-sidecar-checkpoints-v1")
 V3_MIGRATION_V10 = (10, "daily-review-sidecar-prepare-manifests-v1")
+V3_MIGRATION_V11 = (11, "daily-review-sidecar-spawn-attempt-requests-v1")
 
 #: The exact complete ledger history a current-version store must show.
 V3_LEDGER_HISTORY = (
@@ -166,6 +182,7 @@ V3_LEDGER_HISTORY = (
     V3_MIGRATION_V8,
     V3_MIGRATION_V9,
     V3_MIGRATION_V10,
+    V3_MIGRATION_V11,
 )
 
 #: Tables introduced by each ledger version, in order. The v4 and v5
@@ -192,6 +209,7 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
         {"daily_review_sidecar_occurrences", "daily_review_sidecar_checkpoints"}
     ),
     10: frozenset({"daily_review_sidecar_prepare_manifests"}),
+    11: frozenset({"daily_review_sidecar_spawn_attempt_requests"}),
 }
 
 #: The V3 store's own migration ledger table.
@@ -446,6 +464,44 @@ REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
             "payload_json",
         }
     ),
+    "daily_review_sidecar_spawn_attempt_requests": frozenset(
+        {
+            "attempt_id",
+            "idempotency_key",
+            "receipt_schema_version",
+            "state",
+            "occurrence_id",
+            "intent_checkpoint_id",
+            "parent_job_id",
+            "parent_job_fingerprint",
+            "intent_fingerprint",
+            "intent_operation_key",
+            "intent_idempotency_key",
+            "descriptor_contract_version",
+            "descriptor_id",
+            "descriptor_fingerprint",
+            "descriptor_unit_count",
+            "unit_ordinal",
+            "work_item_ordinal",
+            "task_ordinal",
+            "unit_id",
+            "unit_fingerprint",
+            "work_item_id",
+            "work_item_semantic_sha256",
+            "task_id",
+            "task_spec_sha256",
+            "route_id",
+            "route_fingerprint",
+            "blind_packet_id",
+            "blind_packet_sha256",
+            "output_count",
+            "authorized_attempt_count",
+            "attempt_ordinal",
+            "requested_at",
+            "recorded_at",
+            "payload_json",
+        }
+    ),
 }
 
 #: Unique key shapes that the repository's concurrency and idempotency
@@ -503,6 +559,16 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("occurrence_id",),
         ("intent_checkpoint_id",),
     ),
+    # The globally unique request idempotency key is the replay edge;
+    # the per-intent unit id and unit ordinal pairs make one spawn
+    # unit requestable exactly once under its intent. The request
+    # attempt id primary key alone anchors the content-addressed
+    # identity.
+    "daily_review_sidecar_spawn_attempt_requests": (
+        ("idempotency_key",),
+        ("intent_checkpoint_id", "unit_id"),
+        ("intent_checkpoint_id", "unit_ordinal"),
+    ),
 }
 
 #: Non-unique lookup indexes the declared schema requires. Validated by
@@ -536,6 +602,7 @@ REQUIRED_PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "daily_review_sidecar_occurrences": ("occurrence_id",),
     "daily_review_sidecar_checkpoints": ("checkpoint_id",),
     "daily_review_sidecar_prepare_manifests": ("manifest_id",),
+    "daily_review_sidecar_spawn_attempt_requests": ("attempt_id",),
 }
 
 #: Foreign-key edges the repository's integrity guarantees rely on:
@@ -577,6 +644,23 @@ REQUIRED_FOREIGN_KEYS: dict[str, tuple[tuple[str, str, str], ...]] = {
     # checkpoint is that intent is a same-transaction domain
     # validation, not a SQL constraint.
     "daily_review_sidecar_prepare_manifests": (
+        (
+            "occurrence_id",
+            "daily_review_sidecar_occurrences",
+            "occurrence_id",
+        ),
+        (
+            "intent_checkpoint_id",
+            "daily_review_sidecar_checkpoints",
+            "checkpoint_id",
+        ),
+    ),
+    # A spawn-attempt request must reference the registered sidecar
+    # occurrence it belongs to and the checkpoint row of the exact
+    # sequence-3 SPAWN INTENT it binds; the proof that the bound
+    # checkpoint is that intent is a same-transaction domain
+    # validation, not a SQL constraint.
+    "daily_review_sidecar_spawn_attempt_requests": (
         (
             "occurrence_id",
             "daily_review_sidecar_occurrences",
@@ -1127,6 +1211,121 @@ def _sidecar_prepare_manifests_ddl_statements() -> tuple[str, ...]:
     )
 
 
+def _sidecar_spawn_attempt_requests_ddl_statements() -> tuple[str, ...]:
+    """The schema-v11 statements: one immutable request table.
+
+    Every row freezes exactly one durable one-unit ``REQUESTED``
+    spawn-attempt request fact: the opaque derived attempt id (exact
+    primary key), the globally unique idempotency key that is the
+    replay edge, the exact receipt schema version, the state checked
+    to ``requested``, the foreign-keyed occurrence and sequence-3
+    intent bindings, the deliberately redundant indexed lineage
+    columns (parent, intent, descriptor, selected unit, route,
+    packet, counts, attempt, and times), and the canonical payload
+    text that is the exact fingerprint preimage. The CHECK
+    constraints are the write-path half of the fail-closed guarantee
+    (exact versions, enums, positive/exact integers, lowercase
+    digests, and the one-based ordinal inside the descriptor count);
+    the write path computes every redundant column from the validated
+    payload and the read path recomputes and compares each one, so
+    domain reconstruction — not the constraint — is the final
+    authority. There is intentionally no provider handle, child id,
+    mutable status, update, delete, or outcome column.
+    """
+    return (
+        """
+        CREATE TABLE daily_review_sidecar_spawn_attempt_requests (
+          attempt_id TEXT PRIMARY KEY,
+          idempotency_key TEXT NOT NULL UNIQUE,
+          receipt_schema_version INTEGER NOT NULL CHECK (
+            typeof(receipt_schema_version) = 'integer'
+            AND receipt_schema_version = 1
+          ),
+          state TEXT NOT NULL CHECK (state = 'requested'),
+          occurrence_id TEXT NOT NULL REFERENCES
+            daily_review_sidecar_occurrences(occurrence_id),
+          intent_checkpoint_id TEXT NOT NULL REFERENCES
+            daily_review_sidecar_checkpoints(checkpoint_id),
+          parent_job_id TEXT NOT NULL,
+          parent_job_fingerprint TEXT NOT NULL CHECK (
+            length(parent_job_fingerprint) = 64
+            AND parent_job_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          intent_fingerprint TEXT NOT NULL CHECK (
+            length(intent_fingerprint) = 64
+            AND intent_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          intent_operation_key TEXT NOT NULL,
+          intent_idempotency_key TEXT NOT NULL,
+          descriptor_contract_version INTEGER NOT NULL CHECK (
+            typeof(descriptor_contract_version) = 'integer'
+            AND descriptor_contract_version = 1
+          ),
+          descriptor_id TEXT NOT NULL,
+          descriptor_fingerprint TEXT NOT NULL CHECK (
+            length(descriptor_fingerprint) = 64
+            AND descriptor_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          descriptor_unit_count INTEGER NOT NULL CHECK (
+            typeof(descriptor_unit_count) = 'integer'
+            AND descriptor_unit_count >= 0
+          ),
+          unit_ordinal INTEGER NOT NULL CHECK (
+            typeof(unit_ordinal) = 'integer' AND unit_ordinal >= 1
+          ),
+          work_item_ordinal INTEGER NOT NULL CHECK (
+            typeof(work_item_ordinal) = 'integer'
+            AND work_item_ordinal >= 1
+          ),
+          task_ordinal INTEGER NOT NULL CHECK (
+            typeof(task_ordinal) = 'integer' AND task_ordinal >= 1
+          ),
+          unit_id TEXT NOT NULL,
+          unit_fingerprint TEXT NOT NULL CHECK (
+            length(unit_fingerprint) = 64
+            AND unit_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          work_item_id TEXT NOT NULL,
+          work_item_semantic_sha256 TEXT NOT NULL CHECK (
+            length(work_item_semantic_sha256) = 64
+            AND work_item_semantic_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          task_id TEXT NOT NULL,
+          task_spec_sha256 TEXT NOT NULL CHECK (
+            length(task_spec_sha256) = 64
+            AND task_spec_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          route_id TEXT NOT NULL,
+          route_fingerprint TEXT NOT NULL CHECK (
+            length(route_fingerprint) = 64
+            AND route_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          blind_packet_id TEXT NOT NULL,
+          blind_packet_sha256 TEXT NOT NULL CHECK (
+            length(blind_packet_sha256) = 64
+            AND blind_packet_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          output_count INTEGER NOT NULL CHECK (
+            typeof(output_count) = 'integer' AND output_count >= 1
+          ),
+          authorized_attempt_count INTEGER NOT NULL CHECK (
+            typeof(authorized_attempt_count) = 'integer'
+            AND authorized_attempt_count >= 1
+          ),
+          attempt_ordinal INTEGER NOT NULL CHECK (
+            typeof(attempt_ordinal) = 'integer' AND attempt_ordinal = 1
+          ),
+          requested_at TEXT NOT NULL,
+          recorded_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL,
+          CHECK (unit_ordinal <= descriptor_unit_count),
+          UNIQUE (intent_checkpoint_id, unit_id),
+          UNIQUE (intent_checkpoint_id, unit_ordinal)
+        )
+        """,
+    )
+
+
 def _ddl_statements() -> tuple[str, ...]:
     states = _state_values()
     return (
@@ -1229,6 +1428,7 @@ def _ddl_statements() -> tuple[str, ...]:
         *_agent_publications_ddl_statements(),
         *_daily_review_sidecar_ddl_statements(),
         *_sidecar_prepare_manifests_ddl_statements(),
+        *_sidecar_spawn_attempt_requests_ddl_statements(),
     )
 
 
@@ -1247,8 +1447,9 @@ def initialize_store(conn: sqlite3.Connection) -> None:
     and ``agent_publication_commits`` pair, the
     ``daily_review_sidecar_occurrences`` and
     ``daily_review_sidecar_checkpoints`` pair, the
-    ``daily_review_sidecar_prepare_manifests`` table, and one ledger row
-    per applied migration — inside one transaction.
+    ``daily_review_sidecar_prepare_manifests`` table, the
+    ``daily_review_sidecar_spawn_attempt_requests`` table, and one
+    ledger row per applied migration — inside one transaction.
     """
     conn.execute("BEGIN IMMEDIATE")
     try:
@@ -1281,17 +1482,19 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
     Each registered generation upgrade runs as its own exact
     ``BEGIN IMMEDIATE`` transaction with the DDL and its ledger row
     committing together, so an exact v1 store walks v1 -> v2 -> v3 ->
-    v4 -> v5 -> v6 -> v7 -> v8 -> v9 -> v10, an exact v2 store upgrades
-    straight through to v10, an exact v3 store gains the v4/v5
-    capability-marker ledger rows and the v6, v7, v8, v9 and v10
-    ledgers, an exact v4 store gains v5, v6, v7, v8, v9 and v10, an
-    exact v5 store gains v6, v7, v8, v9 and v10, an exact v6 store
-    gains the v7, v8, v9 and v10 ledgers, an exact v7 store gains the
-    v8 publication pair and the v9 and v10 sidecar generations, an
-    exact v8 store gains the v9 daily-review sidecar pair and the v10
-    prepare-manifest table, and an exact v9 store gains only the v10
-    prepare-manifest table; existing candidate, event, import, job,
-    receipt, publication, and sidecar rows are preserved
+    v4 -> v5 -> v6 -> v7 -> v8 -> v9 -> v10 -> v11, an exact v2 store
+    upgrades straight through to v11, an exact v3 store gains the v4/v5
+    capability-marker ledger rows and the v6, v7, v8, v9, v10 and v11
+    ledgers, an exact v4 store gains v5, v6, v7, v8, v9, v10 and v11,
+    an exact v5 store gains v6, v7, v8, v9, v10 and v11, an exact v6
+    store gains the v7, v8, v9, v10 and v11 ledgers, an exact v7 store
+    gains the v8 publication pair and the v9, v10 and v11 sidecar
+    generations, an exact v8 store gains the v9 daily-review sidecar
+    pair and the v10 and v11 tables, an exact v9 store gains the v10
+    prepare-manifest table and the v11 spawn-attempt-request table,
+    and an exact v10 store gains only the v11 spawn-attempt-request
+    table; existing candidate, event, import, job, receipt,
+    publication, and sidecar rows are preserved
     byte-for-byte. Before any
     lower migration writes, the ledger prefix is preflighted against
     every later registered generation's tables: a store already
@@ -1383,6 +1586,20 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
         V3_MIGRATION_V9,
     ]:
         _upgrade_v9_to_v10(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [
+        V3_MIGRATION_V1,
+        V3_MIGRATION_V2,
+        V3_MIGRATION_V3,
+        V3_MIGRATION_V4,
+        V3_MIGRATION_V5,
+        V3_MIGRATION_V6,
+        V3_MIGRATION_V7,
+        V3_MIGRATION_V8,
+        V3_MIGRATION_V9,
+        V3_MIGRATION_V10,
+    ]:
+        _upgrade_v10_to_v11(conn)
     # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
@@ -1536,6 +1753,29 @@ def _upgrade_v9_to_v10(conn: sqlite3.Connection) -> None:
         validate_prior=_validate_v9_identity,
         ddl=_sidecar_prepare_manifests_ddl_statements(),
         ledger_row=V3_MIGRATION_V10,
+    )
+
+
+def _upgrade_v10_to_v11(conn: sqlite3.Connection) -> None:
+    # The V3-04V3c4b1 spawn-attempt-request generation: the one new
+    # table and the ledger row, committed atomically together.
+    _apply_registered_migration(
+        conn,
+        prior_history=(
+            V3_MIGRATION_V1,
+            V3_MIGRATION_V2,
+            V3_MIGRATION_V3,
+            V3_MIGRATION_V4,
+            V3_MIGRATION_V5,
+            V3_MIGRATION_V6,
+            V3_MIGRATION_V7,
+            V3_MIGRATION_V8,
+            V3_MIGRATION_V9,
+            V3_MIGRATION_V10,
+        ),
+        validate_prior=_validate_v10_identity,
+        ddl=_sidecar_spawn_attempt_requests_ddl_statements(),
+        ledger_row=V3_MIGRATION_V11,
     )
 
 
@@ -1722,6 +1962,20 @@ def _validate_v9_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     _validate_unique_indexes(conn, scope=v9_scope)
     _validate_lookup_indexes(conn, scope=v9_scope)
     _validate_foreign_keys(conn, scope=v9_scope)
+
+
+def _validate_v10_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v10 store shape, the ledger table included.
+
+    The v11 spawn-attempt-request upgrade re-proves this exact shape
+    under the write lock before the new table and ledger row commit.
+    """
+    v10_scope = _tables_through(10) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v10_scope)
+    _validate_primary_keys(conn, scope=v10_scope)
+    _validate_unique_indexes(conn, scope=v10_scope)
+    _validate_lookup_indexes(conn, scope=v10_scope)
+    _validate_foreign_keys(conn, scope=v10_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:

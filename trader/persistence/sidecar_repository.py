@@ -16,7 +16,8 @@ completeness, never authorizes delivery, and never selects routing.
 
 The public method set is exactly ``register``/``get``/``get_by_job_id``/
 ``append_checkpoint``/``accept_prepare_manifest``/
-``get_prepare_manifest``:
+``get_prepare_manifest``/``record_spawn_attempt``/
+``get_spawn_attempt``:
 
 - ``register(parent_job)`` opens ``BEGIN IMMEDIATE``, reloads and
   strictly proves the exact stored parent job and its complete job
@@ -112,6 +113,52 @@ The public method set is exactly ``register``/``get``/``get_by_job_id``/
   never becomes absence, a partial value, a normalization, or a
   repair.
 
+- ``record_spawn_attempt(command)`` revalidates the exact private
+  one-object command capability of the c4b1 persistence contract
+  before any SQL, then opens ``BEGIN IMMEDIATE`` and in that same
+  transaction strictly reloads and validates the occurrence
+  registration, the complete parent ``DomainJob`` projection and
+  transition chain, and the complete checkpoint chain through the
+  existing V3-04V1 decoders. Replay and collision are decided before
+  any current-owner check: the recorded idempotency key with
+  identical semantics returns the original row and its original
+  ``recorded_at`` — even after claim rotation, parent terminality, or
+  later checkpoint advancement, because replay grants no new write or
+  side effect — while the same key with different semantics, an
+  already-claimed unit id, unit ordinal, or request id, and every
+  partially agreeing occupancy is a typed conflict. A new row must
+  bind the occurrence whose checkpoint chain ends exactly at the
+  sequence-3 SPAWN INTENT, equal durable truth on every occurrence,
+  parent, intent, and descriptor-evidence identity, and prove current
+  ownership of the running parent — the exact current positive
+  attempt count and claim token, ``scheduled_at <= requested_at <
+  lease_until`` and ``requested_at < deadline_at``, equality at
+  either boundary rejecting, the request never predating the intent
+  it binds, and the request never exceeding the one store clock
+  sampled inside the same locked transaction. Exactly one immutable
+  row — the canonical payload plus the redundant lineage columns
+  computed from it — commits, and the record is returned only after
+  commit. Every invocation performs zero or one insert attempt; there
+  is no update, delete, replacement, retry, sleep, loop, reclaim,
+  renewal, or external call. The stored row is the one durable
+  ``REQUESTED`` request fact only: it records no provider handle,
+  accepted/rejected/provider-unknown outcome, child task, or effect,
+  and a future outcome ledger must be append-only and separately
+  reviewed.
+- ``get_spawn_attempt(occurrence_id, unit_id)`` uses one strict read
+  transaction over the exact pair and returns the record, or ``None``
+  only when no row exists for that pair. A present row strictly
+  reconstructs the occurrence, immutable parent, and complete
+  checkpoint chain, finds the referenced sequence-3 SPAWN INTENT
+  checkpoint even when later checkpoints exist, decodes the bounded
+  canonical payload with duplicate-key and exact-key-set rejection
+  plus re-encoding equality, recomputes the request fingerprint,
+  idempotency key, and id, compares every redundant row column, and
+  re-proves the exact occurrence/parent/intent/descriptor binding;
+  present-but-invalid data raises typed fixed-text corruption and
+  never becomes absence, normalization, repair, truncation, or a
+  shorter prefix.
+
 The repository is constructed only through
 :meth:`CandidateStore.sidecar_repository`, which shares the one
 already validated isolated V3 connection; an arbitrary connection can
@@ -134,6 +181,7 @@ from trader.jobs import (
     SidecarCheckpointCommand,
     SidecarCheckpointKind,
     SidecarCheckpointRecord,
+    SidecarPhase,
     SidecarPrepareManifestRecord,
     require_sidecar_parent_contract,
     sidecar_boundary_for_sequence,
@@ -148,6 +196,9 @@ from trader.persistence.errors import (
     SidecarPrepareManifestCorruption,
     SidecarPrepareManifestRejection,
     SidecarRegistrationRejection,
+    SidecarSpawnAttemptConflict,
+    SidecarSpawnAttemptCorruption,
+    SidecarSpawnAttemptRejection,
     SidecarStoreError,
     V3StoreIdentityError,
 )
@@ -171,6 +222,14 @@ from trader.persistence.sidecar_checkpoint import (
 from trader.persistence.sidecar_prepare_manifest import (
     decode_sidecar_prepare_manifest_row,
     sidecar_prepare_manifest_row,
+)
+from trader.persistence.sidecar_spawn_attempt_request import (
+    SIDECAR_SPAWN_ATTEMPT_REQUEST_COLUMNS,
+    SidecarSpawnAttemptRequestRecord,
+    _validate_spawn_attempt_command,
+    decode_sidecar_spawn_attempt_request_row,
+    derive_sidecar_spawn_attempt_scene_unit_id,
+    sidecar_spawn_attempt_request_row,
 )
 
 
@@ -197,6 +256,29 @@ _PREPARE_ACCEPT_ERROR_TEXT = (
     "record is returned; durable state must be resolved by exact replay "
     "or read"
 )
+
+_SPAWN_ATTEMPT_RECORD_ERROR_TEXT = (
+    "the daily-review sidecar spawn-attempt request outcome is unknown; "
+    "no record is returned; durable state must be resolved by exact "
+    "replay or read"
+)
+
+_SPAWN_ATTEMPT_READ_ERROR_TEXT = (
+    "the daily-review sidecar spawn-attempt request could not be read; "
+    "no row was created or changed"
+)
+
+#: The INSERT column order of one request row: every redundant column
+#: the codec owns, plus the store-observed time and the payload text.
+_SPAWN_ATTEMPT_INSERT_COLUMNS = (
+    *SIDECAR_SPAWN_ATTEMPT_REQUEST_COLUMNS,
+    "recorded_at",
+    "payload_json",
+)
+
+#: The fixed checkpoint sequence of the one SPAWN INTENT boundary a
+#: request row binds.
+_SPAWN_INTENT_SEQUENCE = 3
 
 
 class DailyReviewSidecarRepository:
@@ -927,6 +1009,450 @@ class DailyReviewSidecarRepository:
             (value,),
         ).fetchone()
 
+    # -- spawn-attempt request record and read -------------------------------
+
+    def record_spawn_attempt(
+        self, command: object
+    ) -> SidecarSpawnAttemptRequestRecord:
+        """Record exactly one immutable one-unit request row.
+
+        The exact private command capability is revalidated before any
+        SQL. One ``BEGIN IMMEDIATE`` transaction then strictly reloads
+        and validates the occurrence registration, the complete parent
+        ``DomainJob`` projection and transition chain, and the complete
+        checkpoint chain through the existing V3-04V1 decoders, decides
+        exact replay or collision before any current-owner check, and —
+        for a new row — requires the chain to end exactly at the
+        sequence-3 SPAWN INTENT whose every stored field equals the
+        request, proves the occurrence/parent/intent/descriptor binding
+        and the current ownership/time fences, and commits exactly one
+        canonical row before returning the strictly decoded record.
+        Every invocation performs zero or one insert attempt; there is
+        no ``UPDATE``, ``DELETE``, ``INSERT OR REPLACE``, ``ON CONFLICT
+        DO UPDATE``, retry, sleep, loop, reclaim, renewal, or external
+        call. The stored row is the one durable ``REQUESTED`` request
+        fact only: it records no provider handle, accepted/rejected/
+        provider-unknown outcome, child task, or effect, and authorizes
+        no execution.
+        """
+        _validate_spawn_attempt_command(command)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            record = self._record_spawn_attempt_locked(command)
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(
+                _SPAWN_ATTEMPT_RECORD_ERROR_TEXT
+            ) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _record_spawn_attempt_locked(
+        self, command: object
+    ) -> SidecarSpawnAttemptRequestRecord:
+        """Decide replay or the one authorized new row under the lock.
+
+        Every decision is scoped to the occurrence the command's
+        request names: an unregistered occurrence is a typed rejection,
+        the full lineage is strictly revalidated in this transaction
+        before any replay or ownership decision, the replay edge is
+        the globally unique request idempotency key, every other
+        partially agreeing occupancy (unit id, unit ordinal, or request
+        id under another row) is a typed conflict, and a new write
+        additionally requires the exact chain-ending sequence-3 SPAWN
+        INTENT binding, the exact occurrence/parent/descriptor
+        identity, and current ownership of the running parent inside
+        the lease, deadline, intent-time, and store-clock fences.
+        """
+
+        request = command.request
+        occurrence_id = request.occurrence_id
+        registration_row = self._occurrence_row("occurrence_id", occurrence_id)
+        if registration_row is None:
+            raise SidecarSpawnAttemptRejection(
+                "the spawn-attempt command references a sidecar "
+                "occurrence that is not registered in this store"
+            )
+        occurrence = self._load_occurrence_row(registration_row)
+        records = occurrence.checkpoints
+
+        # Replay and collision are decided before any current-owner
+        # check: an exact replay returns the original row and its
+        # original recorded_at even after claim rotation, parent
+        # terminality, or later checkpoint advancement, because it
+        # creates no new external effect.
+        key_row = self._spawn_attempt_row("idempotency_key", request.idempotency_key)
+        if key_row is not None:
+            return self._replay_spawn_attempt(request, occurrence, key_row)
+        for column, value in (
+            ("attempt_id", request.attempt_id),
+            ("unit_id", request.unit_id),
+        ):
+            row = self._conn.execute(
+                "SELECT * FROM daily_review_sidecar_spawn_attempt_requests "
+                f"WHERE {column} = ?",
+                (value,),
+            ).fetchone()
+            if row is not None:
+                raise SidecarSpawnAttemptConflict(
+                    "the spawn-attempt request collides with an already "
+                    "recorded request fact; nothing is adopted, "
+                    "overwritten, or repaired"
+                )
+        ordinal_row = self._conn.execute(
+            "SELECT * FROM daily_review_sidecar_spawn_attempt_requests "
+            "WHERE intent_checkpoint_id = ? AND unit_ordinal = ?",
+            (request.spawn_intent_checkpoint_id, request.unit_ordinal),
+        ).fetchone()
+        if ordinal_row is not None:
+            raise SidecarSpawnAttemptConflict(
+                "the spawn-attempt unit ordinal is already claimed under "
+                "this intent by another request; nothing is adopted, "
+                "overwritten, or repaired"
+            )
+
+        # A new row must bind the exact chain-ending sequence-3 SPAWN
+        # INTENT and equal durable truth on every identity field.
+        if (
+            len(records) != _SPAWN_INTENT_SEQUENCE
+            or records[_SPAWN_INTENT_SEQUENCE - 1].phase
+            is not SidecarPhase.SPAWN
+            or records[_SPAWN_INTENT_SEQUENCE - 1].kind
+            is not SidecarCheckpointKind.INTENT
+        ):
+            raise SidecarSpawnAttemptRejection(
+                "a spawn-attempt request requires the occurrence's "
+                "checkpoint chain to end exactly at the sequence-3 SPAWN "
+                "INTENT boundary"
+            )
+        intent = records[_SPAWN_INTENT_SEQUENCE - 1]
+        if (
+            occurrence.occurrence_id != request.occurrence_id
+            or occurrence.parent_job.identity != request.parent_job_identity
+            or occurrence.parent_job_fingerprint
+            != request.parent_job_fingerprint
+        ):
+            raise SidecarSpawnAttemptRejection(
+                "the request's occurrence or parent binding does not equal "
+                "the durable sidecar truth; drift is never adopted"
+            )
+        if (
+            intent.checkpoint_id != request.spawn_intent_checkpoint_id
+            or intent.semantic_fingerprint != request.spawn_intent_fingerprint
+            or intent.operation_key != request.spawn_intent_operation_key
+            or intent.idempotency_key != request.spawn_intent_idempotency_key
+        ):
+            raise SidecarSpawnAttemptRejection(
+                "the request's sequence-3 intent binding does not equal the "
+                "durable sidecar truth; drift is never adopted"
+            )
+        if not _spawn_attempt_descriptor_bound(request, intent):
+            raise SidecarSpawnAttemptRejection(
+                "the request's spawn descriptor identity is not the one "
+                "the durable sequence-3 intent evidence binds; drift is "
+                "never adopted"
+            )
+        # The claimed unit id must be the exact scene-bound c4a unit
+        # identity of its claimed fingerprint under the durable scene:
+        # the occurrence, the immutable parent fingerprint, and the
+        # sequence-2 completion checkpoint the bound intent names as
+        # its non-null predecessor.
+        if request.unit_id != derive_sidecar_spawn_attempt_scene_unit_id(
+            occurrence_id=request.occurrence_id,
+            parent_job_fingerprint=request.parent_job_fingerprint,
+            prepare_completion_checkpoint_id=(
+                intent.predecessor_checkpoint_id
+            ),
+            unit_fingerprint=request.unit_fingerprint,
+        ):
+            raise SidecarSpawnAttemptRejection(
+                "the request's unit id is not the exact scene-bound c4a "
+                "spawn-unit identity of its claimed fingerprint under the "
+                "durable scene; drift is never adopted"
+            )
+
+        # Ownership and window proofs against the current parent head.
+        # A running final authorized attempt is legitimate work: only
+        # claim/reclaim consume the attempt budget, so no
+        # record-time exhaustion fence exists here.
+        parent_job = occurrence.parent_job
+        if parent_job.status is not JobStatus.RUNNING:
+            raise SidecarSpawnAttemptRejection(
+                "a spawn-attempt request requires the parent job to be "
+                "currently running"
+            )
+        if parent_job.attempt_count != request.authorized_attempt_count:
+            raise SidecarSpawnAttemptRejection(
+                "the request's authorized attempt count is not the parent "
+                "job's current attempt count"
+            )
+        if parent_job.claim_token != command.claim_token:
+            raise SidecarSpawnAttemptRejection(
+                "the command's claim token does not match the parent job's "
+                "current lease"
+            )
+        if request.requested_at < parent_job.scheduled_at:
+            raise SidecarSpawnAttemptRejection(
+                "the request requested_at cannot precede the parent job's "
+                "scheduled_at"
+            )
+        if request.requested_at >= parent_job.lease_until:
+            raise SidecarSpawnAttemptRejection(
+                "the request requested_at must precede the parent job's "
+                "lease_until; equality at lease expiry cannot record"
+            )
+        if request.requested_at >= parent_job.deadline_at:
+            raise SidecarSpawnAttemptRejection(
+                "the request requested_at must precede the parent job's "
+                "deadline"
+            )
+        if request.requested_at < intent.occurred_at:
+            raise SidecarSpawnAttemptRejection(
+                "the request cannot predate the sequence-3 intent it binds"
+            )
+        # The one store clock sample of this record: taken inside the
+        # locked path before the insert, fenced against a future
+        # request event time, and used verbatim as the stored
+        # recorded_at, so no committed row can violate the stable
+        # recorded_at >= requested_at read invariant against itself.
+        recorded_at = datetime.now(UTC)
+        if request.requested_at > recorded_at:
+            raise SidecarSpawnAttemptRejection(
+                "the request requested_at must not be later than the "
+                "store's own clock sampled for this commit; a future "
+                "event time is never recorded"
+            )
+        values = sidecar_spawn_attempt_request_row(
+            request, recorded_at=recorded_at
+        )
+        self._conn.execute(
+            """
+            INSERT INTO daily_review_sidecar_spawn_attempt_requests (
+              attempt_id, idempotency_key, receipt_schema_version, state,
+              occurrence_id, intent_checkpoint_id, parent_job_id,
+              parent_job_fingerprint, intent_fingerprint,
+              intent_operation_key, intent_idempotency_key,
+              descriptor_contract_version, descriptor_id,
+              descriptor_fingerprint, descriptor_unit_count, unit_ordinal,
+              work_item_ordinal, task_ordinal, unit_id, unit_fingerprint,
+              work_item_id, work_item_semantic_sha256, task_id,
+              task_spec_sha256, route_id, route_fingerprint, blind_packet_id,
+              blind_packet_sha256, output_count, authorized_attempt_count,
+              attempt_ordinal, requested_at, recorded_at, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                      ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            tuple(values[column] for column in _SPAWN_ATTEMPT_INSERT_COLUMNS),
+        )
+        return decode_sidecar_spawn_attempt_request_row(
+            self._spawn_attempt_row("attempt_id", values["attempt_id"])
+        )
+
+    def _replay_spawn_attempt(
+        self,
+        request,
+        occurrence: DailyReviewSidecarOccurrence,
+        row: sqlite3.Row,
+    ) -> SidecarSpawnAttemptRequestRecord:
+        """Prove the recorded row's full lineage and return the original.
+
+        The stored row is strictly decoded with every redundant column
+        and payload cross-validation, and its occurrence, parent, and
+        sequence-3 intent binding must still equal the strictly
+        revalidated durable truth; a mutated lineage fails closed on
+        replay too and never returns a stale recorded result. The
+        incoming request must reconstruct the stored semantics
+        exactly; changed semantics under the same idempotency key is a
+        typed conflict, and no current lease, attempt, status, or
+        prefix is required because replay grants no new write or side
+        effect.
+        """
+
+        record = decode_sidecar_spawn_attempt_request_row(row)
+        self._revalidate_spawn_attempt_record(record, occurrence)
+        if record.request != request:
+            raise SidecarSpawnAttemptConflict(
+                "the spawn-attempt request idempotency key is already "
+                "recorded with different semantic content; nothing is "
+                "adopted, overwritten, or repaired"
+            )
+        return record
+
+    def get_spawn_attempt(
+        self, occurrence_id: str, unit_id: str
+    ) -> SidecarSpawnAttemptRequestRecord | None:
+        """Return the strictly decoded request record, or ``None`` if
+        absent.
+
+        One read transaction over the exact ``(occurrence_id, unit_id)``
+        pair. A present row fully revalidates the occurrence
+        registration, parent job/event chain, the referenced
+        sequence-3 SPAWN INTENT checkpoint — found even when later
+        checkpoints exist — the canonical bounded payload with
+        duplicate-key and exact-key-set rejection plus re-encoding
+        equality, the recomputed fingerprint, identity, and
+        idempotency key, every redundant column, and the exact
+        occurrence/parent/intent/descriptor binding;
+        present-but-invalid data is typed corruption and never becomes
+        absence, a partial value, a normalization, or a repair. A
+        returned ``REQUESTED`` record is restart truth that the unit
+        crossed the durable request boundary; it does not answer
+        whether an external call occurred. The lookup never writes.
+        """
+        _require_text("occurrence_id", occurrence_id)
+        _require_text("unit_id", unit_id)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN")
+            rows = self._conn.execute(
+                "SELECT * FROM daily_review_sidecar_spawn_attempt_requests "
+                "WHERE occurrence_id = ? AND unit_id = ?",
+                (occurrence_id, unit_id),
+            ).fetchall()
+            if len(rows) > 1:
+                raise SidecarSpawnAttemptCorruption(
+                    "more than one persisted spawn-attempt request row "
+                    "claims one occurrence and unit; corrupt rows are "
+                    "never normalized or repaired"
+                )
+            record = (
+                None if not rows else self._read_spawn_attempt_row(rows[0])
+            )
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(_SPAWN_ATTEMPT_READ_ERROR_TEXT) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _read_spawn_attempt_row(
+        self, row: sqlite3.Row
+    ) -> SidecarSpawnAttemptRequestRecord:
+        """Strictly decode one persisted request row with proven context.
+
+        The referenced occurrence registration is proven with its
+        parent job chain and immutable fingerprint, the referenced
+        sequence-3 SPAWN INTENT is revalidated against every request
+        binding, and the row itself is decoded with full payload and
+        redundant-column cross-validation before the read value is
+        assembled.
+        """
+
+        occurrence_row = self._occurrence_row(
+            "occurrence_id", row["occurrence_id"]
+        )
+        if occurrence_row is None:
+            raise SidecarSpawnAttemptCorruption(
+                "the persisted spawn-attempt request row references a "
+                "sidecar occurrence registration that does not exist in "
+                "this store"
+            )
+        occurrence = self._load_occurrence_row(occurrence_row)
+        record = decode_sidecar_spawn_attempt_request_row(row)
+        self._revalidate_spawn_attempt_record(record, occurrence)
+        return record
+
+    def _revalidate_spawn_attempt_record(
+        self,
+        record: SidecarSpawnAttemptRequestRecord,
+        occurrence: DailyReviewSidecarOccurrence,
+    ) -> None:
+        """Revalidate one decoded request record against durable truth.
+
+        The record's occurrence, parent, and sequence-3 intent binding
+        must equal the strictly revalidated registration, parent
+        projection, and the chain's sequence-3 SPAWN INTENT row —
+        located by its fixed position even when later checkpoints
+        exist — the descriptor identity must be the one that intent's
+        evidence binds, and the authorization metadata must stay
+        inside the stable bounds the record contract froze: the
+        authorized attempt count between the bound intent's and the
+        parent's current attempt count (attempts never decrease), the
+        request time at or after the intent's own occurrence time, and
+        the store-observed commit time at or after the request time.
+        Every rejection is typed fixed-text corruption; nothing is
+        repaired.
+        """
+
+        request = record.request
+        records = occurrence.checkpoints
+        if len(records) < _SPAWN_INTENT_SEQUENCE:
+            raise SidecarSpawnAttemptCorruption(
+                "the persisted spawn-attempt request row binds an "
+                "occurrence whose checkpoint chain never reached the "
+                "sequence-3 SPAWN INTENT; corrupt rows are never "
+                "normalized or repaired"
+            )
+        intent = records[_SPAWN_INTENT_SEQUENCE - 1]
+        if (
+            intent.phase is not SidecarPhase.SPAWN
+            or intent.kind is not SidecarCheckpointKind.INTENT
+            or intent.predecessor_checkpoint_id is None
+            or request.occurrence_id != occurrence.occurrence_id
+            or request.parent_job_identity != occurrence.parent_job.identity
+            or request.parent_job_fingerprint
+            != occurrence.parent_job_fingerprint
+            or request.spawn_intent_checkpoint_id != intent.checkpoint_id
+            or request.spawn_intent_fingerprint != intent.semantic_fingerprint
+            or request.spawn_intent_operation_key != intent.operation_key
+            or request.spawn_intent_idempotency_key != intent.idempotency_key
+            or not _spawn_attempt_descriptor_bound(request, intent)
+            or request.unit_id
+            != derive_sidecar_spawn_attempt_scene_unit_id(
+                occurrence_id=request.occurrence_id,
+                parent_job_fingerprint=request.parent_job_fingerprint,
+                prepare_completion_checkpoint_id=(
+                    intent.predecessor_checkpoint_id
+                ),
+                unit_fingerprint=request.unit_fingerprint,
+            )
+        ):
+            raise SidecarSpawnAttemptCorruption(
+                "the persisted spawn-attempt request row does not bind the "
+                "exact registration, parent job, sequence-3 SPAWN INTENT, "
+                "descriptor, or scene-bound c4a unit identity of its "
+                "occurrence; corrupt rows are never normalized or repaired"
+            )
+        if request.authorized_attempt_count < intent.authorized_attempt_count:
+            raise SidecarSpawnAttemptCorruption(
+                "the persisted spawn-attempt request row authorizes an "
+                "attempt below its bound intent's authorized attempt count"
+            )
+        if request.authorized_attempt_count > occurrence.parent_job.attempt_count:
+            raise SidecarSpawnAttemptCorruption(
+                "the persisted spawn-attempt request row authorizes an "
+                "attempt beyond the parent job's current attempt count"
+            )
+        if request.requested_at < intent.occurred_at:
+            raise SidecarSpawnAttemptCorruption(
+                "the persisted spawn-attempt request row records a request "
+                "time that predates the sequence-3 intent it binds"
+            )
+        if record.recorded_at < request.requested_at:
+            raise SidecarSpawnAttemptCorruption(
+                "the persisted spawn-attempt request row records a store "
+                "commit time that predates its request time"
+            )
+
+    def _spawn_attempt_row(self, column: str, value: str) -> sqlite3.Row | None:
+        return self._conn.execute(
+            "SELECT * FROM daily_review_sidecar_spawn_attempt_requests "
+            f"WHERE {column} = ?",
+            (value,),
+        ).fetchone()
+
     # -- internals ----------------------------------------------------------
 
     def _register_new(self, parent_job: DomainJob, current: DomainJob) -> None:
@@ -1154,6 +1680,25 @@ class DailyReviewSidecarRepository:
 def _require_text(name: str, value: str) -> None:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{name} must be non-empty text")
+
+
+def _spawn_attempt_descriptor_bound(request, intent) -> bool:
+    """Whether the intent's evidence binds exactly this descriptor.
+
+    The durable sequence-3 SPAWN INTENT row's evidence carries the c4a
+    descriptor id/fingerprint pair; a request binds that occurrence's
+    genuine descriptor exactly when one evidence ref resolves to the
+    request's descriptor id with the identical fingerprint. Evidence
+    refs never repeat (the checkpoint decoder rejects duplicates), so
+    exactly one ref may resolve. Pure comparison only.
+    """
+
+    matches = [
+        ref for ref in intent.evidence if ref.ref == request.descriptor_id
+    ]
+    return len(matches) == 1 and (
+        matches[0].sha256 == request.descriptor_fingerprint
+    )
 
 
 def _prepare_manifest_binding_matches(
