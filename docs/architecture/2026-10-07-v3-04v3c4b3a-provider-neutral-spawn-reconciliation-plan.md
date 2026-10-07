@@ -1,12 +1,12 @@
 # V3-04V3c4b3a provider-neutral one-unit spawn reconciliation truth
 
-Status: **FROZEN PLAN — implementation requires Claude Code; Codex review pending**  
-Date: 2026-10-07  
-Parent: #143  
-Semantic-port ledger: #181  
-Base / merge target: `v3` at `c916a24d331ce39945f6a7d78a2b295e9e4611cc`  
-Predecessor: V3-04V3c4b2 / PR #367  
-Owner and reviewer: Codex  
+Status: **IMPLEMENTED — Codex exact-head review PASS; PR/CI pending**
+Date: 2026-10-07
+Parent: #143
+Semantic-port ledger: #181
+Base / merge target: `v3` at `c916a24d331ce39945f6a7d78a2b295e9e4611cc`
+Predecessor: V3-04V3c4b2 / PR #367
+Owner and reviewer: Codex
 Implementer: Claude Code using the operator-configured model
 
 ## 1. Decision and phase split
@@ -497,7 +497,7 @@ Explicitly unconsumed:
 - every research-regime, strategy, risk, approval, execution, settlement, and
   trading semantic.
 
-Behavior change: yes, isolated pre-cutover V3 reconciliation truth only.  
+Behavior change: yes, isolated pre-cutover V3 reconciliation truth only.
 Production behavior change: no.
 
 ## 18. Immediate next slice, not started
@@ -510,3 +510,33 @@ The proof must bind the complete occurrence/parent/intent/c4a/c4b1/c4b2 scene,
 the reconciliation evidence when present, final disposition, justified handle,
 and canonical identities. It still will not append sequence 4 or infer child
 success, #260 completeness, or run GREEN.
+
+## 19. Codex exact-head review record
+
+Claude Code committed the initial implementation as `5d86cf4`. Codex rejected
+that exact head after independently reproducing three blocking defects:
+
+1. a structurally injected, genuine but foreign-binding nonterminal history
+   record could authorize one provider query and a terminal append;
+2. one minted application request could be reused across invocations and grant
+   a second external query; and
+3. non-original result construction did not require the exact observation
+   request.
+
+Claude Code corrected the findings in `99b2e8f` without changing the schema or
+widening the slice. Codex reviewed that exact head and recorded **PASS** after
+independent validation:
+
+- reconciliation application/schema: `65 passed`;
+- review-round reproduction probes: `10 passed`;
+- complete c4a/c4b1/c4b2/c4b3a spawn chain: `263 passed`;
+- all `test_v3_*.py`: `4657 passed, 10 skipped`;
+- Ruff on the changed implementation and tests: PASS; and
+- `git diff --check`: PASS after removing Markdown-only trailing spaces from
+  this ADR.
+
+The review confirms that c4b3a remains an isolated provider-neutral truth
+capability. It adds no concrete provider adapter, production call site,
+effect-proof capability, sequence-4 writer, V2 authority, or trading behavior.
+PR CI and merge evidence remain to be appended after the required self-hosted
+checks complete.
