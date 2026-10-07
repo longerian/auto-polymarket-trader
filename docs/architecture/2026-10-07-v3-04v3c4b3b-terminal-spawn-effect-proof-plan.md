@@ -1,12 +1,12 @@
 # V3-04V3c4b3b terminal per-unit spawn-effect proof
 
-Status: **FROZEN PLAN — implementation requires Claude Code; Codex review pending**  
-Date: 2026-10-07  
-Parent: #143  
-Semantic-port ledger: #181  
-Base / merge target: `v3` at `22fa7e4acd57824dfd1eaefeb0c90d1d73c97bfd`  
-Predecessor: V3-04V3c4b3a / PR #370  
-Owner and reviewer: Codex  
+Status: **FROZEN PLAN — implementation complete; Codex review PASS**
+Date: 2026-10-07
+Parent: #143
+Semantic-port ledger: #181
+Base / merge target: `v3` at `22fa7e4acd57824dfd1eaefeb0c90d1d73c97bfd`
+Predecessor: V3-04V3c4b3a / PR #370
+Owner and reviewer: Codex
 Implementer: Claude Code using the operator-configured model
 
 ## 1. Decision
@@ -458,7 +458,7 @@ Explicitly unconsumed:
 - every research-regime, strategy, risk, approval, execution, settlement, and
   trading semantic.
 
-Behavior change: yes, isolated pre-cutover V3 proof authority only.  
+Behavior change: yes, isolated pre-cutover V3 proof authority only.
 Production behavior change: no.
 
 ## 15. Immediate next slice, not started
@@ -470,3 +470,48 @@ policy, exact descriptor-wide proof inventory, completeness relation, current
 parent ownership/fences, checkpoint evidence, replay/commit-uncertainty
 semantics, and whether child-job creation is separate. Nothing in c4b3b makes
 that decision or grants sequence-4 authority.
+
+## 16. Codex exact-head review record
+
+Claude Code, using the operator-configured model, implemented the frozen plan
+in commit `4d23beea67bb3efd6bf4f8a964a5b34a6ec7dd61`. Codex independently
+reviewed that exact implementation head and records **PASS** with no blocking
+finding.
+
+The review confirmed:
+
+- the verifier owns only the three frozen read semantics and invokes each at
+  most once, in order, with no provider query, spawn, write, retry, clock, or
+  external IO;
+- original terminal truth is admitted only with empty reconciliation history,
+  while reconciled terminal truth preserves the original `UNKNOWN` and binds
+  the complete canonically ordered history;
+- accepted and rejected proofs remain distinct, with an exact justified handle
+  only for accepted truth;
+- the proof content address transitively binds the complete c4a/c4b1/c4b2
+  scene and every c4b3a row, while constructor replay and the private
+  one-object capability reject direct construction, clone/copy/replacement,
+  serialization, cross-scene substitution, and reflective mutation; and
+- no predecessor source, persistence/repository/schema surface, runtime,
+  production, V2, trading behavior, or `data/` path changed.
+
+Independent local validation on Windows:
+
+- c4b3b focused/adversarial suite: `37 passed`;
+- complete c4a/c4b1/c4b2/c4b3a predecessor chain: `263 passed`;
+- Product Control/package/repository guards: `147 passed, 1 skipped`;
+- all `test_v3*.py`: `4694 passed, 10 skipped`;
+- V3 characterization with the four known POSIX-only collection modules
+  excluded: `15 passed, 7166 deselected`;
+- Agent fixture smoke: `5/5 PASS` (fixture evidence only, not production
+  trajectory proof);
+- CI focused set: `466 passed`; its two remaining Windows-only failures are
+  unchanged path-separator assertions in `tests/test_delegation.py`;
+- full repository run with the four known `fcntl` collection modules excluded:
+  `7149 passed, 15 skipped`, with 17 unchanged Windows-only failures from
+  POSIX path/`fcntl`, locale, or temp-path assumptions in untouched code; and
+- Ruff on every changed Python file, compile check, implementation diff check,
+  package/API/AST/import review, and predecessor source-digest guards: PASS.
+
+Required Linux PR checks `focused-tests`, `v3-characterization`, and
+`full-suite` remain the merge gate for the final branch head.
