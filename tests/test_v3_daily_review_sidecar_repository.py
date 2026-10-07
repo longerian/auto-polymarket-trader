@@ -2013,9 +2013,34 @@ def test_incident_routing_and_completeness_remain_later_requirements():
     # #238 and #260 stay recorded as later routing/completeness/
     # delivery requirements: the delivered modules expose no such
     # authority — no routing/fallback selector, no reconciler, no
-    # delivery manifest or publisher exists in their public names.
+    # delivery manifest or publisher exists in their public names. The
+    # one narrow exception is the Codex-frozen V3-04V3c4b3a
+    # provider-neutral reconciliation-truth surface
+    # (docs/architecture/2026-10-07-v3-04v3c4b3a-provider-neutral-spawn-
+    # reconciliation-plan.md):
+    # its exact repository method and error-text names are allowed
+    # below, and every other reconcile/completeness name — a batch or
+    # global reconciler, expected-vs-actual completeness, delivery —
+    # still rejects.
     import trader.persistence.sidecar_checkpoint as codec
     import trader.persistence.sidecar_repository as repository
+
+    allowed = {
+        "list_spawn_provider_reconciliations",
+        "append_spawn_provider_reconciliation",
+        "get_spawn_provider_reconciliation",
+        "_append_reconciliation_locked",
+        "_load_reconciliation_pair",
+        "_reconciliation_records",
+        "_read_reconciliation_row",
+        "_decode_reconciliation_row",
+        "_reconciliation_rows",
+        "_reconciliation_row",
+        "_SPAWN_PROVIDER_RECONCILIATION_APPEND_ERROR_TEXT",
+        "_SPAWN_PROVIDER_RECONCILIATION_READ_ERROR_TEXT",
+        "_SPAWN_PROVIDER_RECONCILIATION_INSERT_COLUMNS",
+        "reconciliation_alias",
+    }
 
     for module in (codec, repository):
         tree = ast.parse(
@@ -2042,10 +2067,12 @@ def test_incident_routing_and_completeness_remain_later_requirements():
             "publish",
             "complete",
         ):
-            assert not any(fragment in name.lower() for name in names), (
-                module.__name__,
-                fragment,
-            )
+            offenders = {
+                name
+                for name in names
+                if fragment in name.lower() and name not in allowed
+            }
+            assert not offenders, (module.__name__, fragment, offenders)
 
 
 # -- matrix 10/11: no expanded authority ------------------------------------------
@@ -2141,6 +2168,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_spawn_intent.py",
             "sidecar_spawn_attempt_request.py",
             "sidecar_spawn_provider_outcome.py",
+            "sidecar_spawn_provider_reconciliation.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")

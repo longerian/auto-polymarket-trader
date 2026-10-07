@@ -2254,6 +2254,7 @@ FULL_LEDGER = [
     (10, "daily-review-sidecar-prepare-manifests-v1"),
     (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
     (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+    (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
 ]
 V6_LEDGER = FULL_LEDGER[:6]
 V6_RECORDED_AT = NOW_JOBS + timedelta(minutes=2)
@@ -2776,7 +2777,7 @@ def test_v6_to_v7_migration_rolls_back_ddl_and_ledger_together(tmp_path):
 def test_fresh_initialization_and_exact_v7_reopen(tmp_path):
     path = tmp_path / "fresh-v7.db"
     with _open(tmp_path, "fresh-v7.db") as store:
-        assert V3_SCHEMA_VERSION == 12
+        assert V3_SCHEMA_VERSION == 13
         columns = {
             str(row[1])
             for row in store.conn.execute(
@@ -2859,7 +2860,7 @@ def test_v7_ledger_gapped_unknown_and_newer_histories_fail_closed(tmp_path):
         ),
         "newer": (
             "INSERT INTO v3_schema_migrations(version, name, applied_at) "
-            "VALUES (13, 'future', '2027-01-01T00:00:00Z')",
+            "VALUES (14, 'future', '2027-01-01T00:00:00Z')",
             "newer_schema",
         ),
     }
@@ -2929,7 +2930,7 @@ def test_concurrent_exact_v6_opens_leave_one_exact_v7_generation(tmp_path, monke
         )
         assert (
             conn.execute("SELECT COUNT(*) FROM v3_schema_migrations"
-            ).fetchone()[0] == 12
+            ).fetchone()[0] == 13
         )
     finally:
         conn.close()

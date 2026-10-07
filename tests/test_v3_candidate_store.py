@@ -223,7 +223,11 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
             (9, "daily-review-sidecar-checkpoints-v1"),
             (10, "daily-review-sidecar-prepare-manifests-v1"),
             (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
-            (V3_SCHEMA_VERSION, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+            (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+            (
+                V3_SCHEMA_VERSION,
+                "daily-review-sidecar-spawn-provider-reconciliations-v1",
+            ),
         ]
         assert store.path == path
 

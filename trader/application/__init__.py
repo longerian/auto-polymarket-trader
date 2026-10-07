@@ -250,6 +250,36 @@ persistence value handoffs (the provider-neutral binding, request,
 authorization, grant, and outcome values plus the closed unknown-reason
 vocabulary and schema constants) are re-exported from
 ``trader.persistence.sidecar_spawn_provider_outcome``.
+
+It also exposes the additive V3-04V3c4b3a provider-neutral one-unit
+spawn reconciliation truth boundary in
+``trader.application.sidecar_spawn_provider_reconciliation``: the
+authority-bearing one-object ``ReconcileSidecarSpawnOutcome`` request
+minted only by the module-private mint over one exact durable c4b2
+attempt/outcome pair, the narrow read-only
+``SidecarSpawnProviderReconciliationPort`` Protocol exposing exactly
+one immutable reconciliation binding (the sole supported
+``provider_idempotency_key_v1`` lookup contract) and one
+``reconcile`` call with no spawn or mutation method, the typed closed
+``SidecarSpawnProviderReconciliationEvidence``/
+``SidecarSpawnProviderReconciliationDecision`` contract, the typed
+``SidecarSpawnProviderReconciliationTimeout``/
+``SidecarSpawnProviderReconciliationCancelled`` signals, the fixed
+secret-safe ``SidecarSpawnProviderReconciliationCommitUnknown``
+unresolved-commit failure, the closed
+``SidecarSpawnProviderReconciliationDisposition``/
+``SidecarSpawnProviderReconciliationResult`` (which carries no
+effect-proof capability), and the one
+``SidecarSpawnProviderReconciliationService`` that strict-reads the
+exact c4b2 pair, returns an already-terminal original or an existing
+terminal observation with zero queries and zero writes, performs at
+most one provider query through the private one-use capability,
+normalizes every ambiguous provider event to one immutable ``UNKNOWN``
+observation, and appends at most once. The c4b3a persistence value
+handoffs (the reconciliation binding, lookup contract, canonical
+request, observation record, unknown-reason vocabulary, and schema
+constants) are re-exported from
+``trader.persistence.sidecar_spawn_provider_reconciliation``.
 """
 
 from trader.application.product_control_read import (
@@ -428,6 +458,19 @@ from trader.application.sidecar_spawn_provider_outcome import (
     SidecarSpawnProviderPort,
     SidecarSpawnProviderTimeout,
 )
+from trader.application.sidecar_spawn_provider_reconciliation import (
+    ReconcileSidecarSpawnOutcome,
+    SidecarSpawnProviderReconciliationCancelled,
+    SidecarSpawnProviderReconciliationCommitUnknown,
+    SidecarSpawnProviderReconciliationDecision,
+    SidecarSpawnProviderReconciliationDisposition,
+    SidecarSpawnProviderReconciliationEvidence,
+    SidecarSpawnProviderReconciliationPersistencePort,
+    SidecarSpawnProviderReconciliationPort,
+    SidecarSpawnProviderReconciliationResult,
+    SidecarSpawnProviderReconciliationService,
+    SidecarSpawnProviderReconciliationTimeout,
+)
 from trader.persistence.sidecar_spawn_attempt_request import (
     SIDECAR_SPAWN_ATTEMPT_ID_PREFIX,
     SIDECAR_SPAWN_ATTEMPT_ID_SCHEMA,
@@ -452,6 +495,18 @@ from trader.persistence.sidecar_spawn_provider_outcome import (
     SidecarSpawnProviderRequest,
     SidecarSpawnUnknownReason,
     build_sidecar_spawn_provider_binding,
+)
+from trader.persistence.sidecar_spawn_provider_reconciliation import (
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_BINDING_FINGERPRINT_SCHEMA,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_SCHEMA,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_SCHEMA_VERSION,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REQUEST_SCHEMA,
+    SidecarSpawnProviderReconciliationBinding,
+    SidecarSpawnProviderReconciliationLookupContract,
+    SidecarSpawnProviderReconciliationObservationRecord,
+    SidecarSpawnProviderReconciliationUnknownReason,
+    build_sidecar_spawn_provider_reconciliation_binding,
 )
 
 __all__ = [
@@ -508,6 +563,11 @@ __all__ = [
     "SIDECAR_SPAWN_PROVIDER_IDEMPOTENCY_KEY_SCHEMA",
     "SIDECAR_SPAWN_PROVIDER_OUTCOME_SCHEMA",
     "SIDECAR_SPAWN_PROVIDER_OUTCOME_STATES",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_BINDING_FINGERPRINT_SCHEMA",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_SCHEMA",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_SCHEMA_VERSION",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REQUEST_SCHEMA",
     "SIDECAR_SPAWN_PROVIDER_REQUEST_SCHEMA",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
@@ -531,6 +591,7 @@ __all__ = [
     "GetJobResponse",
     "IssueSidecarNextIntentRequest",
     "IssueSidecarSpawnIntentRequest",
+    "ReconcileSidecarSpawnOutcome",
     "JobRead",
     "ListAgentActivityRequest",
     "ListAgentActivityResponse",
@@ -617,6 +678,20 @@ __all__ = [
     "SidecarSpawnProviderOutcomeRecord",
     "SidecarSpawnProviderPersistencePort",
     "SidecarSpawnProviderPort",
+    "SidecarSpawnProviderReconciliationBinding",
+    "SidecarSpawnProviderReconciliationCancelled",
+    "SidecarSpawnProviderReconciliationCommitUnknown",
+    "SidecarSpawnProviderReconciliationDecision",
+    "SidecarSpawnProviderReconciliationDisposition",
+    "SidecarSpawnProviderReconciliationEvidence",
+    "SidecarSpawnProviderReconciliationLookupContract",
+    "SidecarSpawnProviderReconciliationObservationRecord",
+    "SidecarSpawnProviderReconciliationPersistencePort",
+    "SidecarSpawnProviderReconciliationPort",
+    "SidecarSpawnProviderReconciliationResult",
+    "SidecarSpawnProviderReconciliationService",
+    "SidecarSpawnProviderReconciliationTimeout",
+    "SidecarSpawnProviderReconciliationUnknownReason",
     "SidecarSpawnProviderRequest",
     "SidecarSpawnProviderTimeout",
     "SidecarSpawnUnknownReason",
@@ -625,5 +700,6 @@ __all__ = [
     "VerifySidecarPrepareEffectRequest",
     "assemble_sidecar_prepare_manifest",
     "build_sidecar_spawn_provider_binding",
+    "build_sidecar_spawn_provider_reconciliation_binding",
     "produce_daily_review_prepare_facts",
 ]
