@@ -15,7 +15,14 @@ every injected store failure and commit uncertainty, the canonical
 strict codec under every hostile shape, the one-object command/request/
 query capability defenses, secret-safe fixed errors and reprs, and the
 closed source/import/API surface — including byte-for-byte predecessor
-source identity. Only hermetic in-memory fake ports run here; no real
+source identity. The review-round-1 regressions additionally prove
+that structurally injected history (drifted binding, wrong shape,
+over-bound, constructor-invalid, duplicate, out-of-order, or
+conflictingly terminal) fails closed on zero queries, that one minted
+request object grants exactly one provider query across its whole
+lifetime, and that every non-terminal-original result carries the
+exact request of its observation. Only hermetic in-memory fake ports
+run here; no real
 provider, network, process, credential, filesystem-under-test, Agent,
 backend, runtime, spawn call, V2, or production surface is touched, no
 effect-proof capability exists, and exactly-once external effects are
@@ -1110,6 +1117,292 @@ def test_structurally_injected_terminal_history_rejects(tmp_path):
                 pair.outcome_record,
             )
         assert port.calls == 0
+
+
+class _FixedHistoryRepository(_CountingRepository):
+    """Test-only port wrapper returning one fixed history value."""
+
+    def __init__(self, repository, history_value) -> None:
+        super().__init__(repository)
+        self._history_value = history_value
+
+    def list_spawn_provider_reconciliations(self, authorization_id):
+        self.list_calls += 1
+        return self._history_value
+
+
+def _canonical_history_record(
+    pair,
+    *,
+    state: str,
+    provider_observed_at,
+    external_handle=None,
+):
+    """One constructor-valid observation record over the canonical
+    request of the exact genuine pair."""
+
+    request = build_sidecar_spawn_provider_reconciliation_request(
+        binding=RECONCILIATION_BINDING,
+        attempt_record=pair.attempt_record,
+        outcome_record=pair.outcome_record,
+    )
+    observation = build_sidecar_spawn_provider_reconciliation_observation(
+        request=request,
+        state=state,
+        provider_observed_at=provider_observed_at,
+        unknown_reason=(
+            None
+            if state != "unknown"
+            else (
+                SidecarSpawnProviderReconciliationUnknownReason
+                .PROVIDER_UNKNOWN
+            )
+        ),
+        external_handle=external_handle,
+    )
+    return SidecarSpawnProviderReconciliationObservationRecord(
+        observation=observation,
+        recorded_at=provider_observed_at + timedelta(seconds=1),
+    )
+
+
+def test_review_nonterminal_drifted_history_grants_no_query(tmp_path):
+    # Review round 1, finding 1 (the reviewer's exact repro): a genuine
+    # UNKNOWN record rebuilt around a foreign reconciliation binding and
+    # returned by a structurally injected port is never trusted as this
+    # scene's history — the service fails closed before any provider
+    # query instead of querying and persisting a terminal observation
+    # beside it.
+    with _original_unknown_scene(tmp_path, "review-drift.db") as pair:
+        drifted_request = (
+            build_sidecar_spawn_provider_reconciliation_request(
+                binding=OTHER_RECONCILIATION_BINDING,
+                attempt_record=pair.attempt_record,
+                outcome_record=pair.outcome_record,
+            )
+        )
+        drifted_unknown = (
+            build_sidecar_spawn_provider_reconciliation_observation(
+                request=drifted_request,
+                state="unknown",
+                unknown_reason=(
+                    SidecarSpawnProviderReconciliationUnknownReason
+                    .PROVIDER_UNKNOWN
+                ),
+                provider_observed_at=datetime.now(UTC),
+            )
+        )
+        drifted_record = (
+            SidecarSpawnProviderReconciliationObservationRecord(
+                observation=drifted_unknown,
+                recorded_at=datetime.now(UTC),
+            )
+        )
+        port = _FakeReconciliationPort(_evidence_accepted)
+        repository = _FixedHistoryRepository(
+            pair.scene.repository, (drifted_record,)
+        )
+        with pytest.raises(SidecarSpawnProviderReconciliationConflict):
+            _reconcile(
+                port, repository, pair.attempt_record, pair.outcome_record
+            )
+        assert port.calls == 0
+        assert repository.append_calls == 0
+        assert pair.scene.repository.list_spawn_provider_reconciliations(
+            pair.attempt_record.authorization.authorization_id
+        ) == ()
+
+
+@pytest.mark.parametrize(
+    ("label", "expected"),
+    [
+        ("not-a-tuple", SidecarSpawnProviderReconciliationCorruption),
+        ("over-bound", SidecarSpawnProviderReconciliationCorruption),
+        ("wrong-class", SidecarSpawnProviderReconciliationCorruption),
+        ("constructor-invalid", SidecarSpawnProviderReconciliationCorruption),
+        ("duplicate-ids", SidecarSpawnProviderReconciliationCorruption),
+        ("out-of-order", SidecarSpawnProviderReconciliationCorruption),
+        ("two-terminals", SidecarSpawnProviderReconciliationConflict),
+    ],
+)
+def test_review_injected_history_shapes_fail_closed_before_any_query(
+    tmp_path, label, expected
+):
+    # Review round 1, finding 1: the whole injected history value is
+    # validated before anything is adopted or queried — the exact tuple
+    # within the frozen bound, every record exact-class and
+    # constructor-valid, every embedded request exactly the derived
+    # canonical request binding the durable pair, canonical strict
+    # ordering, unique ids, and at most one terminal observation.
+    with _original_unknown_scene(tmp_path, f"review-{label}.db") as pair:
+        base = datetime.now(UTC)
+        early = _canonical_history_record(
+            pair, state="unknown", provider_observed_at=base
+        )
+        later = _canonical_history_record(
+            pair,
+            state="unknown",
+            provider_observed_at=base + timedelta(seconds=1),
+        )
+        invalid = _canonical_history_record(
+            pair, state="unknown", provider_observed_at=base
+        )
+        object.__setattr__(
+            invalid,
+            "recorded_at",
+            invalid.observation.provider_observed_at
+            - timedelta(microseconds=1),
+        )
+        terminal_a = _canonical_history_record(
+            pair,
+            state="accepted",
+            provider_observed_at=base,
+            external_handle="terminal-a",
+        )
+        terminal_b = _canonical_history_record(
+            pair,
+            state="accepted",
+            provider_observed_at=base + timedelta(seconds=1),
+            external_handle="terminal-b",
+        )
+        values = {
+            "not-a-tuple": [early],
+            "over-bound": (early,) * (
+                SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY + 1
+            ),
+            "wrong-class": (SimpleNamespace(observation=None),),
+            "constructor-invalid": (invalid,),
+            "duplicate-ids": (early, early),
+            "out-of-order": (later, early),
+            "two-terminals": (terminal_a, terminal_b),
+        }
+        port = _FakeReconciliationPort(_evidence_accepted)
+        repository = _FixedHistoryRepository(
+            pair.scene.repository, values[label]
+        )
+        with pytest.raises(expected):
+            _reconcile(
+                port, repository, pair.attempt_record, pair.outcome_record
+            )
+        assert port.calls == 0, label
+        assert repository.append_calls == 0, label
+        assert pair.scene.repository.list_spawn_provider_reconciliations(
+            pair.attempt_record.authorization.authorization_id
+        ) == (), label
+
+
+def test_review_same_minted_request_grants_exactly_one_query(tmp_path):
+    # Review round 1, finding 2: the request's query authorization is
+    # consumed at service entry, so the exact same minted object can
+    # never perform a second provider query; a fresh invocation must
+    # mint a fresh request over the same durable pair.
+    with _original_unknown_scene(tmp_path, "review-reuse.db") as pair:
+        repository = _CountingRepository(pair.scene.repository)
+        port = _FakeReconciliationPort(_evidence_unknown)
+        service = SidecarSpawnProviderReconciliationService(repository, port)
+        request = _mint(pair.attempt_record, pair.outcome_record)
+        first = service.reconcile_one(request)
+        assert port.calls == 1
+        assert first.observation.observation.state == "unknown"
+        reads_after_first = (
+            repository.get_attempt_calls,
+            repository.get_outcome_calls,
+            repository.list_calls,
+        )
+        with pytest.raises(ValueError) as excinfo:
+            service.reconcile_one(request)
+        assert "already consumed" in str(excinfo.value)
+        assert excinfo.value.__cause__ is None
+        # The reuse rejects at entry: no second store read of any kind.
+        assert port.calls == 1
+        assert (
+            repository.get_attempt_calls,
+            repository.get_outcome_calls,
+            repository.list_calls,
+        ) == reads_after_first
+        assert repository.append_calls == 1
+        # A fresh mint over the same durable pair is a fresh bounded
+        # invocation and may query exactly once more.
+        second = service.reconcile_one(
+            _mint(pair.attempt_record, pair.outcome_record)
+        )
+        assert port.calls == 2
+        assert second.observation.observation.state == "unknown"
+        assert second.observation != first.observation
+
+
+def test_review_result_requires_the_exact_observation_request(tmp_path):
+    # Review round 1, finding 3: every non-terminal-original result
+    # carries the exact request of its observation — never None and
+    # never a pair-compatible different request.
+    with _original_unknown_scene(tmp_path, "review-matrix.db") as pair:
+        appended = _reconcile(
+            _FakeReconciliationPort(_evidence_accepted),
+            pair.scene.repository,
+            pair.attempt_record,
+            pair.outcome_record,
+        )
+        record = appended.observation
+        with pytest.raises(ValueError):
+            SidecarSpawnProviderReconciliationResult(
+                attempt_record=pair.attempt_record,
+                outcome_record=pair.outcome_record,
+                disposition=(
+                    SidecarSpawnProviderReconciliationDisposition.APPENDED
+                ),
+                observation=record,
+                request=None,
+            )
+        drifted = build_sidecar_spawn_provider_reconciliation_request(
+            binding=OTHER_RECONCILIATION_BINDING,
+            attempt_record=pair.attempt_record,
+            outcome_record=pair.outcome_record,
+        )
+        with pytest.raises(ValueError):
+            SidecarSpawnProviderReconciliationResult(
+                attempt_record=pair.attempt_record,
+                outcome_record=pair.outcome_record,
+                disposition=(
+                    SidecarSpawnProviderReconciliationDisposition.APPENDED
+                ),
+                observation=record,
+                request=drifted,
+            )
+        terminal = _reconcile(
+            _FakeReconciliationPort(_evidence_accepted),
+            pair.scene.repository,
+            pair.attempt_record,
+            pair.outcome_record,
+        )
+        assert (
+            terminal.disposition
+            is (
+                SidecarSpawnProviderReconciliationDisposition
+                .TERMINAL_RECONCILED
+            )
+        )
+        with pytest.raises(ValueError):
+            SidecarSpawnProviderReconciliationResult(
+                attempt_record=pair.attempt_record,
+                outcome_record=pair.outcome_record,
+                disposition=(
+                    SidecarSpawnProviderReconciliationDisposition
+                    .TERMINAL_RECONCILED
+                ),
+                observation=terminal.observation,
+                request=None,
+            )
+        # The exact request value constructs for every disposition.
+        rebuilt = SidecarSpawnProviderReconciliationResult(
+            attempt_record=pair.attempt_record,
+            outcome_record=pair.outcome_record,
+            disposition=(
+                SidecarSpawnProviderReconciliationDisposition.APPENDED
+            ),
+            observation=record,
+            request=record.observation.request,
+        )
+        assert rebuilt == appended
 
 
 class _ThrowingBindingPort:

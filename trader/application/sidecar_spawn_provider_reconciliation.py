@@ -43,18 +43,26 @@ service again; this module defines no schedule, retry policy, backoff,
 or automatic loop.
 
 The genuine predecessors are consumed, never reconstructed: the
-authority-bearing :class:`ReconcileSidecarSpawnOutcome` request is
-minted only by the module-private mint over one exact
+authority-bearing one-use :class:`ReconcileSidecarSpawnOutcome` request
+is minted only by the module-private mint over one exact
 :class:`SidecarSpawnProviderAttemptRecord` and one exact
 :class:`SidecarSpawnProviderOutcomeRecord` pair whose complete bindings
 reconstruct against each other, and the service independently
 strict-reads both from the injected persistence port and requires exact
-equality. The caller cannot supply or override a provider id, lookup
+equality. The service consumes the request's one query authorization at
+entry, so the same minted object can never perform a second bounded
+invocation. The caller cannot supply or override a provider id, lookup
 key, request, occurrence, unit, handle, outcome, or evidence binding:
 the canonical reconciliation request is derived entirely from the
 durable pair and the frozen injected reconciliation binding, and the
 sole lookup value is the already-frozen c4b2 provider idempotency key
-under the fixed ``provider_idempotency_key_v1`` lookup contract.
+under the fixed ``provider_idempotency_key_v1`` lookup contract. The
+injected history is never trusted by shape alone: before any query, the
+whole returned value must be the exact strictly-ordered bounded tuple
+of constructor-valid observations whose every embedded request is
+exactly the derived canonical request binding the durable pair, with
+unique ids and at most one terminal observation — malformed,
+mismatched, or conflicting history fails closed on zero queries.
 
 The result carries no effect-proof capability: it cannot be consumed by
 sequence-4 or any other phase transition, and the immediate c4b3b
@@ -83,6 +91,7 @@ from typing import NoReturn, Protocol
 
 from trader.persistence.errors import (
     SidecarSpawnProviderReconciliationConflict,
+    SidecarSpawnProviderReconciliationCorruption,
     SidecarSpawnProviderReconciliationRejection,
     SidecarStoreError,
 )
@@ -93,6 +102,7 @@ from trader.persistence.sidecar_spawn_provider_outcome import (
 )
 from trader.persistence.sidecar_spawn_provider_reconciliation import (
     SIDECAR_SPAWN_PROVIDER_RECONCILIATION_ACCEPTED_STATE,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY,
     SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REJECTED_STATE,
     SIDECAR_SPAWN_PROVIDER_RECONCILIATION_UNKNOWN_STATE,
     SidecarSpawnProviderReconciliationBinding,
@@ -120,8 +130,21 @@ _UNPROVEN_BINDING_TEXT = (
 )
 
 _UNPROVEN_HISTORY_TEXT = (
-    "the read reconciliation observation does not bind the derived "
-    "canonical reconciliation request; nothing is returned"
+    "the read reconciliation observation history does not carry the "
+    "exact canonical reconciliation request of this scene; nothing is "
+    "returned and no provider query is attempted"
+)
+
+_HISTORY_MALFORMED_TEXT = (
+    "the read reconciliation observation history is not the exact "
+    "strictly-ordered bounded tuple of constructor-valid observations "
+    "binding this exact durable pair; no provider query is attempted"
+)
+
+_HISTORY_TERMINAL_CONFLICT_TEXT = (
+    "the read reconciliation observation history carries more than one "
+    "terminal observation; conflicting terminal truth is never adopted, "
+    "weakened, or re-decided"
 )
 
 _UNPROVEN_APPEND_RETURN_TEXT = (
@@ -138,6 +161,13 @@ _NOT_GENUINE_BINDING_TEXT = (
 _NOT_GENUINE_REQUEST_TEXT = (
     "reconcile_one requires an exact minted ReconcileSidecarSpawnOutcome "
     "carrying one genuine durable c4b2 provider attempt/outcome pair"
+)
+
+_REQUEST_REUSED_TEXT = (
+    "the one query authorization of this sidecar spawn-provider "
+    "reconciliation request was already consumed; one minted request "
+    "grants exactly one bounded invocation, and a fresh invocation must "
+    "mint a fresh request over the same durable pair"
 )
 
 
@@ -373,16 +403,18 @@ class SidecarSpawnProviderReconciliationResult:
     Carries only the exact durable c4b2 pair, the closed disposition,
     the original terminal outcome (exactly for ``terminal_original``),
     the appended or replayed or already-terminal observation (for every
-    other disposition), and the canonical reconciliation request when
-    one was needed. It carries **no effect-proof capability**: it
-    cannot be consumed by sequence-4 or any other phase transition, and
-    the c4b3b proof slice must independently strict-read the durable
-    scene instead of trusting it. Construction revalidates the complete
-    result matrix and every nested canonical invariant — the pair, the
-    pair binding, the observation's own request binding, and the
-    disposition/terminal/request pairing — so a reflectively mutated or
-    forged result fails closed at construction or revalidation. The
-    fixed ``repr`` carries no value-bearing text.
+    other disposition), and the exact canonical reconciliation request
+    of that observation (mandatory for every non-``terminal_original``
+    disposition and never a pair-compatible different request). It
+    carries **no effect-proof capability**: it cannot be consumed by
+    sequence-4 or any other phase transition, and the c4b3b proof slice
+    must independently strict-read the durable scene instead of trusting
+    it. Construction revalidates the complete result matrix and every
+    nested canonical invariant — the pair, the pair binding, the
+    observation's own request binding, the exact request identity of the
+    observation, and the disposition/terminal/request pairing — so a
+    reflectively mutated or forged result fails closed at construction
+    or revalidation. The fixed ``repr`` carries no value-bearing text.
     """
 
     attempt_record: SidecarSpawnProviderAttemptRecord
@@ -472,24 +504,27 @@ class SidecarSpawnProviderReconciliationResult:
             _reject(
                 "the carried observation must bind the exact result pair"
             )
-        if self.request is not None:
-            if type(self.request) is not (
-                SidecarSpawnProviderReconciliationRequest
-            ):
-                _reject(
-                    "request must be a "
-                    "SidecarSpawnProviderReconciliationRequest"
-                )
-            SidecarSpawnProviderReconciliationRequest.__post_init__(
-                self.request
+        if type(self.request) is not (
+            SidecarSpawnProviderReconciliationRequest
+        ):
+            _reject(
+                "an appended, replayed, or terminal-reconciled result "
+                "must carry the exact canonical reconciliation request"
             )
-            if not sidecar_spawn_provider_reconciliation_request_binds_pair(
-                self.request, self.attempt_record, self.outcome_record
-            ):
-                _reject(
-                    "the canonical reconciliation request must bind the "
-                    "exact result pair"
-                )
+        SidecarSpawnProviderReconciliationRequest.__post_init__(self.request)
+        if not sidecar_spawn_provider_reconciliation_request_binds_pair(
+            self.request, self.attempt_record, self.outcome_record
+        ):
+            _reject(
+                "the canonical reconciliation request must bind the "
+                "exact result pair"
+            )
+        if self.request != self.observation.observation.request:
+            _reject(
+                "the canonical reconciliation request must be the exact "
+                "request of the carried observation; a pair-compatible "
+                "different request never substitutes"
+            )
         if (
             self.disposition
             is SidecarSpawnProviderReconciliationDisposition.TERMINAL_RECONCILED
@@ -547,26 +582,34 @@ _REQUEST_NOT_SERIALIZABLE_TEXT = (
 
 
 class _RequestCapability:
-    """Module-private one-object capability of one minted request.
+    """Module-private one-object one-use capability of one minted
+    request.
 
     Created only by the mint's token, and bound — exactly once, at the
     genuine construction — to the one original request object it
     authorizes: the first ``_bind_request`` claim wins, rebinding to
     any other object rejects with the one fixed secret-safe bind text,
     and validation later proves object identity through
-    ``is_bound_to``. Because the binding is identity, not any copied
-    value, an exact-class clone that copies every slot — this
-    capability included — still fails validation. Immutable,
+    ``is_bound_to``. The single ``_consume`` proves that same identity
+    and flips its one-use marker — every second consume rejects with
+    the one fixed secret-safe reuse text — so the one minted request
+    object grants exactly one bounded invocation no matter how many
+    times it is handed back to the service; a fresh invocation must
+    mint a fresh request over the same durable pair. Because the
+    binding is identity, not any copied value, an exact-class clone
+    that copies every slot — this capability included — still fails
+    validation. Immutable under ordinary supported Python operations,
     non-serializable, never rendered; like every authority boundary
     here not a sandbox against reflection.
     """
 
-    __slots__ = ("_request",)
+    __slots__ = ("_request", "_consumed")
 
     def __init__(self, token: _RequestMintToken) -> None:
         if token is not _REQUEST_MINT_TOKEN:
             _reject(_REQUEST_DIRECT_TEXT)
         object.__setattr__(self, "_request", None)
+        object.__setattr__(self, "_consumed", False)
 
     def _bind_request(self, request: object) -> None:
         """Claim this capability for exactly one genuine request."""
@@ -576,6 +619,20 @@ class _RequestCapability:
             object.__setattr__(self, "_request", request)
         elif bound is not request:
             _reject(_REQUEST_CAPABILITY_BIND_TEXT)
+
+    def _consume(self, request: object) -> None:
+        """Consume the one query authorization of exactly this object.
+
+        Requires the exact bound request object — never an equal value
+        — and rejects every reuse with the one fixed secret-safe reuse
+        text.
+        """
+
+        if self._consumed:
+            _reject(_REQUEST_REUSED_TEXT)
+        if self._request is not request:
+            _reject(_REQUEST_CAPABILITY_BIND_TEXT)
+        object.__setattr__(self, "_consumed", True)
 
     def is_bound_to(self, request: object) -> bool:
         """Whether this capability authorizes exactly this object."""
@@ -601,16 +658,19 @@ class ReconcileSidecarSpawnOutcome:
     :class:`SidecarSpawnProviderAttemptRecord` and
     :class:`SidecarSpawnProviderOutcomeRecord` pair whose complete
     bindings reconstruct against each other. Construction requires the
-    module-private token; the module-private one-object capability is
-    created and bound — exactly once — to this original request, so an
-    exact-class clone with every slot copied, a reused or copied
-    capability, a direct construction, a subclass, a shallow or deep
-    copy, a pickle, a mapping/tuple/duck substitution, and a
+    module-private token; the module-private one-object one-use
+    capability is created and bound — exactly once — to this original
+    request, so an exact-class clone with every slot copied, a reused
+    or copied capability, a direct construction, a subclass, a shallow
+    or deep copy, a pickle, a mapping/tuple/duck substitution, and a
     reflectively mutated nested record all reject at the service entry
     or the capability revalidation, before any provider query. The
-    carried records remain pure copyable durable data; only this exact
-    object carries query authority, and only for the one bounded
-    service invocation that consumes it.
+    service consumes the one query authorization at entry — before any
+    store read or provider query — so the same minted object can never
+    perform a second query; a fresh invocation must mint a fresh
+    request over the same durable pair. The carried records remain
+    pure copyable durable data; only this exact object carries query
+    authority, and exactly once.
     """
 
     __slots__ = ("_attempt_record", "_outcome_record", "_seal", "_capability")
@@ -665,6 +725,21 @@ class ReconcileSidecarSpawnOutcome:
                 self._attempt_record, self._outcome_record
             )
         )
+
+    def _consume_query_authorization(self) -> None:
+        """Consume the one query authorization; reuse rejects.
+
+        The service's entry consume: proves this exact object is still
+        the capability's sealed bound original and then consumes the
+        capability's one-use marker, so the same minted request object
+        can never perform a second bounded invocation — every reuse
+        rejects here, before any store read, history read, or provider
+        query, with the fixed secret-safe reuse text.
+        """
+
+        if not self.is_bound_original():
+            raise TypeError(_NOT_GENUINE_REQUEST_TEXT) from None
+        self._capability._consume(self)
 
     def __setattr__(self, name: str, value: object) -> NoReturn:
         _reject(
@@ -863,6 +938,93 @@ def _consume_spawn_provider_reconciliation_query(
 # -- the one bounded application service ---------------------------------------------
 
 
+def _validated_history(
+    history: object,
+    *,
+    canonical_request: SidecarSpawnProviderReconciliationRequest,
+    attempt_record: SidecarSpawnProviderAttemptRecord,
+    outcome_record: SidecarSpawnProviderOutcomeRecord,
+) -> tuple[
+    SidecarSpawnProviderReconciliationObservationRecord | None,
+    set[str],
+]:
+    """Strictly validate the whole injected history; fail closed.
+
+    The persistence-port return is never trusted by shape alone: it
+    must be the exact tuple within the frozen maximum history-row
+    bound; every record must be the exact record class and re-prove
+    its own complete constructor; every embedded request must bind the
+    exact durable c4b2 pair and be exactly the derived canonical
+    request — so a genuine-looking record rebuilt around a foreign
+    reconciliation binding rejects; the records must appear in the
+    canonical strict ``(provider_observed_at, observation_id)`` order
+    with no duplicate ids; and at most one terminal observation may
+    exist. Malformed, mismatched, or conflicting history raises the
+    typed fixed-text corruption or conflict here, before any provider
+    query is attempted. Returns the single terminal record (or
+    ``None``) and the set of seen observation ids.
+    """
+
+    if type(history) is not tuple:
+        raise SidecarSpawnProviderReconciliationCorruption(
+            _HISTORY_MALFORMED_TEXT
+        ) from None
+    if len(history) > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY:
+        raise SidecarSpawnProviderReconciliationCorruption(
+            _HISTORY_MALFORMED_TEXT
+        ) from None
+    terminal = None
+    seen_observation_ids: set[str] = set()
+    previous_key: tuple | None = None
+    for record in history:
+        if type(record) is not (
+            SidecarSpawnProviderReconciliationObservationRecord
+        ):
+            raise SidecarSpawnProviderReconciliationCorruption(
+                _HISTORY_MALFORMED_TEXT
+            ) from None
+        try:
+            SidecarSpawnProviderReconciliationObservationRecord.__post_init__(
+                record
+            )
+        except Exception:
+            raise SidecarSpawnProviderReconciliationCorruption(
+                _HISTORY_MALFORMED_TEXT
+            ) from None
+        if record.observation.request != canonical_request:
+            raise SidecarSpawnProviderReconciliationConflict(
+                _UNPROVEN_HISTORY_TEXT
+            ) from None
+        if not sidecar_spawn_provider_reconciliation_request_binds_pair(
+            record.observation.request, attempt_record, outcome_record
+        ):
+            raise SidecarSpawnProviderReconciliationCorruption(
+                _HISTORY_MALFORMED_TEXT
+            ) from None
+        observation_id = record.observation.observation_id
+        if observation_id in seen_observation_ids:
+            raise SidecarSpawnProviderReconciliationCorruption(
+                _HISTORY_MALFORMED_TEXT
+            ) from None
+        seen_observation_ids.add(observation_id)
+        key = (record.observation.provider_observed_at, observation_id)
+        if previous_key is not None and key <= previous_key:
+            raise SidecarSpawnProviderReconciliationCorruption(
+                _HISTORY_MALFORMED_TEXT
+            ) from None
+        previous_key = key
+        if (
+            record.observation.state
+            != SIDECAR_SPAWN_PROVIDER_RECONCILIATION_UNKNOWN_STATE
+        ):
+            if terminal is not None:
+                raise SidecarSpawnProviderReconciliationConflict(
+                    _HISTORY_TERMINAL_CONFLICT_TEXT
+                ) from None
+            terminal = record
+    return terminal, seen_observation_ids
+
+
 class SidecarSpawnProviderReconciliationService:
     """The one application provider-neutral one-unit reconciliation
     service.
@@ -870,20 +1032,27 @@ class SidecarSpawnProviderReconciliationService:
     Constructed over one injected
     :class:`SidecarSpawnProviderReconciliationPersistencePort` and one
     injected :class:`SidecarSpawnProviderReconciliationPort`. One
-    ``reconcile_one`` invocation performs the exact bounded flow:
+    ``reconcile_one`` invocation performs the exact bounded flow: the
+    one-use entry consume of the request's query authorization,
     request and pair revalidation, the one strict c4b2 attempt
     equality read, the one strict c4b2 outcome equality read, the
     injected binding validation without external IO, the
     ``terminal_original`` return for an already-terminal original with
-    zero queries and zero writes, the one strict bounded history read
-    with the ``terminal_reconciled`` return for an existing exact
-    terminal observation, the deterministic canonical request
-    derivation and independent revalidation, exactly one
-    ``port.reconcile`` call only through the private one-use query
-    capability, the fixed fail-closed evidence normalization, at most
-    one observation append, and at most one observation resolution
-    read. There is no loop, recursion, sleep, backoff, retry, second
-    query, second append, spawn call, or external mutation.
+    zero queries and zero writes, the canonical request derivation and
+    independent revalidation, the one strict bounded history read
+    validated as a whole — exact tuple within the frozen bound, every
+    record exact-class and constructor-valid, every embedded request
+    exactly the derived canonical request binding the durable pair,
+    canonical strict ordering, no duplicate ids, and at most one
+    terminal observation, with every malformed, mismatched, or
+    conflicting history failing closed on zero queries — the
+    ``terminal_reconciled`` return for an existing exact terminal
+    observation, exactly one ``port.reconcile`` call only through the
+    private one-use query capability, the fixed fail-closed evidence
+    normalization, at most one observation append, and at most one
+    observation resolution read. There is no loop, recursion, sleep,
+    backoff, retry, second query, second append, spawn call, or
+    external mutation.
     """
 
     def __init__(
@@ -929,8 +1098,12 @@ class SidecarSpawnProviderReconciliationService:
         outcome."""
         if type(request) is not ReconcileSidecarSpawnOutcome:
             raise TypeError(_NOT_GENUINE_REQUEST_TEXT) from None
-        if not request.is_bound_original():
-            raise TypeError(_NOT_GENUINE_REQUEST_TEXT) from None
+        # The one query authorization is consumed at entry — before any
+        # store read, history read, or provider query — so the same
+        # minted request object can never perform a second bounded
+        # invocation; a fresh invocation must mint a fresh request over
+        # the same durable pair.
+        request._consume_query_authorization()
         attempt_record = request.attempt_record
         outcome_record = request.outcome_record
         SidecarSpawnProviderAttemptRecord.__post_init__(attempt_record)
@@ -988,23 +1161,10 @@ class SidecarSpawnProviderReconciliationService:
                 observation=None,
                 request=None,
             )
-        # Step 5: the one strict bounded history read. An existing
-        # terminal observation is terminal reconciliation truth — zero
-        # queries, zero writes.
-        history = self._port.list_spawn_provider_reconciliations(
-            attempt_record.authorization.authorization_id
-        )
-        terminal = next(
-            (
-                record
-                for record in history
-                if record.observation.state
-                != SIDECAR_SPAWN_PROVIDER_RECONCILIATION_UNKNOWN_STATE
-            ),
-            None,
-        )
-        # Step 7: derive and independently revalidate the canonical
-        # request from the durable pair and the frozen binding.
+        # Step 7 first: derive and independently revalidate the canonical
+        # request from the durable pair and the frozen binding before any
+        # history is adopted, because the history is validated against
+        # this exact canonical value.
         canonical_request = (
             build_sidecar_spawn_provider_reconciliation_request(
                 binding=self._binding,
@@ -1012,11 +1172,24 @@ class SidecarSpawnProviderReconciliationService:
                 outcome_record=durable_outcome,
             )
         )
+        # Step 5-6: the one strict bounded history read, validated as a
+        # whole before anything is adopted: the exact tuple within the
+        # frozen bound, every record exact-class and constructor-valid,
+        # every embedded request exactly the derived canonical request
+        # binding the durable pair, canonical strict ordering, no
+        # duplicate ids, and at most one terminal observation. Malformed,
+        # mismatched, or conflicting history fails closed with zero
+        # queries. An existing terminal observation is terminal
+        # reconciliation truth — zero queries, zero writes.
+        terminal, seen_observation_ids = _validated_history(
+            self._port.list_spawn_provider_reconciliations(
+                attempt_record.authorization.authorization_id
+            ),
+            canonical_request=canonical_request,
+            attempt_record=durable_attempt,
+            outcome_record=durable_outcome,
+        )
         if terminal is not None:
-            if terminal.observation.request != canonical_request:
-                raise SidecarSpawnProviderReconciliationConflict(
-                    _UNPROVEN_HISTORY_TEXT
-                ) from None
             return self._result(
                 attempt_record=attempt_record,
                 outcome_record=outcome_record,
@@ -1028,9 +1201,6 @@ class SidecarSpawnProviderReconciliationService:
                 observation=terminal,
                 request=canonical_request,
             )
-        seen_observation_ids = {
-            record.observation.observation_id for record in history
-        }
         # Steps 8-9: exactly one provider query through the private
         # one-use capability, then fixed fail-closed normalization.
         observation = self._query_provider(canonical_request)
