@@ -253,6 +253,7 @@ FULL_LEDGER = [
     (10, "daily-review-sidecar-prepare-manifests-v1"),
     (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
     (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+    (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
 ]
 
 
@@ -1039,7 +1040,7 @@ def test_capture_causes_no_logical_mutation_schema_or_ledger_change(tmp_path):
 
     assert dump() == before
     assert sorted(item.name for item in tmp_path.iterdir()) == files_before
-    assert V3_SCHEMA_VERSION == 12
+    assert V3_SCHEMA_VERSION == 13
     ledger = [
         (row[0], row[1])
         for row in store.conn.execute(
@@ -1765,7 +1766,7 @@ def _corrupt_ledger_newer(scene: SimpleNamespace) -> None:
     _sql(
         scene.path,
         "INSERT INTO v3_schema_migrations (version, name, applied_at) "
-        "VALUES (13, 'future-v13', '2026-09-17T00:00:00Z')",
+        "VALUES (14, 'future-v14', '2026-09-17T00:00:00Z')",
     )
 
 
@@ -2190,8 +2191,10 @@ def test_package_imports_exactly_the_declared_application_modules():
         "trader.application.sidecar_spawn_attempt_request",
         "trader.application.sidecar_spawn_intent",
         "trader.application.sidecar_spawn_provider_outcome",
+        "trader.application.sidecar_spawn_provider_reconciliation",
         "trader.persistence.sidecar_spawn_attempt_request",
         "trader.persistence.sidecar_spawn_provider_outcome",
+        "trader.persistence.sidecar_spawn_provider_reconciliation",
     }
     source = (REPO_ROOT / "trader" / "application" / "__init__.py").read_text(
         encoding="utf-8"

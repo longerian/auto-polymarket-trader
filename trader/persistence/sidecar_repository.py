@@ -19,7 +19,9 @@ The public method set is exactly ``register``/``get``/``get_by_job_id``/
 ``get_prepare_manifest``/``record_spawn_attempt``/
 ``get_spawn_attempt``/``begin_spawn_provider_attempt``/
 ``get_spawn_provider_attempt``/``append_spawn_provider_outcome``/
-``get_spawn_provider_outcome``:
+``get_spawn_provider_outcome``/``list_spawn_provider_reconciliations``/
+``append_spawn_provider_reconciliation``/
+``get_spawn_provider_reconciliation``:
 
 - ``register(parent_job)`` opens ``BEGIN IMMEDIATE``, reloads and
   strictly proves the exact stored parent job and its complete job
@@ -210,6 +212,48 @@ The public method set is exactly ``register``/``get``/``get_by_job_id``/
   the record, or ``None`` only when no row exists, with the same
   present-but-invalid-is-corruption discipline.
 
+- ``list_spawn_provider_reconciliations(authorization_id)`` uses one
+  strict read transaction returning the complete append-only
+  reconciliation observation history of one c4b2 provider
+  authorization in canonical ``(provider_observed_at, observation_id)``
+  order, subject to the frozen maximum history-row bound: exceeding
+  the bound is typed corruption that fails closed, never a truncated
+  prefix. Every row is fully decoded and rebound to the exact durable
+  c4b2 authorization/outcome pair through the existing c4b2 decoders;
+  present-but-invalid data raises typed fixed-text corruption and
+  never becomes absence, normalization, or repair. The lookup never
+  writes.
+- ``append_spawn_provider_reconciliation(command)`` revalidates the
+  exact private one-object command capability of the c4b3a persistence
+  contract before any SQL, then opens ``BEGIN IMMEDIATE`` and in that
+  same transaction strictly reloads and re-proves the exact durable
+  c4b2 authorization/outcome pair the observation's canonical request
+  names. Replay and conflict are decided under the lock: an existing
+  observation row with identical complete semantics returns the
+  original record with its original ``recorded_at`` — exact replay,
+  because replay grants no new provider query — while any different
+  observation after an already-terminal observation, any terminal
+  contradiction of an earlier terminal decision, terminal handle
+  drift, and every post-terminal unknown is a typed conflict that
+  never weakens terminal truth. Multiple nonterminal ``unknown`` rows
+  are legitimate append-only history and are never rewritten, hidden,
+  or reordered. A non-empty external handle must be globally unclaimed
+  by every other observation row and by every c4b2 outcome row — the
+  cross-table rule one immediate transaction enforces — and the
+  provider observation time must fall between the authorized dispatch
+  time and the one store clock sampled inside the locked transaction.
+  Exactly one immutable row commits and only the strictly decoded
+  record is returned; there is no update, delete, replacement, retry,
+  sleep, loop, provider call, or query edge, and the history-row bound
+  fails closed. The stored row is reconciliation truth only: it mints
+  no spawn-effect proof, validates no AgentResult, appends no
+  sequence-4 row, and authorizes no later phase transition.
+- ``get_spawn_provider_reconciliation(observation_id)`` uses one
+  strict read transaction over the exact observation identity and
+  returns the record, or ``None`` only when no row exists, with the
+  same present-but-invalid-is-corruption discipline and the same
+  complete rebind to the exact durable c4b2 pair.
+
 The repository is constructed only through
 :meth:`CandidateStore.sidecar_repository`, which shares the one
 already validated isolated V3 connection; an arbitrary connection can
@@ -256,6 +300,9 @@ from trader.persistence.errors import (
     SidecarSpawnProviderOutcomeConflict,
     SidecarSpawnProviderOutcomeCorruption,
     SidecarSpawnProviderOutcomeRejection,
+    SidecarSpawnProviderReconciliationConflict,
+    SidecarSpawnProviderReconciliationCorruption,
+    SidecarSpawnProviderReconciliationRejection,
     SidecarStoreError,
     V3StoreIdentityError,
 )
@@ -291,6 +338,7 @@ from trader.persistence.sidecar_spawn_attempt_request import (
 from trader.persistence.sidecar_spawn_provider_outcome import (
     SIDECAR_SPAWN_PROVIDER_ATTEMPT_COLUMNS,
     SIDECAR_SPAWN_PROVIDER_OUTCOME_COLUMNS,
+    SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE,
     SidecarSpawnProviderAttemptGrant,
     SidecarSpawnProviderAttemptRecord,
     SidecarSpawnProviderOutcomeRecord,
@@ -302,6 +350,16 @@ from trader.persistence.sidecar_spawn_provider_outcome import (
     decode_sidecar_spawn_provider_outcome_row,
     sidecar_spawn_provider_attempt_row,
     sidecar_spawn_provider_outcome_row,
+)
+from trader.persistence.sidecar_spawn_provider_reconciliation import (
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_COLUMNS,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_UNKNOWN_STATE,
+    SidecarSpawnProviderReconciliationObservationRecord,
+    _validate_spawn_provider_reconciliation_command,
+    decode_sidecar_spawn_provider_reconciliation_row,
+    sidecar_spawn_provider_reconciliation_request_binds_pair,
+    sidecar_spawn_provider_reconciliation_row,
 )
 
 
@@ -360,6 +418,24 @@ _SPAWN_PROVIDER_OUTCOME_APPEND_ERROR_TEXT = (
 _SPAWN_PROVIDER_OUTCOME_READ_ERROR_TEXT = (
     "the daily-review sidecar spawn-provider outcome could not be read; "
     "no row was created or changed"
+)
+
+_SPAWN_PROVIDER_RECONCILIATION_APPEND_ERROR_TEXT = (
+    "the daily-review sidecar spawn-provider reconciliation commit is "
+    "unknown; no record is returned; durable state must be resolved by "
+    "exact replay or read"
+)
+
+_SPAWN_PROVIDER_RECONCILIATION_READ_ERROR_TEXT = (
+    "the daily-review sidecar spawn-provider reconciliation observation "
+    "could not be read; no row was created or changed"
+)
+
+#: The INSERT column order of one reconciliation observation row.
+_SPAWN_PROVIDER_RECONCILIATION_INSERT_COLUMNS = (
+    *SIDECAR_SPAWN_PROVIDER_RECONCILIATION_COLUMNS,
+    "recorded_at",
+    "payload_json",
 )
 
 #: The INSERT column order of one request row: every redundant column
@@ -2097,6 +2173,378 @@ class DailyReviewSidecarRepository:
     ) -> sqlite3.Row | None:
         return self._conn.execute(
             "SELECT * FROM daily_review_sidecar_spawn_provider_outcomes "
+            f"WHERE {column} = ?",
+            (value,),
+        ).fetchone()
+
+    # -- spawn-provider reconciliation observations (V3-04V3c4b3a) ------
+
+    def list_spawn_provider_reconciliations(
+        self, authorization_id: str
+    ) -> tuple[SidecarSpawnProviderReconciliationObservationRecord, ...]:
+        """Return the complete bounded observation history, or fail
+        closed.
+
+        One strict read transaction over the exact authorization
+        binding, returning every row in canonical
+        ``(provider_observed_at, observation_id)`` order. The complete
+        history is the only honest answer a bounded read can return: a
+        history beyond the frozen maximum row bound is typed corruption,
+        never a truncated prefix. Every row is fully decoded and
+        rebound to the exact durable c4b2 authorization/outcome pair;
+        present-but-invalid data raises typed fixed-text corruption and
+        never becomes absence, normalization, or repair. The lookup
+        never writes and grants no query authority.
+        """
+        _require_text("authorization_id", authorization_id)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN")
+            records = self._reconciliation_records(authorization_id)
+            conn.execute("COMMIT")
+            return records
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(
+                _SPAWN_PROVIDER_RECONCILIATION_READ_ERROR_TEXT
+            ) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def append_spawn_provider_reconciliation(
+        self, command: object
+    ) -> SidecarSpawnProviderReconciliationObservationRecord:
+        """Append exactly one immutable reconciliation observation.
+
+        The exact private command capability is revalidated before any
+        SQL. One ``BEGIN IMMEDIATE`` transaction then strictly reloads
+        and re-proves the exact durable c4b2 authorization/outcome pair
+        the canonical request names, decides exact replay and every
+        terminal conflict under the lock, proves a non-empty external
+        handle globally unclaimed across both the observation and c4b2
+        outcome tables, and commits exactly one immutable row whose
+        provider observation time falls between the authorized dispatch
+        time and the one store clock sampled inside the transaction.
+        Multiple nonterminal ``unknown`` rows are legitimate history;
+        terminal truth is never weakened, rewritten, or hidden. There is
+        no update, delete, replacement, retry, sleep, loop, provider
+        call, or query edge, and the frozen history-row bound fails
+        closed.
+        """
+        _validate_spawn_provider_reconciliation_command(command)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            record = self._append_reconciliation_locked(command)
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(
+                _SPAWN_PROVIDER_RECONCILIATION_APPEND_ERROR_TEXT
+            ) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _append_reconciliation_locked(
+        self, command: object
+    ) -> SidecarSpawnProviderReconciliationObservationRecord:
+        """Decide replay or the one new observation row under the
+        lock."""
+
+        observation = command.observation
+        request = observation.request
+        attempt_record, outcome_record = (
+            self._load_reconciliation_pair(request)
+        )
+        rows = self._reconciliation_rows(request.authorization_id)
+        if len(rows) > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY:
+            raise SidecarSpawnProviderReconciliationCorruption(
+                "the persisted spawn-provider reconciliation history of "
+                "one provider authorization is beyond the frozen maximum "
+                "row bound; corrupt rows are never truncated or repaired"
+            )
+        for row in rows:
+            existing = self._decode_reconciliation_row(
+                row, attempt_record, outcome_record
+            )
+            if existing.observation == observation:
+                # Exact same evidence is exact replay: the original row
+                # and its original recorded time return with zero
+                # provider-query authority.
+                return existing
+            if (
+                existing.observation.state
+                != SIDECAR_SPAWN_PROVIDER_RECONCILIATION_UNKNOWN_STATE
+            ):
+                raise SidecarSpawnProviderReconciliationConflict(
+                    "the provider authorization already carries a "
+                    "terminal reconciliation observation; terminal truth "
+                    "is never weakened, rewritten, or re-decided"
+                )
+        if observation.external_handle is not None:
+            outcome_alias = self._spawn_provider_outcome_row(
+                "external_handle", observation.external_handle
+            )
+            if outcome_alias is not None:
+                raise SidecarSpawnProviderReconciliationConflict(
+                    "the external handle is already claimed by a c4b2 "
+                    "provider outcome; global handle uniqueness is never "
+                    "relaxed, adopted, or repaired"
+                )
+            reconciliation_alias = self._reconciliation_row(
+                "external_handle", observation.external_handle
+            )
+            if reconciliation_alias is not None:
+                raise SidecarSpawnProviderReconciliationConflict(
+                    "the external handle is already claimed by another "
+                    "reconciliation observation; global handle uniqueness "
+                    "is never relaxed, adopted, or repaired"
+                )
+        if len(rows) >= SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY:
+            raise SidecarSpawnProviderReconciliationCorruption(
+                "the persisted spawn-provider reconciliation history of "
+                "one provider authorization is beyond the frozen maximum "
+                "row bound; corrupt rows are never truncated or repaired"
+            )
+        # The observation never precedes the dispatch it observes: the
+        # durable authorization's dispatch time is the lower bound of
+        # every observation time this boundary can record.
+        if observation.provider_observed_at < request.authorization_dispatch_at:
+            raise SidecarSpawnProviderReconciliationRejection(
+                "the observation provider_observed_at cannot precede the "
+                "authorized dispatch time; an observation before dispatch "
+                "is never recorded"
+            )
+        # The one store clock sample of this observation: the stored
+        # recorded_at never predates the observation time, so no
+        # committed row can violate its own read invariant.
+        recorded_at = datetime.now(UTC)
+        if observation.provider_observed_at > recorded_at:
+            raise SidecarSpawnProviderReconciliationRejection(
+                "the observation provider_observed_at must not be later "
+                "than the store's own clock sampled for this commit; a "
+                "future event time is never recorded"
+            )
+        values = sidecar_spawn_provider_reconciliation_row(
+            observation, recorded_at=recorded_at
+        )
+        self._conn.execute(
+            f"""
+            INSERT INTO daily_review_sidecar_spawn_provider_reconciliations (
+              {", ".join(_SPAWN_PROVIDER_RECONCILIATION_INSERT_COLUMNS)}
+            ) VALUES (
+              {", ".join(
+                  "?" for _ in _SPAWN_PROVIDER_RECONCILIATION_INSERT_COLUMNS
+              )}
+            )
+            """,
+            tuple(
+                values[column]
+                for column in _SPAWN_PROVIDER_RECONCILIATION_INSERT_COLUMNS
+            ),
+        )
+        return self._read_reconciliation_row(
+            self._reconciliation_row(
+                "observation_id", values["observation_id"]
+            )
+        )
+
+    def get_spawn_provider_reconciliation(
+        self, observation_id: str
+    ) -> SidecarSpawnProviderReconciliationObservationRecord | None:
+        """Return the strictly decoded observation, or ``None`` if
+        absent.
+
+        One read transaction over the exact observation identity. A
+        present row strictly re-proves the exact durable c4b2
+        authorization/outcome pair it binds and every redundant column;
+        present-but-invalid data is typed corruption and never becomes
+        absence, normalization, or a repair. The lookup never writes
+        and grants no query or proof authority.
+        """
+        _require_text("observation_id", observation_id)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN")
+            row = self._reconciliation_row("observation_id", observation_id)
+            record = None if row is None else (
+                self._read_reconciliation_row(row)
+            )
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(
+                _SPAWN_PROVIDER_RECONCILIATION_READ_ERROR_TEXT
+            ) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _reconciliation_records(
+        self, authorization_id: str
+    ) -> tuple[SidecarSpawnProviderReconciliationObservationRecord, ...]:
+        """Strictly decode the complete bounded history of one
+        authorization, in canonical order."""
+
+        rows = self._reconciliation_rows(authorization_id)
+        if len(rows) > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY:
+            raise SidecarSpawnProviderReconciliationCorruption(
+                "the persisted spawn-provider reconciliation history of "
+                "one provider authorization is beyond the frozen maximum "
+                "row bound; corrupt rows are never truncated or repaired"
+            )
+        if not rows:
+            return ()
+        first = self._read_reconciliation_row(rows[0])
+        attempt_record, outcome_record = self._load_reconciliation_pair(
+            first.observation.request
+        )
+        records = [first]
+        for row in rows[1:]:
+            records.append(
+                self._decode_reconciliation_row(
+                    row, attempt_record, outcome_record
+                )
+            )
+        return tuple(records)
+
+    def _load_reconciliation_pair(self, request):
+        """Strictly reload and re-prove the exact durable c4b2 pair.
+
+        The write-path form: an absent authorization or original outcome
+        row is a typed rejection — no durable pair means no observation
+        fact — while a present-but-invalid row raises the existing c4b2
+        typed corruption. The canonical request must bind the exact
+        pair on every field; drift is never adopted.
+        """
+
+        authorization_row = self._spawn_provider_attempt_row(
+            "authorization_id", request.authorization_id
+        )
+        if authorization_row is None:
+            raise SidecarSpawnProviderReconciliationRejection(
+                "the reconciliation observation references a c4b2 "
+                "authorization row that is not durable in this store; "
+                "no authorization means no reconciliation fact"
+            )
+        attempt_record = self._read_spawn_provider_attempt_row(
+            authorization_row
+        )
+        outcome_row = self._spawn_provider_outcome_row(
+            "outcome_id", request.original_outcome_id
+        )
+        if outcome_row is None:
+            raise SidecarSpawnProviderReconciliationRejection(
+                "the reconciliation observation references a c4b2 "
+                "original outcome row that is not durable in this store; "
+                "no original outcome means no reconciliation fact"
+            )
+        outcome_record = self._read_spawn_provider_outcome_row(outcome_row)
+        if not sidecar_spawn_provider_reconciliation_request_binds_pair(
+            request, attempt_record, outcome_record
+        ):
+            raise SidecarSpawnProviderReconciliationRejection(
+                "the reconciliation observation does not bind the exact "
+                "durable c4b2 authorization/outcome pair; drift is never "
+                "adopted"
+            )
+        return attempt_record, outcome_record
+
+    def _read_reconciliation_row(
+        self, row: sqlite3.Row
+    ) -> SidecarSpawnProviderReconciliationObservationRecord:
+        """Strictly decode one observation row with proven context.
+
+        The referenced c4b2 authorization and original outcome rows are
+        strictly re-proven through the existing c4b2 decoders — a
+        missing row is typed corruption on the read path — and the
+        decoded canonical request must bind that exact pair on every
+        field before the read value is assembled.
+        """
+
+        record = decode_sidecar_spawn_provider_reconciliation_row(row)
+        request = record.observation.request
+        authorization_row = self._spawn_provider_attempt_row(
+            "authorization_id", request.authorization_id
+        )
+        if authorization_row is None:
+            raise SidecarSpawnProviderReconciliationCorruption(
+                "the persisted spawn-provider reconciliation row "
+                "references a c4b2 authorization row that does not exist "
+                "in this store"
+            )
+        attempt_record = self._read_spawn_provider_attempt_row(
+            authorization_row
+        )
+        outcome_row = self._spawn_provider_outcome_row(
+            "outcome_id", request.original_outcome_id
+        )
+        if outcome_row is None:
+            raise SidecarSpawnProviderReconciliationCorruption(
+                "the persisted spawn-provider reconciliation row "
+                "references a c4b2 original outcome row that does not "
+                "exist in this store"
+            )
+        outcome_record = self._read_spawn_provider_outcome_row(outcome_row)
+        return self._decode_reconciliation_row(
+            row, attempt_record, outcome_record
+        )
+
+    def _decode_reconciliation_row(
+        self,
+        row: sqlite3.Row,
+        attempt_record: SidecarSpawnProviderAttemptRecord,
+        outcome_record: SidecarSpawnProviderOutcomeRecord,
+    ) -> SidecarSpawnProviderReconciliationObservationRecord:
+        """Decode one observation row and rebind it to the exact pair."""
+
+        record = decode_sidecar_spawn_provider_reconciliation_row(row)
+        if not sidecar_spawn_provider_reconciliation_request_binds_pair(
+            record.observation.request, attempt_record, outcome_record
+        ):
+            raise SidecarSpawnProviderReconciliationCorruption(
+                "the persisted spawn-provider reconciliation row does not "
+                "bind the exact durable c4b2 authorization/outcome pair; "
+                "corrupt rows are never normalized or repaired"
+            )
+        if outcome_record.outcome.state != (
+            SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE
+        ):
+            raise SidecarSpawnProviderReconciliationCorruption(
+                "the persisted spawn-provider reconciliation row "
+                "reconciles an original outcome that is not the unknown "
+                "one; corrupt rows are never normalized or repaired"
+            )
+        return record
+
+    def _reconciliation_rows(self, authorization_id: str) -> list:
+        return self._conn.execute(
+            "SELECT * FROM "
+            "daily_review_sidecar_spawn_provider_reconciliations "
+            "WHERE authorization_id = ? "
+            "ORDER BY provider_observed_at, observation_id",
+            (authorization_id,),
+        ).fetchall()
+
+    def _reconciliation_row(
+        self, column: str, value: str
+    ) -> sqlite3.Row | None:
+        return self._conn.execute(
+            "SELECT * FROM "
+            "daily_review_sidecar_spawn_provider_reconciliations "
             f"WHERE {column} = ?",
             (value,),
         ).fetchone()

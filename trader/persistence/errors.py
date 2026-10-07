@@ -487,6 +487,40 @@ class SidecarSpawnProviderOutcomeCorruption(PersistenceError):
     """
 
 
+class SidecarSpawnProviderReconciliationRejection(PersistenceError):
+    """append_spawn_provider_reconciliation() cannot append the
+    observation.
+
+    An observation whose durable c4b2 pair is absent from this store,
+    whose every embedded binding does not equal the durable c4b2
+    authorization/outcome rows, or whose provider observation time
+    precedes the authorized dispatch or the original outcome it
+    reconciles (or exceeds the store clock) rejects before any
+    observation row is inserted.
+    """
+
+
+class SidecarSpawnProviderReconciliationConflict(PersistenceError):
+    """The reconciliation observation conflicts with durable truth.
+
+    A different terminal observation after terminal truth, a terminal
+    observation contradicting an earlier terminal decision, terminal
+    handle drift, a post-terminal unknown, or a non-empty external
+    handle already claimed by another observation or by a c4b2 outcome
+    row: nothing is adopted, overwritten, or repaired.
+    """
+
+
+class SidecarSpawnProviderReconciliationCorruption(PersistenceError):
+    """A persisted reconciliation observation row does not reconstruct.
+
+    A row, canonical payload, redundant column, history bound, or
+    authorization/original-outcome binding that does not reconstruct
+    canonically fails closed; it never becomes absence, a partial
+    value, a truncation, a normalization, or a repair.
+    """
+
+
 class SidecarStoreError(PersistenceError):
     """A sidecar transaction's outcome is unknown; no value is returned.
 

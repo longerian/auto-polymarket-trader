@@ -75,8 +75,16 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``SidecarSpawnProviderAttemptRecord``,
   ``SidecarSpawnProviderAttemptGrant``, ``SidecarSpawnProviderOutcome``,
   ``SidecarSpawnProviderOutcomeRecord``, and ``SidecarSpawnUnknownReason``
-  re-exported from the c4b2 persistence value/codec module are the
-  package's sidecar read surfaces;
+  re-exported from the c4b2 persistence value/codec module, and the
+  V3-04V3c4b3a provider-neutral reconciliation handoffs
+  ``SidecarSpawnProviderReconciliationBinding``,
+  ``SidecarSpawnProviderReconciliationLookupContract``,
+  ``SidecarSpawnProviderReconciliationRequest``,
+  ``SidecarSpawnProviderReconciliationObservation``,
+  ``SidecarSpawnProviderReconciliationObservationRecord``, and
+  ``SidecarSpawnProviderReconciliationUnknownReason`` re-exported from
+  the c4b3a persistence value/codec module are the package's sidecar
+  read surfaces;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -136,6 +144,9 @@ from trader.persistence.errors import (
     SidecarSpawnProviderOutcomeConflict,
     SidecarSpawnProviderOutcomeCorruption,
     SidecarSpawnProviderOutcomeRejection,
+    SidecarSpawnProviderReconciliationConflict,
+    SidecarSpawnProviderReconciliationCorruption,
+    SidecarSpawnProviderReconciliationRejection,
     SidecarStoreError,
     V3StoreIdentityError,
     V3StorePathError,
@@ -190,12 +201,41 @@ from trader.persistence.sidecar_spawn_provider_outcome import (
     SidecarSpawnUnknownReason,
     build_sidecar_spawn_provider_binding,
 )
+from trader.persistence.sidecar_spawn_provider_reconciliation import (
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_ACCEPTED_STATE,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_BINDING_FINGERPRINT_SCHEMA,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_ID_PREFIX,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_SCHEMA,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_SCHEMA_VERSION,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REJECTED_STATE,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REQUEST_ID_PREFIX,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REQUEST_SCHEMA,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_UNKNOWN_STATE,
+    SidecarSpawnProviderReconciliationBinding,
+    SidecarSpawnProviderReconciliationLookupContract,
+    SidecarSpawnProviderReconciliationObservation,
+    SidecarSpawnProviderReconciliationObservationRecord,
+    SidecarSpawnProviderReconciliationRequest,
+    SidecarSpawnProviderReconciliationUnknownReason,
+    build_sidecar_spawn_provider_reconciliation_binding,
+)
 from trader.persistence.store import CandidateStore
 
 __all__ = [
     "IMPORT_FORBIDDEN_TARGET_STATES",
     "ORIGIN_LEGACY_IMPORT",
     "ORIGIN_NATIVE",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_ACCEPTED_STATE",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_BINDING_FINGERPRINT_SCHEMA",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_ID_PREFIX",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_SCHEMA",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_SCHEMA_VERSION",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REJECTED_STATE",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REQUEST_ID_PREFIX",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REQUEST_SCHEMA",
+    "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_UNKNOWN_STATE",
     "SIDECAR_SPAWN_PROVIDER_ACCEPTED_STATE",
     "SIDECAR_SPAWN_PROVIDER_AUTHORIZATION_ID_PREFIX",
     "SIDECAR_SPAWN_PROVIDER_BINDING_FINGERPRINT_SCHEMA",
@@ -273,12 +313,22 @@ __all__ = [
     "SidecarSpawnProviderOutcomeCorruption",
     "SidecarSpawnProviderOutcomeRecord",
     "SidecarSpawnProviderOutcomeRejection",
+    "SidecarSpawnProviderReconciliationBinding",
+    "SidecarSpawnProviderReconciliationConflict",
+    "SidecarSpawnProviderReconciliationCorruption",
+    "SidecarSpawnProviderReconciliationLookupContract",
+    "SidecarSpawnProviderReconciliationObservation",
+    "SidecarSpawnProviderReconciliationObservationRecord",
+    "SidecarSpawnProviderReconciliationRejection",
+    "SidecarSpawnProviderReconciliationRequest",
+    "SidecarSpawnProviderReconciliationUnknownReason",
     "SidecarSpawnProviderRequest",
     "SidecarSpawnUnknownReason",
     "SidecarStoreError",
     "V3StoreIdentityError",
     "V3StorePathError",
     "build_sidecar_spawn_provider_binding",
+    "build_sidecar_spawn_provider_reconciliation_binding",
     "derive_candidate_id",
     "job_transition_semantic_fingerprint",
     "legacy_record_json",

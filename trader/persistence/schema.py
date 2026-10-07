@@ -139,6 +139,24 @@ pairing, the globally unique non-null external handle enforced by one
 partial unique index, the redundant indexed binding columns, and the
 canonical payload text. Neither table carries any mutable status,
 update, delete, retry, or reconciliation edge.
+Schema v13
+(``daily-review-sidecar-spawn-provider-reconciliations-v1``) adds the
+V3-04V3c4b3a ``daily_review_sidecar_spawn_provider_reconciliations``
+table: the append-only provider-neutral reconciliation observation
+history for one c4b2 provider authorization and its one immutable
+original outcome — the opaque derived observation id (exact primary
+key), the foreign-keyed authorization and original-outcome bindings,
+the exact observation schema version, the closed state/containment-
+reason vocabulary with the exact state/reason/handle pairing, the
+globally unique non-null external handle enforced by one partial
+unique index, the redundant indexed bindings to the exact
+authorization/original outcome/occurrence/parent/intent/descriptor/unit/
+provider request, and the canonical payload text that is the exact
+fingerprint preimage. Multiple nonterminal ``unknown`` rows per
+authorization are legitimate append-only history; exactly one terminal
+observation may exist, and that rule plus the cross-table external-
+handle uniqueness are repository-transaction proofs, never a mutable
+status column. The table alters no c4b2 table.
 A
 fresh store initializes the cumulative
 schema and every exact ledger row in one transaction; an exact older
@@ -177,7 +195,7 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 12
+V3_SCHEMA_VERSION = 13
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
@@ -194,6 +212,10 @@ V3_MIGRATION_V12 = (
     12,
     "daily-review-sidecar-spawn-provider-outcomes-v1",
 )
+V3_MIGRATION_V13 = (
+    13,
+    "daily-review-sidecar-spawn-provider-reconciliations-v1",
+)
 
 #: The exact complete ledger history a current-version store must show.
 V3_LEDGER_HISTORY = (
@@ -209,6 +231,7 @@ V3_LEDGER_HISTORY = (
     V3_MIGRATION_V10,
     V3_MIGRATION_V11,
     V3_MIGRATION_V12,
+    V3_MIGRATION_V13,
 )
 
 #: Tables introduced by each ledger version, in order. The v4 and v5
@@ -241,6 +264,9 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
             "daily_review_sidecar_spawn_provider_attempts",
             "daily_review_sidecar_spawn_provider_outcomes",
         }
+    ),
+    13: frozenset(
+        {"daily_review_sidecar_spawn_provider_reconciliations"}
     ),
 }
 
@@ -595,6 +621,34 @@ REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
             "payload_json",
         }
     ),
+    "daily_review_sidecar_spawn_provider_reconciliations": frozenset(
+        {
+            "observation_id",
+            "authorization_id",
+            "original_outcome_id",
+            "observation_schema_version",
+            "state",
+            "unknown_reason",
+            "external_handle",
+            "provider_idempotency_key",
+            "spawn_attempt_id",
+            "reconciliation_binding_fingerprint",
+            "lookup_contract",
+            "occurrence_id",
+            "intent_checkpoint_id",
+            "parent_job_id",
+            "parent_job_fingerprint",
+            "intent_fingerprint",
+            "descriptor_id",
+            "descriptor_fingerprint",
+            "unit_id",
+            "unit_fingerprint",
+            "provider_request_id",
+            "provider_observed_at",
+            "recorded_at",
+            "payload_json",
+        }
+    ),
 }
 
 #: Unique key shapes that the repository's concurrency and idempotency
@@ -678,6 +732,14 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
     "daily_review_sidecar_spawn_provider_outcomes": (
         ("authorization_id",),
     ),
+    # The reconciliation observation history is deliberately non-unique
+    # on its authorization binding: multiple nonterminal unknown rows
+    # are legitimate append-only history, and the one-terminal-rows and
+    # cross-table handle rules are repository-transaction proofs. The
+    # observation id primary key alone anchors the content-addressed
+    # identity; the global non-null handle uniqueness lives in the
+    # partial unique index below.
+    "daily_review_sidecar_spawn_provider_reconciliations": (),
 }
 
 #: Partial unique key shapes the durable uniqueness guarantees rely on.
@@ -688,6 +750,9 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
 #: the non-null handle column.
 REQUIRED_PARTIAL_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
     "daily_review_sidecar_spawn_provider_outcomes": (("external_handle",),),
+    "daily_review_sidecar_spawn_provider_reconciliations": (
+        ("external_handle",),
+    ),
 }
 
 #: The exact predicate each required partial unique index must carry,
@@ -705,6 +770,9 @@ REQUIRED_PARTIAL_INDEX_PREDICATES: dict[
     "daily_review_sidecar_spawn_provider_outcomes": {
         ("external_handle",): "external_handle is not null",
     },
+    "daily_review_sidecar_spawn_provider_reconciliations": {
+        ("external_handle",): "external_handle is not null",
+    },
 }
 
 #: Non-unique lookup indexes the declared schema requires. Validated by
@@ -719,6 +787,10 @@ REQUIRED_LOOKUP_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
     "daily_review_sidecar_prepare_manifests": (("parent_job_id",),),
     "daily_review_sidecar_spawn_provider_attempts": (("occurrence_id",),),
     "daily_review_sidecar_spawn_provider_outcomes": (("occurrence_id",),),
+    "daily_review_sidecar_spawn_provider_reconciliations": (
+        ("authorization_id",),
+        ("occurrence_id",),
+    ),
 }
 
 #: Primary-key shapes that anchor row identity. A table rebuilt with the
@@ -743,6 +815,9 @@ REQUIRED_PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "daily_review_sidecar_spawn_attempt_requests": ("attempt_id",),
     "daily_review_sidecar_spawn_provider_attempts": ("authorization_id",),
     "daily_review_sidecar_spawn_provider_outcomes": ("outcome_id",),
+    "daily_review_sidecar_spawn_provider_reconciliations": (
+        "observation_id",
+    ),
 }
 
 #: Foreign-key edges the repository's integrity guarantees rely on:
@@ -844,6 +919,29 @@ REQUIRED_FOREIGN_KEYS: dict[str, tuple[tuple[str, str, str], ...]] = {
             "authorization_id",
             "daily_review_sidecar_spawn_provider_attempts",
             "authorization_id",
+        ),
+        (
+            "occurrence_id",
+            "daily_review_sidecar_occurrences",
+            "occurrence_id",
+        ),
+    ),
+    # A reconciliation observation must reference the exact c4b2
+    # provider authorization it addresses and the one immutable c4b2
+    # original outcome row it reconciles, plus the registered sidecar
+    # occurrence it belongs to; every other embedded binding is proven
+    # against those referenced rows in the repository transaction,
+    # never a second FK edge.
+    "daily_review_sidecar_spawn_provider_reconciliations": (
+        (
+            "authorization_id",
+            "daily_review_sidecar_spawn_provider_attempts",
+            "authorization_id",
+        ),
+        (
+            "original_outcome_id",
+            "daily_review_sidecar_spawn_provider_outcomes",
+            "outcome_id",
         ),
         (
             "occurrence_id",
@@ -1692,6 +1790,128 @@ def _sidecar_spawn_provider_outcomes_ddl_statements() -> tuple[str, ...]:
     )
 
 
+def _sidecar_spawn_provider_reconciliations_ddl_statements() -> (
+    tuple[str, ...]
+):
+    """The schema-v13 statements: the reconciliation observation table.
+
+    Every row freezes one immutable provider-neutral reconciliation
+    observation of one c4b2 authorization and its one immutable original
+    outcome: the opaque derived observation id (exact primary key), the
+    foreign-keyed authorization and original-outcome bindings, the exact
+    observation schema version, the closed state and containment-reason
+    vocabularies with the exact state/reason/handle pairing, the
+    globally unique non-null external handle enforced by one partial
+    unique index, the deliberately redundant indexed binding columns
+    (provider idempotency key, c4b1 attempt, reconciliation binding and
+    lookup contract, occurrence, parent, intent, descriptor, selected
+    unit, provider request, times), and the canonical payload text that
+    is the exact fingerprint preimage. CHECK constraints are the
+    write-path half of the fail-closed guarantee; the read path
+    recomputes and compares every redundant column, and the one-terminal-
+    observation and cross-table handle rules are repository-transaction
+    proofs, so domain reconstruction — not the constraint — is the final
+    authority. The table alters no c4b2 table and carries no mutable
+    status, update, delete, retry, or repair edge.
+    """
+    return (
+        """
+        CREATE TABLE daily_review_sidecar_spawn_provider_reconciliations (
+          observation_id TEXT PRIMARY KEY,
+          authorization_id TEXT NOT NULL REFERENCES
+            daily_review_sidecar_spawn_provider_attempts(authorization_id),
+          original_outcome_id TEXT NOT NULL REFERENCES
+            daily_review_sidecar_spawn_provider_outcomes(outcome_id),
+          observation_schema_version INTEGER NOT NULL CHECK (
+            typeof(observation_schema_version) = 'integer'
+            AND observation_schema_version = 1
+          ),
+          state TEXT NOT NULL CHECK (
+            state IN ('accepted', 'rejected', 'unknown')
+          ),
+          unknown_reason TEXT CHECK (
+            unknown_reason IS NULL
+            OR unknown_reason IN (
+              'provider_unknown', 'provider_absent', 'provider_exception',
+              'provider_timeout', 'provider_cancelled', 'provider_malformed'
+            )
+          ),
+          external_handle TEXT CHECK (
+            external_handle IS NULL
+            OR (
+              length(external_handle) > 0
+              AND length(external_handle) <= 256
+            )
+          ),
+          provider_idempotency_key TEXT NOT NULL,
+          spawn_attempt_id TEXT NOT NULL,
+          reconciliation_binding_fingerprint TEXT NOT NULL CHECK (
+            length(reconciliation_binding_fingerprint) = 64
+            AND reconciliation_binding_fingerprint
+              NOT GLOB '*[^0-9a-f]*'
+          ),
+          lookup_contract TEXT NOT NULL CHECK (
+            lookup_contract = 'provider_idempotency_key_v1'
+          ),
+          occurrence_id TEXT NOT NULL REFERENCES
+            daily_review_sidecar_occurrences(occurrence_id),
+          intent_checkpoint_id TEXT NOT NULL,
+          parent_job_id TEXT NOT NULL,
+          parent_job_fingerprint TEXT NOT NULL CHECK (
+            length(parent_job_fingerprint) = 64
+            AND parent_job_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          intent_fingerprint TEXT NOT NULL CHECK (
+            length(intent_fingerprint) = 64
+            AND intent_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          descriptor_id TEXT NOT NULL,
+          descriptor_fingerprint TEXT NOT NULL CHECK (
+            length(descriptor_fingerprint) = 64
+            AND descriptor_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          unit_id TEXT NOT NULL,
+          unit_fingerprint TEXT NOT NULL CHECK (
+            length(unit_fingerprint) = 64
+            AND unit_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          provider_request_id TEXT NOT NULL,
+          provider_observed_at TEXT NOT NULL,
+          recorded_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL,
+          CHECK (
+            (state = 'accepted' AND external_handle IS NOT NULL
+               AND unknown_reason IS NULL)
+            OR (state = 'rejected' AND external_handle IS NULL
+               AND unknown_reason IS NULL)
+            OR (state = 'unknown' AND external_handle IS NULL
+               AND unknown_reason IS NOT NULL)
+          )
+        )
+        """,
+        """
+        CREATE UNIQUE INDEX
+          idx_spawn_provider_reconciliations_external_handle
+        ON daily_review_sidecar_spawn_provider_reconciliations(
+          external_handle
+        )
+        WHERE external_handle IS NOT NULL
+        """,
+        """
+        CREATE INDEX idx_spawn_provider_reconciliations_authorization
+        ON daily_review_sidecar_spawn_provider_reconciliations(
+          authorization_id
+        )
+        """,
+        """
+        CREATE INDEX idx_spawn_provider_reconciliations_occurrence
+        ON daily_review_sidecar_spawn_provider_reconciliations(
+          occurrence_id
+        )
+        """,
+    )
+
+
 def _ddl_statements() -> tuple[str, ...]:
     states = _state_values()
     return (
@@ -1796,6 +2016,7 @@ def _ddl_statements() -> tuple[str, ...]:
         *_sidecar_prepare_manifests_ddl_statements(),
         *_sidecar_spawn_attempt_requests_ddl_statements(),
         *_sidecar_spawn_provider_outcomes_ddl_statements(),
+        *_sidecar_spawn_provider_reconciliations_ddl_statements(),
     )
 
 
@@ -1817,8 +2038,9 @@ def initialize_store(conn: sqlite3.Connection) -> None:
     ``daily_review_sidecar_prepare_manifests`` table, the
     ``daily_review_sidecar_spawn_attempt_requests`` table, the
     ``daily_review_sidecar_spawn_provider_attempts`` and
-    ``daily_review_sidecar_spawn_provider_outcomes`` pair, and one
-    ledger row per applied migration — inside one transaction.
+    ``daily_review_sidecar_spawn_provider_outcomes`` pair, the
+    ``daily_review_sidecar_spawn_provider_reconciliations`` table, and
+    one ledger row per applied migration — inside one transaction.
     """
     conn.execute("BEGIN IMMEDIATE")
     try:
@@ -1851,20 +2073,21 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
     Each registered generation upgrade runs as its own exact
     ``BEGIN IMMEDIATE`` transaction with the DDL and its ledger row
     committing together, so an exact v1 store walks v1 -> v2 -> v3 ->
-    v4 -> v5 -> v6 -> v7 -> v8 -> v9 -> v10 -> v11 -> v12, an exact v2
-    store upgrades straight through to v12, an exact v3 store gains the
-    v4/v5 capability-marker ledger rows and the v6 through v12 ledgers,
-    an exact v4 store gains v5 through v12, an exact v5 store gains v6
-    through v12, an exact v6 store gains the v7 through v12 ledgers, an
-    exact v7 store gains the v8 publication pair and the v9 through v12
-    sidecar generations, an exact v8 store gains the v9 daily-review
-    sidecar pair and the v10, v11 and v12 tables, an exact v9 store
-    gains the v10 prepare-manifest table and the v11 and v12 tables, an
-    exact v10 store gains the v11 spawn-attempt-request table and the
-    v12 provider pair, and an exact v11 store gains only the v12
-    provider attempt/outcome pair; existing candidate, event, import,
-    job, receipt, publication, and sidecar rows are preserved
-    byte-for-byte. Before any
+    v4 -> v5 -> v6 -> v7 -> v8 -> v9 -> v10 -> v11 -> v12 -> v13, an
+    exact v2 store upgrades straight through to v13, an exact v3 store
+    gains the v4/v5 capability-marker ledger rows and the v6 through
+    v13 ledgers, an exact v4 store gains v5 through v13, an exact v5
+    store gains v6 through v13, an exact v6 store gains the v7 through
+    v13 ledgers, an exact v7 store gains the v8 publication pair and
+    the v9 through v13 sidecar generations, an exact v8 store gains the
+    v9 daily-review sidecar pair and the v10 through v13 tables, an
+    exact v9 store gains the v10 prepare-manifest table and the v11
+    through v13 tables, an exact v10 store gains the v11 spawn-attempt-
+    request table and the v12/v13 tables, an exact v11 store gains the
+    v12 provider pair and the v13 reconciliation table, and an exact
+    v12 store gains only the v13 reconciliation observation table;
+    existing candidate, event, import, job, receipt, publication, and
+    sidecar rows are preserved byte-for-byte. Before any
     lower migration writes, the ledger prefix is preflighted against
     every later registered generation's tables: a store already
     carrying a table its ledger has not reached is rejected with the
@@ -1984,6 +2207,22 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
         V3_MIGRATION_V11,
     ]:
         _upgrade_v11_to_v12(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [
+        V3_MIGRATION_V1,
+        V3_MIGRATION_V2,
+        V3_MIGRATION_V3,
+        V3_MIGRATION_V4,
+        V3_MIGRATION_V5,
+        V3_MIGRATION_V6,
+        V3_MIGRATION_V7,
+        V3_MIGRATION_V8,
+        V3_MIGRATION_V9,
+        V3_MIGRATION_V10,
+        V3_MIGRATION_V11,
+        V3_MIGRATION_V12,
+    ]:
+        _upgrade_v12_to_v13(conn)
     # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
@@ -2184,6 +2423,32 @@ def _upgrade_v11_to_v12(conn: sqlite3.Connection) -> None:
         validate_prior=_validate_v11_identity,
         ddl=_sidecar_spawn_provider_outcomes_ddl_statements(),
         ledger_row=V3_MIGRATION_V12,
+    )
+
+
+def _upgrade_v12_to_v13(conn: sqlite3.Connection) -> None:
+    # The V3-04V3c4b3a reconciliation observation generation: the one
+    # new isolated table and the ledger row, committed atomically
+    # together. It does not alter either c4b2 table.
+    _apply_registered_migration(
+        conn,
+        prior_history=(
+            V3_MIGRATION_V1,
+            V3_MIGRATION_V2,
+            V3_MIGRATION_V3,
+            V3_MIGRATION_V4,
+            V3_MIGRATION_V5,
+            V3_MIGRATION_V6,
+            V3_MIGRATION_V7,
+            V3_MIGRATION_V8,
+            V3_MIGRATION_V9,
+            V3_MIGRATION_V10,
+            V3_MIGRATION_V11,
+            V3_MIGRATION_V12,
+        ),
+        validate_prior=_validate_v12_identity,
+        ddl=_sidecar_spawn_provider_reconciliations_ddl_statements(),
+        ledger_row=V3_MIGRATION_V13,
     )
 
 
@@ -2398,6 +2663,22 @@ def _validate_v11_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     _validate_unique_indexes(conn, scope=v11_scope)
     _validate_lookup_indexes(conn, scope=v11_scope)
     _validate_foreign_keys(conn, scope=v11_scope)
+
+
+def _validate_v12_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v12 store shape, the ledger table included.
+
+    The v13 reconciliation observation upgrade re-proves this exact
+    shape under the write lock before the new table and ledger row
+    commit.
+    """
+    v12_scope = _tables_through(12) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v12_scope)
+    _validate_primary_keys(conn, scope=v12_scope)
+    _validate_unique_indexes(conn, scope=v12_scope)
+    _validate_lookup_indexes(conn, scope=v12_scope)
+    _validate_partial_unique_indexes(conn, scope=v12_scope)
+    _validate_foreign_keys(conn, scope=v12_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:
