@@ -2152,7 +2152,10 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # over the same public values and the new c4b1 repository
         # port; V3-04V3c4b2 added the provider-neutral one-unit spawn
         # executor/outcome module over the same public values and the
-        # new c4b2 repository port; every other application module —
+        # new c4b2 repository port; V3-04V3c4b3b added the read-only
+        # terminal spawn-effect proof module over the same public
+        # values and the existing c4b2/c4b3a read semantics (no
+        # persistence, no tables); every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
         if path.name in (
@@ -2167,6 +2170,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_prepare_persistence.py",
             "sidecar_spawn_intent.py",
             "sidecar_spawn_attempt_request.py",
+            "sidecar_spawn_effect_proof.py",
             "sidecar_spawn_provider_outcome.py",
             "sidecar_spawn_provider_reconciliation.py",
         ):
