@@ -173,9 +173,11 @@
 - **逐条发送，禁止合并**：每条 authorized line 单独作为一条消息发送到
   #evolve（channel: discord, target: 1536535757907566652）；silver line
   不 @owner；合并文本不在 manifest 中必然 DENY。
-- 候选文件每次写入即覆盖旧内容，发送完成后**用后删除**——删除方式：用
-  `write` 工具写入空字符串覆盖（**禁止 exec `rm`**）；置空失败属自查类
-  失败，只记入状态汇总，不中止 run（review P3-3）。
+- 候选文件每次写入即覆盖旧内容，发送完成后**用后删除**（内容置空）——删除方式（issue #368，强制）：单命令运行
+  exec `truncate -s 0 data/research-bench/.gate-candidate.txt`
+  （或 `: > 同一文件`）以 shell 截断置空。**禁止两种方式**：①禁止用 `write` 工具写空字符串/纯空白置空
+  （OpenClaw write 工具会拒绝空内容参数，必然失败）；②禁止 exec `rm` 删除文件（review P3-3）。
+  截断失败属自查类失败，只记入状态汇总，不中止 run。
 
 ### Step C6 — Human-review 介入通知（由 Run 1 迁入本 run）
 - 检查 data/research-bench/review/ 目录与 finalize bundle：本次 run 新产生的
