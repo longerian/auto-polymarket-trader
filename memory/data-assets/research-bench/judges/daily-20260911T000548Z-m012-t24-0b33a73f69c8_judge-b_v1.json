@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260911T000548Z-m012-t24-0b33a73f69c8",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-1-sports-mole-match-preview"
+  ],
+  "rationale": "The research is internally consistent and appropriately hedged. The single evidence item is a reputable match preview (Sports Mole) published one day before the cutoff, and its factual content (Espanyol's 4-point start, 1 point from last three, 12th place) directly supports ranking 'home' first and assigning Espanyol the lowest win probability. The forecast (home 0.44, draw 0.28, away 0.28) matches the stated 'medium' confidence: the home edge is real but modest given both sides' absences and tight H2H. Strengths: limitations are candidly disclosed (market-blind, unconfirmed lineups, small 4-round sample), a substantive contrary_case is presented (Espanyol won the last meeting, decent underlying numbers, Osasuna defensive absences), and no veto triggers exist — no overconfidence, no single-source overreach, no unsupported claims. Weaknesses: only one cited source, form-side evidence for Osasuna is asserted in the summary without a distinct evidence item, and no reliability note on the source. These are quality gaps, not integrity failures, so CLEAR rather than WATCH, with moderate confidence reflecting the thin evidence base.",
+  "packet_digest": "sha256:0effdf2a7daeb7037aa425fb4962061918222a336dbec21df1bcff4abb8265ab",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5472b38f-d0b6-4210-a968-e6bff7a7b833",
+    "run_id": "5472b38f-d0b6-4210-a968-e6bff7a7b833",
+    "model": "glm-5.2"
+  }
+}

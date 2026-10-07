@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260911T000548Z-m023-t24-0b33a73f69c8",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:2f3c11e981cb2358da986211a9069c2979b92ca97b7a0347d90e24c2f1b64c36",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-4-sky-sports-fixtures-preview"
+  ],
+  "rationale": "The reasoning structure is sound: the ranking (away > draw > home) is consistent with the stated probability split (0.52/0.26/0.22), the confidence level (medium) is appropriately calibrated given the injury/fatigue uncertainty, and the limitations section honestly discloses the key unknowns (lineups not published, no market prices per blind contract, midweek European travel). However, the formal evidence base is thin — only one cited item, which is contextual season background from a reputable outlet (Sky Sports) rather than match-specific support for the top-ranked 'away' outcome. The substantive case (Arsenal form, injury list, Sunderland's home record and rest advantage) rests on unstated common knowledge rather than cited sources. This is not a VETO — there are no red flags, no inconsistency between ranking and evidence, and the contrary case is fairly represented — but the single contextual citation cannot fully substantiate the headline probability figures, so the case warrants WATCH rather than CLEAR. The cited evidence is material insofar as it establishes Sunderland's improved standing, which underpins the draw/home probability mass.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:3750ec9a-d72c-4115-bacd-9eb3e7a58d1a",
+    "run_id": "3750ec9a-d72c-4115-bacd-9eb3e7a58d1a",
+    "model": "glm-5.2"
+  }
+}

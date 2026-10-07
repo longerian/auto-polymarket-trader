@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m010-t24-0b33a73f69c8",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-1-sports-mole-preview",
+          "evidence-2-sports-mole-preview",
+          "evidence-3-premier-league-official-site-ipswich-town-overview",
+          "evidence-4-whoscored-match-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-espn-match-page-premier-league-table",
+          "evidence-1-sports-mole-preview",
+          "evidence-2-sports-mole-preview",
+          "evidence-3-premier-league-official-site-ipswich-town-overview",
+          "evidence-4-whoscored-match-preview",
+          "evidence-5-the-athletic-crystal-palace-fixtures-2026-27"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m008-t24-0b33a73f69c8",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-1-mightytips-preview",
+          "evidence-2-sports-mole-preview",
+          "evidence-4-yahoo-sports-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-mightytips-yahoo-sports-preview",
+          "evidence-1-mightytips-preview",
+          "evidence-2-sports-mole-preview",
+          "evidence-3-yahoo-sports-playmakerstats-preview",
+          "evidence-4-yahoo-sports-preview"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

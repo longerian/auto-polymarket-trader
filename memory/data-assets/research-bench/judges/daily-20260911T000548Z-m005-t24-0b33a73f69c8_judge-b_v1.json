@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260911T000548Z-m005-t24-0b33a73f69c8",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:32ee3b3d67d22e57fb2e450adfd5bf20731492003f52a1048db6175c8056c6ce",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-sc-freiburg-results",
+    "evidence-1-espn-sc-freiburg-results",
+    "evidence-2-bundesliga-official-matchday-2-highlights-bmg-3-4-elv",
+    "evidence-3-espn-match-team-stats-gladbach-v-elversberg",
+    "evidence-4-dw-bundesliga-season-2026-27-all-you-need-to-know"
+  ],
+  "rationale": "The home-side ranking is well supported by independent, reputable sources (ESPN results pages, Bundesliga official highlights, ESPN match stats, DW season preview) covering both teams' current form, underlying xG metrics, and squad changes. Reasoning is balanced: limitations honestly flag the 2-matchday sample, international-break lineup uncertainty, and stale H2H; a substantive contrary_case for the away/draw outcomes is included; the club-source H2H item is properly discounted with a reliability note and given no directional support. Probability spread (0.48/0.27/0.25) with medium confidence is appropriately calibrated to the small early-season sample. No overconfidence, no circular market reliance, no missing-schema issues. Evidence 0-4 are each load-bearing for the home ranking; evidence 5 is immaterial. Residual risk is only the inherent noise of a 2-matchday sample, which the packet itself acknowledges.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ef51ef9c-ce14-4224-b17b-ff06962199d9",
+    "run_id": "ef51ef9c-ce14-4224-b17b-ff06962199d9",
+    "model": "glm-5.2"
+  }
+}

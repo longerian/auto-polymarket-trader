@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260911T000548Z-m008-t24-0b33a73f69c8",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:29bf4c3abd4c3e9c625072febc00771af77bcff7e4af78985eeecb7b9a652136",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-mightytips-yahoo-sports-preview",
+    "evidence-1-mightytips-preview",
+    "evidence-2-sports-mole-preview",
+    "evidence-3-yahoo-sports-playmakerstats-preview",
+    "evidence-4-yahoo-sports-preview"
+  ],
+  "rationale": "The research is internally consistent and cross-verified: Villa's midweek UCL win and league position appear in multiple independent outlets (MightyTips, Yahoo), Forest's winless run and 0-0 vs Tottenham are corroborated across two sources, and the injury/suspension picture comes from a reputable specialist preview (Sports Mole). Sources are pre-match previews rather than primary data, which caps reliability at moderate, but the packet itself flags this and the single-match H2H limitation. Reasoning is adequate and honest: it identifies a home-favourite base case while explicitly constructing a contrary case (Villa's own winless league form, midfield absences, midweek fatigue, Forest's defensive shape) that justifies the tempered 0.46/0.28/0.26 forecast and medium confidence rather than an overconfident home call. Limitations (no confirmed lineups, elevated variance from both sides winless, fatigue unmeasurable) are material and accurately stated. No unexplained leaps, no veto triggers, ranking direction is well-supported by the aggregated evidence. Minor deduction: reliance on tertiary preview outlets and a limited H2H sample, hence CLEAR rather than CLEAR at maximum confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:2a635c42-0bf2-4138-83db-4bfce971290c",
+    "run_id": "2a635c42-0bf2-4138-83db-4bfce971290c",
+    "model": "glm-5.2"
+  }
+}

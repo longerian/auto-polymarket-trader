@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260911T000548Z-m023-t24-0b33a73f69c8",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:2f3c11e981cb2358da986211a9069c2979b92ca97b7a0347d90e24c2f1b64c36",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "material_evidence_ids": [
+    "evidence-4-sky-sports-fixtures-preview"
+  ],
+  "rationale": "The reasoning framework is sound: the summary's probability derivation (away 0.52 / draw 0.26 / home 0.22) is internally coherent with the stated injury context (Saliba/Timber out; Rice/Guimaraes/Mosquera doubtful), fatigue factors, and Sunderland's home form, and appropriately tempers confidence to 'medium' rather than overclaiming. Limitations are honestly disclosed (no lineups at T-24, no market prices per contract, uncertain rotation impact) and the contrary_case is substantive. However, the evidence base is thin: a single item from a reputable outlet (Sky Sports) that is explicitly contextual/season-preview rather than match-specific, offering no direct support for the probabilities assigned to this fixture. The injuries, form, and fixture details cited in the summary and contrary_case are not backed by any cited evidence item, which weakens auditability of the quantitative forecast. This is not veto-worthy — the source is reliable, the reasoning is transparent and calibrated, and no contract violations are apparent — but the gap between a detailed quantitative forecast and a single background-only citation warrants WATCH rather than CLEAR. Recommend richer match-specific sourcing (injury reports, form data) in future packets.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:cb7abf5c-74d4-4b48-bbb8-0c84b8f25a5d",
+    "run_id": "cb7abf5c-74d4-4b48-bbb8-0c84b8f25a5d",
+    "model": "glm-5.2"
+  }
+}

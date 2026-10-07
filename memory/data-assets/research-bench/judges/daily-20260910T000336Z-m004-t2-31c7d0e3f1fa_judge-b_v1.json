@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260910T000336Z-m004-t2-31c7d0e3f1fa",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:0a5d9f6a039f15b764d9f9858e78caaf878f9ac3c5e44d84f7320ecc245ae2a7",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-football-whispers-preview",
+    "evidence-1-toffeeweb-syndicated-preview",
+    "evidence-2-whoscored-statistical-preview",
+    "evidence-4-comuniate-spanish-local-injury-tracker"
+  ],
+  "rationale": "Research quality is high. The core claim — Sevilla favored via form gap (7 pts/4 vs 1 pt/4 coming off 0-5) and asymmetric availability (~9 Valencia absences vs 2 for Sevilla) — is corroborated across four independent source types: English match-day preview (evidence-0), syndicated preview (evidence-1), a statistics provider with rating-based comparison and no prediction bias (evidence-2), and a Spanish-language local injury tracker whose player-by-player detail (Sadiq hamstring, Diego López ACL, Diakhaby muscle) matches the English lists independently (evidence-4). Evidence-3 (lineup continuity) is consistent but more derivative; not flagged as material. Reasoning is calibrated rather than overconfident: ranking home > draw > away matches the stated market prices, confidence is 'medium' not 'high', a genuine contrary_case is articulated (H2H Valencia win, Corberán desperation, Sevilla's two-game winless run at ~0.50 combined for away/draw), and limitations honestly disclose that lineups were probable-not-confirmed ~90 min pre-kickoff and that some timestamps are context-inferred. No veto triggers, no reliance on unverifiable claims, no market-blind violation. Only minor deduction: Toffeeweb is a syndicated Everton-focused outlet (odd venue for La Liga content), and probable-XI inference adds residual uncertainty — hence CLEAR at 0.85 rather than higher.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:02f3b71f-1872-45b0-88a5-3d318e805a69",
+    "run_id": "02f3b71f-1872-45b0-88a5-3d318e805a69",
+    "model": "glm-5.2"
+  }
+}

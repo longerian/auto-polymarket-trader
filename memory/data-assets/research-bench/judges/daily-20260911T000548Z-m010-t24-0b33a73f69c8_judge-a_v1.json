@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m010-t24-0b33a73f69c8",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:d0cdce5d79246c8afc330ebf65f864db13e6520b8e3c541092ed4cce699ac24a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-sports-mole-preview",
+    "evidence-2-sports-mole-preview",
+    "evidence-3-premier-league-official-site-ipswich-town-overview",
+    "evidence-4-whoscored-match-preview"
+  ],
+  "rationale": "The research is internally consistent and adequate for a medium-confidence home-favored forecast. Sources are reputable and timely: ESPN/PL table for standings, Sports Mole for team news (injuries), PremierLeague.com for Ipswich form, WhoScored for the opposing preview — all published at or before the cutoff. Key material facts are corroborated across independent sources: Palace's depleted attack (Mateta, Sarr, Riad out) is acknowledged in evidence AND in limitations AND in the contrary case, showing the reasoning did not cherry-pick. The forecast (home 0.45, draw 0.28, away 0.27) honestly reflects the tension between Palace's structural edges (home, squad depth, H2H 1-0 wins, cup momentum) and their injuries/poor defensive record, and the draw/away gap being near coin-flip is a calibrated, non-overconfident read. Weaknesses are minor: H2H evidence dates to 2024-25 with a heavily rebuilt Ipswich squad (temporal relevance caveat only partially flagged), injury news rests on a single preview source without independent confirmation, and no explicit market-price comparison is offered despite 'market_consistency: aligned'. These are quality gaps that merit WATCH-level attention at most, but the conclusion is well-supported, contrary evidence is fairly stated, and no fabricated or post-cutoff information is present. No grounds for veto.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:64bfd56f-030b-4324-9d67-17f0b38ce935",
+    "run_id": "64bfd56f-030b-4324-9d67-17f0b38ce935",
+    "model": "glm-5.2"
+  }
+}

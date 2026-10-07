@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260911T000548Z-m012-t24-0b33a73f69c8",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0effdf2a7daeb7037aa425fb4962061918222a336dbec21df1bcff4abb8265ab",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-1-sports-mole-match-preview"
+  ],
+  "rationale": "The single cited evidence item (Sports Mole match preview, published 2026-09-10, before cutoff) is from a reputable mainstream football preview outlet and directly supports the 'home' ranking via Espanyol's poor recent form (1 point from last three, standing 12th on 4 points). However, several claims in the summary and contrary_case are NOT backed by any cited evidence item: Osasuna's standing (8th, 7 pts), Budimir's 4 goals, the injury lists for both sides (Puado, Kike Garcia, Oroz, Herrando, Moi Gomez), the H2H result, and Osasuna's defensive concessions. These are plausible for a preview-derived analysis but unverifiable within the packet. The probability forecast (0.44/0.28/0.28) lists draw and away as equal yet ranks draw above away — a minor internal inconsistency. The market-blind limitation, unconfirmed lineups, and small 4-round sample are honestly disclosed, and a reasonable contrary case is presented. No veto triggers (no fabrication indicators, no market leakage, no hindsight contamination), but the thin evidence base (one item) relative to the breadth of claims warrants WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:d120794d-2ea7-47d8-addf-bc9a02925679",
+    "run_id": "d120794d-2ea7-47d8-addf-bc9a02925679",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m008-t24-0b33a73f69c8",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:29bf4c3abd4c3e9c625072febc00771af77bcff7e4af78985eeecb7b9a652136",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-1-mightytips-preview",
+    "evidence-2-sports-mole-preview",
+    "evidence-4-yahoo-sports-preview"
+  ],
+  "rationale": "The research is internally consistent and methodologically adequate. Evidence quality is moderate: all five items are dated pre-cutoff (2026-09-11) preview sources (MightyTips/Yahoo, Sports Mole) that are cross-consistent on match facts (Villa's 3-2 UCL win at Club Brugge, Forest's D2 L2 winless start, 0-0 vs Spurs, 4-0 last H2H). The Sports Mole injury report (evidence-2) is the most decision-relevant and comes from a reputable team-news source. Reasoning adequately balances both sides: the home lean (0.46/0.28/0.26) is justified by form divergence, home advantage, and H2H, while a genuine contrary_case and limitations section correctly flags Villa's own winless league start, midfield absences, midweek UCL fatigue, and Forest's defensive resilience. Confidence is appropriately set to medium rather than high given the acknowledged variance (both sides winless, unconfirmed lineups). The 0.46 home probability is a moderate favourite, not overconfident, and is consistent with the mixed evidence. No veto triggers: no fabricated sources, no hindsight leakage, no unsupported certainty. Minor weaknesses — reliance on preview aggregators for one source pair, single-match H2H sample — are disclosed and do not undermine the forecast. Verdict: CLEAR.",
+  "packet_digest_copy": "sha256:29bf4c3abd4c3e9c625072febc00771af77bcff7e4af78985eeecb7b9a652136",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:19fac9a3-0420-4ec1-aa19-9290b3c59a8d",
+    "run_id": "19fac9a3-0420-4ec1-aa19-9290b3c59a8d",
+    "model": "glm-5.2"
+  }
+}

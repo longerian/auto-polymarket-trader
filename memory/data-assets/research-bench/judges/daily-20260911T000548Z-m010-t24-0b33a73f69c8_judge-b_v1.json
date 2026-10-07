@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260911T000548Z-m010-t24-0b33a73f69c8",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:d0cdce5d79246c8afc330ebf65f864db13e6520b8e3c541092ed4cce699ac24a",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-page-premier-league-table",
+    "evidence-1-sports-mole-preview",
+    "evidence-2-sports-mole-preview",
+    "evidence-3-premier-league-official-site-ipswich-town-overview",
+    "evidence-4-whoscored-match-preview",
+    "evidence-5-the-athletic-crystal-palace-fixtures-2026-27"
+  ],
+  "rationale": "The assessment meets contract standards. (1) Evidence quality: six items from generally reliable football sources (ESPN, Premier League official site, Sports Mole, WhoScored, The Athletic), each with concrete, checkable claims (standings, injury lists, results, squad context). All claims are internally consistent — no contradictions between sources. (2) Reasoning adequacy: the ranking home > draw > away is supported by multiple independent lines: home advantage, deeper established squad (evidence-5), H2H 1-0 wins and midweek cup momentum (evidence-2), and Ipswich's poor results vs stronger sides (evidence-3). Crucially, the research does not overclaim: it explicitly weighs the contrary case (Palace missing Mateta/Sarr, conceded 8 in 3, Europa League rotation risk), sets medium confidence, and acknowledges the draw/away gap (0.28 vs 0.27) is effectively noise. Weaknesses are minor and disclosed rather than hidden: only 3 league games of 2026-27 data (small sample, stated in limitations), the H2H evidence dates to 2024-25 and predates both squads' turnover, and evidence-0 correctly supports no outcome (null). No vetoes, no unsupported claims, no stale-result cherry-picking beyond the disclosed 2024-25 H2H. Minor caveat: reliance on a single preview (Sports Mole) for both injury and H2H claims is mild source concentration, but cross-checked by WhoScored team news. Verdict: CLEAR — well-sourced, calibrated, and honest about uncertainty.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:e92d48fe-b8ce-41e7-b6c6-31a987acc907",
+    "run_id": "e92d48fe-b8ce-41e7-b6c6-31a987acc907",
+    "model": "glm-5.2"
+  }
+}

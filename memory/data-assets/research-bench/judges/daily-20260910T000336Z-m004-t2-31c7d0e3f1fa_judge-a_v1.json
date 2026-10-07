@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260910T000336Z-m004-t2-31c7d0e3f1fa",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0a5d9f6a039f15b764d9f9858e78caaf878f9ac3c5e44d84f7320ecc245ae2a7",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-football-whispers-preview",
+    "evidence-1-toffeeweb-syndicated-preview",
+    "evidence-2-whoscored-statistical-preview",
+    "evidence-3-yahoo-sports-playmakerstats-preview",
+    "evidence-4-comuniate-spanish-local-injury-tracker"
+  ],
+  "rationale": "Evidence base is strong and multi-layered: (1) five independent sources including a statistics provider (WhoScored) and a local-language injury tracker (comuniate.com) cross-corroborate the central claims — Sevilla's settled squad vs Valencia's ~9-man injury crisis — with specific, consistent details (injured player names, injury types, expected return dates). (2) Reasoning is balanced: the ranking home > draw > away aligns with market prices (0.49/0.28/0.22), confidence capped at medium, and a genuine contrary case is documented (Valencia's H2H edge, Sevilla's two-game winless run). (3) Limitations are honestly disclosed (lineups unconfirmed ~90 min pre-kickoff, unverified weather, imprecise publication timestamps). Minor deductions: preview sources (Football Whispers, Toffeeweb syndication) are mid-tier prediction-site rungs with inferred freshness, and the drawn H2H sample is thin — hence not maximum confidence, but no red flags, no veto triggers, and no reliance on unavailable information. All material evidence IDs cited above are the load-bearing corroboration chain.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:76b75ef0-8590-45eb-b6b1-19273d4d2bd5",
+    "run_id": "76b75ef0-8590-45eb-b6b1-19273d4d2bd5",
+    "model": "glm-5.2"
+  }
+}

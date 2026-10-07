@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260910T000336Z-m004-t2-31c7d0e3f1fa",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-football-whispers-preview",
+      "evidence-1-toffeeweb-syndicated-preview",
+      "evidence-2-whoscored-statistical-preview",
+      "evidence-3-yahoo-sports-playmakerstats-preview",
+      "evidence-4-comuniate-spanish-local-injury-tracker"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

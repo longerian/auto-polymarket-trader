@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m005-t24-0b33a73f69c8",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:32ee3b3d67d22e57fb2e450adfd5bf20731492003f52a1048db6175c8056c6ce",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-espn-sc-freiburg-results",
+    "evidence-1-espn-sc-freiburg-results",
+    "evidence-2-bundesliga-official-matchday-2-highlights-bmg-3-4-elv",
+    "evidence-3-espn-match-team-stats-gladbach-v-elversberg"
+  ],
+  "rationale": "The research is well-structured and market-blind compliant. Core form claims are sourced to ESPN team results pages (reliable primary sports data aggregator) and Bundesliga official highlights; the negative Gladbach xG/shots claim is corroborated by ESPN match team stats, which strengthens the argument beyond raw scorelines. The Reitz transfer claim (DW, reputable German outlet) and the H2H context (club source, flagged with an appropriate reliability_note and supports=null, correctly not counted as directional evidence) are supplementary. Reasoning is balanced: contrary_case is substantive (Gladbach shot volume, small sample, fixture congestion), limitations honestly flag the 2-matchday sample and international-break lineup uncertainty, and the medium-confidence 0.48/0.27/0.25 forecast is a reasonable calibrated output rather than overconfident. All evidence predates the 2026-09-11T00:20 cutoff. No fabricated or circular sourcing detected. Minor deduction: evidence-5's H2H pattern is loosely sourced from a fixtures-release page rather than actual H2H data, but it was properly discounted. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9185cce8-60ee-4258-8779-d631326faae2",
+    "run_id": "9185cce8-60ee-4258-8779-d631326faae2",
+    "model": "glm-5.2"
+  }
+}
