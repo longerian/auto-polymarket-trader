@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-10-06T13:15:00Z",
-  "note": "2026-10-06 run: k3-on. Spawned 2 fresh markets (4323343/4323357) with schema-hint envelopes. 4323357 (Depor-Betis) staged ~10s, promoted+consumed: research_gap, register entry added same run. 4323343 (Atlético-Real): a1 no staging after 120s bounded wait -> #341 bail-out (timed_out ledger row); staging then arrived late, discovered via 3a diagnose, deterministic promote succeeded (a2 completed_valid): research_gap (Huijsen disciplinary/targeting pattern); its register row DEFERRED to next run (same-run single-write contract on missing-signals.md). 3 stale-staging markets (4319490/4319505/4319528) not re-dispatched: stale invalid staging would pass existence check and fail promote again; requires manual discard decision (10/05 note stands).",
+  "updated_at": "2026-10-07T13:20:00Z",
+  "note": "2026-10-07 run: k3-on. Backfilled deferred missing-signals register row for 4323343 (Atlético-Real, Huijsen disciplinary/targeting pattern). Promote attempts on stale stagings 4319528 and 4319505 both FAILED deterministic validation (post_match_evidence[0] missing post_match_claim, exit 4); now all 3 pending markets (4319490/4319528/4319505) blocked on manual discard decision — same schema defect. No new spawns (no new resolved markets; stale staging would fail promote anyway).",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -340,13 +340,13 @@
       "market_id": "4319528",
       "match": "Fulham vs Manchester United",
       "date": "2026-09-20",
-      "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; awaiting promote+consume next run"
+      "note": "repo staging exists (unpromoted); 2026-10-07 run promote attempt FAILED validation (post_match_evidence[0] missing post_match_claim, exit 4); staging left in place; re-dispatch blocked without manual discard; needs human discard decision"
     },
     {
       "market_id": "4319505",
       "match": "Paderborn vs Hoffenheim",
       "date": "2026-09-20",
-      "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; awaiting promote+consume next run"
+      "note": "repo staging exists (unpromoted); 2026-10-07 run promote attempt FAILED validation (post_match_evidence[0] missing post_match_claim, exit 4); staging left in place; re-dispatch blocked without manual discard; needs human discard decision"
     }
   ]
 }
