@@ -1,0 +1,115 @@
+{
+  "market_id": "4319490",
+  "match": "Schalke 04 vs SV Elversberg, Bundesliga Matchday 4, 2026-09-20, VELTINS-Arena",
+  "settled": {
+    "winning_outcome": "draw",
+    "score": "0-0",
+    "resolved_at": "2026-09-20T17:38:12Z",
+    "source": "gamma"
+  },
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/m012.json",
+  "decision_cutoff_at": "2026-09-20T12:05:17Z",
+  "research_forecast": {
+    "home": 0.34,
+    "draw": 0.28,
+    "away": 0.38,
+    "confidence": "medium",
+    "veto_reasons": []
+  },
+  "attribution_class": "research_gap",
+  "attribution_rationale": "The research forecast draw at 0.28 (lowest of three outcomes) and favored an away win, driven by Elversberg's attacking form and Elo edge. Post-match evidence shows the game was an extreme low-chance stalemate: each side registered only 1 shot on goal and 0 big chances created (ESPN), with defenses dominant and both attacks depleted by injuries. The decisive, pre-cutoff-verifiable information the research missed was the full injury/availability picture on BOTH attacking units: Schalke were without Højlund (Achilles), Ljubičić (knee) and doubtful Gantenbein/Lasme, while Elversberg were without Seifert and Zimmerschied and likely to miss Onyeka (head injury vs Bayern). The research artifact only partially captured this (Ljubičić out, Zimmerschied doubtful) and explicitly listed 'no injury or lineup data available in the feature snapshot' as a limitation. Bundesliga.com official probable-teams news (published before cutoff) and the bulinews preview (published before cutoff) carried the full absentee list. Correctly pricing the combined attacking depletion plus Schalke's established low-scoring defensive profile under Muslić (0-0 vs Bayern on Sept 5) would have materially raised P(draw). Secondary contributors exist (match_variance: Mokwa post-shot 48', Katic missed sitter 54', Karius double save 57'; execution_of_known_risk: research itself acknowledged draw plausibility via Schalke's home resilience), but the dominant, actionable miss was informational, hence research_gap.",
+  "post_match_evidence": [
+    {
+      "claim": "Schalke and Elversberg battled to a goalless draw at the Veltins-Arena, with the Royal Blues' Hasan Kuruçay named Man of the Match after a commanding defensive display.",
+      "source_name": "Bundesliga.com (official league, English match report)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/schalke-elversberg-match-report-highlights-matchday-4-kurucay-39288",
+      "published_at": "2026-09-20T19:30:00Z",
+      "tier": "official_league_media"
+    },
+    {
+      "claim": "Schalke and Elversberg drew 0-0 in the Bundesliga: Duels and defense ruled, while Hasan Kuruçay's 8.4 Sofascore Rating anchored a clean sheet at VELTINS-Arena.",
+      "source_name": "Sofascore (structured data)",
+      "source_url": "https://www.sofascore.com/football/match/sv-07-elversberg-fc-schalke-04/FabsYbb",
+      "published_at": "2026-09-20T17:30:00Z",
+      "tier": "structured_data"
+    },
+    {
+      "claim": "Schalke 0-0 Elversberg: match stats show each side with only 1 shot on goal, 0 big chances created for Schalke (1 for Elversberg), 4 corners each, and 60%-40% possession in Elversberg's favor.",
+      "source_name": "ESPN (match stats)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884783/sv-elversberg-schalke-04",
+      "published_at": "2026-09-20T17:30:00Z",
+      "tier": "structured_data"
+    },
+    {
+      "claim": "S04 and Elversberg share the points at the VELTINS-Arena: Mokwa hit the post from an offside position, Karius made two sharp stops to deny Lukas Petkov, and defenders were well on top in a 0-0 draw.",
+      "source_name": "schalke04.de (club official, English report)",
+      "source_url": "https://schalke04.de/en/bundesliga-en/elversberg-report-home-2627/",
+      "published_at": "2026-09-20T19:00:00Z",
+      "tier": "club_official"
+    },
+    {
+      "claim": "Viel Kampf, wenig Gefahr: Mokwa traf den Pfosten, stand aber im Abseits (48.); Katic beförderte Aouchiches Freistoßhereingabe aus kurzer Distanz über den Kasten (54.); Karius vereitelte mit einem Reflex Petkovs Abschluss (57.). Schalke und Elversberg ermittelten keinen Sieger.",
+      "source_name": "kicker.de (German specialist media, match report)",
+      "source_url": "https://www.kicker.de/schalke-gegen-elversberg-2026-bundesliga-5226843/spielbericht",
+      "published_at": "2026-09-20T19:30:00Z",
+      "tier": "local_specialist_media"
+    },
+    {
+      "claim": "Nach dem Seitenwechsel vergab Abwehrchef Nikola Katic die Chance zur Schalker Führung, als er nach Flanke von Adil Aouchiche den Ball knapp über die Latte setzte (54.). Auf der Gegenseite scheiterte Lukas Petkov an Schalke-Keeper Loris Karius. Schalke und Elversberg gehen mit einem Remis in die Länderspielpause.",
+      "source_name": "Sport1.de (German specialist media)",
+      "source_url": "https://www.sport1.de/news/fussball/bundesliga/2026/09/schalke-und-elversberg-gehen-mit-remis-in-die-laenderspielpause",
+      "published_at": "2026-09-20T19:30:00Z",
+      "tier": "local_specialist_media"
+    },
+    {
+      "claim": "Schalke und Elversberg trennten sich in einem umkämpften Duell der Bundesliga-Aufsteiger mit 0:0; beide Teams überzeugten in der Defensivarbeit, offensiv misslang meist die letzte Aktion.",
+      "source_name": "Sportschau.de (ARD, German first-tier media)",
+      "source_url": "https://www.sportschau.de/fussball/bundesliga/schalke-und-elversberg-belohnen-sich-nicht,spielbericht-schalke-04-sv-elversberg-100.html",
+      "published_at": "2026-09-20T19:30:00Z",
+      "tier": "german_first_tier_media"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Schalke 0-0 Elversberg: match stats show each side with only 1 shot on goal, 0 big chances created for Schalke (1 for Elversberg), 4 corners each, and 60%-40% possession in Elversberg's favor.",
+      "pre_match_source_url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "pre_match_published_at": "2026-09-18T10:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:05:17Z",
+      "evidence_diff_class": "research_gap",
+      "original_evidence_ref": "runs/20260920T000421Z/research/m012.json#evidence[4]"
+    },
+    {
+      "post_match_claim": "S04 and Elversberg share the points at the VELTINS-Arena: Mokwa hit the post from an offside position, Karius made two sharp stops to deny Lukas Petkov, and defenders were well on top in a 0-0 draw.",
+      "pre_match_source_url": "https://bulinews.com/schalke-04-elversberg-preview-two-promoted-sides-lock-horns",
+      "pre_match_published_at": "2026-09-19T12:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:05:17Z",
+      "evidence_diff_class": "research_gap",
+      "original_evidence_ref": "runs/20260920T000421Z/research/m012.json#evidence[5]"
+    }
+  ],
+  "candidate_detail": [
+    {
+      "summary": "Full combined injury/availability picture pre-cutoff (bundesliga.com official probable teams, ~Sep 18): Schalke OUT Højlund (Achilles), Ljubičić (knee); DOUBTFUL Gantenbein (ankle), Lasme (calf). Elversberg OUT Seifert; DOUBTFUL Onyeka (knock), Zimmerschied (match fitness). Research artifact knew only of Ljubičić (out) and Zimmerschied (doubtful) and flagged missing injury/lineup data as a limitation. Both attacks being simultaneously depleted was a pre-verifiable draw-amplifying signal (both sides finished with 1 shot on goal and ~0 big chances created).",
+      "supports_outcome": "draw"
+    },
+    {
+      "summary": "Elversberg's away-attack availability degraded further than research assumed (bulinews preview, Sep 19: Onyeka unlikely after head injury vs Bayern; Seifert and Zimmerschied out) while research's WhoScored evidence asserted 'otherwise Elversberg have a near-full strength squad'. This overestimated away-win probability; the actual away XI lacked its first-choice wide/forward options and produced a low-chance away performance.",
+      "supports_outcome": "draw"
+    }
+  ],
+  "alternative_classes_considered": [
+    {
+      "class": "execution_of_known_risk",
+      "rejected_because": "Research did acknowledge Schalke's defensive resilience (0-0 vs Bayern) and modest draw probability, but it materially under-informed the injury cluster and overstated Elversberg's squad availability, so the draw was not adequately priced as a known risk."
+    },
+    {
+      "class": "match_variance",
+      "rejected_because": "Fine margins existed (Mokwa post 48', Katić miss 54', Karius saves 57'), but the underlying chance-starved game state was broadly foreseeable from the combined attacking absences and Schalke's low-block profile; variance amplified rather than created the outcome."
+    },
+    {
+      "class": "post_decision_information",
+      "rejected_because": "All identified draw-relevant signals (injury lists, probable lineups, coach quotes) were published before 2026-09-20T12:05:17Z; no post-cutoff information was needed to correct the forecast."
+    }
+  ],
+  "lesson_note": "For newly promoted sides with T-24 blind research: always ingest official league probable-teams/injury feeds (bundesliga.com team news) pre-cutoff; combined attacking depletion on both sides should shift probability mass to draw and unders."
+}

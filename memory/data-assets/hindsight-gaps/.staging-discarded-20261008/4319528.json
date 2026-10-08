@@ -1,0 +1,123 @@
+{
+  "market_id": "4319528",
+  "fixture": "Fulham vs Manchester United, Premier League 2026-09-20",
+  "settled": {
+    "winning_outcome": "draw",
+    "score": "1-1",
+    "resolved_at": "2026-09-20T17:39:43Z",
+    "source": "gamma"
+  },
+  "decision_context": {
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/m013.json",
+    "decision_cutoff_at": "2026-09-20T12:14:47Z",
+    "forecast_probabilities": { "home": 0.42, "draw": 0.28, "away": 0.30 },
+    "top_ranked": "home",
+    "confidence": "medium",
+    "limitations": [
+      "feature_snapshot build_failed:fixture_unresolved — no quantitative feature bundle available; assessment based on qualitative web evidence only",
+      "kickoff 2026-09-20T15:30Z is ~3h away at research time; confirmed lineups may not yet be public"
+    ]
+  },
+  "attribution_class": "research_gap",
+  "attribution_rationale": "The home tilt (0.42) rested primarily on a squad-health differential ('Fulham healthiest side, only Cairney out' vs 'United missing several key players'). Pre-cutoff sources published before 2026-09-20T12:14:47Z already contradicted both legs: (a) Kenny Tete was confirmed out with concussion (Arbeloa, Fri 19 Sep), and (b) Baleba and de Ligt had recovered/travelled with the United squad (MEN, 20 Sep 11:49Z). The research also over-weighted Fulham 'momentum' while Fulham were in fact winless and bottom of the table with worse underlying xG numbers than United. Post-match xG (1.57 vs 1.59) confirmed genuine parity consistent with the draw; the 89' deflected equalizer adds variance flavor but the evidence gap was real, knowable pre-cutoff, and material to the 3-way split. Therefore research_gap (not execution_of_known_risk: the contrary H2H case was known but the injury-status errors were not; not post_decision_information: all cited corrections predate the cutoff).",
+  "post_match_evidence": [
+    {
+      "claim": "Fulham were missing both Tom Cairney and Kenny Tete, with Tete still in concussion protocol after being hit by the ball in the draw at Liverpool",
+      "source_name": "Last Word on Sports (confirmed lineups) / Athlon Sports",
+      "source_url": "https://lastwordonsports.com/football/2026/09/20/fulham-vs-manchester-united-lineups/",
+      "published_at": "2026-09-20T14:30:00Z",
+      "ladder_tier": "club-official/confirmed-lineup reporting (Arbeloa press quotes)"
+    },
+    {
+      "claim": "Matthijs de Ligt and Carlos Baleba returned to Manchester United's travelling squad for the Fulham game, leaving Ugarte as the lone sidelined central midfielder",
+      "source_name": "Manchester Evening News",
+      "source_url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/premier-league-man-utd-fulham-34643739",
+      "published_at": "2026-09-20T11:49:00Z",
+      "ladder_tier": "local specialist media"
+    },
+    {
+      "claim": "The match ended 1-1 with almost nothing to separate the sides on underlying numbers: Fulham 1.57 xG to United's 1.59, despite United firing 29 shots to Fulham's 12",
+      "source_name": "ESPN / Opta Analyst",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401878777",
+      "published_at": "2026-09-20T17:30:00Z",
+      "ladder_tier": "structured data"
+    },
+    {
+      "claim": "Alvaro Arbeloa remained without a victory as Fulham manager after five matches, Fulham having entered the fixture winless in the Premier League",
+      "source_name": "ESPN game analysis",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401878777",
+      "published_at": "2026-09-20T17:30:00Z",
+      "ladder_tier": "structured data / match report"
+    },
+    {
+      "claim": "Matheus Cunha's 89th-minute deflected strike rescued a point for Manchester United after Lisandro Martinez's 63rd-minute own goal had put Fulham ahead",
+      "source_name": "The Guardian match report",
+      "source_url": "https://www.theguardian.com/football/2026/sep/20/fulham-manchester-united-premier-league-match-report",
+      "published_at": "2026-09-20T18:00:00Z",
+      "ladder_tier": "national match report"
+    }
+  ],
+  "pre_match_verifiable_signals": [
+    {
+      "signal": "Tete ruled out (concussion), Sessegnon late fitness test — contradicts 'Cairney only absence'",
+      "source_name": "Sports Mole preview (Arbeloa press conference)",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/fulham-vs-man-utd-prediction-team-news-lineups_605390.html",
+      "published_at": "2026-09-19T15:30:00Z"
+    },
+    {
+      "signal": "Baleba and De Ligt recovered/travelling; Ugarte lone CM sidelined",
+      "source_name": "Manchester Evening News",
+      "source_url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/premier-league-man-utd-fulham-34643739",
+      "published_at": "2026-09-20T11:49:00Z"
+    },
+    {
+      "signal": "Fulham winless (0-1-3), bottom of table entering MD5",
+      "source_name": "USA Today match preview",
+      "source_url": "https://www.usatoday.com/story/sports/soccer/epl/2026/09/20/where-to-watch-fulham-manchester-united-prediction-odds-stream/91849636007/",
+      "published_at": "2026-09-20T10:06:00Z"
+    },
+    {
+      "signal": "United superior underlying profile: 0.88 xG conceded/game vs Fulham 1.36",
+      "source_name": "The Hard Tackle preview",
+      "source_url": "https://thehardtackle.com/round-up/2026/09/20/fulham-vs-manchester-united-preview-prediction-probable-lineups-tactics-team-news-stats/",
+      "published_at": "2026-09-20T00:00:00Z"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Fulham were missing both Tom Cairney and Kenny Tete, with Tete still in concussion protocol after being hit by the ball in the draw at Liverpool",
+      "pre_match_source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/fulham-vs-man-utd-prediction-team-news-lineups_605390.html",
+      "pre_match_published_at": "2026-09-19T15:30:00Z",
+      "decision_cutoff_at": "2026-09-20T12:14:47Z",
+      "evidence_diff_class": "research_gap",
+      "original_evidence_ref": "m013.json evidence[0] (RotoWire 2026-09-17: 'Tom Cairney (knee surgery...) is the only ruled-out player')"
+    },
+    {
+      "post_match_claim": "Matthijs de Ligt and Carlos Baleba returned to Manchester United's travelling squad for the Fulham game, leaving Ugarte as the lone sidelined central midfielder",
+      "pre_match_source_url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/premier-league-man-utd-fulham-34643739",
+      "pre_match_published_at": "2026-09-20T11:49:00Z",
+      "decision_cutoff_at": "2026-09-20T12:14:47Z",
+      "evidence_diff_class": "research_gap",
+      "original_evidence_ref": "m013.json evidence[1] (Al Jazeera 2026-09-19: 'Tom Heaton, Matthijs de Ligt and Amad Diallo all sidelined')"
+    },
+    {
+      "post_match_claim": "Alvaro Arbeloa remained without a victory as Fulham manager after five matches, Fulham having entered the fixture winless in the Premier League",
+      "pre_match_source_url": "https://www.usatoday.com/story/sports/soccer/epl/2026/09/20/where-to-watch-fulham-manchester-united-prediction-odds-stream/91849636007/",
+      "pre_match_published_at": "2026-09-20T10:06:00Z",
+      "decision_cutoff_at": "2026-09-20T12:14:47Z",
+      "evidence_diff_class": "research_gap",
+      "original_evidence_ref": "m013.json evidence[3] (WhoScored preview 2026-09-18: 'Fulham have rebuilt confidence recently')"
+    },
+    {
+      "post_match_claim": "The match ended 1-1 with almost nothing to separate the sides on underlying numbers: Fulham 1.57 xG to United's 1.59, despite United firing 29 shots to Fulham's 12",
+      "pre_match_source_url": "https://thehardtackle.com/round-up/2026/09/20/fulham-vs-manchester-united-preview-prediction-probable-lineups-tactics-team-news-stats/",
+      "pre_match_published_at": "2026-09-20T00:00:00Z",
+      "decision_cutoff_at": "2026-09-20T12:14:47Z",
+      "evidence_diff_class": "research_gap",
+      "original_evidence_ref": "m013.json limitations[0] (feature_snapshot build_failed — no quantitative xG-based parity check performed)"
+    }
+  ],
+  "residual_variance_note": "Both goals were high-variance events (comical own goal; 89' deflected equalizer off Affengruber). Even with corrected inputs, a draw at ~0.28 leaves substantial match_variance; the correctable error is the overstated home edge from stale injury and form reads.",
+  "generated_at": "2026-10-03T13:03:00Z",
+  "agent": "polymarket-specialist"
+}

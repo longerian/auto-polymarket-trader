@@ -1,0 +1,134 @@
+{
+  "market_id": "4319505",
+  "fixture": "SC Paderborn 07 vs TSG 1899 Hoffenheim, Bundesliga 2026/27 Matchday 4, 2026-09-20 17:30 UTC, Home Deluxe Arena",
+  "resolution": {
+    "winning_outcome": "home",
+    "score": "3-1",
+    "resolved_at": "2026-09-20T19:38:43Z",
+    "source": "gamma"
+  },
+  "decision_cutoff_at": "2026-09-20T00:10:41Z",
+  "research_artifact": {
+    "path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/m017.json",
+    "researched_at": "2026-09-20T00:10:41.279856Z",
+    "phase": "T-24 (T-2 not covered)",
+    "forecast_probabilities": { "home": 0.22, "draw": 0.27, "away": 0.51 },
+    "confidence": "medium",
+    "headline_evidence_for_away": [
+      "Paderborn 0 goals in 3 Bundesliga matches (0-3 L Dortmund, 0-1 L Freiburg, 0-0 D Mainz), framed as 'severe attacking dysfunction'",
+      "Hoffenheim scoring 2 goals per game; Elo gap ~63 points favoring Hoffenheim",
+      "Hoffenheim won most recent match 2-1 vs Stuttgart (2026-09-12)"
+    ],
+    "contrary_case_present": true,
+    "contrary_case_summary": "Hoffenheim leaky defense (2.67 GA/game), both away matches lost, Paderborn compact low-block could grind a draw or smash-and-grab win",
+    "limitations": [
+      "No injury or lineup data available at decision time",
+      "Web search quota exhausted; analysis relies on feature snapshot data and domain knowledge",
+      "Paderborn sample size only 3 matches",
+      "No head-to-head data available in the feature snapshot"
+    ]
+  },
+  "attribution_class": "research_gap",
+  "attribution_class_breakdown": {
+    "research_gap": "PRIMARY. Two material, publicly verifiable signals published before decision_cutoff_at were absent from the T-24 artifact: (1) Hoffenheim's Europa League away fixture at OFI Crete on 2026-09-17 (0-2 defeat) — a Thursday-to-Sunday short-rest away turnaround with prior travel to Greece; (2) Paderborn's underlying shot volume (33 attempts, 0 goals in 3 matches), indicating finishing underperformance rather than chance-creation dysfunction. Both signals pointed toward raising P(home) above the forecast 0.22, and both materialized in the outcome (Hoffenheim 'second defeat in three days'; Paderborn clinical 5 shots on target from 13).",
+    "execution_of_known_risk": "SECONDARY/CONTRIBUTING. The artifact's own contrary_case explicitly flagged Hoffenheim's defensive fragility (2.67 GA/game), both away losses, and a possible 'smash-and-grab' home win. The realized outcome matched this known-risk scenario; the forecast assigned it only ~0.22, arguably underweighting a scenario the artifact itself articulated.",
+    "match_variance": "CONTRIBUTING BUT NOT PRIMARY. Post-match xG strongly favored Hoffenheim (1.40-1.95 vs 0.70-0.89 depending on provider); Castañeda's 29' opener was a deflected corner follow-up carrying roughly 5% goal probability per Bundesliga Match Facts. On expected-goals alone the away-lean was defensible; the 3-1 scoreline was variance-heavy. However, the pre-cutoff omitted fatigue/schedule signal systematically tilted true P(home) above forecast, so the gap is not purely variance.",
+    "post_decision_information": "None identified as attribution-relevant. Halftime substitution context (Pieringer knee injury -> Tigges on, scored the 69' sealer) was in-match information unavailable and unforecastable at decision time; noted as match_variance color, not a candidate."
+  },
+  "post_match_evidence": [
+    {
+      "claim": "TSG Hoffenheim suffered a 3-1 (2-0) defeat away at SC Paderborn; goals from Castaneda (29') and Marino (42') gave the promoted side a 2-0 halftime lead, Daghim (50') pulled one back, and Tigges (69') sealed it.",
+      "source_name": "TSG Hoffenheim official club report",
+      "source_url": "https://www.tsg-hoffenheim.de/en/news/overview/2026/09/tsg-lose-3-1-in-paderborn",
+      "published_at": "2026-09-20T21:00:00Z",
+      "ladder_tier": "club_official",
+      "reliability_note": "Official club match report; authoritative for scoreline, goal sequence, and lineup changes (four changes from the Crete lineup: Machida, Conté, Daghim, Moerstedt in)."
+    },
+    {
+      "claim": "The 3-1 defeat gave Hoffenheim their second defeat in three days, following the 0-2 loss at OFI Crete in the UEFA Europa League on Thursday 2026-09-17.",
+      "source_name": "OneFootball (bulinews syndication)",
+      "source_url": "https://onefootball.com/en/news/paderborn-end-scoreless-start-with-emphatic-win-over-hoffenheim-43495293",
+      "published_at": "2026-09-20T19:22:00Z",
+      "ladder_tier": "specialist_media",
+      "reliability_note": "Syndicated bulinews match report; corroborated by kicker liveticker ('das 0:2 auf Kreta und nun das 1:3 in Paderborn') and fixture records (fotmob team fixtures)."
+    },
+    {
+      "claim": "Hoffenheim dominated possession 66% to 34%, attempted 635 passes to Paderborn's 325, and produced 22 total shots to 13. Paderborn put 5 shots on target to Hoffenheim's 2, and led Expected Goals on Target 1.76 to 0.65, despite trailing on overall xG 0.70 to 1.40.",
+      "source_name": "Sofascore news match analysis",
+      "source_url": "https://www.sofascore.com/news/paderborn-3-1-hoffenheim-clinical-finishing-beats-pressure",
+      "published_at": "2026-09-21T00:00:00Z",
+      "ladder_tier": "structured_data",
+      "reliability_note": "Provider event data; scoresandstats independently reports 1.95 xG to 0.89 for Hoffenheim — both providers agree Hoffenheim led overall xG while losing on shot quality conversion."
+    },
+    {
+      "claim": "Castañeda produced the 29th-minute breakthrough despite the chance carrying only a five-percent goal probability according to Bundesliga Match Facts, via a deflected shot after Hoffenheim failed to clear a corner.",
+      "source_name": "scoresandstats match recap",
+      "source_url": "https://www.scoresandstats.com/predictions/soccer/bundesliga/paderborn-vs-hoffenheim-odds-picks/2026-09-20",
+      "published_at": "2026-09-20T22:00:00Z",
+      "ladder_tier": "specialist_media",
+      "reliability_note": "Goal probability figure attributed to Bundesliga Match Facts; deflection corroborated by TSG official report ('Avdullahu gets a touch on it, but the ball ends up in the net')."
+    },
+    {
+      "claim": "Paderborn head coach Ralf Kettemann said after the 3-1 win: 'Von der Anlage her war es unser schlechtestes Spiel' ('in terms of the way we set up, it was our worst game'), conceding quality did not drive the result.",
+      "source_name": "DIE ZEIT / Westfälische Zeitung (dpa dispatch)",
+      "source_url": "https://www.zeit.de/news/2026-09/21/paderborns-trainer-mit-interessantem-fazit-nach-erstem-sieg",
+      "published_at": "2026-09-21T00:00:00Z",
+      "ladder_tier": "german_local_specialist_media",
+      "reliability_note": "dpa agency dispatch carried by multiple German outlets (zeit.de, wz.de); direct coach quote from post-match press conference."
+    }
+  ],
+  "pre_match_evidence": [
+    {
+      "claim": "Sports Mole preview (19 Sep 2026): Kettemann's side registered 33 attempts across their opening three league games without finding the net once ('plenty of promise but no product'); Hoffenheim 'arrive at the Home Deluxe Arena on short rest following Thursday's European exertions in Crete' after a 'shock 2-0 Europa League defeat away to OFI Crete'; Curda returned to full training Thursday.",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-hoffenheim-prediction-team-news-lineups_605458.html",
+      "published_at": "2026-09-19T00:00:00Z",
+      "verified_pre_cutoff": true,
+      "reliability_note": "Established preview outlet, dated 19 Sep 2026 per Sports Mole match guide cross-reference — published_at <= decision_cutoff_at (2026-09-20T00:10:41Z)."
+    },
+    {
+      "claim": "scores24 pre-match analysis: Hoffenheim had to 'switch back to league football and play an away match just three days later' after the Europa League trip — 'the fatigue factor could lead to rotation or reduce the visitors' intensity in the second half.'",
+      "source_name": "scores24 preview",
+      "source_url": "https://scores24.live/en/soccer/m-18-09-2026-paderborn-07-hoffenheim-prediction",
+      "published_at": "2026-09-18T00:00:00Z",
+      "verified_pre_cutoff": true,
+      "reliability_note": "Pre-match betting analysis page for the fixture (URL slug m-18-09-2026), published ahead of the match and before decision_cutoff_at."
+    },
+    {
+      "claim": "TSG Hoffenheim official pre-match (Ilzer, after the Crete defeat): 'Defeats have to hurt, but they mustn't paralyse us... We've analysed the match thoroughly. Our focus is already entirely on Paderborn.'",
+      "source_name": "TSG Hoffenheim official pre-match news",
+      "source_url": "https://www.tsg-hoffenheim.de/en/news/overview/2026/09/ilzer-we-have-to-put-our-all-into-every-action",
+      "published_at": "2026-09-18T12:00:00Z",
+      "verified_pre_cutoff": true,
+      "reliability_note": "Club-official pre-match quotes following the 2026-09-17 Europa League match; corroborates that the Crete result and short-rest context were public before decision_cutoff_at."
+    },
+    {
+      "claim": "TSG Hoffenheim official preview noted Paderborn's attacking struggles: 'All 33 shots on goal this season have failed to find the net', with Kettemann's side having 'worked consistently on improving their attacking threat in training all week' and positive external feedback on performances.",
+      "source_name": "TSG Hoffenheim official preview article",
+      "source_url": "https://www.tsg-hoffenheim.de/en/news/overview/2026/09/-5",
+      "published_at": "2026-09-18T12:00:00Z",
+      "verified_pre_cutoff": true,
+      "reliability_note": "Club-official opponent scouting piece published in the week of the match, before decision_cutoff_at."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "The 3-1 defeat gave Hoffenheim their second defeat in three days, following the 0-2 loss at OFI Crete in the UEFA Europa League on Thursday 2026-09-17.",
+      "pre_match_source_url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-hoffenheim-prediction-team-news-lineups_605458.html",
+      "pre_match_published_at": "2026-09-19T00:00:00Z",
+      "decision_cutoff_at": "2026-09-20T00:10:41Z",
+      "evidence_diff_class": "research_gap",
+      "original_evidence_ref": "/home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/m017.json#evidence[3] (Hoffenheim 'won their most recent match 2-1 vs Stuttgart 2026-09-12, positive momentum') — artifact momentum read ended at 2026-09-12; the 2026-09-17 Europa League away defeat and short-rest schedule congestion never entered evidence[] or limitations[]"
+    },
+    {
+      "post_match_claim": "Hoffenheim dominated possession 66% to 34%, attempted 635 passes to Paderborn's 325, and produced 22 total shots to 13. Paderborn put 5 shots on target to Hoffenheim's 2, and led Expected Goals on Target 1.76 to 0.65, despite trailing on overall xG 0.70 to 1.40.",
+      "pre_match_source_url": "https://www.tsg-hoffenheim.de/en/news/overview/2026/09/-5",
+      "pre_match_published_at": "2026-09-18T12:00:00Z",
+      "decision_cutoff_at": "2026-09-20T00:10:41Z",
+      "evidence_diff_class": "research_gap",
+      "original_evidence_ref": "/home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/m017.json#evidence[0] ('Paderborn has scored 0 goals in 3 Bundesliga matches... indicating severe attacking dysfunction') — artifact interpreted 0 goals as dysfunction while pre-cutoff public data (33 attempts) and post-match conversion (5 SoT -> 3 goals) show finishing variance, not chance-creation failure"
+    }
+  ],
+  "generated_at": "2026-10-03T13:06:00Z",
+  "notes": "attribution_class=research_gap chosen over match_variance because two pre-cutoff-verifiable signals (Hoffenheim EL short-rest fatigue; Paderborn shot-volume context) were omitted from the T-24 artifact and both aligned with the realized outcome; residual variance (deflected ~5% probability opener, xG inversion) is acknowledged in attribution_class_breakdown. No post_decision_information used for candidates."
+}
