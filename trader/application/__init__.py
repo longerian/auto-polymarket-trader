@@ -308,6 +308,34 @@ the future separately reviewed sequence-4 slice is exported nowhere.
 The boundary grants no provider query, spawn call, write,
 sequence-4, child-job, AgentResult, completeness (#260), GREEN, or
 production authority.
+
+It also exposes the additive V3-04V3c4c1 descriptor-scoped
+terminal-proof inventory in
+``trader.application.sidecar_spawn_terminal_inventory``: the frozen
+public inventory/verifier contract versions, fingerprint/id schema
+and id-prefix constants, the fixed verification cardinality-limit
+constants, the closed
+``SidecarSpawnTerminalInventoryClassification``
+(``all_accepted``/``rejected_units``/``empty``), the frozen
+``VerifySidecarSpawnTerminalInventoryRequest`` (one exact genuine
+committed c4a spawn-intent result plus one bounded tuple of genuine
+c4b3b terminal proofs, in any permutation), the narrow read-only
+``SidecarSpawnTerminalInventoryReadSource`` Protocol over exactly the
+existing strict occurrence read and the three existing c4b2/c4b3a
+reads, the typed fixed-secret-safe
+``SidecarSpawnTerminalInventoryRejection``, and the one
+``SidecarSpawnTerminalInventoryVerifier`` that prevalidates shape,
+cardinality, genuineness, and the complete lineage matrix, proves the
+current chain ends at exactly the sequence-3 SPAWN INTENT prefix,
+re-verifies every proof in canonical descriptor order through the
+unchanged c4b3b verifier over this same source, and mints one
+immutable content-addressed ``SidecarSpawnTerminalInventory`` with a
+private object-bound capability. Any rejected unit blocks successful
+SPAWN completion eligibility; no classification appends sequence 4,
+grants dispatch, proves child success, or implies AgentResult
+validity, #260 completeness/GREEN, or #229 fairness. The
+module-private genuine-inventory validator for the future separately
+reviewed sequence-4 slice is exported nowhere.
 """
 
 from trader.application.product_control_read import (
@@ -514,6 +542,24 @@ from trader.application.sidecar_spawn_provider_reconciliation import (
     SidecarSpawnProviderReconciliationService,
     SidecarSpawnProviderReconciliationTimeout,
 )
+from trader.application.sidecar_spawn_terminal_inventory import (
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_CONTRACT_VERSION,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_FINGERPRINT_SCHEMA,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_ID_PREFIX,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_ID_SCHEMA,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_OUTPUTS_PER_UNIT,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_PROOFS,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_TASKS_PER_WORK_ITEM,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_UNITS,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_WORK_ITEMS,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_VERIFIER_VERSION,
+    SidecarSpawnTerminalInventory,
+    SidecarSpawnTerminalInventoryClassification,
+    SidecarSpawnTerminalInventoryReadSource,
+    SidecarSpawnTerminalInventoryRejection,
+    SidecarSpawnTerminalInventoryVerifier,
+    VerifySidecarSpawnTerminalInventoryRequest,
+)
 from trader.persistence.sidecar_spawn_attempt_request import (
     SIDECAR_SPAWN_ATTEMPT_ID_PREFIX,
     SIDECAR_SPAWN_ATTEMPT_ID_SCHEMA,
@@ -617,6 +663,16 @@ __all__ = [
     "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_OBSERVATION_SCHEMA_VERSION",
     "SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REQUEST_SCHEMA",
     "SIDECAR_SPAWN_PROVIDER_REQUEST_SCHEMA",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_CONTRACT_VERSION",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_FINGERPRINT_SCHEMA",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_ID_PREFIX",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_ID_SCHEMA",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_OUTPUTS_PER_UNIT",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_PROOFS",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_TASKS_PER_WORK_ITEM",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_UNITS",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_WORK_ITEMS",
+    "SIDECAR_SPAWN_TERMINAL_INVENTORY_VERIFIER_VERSION",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "AssembleSidecarPrepareManifestRequest",
@@ -749,11 +805,17 @@ __all__ = [
     "SidecarSpawnProviderReconciliationUnknownReason",
     "SidecarSpawnProviderRequest",
     "SidecarSpawnProviderTimeout",
+    "SidecarSpawnTerminalInventory",
+    "SidecarSpawnTerminalInventoryClassification",
+    "SidecarSpawnTerminalInventoryReadSource",
+    "SidecarSpawnTerminalInventoryRejection",
+    "SidecarSpawnTerminalInventoryVerifier",
     "SidecarSpawnUnknownReason",
     "SidecarSpawnUnitDescriptor",
     "VerifySidecarCollectEffectRequest",
     "VerifySidecarPrepareEffectRequest",
     "VerifySidecarSpawnEffectRequest",
+    "VerifySidecarSpawnTerminalInventoryRequest",
     "assemble_sidecar_prepare_manifest",
     "build_sidecar_spawn_provider_binding",
     "build_sidecar_spawn_provider_reconciliation_binding",

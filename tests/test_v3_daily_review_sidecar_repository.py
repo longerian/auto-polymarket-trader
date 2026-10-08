@@ -2155,7 +2155,11 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # new c4b2 repository port; V3-04V3c4b3b added the read-only
         # terminal spawn-effect proof module over the same public
         # values and the existing c4b2/c4b3a read semantics (no
-        # persistence, no tables); every other application module —
+        # persistence, no tables), and V3-04V3c4c1 added the
+        # read-only descriptor-scoped terminal-proof inventory module
+        # over the same public values and the existing
+        # occurrence/c4b2/c4b3a read semantics (no persistence, no
+        # tables); every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
         if path.name in (
@@ -2173,6 +2177,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_spawn_effect_proof.py",
             "sidecar_spawn_provider_outcome.py",
             "sidecar_spawn_provider_reconciliation.py",
+            "sidecar_spawn_terminal_inventory.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")

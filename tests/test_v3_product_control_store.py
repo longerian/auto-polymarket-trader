@@ -2175,10 +2175,11 @@ def test_package_imports_exactly_the_declared_application_modules():
     # prepare completion module, V3-04V3c4a the additive
     # spawn-intent issuance module, V3-04V3c4b1 the additive
     # one-unit spawn-attempt request module (plus its two additive
-    # c4b1 persistence-contract imports), and V3-04V3c4b3b the
+    # c4b1 persistence-contract imports), V3-04V3c4b3b the
     # additive terminal spawn-effect proof module over the existing
-    # c4b2/c4b3a persistence contracts, to the two V3-04A/04B
-    # package modules.
+    # c4b2/c4b3a persistence contracts, and V3-04V3c4c1 the additive
+    # descriptor-scoped terminal-proof inventory module over the same
+    # existing contracts, to the two V3-04A/04B package modules.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
@@ -2195,6 +2196,7 @@ def test_package_imports_exactly_the_declared_application_modules():
         "trader.application.sidecar_spawn_intent",
         "trader.application.sidecar_spawn_provider_outcome",
         "trader.application.sidecar_spawn_provider_reconciliation",
+        "trader.application.sidecar_spawn_terminal_inventory",
         "trader.persistence.sidecar_spawn_attempt_request",
         "trader.persistence.sidecar_spawn_provider_outcome",
         "trader.persistence.sidecar_spawn_provider_reconciliation",
