@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260911T000548Z-m005-t2-bb13da12cb36",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:eb0d4b829b981dcf382e2b8d8acf27caaa389b23d8fe231249a4caefb6a45205",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-scfreiburg-com-official-club-site",
+    "evidence-1-bulinews-german-football-preview",
+    "evidence-2-bundesliga-com-official-league-site",
+    "evidence-3-yahoo-sports-bulinews-syndicated-preview",
+    "evidence-4-flashscore-de-matchday-injury-suspension-overview"
+  ],
+  "rationale": "The home case is well-supported by multiple independent, high-quality sources: an official club preview for squad availability (primary source), an official league site for form/standings, a Bundesliga-specialist outlet for opponent injuries, and a major syndicated publisher for H2H history — with stated cross-verification (Transfermarkt, sport.de, bundesliga.com matchday facts). Reasoning is adequately hedged: limitations correctly flag the early-season sample size and Gladbach's real attacking output, and a genuine contrary_case is articulated rather than suppressed. The ranking home > draw > away at high confidence is consistent with the evidence stack (form gap, availability asymmetry, historical away futility), and market_consistency=aligned implies no divergence between evidence and price. Two minor deductions: (1) a small internal inconsistency — the club preview claims 'no absentees' while Flashscore lists Muslija (ACL) out, which the research does not reconcile explicitly; (2) predicted rather than confirmed lineups. Neither undermines the direction or confidence materially. Weather evidence is immaterial and correctly excluded from any directional weight. No veto triggers, no unsupported claims, no hindsight leakage detected. Verdict: CLEAR with high confidence in the assessment's adequacy.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:4abd7750-eae3-4f4d-95a5-bc19ca449e97",
+    "run_id": "4abd7750-eae3-4f4d-95a5-bc19ca449e97",
+    "model": "glm-5.2"
+  }
+}

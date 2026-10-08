@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260911T000548Z-m002-t2-e530c55d477d",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:fb0d60a744241fc5b6dc548b53bb30de85b87121cc9bc45007ea130a2a71f819",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-eintracht-frankfurt-official-match-preview-english-edition",
+    "evidence-1-bulinews-german-football-beat-preview"
+  ],
+  "rationale": "The research supports its [home, draw, away] ranking with coherent, mutually consistent evidence: an official club publication (high reliability, zero incentive to misstate both teams' results/form) anchors the form differential, and a dedicated Bundesliga beat preview supplies the H2H record (W7 D10 L1 in 18 home meetings). Team news and the aggregator preview are corroborative rather than sole-source. Market consistency is stated (home ~0.54) and the reasoning correctly assigns medium confidence — acknowledging the draw-heavy derby history, Mainz's long injury list, and the unresolved Doan status — which is honest calibration rather than overreach. Weaknesses noted but not disqualifying: (1) effective source independence is lower than the count of four suggests, since evidence-2 is a Bulinews syndication and evidence-3 is an aggregator summarizing the same preview ecosystem; (2) all publication timestamps are approximate to pre-match day; (3) none of the evidence quantitatively addresses xG or underlying performance, only results-based form. These reduce confidence from CLEAR-high to CLEAR-moderate but do not indicate reasoning gaps, source fabrication risk, or market-blind violations. The contrary case and limitations sections are substantive and genuinely engage with the draw scenario, indicating good-faith analysis.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:4e496b90-719b-4ded-92a9-b491632e5a84",
+    "run_id": "4e496b90-719b-4ded-92a9-b491632e5a84",
+    "model": "glm-5.2"
+  }
+}

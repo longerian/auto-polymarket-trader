@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m024-t24-0b33a73f69c8",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-laliga-preview",
+          "evidence-2-goal-com-laliga-preview",
+          "evidence-5-goal-com-laliga-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-laliga-preview",
+          "evidence-2-goal-com-laliga-preview",
+          "evidence-5-goal-com-laliga-preview"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m005-t2-bb13da12cb36",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-scfreiburg-com-official-club-site",
+      "evidence-1-bulinews-german-football-preview",
+      "evidence-2-bundesliga-com-official-league-site",
+      "evidence-3-yahoo-sports-bulinews-syndicated-preview",
+      "evidence-4-flashscore-de-matchday-injury-suspension-overview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m004-t2-a03f98809df7",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:f8648c39e35273795bdf682f0fbd8efe118518ad301f968d47454bbb08ceac3a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-bayer-04-leverkusen-official-press-conference-youtube",
+    "evidence-1-bulinews-bundesliga-preview",
+    "evidence-2-fotmob",
+    "evidence-3-espn-match-page-standings"
+  ],
+  "rationale": "证据链质量高且结构合规：(1) 核心缺阵判断有俱乐部官方一手信源（Leverkusen 官方记者会）支撑，T-2 级新鲜度，且与独立预览站 bulinews 交叉一致，FotMob 预计首发提供阵容连续性核验——伤停/首发推理链条完整。(2) 市场数据（evidence-4）被正确定性为 consistency 校验而非独立证据，避免了市场回声循环。(3) 反方案例（contrary_case）实质且有力：明确列出 Augsburg 榜首两连胜、近两次 H2H 全胜、Leverkusen 边路伤缺与客场失利记录，说明 medium confidence 的克制是有依据的而非机械保守。(4) limitations 诚实覆盖了小样本、国脚疲劳不可量化、临场名单变数三点主要盲区；天气/行程变量已主动排除。缺陷为轻微：evidence-0 引述的主帅姓名与俱乐部常规认知存在疑点但属事实细节而非推理结构问题，且该证据的核心用途（缺阵确认）有 evidence-1 独立佐证；evidence-3 的 ESPN 页面同时被用于支撑反方，使用得当。排序 away > home > draw 与证据权重、市场一致性内部自洽，confidence 标定合理。综合判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d3089316-0f6f-41e6-95aa-17a95c229494",
+    "run_id": "d3089316-0f6f-41e6-95aa-17a95c229494",
+    "model": "glm-5.2"
+  }
+}

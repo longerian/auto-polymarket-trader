@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m004-t2-a03f98809df7",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:f8648c39e35273795bdf682f0fbd8efe118518ad301f968d47454bbb08ceac3a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-bayer-04-leverkusen-official-press-conference-youtube",
+    "evidence-1-bulinews-bundesliga-preview",
+    "evidence-2-fotmob",
+    "evidence-3-espn-match-page-standings"
+  ],
+  "rationale": "Evidence base is strong and well-sourced: (1) club-official press conference directly confirming away-team absences (first-hand, T-2 fresh); (2) specialized independent preview cross-checked against Yahoo/Playmakerstats/FotMob/WhoScored, with explicit T-24→T-2 delta (Doué/Ben Seghir upgraded to available) showing genuine refresh rather than stale copy; (3) lineup projections from a data aggregator with continuity to last-round XIs; (4) authoritative standings/H2H data honestly deployed on the CONTRARY side. Market data (evidence-4) is correctly used only as a consistency check, not as independent signal — good methodological hygiene. Reasoning is adequate: the contrary case is explicitly and substantively articulated (Augsburg top of table, fortress home, last two H2H wins, Leverkusen defensive fragility), limitations are candid (2-round small sample, late lineup risk on Kade/Ben Seghir, no quantified international-break fatigue), and confidence is calibrated to medium rather than overstated. Ranking away > home > draw follows from squad-quality differential plus home injury accumulation, and is consistent with — not merely copied from — market prices. No fabricated sources, no unsupported causal leaps, no hindsight contamination signals. Minor deductions: bulinews headline centers on Augsburg's perfect record, introducing mild framing tension with its 'supports: away' tag, and the fatigue/fixture-load variable is acknowledged but unquantified. Neither rises to WATCH. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:da766152-22f2-4e42-9926-b2237ddcc01e",
+    "run_id": "da766152-22f2-4e42-9926-b2237ddcc01e",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260911T000548Z-m003-t2-e29b586dfae6",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:5db07abbe500a63e7473ef2b9c0a2e89579960546bf2f112aa4eaacac3e78a4c",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-bvb-de-bvb-empf-ngt-paderborn-mit-r-ckenwind-2026-09-10",
+    "evidence-1-bulinews-kova",
+    "evidence-2-espn",
+    "evidence-3-whoscored",
+    "evidence-4-bundesliga-com"
+  ],
+  "rationale": "研究质量高，判定 CLEAR。(1) 来源可靠性：五条证据覆盖俱乐部官方一手来源（bvb.de，含体育总监确认）、联赛官方（bundesliga.com）、德甲专项媒体引主帅发布会原话（Bulinews）、独立数据源（ESPN、WhoScored），交叉一致性明确声明且可信。(2) 论证充分性：从伤停双向对比（BVB 回归 Schlotterbeck/Bensebaini 补强防线 vs Paderborn 伤停虽小但状态差）、近期状态（BVB 四连胜、Guirassy 梅开二度 vs 升班马两轮不胜、近 6 场 5 场半全场皆负）、赛程场地（主场）三个维度支撑 home 排序，逻辑链完整。(3) 校准良好：识别了真实风险（欧冠后 3 天半休整、多名缺席致轮换深度受限、Paderborn 摆大巴偷分路径），据此给 medium 而非 high，且 contrary_case 与 limitations 均诚实披露，无过度自信。(4) 市场一致性：home 0.76-0.77 与排序 aligned，博彩去水后约 80% 亦有旁证。弱点（首发未官宣、天气未查）均为次要且已披露，不构成 WATCH 级疑虑。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:138eccf3-54c0-4463-b879-3d819cb2b8c5",
+    "run_id": "138eccf3-54c0-4463-b879-3d819cb2b8c5",
+    "model": "glm-5.2"
+  }
+}

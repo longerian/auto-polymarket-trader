@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m005-t2-bb13da12cb36",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.88,
+  "material_evidence_ids": [
+    "evidence-0-scfreiburg-com-official-club-site",
+    "evidence-1-bulinews-german-football-preview",
+    "evidence-2-bundesliga-com-official-league-site",
+    "evidence-3-yahoo-sports-bulinews-syndicated-preview"
+  ],
+  "rationale": "The home case is well-evidenced from independent, high-quality sources: (1) official club publication confirms full Freiburg squad availability (primary source); (2) a Bundesliga-specific outlet details Gladbach's extensive injury list (Castrop, Leopold, Konoplia, Hashioka, Kühn), corroborated via Transfermarkt; (3) the official league site verifies the form gap (Freiburg 5/5 wins, Gladbach 0 pts, 7 conceded); (4) H2H futility (Gladbach winless in 10, no away win in Freiburg since 2002) matches league matchday facts. The ranking (home > draw > away) at high confidence is proportionate: evidence converges on the home side from squad availability, opponent injuries, form, and history, and the stated market consistency (~0.56-0.57 home) is plausible for this evidence set. Reasoning adequacy is good — the assessment explicitly registers contrary signals (Gladbach's attacking output, Bolin shot volume, small early-season sample) and does not overclaim, ranking draw second rather than treating away as live. The weather item is immaterial and correctly excluded from material support. Lineup uncertainty (confirmed XIs ~60 min pre-kickoff) is disclosed as a limitation but does not undermine the direction given both sources agree on availability. No veto triggers, no unsupported claims, no source circularity beyond disclosed bulinews/Yahoo syndication (mitigated by bundesliga.com cross-check). Only minor caveat: 'high' confidence sits at the upper edge for a ~56-57% implied probability market, but the evidence depth justifies it.",
+  "packet_digest": "sha256:eb0d4b829b981dcf382e2b8d8acf27caaa389b23d8fe231249a4caefb6a45205",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2661d851-6cca-4bbe-9431-43656d8092e7",
+    "run_id": "2661d851-6cca-4bbe-9431-43656d8092e7",
+    "model": "glm-5.2"
+  }
+}

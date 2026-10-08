@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260911T000548Z-m002-t2-e530c55d477d",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:fb0d60a744241fc5b6dc548b53bb30de85b87121cc9bc45007ea130a2a71f819",
+  "label": "Clear",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-eintracht-frankfurt-official-match-preview-english-edition",
+    "evidence-1-bulinews-german-football-beat-preview",
+    "evidence-2-yahoo-sports-bulinews-syndication-team-news"
+  ],
+  "rationale": "The home-first ranking is well-supported by converging, independent sources: an official club preview confirming both sides' form, a Bundesliga beat outlet providing the H2H record (W7 D10 L1 in Mainz's 18 home meetings), and late team news resolving the injury picture within T-2. Evidence is internally consistent (Frankfurt's 1-point start and 3+ goals conceded per match appears in multiple sources with no contradiction on core facts). Reasoning is adequate and appropriately hedged: confidence is medium rather than high, market pricing is stated as consistent with the ranking, and the assessment candidly documents contrary considerations — the draw-heavy derby history, Mainz's unusually long injury list, and the unresolved Doan status conflict — in limitations and a contrary_case rather than suppressing them. Weaknesses are minor and correctly handled: exact publication timestamps are approximated (flagged), Sportskeeda is a lower-tier aggregator used only as redundant confirmation and is excluded from material evidence, and the weather check is immaterial. No evidence of hindsight leakage or circular reasoning was found. Verdict: Clear, with confidence slightly reduced for the timestamp imprecision and reliance on syndicated/syndication-adjacent team news.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ed0d3f8f-e646-438b-b049-918c7f248964",
+    "run_id": "ed0d3f8f-e646-438b-b049-918c7f248964",
+    "model": "glm-5.2"
+  }
+}

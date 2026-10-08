@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m003",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:49159a3bd5bc90bfecd1486d3604e6a9f552e60c63d7c273cadf85bbd767bea9",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-ligue-1",
+    "evidence-1-wikipedia-2026-27-ligue-1",
+    "evidence-4-fox-sports-lille-recent-results"
+  ],
+  "rationale": "The research is internally coherent and well-sourced. Ranking (home > draw > away) is directly supported by evidence: Lille's unbeaten start (2W-1D incl. a 2-2 draw with PSG) comes from a continuously-updated Wikipedia league table cross-confirmed by ESPN and other outlets, and Troyes' 2-6 home collapse vs Strasbourg is multi-source confirmed. Contrary indicators were not suppressed: the midweek Betis loss and congestion/rotation risk (evidence-4) and Troyes' better-than-table underlying away form are explicitly surfaced in limitations and a substantive contrary_case, and the 0.62/0.24/0.14 forecast reasonably prices that risk below the draw-heavy or away-lean alternatives. Medium confidence is appropriately calibrated given acknowledged gaps (no team sheets, small promoted-side sample, no xG). No vetoes were raised and none are warranted: no source is unreliable, no claim is uncaveated speculation, and no evidence postdates the cutoff. Minor deductions: Wikipedia as primary source (though corroborated) and reliance on results-only data without underlying-shot metrics.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:a288d9af-7488-4918-991f-b9287d94ce1a",
+    "run_id": "a288d9af-7488-4918-991f-b9287d94ce1a",
+    "model": "glm-5.2"
+  }
+}

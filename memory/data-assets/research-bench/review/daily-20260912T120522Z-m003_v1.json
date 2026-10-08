@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m003",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-wikipedia-2026-27-ligue-1",
+          "evidence-1-wikipedia-2026-27-ligue-1",
+          "evidence-4-fox-sports-lille-recent-results"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-wikipedia-2026-27-ligue-1",
+          "evidence-1-wikipedia-2026-27-ligue-1",
+          "evidence-4-fox-sports-lille-recent-results"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

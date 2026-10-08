@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m002-t2-e530c55d477d",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-eintracht-frankfurt-official-match-preview-english-edition",
+      "evidence-1-bulinews-german-football-beat-preview",
+      "evidence-2-yahoo-sports-bulinews-syndication-team-news"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

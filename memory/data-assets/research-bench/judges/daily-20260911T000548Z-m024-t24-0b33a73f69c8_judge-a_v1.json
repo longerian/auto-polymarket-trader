@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260911T000548Z-m024-t24-0b33a73f69c8",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:2aa98defc8a6f9aab8b93ff7609889325d6698df29ee8ec160b54716e11f12aa",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-laliga-preview",
+    "evidence-2-goal-com-laliga-preview",
+    "evidence-5-goal-com-laliga-preview"
+  ],
+  "rationale": "The reasoning chain is internally coherent and honestly bounded: form (4W in last 5, 13:3), opponent weakness (Rayo winless away, 3:7 deficit), key Rayo absences (GK Batalla, Isi Palazon), and H2H all point the same direction, supporting a high home probability with draw/away tails retained via a genuine contrary_case (Madrid's own defensive injury list, UCL-driven rotation risk, derby variance). Limitations are candidly disclosed (market-blind, no confirmed XI, no xG). Key weakness keeping this at WATCH rather than CLEAR: all three evidence items derive from a single source (one Goal.com preview article, same URL, same publish date), so form figures, injury statuses, and H2H characterization are not independently corroborated; a preview piece may also carry narrative optimism. The high-confidence 0.72 home probability is defensible given the converging factors, but single-source dependency means a factual error in that one article would propagate across the entire evidence base. No veto grounds exist: no fabricated sourcing, no post-cutoff information, no odds leakage, and schema/ID hygiene is intact. Recommended posture: accept the case but flag source concentration for follow-up corroboration in future research runs.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a981e42e-edf6-4b23-bab6-3a3aabf96a66",
+    "run_id": "a981e42e-edf6-4b23-bab6-3a3aabf96a66",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m003",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:49159a3bd5bc90bfecd1486d3604e6a9f552e60c63d7c273cadf85bbd767bea9",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-ligue-1",
+    "evidence-1-wikipedia-2026-27-ligue-1",
+    "evidence-4-fox-sports-lille-recent-results"
+  ],
+  "rationale": "Research is adequate for a medium-confidence CLEAR. (1) Evidence quality: both primary claims (Lille 4th, 2W-1D unbeaten incl. 2-2 vs PSG; Troyes 2-6 home loss to Strasbourg) come from a continuously updated Wikipedia league table cross-corroborated by ESPN/Fox Sports/Sports Mole per reliability notes; the contrary evidence (Lille's 2-3 midweek loss to Betis) comes from a major sports outlet's recent-results page. All three items are material: two support the home ranking, one honestly captures the main risk factor. (2) Reasoning adequacy: the ranking (home>draw>away) and forecast (0.62/0.24/0.14) are consistent with the cited form, quality gap, home advantage, and H2H; market_consistency=aligned is plausible. Notably, the packet does NOT hide the bear case — it includes an explicit contrary_case, fixture-congestion evidence tagged supports=away, and honest limitations (no team sheets, small promoted-side sample, no xG). No vetoes were raised and none are warranted. (3) Residual concerns keeping confidence below 0.8: all evidence is results-based with no underlying-performance metrics (no xG), the 'one aggregator's power model favors Troyes' claim in contrary_case is uncited and carries no evidence_id, and lineup uncertainty after the midweek fixture is unquantified. These justify the research's own medium confidence but not a WATCH downgrade, since limitations are disclosed and the conclusion is proportionate to the evidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:464c2328-25b9-48be-a4c5-6260d7ed1c71",
+    "run_id": "464c2328-25b9-48be-a4c5-6260d7ed1c71",
+    "model": "glm-5.2"
+  }
+}
