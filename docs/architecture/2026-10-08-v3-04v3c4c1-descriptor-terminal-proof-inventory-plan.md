@@ -205,3 +205,43 @@ Next separate boundary: V3-04V3c4c2 current-parent-fenced sequence-4 append,
 with exact inventory policy/evidence, replay and commit-uncertainty semantics.
 It must preserve rejected-unit blocking and explicitly decide empty inventory
 treatment; child-job creation remains separate.
+
+## Codex review R1: changes required
+
+Independent review of `4b91e540021ce016d3a595052f8b42d30ef1845e` found
+blocking gaps despite all 49 focused tests passing:
+
+1. A fake strict source can replace the authorized attempt count or occurrence
+   time on any of the three checkpoint records while keeping its old digest
+   and id; the verifier still mints `all_accepted`. Record constructors and
+   the continuation projector do not recompute checkpoint hashes. Sequence-2
+   and sequence-3 recorded-time substitution also passes instead of matching
+   the exact carried predecessor records. The parent snapshot must likewise
+   reconstruct its immutable fingerprint, not just repeat the expected string.
+2. Nested descriptor outputs are not constructor-revalidated: changing an
+   output schema digest to an equal-content string subclass still mints an
+   inventory. The frozen exact-type/nested-constructor contract requires
+   independent validation, not only inherited constructor calls. In addition,
+   the proof tuple is traversed before its length limit is checked; relevant
+   nested task/proof output/history containers need bounds before traversal.
+3. A source whose `get` property raises a sentinel exception leaks that source
+   text from verifier construction with unsuppressed chaining. All interface
+   capture/validation and construction boundaries must preserve fixed errors.
+
+Narrow plan clarification, frozen before the correction invocation: the new
+module may additionally import existing **public pure** checkpoint helpers
+`daily_review_sidecar_parent_fingerprint`,
+`sidecar_checkpoint_semantic_fingerprint`, `derive_sidecar_checkpoint_id`, and
+`validate_sidecar_checkpoint_chain` from
+`trader.persistence.sidecar_checkpoint`, and public pure predecessor value
+classes strictly needed for exact-class nested revalidation. No decoder,
+repository, SQL, schema, private mint, or predecessor operation is allowed.
+This avoids duplicating the existing canonical identity algorithms. Compare
+the complete available sequence-2/3 records (including recorded times), and
+recompute sequence-1 semantics/id plus its existing proof-bound fields;
+sequence-1 recorded time is not carried by c3b and is not falsely claimed as
+an anchored expectation. Current mutable ownership remains outside authority.
+
+Claude Code must correct these findings in the same implementation session,
+add adversarial regressions, and return the exact correction head to Codex.
+Review is **CHANGES REQUIRED**, not PASS.
