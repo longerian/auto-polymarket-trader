@@ -93,11 +93,13 @@ from trader.application.sidecar_spawn_intent import (
     SidecarSpawnUnitDescriptor,
 )
 from trader.jobs import (
+    SIDECAR_CHECKPOINT_SEQUENCE,
     DailyReviewSidecarOccurrence,
     DailyReviewSidecarPrepareManifest,
     DomainJob,
     SidecarCheckpointKind,
     SidecarCheckpointRecord,
+    SidecarEvidenceRef,
     SidecarPhase,
     SidecarPrepareBlindPacketRef,
     SidecarPrepareOutputExpectation,
@@ -113,12 +115,16 @@ from trader.persistence.sidecar_checkpoint import (
     validate_sidecar_checkpoint_chain,
 )
 from trader.persistence.sidecar_spawn_provider_outcome import (
+    SidecarSpawnProviderAttempt,
     SidecarSpawnProviderAttemptRecord,
     SidecarSpawnProviderOutcomeRecord,
+    SidecarSpawnProviderRequest,
 )
 from trader.persistence.sidecar_spawn_provider_reconciliation import (
     SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY,
+    SidecarSpawnProviderReconciliationObservation,
     SidecarSpawnProviderReconciliationObservationRecord,
+    SidecarSpawnProviderReconciliationRequest,
 )
 
 #: Exact contract version of this terminal inventory family.
@@ -440,6 +446,7 @@ def _require_bounded_request_shape(
             > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY
         ):
             _reject(_SHAPE_BOUND_TEXT)
+        _preflight_proof_containers(proof)
     descriptor = result.descriptor
     if type(descriptor) is not SidecarSpawnIntentDescriptor:
         _reject(_NOT_GENUINE_RESULT_TEXT)
@@ -451,19 +458,7 @@ def _require_bounded_request_shape(
     for unit in units:
         if type(unit) is not SidecarSpawnUnitDescriptor:
             _reject(_NOT_GENUINE_RESULT_TEXT)
-        outputs = unit.outputs
-        if type(outputs) is not tuple or (
-            len(outputs)
-            > SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_OUTPUTS_PER_UNIT
-        ):
-            _reject(_SHAPE_BOUND_TEXT)
-        for output in outputs:
-            if type(output) is not SidecarPrepareOutputExpectation:
-                _reject(_NOT_GENUINE_RESULT_TEXT)
-            try:
-                SidecarPrepareOutputExpectation.__post_init__(output)
-            except Exception:
-                _reject(_NOT_GENUINE_RESULT_TEXT)
+        _require_bounded_outputs(unit.outputs, _NOT_GENUINE_RESULT_TEXT)
         try:
             SidecarSpawnUnitDescriptor.__post_init__(unit)
         except Exception:
@@ -494,19 +489,9 @@ def _require_bounded_request_shape(
         for task in tasks:
             if type(task) is not SidecarPrepareTask:
                 _reject(_NOT_GENUINE_RESULT_TEXT)
-            task_outputs = task.outputs
-            if type(task_outputs) is not tuple or (
-                len(task_outputs)
-                > SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_OUTPUTS_PER_UNIT
-            ):
-                _reject(_SHAPE_BOUND_TEXT)
-            for output in task_outputs:
-                if type(output) is not SidecarPrepareOutputExpectation:
-                    _reject(_NOT_GENUINE_RESULT_TEXT)
-                try:
-                    SidecarPrepareOutputExpectation.__post_init__(output)
-                except Exception:
-                    _reject(_NOT_GENUINE_RESULT_TEXT)
+            _require_bounded_outputs(
+                task.outputs, _NOT_GENUINE_RESULT_TEXT
+            )
             if type(task.route) is not SidecarPrepareRouteRef:
                 _reject(_NOT_GENUINE_RESULT_TEXT)
             if type(task.blind_packet) is not SidecarPrepareBlindPacketRef:
@@ -521,6 +506,76 @@ def _require_bounded_request_shape(
             SidecarPrepareWorkItem.__post_init__(item)
         except Exception:
             _reject(_NOT_GENUINE_RESULT_TEXT)
+
+
+def _require_bounded_outputs(outputs: object, rejection: str) -> None:
+    """Bound one nested output container and rerun its constructors.
+
+    The fixed per-unit output limit applies to every output container
+    this boundary traverses — descriptor units, manifest tasks, and
+    the carried proofs' nested provider and reconciliation request
+    containers —
+    before any delegated predecessor replay or serialization walks
+    it; every item must be the exact frozen output class and re-prove
+    its own constructor, so an equal-content exact-type impostor
+    rejects too.
+    """
+
+    if type(outputs) is not tuple or (
+        len(outputs)
+        > SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_OUTPUTS_PER_UNIT
+    ):
+        _reject(_SHAPE_BOUND_TEXT)
+    for output in outputs:
+        if type(output) is not SidecarPrepareOutputExpectation:
+            _reject(rejection)
+        try:
+            SidecarPrepareOutputExpectation.__post_init__(output)
+        except Exception:
+            _reject(rejection)
+
+
+def _preflight_proof_containers(proof: SidecarSpawnEffectProof) -> None:
+    """Preflight a proof's nested c4b2/c4b3a request containers.
+
+    Walks the exact predecessor value classes down to the nested
+    provider request of the carried c4b2 authorization and the
+    canonical reconciliation request embedded in every carried history
+    observation, bounding and constructor-revalidating both output
+    tuples before the delegated c4b3b genuine-proof handoff or any
+    canonical serialization can traverse them: an oversized or
+    impostor-hostile nested request never reaches predecessor
+    delegation.
+    """
+
+    attempt_record = proof.attempt_record
+    if type(attempt_record) is not SidecarSpawnProviderAttemptRecord:
+        _reject(_NOT_GENUINE_PROOF_TEXT)
+    authorization = attempt_record.authorization
+    if type(authorization) is not SidecarSpawnProviderAttempt:
+        _reject(_NOT_GENUINE_PROOF_TEXT)
+    provider_request = authorization.provider_request
+    if type(provider_request) is not SidecarSpawnProviderRequest:
+        _reject(_NOT_GENUINE_PROOF_TEXT)
+    _require_bounded_outputs(
+        provider_request.outputs, _NOT_GENUINE_PROOF_TEXT
+    )
+    for history_record in proof.reconciliation_history:
+        if type(history_record) is not (
+            SidecarSpawnProviderReconciliationObservationRecord
+        ):
+            _reject(_NOT_GENUINE_PROOF_TEXT)
+        observation = history_record.observation
+        if type(observation) is not (
+            SidecarSpawnProviderReconciliationObservation
+        ):
+            _reject(_NOT_GENUINE_PROOF_TEXT)
+        request = observation.request
+        if type(request) is not (
+            SidecarSpawnProviderReconciliationRequest
+        ):
+            _reject(_NOT_GENUINE_PROOF_TEXT)
+        _require_bounded_outputs(request.outputs, _NOT_GENUINE_PROOF_TEXT)
 
 
 def _validate_genuine_spawn_intent_result(
@@ -830,6 +885,25 @@ class SidecarSpawnTerminalInventory:
                 _validate_genuine_spawn_effect_proof(proof)
             except Exception:
                 _reject(_NOT_GENUINE_PROOF_TEXT)
+        # The two carried predecessor records are re-proven through
+        # their own and their evidence refs' exact frozen constructors
+        # before any canonical hashing of the seal: a reflectively
+        # mutated field, recorded time, or equal-content exact-type
+        # impostor nested inside either record rejects here.
+        completion_record = (
+            self.spawn_intent_result.prepare_completion.checkpoint
+        )
+        intent_record = self.spawn_intent_result.checkpoint
+        try:
+            SidecarCheckpointRecord.__post_init__(completion_record)
+            SidecarCheckpointRecord.__post_init__(intent_record)
+            for evidence in (
+                *completion_record.evidence,
+                *intent_record.evidence,
+            ):
+                SidecarEvidenceRef.__post_init__(evidence)
+        except Exception:
+            _reject(_NOT_GENUINE_RESULT_TEXT)
         if self.proofs != _prove_inventory_relation(
             self.spawn_intent_result, self.proofs
         ):
@@ -1115,10 +1189,20 @@ def _validate_durable_scene(
 
     if type(occurrence) is not DailyReviewSidecarOccurrence:
         _reject_typed(_SCENE_CORRUPT_TEXT)
+    # The checkpoint container is exact-type-checked and count-bounded
+    # before any constructor or validator traverses it: an oversized
+    # hostile source value never triggers unbounded record
+    # constructors. The bound is the length of the one fixed
+    # phase/kind chain a valid occurrence prefix can never exceed.
+    checkpoints = occurrence.checkpoints
+    if type(checkpoints) is not tuple or len(checkpoints) > len(
+        SIDECAR_CHECKPOINT_SEQUENCE
+    ):
+        _reject_typed(_SCENE_CORRUPT_TEXT)
     try:
         DailyReviewSidecarOccurrence.__post_init__(occurrence)
         DomainJob.__post_init__(occurrence.parent_job)
-        for record in occurrence.checkpoints:
+        for record in checkpoints:
             SidecarCheckpointRecord.__post_init__(record)
         validate_sidecar_checkpoint_chain(
             occurrence.checkpoints,
@@ -1138,7 +1222,6 @@ def _validate_durable_scene(
         != occurrence.parent_job_fingerprint
     ):
         _reject_typed(_SCENE_MISMATCH_TEXT)
-    checkpoints = occurrence.checkpoints
     if len(checkpoints) < _SPAWN_INTENT_SEQUENCE:
         _reject_typed(_SCENE_SHORT_TEXT)
     if len(checkpoints) > _SPAWN_INTENT_SEQUENCE:
@@ -1228,11 +1311,17 @@ def _inventory_fingerprint_payload(
 ) -> dict:
     """The domain-separated canonical inventory semantics payload.
 
-    Binds the full immutable occurrence/parent/intent/descriptor scene
-    and the complete canonical ordered unit-to-proof relation — every
-    unit ordinal/id/fingerprint with its verified proof
-    id/fingerprint/source/disposition/justified handle. Predecessor
-    payloads are bound transitively through content addresses whose
+    Binds the full immutable occurrence/parent/intent/descriptor scene,
+    the complete available sequence-2 completion and sequence-3 spawn
+    intent records — every persisted field including their recorded
+    times and ordered evidence, which are immutable metadata of this
+    exact scene and never an incidental read time or current-owner
+    policy — and the complete canonical ordered unit-to-proof
+    relation: every unit ordinal/id/fingerprint with its verified
+    proof id/fingerprint/source/disposition/justified handle. The
+    sequence-1 record's store-observed metadata is deliberately absent
+    because the predecessor carries none of it. Predecessor payloads
+    are bound transitively through content addresses whose
     constructors and relations have already independently revalidated.
     The input tuple order, mutable parent projection, capability
     identity, current time, and incidental read time never
@@ -1241,7 +1330,6 @@ def _inventory_fingerprint_payload(
     """
 
     descriptor = spawn_intent_result.descriptor
-    checkpoint = spawn_intent_result.checkpoint
     identity = descriptor.parent_job_identity
     return {
         "$schema": SIDECAR_SPAWN_TERMINAL_INVENTORY_FINGERPRINT_SCHEMA,
@@ -1256,12 +1344,12 @@ def _inventory_fingerprint_payload(
             "idempotency_key": identity.idempotency_key,
         },
         "parent_job_fingerprint": descriptor.parent_job_fingerprint,
-        "spawn_intent": {
-            "checkpoint_id": checkpoint.checkpoint_id,
-            "semantic_fingerprint": checkpoint.semantic_fingerprint,
-            "operation_key": checkpoint.operation_key,
-            "idempotency_key": checkpoint.idempotency_key,
-        },
+        "prepare_completion_checkpoint": _checkpoint_record_payload(
+            spawn_intent_result.prepare_completion.checkpoint
+        ),
+        "spawn_intent_checkpoint": _checkpoint_record_payload(
+            spawn_intent_result.checkpoint
+        ),
         "descriptor": {
             "descriptor_contract_version": (
                 descriptor.descriptor_contract_version
@@ -1287,6 +1375,40 @@ def _inventory_fingerprint_payload(
             for unit, proof in zip(
                 descriptor.spawn_units, proofs, strict=True
             )
+        ],
+    }
+
+
+def _checkpoint_record_payload(record: SidecarCheckpointRecord) -> dict:
+    """The complete canonical payload of one carried checkpoint record.
+
+    Covers every persisted field of the exact record — the derived
+    identities, both keys, the authorized attempt, both semantic
+    times, the predecessor pair, and the complete ordered evidence —
+    so a nested mutation of any of them, recorded times included,
+    changes the inventory content address and fails the seal's
+    re-derivation.
+    """
+
+    return {
+        "checkpoint_id": record.checkpoint_id,
+        "schema_version": record.schema_version,
+        "occurrence_id": record.occurrence_id,
+        "parent_job_id": record.parent_job_id,
+        "sequence": record.sequence,
+        "phase": record.phase.value,
+        "kind": record.kind.value,
+        "idempotency_key": record.idempotency_key,
+        "operation_key": record.operation_key,
+        "semantic_fingerprint": record.semantic_fingerprint,
+        "authorized_attempt_count": record.authorized_attempt_count,
+        "occurred_at": record.occurred_at.isoformat(),
+        "recorded_at": record.recorded_at.isoformat(),
+        "predecessor_checkpoint_id": record.predecessor_checkpoint_id,
+        "predecessor_fingerprint": record.predecessor_fingerprint,
+        "evidence": [
+            {"ref": item.ref, "sha256": item.sha256}
+            for item in record.evidence
         ],
     }
 

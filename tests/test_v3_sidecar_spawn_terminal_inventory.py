@@ -19,7 +19,13 @@ attempt/occurrence-time/recorded-time drift per slot, the documented
 sequence-1 recorded-time non-anchor, nested exact-type impostors,
 cardinality bounds proven to fire before traversal, and source
 interface/property sentinel capture at this and the delegated
-verifier; request
+verifier; the review-R2 residual regressions — the inventory seal
+detects post-mint nested recorded-time and exact-type mutations of
+the carried sequence-2/3 records through complete canonical record
+binding, the proof preflight bounds nested provider and
+reconciliation request outputs before the delegated handoff is ever
+invoked, and the occurrence checkpoint tuple is count-bounded before
+any traversal; request
 and entry hostility including bool integers and subclasses; the
 cardinality boundaries including a genuine 64-unit inventory; the
 one-object inventory capability defenses and predecessor capability
@@ -1418,6 +1424,165 @@ def test_source_interface_exceptions_never_leak(tmp_path):
         assert "SENTINEL" not in str(delegated.value)
         assert delegated.value.__cause__ is None
         assert delegated.value.__suppress_context__
+
+
+def test_inventory_seal_detects_nested_record_mutations(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "seal-drift.db") as scene:
+        result = scene.spawn_result
+        proofs = _accepted_inventory_proofs(scene)
+        inventory = _verify(
+            _CountingInventorySource(scene.repository), result, proofs
+        )
+        _validate_genuine_spawn_terminal_inventory(inventory)
+
+        def _handoff_must_reject():
+            with pytest.raises(
+                SidecarSpawnTerminalInventoryRejection
+            ) as excinfo:
+                _validate_genuine_spawn_terminal_inventory(inventory)
+            assert "not an exact genuine spawn terminal inventory" in str(
+                excinfo.value
+            )
+
+        # A one-microsecond drift of either carried record's persisted
+        # recorded time changes the canonical content and fails the
+        # seal's fingerprint re-derivation even though the capability
+        # snapshot still aliases these exact objects.
+        completion_record = result.prepare_completion.checkpoint
+        object.__setattr__(
+            completion_record,
+            "recorded_at",
+            completion_record.recorded_at + timedelta(microseconds=1),
+        )
+        _handoff_must_reject()
+        object.__setattr__(
+            completion_record,
+            "recorded_at",
+            completion_record.recorded_at - timedelta(microseconds=1),
+        )
+        _validate_genuine_spawn_terminal_inventory(inventory)
+        intent_record = result.checkpoint
+        object.__setattr__(
+            intent_record,
+            "recorded_at",
+            intent_record.recorded_at + timedelta(microseconds=1),
+        )
+        _handoff_must_reject()
+        object.__setattr__(
+            intent_record,
+            "recorded_at",
+            intent_record.recorded_at - timedelta(microseconds=1),
+        )
+        # Equal-content exact-type impostors inside the carried
+        # records and their evidence reject at the exact nested
+        # constructor rerun before any seal hashing.
+        object.__setattr__(
+            intent_record,
+            "operation_key",
+            _StringSubclass(intent_record.operation_key),
+        )
+        _handoff_must_reject()
+        object.__setattr__(
+            intent_record,
+            "operation_key",
+            str(intent_record.operation_key),
+        )
+        object.__setattr__(
+            intent_record.evidence[0],
+            "ref",
+            _StringSubclass(intent_record.evidence[0].ref),
+        )
+        _handoff_must_reject()
+        object.__setattr__(
+            intent_record.evidence[0],
+            "ref",
+            str(intent_record.evidence[0].ref),
+        )
+        # The untouched seal still revalidates.
+        _validate_genuine_spawn_terminal_inventory(inventory)
+
+
+def test_proof_preflight_bounds_before_delegated_handoff(
+    tmp_path, monkeypatch
+):
+    import trader.application.sidecar_spawn_terminal_inventory as module
+
+    spy_calls: list = []
+
+    def _spy(proof):
+        spy_calls.append(proof)
+
+    monkeypatch.setattr(
+        module, "_validate_genuine_spawn_effect_proof", _spy
+    )
+    with c4b1._attempt_scene(tmp_path, "preflight.db") as scene:
+        result = scene.spawn_result
+        # Unit 1 is reconciled-accepted; units 2-4 are terminal
+        # originals, so the reconciled history is genuinely carried.
+        reconciled, _ = _terminal_reconciled(
+            scene,
+            1,
+            state=(c4b3b.SIDECAR_SPAWN_PROVIDER_RECONCILIATION_ACCEPTED_STATE),
+            handle="reconciled-run-1",
+        )
+        proofs = (
+            (reconciled,)
+            + tuple(
+                _terminal_original(scene, ordinal, _accepted(f"run-{ordinal}"))[0]
+                for ordinal in (2, 3, 4)
+            )
+        )
+        # A 65-output provider request nested inside a carried proof
+        # must hit the local bound before the delegated predecessor
+        # validator is ever invoked.
+        provider_request = (
+            proofs[1].attempt_record.authorization.provider_request
+        )
+        original_outputs = provider_request.outputs
+        object.__setattr__(
+            provider_request,
+            "outputs",
+            original_outputs * 65,
+        )
+        with pytest.raises(ValueError, match="cardinality limit"):
+            VerifySidecarSpawnTerminalInventoryRequest(
+                spawn_intent_result=result,
+                proofs=proofs,
+            )
+        assert spy_calls == []
+        # The canonical reconciliation request embedded in the carried
+        # history observation is preflighted the same way.
+        object.__setattr__(
+            provider_request, "outputs", original_outputs
+        )
+        request = reconciled.reconciliation_history[0].observation.request
+        object.__setattr__(request, "outputs", request.outputs * 65)
+        with pytest.raises(ValueError, match="cardinality limit"):
+            VerifySidecarSpawnTerminalInventoryRequest(
+                spawn_intent_result=result,
+                proofs=proofs,
+            )
+        assert spy_calls == []
+
+
+def test_occurrence_checkpoint_count_bounded_before_traversal(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "oversized-source.db") as scene:
+        result = scene.spawn_result
+        proofs = _accepted_inventory_proofs(scene)
+        occurrence = scene.repository.get(result.occurrence_id)
+        hostile = _unvalidated_occurrence(
+            occurrence,
+            tuple(SimpleNamespace() for _ in range(
+                len(SIDECAR_CHECKPOINT_SEQUENCE) + 1
+            )),
+        )
+        source = _OccurrenceSource(scene.repository, hostile)
+        with pytest.raises(
+            SidecarSpawnTerminalInventoryRejection
+        ) as excinfo:
+            _verify(source, result, proofs)
+        assert "malformed" in str(excinfo.value)
+        assert source.calls == ["occurrence"]
 
 
 # -- 4. request and entry hostility --------------------------------------------------
