@@ -280,6 +280,34 @@ handoffs (the reconciliation binding, lookup contract, canonical
 request, observation record, unknown-reason vocabulary, and schema
 constants) are re-exported from
 ``trader.persistence.sidecar_spawn_provider_reconciliation``.
+
+It also exposes the additive V3-04V3c4b3b terminal per-unit
+spawn-effect proof boundary in
+``trader.application.sidecar_spawn_effect_proof``: the frozen public
+proof-contract/verifier version, fingerprint/id schema, and id-prefix
+constants, the closed
+``SidecarSpawnEffectVerifierIdentity``/``SidecarSpawnEffectProofSource``/
+``SidecarSpawnEffectDisposition`` vocabularies, the frozen
+``VerifySidecarSpawnEffectRequest`` (two pure c4b2 expectation
+records with zero authority), the narrow read-only
+``SidecarSpawnEffectProofReadSource`` Protocol over exactly the
+existing strict c4b2 attempt/outcome and bounded c4b3a history reads,
+the genuine private-capability ``SidecarSpawnEffectProof``, the typed
+fixed-secret-safe ``SidecarSpawnEffectProofRejection``, and the one
+``SidecarSpawnEffectVerifier`` that strict-reads the exact durable
+scene — each method exactly once, in order — and mints one immutable
+content-addressed proof only from terminal original truth (an
+``ACCEPTED``/``REJECTED`` original with exactly empty history) or
+terminal reconciled truth (an original ``UNKNOWN`` closed by exactly
+one terminal observation after zero or more ``UNKNOWN`` rows).
+``accepted`` proves only that the exact provider request for the
+exact selected spawn unit was accepted with the exact justified
+external handle; ``rejected`` is the distinct no-spawn-effect proof
+carrying no handle. The module-private genuine-proof validator for
+the future separately reviewed sequence-4 slice is exported nowhere.
+The boundary grants no provider query, spawn call, write,
+sequence-4, child-job, AgentResult, completeness (#260), GREEN, or
+production authority.
 """
 
 from trader.application.product_control_read import (
@@ -425,6 +453,21 @@ from trader.application.sidecar_spawn_attempt_request import (
     SidecarSpawnAttemptPersistencePort,
     SidecarSpawnAttemptRequestService,
 )
+from trader.application.sidecar_spawn_effect_proof import (
+    SIDECAR_SPAWN_EFFECT_PROOF_CONTRACT_VERSION,
+    SIDECAR_SPAWN_EFFECT_PROOF_FINGERPRINT_SCHEMA,
+    SIDECAR_SPAWN_EFFECT_PROOF_ID_PREFIX,
+    SIDECAR_SPAWN_EFFECT_PROOF_ID_SCHEMA,
+    SIDECAR_SPAWN_EFFECT_VERIFIER_VERSION,
+    SidecarSpawnEffectDisposition,
+    SidecarSpawnEffectProof,
+    SidecarSpawnEffectProofReadSource,
+    SidecarSpawnEffectProofRejection,
+    SidecarSpawnEffectProofSource,
+    SidecarSpawnEffectVerifier,
+    SidecarSpawnEffectVerifierIdentity,
+    VerifySidecarSpawnEffectRequest,
+)
 from trader.application.sidecar_spawn_intent import (
     SIDECAR_SPAWN_DESCRIPTOR_FINGERPRINT_SCHEMA,
     SIDECAR_SPAWN_DESCRIPTOR_ID_PREFIX,
@@ -559,6 +602,11 @@ __all__ = [
     "SIDECAR_SPAWN_ATTEMPT_REQUESTED_STATE",
     "SIDECAR_SPAWN_ATTEMPT_REQUEST_SCHEMA",
     "SIDECAR_SPAWN_ATTEMPT_RECEIPT_SCHEMA_VERSION",
+    "SIDECAR_SPAWN_EFFECT_PROOF_CONTRACT_VERSION",
+    "SIDECAR_SPAWN_EFFECT_PROOF_FINGERPRINT_SCHEMA",
+    "SIDECAR_SPAWN_EFFECT_PROOF_ID_PREFIX",
+    "SIDECAR_SPAWN_EFFECT_PROOF_ID_SCHEMA",
+    "SIDECAR_SPAWN_EFFECT_VERIFIER_VERSION",
     "SIDECAR_SPAWN_PROVIDER_AUTHORIZATION_SCHEMA",
     "SIDECAR_SPAWN_PROVIDER_IDEMPOTENCY_KEY_SCHEMA",
     "SIDECAR_SPAWN_PROVIDER_OUTCOME_SCHEMA",
@@ -660,6 +708,13 @@ __all__ = [
     "SidecarSpawnAttemptRequest",
     "SidecarSpawnAttemptRequestRecord",
     "SidecarSpawnAttemptRequestService",
+    "SidecarSpawnEffectDisposition",
+    "SidecarSpawnEffectProof",
+    "SidecarSpawnEffectProofRejection",
+    "SidecarSpawnEffectProofReadSource",
+    "SidecarSpawnEffectProofSource",
+    "SidecarSpawnEffectVerifier",
+    "SidecarSpawnEffectVerifierIdentity",
     "SidecarSpawnIntentCommitUnknown",
     "SidecarSpawnIntentDescriptor",
     "SidecarSpawnIntentDisposition",
@@ -698,6 +753,7 @@ __all__ = [
     "SidecarSpawnUnitDescriptor",
     "VerifySidecarCollectEffectRequest",
     "VerifySidecarPrepareEffectRequest",
+    "VerifySidecarSpawnEffectRequest",
     "assemble_sidecar_prepare_manifest",
     "build_sidecar_spawn_provider_binding",
     "build_sidecar_spawn_provider_reconciliation_binding",

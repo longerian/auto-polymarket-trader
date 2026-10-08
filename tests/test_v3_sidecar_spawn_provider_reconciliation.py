@@ -2154,11 +2154,13 @@ def test_public_exports_are_available():
     ):
         assert name in persistence.__all__, name
         assert getattr(persistence, name) is not None, name
-    # No spawn call, no production, no proof, and no sequence-4
-    # surface is added anywhere.
+    # No spawn call, no production, and no sequence-4 surface is
+    # added anywhere. The terminal spawn-effect proof itself is the
+    # separately reviewed additive V3-04V3c4b3b boundary and is no
+    # longer a forbidden later surface; every genuinely later
+    # surface still is.
     for later_surface in (
         "SidecarSpawnReconciler",
-        "SidecarSpawnEffectProof",
         "CompleteSidecarSpawn",
         "SidecarSpawnCompleted",
         "AgentResult",
