@@ -245,3 +245,30 @@ an anchored expectation. Current mutable ownership remains outside authority.
 Claude Code must correct these findings in the same implementation session,
 add adversarial regressions, and return the exact correction head to Codex.
 Review is **CHANGES REQUIRED**, not PASS.
+
+## Codex review R2: remaining corrections
+
+Independent re-review of `cc0041814e89ce600503878eba2a066c3234ce4c`
+confirms rejection of all eight previously unbound checkpoint substitutions
+(all three attempt/occurrence-time changes and sequence-2/3 recorded-time
+changes), and confirms fixed source-property errors. Two residual findings
+still require correction:
+
+- After a genuine inventory is minted, mutating either carried sequence-2/3
+  `recorded_at` by one microsecond still passes the inventory's private
+  validation handoff. Its capability stores aliased predecessor objects and
+  its canonical payload omits this immutable metadata. Bind the complete
+  available sequence-2/3 records in the inventory canonical snapshot, including
+  recorded times, and validate their exact nested constructors at the handoff.
+  This is persisted metadata, not an incidental read time or current-owner
+  policy. Do not add sequence-1 metadata that the predecessor does not carry.
+- A carried proof with 65 provider-request outputs reaches the delegated
+  c4b3b handoff before a local bound check. Check the proof's nested provider
+  request and history-request output tuples before delegation, using exact
+  value types and the existing local output bound, then rerun nested output
+  constructors. Bound the occurrence checkpoint tuple before traversing it.
+  Oversized inputs must fail before a spy predecessor validator is invoked.
+
+These are corrections to the existing frozen immutable/bounded contract;
+no new authority, file surface, persistence, or predecessor change is allowed.
+All R1 regressions remain mandatory. Codex review remains **CHANGES REQUIRED**.
