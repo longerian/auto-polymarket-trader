@@ -26,15 +26,27 @@ The injected :class:`SidecarSpawnTerminalInventoryReadSource`
 Protocol exposes only the existing four strict read methods. After
 complete prevalidation the occurrence is read exactly once and the
 current chain must end at exactly sequence 3 matching the complete
-expected PREPARE/PREPARE/SPAWN prefix; then, in canonical descriptor
-order, the unchanged c4b3b verifier is invoked once per proof over
-this same source using the carried exact expected pair, and only
-complete semantic equality — content address and recorded times
-included — with the freshly minted genuine proof accepts; the output
-carries the freshly verified proofs. Input permutation is proven an
-exact set equality first and then canonicalized to descriptor ordinal
-order, never silently deduplicated. Repeated accepted handles across
-units reject. Missing, extra, duplicate, foreign, conflicting, forged,
+expected PREPARE/PREPARE/SPAWN prefix, with the immutable parent
+fingerprint and every checkpoint semantic fingerprint and checkpoint
+id **recomputed** through the public pure persistence helpers, the
+complete available sequence-2/3 records (recorded times included)
+equal to the exact carried predecessor records, and the sequence-1
+record's recomputed semantics plus its existing proof-bound fields
+(its store-observed recorded time is not carried by the c3b proof and
+is never claimed as an anchored expectation); then, in canonical
+descriptor order, the unchanged c4b3b verifier is invoked once per
+proof over this same source using the carried exact expected pair,
+and only complete semantic equality — content address and recorded
+times included — with the freshly minted genuine proof accepts; the
+output carries the freshly verified proofs. Input permutation is
+proven an exact set equality first and then canonicalized to
+descriptor ordinal order, never silently deduplicated. Every bounded
+container is checked before traversal — the proof count before the
+tuple iteration, the nested unit/task output and proof history
+containers before any delegated replay or serialization — and every
+exact nested frozen constructor is explicitly rerun, so equal-content
+exact-type impostors reject. Repeated accepted handles across units
+reject. Missing, extra, duplicate, foreign, conflicting, forged,
 copied, mutated or aliased proofs reject. These separate reads are
 advisory observations, not an atomic snapshot or current-parent
 fence; immutable terminal evidence does not expire. An unchanged
@@ -83,17 +95,29 @@ from trader.application.sidecar_spawn_intent import (
 from trader.jobs import (
     DailyReviewSidecarOccurrence,
     DailyReviewSidecarPrepareManifest,
+    DomainJob,
     SidecarCheckpointKind,
     SidecarCheckpointRecord,
     SidecarPhase,
+    SidecarPrepareBlindPacketRef,
+    SidecarPrepareOutputExpectation,
+    SidecarPrepareRouteRef,
+    SidecarPrepareTask,
     SidecarPrepareWorkItem,
     project_daily_review_sidecar_continuation,
+)
+from trader.persistence.sidecar_checkpoint import (
+    daily_review_sidecar_parent_fingerprint,
+    derive_sidecar_checkpoint_id,
+    sidecar_checkpoint_semantic_fingerprint,
+    validate_sidecar_checkpoint_chain,
 )
 from trader.persistence.sidecar_spawn_provider_outcome import (
     SidecarSpawnProviderAttemptRecord,
     SidecarSpawnProviderOutcomeRecord,
 )
 from trader.persistence.sidecar_spawn_provider_reconciliation import (
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY,
     SidecarSpawnProviderReconciliationObservationRecord,
 )
 
@@ -183,6 +207,11 @@ _HANDLE_ALIASING_TEXT = (
 _SOURCE_FAILURE_TEXT = (
     "the spawn terminal inventory source failed; no inventory can be "
     "verified"
+)
+
+_SOURCE_INTERFACE_TEXT = (
+    "the spawn terminal inventory source interface failed; no "
+    "inventory can be verified"
 )
 
 _ABSENT_OCCURRENCE_TEXT = (
@@ -378,17 +407,39 @@ def _require_bounded_request_shape(
     result: SidecarSpawnIntentResult,
     proofs: tuple[SidecarSpawnEffectProof, ...],
 ) -> None:
-    """Reject wrong types and over-bound shapes before any replay."""
+    """Reject wrong types and over-bound shapes before any replay.
+
+    Every container is exact-type-checked and cardinality-bounded
+    before it or any nested value is traversed, replayed, or
+    serialized: the proof count before the tuple iteration, the
+    descriptor units and per-unit outputs, the related c4a manifest
+    work-item/task/task-output containers before the c4a constructor
+    replay walks them, and every carried proof's reconciliation
+    history (the predecessor's fixed maximum) before the delegated
+    c4b3b replay or any canonical serialization reaches it. The exact
+    nested frozen constructors — manifest work items, tasks, route and
+    blind-packet refs, output expectations, and descriptor units with
+    their outputs — are then explicitly rerun, so a reflectively
+    mutated nested field or an equal-content exact-type impostor (for
+    example a string subclass) rejects here regardless of what any
+    inherited comparison would admit.
+    """
 
     if type(result) is not SidecarSpawnIntentResult:
         _reject(_NOT_GENUINE_RESULT_TEXT)
     if type(proofs) is not tuple:
         _reject("proofs must be a tuple of spawn effect proofs")
+    if len(proofs) > SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_PROOFS:
+        _reject(_SHAPE_BOUND_TEXT)
     for proof in proofs:
         if type(proof) is not SidecarSpawnEffectProof:
             _reject("proofs items must be SidecarSpawnEffectProof values")
-    if len(proofs) > SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_PROOFS:
-        _reject(_SHAPE_BOUND_TEXT)
+        history = proof.reconciliation_history
+        if type(history) is not tuple or (
+            len(history)
+            > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY
+        ):
+            _reject(_SHAPE_BOUND_TEXT)
     descriptor = result.descriptor
     if type(descriptor) is not SidecarSpawnIntentDescriptor:
         _reject(_NOT_GENUINE_RESULT_TEXT)
@@ -406,9 +457,20 @@ def _require_bounded_request_shape(
             > SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_OUTPUTS_PER_UNIT
         ):
             _reject(_SHAPE_BOUND_TEXT)
-    # The related c4a manifest containers are bounded before the c4a
-    # constructor replay walks them; their exact classes are then
-    # re-proven inside that replay.
+        for output in outputs:
+            if type(output) is not SidecarPrepareOutputExpectation:
+                _reject(_NOT_GENUINE_RESULT_TEXT)
+            try:
+                SidecarPrepareOutputExpectation.__post_init__(output)
+            except Exception:
+                _reject(_NOT_GENUINE_RESULT_TEXT)
+        try:
+            SidecarSpawnUnitDescriptor.__post_init__(unit)
+        except Exception:
+            _reject(_NOT_GENUINE_RESULT_TEXT)
+    # The related c4a manifest containers are bounded and their exact
+    # nested constructors rerun before the c4a constructor replay
+    # walks them.
     try:
         manifest = result.prepare_completion.proof.manifest
     except Exception:
@@ -429,6 +491,36 @@ def _require_bounded_request_shape(
             > SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_TASKS_PER_WORK_ITEM
         ):
             _reject(_SHAPE_BOUND_TEXT)
+        for task in tasks:
+            if type(task) is not SidecarPrepareTask:
+                _reject(_NOT_GENUINE_RESULT_TEXT)
+            task_outputs = task.outputs
+            if type(task_outputs) is not tuple or (
+                len(task_outputs)
+                > SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_OUTPUTS_PER_UNIT
+            ):
+                _reject(_SHAPE_BOUND_TEXT)
+            for output in task_outputs:
+                if type(output) is not SidecarPrepareOutputExpectation:
+                    _reject(_NOT_GENUINE_RESULT_TEXT)
+                try:
+                    SidecarPrepareOutputExpectation.__post_init__(output)
+                except Exception:
+                    _reject(_NOT_GENUINE_RESULT_TEXT)
+            if type(task.route) is not SidecarPrepareRouteRef:
+                _reject(_NOT_GENUINE_RESULT_TEXT)
+            if type(task.blind_packet) is not SidecarPrepareBlindPacketRef:
+                _reject(_NOT_GENUINE_RESULT_TEXT)
+            try:
+                SidecarPrepareRouteRef.__post_init__(task.route)
+                SidecarPrepareBlindPacketRef.__post_init__(task.blind_packet)
+                SidecarPrepareTask.__post_init__(task)
+            except Exception:
+                _reject(_NOT_GENUINE_RESULT_TEXT)
+        try:
+            SidecarPrepareWorkItem.__post_init__(item)
+        except Exception:
+            _reject(_NOT_GENUINE_RESULT_TEXT)
 
 
 def _validate_genuine_spawn_intent_result(
@@ -861,13 +953,24 @@ class SidecarSpawnTerminalInventoryVerifier:
     def __init__(
         self, source: SidecarSpawnTerminalInventoryReadSource
     ) -> None:
-        for name in (
-            "get",
-            "get_spawn_provider_attempt",
-            "get_spawn_provider_outcome",
-            "list_spawn_provider_reconciliations",
-        ):
-            if not callable(getattr(source, name, None)):
+        # The interface capture itself is a hostile boundary: a source
+        # attribute may be any raising property, so every capture
+        # failure is normalized to the one fixed suppressed error
+        # before any source text can travel.
+        try:
+            captured = {
+                name: callable(getattr(source, name, None))
+                for name in (
+                    "get",
+                    "get_spawn_provider_attempt",
+                    "get_spawn_provider_outcome",
+                    "list_spawn_provider_reconciliations",
+                )
+            }
+        except Exception:
+            raise TypeError(_SOURCE_INTERFACE_TEXT) from None
+        for name, is_callable in captured.items():
+            if not is_callable:
                 raise TypeError(
                     "SidecarSpawnTerminalInventoryVerifier requires a "
                     f"source exposing {name}"
@@ -896,7 +999,14 @@ class SidecarSpawnTerminalInventoryVerifier:
             _reject_typed(_ABSENT_OCCURRENCE_TEXT)
         _validate_durable_scene(result, occurrence)
         canonical = _prove_inventory_relation(result, request.proofs)
-        verifier = SidecarSpawnEffectVerifier(self._source)
+        # The delegated c4b3b verifier re-captures the same source
+        # interface at its own construction; that repeated capture is
+        # wrapped here too, so a raising source property can never
+        # leak through the delegated constructor either.
+        try:
+            verifier = SidecarSpawnEffectVerifier(self._source)
+        except Exception:
+            _reject_typed(_SOURCE_FAILURE_TEXT)
         fresh_proofs: list[SidecarSpawnEffectProof] = []
         for proof in canonical:
             try:
@@ -984,21 +1094,38 @@ def _validate_durable_scene(
     """Prove the exact chain-ending sequence-3 scene; fail closed.
 
     Requires the exact occurrence class and constructor, exact-class
-    constructor-valid checkpoint records, the immutable parent
-    identity/fingerprint binding, a current chain ending at exactly
-    sequence 3, the complete expected prefix — the sequence-1 PREPARE
-    intent bound to the completion's proof, the sequence-2 PREPARE
-    completion, and the exact c4a SPAWN intent — and a reconstructing
-    canonical continuation projection. Current parent status, attempt,
-    and lease are deliberately not execution authority here.
+    constructor-valid checkpoint records, the complete ordered chain
+    validation, the immutable parent fingerprint **reconstructed**
+    from the parent snapshot through the public pure helper (a
+    repeated fingerprint string over a mutated parent job rejects),
+    per-record checkpoint semantic-fingerprint and checkpoint-id
+    recomputation through the public pure helpers (so a replaced
+    authorized attempt count, occurrence time, idempotency key, or
+    predecessor pair never survives beside a stale digest or id), a
+    current chain ending at exactly sequence 3, the complete expected
+    prefix — the sequence-1 PREPARE intent's recomputed semantics plus
+    its existing proof-bound fields (its store-observed recorded time
+    is not carried by the c3b proof and is deliberately not claimed as
+    an anchored expectation), and the complete available sequence-2
+    and sequence-3 records including their recorded times equal to the
+    exact carried predecessor records — and a reconstructing canonical
+    continuation projection. Current parent status, attempt, and lease
+    are deliberately not execution authority here.
     """
 
     if type(occurrence) is not DailyReviewSidecarOccurrence:
         _reject_typed(_SCENE_CORRUPT_TEXT)
     try:
         DailyReviewSidecarOccurrence.__post_init__(occurrence)
+        DomainJob.__post_init__(occurrence.parent_job)
         for record in occurrence.checkpoints:
             SidecarCheckpointRecord.__post_init__(record)
+        validate_sidecar_checkpoint_chain(
+            occurrence.checkpoints,
+            occurrence_id=occurrence.occurrence_id,
+            parent_job_id=occurrence.parent_job.identity.job_id,
+            parent_job=occurrence.parent_job,
+        )
     except Exception:
         _reject_typed(_SCENE_CORRUPT_TEXT)
     descriptor = result.descriptor
@@ -1007,6 +1134,8 @@ def _validate_durable_scene(
         or occurrence.parent_job.identity != descriptor.parent_job_identity
         or occurrence.parent_job_fingerprint
         != descriptor.parent_job_fingerprint
+        or daily_review_sidecar_parent_fingerprint(occurrence.parent_job)
+        != occurrence.parent_job_fingerprint
     ):
         _reject_typed(_SCENE_MISMATCH_TEXT)
     checkpoints = occurrence.checkpoints
@@ -1014,6 +1143,39 @@ def _validate_durable_scene(
         _reject_typed(_SCENE_SHORT_TEXT)
     if len(checkpoints) > _SPAWN_INTENT_SEQUENCE:
         _reject_typed(_SCENE_ADVANCED_TEXT)
+    for record in checkpoints:
+        # The recomputed semantic fingerprint covers every boundary
+        # semantic — including the authorized attempt count and the
+        # occurrence time — and the derived id additionally binds the
+        # idempotency key, so no field substitution survives beside a
+        # stale digest or id. recorded_at is store-observed replay
+        # time and never carries semantics.
+        try:
+            semantic_fingerprint = sidecar_checkpoint_semantic_fingerprint(
+                occurrence_id=record.occurrence_id,
+                parent_job_id=record.parent_job_id,
+                sequence=record.sequence,
+                phase=record.phase,
+                kind=record.kind,
+                operation_key=record.operation_key,
+                authorized_attempt_count=record.authorized_attempt_count,
+                occurred_at=record.occurred_at,
+                predecessor_checkpoint_id=record.predecessor_checkpoint_id,
+                predecessor_fingerprint=record.predecessor_fingerprint,
+                evidence=record.evidence,
+            )
+            derived_id = derive_sidecar_checkpoint_id(
+                record.occurrence_id,
+                record.idempotency_key,
+                semantic_fingerprint,
+            )
+        except Exception:
+            _reject_typed(_SCENE_CORRUPT_TEXT)
+        if (
+            semantic_fingerprint != record.semantic_fingerprint
+            or derived_id != record.checkpoint_id
+        ):
+            _reject_typed(_SCENE_MISMATCH_TEXT)
     completion = result.prepare_completion
     completion_proof = completion.proof
     intent = checkpoints[0]
@@ -1030,41 +1192,19 @@ def _validate_durable_scene(
     ):
         _reject_typed(_SCENE_MISMATCH_TEXT)
     completed = checkpoints[_PREPARE_COMPLETION_SEQUENCE - 1]
-    completion_record = completion.checkpoint
     if (
         completed.sequence != _PREPARE_COMPLETION_SEQUENCE
         or completed.phase is not SidecarPhase.PREPARE
         or completed.kind is not SidecarCheckpointKind.COMPLETED
-        or completed.checkpoint_id
-        != completion_record.checkpoint_id
-        or completed.semantic_fingerprint
-        != completion_record.semantic_fingerprint
-        or completed.idempotency_key
-        != completion_record.idempotency_key
-        or completed.operation_key != completion_record.operation_key
-        or completed.predecessor_checkpoint_id
-        != completion_record.predecessor_checkpoint_id
-        or completed.predecessor_fingerprint
-        != completion_record.predecessor_fingerprint
-        or completed.evidence != completion_record.evidence
+        or completed != completion.checkpoint
     ):
         _reject_typed(_SCENE_MISMATCH_TEXT)
     spawn_intent = checkpoints[_SPAWN_INTENT_SEQUENCE - 1]
-    record = result.checkpoint
     if (
         spawn_intent.sequence != _SPAWN_INTENT_SEQUENCE
         or spawn_intent.phase is not SidecarPhase.SPAWN
         or spawn_intent.kind is not SidecarCheckpointKind.INTENT
-        or spawn_intent.checkpoint_id != record.checkpoint_id
-        or spawn_intent.semantic_fingerprint
-        != record.semantic_fingerprint
-        or spawn_intent.idempotency_key != record.idempotency_key
-        or spawn_intent.operation_key != record.operation_key
-        or spawn_intent.predecessor_checkpoint_id
-        != record.predecessor_checkpoint_id
-        or spawn_intent.predecessor_fingerprint
-        != record.predecessor_fingerprint
-        or spawn_intent.evidence != record.evidence
+        or spawn_intent != result.checkpoint
     ):
         _reject_typed(_SCENE_MISMATCH_TEXT)
     try:

@@ -12,7 +12,14 @@ original/reconciled combinations; permutation canonicalization with
 stable identity and exact replay; missing/extra/duplicate/foreign/
 aliased/handle-colliding inputs; the complete stale/absent/advanced/
 corrupt scene family and the unproven per-unit evidence family with
-exact read counts, order, and immediate fail-closed stops; request
+exact read counts, order, and immediate fail-closed stops; the
+review-R1/R2/R3 regressions — reconstructed parent-fingerprint and
+per-record checkpoint identity recomputation against authorized-
+attempt/occurrence-time/recorded-time drift per slot, the documented
+sequence-1 recorded-time non-anchor, nested exact-type impostors,
+cardinality bounds proven to fire before traversal, and source
+interface/property sentinel capture at this and the delegated
+verifier; request
 and entry hostility including bool integers and subclasses; the
 cardinality boundaries including a genuine 64-unit inventory; the
 one-object inventory capability defenses and predecessor capability
@@ -794,7 +801,11 @@ def _unvalidated_occurrence(occurrence, checkpoints):
 
 
 def _advanced_occurrence(occurrence):
-    """The genuine occurrence extended by one foreign fixture row."""
+    """The genuine occurrence extended by one foreign fixture row.
+
+    The fixture row mirrors the c4a suite's own chain-extension rows:
+    a ``COMPLETED`` row carries its phase intent's operation key.
+    """
 
     head = occurrence.checkpoints[-1]
     phase, kind = SIDECAR_CHECKPOINT_SEQUENCE[3]
@@ -807,7 +818,7 @@ def _advanced_occurrence(occurrence):
         phase=phase,
         kind=kind,
         idempotency_key="fx-k-4",
-        operation_key=f"fx-op-{phase.value}",
+        operation_key=head.operation_key,
         semantic_fingerprint="f" * 64,
         authorized_attempt_count=1,
         occurred_at=head.occurred_at,
@@ -862,8 +873,10 @@ def test_stale_or_corrupt_scenes_reject_before_proof_reads(tmp_path, label):
             )
             expected = "does not equal"
         elif label == "bad-completion-row":
+            # A replaced idempotency key keeps the record's stored
+            # fingerprint but breaks the derived checkpoint id.
             checkpoints[1] = dataclasses.replace(
-                checkpoints[1], operation_key="hostile-fx-op-9"
+                checkpoints[1], idempotency_key="hostile-fx-k-9"
             )
             hostile_occurrence = dataclasses.replace(
                 occurrence, checkpoints=tuple(checkpoints)
@@ -1105,6 +1118,306 @@ def test_stripped_history_and_drifted_durable_truth_never_mint(tmp_path):
                 (proof_1, drifted_proof, proof_3, proof_4),
             )
         assert "re-verify" in str(drifted.value)
+
+
+# -- 3b. review R1/R2/R3 adversarial regressions -------------------------------------
+
+
+def test_mutated_immutable_parent_rejects(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "parent-drift.db") as scene:
+        result = scene.spawn_result
+        proofs = _accepted_inventory_proofs(scene)
+        occurrence = scene.repository.get(result.occurrence_id)
+        # A constructor-valid parent snapshot whose immutable input
+        # evidence mutated while the occurrence still repeats the old
+        # fingerprint string: the fingerprint must be reconstructed,
+        # never merely repeated.
+        mutated_parent = dataclasses.replace(
+            occurrence.parent_job, input_ref="runs/run-9/inputs.json"
+        )
+        hostile = dataclasses.replace(
+            occurrence, parent_job=mutated_parent
+        )
+        source = _OccurrenceSource(scene.repository, hostile)
+        with pytest.raises(
+            SidecarSpawnTerminalInventoryRejection
+        ) as excinfo:
+            _verify(source, result, proofs)
+        assert "does not equal" in str(excinfo.value)
+        assert source.calls == ["occurrence"]
+
+
+@pytest.mark.parametrize(
+    ("slot", "field", "expected"),
+    [
+        (0, "authorized_attempt_count", "malformed"),
+        (0, "occurred_at", "does not equal"),
+        (1, "authorized_attempt_count", "malformed"),
+        (1, "occurred_at", "does not equal"),
+        (2, "authorized_attempt_count", "malformed"),
+        (2, "occurred_at", "does not equal"),
+        (1, "recorded_at", "does not equal"),
+        (2, "recorded_at", "does not equal"),
+    ],
+)
+def test_checkpoint_semantic_and_time_drift_rejects(
+    tmp_path, slot, field, expected
+):
+    with c4b1._attempt_scene(
+        tmp_path, f"drift-{slot}-{field}.db"
+    ) as scene:
+        result = scene.spawn_result
+        proofs = _accepted_inventory_proofs(scene)
+        occurrence = scene.repository.get(result.occurrence_id)
+        record = occurrence.checkpoints[slot]
+        drift = {
+            "authorized_attempt_count": (
+                record.authorized_attempt_count + 1
+            ),
+            "occurred_at": record.occurred_at + timedelta(microseconds=1),
+            "recorded_at": record.recorded_at + timedelta(microseconds=1),
+        }[field]
+        # The stale stored digest and id stay beside the drifted value:
+        # only recomputed identities and complete record equality can
+        # catch it. An attempt-count drift is additionally caught by
+        # the ordered chain validation first.
+        hostile = dataclasses.replace(
+            occurrence,
+            checkpoints=tuple(
+                dataclasses.replace(item, **{field: drift})
+                if position == slot
+                else item
+                for position, item in enumerate(occurrence.checkpoints)
+            ),
+        )
+        source = _OccurrenceSource(scene.repository, hostile)
+        with pytest.raises(
+            SidecarSpawnTerminalInventoryRejection
+        ) as excinfo:
+            _verify(source, result, proofs)
+        assert expected in str(excinfo.value)
+        assert source.calls == ["occurrence"]
+
+
+def test_sequence_one_recorded_time_is_not_a_false_anchor(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "seq1-time.db") as scene:
+        result = scene.spawn_result
+        proofs = _accepted_inventory_proofs(scene)
+        occurrence = scene.repository.get(result.occurrence_id)
+        # The sequence-1 store-observed recorded time is not carried
+        # by the c3b proof and carries no checkpoint semantics: its
+        # substitution never blocks verification and is never claimed
+        # as an anchored expectation.
+        hostile = dataclasses.replace(
+            occurrence,
+            checkpoints=(
+                dataclasses.replace(
+                    occurrence.checkpoints[0],
+                    recorded_at=(
+                        occurrence.checkpoints[0].recorded_at
+                        + timedelta(hours=1)
+                    ),
+                ),
+                *occurrence.checkpoints[1:],
+            ),
+        )
+        inventory = _verify(
+            _OccurrenceSource(scene.repository, hostile), result, proofs
+        )
+        assert inventory.classification is (
+            SidecarSpawnTerminalInventoryClassification.ALL_ACCEPTED
+        )
+
+
+class _StringSubclass(str):
+    """An equal-content exact-type impostor for nested text fields."""
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "unit-output-schema",
+        "unit-work-item-id",
+        "manifest-route-fingerprint",
+        "manifest-task-output-contract",
+    ],
+)
+def test_nested_exact_type_impostors_reject(tmp_path, label):
+    with c4b1._attempt_scene(tmp_path, f"impostor-{label}.db") as scene:
+        result = scene.spawn_result
+        proofs = _accepted_inventory_proofs(scene)
+        if label == "unit-output-schema":
+            output = result.descriptor.spawn_units[0].outputs[0]
+            object.__setattr__(
+                output,
+                "output_schema_sha256",
+                _StringSubclass(output.output_schema_sha256),
+            )
+        elif label == "unit-work-item-id":
+            unit = result.descriptor.spawn_units[0]
+            object.__setattr__(
+                unit,
+                "work_item_id",
+                _StringSubclass(unit.work_item_id),
+            )
+        else:
+            task = (
+                result.prepare_completion.proof.manifest.work_items[0]
+                .tasks[0]
+            )
+            if label == "manifest-route-fingerprint":
+                object.__setattr__(
+                    task.route,
+                    "route_fingerprint",
+                    _StringSubclass(task.route.route_fingerprint),
+                )
+            else:
+                output = task.outputs[0]
+                object.__setattr__(
+                    output,
+                    "output_contract",
+                    _StringSubclass(output.output_contract),
+                )
+        with pytest.raises(ValueError) as excinfo:
+            VerifySidecarSpawnTerminalInventoryRequest(
+                spawn_intent_result=result,
+                proofs=proofs,
+            )
+        assert "exact genuine committed spawn intent" in str(
+            excinfo.value
+        )
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "proof-count-before-iteration",
+        "proof-history-before-replay",
+        "task-outputs-before-replay",
+    ],
+)
+def test_cardinality_bounds_apply_before_traversal(tmp_path, label):
+    with c4b1._attempt_scene(tmp_path, f"bound-first-{label}.db") as scene:
+        result = scene.spawn_result
+        proofs = _accepted_inventory_proofs(scene)
+        if label == "proof-count-before-iteration":
+            # Sixty-five hostile non-proof items: the count limit
+            # fires before any item is inspected.
+            hostile_proofs = tuple(
+                SimpleNamespace() for _ in range(
+                    SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_PROOFS + 1
+                )
+            )
+            with pytest.raises(ValueError, match="cardinality limit"):
+                VerifySidecarSpawnTerminalInventoryRequest(
+                    spawn_intent_result=result,
+                    proofs=hostile_proofs,
+                )
+            return
+        if label == "proof-history-before-replay":
+            proof = proofs[0]
+            object.__setattr__(
+                proof,
+                "reconciliation_history",
+                (object(),) * (
+                    c4b3b.SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY
+                    + 1
+                ),
+            )
+            with pytest.raises(ValueError, match="cardinality limit"):
+                VerifySidecarSpawnTerminalInventoryRequest(
+                    spawn_intent_result=result,
+                    proofs=proofs,
+                )
+            return
+        task = (
+            result.prepare_completion.proof.manifest.work_items[0].tasks[0]
+        )
+        object.__setattr__(task, "outputs", task.outputs * 65)
+        with pytest.raises(ValueError, match="cardinality limit"):
+            VerifySidecarSpawnTerminalInventoryRequest(
+                spawn_intent_result=result,
+                proofs=proofs,
+            )
+
+
+class _RaisingGetSource:
+    """A source whose ``get`` attribute is a raising property."""
+
+    def __init__(self, repository) -> None:
+        self._repository = repository
+
+    @property
+    def get(self):
+        raise ValueError("SECRET-SENTINEL interface capture")
+
+    def get_spawn_provider_attempt(self, provider_idempotency_key):
+        return self._repository.get_spawn_provider_attempt(
+            provider_idempotency_key
+        )
+
+    def get_spawn_provider_outcome(self, authorization_id):
+        return self._repository.get_spawn_provider_outcome(authorization_id)
+
+    def list_spawn_provider_reconciliations(self, authorization_id):
+        return self._repository.list_spawn_provider_reconciliations(
+            authorization_id
+        )
+
+
+class _FlippingAttemptSource:
+    """A source whose attempt read flips on the second interface capture.
+
+    The verifier's own capture observes a callable; the delegated c4b3b
+    verifier's repeated capture then raises a hostile sentinel.
+    """
+
+    def __init__(self, repository) -> None:
+        self._repository = repository
+        self._captures = 0
+
+    def get(self, occurrence_id):
+        return self._repository.get(occurrence_id)
+
+    @property
+    def get_spawn_provider_attempt(self):
+        self._captures += 1
+        if self._captures > 1:
+            raise RuntimeError("SECRET-SENTINEL delegated capture")
+        return self._repository.get_spawn_provider_attempt
+
+    def get_spawn_provider_outcome(self, authorization_id):
+        return self._repository.get_spawn_provider_outcome(authorization_id)
+
+    def list_spawn_provider_reconciliations(self, authorization_id):
+        return self._repository.list_spawn_provider_reconciliations(
+            authorization_id
+        )
+
+
+def test_source_interface_exceptions_never_leak(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "interface.db") as scene:
+        with pytest.raises(TypeError) as excinfo:
+            SidecarSpawnTerminalInventoryVerifier(
+                _RaisingGetSource(scene.repository)
+            )
+        assert "interface failed" in str(excinfo.value)
+        assert "SENTINEL" not in str(excinfo.value)
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__suppress_context__
+        # The delegated c4b3b verifier's repeated interface capture is
+        # wrapped too: the sentinel dies inside the bounded flow.
+        result = scene.spawn_result
+        proofs = _accepted_inventory_proofs(scene)
+        source = _FlippingAttemptSource(scene.repository)
+        with pytest.raises(
+            SidecarSpawnTerminalInventoryRejection
+        ) as delegated:
+            _verify(source, result, proofs)
+        assert "source failed" in str(delegated.value)
+        assert "SENTINEL" not in str(delegated.value)
+        assert delegated.value.__cause__ is None
+        assert delegated.value.__suppress_context__
 
 
 # -- 4. request and entry hostility --------------------------------------------------
@@ -1758,6 +2071,7 @@ def test_application_module_import_surface_is_closed():
         "trader.jobs",
         "trader.application.sidecar_spawn_effect_proof",
         "trader.application.sidecar_spawn_intent",
+        "trader.persistence.sidecar_checkpoint",
         "trader.persistence.sidecar_spawn_provider_outcome",
         "trader.persistence.sidecar_spawn_provider_reconciliation",
     }
