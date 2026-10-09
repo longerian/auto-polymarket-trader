@@ -1,6 +1,6 @@
 # V3-04V3c4c1 descriptor-scoped terminal-proof inventory
 
-Status: **FROZEN PLAN; implementation requires Claude Code**
+Status: **FROZEN PLAN; implemented; Codex independent review PASS**
 Date: 2026-10-08
 Parent: #143; semantic-port ledger: #181
 Base/target: `v3` at `8e6157798e8aa898b7a53bf64b4282cfcfb0800c`
@@ -272,3 +272,43 @@ still require correction:
 These are corrections to the existing frozen immutable/bounded contract;
 no new authority, file surface, persistence, or predecessor change is allowed.
 All R1 regressions remain mandatory. Codex review remains **CHANGES REQUIRED**.
+
+## Codex final independent review: PASS (2026-10-09)
+
+Codex (GPT-6) independently reviewed implementation head
+`3ba061cfe4179fe32521dc5d994db5ae64bc032d` and records **PASS**.
+Claude Code, using the operator-configured model, implemented the initial
+slice in `4b91e54` and corrected both review rounds in `cc00418` and `3ba061c`.
+The implementer did not self-approve.
+
+Independent adversarial probes confirmed all eight checkpoint substitutions
+now reject, both carried checkpoint recorded-time mutations fail the inventory
+handoff, oversized nested proof outputs reject before predecessor delegation,
+and source-property failures remain fixed and secret-safe. Genuine replay and
+input permutation retain the same content address. Code review confirms exact
+descriptor-wide membership and lineage, accepted/rejected separation, rejected
+completion blocking, explicit empty semantics, canonical record/proof binding,
+and object-bound capability validation. No remaining blocking finding exists.
+
+Validation evidence on the final implementation:
+
+- Independent focused inventory/adversarial suite: **70 passed**.
+- Implementer predecessor chain plus affected guards: **480 passed, 1 skipped**.
+- Implementer all V3 tests: **4764 passed, 10 skipped**.
+- Independent Windows-compatible V3 characterization: **15 passed**.
+- Independent Agent fixture smoke: **5/5 PASS**, fixture evidence only.
+- Independent full Windows-executable suite: **7219 passed, 15 skipped,
+  17 failed**. The failures match the documented unchanged Windows
+  path/locale/POSIX baseline; four known `fcntl` collection modules were
+  excluded on this host. This is not claimed as a fully green Windows run.
+- Independent Ruff and compile on every changed Python file, diff check,
+  public API/import/scope review, and predecessor digest guards: PASS.
+- The independently tested module/test blobs exactly match the final commit:
+  `419170cca6dda4bf088486d34e01beea9849d336` and
+  `cc1ac66a4488bc488d5b5018691fe30ed741f3a1` respectively.
+
+This documentation-only review record does not change the reviewed code.
+Required Linux checks `focused-tests`, `v3-characterization`, and `full-suite`
+must all pass on the final PR head before merge to `v3`. Sequence-4 append,
+child jobs, #260/#229, production/V2 and every trading semantic remain outside
+this PASS and outside the delivered authority.
