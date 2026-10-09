@@ -1,0 +1,24 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m013",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0-juventus-com-official-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.65,
+        "material_evidence_ids": [
+          "evidence-0-juventus-com-official-preview"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

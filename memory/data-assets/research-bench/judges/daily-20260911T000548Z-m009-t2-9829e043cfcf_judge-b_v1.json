@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m009-t2-9829e043cfcf",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:217dc6b13689649ee483ccbbd76b498559c2f982e45a197f17ad091422729dcf",
+  "label": "Clear",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-squawka",
+    "evidence-2-yahoo-sports-playmakerstats",
+    "evidence-3-premier-league"
+  ],
+  "rationale": "研究质量整体良好。证据链完整：伤停信息由 Sports Mole（beat 媒体）与 Squawka 交叉一致（evidence-0、evidence-1）；赛程与官方伤情新闻由英超官网一手来源确认（evidence-3）；近况、历史交锋与市场一致方向由聚合数据源支撑（evidence-2）。排序 home > draw > away 与市场标注 aligned，且研究者正确地将置信度定为 medium 而非 high，理由充分：官方首发未公布（Caicedo/Palestra 存疑）、赫尔城开局 3 轮仅失 1 球的防守未被市场定价。contrary_case 与 limitations 部分诚实且具体（升班马低位防守+切尔西周中 6-3 后疲劳与防守漏洞），未出现确认偏误或忽视反面证据。天气证据（evidence-4）为非重大因素，不列为 material。未发现 hindsight 泄漏迹象（无比分、结果或 PnL 引用）。扣分点：evidence-0/1 的 published_at 为日期粒度（00:00:00Z），时效性精确度略弱，但均在 cutoff 前窗口内，不影响结论。综上，无 VETO 或 WATCH 级别的合规或质量缺陷，判 Clear。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:86c75370-d321-4fc2-a15c-0a1f8a1ccd7b",
+    "run_id": "86c75370-d321-4fc2-a15c-0a1f8a1ccd7b",
+    "model": "glm-5.2"
+  }
+}

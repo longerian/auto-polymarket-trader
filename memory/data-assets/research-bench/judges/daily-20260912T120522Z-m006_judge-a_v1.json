@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m006",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-bbc-sport",
+    "evidence-2-espn",
+    "evidence-4-laliga-official-results"
+  ],
+  "rationale": "The assessment is internally coherent and well-evidenced. All three evidence items come from reputable sources (BBC Sport, ESPN, LALIGA official) with URLs and publication dates within the cutoff window, and each claim is materially relevant to the ranking: [evidence-0-bbc-sport] establishes Barcelona's exceptional current form (4/4 wins, +15 GD) supporting the top-ranked 'away'; [evidence-2-espn] provides H2H base rates (22/28, recent 3-0) reinforcing away dominance; [evidence-4-laliga-official-results] honestly captures the strongest contrary signal (Levante's home firepower vs Betis), which is properly reflected in the contrary_case rather than suppressed. Reasoning adequacy is good: the forecast (0.77/0.15/0.08) is consistent with the stated form differential and base-rate logic, limitations are transparently disclosed (fixture_snapshot build failure, no lineup data, market-blind by contract), and no vetoes were claimed. Minor deductions: only three evidence items for a three-way market is thin, some key contrary inputs (unbeaten run, injury list, shots-conceded rate) rest on un-cited press/summary assertions rather than evidence items, and 'high' confidence is somewhat aggressive for a single football match despite the large form differential — but these are quality-of-process notes, not grounds for WATCH or VETO. No red flags: no hindsight leakage, no unsupported certainty, contrary case genuinely considered.",
+  "packet_digest": "sha256:523a77df76bc3e45192ed98cd3335669566774b7ed46cba04bb03017ab54182c",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:336fa8e1-0e73-4948-ba84-daf05fe7db36",
+    "run_id": "336fa8e1-0e73-4948-ba84-daf05fe7db36",
+    "model": "glm-5.2"
+  }
+}

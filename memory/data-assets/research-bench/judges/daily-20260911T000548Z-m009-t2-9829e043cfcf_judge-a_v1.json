@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m009-t2-9829e043cfcf",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:217dc6b13689649ee483ccbbd76b498559c2f982e45a197f17ad091422729dcf",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-squawka",
+    "evidence-2-yahoo-sports-playmakerstats",
+    "evidence-3-premier-league"
+  ],
+  "rationale": "证据链质量良好：5 条证据全部在 cutoff (2026-09-12T12:38Z) 之前发布，且均绑定同一 market_id 并支持 home 排序。来源构成合理——英超官网为联赛官方一手来源（确认赛程与俱乐部伤情新闻），Sports Mole 为长期可靠的 beat 媒体（T-2 窗口），Squawka 伤停名单与 Sports Mole 交叉一致，Yahoo/Playmakerstats 提供可从官方赛果验证的近况与历史交锋数据。推理过程对称处理了不利证据：contrary_case 明确指出赫尔城 3 轮仅失 1 球的防守强度与切尔西周中 6-3 大战后的疲劳/轮换风险，limitations 诚实披露官方首发未公布及 Caicedo/Palestra 存疑，并据此将置信度从 high 降为 medium——这是恰当的认知校准而非过度自信。排序 home > draw > away 与市场一致（market_consistency: aligned），无先例偏差、无单源依赖、无时序违规。天气证据（evidence-4）核实为非影响因素，不构成 material evidence。未发现任何需要 VETO/WATCH 的信号，packet_digest 为 sha256:217dc6b13689649ee483ccbbd76b498559c2f982e45a197f17ad091422729dcf",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:58c22890-adf6-4b21-8ad8-3f6079e6a26d",
+    "run_id": "58c22890-adf6-4b21-8ad8-3f6079e6a26d",
+    "model": "glm-5.2"
+  }
+}

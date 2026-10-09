@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260912T120522Z-m005",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:6d3b313947ed88ae7ae20630a14f67a9fdc6a1ddd0edf0278c803c514f45bf9d",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0-transfermarkt-hamburger-sv-schedule-26-27",
+    "evidence-4-get-german-football-news-hsv-2026-27-tactical-preview"
+  ],
+  "rationale": "The two cited evidence items are from reputable football sources (Transfermarkt for factual results, a specialist German football outlet for tactical context), are pre-cutoff, and both directly support ranking 'home' first by establishing HSV's winless, goalless, bottom-of-table status and thin squad. The reasoning is coherent: home favorite softened by acknowledged tail risk. However, there are material gaps. (1) The home-favorite case relies heavily on claims about RB Leipzig (squad quality, Bremen/Como defeats, Baumgartner/Reitz injuries) that appear only in the contrary_case and summary with NO cited evidence items — the Leipzig side of the forecast is unevidenced. (2) The internal feature pipeline failed (build_failed:fixture_unresolved), so this is external research only. (3) Only 2 matchdays of sample, and lineups unconfirmed at decision time. These weaknesses do not rise to VETO — the conclusion is plausible and the cited evidence is genuine and on-point — but the one-sided evidence base (opponent profiled only in unverified narrative) and missing internal data justify WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:fbccffb0-88e8-4fe1-a7d6-f0082ba66f8e",
+    "run_id": "fbccffb0-88e8-4fe1-a7d6-f0082ba66f8e",
+    "model": "glm-5.2"
+  }
+}

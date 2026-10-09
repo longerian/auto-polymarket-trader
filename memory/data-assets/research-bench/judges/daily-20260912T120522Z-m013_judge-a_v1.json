@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260912T120522Z-m013",
+  "judge_id": "judge-a",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0-juventus-com-official-preview"
+  ],
+  "rationale": "The single evidence item is from an official club source (Juventus.com preview) and is factual, checkable, and directly supports the 'away' ranking via Juventus's unbeaten league record. Reasoning quality is good: the assessment explicitly acknowledges key contrary factors (five confirmed absences plus three doubtful, Sassuolo's scoring streak and recent 1-1 H2H), assigns a non-extreme probability distribution (0.54/0.26/0.20), and lists honest limitations including the failed feature snapshot and small Sassuolo sample. However, the evidence base is thin: only one evidence item, from a party with promotional interest (official club preview), covering only Juventus's form; no independent evidence on Sassuolo's current form, xG data, or injury status is cited in the evidence list despite those claims appearing in the summary and contrary_case. Claims about Sassuolo (4 pts from 3, scored in every game, 1.86/0.72 xG) are asserted without source attribution in the evidence array. This does not warrant VETO — the conclusion is well-hedged and internally consistent — but the single-source evidence and unattributed material claims merit WATCH rather than CLEAR.",
+  "packet_digest": "sha256:7e4060861602c730cea8cf2d573282736c15385103622b8484fe5adbabefa671",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:40dbee25-0a92-48cb-bc5d-2db3965bc568",
+    "run_id": "40dbee25-0a92-48cb-bc5d-2db3965bc568",
+    "model": "glm-5.2"
+  }
+}

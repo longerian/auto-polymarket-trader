@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m005",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:6d3b313947ed88ae7ae20630a14f67a9fdc6a1ddd0edf0278c803c514f45bf9d",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-transfermarkt-hamburger-sv-schedule-26-27",
+    "evidence-4-get-german-football-news-hsv-2026-27-tactical-preview"
+  ],
+  "rationale": "The research is internally consistent and adequately reasoned for a medium-confidence home-favorite call. Evidence [1] (Transfermarkt, high-reliability factual source, published within 6 days of cutoff) directly establishes HSV's 0-point, 0-goals-scored, 7-conceded start, supporting the home ranking. Evidence [2] (Get German Football News, a reputable specialist outlet, pre-season) adds contextual depth on HSV squad weakness. Both are material to the conclusion. The probability forecast (0.60/0.23/0.17) appropriately reflects home favoritism while the contrary_case and limitations honestly acknowledge Leipzig's own poor form, midfield absences, small-sample noise (only 2 matchdays), and the internal feature-warehouse failure that forced reliance on external sources only. Weaknesses: the Leipzig-side claims (Bremen defeat, Como 4-1 loss, Baumgartner/Reitz injuries) appear only in the summary/contrary_case without attached sourced evidence items, and the mid-week CL fixture claim is unverifiable from the packet; this prevents full confidence but does not rise to a WATCH-level defect since the primary ranking driver (home squad superiority vs. winless, goalless promoted side) is well-grounded and the assessment is transparent about its limits. No schema, market_id-binding, or market-blindness violations detected.",
+  "packet_digest_check": "sha256:6d3b313947ed88ae7ae20630a14f67a9fdc6a1ddd0edf0278c803c514f45bf9d",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:5fd257d8-614c-4b83-8f18-2453b835bcbe",
+    "run_id": "5fd257d8-614c-4b83-8f18-2453b835bcbe",
+    "model": "glm-5.2"
+  }
+}

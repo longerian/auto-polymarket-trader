@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260912T120522Z-m012",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-ligue-1-preview",
+    "evidence-1-goal-com-ligue-1-preview"
+  ],
+  "rationale": "Research is internally consistent and market-blind compliant. The two Goal.com-sourced items (dominant 5/5 H2H with Brest scoreless in last three; PSG's weak 1W-2D-2L recent form) are from a major football outlet, cross-checkable, and directly justify both the away-first ranking and the elevated draw probability (0.28). The YouTube xG projection is appropriately down-weighted and used only as a directional sanity check. Reasoning acknowledges the contrary case (Brest unbeaten at home, PSG defensive frailty), lists honest limitations (lineups unknown, no odds consulted), and the probability distribution (0.50/0.28/0.22) plausibly reflects the tension between H2H dominance and poor current form. No schema, market_id binding, or blindness violations detected. Minor deduction: both primary items share a single source and the May-meeting detail, so corroboration breadth is limited; overall adequate for CLEAR.",
+  "packet_digest": "sha256:d35e0d995def1db0d750294b523b41ecb8183ec84bce965a3fb1cd2d54c4352e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:38d6e87b-1139-4db0-aea5-0d7111e2eee7",
+    "run_id": "38d6e87b-1139-4db0-aea5-0d7111e2eee7",
+    "model": "glm-5.2"
+  }
+}

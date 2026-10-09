@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m012",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-ligue-1-preview",
+          "evidence-1-goal-com-ligue-1-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.65,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-ligue-1-preview",
+          "evidence-1-goal-com-ligue-1-preview"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

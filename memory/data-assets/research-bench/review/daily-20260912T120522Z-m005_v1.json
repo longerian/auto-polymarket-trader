@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m005",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-transfermarkt-hamburger-sv-schedule-26-27",
+          "evidence-4-get-german-football-news-hsv-2026-27-tactical-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0-transfermarkt-hamburger-sv-schedule-26-27",
+          "evidence-4-get-german-football-news-hsv-2026-27-tactical-preview"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement"
+  }
+]

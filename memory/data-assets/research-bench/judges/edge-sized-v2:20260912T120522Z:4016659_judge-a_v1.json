@@ -1,0 +1,18 @@
+{
+  "case_id": "edge-sized-v2:20260912T120522Z:4016659",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:cc2e38a616bbd4227eee0ec8c3ff9950b39fe30734b8e5a403c2f060c7f64326",
+  "label": "CLEAR",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-ligue-1-preview",
+    "evidence-1-goal-com-ligue-1-preview"
+  ],
+  "rationale": "The two Goal.com items are the material basis of the forecast: [1] supplies a strong, specific H2H record (5/5 PSG wins, Brest scoreless in last three, most recent meeting dated) from a major football outlet with a cross-check note against ESPN match records; [2] supplies PSG's recent form (1W 2D 2L, loss to Monaco) that is internally consistent with the stated league-table cross-check. The probability allocation (0.50/0.28/0.22) coherently balances the H2H dominance against PSG's weak domestic form and Brest's unbeaten start, and the contrary case is genuinely articulated rather than perfunctory. Limitations are honestly disclosed (no lineups at T-24, no odds data per market-blind contract, elevated variance). The third evidence item (evidence-4) is a small AI-generated YouTube channel self-flagged as 'directional signal only, low weight' and is properly discounted — it is not material to the conclusion. No fabricated claims, no veto triggers, no post-cutoff contamination detected. Residual weaknesses keep this at CLEAR rather than high confidence: only one substantive source (both material items share the same Goal.com URL), and the YouTube xG projection adds little independent corroboration, so source diversity is thin for a medium-confidence forecast.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:cec37211-af9e-4c6a-81a3-7cafb21fc8a5",
+    "run_id": "cec37211-af9e-4c6a-81a3-7cafb21fc8a5",
+    "model": "glm-5.2"
+  }
+}

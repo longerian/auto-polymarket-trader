@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260912T120522Z-m013",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7e4060861602c730cea8cf2d573282736c15385103622b8484fe5adbabefa671",
+  "label": "WATCH",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-0-juventus-com-official-preview"
+  ],
+  "rationale": "The research is internally coherent and epistemically honest: it correctly frames Juventus as favourite-but-narrowed, explicitly lists absences (Yildiz, Thuram, Locatelli, Boga, Cabal out; three doubtful), provides a contrary_case that argues the draw/upset side on plausible grounds (Sassuolo scoring in every game, 2-2 at Bologna, 1-1 in the March 2026 H2H, home Berardi/Lauriente), sets medium confidence, and discloses limitations including a failed feature snapshot and small promoted-side sample. However, evidentiary support is thin: only ONE evidence item (Juventus.com official preview) is cited, and it covers only Juve's own form record. The injury list, Sassuolo's form/xG figures (1.86 for / 0.72 against), the H2H history (18-4-5 over 27 meetings, March 2026 draw), and the '4 points from 3' Sassuolo tally are all asserted without any cited source, and the single source used is the away club's own preview (reliable for factual matchday records but partisan context). The probability forecast (away 0.54 / draw 0.26 / home 0.20) is qualitatively reasonable and consistent with the depletion narrative, but it rests on uncited inputs. This falls short of VETO — nothing indicates fabrication, contradiction, or hindsight leakage, and market-blind compliance appears respected — but the single-source, multi-uncited-claim profile warrants WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:8597122d-1c1f-4324-9b67-3b7404da41e1",
+    "run_id": "8597122d-1c1f-4324-9b67-3b7404da41e1",
+    "model": "glm-5.2"
+  }
+}

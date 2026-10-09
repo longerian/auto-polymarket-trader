@@ -1,0 +1,19 @@
+{
+  "case_id": "edge-sized-v2:20260912T120522Z:4016659",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:cc2e38a616bbd4227eee0ec8c3ff9950b39fe30734b8e5a403c2f060c7f64326",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-ligue-1-preview",
+    "evidence-1-goal-com-ligue-1-preview"
+  ],
+  "rationale": "The assessment rests primarily on two factual items from a major football media outlet (Goal.com preview): PSG's 5/5 H2H dominance with Brest scoreless in the last three meetings, and PSG's unusually weak recent form (1W 2D 2L, home loss to Monaco). Both are concrete, date-stamped, cross-checkable facts (H2H consistency with ESPN noted; form consistent with league table), and they are appropriately weighed in opposing directions rather than cherry-picked. The probability allocation (0.50/0.28/0.22) logically reflects this tension: favourite status from H2H and squad availability, elevated draw/home probability from Brest's unbeaten start and PSG's defensive frailty. The reasoning explicitly incorporates a contrary case and lists honest limitations (no lineups at T-24, no odds data per market-blind contract, elevated outcome variance). Evidence item [3] (Tactical Logic AI YouTube) is correctly self-flagged as low-weight/directional only and is not treated as material. One minor weakness: 'full squad availability' in the summary is asserted without a cited source, and the source base is somewhat narrow (one primary outlet), which caps confidence below 'high'. However, this is a form/style gap, not a disqualifying flaw: no fabricated claims, no hindsight contamination, no market data leakage, veto list empty. CLEAR, medium-high confidence.",
+  "packet_digest_echo_check": "sha256:cc2e38a616bbd4227eee0ec8c3ff9950b39fe30734b8e5a403c2f060c7f64326",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:605ebe9d-933d-4967-b0dd-573dd2dc40cd",
+    "run_id": "605ebe9d-933d-4967-b0dd-573dd2dc40cd",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260912T120522Z-m012",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:d35e0d995def1db0d750294b523b41ecb8183ec84bce965a3fb1cd2d54c4352e",
+  "label": "CLEAR",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-ligue-1-preview",
+    "evidence-1-goal-com-ligue-1-preview"
+  ],
+  "rationale": "The forecast's core basis — PSG's 5/5 H2H dominance with Brest scoreless in the last three meetings — is sourced from a major football outlet (Goal.com) with claimed consistency against ESPN match records, and is appropriately weighted. The form evidence (PSG 1W 2D 2L) is used not to undermine the away pick but to justify elevated draw/home probabilities, which is coherent reasoning, and the packet explicitly presents a contrary case and limitations (no lineups at T-24, no odds data per market-blind contract, elevated variance from PSG's weak domestic stretch). Probability distribution (0.50/0.28/0.22) is internally consistent with the stated evidence and 'medium' confidence. Weaknesses: two of three evidence items come from the same single source, and the third (AI-generated YouTube channel) is low-weight and only directional — but the researcher flagged this themselves. No hindsight leakage, no fabricated citations apparent, no veto triggers. Awarding CLEAR rather than WATCH because the material claims are cross-checkable and the reasoning is calibrated; confidence held at 0.65 due to single-source concentration for both key factual claims.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:fb1a361d-0bf6-458f-856b-6f2da1a736e7",
+    "run_id": "fb1a361d-0bf6-458f-856b-6f2da1a736e7",
+    "model": "glm-5.2"
+  }
+}
