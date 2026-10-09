@@ -66,11 +66,21 @@ service performs exactly one further strict resolution read and no
 second append: only the exact originally minted head-4 record and
 full prefix prove ``committed``, every other successful unknown-path
 read raises the fixed ``SidecarSpawnCompletionCommitUnknown``, and a
-failed or corrupt resolution read remains its own typed error. The
+failed or corrupt read keeps its exact distinct typed persistence
+category — unavailable versus corrupt occurrence versus corrupt
+checkpoint chain, at the initial read, the resolution read, and the
+append alike — re-raised with fresh fixed messages and suppressed
+chaining, while unexpected source errors remain the one fixed
+application rejection. A malformed port-returned occurrence structure
+is likewise the explicit occurrence- or checkpoint-level corruption
+category, never a state disposition. The
 committed result is minted only by the service over a canonical
 immutable snapshot of all result semantics — the complete checkpoint
 metadata and recorded time and the validated inventory content
-address — bound to one module-private one-object capability, so no
+address — bound to one module-private one-object capability, and the
+module-private genuine-result handoff accepts exactly that committed
+original — never a zero-write disposition, a stripped mutation, or a
+clone — so no
 direct construction, copy, replacement, or reused capability can
 forge authority. Every rejection is fixed, value-free, and
 chained-suppressed; the claim token is never persisted, hashed,
@@ -103,7 +113,9 @@ from trader.jobs import (
     SIDECAR_CHECKPOINT_SEQUENCE,
     DailyReviewSidecarOccurrence,
     DomainJob,
+    JobIdentity,
     JobStatus,
+    JobSubjectType,
     SidecarCheckpointCommand,
     SidecarCheckpointKind,
     SidecarCheckpointRecord,
@@ -183,8 +195,30 @@ _PORT_INTERFACE_TEXT = (
     "the spawn completion port interface failed; no spawn completion can be decided"
 )
 
-_SCENE_CORRUPT_TEXT = (
-    "the durable occurrence scene is malformed; no spawn completion can be decided"
+_READ_UNAVAILABLE_TEXT = (
+    "the spawn completion occurrence read is unavailable; no spawn "
+    "completion outcome is decided and durable state must be resolved "
+    "by exact replay or read"
+)
+
+_READ_OCCURRENCE_CORRUPT_TEXT = (
+    "the spawn completion occurrence read decoded a corrupt occurrence "
+    "scene; no spawn completion outcome is decided"
+)
+
+_READ_CHECKPOINT_CORRUPT_TEXT = (
+    "the spawn completion occurrence read decoded a corrupt checkpoint "
+    "chain; no spawn completion outcome is decided"
+)
+
+_SCENE_OCCURRENCE_CORRUPT_TEXT = (
+    "the port-returned occurrence scene is malformed; no spawn "
+    "completion can be decided"
+)
+
+_SCENE_CHECKPOINT_CORRUPT_TEXT = (
+    "the port-returned checkpoint records are malformed; no spawn "
+    "completion can be decided"
 )
 
 _SCENE_MISMATCH_TEXT = (
@@ -202,9 +236,14 @@ _REPLAY_MISMATCH_TEXT = (
     "proof in complete semantics; no spawn completion is attempted"
 )
 
-_APPEND_CORRUPT_TEXT = (
-    "the spawn completion append decoded typed corruption; no "
+_APPEND_OCCURRENCE_CORRUPT_TEXT = (
+    "the spawn completion append decoded a corrupt occurrence; no "
     "committed result is returned"
+)
+
+_APPEND_CHECKPOINT_CORRUPT_TEXT = (
+    "the spawn completion append decoded a corrupt checkpoint chain; "
+    "no committed result is returned"
 )
 
 _NOT_GENUINE_REQUEST_TEXT = (
@@ -217,6 +256,12 @@ _NOT_GENUINE_RESULT_TEXT = (
     "the supplied value is not an exact genuine committed spawn "
     "completion result minted by the completion service over proven "
     "durable facts"
+)
+
+_NOT_GENUINE_COMMITTED_RESULT_TEXT = (
+    "the genuine-result handoff requires the service-minted committed "
+    "spawn completion result; zero-write dispositions and unbound "
+    "values carry no authority"
 )
 
 _RESULT_MINT_TEXT = (
@@ -570,21 +615,31 @@ class SidecarSpawnCompletionResult:
 def _validate_genuine_spawn_completion_result(
     result: SidecarSpawnCompletionResult,
 ) -> None:
-    """Module-private genuine-result validation handoff
+    """Module-private genuine committed-result validation handoff
     (V3-04V3c4c2).
 
-    Requires the exact :class:`SidecarSpawnCompletionResult` class and
-    re-runs the complete frozen invariants from their single source of
+    Promises exactly the service-minted committed result: the exact
+    :class:`SidecarSpawnCompletionResult` class carrying the
+    ``committed`` disposition and the module-private one-object
+    capability originally bound to exactly that result, before the
+    complete frozen invariants re-run from their single source of
     truth, the class's own ``__post_init__``, over the supplied
-    value's current fields: the genuine-inventory handoff, the
-    occurrence binding, the complete committed-record matrix, and the
-    private one-object capability bound to exactly those semantics and
-    that one object. Every validation failure normalizes to the one
-    typed fixed-secret-safe rejection with suppressed chaining. It
-    mints nothing and adds no behavior.
+    value's current fields. Every noncommitted disposition — including
+    a genuine zero-write service result — and every committed shape
+    without the original bound capability (none, a stripped mutation,
+    a clone, or a reused one) rejects, so pure zero-write construction
+    stays legal while never passing this authority handoff. Every
+    validation failure normalizes to the one typed fixed-secret-safe
+    rejection with suppressed chaining. It mints nothing and adds no
+    behavior.
     """
 
     if type(result) is not SidecarSpawnCompletionResult:
+        _reject_typed(_NOT_GENUINE_RESULT_TEXT)
+    if result.disposition is not SidecarSpawnCompletionDisposition.COMMITTED:
+        _reject_typed(_NOT_GENUINE_COMMITTED_RESULT_TEXT)
+    capability = result._capability
+    if type(capability) is not _ResultCapability or capability._result is not result:
         _reject_typed(_NOT_GENUINE_RESULT_TEXT)
     try:
         SidecarSpawnCompletionResult.__post_init__(result)
@@ -750,10 +805,16 @@ class SidecarSpawnCompletionService:
             SidecarCheckpointConflict,
         ):
             return self._resolve_after_rejection(request, inventory, minted)
-        except (SidecarOccurrenceCorruption, SidecarCheckpointCorruption):
-            # A typed corruption proved the transaction rolled back;
-            # it stays its own fixed category with no resolution read.
-            raise SidecarCheckpointCorruption(_APPEND_CORRUPT_TEXT) from None
+        except SidecarOccurrenceCorruption:
+            # A typed occurrence corruption proved the transaction
+            # rolled back; it keeps its exact category and fixed
+            # message with no resolution read.
+            raise SidecarOccurrenceCorruption(_APPEND_OCCURRENCE_CORRUPT_TEXT) from None
+        except SidecarCheckpointCorruption:
+            # A typed checkpoint-chain corruption likewise keeps its
+            # exact category; neither is ever relabeled as the other
+            # or as an unknown commit outcome.
+            raise SidecarCheckpointCorruption(_APPEND_CHECKPOINT_CORRUPT_TEXT) from None
         except SidecarStoreError:
             # The typed unknown store outcome resolves through exactly
             # one strict read.
@@ -770,12 +831,27 @@ class SidecarSpawnCompletionService:
     def _read_occurrence(
         self, inventory: SidecarSpawnTerminalInventory
     ) -> DailyReviewSidecarOccurrence | None:
-        """Run the one strict occurrence read; suppress source text."""
+        """Run the one strict occurrence read; fail closed by category.
+
+        The three known persistence failure classes of this read keep
+        their exact distinct categories — unavailable versus corrupt
+        occurrence versus corrupt checkpoint chain — each re-raised
+        with this module's own fresh fixed message and suppressed
+        chaining, so no hostile source text travels while the category
+        stays provable. Every unexpected source error remains the one
+        fixed application rejection.
+        """
 
         try:
             return self._port.get(
                 inventory.spawn_intent_result.descriptor.occurrence_id
             )
+        except SidecarOccurrenceCorruption:
+            raise SidecarOccurrenceCorruption(_READ_OCCURRENCE_CORRUPT_TEXT) from None
+        except SidecarCheckpointCorruption:
+            raise SidecarCheckpointCorruption(_READ_CHECKPOINT_CORRUPT_TEXT) from None
+        except SidecarStoreError:
+            raise SidecarStoreError(_READ_UNAVAILABLE_TEXT) from None
         except Exception:
             _reject_typed(_SOURCE_FAILURE_TEXT)
 
@@ -1199,30 +1275,48 @@ def _proves_minted_completion(
 def _validate_occurrence_scene(
     occurrence: DailyReviewSidecarOccurrence,
 ) -> None:
-    """Prove the structural durable scene; fail closed.
+    """Prove the structural durable scene; fail closed by category.
 
-    Requires the exact occurrence class and constructor, exact-class
+    Requires the exact occurrence class and constructor, the exact
+    nested parent ``DomainJob`` constructor plus the complete exact
+    nested parent-identity value contract — ``DomainJob`` only
+    requires an identity *instance* and ``JobIdentity``'s own text
+    checks are ``isinstance``-based, so an equal-content scalar
+    impostor (for example a ``str`` subclass subject id) survives
+    every content comparison, the canonical parent fingerprint, and
+    both predecessor constructors; this boundary reruns the public
+    pure identity constructor and then requires every nested scalar's
+    exact class, so impostors reject before any policy, evidence
+    read, or append — exact-class
     constructor-valid checkpoint records and evidence, the complete
     ordered chain validation, and per-record checkpoint
     semantic-fingerprint and checkpoint-id recomputation through the
-    public pure helpers — so a replaced authorized attempt count,
+    public pure helpers, so a replaced authorized attempt count,
     occurrence time, idempotency key, recorded time, or predecessor
-    pair never survives beside a stale digest or id — plus a
-    reconstructing canonical continuation projection. The checkpoint
-    container is exact-type-checked and count-bounded before any
-    constructor or validator traverses it.
+    pair never survives beside a stale digest or id, plus a
+    reconstructing canonical continuation projection. Occurrence-level
+    malformation stays the distinct typed occurrence-corruption
+    category and checkpoint-level malformation the distinct typed
+    checkpoint-corruption category; neither is ever relabeled as a
+    state disposition or a generic application rejection. The
+    checkpoint container is exact-type-checked and count-bounded
+    before any constructor or validator traverses it.
     """
 
     if type(occurrence) is not DailyReviewSidecarOccurrence:
-        _reject_typed(_SCENE_CORRUPT_TEXT)
+        _corrupt_occurrence()
     checkpoints = occurrence.checkpoints
     if type(checkpoints) is not tuple or len(checkpoints) > len(
         SIDECAR_CHECKPOINT_SEQUENCE
     ):
-        _reject_typed(_SCENE_CORRUPT_TEXT)
+        _corrupt_occurrence()
     try:
         DailyReviewSidecarOccurrence.__post_init__(occurrence)
         DomainJob.__post_init__(occurrence.parent_job)
+        _require_exact_parent_identity(occurrence.parent_job.identity)
+    except Exception:
+        _corrupt_occurrence()
+    try:
         for record in checkpoints:
             SidecarCheckpointRecord.__post_init__(record)
             for evidence in record.evidence:
@@ -1234,7 +1328,7 @@ def _validate_occurrence_scene(
             parent_job=occurrence.parent_job,
         )
     except Exception:
-        _reject_typed(_SCENE_CORRUPT_TEXT)
+        _corrupt_checkpoint()
     for record in checkpoints:
         try:
             semantic_fingerprint = sidecar_checkpoint_semantic_fingerprint(
@@ -1256,18 +1350,50 @@ def _validate_occurrence_scene(
                 semantic_fingerprint,
             )
         except Exception:
-            _reject_typed(_SCENE_CORRUPT_TEXT)
+            _corrupt_checkpoint()
         if (
             semantic_fingerprint != record.semantic_fingerprint
             or derived_id != record.checkpoint_id
         ):
-            _reject_typed(_SCENE_MISMATCH_TEXT)
+            _corrupt_checkpoint(_SCENE_MISMATCH_TEXT)
     try:
         projection = project_daily_review_sidecar_continuation(occurrence)
     except Exception:
-        _reject_typed(_SCENE_CORRUPT_TEXT)
+        _corrupt_occurrence()
     if projection.checkpoint_count != len(checkpoints):
-        _reject_typed(_SCENE_CORRUPT_TEXT)
+        _corrupt_checkpoint()
+
+
+def _require_exact_parent_identity(identity: object) -> None:
+    """Require the exact nested parent-identity value contract.
+
+    ``DomainJob.__post_init__`` only requires an identity *instance*
+    and ``JobIdentity``'s own text checks are ``isinstance``-based, so
+    an equal-content scalar impostor — for example a ``str`` subclass
+    ``subject_id`` — compares equal to the inventory's descriptor
+    identity, re-serializes to the identical canonical parent
+    fingerprint, and passes both predecessor constructors. This
+    boundary therefore reruns the public pure identity constructor and
+    then requires every nested scalar's exact built-in class — the
+    c4c1 preflight idiom — so the impostor rejects as occurrence-level
+    corruption before any binding comparison, policy classification,
+    evidence read, or append attempt.
+    """
+
+    if type(identity) is not JobIdentity:
+        _corrupt_occurrence()
+    try:
+        JobIdentity.__post_init__(identity)
+    except Exception:
+        _corrupt_occurrence()
+    if (
+        type(identity.job_id) is not str
+        or type(identity.job_type) is not str
+        or type(identity.subject_type) is not JobSubjectType
+        or type(identity.subject_id) is not str
+        or type(identity.idempotency_key) is not str
+    ):
+        _corrupt_occurrence()
 
 
 def _scene_binds(
@@ -1378,6 +1504,25 @@ def _reject_typed(message: str) -> NoReturn:
     """Raise the typed fixed-secret-safe completion rejection."""
 
     raise SidecarSpawnCompletionRejection(message) from None
+
+
+def _corrupt_occurrence(message: str = _SCENE_OCCURRENCE_CORRUPT_TEXT) -> NoReturn:
+    """Re-raise the exact occurrence-corruption category, fresh text.
+
+    The distinct known corruption category is preserved — never
+    relabeled as a state disposition, a generic application rejection,
+    or the other corruption class — while the fresh fixed message and
+    suppressed chaining keep every hostile source value out of any
+    rendered failure.
+    """
+
+    raise SidecarOccurrenceCorruption(message) from None
+
+
+def _corrupt_checkpoint(message: str = _SCENE_CHECKPOINT_CORRUPT_TEXT) -> NoReturn:
+    """Re-raise the exact checkpoint-corruption category, fresh text."""
+
+    raise SidecarCheckpointCorruption(message) from None
 
 
 def _reject(message: str) -> NoReturn:

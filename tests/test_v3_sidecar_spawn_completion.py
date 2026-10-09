@@ -1044,11 +1044,231 @@ def test_corrupt_durable_chain_rejects_before_append(tmp_path):
         clean = CandidateStore.open(tmp_path / name)
         try:
             port = _Port(clean.sidecar_repository())
-            with pytest.raises(SidecarSpawnCompletionRejection):
+            with pytest.raises(SidecarCheckpointCorruption) as excinfo:
                 _complete_spawn(port, _request(inventory))
+            assert "c" * 64 not in str(excinfo.value)
+            assert excinfo.value.__cause__ is None
             assert port.append_calls == 0
         finally:
             clean.close()
+
+
+# -- 4b. review R1: exact read/append categories and nested parent identity ----------
+
+
+_READ_CATEGORY_TEXTS = {
+    SidecarStoreError: (
+        "the spawn completion occurrence read is unavailable; no "
+        "spawn completion outcome is decided and durable state must "
+        "be resolved by exact replay or read"
+    ),
+    SidecarOccurrenceCorruption: (
+        "the spawn completion occurrence read decoded a corrupt "
+        "occurrence scene; no spawn completion outcome is decided"
+    ),
+    SidecarCheckpointCorruption: (
+        "the spawn completion occurrence read decoded a corrupt "
+        "checkpoint chain; no spawn completion outcome is decided"
+    ),
+}
+
+
+@pytest.mark.parametrize(
+    "error_class",
+    [SidecarStoreError, SidecarOccurrenceCorruption, SidecarCheckpointCorruption],
+)
+def test_known_read_failures_keep_exact_categories_at_initial_read(
+    tmp_path, error_class
+):
+    with c4b1._attempt_scene(tmp_path, f"stage-initial-{error_class.__name__}.db") as (
+        scene
+    ):
+        inventory = _accepted_inventory(scene)
+
+        def hostile_get(_key):
+            raise error_class("SENTINEL injected read failure")
+
+        port = _Port(scene.repository, reads={"get": hostile_get})
+        with pytest.raises(error_class) as excinfo:
+            _complete_spawn(port, _request(inventory))
+        assert str(excinfo.value) == _READ_CATEGORY_TEXTS[error_class]
+        assert "SENTINEL" not in str(excinfo.value)
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__suppress_context__
+        assert port.append_calls == 0
+
+
+@pytest.mark.parametrize(
+    "error_class",
+    [SidecarStoreError, SidecarOccurrenceCorruption, SidecarCheckpointCorruption],
+)
+def test_known_read_failures_keep_exact_categories_at_resolution_read(
+    tmp_path, error_class
+):
+    with c4b1._attempt_scene(tmp_path, f"stage-resolve-{error_class.__name__}.db") as (
+        scene
+    ):
+        inventory = _accepted_inventory(scene)
+        real_get = scene.repository.get
+        state = {"reads": 0}
+
+        def scripted_get(key):
+            state["reads"] += 1
+            if state["reads"] == 1:
+                return real_get(key)
+            raise error_class("SENTINEL resolution failure")
+
+        def reject_append(command: SidecarCheckpointCommand):
+            raise SidecarCheckpointRejection("injected rejection")
+
+        port = _Port(
+            scene.repository,
+            reads={"get": scripted_get},
+            append=reject_append,
+        )
+        with pytest.raises(error_class) as excinfo:
+            _complete_spawn(port, _request(inventory))
+        assert str(excinfo.value) == _READ_CATEGORY_TEXTS[error_class]
+        assert "SENTINEL" not in str(excinfo.value)
+        assert excinfo.value.__cause__ is None
+        assert port.append_calls == 1
+        assert state["reads"] == 2
+
+
+def test_unexpected_read_errors_remain_the_fixed_application_rejection(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "stage-unexpected.db") as scene:
+        inventory = _accepted_inventory(scene)
+
+        def hostile_get(_key):
+            raise RuntimeError("SENTINEL unexpected read")
+
+        port = _Port(scene.repository, reads={"get": hostile_get})
+        with pytest.raises(SidecarSpawnCompletionRejection) as excinfo:
+            _complete_spawn(port, _request(inventory))
+        assert "SENTINEL" not in str(excinfo.value)
+        assert excinfo.value.__cause__ is None
+        assert port.append_calls == 0
+
+
+def test_malformed_returned_occurrence_structures_are_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "malformed.db") as scene:
+        inventory = _accepted_inventory(scene)
+
+        def serves(value):
+            return lambda _key: value
+
+        # A non-occurrence structure is the explicit occurrence-level
+        # corruption category, never a state disposition or a generic
+        # application rejection.
+        for hostile in (SimpleNamespace(), "occurrence", {"occurrence_id": "occ-dr-1"}):
+            port = _Port(scene.repository, reads={"get": serves(hostile)})
+            with pytest.raises(SidecarOccurrenceCorruption) as excinfo:
+                _complete_spawn(port, _request(inventory))
+            assert excinfo.value.__cause__ is None
+            assert port.append_calls == 0
+        # Occurrence-level shape: a reflectively imposed non-tuple
+        # checkpoint container on an exact occurrence object.
+        occurrence = scene.repository.get("occ-dr-1")
+        object.__setattr__(occurrence, "checkpoints", "checkpoints")
+        port = _Port(scene.repository, reads={"get": serves(occurrence)})
+        with pytest.raises(SidecarOccurrenceCorruption):
+            _complete_spawn(port, _request(inventory))
+        # A constructor-valid empty prefix stays a disposition, never
+        # corruption: the not-at-intent outcome answers it.
+        port = _Port(
+            scene.repository,
+            reads={"get": serves(_occurrence_with(scene.repository, ()))},
+        )
+        result = _complete_spawn(port, _request(inventory))
+        assert result.disposition is NOT_AT_INTENT
+        # Checkpoint-level shape: an impostor nested evidence digest
+        # passes the occurrence constructor yet fails the rerun
+        # record/evidence constructors.
+        occurrence = scene.repository.get("occ-dr-1")
+        records = list(occurrence.checkpoints)
+        object.__setattr__(records[0].evidence[0], "sha256", "not-a-digest")
+        port = _Port(scene.repository, reads={"get": serves(occurrence)})
+        with pytest.raises(SidecarCheckpointCorruption) as excinfo:
+            _complete_spawn(port, _request(inventory))
+        assert "not-a-digest" not in str(excinfo.value)
+        assert port.append_calls == 0
+        # Checkpoint-level shape: a broken predecessor link passes the
+        # record constructors yet fails the strict chain validation.
+        occurrence = scene.repository.get("occ-dr-1")
+        records = list(occurrence.checkpoints)
+        drifted = dataclasses.replace(
+            records[2], predecessor_checkpoint_id=records[0].checkpoint_id
+        )
+        port = _Port(
+            scene.repository,
+            reads={
+                "get": serves(
+                    _occurrence_with(scene.repository, (*records[:2], drifted))
+                )
+            },
+        )
+        with pytest.raises(SidecarCheckpointCorruption):
+            _complete_spawn(port, _request(inventory))
+
+
+class _StrSub(str):
+    pass
+
+
+@pytest.mark.parametrize(
+    "field", ["subject_id", "job_id", "job_type", "idempotency_key"]
+)
+def test_equal_content_parent_identity_impostors_reject_before_append(tmp_path, field):
+    with c4b1._attempt_scene(tmp_path, f"impostor-{field}.db") as scene:
+        inventory = _accepted_inventory(scene)
+        occurrence = scene.repository.get("occ-dr-1")
+        identity = occurrence.parent_job.identity
+        genuine = getattr(identity, field)
+        # The impostor is genuinely equal-content: it compares equal
+        # to the exact original value and to the inventory's carried
+        # descriptor identity, and it re-serializes to the identical
+        # canonical parent fingerprint, so only the exact nested
+        # identity value contract can catch it.
+        object.__setattr__(identity, field, _StrSub(genuine))
+        assert getattr(identity, field) == genuine
+        assert identity == inventory.spawn_intent_result.descriptor.parent_job_identity
+        port = _fixed_occurrence_port(scene.repository, occurrence)
+        with pytest.raises(SidecarOccurrenceCorruption) as excinfo:
+            _complete_spawn(port, _request(inventory))
+        assert excinfo.value.__cause__ is None
+        assert port.append_calls == 0
+
+
+def test_equal_content_parent_identity_impostor_at_resolution_read_rejects(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "impostor-resolve.db") as scene:
+        inventory = _accepted_inventory(scene)
+        real_get = scene.repository.get
+        state = {"reads": 0}
+
+        def scripted_get(key):
+            state["reads"] += 1
+            occurrence = real_get(key)
+            if state["reads"] == 1:
+                return occurrence
+            object.__setattr__(
+                occurrence.parent_job.identity,
+                "subject_id",
+                _StrSub(occurrence.parent_job.identity.subject_id),
+            )
+            return occurrence
+
+        def reject_append(command: SidecarCheckpointCommand):
+            raise SidecarCheckpointRejection("injected rejection")
+
+        port = _Port(
+            scene.repository,
+            reads={"get": scripted_get},
+            append=reject_append,
+        )
+        with pytest.raises(SidecarOccurrenceCorruption):
+            _complete_spawn(port, _request(inventory))
+        assert port.append_calls == 1
+        assert state["reads"] == 2
 
 
 # -- 5. prefix matrix ----------------------------------------------------------------
@@ -1131,7 +1351,7 @@ def test_changed_digest_or_id_is_a_typed_rejection(tmp_path):
             scene.repository,
             _occurrence_with(scene.repository, (*occurrence.checkpoints[:2], stale)),
         )
-        with pytest.raises(SidecarSpawnCompletionRejection):
+        with pytest.raises(SidecarCheckpointCorruption):
             _complete_spawn(port, _request(inventory))
 
 
@@ -1541,7 +1761,20 @@ def test_append_corruption_propagates_fixed_without_resolution(tmp_path):
         def corrupt_append(command: SidecarCheckpointCommand):
             raise SidecarOccurrenceCorruption("SENTINEL corruption")
 
+        def corrupt_append_checkpoint(command: SidecarCheckpointCommand):
+            raise SidecarCheckpointCorruption("SENTINEL chain corruption")
+
         port = _Port(scene.repository, append=corrupt_append)
+        with pytest.raises(SidecarOccurrenceCorruption) as excinfo:
+            _complete_spawn(port, _request(inventory))
+        assert "SENTINEL" not in str(excinfo.value)
+        assert excinfo.value.__cause__ is None
+        assert port.calls.count("get") == 1
+        assert port.append_calls == 1
+        # The distinct checkpoint-chain corruption class likewise keeps
+        # its own exact category; neither is ever relabeled as the
+        # other or as an unknown commit outcome.
+        port = _Port(scene.repository, append=corrupt_append_checkpoint)
         with pytest.raises(SidecarCheckpointCorruption) as excinfo:
             _complete_spawn(port, _request(inventory))
         assert "SENTINEL" not in str(excinfo.value)
@@ -1611,16 +1844,23 @@ def test_unknown_resolution_read_failure_keeps_its_own_typed_error(tmp_path):
             raise SidecarStoreError("SENTINEL resolution read failure")
 
         def fail_before_write(command: SidecarCheckpointCommand):
-            raise SidecarStoreError("injected outcome")
+            raise SidecarCheckpointRejection("injected rejection")
 
         port = _Port(
             scene.repository,
             reads={"get": scripted_get},
             append=fail_before_write,
         )
-        with pytest.raises(SidecarSpawnCompletionRejection) as excinfo:
+        with pytest.raises(SidecarStoreError) as excinfo:
             _complete_spawn(port, _request(inventory))
         assert "SENTINEL" not in str(excinfo.value)
+        assert str(excinfo.value) == (
+            "the spawn completion occurrence read is unavailable; no "
+            "spawn completion outcome is decided and durable state "
+            "must be resolved by exact replay or read"
+        )
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__suppress_context__
         assert state["reads"] == 2
 
 
@@ -1651,8 +1891,10 @@ def test_unknown_resolution_corrupt_read_keeps_its_own_typed_error(tmp_path):
             reads={"get": scripted_get},
             append=fail_before_write,
         )
-        with pytest.raises(SidecarSpawnCompletionRejection):
+        with pytest.raises(SidecarCheckpointCorruption) as excinfo:
             _complete_spawn(port, _request(inventory))
+        assert "f" * 64 not in str(excinfo.value)
+        assert excinfo.value.__cause__ is None
         assert state["reads"] == 2
 
 
@@ -1670,7 +1912,7 @@ def test_corruption_during_append_propagates_without_resolution(tmp_path):
             )
 
         port = _Port(scene.repository, before_append=corrupt_before_append)
-        with pytest.raises(SidecarCheckpointCorruption) as excinfo:
+        with pytest.raises(SidecarOccurrenceCorruption) as excinfo:
             _complete_spawn(port, _request(inventory))
         assert "d" * 64 not in str(excinfo.value)
         assert "token-a" not in str(excinfo.value)
@@ -1878,6 +2120,45 @@ def test_zero_write_results_carry_no_checkpoint_or_capability(tmp_path):
                     checkpoint=None,
                     _capability=committed._capability,
                 )
+
+
+def test_genuine_result_handoff_accepts_only_the_committed_original(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "handoff.db") as scene:
+        inventory = _accepted_inventory(scene)
+        committed = _complete_spawn(_Port(scene.repository), _request(inventory))
+        # The one service-minted committed original passes.
+        _validate_genuine_spawn_completion_result(committed)
+        # A stripped committed mutation — the capability reflectively
+        # removed after the genuine mint — carries no authority.
+        stripped = _complete_spawn(_Port(scene.repository), _request(inventory))
+        assert stripped.disposition is COMMITTED
+        object.__setattr__(stripped, "_capability", None)
+        with pytest.raises(SidecarSpawnCompletionRejection):
+            _validate_genuine_spawn_completion_result(stripped)
+        # A committed shape whose capability is bound to a different
+        # original object — the clone case — never passes.
+        clone = copy.copy(committed)
+        with pytest.raises(SidecarSpawnCompletionRejection):
+            _validate_genuine_spawn_completion_result(clone)
+    with c4b1._attempt_scene(tmp_path, "handoff-blocked.db") as scene:
+        # A genuine zero-write service result never passes, even
+        # though the service itself minted it.
+        genuine_blocked = _complete_spawn(
+            _Port(scene.repository), _request(_mixed_inventory(scene))
+        )
+        assert genuine_blocked.disposition is REJECTED_BLOCKED
+        with pytest.raises(SidecarSpawnCompletionRejection):
+            _validate_genuine_spawn_completion_result(genuine_blocked)
+        # A caller-constructed zero-write value remains pure and legal
+        # yet never passes this authority handoff either.
+        pure = SidecarSpawnCompletionResult(
+            occurrence_id="occ-dr-1",
+            inventory=genuine_blocked.inventory,
+            disposition=NOT_AT_INTENT,
+            checkpoint=None,
+        )
+        with pytest.raises(SidecarSpawnCompletionRejection):
+            _validate_genuine_spawn_completion_result(pure)
 
 
 # -- 11. secrecy ----------------------------------------------------------------------
