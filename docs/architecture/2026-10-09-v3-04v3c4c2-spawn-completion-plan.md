@@ -254,3 +254,43 @@ Codex will independently re-review. Also correct validation terminology:
 `test_v3_agent_contracts.py` is not the five-case Agent fixture smoke command;
 run the actual `scripts/run_agent_evals.py trace --cases
 evals/datasets/smoke.json --traces evals/fixtures/smoke_traces.json` separately.
+
+## Codex R1 concurrency addendum — bounded final-head confirmation
+
+An additional independent probe against `5a9daf3` reproduced a real repository
+race: initial prefix 3, a rival appends the EXACT same command then sequence 5,
+then this invocation calls unchanged `append_checkpoint(command)`. Repository
+replay intentionally returns the old slot 4 under head 5. The service currently
+returns committed after only one occurrence read, violating this slice's strict
+head-4 contract. Existing foreign-head-4 race tests do not exercise this case.
+
+The plan's assumption that the unchanged writer also fences historical replay
+was incorrect. The following narrowly supersedes the successful-return read
+budget above, with no predecessor/port/schema change:
+
+- A normal append return must first reconstruct the exact command as before,
+  then make exactly one final strict occurrence read. A candidate initial-head-4
+  replay must also make that final read after its per-unit proof reverification.
+- Validate this final occurrence with the same complete structural and expected
+  prefix checks. Only head 4 whose full record equals the candidate record
+  (including recorded metadata) can mint committed. This proves head 4 at the
+  last strict observation; it does not promise the head can never advance after
+  return. Initial occurrence reads and append receipts alone are insufficient.
+- A valid head 5+ returns `current_state_changed`, never historical success.
+  Differing head 4 is completion conflict; a foreign/short valid scene returns
+  the corresponding mismatch/short classification. Returned absence after a
+  proven append/replay candidate cannot infer noncommit: raise commit unknown.
+  Corrupt/unavailable final reads preserve their fixed distinct categories.
+- Known-rejection and unknown-commit paths already have their one final strict
+  resolution read; do not add another read or any additional proof read there.
+  No path exceeds two occurrence reads or one append. No retry or phase loop.
+- Cover exact rival command + later advancement with real second connection,
+  advancement during initial replay's proof reads, changed final recorded_at,
+  absent/unavailable/corrupt confirmation, unchanged normal append/replay, and
+  existing uncertainty paths. Verify exact read counts/order on every branch.
+
+Also strengthen returned-row mutation tests: the initial suite builds a record
+in another independently minted scene, so even its unmodified control is foreign.
+Use this SAME scene/request's real committed record, prove its unmodified control
+passes, then substitute one field at a time. A test that rejects an already
+foreign control is not evidence that the selected mutation is detected.
