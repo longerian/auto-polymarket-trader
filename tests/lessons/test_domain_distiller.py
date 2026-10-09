@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import json
+import pathlib
 import sqlite3
 from datetime import datetime
 
@@ -411,6 +412,169 @@ def test_league_outside_domain_dropped(env):
     assert report["drop_reasons"].get(
         "league_outside_domain_or_unavailable"
     ) == 1
+
+
+def _state_file(env):
+    return env["registry_root"] / "domain-distill-state.json"
+
+
+def test_373_permanent_drop_absorbed_into_watermark(env):
+    """#373: league 域外（永久性 drop）当轮即进 watermark，下一轮
+    不再重试、不再重复报 drop。"""
+    conn = sqlite3.connect(env["trader_db"])
+    conn.execute(
+        "INSERT INTO markets VALUES ('7777777', 'K League 1')"
+    )
+    conn.commit()
+    conn.close()
+    store = LedgerStore(env["ledgers"])
+    _record_settled(store, "7777777")
+    (env["adir"] / "7777777.json").write_text(
+        json.dumps(_attribution("7777777")), encoding="utf-8"
+    )
+    first = _run(env, lambda p: "{}")
+    assert first["drop_reasons"].get(
+        "league_outside_domain_or_unavailable"
+    ) == 1
+    # absorbed into the watermark this very run (terminal state)
+    assert "7777777" in first["consumed"]
+    state = json.loads(_state_file(env).read_text(encoding="utf-8"))
+    assert state["consumed"]["7777777"]["outcome"] == (
+        "dropped_permanent:league_outside_domain_or_unavailable"
+    )
+    # second run: never re-drop, drained via the watermark instead
+    second = _run(env, lambda p: "{}")
+    assert second["drop_reasons"].get(
+        "league_outside_domain_or_unavailable"
+    ) is None
+    assert "7777777" in second["consumed"]
+
+
+def test_373_transient_not_settled_not_absorbed(env):
+    """#373: 真 not_settled（暂时性 drop）不得被误吸收——保留重试
+    语义直至结算样本出现。"""
+    (env["adir"] / "5555555.json").write_text(
+        json.dumps(_attribution("5555555")), encoding="utf-8"
+    )
+    first = _run(env, lambda p: "{}")
+    assert first["drop_reasons"].get("not_settled") == 1
+    assert "5555555" not in first["consumed"]
+    state_file = _state_file(env)
+    if state_file.exists():  # nothing terminal yet → may not exist
+        state = json.loads(state_file.read_text(encoding="utf-8"))
+        assert "5555555" not in state["consumed"]
+    # second run: still retried (dropped again, not drained)
+    second = _run(env, lambda p: "{}")
+    assert second["drop_reasons"].get("not_settled") == 1
+
+
+def test_373_invalid_attribution_absorbed_into_watermark(env):
+    """#373: attribution_invalid:*（确定性校验失败）也是永久性 drop，
+    进 watermark 不再夜夜重试。"""
+    bad = _attribution()
+    bad.pop("post_match_evidence")
+    (env["adir"] / "8888888.json").write_text(
+        json.dumps(bad), encoding="utf-8"
+    )
+    first = _run(env, lambda p: "{}")
+    assert any(
+        "attribution_invalid" in d["reason"] for d in first["drops"]
+    )
+    assert "8888888" in first["consumed"]
+    second = _run(env, lambda p: "{}")
+    assert not any(
+        d["market_id"] == "8888888" for d in second["drops"]
+    )
+
+
+def test_373_audit_never_absorbs_permanent_drops(env):
+    """#373: --audit dry-run 不写 watermark（永久性 drop 吸收同样
+    受审计无写约束）。"""
+    conn = sqlite3.connect(env["trader_db"])
+    conn.execute(
+        "INSERT INTO markets VALUES ('7777777', 'K League 1')"
+    )
+    conn.commit()
+    conn.close()
+    store = LedgerStore(env["ledgers"])
+    _record_settled(store, "7777777")
+    (env["adir"] / "7777777.json").write_text(
+        json.dumps(_attribution("7777777")), encoding="utf-8"
+    )
+    report = _run(env, lambda p: "{}", audit=True)
+    assert report["drop_reasons"].get(
+        "league_outside_domain_or_unavailable"
+    ) == 1
+    assert not _state_file(env).exists()
+
+
+def test_373_cleanup_script_dry_run_then_apply(env, monkeypatch):
+    """#373: 存量清理脚本默认 dry-run 零写入；--apply 后一次性吸收
+    永久性 drop，留下暂时性 drop；随后 emit 运行不再重试被吸收文件。"""
+    import importlib.util
+    import sys as _sys
+
+    conn = sqlite3.connect(env["trader_db"])
+    conn.execute(
+        "INSERT INTO markets VALUES ('7777777', 'K League 1')"
+    )
+    conn.commit()
+    conn.close()
+    store = LedgerStore(env["ledgers"])
+    _record_settled(store, "7777777")
+    (env["adir"] / "7777777.json").write_text(
+        json.dumps(_attribution("7777777")), encoding="utf-8"
+    )
+    (env["adir"] / "5555555.json").write_text(
+        json.dumps(_attribution("5555555")), encoding="utf-8"
+    )  # transient not_settled
+
+    script = (
+        pathlib.Path(__file__).resolve().parent.parent.parent
+        / "scripts" / "cleanup_domain_distill_drops.py"
+    )
+    spec = importlib.util.spec_from_file_location(
+        "cleanup_domain_distill_drops", script
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    def _cli(*flags):
+        monkeypatch.setattr(
+            _sys, "argv",
+            ["cleanup"] + list(flags)
+            + [
+                "--registry", str(env["registry_root"]),
+                "--ledgers-db", str(env["ledgers"]),
+                "--attributions-dir", str(env["adir"]),
+                "--trader-db", str(env["trader_db"]),
+            ],
+        )
+        cap = _sys.stdout
+        import io
+        import contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = mod.main()
+        return rc, buf.getvalue()
+
+    rc, out = _cli()
+    assert rc == 0
+    assert "permanent drops     : 1" in out
+    assert "dry-run" in out
+    assert not _state_file(env).exists()  # dry-run wrote nothing
+
+    rc, out = _cli("--apply")
+    assert rc == 0
+    state = json.loads(_state_file(env).read_text(encoding="utf-8"))
+    assert "7777777" in state["consumed"]
+    assert "5555555" not in state["consumed"]  # transient untouched
+
+    report = _run(env, lambda p: "{}")
+    assert report["drop_reasons"].get(
+        "league_outside_domain_or_unavailable"
+    ) is None
+    assert report["drop_reasons"].get("not_settled") == 1
 
 
 def test_invalid_attribution_dropped(env):
