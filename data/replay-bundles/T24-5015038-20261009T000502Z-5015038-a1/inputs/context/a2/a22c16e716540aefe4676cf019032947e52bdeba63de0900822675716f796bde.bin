@@ -1,0 +1,44 @@
+{
+  "query": "Getafe away form 2026-27 La Liga goals conceded",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 988,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"55d30aeaa83dd7a0\">>>\nSource: Web Search\n---\nGetafe statistics, fixtures and results - La Liga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"55d30aeaa83dd7a0\">>>",
+      "url": "https://sportstats365.com/football/la-liga/2025-2026/teams/getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2e427f8ec3efa37e\">>>\nSource: Web Search\n---\nGetafe scored 0.8 goals on average in their La Liga 2025/2026 games. They scored most of their goals at home, 0.9 goals on average. Playing away they scored 0.7 goals per game. Getafe conceded <strong>1.00 goals on average</strong>. They conceded most goals while playing as guests, 1.16 goals on average.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2e427f8ec3efa37e\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e25b1a0009a3fcdc\">>>\nSource: Web Search\n---\nGetafe Stats, La Liga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e25b1a0009a3fcdc\">>>",
+      "url": "https://fbref.com/en/squads/7848bd64/Getafe-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"11e6f54800fb314d\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Getafe.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"11e6f54800fb314d\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dddf5624fd22092f\">>>\nSource: Web Search\n---\nGetafe CF Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dddf5624fd22092f\">>>",
+      "url": "https://footystats.org/clubs/getafe-club-de-futbol-293",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"383436a4d8f7282c\">>>\nSource: Web Search\n---\nGetafe Club de Fútbol (Spain - La Liga) stats from the current season. Detailed info on Squad, Results, Tables, Goals Scored, Goals Conceded, Clean Sheets, BTTS, Over 2.5, and more.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"383436a4d8f7282c\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ca6862838029b57\">>>\nSource: Web Search\n---\nLa Liga Goals Conceded | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ca6862838029b57\">>>",
+      "url": "https://footystats.org/spain/la-liga/goals-conceded-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2d0a42846e717751\">>>\nSource: Web Search\n---\nWho has the worst defence in the Spain La Liga? This page will give you all the details, including AVG Goals Conceded for both home and away fixtures.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2d0a42846e717751\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a2061c5c16654c2\">>>\nSource: Web Search\n---\nGetafe Goals Conceded Stats 2025/2026 | Team & Player Data | Statz\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a2061c5c16654c2\">>>",
+      "url": "https://statz.ai/team/getafe/goals-conceded",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f2c80b503c3418a1\">>>\nSource: Web Search\n---\nGetafe goals conceded statistics for 2025/2026 with team totals and per 90 metrics. Match-by-match breakdowns, player goals conceded per game and trends useful for football analysis and bet builders.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f2c80b503c3418a1\">>>",
+      "siteName": "statz.ai"
+    }
+  ]
+}

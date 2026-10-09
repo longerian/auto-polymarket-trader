@@ -1,0 +1,45 @@
+{
+  "query": "Parma Serie A results October 2026 form",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1032,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07a237bd79ad98e5\">>>\nSource: Web Search\n---\nParma statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07a237bd79ad98e5\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/parma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3f3ae6519eb71c40\">>>\nSource: Web Search\n---\nHere you will find Parma&#x27;s statistics from the Serie A 2025/2026 season. You can check Parma&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3f3ae6519eb71c40\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4c11c9dbc55d01de\">>>\nSource: Web Search\n---\nParma: fixtures and results | Lega Serie A\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4c11c9dbc55d01de\">>>",
+      "url": "https://en.legaseriea.it/team/parma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"984561eb1d156d16\">>>\nSource: Web Search\n---\nLazio vs. Parma, opposite forms\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"984561eb1d156d16\">>>",
+      "siteName": "en.legaseriea.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"47f7ed2fe928df9f\">>>\nSource: Web Search\n---\nParma Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"47f7ed2fe928df9f\">>>",
+      "url": "https://fbref.com/en/squads/eab4234c/Parma-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"83c0bc34ac8d1f75\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Parma.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"83c0bc34ac8d1f75\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ab318f4424c50465\">>>\nSource: Web Search\n---\nParma live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ab318f4424c50465\">>>",
+      "url": "https://www.sofascore.com/football/team/parma/2690",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"12dec4e6a50fe183\">>>\nSource: Web Search\n---\nParma previous match was against Genoa in Serie A, the match ended with result <strong>2 - 1</strong> (Parma won the match). Parma fixtures tab is showing the last 100 football matches with statistics and win/draw/lose icons. There are also all Parma scheduled matches that they are going to play in the future.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"12dec4e6a50fe183\">>>",
+      "published": "August 29, 2026",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fd3a7d12d82392a1\">>>\nSource: Web Search\n---\nParma 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fd3a7d12d82392a1\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/115/parma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bdc615aa5b0faf6a\">>>\nSource: Web Search\n---\nGet all the Parma results for the 2026 season on ESPN. Includes all the Parma results from all national and international games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bdc615aa5b0faf6a\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

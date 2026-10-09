@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260818T040214Z-m015-t24-9d741f337acd",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Strong grounding (official pages, leaders) but low-block draw risk + rotation flagged; WATCH."
+}

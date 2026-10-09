@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260818T220051Z-m007",
+  "label": "VETO",
+  "confidence": 0.85,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Self-identified coin-flip ranked on venue only, STVV 5 non-wins, no injury details; hard no-trade."
+}

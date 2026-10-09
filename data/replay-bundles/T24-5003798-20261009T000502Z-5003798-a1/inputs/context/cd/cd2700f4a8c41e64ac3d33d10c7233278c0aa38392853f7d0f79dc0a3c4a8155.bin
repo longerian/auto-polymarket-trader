@@ -1,0 +1,44 @@
+{
+  "query": "Parma 1 win 1 draw 3 losses Serie A 2026-27 4 goals 7 conceded",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 971,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b6f68ae8ffd85923\">>>\nSource: Web Search\n---\nParma Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b6f68ae8ffd85923\">>>",
+      "url": "https://fbref.com/en/squads/eab4234c/Parma-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0761531810a82699\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Parma.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0761531810a82699\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b1c6212bee428db9\">>>\nSource: Web Search\n---\nParma Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b1c6212bee428db9\">>>",
+      "url": "https://m.aiscore.com/team-parma/w34kgmi6r1b8ko9/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"84984255a3ab8aa6\">>>\nSource: Web Search\n---\n<strong>Parma Standings</strong>, 2026-2027 Parma Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"84984255a3ab8aa6\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dd42e362b513ae8f\">>>\nSource: Web Search\n---\nParma Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dd42e362b513ae8f\">>>",
+      "url": "https://footystats.org/clubs/parma-calcio-1913-476",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7fe4f115b0c7f5b7\">>>\nSource: Web Search\n---\nThis season in Serie A, Parma&#x27;s form is Poor overall with <strong>0 wins, 0 draws, and 2 losses</strong>. This performance currently places Parma at 17th out of 20 teams in the Serie A Table, winning 0% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7fe4f115b0c7f5b7\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"75d3f5af769a6c13\">>>\nSource: Web Search\n---\n2026-27 Italian Serie A Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"75d3f5af769a6c13\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/ita.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8608531686e3aeb9\">>>\nSource: Web Search\n---\nGet the 2026-27 season Italian Serie A standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8608531686e3aeb9\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e5e14fc4cbe18ef1\">>>\nSource: Web Search\n---\nParma statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e5e14fc4cbe18ef1\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/parma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6062693d0e97056\">>>\nSource: Web Search\n---\nHere you will find Parma&#x27;s statistics from the Serie A 2025/2026 season. You can check Parma&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes. We present the number of goals scored and conceded by the team, including matches ending with a clean sheet.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6062693d0e97056\">>>",
+      "siteName": "sportstats365.com"
+    }
+  ]
+}

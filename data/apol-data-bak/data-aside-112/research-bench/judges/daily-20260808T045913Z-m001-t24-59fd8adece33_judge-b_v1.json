@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260808T045913Z-m001-t24-59fd8adece33",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0-chosun",
+    "evidence-1-chosun",
+    "evidence-2-fotmob"
+  ],
+  "reasoning": "Form-only edge, mediocre baseline, 1-1 previous H2H; soft limitations."
+}

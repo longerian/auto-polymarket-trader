@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260807T034207Z-m009-t24-92d4e9e1f3ba",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "cited_evidence_ids": [
+    "evidence-0-um-dois-esportes",
+    "evidence-1-onefootball",
+    "evidence-2-mc-games-blog",
+    "evidence-3-lance"
+  ],
+  "reasoning": "Four sources converge on home advantage; medium confidence appropriately calibrated; meets CLEAR bar."
+}

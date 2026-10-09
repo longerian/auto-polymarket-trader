@@ -1,0 +1,45 @@
+{
+  "query": "Hamburger SV away record 2026 Bundesliga wins draws losses",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1005,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"80c6cc4ee24b0658\">>>\nSource: Web Search\n---\nHamburger SV Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"80c6cc4ee24b0658\">>>",
+      "url": "https://footystats.org/clubs/hamburger-sv-36",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da6b1063c213277d\">>>\nSource: Web Search\n---\nAnd their away form is considered poor, as a result of <strong>0 wins, 0 draws, and 2 losses</strong>. Hamburger SV has scored a total of 0 goals this season in Bundesliga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da6b1063c213277d\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da1a7c5a995b270f\">>>\nSource: Web Search\n---\nHamburger SV Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da1a7c5a995b270f\">>>",
+      "url": "https://fbref.com/en/squads/26790c6a/Hamburger-SV-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b3610d453b223bc\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2025-2026 Hamburger SV.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b3610d453b223bc\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"59c6a15c7482d48b\">>>\nSource: Web Search\n---\n2025–26 Hamburger SV season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"59c6a15c7482d48b\">>>",
+      "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Hamburger_SV_season",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"18946ef0b09b108b\">>>\nSource: Web Search\n---\nUpdated to match(es) played on 16 May <strong>2026</strong>. Source: <strong>Bundesliga</strong> A = <strong>Away</strong>; H = Home; W = <strong>Win</strong>; D = <strong>Draw</strong>; L = <strong>Loss</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"18946ef0b09b108b\">>>",
+      "published": "3 days ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d6028048b6cbe43d\">>>\nSource: Web Search\n---\nHamburger SV - Bundesliga 2025/2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d6028048b6cbe43d\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/hamburg-sv",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6f170d0f179f5b47\">>>\nSource: Web Search\n---\nIn addition to the schedule and results, you will also find the most important statistical data here from the Germany Bundesliga 2026/2027 competition.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6f170d0f179f5b47\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a2ad836c54f8b476\">>>\nSource: Web Search\n---\nHamburger SV Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a2ad836c54f8b476\">>>",
+      "url": "https://m.aiscore.com/team-hamburger-sv/w34kgmi3e8c8ko9/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c18f6af5a0a80835\">>>\nSource: Web Search\n---\nBundesliga 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Borussia Dortmund · 4 · 4 · 0 · 0 · 9:2 · 12 · 2 · FC Bayern Munich · 4 · 3 · 1 · 0 · 14:2 · 10 · 3 · SC Freiburg · 4 · 3 · 1 · 0 · 12:3 · 10 · 4 · FC Augsburg · 4 · 2 · 1 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c18f6af5a0a80835\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

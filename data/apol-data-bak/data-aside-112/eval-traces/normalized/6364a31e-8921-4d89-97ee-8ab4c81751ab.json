@@ -1,0 +1,346 @@
+{
+  "case_id": "openclaw:6364a31e-8921-4d89-97ee-8ab4c81751ab",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la && date"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -name \"AUTO_TUNING_RULES.md\" 2>/dev/null; ls memory/reviews/ 2>/dev/null | tail -10; ls memory/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat memory/reviews/2026-08-13_daily.md | head -80; echo \"----\"; ls memory/reviews/ | grep -E \"2026-08-1[4-6]\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sqlite3 data/trader.db \"SELECT COUNT(*) FROM strategy_results;\" \"SELECT strategy_id, market_slug, outcome, decision_hit, status, resolved_at FROM strategy_results ORDER BY resolved_at DESC LIMIT 10;\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/paper_settle.py --dry-run 2>&1 | tail -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\nprint(\"=== strategy_results total ===\")\nprint(c.execute(\"SELECT COUNT(*) FROM strategy_results\").fetchone())\nprint(\"=== unsettled (decision_hit IS NULL) ===\")\nfor r in c.execute(\"SELECT id, strategy_id, market_slug, outcome, status, resolved_at, decision_hit FROM strategy_results WHERE decision_hit IS NULL ORDER BY id DESC\").fetchall():\n    print(r)\nprint(\"=== last 10 resolved ===\")\nfor r in c.execute(\"SELECT id, strategy_id, market_slug, outcome, status, resolved_at, decision_hit FROM strategy_results ORDER BY id DESC LIMIT 10\").fetchall():\n    print(r)\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\nprint(\"=== schema strategy_results ===\")\nfor r in c.execute(\"PRAGMA table_info(strategy_results)\").fetchall():\n    print(r)\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\nprint(\"=== total ===\", c.execute(\"SELECT COUNT(*) FROM strategy_results\").fetchone()[0])\nprint(\"=== unsettled (decision_hit IS NULL) ===\")\nfor r in c.execute(\"SELECT strategy_id, resolved_at, execution_status FROM strategy_results WHERE decision_hit IS NULL\").fetchall():\n    print(r)\nprint(\"=== last 12 resolved ===\")\nfor r in c.execute(\"SELECT strategy_id, resolved_at, winning_outcome, decision_hit, execution_status FROM strategy_results WHERE decision_hit IS NOT NULL ORDER BY resolved_at DESC LIMIT 12\").fetchall():\n    print(r)\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\nprint(\"=== a sample payload ===\")\nrow = c.execute(\"SELECT payload_json FROM strategy_results LIMIT 1\").fetchone()\nprint(json.dumps(json.loads(row[0]), indent=2, ensure_ascii=False)[:2000])\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\n# Look at recent settlements 8/14-8/16, group by market\nprint(\"=== resolved since 2026-08-13 ===\")\nfor r in c.execute(\"\"\"SELECT market_id, COUNT(*), SUM(decision_hit), MIN(resolved_at), MAX(resolved_at)\nFROM strategy_results WHERE resolved_at >= '2026-08-13' GROUP BY market_id ORDER BY MIN(resolved_at)\"\"\").fetchall():\n    print(r)\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\nprint(\"=== tables ===\")\nfor r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\").fetchall():\n    print(r[0])\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\nprint(\"=== markets schema ===\")\nfor r in c.execute(\"PRAGMA table_info(markets)\").fetchall():\n    print(r)\nprint()\nids = ['3269339','3269363','3269366','3304197','3316703','3303693','3304346','3304498','3291140','3304655','3304824','3304918','3316731','3291143','3305046']\nq = \"SELECT * FROM markets WHERE id IN (%s)\" % \",\".join(\"?\"*len(ids))\nfor r in c.execute(q, ids).fetchall():\n    print(r)\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\nids = ['3269339','3269363','3269366','3304197','3316703','3303693','3304346','3304498','3291140','3304655','3304824','3304918','3316731','3291143','3305046']\nq = \"SELECT market_id, league, title, starts_at FROM markets WHERE market_id IN (%s)\" % \",\".join(\"?\"*len(ids))\nfor r in c.execute(q, ids).fetchall():\n    print(r)\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\n\nprint(\"=== 总体 ===\")\nprint(c.execute(\"SELECT COUNT(*), SUM(decision_hit) FROM strategy_results\").fetchone())\n\nprint(\"\\n=== 按联赛（strategy级）===\")\nfor r in c.execute(\"\"\"SELECT m.league, COUNT(*), SUM(sr.decision_hit)\nFROM strategy_results sr JOIN markets m ON sr.market_id = m.market_id\nGROUP BY m.league\"\"\").fetchall():\n    print(r)\n\nprint(\"\\n=== 按联赛（去重比赛级）===\")\nfor r in c.execute(\"\"\"SELECT m.league, COUNT(*), SUM(hit) FROM (\n  SELECT sr.market_id, MAX(sr.decision_hit) as hit\n  FROM strategy_results sr GROUP BY sr.market_id\n) t JOIN markets m ON t.market_id = m.market_id\nGROUP BY m.league\"\"\").fetchall():\n    print(r)\n\nprint(\"\\n=== 按日期（resolved_at, UTC date + Beijing date）===\")\nfor r in c.execute(\"\"\"SELECT date(resolved_at), COUNT(*), SUM(decision_hit)\nFROM strategy_results GROUP BY date(resolved_at) ORDER BY date(resolved_at)\"\"\").fetchall():\n    print(r)\n\nprint(\"\\n=== 北京时间日期 ===\")\nfor r in c.execute(\"\"\"SELECT date(resolved_at, '+8 hours'), COUNT(*), SUM(decision_hit)\nFROM strategy_results GROUP BY date(resolved_at, '+8 hours') ORDER BY 1\"\"\").fetchall():\n    print(r)\n\nprint(\"\\n=== execution_status 分布 ===\")\nfor r in c.execute(\"SELECT execution_status, COUNT(*) FROM strategy_results GROUP BY execution_status\").fetchall():\n    print(r)\n\nprint(\"\\n=== 比赛级明细（去重）===\")\nfor r in c.execute(\"\"\"SELECT m.league, m.title, t.hit, t.win, t.n, date(t.resolved, '+8 hours')\nFROM (SELECT market_id, MAX(decision_hit) hit, MIN(winning_outcome) win, COUNT(*) n, MAX(resolved_at) resolved\nFROM strategy_results GROUP BY market_id) t\nJOIN markets m ON t.market_id = m.market_id\nORDER BY t.resolved\"\"\").fetchall():\n    print(r)\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nc = conn.cursor()\n# 每场比赛的预测明细（covered_outcomes 分布 + target price）\nprint(\"=== 8/14-8/16 结算比赛的预测明细 ===\")\nq = \"\"\"SELECT sr.market_id, m.title, m.league, sr.payload_json, sr.winning_outcome, sr.decision_hit\nFROM strategy_results sr JOIN markets m ON sr.market_id=m.market_id\nWHERE sr.resolved_at >= '2026-08-13'\nORDER BY m.title\"\"\"\nfrom collections import defaultdict\nagg = defaultdict(lambda: {'preds': set(), 'prices': set(), 'phases': set(), 'hit': None, 'win': None})\nfor mid, title, league, pj, win, hit in c.execute(q).fetchall():\n    p = json.loads(pj)\n    a = agg[(mid,title,league)]\n    a['preds'].add(tuple(p.get('covered_outcomes',[])))\n    a['prices'].add(p.get('target_limit_price','?'))\n    a['phases'].add(p.get('research_phase','?'))\n    a['hit'] = hit\n    a['win'] = win\nfor (mid,title,league), a in sorted(agg.items(), key=lambda x: x[0][1]):\n    print(f\"{league} | {title}\")\n    print(f\"   预测: {a['preds']} 目标价: {a['prices']} 阶段: {a['phases']} 实际: {a['win']} hit={a['hit']}\")\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "MLS results August 15 2026 Charlotte FC Nashville Houston Dynamo Colorado Rapids scores"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.espn.com/soccer/scoreboard/_/date/20260815"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Nashville\" \"Inter Miami\" final score August 15 2026 Mukhtar Messi"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "LAFC \"San Diego FC\" score August 15 2026 \"San Jose\" \"St. Louis\" \"Real Salt Lake\" Minnesota result"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Houston Dynamo\" \"LA Galaxy\" August 15 2026 final score MLS"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Orlando City\" \"FC Cincinnati\" August 15 2026 final score draw"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Real Salt Lake\" \"Minnesota United\" \"San Jose\" \"St. Louis\" \"Los Angeles FC\" \"San Diego\" August 15 2026 MLS results scores"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Colorado Rapids\" \"Sporting Kansas City\" August 15 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"San Jose Earthquakes\" \"St. Louis\" August 15 2026 final score result"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"LAFC\" \"San Diego FC\" August 15 2026 final score BMO Stadium result"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Real Salt Lake\" \"Minnesota United\" August 15 2026 draw final score Solans Pereyra"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Monterrey Juárez Atlante Toluca Liga MX August 15 2026 resultado final"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Monterrey vs Juárez August 16 2026 final score Liga MX Apertura"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Athletico Paranaense Bragantino \"São Paulo\" Coritiba Brasileirão August 15 2026 resultado placar"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Athletico-PR\" x Bragantino 15/08/2026 placar final empate"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "UEFA Europa League qualifying August 13 2026 Besiktas Hradec Kralove Hearts Benfica KI Lech Poznan results scores"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Hearts Benfica August 13 2026 Tynecastle final score Europa League"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "KI Klaksvik Lech Poznan August 14 2026 final score Europa League"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/run_continuous_eval.py --db data/trader.db --limit 20 2>&1 | tail -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport json\nr = json.load(open('data/eval-reports/production-latest.json'))\nprint(\"pass_rate:\", r.get('pass_rate'))\nprint(\"total:\", r.get('total'), \"passed:\", r.get('passed'), \"failed:\", r.get('failed'))\nfor w in r.get('workflows', []):\n    status = w.get('status')\n    wf = w.get('workflow_id', w.get('id'))\n    checks = w.get('checks', [])\n    fails = [c for c in checks if not c.get('passed')]\n    print(f\"{'✅' if status=='PASS' else '❌'} {wf} — {status}\")\n    for c in fails:\n        print(f\"    FAIL: {c.get('check_id', c.get('name'))}: actual={c.get('actual')}; expected={c.get('expected')}\")\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport json\nr = json.load(open('data/eval-reports/production-latest.json'))\nprint(list(r.keys()))\nfor k, v in r.items():\n    if isinstance(v, list) and v and isinstance(v[0], dict):\n        print(f\"--- {k} ({len(v)}) ---\")\n        for item in v[:20]:\n            sid = item.get('status') or item.get('result')\n            wid = item.get('workflow_id') or item.get('run_id') or item.get('id')\n            print(f\"{'✅' if str(sid).upper()=='PASS' else '❌'} {wid} → {sid}\")\n            if str(sid).upper() != 'PASS':\n                for kk, vv in item.items():\n                    if 'fail' in str(kk).lower() or 'check' in str(kk).lower():\n                        print(\"   \", kk, \":\", json.dumps(vv, ensure_ascii=False)[:500])\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport json\nr = json.load(open('data/eval-reports/production-latest.json'))\ncases = r['cases']\nprint(\"total cases:\", len(cases))\nprint(\"case keys:\", list(cases[0].keys()))\nnpass = 0\nfor c in cases:\n    passed = all(ch.get('passed') for ch in c.get('checks', []) if ch.get('required'))\n    npass += passed\n    wid = c.get('workflow_id') or c.get('name') or c.get('scenario') or '?'\n    print(('✅' if passed else '❌'), wid, '|', c.get('profile', ''), '|', json.dumps({k:v for k,v in c.items() if k in ('workflow_id','name','scenario','status','passed')}, ensure_ascii=False)[:200])\n    if not passed:\n        for ch in c.get('checks', []):\n            if not ch.get('passed') and ch.get('required'):\n                print(\"    ❌ REQUIRED FAIL:\", ch['name'], \"→\", ch['message'][:200])\nprint(f\"\\nPASS {npass}/{len(cases)} = {npass/len(cases)*100:.1f}%\")\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport json\nr = json.load(open('data/eval-reports/production-latest.json'))\nfor c in r['cases']:\n    if not c['passed']:\n        print(\"❌\", c['case_id'], \"|\", c['category'], \"| score:\", c.get('score'))\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls data/eval-traces/raw/ 2>/dev/null | head -40; echo \"---- normalized ----\"; ls data/eval-traces/normalized/ 2>/dev/null | head -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls data/eval-traces/raw/smoke.json 2>/dev/null; for rid in 3a29a919-d2d9-4417-8cfa-9ff6d03200ac 6364a31e-8921-4d89-97ee-8ab4c81751ab; do\n  if [ ! -f \"data/eval-traces/normalized/$rid.json\" ]; then\n    echo \"normalizing $rid ...\"\n    python scripts/normalize_openclaw_trace.py \"data/eval-traces/raw/$rid.jsonl\" --output \"data/eval-traces/normalized/$rid.json\" 2>&1 | tail -3\n  else\n    echo \"$rid already normalized\"\n  fi\ndone"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/run_production_trajectory.py --db data/trader.db 2>&1 | tail -25"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport json\nr = json.load(open('data/eval-reports/trajectory-latest.json'))\nprint(\"keys:\", list(r.keys()))\ns = r.get('summary', {})\nprint(\"summary:\", json.dumps(s, ensure_ascii=False)[:400])\ntraces = r.get('traces') or r.get('results') or []\nfor t in traces:\n    prof = t.get('profile') or t.get('profile_name')\n    if prof and prof != 'UNSUPPORTED':\n        tid = (t.get('trace_id') or t.get('trace',''))[:8]\n        status = t.get('status') or ('PASS' if t.get('passed') else 'FAIL')\n        print(f\"{'✅' if status=='PASS' else '❌'} {tid} → {prof} → {status}\")\n        if status != 'PASS':\n            for ch in t.get('checks', []):\n                if not ch.get('passed'):\n                    print(\"    ❌\", ch.get('name'), \":\", str(ch.get('message') or ch.get('detail'))[:180])\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport json\nr = json.load(open('data/eval-reports/trajectory-latest.json'))\nprint(f\"trace_count={r['trace_count']} supported={r['supported_count']} unsupported={r['unsupported_count']} passed={r['passed']} failed={r['failed']} skipped={r['skipped']}\")\nfor t in r['results']:\n    prof = t.get('profile')\n    if prof in (None, 'UNSUPPORTED'):\n        continue\n    tid = (t.get('trace_id') or '')[:8]\n    status = t.get('status') or ('PASS' if t.get('passed') else 'FAIL')\n    print(f\"{'✅' if status=='PASS' else '❌'} {tid} → {prof} → {status}\")\n    for ch in t.get('checks', []):\n        if not ch.get('passed'):\n            print(\"    ❌\", ch.get('name'), \"→\", str(ch.get('message') or ch.get('detail') or ch.get('expected'))[:200])\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport json\nr = json.load(open('data/eval-reports/trajectory-latest.json'))\nfor t in r['results']:\n    prof = t.get('profile')\n    if prof in (None, 'UNSUPPORTED'):\n        continue\n    tid = (t.get('trace_id') or t.get('file') or '')[:8]\n    status = t.get('status') or ('PASS' if t.get('passed') else 'FAIL')\n    print(f\"{'✅' if status=='PASS' else '❌'} {tid} → {prof} → {status}\")\n    for ch in t.get('checks', []):\n        if not ch.get('passed'):\n            print(\"    ❌\", ch.get('name'), \"→\", str(ch.get('message') or ch.get('detail') or ch.get('expected'))[:220])\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport json\nr = json.load(open('data/eval-reports/trajectory-latest.json'))\nres = r['results']\nprint(type(res), len(res))\nprint(json.dumps(res[0], ensure_ascii=False)[:800])\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python - <<'EOF'\nimport json\nr = json.load(open('data/eval-reports/trajectory-latest.json'))\nfor t in r['results']:\n    prof = t.get('profile_id')\n    if not prof:\n        continue\n    tid = t['trace_path'].split('/')[-1].replace('.json','')[:8]\n    status = 'PASS' if t['passed'] else 'FAIL'\n    print(f\"{'✅' if t['passed'] else '❌'} {tid} → {prof} → {status} (score={t.get('score')})\")\n    for ch in t.get('checks', []):\n        if not ch['passed']:\n            req = 'REQ' if ch.get('required') else 'non-req'\n            print(f\"    ❌[{req}] {ch['name']} → {ch['message'][:200]}\")\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls data/research-bench/ 2>/dev/null && echo \"--- cases ---\" && ls data/research-bench/cases/ 2>/dev/null | head; echo \"--- judges ---\" && ls data/research-bench/judges/ 2>/dev/null | head -20; echo \"--- silver ---\" && ls data/research-bench/silver/ 2>/dev/null; echo \"--- review ---\" && ls data/research-bench/review/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 - <<'EOF'\nimport json, glob\nfor f in sorted(glob.glob('data/research-bench/judges/*.json')):\n    d = json.load(open(f))\n    print(f.split('/')[-1], \"→ case_id:\", d.get('case_id'), \"| verdict:\", d.get('verdict') or d.get('decision'), \"| keys:\", list(d.keys())[:8])\nprint()\nfor f in sorted(glob.glob('data/research-bench/cases/*.json')):\n    d = json.load(open(f))\n    print(f.split('/')[-1], \"→\", {k: d.get(k) for k in ('case_id','status','settled','resolution') if k in d} or list(d.keys())[:10])\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 - <<'EOF'\nimport json, glob\n# 8/12 的 judge 文件（list 格式）\nfor f in sorted(glob.glob('data/research-bench/judges/daily-20260812*.json')):\n    d = json.load(open(f))\n    print(f.split('/')[-1], \"→ type:\", type(d).__name__, \"| len:\", len(d))\n    if isinstance(d, list):\n        for item in d:\n            print(\"   case:\", item.get('case_id'), \"| judge:\", item.get('judge_id'), \"| label:\", item.get('label'), \"| conf:\", item.get('confidence'))\nprint()\nfor f in sorted(glob.glob('data/research-bench/cases/*.json')):\n    d = json.load(open(f))\n    if isinstance(d, list):\n        print(f.split('/')[-1], \"→ list of\", len(d), \"| first keys:\", list(d[0].keys())[:10] if d else None)\n        for item in d:\n            print(\"   case:\", item.get('case_id'), \"| settled:\", item.get('settled') or item.get('market_settled'), \"| outcome:\", item.get('actual_outcome') or item.get('resolution'))\n    else:\n        print(f.split('/')[-1], \"→ dict keys:\", list(d.keys())[:10])\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls scripts/ | head -40; echo \"---\"; ls -la data/research-bench/judges/ data/research-bench/silver/ data/research-bench/review/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/discover_judge_cases.py --help 2>&1 | head -30; echo \"====\"; cat data/research-bench/review/daily-20260810T005207Z-m002-t24-be0348e29da4_1786360792.json"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/discover_judge_cases.py --db data/trader.db --judges-dir data/research-bench/judges 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/discover_judge_cases.py --db data/trader.db --judges-dir data/research-bench/judges 2>/dev/null > /tmp/pending_judge_cases.json && python3 - <<'EOF'\nimport json\ncases = json.load(open('/tmp/pending_judge_cases.json'))\nprint(\"pending cases:\", len(cases))\nfor c in cases:\n    print(\"-\", c['case_id'], \"| market:\", c.get('market_id'), \"| phase:\", c.get('phase'), \"| status:\", c.get('status'))\nEOF"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "6364a31e-8921-4d89-97ee-8ab4c81751ab",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 599776,
+      "model_calls": 45,
+      "tool_calls": 56
+    }
+  }
+}

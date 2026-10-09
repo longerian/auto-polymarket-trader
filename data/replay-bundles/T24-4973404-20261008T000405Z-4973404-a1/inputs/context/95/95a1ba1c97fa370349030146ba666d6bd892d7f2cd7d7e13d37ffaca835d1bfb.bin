@@ -1,0 +1,45 @@
+{
+  "query": "Espanyol away form La Liga 2026-27",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1020,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ae38c4f002cded13\">>>\nSource: Web Search\n---\nLaLiga 2026/2027 table, fixtures, live scores & results - Spain | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ae38c4f002cded13\">>>",
+      "url": "https://www.soccerway.com/spain/laliga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8224bc50c0267532\">>>\nSource: Web Search\n---\nRayo Vallecano - Athletic Bilbao, Alaves - Atletico Madrid, Barcelona - Getafe, Real Madrid - Villarreal, 11.10. Elche - Celta Vigo, Real Sociedad - Dep. A Coruna, Betis - Osasuna, Racing Santander - Valencia, 12.10. Levante - Sevilla, 16.10. Dep. A Coruna - Levante, 17.10. Espanyol - Atletico Madrid, Villarreal - Elche, Betis - Barcelona, Valencia - Athletic Bilbao\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8224bc50c0267532\">>>",
+      "published": "July 19, 2026",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"97da56f0657eb739\">>>\nSource: Web Search\n---\nSpain - LaLiga - home and away tables\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"97da56f0657eb739\">>>",
+      "url": "https://www.soccerstats.com/homeaway.asp?league=spain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93ecff0c1ee3f1ca\">>>\nSource: Web Search\n---\nHome and away tables in Spain LaLiga and relative home/away performance overview for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93ecff0c1ee3f1ca\">>>",
+      "siteName": "www.soccerstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"64153c58c59673ed\">>>\nSource: Web Search\n---\n2026-27 Spanish LALIGA Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"64153c58c59673ed\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1d8b30b2316461a4\">>>\nSource: Web Search\n---\nGet the 2026-27 season Spanish LALIGA standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1d8b30b2316461a4\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"09b83f79dad1b189\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"09b83f79dad1b189\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb1e2d0310c8e13b\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb1e2d0310c8e13b\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0fd3cb2b7cb43bec\">>>\nSource: Web Search\n---\nSpain - LaLiga table, stats, form and results | SoccerSTATS.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0fd3cb2b7cb43bec\">>>",
+      "url": "https://www.soccerstats.com/latest.asp?league=spain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"69517356aaee2457\">>>\nSource: Web Search\n---\n2026/27 · ▼ · 2026/27 2025/26 2024/25 2023/24 2022/23 2021/22 2020/21 · advertisement · advertisement · Segments · &#x27;31-45&#x27; and &#x27;76-90&#x27; also include added time · AVG · Early · &#x27;16-90 min.&#x27; also includes added time · In · 69 matches played in total this season, there have been 190 goals scored between the 16th and the 90th minute, averaging ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"69517356aaee2457\">>>",
+      "siteName": "www.soccerstats.com"
+    }
+  ]
+}

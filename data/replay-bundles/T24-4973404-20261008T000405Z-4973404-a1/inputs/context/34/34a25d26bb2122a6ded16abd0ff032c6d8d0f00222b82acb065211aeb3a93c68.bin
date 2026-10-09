@@ -1,0 +1,45 @@
+{
+  "query": "Espanyol away record 2026-27 La Liga soccerstats",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 989,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e82105d2a89921c8\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e82105d2a89921c8\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"57a4129909b9fb77\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"57a4129909b9fb77\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e16d59c9383d79f1\">>>\nSource: Web Search\n---\nEspanyol 2026-27 Stats - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e16d59c9383d79f1\">>>",
+      "url": "https://www.espn.com/soccer/team/stats/_/id/88/espanyol",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5cd68a26b417472b\">>>\nSource: Web Search\n---\nGet the full Espanyol stats for the 2026-27 season on ESPN. Includes leaders in goals, assists, yellow and red cards, and longest streaks.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5cd68a26b417472b\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7893794138403ee5\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27 | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7893794138403ee5\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88d84469158dced1\">>>\nSource: Web Search\n---\nUpdated by the second, the table features all of the latest statistics on your LALIGA EA SPORTS team (games won, drawn and lost, goals for and against). You can check out the overall standings for each Primera división team, as well as their points tally at home and away.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88d84469158dced1\">>>",
+      "published": "4 weeks ago",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fc1aca6c7fe20d8f\">>>\nSource: Web Search\n---\nSpain - LaLiga - home and away tables\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fc1aca6c7fe20d8f\">>>",
+      "url": "https://www.soccerstats.com/homeaway.asp?league=spain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ce34542ed750b2d\">>>\nSource: Web Search\n---\nHome and away tables in Spain LaLiga and relative home/away performance overview for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ce34542ed750b2d\">>>",
+      "siteName": "www.soccerstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5fd1600cf7c03bc\">>>\nSource: Web Search\n---\nLa Liga Home & Away Tables | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5fd1600cf7c03bc\">>>",
+      "url": "https://footystats.org/spain/la-liga/home-away-league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"175c191301f2e1bd\">>>\nSource: Web Search\n---\nHome &amp; Away tables for Spain La Liga 2026/27 season. Win %, Loss %, Goal scoring data and more for 20 teams.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"175c191301f2e1bd\">>>",
+      "siteName": "footystats.org"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "query": "Malaga CF 0 wins 3 draws 4 defeats 7 points La Liga 2026-27 19th table",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1219,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a75c63a6534e7d74\">>>\nSource: Web Search\n---\nMálaga CF Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a75c63a6534e7d74\">>>",
+      "url": "https://footystats.org/clubs/malaga-cf-283",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"50d35ad82b8e8a13\">>>\nSource: Web Search\n---\nThis season in La Liga, <strong>Málaga CF&#x27;s form is Poor overall with 0 wins, 1 draws, and 2 losses</strong>. This performance currently places Málaga CF at 19th out of 20 teams in the La Liga Table, winning 0% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"50d35ad82b8e8a13\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e53158adf186b375\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27 | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e53158adf186b375\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b14841793242dcc1\">>>\nSource: Web Search\n---\nUpdated by the second, the table features all of the latest statistics on your LALIGA EA SPORTS team (games won, drawn and lost, goals for and against). You can check out the overall standings for each Primera división team, as well as their points tally at home and away. Following the action, FC Barcelona remain top of the pile, followed by Atlético de Madrid, Real Betis and Real Madrid. The European spots are currently occupied by Sevilla FC and Deportivo Alavés, whilst Elche CF, Valencia CF and Málaga CF find themselves in the drop zone.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b14841793242dcc1\">>>",
+      "published": "4 weeks ago",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c41296875510dec2\">>>\nSource: Web Search\n---\nMálaga Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c41296875510dec2\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/la-liga/malaga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f76697c7d3333aef\">>>\nSource: Web Search\n---\nMálaga have played 6 games in the 2026 season and stand 19th in Spanish LALIGA 2. They have <strong>won 0, drawn 3 and lost 3, scoring 3 and conceding 11.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f76697c7d3333aef\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fc9581387e77cf74\">>>\nSource: Web Search\n---\nMálaga CF Standings & Table 📈\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fc9581387e77cf74\">>>",
+      "url": "https://tribuna.com/en/clubs/malaga/table/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cf2640140fdafcd1\">>>\nSource: Web Search\n---\n2026/20272025/20262024/20252023/20242022/20232021/20222020/20212019/20202018/20192017/20182016/20172015/20162014/20152013/20142012/20132011/20122010/20112009/20102008/20092007/20082006/20072005/20062004/20052003/20042002/20032001/20022000/20011999/20001998/1999 ... The giants are pulling away again. ... Barcelona lead La Liga as Real Madrid lose ground after a goal-filled day: results, standings and more\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cf2640140fdafcd1\">>>",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e5360b46824694d7\">>>\nSource: Web Search\n---\nMálaga Laliga Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e5360b46824694d7\">>>",
+      "url": "https://www.foxsports.com/soccer/malaga-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"defeb9fbae4cb917\">>>\nSource: Web Search\n---\nMálaga Laliga standings, conference rankings, updated Málaga records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"defeb9fbae4cb917\">>>",
+      "siteName": "www.foxsports.com"
+    }
+  ]
+}

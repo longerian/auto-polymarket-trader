@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260822T000640Z-m028-t2-14013c78dbb2",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "reasoning": "Official league source confirms 7 opponent outs incl. top scorer; home momentum; weather soft only."
+}

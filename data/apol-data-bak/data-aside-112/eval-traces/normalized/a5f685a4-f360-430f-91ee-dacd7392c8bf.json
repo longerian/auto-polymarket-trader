@@ -1,0 +1,185 @@
+{
+  "case_id": "openclaw:a5f685a4-f360-430f-91ee-dacd7392c8bf",
+  "tool_calls": [
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Crvena zvezda vs Hapoel Be'er Sheva Champions League August 2026 team news injuries lineups"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "贝尔格莱德红星 贝尔谢巴夏普尔 欧冠 2026 伤停 首发"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls workflows/wf-20260810T005207Z-d8eb6af633c1/ 2>/dev/null && cat workflows/wf-20260810T005207Z-d8eb6af633c1/research-t24.md 2>/dev/null || echo \"No T-24 research file found, checking other files...\" && find workflows/wf-20260810T005207Z-d8eb6af633c1/ -type f 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && find workflows/ -type f -name \"*wf-20260810*\" 2>/dev/null | head -30 && echo \"---\" && find workflows/ -type d -name \"*wf-20260810*\" 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls workflows/ 2>/dev/null | head -20 && echo \"---\" && find . -path \"./.venv\" -prune -o -name \"*.json\" -print 2>/dev/null | grep -i \"wf-2026\" | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la && echo \"===\" && ls -la workflows/ 2>/dev/null || echo \"No workflows dir\" && echo \"===\" && find . -maxdepth 3 -name \"*wf-20260810*\" 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls data/ && echo \"===\" && find data/ -name \"*wf-20260810*\" 2>/dev/null | head -20 && echo \"===\" && find runs/ -name \"*wf-20260810*\" 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | head -40"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('trader.db')\nconn.row_factory = sqlite3.Row\n# List all tables\ntables = conn.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\").fetchall()\nprint('Tables:', [t['name'] for t in tables])\n# Look for workflow info\nfor t in ['runs', 'workflows', 'daily_runs', 'operations']:\n    try:\n        rows = conn.execute(f'SELECT * FROM {t} LIMIT 5').fetchall()\n        if rows:\n            print(f'\\n=== {t} ===')\n            for r in rows:\n                print(dict(r))\n    except:\n        pass\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\ntables = conn.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\").fetchall()\nprint('Tables:', [t['name'] for t in tables])\nfor t in tables:\n    name = t['name']\n    if 'run' in name.lower() or 'workflow' in name.lower() or 'daily' in name.lower() or 'opera' in name.lower():\n        rows = conn.execute(f'SELECT * FROM {name} ORDER BY rowid DESC LIMIT 5').fetchall()\n        print(f'\\n=== {name} ({len(rows)} rows shown) ===')\n        for r in rows:\n            print(dict(r))\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py quote --market 3226771 --json 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py quote --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py quote --market 3226771 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\n# Get latest market snapshot\nrows = conn.execute('SELECT * FROM market_snapshots WHERE market_id = ? ORDER BY captured_at DESC LIMIT 3', ('3226771',)).fetchall()\nfor r in rows:\n    print(dict(r))\nprint('---')\n# Get market info\nrows = conn.execute('SELECT * FROM markets WHERE id = ?', ('3226771',)).fetchall()\nfor r in rows:\n    print(dict(r))\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226771"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226771"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226771"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "curl -s -o /dev/null -w \"HTTP_CODE=%{http_code} TIME=%{time_total}s\" --connect-timeout 10 --max-time 15 https://clob.polymarket.com/ 2>&1 && echo \"\" && curl -s -o /dev/null -w \"HTTP_CODE=%{http_code} TIME=%{time_total}s\" --connect-timeout 10 --max-time 15 https://gamma-api.polymarket.com/ 2>&1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "a5f685a4-f360-430f-91ee-dacd7392c8bf",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 238309,
+      "model_calls": 30,
+      "tool_calls": 31
+    }
+  }
+}

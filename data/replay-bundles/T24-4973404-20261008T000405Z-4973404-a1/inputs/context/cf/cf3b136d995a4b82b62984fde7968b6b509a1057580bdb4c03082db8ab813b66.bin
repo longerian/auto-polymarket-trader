@@ -1,0 +1,28 @@
+{
+  "query": "Malaga CF Espanyol preview \"Manolo Gonzalez\" \"seven points\" \"drop zone\"",
+  "provider": "brave",
+  "count": 2,
+  "tookMs": 903,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c816b292fe9bde84\">>>\nSource: Web Search\n---\nMalaga vs Espanyol Prediction, Odds & Betting Tips | 09.10.2026 | La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c816b292fe9bde84\">>>",
+      "url": "https://www.mightytips.com/football-predictions/malaga-vs-espanyol-prediction-09102026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d6408a8e55a5d299\">>>\nSource: Web Search\n---\n<strong>After seven rounds, Manolo Gonzalez&#x27;s team have collected seven points and sit just two points above the drop zone</strong>. Espanyol lost their previous two games, and the match against Malaga seems to come at the right moment.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d6408a8e55a5d299\">>>",
+      "published": "6 hours ago",
+      "siteName": "www.mightytips.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6e7c414e78ee7560\">>>\nSource: Web Search\n---\nMalaga vs Espanyol Prediction and Betting Tips | October 9th 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6e7c414e78ee7560\">>>",
+      "url": "https://www.sportskeeda.com/football/malaga-vs-espanyol-prediction-betting-tips-october-9th-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b3aa63aef5768ddf\">>>\nSource: Web Search\n---\nMeanwhile, <strong>Espanyol have managed to collect seven points from seven games, as they sit 15th in the standings, only two points above the drop zone at this early stage of the season</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b3aa63aef5768ddf\">>>",
+      "published": "18 hours ago",
+      "siteName": "www.sportskeeda.com"
+    }
+  ]
+}

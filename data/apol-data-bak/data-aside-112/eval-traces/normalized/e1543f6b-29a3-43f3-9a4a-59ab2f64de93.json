@@ -1,0 +1,192 @@
+{
+  "case_id": "openclaw:e1543f6b-29a3-43f3-9a4a-59ab2f64de93",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && echo \"=== lessons-learned.md ===\" && cat lessons-learned.md 2>/dev/null || echo \"NOT FOUND\" && echo \"=== AUTO_TUNING_RULES.md ===\" && cat AUTO_TUNING_RULES.md 2>/dev/null || echo \"NOT FOUND\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la memory/reviews/ 2>/dev/null && echo \"=== Recent 3 days reviews ===\" && for d in 2026-08-08 2026-08-09 2026-08-10 2026-08-11; do echo \"--- $d ---\"; ls memory/reviews/${d}* 2>/dev/null || echo \"none\"; done"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat memory/reviews/2026-08-10_daily.md"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/paper_settle.py --dry-run"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && sqlite3 data/trader.db \"SELECT id, event_id, home_team, away_team, league, decision, probability, predicted_winner, actual_winner, decision_hit, status, resolved_at FROM strategy_results WHERE resolved_at IS NULL;\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"import sqlite3; conn = sqlite3.connect('data/trader.db'); cur = conn.cursor(); cur.execute(\\\"SELECT id, event_id, home_team, away_team, league, decision, probability, predicted_winner, actual_winner, decision_hit, status, resolved_at FROM strategy_results WHERE resolved_at IS NULL\\\"); rows = cur.fetchall(); print('Unsettled:'); [print(r) for r in rows]; conn.close()\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"import sqlite3; conn = sqlite3.connect('data/trader.db'); cur = conn.cursor(); cur.execute('PRAGMA table_info(strategy_results)'); print([col for col in cur.fetchall()]); conn.close()\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nimport json\n\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n\n# 查看所有记录\ncur.execute('SELECT strategy_id, market_id, resolved_at, winning_outcome, decision_hit, payload_json FROM strategy_results')\nrows = cur.fetchall()\n\nprint(f'Total records: {len(rows)}')\nprint('\\\\nUnsettled (resolved_at IS NULL):')\nunsettled = [r for r in rows if r[2] is None]\nprint(f'  Count: {len(unsettled)}')\nfor r in unsettled[:5]:\n    payload = json.loads(r[5])\n    print(f'  {r[0]} | {payload.get(\\\"event_title\\\", \\\"N/A\\\")} | decision: {payload.get(\\\"decision\\\", \\\"N/A\\\")} | prob: {payload.get(\\\"probability\\\", \\\"N/A\\\")}')\n\nprint('\\\\nSettled today (resolved_at LIKE \\\"2026-08-11%\\\"):')\nsettled_today = [r for r in rows if r[2] and '2026-08-11' in r[2]]\nprint(f'  Count: {len(settled_today)}')\nfor r in settled_today[:5]:\n    payload = json.loads(r[5])\n    print(f'  {r[0]} | {payload.get(\\\"event_title\\\", \\\"N/A\\\")} | hit: {r[3]} | outcome: {r[3]}')\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nimport json\n\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n\n# 查看所有记录的 resolved_at 分布\ncur.execute('SELECT resolved_at, decision_hit, payload_json FROM strategy_results ORDER BY resolved_at DESC LIMIT 15')\nrows = cur.fetchall()\n\nprint('Recent records (ordered by resolved_at):')\nfor r in rows:\n    payload = json.loads(r[2])\n    print(f'  {r[0][:10]} | hit={r[1]} | {payload.get(\\\"event_title\\\", \\\"N/A\\\")} | league: {payload.get(\\\"league\\\", \\\"N/A\\\")}')\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nimport json\n\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n\n# 查看所有记录（仅前5条，查看 payload_json 结构）\ncur.execute('SELECT strategy_id, payload_json FROM strategy_results LIMIT 5')\nrows = cur.fetchall()\n\nprint('Sample payload_json structure:')\nfor r in rows:\n    payload = json.loads(r[1])\n    print(f'\\\\n{r[0]}:')\n    for k, v in payload.items():\n        print(f'  {k}: {v}')\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && find evals/candidates/ -name \"*.json\" -mtime -1 2>/dev/null | head -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la data/eval-traces/raw/ 2>/dev/null | tail -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la data/eval-traces/normalized/ 2>/dev/null | tail -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/normalize_openclaw_trace.py data/eval-traces/raw/049fb4b4-d748-4c44-a040-40d04864f9de.jsonl --output data/eval-traces/normalized/049fb4b4-d748-4c44-a040-40d04864f9de.json"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/normalize_openclaw_trace.py data/eval-traces/raw/92370b45-1e09-4cc6-931c-3730c93ca16b.jsonl --output data/eval-traces/normalized/92370b45-1e09-4cc6-931c-3730c93ca16b.json"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/normalize_openclaw_trace.py data/eval-traces/raw/e1543f6b-29a3-43f3-9a4a-59ab2f64de93.jsonl --output data/eval-traces/normalized/e1543f6b-29a3-43f3-9a4a-59ab2f64de93.json"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/run_production_trajectory.py --db data/trader.db"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat data/eval-reports/trajectory-latest.json"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la data/research-bench/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la data/research-bench/judges/ && echo \"---\" && ls -la data/research-bench/silver/ && echo \"---\" && ls -la data/research-bench/review/"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\n\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n\n# 聚合统计\ncur.execute('SELECT COUNT(*) as total, SUM(decision_hit) as hits FROM strategy_results')\nresult = cur.fetchone()\ntotal, hits = result[0], result[1] or 0\n\nprint(f'Total: {total}, Hits: {hits}')\nprint(f'Strategy win rate: {hits/total*100:.1f}%' if total > 0 else 'No data')\n\n# 按日期统计\ncur.execute('SELECT resolved_at, COUNT(*), SUM(decision_hit) FROM strategy_results GROUP BY resolved_at ORDER BY resolved_at')\nrows = cur.fetchall()\nprint('\\\\nBy date:')\nfor r in rows:\n    print(f'  {r[0]}: {r[1]} games, {r[2] or 0} hits')\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nimport json\n\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n\n# 获取所有去重比赛的记录\ncur.execute('SELECT strategy_id, decision_hit, payload_json FROM strategy_results')\nrows = cur.fetchall()\n\n# 用于去重比赛\ngames = {}\nfor r in rows:\n    payload = json.loads(r[2])\n    game_key = f\\\"{payload.get('league','')}|{payload.get('home_team','')}|{payload.get('away_team','')}\\\"\n    if game_key not in games:\n        games[game_key] = {'hit': r[1], 'league': payload.get('league',''), 'home': payload.get('home_team',''), 'away': payload.get('away_team','')}\n    else:\n        # 如果同一场比赛有多个策略，只要有一个命中就算命中\n        games[game_key]['hit'] = games[game_key]['hit'] or r[1]\n\nprint(f'Total unique games: {len(games)}')\nprint(f'Total hits: {sum(1 for g in games.values() if g[\\\"hit\\\"] == 1)}')\nprint(f'Game-level win rate: {sum(1 for g in games.values() if g[\\\"hit\\\"] == 1)/len(games)*100:.1f}%')\n\n# 按联赛统计\nleagues = {}\nfor game_key, data in games.items():\n    league = data['league']\n    if league not in leagues:\n        leagues[league] = {'total': 0, 'hits': 0}\n    leagues[league]['total'] += 1\n    if data['hit'] == 1:\n        leagues[league]['hits'] += 1\n\nprint('\\\\nBy league:')\nfor league, stats in sorted(leagues.items()):\n    print(f'  {league}: {stats[\\\"hits\\\"]}/{stats[\\\"total\\\"]} = {stats[\\\"hits\\\"]/stats[\\\"total\\\"]*100:.1f}%')\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nimport json\n\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n\n# 获取所有记录\ncur.execute('SELECT strategy_id, decision_hit, payload_json FROM strategy_results')\nrows = cur.fetchall()\n\nprint(f'Total records: {len(rows)}')\nprint(f'Total hits: {sum(1 for r in rows if r[1] == 1)}')\nprint(f'Strategy-level win rate: {sum(1 for r in rows if r[1] == 1)/len(rows)*100:.1f}%')\n\n# 查看前10条记录的 payload\nprint('\\\\nFirst 10 payloads:')\nfor r in rows[:10]:\n    payload = json.loads(r[2])\n    print(f'  hit={r[1]} | keys: {list(payload.keys())}')\n    if 'league' in payload:\n        print(f'    league: {payload.get(\\\"league\\\")}')\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && find evals/candidates/ -name \"*.json\" -type f 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat evals/candidates/generated/RELIABILITY-HISTORY.json | jq '. | length'"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat evals/candidates/generated/RELIABILITY-HISTORY.json | jq -r '.[] | \"\\(.generated_at) | \\(.case_id) | \\(.outcome) | \\(.pass_rate)\"'"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat evals/candidates/generated/RELIABILITY-HISTORY.json | head -100"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "e1543f6b-29a3-43f3-9a4a-59ab2f64de93",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 340921,
+      "model_calls": 32,
+      "tool_calls": 30
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "market_id": "3621917",
+  "researched_at": "2026-08-28T01:11:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Book consensus prices Liverpool as strong home favorite: moneyline ~-200 to -240 (implied ~67-71%), draw ~+350-370 (~21-22%), Nottingham Forest ~+475-550 (~15-17%); total 2.5-3 with Over juiced (-165); 08/26 snapshot Forest +499 / Liverpool -201 / Draw +369.",
+      "source_url": "https://www.oddschecker.com/us/soccer/premier-league/liverpool-v-nottingham-forest",
+      "source_name": "Oddschecker (aggregating FanDuel/DraftKings/Bet365/BetMGM/Caesars/Fanatics)",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Market odds aggregator; multiple sportsbooks; consistent with picksandparlays line-movement table",
+      "evidence_id": "evidence-0-oddschecker-aggregating-fanduel-draftkings-bet365-betmgm-caesars-fanatics"
+    },
+    {
+      "claim": "Liverpool drew 2-2 at Newcastle in their opener on Aug 23, needing a stoppage-time Szoboszlai penalty; Isak misfired and was booed on his Newcastle return; new boss Andoni Iraola's attack (Isak, Wirtz) not yet clicking.",
+      "source_url": "https://www.bbc.com/sport/football/live/cn59gyvzgzdt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-23T18:28:00Z",
+      "supports": "draw",
+      "reliability_note": "Primary match report; corroborated by Straits Times/Yahoo (Neville criticism of Isak & Wirtz)",
+      "evidence_id": "evidence-1-bbc-sport"
+    },
+    {
+      "claim": "Nottingham Forest lost their opener 0-1 at home to Leeds (Aug 22, Anton Stach late free-kick) despite shading xG 0.65-0.49, and also lost the EFL Cup rematch to Leeds 0-2; Oliver Glasner winless in charge.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879298/leeds-united-nottingham-forest",
+      "source_name": "ESPN / The Guardian",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Two independent major outlets; match facts consistent",
+      "evidence_id": "evidence-2-espn-the-guardian"
+    },
+    {
+      "claim": "Forest injury list for the Liverpool trip: Neco Williams (knock, major doubt), Ryan Yates (fitness, major doubt), Nicolo Savona (knee, ~25%), Hudson-Odoi (thigh, ~75%), Chris Wood (muscle, ~50%); Liverpool without Joe Gomez (muscle) and with Bajcetic/Jacquet/Curtis Jones doubts; no suspensions either side.",
+      "source_url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/injuries-and-suspensions/hudson-odoi-williams-forest-injury-suspension-list-vs-liverpool_603743.html",
+      "source_name": "Sports Mole / Premier Injuries",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Injury-tracking specialists with dated club quotes; statuses fluid pre-match",
+      "evidence_id": "evidence-3-sports-mole-premier-injuries"
+    },
+    {
+      "claim": "Preview consensus projects a Liverpool home win (1-0/2-0/3-1), Anfield Round 2 fixture, 12:30 BST kickoff, Forest expected to sit deep and struggle to create.",
+      "source_url": "https://www.sportytrader.com/us/picks/liverpool-nottingham-forest-368576",
+      "source_name": "Sportytrader / PicksandParlays / GoonersGuide",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent tipster previews, directionally aligned with book prices",
+      "evidence_id": "evidence-4-sportytrader-picksandparlays-goonersguide"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Both clubs under new managers (Iraola at Liverpool, Glasner at Forest) with only 1 competitive match each — very small sample, tactical identity still forming.",
+    "Liverpool's attack (Isak, Wirtz) publicly criticized as misfiring after opening 2-2 draw at Newcastle; finishing form uncertain.",
+    "Liverpool carrying defensive injury absences (Joe Gomez out; Bajcetic, Jacquet, Curtis Jones fitness doubts) which could raise Forest's scoring chance.",
+    "Forest injury list is long and fluid (Neco Williams and Ryan Yates major doubts; Savona, Hudson-Odoi, Wood, Gibbs-White various doubts) — final XI uncertainty raises variance.",
+    "Early-season match; no meaningful current-season H2H and rotation risk around EFL Cup congestion.",
+    "Provenance caveat: envelope requested kimi/k3 but this and all prior attempts (08:17, 08:19, 08:25 GMT+8) were authored by zai/glm-5.2 — do not count as a native K3 sample in the Issue #90 ledger."
+  ],
+  "contrary_case": "Liverpool are in genuine new-manager transition under Iraola with a misfiring, unsettled attack (Isak/Wirtz) and a thinned defense (Gomez out, multiple fitness doubts). Forest, despite two losses to Leeds, actually shaded xG in the league opener and have a recent history of frustrating Liverpool at Anfield; if Glasner sets up a compact low block and Liverpool's finishing stays cold, a draw or even a Forest smash-and-grab is live — draw at ~+360 (~22%) and Forest at ~+500 (~16%) are not wildly mispriced given Liverpool's early-season uncertainty.",
+  "summary": "Liverpool are clear home favorites at Anfield against a Nottingham Forest side winless (0-1 league, 0-2 EFL Cup) under new boss Oliver Glasner and carrying a lengthy injury list (Williams, Yates, Savona, Wood, Hudson-Odoi doubts). Market prices Liverpool ~67-71%, draw ~21-22%, Forest ~15-17%. Ranking home > draw > away is aligned with the market, shaded slightly below book-implied because of Liverpool's own new-manager transition, misfiring Isak/Wirtz attack, and defensive absences. Confidence medium: directionally aligned with market but meaningful early-season and lineup uncertainty. No vetoes. Provenance: authored by zai/glm-5.2 despite envelope requesting kimi/k3 (4th attempt; prior attempts 08:17/08:19/08:25 GMT+8).",
+  "id": "daily-20260828T000518Z-m007",
+  "case_id": "daily-20260828T000518Z-m007",
+  "cutoff_at": "2026-08-28T01:11:00+00:00"
+}

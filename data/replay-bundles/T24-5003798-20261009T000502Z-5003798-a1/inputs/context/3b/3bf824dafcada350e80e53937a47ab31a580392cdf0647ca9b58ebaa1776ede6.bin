@@ -1,0 +1,49 @@
+{
+  "query": "Inter Milan Curtis Jones injury Parma October 10",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 983,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b931c67bf57d528\">>>\nSource: Web Search\n---\nInter: Curtis Jones injured, recovery time and expected return revealed | Gazzetta.it\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b931c67bf57d528\">>>",
+      "url": "https://www.gazzetta.it/en/football/teams/inter/news/08-10-2026/inter-curtis-jones-injured-recovery-time-and-expected-return-revealed.shtml",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"731811459841f669\">>>\nSource: Web Search\n---\nThe former Liverpool player was in contention to start against Parma but has been sidelined with a <strong>muscle problem</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"731811459841f669\">>>",
+      "published": "13 hours ago",
+      "siteName": "www.gazzetta.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e4385fdc18b9a059\">>>\nSource: Web Search\n---\nInter blow: Curtis Jones gets injured. How long he will be out for and who plays in his place against Parma | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e4385fdc18b9a059\">>>",
+      "url": "https://www.goal.com/en/lists/inter-blow-curtis-jones-suffers-an-injury-how-long-will-he-be-out-for-and-who-will-play-in-his-place-against-parma/blte1b5a94e14a902fe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0a1b7e478efa4d77\">>>\nSource: Web Search\n---\nThose tests revealed a <strong>myofascial issue involving the adductors in his right thigh</strong>. Doctors will reassess his condition over the next few days. A strain is not a tear, but this is a delicate muscle and it affects several other areas, so caution ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0a1b7e478efa4d77\">>>",
+      "published": "13 hours ago",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"576f0cf269e1549a\">>>\nSource: Web Search\n---\nInter blow: Curtis Jones gets injured. Out against Parma, who plays in his place | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"576f0cf269e1549a\">>>",
+      "url": "https://www.goal.com/en/lists/inter-blow-curtis-jones-is-injured-out-against-parma-who-plays-in-his-place/blte1b5a94e14a902fe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8bd2549b43b1e460\">>>\nSource: Web Search\n---\nCurtis Jones underwent clinical and instrumental tests this morning at the Humanitas Institute in Rozzano. Those tests revealed a <strong>myofascial problem in the adductors of his right thigh</strong>. Doctors will reassess his condition in the coming days.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8bd2549b43b1e460\">>>",
+      "published": "13 hours ago",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b3cb8737cd0bfb18\">>>\nSource: Web Search\n---\nCurtis Jones' condition\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b3cb8737cd0bfb18\">>>",
+      "url": "https://www.inter.it/en/news/curtis-jones-condition-injury-october-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eaac8e3d7346c1aa\">>>\nSource: Web Search\n---\nCurtis Jones underwent clinical and instrumental tests this morning at the Humanitas Research Hospital in Rozzano · The tests revealed a <strong>myofascial strain in the adductor muscles of his right thigh</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eaac8e3d7346c1aa\">>>",
+      "published": "13 hours ago",
+      "siteName": "www.inter.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"890abecf40babe68\">>>\nSource: Web Search\n---\nInjury rules Curtis Jones out for Inter for three wee… | YSscores\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"890abecf40babe68\">>>",
+      "url": "https://www.ysscores.com/en/news/14065366/injury-rules-curtis-jones-out-for-inter-for-three-weeks",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ba185dc3f43ed34\">>>\nSource: Web Search\n---\nAccording to initial information, the English player is <strong>expected to be sidelined for at least three weeks</strong>, meaning he will miss six upcoming matches for Inter against Parma, Club Brugge, Bologna, Shakhtar, Fiorentina, and Venezia.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ba185dc3f43ed34\">>>",
+      "published": "12 hours ago",
+      "siteName": "www.ysscores.com"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "case_id": "daily-20260812T000017Z-m011-t24-84f7dd9bff56",
+ "judge_id": "judge-b",
+ "label": "WATCH",
+ "confidence": 0.75,
+ "material_evidence_ids": [
+  "evidence-0-cloverdale-rodeo-preview",
+  "evidence-1-transfermarkt",
+  "evidence-2-betfred-insights"
+ ],
+ "rationale": "All three sources are ~Aug 5 previews for the Aug 6 first leg, so the research for a second-leg decision omits the most material datum — the first-leg result and aggregate state — making the evidence stale relative to the Aug 12 decision. Source quality is weak: evidence-0-cloverdale-rodeo-preview is an unrelated low-quality source name, and evidence-1-transfermarkt has a malformed URL, leaving evidence-2-betfred-insights (bookmaker tips) as the only cleanly citable item. The directional case is internally consistent (Benfica far stronger, Hearts in poor form), so this does not rise to a veto, but the high confidence rests on pre-leg-1 form data rather than second-leg context. Worth monitoring for source hygiene and missing first-leg information."
+}

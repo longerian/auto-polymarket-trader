@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260822T000640Z-m015-t2-7f1820c52fa2",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Balanced multi-sourced lineup/injury/market lean; no hard contrary at this cutoff."
+}

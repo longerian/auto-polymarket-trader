@@ -1,0 +1,47 @@
+{
+  "query": "Inter Milan injury news October 2026 Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 993,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5a2e0cac6e663aef\">>>\nSource: Web Search\n---\nInter Milan Injury News | Latest Player Updates - NewsNow\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5a2e0cac6e663aef\">>>",
+      "url": "https://www.newsnow.com/us/Sports/Soccer/Serie+A/Inter+Milan/Injuries+and+Suspensions",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d04f3934cf002f28\">>>\nSource: Web Search\n---\nStones offers Inter injury update: ‘A slight injury, but I&#x27;m already working to get back’ Football Italia 11:34 Tue, 22 Sep ... As Roma vs Inter Milan preview: Prediction, probable lineups, tactics, Team News &amp; key stats The Hard Tackle 16:41 Fri, 18 Sep ... Why Calhanoglu was left out of Inter squad for Udinese clash in Serie A Football Italia 19:02 Mon, 14 Sep\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d04f3934cf002f28\">>>",
+      "siteName": "www.newsnow.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"030f55b1c9c8610d\">>>\nSource: Web Search\n---\nMilan Lose Saelemaekers and More Serie A Injury Updates | OneFootball\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"030f55b1c9c8610d\">>>",
+      "url": "https://onefootball.com/en/news/milan-lose-saelemaekers-and-more-serie-a-injury-updates-43568565",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c2265deaeb811f97\">>>\nSource: Web Search\n---\n·6 October 2026 · Go to the comments ... from injury, while others went down. The most notable one is <strong>Alexis Saelemaekers, who injured his ankle in training</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c2265deaeb811f97\">>>",
+      "published": "2 days ago",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ec7ef8e5c401fb26\">>>\nSource: Web Search\n---\nInter: Curtis Jones injured, recovery time and expected return revealed | Gazzetta.it\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ec7ef8e5c401fb26\">>>",
+      "url": "https://www.gazzetta.it/en/football/teams/inter/news/08-10-2026/inter-curtis-jones-injured-recovery-time-and-expected-return-revealed.shtml",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"269e633d4f44877d\">>>\nSource: Web Search\n---\nSerie A · Calcio · Filippo Conticello ... dealt a significant blow ahead of the league&#x27;s restart this Saturday against Parma. <strong>Curtis Jones</strong>, one of the most anticipated players at the moment and a €30 million plus €5 million ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"269e633d4f44877d\">>>",
+      "published": "13 hours ago",
+      "siteName": "www.gazzetta.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"84aa3eddf9fb4927\">>>\nSource: Web Search\n---\nSerie A Injuries & Suspensions | Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"84aa3eddf9fb4927\">>>",
+      "url": "https://www.sportsgambler.com/injuries/football/italy-serie-a/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b6dfbd6f355d07c3\">>>\nSource: Web Search\n---\nPosition: Midfielder Matches: - Goals: - Assists: - Expected Return: 2026-10-10 Roma vs Inter Milan 1:+160 X:+250 2:+160 Bet Now!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b6dfbd6f355d07c3\">>>",
+      "published": "1 day ago",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9c0b18847390ec5a\">>>\nSource: Web Search\n---\nInter Milan - Suspensions and injuries | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9c0b18847390ec5a\">>>",
+      "url": "https://www.transfermarkt.com/inter-milan/sperrenundverletzungen/verein/46",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4eb47af24d23286f\">>>\nSource: Web Search\n---\nDiese Übersicht listet alle Spieler, die bei dem Verein Inter derzeit verletzt oder gesperrt sind und die, denen eine Sperre droht.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4eb47af24d23286f\">>>",
+      "siteName": "www.transfermarkt.com"
+    }
+  ]
+}

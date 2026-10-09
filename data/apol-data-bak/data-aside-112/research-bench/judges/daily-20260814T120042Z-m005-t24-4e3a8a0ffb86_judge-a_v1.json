@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m005-t24-4e3a8a0ffb86",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0-o-gol-ogol-com-br",
+    "evidence-1-jornal-aurora",
+    "evidence-2-flashscore-brasil",
+    "evidence-3-jornal-aurora"
+  ],
+  "reasoning": "3rd-place standing and congestion edge support home but 3 absences incl. Claudinho, Bragantino midweek result unknown, 0.50 below threshold; WATCH."
+}

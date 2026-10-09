@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260822T000640Z-m029-t24-d3b72886ad2c",
+  "label": "WATCH",
+  "confidence": 0.5,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Duplicate Chape-SP; gap vs away-rate + draw-heavy."
+}

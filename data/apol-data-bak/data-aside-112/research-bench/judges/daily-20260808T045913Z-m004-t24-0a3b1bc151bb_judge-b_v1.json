@@ -1,0 +1,10 @@
+{
+  "case_id": "daily-20260808T045913Z-m004-t24-0a3b1bc151bb",
+  "label": "WATCH",
+  "confidence": 0.65,
+  "cited_evidence_ids": [
+    "evidence-0-academia-das-apostas",
+    "evidence-1-wincomparator"
+  ],
+  "reasoning": "Identical evidence to first attempt; no incremental value; WATCH."
+}

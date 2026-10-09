@@ -1,0 +1,13 @@
+{
+  "query": "\"PSG\" \"Le Mans\" \"sportsmole\" prediction score lineups October 2026",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 900,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

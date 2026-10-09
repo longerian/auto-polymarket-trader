@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260815T120805Z-m009",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-fox-sports",
+    "evidence-1-leaguescup-com",
+    "evidence-2-leaguescup-com",
+    "evidence-3-sports-gambler"
+  ],
+  "reasoning": "Sources disagree direction (3 home 1 draw), injury gaps, rotation risk; WATCH."
+}

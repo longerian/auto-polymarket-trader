@@ -1,0 +1,95 @@
+{
+ "market_id": "3621942",
+ "researched_at": "2026-08-28T01:12:00Z",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "medium",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "UEFA Champions League playoff second leg (Aug 26): Lyon 1-2 Fenerbahce (agg 2-3); Muriqi and Brown scored, Lyon eliminated despite late pressure. Second home match in 4 days for Lyon — fatigue/morale headwind, partially offset by removal of European distraction.",
+   "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-216f6e7c7e3c-fa74783c353d-1000--champions-league-play-off-second-leg-highlights-and-roun",
+   "source_name": "UEFA.com",
+   "published_at": "2026-08-26T21:00:00Z",
+   "supports": null,
+   "reliability_note": "Official competition body; corroborated by ESPN match report and Turkiye Today"
+  },
+  {
+   "claim": "Ligue 1 MD1 (Aug 22): Toulouse 0-2 Lyon; goals from Noah Nartey (68') and Malick Fofana (85'), clean sheet. Caveat: xG favored Toulouse 2.59-0.67 — result outran underlying performance.",
+   "source_url": "https://www.sofascore.com/football/match/toulouse-olympique-lyonnais/ZHsGI",
+   "source_name": "Sofascore",
+   "published_at": "2026-08-22T20:45:00Z",
+   "supports": "home",
+   "reliability_note": "Match data cross-checked between Sofascore and ESPN"
+  },
+  {
+   "claim": "Ligue 1 MD1 (Aug 23): Le Havre 0-1 Monaco at Stade Oceane; Eric Dier header (14'). Le Havre managed only 0.60 xG and 1 big chance, continuing their scoring struggles.",
+   "source_url": "https://www.espn.com/soccer/match/_/gameId/401876492",
+   "source_name": "ESPN",
+   "published_at": "2026-08-23T17:15:00Z",
+   "supports": "home",
+   "reliability_note": "Match data cross-checked between Sofascore and ESPN"
+  },
+  {
+   "claim": "Le Havre winless in 21 of their last 25 league games (4 wins), ~1.20 goals scored avg; Forebet model gives Lyon ~65% win probability, Le Havre ~15-17%.",
+   "source_url": "https://www.forebet.com/en/football/matches/lyon-le-havre-2495937",
+   "source_name": "Forebet",
+   "published_at": null,
+   "supports": "home",
+   "reliability_note": null
+  },
+  {
+   "claim": "Sports Mole model probabilities: Lyon 63.01%, Draw 21.04%, Le Havre 15.95%; most likely scorelines 1-0 (11.27%), 2-0 (10.73%), 2-1 (9.92%); BTTS ~51%.",
+   "source_url": "https://www.sportsmole.co.uk/football/ligue-1/lyon-vs-le-havre_game_256285.html",
+   "source_name": "Sports Mole",
+   "published_at": null,
+   "supports": "home",
+   "reliability_note": null
+  },
+  {
+   "claim": "Robinhood prediction market prices Lyon ~66c, Le Havre ~15c — market prices Lyon as clear but not overwhelming home favorite, consistent with bookmaker implied ~65%.",
+   "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/lyon-vs-le-havre-aug-29-2026",
+   "source_name": "Robinhood Prediction Markets",
+   "published_at": null,
+   "supports": null,
+   "reliability_note": null
+  },
+  {
+   "claim": "H2H last 6: Lyon 3W-2D-1L, last meeting Lyon won 1-0. Lyon unavailable/doubtful: Merah (ankle), Sulc (hamstring/knee), Bidstrup, possibly Maitland-Niles (adductor), Moreira (hamstring). Le Havre unavailable: Zagadou (knee), Nego (calf), Toure (knee), Ebonog (suspension); Mambimbi doubtful; CB Gautier Lloris sold to Brest in summer.",
+   "source_url": "https://www.fotmob.com/matches/le-havre-vs-lyon/354y61",
+   "source_name": "FotMob",
+   "published_at": null,
+   "supports": "home",
+   "reliability_note": null
+  },
+  {
+   "claim": "Le Havre away form: ~20% win rate, ~1.2 scored / ~2.17 conceded per away game, draw-heavy (2 of last 3 away fixtures drawn) — low-block draw script is live.",
+   "source_url": "https://footystats.org/france/as-monaco-fc-vs-le-havre-ac-h2h-stats",
+   "source_name": "FootyStats",
+   "published_at": null,
+   "supports": "draw",
+   "reliability_note": null
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "Early-season sample: only one Ligue 1 matchday played by both sides; form signals thin and partly inherited from qualifiers/pre-season.",
+  "Lyon eliminated from UCL qualifying by Fenerbahce on Aug 26 (1-2 home loss, agg 2-3) — short-term fatigue/deflation effect hard to quantify; official lineups for Aug 29 unavailable at research time.",
+  "Injury lists partially conflicting across sources (Sulc listed both injured and in a predicted XI); exact availability of Merah, Sulc, Bidstrup, Maitland-Niles, Moreira (Lyon) and Zagadou, Mambimbi, Nego, Toure, Ebonog (Le Havre) not fully confirmed.",
+  "No direct Polymarket order-book read; market-consistency check triangulated from Robinhood prediction-market pricing (LYO ~66c / HAC ~15c) and bookmaker/model consensus (~63-65% home win).",
+  "Kickoff time per envelope (18:45 UTC); some sources list 19:45/20:45 local — no resolution-rule impact."
+ ],
+ "contrary_case": "The case against a Lyon win (draw or Le Havre upset, combined ~40%): (1) Lyon were beaten 1-2 at Groupama by Fenerbahce on Aug 26 — a home defeat with a 3-day turnaround, meaning fatigue, possible rotation, and a psychological blow from UCL elimination; their MD1 win at Toulouse also came against the run of play (xG 0.67 vs 2.59), so the 2-0 opener flattered them. (2) Le Havre are draw-prone on the road (2 of last 3 away drawn) and sit deep; their 0-1 loss to Monaco was a one-goal game decided by an early set-piece with 49% possession — a low-block 0-0/1-1 script is live (model draw ~21%). (3) Lyon's injury list (Merah, Sulc, Bidstrup, Maitland-Niles, Moreira) thins attacking depth exactly when rotation is needed. A draw is the most plausible contrary outcome; a Le Havre win would most likely require a rotated, fatigued Lyon side plus an efficient away counter/set-piece goal.",
+ "summary": "Ligue 1 Round 2 at Groupama Stadium. Lyon opened with a 2-0 win at Toulouse (bench goals from Nartey/Fofana) and lead the H2H 3W-2D-1L; Le Havre lost 0-1 at home to Monaco and are winless in 21 of their last 25 league games with a weak attack (0.60 xG on MD1). Material fact: Lyon were eliminated from UCL qualifying on Aug 26, losing 1-2 at home to Fenerbahce (agg 2-3) three days before this fixture — a fatigue/morale headwind, partially offset by removal of European distraction. Market and models align (Lyon ~63-66%, draw ~19-21%, Le Havre ~15-16%); market_consistency=aligned, no vetoes. Ranking: home > draw > away, confidence medium, trimmed from a naive ~0.62-0.65 home read to reflect the Fenerbahce defeat and Lyon's MD1 xG deficit. Research only — no trading or config authority exercised.",
+ "id": "daily-20260828T000518Z-m025",
+ "case_id": "daily-20260828T000518Z-m025",
+ "cutoff_at": "2026-08-28T01:12:00+00:00",
+ "phase": "T24",
+ "created_at": "2026-08-28T01:14:11.217070Z",
+ "case_hash": "sha256:292f7948e79dda05",
+ "template_version": "1",
+ "status": "PENDING"
+}

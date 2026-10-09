@@ -1,0 +1,46 @@
+{
+  "query": "Espanyol away matches 2026-27 La Liga results",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1004,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"370e85adca65f608\">>>\nSource: Web Search\n---\nEspanyol Fixtures & Results 2026/2027 Season | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"370e85adca65f608\">>>",
+      "url": "https://www.goal.com/en-us/team/espanyol/fixtures-results/c8llrezkm3b3op4afrou6b487",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c13e404e20aa16de\">>>\nSource: Web Search\n---\nView all Espanyol match fixtures &amp; results from the 2026/2027 season, including dates and kick off times with GOAL.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c13e404e20aa16de\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b40de1c5ca2aba94\">>>\nSource: Web Search\n---\nEspanyol Schedule & Fixtures - 2026-27 La Liga Matches - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b40de1c5ca2aba94\">>>",
+      "url": "https://www.nytimes.com/athletic/football/team/espanyol/schedule/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c481491c876fae1\">>>\nSource: Web Search\n---\nEspanyol · 11th in La Liga Primera Division · SKIP ADVERTISEMENT · Advertisement · Stories · Dermot Corrigan28 · Dermot Corrigan63 · Oliver Kay272 · Paul Tenorio130 · Guillermo Rai7 · Dermot Corrigan32 · Colin Millar96 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c481491c876fae1\">>>",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9b9ce2ce73cba954\">>>\nSource: Web Search\n---\nLaLiga 2026/2027 table, fixtures, live scores & results - Spain | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9b9ce2ce73cba954\">>>",
+      "url": "https://www.soccerway.com/spain/laliga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"11cb3be5ae25f570\">>>\nSource: Web Search\n---\nRayo Vallecano - Athletic Bilbao, Alaves - Atletico Madrid, Barcelona - Getafe, Real Madrid - Villarreal, 11.10. Elche - Celta Vigo, Real Sociedad - Dep. A Coruna, Betis - Osasuna, Racing Santander - Valencia, 12.10. Levante - Sevilla, 16.10. Dep. A Coruna - Levante, 17.10. Espanyol - Atletico Madrid, Villarreal - Elche, Betis - Barcelona, Valencia - Athletic Bilbao\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"11cb3be5ae25f570\">>>",
+      "published": "July 19, 2026",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a0f092334d511528\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a0f092334d511528\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2288f19e1a68bb24\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2288f19e1a68bb24\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b8863c5f6e62374\">>>\nSource: Web Search\n---\nLaLiga 2026/2027 table, schedule & stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b8863c5f6e62374\">>>",
+      "url": "https://www.sofascore.com/football/tournament/spain/laliga/8",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f609e4e8cc562e8c\">>>\nSource: Web Search\n---\nLaLiga, also known as Campeonato Nacional de Liga de Primera División, LaLiga EA Sports, is a professional football league in Spain for men.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f609e4e8cc562e8c\">>>",
+      "published": "1 week ago",
+      "siteName": "www.sofascore.com"
+    }
+  ]
+}

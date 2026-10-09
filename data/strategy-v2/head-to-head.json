@@ -1,0 +1,218 @@
+{
+  "counterfactual": {
+    "n": 327,
+    "net_pnl": "1.10"
+  },
+  "generated_at": "2026-09-21T12:01:46.193169+00:00",
+  "paired_statistical_significance": {
+    "excluded_cohorts": 0,
+    "excluded_reasons": {},
+    "method": "paired-cohort aggregate bootstrap + swap permutation",
+    "n": 10,
+    "net_pnl_difference": {
+      "alpha": 0.05,
+      "ci_high": 141.6083425,
+      "ci_low": -79.9227025,
+      "p_value": 1.0,
+      "point_estimate": -0.5242,
+      "significant": false,
+      "verdict": "insufficient evidence"
+    },
+    "paired_cohorts": 10,
+    "roi_difference": {
+      "alpha": 0.05,
+      "ci_high": 2.78166169,
+      "ci_low": -1.38871868,
+      "p_value": 1.0,
+      "point_estimate": 0.13588257,
+      "significant": false,
+      "verdict": "insufficient evidence"
+    },
+    "seed": 20260901
+  },
+  "pairing": {
+    "baseline_definition": "football_1x2_bounded_loss/1.1.1",
+    "baseline_unpaired": 566,
+    "challenger_generation": "edge_sized_v2",
+    "challenger_unpaired": 11,
+    "key": [
+      "market_id",
+      "market_snapshot_id",
+      "research_lineage_id"
+    ],
+    "paired_cohorts": 10
+  },
+  "research_regime_segments": {
+    "A": {
+      "cohorts": {
+        "aligned": {
+          "brier_ai": "0.543240",
+          "brier_market": "0.525617",
+          "n": 55
+        },
+        "disagreement": {
+          "n": 0
+        }
+      },
+      "label": "regime A (legacy, pre feature-snapshot wiring) \u2014 archived, never rewritten",
+      "n": 55
+    },
+    "B": {
+      "boundary": "2026-09-12T07:15:00+00:00",
+      "cohorts": {
+        "aligned": {
+          "brier_ai": "0.518276",
+          "brier_market": "0.489486",
+          "n": 50
+        },
+        "disagreement": {
+          "brier_ai": "0.680100",
+          "brier_market": "0.843471",
+          "n": 4
+        }
+      },
+      "label": "regime B (feature-snapshot wiring, cohort counts restart from zero at the boundary)",
+      "n": 54
+    }
+  },
+  "v1_decision_only": {
+    "hit_rate": "0.909091",
+    "n": 11,
+    "note": "decision-only accuracy; never compared against v2 paper P&L (different caliber)"
+  },
+  "v1_paper": {
+    "execution_statuses": {
+      "paper_settled": 11
+    },
+    "hit_rate": "0.909091",
+    "hits": 10,
+    "max_drawdown": "7.62",
+    "n": 11,
+    "net_pnl": "15.65",
+    "roi": "0.186925"
+  },
+  "v2_paper": {
+    "execution_statuses": {
+      "paper_settled": 10
+    },
+    "hit_rate": "0.100000",
+    "hits": 1,
+    "max_drawdown": "30.04",
+    "n": 10,
+    "net_pnl": "15.13",
+    "roi": "0.322808"
+  },
+  "v2_promotion_report": {
+    "forecast_quality": {
+      "brier": "0.536811",
+      "log_loss": "0.914557"
+    },
+    "market_relative_skill": {
+      "brier_skill_score": "-0.030926",
+      "cohorts": {
+        "aligned": {
+          "brier_ai": "0.531352",
+          "brier_market": "0.508412",
+          "n": 105
+        },
+        "disagreement": {
+          "brier_ai": "0.680100",
+          "brier_market": "0.843471",
+          "n": 4
+        }
+      },
+      "edge_buckets": {
+        "0-0.05": {
+          "brier_ai": "0.558014",
+          "claimed_edge": "-0.067492",
+          "n": 84,
+          "realized_alpha": "-0.027612"
+        },
+        "0.05-0.1": {
+          "brier_ai": "0.867000",
+          "claimed_edge": "0.063881",
+          "n": 3,
+          "realized_alpha": "-0.086119"
+        },
+        "0.1-0.2": {
+          "brier_ai": "0.398133",
+          "claimed_edge": "0.123845",
+          "n": 21,
+          "realized_alpha": "0.000035"
+        },
+        "0.2+": {
+          "brier_ai": "0.677400",
+          "claimed_edge": "0.214422",
+          "n": 1,
+          "realized_alpha": "0.884422"
+        }
+      },
+      "log_loss_improvement": "-0.025523"
+    },
+    "maturity": {
+      "min_samples": 30,
+      "samples": 109,
+      "sufficient": true
+    },
+    "selected_trade_hit_rate": {
+      "definition": "selected_outcome == outcome",
+      "n": 109,
+      "rate": "0.495413"
+    },
+    "statistical_significance": {
+      "brier_improvement": {
+        "alpha": 0.05,
+        "ci_high": 0.01467523,
+        "ci_low": -0.04554621,
+        "n": 109,
+        "p_value": 0.29217078,
+        "point_estimate": -0.01610359,
+        "significant": false,
+        "verdict": "insufficient evidence"
+      },
+      "bss": {
+        "alpha": 0.05,
+        "ci_high": 0.02506963,
+        "ci_low": -0.09932088,
+        "note": "BSS ratio bootstrap; no separate p-value (CI-based decision)",
+        "point_estimate": -0.03092637,
+        "significant": false,
+        "verdict": "insufficient evidence"
+      },
+      "log_loss_improvement": {
+        "alpha": 0.05,
+        "ci_high": 0.02170715,
+        "ci_low": -0.07026892,
+        "n": 109,
+        "p_value": 0.2789721,
+        "point_estimate": -0.02552342,
+        "significant": false,
+        "verdict": "insufficient evidence"
+      },
+      "max_drawdown": {
+        "alpha": 0.05,
+        "assumption": "i.i.d. resampling of settled P&L; one-sided upper quantile around the observed path drawdown \u2014 NOT a two-sided confidence interval",
+        "method": "iid bootstrap upper bound",
+        "n": 21,
+        "n_boot": 1000,
+        "point_estimate": 37.95,
+        "upper_confidence_bound": 102.721
+      },
+      "method": "paired bootstrap + permutation",
+      "n": 109,
+      "seed": 20260901
+    },
+    "top1_forecast_accuracy": {
+      "definition": "_top(p) == outcome",
+      "n": 109,
+      "rate": "0.623853"
+    },
+    "trading_quality": {
+      "edge_realization": "-0.079781",
+      "max_drawdown": "37.95",
+      "n": 21,
+      "net_pnl": "20.53",
+      "roi": "0.177795"
+    }
+  }
+}

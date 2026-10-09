@@ -1,0 +1,45 @@
+{
+  "query": "Hoffenheim home record PreZero Arena 2026 Bundesliga wins draws losses",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1035,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a71d6ac4469b309\">>>\nSource: Web Search\n---\nHoffenheim statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a71d6ac4469b309\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/hoffenheim",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1b75eeea5529e0a1\">>>\nSource: Web Search\n---\nHoffenheim won <strong>52.94 %</strong> of their matches this season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1b75eeea5529e0a1\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"254606ffe6dcc0aa\">>>\nSource: Web Search\n---\nTSG Hoffenheim Results, Fixtures and Statistics in Germany Bundesliga 2025/2026 - SoccerPunter\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"254606ffe6dcc0aa\">>>",
+      "url": "https://www.soccerpunter.com/team/away/25646/2726/TSG-Hoffenheim-in-Germany-Bundesliga-2025-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"742ea9963ba3a3fb\">>>\nSource: Web Search\n---\n... TSG Hoffenheim have played a total of 17 matches in Germany Bundesliga. Their current statistics is <strong>8 win, 5 draw and 4 lose</strong>. TSG Hoffenheim did not win their last match in the competition.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"742ea9963ba3a3fb\">>>",
+      "siteName": "www.soccerpunter.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"78a2223ac5d4b313\">>>\nSource: Web Search\n---\nHoffenheim Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"78a2223ac5d4b313\">>>",
+      "url": "https://fbref.com/en/squads/033ea6b8/Hoffenheim-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8af7215dc770d6df\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Hoffenheim.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8af7215dc770d6df\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8a27e427fdb5633e\">>>\nSource: Web Search\n---\nHoffenheim stats, results, fixtures & transfers | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8a27e427fdb5633e\">>>",
+      "url": "https://www.soccerway.com/team/hoffenheim/hQAtP9Sl/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fba7da63285fb672\">>>\nSource: Web Search\n---\nSoccerway provides Hoffenheim stats, results, fixtures, transfers and live scores for free.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fba7da63285fb672\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bffc27b4530777fe\">>>\nSource: Web Search\n---\n#TSGSCF: Home winning streak and feared opponent » TSG Hoffenheim\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bffc27b4530777fe\">>>",
+      "url": "https://www.tsg-hoffenheim.de/en/news/overview/2026/02/tsgscf-home-winning-streak-and-feared-opponent",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5c34de05a51658f9\">>>\nSource: Web Search\n---\n... … TSG Hoffenheim have been waiting for years for a win against Freiburg? Hoffenheim have only won one of their last 13 Bundesliga matches against SC Freiburg <strong>(4 draws, 8 losses</strong>).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5c34de05a51658f9\">>>",
+      "published": "February 13, 2026",
+      "siteName": "www.tsg-hoffenheim.de"
+    }
+  ]
+}

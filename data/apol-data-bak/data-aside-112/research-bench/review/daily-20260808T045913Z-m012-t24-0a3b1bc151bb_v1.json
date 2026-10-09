@@ -1,0 +1,29 @@
+[
+ {
+  "case_id": "daily-20260808T045913Z-m012-t24-0a3b1bc151bb",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.6,
+    "material_evidence_ids": []
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "WATCH",
+    "confidence": 0.75,
+    "material_evidence_ids": []
+   }
+  ],
+  "reason": "low_confidence",
+  "human_decision": {
+   "label": "WATCH",
+   "decided_by": "longerian (delegated to AI with match-result hindsight, authorized 2026-08-27)",
+   "match": "Bahia vs Vasco (Brasileirão A, 2026-08-09)",
+   "actual_outcome": "draw",
+   "reason": "研究 home，实果 draw；judge 提出的双向风险（伤停 vs 杯赛状态）成真",
+   "entered_review_via": "双 WATCH 0.6/0.75",
+   "decided_at": "2026-08-27T08:38:12.046875+00:00"
+  }
+ }
+]

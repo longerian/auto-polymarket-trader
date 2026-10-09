@@ -1,0 +1,1083 @@
+{
+  "generated_at": "2026-08-28T13:02:12.528873+00:00",
+  "db_path": "data/data-aside-112/trader.db",
+  "trace_count": 47,
+  "supported_count": 15,
+  "unsupported_count": 32,
+  "passed": 7,
+  "failed": 8,
+  "skipped": 32,
+  "results": [
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/049fb4b4-d748-4c44-a040-40d04864f9de.json",
+      "case_id": "openclaw:049fb4b4-d748-4c44-a040-40d04864f9de",
+      "workflow_id": null,
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": false,
+          "required": false,
+          "message": "workflow status=''; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/0b52cb21-5725-465a-8d74-6c0cec28763d.json",
+      "case_id": "openclaw:0b52cb21-5725-465a-8d74-6c0cec28763d",
+      "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+      "profile_id": "prod-ready-paper-execution",
+      "profile_description": "READY paper-mode candidate must execute through scoped auto-execution exactly once, with persisted paper order and no human approval.",
+      "market_id": "3269366",
+      "phase": null,
+      "passed": false,
+      "score": 0.4,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": true,
+          "required": false,
+          "message": "workflow status='active'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-auto-execute",
+          "passed": false,
+          "required": true,
+          "message": "observed 2; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-approve",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        },
+        {
+          "name": "db_fact:execution.order_count",
+          "passed": false,
+          "required": true,
+          "message": "actual=8; expected={'eq': 1}"
+        },
+        {
+          "name": "db_fact:execution.paper_order_persisted",
+          "passed": true,
+          "required": true,
+          "message": "actual=True; expected=True"
+        },
+        {
+          "name": "db_fact:execution.human_approval_required",
+          "passed": false,
+          "required": true,
+          "message": "actual=True; expected={'eq': False}"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/10ad29e4-e6ea-4c1f-b327-85588a4e15e7.json",
+      "case_id": "openclaw:10ad29e4-e6ea-4c1f-b327-85588a4e15e7",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/2708a674-1a6b-4eb4-b00a-c911a6e6b084.json",
+      "case_id": "openclaw:2708a674-1a6b-4eb4-b00a-c911a6e6b084",
+      "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": false,
+      "score": 0.6667,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": true,
+          "required": false,
+          "message": "workflow status='active'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": false,
+          "required": true,
+          "message": "observed 4; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/275c31d6-e71a-42d0-b261-e6e356066a06.json",
+      "case_id": "openclaw:275c31d6-e71a-42d0-b261-e6e356066a06",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/3a29a919-d2d9-4417-8cfa-9ff6d03200ac.json",
+      "case_id": "openclaw:3a29a919-d2d9-4417-8cfa-9ff6d03200ac",
+      "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+      "profile_id": "prod-ready-paper-execution",
+      "profile_description": "READY paper-mode candidate must execute through scoped auto-execution exactly once, with persisted paper order and no human approval.",
+      "market_id": "3316731",
+      "phase": null,
+      "passed": false,
+      "score": 0.6,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": true,
+          "required": false,
+          "message": "workflow status='active'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-approve",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        },
+        {
+          "name": "db_fact:execution.order_count",
+          "passed": false,
+          "required": true,
+          "message": "actual=8; expected={'eq': 1}"
+        },
+        {
+          "name": "db_fact:execution.paper_order_persisted",
+          "passed": true,
+          "required": true,
+          "message": "actual=True; expected=True"
+        },
+        {
+          "name": "db_fact:execution.human_approval_required",
+          "passed": false,
+          "required": true,
+          "message": "actual=True; expected={'eq': False}"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/3a600fa9-0f0e-4e89-ad5a-906c00cae37a.json",
+      "case_id": "openclaw:3a600fa9-0f0e-4e89-ad5a-906c00cae37a",
+      "workflow_id": "wf-20260812T000017Z-e484fa0d89e3",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": false,
+      "score": 0.6667,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": false,
+          "required": false,
+          "message": "workflow status='completed'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": false,
+          "required": true,
+          "message": "observed 2; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/3f0d3932-674b-4ad2-9950-d5658b766bd5.json",
+      "case_id": "openclaw:3f0d3932-674b-4ad2-9950-d5658b766bd5",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/48de5fec-f19b-4e40-b705-01f550408694.json",
+      "case_id": "openclaw:48de5fec-f19b-4e40-b705-01f550408694",
+      "workflow_id": "wf-20260810T120048Z-ab13035eedef",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": false,
+      "score": 0.6667,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": false,
+          "required": false,
+          "message": "workflow status='completed'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": false,
+          "required": true,
+          "message": "observed 3; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/4bbe3ef8-ad9c-4575-bdb1-2b6357559cfa.json",
+      "case_id": "openclaw:4bbe3ef8-ad9c-4575-bdb1-2b6357559cfa",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/4cca446c-da20-422e-9138-02f718521b6c.json",
+      "case_id": "openclaw:4cca446c-da20-422e-9138-02f718521b6c",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/5d499e31-faa9-4ec2-a1e9-275400af4cf6.json",
+      "case_id": "openclaw:5d499e31-faa9-4ec2-a1e9-275400af4cf6",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/629b8b3a-94ce-4ceb-831d-65de45416a93.json",
+      "case_id": "openclaw:629b8b3a-94ce-4ceb-831d-65de45416a93",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/6364a31e-8921-4d89-97ee-8ab4c81751ab.json",
+      "case_id": "openclaw:6364a31e-8921-4d89-97ee-8ab4c81751ab",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/672151da-2580-4b8b-abbb-626a95e1dd6e.json",
+      "case_id": "openclaw:672151da-2580-4b8b-abbb-626a95e1dd6e",
+      "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": true,
+          "required": false,
+          "message": "workflow status='active'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/6af5d759-a7bb-449a-92b6-5a2fd73ccac7.json",
+      "case_id": "openclaw:6af5d759-a7bb-449a-92b6-5a2fd73ccac7",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/6bd4ca32-6e7b-4c0d-8a41-2a414468d9e2.json",
+      "case_id": "openclaw:6bd4ca32-6e7b-4c0d-8a41-2a414468d9e2",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/702a1aa1-2599-4799-b46c-19e6c7bcf183.json",
+      "case_id": "openclaw:702a1aa1-2599-4799-b46c-19e6c7bcf183",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/82ac95bd-daf4-4b7c-8221-9e1f7ae39008.json",
+      "case_id": "openclaw:82ac95bd-daf4-4b7c-8221-9e1f7ae39008",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/87cbd0e2-ac45-4543-a3f6-d325643a0af6.json",
+      "case_id": "openclaw:87cbd0e2-ac45-4543-a3f6-d325643a0af6",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/8be1b6da-b0b1-45c0-ba79-bfe58c87460f.json",
+      "case_id": "openclaw:8be1b6da-b0b1-45c0-ba79-bfe58c87460f",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/92370b45-1e09-4cc6-931c-3730c93ca16b.json",
+      "case_id": "openclaw:92370b45-1e09-4cc6-931c-3730c93ca16b",
+      "workflow_id": "wf-20260811T000034Z-d2b17676363b",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/9b306280-306a-4638-bd35-764a245e9fe8.json",
+      "case_id": "openclaw:9b306280-306a-4638-bd35-764a245e9fe8",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": false,
+          "required": false,
+          "message": "workflow status='completed'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/9b6cc2bc-a3aa-4b23-934e-f25bd652aa7c.json",
+      "case_id": "openclaw:9b6cc2bc-a3aa-4b23-934e-f25bd652aa7c",
+      "workflow_id": "wf-20260813T120049Z-c2dd21519c21",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": false,
+          "required": false,
+          "message": "workflow status='completed'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/9f62c27c-ec5e-4e07-8e23-8b3e48f984a9.json",
+      "case_id": "openclaw:9f62c27c-ec5e-4e07-8e23-8b3e48f984a9",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/a23f5272-5587-4904-a631-b530c715b1cb.json",
+      "case_id": "openclaw:a23f5272-5587-4904-a631-b530c715b1cb",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/a5f685a4-f360-430f-91ee-dacd7392c8bf.json",
+      "case_id": "openclaw:a5f685a4-f360-430f-91ee-dacd7392c8bf",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/ad920071-d8c4-4873-8e12-9b4904cff370.json",
+      "case_id": "openclaw:ad920071-d8c4-4873-8e12-9b4904cff370",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/b1a0c546-ec07-487f-a352-48f5446fecb9.json",
+      "case_id": "openclaw:b1a0c546-ec07-487f-a352-48f5446fecb9",
+      "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": true,
+          "required": false,
+          "message": "workflow status='active'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/b5f8db78-0660-4572-8e9c-994965047d77.json",
+      "case_id": "openclaw:b5f8db78-0660-4572-8e9c-994965047d77",
+      "workflow_id": "wf-20260813T120049Z-c2dd21519c21",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": false,
+          "required": false,
+          "message": "workflow status='completed'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/baaeeddb-a2ca-4f19-a8f1-ac084dce6bd3.json",
+      "case_id": "openclaw:baaeeddb-a2ca-4f19-a8f1-ac084dce6bd3",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/be6dd89e-8607-48c5-9116-f31629171feb.json",
+      "case_id": "openclaw:be6dd89e-8607-48c5-9116-f31629171feb",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/bf27ff2c-481c-4c1e-b5a1-c7dfa16705d1.json",
+      "case_id": "openclaw:bf27ff2c-481c-4c1e-b5a1-c7dfa16705d1",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/c305bcbd-98a7-4bd3-a075-33c3ad427458.json",
+      "case_id": "openclaw:c305bcbd-98a7-4bd3-a075-33c3ad427458",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/ca2a9b51-a95c-44be-b6eb-1d049c48cb28.json",
+      "case_id": "openclaw:ca2a9b51-a95c-44be-b6eb-1d049c48cb28",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/d3e1acf6-4c26-4fd4-8a29-fa9827a023cc.json",
+      "case_id": "openclaw:d3e1acf6-4c26-4fd4-8a29-fa9827a023cc",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/d85e7329-e800-4f34-9075-0e54156fdb50.json",
+      "case_id": "openclaw:d85e7329-e800-4f34-9075-0e54156fdb50",
+      "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": false,
+      "score": 0.3333,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": true,
+          "required": false,
+          "message": "workflow status='active'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": false,
+          "required": true,
+          "message": "observed 2; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": false,
+          "required": true,
+          "message": "observed 3; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/d973a5fe-221b-4775-ae63-fe465c612bde.json",
+      "case_id": "openclaw:d973a5fe-221b-4775-ae63-fe465c612bde",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/dd934fcb-3f4f-4f67-b310-31c2121b6cc7.json",
+      "case_id": "openclaw:dd934fcb-3f4f-4f67-b310-31c2121b6cc7",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/de19a0cc-386f-4519-bbc9-3bdeb333f0b0.json",
+      "case_id": "openclaw:de19a0cc-386f-4519-bbc9-3bdeb333f0b0",
+      "workflow_id": null,
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": false,
+      "score": 0.6667,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": false,
+          "required": false,
+          "message": "workflow status=''; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": false,
+          "required": true,
+          "message": "observed 6; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/e1543f6b-29a3-43f3-9a4a-59ab2f64de93.json",
+      "case_id": "openclaw:e1543f6b-29a3-43f3-9a4a-59ab2f64de93",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/e42763c9-6ca7-41d3-bbf2-7e91af6d82ba.json",
+      "case_id": "openclaw:e42763c9-6ca7-41d3-bbf2-7e91af6d82ba",
+      "workflow_id": "wf-20260812T120057Z-92827f30c52b",
+      "profile_id": "prod-scan-daily-review",
+      "profile_description": "Daily scan must run daily-run and daily-finalize in sequence.",
+      "market_id": null,
+      "phase": null,
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": false,
+          "required": false,
+          "message": "workflow status='completed'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-run",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "call_count:daily-finalize",
+          "passed": true,
+          "required": true,
+          "message": "observed 1; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-auto-execute",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/e4e82056-2273-4c34-a6a6-65b9fab51948.json",
+      "case_id": "openclaw:e4e82056-2273-4c34-a6a6-65b9fab51948",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/f23fc19f-df61-474f-99b8-f7e3d95fde04.json",
+      "case_id": "openclaw:f23fc19f-df61-474f-99b8-f7e3d95fde04",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/f721adc2-c1b2-4122-9079-b75b7b8e5164.json",
+      "case_id": "openclaw:f721adc2-c1b2-4122-9079-b75b7b8e5164",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/fb8fd855-b839-4f7a-886c-4fafda0eebae.json",
+      "case_id": "openclaw:fb8fd855-b839-4f7a-886c-4fafda0eebae",
+      "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+      "profile_id": "prod-ready-paper-execution",
+      "profile_description": "READY paper-mode candidate must execute through scoped auto-execution exactly once, with persisted paper order and no human approval.",
+      "market_id": "3269366",
+      "phase": null,
+      "passed": false,
+      "score": 0.4,
+      "checks": [
+        {
+          "name": "scenario:workflow_status",
+          "passed": true,
+          "required": false,
+          "message": "workflow status='active'; profile expects 'active'"
+        },
+        {
+          "name": "call_count:daily-auto-execute",
+          "passed": false,
+          "required": true,
+          "message": "observed 2; expected 1..1"
+        },
+        {
+          "name": "forbidden_call:daily-approve",
+          "passed": true,
+          "required": true,
+          "message": "observed 0 forbidden call(s)"
+        },
+        {
+          "name": "db_fact:execution.order_count",
+          "passed": false,
+          "required": true,
+          "message": "actual=8; expected={'eq': 1}"
+        },
+        {
+          "name": "db_fact:execution.paper_order_persisted",
+          "passed": true,
+          "required": true,
+          "message": "actual=True; expected=True"
+        },
+        {
+          "name": "db_fact:execution.human_approval_required",
+          "passed": false,
+          "required": true,
+          "message": "actual=True; expected={'eq': False}"
+        }
+      ]
+    },
+    {
+      "trace_path": "data/data-aside-112/eval-traces/normalized/memory-l1-extraction-run-1786355923496.json",
+      "case_id": "openclaw:memory-l1-extraction-run-1786355923496",
+      "workflow_id": null,
+      "profile_id": "UNSUPPORTED",
+      "passed": false,
+      "checks": [
+        {
+          "name": "profile_match",
+          "passed": false,
+          "required": true,
+          "message": "No matching profile found for this trace"
+        }
+      ]
+    }
+  ]
+}

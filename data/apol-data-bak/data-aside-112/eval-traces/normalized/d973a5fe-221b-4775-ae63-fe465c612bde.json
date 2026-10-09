@@ -1,0 +1,120 @@
+{
+  "case_id": "openclaw:d973a5fe-221b-4775-ae63-fe465c612bde",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la && echo \"---\" && ls data/reviews/ 2>/dev/null || ls reviews/ 2>/dev/null; echo \"---\"; ls memory/reviews/ 2>/dev/null; echo \"---\"; ls data/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -name \"AUTO_TUNING_RULES.md\" -not -path \"./.venv/*\" 2>/dev/null; echo \"---\"; ls memory/; echo \"---\"; ls data/research-bench/ 2>/dev/null; echo \"---\"; ls data/eval-traces/raw/ 2>/dev/null; echo \"---\"; ls data/eval-traces/normalized/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && head -60 memory/reviews/2026-08-10_daily.md"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/paper_settle.py --dry-run"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 << 'EOF'\nimport sqlite3\n\nconn = sqlite3.connect('data/trader.db')\ncursor = conn.cursor()\n\n# 基础统计\ncursor.execute(\"SELECT COUNT(*) as total, SUM(decision_hit) as hits FROM strategy_results\")\nrow = cursor.fetchone()\ntotal, hits = row[0], row[1] or 0\n\n# 去重比赛统计\ncursor.execute(\"\"\"\nSELECT COUNT(DISTINCT match_key) as matches, \n       COUNT(DISTINCT CASE WHEN decision_hit = 1 THEN match_key END) as hit_matches\nFROM strategy_results\n\"\"\")\nmatches, hit_matches = cursor.fetchone()\n\n# 按联赛统计（去重）\ncursor.execute(\"\"\"\nSELECT \n    CASE \n        WHEN league LIKE '%Brasileirão%' OR league LIKE '%Brazil%' THEN '巴甲'\n        WHEN league LIKE '%Champions League%' OR league LIKE '%UCL%' THEN '欧冠'\n        WHEN league LIKE '%K League%' OR league LIKE '%Korea%' THEN 'K联赛'\n        ELSE '其他'\n    END as league_cn,\n    COUNT(DISTINCT match_key) as total_matches,\n    COUNT(DISTINCT CASE WHEN decision_hit = 1 THEN match_key END) as hit_matches\nFROM strategy_results\nWHERE league IS NOT NULL\nGROUP BY league_cn\n\"\"\")\nleague_stats = cursor.fetchall()\n\n# 按日期统计\ncursor.execute(\"\"\"\nSELECT \n    DATE(resolved_at) as date,\n    COUNT(*) as total,\n    SUM(decision_hit) as hits\nFROM strategy_results\nWHERE resolved_at IS NOT NULL\nGROUP BY DATE(resolved_at)\nORDER BY date DESC\n\"\"\")\ndate_stats = cursor.fetchall()\n\nconn.close()\n\n# 输出结果\nprint(f\"TOTAL={total}, HITS={hits}, WIN_RATE={(hits/total*100):.1f}%\")\nprint(f\"MATCHES={matches}, HIT_MATCHES={hit_matches}, MATCH_WIN_RATE={(hit_matches/matches*100):.1f}%\")\nprint(\"\\n=== BY LEAGUE (deduped) ===\")\nfor leag, m_total, m_hit in league_stats:\n    win_pct = (m_hit/m_total*100) if m_total > 0 else 0\n    print(f\"{leag}: {m_hit}/{m_total} = {win_pct:.1f}%\")\nprint(\"\\n=== BY DATE ===\")\nfor date, total, hits in date_stats:\n    win_pct = (hits/total*100) if total > 0 else 0\n    print(f\"{date}: {hits}/{total} = {win_pct:.1f}%\")\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && sqlite3 data/trader.db \"PRAGMA table_info(strategy_results);\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 << 'EOF'\nimport sqlite3\n\nconn = sqlite3.connect('data/trader.db')\ncursor = conn.cursor()\n\n# 获取表结构\ncursor.execute(\"PRAGMA table_info(strategy_results)\")\ncolumns = cursor.fetchall()\nprint(\"=== COLUMNS ===\")\nfor col in columns:\n    print(f\"{col[1]} ({col[2]})\")\nprint()\n\n# 看前5行数据\ncursor.execute(\"SELECT * FROM strategy_results LIMIT 5\")\nrows = cursor.fetchall()\nprint(\"=== SAMPLE DATA ===\")\nfor row in rows:\n    print(row)\nprint()\n\n# 基础统计\ncursor.execute(\"SELECT COUNT(*) as total, SUM(decision_hit) as hits FROM strategy_results\")\nrow = cursor.fetchone()\ntotal, hits = row[0], row[1] or 0\nprint(f\"TOTAL={total}, HITS={hits}, WIN_RATE={(hits/total*100):.1f}%\")\n\n# 按日期统计\ncursor.execute(\"\"\"\nSELECT \n    datetime(resolved_at) as resolved_at,\n    COUNT(*) as total,\n    SUM(decision_hit) as hits\nFROM strategy_results\nWHERE resolved_at IS NOT NULL\nGROUP BY datetime(resolved_at)\nORDER BY resolved_at DESC\n\"\"\")\ndate_stats = cursor.fetchall()\nprint(\"\\n=== BY DATE (resolved_at) ===\")\nfor resolved_at, total, hits in date_stats:\n    win_pct = (hits/total*100) if total > 0 else 0\n    print(f\"{resolved_at}: {hits}/{total} = {win_pct:.1f}%\")\n\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 << 'EOF'\nimport sqlite3\nimport json\n\nconn = sqlite3.connect('data/trader.db')\ncursor = conn.cursor()\n\n# 查询今天（8/14）结算的比赛\ncursor.execute(\"\"\"\nSELECT \n    strategy_id,\n    market_id,\n    resolved_at,\n    winning_outcome,\n    decision_hit,\n    decision_return_per_share,\n    execution_status,\n    payload_json\nFROM strategy_results\nWHERE resolved_at LIKE '2026-08-14%'\nORDER BY resolved_at DESC\n\"\"\")\nrows = cursor.fetchall()\n\nprint(\"=== 8/14 SETTLED MATCHES ===\")\nfor row in rows:\n    strategy_id, market_id, resolved_at, winning_outcome, decision_hit, ret_per_share, exec_status, payload = row\n    payload_data = json.loads(payload) if payload else {}\n    print(f\"\\nStrategy: {strategy_id}\")\n    print(f\"Market ID: {market_id}\")\n    print(f\"Resolved: {resolved_at} UTC\")\n    print(f\"Winning Outcome: {winning_outcome}\")\n    print(f\"Decision Hit: {decision_hit}\")\n    print(f\"Return/share: {ret_per_share}\")\n    print(f\"Status: {exec_status}\")\n    print(f\"Payload keys: {list(payload_data.keys())}\")\n\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 << 'EOF'\nimport json\n\n# 查询 research files 中关于 market 3269363 的信息\nimport os\nimport re\n\n# 从 decisions 目录查找\ndecisions_dir = 'memory/decisions'\nif os.path.exists(decisions_dir):\n    for f in os.listdir(decisions_dir):\n        if f.endswith('.md'):\n            filepath = os.path.join(decisions_dir, f)\n            with open(filepath, 'r', encoding='utf-8') as file:\n                content = file.read()\n                if '3269363' in content:\n                    print(f\"\\n=== {filepath} ===\")\n                    # 提取比赛信息\n                    lines = content.split('\\n')\n                    for line in lines[:50]:  # 只看前50行\n                        if any(kw in line for kw in ['比赛', 'vs', '联赛', 'Market', '预测', '概率', '贝西克塔斯', '本菲卡', '哈茨']):\n                            print(line)\n\n# 从 db 查询是否有更多信息\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ncursor = conn.cursor()\ncursor.execute(\"SELECT DISTINCT market_id, winning_outcome FROM strategy_results WHERE market_id='3269363'\")\nprint(f\"\\nDB Market 3269363 info: {cursor.fetchall()}\")\nconn.close()\nEOF"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://api.polymarket.com/event/3269363"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find memory/decisions -name \"*.md\" -exec grep -l \"3269363\\|贝西克塔斯\\|Beşiktaş\\|赫拉德茨\\|Hradec\" {} \\;"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -lt memory/decisions/ | head -10"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "d973a5fe-221b-4775-ae63-fe465c612bde",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 26957,
+      "model_calls": 20,
+      "tool_calls": 20
+    }
+  }
+}

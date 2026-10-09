@@ -1,0 +1,13 @@
+{
+  "query": "Malaga CF Espanyol \"0-3-4\" \"2-1-4\" La Liga standings 19th 15th",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 847,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

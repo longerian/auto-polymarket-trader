@@ -1,0 +1,13 @@
+{
+  "query": "PSG vs Le Mans October 10 2026 prediction \"PSG 3-0\" OR \"PSG 2-0\" OR \"PSG 3-1\" score prediction",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 892,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

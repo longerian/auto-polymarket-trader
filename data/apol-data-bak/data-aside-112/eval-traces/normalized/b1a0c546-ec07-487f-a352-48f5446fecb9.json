@@ -1,0 +1,284 @@
+{
+  "case_id": "openclaw:b1a0c546-ec07-487f-a352-48f5446fecb9",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py health"
+      }
+    },
+    {
+      "name": "diagnostics",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py db-backup --dir backups --keep 14"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && head -80 AUTO_TUNING_RULES.md"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -name \"AUTO_TUNING_RULES.md\" -o -name \"lessons-learned.md\" 2>/dev/null | grep -v node_modules | head -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat memory/patterns/AUTO_TUNING_RULES.md"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat lessons-learned.md"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/candidates.md"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/research-brief.md 2>/dev/null | head -80 && echo \"---FILES---\" && ls runs/20260814T120042Z/research/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Colorado Rapids vs Sporting Kansas City August 15 2026 preview injury report lineup\" --topic news -n 8 2>&1 | head -120"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Colorado Rapids Sporting KC August 2026 form standings MLS Western Conference\" -n 6 2>&1 | head -90"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.squawka.com/us/news/mls/match-preview-colorado-rapids-vs-sporting-kc-08-15-26-mls"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.coloradorapids.com/news/preview-rapids-seek-fourth-consecutive-win-on-saturday-at-sporting-kc"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/extract.mjs \"https://www.squawka.com/us/news/mls/match-preview-colorado-rapids-vs-sporting-kc-08-15-26-mls\" 2>&1 | head -100"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"\\\"Sporting KC\\\" \\\"Colorado Rapids\\\" August 15 2026 venue Dick's Sporting Goods Park OR \\\"Children's Mercy\\\" matchday preview\" -n 6 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Atlante vs Toluca August 2026 Liga MX preview\" --topic news -n 8 2>&1 | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Atlante FC Apertura 2026 forma resultados sin ganar descenso Azteca\" -n 6 2>&1 | head -70"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Monterrey vs Juarez August 15 2026 Liga MX preview injury lineup\" --topic news -n 6 2>&1 | head -70"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '80,140p' runs/20260814T120042Z/research-brief.md && echo \"===CANDIDATES JSON===\" && python3 -c \"\nimport json\ndata = json.load(open('runs/20260814T120042Z/candidates.json'))\nitems = data if isinstance(data, list) else data.get('candidates', data)\nfor c in items:\n    if isinstance(c, dict) and c.get('key') in ('m001','m006','m012','m015','m016','m018'):\n        print(json.dumps(c, ensure_ascii=False))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\ndata = json.load(open('runs/20260814T120042Z/candidates.json'))\nprint(type(data))\ns = json.dumps(data, ensure_ascii=False)\nprint(s[:2000])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\ndata = json.load(open('runs/20260814T120042Z/candidates.json'))\nfor c in data['candidates']:\n    if c['candidate_key'] in ('m001','m006','m012','m015','m016','m018'):\n        print(c['candidate_key'], '|', c['market_id'], '|', c['event_id'], '|', c['question'], '|', c['kickoff_utc'], '|', c['kickoff_beijing'])\n        print('  asks:', c.get('home_ask'), c.get('draw_ask'), c.get('away_ask'))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"LAFC vs San Diego FC August 15 2026 preview injury\" --topic news -n 6 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"São Paulo x Coritiba agosto 2026 Brasileirão prévia desfalques\" --topic news -n 6 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"KI Klaksvik Lech Poznan Europa League August 2026 qualifier preview\" --topic news -n 6 2>&1 | head -55"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "edit",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && for f in runs/20260814T120042Z/research/*.json; do python3 -c \"import json; json.load(open('$f'))\" && echo \"OK $f\" || echo \"BAD $f\"; done"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | head -50"
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "20260814T120042Z"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/strategy-plan.md"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "sessions_list",
+      "arguments": {}
+    },
+    {
+      "name": "sessions_list",
+      "arguments": {}
+    },
+    {
+      "name": "sessions_send",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls ~/.openclaw/workspace/memory/polymarket/ 2>/dev/null && echo \"---\" && ls ~/Documents/auto-polymarket-trader/memory/ 2>/dev/null && echo \"---\" && find ~/Documents/auto-polymarket-trader -maxdepth 2 -name \"*decision*\" 2>/dev/null | head"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && tail -30 memory/decision-log.md && echo \"===TEMPLATE===\" && cat memory/DECISION_TEMPLATE.md 2>/dev/null | head -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cat ~/.openclaw/workspace/memory/polymarket/backup_memory.sh && echo \"===\" && ls ~/Documents/auto-polymarket-trader/memory/decisions/ 2>/dev/null | tail -5 && echo \"===\" && ls ~/.openclaw/workspace/memory/polymarket/decisions/ 2>/dev/null | tail -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "mkdir -p ~/.openclaw/workspace/memory/polymarket/decisions && cd ~/.openclaw/workspace/memory/polymarket/decisions\n\ncat > 2026-08-14_m001_ki-vs-lech-poznan.md << 'EOF'\n# KÍ vs KKS Lech Poznań (欧联杯资格赛)\n\n## 基本信息\n- **candidate_key**: m001\n- **开赛时间**: 北京时间 2026-08-15 02:00\n- **市场 ID**: 3269366\n- **策略**: daily-20260814T120042Z-m001-1_1_1-conservative\n\n## 市场数据（T-24 时刻）\n- **主胜价格**: 0.17 / **平局价格**: 0.23 / **客胜价格**: 0.62\n- **领先概率**: 0.62（客胜）| **领先差距**: 0.39 | **市场强度**: strong\n\n## 研究判断\n- **排名**: 客胜 > 平 > 主胜\n- **置信度**: medium\n- **市场一致性**: aligned\n- **信息源数量**: 4（365Scores/ESPN/FotMob/22Bet）\n- **信息质量评分**: B\n\n## 关键依据\n1. 首回合莱赫波兹南主场 1-0 胜，总比分领先\n2. 实力档次差距明显（波兰劲旅 vs 法罗群岛球队），欧战经验充足\n3. 莱赫近期欧冠资格赛客战 4-1 大胜 AGF，攻击力有保证\n\n## 风险因素\n- 莱赫主场曾 1-4 惨败 AGF，防线波动大\n- 法罗群岛远征+人工草皮，KÍ 主场设托尔斯港，平局可拖加时\n- 各来源开球时间记载不一致（8/13 vs 8/14），存在数据风险\n\n## T-2 计划\n- T-2 触发: 2026-08-14T16:00Z（北京时间 8/15 00:00）\nEOF\n\ncat > 2026-08-14_m006_atlante-vs-toluca.md << 'EOF'\n# Atlante FC vs Deportivo Toluca FC (墨西哥联赛)\n\n## 基本信息\n- **candidate_key**: m006\n- **开赛时间**: 北京时间 2026-08-16 07:00\n- **市场 ID**: 3291140\n- **策略**: daily-20260814T120042Z-m006-1_1_1-conservative\n\n## 市场数据（T-24 时刻）\n- **主胜价格**: 0.15 / **平局价格**: 0.21 / **客胜价格**: 0.66\n- **领先概率**: 0.66（客胜）| **领先差距**: 0.45 | **市场强度**: strong\n\n## 研究判断\n- **排名**: 客胜 > 平 > 主胜\n- **置信度**: medium\n- **市场一致性**: aligned（但量级分歧：Squawka 模型仅 39%）\n- **信息源数量**: 4（Squawka/ESPN/Wikipedia-ES/365Scores）\n- **信息质量评分**: B\n\n## 关键依据\n1. 托卢卡开局 3 战 2 胜 1 负积 6 分，攻击线多点开花（Vega/Díaz/Gallardo/López）\n2. 亚特兰特为12年重返甲级的升班马，主场借阿兹特克球场，赛季表现平平\n3. 双方无新增伤停\n\n## 风险因素\n- Squawka 模型 39% vs 市场 66%，量级分歧显著，或有溢价\n- Miguel Herrera 执教的升班马有战斗力，联赛已取胜一场\n\n## T-2 计划\n- T-2 触发: 2026-08-15T21:00Z（北京时间 8/16 05:00）\nEOF\n\ncat > 2026-08-14_m012_sao-paulo-vs-coritiba.md << 'EOF'\n# São Paulo FC vs Coritiba FBC (巴西甲级联赛)\n\n## 基本信息\n- **candidate_key**: m012\n- **开赛时间**: 北京时间 2026-08-16 08:00\n- **市场 ID**: 3316731\n- **策略**: daily-20260814T120042Z-m012-1_1_1-conservative\n\n## 市场数据（T-24 时刻）\n- **主胜价格**: 0.57 / **平局价格**: 0.26 / **客胜价格**: 0.19\n- **领先概率**: 0.57（主胜）| **领先差距**: 0.31 | **市场强度**: strong\n\n## 研究判断\n- **排名**: 主胜 > 平 > 客胜\n- **置信度**: medium\n- **市场一致性**: aligned\n- **信息源数量**: 2+（Trivela×2/内部复盘记录）\n- **信息质量评分**: B\n\n## 关键依据\n1. 圣保罗主场 MorumBIS，预计首发保留 Calleri/Luciano 主力锋线\n2. Coritiba 客战竞争力一般\n3. 市场 0.57 定价与实力差吻合\n\n## 风险因素\n- 圣保罗伤停名单长：Lucas Moura（跟腱）、Artur、Tolói、Enzo Díaz 均缺\n- 巴甲平局率约 33%（历史教训：帕尔梅拉斯 0-0、巴伊亚 0-0 两场翻车）\n- Coritiba 本赛季曾以 0.60 热门身份赢球，并非鱼腩\n\n## T-2 计划\n- T-2 触发: 2026-08-15T22:00Z（北京时间 8/16 06:00）\nEOF\n\ncat > 2026-08-14_m015_monterrey-vs-juarez.md << 'EOF'\n# CF Monterrey vs FC Juárez (墨西哥联赛)\n\n## 基本信息\n- **candidate_key**: m015\n- **开赛时间**: 北京时间 2026-08-16 09:10\n- **市场 ID**: 3291143\n- **策略**: daily-20260814T120042Z-m015-1_1_1-conservative\n\n## 市场数据（T-24 时刻）\n- **主胜价格**: 0.65 / **平局价格**: 0.21 / **客胜价格**: 0.17\n- **领先概率**: 0.65（主胜）| **领先差距**: 0.44 | **市场强度**: strong\n\n## 研究判断\n- **排名**: 主胜 > 平 > 客胜\n- **置信度**: medium\n- **市场一致性**: aligned（Squawka 模型 62% ≈ 市场 65%）\n- **信息源数量**: 3（FotMob/Squawka/ESPN）\n- **信息质量评分**: B+\n\n## 关键依据\n1. 蒙特雷开局 3 战 6 分，H2H 对华雷斯 9胜2平3负 压制\n2. Ocampos（4球5关键传球）领衔锋线，火力充足\n3. 华雷斯双 Romero 伤缺，中场受损\n\n## 风险因素\n- 蒙特雷主力门将 Andrada 停赛\n- 墨超平局率偏高，62-65% 区间并非安全区\n- 华雷斯近期战绩明细未完整收集\n\n## T-2 计划\n- T-2 触发: 2026-08-15T23:10Z（北京时间 8/16 07:10）\nEOF\n\ncat > 2026-08-14_m016_colorado-vs-sporting-kc.md << 'EOF'\n# Colorado Rapids vs Sporting Kansas City (美国职业大联盟)\n\n## 基本信息\n- **candidate_key**: m016\n- **开赛时间**: 北京时间 2026-08-16 09:30\n- **市场 ID**: 3304824\n- **策略**: daily-20260814T120042Z-m016-1_1_1-conservative\n\n## 市场数据（T-24 时刻）\n- **主胜价格**: 0.66 / **平局价格**: 0.20 / **客胜价格**: 0.15\n- **领先概率**: 0.66（主胜）| **领先差距**: 0.46 | **市场强度**: strong\n\n## 研究判断\n- **排名**: 主胜 > 平 > 客胜\n- **置信度**: medium\n- **市场一致性**: aligned（Squawka 模型 67% ≈ 市场 66%）\n- **信息源数量**: 5（SKC官网/Rapids官网/Squawka/365Scores/Wikipedia）\n- **信息质量评分**: A-（含双方俱乐部官方一手来源）\n\n## 关键依据\n1. 科罗拉多西部第3（少赛2场仅落后第2的SKC 2分），场均1.95分联盟前三，冲击四连胜\n2. SKC 近3轮2败：0-4 惨败 LAFC、2-3 负圣路易斯，防线被评 leaky defence\n3. Squawka AI 67% 主胜与市场高度一致\n\n## 风险因素\n- 科罗拉多 5 人伤停（含主力门将 Zack Steffen）\n- SKC 积分列西部第2，实力并非弱旅\n- MLS 波动性高\n\n## T-2 计划\n- T-2 触发: 2026-08-15T23:30Z（北京时间 8/16 07:30）\nEOF\n\ncat > 2026-08-14_m018_lafc-vs-san-diego.md << 'EOF'\n# Los Angeles FC vs Sa...[truncated]"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cat >> ~/.openclaw/workspace/memory/polymarket/decision-log.md << 'EOF'\n\n## 2026-08-14 20:00（📝纸盘模式）6小时扫描\n\n### 执行结果\n- **Run ID**: wf-20260814T120042Z-aeb29017669f / 20260814T120042Z\n- **扫描范围**: 48h\n- **候选比赛**: 23 场\n- **READY**: 6（m001 KÍ vs 莱赫波兹南、m006 亚特兰特 vs 托卢卡、m012 圣保罗 vs 科里蒂巴、m015 蒙特雷 vs 华雷斯、m016 科罗拉多 vs 堪萨斯城竞技、m018 洛杉矶FC vs 圣地亚哥FC）\n- **NO_TRADE**: 17（含 K联赛 3 场熔断拦截 m021-023；其余因研究缺失）\n- **研究**: 6 场（优先批 m016/m006/m015 + 补充 m001/m012/m018）\n- **Finalize**: 成功 recommendations=6\n- **T-2 Wake**: ⚠️ cron/sessions 工具在 isolated session 受限（restricted），无法直接唤醒主 session；T-2 调度请求已随报告发送 #polymarket，需主 session 或人工创建 6 个 T-2 任务（最早一场 8/15 00:00 北京触发！）\n\n### Sync/Settle/Reconcile\n- sync: 成功 open_orders=0 trades=42 positions=1 cash=$756.54 equity=$764.98\n- settle: checked=7 resolved=0 strategy_results=0\n- reconcile: checked=0 matched=0\n\n### 熔断检查\n- K联赛：熔断中（至 2026-08-20），m021-m023 全部 NO_TRADE ✅\n- 其他联赛正常\n\n### 健康状态\n- degraded（4 个开放诊断为 8/11 陈旧 T-2 遗留，比赛已结束，建议清理）\n\n### 备注\n- 6 场 READY 全部 strong 市场强度（领先概率 0.57-0.66，差距 0.31-0.46）\n- 全部 medium 置信度，无 high（伤停/数据缺口所致）\n- m001 开赛时间存在来源分歧（8/13 vs 8/14），以市场 kickoff_utc 2026-08-14T18:00Z 为准\nEOF\necho \"decision-log.md updated\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1 | tail -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && git pull --rebase 2>&1 | tail -5 && git push 2>&1 | tail -3"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "b1a0c546-ec07-487f-a352-48f5446fecb9",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 599983,
+      "model_calls": 47,
+      "tool_calls": 50
+    }
+  }
+}

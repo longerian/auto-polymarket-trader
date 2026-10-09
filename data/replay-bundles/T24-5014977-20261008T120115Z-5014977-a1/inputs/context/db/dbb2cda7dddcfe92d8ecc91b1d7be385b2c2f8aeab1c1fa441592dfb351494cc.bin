@@ -1,0 +1,13 @@
+{
+  "query": "\"Athletic Club\" \"Rayo Vallecano\" \"October 10\" 2026 team news predicted lineup",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 888,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

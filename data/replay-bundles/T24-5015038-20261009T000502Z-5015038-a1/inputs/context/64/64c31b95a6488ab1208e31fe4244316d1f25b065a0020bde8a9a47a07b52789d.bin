@@ -1,0 +1,46 @@
+{
+  "query": "Getafe 2026-27 La Liga position table points October",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1012,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"62a6e44af9921a29\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27 | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"62a6e44af9921a29\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"201f5087a59657a1\">>>\nSource: Web Search\n---\nDiscover the standing table of the LALIGA First Men&#x27;s Division. Find out the ranking of your favorite team this season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"201f5087a59657a1\">>>",
+      "published": "1 month ago",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5e9f8f9e60757904\">>>\nSource: Web Search\n---\nGetafe statistics, fixtures and results - La Liga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5e9f8f9e60757904\">>>",
+      "url": "https://sportstats365.com/football/la-liga/2025-2026/teams/getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"40e8ca0daf88b686\">>>\nSource: Web Search\n---\nHere you will find Getafe&#x27;s statistics from the La Liga 2025/2026 season. You can check Getafe&#x27;s position and points on the league table.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"40e8ca0daf88b686\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d2fd0639cf366f91\">>>\nSource: Web Search\n---\nGetafe | League Table | Spanish La Liga | 2026-2027 | Football Web Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d2fd0639cf366f91\">>>",
+      "url": "https://www.footballwebpages.co.uk/getafe/league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"854643cb8967272a\">>>\nSource: Web Search\n---\nLive Football Scores, League Tables, Form Guides, Attendances, Latest News and other stats from the Premier League, Football League and Non-League football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"854643cb8967272a\">>>",
+      "siteName": "www.footballwebpages.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"526ac3227186b33a\">>>\nSource: Web Search\n---\nGetafe Laliga Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"526ac3227186b33a\">>>",
+      "url": "https://www.foxsports.com/soccer/getafe-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b70debaddfc6fb8b\">>>\nSource: Web Search\n---\nGetafe Laliga standings, conference rankings, updated Getafe records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b70debaddfc6fb8b\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5cddb514769a7ba5\">>>\nSource: Web Search\n---\nLaLiga 2026/2027 table, fixtures, live scores & results - Spain | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5cddb514769a7ba5\">>>",
+      "url": "https://us.soccerway.com/spain/laliga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8a8226ffe68dbfec\">>>\nSource: Web Search\n---\n10/9 Malaga - Espanyol, <strong>10/10</strong> Rayo Vallecano - Athletic Bilbao, Alaves - Atlético Madrid, Barcelona - Getafe, Real Madrid - Villarreal, 10/11 Elche - Celta Vigo, Real Sociedad - Dep.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8a8226ffe68dbfec\">>>",
+      "published": "1 month ago",
+      "siteName": "us.soccerway.com"
+    }
+  ]
+}

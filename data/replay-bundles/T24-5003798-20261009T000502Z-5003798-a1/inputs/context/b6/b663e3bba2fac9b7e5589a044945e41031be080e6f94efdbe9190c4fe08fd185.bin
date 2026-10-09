@@ -1,0 +1,47 @@
+{
+  "query": "Inter Milan 4 wins 0 draws 0 losses Serie A 2026-27 13 goals 6 conceded",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1057,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"58ded1d275092574\">>>\nSource: Web Search\n---\nInter Milan Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"58ded1d275092574\">>>",
+      "url": "https://footystats.org/clubs/***-milano-470",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a5ed750da9991d7a\">>>\nSource: Web Search\n---\nSerie A team Inter Milan took a ... and 17.67 being off target. ... xG Against - <strong>Inter Milan concedes an average of 1.14 xGA every match, while coceding 1 actual goals</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a5ed750da9991d7a\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fe359a3516b21291\">>>\nSource: Web Search\n---\nInter Milano statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fe359a3516b21291\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/inter-milan",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f269518d366e0b9a\">>>\nSource: Web Search\n---\nHere you will find Inter Milano&#x27;s statistics from the Serie A 2025/2026 season. You can check Inter Milano&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes. We present the number of goals scored and conceded by the team, including matches ending with a clean sheet.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f269518d366e0b9a\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6502a84f76e7300\">>>\nSource: Web Search\n---\nInternazionale Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6502a84f76e7300\">>>",
+      "url": "https://fbref.com/en/squads/d609edc0/Internazionale-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aaabd5f980488602\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Internazionale.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aaabd5f980488602\">>>",
+      "published": "July 25, 2026",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d1fead29fd48106\">>>\nSource: Web Search\n---\nInternazionale Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d1fead29fd48106\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/110/internazionale",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2789624a4e6aded0\">>>\nSource: Web Search\n---\nVisit ESPN for Internazionale live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2789624a4e6aded0\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"32765ed4f376aa1c\">>>\nSource: Web Search\n---\nInter Milan (1st in Serie A): Fixtures, Squad & Results 2026 | GioScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"32765ed4f376aa1c\">>>",
+      "url": "https://gioscore.com/football/team/inter/2930",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"34744ec017cbafe5\">>>\nSource: Web Search\n---\nInter Milan previous match was against Manchester City, the match ended with result 1 - 1 (drew the match). <strong>In their last 6 matches, Inter Milan recorded 3 wins, 3 draws and 0 losses</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"34744ec017cbafe5\">>>",
+      "published": "July 29, 2026",
+      "siteName": "gioscore.com"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "case_id": "openclaw:ad920071-d8c4-4873-8e12-9b4904cff370",
+  "tool_calls": [
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Sabah FK vs Aarhus GF Champions League qualification August 2026 team news injuries lineup"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Sabah FK Aarhus GF UCL qualifier August 11 2026 lineup injuries"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "萨巴赫 奥胡斯 欧冠资格赛 2026 首发伤停"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --workflow wf-20260810T005207Z-d8eb6af633c1 --market 3226759 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {}
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260811T000034Z/candidates.md 2>&1 | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/candidates.md 2>&1 | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nwith open('runs/20260810T005207Z/candidates.json') as f:\n    data = json.load(f)\nfor c in data.get('candidates', []):\n    if 'sabah' in c.get('match','').lower() or 'aarhus' in c.get('match','').lower() or c.get('key')=='m003':\n        print(json.dumps(c, indent=2))\n        break\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nwith open('runs/20260810T005207Z/candidates.json') as f:\n    data = json.load(f)\nfor c in data.get('candidates', []):\n    print(c.get('key'), c.get('match',''), c.get('market_id',''))\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nwith open('runs/20260810T005207Z/candidates.json') as f:\n    data = json.load(f)\nfor c in data.get('candidates', []):\n    if c.get('market_id') == '3226759':\n        print(json.dumps(c, indent=2))\n        break\n\" 2>&1"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226759"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2/m003/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/research-brief.md 2>&1"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Aarhus GF AGF holdkort skader kamp Sabah Champions League august 2026"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Sabah FK Aarhus GF Champions League match preview August 11 2026 lineup news"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Sabah FK xəbər zədə çempionlar liqası Aarhus 2026 avqust"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.sportsmole.co.uk/football/aarhus/champions-league/preview/aarhus-vs-sabah-prediction-team-news-lineups_602362.html"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://ratingbet.com/predictions/sabah-vs-aarhus-prediction-team-news-lineups-expert-analysis-august-11-2026/"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.uefa.com/uefachampionsleague/match/2049112--sabah-vs-aarhus/"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Aarhus Sabah first leg result Champions League qualifier 2026"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "萨巴赫 奥胡斯 次回合 欧冠 预测 首发 2026年8月"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Sabah\" \"Aarhus\" second leg preview prediction August 11 2026 injuries team news"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Sabah FK vs Aarhus second leg August 11 2026 prediction preview"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Sabah Aarhus weather Baku August 11 forecast"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Aarhus GF AGF skader holdkort Sabah august 2026"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport os\nresearch_dir = 'runs/20260810T005207Z/t2/m003/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/research-t2'\nos.makedirs(research_dir, exist_ok=True)\nprint(research_dir)\n\" 2>&1"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226759"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find runs/20260810T005207Z/t2/m003 -type f 2>&1 | head -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2/m003/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/research/m003.template.json 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2/m003/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/candidates.json 2>&1 | python3 -c \"import json,sys; d=json.load(sys.stdin); print(json.dumps([c for c in d.get('candidates',[]) if c.get('market_id')=='3226759'], indent=2)[:500])\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find runs/20260810T005207Z/research -name \"m003*\" -type f 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nwith open('runs/20260810T005207Z/research/m003.json') as f:\n    d = json.load(f)\nprint(json.dumps(d, indent=2)[:2000])\n\" 2>&1"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226759"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn \"research.t2\\|research_t2\\|research-t2\" --include=\"*.py\" | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn \"research.*t2\\|t2.*research\\|research_dir\\|research_path\\|research-t2\" --include=\"*.py\" trader/ | head -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '820,860p' trader/operations.py 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n \"_research_inputs\" trader/operations.py | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '1792,1850p' trader/operations.py 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n \"research_dir\" trader/operations.py | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cp ~/Documents/auto-polymarket-trader/runs/20260810T005207Z/t2/m003/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/research-t2/m003.json ~/Documents/auto-polymarket-trader/runs/20260810T005207Z/t2/m003/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/research/m003.json 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls -la ~/Documents/auto-polymarket-trader/runs/20260810T005207Z/t2/m003/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/research/ 2>&1"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226759"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2/m003/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/attempts/c35890923cd1ea984473811eb8c4173fc7afb565fe7c03d37318a94f9053488b/strategy-plan.md 2>&1"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "ad920071-d8c4-4873-8e12-9b4904cff370",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 530733,
+      "model_calls": 48,
+      "tool_calls": 56
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "query": "Espanyol away matches 2026-27 La Liga \"2 wins\" \"4 losses\"",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 898,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

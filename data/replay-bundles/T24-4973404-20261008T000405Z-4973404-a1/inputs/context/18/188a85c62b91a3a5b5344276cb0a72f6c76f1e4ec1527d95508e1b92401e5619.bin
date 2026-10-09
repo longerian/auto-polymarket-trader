@@ -1,0 +1,13 @@
+{
+  "query": "Malaga CF Espanyol \"0 wins\" \"3 draws\" \"4 defeats\" \"2 wins\" \"1 draw\" \"4 defeats\"",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 900,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

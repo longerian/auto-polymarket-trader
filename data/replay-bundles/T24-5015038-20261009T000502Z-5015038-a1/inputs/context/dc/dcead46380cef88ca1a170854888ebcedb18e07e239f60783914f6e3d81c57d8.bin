@@ -1,0 +1,48 @@
+{
+  "query": "\"Barcelona\" \"Getafe\" \"October 10\" 2026 prediction preview team news",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 925,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b09d3283de105c4e\">>>\nSource: Web Search\n---\nBarcelona vs Getafe Prediction and Betting Tips | October 10th 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b09d3283de105c4e\">>>",
+      "url": "https://www.sportskeeda.com/football/barcelona-vs-getafe-prediction-betting-tips-october-10th-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4e36472c9a30726b\">>>\nSource: Web Search\n---\n<strong>Getafe are expected to use a compact low-block defensive structure to frustrate the mighty hosts, while aiming to exploit set-pieces and counterattacks to create goal-scoring chances</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4e36472c9a30726b\">>>",
+      "published": "13 hours ago",
+      "siteName": "www.sportskeeda.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a837a89cf56625cf\">>>\nSource: Web Search\n---\nBarcelona vs Getafe Prediction, Stats, H2H - 10 Oct 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a837a89cf56625cf\">>>",
+      "url": "https://www.forebet.com/en/football/matches/barcelona-getafe-2495242",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e1e07a49f97815b\">>>\nSource: Web Search\n---\n<strong>Camp Nou is the setting for Barcelona taking on Getafe in La Liga on October 10, 2026</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e1e07a49f97815b\">>>",
+      "siteName": "www.forebet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88f0774edcf78c55\">>>\nSource: Web Search\n---\nBarcelona vs Getafe prediction: teams form analysis, possible lineups on October 10, 2026 – Ratingbet.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88f0774edcf78c55\">>>",
+      "url": "https://ratingbet.com/predictions/barcelona-vs-getafe-prediction-teams-form-analysis-possible-lineups-on-october-10-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6651781759bb1623\">>>\nSource: Web Search\n---\nBarcelona and Getafe will face each other on October 10, 2026, in the 8th round of Spain&#x27;s La Liga. <strong>The champions are expected to do nothing less than win</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6651781759bb1623\">>>",
+      "published": "7 hours ago",
+      "siteName": "ratingbet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e9af303a53a134a9\">>>\nSource: Web Search\n---\nBarcelona vs Getafe Preview, prediction, team news, lineups | LaLiga 2026-27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e9af303a53a134a9\">>>",
+      "url": "https://khelnow.com/football/barcelona-vs-getafe-preview-laliga-202610",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"959efea31134fc42\">>>\nSource: Web Search\n---\nWith their current run of form, FC Barcelona can come up with another sharp performance. <strong>Being away from home will keep Getafe on edge</strong>. The Hansi Flick-led side are likely to come out on top and secure a win against Azulones.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"959efea31134fc42\">>>",
+      "published": "10 hours ago",
+      "siteName": "khelnow.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"03e637412be279e5\">>>\nSource: Web Search\n---\nRaphinha & De Jong: Barcelona’s injury updates ahead of Getafe match in LaLiga 2026-27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"03e637412be279e5\">>>",
+      "url": "https://khelnow.com/football/raphinha-frenkie-de-jong-injury-updates-barcelona-vs-getafe-202610",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0063ed8430d3290b\">>>\nSource: Web Search\n---\n<strong>De Jong is unlikely to play against Getafe as he is still regaining full match fitness</strong>. The match will take place on Saturday, October 10, 2026, at 5:30 PM IST.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0063ed8430d3290b\">>>",
+      "published": "6 hours ago",
+      "siteName": "khelnow.com"
+    }
+  ]
+}

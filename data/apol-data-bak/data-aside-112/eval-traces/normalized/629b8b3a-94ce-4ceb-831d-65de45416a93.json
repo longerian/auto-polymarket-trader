@@ -1,0 +1,302 @@
+{
+  "case_id": "openclaw:629b8b3a-94ce-4ceb-831d-65de45416a93",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && echo \"=== venv activated ===\" && echo \"--- lessons-learned.md ---\" && cat lessons-learned.md 2>/dev/null || echo \"(not found)\" && echo \"--- AUTO_TUNING_RULES.md ---\" && cat AUTO_TUNING_RULES.md 2>/dev/null || echo \"(not found)\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la memory/reviews/ 2>/dev/null && echo \"=== Recent reviews ===\" && for f in $(ls -t memory/reviews/*.md 2>/dev/null | head -3); do echo \"--- $f ---\"; cat \"$f\"; echo; done"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/paper_settle.py --dry-run 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && echo \"=== strategy_results 表 ===\" && sqlite3 data/trader.db \"SELECT * FROM strategy_results ORDER BY created_at DESC LIMIT 20;\" 2>&1 && echo \"=== 表结构 ===\" && sqlite3 data/trader.db \".schema strategy_results\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\ncur = conn.cursor()\n# schema\ncur.execute(\\\"SELECT sql FROM sqlite_master WHERE name='strategy_results'\\\")\nprint('=== SCHEMA ===')\nprint(cur.fetchone()[0])\nprint()\n# all rows\ncur.execute('SELECT * FROM strategy_results ORDER BY created_at DESC LIMIT 30')\nrows = cur.fetchall()\nprint(f'=== {len(rows)} rows ===')\nfor r in rows:\n    print(dict(r))\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\ncur = conn.cursor()\ncur.execute('SELECT * FROM strategy_results ORDER BY resolved_at DESC LIMIT 30')\nrows = cur.fetchall()\nprint(f'=== {len(rows)} strategy_results rows ===')\nfor r in rows:\n    print(dict(r))\nprint()\n# also check strategies table for context\ncur.execute('SELECT id, market_id, payload_json FROM strategies ORDER BY id DESC LIMIT 30')\nstrats = cur.fetchall()\nprint(f'=== {len(strats)} strategies ===')\nfor s in strats:\n    d = dict(s)\n    # parse payload for key info\n    import json\n    try:\n        p = json.loads(d['payload_json'])\n        print(f\\\"  {d['id']}: market={d['market_id']}, league={p.get('league','?')}, match={p.get('home_team','?')} vs {p.get('away_team','?')}, decision={p.get('decision','?')}, prob={p.get('probability','?')}\\\")\n    except:\n        print(f\\\"  {d['id']}: market={d['market_id']}\\\")\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\ncur = conn.cursor()\n\n# Get market details for all markets in strategy_results\ncur.execute('SELECT DISTINCT market_id FROM strategy_results')\nmarket_ids = [r['market_id'] for r in cur.fetchall()]\nprint('=== Markets in strategy_results ===')\nfor mid in market_ids:\n    cur.execute('SELECT * FROM markets WHERE market_id = ?', (mid,))\n    row = cur.fetchone()\n    if row:\n        d = dict(row)\n        print(f\\\"  market_id={d.get('market_id')}, question={d.get('question','?')}, slug={d.get('slug','?')}\\\")\n    else:\n        print(f'  market_id={mid} -> NOT FOUND in markets table')\n\n# Check for strategies without results (unsettled)\nprint()\nprint('=== Strategies WITHOUT results (potentially unsettled) ===')\ncur.execute('''\n    SELECT s.id, s.market_id, s.payload_json \n    FROM strategies s \n    LEFT JOIN strategy_results sr ON s.id = sr.strategy_id \n    WHERE sr.strategy_id IS NULL\n    ORDER BY s.id DESC\n''')\nunsettled = cur.fetchall()\nfor u in unsettled:\n    d = dict(u)\n    print(f\\\"  {d['id']}: market={d['market_id']}\\\")\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\ncur = conn.cursor()\n\n# Check markets table schema\ncur.execute(\\\"SELECT sql FROM sqlite_master WHERE name='markets'\\\")\nprint('=== markets schema ===')\nprint(cur.fetchone()[0])\n\n# Get market details\nfor mid in ['3130191','3130226','3130301','3176864','3176907','3176935','3176961','3176986','3177005','3226787','3226771','3269336','3226762']:\n    cur.execute('SELECT * FROM markets WHERE market_id = ?', (mid,))\n    row = cur.fetchone()\n    if row:\n        d = dict(row)\n        # print all columns\n        print(f\\\"  market_id={mid}:\\\")\n        for k,v in d.items():\n            val_str = str(v)[:200] if v else 'NULL'\n            print(f\\\"    {k}={val_str}\\\")\n        print()\n    else:\n        print(f'  market_id={mid} -> NOT FOUND')\n        print()\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Cruzeiro vs Mirassol Brasileirão Serie A August 9 2026 result score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Palmeiras vs Internacional Brasileirão Serie A August 9 2026 result score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Bahia vs Vasco da Gama Brasileirão Serie A August 9 2026 result score"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.espn.com/soccer/match/_/gameId/401841186/vasco-da-gama-bahia"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Flamengo Vitória Brasileirão August 9 2026 score result"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Palmeiras Internacional Brasileirão August 9 2026 score result"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Cruzeiro Mirassol Brasileirão August 9 2026 final score result"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Santos Paranaense Brasileirão August 9 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Cruzeiro 3-1 Mirassol August 9 2026 brasileirão"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Palmeiras Internacional 0-0 draw August 9 2026 brasileirão result"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Palmeiras\" \"Internacional\" \"0-0\" OR \"1-1\" OR \"2-2\" OR \"0-1\" OR \"1-0\" OR \"2-0\" OR \"0-2\" agosto 2026 brasileirão"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\ncur = conn.cursor()\n\n# Check K-league markets 3130191, 3130226, 3130301 - do they have any strategy_results?\nfor mid in ['3130191', '3130226', '3130301']:\n    cur.execute('SELECT * FROM strategy_results WHERE market_id = ?', (mid,))\n    rows = cur.fetchall()\n    print(f'market_id={mid}: {len(rows)} results')\n    for r in rows:\n        print(f'  {dict(r)}')\n\n# Also check total unique markets and strategy counts\nprint()\ncur.execute('''\n    SELECT \n        m.league,\n        m.title,\n        sr.market_id,\n        sr.winning_outcome,\n        sr.decision_hit,\n        sr.decision_return_per_share,\n        s.id as strategy_id\n    FROM strategy_results sr\n    JOIN markets m ON sr.market_id = m.market_id\n    LEFT JOIN strategies s ON sr.strategy_id = s.id\n    ORDER BY m.league, m.title\n''')\nrows = cur.fetchall()\nprint(f'=== {len(rows)} strategy_results with market info ===')\nfor r in rows:\n    d = dict(r)\n    print(f\\\"  [{d['league']}] {d['title']}: winner={d['winning_outcome']}, hit={d['decision_hit']}, ret={d['decision_return_per_share']}, strat={d['strategy_id'][:50]}...\\\")\n\nconn.close()\n\" 2>&1 | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n\n# Overall stats\ncur.execute('SELECT COUNT(*) as total, SUM(decision_hit) as hits FROM strategy_results')\ntotal, hits = cur.fetchone()\nprint(f'总体: {total} 策略结果, {hits} 命中, 胜率 {hits/total*100:.1f}%')\n\n# By unique market (deduplicate)\ncur.execute('''\n    SELECT market_id, \n           MAX(decision_hit) as hit,\n           MAX(CASE WHEN execution_status != 'not_executed' THEN 1 ELSE 0 END) as executed\n    FROM strategy_results \n    GROUP BY market_id\n''')\nmarkets = cur.fetchall()\nunique_total = len(markets)\nunique_hits = sum(1 for m in markets if m[1] == 1)\nprint(f'按比赛去重: {unique_total} 场比赛, {unique_hits} 命中, 胜率 {unique_hits/unique_total*100:.1f}%')\n\n# By league\ncur.execute('''\n    SELECT m.league,\n           COUNT(DISTINCT sr.market_id) as matches,\n           SUM(CASE WHEN MAX(sr.decision_hit) OVER (PARTITION BY sr.market_id) = 1 THEN 1 ELSE 0 END) as hits\n    FROM strategy_results sr\n    JOIN markets m ON sr.market_id = m.market_id\n    GROUP BY m.league\n''')\nprint()\nprint('按联赛（去重）:')\nfor league, matches, hits in cur.execute('''\n    SELECT m.league, COUNT(DISTINCT sr.market_id) as matches\n    FROM strategy_results sr\n    JOIN markets m ON sr.market_id = m.market_id\n    GROUP BY m.league\n'''):\n    # get hits per league\n    cur.execute('''\n        SELECT COUNT(*) FROM (\n            SELECT market_id, MAX(decision_hit) as hit\n            FROM strategy_results sr\n            JOIN markets m ON sr.market_id = m.market_id\n            WHERE m.league = ?\n            GROUP BY market_id\n        ) WHERE hit = 1\n    ''', (league,))\n    league_hits = cur.fetchone()[0]\n    print(f'  {league}: {matches} 场, {league_hits} 命中, 胜率 {league_hits/matches*100:.1f}%')\n\n# Execution stats\ncur.execute('SELECT execution_status, COUNT(*) FROM strategy_results GROUP BY execution_status')\nprint()\nprint('执行状态:')\nfor status, count in cur.fetchall():\n    print(f'  {status}: {count}')\n\n# Today new settlements (resolved on 2026-08-10)\ncur.execute('''\n    SELECT COUNT(*) FROM strategy_results \n    WHERE resolved_at LIKE '2026-08-10%'\n''')\ntoday_count = cur.fetchone()[0]\nprint(f'\\\\n2026-08-10 新增结算: {today_count} 策略结果')\n\n# Unique matches today\ncur.execute('''\n    SELECT COUNT(DISTINCT market_id) FROM strategy_results \n    WHERE resolved_at LIKE '2026-08-10%'\n''')\ntoday_matches = cur.fetchone()[0]\nprint(f'2026-08-10 新增结算比赛: {today_matches} 场')\n\n# Per match summary today\ncur.execute('''\n    SELECT m.title, m.league, sr.winning_outcome, MAX(sr.decision_hit) as hit, \n           sr.decision_return_per_share, sr.market_id,\n           MIN(sr.resolved_at) as resolved_at\n    FROM strategy_results sr\n    JOIN markets m ON sr.market_id = m.market_id\n    WHERE sr.resolved_at LIKE '2026-08-10%'\n    GROUP BY sr.market_id\n''')\nprint('\\\\n今日结算比赛详情:')\nfor title, league, winner, hit, ret, mid, resolved in cur.fetchall():\n    status = '✅' if hit else '❌'\n    print(f'  [{league}] {title}: winner={winner}, hit={status}, return/share={ret}, resolved={resolved}Z')\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n\n# By league (unique matches)\nfor league in ['kor', 'bra']:\n    cur.execute('''\n        SELECT market_id FROM strategy_results sr\n        JOIN markets m ON sr.market_id = m.market_id\n        WHERE m.league = ?\n        GROUP BY market_id\n    ''', (league,))\n    mids = [r[0] for r in cur.fetchall()]\n    hits = 0\n    for mid in mids:\n        cur.execute('SELECT MAX(decision_hit) FROM strategy_results WHERE market_id = ?', (mid,))\n        if cur.fetchone()[0] == 1:\n            hits += 1\n    print(f'{league}: {len(mids)} 场, {hits} 命中, 胜率 {hits/len(mids)*100:.1f}%')\n\n# Today new settlements per match\ncur.execute('''\n    SELECT DISTINCT sr.market_id, m.title, m.league, sr.winning_outcome, \n           (SELECT MAX(decision_hit) FROM strategy_results WHERE market_id = sr.market_id) as hit,\n           sr.decision_return_per_share, MIN(sr.resolved_at) as resolved_at\n    FROM strategy_results sr\n    JOIN markets m ON sr.market_id = m.market_id\n    WHERE sr.resolved_at LIKE '2026-08-10%'\n    GROUP BY sr.market_id\n''')\nprint()\nprint('今日(8/10)新增结算比赛:')\nfor mid, title, league, winner, hit, ret, resolved in cur.fetchall():\n    status = '✅' if hit else '❌'\n    print(f'  [{league}] {title}: winner={winner}, {status}, ret/share={ret}, resolved={resolved}')\n\n# Unsettled K-league markets (3130191, 3130226, 3130301) already have results, \n# so check if the 'no result' strategies are just duplicates\n# Check strategies without results for K-league\ncur.execute('''\n    SELECT s.id, s.market_id, m.title FROM strategies s\n    JOIN markets m ON s.market_id = m.market_id\n    LEFT JOIN strategy_results sr ON s.id = sr.strategy_id\n    WHERE sr.strategy_id IS NULL AND m.league = 'kor'\n''')\nprint()\nprint('K联赛未结算策略:')\nfor sid, mid, title in cur.fetchall():\n    print(f'  {sid} -> {title} (market {mid})')\n\n# Pending markets (UCL/UEL - tomorrow)\ncur.execute('''\n    SELECT s.id, s.market_id, m.title, m.league FROM strategies s\n    JOIN markets m ON s.market_id = m.market_id\n    LEFT JOIN strategy_results sr ON s.id = sr.strategy_id\n    WHERE sr.strategy_id IS NULL AND m.league IN ('ucl', 'uel')\n''')\nprint()\nprint('欧冠/欧联未结算策略（明日开赛）:')\nfor sid, mid, title, league in cur.fetchall():\n    print(f'  [{league}] {sid} -> {title}')\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n\n# By league (unique matches)\nfor league in ['kor', 'bra']:\n    cur.execute('''\n        SELECT sr.market_id FROM strategy_results sr\n        JOIN markets m ON sr.market_id = m.market_id\n        WHERE m.league = ?\n        GROUP BY sr.market_id\n    ''', (league,))\n    mids = [r[0] for r in cur.fetchall()]\n    hits = 0\n    for mid in mids:\n        cur.execute('SELECT MAX(decision_hit) FROM strategy_results WHERE market_id = ?', (mid,))\n        if cur.fetchone()[0] == 1:\n            hits += 1\n    print(f'{league}: {len(mids)} 场, {hits} 命中, 胜率 {hits/len(mids)*100:.1f}%')\n\n# Today new settlements per match\ncur.execute('''\n    SELECT DISTINCT sr.market_id, m.title, m.league, sr.winning_outcome,\n           sr.decision_return_per_share, MIN(sr.resolved_at) as resolved_at\n    FROM strategy_results sr\n    JOIN markets m ON sr.market_id = m.market_id\n    WHERE sr.resolved_at LIKE '2026-08-10%'\n    GROUP BY sr.market_id, m.title, m.league, sr.winning_outcome, sr.decision_return_per_share\n''')\nprint()\nrows = cur.fetchall()\nprint('今日(8/10)新增结算比赛:')\nfor mid, title, league, winner, ret, resolved in rows:\n    cur.execute('SELECT MAX(decision_hit) FROM strategy_results WHERE market_id = ?', (mid,))\n    hit = cur.fetchone()[0]\n    status = '✅' if hit else '❌'\n    print(f'  [{league}] {title}: winner={winner}, {status}, ret/share={ret}, resolved={resolved}')\n\n# K-league unsettled strategies\ncur.execute('''\n    SELECT s.id, s.market_id, m.title FROM strategies s\n    JOIN markets m ON s.market_id = m.market_id\n    LEFT JOIN strategy_results sr ON s.id = sr.strategy_id\n    WHERE sr.strategy_id IS NULL AND m.league = ?\n''', ('kor',))\nprint()\nprint('K联赛未结算策略:')\nfor sid, mid, title in cur.fetchall():\n    print(f'  {sid} -> {title}')\n\n# UCL/UEL pending\ncur.execute('''\n    SELECT s.id, s.market_id, m.title, m.league FROM strategies s\n    JOIN markets m ON s.market_id = m.market_id\n    LEFT JOIN strategy_results sr ON s.id = sr.strategy_id\n    WHERE sr.strategy_id IS NULL AND m.league IN ('ucl', 'uel')\n''')\nprint()\nprint('欧冠/欧联未结算策略（明日开赛）:')\nfor sid, mid, title, league in cur.fetchall():\n    print(f'  [{league}] {sid} -> {title}')\n\nconn.close()\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/run_continuous_eval.py --db data/trader.db --limit 20 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && echo \"=== Raw traces ===\" && ls -la data/eval-traces/raw/*.jsonl 2>/dev/null && echo \"=== Normalized traces ===\" && ls -la data/eval-traces/normalized/*.json 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && for f in data/eval-traces/raw/*.jsonl; do\n  base=$(basename \"$f\" .jsonl)\n  if [ ! -f \"data/eval-traces/normalized/${base}.json\" ]; then\n    echo \"Normalizing $base...\"\n    if [ \"$base\" = \"memory-l1-extraction-run-1786355923496\" ]; then\n      echo \"  SKIP (fixture/smoke trace)\"\n    else\n      python scripts/normalize_openclaw_trace.py \"$f\" --output \"data/eval-traces/normalized/${base}.json\" 2>&1\n    fi\n  else\n    echo \"SKIP $base (already normalized)\"\n  fi\ndone"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/run_production_trajectory.py --db data/trader.db 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && echo \"=== research-bench ===\" && ls -la data/research-bench/ 2>/dev/null && echo \"=== judges ===\" && ls -la data/research-bench/judges/ 2>/dev/null && echo \"=== silver ===\" && ls -la data/research-bench/silver/ 2>/dev/null && echo \"=== review ===\" && ls -la data/research-bench/review/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && echo \"=== research-bench cases ===\" && find data/research-bench -name \"*.json\" -not -path \"*/judges/*\" -not -path \"*/silver/*\" -not -path \"*/review/*\" 2>/dev/null && echo \"=== review content ===\" && cat data/research-bench/review/daily-20260810T005207Z-m002-t24-be0348e29da4_1786360792.json 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && echo \"=== judges A ===\" && cat data/research-bench/judges/daily-20260810T005207Z-m002-t24-be0348e29da4_judge-a_1786360792.json && echo && echo \"=== judges B ===\" && cat data/research-bench/judges/daily-20260810T005207Z-m002-t24-be0348e29da4_judge-b_1786360792.json"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat data/eval-reports/production-latest.json 2>/dev/null | head -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat data/eval-reports/trajectory-latest.json 2>/dev/null | python3 -m json.tool 2>/dev/null | head -50"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/memory/polymarket && ls -la reviews/ 2>/dev/null && echo \"=== check if backup target is correct ===\" && cat backup_memory.sh"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cp ~/Documents/auto-polymarket-trader/memory/reviews/2026-08-10_bra-*.md ~/.openclaw/workspace/memory/polymarket/reviews/ && ls -la ~/.openclaw/workspace/memory/polymarket/reviews/"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls -la ~/Documents/auto-polymarket-trader/memory/reviews/ && echo \"---\" && ls -la ~/.openclaw/workspace/memory/polymarket/reviews/"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "# Re-write reviews directly to project memory AND workspace memory\ncd ~/Documents/auto-polymarket-trader\n\n# Restore from git first\ngit checkout memory/reviews/ 2>/dev/null\n\n# Check git log to see what happened\ngit log --oneline -3 2>/dev/null\necho \"---\"\ngit status memory/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "629b8b3a-94ce-4ceb-831d-65de45416a93",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 391265,
+      "model_calls": 42,
+      "tool_calls": 52
+    }
+  }
+}

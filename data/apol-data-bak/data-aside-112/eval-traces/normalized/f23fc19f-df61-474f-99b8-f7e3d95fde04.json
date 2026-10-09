@@ -1,0 +1,127 @@
+{
+  "case_id": "openclaw:f23fc19f-df61-474f-99b8-f7e3d95fde04",
+  "tool_calls": [
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Qairat FK vs Levski Sofia Champions League qualification August 2026 lineup injuries"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "凯拉特 vs 列夫斯基索菲亚 欧冠资格赛 2026年8月 伤停 首发"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat workflows/wf-20260810T005207Z-d8eb6af633c1.json 2>/dev/null || echo \"NO_WORKFLOW_FILE\""
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://temasport.com/majkon-e-na-linija-bez-iznenadi-v-grupata-na-levski-za-kajrat/"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls workflows/ 2>/dev/null && echo \"---\" && find . -name \"*wf-20260810*\" -o -name \"*d8eb6af6*\" 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la workflows/ 2>/dev/null; echo \"===\"; find . -maxdepth 3 -name \"*.json\" | head -20; echo \"===\"; python trader.py --help 2>&1 | head -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat runs/20260810T005207Z/strategy-plan.json 2>/dev/null | python -m json.tool 2>/dev/null | head -80"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {}
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --workflow wf-20260810T005207Z-d8eb6af633c1 --market 3226756 2>&1; echo \"EXIT:$?\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226756"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat runs/20260810T005207Z/t24-attempts/be0348e29da4b27d26bc83003a844a4bb76da97be818fcfae6dfa4a3d296abf5/strategy-plan.json 2>/dev/null | python -m json.tool 2>/dev/null | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls runs/20260810T005207Z/research/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat runs/20260810T005207Z/research/m001.json | python -m json.tool 2>/dev/null"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "f23fc19f-df61-474f-99b8-f7e3d95fde04",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 144792,
+      "model_calls": 17,
+      "tool_calls": 21
+    }
+  }
+}

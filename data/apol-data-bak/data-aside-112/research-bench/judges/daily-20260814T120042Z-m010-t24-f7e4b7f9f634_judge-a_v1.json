@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m010-t24-f7e4b7f9f634",
+  "label": "VETO",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-squawka",
+    "evidence-1-goal-com",
+    "evidence-2-the-mane-land",
+    "evidence-3-sportsgambler"
+  ],
+  "reasoning": "Net effect explicitly unquantifiable — cannot size either side; no-trade."
+}

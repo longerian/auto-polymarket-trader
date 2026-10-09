@@ -1,0 +1,29 @@
+[
+ {
+  "case_id": "daily-20260824T000451Z-m001-t2-1b340b2f8a1a",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "CLEAR",
+    "confidence": 0.7,
+    "material_evidence_ids": []
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "CLEAR",
+    "confidence": 0.7,
+    "material_evidence_ids": []
+   }
+  ],
+  "reason": "low_confidence",
+  "human_decision": {
+   "label": "CLEAR",
+   "decided_by": "longerian (delegated to AI with match-result hindsight, authorized 2026-08-27)",
+   "match": " (market 3545748, run 20260824T000451Z)",
+   "actual_outcome": "home",
+   "reason": "研究首选 home，实果 home 命中",
+   "entered_review_via": "low_confidence",
+   "decided_at": "2026-08-27T08:42:06.184806+00:00"
+  }
+ }
+]

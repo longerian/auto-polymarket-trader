@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260814T120042Z-m016-t2-2a69ac5712ed",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "reasoning": "Official data but Colorado 5 out incl. GK + thunderstorm variance; WATCH."
+}

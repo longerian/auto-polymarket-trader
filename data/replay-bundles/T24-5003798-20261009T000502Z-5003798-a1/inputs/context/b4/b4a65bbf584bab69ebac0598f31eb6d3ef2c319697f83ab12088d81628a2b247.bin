@@ -1,0 +1,47 @@
+{
+  "query": "Inter Milan Parma head to head record Serie A recent results",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1186,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"35d50716604228a3\">>>\nSource: Web Search\n---\nInter Milan vs Parma Head to Head History - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"35d50716604228a3\">>>",
+      "url": "https://m.aiscore.com/head-to-head/soccer-inter-milan-vs-parma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e91ef08b8c6ba336\">>>\nSource: Web Search\n---\nAmong them, <strong>Inter Milan won 20 games (Total Goals 60, PPG 1.7), Parma won 7 (Total Goals 35, PPG 1.0), and drew 9.</strong> Inter Milan vs Parma Past H2H Results, Asian Handicap Win%: 50.0%, Total Goals Over%: 33.3%. Last 5, Inter Milan won 4, Draw 1, Lose 0, 2.6 Goals per match, 1.8 Goals Conceded ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e91ef08b8c6ba336\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"66c51f5da9a63f1a\">>>\nSource: Web Search\n---\nInter vs Parma Timeline | Records & Stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"66c51f5da9a63f1a\">>>",
+      "url": "https://www.sportsdunia.com/football-analysis/inter-vs-parma-timeline",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b06216b4daf3a4a0\">>>\nSource: Web Search\n---\n... Currently, Inter leads the rivalry with 18 victories compared to 6 for their opponent. ... The most recent meeting was on May 3, 2026 in Serie A, where the result was <strong>Inter 2-0 Parma</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b06216b4daf3a4a0\">>>",
+      "published": "2 days ago",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d3fef1facb8872ad\">>>\nSource: Web Search\n---\nInter vs Parma Head to Head: Overall Stats, Records & Results\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d3fef1facb8872ad\">>>",
+      "url": "https://www.sportsdunia.com/football-analysis/inter-vs-parma-head-to-head-record-stats-results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8fa6f393a5e210d5\">>>\nSource: Web Search\n---\nIn Inter vs Parma head to head, Inter and Parma have met 31 times across all competitions. In these meetings, <strong>Inter recorded 18 wins (Total Goals: 20, PPG: 1.97), while Parma secured 6 wins (Total Goals: 11, PPG: 0.81).</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8fa6f393a5e210d5\">>>",
+      "published": "2 days ago",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8344860700908282\">>>\nSource: Web Search\n---\nInter Milan vs Parma Stats, H2H, xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8344860700908282\">>>",
+      "url": "https://footystats.org/italy/***-milano-vs-parma-calcio-1913-h2h-stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"de7b8e06f81a0c09\">>>\nSource: Web Search\n---\nOn 10th October 2026, Inter Milan and Parma go head to head in the Serie A. The last meeting ended with the following result : <strong>Inter Milan 1 - 1 Parma</strong>. These 2 teams have met 23 times in the last several seasons based on the data that we have ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"de7b8e06f81a0c09\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"99dc9856f0714a46\">>>\nSource: Web Search\n---\nInter Milan vs Parma H2H & Form - 10 Oct 2026 | Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"99dc9856f0714a46\">>>",
+      "url": "https://tips.gg/article/inter-milan-vs-parma-head-to-head-10-10-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"55d805fd5e28cf7e\">>>\nSource: Web Search\n---\nThat window – the most recent meetings on record rather than the clubs’ complete history, since the data archive does not extend any further back – has produced <strong>51 goals for Inter Milan against 30 for Parma</strong>, an average of 2.7 total goals ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"55d805fd5e28cf7e\">>>",
+      "published": "7 hours ago",
+      "siteName": "tips.gg"
+    }
+  ]
+}

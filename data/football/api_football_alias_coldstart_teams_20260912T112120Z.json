@@ -1,0 +1,120 @@
+{
+  "command": "teams",
+  "fixtures": [],
+  "generated_at": "2026-09-12T11:21:20.489311+00:00",
+  "instructions": "Review each entry; confirm by re-running scripts/api_football_alias_coldstart.py with --team-alias PROVIDER_TEAM_ID=CANONICAL_TEAM_ID (or --api-football-fixture PROVIDER_ID=CANONICAL_ID for fixtures). Manual confirmation stays authoritative.",
+  "teams": [
+    {
+      "candidates": [],
+      "competition_id": "esp.1",
+      "provider_name": "Espanyol",
+      "provider_team_id": "540",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "esp.1",
+      "provider_name": "Rayo Vallecano",
+      "provider_team_id": "728",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "fra.1",
+      "provider_name": "Stade Brestois 29",
+      "provider_team_id": "106",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "fra.1",
+      "provider_name": "Saint Etienne",
+      "provider_team_id": "1063",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "SC Freiburg",
+      "provider_team_id": "160",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "VfL Wolfsburg",
+      "provider_team_id": "161",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "Borussia Mönchengladbach",
+      "provider_team_id": "163",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "FSV Mainz 05",
+      "provider_team_id": "164",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "1899 Hoffenheim",
+      "provider_team_id": "167",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "Eintracht Frankfurt",
+      "provider_team_id": "169",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "FC Augsburg",
+      "provider_team_id": "170",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "VfL Bochum",
+      "provider_team_id": "176",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "1. FC Heidenheim",
+      "provider_team_id": "180",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "FC St. Pauli",
+      "provider_team_id": "186",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ger.1",
+      "provider_name": "SV Elversberg",
+      "provider_team_id": "1660",
+      "reason": "unmatched"
+    },
+    {
+      "candidates": [],
+      "competition_id": "ita.1",
+      "provider_name": "Hellas Verona",
+      "provider_team_id": "504",
+      "reason": "unmatched"
+    }
+  ]
+}

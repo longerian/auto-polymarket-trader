@@ -1,0 +1,47 @@
+{
+  "query": "Napoli vs Frosinone Serie A 2026-27 recent form last 5 matches",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1010,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b4d980c29db50d5\">>>\nSource: Web Search\n---\nNapoli v Frosinone live scores & match info | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b4d980c29db50d5\">>>",
+      "url": "https://www.soccerway.com/match/frosinone-pfo9H1Wp/napoli-69Dxbc61/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8f446cfe80ddeef0\">>>\nSource: Web Search\n---\nTheir last 5 matches show <strong>W-D-W-W-L</strong>, and they won their last league match 2:0 at home against Como. Napoli top scorer is Rasmus Hojlund with 2 goals, though he is not in the league top 10 scorers.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8f446cfe80ddeef0\">>>",
+      "published": "4 days ago",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c9a206a39c92cfb6\">>>\nSource: Web Search\n---\nNapoli vs Frosinone Preview, Lineups & Stats | Serie A\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c9a206a39c92cfb6\">>>",
+      "url": "https://www.oddscalendar.com/football/italy/serie-a/napoli-vs-frosinone/1550144",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b47e7449fc6a00fe\">>>\nSource: Web Search\n---\n<strong>Napoli: 3 wins, 1 draw and 1 loss</strong> from the last 5 completed matches (WWLDW), with 10 goals for and 3 against. Frosinone: 2 wins, 1 draw and 2 losses from the last 5 completed matches (LWLDW), with 4 goals for and 6 against.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b47e7449fc6a00fe\">>>",
+      "published": "Now",
+      "siteName": "www.oddscalendar.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed36844383aeb424\">>>\nSource: Web Search\n---\nNapoli vs Frosinone Prediction: 10.10.2026 Serie A | Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed36844383aeb424\">>>",
+      "url": "https://tips.gg/article/napoli-vs-frosinone-10-10-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51c7531c4c41b2ff\">>>\nSource: Web Search\n---\nHot stat: <strong>Napoli have fired 32 shots across their last five matches but scored just twice</strong>, a conversion rate barely above 6%. That is a strikingly poor return for a club of this size, and it feeds directly into how we read this match.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51c7531c4c41b2ff\">>>",
+      "published": "11 hours ago",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fdceb1a61ab328b6\">>>\nSource: Web Search\n---\nNapoli vs Frosinone - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fdceb1a61ab328b6\">>>",
+      "url": "https://www.fotmob.com/matches/napoli-vs-frosinone/38be9c",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e7229f5e3522ce26\">>>\nSource: Web Search\n---\nNapoli faces Frosinone at Stadio Diego Armando Maradona on <strong>Sat, Oct 10, 2026, 18:45 UTC</strong>. This match is part of the Serie A. You can check the recent head-to-head encounters, as well as full H2H record on this page to see how Napoli and Frosinone ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e7229f5e3522ce26\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7ba9589edcd79dca\">>>\nSource: Web Search\n---\nNapoli vs Frosinone Oct 10, 2026 Match Preview and Stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7ba9589edcd79dca\">>>",
+      "url": "https://www.footballcritic.com/serie-a-ssc-napoli-frosinone-calcio/preview/4315795",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7603cef2628735b4\">>>\nSource: Web Search\n---\nThe latest match statistics between Napoli and Frosinone ahead of their Serie A matchup on Oct 10, 2026, including games won and lost, goals scored and more\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7603cef2628735b4\">>>",
+      "siteName": "www.footballcritic.com"
+    }
+  ]
+}

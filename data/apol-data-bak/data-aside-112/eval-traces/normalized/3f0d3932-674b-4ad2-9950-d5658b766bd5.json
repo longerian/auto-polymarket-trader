@@ -1,0 +1,248 @@
+{
+  "case_id": "openclaw:3f0d3932-674b-4ad2-9950-d5658b766bd5",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la && echo \"---REVIEWS---\" && ls -t memory/reviews/ 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -name \"AUTO_TUNING_RULES.md\" -not -path \"./.venv/*\" 2>/dev/null; echo \"---\"; ls data/; echo \"---research-bench---\"; ls data/research-bench/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/paper_settle.py --dry-run 2>&1 | tail -50"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && sqlite3 data/trader.db \"SELECT id, market_slug, decision, decision_hit, executed, resolved_at FROM strategy_results ORDER BY resolved_at DESC LIMIT 10;\" && echo \"---unresolved---\" && sqlite3 data/trader.db \"SELECT id, market_slug, decision, executed FROM strategy_results WHERE resolved_at IS NULL OR decision_hit IS NULL;\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n# 表结构\ncur.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\")\nprint('tables:', [r[0] for r in cur.fetchall()])\ncur.execute('SELECT * FROM strategy_results ORDER BY rowid DESC LIMIT 5')\ncols = [d[0] for d in cur.description]\nprint('cols:', cols)\nfor r in cur.fetchall():\n    print(dict(zip(cols, r)))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\n# 8/13 13:00 UTC 以来新增的 strategy_results\ncur.execute(\\\"SELECT strategy_id, market_id, resolved_at, winning_outcome, decision_hit, decision_return_per_share, execution_status FROM strategy_results WHERE resolved_at > '2026-08-13T13:00:00Z' ORDER BY resolved_at, market_id\\\")\nrows = cur.fetchall()\nprint('=== 新增结算（8/13 21:00 北京时间以来）:', len(rows), '条 ===')\nmarkets = set()\nfor r in rows:\n    print(r[0][:60], '| mkt', r[1], '|', r[2], '| win:', r[3], '| hit:', r[4], '| ret:', r[5], '|', r[6])\n    markets.add(r[1])\nprint()\nfor m in markets:\n    cur.execute('SELECT id, slug, question, event_slug FROM markets WHERE id=?', (m,))\n    row = cur.fetchone()\n    if row:\n        print('market', m, ':', row[1], '|', row[2][:80])\n    else:\n        print('market', m, ': NOT FOUND in markets table')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\ncur.execute('PRAGMA table_info(markets)')\nprint('markets cols:', [d[1] for d in cur.fetchall()])\nmids = ['3269339','3269363','3269366','3304197','3316703','3303693','3304346','3304498','3291140','3304655','3304824','3304918','3316731','3291143','3305046']\nph = ','.join('?'*len(mids))\ncur.execute(f'SELECT * FROM markets WHERE CAST(market_id AS TEXT) IN ({ph}) OR market_id IN ({ph})', mids+mids)\ncols = [d[0] for d in cur.description]\nfor r in cur.fetchall():\n    d = dict(zip(cols, r))\n    # 打印关键字段\n    print({k: d.get(k) for k in list(d.keys())[:8]})\n    print('---')\n\""
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Beşiktaş Hradec Králové Europa League August 13 2026 result score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Hearts Benfica Europa League August 13 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "KI Klaksvik Lech Poznan Europa League August 14 2026 result"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "MLS results August 15 2026 Charlotte Columbus Orlando Cincinnati Nashville Miami Houston Galaxy"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Klaksvik\" \"Lech\" 2026 europa league third qualifying round result aggregate"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "MLS August 15 2026 results LAFC San Jose St Louis Colorado Sporting KC Salt Lake Minnesota scores"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.espn.com/soccer/scoreboard/_/date/20260815"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Charlotte\" \"Columbus Crew\" August 15 2026 score MLS recap"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "LAFC San Diego FC August 15 2026 result final score El Trafico"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Orlando City Cincinnati Real Salt Lake Minnesota Colorado Sporting KC August 15 2026 final scores recap"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Houston Dynamo LA Galaxy San Jose Earthquakes St Louis August 15 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Real Salt Lake\" Minnesota United \"Colorado\" \"Sporting Kansas City\" \"San Jose\" \"St. Louis\" MLS Saturday August 15 2026 results"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Atlético Paranaense Bragantino São Paulo Coritiba Campeonato Brasileiro 15 agosto 2026 resultado"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"São Paulo\" \"Coritiba\" empate OR \"1 a 1\" OR \"1-1\" OR \"2 a 2\" Brasileirão rodada 23 Morumbi"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "RSL Minnesota score Colorado Rapids Sporting KC recap San Jose Earthquakes St Louis City August 15"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Monterrey Juárez Atlante Toluca Liga MX jornada 15 agosto 2026 resultado"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Monterrey vs Juarez FC resultado final 15 agosto 2026"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Klaksvik Lech Poznan 1-1 OR 0-1 OR 1-0 OR 2-1 August 14 2026 second leg Faroe"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\ncur = conn.cursor()\ncur.execute('PRAGMA table_info(strategies)')\nprint('strategies cols:', [d[1] for d in cur.fetchall()])\nprint()\nmids = ['3269339','3269363','3269366','3304197','3316703','3303693','3304346','3304498','3291140','3304655','3304824','3304918','3316731','3291143','3305046']\nfor m in mids:\n    cur.execute('SELECT * FROM strategies WHERE CAST(market_id AS TEXT)=? ORDER BY rowid DESC LIMIT 1', (m,))\n    r = cur.fetchone()\n    if r:\n        cols = [d[0] for d in cur.description]\n        d = dict(zip(cols, r))\n        pj = d.get('payload_json') or ''\n        print(m, '|', {k:v for k,v in d.items() if k not in ('payload_json','rules') and v is not None})\n        print('   payload:', pj[:220])\n        print()\n\" 2>&1 | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/run_continuous_eval.py --db data/trader.db --limit 20 2>&1 | tail -30"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python -c \"\nimport json\nd = json.load(open('data/eval-reports/production-latest.json'))\nprint('generated_at:', d.get('generated_at'))\nprint('summary:', json.dumps(d.get('summary', {}), indent=1, ensure_ascii=False))\nfor w in d.get('workflow_evaluations', d.get('workflows', [])):\n    wf = w.get('workflow_id') or w.get('workflow')\n    checks = w.get('checks', [])\n    fails = [c for c in checks if not c.get('passed') and c.get('required', True)]\n    nonblock = [c for c in checks if not c.get('passed') and not c.get('required', True)]\n    status = 'PASS' if w.get('passed') else 'FAIL'\n    print(f\\\"{wf}: {status} | fails={len(fails)} nonblocking={len(nonblock)}\\\")\n    for c in fails:\n        print('   ❌', c.get('check'), c.get('fact') or '', '| actual:', c.get('actual'), 'expected:', c.get('expected'))\n    for c in nonblock:\n        print('   ⚠️', c.get('check'), c.get('fact') or '', '| actual:', c.get('actual'), 'expected:', c.get('expected'))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nd = json.load(open('data/eval-reports/production-latest.json'))\nprint('generated_at:', d.get('generated_at'))\nprint('summary:', json.dumps(d.get('summary', {}), indent=1, ensure_ascii=False))\nfor w in d.get('workflow_evaluations', d.get('workflows', [])):\n    wf = w.get('workflow_id') or w.get('workflow')\n    checks = w.get('checks', [])\n    fails = [c for c in checks if not c.get('passed') and c.get('required', True)]\n    nonblock = [c for c in checks if not c.get('passed') and not c.get('required', True)]\n    status = 'PASS' if w.get('passed') else 'FAIL'\n    print(f\\\"{wf}: {status} | fails={len(fails)} nonblocking={len(nonblock)}\\\")\n    for c in fails:\n        print('   ❌', c.get('check'), c.get('fact') or '', '| actual:', c.get('actual'), 'expected:', c.get('expected'))\n    for c in nonblock:\n        print('   ⚠️', c.get('check'), c.get('fact') or '', '| actual:', c.get('actual'), 'expected:', c.get('expected'))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nd = json.load(open('data/eval-reports/production-latest.json'))\nprint('top keys:', list(d.keys()))\nfor k,v in d.items():\n    if isinstance(v, list):\n        print(k, '-> list len', len(v))\n        if v: print('  sample keys:', list(v[0].keys()) if isinstance(v[0], dict) else v[0])\n    elif isinstance(v, dict):\n        print(k, '-> dict keys', list(v.keys())[:12])\n    else:\n        print(k, '=', v)\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nd = json.load(open('data/eval-reports/production-latest.json'))\nfor c in d['cases']:\n    if not c['passed']:\n        print('❌ FAIL:', c['case_id'], '| category:', c.get('category'), '| score:', c.get('score'))\n        for chk in c.get('checks', []):\n            if not chk.get('passed'):\n                print('   -', chk.get('name') or chk.get('check'), '|', chk.get('detail') or chk.get('reason') or json.dumps(chk, ensure_ascii=False)[:200])\nprint()\nprint('PASS cases:', [c['case_id'] for c in d['cases'] if c['passed']])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && for f in data/eval-traces/raw/*.jsonl; do base=$(basename \"$f\" .jsonl); if [ ! -f \"data/eval-traces/normalized/$base.json\" ]; then echo \"NEED: $base\"; fi; done && echo \"---existing normalized---\" && ls data/eval-traces/normalized/ | head -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/normalize_openclaw_trace.py data/eval-traces/raw/3f0d3932-674b-4ad2-9950-d5658b766bd5.jsonl --output data/eval-traces/normalized/3f0d3932-674b-4ad2-9950-d5658b766bd5.json 2>&1 | tail -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/run_production_trajectory.py --db data/trader.db 2>&1 | tail -15"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nd = json.load(open('data/eval-reports/trajectory-latest.json'))\nprint('keys:', list(d.keys()))\ns = d.get('summary', {})\nprint('summary:', json.dumps(s, ensure_ascii=False))\nfor r in d.get('results', []):\n    tid = r.get('trace_id') or r.get('id')\n    prof = r.get('profile')\n    passed = r.get('passed')\n    if r.get('supported', True) is False: continue\n    mark = '✅' if passed else '❌'\n    print(f\\\"{mark} {tid} | {prof} | {'PASS' if passed else 'FAIL'}\\\")\n    if not passed:\n        for c in (r.get('checks') or []):\n            if not c.get('passed'):\n                print('    -', c.get('name'), '|', c.get('message', ''))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nd = json.load(open('data/eval-reports/trajectory-latest.json'))\nprint('trace_count:', d['trace_count'], '| supported:', d['supported_count'], '| unsupported:', d['unsupported_count'])\nprint('passed:', d['passed'], '| failed:', d['failed'], '| skipped:', d['skipped'])\nprint()\n# 只列 supported 的\nfor r in d['results']:\n    tfile = r.get('trace_file') or r.get('trace') or '?'\n    prof = r.get('profile') or {}\n    pname = prof.get('name') if isinstance(prof, dict) else prof\n    sup = r.get('supported', True)\n    passed = r.get('passed')\n    if sup:\n        mark = '✅' if passed else '❌'\n        print(f\\\"{mark} {str(tfile)[:44]} | profile={pname} | {'PASS' if passed else 'FAIL'}\\\")\n        if not passed:\n            for c in (r.get('checks') or []):\n                if not c.get('passed'):\n                    print('     -', c.get('name'), '|', str(c.get('message',''))[:90])\n\""
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "3f0d3932-674b-4ad2-9950-d5658b766bd5",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 599692,
+      "model_calls": 31,
+      "tool_calls": 40
+    }
+  }
+}

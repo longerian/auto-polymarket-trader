@@ -1,0 +1,10 @@
+{
+  "case_id": "daily-20260815T120805Z-m002",
+  "label": "WATCH",
+  "confidence": 0.5,
+  "cited_evidence_ids": [
+    "evidence-0-f-tbolfantasy",
+    "evidence-1-asesor-as-fantasy"
+  ],
+  "reasoning": "J1 no league data, no odds captured, qualitative only; WATCH."
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260812T000017Z-m011",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-cloverdale-rode-preview",
+    "evidence-1-transfermarkt",
+    "evidence-2-betfred-insights"
+  ],
+  "reasoning": "Directionally coherent but thin sourcing, one low-authority outlet, no squad news; shallower than CLEAR requires; WATCH."
+}

@@ -1,0 +1,54 @@
+{
+ "case_id": "daily-20260821T000241Z-m024",
+ "market_id": "3451177",
+ "phase": "T24",
+ "created_at": "2026-08-21T00:09:08.198638Z",
+ "cutoff_at": "2026-08-21T00:25:00+00:00",
+ "case_hash": "sha256:494dd50c5f5e7a64",
+ "template_version": "1",
+ "status": "PENDING",
+ "research": {
+  "market_id": "3451177",
+  "researched_at": "2026-08-21T00:25:00Z",
+  "ranking": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+   {
+    "claim": "Inter Miami 2nd in Eastern Conference (39 pts, 11-3-6) vs Toronto 11th (21 pts, 4-7-9); Miami drew 2-2 at Philadelphia midweek with Messi scoring his 13th goal of the season; prediction leans Miami 3-1",
+    "source_url": "https://rg.org/news/soccer/mls-weekend-odds-picks-predictions-aug-22-23",
+    "source_name": "RG.org MLS weekend preview",
+    "published_at": "2026-08-20T00:00:00Z",
+    "supports": "home",
+    "reliability_note": "Odds/picks outlet with standings and form data"
+   },
+   {
+    "claim": "No fresh injury news from either camp; Miami expected to field Messi (12 goals, 43 chances created), Luis Suarez (10 goals) and German Berterame; Toronto's away record is poor and they are clear underdogs",
+    "source_url": "https://www.squawka.com/us/news/mls/match-preview-inter-miami-vs-toronto-fc-08-22-26-mls",
+    "source_name": "Squawka match preview",
+    "published_at": "2026-08-20T00:00:00Z",
+    "supports": "home",
+    "reliability_note": "Dedicated match preview aggregating club injury updates"
+   },
+   {
+    "claim": "The Lines preview: 'Herons too strong' at home vs Toronto, Miami clear favourites",
+    "source_url": "https://www.thelines.com/MLS/picks/inter-miami-vs-toronto-fc-prediction-odds-and-props-for-aug-22-herons-too-strong-at-nu-stadium",
+    "source_name": "The Lines",
+    "published_at": "2026-08-20T00:00:00Z",
+    "supports": "home",
+    "reliability_note": "Independent betting-analysis publisher"
+   }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+   "Midweek fixture congestion for Miami (played Philadelphia Wednesday) — rotation risk not fully quantified",
+   "Earlier reporting (worldsoccertalk) noted Messi status uncertainty for a prior match; current previews say no fresh injury news but confirmed lineup unavailable at T-24"
+  ],
+  "contrary_case": "Miami on short rest after midweek draw; Messi load management is always a risk in MLS home favourites; Toronto could sit deep and steal a point in a low-scoring game (draw 0.16 undervalues this scenario).",
+  "summary": "MLS regular season. Inter Miami (2nd East) host 11th-placed Toronto with no fresh injuries and Messi in form; market home 0.69/0.70 aligned with evidence. Miami's midweek congestion and MLS variance keep this at medium confidence."
+ }
+}

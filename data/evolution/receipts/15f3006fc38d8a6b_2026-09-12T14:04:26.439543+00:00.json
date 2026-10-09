@@ -1,0 +1,34 @@
+{
+  "base_strategy": {
+    "key": "football_1x2_bounded_loss",
+    "lifecycle": "live",
+    "version": "1.1.1"
+  },
+  "code_revision": "sha256:a014ab2821cfa01ef20dce775b7bcdfe1122f710d398f67bd0ba65231b2b573c",
+  "created_at": "2026-09-12T14:04:26.439543+00:00",
+  "fingerprint": "15f3006fc38d8a6b35597949ba6e679b336ca39969f143733f70f9e0346932ef",
+  "implementation_generation": "bounded_loss_market_consensus_v1_1",
+  "parameter_diff": {
+    "minimum_top_probability": {
+      "from": "0.42",
+      "to": "0.45"
+    }
+  },
+  "proposal_id": "evo-20260912-001",
+  "resolved_parameters": {
+    "max_loss_fraction": "0.20",
+    "minimum_evidence_sources": "2",
+    "minimum_top_gap": "0.10",
+    "minimum_top_probability": "0.45",
+    "standard_risk_multiplier": "0.50",
+    "strong_risk_multiplier": "1.00",
+    "strong_top_gap": "0.15",
+    "strong_top_probability": "0.55"
+  },
+  "shadow_strategy": {
+    "key": "football_1x2_bounded_loss",
+    "lifecycle": "shadow",
+    "version": "1.2.0"
+  },
+  "status": "active_shadow"
+}

@@ -1,0 +1,45 @@
+{
+  "query": "Espanyol 2026-27 La Liga away record wins draws losses",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 944,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e5446df92caa9850\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e5446df92caa9850\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fb53107fb736cce3\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fb53107fb736cce3\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"993cb460627b963c\">>>\nSource: Web Search\n---\n2026-27 Spanish LALIGA Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"993cb460627b963c\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c77a132f6ab06025\">>>\nSource: Web Search\n---\nGet the 2026-27 season Spanish LALIGA standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c77a132f6ab06025\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9df3981a72dcf65a\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27 | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9df3981a72dcf65a\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e963d4c8f35fbd43\">>>\nSource: Web Search\n---\nCheck out the full LALIGA EA SPORTS table on the official LALIGA website. Updated by the second, the table features all of the latest statistics on your LALIGA EA SPORTS team (games won, drawn and lost, goals for and against).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e963d4c8f35fbd43\">>>",
+      "published": "4 weeks ago",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9f09be49c6f44df1\">>>\nSource: Web Search\n---\nLa Liga Home & Away Tables | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9f09be49c6f44df1\">>>",
+      "url": "https://footystats.org/spain/la-liga/home-away-league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a09968e38b853d77\">>>\nSource: Web Search\n---\nHome &amp; Away tables for Spain La Liga 2026/27 season. Win %, Loss %, Goal scoring data and more for 20 teams.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a09968e38b853d77\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b544ac671ce154fa\">>>\nSource: Web Search\n---\nLa Liga 2026/2027 table, statistics, and results - Spain Football - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b544ac671ce154fa\">>>",
+      "url": "https://sportstats365.com/football/la-liga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9cfb539412880ba7\">>>\nSource: Web Search\n---\nIn addition to the schedule and results, you will also find the most important statistical data here from the Spain La Liga 2026/2027 competition.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9cfb539412880ba7\">>>",
+      "siteName": "sportstats365.com"
+    }
+  ]
+}

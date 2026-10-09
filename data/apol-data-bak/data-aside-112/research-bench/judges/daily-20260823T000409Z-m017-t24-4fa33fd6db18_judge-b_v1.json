@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260823T000409Z-m017-t24-4fa33fd6db18",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Duplicate of Fulham-Chelsea; mirrored: squad gap + debut variance + derby."
+}

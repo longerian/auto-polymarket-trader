@@ -1,0 +1,48 @@
+{
+  "query": "Inter Milan form 2026-27 season October",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1299,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5656796a1b7b1c4d\">>>\nSource: Web Search\n---\n2026–27 Inter Milan season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5656796a1b7b1c4d\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Inter_Milan_season",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c6979fb8e0489a35\">>>\nSource: Web Search\n---\nRetrieved <strong>27</strong> August <strong>2026</strong>. ↑ @AlJaziraFC_EN (29 August <strong>2026</strong>). &quot;Our new No. 23 The #PrideOfAbuDhabi signs the Albanian National Team midfielder Kristjan Asllani on a loan deal from <strong>Inter</strong> <strong>Milan</strong>&quot; (Tweet) – via X (formerly Twitter).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c6979fb8e0489a35\">>>",
+      "published": "4 days ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8fd282084954ed95\">>>\nSource: Web Search\n---\nOctober in Nerazzurri colours: Inter’s schedule after the break\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8fd282084954ed95\">>>",
+      "url": "https://www.inter.it/en/news/inter-ticket-calendar-october-matches-san-siro",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2a9dbe897c123fc0\">>>\nSource: Web Search\n---\nThree days later, on Tuesday 13 ... League 2026/27 against Club Brugge. Before returning to San Siro for two consecutive games, the Nerazzurri will travel to Bologna on Saturday 17 October at 18:00 CEST. On Wednesday 21 October, Chivu’s side will face Shakhtar Donetsk at the Meazza, before taking on Fiorentina in the lunch match on Sunday 25 October in Milan...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2a9dbe897c123fc0\">>>",
+      "published": "4 days ago",
+      "siteName": "www.inter.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b1135bd115c9286\">>>\nSource: Web Search\n---\n2025–26 Inter Milan season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b1135bd115c9286\">>>",
+      "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Inter_Milan_season",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4dcff5309fce536e\">>>\nSource: Web Search\n---\n↑ &quot;<strong>Inter</strong>, il mercato a bilancio: le cifre ufficiali di Thuram e Onana&quot; (in Italian). Calcio e Finanza. 26 <strong>October</strong> 2023. ↑ &quot;Manuel Akanji&quot;. <strong>Inter</strong> <strong>Milan</strong>. Archived from the original on <strong>2026</strong>-02-18. Retrieved 2025-09-<strong>27</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4dcff5309fce536e\">>>",
+      "published": "3 days ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c8bd23baf3f650c8\">>>\nSource: Web Search\n---\nInter - fixtures, team info and top players\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c8bd23baf3f650c8\">>>",
+      "url": "https://www.fotmob.com/teams/8636/overview/inter",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f1fa3ee6b8c6165c\">>>\nSource: Web Search\n---\nInter is a football club based in Milano, Italy, playing their home matches at Stadio Giuseppe Meazza. Follow Inter on FotMob for live match updates, detailed statistics, squad information, transfer news, and comprehensive performance analytics. Lautaro Martínez has been the standout performer for Inter in league play this season with a rating of 7.96.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f1fa3ee6b8c6165c\">>>",
+      "published": "September 5, 2026",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fa17674ee84bb8a3\">>>\nSource: Web Search\n---\nInter Milan - Schedule 26/27 | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fa17674ee84bb8a3\">>>",
+      "url": "https://www.transfermarkt.us/inter-milan/spielplan/verein/46",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07d5b9f9a86443ea\">>>\nSource: Web Search\n---\nThis page contains an complete overview of all already played and fixtured season games and the season tally of the club Inter in the season Overall statistics of current season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07d5b9f9a86443ea\">>>",
+      "siteName": "www.transfermarkt.us"
+    }
+  ]
+}

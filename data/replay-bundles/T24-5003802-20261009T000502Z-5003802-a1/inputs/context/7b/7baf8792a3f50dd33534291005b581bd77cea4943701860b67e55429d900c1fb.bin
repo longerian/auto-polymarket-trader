@@ -1,0 +1,44 @@
+{
+  "query": "\"Napoli\" \"Frosinone\" Serie A 2026-27 table standings position points",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1009,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9e08bc68f6121737\">>>\nSource: Web Search\n---\nNapoli Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9e08bc68f6121737\">>>",
+      "url": "https://m.aiscore.com/team-napoli/g63kv9inw5up7ez/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"344471e69f46858d\">>>\nSource: Web Search\n---\nItalian Serie A 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Atalanta · 0 · 0 · 0 · 0 · 0:0 · 0 · 2 · Bologna · 0 · 0 · 0 · 0 · 0:0 · 0 · 3 · Cagliari · 0 · 0 · 0 · 0 · 0:0 · 0 · 4 · Como · 0 · 0 · 0 · 0 · 0:0 · 0 · 5 · Fiorentina · 0 · 0 · 0 · 0 · 0:0 · 0 · 6 · Frosinone ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"344471e69f46858d\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3fe448e4f72745d6\">>>\nSource: Web Search\n---\nSerie A 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3fe448e4f72745d6\">>>",
+      "url": "https://www.worldfootball.net/competition/co111/italy-serie-a/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"50e052222d9a78cf\">>>\nSource: Web Search\n---\nSSC Napoli · Ended · 20.09.2026 15:00 · Frosinone Calcio · Frosinone · 15:00 · 2:0 · Como 1907 · Como 1907 · Ended · Parma Calcio 1913 · Parma · 15:00 · 2:1 · Genoa CFC · Genoa CFC · Ended · 20.09.2026 18:00 · Juventus · Juventus · 18:00 · 2:0 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"50e052222d9a78cf\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3de9846f4ef49481\">>>\nSource: Web Search\n---\nNapoli Standings - Soccer - 365Scores\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3de9846f4ef49481\">>>",
+      "url": "https://www.365scores.com/en-us/football/team/napoli-234/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a15205802425c3a\">>>\nSource: Web Search\n---\n10/10/2026 · Napoli · 6:45 PM · Frosinone · UEFA Champions League · Europe · 10/13/2026 · Villarreal · 7:00 PM · Napoli · Serie A · Italy · 10/17/2026 · Venezia · 1:00 PM · Napoli · UEFA Champions League · Europe · 10/20/2026 · Napoli · 7:00 PM ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a15205802425c3a\">>>",
+      "siteName": "www.365scores.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e551775d8df7b320\">>>\nSource: Web Search\n---\n2026-27 Serie A Standings - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e551775d8df7b320\">>>",
+      "url": "https://sports.yahoo.com/soccer/serie-a/standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"55ce4dece708b4b9\">>>\nSource: Web Search\n---\nNapoliNAP · Frosinone CalcioFROS · 3-1-1 · Frosinone CalcioFROS · FROS +1.5 · O/U 3.5 · Como 1907COMO · 3-1-1 · Como 1907COMO · RomaROM · 4-1-0 · RomaROM · ROM +0.5 · O/U 2.5 · LazioLAZ · 4-1-0 · LazioLAZ · AC MonzaMONZ · 1-1-3 · AC MonzaMONZ ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"55ce4dece708b4b9\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5528af0138d9ce72\">>>\nSource: Web Search\n---\nItalian Serie A Standings, 26/27 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5528af0138d9ce72\">>>",
+      "url": "https://m.aiscore.com/tournament-italian-serie-a/r8lk2di1xb0736d/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"955b39888b86493e\">>>\nSource: Web Search\n---\nFrosinone · 4 · 2 · 1 · 1 · 7:4 · 7 · 8 · Juventus · 4 · 2 · 1 · 1 · 6:4 · 7 · 9 · Sassuolo · 4 · 2 · 1 · 1 · 8:7 · 7 · 10 · Napoli · 4 · 2 · 0 · 2 · 6:5 · 6 · 11 · Atalanta · 4 · 2 · 0 · 2 · 5:5 · 6 · 12 · Lecce · 4 · 2 · 0 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"955b39888b86493e\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

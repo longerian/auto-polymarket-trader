@@ -1,0 +1,326 @@
+{
+  "case_id": "openclaw:672151da-2580-4b8b-abbb-626a95e1dd6e",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py health"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py db-backup --dir backups --keep 14"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute(\\\"SELECT * FROM diagnostics WHERE status='open' ORDER BY created_at DESC LIMIT 10\\\").fetchall()\nfor r in rows:\n    print(dict(r))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ncols = conn.execute('PRAGMA table_info(diagnostics)').fetchall()\nfor c in cols: print(c)\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute(\\\"SELECT code, severity, scope_type, scope_id, status, recommendation, first_seen_at, last_seen_at, occurrence_count, substr(evidence_json,1,500) as ev FROM diagnostics WHERE status='open' ORDER BY severity DESC\\\").fetchall()\nfor r in rows:\n    print(dict(r))\n    print('---')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute(\\\"SELECT workflow_id, status, market_id, event_name, kickoff_time, updated_at FROM workflows WHERE workflow_id='wf-20260810T005207Z-d8eb6af633c1'\\\").fetchall()\nfor r in rows:\n    print(dict(r))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ntables = conn.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\").fetchall()\nprint([t[0] for t in tables])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute(\\\"SELECT * FROM workflow_runs WHERE workflow_id='wf-20260810T005207Z-d8eb6af633c1'\\\").fetchall()\nfor r in rows:\n    d = dict(r)\n    for k,v in d.items():\n        if v is not None: print(f'{k}: {v}')\n    print('---')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ncols = [c[1] for c in conn.execute('PRAGMA table_info(workflow_runs)').fetchall()]\nprint(cols)\nrows = conn.execute(\\\"SELECT * FROM workflow_runs WHERE id LIKE '%d8eb6af633c1%' OR workflow_id LIKE '%d8eb6af633c1%'\\\" if 'workflow_id' in [c[1] for c in conn.execute('PRAGMA table_info(workflow_runs)').fetchall()] else 'SELECT * FROM workflow_runs ORDER BY rowid DESC LIMIT 0').fetchall()\n\" 2>/dev/null || cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute(\\\"SELECT * FROM workflow_runs WHERE id='wf-20260810T005207Z-d8eb6af633c1'\\\").fetchall()\nfor r in rows:\n    d = dict(r)\n    for k,v in d.items():\n        if v is not None: print(f'{k}: {v}')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\n# 从 automation_runs 找相关市场\nrows = conn.execute(\\\"SELECT * FROM automation_runs WHERE id IN ('t2-623fd6988786d576a02e113b','t2-31c68d951f5fbed949d470ba','t2-bf207657d3bef062b661a9a1')\\\").fetchall()\nfor r in rows:\n    d = dict(r)\n    print({k:v for k,v in d.items() if v is not None})\n    print('---')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nfor sk in ['3226762','3226756','3226768']:\n    rows = conn.execute('SELECT * FROM markets WHERE market_id=? OR slug=?', (sk,sk)).fetchall()\n    if not rows:\n        rows = conn.execute('SELECT * FROM markets WHERE id=?', (sk,)).fetchall()\n    for r in rows:\n        d = dict(r)\n        print({k:v for k,v in d.items() if v is not None and k in ('id','market_id','question','slug','end_date','closed','kickoff_time','league','home_team','away_team','resolved','event_name')})\n    print('---')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ncols = [c[1] for c in conn.execute('PRAGMA table_info(markets)').fetchall()]\nprint(cols)\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nfor sk in ['3226762','3226756','3226768']:\n    rows = conn.execute('SELECT market_id, league, title, starts_at FROM markets WHERE market_id LIKE ?', (f'%{sk}%',)).fetchall()\n    for r in rows:\n        print(dict(r))\n    print('---')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "diagnostics",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls *.md runs/ 2>/dev/null | head -20 && echo '===' && wc -l AUTO_TUNING_RULES.md lessons-learned.md 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -name \"AUTO_TUNING_RULES.md\" -not -path \"./.venv/*\" 2>/dev/null && echo '===' && ls runs/20260814T120042Z/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/candidates.md"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/research-brief.md && echo '=== research dir ===' && ls runs/20260814T120042Z/research/ 2>/dev/null && echo '=== t24-attempts ===' && ls runs/20260814T120042Z/t24-attempts/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python -c \"\nimport json, glob, os\nfor f in sorted(glob.glob('runs/20260814T120042Z/research/*.json')):\n    with open(f) as fp:\n        d = json.load(fp)\n    print(os.path.basename(f), '| researched_at:', d.get('researched_at'), '| conf:', d.get('confidence'), '| ranking:', d.get('ranking'), '| consistency:', d.get('market_consistency'), '| vetoes:', d.get('veto_reasons'))\n\" && echo '=== t24 attempt ===' && ls -la runs/20260814T120042Z/t24-attempts/ && cat runs/20260814T120042Z/t24-attempts/* 2>/dev/null | head -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json, glob, os\nfor f in sorted(glob.glob('runs/20260814T120042Z/research/*.json')):\n    with open(f) as fp:\n        d = json.load(fp)\n    print(os.path.basename(f), '| researched_at:', d.get('researched_at'), '| conf:', d.get('confidence'), '| ranking:', d.get('ranking'), '| consistency:', d.get('market_consistency'), '| vetoes:', d.get('veto_reasons'))\n\" && echo '=== t24 attempt ===' && ls -la runs/20260814T120042Z/t24-attempts/"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ps aux | grep -E \"trader|codex\" | grep -v grep; echo '==='; find ~/Documents/auto-polymarket-trader/runs/20260814T120042Z/t24-attempts -type f | head; echo '==='; cat ~/Documents/auto-polymarket-trader/runs/20260814T120042Z/t24-attempts/*/status* 2>/dev/null || find ~/Documents/auto-polymarket-trader/runs/20260814T120042Z/t24-attempts -type f -exec echo {} \\; -exec head -c 400 {} \\;"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Atlas vs Tigres UANL agosto 2026 Liga MX jornada previa lesionados suspendidos alineacion\" --topic news --days 5 -n 8 2>&1 | head -100"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"San Jose Earthquakes vs St. Louis City August 2026 preview injury report lineup\" --topic news --days 5 -n 8 2>&1 | head -100"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Tigres UANL Atlas Liga MX Apertura 2026 jornada 5 estadio Jalisco\" --topic news --days 7 -n 8 2>&1 | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Toronto FC vs New England Revolution August 15 2026 preview injury report predicted lineup\" --topic news --days 5 -n 8 2>&1 | head -80"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Atlas vs Tigres Liga MX Apertura jornada agosto 2026 pronóstico bajas lesionados"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Alaves vs Getafe La Liga agosto 2026 jornada 1 lesionados bajas alineacion probable\" --topic news --days 5 -n 8 2>&1 | head -70"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Sevilla vs Rayo Vallecano La Liga 2026 jornada 1 lesionados bajas alineacion probable aguantis\" --topic news --days 5 -n 6 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://squawka.com/us-es/news/liga-mx/atlas-vs-tigres-pronostico-liga-mx-08-15-26-2"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.tudn.com/futbol/liga-mx/tigres-registra-dos-lesionados-para-regreso-apertura-2026-liga-mx"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.si.com/es-us/futbol/atlas-vs-tigres-uanl-previa-predicciones-y-alineaciones-16-8-2026"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/extract.mjs \"https://www.tudn.com/futbol/liga-mx/tigres-registra-dos-lesionados-para-regreso-apertura-2026-liga-mx\" 2>&1 | head -50"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/extract.mjs \"https://www.si.com/es-us/futbol/atlas-vs-tigres-uanl-previa-predicciones-y-alineaciones-16-8-2026\" 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "New England Revolution San Jose Earthquakes MLS Eastern Western Conference standings August 2026"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/extract.mjs \"https://www.squawka.com/us/news/mls/match-preview-toronto-fc-vs-new-england-revolution-08-15-26-mls\" 2>&1 | grep -v -E \"data:image|svg|^\\s*$\" | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nwith open('runs/20260814T120042Z/candidates.json') as f:\n    d = json.load(f)\nfor c in d['candidates']:\n    if c['candidate_key'] in ('m002','m004','m011','m019','m020'):\n        print(c['candidate_key'], c['market_id'], c['home_team'], 'vs', c['away_team'], c['kickoff_utc'])\n\""
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "20260814T120042Z"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls -la ~/Documents/auto-polymarket-trader/runs/20260814T120042Z/ && ps aux | grep daily-finalize | grep -v grep | head -3"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls ~/Documents/auto-polymarket-trader/runs/20260814T120042Z/t24-attempts/ && find ~/Documents/auto-polymarket-trader/runs/20260814T120042Z/t24-attempts -newer ~/Documents/auto-polymarket-trader/runs/20260814T120042Z/strategy-plan.inputs.sha256 -type d 2>/dev/null"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "672151da-2580-4b8b-abbb-626a95e1dd6e",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 600018,
+      "model_calls": 49,
+      "tool_calls": 58
+    }
+  }
+}

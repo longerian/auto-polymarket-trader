@@ -1,0 +1,4 @@
+{"ts":"2026-08-10T09:58:43.715Z","type":"run_started","run_id":"memory-l1-extraction-run-1786355923496","session_id":"memory-l1-extraction-session-1786355923496","agent_id":"main","scope":"polymarket"}
+{"ts":"2026-08-10T09:58:43.728Z","type":"model_call_started","run_id":"memory-l1-extraction-run-1786355923496","call_id":"memory-l1-extraction-run-1786355923496:model:1","provider":"zai","model":"glm-5.2"}
+{"ts":"2026-08-10T09:58:53.828Z","type":"model_call_ended","run_id":"memory-l1-extraction-run-1786355923496","call_id":"memory-l1-extraction-run-1786355923496:model:1","provider":"zai","model":"glm-5.2","duration_ms":10101,"outcome":"completed","context_token_budget":1000000}
+{"ts":"2026-08-10T09:58:53.834Z","type":"run_ended","run_id":"memory-l1-extraction-run-1786355923496","success":true,"duration_ms":10119}

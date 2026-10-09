@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "tool": "web_search",
+  "error": "Tavily Search API error (432): {\"detail\":{\"error\":\"This request exceeds this API key's set usage limit. You can increase its limit on the Tavily dashboard.\"}}"
+}

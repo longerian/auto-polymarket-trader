@@ -1,0 +1,203 @@
+{
+  "case_id": "openclaw:fb8fd855-b839-4f7a-886c-4fafda0eebae",
+  "tool_calls": [
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "KÍ Klaksvík vs Lech Poznań Europa League qualifier August 2026 team news lineup injuries"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls -la ~/Documents/auto-polymarket-trader/workflows/wf-20260814T120042Z-aeb29017669f/ 2>/dev/null && echo \"---\" && ls ~/Documents/auto-polymarket-trader/workflows/wf-20260814T120042Z-aeb29017669f/*.md ~/Documents/auto-polymarket-trader/workflows/wf-20260814T120042Z-aeb29017669f/*.json 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && for host in clob.polymarket.com gamma-api.polymarket.com data-api.polymarket.com; do echo -n \"$host: \"; curl -sS -o /dev/null -w \"%{http_code} (%{time_total}s)\\n\" --max-time 15 \"https://$host/time\" 2>&1 | head -1; done; echo \"===\"; grep -rl \"wf-20260814T120042Z-aeb29017669f\" runs/ data/ memory/ reports/ 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && echo \"--- proxy env ---\" && env | grep -i proxy; echo \"--- config.toml proxy ---\" && grep -i -A2 proxy config.toml | head -20; echo \"--- test common proxy ports ---\" && for p in 7890 7897 1080 8080 8889; do timeout 2 bash -c \"echo > /dev/tcp/127.0.0.1/$p\" 2>/dev/null && echo \"port $p OPEN\"; done; echo \"--- done ---\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "echo \"=== force http proxy ===\"; curl -sS -o /dev/null -w \"clob via 7897-http: %{http_code} %{time_total}s\\n\" -x http://127.0.0.1:7897 --max-time 12 https://clob.polymarket.com/time 2>&1 | head -2; echo \"=== force socks5 ===\"; curl -sS -o /dev/null -w \"clob via 7897-socks5h: %{http_code} %{time_total}s\\n\" -x socks5h://127.0.0.1:7897 --max-time 12 https://clob.polymarket.com/time 2>&1 | head -2; echo \"=== gamma via socks5 ===\"; curl -sS -o /dev/null -w \"gamma via 7897-socks5h: %{http_code} %{time_total}s\\n\" -x socks5h://127.0.0.1:7897 --max-time 12 https://gamma-api.polymarket.com/markets?limit=1 2>&1 | head -2"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "market_id": "3269366"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | head -50"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la runs/20260814T120042Z/ runs/20260814T120042Z/research/ 2>/dev/null; echo \"=== candidates.md head ===\"; head -60 runs/20260814T120042Z/candidates.md 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/strategy-plan.md; echo \"=== attempts ===\"; ls runs/20260814T120042Z/t24-attempts/; echo \"=== m001 research ===\"; cat runs/20260814T120042Z/research/m001.json"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1 | head -30; echo \"====\"; python trader.py daily-run --help 2>&1 | head -20"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "market_id": "3269366"
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {}
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "run_id": "20260814T120042Z"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -A8 \"^## m001\" runs/20260814T120042Z/t24-attempts/dd8e1376e17991175dcf69e8295c3c0596ad9a937ea589abb30fb590c00a309c/strategy-plan.md"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "market_id": "3269366"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -A16 \"^## m001\" runs/20260814T120042Z/t24-attempts/dd8e1376e17991175dcf69e8295c3c0596ad9a937ea589abb30fb590c00a309c/strategy-plan.md; echo \"=== 对比旧 plan m001 ===\"; grep -A8 \"^## m001\" runs/20260814T120042Z/strategy-plan.md | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn \"strategy expired\\|strategy_expired\\|expired\" trader/*.py 2>/dev/null | grep -iv \"test\\|#.*expire\" | head -15"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '630,680p' trader/execution.py"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute(\\\"SELECT strategy_id, status, valid_until, created_at FROM strategies WHERE strategy_id LIKE '%m001%' ORDER BY created_at DESC LIMIT 5\\\").fetchall()\nfor r in rows:\n    print(dict(r))\n\" 2>&1; date -u +\"当前UTC: %Y-%m-%dT%H:%M:%SZ\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\ntables = [r[0] for r in conn.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\").fetchall()]\nprint('tables:', tables)\nfor t in tables:\n    if 'strateg' in t.lower():\n        cols = [c[1] for c in conn.execute(f'PRAGMA table_info({t})').fetchall()]\n        print(t, cols)\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute(\\\"SELECT id, market_id, mode, status, valid_until, created_at FROM strategies WHERE market_id='3269366' ORDER BY created_at DESC LIMIT 8\\\").fetchall()\nfor r in rows:\n    print(dict(r))\n\""
+      }
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "market_id": "3269366"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "mkdir -p ~/.openclaw/workspace/memory && cat >> ~/.openclaw/workspace/memory/2026-08-15.md << 'EOF'\n\n## Polymarket T-2 确认（KÍ vs 莱赫波兹南）→ NO_TRADE（未执行）\n- workflow wf-20260814T120042Z-aeb29017669f / market 3269366，北京 08-15 02:00 开赛\n- 结果：**策略过期未执行**。valid_until=2026-08-14T16:00Z（北京 00:00，开赛前 2h 硬截止），cron 00:10 触发时已过线 10 分钟。T-2 重新 finalize 后系统自动判 NO_TRADE(strategy expired)，daily-auto-execute=no_action，纸盘/实盘均无订单写入\n- 基本面无重大变化：首回合莱赫 1-0、Tórsvøllur 人工草皮、客胜 0.62 定价均与 T-24 一致\n- **环境修复**：代理 127.0.0.1:7897 只有 SOCKS5 通道可用，环境变量 HTTPS_PROXY=http://... 会导致 clob/gamma-api TLS EOF。跑 trader.py 前须 export *_PROXY=socks5h://127.0.0.1:7897\n- **改进项**：T-2 cron 触发时间应提前到开赛前 ≥2.5h（如 23:30 前），否则永远撞上 2h 死线\n- workflow 状态机还卡在 awaiting_t24_research（finalize 不推进 stage），不影响本次结论但值得查\nEOF\necho done"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "fb8fd855-b839-4f7a-886c-4fafda0eebae",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 417163,
+      "model_calls": 32,
+      "tool_calls": 34
+    }
+  }
+}

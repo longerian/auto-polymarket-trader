@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260822T000640Z-m009",
+  "label": "VETO",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Form-vs-market divergence (Atlas 4th vs CA 10th, 0.64 big-club premium) + admitted wrong injury attribution; unverified team news."
+}

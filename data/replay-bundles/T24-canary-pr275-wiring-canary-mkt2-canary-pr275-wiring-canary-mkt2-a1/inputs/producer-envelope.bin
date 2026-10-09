@@ -1,0 +1,20 @@
+# delegation envelope (canary bad)
+{
+  "canary": "canary-pr275-merge",
+  "context_manifest": {
+    "queries": [],
+    "refs": [],
+    "tools": [
+      "canary-pr275-refs-only"
+    ]
+  },
+  "input_refs": [
+    {
+      "decision_at": "2026-09-18T01:00:00+00:00",
+      "fixture_id": "canary-pr275-wiring-fx1",
+      "payload_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "type": "football_feature_snapshot_v1"
+    }
+  ],
+  "task_id": "canary-pr275-wiring-t24-candA"
+}

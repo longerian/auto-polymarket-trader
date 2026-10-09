@@ -1,0 +1,15 @@
+{
+  "case_id": "openclaw:memory-l1-extraction-run-1786355923496",
+  "tool_calls": [],
+  "facts": {
+    "openclaw": {
+      "run_id": "memory-l1-extraction-run-1786355923496",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 10119,
+      "model_calls": 1,
+      "tool_calls": 0
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "query": "PSG Ligue 1 2026-27 results 5 matches 8 points 6th position",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1001,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e65d71513029f09d\">>>\nSource: Web Search\n---\nThe Ligue 1 2025-2026 fixture list is here!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e65d71513029f09d\">>>",
+      "url": "https://www.psg.fr/en/content/the-ligue-1-2025-2026-fixture-list-is-here",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"708eb5d549a753e5\">>>\nSource: Web Search\n---\nMonaco will come to the capital on 8th or 9th March 2026, Lyon on 19th or 20th March, and Paris Saint-Germain will end their season with three matches in May, two of them at home. First Lorient and Brest, on 3rd-4th and 9th-10th, before the very last game of the season, as the icing on the cake, with a trip to...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"708eb5d549a753e5\">>>",
+      "published": "July 2, 2025",
+      "siteName": "www.psg.fr"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"687b771202c87451\">>>\nSource: Web Search\n---\nPSG statistics, fixtures and results - Ligue 1 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"687b771202c87451\">>>",
+      "url": "https://sportstats365.com/football/ligue-1/2025-2026/teams/paris-sg",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6b51fd2c690372e\">>>\nSource: Web Search\n---\nBeyond just points, goal differentials and total goals scored are often considered tiebreakers in the event that teams finish the season with an equal number of points. These additional metrics add a layer of nuance to the standings, offering a more detailed perspective on PSG&#x27;s offensive and defensive capabilities.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6b51fd2c690372e\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9f3e7dfae2140299\">>>\nSource: Web Search\n---\nParis Saint-Germain Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9f3e7dfae2140299\">>>",
+      "url": "https://www.goal.com/en/team/paris-saint-germain/table/2b3mar72yy8d6uvat1ka6tn3r",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ca27d0ae3cd8f4b1\">>>\nSource: Web Search\n---\nLatest Paris Saint-Germain table and standing positions for Champions League, Ligue 1, Super Cup, UEFA Super Cup, Club Friendlies, Coupe de France, FIFA Intercontinental Cup, FIFA Club World Cup, Europa League, Europa League Qualification\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ca27d0ae3cd8f4b1\">>>",
+      "published": "5 days ago",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4bb686463d418c82\">>>\nSource: Web Search\n---\nParis Saint-Germain Stats, Ligue 1 | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4bb686463d418c82\">>>",
+      "url": "https://fbref.com/en/squads/e2d8892c/Paris-Saint-Germain-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17d68cfa3334417c\">>>\nSource: Web Search\n---\nCheck out Ligue 1&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Paris Saint-Germain.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17d68cfa3334417c\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7e4678c9d1338394\">>>\nSource: Web Search\n---\nParis Saint Germain Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7e4678c9d1338394\">>>",
+      "url": "https://m.aiscore.com/team-paris-saint-germain/yzrkn6iwrrunqle/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"67acbdc9d576168e\">>>\nSource: Web Search\n---\n<strong>Paris Saint Germain</strong> Standings, 2026-2027 <strong>Paris Saint Germain</strong> Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"67acbdc9d576168e\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

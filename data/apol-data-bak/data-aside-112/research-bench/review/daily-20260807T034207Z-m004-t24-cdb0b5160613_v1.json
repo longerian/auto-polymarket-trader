@@ -1,0 +1,29 @@
+[
+ {
+  "case_id": "daily-20260807T034207Z-m004-t24-cdb0b5160613",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.5,
+    "material_evidence_ids": []
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "CLEAR",
+    "confidence": 0.68,
+    "material_evidence_ids": []
+   }
+  ],
+  "reason": "judge_disagreement",
+  "human_decision": {
+   "label": "WATCH",
+   "decided_by": "longerian (delegated to AI with match-result hindsight, authorized 2026-08-27)",
+   "match": "Jeonbuk vs Jeju (K League, 2026-08-08)",
+   "actual_outcome": "away",
+   "reason": "研究 home，实果 away 反向",
+   "entered_review_via": "judge 分歧 A WATCH 0.5 / B CLEAR 0.68",
+   "decided_at": "2026-08-27T08:38:12.046875+00:00"
+  }
+ }
+]

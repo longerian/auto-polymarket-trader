@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260823T000409Z-m017-t2-7d1710ee902a",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Both near-full; 0.51 only; research itself says no material gap."
+}

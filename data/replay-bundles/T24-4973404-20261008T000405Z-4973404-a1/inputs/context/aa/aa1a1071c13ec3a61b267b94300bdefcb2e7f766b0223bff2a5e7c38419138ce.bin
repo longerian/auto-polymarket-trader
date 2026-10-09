@@ -1,0 +1,45 @@
+{
+  "query": "Espanyol last 6 away matches La Liga won twice zero draws 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 962,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"37ce1ef2d1f2f349\">>>\nSource: Web Search\n---\nEspanyol Results, Fixtures and Statistics in Spain La Liga 2025/2026 - SoccerPunter\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"37ce1ef2d1f2f349\">>>",
+      "url": "https://www.soccerpunter.com/team/all/25659/528/Espanyol-in-Spain-La-Liga-2025-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b847526a5e8a246f\">>>\nSource: Web Search\n---\nEspanyol have played a total of 38 matches in Spain La Liga. Their current statistics is 12 win, 10 draw and 16 lose. <strong>Espanyol did not lose their last three matches in the competition</strong>. The overall results is shown by default.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b847526a5e8a246f\">>>",
+      "siteName": "www.soccerpunter.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"942fd86ee3cc6f74\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"942fd86ee3cc6f74\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bbcbae21efd97dec\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bbcbae21efd97dec\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f5f5a919f100d71d\">>>\nSource: Web Search\n---\nLatest RCD Espanyol de Barcelona Results in Primera División | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f5f5a919f100d71d\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/rcd-espanyol/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"95e0ae01ef598175\">>>\nSource: Web Search\n---\nEnter and check the latest RCD Espanyol de Barcelona results in Primera División. All the RCD Espanyol de Barcelona news on the official LALIGA website.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"95e0ae01ef598175\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb97b697c7ac6bef\">>>\nSource: Web Search\n---\nLaLiga 2026/2027 table, fixtures, live scores & results - Spain | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb97b697c7ac6bef\">>>",
+      "url": "https://us.soccerway.com/spain/laliga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f581fa16b7e4f3f7\">>>\nSource: Web Search\n---\nA Coruna, Betis - Osasuna, Racing Santander - Valencia, 10/12 Levante - Sevilla, 10/16 Dep. A Coruna - Levante, 10/17 Espanyol - Atlético Madrid, Villarreal - Elche, Betis - Barcelona, Valencia - Athletic Bilbao\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f581fa16b7e4f3f7\">>>",
+      "published": "4 weeks ago",
+      "siteName": "us.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4cd6bf599d407da\">>>\nSource: Web Search\n---\nEspanyol Fixtures & Results 2026/2027 Season | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4cd6bf599d407da\">>>",
+      "url": "https://www.goal.com/en-us/team/espanyol/fixtures-results/c8llrezkm3b3op4afrou6b487",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c4c3991e43becaa5\">>>\nSource: Web Search\n---\nView all Espanyol match fixtures &amp; results from the 2026/2027 season, including dates and kick off times with GOAL.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c4c3991e43becaa5\">>>",
+      "siteName": "www.goal.com"
+    }
+  ]
+}

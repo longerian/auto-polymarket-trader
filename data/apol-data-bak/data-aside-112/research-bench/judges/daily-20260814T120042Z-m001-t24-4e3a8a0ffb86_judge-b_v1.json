@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m001-t24-4e3a8a0ffb86",
+  "label": "VETO",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0-365scores",
+    "evidence-1-espn",
+    "evidence-2-fotmob",
+    "evidence-3-22bet-preview"
+  ],
+  "reasoning": "Lech's 1-4 home collapse days earlier directly contradicts the 0.62 away price; Faroese turf/travel known equalizer unpriced; hard no-trade on favorite side."
+}

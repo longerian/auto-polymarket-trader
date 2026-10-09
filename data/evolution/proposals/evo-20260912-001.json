@@ -1,0 +1,21 @@
+{
+  "proposal_schema_version": 1,
+  "proposal_id": "evo-20260912-001",
+  "strategy_key": "football_1x2_bounded_loss",
+  "base_version": "1.1.1",
+  "hypothesis": "Across 291 settled samples (canonical projection, live DB), the overall hit rate of 58.1% masks a strong probability-band skew: entries bought with top probability in the 0.42-0.47 band show dense misses (9/5 batch: Newcastle 0.46, Fiorentina 0.42, Fulham 0.44, Nice 0.46 all missed; 9/11 Union Berlin 0.43 missed), while entries above 0.50 sustain a materially higher hit rate. Causal hypothesis: in the low band the model's ranking edge over the market is thinnest and draw/upset variance dominates; raising the global minimum entry probability from 0.42 to 0.45 filters the weakest-edge tail of entries. Expected effect: marginal hit rate +3-6pp on retained samples with modest sample-count reduction. Known confounders: uneven coverage across competitions, paper-mode settlement only, small per-band samples; some existing per-competition overrides already sit at 0.45 and partially cover this effect.",
+  "falsification": "After >=30 new settled shadow samples under the 1.1.2 shadow, if decision hit rate does not improve by >=3pp versus the 1.1.1 baseline over the same period, or retained sample count drops >40%, the hypothesis is falsified and the shadow is rejected.",
+  "changes": {
+    "minimum_top_probability": "0.45"
+  },
+  "evidence": {
+    "resolved_sample_count": 291,
+    "references": [
+      "data/evolution/evidence-latest.json",
+      "memory/patterns/lessons-learned.md",
+      "data/hindsight-gaps/state.json"
+    ]
+  },
+  "created_at": "2026-09-12T14:05:00Z",
+  "source": "openclaw-evolution-review"
+}

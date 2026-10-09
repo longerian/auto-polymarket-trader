@@ -1,0 +1,14 @@
+{
+  "case_id": "daily-20260820T040251Z-m006-t24-072f7ff31ea3",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "reasoning": "Extreme multi-sourced form chasm; lone H2H data point doesn't bridge it."
+}

@@ -1,0 +1,48 @@
+{
+  "query": "Barcelona vs Getafe April 2026 2-0 result La Liga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 983,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ccc34c3d49b210ef\">>>\nSource: Web Search\n---\nGetafe 0-2 Barcelona (Apr 25, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ccc34c3d49b210ef\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/748460/barcelona-getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"63b835596026b34c\">>>\nSource: Web Search\n---\n<strong>Barcelona closed in on the La Liga title after Fermín López and Marcus Rashford scored to help earn its first win at Getafe in six seasons.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"63b835596026b34c\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73bdfafd471ececd\">>>\nSource: Web Search\n---\nGetafe 0-2 Barcelona (Apr 25, 2026) Game Analysis - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73bdfafd471ececd\">>>",
+      "url": "https://www.espn.com/soccer/report/_/gameId/748460",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"434d4ebb9f6be43a\">>>\nSource: Web Search\n---\nBARCELONA, Spain -- <strong>Barcelona closed in on a second consecutive La Liga title after Fermín López and Marcus Rashford scored to help earn its first win at Getafe in six seasons on Saturday.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"434d4ebb9f6be43a\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"11f4ca16e8fb3f7d\">>>\nSource: Web Search\n---\nGoals and Highlights: Getafe 0-2 Barcelona in LaLiga - VAVEL USA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"11f4ca16e8fb3f7d\">>>",
+      "url": "https://www.vavel.com/en-us/soccer/2026/04/25/1258640-getafe-vs-barcelona-live-score-laliga.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5e810da4424f7cf9\">>>\nSource: Web Search\n---\nIt was a very lively match at Getafe&#x27;s stadium, but despite the home team&#x27;s efforts, they were unable to equalize and ended up <strong>losing two goals to zero</strong> in a very interesting duel.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5e810da4424f7cf9\">>>",
+      "published": "April 25, 2026",
+      "siteName": "www.vavel.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7725e6da9abd5ebe\">>>\nSource: Web Search\n---\nGetafe vs Barcelona, La Liga: Final Score 0-2, Barça continue march to league title with crucial away win | Barca Blaugranes\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7725e6da9abd5ebe\">>>",
+      "url": "https://www.barcablaugranes.com/barcelona-la-liga/118616/getafe-barcelona-la-liga-final-score-match-report-recap-reactions",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0c49ab90bd2015e3\">>>\nSource: Web Search\n---\n<strong>Barcelona have taken another massive step towards winning back-to-back La Liga titles thanks to hard-fought 2-0 win against Getafe at the Coliseum Alfonso Pérez on Saturday afternoon.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0c49ab90bd2015e3\">>>",
+      "published": "April 25, 2026",
+      "siteName": "www.barcablaugranes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d25ce6a1182f8ab6\">>>\nSource: Web Search\n---\nGetafe 0-2 Barcelona (25 Apr, 2026) Final Score\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d25ce6a1182f8ab6\">>>",
+      "url": "https://www.espn.co.uk/football/match/_/gameId/748460/barcelona-getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"37f7f45809fe5c73\">>>\nSource: Web Search\n---\nVisit ESPN for football live scores, highlights and news from all major football leagues. Stream games on ESPN and play Fantasy Football.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"37f7f45809fe5c73\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.espn.co.uk"
+    }
+  ]
+}

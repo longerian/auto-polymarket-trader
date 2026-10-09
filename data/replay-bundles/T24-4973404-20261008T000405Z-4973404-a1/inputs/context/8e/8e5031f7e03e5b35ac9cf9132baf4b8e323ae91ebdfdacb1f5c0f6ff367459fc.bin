@@ -1,0 +1,48 @@
+{
+  "query": "Malaga CF 0-3-4 Espanyol 2-1-4 La Liga October 9 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1201,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ce19a754510ba13\">>>\nSource: Web Search\n---\nMálaga vs. Espanyol - Live Score - October 09, 2026 | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ce19a754510ba13\">>>",
+      "url": "https://www.foxsports.com/soccer/la-liga-malaga-vs-espanyol-oct-09-2026-game-boxscore-909026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2a444a300cb6f822\">>>\nSource: Web Search\n---\nLive coverage of Málaga vs. Espanyol game on FOX Sports including live score, highlights, updated stats, odds and more - played on October 09, 2026.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2a444a300cb6f822\">>>",
+      "published": "1 month ago",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e4ead85fd8f27ba4\">>>\nSource: Web Search\n---\nMálaga CF live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e4ead85fd8f27ba4\">>>",
+      "url": "https://www.sofascore.com/football/team/malaga/2830",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8d100ce5cc508ff4\">>>\nSource: Web Search\n---\nMálaga CF will play the next match against Espanyol on <strong>Oct 9, 2026, 7:00:00 PM UTC</strong> in LaLiga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8d100ce5cc508ff4\">>>",
+      "published": "August 24, 2026",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07816ce892b26529\">>>\nSource: Web Search\n---\nMalaga vs Espanyol Prediction and Betting Tips | October 9th 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07816ce892b26529\">>>",
+      "url": "https://www.sportskeeda.com/football/malaga-vs-espanyol-prediction-betting-tips-october-9th-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"954a08024e537ea8\">>>\nSource: Web Search\n---\nWhile both teams are struggling for consistency and early signs are not good for their La Liga prospects this season, <strong>we expect Espanyol to secure a narrow away win against Malaga</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"954a08024e537ea8\">>>",
+      "published": "18 hours ago",
+      "siteName": "www.sportskeeda.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51da1ef531b2c450\">>>\nSource: Web Search\n---\nMálaga CF vs Espanyol live score, H2H and lineups | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51da1ef531b2c450\">>>",
+      "url": "https://www.sofascore.com/football/match/malaga-cf-espanyol/ogbsFgb",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6e30368a8611954a\">>>\nSource: Web Search\n---\nMálaga CF Espanyol live score starts on 9 Oct 2026 at <strong>19:00 UTC time</strong> at La Rosaleda stadium, Malaga city, Spain in LaLiga, Spain.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6e30368a8611954a\">>>",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"49eeff97dc0b8ac1\">>>\nSource: Web Search\n---\nSpanish La Liga — Scores, Results & Standings - SportScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"49eeff97dc0b8ac1\">>>",
+      "url": "https://sportscore.com/football/competition/spain/spanish-la-liga/vl7oqdehlyr510j/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c3aac27777a7a04f\">>>\nSource: Web Search\n---\nAcross tracked Spanish La Liga matches, teams average 2.77 goals per game. ... The next Spanish La Liga match on SportScore is Malaga vs RCD Espanyol de Barcelona on <strong>Friday, 9 October 2026 at 19:00 UTC</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c3aac27777a7a04f\">>>",
+      "published": "8 hours ago",
+      "siteName": "sportscore.com"
+    }
+  ]
+}

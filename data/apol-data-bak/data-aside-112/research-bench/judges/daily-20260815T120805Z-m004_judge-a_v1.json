@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260815T120805Z-m004",
+  "label": "VETO",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0-tv-azteca-deportes",
+    "evidence-1-espn-deportes",
+    "evidence-2-w-deportes"
+  ],
+  "reasoning": "3 home losses + 2 key absences + small gap + opponent unscouted; hard no-trade."
+}

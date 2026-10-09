@@ -1,0 +1,20 @@
+{
+  "proposal_schema_version": 1,
+  "proposal_id": "evo-20261001-001",
+  "strategy_key": "football_1x2_bounded_loss",
+  "base_version": "1.1.1",
+  "hypothesis": "Raising minimum_top_gap from 0.10 to 0.12 filters ambiguous near-coinflip markets (the dense 0.42-0.55 leading-probability band where misses concentrate, incl. weekend draw-heavy batches: lessons #2/#8/#12), reducing false-positive entries without materially cutting high-edge volume.",
+  "falsification": "Reject if paired decision cumulative return regresses vs baseline 1.1.1 over the required shadow sample window (>=30 new paired samples), or paired hit rate drops more than 2pp.",
+  "changes": {"minimum_top_gap": "0.12"},
+  "evidence": {
+    "resolved_sample_count": 437,
+    "references": [
+      "strategy_performance:football_1x2_bounded_loss:1.1.1:437",
+      "evolution:evidence-latest.json:2026-10-01",
+      "reviews:2026-09-21_daily.md (9/20 batch: 0.42-0.55 band dense misses, 4 draw misses)",
+      "reviews:2026-09-13_daily.md (9/12 Saturday batch 16 matches 7 draws)"
+    ]
+  },
+  "created_at": "2026-10-01T13:20:00Z",
+  "source": "openclaw-daily-review"
+}

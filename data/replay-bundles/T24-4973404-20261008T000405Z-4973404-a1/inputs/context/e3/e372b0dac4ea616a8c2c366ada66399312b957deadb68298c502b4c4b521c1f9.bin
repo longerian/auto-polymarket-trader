@@ -1,0 +1,21 @@
+{
+  "query": "\"Malaga\" \"Espanyol\" \"team news\" \"injuries\" \"suspensions\" October 2026",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 892,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f23a08041ccb2da3\">>>\nSource: Web Search\n---\nLa Liga Injury Updates 2026/27 | Greenball360\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f23a08041ccb2da3\">>>",
+      "url": "https://www.greenball360.com/news/la-liga-injury-updates-2026-27",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e18bc1a53060311d\">>>\nSource: Web Search\n---\nCurrent status: <strong>No new major injury confirmed in the latest updates. Levante’s squad fitness should become clearer once the club releases its final team news ahead of Matchday 1. Málaga have received some encouraging news involving one long-term absentee, although two players picked up physical problems during their latest pre-season match</strong>...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e18bc1a53060311d\">>>",
+      "published": "August 11, 2026",
+      "siteName": "www.greenball360.com"
+    }
+  ]
+}

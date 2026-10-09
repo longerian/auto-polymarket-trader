@@ -1,0 +1,14 @@
+{
+  "case_id": "daily-20260814T120042Z-m016-t24-363326839a74",
+  "label": "CLEAR",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-fox-sports",
+    "evidence-1-sporting-kc-official-site-five-things-preview",
+    "evidence-2-sporting-kc-official-preview",
+    "evidence-3-kc-soccer-journal",
+    "evidence-4-fox-sports-betting-line",
+    "evidence-5-365scores"
+  ],
+  "reasoning": "Model-market convergence suggests risk priced in; grounded; CLEAR."
+}

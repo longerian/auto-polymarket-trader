@@ -1,0 +1,45 @@
+{
+  "query": "Malaga CF 0 wins 3 draws 4 defeats La Liga 2026-27 19th table",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1043,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"69c1d8029ef90ff8\">>>\nSource: Web Search\n---\nMálaga CF Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"69c1d8029ef90ff8\">>>",
+      "url": "https://footystats.org/clubs/malaga-cf-283",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"00c9f35dea1aa184\">>>\nSource: Web Search\n---\nThis season in La Liga, <strong>Málaga CF&#x27;s form is Poor overall with 0 wins, 1 draws, and 2 losses</strong>. This performance currently places Málaga CF at 19th out of 20 teams in the La Liga Table, winning 0% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"00c9f35dea1aa184\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b6e49f5ac9859da3\">>>\nSource: Web Search\n---\nMálaga Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b6e49f5ac9859da3\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/la-liga/malaga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05a7a103d2999fcb\">>>\nSource: Web Search\n---\nMálaga have played 6 games in the 2026 season and stand 19th in Spanish LALIGA 2. They have <strong>won 0, drawn 3 and lost 3, scoring 3 and conceding 11.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05a7a103d2999fcb\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4cafcadc396dbb94\">>>\nSource: Web Search\n---\nMálaga CF Standings & Table 📈\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4cafcadc396dbb94\">>>",
+      "url": "https://tribuna.com/en/clubs/malaga/table/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e2add3867f0b470a\">>>\nSource: Web Search\n---\n2026/20272025/20262024/20252023/20242022/20232021/20222020/20212019/20202018/20192017/20182016/20172015/20162014/20152013/20142012/20132011/20122010/20112009/20102008/20092007/20082006/20072005/20062004/20052003/20042002/20032001/20022000/20011999/20001998/1999 ... The giants are pulling away again. ... Barcelona lead La Liga as Real Madrid lose ground after a goal-filled day: results, standings and more\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e2add3867f0b470a\">>>",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d4e4b0e890f178f\">>>\nSource: Web Search\n---\nLatest Málaga CF Results in Primera División | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d4e4b0e890f178f\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/malaga-cf/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cdaca762acc0bb44\">>>\nSource: Web Search\n---\nEnter and check the latest Málaga CF results in Primera División. All the Málaga CF news on the official LALIGA website.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cdaca762acc0bb44\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"db1f939748d26f70\">>>\nSource: Web Search\n---\nMalaga Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"db1f939748d26f70\">>>",
+      "url": "https://m.aiscore.com/team-malaga/eg6763i899tp7ry/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88b2bfc307f2d354\">>>\nSource: Web Search\n---\nMalaga Standings, 2026-2027 Malaga Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88b2bfc307f2d354\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

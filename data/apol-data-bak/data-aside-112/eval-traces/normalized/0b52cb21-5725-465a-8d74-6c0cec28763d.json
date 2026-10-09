@@ -1,0 +1,286 @@
+{
+  "case_id": "openclaw:0b52cb21-5725-465a-8d74-6c0cec28763d",
+  "tool_calls": [
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls memory/ 2>/dev/null | tail -5; date"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "KÍ Klaksvík vs Lech Poznań Europa League lineup team news injuries"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls -t ~/Documents/auto-polymarket-trader/workflows/ 2>/dev/null | head -5; ls -t memory/polymarket/ 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.theguardian.com/football/2026/aug/13/fog-and-on-time-lech-poznan-ki-klaksvik-faroe-islands-europa-league"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls -t ~/Documents/auto-polymarket-trader/workflows/decisions/ | head -5; echo \"---\"; cat ~/Documents/auto-polymarket-trader/workflows/decisions/$(ls -t ~/Documents/auto-polymarket-trader/workflows/decisions/ | grep -i \"3269366\\|klaksvik\\|lech\" | head -1) 2>/dev/null | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls; echo \"===\"; find . -maxdepth 3 -name \"*wf-20260814T120042Z*\" -o -maxdepth 3 -name \"*3269366*\" 2>/dev/null | grep -v \".venv\" | head; echo \"===\"; ls memory/polymarket/decisions/ 2>/dev/null | tail -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && head -60 AGENTS.md; echo \"===RUNS===\"; ls -t runs/ 2>/dev/null | head -8; echo \"===DATA===\"; find data -maxdepth 2 | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find runs/20260814T120042Z -type f | head -20; echo \"===\"; cat runs/20260814T120042Z/research/*.json 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print(json.dumps({k:d.get(k) for k in ['market_id','match','kickoff','prediction','stance','key_factors','risks','meta'] if k in d}, ensure_ascii=False, indent=1)[:2500])\" 2>/dev/null || ls runs/20260814T120042Z/research/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nd=json.load(open('runs/20260814T120042Z/research/m001.json'))\nprint(json.dumps(d, ensure_ascii=False, indent=1)[:3500])\""
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Lech Poznań skład mecz Klaksvik Europa League 15 sierpnia"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -i -A3 \"proxy\\|env\" config.toml | head -20; echo \"===\"; grep -r \"https_proxy\\|HTTPS_PROXY\" logs/*.log 2>/dev/null | tail -2; env | grep -i proxy"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ss -tlnp 2>/dev/null | grep 7897 || netstat -tlnp 2>/dev/null | grep 7897; echo \"---direct test---\"; curl -s -o /dev/null -w \"direct gamma: %{http_code} %{time_total}s\\n\" --noproxy '*' --max-time 12 \"https://gamma-api.polymarket.com/markets/3269366\"; echo \"---proxy test---\"; curl -s -o /dev/null -w \"proxy gamma: %{http_code} %{time_total}s\\n\" --max-time 12 -x http://127.0.0.1:7897 \"https://gamma-api.polymarket.com/markets/3269366\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | head -40; echo \"===recent sync logs===\"; ls -t logs/ | head -5"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nd=json.load(open('runs/20260814T120042Z/candidates.json'))\nitems = d if isinstance(d,list) else d.get('candidates', d.get('items', []))\nfor c in items:\n    if isinstance(c,dict) and ('3269366' in json.dumps(c.get('market_id','')) or c.get('market_id')==3269366 or 'm001' in str(c.get('key', c.get('id','')))):\n        print(json.dumps(c, ensure_ascii=False, indent=1)[:2000])\n\" ; echo \"===decision log tail===\"; tail -3 memory/polymarket/decision-log.md 2>/dev/null || tail -3 ~/Documents/auto-polymarket-trader/memory/decision_log.jsonl 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nd=json.load(open('runs/20260814T120042Z/candidates.json'))\nitems = d if isinstance(d,list) else d.get('candidates', d.get('items', []))\nc=[x for x in items if x.get('candidate_key')=='m001'][0]\nkeep={k:v for k,v in c.items() if k not in ('rules',)}\nprint(json.dumps(keep, ensure_ascii=False, indent=1))\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nd=json.load(open('runs/20260814T120042Z/strategy-plan.json'))\nitems = d if isinstance(d,list) else d.get('strategies', d.get('candidates', d.get('items', [])))\nif isinstance(items, dict): items=[items]\nfor s in items:\n    if 'm001' in json.dumps(s):\n        print(json.dumps(s, ensure_ascii=False, indent=1)[:3000]); break\""
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "preflight",
+      "arguments": {}
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Lech Poznań\" Klaksvik matches postponed fog Faroe Islands rescheduled Friday"
+      }
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {}
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "market_id": "3269366"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls docs/ openclaw/ 2>/dev/null; grep -rl \"recheck\" docs/ | head -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -A 30 \"T-2\\|T2 \" docs/scheduling.md | head -60; echo \"===cron dir===\"; ls openclaw/cron/ | head"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat docs/scheduling.md | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport sqlite3\ncon=sqlite3.connect('data/trader.db')\ncon.row_factory=sqlite3.Row\ncur=con.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\")\nprint([r[0] for r in cur])\n\" "
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport sqlite3, json\ncon=sqlite3.connect('data/trader.db')\ncon.row_factory=sqlite3.Row\nr=con.execute(\\\"SELECT * FROM workflow_runs WHERE workflow_id='wf-20260814T120042Z-aeb29017669f'\\\").fetchone()\nprint(dict(r) if r else None)\nprint('---research_runs latest---')\nfor row in con.execute('SELECT * FROM research_runs ORDER BY rowid DESC LIMIT 3'):\n    d=dict(row); print({k:d.get(k) for k in ['run_id','stage','status','created_at'] if k in d})\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport sqlite3\ncon=sqlite3.connect('data/trader.db')\ncon.row_factory=sqlite3.Row\ncols=[r[1] for r in con.execute('PRAGMA table_info(workflow_runs)')]\nprint('cols:',cols)\nfor row in con.execute('SELECT * FROM workflow_runs ORDER BY rowid DESC LIMIT 2'):\n    print(dict(row))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn \"awaiting_t24_research\" trader/ --include=\"*.py\" | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n 1,120p trader/operations_storage.py"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn \"t24_finalized\\|mark_stage\\|advance\" trader/*.py | grep -v operations_storage | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n 120,260p trader/operations.py"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n \"daily-auto-execute\\|daily_auto_execute\" trader/cli.py | head -5; grep -n \"def .*auto_execute\\|no_action\" trader/operations.py | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n 340,470p trader/cli.py"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "market_id": "3269366"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n \"_await_t24_research\" trader/operations.py; awk '/def _await_t24_research/,/def _advance_t2/' trader/operations.py | head -100"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && awk '/def _assess_t24_lineage/,/^    def [a-z_]+\\(self.*$/' trader/operations.py | head -80; grep -n \"_load_manifest\\|_manifest_path\\|manifest\" trader/operations.py | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nd=json.load(open('runs/20260814T120042Z/candidates.json'))\nitems = d if isinstance(d,list) else d.get('candidates', d.get('items', []))\nkeys=[c.get('candidate_key') for c in items]\nprint('manifest candidates:', len(keys)); print(sorted(keys))\nimport pathlib\nhave={p.stem for p in pathlib.Path('runs/20260814T120042Z/research').glob('*.json')}\nmissing=[k for k in keys if k not in have]\nprint('missing:', sorted(missing))\nfor c in items:\n    if c.get('candidate_key') in missing:\n        print(c.get('candidate_key'), c.get('market_id'), c.get('home_team'),'vs',c.get('away_team'), c.get('kickoff_beijing'))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat openclaw/cron/cron-manifest.yaml | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat openclaw/prompts/t2-confirm.md 2>/dev/null | head -60; echo \"===scan prompt tail===\"; grep -A15 \"daily-finalize\\|finalize\" openclaw/prompts/scan-6h.md | head -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nd=json.load(open('runs/20260814T120042Z/strategy-plan.json'))\nitems = d if isinstance(d,list) else d.get('strategies', d.get('candidates', d.get('items', [])))\nprint('plan entries:', len(items) if isinstance(items,list) else type(items))\nif isinstance(items,list):\n    for s in items: print(s.get('candidate_key'), s.get('decision'), s.get('recommended_strategy_id'))\n\"; echo \"===\"; grep -n \"daily_recheck_prepare\\|recheck_prepare\" trader/cli.py | head; "
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n 180,240p trader/cli.py"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "0b52cb21-5725-465a-8d74-6c0cec28763d",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 598756,
+      "model_calls": 44,
+      "tool_calls": 48
+    }
+  }
+}

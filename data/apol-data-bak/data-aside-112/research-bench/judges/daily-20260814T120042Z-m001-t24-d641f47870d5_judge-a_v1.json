@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m001-t24-d641f47870d5",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0-365scores",
+    "evidence-1-espn",
+    "evidence-2-fotmob",
+    "evidence-3-22bet-preview"
+  ],
+  "reasoning": "Multi-sourced away case but turf/trip, defensive fragility, fragile aggregate, draw risk; WATCH."
+}

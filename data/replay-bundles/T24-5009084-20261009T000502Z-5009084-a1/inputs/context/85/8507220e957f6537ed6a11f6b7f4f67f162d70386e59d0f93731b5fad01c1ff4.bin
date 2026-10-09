@@ -1,0 +1,47 @@
+{
+  "query": "PSG recent form last 5 matches October 2026 results wins losses",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1026,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c2e93f05543c63e0\">>>\nSource: Web Search\n---\nParis Saint-Germain 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c2e93f05543c63e0\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/160/paris-saint-germain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"15b258ccc6e0ee7f\">>>\nSource: Web Search\n---\nGet all the Paris Saint-Germain results for the 2026 season on ESPN. Includes all the Paris Saint-Germain results from all national and international games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"15b258ccc6e0ee7f\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7fc76e6a0e2e9fc2\">>>\nSource: Web Search\n---\nPSG statistics, fixtures and results - Ligue 1 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7fc76e6a0e2e9fc2\">>>",
+      "url": "https://sportstats365.com/football/ligue-1/2025-2026/teams/paris-sg",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17707ff00fa9b6a1\">>>\nSource: Web Search\n---\nHere you will find PSG&#x27;s statistics from the Ligue 1 2025/2026 season. You can check PSG&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17707ff00fa9b6a1\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6f2462f4377f9014\">>>\nSource: Web Search\n---\nParis Saint-Germain Men's Team Fixtures and Results\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6f2462f4377f9014\">>>",
+      "url": "https://www.psg.fr/en/mens-football/fixtures",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3879eee25a0f0c34\">>>\nSource: Web Search\n---\nWEDNESDAY OCTOBER 14 2026Etihad Stadium · Buy tickets · Man City vs Paris · L1 · Matchweek 7 · Strasbourg · Paris · SATURDAY OCTOBER 17 2026Stade de la Meinau · Watch · Match Center · Strasbourg vs Paris · UCL · Matchweek 3 · Paris · Barcelona ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3879eee25a0f0c34\">>>",
+      "published": "September 4, 2026",
+      "siteName": "www.psg.fr"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c3c0bf5428627b8e\">>>\nSource: Web Search\n---\nParis Saint-Germain - fixtures, team info and top players\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c3c0bf5428627b8e\">>>",
+      "url": "https://www.fotmob.com/teams/9847/overview/paris-saint-germain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5e82f9ed8a6e92b4\">>>\nSource: Web Search\n---\nParis Saint-Germain have been in strong form recently, <strong>winning 3 of their last 5 matches (60% win rate).</strong> They have scored 12 goals and conceded 6 during this period. Overall, they have shown good attacking threat.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5e82f9ed8a6e92b4\">>>",
+      "published": "September 4, 2026",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"860c6422b6a2a746\">>>\nSource: Web Search\n---\nParis | Matches | UEFA Champions League 2026/27 | UEFA.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"860c6422b6a2a746\">>>",
+      "url": "https://www.uefa.com/uefachampionsleague/clubs/52747--paris/matches/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"350321c5d001bc44\">>>\nSource: Web Search\n---\nClick for all Paris fixtures and results in UEFA Champions League 2026/2027.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"350321c5d001bc44\">>>",
+      "published": "August 29, 2026",
+      "siteName": "www.uefa.com"
+    }
+  ]
+}

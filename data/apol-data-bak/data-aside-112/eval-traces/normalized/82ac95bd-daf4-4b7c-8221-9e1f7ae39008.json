@@ -1,0 +1,216 @@
+{
+  "case_id": "openclaw:82ac95bd-daf4-4b7c-8221-9e1f7ae39008",
+  "tool_calls": [
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Bodø/Glimt vs Saint-Gilloise Champions League August 11 2026 team news injuries lineup"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Bodø Glimt Saint-Gilloise Champions League August 11 2026 team news injuries"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la workflows/ 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la *.json 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -name \"*20260810*\" -type f 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la logs/ 2>/dev/null | tail -5"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find data/research-bench -name \"*evidence*\" -type f 2>/dev/null | head -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find data/research-bench -type d 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la research/ 2>/dev/null | head -15"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -name \"*Bodo*\" -o -name \"*Glimt*\" -o -name \"*Saint-Gilloise*\" 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat workflows/* | grep -i \"bodo\\|glimt\\|saint\\|gilloise\" | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la workflows/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la data/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sqlite3 trader.db \"SELECT * FROM candidates WHERE market_id = '3226762' LIMIT 5;\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sqlite3 trader.db \".schema candidates\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"import sqlite3; conn = sqlite3.connect('trader.db'); cursor = conn.cursor(); cursor.execute('SELECT * FROM candidates WHERE market_id = ? LIMIT 5', ('3226762',)); print(cursor.fetchall()); conn.close()\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"import sqlite3; conn = sqlite3.connect('trader.db'); cursor = conn.cursor(); cursor.execute('SELECT name FROM sqlite_master WHERE type=\\\"table\\\"'); print([row[0] for row in cursor.fetchall()]); conn.close()\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | head -30"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/candidates.md 2>&1 | head -100"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la runs/20260810T005207Z/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py quote --market 3226762 --json 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t24-attempts/be0348e29da4b27d26bc83003a844a4bb76da97be818fcfae6dfa4a3d296abf5/strategy-plan.md 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --workflow wf-20260810T005207Z-d8eb6af633c1 --candidate-key m002 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --run 20260810T005207Z 2>&1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "82ac95bd-daf4-4b7c-8221-9e1f7ae39008",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 389459,
+      "model_calls": 23,
+      "tool_calls": 37
+    }
+  }
+}

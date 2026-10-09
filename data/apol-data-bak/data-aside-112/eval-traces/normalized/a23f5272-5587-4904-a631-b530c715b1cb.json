@@ -1,0 +1,161 @@
+{
+  "case_id": "openclaw:a23f5272-5587-4904-a631-b530c715b1cb",
+  "tool_calls": [
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "FK Kauno Žalgiris vs GNK Dinamo Zagreb Champions League qualification August 2026 team news injuries lineup"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --workflow wf-20260810T005207Z-d8eb6af633c1 --market 3226765 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py list-runs 2>&1 | head -50"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226765"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "FK Kauno Žalgiris Dinamo Zagreb UEFA Champions League 2026-08 pažeidimai traumos sudėtis"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "考纳斯扎尔吉里斯 萨格勒布迪纳摩 欧冠 伤停 首发 2026年8月"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.sportsmole.co.uk/football/kauno-zalgiris/champions-league/preview/kauno-zalgiris-vs-dinamo-zagreb-prediction-team-news-lineups_602682.html"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Kauno Žalgiris Dinamo Zagreb team news lineups injuries August 11 2026"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "GNK Dinamo Zagreb injuries suspensions lineup Kauno Žalgiris August 2026"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Dinamo Zagreb 2-0 Slaven Belupo August 2026 lineup injuries"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Kauno Žalgiris 2-0 Hegelmann Litauen August 2026 lineup form"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "GNK Dinamo Zagreb official website team news injuries August 2026"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "FK Kauno Žalgiris oficiali svetainė naujienos sužalojimai 2026 rugpjūtis"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Kaunas weather forecast August 11 2026 Darius Girėno stadium"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Dinamo Zagreb unbeaten 26 matches 2026 stats"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.telecomasia.net/sports-betting/tips/football/uefa-champions-league/kauno-zalgiris-vs-dinamo-zagreb-match-prediction-11-august-2026/"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Telecomasia Kauno Žalgiris Dinamo Zagreb perfect condition 26 matches"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Kauno Žalgiris Dinamo Zagreb second leg prediction August 11"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "a23f5272-5587-4904-a631-b530c715b1cb",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 591017,
+      "model_calls": 22,
+      "tool_calls": 26
+    }
+  }
+}

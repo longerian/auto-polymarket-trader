@@ -1,0 +1,342 @@
+{
+  "case_id": "openclaw:de19a0cc-386f-4519-bbc9-3bdeb333f0b0",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py health"
+      }
+    },
+    {
+      "name": "diagnostics",
+      "arguments": {}
+    },
+    {
+      "name": "diagnostics",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | grep -iE \"diagnos|resolve|close\" ; python trader.py diagnostics --help 2>&1 | tail -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py db-backup --dir backups --keep 14"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la AUTO_TUNING_RULES.md lessons-learned.md 2>/dev/null; find . -maxdepth 3 -name \"AUTO_TUNING_RULES.md\" -o -maxdepth 3 -name \"lessons-learned.md\" 2>/dev/null | grep -v node_modules | head"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cat /tmp/daily_run_20260814.json | python3 -m json.tool"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cat ~/Documents/auto-polymarket-trader/runs/20260814T120042Z/candidates.md"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cat ~/Documents/auto-polymarket-trader/runs/20260814T120042Z/research-brief.md 2>/dev/null | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nwith open('runs/20260814T120042Z/candidates.json') as f:\n    data = json.load(f)\ncands = data if isinstance(data, list) else data.get('candidates', data)\nfor c in cands:\n    k = c.get('key') or c.get('candidate_key')\n    if k in ('m006','m015','m016'):\n        print(json.dumps(c, ensure_ascii=False, indent=1))\n\""
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Colorado Rapids vs Sporting Kansas City August 15 2026 preview injury report lineup\" --topic news --days 5 -n 8 2>&1 | head -100"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && timeout 25 node scripts/search.mjs \"Sporting Kansas City Colorado Rapids August 2026 preview\" --topic news --days 5 -n 6 2>&1 | head -60; echo \"---TAVILY2_EXIT=$?\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && timeout 30 node scripts/search.mjs \"Atlante vs Toluca Agosto 2026 Liga MX previa lesionados alineación\" --topic news --days 5 -n 8 2>&1 | head -80; echo \"EXIT=$?\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && timeout 30 node scripts/search.mjs \"Atlante Toluca agosto 15 2026 previa pronóstico bajas\" --topic news --days 6 -n 8 2>&1 | head -80; echo \"EXIT=$?\""
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && timeout 30 node scripts/search.mjs \"Monterrey vs FC Juárez agosto 15 2026 pronóstico alineación lesionados jornada 4\" --topic news --days 6 -n 8 2>&1 | head -80; echo \"EXIT=$?\""
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && timeout 30 node scripts/search.mjs \"Sporting KC Johnsen red card suspension Colorado Rapids August 15 injury report\" --days 8 -n 6 2>&1 | head -70; echo \"EXIT=$?\""
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Toluca vs LAFC Leagues Cup August 2026 result Apertura 2026 Toluca form"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && timeout 30 node scripts/search.mjs \"Colorado Rapids form last matches August 2026 Navarro standings Western Conference\" --days 10 -n 6 2>&1 | head -60; echo \"EXIT=$?\""
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && timeout 35 node scripts/search.mjs \"Colorado Rapids August 2026 MLS form Rafael Navarro goals\" -n 6 --topic news --days 10 > /tmp/m16_form.json 2>&1; echo \"EXIT=$?\"; head -c 3000 /tmp/m16_form.json"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "site:x.com OR site:twitter.com Monterrey FC Juarez OR \"Colorado Rapids\" \"Sporting KC\" OR Atlante Toluca August 2026"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '80,140p' runs/20260814T120042Z/research-brief.md; echo \"===EXISTS===\"; ls runs/20260814T120042Z/research/ 2>/dev/null; ls -t runs/ | head -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la runs/20260814T120042Z/research/ && echo \"===m016===\" && cat runs/20260814T120042Z/research/m016.json | head -50"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/research/m006.json && echo \"=====M015=====\" && cat runs/20260814T120042Z/research/m015.json"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "edit",
+      "arguments": {}
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "wf-20260814T120042Z-aeb29017669f"
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "wf-20260814T120042Z-aeb29017669f"
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {}
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "wf-20260814T120042Z-aeb29017669f"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "wf-20260814T120042Z-aeb29017669f"
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "wf-20260814T120042Z-aeb29017669f"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn \"request rejected\" --include=\"*.py\" -l | head -5 && grep -rn \"request rejected\" --include=\"*.py\" trader.py src/ 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n \"request rejected\" trader/cli.py | head -5 && grep -n -B5 -A5 \"request rejected\" trader/cli.py | head -40"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "run_id": "wf-20260814T120042Z-aeb29017669f"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '150,175p' trader/cli.py && grep -n \"def finalize\" trader/daily.py | head -3"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '327,435p' trader/daily.py"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la runs/20260814T120042Z/ | grep -iE \"strategy|plan|sha256\" ; grep -n \"_finalize_candidate\" trader/daily.py | head -3"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/strategy-plan.md"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n -A25 \"_t24_input_fingerprint\" trader/daily.py | head -40"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nwith open('runs/20260814T120042Z/candidates.json') as f:\n    data = json.load(f)\ncands = data if isinstance(data, list) else data.get('candidates', data)\nfor c in cands:\n    k = c.get('key') or c.get('candidate_key')\n    if k in ('m001','m012','m018'):\n        print(k, '|', c.get('market_id'), '|', c.get('home_team'), 'vs', c.get('away_team'), '|', c.get('competition'), '| kickoff_utc:', c.get('kickoff_utc'))\n\""
+      }
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "sessions_list",
+      "arguments": {}
+    },
+    {
+      "name": "sessions_list",
+      "arguments": {}
+    },
+    {
+      "name": "sessions_send",
+      "arguments": {}
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls memory/ 2>/dev/null; ls memory/decisions/ 2>/dev/null | tail -5; find memory -name \"*decision*\" -maxdepth 2 2>/dev/null | head"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && tail -40 memory/decision-log.md && echo \"===TEMPLATE===\" && head -30 memory/DECISION_TEMPLATE.md"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "de19a0cc-386f-4519-bbc9-3bdeb333f0b0",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 599748,
+      "model_calls": 63,
+      "tool_calls": 63
+    }
+  }
+}

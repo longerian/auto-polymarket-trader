@@ -1,0 +1,185 @@
+{
+  "case_id": "openclaw:92370b45-1e09-4cc6-931c-3730c93ca16b",
+  "tool_calls": [
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py health 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py db-backup --dir backups --keep 14 2>&1"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "find ~/Documents/auto-polymarket-trader -maxdepth 2 -name \"*.md\" -o -name \"AUTO_TUNING*\" -o -name \"lessons*\" 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "NK Celje vs Ararat-Armenia FA Champions League 2026 injury suspension lineup"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Արարատ-Հայաստան Չեմպիոնների լիգա 2026 վնասվածք որակազրկում"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "UEFA Champions League qualifiers 2026 NK Celje Ararat-Armenia FA"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "NK Celje Champions League 2026 poškodbe suspendiranje predvidena postavitev"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "NK Celje August 2026 injuries suspensions yellow cards"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.uefa.com/uefachampionsleague/match/2049103--ararat-armenia-vs-celje/"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "NK Celje nogomet poletno okrepitve 2026 novi igralci"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "NK Celje Champions League 2026 qualifying preview Slovan Egnatia Rrogozhine"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Ararat Armenia 2-1 Celje first leg analysis goals red cards 2026"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "20260811T000034Z"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260811T000034Z-d2b17676363b",
+        "market_id": "3226774"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py execute --strategy daily-20260811T000034Z-m001-1_1_1-conservative --approve --paper 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py execute --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py execute --strategy daily-20260811T000034Z-m001-1_1_1-conservative --approve 2>&1"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1 || echo \"备份脚本不存在或执行失败\""
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "92370b45-1e09-4cc6-931c-3730c93ca16b",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 277222,
+      "model_calls": 30,
+      "tool_calls": 33
+    }
+  }
+}

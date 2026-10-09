@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260821T000241Z-m022-t2-bd9b6e381d86",
+  "label": "WATCH",
+  "confidence": 0.63,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "reasoning": "Better evidence than T-24 but DC 9 draws direct draw-risk contrary."
+}

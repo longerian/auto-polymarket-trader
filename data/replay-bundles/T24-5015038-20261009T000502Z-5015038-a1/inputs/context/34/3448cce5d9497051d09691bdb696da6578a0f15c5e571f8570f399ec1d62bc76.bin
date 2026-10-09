@@ -1,0 +1,46 @@
+{
+  "query": "Getafe 2026-27 La Liga results W D L goals for against",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 958,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"525e86e7669ad20a\">>>\nSource: Web Search\n---\nGetafe statistics, fixtures and results - La Liga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"525e86e7669ad20a\">>>",
+      "url": "https://sportstats365.com/football/la-liga/2025-2026/teams/getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"539ec45b3af1e256\">>>\nSource: Web Search\n---\nGetafe&#x27;s most games had <strong>under 2.5 goals</strong>. 74 % of matches were <strong>under 2.5 goals</strong> so far. ... Here you will find Getafe&#x27;s statistics from the La Liga 2025/2026 season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"539ec45b3af1e256\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d96046d6c1a1fc6d\">>>\nSource: Web Search\n---\nGetafe Stats, La Liga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d96046d6c1a1fc6d\">>>",
+      "url": "https://fbref.com/en/squads/7848bd64/Getafe-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fc4530a7539972c0\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Getafe.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fc4530a7539972c0\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c2b4160b176a7bbf\">>>\nSource: Web Search\n---\nGetafe — Stats, Goal Times & Data vs Market 2026-2027\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c2b4160b176a7bbf\">>>",
+      "url": "https://www.football-charts.com/leagues/spain/laliga/teams/getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"78efc65d16796eb3\">>>\nSource: Web Search\n---\nGetafe are 11th in the 2026-2027 LaLiga after 7 matches — 8 points from a 2-2-3 record, <strong>4 goals scored</strong> and 7 conceded. Their points and market-implied expected points (9.0) are within a couple of points — a table position the performances support. Form over the last five: LDDLW, 5 points.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"78efc65d16796eb3\">>>",
+      "published": "September 2, 2026",
+      "siteName": "www.football-charts.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ccc192c041136b35\">>>\nSource: Web Search\n---\nGetafe | League Table | Spanish La Liga | 2026-2027 | Football Web Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ccc192c041136b35\">>>",
+      "url": "https://www.footballwebpages.co.uk/getafe/league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7f56ab6184c1fd6b\">>>\nSource: Web Search\n---\nLive Football Scores, League Tables, Form Guides, Attendances, Latest News and other stats from the Premier League, Football League and Non-League football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7f56ab6184c1fd6b\">>>",
+      "siteName": "www.footballwebpages.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f82ce598166c7673\">>>\nSource: Web Search\n---\nLaLiga 2026/2027 table, schedule & stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f82ce598166c7673\">>>",
+      "url": "https://www.sofascore.com/football/tournament/spain/laliga/8",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fa38ca437dd0dbdb\">>>\nSource: Web Search\n---\nThe average number of goals in LaLiga is 2.69. The LaLiga usually starts in August and ends in May. The teams in LaLiga are placed in 3 groups. ... LaLiga, also known as Campeonato Nacional de Liga de Primera División, LaLiga EA Sports, is a professional football league in Spain for men.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fa38ca437dd0dbdb\">>>",
+      "published": "1 week ago",
+      "siteName": "www.sofascore.com"
+    }
+  ]
+}

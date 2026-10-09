@@ -1,0 +1,45 @@
+{
+  "query": "Espanyol recent form 2026-27 season results",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1082,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"874860d39a0d0411\">>>\nSource: Web Search\n---\nEspanyol Fixtures & Results 2026/2027 Season | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"874860d39a0d0411\">>>",
+      "url": "https://www.goal.com/en-us/team/espanyol/fixtures-results/c8llrezkm3b3op4afrou6b487",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ac011711e8985daf\">>>\nSource: Web Search\n---\nEspanyol · ESP · 0 · FT · July 2026 · 18 Jul · Club Friendlies · UE Olot · OLO · 0 · Espanyol · ESP · 3 · FT · 21 Jul · Club Friendlies · Espanyol · ESP · 4 · Pau · PAU · 0 · FT · 25 Jul · Club Friendlies · Espanyol · ESP · 1 · Sabadell ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ac011711e8985daf\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8674c33505d1f4cf\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8674c33505d1f4cf\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3fea29949e2b1a0e\">>>\nSource: Web Search\n---\nPrevious Season · Record: 2-1-4, ... (1st Tier) <strong>Home Record: 1-1-2, 4 points Away Record: 1-0-2, 3 points · Goals: 10 (1.43 per game), Goals Against: 10 (1.43 per game), Diff: 0 · Last Match: Loss 1–3 vs Elche</strong> · Next Match: ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3fea29949e2b1a0e\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"732751f5d63b36e0\">>>\nSource: Web Search\n---\nLatest RCD Espanyol de Barcelona Results in Primera División | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"732751f5d63b36e0\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/rcd-espanyol/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3c12c3c0153c5a36\">>>\nSource: Web Search\n---\nEnter and check the latest RCD Espanyol de Barcelona results in Primera División. All the RCD Espanyol de Barcelona news on the official LALIGA website.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3c12c3c0153c5a36\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"704c982c85ba202d\">>>\nSource: Web Search\n---\nRCD Espanyol Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"704c982c85ba202d\">>>",
+      "url": "https://footystats.org/clubs/reial-club-deportiu-espanyol-280",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3c6abaed83e66c08\">>>\nSource: Web Search\n---\nThis season in La Liga, RCD Espanyol&#x27;s form is not yet known overall with <strong>0 wins, 0 draws, and 0 losses</strong>. This performance currently places RCD Espanyol at 0 out of 20 teams in the La Liga Table, winning 0% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3c6abaed83e66c08\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1d62df489f98a0f0\">>>\nSource: Web Search\n---\nEspanyol Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1d62df489f98a0f0\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/la-liga/espanyol",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"20b1f67b92df17c1\">>>\nSource: Web Search\n---\nEspanyol have played 6 games in the 2026 season and stand 8th in Spanish LALIGA. They have <strong>won 2, drawn 1 and lost 3, scoring 9 and conceding 7.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"20b1f67b92df17c1\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    }
+  ]
+}

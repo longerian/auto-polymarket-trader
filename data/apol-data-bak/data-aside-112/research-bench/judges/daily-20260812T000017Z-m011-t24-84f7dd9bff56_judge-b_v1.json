@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260812T000017Z-m011-t24-84f7dd9bff56",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0-cloverdale-rode-preview",
+    "evidence-1-transfermarkt",
+    "evidence-2-betfred-insights"
+  ],
+  "reasoning": "Duplicate of Hearts-Benfica case; same CLEAR."
+}

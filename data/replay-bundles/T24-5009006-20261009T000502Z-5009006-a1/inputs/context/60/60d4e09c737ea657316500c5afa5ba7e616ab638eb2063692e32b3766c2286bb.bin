@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim home form 2026 Bundesliga goals scored conceded",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1035,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c1be60d951ac338\">>>\nSource: Web Search\n---\nHoffenheim statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c1be60d951ac338\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/hoffenheim",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9729eee756206116\">>>\nSource: Web Search\n---\nHoffenheim scored 1.9 goals on average in their Bundesliga 2025/2026 games. They scored most of their goals at home, <strong>2.1 goals on average</strong>. Playing away they scored 1.8 goals per game. Hoffenheim conceded 1.53 goals on average. They conceded most goals while playing as guests, 1.82 goals on average.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9729eee756206116\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0de773c1ec85def5\">>>\nSource: Web Search\n---\nHoffenheim Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0de773c1ec85def5\">>>",
+      "url": "https://footystats.org/clubs/tsg-1899-hoffenheim-49",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"136f4eafa74031ee\">>>\nSource: Web Search\n---\nHoffenheim&#x27;s home form is average with the following results : <strong>1 wins, 0 draws, and 1 losses</strong>. And their away form is considered poor, as a result of 0 wins, 0 draws, and 2 losses.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"136f4eafa74031ee\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cbdb928155d2bd47\">>>\nSource: Web Search\n---\nHoffenheim Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cbdb928155d2bd47\">>>",
+      "url": "https://fbref.com/en/squads/033ea6b8/Hoffenheim-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e990b26ba4068f28\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Hoffenheim.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e990b26ba4068f28\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"612deec6927a9795\">>>\nSource: Web Search\n---\nHoffenheim Stats 2026/2027 - Form, Recent Matches & Bet Builder Picks | Statz\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"612deec6927a9795\">>>",
+      "url": "https://statz.ai/team/tsg-hoffenheim",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9066ebc6025bb51a\">>>\nSource: Web Search\n---\nHoffenheim average 1.8 goals per Bundesliga game in 2026/2027 across 4 matches, conceding <strong>2.5 per game</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9066ebc6025bb51a\">>>",
+      "siteName": "statz.ai"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d7ebda24a7ffb9a2\">>>\nSource: Web Search\n---\nBundesliga scored / conceded first\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d7ebda24a7ffb9a2\">>>",
+      "url": "https://www.soccerstats.com/table.asp?league=germany&tid=sc",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9793449cc65d7359\">>>\nSource: Web Search\n---\nGerman Bundesliga stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9793449cc65d7359\">>>",
+      "siteName": "www.soccerstats.com"
+    }
+  ]
+}

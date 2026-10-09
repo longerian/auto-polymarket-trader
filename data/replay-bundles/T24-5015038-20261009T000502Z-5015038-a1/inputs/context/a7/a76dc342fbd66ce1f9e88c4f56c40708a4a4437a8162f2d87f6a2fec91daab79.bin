@@ -1,0 +1,48 @@
+{
+  "query": "Barcelona perfect 8 wins 8 La Liga 2026-27 36 goals record",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1251,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"89ddaaedb4ae804f\">>>\nSource: Web Search\n---\nBarcelona scores 36 goals in first 8 games of 2026-27 season, setting new club record for best start| All Football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"89ddaaedb4ae804f\">>>",
+      "url": "https://m.allfootballapp.com/news/La-Liga/Barcelona-scores-36-goals-in-first-8-games-of-2026-27-season-setting-new-club-record-for-best-start/5416394",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b07e2f42fefa4cd\">>>\nSource: Web Search\n---\nAccording to official Barcelona news, <strong>Hansi Flick&#x27;s</strong> Barcelona has showcased formidable attacking power this season, scoring 36 goals in the first 8 official matches of the 2026-27 season with a perfect record of 8 wins, setting a new club record for the best start to a season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b07e2f42fefa4cd\">>>",
+      "siteName": "m.allfootballapp.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b6edb1f305995561\">>>\nSource: Web Search\n---\nBarcelona scores 36 goals in first 8 games of 2026-27 season, setting new club record for best start | AllFootball\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b6edb1f305995561\">>>",
+      "url": "https://www.allfootballapp.com/articles/5416394-barcelona-scores-36-goals-first-8",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5f973ad12b08b368\">>>\nSource: Web Search\n---\nAccording to official Barcelona news, <strong>Hansi Flick&#x27;s</strong> Barcelona has showcased formidable attacking power this season, scoring 36 goals in the first 8 official matches of the 2026-27 season with a perfect record of 8 wins, setting a new club record ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5f973ad12b08b368\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.allfootballapp.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"28fe8e5474da48da\">>>\nSource: Web Search\n---\nBarcelona on historic scoring pace after explosive start to campaign - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"28fe8e5474da48da\">>>",
+      "url": "https://sports.yahoo.com/articles/barcelona-historic-scoring-pace-explosive-130000331.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"96dd21b0950f2d6f\">>>\nSource: Web Search\n---\n<strong>Barcelona has scored 36 goals across its first eight competitive matches of 2026/27</strong>, with 31 coming in LaLiga and five in its Champions League win over Feyenoord.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"96dd21b0950f2d6f\">>>",
+      "published": "4 days ago",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"31b6346199718781\">>>\nSource: Web Search\n---\nGoals galore! Why Barça's start to season is best in Europe's top leagues for almost 100 years\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"31b6346199718781\">>>",
+      "url": "https://www.espn.com/soccer/story/_/id/50004145/why-barcelona-start-season-laliga-champions-league-best-europe-top-5-leagues-almost-100-years",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1ca402fce43a4727\">>>\nSource: Web Search\n---\nBefore their campaign was so rudely interrupted by a three-week international break, <strong>Barça won their first eight games of the season in all competitions, scoring 36 goals and conceding just eight.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1ca402fce43a4727\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9c62ae70612a4b36\">>>\nSource: Web Search\n---\n36 goals, 4.5 per game and counting: Stop Barca if you can! | The Daily Star\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9c62ae70612a4b36\">>>",
+      "url": "https://www.thedailystar.net/sports/football/news/36-goals-45-game-and-counting-stop-barca-if-you-can-4277696",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2365badde37f2077\">>>\nSource: Web Search\n---\n<strong>Barcelona have now won seven straight in La Liga and eight consecutive matches in all competitions</strong>, setting the tone for a start in which the attack has become a statistical outlier.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2365badde37f2077\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.thedailystar.net"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "case_id": "openclaw:f721adc2-c1b2-4122-9079-b75b7b8e5164",
+  "tool_calls": [
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Lyon vs Sparta Praha Champions League August 11 2026 team news injuries lineup"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.sportsmole.co.uk/football/sparta-prague/champions-league/preview/lyon-vs-sparta-prague-prediction-team-news-lineups_602705.html"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --workflow wf-20260810T005207Z-d8eb6af633c1 --candidate-key m010 2>&1"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://footballwhispers.com/blog/lyon-vs-sparta-prague-prediction-11-08-2026/"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Lyon Sparta Prague injuries team news Lacazette Cherki lineup Champions League qualifier August 2026"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Olympique Lyonnais\" OR \"Lyon\" \"Sparta Praha\" OR \"Sparta Prague\" blessure absent lineup starting XI August 11 2026"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1 && echo \"---\" && ls -la workflows/ 2>&1 | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | head -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -name \"*.json\" -path \"*wf-20260810*\" 2>/dev/null; find . -name \"*.json\" -path \"*workflow*\" 2>/dev/null | head -10; ls -la runs/ 2>/dev/null || ls -la data/ 2>/dev/null || ls -la . 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --run 20260810T005207Z 2>&1"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "run_id": "20260810T005207Z"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {}
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -laR runs/20260810T005207Z/ 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/research/m010.json 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/research-t2/m010.template.json 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2-strategy-plan.md.bak 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/strategy-plan.json 2>&1 | python3 -c \"import sys,json; d=json.load(sys.stdin); [print(json.dumps(c, indent=2)) for c in d.get('candidates',[]) if c.get('key')=='m010']\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2-candidates.json 2>&1 | python3 -c \"import sys,json; d=json.load(sys.stdin); [print(json.dumps(c, indent=2)) for c in d.get('candidates',[]) if c.get('key')=='m010']\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la runs/20260810T005207Z/t2/ 2>&1 && echo \"---\" && ls -laR runs/20260810T005207Z/t2/m010/ 2>/dev/null || echo \"no t2/m010 dir\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2-candidates.json 2>&1 | python3 -c \"\nimport sys, json\nd = json.load(sys.stdin)\nprint('Keys in t2-candidates:', list(d.keys())[:10])\ncandidates = d.get('candidates', d.get('markets', []))\nprint(f'Total candidates: {len(candidates)}')\nfor c in candidates:\n    key = c.get('key', c.get('candidate_key', ''))\n    if key == 'm010':\n        print(json.dumps(c, indent=2))\n        break\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py quote --market 3226787 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2-research-brief.md 2>&1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "curl -s \"https://gamma-api.polymarket.com/events?slug=olympique-lyonnais-vs-ac-sparta-praha\" 2>&1 | python3 -c \"\nimport sys, json\ndata = json.load(sys.stdin)\nif not data:\n    print('No data')\n    sys.exit(0)\nevent = data[0]\nprint(f'Event: {event.get(\\\"title\\\")}')\nprint(f'Total Volume: {event.get(\\\"volume\\\")}')\nfor m in event.get('markets', []):\n    q = m.get('question','')\n    prices = json.loads(m.get('outcomePrices','[]'))\n    vol24 = m.get('volume24hr', 'N/A')\n    change = m.get('oneDayPriceChange', 'N/A')\n    print(f'  {q}')\n    print(f'    Prices: {prices} | 24h Vol: {vol24} | 24h Change: {change}')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/research-t2/m010.json 2>&1"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Lyon Sparta Prague preview prediction team news injuries suspensions August 11 2026 Champions League third qualifying round"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "curl -s \"https://gamma-api.polymarket.com/markets/3226787\" 2>&1 | python3 -c \"\nimport sys, json\nm = json.load(sys.stdin)\nprint(f'Question: {m.get(\\\"question\\\")}')\nprices = json.loads(m.get('outcomePrices','[]'))\nprint(f'Prices: {prices}')\nprint(f'Volume: {m.get(\\\"volume\\\")}')\nprint(f'Volume24h: {m.get(\\\"volume24hr\\\")}')\nprint(f'Liquidity: {m.get(\\\"liquidity\\\")}')\nprint(f'Best Bid: {m.get(\\\"bestBid\\\")}')\nprint(f'Best Ask: {m.get(\\\"bestAsk\\\")}')\nprint(f'Last Trade: {m.get(\\\"lastTradePrice\\\")}')\nprint(f'1d Change: {m.get(\\\"oneDayPriceChange\\\")}')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-finalize --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-finalize --run 20260810T005207Z 2>&1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-finalize --run 20260810T005207Z 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la runs/20260810T005207Z/t2-strategy-plan* 2>&1 && echo \"---\" && cat runs/20260810T005207Z/t2-strategy-plan.md 2>/dev/null || echo \"no t2-strategy-plan.md\" && echo \"---\" && cat runs/20260810T005207Z/t2-strategy-plan.json 2>/dev/null | python3 -c \"import sys,json; d=json.load(sys.stdin); print(json.dumps([c for c in d.get('candidates',[]) if c.get('candidate_key')=='m010' or c.get('key')=='m010'], indent=2))\" 2>/dev/null || echo \"no t2-strategy-plan.json\""
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {
+        "run_id": "20260810T005207Z"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport traceback, sys\nsys.path.insert(0, '.')\ntry:\n    from trader import main\n    sys.argv = ['trader.py', 'daily-recheck-finalize', '--run', '20260810T005207Z']\n    main()\nexcept Exception as e:\n    traceback.print_exc()\n\" 2>&1 | tail -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport traceback, sys\nsys.argv = ['trader.py', 'daily-recheck-finalize', '--run', '20260810T005207Z']\ntry:\n    exec(open('trader.py').read())\nexcept SystemExit:\n    pass\nexcept Exception as e:\n    traceback.print_exc()\n\" 2>&1 | tail -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la *.log 2>/dev/null; ls -la logs/ 2>/dev/null; find . -name \"*.log\" -newer runs/20260810T005207Z/t2-strategy-plan.json.bak 2>/dev/null | head -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2-strategy-plan.json.bak 2>&1 | python3 -c \"import sys,json; d=json.load(sys.stdin); print(json.dumps(d, indent=2)[:3000])\" 2>&1"
+      }
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {}
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226787"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader/runs/20260810T005207Z && cp t2-strategy-plan.json.bak t2-strategy-plan.json && cp t2-strategy-plan.md.bak t2-strategy-plan.md && echo \"restored\" && ls -la t2-strategy-plan.*"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-finalize --run 20260810T005207Z 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader/runs/20260810T005207Z && rm t2-strategy-plan.json t2-strategy-plan.md && echo \"removed\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-finalize --run 20260810T005207Z 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader/runs/20260810T005207Z/research-t2/ && echo \"=== Files ===\" && for f in *.json; do echo \"$f: $(wc -c < \"$f\") bytes\"; done && echo \"=== m010 content check ===\" && python3 -c \"import json; d=json.load(open('m010.json')); print(f'confidence: {d.get(\\\"confidence\\\")}'); print(f'evidence count: {len(d.get(\\\"evidence\\\",[]))}'); print(f'veto_reasons: {d.get(\\\"veto_reasons\\\")}')\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn \"IntegrityError\" --include=\"*.py\" | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '1090,1120p' trader/operations.py 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n \"daily-recheck-finalize\\|daily_recheck_finalize\\|recheck.finalize\\|def.*recheck_final\" trader/operations.py | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn \"recheck.finalize\\|recheck_finalize\" --include=\"*.py\" | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '205,230p' trader/cli.py 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n \"def finalize_t2_run\" trader/*.py"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '436,530p' trader/daily.py 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-finalize --run 20260810T005207Z 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "# Test CLOB API connectivity\ncurl -s --connect-timeout 10 \"https://clob.polymarket.com/prices/103325349842422357376893873102374506392256972921048982239316230456345639452171\" 2>&1 && echo \"\" || echo \"CLOB API unreachable\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "# Test with correct endpoint\ncurl -s --connect-timeout 10 \"https://clob.polymarket.com/book?token_id=103325349842422357376893873102374506392256972921048982239316230456345639452171\" 2>&1 | head -200"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "# Check all three outcome tokens from the book endpoint\n# Home (Lyon wins) yes_token\ncurl -s --connect-timeout 10 \"https://clob.polymarket.com/book?token_id=103325349842422357376893873102374506392256972921048982239316230456345639452171\" 2>&1 | python3 -c \"import sys,json; d=json.load(sys.stdin); bids={b['price']:b['size'] for b in d['bids']}; asks={a['price']:a['size'] for a in d['asks']}; print(f'Token (Home Yes): best_bid={max(bids.keys())}, best_ask={min(asks.keys())}, last={d[\\\"last_trade_price\\\"]}')\"\n\n# Draw yes_token  \ncurl -s --connect-timeout 10 \"https://clob.polymarket.com/book?token_id=67888505954456223072363193158006289128805028511484185262323505611385049497617\" 2>&1 | python3 -c \"import sys,json; d=json.load(sys.stdin); bids={b['price']:b['size'] for b in d['bids']}; asks={a['price']:a['size'] for a in d['asks']}; print(f'Token (Draw Yes): best_bid={max(bids.keys())}, best_ask={min(asks.keys())}, last={d[\\\"last_trade_price\\\"]}')\"\n\n# Away yes_token\ncurl -s --connect-timeout 10 \"https://clob.polymarket.com/book?token_id=26227078139429741663005670488389195519432046145165299796437976690584039175108\" 2>&1 | python3 -c \"import sys,json; d=json.load(sys.stdin); bids={b['price']:b['size'] for b in d['bids']}; asks={a['price']:a['size'] for a in d['asks']}; print(f'Token (Away Yes): best_bid={max(bids.keys())}, best_ask={min(asks.keys())}, last={d[\\\"last_trade_price\\\"]}')\""
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "f721adc2-c1b2-4122-9079-b75b7b8e5164",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 346418,
+      "model_calls": 49,
+      "tool_calls": 63
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "case_id": "openclaw:87cbd0e2-ac45-4543-a3f6-d325643a0af6",
+  "tool_calls": [
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls -la ~/Documents/auto-polymarket-trader/memory/reviews/ | tail -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/paper_settle.py --dry-run 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && sqlite3 data/trader.db \"SELECT id, market_slug, strategy, decision, probability, status, created_at, resolved_at, decision_hit FROM strategy_results ORDER BY created_at DESC LIMIT 10;\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute('SELECT * FROM strategy_results ORDER BY created_at DESC LIMIT 8').fetchall()\nif rows:\n    print('列名:', rows[0].keys())\nfor r in rows:\n    print(dict(r))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# 表结构\nfor row in conn.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\"):\n    print('TABLE:', row[0])\nprint()\ncols = [r[1] for r in conn.execute('PRAGMA table_info(strategy_results)')]\nprint('strategy_results 列:', cols)\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute('SELECT strategy_id, market_id, resolved_at, winning_outcome, decision_hit, execution_status, payload_json FROM strategy_results ORDER BY resolved_at DESC LIMIT 6').fetchall()\nfor r in rows:\n    p = json.loads(r['payload_json'] or '{}')\n    print({\n        'strategy_id': r['strategy_id'],\n        'market_id': r['market_id'],\n        'resolved_at': r['resolved_at'],\n        'win': r['winning_outcome'],\n        'hit': r['decision_hit'],\n        'exec_status': r['execution_status'],\n        'market_slug': p.get('market_slug') or p.get('slug'),\n        'league': p.get('league'),\n    })\nprint()\n# 总数\ntotal = conn.execute('SELECT COUNT(*), SUM(decision_hit) FROM strategy_results').fetchone()\nprint('总数/命中:', total[0], total[1])\n# 未结算的 markets\nprint()\nprint('--- 待结算/未写入 strategy_results 的 candidate ---')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\n# 按 resolved_at 日期聚合\nrows = conn.execute(\\\"\\\"\\\"\nSELECT substr(resolved_at,1,10) as day, COUNT(*) as total, SUM(decision_hit) as hits\nFROM strategy_results\nGROUP BY day ORDER BY day\n\\\"\\\"\\\").fetchall()\nprint('=== 按 resolved_at 日期聚合 ===')\nfor r in rows:\n    print(r['day'], 'total=', r['total'], 'hits=', r['hits'])\nprint()\n# 8/14 之后新增的 market_id 集合\nmids = conn.execute(\\\"\\\"\\\"\nSELECT DISTINCT market_id FROM strategy_results\nWHERE resolved_at >= '2026-08-14'\n\\\"\\\"\\\").fetchall()\nprint('=== 8/14 以来涉及的 market_id ===')\nfor m in mids:\n    print(m['market_id'])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nmids = ['3269363','3269366','3291140','3291143','3303693','3304197','3304346','3304498','3304655','3304824','3304918','3305046','3316703','3316731']\ncols = [r[1] for r in conn.execute('PRAGMA table_info(markets)')]\nprint('markets 列:', cols)\nprint()\nfor mid in mids:\n    m = conn.execute('SELECT * FROM markets WHERE id=?', (mid,)).fetchone()\n    if m:\n        d = dict(m)\n        print(mid, '|', d.get('slug'), '|', d.get('question'), '| close:', str(d.get('close_time'))[:16], '| resolved:', str(d.get('resolved_time'))[:16] if d.get('resolved_time') else None)\n    else:\n        print(mid, '| NOT FOUND in markets')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nmids = ['3269363','3269366','3291140','3291143','3303693','3304197','3304346','3304498','3304655','3304824','3304918','3305046','3316703','3316731']\nfor mid in mids:\n    m = conn.execute('SELECT * FROM markets WHERE market_id=?', (mid,)).fetchone()\n    if m:\n        p = json.loads(m['payload_json'] or '{}')\n        print(mid, '|', m['league'], '|', m['title'], '| starts:', str(m['starts_at'])[:16], '| closed:', str(p.get('closeTime'))[:16] if p.get('closeTime') else None)\n    else:\n        print(mid, '| NOT FOUND')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nmids = ['3269363','3269366','3291140','3291143','3303693','3304197','3304346','3304498','3304655','3304824','3304918','3305046','3316703','3316731']\nfor mid in mids:\n    m = conn.execute('SELECT title, league FROM markets WHERE market_id=?', (mid,)).fetchone()\n    rows = conn.execute('SELECT strategy_id, resolved_at, winning_outcome, decision_hit, payload_json FROM strategy_results WHERE market_id=?', (mid,)).fetchall()\n    print('===', mid, m['league'], m['title'], '===')\n    for r in rows:\n        p = json.loads(r['payload_json'] or '{}')\n        # 找预测字段\n        keys = list(p.keys())\n        print(' ', r['strategy_id'][:45], '| win:', r['winning_outcome'], '| hit:', r['decision_hit'], '| payload_keys:', keys[:8])\n        if rows and rows.index(r) == 0:\n            print('   full payload sample:', json.dumps(p, ensure_ascii=False)[:500])\n    print()\n\" 2>&1 | head -100"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nmids = ['3305046','3316703','3316731']\nfor mid in mids:\n    m = conn.execute('SELECT title, league FROM markets WHERE market_id=?', (mid,)).fetchone()\n    rows = conn.execute('SELECT strategy_id, resolved_at, winning_outcome, decision_hit, payload_json FROM strategy_results WHERE market_id=?', (mid,)).fetchall()\n    print('===', mid, m['league'], m['title'], '| results:', len(rows), '===')\n    for r in rows[:3]:\n        p = json.loads(r['payload_json'] or '{}')\n        print(' ', r['strategy_id'][:50], '| win:', r['winning_outcome'], '| hit:', r['decision_hit'], '| covered:', p.get('covered_outcomes'), '| px:', p.get('target_limit_price'))\n    print()\n# 去重比赛级统计\nprint('=== 比赛级（去重，每 market 一行）8/14 以来 ===')\nrows = conn.execute(\\\"\\\"\\\"\nSELECT market_id, COUNT(*) as n, SUM(decision_hit) as hits, MAX(winning_outcome) as win\nFROM strategy_results WHERE resolved_at >= '2026-08-14'\nGROUP BY market_id\n\\\"\\\"\\\").fetchall()\nfor r in rows:\n    m = conn.execute('SELECT title, league FROM markets WHERE market_id=?', (r['market_id'],)).fetchone()\n    print(r['market_id'], m['league'], m['title'][:45], '| results:', r['n'], '| hits:', r['hits'], '| win:', r['win'])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\n# 搜贝西克塔斯\nrows = conn.execute(\\\"SELECT market_id, league, title, starts_at FROM markets WHERE title LIKE '%eşikta%' OR title LIKE '%Besikta%' OR title LIKE '%Hradec%' OR title LIKE '%Kr%lov%'\\\").fetchall()\nprint('贝西克塔斯/赫拉德茨 markets:')\nfor r in rows:\n    print(dict(r))\n    sr = conn.execute('SELECT COUNT(*) FROM strategy_results WHERE market_id=?', (r['market_id'],)).fetchone()\n    print('  strategy_results:', sr[0])\nprint()\n# 查全部 execution_status 分布\nfor r in conn.execute('SELECT execution_status, COUNT(*) FROM strategy_results GROUP BY execution_status'):\n    print('exec_status:', r[0], r[1])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nrows = conn.execute('SELECT strategy_id, resolved_at, winning_outcome, decision_hit, payload_json FROM strategy_results WHERE market_id=\\\"3269339\\\"').fetchall()\nfor r in rows:\n    p = json.loads(r['payload_json'] or '{}')\n    print(r['strategy_id'], '| resolved:', r['resolved_at'], '| win:', r['winning_outcome'], '| hit:', r['decision_hit'], '| covered:', p.get('covered_outcomes'), '| px:', p.get('target_limit_price'))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\nconn = sqlite3.connect('data/trader.db')\ncols = [r[1] for r in conn.execute('PRAGMA table_info(market_resolutions)')]\nprint('market_resolutions 列:', cols)\nmids = ['3269339','3269363','3269366','3291140','3291143','3303693','3304197','3304346','3304498','3304655','3304824','3304918','3305046','3316703','3316731']\nfor mid in mids:\n    r = conn.execute('SELECT * FROM market_resolutions WHERE market_id=?', (mid,)).fetchone()\n    if r:\n        d = dict(zip(cols, r))\n        # 打印简短\n        print(mid, json.dumps({k: str(v)[:120] for k,v in d.items() if k not in ('id',)}, ensure_ascii=False)[:400])\n\" 2>&1 | head -30"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Beşiktaş Hradec Králové Europa League August 2026 final score aggregate"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Heart of Midlothian Benfica Europa League August 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "KI Klaksvik Lech Poznan Europa League August 14 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Besiktas Hradec Kralove Europa League August 13 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Besiktas\" \"Hradec\" aggregate 3rd qualifying round 2026-27 who advanced"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "KI Klaksvik Lech Poznan August 14 2026 score Europa League qualifier"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.espn.com/soccer/match/_/gameId/401902675/lech-poznan-ki-klaksvik"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "KI Klaksvik 0-1 OR 0-2 OR 1-2 OR 0-3 Lech Poznan 14 August result"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.sportsmole.co.uk/football/europa-league/ki-klaksvik-vs-lech-poznan_game_254274.html"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Lech Poznan Faroe Islands Klaksvik Torshavn second leg result aggregate playoff round"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Charlotte FC Columbus Crew Nashville Inter Miami Houston Dynamo Galaxy score August 15 2026 MLS"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"Nashville\" \"Miami\" August 15 2026 result Mukhtar MLS Saturday"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Houston Dynamo LA Galaxy August 15 2026 final score MLS"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Orlando City FC Cincinnati draw August 15 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Real Salt Lake Minnesota United August 15 2026 final score draw"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Colorado Rapids Sporting Kansas City August 15 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "San Jose Earthquakes St. Louis City August 15 2026 final score"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "LAFC San Diego FC August 15 2026 final score MLS"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Atlante Toluca empate Monterrey Juárez Liga MX 15 agosto 2026 resultado"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Athletico Paranaense Bragantino São Paulo Coritiba resultado 15 agosto 2026 Brasileirão"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls data/eval-traces/raw/ 2>/dev/null | head -30 && echo '---normalized---' && ls data/eval-traces/normalized/ 2>/dev/null | head -30 && echo '---research-bench---' && ls data/research-bench/ 2>/dev/null && echo '---judges---' && ls data/research-bench/judges/ 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport os\nraw = {f[:-6] for f in os.listdir('data/eval-traces/raw') if f.endswith('.jsonl')}\nnorm = {f[:-5] for f in os.listdir('data/eval-traces/normalized') if f.endswith('.json')}\ntodo = sorted(raw - norm)\nprint('未 normalize:', len(todo))\nfor t in todo:\n    print(' -', t)\nprint()\nprint('raw 总数:', len(raw), '| normalized 总数:', len(norm))\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/run_continuous_eval.py --db data/trader.db --limit 20 2>&1 | tail -40"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "87cbd0e2-ac45-4543-a3f6-d325643a0af6",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 599854,
+      "model_calls": 36,
+      "tool_calls": 41
+    }
+  }
+}

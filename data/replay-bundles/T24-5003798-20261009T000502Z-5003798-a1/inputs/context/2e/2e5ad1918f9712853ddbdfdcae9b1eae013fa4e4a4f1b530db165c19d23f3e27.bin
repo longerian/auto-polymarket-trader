@@ -1,0 +1,47 @@
+{
+  "query": "Inter Milan squad news Lautaro Martinez Thuram October 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1049,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f4d9fc2fe948d70d\">>>\nSource: Web Search\n---\nLautaro Martínez - Internazionale Forward - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f4d9fc2fe948d70d\">>>",
+      "url": "https://www.espn.com/soccer/player/_/id/219713/lautaro-martinez",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73ce68907fcf52dc\">>>\nSource: Web Search\n---\nView the profile of Internazionale Forward Lautaro Martínez on ESPN. Get the latest news, live stats and game highlights.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73ce68907fcf52dc\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d1ed9e61fcb33130\">>>\nSource: Web Search\n---\nInter - fixtures, team info and top players\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d1ed9e61fcb33130\">>>",
+      "url": "https://www.fotmob.com/teams/8636/overview/inter",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5aead84d361c943a\">>>\nSource: Web Search\n---\nMidfielders: Aleksandar Stanković ... Dimarco (Italy). <strong>Forwards: Marcus Thuram (France), Lautaro Martínez (Argentina), Ange-Yoan Bonny (Ivory Coast), Mattia Mosconi (Italy), Francesco Pio Esposito (Italy).</strong>...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5aead84d361c943a\">>>",
+      "published": "September 5, 2026",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"97af537d7ad455af\">>>\nSource: Web Search\n---\nLautaro Martinez - Soccer News, Rumors, & Updates | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"97af537d7ad455af\">>>",
+      "url": "https://www.foxsports.com/soccer/lautaro-martinez-player",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4045e11c830f36b1\">>>\nSource: Web Search\n---\n&quot;I&#x27;m not worried about anything&quot; - Inter Milan boss on Lautaro Martinez&#x27;s future amid recent links to Barcelona <strong>Inter Milan manager Cristian Chivu has ruled out the sale of Lautaro Martinez to Barcelona</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4045e11c830f36b1\">>>",
+      "published": "September 6, 2026",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"845fae57b54176a2\">>>\nSource: Web Search\n---\nInter: Fixtures, Squad & Results | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"845fae57b54176a2\">>>",
+      "url": "https://www.worldfootball.net/teams/te1052/inter/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bdade4c4b08ebfdc\">>>\nSource: Web Search\n---\nInter: fixtures, squad, results and league position plus stats and transfers – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bdade4c4b08ebfdc\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c372b26de779492c\">>>\nSource: Web Search\n---\nWhen Lautaro Martinez Is Expected To Return To Inter Milan Squad After Fresh Injury Setback - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c372b26de779492c\">>>",
+      "url": "https://sports.yahoo.com/articles/lautaro-martinez-expected-return-inter-112500843.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"759fce0178573179\">>>\nSource: Web Search\n---\nHowever, <strong>upon returning to training, Lautaro felt discomfort again and underwent further medical assessments</strong>. In the captain&#x27;s absence, the goalscoring burden falls primarily on Marcus Thuram.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"759fce0178573179\">>>",
+      "published": "April 11, 2026",
+      "siteName": "sports.yahoo.com"
+    }
+  ]
+}

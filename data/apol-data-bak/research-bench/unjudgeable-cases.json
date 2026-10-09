@@ -1,0 +1,12 @@
+[
+  {
+    "case_id": "daily-20260828T000518Z-m011",
+    "market_id": "3621998",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  }
+]

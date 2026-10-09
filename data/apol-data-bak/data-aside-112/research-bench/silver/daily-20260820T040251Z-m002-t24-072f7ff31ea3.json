@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260820T040251Z-m002-t24-072f7ff31ea3",
+  "tier": "silver",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-bbc-sport",
+    "evidence-1-bbc-sport-match-facts",
+    "evidence-2-sports-mole-injury-suspension-list",
+    "evidence-3-hayters-lampard-press-conference-quotes",
+    "evidence-4-football-lineups-com-coventry-live",
+    "evidence-5-yahoo-sports-match-preview"
+  ],
+  "judge_ids": ["judge-a", "judge-b"],
+  "adjudicated_at": "2026-08-22T02:57:00+00:00",
+  "note": "manual write: run_research_bench dual-judge printed silver decision but did not persist file (script prints only when --silver-output handling is broken); content mirrors script output verbatim"
+}

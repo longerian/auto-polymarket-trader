@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260820T040251Z-m003-t24-072f7ff31ea3",
+  "label": "VETO",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "reasoning": "Zero form signal, research prices 0.47 below coin-flip; no verifiable edge."
+}

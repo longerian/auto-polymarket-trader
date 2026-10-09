@@ -1,0 +1,7 @@
+{
+  "evolution_review": {
+    "message": "evolution is disabled (default-off guard); create data/evolution/.enabled to activate",
+    "recommendation": "disabled",
+    "sufficient_evidence": false
+  }
+}

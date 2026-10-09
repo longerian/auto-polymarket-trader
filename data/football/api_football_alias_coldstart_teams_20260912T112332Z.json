@@ -1,0 +1,15 @@
+{
+  "command": "teams",
+  "fixtures": [],
+  "generated_at": "2026-09-12T11:23:32.291303+00:00",
+  "instructions": "Review each entry; confirm by re-running scripts/api_football_alias_coldstart.py with --team-alias PROVIDER_TEAM_ID=CANONICAL_TEAM_ID (or --api-football-fixture PROVIDER_ID=CANONICAL_ID for fixtures). Manual confirmation stays authoritative.",
+  "teams": [
+    {
+      "candidates": [],
+      "competition_id": "esp.1",
+      "provider_name": "Rayo Vallecano",
+      "provider_team_id": "728",
+      "reason": "unmatched"
+    }
+  ]
+}

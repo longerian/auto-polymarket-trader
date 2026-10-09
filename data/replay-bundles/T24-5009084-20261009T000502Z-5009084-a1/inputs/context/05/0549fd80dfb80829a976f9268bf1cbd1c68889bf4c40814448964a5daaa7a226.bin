@@ -1,0 +1,35 @@
+{
+  "query": "PSG vs Le Mans prediction \"PSG 3-0\" OR \"PSG 2-0\" OR \"PSG 3-1\" score prediction",
+  "provider": "brave",
+  "count": 3,
+  "tookMs": 1149,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a295069a08e3597f\">>>\nSource: Web Search\n---\nPSG - Statistics and Predictions\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a295069a08e3597f\">>>",
+      "url": "https://www.forebet.com/en/teams/paris-st-germain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"14a5495c7add6a0d\">>>\nSource: Web Search\n---\n1 3 · 25% 75% Scored a goal (Yes/No) 4 0 · 100% 0% Fixtures · 10/10 · 2026 · Fr1 · PSG - Le Mans FC · 1 · 10/14 · 2026 · UCL · Manchester City - PSG · 5 · 10/17 · 2026 · Fr1 · Strasbourg - PSG · 3 · 10/20 · 2026 · UCL · PSG - Barcelona ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"14a5495c7add6a0d\">>>",
+      "published": "September 7, 2026",
+      "siteName": "www.forebet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ed07529e709c4a7\">>>\nSource: Web Search\n---\nPSG 3-0 Lille (Jan 16, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ed07529e709c4a7\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/746570/lille-paris-saint-germain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"43a4d5a050219c73\">>>\nSource: Web Search\n---\nOusmane Dembélé put transfer talk behind him and scored a crucial brace for Paris Saint-Germain in a 3-0 win over Lille that returned it to the top of Ligue 1 on Friday. ... Data is currently unavailable. ... Who is the best soccer player in the world right now? ESPN&#x27;s new ranking can tell you -- and some names might surprise you. ... Late August is no time to hit the panic button, but another loss against a promotion side may well send Manchester United into crisis.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"43a4d5a050219c73\">>>",
+      "published": "August 31, 2026",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"10a796336b4e7a44\">>>\nSource: Web Search\n---\nPSG vs Monaco Prediction & Picks - Ligue 1\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"10a796336b4e7a44\">>>",
+      "url": "https://www.sportytrader.com/us/picks/psg-monaco-245269/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05cc73fedec2a517\">>>\nSource: Web Search\n---\nPSG Latest matches · All Home Away · W W D W W W · Victories · 5/6 (83%) Draw · 1/6 (17%) Defeats · 0/6 (0%) Average stats (Last 6 matchs) 4.17 Total goals · 83% BTTS · 3 Goals scored · 1.17 Goals conceded · 67% Over 2.5 · 33% Under 2.5 · Feb 4, 2025 - French Cup · Le Mans FC ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05cc73fedec2a517\">>>",
+      "published": "February 7, 2025",
+      "siteName": "www.sportytrader.com"
+    }
+  ]
+}

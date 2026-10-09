@@ -1,0 +1,46 @@
+{
+  "query": "PSG vs Le Mans head to head history record all time",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1025,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b25d1da12ddfaf99\">>>\nSource: Web Search\n---\nParis Saint Germain vs Le Mans Head to Head History - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b25d1da12ddfaf99\">>>",
+      "url": "https://www.aiscore.com/head-to-head/soccer-le-mans-vs-paris-saint-germain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"30236abceb5bd5f7\">>>\nSource: Web Search\n---\nAmong them, <strong>Paris Saint Germain won 11 games (Total Goals 30, PPG 1.9), Le Mans won 2 (Total Goals 8, PPG 0.5), and drew 3.</strong> Paris Saint Germain vs Le Mans Past H2H Results, Asian Handicap Win%: 40.0%, Total Goals Over%: 33.3%. Last 5, Paris Saint Germain won 1, Draw 1, Lose 3, 2.4 Goals per ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"30236abceb5bd5f7\">>>",
+      "siteName": "www.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f9495b98759de55c\">>>\nSource: Web Search\n---\nLe Mans vs PSG Head-to-Head Record and H2H Stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f9495b98759de55c\">>>",
+      "url": "http://eurorivals.net/head-to-head/le-mans-vs-psg",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05d2e9d69b69fc8f\">>>\nSource: Web Search\n---\nThis page lists the head-to-head record of PSG vs Le Mans including biggest victories and defeats between the two sides, and H2H stats in all competitions.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05d2e9d69b69fc8f\">>>",
+      "siteName": "eurorivals.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"447d6fc208966069\">>>\nSource: Web Search\n---\nPSG vs Le Mans - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"447d6fc208966069\">>>",
+      "url": "https://www.fotmob.com/matches/le-mans-vs-paris-saint-germain/2u7pxk",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4380cecae140d46\">>>\nSource: Web Search\n---\nTeam form &amp; Head-to-head history: Compare recent results and see how Paris Saint-Germain and Le Mans have performed against each other. The current head to head record for the teams are <strong>Paris Saint-Germain 4 win(s), Le Mans 0 win(s), and 0 draw(s).</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4380cecae140d46\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a167354c6e5c603\">>>\nSource: Web Search\n---\nPSG - Le Mans - lineups, stats, timeline, where to watch and standings in Ligue 1 - Tribuna.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a167354c6e5c603\">>>",
+      "url": "https://tribuna.com/en/match/le-mans-vs-psg/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"20f6f1e1cd6738d8\">>>\nSource: Web Search\n---\nThe head-to-head section shows the history of meetings between PSG - Le Mans, including the number of wins, draws, and losses, as well as the results of previous matches. A separate block, “Recent match timeline,” helps evaluate the dynamics of the rivalry.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"20f6f1e1cd6738d8\">>>",
+      "published": "February 4, 2025",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"827ecd081592118a\">>>\nSource: Web Search\n---\nParis Saint Germain vs Le Mans H2H & Form - 10 Oct 2026 | Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"827ecd081592118a\">>>",
+      "url": "https://tips.gg/article/paris-saint-germain-vs-le-mans-head-to-head-10-10-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"71dc3683bd3ee61f\">>>\nSource: Web Search\n---\nParis Saint Germain’s recent form ... extended head-to-head record, where Paris Saint Germain hold a commanding <strong>10-2 edge across 16 recorded meetings</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"71dc3683bd3ee61f\">>>",
+      "published": "8 hours ago",
+      "siteName": "tips.gg"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m006",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-1-squawka-signal-ai-predictor",
+    "evidence-2-wikipedia-spanish",
+    "evidence-3-squawka-match-preview"
+  ],
+  "reasoning": "Direction well-grounded but model 39% far below market 0.62-0.66; no official XI; Azteca/counter risk; WATCH."
+}

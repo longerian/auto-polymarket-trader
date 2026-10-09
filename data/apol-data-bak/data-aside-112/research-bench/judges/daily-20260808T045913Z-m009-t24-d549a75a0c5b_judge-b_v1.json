@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260808T045913Z-m009-t24-d549a75a0c5b",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0-365scores",
+    "evidence-1-onefootball",
+    "evidence-2-sportsgambler-injuries"
+  ],
+  "reasoning": "Three independent sources converge; injury crisis corroborated twice; contrary soft; well-grounded."
+}

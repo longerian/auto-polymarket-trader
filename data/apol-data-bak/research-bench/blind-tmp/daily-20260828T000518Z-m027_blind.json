@@ -1,0 +1,74 @@
+{
+  "market_id": "3618949",
+  "researched_at": "2026-08-28T01:06:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bookmakers price Juventus as an overwhelming home favourite: ~1.18-1.22 home, ~6.0-6.3 draw, ~13-14 away (sportbet.one: P1 1.18 / X 6.27 / P2 14.11), implying roughly 80% home win probability before margin.",
+      "source_url": "https://sportbet.one/sports/soccer/italy/serie-a/juventus-parma-17896219",
+      "source_name": "sportbet.one",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated crypto sportsbook odds; consistent with bet365 via oddslot (1.20/6.00/13.0).",
+      "evidence_id": "evidence-0-sportbet-one"
+    },
+    {
+      "claim": "Juventus won Matchday 1 away at newly-promoted Frosinone 1-0 (Bremer header 22', assist Conceicao); dominant chance creation (16 vs 10 in 2nd half) but wasteful finishing and a near stoppage-time concession off the woodwork.",
+      "source_url": "https://www.blackwhitereadallover.com/previews-reviews/40796/juventus-frosinone-match-recap-2026-serie-a-matchday-1-final-score-result-analysis",
+      "source_name": "Black & White & Read All Over (SB Nation)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Corroborated by ESPN box score (Frosinone 0-1 Juventus, Aug 23 2026).",
+      "evidence_id": "evidence-2-black-white-read-all-over-sb-nation"
+    },
+    {
+      "claim": "Parma lost Matchday 1 at home 0-1 to Cagliari (Romano 79' long-range strike), scoring zero; their only win this season is a Coppa Italia 2-0 over Serie C side Catania.",
+      "source_url": "https://sports.yahoo.com/articles/serie-parma-0-1-cagliari-205000060.html",
+      "source_name": "Yahoo Sports / Football Italia liveblog",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Result confirmed by ESPN Parma results page and Transfermarkt schedule (Parma 0:1 Cagliari, Aug 22 2026).",
+      "evidence_id": "evidence-3-yahoo-sports-football-italia-liveblog"
+    },
+    {
+      "claim": "Juventus lost star attacker Kenan Yildiz (2025-26 top scorer, 10 goals/6 assists) to a broken foot sustained in the Frosinone match; surgery risk, expected out until ~November. Gatti (ankle) also out; Khephren Thuram returned to full training. Depth remains strong: Jonathan David, Kolo Muani, Vlahovic, Openda, Conceicao.",
+      "source_url": "https://www.transfermarkt.us/uventus/sperrenundverletzungen/verein/506",
+      "source_name": "Transfermarkt / Football Italia",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": null,
+      "reliability_note": "Injury list cross-confirmed by Football Italia and NewsNow aggregation; return date estimates vary.",
+      "evidence_id": "evidence-4-transfermarkt-football-italia"
+    },
+    {
+      "claim": "Statistical model (Wincomparator) gives Juventus a 60.4% win probability, projecting Under 2.5 goals (~73%) and BTTS-No (~67.5%); FootballPredictions tips 1-0 and a Juventus clean sheet - notably more conservative than the ~80% market implied probability.",
+      "source_url": "https://www.wincomparator.com/predictions/juventus-parma-8522106",
+      "source_name": "Wincomparator / FootballPredictions",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Third-party statistical models; useful as a conservative lower bound, model methodology opaque.",
+      "evidence_id": "evidence-5-wincomparator-footballpredictions"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Probability estimates (not part of strict schema): home_win ~0.74, draw ~0.17, away_win ~0.09.",
+    "Provenance note: envelope requested kimi/k3 but the effective authoring model in this session is zai/glm-5.2; recorded honestly per fail-closed provenance principle. This sample must NOT be counted as a native K3 delegation in the Issue #90 ledger.",
+    "This is the fourth staging write for the same task_id (k3 @08:06, glm-5.2 @08:07, k3 retry @08:20, schema-constrained retry @09:06 GMT+8); prior artifacts were consumed upstream (ENOENT pattern).",
+    "T-24 research: lineups not yet confirmed; Juventus attack reshuffle post-Yildiz injury still settling.",
+    "Early-season sample: only one Serie A match played by each side in 2026-27; form signals are weak.",
+    "Parma's Round 1 xG detail not fully retrievable; attacking threat assessed from last season and the 0-1 home loss to Cagliari.",
+    "No live Polymarket order-book depth fetched; market_consistency judged against bookmaker consensus (~1.18-1.22 home) and Robinhood spread quote (Juve -1.5 @ 58c).",
+    "Transfer window open until ~Aug 31; late squad changes could marginally shift strength."
+  ],
+  "contrary_case": "The draw/away case is material: (1) Juventus just lost their best attacker Yildiz for months and looked toothless in the second half at Frosinone - a single centre-back header was all they managed against a newly-promoted side, and they nearly conceded a stoppage-time equaliser; (2) Spalletti's attack is mid-rebuild with the transfer window still open, so cohesion is low; (3) Parma's 0-1 loss to Cagliari came via a long-range screamer rather than defensive collapse - a compact low block against a Juventus side missing its primary chance-creator is the classic recipe for a 0-0/1-1 grind or a smash-and-grab upset; (4) the statistical model (60.4% home) is far less bullish than the ~80% odds-implied probability, and early-season matches are high-variance. If Parma keep it 0-0 past 60 minutes, draw probability rises sharply.",
+  "summary": "Serie A 2026-27 Matchday 2 at the Allianz Stadium: Juventus (W1, 1-0 at Frosinone) host Parma (L1, 0-1 home to Cagliari). Ranking home > draw > away (estimated 0.74 / 0.17 / 0.09), confidence medium, market alignment: my estimate sits slightly below the bookmaker consensus (~78-82% implied home win; Juve -1.5 @ 58c on Robinhood) but well within tolerance - no conflict, no vetoes. Main tempering factor: Kenan Yildiz's months-long foot injury leaves Juventus short of cutting edge, but squad depth (David, Kolo Muani, Vlahovic, Openda, Conceicao) and Parma's goalless attacking display in Round 1 keep a controlled 1-2 goal home win with a clean sheet as the modal outcome. Residual risks: early-season variance, unconfirmed lineups, and post-Yildiz attacking cohesion. Provenance: authored by zai/glm-5.2 (effective session model), not the requested kimi/k3; flagged in limitations for the Issue #90 ledger.",
+  "id": "daily-20260828T000518Z-m027",
+  "case_id": "daily-20260828T000518Z-m027",
+  "cutoff_at": "2026-08-28T01:06:00+00:00"
+}

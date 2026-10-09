@@ -1,0 +1,46 @@
+{
+  "query": "Inter Milan 4 wins 0 draws Serie A 2026-27 13 goals",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1032,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c485656b3a0996c1\">>>\nSource: Web Search\n---\nInternazionale Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c485656b3a0996c1\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/serie-a/inter-milan",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"433f40ad324d66e8\">>>\nSource: Web Search\n---\nInternazionale have played 4 games in the 2026 season and stand 2nd in Italian Serie A. <strong>They have won 4, drawn 0 and lost 0, scoring 13 and conceding 6.</strong> Their most recent result was 5-3 at home to Udinese on 14 September. They finished 1st in 2025 on 87 points, from 27 wins, 6 draws and 5 defeats.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"433f40ad324d66e8\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1469781dd0d9bdf2\">>>\nSource: Web Search\n---\nInter Milano statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1469781dd0d9bdf2\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/inter-milan",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d2b0ea3963f6163f\">>>\nSource: Web Search\n---\nThe league standings serve as a comprehensive snapshot of Inter Milano&#x27;s performance over the course of a season in Serie A, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy. Compiled from a meticulous record of match outcomes, the standings reflect the accumulation of points earned by each team through wins, draws, and losses. Beyond just points, goal differentials and total goals scored are often considered tiebreakers in the event that teams finish the season with an equal number of points.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d2b0ea3963f6163f\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9cb7bece35bd3a69\">>>\nSource: Web Search\n---\nInter Milan Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9cb7bece35bd3a69\">>>",
+      "url": "https://footystats.org/clubs/***-milano-470",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b97240343c482f3\">>>\nSource: Web Search\n---\nSerie A team Inter Milan took a total of <strong>73 shots</strong> during the 2026/2027 season, averaging 24.33 shots per match with 6.67 of them on target and 17.67 being off target.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b97240343c482f3\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"032d0d472c807dd0\">>>\nSource: Web Search\n---\nInternazionale Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"032d0d472c807dd0\">>>",
+      "url": "https://fbref.com/en/squads/d609edc0/Internazionale-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"588399b2b5741420\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Internazionale.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"588399b2b5741420\">>>",
+      "published": "July 25, 2026",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aa88564197e01a82\">>>\nSource: Web Search\n---\nInter Milan — Serie A 2025-2026 Stats & Results | La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aa88564197e01a82\">>>",
+      "url": "https://classementlaliga.com/en/serie-a/inter-milan",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"74c95a5ead1faf81\">>>\nSource: Web Search\n---\n<strong>Over the last five Serie A matches, the team has recorded 4 wins, 1 draw and 0 defeats</strong>. This exceptional sequence of results positions INT perfectly to surge up the Serie A table during the critical spring fixtures. Currently 10 points clear of 4th-placed Juventus, Champions League qualification ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"74c95a5ead1faf81\">>>",
+      "siteName": "classementlaliga.com"
+    }
+  ]
+}

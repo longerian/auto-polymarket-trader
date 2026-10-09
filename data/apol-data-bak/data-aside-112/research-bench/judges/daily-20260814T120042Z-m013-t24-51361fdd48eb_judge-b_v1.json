@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m013-t24-51361fdd48eb",
+  "label": "WATCH",
+  "confidence": 0.45,
+  "cited_evidence_ids": [
+    "evidence-0-docsports",
+    "evidence-1-squawka",
+    "evidence-2-oursports-central-la-galaxy-weekly",
+    "evidence-3-soccerpunter"
+  ],
+  "reasoning": "Unknown reinforced opponent + H2H reverse; WATCH."
+}

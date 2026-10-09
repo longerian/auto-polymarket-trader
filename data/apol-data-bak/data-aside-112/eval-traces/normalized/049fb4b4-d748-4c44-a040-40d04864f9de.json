@@ -1,0 +1,164 @@
+{
+  "case_id": "openclaw:049fb4b4-d748-4c44-a040-40d04864f9de",
+  "tool_calls": [
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py db-backup --dir backups --keep 14"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py health"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "wf-20260811T120013Z-4fff26bf7497"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json, sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\n\n# Get all markets from the directives\nmarket_ids = ['3226756','3226759','3226762','3269336','3226765','3226768','3226771','3226774','3343202','3226779','3226787']\n\nfor mid in market_ids:\n    row = conn.execute('SELECT market_id, question, slug, event_slug, league, kickoff_utc, home_team, away_team, status FROM markets WHERE market_id = ?', (mid,)).fetchone()\n    if row:\n        print(json.dumps(dict(row), ensure_ascii=False))\n    else:\n        print(f'{mid}: NOT FOUND')\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Check schema\ncursor = conn.execute('PRAGMA table_info(markets)')\nfor col in cursor:\n    print(col)\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json, sqlite3\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\n\nmarket_ids = ['3226756','3226759','3226762','3269336','3226765','3226768','3226771','3226774','3343202','3226779','3226787']\n\nfor mid in market_ids:\n    row = conn.execute('SELECT market_id, event_id, league, title, starts_at, payload_json FROM markets WHERE market_id = ?', (mid,)).fetchone()\n    if row:\n        d = dict(row)\n        payload = json.loads(d.pop('payload_json','{}')) if d.get('payload_json') else {}\n        d['home'] = payload.get('home_team','')\n        d['away'] = payload.get('away_team','')\n        d['kickoff'] = payload.get('kickoff_utc','')\n        print(json.dumps(d, ensure_ascii=False))\n    else:\n        print(f'{mid}: NOT FOUND')\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cat ~/Documents/auto-polymarket-trader/strategy-plan.md 2>&1 || echo \"FILE_NOT_FOUND\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls ~/Documents/auto-polymarket-trader/logs/ 2>/dev/null | tail -5; echo \"---\"; cat ~/Documents/auto-polymarket-trader/data/decision_log.jsonl 2>/dev/null | tail -5 || echo \"NO_DECISION_LOG\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "mkdir -p ~/Documents/auto-polymarket-trader/logs && echo '{\"timestamp\":\"2026-08-11T20:00:00+08:00\",\"run_id\":\"wf-20260811T120013Z-4fff26bf7497\",\"action\":\"daily_scan\",\"status\":\"blocked\",\"reason\":\"PolyApiException SSL errors during sync\",\"t2_directives\":11,\"t2_cron_created\":0,\"t2_cron_failed\":11,\"cron_error\":\"restricted to current cron job in isolated session\",\"notes\":\"All 11 UCL/UEL matches have T-2 directives but cron creation blocked by isolated session restriction\"}' >> ~/Documents/auto-polymarket-trader/logs/decision_log.jsonl && echo \"OK\""
+      }
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "049fb4b4-d748-4c44-a040-40d04864f9de",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 254876,
+      "model_calls": 17,
+      "tool_calls": 32
+    }
+  }
+}

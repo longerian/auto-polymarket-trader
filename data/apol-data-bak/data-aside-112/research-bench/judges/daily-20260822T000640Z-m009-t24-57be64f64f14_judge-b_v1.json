@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260822T000640Z-m009-t24-57be64f64f14",
+  "label": "VETO",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Form contradicts pick; name-only market deference."
+}

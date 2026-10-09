@@ -1,0 +1,44 @@
+{
+  "query": "Le Mans FC form results September 2026 Ligue 2 standings",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1120,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"06e0b1a53eb3a1c1\">>>\nSource: Web Search\n---\nRésultats et classement des équipes - LE MANS ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"06e0b1a53eb3a1c1\">>>",
+      "url": "https://www.lemansfc.fr/index.php?section=saison",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b1aba71fa1ba0a2d\">>>\nSource: Web Search\n---\nLigue 1 McDonald&#x27;s · Dernier résultat · J5 · 19/09/2026 · 2-1 · Voir le calendrier · Classement · Seconde Ligue · Dernier résultat · J2 · 13/09/2026 · 1-1 · Voir le calendrier · Classement · National 2 · Dernier résultat · J3 · 19/09/2026 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b1aba71fa1ba0a2d\">>>",
+      "siteName": "www.lemansfc.fr"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"945cc64927f8415f\">>>\nSource: Web Search\n---\nLe Mans statistics, fixtures and results - Ligue 2 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"945cc64927f8415f\">>>",
+      "url": "https://sportstats365.com/football/ligue-2/2025-2026/teams/le-mans",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"44d521392302fbcb\">>>\nSource: Web Search\n---\nYou can find the complete football schedule for Le Mans on this page for the 2025/2026 season. You can easily navigate between fixtures and results, going back to the beginning of the season or forward to the end. By default, the list of matches is filtered for the Ligue 2 league, but you can switch to view all matches. The league standings serve as a comprehensive snapshot of Le Mans&#x27;s performance over the course of a season in Ligue 2, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"44d521392302fbcb\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"43e1be430b662283\">>>\nSource: Web Search\n---\nLe Mans Table - Home, Away, Form Guide | Ligue 2 25/26 Table | LiveScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"43e1be430b662283\">>>",
+      "url": "https://www.livescore.com/en/football/team/le-mans/195/tables/22123/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9b025c967fcb4f4c\">>>\nSource: Web Search\n---\nCurrent and latest Le Mans table position. Ligue 2 25/26 table and standings from LiveScore.com.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9b025c967fcb4f4c\">>>",
+      "siteName": "www.livescore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"505ac86d52f60402\">>>\nSource: Web Search\n---\nLe Mans Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"505ac86d52f60402\">>>",
+      "url": "https://m.aiscore.com/team-le-mans/zjek33i0vdfdko2/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4b1c9aa81a4fb55\">>>\nSource: Web Search\n---\nLe Mans Standings, 2026-2027 Le Mans Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4b1c9aa81a4fb55\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b2f782aee1b1f04a\">>>\nSource: Web Search\n---\nLe Mans Standings & Table 📈\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b2f782aee1b1f04a\">>>",
+      "url": "https://tribuna.com/en/clubs/le-mans/table/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"181b0d6527bb8796\">>>\nSource: Web Search\n---\nThis page features all current league tables where Le Mans is participating, including the main league (Ligue 1 of France) and any relevant cup or regional competition tables. The standings are updated in real-time, showing the current position of Le Mans along with crucial metrics: Points, Goal Difference (GD), and Recent Form (W-D-L). Use this information to see if Le Mans FC is in the race for the title or battling to maintain their position.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"181b0d6527bb8796\">>>",
+      "siteName": "tribuna.com"
+    }
+  ]
+}

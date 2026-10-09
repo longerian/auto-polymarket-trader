@@ -1,0 +1,13 @@
+{
+  "query": "Espanyol \"last six away matches\" \"won twice\" \"zero draws\" La Liga 2026",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 893,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

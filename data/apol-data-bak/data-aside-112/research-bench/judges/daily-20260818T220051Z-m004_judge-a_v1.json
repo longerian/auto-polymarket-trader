@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260818T220051Z-m004",
+  "label": "VETO",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Best evidence contradicts pick: home 4 out vs visitor full strength, venue-only preference at thin price; hard no-trade."
+}

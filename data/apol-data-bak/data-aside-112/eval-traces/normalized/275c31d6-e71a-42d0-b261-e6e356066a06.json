@@ -1,0 +1,212 @@
+{
+  "case_id": "openclaw:275c31d6-e71a-42d0-b261-e6e356066a06",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls memory/reviews/ | tail -5 && cat lessons-learned.md"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat AUTO_TUNING_RULES.md 2>/dev/null | head -60; echo ===; cat memory/reviews/2026-08-13_daily.md | head -50; echo ===; ls memory/reviews/2026-08-1[4-7]* 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && head -60 AUTO_TUNING_RULES.md; echo \"---\"; head -60 memory/reviews/2026-08-13_daily.md; echo \"---\"; ls memory/reviews/ | grep -E \"2026-08-1[4-7]\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && find . -name \"AUTO_TUNING_RULES.md\" -not -path \"*/node_modules/*\" 2>/dev/null; ls memory/reviews/ | tail -3; ls data/eval-traces/raw/ | wc -l; ls data/eval-traces/normalized/ 2>/dev/null | wc -l"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && cat memory/patterns/AUTO_TUNING_RULES.md; echo \"====SETTLE====\"; python scripts/paper_settle.py --dry-run 2>&1 | tail -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && sqlite3 data/trader.db \"SELECT COUNT(*), SUM(decision_hit) FROM strategy_results;\" && sqlite3 data/trader.db \"SELECT date(resolved_at), COUNT(*), SUM(decision_hit) FROM strategy_results GROUP BY 1 ORDER BY 1 DESC LIMIT 5;\" && echo \"====EVAL====\" && python scripts/run_continuous_eval.py --db data/trader.db --limit 20 2>&1 | tail -25"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nc=sqlite3.connect('data/trader.db')\nprint(c.execute('SELECT COUNT(*),SUM(decision_hit) FROM strategy_results').fetchone())\nfor r in c.execute('SELECT date(resolved_at),COUNT(*),SUM(decision_hit) FROM strategy_results GROUP BY 1 ORDER BY 1 DESC LIMIT 5'): print(r)\n\" && echo \"====EVAL====\" && python scripts/run_continuous_eval.py --db data/trader.db --limit 20 2>&1 | tail -25"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3,json\nc=sqlite3.connect('data/trader.db'); c.row_factory=sqlite3.Row\nrows=c.execute(\\\"SELECT * FROM strategy_results WHERE date(resolved_at)='2026-08-18'\\\").fetchall()\nfor r in rows:\n    d=dict(r)\n    print({k:d.get(k) for k in ('id','market_slug','match_id','side','predicted_outcome','decision_hit','notes','resolved_at') if k in d})\n    print(list(d.keys()) if rows.index(r)==0 else '')\n\" 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3,json\nc=sqlite3.connect('data/trader.db')\nfor (pj,) in c.execute(\\\"SELECT payload_json FROM strategy_results WHERE date(resolved_at)='2026-08-18'\\\"):\n    d=json.loads(pj)\n    keys=list(d.keys())\n    print(json.dumps({k:d[k] for k in keys if not isinstance(d[k],(dict,list))},ensure_ascii=False)[:600])\n    for k in keys:\n        if isinstance(d[k],dict) and any(s in k for s in ('match','market','team','predict')):\n            print(k, json.dumps(d[k],ensure_ascii=False)[:400])\n    print('---')\n\" 2>&1 | head -50"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3,json\nc=sqlite3.connect('data/trader.db')\nfor (mid,pj,) in c.execute(\\\"SELECT market_id,payload_json FROM strategy_results WHERE date(resolved_at)='2026-08-18'\\\"):\n    d=json.loads(pj)\n    def find(o,path=''):\n        if isinstance(o,dict):\n            for k,v in o.items():\n                if isinstance(v,str) and any(s in k.lower() for s in ('slug','team','question','league','outcome','side','predict')):\n                    print(path+'/'+k,'=',v[:150])\n                else: find(v,path+'/'+k)\n        elif isinstance(o,list):\n            for i,v in enumerate(o[:3]): find(v,path+f'[{i}]')\n    print('MARKET',mid); find(d); print('===')\n\" 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nc=sqlite3.connect('data/trader.db')\nprint([r[0] for r in c.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\")])\nfor m in (3344308,3342138):\n    for t in ('markets','strategies'):\n        try:\n            r=c.execute(f'SELECT * FROM {t} WHERE id=? OR market_id=?',(m,m)).fetchall()\n            if r: print(t,m,[d[0] for d in c.execute(f'SELECT * FROM {t} LIMIT 1').description]); [print(x) for x in r]\n        except Exception as e: pass\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nc=sqlite3.connect('data/trader.db')\ncols=[d[1] for d in c.execute('PRAGMA table_info(markets)')]\nprint(cols)\nfor m in (3344308,3342138):\n    r=c.execute('SELECT * FROM markets WHERE id=?',(str(m),)).fetchone()\n    print(m, r[:8] if r else None)\nr=c.execute('SELECT * FROM market_resolutions_events' if False else 'SELECT * FROM market_resolutions LIMIT 3').fetchall()\nprint([d[1] for d in c.execute('PRAGMA table_info(market_resolutions')])\n\" 2>&1 | head; echo ---; ls data/eval-traces/raw/ | sed 's/.jsonl//' | while read id; do [ -f data/eval-traces/normalized/$id.json ] || echo \"MISSING: $id\"; done"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nc=sqlite3.connect('data/trader.db')\nfor m in ('3344308','3342138'):\n    r=c.execute('SELECT league,title FROM markets WHERE market_id=?',(m,)).fetchone()\n    print(m,r)\ncols=[d[1] for d in c.execute('PRAGMA table_info(market_resolutions)')]\nprint(cols)\nfor r in c.execute(\\\"SELECT * FROM market_resolutions WHERE market_id IN ('3344308','3342138')\\\"): print(r)\n\" && echo \"----NORM----\" && python scripts/normalize_openclaw_trace.py data/eval-traces/raw/275c31d6-e71a-42d0-b261-e6e356066a06.jsonl --output data/eval-traces/normalized/275c31d6-e71a-42d0-b261-e6e356066a06.json 2>&1 | tail -3"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nd=json.load(open('data/eval-reports/production-latest.json'))\nfor w in d.get('workflows',d if isinstance(d,list) else []):\n    if isinstance(w,dict) and not w.get('passed',True):\n        print(w.get('workflow_id') or w.get('id'), [c.get('check_id') or c.get('name') for c in w.get('checks',[]) if not c.get('passed',True)])\n\" 2>&1 | head -20; echo ====TRAJ====; python scripts/run_production_trajectory.py --db data/trader.db 2>&1 | tail -15"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nd=json.load(open('data/eval-reports/production-latest.json'))\nfor w in d.get('workflows',[]):\n    if isinstance(w,dict) and not w.get('passed',True):\n        print(w.get('workflow_id') or w.get('id'))\n        for c in w.get('checks',[]):\n            if not c.get('passed',True): print('  FAIL:', c.get('check_id') or c.get('name'), c.get('detail','')[:120])\n\"; echo \"TRAJ====\"; python scripts/run_production_trajectory.py --db data/trader.db 2>&1 | tail -15"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nd=json.load(open('data/eval-reports/production-latest.json'))\nprint(type(d), list(d.keys()) if isinstance(d,dict) else len(d))\ns=json.dumps(d)\nprint(s[:1500])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nd=json.load(open('data/eval-reports/production-latest.json'))\nfor c in d['cases']:\n    if not c['passed']:\n        print(c['case_id'])\n        for ch in c['checks']:\n            if not ch['passed']: print('  FAIL:',ch['name'],ch['message'][:140])\n\"; echo \"BENCH====\"; ls data/research-bench/ 2>/dev/null; ls data/research-bench/judges/ 2>/dev/null | wc -l; ls data/research-bench/silver/ 2>/dev/null | wc -l; ls data/research-bench/review/ 2>/dev/null | wc -l"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls data/research-bench/cases/ && ls data/research-bench/judges/"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nc=sqlite3.connect('data/trader.db')\nprint('total/hits', c.execute('SELECT COUNT(*),SUM(decision_hit) FROM strategy_results').fetchone())\nprint('exec', c.execute(\\\"SELECT COUNT(*),SUM(CASE WHEN execution_status!='not_executed' THEN 1 ELSE 0 END) FROM strategy_results\\\").fetchone())\nfor r in c.execute(\\\"SELECT m.league, COUNT(*), SUM(sr.decision_hit) FROM strategy_results sr JOIN markets m ON m.market_id=sr.market_id GROUP BY 1 ORDER BY 2 DESC\\\"): print(r)\nprint('uniq matches:')\nfor r in c.execute(\\\"SELECT COUNT(DISTINCT sr.market_id), SUM(h) FROM (SELECT sr.market_id, MAX(sr.decision_hit) h FROM strategy_results sr GROUP BY 1)\\\"): print(r)\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nc=sqlite3.connect('data/trader.db')\ncols=[d[1] for d in c.execute('PRAGMA table_info(strategy_results)')]\nprint(cols)\nr=c.execute('SELECT COUNT(DISTINCT strategy_id), COUNT(*) FROM strategy_results').fetchone(); print(r)\n# market via payload? use market_id col if exists\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python << 'EOF'\nimport sqlite3\nc=sqlite3.connect('data/trader.db')\nprint(c.execute(\"SELECT COUNT(*), SUM(mx) FROM (SELECT market_id, MAX(decision_hit) mx FROM strategy_results GROUP BY market_id)\").fetchone())\nEOF"
+      }
+    },
+    {
+      "name": "edit",
+      "arguments": {}
+    },
+    {
+      "name": "edit",
+      "arguments": {}
+    },
+    {
+      "name": "edit",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1 | tail -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cat ~/.openclaw/workspace/memory/polymarket/backup_memory.sh; cd ~/Documents/auto-polymarket-trader && git status --short 2>/dev/null | head; git log --oneline -2 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls ~/Documents/auto-polymarket-trader/memory/ ~/.openclaw/workspace/memory/polymarket/ 2>/dev/null; diff -q ~/Documents/auto-polymarket-trader/memory/reviews/2026-08-18_daily.md ~/.openclaw/workspace/memory/polymarket/reviews/2026-08-18_daily.md 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls ~/Documents/auto-polymarket-trader/memory/reviews/ | tail -4; ls ~/Documents/auto-polymarket-trader/memory/patterns/; grep -c \"0.45\" ~/Documents/auto-polymarket-trader/memory/patterns/AUTO_TUNING_RULES.md"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cp /dev/null /dev/null; cat ~/.openclaw/workspace/memory/polymarket/patterns/AUTO_TUNING_RULES.md | head -40; ls ~/.openclaw/workspace/memory/polymarket/reviews/ | tail -3"
+      }
+    },
+    {
+      "name": "edit",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "diff ~/Documents/auto-polymarket-trader/lessons-learned.md ~/.openclaw/workspace/memory/polymarket/patterns/lessons-learned.md | head -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cp ~/Documents/auto-polymarket-trader/lessons-learned.md ~/.openclaw/workspace/memory/polymarket/patterns/lessons-learned.md && bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1 | tail -3 && cd ~/Documents/auto-polymarket-trader && git log --oneline -1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "275c31d6-e71a-42d0-b261-e6e356066a06",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 246469,
+      "model_calls": 36,
+      "tool_calls": 35
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "query": "Hoffenheim 2026-27 season form results Bundesliga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 996,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"781a830bef72b16c\">>>\nSource: Web Search\n---\nHoffenheim statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"781a830bef72b16c\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/hoffenheim",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"76db146afc266f71\">>>\nSource: Web Search\n---\n<strong>Hoffenheim won 52.94 % of their matches this season</strong>. Hoffenheim lost their last game. Hoffenheim scored 1.9 goals on average in their Bundesliga 2025/2026 games. They scored most of their goals at home, 2.1 goals on average.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"76db146afc266f71\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e7209e3690f91e30\">>>\nSource: Web Search\n---\nHoffenheim | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e7209e3690f91e30\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/tsg-hoffenheim",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a076cc4d3f99bf98\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Hoffenheim in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a076cc4d3f99bf98\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"04e47a012eb8c496\">>>\nSource: Web Search\n---\nHoffenheim Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"04e47a012eb8c496\">>>",
+      "url": "https://footystats.org/clubs/tsg-1899-hoffenheim-49",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1dfecc7f98234592\">>>\nSource: Web Search\n---\nThis season in Bundesliga, Hoffenheim&#x27;s form is Poor overall with <strong>1 wins, 0 draws, and 3 losses</strong>. This performance currently places Hoffenheim at 15th out of 18 teams in the Bundesliga Table, winning 25% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1dfecc7f98234592\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"01ab18dd2ad612fe\">>>\nSource: Web Search\n---\nHoffenheim Stats 2026/2027 - Form, Recent Matches & Bet Builder Picks | Statz\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"01ab18dd2ad612fe\">>>",
+      "url": "https://statz.ai/team/tsg-hoffenheim",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f8da2ca094200660\">>>\nSource: Web Search\n---\nHoffenheim are currently 14th in the Bundesliga after 4 games in 2026/2027, with recent form reading <strong>L L W L L</strong>. They are averaging 1.8 goals per game this season while conceding 2.5.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f8da2ca094200660\">>>",
+      "siteName": "statz.ai"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6ac16766ac505812\">>>\nSource: Web Search\n---\nHoffenheim Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6ac16766ac505812\">>>",
+      "url": "https://fbref.com/en/squads/033ea6b8/Hoffenheim-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2f33cc92ca15a7be\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Hoffenheim.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2f33cc92ca15a7be\">>>",
+      "siteName": "fbref.com"
+    }
+  ]
+}

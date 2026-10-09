@@ -1,0 +1,149 @@
+{
+  "case_id": "openclaw:3a29a919-d2d9-4417-8cfa-9ff6d03200ac",
+  "tool_calls": [
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "São Paulo vs Coritiba 16 agosto 2026 escalação desfalques Brasileirão"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/08/15/sao-paulo-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls runs/ 2>/dev/null | tail -5; find . -path ./.venv -prune -o -name \"*.json\" -path \"*20260814*\" -print 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/research/m012.json 2>/dev/null | head -80; echo \"----STRATEGY----\"; python -c \"\nimport json\np=json.load(open('runs/20260814T120042Z/strategy-plan.json'))\ns=json.dumps(p,ensure_ascii=False)\nimport re\nprint(s[:300])\n\" 2>/dev/null"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.gazetaesportiva.com/times/sao-paulo/sao-paulo-x-coritiba-brasileirao-15-08-2026/"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py preflight --workflow wf-20260814T120042Z-aeb29017669f --market 3316731 --json 2>&1 | tail -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py preflight --help 2>&1 | head -30; echo \"===DAILY-AUTO===\"; python trader.py daily-auto-execute --help 2>&1 | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1 | head -50"
+      }
+    },
+    {
+      "name": "preflight",
+      "arguments": {}
+    },
+    {
+      "name": "preflight",
+      "arguments": {}
+    },
+    {
+      "name": "preflight",
+      "arguments": {}
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "market_id": "3316731"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && D=runs/20260814T120042Z/t2/m012/lineages/8831c354818b20de87b25fde7aa04bc38560da4af75b3b76a044f766ded63bf2 && ls -la $D && echo \"===TEMPLATE===\" && find $D -name \"*template*\" -o -name \"*research*\" | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && D=runs/20260814T120042Z/t2/m012/lineages/8831c354818b20de87b25fde7aa04bc38560da4af75b3b76a044f766ded63bf2 && cat $D/research/m012.template.json && echo \"===BRIEF===\" && cat $D/research-brief.md"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "\"São Paulo\" relacionados Dorival escalação Calleri Luciano Coritiba sábado"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py quote --market 3316731 2>&1 | tail -5"
+      }
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "market_id": "3316731"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260814T120042Z-aeb29017669f",
+        "market_id": "3316731"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "mkdir -p ~/.openclaw/workspace/memory && cat >> ~/.openclaw/workspace/memory/2026-08-16.md << 'EOF'\n\n## Polymarket T-2 自动执行 — 圣保罗 vs 科里蒂巴（08:00 BJT）\n- workflow wf-20260814T120042Z-aeb29017669f / market 3316731\n- T-2 研究：无重大变化。SP 主力框架保留（Calleri/Luciano，Artur 或复出）；Coritiba 缺 Ocampo/Josué/Ronier/Rangel；反向证据：SP 处2013年来最差序列\n- preflight 全过 → daily-auto-execute eligible\n- PAPER 订单：paper-daily-...-1_1_1-conservative-1786831963，BUY 主胜@0.55 x 6.79股，最大成本/损失 $3.82，07:59 BJT 过期\nEOF\necho done"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "3a29a919-d2d9-4417-8cfa-9ff6d03200ac",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 279562,
+      "model_calls": 21,
+      "tool_calls": 24
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "case_id": "openclaw:6af5d759-a7bb-449a-92b6-5a2fd73ccac7",
+  "tool_calls": [
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Sturm Graz vs Fenerbahce Champions League qualifier August 2026 team news injuries lineup"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.sportsmole.co.uk/football/sturm-graz/champions-league/preview/sturm-graz-vs-fenerbahce-prediction-team-news-lineups_602720.html"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Sturm Graz Fenerbahce second leg result score aggregate August 11 2026"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --workflow wf-20260810T005207Z-d8eb6af633c1 --market 3226779 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {}
+    },
+    {
+      "name": "daily-status",
+      "arguments": {}
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1"
+      }
+    },
+    {
+      "name": "daily-status",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --run wf-20260810T005207Z-d8eb6af633c1 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py quote --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && timeout 30 python trader.py quote --market 3226779 2>&1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "curl -s -o /dev/null -w \"%{http_code}\" --connect-timeout 10 https://clob.polymarket.com/ 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py health 2>&1"
+      }
+    },
+    {
+      "name": "diagnostics",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --run wf-20260810T005207Z-d8eb6af633c1 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nfrom trader.lib.polymarket import ClobClient\nc = ClobClient()\nimport json\ntry:\n    m = c.get_market(3226779)\n    print(json.dumps(m, indent=2, default=str)[:3000])\nexcept Exception as e:\n    print(f'Error: {type(e).__name__}: {e}')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport py_clob_client\nprint(dir(py_clob_client))\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && pip list 2>/dev/null | grep -i clob"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nfrom py_clob_client_v2.client import ClobClient\nimport json, os\n\n# Read config to get credentials\nprint('Checking API connectivity...')\ntry:\n    # Just try to get order book for the market\n    from py_clob_client_v2.http_helpers.helpers import get_polymarket_data\n    print('Module loaded OK')\nexcept Exception as e:\n    print(f'Import error: {e}')\n\n# Try a simple API call\nimport requests\ntry:\n    r = requests.get('https://clob.polymarket.com/markets/3226779', timeout=15)\n    print(f'Status: {r.status_code}')\n    if r.status_code == 200:\n        data = r.json()\n        print(json.dumps(data, indent=2)[:2000])\nexcept Exception as e:\n    print(f'Request error: {type(e).__name__}: {e}')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport urllib.request, json\nurl = 'https://clob.polymarket.com/markets/3226779'\ntry:\n    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})\n    with urllib.request.urlopen(req, timeout=15) as resp:\n        data = json.loads(resp.read())\n        print(json.dumps(data, indent=2)[:2000])\nexcept Exception as e:\n    print(f'Error: {type(e).__name__}: {e}')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport urllib.request, json\n# Try different API endpoints\nurls = [\n    'https://clob.polymarket.com/markets?condition_id=3226779',\n    'https://clob.polymarket.com/sampling-markets',\n    'https://gamma-api.polymarket.com/markets/3226779',\n]\nfor url in urls:\n    try:\n        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})\n        with urllib.request.urlopen(req, timeout=15) as resp:\n            data = resp.read()\n            print(f'URL: {url}')\n            print(f'Status: {resp.status}')\n            print(data[:1500].decode())\n            print('---')\n    except Exception as e:\n        print(f'URL: {url}')\n        print(f'Error: {type(e).__name__}: {e}')\n        print('---')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://gamma-api.polymarket.com/markets/3226779"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://polymarket.com/event/sturm-graz-vs-fenerbahce-champions-league"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && for i in 1 2 3; do echo \"=== Attempt $i ===\" && python trader.py daily-recheck-prepare --run wf-20260810T005207Z-d8eb6af633c1 2>&1 && break || sleep 5; done"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "6af5d759-a7bb-449a-92b6-5a2fd73ccac7",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 202532,
+      "model_calls": 30,
+      "tool_calls": 31
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "query": "Espanyol injuries squad news October 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 999,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dfab04fde4a10fc7\">>>\nSource: Web Search\n---\nEspanyol Injuries | Full Injury List, Player return dates & Latest News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dfab04fde4a10fc7\">>>",
+      "url": "https://www.sportsdunia.com/football-teams/espanyol-injuries",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"30c31a070ce19a78\">>>\nSource: Web Search\n---\nEspanyol 1-2 Real Madrid Player Ratings: Carlos Espí Wins It In Injury Time For Los Blancos As Espanyol Leave Heartbroken Inspite Of A Huge Fight\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"30c31a070ce19a78\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b2d33c3ad5114bf6\">>>\nSource: Web Search\n---\nEspanyol Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b2d33c3ad5114bf6\">>>",
+      "url": "https://www.sportsmole.co.uk/football/espanyol/injury-news/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4d533dcc12a84d41\">>>\nSource: Web Search\n---\nLatest Injury News Football news from Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4d533dcc12a84d41\">>>",
+      "published": "1 month ago",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8c06b681e31cb83a\">>>\nSource: Web Search\n---\nRCD Espanyol Barcelona - Suspensions and injuries | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8c06b681e31cb83a\">>>",
+      "url": "https://www.transfermarkt.com/rcd-espanyol-barcelona/sperrenundverletzungen/verein/714",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"33dd7bf0ec08d1a3\">>>\nSource: Web Search\n---\nDiese Übersicht listet alle Spieler, die bei dem Verein Espanyol derzeit verletzt oder gesperrt sind und die, denen eine Sperre droht.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"33dd7bf0ec08d1a3\">>>",
+      "siteName": "www.transfermarkt.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"701cc32cb5004b68\">>>\nSource: Web Search\n---\nSpanish LaLiga injury and suspension news, predicted lineups, fantasy updates\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"701cc32cb5004b68\">>>",
+      "url": "https://www.espn.com/soccer/story/_/id/42246750/spanish-laliga-injury-news-predicted-lineups-fantasy-updates",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e03598de1da14653\">>>\nSource: Web Search\n---\nFind out who is missing through injury and who is in a race against time to prove their fitness in Spain&#x27;s LaLiga this weekend.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e03598de1da14653\">>>",
+      "published": "November 8, 2024",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"46b316e8598f5c49\">>>\nSource: Web Search\n---\nSpain - squad, coach, injuries and positions\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"46b316e8598f5c49\">>>",
+      "url": "https://www.fotmob.com/teams/6720/squad/spain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a238a3c9cbfc64af\">>>\nSource: Web Search\n---\nView the full Spain squad with player positions, shirt numbers, ages, nationalities, injury updates and most valuable players.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a238a3c9cbfc64af\">>>",
+      "siteName": "www.fotmob.com"
+    }
+  ]
+}

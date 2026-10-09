@@ -1,0 +1,172 @@
+{
+  "case_id": "openclaw:ca2a9b51-a95c-44be-b6eb-1d049c48cb28",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ls -la && echo \"---REVIEWS---\" && ls -t memory/reviews/ | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat lessons-learned.md && echo \"===TUNING===\" && find . -name \"AUTO_TUNING_RULES*\" -not -path \"./.venv/*\" 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat memory/patterns/AUTO_TUNING_RULES.md && echo \"===LAST DAILY===\" && cat memory/reviews/2026-08-13_daily.md | head -80"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls memory/reviews/ | sort && echo \"===PENDING===\" && cat PENDING_T2_TASKS.md | head -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python scripts/paper_settle.py --dry-run 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && sqlite3 data/trader.db \".tables\" && echo \"===UNRESOLVED===\" && sqlite3 -header -column data/trader.db \"SELECT id, strategy_id, market_slug, decision, decision_hit, created_at FROM strategy_results WHERE resolved_at IS NULL ORDER BY created_at DESC LIMIT 30;\" 2>/dev/null || sqlite3 -header -column data/trader.db \"SELECT * FROM strategy_results ORDER BY created_at DESC LIMIT 5;\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\ncur.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\")\nprint('TABLES:', [r[0] for r in cur.fetchall()])\ncur.execute('PRAGMA table_info(strategy_results)')\nprint('COLS:', [(r[1], r[2]) for r in cur.fetchall()])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\n# 未结算的 strategy_results\ncur.execute(\\\"SELECT strategy_id, market_id, resolved_at, decision_hit FROM strategy_results WHERE resolved_at IS NULL OR decision_hit IS NULL\\\")\nrows = cur.fetchall()\nprint(f'未结算 strategy_results: {len(rows)}')\nfor r in rows:\n    print(' ', r)\nprint()\n# 最近的结算\ncur.execute(\\\"SELECT strategy_id, market_id, resolved_at, decision_hit FROM strategy_results WHERE resolved_at IS NOT NULL ORDER BY resolved_at DESC LIMIT 10\\\")\nprint('最近已结算:')\nfor r in cur.fetchall():\n    print(' ', r)\nprint()\n# 最近策略（含 candidate 未执行的）\ncur.execute(\\\"SELECT strategy_id, market_id, resolved_at, decision_hit, execution_status FROM strategy_results ORDER BY rowid DESC LIMIT 15\\\")\nprint('最近 15 条 strategy_results:')\nfor r in cur.fetchall():\n    print(' ', r)\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\n# 8/13 之后新增结算的记录（去重 market）\ncur.execute(\\\"\\\"\\\"\nSELECT sr.market_id, m.question, m.slug, COUNT(*) as cnt, \n       SUM(sr.decision_hit) as hits, MIN(sr.resolved_at) as first_resolved\nFROM strategy_results sr LEFT JOIN markets m ON m.market_id = sr.market_id\nWHERE sr.resolved_at > '2026-08-13T21:30'\nGROUP BY sr.market_id ORDER BY first_resolved\n\\\"\\\"\\\")\nprint('=== 8/13 复盘后新结算的 markets ===')\nfor r in cur.fetchall():\n    print(f'market={r[0]} | hits={r[3]}/{r[2]} {r[4]} | resolved={r[5]}')\n    print(f'  Q: {r[1]}')\n    print(f'  slug: {r[2]}')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\ncur.execute('PRAGMA table_info(markets)')\nprint('MARKET COLS:', [r[1] for r in cur.fetchall()])\ncur.execute(\\\"\\\"\\\"\nSELECT sr.market_id, COUNT(*) as cnt,\n       SUM(sr.decision_hit) as hits, MIN(sr.resolved_at) as first_resolved,\n       MAX(sr.winning_outcome) as win\nFROM strategy_results sr\nWHERE sr.resolved_at > '2026-08-13T21:30'\nGROUP BY sr.market_id ORDER BY first_resolved\n\\\"\\\"\\\")\nprint()\nprint('=== 8/13 复盘后新结算的 markets ===')\nfor r in cur.fetchall():\n    print(f'market={r[0]} | hits={r[2]}/{r[1]} | resolved={r[3]} | winner={r[4]}')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\nids = ['3269363','3269366','3304197','3316703','3303693','3304346','3304498','3291140','3304655','3304824','3304918','3316731','3291143','3305046']\nq = 'SELECT market_id, league, title, starts_at FROM markets WHERE market_id IN (%s)' % ','.join(\\\"'%s'\\\"%i for i in ids)\ncur.execute(q)\nfor r in cur.fetchall():\n    print(f'{r[0]} | {r[1]} | {r[3]} | {r[2]}')\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\n# 贝西克塔斯搜索\ncur.execute(\\\"SELECT market_id, league, title, starts_at FROM markets WHERE title LIKE '%e%c5%9Fikta%c5%9F%' OR title LIKE '%Besiktas%' OR title LIKE '%Be%C5%9Fikta%C5%9F%' OR title LIKE '%Hradec%' OR slug LIKE '%besiktas%' OR slug LIKE '%hradec%'\\\")\n# 直接用 like\ncur.execute(\\\"SELECT market_id, league, title, starts_at FROM markets WHERE market_id IN (SELECT DISTINCT market_id FROM strategies WHERE market_id NOT IN (SELECT market_id FROM strategy_results)) LIMIT 20\\\")\nprint('=== 有策略但未结算的 markets ===')\nfor r in cur.fetchall():\n    print(r)\nprint()\n# 检查该市场策略\ncur.execute(\\\"SELECT market_id, strategy_id, payload_json FROM strategy_results WHERE market_id='3269363' LIMIT 2\\\")\nfor r in cur.fetchall():\n    p = json.loads(r[2]) if r[2] else {}\n    print('哈茨 vs 本菲卡 decision:', r[1], '->', {k:p.get(k) for k in ['decision','top_outcome','top_probability','league'] if k in p})\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python << 'EOF'\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\n# 有策略但未结算的 markets\ncur.execute(\"\"\"SELECT DISTINCT sr.market_id, m.title, m.league FROM strategies sr \nLEFT JOIN markets m ON m.market_id=sr.market_id \nWHERE sr.market_id NOT IN (SELECT market_id FROM strategy_results) LIMIT 20\"\"\")\nprint('=== 有策略但未结算的 markets ===')\nfor r in cur.fetchall():\n    print(r)\nprint()\n# 每个新结算 market 的 decision 详情（取一条代表）\nids = ['3269363','3269366','3291140','3291143','3303693','3304197','3304346','3304498','3304655','3304824','3304918','3305046','3316703','3316731']\nfor mid in ids:\n    cur.execute(\"SELECT strategy_id, payload_json, winning_outcome FROM strategy_results WHERE market_id=? LIMIT 1\", (mid,))\n    r = cur.fetchone()\n    if r:\n        p = json.loads(r[1]) if r[1] else {}\n        keys = ['decision','top_outcome','top_probability','decision_probability','decision_label']\n        info = {k: p.get(k) for k in keys if p.get(k) is not None}\n        if not info and p:\n            info = list(p.keys())[:10]\n        print(f\"{mid}: winner={r[2]} | {info}\")\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python << 'EOF'\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\n# 完整 payload 示例\ncur.execute(\"SELECT payload_json FROM strategy_results WHERE market_id='3316703' LIMIT 1\")\np = json.loads(cur.fetchone()[0])\nprint(json.dumps(p, indent=1, ensure_ascii=False)[:1500])\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python << 'EOF'\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\ncur.execute('PRAGMA table_info(strategies)')\ncols = [r[1] for r in cur.fetchall()]\nprint('STRATEGY COLS:', cols)\nprint()\n# 每个结算 market 的决策方向（covered_outcomes + 概率）\nids = ['3269363','3269366','3291140','3291143','3303693','3304197','3304346','3304498','3304655','3304824','3304918','3305046','3316703','3316731']\nfor mid in ids:\n    cur.execute(\"SELECT strategy_id, payload_json, winning_outcome, decision_hit FROM strategy_results WHERE market_id=? AND payload_json LIKE '%T24%' LIMIT 1\", (mid,))\n    r = cur.fetchone()\n    if not r:\n        cur.execute(\"SELECT strategy_id, payload_json, winning_outcome, decision_hit FROM strategy_results WHERE market_id=? LIMIT 1\", (mid,))\n        r = cur.fetchone()\n    if r:\n        p = json.loads(r[1]) if r[1] else {}\n        cur.execute(\"SELECT title FROM markets WHERE market_id=?\", (mid,))\n        title = cur.fetchone()[0]\n        print(f\"{mid} | {title} | pred={p.get('covered_outcomes')} | px={p.get('target_limit_price')} | winner={r[2]} | hit={r[3]}\")\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python << 'EOF'\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\n# 总体统计\ncur.execute(\"SELECT COUNT(*), SUM(decision_hit) FROM strategy_results\")\ntotal, hits = cur.fetchone()\nprint(f'策略级: {total} 条, 命中 {hits}, 胜率 {hits/total*100:.1f}%')\n# 去重比赛级\ncur.execute(\"SELECT market_id, MAX(decision_hit) FROM strategy_results WHERE resolved_at IS NOT NULL GROUP BY market_id\")\nrows = cur.fetchall()\nm_total = len(rows); m_hits = sum(1 for r in rows if r[1]==1)\nprint(f'比赛级(去重): {m_total} 场, 命中 {m_hits}, 胜率 {m_hits/m_total*100:.1f}%')\n# 按联赛\ncur.execute(\"\"\"SELECT m.league, COUNT(DISTINCT sr.market_id), SUM(CASE WHEN hit=1 THEN 1 ELSE 0 END) FROM \n(SELECT market_id, MAX(decision_hit) as hit FROM strategy_results GROUP BY market_id) sr\nLEFT JOIN markets m ON m.market_id=sr.market_id GROUP BY m.league\"\"\")\nprint('按联赛(比赛级):')\nfor r in cur.fetchall():\n    print(f'  {r[0]}: {r[2]}/{r[1]} = {r[2]/r[1]*100:.1f}%' if r[1] else f'  {r[0]}: 0/0')\n# 时间分布\ncur.execute(\"\"\"SELECT substr(resolved_at,1,10) d, COUNT(*), SUM(decision_hit) FROM strategy_results GROUP BY d ORDER BY d\"\"\")\nprint('时间分布(策略级):')\nfor r in cur.fetchall():\n    print(f'  {r[0]}: {r[1]} 条, {r[2]} 命中 ({r[2]/r[1]*100:.1f}%)')\n# execution status\ncur.execute(\"SELECT execution_status, COUNT(*) FROM strategy_results GROUP BY execution_status\")\nprint('执行状态:', cur.fetchall())\n# 概率区间（比赛级，用 T24 价格）\ncur.execute(\"\"\"SELECT sr.market_id, CAST(sr.payload_json AS JSON) FROM strategy_results sr WHERE 1=0\"\"\")\n# 用 python 解析\ncur.execute(\"\"\"SELECT market_id, payload_json, MAX(decision_hit) FROM strategy_results GROUP BY market_id\"\"\")\nbuckets = {'<0.45':[0,0],'0.45-0.55':[0,0],'0.55-0.65':[0,0],'>=0.65':[0,0]}\nfor mid, pj, hit in cur.fetchall():\n    p = json.loads(pj) if pj else {}\n    px = float(p.get('target_limit_price') or 0)\n    if px <= 0: continue\n    for lo,hi,k in [(0,0.449,'<0.45'),(0.45,0.549,'0.45-0.55'),(0.55,0.649,'0.55-0.65'),(0.65,1,'>=0.65')]:\n        if lo<=px<=hi:\n            buckets[k][0]+=1; buckets[k][1]+=hit if hit else 0\nprint('概率区间(比赛级):')\nfor k,(t,h) in buckets.items():\n    print(f'  {k}: {h}/{t}' + (f' = {h/t*100:.0f}%' if t else ''))\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python << 'EOF'\nimport sqlite3, json\ncon = sqlite3.connect('data/trader.db')\ncur = con.cursor()\n# UEL 所有已结算\ncur.execute(\"\"\"SELECT sr.market_id, m.title, MAX(sr.decision_hit) FROM strategy_results sr \nLEFT JOIN markets m ON m.market_id=sr.market_id \nWHERE m.league='uel' GROUP BY sr.market_id\"\"\")\nprint('UEL 已结算:')\nfor r in cur.fetchall(): print(' ', r)\n# K联赛 Incheon 开赛时间\ncur.execute(\"SELECT market_id, title, starts_at FROM markets WHERE market_id='3295080'\")\nprint('Incheon:', cur.fetchone())\n# 该市场策略状态\ncur.execute(\"SELECT id, status, decision_phase, created_at FROM strategies WHERE market_id='3295080'\")\nfor r in cur.fetchall(): print(' strategy:', r)\n# 今晚待结算比赛\ncur.execute(\"\"\"SELECT sr.market_id, m.title, m.league, m.starts_at, COUNT(*) FROM strategies sr \nLEFT JOIN markets m ON m.market_id=sr.market_id \nWHERE sr.market_id NOT IN (SELECT market_id FROM strategy_results) AND m.starts_at < '2026-08-17T12:00:00Z'\nGROUP BY sr.market_id ORDER BY m.starts_at\"\"\")\nprint('12h 内开赛的未结算策略 markets:')\nfor r in cur.fetchall(): print(' ', r)\nEOF"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "MLS results August 15 2026 scores Charlotte Nashville Houston Colorado"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "São Paulo vs Coritiba Athletico Paranaense Bragantino结果 比分 2026年8月15日 巴甲"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "MLS results scores Saturday August 15 2026 Nashville Miami Houston Galaxy Colorado LAFC"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "MLS scores August 15 2026 results"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.mlssoccer.com/schedule/scores"
+      }
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Nashville SC Inter Miami score final August 15 2026"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "curl -s --max-time 20 \"https://site.api.espn.com/apis/site/v2/sports/soccer/usa MLS/scoreboard?dates=20260815\" | head -c 200; echo; echo \"===TRY2===\"; curl -s --max-time 20 \"https://site.api.espn.com/apis/site/v2/sports/soccer/MLS/scoreboard?dates=20260815-20260816\" -o /tmp/mls.json && python3 -c \"\nimport json\nd = json.load(open('/tmp/mls.json'))\nfor e in d.get('events', []):\n    comps = e['competitions'][0]\n    status = e['status']['type']['description']\n    score = {c['team']['displayName']: c.get('score','?') for c in comps['competitors']}\n    print(e['date'], '|', e['name'], '|', status, '|', score)\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd /tmp && curl -s --compressed --max-time 20 \"https://site.api.espn.com/apis/site/v2/sports/soccer/MLS/scoreboard?dates=20260815-20260816\" -o mls.json && python3 -c \"\nimport json\nd = json.load(open('mls.json'))\nfor e in d.get('events', []):\n    comps = e['competitions'][0]\n    status = e['status']['type']['description']\n    score = {c['team']['displayName']: c.get('score','?') for c in comps['competitors']}\n    print(e['date'][:16], '|', e['shortName'], '|', status, '|', score)\n\" && echo \"===MEX===\" && curl -s --compressed --max-time 20 \"https://site.api.espn.com/apis/site/v2/sports/soccer/Mex. Primera División/scoreboard?dates=20260815-20260816\" -o mex.json && python3 -c \"\nimport json\nd = json.load(open('mex.json'))\nfor e in d.get('events', []):\n    comps = e['competitions'][0]\n    status = e['status']['type']['description']\n    score = {c['team']['displayName']: c.get('score','?') for c in comps['competitors']}\n    print(e['date'][:16], '|', e['shortName'], '|', status, '|', score)\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd /tmp && ls -la mls.json 2>/dev/null; python3 -c \"\nimport json\ntry:\n    d = json.load(open('mls.json'))\n    evs = d.get('events', [])\n    print('events:', len(evs))\n    for e in evs[:12]:\n        comps = e['competitions'][0]\n        status = e['status']['type']['description']\n        score = {c['team']['displayName']: c.get('score','?') for c in comps['competitors']}\n        print(e['date'][:16], '|', e.get('shortName'), '|', status, '|', score)\nexcept Exception as ex:\n    print('ERR', ex)\n\"; echo \"===MEX===\"; curl -s --compressed --max-time 20 \"https://site.api.espn.com/apis/site/v2/sports/soccer/mex. primera división/scoreboard?dates=20260815-20260816\" -o mex.json; python3 -c \"\nimport json\ntry:\n    d = json.load(open('mex.json'))\n    for e in d.get('events', []):\n        comps = e['competitions'][0]\n        status = e['status']['type']['description']\n        score = {c['team']['displayName']: c.get('score','?') for c in comps['competitors']}\n        print(e['date'][:16], '|', e.get('shortName'), '|', status, '|', score)\nexcept Exception as ex:\n    print('ERR', ex)\n\""
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "ca2a9b51-a95c-44be-b6eb-1d049c48cb28",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 599801,
+      "model_calls": 25,
+      "tool_calls": 26
+    }
+  }
+}

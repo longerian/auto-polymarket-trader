@@ -1,0 +1,45 @@
+{
+  "query": "Inter Milan Parma key players injuries suspensions October 10",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1002,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"525217348c2cd020\">>>\nSource: Web Search\n---\nInter Milan injury list and suspended players | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"525217348c2cd020\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/internazionale",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"81e138f7b413fe54\">>>\nSource: Web Search\n---\nCheck the status of the current and former Inter Milan players and all the details of the injured players and their duration and the suspended players for the next matchday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"81e138f7b413fe54\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"196c1c0e9ae43dc8\">>>\nSource: Web Search\n---\nSerie A Injuries & Suspensions | Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"196c1c0e9ae43dc8\">>>",
+      "url": "https://www.sportsgambler.com/injuries/football/italy-serie-a/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b5ce0978fbcd29f\">>>\nSource: Web Search\n---\nWhen you’re looking to head to the best DFS sites or bookies to bet on the games involving Juventus, Inter Milan, Roma, Lazio, AC Milan or Napoli, it’s important to be aware of the Serie A injuries and our Italian football injury news documents the players who are missing for all the clubs in this division.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b5ce0978fbcd29f\">>>",
+      "published": "1 day ago",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e42ffedee4a446ab\">>>\nSource: Web Search\n---\nInter Milan Injury News | Latest Player Updates - NewsNow\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e42ffedee4a446ab\">>>",
+      "url": "https://www.newsnow.com/us/Sports/Soccer/Serie+A/Inter+Milan/Injuries+and+Suspensions",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5543e5350c57a051\">>>\nSource: Web Search\n---\nInter Milan injury news, including all the latest updates on Inter&#x27;s players and their injury &amp; suspension statuses.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5543e5350c57a051\">>>",
+      "siteName": "www.newsnow.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bbff8ac18f930b14\">>>\nSource: Web Search\n---\nInter Milan - Suspensions and Injuries | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bbff8ac18f930b14\">>>",
+      "url": "https://www.transfermarkt.us/inter-milan/sperrenundverletzungen/verein/46",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bbaadaa17f5eeba1\">>>\nSource: Web Search\n---\nThis table lists all players who are injured, sick and suspended, and those, who are at risk of facing suspension.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bbaadaa17f5eeba1\">>>",
+      "siteName": "www.transfermarkt.us"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a0e171c4cee8db87\">>>\nSource: Web Search\n---\nInter Injuries & Suspensions: Latest Injury List | Starting 11\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a0e171c4cee8db87\">>>",
+      "url": "https://starting11.com/inter/injuries",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"390620f7178d4cba\">>>\nSource: Web Search\n---\n4 players are on the Inter injury list before Parma at home: <strong>Çalhanoğlu, Stones and Spence</strong> are out and Dimarco is a doubt. Every player with the reason and, where reported, the expected return and chance of playing.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"390620f7178d4cba\">>>",
+      "siteName": "starting11.com"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m013-t24-dd8e1376e179",
+  "label": "VETO",
+  "confidence": 0.65,
+  "cited_evidence_ids": [
+    "evidence-0-docsports",
+    "evidence-1-squawka",
+    "evidence-2-oursports-central-la-galaxy-weekly",
+    "evidence-3-soccerpunter"
+  ],
+  "reasoning": "0.55 home price above what evidence supports; Galaxy post-reinforcement form completely unknown + H2H reverse; edge direction cannot be established — hard no-trade."
+}

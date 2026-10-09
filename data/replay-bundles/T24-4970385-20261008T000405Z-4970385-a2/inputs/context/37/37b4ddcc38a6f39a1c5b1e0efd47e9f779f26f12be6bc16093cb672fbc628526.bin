@@ -1,0 +1,45 @@
+{
+  "query": "Werder Bremen Bundesliga 2026/27 form results August September October 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1086,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed9ce745b3b471bb\">>>\nSource: Web Search\n---\nWerder Bremen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed9ce745b3b471bb\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"de6f29615ce343d4\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Werder Bremen in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"de6f29615ce343d4\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da70b1785151f180\">>>\nSource: Web Search\n---\nWerder Bremen results 2026/27: latest scores and matchweeks\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da70b1785151f180\">>>",
+      "url": "https://www.vavel.com/en-us/data/werder-bremen/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"efde0e02caf01bff\">>>\nSource: Web Search\n---\nWerder Bremen results: the last 40 matches with score and competition. Latest: <strong>Werder Bremen 3-2 FC Augsburg</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"efde0e02caf01bff\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.vavel.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"667356473c358d7e\">>>\nSource: Web Search\n---\nWerder Bremen statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"667356473c358d7e\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"22d942c2d9043615\">>>\nSource: Web Search\n---\nAlongside Werder Bremen&#x27;s schedule and results, you will also find the Bundesliga statistics for the team, including form and goal statistics.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"22d942c2d9043615\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f9fc6186518678cc\">>>\nSource: Web Search\n---\nWerder Bremen Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f9fc6186518678cc\">>>",
+      "url": "https://footystats.org/clubs/sv-werder-bremen-37",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a177494751c95dd9\">>>\nSource: Web Search\n---\n<strong>Werder Bremen&#x27;s ratio of Under 2.5 goals is 33%</strong> in the Bundesliga 2026/2027 season (1 / 3 matches).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a177494751c95dd9\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1aff8323f35e8ea0\">>>\nSource: Web Search\n---\nBremen Fixtures & Results - Season 2026/2027\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1aff8323f35e8ea0\">>>",
+      "url": "https://www.footballtransfers.com/en/teams/de/werder/fixtures-results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7d3fa417be5699e4\">>>\nSource: Web Search\n---\nBremen Fixtures &amp; Results - Season 2026/2027, including the Bundesliga, DFB Pokal, and other leagues they are playing in this season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7d3fa417be5699e4\">>>",
+      "siteName": "www.footballtransfers.com"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Espanyol goals scored conceded 2026-27 La Liga statistics",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1040,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c4af852bcaf0cebd\">>>\nSource: Web Search\n---\nLa Liga Goals Conceded | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c4af852bcaf0cebd\">>>",
+      "url": "https://footystats.org/spain/la-liga/goals-conceded-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f30e58b9e5066630\">>>\nSource: Web Search\n---\nWho has the worst defence in the Spain La Liga? This page will give you all the details, including AVG Goals Conceded for both home and away fixtures.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f30e58b9e5066630\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b02ef3fc312e0bb0\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b02ef3fc312e0bb0\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"84a21c7b188ce7a2\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"84a21c7b188ce7a2\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c44ec1a3032b3f1\">>>\nSource: Web Search\n---\nRCD Espanyol Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c44ec1a3032b3f1\">>>",
+      "url": "https://footystats.org/clubs/reial-club-deportiu-espanyol-280",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a9b4e4eb830edde9\">>>\nSource: Web Search\n---\nReial Club Deportiu Espanyol (Spain - La Liga) stats from the current season. Detailed info on Squad, Results, Tables, Goals Scored, Goals Conceded, Clean Sheets, BTTS, Over 2.5, and more.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a9b4e4eb830edde9\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"91be19d3d9c4af8a\">>>\nSource: Web Search\n---\nStatistics LALIGA EA SPORTS 2026/27 | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"91be19d3d9c4af8a\">>>",
+      "url": "https://www.laliga.com/en-GB/stats/laliga-easports/scorers",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88eadd6aaee5be09\">>>\nSource: Web Search\n---\nStatistics of LALIGA EA SPORTS. All the rankings of goal scorers, passes, stops, cards, etc. of the first, second division and the women&#x27;s league.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88eadd6aaee5be09\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4212802efb7114bd\">>>\nSource: Web Search\n---\nLa Liga 2026/27 Stats | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4212802efb7114bd\">>>",
+      "url": "https://footystats.org/spain/la-liga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"166d3d8c52b7465d\">>>\nSource: Web Search\n---\nLa Liga (Spain) tables, results, and stats of the latest season. Detailed info include Goals Scored, Top Scorers, Over 2.5, FTS, BTTS, Corners, Clean Sheets...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"166d3d8c52b7465d\">>>",
+      "siteName": "footystats.org"
+    }
+  ]
+}

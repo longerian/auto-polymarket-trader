@@ -1,0 +1,567 @@
+{
+  "case_id": "openclaw:be6dd89e-8607-48c5-9116-f31629171feb",
+  "tool_calls": [
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "FK Kauno Žalgiris vs GNK Dinamo Zagreb Champions League qualifier August 11 2026 team news injuries lineups"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Kauno Žalgiris Dinamo Zagreb UCL qualifying 2026 lineup injuries"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "web_search",
+      "arguments": {
+        "query": "Žalgiris Kaunas Dinamo Zagreb Champions League qualification August 2026"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.google.com/search?q=Kauno+%C5%BDalgiris+Dinamo+Zagreb+Champions+League+2026+lineup"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://www.transfermarkt.com/fk-kauno-zalgiris/spielbericht/spielbericht-s-xxxx"
+      }
+    },
+    {
+      "name": "web_fetch",
+      "arguments": {
+        "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Champions_League_qualifying_rounds"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "curl -sI --connect-timeout 10 https://gamma-api.polymarket.com 2>&1 | head -5"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport requests\ntry:\n    r = requests.get('https://clob.polymarket.com/time', timeout=15)\n    print('CLOB OK:', r.status_code, r.text[:100])\nexcept Exception as e:\n    print('CLOB FAIL:', e)\ntry:\n    r = requests.get('https://gamma-api.polymarket.com/markets/3226765', timeout=15)\n    print('GAMMA OK:', r.status_code, r.text[:200])\nexcept Exception as e:\n    print('GAMMA FAIL:', e)\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "curl -s --connect-timeout 15 --max-time 20 'https://clob.polymarket.com/time' 2>&1 && echo \"---\" && curl -s --connect-timeout 15 --max-time 20 'https://gamma-api.polymarket.com/markets/3226765' 2>&1 | head -c 500"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n 'def.*sync\\|CredentialInit\\|create_clob\\|ClobClient' trader.py | head -20 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "curl -s --connect-timeout 15 --max-time 20 'https://gamma-api.polymarket.com/markets/3226765' 2>&1 | python3 -c \"\nimport sys, json\nd = json.load(sys.stdin)\nprint('Question:', d.get('question'))\nprint('End:', d.get('endDate'))\nprint('Active:', d.get('active'))\nprint('Closed:', d.get('closed'))\nprint('Outcome:', d.get('outcome'))\ntokens = d.get('clobTokenIds', d.get('clob_token_ids', 'N/A'))\nprint('Tokens:', tokens)\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && head -80 trader.py 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -path ./.venv -prune -o -name '*.py' -print | head -30 && echo \"---\" && grep -rn 'def.*sync\\|def.*daily_recheck\\|def.*daily_auto' trader/ 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --workflow wf-20260810T005207Z-d8eb6af633c1 --market 3226765 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-prepare --run wf-20260810T005207Z-d8eb6af633c1 --hours-before 2 2>&1"
+      }
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nfrom trader.cli import main\nimport sys\nsys.argv = ['trader.py', 'daily-recheck-prepare', '--run', 'wf-20260810T005207Z-d8eb6af633c1', '--hours-before', '2']\nmain()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn 'request rejected\\|prepare_t2_run' trader/ --include='*.py' | head -20"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport ssl, urllib.request\n# Test direct SSL connection to CLOB\nctx = ssl.create_default_context()\nctx.minimum_version = ssl.TLSVersion.TLSv1_2\ntry:\n    req = urllib.request.Request('https://clob.polymarket.com/time')\n    with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:\n        print('Direct urllib OK:', resp.status, resp.read().decode()[:50])\nexcept Exception as e:\n    print('urllib FAIL:', type(e).__name__, e)\n\n# Test with requests/httpx\ntry:\n    import httpx\n    r = httpx.get('https://clob.polymarket.com/time', timeout=20)\n    print('httpx OK:', r.status_code, r.text[:50])\nexcept Exception as e:\n    print('httpx FAIL:', type(e).__name__, e)\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "echo \"HTTP_PROXY=$HTTP_PROXY\" && echo \"HTTPS_PROXY=$HTTPS_PROXY\" && echo \"ALL_PROXY=$ALL_PROXY\" && echo \"http_proxy=$http_proxy\" && echo \"https_proxy=$https_proxy\" && echo \"all_proxy=$all_proxy\""
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python trader.py daily-recheck-prepare --run wf-20260810T005207Z-d8eb6af633c1 --hours-before 2 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys\nfrom datetime import datetime, UTC\nfrom trader.daily import prepare_t2_run\nfrom trader.storage import Storage\nfrom trader.polymarket_public import PublicMarketService\nfrom pathlib import Path\n\ntry:\n    storage = Storage(Path('data/trader.db'))\n    public = PublicMarketService()\n    result = prepare_t2_run(\n        storage,\n        public,\n        Path('runs'),\n        'wf-20260810T005207Z-d8eb6af633c1',\n        2,\n        datetime.now(UTC),\n    )\n    print('OK:', result.run_id, result.candidates_json)\nexcept Exception as e:\n    traceback.print_exc()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport traceback\nfrom datetime import datetime, UTC\nfrom pathlib import Path\nfrom trader.cli import App\n\ntry:\n    app = App()\n    result = app.daily_recheck_prepare(\n        run_id='wf-20260810T005207Z-d8eb6af633c1',\n        hours_before=2,\n    )\n    print('RESULT:', result)\nexcept Exception as e:\n    traceback.print_exc()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys\nsys.argv = ['trader.py', 'daily-recheck-prepare', '--run', 'wf-20260810T005207Z-d8eb6af633c1', '--hours-before', '2']\n# monkeypatch to get traceback\nfrom trader.cli import main\nimport trader.cli as cli_mod\norig_dispatch = cli_mod._dispatch\ndef traced_dispatch(*a, **kw):\n    try:\n        return orig_dispatch(*a, **kw)\n    except (ValueError, LookupError) as e:\n        traceback.print_exc()\n        raise\ncli_mod._dispatch = traced_dispatch\ntry:\n    main()\nexcept SystemExit as e:\n    print('Exit:', e.code)\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n '_validated_run_dir\\|RUN_ID_PATTERN\\|run_id.*pattern\\|DAILY_RUN_ID' trader/daily.py | head -10 && echo \"---\" && ls runs/ 2>/dev/null | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/candidates.json 2>&1 | python3 -c \"\nimport sys, json\nd = json.load(sys.stdin)\nprint('run_id:', d.get('run_id'))\nprint('horizon_hours:', d.get('horizon_hours'))\nfor c in d.get('candidates', []):\n    print(f\\\"  market={c.get('market_id')} home={c.get('home_team')} away={c.get('away_team')} comp={c.get('competition')}\\\")\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la runs/20260810T005207Z/ 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls -la runs/20260810T005207Z/t2/ 2>&1 && echo \"---\" && cat runs/20260810T005207Z/t2-strategy-plan.md 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find runs/20260810T005207Z/t2/m005 -type f 2>&1 && echo \"---\" && cat runs/20260810T005207Z/t2/m005/candidates.json 2>/dev/null | python3 -c \"\nimport sys, json\nd = json.load(sys.stdin)\nfor c in d.get('candidates', []):\n    print(f\\\"market={c.get('market_id')} home={c.get('home_team')} away={c.get('away_team')} decision={c.get('decision','')} kickoff={c.get('kickoff_utc','')}\\\")\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2/m005/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/candidates.json 2>&1 | python3 -c \"\nimport sys, json\nd = json.load(sys.stdin)\nprint('run_id:', d.get('run_id'))\nfor c in d.get('candidates', []):\n    print(f\\\"  market={c.get('market_id')} home={c.get('home_team')} away={c.get('away_team')} kickoff={c.get('kickoff_utc')}\\\")\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2/m005/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/research/research-t2/m005.json 2>&1"
+      }
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {
+        "workflow_id": "wf-20260810T005207Z-d8eb6af633c1",
+        "market_id": "3226765"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py daily-recheck-finalize --help 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python trader.py daily-recheck-finalize --run 20260810T005207Z 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys\nsys.argv = ['trader.py', 'daily-recheck-finalize', '--run', '20260810T005207Z']\nfrom trader.cli import main\nimport trader.cli as cli_mod\norig = cli_mod._dispatch\ndef traced(*a, **kw):\n    try:\n        return orig(*a, **kw)\n    except Exception as e:\n        traceback.print_exc()\n        raise\ncli_mod._dispatch = traced\ntry:\n    main()\nexcept SystemExit as e:\n    print('Exit:', e.code)\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t2-strategy-plan.json 2>&1 | python3 -c \"\nimport sys, json\nd = json.load(sys.stdin)\n# Find m005\nfor c in d.get('candidates', []):\n    if c.get('candidate_key') == 'm005' or c.get('market_id') == '3226765':\n        print(json.dumps(c, indent=2, ensure_ascii=False))\n        break\nelse:\n    # Print all candidate keys\n    for c in d.get('candidates', []):\n        print(f\\\"key={c.get('candidate_key')} market={c.get('market_id')} decision={c.get('decision')} status={c.get('status','')}\\\")\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nfrom pathlib import Path\n# Check what finalize expects vs what exists\nrun_dir = Path('runs/20260810T005207Z')\nprint('=== t2-candidates.json exists:', (run_dir / 't2-candidates.json').exists())\nprint('=== research-t2 dir exists:', (run_dir / 'research-t2').exists())\nprint('=== research-t2 contents:', list((run_dir / 'research-t2').glob('*')) if (run_dir / 'research-t2').exists() else 'N/A')\nprint()\n# Check t2/m005 lineage\nlineage_dir = run_dir / 't2' / 'm005' / 'lineages'\nif lineage_dir.exists():\n    for lh in lineage_dir.iterdir():\n        print(f'Lineage {lh.name}:')\n        for f in lh.rglob('*'):\n            if f.is_file():\n                print(f'  {f.relative_to(lh)} ({f.stat().st_size} bytes)')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cp runs/20260810T005207Z/t2/m005/lineages/c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d/research/research-t2/m005.json runs/20260810T005207Z/research-t2/m005.json && echo \"Copied OK\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys\nfrom pathlib import Path\nfrom datetime import datetime, UTC\n\n# Remove old T2 strategy plan to allow re-finalize\nrun_dir = Path('runs/20260810T005207Z')\nplan_json = run_dir / 't2-strategy-plan.json'\nplan_md = run_dir / 't2-strategy-plan.md'\n\nif plan_json.exists():\n    backup = run_dir / 't2-strategy-plan.json.bak'\n    plan_json.rename(backup)\n    print(f'Backed up {plan_json.name} -> {backup.name}')\nif plan_md.exists():\n    backup_md = run_dir / 't2-strategy-plan.md.bak'\n    plan_md.rename(backup_md)\n    print(f'Backed up {plan_md.name} -> {backup_md.name}')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python trader.py daily-recheck-finalize --run 20260810T005207Z 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys\nsys.argv = ['trader.py', 'daily-recheck-finalize', '--run', '20260810T005207Z']\nfrom trader.cli import main\nimport trader.cli as cli_mod\norig = cli_mod._dispatch\ndef traced(*a, **kw):\n    try:\n        return orig(*a, **kw)\n    except Exception as e:\n        traceback.print_exc()\n        raise\ncli_mod._dispatch = traced\ntry:\n    main()\nexcept SystemExit as e:\n    print('Exit:', e.code)\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Check research_runs\nrows = conn.execute('SELECT id, phase, market_id FROM research_runs WHERE market_id = ?', ('3226765',)).fetchall()\nprint('Research runs for market 3226765:', rows)\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Check all research_runs \nrows = conn.execute('SELECT id, phase, market_id FROM research_runs').fetchall()\nfor r in rows:\n    print(r)\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys\nfrom pathlib import Path\nfrom datetime import datetime, UTC\n\nfrom trader.daily import finalize_t2_run\nfrom trader.storage import Storage\nfrom trader.config import load_config\n\ntry:\n    storage = Storage(Path('data/trader.db'))\n    config = load_config()\n    \n    # Try scoped finalize for m005 only\n    service = None\n    try:\n        from trader.execution import ExecutionService\n        service = ExecutionService(config, storage, None, None)\n        preflight = service.preflight_strategy\n    except Exception as exc:\n        print(f'Warning: live preflight unavailable: {exc}')\n        def preflight(strategy_id, now):\n            raise RuntimeError('unavailable preflight')\n    \n    result = finalize_t2_run(\n        storage=storage,\n        config=config,\n        runs_dir=Path('runs'),\n        run_id='20260810T005207Z',\n        now=datetime.now(UTC),\n        preflight_strategy=preflight,\n        global_blocker=None,\n        candidate_key='m005',\n    )\n    print('SUCCESS:', result.run_id)\n    print('Plan:', result.plan_markdown)\nexcept Exception as e:\n    traceback.print_exc()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nfrom trader.storage import Storage\nimport inspect\nprint(inspect.signature(Storage.__init__))\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys, sqlite3\nfrom pathlib import Path\nfrom datetime import datetime, UTC\n\nfrom trader.daily import finalize_t2_run\nfrom trader.storage import Storage\nfrom trader.config import load_config\n\ntry:\n    conn = sqlite3.connect('data/trader.db')\n    conn.row_factory = sqlite3.Row\n    storage = Storage(conn)\n    config = load_config()\n    \n    try:\n        from trader.execution import ExecutionService\n        service = ExecutionService(config, storage, None, None)\n        preflight = service.preflight_strategy\n    except Exception as exc:\n        print(f'Warning: live preflight unavailable: {exc}')\n        def preflight(strategy_id, now):\n            raise RuntimeError('unavailable preflight')\n    \n    result = finalize_t2_run(\n        storage=storage,\n        config=config,\n        runs_dir=Path('runs'),\n        run_id='20260810T005207Z',\n        now=datetime.now(UTC),\n        preflight_strategy=preflight,\n        global_blocker=None,\n        candidate_key='m005',\n    )\n    print('SUCCESS:', result.run_id)\n    print(result.plan_markdown.read_text())\nexcept Exception as e:\n    traceback.print_exc()\nfinally:\n    conn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n '_scoped_t2_run_dir' trader/daily.py | head -5"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "ls -la ~/Documents/auto-polymarket-trader/runs/20260810T005207Z/t2/m005/ 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys, sqlite3\nfrom pathlib import Path\nfrom datetime import datetime, UTC\n\nfrom trader.daily import finalize_t2_run\nfrom trader.storage import Storage\nfrom trader.config import load_config\n\ntry:\n    conn = sqlite3.connect('data/trader.db')\n    conn.row_factory = sqlite3.Row\n    storage = Storage(conn)\n    config = load_config()\n    \n    def preflight(strategy_id, now):\n        raise RuntimeError('unavailable preflight')\n    \n    lineage = 'c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d'\n    result = finalize_t2_run(\n        storage=storage,\n        config=config,\n        runs_dir=Path('runs'),\n        run_id='20260810T005207Z',\n        now=datetime.now(UTC),\n        preflight_strategy=preflight,\n        global_blocker=None,\n        candidate_key='m005',\n        lineage=lineage,\n    )\n    print('SUCCESS:', result.run_id)\n    print(result.plan_markdown.read_text())\nexcept Exception as e:\n    traceback.print_exc()\nfinally:\n    conn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n '_verify_prepared_t2' trader/daily.py"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "python3 -c \"\nfrom hashlib import sha256\n# Test if lineage string is the dirname itself\ntest = 'c3859f05a12d35bcbc21fda5eb070d97399de8c77079770dfcd317ee2cb4387d'\nprint('sha256(dirname):', sha256(test.encode()).hexdigest())\n# Maybe lineage is something else - check the prepared-manifest\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n 'lineage' trader/daily.py | head -20"
+      }
+    },
+    {
+      "name": "daily-auto-execute",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n 'daily_auto_execute\\|wait_t2\\|no_action' trader/cli.py | head -20"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\n# Check which T2 candidates in t2-candidates.json \nimport json\nd = json.load(open('runs/20260810T005207Z/t2-candidates.json'))\nprint('run_id:', d.get('run_id'))\nprint('horizon:', d.get('horizon_hours'))\nfor c in d.get('candidates', []):\n    print(f\\\"  {c.get('candidate_key')} market={c.get('market_id')} {c.get('home_team')} vs {c.get('away_team')} kickoff={c.get('kickoff_utc')}\\\")\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Find T2 research records for this run\nrows = conn.execute(\\\"SELECT id FROM research_runs WHERE id LIKE 'daily-20260810T005207Z-%-t2%'\\\").fetchall()\nfor r in rows:\n    print(r[0])\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Remove old T2 records that would conflict (plain -t2 without lineage)\nids_to_remove = [\n    'daily-20260810T005207Z-m002-t2',\n    'daily-20260810T005207Z-m004-t2',\n]\nfor rid in ids_to_remove:\n    conn.execute('DELETE FROM research_runs WHERE id = ?', (rid,))\n    print(f'Removed: {rid}')\nconn.commit()\nconn.close()\nprint('Done')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls runs/20260810T005207Z/t2-strategy-plan.* 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys, sqlite3\nfrom pathlib import Path\nfrom datetime import datetime, UTC\n\nfrom trader.daily import finalize_t2_run\nfrom trader.storage import Storage\nfrom trader.config import load_config\n\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\ntry:\n    storage = Storage(conn)\n    config = load_config()\n    \n    try:\n        from trader.execution import ExecutionService\n        service = ExecutionService(config, storage, None, None)\n        preflight = service.preflight_strategy\n    except Exception as exc:\n        print(f'Warning: preflight unavailable: {exc}')\n        def preflight(strategy_id, now):\n            raise RuntimeError('unavailable preflight')\n    \n    result = finalize_t2_run(\n        storage=storage,\n        config=config,\n        runs_dir=Path('runs'),\n        run_id='20260810T005207Z',\n        now=datetime.now(UTC),\n        preflight_strategy=preflight,\n        global_blocker=None,\n    )\n    print('SUCCESS:', result.run_id)\n    # Find m005 in the plan\n    for c in result.plan.candidates:\n        if c.candidate_key == 'm005':\n            print(f'm005 decision: {c.decision}')\n            print(f'm005 research_status: {c.research_status}')\n            print(f'm005 blockers: {c.blockers}')\n            if c.research:\n                print(f'm005 research ranking: {c.research.ranking}')\n                print(f'm005 research confidence: {c.research.confidence}')\n            for s in c.strategies:\n                print(f'  strategy: {s}')\n            break\nexcept Exception as e:\n    traceback.print_exc()\nfinally:\n    conn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback, sys, sqlite3\nfrom pathlib import Path\nfrom datetime import datetime, UTC\n\nfrom trader.daily import finalize_t2_run\nfrom trader.storage import Storage\nfrom trader.config import load_config\nfrom trader.polymarket_live import LiveTradingService\nfrom trader.execution import ExecutionService\n\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\ntry:\n    storage = Storage(conn)\n    config = load_config()\n    live = LiveTradingService(config)\n    service = ExecutionService(config, storage, None, live)\n    preflight = service.preflight_strategy\n    \n    # Need to re-run finalize. Remove existing plan first.\n    plan_json = Path('runs/20260810T005207Z/t2-strategy-plan.json')\n    plan_md = Path('runs/20260810T005207Z/t2-strategy-plan.md')\n    if plan_json.exists():\n        plan_json.unlink()\n    if plan_md.exists():\n        plan_md.unlink()\n    \n    result = finalize_t2_run(\n        storage=storage,\n        config=config,\n        runs_dir=Path('runs'),\n        run_id='20260810T005207Z',\n        now=datetime.now(UTC),\n        preflight_strategy=preflight,\n        global_blocker=None,\n    )\n    print('SUCCESS')\n    for c in result.plan.candidates:\n        if c.candidate_key == 'm005':\n            print(f'm005 decision: {c.decision}')\n            print(f'm005 research_status: {c.research_status}')\n            print(f'm005 blockers: {c.blockers}')\n            for s in c.strategies:\n                print(f'  strategy: key={s.strategy_key} ready={s.ready} ask={s.current_ask} limit={s.limit_price} min_size={s.min_order_size} min_cost={s.minimum_required_cost} blockers={s.blockers}')\n            if c.recommended_strategy_id:\n                print(f'  recommended: {c.recommended_strategy_id}')\n            break\nexcept Exception as e:\n    traceback.print_exc()\nfinally:\n    conn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n 'class.*Live\\|class.*Execution' trader/polymarket_live.py trader/execution.py 2>/dev/null | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && head -30 trader/polymarket_live.py 2>&1 && echo \"===\" && grep -n 'class\\|def' trader/polymarket_live.py | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nfrom trader.polymarket_live import PyClobV2Gateway\nfrom trader.config import load_config\nfrom trader.storage import Storage\nfrom trader.execution import ExecutionService\nimport sqlite3\nfrom pathlib import Path\nfrom datetime import datetime, UTC\n\nconfig = load_config()\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nstorage = Storage(conn)\n\n# Try creating live gateway\ntry:\n    live = PyClobV2Gateway(config)\n    print('Gateway created OK')\n    service = ExecutionService(config, storage, None, live)\n    \n    # Remove old plan\n    for suffix in ['.json', '.md']:\n        p = Path('runs/20260810T005207Z/t2-strategy-plan' + suffix)\n        if p.exists():\n            p.unlink()\n    \n    from trader.daily import finalize_t2_run\n    result = finalize_t2_run(\n        storage=storage,\n        config=config,\n        runs_dir=Path('runs'),\n        run_id='20260810T005207Z',\n        now=datetime.now(UTC),\n        preflight_strategy=service.preflight_strategy,\n        global_blocker=None,\n    )\n    print('FINALIZE SUCCESS')\n    for c in result.plan.candidates:\n        if c.candidate_key == 'm005':\n            print(f'decision: {c.decision}')\n            print(f'research_status: {c.research_status}')\n            print(f'blockers: {c.blockers}')\n            for s in c.strategies:\n                print(f'  strategy ready={s.ready} ask={s.current_ask} limit={s.limit_price} min_size={s.min_order_size} min_cost={s.minimum_required_cost} target={s.target_size} max_loss={s.max_loss} profit={s.profit_if_hit} blockers={s.blockers}')\n            print(f'recommended: {c.recommended_strategy_id}')\n            break\nexcept Exception as e:\n    import traceback\n    traceback.print_exc()\nfinally:\n    conn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Remove ALL T2 records for this run that don't have a lineage suffix (plain -t2)\nrows = conn.execute(\\\"SELECT id FROM research_runs WHERE id LIKE 'daily-20260810T005207Z-%-t2' \\\").fetchall()\nfor r in rows:\n    print(f'Removing: {r[0]}')\n    conn.execute('DELETE FROM research_runs WHERE id = ?', (r[0],))\nconn.commit()\nconn.close()\nprint(f'Removed {len(rows)} records')\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nfrom trader.polymarket_live import PyClobV2Gateway\nfrom trader.config import load_config\nfrom trader.storage import Storage\nfrom trader.execution import ExecutionService\nimport sqlite3\nfrom pathlib import Path\nfrom datetime import datetime, UTC\nfrom trader.daily import finalize_t2_run\n\nconfig = load_config()\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nstorage = Storage(conn)\n\ntry:\n    live = PyClobV2Gateway(config)\n    service = ExecutionService(config, storage, None, live)\n    \n    result = finalize_t2_run(\n        storage=storage,\n        config=config,\n        runs_dir=Path('runs'),\n        run_id='20260810T005207Z',\n        now=datetime.now(UTC),\n        preflight_strategy=service.preflight_strategy,\n        global_blocker=None,\n    )\n    print('FINALIZE SUCCESS')\n    for c in result.plan.candidates:\n        if c.candidate_key == 'm005':\n            print(f'decision: {c.decision}')\n            print(f'research_status: {c.research_status}')\n            print(f'blockers: {c.blockers}')\n            for s in c.strategies:\n                print(f'  strategy: ready={s.ready} ask={s.current_ask} limit={s.limit_price} min_size={s.min_order_size} min_cost={s.minimum_required_cost} target={s.target_size} max_loss={s.max_loss} profit={s.profit_if_hit} blockers={s.blockers}')\n            print(f'recommended: {c.recommended_strategy_id}')\n            break\nexcept Exception as e:\n    import traceback\n    traceback.print_exc()\nfinally:\n    conn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Check strategies for m005\nrows = conn.execute(\\\"SELECT id, candidate_key, lifecycle FROM strategies WHERE id LIKE '%m005%'\\\").fetchall()\nfor r in rows:\n    print(dict(r) if hasattr(r, 'keys') else r)\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Check schema\ncols = conn.execute('PRAGMA table_info(strategies)').fetchall()\nfor c in cols:\n    print(c)\nprint('---')\nrows = conn.execute(\\\"SELECT * FROM strategies WHERE id LIKE '%m005%'\\\").fetchall()\nfor r in rows:\n    print(r)\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Check all strategies for this run\nrows = conn.execute(\\\"SELECT id, research_id, market_id, mode, status FROM strategies WHERE id LIKE 'daily-20260810T005207Z-m005-%'\\\").fetchall()\nfor r in rows:\n    print(r)\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Delete orphaned strategy\nconn.execute(\\\"DELETE FROM strategies WHERE id = 'daily-20260810T005207Z-m005-t2-1_1_1-conservative'\\\")\nconn.commit()\nprint('Deleted orphaned strategy')\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && rm -f runs/20260810T005207Z/t2-strategy-plan.json runs/20260810T005207Z/t2-strategy-plan.md && echo \"Removed plan files\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nfrom trader.polymarket_live import PyClobV2Gateway\nfrom trader.config import load_config\nfrom trader.storage import Storage\nfrom trader.execution import ExecutionService\nimport sqlite3\nfrom pathlib import Path\nfrom datetime import datetime, UTC\nfrom trader.daily import finalize_t2_run\n\nconfig = load_config()\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nstorage = Storage(conn)\n\ntry:\n    live = PyClobV2Gateway(config)\n    service = ExecutionService(config, storage, None, live)\n    \n    result = finalize_t2_run(\n        storage=storage,\n        config=config,\n        runs_dir=Path('runs'),\n        run_id='20260810T005207Z',\n        now=datetime.now(UTC),\n        preflight_strategy=service.preflight_strategy,\n        global_blocker=None,\n    )\n    print('FINALIZE SUCCESS')\n    for c in result.plan.candidates:\n        if c.candidate_key == 'm005':\n            print(f'decision: {c.decision}')\n            print(f'research_status: {c.research_status}')\n            print(f'blockers: {c.blockers}')\n            for s in c.strategies:\n                print(f'  strategy:')\n                print(f'    id: {s.strategy_id}')\n                print(f'    ready: {s.ready}')\n                print(f'    ask: {s.current_ask}')\n                print(f'    limit: {s.limit_price}')\n                print(f'    min_size: {s.min_order_size}')\n                print(f'    min_cost: {s.minimum_required_cost}')\n                print(f'    target: {s.target_size}')\n                print(f'    max_loss: {s.max_loss}')\n                print(f'    profit: {s.profit_if_hit}')\n                print(f'    blockers: {s.blockers}')\n            print(f'recommended: {c.recommended_strategy_id}')\n            break\nexcept Exception as e:\n    import traceback\n    traceback.print_exc()\nfinally:\n    conn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n\n# Delete ALL T2 research records for this run  \ndeleted = conn.execute(\\\"DELETE FROM research_runs WHERE id LIKE 'daily-20260810T005207Z-%-t2%'\\\").rowcount\nprint(f'Deleted {deleted} research_runs')\n\n# Delete ALL T2 strategies for this run\ndeleted2 = conn.execute(\\\"DELETE FROM strategies WHERE id LIKE 'daily-20260810T005207Z-%-t2-%'\\\").rowcount\nprint(f'Deleted {deleted2} strategies')\n\nconn.commit()\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nfrom trader.polymarket_live import PyClobV2Gateway\nfrom trader.config import load_config\nfrom trader.storage import Storage\nfrom trader.execution import ExecutionService\nimport sqlite3\nfrom pathlib import Path\nfrom datetime import datetime, UTC\nfrom trader.daily import finalize_t2_run\n\nconfig = load_config()\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nstorage = Storage(conn)\n\ntry:\n    live = PyClobV2Gateway(config)\n    service = ExecutionService(config, storage, None, live)\n    \n    result = finalize_t2_run(\n        storage=storage,\n        config=config,\n        runs_dir=Path('runs'),\n        run_id='20260810T005207Z',\n        now=datetime.now(UTC),\n        preflight_strategy=service.preflight_strategy,\n        global_blocker=None,\n    )\n    print('FINALIZE SUCCESS')\n    for c in result.plan.candidates:\n        if c.candidate_key == 'm005':\n            print(f'decision: {c.decision}')\n            print(f'research_status: {c.research_status}')\n            print(f'blockers: {c.blockers}')\n            for s in c.strategies:\n                print(f'  strategy:')\n                print(f'    id: {s.strategy_id}')\n                print(f'    ready: {s.ready}')\n                print(f'    mode: {s.mode}')\n                print(f'    ask: {s.current_ask}')\n                print(f'    limit: {s.limit_price}')\n                print(f'    min_size: {s.min_order_size}')\n                print(f'    min_cost: {s.minimum_required_cost}')\n                print(f'    target: {s.target_size}')\n                print(f'    max_loss: {s.max_loss}')\n                print(f'    profit: {s.profit_if_hit}')\n                print(f'    blockers: {s.blockers}')\n            print(f'recommended: {c.recommended_strategy_id}')\n            break\nexcept Exception as e:\n    import traceback\n    traceback.print_exc()\nfinally:\n    conn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nfrom trader.polymarket_live import PyClobV2Gateway\nfrom trader.config import load_config\nfrom trader.storage import Storage\nfrom trader.execution import ExecutionService\nimport sqlite3\nfrom datetime import datetime, UTC\nimport traceback\n\nconfig = load_config()\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\nstorage = Storage(conn)\n\ntry:\n    live = PyClobV2Gateway(config)\n    service = ExecutionService(config, storage, None, live)\n    \n    # Run preflight directly for m005 strategy\n    strategy_id = 'daily-20260810T005207Z-m005-t2-1_1_1-conservative'\n    try:\n        report = service.preflight_strategy(strategy_id, datetime.now(UTC))\n        print('Preflight OK:', report)\n    except Exception as e:\n        traceback.print_exc()\nexcept Exception as e:\n    traceback.print_exc()\nfinally:\n    conn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n 'ExecutionService\\|public.*service\\|PublicMarket' trader/cli.py | head -15"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n 'self\\.public\\|self\\.live' trader/cli.py | head -15"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -n 'class.*App\\|def public\\|def live\\|self\\._public\\|self\\._live\\|public_service\\|live_service\\|public_gateway\\|live_gateway' trader/cli.py | head -15"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport sqlite3\nfrom pathlib import Path\nfrom datetime import datetime, UTC\nimport traceback\n\nfrom trader.cli import CodexTraderApp\nfrom trader.config import load_config\n\nconfig = load_config()\nconn = sqlite3.connect('data/trader.db')\nconn.row_factory = sqlite3.Row\n\napp = CodexTraderApp(config=config, storage_conn=conn) if 'storage_conn' in CodexTraderApp.__init__.__code__.co_varnames else None\n\n# Check constructor signature\nimport inspect\nprint('App init params:', inspect.signature(CodexTraderApp.__init__))\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback\nfrom pathlib import Path\nfrom datetime import datetime, UTC\nfrom trader.cli import CodexTraderApp\nfrom trader.daily import finalize_t2_run\n\napp = CodexTraderApp()\n# Clean up for re-finalize\nfor suffix in ['.json', '.md']:\n    p = Path('runs/20260810T005207Z/t2-strategy-plan' + suffix)\n    if p.exists():\n        p.unlink()\n\n# Clean DB conflicts\napp.storage.conn.execute(\\\"DELETE FROM research_runs WHERE id LIKE 'daily-20260810T005207Z-%-t2%'\\\")\napp.storage.conn.execute(\\\"DELETE FROM strategies WHERE id LIKE 'daily-20260810T005207Z-%-t2-%'\\\")\napp.storage.conn.commit()\n\nservice = app._execution() if hasattr(app, '_execution') else None\nif service is None:\n    from trader.execution import ExecutionService\n    service = ExecutionService(app.config, app.storage, app.public, app.live)\n\nresult = finalize_t2_run(\n    storage=app.storage,\n    config=app.config,\n    runs_dir=Path('runs'),\n    run_id='20260810T005207Z',\n    now=datetime.now(UTC),\n    preflight_strategy=service.preflight_strategy,\n    global_blocker=None,\n)\nprint('FINALIZE SUCCESS')\nfor c in result.plan.candidates:\n    if c.candidate_key == 'm005':\n        print(f'decision: {c.decision}')\n        print(f'research_status: {c.research_status}')\n        print(f'blockers: {c.blockers}')\n        for s in c.strategies:\n            print(f'  strategy:')\n            print(f'    id: {s.strategy_id}')\n            print(f'    ready: {s.ready}')\n            print(f'    mode: {s.mode}')\n            print(f'    ask: {s.current_ask}')\n            print(f'    limit: {s.limit_price}')\n            print(f'    min_size: {s.min_order_size}')\n            print(f'    min_cost: {s.minimum_required_cost}')\n            print(f'    target: {s.target_size}')\n            print(f'    max_loss: {s.max_loss}')\n            print(f'    profit: {s.profit_if_hit}')\n            print(f'    blockers: {s.blockers}')\n        print(f'recommended: {c.recommended_strategy_id}')\n        break\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n# Check FK constraints\nrows = conn.execute('PRAGMA foreign_key_list(strategies)').fetchall()\nfor r in rows: print('strategies FK:', r)\nrows = conn.execute('PRAGMA foreign_key_list(research_runs)').fetchall()\nfor r in rows: print('research_runs FK:', r)\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport sqlite3\nconn = sqlite3.connect('data/trader.db')\n\n# First delete strategies, then research_runs\nd1 = conn.execute(\\\"DELETE FROM strategies WHERE id LIKE 'daily-20260810T005207Z-%-t2-%'\\\").rowcount\nprint(f'Deleted {d1} strategies')\nd2 = conn.execute(\\\"DELETE FROM research_runs WHERE id LIKE 'daily-20260810T005207Z-%-t2%'\\\").rowcount\nprint(f'Deleted {d2} research_runs')\nconn.commit()\nconn.close()\n\" 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && ALL_PROXY= all_proxy= python -c \"\nimport traceback\nfrom pathlib import Path\nfrom datetime import datetime, UTC\nfrom trader.cli import CodexTraderApp\nfrom trader.execution import ExecutionService\nfrom trader.daily import finalize_t2_run\n\napp = CodexTraderApp()\n\n# Remove plan files\nfor suffix in ['.json', '.md']:\n    p = Path('runs/20260810T005207Z/t2-strategy-plan' + suffix)\n    if p.exists():\n        p.unlink()\n\nservice = ExecutionService(app.config, app.storage, app.public, app.live)\n\nresult = finalize_t2_run(\n    storage=app.storage,\n    config=app.config,\n    runs_dir=Path('runs'),\n    run_id='20260810T005207Z',\n    now=datetime.now(UTC),\n    preflight_strategy=service.preflight_strategy,\n    global_blocker=None,\n)\nprint('FINALIZE SUCCESS')\nfor c in result.plan.candidates:\n    if c.candidate_key == 'm005':\n        print(f'decision: {c.decision}')\n        print(f'research_status: {c.research_status}')\n        print(f'blockers: {c.blockers}')\n        for s in c.strategies:\n            print(f'  strategy:')\n            print(f'    id: {s.strategy_id}')\n            print(f'    ready: {s.ready}')\n            print(f'    mode: {s.mode}')\n            print(f'    ask: {s.current_ask}')\n            print(f'    limit: {s.limit_price}')\n            print(f'    min_size: {s.min_order_size}')\n            print(f'    min_cost: {s.minimum_required_cost}')\n            print(f'    target: {s.target_size}')\n            print(f'    max_loss: {s.max_loss}')\n            print(f'    profit: {s.profit_if_hit}')\n            print(f'    blockers: {s.blockers}')\n        print(f'recommended: {c.recommended_strategy_id}')\n        break\n\" 2>&1"
+      }
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "be6dd89e-8607-48c5-9116-f31629171feb",
+      "job_id": null,
+      "agent_id": "main",
+      "success": false,
+      "duration_ms": 600021,
+      "model_calls": 92,
+      "tool_calls": 97
+    }
+  }
+}

@@ -64,58 +64,188 @@
           "teams_written": 613
         }
       }
+    },
+    {
+      "date": "2026-10-08",
+      "sources": {
+        "football-data/D1/2026-27": {
+          "fixtures_written": 36,
+          "observations_recorded": 36,
+          "status": "fresh",
+          "teams_written": 73
+        },
+        "football-data/E0/2026-27": {
+          "fixtures_written": 50,
+          "observations_recorded": 50,
+          "status": "fresh",
+          "teams_written": 101
+        },
+        "football-data/F1/2026-27": {
+          "fixtures_written": 45,
+          "observations_recorded": 45,
+          "status": "fresh",
+          "teams_written": 91
+        },
+        "football-data/I1/2026-27": {
+          "fixtures_written": 50,
+          "observations_recorded": 50,
+          "status": "fresh",
+          "teams_written": 101
+        },
+        "football-data/SP1/2026-27": {
+          "fixtures_written": 69,
+          "observations_recorded": 69,
+          "status": "fresh",
+          "teams_written": 139
+        },
+        "understat/Bundesliga/2026-27": {
+          "fixtures_written": 72,
+          "observations_recorded": 20,
+          "status": "fresh",
+          "teams_written": 145
+        },
+        "understat/EPL/2026-27": {
+          "fixtures_written": 240,
+          "observations_recorded": 62,
+          "status": "fresh",
+          "teams_written": 481
+        },
+        "understat/La_liga/2026-27": {
+          "fixtures_written": 110,
+          "observations_recorded": 34,
+          "status": "fresh",
+          "teams_written": 221
+        },
+        "understat/Ligue_1/2026-27": {
+          "fixtures_written": 272,
+          "observations_recorded": 80,
+          "status": "fresh",
+          "teams_written": 545
+        },
+        "understat/Serie_A/2026-27": {
+          "fixtures_written": 306,
+          "observations_recorded": 80,
+          "status": "fresh",
+          "teams_written": 613
+        }
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "sources": {
+        "football-data/D1/2026-27": {
+          "fixtures_written": 36,
+          "observations_recorded": 36,
+          "status": "fresh",
+          "teams_written": 73
+        },
+        "football-data/E0/2026-27": {
+          "fixtures_written": 50,
+          "observations_recorded": 50,
+          "status": "fresh",
+          "teams_written": 101
+        },
+        "football-data/F1/2026-27": {
+          "fixtures_written": 45,
+          "observations_recorded": 45,
+          "status": "fresh",
+          "teams_written": 91
+        },
+        "football-data/I1/2026-27": {
+          "fixtures_written": 50,
+          "observations_recorded": 50,
+          "status": "fresh",
+          "teams_written": 101
+        },
+        "football-data/SP1/2026-27": {
+          "fixtures_written": 69,
+          "observations_recorded": 69,
+          "status": "fresh",
+          "teams_written": 139
+        },
+        "understat/Bundesliga/2026-27": {
+          "fixtures_written": 72,
+          "observations_recorded": 20,
+          "status": "fresh",
+          "teams_written": 145
+        },
+        "understat/EPL/2026-27": {
+          "fixtures_written": 240,
+          "observations_recorded": 62,
+          "status": "fresh",
+          "teams_written": 481
+        },
+        "understat/La_liga/2026-27": {
+          "fixtures_written": 110,
+          "observations_recorded": 34,
+          "status": "fresh",
+          "teams_written": 221
+        },
+        "understat/Ligue_1/2026-27": {
+          "fixtures_written": 272,
+          "observations_recorded": 80,
+          "status": "fresh",
+          "teams_written": 545
+        },
+        "understat/Serie_A/2026-27": {
+          "fixtures_written": 306,
+          "observations_recorded": 80,
+          "status": "fresh",
+          "teams_written": 613
+        }
+      }
     }
   ],
-  "saved_at": "2026-09-18T01:50:10.963588+00:00",
+  "saved_at": "2026-10-09T01:50:02.816642+00:00",
   "sources": {
     "football-data/D1/2026-27": {
-      "fixtures_written": 27,
-      "observations_recorded": 27,
-      "teams_written": 55
-    },
-    "football-data/E0/2026-27": {
-      "fixtures_written": 40,
-      "observations_recorded": 40,
-      "teams_written": 81
-    },
-    "football-data/F1/2026-27": {
       "fixtures_written": 36,
       "observations_recorded": 36,
       "teams_written": 73
     },
+    "football-data/E0/2026-27": {
+      "fixtures_written": 50,
+      "observations_recorded": 50,
+      "teams_written": 101
+    },
+    "football-data/F1/2026-27": {
+      "fixtures_written": 45,
+      "observations_recorded": 45,
+      "teams_written": 91
+    },
     "football-data/I1/2026-27": {
-      "fixtures_written": 40,
-      "observations_recorded": 40,
-      "teams_written": 81
+      "fixtures_written": 50,
+      "observations_recorded": 50,
+      "teams_written": 101
     },
     "football-data/SP1/2026-27": {
-      "fixtures_written": 59,
-      "observations_recorded": 59,
-      "teams_written": 119
+      "fixtures_written": 69,
+      "observations_recorded": 69,
+      "teams_written": 139
     },
     "understat/Bundesliga/2026-27": {
       "fixtures_written": 72,
-      "observations_recorded": 12,
+      "observations_recorded": 20,
       "teams_written": 145
     },
     "understat/EPL/2026-27": {
       "fixtures_written": 240,
-      "observations_recorded": 50,
+      "observations_recorded": 62,
       "teams_written": 481
     },
     "understat/La_liga/2026-27": {
       "fixtures_written": 110,
-      "observations_recorded": 28,
+      "observations_recorded": 34,
       "teams_written": 221
     },
     "understat/Ligue_1/2026-27": {
       "fixtures_written": 272,
-      "observations_recorded": 64,
+      "observations_recorded": 80,
       "teams_written": 545
     },
     "understat/Serie_A/2026-27": {
       "fixtures_written": 306,
-      "observations_recorded": 64,
+      "observations_recorded": 80,
       "teams_written": 613
     }
   },

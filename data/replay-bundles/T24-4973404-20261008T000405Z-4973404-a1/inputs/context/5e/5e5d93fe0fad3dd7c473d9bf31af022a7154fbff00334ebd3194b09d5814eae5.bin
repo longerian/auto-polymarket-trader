@@ -1,0 +1,44 @@
+{
+  "query": "Espanyol goals scored 9 conceded 7 La Liga 2026-27",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 981,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"08b40c8e94c907a1\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"08b40c8e94c907a1\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"81fcfa59d1a4da3b\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"81fcfa59d1a4da3b\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"99a282b9130c6025\">>>\nSource: Web Search\n---\nRCD Espanyol Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"99a282b9130c6025\">>>",
+      "url": "https://footystats.org/clubs/reial-club-deportiu-espanyol-280",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c71645b439dc382c\">>>\nSource: Web Search\n---\nReial Club Deportiu Espanyol (Spain - La Liga) stats from the current season. Detailed info on Squad, Results, Tables, Goals Scored, Goals Conceded, Clean Sheets, BTTS, Over 2.5, and more.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c71645b439dc382c\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6315030ffb6552db\">>>\nSource: Web Search\n---\nSpanish LALIGA Stats, 2026-27 Season - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6315030ffb6552db\">>>",
+      "url": "https://www.espn.com/soccer/stats/_/league/esp.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"14ae564e7a11821e\">>>\nSource: Web Search\n---\nGet the full Spanish LALIGA stats for the 2026-27 season on ESPN. Includes leaders in goals, assists, yellow and red cards, and longest winning streaks.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"14ae564e7a11821e\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"565d36a0ae3acd9e\">>>\nSource: Web Search\n---\nLa Liga 2026/27 Stats | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"565d36a0ae3acd9e\">>>",
+      "url": "https://footystats.org/spain/la-liga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"907228e280530d9c\">>>\nSource: Web Search\n---\nLa Liga (Spain) tables, results, and stats of the latest season. Detailed info include Goals Scored, Top Scorers, Over 2.5, FTS, BTTS, Corners, Clean Sheets...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"907228e280530d9c\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f9b2cff8deade9d7\">>>\nSource: Web Search\n---\nEspanyol 2026-27 Stats - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f9b2cff8deade9d7\">>>",
+      "url": "https://www.espn.com/soccer/team/stats/_/id/88/espanyol",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"762783927fc3ffb1\">>>\nSource: Web Search\n---\nGet the full Espanyol stats for the 2026-27 season on ESPN. Includes leaders in goals, assists, yellow and red cards, and longest streaks.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"762783927fc3ffb1\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

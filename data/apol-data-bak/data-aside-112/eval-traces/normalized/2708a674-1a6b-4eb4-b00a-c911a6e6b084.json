@@ -1,0 +1,416 @@
+{
+  "case_id": "openclaw:2708a674-1a6b-4eb4-b00a-c911a6e6b084",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py health 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py db-backup --dir backups --keep 14 2>&1"
+      }
+    },
+    {
+      "name": "diagnostics",
+      "arguments": {}
+    },
+    {
+      "name": "diagnostics",
+      "arguments": {}
+    },
+    {
+      "name": "diagnostics",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat AUTO_TUNING_RULES.md 2>&1 | head -120"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -name \"lessons-learned.md\" -not -path \"./.venv/*\" 2>/dev/null | head -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && find . -iname \"*AUTO_TUNING*\" -not -path \"./.venv/*\" 2>/dev/null; ls *.md 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat memory/patterns/AUTO_TUNING_RULES.md 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat lessons-learned.md 2>&1 | head -150"
+      }
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/candidates.md 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/research-brief.md 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260814T120042Z/candidates.json 2>/dev/null | python3 -c \"\nimport json,sys\ndata=json.load(sys.stdin)\nfor c in data if isinstance(data,list) else data.get('candidates',[]):\n    print(c.get('key'), c.get('competition'), c.get('match','')[:40], '| top:', c.get('top_outcome'), 'p:', c.get('top_probability'), 'gap:', c.get('top_gap'), '| status:', c.get('status'))\n\" 2>&1 | head -40"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\ndata=json.load(open('runs/20260814T120042Z/candidates.json'))\nprint(type(data))\nif isinstance(data, dict): print(list(data.keys()))\ncands = data if isinstance(data,list) else data.get('candidates',[])\nprint('count:', len(cands))\nprint(json.dumps(cands[0], indent=1, ensure_ascii=False)[:1200])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls runs/20260814T120042Z/research/ 2>/dev/null; echo \"---\"; ls runs/ | tail -5"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json, glob\nfor f in sorted(glob.glob('runs/20260814T120042Z/research/*.json')):\n    d=json.load(open(f))\n    key=f.split('/')[-1].replace('.json','')\n    print(key, '| conf:', d.get('confidence'), '| ranking:', d.get('ranking'), '| consist:', d.get('market_consistency'), '| veto:', d.get('veto_reasons') or '-', '| evid:', len(d.get('evidence',[])))\n\""
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Fluminense vs Palmeiras escalação desfalques Agosto 2026\" --topic news --days 4 -n 6 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Nashville SC vs Inter Miami preview injury report Messi August 2026\" --topic news --days 4 -n 6 2>&1 | head -60"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"CF Montreal vs DC United preview injury report August 15 2026 MLS\" --topic news --days 4 -n 6 2>&1 | head -55"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Charlotte FC vs Columbus Crew preview injury report August 15 2026\" --topic news --days 4 -n 6 2>&1 | head -55"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Orlando City vs FC Cincinnati preview injury report prediction August 15 2026\" --topic news --days 4 -n 6 2>&1 | head -55"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Palmeiras escalação desfalques Fluminense Brasileirão rodada agosto 2026 Abel\" --topic news --days 3 -n 6 2>&1 | head -55"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Columbus Crew form lineup injuries August 2026 MLS standings\" --topic news --days 5 -n 5 2>&1 | head -50"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/.openclaw/workspace/skills/tavily-search && node scripts/search.mjs \"Inter Miami Leagues Cup eliminated Leon August 12 2026 result Messi\" --topic news --days 4 -n 5 2>&1 | head -50"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 << 'EOF'\nimport json, os\nos.makedirs('runs/20260814T120042Z/research', exist_ok=True)\nnow = \"2026-08-15T00:25:00Z\"\nbase = 'runs/20260814T120042Z/research/'\n\ndef w(key, data):\n    data[\"researched_at\"] = now\n    with open(base + key + '.json', 'w') as f:\n        json.dump(data, f, indent=2, ensure_ascii=False)\n    print(\"wrote\", key)\n\nw(\"m003\", {\n \"market_id\": \"3269366\",\n \"ranking\": [\"away\",\"draw\",\"home\"],\n \"confidence\": \"low\",\n \"market_consistency\": \"aligned\",\n \"evidence\": [\n  {\"claim\":\"弗鲁米嫩塞预计缺少 John Kennedy、Matheus Reis、Millán、Freytes 四名伤员，Hulk 将顶替中锋位置\",\"source_url\":\"https://ge.globo.com/futebol/times/fluminense/noticia/2026/08/11/fluminense-x-independiente-rivadavia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml\",\"source_name\":\"ge.globo (Globo Esporte)\",\"published_at\":\"2026-08-11T00:00:00Z\",\"supports\":\"away\",\"reliability_note\":\"巴西主流媒体官方伤停名单\"},\n  {\"claim\":\"帕尔梅拉斯预计首发：Carlos Miguel; Murilo, Gustavo Gómez, Barboza; Jhon Arias, Marlon Freitas, Emiliano Martínez, Piquerez; Andreas Pereira, Allan; Flaco López，阵容基本齐整\",\"source_url\":\"https://www.gazetaesportiva.com/times/palmeiras/fluminense-x-palmeiras-pelo-brasileirao-23-rodada-15-08-2026\",\"source_name\":\"Gazeta Esportiva\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"away\",\"reliability_note\":\"巴西老牌体育媒体赛前预告\"},\n  {\"claim\":\"Andreas Pereira 本赛季巴甲 10 次助攻领跑联赛助攻榜，评分 7.38，帕尔梅拉斯进攻核心状态火热\",\"source_url\":\"https://www.lance.com.br/sites-de-apostas/palpites/fluminense-x-palmeiras-15-08-2026.html\",\"source_name\":\"Lance!\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"away\",\"reliability_note\":\"巴西主流体育媒体数据统计\"},\n  {\"claim\":\"比赛为巴甲第23轮，8月15日16:30（巴西时间）在马拉卡纳球场进行\",\"source_url\":\"https://www.365scores.com/pt-br/news/magazine/fluminense-x-palmeiras-horario-escalacoes-onde-assistir\",\"source_name\":\"365Scores\",\"published_at\":\"2026-08-13T00:00:00Z\",\"supports\":\"away\",\"reliability_note\":\"赛程确认\"}\n ],\n \"veto_reasons\": [],\n \"limitations\": [\"弗鲁米嫩塞前锋 Germán Cano 出场存疑， FotMob 列为可用但专业门户认为大概率缺阵\",\"帕尔梅拉斯 8/19 有解放者杯 1/8 次回合客场对阵 Cerro Porteño，存在轮换可能\",\"双方市场价格极度接近(0.34/0.31/0.36)，领先差距远低于策略门槛\"],\n \"contrary_case\": \"弗鲁米嫩塞坐镇马拉卡纳主场，Hulk 顶替中锋仍有支点能力；帕尔梅拉斯若为解放者杯次回合留力轮换，主队有机会拿分；巴甲平局率约33%，三向概率实际高度胶着\",\n \"summary\": \"巴甲第23轮焦点战。弗鲁米嫩塞缺4名伤员，帕尔梅拉斯阵容齐整且 Andreas Pereira 领跑助攻榜，客队微弱占优，但市场价格极度接近（gap 仅 0.02），远低于策略最低差距门槛 0.10，即便判断方向正确也不具备入场价值。\"\n})\n\nw(\"m008\", {\n \"market_id\": None,\n \"ranking\": [\"home\",\"away\",\"draw\"],\n \"confidence\": \"low\",\n \"market_consistency\": \"conflicted\",\n \"evidence\": [\n  {\"claim\":\"CF 蒙特利尔近5场不胜：2-2平新英格兰、连败于迈阿密国际和纳什维尔、0-0平多伦多\",\"source_url\":\"https://www.squawka.com/us/news/mls/match-preview-cf-montreal-vs-dc-united-08-15-26-mls\",\"source_name\":\"Squawka\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"away\",\"reliability_note\":\"赛程数据统计型预览\"},\n  {\"claim\":\"华盛顿联近5场不败居多：2-2平纳什维尔、2-1胜多伦多、1-1平休斯顿，状态回升\",\"source_url\":\"https://www.squawka.com/us/news/mls/match-preview-cf-montreal-vs-dc-united-08-15-26-mls\",\"source_name\":\"Squawka\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"away\",\"reliability_note\":\"同上\"},\n  {\"claim\":\"本赛季 5/24 首回合交手 4-4 战平，双方防线均不稳定\",\"source_url\":\"https://www.squawka.com/us/news/mls/match-preview-cf-montreal-vs-dc-united-08-15-26-mls\",\"source_name\":\"Squawka\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"draw\",\"reliability_note\":\"历史交锋数据\"}\n ],\n \"veto_reasons\": [],\n \"limitations\": [\"两队均无官方伤停报告披露，T-24 阶段球员可用性不明\",\"研究来源主要为聚合数据商，缺少独立本地 beat 报道交叉验证\",\"蒙特利尔市场价 0.43 与其近期不胜状态存在矛盾\"],\n \"contrary_case\": \"华盛顿联近期状态优于蒙特利尔（近5场不败为主 vs 蒙特利尔近5场不胜），但市场仍给主队更高价格，说明定价与基本面存在冲突；首回合 4-4 表明平局与进球大战同样可能\",\n \"summary\": \"MLS 东区下游对决。蒙特利尔近5场不胜但市场仍定主胜 0.43，华盛顿联状态回升，双方首回合 4-4。定价与近期状态冲突（conflicted），平局风险高，低置信。\"\n})\nEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 << 'EOF'\nimport json\nbase = 'runs/20260814T120042Z/'\ncands = {c['candidate_key']: c for c in json.load(open(base+'candidates.json'))['candidates']}\nnow = \"2026-08-15T00:25:00Z\"\n\ndef w(key, data):\n    data[\"market_id\"] = cands[key][\"market_id\"]\n    data[\"researched_at\"] = now\n    with open(base+'research/'+key+'.json', 'w') as f:\n        json.dump(data, f, indent=2, ensure_ascii=False)\n    print(\"wrote\", key, \"market_id:\", cands[key][\"market_id\"])\n\n# fix m008 market_id\nw(\"m008\", json.load(open(base+'research/m008.json')))\n\nw(\"m009\", {\n \"ranking\": [\"home\",\"draw\",\"away\"],\n \"confidence\": \"low\",\n \"market_consistency\": \"aligned\",\n \"evidence\": [\n  {\"claim\":\"夏洛特FC无新增伤病或停赛，攻击线状态出色：Pep Biel 9球+29次关键传球领衔，Idan Toklomati 5球，Zaha 3球\",\"source_url\":\"https://www.squawka.com/us/news/mls/match-preview-charlotte-fc-vs-columbus-crew-08-15-26-mls\",\"source_name\":\"Squawka\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"home\",\"reliability_note\":\"MLS 专业数据商赛前统计\"},\n  {\"claim\":\"比赛 8/15 19:30 ET 在 Bank of America Stadium 举行，俱乐部官方已发布观赛信息\",\"source_url\":\"https://www.charlottefootballclub.com/news/charlotte-fc-names-frigidaire-as-first-ever-back-of-kit-partner\",\"source_name\":\"Charlotte FC 官网\",\"published_at\":\"2026-08-13T00:00:00Z\",\"supports\":\"home\",\"reliability_note\":\"俱乐部官方一手来源\"},\n  {\"claim\":\"哥伦布机员近4场（Leagues Cup+MLS）：1-2负辛辛那提、2-1胜迈阿密国际、2-2平亚特兰大、3-1胜帕丘卡，状态起伏但无伤停\",\"source_url\":\"https://www.goal.com/en-us/news/watch-columbus-crew-v-club-universidad-nacional-live-stream-online-tv-channel/bltf4dd1bd9feba43ea\",\"source_name\":\"Goal.com\",\"published_at\":\"2026-08-08T00:00:00Z\",\"supports\":\"away\",\"reliability_note\":\"主流足球媒体赛果记录\"},\n  {\"claim\":\"夏洛特刚在 Leagues Cup 0-1 负于帕丘卡出局，回到主场联赛求反弹\",\"source_url\":\"https://www.charlottefootballclub.com/news/charlotte-fc-names-frigidaire-as-first-ever-back-of-kit-partner\",\"source_name\":\"Charlotte FC 官网\",\"published_at\":\"2026-08-13T00:00:00Z\",\"supports\":\"home\",\"reliability_note\":\"俱乐部官方赛果\"}\n ],\n \"veto_reasons\": [],\n \"limitations\": [\"哥伦布机员无官方伤停报告，T-24 阶段阵容不确定\",\"夏洛特 Leagues Cup 出局后士气与轮换情况待观察\",\"双方价格接近（0.43 vs 0.32），领先差距刚过门槛\"],\n \"contrary_case\": \"哥伦布机员近4场2胜1平1负且曾在客场 2-1 击败迈阿密国际，攻击端 Gazdag/Mendez 具备客场破门能力，夏洛特刚经历杯赛出局\",\n \"summary\": \"MLS 常规赛。夏洛特主场作战、火力点分散（Biel 9球）且无伤停，哥伦布状态起伏。主队微弱优势与市场定价一致（aligned），但领先概率 0.43 仅为边缘水平，平局不可忽视。\"\n})\n\nw(\"m010\", {\n \"ranking\": [\"home\",\"away\",\"draw\"],\n \"confidence\": \"low\",\n \"market_consistency\": \"aligned\",\n \"evidence\": [\n  {\"claim\":\"辛辛那提 MLS 近5场 3 胜：4-2 胜圣何塞、4-3 胜温哥华、6-2 大胜（截断），攻击力爆发\",\"source_url\":\"https://www.squawka.com/us/news/mls/match-preview-orlando-city-vs-fc-cincinnati-08-15-26-mls\",\"source_name\":\"Squawka\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"away\",\"reliability_note\":\"MLS 数据商近期战绩\"},\n  {\"claim\":\"辛辛那提 8/12 Leagues Cup 1-2 负 Atlas 出局，此前 8/8 2-0 胜 Universidad Nacional、8/4 3-1 胜帕丘卡，杯赛出局后专注联赛\",\"source_url\":\"https://www.goal.com/en-us/news/watch-orlando-city-v-fc-cincinnati-live-stream-online-tv-channel/bltc81b7606e79744e7\",\"source_name\":\"Goal.com\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"away\",\"reliability_note\":\"主流足球媒体\"},\n  {\"claim\":\"奥兰多城刚在 Leagues Cup 2-2 平 Atletico de San Luis，主教练 Martin Perelman 赛前无确认伤停\",\"source_url\":\"https://themaneland.com/2026/08/14/intelligence-report-orlando-city-vs-fc-cincinnati-15\",\"source_name\":\"The Mane Land (奥兰多城独立媒体)\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"home\",\"reliability_note\":\"本地独立 beat 报道\"},\n  {\"claim\":\"Sportsgambler 预测页面确认 8/15 开球，奥兰多主场 Inter&Co Stadium\",\"source_url\":\"https://www.sportsgambler.com/betting-tips/football/orlando-city-vs-fc-cincinnati-prediction-lineups-odds-2026-08-15\",\"source_name\":\"Sportsgambler\",\"published_at\":\"2026-08-14T00:00:00Z\",\"supports\":\"home\",\"reliability_note\":\"博彩预览交叉验证\"}\n ],\n \"veto_reasons\": [],\n \"limitations\": [\"辛辛那提攻击线虽强但客场防线数据未获取\",\"两队均无完整官方伤停清单\",\"主场优势 vs 客队火力的净效应难以量化\"],\n \"contrary_case\": \"辛辛那提近5场 MLS 场均接近3球（4-2/4-3/6-2），攻击火力明显强于奥兰多；若客队延续进球效率，客场拿分概率被低估\",\n \"summary\": \"MLS 常规赛。奥兰多主场+杯赛出局后联赛反弹动机，辛辛那提攻击力爆发但同样刚杯赛出局。市场主胜 0.44 与判断一致（aligned），但双方差距仅 0.10 达门槛边缘，低置信。\"\n})\n\nw(\"m014\", {\n \"ranking\": [\"home\",\"away\",\"draw\"],\n \"confidence\": \"medium\",\n \"market_consistency\": \"aligned\",\n \"e...[truncated]"
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "20260814T120042Z"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat \"runs/20260814T120042Z/t24-attempts/363326839a74df135098807c3364c1ca2a9099fe1a474a04db33b8a39705fbe2/strategy-plan.md\" 2>&1"
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "20260814T120042Z"
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "20260814T120042Z"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -A3 \"^## m003\" \"runs/20260814T120042Z/t24-attempts/405e8af3fb962a4db8023a9773a9f0892513fa82a6775c5d4976a1e6b445f4e4/strategy-plan.md\" && echo === && grep -A3 \"^## m008\" \"runs/20260814T120042Z/t24-attempts/405e8af3fb962a4db8023a9773a9f0892513fa82a6775c5d4976a1e6b445f4e4/strategy-plan.md\" && echo === && grep -B1 -A3 \"READY\" \"runs/20260814T120042Z/t24-attempts/405e8af3fb962a4db8023a9773a9f0892513fa82a6775c5d4976a1e6b445f4e4/strategy-plan.md\" | grep \"^## \" "
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '/^## m003/,/^## m004/p;/^## m008/,/^## m009/p' \"runs/20260814T120042Z/t24-attempts/405e8af3fb962a4db8023a9773a9f0892513fa82a6775c5d4976a1e6b445f4e4/strategy-plan.md\" && grep -c \"Decision: RECOMMEND\" \"runs/20260814T120042Z/t24-attempts/405e8af3fb962a4db8023a9773a9f0892513fa82a6775c5d4976a1e6b445f4e4/strategy-plan.md\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport json\nfrom trader import ResearchArtifact\nd = json.load(open('runs/20260814T120042Z/research/m008.json'))\ntry:\n    ResearchArtifact.model_validate(d)\n    print('valid')\nexcept Exception as e:\n    print(type(e).__name__)\n    print(str(e)[:2000])\n\" 2>&1 | head -30"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && grep -rn \"class.*Research\\|ValidationError\" trader/*.py --include=\"*.py\" -l | head -5 && grep -rn \"def.*validate_research\\|def _validate_research\\|research invalid\" trader/*.py | head -10"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && sed -n '580,640p' trader/daily.py"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nfrom trader.models import ResearchAssessment\nd = json.load(open('runs/20260814T120042Z/research/m008.json'))\ntry:\n    ResearchAssessment.model_validate(d)\n    print('valid')\nexcept Exception as e:\n    print(json.dumps(json.loads(e.json()), indent=1, ensure_ascii=False)[:1500])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport json\nfrom trader.models import ResearchAssessment\nd = json.load(open('runs/20260814T120042Z/research/m008.json'))\ntry:\n    ResearchAssessment.model_validate(d)\n    print('valid')\nexcept Exception as e:\n    import json as j\n    print(j.dumps(e.errors() if hasattr(e,'errors') else str(e), indent=1, ensure_ascii=False)[:1500])\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python3 -c \"\nimport json, glob\nfrom trader.models import ResearchAssessment\nfor f in sorted(glob.glob('runs/20260814T120042Z/research/*.json')):\n    raw = json.load(open(f))\n    try:\n        ResearchAssessment.model_validate(raw)\n    except Exception as e:\n        errs = e.errors() if hasattr(e,'errors') else []\n        # try auto-fix\n        fixed = False\n        for err in errs:\n            if err['loc'] == ('market_consistency',) and raw.get('market_consistency')=='conflicted':\n                raw['market_consistency']='conflict'; fixed=True\n        if fixed:\n            try:\n                ResearchAssessment.model_validate(raw)\n                json.dump(raw, open(f,'w'), indent=2, ensure_ascii=False)\n                print(f.split('/')[-1], '-> fixed (conflicted->conflict)')\n                continue\n            except Exception as e2:\n                pass\n        print(f.split('/')[-1], 'INVALID:', [(e['loc'], e['type']) for e in errs] if errs else str(e)[:200])\n\""
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "20260814T120042Z"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && PLAN=\"runs/20260814T120042Z/t24-attempts/f7e4b7f9f63419affb0c513f381f9ae2ead3ce87055400d082af3cee471c0f02/strategy-plan.md\" && grep -E \"^## |Decision:|Status.*READY|covered\\|\" \"$PLAN\" | head -50 && echo \"---counts---\" && grep -c \"Decision: RECOMMEND\" \"$PLAN\" && grep -c \"Decision: NO_TRADE\" \"$PLAN\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && PLAN=\"runs/20260814T120042Z/t24-attempts/f7e4b7f9f63419affb0c513f381f9ae2ead3ce87055400d082af3cee471c0f02/strategy-plan.md\" && sed -n '/^## m007/,/^## m009/p;/^## m011/,/^## m012/p;/^## m020/,/^## m021/p' \"$PLAN\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && PLAN=\"runs/20260814T120042Z/t24-attempts/f7e4b7f9f63419affb0c513f381f9ae2ead3ce87055400d082af3cee471c0f02/strategy-plan.md\" && grep -E \"^## m0(05|06|09|10|13|14|15|16|18|19)|execute --strategy\" \"$PLAN\" && python3 -c \"\nimport json\ncands = {c['candidate_key']: c for c in json.load(open('runs/20260814T120042Z/candidates.json'))['candidates']}\nfrom datetime import datetime, timedelta, timezone\nfor k in ['m005','m006','m009','m010','m013','m014','m015','m016','m018','m019']:\n    c = cands[k]\n    ko = datetime.fromisoformat(c['kickoff_utc'].replace('Z','+00:00'))\n    t2 = ko - timedelta(hours=2)\n    print(k, c['home_team'],'vs',c['away_team'], '| kickoff_utc:', c['kickoff_utc'], '| T-2:', t2.strftime('%Y-%m-%dT%H:%M:%SZ'), '| market:', c['market_id'])\n\""
+      }
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "sessions_list",
+      "arguments": {}
+    },
+    {
+      "name": "sessions_list",
+      "arguments": {}
+    },
+    {
+      "name": "write",
+      "arguments": {}
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls memory/ 2>/dev/null && ls memory/decisions/ 2>/dev/null | tail -5; ls ~/.openclaw/workspace/memory/polymarket/ 2>/dev/null | tail -8"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && ls memory/decisions/ | tail -10 && echo \"---\" && head -40 memory/decisions/$(ls memory/decisions/ | tail -1) 2>/dev/null && echo \"---LOG---\" && tail -30 memory/decision-log.md 2>/dev/null"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 << 'PYEOF'\nimport json, os\n\ntpl = \"\"\"# {title} ({league_cn})\n\n## 基本信息\n- **candidate_key**: {key}\n- **开赛时间**: 北京时间 {ko_bj}\n- **市场 ID**: {mid}\n- **策略**: {sid}\n- **扫描轮次**: 2026-08-15 08:00（纸盘模式）\n\n## 市场数据（T-24 时刻）\n- **主胜**: {ph} / **平局**: {pd} / **客胜**: {pa}\n- **方向**: {outcome_cn}（ask {ask}）| 最少股数 5\n\n## 研究判断\n- **排名**: {ranking}\n- **置信度**: {conf}\n- **市场一致性**: {consistency}\n- **信息源**: {nsrc} 个独立来源\n\n## 关键依据\n{evidence}\n\n## 风险因素\n{risks}\n\n## T-2 计划\n- T-2 触发: {t2}（UTC）\n- T-2 READY 后自动 daily-auto-execute（PAPER 订单）\n\"\"\"\n\ncands = {c['candidate_key']: c for c in json.load(open('runs/20260814T120042Z/candidates.json'))['candidates']}\nres = {k: json.load(open(f'runs/20260814T120042Z/research/{k}.json')) for k in ['m005','m009','m010','m013','m014','m019']}\n\nleague_cn = {'bra':'巴甲','mls':'美国职业大联盟','mex':'墨西哥联赛','lal':'西甲','uel':'欧联杯','kor':'K联赛'}\noutcome_cn = {'home':'主胜','draw':'平局','away':'客胜'}\nfrom datetime import datetime, timedelta\n\nentries = {\n 'm005': dict(title='帕拉纳恩斯竞技 vs 布拉甘蒂诺红牛', ask='0.50', outcome='home',\n   evidence=\"1. 主队主场作战且市场价 0.50 领先\\n2. 研究排名主胜第一（8/14 研究，medium/aligned）\\n3. 布拉甘蒂诺客场起伏\",\n   risks=\"- 平局风险（巴甲整体平局率约33%）\\n- 0.50 概率处于教训记录的低概率风险区间边缘（桑托斯 0.45 翻车案例）\\n- 上限价 0.50，T-2 需确认价格未走高\"),\n 'm009': dict(title='夏洛特FC vs 哥伦布机员', ask='0.43', outcome='home',\n   evidence=\"1. 夏洛特无新增伤停，Biel 9球+29关键传球、Toklomati 5球、Zaha 3球多点开花\\n2. 哥伦布近4场 2胜1平1负状态起伏（1-2负辛辛那提、2-1胜迈阿密、2-2平亚特兰大、3-1胜帕丘卡）\\n3. 主场 Bank of America Stadium\",\n   risks=\"- 夏洛特刚 Leagues Cup 0-1 负帕丘卡出局，士气待观察\\n- 0.43 概率仅边缘达标，教训显示低概率区间可靠性存疑\\n- 证据主要来自聚合商，置信度 low\"),\n 'm010': dict(title='奥兰多城 vs 辛辛那提FC', ask='0.44', outcome='home',\n   evidence=\"1. 奥兰多主场，杯赛出局后联赛反弹动机，无确认伤停\\n2. 辛辛那提 8/12 Leagues Cup 1-2 负 Atlas 出局，同样回归联赛\\n3. 研究排名主胜第一（low/aligned）\",\n   risks=\"- 辛辛那提近5场 MLS 场均近3球（4-2/4-3/6-2），攻击力强于主队\\n- 双方均刚杯赛出局，状态未知数大\\n- 0.44 低概率区间+low 置信度\"),\n 'm013': dict(title='休斯顿迪纳摩 vs 洛杉矶银河', ask='0.55', outcome='home',\n   evidence=\"1. 研究排名主胜第一（8/14 研究，low/aligned）\\n2. 市场主胜 0.55 显著领先客队 0.22\\n3. 银河客场战绩疲软\",\n   risks=\"- low 置信度\\n- 平局 0.24 不容忽视\\n- T-2 需确认价格稳定\"),\n 'm014': dict(title='纳什维尔SC vs 迈阿密国际', ask='0.39', outcome='home',\n   evidence=\"1. 迈阿密 8/12 Leagues Cup 2-3 负 León 小组出局，士气受挫（ESPN）\\n2. 梅西丧父后 8/12 才替补复出，情绪与体能存疑（NY Post/ESPN）\\n3. 纳什维尔领跑 MLS，主场 GEODIS Park 争榜首大战（官网 preview）\\n4. 多源独立支持主队（medium/aligned）\",\n   risks=\"- 梅西情绪化爆发的历史先例\\n- 纳什维尔上轮 2-2 被 DC 逼平，防线有失球\\n- 迈阿密联赛端 7月底 2-1 胜蒙特利尔，竞争力仍在\\n- 0.39 ask 低于研究时 0.43，入场价已回落更有利\"),\n 'm019': dict(title='圣何塞地震 vs 圣路易斯城', ask='0.45', outcome='home',\n   evidence=\"1. 研究排名主胜第一（8/14 研究，low/aligned）\\n2. 市场主胜 0.47 领先\\n3. 圣路易斯客场疲软\",\n   risks=\"- low 置信度，0.45-0.47 处于低概率风险区间（桑托斯 0.45 翻车教训）\\n- 平局 0.24\\n- T-2 需确认\"),\n}\n\nfor key, e in entries.items():\n    c = cands[key]; r = res[key]\n    ko = datetime.fromisoformat(c['kickoff_utc'].replace('Z','+00:00'))\n    ko_bj = (ko + timedelta(hours=8)).strftime('%Y-%m-%d %H:%M')\n    t2 = (ko - timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%SZ')\n    srcs = list({ev.get('source_name','?') for ev in r.get('evidence',[])})\n    fname = f\"memory/decisions/2026-08-15_{key}_{e['title'].lower().replace(' ','-').replace('fc','fc')[:30].replace('/','-')}.md\"\n    content = tpl.format(\n        title=e['title'], league_cn=league_cn[c['competition']], key=key,\n        ko_bj=ko_bj, mid=c['market_id'],\n        sid=f\"daily-20260814T120042Z-{key}-t24-f7e4b7f9f634-1_1_1-conservative\",\n        ph=c['home_ask'], pd=c['draw_ask'], pa=c['away_ask'],\n        outcome_cn=outcome_cn[e['outcome']], ask=e['ask'],\n        ranking=' > '.join(r['ranking']), conf=r['confidence'],\n        consistency=r.get('market_consistency','?'), nsrc=len(srcs),\n        evidence=e['evidence'], risks=e['risks'], t2=t2)\n    with open(fname,'w') as f: f.write(content)\n    print('wrote', fname)\n\nprint('done')\nPYEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 -c \"\nimport json\nc=json.load(open('runs/20260814T120042Z/candidates.json'))['candidates'][4]\nprint(list(c.keys()))\nprint({k:v for k,v in c.items() if 'ask' in str(k) or 'price' in str(k) or 'quote' in str(k)})\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python3 << 'PYEOF'\nimport json\nfrom datetime import datetime, timedelta\n\ntpl = \"\"\"# {title} ({league_cn})\n\n## 基本信息\n- **candidate_key**: {key}\n- **开赛时间**: 北京时间 {ko_bj}\n- **市场 ID**: {mid}\n- **策略**: {sid}\n- **扫描轮次**: 2026-08-15 08:00（纸盘模式）\n\n## 市场数据（T-24 时刻）\n- **主胜**: {ph} / **平局**: {pd} / **客胜**: {pa}\n- **方向**: {outcome_cn}（ask {ask}）| 最少股数 5\n\n## 研究判断\n- **排名**: {ranking}\n- **置信度**: {conf}\n- **市场一致性**: {consistency}\n- **信息源**: {nsrc} 个独立来源\n\n## 关键依据\n{evidence}\n\n## 风险因素\n{risks}\n\n## T-2 计划\n- T-2 触发: {t2}（UTC）\n- T-2 READY 后自动 daily-auto-execute（PAPER 订单）\n\"\"\"\n\ncands = {c['candidate_key']: c for c in json.load(open('runs/20260814T120042Z/candidates.json'))['candidates']}\nres = {k: json.load(open(f'runs/20260814T120042Z/research/{k}.json')) for k in ['m005','m009','m010','m013','m014','m019']}\nleague_cn = {'bra':'巴甲','mls':'美国职业大联盟','mex':'墨西哥联赛','lal':'西甲','uel':'欧联杯','kor':'K联赛'}\noutcome_cn = {'home':'主胜','draw':'平局','away':'客胜'}\n\ndef asks(c):\n    return {q['outcome']: q['best_ask'] for q in c['quotes']}\n\nentries = {\n 'm005': dict(title='帕拉纳恩斯竞技 vs 布拉甘蒂诺红牛', ask='0.50', outcome='home', fname='paranaense-bragantino',\n   evidence=\"1. 主队主场作战且市场价 0.50 领先\\n2. 研究排名主胜第一（8/14 研究，medium/aligned）\\n3. 布拉甘蒂诺客场起伏\",\n   risks=\"- 平局风险（巴甲整体平局率约33%）\\n- 0.50 概率处于教训记录的低概率风险区间边缘（桑托斯 0.45 翻车案例）\\n- 上限价 0.50，T-2 需确认价格未走高\"),\n 'm009': dict(title='夏洛特FC vs 哥伦布机员', ask='0.43', outcome='home', fname='charlotte-columbus',\n   evidence=\"1. 夏洛特无新增伤停，Biel 9球+29关键传球、Toklomati 5球、Zaha 3球多点开花\\n2. 哥伦布近4场 2胜1平1负状态起伏（1-2负辛辛那提、2-1胜迈阿密、2-2平亚特兰大、3-1胜帕丘卡）\\n3. 主场 Bank of America Stadium\",\n   risks=\"- 夏洛特刚 Leagues Cup 0-1 负帕丘卡出局，士气待观察\\n- 0.43 概率仅边缘达标，教训显示低概率区间可靠性存疑\\n- 证据主要来自聚合商，置信度 low\"),\n 'm010': dict(title='奥兰多城 vs 辛辛那提FC', ask='0.44', outcome='home', fname='orlando-cincinnati',\n   evidence=\"1. 奥兰多主场，杯赛出局后联赛反弹动机，无确认伤停\\n2. 辛辛那提 8/12 Leagues Cup 1-2 负 Atlas 出局，同样回归联赛\\n3. 研究排名主胜第一（low/aligned）\",\n   risks=\"- 辛辛那提近5场 MLS 场均近3球（4-2/4-3/6-2），攻击力强于主队\\n- 双方均刚杯赛出局，状态未知数大\\n- 0.44 低概率区间+low 置信度\"),\n 'm013': dict(title='休斯顿迪纳摩 vs 洛杉矶银河', ask='0.55', outcome='home', fname='houston-galaxy',\n   evidence=\"1. 研究排名主胜第一（8/14 研究，low/aligned）\\n2. 市场主胜 0.55 显著领先客队 0.22\\n3. 银河客场战绩疲软\",\n   risks=\"- low 置信度\\n- 平局 0.24 不容忽视\\n- T-2 需确认价格稳定\"),\n 'm014': dict(title='纳什维尔SC vs 迈阿密国际', ask='0.39', outcome='home', fname='nashville-miami',\n   evidence=\"1. 迈阿密 8/12 Leagues Cup 2-3 负 León 小组出局，士气受挫（ESPN）\\n2. 梅西丧父后 8/12 才替补复出，情绪与体能存疑（NY Post/ESPN）\\n3. 纳什维尔领跑 MLS，主场 GEODIS Park 争榜首大战（官网 preview）\\n4. 多源独立支持主队（medium/aligned）\",\n   risks=\"- 梅西情绪化爆发的历史先例\\n- 纳什维尔上轮 2-2 被 DC 逼平，防线有失球\\n- 迈阿密联赛端 7月底 2-1 胜蒙特利尔，竞争力仍在\\n- 0.39 ask 低于研究时 0.43，入场价已回落更有利\"),\n 'm019': dict(title='圣何塞地震 vs 圣路易斯城', ask='0.45', outcome='home', fname='sanjose-stlouis',\n   evidence=\"1. 研究排名主胜第一（8/14 研究，low/aligned）\\n2. 市场主胜 0.47 领先\\n3. 圣路易斯客场疲软\",\n   risks=\"- low 置信度，0.45-0.47 处于低概率风险区间（桑托斯 0.45 翻车教训）\\n- 平局 0.24\\n- T-2 需确认\"),\n}\n\nfor key, e in entries.items():\n    c = cands[key]; r = res[key]; a = asks(c)\n    ko = datetime.fromisoformat(c['kickoff_utc'].replace('Z','+00:00'))\n    ko_bj = (ko + timedelta(hours=8)).strftime('%Y-%m-%d %H:%M')\n    t2 = (ko - timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%SZ')\n    srcs = list({ev.get('source_name','?') for ev in r.get('evidence',[])})\n    fname = f\"memory/decisions/2026-08-15_{key}_{e['fname']}.md\"\n    content = tpl.format(\n        title=e['title'], league_cn=league_cn[c['competition']], key=key,\n        ko_bj=ko_bj, mid=c['market_id'],\n        sid=f\"daily-20260814T120042Z-{key}-t24-f7e4b7f9f634-1_1_1-conservative\",\n        ph=a['home'], pd=a['draw'], pa=a['away'],\n        outcome_cn=outcome_cn[e['outcome']], ask=e['ask'],\n        ranking=' > '.join(r['ranking']), conf=r['confidence'],\n        consistency=r.get('market_consistency','?'), nsrc=len(srcs),\n        evidence=e['evidence'], risks=e['risks'], t2=t2)\n    with open(fname,'w') as f: f.write(content)\n    print('wrote', fname)\nprint('done')\nPYEOF"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat >> memory/decision-log.md << 'EOF'\n\n## 2026-08-15 08:00（📝纸盘模式）6小时扫描\n\n### 执行结果\n- **Run ID**: wf-20260814T120042Z-aeb29017669f / 20260814T120042Z（同日复用 run）\n- **扫描范围**: 48h\n- **候选比赛**: 23 场\n- **READY**: 10（m005 帕拉纳恩斯、m006 托卢卡、m009 夏洛特、m010 奥兰多、m013 休斯顿、m014 纳什维尔、m015 蒙特雷、m016 科罗拉多、m018 LAFC、m019 圣何塞）\n- **NO_TRADE**: 13（K联赛 3 场熔断 m021-023；m012/m017 价格超上限；m002/m003/m004 差距不足；m007/m011/m020 研究与市场领向冲突；m008 证据单源；m001 preflight 失败且已开赛）\n- **研究**: 本轮新增 5 场（m003/m008/m009/m010/m014），修复 4 场旧研究的 market_consistency 枚举错误（conflicted→conflict）+ m003 market_id 错配\n- **Finalize**: 第3次成功 recommendations=10（plan: t24-attempts/f7e4b7f9…）\n- **T-2 通知**: ✅ 已发送 #polymarket 频道（cron wake 在 isolated 受限，改用频道公告+PENDING_T2_TASKS.md 文件），10 场 T-2 待主 session 创建，最早触发 2026-08-15T19:30Z\n\n### Sync/Settle/Reconcile\n- sync: open_orders=0 trades=42 positions=1 cash=$756.54 equity=$764.92\n- settle: checked=14 resolved=1 strategy_results=5（新增结算 1 场）\n- reconcile: 无差异\n\n### 熔断检查\n- K联赛：熔断中（至 2026-08-20），m021-m023 全部 NO_TRADE ✅\n- 其他联赛正常\n\n### 健康状态\n- degraded（3 个开放诊断为 8/11 陈旧 T-2 遗留，比赛已结束，建议人工清理）\n\n### 技术修复记录\n- 研究 schema：market_consistency 枚举仅接受 aligned/conflict，旧文件 conflicted 已全部修复\n- m003 研究文件 market_id 曾误用 m001 的 ID，已修正为 3316660\n\n### 备注\n- 10 场 READY 中 8 场 MLS/墨超 + 1 巴甲 + 0 其他；全部 conservative 模式\n- max_orders_per_day=3：T-2 执行时按概率差距排序取前 3（m016 0.66/m015 0.64/m006 0.64 优先）\n- m014 纳什维尔 vs 迈阿密为本轮重点场（medium 置信，梅西丧父+杯赛出局双重利空客队）\nEOF\necho \"log updated\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1 | tail -8"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && git pull --rebase origin master 2>&1 | tail -3 && git push origin master 2>&1 | tail -3"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && timeout 50 git push origin master 2>&1 | tail -4; echo \"exit=$?\""
+      }
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "2708a674-1a6b-4eb4-b00a-c911a6e6b084",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 897510,
+      "model_calls": 68,
+      "tool_calls": 76
+    }
+  }
+}

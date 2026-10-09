@@ -1,0 +1,45 @@
+{
+  "query": "Malaga CF Espanyol key players injuries suspensions October 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 941,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9be11fc1bf7c617d\">>>\nSource: Web Search\n---\nMálaga injury list and suspended players | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9be11fc1bf7c617d\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/malaga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e8c01115f12b2fbc\">>>\nSource: Web Search\n---\nCheck the status of the current and former Málaga players and all the details of the injured players and their duration and the suspended players for the next matchday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e8c01115f12b2fbc\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c2e60356f632c278\">>>\nSource: Web Search\n---\nMálaga CF - Suspensions and injuries | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c2e60356f632c278\">>>",
+      "url": "https://www.transfermarkt.com/malaga-cf/sperrenundverletzungen/verein/1084",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"24308ae10834beb2\">>>\nSource: Web Search\n---\nDiese Übersicht listet alle Spieler, die bei dem Verein Málaga CF derzeit verletzt oder gesperrt sind und die, denen eine Sperre droht.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"24308ae10834beb2\">>>",
+      "siteName": "www.transfermarkt.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1d778137e5cd7fca\">>>\nSource: Web Search\n---\nEspanyol injury list and suspended players | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1d778137e5cd7fca\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/espanyol",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8659a75715276bbe\">>>\nSource: Web Search\n---\nCheck the status of the current and former Espanyol players and all the details of the injured players and their duration and the suspended players for the next matchday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8659a75715276bbe\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"41ed727dd8ba97a7\">>>\nSource: Web Search\n---\nLaLiga - Injured players | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"41ed727dd8ba97a7\">>>",
+      "url": "https://www.transfermarkt.us/laliga/verletztespieler/wettbewerb/ES1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b94f50bcae2ef13\">>>\nSource: Web Search\n---\nThis overview lists all players of the LaLiga that had to pause due to injury or are currently in sports rehab.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b94f50bcae2ef13\">>>",
+      "siteName": "www.transfermarkt.us"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"febae4926d7e2d30\">>>\nSource: Web Search\n---\nLa Liga Injuries & Suspensions | Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"febae4926d7e2d30\">>>",
+      "url": "https://www.sportsgambler.com/injuries/football/spain-la-liga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"98b24eafd1d65ebd\">>>\nSource: Web Search\n---\nGet the full list of Spain La Liga injuries and suspensions. Latest Spanish Primera Division injury news for every team and football player.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"98b24eafd1d65ebd\">>>",
+      "published": "3 days ago",
+      "siteName": "www.sportsgambler.com"
+    }
+  ]
+}

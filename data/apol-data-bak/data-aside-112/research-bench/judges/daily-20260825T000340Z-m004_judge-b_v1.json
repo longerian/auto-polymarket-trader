@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260825T000340Z-m004",
+  "label": "WATCH",
+  "confidence": 0.5,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Research itself says near 50-50 low confidence; returns vs hot opponent."
+}
