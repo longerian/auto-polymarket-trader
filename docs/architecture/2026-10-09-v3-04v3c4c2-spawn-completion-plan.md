@@ -213,3 +213,44 @@ Commit this ADR before implementation. After PASS/green CI merge only to v3,
 update #143/#181 with consumed/unconsumed semantics and exact evidence, fast-forward
 clean primary v3, delete merged feature branch, safely clean only this worktree.
 If cleanup is protected, record the limitation without bypassing protection.
+
+## Codex independent review R1 — CHANGES REQUIRED
+
+Reviewed exact implementation `5a9daf3d8ec29559b993d968deab9945e06ba172`.
+Independent focused run: 79 passed. Independent hostile-port probes reproduced
+the following contract failures; implementation is not approved:
+
+1. `_read_occurrence` converts `SidecarStoreError`,
+   `SidecarOccurrenceCorruption` and `SidecarCheckpointCorruption` alike into
+   `SidecarSpawnCompletionRejection`. Append also converts occurrence corruption
+   into checkpoint corruption. This violates distinct typed unavailable/corrupt
+   resolution and the frozen no-normalization-of-category contract. Preserve
+   these exact known categories with fresh fixed messages and suppressed chaining
+   at initial reads, resolution reads, and append. Malformed returned occurrence
+   structures must likewise have an explicit corruption category. Unexpected
+   source errors remain fixed application rejection. This correction concerns
+   this module's own occurrence/append boundaries; c4b3b's unchanged public proof
+   rejection remains unproven evidence and its internals must not be changed or
+   introspected. Update the misleading existing 'keeps its own typed error'
+   assertions (currently expecting generic rejection) and prove all read stages.
+2. The durable parent `JobIdentity` constructor is not rerun. Mutating a fresh
+   port-returned occurrence's `parent_job.identity.subject_id` to an equal-content
+   `str` subclass is accepted and the service returns `committed`. Validate exact
+   nested parent identity values using existing public pure constructors, and
+   inspect other parent nested value contracts for the same omission. Prove
+   equal-content scalar impostors reject before append at initial and resolution
+   reads; keep every predecessor file unchanged.
+3. `_validate_genuine_spawn_completion_result` accepts a caller-constructed
+   zero-write `SidecarSpawnCompletionResult` with no capability at all. The
+   handoff promises an exact genuine committed result. Require COMMITTED plus
+   the original bound capability, and reject every noncommitted disposition,
+   including a genuine zero-write service result. Pure zero-write construction
+   remains allowed, but never passes this authority handoff. Include a stripped
+   committed-result mutation and no-capability/clone regressions.
+
+These are corrections inside the frozen module/file boundaries, not new
+authority. Claude Code must revise in the same session and commit code/tests;
+Codex will independently re-review. Also correct validation terminology:
+`test_v3_agent_contracts.py` is not the five-case Agent fixture smoke command;
+run the actual `scripts/run_agent_evals.py trace --cases
+evals/datasets/smoke.json --traces evals/fixtures/smoke_traces.json` separately.
