@@ -47,7 +47,12 @@ settlement-hook hindsight emission).
 Inputs are strictly read-only: ledgers.db settled V2 samples
 (canonical per-market row: earliest decision lineage wins,
 duplicate-marked provenance rows excluded), the attribution zone,
-trader.db market league metadata, and football-warehouse
+trader.db market league metadata (#374: plus the trader.db
+``market_resolutions`` table — read-only, fail-closed — used to
+split the settled-miss drop into ``not_settled`` vs
+``resolved_but_no_v2_sample`` so a resolved-but-never-in-V2 market
+is never mislabeled as "waiting for settlement"), and
+football-warehouse
 ``feature_observations`` corroboration (xG / HS / HST / standings /
 Elo — quantitative data enters evidence as ``match_data`` side
 evidence only; the judgement itself always comes from the
@@ -190,6 +195,45 @@ class DistillCase:
     source_reliability: str = ""
 
 
+#: #374: drop-reason taxonomy for the settled check. The distiller's
+#: settled 口径 is "has a V2 settled sample in ledgers.db"; a market
+#: can be RESOLVED in trader.db ``market_resolutions`` yet have zero
+#: V2 samples (e.g. it ran the daily 1.1.1 conservative chain and
+#: never entered the V2 pipeline). Such markets used to collapse into
+#: the misleading ``not_settled`` label. Keep the two reasons
+#: distinct: ``not_settled`` = no resolution at all;
+#: ``resolved_but_no_v2_sample`` = resolved upstream, no V2 sample.
+NOT_SETTLED = "not_settled"
+RESOLVED_NO_V2_SAMPLE = "resolved_but_no_v2_sample"
+
+#: #373/#374 interface: drop reasons that are PERMANENT for the
+#: attribution zone — the market can never become a V2 candidate
+#: later, so the #373 consumption-watermark absorption judges
+#: terminality by membership in this set (single shared point; both
+#: PRs rebase against it).
+PERMANENT_DROP_REASONS = frozenset(
+    {
+        RESOLVED_NO_V2_SAMPLE,
+        "league_outside_domain_or_unavailable",
+    }
+)
+
+#: #374: report 文案 — human-readable explanations so run reports
+#: don't mislead readers into thinking a resolved market is waiting
+#: for Polymarket to settle.
+DROP_REASON_LABELS = {
+    NOT_SETTLED: (
+        "no V2 settled sample AND no trader.db market_resolution — "
+        "the market is genuinely unresolved"
+    ),
+    RESOLVED_NO_V2_SAMPLE: (
+        "market IS resolved in trader.db (market_resolutions) but "
+        "never entered the V2 pipeline (no forecast_ledger sample) — "
+        "not waiting on Polymarket"
+    ),
+}
+
+
 @dataclass
 class DistillReport:
     """Accumulated run report (audit surface; also the --audit output)."""
@@ -234,6 +278,11 @@ class DistillReport:
             "superseded": dict(self.superseded),
             "drop_reasons": dict(self.drop_reasons),
             "drops": list(self.drops),
+            "drop_reason_notes": {
+                reason: DROP_REASON_LABELS[reason]
+                for reason in self.drop_reasons
+                if reason in DROP_REASON_LABELS
+            },
             "audit": {
                 "wordlist_hits": self.wordlist_hits,
                 "market_blind_violations": self.market_blind_violations,
@@ -343,6 +392,36 @@ def _settled_canonical_by_market(
         ):
             by_market[market_id] = row
     return by_market
+
+
+def _market_resolved(trader_db: str | Path, market_id: str) -> bool:
+    """#374: does trader.db ``market_resolutions`` hold this market?
+
+    Read-only and fail-closed: any error (missing db / missing
+    table / sqlite failure) → ``False``, i.e. we never claim a
+    market is resolved on unreadable evidence — the drop stays
+    ``not_settled``. trader.db is already an existing collect-flow
+    input (the league lookup reads it); no new ingest.
+    """
+    try:
+        import sqlite3
+
+        conn = sqlite3.connect(
+            f"file:{Path(trader_db).resolve()}?mode=ro", uri=True
+        )
+    except sqlite3.Error:
+        return False
+    try:
+        row = conn.execute(
+            "SELECT 1 FROM market_resolutions WHERE market_id = ? "
+            "LIMIT 1",
+            (market_id,),
+        ).fetchone()
+    except sqlite3.Error:
+        return False
+    finally:
+        conn.close()
+    return row is not None
 
 
 def _market_league(trader_db: str | Path, market_id: str) -> str | None:
@@ -533,7 +612,21 @@ def load_distill_cases(
             continue
         row = settled.get(market_id)
         if row is None:
-            report.drop(market_id, "not_settled")
+            # #374: split the settled miss by trader.db evidence —
+            # resolved upstream (no V2 sample) vs genuinely
+            # unresolved. When trader.db is unavailable we cannot
+            # distinguish, so fail closed to ``not_settled`` (the
+            # dedicated trader_db drop reasons only fire for cases
+            # that made it past the settled check).
+            resolved = (
+                trader_db is not None
+                and Path(trader_db).exists()
+                and _market_resolved(trader_db, market_id)
+            )
+            report.drop(
+                market_id,
+                RESOLVED_NO_V2_SAMPLE if resolved else NOT_SETTLED,
+            )
             continue
         # P2-1 (review): an absent trader.db must fail EXPLICITLY,
         # never as a misleading per-market league drop.
