@@ -450,6 +450,109 @@ def test_373_permanent_drop_absorbed_into_watermark(env):
     assert "7777777" in second["consumed"]
 
 
+def test_376_trader_db_read_error_is_transient(env, monkeypatch):
+    """#376 review P1-1: sqlite 瞬态错误（busy/IO/locked）必须走
+    trader_db_read_error（暂时性 drop），绝不进 watermark；
+    下一轮 db 恢复后可正常重试。"""
+    import trader.lessons.domain_distiller as dd
+    from trader.lessons.domain_distiller import TraderDbReadError
+
+    conn = sqlite3.connect(env["trader_db"])
+    conn.execute("INSERT INTO markets VALUES ('7777777', 'K League 1')")
+    conn.commit()
+    conn.close()
+    store = LedgerStore(env["ledgers"])
+    _record_settled(store, "7777777")
+    (env["adir"] / "7777777.json").write_text(
+        json.dumps(_attribution("7777777")), encoding="utf-8"
+    )
+
+    def _boom(trader_db, market_id):
+        raise TraderDbReadError("database is locked")
+
+    monkeypatch.setattr(dd, "_market_league", _boom)
+    first = _run(env, lambda p: "{}")
+    # both candidate markets hit the patched reader (env fixture's
+    # MARKET + this test's 7777777) — count is >= 1, never zero
+    assert first["drop_reasons"].get("trader_db_read_error", 0) >= 1
+    assert first["drop_reasons"].get(
+        "league_outside_domain_or_unavailable"
+    ) is None
+    # transient → NOT absorbed into the watermark
+    assert "7777777" not in first["consumed"]
+    state_file = _state_file(env)
+    if state_file.exists():
+        state = json.loads(state_file.read_text(encoding="utf-8"))
+        assert "7777777" not in state["consumed"]
+
+    # db recovers → retried and reaches the real league verdict
+    monkeypatch.undo()
+    second = _run(env, lambda p: "{}")
+    assert second["drop_reasons"].get("trader_db_read_error") is None
+    # K League 1 is outside the domain → the permanent reason NOW
+    # applies and is absorbed (not a mis-absorption during outage)
+    assert second["drop_reasons"].get(
+        "league_outside_domain_or_unavailable"
+    ) == 1
+    assert "7777777" in second["consumed"]
+
+
+def test_376_cleanup_script_fail_closed_on_corrupt_state(
+    env, monkeypatch
+):
+    """#376 review P1-2: state 文件存在但解析失败/空对象可疑时，
+    脚本必须 fail-closed：非零退出、零写入。"""
+    import contextlib
+    import importlib.util
+    import io
+    import sys as _sys
+
+    conn = sqlite3.connect(env["trader_db"])
+    conn.execute("INSERT INTO markets VALUES ('7777777', 'K League 1')")
+    conn.commit()
+    conn.close()
+    store = LedgerStore(env["ledgers"])
+    _record_settled(store, "7777777")
+    (env["adir"] / "7777777.json").write_text(
+        json.dumps(_attribution("7777777")), encoding="utf-8"
+    )
+
+    script = (
+        pathlib.Path(__file__).resolve().parent.parent.parent
+        / "scripts" / "cleanup_domain_distill_drops.py"
+    )
+    spec = importlib.util.spec_from_file_location(
+        "cleanup_domain_distill_drops", script
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    def _cli(*flags):
+        monkeypatch.setattr(
+            _sys, "argv",
+            ["cleanup"] + list(flags)
+            + [
+                "--registry", str(env["registry_root"]),
+                "--ledgers-db", str(env["ledgers"]),
+                "--attributions-dir", str(env["adir"]),
+                "--trader-db", str(env["trader_db"]),
+            ],
+        )
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = mod.main()
+        return rc, buf.getvalue()
+
+    state_file = _state_file(env)
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    for corrupt_payload in ("{not json", "", "{}"):
+        state_file.write_text(corrupt_payload, encoding="utf-8")
+        rc, out = _cli("--apply")
+        assert rc == 2, (corrupt_payload, out)
+        # zero writes: the corrupt bytes are untouched
+        assert state_file.read_text(encoding="utf-8") == corrupt_payload
+
+
 def test_373_transient_not_settled_not_absorbed(env):
     """#373: 真 not_settled（暂时性 drop）不得被误吸收——保留重试
     语义直至结算样本出现。"""
@@ -551,8 +654,8 @@ def test_373_cleanup_script_dry_run_then_apply(env, monkeypatch):
             ],
         )
         cap = _sys.stdout
-        import io
         import contextlib
+        import io
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             rc = mod.main()

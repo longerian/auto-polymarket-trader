@@ -181,6 +181,14 @@ OUTCOME_MAPPABLE_DIRECTIONS: frozenset[str] = frozenset(
 )
 
 
+class TraderDbReadError(RuntimeError):
+    """Transient trader.db read failure (sqlite busy / locked / I/O).
+
+    Distinguishes a retryable outage from a permanent
+    league-outside-domain verdict (#376 review P1-1).
+    """
+
+
 @dataclass(frozen=True)
 class DistillCase:
     """One joined (attribution ∩ settled-sample) input case."""
@@ -425,7 +433,16 @@ def _market_resolved(trader_db: str | Path, market_id: str) -> bool:
 
 
 def _market_league(trader_db: str | Path, market_id: str) -> str | None:
-    """Read-only market → warehouse-canonical league (or None)."""
+    """Read-only market → warehouse-canonical league (or None).
+
+    Raises ``TraderDbReadError`` on transient sqlite failures (busy /
+    locked / I/O error) so callers can drop with a RETRYABLE reason
+    instead of mistaking a transient outage for a permanent
+    league-outside-domain verdict (#376 review R1, P1-1).
+    A market row that exists but is genuinely outside the domain (or
+    simply missing) still returns ``None`` — that is the deterministic
+    permanent case.
+    """
     from trader.lessons.league_mapping import canonical_league
 
     conn = None
@@ -436,8 +453,8 @@ def _market_league(trader_db: str | Path, market_id: str) -> str | None:
         row = conn.execute(
             "SELECT league FROM markets WHERE market_id = ?", (market_id,)
         ).fetchone()
-    except sqlite3.Error:
-        return None
+    except sqlite3.Error as exc:
+        raise TraderDbReadError(str(exc)) from exc
     finally:
         if conn is not None:
             conn.close()
@@ -544,25 +561,12 @@ DISTILL_STATE_FILE = "domain-distill-state.json"
 
 
 
-#: #373: deterministic-terminal drop reasons. An attribution file
-#: dropped for one of these reasons can never become distillable
-#: later (domain-out league / structurally invalid attribution /
-#: settled-but-never-in-V2-pipeline), so the consumption watermark
-#: absorbs it like any other terminal outcome — at most one
-#: processing per file, no nightly retry loop. Transient drops
-#: (true ``not_settled`` awaiting resolution, ``trader_db_required``
-#: / ``trader_db_unavailable`` environment gaps) stay retryable.
-#:
-#: Extensible by design (#374 loose coupling): #374 adds the
-#: ``resolved_but_no_v2_sample`` taxonomy split upstream; extending
-#: this set is the ONLY coupling point new terminal reasons need.
-PERMANENT_DROP_REASONS: frozenset[str] = frozenset({
-    "league_outside_domain_or_unavailable",
-    # Emitted by #374 (pending): market resolved in trader.db but
-    # never entered the V2 forecast pipeline — no ledger sample can
-    # ever appear, so this is terminal, not a settling wait.
-    "resolved_but_no_v2_sample",
-})
+#: #373: transient-vs-terminal semantics live on the shared
+#: ``PERMANENT_DROP_REASONS`` constant defined above (single shared
+#: point; #375 landed it upstream). Transient drops (true
+#: ``not_settled`` awaiting resolution, ``trader_db_required`` /
+#: ``trader_db_unavailable`` environment gaps, and
+#: ``trader_db_read_error`` sqlite busy/IO outages) stay retryable.
 _PERMANENT_DROP_PREFIXES: tuple[str, ...] = ("attribution_invalid:",)
 
 
@@ -674,9 +678,16 @@ def load_distill_cases(
         if not Path(trader_db).exists():
             report.drop(market_id, "trader_db_unavailable")
             continue
-        league = (
-            _market_league(trader_db, market_id) if trader_db else None
-        )
+        try:
+            league = (
+                _market_league(trader_db, market_id) if trader_db else None
+            )
+        except TraderDbReadError:
+            # P1-1 (#376 review): sqlite busy/IO/locked is TRANSIENT —
+            # must stay retryable, never absorbed into the permanent
+            # watermark via a league drop.
+            report.drop(market_id, "trader_db_read_error")
+            continue
         if league is None:
             report.drop(market_id, "league_outside_domain_or_unavailable")
             continue
@@ -1467,6 +1478,7 @@ __all__ = [
     "DOMAIN_DISTILL_ORIGIN",
     "OUTCOME_MAPPABLE_DIRECTIONS",
     "SOURCE_TYPE_TO_RELIABILITY",
+    "TraderDbReadError",
     "DistillCase",
     "DistillReport",
     "build_distill_prompt",
