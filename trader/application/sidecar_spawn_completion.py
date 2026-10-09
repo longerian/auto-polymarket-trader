@@ -58,9 +58,17 @@ append or exact prefix-4 replay from the policy blockers, a stale or
 foreign scene (``inventory_or_state_mismatch``), a short prefix
 (``not_at_spawn_intent``), a conflicting head 4
 (``spawn_completion_conflict``), advancement (``already_advanced``
-initially, ``current_state_changed`` on the one resolution read),
+initially, ``current_state_changed`` on any later observation),
 missing running ownership, a terminal parent, and the crossed
-ownership/time fence. After a typed proved-no-write rejection or
+ownership/time fence. Commitment is bounded by one final strict
+occurrence read after every proven append receipt and after the
+prefix-4 replay candidate's proof reverification — the unchanged
+writer replays a recorded key even under a later advanced head, so
+only a current head 4 whose complete record equals the candidate
+record including recorded metadata mints ``committed``, a head 5+ is
+the changed current state never a historical success, and a returned
+absence raises the fixed commit unknown. After a typed proved-no-write
+rejection or
 conflict, or a ``SidecarStoreError``/unexpected append failure, the
 service performs exactly one further strict resolution read and no
 second append: only the exact originally minted head-4 record and
@@ -676,9 +684,12 @@ class SidecarSpawnCompletionService:
     prefix 3 or candidate prefix 4, zero or one append attempt of the
     sole sequence-4 SPAWN ``COMPLETED`` command whose identity the
     service alone mints, a proof that a returned record reconstructs
-    the minted identity, and — only after a typed rejection, conflict,
-    or unknown store outcome — at most one further strict read to
-    report the proven typed state. There is no loop, recursion, sleep,
+    the minted identity, one final strict occurrence read confirming
+    the current head 4 equals the complete candidate record, and —
+    only after a typed rejection, conflict, or unknown store outcome —
+    at most one further strict read to report the proven typed state.
+    No path exceeds two occurrence reads or one append. There is no
+    loop, recursion, sleep,
     backoff, retry, provider query, spawn call, child-job creation,
     next-phase iteration, or parent finalization.
     """
@@ -768,10 +779,11 @@ class SidecarSpawnCompletionService:
                     inventory,
                     SidecarSpawnCompletionDisposition.SPAWN_COMPLETION_CONFLICT,
                 )
-            # Exact prefix-4 replay: fresh durable proof verification,
-            # no new write, and no currently valid lease required.
+            # Exact prefix-4 replay candidate: fresh durable proof
+            # verification, no new write, and no currently valid lease
+            # required — then the one bounded final-head confirmation.
             self._reverify_durable_evidence(inventory)
-            return _committed_result(inventory=inventory, checkpoint=slot)
+            return self._confirm_final_head(inventory, slot)
         # Exact prefix 3: prove the terminal evidence first, then the
         # current ownership classification, then the one append.
         self._reverify_durable_evidence(inventory)
@@ -826,7 +838,7 @@ class SidecarSpawnCompletionService:
             return self._resolve_unknown_commit(request, inventory, minted)
         if not _proves_minted_completion(record, minted, request):
             raise SidecarCheckpointConflict(_UNPROVEN_RECORD_TEXT) from None
-        return _committed_result(inventory=inventory, checkpoint=record)
+        return self._confirm_final_head(inventory, record)
 
     def _read_occurrence(
         self, inventory: SidecarSpawnTerminalInventory
@@ -854,6 +866,75 @@ class SidecarSpawnCompletionService:
             raise SidecarStoreError(_READ_UNAVAILABLE_TEXT) from None
         except Exception:
             _reject_typed(_SOURCE_FAILURE_TEXT)
+
+    def _confirm_final_head(
+        self,
+        inventory: SidecarSpawnTerminalInventory,
+        candidate: SidecarCheckpointRecord,
+    ) -> SidecarSpawnCompletionResult:
+        """The one bounded final strict occurrence read (R1 addendum).
+
+        A proven append receipt or prefix-4 replay candidate alone is
+        not commit authority: the unchanged writer replays a recorded
+        key even when a rival already advanced the head to sequence 5,
+        returning the historical slot-4 record. After the receipt
+        reconstructs the exact minted command — and, on the replay
+        path, after the per-unit proof reverification — exactly one
+        further strict occurrence read re-proves the complete
+        structural scene and expected prefix, and only a current head
+        4 whose complete record equals the candidate record including
+        its recorded metadata mints ``committed``. This proves head 4
+        at the last strict observation; it does not promise the head
+        can never advance after return. A valid head 5+ is the changed
+        current state — never a historical success — a differing head
+        4 is the completion conflict, a foreign or short valid scene
+        returns the corresponding classification, and a returned
+        absence after a proven candidate raises the fixed commit
+        unknown instead of inferring noncommit. Corrupt or unavailable
+        final reads keep their fixed distinct categories. No path
+        exceeds two occurrence reads or one append.
+        """
+
+        current = self._read_occurrence(inventory)
+        if current is None:
+            raise SidecarSpawnCompletionCommitUnknown() from None
+        _validate_occurrence_scene(current)
+        checkpoints = current.checkpoints
+        if not _scene_binds(inventory, current):
+            return self._no_checkpoint(
+                inventory,
+                SidecarSpawnCompletionDisposition.INVENTORY_OR_STATE_MISMATCH,
+            )
+        if len(checkpoints) < _SPAWN_INTENT_SEQUENCE:
+            return self._no_checkpoint(
+                inventory,
+                SidecarSpawnCompletionDisposition.NOT_AT_SPAWN_INTENT,
+            )
+        if not _expected_prefix_binds(inventory, checkpoints):
+            return self._no_checkpoint(
+                inventory,
+                SidecarSpawnCompletionDisposition.INVENTORY_OR_STATE_MISMATCH,
+            )
+        if len(checkpoints) != _SPAWN_COMPLETION_SEQUENCE:
+            # A head 5+ is the changed current state, never a
+            # historical success; an unchanged prefix 3 contradicts
+            # the proven head-4 candidate the same way — under the
+            # append-only truth the observed head changed.
+            return self._no_checkpoint(
+                inventory,
+                SidecarSpawnCompletionDisposition.CURRENT_STATE_CHANGED,
+            )
+        slot = checkpoints[_SPAWN_COMPLETION_SEQUENCE - 1]
+        if slot != candidate:
+            # Full record equality including the store-observed
+            # recorded metadata: a same-semantics receipt whose
+            # recorded time drifted from the durable row is a
+            # conflict, never a mint.
+            return self._no_checkpoint(
+                inventory,
+                SidecarSpawnCompletionDisposition.SPAWN_COMPLETION_CONFLICT,
+            )
+        return _committed_result(inventory=inventory, checkpoint=slot)
 
     def _reverify_durable_evidence(
         self, inventory: SidecarSpawnTerminalInventory

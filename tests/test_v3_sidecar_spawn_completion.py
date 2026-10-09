@@ -635,23 +635,20 @@ def test_nonempty_accepted_inventory_appends_one_sequence_4(tmp_path):
         _validate_genuine_spawn_completion_result(result)
         # One occurrence read, then the per-unit attempt/outcome/
         # history triple in canonical descriptor order, then one
-        # append; the strict five-method port surface only.
-        assert (
-            port.calls
-            == [
-                "get",
-                "get_spawn_provider_attempt",
-                "get_spawn_provider_outcome",
-                "list_spawn_provider_reconciliations",
-            ]
-            * 1
-            + [
-                "get_spawn_provider_attempt",
-                "get_spawn_provider_outcome",
-                "list_spawn_provider_reconciliations",
-            ]
-            * 3
-        )
+        # append, then the one final-head confirmation read; the
+        # strict five-method port surface only, with exactly two
+        # occurrence reads and one append in total.
+        assert port.calls == [
+            "get",
+            "get_spawn_provider_attempt",
+            "get_spawn_provider_outcome",
+            "list_spawn_provider_reconciliations",
+        ] * 1 + [
+            "get_spawn_provider_attempt",
+            "get_spawn_provider_outcome",
+            "list_spawn_provider_reconciliations",
+        ] * 3 + ["get"]
+        assert port.calls.count("get") == 2
         assert port.append_calls == 1
         assert port.commands == [
             SidecarCheckpointCommand(
@@ -701,25 +698,21 @@ def test_exact_prefix4_replay_returns_committed_without_new_write(tmp_path):
         assert second.disposition is COMMITTED
         assert second.checkpoint == first.checkpoint
         assert second.checkpoint.checkpoint_id == (first.checkpoint.checkpoint_id)
-        # Replay revalidates the durable evidence yet authorizes no
-        # new write and needs no second append.
+        # Replay revalidates the durable evidence and confirms the
+        # current head through the one final strict read, yet
+        # authorizes no new write and needs no second append.
         assert port.append_calls == 0
-        assert (
-            port.calls
-            == [
-                "get",
-                "get_spawn_provider_attempt",
-                "get_spawn_provider_outcome",
-                "list_spawn_provider_reconciliations",
-            ]
-            * 1
-            + [
-                "get_spawn_provider_attempt",
-                "get_spawn_provider_outcome",
-                "list_spawn_provider_reconciliations",
-            ]
-            * 3
-        )
+        assert port.calls == [
+            "get",
+            "get_spawn_provider_attempt",
+            "get_spawn_provider_outcome",
+            "list_spawn_provider_reconciliations",
+        ] * 1 + [
+            "get_spawn_provider_attempt",
+            "get_spawn_provider_outcome",
+            "list_spawn_provider_reconciliations",
+        ] * 3 + ["get"]
+        assert port.calls.count("get") == 2
         assert len(_checkpoint_rows(tmp_path / "replay.db")) == 4
 
 
@@ -1329,10 +1322,18 @@ def test_sequence1_recorded_time_is_not_an_anchored_expectation(tmp_path):
             occurrence.checkpoints[0],
             recorded_at=occurrence.checkpoints[0].recorded_at + timedelta(1),
         )
-        port = _fixed_occurrence_port(
-            scene.repository,
-            _occurrence_with(scene.repository, (drifted, *occurrence.checkpoints[1:3])),
-        )
+        real_get = scene.repository.get
+        state = {"reads": 0}
+
+        def scripted_get(key):
+            state["reads"] += 1
+            if state["reads"] == 1:
+                return _occurrence_with(
+                    scene.repository, (drifted, *occurrence.checkpoints[1:3])
+                )
+            return real_get(key)
+
+        port = _Port(scene.repository, reads={"get": scripted_get})
         # The sequence-1 recorded time is deliberately not anchored by
         # the c3b proof, so its drift alone never blocks completion.
         result = _complete_spawn(port, _request(inventory))
@@ -1683,6 +1684,190 @@ def test_conflicting_completion_race_keeps_exactly_one_winner(tmp_path):
     assert len(rows) == 4
 
 
+# -- 7b. review R1 addendum: bounded final-head confirmation -------------------------
+
+
+def test_rival_exact_command_then_advancement_never_replays_head_4(tmp_path):
+    name = "final-race.db"
+    with c4b1._attempt_scene(tmp_path, name) as scene:
+        inventory = _accepted_inventory(scene)
+        minted = _mint_completion(inventory)
+        request = _request(inventory)
+        rival_command = SidecarCheckpointCommand(
+            occurrence_id=minted.occurrence_id,
+            phase=SidecarPhase.SPAWN,
+            kind=SidecarCheckpointKind.COMPLETED,
+            idempotency_key=minted.idempotency_key,
+            operation_key=minted.operation_key,
+            expected_attempt_count=request.expected_attempt_count,
+            occurred_at=request.occurred_at,
+            claim_token=request.claim_token,
+            predecessor_checkpoint_id=minted.predecessor_checkpoint_id,
+            evidence=minted.evidence,
+        )
+
+        def rival_exact_then_advance() -> None:
+            with _Rival(tmp_path, name) as rival:
+                rival.append_checkpoint(rival_command)
+                _foreign_row(rival, 5)
+
+        port = _Port(scene.repository, before_append=rival_exact_then_advance)
+        result = _complete_spawn(port, request)
+        # The unchanged writer replays the exact recorded key under
+        # the advanced head, so the proven receipt alone is never
+        # success: the final strict read observes head 5 and returns
+        # the changed current state, never the historical slot.
+        assert result.disposition is STATE_CHANGED
+        assert result.checkpoint is None
+        assert port.calls.count("get") == 2
+        assert port.append_calls == 1
+        rows = _checkpoint_rows(tmp_path / name)
+        assert len(rows) == 5
+
+
+def test_advancement_during_initial_replay_proof_reads_reports_changed(tmp_path):
+    name = "final-replay-advance.db"
+    with c4b1._attempt_scene(tmp_path, name) as scene:
+        inventory = _accepted_inventory(scene)
+        committed = _complete_spawn(_Port(scene.repository), _request(inventory))
+        assert committed.disposition is COMMITTED
+        real_attempt = scene.repository.get_spawn_provider_attempt
+        advanced = {"done": False}
+
+        def hooking_attempt(key):
+            if not advanced["done"]:
+                advanced["done"] = True
+                with _Rival(tmp_path, name) as rival:
+                    _foreign_row(rival, 5)
+            return real_attempt(key)
+
+        port = _Port(
+            scene.repository,
+            reads={"get_spawn_provider_attempt": hooking_attempt},
+        )
+        result = _complete_spawn(port, _request(inventory))
+        # The rival advanced the head while the replay candidate was
+        # re-verifying its per-unit proofs; the final read answers
+        # with the changed state and zero appends.
+        assert result.disposition is STATE_CHANGED
+        assert port.append_calls == 0
+        assert port.calls.count("get") == 2
+
+
+def test_changed_final_recorded_metadata_is_a_conflict_not_a_mint(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "final-recorded.db") as scene:
+        inventory = _accepted_inventory(scene)
+
+        def drift_receipt(command: SidecarCheckpointCommand):
+            real = scene.repository.append_checkpoint(command)
+            # Recorded time carries no checkpoint semantics, so the
+            # receipt proof alone passes this impostor; only the final
+            # head-4 confirmation comparing the complete record
+            # including recorded metadata catches it.
+            return dataclasses.replace(
+                real, recorded_at=real.recorded_at + timedelta(seconds=1)
+            )
+
+        port = _Port(scene.repository, append=drift_receipt)
+        result = _complete_spawn(port, _request(inventory))
+        assert result.disposition is CONFLICT
+        assert result.checkpoint is None
+        assert port.calls.count("get") == 2
+        assert port.append_calls == 1
+
+
+def test_absent_final_confirmation_is_commit_unknown(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "final-absent.db") as scene:
+        inventory = _accepted_inventory(scene)
+        real_get = scene.repository.get
+        state = {"reads": 0}
+
+        def scripted_get(key):
+            state["reads"] += 1
+            if state["reads"] == 1:
+                return real_get(key)
+            return None
+
+        port = _Port(scene.repository, reads={"get": scripted_get})
+        with pytest.raises(SidecarSpawnCompletionCommitUnknown):
+            _complete_spawn(port, _request(inventory))
+        assert port.append_calls == 1
+        assert state["reads"] == 2
+
+
+@pytest.mark.parametrize(
+    "error_class",
+    [SidecarStoreError, SidecarOccurrenceCorruption, SidecarCheckpointCorruption],
+)
+def test_unavailable_or_corrupt_final_confirmation_keeps_categories(
+    tmp_path, error_class
+):
+    with c4b1._attempt_scene(tmp_path, f"final-{error_class.__name__}.db") as scene:
+        inventory = _accepted_inventory(scene)
+        real_get = scene.repository.get
+        state = {"reads": 0}
+
+        def scripted_get(key):
+            state["reads"] += 1
+            if state["reads"] == 1:
+                return real_get(key)
+            raise error_class("SENTINEL final read")
+
+        port = _Port(scene.repository, reads={"get": scripted_get})
+        with pytest.raises(error_class) as excinfo:
+            _complete_spawn(port, _request(inventory))
+        assert "SENTINEL" not in str(excinfo.value)
+        assert excinfo.value.__cause__ is None
+        assert port.append_calls == 1
+        assert state["reads"] == 2
+
+
+def test_foreign_or_short_final_scene_classifies_not_mints(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "final-foreign.db") as scene:
+        inventory = _accepted_inventory(scene)
+        real_get = scene.repository.get
+        occurrence = real_get("occ-dr-1")
+
+        def port_serving_on_final_read(final_occurrence):
+            state = {"reads": 0}
+
+            def scripted_get(key):
+                state["reads"] += 1
+                if state["reads"] == 1:
+                    return real_get(key)
+                return final_occurrence
+
+            return _Port(scene.repository, reads={"get": scripted_get}), state
+
+        # A foreign final scene returns the mismatch classification.
+        foreign = _rebind(occurrence.checkpoints[2], idempotency_key="fx-final-foreign")
+        port, state = port_serving_on_final_read(
+            _occurrence_with(scene.repository, (*occurrence.checkpoints[:2], foreign))
+        )
+        result = _complete_spawn(port, _request(inventory))
+        assert result.disposition is MISMATCH
+        assert port.append_calls == 1
+        assert state["reads"] == 2
+    with c4b1._attempt_scene(tmp_path, "final-short.db") as scene:
+        inventory = _accepted_inventory(scene)
+        real_get = scene.repository.get
+        occurrence = real_get("occ-dr-1")
+        state = {"reads": 0}
+
+        def scripted_get(key):
+            state["reads"] += 1
+            if state["reads"] == 1:
+                return real_get(key)
+            return _occurrence_with(scene.repository, occurrence.checkpoints[:2])
+
+        port = _Port(scene.repository, reads={"get": scripted_get})
+        # A short final scene returns the short classification.
+        result = _complete_spawn(port, _request(inventory))
+        assert result.disposition is NOT_AT_INTENT
+        assert port.append_calls == 1
+        assert state["reads"] == 2
+
+
 # -- 8. failure resolution ------------------------------------------------------------
 
 
@@ -1924,57 +2109,96 @@ def test_corruption_during_append_propagates_without_resolution(tmp_path):
 
 
 def test_unprovable_returned_records_cannot_mint(tmp_path):
-    # The genuine record is minted in one scene so the hostile-append
-    # scene stays at the exact prefix 3 the append path requires.
-    with c4b1._attempt_scene(tmp_path, "genuine.db") as genuine_scene:
-        genuine_inventory = _accepted_inventory(genuine_scene)
-        genuine = _complete_spawn(
-            _Port(genuine_scene.repository), _request(genuine_inventory)
-        ).checkpoint
-    with c4b1._attempt_scene(tmp_path, "returned.db") as scene:
-        inventory = _accepted_inventory(scene)
-        intent = inventory.spawn_intent_result.checkpoint
+    """Same-scene returned-row mutation matrix (R1 addendum).
 
-        def nested_invalid_evidence():
-            hostile = _rebind(genuine)
-            object.__setattr__(hostile.evidence[0], "sha256", "not-a-digest")
-            return hostile
+    Every case runs in its own fresh prefix-3 scene, delegates the
+    real append so the exact record this same request just committed
+    is the base, and substitutes exactly one field. The unmodified
+    control therefore passes — proving each selected mutation is the
+    detected difference, not a foreign-scene artifact.
+    """
 
-        def invalid_recorded_time():
-            hostile = _rebind(genuine)
-            object.__setattr__(
-                hostile, "recorded_at", hostile.recorded_at.replace(tzinfo=None)
-            )
-            return hostile
+    def run_case(tmp_path, label, mutate):
+        with c4b1._attempt_scene(tmp_path, f"returned-{label}.db") as scene:
+            inventory = _accepted_inventory(scene)
+            intent = inventory.spawn_intent_result.checkpoint
+            request = _request(inventory)
 
-        wrong = {
-            "wrong-type": lambda: SimpleNamespace(),
-            "wrong-attempt": lambda: _rebind(genuine, authorized_attempt_count=2),
-            "wrong-time": lambda: _rebind(genuine, occurred_at=LATER_THAN_MID_LEASE),
-            "wrong-key": lambda: _rebind(genuine, idempotency_key="fx-wrong-key"),
-            "wrong-operation": lambda: _rebind(genuine, operation_key="fx-op-wrong"),
-            "wrong-predecessor": lambda: _rebind(
-                genuine,
-                predecessor_checkpoint_id=intent.predecessor_checkpoint_id,
-                predecessor_fingerprint=intent.predecessor_fingerprint,
-            ),
-            "reordered-evidence": lambda: _rebind(
-                genuine, evidence=genuine.evidence[::-1]
-            ),
-            "stale-digest": lambda: dataclasses.replace(
-                genuine, semantic_fingerprint="b" * 64
-            ),
-            "stale-id": lambda: dataclasses.replace(
-                genuine, checkpoint_id="drscp_" + "9" * 64
-            ),
-            "nested-invalid-evidence": nested_invalid_evidence,
-            "invalid-recorded-time": invalid_recorded_time,
-        }
-        for label, build in wrong.items():
-            hostile = build()
-            port = _Port(scene.repository, append=lambda _c, value=hostile: value)
-            with pytest.raises(SidecarCheckpointConflict, match="does not reconstruct"):
-                _complete_spawn(port, _request(inventory))
+            def returning_append(command: SidecarCheckpointCommand):
+                real = scene.repository.append_checkpoint(command)
+                return mutate(real, intent)
+
+            port = _Port(scene.repository, append=returning_append)
+            return _complete_spawn(port, request), port
+
+    def control(real, intent):
+        return real
+
+    result, port = run_case(tmp_path, "control", control)
+    assert result.disposition is COMMITTED
+    assert port.calls.count("get") == 2
+    assert port.append_calls == 1
+
+    def wrong_type(real, intent):
+        return SimpleNamespace()
+
+    def wrong_attempt(real, intent):
+        return _rebind(real, authorized_attempt_count=2)
+
+    def wrong_time(real, intent):
+        return _rebind(real, occurred_at=LATER_THAN_MID_LEASE)
+
+    def wrong_key(real, intent):
+        return _rebind(real, idempotency_key="fx-wrong-key")
+
+    def wrong_operation(real, intent):
+        return _rebind(real, operation_key="fx-op-wrong")
+
+    def wrong_predecessor(real, intent):
+        return _rebind(
+            real,
+            predecessor_checkpoint_id=intent.predecessor_checkpoint_id,
+            predecessor_fingerprint=intent.predecessor_fingerprint,
+        )
+
+    def reordered_evidence(real, intent):
+        return _rebind(real, evidence=real.evidence[::-1])
+
+    def stale_digest(real, intent):
+        return dataclasses.replace(real, semantic_fingerprint="b" * 64)
+
+    def stale_id(real, intent):
+        return dataclasses.replace(real, checkpoint_id="drscp_" + "9" * 64)
+
+    def nested_invalid_evidence(real, intent):
+        hostile = _rebind(real)
+        object.__setattr__(hostile.evidence[0], "sha256", "not-a-digest")
+        return hostile
+
+    def invalid_recorded_time(real, intent):
+        hostile = _rebind(real)
+        object.__setattr__(
+            hostile, "recorded_at", hostile.recorded_at.replace(tzinfo=None)
+        )
+        return hostile
+
+    for label, mutate in (
+        ("wrong-type", wrong_type),
+        ("wrong-attempt", wrong_attempt),
+        ("wrong-time", wrong_time),
+        ("wrong-key", wrong_key),
+        ("wrong-operation", wrong_operation),
+        ("wrong-predecessor", wrong_predecessor),
+        ("reordered-evidence", reordered_evidence),
+        ("stale-digest", stale_digest),
+        ("stale-id", stale_id),
+        ("nested-invalid-evidence", nested_invalid_evidence),
+        ("invalid-recorded-time", invalid_recorded_time),
+    ):
+        # Receipt-level failures raise the fixed unproven-record
+        # conflict with no committed result.
+        with pytest.raises(SidecarCheckpointConflict, match="does not reconstruct"):
+            run_case(tmp_path, label, mutate)
 
 
 # -- 10. the committed result seal and capability --------------------------------------
