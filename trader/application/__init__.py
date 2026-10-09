@@ -336,6 +336,35 @@ grants dispatch, proves child success, or implies AgentResult
 validity, #260 completeness/GREEN, or #229 fairness. The
 module-private genuine-inventory validator for the future separately
 reviewed sequence-4 slice is exported nowhere.
+
+It also exposes the additive V3-04V3c4c2 current-parent-fenced SPAWN
+completion boundary in
+``trader.application.sidecar_spawn_completion``: the frozen public
+completion idempotency-key schema/prefix constants, the frozen
+``CompleteSidecarSpawnRequest`` and
+``SidecarSpawnCompletionResult``/
+``SidecarSpawnCompletionDisposition`` values, the narrow
+``SidecarSpawnCompletionPort`` Protocol over exactly the existing
+strict occurrence and c4b2/c4b3a reads plus the existing strict
+``append_checkpoint`` transaction, the typed fixed-secret-safe
+``SidecarSpawnCompletionRejection`` and distinctly named
+``SidecarSpawnCompletionCommitUnknown`` failures, and the one
+``SidecarSpawnCompletionService`` that consumes an exact genuine
+c4c1 terminal inventory (revalidated by the c4c1 private handoff at
+request construction and service entry), enforces the closed
+nonempty-all-accepted policy with zero-IO blockers for rejected-unit
+and empty inventories, re-proves the durable scene, the complete
+expected sequence-1/2/3 prefix, and — at exact prefix 3 or candidate
+prefix 4 — every per-unit terminal proof through the unchanged c4b3b
+verifier over the same port, mints the domain-separated completion
+idempotency identity with the fixed three-entry
+inventory/descriptor/intent evidence, and attempts at most one exact
+sequence-4 SPAWN ``COMPLETED`` append per invocation; a committed
+result is minted only by the service over the complete proven result
+semantics. This completes only the descriptor-relative acceptance
+boundary: it grants no child execution, AgentResult/output validity,
+global-completeness (#260), GREEN, fairness (#229), or production
+authority.
 """
 
 from trader.application.product_control_read import (
@@ -480,6 +509,17 @@ from trader.application.sidecar_spawn_attempt_request import (
     SidecarSpawnAttemptCommitUnknown,
     SidecarSpawnAttemptPersistencePort,
     SidecarSpawnAttemptRequestService,
+)
+from trader.application.sidecar_spawn_completion import (
+    SIDECAR_SPAWN_COMPLETION_IDEMPOTENCY_KEY_PREFIX,
+    SIDECAR_SPAWN_COMPLETION_IDEMPOTENCY_KEY_SCHEMA,
+    CompleteSidecarSpawnRequest,
+    SidecarSpawnCompletionCommitUnknown,
+    SidecarSpawnCompletionDisposition,
+    SidecarSpawnCompletionPort,
+    SidecarSpawnCompletionRejection,
+    SidecarSpawnCompletionResult,
+    SidecarSpawnCompletionService,
 )
 from trader.application.sidecar_spawn_effect_proof import (
     SIDECAR_SPAWN_EFFECT_PROOF_CONTRACT_VERSION,
@@ -648,6 +688,8 @@ __all__ = [
     "SIDECAR_SPAWN_ATTEMPT_REQUESTED_STATE",
     "SIDECAR_SPAWN_ATTEMPT_REQUEST_SCHEMA",
     "SIDECAR_SPAWN_ATTEMPT_RECEIPT_SCHEMA_VERSION",
+    "SIDECAR_SPAWN_COMPLETION_IDEMPOTENCY_KEY_PREFIX",
+    "SIDECAR_SPAWN_COMPLETION_IDEMPOTENCY_KEY_SCHEMA",
     "SIDECAR_SPAWN_EFFECT_PROOF_CONTRACT_VERSION",
     "SIDECAR_SPAWN_EFFECT_PROOF_FINGERPRINT_SCHEMA",
     "SIDECAR_SPAWN_EFFECT_PROOF_ID_PREFIX",
@@ -683,6 +725,7 @@ __all__ = [
     "CandidateTimelineEventRead",
     "CompleteSidecarCollectRequest",
     "CompleteSidecarPrepareRequest",
+    "CompleteSidecarSpawnRequest",
     "DailyReviewPrepareFactSet",
     "ExecuteSidecarSpawnAttempt",
     "ExplainCandidateRequest",
@@ -764,6 +807,12 @@ __all__ = [
     "SidecarSpawnAttemptRequest",
     "SidecarSpawnAttemptRequestRecord",
     "SidecarSpawnAttemptRequestService",
+    "SidecarSpawnCompletionCommitUnknown",
+    "SidecarSpawnCompletionDisposition",
+    "SidecarSpawnCompletionPort",
+    "SidecarSpawnCompletionRejection",
+    "SidecarSpawnCompletionResult",
+    "SidecarSpawnCompletionService",
     "SidecarSpawnEffectDisposition",
     "SidecarSpawnEffectProof",
     "SidecarSpawnEffectProofRejection",

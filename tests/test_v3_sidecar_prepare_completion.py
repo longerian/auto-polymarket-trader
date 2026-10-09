@@ -3759,10 +3759,11 @@ def test_public_exports_are_available_from_trader_application():
     assert "_validate_genuine_prepare_effect_proof" not in package.__all__
     assert not hasattr(package, "_validate_genuine_prepare_effect_proof")
     # No SPAWN/next-phase surface is added.
+    # V3-04V3c4c2 landed the one inventory-gated completion request;
+    # every other future-slice name stays absent.
     for later_surface in (
         "SidecarSpawnIntentRequest",
         "SidecarSpawnIssuanceService",
-        "CompleteSidecarSpawnRequest",
         "SidecarPrepareCompletionStore",
         "SidecarPrepareCompletionRepository",
     ):

@@ -4106,11 +4106,12 @@ def test_public_exports_are_available_from_trader_application():
     assert "_validate_genuine_prepare_completion" not in package.__all__
     assert not hasattr(package, "_validate_genuine_prepare_completion")
     # No execution, sequence-4, or executor surface is added.
+    # V3-04V3c4c2 landed the one inventory-gated completion request;
+    # every other future-slice name stays absent.
     for later_surface in (
         "SidecarSpawnCompletedRequest",
         "SidecarSpawnExecutor",
         "SidecarSpawnExecutionService",
         "SidecarSpawnResult",
-        "CompleteSidecarSpawnRequest",
     ):
         assert not hasattr(package, later_surface)
