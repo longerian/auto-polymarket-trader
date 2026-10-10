@@ -181,6 +181,14 @@ OUTCOME_MAPPABLE_DIRECTIONS: frozenset[str] = frozenset(
 )
 
 
+class TraderDbReadError(RuntimeError):
+    """Transient trader.db read failure (sqlite busy / locked / I/O).
+
+    Distinguishes a retryable outage from a permanent
+    league-outside-domain verdict (#376 review P1-1).
+    """
+
+
 @dataclass(frozen=True)
 class DistillCase:
     """One joined (attribution ∩ settled-sample) input case."""
@@ -425,7 +433,16 @@ def _market_resolved(trader_db: str | Path, market_id: str) -> bool:
 
 
 def _market_league(trader_db: str | Path, market_id: str) -> str | None:
-    """Read-only market → warehouse-canonical league (or None)."""
+    """Read-only market → warehouse-canonical league (or None).
+
+    Raises ``TraderDbReadError`` on transient sqlite failures (busy /
+    locked / I/O error) so callers can drop with a RETRYABLE reason
+    instead of mistaking a transient outage for a permanent
+    league-outside-domain verdict (#376 review R1, P1-1).
+    A market row that exists but is genuinely outside the domain (or
+    simply missing) still returns ``None`` — that is the deterministic
+    permanent case.
+    """
     from trader.lessons.league_mapping import canonical_league
 
     conn = None
@@ -436,8 +453,8 @@ def _market_league(trader_db: str | Path, market_id: str) -> str | None:
         row = conn.execute(
             "SELECT league FROM markets WHERE market_id = ?", (market_id,)
         ).fetchone()
-    except sqlite3.Error:
-        return None
+    except sqlite3.Error as exc:
+        raise TraderDbReadError(str(exc)) from exc
     finally:
         if conn is not None:
             conn.close()
@@ -543,6 +560,31 @@ def default_trader_db() -> Path:
 DISTILL_STATE_FILE = "domain-distill-state.json"
 
 
+
+#: #373: transient-vs-terminal semantics live on the shared
+#: ``PERMANENT_DROP_REASONS`` constant defined above (single shared
+#: point; #375 landed it upstream). Transient drops (true
+#: ``not_settled`` awaiting resolution, ``trader_db_required`` /
+#: ``trader_db_unavailable`` environment gaps, and
+#: ``trader_db_read_error`` sqlite busy/IO outages) stay retryable.
+_PERMANENT_DROP_PREFIXES: tuple[str, ...] = ("attribution_invalid:",)
+
+
+def is_permanent_drop_reason(reason: str) -> bool:
+    """#373: is this drop reason a deterministic terminal state?
+
+    ``attribution_invalid:*`` failures come from schema validation
+    of an immutable on-disk artifact — deterministic by
+    construction, hence permanent. Unknown reasons default to
+    transient (fail-open: better one redundant nightly retry than
+    silently absorbing a recoverable case).
+    """
+    return (
+        reason in PERMANENT_DROP_REASONS
+        or reason.startswith(_PERMANENT_DROP_PREFIXES)
+    )
+
+
 def _load_consumed_state(
     registry_root: str | Path,
 ) -> dict[str, dict[str, Any]]:
@@ -636,9 +678,16 @@ def load_distill_cases(
         if not Path(trader_db).exists():
             report.drop(market_id, "trader_db_unavailable")
             continue
-        league = (
-            _market_league(trader_db, market_id) if trader_db else None
-        )
+        try:
+            league = (
+                _market_league(trader_db, market_id) if trader_db else None
+            )
+        except TraderDbReadError:
+            # P1-1 (#376 review): sqlite busy/IO/locked is TRANSIENT —
+            # must stay retryable, never absorbed into the permanent
+            # watermark via a league drop.
+            report.drop(market_id, "trader_db_read_error")
+            continue
         if league is None:
             report.drop(market_id, "league_outside_domain_or_unavailable")
             continue
@@ -1093,6 +1142,22 @@ def _emit_inner(
     report.drop_reasons.update(load_report.drop_reasons)
     report.drops.extend(load_report.drops)
 
+    # #373: permanent drops are terminal — absorb them into the
+    # consumption watermark so legacy permanently-undistillable
+    # files (domain-out leagues, structurally invalid attributions,
+    # #374's resolved-but-no-V2-sample class) are processed at most
+    # once instead of retried and re-journaled every night.
+    # Transient drops (true not_settled, trader_db env gaps) keep
+    # their retry semantics.
+    newly_consumed: dict[str, dict[str, Any]] = {}
+    for drop_entry in load_report.drops:
+        if is_permanent_drop_reason(drop_entry["reason"]):
+            newly_consumed[drop_entry["market_id"]] = {
+                "at": as_of_iso,
+                "outcome": f"dropped_permanent:{drop_entry['reason']}",
+            }
+            report.consumed.append(drop_entry["market_id"])
+
     registry = None if audit else LessonRegistry(Path(registry_root))
     settled_by_market = _settled_canonical_by_market(ledgers_db)
 
@@ -1109,7 +1174,7 @@ def _emit_inner(
         write=not audit,
     )
 
-    if not cases:
+    if not cases and not newly_consumed:
         report.reason = (
             "all_consumed" if report.consumed else "no_cases"
         )
@@ -1117,7 +1182,7 @@ def _emit_inner(
 
     #: Terminal outcomes recorded this run → persisted to the
     #: consumption watermark at the end (never in audit mode).
-    newly_consumed: dict[str, dict[str, Any]] = {}
+    #: #373: this includes permanent drops absorbed above.
 
     for case in cases:
         try:
@@ -1303,7 +1368,9 @@ def _emit_inner(
             _save_consumed_state(registry_root, consumed_state)
         report.consumed.extend(newly_consumed)
     if report.reason is None and not report.created and not report.skipped:
-        report.reason = "all_dropped"
+        report.reason = (
+            "all_consumed" if newly_consumed else "all_dropped"
+        )
     return report.as_dict()
 
 
@@ -1411,6 +1478,7 @@ __all__ = [
     "DOMAIN_DISTILL_ORIGIN",
     "OUTCOME_MAPPABLE_DIRECTIONS",
     "SOURCE_TYPE_TO_RELIABILITY",
+    "TraderDbReadError",
     "DistillCase",
     "DistillReport",
     "build_distill_prompt",
@@ -1420,6 +1488,8 @@ __all__ = [
     "default_trader_db",
     "default_distill_call",
     "emit_v2_domain_insight_lessons",
+    "is_permanent_drop_reason",
+    "PERMANENT_DROP_REASONS",
     "expected_source_reliability",
     "load_distill_cases",
 ]
