@@ -44,6 +44,15 @@ Checks (each maps to docs/regime-c-promotion-checklist.md):
    裁定：domain 注入与统计类同 flag 同批激活，故 domain 证据也是
    开旗前置条件）。0 条 → PENDING（积累域内证据）；scene/direction
    词表覆盖只作观察项输出，不作硬门槛。
+8. ``regime_b_conclusion_done`` — #379: 用户 2026-09-19 裁定
+   regime C 开启时序必须排在 Regime B（V1/V2 同卡四 Gate 对照）
+   终审之后；2026-09-21 的全绿简报因检查单缺此门而误导性邀请
+   提前开旗。两段式 fail-closed：(a) 样本门槛——trader.db 中
+   edge-sized-v2 已结算 paper 样本 ≥ ``REGIME_B_MIN_SAMPLES``
+   (30)，不足 → PENDING（报当前 n）；(b) 人工终审标记——
+   ``data/regime-b-conclusion.json`` 存在且 ``concluded=true``
+   （该文件由用户终审后人工落盘，本脚本永不写入），缺失/false →
+   PENDING。两项全过才 PASS。
 
 Usage:
     python scripts/check_regime_c_readiness.py            # repo defaults
@@ -68,9 +77,18 @@ from trader.config import (  # noqa: E402
     load_config,
 )
 
-#: Checklist schema id (additive versioning; /2 adds the #302
-#: PR-D3 domain-side check "domain_injectable_lessons").
-REGIME_C_READINESS_SCHEMA = "regime_c_readiness/2"
+#: Checklist schema id (additive versioning; /3 adds the #379
+#: sequencing check "regime_b_conclusion_done").
+REGIME_C_READINESS_SCHEMA = "regime_c_readiness/3"
+
+#: #379: minimum settled edge-sized-v2 paper samples before the
+#: Regime B (V1/V2 same-card four-gate) ruling can even happen.
+REGIME_B_MIN_SAMPLES = 30
+
+#: #379: human-ruling marker — created BY HAND (never by this
+#: script or any cron) after the user issues the Regime B unified
+#: ruling. Absent/false ⇒ regime C promotion stays PENDING.
+REGIME_B_MARKER_RELATIVE = Path("data") / "regime-b-conclusion.json"
 
 #: Exit codes: 0 = promotion ready; 1 = not ready (FAIL/PENDING);
 #: 2 = hard refusal (flag already ON).
@@ -519,6 +537,103 @@ def check_hash_preview(config_path: Path) -> dict[str, Any]:
     )
 
 
+def check_regime_b_conclusion(
+    db_path: Path, marker_path: Path
+) -> dict[str, Any]:
+    """#379: B-first sequencing gate — regime C must never read as
+    promotion-ready before the Regime B (V1/V2 same-card four-gate)
+    unified ruling is DONE by the user.
+
+    Two fail-closed sub-gates, both machine-verifiable:
+
+    (a) sample floor — read-only count of settled edge-sized-v2
+        paper rows in ``trader.db``; < :data:`REGIME_B_MIN_SAMPLES`
+        → PENDING with the current ``n`` (the ruling cannot even
+        happen yet). A missing/unreadable DB is PENDING, never a
+        crash and never PASS.
+    (b) human-ruling marker — ``data/regime-b-conclusion.json``
+        with ``{"concluded": true, ...}``. The file is created BY
+        HAND after the user issues the ruling; this script (and
+        every cron) must NEVER write it. Missing/malformed/false →
+        PENDING.
+    """
+    details: dict[str, Any] = {
+        "db_path": str(db_path),
+        "marker_path": str(marker_path),
+        "min_samples": REGIME_B_MIN_SAMPLES,
+    }
+
+    settled = None
+    if db_path.is_file():
+        try:
+            import sqlite3
+
+            with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as conn:
+                (settled,) = conn.execute(
+                    "SELECT COUNT(*) FROM strategy_results "
+                    "WHERE strategy_id LIKE 'edge-sized-v2:%' "
+                    "AND execution_status = 'paper_settled'"
+                ).fetchone()
+        except sqlite3.Error as exc:  # unreadable ≠ missing ≠ PASS
+            details["db_error"] = str(exc)
+    else:
+        details["db_error"] = "trader.db not found"
+
+    if settled is None:
+        return _result(
+            PENDING,
+            (
+                "Regime B 样本库不可读——无法核实 edge-sized-v2 已结算样本数"
+                "（fail-closed：按未达标处理，#379）"
+            ),
+            reason="regime_b_db_unreadable",
+            **details,
+        )
+    details["settled_samples"] = settled
+    if settled < REGIME_B_MIN_SAMPLES:
+        return _result(
+            PENDING,
+            (
+                f"Regime B 样本未攒满：edge-sized-v2 已结算 {settled}"
+                f"/{REGIME_B_MIN_SAMPLES}——V1/V2 四 Gate 对照统一裁决"
+                "尚未到期（#379：时序门，B 未完 C 不得 ready）"
+            ),
+            reason="regime_b_samples_below_floor",
+            **details,
+        )
+
+    concluded = False
+    if marker_path.is_file():
+        try:
+            concluded = bool(
+                json.loads(marker_path.read_text(encoding="utf-8")).get(
+                    "concluded", False
+                )
+            )
+        except (json.JSONDecodeError, OSError) as exc:
+            details["marker_error"] = str(exc)
+    details["concluded"] = concluded
+    if not concluded:
+        return _result(
+            PENDING,
+            (
+                f"Regime B 样本已攒满（{settled}≥{REGIME_B_MIN_SAMPLES}）但"
+                f"用户统一终审标记缺失（{marker_path} 无 concluded=true）"
+                "——人工落盘终裁后此项才 PASS（#379）"
+            ),
+            reason="regime_b_ruling_marker_missing",
+            **details,
+        )
+    return _result(
+        PASS,
+        (
+            f"Regime B 时序门通过：样本 {settled}≥{REGIME_B_MIN_SAMPLES}"
+            " 且用户统一终审已落盘（#379）"
+        ),
+        **details,
+    )
+
+
 # -- runner ----------------------------------------------------------------
 
 
@@ -528,6 +643,8 @@ def build_checklist(
     runs_dir: Path,
     *,
     now: str | None = None,
+    db_path: Path | None = None,
+    regime_b_marker_path: Path | None = None,
 ) -> dict[str, Any]:
     from datetime import UTC, datetime
 
@@ -556,6 +673,9 @@ def build_checklist(
         checks["hash_preview_changed"] = _result(
             PENDING, "flag 已开——后续检查跳过（硬拒绝）", reason="skipped_flag_on"
         )
+        checks["regime_b_conclusion_done"] = _result(
+            PENDING, "flag 已开——后续检查跳过（硬拒绝）", reason="skipped_flag_on"
+        )
         ready = False
         exit_code = EXIT_FLAG_ALREADY_ON
     else:
@@ -568,6 +688,12 @@ def build_checklist(
             runs_dir, now=now
         )
         checks["hash_preview_changed"] = check_hash_preview(config_path)
+        checks["regime_b_conclusion_done"] = check_regime_b_conclusion(
+            db_path if db_path is not None else ROOT / "data" / "trader.db",
+            regime_b_marker_path
+            if regime_b_marker_path is not None
+            else ROOT / REGIME_B_MARKER_RELATIVE,
+        )
         statuses = [c["status"] for c in checks.values()]
         ready = all(s == PASS for s in statuses)
         exit_code = EXIT_READY if ready else EXIT_NOT_READY
@@ -619,13 +745,34 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--runs-dir", type=Path, default=ROOT / "runs")
     parser.add_argument(
+        "--db-path",
+        type=Path,
+        default=ROOT / "data" / "trader.db",
+        help="read-only path to trader.db for the #379 Regime B sample gate",
+    )
+    parser.add_argument(
+        "--regime-b-marker",
+        type=Path,
+        default=ROOT / REGIME_B_MARKER_RELATIVE,
+        help=(
+            "user-authored Regime B ruling marker "
+            "(data/regime-b-conclusion.json); never written by this script"
+        ),
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="print ONLY the structured checklist JSON",
     )
     args = parser.parse_args(argv)
 
-    checklist = build_checklist(args.config, args.registry_root, args.runs_dir)
+    checklist = build_checklist(
+        args.config,
+        args.registry_root,
+        args.runs_dir,
+        db_path=args.db_path,
+        regime_b_marker_path=args.regime_b_marker,
+    )
     if args.json:
         print(json.dumps(checklist, indent=2, sort_keys=True, ensure_ascii=False))
     else:
