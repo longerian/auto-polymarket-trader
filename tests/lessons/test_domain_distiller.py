@@ -91,6 +91,19 @@ def env(tmp_path, monkeypatch):
     conn.execute(
         "INSERT INTO markets VALUES (?, ?)", (MARKET, "Premier League")
     )
+    # #374: trader.db market_resolutions — the resolution-lookup
+    # input for the drop-reason split (read-only in the distiller).
+    conn.execute(
+        """
+        CREATE TABLE market_resolutions (
+            market_id TEXT PRIMARY KEY,
+            resolved_at TEXT,
+            winning_outcome TEXT,
+            source TEXT,
+            payload_json TEXT
+        )
+        """
+    )
     conn.commit()
     conn.close()
 
@@ -295,11 +308,91 @@ def test_evidence_market_mismatch_dropped(env, monkeypatch):
 
 
 def test_not_settled_dropped(env):
+    """#374 三类回归之一：真未结算（无 V2 样本、无 resolution）。"""
     (env["adir"] / "5555555.json").write_text(
         json.dumps(_attribution("5555555")), encoding="utf-8"
     )
     report = _run(env, lambda p: "{}")
     assert report["drop_reasons"].get("not_settled") == 1
+    assert not report["drop_reasons"].get("resolved_but_no_v2_sample")
+    assert "not_settled" in report["drop_reason_notes"]
+
+
+def test_resolved_but_no_v2_sample_dropped(env):
+    """#374 三类回归之二：trader.db 已结算但从未进 V2 管线。
+
+    复现 #374 现象：7 个 gamma 结算市场被误标 not_settled。有
+    resolution 行、无 V2 settled 样本 → 细分 reason + 报告文案。
+    """
+    conn = sqlite3.connect(env["trader_db"])
+    conn.execute(
+        "INSERT INTO market_resolutions VALUES "
+        "('4323343', '2026-09-20T21:00:00+00:00', 'away', 'gamma', '{}')"
+    )
+    conn.commit()
+    conn.close()
+    (env["adir"] / "4323343.json").write_text(
+        json.dumps(_attribution("4323343")), encoding="utf-8"
+    )
+    report = _run(env, lambda p: "{}")
+    assert report["drop_reasons"].get("resolved_but_no_v2_sample") == 1
+    assert not report["drop_reasons"].get("not_settled")
+    notes = report["drop_reason_notes"]
+    assert "never entered the V2 pipeline" in notes.get(
+        "resolved_but_no_v2_sample", ""
+    )
+
+
+def test_resolved_market_with_v2_sample_is_candidate(env, monkeypatch):
+    """#374 三类回归之三：已结算且有 V2 样本 → 正常候选，不 drop。"""
+    conn = sqlite3.connect(env["trader_db"])
+    conn.execute(
+        "INSERT INTO market_resolutions VALUES "
+        "(?, '2026-09-20T21:00:00+00:00', 'draw', 'gamma', '{}')",
+        (MARKET,),
+    )
+    conn.execute(
+        "INSERT INTO markets VALUES ('4323343', 'Premier League')"
+    )
+    conn.commit()
+    conn.close()
+    (env["adir"] / "4323343.json").write_text(
+        json.dumps(_attribution("4323343")), encoding="utf-8"
+    )
+    store = LedgerStore(env["ledgers"])
+    _record_settled(store, "4323343")
+    captured = _capture_case(env, monkeypatch)
+    _llm_ok.case = captured  # type: ignore[attr-defined]
+    report = _run(env, _llm_ok)
+    # MARKET + 4323343 both flow as candidates; neither settled check
+    # drop reason fires.
+    assert not report["drop_reasons"].get("not_settled")
+    assert not report["drop_reasons"].get("resolved_but_no_v2_sample")
+    assert report["attribution_files"] == 2
+
+
+def test_resolution_lookup_fail_closed_on_missing_table(env):
+    """#374 fail-closed：trader.db 无 market_resolutions 表 → 保持
+    not_settled，绝不凭不可读证据宣称已结算。"""
+    conn = sqlite3.connect(env["trader_db"])
+    conn.execute("DROP TABLE market_resolutions")
+    conn.commit()
+    conn.close()
+    (env["adir"] / "5555556.json").write_text(
+        json.dumps(_attribution("5555556")), encoding="utf-8"
+    )
+    report = _run(env, lambda p: "{}")
+    assert report["drop_reasons"].get("not_settled") == 1
+    assert not report["drop_reasons"].get("resolved_but_no_v2_sample")
+
+
+def test_permanent_drop_reasons_taxonomy():
+    """#373/#374 接口：永久性 drop reason 集合收敛于此。"""
+    from trader.lessons.domain_distiller import PERMANENT_DROP_REASONS
+
+    assert PERMANENT_DROP_REASONS == frozenset(
+        {"resolved_but_no_v2_sample", "league_outside_domain_or_unavailable"}
+    )
 
 
 def test_league_outside_domain_dropped(env):
