@@ -121,6 +121,7 @@ from trader.jobs import (
     SIDECAR_CHECKPOINT_SEQUENCE,
     DailyReviewSidecarOccurrence,
     DomainJob,
+    ErrorClassification,
     JobIdentity,
     JobStatus,
     JobSubjectType,
@@ -1368,7 +1369,10 @@ def _validate_occurrence_scene(
     both predecessor constructors; this boundary reruns the public
     pure identity constructor and then requires every nested scalar's
     exact class, so impostors reject before any policy, evidence
-    read, or append — exact-class
+    read, or append — and, symmetrically, the exact optional nested
+    parent ``ErrorClassification`` value with its constructor rerun,
+    so a reflectively malformed ``error_class``/``error_scope`` never
+    passes as durable terminal truth — exact-class
     constructor-valid checkpoint records and evidence, the complete
     ordered chain validation, and per-record checkpoint
     semantic-fingerprint and checkpoint-id recomputation through the
@@ -1395,6 +1399,7 @@ def _validate_occurrence_scene(
         DailyReviewSidecarOccurrence.__post_init__(occurrence)
         DomainJob.__post_init__(occurrence.parent_job)
         _require_exact_parent_identity(occurrence.parent_job.identity)
+        _require_exact_parent_error(occurrence.parent_job)
     except Exception:
         _corrupt_occurrence()
     try:
@@ -1474,6 +1479,34 @@ def _require_exact_parent_identity(identity: object) -> None:
         or type(identity.subject_id) is not str
         or type(identity.idempotency_key) is not str
     ):
+        _corrupt_occurrence()
+
+
+def _require_exact_parent_error(job: DomainJob) -> None:
+    """Require the exact optional nested parent error classification.
+
+    ``DomainJob.__post_init__`` checks the optional
+    ``error_classification`` only by object class, so a reflectively
+    malformed nested value — an ``error_class`` or ``error_scope``
+    that is no longer its real enum member, for example a plain
+    ``"not-an-error-enum"`` string — still passes the parent
+    constructor and every content comparison. This boundary requires
+    the exact public :class:`ErrorClassification` value whenever one
+    is present and reruns its public constructor — which holds both
+    fields to their real enum members — normalizing every failure to
+    the fixed occurrence-level corruption category. A genuinely
+    terminal parent carrying a well-formed classification stays valid
+    durable truth; only malformed nested error values reject.
+    """
+
+    error_classification = job.error_classification
+    if error_classification is None:
+        return
+    if type(error_classification) is not ErrorClassification:
+        _corrupt_occurrence()
+    try:
+        ErrorClassification.__post_init__(error_classification)
+    except Exception:
         _corrupt_occurrence()
 
 

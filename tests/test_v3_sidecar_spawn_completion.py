@@ -1264,6 +1264,127 @@ def test_equal_content_parent_identity_impostor_at_resolution_read_rejects(tmp_p
         assert state["reads"] == 2
 
 
+def _failed_parent_occurrence(scene):
+    """One strict occurrence whose parent genuinely failed.
+
+    Fails the parent through the real job repository transition — so
+    ``error_classification`` is genuine durable truth — and returns the
+    strict post-transition occurrence snapshot.
+    """
+
+    _fail(scene.store)
+    return scene.repository.get("occ-dr-1")
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        "error-class-impostor",
+        "error-scope-impostor",
+        "classification-duck",
+    ],
+)
+def test_nested_parent_error_impostors_reject_at_initial_replay_read(tmp_path, mutate):
+    with c4b1._attempt_scene(tmp_path, f"error-{mutate}.db") as scene:
+        inventory = _accepted_inventory(scene)
+        committed = _complete_spawn(_Port(scene.repository), _request(inventory))
+        assert committed.disposition is COMMITTED
+        occurrence = _failed_parent_occurrence(scene)
+        error_classification = occurrence.parent_job.error_classification
+        assert error_classification is not None
+        if mutate == "error-class-impostor":
+            object.__setattr__(error_classification, "error_class", "not-an-error-enum")
+        elif mutate == "error-scope-impostor":
+            object.__setattr__(error_classification, "error_scope", "not-an-error-enum")
+        else:
+            object.__setattr__(
+                occurrence.parent_job,
+                "error_classification",
+                SimpleNamespace(error_class="deterministic", error_scope="occurrence"),
+            )
+        port = _fixed_occurrence_port(scene.repository, occurrence)
+        with pytest.raises(SidecarOccurrenceCorruption) as excinfo:
+            _complete_spawn(port, _request(inventory))
+        assert excinfo.value.__cause__ is None
+        assert port.append_calls == 0
+        assert port.calls.count("get") == 1
+
+
+def test_nested_parent_error_impostor_rejects_at_final_confirmation(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "error-confirm.db") as scene:
+        inventory = _accepted_inventory(scene)
+        real_get = scene.repository.get
+        state = {"reads": 0}
+
+        def scripted_get(key):
+            state["reads"] += 1
+            if state["reads"] == 1:
+                return real_get(key)
+            occurrence = _failed_parent_occurrence(scene)
+            object.__setattr__(
+                occurrence.parent_job.error_classification,
+                "error_class",
+                "not-an-error-enum",
+            )
+            return occurrence
+
+        port = _Port(scene.repository, reads={"get": scripted_get})
+        with pytest.raises(SidecarOccurrenceCorruption):
+            _complete_spawn(port, _request(inventory))
+        assert port.append_calls == 1
+        assert state["reads"] == 2
+
+
+def test_nested_parent_error_impostor_rejects_at_resolution_read(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "error-resolve.db") as scene:
+        inventory = _accepted_inventory(scene)
+        real_get = scene.repository.get
+        state = {"reads": 0}
+
+        def scripted_get(key):
+            state["reads"] += 1
+            if state["reads"] == 1:
+                return real_get(key)
+            occurrence = _failed_parent_occurrence(scene)
+            object.__setattr__(
+                occurrence.parent_job.error_classification,
+                "error_scope",
+                "not-an-error-enum",
+            )
+            return occurrence
+
+        def reject_append(command: SidecarCheckpointCommand):
+            raise SidecarCheckpointRejection("injected rejection")
+
+        port = _Port(
+            scene.repository,
+            reads={"get": scripted_get},
+            append=reject_append,
+        )
+        with pytest.raises(SidecarOccurrenceCorruption):
+            _complete_spawn(port, _request(inventory))
+        assert port.append_calls == 1
+        assert state["reads"] == 2
+
+
+def test_valid_terminal_parent_error_classification_replays_committed(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "error-control.db") as scene:
+        inventory = _accepted_inventory(scene)
+        committed = _complete_spawn(_Port(scene.repository), _request(inventory))
+        assert committed.disposition is COMMITTED
+        # The same genuinely failed parent with its well-formed
+        # classification stays valid durable truth: the exact replay
+        # commits through the injected strict snapshot.
+        occurrence = _failed_parent_occurrence(scene)
+        assert occurrence.parent_job.error_classification is not None
+        port = _fixed_occurrence_port(scene.repository, occurrence)
+        result = _complete_spawn(port, _request(inventory))
+        assert result.disposition is COMMITTED
+        assert result.checkpoint == committed.checkpoint
+        assert port.append_calls == 0
+        assert port.calls.count("get") == 2
+
+
 # -- 5. prefix matrix ----------------------------------------------------------------
 
 
