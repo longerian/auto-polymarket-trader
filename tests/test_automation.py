@@ -1,5 +1,6 @@
 import json
 from decimal import Decimal
+from types import SimpleNamespace
 import builtins
 import threading
 from datetime import UTC, datetime, timedelta
@@ -1957,6 +1958,22 @@ def test_issue63_r3_legacy_expired_lease_fused_row_not_reclaimed_same_tick(
     assert finding["competition"] == "kor"
 
 
+def _hermetic_live():
+    """#377: hermetic live-gateway builder.
+
+    The harnesses below patch ``cli.AutoExecutionService`` with fakes, but
+    ``app.daily_auto_execute`` still evaluates ``self._approval_service()``
+    which builds an ``ExecutionService(..., app.live)`` — evaluating the
+    ``live`` property calls the REAL ``build_live_gateway_from_env()`` and
+    derives CLOB credentials over the network. On a CI runner without
+    outbound access to Polymarket that raises
+    ``CredentialInitializationError``. A trivial object keeps these
+    automation-contract tests network-free; the faked execution services
+    never touch it.
+    """
+    return SimpleNamespace()
+
+
 def test_issue63_r3_auto_execute_clean_terminal_stops_session(
     tmp_path, monkeypatch
 ):
@@ -2037,6 +2054,7 @@ def test_issue63_r3_auto_execute_clean_terminal_stops_session(
         db_path=tmp_path / "trader.db",
         operations_builder=lambda a, hours: service,
         wall_clock=lambda: scheduled_for,
+        live_builder=_hermetic_live,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True
@@ -2712,6 +2730,7 @@ def test_i127_p03_presubmission_failure_returns_to_durable_t2_retry(
         db_path=tmp_path / "trader.db",
         operations_builder=lambda a, hours: service,
         wall_clock=lambda: scheduled_for,
+        live_builder=_hermetic_live,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True
@@ -2883,6 +2902,7 @@ def _i127_r3_drive_to_approval(tmp_path, monkeypatch, auto_execute=True):
         db_path=tmp_path / "trader.db",
         operations_builder=lambda a, hours: service,
         wall_clock=lambda: scheduled_for,
+        live_builder=_hermetic_live,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True

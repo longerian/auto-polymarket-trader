@@ -86,25 +86,26 @@ def test_app_config_without_section_is_disabled() -> None:
     assert config.k3_specialists.enabled is False
 
 
-def test_repo_config_matches_i90_step3_evolution_review_rollout() -> None:
-    """Regression guard for Issue #90 Step 3 rollout (supersedes the Step 2
+def test_repo_config_matches_i90_step4_t2_escalation_rollout() -> None:
+    """Regression guard for Issue #90 Step 4 rollout (supersedes the Step 3
     guard test, following the PR #91 activation-contract precedent).
     Repo config.toml now has enabled=true + evolution_review=true
-    (Step 3 activated 2026-09-20, commit 517ccd5; Step 2 hindsight_attribution
-    was activated 2026-09-15, commit 89bcb97);
-    remaining phase flags (t2_escalation, cross_model_judge) stay OFF.
+    (Step 3 activated 2026-09-20, commit 517ccd5) and t2_escalation=true
+    (Step 4 activated 2026-10-06: GLM default + ambiguous-case escalation
+    to K3 + deadline gate; tracked via #90 review cadence);
+    the remaining phase flag (cross_model_judge) stays OFF.
     Schema default (K3SpecialistsConfig()) and missing-section config still
     default to OFF via separate tests (test_k3_specialists_flag_defaults_to_disabled,
     test_app_config_without_section_is_disabled).
     """
     config = load_config(PROJECT_ROOT / "config.toml")
-    # Step 3: T-24 + Hindsight Attribution + Evolution Review enabled
+    # Steps 1-4: T-24 + Hindsight Attribution + Evolution Review + T2 escalation
     assert config.k3_specialists.enabled is True
     assert config.k3_specialists.t24_research is True
     assert config.k3_specialists.hindsight_attribution is True
     assert config.k3_specialists.evolution_review is True
+    assert config.k3_specialists.t2_escalation is True
     # Remaining rollout flags OFF (guarded by Issue #90)
-    assert config.k3_specialists.t2_escalation is False
     assert config.k3_specialists.cross_model_judge is False
 
 
