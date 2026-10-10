@@ -294,3 +294,26 @@ in another independently minted scene, so even its unmodified control is foreign
 Use this SAME scene/request's real committed record, prove its unmodified control
 passes, then substitute one field at a time. A test that rejects an already
 foreign control is not evidence that the selected mutation is detected.
+
+## Codex independent review R2 — one residual nested-value correction
+
+Re-review of `1f8e789d5dda1a223dd295f92c108d058571d714` confirms the
+original R1 reproductions and exact-command/head-5 race are corrected. The race
+now returns current-state-changed with two occurrence reads and one append.
+One residual instance of R1's complete nested-parent contract remains blocking:
+
+After genuine completion, fail the parent through the real job repository, then
+take its strict occurrence snapshot and mutate ONLY
+`parent_job.error_classification.error_class` to `"not-an-error-enum"`. An injected
+port returning that snapshot still obtains COMMITTED on exact replay.
+`DomainJob.__post_init__` checks the ErrorClassification object's class but does
+not rerun its constructor, so the new validator still admits malformed nested
+durable truth. Require the exact optional public `ErrorClassification` value and
+rerun its public constructor inside occurrence-corruption normalization; both
+error_class and error_scope must remain their real enum values. Keep valid
+terminal-parent replay working. Add same-scene regressions for initial,
+confirmation and resolution reads with malformed nested error values and a
+passing valid terminal control. No predecessor change or new authority is needed.
+
+Codex review remains CHANGES REQUIRED until this narrow residual is corrected
+by the same Claude session and independently rechecked.
