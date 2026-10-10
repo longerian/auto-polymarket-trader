@@ -78,6 +78,8 @@ from trader.jobs import (
 )
 from trader.persistence import CandidateStore
 from trader.persistence.errors import (
+    JobEventCorruption,
+    JobSnapshotCorruption,
     SidecarCheckpointConflict,
     SidecarCheckpointCorruption,
     SidecarCheckpointRejection,
@@ -1063,12 +1065,26 @@ _READ_CATEGORY_TEXTS = {
         "the spawn completion occurrence read decoded a corrupt "
         "checkpoint chain; no spawn completion outcome is decided"
     ),
+    JobSnapshotCorruption: (
+        "the spawn completion occurrence read decoded a corrupt parent "
+        "job snapshot; no spawn completion outcome is decided"
+    ),
+    JobEventCorruption: (
+        "the spawn completion occurrence read decoded a corrupt parent "
+        "job event chain; no spawn completion outcome is decided"
+    ),
 }
 
 
 @pytest.mark.parametrize(
     "error_class",
-    [SidecarStoreError, SidecarOccurrenceCorruption, SidecarCheckpointCorruption],
+    [
+        SidecarStoreError,
+        SidecarOccurrenceCorruption,
+        SidecarCheckpointCorruption,
+        JobSnapshotCorruption,
+        JobEventCorruption,
+    ],
 )
 def test_known_read_failures_keep_exact_categories_at_initial_read(
     tmp_path, error_class
@@ -1093,7 +1109,13 @@ def test_known_read_failures_keep_exact_categories_at_initial_read(
 
 @pytest.mark.parametrize(
     "error_class",
-    [SidecarStoreError, SidecarOccurrenceCorruption, SidecarCheckpointCorruption],
+    [
+        SidecarStoreError,
+        SidecarOccurrenceCorruption,
+        SidecarCheckpointCorruption,
+        JobSnapshotCorruption,
+        JobEventCorruption,
+    ],
 )
 def test_known_read_failures_keep_exact_categories_at_resolution_read(
     tmp_path, error_class
@@ -1141,6 +1163,94 @@ def test_unexpected_read_errors_remain_the_fixed_application_rejection(tmp_path)
         assert "SENTINEL" not in str(excinfo.value)
         assert excinfo.value.__cause__ is None
         assert port.append_calls == 0
+
+
+@pytest.mark.parametrize(
+    "statements, error_class, fixed_text",
+    [
+        (
+            ("UPDATE jobs SET input_hash = 'zz' WHERE job_id = 'job-dr-1'",),
+            JobSnapshotCorruption,
+            "the spawn completion occurrence read decoded a corrupt "
+            "parent job snapshot; no spawn completion outcome is "
+            "decided",
+        ),
+        (
+            (
+                "UPDATE job_transition_events SET result_json = '{' "
+                "WHERE id = (SELECT MIN(id) FROM job_transition_events)",
+            ),
+            JobEventCorruption,
+            "the spawn completion occurrence read decoded a corrupt "
+            "parent job event chain; no spawn completion outcome is "
+            "decided",
+        ),
+    ],
+)
+def test_genuine_parent_corruption_keeps_category_at_initial_read(
+    tmp_path, statements, error_class, fixed_text
+):
+    name = f"parent-read-{error_class.__name__}.db"
+    with c4b1._attempt_scene(tmp_path, name) as scene:
+        inventory = _accepted_inventory(scene)
+        scene.store.close()
+        _mutate(tmp_path / name, *statements)
+        clean = CandidateStore.open(tmp_path / name)
+        try:
+            port = _Port(clean.sidecar_repository())
+            with pytest.raises(error_class) as excinfo:
+                _complete_spawn(port, _request(inventory))
+            assert str(excinfo.value) == fixed_text
+            assert excinfo.value.__cause__ is None
+            assert excinfo.value.__suppress_context__
+            assert port.append_calls == 0
+            assert port.calls.count("get") == 1
+        finally:
+            clean.close()
+
+
+@pytest.mark.parametrize(
+    "statements, error_class, fixed_text",
+    [
+        (
+            ("UPDATE jobs SET input_hash = 'zz' WHERE job_id = 'job-dr-1'",),
+            JobSnapshotCorruption,
+            "the spawn completion append decoded a corrupt parent job "
+            "snapshot; no committed result is returned",
+        ),
+        (
+            (
+                "UPDATE job_transition_events SET result_json = '{' "
+                "WHERE id = (SELECT MIN(id) FROM job_transition_events)",
+            ),
+            JobEventCorruption,
+            "the spawn completion append decoded a corrupt parent job "
+            "event chain; no committed result is returned",
+        ),
+    ],
+)
+def test_genuine_parent_corruption_keeps_category_at_append(
+    tmp_path, statements, error_class, fixed_text
+):
+    name = f"parent-append-{error_class.__name__}.db"
+    with c4b1._attempt_scene(tmp_path, name) as scene:
+        inventory = _accepted_inventory(scene)
+        path = tmp_path / name
+
+        def corrupt_parent_before_append() -> None:
+            _mutate(path, *statements)
+
+        port = _Port(scene.repository, before_append=corrupt_parent_before_append)
+        with pytest.raises(error_class) as excinfo:
+            _complete_spawn(port, _request(inventory))
+        assert str(excinfo.value) == fixed_text
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__suppress_context__
+        # Durable parent corruption is never commit-uncertainty
+        # evidence: exactly the initial read and the one append, with
+        # no resolution read and no retry.
+        assert port.calls.count("get") == 1
+        assert port.append_calls == 1
 
 
 def test_malformed_returned_occurrence_structures_are_typed_corruption(tmp_path):
@@ -1918,7 +2028,13 @@ def test_absent_final_confirmation_is_commit_unknown(tmp_path):
 
 @pytest.mark.parametrize(
     "error_class",
-    [SidecarStoreError, SidecarOccurrenceCorruption, SidecarCheckpointCorruption],
+    [
+        SidecarStoreError,
+        SidecarOccurrenceCorruption,
+        SidecarCheckpointCorruption,
+        JobSnapshotCorruption,
+        JobEventCorruption,
+    ],
 )
 def test_unavailable_or_corrupt_final_confirmation_keeps_categories(
     tmp_path, error_class

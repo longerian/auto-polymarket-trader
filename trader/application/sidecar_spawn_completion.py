@@ -76,7 +76,10 @@ full prefix prove ``committed``, every other successful unknown-path
 read raises the fixed ``SidecarSpawnCompletionCommitUnknown``, and a
 failed or corrupt read keeps its exact distinct typed persistence
 category — unavailable versus corrupt occurrence versus corrupt
-checkpoint chain, at the initial read, the resolution read, and the
+checkpoint chain versus the corrupt parent truths the unchanged real
+reader propagates (``JobSnapshotCorruption``/``JobEventCorruption``,
+durable corruption never relabeled as unexpected failure or commit
+uncertainty), at the initial read, the resolution read, and the
 append alike — re-raised with fresh fixed messages and suppressed
 chaining, while unexpected source errors remain the one fixed
 application rejection. A malformed port-returned occurrence structure
@@ -134,6 +137,8 @@ from trader.jobs import (
 )
 from trader.jobs.daily_review_sidecar import SIDECAR_IDENTIFIER_MAX_LENGTH
 from trader.persistence.errors import (
+    JobEventCorruption,
+    JobSnapshotCorruption,
     SidecarCheckpointConflict,
     SidecarCheckpointCorruption,
     SidecarCheckpointRejection,
@@ -220,6 +225,16 @@ _READ_CHECKPOINT_CORRUPT_TEXT = (
     "chain; no spawn completion outcome is decided"
 )
 
+_READ_PARENT_SNAPSHOT_CORRUPT_TEXT = (
+    "the spawn completion occurrence read decoded a corrupt parent job "
+    "snapshot; no spawn completion outcome is decided"
+)
+
+_READ_PARENT_EVENT_CORRUPT_TEXT = (
+    "the spawn completion occurrence read decoded a corrupt parent job "
+    "event chain; no spawn completion outcome is decided"
+)
+
 _SCENE_OCCURRENCE_CORRUPT_TEXT = (
     "the port-returned occurrence scene is malformed; no spawn "
     "completion can be decided"
@@ -253,6 +268,16 @@ _APPEND_OCCURRENCE_CORRUPT_TEXT = (
 _APPEND_CHECKPOINT_CORRUPT_TEXT = (
     "the spawn completion append decoded a corrupt checkpoint chain; "
     "no committed result is returned"
+)
+
+_APPEND_PARENT_SNAPSHOT_CORRUPT_TEXT = (
+    "the spawn completion append decoded a corrupt parent job "
+    "snapshot; no committed result is returned"
+)
+
+_APPEND_PARENT_EVENT_CORRUPT_TEXT = (
+    "the spawn completion append decoded a corrupt parent job event "
+    "chain; no committed result is returned"
 )
 
 _NOT_GENUINE_REQUEST_TEXT = (
@@ -828,6 +853,15 @@ class SidecarSpawnCompletionService:
             # exact category; neither is ever relabeled as the other
             # or as an unknown commit outcome.
             raise SidecarCheckpointCorruption(_APPEND_CHECKPOINT_CORRUPT_TEXT) from None
+        except JobSnapshotCorruption:
+            # The two parent-truth corruption classes the unchanged
+            # locked reader propagates are durable corruption too —
+            # the transaction rolled back — so they keep their exact
+            # categories with no resolution read and are never treated
+            # as unexpected failures or commit-uncertainty evidence.
+            raise JobSnapshotCorruption(_APPEND_PARENT_SNAPSHOT_CORRUPT_TEXT) from None
+        except JobEventCorruption:
+            raise JobEventCorruption(_APPEND_PARENT_EVENT_CORRUPT_TEXT) from None
         except SidecarStoreError:
             # The typed unknown store outcome resolves through exactly
             # one strict read.
@@ -846,9 +880,13 @@ class SidecarSpawnCompletionService:
     ) -> DailyReviewSidecarOccurrence | None:
         """Run the one strict occurrence read; fail closed by category.
 
-        The three known persistence failure classes of this read keep
+        The five known persistence failure classes of this read keep
         their exact distinct categories — unavailable versus corrupt
-        occurrence versus corrupt checkpoint chain — each re-raised
+        occurrence versus corrupt checkpoint chain versus the two
+        corrupt parent truths the unchanged real reader propagates
+        (``JobSnapshotCorruption``/``JobEventCorruption``, which do not
+        inherit the sidecar corruption classes and are durable
+        corruption, not unexpected runtime failures) — each re-raised
         with this module's own fresh fixed message and suppressed
         chaining, so no hostile source text travels while the category
         stays provable. Every unexpected source error remains the one
@@ -863,6 +901,10 @@ class SidecarSpawnCompletionService:
             raise SidecarOccurrenceCorruption(_READ_OCCURRENCE_CORRUPT_TEXT) from None
         except SidecarCheckpointCorruption:
             raise SidecarCheckpointCorruption(_READ_CHECKPOINT_CORRUPT_TEXT) from None
+        except JobSnapshotCorruption:
+            raise JobSnapshotCorruption(_READ_PARENT_SNAPSHOT_CORRUPT_TEXT) from None
+        except JobEventCorruption:
+            raise JobEventCorruption(_READ_PARENT_EVENT_CORRUPT_TEXT) from None
         except SidecarStoreError:
             raise SidecarStoreError(_READ_UNAVAILABLE_TEXT) from None
         except Exception:
