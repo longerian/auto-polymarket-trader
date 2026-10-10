@@ -317,3 +317,15 @@ passing valid terminal control. No predecessor change or new authority is needed
 
 Codex review remains CHANGES REQUIRED until this narrow residual is corrected
 by the same Claude session and independently rechecked.
+
+R2 category audit addendum: the unchanged real occurrence reader also propagates
+`JobSnapshotCorruption` and `JobEventCorruption` from `_prove_job_row`; they do
+not inherit the sidecar corruption classes. An isolated real-store probe with
+an invalid parent `jobs.input_hash` produces JobSnapshotCorruption directly but
+is still relabeled SidecarSpawnCompletionRejection by c4c2. Preserve these two
+known parent corruption categories with fresh fixed messages at own occurrence
+reads and append, including resolution/final confirmation. They are durable
+corruption, not unexpected runtime failures or commit-uncertainty evidence.
+Use explicit known classes, not arbitrary exception subclass reconstruction.
+Add genuine parent-corruption coverage and per-class error/read-count checks;
+this finishes R1's existing category contract without changing predecessor code.
