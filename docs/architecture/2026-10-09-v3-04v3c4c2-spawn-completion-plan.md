@@ -1,6 +1,6 @@
 # V3-04V3c4c2 current-parent-fenced SPAWN completion
 
-Status: **FROZEN PLAN — awaiting Claude Code implementation and Codex review**
+Status: **FROZEN PLAN — implemented; Codex independent review PASS**
 Date: 2026-10-09
 Parent / semantic ledger: #143 / #181
 Base and sole merge target: `v3`, `af99334ababb5a52740d21ac9ee00d70cb4f63af` (#372)
@@ -329,3 +329,46 @@ corruption, not unexpected runtime failures or commit-uncertainty evidence.
 Use explicit known classes, not arbitrary exception subclass reconstruction.
 Add genuine parent-corruption coverage and per-class error/read-count checks;
 this finishes R1's existing category contract without changing predecessor code.
+
+## Codex final independent review — PASS (2026-10-10)
+
+Codex independently reviewed exact implementation head
+`528f6700c3c1b549666bb2cef610c47f6405a49b` and records **PASS**.
+Claude Code used the operator-configured model in the same session for the
+initial implementation and every correction. The implementer did not self-approve.
+Implementation commits: `5a9daf3`, `826a1c8`, `1f8e789`, `ff9ee08`, `528f670`.
+
+All R1/R2 findings and both audit addenda are closed. Independent probes confirm
+that known read/append corruption categories remain distinct and secret-safe;
+malformed nested parent identity/error values reject; only the original genuine
+committed result passes its authority handoff; and an exact rival completion
+followed by sequence 5 cannot return historical success. Normal append and
+initial replay require the final strict head-4 observation and complete record
+equality; failure resolution still performs only its one read. Each invocation
+has at most two occurrence reads and one append, with no retry. Genuine valid
+terminal-parent replay still succeeds and rejected/empty inventory still blocks.
+
+Independent validation:
+
+- Final-head focused/adversarial suite: **117 passed**.
+- Final-head separate review probes reproducing R1/R2/race findings: **12 PASS**.
+- Final-head all V3 suites: **4881 passed, 10 skipped**.
+- Final-head Windows-compatible characterization: **15 passed**.
+- Final-head actual Agent fixture smoke: **5/5 PASS**, fixture evidence only.
+- Changed-Python Ruff, compile, diff check and file/import/API boundary review:
+  PASS. Predecessor digest guards PASS; no predecessor source/schema changes.
+- Windows-executable full review run (started on `1f8e789`, before the R2
+  corrections): **7319 passed, 15 skipped, 18 failed**; four known POSIX-only
+  collection modules excluded. Every one of the 18 failed test ids was then
+  independently reproduced on an isolated Git archive of the exact `af99334`
+  baseline under the same host settings. These are existing Windows path,
+  newline/hash, locale, temporary-path or fcntl limitations, not a green Windows
+  full-suite claim. Final-head focused and all-V3 runs above validate R2.
+
+Reviewed final source blobs: application
+`f8817cfe41979a1aac5234d2bdbe0ee4454b94a8`, focused tests
+`e0919c8a574a4a4d334520efbb3e8a4ca458483c`.
+This review-record change is documentation only. Final PR-head Linux
+`focused-tests`, `v3-characterization` and `full-suite` must all pass before
+merge to v3; no production/V2/trading, child-job/output, #260 or #229 authority
+is included in this PASS.
