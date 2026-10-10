@@ -1,5 +1,6 @@
 import json
 from decimal import Decimal
+from types import SimpleNamespace
 import builtins
 import threading
 from datetime import UTC, datetime, timedelta
@@ -1957,15 +1958,28 @@ def test_issue63_r3_legacy_expired_lease_fused_row_not_reclaimed_same_tick(
     assert finding["competition"] == "kor"
 
 
+def _hermetic_live():
+    """#377: hermetic live-gateway builder.
+
+    The harnesses below patch ``cli.AutoExecutionService`` with fakes, but
+    ``app.daily_auto_execute`` still evaluates ``self._approval_service()``
+    which builds an ``ExecutionService(..., app.live)`` — evaluating the
+    ``live`` property calls the REAL ``build_live_gateway_from_env()`` and
+    derives CLOB credentials over the network. On a CI runner without
+    outbound access to Polymarket that raises
+    ``CredentialInitializationError``. A trivial object keeps these
+    automation-contract tests network-free; the faked execution services
+    never touch it.
+    """
+    return SimpleNamespace()
+
+
 def test_issue63_r3_auto_execute_clean_terminal_stops_session(
     tmp_path, monkeypatch
 ):
-    # Hermetic (issue #87): the auto-execute path builds the live
-    # gateway eagerly; inject FAKE credentials so this test never
-    # depends on a real environment (same pattern as test_polymarket_live).
-    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)  # valid-hex fake key
-    monkeypatch.setenv("POLYMARKET_FUNDER_ADDRESS", "0x0000000000000000000000000000000000000001")
-    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
+    # Hermetic (issue #87, superseded by #377): the live gateway is
+    # injected via live_builder=_hermetic_live below; no credentials
+    # are read and no network is touched.
     """R2 review P1-1: in a REAL auto-enabled flow with a sibling
     pending, after a clean auto execution (submitted + synchronized) the
     current occurrence's output must STOP the session —
@@ -2037,6 +2051,7 @@ def test_issue63_r3_auto_execute_clean_terminal_stops_session(
         db_path=tmp_path / "trader.db",
         operations_builder=lambda a, hours: service,
         wall_clock=lambda: scheduled_for,
+        live_builder=_hermetic_live,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True
@@ -2654,14 +2669,9 @@ def test_i127_p03_presubmission_failure_returns_to_durable_t2_retry(
     from trader.execution import PreSubmissionFailure
     from trader.models import ExecutionMode
 
-    # Hermetic (issue #87): the auto-execute path builds the live gateway
-    # eagerly; inject FAKE credentials (same pattern as the #63 test).
-    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)
-    monkeypatch.setenv(
-        "POLYMARKET_FUNDER_ADDRESS",
-        "0x0000000000000000000000000000000000000001",
-    )
-    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
+    # Hermetic (#377): live_builder=_hermetic_live below removes any
+    # credential/network dependency; the fake env keys from #87 are
+    # no longer needed.
 
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()
@@ -2712,6 +2722,7 @@ def test_i127_p03_presubmission_failure_returns_to_durable_t2_retry(
         db_path=tmp_path / "trader.db",
         operations_builder=lambda a, hours: service,
         wall_clock=lambda: scheduled_for,
+        live_builder=_hermetic_live,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True
@@ -2832,13 +2843,6 @@ def _i127_r3_drive_to_approval(tmp_path, monkeypatch, auto_execute=True):
     from trader.cli import CodexTraderApp
     from trader.models import ExecutionMode
 
-    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)
-    monkeypatch.setenv(
-        "POLYMARKET_FUNDER_ADDRESS",
-        "0x0000000000000000000000000000000000000001",
-    )
-    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
-
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()
     operations = OperationsStorage(storage)
@@ -2883,6 +2887,7 @@ def _i127_r3_drive_to_approval(tmp_path, monkeypatch, auto_execute=True):
         db_path=tmp_path / "trader.db",
         operations_builder=lambda a, hours: service,
         wall_clock=lambda: scheduled_for,
+        live_builder=_hermetic_live,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True

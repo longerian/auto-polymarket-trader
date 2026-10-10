@@ -206,14 +206,25 @@ def candidate_lifecycle(
     strategy_key: str,
     version: str,
 ) -> str | None:
-    """Look up a strategy definition's lifecycle in the DB (None if absent)."""
+    """Look up a strategy definition's lifecycle in the DB (None if absent).
+
+    #377: absent includes the schema-level case — a DB (typically a
+    tmp/fixture database) without the ``strategy_definitions`` table
+    simply has no definitions, so fail-open to None instead of raising
+    ``OperationalError``. Callers treat None as "no candidate".
+    """
     conn = sqlite3.connect(db_path)
     try:
-        row = conn.execute(
-            "SELECT lifecycle FROM strategy_definitions"
-            " WHERE strategy_key = ? AND version = ?",
-            (strategy_key, version),
-        ).fetchone()
+        try:
+            row = conn.execute(
+                "SELECT lifecycle FROM strategy_definitions"
+                " WHERE strategy_key = ? AND version = ?",
+                (strategy_key, version),
+            ).fetchone()
+        except sqlite3.OperationalError as exc:
+            if "no such table: strategy_definitions" not in str(exc):
+                raise
+            return None
         return str(row[0]) if row is not None else None
     finally:
         conn.close()
