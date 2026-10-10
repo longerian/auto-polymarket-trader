@@ -565,17 +565,19 @@ def check_regime_b_conclusion(
 
     settled = None
     if db_path.is_file():
-        try:
-            import sqlite3
+        import sqlite3
 
-            with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as conn:
-                (settled,) = conn.execute(
-                    "SELECT COUNT(*) FROM strategy_results "
-                    "WHERE strategy_id LIKE 'edge-sized-v2:%' "
-                    "AND execution_status = 'paper_settled'"
-                ).fetchone()
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        try:
+            (settled,) = conn.execute(
+                "SELECT COUNT(*) FROM strategy_results "
+                "WHERE strategy_id LIKE 'edge-sized-v2:%' "
+                "AND execution_status = 'paper_settled'"
+            ).fetchone()
         except sqlite3.Error as exc:  # unreadable ≠ missing ≠ PASS
             details["db_error"] = str(exc)
+        finally:
+            conn.close()
     else:
         details["db_error"] = "trader.db not found"
 
@@ -605,13 +607,18 @@ def check_regime_b_conclusion(
     concluded = False
     if marker_path.is_file():
         try:
-            concluded = bool(
-                json.loads(marker_path.read_text(encoding="utf-8")).get(
-                    "concluded", False
-                )
-            )
+            payload = json.loads(marker_path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError) as exc:
             details["marker_error"] = str(exc)
+        else:
+            # R1-P1: 严格类型门——裸标量（非 dict）是手写 marker 的常见
+            # 手误；宽松真值会把 "false"/"yes"/1 当 True，绕过人工终审。
+            if not isinstance(payload, dict):
+                details["marker_error"] = (
+                    f"marker 不是 JSON object（得到 {type(payload).__name__}）"
+                )
+            else:
+                concluded = payload.get("concluded") is True
     details["concluded"] = concluded
     if not concluded:
         return _result(

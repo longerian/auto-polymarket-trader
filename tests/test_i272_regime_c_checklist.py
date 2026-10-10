@@ -428,6 +428,85 @@ def test_regime_b_db_missing_is_pending_not_crash(tmp_path: Path) -> None:
     assert regime_b["details"]["reason"] == "regime_b_db_unreadable"
 
 
+def test_regime_b_db_table_missing_is_pending_not_crash(tmp_path: Path) -> None:
+    """R1-P2: DB file EXISTS but strategy_results table is absent
+    (OperationalError) → fail-closed PENDING, never crash."""
+    import sqlite3
+
+    db_path = tmp_path / "trader-empty.db"
+    with sqlite3.connect(db_path) as conn:
+        conn.execute("CREATE TABLE unrelated (id INTEGER)")
+    checklist = build_checklist(
+        _config_off(tmp_path),
+        tmp_path / "registry",
+        tmp_path / "runs",
+        db_path=db_path,
+        regime_b_marker_path=tmp_path / "regime-b-conclusion.json",
+    )
+    regime_b = checklist["checks"]["regime_b_conclusion_done"]
+    assert regime_b["status"] == "PENDING"
+    assert regime_b["details"]["reason"] == "regime_b_db_unreadable"
+    assert "db_error" in regime_b["details"]
+
+
+def test_regime_b_marker_corrupt_json_is_pending_not_crash(tmp_path: Path) -> None:
+    """R1-P2: corrupt marker JSON → PENDING with marker_error,
+    never crash ( AttributeError-free by design )."""
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)
+    db_path, marker_path = _regime_b_state(tmp_path)
+    marker_path.write_text('{"concluded": tru', encoding="utf-8")  # corrupt
+    checklist = build_checklist(
+        _config_off(tmp_path),
+        registry_root,
+        runs_dir,
+        now=NOW,
+        db_path=db_path,
+        regime_b_marker_path=marker_path,
+    )
+    regime_b = checklist["checks"]["regime_b_conclusion_done"]
+    assert regime_b["status"] == "PENDING"
+    assert regime_b["details"]["reason"] == "regime_b_ruling_marker_missing"
+    assert "marker_error" in regime_b["details"]
+    assert checklist["promotion_ready"] is False
+
+
+def test_regime_b_marker_scalar_and_loose_values_never_pass(tmp_path: Path) -> None:
+    """R1-P1: bare-scalar marker ("true", [true], 123) must not
+    crash; loose concluded values ("false"/"yes"/1) must NOT flip
+    the gate to PASS — strict ``is True`` semantics."""
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)
+    db_path, _ = _regime_b_state(tmp_path, concluded=None)
+    marker_path = tmp_path / "regime-b-conclusion.json"
+    for bad_payload in (
+        '"true"',
+        "[true]",
+        "123",
+        '{"concluded": "true"}',
+        '{"concluded": "false"}',
+        '{"concluded": "yes"}',
+        '{"concluded": 1}',
+    ):
+        marker_path.write_text(bad_payload, encoding="utf-8")
+        checklist = build_checklist(
+            _config_off(tmp_path),
+            registry_root,
+            runs_dir,
+            now=NOW,
+            db_path=db_path,
+            regime_b_marker_path=marker_path,
+        )
+        regime_b = checklist["checks"]["regime_b_conclusion_done"]
+        assert regime_b["status"] == "PENDING", bad_payload
+        assert regime_b["details"]["concluded"] is False, bad_payload
+        assert checklist["promotion_ready"] is False, bad_payload
+
+
 def test_no_ledger_records_is_pending_not_fail(tmp_path: Path) -> None:
     registry_root = tmp_path / "registry"
     _registry(registry_root)
