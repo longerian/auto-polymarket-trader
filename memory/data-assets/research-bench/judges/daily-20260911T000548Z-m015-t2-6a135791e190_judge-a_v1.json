@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m015-t2-6a135791e190",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:01b8d5e9f4d5920db2e1b462d00dd2e49845cfa18e3bda2164da6bf872b4784d",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-fox-sports-player-news-citing-coach-presser",
+    "evidence-1-sports-mole-preview-citing-coach-thioune",
+    "evidence-3-fox-sports-recent-results",
+    "evidence-4-the-football-faithful-odds-recorded-2026-09-10-20-23-utc"
+  ],
+  "rationale": "评审基于材料本身的质量与一致性：(1) 证据时效性强——两条核心伤停信息均为 9/11-9/12（T-2 契约内）直接引用两队主帅发布会，属一手转述而非推测；(2) 交叉验证充分——不莱梅缺阵名单与 wettbasis/365Scores 多源一致，赔率快照与 Polymarket 定价对齐（主胜 0.46-0.47 vs 隐含 47-49%），无市场偏离信号；(3) 推理平衡——材料不仅罗列利好主队的证据（伤停不对称、近5主场 H2H 3胜1平1负），还诚实纳入反向证据（不莱梅 3-1 胜莱比锡、科隆 1-4 负斯图加特、近25次交锋10平），并将置信度恰当定为 medium 而非高估；(4) limitations 部分明确标注首发未官方确认等残余不确定性，未发现过度声明或信息泄漏。evidence-2（H2H 历史）真实性可靠但对结论权重较低，未列入 material。综合判断：证据链完整、来源可靠、推理与置信度设定相称，无否决理由，判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2ae960b2-b328-45a5-9c7a-79a52e76e894",
+    "run_id": "2ae960b2-b328-45a5-9c7a-79a52e76e894",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260911T000548Z-m017-t2-002cc000816b",
+  "judge_id": "judge-b",
+  "label": "Clear",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-as-diario-as",
+    "evidence-1-yahoo-sports-playmakerstats",
+    "evidence-2-el-correo",
+    "evidence-3-todoalicante-elche",
+    "evidence-4-fotmob-opta"
+  ],
+  "rationale": "研究质量高、推理充分。核心论据（Athletic 两连胜零封、3-0 胜 Atlético；Elche 倒数第二、4轮丢12球、3连败）由多个独立来源交叉验证：AS（西班牙大报）、Yahoo/Playmakerstats，数据一致无矛盾。T-2 时点证据更新及时且权威：El Correo（毕尔巴鄂本地跟队媒体）确认官方23人名单主力齐整，TodoAlicante（Elche 本地媒体）提供对手侧伤停信息，FotMob/Opta 覆盖预计首发，两侧本地媒体互相印证伤停名单。排序（home > draw > away）与 confidence=high 有充分证据支撑，且与市场方向一致，无过度自信嫌疑。contrary_case 与 limitations 有实质性内容（Elche 场场进球、Fer Niño 状态、Athletic 中卫深度受损），说明非单边确认偏差。天气证据（evidence-5）核实但非决策关键，不计入 material。无 missing-signal 登记表命中已说明。唯一轻微保留：全部证据 supports=home，缺少独立支持 draw/away 排序的直接证据，但 contrary_case 部分弥补了这一点。整体符合 Clear 标准。",
+  "packet_digest": "sha256:debcc58e208a7eb4e33e0c0f44ee0f98c2ca3bec9cbf3e392071e4ddab7f2dc8",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:4d1613db-d166-4307-aaf8-69fa967b0bba",
+    "run_id": "4d1613db-d166-4307-aaf8-69fa967b0bba",
+    "model": "glm-5.2"
+  }
+}

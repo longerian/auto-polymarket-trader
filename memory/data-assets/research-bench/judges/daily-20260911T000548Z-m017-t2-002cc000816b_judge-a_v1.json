@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260911T000548Z-m017-t2-002cc000816b",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.88,
+  "material_evidence_ids": [
+    "evidence-0-as-diario-as",
+    "evidence-1-yahoo-sports-playmakerstats",
+    "evidence-2-el-correo"
+  ],
+  "rationale": "研究质量良好。核心论点（Athletic 两连胜零封、Elche 4轮1分倒数第二且丢12球）由两家独立大报（AS、Yahoo/Playmakerstats）交叉印证，数据一致；T-2 开赛日官方23人名单（El Correo 本地权威跟队媒体）与伤停刷新（TodoAlicante）覆盖了阵容风险，时效性强（cutoff 前2-4小时内发布）。推理方向 home 与市场价格（Betfair ~1.40）一致，confidence=high 与证据强度匹配。contrary_case 与 limitations 有实质内容（Elche 场场进球、Fer Niño 状态、中卫深度削弱），显示非单边确认偏差。无 veto 触发，无 missing-signal 命中。证据 4/5/6（伤停细节、预计首发、天气）为辅助性而非决定性，故未列入 material。总体证据链完整、来源可靠、推理充分，CLEAR。",
+  "packet_digest": "sha256:debcc58e208a7eb4e33e0c0f44ee0f98c2ca3bec9cbf3e392071e4ddab7f2dc8",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:299412fb-0d45-41c6-bd7e-8a8a11a45563",
+    "run_id": "299412fb-0d45-41c6-bd7e-8a8a11a45563",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m022-t2-50cd638aaefe",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:cd84e3c337ba48364b63b9616de0940903600eca5a309ab71b3c5e0bc89dc523",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sky-sport-italia",
+    "evidence-1-whoscored",
+    "evidence-2-sports-mole",
+    "evidence-3-sportskeeda"
+  ],
+  "rationale": "研究质量良好。证据来源分层合理：Sky Sport Italia 为意大利主流体育媒体且为 T-1 临场首发预测（含官方伤停名单），可靠性最高；WhoScored 为独立数据站点并与 Sky 伤停报道交叉一致；Sports Mole 提供全量历史数据统计模型（18/31 主场胜率 58%），是独立第三方量化佐证；Sportskeeda 被正确定位为辅助佐证而非强证据，体现了来源分级的自觉。四条证据相互印证且无冲突，结论方向（home）与推理链一致。模型概率（~58/25/17）与市场定价（0.56/0.25/0.17）高度一致，且研究正确将其标注为 market_consistency: aligned 而未声称有超额信息优势。诚实度方面表现突出：明确列出临场首发未官宣、无 dedicated 天气报道两项局限，contrary_case 充分（历史苦主、一周双赛疲劳、Cagliari 防守稳固 3 轮仅失 1 球、平局风险），置信度定为 medium 与局限相称，无过度自信。扣分点：证据全部支持 home 方向，缺乏独立支持 draw/away 的量化证据（contrary case 仅为定性叙述），且 'Sarri 为 Atalanta 主帅' 等具体事实无法在盲评条件下核验。总体证据质量、来源可靠性与推理充分性均达标，无 vetoes、无红旗，判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:4790c168-f560-4301-90dc-77b43e1812bb",
+    "run_id": "4790c168-f560-4301-90dc-77b43e1812bb",
+    "model": "glm-5.2"
+  }
+}

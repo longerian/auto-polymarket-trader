@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260911T000548Z-m022-t2-50cd638aaefe",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sky-sport-italia",
+    "evidence-1-whoscored",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "研究质量良好。三条核心证据相互独立且交叉一致：Sky Sport Italia（主流意大利媒体，T-1 伤停与首发预测）、WhoScored（独立数据站点，伤停与积分/客场数据）、Sports Mole（第三方统计模型 58/25/17，与市场定价 0.56/0.25/0.17 高度一致）。推理链完整：主队主场2连胜、历史主场胜率58%、伤停仅为轮换级，客队伤停更多且3轮仅进2球，支持主胜排序。反方观点（Cagliari 历史苦主、主队一周双赛疲劳、客队防守稳固）被明确记录在 contrary_case 中并反映为 medium 置信度，而非被忽视。limitations 诚实披露了首发未官宣与天气信息缺失。Sportskeeda 为聚合站点，标注为辅助佐证，权重处理恰当，未计入 material evidence。未发现夸大、选择性引用或与市场一致性异常的问题。综合判定 CLEAR，置信度略压因模型概率与市场几乎重合（无显著 edge 信息），且存在合理平局风险，故 0.78 而非更高。",
+  "packet_digest": "sha256:cd84e3c337ba48364b63b9616de0940903600eca5a309ab71b3c5e0bc89dc523",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:718844d3-de6b-44cb-aaca-6b5d259a17aa",
+    "run_id": "718844d3-de6b-44cb-aaca-6b5d259a17aa",
+    "model": "glm-5.2"
+  }
+}

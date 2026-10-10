@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m013-t2-af935878a2de",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8fb920eeb336ba35b4ab1268fd73e873da1711b151dbd94d6bc18f9946a3b809",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-playmakerstats-preview",
+    "evidence-1-sports-mole",
+    "evidence-2-made-in-mon-gasque-ouest-france",
+    "evidence-3-fotmob"
+  ],
+  "rationale": "研究结论 away > home > draw、medium 置信度与市场方向一致且未过度外推。证据链结构良好：积分/状态面板（evidence-0，聚合数据商可交叉验证）、T-2 伤停（evidence-1 Sports Mole 常用可靠预览源）、法文本地 probable XI（evidence-2 符合 source ladder 本地媒体层）、独立伤停数据库交叉确认（evidence-3 FotMob），多源相互印证且发布时间均早于 cutoff。反向证据（evidence-4 WhoScored，H2H 与主队火力）被明确登记并用于压低置信度至 medium 而非 high，contrary_case 与 limitations 陈述诚实（承认首发未官方公布、休息天数劣势）。未发现结论超出证据支持的跳跃，无 cherry-picking 或无视明显反证的迹象。轻微瑕疵：evidence-0 称斯特拉斯堡 6-2 大胜特鲁瓦、evidence-4 称'客场 6 球大胜'，主场/客场表述略有出入，但不影响排序与置信度判断。综合判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:7f376cf4-efb7-4e00-92ea-287495f20a96",
+    "run_id": "7f376cf4-efb7-4e00-92ea-287495f20a96",
+    "model": "glm-5.2"
+  }
+}

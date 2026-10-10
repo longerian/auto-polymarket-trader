@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:41b51cc58731f8047bbef0ab8f42f40932afe96c78e33fab34bca16db08cfecf",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-virgilio-sport-4",
+    "evidence-1-milannews-it-sky",
+    "evidence-2-fox-sports-serie-a",
+    "evidence-3-sports-mole-match-guide",
+    "evidence-4-onefootball-the-laziali-calcio-com"
+  ],
+  "rationale": "研究质量良好：(1) 证据链完整覆盖阵容/伤病（evidence-0,1）、赛季数据（evidence-2）、市场定价与独立模型（evidence-3）、H2H 与本地视角（evidence-4），五个维度互相印证且明确标注了交叉验证来源（WhoScored、Sky Sport）；(2) 来源可靠性合理——官方数据镜像、跟队媒体、独立模型聚合，均为 T-24 内新鲜信息（首发为 T-2 刷新）；(3) 结论 away > draw > home 与博彩赔率（2.20-2.25 vs 3.10-3.60）及 Polymarket 结构一致，confidence=medium 与证据强度匹配、未过度自信；(4) contrary_case 认真陈述了反方论据（Lazio 三连胜、主场 H2H 不败、Milan 变阵磨合），limitations 诚实披露了首发未官宣、样本量小等缺口，无 hindsight 污染迹象。唯一保留意见：所有证据均支持 away/draw 而 home 侧仅由 contrary_case 间接覆盖，且 ranking 属市场跟随型判断而非独立 edge 主张——这不构成 VETO 或 WATCH 理由，因结论本身自洽、可审计且未声称高置信度。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:5de244b6-e07c-40eb-b6e8-946f0bda591d",
+    "run_id": "5de244b6-e07c-40eb-b6e8-946f0bda591d",
+    "model": "glm-5.2"
+  }
+}

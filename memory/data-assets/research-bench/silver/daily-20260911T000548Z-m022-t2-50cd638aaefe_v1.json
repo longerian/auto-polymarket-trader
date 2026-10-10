@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m022-t2-50cd638aaefe",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-sky-sport-italia",
+      "evidence-1-whoscored",
+      "evidence-2-sports-mole",
+      "evidence-3-sportskeeda"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

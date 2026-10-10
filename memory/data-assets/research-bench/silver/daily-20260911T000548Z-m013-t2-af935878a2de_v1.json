@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m013-t2-af935878a2de",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-yahoo-sports-playmakerstats-preview",
+      "evidence-1-sports-mole",
+      "evidence-2-made-in-mon-gasque-ouest-france",
+      "evidence-3-fotmob",
+      "evidence-4-whoscored"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

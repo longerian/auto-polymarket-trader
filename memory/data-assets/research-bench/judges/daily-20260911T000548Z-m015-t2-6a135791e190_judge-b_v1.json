@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260911T000548Z-m015-t2-6a135791e190",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:01b8d5e9f4d5920db2e1b462d00dd2e49845cfa18e3bda2164da6bf872b4784d",
+  "label": "Clear",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-fox-sports-player-news-citing-coach-presser",
+    "evidence-1-sports-mole-preview-citing-coach-thioune",
+    "evidence-4-the-football-faithful-odds-recorded-2026-09-10-20-23-utc"
+  ],
+  "rationale": "研究质量良好：核心论据（科隆伤员清空 vs 不莱梅五人缺阵）来自两队主帅 T-2 时点的最新发布会表态，且与 wettbasis/365Scores 等多源交叉一致；赔率快照（主胜 2.05-2.12，隐含 47-49%）与 Polymarket 定价对齐，排序 home > away > draw 与市场结构自洽。研究诚实呈现了反向证据（不莱梅 3-1 胜莱比锡、科隆 1-4 负斯图加特、近13场双方进球、H2H 高平局率），并将置信度恰当压至 medium，limitations 明确列出首发未官方确认等残余风险。弱点：evidence-0 与 evidence-3 复用同一 Fox Sports URL（发布会新闻与近期赛果同页），来源多样性略打折；H2H 样本量小且时效性弱，对结论贡献有限（未列为 material）。总体推理链完整、证据可靠、无后见污染迹象，判 Clear。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:1081be7b-2995-444e-8e53-24671c9805cf",
+    "run_id": "1081be7b-2995-444e-8e53-24671c9805cf",
+    "model": "glm-5.2"
+  }
+}

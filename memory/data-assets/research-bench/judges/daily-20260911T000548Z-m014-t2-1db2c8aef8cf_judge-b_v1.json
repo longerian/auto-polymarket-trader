@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:41b51cc58731f8047bbef0ab8f42f40932afe96c78e33fab34bca16db08cfecf",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-virgilio-sport-4",
+    "evidence-1-milannews-it-sky",
+    "evidence-2-fox-sports-serie-a",
+    "evidence-3-sports-mole-match-guide"
+  ],
+  "rationale": "研究质量良好。证据来源多元且互补：意大利主流门户的逐轮伤病表（与 WhoScored 交叉一致）、本地跟队媒体与 Sky 一致的 T-2 预计首发、官方数据镜像的赛季统计、独立数据模型 + 多庄家赔率聚合，覆盖了阵容、状态、市场定价三个维度。排名 away > draw > home 与 Polymarket 市场结构（away≈45%/draw≈30%/home≈25%）及 Sportsmole 模型（39.8/27.4/32.8）方向一致，market_consistency 判定为 aligned 有据。研究明确记录了反方论据（Lazio 三连胜、主场 H2H 不败、Frattesi 状态、Milan 新帅磨合与 Modric 体能），并以 evidence-4 单独支持 draw 排第二，论证非单向确认偏差。limitations 诚实标注了首发未官宣、轮换余地、小样本等缺口，且时间戳均早于 cutoff（T-2 至 T-4 小时），无陈旧或穿越信息。未发现未覆盖的 must-check 缺口，veto_reasons 为空合理。保留少量不确定性的原因：博彩赔率（客胜 2.20-2.25）仅隐含约 44-45% 概率，并非强边际优势，'小幅占优' 的结论本质上接近均势判断；此外首发与伤病信息仍属赛前预测而非官宣，最终以 CLEAR 通过并给予 0.78 置信度。packet_digest: sha256:41b51cc58731f8047bbef0ab8f42f40932afe96c78e33fab34bca16db08cfecf",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f187c5e7-24ba-434f-809a-6aeeb41077ea",
+    "run_id": "f187c5e7-24ba-434f-809a-6aeeb41077ea",
+    "model": "glm-5.2"
+  }
+}

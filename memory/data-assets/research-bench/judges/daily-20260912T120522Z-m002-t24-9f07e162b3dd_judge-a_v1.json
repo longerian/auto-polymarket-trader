@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260912T120522Z-m002-t24-9f07e162b3dd",
+  "judge_id": "judge-a",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-1-sports-mole",
+    "evidence-2-sports-mole-head-to-head-feature"
+  ],
+  "rationale": "The research is internally consistent, the ranking (away > draw > home) is supported by the cited evidence, and limitations are candidly disclosed. However, both material evidence items come from a single source (Sports Mole, same URL), creating source-concentration risk; the summary's claims about Coventry's goalless start and Carabao Cup results are not backed by any cited evidence item; no market prices, odds, or advanced statistics (xG) were consulted; and Coventry's squad availability was not verified. The reasoning is plausible — Brighton's superior squad quality, H2H edge, and Coventry's poor scoring form justify a moderate away edge — but the forecast (0.51/0.27/0.22) rests on thinner, single-source evidence than its medium-confidence label implies, and the contrary case is non-trivial (Brighton absences, rotation risk, Coventry's home cup upset potential). No integrity red flags or hindsight contamination detected; quality concerns warrant WATCH rather than CLEAR or VETO.",
+  "packet_digest": "sha256:3c5b89fcfb133b269577ec103c42de1153516920674f4034e8d98f47975ec83d",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1bd92f1b-4a2d-450c-ba95-06923de10f4c",
+    "run_id": "1bd92f1b-4a2d-450c-ba95-06923de10f4c",
+    "model": "glm-5.2"
+  }
+}

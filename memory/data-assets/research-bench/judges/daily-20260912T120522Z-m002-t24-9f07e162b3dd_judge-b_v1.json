@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260912T120522Z-m002-t24-9f07e162b3dd",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:3c5b89fcfb133b269577ec103c42de1153516920674f4034e8d98f47975ec83d",
+  "label": "CLEAR",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-1-sports-mole",
+    "evidence-2-sports-mole-head-to-head-feature"
+  ],
+  "rationale": "Research is internally coherent and matches the stated ranking/confidence. Both evidence items come from a reputable UK football outlet (Sports Mole) with match-report-based claims (Brighton's 1W-1D-1L form) and historical H2H aggregation (28-23-19 over 70 meetings), both directly supporting the 'away' top ranking; both are material to the conclusion. Strengths: honest limitations (no odds consulted per market-blind contract, no xG, unverified Coventry squad availability, lineups unannounced at T-24), an explicit contrary_case acknowledging Brighton injuries (Mitoma, Tzimas), rotation risk, and Coventry's capable cup/pre-season showings, and a calibrated medium-confidence forecast (0.51/0.27/0.22) that is plausible given the described form gap (Coventry goalless in three league games vs Brighton's attacking output). Weaknesses that cap confidence but do not warrant WATCH/VETO: all evidence is single-source (same Sports Mole article for both items); several load-bearing claims in the summary (Coventry's 0-3/0-4/0-1/0-1 results, injury statuses) are asserted without dedicated evidence items; the 70-meeting H2H is largely stale-era data and only weakly probative. None of these rise to a contract violation or evidence-quality failure; the conclusion is adequately supported for a medium-confidence medium-stakes assessment.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:3bca4630-e3d2-4251-9af8-93983a3c2975",
+    "run_id": "3bca4630-e3d2-4251-9af8-93983a3c2975",
+    "model": "glm-5.2"
+  }
+}

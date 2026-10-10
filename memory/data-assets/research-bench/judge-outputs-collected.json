@@ -1,273 +1,286 @@
 [
  {
-  "case_id": "daily-20260911T000548Z-m009-t2-9829e043cfcf",
+  "case_id": "daily-20260911T000548Z-m013-t2-af935878a2de",
   "judge_id": "judge-a",
   "output": {
-   "case_id": "daily-20260911T000548Z-m009-t2-9829e043cfcf",
+   "case_id": "daily-20260911T000548Z-m013-t2-af935878a2de",
    "judge_id": "judge-a",
-   "packet_digest": "sha256:217dc6b13689649ee483ccbbd76b498559c2f982e45a197f17ad091422729dcf",
+   "packet_digest": "sha256:8fb920eeb336ba35b4ab1268fd73e873da1711b151dbd94d6bc18f9946a3b809",
    "label": "CLEAR",
-   "confidence": 0.85,
+   "confidence": 0.78,
    "material_evidence_ids": [
-    "evidence-0-sports-mole",
-    "evidence-1-squawka",
-    "evidence-2-yahoo-sports-playmakerstats",
-    "evidence-3-premier-league"
+    "evidence-0-yahoo-sports-playmakerstats-preview",
+    "evidence-1-sports-mole",
+    "evidence-2-made-in-mon-gasque-ouest-france",
+    "evidence-3-fotmob"
    ],
-   "rationale": "证据链质量良好：5 条证据全部在 cutoff (2026-09-12T12:38Z) 之前发布，且均绑定同一 market_id 并支持 home 排序。来源构成合理——英超官网为联赛官方一手来源（确认赛程与俱乐部伤情新闻），Sports Mole 为长期可靠的 beat 媒体（T-2 窗口），Squawka 伤停名单与 Sports Mole 交叉一致，Yahoo/Playmakerstats 提供可从官方赛果验证的近况与历史交锋数据。推理过程对称处理了不利证据：contrary_case 明确指出赫尔城 3 轮仅失 1 球的防守强度与切尔西周中 6-3 大战后的疲劳/轮换风险，limitations 诚实披露官方首发未公布及 Caicedo/Palestra 存疑，并据此将置信度从 high 降为 medium——这是恰当的认知校准而非过度自信。排序 home > draw > away 与市场一致（market_consistency: aligned），无先例偏差、无单源依赖、无时序违规。天气证据（evidence-4）核实为非影响因素，不构成 material evidence。未发现任何需要 VETO/WATCH 的信号，packet_digest 为 sha256:217dc6b13689649ee483ccbbd76b498559c2f982e45a197f17ad091422729dcf"
+   "rationale": "研究结论 away > home > draw、medium 置信度与市场方向一致且未过度外推。证据链结构良好：积分/状态面板（evidence-0，聚合数据商可交叉验证）、T-2 伤停（evidence-1 Sports Mole 常用可靠预览源）、法文本地 probable XI（evidence-2 符合 source ladder 本地媒体层）、独立伤停数据库交叉确认（evidence-3 FotMob），多源相互印证且发布时间均早于 cutoff。反向证据（evidence-4 WhoScored，H2H 与主队火力）被明确登记并用于压低置信度至 medium 而非 high，contrary_case 与 limitations 陈述诚实（承认首发未官方公布、休息天数劣势）。未发现结论超出证据支持的跳跃，无 cherry-picking 或无视明显反证的迹象。轻微瑕疵：evidence-0 称斯特拉斯堡 6-2 大胜特鲁瓦、evidence-4 称'客场 6 球大胜'，主场/客场表述略有出入，但不影响排序与置信度判断。综合判定 CLEAR。"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:58c22890-adf6-4b21-8ad8-3f6079e6a26d",
-   "run_id": "58c22890-adf6-4b21-8ad8-3f6079e6a26d",
+   "session_key": "agent:polymarket-judge-a:subagent:7f376cf4-efb7-4e00-92ea-287495f20a96",
+   "run_id": "7f376cf4-efb7-4e00-92ea-287495f20a96",
    "model": "glm-5.2",
-   "source": "transcript-collect:c0e10dbd-3157-4ee4-a220-d74cf121250b.jsonl"
+   "source": "transcript-collect:5dcdba7d-9458-4810-a24b-8596cea8c4d3.jsonl"
   }
  },
  {
-  "case_id": "daily-20260911T000548Z-m009-t2-9829e043cfcf",
+  "case_id": "daily-20260911T000548Z-m013-t2-af935878a2de",
   "judge_id": "judge-b",
   "output": {
-   "case_id": "daily-20260911T000548Z-m009-t2-9829e043cfcf",
+   "case_id": "daily-20260911T000548Z-m013-t2-af935878a2de",
    "judge_id": "judge-b",
-   "packet_digest": "sha256:217dc6b13689649ee483ccbbd76b498559c2f982e45a197f17ad091422729dcf",
-   "label": "Clear",
-   "confidence": 0.8,
-   "material_evidence_ids": [
-    "evidence-0-sports-mole",
-    "evidence-1-squawka",
-    "evidence-2-yahoo-sports-playmakerstats",
-    "evidence-3-premier-league"
-   ],
-   "rationale": "研究质量整体良好。证据链完整：伤停信息由 Sports Mole（beat 媒体）与 Squawka 交叉一致（evidence-0、evidence-1）；赛程与官方伤情新闻由英超官网一手来源确认（evidence-3）；近况、历史交锋与市场一致方向由聚合数据源支撑（evidence-2）。排序 home > draw > away 与市场标注 aligned，且研究者正确地将置信度定为 medium 而非 high，理由充分：官方首发未公布（Caicedo/Palestra 存疑）、赫尔城开局 3 轮仅失 1 球的防守未被市场定价。contrary_case 与 limitations 部分诚实且具体（升班马低位防守+切尔西周中 6-3 后疲劳与防守漏洞），未出现确认偏误或忽视反面证据。天气证据（evidence-4）为非重大因素，不列为 material。未发现 hindsight 泄漏迹象（无比分、结果或 PnL 引用）。扣分点：evidence-0/1 的 published_at 为日期粒度（00:00:00Z），时效性精确度略弱，但均在 cutoff 前窗口内，不影响结论。综上，无 VETO 或 WATCH 级别的合规或质量缺陷，判 Clear。"
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:86c75370-d321-4fc2-a15c-0a1f8a1ccd7b",
-   "run_id": "86c75370-d321-4fc2-a15c-0a1f8a1ccd7b",
-   "model": "glm-5.2",
-   "source": "transcript-collect:8c4885ad-a8ad-42d3-b4ed-b1871c6dcdca.jsonl"
-  }
- },
- {
-  "case_id": "daily-20260912T120522Z-m005",
-  "judge_id": "judge-a",
-  "output": {
-   "case_id": "daily-20260912T120522Z-m005",
-   "judge_id": "judge-a",
-   "packet_digest": "sha256:6d3b313947ed88ae7ae20630a14f67a9fdc6a1ddd0edf0278c803c514f45bf9d",
-   "label": "CLEAR",
-   "confidence": 0.72,
-   "material_evidence_ids": [
-    "evidence-0-transfermarkt-hamburger-sv-schedule-26-27",
-    "evidence-4-get-german-football-news-hsv-2026-27-tactical-preview"
-   ],
-   "rationale": "The research is internally consistent and adequately reasoned for a medium-confidence home-favorite call. Evidence [1] (Transfermarkt, high-reliability factual source, published within 6 days of cutoff) directly establishes HSV's 0-point, 0-goals-scored, 7-conceded start, supporting the home ranking. Evidence [2] (Get German Football News, a reputable specialist outlet, pre-season) adds contextual depth on HSV squad weakness. Both are material to the conclusion. The probability forecast (0.60/0.23/0.17) appropriately reflects home favoritism while the contrary_case and limitations honestly acknowledge Leipzig's own poor form, midfield absences, small-sample noise (only 2 matchdays), and the internal feature-warehouse failure that forced reliance on external sources only. Weaknesses: the Leipzig-side claims (Bremen defeat, Como 4-1 loss, Baumgartner/Reitz injuries) appear only in the summary/contrary_case without attached sourced evidence items, and the mid-week CL fixture claim is unverifiable from the packet; this prevents full confidence but does not rise to a WATCH-level defect since the primary ranking driver (home squad superiority vs. winless, goalless promoted side) is well-grounded and the assessment is transparent about its limits. No schema, market_id-binding, or market-blindness violations detected.",
-   "packet_digest_check": "sha256:6d3b313947ed88ae7ae20630a14f67a9fdc6a1ddd0edf0278c803c514f45bf9d"
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:5fd257d8-614c-4b83-8f18-2453b835bcbe",
-   "run_id": "5fd257d8-614c-4b83-8f18-2453b835bcbe",
-   "model": "glm-5.2",
-   "source": "transcript-collect:0eaf52e8-044a-42e1-8679-eda02e6bf835.jsonl"
-  }
- },
- {
-  "case_id": "daily-20260912T120522Z-m005",
-  "judge_id": "judge-b",
-  "output": {
-   "case_id": "daily-20260912T120522Z-m005",
-   "judge_id": "judge-b",
-   "packet_digest": "sha256:6d3b313947ed88ae7ae20630a14f67a9fdc6a1ddd0edf0278c803c514f45bf9d",
-   "label": "WATCH",
-   "confidence": 0.6,
-   "material_evidence_ids": [
-    "evidence-0-transfermarkt-hamburger-sv-schedule-26-27",
-    "evidence-4-get-german-football-news-hsv-2026-27-tactical-preview"
-   ],
-   "rationale": "The two cited evidence items are from reputable football sources (Transfermarkt for factual results, a specialist German football outlet for tactical context), are pre-cutoff, and both directly support ranking 'home' first by establishing HSV's winless, goalless, bottom-of-table status and thin squad. The reasoning is coherent: home favorite softened by acknowledged tail risk. However, there are material gaps. (1) The home-favorite case relies heavily on claims about RB Leipzig (squad quality, Bremen/Como defeats, Baumgartner/Reitz injuries) that appear only in the contrary_case and summary with NO cited evidence items — the Leipzig side of the forecast is unevidenced. (2) The internal feature pipeline failed (build_failed:fixture_unresolved), so this is external research only. (3) Only 2 matchdays of sample, and lineups unconfirmed at decision time. These weaknesses do not rise to VETO — the conclusion is plausible and the cited evidence is genuine and on-point — but the one-sided evidence base (opponent profiled only in unverified narrative) and missing internal data justify WATCH rather than CLEAR."
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:fbccffb0-88e8-4fe1-a7d6-f0082ba66f8e",
-   "run_id": "fbccffb0-88e8-4fe1-a7d6-f0082ba66f8e",
-   "model": "glm-5.2",
-   "source": "transcript-collect:b2c79039-bbed-473c-8b7a-9fb9aa094cfd.jsonl"
-  }
- },
- {
-  "case_id": "daily-20260912T120522Z-m006",
-  "judge_id": "judge-a",
-  "output": {
-   "case_id": "daily-20260912T120522Z-m006",
-   "judge_id": "judge-a",
+   "packet_digest": "sha256:8fb920eeb336ba35b4ab1268fd73e873da1711b151dbd94d6bc18f9946a3b809",
    "label": "CLEAR",
    "confidence": 0.82,
    "material_evidence_ids": [
-    "evidence-0-bbc-sport",
-    "evidence-2-espn",
-    "evidence-4-laliga-official-results"
+    "evidence-0-yahoo-sports-playmakerstats-preview",
+    "evidence-1-sports-mole",
+    "evidence-2-made-in-mon-gasque-ouest-france",
+    "evidence-3-fotmob",
+    "evidence-4-whoscored"
    ],
-   "rationale": "The assessment is internally coherent and well-evidenced. All three evidence items come from reputable sources (BBC Sport, ESPN, LALIGA official) with URLs and publication dates within the cutoff window, and each claim is materially relevant to the ranking: [evidence-0-bbc-sport] establishes Barcelona's exceptional current form (4/4 wins, +15 GD) supporting the top-ranked 'away'; [evidence-2-espn] provides H2H base rates (22/28, recent 3-0) reinforcing away dominance; [evidence-4-laliga-official-results] honestly captures the strongest contrary signal (Levante's home firepower vs Betis), which is properly reflected in the contrary_case rather than suppressed. Reasoning adequacy is good: the forecast (0.77/0.15/0.08) is consistent with the stated form differential and base-rate logic, limitations are transparently disclosed (fixture_snapshot build failure, no lineup data, market-blind by contract), and no vetoes were claimed. Minor deductions: only three evidence items for a three-way market is thin, some key contrary inputs (unbeaten run, injury list, shots-conceded rate) rest on un-cited press/summary assertions rather than evidence items, and 'high' confidence is somewhat aggressive for a single football match despite the large form differential — but these are quality-of-process notes, not grounds for WATCH or VETO. No red flags: no hindsight leakage, no unsupported certainty, contrary case genuinely considered.",
-   "packet_digest": "sha256:523a77df76bc3e45192ed98cd3335669566774b7ed46cba04bb03017ab54182c"
+   "rationale": "证据链结构完整且分层合理：聚合数据商赛前面板（积分/近轮战绩）、Sports Mole 伤停预览、法国本地媒体 probable XI、FotMob 独立数据库交叉验证，四个正向来源相互印证摩纳哥阵容完整度与状态优势；WhoScored 作为反向证据被显式纳入并用于压低置信度（medium 而非 high），contrary_case 与 limitations 诚实披露了 Meinau 上次 5-4 交锋、斯特拉斯堡主场火力及摩纳哥少休一天的风险。排序 away > home > draw 与市场方向一致（market_consistency: aligned），无 overreach 于市场反方向的激进结论。局限处理规范：官方首发未公布已登记、missing-signals 已核对、天气影响已评估。所有证据发布时间均早于 cutoff，无 hindsight 污染迹象。理由与结论匹配度良好，结论 CLEAR。唯一保留：probable XI 均为预测而非官方确认，且斯特拉斯堡上轮 6-2 的状态强度使爆冷尾部风险高于置信区间下限，故 confidence 不给满值。"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:336fa8e1-0e73-4948-ba84-daf05fe7db36",
-   "run_id": "336fa8e1-0e73-4948-ba84-daf05fe7db36",
+   "session_key": "agent:polymarket-judge-b:subagent:75dcb102-09dc-4ac0-b933-9fcc080e6af1",
+   "run_id": "75dcb102-09dc-4ac0-b933-9fcc080e6af1",
    "model": "glm-5.2",
-   "source": "transcript-collect:ecda60fc-14d0-4e9f-b860-7f07bd89c480.jsonl"
+   "source": "transcript-collect:51c95447-f36b-4e69-bcc0-1065719c0574.jsonl"
   }
  },
  {
-  "case_id": "daily-20260912T120522Z-m006",
+  "case_id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf",
+  "judge_id": "judge-a",
+  "output": {
+   "case_id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf",
+   "judge_id": "judge-a",
+   "packet_digest": "sha256:41b51cc58731f8047bbef0ab8f42f40932afe96c78e33fab34bca16db08cfecf",
+   "label": "CLEAR",
+   "confidence": 0.8,
+   "material_evidence_ids": [
+    "evidence-0-virgilio-sport-4",
+    "evidence-1-milannews-it-sky",
+    "evidence-2-fox-sports-serie-a",
+    "evidence-3-sports-mole-match-guide",
+    "evidence-4-onefootball-the-laziali-calcio-com"
+   ],
+   "rationale": "研究质量良好：(1) 证据链完整覆盖阵容/伤病（evidence-0,1）、赛季数据（evidence-2）、市场定价与独立模型（evidence-3）、H2H 与本地视角（evidence-4），五个维度互相印证且明确标注了交叉验证来源（WhoScored、Sky Sport）；(2) 来源可靠性合理——官方数据镜像、跟队媒体、独立模型聚合，均为 T-24 内新鲜信息（首发为 T-2 刷新）；(3) 结论 away > draw > home 与博彩赔率（2.20-2.25 vs 3.10-3.60）及 Polymarket 结构一致，confidence=medium 与证据强度匹配、未过度自信；(4) contrary_case 认真陈述了反方论据（Lazio 三连胜、主场 H2H 不败、Milan 变阵磨合），limitations 诚实披露了首发未官宣、样本量小等缺口，无 hindsight 污染迹象。唯一保留意见：所有证据均支持 away/draw 而 home 侧仅由 contrary_case 间接覆盖，且 ranking 属市场跟随型判断而非独立 edge 主张——这不构成 VETO 或 WATCH 理由，因结论本身自洽、可审计且未声称高置信度。"
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-a:subagent:5de244b6-e07c-40eb-b6e8-946f0bda591d",
+   "run_id": "5de244b6-e07c-40eb-b6e8-946f0bda591d",
+   "model": "glm-5.2",
+   "source": "transcript-collect:2075ba98-a317-4479-9590-007c622a2e3c.jsonl"
+  }
+ },
+ {
+  "case_id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf",
   "judge_id": "judge-b",
   "output": {
-   "case_id": "daily-20260912T120522Z-m006",
+   "case_id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf",
    "judge_id": "judge-b",
-   "packet_digest": "sha256:523a77df76bc3e45192ed98cd3335669566774b7ed46cba04bb03017ab54182c",
+   "packet_digest": "sha256:41b51cc58731f8047bbef0ab8f42f40932afe96c78e33fab34bca16db08cfecf",
    "label": "CLEAR",
    "confidence": 0.78,
    "material_evidence_ids": [
-    "evidence-0-bbc-sport",
-    "evidence-2-espn",
-    "evidence-4-laliga-official-results"
+    "evidence-0-virgilio-sport-4",
+    "evidence-1-milannews-it-sky",
+    "evidence-2-fox-sports-serie-a",
+    "evidence-3-sports-mole-match-guide"
    ],
-   "rationale": "Evidence quality is solid: all three items come from reputable sources (BBC Sport, ESPN, official LALIGA results), are published before the cutoff, and directly support the assessed claims — Barcelona's perfect league form and goal differential [evidence-0-bbc-sport], a dominant head-to-head history including a recent 3-0 at this fixture [evidence-2-espn], and a fair treatment of the home side's genuine attacking capability at this venue [evidence-4-laliga-official-results]. Reasoning is balanced and auditable: the contrary case is explicitly articulated (Levante unbeaten in three, home firepower, Barcelona rotation and four injury absences), limitations are candidly disclosed (feature_snapshot build failure, no internal lineup/injury data, market-blind by contract), and no vetoes were raised. The away 0.77 / draw 0.15 / home 0.08 forecast is consistent with the cited form differential, H2H base rate, and the ranking order. No hindsight contamination, no schema inconsistencies, and the market_id binding is intact. The 'high' confidence label is slightly aggressive given the pipeline failure and reliance on press-preview injury data alone, but this is a calibration nuance, not a defect justifying WATCH. Verdict: CLEAR.",
-   "packet_digest_closing_echo": "sha256:523a77df76bc3e45192ed98cd3335669566774b7ed46cba04bb03017ab54182c"
+   "rationale": "研究质量良好。证据来源多元且互补：意大利主流门户的逐轮伤病表（与 WhoScored 交叉一致）、本地跟队媒体与 Sky 一致的 T-2 预计首发、官方数据镜像的赛季统计、独立数据模型 + 多庄家赔率聚合，覆盖了阵容、状态、市场定价三个维度。排名 away > draw > home 与 Polymarket 市场结构（away≈45%/draw≈30%/home≈25%）及 Sportsmole 模型（39.8/27.4/32.8）方向一致，market_consistency 判定为 aligned 有据。研究明确记录了反方论据（Lazio 三连胜、主场 H2H 不败、Frattesi 状态、Milan 新帅磨合与 Modric 体能），并以 evidence-4 单独支持 draw 排第二，论证非单向确认偏差。limitations 诚实标注了首发未官宣、轮换余地、小样本等缺口，且时间戳均早于 cutoff（T-2 至 T-4 小时），无陈旧或穿越信息。未发现未覆盖的 must-check 缺口，veto_reasons 为空合理。保留少量不确定性的原因：博彩赔率（客胜 2.20-2.25）仅隐含约 44-45% 概率，并非强边际优势，'小幅占优' 的结论本质上接近均势判断；此外首发与伤病信息仍属赛前预测而非官宣，最终以 CLEAR 通过并给予 0.78 置信度。packet_digest: sha256:41b51cc58731f8047bbef0ab8f42f40932afe96c78e33fab34bca16db08cfecf"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:15f67309-de03-42d2-bf69-99baf4d86f1a",
-   "run_id": "15f67309-de03-42d2-bf69-99baf4d86f1a",
+   "session_key": "agent:polymarket-judge-b:subagent:f187c5e7-24ba-434f-809a-6aeeb41077ea",
+   "run_id": "f187c5e7-24ba-434f-809a-6aeeb41077ea",
    "model": "glm-5.2",
-   "source": "transcript-collect:6994c7e6-3036-414b-982c-42c1602a78d6.jsonl"
+   "source": "transcript-collect:89ff79c5-b436-4014-9f42-74fdff0a0a2b.jsonl"
   }
  },
  {
-  "case_id": "daily-20260912T120522Z-m012",
+  "case_id": "daily-20260911T000548Z-m015-t2-6a135791e190",
   "judge_id": "judge-a",
   "output": {
-   "case_id": "daily-20260912T120522Z-m012",
+   "case_id": "daily-20260911T000548Z-m015-t2-6a135791e190",
    "judge_id": "judge-a",
+   "packet_digest": "sha256:01b8d5e9f4d5920db2e1b462d00dd2e49845cfa18e3bda2164da6bf872b4784d",
    "label": "CLEAR",
    "confidence": 0.78,
    "material_evidence_ids": [
-    "evidence-0-goal-com-ligue-1-preview",
-    "evidence-1-goal-com-ligue-1-preview"
+    "evidence-0-fox-sports-player-news-citing-coach-presser",
+    "evidence-1-sports-mole-preview-citing-coach-thioune",
+    "evidence-3-fox-sports-recent-results",
+    "evidence-4-the-football-faithful-odds-recorded-2026-09-10-20-23-utc"
    ],
-   "rationale": "Research is internally consistent and market-blind compliant. The two Goal.com-sourced items (dominant 5/5 H2H with Brest scoreless in last three; PSG's weak 1W-2D-2L recent form) are from a major football outlet, cross-checkable, and directly justify both the away-first ranking and the elevated draw probability (0.28). The YouTube xG projection is appropriately down-weighted and used only as a directional sanity check. Reasoning acknowledges the contrary case (Brest unbeaten at home, PSG defensive frailty), lists honest limitations (lineups unknown, no odds consulted), and the probability distribution (0.50/0.28/0.22) plausibly reflects the tension between H2H dominance and poor current form. No schema, market_id binding, or blindness violations detected. Minor deduction: both primary items share a single source and the May-meeting detail, so corroboration breadth is limited; overall adequate for CLEAR.",
-   "packet_digest": "sha256:d35e0d995def1db0d750294b523b41ecb8183ec84bce965a3fb1cd2d54c4352e"
+   "rationale": "评审基于材料本身的质量与一致性：(1) 证据时效性强——两条核心伤停信息均为 9/11-9/12（T-2 契约内）直接引用两队主帅发布会，属一手转述而非推测；(2) 交叉验证充分——不莱梅缺阵名单与 wettbasis/365Scores 多源一致，赔率快照与 Polymarket 定价对齐（主胜 0.46-0.47 vs 隐含 47-49%），无市场偏离信号；(3) 推理平衡——材料不仅罗列利好主队的证据（伤停不对称、近5主场 H2H 3胜1平1负），还诚实纳入反向证据（不莱梅 3-1 胜莱比锡、科隆 1-4 负斯图加特、近25次交锋10平），并将置信度恰当定为 medium 而非高估；(4) limitations 部分明确标注首发未官方确认等残余不确定性，未发现过度声明或信息泄漏。evidence-2（H2H 历史）真实性可靠但对结论权重较低，未列入 material。综合判断：证据链完整、来源可靠、推理与置信度设定相称，无否决理由，判定 CLEAR。"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:38d6e87b-1139-4db0-aea5-0d7111e2eee7",
-   "run_id": "38d6e87b-1139-4db0-aea5-0d7111e2eee7",
+   "session_key": "agent:polymarket-judge-a:subagent:2ae960b2-b328-45a5-9c7a-79a52e76e894",
+   "run_id": "2ae960b2-b328-45a5-9c7a-79a52e76e894",
    "model": "glm-5.2",
-   "source": "transcript-collect:c52cb2d8-6337-45d4-b006-cdc3fb242d16.jsonl"
+   "source": "transcript-collect:07078a1e-301d-4e16-8c32-38f0b4902a09.jsonl"
   }
  },
  {
-  "case_id": "daily-20260912T120522Z-m012",
+  "case_id": "daily-20260911T000548Z-m015-t2-6a135791e190",
   "judge_id": "judge-b",
   "output": {
-   "case_id": "daily-20260912T120522Z-m012",
+   "case_id": "daily-20260911T000548Z-m015-t2-6a135791e190",
    "judge_id": "judge-b",
-   "packet_digest": "sha256:d35e0d995def1db0d750294b523b41ecb8183ec84bce965a3fb1cd2d54c4352e",
-   "label": "CLEAR",
-   "confidence": 0.65,
+   "packet_digest": "sha256:01b8d5e9f4d5920db2e1b462d00dd2e49845cfa18e3bda2164da6bf872b4784d",
+   "label": "Clear",
+   "confidence": 0.78,
    "material_evidence_ids": [
-    "evidence-0-goal-com-ligue-1-preview",
-    "evidence-1-goal-com-ligue-1-preview"
+    "evidence-0-fox-sports-player-news-citing-coach-presser",
+    "evidence-1-sports-mole-preview-citing-coach-thioune",
+    "evidence-4-the-football-faithful-odds-recorded-2026-09-10-20-23-utc"
    ],
-   "rationale": "The forecast's core basis — PSG's 5/5 H2H dominance with Brest scoreless in the last three meetings — is sourced from a major football outlet (Goal.com) with claimed consistency against ESPN match records, and is appropriately weighted. The form evidence (PSG 1W 2D 2L) is used not to undermine the away pick but to justify elevated draw/home probabilities, which is coherent reasoning, and the packet explicitly presents a contrary case and limitations (no lineups at T-24, no odds data per market-blind contract, elevated variance from PSG's weak domestic stretch). Probability distribution (0.50/0.28/0.22) is internally consistent with the stated evidence and 'medium' confidence. Weaknesses: two of three evidence items come from the same single source, and the third (AI-generated YouTube channel) is low-weight and only directional — but the researcher flagged this themselves. No hindsight leakage, no fabricated citations apparent, no veto triggers. Awarding CLEAR rather than WATCH because the material claims are cross-checkable and the reasoning is calibrated; confidence held at 0.65 due to single-source concentration for both key factual claims."
+   "rationale": "研究质量良好：核心论据（科隆伤员清空 vs 不莱梅五人缺阵）来自两队主帅 T-2 时点的最新发布会表态，且与 wettbasis/365Scores 等多源交叉一致；赔率快照（主胜 2.05-2.12，隐含 47-49%）与 Polymarket 定价对齐，排序 home > away > draw 与市场结构自洽。研究诚实呈现了反向证据（不莱梅 3-1 胜莱比锡、科隆 1-4 负斯图加特、近13场双方进球、H2H 高平局率），并将置信度恰当压至 medium，limitations 明确列出首发未官方确认等残余风险。弱点：evidence-0 与 evidence-3 复用同一 Fox Sports URL（发布会新闻与近期赛果同页），来源多样性略打折；H2H 样本量小且时效性弱，对结论贡献有限（未列为 material）。总体推理链完整、证据可靠、无后见污染迹象，判 Clear。"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:fb1a361d-0bf6-458f-856b-6f2da1a736e7",
-   "run_id": "fb1a361d-0bf6-458f-856b-6f2da1a736e7",
+   "session_key": "agent:polymarket-judge-b:subagent:1081be7b-2995-444e-8e53-24671c9805cf",
+   "run_id": "1081be7b-2995-444e-8e53-24671c9805cf",
    "model": "glm-5.2",
-   "source": "transcript-collect:c33f7b32-49ad-4bd3-b3a5-0caf1b992d8d.jsonl"
+   "source": "transcript-collect:80d4686a-7352-47b7-b473-a2bb85b895af.jsonl"
   }
  },
  {
-  "case_id": "daily-20260912T120522Z-m013",
+  "case_id": "daily-20260911T000548Z-m017-t2-002cc000816b",
   "judge_id": "judge-a",
   "output": {
-   "case_id": "daily-20260912T120522Z-m013",
+   "case_id": "daily-20260911T000548Z-m017-t2-002cc000816b",
    "judge_id": "judge-a",
-   "label": "WATCH",
-   "confidence": 0.6,
+   "label": "CLEAR",
+   "confidence": 0.88,
    "material_evidence_ids": [
-    "evidence-0-juventus-com-official-preview"
+    "evidence-0-as-diario-as",
+    "evidence-1-yahoo-sports-playmakerstats",
+    "evidence-2-el-correo"
    ],
-   "rationale": "The single evidence item is from an official club source (Juventus.com preview) and is factual, checkable, and directly supports the 'away' ranking via Juventus's unbeaten league record. Reasoning quality is good: the assessment explicitly acknowledges key contrary factors (five confirmed absences plus three doubtful, Sassuolo's scoring streak and recent 1-1 H2H), assigns a non-extreme probability distribution (0.54/0.26/0.20), and lists honest limitations including the failed feature snapshot and small Sassuolo sample. However, the evidence base is thin: only one evidence item, from a party with promotional interest (official club preview), covering only Juventus's form; no independent evidence on Sassuolo's current form, xG data, or injury status is cited in the evidence list despite those claims appearing in the summary and contrary_case. Claims about Sassuolo (4 pts from 3, scored in every game, 1.86/0.72 xG) are asserted without source attribution in the evidence array. This does not warrant VETO — the conclusion is well-hedged and internally consistent — but the single-source evidence and unattributed material claims merit WATCH rather than CLEAR.",
-   "packet_digest": "sha256:7e4060861602c730cea8cf2d573282736c15385103622b8484fe5adbabefa671"
+   "rationale": "研究质量良好。核心论点（Athletic 两连胜零封、Elche 4轮1分倒数第二且丢12球）由两家独立大报（AS、Yahoo/Playmakerstats）交叉印证，数据一致；T-2 开赛日官方23人名单（El Correo 本地权威跟队媒体）与伤停刷新（TodoAlicante）覆盖了阵容风险，时效性强（cutoff 前2-4小时内发布）。推理方向 home 与市场价格（Betfair ~1.40）一致，confidence=high 与证据强度匹配。contrary_case 与 limitations 有实质内容（Elche 场场进球、Fer Niño 状态、中卫深度削弱），显示非单边确认偏差。无 veto 触发，无 missing-signal 命中。证据 4/5/6（伤停细节、预计首发、天气）为辅助性而非决定性，故未列入 material。总体证据链完整、来源可靠、推理充分，CLEAR。",
+   "packet_digest": "sha256:debcc58e208a7eb4e33e0c0f44ee0f98c2ca3bec9cbf3e392071e4ddab7f2dc8"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:40dbee25-0a92-48cb-bc5d-2db3965bc568",
-   "run_id": "40dbee25-0a92-48cb-bc5d-2db3965bc568",
+   "session_key": "agent:polymarket-judge-a:subagent:299412fb-0d45-41c6-bd7e-8a8a11a45563",
+   "run_id": "299412fb-0d45-41c6-bd7e-8a8a11a45563",
    "model": "glm-5.2",
-   "source": "transcript-collect:0a9501f1-9f7b-4835-a675-33cdeb9fe8b2.jsonl"
+   "source": "transcript-collect:017f8428-e6ba-489a-9782-f296edaca070.jsonl"
   }
  },
  {
-  "case_id": "daily-20260912T120522Z-m013",
+  "case_id": "daily-20260911T000548Z-m017-t2-002cc000816b",
   "judge_id": "judge-b",
   "output": {
-   "case_id": "daily-20260912T120522Z-m013",
+   "case_id": "daily-20260911T000548Z-m017-t2-002cc000816b",
    "judge_id": "judge-b",
-   "packet_digest": "sha256:7e4060861602c730cea8cf2d573282736c15385103622b8484fe5adbabefa671",
-   "label": "WATCH",
-   "confidence": 0.65,
+   "label": "Clear",
+   "confidence": 0.85,
    "material_evidence_ids": [
-    "evidence-0-juventus-com-official-preview"
+    "evidence-0-as-diario-as",
+    "evidence-1-yahoo-sports-playmakerstats",
+    "evidence-2-el-correo",
+    "evidence-3-todoalicante-elche",
+    "evidence-4-fotmob-opta"
    ],
-   "rationale": "The research is internally coherent and epistemically honest: it correctly frames Juventus as favourite-but-narrowed, explicitly lists absences (Yildiz, Thuram, Locatelli, Boga, Cabal out; three doubtful), provides a contrary_case that argues the draw/upset side on plausible grounds (Sassuolo scoring in every game, 2-2 at Bologna, 1-1 in the March 2026 H2H, home Berardi/Lauriente), sets medium confidence, and discloses limitations including a failed feature snapshot and small promoted-side sample. However, evidentiary support is thin: only ONE evidence item (Juventus.com official preview) is cited, and it covers only Juve's own form record. The injury list, Sassuolo's form/xG figures (1.86 for / 0.72 against), the H2H history (18-4-5 over 27 meetings, March 2026 draw), and the '4 points from 3' Sassuolo tally are all asserted without any cited source, and the single source used is the away club's own preview (reliable for factual matchday records but partisan context). The probability forecast (away 0.54 / draw 0.26 / home 0.20) is qualitatively reasonable and consistent with the depletion narrative, but it rests on uncited inputs. This falls short of VETO — nothing indicates fabrication, contradiction, or hindsight leakage, and market-blind compliance appears respected — but the single-source, multi-uncited-claim profile warrants WATCH rather than CLEAR."
+   "rationale": "研究质量高、推理充分。核心论据（Athletic 两连胜零封、3-0 胜 Atlético；Elche 倒数第二、4轮丢12球、3连败）由多个独立来源交叉验证：AS（西班牙大报）、Yahoo/Playmakerstats，数据一致无矛盾。T-2 时点证据更新及时且权威：El Correo（毕尔巴鄂本地跟队媒体）确认官方23人名单主力齐整，TodoAlicante（Elche 本地媒体）提供对手侧伤停信息，FotMob/Opta 覆盖预计首发，两侧本地媒体互相印证伤停名单。排序（home > draw > away）与 confidence=high 有充分证据支撑，且与市场方向一致，无过度自信嫌疑。contrary_case 与 limitations 有实质性内容（Elche 场场进球、Fer Niño 状态、Athletic 中卫深度受损），说明非单边确认偏差。天气证据（evidence-5）核实但非决策关键，不计入 material。无 missing-signal 登记表命中已说明。唯一轻微保留：全部证据 supports=home，缺少独立支持 draw/away 排序的直接证据，但 contrary_case 部分弥补了这一点。整体符合 Clear 标准。",
+   "packet_digest": "sha256:debcc58e208a7eb4e33e0c0f44ee0f98c2ca3bec9cbf3e392071e4ddab7f2dc8"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:8597122d-1c1f-4324-9b67-3b7404da41e1",
-   "run_id": "8597122d-1c1f-4324-9b67-3b7404da41e1",
+   "session_key": "agent:polymarket-judge-b:subagent:4d1613db-d166-4307-aaf8-69fa967b0bba",
+   "run_id": "4d1613db-d166-4307-aaf8-69fa967b0bba",
    "model": "glm-5.2",
-   "source": "transcript-collect:09087b22-f9c8-476a-b652-a6b6399f289f.jsonl"
+   "source": "transcript-collect:e355efae-fee0-4a68-bd61-47f8b33ff6d0.jsonl"
   }
  },
  {
-  "case_id": "edge-sized-v2:20260912T120522Z:4016659",
+  "case_id": "daily-20260911T000548Z-m022-t2-50cd638aaefe",
   "judge_id": "judge-a",
   "output": {
-   "case_id": "edge-sized-v2:20260912T120522Z:4016659",
+   "case_id": "daily-20260911T000548Z-m022-t2-50cd638aaefe",
    "judge_id": "judge-a",
-   "packet_digest": "sha256:cc2e38a616bbd4227eee0ec8c3ff9950b39fe30734b8e5a403c2f060c7f64326",
+   "packet_digest": "sha256:cd84e3c337ba48364b63b9616de0940903600eca5a309ab71b3c5e0bc89dc523",
    "label": "CLEAR",
-   "confidence": 0.6,
+   "confidence": 0.78,
    "material_evidence_ids": [
-    "evidence-0-goal-com-ligue-1-preview",
-    "evidence-1-goal-com-ligue-1-preview"
+    "evidence-0-sky-sport-italia",
+    "evidence-1-whoscored",
+    "evidence-2-sports-mole",
+    "evidence-3-sportskeeda"
    ],
-   "rationale": "The two Goal.com items are the material basis of the forecast: [1] supplies a strong, specific H2H record (5/5 PSG wins, Brest scoreless in last three, most recent meeting dated) from a major football outlet with a cross-check note against ESPN match records; [2] supplies PSG's recent form (1W 2D 2L, loss to Monaco) that is internally consistent with the stated league-table cross-check. The probability allocation (0.50/0.28/0.22) coherently balances the H2H dominance against PSG's weak domestic form and Brest's unbeaten start, and the contrary case is genuinely articulated rather than perfunctory. Limitations are honestly disclosed (no lineups at T-24, no odds data per market-blind contract, elevated variance). The third evidence item (evidence-4) is a small AI-generated YouTube channel self-flagged as 'directional signal only, low weight' and is properly discounted — it is not material to the conclusion. No fabricated claims, no veto triggers, no post-cutoff contamination detected. Residual weaknesses keep this at CLEAR rather than high confidence: only one substantive source (both material items share the same Goal.com URL), and the YouTube xG projection adds little independent corroboration, so source diversity is thin for a medium-confidence forecast."
+   "rationale": "研究质量良好。证据来源分层合理：Sky Sport Italia 为意大利主流体育媒体且为 T-1 临场首发预测（含官方伤停名单），可靠性最高；WhoScored 为独立数据站点并与 Sky 伤停报道交叉一致；Sports Mole 提供全量历史数据统计模型（18/31 主场胜率 58%），是独立第三方量化佐证；Sportskeeda 被正确定位为辅助佐证而非强证据，体现了来源分级的自觉。四条证据相互印证且无冲突，结论方向（home）与推理链一致。模型概率（~58/25/17）与市场定价（0.56/0.25/0.17）高度一致，且研究正确将其标注为 market_consistency: aligned 而未声称有超额信息优势。诚实度方面表现突出：明确列出临场首发未官宣、无 dedicated 天气报道两项局限，contrary_case 充分（历史苦主、一周双赛疲劳、Cagliari 防守稳固 3 轮仅失 1 球、平局风险），置信度定为 medium 与局限相称，无过度自信。扣分点：证据全部支持 home 方向，缺乏独立支持 draw/away 的量化证据（contrary case 仅为定性叙述），且 'Sarri 为 Atalanta 主帅' 等具体事实无法在盲评条件下核验。总体证据质量、来源可靠性与推理充分性均达标，无 vetoes、无红旗，判 CLEAR。"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:cec37211-af9e-4c6a-81a3-7cafb21fc8a5",
-   "run_id": "cec37211-af9e-4c6a-81a3-7cafb21fc8a5",
+   "session_key": "agent:polymarket-judge-a:subagent:4790c168-f560-4301-90dc-77b43e1812bb",
+   "run_id": "4790c168-f560-4301-90dc-77b43e1812bb",
    "model": "glm-5.2",
-   "source": "transcript-collect:65d86c27-7674-4fa3-9ea3-7907adc45d11.jsonl"
+   "source": "transcript-collect:f2b15361-c2a9-41eb-af2e-a942206a2610.jsonl"
   }
  },
  {
-  "case_id": "edge-sized-v2:20260912T120522Z:4016659",
+  "case_id": "daily-20260911T000548Z-m022-t2-50cd638aaefe",
   "judge_id": "judge-b",
   "output": {
-   "case_id": "edge-sized-v2:20260912T120522Z:4016659",
+   "case_id": "daily-20260911T000548Z-m022-t2-50cd638aaefe",
    "judge_id": "judge-b",
-   "packet_digest": "sha256:cc2e38a616bbd4227eee0ec8c3ff9950b39fe30734b8e5a403c2f060c7f64326",
    "label": "CLEAR",
-   "confidence": 0.72,
+   "confidence": 0.78,
    "material_evidence_ids": [
-    "evidence-0-goal-com-ligue-1-preview",
-    "evidence-1-goal-com-ligue-1-preview"
+    "evidence-0-sky-sport-italia",
+    "evidence-1-whoscored",
+    "evidence-2-sports-mole"
    ],
-   "rationale": "The assessment rests primarily on two factual items from a major football media outlet (Goal.com preview): PSG's 5/5 H2H dominance with Brest scoreless in the last three meetings, and PSG's unusually weak recent form (1W 2D 2L, home loss to Monaco). Both are concrete, date-stamped, cross-checkable facts (H2H consistency with ESPN noted; form consistent with league table), and they are appropriately weighed in opposing directions rather than cherry-picked. The probability allocation (0.50/0.28/0.22) logically reflects this tension: favourite status from H2H and squad availability, elevated draw/home probability from Brest's unbeaten start and PSG's defensive frailty. The reasoning explicitly incorporates a contrary case and lists honest limitations (no lineups at T-24, no odds data per market-blind contract, elevated outcome variance). Evidence item [3] (Tactical Logic AI YouTube) is correctly self-flagged as low-weight/directional only and is not treated as material. One minor weakness: 'full squad availability' in the summary is asserted without a cited source, and the source base is somewhat narrow (one primary outlet), which caps confidence below 'high'. However, this is a form/style gap, not a disqualifying flaw: no fabricated claims, no hindsight contamination, no market data leakage, veto list empty. CLEAR, medium-high confidence.",
-   "packet_digest_echo_check": "sha256:cc2e38a616bbd4227eee0ec8c3ff9950b39fe30734b8e5a403c2f060c7f64326"
+   "rationale": "研究质量良好。三条核心证据相互独立且交叉一致：Sky Sport Italia（主流意大利媒体，T-1 伤停与首发预测）、WhoScored（独立数据站点，伤停与积分/客场数据）、Sports Mole（第三方统计模型 58/25/17，与市场定价 0.56/0.25/0.17 高度一致）。推理链完整：主队主场2连胜、历史主场胜率58%、伤停仅为轮换级，客队伤停更多且3轮仅进2球，支持主胜排序。反方观点（Cagliari 历史苦主、主队一周双赛疲劳、客队防守稳固）被明确记录在 contrary_case 中并反映为 medium 置信度，而非被忽视。limitations 诚实披露了首发未官宣与天气信息缺失。Sportskeeda 为聚合站点，标注为辅助佐证，权重处理恰当，未计入 material evidence。未发现夸大、选择性引用或与市场一致性异常的问题。综合判定 CLEAR，置信度略压因模型概率与市场几乎重合（无显著 edge 信息），且存在合理平局风险，故 0.78 而非更高。",
+   "packet_digest": "sha256:cd84e3c337ba48364b63b9616de0940903600eca5a309ab71b3c5e0bc89dc523"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:605ebe9d-933d-4967-b0dd-573dd2dc40cd",
-   "run_id": "605ebe9d-933d-4967-b0dd-573dd2dc40cd",
+   "session_key": "agent:polymarket-judge-b:subagent:718844d3-de6b-44cb-aaca-6b5d259a17aa",
+   "run_id": "718844d3-de6b-44cb-aaca-6b5d259a17aa",
    "model": "glm-5.2",
-   "source": "transcript-collect:a039bab5-a44c-4282-9acb-1ab0b28627e0.jsonl"
+   "source": "transcript-collect:b2ea2ad8-e087-4332-8cda-7860e1306fe3.jsonl"
+  }
+ },
+ {
+  "case_id": "daily-20260912T120522Z-m002-t24-9f07e162b3dd",
+  "judge_id": "judge-a",
+  "output": {
+   "case_id": "daily-20260912T120522Z-m002-t24-9f07e162b3dd",
+   "judge_id": "judge-a",
+   "label": "WATCH",
+   "confidence": 0.62,
+   "material_evidence_ids": [
+    "evidence-1-sports-mole",
+    "evidence-2-sports-mole-head-to-head-feature"
+   ],
+   "rationale": "The research is internally consistent, the ranking (away > draw > home) is supported by the cited evidence, and limitations are candidly disclosed. However, both material evidence items come from a single source (Sports Mole, same URL), creating source-concentration risk; the summary's claims about Coventry's goalless start and Carabao Cup results are not backed by any cited evidence item; no market prices, odds, or advanced statistics (xG) were consulted; and Coventry's squad availability was not verified. The reasoning is plausible — Brighton's superior squad quality, H2H edge, and Coventry's poor scoring form justify a moderate away edge — but the forecast (0.51/0.27/0.22) rests on thinner, single-source evidence than its medium-confidence label implies, and the contrary case is non-trivial (Brighton absences, rotation risk, Coventry's home cup upset potential). No integrity red flags or hindsight contamination detected; quality concerns warrant WATCH rather than CLEAR or VETO.",
+   "packet_digest": "sha256:3c5b89fcfb133b269577ec103c42de1153516920674f4034e8d98f47975ec83d"
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-a:subagent:1bd92f1b-4a2d-450c-ba95-06923de10f4c",
+   "run_id": "1bd92f1b-4a2d-450c-ba95-06923de10f4c",
+   "model": "glm-5.2",
+   "source": "transcript-collect:6801c63e-480d-4a14-88a4-c29e45763d20.jsonl"
+  }
+ },
+ {
+  "case_id": "daily-20260912T120522Z-m002-t24-9f07e162b3dd",
+  "judge_id": "judge-b",
+  "output": {
+   "case_id": "daily-20260912T120522Z-m002-t24-9f07e162b3dd",
+   "judge_id": "judge-b",
+   "packet_digest": "sha256:3c5b89fcfb133b269577ec103c42de1153516920674f4034e8d98f47975ec83d",
+   "label": "CLEAR",
+   "confidence": 0.6,
+   "material_evidence_ids": [
+    "evidence-1-sports-mole",
+    "evidence-2-sports-mole-head-to-head-feature"
+   ],
+   "rationale": "Research is internally coherent and matches the stated ranking/confidence. Both evidence items come from a reputable UK football outlet (Sports Mole) with match-report-based claims (Brighton's 1W-1D-1L form) and historical H2H aggregation (28-23-19 over 70 meetings), both directly supporting the 'away' top ranking; both are material to the conclusion. Strengths: honest limitations (no odds consulted per market-blind contract, no xG, unverified Coventry squad availability, lineups unannounced at T-24), an explicit contrary_case acknowledging Brighton injuries (Mitoma, Tzimas), rotation risk, and Coventry's capable cup/pre-season showings, and a calibrated medium-confidence forecast (0.51/0.27/0.22) that is plausible given the described form gap (Coventry goalless in three league games vs Brighton's attacking output). Weaknesses that cap confidence but do not warrant WATCH/VETO: all evidence is single-source (same Sports Mole article for both items); several load-bearing claims in the summary (Coventry's 0-3/0-4/0-1/0-1 results, injury statuses) are asserted without dedicated evidence items; the 70-meeting H2H is largely stale-era data and only weakly probative. None of these rise to a contract violation or evidence-quality failure; the conclusion is adequately supported for a medium-confidence medium-stakes assessment."
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-b:subagent:3bca4630-e3d2-4251-9af8-93983a3c2975",
+   "run_id": "3bca4630-e3d2-4251-9af8-93983a3c2975",
+   "model": "glm-5.2",
+   "source": "transcript-collect:4c4460a3-5c0f-4843-85af-08b23f203874.jsonl"
   }
  }
 ]

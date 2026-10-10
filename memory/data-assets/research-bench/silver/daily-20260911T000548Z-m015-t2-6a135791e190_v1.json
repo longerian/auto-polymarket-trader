@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m015-t2-6a135791e190",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-fox-sports-player-news-citing-coach-presser",
+      "evidence-1-sports-mole-preview-citing-coach-thioune",
+      "evidence-3-fox-sports-recent-results",
+      "evidence-4-the-football-faithful-odds-recorded-2026-09-10-20-23-utc"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

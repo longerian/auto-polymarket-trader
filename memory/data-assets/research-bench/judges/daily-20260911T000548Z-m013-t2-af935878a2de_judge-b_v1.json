@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260911T000548Z-m013-t2-af935878a2de",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:8fb920eeb336ba35b4ab1268fd73e873da1711b151dbd94d6bc18f9946a3b809",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-playmakerstats-preview",
+    "evidence-1-sports-mole",
+    "evidence-2-made-in-mon-gasque-ouest-france",
+    "evidence-3-fotmob",
+    "evidence-4-whoscored"
+  ],
+  "rationale": "证据链结构完整且分层合理：聚合数据商赛前面板（积分/近轮战绩）、Sports Mole 伤停预览、法国本地媒体 probable XI、FotMob 独立数据库交叉验证，四个正向来源相互印证摩纳哥阵容完整度与状态优势；WhoScored 作为反向证据被显式纳入并用于压低置信度（medium 而非 high），contrary_case 与 limitations 诚实披露了 Meinau 上次 5-4 交锋、斯特拉斯堡主场火力及摩纳哥少休一天的风险。排序 away > home > draw 与市场方向一致（market_consistency: aligned），无 overreach 于市场反方向的激进结论。局限处理规范：官方首发未公布已登记、missing-signals 已核对、天气影响已评估。所有证据发布时间均早于 cutoff，无 hindsight 污染迹象。理由与结论匹配度良好，结论 CLEAR。唯一保留：probable XI 均为预测而非官方确认，且斯特拉斯堡上轮 6-2 的状态强度使爆冷尾部风险高于置信区间下限，故 confidence 不给满值。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:75dcb102-09dc-4ac0-b933-9fcc080e6af1",
+    "run_id": "75dcb102-09dc-4ac0-b933-9fcc080e6af1",
+    "model": "glm-5.2"
+  }
+}
