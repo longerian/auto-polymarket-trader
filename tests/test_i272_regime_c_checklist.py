@@ -38,6 +38,7 @@ from scripts.check_regime_c_readiness import (  # noqa: E402
     EXIT_FLAG_ALREADY_ON,
     EXIT_NOT_READY,
     EXIT_READY,
+    REGIME_B_MIN_SAMPLES,
     build_checklist,
 )
 from scripts.check_regime_c_readiness import (  # noqa: E402
@@ -192,6 +193,43 @@ def _ledger(
     return ledger
 
 
+def _regime_b_state(
+    tmp_path: Path,
+    *,
+    settled: int = REGIME_B_MIN_SAMPLES,
+    concluded: bool | None = True,
+    db_exists: bool = True,
+) -> tuple[Path, Path]:
+    """#379 fixture: a hermetic sqlite DB with ``settled`` settled
+    edge-sized-v2 rows + the user-authored ruling marker."""
+    import sqlite3
+
+    db_path = tmp_path / "trader-fixture.db"
+    marker_path = tmp_path / "regime-b-conclusion.json"
+    if db_exists:
+        with sqlite3.connect(db_path) as conn:
+            conn.execute(
+                "CREATE TABLE strategy_results ("
+                "strategy_id TEXT, market_id TEXT, resolved_at TEXT, "
+                "winning_outcome TEXT, decision_hit INTEGER, "
+                "decision_return_per_share REAL, execution_status TEXT, "
+                "executed_shares REAL, executed_cost REAL, fee_amount REAL, "
+                "payout REAL, realized_pnl REAL, payload_json TEXT)"
+            )
+            for i in range(settled):
+                conn.execute(
+                    "INSERT INTO strategy_results (strategy_id, "
+                    "execution_status) VALUES (?, 'paper_settled')",
+                    (f"edge-sized-v2:20260901T000000Z:{4000000 + i}:home",),
+                )
+    if concluded is not None:
+        marker_path.write_text(
+            json.dumps({"concluded": concluded, "decided_by": "user"}),
+            encoding="utf-8",
+        )
+    return db_path, marker_path
+
+
 def _fs_snapshot(root: Path) -> dict[Path, tuple[bytes | None, float]]:
     snap: dict[Path, tuple[bytes | None, float]] = {}
     for path in sorted(root.rglob("*")):
@@ -218,6 +256,7 @@ def test_flag_on_hard_refusal(tmp_path: Path) -> None:
         "domain_injectable_lessons",
         "delegation_provenance_stamped",
         "hash_preview_changed",
+        "regime_b_conclusion_done",
     ):
         check = checklist["checks"][name]
         assert check["status"] == "PENDING"
@@ -279,7 +318,15 @@ def test_all_green_promotion_ready(tmp_path: Path) -> None:
     _registry(registry_root)
     runs_dir = tmp_path / "runs"
     _ledger(runs_dir)  # lesson_off control group accumulating (flag OFF)
-    checklist = build_checklist(_config_off(tmp_path), registry_root, runs_dir, now=NOW)
+    db_path, marker_path = _regime_b_state(tmp_path)  # #379: B gate green
+    checklist = build_checklist(
+        _config_off(tmp_path),
+        registry_root,
+        runs_dir,
+        now=NOW,
+        db_path=db_path,
+        regime_b_marker_path=marker_path,
+    )
 
     assert checklist["checks"]["flag_lesson_context_off"]["status"] == "PASS"
     assert checklist["checks"]["registry_loadable"]["status"] == "PASS"
@@ -308,6 +355,156 @@ def test_all_green_promotion_ready(tmp_path: Path) -> None:
     ] == 1
     assert checklist["promotion_ready"] is True
     assert checklist["exit_code"] == EXIT_READY
+    # #379: sequencing check participates in the all-green verdict
+    regime_b = checklist["checks"]["regime_b_conclusion_done"]
+    assert regime_b["status"] == "PASS"
+    assert regime_b["details"]["settled_samples"] == REGIME_B_MIN_SAMPLES
+    assert regime_b["details"]["concluded"] is True
+
+
+# ── 3a. #379: regime B sequencing gate ───────────────────────────────────
+
+
+def test_regime_b_below_sample_floor_is_pending(tmp_path: Path) -> None:
+    """n<30 → PENDING even if EVERYTHING else is green (the exact
+    9/21 failure mode: technical green inviting premature flip)."""
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)
+    db_path, marker_path = _regime_b_state(
+        tmp_path, settled=REGIME_B_MIN_SAMPLES - 1, concluded=True
+    )
+    checklist = build_checklist(
+        _config_off(tmp_path),
+        registry_root,
+        runs_dir,
+        now=NOW,
+        db_path=db_path,
+        regime_b_marker_path=marker_path,
+    )
+    regime_b = checklist["checks"]["regime_b_conclusion_done"]
+    assert regime_b["status"] == "PENDING"
+    assert regime_b["details"]["reason"] == "regime_b_samples_below_floor"
+    assert regime_b["details"]["settled_samples"] == REGIME_B_MIN_SAMPLES - 1
+    assert checklist["promotion_ready"] is False
+    assert checklist["exit_code"] == EXIT_NOT_READY
+
+
+def test_regime_b_ruling_marker_missing_is_pending(tmp_path: Path) -> None:
+    """Samples ≥30 but no user ruling marker → PENDING: the unified
+    ruling is a HUMAN act, never machine-inferred."""
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)
+    db_path, marker_path = _regime_b_state(tmp_path, concluded=None)
+    checklist = build_checklist(
+        _config_off(tmp_path),
+        registry_root,
+        runs_dir,
+        now=NOW,
+        db_path=db_path,
+        regime_b_marker_path=marker_path,
+    )
+    regime_b = checklist["checks"]["regime_b_conclusion_done"]
+    assert regime_b["status"] == "PENDING"
+    assert regime_b["details"]["reason"] == "regime_b_ruling_marker_missing"
+    assert checklist["promotion_ready"] is False
+
+
+def test_regime_b_db_missing_is_pending_not_crash(tmp_path: Path) -> None:
+    """Missing/unreadable DB → fail-closed PENDING, never crash,
+    never PASS."""
+    checklist = build_checklist(
+        _config_off(tmp_path),
+        tmp_path / "registry",
+        tmp_path / "runs",
+        db_path=tmp_path / "nonexistent" / "trader.db",
+        regime_b_marker_path=tmp_path / "regime-b-conclusion.json",
+    )
+    regime_b = checklist["checks"]["regime_b_conclusion_done"]
+    assert regime_b["status"] == "PENDING"
+    assert regime_b["details"]["reason"] == "regime_b_db_unreadable"
+
+
+def test_regime_b_db_table_missing_is_pending_not_crash(tmp_path: Path) -> None:
+    """R1-P2: DB file EXISTS but strategy_results table is absent
+    (OperationalError) → fail-closed PENDING, never crash."""
+    import sqlite3
+
+    db_path = tmp_path / "trader-empty.db"
+    with sqlite3.connect(db_path) as conn:
+        conn.execute("CREATE TABLE unrelated (id INTEGER)")
+    checklist = build_checklist(
+        _config_off(tmp_path),
+        tmp_path / "registry",
+        tmp_path / "runs",
+        db_path=db_path,
+        regime_b_marker_path=tmp_path / "regime-b-conclusion.json",
+    )
+    regime_b = checklist["checks"]["regime_b_conclusion_done"]
+    assert regime_b["status"] == "PENDING"
+    assert regime_b["details"]["reason"] == "regime_b_db_unreadable"
+    assert "db_error" in regime_b["details"]
+
+
+def test_regime_b_marker_corrupt_json_is_pending_not_crash(tmp_path: Path) -> None:
+    """R1-P2: corrupt marker JSON → PENDING with marker_error,
+    never crash ( AttributeError-free by design )."""
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)
+    db_path, marker_path = _regime_b_state(tmp_path)
+    marker_path.write_text('{"concluded": tru', encoding="utf-8")  # corrupt
+    checklist = build_checklist(
+        _config_off(tmp_path),
+        registry_root,
+        runs_dir,
+        now=NOW,
+        db_path=db_path,
+        regime_b_marker_path=marker_path,
+    )
+    regime_b = checklist["checks"]["regime_b_conclusion_done"]
+    assert regime_b["status"] == "PENDING"
+    assert regime_b["details"]["reason"] == "regime_b_ruling_marker_missing"
+    assert "marker_error" in regime_b["details"]
+    assert checklist["promotion_ready"] is False
+
+
+def test_regime_b_marker_scalar_and_loose_values_never_pass(tmp_path: Path) -> None:
+    """R1-P1: bare-scalar marker ("true", [true], 123) must not
+    crash; loose concluded values ("false"/"yes"/1) must NOT flip
+    the gate to PASS — strict ``is True`` semantics."""
+    registry_root = tmp_path / "registry"
+    _registry(registry_root)
+    runs_dir = tmp_path / "runs"
+    _ledger(runs_dir)
+    db_path, _ = _regime_b_state(tmp_path, concluded=None)
+    marker_path = tmp_path / "regime-b-conclusion.json"
+    for bad_payload in (
+        '"true"',
+        "[true]",
+        "123",
+        '{"concluded": "true"}',
+        '{"concluded": "false"}',
+        '{"concluded": "yes"}',
+        '{"concluded": 1}',
+    ):
+        marker_path.write_text(bad_payload, encoding="utf-8")
+        checklist = build_checklist(
+            _config_off(tmp_path),
+            registry_root,
+            runs_dir,
+            now=NOW,
+            db_path=db_path,
+            regime_b_marker_path=marker_path,
+        )
+        regime_b = checklist["checks"]["regime_b_conclusion_done"]
+        assert regime_b["status"] == "PENDING", bad_payload
+        assert regime_b["details"]["concluded"] is False, bad_payload
+        assert checklist["promotion_ready"] is False, bad_payload
 
 
 def test_no_ledger_records_is_pending_not_fail(tmp_path: Path) -> None:
@@ -376,6 +573,7 @@ def test_cli_exit_codes(tmp_path: Path, capsys) -> None:
     # timestamps so the recency window (P2-2) sees them.
     fresh = datetime.now(tz=UTC).isoformat(timespec="seconds")
     _ledger(runs_dir, started_at=fresh, finished_at=fresh)
+    db_path, marker_path = _regime_b_state(tmp_path)
     # all green → 0
     assert (
         readiness_main(
@@ -386,6 +584,10 @@ def test_cli_exit_codes(tmp_path: Path, capsys) -> None:
                 str(registry_root),
                 "--runs-dir",
                 str(runs_dir),
+                "--db-path",
+                str(db_path),
+                "--regime-b-marker",
+                str(marker_path),
                 "--json",
             ]
         )

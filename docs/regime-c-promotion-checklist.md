@@ -30,6 +30,8 @@ python scripts/check_regime_c_readiness.py --json   # 仅 JSON
 | 4 | `injectable_lesson_buckets` | 经 #253 market-blind 过滤后可注入 lesson 数，按 #271 canonical league 分桶 × support status（每桶含 `entries`/`injectable`/`by_support` 细分）；**可注入 ≥1 = PASS，0 = PENDING**（空处理无意义，先积累证据）——判定与声明严格一致 | 注入桶统计（含 by_support） | 用户 | 脚本（自动） |
 | 5 | `delegation_provenance_stamped` | **近 14 天**（`RECENCY_WINDOW_DAYS`）delegation ledger 行带 #270 treatment provenance（`lesson_context_status != None`），且 OFF flag 下 lesson_off 对照组在自动积累（reason=`wiring_off`）；无记录 = PENDING；有记录但近 14 天无新时间戳记录 = PENDING（数据未积累，绝不 PASS） | `runs/*/delegations.jsonl` 分治疗统计（近期窗口内计数） | 用户 | 脚本（自动） |
 | 6 | `hash_preview_changed` | 纯内存预演：当前身份哈希 vs flag-ON 影子哈希**必须不同**（相同 = flag 未参与决策身份，违反 #272 契约 = FAIL）。实现：`config.strategy_v2.model_copy(update=...)` 内存副本 + `ab_decision_config_revision`，**不改 config.py 默认值、不写任何文件** | 双哈希对比 + 重冻结消费方清单 | 用户 | 脚本（自动） |
+| 7 | `domain_injectable_lessons` | #302 PR-D3：至少 1 条 SUPPORTED 且过 market-blind 投影的 domain_insight lesson（非 superseded）；0 条 = PENDING；scene/direction 词表覆盖只作观察项不作门槛 | 可注入 SUPPORTED domain lesson 计数 + 词表覆盖观测值 | 用户 | 脚本（自动） |
+| 8 | `regime_b_conclusion_done` | #379 时序门：regime C 必须排在 Regime B（V1/V2 同卡四 Gate 对照）终审之后。两段式 fail-closed：(a) trader.db 中 edge-sized-v2 已结算 paper 样本 ≥30（不足/库不可读 = PENDING）；(b) `data/regime-b-conclusion.json` 存在且 `concluded=true`（**该文件仅由用户终裁后人工落盘，脚本/cron 永不写入**；缺失/false/损坏 = PENDING）。两项全过才 PASS | 样本计数（n/30）+ 终审标记状态 | 用户（终裁 + 落盘标记） | 脚本（只读自动） |
 
 ## Issue #272 原有三项 → 本检查单落点
 
