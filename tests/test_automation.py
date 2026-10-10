@@ -1977,12 +1977,9 @@ def _hermetic_live():
 def test_issue63_r3_auto_execute_clean_terminal_stops_session(
     tmp_path, monkeypatch
 ):
-    # Hermetic (issue #87): the auto-execute path builds the live
-    # gateway eagerly; inject FAKE credentials so this test never
-    # depends on a real environment (same pattern as test_polymarket_live).
-    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)  # valid-hex fake key
-    monkeypatch.setenv("POLYMARKET_FUNDER_ADDRESS", "0x0000000000000000000000000000000000000001")
-    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
+    # Hermetic (issue #87, superseded by #377): the live gateway is
+    # injected via live_builder=_hermetic_live below; no credentials
+    # are read and no network is touched.
     """R2 review P1-1: in a REAL auto-enabled flow with a sibling
     pending, after a clean auto execution (submitted + synchronized) the
     current occurrence's output must STOP the session —
@@ -2672,14 +2669,9 @@ def test_i127_p03_presubmission_failure_returns_to_durable_t2_retry(
     from trader.execution import PreSubmissionFailure
     from trader.models import ExecutionMode
 
-    # Hermetic (issue #87): the auto-execute path builds the live gateway
-    # eagerly; inject FAKE credentials (same pattern as the #63 test).
-    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)
-    monkeypatch.setenv(
-        "POLYMARKET_FUNDER_ADDRESS",
-        "0x0000000000000000000000000000000000000001",
-    )
-    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
+    # Hermetic (#377): live_builder=_hermetic_live below removes any
+    # credential/network dependency; the fake env keys from #87 are
+    # no longer needed.
 
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()
@@ -2850,13 +2842,6 @@ def _i127_r3_drive_to_approval(tmp_path, monkeypatch, auto_execute=True):
     from trader.automation import automation_run_id, dispatch_due_t2_work
     from trader.cli import CodexTraderApp
     from trader.models import ExecutionMode
-
-    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)
-    monkeypatch.setenv(
-        "POLYMARKET_FUNDER_ADDRESS",
-        "0x0000000000000000000000000000000000000001",
-    )
-    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
 
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()

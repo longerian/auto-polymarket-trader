@@ -222,7 +222,7 @@ def candidate_lifecycle(
                 (strategy_key, version),
             ).fetchone()
         except sqlite3.OperationalError as exc:
-            if "no such table" not in str(exc):
+            if "no such table: strategy_definitions" not in str(exc):
                 raise
             return None
         return str(row[0]) if row is not None else None
