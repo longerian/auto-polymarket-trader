@@ -1935,9 +1935,11 @@ def test_module_imports_only_allowed_dependencies():
     # added the additive provider-neutral reconciliation module (plus
     # its additive c4b3a persistence-contract import), V3-04V3c4b3b
     # added the additive terminal spawn-effect proof module over the
-    # same two persistence contracts, and V3-04V3c4c1 added the
+    # same two persistence contracts, V3-04V3c4c1 added the
     # additive descriptor-scoped terminal-proof inventory module over
-    # the same existing contracts; the 04A module's own dependency
+    # the same existing contracts, and V3-04V3c4c2 added the additive
+    # inventory-gated spawn completion module over the same existing
+    # contracts; the 04A module's own dependency
     # fence above is unchanged.
     assert package_imports == {
         "trader.application.product_control_read",
@@ -1951,6 +1953,7 @@ def test_module_imports_only_allowed_dependencies():
         "trader.application.sidecar_prepare_fact_producer",
         "trader.application.sidecar_prepare_persistence",
         "trader.application.sidecar_spawn_attempt_request",
+        "trader.application.sidecar_spawn_completion",
         "trader.application.sidecar_spawn_effect_proof",
         "trader.application.sidecar_spawn_intent",
         "trader.application.sidecar_spawn_provider_outcome",

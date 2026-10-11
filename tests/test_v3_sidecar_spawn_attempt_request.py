@@ -3096,11 +3096,12 @@ def test_public_exports_are_available():
         assert name in persistence.__all__
         assert getattr(persistence, name) is not None
     # No executor, outcome, sequence-4, or handle surface is added.
+    # V3-04V3c4c2 landed the one inventory-gated completion request;
+    # every other future-slice name stays absent.
     for later_surface in (
         "SidecarSpawnExecutor",
         "SidecarSpawnOutcome",
         "SidecarSpawnAttemptOutcome",
-        "CompleteSidecarSpawnRequest",
         "SidecarSpawnCompletedRequest",
     ):
         assert not hasattr(application, later_surface)
