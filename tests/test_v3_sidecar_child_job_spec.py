@@ -820,6 +820,48 @@ def test_constructor_rejects_impostor_identity_scalars(tmp_path):
                 _replace(spec, **{owner: drifted})
 
 
+@pytest.mark.parametrize(
+    "parent_change",
+    [
+        {"job_type": "unrelated.job.type"},
+        {"subject_type": JobSubjectType.CANDIDATE},
+        {"subject_id": "occ-dr-foreign"},
+        {
+            "job_type": "unrelated.job.type",
+            "subject_type": JobSubjectType.PROVIDER,
+            "subject_id": "occ-dr-foreign",
+        },
+    ],
+)
+def test_self_consistently_rehashed_foreign_parent_rejects(tmp_path, parent_change):
+    with c4b1._attempt_scene(tmp_path, "foreign-parent.db") as scene:
+        completion, _ = _committed(scene)
+        spec = project_sidecar_child_job_specs(completion)[0]
+        # The foreign parent keeps the exact job id (and key) so the
+        # checkpoint binding cannot catch it first; only the fixed
+        # parent/occurrence matrix rejects the rehashed value.
+        foreign = dataclasses.replace(spec.parent_job_identity, **parent_change)
+        with pytest.raises(ValueError):
+            _recomputed(spec, parent_job_identity=foreign)
+        with pytest.raises(ValueError):
+            _replace(spec, parent_job_identity=foreign)
+
+
+def test_rehashed_genuine_parent_still_constructs(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "genuine-parent.db") as scene:
+        completion, _ = _committed(scene)
+        spec = project_sidecar_child_job_specs(completion)[0]
+        assert spec.parent_job_identity.job_type == "daily_review.sidecar"
+        assert spec.parent_job_identity.subject_type is JobSubjectType.OCCURRENCE
+        assert spec.parent_job_identity.subject_id == spec.occurrence_id
+        assert (
+            _recomputed(
+                spec, parent_job_identity=copy.deepcopy(spec.parent_job_identity)
+            )
+            == spec
+        )
+
+
 def test_constructor_rejects_non_sequence4_checkpoint_shapes(tmp_path):
     with c4b1._attempt_scene(tmp_path, "shape.db") as scene:
         completion, inventory = _committed(scene)

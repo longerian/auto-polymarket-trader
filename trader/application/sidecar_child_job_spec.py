@@ -64,7 +64,8 @@ reflectively malformed nested value cannot survive beside a
 self-consistently recomputed unit fingerprint, and the complete
 checkpoint record with its evidence — reconstructs the checkpoint's
 canonical semantic fingerprint and derived id through the public pure
-helpers, enforces the fixed prospective job-identity matrix, and
+helpers, enforces the fixed sidecar parent/occurrence matrix and the
+fixed prospective job-identity matrix, and
 re-derives every canonical identity — but it makes no claim to prove
 source genuineness: direct construction and copying of a fully self-
 consistent spec remain harmless pure data. Canonical identity
@@ -109,6 +110,7 @@ from trader.application.sidecar_spawn_terminal_inventory import (
     SidecarSpawnTerminalInventoryClassification,
 )
 from trader.jobs import (
+    DAILY_REVIEW_SIDECAR_JOB_TYPE,
     JobIdentity,
     JobSubjectType,
     SidecarCheckpointKind,
@@ -212,7 +214,8 @@ class SidecarChildJobSpec:
     module's canonical ``spec_fingerprint``/``spec_id``. Construction
     rechecks every exact built-in type, reruns the complete nested
     frozen constructors, reconstructs the checkpoint's canonical
-    semantics, enforces the fixed prospective job-identity matrix, and
+    semantics, enforces the fixed sidecar parent/occurrence matrix and
+    the fixed prospective job-identity matrix, and
     re-derives every canonical identity — a value whose carried
     identities do not reconstruct from its own fields rejects with
     fixed value-free text. A fully self-consistent value constructs
@@ -321,6 +324,7 @@ class SidecarChildJobSpec:
         _require_hex64("proof_fingerprint", self.proof_fingerprint)
         _require_text("accepted_external_handle", self.accepted_external_handle)
         self._prove_checkpoint()
+        self._prove_parent_identity()
         self._prove_job_identity()
         self._prove_canonical_identities()
 
@@ -375,6 +379,29 @@ class SidecarChildJobSpec:
             or derived_id != record.checkpoint_id
         ):
             _reject("checkpoint must reconstruct its canonical semantics")
+
+    def _prove_parent_identity(self) -> None:
+        """Prove the fixed sidecar parent/occurrence matrix.
+
+        The exact public daily-review sidecar job type, the
+        ``OCCURRENCE`` subject, and the parent subject binding to this
+        spec's exact occurrence are structural fields of the value
+        itself: a valid but unrelated ``JobIdentity`` cannot occupy the
+        parent slot of a self-consistently rehashed spec even though
+        the checkpoint check binds only the parent job id. This proves
+        only the value's own parent matrix, never source genuineness.
+        """
+
+        identity = self.parent_job_identity
+        if (
+            identity.job_type != DAILY_REVIEW_SIDECAR_JOB_TYPE
+            or identity.subject_type is not JobSubjectType.OCCURRENCE
+            or identity.subject_id != self.occurrence_id
+        ):
+            _reject(
+                "parent_job_identity must be the exact daily-review "
+                "sidecar occurrence parent of this specification"
+            )
 
     def _prove_job_identity(self) -> None:
         """Prove the fixed prospective job-identity matrix."""
