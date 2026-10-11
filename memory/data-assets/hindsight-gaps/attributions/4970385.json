@@ -1,0 +1,100 @@
+{
+  "market_id": "4970385",
+  "match": "BV Borussia 09 Dortmund vs. SV Werder Bremen",
+  "league": "Bundesliga (bun)",
+  "kickoff_context": "Bundesliga Matchday 5, Friday 9 Oct 2026, Signal Iduna Park",
+  "winning_outcome": "draw",
+  "score": "2-2",
+  "resolved_at": "2026-10-09T20:44:41Z",
+  "resolution_source": "gamma",
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261008T000405Z/research/m001.json",
+  "researched_at": "2026-10-08T00:18:46.644256Z",
+  "decision_cutoff_at": "2026-10-08T00:18:46.644256Z",
+  "original_forecast": {
+    "probabilities": {
+      "home": 0.6,
+      "draw": 0.22,
+      "away": 0.18
+    },
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "outcome_was_error": true
+  },
+  "attribution": {
+    "classification": "execution_of_known_risk",
+    "rationale": "The research artifact explicitly identified the realized failure pathway before kickoff. Its contrary_case stated: Dortmund's six-man defensive injury list (Ryerson, Schlotterbeck, Mane, Lerma, Konstantelias, Can) plus doubtful Karetsas left a makeshift back line, and Bremen's counter-attacking profile made 'an upset or a high-scoring draw ... a live outcome', citing the prior season's 4-3. The match materialized precisely along that flagged pathway: a makeshift Dortmund defense conceded twice to a Bremen side dangerous on the break, and ex-BVB striker Niclas Füllkrug scored a late equalizer to end Dortmund's perfect start (2-2). The probability allocation nonetheless assigned draw only 0.22 and home 0.60, i.e. the known risk was identified but underweighted, not missed. This is execution of a known, documented risk rather than an information gap; and while the late-equalizer manner adds variance flavor, the outcome channel was explicitly enumerated pre-match, so match_variance is the secondary reading, not primary.",
+    "secondary_classification_considered": "match_variance (late decisive goal) — rejected as primary because the exact draw pathway was explicitly flagged in the artifact's contrary_case and limitations[]"
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Niclas Füllkrug strikes late as Werder Bremen snatch dramatic late 2-2 draw at Borussia Dortmund",
+      "post_match_source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZ2NjQUxFNVgxS0xXY2g2N1NvM3J4cl9WZ0oxYVNtajRpbGd5X0dxeVNTWkc1QmZFMTB0dExBX25ZN0RTQXVFOFN4Zm1Td05MWldkZWZiU3JEUVpBbHZHcDFvVE8zQ0lDbF8tVDdYV3d2dnRCSzJqSFVZRm9XdlJvQm1Ea0xfenZuM0dCMUZPdWU1Rlp6Y3NEcC05bzVhU194ZzdmcWd1NU5jTkFBRVpwcGE5UmZ0dHIzVnc?oc=5",
+      "post_match_source_name": "Bundesliga.com (official league website)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-09T20:43:09Z",
+      "reliability_note": "League-governing-body official report; highest rung of the post-match source ladder. Headline facts (late Füllkrug goal, 2-2) consistent with gamma resolution timing (resolved_at 20:44:41Z, ~1 min after publication).",
+      "observed_match_fact": "Late equalizer by Niclas Füllkrug secured Werder Bremen a 2-2 draw at Signal Iduna Park."
+    },
+    {
+      "post_match_claim": "Fullkrug haunts former side as Bremen battle for 2-2 draw at Dortmund",
+      "post_match_source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQazdYYmhPZTNYOC1DWTFjV0tRcGpwSUlJaElqRXhCaFNVM0p2T2Z6bHFHZ0N2MHN6ZHB1Qzc3NXZCNUpUSEZVOEcwc0hscUF3VjlrbnQ1STdrZUFMbHhqbEJSQ3NLM1pPcDlSRzRzT3QzejN0cFphRDVUMFU4Q0R0eDZ3VzNwUFNfU25Zb0ZreFJpN01FV2ZfejNJMWo1UU1sOWZzdFcxaUo1d2RGZlE?oc=5",
+      "post_match_source_name": "Reuters",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-09T21:25:43Z",
+      "reliability_note": "Wire-service match report; high factual reliability for score/scorer claims. 'Former side' refers to Füllkrug's prior spell at Borussia Dortmund.",
+      "observed_match_fact": "Füllkrug, a former Dortmund player now at Werder Bremen, was the decisive scorer in the 2-2 draw."
+    },
+    {
+      "post_match_claim": "Borussia Dortmund 2-2 Werder Bremen: Fullkrug ends hosts' perfect Bundesliga start",
+      "post_match_source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdC1JMDdMTVdTZUtxTWplcG1naWpfQUZJeWtXaXRsR1RiVklyYUtybHdIaWJIWWhGeS1RZkNoQ1BwRHhwSFgtUUtxMlZuNThMZ2dsZHd5SUUxbHdxWXFQZU1VVWpzQ2NYLU9WMWlDS01QeVF5V2ptRUdwMUh6ZW8xT3BrTURha09FYklkLU1TZUwzcFhDc0tnRHVheHg0OW1pSFpBejJhN0pSN0lwMEJnQW5IVTZmTWlaSW1mZWlFY0prOUtPZHl1enlkc2tpZ3pSN3Rn?oc=5",
+      "post_match_source_name": "FotMob",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-09T20:45:06Z",
+      "reliability_note": "Match-data provider used by the original research artifact; consistent 2-2 final score with gamma resolution."
+    },
+    {
+      "post_match_claim": "Dortmund 2-2 Bremen: late twist in Bundesliga",
+      "post_match_source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPS2M5MEJLWFdnak5KRUh4SGJCOVhjQzhGQ29FRTZOamtsTHMtcW41V21nalhWb21wRVBxc3BvblBrZlg1OWJoUl9tZDhiZWNoaTBmV1dpdWNRZjZuT0loRnE4OFJub3FQRGdfdGFqVHllUjBaWlR0d05FdUZlbzJOY0pFdw?oc=5",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-09T20:36:27Z",
+      "reliability_note": "Live match-data provider; published near full time. Title corroborates the late-twist character of the equalizer."
+    },
+    {
+      "post_match_claim": "Waldemar Anton reacts to Borussia Dortmund's 'incredibly frustrating' draw against Werder Bremen",
+      "post_match_source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkxBRVdSa3VpNkk4Q0VzLVNhSWowQjh5V2xIWnRheFIweDVJbGlYT2RUX0o2UWw5WkltejlQMFZGWkIxQ25YcEZZNnFhNWNERjlKSHEwbTZoajBudUN0TzBPR3BwWk5wUHFXYzZFQUl1SGhNeTVnYWR1ZWtEaEpYcllWT0E0a1cwaFVvMjlDYU5vUQ?oc=5",
+      "post_match_source_name": "Yahoo Sports ( Dortmund player reaction)",
+      "post_match_source_type": "player_interview",
+      "post_match_published_at": "2026-10-10T08:30:00Z",
+      "reliability_note": "Post-match player interview relayed via aggregator; direct quote from Dortmund defender Waldemar Anton. Reflects Dortmund dominance-without-win pattern but is subjective framing, used only as corroboration.",
+      "observed_match_fact": "Dortmund players themselves framed the result as a frustrating draw rather than a deserved defeat context."
+    },
+    {
+      "post_match_claim": "Ein völlig neues Bremer Qualitätsmerkmal — Kicker Reportertalk aus Dortmund",
+      "post_match_source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVDR1cEpGMXdCSGxCVjhFRUVqVmNDSnNQYkdyUmt0T2h0MUhNQnhNOU5Jd21faVhFbWRyMnVsc1Y3OUo5TFJkWDNlZHpJMlBjMUdiLXpkMXlfME5Sb2s1eWZTbllGdUpDOThNWGdnX0hPZWVUM1pQbU9xbGh5VkhaVWtjUmI?oc=5",
+      "post_match_source_name": "Kicker",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-10-09T23:26:24Z",
+      "reliability_note": "Kicker (top rung of source ladder, German specialist football media) post-match reporter discussion; headline indicates Bremen showed a new quality marker at Dortmund, corroborating that Bremen's competitive level exceeded their pre-match away-form base rate."
+    },
+    {
+      "post_match_claim": "Dortmund 2-2 Bremen (9 Oct, 2026) Team Stats",
+      "post_match_source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTLWxDZGpOSWRyVUk5QV9NblBPRVgzbEVSZU16MDd0WjFPMGhNUGdyRzNkbUxYSmtVQzVQX2RTQ0ZPb2FPZHdvYnZWU3hGeXRubW9JMVRRU3h4OXJiNnNtQzByYnkybTJwei1UUzJR?oc=5",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-09T18:31:35Z",
+      "reliability_note": "ESPN team-stats page confirms fixture date (9 Oct 2026) and final score 2-2. Detailed xG/possession values not extracted (page requires JS); no numeric xG asserted here to avoid fabrication."
+    }
+  ],
+  "observations": [
+    "Pre-match buten un binnen piece 'Werders Füllkrug heiß auf Wiedersehen mit BVB' (published 2026-10-08T18:50:32Z) shows Füllkrug's Bremen return and motivation were publicly flagged — but only AFTER the decision_cutoff_at (2026-10-08T00:18:46Z), so it is recorded here as an observation only and cannot enter missing_signal_candidates (no verifiable pre-cutoff source located for Füllkrug's scoring form in this retrieval session).",
+    "Contrary-case in the artifact explicitly enumerated the high-scoring-draw pathway; realized outcome 2-2 with late equalizer matches it.",
+    "Numeric xG figures could not be retrieved from accessible sources during this session; classification does not depend on them."
+  ],
+  "missing_signal_candidates_note": "Classification is execution_of_known_risk, so missing_signal_candidates is intentionally omitted per contract; observations above record the one near-candidate that failed the pre_match_published_at <= decision_cutoff_at verification.",
+  "attribution_class": "execution_of_known_risk"
+}
