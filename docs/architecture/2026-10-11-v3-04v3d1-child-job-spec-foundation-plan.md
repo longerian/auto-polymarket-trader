@@ -161,3 +161,22 @@ c4c2 scenes; neither is covered by the initial focused suite:
 These are corrections within the frozen new module/test surface. Claude Code
 must implement and test them in the same session. Codex will re-review the
 new exact head; the implementation is not approved yet.
+
+## Codex independent review R2 — CHANGES REQUIRED
+
+R1 corrections at `1a097c284402a267be7b2fe770e6f75c80b34f60` close both
+original reproductions: malformed Unicode and a self-consistently rehashed
+invalid nested output now reject with fixed value-free errors. A further
+independent constructor probe found one internal binding gap: replace a valid
+spec's `parent_job_identity` with a valid `JobIdentity` whose `job_type` is an
+unrelated value and whose `subject_id` is a foreign occurrence, then recompute
+the spec fingerprint, prospective job id/key and spec id. The constructor
+accepts it because the checkpoint check binds only the parent `job_id`.
+
+The pure spec need not prove source genuineness, but it must preserve its own
+sidecar parent/occurrence matrix. Require the exact public
+`DAILY_REVIEW_SIDECAR_JOB_TYPE`, `JobSubjectType.OCCURRENCE`, and
+`parent_job_identity.subject_id == occurrence_id` inside the spec constructor,
+before canonical hashing. Add a self-consistently rehashed foreign-parent
+regression and keep the c4c2 genuine handoff unchanged. This correction stays
+within the new module/test surface; no new job or persistence authority.
