@@ -1,0 +1,36 @@
+{
+ "market_id": "4319490",
+ "match": "Schalke 04 vs Elversberg, 2026-09-20 (VELTINS-Arena)",
+ "attribution_class": "match_variance",
+ "post_match_evidence": [
+  {
+   "post_match_claim": "The match ended in a goalless draw, matching the settlement outcome of draw; Elversberg, ranked first by the research (away win probability 0.38 vs draw 0.28), failed to score for the first time in the league season.",
+   "post_match_source_url": "https://www.fotmob.com/matches/elversberg-vs-schalke-04/2t0x27",
+   "post_match_source_name": "FotMob match page (Opta data)",
+   "post_match_source_type": "match_data",
+   "post_match_published_at": "2026-09-20T23:59:59Z",
+   "reliability_note": "Structured match data from FotMob's Opta feed; corroborated independently by both club overview pages (result listed as '0-0 draw with Elversberg' on Schalke page and '0-0 draw at Schalke 04' on Elversberg page). Score/outcome cross-checked against settlement facts; no discrepancy.",
+   "observed_match_fact": "Full-time score 0-0; only +1 and +2 minutes added time, consistent with a low-event, chance-poor match."
+  },
+  {
+   "post_match_claim": "Elversberg's starting XI did not include Maurice Krattenmacher (their top league scorer with 3 goals this season per FotMob) nor Tom Zimmerschied; the attack was led by David Mokwa with Petkov, Darvich and Campbell behind him in a 4-2-3-1.",
+   "post_match_source_url": "https://www.fotmob.com/matches/elversberg-vs-schalke-04/2t0x27",
+   "post_match_source_name": "FotMob match page (lineups)",
+   "post_match_source_type": "match_data",
+   "post_match_published_at": "2026-09-20T23:59:59Z",
+   "reliability_note": "Official confirmed lineups via FotMob/Opta. Observed post-match fact only: official lineups are published approximately one hour before kickoff (kickoff 15:30 UTC), i.e. AFTER the decision cutoff of 12:05:17 UTC, so this was not knowable at decision time absent an earlier team-news report (none could be retrieved — search tools were unavailable during this session).",
+   "observed_match_fact": "Elversberg XI (4-2-3-1): Kristof - Gyamerah, Pinckert, Rohr, Günther - Keidel, Poręba - Petkov, Darvich, Campbell - Mokwa. Krattenmacher and Zimmerschied not in starting lineup."
+  },
+  {
+   "post_match_claim": "Schalke set up defensively in a 3-4-2-1 with the same defensive spine (Karius in goal; Becker, Katic, Kurucay back three) that had held Bayern Munich to a 0-0 home draw earlier in the season, and 40-year-old Edin Dzeko started as the lone striker — a pragmatic setup oriented at defensive solidity rather than an open game.",
+   "post_match_source_url": "https://www.fotmob.com/matches/elversberg-vs-schalke-04/2t0x27",
+   "post_match_source_name": "FotMob match page (lineups)",
+   "post_match_source_type": "match_data",
+   "post_match_published_at": "2026-09-20T23:59:59Z",
+   "reliability_note": "Lineup facts from FotMob/Opta; formation and personnel verifiable. Interpretation ('pragmatic setup') is an inference from personnel and prior Bayern 0-0 result, flagged as such. Notably, Schalke's season standout performer per FotMob is goalkeeper Loris Karius (7.69 rating), consistent with a defense-driven points haul.",
+   "observed_match_fact": "Schalke XI (3-4-2-1): Karius - Becker, Katic, Kurucay - Dina Ebimbe, El-Faouzi, Tanaka, Gosens - Karaman, Aouchiche - Dzeko."
+  }
+ ],
+ "missing_signal_candidates": [],
+ "summary": "Research ranked away win (Elversberg, 0.38) over draw (0.28); the match ended 0-0 (settlement facts). Divergence explanation: (1) Schalke's home defensive discipline — the same back three plus Karius that had already held Bayern to 0-0 at the VELTINS — again kept a clean sheet; this risk factor was explicitly named in the research contrary_case, and the research's own probability mass still gave draw a substantial 0.28. (2) Elversberg's attacking output was neutralized: their highest-scoring forward Krattenmacher did not start, and the side failed to score for the first time this season. However, official lineups were published after the 12:05:17 UTC decision cutoff, and web search was unavailable in this session (repeated timeouts), so no pre-cutoff source verifying attacker availability could be retrieved; accordingly that thread is treated as observation-only rather than a confirmed research gap. No veto was raised and the draw was a contemplated outcome (0.28) that materialized through ordinary low-scoring match variance rather than through an identifiable pre-decision information failure. Evidence-diff classification for the lineup/availability observations: 未查 (lineup availability not queried pre-decision, in part because lineups postdate the cutoff) but unverifiable as a pre-cutoff signal, hence overall attribution: match_variance."
+}

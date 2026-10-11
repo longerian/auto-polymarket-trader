@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-10-11T13:20:00Z",
+ "updated_at": "2026-10-11T15:03:00Z",
  "note": "2026-10-08 user decision: 3 stale stagings (4319490/4319528/4319505) discarded (moved to .staging-discarded-20261008/) for re-dispatch with 10/06 schema envelope; 4323343 missing-signals register row accepted as miss by user (high inherent variance noted, kept as lesson specimen).",
  "analyzed": [
   {
@@ -327,15 +327,16 @@
    "date": "2026-09-20",
    "class": "research_gap",
    "note": "2026-10-06 run a1 spawn timed out at 120s (bail-out); staging arrived late, discovered via diagnose, promoted a2. 2-1 home: Huijsen 52' last-man red (VAR upgrade) -> Grimaldo pen 53', Jonathan David 59', Rüdiger 89'; xG 2.38-0.32, 18-8 shots. research_gap: Huijsen 3 straight reds in 52 apps (all last-man) + Atlético targeted him in 9/2025 5-2 derby (The Athletic) + Mourinho pre-match defensive concern (Al Jazeera 9/19, pre-cutoff 12:03:58Z) were knowable but evidence[] did not connect them. 5 time-verified candidates; register row deferred to next run (single-write contract). ⚠️ red-card event carries high inherent variance — class judgment suggested for human review."
-  }
- ],
- "pending": [
+  },
   {
    "market_id": "4319490",
    "match": "Schalke 04 vs Elversberg",
    "date": "2026-09-20",
-   "note": "2026-10-11 run re-dispatch a1 with 10/06 schema envelope: 120s bounded wait timed out but staging arrived late; promote FAILED exit 4 (post_match_evidence[0] post_match_published_at not parseable tz-aware timestamp); staging left in place; needs human discard before re-dispatch"
-  },
+   "note": "2026-10-11 user chose manual field-fix and promote: post_match_published_at normalized from date-only 2026-09-20 to 2026-09-20T23:59:59Z; promoted to attributions/4319490.json",
+   "status": "analyzed"
+  }
+ ],
+ "pending": [
   {
    "market_id": "4319528",
    "match": "Fulham vs Manchester United",
