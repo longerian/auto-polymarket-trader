@@ -40,6 +40,7 @@ from types import SimpleNamespace
 import pytest
 
 import trader.application.sidecar_child_job_spec as spec_module
+import trader.application.sidecar_spawn_intent as spawn_intent_module
 from trader.application import (
     SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
     SIDECAR_CHILD_JOB_SPEC_FINGERPRINT_SCHEMA,
@@ -52,9 +53,11 @@ from trader.application import (
     SIDECAR_CHILD_JOB_TYPE,
     SidecarChildJobSpec,
     SidecarChildJobSpecRejection,
+    SidecarSpawnUnitDescriptor,
     project_sidecar_child_job_specs,
 )
 from trader.application.sidecar_child_job_spec import (
+    _CANONICAL_ENCODING_TEXT,
     _derive_idempotency_key,
     _derive_job_id,
     _derive_spec_fingerprint,
@@ -872,6 +875,87 @@ def test_constructor_rejects_wrong_nested_value_types(tmp_path, bad_type):
                 _replace(spec, **{field_name: bad_type})
 
 
+def _unit_with_drifted_output(spec, *, rehash: bool):
+    """One unit carrying a reflectively emptied output contract.
+
+    With ``rehash`` the unit's own canonical fingerprint is recomputed
+    over the drifted outputs exactly as an attacker would, so the
+    drifted unit passes the unchanged c4a unit constructor on its own;
+    without it the stale digest mismatches the payload.
+    """
+
+    drifted_output = copy.deepcopy(spec.unit.outputs[0])
+    object.__setattr__(drifted_output, "output_contract", "")
+    drifted_unit = copy.deepcopy(spec.unit)
+    object.__setattr__(drifted_unit, "outputs", (drifted_output,))
+    if rehash:
+        fingerprint = spawn_intent_module._sha256_hex(
+            spawn_intent_module._canonical_dumps(
+                spawn_intent_module._unit_fingerprint_payload(
+                    ordinal=drifted_unit.ordinal,
+                    work_item_ordinal=drifted_unit.work_item_ordinal,
+                    task_ordinal=drifted_unit.task_ordinal,
+                    work_item_id=drifted_unit.work_item_id,
+                    work_item_semantic_sha256=(drifted_unit.work_item_semantic_sha256),
+                    task_id=drifted_unit.task_id,
+                    task_spec_sha256=drifted_unit.task_spec_sha256,
+                    route_id=drifted_unit.route_id,
+                    route_fingerprint=drifted_unit.route_fingerprint,
+                    blind_packet_id=drifted_unit.blind_packet_id,
+                    blind_packet_sha256=drifted_unit.blind_packet_sha256,
+                    outputs=drifted_unit.outputs,
+                )
+            )
+        )
+        object.__setattr__(drifted_unit, "unit_fingerprint", fingerprint)
+    return drifted_unit
+
+
+def test_self_consistently_rehashed_invalid_output_rejects(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "rehash.db") as scene:
+        completion, _ = _committed(scene)
+        spec = project_sidecar_child_job_specs(completion)[0]
+        drifted_unit = _unit_with_drifted_output(spec, rehash=True)
+        # Control: the self-consistently rehashed drifted unit passes
+        # the unchanged c4a unit constructor on its own — the gap this
+        # correction closes sits in the spec constructor.
+        SidecarSpawnUnitDescriptor.__post_init__(drifted_unit)
+        # An unchanged rehash around the genuine unit still constructs
+        # and stays equal pure data.
+        assert _recomputed(spec, unit=copy.deepcopy(spec.unit)) == spec
+        # The self-consistently rehashed spec around the drifted unit
+        # rejects: every exact nested output constructor is rerun
+        # before any canonical hashing.
+        with pytest.raises(ValueError):
+            _recomputed(spec, unit=drifted_unit)
+
+
+def test_stale_digest_drifted_output_rejects(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "stale-output.db") as scene:
+        completion, _ = _committed(scene)
+        spec = project_sidecar_child_job_specs(completion)[0]
+        drifted_unit = _unit_with_drifted_output(spec, rehash=False)
+        with pytest.raises(ValueError):
+            _recomputed(spec, unit=drifted_unit)
+        with pytest.raises(ValueError):
+            _replace(spec, unit=drifted_unit)
+
+
+def test_constructor_rejects_non_exact_nested_output_values(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "output-class.db") as scene:
+        completion, _ = _committed(scene)
+        spec = project_sidecar_child_job_specs(completion)[0]
+        impostor = SimpleNamespace(
+            output_id=spec.unit.outputs[0].output_id,
+            output_contract=spec.unit.outputs[0].output_contract,
+            output_schema_sha256=spec.unit.outputs[0].output_schema_sha256,
+        )
+        drifted_unit = copy.deepcopy(spec.unit)
+        object.__setattr__(drifted_unit, "outputs", (impostor,))
+        with pytest.raises(ValueError):
+            _replace(spec, unit=drifted_unit)
+
+
 # -- 5. secret safety -----------------------------------------------------------------
 
 
@@ -941,6 +1025,36 @@ def test_exception_chaining_is_suppressed_at_the_boundary(tmp_path):
         with pytest.raises(ValueError) as value_error:
             _replace(spec, accepted_external_handle="drift")
         assert value_error.value.__suppress_context__ is True
+
+
+@pytest.mark.parametrize("surrogate", ["\ud800", "\udfff", "run-\ud800-1"])
+def test_unpaired_surrogates_reject_with_fixed_value_free_text(tmp_path, surrogate):
+    with c4b1._attempt_scene(tmp_path, "surrogate.db") as scene:
+        completion, _ = _committed(scene)
+        spec = project_sidecar_child_job_specs(completion)[0]
+        # Direct construction with stale identities: canonical hashing
+        # fails inside the constructor and must surface as the one
+        # fixed value-free rejection, never a raw encoder error.
+        with pytest.raises(ValueError) as stale_error:
+            _replace(spec, accepted_external_handle=surrogate)
+        assert stale_error.value.__suppress_context__ is True
+        assert str(stale_error.value) == _CANONICAL_ENCODING_TEXT
+        assert surrogate not in str(stale_error.value)
+        # Self-consistent recomputation hits the same normalized
+        # derivation helpers the public projector uses.
+        with pytest.raises(ValueError) as rehashed_error:
+            _recomputed(spec, accepted_external_handle=surrogate)
+        assert str(rehashed_error.value) == _CANONICAL_ENCODING_TEXT
+        assert surrogate not in str(rehashed_error.value)
+        # The derivation helper itself — the exact code the projector
+        # boundary wraps — rejects malformed text on any bound field
+        # before a raw UnicodeEncodeError could escape.
+        kwargs = _fingerprint_kwargs(spec)
+        kwargs["occurrence_id"] = surrogate
+        with pytest.raises(ValueError) as helper_error:
+            _derive_spec_fingerprint(**kwargs)
+        assert str(helper_error.value) == _CANONICAL_ENCODING_TEXT
+        assert helper_error.value.__suppress_context__ is True
 
 
 def test_no_partial_tuple_is_ever_returned(tmp_path):

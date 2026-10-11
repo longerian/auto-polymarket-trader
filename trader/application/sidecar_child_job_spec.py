@@ -58,14 +58,20 @@ identities and specs, while a different unit, handle, proof,
 descriptor, inventory, checkpoint, or occurrence cannot alias them.
 
 The spec constructor rechecks exact built-in types, reruns the
-complete nested frozen constructors (both identities, the unit with
-its ordered output expectations, and the complete checkpoint record
-with its evidence), reconstructs the checkpoint's canonical semantic
-fingerprint and derived id through the public pure helpers, enforces
-the fixed prospective job-identity matrix, and re-derives every
-canonical identity — but it makes no claim to prove source
-genuineness: direct construction and copying of a fully self-
-consistent spec remain harmless pure data. Entry rejects every
+complete nested frozen constructors — both identities, the unit with
+each exact ordered output expectation's own constructor rerun so a
+reflectively malformed nested value cannot survive beside a
+self-consistently recomputed unit fingerprint, and the complete
+checkpoint record with its evidence — reconstructs the checkpoint's
+canonical semantic fingerprint and derived id through the public pure
+helpers, enforces the fixed prospective job-identity matrix, and
+re-derives every canonical identity — but it makes no claim to prove
+source genuineness: direct construction and copying of a fully self-
+consistent spec remain harmless pure data. Canonical identity
+derivation normalizes every encoding failure — for example an
+unpaired Unicode surrogate — to the one fixed value-free rejection
+with suppressed chaining, at the constructor and at the public
+projection boundary alike. Entry rejects every
 forged, subclassed, copied, replaced, serialized, reflectively
 mutated, or noncommitted completion — including a genuine zero-write
 disposition, a stripped or reused capability, and nested
@@ -109,6 +115,7 @@ from trader.jobs import (
     SidecarCheckpointRecord,
     SidecarEvidenceRef,
     SidecarPhase,
+    SidecarPrepareOutputExpectation,
 )
 from trader.jobs.daily_review_sidecar import SIDECAR_IDENTIFIER_MAX_LENGTH
 from trader.persistence.sidecar_checkpoint import (
@@ -170,6 +177,12 @@ _NOT_PROJECTABLE_TEXT = (
 _PROJECTION_RELATION_TEXT = (
     "the completion's units, accepted proofs, and handles do not bind "
     "one exact ordered per-unit relation; no specification is projected"
+)
+
+_CANONICAL_ENCODING_TEXT = (
+    "the canonical specification payload must encode as fixed UTF-8 "
+    "canonical JSON; no specification identity is derived and no value "
+    "is rendered"
 )
 
 
@@ -247,10 +260,25 @@ class SidecarChildJobSpec:
             _reject("checkpoint must be a SidecarCheckpointRecord")
         if type(self.unit) is not SidecarSpawnUnitDescriptor:
             _reject("unit must be a SidecarSpawnUnitDescriptor")
+        # The unit's own constructor requires exact output classes but
+        # never reruns each nested output's constructor, so a
+        # reflectively malformed expectation — for example an emptied
+        # ``output_contract`` — would survive beside a self-consistently
+        # recomputed unit fingerprint; every exact nested output value
+        # is constructor-proven here before any canonical hashing.
+        if type(self.unit.outputs) is not tuple or not self.unit.outputs:
+            _reject("the unit must carry ordered non-empty output expectations")
+        for output in self.unit.outputs:
+            if type(output) is not SidecarPrepareOutputExpectation:
+                _reject(
+                    "nested unit outputs must be SidecarPrepareOutputExpectation values"
+                )
         try:
             JobIdentity.__post_init__(self.job_identity)
             JobIdentity.__post_init__(self.parent_job_identity)
             SidecarSpawnUnitDescriptor.__post_init__(self.unit)
+            for output in self.unit.outputs:
+                SidecarPrepareOutputExpectation.__post_init__(output)
             SidecarCheckpointRecord.__post_init__(self.checkpoint)
             for evidence in self.checkpoint.evidence:
                 SidecarEvidenceRef.__post_init__(evidence)
@@ -461,46 +489,9 @@ def project_sidecar_child_job_specs(
             or len(handle) > SIDECAR_IDENTIFIER_MAX_LENGTH
         ):
             _reject_projection(_PROJECTION_RELATION_TEXT)
-        fingerprint = _derive_spec_fingerprint(
-            spec_contract_version=SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
-            occurrence_id=descriptor.occurrence_id,
-            parent_job_identity=descriptor.parent_job_identity,
-            parent_job_fingerprint=descriptor.parent_job_fingerprint,
-            descriptor_contract_version=(descriptor.descriptor_contract_version),
-            descriptor_id=descriptor.descriptor_id,
-            descriptor_fingerprint=descriptor.descriptor_fingerprint,
-            inventory_contract_version=(inventory.inventory_contract_version),
-            inventory_id=inventory.inventory_id,
-            inventory_fingerprint=inventory.inventory_fingerprint,
-            checkpoint=checkpoint,
-            unit=unit,
-            proof_id=proof.proof_id,
-            proof_fingerprint=proof.proof_fingerprint,
-            accepted_external_handle=handle,
-        )
-        job_id = _derive_job_id(fingerprint, descriptor.occurrence_id, unit.unit_id)
-        idempotency_key = _derive_idempotency_key(
-            fingerprint, descriptor.occurrence_id, unit.unit_id
-        )
-        spec_id = _derive_spec_id(
-            fingerprint,
-            job_id,
-            idempotency_key,
-            descriptor.occurrence_id,
-            unit.unit_id,
-        )
-        specs.append(
-            SidecarChildJobSpec(
+        try:
+            fingerprint = _derive_spec_fingerprint(
                 spec_contract_version=SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
-                spec_fingerprint=fingerprint,
-                spec_id=spec_id,
-                job_identity=JobIdentity(
-                    job_id=job_id,
-                    job_type=SIDECAR_CHILD_JOB_TYPE,
-                    subject_type=JobSubjectType.OCCURRENCE,
-                    subject_id=descriptor.occurrence_id,
-                    idempotency_key=idempotency_key,
-                ),
                 occurrence_id=descriptor.occurrence_id,
                 parent_job_identity=descriptor.parent_job_identity,
                 parent_job_fingerprint=descriptor.parent_job_fingerprint,
@@ -516,7 +507,54 @@ def project_sidecar_child_job_specs(
                 proof_fingerprint=proof.proof_fingerprint,
                 accepted_external_handle=handle,
             )
-        )
+            job_id = _derive_job_id(fingerprint, descriptor.occurrence_id, unit.unit_id)
+            idempotency_key = _derive_idempotency_key(
+                fingerprint, descriptor.occurrence_id, unit.unit_id
+            )
+            spec_id = _derive_spec_id(
+                fingerprint,
+                job_id,
+                idempotency_key,
+                descriptor.occurrence_id,
+                unit.unit_id,
+            )
+            specs.append(
+                SidecarChildJobSpec(
+                    spec_contract_version=(SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION),
+                    spec_fingerprint=fingerprint,
+                    spec_id=spec_id,
+                    job_identity=JobIdentity(
+                        job_id=job_id,
+                        job_type=SIDECAR_CHILD_JOB_TYPE,
+                        subject_type=JobSubjectType.OCCURRENCE,
+                        subject_id=descriptor.occurrence_id,
+                        idempotency_key=idempotency_key,
+                    ),
+                    occurrence_id=descriptor.occurrence_id,
+                    parent_job_identity=descriptor.parent_job_identity,
+                    parent_job_fingerprint=descriptor.parent_job_fingerprint,
+                    descriptor_contract_version=(
+                        descriptor.descriptor_contract_version
+                    ),
+                    descriptor_id=descriptor.descriptor_id,
+                    descriptor_fingerprint=descriptor.descriptor_fingerprint,
+                    inventory_contract_version=(inventory.inventory_contract_version),
+                    inventory_id=inventory.inventory_id,
+                    inventory_fingerprint=inventory.inventory_fingerprint,
+                    checkpoint=checkpoint,
+                    unit=unit,
+                    proof_id=proof.proof_id,
+                    proof_fingerprint=proof.proof_fingerprint,
+                    accepted_external_handle=handle,
+                )
+            )
+        except Exception:
+            # Canonical serialization — or the construction it feeds —
+            # can still fail closed on malformed text that survived
+            # every predecessor gate; the public boundary converts that
+            # to the one typed fixed value-free rejection so no raw
+            # encoder failure and no partial tuple can escape.
+            _reject_projection(_PROJECTION_RELATION_TEXT)
     job_ids = [spec.job_identity.job_id for spec in specs]
     idempotency_keys = [spec.job_identity.idempotency_key for spec in specs]
     spec_ids = [spec.spec_id for spec in specs]
@@ -742,17 +780,26 @@ def _unit_payload(unit: SidecarSpawnUnitDescriptor) -> dict:
 
 
 def _canonical_dumps(payload: object) -> str:
-    return json.dumps(
-        payload,
-        sort_keys=True,
-        separators=(",", ":"),
-        ensure_ascii=False,
-        allow_nan=False,
-    )
+    try:
+        return json.dumps(
+            payload,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        )
+    except Exception:
+        # Malformed text — for example an unpaired Unicode surrogate —
+        # has no fixed UTF-8 canonical JSON encoding; the raw encoder
+        # failure never travels with its value-bearing message.
+        _reject(_CANONICAL_ENCODING_TEXT)
 
 
 def _sha256_hex(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    try:
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    except Exception:
+        _reject(_CANONICAL_ENCODING_TEXT)
 
 
 def _require_text(name: str, value: str) -> None:
