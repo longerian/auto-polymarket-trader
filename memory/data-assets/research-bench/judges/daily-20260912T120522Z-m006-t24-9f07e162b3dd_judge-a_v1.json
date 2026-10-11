@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m006-t24-9f07e162b3dd",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:36d9280a279e947a688e7cf17dedd4f0bfe2fe37effcd2c77809897d29dcd0a0",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-bbc-sport",
+    "evidence-2-espn",
+    "evidence-4-laliga-official-results"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. All three evidence items come from reputable primary or near-primary sources (BBC Sport live coverage, ESPN match report, LALIGA official results), each with URLs and publication dates that plausibly precede the 2026-09-12T12:15Z cutoff. The core quantitative case (Barcelona 4/4 league wins, +15 GD, 22 of last 28 H2H including a 3-0 in Feb 2026) is consistent across two independent sources and directly supports the away-first ranking and 0.77/0.15/0.08 forecast. The analysis is notably balanced: the contrary case and home-side evidence (Levante's 5-2 over Betis, low-block draws, Barcelona injury absences and CL-week rotation risk) are explicitly surfaced and weighed rather than cherry-picked away, and the forecast's draw/home mass (0.23 combined) reasonably reflects that risk. Limitations are honestly disclosed (feature pipeline build failure, market-blind constraint per issue #110, injuries sourced from press preview only), which slightly caps achievable rigor but does not invalidate the reasoning. No vetoes were raised and none are warranted. The main residual weakness is 'high' confidence on public press sources with no lineup/injury confirmation and no price anchor, which is why this is CLEAR rather than an unqualified endorsement — but as an evidence-quality and reasoning-adequacy judgment, the packet is sound.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:63f9d691-37b6-4d23-80f7-3f0419c6e967",
+    "run_id": "63f9d691-37b6-4d23-80f7-3f0419c6e967",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260912T120522Z-m009-t24-93c4cf19488c",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:dc4b4c7b436feb9d7560c35b1367c616364a918d7921cb37c5191676320fa3a8",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-2-espn-team-stats",
+    "evidence-3-espn-top-scorers-assists",
+    "evidence-4-rotowire"
+  ],
+  "rationale": "The assessment is well-grounded and internally consistent. (1) Source quality: core form/stats claims trace to ESPN and the official club site — high reliability, with appropriate reliability notes flagging the RotoWire item as editorial and the H2H ledger as historical. (2) Reasoning adequacy: the away-first ranking is supported by multiple independent lines (perfect 9/9 start, superior possession/xGA, Haaland form) rather than a single stat; the 0.46/0.28/0.26 forecast is sensibly hedged rather than overconfident, correctly acknowledging derby compression, home advantage, and United's strong 2.36 xG/match — matching the medium confidence declared. (3) Contrarian view: a substantive contrary_case is included and partially reflected in the draw probability, showing the researcher did not just confirm the favourite. (4) Honesty of limitations: small-sample (3 GW) variance, failed feature build with fallback to web sourcing, market-blindness, and fixture-congestion uncertainty are all explicitly disclosed — no signs of overclaiming. Weaknesses that keep confidence below 0.8: all ESPN items share a single URL, so cross-source corroboration of the underlying stats is thin; published_at values are date-granular placeholders rather than true timestamps; and the 5-2 Ipswich result inflating United's xG average is caveated but not adjusted for. None of these rise to a WATCH-level defect — the conclusion follows from the stated evidence and the uncertainty is honestly represented.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ab47e1b0-9bfb-4a93-8305-01d5bfe0d1de",
+    "run_id": "ab47e1b0-9bfb-4a93-8305-01d5bfe0d1de",
+    "model": "glm-5.2"
+  }
+}

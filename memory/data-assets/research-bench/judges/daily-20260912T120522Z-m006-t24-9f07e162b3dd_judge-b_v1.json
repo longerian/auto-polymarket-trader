@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m006-t24-9f07e162b3dd",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:36d9280a279e947a688e7cf17dedd4f0bfe2fe37effcd2c77809897d29dcd0a0",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-bbc-sport",
+    "evidence-2-espn",
+    "evidence-4-laliga-official-results"
+  ],
+  "rationale": "Evidence is drawn from three reliable, independent sources (BBC Sport live coverage, ESPN match record, LALIGA official results) with concrete, checkable claims (4/4 league wins, +15 GD; 22/28 H2H incl. Feb 2026 3-0; Levante 5-2 home vs Betis). All claims predate the 2026-09-12T12:15Z cutoff. The reasoning is two-sided: the assessment explicitly cites Levante's home firepower and unbeaten run in a contrary_case, notes Barcelona's four absences and rotation risk, and discloses material limitations (fixture snapshot build failed, injuries sourced from press preview only, market-blind by contract). The away-first ranking and 0.77/0.15/0.08 forecast are consistent with form differential and base rates for a title favourite away to a promoted side; 'high' confidence is slightly aggressive given the pipeline gaps and omitted lineups, but the qualitative direction and evidence base are sound and internally consistent. No overreach into post-cutoff or outcome information. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:073b7c19-d1c5-4b04-b0ef-a53a999e16b9",
+    "run_id": "073b7c19-d1c5-4b04-b0ef-a53a999e16b9",
+    "model": "glm-5.2"
+  }
+}

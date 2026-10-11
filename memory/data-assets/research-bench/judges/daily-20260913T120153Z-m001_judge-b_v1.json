@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260913T120153Z-m001",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:b5c83930d039dd3d10d66ad7b4e36df6424ff4aedc6f3a49fec3106b6022f7ea",
+  "label": "CLEAR",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-2-toffeeweb",
+    "evidence-4-toffeeweb"
+  ],
+  "rationale": "Evidence is internally consistent and mutually corroborating across two independent outlets: Como's strong league position and form (evidence-0), Parma's poor start and goal drought (evidence-2), and the H2H record correctly tempering the ranking by supporting draw as second (evidence-4). The home > draw > away ranking follows logically from this evidence, and confidence is appropriately held at medium given acknowledged risks (European fixture congestion, tight H2H scoring). Limitations and a contrary case are candidly stated. Weaknesses: only two secondary/betting-preview sources (no primary or official data), reliability_note empty on all items, 2 of 4 items duplicate the same Sports Mole article, and the internal feature pipeline failed — these cap quality but do not contradict the conclusion. No factual conflicts, no cherry-picking that ignores contrary signals (H2H draw-supporting evidence was included and reflected in ranking), no veto triggers. Adequate but not gold-standard sourcing keeps confidence moderate rather than high.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d9fa031a-4058-4dab-af1c-dead98ceb0c7",
+    "run_id": "d9fa031a-4058-4dab-af1c-dead98ceb0c7",
+    "model": "glm-5.2"
+  }
+}

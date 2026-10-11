@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m009-t24-93c4cf19488c",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-espn",
+          "evidence-2-espn-team-stats",
+          "evidence-3-espn-top-scorers-assists"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-espn",
+          "evidence-2-espn-team-stats",
+          "evidence-3-espn-top-scorers-assists",
+          "evidence-4-rotowire"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

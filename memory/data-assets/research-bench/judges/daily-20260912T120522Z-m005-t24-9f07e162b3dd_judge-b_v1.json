@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260912T120522Z-m005-t24-9f07e162b3dd",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:fb3e8d9c369ece89cd0fc05b5753dee94b74daeab34dca3dea93eea731d4513d",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-transfermarkt-hamburger-sv-schedule-26-27",
+    "evidence-4-get-german-football-news-hsv-2026-27-tactical-preview"
+  ],
+  "rationale": "Research quality is adequate for a CLEAR. Evidence: (1) Transfermarkt is a highly reliable primary fixture/results source; the HSV 0-points/0-goals/7-conceded claim is concrete and directly supports the home ranking. (2) The GGFN tactical preview is a reputable specialized outlet providing qualitative context on HSV's squad weakness; it corroborates but is softer. Both items predate the cutoff and are consistent with the ranking (home > draw > away) and the 'aligned' market-consistency note. Reasoning is balanced: the contrary case (Leipzig's poor form, midfield absences, defensive fragility) is explicitly articulated and reflected in the elevated draw/away tails (0.23/0.17) and medium confidence rather than suppressed. Limitations are honestly disclosed, including the failed feature-warehouse build and the 2-matchday small sample — appropriately flagged rather than papered over. Weaknesses that keep this from higher confidence: no lineup/injury confirmation near kickoff, only two evidence items, and no odds-independent check on Leipzig's own domestic form figures, but none of these rise to WATCH-level concern since the directional conclusion is well-supported and uncertainty is properly priced in. No vetoes, no schema or market-blindness violations observed. packet_digest: sha256:fb3e8d9c369ece89cd0fc05b5753dee94b74daeab34dca3dea93eea731d4513d",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f7883f5f-97ae-40b4-888a-4f567b848d34",
+    "run_id": "f7883f5f-97ae-40b4-888a-4f567b848d34",
+    "model": "glm-5.2"
+  }
+}

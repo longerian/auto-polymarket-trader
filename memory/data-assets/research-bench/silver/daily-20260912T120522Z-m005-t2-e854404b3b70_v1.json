@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m005-t2-e854404b3b70",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-bundesliga-official-site-bundesliga-com",
+      "evidence-1-hsv-de-hsv-splitter",
+      "evidence-2-bulinews-rune-gjerulff",
+      "evidence-3-transfermarkt"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

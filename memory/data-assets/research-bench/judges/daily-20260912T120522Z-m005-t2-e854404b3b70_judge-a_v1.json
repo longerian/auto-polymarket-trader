@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260912T120522Z-m005-t2-e854404b3b70",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:373e7f8b02cdd20c97b1bc19e2755bf8062f563728bed44a8c352347f7821800",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-bundesliga-official-site-bundesliga-com",
+    "evidence-1-hsv-de-hsv-splitter",
+    "evidence-2-bulinews-rune-gjerulff",
+    "evidence-3-transfermarkt"
+  ],
+  "rationale": "研究质量高：核心事实（HSV 垫底 0:7、RBL 主场且排名领先）来自德甲官方一手源；伤停信息由俱乐部官方新闻发布会（hsv.de）与独立数据商 Transfermarkt 交叉验证，多源一致性良好。推理链完整：实力差距 + HSV 防线五人减员 + RBL 主场 → home > draw > away，medium confidence 与证据强度匹配，且明确说明不给 high 的理由（轮换无法从可靠源确认、疑似伪造主帅姓名的报道已按源质量规则弃用）。反方观点被记录而非忽略，局限性披露诚实（样本仅两轮、升班马反弹风险）。天气证据被正确判定为非实质因素，不计入材料性证据。未发现虚构引用、过拟合或市场盲违规迹象。裁定 CLEAR，残余风险为 RBL 欧战后轮换不可确认，已在 limitations 中妥善处理，不构成 WATCH 级别的程序缺陷。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9e8f182a-afce-4f2e-b013-fd1ee521a9e4",
+    "run_id": "9e8f182a-afce-4f2e-b013-fd1ee521a9e4",
+    "model": "glm-5.2"
+  }
+}

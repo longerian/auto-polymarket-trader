@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m009-t24-93c4cf19488c",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-2-espn-team-stats",
+    "evidence-3-espn-top-scorers-assists"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Evidence quality is strong: core form and standings claims (evidence-0) come from ESPN official match results; underlying team stats (evidence-2) and attacker/defence metrics (evidence-3) are from ESPN derived data with an explicit small-sample caveat; club-site sources (evidence-1, evidence-5) are official and appropriately down-weighted for relevance (e.g., historic H2H noted as limited relevance to current squads). The reasoning chain is sound: City's perfect start, superior xGA (0.81 vs 1.43), possession dominance, and Haaland's form support the 'away' ranking, while the forecast (0.46/0.28/0.26) properly leaves meaningful probability for draw/home via derby compression and home advantage. Notably, the assessment includes a genuine contrary_case and balanced limitations (3-match sample, fixture congestion uncertainty, failed feature snapshot with honest disclosure of the web-sourced fallback), and correctly stays market-blind per issue #110. The RotoWire draw prediction (evidence-4) is treated as moderate-reliability editorial input rather than fact. No factual contradictions between evidence items, no overclaiming (medium confidence matches the thin sample), no vetoes and none warranted. Minor deduction: all statistical evidence rests on a 3-gameweek sample and the feature pipeline failure means no independent quantitative cross-check, so this is CLEAR rather than exemplary.",
+  "packet_digest": "sha256:dc4b4c7b436feb9d7560c35b1367c616364a918d7921cb37c5191676320fa3a8",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1bc53de4-5bb7-45ed-8362-3af6d4f7aab9",
+    "run_id": "1bc53de4-5bb7-45ed-8362-3af6d4f7aab9",
+    "model": "glm-5.2"
+  }
+}

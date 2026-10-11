@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260912T120522Z-m005-t2-e854404b3b70",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:373e7f8b02cdd20c97b1bc19e2755bf8062f563728bed44a8c352347f7821800",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-bundesliga-official-site-bundesliga-com",
+    "evidence-1-hsv-de-hsv-splitter",
+    "evidence-2-bulinews-rune-gjerulff",
+    "evidence-3-transfermarkt"
+  ],
+  "rationale": "证据质量高：积分榜来自联赛官网一手数据（evidence-0），伤停信息有俱乐部官网新闻发布会实录（evidence-1）与 Bulinews 专项报道（evidence-2），且经独立数据商 Transfermarkt 交叉验证一致（evidence-3），多源互证无矛盾。推理链完整：实力差距（18位 vs 8位、0:7 净胜球）、HSV 防线五人减员、RBL 主场优势均指向主队，与市场价 0.72/0.73 一致，排序合理。研究展现了良好的源质量纪律：对主帅身份存疑的轮换报道按规则弃用，并在 limitations 中诚实披露轮换不确定性和小样本风险，confidence 定为 medium 而非 high 恰当克制。天气证据（evidence-4）被正确识别为非实质因素，不列入 material。未发现事后信息污染或循环论证迹象。扣分项仅为首发/轮换信息在 cutoff 前无法确认，属固有不确定性而非研究缺陷。",
+  "packet_digest_echo_check": "sha256:373e7f8b02cdd20c97b1bc19e2755bf8062f563728bed44a8c352347f7821800",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:2f3e9efb-5341-4da1-a3b9-a3d5b2fd1615",
+    "run_id": "2f3e9efb-5341-4da1-a3b9-a3d5b2fd1615",
+    "model": "glm-5.2"
+  }
+}

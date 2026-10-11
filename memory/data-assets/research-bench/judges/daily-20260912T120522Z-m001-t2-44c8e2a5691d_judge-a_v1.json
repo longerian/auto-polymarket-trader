@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260912T120522Z-m001-t2-44c8e2a5691d",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:f2a4e6763d41f7a0237db96c2651daf88339be7ae8742bf9b890f783322de664",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-biwenger-as",
+    "evidence-1-espn-deportes",
+    "evidence-2-rc-celta-gir-ldez",
+    "evidence-3-agencia-efe-via-yahoo"
+  ],
+  "rationale": "评审结论：CLEAR。理由：(1) 证据质量与来源可靠性良好——伤停信息来自 AS 旗下 Biwenger 并注明与 comuniate/WhoScored 交叉一致；联赛基本面来自 ESPN 官方数据面板；最关键的轮换风险由俱乐部官方一手来源（Giráldez 赛前发布会）直接排除，EFE 通讯社提供独立佐证，来源层级覆盖官方/通讯社/权威数据面板，无明显单一来源依赖。(2) 推理充分——结论 home > draw > away 与市场方向一致（aligned，非逆势豪赌），且置信度自评为 medium，与 Celta 自身进球荒、双方均不胜的现实相称；反方案（evidence-4 平局威胁）被明确记录在 contrary_case 而非忽略，veto_reasons 为空是合理的。(3) 局限性披露诚实——官方名单开赛前 1 小时才公布、未具名小伤疑问、无独立天气报道，均为次要残留不确定性，不足以降级为 WATCH。主要证据为伤停清单、基本面对比、教练官方表态与 EFE 预计首发四项；evidence-4 为反方证据，支撑矛盾分析但不构成结论的实质性支撑材料。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:8705efdd-da69-426f-a0a2-6e039fc69209",
+    "run_id": "8705efdd-da69-426f-a0a2-6e039fc69209",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260912T120522Z-m001-t2-44c8e2a5691d",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:f2a4e6763d41f7a0237db96c2651daf88339be7ae8742bf9b890f783322de664",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-biwenger-as",
+    "evidence-1-espn-deportes",
+    "evidence-2-rc-celta-gir-ldez",
+    "evidence-3-agencia-efe-via-yahoo"
+  ],
+  "rationale": "评审通过。证据链覆盖决定性因素：(a) evidence-0（AS/Biwenger，与 comuniate/WhoScored 交叉一致）确认 Málaga 6-7 人缺阵且集中防线，属一手汇总类可靠来源；(b) evidence-2（俱乐部官方发布会视频）直接消解了本案最大风险点——欧联夹击下 Celta 轮换，教练明确承诺派出有竞争力首发，将 missing-signal 场景转化为已覆盖证据；(c) evidence-1（ESPN 官方数据）提供 xG/控球/积分的量化对比，支撑 home 排序；(d) evidence-3（EFE 通讯社）补充双方动机与预计首发。反方观点（evidence-4 平局风险）已被纳入 contrary_case 并反映在 medium 置信度中，排序 home > draw > away 与市场 0.56 对齐，无过度自信。limitions 诚实列出了官方名单未公布与天气未独立核实两项，均为小幅残余不确定性，不构成 WATCH 级缺陷。扣分点：evidence-2 为 YouTube 视频且未给出逐字引述摘录，发布会内容依赖转述；整体仍属高质量、多源交叉、结论与证据强度匹配的研究。packet_digest: sha256:f2a4e6763d41f7a0237db96c2651daf88339be7ae8742bf9b890f783322de664",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:2891a1cc-5169-4f55-8909-44ad947a998a",
+    "run_id": "2891a1cc-5169-4f55-8909-44ad947a998a",
+    "model": "glm-5.2"
+  }
+}

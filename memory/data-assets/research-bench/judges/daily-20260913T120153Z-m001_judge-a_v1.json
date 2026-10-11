@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260913T120153Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:b5c83930d039dd3d10d66ad7b4e36df6424ff4aedc6f3a49fec3106b6022f7ea",
+  "label": "WATCH",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-sports-mole",
+    "evidence-2-toffeeweb",
+    "evidence-4-toffeeweb"
+  ],
+  "rationale": "The core reasoning chain is coherent: evidence-0 (Como 4th, unbeaten in nine), evidence-1 (UCL win over Leipzig, two straight 4-1 wins), and evidence-2 (Parma 17th, 1 point, scoreless in three) all consistently support the home-first ranking, and evidence-4 (tight, low-scoring H2H with 2 draws in last 4) justifies keeping draw ranked second and confidence at medium. The assessment is internally consistent: ranking, market_consistency, and contrary_case all align with the cited evidence, and limitations are candidly disclosed (no internal feature pipeline due to build failure, no confirmed lineups, UCL rotation risk). However, three issues keep this short of CLEAR: (1) only two distinct sources, both preview/prediction-style articles rather than primary data feeds, and both published ~1 day before cutoff, so no corroboration of the specific stats from independent outlets; (2) the summary asserts detailed underlying numbers (1.7 xG/game, 66% possession, 0.5 xG/game for Parma, 1.2 avg conceded) that appear in NO evidence item — unaudited claims leaking into the forecast; (3) evidence-4's H2H pattern (avg 1 total goal, under 2.5 in all meetings) cuts somewhat against the attacking-form narrative and arguably deserved more weight in calibrating the home 0.60 probability. No fabrication, no market leakage, and no veto-level deficiency is present — this is a reasonable, well-hedged medium-confidence call with moderate sourcing and audit gaps.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:8ba779f0-bdb6-45d0-a5e4-b3fd37dae7e4",
+    "run_id": "8ba779f0-bdb6-45d0-a5e4-b3fd37dae7e4",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260912T120522Z-m005-t24-9f07e162b3dd",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:fb3e8d9c369ece89cd0fc05b5753dee94b74daeab34dca3dea93eea731d4513d",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-transfermarkt-hamburger-sv-schedule-26-27"
+  ],
+  "rationale": "The research is internally coherent and honest about its weaknesses. The primary evidence (evidence-0, Transfermarkt) is a high-reliability factual source confirming HSV's 0 points, 0 goals scored, 7 conceded after two matchdays — directly material to ranking 'home' first. The secondary item (evidence-4, pre-season tactical preview) is opinion-grade and only weakly corroborative, so it is not deemed material. Reasoning adequacy is good: the summary assigns a home-favorite forecast (0.60) without overweighting HSV's small 2-match sample, explicitly flags Leipzig's own poor form and midfield absences in a contrary case, and states a medium confidence with elevated draw/away tails — appropriately calibrated. Limitations are candidly disclosed (feature build failure, no lineup confirmation, small sample), and no veto reasons were claimed. Both evidence items predate the 2026-09-12T12:12Z cutoff. No hindsight leakage or overclaiming detected. Verdict: CLEAR with high-but-not-full confidence given the thin evidence base (only 2 items, one decisive) and acknowledged absence of internal feature data.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:34d9db5f-d8ad-42c4-8ead-e0fdc211d995",
+    "run_id": "34d9db5f-d8ad-42c4-8ead-e0fdc211d995",
+    "model": "glm-5.2"
+  }
+}
