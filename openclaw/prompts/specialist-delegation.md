@@ -254,7 +254,13 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
   professional_media|beat_reporter|tactical_analysis|match_data）**
   / post_match_published_at / reliability_note**，字段名与
   `docs/missing-signals-schema.md` 及 validator 的 canonical 命名一致，
-  不得使用无前缀简写）、`missing_signal_candidates[]`（**仅
+  不得使用无前缀简写。**所有时间戳字段（含
+  post_match_published_at）必须是 tz-aware ISO-8601：
+  `YYYY-MM-DDTHH:MM:SSZ` 或带 `±HH:MM` 偏移**（issue #383 契约：
+  正例 `2026-09-20T17:30:00Z`、`2026-09-20T19:30:00+02:00`；反例
+  date-only `"2026-09-20"`、无时区 `"2026-09-20T17:30:00"`——
+  两者都会被 check 侧预校验点名拒收、promote 侧 fail-closed 拒绝，
+  10/11 市场 4319490 即 date-only 事故）**）、`missing_signal_candidates[]`（**仅
   research_gap 类允许且必须非空**；其他三类必须为空数组。每条必须含
   关联的 `post_match_claim`（必须在 post_match_evidence 中存在）、
   pre_match_source_url / pre_match_published_at / decision_cutoff_at /
@@ -262,7 +268,9 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
   `original_evidence_ref`（原 research artifact evidence[] 中对应条目的
   id/引用或明确的 "absent" 标记），且 pre_match_published_at <=
   decision_cutoff_at 可验证，否则整条 fail closed 不入登记表。两个
-  时间戳必须带 timezone（Z 或 ±HH:MM），naive 时间戳直接拒绝）
+  时间戳同样必须 tz-aware（正例 `2026-09-20T17:30:00Z`；反例
+  date-only `"2026-09-20"`、无时区 `"2026-09-20T17:30:00"`），naive
+  时间戳直接拒绝）
 - 确定性验证：`python scripts/hindsight_staging_lifecycle.py promote --market-id <id>`
   （内部即 `trader.delegation.promote_hindsight_attribution`：先
   `validate_hindsight_attribution` 再原子 promote 到
