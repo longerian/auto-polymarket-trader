@@ -180,3 +180,28 @@ sidecar parent/occurrence matrix. Require the exact public
 before canonical hashing. Add a self-consistently rehashed foreign-parent
 regression and keep the c4c2 genuine handoff unchanged. This correction stays
 within the new module/test surface; no new job or persistence authority.
+
+## Codex independent exact-implementation-head review — PASS
+
+Reviewed implementation head `e7e1f6a` after R1/R2 corrections in the same
+Claude Code session. Codex records **PASS** with no remaining blocking finding;
+the implementer did not self-approve. The original R1 Unicode and
+self-consistently rehashed invalid-output probes now produce fixed value-free
+rejections with no exception chain. The R2 self-consistently rehashed foreign
+parent probe now rejects each job-type, subject-type, and subject-id mismatch.
+
+The exact diff adds only the pure c4d1 projector/value, additive package
+exports, focused tests, narrow guard registrations, and this ADR. No
+predecessor semantic source, V3 store/schema, V2/production path, `data/`,
+DomainJob creation/transition, provider call, Agent call/result, scheduling,
+capacity/retry, sequence 5+, parent finish, #260 GREEN, #229 policy, or
+trading semantic changed. Codex independently ran every `test_v3*.py` test on
+the reviewed implementation head: **4,972 passed, 10 skipped**. Changed-file
+Ruff, compilation and diff checks passed. Claude Code's focused suite had
+91 passed and its affected predecessor/jobs/guard selection had 664 passed,
+8 skipped. Agent fixture smoke was 5/5 on the first implementation head;
+it remains fixture evidence only. The Windows full-suite baseline run on the
+first implementation head had 7,416 passed, 15 skipped and 17 platform
+failures, all reproduced on exact predecessor `8465b39`; no green Windows
+full-suite claim is made. Final PR-head Linux `focused-tests`,
+`v3-characterization`, and `full-suite` remain mandatory merge gates.
