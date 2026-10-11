@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-10-10T13:15:00Z",
+ "updated_at": "2026-10-11T13:20:00Z",
  "note": "2026-10-08 user decision: 3 stale stagings (4319490/4319528/4319505) discarded (moved to .staging-discarded-20261008/) for re-dispatch with 10/06 schema envelope; 4323343 missing-signals register row accepted as miss by user (high inherent variance noted, kept as lesson specimen).",
  "analyzed": [
   {
@@ -334,25 +334,55 @@
    "market_id": "4319490",
    "match": "Schalke 04 vs Elversberg",
    "date": "2026-09-20",
-   "note": "repo staging exists (unpromoted) per 2026-10-04 diagnose; 2026-10-05 run promote attempt FAILED validation (post_match_evidence[0] missing post_match_claim, exit 4); staging left in place; re-dispatch blocked without manual discard (stale staging would pass existence check then fail promote); needs human discard decision"
+   "note": "2026-10-11 run re-dispatch a1 with 10/06 schema envelope: 120s bounded wait timed out but staging arrived late; promote FAILED exit 4 (post_match_evidence[0] post_match_published_at not parseable tz-aware timestamp); staging left in place; needs human discard before re-dispatch"
   },
   {
    "market_id": "4319528",
    "match": "Fulham vs Manchester United",
    "date": "2026-09-20",
-   "note": "repo staging exists (unpromoted); 2026-10-07 run promote attempt FAILED validation (post_match_evidence[0] missing post_match_claim, exit 4); staging left in place; re-dispatch blocked without manual discard; needs human discard decision"
+   "note": "2026-10-11 run re-dispatch a1 with 10/06 schema envelope: 120s bounded wait expired, staging absent (#341 bail-out, ledger a1 timed_out); stays pending for next run re-dispatch"
   },
   {
    "market_id": "4319505",
    "match": "Paderborn vs Hoffenheim",
    "date": "2026-09-20",
-   "note": "repo staging exists (unpromoted); 2026-10-07 run promote attempt FAILED validation (post_match_evidence[0] missing post_match_claim, exit 4); staging left in place; re-dispatch blocked without manual discard; needs human discard decision"
+   "note": "staging discarded 2026-10-08; 2026-10-11 run: not re-dispatched (batch cap + specialist latency profile); re-dispatchable next run"
   },
   {
    "market_id": "4970385",
    "match": "BV Borussia 09 Dortmund vs. SV Werder Bremen",
    "date": "2026-10-10",
-   "note": "new error market resolved 2026-10-09T20:44:41Z (draw 2-2, picked home 0.72); 2026-10-10 run a1 spawn dispatched with #333 facts + 10/06 schema envelope; 120s bounded wait expired with no staging (#341 bail-out, ledger a1 timed_out); stays pending for next run re-dispatch"
+   "note": "new error market resolved 2026-10-09T20:44:41Z (draw 2-2, picked home 0.72); 2026-10-10 run a1 spawn timed out at 120s (bail-out); 2026-10-11 run: not re-dispatched (batch cap); stays pending"
+  },
+  {
+   "market_id": "5009049",
+   "match": "FC Augsburg vs. FC Bayern München",
+   "date": "2026-10-11",
+   "note": "new error market resolved 2026-10-10T17:42:46Z (draw, pick away 0.84); not dispatched this run (batch cap + specialist latency profile); awaiting drain"
+  },
+  {
+   "market_id": "5009006",
+   "match": "TSG 1899 Hoffenheim vs. Hamburger SV",
+   "date": "2026-10-11",
+   "note": "new error market resolved 2026-10-10T18:25:01Z (away won, pick home); not dispatched this run; awaiting drain"
+  },
+  {
+   "market_id": "5009117",
+   "match": "Manchester United FC vs. Tottenham Hotspur FC",
+   "date": "2026-10-11",
+   "note": "new error market resolved 2026-10-10T19:10:16Z (draw, pick home 0.57); not dispatched this run; awaiting drain"
+  },
+  {
+   "market_id": "5009062",
+   "match": "FC Lorient vs. Paris FC",
+   "date": "2026-10-11",
+   "note": "new error market resolved 2026-10-10T21:01:01Z (home won, pick away 0.46); not dispatched this run; awaiting drain"
+  },
+  {
+   "market_id": "5009024",
+   "match": "AS Monaco FC vs. Toulouse FC",
+   "date": "2026-10-11",
+   "note": "new error market resolved 2026-10-10T21:15:45Z (draw, pick home 0.60); not dispatched this run; awaiting drain"
   }
  ]
 }
