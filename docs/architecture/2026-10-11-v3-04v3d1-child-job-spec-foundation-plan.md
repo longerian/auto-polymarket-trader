@@ -136,3 +136,28 @@ production/V2/master/cutover, and every strategy/research-regime/calibration/
 risk/approval/execution/settlement/trading semantic. No production behavior
 change. Update #143/#181 with this narrow consumption and exact evidence after
 merge; do not close either parent issue.
+
+## Codex independent review R1 — CHANGES REQUIRED
+
+Reviewed exact implementation head `7380795452b2eceb3bd28ae6c230cbc165dfe38f`.
+Codex independently reproduced two constructor failures in hermetic genuine
+c4c2 scenes; neither is covered by the initial focused suite:
+
+1. `dataclasses.replace(spec, accepted_external_handle="\ud800")` raises raw
+   `UnicodeEncodeError` during canonical UTF-8 hashing. The pure-value
+   constructor must reject malformed Unicode with a fixed value-free error and
+   suppressed chaining. Do not relax accepted genuine-handle binding or change
+   predecessor encoding. Cover the direct constructor and any projector
+   boundary where canonical serialization can fail.
+2. Copy a genuine unit/output, reflectively set one output's
+   `output_contract` to empty, recompute the unit/spec fingerprints and job
+   identities, and construct a spec. The constructor accepts it because it
+   reruns `SidecarSpawnUnitDescriptor.__post_init__` but never reruns each
+   `SidecarPrepareOutputExpectation.__post_init__`. Require exact nested output
+   classes and complete constructor validation before hashing; cover a
+   self-consistently rehashed invalid nested value as well as stale-digest
+   mutation.
+
+These are corrections within the frozen new module/test surface. Claude Code
+must implement and test them in the same session. Codex will re-review the
+new exact head; the implementation is not approved yet.
