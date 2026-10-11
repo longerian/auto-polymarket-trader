@@ -32,10 +32,11 @@ unit, handle, identity or source checkpoint.
 
 The future authority must be one bounded application command through one
 repository-owned `BEGIN IMMEDIATE` transaction on the isolated V3 store. Its
-public entry will carry the genuine completion, a complete materialized input
-evidence set and a separately authorized job-envelope policy decision; it must
-not accept a bare c4d1 spec as authority. Exact API names and implementation
-stay for the later PR, but the following invariants are fixed:
+new-write entry will carry the genuine completion, a complete materialized
+input evidence set and a separately authorized job-envelope policy decision;
+it must not accept a bare c4d1 spec as authority. A separate strict read-only
+resolver may recover a previously committed batch after a restart. Exact API
+names and implementation stay for the later PR, but these invariants are fixed:
 
 1. Bound before any write: at most the predecessor c4c1 64 units; exact
    descriptor-order membership; one distinct spec, identity, proof and handle
@@ -58,11 +59,16 @@ stay for the later PR, but the following invariants are fixed:
 4. A complete exact replay is read-only and may be recognized after the parent
    advances or its lease changes, provided the current durable parent chain
    and all child/binding rows still validate and the original complete source,
-   envelope and input evidence match byte for byte. Replay never creates a
-   missing row, renews a lease, or upgrades a child state. A different request
-   or a partly present batch is conflict/corruption, never an opportunity to
-   fill holes. An initially advanced parent with no complete recorded batch
-   cannot start one.
+   envelope and input evidence match byte for byte. If the caller still has
+   the original genuine completion, it may be compared directly. After a
+   restart under a head beyond sequence 4, c4c2 cannot mint a new genuine
+   result from that historical slot; the resolver must instead prove the
+   persisted source and complete batch against immutable durable evidence, or
+   fail closed. That resolver grants no new-write authority. Replay never
+   creates a missing row, renews a lease, or upgrades a child state. A
+   different request or a partly present batch is conflict/corruption, never
+   an opportunity to fill holes. An initially advanced parent with no
+   complete recorded batch cannot start one.
 5. Return success only after the commit is known or an exact complete replay is
    proven. If commit outcome is unknown, perform one bounded strict read of the
    whole batch and parent lineage. Exact full match proves committed; absence,
