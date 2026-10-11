@@ -365,6 +365,28 @@ semantics. This completes only the descriptor-relative acceptance
 boundary: it grants no child execution, AgentResult/output validity,
 global-completeness (#260), GREEN, fairness (#229), or production
 authority.
+
+It also exposes the additive V3-04V3d1 prospective child-job
+specification projection in
+``trader.application.sidecar_child_job_spec``: the frozen spec
+contract/job-type constants, the four domain-separation schema
+constants with their three fixed id prefixes, the typed
+fixed-secret-safe ``SidecarChildJobSpecRejection``, the immutable
+content-addressed ``SidecarChildJobSpec`` value carrying the
+prospective V3-02 ``JobIdentity`` plus the exact occurrence/parent,
+descriptor, inventory, sequence-4 checkpoint, c4a unit, c4b3b proof,
+and justified accepted handle, and the one pure
+``project_sidecar_child_job_specs(completion)`` function that consumes
+exactly one genuine committed c4c2 completion (revalidated through
+the c4c2 module-private genuine-result handoff at entry) and returns
+one spec per canonical descriptor unit in ordinal order. The output is
+pure data, not authority to create a job: no ``DomainJob`` is
+constructed, written, claimed, scheduled, admitted, started,
+retried, or completed, no Agent call/result/output is validated, no
+schedule/deadline/attempts/capacity/retry policy is chosen, and the
+projection performs zero port calls and zero IO. The consumed c4c2
+private validation handoff stays module-private and is exported
+nowhere.
 """
 
 from trader.application.product_control_read import (
@@ -410,6 +432,20 @@ from trader.application.product_control_read import (
 from trader.application.product_control_store import (
     PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA,
     ProductControlStoreSnapshotAdapter,
+)
+from trader.application.sidecar_child_job_spec import (
+    SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
+    SIDECAR_CHILD_JOB_SPEC_FINGERPRINT_SCHEMA,
+    SIDECAR_CHILD_JOB_SPEC_ID_PREFIX,
+    SIDECAR_CHILD_JOB_SPEC_ID_SCHEMA,
+    SIDECAR_CHILD_JOB_SPEC_IDEMPOTENCY_KEY_PREFIX,
+    SIDECAR_CHILD_JOB_SPEC_IDEMPOTENCY_KEY_SCHEMA,
+    SIDECAR_CHILD_JOB_SPEC_JOB_ID_PREFIX,
+    SIDECAR_CHILD_JOB_SPEC_JOB_ID_SCHEMA,
+    SIDECAR_CHILD_JOB_TYPE,
+    SidecarChildJobSpec,
+    SidecarChildJobSpecRejection,
+    project_sidecar_child_job_specs,
 )
 from trader.application.sidecar_collect_completion import (
     SIDECAR_COLLECT_COMPLETION_IDEMPOTENCY_KEY_PREFIX,
@@ -715,6 +751,15 @@ __all__ = [
     "SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_UNITS",
     "SIDECAR_SPAWN_TERMINAL_INVENTORY_MAX_WORK_ITEMS",
     "SIDECAR_SPAWN_TERMINAL_INVENTORY_VERIFIER_VERSION",
+    "SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION",
+    "SIDECAR_CHILD_JOB_SPEC_FINGERPRINT_SCHEMA",
+    "SIDECAR_CHILD_JOB_SPEC_IDEMPOTENCY_KEY_PREFIX",
+    "SIDECAR_CHILD_JOB_SPEC_IDEMPOTENCY_KEY_SCHEMA",
+    "SIDECAR_CHILD_JOB_SPEC_ID_PREFIX",
+    "SIDECAR_CHILD_JOB_SPEC_ID_SCHEMA",
+    "SIDECAR_CHILD_JOB_SPEC_JOB_ID_PREFIX",
+    "SIDECAR_CHILD_JOB_SPEC_JOB_ID_SCHEMA",
+    "SIDECAR_CHILD_JOB_TYPE",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "AssembleSidecarPrepareManifestRequest",
@@ -861,6 +906,8 @@ __all__ = [
     "SidecarSpawnTerminalInventoryVerifier",
     "SidecarSpawnUnknownReason",
     "SidecarSpawnUnitDescriptor",
+    "SidecarChildJobSpec",
+    "SidecarChildJobSpecRejection",
     "VerifySidecarCollectEffectRequest",
     "VerifySidecarPrepareEffectRequest",
     "VerifySidecarSpawnEffectRequest",
@@ -869,4 +916,5 @@ __all__ = [
     "build_sidecar_spawn_provider_binding",
     "build_sidecar_spawn_provider_reconciliation_binding",
     "produce_daily_review_prepare_facts",
+    "project_sidecar_child_job_specs",
 ]

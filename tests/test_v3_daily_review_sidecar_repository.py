@@ -2159,10 +2159,13 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # read-only descriptor-scoped terminal-proof inventory module
         # over the same public values and the existing
         # occurrence/c4b2/c4b3a read semantics (no persistence, no
-        # tables), and V3-04V3c4c2 added the inventory-gated spawn
+        # tables), V3-04V3c4c2 added the inventory-gated spawn
         # completion module over the same public values and the
         # unchanged occurrence/c4b2/c4b3a reads plus the existing
-        # append_checkpoint port; every other application module —
+        # append_checkpoint port, and V3-04V3d1 added the pure
+        # prospective child-job specification projection module over
+        # the same public values with no port and no persistence;
+        # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
         if path.name in (
@@ -2182,6 +2185,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_spawn_provider_outcome.py",
             "sidecar_spawn_provider_reconciliation.py",
             "sidecar_spawn_terminal_inventory.py",
+            "sidecar_child_job_spec.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")

@@ -2179,8 +2179,10 @@ def test_package_imports_exactly_the_declared_application_modules():
     # additive terminal spawn-effect proof module over the existing
     # c4b2/c4b3a persistence contracts, V3-04V3c4c1 the additive
     # descriptor-scoped terminal-proof inventory module over the same
-    # existing contracts, and V3-04V3c4c2 the additive
+    # existing contracts, V3-04V3c4c2 the additive
     # inventory-gated spawn completion module over the same existing
+    # contracts, and V3-04V3d1 the additive prospective child-job
+    # specification projection module over the same existing
     # contracts, to the two V3-04A/04B package modules.
     assert package_imports == {
         "trader.application.product_control_read",
@@ -2200,6 +2202,7 @@ def test_package_imports_exactly_the_declared_application_modules():
         "trader.application.sidecar_spawn_provider_outcome",
         "trader.application.sidecar_spawn_provider_reconciliation",
         "trader.application.sidecar_spawn_terminal_inventory",
+        "trader.application.sidecar_child_job_spec",
         "trader.persistence.sidecar_spawn_attempt_request",
         "trader.persistence.sidecar_spawn_provider_outcome",
         "trader.persistence.sidecar_spawn_provider_reconciliation",
