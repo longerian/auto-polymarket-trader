@@ -1296,6 +1296,91 @@ def await_hindsight_staging(
         time.sleep(min(poll_interval_seconds, remaining))
 
 
+def hindsight_staging_timestamp_precheck(
+    staging_path: str | Path,
+) -> dict[str, object]:
+    """Issue #383 — tz-aware timestamp precheck for a staged hindsight
+    artifact (spawn-completion-time interception).
+
+    Two production incidents (10/05 #333 line, 10/11 market 4319490)
+    shipped ``post_match_evidence[].post_match_published_at`` as a
+    date-only string (``"2026-09-20"``). The staging passed the
+    existence check, the run spent its full await budget, and only
+    ``promote`` — via :func:`validate_hindsight_attribution` — rejected
+    the artifact with exit 4. This precheck moves that specific failure
+    class to the earliest deterministic observation point (the
+    ``check`` subcommand right after spawn completion) without weakening
+    the fail-closed promote-side validation, which remains the single
+    authority.
+
+    Checks ONLY timestamp tz-awareness (a cheap subset of the full
+    contract) on:
+
+    - ``post_match_evidence[].post_match_published_at``
+    - ``missing_signal_candidates[].pre_match_published_at``
+    - ``missing_signal_candidates[].decision_cutoff_at``
+
+    Never raises: unreadable/mid-write JSON is reported as
+    ``{"ok": False, "errors": [...], "readable": False}`` so the
+    ``check`` command stays an honest always-terminating state probe
+    (#341). Missing candidates list is fine (only research_gap needs
+    one) and is not an error here — full validation stays at promote.
+    """
+    path = Path(staging_path)
+    errors: list[str] = []
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        return {
+            "ok": False,
+            "readable": False,
+            "errors": [
+                "staging JSON not readable yet "
+                f"({type(exc).__name__}); precheck deferred to promote"
+            ],
+        }
+    if not isinstance(payload, dict):
+        return {
+            "ok": False,
+            "readable": True,
+            "errors": ["staging artifact is not a JSON object"],
+        }
+
+    def _require_tz_aware(
+        container: object, index: int, field: str, label: str
+    ) -> None:
+        if not isinstance(container, dict):
+            return  # shape errors are promote-side business
+        value = container.get(field)
+        parsed = _parse_iso_or_none(value)
+        if parsed is None or parsed.tzinfo is None:
+            errors.append(
+                f"{label}[{index}].{field} must be a timezone-aware "
+                "ISO-8601 timestamp like 2026-09-20T17:30:00Z or "
+                "2026-09-20T17:30:00+02:00 (date-only \"2026-09-20\" and "
+                "naive \"2026-09-20T17:30:00\" are rejected); got "
+                f"{value!r} (issue #383 precheck)"
+            )
+
+    evidence = payload.get("post_match_evidence")
+    if isinstance(evidence, list):
+        for index, item in enumerate(evidence):
+            _require_tz_aware(
+                item, index, "post_match_published_at", "post_match_evidence"
+            )
+    candidates = payload.get("missing_signal_candidates")
+    if isinstance(candidates, list):
+        for index, item in enumerate(candidates):
+            _require_tz_aware(
+                item, index, "pre_match_published_at",
+                "missing_signal_candidates",
+            )
+            _require_tz_aware(
+                item, index, "decision_cutoff_at", "missing_signal_candidates"
+            )
+    return {"ok": not errors, "readable": True, "errors": errors}
+
+
 def hindsight_staging_divergence_report(
     repo_data_dir: str | Path,
     sandbox_roots: list[str | Path] | tuple[str | Path, ...] = (),

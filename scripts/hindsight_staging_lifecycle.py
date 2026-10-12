@@ -37,6 +37,12 @@ Subcommands
     promote), ``promoted`` (authoritative artifact present). This is the
     #341 escape-hatch primitive: the orchestration layer gets a bounded,
     always-terminating answer instead of waiting the run to death.
+    When ``state == staged`` the payload also carries a
+    ``timestamp_precheck`` block (issue #383): date-only / naive
+    timestamps in ``post_match_evidence[].post_match_published_at`` or
+    ``missing_signal_candidates[]`` backsearch timestamps are named
+    field-by-field at spawn-completion time, so the orchestrator can
+    bail out immediately instead of discovering them via promote exit 4.
 
 ``promote --market-id <id>``
     Deterministic validate + atomic promote via
@@ -82,6 +88,7 @@ from trader.delegation import (  # noqa: E402
     hindsight_authoritative_path,
     hindsight_staging_divergence_report,
     hindsight_staging_path,
+    hindsight_staging_timestamp_precheck,
     promote_hindsight_attribution,
 )
 
@@ -217,19 +224,32 @@ def cmd_check(args: argparse.Namespace) -> int:
         state = "staged"
     else:
         state = "pending"
-    return _emit(
-        {
-            "command": "check",
-            "market_id": args.market_id,
-            "staging_path": str(staging),
-            "staging_exists": staging_exists,
-            "authoritative_exists": authoritative_exists,
-            "state": state,
-            "waited_seconds": wait["waited_seconds"],
-            "timeout_seconds": args.timeout,
-        },
-        EXIT_OK,
-    )
+    payload: dict[str, Any] = {
+        "command": "check",
+        "market_id": args.market_id,
+        "staging_path": str(staging),
+        "staging_exists": staging_exists,
+        "authoritative_exists": authoritative_exists,
+        "state": state,
+        "waited_seconds": wait["waited_seconds"],
+        "timeout_seconds": args.timeout,
+    }
+    # Issue #383: tz-aware timestamp precheck at spawn-completion time.
+    # Date-only / naive timestamps in the staged artifact are surfaced
+    # here (naming the exact offending field) instead of being
+    # discovered only when promote exits 4 after the await budget is
+    # spent. Reporting only — the state machine above is unchanged and
+    # promote-side validation stays the single fail-closed authority.
+    if state == "staged":
+        precheck = hindsight_staging_timestamp_precheck(staging)
+        payload["timestamp_precheck"] = precheck
+        if not precheck["ok"]:
+            payload["timestamp_precheck_note"] = (
+                "staged artifact carries non-tz-aware timestamps (issue "
+                "#383); promote will fail closed — fix the listed fields "
+                "in staging before retrying promote"
+            )
+    return _emit(payload, EXIT_OK)
 
 
 def cmd_promote(args: argparse.Namespace) -> int:
