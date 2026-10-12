@@ -175,3 +175,25 @@ finish, #260 global completeness/GREEN, #229 admission/fairness/capacity/retry,
 all concrete adapters, Product Control/Prefect/scheduler/UI/runtime,
 V2/production/cutover, and every trading/research/risk/approval/execution
 semantic. Neither parent issue closes from this characterization.
+
+## Codex independent implementation review — PASS
+
+Reviewed exact implementation commit `b4b19ea8601950862bfd72af523d4cf7c2ac8997`
+after one same-session Claude Code revision. The initial guard overconstrained
+unrelated future tables and public methods; R1 narrowed it to the specific
+child-registration seam and placed two behavior checks in the V3
+characterization marker. Codex independently inspected the final test file and
+diff and records **PASS**. Claude Code implemented the test file and did not
+self-approve. Its permission gate denied local test/commit commands, so Codex
+ran validation and committed the supplied implementation.
+
+Independent local evidence at the reviewed implementation: new suite 29 passed;
+affected c4d1/c4c2/c4c1/c4b3b and V3-02/sidecar selection 739 passed, 7
+skipped; all V3 files 5,001 passed, 10 skipped; the two marked new
+characterization checks passed. Changed-file Ruff, compilation and diff/scope
+checks passed. The Windows run of the CI focused selection had 466 passed and
+two path-separator failures in unchanged `tests/test_delegation.py`; the general
+characterization collection on Windows also cannot import four unchanged
+POSIX-only modules requiring `fcntl`. These are not green Windows full-suite
+claims. Exact-final-head Linux PR CI for `focused-tests`,
+`v3-characterization` and `full-suite` remains mandatory before merge.
