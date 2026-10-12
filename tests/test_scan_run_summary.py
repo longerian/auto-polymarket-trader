@@ -117,3 +117,30 @@ def test_missing_brief_warns_stderr_but_exit_0(tmp_path):
     proc = run_script("--run", "20261012T000510Z", "--repo", str(tmp_path))
     assert proc.returncode == 0
     assert "research-brief.md 不存在" in proc.stderr
+
+
+def test_bad_encoding_brief_warns_exit_0_no_traceback(tmp_path):
+    """P2-1：brief 非 UTF-8 时 WARN 降级而非 traceback exit 1。"""
+    run_dir = make_run(tmp_path)
+    (run_dir / "candidates.json").write_text("[]", encoding="utf-8")
+    (run_dir / "research-brief.md").write_bytes(b"\xff\xfe garbage")
+    proc = run_script("--run", "20261012T000510Z", "--repo", str(tmp_path))
+    assert proc.returncode == 0
+    assert "读取失败，按缺失处理" in proc.stderr
+    assert "Traceback" not in proc.stderr
+    assert "total_candidates=0" in proc.stdout
+
+
+def test_empty_run_id_exit_2(tmp_path):
+    """P3-1：空 run id 不得滑落到 candidates 缺失 exit 3。"""
+    proc = run_script("--run", "", "--repo", str(tmp_path))
+    assert proc.returncode == 2
+    assert "非法 run id" in proc.stderr
+
+
+def test_run_id_traversal_rejected_exit_2(tmp_path):
+    """P3-1：带路径分隔/上跳的 run id 直接拒绝。"""
+    for bad in ("../master", "a/b", "."):
+        proc = run_script("--run", bad, "--repo", str(tmp_path))
+        assert proc.returncode == 2, bad
+        assert "非法 run id" in proc.stderr

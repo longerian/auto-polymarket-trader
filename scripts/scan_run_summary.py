@@ -54,6 +54,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--brief-lines", type=int, default=80, help="brief 头部行数")
     args = parser.parse_args(argv)
 
+    if not args.run or Path(args.run).name != args.run or args.run in (".", ".."):
+        print(f"ERROR: 非法 run id: {args.run!r}", file=sys.stderr)
+        return EXIT_RUN_DIR_MISSING
+
     run_dir = Path(args.repo) / "runs" / args.run
     if not run_dir.is_dir():
         print(f"ERROR: run 目录不存在: {run_dir}", file=sys.stderr)
@@ -66,13 +70,25 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_CANDIDATES_INVALID
 
     brief_path = run_dir / "research-brief.md"
+    brief_lines: list[str] = []
     if brief_path.is_file():
-        brief_lines = brief_path.read_text(encoding="utf-8").splitlines()
-        print("## research-brief.md (head %d)" % args.brief_lines)
-        for line in brief_lines[: args.brief_lines]:
-            print(line)
+        # 逐行读、读满即停：不整载超大文件（P3-2）
+        try:
+            with brief_path.open("r", encoding="utf-8") as fh:
+                for i, line in enumerate(fh):
+                    if i >= args.brief_lines:
+                        break
+                    brief_lines.append(line.rstrip("\n"))
+        except (UnicodeDecodeError, OSError) as exc:
+            # 文件存在但坏：按 missing-brief 同级处理，WARN 降级、不吞错也不炸（P2-1）
+            print(f"WARN: research-brief.md 读取失败，按缺失处理: {brief_path}: {exc}", file=sys.stderr)
+            brief_lines = []
     else:
         print(f"WARN: research-brief.md 不存在: {brief_path}", file=sys.stderr)
+    if brief_lines:
+        print("## research-brief.md (head %d)" % args.brief_lines)
+        for line in brief_lines:
+            print(line)
 
     print("\n## candidates")
     for item in candidates:
@@ -92,6 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(compact, ensure_ascii=False))
 
     research_dir = run_dir / "research"
+    # 原始文件计数：含 research 目录下全部 *.json，可能与 candidates 无交集（P3-3 已注明）
     done = sorted(p.stem for p in research_dir.glob("*.json")) if research_dir.is_dir() else []
     total = len(candidates)
     print(
