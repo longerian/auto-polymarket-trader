@@ -1,0 +1,44 @@
+{
+  "market_id": "4319505",
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Hoffenheim played a UEFA Europa League away match in Crete on Thursday 2026-09-17 (three days before the Paderborn fixture), losing 2-0 to OFI Crete after missing a number of presentable chances; the midweek European travel and fatigue was cited by bundesliga.com pre-match coverage as a factor heading into the Sunday league game.",
+      "post_match_source_url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/4/sc-paderborn-07-vs-tsg-hoffenheim",
+      "post_match_source_name": "bundesliga.com",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-20T17:30:00Z",
+      "reliability_note": "Official league site; pre-match and live coverage of the same fixture; the Thursday Europa League result and travel context is a verifiable fixture fact.",
+      "observed_match_fact": "Hoffenheim lost 2-0 away to OFI Crete on 2026-09-17 in the UEFA Europa League, three days before this Bundesliga match."
+    },
+    {
+      "post_match_claim": "Paderborn won 3-1 despite an xG of roughly 0.85 vs Hoffenheim's ~0.59 at half-time context; Hoffenheim finished with 21 shots but only 2 on target, while Paderborn converted 3 of 5 shots on target, including a heavily deflected opener from Castaneda (29') and a close-range finish from Marino (42').",
+      "post_match_source_url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/4/sc-paderborn-07-vs-tsg-hoffenheim",
+      "post_match_source_name": "bundesliga.com",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-20T19:38:43Z",
+      "reliability_note": "Official league match report with AWS goal-probability and shot data; high reliability for structured match facts.",
+      "observed_match_fact": "Final score 3-1; Paderborn goals: Castaneda 29' (deflected, 5% goal probability), Marino 42' (32%), Tigges 69' (6%); Hoffenheim goal: Daghim 50' (26%); Hoffenheim 21 shots (2 on target), Paderborn 5 shots on target; xG ~0.59 vs ~0.85 at the 53-minute mark per AWS."
+    },
+    {
+      "post_match_claim": "Paderborn fielded an unchanged XI from their 3-0 loss at Dortmund, while Hoffenheim coach Christian Ilzer made two changes (Koki Machida and Max Moerstedt in for Albian Hajdari and Tim Lemperle) following the European trip.",
+      "post_match_source_url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/4/sc-paderborn-07-vs-tsg-hoffenheim",
+      "post_match_source_name": "bundesliga.com",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-20T17:30:00Z",
+      "reliability_note": "Official lineups published pre-match by the league; high reliability.",
+      "observed_match_fact": "Paderborn unchanged XI (3-3-2-2); Hoffenheim 4-4-2 with Machida and Moerstedt starting; Kramaric and Asllani benched."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Hoffenheim played a UEFA Europa League away match in Crete on Thursday 2026-09-17 (three days before the Paderborn fixture), losing 2-0 to OFI Crete after missing a number of presentable chances; the midweek European travel and fatigue was cited by bundesliga.com pre-match coverage as a factor heading into the Sunday league game.",
+      "pre_match_source_url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/4/sc-paderborn-07-vs-tsg-hoffenheim",
+      "pre_match_published_at": "2026-09-17T21:00:00Z",
+      "decision_cutoff_at": "2026-09-20T00:10:41Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "limitations[1]: 'Web search quota exhausted; analysis relies on feature snapshot data and domain knowledge'"
+    }
+  ],
+  "summary": "Decision-time evidence correctly identified Hoffenheim's defensive fragility (2.67 GA/game), both prior away losses, and Paderborn's home upset path (contrary_case explicitly sketched a smash-and-grab), but assigned only 0.22 to home. The decisive missing pre-match signal was Hoffenheim's Thursday UEFA Europa League away trip to Crete (2-0 loss at OFI Crete on 2026-09-17), a known schedule fact that the research could not capture because web search quota was exhausted. Post-match, Hoffenheim showed clear fatigue/rotation effects (2 changes, 21 shots but only 2 on target, xG underperformance) while Paderborn converted at an unsustainable rate (3 goals from ~0.85 xG, including a 5% deflection opener). Attribution is research_gap: the European-fixture congestion signal was knowable pre-cutoff but unexamined, not a misread of available evidence."
+}
