@@ -123,6 +123,21 @@
    如需核验：python trader.py t2-dispatch --inspect --json
 8. 决策日志 + 记忆备份 + 汇总报告（汇总中包含 scan_batch 进度）
 
+## 🛑 exec 失败行为契约（Issue #385 P1，硬约束，优先级最高）
+任何 exec / 工具调用失败（含退出码非 0、超时、被拒）后：
+1. **不得立即 yield / 结束 run**：必须先消化错误（读 stderr / 复跑单条命令定位），
+   禁止带着未消化的错误进入子代理等待状态——框架会把未消化的 exec 错误
+   固化为整趟 run 终态 error，报告投递会被跳过（20261012T000510Z 案例）。
+2. **报告是 first-class**：无论前面失败多少步，收尾必须向频道投递事实报告，
+   含：错误原文（命令 + stderr 摘录）、影响面（哪些步骤未完成、数据是否
+   落盘）、scan 进度行。宁要 degraded 报告，不要静默 error。
+3. **yield 仅在零未决错误时允许**：若错误无法当场修复，先投递 degraded
+   报告再结束，终态如实标注，不做任何「重试到看起来成功」的粉饰。
+4. **收尾统计禁止链式内联 python**：一律用受测脚本
+   `python scripts/scan_run_summary.py --run <run_id>`（Issue #385 P2），
+   禁止 `cat x | head && python3 -c "..."` 式链式命令（zsh `=cmd` 展开
+   等历史坑会吞掉 stderr 且无法归因）。
+
 ## T-2 执行命令（重要！）
 ⚠️ 只能用: python trader.py daily-auto-execute --workflow <wf> --market <market> --json
 ❌ 不要用: execute --strategy xxx --paper（无效命令）
