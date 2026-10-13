@@ -1,6 +1,10 @@
 {
- "generated": "2026-10-13T17:58:54.726353",
+ "generated": "2026-10-13T18:34:13.349855",
  "db": "/home/longerian/Documents/auto-polymarket-trader/data/trader.db",
+ "input_digest": {
+  "db_sha256": "93b721ca04dfb43621a896dbe90d01236069d92be17643b358e4daf22e4db21a",
+  "repro": "python scripts/prb_analysis.py --db /home/longerian/Documents/auto-polymarket-trader/data/trader.db --out prb-analysis.json"
+ },
  "P0a_mapping_verification": {
   "old_space_rows": 379,
   "mapped_market_match": 350,
@@ -38,344 +42,200 @@
    {
     "research_id": "daily-20260829T000519Z-m004",
     "raw_id": 69
-   },
-   {
-    "research_id": "daily-20260829T000519Z-m008",
-    "raw_id": 73
-   },
-   {
-    "research_id": "daily-20260829T000519Z-m009",
-    "raw_id": 74
    }
   ]
  },
- "P0b_filtered_clusters": {
-  "1.2.0": {
-   "count": 11,
-   "resolved": 10,
-   "wins": 6,
-   "losses": 4,
-   "net_sum": "1.61",
-   "distinct_resolved_markets": 9,
-   "cluster_detail": {
-    "4016648": [
-     "0.55"
-    ],
-    "4019540": [
-     "0.55"
-    ],
-    "4111359": [
-     "0.56"
-    ],
-    "4192785": [
-     "0.57"
-    ],
-    "4192756": [
-     "-0.43"
-    ],
-    "4273066": [
-     "0.55"
-    ],
-    "4312322": [
-     "-0.43",
-     "-0.44"
-    ],
-    "4319509": [
-     "0.57"
-    ],
-    "4319487": [
-     "-0.44"
-    ]
-   },
-   "items": [
-    {
-     "research_id": "daily-20260912T120522Z-m009-t2-734e204af946",
-     "market": "4016648",
-     "phase": "T2",
-     "top": "0.442786",
-     "gap": "0.139303",
-     "limit_price": "0.45",
-     "covered": [
-      "away"
-     ],
-     "pnl": "0.55",
-     "result": "win",
-     "lag_h": 0.03
-    },
-    {
-     "research_id": "daily-20260912T120522Z-m014-t2-26e327ca0115",
-     "market": "4019540",
-     "phase": "T2",
-     "top": "0.447236",
-     "gap": "0.160804",
-     "limit_price": "0.45",
-     "covered": [
-      "away"
-     ],
-     "pnl": "0.55",
-     "result": "win",
-     "lag_h": 0.02
-    },
-    {
-     "research_id": "daily-20260914T000407Z-m001",
-     "market": "4111359",
-     "phase": "T24",
-     "top": "0.437186",
-     "gap": "0.150754",
-     "limit_price": "0.44",
-     "covered": [
-      "home"
-     ],
-     "pnl": "0.56",
-     "result": "win",
-     "lag_h": 0.03
-    },
-    {
-     "research_id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32",
-     "market": "4192785",
-     "phase": "T24",
-     "top": "0.427136",
-     "gap": "0.120603",
-     "limit_price": "0.43",
-     "covered": [
-      "away"
-     ],
-     "pnl": "0.57",
-     "result": "win",
-     "lag_h": 12.05
-    },
-    {
-     "research_id": "daily-20260915T000150Z-m005-t2-d181a647cc19",
-     "market": "4192756",
-     "phase": "T2",
-     "top": "0.422886",
-     "gap": "0.109453",
-     "limit_price": "0.43",
-     "covered": [
-      "home"
-     ],
-     "pnl": "-0.43",
-     "result": "loss",
-     "lag_h": 0.01
-    },
-    {
-     "research_id": "daily-20260915T000150Z-m013-t2-11daa1496fc5",
-     "market": "4182985",
-     "phase": "T2",
-     "top": "0.437186",
-     "gap": "0.150754",
-     "limit_price": "0.44",
-     "covered": [
-      "away"
-     ],
-     "pnl": null,
-     "result": "unresolved",
-     "lag_h": 0.01
-    },
-    {
-     "research_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
-     "market": "4273066",
-     "phase": "T2",
-     "top": "0.442786",
-     "gap": "0.139303",
-     "limit_price": "0.45",
-     "covered": [
-      "away"
-     ],
-     "pnl": "0.55",
-     "result": "win",
-     "lag_h": 0.78
-    },
-    {
-     "research_id": "daily-20260920T000421Z-m001",
-     "market": "4312322",
-     "phase": "T24",
-     "top": "0.422886",
-     "gap": "0.129353",
-     "limit_price": "0.43",
-     "covered": [
-      "away"
-     ],
-     "pnl": "-0.43",
-     "result": "loss",
-     "lag_h": 0.11
-    },
-    {
-     "research_id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
-     "market": "4312322",
-     "phase": "T2",
-     "top": "0.432836",
-     "gap": "0.149254",
-     "limit_price": "0.44",
-     "covered": [
-      "away"
-     ],
-     "pnl": "-0.44",
-     "result": "loss",
-     "lag_h": 0.04
-    },
-    {
-     "research_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
-     "market": "4319509",
-     "phase": "T2",
-     "top": "0.427136",
-     "gap": "0.110553",
-     "limit_price": "0.43",
-     "covered": [
-      "away"
-     ],
-     "pnl": "0.57",
-     "result": "win",
-     "lag_h": 0.02
-    },
-    {
-     "research_id": "daily-20260920T000421Z-m011-t2-6dc9c3e613be",
-     "market": "4319487",
-     "phase": "T2",
-     "top": "0.437186",
-     "gap": "0.150754",
-     "limit_price": "0.44",
-     "covered": [
-      "away"
-     ],
-     "pnl": "-0.44",
-     "result": "loss",
-     "lag_h": 0.02
-    }
-   ],
-   "fresh_le6h_subset": {
-    "count": 10,
-    "net_sum": "1.04"
-   }
+ "universe": {
+  "n": 802,
+  "skipped": {
+   "unverified_mapping": 29,
+   "baseline_unknown:no_resolution": 5
   },
-  "1.3.0": {
-   "count": 2,
-   "resolved": 2,
-   "wins": 1,
-   "losses": 1,
-   "net_sum": "0.14",
-   "distinct_resolved_markets": 2,
-   "cluster_detail": {
-    "5062245": [
-     "0.57"
-    ],
-    "5065336": [
-     "-0.43"
-    ]
-   },
-   "items": [
-    {
-     "research_id": "daily-20261010T000328Z-m005-t2-961032efb0de",
-     "market": "5062245",
-     "phase": "T2",
-     "top": "0.422886",
-     "gap": "0.109453",
-     "limit_price": "0.43",
-     "covered": [
-      "home"
-     ],
-     "pnl": "0.57",
-     "result": "win",
-     "lag_h": 0.02
-    },
-    {
-     "research_id": "daily-20261010T000328Z-m017-t2-3f1ebab0d746",
-     "market": "5065336",
-     "phase": "T2",
-     "top": "0.422886",
-     "gap": "0.109453",
-     "limit_price": "0.43",
-     "covered": [
-      "home"
-     ],
-     "pnl": "-0.43",
-     "result": "loss",
-     "lag_h": 0.02
-    }
-   ],
-   "fresh_le6h_subset": {
-    "count": 2,
-    "net_sum": "0.14"
-   }
-  }
+  "markets": 317
  },
  "A_forward_in_window": {
   "1.2.0": {
-   "retained_paired_n": 146,
-   "retained_paired_net_delta_sum": "0.00",
-   "filtered_foregone_net_sum": "1.61",
-   "in_window_threshold_incremental_effect": "1.61",
-   "interpretation": "retained set: same decisions same prices -> delta 0 by construction (Stage-1 caliber fix); incremental effect of threshold == foregone filtered cohort net"
+   "n_decisions": 156,
+   "n_markets": 73,
+   "accepted": 146,
+   "abstained": 10,
+   "delta_total_point": "-1.61",
+   "delta_ci95": [
+    "-4.98",
+    "1.79"
+   ],
+   "foregone_baseline_net_sum": "1.61",
+   "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)",
+   "candidate_minus_baseline_incremental": "-1.61",
+   "pair_reconciliation": {
+    "result_backed_pair": 111,
+    "baseline_only(candidate_no_row)": 10,
+    "resolution_or_pending_pair": 35
+   },
+   "asof_note": "universe = baseline-accepted + PIT-valid + RESOLVED + mapping-verified; differs from Stage-1 result-table pairing (111/46) which counts strategy_results rows including not-yet-resolved and uses its own as-of",
+   "roi": {
+    "n": 146,
+    "roi": "0.02161522744381116249059038606",
+    "pnl_sum": "2.01",
+    "cost_sum": "92.99"
+   },
+   "roi_fee_1pct": {
+    "n": 146,
+    "roi": "0.01161522744381116249059038606",
+    "pnl_sum": "1.0801",
+    "cost_sum": "92.99"
+   },
+   "roi_fill_at_ask": {
+    "n": 146,
+    "roi": "0.02161522744381116249059038606",
+    "pnl_sum": "2.01",
+    "cost_sum": "92.99"
+   }
   },
   "1.3.0": {
-   "retained_paired_n": 113,
-   "retained_paired_net_delta_sum": "0.00",
-   "filtered_foregone_net_sum": "0.14",
-   "in_window_threshold_incremental_effect": "0.14",
-   "interpretation": "retained set: same decisions same prices -> delta 0 by construction (Stage-1 caliber fix); incremental effect of threshold == foregone filtered cohort net"
+   "n_decisions": 115,
+   "n_markets": 33,
+   "accepted": 113,
+   "abstained": 2,
+   "delta_total_point": "-0.14",
+   "delta_ci95": [
+    "-1.71",
+    "1.29"
+   ],
+   "foregone_baseline_net_sum": "0.14",
+   "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)",
+   "candidate_minus_baseline_incremental": "-0.14",
+   "pair_reconciliation": {
+    "result_backed_pair": 46,
+    "resolution_or_pending_pair": 67,
+    "baseline_only(candidate_no_row)": 2
+   },
+   "asof_note": "universe = baseline-accepted + PIT-valid + RESOLVED + mapping-verified; differs from Stage-1 result-table pairing (111/46) which counts strategy_results rows including not-yet-resolved and uses its own as-of",
+   "roi": {
+    "n": 113,
+    "roi": "0.1690209449585971748660496834",
+    "pnl_sum": "13.88",
+    "cost_sum": "82.12"
+   },
+   "roi_fee_1pct": {
+    "n": 113,
+    "roi": "0.1590209449585971748660496834",
+    "pnl_sum": "13.0588",
+    "cost_sum": "82.12"
+   },
+   "roi_fill_at_ask": {
+    "n": 113,
+    "roi": "0.1690209449585971748660496834",
+    "pnl_sum": "13.88",
+    "cost_sum": "82.12"
+   }
   }
  },
  "B_retrospective": {
   "label": "retrospective_hypothetical_full_period_replay",
-  "baseline_all": {
+  "na_metrics": {
+   "drawdown/tail-path": "N/A: no time-ordered capital path semantics for a hypothetical portfolio; max single loss = -max(limit_price) is bounded by construction",
+   "market_favorite_alpha": "N/A as alpha evidence: strategy is market-consensus (same-source favorite); favorite baseline is a sanity reference only"
+  },
+  "1.2.0": {
    "n_decisions": 802,
-   "n_clusters": 317,
-   "cluster_mean": "-0.01063310243909612994786496363",
-   "ci95": [
-    "-0.06134067956228839509596607379",
-    "0.04058213465468985973717834918"
-   ]
+   "n_markets": 317,
+   "accepted": 742,
+   "abstained": 60,
+   "delta_total_point": "-2.65",
+   "delta_ci95": [
+    "-13.09",
+    "7.31"
+   ],
+   "foregone_baseline_net_sum": "2.65",
+   "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)",
+   "roi": {
+    "n": 742,
+    "roi": "-0.01799978698476941101288742145",
+    "pnl_sum": "-8.45",
+    "cost_sum": "469.45"
+   },
+   "roi_fee_1pct": {
+    "n": 742,
+    "roi": "-0.02799978698476941101288742145",
+    "pnl_sum": "-13.1445",
+    "cost_sum": "469.45"
+   },
+   "roi_fill_at_ask": {
+    "n": 742,
+    "roi": "-0.01808345225670408315406078937",
+    "pnl_sum": "-8.49",
+    "cost_sum": "469.49"
+   },
+   "fresh_le6h": {
+    "n_decisions": 465,
+    "n_markets": 292,
+    "accepted": 427,
+    "abstained": 38,
+    "delta_total_point": "-0.25",
+    "delta_ci95": [
+     "-6.26",
+     "5.58"
+    ],
+    "foregone_baseline_net_sum": "0.25",
+    "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)"
+   }
   },
-  "baseline_fresh_le6h": {
-   "n_decisions": 465,
-   "n_clusters": 292,
-   "cluster_mean": "-0.005118721461187214611872146116",
-   "ci95": [
-    "-0.05911815068493150684931506846",
-    "0.04922945205479452054794520548"
-   ]
-  },
-  "retained_1.2.0": {
-   "n_decisions": 742,
-   "n_clusters": 281,
-   "cluster_mean": "-0.01325750939452007067665430654",
-   "ci95": [
-    "-0.06602917456209271155890372968",
-    "0.04065123360230121795958094890"
-   ]
-  },
-  "retained_1.2.0_fresh_le6h": {
-   "n_decisions": 427,
-   "n_clusters": 260,
-   "cluster_mean": "-0.005876923076923076923076923073",
-   "ci95": [
-    "-0.06177756410256410256410256404",
-    "0.05036089743589743589743589746"
-   ]
-  },
-  "retained_1.3.0": {
-   "n_decisions": 778,
-   "n_clusters": 303,
-   "cluster_mean": "-0.01425971443298175971443298176",
-   "ci95": [
-    "-0.06861873797269836873797269832",
-    "0.03940603547534240603547534238"
-   ]
-  },
-  "retained_1.3.0_fresh_le6h": {
-   "n_decisions": 453,
-   "n_clusters": 280,
-   "cluster_mean": "-0.004730952380952380952380952379",
-   "ci95": [
-    "-0.05792440476190476190476190475",
-    "0.04812023809523809523809523811"
-   ]
-  },
-  "excluded_unverified_mapping_rows": 29
+  "1.3.0": {
+   "n_decisions": 802,
+   "n_markets": 317,
+   "accepted": 778,
+   "abstained": 24,
+   "delta_total_point": "-3.61",
+   "delta_ci95": [
+    "-12.08",
+    "3.78"
+   ],
+   "foregone_baseline_net_sum": "3.61",
+   "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)",
+   "roi": {
+    "n": 778,
+    "roi": "-0.01938567396633773511052512309",
+    "pnl_sum": "-9.41",
+    "cost_sum": "485.41"
+   },
+   "roi_fee_1pct": {
+    "n": 778,
+    "roi": "-0.02938567396633773511052512309",
+    "pnl_sum": "-14.2641",
+    "cost_sum": "485.41"
+   },
+   "roi_fill_at_ask": {
+    "n": 778,
+    "roi": "-0.01942607585027707393444986919",
+    "pnl_sum": "-9.43",
+    "cost_sum": "485.43"
+   },
+   "fresh_le6h": {
+    "n_decisions": 465,
+    "n_markets": 292,
+    "accepted": 453,
+    "abstained": 12,
+    "delta_total_point": "0.17",
+    "delta_ci95": [
+     "-3.25",
+     "3.47"
+    ],
+    "foregone_baseline_net_sum": "-0.17",
+    "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)"
+   }
+  }
+ },
+ "baseline_family": {
+  "n_decisions": 802,
+  "n_markets": 317,
+  "net_sum": "-5.80",
+  "ci95_note": "data insufficient to confirm significant deviation from zero; substantive positive or negative expectation cannot be ruled out"
  },
  "boundaries": [
-  "all net figures are hypothetical assumed-limit-price per-share (win=1-lp, loss=-lp)",
-  "forward = in-window observed evidence; retrospective = full-period replay (hypothetical)",
-  "no verified executable alpha: zero real fills; market-cluster bootstrap CIs"
+  "all figures hypothetical assumed-limit-price per share (win=1-lp, loss=-lp); zero real fills",
+  "forward = observed in-window; retrospective = full-period replay (hypothetical)",
+  "paired market-cluster bootstrap on the COMMON universe; delta = candidate - baseline",
+  "no-trade (abstain) semantics kept distinct from zero-profit bets"
  ]
 }
