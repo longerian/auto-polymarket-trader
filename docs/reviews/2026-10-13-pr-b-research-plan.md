@@ -10,7 +10,7 @@
 
 - 时间窗口：候选发布日 → 数据截止日（两版本各自的 forward 窗口 + 共同重叠窗口三套都报）。
 - 信息截止点：各 opportunity 的 `market_snapshot_id` / `research_id` 决赛快照（决策时点赛前信息）。
-- 可执行报价假设：**baseline 自身记录的 `limit_price`**（决策时点记录的策略 payload）。被过滤机会 = baseline 接受的行，价格天然可得。禁止使用赛后价格或博彩赔率冒充 Polymarket 成交价。
+- 报价假设（**复审修订**）：`strategies.payload_json.limit_price` 是**决策时点记录的策略假设限价，不等于可验证的可成交市场价格**——它不能证明当时 order book 有足够流动性/可成交价/真实成交。全文降级表述为「假设限价下的模拟效果（not verified executable）」；paper hypothetical 收益与 actual fill P&L 严格分开列示；`fee=0`、滑点/深度、资金约束均标注为 assumptions 并做敏感性分析。禁止使用赛后价格或博彩赔率冒充 Polymarket 成交价，**不得宣称发现可交易 Alpha**。
 - 费用模型：与结算 writer 一致（fee=0，net/share 口径）。
 - 仓位规则：沿用各策略 payload 的 `risk_budget_multiplier`（每条已记录 0.50/1.00），不做新假设。
 
@@ -24,7 +24,7 @@
 | 实验前记录隔离 | ✅ | 按 candidates 首次运行日（≈9/12）切分，pre-window 单独列示 |
 | 重复结算 | ✅ | 用 canonical projection（与 PR-A 相同） |
 | 未完成事件 | ✅ | market_resolutions 缺失行单独计数 |
-| **市场热门基准（Polymarket 赔付概率）** | ❌ 缺口 | 历史赛前 Polymarket 价格未持久化（PR-A：GEPA 10/12 全部 poly_price=null）。替代：market 偏好 = 模型外部的 favourite 定义（如 baseline payload 内模型概率排序），**明确标注：这是"模型热门"与"策略热门"比较，不是市场热门**；真正的市场热门比较不可验证，不做 |
+| **市场热门基准（Polymarket 赔付概率）** | ❌ 缺口 | 历史赛前 Polymarket 价格未持久化（PR-A：GEPA 10/12 全部 poly_price=null；**不得据此推断 V1 全历史报价缺失，需单独盘点 V1 相关存储源**，TODO-4）。可单列「模型概率排序」sanity baseline，**明确标注：模型热门 ≠ 独立市场热门，不能据此得出跑赢市场的结论**；独立市场热门在无可核实 PIT quote 时明确 N/A |
 | 博彩赔率代理情景 | ⚠️ | football.db/odds 记录可得性待查（TODO-2）；仅作独立代理情景，标注不可执行 |
 
 ## 3. 分析矩阵（同机会集、同风险预算）
@@ -53,3 +53,7 @@
 - TODO-1：抽验 baseline payload 是否持久化 top_probability/top_gap（否则门槛重放需从 market_snapshot 重算，工作量大增，需先汇报）
 - TODO-2：football.db 博彩赔率覆盖度盘点
 - TODO-3：与 ChatGPT 确认市场热门基准的可接受定义
+
+## 复审修订记录（2026-10-13 15:25）
+
+按 ChatGPT 对 #392 的意见更新：①「可执行报价假设」降级为「决策时点记录的假设限价（not verified executable）」；② paper hypothetical 与 actual fill P&L 分开，费用/滑点/深度/资金约束作为 assumptions + 敏感性分析；③ 模型热门 ≠ 市场热门，独立市场热门缺 PIT quote 时 N/A；④ 新增 TODO-4：盘点 V1 历史报价存储源（不因 GEPA 缺报价而推断 V1 缺失）。本 PR 保持方案-only，不进入正式计算。
