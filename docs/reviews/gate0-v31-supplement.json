@@ -1,0 +1,536 @@
+{
+ "generated": "2026-10-13T17:35:45.251870",
+ "A_strict_quote_validation": {
+  "snapshots_checked": 837,
+  "strict_valid": 837,
+  "violations": {},
+  "opps_using_strict_invalid": 0,
+  "invalid_opps_sample": []
+ },
+ "B_snapshot_difference_impact": {
+  "def4_rows_compared": 836,
+  "verdict_same": 828,
+  "verdict_flipped": 8,
+  "snapB_missing_or_invalid": 0,
+  "flip_details": [
+   {
+    "research_id": "daily-20260828T144244Z-m017",
+    "snapA": 17,
+    "snapB": 100017,
+    "topA": "0.7412935323383084577114427861",
+    "gapA": "0.5771144278606965174129353234",
+    "topB": "0.3969849246231155778894472362",
+    "gapB": "0.0703517587939698492462311558",
+    "verdictA": true,
+    "verdictB": false
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m025",
+    "snapA": 25,
+    "snapB": 100025,
+    "topA": "0.6517412935323383084577114428",
+    "gapA": "0.4378109452736318407960199005",
+    "topB": "0.3768844221105527638190954774",
+    "gapB": "0.0402010050251256281407035176",
+    "verdictA": true,
+    "verdictB": false
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m027",
+    "snapA": 27,
+    "snapB": 100027,
+    "topA": "0.7889447236180904522613065327",
+    "gapA": "0.6432160804020100502512562814",
+    "topB": "0.3930348258706467661691542289",
+    "gapB": "0.0597014925373134328358208956",
+    "verdictA": true,
+    "verdictB": false
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m001",
+    "snapA": 66,
+    "snapB": 100066,
+    "topA": "0.8802816901408450704225352113",
+    "gapA": "0.7947686116700201207243460765",
+    "topB": "0.3668341708542713567839195980",
+    "gapB": "0.0201005025125628140703517588",
+    "verdictA": true,
+    "verdictB": false
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m001-t24-b2673dd53c48",
+    "snapA": 66,
+    "snapB": 100066,
+    "topA": "0.8802816901408450704225352113",
+    "gapA": "0.7947686116700201207243460765",
+    "topB": "0.3668341708542713567839195980",
+    "gapB": "0.0201005025125628140703517588",
+    "verdictA": true,
+    "verdictB": false
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m024-t24-47ae7827b44b",
+    "snapA": 56,
+    "snapB": 100056,
+    "topA": "0.5175879396984924623115577889",
+    "gapA": "0.2512562814070351758793969849",
+    "topB": "0.3668341708542713567839195980",
+    "gapB": "0.0201005025125628140703517588",
+    "verdictA": true,
+    "verdictB": false
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m024-t24-d651210adef2",
+    "snapA": 56,
+    "snapB": 100056,
+    "topA": "0.5175879396984924623115577889",
+    "gapA": "0.2512562814070351758793969849",
+    "topB": "0.3668341708542713567839195980",
+    "gapB": "0.0201005025125628140703517588",
+    "verdictA": true,
+    "verdictB": false
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m029-t24-e8e177364cfa",
+    "snapA": 61,
+    "snapB": 100061,
+    "topA": "0.5223880597014925373134328358",
+    "gapA": "0.2786069651741293532338308458",
+    "topB": "0.3731343283582089552238805970",
+    "gapB": "0.0398009950248756218905472637",
+    "verdictA": true,
+    "verdictB": false
+   }
+  ]
+ },
+ "C_filtered_cohort_direction_pnl": {
+  "1.2.0": {
+   "count": 11,
+   "items": [
+    {
+     "research_id": "daily-20260912T120522Z-m009-t2-734e204af946",
+     "market": "4016648",
+     "phase": "T2",
+     "top": "0.4427860696517412935323383085",
+     "gap": "0.1393034825870646766169154229",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101365,
+     "lag_h": 0.03,
+     "leader": "away",
+     "resolution": "away",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "away"
+     ],
+     "limit_price": "0.45",
+     "winning_outcome": "away",
+     "hypothetical_result": "win",
+     "hypothetical_net_per_share": "0.55",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260912T120522Z-m014-t2-26e327ca0115",
+     "market": "4019540",
+     "phase": "T2",
+     "top": "0.4472361809045226130653266332",
+     "gap": "0.1608040201005025125628140704",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101370,
+     "lag_h": 0.02,
+     "leader": "away",
+     "resolution": "away",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "away"
+     ],
+     "limit_price": "0.45",
+     "winning_outcome": "away",
+     "hypothetical_result": "win",
+     "hypothetical_net_per_share": "0.55",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260914T000407Z-m001",
+     "market": "4111359",
+     "phase": "T24",
+     "top": "0.4371859296482412060301507538",
+     "gap": "0.1507537688442211055276381910",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101376,
+     "lag_h": 0.03,
+     "leader": "home",
+     "resolution": "home",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "home"
+     ],
+     "limit_price": "0.44",
+     "winning_outcome": "home",
+     "hypothetical_result": "win",
+     "hypothetical_net_per_share": "0.56",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32",
+     "market": "4192785",
+     "phase": "T24",
+     "top": "0.4271356783919597989949748744",
+     "gap": "0.1206030150753768844221105528",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101441,
+     "lag_h": 12.05,
+     "leader": "away",
+     "resolution": "away",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "away"
+     ],
+     "limit_price": "0.43",
+     "winning_outcome": "away",
+     "hypothetical_result": "win",
+     "hypothetical_net_per_share": "0.57",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260915T000150Z-m005-t2-d181a647cc19",
+     "market": "4192756",
+     "phase": "T2",
+     "top": "0.4228855721393034825870646766",
+     "gap": "0.1094527363184079601990049751",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101456,
+     "lag_h": 0.01,
+     "leader": "home",
+     "resolution": "away",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "home"
+     ],
+     "limit_price": "0.43",
+     "winning_outcome": "away",
+     "hypothetical_result": "loss",
+     "hypothetical_net_per_share": "-0.43",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260915T000150Z-m013-t2-11daa1496fc5",
+     "market": "4182985",
+     "phase": "T2",
+     "top": "0.4371859296482412060301507538",
+     "gap": "0.1507537688442211055276381910",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101463,
+     "lag_h": 0.01,
+     "leader": "away",
+     "resolution": "unresolved",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "away"
+     ],
+     "limit_price": "0.44",
+     "winning_outcome": null,
+     "hypothetical_result": "unresolved",
+     "hypothetical_net_per_share": null,
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
+     "market": "4273066",
+     "phase": "T2",
+     "top": "0.4427860696517412935323383085",
+     "gap": "0.1393034825870646766169154229",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101545,
+     "lag_h": 0.78,
+     "leader": "away",
+     "resolution": "away",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "away"
+     ],
+     "limit_price": "0.45",
+     "winning_outcome": "away",
+     "hypothetical_result": "win",
+     "hypothetical_net_per_share": "0.55",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m001",
+     "market": "4312322",
+     "phase": "T24",
+     "top": "0.4228855721393034825870646766",
+     "gap": "0.1293532338308457711442786069",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101555,
+     "lag_h": 0.11,
+     "leader": "away",
+     "resolution": "draw",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "away"
+     ],
+     "limit_price": "0.43",
+     "winning_outcome": "draw",
+     "hypothetical_result": "loss",
+     "hypothetical_net_per_share": "-0.43",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
+     "market": "4312322",
+     "phase": "T2",
+     "top": "0.4328358208955223880597014925",
+     "gap": "0.1492537313432835820895522388",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101575,
+     "lag_h": 0.04,
+     "leader": "away",
+     "resolution": "draw",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "away"
+     ],
+     "limit_price": "0.44",
+     "winning_outcome": "draw",
+     "hypothetical_result": "loss",
+     "hypothetical_net_per_share": "-0.44",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
+     "market": "4319509",
+     "phase": "T2",
+     "top": "0.4271356783919597989949748744",
+     "gap": "0.1105527638190954773869346734",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101580,
+     "lag_h": 0.02,
+     "leader": "away",
+     "resolution": "away",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "away"
+     ],
+     "limit_price": "0.43",
+     "winning_outcome": "away",
+     "hypothetical_result": "win",
+     "hypothetical_net_per_share": "0.57",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m011-t2-6dc9c3e613be",
+     "market": "4319487",
+     "phase": "T2",
+     "top": "0.4371859296482412060301507538",
+     "gap": "0.1507537688442211055276381910",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101584,
+     "lag_h": 0.02,
+     "leader": "away",
+     "resolution": "home",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "away"
+     ],
+     "limit_price": "0.44",
+     "winning_outcome": "home",
+     "hypothetical_result": "loss",
+     "hypothetical_net_per_share": "-0.44",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    }
+   ],
+   "resolved_n": 10,
+   "wins": 6,
+   "losses": 4,
+   "net_per_share_sum": "1.61",
+   "distinct_markets": 10
+  },
+  "1.3.0": {
+   "count": 2,
+   "items": [
+    {
+     "research_id": "daily-20261010T000328Z-m005-t2-961032efb0de",
+     "market": "5062245",
+     "phase": "T2",
+     "top": "0.4228855721393034825870646766",
+     "gap": "0.1094527363184079601990049751",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.42",
+      "min_gap": "0.12"
+     },
+     "snapshot_id": 101697,
+     "lag_h": 0.02,
+     "leader": "home",
+     "resolution": "home",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "home"
+     ],
+     "limit_price": "0.43",
+     "winning_outcome": "home",
+     "hypothetical_result": "win",
+     "hypothetical_net_per_share": "0.57",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    },
+    {
+     "research_id": "daily-20261010T000328Z-m017-t2-3f1ebab0d746",
+     "market": "5065336",
+     "phase": "T2",
+     "top": "0.4228855721393034825870646766",
+     "gap": "0.1094527363184079601990049751",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.42",
+      "min_gap": "0.12"
+     },
+     "snapshot_id": 101730,
+     "lag_h": 0.02,
+     "leader": "home",
+     "resolution": "draw",
+     "baseline_row": true,
+     "side": "BUY",
+     "covered_outcomes": [
+      "home"
+     ],
+     "limit_price": "0.43",
+     "winning_outcome": "draw",
+     "hypothetical_result": "loss",
+     "hypothetical_net_per_share": "-0.43",
+     "row_snapshot_robustness": {
+      "verdict_under_row_snapshot": "reject",
+      "agree_with_pit": true
+     }
+    }
+   ],
+   "resolved_n": 2,
+   "wins": 1,
+   "losses": 1,
+   "net_per_share_sum": "0.14",
+   "distinct_markets": 2
+  }
+ },
+ "notes": [
+  "strict rule: home/draw/away each need 0<bid<ask<1 (strict bid<ask)",
+  "hypothetical net per share: win=1-limit_price, loss=-limit_price, from baseline row payload (actual recorded direction/side/covered)",
+  "freshness stratification retained from v3 (T24 352 stale >6h)"
+ ]
+}
