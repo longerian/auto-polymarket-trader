@@ -61,7 +61,7 @@
   "file": "tests/test_paired_return_caliber.py",
   "cases": 9,
   "regression_fixture": "49/20/42 production shape scaled to 16/7/14 + 37 paired rows; asserts producer-invariant normalized sums, raw preservation (payout rows stay 1/0), explicit arithmetic (raw 4.15 vs normalized -9.45 at lp=0.85, 22 wins / 37 rows)",
-  "suite": "test_paired_return_caliber + test_paired_evaluator + test_paired_promotion_gate = 64 passed (2026-10-13)"
+  "suite": "test_paired_return_caliber + test_paired_evaluator + test_paired_promotion_gate = 69 passed (v4 final: 64 + serialization/empty-set contract tests) (2026-10-13)"
  },
  "repro": [
   "cp data/trader.db /tmp/trader-caliber-eval.db",
@@ -107,7 +107,7 @@
    "injection_test": "wiped provenance on 1 row -> valid=110/111 (unknown_semantics:1, coverage=0.99099, denominator=110); return_caliber_complete=False -> gate HOLD with return_caliber_complete in blocking reasons; evidence gap return_caliber_incomplete emitted",
    "note": "THIS dry-run had NO Eval evidence, so outcome HOLD is the expected current-experiment shape only; it does NOT support any absolute claim. The v3 full-Eval test (full_eval_evidence_gate_caliber_diff) shows that with complete passing Eval evidence, complete caliber -> READY_FOR_HUMAN_REVIEW while a single invalid pair HOLDs via return_caliber_complete. READY remains a human-review status, never auto-promotion."
   },
-  "tests": "suite 64 passed (test_paired_return_caliber + test_paired_evaluator + test_paired_promotion_gate) after rework"
+  "tests": "suite 69 passed (v4 final: 64 + serialization/empty-set contract tests) (test_paired_return_caliber + test_paired_evaluator + test_paired_promotion_gate) after rework"
  },
  "rework_v3": {
   "date": "2026-10-13T16:05:00+08:00",

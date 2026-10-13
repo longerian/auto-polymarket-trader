@@ -16,13 +16,13 @@
 ## 2. 修复（本 PR）
 
 - `infer_writer_semantics()`：按 `strategy_results.payload_json` provenance 判别 writer（不看 execution_status）。
-- `normalized_net_return()`：payout 行按策略 payload `limit_price` 只读重算为 net（win=1−lp / loss=−lp）；net 行原样透传；provenance 缺失行保留原值并以 `unknown` 标签暴露残余不确定性，**不编造数值**。
+- `normalized_net_return()`：payout 行按策略 payload `limit_price` 只读重算为 net（win=1−lp / loss=−lp）；net 行原样透传；provenance 缺失/未知/冲突行 normalized 返回 **None（fail-closed）**，不进入任何净口径统计，以 `caliber_invalid_reasons` 暴露残余不确定性，**不编造数值**。
 - `PairRow` 新增 `*_writer_semantics` 与 `*_decision_return_normalized` 字段；**raw 原值字段原样保留**供审计；`realized_pnl`（真实现金口径）完全不动。
 - `compute_group_metrics` 改用 normalized 收益。
 
 口径三分（要求 4）：模拟决策收益 = normalized net/share（本修复）；真实现金收益 = `realized_pnl / executed_cost`（未触碰）；反事实收益 = 不在本 PR 构造（PR-B 范围，且需真实赛前报价假设）。
 
-防晋升护栏（要求 5）：本修复不触碰 `promotion_gate` / 任何 lifecycle 写路径；评估入口与输出契约不变（delta 数值变化仅反映口径修正）。
+防晋升护栏（要求 5）：paired 晋升门控新增 `return_caliber_complete` 硬检查（口径不完整即 HOLD）；**任何 lifecycle 写路径 / 交易参数零改动**，READY 仍为人工审核状态（delta 数值变化仅反映口径修正）。
 
 ## 3. 修复前后对照（生产库 `data/trader.db` 只读副本，2026-10-13 14:50）
 
