@@ -1,13 +1,13 @@
 {
   "as_of": "2026-10-14T00:00:00Z",
-  "generated_at": "2026-10-13T23:34:57.609643+00:00",
+  "generated_at": "2026-10-13T23:52:55.016843+00:00",
   "audit": "PR-C0 strategy quality decision (issue #389), read-only",
   "trader_db": {
     "path": "/home/longerian/Documents/auto-polymarket-trader/data/trader.db",
-    "sha256": "a13885216e3340bdd7dee860b8e97f11f300ff436c94bfbc19bfc02a11e180da",
+    "sha256": "421a5f43b67878167567c1fae0bfb59dedc702cc9bace79cd1c0b4b04d86f8c2",
     "size_bytes": 192536576
   },
-  "repo_head": "d6cb098b78490c60a2bb2b01fcae77718eafd5e8",
+  "repo_head": "f8af5e66d7a14f1350ff4d56e326757f3b9fd09f",
   "strategy_definitions": {
     "4": {
       "id": 4,
@@ -224,22 +224,26 @@
   "gepa_g1_v4_shadow": {
     "ledger_path": "/home/longerian/Documents/wt-gepa-lab/gepa_lab/shadow/g1_ledger.jsonl",
     "rows": 61,
-    "bets": 31,
-    "abstains": 30,
-    "settled": 25,
+    "bets": 1,
+    "abstains": 60,
+    "settled": 1,
     "wins": 0,
-    "losses": 25,
+    "losses": 1,
     "pnl_sum": -1,
     "date_range": [
       "2026-09-24",
       "2026-10-13"
     ],
-    "abstain_with_null_poly_price": 21,
+    "abstain_with_null_poly_price": 33,
+    "duplicate_rows": 1,
     "ledger_sha256": "862f0ce2718d0463fe6c513e6c8801c723c4e1cc943fda2c6d186eada2d04790"
   },
   "notes": [
     "decision_return_per_share sums are paper (limit-approval-conditional) metrics, NOT fillable net alpha",
-    "V1.2/V1.3 incremental-value verdicts come from merged PR #393 (INCONCLUSIVE, direction negative)",
+    "V1.2/V1.3 deltas (-1.61/-0.14) are simulated increments vs same-universe baseline (PR #393), not paper total PnL",
+    "SQL aggregates are NOT filtered by as_of (live DB keeps growing); trader_db sha256 fingerprints the file at generation time only and does not pin a transactionally-consistent snapshot",
+    "GEPA abstain labels are heterogeneous (ABSTAIN/弃权/PASS/none/窗口扫描记录); legacy abstain rows carry pnl=0 — do not count them as settled bets",
+    "abstain-with-null-price counts co-occurrence, not causation",
     "V2 perf columns 8/9/10 have zero strategy rows (defs registered, never deployed)"
   ]
 }

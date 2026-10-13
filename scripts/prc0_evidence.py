@@ -48,6 +48,17 @@ def db_fingerprint() -> dict:
     }
 
 
+ABSTAIN_LABELS = {None, "abstain", "ABSTAIN", "弃权", "PASS", "none", ""}
+
+def _is_abstain(row: dict) -> bool:
+    b = row.get("bet")
+    if b in ABSTAIN_LABELS:
+        return True
+    # window-scan placeholder rows (no applicable matches during international break)
+    out = str(row.get("outcome") or "")
+    return out.startswith("窗口扫描记录")
+
+
 def main() -> int:
     conn = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
@@ -84,21 +95,33 @@ def main() -> int:
     # GEPA g1 v4 shadow ledger (independent system)
     gepa = {"ledger_path": str(GEPA), "rows": None, "bets": 0, "abstains": 0,
             "settled": 0, "wins": 0, "losses": 0, "pnl_sum": None,
-            "date_range": None, "abstain_with_null_poly_price": 0}
+            "date_range": None, "abstain_with_null_poly_price": 0,
+            "duplicate_rows": 0}
     if GEPA.exists():
         rows = [json.loads(l) for l in GEPA.read_text().splitlines() if l.strip()]
-        bets = [r for r in rows if r.get("bet") not in (None, "abstain", "ABSTAIN")]
-        abst = [r for r in rows if r.get("bet") in ("abstain", "ABSTAIN")]
+        rows = [r for r in rows if str(r.get("date")) <= AS_OF[:10]]
+        bets = [r for r in rows if not _is_abstain(r)]
+        abst = [r for r in rows if _is_abstain(r)]
         settled = [r for r in bets if r.get("pnl") is not None]
+        # NOTE: legacy rows carry pnl=0 on ABSTAIN entries (old semantics);
+        # win/loss counts here refer to real bets only.
+        seen: set[str] = set()
+        dupes = 0
+        for r in rows:
+            key = (r.get("match"), r.get("date"), str(r.get("bet")))
+            if key in seen:
+                dupes += 1
+            seen.add(key)
         gepa.update(
             rows=len(rows), bets=len(bets), abstains=len(abst),
             settled=len(settled), wins=sum(1 for r in settled if r["pnl"] > 0),
-            losses=sum(1 for r in settled if r["pnl"] <= 0),
+            losses=sum(1 for r in settled if r["pnl"] < 0),
             pnl_sum=sum(r["pnl"] for r in settled),
             date_range=[min(r["date"] for r in rows), max(r["date"] for r in rows)],
             abstain_with_null_poly_price=sum(
                 1 for r in abst if all(v is None for v in (r.get("poly_price") or {}).values())),
             ledger_sha256=hashlib.sha256(GEPA.read_bytes()).hexdigest(),
+            duplicate_rows=dupes,
         )
 
     ev = {
@@ -113,7 +136,10 @@ def main() -> int:
         "gepa_g1_v4_shadow": gepa,
         "notes": [
             "decision_return_per_share sums are paper (limit-approval-conditional) metrics, NOT fillable net alpha",
-            "V1.2/V1.3 incremental-value verdicts come from merged PR #393 (INCONCLUSIVE, direction negative)",
+            "V1.2/V1.3 deltas (-1.61/-0.14) are simulated increments vs same-universe baseline (PR #393), not paper total PnL",
+            "SQL aggregates are NOT filtered by as_of (live DB keeps growing); trader_db sha256 fingerprints the file at generation time only and does not pin a transactionally-consistent snapshot",
+            "GEPA abstain labels are heterogeneous (ABSTAIN/弃权/PASS/none/窗口扫描记录); legacy abstain rows carry pnl=0 — do not count them as settled bets",
+            "abstain-with-null-price counts co-occurrence, not causation",
             "V2 perf columns 8/9/10 have zero strategy rows (defs registered, never deployed)",
         ],
     }
