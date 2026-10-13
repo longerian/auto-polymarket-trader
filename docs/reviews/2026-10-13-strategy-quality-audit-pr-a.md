@@ -36,7 +36,7 @@ V1.1.1 / V1.2 / V1.3 三者 `code_revision` **完全相同**（`sha256:a014ab28�
 | minimum_top_probability / gap | `strategy_definitions.parameters_json`（live 1.1.1 = 0.42/0.10），确定性 selector 消费 | DB + `trader/` 代码，全仓无其他 threshold 消费者 | 联赛覆盖表（英超 0.45 等）**未发现任何代码消费者**（`grep -rn minimum_probability trader/` 无命中）；扫描 prompt step 2 仅“读取 MD + 检查熔断”，未指示按联赛表改门槛 → 代码层未生效；**Agent(LLM) 层是否套用 = unknown** |
 | per_match_fraction | `config.toml = 0.01`，`trader/risk.py::match_budget` 读 `config.per_match_fraction` | 代码唯一路径 | 未生效于 sizing 代码；Agent 下单时是否手动按 0.008 缩放 = unknown（prompt 未指示） |
 | max_orders_per_day | `config.toml = 10`（纸盘）；`trader/config.py` 默认 3（实盘恢复） | 代码 | MD 的 3 与实盘默认一致、与纸盘 10 不一致（config 注释表明有意区分） |
-| 联赛熔断 | **MD 即运行时权威**：`trader/fuse.py::load_fused_competitions` 解析 workspace MD 熔断表，每 tick 重读 | 代码+docstring | ✅ 生效 |
+| 联赛熔断 | **MD 即运行时权威**：`trader/fuse.py::load_fused_competitions` 解析 MD 熔断表，每 tick 重读。**运行时实际读取的是 repo 副本**：`config.toml` 无 `fuse_rules_path` 覆盖（仅注释提及）→ 默认 repo 相对路径；T-2 dispatcher prompt step 1 `cd ~/Documents/auto-polymarket-trader` 后运行 → 解析为 `/home/longerian/Documents/auto-polymarket-trader/memory/patterns/AUTO_TUNING_RULES.md`（sha256 `71198a8a…8530c`）。**扫描 Agent(LLM) 读的是另一份 workspace 副本**（`~/.openclaw/workspace/memory/polymarket/patterns/…`，sha256 当前相同）——两个读取者/两份文件，内容今天一致但**可能漂移**；dispatcher 解析后绝对路径无运行时日志 → 该点标 unknown | 代码+config+prompt+sha256 | ✅ 生效（repo 副本为 dispatcher 权威） |
 | risk multiplier | strategy payload `risk_budget_multiplier`（0.50/1.00） | DB 抽样与 definition 一致 | n/a |
 
 MD 的 workspace 权威副本（`~/.openclaw/workspace/memory/polymarket/patterns/AUTO_TUNING_RULES.md`）与 repo 副本 `diff -q` **完全相同**。**修订结论：初稿“MD 纯叙事、无运行影响”过度断言，撤回**。准确表述：MD 的**熔断层是运行时权威**；MD 的**门槛/仓位层在确定性代码中无消费者**（以 config/definition 为准），但扫描 prompt 明确要求 Agent 读取该文件，LLM 是否把联赛门槛/0.008 用于准入或缩放**无机器日志可证，标 unknown**（audit_events 1565 条 strategy_preflight_observed 等不含参数来源字段）。
@@ -55,7 +55,17 @@ MD 的 workspace 权威副本（`~/.openclaw/workspace/memory/polymarket/pattern
 - **`decision_return_per_share` 才是混用字段**。两个 writer 口径不同：
   - `trader/settlement.py::_calculate_strategy_result`（not_executed 路径）：`1 − limit_price（中）/ − limit_price（未中）` —— 单位风险净收益；
   - `scripts/paper_settle.py::calculate_pnl` + `settle_paper_order`（paper_settled 路径）：`return_per_share = 1.0（中）/ 0.0（未中）` —— 每份赔付口径（不含成本）。
-- baseline 侧 111 对**本身混有两种 producer**（DB 复核）：69 行 paper_settled（payout 口径，Σ=29.2）+ 42 行 not_executed（净额口径，Σ=1.85）→ Σ=31.05；shadow 侧 111 对全部 not_executed（净额口径，Σ=0.09）。`paired_evaluator.py` 把两列直接求和 ⇒ -30.96 = 口径混合效应，**不是策略表现差**。
+- baseline 侧 111 对按 **payload provenance × execution_status** 逐行分类（判据：`strategy_results.payload_json` 的 `paper_trading=1` → paper_settle.py writer（1/0）；`not_cash_pnl=1` → settlement.py writer（净额）；并逐行用 `hit`/`limit_price` 复核公式，**0 行违例**）。注意 `paper_settled` 状态本身**不能**推断 writer——`settlement.py` 在 `paper_only=True` 且有 fills 时同样写 `paper_settled` 但用净额公式：
+
+| writer（provenance） | status | n | wins | Σdecision_return | 公式检验 |
+|---|---|---|---|---|---|
+| paper_settle.py（paper_trading=1） | paper_settled | 49 | 29 | **29.00** | 29 hit×1.0 + 20 miss×0 ✓ 恒等 |
+| settlement.py（not_cash_pnl=1） | paper_settled | 20 | 13 | **0.20** | 逐行 =1−lp / −lp ✓ |
+| settlement.py（not_cash_pnl=1） | not_executed | 42 | 29 | **1.85** | 逐行 ✓ |
+| **baseline 合计** | | **111** | **71** | **31.05** | ✓ |
+| shadow 合计（settlement.py, not_executed, 净额） | not_executed | 111 | 71 | **0.09** | 逐行 ✓ |
+
+（v3 曾给出「69 paper_settled / Σ29.2」是把 49+20 两类不同 writer 混算所致，已修正。）`paired_evaluator.py` 把两列直接求和 ⇒ -30.96 = 口径混合效应，**不是策略表现差**。
 - 【二次勘误 2026-10-13 14:00】`realized_pnl` 字段**无问题**：`paper_settle.py:186` 实际写 `str(pnl_calc["pnl"])`，`pnl = payout − cost`（净额），与 DB 完全一致（SUM=14.327 == Σpayout−Σcost）。初稿 v1 及第一条 errata 对该行的表述均系误读，全部撤回；"SUM(realized_pnl) 高估收益" 的结论随之撤回。**口径混用结论收敛到 `decision_return_per_share` 一个字段。**
 - 注意：`decision_return_per_share` 为**每份收益**，不含 stake/size（shadow 从未真实执行，全部 not_executed；配对等价性以同 outcome/同限价/同 risk_budget_multiplier 为准），故 -30.96 不能换算为任何现金损益。
 
@@ -79,7 +89,7 @@ MD 的 workspace 权威副本（`~/.openclaw/workspace/memory/polymarket/pattern
 - **Bridge（可复现）**：def4 raw +14.327 →（排除 8 行重复 −5.038）→ def4 canonical **+19.365（231 行，cost 1393.93，ROI +1.39%）** → 加 edge_sized 2.0.0–2.6.1 paper（23 行合计 +15.61：2.0.0 +19.82 / 2.1.0 +28.44 / 2.5.0 −9.80 / 2.6.0 −12.68 / 2.6.1 −10.17）→ **全库 canonical +34.975（254 行）**。10/12 日报 253/+$30.3045 即同一 canonical 口径在 10/12 as_of 的值（10/13 新增结算 → 254/+$34.97）。
 - **判定修正：日报 +$30.30 不是错误；初稿"+$14.33 才是真实纸盘 P&L"的暗示撤回**。⚠️ 保留疑点：canonical paper_cash 把 V1.1.1 与 V2 各版本混算，日报未按策略分列，标题易读成单策略收益。
 
-与"市场热门基准"比较：10/12 日报中策略 58.8% 与市场热门基准同为 58.8%，且 #231 历史分析认定全部 472 个可分析决策选市场热门 ⇒ **V1.1.1 在命中率维度与 naive favorite 无差异**；+0.99% 模拟 ROI 是否超过同机会集费后 favorite 基准，属 Phase B 全机会集对照（当前数据不足判定真实 Alpha）。❓
+与"市场热门基准"比较：10/12 日报中策略 58.8% 与市场热门基准同为 58.8%，且 #231 历史分析认定全部 472 个可分析决策选市场热门 ⇒ **V1.1.1 在命中率维度与 naive favorite 无差异**；其 canonical 纸盘 ROI +1.39%（§1.4）是否超过同机会集费后 favorite 基准，属 Phase B 全机会集对照（当前数据不足判定真实 Alpha）。❓
 
 ### 1.5 V2（EDGE_SIZED_V2 2.6.1，paper）
 
