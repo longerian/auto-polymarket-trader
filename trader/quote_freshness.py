@@ -162,18 +162,39 @@ def baseline_thresholds(conn: sqlite3.Connection) -> tuple[Decimal, Decimal] | N
 
 def research_id_for_attempt(
     read_conn: sqlite3.Connection, run_id: str, candidate_key: str,
-    market_id: str, attempt_key: str,
+    market_id: str, attempt_key: str, research_infix: str | None = None,
 ) -> tuple[str, str | None]:
-    """Deterministic binding for finalize attempts: production writes
-    research ids as ``daily-{run_id}-{candidate_key}-t24-{attempt_key[:12]}``
-    (daily.py strategy_infix). Bind ONLY the exact attempt id — a later
-    attempt must never bind an earlier attempt's research (review r5).
-    Legacy bare ids are handled by the discovery path, not here."""
-    exact = f"daily-{run_id}-{candidate_key}-t24-{attempt_key[:12]}"
-    row = read_conn.execute(
-        "SELECT market_id FROM research_runs WHERE id=?", (exact,)).fetchone()
-    if row is not None and row["market_id"] == market_id:
-        return "bound", exact
+    """Deterministic binding from the attempt's REAL lineage (review r6):
+    the FIRST T24 research is saved as the bare id
+    ``daily-{run_id}-{candidate_key}`` (strategy_infix == "") and each
+    re-research as ``daily-{run_id}-{candidate_key}-t24-{fingerprint[:12]}``.
+    ``research_infix`` comes explicitly from finalize_daily_run — never
+    inferred from attempt_key existence or market+time recency.
+
+    Legacy rows (no recorded infix): try the suffixed id, then the bare id
+    ONLY for the earliest observation row of the candidate (first attempt);
+    later attempts must never steal the first attempt's bare research."""
+    def lookup(rid: str) -> bool:
+        row = read_conn.execute(
+            "SELECT market_id FROM research_runs WHERE id=?", (rid,)).fetchone()
+        return row is not None and row["market_id"] == market_id
+
+    base = f"daily-{run_id}-{candidate_key}"
+    if research_infix is not None:
+        expected = f"{base}{research_infix}"
+        return ("bound", expected) if lookup(expected) else ("not_found", None)
+    suffixed = f"{base}-t24-{attempt_key[:12]}"
+    if lookup(suffixed):
+        return "bound", suffixed
+    earliest = read_conn.execute(
+        "SELECT MIN(id) m FROM quote_freshness_observations "
+        "WHERE run_id=? AND candidate_key=?", (run_id, candidate_key)).fetchone()["m"]
+    mine = read_conn.execute(
+        "SELECT MIN(id) m FROM quote_freshness_observations "
+        "WHERE run_id=? AND candidate_key=? AND attempt_key=?",
+        (run_id, candidate_key, attempt_key)).fetchone()["m"]
+    if earliest is not None and mine is not None and earliest == mine and lookup(base):
+        return "bound", base
     return "not_found", None
 
 
@@ -241,6 +262,7 @@ def enqueue_observations(
     candidates: list[CandidateRef],
     decision_ts: datetime,
     frozen_snapshot_ids: dict[str, int],
+    research_infix: str | None = None,
     max_samples: int = DEFAULT_MAX_SAMPLES,
 ) -> dict[str, int]:
     """attempt_key is the REAL attempt lineage id (production:
@@ -277,20 +299,22 @@ def enqueue_observations(
             age_h = (round((decision_ts - parse_ts(snap["captured_at"])).total_seconds() / 3600, 2)
                      if snap else None)
             rid_status, rid = research_id_for_attempt(
-                wconn, run_id, c.candidate_key, c.market_id, attempt_key)
+                wconn, run_id, c.candidate_key, c.market_id, attempt_key,
+                research_infix)
             frozen_id = frozen_snapshot_ids.get(c.candidate_key)
             wconn.execute(
                 """INSERT INTO quote_freshness_observations
                    (run_id, candidate_key, attempt_key, market_id, phase,
                     decision_ts, research_id, research_id_status,
-                    research_snapshot_provenance,
+                    research_infix, research_snapshot_provenance,
                     strategy_frozen_snapshot_id, strategy_frozen_provenance,
                     latest_snapshot_id, latest_snapshot_captured_at,
                     latest_snapshot_age_h, kickoff, status)
-                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                    ON CONFLICT(run_id, candidate_key, attempt_key) DO NOTHING""",
                 (run_id, c.candidate_key, attempt_key, c.market_id,
-                 "T24", decision_ts.isoformat(), rid, rid_status, "not_observed",
+                 "T24", decision_ts.isoformat(), rid, rid_status,
+                 research_infix, "not_observed",
                  frozen_id,
                  "r5_frozen_context" if frozen_id is not None else "not_observed",
                  snap["id"] if snap else None,
@@ -390,7 +414,7 @@ def run_observe_job(
         if o["research_id_status"] != "bound":
             st, rid = research_id_for_attempt(
                 conn, o["run_id"], o["candidate_key"], o["market_id"],
-                o["attempt_key"])
+                o["attempt_key"], o["research_infix"])
             if st == "bound":
                 conn.execute(
                     "UPDATE quote_freshness_observations SET research_id=?, "
@@ -411,11 +435,19 @@ def run_observe_job(
             + (" AND run_id=?" if run_id else ""), params).fetchall()}
     seen_rids: dict[tuple, set] = {}
     for o in conn.execute(
-            "SELECT run_id, candidate_key, research_id FROM "
-            "quote_freshness_observations WHERE research_id IS NOT NULL"
-            + (" AND run_id=?" if run_id else ""), params).fetchall():
-        seen_rids.setdefault((o["run_id"], o["candidate_key"]), set()).add(
-            o["research_id"])
+            "SELECT run_id, candidate_key, research_id, research_infix, "
+            "attempt_key FROM quote_freshness_observations"
+            + (" WHERE run_id=?" if run_id else ""), params).fetchall():
+        claimed = set()
+        if o["research_id"]:
+            claimed.add(o["research_id"])
+        base = f"daily-{o['run_id']}-{o['candidate_key']}"
+        if o["research_infix"] is not None:
+            claimed.add(f"{base}{o['research_infix']}")  # expected id (r6)
+        else:
+            claimed.add(base)  # possible bare first id
+            claimed.add(f"{base}-t24-{o['attempt_key'][:12]}")
+        seen_rids.setdefault((o["run_id"], o["candidate_key"]), set()).update(claimed)
     quota_used = conn.execute(
         "SELECT COUNT(*) n FROM quote_freshness_observations "
         "WHERE status != 'skipped_budget'"

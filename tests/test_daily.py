@@ -1980,3 +1980,29 @@ def test_finalize_enqueues_quote_freshness_observations(tmp_path, storage):
     rid = storage.conn.execute(
         "SELECT id FROM research_runs WHERE market_id='m1'").fetchone()
     assert rid is not None
+
+    # Review r6: run the sidecar against the REAL finalize output — the
+    # first T24 research is saved under the BARE id (strategy_infix == "");
+    # the sidecar must bind it and produce EXACTLY one observation/sample.
+    from trader import quote_freshness as _qf
+
+    class _SamplingPublic:
+        def refresh_market(self, market_id, *, event_id=None, league=None):
+            return _market(
+                market_id, "Home", "Away",
+                NOW + timedelta(hours=5),
+            )
+
+    counts = _qf.run_observe_job(storage.conn, _SamplingPublic(), run_id=prepared.run_id)
+    assert counts["observed"] == 1
+    obs = storage.conn.execute(
+        "SELECT research_id, research_id_status, status, research_infix "
+        "FROM quote_freshness_observations"
+    ).fetchall()
+    assert len(obs) == 1
+    assert obs[0]["research_id"] == rid["id"]          # bound to the bare id
+    assert obs[0]["research_id_status"] == "bound"
+    assert obs[0]["status"] == "observed"
+    assert obs[0]["research_infix"] == ""              # first T24 contract
+    assert storage.conn.execute(
+        "SELECT COUNT(*) n FROM quote_freshness_samples").fetchone()["n"] == 1

@@ -541,6 +541,7 @@ def finalize_daily_run(
             frozen_snapshot_ids=(
                 quote_freshness.frozen_snapshot_ids_from_context(frozen_snapshots)
             ),
+            research_infix=strategy_infix,
         )
     except Exception:  # noqa: BLE001 — observation must never block
         pass

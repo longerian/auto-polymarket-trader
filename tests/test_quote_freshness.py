@@ -746,3 +746,71 @@ def test_r5_two_attempts_20_candidates_run_cap_holds():
         "SELECT COUNT(*) n FROM quote_freshness_samples").fetchone()["n"]
     assert total <= 20  # per-run cap holds across attempts + discovery
     assert samples <= 20
+
+
+# ── round-6: REAL first-T24 bare-id contract ───────────────────────────
+
+def test_r6_first_t24_bare_id_binds_no_duplicates():
+    """Review r6: production first T24 saves research as the BARE id
+    (strategy_infix == ""). enqueue records infix=''; sidecar binds the
+    bare id; discovery creates NO synthetic duplicate for it."""
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    run = "20261013T000502Z"
+    bare = f"daily-{run}-m001"
+    # first-T24 enqueue: infix='' explicitly from finalize; research not saved yet
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="aaaa-fp-one",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1},
+                            research_infix="")
+    row = c.execute("SELECT research_id, research_id_status, research_infix "
+                    "FROM quote_freshness_observations").fetchone()
+    assert row["research_id"] is None and row["research_infix"] == ""
+    # finalize saves the FIRST research under the bare id afterwards
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (bare, "m1", decision.isoformat()))
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
+    rows = c.execute("SELECT research_id, research_id_status, status "
+                     "FROM quote_freshness_observations ORDER BY id").fetchall()
+    assert len(rows) == 1                       # NO synthetic duplicate
+    assert rows[0]["research_id"] == bare       # bound to the bare id
+    assert rows[0]["research_id_status"] == "bound"
+    assert c.execute("SELECT COUNT(*) n FROM quote_freshness_samples"
+                     ).fetchone()["n"] == 1     # exactly one sample
+    # repeated jobs: still one row, no re-sampling
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
+    assert c.execute("SELECT COUNT(*) n FROM quote_freshness_observations"
+                     ).fetchone()["n"] == 1
+
+def test_r6_first_bare_then_fp2_reresearch_keeps_own_ids():
+    """First T24 (bare id) followed by fp2 re-research (suffixed id):
+    each attempt keeps its OWN research id; no cross-binding."""
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    run = "20261013T000502Z"
+    bare = f"daily-{run}-m001"
+    fp2 = "bbbb-fp-two"
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="aaaa-fp-one",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1}, research_infix="")
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (bare, "m1", decision.isoformat()))
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
+    # fp2 re-research: enqueued with its OWN suffix infix (production passes
+    # '-t24-<fingerprint[:12]>'), fp2 research lands afterwards
+    later = decision + timedelta(hours=6)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key=fp2,
+                            candidates=[cand()], decision_ts=later,
+                            frozen_snapshot_ids={"m001": 2},
+                            research_infix=f"-t24-{fp2[:12]}")
+    row2 = c.execute("SELECT research_id FROM quote_freshness_observations "
+                     "WHERE attempt_key=?", (fp2,)).fetchone()
+    assert row2["research_id"] is None          # does NOT steal the bare id
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m001-t24-{fp2[:12]}", "m1", later.isoformat()))
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id=run)
+    rows = c.execute("SELECT research_id FROM quote_freshness_observations "
+                     "ORDER BY id").fetchall()
+    assert len(rows) == 2
+    assert rows[0]["research_id"] == bare                    # first keeps bare
+    assert rows[1]["research_id"].endswith(f"-t24-{fp2[:12]}")  # fp2 keeps own

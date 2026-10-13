@@ -390,6 +390,7 @@ def _create_quote_freshness_tables(conn: sqlite3.Connection) -> None:
             decision_ts TEXT NOT NULL,
             research_id TEXT,
             research_id_status TEXT NOT NULL DEFAULT 'not_resolved',
+            research_infix TEXT,
             research_snapshot_id INTEGER,
             research_snapshot_provenance TEXT NOT NULL,
             strategy_frozen_snapshot_id INTEGER,
