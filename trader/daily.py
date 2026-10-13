@@ -519,24 +519,35 @@ def finalize_daily_run(
     # Issue #394 PR-Q1: bypass quote-freshness observation. OBSERVATION
     # ONLY — writes isolated tables, never mutates market_snapshots or
     # the frozen decision context above, never blocks finalize (fail-open).
+    # Review P0-A: all network I/O happens OUTSIDE any SQLite transaction;
+    # a SHORT write transaction persists the observation rows afterwards.
+    # Review P0-C: binds run_id/candidate_key/research_id and the R5 frozen
+    # strategy snapshot ids; research-consumed snapshot is recorded as
+    # not_observed unless provable (never inferred from latest-snapshot).
     if freshness_public is not None:
         try:
-            with storage.transaction() as _qf_conn:
-                _thresholds = _quote_freshness_thresholds(_qf_conn)
-                quote_freshness.observe_finalize_batch(
-                    _qf_conn,
-                    freshness_public,
-                    candidates=[
-                        {
-                            "market_id": c.market_id,
-                            "kickoff": c.kickoff_utc,
-                            "phase": "T24",
-                        }
-                        for c in manifest.candidates
-                    ],
-                    decision_ts=decision_now,
-                    thresholds=_thresholds,
-                )
+            _thresholds = _quote_freshness_thresholds(storage.conn)
+            quote_freshness.observe_finalize_batch(
+                storage.conn,
+                storage.transaction,
+                freshness_public,
+                run_id=run_id,
+                candidates=[
+                    quote_freshness.CandidateRef(
+                        candidate_key=c.candidate_key,
+                        market_id=c.market_id,
+                        kickoff=c.kickoff_utc,
+                    )
+                    for c in manifest.candidates
+                ],
+                decision_ts=decision_now,
+                frozen_snapshot_ids={
+                    key: snap.id
+                    for key, snap in frozen_snapshots.items()
+                    if getattr(snap, "id", None) is not None
+                },
+                thresholds=_thresholds,
+            )
         except Exception:  # noqa: BLE001 — observation must never block
             pass
     # R9 (PR #118 P0-1): the v1 paper preflight's reference equity is

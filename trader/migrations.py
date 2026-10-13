@@ -365,11 +365,15 @@ def _create_quote_freshness_tables(conn: sqlite3.Connection) -> None:
         CREATE TABLE IF NOT EXISTS quote_freshness_samples (
             id INTEGER PRIMARY KEY,
             market_id TEXT NOT NULL,
-            fetched_at TEXT NOT NULL,
-            fetch_status TEXT NOT NULL,
+            decision_cutoff_ts TEXT NOT NULL,
+            fetch_started_at TEXT NOT NULL,
+            fetch_completed_at TEXT NOT NULL,
+            timing_class TEXT NOT NULL,
+            fetch_success INTEGER NOT NULL,
+            price_valid INTEGER NOT NULL,
             failed_reason TEXT,
-            quotes_json TEXT,
-            quotes_sha256 TEXT
+            market_id_mismatch TEXT,
+            quotes_json TEXT
         )
         """
     )
@@ -377,21 +381,31 @@ def _create_quote_freshness_tables(conn: sqlite3.Connection) -> None:
         """
         CREATE TABLE IF NOT EXISTS quote_freshness_observations (
             id INTEGER PRIMARY KEY,
+            run_id TEXT NOT NULL,
+            candidate_key TEXT NOT NULL,
             market_id TEXT NOT NULL,
             phase TEXT NOT NULL,
             decision_ts TEXT NOT NULL,
-            research_created_at TEXT,
+            research_id TEXT,
             research_snapshot_id INTEGER,
-            research_snapshot_captured_at TEXT,
-            age_h REAL,
+            research_snapshot_provenance TEXT NOT NULL,
+            strategy_frozen_snapshot_id INTEGER,
+            strategy_frozen_provenance TEXT NOT NULL,
+            latest_snapshot_id INTEGER,
+            latest_snapshot_captured_at TEXT,
+            latest_snapshot_age_h REAL,
             kickoff TEXT,
             sample_id INTEGER,
-            fetch_status TEXT NOT NULL,
+            status TEXT NOT NULL,
+            fetch_success INTEGER,
+            price_valid INTEGER,
             failed_reason TEXT,
             leader_flip INTEGER,
-            max_price_drift TEXT,
+            prob_drift TEXT,
+            mid_drift TEXT,
+            spread_drift TEXT,
             threshold_verdict_diff INTEGER,
-            UNIQUE (market_id, phase, decision_ts)
+            UNIQUE (run_id, candidate_key)
         )
         """
     )
