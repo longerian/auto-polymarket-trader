@@ -49,3 +49,12 @@ Reviewed exact Claude implementation `b5d41ff`. Three independent hermetic probe
 3. Reflectively changing a valid c4d1 spec's `proof_id` to an inconsistent value lets `encode_sidecar_child_input_payload` return canonical bytes. Direct pure-spec encoding is permitted, but it must recheck the spec's complete constructor invariants and exact nested classes before deriving bytes. Do the same for the envelope's spec argument. A copied self-consistent spec remains harmless encodable data; a reflectively invalid spec must fail closed.
 
 Claude Code must revise code and focused tests in the **same** session. These are corrections within the frozen module/test boundary, not new authority. Codex will independently re-review the new exact head; no PASS is recorded yet.
+
+## Codex independent implementation review R2 — residual corrections
+
+Re-review of `bbdf623` confirms all three original R1 probes now reject with fixed typed, suppressed errors. Two residual paths still violate the same complete strict-value boundary:
+
+1. `DomainJob.__new__(DomainJob)` is an exact-class but uninitialized value. `_snapshot_is_encodable` reads `job.identity` before its `try`, so the public snapshot encoder leaks raw `AttributeError`. Move all field access, exact-class checks and constructor reruns inside a normalizing boundary; the envelope encoder must reject the same value. Also include exact optional scalar checks such as `output_ref`, which currently relies on the V3-02 constructor's `isinstance` acceptance of a `str` subclass despite this codec's exact-built-in claim.
+2. Direct construction of `SidecarChildBindingEvidenceStructure(..., rows=(object(),))` leaks raw `AttributeError` from `row.unit_ordinal`. Require exact `SidecarChildBindingRowStructure` elements and rerun their invariants before accessing fields; normalize malformed nested objects to one fixed value-free suppressed error. This class remains plain data and never a capability.
+
+Add independent-focused regressions for both and valid controls, then rerun focused/lint. Codex review remains CHANGES REQUIRED until the same Claude session corrects these paths; no scope expansion or new authority is requested.
