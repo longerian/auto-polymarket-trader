@@ -160,6 +160,23 @@ def baseline_thresholds(conn: sqlite3.Connection) -> tuple[Decimal, Decimal] | N
         return None
 
 
+def research_id_for_attempt(
+    read_conn: sqlite3.Connection, run_id: str, candidate_key: str,
+    market_id: str, attempt_key: str,
+) -> tuple[str, str | None]:
+    """Deterministic binding for finalize attempts: production writes
+    research ids as ``daily-{run_id}-{candidate_key}-t24-{attempt_key[:12]}``
+    (daily.py strategy_infix). Bind ONLY the exact attempt id — a later
+    attempt must never bind an earlier attempt's research (review r5).
+    Legacy bare ids are handled by the discovery path, not here."""
+    exact = f"daily-{run_id}-{candidate_key}-t24-{attempt_key[:12]}"
+    row = read_conn.execute(
+        "SELECT market_id FROM research_runs WHERE id=?", (exact,)).fetchone()
+    if row is not None and row["market_id"] == market_id:
+        return "bound", exact
+    return "not_found", None
+
+
 def research_id_for_candidate(
     read_conn: sqlite3.Connection, run_id: str, candidate_key: str,
     market_id: str, phase: str = "T24",
@@ -239,6 +256,12 @@ def enqueue_observations(
     todo = [c for c in candidates if c.candidate_key not in existing]
     counters = {"enqueued": 0, "skipped_existing": len(candidates) - len(todo),
                 "skipped_budget": 0}
+    # Review r5-2: per-RUN quota across attempts — a second attempt's
+    # enqueue cannot push the run's sampled population past max_samples.
+    run_used = read_conn.execute(
+        "SELECT COUNT(*) n FROM quote_freshness_observations "
+        "WHERE run_id=? AND status != 'skipped_budget'", (run_id,)).fetchone()["n"]
+    capacity = max(0, max_samples - run_used)
 
     def stale_rank(c: CandidateRef) -> tuple:
         snap = latest_snapshot_at_or_before(read_conn, c.market_id, decision_ts)
@@ -247,14 +270,14 @@ def enqueue_observations(
         return (-min(age, STALE_PRIORITY_H + 1), c.candidate_key)
 
     ranked = sorted(todo, key=stale_rank)
-    selected = ranked[:max_samples]
+    selected = ranked[:capacity]
     with write_txn() as wconn:
         for c in selected:
             snap = latest_snapshot_at_or_before(wconn, c.market_id, decision_ts)
             age_h = (round((decision_ts - parse_ts(snap["captured_at"])).total_seconds() / 3600, 2)
                      if snap else None)
-            rid_status, rid = research_id_for_candidate(
-                wconn, run_id, c.candidate_key, c.market_id)
+            rid_status, rid = research_id_for_attempt(
+                wconn, run_id, c.candidate_key, c.market_id, attempt_key)
             frozen_id = frozen_snapshot_ids.get(c.candidate_key)
             wconn.execute(
                 """INSERT INTO quote_freshness_observations
@@ -274,7 +297,7 @@ def enqueue_observations(
                  snap["captured_at"] if snap else None, age_h,
                  c.kickoff.isoformat() if c.kickoff else None, "pending"))
             counters["enqueued"] += 1
-        for c in ranked[max_samples:]:
+        for c in ranked[capacity:]:
             wconn.execute(
                 """INSERT INTO quote_freshness_observations
                    (run_id, candidate_key, attempt_key, market_id, phase,
@@ -365,8 +388,9 @@ def run_observe_job(
     # binding is (re-)resolved here at observe time for pending rows.
     for o in pendings:
         if o["research_id_status"] != "bound":
-            st, rid = research_id_for_candidate(
-                conn, o["run_id"], o["candidate_key"], o["market_id"])
+            st, rid = research_id_for_attempt(
+                conn, o["run_id"], o["candidate_key"], o["market_id"],
+                o["attempt_key"])
             if st == "bound":
                 conn.execute(
                     "UPDATE quote_freshness_observations SET research_id=?, "

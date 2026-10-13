@@ -408,11 +408,11 @@ def test_late_research_binding_resolved_at_observe_time():
     assert o["research_id_status"] == "not_found"  # research not saved yet
     # research lands AFTER finalize enqueued (production order)
     c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
-              (f"daily-{run}-m001", "m1", decision.isoformat()))
+              (f"daily-{run}-m001-t24-a1", "m1", decision.isoformat()))
     qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
     o = c.execute("SELECT research_id, research_id_status, status "
                   "FROM quote_freshness_observations").fetchone()
-    assert o["research_id"] == f"daily-{run}-m001"
+    assert o["research_id"] == f"daily-{run}-m001-t24-a1"
     assert o["research_id_status"] == "bound" and o["status"] == "observed"
 
 def test_late_reresearch_attempt_gets_new_observation():
@@ -422,7 +422,7 @@ def test_late_reresearch_attempt_gets_new_observation():
     decision = ts + timedelta(hours=30)
     run = "20261013T000502Z"
     c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
-              (f"daily-{run}-m001", "m1", decision.isoformat()))
+              (f"daily-{run}-m001-t24-a1", "m1", decision.isoformat()))
     qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={"m001": 1})
@@ -465,7 +465,7 @@ def test_r4_discovered_attempt_binds_frozen_only_via_strategy_row():
     decision = ts + timedelta(hours=30)
     run = "20261013T000502Z"
     c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
-              (f"daily-{run}-m001", "m1", decision.isoformat()))
+              (f"daily-{run}-m001-t24-fp1", "m1", decision.isoformat()))
     qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="fp1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={"m001": 1})
@@ -622,7 +622,7 @@ def test_full_e2e_chain_finalize_enqueue_observe_report_audit(tmp_path: Path):
     assert counters["enqueued"] == 1
     # research saved after enqueue (production order)
     c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
-              (f"daily-{run}-m001", "m1", stale_ts.isoformat()))
+              (f"daily-{run}-m001-t24-a1", "m1", stale_ts.isoformat()))
     c.commit()
 
     # 2) sidecar observe (fresh process view: reopen db)
@@ -659,3 +659,90 @@ def test_full_e2e_chain_finalize_enqueue_observe_report_audit(tmp_path: Path):
     assert c2.execute("SELECT COUNT(*) n FROM quote_freshness_alerts "
                       "WHERE kind='scan_gap' AND status='open'"
                       ).fetchone()["n"] == 1
+
+
+# ── round-5: the two precise review scenarios ──────────────────────────
+
+def test_r5_fp1_fp2_reresearch_binds_own_research_only():
+    """Review r5-1: fp2 enqueued while ONLY fp1's research exists; fp2's
+    research lands afterwards. fp2 must finally bind ONLY its own research
+    id; no duplicate observations."""
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    run = "20261013T000502Z"
+    fp1, fp2 = "aaaa-fp-one-xxxxx", "bbbb-fp-two-yyyyy"
+    # fp1 attempt: enqueue, fp1 research lands, observe
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key=fp1,
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1})
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m001-t24-{fp1[:12]}", "m1", decision.isoformat()))
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
+    # fp2 attempt enqueued while ONLY fp1's research exists
+    later = decision + timedelta(hours=6)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key=fp2,
+                            candidates=[cand()], decision_ts=later,
+                            frozen_snapshot_ids={"m001": 2})
+    row2 = c.execute("SELECT research_id, research_id_status FROM "
+                     "quote_freshness_observations WHERE attempt_key=?",
+                     (fp2,)).fetchone()
+    assert row2["research_id_status"] != "bound"  # does NOT bind fp1's
+    assert row2["research_id"] is None
+    # fp2's research lands afterwards; sidecar re-resolves
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m001-t24-{fp2[:12]}", "m1", later.isoformat()))
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id=run)
+    rows = c.execute("SELECT attempt_key, research_id, research_id_status, "
+                     "status FROM quote_freshness_observations "
+                     "ORDER BY id").fetchall()
+    assert len(rows) == 2  # no duplicates from re-resolution or discovery
+    assert rows[0]["research_id"].endswith(f"-t24-{fp1[:12]}")
+    assert rows[1]["research_id"].endswith(f"-t24-{fp2[:12]}")  # OWN id only
+    assert all(r["research_id_status"] == "bound" for r in rows)
+    # repeated jobs create no further rows
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
+    assert c.execute("SELECT COUNT(*) n FROM quote_freshness_observations"
+                     ).fetchone()["n"] == 2
+
+def test_r5_two_attempts_20_candidates_run_cap_holds():
+    """Review r5-2: two enqueues of 20 candidates each under different
+    attempts of the SAME run — total sampled population never exceeds the
+    per-run cap."""
+    c = make_conn()
+    decision = datetime(2026, 10, 13, 18, 0, tzinfo=UTC)
+    N = 20
+    for i in range(1, N + 1):
+        mk, ck = f"m{i}", f"m{i:03d}"
+        c.execute("INSERT INTO markets VALUES (?,?, 'epl')", (mk, f"e{i}"))
+        c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
+                  "VALUES (?,?,?)", (mk, decision.isoformat(),
+                                     json.dumps({"quotes": GOOD})))
+    cands = [qf.CandidateRef(candidate_key=f"m{i:03d}", market_id=f"m{i}")
+             for i in range(1, N + 1)]
+    r1 = qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                                 attempt_key="fp1", candidates=cands,
+                                 decision_ts=decision, frozen_snapshot_ids={},
+                                 max_samples=20)
+    assert r1["enqueued"] == 20
+    later = decision + timedelta(hours=6)
+    r2 = qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                                 attempt_key="fp2", candidates=cands,
+                                 decision_ts=later, frozen_snapshot_ids={},
+                                 max_samples=20)
+    assert r2["enqueued"] == 0  # run quota exhausted by fp1
+    assert r2["skipped_budget"] == 20
+    # all research rows land for BOTH attempt forms; repeated sidecar jobs run
+    for i in range(1, N + 1):
+        ck = f"m{i:03d}"
+        c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+                  (f"daily-run1-{ck}-t24-fp1", f"m{i}", decision.isoformat()))
+    for _ in range(2):
+        qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)),
+                           run_id="run1", max_samples=20)
+    total = c.execute(
+        "SELECT COUNT(*) n FROM quote_freshness_observations "
+        "WHERE run_id='run1' AND status != 'skipped_budget'").fetchone()["n"]
+    samples = c.execute(
+        "SELECT COUNT(*) n FROM quote_freshness_samples").fetchone()["n"]
+    assert total <= 20  # per-run cap holds across attempts + discovery
+    assert samples <= 20
