@@ -57,3 +57,7 @@
 ## 复审修订记录（2026-10-13 15:25）
 
 按 ChatGPT 对 #392 的意见更新：①「可执行报价假设」降级为「决策时点记录的假设限价（not verified executable）」；② paper hypothetical 与 actual fill P&L 分开，费用/滑点/深度/资金约束作为 assumptions + 敏感性分析；③ 模型热门 ≠ 市场热门，独立市场热门缺 PIT quote 时 N/A；④ 新增 TODO-4：盘点 V1 历史报价存储源（不因 GEPA 缺报价而推断 V1 缺失）。本 PR 保持方案-only，不进入正式计算。
+
+## Gate 0 状态（2026-10-13）
+
+数据可行性审计已完成，见 `docs/reviews/2026-10-13-gate0-data-feasibility.md`：机会集重建 PASS（确定性重放，无显式拒绝表）、假设限价模拟 PASS-as-proxy、市场热门比较 PASS、真实可交易 Alpha BLOCKED（零真实成交）、全部结论定位为代理情景分析。**正式收益计算待 ChatGPT 审核通过后启动**；本 PR 仍为方案-only。
