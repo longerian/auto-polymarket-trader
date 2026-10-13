@@ -1,0 +1,381 @@
+{
+ "generated": "2026-10-13T17:58:54.726353",
+ "db": "/home/longerian/Documents/auto-polymarket-trader/data/trader.db",
+ "P0a_mapping_verification": {
+  "old_space_rows": 379,
+  "mapped_market_match": 350,
+  "mapped_time_ok": 350,
+  "unverified_count": 29,
+  "unverified_sample": [
+   {
+    "research_id": "daily-20260828T144244Z-m017",
+    "raw_id": 17
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m025",
+    "raw_id": 25
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m027",
+    "raw_id": 27
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m004-t2-58099a98ce36",
+    "raw_id": 35
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m001",
+    "raw_id": 66
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m002",
+    "raw_id": 67
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m003",
+    "raw_id": 68
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m004",
+    "raw_id": 69
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m008",
+    "raw_id": 73
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m009",
+    "raw_id": 74
+   }
+  ]
+ },
+ "P0b_filtered_clusters": {
+  "1.2.0": {
+   "count": 11,
+   "resolved": 10,
+   "wins": 6,
+   "losses": 4,
+   "net_sum": "1.61",
+   "distinct_resolved_markets": 9,
+   "cluster_detail": {
+    "4016648": [
+     "0.55"
+    ],
+    "4019540": [
+     "0.55"
+    ],
+    "4111359": [
+     "0.56"
+    ],
+    "4192785": [
+     "0.57"
+    ],
+    "4192756": [
+     "-0.43"
+    ],
+    "4273066": [
+     "0.55"
+    ],
+    "4312322": [
+     "-0.43",
+     "-0.44"
+    ],
+    "4319509": [
+     "0.57"
+    ],
+    "4319487": [
+     "-0.44"
+    ]
+   },
+   "items": [
+    {
+     "research_id": "daily-20260912T120522Z-m009-t2-734e204af946",
+     "market": "4016648",
+     "phase": "T2",
+     "top": "0.442786",
+     "gap": "0.139303",
+     "limit_price": "0.45",
+     "covered": [
+      "away"
+     ],
+     "pnl": "0.55",
+     "result": "win",
+     "lag_h": 0.03
+    },
+    {
+     "research_id": "daily-20260912T120522Z-m014-t2-26e327ca0115",
+     "market": "4019540",
+     "phase": "T2",
+     "top": "0.447236",
+     "gap": "0.160804",
+     "limit_price": "0.45",
+     "covered": [
+      "away"
+     ],
+     "pnl": "0.55",
+     "result": "win",
+     "lag_h": 0.02
+    },
+    {
+     "research_id": "daily-20260914T000407Z-m001",
+     "market": "4111359",
+     "phase": "T24",
+     "top": "0.437186",
+     "gap": "0.150754",
+     "limit_price": "0.44",
+     "covered": [
+      "home"
+     ],
+     "pnl": "0.56",
+     "result": "win",
+     "lag_h": 0.03
+    },
+    {
+     "research_id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32",
+     "market": "4192785",
+     "phase": "T24",
+     "top": "0.427136",
+     "gap": "0.120603",
+     "limit_price": "0.43",
+     "covered": [
+      "away"
+     ],
+     "pnl": "0.57",
+     "result": "win",
+     "lag_h": 12.05
+    },
+    {
+     "research_id": "daily-20260915T000150Z-m005-t2-d181a647cc19",
+     "market": "4192756",
+     "phase": "T2",
+     "top": "0.422886",
+     "gap": "0.109453",
+     "limit_price": "0.43",
+     "covered": [
+      "home"
+     ],
+     "pnl": "-0.43",
+     "result": "loss",
+     "lag_h": 0.01
+    },
+    {
+     "research_id": "daily-20260915T000150Z-m013-t2-11daa1496fc5",
+     "market": "4182985",
+     "phase": "T2",
+     "top": "0.437186",
+     "gap": "0.150754",
+     "limit_price": "0.44",
+     "covered": [
+      "away"
+     ],
+     "pnl": null,
+     "result": "unresolved",
+     "lag_h": 0.01
+    },
+    {
+     "research_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
+     "market": "4273066",
+     "phase": "T2",
+     "top": "0.442786",
+     "gap": "0.139303",
+     "limit_price": "0.45",
+     "covered": [
+      "away"
+     ],
+     "pnl": "0.55",
+     "result": "win",
+     "lag_h": 0.78
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m001",
+     "market": "4312322",
+     "phase": "T24",
+     "top": "0.422886",
+     "gap": "0.129353",
+     "limit_price": "0.43",
+     "covered": [
+      "away"
+     ],
+     "pnl": "-0.43",
+     "result": "loss",
+     "lag_h": 0.11
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
+     "market": "4312322",
+     "phase": "T2",
+     "top": "0.432836",
+     "gap": "0.149254",
+     "limit_price": "0.44",
+     "covered": [
+      "away"
+     ],
+     "pnl": "-0.44",
+     "result": "loss",
+     "lag_h": 0.04
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
+     "market": "4319509",
+     "phase": "T2",
+     "top": "0.427136",
+     "gap": "0.110553",
+     "limit_price": "0.43",
+     "covered": [
+      "away"
+     ],
+     "pnl": "0.57",
+     "result": "win",
+     "lag_h": 0.02
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m011-t2-6dc9c3e613be",
+     "market": "4319487",
+     "phase": "T2",
+     "top": "0.437186",
+     "gap": "0.150754",
+     "limit_price": "0.44",
+     "covered": [
+      "away"
+     ],
+     "pnl": "-0.44",
+     "result": "loss",
+     "lag_h": 0.02
+    }
+   ],
+   "fresh_le6h_subset": {
+    "count": 10,
+    "net_sum": "1.04"
+   }
+  },
+  "1.3.0": {
+   "count": 2,
+   "resolved": 2,
+   "wins": 1,
+   "losses": 1,
+   "net_sum": "0.14",
+   "distinct_resolved_markets": 2,
+   "cluster_detail": {
+    "5062245": [
+     "0.57"
+    ],
+    "5065336": [
+     "-0.43"
+    ]
+   },
+   "items": [
+    {
+     "research_id": "daily-20261010T000328Z-m005-t2-961032efb0de",
+     "market": "5062245",
+     "phase": "T2",
+     "top": "0.422886",
+     "gap": "0.109453",
+     "limit_price": "0.43",
+     "covered": [
+      "home"
+     ],
+     "pnl": "0.57",
+     "result": "win",
+     "lag_h": 0.02
+    },
+    {
+     "research_id": "daily-20261010T000328Z-m017-t2-3f1ebab0d746",
+     "market": "5065336",
+     "phase": "T2",
+     "top": "0.422886",
+     "gap": "0.109453",
+     "limit_price": "0.43",
+     "covered": [
+      "home"
+     ],
+     "pnl": "-0.43",
+     "result": "loss",
+     "lag_h": 0.02
+    }
+   ],
+   "fresh_le6h_subset": {
+    "count": 2,
+    "net_sum": "0.14"
+   }
+  }
+ },
+ "A_forward_in_window": {
+  "1.2.0": {
+   "retained_paired_n": 146,
+   "retained_paired_net_delta_sum": "0.00",
+   "filtered_foregone_net_sum": "1.61",
+   "in_window_threshold_incremental_effect": "1.61",
+   "interpretation": "retained set: same decisions same prices -> delta 0 by construction (Stage-1 caliber fix); incremental effect of threshold == foregone filtered cohort net"
+  },
+  "1.3.0": {
+   "retained_paired_n": 113,
+   "retained_paired_net_delta_sum": "0.00",
+   "filtered_foregone_net_sum": "0.14",
+   "in_window_threshold_incremental_effect": "0.14",
+   "interpretation": "retained set: same decisions same prices -> delta 0 by construction (Stage-1 caliber fix); incremental effect of threshold == foregone filtered cohort net"
+  }
+ },
+ "B_retrospective": {
+  "label": "retrospective_hypothetical_full_period_replay",
+  "baseline_all": {
+   "n_decisions": 802,
+   "n_clusters": 317,
+   "cluster_mean": "-0.01063310243909612994786496363",
+   "ci95": [
+    "-0.06134067956228839509596607379",
+    "0.04058213465468985973717834918"
+   ]
+  },
+  "baseline_fresh_le6h": {
+   "n_decisions": 465,
+   "n_clusters": 292,
+   "cluster_mean": "-0.005118721461187214611872146116",
+   "ci95": [
+    "-0.05911815068493150684931506846",
+    "0.04922945205479452054794520548"
+   ]
+  },
+  "retained_1.2.0": {
+   "n_decisions": 742,
+   "n_clusters": 281,
+   "cluster_mean": "-0.01325750939452007067665430654",
+   "ci95": [
+    "-0.06602917456209271155890372968",
+    "0.04065123360230121795958094890"
+   ]
+  },
+  "retained_1.2.0_fresh_le6h": {
+   "n_decisions": 427,
+   "n_clusters": 260,
+   "cluster_mean": "-0.005876923076923076923076923073",
+   "ci95": [
+    "-0.06177756410256410256410256404",
+    "0.05036089743589743589743589746"
+   ]
+  },
+  "retained_1.3.0": {
+   "n_decisions": 778,
+   "n_clusters": 303,
+   "cluster_mean": "-0.01425971443298175971443298176",
+   "ci95": [
+    "-0.06861873797269836873797269832",
+    "0.03940603547534240603547534238"
+   ]
+  },
+  "retained_1.3.0_fresh_le6h": {
+   "n_decisions": 453,
+   "n_clusters": 280,
+   "cluster_mean": "-0.004730952380952380952380952379",
+   "ci95": [
+    "-0.05792440476190476190476190475",
+    "0.04812023809523809523809523811"
+   ]
+  },
+  "excluded_unverified_mapping_rows": 29
+ },
+ "boundaries": [
+  "all net figures are hypothetical assumed-limit-price per-share (win=1-lp, loss=-lp)",
+  "forward = in-window observed evidence; retrospective = full-period replay (hypothetical)",
+  "no verified executable alpha: zero real fills; market-cluster bootstrap CIs"
+ ]
+}
