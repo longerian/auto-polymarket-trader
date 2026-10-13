@@ -1935,3 +1935,74 @@ def test_rank_deadline_tier_at_1950_does_not_over_admit():
     # The single urgent candidate leads; the rest keep leadership
     # order, NOT kickoff order — proving they were never tier-0.
     assert keys == ["m-urgent", "m-later-c", "m-later-b", "m-later-a"]
+
+
+def test_finalize_enqueues_quote_freshness_observations(tmp_path, storage):
+    """PR-Q1 wiring smoke (#394): the REAL finalize_daily_run enqueues
+    bypass-observation requests (zero network) keyed by the actual input
+    fingerprint attempt, with research lineage resolvable afterwards."""
+    from trader.daily import finalize_daily_run
+
+    prepared = _prepare_one(tmp_path, storage)
+    daily_run_dir = tmp_path / "runs" / prepared.run_id
+    manifest = DailyManifest.model_validate_json(
+        (daily_run_dir / "candidates.json").read_text(encoding="utf-8")
+    )
+    _write_research(daily_run_dir / "research" / "m001.json", "m1")
+
+    result = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        lambda strategy_id, now: _preflight_report(strategy_id, ready=True),
+    )
+    assert result.run_id == prepared.run_id
+
+    # the real input fingerprint used for this finalize attempt
+    fingerprint = (daily_run_dir / "strategy-plan.inputs.sha256").read_text(
+        encoding="utf-8"
+    ).strip()
+
+    rows = storage.conn.execute(
+        "SELECT run_id, candidate_key, attempt_key, market_id, phase, status, "
+        "decision_ts FROM quote_freshness_observations"
+    ).fetchall()
+    assert rows, "finalize must enqueue freshness observations"
+    for r in rows:
+        assert r["run_id"] == prepared.run_id
+        assert r["attempt_key"] == fingerprint  # REAL attempt lineage id
+        assert r["phase"] == "T24"
+        assert r["status"] == "pending"  # enqueue-only, no sampling inline
+        assert r["market_id"] in {c.market_id for c in manifest.candidates}
+    # research lineage for the enqueued candidate is resolvable afterwards
+    rid = storage.conn.execute(
+        "SELECT id FROM research_runs WHERE market_id='m1'").fetchone()
+    assert rid is not None
+
+    # Review r6: run the sidecar against the REAL finalize output — the
+    # first T24 research is saved under the BARE id (strategy_infix == "");
+    # the sidecar must bind it and produce EXACTLY one observation/sample.
+    from trader import quote_freshness as _qf
+
+    class _SamplingPublic:
+        def refresh_market(self, market_id, *, event_id=None, league=None):
+            return _market(
+                market_id, "Home", "Away",
+                NOW + timedelta(hours=5),
+            )
+
+    counts = _qf.run_observe_job(storage.conn, _SamplingPublic(), run_id=prepared.run_id)
+    assert counts["observed"] == 1
+    obs = storage.conn.execute(
+        "SELECT research_id, research_id_status, status, research_infix "
+        "FROM quote_freshness_observations"
+    ).fetchall()
+    assert len(obs) == 1
+    assert obs[0]["research_id"] == rid["id"]          # bound to the bare id
+    assert obs[0]["research_id_status"] == "bound"
+    assert obs[0]["status"] == "observed"
+    assert obs[0]["research_infix"] == ""              # first T24 contract
+    assert storage.conn.execute(
+        "SELECT COUNT(*) n FROM quote_freshness_samples").fetchone()["n"] == 1

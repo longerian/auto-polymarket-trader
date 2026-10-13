@@ -378,7 +378,7 @@ def fixture_db(tmp_path: Path) -> Path:
             (strat_base_id, market_id, "2026-07-05T00:00:00Z", "home",
              base_hit, "8.5", "executed",
              "10", "10.0", "0.5", "18.5" if base_hit else "0",
-             "8.0" if base_hit else "-10.5", "{}"),
+             "8.0" if base_hit else "-10.5", '{"not_cash_pnl": true}'),
         )
         # Shadow strategy row (paired with baseline)
         strat_shadow_id = f"strat_shadow_{i:04d}"
@@ -403,7 +403,7 @@ def fixture_db(tmp_path: Path) -> Path:
             (strat_shadow_id, market_id, "2026-07-05T00:00:00Z", "home",
              shadow_hit, "8.5", "executed",
              "10", "10.0", "0.5", "18.5" if shadow_hit else "0",
-             "8.0" if shadow_hit else "-10.5", "{}"),
+             "8.0" if shadow_hit else "-10.5", '{"not_cash_pnl": true}'),
         )
 
     conn.commit()
@@ -3468,7 +3468,7 @@ def _build_real_setup_with_rb(
             (f"strat_base_{i:04d}", market_id, "2026-07-05T00:00:00Z",
              "home", base_hit, "8.5", "executed", "10", "10.0", "0.5",
              "18.5" if base_hit else "0",
-             "8.0" if base_hit else "-10.5", "{}"))
+             "8.0" if base_hit else "-10.5", '{"not_cash_pnl": true}'))
         conn.execute(
             "INSERT INTO strategies VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (f"strat_shadow_{i:04d}", research_id, market_id,
@@ -3481,7 +3481,7 @@ def _build_real_setup_with_rb(
             (f"strat_shadow_{i:04d}", market_id, "2026-07-05T00:00:00Z",
              "home", shadow_hit, "8.5", "executed", "10", "10.0", "0.5",
              "18.5" if shadow_hit else "0",
-             "8.0" if shadow_hit else "-10.5", "{}"))
+             "8.0" if shadow_hit else "-10.5", '{"not_cash_pnl": true}'))
     conn.commit()
     conn.close()
 

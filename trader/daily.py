@@ -11,6 +11,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from trader import quote_freshness
 from trader.models import (
     FootballMarket,
     Outcome,
@@ -373,6 +374,24 @@ def prepare_t2_run(
     )
 
 
+def _quote_freshness_thresholds(conn) -> tuple | None:
+    """Baseline (V1.1.1) min_top/min_gap for verdict-difference metrics."""
+    try:
+        import json as _json
+        from decimal import Decimal as _D
+        row = conn.execute(
+            "SELECT parameters_json FROM strategy_definitions "
+            "WHERE strategy_key='football_1x2_bounded_loss' AND version='1.1.1'"
+        ).fetchone()
+        if row is None:
+            return None
+        params = _json.loads(row["parameters_json"])
+        return (_D(params["minimum_top_probability"]),
+                _D(params["minimum_top_gap"]))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def finalize_daily_run(
     storage,
     config,
@@ -496,6 +515,36 @@ def finalize_daily_run(
         and frozen_context.decision_ts is not None
     ):
         decision_now = frozen_context.decision_ts
+    # Issue #394 PR-Q1 (round 2): finalize only ENQUEUES observation
+    # requests in one short write transaction — ZERO network I/O in the
+    # production finalize path (review P0-4). The bypass sampling itself
+    # runs in a separate sidecar job:
+    #   python -m trader.quote_freshness observe --db <trader.db>
+    # Frozen snapshot ids come from the R5 context TUPLES (id, ts, market)
+    # (review P0-1); research ids are resolved against the real production
+    # naming contract by the enqueue helper (review P0-2).
+    try:
+        quote_freshness.enqueue_observations(
+            storage.conn,
+            storage.transaction,
+            run_id=run_id,
+            candidates=[
+                quote_freshness.CandidateRef(
+                    candidate_key=c.candidate_key,
+                    market_id=c.market_id,
+                    kickoff=c.kickoff_utc,
+                )
+                for c in manifest.candidates
+            ],
+            decision_ts=decision_now,
+            attempt_key=input_fingerprint,
+            frozen_snapshot_ids=(
+                quote_freshness.frozen_snapshot_ids_from_context(frozen_snapshots)
+            ),
+            research_infix=strategy_infix,
+        )
+    except Exception:  # noqa: BLE001 — observation must never block
+        pass
     # R9 (PR #118 P0-1): the v1 paper preflight's reference equity is
     # explicitly the CHECKPOINT value — the retry-time
     # latest_account_snapshot() can never re-size the baseline. The
