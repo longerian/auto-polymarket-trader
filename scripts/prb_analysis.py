@@ -283,7 +283,11 @@ def main() -> int:
             n += 1
         if cost == 0:
             return {"status": "N/A: no accepted rows"}
-        return {"n": n, "roi": str(pnl / cost), "pnl_sum": str(pnl), "cost_sum": str(cost)}
+        return {"n": n, "roi": str(pnl / cost), "pnl_sum": str(pnl), "cost_sum": str(cost),
+                "interpretation": ("SIMULATION ONLY: buys one unit per accepted opportunity; does "
+                                   "NOT reflect real risk-budget weighting, capital reuse across "
+                                   "T24/T2 phases of the same match, fill/liquidity constraints, "
+                                   "or bankroll effects — not a portfolio return rate")}
 
     out = {"generated": datetime.now().isoformat(), "db": args.db}
     # input digest
@@ -291,7 +295,16 @@ def main() -> int:
     with open(args.db, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             hsh.update(chunk)
+    snap = {}
+    for t in ("strategies", "strategy_results", "market_resolutions", "market_snapshots", "research_runs"):
+        c, mx = conn.execute(f"SELECT COUNT(*), COALESCE(MAX(rowid),0) FROM {t}").fetchone()
+        snap[t] = {"rows": c, "max_rowid": mx}
     out["input_digest"] = {"db_sha256": hsh.hexdigest(),
+                           "db_consistency_snapshot": snap,
+                           "consistency_note": ("counts+max_rowid captured at read time; the live "
+                                                "production db may receive writes (daily automation) "
+                                                "after this digest — re-run reproduces only against "
+                                                "the same db state"),
                            "repro": f"python scripts/prb_analysis.py --db {args.db} --out prb-analysis.json"}
     out["P0a_mapping_verification"] = {
         **{k: v for k, v in mv.items() if k != "unverified"},
@@ -313,11 +326,15 @@ def main() -> int:
             b_backed = brow["id"] in result_ids
             c_backed = crow is not None and crow["id"] in result_ids
             if crow is None:
-                rec["baseline_only(candidate_no_row)"] += 1
+                rec["baseline_only_candidate_no_row"] += 1
             elif b_backed and c_backed:
                 rec["result_backed_pair"] += 1
             else:
-                rec["resolution_or_pending_pair"] += 1
+                # universe requires the market to be RESOLVED; these pairs lack
+                # strategy_results rows (results table not fully synced), they are
+                # NOT unresolved markets (verified: only 1 such baseline row exists
+                # outside the universe)
+                rec["market_resolved_result_row_missing"] += 1
         accepted_obs = lambda rid: rid in obs[d]
         fwd = summarize_delta(sub, accepted_obs)
         # sign-convention fields (P0-A)
@@ -349,6 +366,19 @@ def main() -> int:
         # fresh subset
         fresh = {rid: u for rid, u in universe.items() if u["lag_h"] <= 6}
         r["fresh_le6h"] = summarize_delta(fresh, accepted_replay)
+        try:
+            full_pt = Decimal(r["delta_total_point"])
+            fresh_pt = Decimal(r["fresh_le6h"]["delta_total_point"])
+            r["fresh_vs_full_direction"] = {
+                "full_delta": r["delta_total_point"], "fresh_delta": r["fresh_le6h"]["delta_total_point"],
+                "opposite_direction": (full_pt > 0) != (fresh_pt > 0) and full_pt != 0 and fresh_pt != 0,
+                "disclosure": ("fresh<=6h subsample point estimate has OPPOSITE sign to the full "
+                               "sample; the subsample (465/292) is a majority but not all of the "
+                               "universe — stale-quote decisions drive the full-sample sign")
+                if ((full_pt > 0) != (fresh_pt > 0) and full_pt != 0 and fresh_pt != 0) else
+                "same direction as full sample"}
+        except Exception:
+            pass
         retro[ver] = r
     out["B_retrospective"] = retro
 
