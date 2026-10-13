@@ -368,3 +368,187 @@ def test_market_snapshots_untouched_end_to_end():
     after = [tuple(r) for r in c.execute(
         "SELECT id, captured_at, payload_json FROM market_snapshots")]
     assert before == after
+
+
+# ── round-3: import name, late research binding, attempt namespace ─────
+
+def test_observe_command_import_name_resolves():
+    """Review r3 fix-1: the sidecar entry must import the REAL class name."""
+    import trader.polymarket_public as ppm
+    assert hasattr(ppm, "PublicPolymarket")
+    import inspect
+    src = inspect.getsource(qf.main)
+    assert "PublicPolymarket" in src and "PolymarketPublic(" not in src.replace(
+        "PublicPolymarket(", "")
+
+def test_baseline_thresholds_loader():
+    c = make_conn()
+    c.execute("""CREATE TABLE strategy_definitions (id INTEGER PRIMARY KEY,
+        strategy_key TEXT, version TEXT, lifecycle TEXT, payload_schema_version INTEGER,
+        parameters_json TEXT, code_revision TEXT, created_at TEXT)""")
+    assert qf.baseline_thresholds(c) is None  # no definitions -> None
+    c.execute("INSERT INTO strategy_definitions VALUES (1,'football_1x2_bounded_loss',"
+              "'1.1.1','live',2,'{\"minimum_top_probability\":\"0.42\","
+              "\"minimum_top_gap\":\"0.10\"}','r','2026-01-01T00:00:00Z')")
+    assert qf.baseline_thresholds(c) == (Decimal("0.42"), Decimal("0.10"))
+
+def test_late_research_binding_resolved_at_observe_time():
+    """Review r3 fix-2: research rows are saved AFTER enqueue; the observe
+    job re-resolves the binding for pending rows."""
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    run = "20261013T000502Z"
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run,
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={})
+    o = c.execute("SELECT research_id_status FROM quote_freshness_observations"
+                  ).fetchone()
+    assert o["research_id_status"] == "not_found"  # research not saved yet
+    # research lands AFTER finalize enqueued (production order)
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m001", "m1", decision.isoformat()))
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
+    o = c.execute("SELECT research_id, research_id_status, status "
+                  "FROM quote_freshness_observations").fetchone()
+    assert o["research_id"] == f"daily-{run}-m001"
+    assert o["research_id_status"] == "bound" and o["status"] == "observed"
+
+def test_late_reresearch_attempt_gets_new_observation():
+    """Review r3 fix-5: a delayed re-research (new attempt) after the first
+    observation went terminal gets its OWN pending row (attempt namespace)."""
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    run = "20261013T000502Z"
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m001", "m1", decision.isoformat()))
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run,
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1})
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
+    assert c.execute("SELECT COUNT(*) n FROM quote_freshness_observations"
+                     ).fetchone()["n"] == 1
+    # delayed re-research lands with a NEW attempt id
+    retry_id = f"daily-{run}-m001-t24-cdb0b5160613"
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (retry_id, "m1", (decision + timedelta(hours=6)).isoformat()))
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id=run,
+                       thresholds=(Decimal("0.42"), Decimal("0.10")))
+    rows = c.execute("SELECT attempt_key, research_id, status, prob_drift "
+                     "FROM quote_freshness_observations ORDER BY id").fetchall()
+    assert len(rows) == 2
+    assert rows[0]["status"] == "observed"           # first attempt terminal
+    assert rows[1]["attempt_key"] == retry_id        # new attempt namespaced
+    # the job discovers AND observes the new attempt in the same pass
+    assert rows[1]["status"] == "observed"
+    assert rows[1]["prob_drift"] is not None
+    # a further job run is a no-op (no duplicate rows, no re-sampling)
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id=run,
+                       thresholds=(Decimal("0.42"), Decimal("0.10")))
+    assert c.execute("SELECT COUNT(*) n FROM quote_freshness_observations"
+                     ).fetchone()["n"] == 2
+
+def test_thresholds_reach_diff_metrics_in_job():
+    """Review r3 fix-3: thresholds wired into the independent job."""
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    run = "run1"
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run,
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1})
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id=run,
+                       thresholds=(Decimal("0.42"), Decimal("0.10")))
+    o = c.execute("SELECT threshold_verdict_diff FROM "
+                  "quote_freshness_observations").fetchone()
+    assert o["threshold_verdict_diff"] is not None  # metric actually computed
+
+# ── round-3: audit persistence + full E2E chain ────────────────────────
+
+def test_audit_alerts_persist_across_connections(tmp_path: Path):
+    """Review r3 fix-4: alerts survive process exit (committed)."""
+    import os
+    dbp = str(tmp_path / "e2e.db")
+    c = sqlite3.connect(dbp)
+    c.row_factory = sqlite3.Row
+    c.execute("CREATE TABLE market_snapshots (id INTEGER PRIMARY KEY, market_id TEXT, captured_at TEXT, payload_json TEXT)")
+    c.execute("CREATE TABLE markets (market_id TEXT PRIMARY KEY, event_id TEXT, league TEXT)")
+    c.execute("CREATE TABLE research_runs (id TEXT PRIMARY KEY, market_id TEXT, phase TEXT, created_at TEXT, assessment_json TEXT)")
+    _create_quote_freshness_tables(c)
+    for d in range(9):
+        c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
+                  "VALUES ('m1', ?, ?)",
+                  ((datetime(2026, 10, 6, 0, 0, tzinfo=UTC) + timedelta(days=d)).isoformat(),
+                   json.dumps({"quotes": GOOD})))
+    c.commit()
+    # simulate CLI audit: writes then process "exits" (connection closed)
+    from datetime import datetime as _dt
+    alerts = qf.audit_capture_gaps(c, _dt(2026, 10, 15, 12, 0, tzinfo=UTC))
+    c.commit()
+    c.close()
+    c2 = sqlite3.connect(dbp)
+    c2.row_factory = sqlite3.Row
+    assert c2.execute("SELECT COUNT(*) n FROM quote_freshness_alerts "
+                      "WHERE kind='scan_gap'").fetchone()["n"] == 1
+
+def test_full_e2e_chain_finalize_enqueue_observe_report_audit(tmp_path: Path):
+    """Review r3: the real chain finalize(enqueue) -> sidecar observe ->
+    report -> alert persistence, run end to end on one db file."""
+    dbp = str(tmp_path / "chain.db")
+    c = sqlite3.connect(dbp)
+    c.row_factory = sqlite3.Row
+    c.execute("CREATE TABLE markets (market_id TEXT PRIMARY KEY, event_id TEXT, league TEXT)")
+    c.execute("CREATE TABLE market_snapshots (id INTEGER PRIMARY KEY, market_id TEXT, captured_at TEXT, payload_json TEXT)")
+    c.execute("CREATE TABLE research_runs (id TEXT PRIMARY KEY, market_id TEXT, phase TEXT, created_at TEXT, assessment_json TEXT)")
+    _create_quote_freshness_tables(c)
+    c.commit()
+
+    # 1) production finalize hook (enqueue only): stale T24 market observed
+    stale_ts = datetime(2026, 10, 12, 0, 5, tzinfo=UTC)
+    c.execute("INSERT INTO markets VALUES ('m1','e1','epl')")
+    c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
+              "VALUES ('m1', ?, ?)", (stale_ts.isoformat(), json.dumps({"quotes": GOOD})))
+    run = "20261013T000502Z"
+    decision = datetime(2026, 10, 13, 18, 28, tzinfo=UTC)
+    counters = qf.enqueue_observations(
+        c, lambda: txn_of(c), run_id=run,
+        candidates=[cand("m001", "m1")], decision_ts=decision,
+        frozen_snapshot_ids={"m001": 1})
+    assert counters["enqueued"] == 1
+    # research saved after enqueue (production order)
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m001", "m1", stale_ts.isoformat()))
+    c.commit()
+
+    # 2) sidecar observe (fresh process view: reopen db)
+    c.close()
+    c = sqlite3.connect(dbp)
+    c.row_factory = sqlite3.Row
+    real1 = datetime(2026, 10, 13, 18, 29, tzinfo=UTC)
+    real2 = real1 + timedelta(seconds=1)
+    clock = iter([real1, real2])
+    res = qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)),
+                             run_id=run,
+                             thresholds=(Decimal("0.42"), Decimal("0.10")),
+                             wall_clock=lambda: next(clock))
+    assert res["observed"] == 1
+
+    # 3) report: funnel populated, drift computed vs frozen snapshot
+    rep = qf.freshness_report(c)
+    assert rep["funnel"]["observed_valid_quotes"] == 1
+    assert rep["funnel"]["research_bound"] == 1
+    assert rep["stale_gt_6h_latest_available"] == 1
+
+    # 4) audit: alert persisted and visible from a NEW connection
+    for d in range(9):
+        c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
+                  "VALUES ('m1', ?, ?)",
+                  ((datetime(2026, 10, 6, 0, 0, tzinfo=UTC) + timedelta(days=d)).isoformat(),
+                   json.dumps({"quotes": GOOD})))
+    alerts = qf.audit_capture_gaps(c, datetime(2026, 10, 15, 12, 0, tzinfo=UTC))
+    c.commit()
+    c.close()
+    c2 = sqlite3.connect(dbp)
+    c2.row_factory = sqlite3.Row
+    assert len(alerts) == 1
+    assert c2.execute("SELECT COUNT(*) n FROM quote_freshness_alerts "
+                      "WHERE kind='scan_gap' AND status='open'"
+                      ).fetchone()["n"] == 1

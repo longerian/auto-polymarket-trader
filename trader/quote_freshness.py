@@ -144,6 +144,22 @@ def latest_snapshot_at_or_before(
     return best
 
 
+def baseline_thresholds(conn: sqlite3.Connection) -> tuple[Decimal, Decimal] | None:
+    """Baseline (V1.1.1) min_top/min_gap for verdict-difference metrics."""
+    try:
+        row = conn.execute(
+            "SELECT parameters_json FROM strategy_definitions "
+            "WHERE strategy_key='football_1x2_bounded_loss' AND version='1.1.1'"
+        ).fetchone()
+        if row is None:
+            return None
+        params = json.loads(row["parameters_json"])
+        return (Decimal(params["minimum_top_probability"]),
+                Decimal(params["minimum_top_gap"]))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def research_id_for_candidate(
     read_conn: sqlite3.Connection, run_id: str, candidate_key: str,
     market_id: str, phase: str = "T24",
@@ -237,16 +253,16 @@ def enqueue_observations(
             frozen_id = frozen_snapshot_ids.get(c.candidate_key)
             wconn.execute(
                 """INSERT INTO quote_freshness_observations
-                   (run_id, candidate_key, market_id, phase, decision_ts,
-                    research_id, research_id_status,
+                   (run_id, candidate_key, attempt_key, market_id, phase,
+                    decision_ts, research_id, research_id_status,
                     research_snapshot_provenance,
                     strategy_frozen_snapshot_id, strategy_frozen_provenance,
                     latest_snapshot_id, latest_snapshot_captured_at,
                     latest_snapshot_age_h, kickoff, status)
-                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-                   ON CONFLICT(run_id, candidate_key) DO NOTHING""",
-                (run_id, c.candidate_key, c.market_id, "T24",
-                 decision_ts.isoformat(), rid, rid_status, "not_observed",
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                   ON CONFLICT(run_id, candidate_key, attempt_key) DO NOTHING""",
+                (run_id, c.candidate_key, decision_ts.isoformat(), c.market_id,
+                 "T24", decision_ts.isoformat(), rid, rid_status, "not_observed",
                  frozen_id,
                  "r5_frozen_context" if frozen_id is not None else "not_observed",
                  snap["id"] if snap else None,
@@ -256,15 +272,15 @@ def enqueue_observations(
         for c in ranked[max_samples:]:
             wconn.execute(
                 """INSERT INTO quote_freshness_observations
-                   (run_id, candidate_key, market_id, phase, decision_ts,
-                    research_id, research_id_status,
+                   (run_id, candidate_key, attempt_key, market_id, phase,
+                    decision_ts, research_id, research_id_status,
                     research_snapshot_provenance,
                     strategy_frozen_snapshot_id, strategy_frozen_provenance,
                     kickoff, status, failed_reason)
-                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
-                   ON CONFLICT(run_id, candidate_key) DO NOTHING""",
-                (run_id, c.candidate_key, c.market_id, "T24",
-                 decision_ts.isoformat(), None, "not_resolved_skipped",
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                   ON CONFLICT(run_id, candidate_key, attempt_key) DO NOTHING""",
+                (run_id, c.candidate_key, decision_ts.isoformat(), c.market_id,
+                 "T24", decision_ts.isoformat(), None, "not_resolved_skipped",
                  "not_observed",
                  frozen_snapshot_ids.get(c.candidate_key),
                  "r5_frozen_context" if frozen_snapshot_ids.get(c.candidate_key) is not None
@@ -337,6 +353,70 @@ def run_observe_job(
     Terminal states (observed/failed) are one-shot and never retried."""
     where = "WHERE status='pending'" + (" AND run_id=?" if run_id else "")
     params: tuple = (run_id,) if run_id else ()
+    pendings = conn.execute(
+        f"SELECT * FROM quote_freshness_observations {where}", params).fetchall()
+    # Review r3 fix-2: research rows are saved AFTER finalize enqueues, so
+    # binding is (re-)resolved here at observe time for pending rows.
+    for o in pendings:
+        if o["research_id_status"] != "bound":
+            st, rid = research_id_for_candidate(
+                conn, o["run_id"], o["candidate_key"], o["market_id"])
+            if st == "bound":
+                conn.execute(
+                    "UPDATE quote_freshness_observations SET research_id=?, "
+                    "research_id_status='bound' WHERE id=?", (rid, o["id"]))
+                conn.commit()
+    pendings = conn.execute(
+        f"SELECT * FROM quote_freshness_observations {where}", params).fetchall()
+    # Review r3 fix-5: late re-research (delayed retry is exactly the stale
+    # scenario this project targets) creates NEW research attempts after our
+    # row went terminal — enqueue fresh pending rows for unobserved attempts.
+    seen_attempts = set()
+    for o in conn.execute(
+            f"SELECT run_id, candidate_key, attempt_key, research_id FROM "
+            f"quote_freshness_observations {('WHERE run_id=?' if run_id else '')}",
+            params).fetchall():
+        seen_attempts.add((o["run_id"], o["candidate_key"], o["attempt_key"]))
+        if o["research_id"]:
+            # a bound research id is already recorded under SOME attempt row
+            seen_attempts.add((o["run_id"], o["candidate_key"], o["research_id"]))
+    for o in conn.execute(
+            "SELECT DISTINCT run_id, candidate_key, market_id, decision_ts FROM "
+            "quote_freshness_observations"
+            + (" WHERE run_id=?" if run_id else ""), params).fetchall():
+        # all attempts of the same run/candidate share the SAME R5 frozen
+        # snapshot — inherit it so drift metrics have their baseline
+        frozen_row = conn.execute(
+            "SELECT strategy_frozen_snapshot_id FROM "
+            "quote_freshness_observations WHERE run_id=? AND candidate_key=? "
+            "AND strategy_frozen_snapshot_id IS NOT NULL LIMIT 1",
+            (o["run_id"], o["candidate_key"])).fetchone()
+        shared_frozen = frozen_row["strategy_frozen_snapshot_id"] if frozen_row else None
+        prefix = f"daily-{o['run_id']}-{o['candidate_key']}"
+        for r in conn.execute(
+                "SELECT id FROM research_runs WHERE id LIKE ? AND market_id=?",
+                (prefix + "%", o["market_id"])).fetchall():
+            rid = r["id"]
+            remainder = rid[len(prefix):]
+            if not (remainder == "" or remainder.startswith("-t24-")):
+                continue  # other phases / longer keys excluded
+            if (o["run_id"], o["candidate_key"], rid) in seen_attempts:
+                continue
+            conn.execute(
+                """INSERT INTO quote_freshness_observations
+                   (run_id, candidate_key, attempt_key, market_id, phase,
+                    decision_ts, research_id, research_id_status,
+                    research_snapshot_provenance,
+                    strategy_frozen_snapshot_id, strategy_frozen_provenance,
+                    status)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+                   ON CONFLICT(run_id, candidate_key, attempt_key) DO NOTHING""",
+                (o["run_id"], o["candidate_key"], rid, o["market_id"],
+                 "T24", o["decision_ts"], rid, "bound",
+                 "not_observed", shared_frozen,
+                 "r5_frozen_context" if shared_frozen is not None else "not_observed",
+                 "pending"))
+            conn.commit()
     pendings = conn.execute(
         f"SELECT * FROM quote_freshness_observations {where}", params).fetchall()
     counters = {"observed": 0, "failed": 0, "budget_exhausted": 0,
@@ -571,6 +651,7 @@ def main(argv: list[str] | None = None) -> int:
         alerts = audit_capture_gaps(conn, now_utc(),
                                     expected_daily_scan=args.expected_scan,
                                     planned_pauses=pauses)
+        conn.commit()  # review r3 fix-4: alerts must survive process exit
         print(json.dumps({"new_alerts": alerts,
                           "open_alerts": [dict(r) for r in conn.execute(
                               "SELECT kind, raised_at, detail FROM "
@@ -578,11 +659,12 @@ def main(argv: list[str] | None = None) -> int:
                          indent=1, ensure_ascii=False))
         return 0
     # observe: needs a real market client
-    from trader.polymarket_public import PolymarketPublic  # deferred import
+    from trader.polymarket_public import PublicPolymarket  # deferred import
     import httpx
-    public = PolymarketPublic(httpx.Client(timeout=10))
+    public = PublicPolymarket(httpx.Client(timeout=10))
     try:
         counts = run_observe_job(conn, public, run_id=args.run_id,
+                                 thresholds=baseline_thresholds(conn),
                                  budget_s=args.budget_s)
         print(json.dumps(counts, indent=1))
     finally:

@@ -384,6 +384,7 @@ def _create_quote_freshness_tables(conn: sqlite3.Connection) -> None:
             id INTEGER PRIMARY KEY,
             run_id TEXT NOT NULL,
             candidate_key TEXT NOT NULL,
+            attempt_key TEXT NOT NULL,
             market_id TEXT NOT NULL,
             phase TEXT NOT NULL,
             decision_ts TEXT NOT NULL,
@@ -407,7 +408,7 @@ def _create_quote_freshness_tables(conn: sqlite3.Connection) -> None:
             mid_drift TEXT,
             spread_drift TEXT,
             threshold_verdict_diff INTEGER,
-            UNIQUE (run_id, candidate_key)
+            UNIQUE (run_id, candidate_key, attempt_key)
         )
         """
     )
