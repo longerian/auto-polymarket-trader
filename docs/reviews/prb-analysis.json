@@ -1,0 +1,288 @@
+{
+ "generated": "2026-10-13T19:14:33.827350",
+ "db": "/home/longerian/Documents/auto-polymarket-trader/data/trader.db",
+ "input_digest": {
+  "db_sha256": "ae86483a9a19cc3cadcc0693fb8a9065c0b4004443d7a89a0b7fd27ba9191ca1",
+  "db_state_fingerprint": {
+   "strategies": {
+    "rows": 1122,
+    "max_rowid": 1122
+   },
+   "strategy_results": {
+    "rows": 813,
+    "max_rowid": 813
+   },
+   "market_resolutions": {
+    "rows": 321,
+    "max_rowid": 321
+   },
+   "market_snapshots": {
+    "rows": 1857,
+    "max_rowid": 101778
+   },
+   "research_runs": {
+    "rows": 861,
+    "max_rowid": 861
+   }
+  },
+  "fingerprint_note": "STATE FINGERPRINT, not an atomic consistency snapshot: counts+max_rowid captured at read time without a transaction lock; the live production db may receive writes (daily automation) concurrently or after this digest — re-run reproduces only against the same db state",
+  "repro": "python scripts/prb_analysis.py --db /home/longerian/Documents/auto-polymarket-trader/data/trader.db --out prb-analysis.json"
+ },
+ "P0a_mapping_verification": {
+  "old_space_rows": 379,
+  "mapped_market_match": 350,
+  "mapped_time_ok": 350,
+  "unverified_count": 29,
+  "unverified_sample": [
+   {
+    "research_id": "daily-20260828T144244Z-m017",
+    "raw_id": 17
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m025",
+    "raw_id": 25
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m027",
+    "raw_id": 27
+   },
+   {
+    "research_id": "daily-20260828T144244Z-m004-t2-58099a98ce36",
+    "raw_id": 35
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m001",
+    "raw_id": 66
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m002",
+    "raw_id": 67
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m003",
+    "raw_id": 68
+   },
+   {
+    "research_id": "daily-20260829T000519Z-m004",
+    "raw_id": 69
+   }
+  ]
+ },
+ "universe": {
+  "n": 802,
+  "skipped": {
+   "unverified_mapping": 29,
+   "baseline_unknown:no_resolution": 5
+  },
+  "markets": 317
+ },
+ "A_forward_in_window": {
+  "1.2.0": {
+   "n_decisions": 156,
+   "n_markets": 73,
+   "accepted": 146,
+   "abstained": 10,
+   "delta_total_point": "-1.61",
+   "delta_ci95": [
+    "-4.98",
+    "1.79"
+   ],
+   "foregone_baseline_net_sum": "1.61",
+   "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)",
+   "candidate_minus_baseline_incremental": "-1.61",
+   "pair_reconciliation": {
+    "result_backed_pair": 111,
+    "baseline_only_candidate_no_row": 10,
+    "market_resolved_result_row_missing": 35
+   },
+   "asof_note": "universe = baseline-accepted + PIT-valid + RESOLVED + mapping-verified; differs from Stage-1 result-table pairing (111/46), which counts strategy_results rows including rows whose market results have not yet been synced into that table (market_resolved_result_row_missing) and uses its own as-of",
+   "roi": {
+    "n": 146,
+    "roi": "0.02161522744381116249059038606",
+    "pnl_sum": "2.01",
+    "cost_sum": "92.99",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "roi_fee_1pct": {
+    "n": 146,
+    "roi": "0.01161522744381116249059038606",
+    "pnl_sum": "1.0801",
+    "cost_sum": "92.99",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "roi_fill_at_ask": {
+    "n": 146,
+    "roi": "0.02161522744381116249059038606",
+    "pnl_sum": "2.01",
+    "cost_sum": "92.99",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   }
+  },
+  "1.3.0": {
+   "n_decisions": 115,
+   "n_markets": 33,
+   "accepted": 113,
+   "abstained": 2,
+   "delta_total_point": "-0.14",
+   "delta_ci95": [
+    "-1.71",
+    "1.29"
+   ],
+   "foregone_baseline_net_sum": "0.14",
+   "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)",
+   "candidate_minus_baseline_incremental": "-0.14",
+   "pair_reconciliation": {
+    "result_backed_pair": 46,
+    "market_resolved_result_row_missing": 67,
+    "baseline_only_candidate_no_row": 2
+   },
+   "asof_note": "universe = baseline-accepted + PIT-valid + RESOLVED + mapping-verified; differs from Stage-1 result-table pairing (111/46), which counts strategy_results rows including rows whose market results have not yet been synced into that table (market_resolved_result_row_missing) and uses its own as-of",
+   "roi": {
+    "n": 113,
+    "roi": "0.1690209449585971748660496834",
+    "pnl_sum": "13.88",
+    "cost_sum": "82.12",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "roi_fee_1pct": {
+    "n": 113,
+    "roi": "0.1590209449585971748660496834",
+    "pnl_sum": "13.0588",
+    "cost_sum": "82.12",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "roi_fill_at_ask": {
+    "n": 113,
+    "roi": "0.1690209449585971748660496834",
+    "pnl_sum": "13.88",
+    "cost_sum": "82.12",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   }
+  }
+ },
+ "B_retrospective": {
+  "label": "retrospective_hypothetical_full_period_replay",
+  "na_metrics": {
+   "drawdown/tail-path": "N/A: no time-ordered capital path semantics for a hypothetical portfolio; max single loss = -max(limit_price) is bounded by construction",
+   "market_favorite_alpha": "N/A as alpha evidence: strategy is market-consensus (same-source favorite); favorite baseline is a sanity reference only"
+  },
+  "1.2.0": {
+   "n_decisions": 802,
+   "n_markets": 317,
+   "accepted": 742,
+   "abstained": 60,
+   "delta_total_point": "-2.65",
+   "delta_ci95": [
+    "-13.09",
+    "7.31"
+   ],
+   "foregone_baseline_net_sum": "2.65",
+   "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)",
+   "roi": {
+    "n": 742,
+    "roi": "-0.01799978698476941101288742145",
+    "pnl_sum": "-8.45",
+    "cost_sum": "469.45",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "roi_fee_1pct": {
+    "n": 742,
+    "roi": "-0.02799978698476941101288742145",
+    "pnl_sum": "-13.1445",
+    "cost_sum": "469.45",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "roi_fill_at_ask": {
+    "n": 742,
+    "roi": "-0.01808345225670408315406078937",
+    "pnl_sum": "-8.49",
+    "cost_sum": "469.49",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "fresh_le6h": {
+    "n_decisions": 465,
+    "n_markets": 292,
+    "accepted": 427,
+    "abstained": 38,
+    "delta_total_point": "-0.25",
+    "delta_ci95": [
+     "-6.26",
+     "5.58"
+    ],
+    "foregone_baseline_net_sum": "0.25",
+    "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)"
+   },
+   "fresh_vs_full_direction": {
+    "full_delta": "-2.65",
+    "fresh_delta": "-0.25",
+    "opposite_direction": false,
+    "disclosure": "same direction as full sample"
+   }
+  },
+  "1.3.0": {
+   "n_decisions": 802,
+   "n_markets": 317,
+   "accepted": 778,
+   "abstained": 24,
+   "delta_total_point": "-3.61",
+   "delta_ci95": [
+    "-12.08",
+    "3.78"
+   ],
+   "foregone_baseline_net_sum": "3.61",
+   "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)",
+   "roi": {
+    "n": 778,
+    "roi": "-0.01938567396633773511052512309",
+    "pnl_sum": "-9.41",
+    "cost_sum": "485.41",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "roi_fee_1pct": {
+    "n": 778,
+    "roi": "-0.02938567396633773511052512309",
+    "pnl_sum": "-14.2641",
+    "cost_sum": "485.41",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "roi_fill_at_ask": {
+    "n": 778,
+    "roi": "-0.01942607585027707393444986919",
+    "pnl_sum": "-9.43",
+    "cost_sum": "485.43",
+    "interpretation": "SIMULATION ONLY: buys one unit per accepted opportunity; does NOT reflect real risk-budget weighting, capital reuse across T24/T2 phases of the same match, fill/liquidity constraints, or bankroll effects — not a portfolio return rate"
+   },
+   "fresh_le6h": {
+    "n_decisions": 465,
+    "n_markets": 292,
+    "accepted": 453,
+    "abstained": 12,
+    "delta_total_point": "0.17",
+    "delta_ci95": [
+     "-3.25",
+     "3.47"
+    ],
+    "foregone_baseline_net_sum": "-0.17",
+    "note": "delta = candidate - baseline; abstain contributes -baseline_pnl (no-trade != zero-profit bet)"
+   },
+   "fresh_vs_full_direction": {
+    "full_delta": "-3.61",
+    "fresh_delta": "0.17",
+    "opposite_direction": true,
+    "disclosure": "fresh<=6h subsample point estimate has OPPOSITE sign to the full sample; the subsample (465/292) is a majority but not all of the universe — stale-quote decisions drive the full-sample sign"
+   }
+  }
+ },
+ "baseline_family": {
+  "n_decisions": 802,
+  "n_markets": 317,
+  "net_sum": "-5.80",
+  "ci95_note": "data insufficient to confirm significant deviation from zero; substantive positive or negative expectation cannot be ruled out"
+ },
+ "boundaries": [
+  "all figures hypothetical assumed-limit-price per share (win=1-lp, loss=-lp); zero real fills",
+  "forward = observed in-window; retrospective = full-period replay (hypothetical)",
+  "paired market-cluster bootstrap on the COMMON universe; delta = candidate - baseline",
+  "no-trade (abstain) semantics kept distinct from zero-profit bets"
+ ]
+}
