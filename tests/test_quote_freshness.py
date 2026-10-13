@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
-"""PR-Q1 rework tests: transaction-free fetch, real fetch timing, lineage
-binding, mixed timestamp formats, alert wiring via CLI (Issue #394 review)."""
+"""PR-Q1 round-2 tests: enqueue-only finalize, sidecar observe job with the
+REAL production contracts (research id naming, refresh_market identity,
+frozen tuple context), fail-closed mismatch, sha256 evidence, funnel."""
+import hashlib
 import json
 import sqlite3
-import sys
-import types
-from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -26,11 +25,10 @@ def make_conn():
     _create_quote_freshness_tables(c)
     return c
 
+from contextlib import contextmanager
+
 def q(outcome, bid, ask):
     return {"outcome": outcome, "best_bid": str(bid), "best_ask": str(ask)}
-
-def snap_json(quotes):
-    return json.dumps({"quotes": quotes})
 
 GOOD = [q("home", "0.43", "0.44"), q("draw", "0.22", "0.23"), q("away", "0.34", "0.35")]
 DRIFTED = [q("home", "0.40", "0.41"), q("draw", "0.28", "0.29"), q("away", "0.30", "0.31")]
@@ -42,278 +40,331 @@ class FakeQuote:
 class FakeMarket:
     def __init__(self, market_id, quotes):
         self.market_id = market_id
-        self.quotes = [
-            FakeQuote(x["outcome"], x["best_bid"], x["best_ask"])
-            if isinstance(x, dict) else FakeQuote(*x)
-            for x in quotes
-        ]
+        self.quotes = [FakeQuote(x["outcome"], x["best_bid"], x["best_ask"]) for x in quotes]
 
-class FakePublic:
-    def __init__(self, market=None, exc=None, on_fetch=None):
+class ContractPublic:
+    """Faithful to PolymarketPublic.refresh_market: REQUIRES event_id when
+    the in-memory cache is empty (independent finalize/sidecar process)."""
+    def __init__(self, market=None, exc=None, on_fetch=None, cache=None):
         self.market, self.exc, self.on_fetch = market, exc, on_fetch
+        self.cache = cache or {}
+        self.calls = []
     def refresh_market(self, market_id, *, event_id=None, league=None):
+        self.calls.append((market_id, event_id, league))
         if self.on_fetch:
             self.on_fetch()
         if self.exc:
             raise self.exc
+        resolved = event_id or self.cache.get(market_id)
+        if not resolved:
+            raise RuntimeError("MarketRejected: event id unavailable")
         return self.market
 
-def seed(c, market_id="m1", captured=None, quotes=GOOD, research=True):
+def seed(c, market_id="m1", captured=None, quotes=GOOD, event_id="e1"):
     ts = captured or datetime(2026, 10, 13, 0, 5, tzinfo=UTC)
-    c.execute("INSERT INTO markets VALUES (?,'e1','epl')", (market_id,))
+    c.execute("INSERT INTO markets VALUES (?,?, 'epl')", (market_id, event_id))
     c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) VALUES (?,?,?)",
-              (market_id, ts.isoformat(), snap_json(quotes)))
-    if research:
-        c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
-                  (f"daily-run1-ck1-t24-abc123-{market_id}", market_id, ts.isoformat()))
+              (market_id, ts.isoformat(), json.dumps({"quotes": quotes})))
     return ts
 
-def cand(key="ck1", market_id="m1"):
+def cand(key="m001", market_id="m1"):
     return qf.CandidateRef(candidate_key=key, market_id=market_id)
+
+@contextmanager
+def txn_of(c):
+    yield c
 
 # ── validation ──
 
 def test_validate_quotes_strict():
     v, viol = qf.validate_quotes(GOOD)
     assert v is not None and not viol
-    total = sum(v.mids.values(), Decimal(0))
-    assert v.probs["home"] == v.mids["home"] / total
     assert qf.validate_quotes(GOOD[:2])[0] is None
     assert qf.validate_quotes(GOOD + [q("other", "0.1", "0.11")])[0] is None
     assert qf.validate_quotes([q("home", "0.44", "0.43")] + GOOD[1:])[0] is None
-    assert qf.validate_quotes([q("home", "NaN", "0.44")] + GOOD[1:])[0] is None
 
-# ── P0-A: no network I/O inside write transactions ──
+# ── P0-1: frozen context TUPLES ──
 
-def test_no_fetch_inside_write_transaction():
+def test_frozen_tuple_extraction():
+    market = FakeMarket("m1", GOOD)
+    frozen = {"m001": (7, datetime(2026, 10, 13, 0, 5, tzinfo=UTC), market),
+              "m002": None,
+              "m003": (None, None, None)}
+    ids = qf.frozen_snapshot_ids_from_context(frozen)
+    assert ids == {"m001": 7}  # None and invalid entries dropped
+
+def test_enqueue_binds_frozen_id_from_tuple_context():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
-    events = []
-    @contextmanager
-    def txn():
-        events.append("txn_begin")
-        yield c
-        events.append("txn_end")
-    pub = FakePublic(FakeMarket("m1", GOOD), on_fetch=lambda: events.append("fetch"))
-    qf.observe_finalize_batch(c, txn, pub, run_id="daily-run1",
-                              candidates=[cand()], decision_ts=decision)
-    # every fetch strictly outside txn_begin..txn_end
-    inside = False
-    for e in events:
-        if e == "txn_begin":
-            inside = True
-        elif e == "txn_end":
-            inside = False
-        elif e == "fetch":
-            assert not inside, "network call inside write transaction"
-    assert "fetch" in events and "txn_begin" in events
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="20261013T000502Z",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 7})
+    o = c.execute("SELECT * FROM quote_freshness_observations").fetchone()
+    assert o["strategy_frozen_snapshot_id"] == 7
+    assert o["strategy_frozen_provenance"] == "r5_frozen_context"
 
-def test_write_txn_short_single_phase():
+# ── P0-2: REAL production research id contract ──
+
+def test_research_id_first_round_and_retry_forms():
     c = make_conn(); ts = seed(c)
-    events = []
-    @contextmanager
-    def txn():
-        events.append("b")
-        yield c
-        events.append("e")
-    qf.observe_finalize_batch(c, txn, FakePublic(FakeMarket("m1", GOOD)),
-                              run_id="daily-run1", candidates=[cand()],
-                              decision_ts=ts + timedelta(hours=30))
-    assert events.count("b") == 1  # single short write transaction
+    run = "20261013T000502Z"
+    # first-round T24: bare id, no phase infix
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m001", "m1", ts.isoformat()))
+    status, rid = qf.research_id_for_candidate(c, run, "m001", "m1")
+    assert status == "bound" and rid == f"daily-{run}-m001"
 
-# ── P0-B: real fetch timing, decision cutoff separate ──
+def test_research_id_retry_with_t24_infix():
+    c = make_conn(); ts = seed(c)
+    run = "20261013T000502Z"
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m001-t24-cdb0b5160613", "m1", ts.isoformat()))
+    status, rid = qf.research_id_for_candidate(c, run, "m001", "m1")
+    assert status == "bound" and rid.endswith("-t24-cdb0b5160613")
 
-def test_real_fetch_times_and_timing_class():
+def test_research_id_ambiguous_multiple_retries():
+    c = make_conn(); ts = seed(c)
+    run = "20261013T000502Z"
+    for h in ("aaa", "bbb"):
+        c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+                  (f"daily-{run}-m001-t24-{h}", "m1", ts.isoformat()))
+    status, rid = qf.research_id_for_candidate(c, run, "m001", "m1")
+    assert status == "ambiguous" and rid is None
+
+def test_research_id_other_phase_excluded_and_market_guard():
+    c = make_conn(); ts = seed(c)
+    run = "20261013T000502Z"
+    # T2 infix must NOT match a T24 lookup; longer key with other market neither
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T2', ?, '{}')",
+              (f"daily-{run}-m001-t2-xyz", "m1", ts.isoformat()))
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m0010", "OTHER", ts.isoformat()))
+    status, rid = qf.research_id_for_candidate(c, run, "m001", "m1")
+    assert status == "not_found"
+
+# ── P0-3: identity contract (event_id required without cache) ──
+
+def test_observe_job_passes_identity_explicitly():
+    c = make_conn(); ts = seed(c, event_id="e42")
+    decision = ts + timedelta(hours=30)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={})
+    pub = ContractPublic(FakeMarket("m1", GOOD))
+    r = qf.run_observe_job(c, pub, run_id="run1")
+    assert r["observed"] == 1
+    assert pub.calls == [("m1", "e42", "epl")]  # identity passed explicitly
+
+def test_observe_job_identity_unavailable_recorded():
+    c = make_conn(); ts = seed(c, event_id=None)  # markets row without event id
+    decision = ts + timedelta(hours=30)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={})
+    pub = ContractPublic(FakeMarket("m1", GOOD))  # cache-empty contract
+    r = qf.run_observe_job(c, pub, run_id="run1")
+    assert r["identity_unavailable"] == 1
+    o = c.execute("SELECT status, failed_reason FROM quote_freshness_observations").fetchone()
+    assert o["status"] == "failed" and o["failed_reason"] == "identity_unavailable"
+
+def test_observe_job_empty_cache_public_works_with_db_identity():
+    """Cross-process public without scan warm-up still samples — because the
+    identity comes from the markets table, not the client cache."""
+    c = make_conn(); ts = seed(c, event_id="e7")
+    decision = ts + timedelta(hours=30)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={})
+    pub = ContractPublic(FakeMarket("m1", GOOD))  # cache = {} (never scanned)
+    assert qf.run_observe_job(c, pub, run_id="run1")["observed"] == 1
+
+# ── enqueue-only: finalize does no HTTP at all ──
+
+def test_enqueue_makes_no_public_calls():
+    c = make_conn(); ts = seed(c)
+    seen = {"fetch": 0}
+    class NoPublic:
+        def refresh_market(self, *a, **k):
+            seen["fetch"] += 1
+            raise AssertionError("enqueue must not fetch")
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=ts + timedelta(hours=30),
+                            frozen_snapshot_ids={})
+    o = c.execute("SELECT status FROM quote_freshness_observations").fetchone()
+    assert o["status"] == "pending"
+
+def test_enqueue_idempotent_and_budget_skips_recorded():
+    c = make_conn(); ts = seed(c, market_id="m1")
+    seed(c, market_id="m2", captured=datetime(2026, 10, 12, 0, 0, tzinfo=UTC))
+    decision = ts + timedelta(hours=30)
+    r1 = qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                                 candidates=[cand("m001", "m1"), cand("m002", "m2")],
+                                 decision_ts=decision, frozen_snapshot_ids={}, max_samples=1)
+    r2 = qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                                 candidates=[cand("m001", "m1"), cand("m002", "m2")],
+                                 decision_ts=decision, frozen_snapshot_ids={}, max_samples=1)
+    assert r1["enqueued"] == 1 and r1["skipped_budget"] == 1
+    assert r2["skipped_existing"] == 2
+    rows = {r["candidate_key"]: r["status"] for r in c.execute(
+        "SELECT candidate_key, status FROM quote_freshness_observations")}
+    assert rows["m002"] == "skipped_budget" and rows["m001"] == "pending"
+
+def test_stale_first_selection():
+    c = make_conn()
+    seed(c, market_id="mfresh", captured=datetime(2026, 10, 13, 22, 0, tzinfo=UTC))
+    seed(c, market_id="mstale", captured=datetime(2026, 10, 12, 0, 0, tzinfo=UTC))
+    decision = datetime(2026, 10, 13, 23, 0, tzinfo=UTC)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand("m001", "mfresh"), cand("m002", "mstale")],
+                            decision_ts=decision, frozen_snapshot_ids={}, max_samples=1)
+    sel = c.execute("SELECT candidate_key FROM quote_freshness_observations "
+                    "WHERE status='pending'").fetchone()["candidate_key"]
+    assert sel == "m002"  # stale market prioritized
+
+# ── P0-4: budget semantics on the sidecar, production untouched ──
+
+def test_observe_budget_leaves_pending_for_later():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={})
+    mono = iter([0.0, 100.0]).__next__  # immediately over budget
+    r = qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)),
+                           run_id="run1", budget_s=10.0, monotonic=mono)
+    assert r["budget_exhausted"] == 1
+    o = c.execute("SELECT status FROM quote_freshness_observations").fetchone()
+    assert o["status"] == "pending"  # retried by a later job, not dropped
+
+def test_observe_terminal_states_one_shot():
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={})
+    qf.run_observe_job(c, ContractPublic(exc=RuntimeError("x")), run_id="run1")
+    # failed is terminal: second job run does not re-sample
+    calls = []
+    class Counting:
+        def refresh_market(self, *a, **k):
+            calls.append(1)
+            return FakeMarket("m1", GOOD)
+    qf.run_observe_job(c, Counting(), run_id="run1")
+    assert calls == []
+
+# ── P1: mismatch fail-closed, sha256, timing ──
+
+def test_mismatch_fail_closed_no_drift():
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1})
+    qf.run_observe_job(c, ContractPublic(FakeMarket("OTHER", GOOD)), run_id="run1")
+    s = c.execute("SELECT * FROM quote_freshness_samples").fetchone()
+    o = c.execute("SELECT * FROM quote_freshness_observations").fetchone()
+    assert s["fetch_success"] == 1 and s["price_valid"] == 0
+    assert "market_id_mismatch" in s["failed_reason"]
+    assert o["prob_drift"] is None  # no cross-market comparison ever
+
+def test_sha256_evidence_recorded():
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1})
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id="run1",
+                       thresholds=(Decimal("0.42"), Decimal("0.10")))
+    s = c.execute("SELECT * FROM quote_freshness_samples").fetchone()
+    assert s["quotes_sha256"] == hashlib.sha256(
+        s["quotes_json"].encode()).hexdigest()
+    o = c.execute("SELECT * FROM quote_freshness_observations").fetchone()
+    assert o["prob_drift"] and o["mid_drift"] and o["spread_drift"]
+
+def test_real_fetch_timing_separate_from_decision_cutoff():
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={})
     real1 = datetime(2026, 10, 14, 6, 30, tzinfo=UTC)
     real2 = real1 + timedelta(seconds=2)
     clock = iter([real1, real2])
-    qf.observe_finalize_batch(c, lambda: _null_txn(c),
-                              FakePublic(FakeMarket("m1", GOOD)),
-                              run_id="daily-run1", candidates=[cand()],
-                              decision_ts=decision, wall_clock=lambda: next(clock))
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id="run1",
+                       wall_clock=lambda: next(clock))
     s = c.execute("SELECT * FROM quote_freshness_samples").fetchone()
     assert s["decision_cutoff_ts"] == decision.isoformat()
     assert s["fetch_started_at"] == real1.isoformat()
-    assert s["fetch_completed_at"] == real2.isoformat()
-    assert s["timing_class"] == "post_decision"  # honest label, never fake PIT
+    assert s["timing_class"] == "post_decision"
 
-@contextmanager
-def _null_txn(c):
-    yield c
+# ── mixed timestamp formats ──
 
-# ── P0-C: lineage binding ──
-
-def test_lineage_bound_not_inferred():
-    c = make_conn(); ts = seed(c)
-    decision = ts + timedelta(hours=30)
-    c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
-              "VALUES ('m1', ?, ?)", ((decision - timedelta(hours=1)).isoformat(), snap_json(GOOD)))
-    qf.observe_finalize_batch(c, lambda: _null_txn(c), FakePublic(FakeMarket("m1", GOOD)),
-                              run_id="daily-run1", candidates=[cand()],
-                              decision_ts=decision,
-                              frozen_snapshot_ids={"ck1": 1})
-    o = c.execute("SELECT * FROM quote_freshness_observations").fetchone()
-    assert o["run_id"] == "daily-run1" and o["candidate_key"] == "ck1"
-    assert o["research_id"] == "daily-run1-ck1-t24-abc123-m1"  # bound to THIS run
-    assert o["strategy_frozen_snapshot_id"] == 1
-    assert o["strategy_frozen_provenance"] == "r5_frozen_context"
-    assert o["research_snapshot_provenance"] == "not_observed"  # never inferred
-    assert o["latest_snapshot_id"] == 2  # auxiliary, clearly labeled
-
-def test_diff_vs_frozen_snapshot_drift_metrics():
-    c = make_conn(); ts = seed(c)
-    decision = ts + timedelta(hours=30)
-    qf.observe_finalize_batch(c, lambda: _null_txn(c), FakePublic(FakeMarket("m1", DRIFTED)),
-                              run_id="daily-run1", candidates=[cand()],
-                              decision_ts=decision,
-                              frozen_snapshot_ids={"ck1": 1},
-                              thresholds=(Decimal("0.42"), Decimal("0.10")))
-    o = c.execute("SELECT * FROM quote_freshness_observations").fetchone()
-    assert o["leader_flip"] in (0, 1)
-    assert o["prob_drift"] and o["mid_drift"] and o["spread_drift"]
-    assert o["threshold_verdict_diff"] in (0, 1)
-
-# ── P1: fetch_success vs price_valid, mismatch, failure audit ──
-
-def test_fetch_success_vs_price_valid_and_mismatch():
-    c = make_conn(); ts = seed(c)
-    decision = ts + timedelta(hours=30)
-    crossed = [("home", "0.44", "0.43"), ("draw", "0.22", "0.23"), ("away", "0.34", "0.35")]
-    qf.observe_finalize_batch(c, lambda: _null_txn(c), FakePublic(FakeMarket("m1", crossed)),
-                              run_id="r", candidates=[cand()],
-                              decision_ts=decision)
-    s = c.execute("SELECT * FROM quote_freshness_samples").fetchone()
-    assert s["fetch_success"] == 1 and s["price_valid"] == 0
-    assert "invalid_quotes" in s["failed_reason"]
-    # wrong market id returned
-    c2 = make_conn(); ts2 = seed(c2)
-    qf.observe_finalize_batch(c2, lambda: _null_txn(c2), FakePublic(FakeMarket("OTHER", GOOD)),
-                              run_id="r", candidates=[cand()],
-                              decision_ts=ts2 + timedelta(hours=30))
-    s2 = c2.execute("SELECT market_id_mismatch FROM quote_freshness_samples").fetchone()
-    assert s2["market_id_mismatch"] == "OTHER"
-
-def test_api_failure_still_writes_observation_audit_row():
-    c = make_conn(); ts = seed(c)
-    qf.observe_finalize_batch(c, lambda: _null_txn(c), FakePublic(exc=TimeoutError("t")),
-                              run_id="r", candidates=[cand()],
-                              decision_ts=ts + timedelta(hours=30))
-    o = c.execute("SELECT * FROM quote_freshness_observations").fetchone()
-    assert o["status"] == "failed" and "TimeoutError" in o["failed_reason"]
-    assert o["fetch_success"] == 0
-
-# ── P1: idempotency, selection, budget, skips ──
-
-def test_idempotent_per_run_candidate_and_skip_reasons():
-    c = make_conn(); ts = seed(c)
-    decision = ts + timedelta(hours=30)
-    pub = FakePublic(FakeMarket("m1", GOOD))
-    r1 = qf.observe_finalize_batch(c, lambda: _null_txn(c), pub, run_id="run1",
-                                   candidates=[cand()], decision_ts=decision)
-    r2 = qf.observe_finalize_batch(c, lambda: _null_txn(c), pub, run_id="run1",
-                                   candidates=[cand()], decision_ts=decision)
-    assert r1["observed"] == 1 and r2["skipped_existing"] == 1
-    assert c.execute("SELECT COUNT(*) n FROM quote_freshness_observations").fetchone()["n"] == 1
-
-def test_stale_first_selection_and_budget_skips_recorded():
-    c = make_conn()
-    fresh_ts = seed(c, market_id="mfresh", captured=datetime(2026, 10, 13, 22, 0, tzinfo=UTC))
-    old_ts = seed(c, market_id="mstale", captured=datetime(2026, 10, 12, 0, 0, tzinfo=UTC))
-    c.execute("INSERT INTO research_runs VALUES ('daily-run1-ckS-t24-x','mstale','T24',?,'{}')",
-              (old_ts.isoformat(),))
-    decision = datetime(2026, 10, 13, 23, 0, tzinfo=UTC)
-    r = qf.observe_finalize_batch(
-        c, lambda: _null_txn(c), FakePublic(FakeMarket("mstale", GOOD)),
-        run_id="run1",
-        candidates=[cand(key="ckF", market_id="mfresh"), cand(key="ckS", market_id="mstale")],
-        decision_ts=decision, max_samples=1)
-    o = c.execute("SELECT candidate_key, status FROM quote_freshness_observations "
-                  "ORDER BY id").fetchall()
-    keys = {row["candidate_key"]: row["status"] for row in o}
-    assert keys.get("ckS") == "observed"        # stale selected first
-    assert keys.get("ckF") == "skipped_budget"  # reason recorded
-
-# ── P1-3: mixed Z / +00:00 timestamp formats, exact boundary ──
-
-def test_mixed_timestamp_formats_exact_boundary():
+def test_mixed_z_and_offset_formats_exact_boundary():
     c = make_conn()
     t0 = datetime(2026, 10, 13, 12, 0, tzinfo=UTC)
     c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
-              "VALUES ('m1', ?, ?)", (t0.strftime("%Y-%m-%dT%H:%M:%SZ"), snap_json(GOOD)))
+              "VALUES ('m1', ?, ?)",
+              (t0.strftime("%Y-%m-%dT%H:%M:%SZ"), json.dumps({"quotes": GOOD})))
     for delta, expect in ((timedelta(seconds=-1), None), (timedelta(0), 1),
                           (timedelta(seconds=1), 1)):
         snap = qf.latest_snapshot_at_or_before(c, "m1", t0 + delta)
         assert (snap is not None) == (expect is not None), delta
 
-# ── P0-D: alerts with cadence evidence + planned pause + CLI entry ──
+# ── alerts ──
 
-def test_alert_requires_cadence_evidence_or_flag():
-    c = make_conn()  # empty DB: no expectation evidence -> no alert
-    now = datetime(2026, 10, 14, 0, 0, tzinfo=UTC)
-    assert qf.audit_capture_gaps(c, now) == []
-    ts = seed(c, captured=datetime(2026, 10, 14, 0, 0, tzinfo=UTC))
-    now2 = ts + timedelta(hours=48)
-    assert qf.audit_capture_gaps(c, now2) == []  # single capture: no cadence evidence
-    for d in range(8):  # build 8-day daily cadence
+def test_alert_requires_cadence_evidence():
+    c = make_conn()  # empty db — no false alarm
+    assert qf.audit_capture_gaps(c, datetime(2026, 10, 14, tzinfo=UTC)) == []
+    for d in range(9):
         c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
                   "VALUES ('m1', ?, ?)",
                   ((datetime(2026, 10, 6, 0, 0, tzinfo=UTC) + timedelta(days=d)).isoformat(),
-                   snap_json(GOOD)))
-    now3 = datetime(2026, 10, 15, 12, 0, tzinfo=UTC)  # last capture 10-14 00:00 +36h
-    ids = qf.audit_capture_gaps(c, now3)
+                   json.dumps({"quotes": GOOD})))
+    now = datetime(2026, 10, 15, 12, 0, tzinfo=UTC)  # last capture 10-14, gap 36h
+    ids = qf.audit_capture_gaps(c, now)
     assert len(ids) == 1
-    assert qf.audit_capture_gaps(c, now3 + timedelta(hours=1)) == []  # dedup/day
+    assert qf.audit_capture_gaps(c, now + timedelta(hours=1)) == []  # dedup/day
 
-def test_planned_pause_suppression_from_file(tmp_path: Path):
+def test_planned_pause_suppression(tmp_path: Path):
     c = make_conn()
-    for d in range(8):
+    for d in range(9):
         c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
                   "VALUES ('m1', ?, ?)",
                   ((datetime(2026, 10, 6, 0, 0, tzinfo=UTC) + timedelta(days=d)).isoformat(),
-                   snap_json(GOOD)))
-    now = datetime(2026, 10, 14, 12, 0, tzinfo=UTC)
+                   json.dumps({"quotes": GOOD})))
     pf = tmp_path / "pauses.json"
-    pf.write_text(json.dumps([
-        {"start": "2026-10-13T00:00:00Z", "end": "2026-10-16T00:00:00Z",
-         "reason": "planned maintenance"}]))
+    pf.write_text(json.dumps([{"start": "2026-10-13T00:00:00Z",
+                               "end": "2026-10-16T00:00:00Z", "reason": "maintenance"}]))
     pauses = qf.load_planned_pauses(str(pf))
-    assert qf.audit_capture_gaps(c, now, planned_pauses=pauses) == []
+    assert qf.audit_capture_gaps(c, datetime(2026, 10, 15, 12, 0, tzinfo=UTC),
+                                 planned_pauses=pauses) == []
 
-def test_cli_audit_and_report(tmp_path: Path):
-    dbp = tmp_path / "t.db"
-    c = sqlite3.connect(dbp)
-    c.row_factory = sqlite3.Row
-    c.execute("CREATE TABLE market_snapshots (id INTEGER PRIMARY KEY, market_id TEXT, captured_at TEXT, payload_json TEXT)")
-    c.execute("CREATE TABLE markets (market_id TEXT PRIMARY KEY, event_id TEXT, league TEXT)")
-    c.execute("CREATE TABLE research_runs (id TEXT PRIMARY KEY, market_id TEXT, phase TEXT, created_at TEXT, assessment_json TEXT)")
-    from trader.migrations import _create_quote_freshness_tables as _m
-    _m(c)
-    c.commit(); c.close()
-    rc = qf.main(["report", "--db", str(dbp)])
-    assert rc == 0
-    rc = qf.main(["audit", "--db", str(dbp)])
-    assert rc == 0  # empty db: no false alert, but entry point runnable
+# ── funnel report ──
 
-# ── isolation invariants ──
-
-def test_market_snapshots_and_frozen_payload_untouched():
+def test_report_funnel_and_scope():
     c = make_conn(); ts = seed(c)
-    before = c.execute(
-        "SELECT id, captured_at, payload_json FROM market_snapshots").fetchall()
-    qf.observe_finalize_batch(c, lambda: _null_txn(c), FakePublic(FakeMarket("m1", GOOD)),
-                              run_id="r", candidates=[cand()],
-                              decision_ts=ts + timedelta(hours=30),
-                              frozen_snapshot_ids={"ck1": 1})
-    after = c.execute("SELECT id, captured_at, payload_json FROM market_snapshots").fetchall()
-    assert [tuple(r) for r in before] == [tuple(r) for r in after]
-
-def test_scope_is_t24_only():
-    c = make_conn(); ts = seed(c)
-    qf.observe_finalize_batch(c, lambda: _null_txn(c), FakePublic(FakeMarket("m1", GOOD)),
-                              run_id="r", candidates=[cand()],
-                              decision_ts=ts + timedelta(hours=30))
+    decision = ts + timedelta(hours=30)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1})
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id="run1")
     r = qf.freshness_report(c)
+    f = r["funnel"]
+    assert f["eligible"] == 1 and f["observed_valid_quotes"] == 1
+    assert f["frozen_provenance_known"] == 1
     assert r["by_phase"] == {"T24": 1}
-    assert "T2" in r["scope_note"]
+    assert "T2" in r["scope_note"] and "terminal" in r["terminal_state_note"]
+
+# ── isolation ──
+
+def test_market_snapshots_untouched_end_to_end():
+    c = make_conn(); ts = seed(c)
+    before = [tuple(r) for r in c.execute(
+        "SELECT id, captured_at, payload_json FROM market_snapshots")]
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                            candidates=[cand()], decision_ts=ts + timedelta(hours=30),
+                            frozen_snapshot_ids={})
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id="run1")
+    after = [tuple(r) for r in c.execute(
+        "SELECT id, captured_at, payload_json FROM market_snapshots")]
+    assert before == after

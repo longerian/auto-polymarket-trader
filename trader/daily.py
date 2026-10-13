@@ -400,7 +400,6 @@ def finalize_daily_run(
     now: datetime,
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None = None,
-    freshness_public: Any | None = None,
 ) -> DailyFinalizeResult:
     daily_run_dir = _validated_run_dir(Path(runs_dir), run_id)
     manifest_path = daily_run_dir / "candidates.json"
@@ -516,40 +515,34 @@ def finalize_daily_run(
         and frozen_context.decision_ts is not None
     ):
         decision_now = frozen_context.decision_ts
-    # Issue #394 PR-Q1: bypass quote-freshness observation. OBSERVATION
-    # ONLY — writes isolated tables, never mutates market_snapshots or
-    # the frozen decision context above, never blocks finalize (fail-open).
-    # Review P0-A: all network I/O happens OUTSIDE any SQLite transaction;
-    # a SHORT write transaction persists the observation rows afterwards.
-    # Review P0-C: binds run_id/candidate_key/research_id and the R5 frozen
-    # strategy snapshot ids; research-consumed snapshot is recorded as
-    # not_observed unless provable (never inferred from latest-snapshot).
-    if freshness_public is not None:
-        try:
-            _thresholds = _quote_freshness_thresholds(storage.conn)
-            quote_freshness.observe_finalize_batch(
-                storage.conn,
-                storage.transaction,
-                freshness_public,
-                run_id=run_id,
-                candidates=[
-                    quote_freshness.CandidateRef(
-                        candidate_key=c.candidate_key,
-                        market_id=c.market_id,
-                        kickoff=c.kickoff_utc,
-                    )
-                    for c in manifest.candidates
-                ],
-                decision_ts=decision_now,
-                frozen_snapshot_ids={
-                    key: snap.id
-                    for key, snap in frozen_snapshots.items()
-                    if getattr(snap, "id", None) is not None
-                },
-                thresholds=_thresholds,
-            )
-        except Exception:  # noqa: BLE001 — observation must never block
-            pass
+    # Issue #394 PR-Q1 (round 2): finalize only ENQUEUES observation
+    # requests in one short write transaction — ZERO network I/O in the
+    # production finalize path (review P0-4). The bypass sampling itself
+    # runs in a separate sidecar job:
+    #   python -m trader.quote_freshness observe --db <trader.db>
+    # Frozen snapshot ids come from the R5 context TUPLES (id, ts, market)
+    # (review P0-1); research ids are resolved against the real production
+    # naming contract by the enqueue helper (review P0-2).
+    try:
+        quote_freshness.enqueue_observations(
+            storage.conn,
+            storage.transaction,
+            run_id=run_id,
+            candidates=[
+                quote_freshness.CandidateRef(
+                    candidate_key=c.candidate_key,
+                    market_id=c.market_id,
+                    kickoff=c.kickoff_utc,
+                )
+                for c in manifest.candidates
+            ],
+            decision_ts=decision_now,
+            frozen_snapshot_ids=(
+                quote_freshness.frozen_snapshot_ids_from_context(frozen_snapshots)
+            ),
+        )
+    except Exception:  # noqa: BLE001 — observation must never block
+        pass
     # R9 (PR #118 P0-1): the v1 paper preflight's reference equity is
     # explicitly the CHECKPOINT value — the retry-time
     # latest_account_snapshot() can never re-size the baseline. The

@@ -373,7 +373,8 @@ def _create_quote_freshness_tables(conn: sqlite3.Connection) -> None:
             price_valid INTEGER NOT NULL,
             failed_reason TEXT,
             market_id_mismatch TEXT,
-            quotes_json TEXT
+            quotes_json TEXT,
+            quotes_sha256 TEXT
         )
         """
     )
@@ -387,6 +388,7 @@ def _create_quote_freshness_tables(conn: sqlite3.Connection) -> None:
             phase TEXT NOT NULL,
             decision_ts TEXT NOT NULL,
             research_id TEXT,
+            research_id_status TEXT NOT NULL DEFAULT 'not_resolved',
             research_snapshot_id INTEGER,
             research_snapshot_provenance TEXT NOT NULL,
             strategy_frozen_snapshot_id INTEGER,
