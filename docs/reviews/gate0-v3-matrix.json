@@ -1,0 +1,405 @@
+{
+ "generated": "2026-10-13T09:09:55.256965+00:00",
+ "db": "/home/longerian/Documents/auto-polymarket-trader/data/trader.db",
+ "self_test": "passed",
+ "universe": {
+  "total_runs": 861,
+  "daily": 837,
+  "edge_sized_v2": 24,
+  "other": 0,
+  "daily_unique_ids": 837,
+  "daily_universe_sha256": "9b43ea7f4b2f3980d007aaf858dc34d518d9a72576ed62fcf532091541728569",
+  "conservation_daily": true
+ },
+ "thresholds_exact": {
+  "1.1.1": {
+   "min_top": "0.42",
+   "min_gap": "0.10",
+   "strong_top": "0.55",
+   "strong_gap": "0.15",
+   "min_ev": "2"
+  },
+  "1.2.0": {
+   "min_top": "0.45",
+   "min_gap": "0.10",
+   "strong_top": "0.55",
+   "strong_gap": "0.15",
+   "min_ev": "2"
+  },
+  "1.3.0": {
+   "min_top": "0.42",
+   "min_gap": "0.12",
+   "strong_top": "0.55",
+   "strong_gap": "0.15",
+   "min_ev": "2"
+  }
+ },
+ "consistency_in_window": {
+  "1.1.1": {
+   "window_from_rows": [
+    "2026-08-07T03:46:24.839671Z",
+    "2026-10-13T00:21:47.103934Z"
+   ],
+   "daily_runs_in_window": 837,
+   "agree": 834,
+   "mismatch": 3,
+   "unknown": 0,
+   "consistency_rate": 0.9964,
+   "mismatch_details": [
+    {
+     "research_id": "daily-20260814T120042Z-m010-t24-51361fdd48eb",
+     "phase": "T24",
+     "has_row": true,
+     "pred_accept": false,
+     "reasons": [
+      "threshold"
+     ],
+     "top": "0.4328358208955223880597014925",
+     "gap": "0.0895522388059701492537313432",
+     "snapshot_id": 100228,
+     "boundary_band": false,
+     "ranking_source": "assessment_ranking"
+    },
+    {
+     "research_id": "daily-20260814T120042Z-m014-t24-51361fdd48eb",
+     "phase": "T24",
+     "has_row": true,
+     "pred_accept": false,
+     "reasons": [
+      "threshold"
+     ],
+     "top": "0.3731343283582089552238805970",
+     "gap": "0E-28",
+     "snapshot_id": 100232,
+     "boundary_band": false,
+     "ranking_source": "assessment_ranking"
+    },
+    {
+     "research_id": "daily-20260912T120522Z-m009-t24-93c4cf19488c",
+     "phase": "T24",
+     "has_row": false,
+     "pred_accept": true,
+     "reasons": [],
+     "top": "0.4626865671641791044776119403",
+     "gap": "0.1691542288557213930348258706",
+     "snapshot_id": 101315,
+     "boundary_band": false,
+     "ranking_source": "assessment_ranking"
+    }
+   ]
+  },
+  "1.2.0": {
+   "window_from_rows": [
+    "2026-09-12T14:31:26.873706Z",
+    "2026-09-20T15:30:52.216163Z"
+   ],
+   "daily_runs_in_window": 159,
+   "agree": 158,
+   "mismatch": 1,
+   "unknown": 0,
+   "consistency_rate": 0.9937,
+   "mismatch_details": [
+    {
+     "research_id": "daily-20260912T120522Z-m009-t24-93c4cf19488c",
+     "phase": "T24",
+     "has_row": false,
+     "pred_accept": true,
+     "reasons": [],
+     "top": "0.4626865671641791044776119403",
+     "gap": "0.1691542288557213930348258706",
+     "snapshot_id": 101315,
+     "boundary_band": false,
+     "ranking_source": "assessment_ranking"
+    }
+   ]
+  },
+  "1.3.0": {
+   "window_from_rows": [
+    "2026-10-08T00:19:11.205234Z",
+    "2026-10-13T00:21:47.103934Z"
+   ],
+   "daily_runs_in_window": 117,
+   "agree": 117,
+   "mismatch": 0,
+   "unknown": 0,
+   "consistency_rate": 1.0,
+   "mismatch_details": []
+  }
+ },
+ "daily_matrix_cells": {
+  "A_obs / out_of_window(counterfactual_only) / out_of_window(counterfactual_only)": 561,
+  "A_obs / A_obs / out_of_window(counterfactual_only)": 147,
+  "U / A_replay_ANOMALY / out_of_window(counterfactual_only)": 1,
+  "A_obs / R_replay / out_of_window(counterfactual_only)": 11,
+  "A_obs / out_of_window(counterfactual_only) / A_obs": 115,
+  "A_obs / out_of_window(counterfactual_only) / R_replay": 2
+ },
+ "matrix_sum": 837,
+ "filtered_cohort_proofs": {
+  "1.2.0": {
+   "count": 11,
+   "items": [
+    {
+     "research_id": "daily-20260912T120522Z-m009-t2-734e204af946",
+     "market": "4016648",
+     "phase": "T2",
+     "top": "0.4427860696517412935323383085",
+     "gap": "0.1393034825870646766169154229",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101365,
+     "lag_h": 0.03,
+     "leader": "away",
+     "resolution": "away"
+    },
+    {
+     "research_id": "daily-20260912T120522Z-m014-t2-26e327ca0115",
+     "market": "4019540",
+     "phase": "T2",
+     "top": "0.4472361809045226130653266332",
+     "gap": "0.1608040201005025125628140704",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101370,
+     "lag_h": 0.02,
+     "leader": "away",
+     "resolution": "away"
+    },
+    {
+     "research_id": "daily-20260914T000407Z-m001",
+     "market": "4111359",
+     "phase": "T24",
+     "top": "0.4371859296482412060301507538",
+     "gap": "0.1507537688442211055276381910",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101376,
+     "lag_h": 0.03,
+     "leader": "home",
+     "resolution": "home"
+    },
+    {
+     "research_id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32",
+     "market": "4192785",
+     "phase": "T24",
+     "top": "0.4271356783919597989949748744",
+     "gap": "0.1206030150753768844221105528",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101441,
+     "lag_h": 12.05,
+     "leader": "away",
+     "resolution": "away"
+    },
+    {
+     "research_id": "daily-20260915T000150Z-m005-t2-d181a647cc19",
+     "market": "4192756",
+     "phase": "T2",
+     "top": "0.4228855721393034825870646766",
+     "gap": "0.1094527363184079601990049751",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101456,
+     "lag_h": 0.01,
+     "leader": "home",
+     "resolution": "away"
+    },
+    {
+     "research_id": "daily-20260915T000150Z-m013-t2-11daa1496fc5",
+     "market": "4182985",
+     "phase": "T2",
+     "top": "0.4371859296482412060301507538",
+     "gap": "0.1507537688442211055276381910",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101463,
+     "lag_h": 0.01,
+     "leader": "away",
+     "resolution": "unresolved"
+    },
+    {
+     "research_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
+     "market": "4273066",
+     "phase": "T2",
+     "top": "0.4427860696517412935323383085",
+     "gap": "0.1393034825870646766169154229",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101545,
+     "lag_h": 0.78,
+     "leader": "away",
+     "resolution": "away"
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m001",
+     "market": "4312322",
+     "phase": "T24",
+     "top": "0.4228855721393034825870646766",
+     "gap": "0.1293532338308457711442786069",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101555,
+     "lag_h": 0.11,
+     "leader": "away",
+     "resolution": "draw"
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
+     "market": "4312322",
+     "phase": "T2",
+     "top": "0.4328358208955223880597014925",
+     "gap": "0.1492537313432835820895522388",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101575,
+     "lag_h": 0.04,
+     "leader": "away",
+     "resolution": "draw"
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
+     "market": "4319509",
+     "phase": "T2",
+     "top": "0.4271356783919597989949748744",
+     "gap": "0.1105527638190954773869346734",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101580,
+     "lag_h": 0.02,
+     "leader": "away",
+     "resolution": "away"
+    },
+    {
+     "research_id": "daily-20260920T000421Z-m011-t2-6dc9c3e613be",
+     "market": "4319487",
+     "phase": "T2",
+     "top": "0.4371859296482412060301507538",
+     "gap": "0.1507537688442211055276381910",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.45",
+      "min_gap": "0.10"
+     },
+     "snapshot_id": 101584,
+     "lag_h": 0.02,
+     "leader": "away",
+     "resolution": "home"
+    }
+   ]
+  },
+  "1.3.0": {
+   "count": 2,
+   "items": [
+    {
+     "research_id": "daily-20261010T000328Z-m005-t2-961032efb0de",
+     "market": "5062245",
+     "phase": "T2",
+     "top": "0.4228855721393034825870646766",
+     "gap": "0.1094527363184079601990049751",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.42",
+      "min_gap": "0.12"
+     },
+     "snapshot_id": 101697,
+     "lag_h": 0.02,
+     "leader": "home",
+     "resolution": "home"
+    },
+    {
+     "research_id": "daily-20261010T000328Z-m017-t2-3f1ebab0d746",
+     "market": "5065336",
+     "phase": "T2",
+     "top": "0.4228855721393034825870646766",
+     "gap": "0.1094527363184079601990049751",
+     "reject_reasons": [
+      "threshold"
+     ],
+     "thresholds": {
+      "min_top": "0.42",
+      "min_gap": "0.12"
+     },
+     "snapshot_id": 101730,
+     "lag_h": 0.02,
+     "leader": "home",
+     "resolution": "draw"
+    }
+   ]
+  }
+ },
+ "pit_funnel_by_phase": {
+  "T24": {
+   "valid_pit": 604,
+   "fresh_le_6h": 252,
+   "stale_gt_6h": 352
+  },
+  "T2": {
+   "valid_pit": 233,
+   "fresh_le_6h": 233
+  }
+ },
+ "def4_snapshot_exactness": {
+  "same_snapshot_as_row": 486,
+  "different": 350
+ },
+ "notes": [
+  "top/gap recomputed exactly (Decimal) from PIT snapshot raw bid/ask midpoints; no rationale-text parsing",
+  "candidate out-of-window replays are counterfactual_hypothetical only, never anomalies",
+  "window = observed row creation span (no def-activation records found in evolution_events); not_observed acknowledged",
+  "forecast_argmax_approx: new-style assessments lack explicit ranking; research-top approximated by forecast argmax and flagged"
+ ]
+}
