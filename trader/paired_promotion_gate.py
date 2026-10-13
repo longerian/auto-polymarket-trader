@@ -90,6 +90,17 @@ def evaluate_paired_promotion_gate(
     # If any pair has corrupted or missing research lineage → hard HOLD
     checks["lineage_integrity"] = evaluation.lineage_integrity_ok
 
+    # Check: return-caliber completeness (issue #389, fail-closed).
+    # Net-return statistics are computed only over pairs whose both sides
+    # have a valid normalized net return (known writer provenance and, for
+    # payout-writer rows, a usable limit_price). Any invalid pair means the
+    # caliber is incomplete → HOLD; a caliber fix alone must never flip an
+    # outcome to READY_FOR_HUMAN_REVIEW on partial data.
+    checks["return_caliber_complete"] = (
+        evaluation.overall.caliber_total > 0
+        and evaluation.overall.caliber_invalid == 0
+    )
+
     # Check: candidate eval present
     checks["candidate_eval_present"] = candidate_eval is not None
 
