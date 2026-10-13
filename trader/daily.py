@@ -537,6 +537,7 @@ def finalize_daily_run(
                 for c in manifest.candidates
             ],
             decision_ts=decision_now,
+            attempt_key=input_fingerprint,
             frozen_snapshot_ids=(
                 quote_freshness.frozen_snapshot_ids_from_context(frozen_snapshots)
             ),

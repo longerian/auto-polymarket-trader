@@ -22,6 +22,8 @@ def make_conn():
                  captured_at TEXT, payload_json TEXT)""")
     c.execute("""CREATE TABLE research_runs (id TEXT PRIMARY KEY, market_id TEXT, phase TEXT,
                  created_at TEXT, assessment_json TEXT)""")
+    c.execute("""CREATE TABLE strategies (id INTEGER PRIMARY KEY, research_id TEXT,
+                 market_id TEXT, market_snapshot_id INTEGER)""")
     _create_quote_freshness_tables(c)
     return c
 
@@ -96,7 +98,7 @@ def test_frozen_tuple_extraction():
 def test_enqueue_binds_frozen_id_from_tuple_context():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="20261013T000502Z",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="20261013T000502Z", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={"m001": 7})
     o = c.execute("SELECT * FROM quote_freshness_observations").fetchone()
@@ -147,7 +149,7 @@ def test_research_id_other_phase_excluded_and_market_guard():
 def test_observe_job_passes_identity_explicitly():
     c = make_conn(); ts = seed(c, event_id="e42")
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={})
     pub = ContractPublic(FakeMarket("m1", GOOD))
@@ -158,7 +160,7 @@ def test_observe_job_passes_identity_explicitly():
 def test_observe_job_identity_unavailable_recorded():
     c = make_conn(); ts = seed(c, event_id=None)  # markets row without event id
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={})
     pub = ContractPublic(FakeMarket("m1", GOOD))  # cache-empty contract
@@ -172,7 +174,7 @@ def test_observe_job_empty_cache_public_works_with_db_identity():
     identity comes from the markets table, not the client cache."""
     c = make_conn(); ts = seed(c, event_id="e7")
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={})
     pub = ContractPublic(FakeMarket("m1", GOOD))  # cache = {} (never scanned)
@@ -187,7 +189,7 @@ def test_enqueue_makes_no_public_calls():
         def refresh_market(self, *a, **k):
             seen["fetch"] += 1
             raise AssertionError("enqueue must not fetch")
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=ts + timedelta(hours=30),
                             frozen_snapshot_ids={})
     o = c.execute("SELECT status FROM quote_freshness_observations").fetchone()
@@ -197,10 +199,10 @@ def test_enqueue_idempotent_and_budget_skips_recorded():
     c = make_conn(); ts = seed(c, market_id="m1")
     seed(c, market_id="m2", captured=datetime(2026, 10, 12, 0, 0, tzinfo=UTC))
     decision = ts + timedelta(hours=30)
-    r1 = qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    r1 = qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                                  candidates=[cand("m001", "m1"), cand("m002", "m2")],
                                  decision_ts=decision, frozen_snapshot_ids={}, max_samples=1)
-    r2 = qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    r2 = qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                                  candidates=[cand("m001", "m1"), cand("m002", "m2")],
                                  decision_ts=decision, frozen_snapshot_ids={}, max_samples=1)
     assert r1["enqueued"] == 1 and r1["skipped_budget"] == 1
@@ -214,7 +216,7 @@ def test_stale_first_selection():
     seed(c, market_id="mfresh", captured=datetime(2026, 10, 13, 22, 0, tzinfo=UTC))
     seed(c, market_id="mstale", captured=datetime(2026, 10, 12, 0, 0, tzinfo=UTC))
     decision = datetime(2026, 10, 13, 23, 0, tzinfo=UTC)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand("m001", "mfresh"), cand("m002", "mstale")],
                             decision_ts=decision, frozen_snapshot_ids={}, max_samples=1)
     sel = c.execute("SELECT candidate_key FROM quote_freshness_observations "
@@ -226,7 +228,7 @@ def test_stale_first_selection():
 def test_observe_budget_leaves_pending_for_later():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={})
     mono = iter([0.0, 100.0]).__next__  # immediately over budget
@@ -239,7 +241,7 @@ def test_observe_budget_leaves_pending_for_later():
 def test_observe_terminal_states_one_shot():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={})
     qf.run_observe_job(c, ContractPublic(exc=RuntimeError("x")), run_id="run1")
@@ -257,7 +259,7 @@ def test_observe_terminal_states_one_shot():
 def test_mismatch_fail_closed_no_drift():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={"m001": 1})
     qf.run_observe_job(c, ContractPublic(FakeMarket("OTHER", GOOD)), run_id="run1")
@@ -270,7 +272,7 @@ def test_mismatch_fail_closed_no_drift():
 def test_sha256_evidence_recorded():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={"m001": 1})
     qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id="run1",
@@ -284,7 +286,7 @@ def test_sha256_evidence_recorded():
 def test_real_fetch_timing_separate_from_decision_cutoff():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={})
     real1 = datetime(2026, 10, 14, 6, 30, tzinfo=UTC)
@@ -344,7 +346,7 @@ def test_planned_pause_suppression(tmp_path: Path):
 def test_report_funnel_and_scope():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={"m001": 1})
     qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id="run1")
@@ -361,7 +363,7 @@ def test_market_snapshots_untouched_end_to_end():
     c = make_conn(); ts = seed(c)
     before = [tuple(r) for r in c.execute(
         "SELECT id, captured_at, payload_json FROM market_snapshots")]
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1", attempt_key="a1",
                             candidates=[cand()], decision_ts=ts + timedelta(hours=30),
                             frozen_snapshot_ids={})
     qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id="run1")
@@ -398,7 +400,7 @@ def test_late_research_binding_resolved_at_observe_time():
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
     run = "20261013T000502Z"
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run,
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={})
     o = c.execute("SELECT research_id_status FROM quote_freshness_observations"
@@ -421,7 +423,7 @@ def test_late_reresearch_attempt_gets_new_observation():
     run = "20261013T000502Z"
     c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
               (f"daily-{run}-m001", "m1", decision.isoformat()))
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run,
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={"m001": 1})
     qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
@@ -433,26 +435,131 @@ def test_late_reresearch_attempt_gets_new_observation():
               (retry_id, "m1", (decision + timedelta(hours=6)).isoformat()))
     qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id=run,
                        thresholds=(Decimal("0.42"), Decimal("0.10")))
-    rows = c.execute("SELECT attempt_key, research_id, status, prob_drift "
+    rows = c.execute("SELECT attempt_key, research_id, status, prob_drift, "
+                     "strategy_frozen_snapshot_id, strategy_frozen_provenance "
                      "FROM quote_freshness_observations ORDER BY id").fetchall()
     assert len(rows) == 2
     assert rows[0]["status"] == "observed"           # first attempt terminal
     assert rows[1]["attempt_key"] == retry_id        # new attempt namespaced
     # the job discovers AND observes the new attempt in the same pass
     assert rows[1]["status"] == "observed"
-    assert rows[1]["prob_drift"] is not None
+    # review r4 P0-1: NO frozen inheritance — without a verifiable strategy
+    # row for the new research id, frozen provenance is not_observed and
+    # drift is NOT computed against the old attempt's snapshot
+    assert rows[1]["strategy_frozen_snapshot_id"] is None
+    assert rows[1]["strategy_frozen_provenance"] == "not_observed"
+    assert rows[1]["prob_drift"] is None
     # a further job run is a no-op (no duplicate rows, no re-sampling)
     qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id=run,
                        thresholds=(Decimal("0.42"), Decimal("0.10")))
     assert c.execute("SELECT COUNT(*) n FROM quote_freshness_observations"
                      ).fetchone()["n"] == 2
 
+
+def test_r4_discovered_attempt_binds_frozen_only_via_strategy_row():
+    """Review r4 P0-1: a discovered attempt binds its OWN frozen snapshot
+    only when a strategy row created for THAT research_id verifies market
+    and identity; drift is then computed against THAT snapshot (id 2),
+    never the old attempt's (id 1)."""
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    run = "20261013T000502Z"
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (f"daily-{run}-m001", "m1", decision.isoformat()))
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="fp1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1})
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id=run)
+    # delayed re-research + ITS OWN frozen snapshot (id 2) recorded in a
+    # strategy row for the new research id
+    retry_id = f"daily-{run}-m001-t24-cdb0b5160613"
+    c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+              (retry_id, "m1", (decision + timedelta(hours=6)).isoformat()))
+    c.execute("INSERT INTO strategies(research_id, market_id, market_snapshot_id) "
+              "VALUES (?,?,2)", (retry_id, "m1"))
+    c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
+              "VALUES ('m1', ?, ?)",
+              ((decision + timedelta(hours=5)).isoformat(), json.dumps({"quotes": GOOD})))
+    qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id=run,
+                       thresholds=(Decimal("0.42"), Decimal("0.10")))
+    rows = c.execute("SELECT strategy_frozen_snapshot_id, "
+                     "strategy_frozen_provenance, prob_drift, decision_ts "
+                     "FROM quote_freshness_observations ORDER BY id").fetchall()
+    assert rows[0]["strategy_frozen_snapshot_id"] == 1     # own attempt
+    assert rows[1]["strategy_frozen_snapshot_id"] == 2     # OWN new frozen
+    assert rows[1]["strategy_frozen_provenance"] == "strategy_row_verified"
+    assert rows[1]["prob_drift"] is not None
+    assert rows[1]["decision_ts"] != rows[0]["decision_ts"]  # per-attempt ts
+
+
+def test_r4_two_finalize_attempts_own_lineage():
+    """Review r4 P0-1: production enqueues each attempt with its REAL
+    fingerprint as attempt_key and its OWN R5 frozen ids."""
+    c = make_conn(); ts = seed(c)
+    decision = ts + timedelta(hours=30)
+    run = "20261013T000502Z"
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="fp1",
+                            candidates=[cand()], decision_ts=decision,
+                            frozen_snapshot_ids={"m001": 1})
+    later = decision + timedelta(hours=6)
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="fp2",
+                            candidates=[cand()], decision_ts=later,
+                            frozen_snapshot_ids={"m001": 2})
+    rows = c.execute("SELECT attempt_key, decision_ts, "
+                     "strategy_frozen_snapshot_id FROM "
+                     "quote_freshness_observations ORDER BY id").fetchall()
+    assert [r["attempt_key"] for r in rows] == ["fp1", "fp2"]
+    assert rows[0]["strategy_frozen_snapshot_id"] == 1
+    assert rows[1]["strategy_frozen_snapshot_id"] == 2
+    assert rows[1]["decision_ts"] == later.isoformat()
+
+
+def test_r4_cap_not_bypassed_by_discovery():
+    """Review r4 P0-2: >20 candidates with complete research rows and
+    repeated sidecar jobs — non-skipped rows per run stay <= 20, and
+    skipped_budget candidates are never resurrected."""
+    c = make_conn()
+    decision = datetime(2026, 10, 13, 18, 0, tzinfo=UTC)
+    N = 25
+    for i in range(1, N + 1):
+        mk, ck = f"m{i}", f"m{i:03d}"
+        c.execute("INSERT INTO markets VALUES (?,?, 'epl')", (mk, f"e{i}"))
+        c.execute("INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
+                  "VALUES (?,?,?)", (mk, decision.isoformat(),
+                                     json.dumps({"quotes": GOOD})))
+        c.execute("INSERT INTO research_runs VALUES (?,?, 'T24', ?, '{}')",
+                  (f"daily-run1-{ck}", mk, decision.isoformat()))
+    cands = [qf.CandidateRef(candidate_key=f"m{i:03d}", market_id=f"m{i}")
+             for i in range(1, N + 1)]
+    r = qf.enqueue_observations(c, lambda: txn_of(c), run_id="run1",
+                                attempt_key="fp1", candidates=cands,
+                                decision_ts=decision, frozen_snapshot_ids={},
+                                max_samples=20)
+    assert r["enqueued"] == 20 and r["skipped_budget"] == 5
+    # repeated sidecar jobs with discovery enabled
+    for _ in range(3):
+        qf.run_observe_job(c, ContractPublic(FakeMarket("m1", GOOD)), run_id="run1")
+    total = c.execute(
+        "SELECT COUNT(*) n FROM quote_freshness_observations "
+        "WHERE run_id='run1' AND status != 'skipped_budget'").fetchone()["n"]
+    assert total <= 20  # cap holds across enqueue + discovery + retries
+    skipped = c.execute(
+        "SELECT candidate_key FROM quote_freshness_observations "
+        "WHERE run_id='run1' AND status='skipped_budget'").fetchall()
+    assert len(skipped) == 5
+    for row in skipped:  # never resurrected to pending/observed
+        cnt = c.execute(
+            "SELECT COUNT(*) n FROM quote_freshness_observations "
+            "WHERE run_id='run1' AND candidate_key=? AND status!='skipped_budget'",
+            (row["candidate_key"],)).fetchone()["n"]
+        assert cnt == 0
+
 def test_thresholds_reach_diff_metrics_in_job():
     """Review r3 fix-3: thresholds wired into the independent job."""
     c = make_conn(); ts = seed(c)
     decision = ts + timedelta(hours=30)
     run = "run1"
-    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run,
+    qf.enqueue_observations(c, lambda: txn_of(c), run_id=run, attempt_key="a1",
                             candidates=[cand()], decision_ts=decision,
                             frozen_snapshot_ids={"m001": 1})
     qf.run_observe_job(c, ContractPublic(FakeMarket("m1", DRIFTED)), run_id=run,
@@ -509,7 +616,7 @@ def test_full_e2e_chain_finalize_enqueue_observe_report_audit(tmp_path: Path):
     run = "20261013T000502Z"
     decision = datetime(2026, 10, 13, 18, 28, tzinfo=UTC)
     counters = qf.enqueue_observations(
-        c, lambda: txn_of(c), run_id=run,
+        c, lambda: txn_of(c), run_id=run, attempt_key="a1",
         candidates=[cand("m001", "m1")], decision_ts=decision,
         frozen_snapshot_ids={"m001": 1})
     assert counters["enqueued"] == 1

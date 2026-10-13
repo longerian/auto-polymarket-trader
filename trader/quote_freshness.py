@@ -220,17 +220,22 @@ def enqueue_observations(
     write_txn: Callable[[], Iterator[sqlite3.Connection]],
     *,
     run_id: str,
+    attempt_key: str,
     candidates: list[CandidateRef],
     decision_ts: datetime,
     frozen_snapshot_ids: dict[str, int],
     max_samples: int = DEFAULT_MAX_SAMPLES,
 ) -> dict[str, int]:
+    """attempt_key is the REAL attempt lineage id (production:
+    _t24_input_fingerprint). Same attempt crash/retry is idempotent;
+    different attempts are separate rows with their OWN frozen ids."""
     """Production finalize hook: SELECT + ENQUEUE in one short write
     transaction. NO network, NO HTTP — finalize latency unchanged."""
     existing = {
         r["candidate_key"] for r in read_conn.execute(
-            "SELECT candidate_key FROM quote_freshness_observations WHERE run_id=?",
-            (run_id,))}
+            "SELECT candidate_key FROM quote_freshness_observations "
+            "WHERE run_id=? AND attempt_key=?",
+            (run_id, attempt_key))}
     todo = [c for c in candidates if c.candidate_key not in existing]
     counters = {"enqueued": 0, "skipped_existing": len(candidates) - len(todo),
                 "skipped_budget": 0}
@@ -261,7 +266,7 @@ def enqueue_observations(
                     latest_snapshot_age_h, kickoff, status)
                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                    ON CONFLICT(run_id, candidate_key, attempt_key) DO NOTHING""",
-                (run_id, c.candidate_key, decision_ts.isoformat(), c.market_id,
+                (run_id, c.candidate_key, attempt_key, c.market_id,
                  "T24", decision_ts.isoformat(), rid, rid_status, "not_observed",
                  frozen_id,
                  "r5_frozen_context" if frozen_id is not None else "not_observed",
@@ -279,7 +284,7 @@ def enqueue_observations(
                     kickoff, status, failed_reason)
                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                    ON CONFLICT(run_id, candidate_key, attempt_key) DO NOTHING""",
-                (run_id, c.candidate_key, decision_ts.isoformat(), c.market_id,
+                (run_id, c.candidate_key, attempt_key, c.market_id,
                  "T24", decision_ts.isoformat(), None, "not_resolved_skipped",
                  "not_observed",
                  frozen_snapshot_ids.get(c.candidate_key),
@@ -343,6 +348,7 @@ def run_observe_job(
     *,
     run_id: str | None = None,
     thresholds: tuple[Decimal, Decimal] | None = None,
+    max_samples: int = DEFAULT_MAX_SAMPLES,
     budget_s: float = DEFAULT_BUDGET_S,
     wall_clock: Callable[[], datetime] = now_utc,
     monotonic: Callable[[], float] = _time.monotonic,
@@ -368,40 +374,59 @@ def run_observe_job(
                 conn.commit()
     pendings = conn.execute(
         f"SELECT * FROM quote_freshness_observations {where}", params).fetchall()
-    # Review r3 fix-5: late re-research (delayed retry is exactly the stale
-    # scenario this project targets) creates NEW research attempts after our
-    # row went terminal — enqueue fresh pending rows for unobserved attempts.
-    seen_attempts = set()
+    # Review r4: late re-research discovery. Rules (P0-1/P0-2):
+    # - NEVER inherit an old attempt's frozen snapshot. A discovered attempt
+    #   binds a frozen id ONLY when verifiable from a strategy row created
+    #   for THAT research_id (market verified); otherwise not_observed.
+    # - skipped_budget candidates can NEVER be resurrected here (cap holds).
+    # - per-run sample quota enforced; one observation per research_id.
+    skipped = {
+        (r["run_id"], r["candidate_key"]) for r in conn.execute(
+            "SELECT run_id, candidate_key FROM quote_freshness_observations "
+            "WHERE status='skipped_budget'"
+            + (" AND run_id=?" if run_id else ""), params).fetchall()}
+    seen_rids: dict[tuple, set] = {}
     for o in conn.execute(
-            f"SELECT run_id, candidate_key, attempt_key, research_id FROM "
-            f"quote_freshness_observations {('WHERE run_id=?' if run_id else '')}",
-            params).fetchall():
-        seen_attempts.add((o["run_id"], o["candidate_key"], o["attempt_key"]))
-        if o["research_id"]:
-            # a bound research id is already recorded under SOME attempt row
-            seen_attempts.add((o["run_id"], o["candidate_key"], o["research_id"]))
+            "SELECT run_id, candidate_key, research_id FROM "
+            "quote_freshness_observations WHERE research_id IS NOT NULL"
+            + (" AND run_id=?" if run_id else ""), params).fetchall():
+        seen_rids.setdefault((o["run_id"], o["candidate_key"]), set()).add(
+            o["research_id"])
+    quota_used = conn.execute(
+        "SELECT COUNT(*) n FROM quote_freshness_observations "
+        "WHERE status != 'skipped_budget'"
+        + (" AND run_id=?" if run_id else ""), params).fetchone()["n"]
+    quota_left = max(0, max_samples - quota_used)
     for o in conn.execute(
-            "SELECT DISTINCT run_id, candidate_key, market_id, decision_ts FROM "
+            "SELECT DISTINCT run_id, candidate_key, market_id FROM "
             "quote_freshness_observations"
             + (" WHERE run_id=?" if run_id else ""), params).fetchall():
-        # all attempts of the same run/candidate share the SAME R5 frozen
-        # snapshot — inherit it so drift metrics have their baseline
-        frozen_row = conn.execute(
-            "SELECT strategy_frozen_snapshot_id FROM "
-            "quote_freshness_observations WHERE run_id=? AND candidate_key=? "
-            "AND strategy_frozen_snapshot_id IS NOT NULL LIMIT 1",
-            (o["run_id"], o["candidate_key"])).fetchone()
-        shared_frozen = frozen_row["strategy_frozen_snapshot_id"] if frozen_row else None
+        if (o["run_id"], o["candidate_key"]) in skipped:
+            continue  # budget-capped candidate: discovery must not bypass
         prefix = f"daily-{o['run_id']}-{o['candidate_key']}"
         for r in conn.execute(
-                "SELECT id FROM research_runs WHERE id LIKE ? AND market_id=?",
+                "SELECT id, created_at FROM research_runs WHERE id LIKE ? "
+                "AND market_id=?",
                 (prefix + "%", o["market_id"])).fetchall():
             rid = r["id"]
             remainder = rid[len(prefix):]
             if not (remainder == "" or remainder.startswith("-t24-")):
-                continue  # other phases / longer keys excluded
-            if (o["run_id"], o["candidate_key"], rid) in seen_attempts:
                 continue
+            if rid in seen_rids.get((o["run_id"], o["candidate_key"]), set()):
+                continue  # already observed under some attempt row
+            if quota_left <= 0:
+                break
+            # verifiable frozen binding ONLY via a strategy row for THIS
+            # research id (market verified)
+            ver = conn.execute(
+                "SELECT s.market_snapshot_id, s.market_id FROM strategies s "
+                "WHERE s.research_id=? LIMIT 1", (rid,)).fetchone()
+            if ver is not None and ver["market_id"] == o["market_id"]                     and ver["market_snapshot_id"] is not None:
+                frozen_id = ver["market_snapshot_id"]
+                frozen_prov = "strategy_row_verified"
+            else:
+                frozen_id = None
+                frozen_prov = "not_observed"
             conn.execute(
                 """INSERT INTO quote_freshness_observations
                    (run_id, candidate_key, attempt_key, market_id, phase,
@@ -412,11 +437,10 @@ def run_observe_job(
                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
                    ON CONFLICT(run_id, candidate_key, attempt_key) DO NOTHING""",
                 (o["run_id"], o["candidate_key"], rid, o["market_id"],
-                 "T24", o["decision_ts"], rid, "bound",
-                 "not_observed", shared_frozen,
-                 "r5_frozen_context" if shared_frozen is not None else "not_observed",
-                 "pending"))
+                 "T24", r["created_at"], rid, "bound",
+                 "not_observed", frozen_id, frozen_prov, "pending"))
             conn.commit()
+            quota_left -= 1
     pendings = conn.execute(
         f"SELECT * FROM quote_freshness_observations {where}", params).fetchall()
     counters = {"observed": 0, "failed": 0, "budget_exhausted": 0,
