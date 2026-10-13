@@ -1,6 +1,6 @@
 # PR-B 正式分析 v2.1：提高筛选门槛的增量价值（2026-10-13，按两轮审核整改）
 
-工件（同 commit）：`scripts/prb_analysis.py` + `docs/reviews/prb-analysis.json` + `tests/test_prb_quote_validation.py`（14 项测试）。输入摘要：db sha256 `93b721ca…4db21a`；复现：`python scripts/prb_analysis.py --db <trader.db> --out prb-analysis.json`。
+工件（同 commit）：`scripts/prb_analysis.py` + `docs/reviews/prb-analysis.json` + `tests/test_prb_quote_validation.py`（14 项测试）。输入摘要：db sha256 `ae86483a…191ca1`；复现：`python scripts/prb_analysis.py --db <trader.db> --out prb-analysis.json`。
 
 ## 整改对照（P0-A / P0-B / P1）
 

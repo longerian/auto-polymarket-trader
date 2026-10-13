@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-13T18:58:33.742682",
+ "generated": "2026-10-13T19:14:33.827350",
  "db": "/home/longerian/Documents/auto-polymarket-trader/data/trader.db",
  "input_digest": {
-  "db_sha256": "6e30e4b0f35e39cd34f156342f7576e39c74df563b0c5df6d4f07c2898ba19bc",
-  "db_consistency_snapshot": {
+  "db_sha256": "ae86483a9a19cc3cadcc0693fb8a9065c0b4004443d7a89a0b7fd27ba9191ca1",
+  "db_state_fingerprint": {
    "strategies": {
     "rows": 1122,
     "max_rowid": 1122
@@ -25,7 +25,7 @@
     "max_rowid": 861
    }
   },
-  "consistency_note": "counts+max_rowid captured at read time; the live production db may receive writes (daily automation) after this digest — re-run reproduces only against the same db state",
+  "fingerprint_note": "STATE FINGERPRINT, not an atomic consistency snapshot: counts+max_rowid captured at read time without a transaction lock; the live production db may receive writes (daily automation) concurrently or after this digest — re-run reproduces only against the same db state",
   "repro": "python scripts/prb_analysis.py --db /home/longerian/Documents/auto-polymarket-trader/data/trader.db --out prb-analysis.json"
  },
  "P0a_mapping_verification": {
@@ -95,7 +95,7 @@
     "baseline_only_candidate_no_row": 10,
     "market_resolved_result_row_missing": 35
    },
-   "asof_note": "universe = baseline-accepted + PIT-valid + RESOLVED + mapping-verified; differs from Stage-1 result-table pairing (111/46) which counts strategy_results rows including not-yet-resolved and uses its own as-of",
+   "asof_note": "universe = baseline-accepted + PIT-valid + RESOLVED + mapping-verified; differs from Stage-1 result-table pairing (111/46), which counts strategy_results rows including rows whose market results have not yet been synced into that table (market_resolved_result_row_missing) and uses its own as-of",
    "roi": {
     "n": 146,
     "roi": "0.02161522744381116249059038606",
@@ -136,7 +136,7 @@
     "market_resolved_result_row_missing": 67,
     "baseline_only_candidate_no_row": 2
    },
-   "asof_note": "universe = baseline-accepted + PIT-valid + RESOLVED + mapping-verified; differs from Stage-1 result-table pairing (111/46) which counts strategy_results rows including not-yet-resolved and uses its own as-of",
+   "asof_note": "universe = baseline-accepted + PIT-valid + RESOLVED + mapping-verified; differs from Stage-1 result-table pairing (111/46), which counts strategy_results rows including rows whose market results have not yet been synced into that table (market_resolved_result_row_missing) and uses its own as-of",
    "roi": {
     "n": 113,
     "roi": "0.1690209449585971748660496834",

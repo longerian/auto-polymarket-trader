@@ -300,11 +300,13 @@ def main() -> int:
         c, mx = conn.execute(f"SELECT COUNT(*), COALESCE(MAX(rowid),0) FROM {t}").fetchone()
         snap[t] = {"rows": c, "max_rowid": mx}
     out["input_digest"] = {"db_sha256": hsh.hexdigest(),
-                           "db_consistency_snapshot": snap,
-                           "consistency_note": ("counts+max_rowid captured at read time; the live "
-                                                "production db may receive writes (daily automation) "
-                                                "after this digest — re-run reproduces only against "
-                                                "the same db state"),
+                           "db_state_fingerprint": snap,
+                           "fingerprint_note": ("STATE FINGERPRINT, not an atomic consistency "
+                                                "snapshot: counts+max_rowid captured at read time "
+                                                "without a transaction lock; the live production db "
+                                                "may receive writes (daily automation) concurrently "
+                                                "or after this digest — re-run reproduces only "
+                                                "against the same db state"),
                            "repro": f"python scripts/prb_analysis.py --db {args.db} --out prb-analysis.json"}
     out["P0a_mapping_verification"] = {
         **{k: v for k, v in mv.items() if k != "unverified"},
@@ -342,8 +344,10 @@ def main() -> int:
             Decimal(fwd["delta_total_point"]) if fwd["delta_total_point"] else Decimal(0))
         fwd["pair_reconciliation"] = dict(rec)
         fwd["asof_note"] = ("universe = baseline-accepted + PIT-valid + RESOLVED + mapping-verified; "
-                            "differs from Stage-1 result-table pairing (111/46) which counts "
-                            "strategy_results rows including not-yet-resolved and uses its own as-of")
+                            "differs from Stage-1 result-table pairing (111/46), which counts "
+                            "strategy_results rows including rows whose market results have not "
+                            "yet been synced into that table (market_resolved_result_row_missing) "
+                            "and uses its own as-of")
         fwd["roi"] = roi(sub, accepted_obs)
         fwd["roi_fee_1pct"] = roi(sub, accepted_obs, fee=FEE)
         fwd["roi_fill_at_ask"] = roi(sub, accepted_obs, use_ask=True)
