@@ -28,6 +28,7 @@ from pathlib import Path
 
 from trader.paired_evaluator import (
     PairRow,
+    WRITER_CONFLICT,
     WRITER_NET_PER_SHARE,
     WRITER_PAYOUT_PER_SHARE,
     WRITER_UNKNOWN,
@@ -105,6 +106,15 @@ def test_writer_inference_from_payload_provenance() -> None:
     assert infer_writer_semantics(None) == WRITER_UNKNOWN
     assert infer_writer_semantics("not-json") == WRITER_UNKNOWN
     assert infer_writer_semantics("{}") == WRITER_UNKNOWN
+    # malformed JSON that parses to non-dict must not raise
+    assert infer_writer_semantics("[]") == WRITER_UNKNOWN
+    assert infer_writer_semantics("null") == WRITER_UNKNOWN
+    assert infer_writer_semantics('"text"') == WRITER_UNKNOWN
+    assert infer_writer_semantics("123") == WRITER_UNKNOWN
+    # conflicting provenance: both flags -> conflict, never guess a writer
+    assert infer_writer_semantics(
+        '{"paper_trading": true, "not_cash_pnl": true}'
+    ) == WRITER_CONFLICT
 
 
 def test_payout_writer_rows_are_recomputed_to_net() -> None:
@@ -120,12 +130,20 @@ def test_payout_writer_rows_are_recomputed_to_net() -> None:
         as_recorded=Decimal("0"), semantics=WRITER_PAYOUT_PER_SHARE,
     )
     assert r == Decimal("-0.94")
-    # missing limit_price -> keep as-recorded (no fabrication)
+    # missing limit_price -> None: the raw 1.0 may be a payout figure and
+    # must NOT leak into net statistics (fail closed, no fabrication)
     r = normalized_net_return(
         hit=1, limit_price=None,
         as_recorded=Decimal("1.0"), semantics=WRITER_PAYOUT_PER_SHARE,
     )
-    assert r == Decimal("1.0")
+    assert r is None
+    # invalid limit prices -> None (non-finite, out of range)
+    for bad in ("NaN", "0", "1", "1.5", "-0.1"):
+        r = normalized_net_return(
+            hit=1, limit_price=Decimal(bad) if bad != "NaN" else Decimal("NaN"),
+            as_recorded=Decimal("1.0"), semantics=WRITER_PAYOUT_PER_SHARE,
+        )
+        assert r is None, bad
 
 
 def test_net_writer_rows_pass_through_unchanged() -> None:
@@ -137,12 +155,15 @@ def test_net_writer_rows_pass_through_unchanged() -> None:
         assert r == Decimal(recorded)
 
 
-def test_unknown_semantics_keeps_as_recorded() -> None:
-    r = normalized_net_return(
-        hit=1, limit_price=Decimal("0.5"),
-        as_recorded=Decimal("0.5"), semantics=WRITER_UNKNOWN,
-    )
-    assert r == Decimal("0.5")
+def test_unknown_and_conflict_semantics_fail_closed() -> None:
+    # unknown provenance: as-recorded value may be payout (1/0) — must be
+    # excluded from net statistics entirely
+    for sem in (WRITER_UNKNOWN, WRITER_CONFLICT):
+        r = normalized_net_return(
+            hit=1, limit_price=Decimal("0.5"),
+            as_recorded=Decimal("1.0"), semantics=sem,
+        )
+        assert r is None, sem
 
 
 # ── Integration: 49/20/42 producer-split regression on a fixture DB ─────
@@ -215,12 +236,12 @@ def _build_caliber_db(tmp_path: Path) -> Path:
                 "'2026-09-12T00:00:00Z')" % mid,
                 (sid, '{"limit_price": "%s", "risk_budget_multiplier": "1"}' % lp),
             )
-            conn.execute(
+            sql = (
                 "INSERT INTO strategy_results VALUES "
-                "(?,'m%d','2026-09-13T00:00:00Z','home',?,?,'paper_settled',"
-                "'1','0.85','0',NULL,NULL,?)",
-                (sid, hit, b_ret, b_result_payload),
+                "(?,'m{0}','2026-09-13T00:00:00Z','home',?,?,'{1}',"
+                "'1','0.85','0',NULL,NULL,?)".format(mid, status)
             )
+            conn.execute(sql, (sid, hit, b_ret, b_result_payload))
             # shadow row: always settlement.py net writer, not_executed
             sid += 1
             s_ret = str(Decimal("1") - Decimal(lp)) if hit else "-" + lp
@@ -262,6 +283,23 @@ def test_49_20_42_mixed_writer_cohorts_are_comparable(tmp_path: Path) -> None:
         by_sem.setdefault(r.baseline_writer_semantics, []).append(r)
     assert len(by_sem[WRITER_PAYOUT_PER_SHARE]) == 16
     assert len(by_sem[WRITER_NET_PER_SHARE]) == 21  # 7 + 14
+
+    # Producer x status matrix matches the declared 16/7/14 cohorts:
+    # 16 payout-writer/paper_settled + 7 net-writer/paper_settled
+    # + 14 net-writer/not_executed (execution_status is NOT the writer
+    # discriminator; this asserts the fixture really mirrors production).
+    matrix = {}
+    for r in rows:
+        matrix[(r.baseline_writer_semantics, r.baseline_execution_status)] = (
+            matrix.get(
+                (r.baseline_writer_semantics, r.baseline_execution_status), 0
+            ) + 1
+        )
+    assert matrix == {
+        (WRITER_PAYOUT_PER_SHARE, "paper_settled"): 16,
+        (WRITER_NET_PER_SHARE, "paper_settled"): 7,
+        (WRITER_NET_PER_SHARE, "not_executed"): 14,
+    }
 
     # Raw as-recorded sums reproduce the mixed-writer artifact:
     #   payout cohort:      9 wins  -> 9*1.0                =  9.00

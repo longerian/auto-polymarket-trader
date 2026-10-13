@@ -410,7 +410,7 @@ def _build_large_test_db(tmp_path: Path) -> Path:
                decision_hit, decision_return_per_share, execution_status, realized_pnl, executed_cost, payload_json)
                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (baseline_id, market_id, "2026-08-02T00:00:00Z", "home",
-             baseline_hit, baseline_return, baseline_exec, baseline_pnl, baseline_cost, "{}"),
+             baseline_hit, baseline_return, baseline_exec, baseline_pnl, baseline_cost, '{"not_cash_pnl": true}'),
         )
         # Shadow result
         conn.execute(
@@ -418,7 +418,7 @@ def _build_large_test_db(tmp_path: Path) -> Path:
                decision_hit, decision_return_per_share, execution_status, realized_pnl, payload_json)
                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (shadow_id, market_id, "2026-08-02T00:00:00Z", "home",
-             shadow_hit, shadow_return, shadow_exec, None, "{}"),
+             shadow_hit, shadow_return, shadow_exec, None, '{"not_cash_pnl": true}'),
         )
 
     # Insert 35 paired rows - all T24, all same league for simplicity

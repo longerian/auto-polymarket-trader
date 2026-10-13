@@ -97,6 +97,7 @@ class PairRow:
 WRITER_PAYOUT_PER_SHARE = "payout_per_share"  # scripts/paper_settle.py writer
 WRITER_NET_PER_SHARE = "net_per_share"      # trader/settlement.py writer
 WRITER_UNKNOWN = "unknown"
+WRITER_CONFLICT = "conflict"                # both provenance flags present
 
 
 def infer_writer_semantics(result_payload_json: str | None) -> str:
@@ -114,9 +115,16 @@ def infer_writer_semantics(result_payload_json: str | None) -> str:
         payload = json.loads(result_payload_json)
     except (TypeError, ValueError):
         return WRITER_UNKNOWN
-    if payload.get("paper_trading") in (1, True):
+    if not isinstance(payload, dict):
+        return WRITER_UNKNOWN  # '[]' / 'null' / '"text"' etc.
+    has_paper = payload.get("paper_trading") in (1, True)
+    has_net = payload.get("not_cash_pnl") in (1, True)
+    if has_paper and has_net:
+        # Conflicting provenance: refuse to guess a writer (fail closed).
+        return WRITER_CONFLICT
+    if has_paper:
         return WRITER_PAYOUT_PER_SHARE
-    if payload.get("not_cash_pnl") in (1, True):
+    if has_net:
         return WRITER_NET_PER_SHARE
     return WRITER_UNKNOWN
 
@@ -131,15 +139,29 @@ def normalized_net_return(
     """Read-only normalization to net per share (win=1-lp / loss=-lp).
 
     Historical raw rows are never rewritten. payout-per-share rows are
-    recomputed from the strategy payload limit_price; net rows pass through;
-    unknown-provenance rows keep the as-recorded value and remain visible via
-    their semantics label so callers can surface residual uncertainty.
+    recomputed from the strategy payload limit_price; net rows pass through.
+    Rows with unknown/conflicting provenance, a missing limit_price, or an
+    invalid limit_price return None: the as-recorded value may itself be a
+    payout figure, and silently mixing it into net statistics would recreate
+    the mixed-writer artifact. Callers must treat None pairs as invalid for
+    net statistics and surface them as an evidence gap (fail closed).
     """
     if semantics == WRITER_NET_PER_SHARE:
         return as_recorded
-    if semantics == WRITER_PAYOUT_PER_SHARE and limit_price is not None:
+    if semantics == WRITER_PAYOUT_PER_SHARE:
+        if limit_price is None:
+            return None  # cannot rebuild net without the assumed limit price
+        if (
+            not limit_price.is_finite()
+            or limit_price <= 0
+            or limit_price >= 1
+        ):
+            return None  # invalid/NaN/out-of-range price
         return (Decimal("1") - limit_price) if hit == 1 else (-limit_price)
-    return as_recorded
+    # unknown semantics or conflicting provenance: the as-recorded value may
+    # be payout (1/0) — mixing it into net statistics would recreate the very
+    # artifact this module fixes. Fail closed: exclude from net statistics.
+    return None
 
 
 @dataclass(frozen=True)
@@ -164,6 +186,16 @@ class GroupMetrics:
     delta_max_drawdown: float
     coverage_rate: float | None  # None = unavailable (no authoritative recommendation source)
     no_trade_rate: float | None  # None = unavailable
+    # Return-caliber validity (issue #389 fail-closed): net statistics are
+    # computed ONLY over pairs whose both sides have a valid normalized net
+    # return. Invalid pairs (unknown/conflicting provenance, missing or
+    # invalid limit_price) are excluded from every statistic and from the
+    # sample denominator, and are surfaced here for evidence gaps.
+    caliber_total: int = 0
+    caliber_valid: int = 0
+    caliber_invalid: int = 0
+    caliber_invalid_reasons: tuple[str, ...] = ()  # e.g. ("unknown_semantics:3",)
+    caliber_coverage: float | None = None  # valid/total, None when no rows
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -715,25 +747,77 @@ def compute_group_metrics(rows: list[PairRow]) -> GroupMetrics | None:
     if not rows:
         return None
 
+    # Return-caliber fail-closed split (issue #389): a pair is valid for net
+    # statistics only if BOTH sides have a non-None normalized net return.
+    # Invalid pairs are excluded from every statistic and the denominator —
+    # never silently substituted with their as-recorded (possibly payout)
+    # values, which would recreate the mixed-writer artifact.
+    valid_rows: list[PairRow] = []
+    invalid_reasons: dict[str, int] = {}
+    for r in rows:
+        if (
+            r.baseline_decision_return_normalized is not None
+            and r.shadow_decision_return_normalized is not None
+        ):
+            valid_rows.append(r)
+            continue
+        if r.baseline_writer_semantics == WRITER_CONFLICT or (
+            r.shadow_writer_semantics == WRITER_CONFLICT
+        ):
+            key = "conflict_provenance"
+        elif r.baseline_writer_semantics == WRITER_UNKNOWN or (
+            r.shadow_writer_semantics == WRITER_UNKNOWN
+        ):
+            key = "unknown_semantics"
+        else:
+            key = "missing_or_invalid_limit_price"
+        invalid_reasons[key] = invalid_reasons.get(key, 0) + 1
+
+    caliber_total = len(rows)
+    caliber_valid = len(valid_rows)
+    if not valid_rows:
+        # No comparable pairs at all: report the invalid cohort without
+        # fabricating statistics (n=0 denominators would divide by zero).
+        return GroupMetrics(
+            sample_count=0,
+            baseline_hit_rate=0.0,
+            shadow_hit_rate=0.0,
+            delta_hit_rate=0.0,
+            baseline_cumulative_return=0.0,
+            shadow_cumulative_return=0.0,
+            delta_cumulative_return=0.0,
+            baseline_mean_return=0.0,
+            shadow_mean_return=0.0,
+            delta_mean_return=0.0,
+            baseline_median_return=None,
+            shadow_median_return=None,
+            delta_median_return=None,
+            baseline_max_drawdown=0.0,
+            shadow_max_drawdown=0.0,
+            delta_max_drawdown=0.0,
+            caliber_total=caliber_total,
+            caliber_valid=0,
+            caliber_invalid=caliber_total,
+            caliber_invalid_reasons=tuple(
+                f"{k}:{v}" for k, v in sorted(invalid_reasons.items())
+            ),
+            caliber_coverage=0.0,
+            coverage_rate=None,
+            no_trade_rate=None,
+        )
+
+    rows = valid_rows
     n = len(rows)
     baseline_hits = sum(r.baseline_decision_hit for r in rows)
     shadow_hits = sum(r.shadow_decision_hit for r in rows)
     baseline_hit_rate = baseline_hits / n
     shadow_hit_rate = shadow_hits / n
 
-    # Caliber normalization (issue #389): compute on NET per-share returns.
-    # Falls back to the raw value when a row predates provenance payloads.
     baseline_returns = [
-        r.baseline_decision_return_normalized
-        if r.baseline_decision_return_normalized is not None
-        else r.baseline_decision_return
-        for r in rows
+        r.baseline_decision_return_normalized for r in rows
     ]
     shadow_returns = [
-        r.shadow_decision_return_normalized
-        if r.shadow_decision_return_normalized is not None
-        else r.shadow_decision_return
-        for r in rows
+        r.shadow_decision_return_normalized for r in rows
     ]
 
     baseline_cum = float(sum(baseline_returns))
@@ -782,6 +866,13 @@ def compute_group_metrics(rows: list[PairRow]) -> GroupMetrics | None:
         baseline_max_drawdown=baseline_dd,
         shadow_max_drawdown=shadow_dd,
         delta_max_drawdown=shadow_dd - baseline_dd,
+        caliber_total=caliber_total,
+        caliber_valid=caliber_valid,
+        caliber_invalid=caliber_total - caliber_valid,
+        caliber_invalid_reasons=tuple(
+            f"{k}:{v}" for k, v in sorted(invalid_reasons.items())
+        ),
+        caliber_coverage=(caliber_valid / caliber_total) if caliber_total else None,
         coverage_rate=coverage_rate,
         no_trade_rate=no_trade_rate,
     )
@@ -961,6 +1052,17 @@ def evaluate_paired(
     # Report any missing research_runs (silently dropped by INNER JOIN)
     for missing in missing_research:
         evidence_gaps.append(f"research_lineage_missing: {missing}")
+    # Return-caliber completeness (issue #389 fail-closed): any invalid pair
+    # must be visible to gate consumers — the caliber check in the paired
+    # promotion gate HOLDs on incomplete caliber.
+    if overall.caliber_invalid > 0:
+        evidence_gaps.append(
+            "return_caliber_incomplete: "
+            f"{overall.caliber_invalid}/{overall.caliber_total} "
+            "pairs excluded from net statistics ("
+            + ", ".join(overall.caliber_invalid_reasons)
+            + ")"
+        )
 
     return PairedEvaluationResult(
         strategy_key=strategy_key,

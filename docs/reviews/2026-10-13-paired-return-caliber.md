@@ -55,3 +55,20 @@ cp data/trader.db /tmp/trader-caliber-eval.db
 # 副本中将 1.2.0/1.3.0 lifecycle 临时置 shadow（生产库不接触）
 # 运行 docs/reviews/2026-10-13-paired-return-caliber-before-after.json 中 repro 命令
 ```
+
+
+## 2b. 复审整改（2026-10-13 15:20，P0-1/P0-2/P1-1/P1-2 全项）
+
+- **P0-1 fail-closed**：`normalized_net_return` 对 unknown/conflict provenance、缺失或非法（NaN/越界）limit_price 一律返回 **None**；`compute_group_metrics` 只用双侧均有效的 pair 计算统计，**无效 pair 从所有统计与分母中剔除**（绝不静默回填原值）；`GroupMetrics` 新增 `caliber_total/valid/invalid/invalid_reasons/coverage`；`evaluate_paired` 在口径不完整时写 `return_caliber_incomplete` evidence gap。
+- **P0-2 gate 防误判**：`paired_promotion_gate` 新增硬检查 **`return_caliber_complete`**（任何无效 pair → HOLD）。生产库 dry-run（副本）：
+  - V1.2：n=111，valid=111，invalid=0，coverage=1.0；`cumulative_non_regression` 旧(raw)=False → 新(normalized)=True；gate outcome=HOLD（因缺 eval evidence，与口径无关）
+  - V1.3：n=46，valid=46，同上
+  - **注入验证**：抹去 1 行 provenance → valid=110/111（reasons=`unknown_semantics:1`，coverage=0.991，分母=110），`return_caliber_complete=False` → **HOLD**（blocking reasons 含 `return_caliber_complete`）
+- **P1-1**：非 dict JSON（`[]`/`null`/`"text"`/`123`）→ unknown 不抛异常；双 provenance 同真 → `conflict`（不猜 writer），全部 fail-closed 剔除并有测试覆盖。
+- **P1-2**：fixture 的 baseline `execution_status` 改为按 cohort 矩阵写入（16 paper_settled/payout + 7 paper_settled/net + 14 not_executed/net），并逐组断言 producer×status counts。
+- 归一化分母（生产库）：V1.2 total/valid/unknown/missing_price/conflict = 111/111/0/0/0；V1.3 = 46/46/0/0/0。历史行全部有 provenance，口径完整。
+- 测试：套件 **64 passed**（含新增 malformed/conflict/fail-closed/注入用例）。
+
+## 复现（gate dry-run）
+
+见 `docs/reviews/2026-10-13-paired-return-caliber-before-after.json` 的 `gate_dry_run` 节。

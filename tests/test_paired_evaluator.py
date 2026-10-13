@@ -223,7 +223,7 @@ def _build_test_db(tmp_path: Path) -> Path:
                decision_hit, decision_return_per_share, execution_status, realized_pnl, executed_cost, payload_json)
                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (baseline_id, market_id, "2026-08-02T00:00:00Z", "home",
-             baseline_hit, baseline_return, baseline_exec, baseline_pnl, baseline_cost, "{}"),
+             baseline_hit, baseline_return, baseline_exec, baseline_pnl, baseline_cost, '{"not_cash_pnl": true}'),
         )
         # Shadow result
         conn.execute(
@@ -231,7 +231,7 @@ def _build_test_db(tmp_path: Path) -> Path:
                decision_hit, decision_return_per_share, execution_status, realized_pnl, payload_json)
                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (shadow_id, market_id, "2026-08-02T00:00:00Z", "home",
-             shadow_hit, shadow_return, shadow_exec, None, "{}"),
+             shadow_hit, shadow_return, shadow_exec, None, '{"not_cash_pnl": true}'),
         )
 
     # Insert 10 paired rows — all T24, all same league
@@ -331,7 +331,7 @@ def _build_test_db(tmp_path: Path) -> Path:
            decision_hit, decision_return_per_share, execution_status, realized_pnl, executed_cost, payload_json)
            VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         ("strat-unpaired-b", "market_unpaired_b", "2026-08-02T00:00:00Z",
-         "home", 1, "0.50", "not_executed", None, None, "{}"),
+         "home", 1, "0.50", "not_executed", None, None, '{"not_cash_pnl": true}'),
     )
 
     conn.commit()
@@ -440,6 +440,10 @@ def test_group_metrics_computation_basic() -> None:
             baseline_decision_hit=1, shadow_decision_hit=1,
             baseline_decision_return=Decimal("0.50"),
             shadow_decision_return=Decimal("0.55"),
+            baseline_writer_semantics="net_per_share",
+            shadow_writer_semantics="net_per_share",
+            baseline_decision_return_normalized=Decimal("0.50"),
+            shadow_decision_return_normalized=Decimal("0.55"),
             baseline_execution_status="not_executed",
             shadow_execution_status="not_executed",
             baseline_realized_pnl=None,
@@ -456,6 +460,10 @@ def test_group_metrics_computation_basic() -> None:
             baseline_decision_hit=0, shadow_decision_hit=1,
             baseline_decision_return=Decimal("-0.50"),
             shadow_decision_return=Decimal("0.45"),
+            baseline_writer_semantics="net_per_share",
+            shadow_writer_semantics="net_per_share",
+            baseline_decision_return_normalized=Decimal("-0.50"),
+            shadow_decision_return_normalized=Decimal("0.45"),
             baseline_execution_status="executed",
             shadow_execution_status="not_executed",
             baseline_realized_pnl=Decimal("10"),
@@ -822,7 +830,7 @@ def _build_large_test_db(tmp_path: Path) -> Path:
                decision_hit, decision_return_per_share, execution_status, realized_pnl, executed_cost, payload_json)
                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (baseline_id, market_id, "2026-08-02T00:00:00Z", "home",
-             baseline_hit, baseline_return, baseline_exec, baseline_pnl, baseline_cost, "{}"),
+             baseline_hit, baseline_return, baseline_exec, baseline_pnl, baseline_cost, '{"not_cash_pnl": true}'),
         )
         # Shadow result
         conn.execute(
@@ -830,7 +838,7 @@ def _build_large_test_db(tmp_path: Path) -> Path:
                decision_hit, decision_return_per_share, execution_status, realized_pnl, payload_json)
                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (shadow_id, market_id, "2026-08-02T00:00:00Z", "home",
-             shadow_hit, shadow_return, shadow_exec, None, "{}"),
+             shadow_hit, shadow_return, shadow_exec, None, '{"not_cash_pnl": true}'),
         )
 
     # Insert 35 paired rows - all T24, all same league for simplicity
@@ -1043,7 +1051,7 @@ def test_snapshot_mismatch_counted_as_unpaired(tmp_path: Path) -> None:
            decision_hit, decision_return_per_share, execution_status, realized_pnl, executed_cost, payload_json)
            VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         ("strat-snap-b", "market_snap_mismatch", "2026-08-02T00:00:00Z",
-         "home", 1, "0.50", "not_executed", None, None, "{}"),
+         "home", 1, "0.50", "not_executed", None, None, '{"not_cash_pnl": true}'),
     )
 
     # Shadow strategy with DIFFERENT snapshot (888) — same market/phase/research
@@ -1069,7 +1077,7 @@ def test_snapshot_mismatch_counted_as_unpaired(tmp_path: Path) -> None:
            decision_hit, decision_return_per_share, execution_status, realized_pnl, payload_json)
            VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         ("strat-snap-s", "market_snap_mismatch", "2026-08-02T00:00:00Z",
-         "home", 0, "-0.50", "not_executed", None, "{}"),
+         "home", 0, "-0.50", "not_executed", None, '{"not_cash_pnl": true}'),
     )
 
     conn.commit()
