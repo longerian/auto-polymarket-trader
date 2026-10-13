@@ -15,7 +15,11 @@ routing. It owns a completely isolated V3-only SQLite store:
 - reachable as a repository only through ``CandidateStore.repository()``,
   ``CandidateStore.job_repository()``,
   ``CandidateStore.acceptance_repository()``,
-  ``CandidateStore.sidecar_repository()``, and
+  ``CandidateStore.sidecar_repository()``,
+  ``CandidateStore.child_job_binding_read_repository()`` (the one
+  read-only V3-04V3d3c1 structural binding seam: untrusted snapshot
+  evidence only, never a writer, registration verdict, or exact
+  replay resolver), and
   ``CandidateStore.publication_repository(root)``: none of the repository
   classes is part of the package public API, and each constructor
   itself fails closed — an arbitrary, unvalidated, V2, mixed,
@@ -84,7 +88,11 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``SidecarSpawnProviderReconciliationObservationRecord``, and
   ``SidecarSpawnProviderReconciliationUnknownReason`` re-exported from
   the c4b3a persistence value/codec module are the package's sidecar
-  read surfaces;
+  read surfaces, and the V3-04V3d3c1 read-only structural child-job
+  binding handoff — the plain immutable untrusted
+  ``SidecarChildBindingStructuralRowSnapshot`` with its fixed redacted
+  repr plus its typed rejection/corruption/read-unavailable error
+  trio — is re-exported from the read-only binding repository module;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -132,6 +140,9 @@ from trader.persistence.errors import (
     SidecarCheckpointConflict,
     SidecarCheckpointCorruption,
     SidecarCheckpointRejection,
+    SidecarChildBindingReadCorruption,
+    SidecarChildBindingReadRejection,
+    SidecarChildBindingReadUnavailable,
     SidecarOccurrenceConflict,
     SidecarOccurrenceCorruption,
     SidecarRegistrationRejection,
@@ -171,6 +182,9 @@ from trader.persistence.schema import (
 )
 from trader.persistence.serialization import (
     transition_semantic_fingerprint,
+)
+from trader.persistence.sidecar_child_binding_read import (
+    SidecarChildBindingStructuralRowSnapshot,
 )
 from trader.persistence.sidecar_spawn_attempt_request import (
     SidecarSpawnAttemptRequest,
@@ -292,6 +306,10 @@ __all__ = [
     "SidecarCheckpointCorruption",
     "SidecarCheckpointRecord",
     "SidecarCheckpointRejection",
+    "SidecarChildBindingReadCorruption",
+    "SidecarChildBindingReadRejection",
+    "SidecarChildBindingReadUnavailable",
+    "SidecarChildBindingStructuralRowSnapshot",
     "SidecarEvidenceRef",
     "SidecarOccurrenceConflict",
     "SidecarOccurrenceCorruption",

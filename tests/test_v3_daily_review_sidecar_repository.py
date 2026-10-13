@@ -2164,10 +2164,14 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # unchanged occurrence/c4b2/c4b3a reads plus the existing
         # append_checkpoint port, V3-04V3d1 added the pure
         # prospective child-job specification projection module over
-        # the same public values with no port and no persistence, and
+        # the same public values with no port and no persistence,
         # V3-04V3d3b added the pure child-binding evidence codec
         # module over the same public values with no port and no
-        # persistence;
+        # persistence, and V3-04V3d3c1 added the read-only persisted
+        # child-binding structural read composition whose one-method
+        # port delegates to the read-only sidecar repository seam over
+        # the same public values (a read-only table-scoped seam, never
+        # a Product Control surface and never a write);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2190,6 +2194,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_spawn_terminal_inventory.py",
             "sidecar_child_job_spec.py",
             "sidecar_child_binding_evidence.py",
+            "sidecar_child_binding_structural_read.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")

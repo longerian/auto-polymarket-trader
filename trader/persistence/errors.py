@@ -521,6 +521,41 @@ class SidecarSpawnProviderReconciliationCorruption(PersistenceError):
     """
 
 
+class SidecarChildBindingReadRejection(PersistenceError):
+    """read_structural_child_job_binding_rows() cannot scope the read.
+
+    The occurrence the genuine completion derives is not registered in
+    this store, or the request argument is not usable text: no row is
+    read and nothing is created, changed, or repaired. This is a
+    request/scope failure, never a statement about present rows.
+    """
+
+
+class SidecarChildBindingReadCorruption(PersistenceError):
+    """A persisted child-job binding row set does not reconstruct.
+
+    A present set beyond the frozen structural batch bound, an
+    oversized payload BLOB, a missing or cross-wired local
+    foreign-key target, local occurrence or checkpoint identity
+    drift, or a present set that fails the strict structural
+    validation fails closed as typed fixed-text corruption; it never
+    becomes absence, ``None``, a shorter prefix, a normalization, or
+    a repair, and no value is echoed.
+    """
+
+
+class SidecarChildBindingReadUnavailable(PersistenceError):
+    """The structural child-job binding read outcome is uncertain.
+
+    A SQLite read, transaction begin/commit, or rollback failure —
+    including a rollback failure after an already-classified
+    corruption, which must never leak its prior category — is one
+    typed fixed-text read-unavailable/uncertain failure: never
+    absence, never present corruption, and no raw SQLite text or
+    exception chaining is exposed.
+    """
+
+
 class SidecarStoreError(PersistenceError):
     """A sidecar transaction's outcome is unknown; no value is returned.
 

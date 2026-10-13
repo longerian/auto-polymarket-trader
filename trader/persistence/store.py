@@ -43,6 +43,10 @@ from trader.persistence.repository import (
     _REPOSITORY_CAPABILITY,
     CandidateRepository,
 )
+from trader.persistence.sidecar_child_binding_read import (
+    _CHILD_BINDING_READ_REPOSITORY_CAPABILITY,
+    SidecarChildBindingReadRepository,
+)
 from trader.persistence.sidecar_repository import (
     _SIDECAR_REPOSITORY_CAPABILITY,
     DailyReviewSidecarRepository,
@@ -54,8 +58,9 @@ class CandidateStore:
 
     One connection, one store authority: the candidate repository, the
     narrower scheduled-job repository, the V3-03C2a agent acceptance
-    repository, the V3-04V1 daily-review sidecar repository, and the
-    V3-03C2b publication repository (constructed
+    repository, the V3-04V1 daily-review sidecar repository, the
+    V3-04V3d3c1 read-only structural child-job binding repository, and
+    the V3-03C2b publication repository (constructed
     per explicit root through ``publication_repository(root)``) share
     the same validated connection; there is no second SQLite truth.
     """
@@ -68,6 +73,7 @@ class CandidateStore:
         job_repository: JobRepository,
         acceptance_repository: AgentAcceptanceRepository,
         sidecar_repository: DailyReviewSidecarRepository,
+        child_binding_read_repository: SidecarChildBindingReadRepository,
     ) -> None:
         self.conn = conn
         self.path = path
@@ -75,6 +81,7 @@ class CandidateStore:
         self._job_repository = job_repository
         self._acceptance_repository = acceptance_repository
         self._sidecar_repository = sidecar_repository
+        self._child_binding_read_repository = child_binding_read_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
@@ -110,6 +117,9 @@ class CandidateStore:
             sidecar_repository = DailyReviewSidecarRepository(
                 conn, _SIDECAR_REPOSITORY_CAPABILITY
             )
+            child_binding_read_repository = SidecarChildBindingReadRepository(
+                conn, _CHILD_BINDING_READ_REPOSITORY_CAPABILITY
+            )
         except BaseException:
             conn.close()
             raise
@@ -120,6 +130,7 @@ class CandidateStore:
             job_repository,
             acceptance_repository,
             sidecar_repository,
+            child_binding_read_repository,
         )
 
     def repository(self) -> CandidateRepository:
@@ -141,6 +152,19 @@ class CandidateStore:
         facts and never a second SQLite truth.
         """
         return self._sidecar_repository
+
+    def child_job_binding_read_repository(
+        self,
+    ) -> SidecarChildBindingReadRepository:
+        """The narrow V3-04V3d3c1 read-only structural binding repository.
+
+        Constructed from this store's same validated isolated V3
+        connection; it owns only the bounded untrusted structural row
+        snapshot read over the v14 child-job binding relation. It is
+        read-only evidence, never a writer, a registration verdict, or
+        an exact replay resolver, and never a second SQLite truth.
+        """
+        return self._child_binding_read_repository
 
     def publication_repository(self, root: str | Path) -> AgentPublicationRepository:
         """The narrow V3-03C2b immutable publication repository.
