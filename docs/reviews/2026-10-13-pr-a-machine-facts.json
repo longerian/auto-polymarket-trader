@@ -196,7 +196,6 @@
   }
  },
  "config_vs_rules_doc": {
-  "verdict_v3": "corrected (P0-3): MD fuse layer IS the runtime authority (trader/fuse.py parses workspace MD every tick); MD threshold/position-sizing layer has NO deterministic code consumer (selector uses strategy_definitions; sizing uses config.toml per_match_fraction=0.01; grep minimum_probability in trader/ has no hits); whether the scan LLM agent applies MD league thresholds/0.008 = UNKNOWN (prompt requires reading MD but does not instruct applying league overrides)",
   "workspace_vs_repo_md": "identical (diff -q)",
   "config_per_match_fraction": "0.01",
   "config_max_orders_per_day": "10 (paper; default 3 for live)",
@@ -212,7 +211,8 @@
    "workspace_copy_sha256": "identical (2 files same hash at audit time)",
    "scan_agent_reads": "~/.openclaw/workspace/memory/polymarket/patterns/AUTO_TUNING_RULES.md (a SECOND file; two readers, two paths, may drift)",
    "unknown": "dispatcher's post-resolution absolute path has no runtime log entry; inferred from prompt+config, marked unknown at log level"
-  }
+  },
+  "verdict": "final: MD fuse layer IS runtime authority and the dispatcher reads the REPO copy (resolved /home/longerian/Documents/auto-polymarket-trader/memory/patterns/AUTO_TUNING_RULES.md, no config override; see fuse_runtime_path); the scan agent reads a separate workspace copy (identical today, drift possible). MD threshold/position-sizing layer has no deterministic code consumer; agent-level application unknown."
  },
  "fuse_fail_open": {
   "file": "trader/fuse.py",
@@ -221,7 +221,6 @@
  },
  "gepa_forward_since_0923": {
   "ledger_lines": 55,
-  "bets_placed": 1,
   "bets_detail": [
    {
     "date": "2026-10-03",
@@ -251,7 +250,10 @@
    "original_time_poly_quotes": "unknown/not recoverable"
   },
   "schema_drift": "post-10/01 rows use bet labels PASS/弃权/none/abstain without stake/outcome_reference normalization from commit ced4552",
-  "bets_placed_note": "'1 bet' re-labeled: 1 shadow PICK via bookmaker proxy, no Polymarket execution; executable-caliber bets=0 => ROI=N/A"
+  "bets_placed_note": "'1 bet' re-labeled: 1 shadow PICK via bookmaker proxy, no Polymarket execution; executable-caliber bets=0 => ROI=N/A",
+  "shadow_picks": 1,
+  "shadow_picks_note": "renamed from 'bets_placed' (v1-v4) to avoid implying executed trades: 1 shadow pick via bookmaker-odds proxy, no Polymarket execution; executable-caliber trades = 0 => ROI = N/A; after-the-fact proxy P&L of that pick = -1 unit (not an executable ROI).",
+  "forward_roi_wording": "1 shadow pick after-the-fact proxy P&L -1 unit (not executable ROI); executable trades 0 / ROI N/A"
  },
  "classifications": {
   "confirmed": [
@@ -296,6 +298,10 @@
   {
    "date": "2026-10-13T14:40:00+08:00",
    "what": "v4: replaced in place all stale v1/v2 claims inside v111_cash_caliber and classifications (BLOCKER B); corrected producer matrix to payload-provenance 49/20/42 split with per-row formula verification (BLOCKER A); fuse runtime path resolved to repo copy with sha256 and drift flag (P0-3 final)"
+  },
+  {
+   "date": "2026-10-13T14:45:00+08:00",
+   "what": "v5 non-blocking cleanup per ChatGPT final review"
   }
  ],
  "realized_pnl_verdict": {
@@ -353,5 +359,5 @@
   "canonical_paper_cash": "python3 -c \"import sqlite3; from trader.performance_query import performance_summary; conn=sqlite3.connect('file:data/trader.db?mode=ro',uri=True); print(performance_summary(conn)['canonical']['paper_cash'])\"",
   "readonly_note": "DB opened with mode=ro URI by the auditing process; read-only is OpenClaw self-attested, not independently provable via Git"
  },
- "revision_note": "v4 (2026-10-13 14:40 CST) per ChatGPT 2nd review of PR #390: BLOCKER A producer matrix corrected via payload provenance (paper_trading vs not_cash_pnl), zero formula violations; BLOCKER B stale v1/v2 claims fully replaced in place; fuse runtime path resolved (repo copy is dispatcher authority). No audit conclusion changed."
+ "revision_note": "v4 (2026-10-13 14:40 CST) per ChatGPT 2nd review of PR #390: BLOCKER A producer matrix corrected via payload provenance (paper_trading vs not_cash_pnl), zero formula violations; BLOCKER B stale v1/v2 claims fully replaced in place; fuse runtime path resolved (repo copy is dispatcher authority). No audit conclusion changed. v5 (2026-10-13T14:45+08:00) final-review cleanup: data-gap bullet reworded; config verdict_v3 replaced by repo-copy truth; bets_placed -> shadow_picks rename with compat note; GEPA forward caliber standardized. (Intermediate commit daa22d7 accidentally contained only a helper script and was removed in this commit.)"
 }

@@ -155,7 +155,7 @@ WHERE s.strategy_definition_id=4;
 - **实际触发的 shadow pick：1 次** —— 2026-10-03 Wales vs Denmark，Wales 主胜 @3.5（**博彩赔率代理、无 Polymarket 可执行报价、非真实成交**），未中，pnl=−1（单位注）。
 - 未结算 3 行（pnl=null：Coventry-Newcastle、10/11 Serie A 扫查行、10/06 被中止的 AU Guimar 场）。
 - 其余 ~51 行弃权/无适用比赛（国际比赛日窗口 5 行）。
-- **forward ROI = −1/1 注（1 注 0 中）；若按 Issue 口径以"可执行 Polymarket 报价的下注"计，则 forward 可执行下注 = 0，ROI = N/A。** 回测（train90/holdout35，holdout 8注3中 +44.8%，CI 跨零）**不与 forward 混算**；回测本身的择优/后见风险复核属 Phase B/C。
+- 【v5 改写】**forward 口径：1 次 shadow pick（博彩代理报价）的事后代理损益 −1 unit（非可执行 ROI）；真实可执行（有 Polymarket 报价）交易数 = 0，可执行 ROI = N/A。**（原文：−1/1 注，若按 Issue 口径以"可执行 Polymarket 报价的下注"计）** 回测（train90/holdout35，holdout 8注3中 +44.8%，CI 跨零）**不与 forward 混算**；回测本身的择优/后见风险复核属 Phase B/C。
 - 弃权主因分布（粗粒度，受账本自由文本限制）：规则不达标为主，报价缺失在 10/12 整轮叠加；`research_unavailable` 与 `rule_abstain` 的机器级区分❓不可判断（无结构化字段）。
 
 ---
@@ -169,7 +169,7 @@ WHERE s.strategy_definition_id=4;
 | 3 | V1.1.1 paper 盈利 +$30.30？ | ✅ 对账闭环：日报=全策略 canonical 口径（10/13 现值 254/+$34.97）；V1.1.1 canonical +$19.37（ROI +1.39%）；初稿 +$14.33 为 raw def-4 subtotal。⚠️ 日报未按策略分列 V1/V2 |
 | 4 | V2 有市场相对 Alpha？ | ❌ 无证据：BSS −0.032（n=133），paper 差异不显著（n=11） |
 | 5 | GEPA 10/12 "9 场已记账" vs Git 截止 9/28 | ✅ 本地已记（5 行/9 场，含 1 合并行），Git 停更因 **从未 commit**；粒度与 schema 漂移确认 |
-| 6 | GEPA forward 表现 | ✅ 1 注 0 中（−1 单位）；可执行报价口径下注数 0，ROI=N/A；不得引用回测 +44.8% |
+| 6 | GEPA forward 表现 | ✅ 1 次 shadow pick（博彩代理）事后 −1 unit，非可执行 ROI；可执行交易 0 / ROI=N/A；不得引用回测 +44.8% |
 | 7 | 现有优化是否跑赢市场基准？ | **❓ 无证据支持任何一条跑赢**：V1≈市场热门（命中率同 58.8%），V2 BSS 为负，V1.2/V1.3 的"变差"是度量伪影而其过滤价值目前不可见（被过滤样本无评估），GEPA forward 无正样本。维持 paper/shadow，建议 KEEP(V1.1.1 观测)/HOLD(V1.3 shadow 继续)/NEED_MORE_DATA(全机会集反事实) |
 
 **建议修复项（另行小 PR，本轮未动）**：① 统一 `decision_return_per_share` 口径，或在 paired_evaluator 按 execution_status/producer 显式换算（`realized_pnl` 字段经核实无问题，无需修）；② GEPA 账本写入加 JSON schema 校验 + 定期 commit；③ paired-eval 完成后即时 commit evidence；④ daily-review 的 paper_cash 按 strategy definition 分列。
@@ -177,4 +177,4 @@ WHERE s.strategy_definition_id=4;
 ## 附：本审计未做 / 边界
 
 - 未修改任何生产配置、DB、策略；未 merge；未开启实盘；未触及 V3。
-- 数据缺口（Phase B 需要）：paired 之外被过滤样本的评估、日报 +$30.30 与 DB 的对账、GEPA 10/12 原时点 Polymarket 报价与独立信号证据。
+- 数据缺口（Phase B 需要）：paired 之外被过滤样本的评估、10/12 原时点严格快照复算（当前不可用，日终证据归档需加强）、GEPA 10/12 原时点 Polymarket 报价与独立信号证据。
