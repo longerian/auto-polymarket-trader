@@ -5416,5 +5416,68 @@
     "case_hash": "sha256:c56146d5ed1295c1",
     "template_version": "1",
     "completed_at": "2026-10-12T14:16:02.175385+00:00"
+  },
+  "daily-20260912T120522Z-m008-t2-f30b3deabbb0_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:bac800d8b913357d",
+    "template_version": "1",
+    "completed_at": "2026-10-13T14:25:10.321711+00:00"
+  },
+  "daily-20260912T120522Z-m009-t2-734e204af946_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:bef3980c91448519",
+    "template_version": "1",
+    "completed_at": "2026-10-13T14:25:10.326627+00:00"
+  },
+  "daily-20260912T120522Z-m010-t2-b99e8c23815d_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:98818270dcdea9ad",
+    "template_version": "1",
+    "completed_at": "2026-10-13T14:25:10.331086+00:00"
+  },
+  "daily-20260912T120522Z-m013-t2-56888df05433_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:5eaaa02e24e6d795",
+    "template_version": "1",
+    "completed_at": "2026-10-13T14:25:10.335582+00:00"
+  },
+  "daily-20260912T120522Z-m012-t2-cfe4e0c61f4f_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:6b8ada400611ef0c",
+    "template_version": "1",
+    "completed_at": "2026-10-13T14:25:10.340366+00:00"
+  },
+  "daily-20260912T120522Z-m014-t2-26e327ca0115_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:361cb7c5abaa6e8e",
+    "template_version": "1",
+    "completed_at": "2026-10-13T14:25:10.345139+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-13T15:01:06.803780+00:00",
+    "adjudication_note": "双判一致CLEAR低置信(0.75/0.72)程序性复核;核心论据(RS后防整条减员+马竞伤停)两强独立晚期信号交叉印证,Lines.com聚合站被正确降权,contrary_case诚实列出且medium置信克制;H2H/引语靠二手聚合属披露级;沿10/11 m003低置信程序性复核CLEAR先例"
   }
 }
