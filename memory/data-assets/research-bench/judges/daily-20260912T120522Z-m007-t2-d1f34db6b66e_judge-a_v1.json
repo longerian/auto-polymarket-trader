@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260912T120522Z-m007-t2-d1f34db6b66e",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:7b5ae3dd5f131e5ec4461495399387911da6658dbe56fe9c14c2226c7b9ce45f",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-eurosport-france-pronostics-ligue-1",
+    "evidence-1-sport-fr",
+    "evidence-2-espn",
+    "evidence-3-ouest-france-le-maine-libre",
+    "evidence-4-ruedesjoueurs-agr-gateur-pronostics"
+  ],
+  "rationale": "研究质量总体扎实，予以通过。(1) 证据来源多元且互补：Eurosport/Sport.fr 提供赛前伤停与首发信息（evidence-0/1，跨源一致），ESPN 提供独立统计数据与 xG（evidence-2，可靠），Ouest-France 作为曼斯当地主流媒体提供本地视角（evidence-4），均发表于截止时间前或当日，未见后见之明污染。(2) 推理链完整：排名 away > draw > home 与市场一致（~60%），研究方明确识别了反方论据（欧战后疲劳、防线减员、主场爆满、勒芒场场进球），并据此将信心降为 medium 而非硬撑高信心——这是恰当的诚实校准。(3) 限制事项披露充分（官方首发未出、门将状态待确认、疲劳不可量化），contrary_case 明确指出平局可能被低估。弱点：evidence-4（RueDesJoueurs）为聚合类博彩预测站，可靠性最弱，但仅作收敛性佐证且被 ESPN 官方结果交叉印证，非结论支柱；evidence-6（天气）判定为无实质影响，与 supports=away 的标注略显牵强但无害。综上，无否决理由，证据充分支持 medium 信心下的对齐排名，label=CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:904a72f5-95c4-4d2d-84ba-227a73d29544",
+    "run_id": "904a72f5-95c4-4d2d-84ba-227a73d29544",
+    "model": "glm-5.2"
+  }
+}

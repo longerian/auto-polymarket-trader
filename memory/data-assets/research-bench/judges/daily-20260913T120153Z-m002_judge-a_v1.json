@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260913T120153Z-m002",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:65664e49ae5ac282bf71ea40dfa0f272e7bd70c030a4c81c0d9fa447984f51b9",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0-whoscored-statistical-preview",
+    "evidence-1-sportsmole-preview",
+    "evidence-2-footballwhispers-preview",
+    "evidence-3-sportsmole-preview-team-news"
+  ],
+  "rationale": "The research is internally coherent: the away-first ranking is directly supported by multiple independent items (league table gap, Torino's 8-match concession streak, H2H away record, Torino injuries), each with corroborating sources noted. Contrary factors (Roma's UCL rotation risk, Torino's new-manager bounce) were explicitly identified in the contrary_case and reflected in a moderate away probability (0.54) rather than an overconfident forecast. However, WATCH rather than CLEAR because: (1) all sources are secondary preview/prediction sites of moderate reliability, with no primary/official data; (2) the internal feature pipeline failed (build_failed:team_unresolved), so the assessment rests solely on external previews; (3) Roma's exact lineup/fatigue state at kickoff was genuinely uncertain at cutoff and materially affects the away probability; (4) team news (Coco doubtful) is explicitly subject to late fitness tests. No fabrication or hindsight leakage detected, no contract violations, ranking consistent with evidence weight — adequate but not gold-standard research. VETO not warranted: reasoning and evidence are plausible, sourced, and free of internal contradictions.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:c7ae0d4a-1003-41e1-8ab3-ad1315317839",
+    "run_id": "c7ae0d4a-1003-41e1-8ab3-ad1315317839",
+    "model": "glm-5.2"
+  }
+}

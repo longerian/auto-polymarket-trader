@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260913T120153Z-m003",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7b156dfb1a9c947ace99a7f1a91a2d260c092de84bb98439683bbc746321b337",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-inter-milan-season",
+    "evidence-2-sportsmole-inter-milan-vs-udinese-preview"
+  ],
+  "rationale": "The assessment is well-supported and internally consistent. Evidence [1] (Wikipedia, official league results, high reliability) establishes Inter's perfect start (3/3, 8:3) and Evidence [2] (SportsMole preview, official results) establishes Udinese's weaker form (10th, home loss to Lazio, injury list). Both items directly support the 'home' top ranking and come from sources whose core claims are verifiable league results rather than speculation. The reasoning is adequately hedged: the summary assigns a market-blind 0.66/0.21/0.13 forecast with a coherent contrary_case (fixture congestion, Udinese counter-attacking precedent at San Siro) and explicit limitations (no feature pipeline inputs due to build_failed, small 3-round sample, fatigue not quantifiable). The 0.66 home probability is proportionate to the evidence — not overconfident despite the 'high' confidence tag — and no veto triggers exist. Minor reservations keeping confidence below 0.8: only two evidence items, both largely form/standing-based; the claimed xG (~2.3/game) and possession (~72%) metrics in the summary are not backed by a cited evidence item, and the feature pipeline failure means the quantitative layer is unverified. These are disclosure-level gaps, not material defects, so CLEAR rather than WATCH. packet_digest: sha256:7b156dfb1a9c947ace99a7f1a91a2d260c092de84bb98439683bbc746321b337",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:06371fed-d3b5-4ebe-a16d-d301d7b43af5",
+    "run_id": "06371fed-d3b5-4ebe-a16d-d301d7b43af5",
+    "model": "glm-5.2"
+  }
+}

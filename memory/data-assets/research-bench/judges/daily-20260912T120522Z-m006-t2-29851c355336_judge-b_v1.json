@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260912T120522Z-m006-t2-29851c355336",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:0e5c66d5f71bf8b8b09ad3a196f85530328865ccdabd1bf5417d39227b6b3173",
+  "label": "CLEAR",
+  "confidence": 0.9,
+  "material_evidence_ids": [
+    "evidence-0-sportytrader",
+    "evidence-1-sports-illustrated-si-com",
+    "evidence-2-mundo-deportivo",
+    "evidence-3-football-whispers"
+  ],
+  "rationale": "评估仅依据数据包内证据质量与推理充分性。核心论点（巴萨状态、伤停、莱万特近况）由多个独立、可靠来源支撑：SportyTrader 提供可交叉验证的逐场比分与积分数据；SI.com 与 Mundo Deportivo 为主流体育媒体伤停/预览专稿且相互印证；Football Whispers 独立赔率聚合（隐含 ~85%）与 Polymarket 报价 0.83-0.84 一致，市场一致性成立。研究明确登记了 limitations（时间戳粒度、首发未官宣）与 contrary_case（莱万特主场反击能力、BTTS 趋势、Flick 轮换风险），无选择性忽略反证。排序 away > draw > home 与置信 high 有充分证据基础；天气证据（evidence-4）仅为排除性检查，非实质支撑，不计入 material。证据链完整、来源可交叉验证、推理无 hindsight 污染迹象，判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:93fdc50b-44cb-4d51-a411-a2e168303f86",
+    "run_id": "93fdc50b-44cb-4d51-a411-a2e168303f86",
+    "model": "glm-5.2"
+  }
+}

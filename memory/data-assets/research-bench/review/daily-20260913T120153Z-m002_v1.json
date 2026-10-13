@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "daily-20260913T120153Z-m002",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-0-whoscored-statistical-preview",
+          "evidence-1-sportsmole-preview",
+          "evidence-2-footballwhispers-preview",
+          "evidence-3-sportsmole-preview-team-news"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-whoscored-statistical-preview",
+          "evidence-1-sportsmole-preview",
+          "evidence-2-footballwhispers-preview",
+          "evidence-3-sportsmole-preview-team-news",
+          "evidence-4-forebet-match-preview",
+          "evidence-5-soccernews-prediction"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

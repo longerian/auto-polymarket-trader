@@ -1,0 +1,19 @@
+{
+  "case_id": "edge-sized-v2:20260913T120153Z:4053133",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:1fe3f87f9df88b85e6efc647867136d8f5ff685643fcac5df8d7ee8e25b3f8b8",
+  "label": "WATCH",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-preview",
+    "evidence-1-mightytips-la-liga-preview",
+    "evidence-4-footballfeaturesnapshotv1-computed-elo"
+  ],
+  "rationale": "The research is internally coherent, market-blind, and honest about its weaknesses. The away-lean forecast (0.39 away / 0.33 home / 0.28 draw) is driven primarily by current-season form asymmetry (evidence-0, cross-confirmed by the feature snapshot) and squad news (evidence-2), but the packet itself concedes that the two strongest quantitative signals point the other way or are neutral: Elo is essentially equal (evidence-4, 1618 vs 1610) and H2H/manager history mildly favors Villarreal (evidence-3). The injury claim relies on qualitative press reports with no structured observation (snapshot injuries field null), and Betis's midweek UCL trip introduces fatigue/rotation uncertainty not modeled in the probabilities. Source quality is acceptable (Sports Mole, FootballWhispers, MightyTips are mainstream previews; the Elo comes from a point-in-time computed snapshot), with cross-confirmation noted for the form and Levante-loss claims. Given a modest lean built on form data diluted by last-season matches, an unmodeled fatigue factor, and unverified injury impact, the assessment does not meet the bar for CLEAR, but there is no evidence of bad faith, data leakage, or fabricated sourcing — hence WATCH rather than VETO. The contrary_case section is well-constructed and demonstrates genuine consideration of the opposing scenario, supporting reasoning adequacy.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:8a69fed6-810e-496e-9304-466ad1db007c",
+    "run_id": "8a69fed6-810e-496e-9304-466ad1db007c",
+    "model": "glm-5.2"
+  }
+}

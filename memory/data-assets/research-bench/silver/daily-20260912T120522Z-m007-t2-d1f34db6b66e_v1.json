@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m007-t2-d1f34db6b66e",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-eurosport-france-pronostics-ligue-1",
+      "evidence-1-sport-fr",
+      "evidence-2-espn",
+      "evidence-3-ouest-france-le-maine-libre",
+      "evidence-4-ruedesjoueurs-agr-gateur-pronostics"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

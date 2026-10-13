@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260913T120153Z-m002",
+  "judge_id": "judge-b",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-whoscored-statistical-preview",
+    "evidence-1-sportsmole-preview",
+    "evidence-2-footballwhispers-preview",
+    "evidence-3-sportsmole-preview-team-news",
+    "evidence-4-forebet-match-preview",
+    "evidence-5-soccernews-prediction"
+  ],
+  "rationale": "The research is internally coherent and contract-compliant: ranking, confidence, and forecast probabilities are mutually consistent (away 0.54 > draw 0.26 > home 0.20, medium confidence), evidence IDs bind to the correct market_id, and the market-blind rule is respected. Evidence quality is adequate but not strong: six items from standard betting-preview sources (WhoScored, Sportsmole, FootballWhispers, Forebet, SoccerNews), with only partial cross-corroboration (league table and Torino form confirmed by two outlets; H2H, injuries, and rotation each rest on a single source). All sources share the same 2026-09-13 publication date and preview-grade reliability. The reasoning properly balances the away case (form gap, defensive records, H2H, injuries) against a genuine contrary case (Roma UCL travel/rotation, Torino new-manager bounce), and the limitations section is honest — notably the failed feature snapshot (build_failed:team_unresolved), meaning the assessment rests entirely on external previews rather than the pipeline's own feature data. That failure, the single-sourcing of the pivotal H2H and rotation claims, and the modest 0.54 away probability for a team described as 'clear favorites' keep this short of CLEAR: the evidence supports a lean toward away, but with meaningful residual uncertainty. No fabrication, schema, or blindness violations detected; no veto grounds. WATCH.",
+  "packet_digest": "sha256:65664e49ae5ac282bf71ea40dfa0f272e7bd70c030a4c81c0d9fa447984f51b9",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:4edf3815-d0e8-4505-abeb-ee153fa42766",
+    "run_id": "4edf3815-d0e8-4505-abeb-ee153fa42766",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260912T120522Z-m007-t2-d1f34db6b66e",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7b5ae3dd5f131e5ec4461495399387911da6658dbe56fe9c14c2226c7b9ce45f",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-eurosport-france-pronostics-ligue-1",
+    "evidence-1-sport-fr",
+    "evidence-2-espn",
+    "evidence-3-ouest-france-le-maine-libre"
+  ],
+  "rationale": "Research quality is solid and internally consistent. (1) Source reliability: primary claims rest on established outlets — Eurosport France and Sport.fr for team news/compos, ESPN for standings and xG, Ouest-France/Le Maine Libre as local primary press for Le Mans squad news and sellout confirmation; the lone aggregator (RueDesJoueurs, evidence-4) is correctly flagged as convergent-only and its factual claims are corroborated by ESPN's official results. Météo-France is the official weather source and its item is honestly assessed as immaterial. (2) Reasoning adequacy: the away>draw>home ranking is supported by convergent signals — Lens xG edge (2.78 vs 1.65), superior attacking depth (Thauvin/Ivanovic/Sima, Todibo addition), Le Mans' winless start — while the assessment explicitly prices the counter-case (defensive absences, post-Prague fatigue on 3 days' rest, Le Mans scoring in every match, sellout home crowd) and downgrades confidence to medium accordingly. That is balanced, not confirmation-seeking. (3) Honesty of limitations: official lineups not yet published, uncertain player statuses enumerated, and an explicit note that the Prague 2-3 scoreline is secondhand — appropriate epistemic humility. (4) Market consistency is declared 'aligned' (~59-60% vs implied odds) and the evidence cited (~1.71) bears that out; no unexplained divergence from market that would signal information leakage or hindsight contamination. Minor deductions: paywalled Ouest-France article only partially readable, exact publication timestamps defaulted to 00:00:00Z for several items, and the fatigue factor is acknowledged as unquantifiable — none of these undermine the conclusion. No veto triggers present. Material evidence: the injury/suspension inventory [0], compos/contribution depth [1], the xG/standings backbone [2], and the local sellout/lineup news [3]; the aggregator [4] and weather [5] are corroborative/immaterial.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:764f1696-3723-4262-a5e3-9f6c0c325df9",
+    "run_id": "764f1696-3723-4262-a5e3-9f6c0c325df9",
+    "model": "glm-5.2"
+  }
+}

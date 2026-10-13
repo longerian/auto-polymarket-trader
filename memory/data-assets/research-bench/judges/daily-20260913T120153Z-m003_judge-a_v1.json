@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260913T120153Z-m003",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:7b156dfb1a9c947ace99a7f1a91a2d260c092de84bb98439683bbc746321b337",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-wikipedia-2026-27-inter-milan-season",
+    "evidence-2-sportsmole-inter-milan-vs-udinese-preview"
+  ],
+  "rationale": "Both cited evidence items are internally consistent, dated before cutoff, and support the 'home' ranking. Evidence-0 (Wikipedia, official league results) reliably establishes Inter's 3/3 start including the Sep 5 Napoli win; evidence-2 (SportsMole preview) reliably establishes Udinese's recent defeat and mid-table position. Source reliability is adequate for the claims made. Reasoning quality is good: limitations are candidly disclosed (missing feature pipeline, small 3-round sample, European fixture fatigue), a substantive contrary case is articulated (Udinese's prior away win at San Siro, counter-attacking risk, Inter rotation), and no vetoes were claimed. Minor deduction: the quantitative forecast (0.66/0.21/0.13) and supporting details (xG ~2.3, 72% possession, Udinese injury list) are not tied to the two cited evidence items, so the numeric precision slightly outruns the cited sourcing — but the directional conclusion (home > draw > away) is well supported by what is cited. High-confidence label on the ranking is defensible given the form gap; no hindsight leakage or schema violations detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:31751c03-14aa-4655-be2b-714fc9db7716",
+    "run_id": "31751c03-14aa-4655-be2b-714fc9db7716",
+    "model": "glm-5.2"
+  }
+}

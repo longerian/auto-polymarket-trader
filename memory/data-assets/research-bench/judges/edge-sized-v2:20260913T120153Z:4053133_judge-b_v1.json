@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260913T120153Z:4053133",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:1fe3f87f9df88b85e6efc647867136d8f5ff685643fcac5df8d7ee8e25b3f8b8",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-preview",
+    "evidence-1-mightytips-la-liga-preview",
+    "evidence-2-sports-mole-team-news",
+    "evidence-4-footballfeaturesnapshotv1-computed-elo"
+  ],
+  "rationale": "The assessment is well-sourced and internally coherent. Core form claims (Villarreal 0W-2D-2L, 17th; Betis 3W-1L, 5th with Real Madrid and Lille wins) are cross-confirmed by multiple independent previews and the feature snapshot, so the form asymmetry driving the away lean (0.39) rests on corroborated facts. Injury news (Foyth, Romero) is press-sourced with the limitation honestly flagged (injuries field null), and the nearly-equal computed Elo (1618 vs 1610) is correctly used to temper the away edge rather than overstate it. Contrary signals (H2H/manager record, Betis fatigue and Levante loss) are explicitly surfaced in contrary_case and reflected in the modest probabilities (away 0.39 vs home 0.33), showing balanced calibration rather than overconfidence. Limitations section candidly covers lineup blindness, recent_form dilution, fatigue uncertainty, and the note that published_at values are approximations. No veto reasons exist and none are warranted: no uncorroborated load-bearing claim, no market-price contamination, no reasoning leap beyond the evidence. The moderate probability gap is proportionate to the mixed evidence; medium confidence is appropriate. Minor deduction for reliance on third-tier preview sites (MightyTips, FootballWhispers) for headline claims, though these are corroborated by Sports Mole and the snapshot. Verdict: CLEAR.",
+  "packet_digest_echo_note": "final field follows",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:12706162-2610-4320-a535-b8317ed5b817",
+    "run_id": "12706162-2610-4320-a535-b8317ed5b817",
+    "model": "glm-5.2"
+  }
+}

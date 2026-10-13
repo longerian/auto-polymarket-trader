@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260912T120522Z-m006-t2-29851c355336",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0e5c66d5f71bf8b8b09ad3a196f85530328865ccdabd1bf5417d39227b6b3173",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sportytrader",
+    "evidence-1-sports-illustrated-si-com",
+    "evidence-2-mundo-deportivo",
+    "evidence-3-football-whispers"
+  ],
+  "rationale": "评审结论：CLEAR。(1) 证据质量：核心事实链（巴萨 4 连胜、进 17 失 2、伤停仅两名长期病号且无停赛、莱万特排名第 11 且上轮 0-0 进攻乏力）由三个相互独立、类型互补的来源支撑——SportyTrader 数据面板（近 6 场逐场比分可交叉验证）、SI.com 西语版伤停专稿（与 Barca Universal/Yahoo 转载互相印证）、Mundo Deportivo 本地权威赛前预览（与 comuniate Fantasy 面板一致）。多源交叉且无相互矛盾，满足高置信要求。(2) 市场一致性：博彩赔率 1.17-1.18（隐含约 85%）与 Polymarket away 0.83-0.84 基本吻合，researcher 明确将 Football Whispers 限定为赔率交叉验证用途而非独立置信来源，处理得当。(3) 推理充分性：ranking away > draw > home 与证据方向一致；研究方主动构造了 contrary_case（莱万特主场 5-2 贝蒂斯、BTTS 历史、欧冠一周双赛轮换风险），并将 home+draw 合计约 16% 的冷门空间纳入考量，未过度自信。limitations 诚实披露了时间戳粒度与官方首发未公布的不确定性。(4) 排除项：evidence-4（天气晴好）为无实质影响的环境信息，不构成实质证据，故不计入 material_evidence_ids。无 veto 理由，无 missing-signals 命中。扣分点：H2H/BTTS 细节与赔率仅来自单一聚合站（evidence-3），且官方首发确未公布，故置信 0.82 而非更高，但整体证据链完整、来源可靠、推理透明，CLEAR 成立。",
+  "packet_digest_check": "sha256:0e5c66d5f71bf8b8b09ad3a196f85530328865ccdabd1bf5417d39227b6b3173",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:0ade6cf5-5bf5-466c-9d03-78e81e719ceb",
+    "run_id": "0ade6cf5-5bf5-466c-9d03-78e81e719ceb",
+    "model": "glm-5.2"
+  }
+}

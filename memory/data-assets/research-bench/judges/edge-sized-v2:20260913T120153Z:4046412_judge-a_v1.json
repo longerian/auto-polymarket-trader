@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260913T120153Z:4046412",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:a3914d49d384196642cc8fbfba89ed2db01b1727dbd71b0c8c41b7b0b908fb54",
+  "label": "WATCH",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-sports-mole",
+    "evidence-2-toffeeweb",
+    "evidence-4-toffeeweb"
+  ],
+  "rationale": "The directional case (Como favored at home vs a struggling Parma) is coherent and supported by four consistent evidence items from two independent outlets, all published within ~36h of cutoff and predating it. However, several weaknesses prevent a CLEAR rating: (1) Source quality is mid-tier — Sports Mole is a reputable preview outlet but Toffeeweb is an Everton fan site republishing picks, not a primary football-stats source; neither reliability_note is populated. (2) The summary's 'elite underlying numbers (1.7 xG/game, 66% possession)' and Parma's '0.5 xG/game' are cited in the conclusion but NOT backed by any listed evidence item — an unsupported-analytics gap between evidence and forecast. (3) Internal tension: evidence-4 (H2H: 2 draws in last 4, avg 1 total goal, all under 2.5) supports 'draw' and undercuts a 0.60 home probability, yet the forecast gives draw only 0.24; the contrary_case acknowledges this but the probability allocation doesn't visibly reconcile it. (4) Limitations are honestly disclosed: no internal PIT feature pipeline (team_unresolved), no confirmed lineups, and unquantified UCL rotation/fatigue risk for Como. None of these rise to a VETO — the evidence is real, relevant, timely, and directionally consistent — but the unsupported xG/possession claims and the H2H-vs-probability tension warrant WATCH-level scrutiny rather than a clean pass.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:42a6e86e-a3b9-4fba-8a16-2c389ec6a93b",
+    "run_id": "42a6e86e-a3b9-4fba-8a16-2c389ec6a93b",
+    "model": "glm-5.2"
+  }
+}

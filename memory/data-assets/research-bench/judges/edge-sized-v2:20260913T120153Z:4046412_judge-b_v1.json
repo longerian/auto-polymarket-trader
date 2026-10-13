@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260913T120153Z:4046412",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:a3914d49d384196642cc8fbfba89ed2db01b1727dbd71b0c8c41b7b0b908fb54",
+  "label": "Clear",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-sports-mole",
+    "evidence-2-toffeeweb",
+    "evidence-4-toffeeweb"
+  ],
+  "rationale": "The research is internally consistent and evidence-grounded. Form-gap evidence is concrete and specific (Como 4th, 7 pts, unbeaten in nine, 4-1 at Genoa, UCL win over Leipzig; Parma 17th, 1 pt, scoreless in three) from two independent secondary sources (Sports Mole match preview, Toffeeweb odds piece) with publication dates preceding the cutoff — adequate reliability for a sporting-favorite thesis, though neither is a primary data source. H2H evidence (evidence-4) is properly coded as supporting 'draw' rather than forced into the home thesis, and the contrary_case and limitations sections honestly surface the main risk (European fixture congestion, tight low-scoring H2H) — this is reflected in the medium confidence and a draw probability (0.24) above typical favorite-slack. The home 0.60 forecast is a reasonable market-blind estimate given the stated form differential. Weaknesses: (1) summary cites underlying stats (1.7 xG/game, 66% possession, 0.5 xG/game) not attributable to any listed evidence item; (2) internal feature pipeline failed (build_failed:team_unresolved), so assessment is external-research-only; (3) no late lineup/injury coverage. These weaken but do not undermine the thesis — the core form-gap and H2H evidence is material, coherent, and properly hedged. No veto triggers; confidence held at 0.7 rather than higher due to the unattributed xG figures and missing internal pipeline. packet_digest: sha256:a3914d49d384196642cc8fbfba89ed2db01b1727dbd71b0c8c41b7b0b908fb54",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:7844b942-bd56-403c-810b-0c03b04cf23b",
+    "run_id": "7844b942-bd56-403c-810b-0c03b04cf23b",
+    "model": "glm-5.2"
+  }
+}
