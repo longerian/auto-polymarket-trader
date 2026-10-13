@@ -1381,6 +1381,12 @@ def _empty_group_metrics() -> GroupMetrics:
         delta_max_drawdown=0.0,
         coverage_rate=None,
         no_trade_rate=None,
+        caliber_total=0,
+        caliber_valid=0,
+        caliber_invalid=0,
+        caliber_invalid_reasons=(),
+        caliber_coverage=None,
+        metrics_status="unavailable",
     )
 
 

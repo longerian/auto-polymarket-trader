@@ -13,7 +13,7 @@
    "real_cash": "realized_pnl / executed_cost (untouched, correct per PR-A)",
    "counterfactual": "not constructed here; PR-B scope with real pre-match executable price assumptions"
   },
-  "promotion_guard": "v2: return_caliber_complete hard check added to promotion gate / lifecycle writers / trading params; no auto promotion, retirement, or sizing change"
+  "promotion_guard": "Only the paired promotion gate gained the return_caliber_complete hard check (incomplete caliber -> HOLD). Lifecycle writers and trading parameters are NOT modified; promotion/retirement decisions remain fully human."
  },
  "before_after": {
   "source": "production data/trader.db via read-only copy /tmp/trader-caliber-eval.db (candidate defs temporarily set lifecycle=shadow IN THE COPY ONLY to pass evaluator validation; production untouched)",
@@ -105,7 +105,7 @@
     "outcome_without_evals": "HOLD"
    },
    "injection_test": "wiped provenance on 1 row -> valid=110/111 (unknown_semantics:1, coverage=0.99099, denominator=110); return_caliber_complete=False -> gate HOLD with return_caliber_complete in blocking reasons; evidence gap return_caliber_incomplete emitted",
-   "note": "OLD raw check False == artifact delta -30.96 would have blocked; NEW True reflects true 0.00 delta; the gate still HOLDs for missing eval evidence - caliber fix alone cannot flip outcome to READY"
+   "note": "THIS dry-run had NO Eval evidence, so outcome HOLD is the expected current-experiment shape only; it does NOT support any absolute claim. The v3 full-Eval test (full_eval_evidence_gate_caliber_diff) shows that with complete passing Eval evidence, complete caliber -> READY_FOR_HUMAN_REVIEW while a single invalid pair HOLDs via return_caliber_complete. READY remains a human-review status, never auto-promotion."
   },
   "tests": "suite 64 passed (test_paired_return_caliber + test_paired_evaluator + test_paired_promotion_gate) after rework"
  },
@@ -117,5 +117,11 @@
   "boundary_gate_full_eval": "new test full_eval_evidence_gate_caliber_diff: with FULL passing Eval evidence, complete caliber -> READY_FOR_HUMAN_REVIEW; single invalid pair -> HOLD via return_caliber_complete. Supersedes the absolutist earlier wording: caliber completeness CAN swing outcome to READY when eval evidence is green; it remains a human-review status, not auto-promotion.",
   "doc_cleanup": "authoritative sections of md + this JSON updated in place (unknown-keeps-as-recorded and no-gate-change statements corrected, fix.files now includes trader/paired_promotion_gate.py); no reliance on appended corrections.",
   "tests": "68 passed (was 64; +4 contract/boundary tests)"
+ },
+ "rework_v4": {
+  "date": "2026-10-13T16:20:00+08:00",
+  "empty_set": "_empty_group_metrics() now sets metrics_status=\"unavailable\", caliber_total/valid/invalid=0, caliber_coverage=None; new end-to-end test (zero shadow rows -> evaluate_paired -> bundle serialization -> gate HOLD) covers true 0/0",
+  "docs": "md authoritative sections + rework_v2.gate_dry_run.note + fix.promotion_guard corrected in place; PR body refreshed",
+  "tests": "69 passed"
  }
 }

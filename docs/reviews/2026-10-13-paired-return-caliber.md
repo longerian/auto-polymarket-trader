@@ -43,10 +43,10 @@
 
 - writer 判别：paper_trading / not_cash_pnl / execution_status 不可判别 / 缺失与坏 payload → unknown
 - payout→net 重算（win@0.94→0.06；loss→−0.94；缺 limit_price 不编造）
-- net 透传、unknown 保留原值
+- net 透传、unknown 返回 None（fail-closed，不入统计）
 - **49/20/42 生产形态回归 fixture**（缩比 16/7/14 + 37 行）：混合 cohort 归一化后 producer-invariant（baseline_norm == shadow_norm，delta=0）、raw 保留 1/0、显式算术对照（raw 4.15 vs normalized −9.45）
 
-全量：`test_paired_return_caliber + test_paired_evaluator + test_paired_promotion_gate` = **64 passed**。
+全量：`test_paired_return_caliber + test_paired_evaluator + test_paired_promotion_gate` = **69 passed（v3 后）**。
 
 ## 5. 复现
 
@@ -67,7 +67,7 @@ cp data/trader.db /tmp/trader-caliber-eval.db
 - **P1-1**：非 dict JSON（`[]`/`null`/`"text"`/`123`）→ unknown 不抛异常；双 provenance 同真 → `conflict`（不猜 writer），全部 fail-closed 剔除并有测试覆盖。
 - **P1-2**：fixture 的 baseline `execution_status` 改为按 cohort 矩阵写入（16 paper_settled/payout + 7 paper_settled/net + 14 not_executed/net），并逐组断言 producer×status counts。
 - 归一化分母（生产库）：V1.2 total/valid/unknown/missing_price/conflict = 111/111/0/0/0；V1.3 = 46/46/0/0/0。历史行全部有 provenance，口径完整。
-- 测试：套件 **64 passed**（含新增 malformed/conflict/fail-closed/注入用例）。
+- 测试：套件 **69 passed（v3 后）**（含新增 malformed/conflict/fail-closed/注入用例）。
 
 ## 复现（gate dry-run）
 

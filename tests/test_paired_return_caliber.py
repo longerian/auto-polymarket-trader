@@ -446,3 +446,33 @@ def test_all_invalid_reports_unavailable_not_zero(tmp_path) -> None:
     assert d["caliber_coverage"] == 0.0
     assert ev.pair_count == total
     assert d["sample_count"] == 0
+
+
+def test_empty_pair_set_reports_unavailable(tmp_path) -> None:
+    """Review final: a true 0/0 empty pair set must serialize
+    metrics_status='unavailable' (not 'ok' with zero returns) end-to-end,
+    and the gate must HOLD."""
+    import sqlite3
+    from trader.paired_evaluator import evaluate_paired, build_evidence_bundle
+    from trader.paired_promotion_gate import evaluate_paired_promotion_gate
+    db = _full_db(tmp_path)
+    # delete all SHADOW results -> zero paired rows remain
+    conn = sqlite3.connect(db)
+    conn.execute(
+        "DELETE FROM strategy_results WHERE strategy_id IN "
+        "(SELECT s.id FROM strategies s JOIN strategy_definitions d "
+        "ON s.strategy_definition_id=d.id WHERE d.version='1.2.0')"
+    )
+    conn.commit(); conn.close()
+    ev = evaluate_paired(str(db), "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert ev.pair_count == 0
+    d = ev.to_dict()["overall"]
+    assert d["sample_count"] == 0
+    assert d["caliber_total"] == 0 and d["caliber_valid"] == 0
+    assert d["caliber_invalid"] == 0
+    assert d["caliber_coverage"] is None
+    assert d["metrics_status"] == "unavailable"
+    ob = build_evidence_bundle(ev).to_dict()["paired_metrics"]["overall"]
+    assert ob["metrics_status"] == "unavailable"
+    gate = evaluate_paired_promotion_gate(ev)
+    assert gate.outcome == "HOLD"
