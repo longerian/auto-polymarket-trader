@@ -72,3 +72,11 @@ cp data/trader.db /tmp/trader-caliber-eval.db
 ## 复现（gate dry-run）
 
 见 `docs/reviews/2026-10-13-paired-return-caliber-before-after.json` 的 `gate_dry_run` 节。
+
+## 2c. 第三轮整改（v3，2026-10-13 16:05）
+
+- **序列化 blocker**：`GroupMetrics.to_dict()` 补齐 `caliber_total/valid/invalid/invalid_reasons/coverage` + 新增 `metrics_status`；经 `PairedEvaluationResult.to_dict()` 与 `PairedEvidenceBundle.to_dict()`（`paired_metrics.overall`）透传至全部持久化 JSON。
+- **0/N 边界**：`metrics_status="unavailable"`（0 有效样本时），JSON 永不把占位 0.0 表述为真实零收益；`pair_count`（原始配对数）与 `overall.sample_count`（净口径有效分母）差异已文档化并加断言。
+- **NET 透传 finite 校验**：net 行 as_recorded 非 finite → None；口径说明对齐——价格质量校验（limit_price）适用于 payout→net 转换，net 行自身仅做 finite 校验，code/docs/tests 三方一致。
+- **完整 Eval 下门控行为**：新增测试 `full_eval_evidence_gate_caliber_diff`——Eval 证据全绿时，口径完整 → READY_FOR_HUMAN_REVIEW；单行无效 → HOLD（`return_caliber_complete`）。取代此前"口径修正单独不可能翻 READY"的绝对化表述：口径完整性在 Eval 全绿时**可以**决定 READY 与否，但 READY 始终是人审状态、非自动晋升。
+- 测试 **68 passed**（+4 契约/边界用例）。

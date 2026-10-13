@@ -772,3 +772,53 @@ def test_correct_version_and_failed_eval_rejects(tmp_path: Path) -> None:
     assert result.outcome == "REJECT"
     assert "candidate_eval_hard_pass" in result.reasons
     assert result.mutation_performed is False
+
+
+def test_full_eval_evidence_gate_caliber_diff(tmp_path: Path) -> None:
+    """Review boundary: with FULL passing Eval evidence, complete caliber
+    can reach READY_FOR_HUMAN_REVIEW, while a single invalid pair HOLDs via
+    return_caliber_complete — caliber completeness is the swing check."""
+    db = _build_large_test_db(tmp_path)
+
+    def _gate(path):
+        evaluation = evaluate_paired(path, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+        baseline_eval = EvalEvidence(
+            passed=True, pass_rate=0.67, veto_precision=0.9, veto_recall=0.8,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        )
+        candidate_eval = EvalEvidence(
+            passed=True, pass_rate=0.75, veto_precision=0.92, veto_recall=0.85,
+            strategy_key="football_1x2_bounded_loss", version="1.2.0",
+        )
+        return evaluate_paired_promotion_gate(
+            evaluation,
+            baseline_eval=baseline_eval,
+            candidate_eval=candidate_eval,
+            min_paired_samples=30,
+            hit_rate_regression_tolerance=0.05,
+            cumulative_return_regression_tolerance=0.5,
+            drawdown_regression_tolerance=0.5,
+            eval_pass_rate_regression_tolerance=0.1,
+        ), evaluation
+
+    ready, ev = _gate(db)
+    assert ready.outcome == "READY_FOR_HUMAN_REVIEW"
+    assert ready.checks["return_caliber_complete"] is True
+    assert ev.overall.caliber_invalid == 0
+
+    # wipe provenance on ONE baseline result row -> incomplete caliber
+    import sqlite3
+    conn = sqlite3.connect(db)
+    conn.execute(
+        "UPDATE strategy_results SET payload_json='{}' WHERE strategy_id IN "
+        "(SELECT id FROM strategies WHERE strategy_definition_id=1 LIMIT 1)"
+    )
+    conn.commit(); conn.close()
+
+    hold, ev2 = _gate(db)
+    assert hold.outcome == "HOLD"
+    assert hold.checks["return_caliber_complete"] is False
+    assert "return_caliber_complete" in hold.reasons
+    # diff vs ready is exactly the caliber check among blocking reasons
+    assert ev2.overall.caliber_invalid == 1
+    assert ev2.overall.caliber_valid == ev2.overall.caliber_total - 1

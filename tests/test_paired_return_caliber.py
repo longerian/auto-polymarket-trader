@@ -349,3 +349,100 @@ def test_raw_fixture_sums_match_artifact_math(tmp_path: Path) -> None:
     expected_norm = Decimal(wins) * (Decimal(1) - lp) - Decimal(n - wins) * lp
     assert norm == expected_norm
     assert norm != raw  # the artifact is real and the fix removes it
+
+# ── Final rework: JSON serialization contract + boundary semantics ─────
+# These use the full-schema builder from test_paired_evaluator because
+# evaluate_paired() runs extra lineage/snapshot validation queries.
+
+
+def _full_db(tmp_path):
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        "test_paired_evaluator",
+        Path(__file__).parent / "test_paired_evaluator.py",
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod._build_test_db(tmp_path)
+
+
+def _paired_base_row(db) -> int:
+    """Rowid of one strategy_results row whose baseline strategy has a shadow
+    partner on the same market (caliber_total counts pairs, not raw rows)."""
+    import sqlite3
+    conn = sqlite3.connect(db)
+    rid = conn.execute(
+        "SELECT sr.rowid FROM strategy_results sr "
+        "JOIN strategies s ON sr.strategy_id=s.id "
+        "JOIN strategy_definitions d ON s.strategy_definition_id=d.id "
+        "JOIN strategies s2 ON s2.market_id=s.market_id "
+        "JOIN strategy_definitions d2 ON s2.strategy_definition_id=d2.id "
+        "WHERE d.version='1.1.1' AND d2.version='1.2.0' LIMIT 1"
+    ).fetchone()[0]
+    conn.close()
+    return rid
+
+
+def test_to_dict_serializes_caliber_fields(tmp_path) -> None:
+    """evaluate_paired(...).to_dict()['overall'] must carry the caliber
+    denominators/reasons/coverage — downstream agents read the JSON, not
+    the dataclass (review BLOCKER)."""
+    from trader.paired_evaluator import evaluate_paired, build_evidence_bundle
+    db = _full_db(tmp_path)
+    ev = evaluate_paired(str(db), "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    d = ev.to_dict()["overall"]
+    assert d["caliber_total"] == ev.pair_count
+    assert d["caliber_valid"] == d["caliber_total"]
+    assert d["caliber_invalid"] == 0
+    assert d["caliber_invalid_reasons"] == []
+    assert d["caliber_coverage"] == 1.0
+    assert d["metrics_status"] == "ok"
+    bundle = build_evidence_bundle(ev)
+    ob = bundle.to_dict()["paired_metrics"]["overall"]
+    assert ob["caliber_total"] == d["caliber_total"]
+    assert ob["caliber_valid"] == d["caliber_valid"]
+    assert ob["metrics_status"] == "ok"
+
+
+def test_partial_invalid_serializes_denominators(tmp_path) -> None:
+    import sqlite3
+    from trader.paired_evaluator import evaluate_paired
+    db = _full_db(tmp_path)
+    conn = sqlite3.connect(db)
+    conn.execute(
+        "UPDATE strategy_results SET payload_json='{}' WHERE rowid=?",
+        (_paired_base_row(db),)
+    )
+    conn.commit(); conn.close()
+    ev = evaluate_paired(str(db), "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    d = ev.to_dict()["overall"]
+    total = ev.pair_count
+    assert d["caliber_total"] == total
+    assert d["caliber_invalid"] == 1
+    assert d["caliber_valid"] == total - 1
+    assert d["caliber_invalid_reasons"] == ["unknown_semantics:1"]
+    assert round(d["caliber_coverage"], 6) == round((total - 1) / total, 6)
+    assert d["metrics_status"] == "ok"
+    assert any("return_caliber_incomplete" in g for g in ev.to_dict()["evidence_gaps"])
+
+
+def test_all_invalid_reports_unavailable_not_zero(tmp_path) -> None:
+    """0/N valid must never present unknown returns as zero returns: the
+    JSON carries metrics_status='unavailable' + caliber_valid=0 so no
+    downstream consumer can mistake placeholders for real 0.0 returns."""
+    import sqlite3
+    from trader.paired_evaluator import evaluate_paired
+    db = _full_db(tmp_path)
+    conn = sqlite3.connect(db)
+    conn.execute("UPDATE strategy_results SET payload_json='{}'")
+    conn.commit(); conn.close()
+    ev = evaluate_paired(str(db), "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    d = ev.to_dict()["overall"]
+    total = ev.pair_count
+    assert d["caliber_valid"] == 0
+    assert d["caliber_invalid"] == total
+    assert d["metrics_status"] == "unavailable"
+    assert d["caliber_coverage"] == 0.0
+    assert ev.pair_count == total
+    assert d["sample_count"] == 0

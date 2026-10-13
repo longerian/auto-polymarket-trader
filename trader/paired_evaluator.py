@@ -139,14 +139,19 @@ def normalized_net_return(
     """Read-only normalization to net per share (win=1-lp / loss=-lp).
 
     Historical raw rows are never rewritten. payout-per-share rows are
-    recomputed from the strategy payload limit_price; net rows pass through.
-    Rows with unknown/conflicting provenance, a missing limit_price, or an
-    invalid limit_price return None: the as-recorded value may itself be a
+    recomputed from the strategy payload limit_price; net rows pass through
+    with a finite check on the recorded value (price-quality validation of
+    the payout->net conversion applies to limit_price; the net writer's own
+    recorded value is only checked for finiteness, mirroring its writer).
+    Rows with unknown/conflicting provenance, a missing limit_price, an
+    invalid limit_price, or a non-finite recorded net value return None: the as-recorded value may itself be a
     payout figure, and silently mixing it into net statistics would recreate
     the mixed-writer artifact. Callers must treat None pairs as invalid for
     net statistics and surface them as an evidence gap (fail closed).
     """
     if semantics == WRITER_NET_PER_SHARE:
+        if not as_recorded.is_finite():
+            return None  # non-finite recorded value: fail closed
         return as_recorded
     if semantics == WRITER_PAYOUT_PER_SHARE:
         if limit_price is None:
@@ -196,6 +201,11 @@ class GroupMetrics:
     caliber_invalid: int = 0
     caliber_invalid_reasons: tuple[str, ...] = ()  # e.g. ("unknown_semantics:3",)
     caliber_coverage: float | None = None  # valid/total, None when no rows
+    # "ok" = statistics computed over caliber_valid pairs;
+    # "unavailable" = zero valid pairs — the 0.0 figures are placeholders,
+    # NOT real zero returns (issue #389 review: never present unknown
+    # returns as zero returns).
+    metrics_status: str = "ok"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -235,6 +245,15 @@ class GroupMetrics:
             "delta_max_drawdown": round(self.delta_max_drawdown, 6),
             "coverage_rate": (None if self.coverage_rate is None else round(self.coverage_rate, 6)),
             "no_trade_rate": (None if self.no_trade_rate is None else round(self.no_trade_rate, 6)),
+            "caliber_total": self.caliber_total,
+            "caliber_valid": self.caliber_valid,
+            "caliber_invalid": self.caliber_invalid,
+            "caliber_invalid_reasons": list(self.caliber_invalid_reasons),
+            "caliber_coverage": (
+                None if self.caliber_coverage is None
+                else round(self.caliber_coverage, 6)
+            ),
+            "metrics_status": self.metrics_status,
         }
 
 
@@ -804,6 +823,7 @@ def compute_group_metrics(rows: list[PairRow]) -> GroupMetrics | None:
             caliber_coverage=0.0,
             coverage_rate=None,
             no_trade_rate=None,
+            metrics_status="unavailable",
         )
 
     rows = valid_rows

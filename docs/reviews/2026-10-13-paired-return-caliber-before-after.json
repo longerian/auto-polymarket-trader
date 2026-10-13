@@ -4,15 +4,16 @@
  "fix": {
   "files": [
    "trader/paired_evaluator.py",
-   "tests/test_paired_return_caliber.py"
+   "tests/test_paired_return_caliber.py",
+   "trader/paired_promotion_gate.py"
   ],
-  "mechanism": "read-only normalization at evaluation layer: infer writer from strategy_results.payload_json provenance (paper_trading -> payout per share; not_cash_pnl -> net per share; execution_status is NOT a discriminator); payout rows recomputed as win=1-limit_price / loss=-limit_price using strategies.payload_json.limit_price; net rows pass through; unknown provenance keeps as-recorded and is labeled. Raw decision_return_per_share values and realized_pnl are never modified.",
+  "mechanism": "read-only normalization at evaluation layer: infer writer from strategy_results.payload_json provenance (paper_trading -> payout per share; not_cash_pnl -> net per share; execution_status is NOT a discriminator); payout rows recomputed as win=1-limit_price / loss=-limit_price using strategies.payload_json.limit_price; net rows pass through; unknown/conflict provenance returns None (fail-closed; v2) and is labeled. Raw decision_return_per_share values and realized_pnl are never modified.",
   "caliber_separation": {
    "simulated_decision": "decision_return_per_share normalized to net per share (this fix)",
    "real_cash": "realized_pnl / executed_cost (untouched, correct per PR-A)",
    "counterfactual": "not constructed here; PR-B scope with real pre-match executable price assumptions"
   },
-  "promotion_guard": "no changes to promotion_gate / lifecycle writers / trading params; no auto promotion, retirement, or sizing change"
+  "promotion_guard": "v2: return_caliber_complete hard check added to promotion gate / lifecycle writers / trading params; no auto promotion, retirement, or sizing change"
  },
  "before_after": {
   "source": "production data/trader.db via read-only copy /tmp/trader-caliber-eval.db (candidate defs temporarily set lifecycle=shadow IN THE COPY ONLY to pass evaluator validation; production untouched)",
@@ -107,5 +108,14 @@
    "note": "OLD raw check False == artifact delta -30.96 would have blocked; NEW True reflects true 0.00 delta; the gate still HOLDs for missing eval evidence - caliber fix alone cannot flip outcome to READY"
   },
   "tests": "suite 64 passed (test_paired_return_caliber + test_paired_evaluator + test_paired_promotion_gate) after rework"
+ },
+ "rework_v3": {
+  "date": "2026-10-13T16:05:00+08:00",
+  "blocker_serialization": "GroupMetrics.to_dict() now emits caliber_total/caliber_valid/caliber_invalid/caliber_invalid_reasons/caliber_coverage + metrics_status; propagates through PairedEvaluationResult.to_dict() and PairedEvidenceBundle.to_dict() (paired_metrics.overall). Contract tests assert 111-style full validity, partial invalid (denominator drop + reasons + evidence gap), all-invalid, and empty set.",
+  "boundary_no_valid_not_zero": "new metrics_status field: \"ok\" over valid pairs, \"unavailable\" when 0 valid — JSON never presents placeholder 0.0 as real zero returns; pair_count (raw pairs) vs overall.sample_count (valid net-caliber denominator) distinction documented and asserted.",
+  "boundary_net_finite": "NET writer pass-through now applies a finite check on as_recorded; fail-closed scope clarified: price-quality validation (limit_price) applies to the payout->net conversion, net recorded value checked for finiteness. Code/docs/tests aligned.",
+  "boundary_gate_full_eval": "new test full_eval_evidence_gate_caliber_diff: with FULL passing Eval evidence, complete caliber -> READY_FOR_HUMAN_REVIEW; single invalid pair -> HOLD via return_caliber_complete. Supersedes the absolutist earlier wording: caliber completeness CAN swing outcome to READY when eval evidence is green; it remains a human-review status, not auto-promotion.",
+  "doc_cleanup": "authoritative sections of md + this JSON updated in place (unknown-keeps-as-recorded and no-gate-change statements corrected, fix.files now includes trader/paired_promotion_gate.py); no reliance on appended corrections.",
+  "tests": "68 passed (was 64; +4 contract/boundary tests)"
  }
 }
