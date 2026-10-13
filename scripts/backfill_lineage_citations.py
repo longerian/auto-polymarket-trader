@@ -112,13 +112,10 @@ BACKFILLS: dict[str, dict] = {
         "lesson_refs": [
             # #2 低概率区间风险（观察）— full section pinned
             _observational_ref(
-                2,
-                "### 2. 低概率区间风险（观察）",
-                "- 0.45 区间的预测可靠性存疑；**观察假设**: 0.50 以下概率可能不适合入场（待更大样本验证）\n"  # noqa: E501
-                "- 9/5 批次：Newcastle 0.46 ❌、Fiorentina 0.42 ❌、Fulham 0.44 ❌、Nice 0.46 ❌；9/11 Union Berlin 0.43 ❌；9/12 批次 0.42-0.55 带密集 miss；9/13 反例：Levante-Barcelona 0.84 ✅、Real Sociedad-Atlético 0.45 ✅\n"  # noqa: E501
-                "- **9/21 批证据**：中低带密集 miss 再现——Fiorentina-Napoli 0.44 ❌、Nice-Lille 0.44 ❌、Fulham-Man Utd 0.49 ❌、Schalke-Elversberg 0.50 ❌、Frosinone-Como 0.65 ❌、Paderborn-Hoffenheim 0.57 ❌；命中侧 Bournemouth-Liverpool 0.43 ✅、Getafe 0.48 ✅ 说明仍属\"中带+对手质量\"组合问题而非单纯概率带\n"  # noqa: E501
-                "- **2026-10-01 演进**：该观察已作为 hypothesis 依据进入新 shadow v1.3.0（minimum_top_gap 0.10→0.12，过滤模糊近五五开市场），配对样本收集验证中",  # noqa: E501
-            ),
+                    2,
+                    '### 2. 低概率区间风险（观察）',
+                    '- 0.45 区间的预测可靠性存疑；**观察假设**: 0.50 以下概率可能不适合入场（待更大样本验证）\n- 9/5 批次：Newcastle 0.46 ❌、Fiorentina 0.42 ❌、Fulham 0.44 ❌、Nice 0.46 ❌；9/11 Union Berlin 0.43 ❌；9/12 批次 0.42-0.55 带密集 miss；9/13 反例：Levante-Barcelona 0.84 ✅、Real Sociedad-Atlético 0.45 ✅\n- **9/21 批证据**：中低带密集 miss 再现——Fiorentina-Napoli 0.44 ❌、Nice-Lille 0.44 ❌、Fulham-Man Utd 0.49 ❌、Schalke-Elversberg 0.50 ❌、Frosinone-Como 0.65 ❌、Paderborn-Hoffenheim 0.57 ❌；命中侧 Bournemouth-Liverpool 0.43 ✅、Getafe 0.48 ✅ 说明仍属"中带+对手质量"组合问题而非单纯概率带\n- **2026-10-13 证据**：Coventry-Newcastle pick away 0.46 ❌（低带客胜再 miss）；该观察已作为 hypothesis 依据进入 shadow v1.3.0（minimum_top_gap 0.10→0.12），配对样本 43/30 已过线但 cumulative_return 未过非回归检查，继续 hold',
+                ),
             # #8 五五开比赛应跳过（观察）— full section pinned
             _observational_ref(
                 8,
@@ -127,13 +124,10 @@ BACKFILLS: dict[str, dict] = {
             ),
             # #12 周末大批量结算的平局集中风险 — full section pinned
             _observational_ref(
-                12,
-                "### 12. 周末大批量结算的平局集中风险（2026-09-06 新增；2026-09-13 强证据；2026-09-21 再更新）",  # noqa: E501
-                "- 9/5 周六 18 场 7 平局；9/12 周六 16 场再现 7 平局——模式二度复现，强观察\n"  # noqa: E501
-                "- **9/20（周日）批第三次复现**：16 市场 5 平局，8 错中 4 错为 draw miss——平局集中升级为\"周末大批量日\"场景\n"  # noqa: E501
-                "- **观察假设**: 周末跨联赛大批（≥10 场）场次中，对 draw 概率 ≥0.26 且 top <0.56 的场次考虑跳过或降级（待 shadow 验证；与教训 #2/#8 同源；schema condition 词表不含该场景，登记未成）\n"  # noqa: E501
-                "- 与 #2 一并作为 v1.3.0 shadow 的 hypothesis 参考",
-            ),
+                    12,
+                    '### 12. 周末大批量结算的平局集中风险（2026-09-06 新增；2026-09-13 强证据；2026-10-12 五次复现）',
+                    '- 9/5 周六 18 场 7 平局；9/12 周六 16 场再现 7 平局；9/20（周日）16 市场 5 平局；10/10-11 周末批与 10/11 周日档继续 draw 集中\n- **观察假设**: 周末跨联赛大批（≥10 场）场次中，对 draw 概率 ≥0.26 且 top <0.56 的场次考虑跳过或降级（待 shadow 验证；与教训 #2/#8 同源）\n- 与 #2 一并作为 v1.3.0 shadow 的 hypothesis 参考',
+                ),
         ],
         # proposal.created_at of evo-20261001-001.json (frozen)
         "at": "2026-10-01T00:00:00+00:00",
