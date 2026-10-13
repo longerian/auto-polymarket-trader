@@ -291,7 +291,7 @@ def test_initialize_backfills_legacy_strategy_version_metadata(
     )
     assert row["code_revision"] == "legacy-import"
     assert row["created_at"] == "2026-07-12T02:00:00Z"
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 6
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 7
 
 
 def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> None:
@@ -300,7 +300,7 @@ def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> 
     db.initialize()
     db.initialize()
 
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 6
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 7
     # R5 (PR #118 P1-1): the EDGE_SIZED_V2 paper challenger definition
     # is always registered alongside the declared definitions
     assert db.scalar("SELECT COUNT(*) FROM strategy_definitions") == 2
@@ -641,6 +641,9 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "account_activities",
         "token_reconciliations",
         "network_retries",
+        "quote_freshness_samples",
+        "quote_freshness_observations",
+        "quote_freshness_alerts",
         "evolution_events",
     }
     assert {

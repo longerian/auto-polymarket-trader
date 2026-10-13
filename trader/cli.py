@@ -275,6 +275,7 @@ class CodexTraderApp:
             now=self._wall_clock(),
             preflight_strategy=preflight,
             global_blocker=global_blocker,
+            freshness_public=self.public,
         )
         recommendations = sum(
             candidate.decision == "recommend"
@@ -3247,6 +3248,7 @@ class _CodexWorkflowActions:
             run_id=run_id,
             now=now,
             preflight_strategy=preflight,
+            freshness_public=self.app.public,
         )
 
     def prepare_t2(

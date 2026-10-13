@@ -9,13 +9,14 @@ from trader.strategy_versions import (
     strategy_code_revision,
 )
 
-CURRENT_SCHEMA_VERSION = 6
+CURRENT_SCHEMA_VERSION = 7
 STRATEGY_VERSIONING_MIGRATION = (1, "strategy-versioning")
 OPERATIONS_LAYER_MIGRATION = (2, "operations-layer")
 EXTERNAL_FILLS_MIGRATION = (3, "external-fills")
 TOKEN_RECONCILIATION_MIGRATION = (4, "token-cash-reconciliation")
 EVOLUTION_EVENTS_MIGRATION = (5, "evolution-events")
 EVOLUTION_CONTENT_DEDUP_MIGRATION = (6, "evolution-content-dedup")
+QUOTE_FRESHNESS_MIGRATION = (7, "quote-freshness-observation")
 
 STRATEGY_COLUMNS = {
     "strategy_definition_id": (
@@ -60,6 +61,8 @@ def apply_migrations(
         _record_migration(conn, EVOLUTION_EVENTS_MIGRATION)
         _add_missing_evolution_content_key_column(conn)
         _record_migration(conn, EVOLUTION_CONTENT_DEDUP_MIGRATION)
+        _create_quote_freshness_tables(conn)
+        _record_migration(conn, QUOTE_FRESHNESS_MIGRATION)
         _add_missing_network_retry_columns(conn)
         conn.commit()
     except BaseException:
@@ -350,6 +353,57 @@ def _add_missing_evolution_content_key_column(
         """
         CREATE INDEX IF NOT EXISTS idx_evolution_events_content_key
         ON evolution_events(variant_content_key) WHERE accepted = 0
+        """
+    )
+
+
+def _create_quote_freshness_tables(conn: sqlite3.Connection) -> None:
+    """Issue #394 PR-Q1: ISOLATED observation tables for bypass quote
+    sampling. Production market_snapshots is never written by these paths."""
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS quote_freshness_samples (
+            id INTEGER PRIMARY KEY,
+            market_id TEXT NOT NULL,
+            fetched_at TEXT NOT NULL,
+            fetch_status TEXT NOT NULL,
+            failed_reason TEXT,
+            quotes_json TEXT,
+            quotes_sha256 TEXT
+        )
+        """
+    )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS quote_freshness_observations (
+            id INTEGER PRIMARY KEY,
+            market_id TEXT NOT NULL,
+            phase TEXT NOT NULL,
+            decision_ts TEXT NOT NULL,
+            research_created_at TEXT,
+            research_snapshot_id INTEGER,
+            research_snapshot_captured_at TEXT,
+            age_h REAL,
+            kickoff TEXT,
+            sample_id INTEGER,
+            fetch_status TEXT NOT NULL,
+            failed_reason TEXT,
+            leader_flip INTEGER,
+            max_price_drift TEXT,
+            threshold_verdict_diff INTEGER,
+            UNIQUE (market_id, phase, decision_ts)
+        )
+        """
+    )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS quote_freshness_alerts (
+            id INTEGER PRIMARY KEY,
+            kind TEXT NOT NULL,
+            raised_at TEXT NOT NULL,
+            detail TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'open'
+        )
         """
     )
 

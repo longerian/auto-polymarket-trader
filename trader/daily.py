@@ -11,6 +11,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from trader import quote_freshness
 from trader.models import (
     FootballMarket,
     Outcome,
@@ -373,6 +374,24 @@ def prepare_t2_run(
     )
 
 
+def _quote_freshness_thresholds(conn) -> tuple | None:
+    """Baseline (V1.1.1) min_top/min_gap for verdict-difference metrics."""
+    try:
+        import json as _json
+        from decimal import Decimal as _D
+        row = conn.execute(
+            "SELECT parameters_json FROM strategy_definitions "
+            "WHERE strategy_key='football_1x2_bounded_loss' AND version='1.1.1'"
+        ).fetchone()
+        if row is None:
+            return None
+        params = _json.loads(row["parameters_json"])
+        return (_D(params["minimum_top_probability"]),
+                _D(params["minimum_top_gap"]))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def finalize_daily_run(
     storage,
     config,
@@ -381,6 +400,7 @@ def finalize_daily_run(
     now: datetime,
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None = None,
+    freshness_public: Any | None = None,
 ) -> DailyFinalizeResult:
     daily_run_dir = _validated_run_dir(Path(runs_dir), run_id)
     manifest_path = daily_run_dir / "candidates.json"
@@ -496,6 +516,29 @@ def finalize_daily_run(
         and frozen_context.decision_ts is not None
     ):
         decision_now = frozen_context.decision_ts
+    # Issue #394 PR-Q1: bypass quote-freshness observation. OBSERVATION
+    # ONLY — writes isolated tables, never mutates market_snapshots or
+    # the frozen decision context above, never blocks finalize (fail-open).
+    if freshness_public is not None:
+        try:
+            with storage.transaction() as _qf_conn:
+                _thresholds = _quote_freshness_thresholds(_qf_conn)
+                quote_freshness.observe_finalize_batch(
+                    _qf_conn,
+                    freshness_public,
+                    candidates=[
+                        {
+                            "market_id": c.market_id,
+                            "kickoff": c.kickoff_utc,
+                            "phase": "T24",
+                        }
+                        for c in manifest.candidates
+                    ],
+                    decision_ts=decision_now,
+                    thresholds=_thresholds,
+                )
+        except Exception:  # noqa: BLE001 — observation must never block
+            pass
     # R9 (PR #118 P0-1): the v1 paper preflight's reference equity is
     # explicitly the CHECKPOINT value — the retry-time
     # latest_account_snapshot() can never re-size the baseline. The
