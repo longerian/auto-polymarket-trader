@@ -410,6 +410,7 @@ def _downgrade_to_v3(path: Path) -> Path:
     _mutate(
         path,
         "DELETE FROM v3_schema_migrations WHERE version >= 4",
+        "DROP TABLE daily_review_sidecar_child_job_bindings",
         "DROP TABLE daily_review_sidecar_spawn_provider_reconciliations",
         "DROP TABLE daily_review_sidecar_spawn_provider_outcomes",
         "DROP TABLE daily_review_sidecar_spawn_provider_attempts",
@@ -430,6 +431,7 @@ def _downgrade_to_v4(path: Path) -> Path:
     _mutate(
         path,
         "DELETE FROM v3_schema_migrations WHERE version >= 5",
+        "DROP TABLE daily_review_sidecar_child_job_bindings",
         "DROP TABLE daily_review_sidecar_spawn_provider_reconciliations",
         "DROP TABLE daily_review_sidecar_spawn_provider_outcomes",
         "DROP TABLE daily_review_sidecar_spawn_provider_attempts",
@@ -450,6 +452,7 @@ def _downgrade_to_v2(path: Path) -> Path:
     _mutate(
         path,
         "DELETE FROM v3_schema_migrations WHERE version >= 3",
+        "DROP TABLE daily_review_sidecar_child_job_bindings",
         "DROP TABLE daily_review_sidecar_spawn_provider_reconciliations",
         "DROP TABLE daily_review_sidecar_spawn_provider_outcomes",
         "DROP TABLE daily_review_sidecar_spawn_provider_attempts",
@@ -471,6 +474,7 @@ def _downgrade_to_v1(path: Path) -> Path:
     _mutate(
         path,
         "DELETE FROM v3_schema_migrations WHERE version >= 2",
+        "DROP TABLE daily_review_sidecar_child_job_bindings",
         "DROP TABLE daily_review_sidecar_spawn_provider_reconciliations",
         "DROP TABLE daily_review_sidecar_spawn_provider_outcomes",
         "DROP TABLE daily_review_sidecar_spawn_provider_attempts",
@@ -562,7 +566,7 @@ def _running(
 
 def test_fresh_store_initializes_the_event_ledger_shape(tmp_path):
     with _open(tmp_path) as store:
-        assert V3_SCHEMA_VERSION == 13
+        assert V3_SCHEMA_VERSION == 14
         repo = store.job_repository()
         repo.create(_scheduled_job())
 
@@ -617,8 +621,9 @@ def test_fresh_store_initializes_the_event_ledger_shape(tmp_path):
             (9, "daily-review-sidecar-checkpoints-v1"),
             (10, "daily-review-sidecar-prepare-manifests-v1"),
             (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
-    (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
-    (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+            (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (14, "daily-review-sidecar-child-job-bindings-v1"),
         ]
 
 
@@ -844,8 +849,9 @@ def test_exact_v2_store_upgrades_to_v3_preserving_rows(tmp_path):
             (9, "daily-review-sidecar-checkpoints-v1"),
             (10, "daily-review-sidecar-prepare-manifests-v1"),
             (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
-    (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
-    (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+            (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (14, "daily-review-sidecar-child-job-bindings-v1"),
         ]
         assert "job_transition_events" in _table_names(path)
         assert _dump_jobs(path) == before
@@ -894,8 +900,9 @@ def test_v2_to_v3_migration_rolls_back_ddl_and_ledger_together(tmp_path):
             (9, "daily-review-sidecar-checkpoints-v1"),
             (10, "daily-review-sidecar-prepare-manifests-v1"),
             (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
-    (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
-    (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+            (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (14, "daily-review-sidecar-child-job-bindings-v1"),
         ]
 
 
@@ -973,7 +980,7 @@ def test_concurrent_exact_v2_upgrades_both_opens_succeed(tmp_path, monkeypatch):
         )
         assert (
             conn.execute("SELECT COUNT(*) FROM v3_schema_migrations"
-            ).fetchone()[0] == 13
+            ).fetchone()[0] == 14
         )
     finally:
         conn.close()
@@ -1057,8 +1064,9 @@ def test_exact_v3_store_upgrades_to_v4_marker_preserving_rows(tmp_path):
             (9, "daily-review-sidecar-checkpoints-v1"),
             (10, "daily-review-sidecar-prepare-manifests-v1"),
             (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
-    (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
-    (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+            (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (14, "daily-review-sidecar-child-job-bindings-v1"),
         ]
         assert _dump_jobs(path) == jobs_before
         assert _dump_events(path) == events_before
@@ -1143,7 +1151,7 @@ def test_concurrent_exact_v3_upgrades_both_opens_succeed(tmp_path, monkeypatch):
         )
         assert (
             conn.execute("SELECT COUNT(*) FROM v3_schema_migrations"
-            ).fetchone()[0] == 13
+            ).fetchone()[0] == 14
         )
     finally:
         conn.close()
@@ -1179,8 +1187,8 @@ def test_v5_store_fences_older_binaries_and_a_newer_ledger_fences_this_one(
             monkeypatch.undo()
         assert _ledger(path)[-1] == (
             (
-                13,
-                "daily-review-sidecar-spawn-provider-reconciliations-v1",
+                14,
+                "daily-review-sidecar-child-job-bindings-v1",
             )
         )
 
@@ -1188,7 +1196,7 @@ def test_v5_store_fences_older_binaries_and_a_newer_ledger_fences_this_one(
     _mutate(
         path,
         "INSERT INTO v3_schema_migrations(version, name, applied_at) "
-        "VALUES (14, 'future', '2027-01-01T00:00:00Z')",
+        "VALUES (15, 'future', '2027-01-01T00:00:00Z')",
     )
     with pytest.raises(V3StoreIdentityError) as excinfo:
         CandidateStore.open(path)
@@ -1229,8 +1237,9 @@ def test_exact_v4_store_upgrades_to_v5_marker_preserving_rows(tmp_path):
             (9, "daily-review-sidecar-checkpoints-v1"),
             (10, "daily-review-sidecar-prepare-manifests-v1"),
             (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
-    (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
-    (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+            (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+            (14, "daily-review-sidecar-child-job-bindings-v1"),
         ]
         assert _dump_jobs(path) == jobs_before
         assert _dump_events(path) == events_before
@@ -1323,7 +1332,7 @@ def test_concurrent_exact_v4_upgrades_both_opens_succeed(tmp_path, monkeypatch):
         )
         assert (
             conn.execute("SELECT COUNT(*) FROM v3_schema_migrations"
-            ).fetchone()[0] == 13
+            ).fetchone()[0] == 14
         )
     finally:
         conn.close()
