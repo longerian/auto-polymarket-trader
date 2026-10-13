@@ -1939,9 +1939,11 @@ def test_module_imports_only_allowed_dependencies():
     # additive descriptor-scoped terminal-proof inventory module over
     # the same existing contracts, V3-04V3c4c2 added the additive
     # inventory-gated spawn completion module over the same existing
-    # contracts, and V3-04V3d1 added the additive prospective
+    # contracts, V3-04V3d1 added the additive prospective
     # child-job specification projection module over the same existing
-    # contracts; the 04A module's own dependency
+    # contracts, and V3-04V3d3b added the additive pure child-binding
+    # evidence codec module over the same existing contracts; the 04A
+    # module's own dependency
     # fence above is unchanged.
     assert package_imports == {
         "trader.application.product_control_read",
@@ -1962,6 +1964,7 @@ def test_module_imports_only_allowed_dependencies():
         "trader.application.sidecar_spawn_provider_reconciliation",
         "trader.application.sidecar_spawn_terminal_inventory",
         "trader.application.sidecar_child_job_spec",
+        "trader.application.sidecar_child_binding_evidence",
         "trader.persistence.sidecar_spawn_attempt_request",
         "trader.persistence.sidecar_spawn_provider_outcome",
         "trader.persistence.sidecar_spawn_provider_reconciliation",

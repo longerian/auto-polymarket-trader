@@ -387,6 +387,32 @@ schedule/deadline/attempts/capacity/retry policy is chosen, and the
 projection performs zero port calls and zero IO. The consumed c4c2
 private validation handoff stays module-private and is exported
 nowhere.
+
+It also exposes the additive V3-04V3d3b pure child-binding evidence
+codec in ``trader.application.sidecar_child_binding_evidence``: the
+frozen codec contract version, the four distinct domain-separation
+payload markers, the structural bounds, the typed fixed-secret-safe
+``SidecarChildBindingEvidenceRejection``, the immutable
+``SidecarChildBindingCanonicalPayload`` bytes-plus-digest value and
+the plain structural ``SidecarChildBindingRowStructure``/
+``SidecarChildBindingEvidenceStructure`` results, the four pure
+canonical encoders (whole-batch source payload from one genuine
+committed c4c2 completion revalidated through the existing private
+handoff invoked via the unchanged c4d1 projector, per-unit child
+input payload embedding the accepted handle as a named scalar,
+complete ``DomainJob`` snapshot bytes, and the envelope decision
+record over caller-supplied untrusted policy text), and the one
+detached ``validate_sidecar_child_binding_evidence_rows(completion,
+rows)`` structural validator that reprojects from the genuine
+completion, decodes every BLOB independently under the strict
+canonical UTF-8 JSON profile, checks all four digests and every
+redundant column, and returns a plain structural result or ``None``.
+The codec creates no child job, binding row, durable resolver,
+repository transaction, runtime action, or write authority: it
+recognizes no policy marker as authorized, chooses no times, attempts,
+admission, or input-ref policy, performs zero port calls and zero IO,
+and the consumed c4c2 private validation handoff stays module-private
+and is exported nowhere.
 """
 
 from trader.application.product_control_read import (
@@ -432,6 +458,23 @@ from trader.application.product_control_read import (
 from trader.application.product_control_store import (
     PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA,
     ProductControlStoreSnapshotAdapter,
+)
+from trader.application.sidecar_child_binding_evidence import (
+    SIDECAR_CHILD_BINDING_CHILD_INPUT_PAYLOAD_SCHEMA,
+    SIDECAR_CHILD_BINDING_CHILD_JOB_SNAPSHOT_SCHEMA,
+    SIDECAR_CHILD_BINDING_ENVELOPE_PAYLOAD_SCHEMA,
+    SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION,
+    SIDECAR_CHILD_BINDING_SCHEMA_VERSION,
+    SIDECAR_CHILD_BINDING_SOURCE_PAYLOAD_SCHEMA,
+    SidecarChildBindingCanonicalPayload,
+    SidecarChildBindingEvidenceRejection,
+    SidecarChildBindingEvidenceStructure,
+    SidecarChildBindingRowStructure,
+    encode_sidecar_child_binding_envelope,
+    encode_sidecar_child_binding_source_payload,
+    encode_sidecar_child_input_payload,
+    encode_sidecar_child_job_snapshot,
+    validate_sidecar_child_binding_evidence_rows,
 )
 from trader.application.sidecar_child_job_spec import (
     SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
@@ -760,6 +803,12 @@ __all__ = [
     "SIDECAR_CHILD_JOB_SPEC_JOB_ID_PREFIX",
     "SIDECAR_CHILD_JOB_SPEC_JOB_ID_SCHEMA",
     "SIDECAR_CHILD_JOB_TYPE",
+    "SIDECAR_CHILD_BINDING_CHILD_INPUT_PAYLOAD_SCHEMA",
+    "SIDECAR_CHILD_BINDING_CHILD_JOB_SNAPSHOT_SCHEMA",
+    "SIDECAR_CHILD_BINDING_ENVELOPE_PAYLOAD_SCHEMA",
+    "SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION",
+    "SIDECAR_CHILD_BINDING_SCHEMA_VERSION",
+    "SIDECAR_CHILD_BINDING_SOURCE_PAYLOAD_SCHEMA",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "AssembleSidecarPrepareManifestRequest",
@@ -908,6 +957,10 @@ __all__ = [
     "SidecarSpawnUnitDescriptor",
     "SidecarChildJobSpec",
     "SidecarChildJobSpecRejection",
+    "SidecarChildBindingCanonicalPayload",
+    "SidecarChildBindingEvidenceRejection",
+    "SidecarChildBindingEvidenceStructure",
+    "SidecarChildBindingRowStructure",
     "VerifySidecarCollectEffectRequest",
     "VerifySidecarPrepareEffectRequest",
     "VerifySidecarSpawnEffectRequest",
@@ -917,4 +970,9 @@ __all__ = [
     "build_sidecar_spawn_provider_reconciliation_binding",
     "produce_daily_review_prepare_facts",
     "project_sidecar_child_job_specs",
+    "encode_sidecar_child_binding_envelope",
+    "encode_sidecar_child_binding_source_payload",
+    "encode_sidecar_child_input_payload",
+    "encode_sidecar_child_job_snapshot",
+    "validate_sidecar_child_binding_evidence_rows",
 ]
