@@ -1,0 +1,245 @@
+{
+  "as_of": "2026-10-14T00:00:00Z",
+  "generated_at": "2026-10-13T23:34:57.609643+00:00",
+  "audit": "PR-C0 strategy quality decision (issue #389), read-only",
+  "trader_db": {
+    "path": "/home/longerian/Documents/auto-polymarket-trader/data/trader.db",
+    "sha256": "a13885216e3340bdd7dee860b8e97f11f300ff436c94bfbc19bfc02a11e180da",
+    "size_bytes": 192536576
+  },
+  "repo_head": "d6cb098b78490c60a2bb2b01fcae77718eafd5e8",
+  "strategy_definitions": {
+    "4": {
+      "id": 4,
+      "strategy_key": "football_1x2_bounded_loss",
+      "version": "1.1.1",
+      "lifecycle": "live",
+      "code_revision": "sha256:a014ab2821cfa01ef20dce775b7bcdfe1122f710d398f67bd0ba65231b2b573c",
+      "created_at": "2026-08-28T14:00:06.123893Z"
+    },
+    "5": {
+      "id": 5,
+      "strategy_key": "football_1x2_edge_sized",
+      "version": "2.0.0",
+      "lifecycle": "paper",
+      "code_revision": "sha256:01f0c0501c62945540e044485aa3af3c0b6c03510757d66448a9c649c5c13343",
+      "created_at": "2026-08-29T14:06:26.093346Z"
+    },
+    "6": {
+      "id": 6,
+      "strategy_key": "football_1x2_edge_sized",
+      "version": "2.1.0",
+      "lifecycle": "paper",
+      "code_revision": "sha256:a5d88aa4d81dee883e23fa7127d1b4fb7c783bc17ef9e9af547afadcbab80ccb",
+      "created_at": "2026-09-12T07:30:03.505761Z"
+    },
+    "7": {
+      "id": 7,
+      "strategy_key": "football_1x2_bounded_loss",
+      "version": "1.2.0",
+      "lifecycle": "retired",
+      "code_revision": "sha256:a014ab2821cfa01ef20dce775b7bcdfe1122f710d398f67bd0ba65231b2b573c",
+      "created_at": "2026-09-12T14:15:08.083979Z"
+    },
+    "8": {
+      "id": 8,
+      "strategy_key": "football_1x2_edge_sized",
+      "version": "2.2.0",
+      "lifecycle": "paper",
+      "code_revision": "sha256:93503ca8969c21143da8ceee79aa91ad365cc914fc3ac9d5f100411963da94fe",
+      "created_at": "2026-09-17T15:04:45.730366Z"
+    },
+    "9": {
+      "id": 9,
+      "strategy_key": "football_1x2_edge_sized",
+      "version": "2.3.0",
+      "lifecycle": "paper",
+      "code_revision": "sha256:f75917644b529bb366ed96a078d6d9551712576c0191c352fe049904fcdc723b",
+      "created_at": "2026-09-18T02:15:03.949983Z"
+    },
+    "10": {
+      "id": 10,
+      "strategy_key": "football_1x2_edge_sized",
+      "version": "2.4.0",
+      "lifecycle": "paper",
+      "code_revision": "sha256:c5f82837f5990431e77afdb1310bbeeca3b0a1cd70bd04116cfdd9f8c3f5ef21",
+      "created_at": "2026-09-18T06:30:06.530112Z"
+    },
+    "11": {
+      "id": 11,
+      "strategy_key": "football_1x2_edge_sized",
+      "version": "2.5.0",
+      "lifecycle": "paper",
+      "code_revision": "sha256:f0f00b1b0d9d6c83a3dbe78daf23daad16cb9c1d2d1c7bd3f6455b14734e9586",
+      "created_at": "2026-09-18T12:45:07.501558Z"
+    },
+    "12": {
+      "id": 12,
+      "strategy_key": "football_1x2_edge_sized",
+      "version": "2.6.0",
+      "lifecycle": "paper",
+      "code_revision": "sha256:76a5cc7a673857720fa4bf9236247d193cca817f43896cec9a59c7105bdf3181",
+      "created_at": "2026-09-20T08:45:12.018184Z"
+    },
+    "13": {
+      "id": 13,
+      "strategy_key": "football_1x2_edge_sized",
+      "version": "2.6.1",
+      "lifecycle": "paper",
+      "code_revision": "sha256:60a26c910a4f58f463b90a765ae61c494d7a53e8560f50408e64b4bd75193bb3",
+      "created_at": "2026-09-21T01:27:59.334321Z"
+    },
+    "14": {
+      "id": 14,
+      "strategy_key": "football_1x2_bounded_loss",
+      "version": "1.3.0",
+      "lifecycle": "shadow",
+      "code_revision": "sha256:a014ab2821cfa01ef20dce775b7bcdfe1122f710d398f67bd0ba65231b2b573c",
+      "created_at": "2026-10-01T13:11:26.211708Z"
+    }
+  },
+  "performance": {
+    "4": {
+      "label": "V1.1.1 bounded_loss (live)",
+      "rows": 844,
+      "settled": 633,
+      "hits": 365,
+      "losses": 268,
+      "sum_ret_per_share": 67.69,
+      "realized_pnl": 10.619399999999997,
+      "first_decision": "2026-08-07T03:46:24.839671Z",
+      "last_decision": "2026-10-13T17:49:19.715762Z"
+    },
+    "7": {
+      "label": "V1.2.0 bounded_loss (retired)",
+      "rows": 147,
+      "settled": 111,
+      "hits": 71,
+      "losses": 40,
+      "sum_ret_per_share": 0.09000000000000062,
+      "realized_pnl": null,
+      "first_decision": "2026-09-12T14:31:26.873706Z",
+      "last_decision": "2026-09-20T15:30:52.216163Z"
+    },
+    "14": {
+      "label": "V1.3.0 bounded_loss (shadow)",
+      "rows": 123,
+      "settled": 46,
+      "hits": 32,
+      "losses": 14,
+      "sum_ret_per_share": 2.4900000000000007,
+      "realized_pnl": null,
+      "first_decision": "2026-10-08T00:19:11.205234Z",
+      "last_decision": "2026-10-13T17:49:19.715762Z"
+    },
+    "5": {
+      "label": "V2.0.0 edge_sized (paper)",
+      "rows": 7,
+      "settled": 7,
+      "hits": 1,
+      "losses": 6,
+      "sum_ret_per_share": 0.33999999999999997,
+      "realized_pnl": 19.82,
+      "first_decision": "2026-08-30T00:11:04.495260Z",
+      "last_decision": "2026-09-11T00:15:59.006014Z"
+    },
+    "6": {
+      "label": "V2.1.0 edge_sized (paper)",
+      "rows": 10,
+      "settled": 10,
+      "hits": 2,
+      "losses": 8,
+      "sum_ret_per_share": 0.79,
+      "realized_pnl": 28.440000000000005,
+      "first_decision": "2026-09-12T12:09:48.293498Z",
+      "last_decision": "2026-09-17T00:07:49.021119Z"
+    },
+    "8": {
+      "label": "V2.2.0 edge_sized (paper)",
+      "rows": 0,
+      "settled": null,
+      "hits": null,
+      "losses": null,
+      "sum_ret_per_share": null,
+      "realized_pnl": null,
+      "first_decision": null,
+      "last_decision": null
+    },
+    "9": {
+      "label": "V2.3.0 edge_sized (paper)",
+      "rows": 0,
+      "settled": null,
+      "hits": null,
+      "losses": null,
+      "sum_ret_per_share": null,
+      "realized_pnl": null,
+      "first_decision": null,
+      "last_decision": null
+    },
+    "10": {
+      "label": "V2.4.0 edge_sized (paper)",
+      "rows": 0,
+      "settled": null,
+      "hits": null,
+      "losses": null,
+      "sum_ret_per_share": null,
+      "realized_pnl": null,
+      "first_decision": null,
+      "last_decision": null
+    },
+    "11": {
+      "label": "V2.5.0 edge_sized (paper)",
+      "rows": 2,
+      "settled": 2,
+      "hits": 0,
+      "losses": 2,
+      "sum_ret_per_share": -0.21000000000000002,
+      "realized_pnl": -9.8,
+      "first_decision": "2026-09-20T00:10:58.914800Z",
+      "last_decision": "2026-09-20T00:10:58.914800Z"
+    },
+    "12": {
+      "label": "V2.6.0 edge_sized (paper)",
+      "rows": 2,
+      "settled": 2,
+      "hits": 0,
+      "losses": 2,
+      "sum_ret_per_share": -0.54,
+      "realized_pnl": -12.68,
+      "first_decision": "2026-09-20T14:00:59.700682Z",
+      "last_decision": "2026-09-20T14:00:59.700682Z"
+    },
+    "13": {
+      "label": "V2.6.1 edge_sized (paper)",
+      "rows": 3,
+      "settled": 2,
+      "hits": 0,
+      "losses": 2,
+      "sum_ret_per_share": -0.21,
+      "realized_pnl": -10.17,
+      "first_decision": "2026-10-09T00:16:42.696819Z",
+      "last_decision": "2026-10-13T00:21:47.103934Z"
+    }
+  },
+  "gepa_g1_v4_shadow": {
+    "ledger_path": "/home/longerian/Documents/wt-gepa-lab/gepa_lab/shadow/g1_ledger.jsonl",
+    "rows": 61,
+    "bets": 31,
+    "abstains": 30,
+    "settled": 25,
+    "wins": 0,
+    "losses": 25,
+    "pnl_sum": -1,
+    "date_range": [
+      "2026-09-24",
+      "2026-10-13"
+    ],
+    "abstain_with_null_poly_price": 21,
+    "ledger_sha256": "862f0ce2718d0463fe6c513e6c8801c723c4e1cc943fda2c6d186eada2d04790"
+  },
+  "notes": [
+    "decision_return_per_share sums are paper (limit-approval-conditional) metrics, NOT fillable net alpha",
+    "V1.2/V1.3 incremental-value verdicts come from merged PR #393 (INCONCLUSIVE, direction negative)",
+    "V2 perf columns 8/9/10 have zero strategy rows (defs registered, never deployed)"
+  ]
+}
