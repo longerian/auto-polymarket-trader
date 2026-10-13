@@ -1439,6 +1439,120 @@ def test_value_subclasses_reject_the_exact_type_fence(tmp_path):
                 attempt()
 
 
+# -- 9c. R2 residual regressions -------------------------------------------------------
+
+
+def test_uninitialized_exact_values_fail_closed(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "uninitialized.db") as scene:
+        completion, _ = _committed(scene)
+        specs = project_sidecar_child_job_specs(completion)
+        spec = specs[0]
+        input_ev = encode_sidecar_child_input_payload(spec)
+        job = _initial_snapshot(spec, input_hash=input_ev.sha256)
+        from trader.application import SidecarChildJobSpec
+
+        uninitialized_job = DomainJob.__new__(DomainJob)
+        for attempt in (
+            lambda: encode_sidecar_child_job_snapshot(uninitialized_job),
+            lambda: encode_sidecar_child_binding_envelope(
+                spec,
+                uninitialized_job,
+                POLICY_CONTRACT,
+                POLICY_CONTRACT_VERSION,
+                input_ev.sha256,
+            ),
+        ):
+            with pytest.raises(SidecarChildBindingEvidenceRejection) as error:
+                attempt()
+            assert error.value.__suppress_context__ is True
+        uninitialized_spec = SidecarChildJobSpec.__new__(SidecarChildJobSpec)
+        for attempt in (
+            lambda: encode_sidecar_child_input_payload(uninitialized_spec),
+            lambda: encode_sidecar_child_binding_envelope(
+                uninitialized_spec,
+                job,
+                POLICY_CONTRACT,
+                POLICY_CONTRACT_VERSION,
+                input_ev.sha256,
+            ),
+        ):
+            with pytest.raises(SidecarChildBindingEvidenceRejection) as error:
+                attempt()
+            assert error.value.__suppress_context__ is True
+
+
+def test_structure_construction_rejects_hostile_nested_rows():
+    digest = _digest(b"x")
+    valid_row = SidecarChildBindingRowStructure(
+        unit_ordinal=1,
+        unit_id="unit-1",
+        spec_id="spec-1",
+        child_job_id="job-1",
+        child_input_ref=DEFAULT_INPUT_REF,
+        child_input_hash=digest,
+        child_max_attempts=1,
+        child_created_at=CREATED_AT.isoformat(),
+        child_scheduled_at=SCHEDULED_AT.isoformat(),
+        child_deadline_at=DEADLINE_AT.isoformat(),
+        policy_contract=POLICY_CONTRACT,
+        policy_contract_version=1,
+    )
+    uninitialized_row = SidecarChildBindingRowStructure.__new__(
+        SidecarChildBindingRowStructure
+    )
+    for bad_rows in ((object(),), (uninitialized_row,)):
+        with pytest.raises(ValueError) as error:
+            SidecarChildBindingEvidenceStructure(
+                codec_contract_version=1,
+                occurrence_id="occ-dr-1",
+                batch_unit_count=1,
+                rows=bad_rows,
+            )
+        assert error.value.__suppress_context__ is True
+        rendered = repr(error.value) + str(error.value)
+        assert "unit_ordinal" not in rendered
+    # Control: the exact valid row still constructs.
+    structure = SidecarChildBindingEvidenceStructure(
+        codec_contract_version=1,
+        occurrence_id="occ-dr-1",
+        batch_unit_count=1,
+        rows=(valid_row,),
+    )
+    assert structure.rows == (valid_row,)
+
+
+def test_optional_snapshot_scalars_require_exact_builtins(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "output-scalars.db") as scene:
+        completion, _ = _committed(scene)
+        specs = project_sidecar_child_job_specs(completion)
+        spec = specs[0]
+        input_ev = encode_sidecar_child_input_payload(spec)
+        base = _initial_snapshot(spec, input_hash=input_ev.sha256)
+        completed = dataclasses.replace(
+            base,
+            status=JobStatus.COMPLETED,
+            output_ref="runs/drift/output.json",
+            output_hash="1" * 64,
+            completed_at=DEADLINE_AT,
+        )
+        # Controls: exact-built-in optional scalars encode as pure
+        # data even on non-initial snapshots.
+        json.loads(encode_sidecar_child_job_snapshot(completed).payload.decode("utf-8"))
+        runtime = dataclasses.replace(base, runtime_ref="runtime-value")
+        json.loads(encode_sidecar_child_job_snapshot(runtime).payload.decode("utf-8"))
+        # A str-subclass scalar passes the V3-02 isinstance fences but
+        # never this codec's exact-built-in boundary.
+        for drifted in (
+            dataclasses.replace(completed, output_ref=_StrSub(completed.output_ref)),
+            dataclasses.replace(completed, output_hash=_StrSub(completed.output_hash)),
+            dataclasses.replace(base, runtime_ref=_StrSub("runtime-value")),
+            dataclasses.replace(base, input_ref=_StrSub(DEFAULT_INPUT_REF)),
+        ):
+            with pytest.raises(SidecarChildBindingEvidenceRejection) as error:
+                encode_sidecar_child_job_snapshot(drifted)
+            assert error.value.__suppress_context__ is True
+
+
 # --  10. genuine-source entry authority -----------------------------------------------
 
 

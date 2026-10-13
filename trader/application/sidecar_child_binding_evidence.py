@@ -348,7 +348,24 @@ class SidecarChildBindingEvidenceStructure:
             raise ValueError(
                 "rows must be one structure per batch unit in ordinal order"
             ) from None
-        ordinals = tuple(row.unit_ordinal for row in self.rows)
+        for row in self.rows:
+            if type(row) is not SidecarChildBindingRowStructure:
+                raise ValueError(
+                    "rows must be one structure per batch unit in ordinal order"
+                ) from None
+        # Every nested row's own frozen invariants are re-run inside one
+        # normalizing boundary before any field is read, so an
+        # exact-class-but-uninitialized or reflectively invalid nested
+        # value rejects as this one fixed value-free error instead of a
+        # raw attribute failure.
+        try:
+            for row in self.rows:
+                SidecarChildBindingRowStructure.__post_init__(row)
+            ordinals = tuple(row.unit_ordinal for row in self.rows)
+        except Exception:
+            raise ValueError(
+                "rows must be one structure per batch unit in ordinal order"
+            ) from None
         if ordinals != tuple(range(1, self.batch_unit_count + 1)):
             raise ValueError(
                 "rows must be one structure per batch unit in ordinal order"
@@ -873,47 +890,57 @@ def _snapshot_is_encodable(job: DomainJob) -> bool:
     Requires the exact nested classes ``DomainJob``'s own
     isinstance-based constructor alone cannot distinguish — the exact
     ``JobIdentity``, ``JobStatus``, and ``ErrorClassification``
-    classes, exact built-in scalars, and exact ``datetime`` instants —
+    classes, exact built-in scalars (including every optional text
+    field such as ``output_ref``), and exact ``datetime`` instants —
     then re-runs the frozen ``JobIdentity`` and ``DomainJob``
     constructors (and the error pair's own constructor when present)
-    over the supplied value. A reflectively invalid snapshot
-    normalizes to a plain ``False``, never a raw nested error.
+    over the supplied value. Every field access, exact-class check,
+    and constructor rerun sits inside one normalizing boundary, so an
+    exact-class-but-uninitialized value as well as a reflectively
+    invalid snapshot normalizes to a plain ``False``, never a raw
+    nested error.
     """
 
-    if (
-        type(job.identity) is not JobIdentity
-        or type(job.status) is not JobStatus
-        or type(job.identity.subject_type) is not JobSubjectType
-    ):
-        return False
-    for name in ("job_id", "job_type", "subject_id", "idempotency_key"):
-        if type(getattr(job.identity, name)) is not str:
-            return False
-    for name in ("input_ref", "input_hash", "lease_owner", "claim_token"):
-        if type(getattr(job, name)) is not str and getattr(job, name) is not None:
-            return False
-    if type(job.output_hash) is not str and job.output_hash is not None:
-        return False
-    if type(job.runtime_ref) is not str and job.runtime_ref is not None:
-        return False
-    for name in ("attempt_count", "max_attempts"):
-        if type(getattr(job, name)) is not int:
-            return False
-    for name in (
-        "scheduled_at",
-        "deadline_at",
-        "created_at",
-        "started_at",
-        "completed_at",
-        "lease_until",
-    ):
-        value = getattr(job, name)
-        if value is not None and type(value) is not datetime:
-            return False
-    error = job.error_classification
-    if error is not None and type(error) is not ErrorClassification:
-        return False
     try:
+        if (
+            type(job.identity) is not JobIdentity
+            or type(job.status) is not JobStatus
+            or type(job.identity.subject_type) is not JobSubjectType
+        ):
+            return False
+        for name in ("job_id", "job_type", "subject_id", "idempotency_key"):
+            if type(getattr(job.identity, name)) is not str:
+                return False
+        for name in ("input_ref", "input_hash"):
+            if type(getattr(job, name)) is not str:
+                return False
+        for name in (
+            "lease_owner",
+            "claim_token",
+            "output_ref",
+            "output_hash",
+            "runtime_ref",
+        ):
+            value = getattr(job, name)
+            if value is not None and type(value) is not str:
+                return False
+        for name in ("attempt_count", "max_attempts"):
+            if type(getattr(job, name)) is not int:
+                return False
+        for name in (
+            "scheduled_at",
+            "deadline_at",
+            "created_at",
+            "started_at",
+            "completed_at",
+            "lease_until",
+        ):
+            value = getattr(job, name)
+            if value is not None and type(value) is not datetime:
+                return False
+        error = job.error_classification
+        if error is not None and type(error) is not ErrorClassification:
+            return False
         JobIdentity.__post_init__(job.identity)
         if error is not None:
             ErrorClassification.__post_init__(error)
