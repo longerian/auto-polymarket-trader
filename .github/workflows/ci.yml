@@ -53,7 +53,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+          # cache: pip removed (2026-10-13): GH Actions cache restore pulled a
+          # ~357MB archive from productionresultssa*.blob.core.windows.net on
+          # EVERY job. Self-hosted runners keep a persistent venv at
+          # $HOME/.cache/ci-venv (pyproject-hash idempotent install below), so
+          # the remote cache is pure overhead — it burned ~67GB of proxy quota
+          # in one day (142 jobs x 357MB x3 rate node). Do not re-add.
       - name: Resolve CI_VENV (#344 per-machine isolation)
         # Workflow env blocks cannot expand $HOME; resolve it per-job so each
         # machine (m5-ultra / wsl01) keeps its own venv under its own home.
@@ -126,7 +131,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+          # cache: pip removed (2026-10-13) — see focused-tests note; remote
+          # cache restore pulled ~357MB/job from GH's Azure storage and burned
+          # proxy quota for nothing (persistent venv makes it redundant).
       - name: Resolve CI_VENV (#344 per-machine isolation)
         run: echo "CI_VENV=$HOME/.cache/ci-venv/py312" >> "$GITHUB_ENV"
       - name: Restore persistent venv
