@@ -67,6 +67,7 @@ FULL_LEDGER = [
     (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
     (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
     (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
+    (14, "daily-review-sidecar-child-job-bindings-v1"),
 ]
 V12_LEDGER = FULL_LEDGER[:12]
 V11_LEDGER = FULL_LEDGER[:11]
@@ -279,7 +280,7 @@ REPRESENTATIVE_TABLES = ["candidates", "jobs"]
 def test_fresh_v13_initialization_and_exact_reopen(tmp_path):
     path = tmp_path / "fresh-v13.db"
     with CandidateStore.open(path) as store:
-        assert V3_SCHEMA_VERSION == 13
+        assert V3_SCHEMA_VERSION == 14
         conn = store.conn
         assert {
             str(row[1])
@@ -596,7 +597,7 @@ def test_concurrent_exact_v12_opens_leave_one_exact_v13_generation(
             conn.execute(
                 "SELECT COUNT(*) FROM v3_schema_migrations"
             ).fetchone()[0]
-            == 13
+            == 14
         )
     finally:
         conn.close()
@@ -638,7 +639,7 @@ def test_v13_ledger_gapped_unknown_and_newer_histories_fail_closed(tmp_path):
         ),
         "newer": (
             "INSERT INTO v3_schema_migrations(version, name, applied_at) "
-            "VALUES (14, 'future', '2027-01-01T00:00:00Z')",
+            "VALUES (15, 'future', '2027-01-01T00:00:00Z')",
             "newer_schema",
         ),
     }

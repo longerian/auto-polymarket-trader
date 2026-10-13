@@ -23,8 +23,10 @@ back only its own row, and a later collision in a create loop leaves
 every earlier committed row in place, which is precisely the absent
 atomic all-unit registration; and the narrow targeted guards prove the
 known ``jobs`` and sidecar occurrence/checkpoint tables carry no
-parent/unit/proof/handle child-binding column, that no current
-relation carries the defining child-registration evidence, and that
+parent/unit/proof/handle child-binding column, that no relation other
+than the schema-only V3-04V3d3a child-binding table carries the
+defining child-reference columns (that table adds DDL shape only,
+never a write API), and that
 no repository/store write surface or the ``create`` signature exposes
 a child registration or batch seam — each an absence assertion an
 unrelated future schema or API addition cannot trip. The c4d1
@@ -72,6 +74,8 @@ SHA_B = "b" * 64
 
 #: Every durable table the genuine completion scene can touch; the
 #: projection purity check counts them all before and after projecting.
+#: The schema-only V3-04V3d3a binding table is included: no code path
+#: of this generation writes it, so its count must stay unchanged too.
 _DURABLE_TABLES = (
     "jobs",
     "job_transition_events",
@@ -83,6 +87,7 @@ _DURABLE_TABLES = (
     "daily_review_sidecar_spawn_provider_attempts",
     "daily_review_sidecar_spawn_provider_outcomes",
     "daily_review_sidecar_spawn_provider_reconciliations",
+    "daily_review_sidecar_child_job_bindings",
 )
 
 #: Child-binding columns the future registration relation would need;
@@ -131,6 +136,13 @@ _SEAM_NAME_TOKENS = (
     "create_children",
     "batch_create",
 )
+
+#: The V3-04V3d3a schema-only child-binding relation: generation 14
+#: added its DDL shape alone, with no writer, reader, or repository
+#: seam. The absence guard below exempts exactly this one table from
+#: the child-reference-column edge and the no-write-API guard still
+#: holds unchanged.
+_CHILD_BINDING_TABLE = "daily_review_sidecar_child_job_bindings"
 
 #: The defining child-reference columns of the future immutable
 #: per-unit binding relation.
@@ -441,13 +453,27 @@ def test_no_current_relation_is_a_child_registration_binding(tmp_path):
     # Targeted absence of the specific future seam only: no relation is
     # named for child registration and none carries the defining
     # child-reference columns, so an unrelated future table or column
-    # cannot trip either edge.
+    # cannot trip either edge. The one exception is the schema-only
+    # V3-04V3d3a binding relation, which may carry exactly the
+    # child-job reference columns of that DDL shape; every other
+    # relation must stay free of all three, and even the binding table
+    # never carries a child_registration_id column.
     for name in tables:
         for token in _SEAM_NAME_TOKENS:
             assert token not in name, (name, token)
     for name, columns in table_columns.items():
+        if name == _CHILD_BINDING_TABLE:
+            continue
         for forbidden in _CHILD_RELATION_COLUMNS:
             assert forbidden not in columns, (name, forbidden)
+    assert {
+        name
+        for name, columns in table_columns.items()
+        if "child_job_id" in columns or "child_job_fingerprint" in columns
+    } == {_CHILD_BINDING_TABLE}
+    assert "child_registration_id" not in (
+        table_columns[_CHILD_BINDING_TABLE]
+    )
     # The known sidecar relations carry only the parent binding, never
     # child unit/proof/handle/envelope/input evidence.
     for columns in (

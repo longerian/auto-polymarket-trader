@@ -208,9 +208,11 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
         # agent-acceptance receipt ledger, V3-03C2b the v8
         # immutable-publication pair, V3-04V1 the v9
         # daily-review sidecar pair, V3-04V3c1 the v10 prepare-manifest
-        # entry, V3-04V3c4b1 the v11 spawn-attempt-request entry, and
-        # V3-04V3c4b2 the v12 spawn-provider outcome pair; the v1
-        # candidate-store row stays first.
+        # entry, V3-04V3c4b1 the v11 spawn-attempt-request entry,
+        # V3-04V3c4b2 the v12 spawn-provider outcome pair, V3-04V3c4b3a
+        # the v13 reconciliation observation entry, and V3-04V3d3a the
+        # v14 child-job binding entry; the v1 candidate-store row stays
+        # first.
         assert [(row[0], row[1]) for row in ledger] == [
             (1, "candidate-store-v1"),
             (2, "job-store-v1"),
@@ -224,9 +226,10 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
             (10, "daily-review-sidecar-prepare-manifests-v1"),
             (11, "daily-review-sidecar-spawn-attempt-requests-v1"),
             (12, "daily-review-sidecar-spawn-provider-outcomes-v1"),
+            (13, "daily-review-sidecar-spawn-provider-reconciliations-v1"),
             (
                 V3_SCHEMA_VERSION,
-                "daily-review-sidecar-spawn-provider-reconciliations-v1",
+                "daily-review-sidecar-child-job-bindings-v1",
             ),
         ]
         assert store.path == path

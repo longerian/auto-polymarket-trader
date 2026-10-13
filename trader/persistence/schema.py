@@ -157,6 +157,30 @@ authorization are legitimate append-only history; exactly one terminal
 observation may exist, and that rule plus the cross-table external-
 handle uniqueness are repository-transaction proofs, never a mutable
 status column. The table alters no c4b2 table.
+Schema v14
+(``daily-review-sidecar-child-job-bindings-v1``) adds the V3-04V3d3a
+``daily_review_sidecar_child_job_bindings`` table: the immutable
+per-unit child-job binding relation reserved for the future d2
+registration contract — the opaque immutable binding id (exact primary
+key behind an explicit nonnull/nonempty exact-text fence, because
+SQLite otherwise permits NULL in a TEXT primary key; its derivation
+is frozen by the future writer, not here), the
+foreign-keyed occurrence, exact sequence-4 SPAWN COMPLETED checkpoint
+and child ``jobs`` bindings, the redundant fenced sequence/phase/kind
+copies, the parent and descriptor/inventory/spec/unit/proof lineage
+with pinned contract versions and lowercase SHA-256 fingerprints, the
+accepted opaque external handle, the identical-on-every-row
+whole-batch source evidence (bounded unit count, canonical source
+payload bytes and digest), the complete chosen child job-envelope
+evidence (canonical envelope decision bytes and fingerprint, initial
+complete job snapshot bytes and fingerprint, UTC scheduling instants,
+positive max attempts, input ref/hash, canonical input payload bytes
+and digest), and the registration time. The CHECK constraints fence
+write-path shape only: canonical encoding, byte digests, the genuine
+sequence-4 source, the handle-inside-input-payload correlation, and
+cross-row batch completeness are future strict decoder proofs, never
+SQL facts. The table owns no writer, reader, or repository seam in
+this generation and alters no earlier table.
 A
 fresh store initializes the cumulative
 schema and every exact ledger row in one transaction; an exact older
@@ -195,7 +219,7 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 13
+V3_SCHEMA_VERSION = 14
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
@@ -216,6 +240,10 @@ V3_MIGRATION_V13 = (
     13,
     "daily-review-sidecar-spawn-provider-reconciliations-v1",
 )
+V3_MIGRATION_V14 = (
+    14,
+    "daily-review-sidecar-child-job-bindings-v1",
+)
 
 #: The exact complete ledger history a current-version store must show.
 V3_LEDGER_HISTORY = (
@@ -232,6 +260,7 @@ V3_LEDGER_HISTORY = (
     V3_MIGRATION_V11,
     V3_MIGRATION_V12,
     V3_MIGRATION_V13,
+    V3_MIGRATION_V14,
 )
 
 #: Tables introduced by each ledger version, in order. The v4 and v5
@@ -268,6 +297,7 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
     13: frozenset(
         {"daily_review_sidecar_spawn_provider_reconciliations"}
     ),
+    14: frozenset({"daily_review_sidecar_child_job_bindings"}),
 }
 
 #: The V3 store's own migration ledger table.
@@ -649,6 +679,52 @@ REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
             "payload_json",
         }
     ),
+    "daily_review_sidecar_child_job_bindings": frozenset(
+        {
+            "binding_id",
+            "binding_schema_version",
+            "occurrence_id",
+            "source_checkpoint_id",
+            "source_checkpoint_sequence",
+            "source_checkpoint_phase",
+            "source_checkpoint_kind",
+            "source_checkpoint_fingerprint",
+            "child_job_id",
+            "parent_job_id",
+            "parent_job_fingerprint",
+            "descriptor_contract_version",
+            "descriptor_id",
+            "descriptor_fingerprint",
+            "inventory_contract_version",
+            "inventory_id",
+            "inventory_fingerprint",
+            "spec_contract_version",
+            "spec_id",
+            "spec_fingerprint",
+            "unit_id",
+            "unit_ordinal",
+            "unit_fingerprint",
+            "proof_id",
+            "proof_fingerprint",
+            "accepted_external_handle",
+            "batch_unit_count",
+            "source_payload",
+            "source_payload_sha256",
+            "envelope_payload",
+            "envelope_fingerprint",
+            "child_job_snapshot",
+            "child_job_fingerprint",
+            "child_created_at",
+            "child_scheduled_at",
+            "child_deadline_at",
+            "child_max_attempts",
+            "child_input_ref",
+            "child_input_hash",
+            "child_input_payload",
+            "child_input_payload_sha256",
+            "registered_at",
+        }
+    ),
 }
 
 #: Unique key shapes that the repository's concurrency and idempotency
@@ -740,6 +816,16 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
     # identity; the global non-null handle uniqueness lives in the
     # partial unique index below.
     "daily_review_sidecar_spawn_provider_reconciliations": (),
+    # One binding per occurrence/unit and per unit ordinal, one child
+    # job per binding, and one binding per globally derived spec
+    # identity; the binding id primary key alone anchors row identity
+    # (its derivation is frozen by the future writer PR).
+    "daily_review_sidecar_child_job_bindings": (
+        ("occurrence_id", "unit_id"),
+        ("child_job_id",),
+        ("occurrence_id", "unit_ordinal"),
+        ("spec_id",),
+    ),
 }
 
 #: Partial unique key shapes the durable uniqueness guarantees rely on.
@@ -791,6 +877,7 @@ REQUIRED_LOOKUP_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("authorization_id",),
         ("occurrence_id",),
     ),
+    "daily_review_sidecar_child_job_bindings": (("occurrence_id",),),
 }
 
 #: Primary-key shapes that anchor row identity. A table rebuilt with the
@@ -818,6 +905,7 @@ REQUIRED_PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "daily_review_sidecar_spawn_provider_reconciliations": (
         "observation_id",
     ),
+    "daily_review_sidecar_child_job_bindings": ("binding_id",),
 }
 
 #: Foreign-key edges the repository's integrity guarantees rely on:
@@ -948,6 +1036,27 @@ REQUIRED_FOREIGN_KEYS: dict[str, tuple[tuple[str, str, str], ...]] = {
             "daily_review_sidecar_occurrences",
             "occurrence_id",
         ),
+    ),
+    # A child-job binding must reference the registered sidecar
+    # occurrence it belongs to, the checkpoint row of the exact
+    # sequence-4 SPAWN COMPLETED completion it binds, and the persisted
+    # child ``jobs`` projection it registered; the proofs that the
+    # bound checkpoint is genuinely that completion row of the complete
+    # valid chain and the parent lineage columns match the occurrence
+    # are same-transaction domain validations of the future writer and
+    # its strict decoder, not SQL constraints.
+    "daily_review_sidecar_child_job_bindings": (
+        (
+            "occurrence_id",
+            "daily_review_sidecar_occurrences",
+            "occurrence_id",
+        ),
+        (
+            "source_checkpoint_id",
+            "daily_review_sidecar_checkpoints",
+            "checkpoint_id",
+        ),
+        ("child_job_id", "jobs", "job_id"),
     ),
 }
 
@@ -1912,6 +2021,198 @@ def _sidecar_spawn_provider_reconciliations_ddl_statements() -> (
     )
 
 
+def _sidecar_child_job_bindings_ddl_statements() -> tuple[str, ...]:
+    """The schema-v14 statements: the child-job binding table.
+
+    Every row freezes one immutable per-unit child-job binding reserved
+    for the future d2 registration contract: the opaque immutable
+    binding id (exact primary key with an explicit NOT NULL plus
+    exact-text nonempty CHECK fence, because SQLite otherwise permits
+    NULL in a TEXT primary key; its derivation is frozen by the
+    future writer PR, never here), the foreign-keyed occurrence, exact
+    sequence-4 checkpoint and child ``jobs`` bindings, the redundant
+    fenced sequence/phase/kind copies beside the checkpoint
+    fingerprint, the parent lineage columns (proven against the
+    occurrence row by the future strict decoder, never a second FK
+    edge), the pinned descriptor/inventory/spec contract versions with
+    their identities and lowercase SHA-256 fingerprints, the unit
+    identity with its bounded one-based ordinal and fingerprint, the
+    c4b3b proof identity/fingerprint, the accepted opaque external
+    handle, the identical-on-every-row whole-batch source evidence
+    (bounded unit count, canonical source payload bytes and digest), the
+    complete chosen child job-envelope evidence (canonical envelope
+    decision bytes and their fingerprint, the initial complete job
+    snapshot bytes and fingerprint, the UTC scheduling instants, the
+    positive max-attempt bound, the input ref/hash pair, the canonical
+    input payload bytes and digest), and the registration time. The
+    four unique keys are the per-occurrence unit and ordinal edges, the
+    one-child-job edge, and the globally derived spec-identity edge.
+    CHECK constraints are the write-path half of the fail-closed shape
+    guarantee only: canonical encoding, byte digests, the genuine
+    sequence-4 source row, the accepted-handle-inside-input-payload
+    correlation, and cross-row batch completeness are future strict
+    decoder proofs. The table owns no writer, reader, or repository
+    seam in this generation, alters no earlier table, and carries no
+    mutable status, update, delete, retry, or repair edge.
+    """
+    return (
+        """
+        CREATE TABLE daily_review_sidecar_child_job_bindings (
+          binding_id TEXT NOT NULL PRIMARY KEY CHECK (
+            typeof(binding_id) = 'text' AND binding_id <> ''
+          ),
+          binding_schema_version INTEGER NOT NULL CHECK (
+            typeof(binding_schema_version) = 'integer'
+            AND binding_schema_version = 1
+          ),
+          occurrence_id TEXT NOT NULL CHECK (
+            typeof(occurrence_id) = 'text' AND occurrence_id <> ''
+          ) REFERENCES daily_review_sidecar_occurrences(occurrence_id),
+          source_checkpoint_id TEXT NOT NULL CHECK (
+            typeof(source_checkpoint_id) = 'text'
+            AND source_checkpoint_id <> ''
+          ) REFERENCES daily_review_sidecar_checkpoints(checkpoint_id),
+          source_checkpoint_sequence INTEGER NOT NULL CHECK (
+            typeof(source_checkpoint_sequence) = 'integer'
+            AND source_checkpoint_sequence = 4
+          ),
+          source_checkpoint_phase TEXT NOT NULL CHECK (
+            source_checkpoint_phase = 'spawn'
+          ),
+          source_checkpoint_kind TEXT NOT NULL CHECK (
+            source_checkpoint_kind = 'completed'
+          ),
+          source_checkpoint_fingerprint TEXT NOT NULL CHECK (
+            length(source_checkpoint_fingerprint) = 64
+            AND source_checkpoint_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          child_job_id TEXT NOT NULL CHECK (
+            typeof(child_job_id) = 'text' AND child_job_id <> ''
+          ) REFERENCES jobs(job_id),
+          parent_job_id TEXT NOT NULL CHECK (
+            typeof(parent_job_id) = 'text' AND parent_job_id <> ''
+          ),
+          parent_job_fingerprint TEXT NOT NULL CHECK (
+            length(parent_job_fingerprint) = 64
+            AND parent_job_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          descriptor_contract_version INTEGER NOT NULL CHECK (
+            typeof(descriptor_contract_version) = 'integer'
+            AND descriptor_contract_version = 1
+          ),
+          descriptor_id TEXT NOT NULL CHECK (
+            typeof(descriptor_id) = 'text' AND descriptor_id <> ''
+          ),
+          descriptor_fingerprint TEXT NOT NULL CHECK (
+            length(descriptor_fingerprint) = 64
+            AND descriptor_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          inventory_contract_version INTEGER NOT NULL CHECK (
+            typeof(inventory_contract_version) = 'integer'
+            AND inventory_contract_version = 1
+          ),
+          inventory_id TEXT NOT NULL CHECK (
+            typeof(inventory_id) = 'text' AND inventory_id <> ''
+          ),
+          inventory_fingerprint TEXT NOT NULL CHECK (
+            length(inventory_fingerprint) = 64
+            AND inventory_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          spec_contract_version INTEGER NOT NULL CHECK (
+            typeof(spec_contract_version) = 'integer'
+            AND spec_contract_version = 1
+          ),
+          spec_id TEXT NOT NULL CHECK (
+            typeof(spec_id) = 'text' AND spec_id <> ''
+          ),
+          spec_fingerprint TEXT NOT NULL CHECK (
+            length(spec_fingerprint) = 64
+            AND spec_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          unit_id TEXT NOT NULL CHECK (
+            typeof(unit_id) = 'text' AND unit_id <> ''
+          ),
+          unit_ordinal INTEGER NOT NULL CHECK (
+            typeof(unit_ordinal) = 'integer'
+            AND unit_ordinal BETWEEN 1 AND 64
+          ),
+          unit_fingerprint TEXT NOT NULL CHECK (
+            length(unit_fingerprint) = 64
+            AND unit_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          proof_id TEXT NOT NULL CHECK (
+            typeof(proof_id) = 'text' AND proof_id <> ''
+          ),
+          proof_fingerprint TEXT NOT NULL CHECK (
+            length(proof_fingerprint) = 64
+            AND proof_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          accepted_external_handle TEXT NOT NULL CHECK (
+            typeof(accepted_external_handle) = 'text'
+            AND accepted_external_handle <> ''
+          ),
+          batch_unit_count INTEGER NOT NULL CHECK (
+            typeof(batch_unit_count) = 'integer'
+            AND batch_unit_count BETWEEN 1 AND 64
+          ),
+          source_payload BLOB NOT NULL CHECK (
+            typeof(source_payload) = 'blob' AND length(source_payload) > 0
+          ),
+          source_payload_sha256 TEXT NOT NULL CHECK (
+            length(source_payload_sha256) = 64
+            AND source_payload_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          envelope_payload BLOB NOT NULL CHECK (
+            typeof(envelope_payload) = 'blob' AND length(envelope_payload) > 0
+          ),
+          envelope_fingerprint TEXT NOT NULL CHECK (
+            length(envelope_fingerprint) = 64
+            AND envelope_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          child_job_snapshot BLOB NOT NULL CHECK (
+            typeof(child_job_snapshot) = 'blob'
+            AND length(child_job_snapshot) > 0
+          ),
+          child_job_fingerprint TEXT NOT NULL CHECK (
+            length(child_job_fingerprint) = 64
+            AND child_job_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          child_created_at TEXT NOT NULL,
+          child_scheduled_at TEXT NOT NULL,
+          child_deadline_at TEXT NOT NULL,
+          child_max_attempts INTEGER NOT NULL CHECK (
+            typeof(child_max_attempts) = 'integer'
+            AND child_max_attempts >= 1
+          ),
+          child_input_ref TEXT NOT NULL CHECK (
+            typeof(child_input_ref) = 'text' AND child_input_ref <> ''
+          ),
+          child_input_hash TEXT NOT NULL CHECK (
+            length(child_input_hash) = 64
+            AND child_input_hash NOT GLOB '*[^0-9a-f]*'
+          ),
+          child_input_payload BLOB NOT NULL CHECK (
+            typeof(child_input_payload) = 'blob'
+            AND length(child_input_payload) > 0
+          ),
+          child_input_payload_sha256 TEXT NOT NULL CHECK (
+            length(child_input_payload_sha256) = 64
+            AND child_input_payload_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          registered_at TEXT NOT NULL,
+          UNIQUE (occurrence_id, unit_id),
+          UNIQUE (child_job_id),
+          UNIQUE (occurrence_id, unit_ordinal),
+          UNIQUE (spec_id)
+        )
+        """,
+        """
+        CREATE INDEX idx_child_job_bindings_occurrence
+        ON daily_review_sidecar_child_job_bindings(occurrence_id)
+        """,
+    )
+
+
 def _ddl_statements() -> tuple[str, ...]:
     states = _state_values()
     return (
@@ -2017,6 +2318,7 @@ def _ddl_statements() -> tuple[str, ...]:
         *_sidecar_spawn_attempt_requests_ddl_statements(),
         *_sidecar_spawn_provider_outcomes_ddl_statements(),
         *_sidecar_spawn_provider_reconciliations_ddl_statements(),
+        *_sidecar_child_job_bindings_ddl_statements(),
     )
 
 
@@ -2039,7 +2341,8 @@ def initialize_store(conn: sqlite3.Connection) -> None:
     ``daily_review_sidecar_spawn_attempt_requests`` table, the
     ``daily_review_sidecar_spawn_provider_attempts`` and
     ``daily_review_sidecar_spawn_provider_outcomes`` pair, the
-    ``daily_review_sidecar_spawn_provider_reconciliations`` table, and
+    ``daily_review_sidecar_spawn_provider_reconciliations`` table, the
+    ``daily_review_sidecar_child_job_bindings`` table, and
     one ledger row per applied migration — inside one transaction.
     """
     conn.execute("BEGIN IMMEDIATE")
@@ -2073,21 +2376,23 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
     Each registered generation upgrade runs as its own exact
     ``BEGIN IMMEDIATE`` transaction with the DDL and its ledger row
     committing together, so an exact v1 store walks v1 -> v2 -> v3 ->
-    v4 -> v5 -> v6 -> v7 -> v8 -> v9 -> v10 -> v11 -> v12 -> v13, an
-    exact v2 store upgrades straight through to v13, an exact v3 store
-    gains the v4/v5 capability-marker ledger rows and the v6 through
-    v13 ledgers, an exact v4 store gains v5 through v13, an exact v5
-    store gains v6 through v13, an exact v6 store gains the v7 through
-    v13 ledgers, an exact v7 store gains the v8 publication pair and
-    the v9 through v13 sidecar generations, an exact v8 store gains the
-    v9 daily-review sidecar pair and the v10 through v13 tables, an
-    exact v9 store gains the v10 prepare-manifest table and the v11
-    through v13 tables, an exact v10 store gains the v11 spawn-attempt-
-    request table and the v12/v13 tables, an exact v11 store gains the
-    v12 provider pair and the v13 reconciliation table, and an exact
-    v12 store gains only the v13 reconciliation observation table;
-    existing candidate, event, import, job, receipt, publication, and
-    sidecar rows are preserved byte-for-byte. Before any
+    v4 -> v5 -> v6 -> v7 -> v8 -> v9 -> v10 -> v11 -> v12 -> v13 ->
+    v14, an exact v2 store upgrades straight through to v14, an exact
+    v3 store gains the v4/v5 capability-marker ledger rows and the v6
+    through v14 ledgers, an exact v4 store gains v5 through v14, an
+    exact v5 store gains v6 through v14, an exact v6 store gains the
+    v7 through v14 ledgers, an exact v7 store gains the v8 publication
+    pair and the v9 through v14 sidecar generations, an exact v8 store
+    gains the v9 daily-review sidecar pair and the v10 through v14
+    tables, an exact v9 store gains the v10 prepare-manifest table and
+    the v11 through v14 tables, an exact v10 store gains the v11
+    spawn-attempt-request table and the v12 through v14 tables, an
+    exact v11 store gains the v12 provider pair and the v13/v14
+    tables, an exact v12 store gains the v13 reconciliation
+    observation table and the v14 child-binding table, and an exact
+    v13 store gains only the v14 child-job binding table; existing
+    candidate, event, import, job, receipt, publication, and sidecar
+    rows are preserved byte-for-byte. Before any
     lower migration writes, the ledger prefix is preflighted against
     every later registered generation's tables: a store already
     carrying a table its ledger has not reached is rejected with the
@@ -2223,6 +2528,23 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
         V3_MIGRATION_V12,
     ]:
         _upgrade_v12_to_v13(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [
+        V3_MIGRATION_V1,
+        V3_MIGRATION_V2,
+        V3_MIGRATION_V3,
+        V3_MIGRATION_V4,
+        V3_MIGRATION_V5,
+        V3_MIGRATION_V6,
+        V3_MIGRATION_V7,
+        V3_MIGRATION_V8,
+        V3_MIGRATION_V9,
+        V3_MIGRATION_V10,
+        V3_MIGRATION_V11,
+        V3_MIGRATION_V12,
+        V3_MIGRATION_V13,
+    ]:
+        _upgrade_v13_to_v14(conn)
     # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
@@ -2449,6 +2771,34 @@ def _upgrade_v12_to_v13(conn: sqlite3.Connection) -> None:
         validate_prior=_validate_v12_identity,
         ddl=_sidecar_spawn_provider_reconciliations_ddl_statements(),
         ledger_row=V3_MIGRATION_V13,
+    )
+
+
+def _upgrade_v13_to_v14(conn: sqlite3.Connection) -> None:
+    # The V3-04V3d3a child-job binding generation: the one new
+    # isolated table and the ledger row, committed atomically
+    # together. It owns no writer, reader, or repository seam, and it
+    # does not alter any earlier table.
+    _apply_registered_migration(
+        conn,
+        prior_history=(
+            V3_MIGRATION_V1,
+            V3_MIGRATION_V2,
+            V3_MIGRATION_V3,
+            V3_MIGRATION_V4,
+            V3_MIGRATION_V5,
+            V3_MIGRATION_V6,
+            V3_MIGRATION_V7,
+            V3_MIGRATION_V8,
+            V3_MIGRATION_V9,
+            V3_MIGRATION_V10,
+            V3_MIGRATION_V11,
+            V3_MIGRATION_V12,
+            V3_MIGRATION_V13,
+        ),
+        validate_prior=_validate_v13_identity,
+        ddl=_sidecar_child_job_bindings_ddl_statements(),
+        ledger_row=V3_MIGRATION_V14,
     )
 
 
@@ -2679,6 +3029,21 @@ def _validate_v12_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     _validate_lookup_indexes(conn, scope=v12_scope)
     _validate_partial_unique_indexes(conn, scope=v12_scope)
     _validate_foreign_keys(conn, scope=v12_scope)
+
+
+def _validate_v13_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v13 store shape, the ledger table included.
+
+    The v14 child-job binding upgrade re-proves this exact shape under
+    the write lock before the new table and ledger row commit.
+    """
+    v13_scope = _tables_through(13) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v13_scope)
+    _validate_primary_keys(conn, scope=v13_scope)
+    _validate_unique_indexes(conn, scope=v13_scope)
+    _validate_lookup_indexes(conn, scope=v13_scope)
+    _validate_partial_unique_indexes(conn, scope=v13_scope)
+    _validate_foreign_keys(conn, scope=v13_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:
