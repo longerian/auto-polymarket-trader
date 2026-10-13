@@ -1,0 +1,51 @@
+{
+  "market_id": "5009049",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Research assigned draw 0.18 (third-ranked outcome; away 0.70 picked). The draw outcome was driven primarily by low-predictability in-match events: a Bundesliga-record 8.4-second goal from a Manuel Neuer kick-off error (0-1), a 50th-minute VAR review disallowing Luis Díaz's Bayern equaliser for narrow offside, and Bayern hitting the crossbar via Kane in first-half stoppage time. Augsburg were disciplined and twice led, but the swing factors (goalkeeping blunder, VAR offside ruling, woodwork) are classic match-variance events not derivable from any pre-cutoff evidence class. Additionally, two mild pre-cutoff information gaps existed (H2H: Augsburg were the only team to beat Bayern last season, winning 2-1 in Munich; Augsburg absences Mounié/Breithaupt/Banks disclosed 2026-10-08 pre-cutoff presser) — but these were knowable and only marginally draw-supporting; they do not outweigh the variance drivers, so class is not research_gap.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Robin Fellhauer scored after 8.4 seconds from a Manuel Neuer kick-off error — the fastest goal in Bundesliga history — giving Augsburg an early 1-0 lead",
+      "post_match_source_url": "https://www.fcaugsburg.de/en/article/fellhauer-s-goal-for-the-history-books-23541",
+      "post_match_source_name": "FC Augsburg official website",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-10-11T11:00:00+02:00",
+      "reliability_note": "Official club channel; record confirmed against Augsburg club reporting, quotes from Fellhauer post-match",
+      "observed_match_fact": "0-1 after 8.4 seconds; Augsburg led twice in a 2-2 draw"
+    },
+    {
+      "post_match_claim": "A 50th-minute VAR review ruled out Luis Díaz's acrobatic Bayern equaliser after Stanišić was found narrowly offside in the build-up",
+      "post_match_source_url": "https://www.fcaugsburg.de/en/article/fca-take-deserved-point-from-bayern-in-2-2-draw-23540",
+      "post_match_source_name": "FC Augsburg official match report",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-10T17:30:00+02:00",
+      "reliability_note": "Official match report; VAR-offside margins are luck-adjacent events outside any pre-match signal"
+    },
+    {
+      "post_match_claim": "Augsburg were disciplined and deserved the point, twice leading Bayern in a sold-out WWK ARENA, with four changes and absences of Wolf (illness) and Claude-Maurice (muscular)",
+      "post_match_source_url": "https://www.fcaugsburg.de/en/article/fca-take-deserved-point-from-bayern-in-2-2-draw-23540",
+      "post_match_source_name": "FC Augsburg official match report",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-10T17:30:00+02:00",
+      "reliability_note": "Official match report; consistent with pre-match presser noting sold-out arena and strong home belief"
+    },
+    {
+      "post_match_claim": "Harry Kane hit the crossbar in first-half stoppage time with Augsburg leading 1-0 — a narrow margin event that preserved the draw-relevant scoreline",
+      "post_match_source_url": "https://www.fcaugsburg.de/en/article/fca-take-deserved-point-from-bayern-in-2-2-draw-23540",
+      "post_match_source_name": "FC Augsburg official match report",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-10T17:30:00+02:00",
+      "reliability_note": "Official match report; woodwork strike is unpredictable in-match variance"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "notes": {
+    "pre_cutoff_context_observed": [
+      "Pre-cutoff presser (2026-10-08T14:45 CEST, before decision cutoff 2026-10-09T00:08:58Z) disclosed Augsburg absences Mounié, Breithaupt, Banks (knee, Germany U21 duty) and Kade's return — research listed injury/lineup data as unavailable (limitation), a minor retrievable gap, but absences cut against rather than toward the draw outcome.",
+      "Same presser disclosed H2H fact: Augsburg beat Bayern 2-1 in Munich last season, the only team to beat Bayern — research limitation noted missing H2H history; mildly draw/home supportive, not decisive.",
+      "Post-international-break fixture for both sides (extended break noted pre-cutoff) — generic draw-elevating context known at decision time and partially priced into research contrary_case."
+    ],
+    "why_not_research_gap": "The decisive events (8.4s Neuer error goal, VAR offside disallowance, Kane crossbar) had no pre-cutoff public signal; no evidence_diff would have changed the 0.70 away estimate enough to flip ranking absent these in-match events.",
+    "why_not_post_decision_information": "Lineup/absence news was published 2026-10-08, before the 2026-10-09T00:08:58Z cutoff, and was draw-neutral at best.",
+    "search_tool_status": "web_search provider repeatedly timed out; source ladder satisfied via direct fetches of official club channel (highest priority tier). German professional media (Kicker) unreachable (403)."
+  }
+}
