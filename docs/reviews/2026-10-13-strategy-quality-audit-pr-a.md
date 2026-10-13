@@ -61,7 +61,8 @@ V1.1.1 / V1.2 / V1.3 三者 `code_revision` **完全相同**（`sha256:a014ab28�
 以 `trader.db` 当前时点（as_of=2026-10-13）复算 def 4（V1.1.1）全部 strategy_results：
 - 633 行 / 319 distinct markets / 365 hit（**行级 57.66%**；市场级口径日报为 313/184=58.8%，as_of 与去重口径不同，两者都真实）。
 - **净模拟现金 P&L = Σpayout − Σexecuted_cost = 1461.52 − 1447.19 = +$14.327**；投入成本 $1447.19，**ROI ≈ +0.99%**。其中 paper_settled 239 行。
-- ⚠️ 10/12 日报称 paper 253 settled / realized P&L +$30.3045，**无法从当前 DB 复现**（DB 净额 +$14.33）。14 场结算差不可能贡献 2 倍差；怀疑日报把 payout、或某子集正收益、或另一条账本口径计入。**判定：⚠️疑点，需 Phase B 按 order/fill 级对账**（注意 `strategy_results.realized_pnl` 字段在 paper 行存的是 payout，任何直接 SUM(realized_pnl) 的报表都会高估收益 —— 本审计已按 payout−cost 重算）。
+- ⚠️ 10/12 日报称 paper 253 settled / realized P&L +$30.3045，**无法从当前 DB 复现**（DB 净额 +$14.33）。14 场结算差不可能贡献 2 倍差；差异来源未知。**判定：⚠️疑点，需 Phase B 按 order/fill 级对账**。
+- 【更正 2026-10-13 13:05】初稿曾断言 "`paper_settle.py` 把 payout 写入 `realized_pnl` 字段，SUM(realized_pnl) 会高估"。代码第 186 行字面确实如此，但机器证据相反：239 行 paper_settled 的 SUM(realized_pnl)=14.327 == Σpayout−Σcost（净额），非 Σpayout=1461.52。说明实际落库行并非由当前 paper_settle.py 该路径写入（历史版本或另一写入路径）。修正结论：**当前 DB 的 realized_pnl 列按净额口径成立；字段口径仅是代码层风险（第 186 行的 payout 赋值与实际数据不符，值得单独排查写入路径），不是既成事实**，也不能用它解释日报 +$30.30 差异。
 - 与"市场热门基准"比较：10/12 日报中策略 58.8% 与市场热门基准同为 58.8%，且 #231 历史分析认定全部 472 个可分析决策选市场热门 ⇒ **V1.1.1 在命中率维度与 naive favorite 无差异**；+0.99% 模拟 ROI 是否超过同机会集费后 favorite 基准，属 Phase B 全机会集对照（当前数据不足判定真实 Alpha）。❓
 
 ### 1.5 V2（EDGE_SIZED_V2 2.6.1，paper）

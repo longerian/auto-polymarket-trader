@@ -1,61 +1,219 @@
 {
-  "as_of": "2026-10-13T12:00:00+08:00",
-  "audit_scope": "issue#389 PR-A (Phase A fact audit)",
-  "authority_sources": {
-    "trader_db": "~/Documents/auto-polymarket-trader/data/trader.db (opened mode=ro)",
-    "gepa_ledger_local": "~/Documents/wt-gepa-lab/gepa_lab/shadow/g1_ledger.jsonl",
-    "gepa_ledger_sha256": "a0c2ed75490d607025eadff7cccc17a3c879a23bf8f53e4ddfdf3a63399e3c04",
-    "gepa_ledger_local_lines": 55,
-    "gepa_branch_head": "ced4552846513898caff29109b6895f0c23f028d",
-    "gepa_ledger_last_commit": "2026-09-29 (commit ced4552), local file modified-uncommitted afterwards",
-    "cron": {
-      "gepa-shadow-g1-pick": {"id": "91c85530-a995-433b-a95b-aecc7a42d3a4", "schedule": "0 19 * * * Asia/Shanghai", "last_run_1012": "runAtMs=1791802826701 (2026-10-12 19:00:26 CST), status ok, model glm-5.2", "summary_says_appended_rows": 5},
-      "gepa-shadow-g1-settle": {"id": "6cc3620e-5f9f-46de-961e-c74312960d73", "schedule": "30 12 * * * Asia/Shanghai"},
-      "gepa-daily-followup": {"id": "37c96686-6c08-484f-bb44-ce79ca05ae3d"}
-    }
+ "as_of": "2026-10-13T12:00:00+08:00",
+ "audit_scope": "issue#389 PR-A (Phase A fact audit)",
+ "authority_sources": {
+  "trader_db": "~/Documents/auto-polymarket-trader/data/trader.db (opened mode=ro)",
+  "gepa_ledger_local": "~/Documents/wt-gepa-lab/gepa_lab/shadow/g1_ledger.jsonl",
+  "gepa_ledger_sha256": "a0c2ed75490d607025eadff7cccc17a3c879a23bf8f53e4ddfdf3a63399e3c04",
+  "gepa_ledger_local_lines": 55,
+  "gepa_branch_head": "ced4552846513898caff29109b6895f0c23f028d",
+  "gepa_ledger_last_commit": "2026-09-29 (commit ced4552), local file modified-uncommitted afterwards",
+  "cron": {
+   "gepa-shadow-g1-pick": {
+    "id": "91c85530-a995-433b-a95b-aecc7a42d3a4",
+    "schedule": "0 19 * * * Asia/Shanghai",
+    "last_run_1012": "runAtMs=1791802826701 (2026-10-12 19:00:26 CST), status ok, model glm-5.2",
+    "summary_says_appended_rows": 5
+   },
+   "gepa-shadow-g1-settle": {
+    "id": "6cc3620e-5f9f-46de-961e-c74312960d73",
+    "schedule": "30 12 * * * Asia/Shanghai"
+   },
+   "gepa-daily-followup": {
+    "id": "37c96686-6c08-484f-bb44-ce79ca05ae3d"
+   }
+  }
+ },
+ "strategy_definitions": [
+  {
+   "id": 4,
+   "key": "football_1x2_bounded_loss",
+   "version": "1.1.1",
+   "lifecycle": "live",
+   "params": {
+    "minimum_top_probability": "0.42",
+    "minimum_top_gap": "0.10",
+    "max_loss_fraction": "0.20",
+    "standard_risk_multiplier": "0.50",
+    "strong_risk_multiplier": "1.00"
+   },
+   "code_revision": "sha256:a014ab2821cfa01ef20dce775b7bcdfe1122f710d398f67bd0ba65231b2b573c"
   },
-  "strategy_definitions": [
-    {"id": 4, "key": "football_1x2_bounded_loss", "version": "1.1.1", "lifecycle": "live", "params": {"minimum_top_probability": "0.42", "minimum_top_gap": "0.10", "max_loss_fraction": "0.20", "standard_risk_multiplier": "0.50", "strong_risk_multiplier": "1.00"}, "code_revision": "sha256:a014ab2821cfa01ef20dce775b7bcdfe1122f710d398f67bd0ba65231b2b573c"},
-    {"id": 7, "version": "1.2.0", "lifecycle": "retired", "diff": {"minimum_top_probability": "0.42->0.45"}, "code_revision": "same-as-def4"},
-    {"id": 14, "version": "1.3.0", "lifecycle": "shadow", "diff": {"minimum_top_gap": "0.10->0.12"}, "code_revision": "same-as-def4"},
-    {"id": 13, "key": "football_1x2_edge_sized", "version": "2.6.1", "lifecycle": "paper", "params": {"blend_lambda": "0.25", "kelly_discount": "0.25", "max_loss_fraction": "0.01", "min_net_edge": "0.02"}}
+  {
+   "id": 7,
+   "version": "1.2.0",
+   "lifecycle": "retired",
+   "diff": {
+    "minimum_top_probability": "0.42->0.45"
+   },
+   "code_revision": "same-as-def4"
+  },
+  {
+   "id": 14,
+   "version": "1.3.0",
+   "lifecycle": "shadow",
+   "diff": {
+    "minimum_top_gap": "0.10->0.12"
+   },
+   "code_revision": "same-as-def4"
+  },
+  {
+   "id": 13,
+   "key": "football_1x2_edge_sized",
+   "version": "2.6.1",
+   "lifecycle": "paper",
+   "params": {
+    "blend_lambda": "0.25",
+    "kelly_discount": "0.25",
+    "max_loss_fraction": "0.01",
+    "min_net_edge": "0.02"
+   }
+  }
+ ],
+ "v12_paired_recheck": {
+  "pair_count": 111,
+  "per_pair_hit_identical": true,
+  "differing_limit_price_pairs": 0,
+  "sum_baseline_decision_return": 31.05,
+  "sum_shadow_decision_return": 0.09,
+  "delta": -30.96,
+  "root_cause": "CONFIRMED metric-semantics mix: scripts/paper_settle.py calculate_pnl returns per-share PAYOUT (1.0/0.0) and stores payout into realized_pnl field, while trader/settlement.py uses net-per-risk (1-lp / -lp); paired_evaluator sums both as comparable",
+  "economic_verdict": "V1.2 vs baseline identical selections/prices/sizing on all 111 pairs; delta is artifact, not performance regression",
+  "samples": [
+   {
+    "market": "4237382",
+    "phase": "T2",
+    "hit": 1,
+    "baseline_return": 1.0,
+    "shadow_return": 0.06,
+    "limit_price_both": 0.94
+   },
+   {
+    "market": "4019525",
+    "phase": "T2",
+    "hit": 1,
+    "baseline_return": 1.0,
+    "shadow_return": 0.14,
+    "limit_price_both": 0.86
+   },
+   {
+    "market": "4016645",
+    "phase": "T2",
+    "hit": 1,
+    "baseline_return": 1.0,
+    "shadow_return": 0.15,
+    "limit_price_both": 0.85
+   }
+  ]
+ },
+ "v13_paired": {
+  "git_head_pair_count": 0,
+  "daily_report_1012_pair_count": 24,
+  "worktree_pair_count": 43,
+  "sample_window": "2026-10-08T00:19Z -> 2026-10-11T21:22Z",
+  "verdict": "snapshot_stale: git commit predates evaluation; worktree 43 pairs is latest truth; same return-semantics artifact applies (delta -18.12)"
+ },
+ "v111_cash_caliber": {
+  "rows": 633,
+  "distinct_markets": 319,
+  "hits": 365,
+  "row_hit_rate": 0.5766,
+  "paper_settled_rows": 239,
+  "sum_payout": 1461.52,
+  "sum_executed_cost": 1447.193,
+  "net_paper_pnl": 14.327,
+  "roi_on_cost": 0.0099,
+  "daily_report_claim": "253 settled / +$30.3045 (NOT reproduced from DB; flagged for Phase B reconciliation)",
+  "field_trap": "CORRECTED 2026-10-13 13:05: code line paper_settle.py:186 writes payout into realized_pnl, but DB machine evidence shows SUM(realized_pnl)=14.327 == payout-cost (net), not SUM(payout)=1461.52; actual rows were written by a path other than current paper_settle.py:186 (worth separate investigation). Net caliber of the column stands in DB; code-level risk only; cannot explain daily-report +$30.30 gap."
+ },
+ "v2_head_to_head": {
+  "as_of": "2026-10-13T00:04Z",
+  "bss": -0.032137,
+  "log_loss_improvement": -0.026605,
+  "n": 133,
+  "v2_paper": {
+   "n": 11,
+   "net_pnl": 10.81
+  },
+  "v1_paper": {
+   "n": 12,
+   "net_pnl": 16.41
+  },
+  "paired_significance": {
+   "n": 11,
+   "significant": false
+  }
+ },
+ "config_vs_rules_doc": {
+  "config_per_match_fraction": "0.01",
+  "config_max_orders_per_day": 10,
+  "rules_md_per_match_fraction": 0.008,
+  "rules_md_max_orders_per_day": 3,
+  "verdict": "not runtime drift; md is narrative/history; runtime authority is config.toml + strategy payload risk_budget_multiplier"
+ },
+ "fuse_fail_open": {
+  "file": "trader/fuse.py",
+  "behavior_on_missing_rules": "returns empty set (fail-open, by design)",
+  "recommendation": "diagnostic event + TTL cache of last parse; no change made this round"
+ },
+ "gepa_forward_since_0923": {
+  "ledger_lines": 55,
+  "bets_placed": 1,
+  "bets_detail": [
+   {
+    "date": "2026-10-03",
+    "match": "Wales vs Denmark",
+    "bet": "Wales home @3.5 (bookmaker odds, not poly quote)",
+    "pnl": -1
+   }
   ],
-  "v12_paired_recheck": {
-    "pair_count": 111, "per_pair_hit_identical": true, "differing_limit_price_pairs": 0,
-    "sum_baseline_decision_return": 31.05, "sum_shadow_decision_return": 0.09, "delta": -30.96,
-    "root_cause": "CONFIRMED metric-semantics mix: scripts/paper_settle.py calculate_pnl returns per-share PAYOUT (1.0/0.0) and stores payout into realized_pnl field, while trader/settlement.py uses net-per-risk (1-lp / -lp); paired_evaluator sums both as comparable",
-    "economic_verdict": "V1.2 vs baseline identical selections/prices/sizing on all 111 pairs; delta is artifact, not performance regression",
-    "samples": [
-      {"market": "4237382", "phase": "T2", "hit": 1, "baseline_return": 1.0, "shadow_return": 0.06, "limit_price_both": 0.94},
-      {"market": "4019525", "phase": "T2", "hit": 1, "baseline_return": 1.0, "shadow_return": 0.14, "limit_price_both": 0.86},
-      {"market": "4016645", "phase": "T2", "hit": 1, "baseline_return": 1.0, "shadow_return": 0.15, "limit_price_both": 0.85}
-    ]
+  "unsettled_rows": 3,
+  "forward_roi": "-1 unit on 1 bet (0/1); by executable-poly-quote caliber bets=0 => ROI=N/A",
+  "ucl_1012": {
+   "candidates": 9,
+   "ledger_rows": 5,
+   "one_merged_row_covers": [
+    "Villarreal-Napoli",
+    "Inter-Brugge",
+    "Leipzig-PSV",
+    "Arsenal-Lille",
+    "Sabah-Slavia"
+   ],
+   "all_poly_price": null,
+   "all_pnl": null,
+   "bookmaker_implied_proxy_only": true,
+   "proxy_never_written_to_poly_price": true,
+   "rule_abstain_evidence": "Bayern 0.77 / Barca 0.73 implied fav>=0.65 gate failed (no c/d signals)",
+   "original_time_poly_quotes": "unknown/not recoverable"
   },
-  "v13_paired": {
-    "git_head_pair_count": 0, "daily_report_1012_pair_count": 24, "worktree_pair_count": 43,
-    "sample_window": "2026-10-08T00:19Z -> 2026-10-11T21:22Z",
-    "verdict": "snapshot_stale: git commit predates evaluation; worktree 43 pairs is latest truth; same return-semantics artifact applies (delta -18.12)"
-  },
-  "v111_cash_caliber": {
-    "rows": 633, "distinct_markets": 319, "hits": 365, "row_hit_rate": 0.5766,
-    "paper_settled_rows": 239, "sum_payout": 1461.52, "sum_executed_cost": 1447.193,
-    "net_paper_pnl": 14.327, "roi_on_cost": 0.0099,
-    "daily_report_claim": "253 settled / +$30.3045 (NOT reproduced from DB; flagged for Phase B reconciliation)",
-    "field_trap": "strategy_results.realized_pnl stores PAYOUT for paper rows; SUM(realized_pnl)=14.327 equals payout-cost only by coincidence of column reuse; do not SUM it as PnL"
-  },
-  "v2_head_to_head": {"as_of": "2026-10-13T00:04Z", "bss": -0.032137, "log_loss_improvement": -0.026605, "n": 133, "v2_paper": {"n": 11, "net_pnl": 10.81}, "v1_paper": {"n": 12, "net_pnl": 16.41}, "paired_significance": {"n": 11, "significant": false}},
-  "config_vs_rules_doc": {"config_per_match_fraction": "0.01", "config_max_orders_per_day": 10, "rules_md_per_match_fraction": 0.008, "rules_md_max_orders_per_day": 3, "verdict": "not runtime drift; md is narrative/history; runtime authority is config.toml + strategy payload risk_budget_multiplier"},
-  "fuse_fail_open": {"file": "trader/fuse.py", "behavior_on_missing_rules": "returns empty set (fail-open, by design)", "recommendation": "diagnostic event + TTL cache of last parse; no change made this round"},
-  "gepa_forward_since_0923": {
-    "ledger_lines": 55, "bets_placed": 1, "bets_detail": [{"date": "2026-10-03", "match": "Wales vs Denmark", "bet": "Wales home @3.5 (bookmaker odds, not poly quote)", "pnl": -1}],
-    "unsettled_rows": 3, "forward_roi": "-1 unit on 1 bet (0/1); by executable-poly-quote caliber bets=0 => ROI=N/A",
-    "ucl_1012": {"candidates": 9, "ledger_rows": 5, "one_merged_row_covers": ["Villarreal-Napoli", "Inter-Brugge", "Leipzig-PSV", "Arsenal-Lille", "Sabah-Slavia"], "all_poly_price": null, "all_pnl": null, "bookmaker_implied_proxy_only": true, "proxy_never_written_to_poly_price": true, "rule_abstain_evidence": "Bayern 0.77 / Barca 0.73 implied fav>=0.65 gate failed (no c/d signals)", "original_time_poly_quotes": "unknown/not recoverable"},
-    "schema_drift": "post-10/01 rows use bet labels PASS/弃权/none/abstain without stake/outcome_reference normalization from commit ced4552"
-  },
-  "classifications": {
-    "confirmed": ["V1.2/V1.3 return deltas are metric-semantics artifacts", "V1.3 0-vs-24 is snapshot_stale", "GEPA ledger exists locally through 10/12, uncommitted since 9/29", "GEPA 10/12: 5 rows for 9 matches, all poly_price null", "V2 negative market-relative BSS", "paper_settle realized_pnl field = payout semantics"],
-    "suspected": ["daily report +$30.30 overstates paper P&L vs DB +$14.33", "AUTO_TUNING_RULES md/config divergence may mislead future automation"],
-    "not_evaluable": ["V1.1.1 true alpha vs naive favorite on same opportunity set (Phase B)", "filtered-out (unpaired) match quality for V1.2/V1.3", "GEPA original-time Polymarket quotes and independent signal evidence for 10/12", "fuse fail-open historical occurrences"]
-  },
-  "overall_verdict": "No evidence any current optimization beats the market baseline; V1.1.1 ≈ market favorite on hit rate; V2 BSS negative; V1.2/V1.3 'regression' is measurement artifact and their filter value is currently unobservable; GEPA forward has no positive executable sample. Recommendations: keep paper/shadow; fix metric semantics; commit evidence; Phase B full-opportunity-set counterfactual before any threshold change."
+  "schema_drift": "post-10/01 rows use bet labels PASS/弃权/none/abstain without stake/outcome_reference normalization from commit ced4552"
+ },
+ "classifications": {
+  "confirmed": [
+   "V1.2/V1.3 return deltas are metric-semantics artifacts",
+   "V1.3 0-vs-24 is snapshot_stale",
+   "GEPA ledger exists locally through 10/12, uncommitted since 9/29",
+   "GEPA 10/12: 5 rows for 9 matches, all poly_price null",
+   "V2 negative market-relative BSS",
+   "paper_settle realized_pnl field = payout semantics"
+  ],
+  "suspected": [
+   "daily report +$30.30 overstates paper P&L vs DB +$14.33",
+   "AUTO_TUNING_RULES md/config divergence may mislead future automation"
+  ],
+  "not_evaluable": [
+   "V1.1.1 true alpha vs naive favorite on same opportunity set (Phase B)",
+   "filtered-out (unpaired) match quality for V1.2/V1.3",
+   "GEPA original-time Polymarket quotes and independent signal evidence for 10/12",
+   "fuse fail-open historical occurrences"
+  ]
+ },
+ "overall_verdict": "No evidence any current optimization beats the market baseline; V1.1.1 ≈ market favorite on hit rate; V2 BSS negative; V1.2/V1.3 'regression' is measurement artifact and their filter value is currently unobservable; GEPA forward has no positive executable sample. Recommendations: keep paper/shadow; fix metric semantics; commit evidence; Phase B full-opportunity-set counterfactual before any threshold change.",
+ "errata": [
+  {
+   "date": "2026-10-13T13:05+08:00",
+   "what": "realized_pnl semantics claim corrected per DB evidence",
+   "impact": "field-trap hypothesis withdrawn as explanation of +$30.30 discrepancy; remains open"
+  }
+ ]
 }
