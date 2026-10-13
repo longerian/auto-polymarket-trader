@@ -1,0 +1,153 @@
+# PR-A：策略质量事实审计（Issue #389 Phase A）
+
+- **审计时间**：2026-10-13 12:00 CST 前后
+- **审计人**：OpenClaw subagent（PR-A，只读，零生产变更）
+- **权威事实源**：
+  - 生产 `data/trader.db`（本审计全程 `mode=ro` 打开，未写入）
+  - `~/Documents/wt-gepa-lab/gepa_lab/shadow/g1_ledger.jsonl`（本地影子账本）+ `git status`
+  - OpenClaw Gateway cron 注册表与运行历史（`openclaw cron get/runs`）
+  - 仓库工作区文件 `data/evolution/**`（与 Git HEAD 对照）
+- **对照源（非机器权威）**：GitHub 分支快照、`memory/reviews/2026-10-12_daily.md`、`memory/patterns/AUTO_TUNING_RULES.md`、GEPA-LAB-REPORT-2026-09-23.md
+- **可复现**：关键 SQL / 命令随文给出；机器事实汇总见 `docs/reviews/2026-10-13-pr-a-machine-facts.json`
+
+结论分级：✅已确认 / ⚠️仅怀疑 / ❓数据不足无法判断
+
+---
+
+## 1. 生产 V1/V2 与自优化实验审计
+
+### 1.1 实际生效策略与参数（✅已确认）
+
+`data/trader.db` `strategy_definitions`（机器权威，查询 `SELECT id,strategy_key,version,lifecycle,parameters_json,code_revision FROM strategy_definitions`）：
+
+| id | key | version | lifecycle | 关键参数差异 | 创建 |
+|---|---|---|---|---|---|
+| 4 | football_1x2_bounded_loss | 1.1.1 | **live** | minimum_top_probability=0.42, minimum_top_gap=0.10, max_loss_fraction=0.20, standard/strong risk multiplier 0.50/1.00 | 2026-08-28 |
+| 7 | football_1x2_bounded_loss | 1.2.0 | retired | 仅 minimum_top_probability 0.42→**0.45** | 2026-09-12 |
+| 14 | football_1x2_bounded_loss | 1.3.0 | shadow | 仅 minimum_top_gap 0.10→**0.12** | 2026-10-01 |
+| 5–13 | football_1x2_edge_sized | 2.0→2.6.1 | paper | 2.6.1: blend_lambda=0.25, kelly_discount=0.25, max_loss_fraction=0.01, min_net_edge=0.02 | — |
+
+V1.1.1 / V1.2 / V1.3 三者 `code_revision` **完全相同**（`sha256:a014ab28…`），差异只在参数 JSON —— 与 Issue 描述一致，无隐藏代码分叉。
+
+`config.toml` 实际值：`per_match_fraction = "0.01"`、`max_orders_per_day = 10`（注释：纸盘放宽到 10，实盘恢复 3）。`AUTO_TUNING_RULES.md` 写 `per_match_fraction=0.008 / max_orders_per_day=3`。**判定：文档≠config 不构成"参数漂移"** —— Markdown 是经验规则/历史调整记录（含 2026-08-20 触发减仓记录），运行时 sizing 以 `config.toml` + strategy payload 的 `risk_budget_multiplier` 为准（每条 strategy payload 实际记录 0.50/1.00，与 definition 一一对应，抽样已核对）。⚠️ 但两者长期不一致本身有误导风险，建议 review-cron 同步或在文档标注"非运行时权威"。
+
+### 1.2 V1.2「111 paired 命中率相同但 return delta -30.96」根因（✅已确认：度量口径 bug，非真实收益差）
+
+对 `data/trader.db` 复算（SQL 见 §1.6）：111 对配对中 **每一对的 baseline/shadow hit 标志完全相同**（各 71/111 = 63.964%），且 **每一对双方 `limit_price`、`risk_budget_multiplier` 完全相同**（差异对数 = 0）。举 3 例（market / phase / hit / baseline_ret / shadow_ret / 双方 limit_price）：
+
+| market | phase | hit | baseline_ret | shadow_ret | lp(双方同) |
+|---|---|---|---|---|---|
+| 4237382 | T2 | 1 | **1.00** | **0.06** | 0.94 |
+| 4019525 | T2 | 1 | **1.00** | **0.14** | 0.86 |
+| 4016645 | T2 | 1 | **1.00** | **0.15** | 0.85 |
+
+根因（代码级证据）：
+- `trader/settlement.py::_calculate_strategy_result`（shadow/not_executed 路径）：`decision_return_per_share = 1 − limit_price（中）/ − limit_price（未中）` —— **单位风险净收益口径**。
+- `scripts/paper_settle.py::calculate_pnl`（baseline paper_settled 路径）：`return_per_share = 1.0（中）/ 0.0（未中）` —— **每份赔付（payout）口径，不含成本**。且同文件把 `realized_pnl` 字段写入的是 **payout 而非净 PnL**（`"realized_pnl": str(pnl_calc["payout"])`）。
+
+`trader/paired_evaluator.py` 把两条语义不同的列直接求和比较 ⇒ delta_cumulative_return = Σ(lp_shadow − lp_baseline) 的假象 + 口径差。**在经济口径下，V1.2 与 baseline 在这 111 对上选择同一 outcome、同一限价、同一 sizing，真实（模拟）收益按构造完全相同**；"V1.2 提门槛后收益反而下降 -30.96" 不成立，是指标混合（measurement artifact）。同理 **V1.3 的 delta -18.12（43 对）也是同一 artifact**（43 对 hit 亦逐对相同，baseline_cum 20.33 vs shadow 2.21）。
+- 附带：真正的门槛效应发生在 **unpaired** 样本（V1.2 评估中 unpaired_baseline=466，即被 candidate 过滤掉的 baseline-only 场次），当前 paired 框架完全看不到它们 —— 与 Issue 第 5 点的怀疑一致（Phase B 任务）。
+
+### 1.3 V1.3「日报 24 对 vs Git 归档 0 对」（✅已确认：snapshot_stale，非计算错误）
+
+- Git HEAD（2ee8b72）的 `data/evolution/experiments/exp-69ec057dae14a186/paired-eval.json`：pair_count = **0**（committed 旧快照）。
+- 工作区同一文件（未提交，M 状态）：pair_count = **43**，sample_window 2026-10-08T00:19Z → 2026-10-11T21:22Z，hit_rate 逐对持平（69.77%），delta −18.12，HOLD。
+- 10/12 日报：24 对 / delta −11.51 / hit 66.7% —— 是 10/12 时点的中间评估。
+
+三者是**同一持续更新的评估在三个 as_of 的快照**：0（Git commit 早于评估运行）、24（10/12 时点）、43（最新）。归档链 = 工作区文件由 21:30/22:00 的复盘 cron 生成，auto-backup 才 commit；分支上看到 0 对只是 backup 时点早于 paired 数据积累。**判定：snapshot_stale，无计算错误迹象；但 evidence 归档存在"工作区已更新、Git 未提交"的常态窗口**，属流程改进点（建议 evaluation 完成即 commit 或生成 evidence manifest）。
+
+### 1.4 V1.1.1 现金收益、胜率与"市场热门"问题
+
+以 `trader.db` 当前时点（as_of=2026-10-13）复算 def 4（V1.1.1）全部 strategy_results：
+- 633 行 / 319 distinct markets / 365 hit（**行级 57.66%**；市场级口径日报为 313/184=58.8%，as_of 与去重口径不同，两者都真实）。
+- **净模拟现金 P&L = Σpayout − Σexecuted_cost = 1461.52 − 1447.19 = +$14.327**；投入成本 $1447.19，**ROI ≈ +0.99%**。其中 paper_settled 239 行。
+- ⚠️ 10/12 日报称 paper 253 settled / realized P&L +$30.3045，**无法从当前 DB 复现**（DB 净额 +$14.33）。14 场结算差不可能贡献 2 倍差；怀疑日报把 payout、或某子集正收益、或另一条账本口径计入。**判定：⚠️疑点，需 Phase B 按 order/fill 级对账**（注意 `strategy_results.realized_pnl` 字段在 paper 行存的是 payout，任何直接 SUM(realized_pnl) 的报表都会高估收益 —— 本审计已按 payout−cost 重算）。
+- 与"市场热门基准"比较：10/12 日报中策略 58.8% 与市场热门基准同为 58.8%，且 #231 历史分析认定全部 472 个可分析决策选市场热门 ⇒ **V1.1.1 在命中率维度与 naive favorite 无差异**；+0.99% 模拟 ROI 是否超过同机会集费后 favorite 基准，属 Phase B 全机会集对照（当前数据不足判定真实 Alpha）。❓
+
+### 1.5 V2（EDGE_SIZED_V2 2.6.1，paper）
+
+`data/strategy-v2/head-to-head.json`（generated_at=2026-10-13T00:04Z，最新一次评估）：市场相对 Brier Skill Score **−0.032137**、LogLoss 改善 −0.026605（133 样本）；V2 paper n=11 净 +$10.81 vs V1 paper n=12 净 +$16.41（paired 显著性 n=11，差异不显著）；counterfactual n=399 净 −$9.16。**✅已确认：V2 无市场相对预测优势证据，paper 小样本不构成 Alpha。**（Regime A n=55 / B n=78 已分段。）
+
+### 1.6 复现命令
+
+```bash
+sqlite3 -readonly data/trader.db
+# V1.2 paired 复算（baseline def=4, shadow def=7；def=4/14 同理用于 V1.3）
+SELECT COUNT(*), SUM(lr.decision_return_per_share), SUM(sr.decision_return_per_share),
+       SUM(lr.decision_hit), SUM(sr.decision_hit),
+       SUM(CASE WHEN json_extract(l.payload_json,'$.limit_price') !=
+                     json_extract(s.payload_json,'$.limit_price') THEN 1 ELSE 0 END)
+FROM strategies l
+JOIN strategies s ON l.market_id=s.market_id AND l.decision_phase=s.decision_phase
+  AND l.research_id=s.research_id AND l.market_snapshot_id=s.market_snapshot_id
+JOIN strategy_results lr ON lr.strategy_id=l.id
+JOIN strategy_results sr ON sr.strategy_id=s.id
+WHERE l.strategy_definition_id=4 AND s.strategy_definition_id=7;
+# V1.1.1 现金口径
+SELECT COUNT(*), SUM(payout), SUM(executed_cost), SUM(payout)-SUM(executed_cost)
+FROM strategy_results r JOIN strategies s ON s.id=r.strategy_id
+WHERE s.strategy_definition_id=4;
+```
+
+### 1.7 联赛熔断 fail-open（✅已确认代码现状，仅建议）
+
+`trader/fuse.py::load_fused_competitions` 在 rules 文件缺失/不可解析时返回**空集合**（fail-open，注释明示"never a hard failure"）。当前 AUTO_TUNING_RULES.md 存在且 cron 维护，风险主要在：文件被误删/表格式损坏时所有联赛自动恢复交易且无告警。**建议（不在本轮改）**：fail-open 时发出 diagnostic 事件 + 最近一次成功解析结果的 TTL 缓存兜底。是否曾实际触发 fail-open：❓无日志证据，无法判断。
+
+---
+
+## 2. GEPA g1 v4 冷门猎手独立审计
+
+### 2.1 运行身份证据卡（✅已确认）
+
+| 项 | 事实 | 来源 |
+|---|---|---|
+| 分支 / HEAD | `agent/gepa-lab` @ `ced4552846513898caff29109b6895f0c23f028d`，与 origin 同步（无新 commit） | `git log` wt-gepa-lab |
+| worktree | `~/Documents/wt-gepa-lab`（存在，branch=agent/gepa-lab） | 本机 |
+| pick cron | `91c85530-a995-433b-a95b-aecc7a42d3a4`「GEPA 影子决策-g1冷门猎手v4」`0 19 * * *` Asia/Shanghai，enabled，delivery→discord 1552230486036713472 | `openclaw cron show` |
+| settle cron | `6cc3620e-5f9f-46de-961e-c74312960d73`「GEPA 影子结算(g1)」`30 12 * * *`；另有 followup `37c96686` 12:45 | 同上 |
+| 10/12 pick run | runAtMs=1791802826701 = **2026-10-12 19:00:26 CST**，duration 223s，model glm-5.2/zai，delivered=true | `openclaw cron runs 91c85530…` |
+| 影子账本 | `~/Documents/wt-gepa-lab/gepa_lab/shadow/g1_ledger.jsonl`，**本地 55 行，SHA256 `a0c2ed75…e3c04`**；`git status` 显示 **M（已修改未提交）**；该文件最后一次 commit 在 2026-09-29 | 本机 |
+| 数据独立性 | 独立 worktree / 独立 cron / 独立 Discord 频道；run summary 自述"未触碰生产系统"，与生产 trader.db 无写入交叉（生产 git status 无 gepa 相关变更） | 交叉核对 |
+
+### 2.2 「10/12 通知 9 场全弃权已记账」vs「Git 账本 14 行截止 9/28」（✅已确认：snapshot_stale + 记录粒度问题）
+
+- **本地账本真实存在 10/12 记录**：尾部 5 行 date=2026-10-12，覆盖 9 场欧冠（Viking-Bayern、Galatasaray-Barcelona、Atletico-United、Lens-Sporting 单列 + **1 行合并 5 场**：Villarreal-Napoli / Inter-Brugge / Leipzig-PSV / Arsenal-Lille / Sabah-Slavia），bet=PASS，`poly_price=null`、`outcome/pnl=null`。
+- cron run summary 自述"**5 条记录**已追加"（非 9 条）——通知文案"逐行记入"与实际 5 行（含 1 合并行）**粒度不符**。
+- Git 分支只有 14 行/截止 9/28 的原因：**账本写入只发生在本地 worktree，从 9/29 之后从未 commit/push**（9/24–9/28 的行也是 commit ced4552 时点截断；本地 55 行 = 14 已提交 + 41 未提交行，含 9/29 之后全部 forward 记录）。**判定：uncommitted（非 missing、非 wrong worktree、非 notification-only）。**
+- 账本规范问题（✅已确认）：commit ced4552 统一了 ABSTAIN 语义（bet=ABSTAIN、stake=0、outcome_reference），但 10/01 之后的运行行又出现 `bet=弃权/none/abstain/PASS` 四种标签、无 stake 字段 —— cron 由 LLM 自由文本写账本，无 schema 校验，规范随时间漂移。
+
+### 2.3 10/12 弃权归因：规则弃权 vs 缺报价（✅部分确认 / ❓逐场独立报价不可复原）
+
+- Polymarket 报价：**全部 9 场 poly_price=null**；run summary 自认"逐项价格抓取超时，改用博彩隐含概率从严代理判定"。账本未把代理赔率写入 `poly_price` 字段（合规），但意味着 **本轮不存在任何可成交 Polymarket 报价 ⇒ 9 场全部应归 `data_unavailable/not_priceable` 之上的双重弃权**：即便信号过门槛也无法下注。
+- 规则层：evidence_brief 显示 Viking-Bayern、Galatasaray-Barcelona 为"信号 a 成立但 fav≥0.65 需 c/d 附加证据未满足"的**规则性弃权**（用博彩隐含概率代理判定）；其余为不足 2 硬信号。Bayern ~0.77 / Barca ~0.73 为博彩隐含（含水位，未去水），非 Polymarket 价。
+- **❓不可判断**：原时点 Polymarket 真实报价、信号 a 的赛前可引用证据链（账本 evidence_brief 为 LLM 事后自述，无独立 research lineage / decision row hash 可复核）。依 Issue 要求未回填。
+
+### 2.4 GEPA forward（9/23 上线起）与回测分开统计（✅已确认）
+
+本地账本 55 行全部 ≥9/23（forward）。逐行归类：
+- **实际触发下注：1 注** —— 2026-10-03 Wales vs Denmark，Wales 主胜 @3.5（博彩价，非 poly 报价），**未中，pnl=−1（单位注）**。
+- 未结算 3 行（pnl=null：Coventry-Newcastle、10/11 Serie A 扫查行、10/06 被中止的 AU Guimar 场）。
+- 其余 ~51 行弃权/无适用比赛（国际比赛日窗口 5 行）。
+- **forward ROI = −1/1 注（1 注 0 中）；若按 Issue 口径以"可执行 Polymarket 报价的下注"计，则 forward 可执行下注 = 0，ROI = N/A。** 回测（train90/holdout35，holdout 8注3中 +44.8%，CI 跨零）**不与 forward 混算**；回测本身的择优/后见风险复核属 Phase B/C。
+- 弃权主因分布（粗粒度，受账本自由文本限制）：规则不达标为主，报价缺失在 10/12 整轮叠加；`research_unavailable` 与 `rule_abstain` 的机器级区分❓不可判断（无结构化字段）。
+
+---
+
+## 3. 总结裁定（PR-A）
+
+| # | 问题 | 裁定 |
+|---|---|---|
+| 1 | V1.2 -30.96 是真实收益回退？ | ❌ **否**：return 口径混合 bug（paper payout vs 单位风险净收益），111 对经济上完全同构。V1.3 -18.12 同理。 |
+| 2 | V1.3 日报 24 对 vs 归档 0 对 | ✅ snapshot_stale（工作区 43 对为最新真值），非计算错误 |
+| 3 | V1.1.1 paper 盈利 +$30.30？ | ⚠️ DB 复算仅 +$14.33（ROI +0.99%）；日报口径未复现，realized_pnl 字段语义陷阱已确认。需 Phase B 对账 |
+| 4 | V2 有市场相对 Alpha？ | ❌ 无证据：BSS −0.032（n=133），paper 差异不显著（n=11） |
+| 5 | GEPA 10/12 "9 场已记账" vs Git 截止 9/28 | ✅ 本地已记（5 行/9 场，含 1 合并行），Git 停更因 **从未 commit**；粒度与 schema 漂移确认 |
+| 6 | GEPA forward 表现 | ✅ 1 注 0 中（−1 单位）；可执行报价口径下注数 0，ROI=N/A；不得引用回测 +44.8% |
+| 7 | 现有优化是否跑赢市场基准？ | **❓ 无证据支持任何一条跑赢**：V1≈市场热门（命中率同 58.8%），V2 BSS 为负，V1.2/V1.3 的"变差"是度量伪影而其过滤价值目前不可见（被过滤样本无评估），GEPA forward 无正样本。维持 paper/shadow，建议 KEEP(V1.1.1 观测)/HOLD(V1.3 shadow 继续)/NEED_MORE_DATA(全机会集反事实) |
+
+**建议修复项（另行小 PR，本轮未动）**：① 统一 `decision_return_per_share` 口径或在 paired_evaluator 中显式换算；② `paper_settle.py` 的 `realized_pnl` 字段改为净 PnL（或改名 payout）；③ GEPA 账本写入加 JSON schema 校验 + 定期 commit；④ paired-eval 完成后即时 commit evidence。
+
+## 附：本审计未做 / 边界
+
+- 未修改任何生产配置、DB、策略；未 merge；未开启实盘；未触及 V3。
+- 数据缺口（Phase B 需要）：paired 之外被过滤样本的评估、日报 +$30.30 与 DB 的对账、GEPA 10/12 原时点 Polymarket 报价与独立信号证据。
