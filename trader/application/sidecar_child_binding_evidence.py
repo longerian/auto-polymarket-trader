@@ -25,7 +25,16 @@ authority from this codec: the source entry reprojects the complete
 c4d1 specification set from the genuine completion and the detached
 row validator compares every supplied byte and field against that
 reprojection, so a copied, subset, rehashed, or cross-wired value
-returns ``None`` — conflict or corruption, never success.
+returns ``None`` — conflict or corruption, never success. Every
+encoder argument is completely constructor-rechecked before any byte
+is derived — a re-run of the frozen spec, snapshot, identity, and
+error constructors with exact nested classes — and the detached rows
+boundary accepts only exact ``list``/``tuple`` containers of exact
+``dict`` rows, cardinality-fenced before materialization and
+key-bounded before any key-set comparison, so hostile container
+protocols, unbounded iteration, and reflectively invalid nested
+values all fail closed as fixed value-free suppressed errors or
+``None`` without ever traversing one extra row.
 
 Canonical bytes are exact UTF-8 JSON with explicit distinct
 domain/version markers, sorted keys, compact separators,
@@ -76,7 +85,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import NoReturn
@@ -156,8 +164,9 @@ _NOT_PROJECTABLE_TEXT = (
 )
 
 _ROWS_ARGUMENT_TEXT = (
-    "validate_sidecar_child_binding_evidence_rows requires a sequence "
-    "of row-like mappings"
+    "validate_sidecar_child_binding_evidence_rows requires one exact "
+    "list or tuple of exact dict row-like values bounded by the "
+    "projected batch cardinality"
 )
 
 _CANONICAL_ENCODING_TEXT = (
@@ -175,12 +184,14 @@ _ENVELOPE_ARGUMENT_TEXT = (
 
 _SNAPSHOT_ARGUMENT_TEXT = (
     "the canonical child job snapshot requires one exact DomainJob "
-    "value; no authority is granted over it"
+    "value whose complete strict shape and exact nested classes hold; "
+    "no authority is granted over it"
 )
 
 _SPEC_ARGUMENT_TEXT = (
     "the canonical child binding payload requires one exact "
-    "SidecarChildJobSpec value; a copied specification stays pure data "
+    "SidecarChildJobSpec value whose complete constructor invariants "
+    "hold; a copied self-consistent specification stays pure data "
     "proving nothing about the durable source"
 )
 
@@ -714,28 +725,36 @@ def encode_sidecar_child_input_payload(
     materialization, the c4b3b proof identity, and the accepted
     external handle embedded as a named scalar inside these bytes. Its
     canonical SHA-256 is the ``child_input_hash`` of this byte-backed
-    contract. The specification argument is pure data: a directly
-    constructed or copied spec encodes freely and still proves
-    nothing about any durable source.
+    contract. The specification argument is pure data whose complete
+    constructor invariants are rechecked before any byte is derived: a
+    directly constructed or copied self-consistent spec encodes freely
+    and still proves nothing about any durable source, while a
+    reflectively inconsistent one fails closed with the one fixed
+    value-free typed rejection.
     """
 
-    if type(spec) is not SidecarChildJobSpec:
+    if type(spec) is not SidecarChildJobSpec or not _spec_is_encodable(spec):
         _reject_entry(_SPEC_ARGUMENT_TEXT)
-    payload = {
-        "$schema": SIDECAR_CHILD_BINDING_CHILD_INPUT_PAYLOAD_SCHEMA,
-        "codec_contract_version": SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION,
-        "occurrence_id": spec.occurrence_id,
-        "parent_job_identity": _identity_payload(spec.parent_job_identity),
-        "parent_job_fingerprint": spec.parent_job_fingerprint,
-        "spawn_descriptor": _descriptor_summary(spec),
-        "spawn_inventory": _inventory_summary(spec),
-        "spawn_completion_checkpoint": _checkpoint_payload(spec.checkpoint),
-        "spec": _spec_summary(spec),
-        "unit": _unit_payload(spec.unit),
-        "proof": _proof_summary(spec),
-        "accepted_external_handle": spec.accepted_external_handle,
-    }
-    return _mint_payload(payload)
+    try:
+        payload = {
+            "$schema": SIDECAR_CHILD_BINDING_CHILD_INPUT_PAYLOAD_SCHEMA,
+            "codec_contract_version": (
+                SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION
+            ),
+            "occurrence_id": spec.occurrence_id,
+            "parent_job_identity": _identity_payload(spec.parent_job_identity),
+            "parent_job_fingerprint": spec.parent_job_fingerprint,
+            "spawn_descriptor": _descriptor_summary(spec),
+            "spawn_inventory": _inventory_summary(spec),
+            "spawn_completion_checkpoint": _checkpoint_payload(spec.checkpoint),
+            "spec": _spec_summary(spec),
+            "unit": _unit_payload(spec.unit),
+            "proof": _proof_summary(spec),
+            "accepted_external_handle": spec.accepted_external_handle,
+        }
+        return _mint_payload(payload)
+    except Exception:
+        _reject_entry(_SPEC_ARGUMENT_TEXT)
 
 
 def encode_sidecar_child_job_snapshot(
@@ -745,14 +764,22 @@ def encode_sidecar_child_job_snapshot(
     bytes.
 
     Pure value encoding of all V3-02 fields including explicit nulls;
-    the digest is the d3a ``child_job_fingerprint``. Encoding grants
-    no authority over the value and creates nothing — the detached
+    the digest is the d3a ``child_job_fingerprint``. The value's
+    complete constructor invariants and exact nested classes are
+    rechecked before any byte is derived, so a reflectively invalid
+    snapshot — a drifted status, identity, instant, counter, or
+    evidence field — fails closed with the one fixed value-free typed
+    rejection instead of a raw nested error. Encoding grants no
+    authority over the value and creates nothing — the detached
     validator is what demands the exact initial scheduled shape.
     """
 
-    if type(job) is not DomainJob:
+    if type(job) is not DomainJob or not _snapshot_is_encodable(job):
         _reject_entry(_SNAPSHOT_ARGUMENT_TEXT)
-    return _mint_payload(_snapshot_object(job))
+    try:
+        return _mint_payload(_snapshot_object(job))
+    except Exception:
+        _reject_entry(_SNAPSHOT_ARGUMENT_TEXT)
 
 
 def encode_sidecar_child_binding_envelope(
@@ -771,10 +798,15 @@ def encode_sidecar_child_binding_envelope(
     write. The record carries the full initial snapshot object, the
     chosen UTC scheduling scalars, the positive attempt bound, the
     input ref/hash pair, the input-payload digest, and the exact
-    occurrence/unit/proof/accepted-handle correlation.
+    occurrence/unit/proof/accepted-handle correlation. Both value
+    arguments are completely constructor-rechecked before any byte is
+    derived, so reflectively inconsistent nested values fail closed
+    with the one fixed value-free typed rejection.
     """
 
-    if type(spec) is not SidecarChildJobSpec or type(snapshot) is not DomainJob:
+    if type(spec) is not SidecarChildJobSpec or not _spec_is_encodable(spec):
+        _reject_entry(_ENVELOPE_ARGUMENT_TEXT)
+    if type(snapshot) is not DomainJob or not _snapshot_is_encodable(snapshot):
         _reject_entry(_ENVELOPE_ARGUMENT_TEXT)
     if not _is_bounded_text(policy_contract):
         _reject_entry(_ENVELOPE_ARGUMENT_TEXT)
@@ -782,32 +814,113 @@ def encode_sidecar_child_binding_envelope(
         _reject_entry(_ENVELOPE_ARGUMENT_TEXT)
     if not _is_hex64(child_input_payload_sha256):
         _reject_entry(_ENVELOPE_ARGUMENT_TEXT)
-    payload = {
-        "$schema": SIDECAR_CHILD_BINDING_ENVELOPE_PAYLOAD_SCHEMA,
-        "codec_contract_version": SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION,
-        "policy_contract": policy_contract,
-        "policy_contract_version": policy_contract_version,
-        "child_job_snapshot": _snapshot_object(snapshot),
-        "child_created_at": snapshot.created_at.isoformat(),
-        "child_scheduled_at": snapshot.scheduled_at.isoformat(),
-        "child_deadline_at": snapshot.deadline_at.isoformat(),
-        "child_max_attempts": snapshot.max_attempts,
-        "child_input_ref": snapshot.input_ref,
-        "child_input_hash": snapshot.input_hash,
-        "child_input_payload_sha256": child_input_payload_sha256,
-        "correlation": {
-            "occurrence_id": spec.occurrence_id,
-            "unit_id": spec.unit.unit_id,
-            "unit_ordinal": spec.unit.ordinal,
-            "spec_id": spec.spec_id,
-            "spec_fingerprint": spec.spec_fingerprint,
-            "proof_id": spec.proof_id,
-            "proof_fingerprint": spec.proof_fingerprint,
-            "accepted_external_handle": spec.accepted_external_handle,
-            "child_job_id": spec.job_identity.job_id,
-        },
-    }
-    return _mint_payload(payload)
+    try:
+        payload = {
+            "$schema": SIDECAR_CHILD_BINDING_ENVELOPE_PAYLOAD_SCHEMA,
+            "codec_contract_version": (
+                SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION
+            ),
+            "policy_contract": policy_contract,
+            "policy_contract_version": policy_contract_version,
+            "child_job_snapshot": _snapshot_object(snapshot),
+            "child_created_at": snapshot.created_at.isoformat(),
+            "child_scheduled_at": snapshot.scheduled_at.isoformat(),
+            "child_deadline_at": snapshot.deadline_at.isoformat(),
+            "child_max_attempts": snapshot.max_attempts,
+            "child_input_ref": snapshot.input_ref,
+            "child_input_hash": snapshot.input_hash,
+            "child_input_payload_sha256": child_input_payload_sha256,
+            "correlation": {
+                "occurrence_id": spec.occurrence_id,
+                "unit_id": spec.unit.unit_id,
+                "unit_ordinal": spec.unit.ordinal,
+                "spec_id": spec.spec_id,
+                "spec_fingerprint": spec.spec_fingerprint,
+                "proof_id": spec.proof_id,
+                "proof_fingerprint": spec.proof_fingerprint,
+                "accepted_external_handle": spec.accepted_external_handle,
+                "child_job_id": spec.job_identity.job_id,
+            },
+        }
+        return _mint_payload(payload)
+    except Exception:
+        _reject_entry(_ENVELOPE_ARGUMENT_TEXT)
+
+
+def _spec_is_encodable(spec: SidecarChildJobSpec) -> bool:
+    """Recheck one spec's complete constructor invariants.
+
+    Re-runs the frozen ``SidecarChildJobSpec`` constructor over the
+    supplied value: exact nested classes (identities, checkpoint,
+    unit, ordered outputs, evidence), exact built-in scalars, the
+    checkpoint semantic reconstruction, the fixed parent/occurrence
+    and prospective job matrices, and every canonical identity
+    re-derivation. A reflectively drifted field cannot survive beside
+    its carried identities, and any nested hostility normalizes to a
+    plain ``False`` — never a raw property or encoding error.
+    """
+
+    try:
+        SidecarChildJobSpec.__post_init__(spec)
+    except Exception:
+        return False
+    return True
+
+
+def _snapshot_is_encodable(job: DomainJob) -> bool:
+    """Recheck one snapshot's complete strict shape before encoding.
+
+    Requires the exact nested classes ``DomainJob``'s own
+    isinstance-based constructor alone cannot distinguish — the exact
+    ``JobIdentity``, ``JobStatus``, and ``ErrorClassification``
+    classes, exact built-in scalars, and exact ``datetime`` instants —
+    then re-runs the frozen ``JobIdentity`` and ``DomainJob``
+    constructors (and the error pair's own constructor when present)
+    over the supplied value. A reflectively invalid snapshot
+    normalizes to a plain ``False``, never a raw nested error.
+    """
+
+    if (
+        type(job.identity) is not JobIdentity
+        or type(job.status) is not JobStatus
+        or type(job.identity.subject_type) is not JobSubjectType
+    ):
+        return False
+    for name in ("job_id", "job_type", "subject_id", "idempotency_key"):
+        if type(getattr(job.identity, name)) is not str:
+            return False
+    for name in ("input_ref", "input_hash", "lease_owner", "claim_token"):
+        if type(getattr(job, name)) is not str and getattr(job, name) is not None:
+            return False
+    if type(job.output_hash) is not str and job.output_hash is not None:
+        return False
+    if type(job.runtime_ref) is not str and job.runtime_ref is not None:
+        return False
+    for name in ("attempt_count", "max_attempts"):
+        if type(getattr(job, name)) is not int:
+            return False
+    for name in (
+        "scheduled_at",
+        "deadline_at",
+        "created_at",
+        "started_at",
+        "completed_at",
+        "lease_until",
+    ):
+        value = getattr(job, name)
+        if value is not None and type(value) is not datetime:
+            return False
+    error = job.error_classification
+    if error is not None and type(error) is not ErrorClassification:
+        return False
+    try:
+        JobIdentity.__post_init__(job.identity)
+        if error is not None:
+            ErrorClassification.__post_init__(error)
+        DomainJob.__post_init__(job)
+    except Exception:
+        return False
+    return True
 
 
 def _mint_payload(payload: dict) -> SidecarChildBindingCanonicalPayload:
@@ -1075,6 +1188,13 @@ _REQUIRED_ROW_KEYS: frozenset[str] = frozenset(
 #: when present; no authority is ever derived from either.
 _OPTIONAL_ROW_KEYS: frozenset[str] = frozenset({"binding_id", "registered_at"})
 
+#: The bounded key-count window of one row-like dict: every required
+#: column plus at most the two deferred writer-time columns. The fence
+#: runs before any key-set iteration or comparison, so an oversized or
+#: hostile-keyed dict refuses without unbounded work.
+_MIN_ROW_KEY_COUNT = len(_REQUIRED_ROW_KEYS)
+_MAX_ROW_KEY_COUNT = len(_REQUIRED_ROW_KEYS) + len(_OPTIONAL_ROW_KEYS)
+
 _ROW_TEXT_KEYS: tuple[str, ...] = (
     "occurrence_id",
     "source_checkpoint_id",
@@ -1138,28 +1258,41 @@ def validate_sidecar_child_binding_evidence_rows(
     """Structurally validate one complete detached batch against the
     genuine completion.
 
-    ``rows`` is a complete set of row-like mappings supplied strictly
-    as untrusted data. The validator reprojects the complete spec set
-    from the genuine completion, decodes every BLOB independently
-    under the strict canonical profile, checks all four digests, every
-    redundant column, exact descriptor-order membership with no
-    duplicate, missing, extra, or cross-wired unit/ordinal/job/spec/
-    proof/handle correlation, the initial snapshot matrix, and the
-    envelope agreement with source, input, snapshot, and row columns.
-    It performs zero IO and returns the plain structural result —
-    never a registration or replay verdict — or ``None`` for any
-    partial, divergent, noncanonical, or tampered set. Structurally
-    coherent caller-supplied times, attempts, policy markers, and
-    input references acquire no authority here: nothing is created,
-    written, claimed, or scheduled.
+    ``rows`` is a complete set of row-like values supplied strictly as
+    untrusted data: exactly a ``list`` or ``tuple`` whose every element
+    is exactly a ``dict``. The exact-container fence plus the
+    batch-cardinality check run before any materialization, so no
+    hostile ``Sequence``/``Mapping`` protocol, unbounded iteration, or
+    raising ``__getitem__``/``__iter__`` can ever be traversed — a
+    malformed container rejects as the one fixed value-free typed
+    error and a wrong-cardinality batch returns ``None`` with no row
+    touched. The validator reprojects the complete spec set from the
+    genuine completion, decodes every BLOB independently under the
+    strict canonical profile, checks all four digests, every redundant
+    column, exact descriptor-order membership with no duplicate,
+    missing, extra, or cross-wired unit/ordinal/job/spec/proof/handle
+    correlation, the initial snapshot matrix, and the envelope
+    agreement with source, input, snapshot, and row columns. It
+    performs zero IO and returns the plain structural result — never a
+    registration or replay verdict — or ``None`` for any partial,
+    divergent, noncanonical, or tampered set. Structurally coherent
+    caller-supplied times, attempts, policy markers, and input
+    references acquire no authority here: nothing is created, written,
+    claimed, or scheduled.
     """
 
     specs = _project_specs(completion)
-    if isinstance(rows, (str, bytes, bytearray)) or not isinstance(rows, Sequence):
+    if type(rows) is not list and type(rows) is not tuple:
         _reject_entry(_ROWS_ARGUMENT_TEXT)
+    # The cardinality fence bounds every traversal before any
+    # materialization: the projected batch is already at most the
+    # 64-unit bound, so a larger supplied container is refused by
+    # length alone and none of its rows is ever touched.
+    if len(rows) != len(specs):
+        return None
     materialized = list(rows)
     for row in materialized:
-        if not isinstance(row, Mapping):
+        if type(row) is not dict:
             _reject_entry(_ROWS_ARGUMENT_TEXT)
     expected_source = encode_sidecar_child_binding_source_payload(completion)
     return _validate_rows_against_specs(specs, expected_source, materialized)
@@ -1168,7 +1301,7 @@ def validate_sidecar_child_binding_evidence_rows(
 def _validate_rows_against_specs(
     specs: tuple[SidecarChildJobSpec, ...],
     expected_source: SidecarChildBindingCanonicalPayload,
-    rows: list[Mapping],
+    rows: list[dict],
 ) -> SidecarChildBindingEvidenceStructure | None:
     """The complete untrusted-data structural comparison."""
 
@@ -1179,7 +1312,16 @@ def _validate_rows_against_specs(
     seen_ordinals: set[int] = set()
     structures: list[SidecarChildBindingRowStructure] = []
     for row in rows:
-        keys = set(row)
+        # The row's own key surface is bounded before any set
+        # operation: an exact dict can still carry unbounded or
+        # hostile non-text keys, and both refuse here without ever
+        # invoking a key's hash or equality.
+        if not _MIN_ROW_KEY_COUNT <= len(row) <= _MAX_ROW_KEY_COUNT:
+            return None
+        for key in row:
+            if type(key) is not str:
+                return None
+        keys = frozenset(row)
         if not _REQUIRED_ROW_KEYS <= keys or not keys <= (
             _REQUIRED_ROW_KEYS | _OPTIONAL_ROW_KEYS
         ):
@@ -1251,7 +1393,7 @@ def _validate_rows_against_specs(
         return None
 
 
-def _columns_agree_with_spec(row: Mapping, spec: SidecarChildJobSpec) -> bool:
+def _columns_agree_with_spec(row: dict, spec: SidecarChildJobSpec) -> bool:
     """Prove every redundant d3a column against the reprojected spec."""
 
     checkpoint = spec.checkpoint
@@ -1290,7 +1432,7 @@ def _columns_agree_with_spec(row: Mapping, spec: SidecarChildJobSpec) -> bool:
     )
 
 
-def _validated_input_payload(row: Mapping, spec: SidecarChildJobSpec) -> str | None:
+def _validated_input_payload(row: dict, spec: SidecarChildJobSpec) -> str | None:
     """Decode and prove the per-unit input BLOB and its digest fence."""
 
     blob = row["child_input_payload"]
@@ -1316,7 +1458,7 @@ def _validated_input_payload(row: Mapping, spec: SidecarChildJobSpec) -> str | N
 
 
 def _validated_snapshot(
-    row: Mapping, spec: SidecarChildJobSpec, input_digest: str
+    row: dict, spec: SidecarChildJobSpec, input_digest: str
 ) -> DomainJob | None:
     """Decode, reconstruct, and prove the initial snapshot matrix."""
 
@@ -1363,7 +1505,7 @@ def _validated_snapshot(
 
 
 def _validated_envelope(
-    row: Mapping,
+    row: dict,
     spec: SidecarChildJobSpec,
     snapshot: DomainJob,
     input_digest: str,

@@ -1182,6 +1182,263 @@ def test_validation_and_encoding_perform_no_io_or_port_calls():
     ]
 
 
+# -- 9b. R1 adversarial container and nested-value regressions -------------------------
+
+
+class _HostileRowDict(dict):
+    """A dict subclass whose item access raises a hostile sentinel."""
+
+    def __getitem__(self, key):
+        raise RuntimeError(HOSTILE_MUTATION)
+
+
+class _HostileRowsList(list):
+    """A list subclass whose iteration raises a hostile sentinel."""
+
+    def __iter__(self):
+        raise RuntimeError(HOSTILE_MUTATION)
+
+
+class _HostileKey:
+    """A hashable key object whose equality raises a hostile sentinel."""
+
+    def __hash__(self):
+        return 1
+
+    def __eq__(self, other):
+        raise RuntimeError(HOSTILE_MUTATION)
+
+
+class _HostileValue:
+    """A value object whose comparisons raise a hostile sentinel."""
+
+    def __eq__(self, other):
+        raise RuntimeError(HOSTILE_MUTATION)
+
+    def __ne__(self, other):
+        raise RuntimeError(HOSTILE_MUTATION)
+
+
+def test_hostile_row_containers_reject_without_leaking(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "hostile-rows.db") as scene:
+        completion, _ = _committed(scene)
+        _, rows = _sample_rows(completion)
+        for bad_rows in (
+            [_HostileRowDict(rows[0])] + rows[1:],
+            [_HostileRowDict(row) for row in rows],
+            _HostileRowsList(rows),
+            iter(rows),
+            (row for row in rows),
+            {"binding_id": "x"},
+            "rows",
+            5,
+            None,
+        ):
+            with pytest.raises(SidecarChildBindingEvidenceRejection) as error:
+                validate_sidecar_child_binding_evidence_rows(completion, bad_rows)
+            rendered = repr(error.value) + str(error.value)
+            assert HOSTILE_MUTATION not in rendered
+            assert error.value.__suppress_context__ is True
+
+
+def test_wrong_cardinality_returns_none_before_any_row_traversal(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "cardinality.db") as scene:
+        completion, _ = _committed(scene)
+        _, rows = _sample_rows(completion)
+        # The fifth hostile row is never touched: the cardinality fence
+        # refuses the batch by length alone.
+        oversized = rows + [_HostileRowDict(rows[0])]
+        assert validate_sidecar_child_binding_evidence_rows(completion, oversized) is (
+            None
+        )
+        # Far past the 64-unit bound, refused without traversal.
+        huge = list(rows) * 25
+        assert validate_sidecar_child_binding_evidence_rows(completion, huge) is None
+        assert validate_sidecar_child_binding_evidence_rows(completion, rows[:3]) is (
+            None
+        )
+
+
+def test_hostile_row_keys_and_values_fail_closed(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "hostile-keys.db") as scene:
+        completion, _ = _committed(scene)
+        _, rows = _sample_rows(completion)
+        nonstr = copy.deepcopy(rows)
+        nonstr[0][5] = "x"
+        assert validate_sidecar_child_binding_evidence_rows(completion, nonstr) is None
+        hostile_key = copy.deepcopy(rows)
+        hostile_key[0][_HostileKey()] = "x"
+        assert (
+            validate_sidecar_child_binding_evidence_rows(completion, hostile_key)
+            is None
+        )
+        oversized_keys = copy.deepcopy(rows)
+        for index in range(100):
+            oversized_keys[0][f"extra-{index}"] = 1
+        assert (
+            validate_sidecar_child_binding_evidence_rows(completion, oversized_keys)
+            is None
+        )
+        # The exact-type fences reject before any comparison of the
+        # hostile value can run.
+        hostile_value = copy.deepcopy(rows)
+        hostile_value[0]["spec_fingerprint"] = _HostileValue()
+        assert (
+            validate_sidecar_child_binding_evidence_rows(completion, hostile_value)
+            is None
+        )
+
+
+def test_reflectively_invalid_snapshots_fail_closed(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "drifted-snapshot.db") as scene:
+        completion, _ = _committed(scene)
+        specs = project_sidecar_child_job_specs(completion)
+        spec = specs[0]
+        input_ev = encode_sidecar_child_input_payload(spec)
+
+        def drifted_identity(identity):
+            drifted = copy.deepcopy(identity)
+            object.__setattr__(drifted, "job_id", 5)
+            return drifted
+
+        mutations = (
+            lambda job: object.__setattr__(job, "status", "scheduled"),
+            lambda job: object.__setattr__(
+                job, "scheduled_at", "2026-10-13T08:40:00+00:00"
+            ),
+            lambda job: object.__setattr__(job, "identity", SimpleNamespace()),
+            lambda job: object.__setattr__(
+                job, "identity", drifted_identity(job.identity)
+            ),
+            lambda job: object.__setattr__(job, "input_hash", 5),
+            lambda job: object.__setattr__(job, "attempt_count", True),
+            lambda job: object.__setattr__(job, "runtime_ref", 7),
+        )
+        for mutation in mutations:
+            drifted = _initial_snapshot(spec, input_hash=input_ev.sha256)
+            mutation(drifted)
+            for encode in (
+                encode_sidecar_child_job_snapshot,
+                lambda job: encode_sidecar_child_binding_envelope(
+                    spec,
+                    job,
+                    POLICY_CONTRACT,
+                    POLICY_CONTRACT_VERSION,
+                    input_ev.sha256,
+                ),
+            ):
+                with pytest.raises(SidecarChildBindingEvidenceRejection) as error:
+                    encode(drifted)
+                assert error.value.__suppress_context__ is True
+                rendered = repr(error.value) + str(error.value)
+                assert HOSTILE_MUTATION not in rendered
+
+
+def test_valid_non_initial_snapshots_still_encode_as_pure_data(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "terminal-snapshot.db") as scene:
+        completion, _ = _committed(scene)
+        specs = project_sidecar_child_job_specs(completion)
+        spec = specs[0]
+        input_ev = encode_sidecar_child_input_payload(spec)
+        base = _initial_snapshot(spec, input_hash=input_ev.sha256)
+        failed = dataclasses.replace(
+            base,
+            status=JobStatus.FAILED,
+            error_classification=TERMINAL_ERROR,
+            completed_at=DEADLINE_AT,
+        )
+        value = encode_sidecar_child_job_snapshot(failed)
+        json.loads(value.payload.decode("utf-8"))
+        assert value.sha256 == _digest(value.payload)
+
+
+def test_reflectively_invalid_specs_fail_closed(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "drifted-spec.db") as scene:
+        completion, _ = _committed(scene)
+        specs = project_sidecar_child_job_specs(completion)
+        spec = specs[0]
+        input_ev = encode_sidecar_child_input_payload(spec)
+        job = _initial_snapshot(spec, input_hash=input_ev.sha256)
+        mutations = (
+            lambda drifted: object.__setattr__(
+                drifted, "proof_id", "drssepp_" + "b" * 64
+            ),
+            lambda drifted: object.__setattr__(
+                drifted, "accepted_external_handle", "drifted"
+            ),
+            lambda drifted: object.__setattr__(drifted, "unit", SimpleNamespace()),
+            lambda drifted: object.__setattr__(
+                drifted,
+                "checkpoint",
+                dataclasses.replace(
+                    drifted.checkpoint,
+                    recorded_at=drifted.checkpoint.recorded_at
+                    + timedelta(microseconds=1),
+                ),
+            ),
+            lambda drifted: object.__setattr__(drifted, "spec_fingerprint", "0" * 64),
+            lambda drifted: object.__setattr__(drifted, "occurrence_id", "occ-dr-2"),
+        )
+        for mutation in mutations:
+            drifted = copy.deepcopy(spec)
+            mutation(drifted)
+            for encode in (
+                encode_sidecar_child_input_payload,
+                lambda candidate: encode_sidecar_child_binding_envelope(
+                    candidate,
+                    job,
+                    POLICY_CONTRACT,
+                    POLICY_CONTRACT_VERSION,
+                    input_ev.sha256,
+                ),
+            ):
+                with pytest.raises(SidecarChildBindingEvidenceRejection) as error:
+                    encode(drifted)
+                assert error.value.__suppress_context__ is True
+
+
+def test_value_subclasses_reject_the_exact_type_fence(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "subclass-values.db") as scene:
+        completion, _ = _committed(scene)
+        specs = project_sidecar_child_job_specs(completion)
+        spec = specs[0]
+        input_ev = encode_sidecar_child_input_payload(spec)
+        job = _initial_snapshot(spec, input_hash=input_ev.sha256)
+        from trader.application import SidecarChildJobSpec
+
+        class _SpecSub(SidecarChildJobSpec):
+            pass
+
+        spec_sub = _SpecSub(
+            **{
+                field.name: getattr(spec, field.name)
+                for field in dataclasses.fields(spec)
+            }
+        )
+
+        class _JobSub(DomainJob):
+            pass
+
+        job_sub = _JobSub(
+            **{
+                field.name: getattr(job, field.name)
+                for field in dataclasses.fields(job)
+            }
+        )
+        for attempt in (
+            lambda: encode_sidecar_child_input_payload(spec_sub),
+            lambda: encode_sidecar_child_job_snapshot(job_sub),
+            lambda: encode_sidecar_child_binding_envelope(
+                spec_sub, job, POLICY_CONTRACT, POLICY_CONTRACT_VERSION, input_ev.sha256
+            ),
+            lambda: encode_sidecar_child_binding_envelope(
+                spec, job_sub, POLICY_CONTRACT, POLICY_CONTRACT_VERSION, input_ev.sha256
+            ),
+        ):
+            with pytest.raises(SidecarChildBindingEvidenceRejection):
+                attempt()
+
+
 # --  10. genuine-source entry authority -----------------------------------------------
 
 
@@ -1364,9 +1621,23 @@ def test_reused_capability_cannot_source(tmp_path):
 def test_rows_argument_shape_is_strict(tmp_path):
     with c4b1._attempt_scene(tmp_path, "args.db") as scene:
         completion, _ = _committed(scene)
-        for bad_rows in (None, "rows", 5, {"binding_id": "x"}, [None], [5], iter([])):
+        _, rows = _sample_rows(completion)
+        for bad_rows in (None, "rows", 5, {"binding_id": "x"}, iter([])):
             with pytest.raises(SidecarChildBindingEvidenceRejection):
                 validate_sidecar_child_binding_evidence_rows(completion, bad_rows)
+        # A wrong-cardinality container refuses with ``None`` before
+        # any row is touched; a right-cardinality container whose rows
+        # are not exact dicts rejects as the typed container error.
+        for short_rows in ([None], [5], rows[:3]):
+            assert (
+                validate_sidecar_child_binding_evidence_rows(completion, short_rows)
+                is None
+            )
+        for wrong_row_types in ([None] * 4, [5] * 4, ["row"] * 4):
+            with pytest.raises(SidecarChildBindingEvidenceRejection):
+                validate_sidecar_child_binding_evidence_rows(
+                    completion, wrong_row_types
+                )
 
 
 @pytest.mark.parametrize("bad", [None, SimpleNamespace(), 5, "spec"])
@@ -1590,7 +1861,6 @@ def test_module_import_surface_is_closed():
             roots.add(node.module)
     allowed = {
         "__future__",
-        "collections.abc",
         "dataclasses",
         "datetime",
         "hashlib",
