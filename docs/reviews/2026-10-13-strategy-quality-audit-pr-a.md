@@ -3,7 +3,7 @@
 - **审计时间**：2026-10-13 12:00 CST 前后
 - **审计人**：OpenClaw subagent（PR-A，只读，零生产变更）
 - **权威事实源**：
-  - 生产 `data/trader.db`（本审计全程 `mode=ro` 打开，未写入）
+  - 生产 `data/trader.db`（审计进程以 `mode=ro` URI 打开；「未写入」为 OpenClaw 执行层自报，非 Git 可独立证明）
   - `~/Documents/wt-gepa-lab/gepa_lab/shadow/g1_ledger.jsonl`（本地影子账本）+ `git status`
   - OpenClaw Gateway cron 注册表与运行历史（`openclaw cron get/runs`）
   - 仓库工作区文件 `data/evolution/**`（与 Git HEAD 对照）
@@ -29,7 +29,17 @@
 
 V1.1.1 / V1.2 / V1.3 三者 `code_revision` **完全相同**（`sha256:a014ab28…`），差异只在参数 JSON —— 与 Issue 描述一致，无隐藏代码分叉。
 
-`config.toml` 实际值：`per_match_fraction = "0.01"`、`max_orders_per_day = 10`（注释：纸盘放宽到 10，实盘恢复 3）。`AUTO_TUNING_RULES.md` 写 `per_match_fraction=0.008 / max_orders_per_day=3`。**判定：文档≠config 不构成"参数漂移"** —— Markdown 是经验规则/历史调整记录（含 2026-08-20 触发减仓记录），运行时 sizing 以 `config.toml` + strategy payload 的 `risk_budget_multiplier` 为准（每条 strategy payload 实际记录 0.50/1.00，与 definition 一一对应，抽样已核对）。⚠️ 但两者长期不一致本身有误导风险，建议 review-cron 同步或在文档标注"非运行时权威"。
+**参数生效路径逐项核查（P0-3 修订，2026-10-13 14:00）**：
+
+| 参数 | 运行时权威 | 证据 | MD(0.008/3/联赛表) 是否生效 |
+|---|---|---|---|
+| minimum_top_probability / gap | `strategy_definitions.parameters_json`（live 1.1.1 = 0.42/0.10），确定性 selector 消费 | DB + `trader/` 代码，全仓无其他 threshold 消费者 | 联赛覆盖表（英超 0.45 等）**未发现任何代码消费者**（`grep -rn minimum_probability trader/` 无命中）；扫描 prompt step 2 仅“读取 MD + 检查熔断”，未指示按联赛表改门槛 → 代码层未生效；**Agent(LLM) 层是否套用 = unknown** |
+| per_match_fraction | `config.toml = 0.01`，`trader/risk.py::match_budget` 读 `config.per_match_fraction` | 代码唯一路径 | 未生效于 sizing 代码；Agent 下单时是否手动按 0.008 缩放 = unknown（prompt 未指示） |
+| max_orders_per_day | `config.toml = 10`（纸盘）；`trader/config.py` 默认 3（实盘恢复） | 代码 | MD 的 3 与实盘默认一致、与纸盘 10 不一致（config 注释表明有意区分） |
+| 联赛熔断 | **MD 即运行时权威**：`trader/fuse.py::load_fused_competitions` 解析 workspace MD 熔断表，每 tick 重读 | 代码+docstring | ✅ 生效 |
+| risk multiplier | strategy payload `risk_budget_multiplier`（0.50/1.00） | DB 抽样与 definition 一致 | n/a |
+
+MD 的 workspace 权威副本（`~/.openclaw/workspace/memory/polymarket/patterns/AUTO_TUNING_RULES.md`）与 repo 副本 `diff -q` **完全相同**。**修订结论：初稿“MD 纯叙事、无运行影响”过度断言，撤回**。准确表述：MD 的**熔断层是运行时权威**；MD 的**门槛/仓位层在确定性代码中无消费者**（以 config/definition 为准），但扫描 prompt 明确要求 Agent 读取该文件，LLM 是否把联赛门槛/0.008 用于准入或缩放**无机器日志可证，标 unknown**（audit_events 1565 条 strategy_preflight_observed 等不含参数来源字段）。
 
 ### 1.2 V1.2「111 paired 命中率相同但 return delta -30.96」根因（✅已确认：度量口径 bug，非真实收益差）
 
@@ -41,12 +51,16 @@ V1.1.1 / V1.2 / V1.3 三者 `code_revision` **完全相同**（`sha256:a014ab28�
 | 4019525 | T2 | 1 | **1.00** | **0.14** | 0.86 |
 | 4016645 | T2 | 1 | **1.00** | **0.15** | 0.85 |
 
-根因（代码级证据）：
-- `trader/settlement.py::_calculate_strategy_result`（shadow/not_executed 路径）：`decision_return_per_share = 1 − limit_price（中）/ − limit_price（未中）` —— **单位风险净收益口径**。
-- `scripts/paper_settle.py::calculate_pnl`（baseline paper_settled 路径）：`return_per_share = 1.0（中）/ 0.0（未中）` —— **每份赔付（payout）口径，不含成本**。且同文件把 `realized_pnl` 字段写入的是 **payout 而非净 PnL**（`"realized_pnl": str(pnl_calc["payout"])`）。
+根因（代码级证据，**按 producer 分列归因**）：
+- **`decision_return_per_share` 才是混用字段**。两个 writer 口径不同：
+  - `trader/settlement.py::_calculate_strategy_result`（not_executed 路径）：`1 − limit_price（中）/ − limit_price（未中）` —— 单位风险净收益；
+  - `scripts/paper_settle.py::calculate_pnl` + `settle_paper_order`（paper_settled 路径）：`return_per_share = 1.0（中）/ 0.0（未中）` —— 每份赔付口径（不含成本）。
+- baseline 侧 111 对**本身混有两种 producer**（DB 复核）：69 行 paper_settled（payout 口径，Σ=29.2）+ 42 行 not_executed（净额口径，Σ=1.85）→ Σ=31.05；shadow 侧 111 对全部 not_executed（净额口径，Σ=0.09）。`paired_evaluator.py` 把两列直接求和 ⇒ -30.96 = 口径混合效应，**不是策略表现差**。
+- 【二次勘误 2026-10-13 14:00】`realized_pnl` 字段**无问题**：`paper_settle.py:186` 实际写 `str(pnl_calc["pnl"])`，`pnl = payout − cost`（净额），与 DB 完全一致（SUM=14.327 == Σpayout−Σcost）。初稿 v1 及第一条 errata 对该行的表述均系误读，全部撤回；"SUM(realized_pnl) 高估收益" 的结论随之撤回。**口径混用结论收敛到 `decision_return_per_share` 一个字段。**
+- 注意：`decision_return_per_share` 为**每份收益**，不含 stake/size（shadow 从未真实执行，全部 not_executed；配对等价性以同 outcome/同限价/同 risk_budget_multiplier 为准），故 -30.96 不能换算为任何现金损益。
 
-`trader/paired_evaluator.py` 把两条语义不同的列直接求和比较 ⇒ delta_cumulative_return = Σ(lp_shadow − lp_baseline) 的假象 + 口径差。**在经济口径下，V1.2 与 baseline 在这 111 对上选择同一 outcome、同一限价、同一 sizing，真实（模拟）收益按构造完全相同**；"V1.2 提门槛后收益反而下降 -30.96" 不成立，是指标混合（measurement artifact）。同理 **V1.3 的 delta -18.12（43 对）也是同一 artifact**（43 对 hit 亦逐对相同，baseline_cum 20.33 vs shadow 2.21）。
-- 附带：真正的门槛效应发生在 **unpaired** 样本（V1.2 评估中 unpaired_baseline=466，即被 candidate 过滤掉的 baseline-only 场次），当前 paired 框架完全看不到它们 —— 与 Issue 第 5 点的怀疑一致（Phase B 任务）。
+**在经济口径下，V1.2 与 baseline 在这 111 对上选择同一 outcome、同一限价、同一 sizing，真实（模拟）收益按构造完全相同**；"V1.2 提门槛后收益反而下降 -30.96" 不成立，是度量伪影。同理 **V1.3 的 delta -18.12（43 对）也是同一 artifact**（43 对 hit 亦逐对相同，baseline_cum 20.33 vs shadow 2.21）。
+- 附带：V1.2 评估的 `unpaired_baseline_count=466` **不能解读为「466 场被 candidate 过滤」**——它是 baseline 全部历史记录中无同 lineage candidate 对应行的总数，含实验启动（9/12）之前的记录。真实被过滤场次数 = reason_unknown，须 Phase B 同窗口全机会集复算。
 
 ### 1.3 V1.3「日报 24 对 vs Git 归档 0 对」（✅已确认：snapshot_stale，非计算错误）
 
@@ -58,12 +72,14 @@ V1.1.1 / V1.2 / V1.3 三者 `code_revision` **完全相同**（`sha256:a014ab28�
 
 ### 1.4 V1.1.1 现金收益、胜率与"市场热门"问题
 
-以 `trader.db` 当前时点（as_of=2026-10-13）复算 def 4（V1.1.1）全部 strategy_results：
-- 633 行 / 319 distinct markets / 365 hit（**行级 57.66%**；市场级口径日报为 313/184=58.8%，as_of 与去重口径不同，两者都真实）。
-- **净模拟现金 P&L = Σpayout − Σexecuted_cost = 1461.52 − 1447.19 = +$14.327**；投入成本 $1447.19，**ROI ≈ +0.99%**。其中 paper_settled 239 行。
-- ⚠️ 10/12 日报称 paper 253 settled / realized P&L +$30.3045，**无法从当前 DB 复现**（DB 净额 +$14.33）。14 场结算差不可能贡献 2 倍差；差异来源未知。**判定：⚠️疑点，需 Phase B 按 order/fill 级对账**。
-- 【更正 2026-10-13 13:05】初稿曾断言 "`paper_settle.py` 把 payout 写入 `realized_pnl` 字段，SUM(realized_pnl) 会高估"。代码第 186 行字面确实如此，但机器证据相反：239 行 paper_settled 的 SUM(realized_pnl)=14.327 == Σpayout−Σcost（净额），非 Σpayout=1461.52。说明实际落库行并非由当前 paper_settle.py 该路径写入（历史版本或另一写入路径）。修正结论：**当前 DB 的 realized_pnl 列按净额口径成立；字段口径仅是代码层风险（第 186 行的 payout 赋值与实际数据不符，值得单独排查写入路径），不是既成事实**，也不能用它解释日报 +$30.30 差异。
-- 与"市场热门基准"比较：10/12 日报中策略 58.8% 与市场热门基准同为 58.8%，且 #231 历史分析认定全部 472 个可分析决策选市场热门 ⇒ **V1.1.1 在命中率维度与 naive favorite 无差异**；+0.99% 模拟 ROI 是否超过同机会集费后 favorite 基准，属 Phase B 全机会集对照（当前数据不足判定真实 Alpha）。❓
+**对账已闭环（P0-2 修订，2026-10-13 14:00）**。两个数字都真实，分母不同：
+
+- **raw def-4 口径**（初稿 SQL：`strategy_definition_id=4` 全行，不去重）：633 行 / 319 distinct markets / 365 hit（行级 57.66%；日报市场级 313/184=58.8% 为不同 as_of+去重口径，两者皆真实）。paper_settled 239 行，净额 = Σpayout−Σcost = 1461.52−1447.19 = **+$14.327**（raw subtotal，未验证 canonical 范围，初稿将其当"全纸盘真实 P&L"属口径误用）。
+- **canonical paper_cash 口径**（日报实际来源：`daily_review_pipeline` → `trader.performance_query.performance_summary(conn)["canonical"]["paper_cash"]`，#92/#296 去重投影，覆盖**全部** strategy definition 的 paper 结算）。本审计以只读连接复算（as_of 2026-10-13 14:00）：**254 settled / cost 1514.32 / realized_pnl +$34.975**，另有 8 行重复结算被排除（excluded pnl −5.038）。
+- **Bridge（可复现）**：def4 raw +14.327 →（排除 8 行重复 −5.038）→ def4 canonical **+19.365（231 行，cost 1393.93，ROI +1.39%）** → 加 edge_sized 2.0.0–2.6.1 paper（23 行合计 +15.61：2.0.0 +19.82 / 2.1.0 +28.44 / 2.5.0 −9.80 / 2.6.0 −12.68 / 2.6.1 −10.17）→ **全库 canonical +34.975（254 行）**。10/12 日报 253/+$30.3045 即同一 canonical 口径在 10/12 as_of 的值（10/13 新增结算 → 254/+$34.97）。
+- **判定修正：日报 +$30.30 不是错误；初稿"+$14.33 才是真实纸盘 P&L"的暗示撤回**。⚠️ 保留疑点：canonical paper_cash 把 V1.1.1 与 V2 各版本混算，日报未按策略分列，标题易读成单策略收益。
+
+与"市场热门基准"比较：10/12 日报中策略 58.8% 与市场热门基准同为 58.8%，且 #231 历史分析认定全部 472 个可分析决策选市场热门 ⇒ **V1.1.1 在命中率维度与 naive favorite 无差异**；+0.99% 模拟 ROI 是否超过同机会集费后 favorite 基准，属 Phase B 全机会集对照（当前数据不足判定真实 Alpha）。❓
 
 ### 1.5 V2（EDGE_SIZED_V2 2.6.1，paper）
 
@@ -126,7 +142,7 @@ WHERE s.strategy_definition_id=4;
 ### 2.4 GEPA forward（9/23 上线起）与回测分开统计（✅已确认）
 
 本地账本 55 行全部 ≥9/23（forward）。逐行归类：
-- **实际触发下注：1 注** —— 2026-10-03 Wales vs Denmark，Wales 主胜 @3.5（博彩价，非 poly 报价），**未中，pnl=−1（单位注）**。
+- **实际触发的 shadow pick：1 次** —— 2026-10-03 Wales vs Denmark，Wales 主胜 @3.5（**博彩赔率代理、无 Polymarket 可执行报价、非真实成交**），未中，pnl=−1（单位注）。
 - 未结算 3 行（pnl=null：Coventry-Newcastle、10/11 Serie A 扫查行、10/06 被中止的 AU Guimar 场）。
 - 其余 ~51 行弃权/无适用比赛（国际比赛日窗口 5 行）。
 - **forward ROI = −1/1 注（1 注 0 中）；若按 Issue 口径以"可执行 Polymarket 报价的下注"计，则 forward 可执行下注 = 0，ROI = N/A。** 回测（train90/holdout35，holdout 8注3中 +44.8%，CI 跨零）**不与 forward 混算**；回测本身的择优/后见风险复核属 Phase B/C。
@@ -140,13 +156,13 @@ WHERE s.strategy_definition_id=4;
 |---|---|---|
 | 1 | V1.2 -30.96 是真实收益回退？ | ❌ **否**：return 口径混合 bug（paper payout vs 单位风险净收益），111 对经济上完全同构。V1.3 -18.12 同理。 |
 | 2 | V1.3 日报 24 对 vs 归档 0 对 | ✅ snapshot_stale（工作区 43 对为最新真值），非计算错误 |
-| 3 | V1.1.1 paper 盈利 +$30.30？ | ⚠️ DB 复算仅 +$14.33（ROI +0.99%）；日报口径未复现，realized_pnl 字段语义陷阱已确认。需 Phase B 对账 |
+| 3 | V1.1.1 paper 盈利 +$30.30？ | ✅ 对账闭环：日报=全策略 canonical 口径（10/13 现值 254/+$34.97）；V1.1.1 canonical +$19.37（ROI +1.39%）；初稿 +$14.33 为 raw def-4 subtotal。⚠️ 日报未按策略分列 V1/V2 |
 | 4 | V2 有市场相对 Alpha？ | ❌ 无证据：BSS −0.032（n=133），paper 差异不显著（n=11） |
 | 5 | GEPA 10/12 "9 场已记账" vs Git 截止 9/28 | ✅ 本地已记（5 行/9 场，含 1 合并行），Git 停更因 **从未 commit**；粒度与 schema 漂移确认 |
 | 6 | GEPA forward 表现 | ✅ 1 注 0 中（−1 单位）；可执行报价口径下注数 0，ROI=N/A；不得引用回测 +44.8% |
 | 7 | 现有优化是否跑赢市场基准？ | **❓ 无证据支持任何一条跑赢**：V1≈市场热门（命中率同 58.8%），V2 BSS 为负，V1.2/V1.3 的"变差"是度量伪影而其过滤价值目前不可见（被过滤样本无评估），GEPA forward 无正样本。维持 paper/shadow，建议 KEEP(V1.1.1 观测)/HOLD(V1.3 shadow 继续)/NEED_MORE_DATA(全机会集反事实) |
 
-**建议修复项（另行小 PR，本轮未动）**：① 统一 `decision_return_per_share` 口径或在 paired_evaluator 中显式换算；② `paper_settle.py` 的 `realized_pnl` 字段改为净 PnL（或改名 payout）；③ GEPA 账本写入加 JSON schema 校验 + 定期 commit；④ paired-eval 完成后即时 commit evidence。
+**建议修复项（另行小 PR，本轮未动）**：① 统一 `decision_return_per_share` 口径，或在 paired_evaluator 按 execution_status/producer 显式换算（`realized_pnl` 字段经核实无问题，无需修）；② GEPA 账本写入加 JSON schema 校验 + 定期 commit；③ paired-eval 完成后即时 commit evidence；④ daily-review 的 paper_cash 按 strategy definition 分列。
 
 ## 附：本审计未做 / 边界
 

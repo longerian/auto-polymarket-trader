@@ -1,5 +1,5 @@
 {
- "as_of": "2026-10-13T12:00:00+08:00",
+ "as_of": "2026-10-13T14:00:00+08:00 (v3, post ChatGPT review of PR #390)",
  "audit_scope": "issue#389 PR-A (Phase A fact audit)",
  "authority_sources": {
   "trader_db": "~/Documents/auto-polymarket-trader/data/trader.db (opened mode=ro)",
@@ -77,7 +77,7 @@
   "sum_baseline_decision_return": 31.05,
   "sum_shadow_decision_return": 0.09,
   "delta": -30.96,
-  "root_cause": "CONFIRMED metric-semantics mix: scripts/paper_settle.py calculate_pnl returns per-share PAYOUT (1.0/0.0) and stores payout into realized_pnl field, while trader/settlement.py uses net-per-risk (1-lp / -lp); paired_evaluator sums both as comparable",
+  "root_cause": "CONFIRMED metric-semantics mix in decision_return_per_share ONLY. Baseline side mixes two producers: 69 paper_settled rows use payout-per-share semantics (win=1.0/loss=0.0, sum 29.2) via scripts/paper_settle.py; 42 not_executed rows use net-per-risk semantics (1-lp / -lp, sum 1.85) via trader/settlement.py; total 31.05. Shadow side: all 111 not_executed net semantics, sum 0.09. paired_evaluator sums both columns as comparable => -30.96 artifact. decision_return_per_share is per-share without stake/size; shadow never executed; not convertible to cash.",
   "economic_verdict": "V1.2 vs baseline identical selections/prices/sizing on all 111 pairs; delta is artifact, not performance regression",
   "samples": [
    {
@@ -104,7 +104,21 @@
     "shadow_return": 0.15,
     "limit_price_both": 0.85
    }
-  ]
+  ],
+  "baseline_producer_split": {
+   "paper_settled": {
+    "n": 69,
+    "hits": 42,
+    "sum_return": 29.2,
+    "semantics": "payout-per-share (1/0)"
+   },
+   "not_executed": {
+    "n": 42,
+    "hits": 29,
+    "sum_return": 1.85,
+    "semantics": "net-per-risk (1-lp/-lp)"
+   }
+  }
  },
  "v13_paired": {
   "git_head_pair_count": 0,
@@ -145,11 +159,13 @@
   }
  },
  "config_vs_rules_doc": {
+  "verdict_v3": "corrected (P0-3): MD fuse layer IS the runtime authority (trader/fuse.py parses workspace MD every tick); MD threshold/position-sizing layer has NO deterministic code consumer (selector uses strategy_definitions; sizing uses config.toml per_match_fraction=0.01; grep minimum_probability in trader/ has no hits); whether the scan LLM agent applies MD league thresholds/0.008 = UNKNOWN (prompt requires reading MD but does not instruct applying league overrides)",
+  "workspace_vs_repo_md": "identical (diff -q)",
   "config_per_match_fraction": "0.01",
-  "config_max_orders_per_day": 10,
+  "config_max_orders_per_day": "10 (paper; default 3 for live)",
   "rules_md_per_match_fraction": 0.008,
   "rules_md_max_orders_per_day": 3,
-  "verdict": "not runtime drift; md is narrative/history; runtime authority is config.toml + strategy payload risk_budget_multiplier"
+  "audit_events_note": "1565 strategy_preflight_observed events etc. carry no parameter-provenance fields"
  },
  "fuse_fail_open": {
   "file": "trader/fuse.py",
@@ -163,7 +179,8 @@
    {
     "date": "2026-10-03",
     "match": "Wales vs Denmark",
-    "bet": "Wales home @3.5 (bookmaker odds, not poly quote)",
+    "pick": "Wales home @3.5 (bookmaker-odds proxy; NO executable Polymarket quote; not an executed trade)",
+    "result": "lost",
     "pnl": -1
    }
   ],
@@ -186,7 +203,8 @@
    "rule_abstain_evidence": "Bayern 0.77 / Barca 0.73 implied fav>=0.65 gate failed (no c/d signals)",
    "original_time_poly_quotes": "unknown/not recoverable"
   },
-  "schema_drift": "post-10/01 rows use bet labels PASS/弃权/none/abstain without stake/outcome_reference normalization from commit ced4552"
+  "schema_drift": "post-10/01 rows use bet labels PASS/弃权/none/abstain without stake/outcome_reference normalization from commit ced4552",
+  "bets_placed_note": "'1 bet' re-labeled: 1 shadow PICK via bookmaker proxy, no Polymarket execution; executable-caliber bets=0 => ROI=N/A"
  },
  "classifications": {
   "confirmed": [
@@ -195,17 +213,21 @@
    "GEPA ledger exists locally through 10/12, uncommitted since 9/29",
    "GEPA 10/12: 5 rows for 9 matches, all poly_price null",
    "V2 negative market-relative BSS",
-   "paper_settle realized_pnl field = payout semantics"
+   "realized_pnl column is net (code+DB consistent; both prior contrary claims retracted)",
+   "daily +$30.30 reproduced as canonical all-definition paper_cash caliber (254/+$34.97 at 10/13 14:00 as_of)",
+   "MD fuse layer is runtime authority; MD threshold/sizing layer has no deterministic code consumer"
   ],
   "suspected": [
    "daily report +$30.30 overstates paper P&L vs DB +$14.33",
-   "AUTO_TUNING_RULES md/config divergence may mislead future automation"
+   "AUTO_TUNING_RULES md/config divergence may mislead future automation",
+   "daily paper_cash headline mixes V1/V2 strategies without split"
   ],
   "not_evaluable": [
    "V1.1.1 true alpha vs naive favorite on same opportunity set (Phase B)",
    "filtered-out (unpaired) match quality for V1.2/V1.3",
    "GEPA original-time Polymarket quotes and independent signal evidence for 10/12",
-   "fuse fail-open historical occurrences"
+   "fuse fail-open historical occurrences",
+   "whether scan LLM agent applies MD league thresholds / 0.008 at admission or sizing (no machine log)"
   ]
  },
  "overall_verdict": "No evidence any current optimization beats the market baseline; V1.1.1 ≈ market favorite on hit rate; V2 BSS negative; V1.2/V1.3 'regression' is measurement artifact and their filter value is currently unobservable; GEPA forward has no positive executable sample. Recommendations: keep paper/shadow; fix metric semantics; commit evidence; Phase B full-opportunity-set counterfactual before any threshold change.",
@@ -214,6 +236,65 @@
    "date": "2026-10-13T13:05+08:00",
    "what": "realized_pnl semantics claim corrected per DB evidence",
    "impact": "field-trap hypothesis withdrawn as explanation of +$30.30 discrepancy; remains open"
+  },
+  {
+   "date": "2026-10-13T14:00+08:00",
+   "what": "v3 per ChatGPT PR#390 review: P0-1 realized_pnl attribution fully retracted (code writes net); P0-2 canonical paper_cash reconciliation bridge added (+30.30 confirmed correct caliber); P0-3 parameter authority path traced with unknown-marked agent layer; P1 wording fixes (unpaired=466 not 'filtered'; GEPA '1 pick' not '1 bet'; read-only is self-attested)",
+   "impact": "no strategy performance conclusion changed; still no strategy proven to beat market baseline, and not proven alpha-free either"
   }
- ]
+ ],
+ "realized_pnl_verdict": {
+  "status": "RETRACTED-V2 (second errata 2026-10-13 14:00)",
+  "detail": "paper_settle.py:186 writes str(pnl_calc['pnl']) where pnl=payout-cost (NET). DB confirms: SUM(realized_pnl)=14.327 == payout-cost. Both v1 claim ('stores payout') and first-errata claim ('code literally writes payout') were misreadings; fully withdrawn. realized_pnl column is net and correct. No repair needed for realized_pnl."
+ },
+ "paper_cash_reconciliation": {
+  "daily_report_source": "scripts/daily_review_pipeline.py -> trader.performance_query.performance_summary(conn)['canonical']['paper_cash'] (#92/#296 canonical dedup, ALL strategy definitions)",
+  "as_of_2026_10_13_1400": {
+   "settled": 254,
+   "executed_cost": "1514.3153",
+   "realized_pnl": "34.9747",
+   "duplicates_excluded": {
+    "count": 8,
+    "pnl": "-5.0377"
+   }
+  },
+  "bridge": {
+   "def4_raw_subtotal": {
+    "n": 239,
+    "pnl": 14.327
+   },
+   "minus_duplicates": {
+    "pnl": 5.0377
+   },
+   "def4_canonical": {
+    "n": 231,
+    "cost": 1393.925,
+    "pnl": 19.365,
+    "roi": 0.0139
+   },
+   "edge_sized_paper": {
+    "n": 23,
+    "pnl": 15.61,
+    "by_version": {
+     "2.0.0": 19.82,
+     "2.1.0": 28.44,
+     "2.5.0": -9.8,
+     "2.6.0": -12.68,
+     "2.6.1": -10.17
+    }
+   },
+   "all_canonical_total": {
+    "n": 254,
+    "pnl": 34.975
+   }
+  },
+  "verdict": "daily 253/+$30.3045 (10/12 as_of) and current 254/+$34.97 are the same canonical caliber; v1 report's +14.33 was a raw def-4 subtotal misuse; neither number is wrong. Residual concern: canonical paper_cash mixes V1.1.1 and V2.x papers without per-strategy split in the daily headline.",
+  "repro": "python3 -c \"import sqlite3; from trader.performance_query import performance_summary; conn=sqlite3.connect('file:data/trader.db?mode=ro',uri=True); print(performance_summary(conn)['canonical']['paper_cash'])\""
+ },
+ "unpaired_baseline_note": "v1.2 unpaired_baseline_count=466 includes pre-experiment baseline rows (experiment started 9/12); NOT equal to 'matches filtered out by candidate'; true filtered count = reason_unknown pending Phase B same-window full-opportunity recompute",
+ "repro_queries": {
+  "v12_pairs": "see docs/reviews/2026-10-13-strategy-quality-audit-pr-a.md §1.6",
+  "canonical_paper_cash": "python3 -c \"import sqlite3; from trader.performance_query import performance_summary; conn=sqlite3.connect('file:data/trader.db?mode=ro',uri=True); print(performance_summary(conn)['canonical']['paper_cash'])\"",
+  "readonly_note": "DB opened with mode=ro URI by the auditing process; read-only is OpenClaw self-attested, not independently provable via Git"
+ }
 }
