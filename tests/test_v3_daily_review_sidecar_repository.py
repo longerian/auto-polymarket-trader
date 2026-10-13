@@ -2162,9 +2162,12 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # tables), V3-04V3c4c2 added the inventory-gated spawn
         # completion module over the same public values and the
         # unchanged occurrence/c4b2/c4b3a reads plus the existing
-        # append_checkpoint port, and V3-04V3d1 added the pure
+        # append_checkpoint port, V3-04V3d1 added the pure
         # prospective child-job specification projection module over
-        # the same public values with no port and no persistence;
+        # the same public values with no port and no persistence, and
+        # V3-04V3d3b added the pure child-binding evidence codec
+        # module over the same public values with no port and no
+        # persistence;
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2186,6 +2189,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_spawn_provider_reconciliation.py",
             "sidecar_spawn_terminal_inventory.py",
             "sidecar_child_job_spec.py",
+            "sidecar_child_binding_evidence.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")
