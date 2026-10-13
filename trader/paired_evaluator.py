@@ -80,6 +80,66 @@ class PairRow:
     shadow_risk_budget_multiplier: Decimal
     created_at: str  # Sample window metadata
     resolved_at: str  # Sample window metadata
+    # Issue #389 follow-up (PR: paired-return-caliber): decision_return_per_share
+    # is written by two producers with different semantics:
+    #   paper_settle.py  -> win=1 / loss=0 (payout per share, no cost)
+    #   settlement.py    -> win=1-limit_price / loss=-limit_price (net per share)
+    # *_writer_semantics records the producer inferred from strategy_results
+    # payload provenance; *_decision_return_normalized carries the read-only
+    # normalized NET per-share return used for all metric computation.
+    # Raw as-recorded values are preserved for audit; no stored row changes.
+    baseline_writer_semantics: str = "unknown"
+    shadow_writer_semantics: str = "unknown"
+    baseline_decision_return_normalized: Decimal | None = None
+    shadow_decision_return_normalized: Decimal | None = None
+
+
+WRITER_PAYOUT_PER_SHARE = "payout_per_share"  # scripts/paper_settle.py writer
+WRITER_NET_PER_SHARE = "net_per_share"      # trader/settlement.py writer
+WRITER_UNKNOWN = "unknown"
+
+
+def infer_writer_semantics(result_payload_json: str | None) -> str:
+    """Infer the decision_return_per_share writer from result payload provenance.
+
+    execution_status alone CANNOT identify the writer: settlement.py with
+    paper_only=True and fills also writes execution_status='paper_settled'
+    while keeping net semantics. The authoritative discriminator is the
+    strategy_results payload_json: paper_trading -> paper_settle.py (payout
+    per share); not_cash_pnl -> settlement.py (net per share).
+    """
+    if not result_payload_json:
+        return WRITER_UNKNOWN
+    try:
+        payload = json.loads(result_payload_json)
+    except (TypeError, ValueError):
+        return WRITER_UNKNOWN
+    if payload.get("paper_trading") in (1, True):
+        return WRITER_PAYOUT_PER_SHARE
+    if payload.get("not_cash_pnl") in (1, True):
+        return WRITER_NET_PER_SHARE
+    return WRITER_UNKNOWN
+
+
+def normalized_net_return(
+    *,
+    hit: int,
+    limit_price: Decimal | None,
+    as_recorded: Decimal,
+    semantics: str,
+) -> Decimal:
+    """Read-only normalization to net per share (win=1-lp / loss=-lp).
+
+    Historical raw rows are never rewritten. payout-per-share rows are
+    recomputed from the strategy payload limit_price; net rows pass through;
+    unknown-provenance rows keep the as-recorded value and remain visible via
+    their semantics label so callers can surface residual uncertainty.
+    """
+    if semantics == WRITER_NET_PER_SHARE:
+        return as_recorded
+    if semantics == WRITER_PAYOUT_PER_SHARE and limit_price is not None:
+        return (Decimal("1") - limit_price) if hit == 1 else (-limit_price)
+    return as_recorded
 
 
 @dataclass(frozen=True)
@@ -487,6 +547,8 @@ def load_paired_rows(
             sr.decision_hit AS shadow_hit,
             lr.decision_return_per_share AS baseline_return,
             sr.decision_return_per_share AS shadow_return,
+            lr.payload_json AS baseline_result_payload,
+            sr.payload_json AS shadow_result_payload,
             lr.execution_status AS baseline_exec_status,
             sr.execution_status AS shadow_exec_status,
             lr.realized_pnl AS baseline_realized_pnl,
@@ -541,6 +603,16 @@ def load_paired_rows(
         if row["baseline_executed_cost"] is not None:
             cost_value = Decimal(str(row["baseline_executed_cost"]))
 
+        baseline_semantics = infer_writer_semantics(
+            row["baseline_result_payload"]
+        )
+        shadow_semantics = infer_writer_semantics(
+            row["shadow_result_payload"]
+        )
+        baseline_limit = baseline_payload.get("limit_price")
+        shadow_limit = shadow_payload.get("limit_price")
+        baseline_return = Decimal(str(row["baseline_return"]))
+        shadow_return = Decimal(str(row["shadow_return"]))
         paired.append(
             PairRow(
                 pair_key=pair_key,
@@ -553,8 +625,28 @@ def load_paired_rows(
                 shadow_strategy_id=row["shadow_strategy_id"],
                 baseline_decision_hit=int(row["baseline_hit"]),
                 shadow_decision_hit=int(row["shadow_hit"]),
-                baseline_decision_return=Decimal(str(row["baseline_return"])),
-                shadow_decision_return=Decimal(str(row["shadow_return"])),
+                baseline_decision_return=baseline_return,
+                shadow_decision_return=shadow_return,
+                baseline_writer_semantics=baseline_semantics,
+                shadow_writer_semantics=shadow_semantics,
+                baseline_decision_return_normalized=normalized_net_return(
+                    hit=int(row["baseline_hit"]),
+                    limit_price=(
+                        None if baseline_limit is None
+                        else Decimal(str(baseline_limit))
+                    ),
+                    as_recorded=baseline_return,
+                    semantics=baseline_semantics,
+                ),
+                shadow_decision_return_normalized=normalized_net_return(
+                    hit=int(row["shadow_hit"]),
+                    limit_price=(
+                        None if shadow_limit is None
+                        else Decimal(str(shadow_limit))
+                    ),
+                    as_recorded=shadow_return,
+                    semantics=shadow_semantics,
+                ),
                 baseline_execution_status=row["baseline_exec_status"],
                 shadow_execution_status=row["shadow_exec_status"],
                 baseline_realized_pnl=pnl_value,
@@ -629,8 +721,20 @@ def compute_group_metrics(rows: list[PairRow]) -> GroupMetrics | None:
     baseline_hit_rate = baseline_hits / n
     shadow_hit_rate = shadow_hits / n
 
-    baseline_returns = [r.baseline_decision_return for r in rows]
-    shadow_returns = [r.shadow_decision_return for r in rows]
+    # Caliber normalization (issue #389): compute on NET per-share returns.
+    # Falls back to the raw value when a row predates provenance payloads.
+    baseline_returns = [
+        r.baseline_decision_return_normalized
+        if r.baseline_decision_return_normalized is not None
+        else r.baseline_decision_return
+        for r in rows
+    ]
+    shadow_returns = [
+        r.shadow_decision_return_normalized
+        if r.shadow_decision_return_normalized is not None
+        else r.shadow_decision_return
+        for r in rows
+    ]
 
     baseline_cum = float(sum(baseline_returns))
     shadow_cum = float(sum(shadow_returns))

@@ -1,0 +1,41 @@
+{
+ "doc": "paired-return-caliber before/after (issue #389 stage-1)",
+ "as_of": "2026-10-13T14:52:00+08:00",
+ "fix": {
+  "files": ["trader/paired_evaluator.py", "tests/test_paired_return_caliber.py"],
+  "mechanism": "read-only normalization at evaluation layer: infer writer from strategy_results.payload_json provenance (paper_trading -> payout per share; not_cash_pnl -> net per share; execution_status is NOT a discriminator); payout rows recomputed as win=1-limit_price / loss=-limit_price using strategies.payload_json.limit_price; net rows pass through; unknown provenance keeps as-recorded and is labeled. Raw decision_return_per_share values and realized_pnl are never modified.",
+  "caliber_separation": {
+   "simulated_decision": "decision_return_per_share normalized to net per share (this fix)",
+   "real_cash": "realized_pnl / executed_cost (untouched, correct per PR-A)",
+   "counterfactual": "not constructed here; PR-B scope with real pre-match executable price assumptions"
+  },
+  "promotion_guard": "no changes to promotion_gate / lifecycle writers / trading params; no auto promotion, retirement, or sizing change"
+ },
+ "before_after": {
+  "source": "production data/trader.db via read-only copy /tmp/trader-caliber-eval.db (candidate defs temporarily set lifecycle=shadow IN THE COPY ONLY to pass evaluator validation; production untouched)",
+  "v1_2_0": {
+   "n": 111, "unpaired_baseline": 522, "unpaired_shadow": 0,
+   "baseline_writer_mix": {"payout_per_share": 49, "net_per_share": 62},
+   "raw_cum": {"baseline": "31.05", "shadow": "0.09", "delta": "-30.96"},
+   "normalized_cum": {"baseline": "0.09", "shadow": "0.09", "delta": "0.00"}
+  },
+  "v1_3_0": {
+   "n": 46, "unpaired_baseline": 587, "unpaired_shadow": 0,
+   "baseline_writer_mix": {"payout_per_share": 29, "net_per_share": 17},
+   "raw_cum": {"baseline": "20.61", "shadow": "2.49", "delta": "-18.12"},
+   "normalized_cum": {"baseline": "2.49", "shadow": "2.49", "delta": "0.00"}
+  },
+  "interpretation": "Under paired lineage, baseline and shadow coincide on every paired opportunity (same hits, same limit prices), so net-caliber cumulative delta is exactly 0. The pre-fix negative deltas were pure mixed-writer artifacts. Any real effect of raised thresholds can only live in filtered-out (unpaired) opportunities -> PR-B full-opportunity-set counterfactual."
+ },
+ "tests": {
+  "file": "tests/test_paired_return_caliber.py",
+  "cases": 9,
+  "regression_fixture": "49/20/42 production shape scaled to 16/7/14 + 37 paired rows; asserts producer-invariant normalized sums, raw preservation (payout rows stay 1/0), explicit arithmetic (raw 4.15 vs normalized -9.45 at lp=0.85, 22 wins / 37 rows)",
+  "suite": "test_paired_return_caliber + test_paired_evaluator + test_paired_promotion_gate = 64 passed (2026-10-13)"
+ },
+ "repro": [
+  "cp data/trader.db /tmp/trader-caliber-eval.db",
+  "sqlite3 /tmp/trader-caliber-eval.db \"UPDATE strategy_definitions SET lifecycle='shadow' WHERE strategy_key='football_1x2_bounded_loss' AND version IN ('1.2.0','1.3.0');\"",
+  "python - <<'PY'  # with trader/ on path, sqlite3.Row connection\\nfrom trader.paired_evaluator import load_paired_rows, compute_group_metrics\\nconn=sqlite3.connect('/tmp/trader-caliber-eval.db'); conn.row_factory=sqlite3.Row\\nfor cand in ('1.2.0','1.3.0'):\\n    rows,ub,us=load_paired_rows(conn,'football_1x2_bounded_loss','1.1.1',cand)\\n    m=compute_group_metrics(rows)\\n    print(cand, len(rows), sum(r.baseline_decision_return for r in rows), sum(r.baseline_decision_return_normalized for r in rows), m.delta_cumulative_return)\\nPY"
+ ]
+}
