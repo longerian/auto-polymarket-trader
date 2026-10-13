@@ -33,7 +33,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+          # cache: pip removed (2026-10-13): GH cache restore pulled ~357MB/job
+          # from productionresultssa blob storage on every run; self-hosted
+          # persistent venv makes the remote cache redundant (quota burn fix).
       - name: Install dependencies
         run: pip install -e ".[dev]"
       - name: V3 behavior-preserving characterization baseline
@@ -53,7 +55,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+          # cache: pip removed (2026-10-13): GH cache restore pulled ~357MB/job
+          # from productionresultssa blob storage on every run; self-hosted
+          # persistent venv makes the remote cache redundant (quota burn fix).
       - name: Install dependencies
         run: pip install -e ".[dev]"
       - name: Focused deterministic contract tests
@@ -87,7 +91,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+          # cache: pip removed (2026-10-13): GH cache restore pulled ~357MB/job
+          # from productionresultssa blob storage on every run; self-hosted
+          # persistent venv makes the remote cache redundant (quota burn fix).
       - name: Install dependencies
         run: pip install -e ".[dev]"
       - name: Full test suite
