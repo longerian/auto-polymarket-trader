@@ -2181,6 +2181,11 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # proof composition whose one-method port delegates to the
         # read-only durable child-chain scene repository seam over the
         # same public values (likewise a read-only table-scoped seam,
+        # never a Product Control surface and never a write), and
+        # V3-04V3d3c4a added the read-only unified structural read
+        # proof composition whose one-method port delegates to the
+        # read-only durable unified scene repository seam over the
+        # same public values (likewise a read-only table-scoped seam,
         # never a Product Control surface and never a write);
         # every other application module —
         # the Product Control read/store boundary this fence was
@@ -2207,6 +2212,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_binding_structural_read.py",
             "sidecar_child_chain_proof.py",
             "sidecar_parent_sequence4_proof.py",
+            "sidecar_unified_structural_proof.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")

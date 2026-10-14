@@ -32,6 +32,14 @@ routing. It owns a completely isolated V3-only SQLite store:
   projection, and every referenced child's complete bounded
   transition-event ledger, never a writer, capability, registration
   verdict, or replay resolver), and
+  ``CandidateStore.unified_scene_read_repository()`` (the one
+  read-only V3-04V3d3c4a durable unified structural scene seam: one
+  bounded one-view strictly decoded read of the registration, the
+  parent projection, the parent transition-event ledger, the
+  checkpoint ledger, the complete child-binding batch, and every
+  referenced child's current projection and complete bounded
+  transition-event ledger, never a writer, capability, registration
+  verdict, or replay resolver), and
   ``CandidateStore.publication_repository(root)``: none of the repository
   classes is part of the package public API, and each constructor
   itself fails closed — an arbitrary, unvalidated, V2, mixed,
@@ -116,7 +124,14 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``SidecarChildChainDurableChildScene`` with their fixed redacted
   reprs, the frozen ``SIDECAR_CHILD_EVENT_PROOF_BUDGET`` read ceiling,
   and their own typed rejection/corruption/read-unavailable error trio
-  — from the read-only child-chain scene repository module;
+  — from the read-only child-chain scene repository module, as is the
+  V3-04V3d3c4a read-only durable unified structural scene handoff —
+  the plain immutable ``SidecarUnifiedDurableScene`` and
+  ``SidecarUnifiedDurableChildScene`` with their fixed redacted reprs,
+  the frozen ``SIDECAR_UNIFIED_EVENT_PROOF_BUDGET`` and
+  ``SIDECAR_UNIFIED_TOTAL_CHILD_EVENT_BUDGET`` read ceilings, and their
+  own typed rejection/corruption/read-unavailable error trio — from
+  the read-only unified scene repository module;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -189,6 +204,9 @@ from trader.persistence.errors import (
     SidecarSpawnProviderReconciliationCorruption,
     SidecarSpawnProviderReconciliationRejection,
     SidecarStoreError,
+    SidecarUnifiedReadCorruption,
+    SidecarUnifiedReadRejection,
+    SidecarUnifiedReadUnavailable,
     V3StoreIdentityError,
     V3StorePathError,
 )
@@ -273,6 +291,12 @@ from trader.persistence.sidecar_spawn_provider_reconciliation import (
     SidecarSpawnProviderReconciliationUnknownReason,
     build_sidecar_spawn_provider_reconciliation_binding,
 )
+from trader.persistence.sidecar_unified_scene_read import (
+    SIDECAR_UNIFIED_EVENT_PROOF_BUDGET,
+    SIDECAR_UNIFIED_TOTAL_CHILD_EVENT_BUDGET,
+    SidecarUnifiedDurableChildScene,
+    SidecarUnifiedDurableScene,
+)
 from trader.persistence.store import CandidateStore
 
 __all__ = [
@@ -356,10 +380,17 @@ __all__ = [
     "SidecarChildChainReadUnavailable",
     "SIDECAR_CHILD_EVENT_PROOF_BUDGET",
     "SIDECAR_PARENT_EVENT_PROOF_BUDGET",
+    "SIDECAR_UNIFIED_EVENT_PROOF_BUDGET",
+    "SIDECAR_UNIFIED_TOTAL_CHILD_EVENT_BUDGET",
     "SidecarParentSequence4DurableScene",
     "SidecarParentSequence4ReadCorruption",
     "SidecarParentSequence4ReadRejection",
     "SidecarParentSequence4ReadUnavailable",
+    "SidecarUnifiedDurableChildScene",
+    "SidecarUnifiedDurableScene",
+    "SidecarUnifiedReadCorruption",
+    "SidecarUnifiedReadRejection",
+    "SidecarUnifiedReadUnavailable",
     "SidecarEvidenceRef",
     "SidecarOccurrenceConflict",
     "SidecarOccurrenceCorruption",

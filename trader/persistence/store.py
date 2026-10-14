@@ -59,6 +59,10 @@ from trader.persistence.sidecar_repository import (
     _SIDECAR_REPOSITORY_CAPABILITY,
     DailyReviewSidecarRepository,
 )
+from trader.persistence.sidecar_unified_scene_read import (
+    _UNIFIED_SCENE_READ_REPOSITORY_CAPABILITY,
+    SidecarUnifiedSceneReadRepository,
+)
 
 
 class CandidateStore:
@@ -69,7 +73,8 @@ class CandidateStore:
     repository, the V3-04V1 daily-review sidecar repository, the
     V3-04V3d3c1 read-only structural child-job binding repository, the
     V3-04V3d3c2 read-only durable parent sequence-4 scene repository,
-    the V3-04V3d3c3 read-only durable child-chain scene repository,
+    the V3-04V3d3c3 read-only durable child-chain scene repository, the
+    V3-04V3d3c4a read-only durable unified structural scene repository,
     and the V3-03C2b publication repository (constructed
     per explicit root through ``publication_repository(root)``) share
     the same validated connection; there is no second SQLite truth.
@@ -86,6 +91,7 @@ class CandidateStore:
         child_binding_read_repository: SidecarChildBindingReadRepository,
         parent_sequence4_read_repository: SidecarParentSequence4ReadRepository,
         child_chain_read_repository: SidecarChildChainReadRepository,
+        unified_scene_read_repository: SidecarUnifiedSceneReadRepository,
     ) -> None:
         self.conn = conn
         self.path = path
@@ -96,6 +102,7 @@ class CandidateStore:
         self._child_binding_read_repository = child_binding_read_repository
         self._parent_sequence4_read_repository = parent_sequence4_read_repository
         self._child_chain_read_repository = child_chain_read_repository
+        self._unified_scene_read_repository = unified_scene_read_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
@@ -140,6 +147,9 @@ class CandidateStore:
             child_chain_read_repository = SidecarChildChainReadRepository(
                 conn, _CHILD_CHAIN_READ_REPOSITORY_CAPABILITY
             )
+            unified_scene_read_repository = SidecarUnifiedSceneReadRepository(
+                conn, _UNIFIED_SCENE_READ_REPOSITORY_CAPABILITY
+            )
         except BaseException:
             conn.close()
             raise
@@ -153,6 +163,7 @@ class CandidateStore:
             child_binding_read_repository,
             parent_sequence4_read_repository,
             child_chain_read_repository,
+            unified_scene_read_repository,
         )
 
     def repository(self) -> CandidateRepository:
@@ -220,6 +231,25 @@ class CandidateStore:
         SQLite truth.
         """
         return self._child_chain_read_repository
+
+    def unified_scene_read_repository(
+        self,
+    ) -> SidecarUnifiedSceneReadRepository:
+        """The narrow V3-04V3d3c4a read-only durable unified structural
+        scene repository.
+
+        Constructed from this store's same validated isolated V3
+        connection; it owns only the bounded strictly decoded read-only
+        scene over one occurrence's registration, parent projection,
+        parent transition-event ledger, checkpoint ledger, complete
+        child-binding batch, and every referenced child's current
+        projection and complete bounded transition-event ledger, all
+        inside one SQLite read transaction. It is read-only evidence,
+        never a writer, a capability, a registration or replay
+        verdict, or a claim/lease fence, and never a second SQLite
+        truth.
+        """
+        return self._unified_scene_read_repository
 
     def publication_repository(self, root: str | Path) -> AgentPublicationRepository:
         """The narrow V3-03C2b immutable publication repository.
