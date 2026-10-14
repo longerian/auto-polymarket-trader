@@ -354,6 +354,10 @@ def verify_all(
                 1 for c in checks
                 if c["capture_vs_decision"] == "invalid_capture_timestamps"
             ),
+            "other_unknown": sum(
+                1 for c in checks
+                if c["capture_vs_decision"] == UNKNOWN
+            ),
         },
         "checks": checks,
     }
