@@ -88,12 +88,19 @@ fence is structural: the repository's private SQL wrappers convert
 every failure at those call sites into one module-private marker
 before it can carry any class or text, because a hostile connection
 can raise even the repository's own typed classes over hostile or
-spoofed fixed text from any SQL call — so a typed error reaching the
-transaction shell's handlers originates in the repository's own
-validation code by construction and re-emerges, after the handler and
-any best-effort rollback have finished, as a fresh fixed-text error
-object of its own category, never the caught object; a failed cleanup
-supersedes any already-classified category the same way. Every
+spoofed fixed text from any SQL call — and every direct post-fetch
+field access outside the strictly fenced decoders runs through the
+same fence, because a hostile cursor can likewise return row objects
+whose access raises anything, so the marker covers the fetched rows
+too. A typed error reaching the
+transaction shell's handlers therefore originates in the repository's
+own validation code by construction and re-emerges, after the handler
+and any best-effort rollback have finished, as a fresh fixed-text
+error object of its own category, never the caught object; a failed
+cleanup supersedes any already-classified category the same way.
+Genuine ``sqlite3.Row`` values pass every fence unchanged and keep
+their decoder semantics, so present durable corruption stays present
+corruption. Every
 unavailable failure is raised outside every except handler so no
 underlying error survives as hidden context, never absence or
 corruption. No id, handle, input byte, ref, token, path, digest, SQL
@@ -670,10 +677,17 @@ class SidecarUnifiedSceneReadRepository:
             raise _SqlFailure() from None
 
     def _rows(self, sql: str, parameters: tuple = ()):
-        """One scoped multi-row SQL read under the origin marker."""
+        """One scoped multi-row SQL read under the origin marker.
+
+        The fetched container is copied into one plain bounded list
+        inside the fence, so a hostile fetch result that fails even to
+        iterate is a SQL-origin failure too; the copied rows are then
+        read only through :func:`_cell`/:func:`_tail`, which keep
+        every later field access on the same origin fence.
+        """
 
         try:
-            return self._conn.execute(sql, parameters).fetchall()
+            return list(self._conn.execute(sql, parameters).fetchall())
         except Exception:
             raise _SqlFailure() from None
 
@@ -711,11 +725,12 @@ class SidecarUnifiedSceneReadRepository:
         occurrence is the typed rejection; a present invalid
         registration, projection, ledger, chain, or binding row is
         typed corruption; and every failure originating at a SQL call
-        site — begin, any scoped execute or fetch, commit, or the
-        best-effort rollback — is the typed read-unavailable failure
-        regardless of the underlying exception's class or text,
-        decided by the private SQL origin fence rather than by any
-        rendered text. No caught exception object ever propagates: the
+        site — begin, any scoped execute or fetch, commit, any direct
+        post-fetch field access on a fetched row, or the best-effort
+        rollback — is the typed read-unavailable failure regardless of
+        the underlying exception's class or text, decided by the
+        private SQL origin fence rather than by any rendered text. No
+        caught exception object ever propagates: the
         repository's own validation categories re-emerge only as fresh
         fixed-text error objects raised after the handler, while a
         failed cleanup supersedes any prior category the same way,
@@ -882,7 +897,7 @@ class SidecarUnifiedSceneReadRepository:
             raise SidecarUnifiedReadCorruption(_OVERSIZED_BATCH_TEXT)
         aggregate = 0
         for length_row in lengths:
-            for value in length_row[1:]:
+            for value in _tail(length_row):
                 if type(value) is not int or value <= 0 or value > _MAX_PAYLOAD_BYTES:
                     raise SidecarUnifiedReadCorruption(_OVERSIZED_PAYLOAD_TEXT)
                 aggregate += value
@@ -937,40 +952,45 @@ class SidecarUnifiedSceneReadRepository:
         Referential/row-shape checking only: the v14 foreign-key targets
         must exist inside this same read view and the local
         occurrence/checkpoint identity copies must agree with their
-        referenced rows. The complete binding batch's structural
-        validation against the genuine source and the per-child chain
-        proofs are not performed here.
+        referenced rows. Every direct field access on a fetched row
+        runs through the private SQL origin fence, so a hostile cursor
+        row whose access raises anything is a read failure, never a
+        leaked class or text; genuine ``sqlite3.Row`` values pass
+        unchanged. The complete binding batch's structural validation
+        against the genuine source and the per-child chain proofs are
+        not performed here.
         """
 
-        if (
-            row["parent_job_id"] != registration_row["parent_job_id"]
-            or row["parent_job_fingerprint"]
-            != registration_row["parent_job_fingerprint"]
+        if _cell(row, "parent_job_id") != _cell(
+            registration_row, "parent_job_id"
+        ) or _cell(row, "parent_job_fingerprint") != _cell(
+            registration_row, "parent_job_fingerprint"
         ):
             raise SidecarUnifiedReadCorruption(_OCCURRENCE_DRIFT_TEXT)
         checkpoint_row = self._row(
             "SELECT occurrence_id, sequence, phase, kind, "
             "semantic_fingerprint FROM daily_review_sidecar_checkpoints "
             "WHERE checkpoint_id = ?",
-            (row["source_checkpoint_id"],),
+            (_cell(row, "source_checkpoint_id"),),
         )
         if checkpoint_row is None:
             raise SidecarUnifiedReadCorruption(_MISSING_CHECKPOINT_TEXT)
         if (
-            checkpoint_row["occurrence_id"] != occurrence_id
-            or checkpoint_row["sequence"] != row["source_checkpoint_sequence"]
-            or checkpoint_row["phase"] != row["source_checkpoint_phase"]
-            or checkpoint_row["kind"] != row["source_checkpoint_kind"]
-            or checkpoint_row["semantic_fingerprint"]
-            != row["source_checkpoint_fingerprint"]
+            _cell(checkpoint_row, "occurrence_id") != occurrence_id
+            or _cell(checkpoint_row, "sequence")
+            != _cell(row, "source_checkpoint_sequence")
+            or _cell(checkpoint_row, "phase") != _cell(row, "source_checkpoint_phase")
+            or _cell(checkpoint_row, "kind") != _cell(row, "source_checkpoint_kind")
+            or _cell(checkpoint_row, "semantic_fingerprint")
+            != _cell(row, "source_checkpoint_fingerprint")
         ):
             raise SidecarUnifiedReadCorruption(_CHECKPOINT_DRIFT_TEXT)
         child_job_row = self._row(
-            "SELECT 1 FROM jobs WHERE job_id = ?", (row["child_job_id"],)
+            "SELECT 1 FROM jobs WHERE job_id = ?", (_cell(row, "child_job_id"),)
         )
         if child_job_row is None:
             raise SidecarUnifiedReadCorruption(_MISSING_CHILD_JOB_TEXT)
-        return {column: row[column] for column in _BINDING_READ_COLUMNS}
+        return {column: _cell(row, column) for column in _BINDING_READ_COLUMNS}
 
     def _child_scene(
         self, child_job_id: str
@@ -1027,6 +1047,34 @@ class SidecarUnifiedSceneReadRepository:
             return True
         except Exception:
             return False
+
+
+def _cell(row, key):
+    """Read one fetched row's cell under the SQL origin fence.
+
+    A fetched row is read-channel data, never durable truth: a hostile
+    cursor can return row objects whose field access raises anything —
+    the repository's own typed classes over value-bearing text
+    included — so every direct post-fetch subscript outside the
+    strictly fenced decoders runs through this fence and any access
+    failure becomes the module-private SQL-origin marker, never a
+    leaked class or text. Genuine ``sqlite3.Row`` values pass through
+    unchanged and keep their decoder semantics.
+    """
+
+    try:
+        return row[key]
+    except Exception:
+        raise _SqlFailure() from None
+
+
+def _tail(row):
+    """Read one fetched preflight row's length cells under the fence."""
+
+    try:
+        return row[1:]
+    except Exception:
+        raise _SqlFailure() from None
 
 
 def _fixed_text(typed: Exception) -> str | None:

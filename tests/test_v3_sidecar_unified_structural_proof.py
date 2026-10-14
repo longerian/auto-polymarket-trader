@@ -70,10 +70,13 @@ with classification by SQL-call-site origin, never by exception text:
 every failure the connection raises at begin, any scoped execute or
 fetch, or commit — hostile typed persistence errors and known-text
 spoofs of the repository's own fixed corruption texts raised from the
-first SELECT or from COMMIT included — and every hostile non-SQLite
-rollback failure normalize to the one fresh fixed-text unavailable
-outcome, while the repository's own validation categories surface
-only as fresh error objects of their own categories;
+first SELECT or from COMMIT included — every hostile fetched row
+object whose post-fetch field access raises typed hostile text inside
+the binding materialization or the scalar length preflight, and every
+hostile non-SQLite rollback failure normalize to the one fresh
+fixed-text unavailable outcome, while the repository's own validation
+categories surface only as fresh error objects of their own
+categories;
 hostile ports and hostile scenes normalizing to fresh fixed value-free
 errors of the exact categories — including constructed persistence
 errors of the three read categories, an unexpected persistence
@@ -2386,6 +2389,41 @@ class _NoRowCursor:
         return []
 
 
+class _EvilRow:
+    """A fetched row whose field access raises typed hostile text."""
+
+    def __getitem__(self, key):
+        raise SidecarUnifiedReadCorruption(HOSTILE_TEXT)
+
+
+class _EvilRowsCursor:
+    """A cursor whose fetched rows are hostile row objects."""
+
+    def fetchone(self):
+        return _EvilRow()
+
+    def fetchall(self):
+        return [_EvilRow()]
+
+
+class _EvilRowsConn:
+    """A connection serving hostile row objects for one scoped query."""
+
+    def __init__(self, conn, marker: str) -> None:
+        self._conn = conn
+        self._marker = marker
+        self.served = False
+
+    def execute(self, sql, *args):
+        if self._marker in sql:
+            self.served = True
+            return _EvilRowsCursor()
+        return self._conn.execute(sql, *args)
+
+    def __getattr__(self, name):
+        return getattr(self._conn, name)
+
+
 @pytest.mark.parametrize(
     "hostile_error",
     [
@@ -2479,6 +2517,60 @@ def test_a_known_text_spoof_from_the_commit_path_is_the_fixed_unavailable(tmp_pa
         assert excinfo.value.__cause__ is None
         assert excinfo.value.__context__ is None
         _clean(excinfo, read_module._SCENE_CONTRACT_TEXT)
+
+
+def test_a_hostile_fetched_binding_row_is_the_fixed_unavailable(tmp_path):
+    # The reproduced Codex R3 probe: for the binding materialize query
+    # the connection's fetchall returns one row object whose field
+    # access raises SidecarUnifiedReadCorruption over hostile text.
+    # The execute and fetch themselves succeed, so only the private
+    # post-fetch access fence turns the raise into a SQL-origin
+    # failure: the one fresh fixed-text unavailable outcome, never the
+    # hostile text or a corruption category.
+    with c4b1._attempt_scene(tmp_path, "evil-row.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        evil = _EvilRowsConn(
+            real_conn, "SELECT * FROM daily_review_sidecar_child_job_bindings"
+        )
+        reader._conn = evil
+        try:
+            with pytest.raises(SidecarUnifiedReadUnavailable) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert evil.served
+        assert str(excinfo.value) == read_module._READ_UNAVAILABLE_TEXT
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo)
+
+
+def test_a_hostile_preflight_length_row_is_the_fixed_unavailable(tmp_path):
+    # The scalar length-preflight counterpart of the same probe: the
+    # doctored connection serves one hostile row object for the
+    # bounded length query, and its slice access inside the preflight
+    # loop raises typed hostile text. The access fence maps it to the
+    # one fresh fixed-text unavailable outcome, never a leak.
+    with c4b1._attempt_scene(tmp_path, "evil-length.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        evil = _EvilRowsConn(real_conn, "length(source_payload)")
+        reader._conn = evil
+        try:
+            with pytest.raises(SidecarUnifiedReadUnavailable) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert evil.served
+        assert str(excinfo.value) == read_module._READ_UNAVAILABLE_TEXT
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo)
 
 
 def test_a_hostile_rollback_failure_supersedes_a_classified_corruption(tmp_path):
