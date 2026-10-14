@@ -413,6 +413,26 @@ recognizes no policy marker as authorized, chooses no times, attempts,
 admission, or input-ref policy, performs zero port calls and zero IO,
 and the consumed c4c2 private validation handoff stays module-private
 and is exported nowhere.
+
+It also exposes the additive V3-04V3d3c1 persisted child-binding
+structural read composition in
+``trader.application.sidecar_child_binding_structural_read``: the
+narrow one-method ``SidecarChildBindingStructuralReadPort`` Protocol
+over the one read-only repository seam, and the one
+``read_sidecar_child_binding_structural_evidence(port, completion)``
+function that revalidates exactly one genuine committed c4c2
+completion through the unchanged c4d1/d3b genuine-source handoff,
+reads strictly by the occurrence id derived from that projection, and
+hands the untrusted persisted rows to the existing d3b pure structural
+validator. An absent row set returns ``None``; a present but
+incomplete or invalid set is typed fixed-text corruption and never
+absence or a shorter prefix. The result is UNTRUSTED / STRUCTURAL
+evidence of one consistent read view only — not a durable registration
+verdict, exact replay resolver, current-head/claim/lease proof,
+authorized policy, admission, schedulability, child success, parent
+success, or run GREEN claim — and the composition creates no binding
+or job row, exposes no write API, and performs no provider, Agent,
+clock, or network call.
 """
 
 from trader.application.product_control_read import (
@@ -475,6 +495,10 @@ from trader.application.sidecar_child_binding_evidence import (
     encode_sidecar_child_input_payload,
     encode_sidecar_child_job_snapshot,
     validate_sidecar_child_binding_evidence_rows,
+)
+from trader.application.sidecar_child_binding_structural_read import (
+    SidecarChildBindingStructuralReadPort,
+    read_sidecar_child_binding_structural_evidence,
 )
 from trader.application.sidecar_child_job_spec import (
     SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
@@ -961,6 +985,7 @@ __all__ = [
     "SidecarChildBindingEvidenceRejection",
     "SidecarChildBindingEvidenceStructure",
     "SidecarChildBindingRowStructure",
+    "SidecarChildBindingStructuralReadPort",
     "VerifySidecarCollectEffectRequest",
     "VerifySidecarPrepareEffectRequest",
     "VerifySidecarSpawnEffectRequest",
@@ -975,4 +1000,5 @@ __all__ = [
     "encode_sidecar_child_input_payload",
     "encode_sidecar_child_job_snapshot",
     "validate_sidecar_child_binding_evidence_rows",
+    "read_sidecar_child_binding_structural_evidence",
 ]
