@@ -157,3 +157,40 @@ the new public seams reproduced failures inside this frozen read-only scope:
 Claude Code must fix these inside the frozen module/test boundary in the
 **same session**, commit, and report only summary/evidence. Codex will review
 the new exact head; no PASS is recorded.
+
+## Codex R1 residual probes — CHANGES REQUIRED
+
+Claude's uncommitted R1 edits close the three original probes: exact carried
+prefix drift, an empty event ledger under a RUNNING parent, and a non-sidecar
+parent's present-corruption classification. Independent focused suite: 81
+passed. Three further hermetic probes against that edited tree reveal gaps in
+the **same returned-scene integrity and fixed-error boundary**:
+
+1. A duck port returns a copied valid scene with only the first
+   `JobTransitionEventRecord.fingerprint` replaced by another lowercase
+   64-hex value. `validate_transition_chain` checks anchor/continuity/head but
+   not each record's canonical fingerprint and kernel-accepted semantics. The
+   composition returns `CURRENT_HEAD_SEQUENCE_4`. Strictly validate every
+   returned event record's own complete pure semantics before returning a
+   proof, reusing the existing codec or an equivalent bounded pure check; a
+   mere head/adjacency pass is insufficient.
+2. A duck port returns a copied valid scene whose parent `JobIdentity.subject_id`
+   is an equal-content `str` subclass. `DomainJob.__post_init__`, equality,
+   fingerprint serialization and the current application checks accept it.
+   Require the exact nested parent identity/scalar contract, as the c4c2
+   durable-scene validator already does; reject reflectively altered nested
+   values with fixed text. The SQLite repository itself produces exact scalars,
+   but the application explicitly accepts injected port values.
+3. A duck port's callable read method raises
+   `RuntimeError("HOSTILE-PORT-SECRET")`. The raw exception and value escape
+   from `prove_sidecar_parent_sequence4_source`, contrary to the fixed
+   value-free port boundary. Preserve the repository's exact typed rejection,
+   corruption and unavailable errors, but normalize unexpected port failures
+   to a fixed typed unavailable/read failure with cause and context suppressed.
+
+These are corrections to the already frozen read-only proof and its hostile
+port tests. No child lifecycle, writer, policy, schema or runtime expansion is
+authorized. The operator-configured Claude Code session hit its five-hour
+service limit before committing the R1 edits; resume **that same session**
+after the reported reset, address these residuals, and leave the review
+decision to Codex. No PASS is recorded.
