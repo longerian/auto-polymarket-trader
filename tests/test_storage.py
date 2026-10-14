@@ -644,6 +644,7 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "quote_freshness_samples",
         "quote_freshness_observations",
         "quote_freshness_alerts",
+        "pit_book_snapshots",
         "evolution_events",
     }
     assert {
