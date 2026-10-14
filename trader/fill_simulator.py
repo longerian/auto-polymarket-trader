@@ -184,7 +184,14 @@ def simulate_fill(
     vwap = cash / shares
     slip = (vwap - best_ask) / best_ask * Decimal("10000")
     total_cost = cash + fees_total
-    # exact Decimal fee-aware sizing makes remaining 0 when depth suffices
+    # Decimal division at finite precision leaves rounding dust (|residual|
+    # can be ~1e-26): anything at or below the 8dp reporting quantum is
+    # budget exhaustion, NOT leftover budget — and negative dust must never
+    # surface as "-0.00000000" or flip the status to insufficient_depth.
+    if abs(remaining) <= Q8:
+        remaining = ZERO
+    elif remaining < 0:  # beyond dust: clamp defensively, never report negative
+        remaining = ZERO
     status = "fully_allocated" if remaining == 0 else "insufficient_depth"
     return FillResult(
         budget=str(budget_d), status=status, filled_shares=_fmt(shares),

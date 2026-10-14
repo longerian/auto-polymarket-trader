@@ -165,3 +165,24 @@ def test_budgets_wrapper_covers_default_levels():
     assert [x["budget"] for x in results] == ["10", "50", "100"]
     assert all(x["mode"] == "simulated_offline" for x in results)
     assert all(x["fee_model"] == "flat_bps_assumption" for x in results)
+
+
+# ---------- P0 regression: rounding dust must not flip status ----------
+
+def test_budget_status_conservation_matrix():
+    # all default budgets x fee levels that exhaust depth exactly:
+    # fully_allocated, unfillable exactly zero (no -0.00000000), all-in holds
+    for budget in ("10", "50", "100"):
+        for fee_bps in ("0", "100", "250"):
+            r = fs.simulate_fill(LADDER_DESC, budget, fee_bps=fee_bps)
+            assert r.status == "fully_allocated", (budget, fee_bps, r.status)
+            assert r.unfillable_budget == "0.00000000", (budget, fee_bps, r.unfillable_budget)
+            assert Decimal(r.total_cost) <= Decimal(budget)
+            assert not r.unfillable_budget.startswith("-")
+
+
+def test_insufficient_depth_still_reports_positive_remainder():
+    r = fs.simulate_fill(LADDER_DESC, "10000", fee_bps="100")
+    assert r.status == "insufficient_depth"
+    assert Decimal(r.unfillable_budget) > 0
+    assert Decimal(r.total_cost) <= Decimal("10000")
