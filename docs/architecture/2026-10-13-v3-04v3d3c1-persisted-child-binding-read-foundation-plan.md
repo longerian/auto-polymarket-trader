@@ -1,9 +1,9 @@
 # V3-04V3d3c1 persisted child-binding structural read foundation
 
-Status: **FROZEN CODEX PLAN — implementation pending**
+Status: **IMPLEMENTED — CODEX INDEPENDENT REVIEW PASS (2026-10-14)**
 Date: 2026-10-13
 Parent / semantic ledger: #143 / #181
-Base and sole merge target: `v3` at `0897a01b8e358530d40228ba08e7a463b3d6583d` (PR #396)
+Base and sole merge target: `v3`; initially `0897a01b8e358530d40228ba08e7a463b3d6583d` (PR #396), rebased onto `24728fd306887d1126d9172a168bda572ac10ca4` (PR #397)
 Plan, acceptance, and independent review: Codex
 Concrete code and test implementation: local Claude Code, operator-configured model
 
@@ -109,3 +109,27 @@ output, COLLECT/FINALIZE, parent finish, #260 global audit/GREEN, concrete
 adapters, Product Control/Prefect/scheduler/UI/runtime, V2/live/cutover and
 all strategy/research/risk/approval/execution semantics. Both parent issues
 remain open.
+
+## Independent implementation review — 2026-10-14
+
+Claude Code, using the operator-configured model in one resumed local session,
+implemented the code and tests strictly within the frozen boundary. Codex
+reviewed each diff and returned five rounds of concrete findings to that same
+session. R1 fixed a cross-wired test fixture, malformed-request normalization,
+rollback error handling, and unbounded BLOB materialization. R2 bounded the
+scalar precheck, removed exception-context leakage, strengthened the concurrent
+read-view probe, and corrected documentation and formatting. R3 fixed the
+existing Product Control no-read guard for the new application module, hostile
+snapshot keys, and malformed length classification. R4 resolved the remaining
+test-file formatting difference. R5 added the representative end-to-end
+composition test to the V3 characterization selection. Codex independently
+inspected the resulting scope and validation evidence. **Review PASS.**
+
+The focused new test module passed (70 tests after R5); the all-V3 selection
+passed before the marker-only R5 change (5216 passed, 10 skipped). The Windows
+characterization selection excluding four pre-existing POSIX-only import
+modules passed (19 passed, 7684 deselected). Changed-file Ruff check and
+format check, compile checks, and diff whitespace check passed. The unfiltered
+Windows characterization collection cannot import `fcntl`; the required
+Linux PR checks are the final merge gate. No test used live `data/`, and no
+runtime binding/job writer was added.

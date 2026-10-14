@@ -554,6 +554,7 @@ def test_the_snapshot_constructor_fences_hostile_keys(tmp_path):
         assert len(snapshot.rows) == 4
 
 
+@pytest.mark.v3_characterization
 def test_the_composition_returns_the_plain_d3b_structure(tmp_path):
     with c4b1._attempt_scene(tmp_path, "compose.db") as scene:
         completion, _ = _committed(scene)
