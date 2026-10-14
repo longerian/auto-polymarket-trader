@@ -58,17 +58,32 @@ class EvidenceCheck:
     problems: list[str] = field(default_factory=list)
 
     @property
-    def fully_verified(self) -> bool:
+    def raw_book_valid(self) -> bool:
+        """Gate 1: the stored book evidence is internally valid and lies in
+        the Q2a capture window (recomputed). Says NOTHING about which
+        decision attempt (if any) actually consumed it."""
         return (
             self.books_sha256_ok == "ok"
             and self.books_complete == "ok"
             and self.books_structure_ok == "ok"
             and self.outcome_map_ok == "ok"
             and self.timestamps_ok == "ok"
-            and self.capture_vs_decision == "before_decision"
             and self.timing_class in ("pre_decision", "post_cutoff")
             and not any(p.startswith("timing_class_mismatch") for p in self.problems)
         )
+
+    # Gate 2: positive attempt->capture lineage (run/attempt/research/frozen
+    # identity reconciliation). No evidence path exists yet, so this is
+    # UNKNOWN for every row — by design, never guessed from row counts.
+    attempt_lineage_verified: str = UNKNOWN
+
+    @property
+    def preliminary_pit_candidate(self) -> bool:
+        """raw_book_valid AND captured before the (unique) recorded strategy
+        timestamp. A WEAK necessary screen only — consumers (A3) must NOT
+        treat this as verified PIT; that requires attempt_lineage_verified,
+        which is a separate, not-yet-implemented evidence gate."""
+        return self.raw_book_valid and self.capture_vs_decision == "before_decision"
 
 
 def _check_structure(books: list) -> str:
@@ -135,11 +150,13 @@ def resolve_decision_ts(
     if not rows or not rows[0][0]:
         return UNKNOWN, UNKNOWN
     if len(rows) > 1:
-        # multiple attempts in the same phase (re-research, scoped retries):
-        # without a proven attempt->capture mapping we MUST NOT guess which
-        # decision timestamps this book (review BLOCKER 1)
-        return UNKNOWN, UNKNOWN
-    return str(rows[0][0]), "strategies.created_at(phase=%s)" % window_kind
+        # NOTE: >1 strategy rows is not proof of >1 attempts (one research
+        # can emit definition x mode rows); the honest statement is that no
+        # attempt identity can be proven from row counts alone.
+        return UNKNOWN, "multiple_strategy_rows_without_attempt_proof"
+    # a single row is still only a NECESSARY time screen, never positive
+    # proof that this book belongs to that attempt's decision
+    return str(rows[0][0]), "strategies.created_at(phase=%s,necessary_screen_only)" % window_kind
 
 
 def verify_row(conn: sqlite3.Connection, row: sqlite3.Row) -> EvidenceCheck:
@@ -219,6 +236,7 @@ def verify_row(conn: sqlite3.Connection, row: sqlite3.Row) -> EvidenceCheck:
         chk.timestamps_ok = "ok"
     except Exception:
         chk.timestamps_ok = "invalid_timestamps"
+        chk.capture_vs_decision = "invalid_capture_timestamps"
         chk.problems.append(chk.timestamps_ok)
         return chk
 
@@ -240,13 +258,13 @@ def verify_row(conn: sqlite3.Connection, row: sqlite3.Row) -> EvidenceCheck:
     chk.decision_ts = decision_ts
     chk.decision_ts_source = source
     if decision_ts == UNKNOWN:
-        ambiguous = conn.execute(
+        multi = conn.execute(
             "SELECT count(*) FROM strategies WHERE market_id = ? "
             "AND decision_phase = ?",
             (row["market_id"], row["window_kind"]),
         ).fetchone()[0] > 1
         chk.capture_vs_decision = (
-            "no_decision_row_ambiguous_attempt" if ambiguous else "no_decision_row"
+            "multiple_strategy_rows_without_attempt_proof" if multi else "no_decision_row"
         )
         chk.problems.append("decision_lineage_unknown")
     else:
@@ -257,7 +275,7 @@ def verify_row(conn: sqlite3.Connection, row: sqlite3.Row) -> EvidenceCheck:
         except Exception:
             chk.decision_ts = UNKNOWN
             chk.decision_ts_source = UNKNOWN
-            chk.capture_vs_decision = UNKNOWN
+            chk.capture_vs_decision = "decision_ts_unparseable"
             chk.problems.append("decision_ts_unparseable")
             return chk
         chk.capture_vs_decision = (
@@ -298,20 +316,26 @@ def verify_all(
                 "decision_ts": c.decision_ts,
                 "decision_ts_source": c.decision_ts_source,
                 "capture_vs_decision": c.capture_vs_decision,
-                "fully_verified": c.fully_verified,
+                "raw_book_valid": c.raw_book_valid,
+                "attempt_lineage_verified": c.attempt_lineage_verified,
+                "preliminary_pit_candidate": c.preliminary_pit_candidate,
                 "problems": c.problems,
             }
         )
     n = len(checks)
     return {
         "checked": n,
-        "fully_verified": sum(1 for c in checks if c["fully_verified"]),
+        "raw_book_valid": sum(1 for c in checks if c["raw_book_valid"]),
+        "attempt_lineage_verified_count": 0,  # no positive evidence path yet
         "lookahead_risk": sum(
             1 for c in checks if c["capture_vs_decision"] == "after_decision"
         ),
         "decision_lineage_unknown": sum(
             1 for c in checks if c["capture_vs_decision"] in (
-                "no_decision_row", "no_decision_row_ambiguous_attempt",
+                "no_decision_row",
+                "multiple_strategy_rows_without_attempt_proof",
+                "decision_ts_unparseable",
+                "invalid_capture_timestamps",
                 UNKNOWN,
             )
         ),
@@ -319,12 +343,16 @@ def verify_all(
             "no_decision_row": sum(
                 1 for c in checks if c["capture_vs_decision"] == "no_decision_row"
             ),
-            "ambiguous_attempt": sum(
+            "multiple_strategy_rows": sum(
                 1 for c in checks
-                if c["capture_vs_decision"] == "no_decision_row_ambiguous_attempt"
+                if c["capture_vs_decision"] == "multiple_strategy_rows_without_attempt_proof"
             ),
             "decision_ts_unparseable": sum(
-                1 for c in checks if "decision_ts_unparseable" in c["problems"]
+                1 for c in checks if c["capture_vs_decision"] == "decision_ts_unparseable"
+            ),
+            "invalid_capture_timestamps": sum(
+                1 for c in checks
+                if c["capture_vs_decision"] == "invalid_capture_timestamps"
             ),
         },
         "checks": checks,

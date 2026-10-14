@@ -107,9 +107,9 @@ def test_fully_verified_before_decision():
     )
     rep = pit_evidence.verify_all(conn, "m1")
     c = rep["checks"][0]
-    assert rep["fully_verified"] == 1
+    assert rep["raw_book_valid"] == 1
     assert c["capture_vs_decision"] == "before_decision"
-    assert c["decision_ts_source"] == "strategies.created_at(phase=T2)"
+    assert c["decision_ts_source"] == "strategies.created_at(phase=T2,necessary_screen_only)"
 
 
 def test_missing_decision_lineage_is_unknown_never_inferred():
@@ -119,7 +119,7 @@ def test_missing_decision_lineage_is_unknown_never_inferred():
     c = rep["checks"][0]
     assert c["decision_ts"] == "UNKNOWN"
     assert c["capture_vs_decision"] == "no_decision_row"
-    assert c["fully_verified"] is False
+    assert c["preliminary_pit_candidate"] is False
     assert rep["decision_lineage_unknown"] == 1
 
 
@@ -214,9 +214,13 @@ def test_phase_matched_lineage_used_for_t2():
     _insert_decision(conn, "pt", "T24", NOW - timedelta(hours=20))
     _insert_decision(conn, "pt", "T2", NOW + timedelta(minutes=10))
     c = pit_evidence.verify_all(conn, "pt")["checks"][0]
-    assert c["decision_ts_source"] == "strategies.created_at(phase=T2)"
+    assert c["decision_ts_source"] == "strategies.created_at(phase=T2,necessary_screen_only)"
     assert c["capture_vs_decision"] == "before_decision"
-    assert c["fully_verified"] is True
+    # two-gate contract (R2 P0): raw valid + weak screen = preliminary ONLY;
+    # attempt lineage stays UNKNOWN — never a verified PIT claim
+    assert c["raw_book_valid"] is True
+    assert c["preliminary_pit_candidate"] is True
+    assert c["attempt_lineage_verified"] == "UNKNOWN"
 
 
 def test_malformed_decision_ts_degrades_to_unknown():
@@ -255,7 +259,7 @@ def test_out_of_window_capture_not_fully_verified():
     conn.commit()
     c = pit_evidence.verify_all(conn, "ow")["checks"][0]
     assert c["capture_vs_decision"] == "before_decision"
-    assert c["fully_verified"] is False  # outside_window_early excluded
+    assert c["raw_book_valid"] is False  # outside_window_early excluded
     assert c["timing_class_recomputed"] == "outside_window_early"
     assert c["timing_class_stored"] == "outside_window_early"
 
@@ -277,7 +281,8 @@ def test_faked_pre_decision_stored_label_rejected():
     assert any(p.startswith("timing_class_mismatch") for p in c["problems"])
     assert c["timing_class_recomputed"] == "outside_window_early"
     assert c["timing_class_stored"] == "pre_decision"  # the faked label
-    assert c["fully_verified"] is False
+    assert c["raw_book_valid"] is False
+    assert c["preliminary_pit_candidate"] is False
 
 
 def test_same_phase_two_attempts_is_ambiguous_unknown():
@@ -292,8 +297,8 @@ def test_same_phase_two_attempts_is_ambiguous_unknown():
     _insert_decision(conn, "amb", "T24", NOW + timedelta(hours=2))   # attempt B
     c = pit_evidence.verify_all(conn, "amb")["checks"][0]
     assert c["decision_ts"] == "UNKNOWN"
-    assert c["capture_vs_decision"] == "no_decision_row_ambiguous_attempt"
-    assert c["fully_verified"] is False
+    assert c["capture_vs_decision"] == "multiple_strategy_rows_without_attempt_proof"
+    assert c["preliminary_pit_candidate"] is False
 
 
 def test_t2_two_scoped_attempts_is_ambiguous_unknown():
@@ -305,7 +310,7 @@ def test_t2_two_scoped_attempts_is_ambiguous_unknown():
     _insert_decision(conn, "t2a", "T2", NOW - timedelta(minutes=30))
     _insert_decision(conn, "t2a", "T2", NOW + timedelta(minutes=30))
     c = pit_evidence.verify_all(conn, "t2a")["checks"][0]
-    assert c["capture_vs_decision"] == "no_decision_row_ambiguous_attempt"
+    assert c["capture_vs_decision"] == "multiple_strategy_rows_without_attempt_proof"
 
 
 def test_single_attempt_retry_consistent():
@@ -318,7 +323,8 @@ def test_single_attempt_retry_consistent():
     _insert_decision(conn, "one", "T2", NOW + timedelta(minutes=5))
     r1 = pit_evidence.verify_all(conn, "one")["checks"][0]
     r2 = pit_evidence.verify_all(conn, "one")["checks"][0]
-    assert r1 == r2 and r1["fully_verified"] is True
+    assert r1 == r2 and r1["preliminary_pit_candidate"] is True
+    assert r1["attempt_lineage_verified"] == "UNKNOWN"
 
 
 def test_bad_capture_ts_with_good_strategy_no_crash():
@@ -340,8 +346,8 @@ def test_bad_capture_ts_with_good_strategy_no_crash():
     rep = pit_evidence.verify_all(conn)
     by_m = {c["market_id"]: c for c in rep["checks"]}
     assert by_m["bad"]["timestamps_ok"] == "invalid_timestamps"
-    assert by_m["bad"]["capture_vs_decision"] == "UNKNOWN"
-    assert by_m["good"]["fully_verified"] is True
+    assert by_m["bad"]["capture_vs_decision"] == "invalid_capture_timestamps"
+    assert by_m["good"]["raw_book_valid"] is True
 
 
 def test_outcome_map_wrong_keys_rejected():
@@ -355,3 +361,27 @@ def test_outcome_map_wrong_keys_rejected():
     _insert_captured_row(conn, market_id="wm", outcome_map=om, decision_at=NOW)
     c = pit_evidence.verify_all(conn, "wm")["checks"][0]
     assert c["outcome_map_ok"] == "outcome_map_keys_invalid"
+
+
+def test_unknown_reason_buckets_reconcile():
+    # lightweight: unknown_reasons sub-buckets must sum to the total
+    conn = _db()
+    _insert_captured_row(conn, market_id="u1", decision_at=None)     # no row
+    _insert_captured_row(conn, market_id="u2")                        # single row
+    _insert_decision(conn, "u2", "T2", NOW + timedelta(minutes=5))
+    _insert_captured_row(conn, market_id="u3")                        # multi rows
+    _insert_decision(conn, "u3", "T2", NOW - timedelta(minutes=5))
+    _insert_decision(conn, "u3", "T2", NOW + timedelta(minutes=5))
+    _insert_captured_row(conn, market_id="u4")                        # bad ts
+    conn.execute(
+        "UPDATE pit_book_snapshots SET capture_completed_at='xx'"
+        " WHERE market_id='u4'"
+    )
+    _insert_decision(conn, "u4", "T2", NOW)
+    conn.commit()
+    rep = pit_evidence.verify_all(conn)
+    buckets = rep["unknown_reasons"]
+    assert sum(buckets.values()) == rep["decision_lineage_unknown"]
+    assert buckets["no_decision_row"] == 1
+    assert buckets["multiple_strategy_rows"] == 1
+    assert buckets["invalid_capture_timestamps"] == 1
