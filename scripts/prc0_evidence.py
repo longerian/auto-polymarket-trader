@@ -48,8 +48,14 @@ def db_fingerprint() -> dict:
     }
 
 
+# R1.2: whitelist is FIXED from the manual audit — never auto-extended from
+# the data under audit (a novel label like SKIP_NEW with stake>0 must land in
+# UNKNOWN, not be silently promoted to a bet). Verified bet forms in the
+# ledger as of 2026-10-14: exactly one row, "Wales(主胜)" (stake=1, settled).
+FIXED_BET_LABELS = {"Wales(主胜)"}
+
+
 ABSTAIN_LABELS = {None, "abstain", "ABSTAIN", "弃权", "PASS", "none", ""}
-KNOWN_BET_LABELS: set[str] | None = None  # populated in main() from ledger inspection
 
 
 def _classify(row: dict) -> str:
@@ -61,9 +67,9 @@ def _classify(row: dict) -> str:
     out = str(row.get("outcome") or "")
     if out.startswith("窗口扫描记录"):
         return "abstain"
-    if KNOWN_BET_LABELS is not None and b not in KNOWN_BET_LABELS:
-        return "unknown"
-    return "bet"
+    if b in FIXED_BET_LABELS:
+        return "bet"
+    return "unknown"
 
 
 def main() -> int:
@@ -105,20 +111,8 @@ def main() -> int:
             "date_range": None, "abstain_with_null_poly_price": 0,
             "duplicate_rows": 0}
     if GEPA.exists():
-        global KNOWN_BET_LABELS
-        all_rows = [json.loads(l) for l in GEPA.read_text().splitlines() if l.strip()]
-        # known-good bet labels observed and manually verified in this audit:
-        # a bet row names the picked side, e.g. "Wales(主胜)". Everything not
-        # abstain and not in this whitelist falls to 'unknown' (counted, never
-        # treated as a settled bet).
-        KNOWN_BET_LABELS = {
-            r.get("bet") for r in all_rows
-            if r.get("bet") not in ABSTAIN_LABELS
-            and not str(r.get("outcome") or "").startswith("窗口扫描记录")
-            and isinstance(r.get("stake"), (int, float)) and r.get("stake", 0) > 0
-            and r.get("pnl") is not None
-        }
-        rows = [r for r in all_rows if str(r.get("date")) < AS_OF[:10]]  # strict: excludes AS_OF day itself
+        rows = [json.loads(l) for l in GEPA.read_text().splitlines() if l.strip()]
+        rows = [r for r in rows if str(r.get("date")) < AS_OF[:10]]  # strict: excludes AS_OF day itself
         bets = [r for r in rows if _classify(r) == "bet"]
         abst = [r for r in rows if _classify(r) == "abstain"]
         unknown = [r for r in rows if _classify(r) == "unknown"]

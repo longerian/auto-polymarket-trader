@@ -1,13 +1,13 @@
 {
   "as_of": "2026-10-14T00:00:00Z",
-  "generated_at": "2026-10-14T00:23:13.653090+00:00",
+  "generated_at": "2026-10-14T00:40:13.761196+00:00",
   "audit": "PR-C0 strategy quality decision (issue #389), read-only",
   "trader_db": {
     "path": "/home/longerian/Documents/auto-polymarket-trader/data/trader.db",
-    "sha256": "9ea27fe302a9fd84a5faa5f2fc9a0ded9bf561812ce06c64714c9139da8ab9be",
+    "sha256": "da8c33466f1d939dc1ad0dcd02a8f76eeffaf0147331150a64fd5d49459ce352",
     "size_bytes": 192892928
   },
-  "repo_head": "f462e40a9fa4efbc94ad66fe89d488e99ab233a8",
+  "repo_head": "40c480244ef59d986d163ec9d106132c9b44bcca",
   "strategy_definitions": {
     "4": {
       "id": 4,
