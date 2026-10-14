@@ -235,3 +235,23 @@ Add the hostile scene regression. Do not add reads, writes, policy, child
 lifecycle, or wider exception machinery. Claude Code must correct and commit
 in the same session; Codex alone will review the next exact head. No PASS is
 recorded.
+
+## Codex independent re-review R5 — PASS
+
+Reviewed exact Claude implementation `704bf2e98e70b1d1b437f158308d760274057f02`
+against this frozen boundary and the R1 through R4 findings. The R4 hostile
+scene now yields a fresh fixed-text corruption with no hostile cause/context;
+all earlier independent hermetic probes also reject as specified. The read
+remains a single bounded transaction over one V3 occurrence and parent scene,
+with no child lifecycle, writer, policy, production caller, V2, or `data/` edge.
+The implementer did not approve its own revision. **Codex review PASS** applies
+to this exact code implementation and the review-only ADR addition below.
+
+Independent Windows validation on this revision: 94 focused tests passed;
+5,310 `test_v3_*.py` tests passed with 10 skipped; all 20 Windows-compatible
+`v3_characterization` tests passed; changed-file Ruff check and format,
+`py_compile`, `git diff --check`, and worktree/scope inspection passed. A full
+Windows collection includes four pre-existing POSIX `fcntl` import failures,
+so the final Linux PR head must still pass `focused-tests`,
+`v3-characterization`, and `full-suite` before merge. This PASS confers no
+runtime authority and does not consume any of the remaining #143/#181 work.
