@@ -26,10 +26,28 @@ The mandatory acceptance matrix is covered end to end: the current
 head-4 proof and the valid historical sequence-4 slot under complete
 valid heads 5, 6, and 8; source equality down to recorded metadata
 (recorded-time drift, a self-consistently rekeyed or retimed forged
-row, and every mismatch failing closed); short, missing, duplicate,
+row, and every mismatch failing closed); the complete carried
+sequence-1/2/3 lineage compared with its recorded predecessor
+metadata, so a canonically drifted predecessor recorded time is a
+lineage mismatch under both head 4 and an advanced head; the pure
+parent-constructor, exact nested parent identity/error contract,
+per-event canonical fingerprint and kernel semantics, per-checkpoint
+canonical fingerprint and derived id, transition-chain,
+checkpoint-chain and immutable
+parent fingerprint revalidations over port-returned scene values, so
+duck scenes with empty or truncated event ledgers under a RUNNING
+parent, reforged event or checkpoint digests, kernel-false recorded
+results, equal-content scalar impostors, or a drifted parent
+recompute are typed corruption; a callable port read raising hostile
+value-bearing text normalizes to the fixed typed unavailable error
+while the repository's own rejection, corruption and unavailable
+categories keep propagating unchanged;
+short, missing, duplicate,
 skipped, reordered, cross-occurrence and oversized checkpoint ledgers;
 missing, duplicate, gapped, conflicting and oversized parent event
-ledgers; projection drift, foreign parents and immutable-registration
+ledgers; projection drift, foreign parents, non-sidecar parent scene
+contracts (present corruption, never an uncertain read outcome) and
+immutable-registration
 drift; reclaim, terminal and lease-only parent changes represented as
 plain observations with no write authority and no durable change;
 read/commit/rollback uncertainty as the one dedicated typed
@@ -74,7 +92,7 @@ from trader.application import (
 from trader.application.sidecar_child_job_spec import (
     project_sidecar_child_job_specs,
 )
-from trader.jobs import JobStatus
+from trader.jobs import DomainJob, JobIdentity, JobStatus, JobSubjectType
 from trader.persistence import (
     SIDECAR_PARENT_EVENT_PROOF_BUDGET,
     CandidateStore,
@@ -84,8 +102,11 @@ from trader.persistence import (
     SidecarParentSequence4ReadUnavailable,
     V3StoreIdentityError,
 )
-from trader.persistence.serialization import format_utc
-from trader.persistence.sidecar_checkpoint import encode_sidecar_evidence
+from trader.persistence.serialization import format_utc, parse_exact_utc
+from trader.persistence.sidecar_checkpoint import (
+    daily_review_sidecar_parent_fingerprint,
+    encode_sidecar_evidence,
+)
 from trader.persistence.sidecar_parent_sequence4_read import (
     _PARENT_SEQUENCE4_READ_REPOSITORY_CAPABILITY,
     SidecarParentSequence4ReadRepository,
@@ -618,6 +639,45 @@ def test_a_hostile_port_attribute_is_a_fixed_typed_rejection(tmp_path):
         _clean(excinfo)
 
 
+class _RaisingPort:
+    """A callable read method raising hostile value-bearing text."""
+
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def read_durable_parent_sequence4_scene(self, occurrence_id: str):
+        self.calls += 1
+        raise RuntimeError(HOSTILE_TEXT)
+
+
+def test_a_hostile_port_read_failure_is_a_fixed_typed_unavailable(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "raising-port.db") as scene:
+        completion, _ = _committed(scene)
+        port = _RaisingPort()
+        with pytest.raises(SidecarParentSequence4ReadUnavailable) as excinfo:
+            prove_sidecar_parent_sequence4_source(port, completion)
+        # The hostile value-bearing exception text never survives the
+        # fixed message, a cause, a context, or any traceback.
+        _clean(excinfo)
+        assert port.calls == 1
+
+
+def test_the_repository_unavailable_category_propagates_through_the_composition(
+    tmp_path,
+):
+    with c4b1._attempt_scene(tmp_path, "repo-unavailable.db") as scene:
+        completion, _ = _committed(scene)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        reader._conn = _FailingConn(real_conn, ("SELECT",))
+        try:
+            with pytest.raises(SidecarParentSequence4ReadUnavailable) as excinfo:
+                prove_sidecar_parent_sequence4_source(reader, completion)
+        finally:
+            reader._conn = real_conn
+        _clean(excinfo)
+
+
 # -- 3. one consistent bounded read view --------------------------------------------
 
 
@@ -934,6 +994,56 @@ def test_a_recorded_metadata_drift_is_a_source_mismatch(tmp_path):
         _clean(excinfo, genuine.checkpoint_id, genuine.recorded_at.isoformat())
 
 
+def _drift_recorded_at(store: CandidateStore, sequence: int) -> None:
+    """Move one persisted row's recorded time to another canonical value."""
+
+    row = store.conn.execute(
+        f"SELECT recorded_at FROM {CHECKPOINT_TABLE} "
+        "WHERE occurrence_id = 'occ-dr-1' AND sequence = ?",
+        (sequence,),
+    ).fetchone()
+    assert row is not None
+    drifted = format_utc(
+        parse_exact_utc("recorded_at", row["recorded_at"]) + timedelta(seconds=1)
+    )
+    assert drifted != row["recorded_at"]
+    store.conn.execute(
+        f"UPDATE {CHECKPOINT_TABLE} SET recorded_at = ? "
+        "WHERE occurrence_id = 'occ-dr-1' AND sequence = ?",
+        (drifted, sequence),
+    )
+
+
+@pytest.mark.parametrize("sequence", [2, 3])
+def test_a_carried_predecessor_recorded_time_drift_is_a_lineage_mismatch(
+    tmp_path, sequence
+):
+    with c4b1._attempt_scene(tmp_path, f"lineage-{sequence}.db") as scene:
+        completion, _ = _committed(scene)
+        # The chain stays internally valid and the sequence-4 row is
+        # untouched: only the persisted predecessor's canonical recorded
+        # time moved. The genuine completion carries the complete
+        # sequence-2 and sequence-3 records, so the drifted durable
+        # prefix no longer equals the carried lineage.
+        _drift_recorded_at(scene.store, sequence)
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            _prove(_reader(scene.store), completion)
+        _clean(excinfo)
+
+
+def test_a_carried_predecessor_drift_under_an_advanced_head_is_still_a_mismatch(
+    tmp_path,
+):
+    with c4b1._attempt_scene(tmp_path, "lineage-head5.db") as scene:
+        completion, _ = _committed(scene)
+        _extend_chain(scene.repository, 5)
+        assert _prove(_reader(scene.store), completion).mode is HISTORICAL
+        _drift_recorded_at(scene.store, 3)
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            _prove(_reader(scene.store), completion)
+        _clean(excinfo)
+
+
 @pytest.mark.parametrize(
     "changes",
     [
@@ -1034,6 +1144,58 @@ def test_a_foreign_parent_registration_is_typed_corruption(tmp_path):
         with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
             _reader(scene.store).read_durable_parent_sequence4_scene("occ-dr-1")
         _clean(excinfo)
+
+
+def test_a_non_sidecar_parent_scene_is_present_corruption_not_unavailable(tmp_path):
+    # A shape-valid registration whose parent is an initially scheduled
+    # non-sidecar DomainJob, with a matching recomputed immutable
+    # fingerprint and empty valid event/checkpoint ledgers: every SQL
+    # read succeeds and only the frozen scene contract fails, which is
+    # present corruption and never an uncertain read outcome.
+    path = tmp_path / "nonsidecar.db"
+    store = CandidateStore.open(path)
+    try:
+        other = DomainJob(
+            identity=JobIdentity(
+                job_id="job-other-1",
+                job_type="other.job.type",
+                subject_type=JobSubjectType.OCCURRENCE,
+                subject_id="occ-other-1",
+                idempotency_key="idem-other-1",
+            ),
+            status=JobStatus.SCHEDULED,
+            scheduled_at=c4b1.SCHEDULED_AT,
+            deadline_at=c4c2.DEADLINE,
+            attempt_count=0,
+            max_attempts=3,
+            input_ref="runs/run-other/inputs.json",
+            input_hash="a" * 64,
+            created_at=c4b1.NOW,
+        )
+        store.job_repository().create(other)
+        conn = sqlite3.connect(str(path))
+        try:
+            conn.execute(
+                f"INSERT INTO {OCCURRENCE_TABLE} (occurrence_id, "
+                "occurrence_schema_version, parent_job_id, "
+                "parent_job_fingerprint, registered_at) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (
+                    "occ-other-1",
+                    1,
+                    "job-other-1",
+                    daily_review_sidecar_parent_fingerprint(other),
+                    format_utc(c4b1.NOW),
+                ),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            _reader(store).read_durable_parent_sequence4_scene("occ-other-1")
+        _clean(excinfo)
+    finally:
+        store.close()
 
 
 def test_a_missing_parent_event_is_typed_corruption(tmp_path):
@@ -1259,6 +1421,134 @@ def test_a_hostile_scene_short_prefix_is_typed_corruption(tmp_path):
         _clean(excinfo)
 
 
+def test_a_duck_scene_with_an_empty_event_ledger_is_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "duck-empty.db") as scene:
+        completion, _ = _committed(scene)
+        durable = _reader(scene.store).read_durable_parent_sequence4_scene("occ-dr-1")
+        assert durable.parent_job.status is JobStatus.RUNNING
+        # The copied scene passes every shape fence: an empty event
+        # tuple is a legal scene shape. Only the pure transition-chain
+        # revalidation over the returned values proves it false for a
+        # RUNNING parent, so no proof leaves the composition.
+        hostile = dataclasses.replace(durable, transition_events=())
+        assert type(hostile) is SidecarParentSequence4DurableScene
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        _clean(excinfo)
+
+
+def test_a_duck_scene_with_a_truncated_event_ledger_is_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "duck-trunc.db") as scene:
+        completion, _ = _committed(scene)
+        durable = _reader(scene.store).read_durable_parent_sequence4_scene("occ-dr-1")
+        # Dropping the START event leaves a CLAIMED head under the
+        # RUNNING projection: internally inconsistent, shape-valid.
+        hostile = dataclasses.replace(
+            durable, transition_events=durable.transition_events[:1]
+        )
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        _clean(excinfo)
+
+
+def test_a_duck_scene_with_a_drifted_parent_recompute_is_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "duck-fp.db") as scene:
+        completion, _ = _committed(scene)
+        durable = _reader(scene.store).read_durable_parent_sequence4_scene("occ-dr-1")
+        # A reflectively valid parent snapshot whose immutable input
+        # hash differs keeps the stored fingerprint text unchanged:
+        # only the fingerprint recompute over the returned values
+        # detects the drift.
+        drifted_parent = dataclasses.replace(durable.parent_job, input_hash="b" * 64)
+        hostile = dataclasses.replace(durable, parent_job=drifted_parent)
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        _clean(excinfo)
+
+
+def test_a_duck_scene_with_a_reforged_event_fingerprint_is_typed_corruption(
+    tmp_path,
+):
+    with c4b1._attempt_scene(tmp_path, "duck-event-fp.db") as scene:
+        completion, _ = _committed(scene)
+        durable = _reader(scene.store).read_durable_parent_sequence4_scene("occ-dr-1")
+        # Another lowercase 64-hex digest keeps every constructor and
+        # the whole chain validator happy — the pure chain check never
+        # recomputes a record's own canonical fingerprint — so only the
+        # per-record semantic revalidation detects the reforged value.
+        first, second = durable.transition_events
+        reforged = dataclasses.replace(first, fingerprint="e" * 64)
+        hostile = dataclasses.replace(durable, transition_events=(reforged, second))
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        _clean(excinfo, "e" * 64)
+
+
+def test_a_duck_scene_with_a_kernel_false_event_result_is_typed_corruption(
+    tmp_path,
+):
+    with c4b1._attempt_scene(tmp_path, "duck-kernel.db") as scene:
+        completion, _ = _committed(scene)
+        durable = _reader(scene.store).read_durable_parent_sequence4_scene("occ-dr-1")
+        # A recorded result whose occurrence time no kernel replay of
+        # the frozen prior/command pair reproduces keeps every frozen
+        # constructor, the chain adjacency, and the head intact: only
+        # the per-record kernel revalidation detects it.
+        first, second = durable.transition_events
+        forged_result = dataclasses.replace(
+            first.result, occurred_at=first.result.occurred_at + timedelta(seconds=1)
+        )
+        reforged = dataclasses.replace(first, result=forged_result)
+        hostile = dataclasses.replace(durable, transition_events=(reforged, second))
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        _clean(excinfo)
+
+
+def test_a_duck_scene_with_a_str_subclass_parent_subject_is_typed_corruption(
+    tmp_path,
+):
+    with c4b1._attempt_scene(tmp_path, "duck-impostor.db") as scene:
+        completion, _ = _committed(scene)
+        durable = _reader(scene.store).read_durable_parent_sequence4_scene("occ-dr-1")
+        # An equal-content str-subclass subject id survives the parent
+        # constructor, every equality, the scene fence, and the
+        # canonical fingerprint: only the exact nested identity scalar
+        # contract detects the impostor.
+        identity = durable.parent_job.identity
+        impostor = dataclasses.replace(
+            identity, subject_id=_StrSub(identity.subject_id)
+        )
+        assert impostor == identity
+        hostile = dataclasses.replace(
+            durable,
+            parent_job=dataclasses.replace(durable.parent_job, identity=impostor),
+        )
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        _clean(excinfo)
+
+
+def test_a_duck_scene_with_a_reforged_head_checkpoint_is_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "duck-cp-fp.db") as scene:
+        completion, _ = _committed(scene)
+        _extend_chain(scene.repository, 8)
+        durable = _reader(scene.store).read_durable_parent_sequence4_scene("occ-dr-1")
+        assert len(durable.checkpoints) == 8
+        # The advanced head's last row is referenced by no later
+        # predecessor link, so another valid hex digest beside an
+        # intact chain shape passes every chain validator: only the
+        # per-record canonical checkpoint revalidation detects it.
+        last = durable.checkpoints[-1]
+        reforged = dataclasses.replace(last, semantic_fingerprint="e" * 64)
+        hostile = dataclasses.replace(
+            durable, checkpoints=(*durable.checkpoints[:-1], reforged)
+        )
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        _clean(excinfo, "e" * 64)
+
+
 def test_a_hostile_fingerprint_mismatch_is_typed_corruption(tmp_path):
     with c4b1._attempt_scene(tmp_path, "hostile-fp.db") as scene:
         completion, _ = _committed(scene)
@@ -1481,6 +1771,8 @@ def test_the_new_modules_import_only_allowed_dependencies():
         "trader.application.sidecar_child_job_spec",
         "trader.jobs",
         "trader.persistence.errors",
+        "trader.persistence.job_events",
+        "trader.persistence.sidecar_checkpoint",
         "trader.persistence.sidecar_parent_sequence4_read",
     }
     composition_source = composition_path.read_text(encoding="utf-8")

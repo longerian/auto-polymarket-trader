@@ -42,30 +42,51 @@ replace the genuine source: the public function accepts only the port
 and the completion, the one-method port protocol carries no write
 surface, and a hostile port attribute is normalized to the one fixed
 typed rejection without any hostile text surviving a cause or
-context. Over the returned scene the composition independently
-compares the durable truths to the genuine source: the immutable
-parent identity and stored registration fingerprint must equal the
-genuine completion's, and the persisted sequence-4 row must equal the
-genuine checkpoint **in complete record equality including the
-store-observed recorded metadata** — so a repeated digest or row
-shape alone never proves the source — while its carried
-predecessor/parent lineage is bound transitively by that equality
-plus the repository's already-proven fixed-order chain linkage. A
-valid prefix shorter than four is no proof, and an otherwise valid
-but different sequence-4 source fails closed; both are the typed
-fixed-text corruption/mismatch category, never absence, a shorter
-prefix, or a partial value. Malformed present data returned by a
-hostile port normalizes to the same fixed category so no scene-level
-argument or comparison error ever leaks. The repository's own typed
-failures keep their exact categories — malformed request or
-unregistered occurrence rejection, present corruption, and the
-unavailable/uncertain read — neither collapsed nor wrapped.
+context. The one port read itself keeps the repository's exact typed
+rejection, corruption, and unavailable categories unchanged while
+every other port failure — a callable that raises anything, including
+hostile value-bearing text — normalizes to the one fixed typed
+unavailable/read failure with cause and context suppressed. The read
+repository is strict, but the port itself is not the repository, so
+before any proof leaves this composition the pure parent-constructor,
+exact nested parent identity/error scalar contract, per-event
+canonical fingerprint and kernel semantics, per-checkpoint canonical
+fingerprint and derived id, transition-chain, checkpoint-chain, and
+immutable parent fingerprint revalidations run again over the
+returned scene's own values — a structurally shape-valid but
+internally false scene, such as an empty event ledger under a RUNNING
+parent, a reforged record digest, or an equal-content scalar
+impostor, is typed fixed-text corruption and never a proof. Over the
+proven scene the
+composition independently compares the durable truths to the genuine
+source: the immutable parent identity and stored registration
+fingerprint must equal the genuine completion's, the complete
+sequence-1/2/3 prefix must equal the genuine completion's carried
+lineage — the sequence-1 anchored proof fields and the complete
+sequence-2 and sequence-3 records **in full record equality including
+their store-observed recorded metadata**, exactly as the unchanged
+c4c2 writer requires them — and the persisted sequence-4 row must
+equal the genuine checkpoint **in complete record equality including
+the store-observed recorded metadata**, so a repeated digest or row
+shape alone never proves the source. A valid prefix shorter than four
+is no proof, and an otherwise valid but different sequence-4 source or
+a changed predecessor fails closed; all are the typed fixed-text
+corruption/mismatch category, never absence, a shorter prefix, or a
+partial value. Malformed present data returned by a hostile port
+normalizes to the same fixed category so no scene-level argument or
+comparison error ever leaks. The repository's own typed failures keep
+their exact categories — malformed request or unregistered occurrence
+rejection, present corruption, and the unavailable/uncertain read —
+neither collapsed nor wrapped.
 
 The module imports only the standard library, the public pure c4d1
-projector and spec value, the public ``trader.jobs`` status and chain
-vocabularies, the persistence error taxonomy, and the read
-repository's plain scene value contract. It must not be imported by
-any scheduler, Agent, Product Control, CLI, V2, or trading module.
+projector and spec value, the public ``trader.jobs`` status, identity,
+transition-kernel, and chain vocabularies, the persistence error
+taxonomy, the public pure parent/checkpoint chain validators, the
+canonical transition-fingerprint/kernel and checkpoint-identity
+helpers, and the read repository's plain scene value contract. It
+must not be imported by any scheduler, Agent, Product Control, CLI,
+V2, or trading module.
 """
 
 from __future__ import annotations
@@ -79,10 +100,37 @@ from trader.application.sidecar_child_job_spec import (
     SidecarChildJobSpec,
     project_sidecar_child_job_specs,
 )
-from trader.jobs import SIDECAR_CHECKPOINT_SEQUENCE, JobStatus
+from trader.jobs import (
+    SIDECAR_CHECKPOINT_SEQUENCE,
+    DomainJob,
+    ErrorClassification,
+    JobIdentity,
+    JobStatus,
+    JobSubjectType,
+    JobTransition,
+    JobTransitionResult,
+    SidecarCheckpointKind,
+    SidecarCheckpointRecord,
+    SidecarEvidenceRef,
+    SidecarPhase,
+)
 from trader.persistence.errors import (
+    PersistenceError,
     SidecarParentSequence4ReadCorruption,
     SidecarParentSequence4ReadRejection,
+    SidecarParentSequence4ReadUnavailable,
+)
+from trader.persistence.job_events import (
+    JobTransitionEventRecord,
+    apply_job_transition,
+    job_transition_semantic_fingerprint,
+    validate_transition_chain,
+)
+from trader.persistence.sidecar_checkpoint import (
+    daily_review_sidecar_parent_fingerprint,
+    derive_sidecar_checkpoint_id,
+    sidecar_checkpoint_semantic_fingerprint,
+    validate_sidecar_checkpoint_chain,
 )
 from trader.persistence.sidecar_parent_sequence4_read import (
     SidecarParentSequence4DurableScene,
@@ -121,6 +169,29 @@ _SOURCE_MISMATCH_TEXT = (
     "metadata; a different source is never adopted or repaired"
 )
 
+_LINEAGE_MISMATCH_TEXT = (
+    "the persisted sequence-1/2/3 checkpoint prefix of the genuine "
+    "completion's occurrence does not equal the complete carried "
+    "lineage of that completion, recorded predecessor metadata "
+    "included; a changed predecessor is source mismatch, never a proof"
+)
+
+_SCENE_INTEGRITY_TEXT = (
+    "the durable parent sequence-4 scene returned for the genuine "
+    "completion's occurrence fails its pure parent-constructor, "
+    "exact nested parent identity/error contract, per-event canonical "
+    "and kernel semantics, per-checkpoint canonical semantics, "
+    "transition-chain, checkpoint-chain, or immutable parent "
+    "fingerprint revalidation; internally inconsistent scene data is "
+    "never proof and is never adopted or repaired"
+)
+
+_PORT_READ_FAILED_TEXT = (
+    "the read-only durable parent sequence-4 scene read failed "
+    "through the injected port; the read outcome is unknown and no "
+    "proof is returned"
+)
+
 _MALFORMED_SCENE_TEXT = (
     "the durable parent sequence-4 scene returned for the genuine "
     "completion's occurrence is malformed; corrupt or hostile data is "
@@ -138,6 +209,10 @@ _PROOF_SHAPE_TEXT = (
 #: boundary, and the last sequence of the fixed chain above it.
 _SPAWN_COMPLETION_SEQUENCE = 4
 _CHAIN_LAST_SEQUENCE = len(SIDECAR_CHECKPOINT_SEQUENCE)
+
+#: The fixed checkpoint sequence of the one SPAWN INTENT boundary the
+#: carried genuine lineage binds.
+_SPAWN_INTENT_SEQUENCE = 3
 
 
 class SidecarParentSequence4SourceMode(StrEnum):
@@ -250,20 +325,30 @@ def prove_sidecar_parent_sequence4_source(
     module-private genuine-result validation — so a forged, copied, or
     zero-write completion rejects with the typed fixed-secret-safe
     error before any port call. Then performs exactly one repository
-    read strictly by the occurrence id derived from that projection,
-    and independently compares the durable truths to the genuine
-    source: the immutable parent identity and registration
-    fingerprint, and the persisted sequence-4 row in complete record
-    equality with the genuine checkpoint including recorded metadata.
+    read strictly by the occurrence id derived from that projection —
+    the repository's exact typed rejection, corruption, and
+    unavailable failures propagate unchanged while every other port
+    failure normalizes to the fixed typed unavailable/read failure —
+    reruns the pure parent transition-chain, checkpoint-chain, and
+    immutable parent fingerprint revalidations plus the per-record
+    canonical/kernel semantics and the exact nested parent contracts
+    over the returned scene's own values, and independently compares
+    the durable truths to the genuine source: the immutable parent
+    identity and registration fingerprint, the complete carried
+    sequence-1/2/3 lineage with its recorded predecessor metadata, and
+    the persisted sequence-4 row in complete record equality with the
+    genuine checkpoint including recorded metadata.
     Returns the plain immutable proof distinguishing the current head
     4 from a historical slot under a complete valid head 5–8, with the
     strictly decoded current parent status/attempt/lease as
     observations of that one read view. A valid prefix shorter than
-    four, a different sequence-4 source, parent or registration
-    mismatch, and malformed or hostile scene data all fail closed as
-    the typed fixed-text corruption/mismatch error; the repository's
-    own typed rejection, corruption, and unavailable failures keep
-    their exact categories. Nothing is created, written, claimed,
+    four, a different sequence-4 source, a changed carried predecessor,
+    an internally inconsistent scene, parent or registration mismatch,
+    and malformed or hostile scene data all fail closed as the typed
+    fixed-text corruption/mismatch error; the repository's own typed
+    rejection, corruption, and unavailable failures keep their exact
+    categories, and every other port read failure is the fixed typed
+    unavailable/read failure. Nothing is created, written, claimed,
     scheduled, replayed, or authorized, and no capability is returned.
     """
     # The genuine source is validated before the port is touched at
@@ -293,26 +378,88 @@ def prove_sidecar_parent_sequence4_source(
         # Raised after the handler: no hostile property error survives
         # as a hidden cause or context.
         raise TypeError(_PORT_ARGUMENT_TEXT) from None
-    # Exactly one repository read; its own typed categories propagate
-    # unchanged. Every comparison over the returned scene then runs
-    # under one fence so no hostile property or comparison error can
-    # ever leak as a cause or context.
-    scene = reader(spec.occurrence_id)
-    return _fenced(lambda: _prove_over_scene(scene, spec), _MALFORMED_SCENE_TEXT)
+    # Exactly one repository read. The repository's own typed
+    # rejection, corruption, and unavailable categories propagate
+    # unchanged; every other port failure — a callable that raises
+    # anything, including hostile value-bearing text — normalizes to
+    # the one fixed typed unavailable/read failure raised only after
+    # the handler has finished, so no hostile exception text survives
+    # a cause, context, message, or traceback.
+    read_failed = False
+    try:
+        scene = reader(spec.occurrence_id)
+    except PersistenceError:
+        raise
+    except Exception:
+        read_failed = True
+    if read_failed:
+        raise SidecarParentSequence4ReadUnavailable(_PORT_READ_FAILED_TEXT) from None
+    # Every comparison over the returned scene then runs under one
+    # fence so no hostile property or comparison error can ever leak
+    # as a cause or context.
+    return _fenced(
+        lambda: _prove_over_scene(scene, spec, completion),
+        _MALFORMED_SCENE_TEXT,
+    )
 
 
 # -- the one comparison over the returned scene -------------------------------------
 
 
 def _prove_over_scene(
-    scene: SidecarParentSequence4DurableScene, spec: SidecarChildJobSpec
+    scene: SidecarParentSequence4DurableScene,
+    spec: SidecarChildJobSpec,
+    source: object,
 ) -> SidecarParentSequence4SourceProof:
-    """Compare the one scene to the genuine spec; classify the slot."""
+    """Compare the one scene to the genuine source; classify the slot."""
 
     # Rerun the scene's own shape fence so hostile port data can never
     # reach the comparisons unproven.
     SidecarParentSequence4DurableScene.__post_init__(scene)
     parent = scene.parent_job
+    # The read repository is strict, but a port — including a duck or
+    # hostile port — is not the repository: before any proof leaves
+    # this composition, the pure parent transition-chain and
+    # checkpoint-chain validators, the per-record canonical and kernel
+    # semantics of every returned event and checkpoint record, the
+    # exact nested parent identity/error scalar contract, and the
+    # immutable parent fingerprint recompute run again over the
+    # returned scene's own values, so a structurally shape-valid but
+    # internally false scene (an empty event ledger under a RUNNING
+    # parent, a reforged record fingerprint the chain validators never
+    # recompute, an equal-content scalar impostor, a drifted
+    # fingerprint, a chain that does not bind this parent) is typed
+    # fixed-text corruption and never a proof.
+    _require(lambda: DomainJob.__post_init__(parent), _SCENE_INTEGRITY_TEXT)
+    _require_exact_parent_identity(parent.identity)
+    _require_exact_parent_error(parent)
+    _require(
+        lambda: _events_self_consistent(scene.transition_events),
+        _SCENE_INTEGRITY_TEXT,
+    )
+    _require(
+        lambda: validate_transition_chain(
+            parent.identity.job_id, scene.transition_events, parent
+        ),
+        _SCENE_INTEGRITY_TEXT,
+    )
+    _require(
+        lambda: _fingerprint_binds(scene, parent),
+        _SCENE_INTEGRITY_TEXT,
+    )
+    _require(
+        lambda: _checkpoints_self_consistent(scene.checkpoints),
+        _SCENE_INTEGRITY_TEXT,
+    )
+    _require(
+        lambda: validate_sidecar_checkpoint_chain(
+            scene.checkpoints,
+            occurrence_id=scene.occurrence_id,
+            parent_job_id=parent.identity.job_id,
+            parent_job=parent,
+        ),
+        _SCENE_INTEGRITY_TEXT,
+    )
     if (
         parent.identity != spec.parent_job_identity
         or scene.parent_job_fingerprint != spec.parent_job_fingerprint
@@ -321,6 +468,15 @@ def _prove_over_scene(
     checkpoints = scene.checkpoints
     if len(checkpoints) < _SPAWN_COMPLETION_SEQUENCE:
         _corrupt(_SHORT_PREFIX_TEXT)
+    # The genuine completion carries its complete predecessor lineage:
+    # the sequence-1 anchored proof fields (whose recorded time no
+    # carried proof includes) and the complete sequence-2 and
+    # sequence-3 records with their recorded metadata — exactly as the
+    # unchanged c4c2 writer requires them. The durable prefix must
+    # equal that carried lineage before the sequence-4 slot itself is
+    # compared.
+    if not _expected_prefix_binds(source, checkpoints):
+        _corrupt(_LINEAGE_MISMATCH_TEXT)
     persisted = checkpoints[_SPAWN_COMPLETION_SEQUENCE - 1]
     if persisted != spec.checkpoint:
         _corrupt(_SOURCE_MISMATCH_TEXT)
@@ -339,6 +495,190 @@ def _prove_over_scene(
         parent_lease_owner=parent.lease_owner,
         parent_lease_until=parent.lease_until,
     )
+
+
+def _expected_prefix_binds(
+    source: object,
+    checkpoints,
+) -> bool:
+    """Whether the durable prefix equals the carried genuine lineage.
+
+    Binds the prefix exactly as the unchanged c4c2 completion service
+    does: the sequence-1 PREPARE intent matches the carried proof's
+    id/fingerprint/keys/evidence and already-recomputed semantics —
+    its store-observed recorded time is not carried by the proof and
+    is never claimed as an anchored expectation — while the complete
+    sequence-2 and sequence-3 records, recorded times included, equal
+    the exact carried predecessor records of the genuine completion.
+    """
+
+    intent_result = source.inventory.spawn_intent_result
+    prepare_completion = intent_result.prepare_completion
+    completion_proof = prepare_completion.proof
+    intent = checkpoints[0]
+    if (
+        intent.phase is not SidecarPhase.PREPARE
+        or intent.kind is not SidecarCheckpointKind.INTENT
+        or intent.checkpoint_id != completion_proof.intent_checkpoint_id
+        or intent.semantic_fingerprint != completion_proof.intent_fingerprint
+        or intent.idempotency_key != completion_proof.intent_idempotency_key
+        or intent.operation_key != completion_proof.operation_key
+        or intent.evidence != completion_proof.evidence
+    ):
+        return False
+    completed = checkpoints[_SPAWN_INTENT_SEQUENCE - 2]
+    if (
+        completed.sequence != _SPAWN_INTENT_SEQUENCE - 1
+        or completed.phase is not SidecarPhase.PREPARE
+        or completed.kind is not SidecarCheckpointKind.COMPLETED
+        or completed != prepare_completion.checkpoint
+    ):
+        return False
+    spawn_intent = checkpoints[_SPAWN_INTENT_SEQUENCE - 1]
+    if (
+        spawn_intent.sequence != _SPAWN_INTENT_SEQUENCE
+        or spawn_intent.phase is not SidecarPhase.SPAWN
+        or spawn_intent.kind is not SidecarCheckpointKind.INTENT
+        or spawn_intent != intent_result.checkpoint
+    ):
+        return False
+    return True
+
+
+def _fingerprint_binds(
+    scene: SidecarParentSequence4DurableScene, parent: DomainJob
+) -> None:
+    """Fail unless the scene's stored fingerprint recomputes from the
+    returned parent snapshot."""
+
+    if daily_review_sidecar_parent_fingerprint(parent) != (
+        scene.parent_job_fingerprint
+    ):
+        raise ValueError(_SCENE_INTEGRITY_TEXT)
+
+
+def _require_exact_parent_identity(identity: object) -> None:
+    """Require the exact nested parent-identity value contract.
+
+    ``DomainJob.__post_init__`` only requires an identity *instance*
+    and ``JobIdentity``'s own text checks are ``isinstance``-based, so
+    an equal-content scalar impostor — for example a ``str`` subclass
+    ``subject_id`` — survives every content comparison, the canonical
+    parent fingerprint, and the chain validators. This boundary reruns
+    the public pure identity constructor and then requires every
+    nested scalar's exact built-in class — the c4c2 durable-scene
+    idiom — so the impostor rejects as typed fixed-text corruption
+    before any comparison, classification, or proof.
+    """
+
+    if type(identity) is not JobIdentity:
+        _corrupt(_SCENE_INTEGRITY_TEXT)
+    constructor_ok = True
+    try:
+        JobIdentity.__post_init__(identity)
+    except Exception:
+        constructor_ok = False
+    if not constructor_ok or (
+        type(identity.job_id) is not str
+        or type(identity.job_type) is not str
+        or type(identity.subject_type) is not JobSubjectType
+        or type(identity.subject_id) is not str
+        or type(identity.idempotency_key) is not str
+    ):
+        _corrupt(_SCENE_INTEGRITY_TEXT)
+
+
+def _require_exact_parent_error(job: DomainJob) -> None:
+    """Require the exact optional nested parent error classification.
+
+    ``DomainJob.__post_init__`` checks the optional
+    ``error_classification`` only by object class, so a reflectively
+    malformed nested value still passes the parent constructor and
+    every content comparison. This boundary requires the exact public
+    :class:`ErrorClassification` value whenever one is present and
+    reruns its public constructor, normalizing every failure to the
+    fixed integrity corruption category. A genuinely terminal parent
+    carrying a well-formed classification stays valid scene truth.
+    """
+
+    error_classification = job.error_classification
+    if error_classification is None:
+        return
+    if type(error_classification) is not ErrorClassification:
+        _corrupt(_SCENE_INTEGRITY_TEXT)
+    constructor_ok = True
+    try:
+        ErrorClassification.__post_init__(error_classification)
+    except Exception:
+        constructor_ok = False
+    if not constructor_ok:
+        _corrupt(_SCENE_INTEGRITY_TEXT)
+
+
+def _events_self_consistent(events) -> None:
+    """Reprove every returned event record's own complete semantics.
+
+    The pure chain validator proves anchor, adjacency, identity,
+    continuity, and head agreement, but it never recomputes any
+    record's own canonical fingerprint nor replays the kernel over its
+    frozen prior/command pair. This boundary reruns each record's
+    frozen constructors — the record, its command, its result, and
+    both embedded snapshots — re-derives the command's canonical
+    semantic fingerprint, and replays the unchanged B2 kernel,
+    requiring the originally recorded fingerprint and result exactly:
+    a reforged digest or kernel-false result beside an intact chain
+    can never prove anything.
+    """
+
+    for record in events:
+        JobTransitionEventRecord.__post_init__(record)
+        JobTransition.__post_init__(record.command)
+        JobTransitionResult.__post_init__(record.result)
+        DomainJob.__post_init__(record.prior_job)
+        DomainJob.__post_init__(record.result.job)
+        if job_transition_semantic_fingerprint(record.command) != (record.fingerprint):
+            raise ValueError(_SCENE_INTEGRITY_TEXT)
+        if apply_job_transition(record.prior_job, record.command) != record.result:
+            raise ValueError(_SCENE_INTEGRITY_TEXT)
+
+
+def _checkpoints_self_consistent(checkpoints) -> None:
+    """Reprove every returned checkpoint record's own semantics.
+
+    The pure chain validator proves the fixed order, lineage links,
+    and attempt bounds, but it never recomputes any record's own
+    semantic fingerprint or derived id. This boundary reruns each
+    record's and evidence ref's frozen constructors and re-derives
+    both canonical identities through the public pure helpers, so a
+    reforged digest or id beside an intact chain shape can never prove
+    anything.
+    """
+
+    for record in checkpoints:
+        SidecarCheckpointRecord.__post_init__(record)
+        for evidence in record.evidence:
+            SidecarEvidenceRef.__post_init__(evidence)
+        fingerprint = sidecar_checkpoint_semantic_fingerprint(
+            occurrence_id=record.occurrence_id,
+            parent_job_id=record.parent_job_id,
+            sequence=record.sequence,
+            phase=record.phase,
+            kind=record.kind,
+            operation_key=record.operation_key,
+            authorized_attempt_count=record.authorized_attempt_count,
+            occurred_at=record.occurred_at,
+            predecessor_checkpoint_id=record.predecessor_checkpoint_id,
+            predecessor_fingerprint=record.predecessor_fingerprint,
+            evidence=record.evidence,
+        )
+        derived_id = derive_sidecar_checkpoint_id(
+            record.occurrence_id, record.idempotency_key, fingerprint
+        )
+        if (
+            fingerprint != record.semantic_fingerprint
+            or derived_id != record.checkpoint_id
+        ):
+            raise ValueError(_SCENE_INTEGRITY_TEXT)
 
 
 # -- shared fixed helpers ------------------------------------------------------------
@@ -362,6 +702,25 @@ def _fenced(step, text: str) -> SidecarParentSequence4SourceProof:
     except Exception:
         pass
     _corrupt(text)
+
+
+def _require(step, text: str) -> None:
+    """Run one pure integrity step; normalize every failure.
+
+    The thunk performs no SQL and grants no authority: only present
+    scene-data failures reach this fence. The typed fixed-text
+    corruption is raised only after the handler has finished, so
+    neither ``__cause__`` nor ``__context__`` can carry the underlying
+    value-bearing rejection into any traceback or log rendering.
+    """
+
+    failed = False
+    try:
+        step()
+    except Exception:
+        failed = True
+    if failed:
+        _corrupt(text)
 
 
 def _reject_request() -> NoReturn:

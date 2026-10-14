@@ -191,6 +191,13 @@ _SCENE_SHAPE_TEXT = (
     "records"
 )
 
+_SCENE_CONTRACT_TEXT = (
+    "the strictly decoded durable truths of the occurrence do not "
+    "satisfy the frozen sidecar parent binding contract of one scene; "
+    "present corruption is never relabeled as an uncertain read "
+    "outcome"
+)
+
 _READ_UNAVAILABLE_TEXT = (
     "the durable parent sequence-4 scene could not be read; the read "
     "outcome is unknown and no value is returned"
@@ -463,13 +470,22 @@ class SidecarParentSequence4ReadRepository:
             ),
             _CHECKPOINT_LEDGER_CORRUPT_TEXT,
         )
-        return SidecarParentSequence4DurableScene(
-            occurrence_id=occurrence_id,
-            parent_job=parent_job,
-            parent_job_fingerprint=stored_fingerprint,
-            registered_at=registered_at,
-            transition_events=tuple(records),
-            checkpoints=checkpoints,
+        # The final assembly reruns the frozen scene contract — the
+        # exact sidecar parent job type, the occurrence subject
+        # binding, and the per-record occurrence/parent/sequence
+        # agreement — over values that each already passed their own
+        # decoders and validators. A failure here is present corruption
+        # of the durable scene, never an uncertain SQL read outcome.
+        return _strictly(
+            lambda: SidecarParentSequence4DurableScene(
+                occurrence_id=occurrence_id,
+                parent_job=parent_job,
+                parent_job_fingerprint=stored_fingerprint,
+                registered_at=registered_at,
+                transition_events=tuple(records),
+                checkpoints=checkpoints,
+            ),
+            _SCENE_CONTRACT_TEXT,
         )
 
     def _rollback(self) -> bool:
