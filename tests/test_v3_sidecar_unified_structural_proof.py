@@ -76,8 +76,9 @@ the binding materialization or the scalar length preflight, every
 hostile scalar whose comparison dunders raise inside a drift
 comparison, and every hostile non-SQLite rollback failure normalize
 to the one fresh fixed-text unavailable outcome, while a finite
-over-limit cursor iterable is consumed only up to the documented row
-budget plus one overflow probe and rejects as the repository-owned
+over-limit cursor iterable — binding-length or checkpoint-scoped — is
+consumed exactly up to the documented row budget, the final row
+itself being the overflow probe, and rejects as the repository-owned
 oversized corruption, and the repository's own validation categories
 surface only as fresh error objects of their own categories;
 hostile ports and hostile scenes normalizing to fresh fixed value-free
@@ -2680,8 +2681,8 @@ def test_a_finite_over_limit_cursor_iterable_is_bounded_to_the_budget(tmp_path):
     # The bounded-materialization regression: the connection serves a
     # finite hostile iterable of ten thousand rows for the scalar
     # length preflight — far beyond the frozen 65-row batch budget —
-    # and the read consumes at most the documented 65 rows plus the
-    # single one-row overflow probe before rejecting as the
+    # and the read consumes exactly the documented 65 rows, the 65th
+    # itself being the overflow probe, before rejecting as the
     # repository-owned oversized-batch corruption; the remaining
     # thousands of items are never pulled.
     with c4b1._attempt_scene(tmp_path, "over-limit.db") as scene:
@@ -2697,9 +2698,38 @@ def test_a_finite_over_limit_cursor_iterable_is_bounded_to_the_budget(tmp_path):
         finally:
             reader._conn = real_conn
         assert over_limit.cursor is not None
-        assert over_limit.cursor.rows.yielded == read_module._READ_ROW_LIMIT + 1
+        assert over_limit.cursor.rows.yielded == read_module._READ_ROW_LIMIT
         assert over_limit.cursor.rows.TOTAL == 10_000
         assert str(excinfo.value) == read_module._OVERSIZED_BATCH_TEXT
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo)
+
+
+def test_a_finite_over_limit_checkpoint_iterable_is_bounded_to_nine(tmp_path):
+    # The checkpoint-bound counterpart: the connection serves the same
+    # ten-thousand-row hostile iterable for the checkpoint ledger
+    # read, and the read consumes exactly the frozen nine checkpoint
+    # rows — the ninth itself being the overflow probe — before
+    # rejecting as the repository-owned oversized-ledger corruption.
+    with c4b1._attempt_scene(tmp_path, "over-limit-cp.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        over_limit = _FiniteOverLimitConn(
+            real_conn, "FROM daily_review_sidecar_checkpoints"
+        )
+        reader._conn = over_limit
+        try:
+            with pytest.raises(SidecarUnifiedReadCorruption) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert over_limit.cursor is not None
+        assert over_limit.cursor.rows.yielded == read_module._CHECKPOINT_READ_LIMIT
+        assert over_limit.cursor.rows.TOTAL == 10_000
+        assert str(excinfo.value) == read_module._CHECKPOINT_LEDGER_OVERSIZED_TEXT
         assert excinfo.value.__cause__ is None
         assert excinfo.value.__context__ is None
         _clean(excinfo)
