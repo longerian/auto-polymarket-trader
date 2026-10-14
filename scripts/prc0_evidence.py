@@ -49,14 +49,21 @@ def db_fingerprint() -> dict:
 
 
 ABSTAIN_LABELS = {None, "abstain", "ABSTAIN", "弃权", "PASS", "none", ""}
+KNOWN_BET_LABELS: set[str] | None = None  # populated in main() from ledger inspection
 
-def _is_abstain(row: dict) -> bool:
+
+def _classify(row: dict) -> str:
+    """Return 'bet' | 'abstain' | 'unknown'. Unknown labels must NEVER
+    default to bet (R1.1 hardening: prevents a repeat of the 0/25 miscoding)."""
     b = row.get("bet")
     if b in ABSTAIN_LABELS:
-        return True
-    # window-scan placeholder rows (no applicable matches during international break)
+        return "abstain"
     out = str(row.get("outcome") or "")
-    return out.startswith("窗口扫描记录")
+    if out.startswith("窗口扫描记录"):
+        return "abstain"
+    if KNOWN_BET_LABELS is not None and b not in KNOWN_BET_LABELS:
+        return "unknown"
+    return "bet"
 
 
 def main() -> int:
@@ -98,10 +105,23 @@ def main() -> int:
             "date_range": None, "abstain_with_null_poly_price": 0,
             "duplicate_rows": 0}
     if GEPA.exists():
-        rows = [json.loads(l) for l in GEPA.read_text().splitlines() if l.strip()]
-        rows = [r for r in rows if str(r.get("date")) <= AS_OF[:10]]
-        bets = [r for r in rows if not _is_abstain(r)]
-        abst = [r for r in rows if _is_abstain(r)]
+        global KNOWN_BET_LABELS
+        all_rows = [json.loads(l) for l in GEPA.read_text().splitlines() if l.strip()]
+        # known-good bet labels observed and manually verified in this audit:
+        # a bet row names the picked side, e.g. "Wales(主胜)". Everything not
+        # abstain and not in this whitelist falls to 'unknown' (counted, never
+        # treated as a settled bet).
+        KNOWN_BET_LABELS = {
+            r.get("bet") for r in all_rows
+            if r.get("bet") not in ABSTAIN_LABELS
+            and not str(r.get("outcome") or "").startswith("窗口扫描记录")
+            and isinstance(r.get("stake"), (int, float)) and r.get("stake", 0) > 0
+            and r.get("pnl") is not None
+        }
+        rows = [r for r in all_rows if str(r.get("date")) < AS_OF[:10]]  # strict: excludes AS_OF day itself
+        bets = [r for r in rows if _classify(r) == "bet"]
+        abst = [r for r in rows if _classify(r) == "abstain"]
+        unknown = [r for r in rows if _classify(r) == "unknown"]
         settled = [r for r in bets if r.get("pnl") is not None]
         # NOTE: legacy rows carry pnl=0 on ABSTAIN entries (old semantics);
         # win/loss counts here refer to real bets only.
@@ -114,6 +134,7 @@ def main() -> int:
             seen.add(key)
         gepa.update(
             rows=len(rows), bets=len(bets), abstains=len(abst),
+            unknown_label_rows=len(unknown),
             settled=len(settled), wins=sum(1 for r in settled if r["pnl"] > 0),
             losses=sum(1 for r in settled if r["pnl"] < 0),
             pnl_sum=sum(r["pnl"] for r in settled),

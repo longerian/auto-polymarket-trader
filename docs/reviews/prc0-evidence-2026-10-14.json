@@ -1,13 +1,13 @@
 {
   "as_of": "2026-10-14T00:00:00Z",
-  "generated_at": "2026-10-13T23:52:55.016843+00:00",
+  "generated_at": "2026-10-14T00:23:13.653090+00:00",
   "audit": "PR-C0 strategy quality decision (issue #389), read-only",
   "trader_db": {
     "path": "/home/longerian/Documents/auto-polymarket-trader/data/trader.db",
-    "sha256": "421a5f43b67878167567c1fae0bfb59dedc702cc9bace79cd1c0b4b04d86f8c2",
-    "size_bytes": 192536576
+    "sha256": "9ea27fe302a9fd84a5faa5f2fc9a0ded9bf561812ce06c64714c9139da8ab9be",
+    "size_bytes": 192892928
   },
-  "repo_head": "f8af5e66d7a14f1350ff4d56e326757f3b9fd09f",
+  "repo_head": "f462e40a9fa4efbc94ad66fe89d488e99ab233a8",
   "strategy_definitions": {
     "4": {
       "id": 4,
@@ -101,14 +101,14 @@
   "performance": {
     "4": {
       "label": "V1.1.1 bounded_loss (live)",
-      "rows": 844,
-      "settled": 633,
-      "hits": 365,
-      "losses": 268,
-      "sum_ret_per_share": 67.69,
-      "realized_pnl": 10.619399999999997,
+      "rows": 845,
+      "settled": 642,
+      "hits": 371,
+      "losses": 271,
+      "sum_ret_per_share": 67.72,
+      "realized_pnl": 16.603399999999997,
       "first_decision": "2026-08-07T03:46:24.839671Z",
-      "last_decision": "2026-10-13T17:49:19.715762Z"
+      "last_decision": "2026-10-14T00:15:33.050124Z"
     },
     "7": {
       "label": "V1.2.0 bounded_loss (retired)",
@@ -123,14 +123,14 @@
     },
     "14": {
       "label": "V1.3.0 bounded_loss (shadow)",
-      "rows": 123,
-      "settled": 46,
-      "hits": 32,
-      "losses": 14,
-      "sum_ret_per_share": 2.4900000000000007,
+      "rows": 124,
+      "settled": 55,
+      "hits": 38,
+      "losses": 17,
+      "sum_ret_per_share": 2.5200000000000005,
       "realized_pnl": null,
       "first_decision": "2026-10-08T00:19:11.205234Z",
-      "last_decision": "2026-10-13T17:49:19.715762Z"
+      "last_decision": "2026-10-14T00:15:33.050124Z"
     },
     "5": {
       "label": "V2.0.0 edge_sized (paper)",
@@ -236,6 +236,7 @@
     ],
     "abstain_with_null_poly_price": 33,
     "duplicate_rows": 1,
+    "unknown_label_rows": 0,
     "ledger_sha256": "862f0ce2718d0463fe6c513e6c8801c723c4e1cc943fda2c6d186eada2d04790"
   },
   "notes": [
