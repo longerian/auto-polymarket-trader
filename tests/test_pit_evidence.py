@@ -385,3 +385,28 @@ def test_unknown_reason_buckets_reconcile():
     assert buckets["no_decision_row"] == 1
     assert buckets["multiple_strategy_rows"] == 1
     assert buckets["invalid_capture_timestamps"] == 1
+
+
+def test_unparseable_books_json_counts_in_other_unknown():
+    # P2: captured row with corrupt books_json must land in a bucket so
+    # sum(unknown_reasons) == decision_lineage_unknown still holds.
+    import hashlib as _h
+    conn = _db()
+    books = _books()
+    books_json = pit_evidence.canonical_json(books)
+    conn.execute(
+        "INSERT INTO pit_book_snapshots (market_id, event_id, window_kind,"
+        " kickoff_at, capture_day, decision_cutoff_at, capture_started_at,"
+        " capture_completed_at, timing_class, status, outcome_map_json,"
+        " books_json, books_sha256, attempts)"
+        " VALUES ('corrupt','e1','T2',?,?,?,?,?,'pre_decision','captured',?,?,?,1)",
+        ((NOW + timedelta(hours=2)).isoformat(), NOW.date().isoformat(),
+         (NOW - timedelta(hours=2)).isoformat(), NOW.isoformat(), NOW.isoformat(),
+         pit_evidence.canonical_json(_outcome_map()),
+         "{not-valid-json", _h.sha256(b"x").hexdigest()),
+    )
+    conn.commit()
+    rep = pit_evidence.verify_all(conn, "corrupt")
+    assert sum(rep["unknown_reasons"].values()) == rep["decision_lineage_unknown"]
+    assert rep["unknown_reasons"]["other_unknown"] == 1
+    assert rep["checks"][0]["books_sha256_ok"] == "mismatch"
