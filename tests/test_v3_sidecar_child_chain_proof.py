@@ -156,6 +156,11 @@ NOW = datetime(2026, 10, 14, 9, 0, tzinfo=UTC)
 
 _DURABLE_TABLES = d3b._DURABLE_TABLES
 
+
+class _StrSub(str):
+    """An equal-content exact-type impostor nested scalar."""
+
+
 #: The d2 child-registration/batch write-seam tokens; the new surfaces
 #: must stay free of every one so the unchanged d2 no-writer guard
 #: keeps passing and stays meaningful.
@@ -1502,9 +1507,6 @@ def test_a_reforged_served_event_fingerprint_is_corruption(tmp_path):
 
 
 def test_an_equal_content_scalar_impostor_projection_is_corruption(tmp_path):
-    class _StrSub(str):
-        pass
-
     with c4b1._attempt_scene(tmp_path, "impostor.db") as scene:
         completion, _ = _committed(scene)
         _seed_genuine_batch(scene, completion)
@@ -1525,6 +1527,73 @@ def test_an_equal_content_scalar_impostor_projection_is_corruption(tmp_path):
         # Content equality alone would let the impostor through; only
         # the exact nested scalar contract rejects it.
         assert impostor == child.current_projection
+        with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
+            prove_sidecar_child_job_chains(_ServingPort(served), completion)
+        _clean(excinfo, *_VALUE_FREE_GUARD_TOKENS)
+
+
+def test_a_prior_snapshot_scalar_impostor_is_corruption(tmp_path):
+    # The reproduced Codex R1 probe: after a valid child claim, only
+    # the first event's prior snapshot carries an equal-content str
+    # subclass subject_id. Every content comparison, the kernel
+    # replay, and the pure chain validator stay satisfied, so only the
+    # exact nested identity contract over the event's embedded
+    # snapshots rejects it.
+    with c4b1._attempt_scene(tmp_path, "impostor-prior.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        _advance_child(scene.store.conn, seeded[0], "claimed")
+        scene_value = _valid_scene(scene, completion)
+        child = scene_value.children[0]
+        record = child.transition_events[0]
+        prior = record.prior_job
+        impostor_prior = dataclasses.replace(
+            prior,
+            identity=dataclasses.replace(
+                prior.identity, subject_id=_StrSub(prior.identity.subject_id)
+            ),
+        )
+        served_record = dataclasses.replace(record, prior_job=impostor_prior)
+        served_child = dataclasses.replace(child, transition_events=(served_record,))
+        served = dataclasses.replace(
+            scene_value,
+            children=(served_child, *scene_value.children[1:]),
+        )
+        assert impostor_prior == prior
+        assert served_child == child
+        with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
+            prove_sidecar_child_job_chains(_ServingPort(served), completion)
+        _clean(excinfo, *_VALUE_FREE_GUARD_TOKENS)
+
+
+def test_a_result_snapshot_scalar_impostor_is_corruption(tmp_path):
+    # The result-side counterpart of the reproduced R1 probe: the
+    # equal-content impostor sits inside the first event's recorded
+    # result snapshot.
+    with c4b1._attempt_scene(tmp_path, "impostor-result.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        _advance_child(scene.store.conn, seeded[0], "claimed")
+        scene_value = _valid_scene(scene, completion)
+        child = scene_value.children[0]
+        record = child.transition_events[0]
+        result_job = record.result.job
+        impostor_result_job = dataclasses.replace(
+            result_job,
+            identity=dataclasses.replace(
+                result_job.identity,
+                subject_id=_StrSub(result_job.identity.subject_id),
+            ),
+        )
+        served_result = dataclasses.replace(record.result, job=impostor_result_job)
+        served_record = dataclasses.replace(record, result=served_result)
+        served_child = dataclasses.replace(child, transition_events=(served_record,))
+        served = dataclasses.replace(
+            scene_value,
+            children=(served_child, *scene_value.children[1:]),
+        )
+        assert impostor_result_job == result_job
+        assert served_child == child
         with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
             prove_sidecar_child_job_chains(_ServingPort(served), completion)
         _clean(excinfo, *_VALUE_FREE_GUARD_TOKENS)

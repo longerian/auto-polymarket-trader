@@ -60,13 +60,15 @@ rows; a partial or malformed present batch can never become absence.
 The read repository is strict, but the port itself is not the
 repository, so before any proof leaves this composition the frozen
 scene contract, the per-child exact nested identity/error scalar
-contract, and the per-record canonical fingerprint and kernel
-semantics run again over the returned scene's own values — a
+contract on the current projection **and on every event's prior and
+result snapshots**, and the per-record canonical fingerprint and
+kernel semantics run again over the returned scene's own values — a
 structurally shape-valid but internally false scene, such as a
 reforged record digest, a kernel-false recorded result, or an
-equal-content scalar impostor, is typed fixed-text corruption and
-never a proof. Over the proven scene the composition then proves the
-complete binding batch through the existing unchanged d3b structural
+equal-content scalar impostor inside a projection or an embedded
+event snapshot, is typed fixed-text corruption and never a proof. Over
+the proven scene the composition then proves the complete binding
+batch through the existing unchanged d3b structural
 validator — every BLOB independently decoded under the canonical
 UTF-8 JSON profile, all four digests recomputed, every redundant
 column and the complete 1..64 canonical membership checked against the
@@ -593,11 +595,13 @@ def _child_scene_self_consistent(
     Reruns the child projection's frozen constructor and exact nested
     identity/error scalar contract, then every event record's own
     frozen constructors — the record, its command, its result, and
-    both embedded snapshots — re-derives each command's canonical
-    semantic fingerprint, and replays the unchanged kernel, requiring
-    the originally recorded fingerprint and result exactly: a reforged
-    digest or kernel-false result beside an intact chain shape can
-    never prove anything.
+    both embedded snapshots — each embedded snapshot's exact nested
+    identity/error scalar contract included, re-derives each command's
+    canonical semantic fingerprint, and replays the unchanged kernel,
+    requiring the originally recorded fingerprint and result exactly:
+    a reforged digest, a kernel-false result, or an equal-content
+    scalar impostor inside a prior or result snapshot beside an intact
+    chain shape can never prove anything.
     """
 
     projection = child.current_projection
@@ -610,6 +614,18 @@ def _child_scene_self_consistent(
         JobTransitionResult.__post_init__(record.result)
         DomainJob.__post_init__(record.prior_job)
         DomainJob.__post_init__(record.result.job)
+        # The exact nested identity/error scalar contract holds for
+        # **every** embedded snapshot, never only the projection: an
+        # equal-content scalar impostor — for example a ``str``
+        # subclass ``subject_id`` inside one event's prior or result
+        # snapshot — survives the constructors, every content
+        # comparison, the kernel replay, and the pure chain validator,
+        # so only these exact-class fences reject it before any
+        # comparison, classification, or proof.
+        _require_exact_identity(record.prior_job.identity)
+        _require_exact_error(record.prior_job)
+        _require_exact_identity(record.result.job.identity)
+        _require_exact_error(record.result.job)
         if job_transition_semantic_fingerprint(record.command) != (record.fingerprint):
             raise ValueError(_SCENE_INTEGRITY_TEXT)
         if apply_job_transition(record.prior_job, record.command) != record.result:
