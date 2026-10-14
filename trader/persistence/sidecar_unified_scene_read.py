@@ -84,8 +84,17 @@ begin/commit, or rollback failure — including a rollback failure after
 an already-classified corruption, which never leaks its prior category
 — is the one dedicated typed read-unavailable/uncertain failure,
 raised outside every except handler so no underlying SQLite error
-survives as hidden context, never absence or corruption. No id,
-handle, input byte, ref, token, path, digest, SQL text, or hostile
+survives as hidden context, never absence or corruption. The
+repository's own classifications never propagate as the caught object:
+a typed error re-emerges with its own fixed category and text only
+when that text is exactly one of the module's closed fixed-text
+constants, always as a fresh error object raised after the handler,
+while every other typed error — a hostile connection raising these
+classes over arbitrary value-bearing text included — and every other
+exception raised through the transaction shell is the one fixed typed
+read-unavailable outcome, and a best-effort rollback that fails for
+any reason supersedes any already-classified category the same way. No
+id, handle, input byte, ref, token, path, digest, SQL text, or hostile
 exception text is ever exposed in a message, repr, or chained context,
 and no retry, repair, cleanup, row write, claim, provider call, clock,
 or network access follows any failure.
@@ -112,7 +121,6 @@ from trader.jobs import (
     SidecarCheckpointRecord,
 )
 from trader.persistence.errors import (
-    PersistenceError,
     SidecarUnifiedReadCorruption,
     SidecarUnifiedReadRejection,
     SidecarUnifiedReadUnavailable,
@@ -340,6 +348,47 @@ _READ_UNAVAILABLE_TEXT = (
 #: except handler has finished, so neither ``__cause__`` nor
 #: ``__context__`` can carry the underlying value-bearing error.
 _READ_FAILED = object()
+
+#: The one closed whitelist of this module's own fixed rejection texts.
+#: A typed error caught around the transaction is one of the
+#: repository's own classifications — and is re-raised as a fresh
+#: fixed-text error object of the same category outside the handler —
+#: only when its rendered text is exactly one of these constants. A
+#: hostile connection can construct the same typed classes over
+#: arbitrary value-bearing text, so nothing else ever propagates.
+_OWN_REJECTION_TEXTS = frozenset(
+    {
+        _MALFORMED_OCCURRENCE_TEXT,
+        _ABSENT_OCCURRENCE_TEXT,
+    }
+)
+
+#: The matching closed whitelist of this module's own fixed corruption
+#: texts, with the same fresh-fixed-object re-raise rule.
+_OWN_CORRUPTION_TEXTS = frozenset(
+    {
+        _OCCURRENCE_CORRUPT_TEXT,
+        _PARENT_ROW_MISSING_TEXT,
+        _PARENT_SNAPSHOT_CORRUPT_TEXT,
+        _EVENT_LEDGER_OVERSIZED_TEXT,
+        _EVENT_LEDGER_CORRUPT_TEXT,
+        _REGISTRATION_DRIFT_TEXT,
+        _CHECKPOINT_LEDGER_OVERSIZED_TEXT,
+        _CHECKPOINT_LEDGER_CORRUPT_TEXT,
+        _CHECKPOINT_PREFIX_SHORT_TEXT,
+        _OVERSIZED_BATCH_TEXT,
+        _OVERSIZED_PAYLOAD_TEXT,
+        _OVERSIZED_AGGREGATE_TEXT,
+        _OCCURRENCE_DRIFT_TEXT,
+        _MISSING_CHECKPOINT_TEXT,
+        _CHECKPOINT_DRIFT_TEXT,
+        _MISSING_CHILD_JOB_TEXT,
+        _CHILD_SNAPSHOT_CORRUPT_TEXT,
+        _CHILD_LEDGER_OVERSIZED_TEXT,
+        _CHILD_LEDGER_CORRUPT_TEXT,
+        _SCENE_CONTRACT_TEXT,
+    }
+)
 
 _HEX_DIGITS = frozenset("0123456789abcdef")
 
@@ -658,32 +707,66 @@ class SidecarUnifiedSceneReadRepository:
         occurrence is the typed rejection; a present invalid
         registration, projection, ledger, chain, or binding row is
         typed corruption; and a failed read, begin, commit, or rollback
-        is the typed read-unavailable failure. The lookup never writes.
+        is the typed read-unavailable failure. No caught exception
+        object ever propagates: a typed error keeps its own fixed
+        category and text only when that text is exactly one of the
+        module's closed fixed-text constants — always as a fresh error
+        object raised after the handler — while every other typed or
+        untyped failure through the connection, and any best-effort
+        rollback that fails for any reason, is the one fixed typed
+        read-unavailable failure with no cause, context, or prior
+        category. The lookup never writes.
         """
         if type(occurrence_id) is not str or not occurrence_id.strip():
             raise SidecarUnifiedReadRejection(_MALFORMED_OCCURRENCE_TEXT)
         conn = self._conn
         outcome: object = _READ_FAILED
+        classified: tuple | None = None
         try:
             conn.execute("BEGIN")
             outcome = self._durable_scene(occurrence_id)
             conn.execute("COMMIT")
-        except PersistenceError:
-            # A failed cleanup never leaks the prior category, and the
-            # fixed unavailable error is raised only after this
-            # handler has finished, so no value-bearing SQLite error
-            # survives as a hidden context.
-            if self._rollback():
-                raise
+        except SidecarUnifiedReadRejection as typed:
+            # A typed error is one of the repository's own
+            # classifications only when its rendered text is exactly
+            # one of the closed fixed-text constants; a hostile
+            # connection can construct these classes over arbitrary
+            # value-bearing text, so nothing else survives. The
+            # classified category is re-raised as a fresh fixed-text
+            # error object only after this handler — and any best-effort
+            # rollback — has finished, and a failed cleanup always
+            # supersedes it with the one fixed unavailable failure.
             outcome = _READ_FAILED
+            classified = _own_classification(
+                typed, SidecarUnifiedReadRejection, _OWN_REJECTION_TEXTS
+            )
+            if not self._rollback():
+                classified = None
+        except SidecarUnifiedReadCorruption as typed:
+            outcome = _READ_FAILED
+            classified = _own_classification(
+                typed, SidecarUnifiedReadCorruption, _OWN_CORRUPTION_TEXTS
+            )
+            if not self._rollback():
+                classified = None
         except Exception:
-            self._rollback()
+            # Every other failure through the transaction shell — a
+            # SQLite error from BEGIN, any scoped SQL, or COMMIT, an
+            # unexpected persistence subclass, and any hostile
+            # value-bearing exception the connection raises — is the
+            # one fixed typed read-unavailable outcome, never absence
+            # or corruption and never the caller-supplied object.
             outcome = _READ_FAILED
+            classified = None
+            self._rollback()
         except BaseException:
             self._rollback()
             raise
+        if classified is not None:
+            category, text = classified
+            raise category(text) from None
         if outcome is _READ_FAILED:
-            raise SidecarUnifiedReadUnavailable(_READ_UNAVAILABLE_TEXT)
+            raise SidecarUnifiedReadUnavailable(_READ_UNAVAILABLE_TEXT) from None
         return outcome
 
     # -- internals --------------------------------------------------------------
@@ -928,17 +1011,44 @@ class SidecarUnifiedSceneReadRepository:
     def _rollback(self) -> bool:
         """Best-effort rollback; reports whether cleanup succeeded.
 
-        Never raises and never replaces the primary failure: the caller
-        decides whether a failed cleanup must downgrade the already
-        classified error to the typed read-unavailable failure.
+        Never raises and never replaces the primary failure: any error
+        the cleanup itself meets — a SQLite error, a hostile
+        non-SQLite exception from the injected connection's
+        ``in_transaction`` or ``ROLLBACK``, or anything else — reports
+        failure, and the caller then downgrades the already classified
+        outcome to the one fixed typed read-unavailable failure with
+        no cause, context, or prior category surviving.
         """
 
         try:
             if self._conn.in_transaction:
                 self._conn.execute("ROLLBACK")
             return True
-        except sqlite3.Error:
+        except Exception:
             return False
+
+
+def _own_classification(typed: Exception, category, own_texts: frozenset[str]):
+    """Classify one caught typed error as this module's own fixed text.
+
+    A hostile connection can construct the repository's typed classes
+    over arbitrary value-bearing text and raise them from any SQL
+    call, so a caught error survives as one of the repository's own
+    classifications only when its rendered text is exactly one of the
+    closed fixed-text constants — and even then the caller re-raises a
+    fresh error object of that category outside the handler. A hostile
+    ``__str__``, hostile text, or anything else returns ``None`` and
+    becomes the one fixed typed read-unavailable failure.
+    """
+
+    rendered: str | None = None
+    try:
+        rendered = str(typed)
+    except Exception:
+        return None
+    if rendered in own_texts:
+        return (category, rendered)
+    return None
 
 
 def _strictly(step, text: str):

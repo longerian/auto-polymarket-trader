@@ -65,7 +65,12 @@ registered occurrence as the one ``None`` absence; read/begin/commit/
 rollback uncertainty as the one dedicated typed read-unavailable
 error — raised outside every except handler so no hostile SQLite text
 survives a cause, context, or traceback, and a rollback failure after
-an already-classified corruption never leaking the prior category;
+an already-classified corruption never leaking the prior category —
+including hostile typed persistence errors raised through the scoped
+SQL of an injected connection and hostile non-SQLite rollback
+failures, both normalizing to the one fresh fixed-text unavailable
+outcome while the repository's own closed fixed-text classifications
+surface only as fresh error objects of their own categories;
 hostile ports and hostile scenes normalizing to fresh fixed value-free
 errors of the exact categories — including constructed persistence
 errors of the three read categories, an unexpected persistence
@@ -2332,6 +2337,197 @@ def test_a_failed_rollback_supersedes_a_classified_corruption(tmp_path):
         finally:
             reader._conn = real_conn
         _clean(excinfo)
+
+
+class _TypedSqlErrorConn:
+    """A connection raising one hostile typed error from scoped SQL."""
+
+    def __init__(self, conn, error, marker: str) -> None:
+        self._conn = conn
+        self._error = error
+        self._marker = marker
+        self.raised = 0
+
+    def execute(self, sql, *args):
+        if self._marker in sql:
+            self.raised += 1
+            raise self._error
+        return self._conn.execute(sql, *args)
+
+    def __getattr__(self, name):
+        return getattr(self._conn, name)
+
+
+class _HostileRollbackConn:
+    """A connection whose ROLLBACK raises hostile non-SQLite text."""
+
+    def __init__(self, conn) -> None:
+        self._conn = conn
+
+    def execute(self, sql, *args):
+        if sql.strip().upper().startswith("ROLLBACK"):
+            raise RuntimeError(HOSTILE_TEXT)
+        return self._conn.execute(sql, *args)
+
+    def __getattr__(self, name):
+        return getattr(self._conn, name)
+
+
+class _NoRowCursor:
+    """A cursor over zero rows for absence-injecting connections."""
+
+    def fetchone(self):
+        return None
+
+    def fetchall(self):
+        return []
+
+
+@pytest.mark.parametrize(
+    "hostile_error",
+    [
+        SidecarUnifiedReadCorruption(HOSTILE_SQL_TEXT),
+        SidecarUnifiedReadRejection(HOSTILE_SQL_TEXT),
+        PersistenceError(HOSTILE_SQL_TEXT),
+        RuntimeError(HOSTILE_SQL_TEXT),
+        sqlite3.OperationalError(HOSTILE_SQL_TEXT),
+    ],
+)
+def test_hostile_typed_sql_errors_are_the_fixed_unavailable(tmp_path, hostile_error):
+    # The reproduced Codex R1 probe (1): after a genuine complete
+    # scene, a connection that raises a typed persistence error over
+    # hostile value-bearing text from the first scoped SELECT must
+    # never leak its text or category through the repository's typed
+    # branches — a SQL/read failure is always the one fresh fixed-text
+    # unavailable outcome, and the caught object never propagates.
+    with c4b1._attempt_scene(tmp_path, "hostile-sql.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        reader._conn = _TypedSqlErrorConn(
+            real_conn,
+            hostile_error,
+            "FROM daily_review_sidecar_occurrences",
+        )
+        try:
+            with pytest.raises(SidecarUnifiedReadUnavailable) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert str(excinfo.value) == read_module._READ_UNAVAILABLE_TEXT
+        assert excinfo.value is not hostile_error
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo)
+
+
+def test_a_hostile_typed_sql_error_with_a_whitelisted_text_still_classifies(tmp_path):
+    # The whitelist edge of the same boundary: a typed error whose
+    # rendered text is exactly one of the repository's closed fixed
+    # constants keeps that fixed category and text — re-raised as a
+    # fresh error object, never the caught one, with no hostile
+    # context surviving even when the connection supplied the object.
+    with c4b1._attempt_scene(tmp_path, "hostile-known-sql.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        injected = SidecarUnifiedReadCorruption(read_module._OVERSIZED_BATCH_TEXT)
+        reader._conn = _TypedSqlErrorConn(
+            real_conn,
+            injected,
+            "FROM daily_review_sidecar_child_job_bindings",
+        )
+        try:
+            with pytest.raises(SidecarUnifiedReadCorruption) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert str(excinfo.value) == read_module._OVERSIZED_BATCH_TEXT
+        assert excinfo.value is not injected
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo, HOSTILE_SQL_TEXT)
+
+
+def test_a_hostile_rollback_failure_supersedes_a_classified_corruption(tmp_path):
+    # The reproduced Codex R1 probe (2): after one present binding row
+    # is corrupted, a ROLLBACK raising hostile non-SQLite text must
+    # never escape the best-effort cleanup. The failed cleanup
+    # supersedes the prior corruption category as the one fresh
+    # fixed-text unavailable outcome, and neither the hostile text nor
+    # the prior corruption survives a cause, context, or traceback.
+    with c4b1._attempt_scene(tmp_path, "hostile-rollback.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        scene.store.conn.execute(
+            f"UPDATE {BINDING_TABLE} SET parent_job_fingerprint = ? "
+            "WHERE unit_ordinal = 1",
+            ("e" * 64,),
+        )
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        reader._conn = _HostileRollbackConn(real_conn)
+        try:
+            with pytest.raises(SidecarUnifiedReadUnavailable) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert str(excinfo.value) == read_module._READ_UNAVAILABLE_TEXT
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo)
+
+
+def test_a_hostile_rollback_failure_supersedes_a_classified_rejection(tmp_path):
+    # The rejection-side counterpart of the same probe: the classified
+    # absent-occurrence rejection under a connection whose ROLLBACK
+    # raises hostile text still yields only the fixed unavailable
+    # outcome with no hostile or prior-category text anywhere.
+    with c4b1._attempt_scene(tmp_path, "hostile-rollback-rej.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+
+        class _AbsentOccurrenceHostileRollbackConn(_HostileRollbackConn):
+            def execute(self, sql, *args):
+                if "FROM daily_review_sidecar_occurrences" in sql:
+                    return _NoRowCursor()
+                return super().execute(sql, *args)
+
+        reader._conn = _AbsentOccurrenceHostileRollbackConn(real_conn)
+        try:
+            with pytest.raises(SidecarUnifiedReadUnavailable) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert str(excinfo.value) == read_module._READ_UNAVAILABLE_TEXT
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo)
+
+
+def test_own_classified_failures_keep_their_fixed_category_and_text(tmp_path):
+    # The repository's own internal classifications still surface with
+    # their distinct fixed texts through fresh error objects after the
+    # hardened boundary: the absent occurrence, one corruption, and
+    # the structural sequence-4 floor.
+    with c4b1._attempt_scene(tmp_path, "own-text.db") as scene:
+        _committed(scene)
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarUnifiedReadRejection) as rejected:
+            reader.read_durable_unified_scene("occ-fx-absent")
+        assert str(rejected.value) == read_module._ABSENT_OCCURRENCE_TEXT
+        _clean(rejected)
+        rows = _reload_genuine_checkpoint_rows(tmp_path / "own-text.db")
+        _relax_checkpoint_table(scene.store)
+        _reinsert_checkpoint_rows(scene.store, rows[:3])
+        with pytest.raises(SidecarUnifiedReadCorruption) as corrupted:
+            reader.read_durable_unified_scene("occ-dr-1")
+        assert str(corrupted.value) == read_module._CHECKPOINT_PREFIX_SHORT_TEXT
+        _clean(corrupted)
 
 
 # -- 8. the sibling read transactions are never joined --------------------------------
