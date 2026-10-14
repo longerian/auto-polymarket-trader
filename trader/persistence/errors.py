@@ -556,6 +556,45 @@ class SidecarChildBindingReadUnavailable(PersistenceError):
     """
 
 
+class SidecarParentSequence4ReadRejection(PersistenceError):
+    """read_durable_parent_sequence4_scene() cannot scope the read.
+
+    The occurrence the genuine completion derives is not registered in
+    this store, or the request argument or genuine source is not
+    usable: no row is read and nothing is created, changed, or
+    repaired. This is a request/scope failure, never a statement
+    about present rows.
+    """
+
+
+class SidecarParentSequence4ReadCorruption(PersistenceError):
+    """The durable parent sequence-4 scene does not reconstruct or does
+    not match the genuine source.
+
+    A present parent projection, transition-event ledger, checkpoint
+    chain, or occurrence registration that is missing, duplicate,
+    skipped, reordered, foreign, forged, drifted, beyond the frozen
+    read bounds, or otherwise present but invalid — or a complete
+    valid scene whose persisted sequence-4 row differs from the
+    genuine c4c2 checkpoint down to recorded metadata — fails closed
+    as typed fixed-text corruption or mismatch; it never becomes
+    absence, a shorter prefix, a truncated proof, a normalization, or
+    a repair, and no value is echoed.
+    """
+
+
+class SidecarParentSequence4ReadUnavailable(PersistenceError):
+    """The durable parent sequence-4 read outcome is uncertain.
+
+    A SQLite read, transaction begin/commit, or rollback failure —
+    including a rollback failure after an already-classified
+    corruption, which must never leak its prior category — is one
+    typed fixed-text read-unavailable/uncertain failure: never
+    absence, never present corruption, and no raw SQLite text or
+    exception chaining is exposed.
+    """
+
+
 class SidecarStoreError(PersistenceError):
     """A sidecar transaction's outcome is unknown; no value is returned.
 
