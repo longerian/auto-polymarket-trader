@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260912T120522Z-m013-t2-56888df05433",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:415e3344abe3e7183a7e3ae1ee68edb6257ba39edcc317ed806cc841e9feff70",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sky-sport-italia",
+    "evidence-1-spazioj-nuovevoci",
+    "evidence-2-la-gazzetta-dello-sport",
+    "evidence-3-yahoo-sports-playmakerstats",
+    "evidence-4-dazn-italia"
+  ],
+  "rationale": "评估质量高。来源覆盖意大利一级体育媒体（Sky Sport、Gazzetta、DAZN）及尤文跟队专媒（SpazioJ），关键事实交叉验证充分：尤文 8 人缺阵（含 Cambiaso 当日出局）由 SpazioJ、DAZN、Sky 三方一致确认；伤停信息时效性强（比赛日更新）。排名 away>draw>home 与市场 0.58/0.24/0.17 排序一致（market_consistency: aligned），且 contrary_case 明确列出反方论据（伤病危机 + 萨索洛近 3 主场对尤文 2 胜），据此降级至 medium confidence 是恰当的审慎判断而非过度自信。limitations 诚实披露了开球前 2 小时研究、官方首发未公布、应急阵容战力量化困难等约束。唯一次要缺陷是天气证据（evidence-5）对裁决贡献边际，不影响结论。无 veto 理由，无夸大或选择性引用迹象，推理与证据链自洽。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:19e06c0f-a3e6-493a-9e90-1e46684e1558",
+    "run_id": "19e06c0f-a3e6-493a-9e90-1e46684e1558",
+    "model": "glm-5.2"
+  }
+}

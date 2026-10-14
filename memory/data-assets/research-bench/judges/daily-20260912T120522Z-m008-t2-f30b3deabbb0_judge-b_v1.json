@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m008-t2-f30b3deabbb0",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7edc731aa7216c27300c9ad84e1ee92b76d7e09d421c8df85b628b8f582076be",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-2-transfermarkt-de",
+    "evidence-3-bundesliga-com",
+    "evidence-4-espn"
+  ],
+  "rationale": "证据质量高且结构完整：伤停信息经 Transfermarkt 德方官方页面与 Goal.com/Sports Mole 英文预览交叉一致（evidence-2-transfermarkt-de 为 T-2 当日刷新的权威缺席名单）；实力差距由联赛官方页面（evidence-3-bundesliga-com）与 ESPN 独立数据源（evidence-4-espn）双重支撑，xG 3.01 vs 1.73 与控球/失球数据指向一致。研究按 missing-signals 契约正确降级：官方首发未公布、周中欧冠后轮换幅度未排除、Elversberg 终结效率异常，故 medium confidence 合理且诚实。排序 away > draw > home 与市场定价一致但非简单复读——contrary_case 明确列出 draw 风险（升班马士气+效率+Bayern慢热）并对应市场 0.09 定价。limitations 与 veto_reasons 处理规范。无 schema 违规、无 cutoff 后信息引用、无结果偷看迹象。天气项为常规核查，非实质性证据。结论：通过，CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:b7e154a9-b5f9-4f3e-8646-749252ce3f08",
+    "run_id": "b7e154a9-b5f9-4f3e-8646-749252ce3f08",
+    "model": "glm-5.2"
+  }
+}

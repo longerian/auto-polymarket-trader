@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260912T120522Z-m012-t2-cfe4e0c61f4f",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-yahoo-sports-football-faithful",
+    "evidence-2-culturepsg",
+    "evidence-3-onze-mondial",
+    "evidence-4-onefootball"
+  ],
+  "rationale": "研究质量良好。五条证据全部支持 away 排名，来源为英法两国主流赛前媒体（Sports Mole、Yahoo/Football Faithful、CulturePSG、Onze Mondial、OneFootball），相互独立且可交叉印证（伤停清单、停赛复出、预测首发、交锋记录与市场报价），发布时间均在截止前且时效充分。推理链完整：PSG 欧冠大胜+核心轮休+Mendes 复出 vs Brest 缺队长等 4 人，强弱差明确；ranking 与市场定价一致（aligned）；contrary_case 诚实列出了 PSG 国内慢热（3 轮 2 分）与欧冠后轮换动机导致的平局尾部风险，confidence 定为 medium 而非 high 是恰当的克制。limitations 部分如实披露了首发未官宣、无独立天气源、missing-signals 无同场景条目，均非实质缺陷。未发现夸大、单源依赖或与市场偏离却被忽略的信号。综合判定 CLEAR。",
+  "packet_digest": "sha256:9e4e7e4d0e2edeb272a46d323f3297bd0cf68ffa4f95ee29f0f6218300ef13af",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:6725c603-6983-42f6-b133-a4671b4f1e32",
+    "run_id": "6725c603-6983-42f6-b133-a4671b4f1e32",
+    "model": "glm-5.2"
+  }
+}

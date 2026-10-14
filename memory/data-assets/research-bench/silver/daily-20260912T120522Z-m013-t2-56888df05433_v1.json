@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m013-t2-56888df05433",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-sky-sport-italia",
+      "evidence-1-spazioj-nuovevoci",
+      "evidence-2-la-gazzetta-dello-sport",
+      "evidence-3-yahoo-sports-playmakerstats",
+      "evidence-4-dazn-italia"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

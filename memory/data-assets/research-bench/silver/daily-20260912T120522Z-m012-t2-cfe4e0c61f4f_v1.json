@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m012-t2-cfe4e0c61f4f",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole",
+      "evidence-1-yahoo-sports-football-faithful",
+      "evidence-2-culturepsg",
+      "evidence-3-onze-mondial",
+      "evidence-4-onefootball"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

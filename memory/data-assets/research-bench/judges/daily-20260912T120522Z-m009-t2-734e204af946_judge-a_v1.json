@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260912T120522Z-m009-t2-734e204af946",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-manchester-city-fc-official-site",
+    "evidence-1-london-evening-standard",
+    "evidence-2-espn",
+    "evidence-3-dimers",
+    "evidence-4-sports-mole-weatherapi-timeanddate"
+  ],
+  "rationale": "证据链完整且分层合理：(a) 俱乐部官方一手信源确认曼城伤停动态（evidence-0）；(b) 主流大报 + 多源交叉验证曼联伤病名单（evidence-1）；(c) ESPN 权威数据支撑状态/积分判断（evidence-2）；(d) 独立模型与多家博彩赔率一致，市场一致性声明可验证（evidence-3）；(e) T-2 伤停复核与天气/旅途因素排查完成（evidence-4）。推理质量良好：明确给出排序 away > home > draw 并与市场对齐（aligned），自评 medium confidence 恰当——赔率约 2.1x 与模型 52% 基本一致，无显著错价主张，且 contrary_case（曼联主场德比韧性、肖缺阵风险）被如实陈述并用于压制置信度而非忽略。limitations 部分诚实登记了阵容公布时点与 missing-signals 空缺。全部 evidence 均在 cutoff 前发布，supports 字段与最终判断一致。无 veto 理由，无过度自信，无信源依赖单一化问题。判定 CLEAR。",
+  "packet_digest": "sha256:9247b3585b3e7ed424e4dd75d95319f426cbccc3c9affa01df128f3dd15d5bde",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:38f722d6-3a1a-4b38-af94-aedb4aa0997b",
+    "run_id": "38f722d6-3a1a-4b38-af94-aedb4aa0997b",
+    "model": "glm-5.2"
+  }
+}

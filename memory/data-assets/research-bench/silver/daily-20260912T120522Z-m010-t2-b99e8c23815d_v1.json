@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m010-t2-b99e8c23815d",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-la-gazzetta-dello-sport",
+      "evidence-1-virgilio-sport",
+      "evidence-2-sky-sport-italia",
+      "evidence-3-sports-mole"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

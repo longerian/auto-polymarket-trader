@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260912T120522Z-m010-t2-b99e8c23815d",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:7621e982393ed6c6d801f3cfd33f10e13509de56e70b3aceb664b9184de3e24c",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-la-gazzetta-dello-sport",
+    "evidence-1-virgilio-sport",
+    "evidence-2-sky-sport-italia",
+    "evidence-3-sports-mole"
+  ],
+  "rationale": "研究质量良好：五条证据均来自可识别的可靠信源（Gazzetta 转述官方比赛日名单属准一手信源，Sky Sport Italia 阵容报道权威，Sports Mole 提供独立概率模型与赔率对照），发布时间均在 cutoff 之前，无事后信息泄漏迹象。论证结构完整：对比双方伤停（那不勒斯7人缺阵 vs 博洛尼亚核心前锋+主帅禁赛），明确说明为何博洛尼亚进攻端受损更重，且德布劳内领衔的中场质量与主场历史优势支撑主胜首选；数据模型51%与市场温和热门（1.73-1.95）方向一致（market_consistency: aligned），与 ranking 一致。反例（contrary_case）被诚实呈现——那不勒斯三连败、安古伊萨临阵伤退、博洛尼亚上赛季末客场3-2取胜——而非回避。置信度自评为 medium 且给出了具体理由（伤停规模与状态低迷、首发未官宣的55-45竞争），属合理校准而非过度自信。evidence-4（Oddschecker 历史交锋）仅为佐证，未列为 material。无 veto 理由，无信源独立性或market-blind违规问题。综合判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a0855c49-a745-47c6-bd65-28b61989eaa2",
+    "run_id": "a0855c49-a745-47c6-bd65-28b61989eaa2",
+    "model": "glm-5.2"
+  }
+}

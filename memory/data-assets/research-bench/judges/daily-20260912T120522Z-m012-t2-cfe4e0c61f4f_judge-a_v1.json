@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260912T120522Z-m012-t2-cfe4e0c61f4f",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:9e4e7e4d0e2edeb272a46d323f3297bd0cf68ffa4f95ee29f0f6218300ef13af",
+  "label": "CLEAR",
+  "confidence": 0.88,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-yahoo-sports-football-faithful",
+    "evidence-2-culturepsg",
+    "evidence-3-onze-mondial",
+    "evidence-4-onefootball"
+  ],
+  "rationale": "研究质量高，判 CLEAR。(1) 证据链完整且交叉印证：PSG 欧冠大胜+核心轮休（Sports Mole）与 CulturePSG 停赛/伤停清单相互印证，Nuno Mendes 复出（Yahoo/Football Faithful）为可验证事实，预测首发（Onze Mondial 本土源）与历史交锋+市场报价（OneFootball）覆盖了实力差、阵容、体能、往绩四个维度。(2) 来源可靠：英/法本土主流赛前媒体及权威聚合平台，发布时间均在截止前，时效充分（最新 2026-09-13T07:00Z）。(3) 推理充分：ranking away > draw > home 与市场定价（0.78/0.13/0.06）一致但非单纯抄市场——给出了独立论据；contrary_case 明确指出 PSG 联赛 3 轮 2 分的国内慢热与欧冠后轮换动机作为平局尾部风险，confidence 因此压至 medium 而非 high，属诚实的校准。limitation 中首发未官宣、天气无独立源的披露到位。不足之处（非降级项）：contrary_case 中 PSG 国内慢热缺一条直接证据条目支撑（积分榜数据未列入 evidence），且证据全部 supports away、无任何 home/draw 方向的独立证据，方向单一；但给定 0.06 的 home 定价与实力差量级，此不对称可接受。综上无 VETO 理由、无重大遗漏，veto_reasons 为空与材料一致。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:8916cc27-3ddf-4572-859b-923ab40b6dee",
+    "run_id": "8916cc27-3ddf-4572-859b-923ab40b6dee",
+    "model": "glm-5.2"
+  }
+}

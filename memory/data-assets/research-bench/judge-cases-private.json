@@ -1,7 +1,7 @@
 {
-  "daily-20260913T120153Z-m002": {
-    "market_id": "4046408",
-    "researched_at": "2026-09-13T12:04:23.745708Z",
+  "daily-20260912T120522Z-m008-t2-f30b3deabbb0": {
+    "market_id": "4016645",
+    "researched_at": "2026-09-13T13:38:00Z",
     "ranking": [
       "away",
       "draw",
@@ -11,380 +11,210 @@
     "market_consistency": "aligned",
     "evidence": [
       {
-        "claim": "Roma have a perfect start to the 2026/27 Serie A season with 3 wins from 3 (9 points, table leaders on goal difference), scoring 10 and conceding 1",
-        "source_url": "https://www.whoscored.com/matches/1980952/preview/italy-serie-a-2026-2027-torino-roma",
-        "source_name": "WhoScored statistical preview",
+        "claim": "Bayern预计主力框架完整：Neuer; Tah/Upamecano/Kim(或Stanisic/Brown); Kimmich+Pavlović; Olise, Musiala(或Saibari), Diaz; Kane 领衔，Kane 周中欧冠连续8场破门，状态极佳",
+        "source_url": "https://www.sportsmole.co.uk/football/elversberg/bundesliga-title-race/preview/elversberg-vs-bayern-prediction-team-news-lineups_604984.html",
+        "source_name": "Sports Mole",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "主流英文赛前面板，含双方可能首发与伤停细节，赛前48小时内更新"
+      },
+      {
+        "claim": "Bayern伤停仅次要角色：Gnabry(训练落后)、Daiber、Buchmann缺阵；Musiala周中病愈复出并在欧冠进球；无停赛",
+        "source_url": "https://www.goal.com/en/news/elversberg-bayern-munich-bundesliga-preview/blt4856a6606ccf91fe",
+        "source_name": "Goal.com",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "主流足球媒体官方赛前预览，伤停与阵容信息与德媒交叉一致"
+      },
+      {
+        "claim": "德方伤停确认：Elversberg 缺 Zimmerschied(背伤)、Seifert(踝/下胫腓韧带)，另有 Wagner 停赛；Bayern 仅 Gnabry 训练落后",
+        "source_url": "https://www.transfermarkt.de/spielbericht/index/spielbericht/4916149",
+        "source_name": "Transfermarkt (DE)",
         "published_at": "2026-09-13T00:00:00Z",
         "supports": "away",
-        "reliability_note": "League table data; multiple corroborating previews"
+        "reliability_note": "德语权威数据站官方比赛页'预计缺席'名单，T-2 当日刷新"
       },
       {
-        "claim": "Torino sit 13th with 1 win and 2 defeats, opened the season with consecutive 2-1 losses to AC Milan and Sassuolo, and have conceded in each of their last eight Serie A matches",
-        "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-roma-prediction-team-news-lineups_604969.html",
-        "source_name": "Sportsmole preview",
+        "claim": "德甲官方战况：Elversberg 升班马开局2连胜(4-1、4-3)积6分列第4，7粒进球仅来自3.9 xG，终结效率德甲第一；Bayern 1胜1平列第6，但周中欧冠大胜且 Kane/Musiala 状态火热",
+        "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/3/sv-elversberg-vs-fc-bayern-muenchen/liveticker",
+        "source_name": "Bundesliga.com（联赛官方）",
         "published_at": "2026-09-13T00:00:00Z",
         "supports": "away",
-        "reliability_note": "Consistent across Sportsmole and SoccerNews previews"
+        "reliability_note": "联赛官方德语页面，含双方预计阵型(均4-2-3-1)与状态数据；确认首发将于开球前约60分钟公布"
       },
       {
-        "claim": "Roma have an excellent away record in this fixture, winning four of their last five trips to Torino including a 2-0 win in Turin in January",
-        "source_url": "https://footballwhispers.com/blog/torino-vs-roma-prediction-14-09-2026",
-        "source_name": "FootballWhispers preview",
+        "claim": "Bayern实力与数据碾压：场均xG 3.01 对 Elversberg 1.73，场均失球0.5，控球率71%；对位xG差约+2.5",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401884791/bayern-munich-sv-elversberg",
+        "source_name": "ESPN",
         "published_at": "2026-09-13T00:00:00Z",
         "supports": "away",
-        "reliability_note": "Historical head-to-head record"
+        "reliability_note": "ESPN 官方比赛页球队统计，独立于博彩预览的数据源"
       },
       {
-        "claim": "Torino have injury concerns: Cesare Casadei out with a muscular injury and Saul Coco doubtful with a knee problem, weakening midfield and defensive depth",
-        "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-roma-prediction-team-news-lineups_604969.html",
-        "source_name": "Sportsmole preview (team news)",
-        "published_at": "2026-09-13T00:00:00Z",
+        "claim": "比赛地 Spiesen-Elversberg 当日 18°C、西风约14 km/h、小雨毛毛雨，无极端天气，对比赛无实质性影响",
+        "source_url": "https://www.weatherapi.com/",
+        "source_name": "WeatherAPI（Spiesen-Elversberg 当前观测）",
+        "published_at": "2026-09-13T13:15:00Z",
         "supports": "away",
-        "reliability_note": "Team-news reporting, subject to late fitness tests"
-      },
-      {
-        "claim": "Roma face congestion/rotation risk with a Champions League trip to Fenerbahce four days before this fixture; Gasperini has rotation options (Soulé, Molina, De Roon, Castro, Pellegrini) and returned players from fitness concerns (Pellegrini, Rensch, Ndicka, Koulierakis, Balerdi)",
-        "source_url": "https://www.forebet.com/en/football-match-previews/30484-roma-eye-another-triumph-at-torino-after-flying-start",
-        "source_name": "Forebet match preview",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Squad-news reporting"
-      },
-      {
-        "claim": "Torino are unbeaten-relevant at home under Abate only via last weekend's 2-1 comeback win at Fiorentina, their first league victory under the new manager, ending a three-match losing run",
-        "source_url": "https://www.soccernews.com/prediction-torino-vs-roma/404678",
-        "source_name": "SoccerNews prediction",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Recent result reporting"
+        "reliability_note": "开球前2小时实地气象观测，确认无天气风险"
       }
     ],
     "veto_reasons": [],
     "limitations": [
-      "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external public sources",
-      "Roma played a Champions League away fixture four days before this match; rotation and fatigue levels at kickoff are uncertain",
-      "No access to decision-time market information per market-blind contract; probabilities derived independently"
+      "官方首发名单尚未公布（预计开球前约60分钟），首发基于多方赛前预测交叉，存在轮换不确定性",
+      "Bayern 周中有欧冠（周四），仅约3天恢复期，比赛末段体能与轮换幅度存在小幅不确定性",
+      "Elversberg 终结效率异常高于 xG（+3.1 为德甲最佳），该状态回归均值的时点不可预测"
     ],
-    "contrary_case": "Torino carry momentum from their first win under Abate (2-1 comeback at Fiorentina) and play at home where new-manager bounce effects often materialize. Roma's midweek Champions League trip to Fenerbahce creates genuine fatigue and rotation risk, and historically strong starts can regress on the road against motivated mid-table hosts. A draw is a plausible outcome if Roma rotate heavily and Torino sit deep; Torino's Adams-Simeone strike pair has scored 3 goals between them already and could punish any defensive slack from a rotated Roma back line.",
-    "summary": "Roma (1st, 9 pts, 10-1 aggregate) visit Torino (13th, 3 pts) as clear on-pitch favorites: perfect league start, elite defensive record, dominant H2H away record in this fixture (4 wins in last 5 trips to Turin), against a Torino side with a leaky defense (conceded in 8 straight league games) and midfield/defensive injuries (Casadei out, Coco doubtful). Main risk factors: Roma's UCL travel/rotation four days prior and Torino's new-manager bounce after the Fiorentina comeback win. Forecast: away 0.54, draw 0.26, home 0.20, medium confidence, no vetoes.",
-    "id": "daily-20260913T120153Z-m002",
-    "case_id": "daily-20260913T120153Z-m002",
-    "cutoff_at": "2026-09-13T12:04:23.745708+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-13T12:05:23.785118Z",
-    "case_hash": "sha256:32dc97036aae106c",
+    "contrary_case": "Elversberg 升班马开局2连胜、客场4-3逆转Gladbach士气正盛，且终结效率德甲第一；Bayern 周中欧冠消耗且后防多人(Stanisic/Brown/防线组合)仍在轮换试验，若客场慢热存在丢分（尤其平局）的可能——市场 draw 0.09 定价已部分反映",
+    "summary": "Bayern 客胜为明确首选：伤停影响极小（仅Gnabry训练落后等边缘缺阵），Kane 连续8场欧冠破门、Musiala 病愈复出即进球，场均xG 3.01 与 Elversberg 1.73 差距悬殊，天气无碍。按 missing-signals 契约刷新了轮换/首发/伤停类信号：官方首发尚未公布（开球前60分钟才确认）、周中欧冠后的轮换幅度未被最新证据完全排除，故不给 high confidence，定为 medium；排序 away > draw > home，与市场（away 0.84-0.85）一致。",
+    "id": "daily-20260912T120522Z-m008-t2-f30b3deabbb0",
+    "case_id": "daily-20260912T120522Z-m008-t2-f30b3deabbb0",
+    "cutoff_at": "2026-09-13T13:38:00+00:00",
+    "phase": "T2",
+    "created_at": "2026-09-13T13:31:31.433750Z",
+    "case_hash": "sha256:bac800d8b913357d",
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260913T120153Z-m003": {
-    "market_id": "4046416",
-    "researched_at": "2026-09-13T12:03:44.111580Z",
+  "daily-20260912T120522Z-m009-t2-734e204af946": {
+    "market_id": "4016648",
+    "researched_at": "2026-09-13T13:40:00Z",
+    "ranking": [
+      "away",
+      "home",
+      "draw"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "曼城主帅马尔科拉赛前确认尼科·奥莱利伤病已恢复可出战周日德比，多库（小腿，8月社区盾受伤）仍缺阵/极大概率缺席，预计9月20日复出——曼城后防主力回归，锋线轮换选项减少但不影响核心框架",
+        "source_url": "https://www.mancity.com/news/mens/enzo-maresca-manchester-united-v-city-team-news-update-63924715",
+        "source_name": "Manchester City FC official site",
+        "published_at": "2026-09-11T10:45:00Z",
+        "supports": "away",
+        "reliability_note": "俱乐部官方赛前发布会报道，一手信源"
+      },
+      {
+        "claim": "曼联伤病名单：德里赫特（背部手术长期缺阵）、巴莱巴（踝韧带，尚未首秀）、乌加特（十字韧带长期）、阿马德（踝）、希顿（腿筋）均缺阵；卢克·肖（大腿/抽筋保护性轮休欧战）为重大疑问但可能赶回；曼联防线缺关键组件",
+        "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-man-city-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1296598.html",
+        "source_name": "London Evening Standard",
+        "published_at": "2026-09-11T12:51:00Z",
+        "supports": "away",
+        "reliability_note": "英国主流大报，与 GIVEMESPORT、oddschecker、Yahoo 交叉一致"
+      },
+      {
+        "claim": "英超积分与状态：曼城 3 战全胜 9 分（+1.7 场均净胜球，72% 控股率），曼联 1胜1平1负 4 分（场均失 2 球、xG 失 1.43 联赛偏弱）；哈兰德 3 场 3 球状态火热",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401879278/manchester-city-manchester-united",
+        "source_name": "ESPN",
+        "published_at": "2026-09-13T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "权威赛果/统计数据站点"
+      },
+      {
+        "claim": "模型与市场定价一致偏客队：Dimers 模型曼城胜 52%、曼联 26%、平 22%；博彩货币线曼城 +115（约2.15）vs 曼联 +233（约3.33）；多家博彩（1xBet/Stake/bc.game）客胜 2.08–2.17，主胜 3.05–3.29，平局 3.75–4.00",
+        "source_url": "https://www.dimers.com/epl/news/manchester-united-vs-manchester-city-prediction-09-13-2026-ac",
+        "source_name": "Dimers / 多家博彩报价",
+        "published_at": "2026-09-13T09:42:00Z",
+        "supports": "away",
+        "reliability_note": "独立预测模型+聚合赔率，与 toffeeweb 赔率快照一致"
+      },
+      {
+        "claim": "T-2 伤停复核（刷新 T-24）：曼联肖赛前仍列为 doubt（GIVEMESPORT 引卡里克发布会'we will have to see'），曼城奥莱利 75% 可上、多库 Ruled Out；双方无新增停赛；天气无实质影响（多云 18-19°C，西风约 8mph，降雨概率低），同城德比无旅途因素",
+        "source_url": "https://www.sportsmole.co.uk/football/man-city/injury-news/injuries-and-suspensions/doku-oreilly-latest-man-city-injury-list-for-man-united-derby-showdown_604820.html",
+        "source_name": "Sports Mole (伤病专栏) + weatherapi/timeanddate 天气数据",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "专业伤病追踪站点，与 premierinjuries.com 状态条目交叉一致；天气来自气象 API 实况与预报"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "肖是否首发开赛前 ~1 小时官方阵容才确认，但其缺阵时多尔古可顶替，影响有限",
+      "missing-signals 登记表无英超曼市德比同场景条目；轮换类风险不适用（双方均无周中欧战后的主力大轮换迹象，曼城周中联赛杯已客场 2-0 且周末为常规主力框架）"
+    ],
+    "contrary_case": "Football Whispers 指出曼联近年在本项交锋主场战绩不俗且具主场优势，推荐曼联+0.25 亚洲盘与曼联/平双重机会（1.79）；Sportsgambler 同样倾向曼联受让方。若肖缺阵叠加防线伤病，主场韧性是客队全取三分的最大变数，故不给 high confidence。",
+    "summary": "曼城以三连胜状态与明显更强的攻防数据（xG 差 +1.1 vs +0.9、失球 0.67）做客老特拉福德，市场与模型一致给客队约 48–52% 胜率（赔率约 2.1x）；曼联伤兵满营（德里赫特、巴莱巴、乌加特、阿马德缺阵，肖疑问）。客胜方向明确但赔率无显著错价，counter-case 为曼联德比主场韧性，判 medium confidence，排序 away > home > draw，与市场 aligned。",
+    "id": "daily-20260912T120522Z-m009-t2-734e204af946",
+    "case_id": "daily-20260912T120522Z-m009-t2-734e204af946",
+    "cutoff_at": "2026-09-13T13:40:00+00:00",
+    "phase": "T2",
+    "created_at": "2026-09-13T13:34:26.866571Z",
+    "case_hash": "sha256:bef3980c91448519",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260912T120522Z-m010-t2-b99e8c23815d": {
+    "market_id": "4013938",
+    "researched_at": "2026-09-13T14:21:00Z",
     "ranking": [
       "home",
       "draw",
       "away"
     ],
-    "confidence": "high",
+    "confidence": "medium",
     "market_consistency": "aligned",
     "evidence": [
       {
-        "claim": "Inter have a perfect Serie A start: 3 wins from 3 (8:3 goals), including a 3-2 home win over Napoli on Sep 5, and sit 2nd in the table.",
-        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Inter_Milan_season",
-        "source_name": "Wikipedia - 2026-27 Inter Milan season",
-        "published_at": "2026-09-05T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Official league results, high reliability."
-      },
-      {
-        "claim": "Inter's underlying numbers are dominant: ~2.3 xG per game vs ~1.0 conceded (per-game figures), ~72% average possession, 23.3 shots per game.",
-        "source_url": "https://www.foxsports.com/soccer/serie-a-inter-milan-vs-udinese-sep-14-2026-game-boxscore-869418",
-        "source_name": "FOX Sports - Inter vs Udinese game preview",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Aggregate early-season team stats; small sample caveat."
-      },
-      {
-        "claim": "Udinese enter on a 1-2 home defeat to Lazio (Sep 7) and were also beaten in their away trip context recently; Serie A form D-W-L, sitting 10th with 4 points.",
-        "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
-        "source_name": "SportsMole - Inter Milan vs Udinese preview",
-        "published_at": "2026-09-07T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Official league results."
-      },
-      {
-        "claim": "Udinese have a significant injury list: Piotrowski and Solet injured in the Lazio defeat, joining long-term absentees Zaniolo, Palma, Arizala and Zanoli.",
-        "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
-        "source_name": "SportsMole - team news",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Team-news reporting close to matchday."
-      },
-      {
-        "claim": "Inter maintain strong historical home dominance in this fixture at San Siro.",
-        "source_url": "https://www.goal.com/en/news/inter-milan-udinese-serie-a-preview/blta72b492e537723cb",
-        "source_name": "Goal.com - Inter Milan vs Udinese Serie A preview",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": "Qualitative historical framing from match preview."
-      },
-      {
-        "claim": "Udinese's last away win at San Siro gives them a template: Runjaic's physical 3-4-2-1 with quick transitions previously shocked Inter on this ground, and Udinese have taken away wins this season (3-2 at Monza).",
-        "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
-        "source_name": "SportsMole / WhoScored match preview",
-        "published_at": null,
+        "claim": "那不勒斯官方比赛日名单确认中场安古伊萨因肌肉不适缺席，此外梅雷特、麦克托米奈、布翁乔尔诺、阿利森·桑托斯、若瓦内、马里亚努奇均伤缺；球队近3场各项赛事全败（含欧冠负阿森纳），意甲3轮仅3分列第12",
+        "source_url": "https://www.gazzetta.it/calcio/fantanews/12-09-2026/napoli-i-convocati-per-il-bologna-out-anguissa-per-infortunio-c-e-lang.shtml",
+        "source_name": "La Gazzetta dello Sport（官方名单报道）",
+        "published_at": "2026-09-12T18:00:00Z",
         "supports": "away",
-        "reliability_note": "Counter-evidence; single-match precedent and modest away sample."
+        "reliability_note": "意大利权威体育媒体，报道俱乐部官方发布的20人比赛名单，属一手信源转述"
       },
       {
-        "claim": "Inter come off a high-octane win over Napoli plus a grueling midweek European trip, creating potential fatigue/rotation risk ahead of a Monday fixture.",
-        "source_url": "https://www.goal.com/en/news/inter-milan-udinese-serie-a-preview/blta72b492e537723cb",
-        "source_name": "Goal.com - Inter Milan vs Udinese Serie A preview",
-        "published_at": null,
-        "supports": "draw",
-        "reliability_note": "Narrative factor; unquantified."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external research, no PIT feature pipeline inputs.",
-      "Inter played a midweek European fixture; residual fatigue/rotation risk is not fully quantifiable from public reporting.",
-      "Small early-season sample (3 league rounds); form-based estimates carry higher variance than full-season baselines."
-    ],
-    "contrary_case": "Udinese have recent precedent of winning away at San Siro under Runjaic and have already won on the road this season (3-2 at Monza). Inter face fixture congestion after a midweek European trip and a hard-fought 3-2 win over Napoli, raising rotation/fatigue risk; a physical, transition-based Udinese side missing key players could still nick a draw or upset if Inter's high line is caught on counters, as Napoli (2 goals) and Monza-era lapses showed the defense is not impenetrable.",
-    "summary": "Inter host Udinese at San Siro in Matchweek 4 with a perfect 3/3 record (8:3), dominant underlying metrics (~2.3 xG/game, ~72% possession) and strong historical home dominance in this fixture. Udinese sit 10th (W-D-L), lost at home to Lazio last round, and travel with a lengthy injury list (Piotrowski, Solet, Zaniolo, Palma, Arizala, Zanoli). Market-blind forecast: home 0.66 / draw 0.21 / away 0.13, high confidence, no vetoes. Residual risks: Inter's midweek European congestion and Udinese's counter-attacking template with prior away success at San Siro.",
-    "id": "daily-20260913T120153Z-m003",
-    "case_id": "daily-20260913T120153Z-m003",
-    "cutoff_at": "2026-09-13T12:03:44.111580+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-13T12:05:23.785118Z",
-    "case_hash": "sha256:63547b5593761b35",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "edge-sized-v2:20260913T120153Z:4046412": {
-    "market_id": "4046412",
-    "researched_at": "2026-09-13T12:03:37.106205Z",
-    "forecast_probabilities": {
-      "home": "0.6",
-      "draw": "0.24",
-      "away": "0.16"
-    },
-    "confidence": "medium",
-    "evidence": [
+        "claim": "博洛尼亚伤情严重：队长奥尔索利尼（大腿）与埃尔·阿祖齐伤缺，中锋多夫比克缺阵，仅剩皮科利一名正印中锋；主帅特德斯科红牌禁赛2场由助教塔罗齐代指挥；球队3轮仅1分列第16，仅进2球，客场两连败",
+        "source_url": "https://sport.virgilio.it/napoli-bologna-probabili-formazioni-indisponibili-arbitro-statistiche-971386",
+        "source_name": "Virgilio Sport（意大利本土体育）",
+        "published_at": "2026-09-12T20:00:00Z",
+        "supports": "home",
+        "reliability_note": "意大利本土主流体育媒体，汇总伤停/禁赛/数据，独立于博彩站点"
+      },
       {
-        "claim": "Como are 4th in Serie A with 7 points from 3 games (2W 1D 0L, 7:3), unbeaten in nine matches dating back to last season, including a 4-1 away win at Genoa with an Assane Diao brace",
-        "source_url": "https://www.sportsmole.co.uk/football/como/preview/como-vs-parma-prediction-team-news-lineups_604948.html",
+        "claim": "双方预计首发：那不勒斯4-3-3（米林科维奇-萨维奇门将；德布劳内、洛博特卡、吉尔莫中场；波利塔诺、霍伊伦、朗前锋），德布劳内压过维加拉首发；博洛尼亚4-2-3-1（斯科鲁普斯基；霍尔姆/赫格姆/泰亚特/米兰达；弗格森、波贝加；贝纳德斯基、奥德加德、坎比亚吉；皮科利）",
+        "source_url": "https://sport.sky.it/calcio/serie-a/2026/09/12/napoli-bologna-probabili-formazioni-4-giornata",
+        "source_name": "Sky Sport Italia",
+        "published_at": "2026-09-12T16:00:00Z",
+        "supports": "home",
+        "reliability_note": "意大利权威体育电视台，赛前阵容报道可靠性高；德布劳内坐镇中场使残阵那不勒斯仍有创造优势"
+      },
+      {
+        "claim": "数据模型综合评估：那不勒斯胜率约51%，平局24%，博洛尼亚胜25%；最可能比分1-0或2-1主胜；博彩赔率主胜约1.73-1.95（温和热门）",
+        "source_url": "https://www.sportsmole.co.uk/football/serie-a/napoli-vs-bologna_game_257924.html",
         "source_name": "Sports Mole",
+        "published_at": "2026-09-12T12:00:00Z",
+        "supports": "home",
+        "reliability_note": "独立数据统计站点，提供概率模型与市场赔率对照，作为聚合佐证而非单一依据"
+      },
+      {
+        "claim": "历史交锋：那不勒斯主场对博洛尼亚近15次交锋13次总进球超2.5，且37次交锋取得20胜；但上赛季末博洛尼亚曾在马拉多纳球场3-2击败那不勒斯",
+        "source_url": "https://www.oddschecker.com/tips/football/italian-serie-a/20260913-napoli-vs-bologna-predictions-bet-builder-tips-lineups-odds",
+        "source_name": "Oddschecker",
         "published_at": "2026-09-12T00:00:00Z",
         "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "Como beat RB Leipzig in the Champions League and have won their last two matches 4-1, showing strong attacking form and squad depth",
-        "source_url": "https://www.sportsmole.co.uk/football/como/preview/como-vs-parma-prediction-team-news-lineups_604948.html",
-        "source_name": "Sports Mole",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "Parma sit 17th with only 1 point from 3 Serie A games (0W 1D 2L), scoreless in three consecutive outings",
-        "source_url": "https://www.toffeeweb.com/como-vs-parma-predictions-picks-odds-14-09-2026",
-        "source_name": "Toffeeweb",
-        "published_at": "2026-09-12T19:57:00Z",
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "Season stats show a large gap: Como 2.3 goals/game and 1.7 xG/game vs Parma 0.3 goals/game and 0.5 xG/game; Como average 66% possession vs Parma 49%",
-        "source_url": "https://www.foxsports.com/soccer/serie-a-como-1907-vs-parma-sep-14-2026-game-boxscore-869416",
-        "source_name": "FOX Sports",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "Como are unbeaten in five head-to-head meetings with Parma (last 4: 2 Como wins, 2 draws, 0 Parma wins), all low-scoring (under 2.5, avg 1 total goal)",
-        "source_url": "https://www.toffeeweb.com/como-vs-parma-predictions-picks-odds-14-09-2026",
-        "source_name": "Toffeeweb",
-        "published_at": "2026-09-12T19:57:00Z",
-        "supports": "draw",
-        "reliability_note": null
-      },
-      {
-        "claim": "Parma's only recent positive result was a 1-1 home draw vs Monza; they have lost to Cremonese, Juventus and Cagliari, conceding first in each defeat",
-        "source_url": "https://www.foxsports.com/soccer/serie-a-como-1907-vs-parma-sep-14-2026-game-boxscore-869416",
-        "source_name": "FOX Sports",
-        "published_at": null,
-        "supports": "home",
-        "reliability_note": null
+        "reliability_note": "赔率聚合与历史数据统计，用于交叉验证主队历史优势与反例"
       }
     ],
     "veto_reasons": [],
     "limitations": [
-      "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external public research, no internal PIT feature pipeline",
-      "No access to final confirmed lineups or late injury news at research time",
-      "Como playing mid-European schedule (UCL fixture Thursday) — rotation/fatigue risk not fully quantifiable"
+      "那不勒斯伤病名单极长（7人缺阵）且三连败状态低迷，主场优势可能被削弱，故仅给中等置信",
+      "官方首发需开赛前约1小时才公布，德布劳内/维加拉与朗/内雷斯仍是55-45级别的竞争"
     ],
-    "contrary_case": "Como face fixture congestion after a midweek Champions League match, and heavy favourites coming off emotional European nights frequently underperform domestically; Parma's last outing (1-1 vs Monza) ended their losing streak and their defence has kept scoring concessions modest (1.2 avg conceded) despite poor results. Historical H2H meetings have been tight, low-scoring affairs (2 of last 4 were draws, none over 2.5 goals), so a draw or narrow away result is a plausible upset path if Como rotate heavily or suffer a European hangover.",
-    "summary": "Como host Parma in Serie A GW4 as strong on-pitch favourites: unbeaten in nine, 4th with 7 points, elite underlying numbers (1.7 xG/game, 66% possession) and fresh from a 4-1 win at Genoa plus a UCL victory over RB Leipzig. Parma are 17th with 1 point, scoreless in three straight, generating only 0.5 xG/game. Market-blind forecast: home 0.60, draw 0.24, away 0.16, medium confidence (held below high due to Como's European fixture congestion and historically tight H2H scoring patterns). No veto reasons.",
-    "id": "edge-sized-v2:20260913T120153Z:4046412",
-    "case_id": "edge-sized-v2:20260913T120153Z:4046412",
-    "cutoff_at": "2026-09-13T12:03:37.106205+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-13T12:05:23.785118Z",
-    "case_hash": "sha256:2b6113543985d67d",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "edge-sized-v2:20260913T120153Z:4053133": {
-    "market_id": "4053133",
-    "researched_at": "2026-09-13T12:04:30.720127Z",
-    "forecast_probabilities": {
-      "home": "0.33",
-      "draw": "0.28",
-      "away": "0.39"
-    },
-    "confidence": "medium",
-    "evidence": [
-      {
-        "claim": "Villarreal are winless in La Liga 2026-27 (0W-2D-2L, 2 points, 17th) under new manager Iñigo Pérez, including a 2-3 home loss to Deportivo La Coruña on Sep 5.",
-        "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-betis-prediction-team-news-lineups_605040.html",
-        "source_name": "Sports Mole match preview",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Cross-confirmed by feature snapshot recent_form (2026-27 legs: L, L, D, D) and multiple preview sources."
-      },
-      {
-        "claim": "Real Betis sit 5th with 3W-0D-1L (9 points), including a 1-0 home win over Real Madrid on Sep 4 and a 3-2 away Champions League win at Lille.",
-        "source_url": "https://www.mightytips.com/football-predictions/villarreal-vs-betis-prediction-14-09-2026",
-        "source_name": "MightyTips La Liga preview",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Feature snapshot shows Betis 2026-27 form W/L/W/W; UCL result confirmed by preview sources."
-      },
-      {
-        "claim": "Villarreal are likely to be without defender Juan Foyth (missed last two matches through injury) and Carlos Romero, weakening the home defense.",
-        "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-betis-prediction-team-news-lineups_605040.html",
-        "source_name": "Sports Mole team news",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Press report; feature snapshot injuries field is null (no structured observation at decision time)."
-      },
-      {
-        "claim": "Head-to-head: Betis won the most recent meeting 2-0 (Jan 2026), but Villarreal hold 3 wins in the last five La Liga encounters; Villarreal manager Iñigo Pérez is unbeaten in five managerial meetings vs Betis (W1 D4).",
-        "source_url": "https://www.goal.com/en-us/news/villarreal-real-betis-tickets/bltaf969180af289953",
-        "source_name": "Goal.com fixture preview",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "H2H from Goal.com; manager record from Sports Mole."
-      },
-      {
-        "claim": "Computed Elo ratings at decision time are nearly equal: Villarreal 1618.2 vs Betis 1609.7, implying no meaningful underlying team-strength edge for the hosts.",
-        "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/research/.staging/m005.json#input_ref",
-        "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
-        "published_at": "2026-09-13T03:24:18Z",
-        "supports": null,
-        "reliability_note": "Point-in-time computed-elo from feature snapshot (observed_at 2026-09-13T03:24:18Z)."
-      },
-      {
-        "claim": "Betis have a modest recent away record in this fixture context (won two of their last three visits to the Cerámica) but also lost 2-5 at Levante on Aug 29, showing away volatility.",
-        "source_url": "https://footballwhispers.com/blog/villarreal-vs-real-betis-prediction-14-09-2026",
-        "source_name": "FootballWhispers preview",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Levante loss confirmed in feature snapshot (fx-esp-1-2026-27-levante-vs-betis-league, L 2-5)."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "No lineup or injury-count observation was visible at decision time; injury impact assessed only from qualitative press reports (Foyth, Romero out for Villarreal).",
-      "Feature snapshot recent_form spans last season's final matches, which dilutes current-season signal; current-season table position (Villarreal 17th, Betis 5th) was weighted more heavily.",
-      "Elo ratings are nearly equal (1618 vs 1610), so team-strength signal is weak; forecast leans on form asymmetry and squad news rather than a strong rating edge.",
-      "Betis played a midweek Champions League away match (Lille, Sep 9-10), introducing fatigue/rotation uncertainty not captured in the probabilities."
-    ],
-    "contrary_case": "Villarreal's underlying quality may be better than results suggest: Elo is essentially equal (1618 vs 1610), they scored 2+ goals in three of four league matches this season, manager Iñigo Pérez is personally unbeaten in five meetings with Betis, and they hold a positive recent H2H at the Cerámica. Betis are also coming off a midweek UCL away trip (fatigue/rotation risk) and were blown out 2-5 at Levante in their most recent away league match, so an away-lean forecast could easily flip to a home win or draw if Villarreal's finishing regresses upward at home.",
-    "summary": "Market-blind T-24 assessment for Villarreal vs Real Betis (La Liga GW5, Sep 14). Villarreal are winless (0W-2D-2L, 17th) with key defensive absences (Foyth, Romero), while Betis arrive in strong form (3W-1L, 5th, beat Real Madrid, won at Lille in UCL) though with midweek fatigue and away volatility (2-5 at Levante). Elo is nearly equal and H2H/manager history mildly favors the hosts. Weighing current form asymmetry most heavily: home 0.33 / draw 0.28 / away 0.39, medium confidence, no veto. All published_at timestamps are best-effort UTC approximations of when the evidence was observable before decision time; no market prices were consulted.",
-    "id": "edge-sized-v2:20260913T120153Z:4053133",
-    "case_id": "edge-sized-v2:20260913T120153Z:4053133",
-    "cutoff_at": "2026-09-13T12:04:30.720127+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-13T12:05:23.785118Z",
-    "case_hash": "sha256:67c1d0cf940b7c31",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260912T120522Z-m006-t2-29851c355336": {
-    "market_id": "4019532",
-    "researched_at": "2026-09-13T12:24:00Z",
-    "ranking": [
-      "away",
-      "draw",
-      "home"
-    ],
-    "confidence": "high",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "巴塞罗那 2026-27 赛季西甲 4 战全胜积 12 分领跑，进 17 球仅失 2 球，周中欧冠 5-1 大胜费耶诺德，上轮联赛客场 5-0 瓦伦西亚（同城客场，作客巴伦西亚市无旅行/气候适应劣势）",
-        "source_url": "https://www.sportytrader.com/us/picks/levante-barcelona-372328",
-        "source_name": "SportyTrader（赛程/近况数据面板）",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "独立数据统计站点，近 6 场逐场比分与联赛积分可交叉验证（Elche 0-5、Athletic 2-0、Rayo 5-2、Valencia 0-5、Feyenoord 5-1）"
-      },
-      {
-        "claim": "巴塞罗那确认仅有两员长期伤兵：Frenkie de Jong（膝内侧韧带断裂，预计 2026 年 11 月回归）与 Roony Bardghji（十字韧带断裂，2027 年 5 月）；本场无停赛球员，Eric García 伤愈（面部护具）回归大名单，核心 Lamine Yamal、Raphinha、Pedri、Rodri 均可出战",
-        "source_url": "https://www.si.com/es-us/futbol/lesionados-y-sancionados-del-barcelona-para-enfrentarse-al-levante",
-        "source_name": "Sports Illustrated（SI.com 西语版，伤停名单专稿）",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "主流体育媒体伤停专文，与 Barca Universal（Yahoo 转载）确认大名单互相印证"
-      },
-      {
-        "claim": "莱万特前 4 轮 1 胜 2 平 1 负积 5 分列第 11，上轮客场 0-0 平马拉加（控球率仅 37%、3 次射正）；本场仅有的减员为 Etta Eyong（右腿肌肉伤）与 Álex Primo，整体阵容接近完整但实力差距悬殊",
-        "source_url": "https://www.mundodeportivo.com/us/apuestas-latam/ec/pronosticos/levante-vs-barcelona-pronostico-cuotas-y-alineaciones-probables-laliga",
-        "source_name": "Mundo Deportivo（西班牙主流体育报，赛前预览）",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "西班牙本地权威体育媒体，西语一手预览（发布于 2026-09-12，含双方近况、伤停与可能首发），与 comuniate Fantasy 伤停面板一致"
-      },
-      {
-        "claim": "主流博彩公司对巴塞罗那客场胜的定价约 1.17-1.18（隐含概率约 85%），与 Polymarket away 0.83/0.84 报价一致；近 5 次同城 H2H 巴萨全胜且该球场近 5 次交锋双方均有进球",
-        "source_url": "https://footballwhispers.com/blog/levante-vs-barcelona-prediction-13-09-2026",
-        "source_name": "Football Whispers（独立预测/赔率聚合）",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "独立赔率聚合与预测站点，仅作市场一致性佐证（单一预测站不构成中等以上置信的充分条件，此处仅交叉验证赔率）"
-      },
-      {
-        "claim": "瓦伦西亚市比赛日（9 月 13 日）天气晴朗约 28°C、降雨概率 0%、风速约 10-18 km/h，无影响比赛的极端天气因素",
-        "source_url": "https://www.timeanddate.com/weather/spain/valencia/ext",
-        "source_name": "timeanddate.com（瓦伦西亚 14 天预报）",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "气象预报数据站，与 visitvalencia 官方旅游站当日预报（29°C、0% 降雨概率）一致；无实质影响"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "部分西班牙媒体页面未展示精确到小时的发布时间戳，published_at 按其标注的发布日期（2026-09-12/13）取当日 00:00Z，均为开球前公开的赛前内容",
-      "官方首发名单通常在开球前约 60 分钟公布，本研究基于多家一致的可能首发（comuniate/AS/365Scores/Mundo Deportivo），无首发冲突信号"
-    ],
-    "contrary_case": "莱万特本赛季主场曾 5-2 大胜贝蒂斯，具备主场反击得分能力；该球场近 5 次对阵巴萨双方均有进球（BTTS），且巴萨刚经历欧冠一周双赛、Flick 存在轮换多名主力的动机——若巴萨大幅轮换且莱万特抓住定位球/反击机会，平局或冷门并非零概率（市场定价 home+draw 合计约 16%）。",
-    "summary": "T-2 复核完成：巴塞罗那联赛 4 连胜领跑（进 17 失 2）、伤停仅剩长期病号 de Jong/Bardghji 且无停赛，核心阵容齐整，周中欧冠与上轮联赛均为大胜、士气与状态碾压；莱万特第 11 位、上轮 0-0 平马拉加进攻乏力，仅有 Etta Eyong/Álex Primo 两处减员但实力差距悬殊。天气晴好无影响。missing-signals 登记表无 LaLiga/国内联赛场景命中条目（现有条目均为 UEL 欧战场景），无注入必查项。市场（away 0.83-0.84）与赔率（1.17-1.18）一致。排序 away > draw > home，置信 high。",
-    "id": "daily-20260912T120522Z-m006-t2-29851c355336",
-    "case_id": "daily-20260912T120522Z-m006-t2-29851c355336",
-    "cutoff_at": "2026-09-13T12:24:00+00:00",
+    "contrary_case": "那不勒斯正处危机：意甲两连败+欧冠负阿森纳共三连败，中场核心安古伊萨临阵加入伤员名单，主力门将梅雷特与中卫布翁乔尔诺等7人缺阵；而博洛尼亚上赛季末刚在马拉多纳3-2取胜，且本赛季高控球率（59.3%）与传球精度（91.3%）显示其组织能力不差——若那不勒斯残阵心态再崩，客队爆冷或拿分空间真实存在",
+    "summary": "双方均残阵且状态低迷，但博洛尼亚进攻端伤害更大（奥尔索利尼+多夫比克缺阵、主帅禁赛、客场0分），那不勒斯虽有7人伤缺仍保有德布劳内领衔的中场质量与主场历史优势，市场温和热门与数据模型（51%）一致。判定主胜为首选，中等置信。",
+    "id": "daily-20260912T120522Z-m010-t2-b99e8c23815d",
+    "case_id": "daily-20260912T120522Z-m010-t2-b99e8c23815d",
+    "cutoff_at": "2026-09-13T14:21:00+00:00",
     "phase": "T2",
-    "created_at": "2026-09-13T12:16:06.852310Z",
-    "case_hash": "sha256:ff1f37c39e968f9a",
+    "created_at": "2026-09-13T14:03:07.828855Z",
+    "case_hash": "sha256:98818270dcdea9ad",
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260912T120522Z-m007-t2-d1f34db6b66e": {
-    "market_id": "4016640",
-    "researched_at": "2026-09-13T13:25:00Z",
+  "daily-20260912T120522Z-m013-t2-56888df05433": {
+    "market_id": "4046404",
+    "researched_at": "2026-09-13T16:55:00Z",
     "ranking": [
       "away",
       "draw",
@@ -394,68 +224,198 @@
     "market_consistency": "aligned",
     "evidence": [
       {
-        "claim": "Lens arrive en large favori (coté ~1.71 / ~60%) malgré une infirmerie chargée : Titraoui (ischios), Nawrocki (LCA, fin de saison), Baidoo (cuisse), Chavez (cuisse) blessés, Sagnan suspendu, Abdulhamid/Udol/Kadile incertains ; l'effectif est décimé trois jours après le déplacement en Ligue des Champions à Prague (victoire 2-3 à Slavia avec deux buts dans le temps additionnel malgré une infériorité numérique)",
-        "source_url": "https://www.eurosport.fr/paris-sportifs/pronostics/le-mans-lens-pronostics-conseils-et-cotes-ligue-1",
-        "source_name": "Eurosport France (pronostics Ligue 1)",
-        "published_at": "2026-09-13T00:00:00Z",
+        "claim": "尤文图斯本赛季联赛不败（7分/3场，第5位），上轮1-1平米兰；斯帕莱蒂确认客场仍以胜利为目标，Koopmeiners 搭档 Douglas Luiz 组成应急中场，Nico Gonzalez 支援 Kolo Muani 锋线",
+        "source_url": "https://sport.sky.it/calcio/serie-a/2026/09/12/sassuolo-juventus-probabili-formazioni-4-giornata",
+        "source_name": "Sky Sport Italia",
+        "published_at": "2026-09-12T16:00:00Z",
         "supports": "away",
-        "reliability_note": "Grand média sportif français, aperçu publié avant le coup d'envoi (horodatage exact non affiché, page du 13/09) ; détails de blessures/suspensions cohérents avec plusieurs autres sources"
+        "reliability_note": "意大利主要体育媒体，赛前面板与阵容权威性高"
       },
       {
-        "claim": "Compositions probables : Le Mans quasi au complet (retour de Sidibé, suspension purgée ; Kocik et Colas incertains en reprise, Hatfout dans les buts) ; Lens 3-4-2-1 avec Thauvin (3 buts en L1, meilleur Lensois) derrière Ivanovic et Sima, Todibo intégré au groupe pour la première fois en L1",
-        "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-le-mans-lens-dimanche-a-17h15-1481501.shtm",
-        "source_name": "Sport.fr",
-        "published_at": "2026-09-13T00:00:00Z",
+        "claim": "尤文伤病紧急状态确认：Cambiaso 未能进入官方名单，缺席总数达 8 人（Yildiz 跖骨骨折、Thuram、Locatelli、Boga、Cabal、Ekhator、McKennie、Cambiaso），Sarr 首次入选，另征召 3 名 Next Gen 年轻球员补充替补席",
+        "source_url": "https://www.spazioj.it/2026/09/13/sassuolo-juventus-emergenza-infortuni-cambiaso-out-convocati-tre-giovani-della-next-gen",
+        "source_name": "SpazioJ (Nuovevoci)",
+        "published_at": "2026-09-13T11:00:00Z",
+        "supports": "draw",
+        "reliability_note": "尤文专门跟队媒体，比赛日 13:00（当地）更新官方名单，时效性最强"
+      },
+      {
+        "claim": "萨索洛方面 Volpato 右腿屈肌中度拉伤缺席约 4 周，Bakola 伤疑/刚恢复竞争中场位置，Berardi 确定首发；萨索洛 4 轮 4 分列第 11，上轮 2-2 平博洛尼亚",
+        "source_url": "https://www.gazzetta.it/calcio/prob_form/sassuolo-juventus/2638159",
+        "source_name": "La Gazzetta dello Sport",
+        "published_at": "2026-09-09T10:39:00Z",
         "supports": "away",
-        "reliability_note": "Média sportif français, article de compos probables du jour du match ; confirme aussi la victoire 2-3 à Prague jeudi"
+        "reliability_note": "意大利权威体育日报 probabili formazioni 官方面板"
       },
       {
-        "claim": "Classement Ligue 1 après 3 journées : Lens 11e (1V-0N-2D, 3 pts, beaten 2-1 puis 0-1 par Lorient à domicile), Le Mans 15e (0V-2N-1D, 2 pts) ; stats ESPN : xG moyen Lens 2.78 contre 2.05 concédés, Le Mans 1.65/2.05 — l'avantage statistique est lensois, mais la forme domestique lensoise est fraîchement refroidie",
-        "source_url": "https://www.espn.com/soccer/match/_/gameId/401876463",
-        "source_name": "ESPN",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Source statistique indépendante fiable ; données officielles de classement et xG agrégées"
-      },
-      {
-        "claim": "Ouest-France (presse locale, Maine Libre) : Kocik, blessé puis absent à Nice, pourrait faire son retour dans les buts manceaux (décision après l'entraînement de samedi) ; première titularisation attendue pour Yohou, Bamba à droite ; match à guichets fermés au stade Marie-Marvingt — facteur domicile notable",
-        "source_url": "https://www.ouest-france.fr/sport/football/le-mans-fc/le-mans-fc-rc-lens-premiere-titularisation-pour-yohou-bamba-attendu-a-droite-les-compositions-probables-aab70570-aec2-11f1-b773-22a20d9d91fa",
-        "source_name": "Ouest-France / Le Maine Libre",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Presse régionale de référence au Mans (source locale primaire) ; article du jour du match derrière paywall, titre et chapô lisibles"
-      },
-      {
-        "claim": "Le Mans a marqué dans chacun de ses matchs de L1 cette saison (2-2 vs Brest, 3-2 à Rennes, 1-1 à Nice) et reste sur deux nuls consécutifs ; Lens affiche un bilan L1 en demi-teinte (1V-2D) malgré sa dynamique toutes compétitions",
-        "source_url": "https://www.ruedesjoueurs.com/pronostic/le-mans-lens-5802931.html",
-        "source_name": "RueDesJoueurs (agrégateur pronostics)",
+        "claim": "两队上次交锋 1-1 战平；萨索洛近 3 次主场对尤文赢下 2 场（Opta 统计），主场对尤文历史劣势明显改善；尤文近 13 次对阵萨索洛取得 7 胜 3 平 3 负",
+        "source_url": "https://sports.yahoo.com/articles/preview-sassuolo-vs-juventus-team-190200170.html",
+        "source_name": "Yahoo Sports / Playmakerstats",
         "published_at": "2026-09-13T00:00:00Z",
         "supports": "draw",
-        "reliability_note": "Site de pronostics utilisé uniquement comme indication convergente, corroboré par les résultats officiels listés par ESPN"
+        "reliability_note": "独立数据统计商（Opta 数据引述），第三方交叉验证"
       },
       {
-        "claim": "Météo au Mans dimanche 13/09 au coup d'envoi (17h15 locales) : temps ensoleillé à voile de nuages élevés, ~29°C l'après-midi (au-dessus des normes), vent faible — pas d'effet matériel sur le jeu ; seule légère contrainte : chaleur inhabituelle pour fin de match",
-        "source_url": "https://meteofrance.com/previsions-meteo-france/le-mans/72000",
-        "source_name": "Météo-France",
-        "published_at": "2026-09-11T15:00:00Z",
+        "claim": "DAZN 官方伤停名单确认尤文缺阵：Yildiz、Thuram、Cabal、Ekhator、Locatelli、Boga，Cambiaso 亦无缘名单；萨索洛仅 Volpato（肌肉）与 Bakola（伤疑）缺阵，无停赛",
+        "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+        "source_name": "DAZN Italia",
+        "published_at": "2026-09-13T00:00:00Z",
         "supports": "away",
-        "reliability_note": "Source météo officielle française ; prévision stable sans pluie ni vent significatif au créneau du match"
+        "reliability_note": "联赛转播官方平台伤停汇总，与天空台与SpazioJ交叉一致"
+      },
+      {
+        "claim": "雷焦艾米利亚比赛日天气：夜间晴到少云约 19-22°C、微风、无降水（MeteoAM/3B Meteo 预报），对比赛无实质影响；萨索洛坐镇主场无旅行因素，尤文为短途客场",
+        "source_url": "https://www.meteoam.it/it/meteo-citta/reggio-nell-emilia",
+        "source_name": "Meteo AM (意大利空军气象局)",
+        "published_at": "2026-09-13T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "意大利官方气象机构，天气预报数据"
       }
     ],
     "veto_reasons": [],
     "limitations": [
-      "Compositions officielles publiées ~1h avant le coup d'envoi, non encore disponibles au moment de la recherche ; compos probables issues de 3 sources convergentes",
-      "Statut exact de Kocik (gardien) et Colas côté Le Mans, et d'Abdulhamid/Udol/Kadile côté Lens, à confirmer d'ici l'officialisation des feuilles de match",
-      "Le score final du match de Ligue des Champions de Lens à Prague (jeudi) est rapporté comme 2-3 par Sport.fr/Eurosport mais joué à 10 ; fatigue de retour de déplacement européen difficile à quantifier"
+      "开球前约 2 小时完成研究，官方首发尚未公布（约开球前 1 小时发布），Sassuolo 锋线 Bowie/Esposito 与中场 Thorstvedt/Lipani/Bakola 仍有轮换不确定性",
+      "尤文 8 人缺阵的应急阵容（含 3 名 Next Gen 替补）实际战力难以精确量化，市场可能尚未完全定价 Cambiaso 当日出局",
+      "部分来源 published_at 仅有日期粒度，已按页面标注时间取最早可信时刻"
     ],
-    "contrary_case": "Lens joue 3 jours après un déplacement européen à Prague disputé en infériorité numérique, avec une défense décimée (Nawrocki out saison, Sagnan suspendu, Baidoo/Chavez/Titraoui blessés) et une forme L1 refroidie (1V-2D, 0-1 à domicile contre Lorient) ; en face, Le Mans n'a encore jamais perdu à domicile nettement (2-2 Brest), marque dans chaque match et jouera à guichets fermés — le scénario nul (coté ~22-23%) est nettement sous-évalué par notre rangement si la fraîcheur physique lensoise pèche en fin de match",
-    "summary": "Lens favori mérité à l'extérieur (~59-60% marché, aligné) : profondeur offensive supérieure (Thauvin, Ivanovic, Sima), avantage xG net, Todibo renforce la charnière. Mais absentéisme défensif lourd + fatigue post-Ligue des Champions + domicile manceau à guichets fermés et qui marque toujours rendent le nul très vivant ; confiance moyenne seulement, ranking away > draw > home conforme au marché.",
-    "id": "daily-20260912T120522Z-m007-t2-d1f34db6b66e",
-    "case_id": "daily-20260912T120522Z-m007-t2-d1f34db6b66e",
-    "cutoff_at": "2026-09-13T13:25:00+00:00",
+    "contrary_case": "尤文客场伤病危机达 8 人（含整套轮换深度），被迫以 Douglas Luiz-Koopmeiners 应急双后腰并征召青年队球员；萨索洛近 3 个主场对尤文 2 胜、上次交锋 1-1 平局，Berardi/Laurienté 反击威胁明确——平局乃至主队爆冷概率高于一般强弱对阵，市场 away 0.58 并未留足安全边际",
+    "summary": "尤文整体质量与不败状态仍优于萨索洛（away 第一、draw 第二、home 第三，与市场 0.58/0.24/0.17 排序一致），但比赛日确认的 8 人缺阵（Cambiaso 当日出局）+ 萨索洛近 3 主场 2 胜尤文的对位记录构成实质性不确定性，不足以支持 high confidence，判 medium confidence、market aligned",
+    "id": "daily-20260912T120522Z-m013-t2-56888df05433",
+    "case_id": "daily-20260912T120522Z-m013-t2-56888df05433",
+    "cutoff_at": "2026-09-13T16:55:00+00:00",
     "phase": "T2",
-    "created_at": "2026-09-13T13:16:43.251866Z",
-    "case_hash": "sha256:c56146d5ed1295c1",
+    "created_at": "2026-09-13T16:46:15.428729Z",
+    "case_hash": "sha256:5eaaa02e24e6d795",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260912T120522Z-m012-t2-cfe4e0c61f4f": {
+    "market_id": "4016659",
+    "researched_at": "2026-09-13T16:52:00Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "PSG 周中欧冠 6-1 大胜 Slovan Bratislava（Ferran Torres 帽子戏法、Dembélé 梅开二度），且 Kvaratskhelia、João Neves、Marquinhos、Doué 等核心轮休替补待命，本战预计满血回归首发",
+        "source_url": "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-psg-prediction-team-news-lineups_604909.html",
+        "source_name": "Sports Mole",
+        "published_at": "2026-09-11T12:00:00Z",
+        "supports": "away",
+        "reliability_note": "英国老牌赛前面板媒体，战绩细节与轮换信息具体一致，与 CulturePSG 交叉印证"
+      },
+      {
+        "claim": "PSG 左后卫 Nuno Mendes 结束国内 3 场停赛复出；Luis Enrique 拥有轮换后体能充足的核心阵容",
+        "source_url": "https://sports.yahoo.com/articles/brest-vs-psg-match-preview-070000710.html",
+        "source_name": "Yahoo Sports (Football Faithful)",
+        "published_at": "2026-09-13T07:00:00Z",
+        "supports": "away",
+        "reliability_note": "聚合权威平台转载 Football Faithful 赛前预览，停赛复出为可验证事实"
+      },
+      {
+        "claim": "Brest 赛前确定缺阵 4 人：队长中卫 Chardonnet（小腿伤）、Diambou（重伤撞）、Cagnon（肩伤）、Edjouma；Longoni 存疑；无停赛",
+        "source_url": "https://www.culturepsg.com/news/match/deja-4-absents-pour-brest-psg-probablement-beaucoup-plus/60725",
+        "source_name": "CulturePSG",
+        "published_at": "2026-09-11T12:33:00Z",
+        "supports": "away",
+        "reliability_note": "PSG 专注本地法语跟队媒体，J-2 伤停清单与 Yahoo/OnzeMondial 相互印证"
+      },
+      {
+        "claim": "双方预测首发：Brest 4-2-3-1（Selvik 门将，Ajorque 单箭头）；PSG 4-3-3（Safonov 门将，Hakimi/Marquinhos/Mendes 后防，Kvara/Dembélé 进攻线），PSG 阵容深度显著占优",
+        "source_url": "https://www.onzemondial.com/ligue-1/brest-psg-les-compositions-probables-999372",
+        "source_name": "Onze Mondial",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "法国主流足球媒体的 composition probable 栏目，本土语言源"
+      },
+      {
+        "claim": "历史交锋：Luis Enrique 9 次对阵 Brest 取得 8 胜 1 平，上次交手 PSG 1-0 小胜；市场 away 报价 0.78/0.79，draw 0.13，home 0.06",
+        "source_url": "https://onefootball.com/en/news/preview-brest-vs-psg-team-news-lineups-predictions-ligue-1-1309-43443156",
+        "source_name": "OneFootball",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "聚合平台赛前数据面板，交锋记录与市场报价可独立复核"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "官方首发于开赛前 1 小时才公布（psg.fr），当前基于 composition probable；PSG 阵容深度下轮换幅度存在不确定性，但不改变强弱差量级",
+      "未找到独立天气报道；九月中布雷斯特滨海球场无极端天气预报迹象，视为非实质因素",
+      "missing-signals 登记表现无 Ligue 1/Brest-PSG 同场景的有效未查条目（现有未查条目均为 UEL 场景），无强制必查项注入"
+    ],
+    "contrary_case": "PSG 本赛季国内联赛开局低迷：3 轮仅 2 分列积分榜第 13，且周中踢了欧冠（虽大幅轮换）存在旅途/体能与周日档轮换动机；Brest 3 轮 5 分状态不差、主场 Francis-Le Blé 作战，上次交手 PSG 仅 1-0 小胜——若 PSG 国内慢热延续，平局（市场 0.13）是主要风险，home（0.06）基本无支撑。",
+    "summary": "T-2 复核确认强弱差与市场定价一致：PSG 周中欧冠 6-1 大胜且核心轮休、Nuno Mendes 停赛复出；Brest 缺队长 Chardonnet 等 4 人。排名 away > draw > home，与市场一致。国内慢热+欧冠轮换动机是平局尾部风险，confidence 定为 medium（不给 high：PSG 联赛 3 轮 2 分的状态背离未被最新国内证据完全覆盖）。",
+    "id": "daily-20260912T120522Z-m012-t2-cfe4e0c61f4f",
+    "case_id": "daily-20260912T120522Z-m012-t2-cfe4e0c61f4f",
+    "cutoff_at": "2026-09-13T16:52:00+00:00",
+    "phase": "T2",
+    "created_at": "2026-09-13T16:48:12.903568Z",
+    "case_hash": "sha256:6b8ada400611ef0c",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260912T120522Z-m014-t2-26e327ca0115": {
+    "market_id": "4019540",
+    "researched_at": "2026-09-13T17:15:00Z",
+    "ranking": [
+      "away",
+      "home",
+      "draw"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Real Sociedad 后防严重减员：中卫 Jon Martín 上轮对 Elche 染红停赛，Odriozola 膝伤（ACL，预计10月复出）缺阵，Pablo Marín 伤缺；AS.com 披露常规主力中卫 Zubeldia（肌肉不适）意外未进大名单，Matarazzo 被迫排出全新中卫组合（Sarr 搭档 Pacheco/Beitia）",
+        "source_url": "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-el-atletico-de-madrid-en-laliga-ea-sports-f202609-n",
+        "source_name": "Diario AS (Marta Gonzalot, Gipuzkoa 跟队记者)",
+        "published_at": "2026-09-13T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "西班牙主流体育大报、Real Sociedad 跟队记者，赛前公布大名单后报道，属 T-2 晚期信号（Zubeldia 缺席名单为 T-24 后新增）"
+      },
+      {
+        "claim": "Atlético 近两场连败且防守松动（联赛 0-3 负 Athletic、欧冠 1-2 负 Liverpool，两场丢 5 球），但两回合对 RS 保持正式比赛 11 场不败；本场 Sørloth 肌肉伤缺阵/成疑（未随队赴利物浦），Pablo Barrios 因欧冠中右腿肌筋膜伤确认缺席数场，Julián Álvarez 健康且预计首发",
+        "source_url": "https://sports.yahoo.com/articles/real-sociedad-vs-atletico-madrid-055500337.html",
+        "source_name": "Yahoo Sports (The Football Faithful 联合)",
+        "published_at": "2026-09-13T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "聚合多家可靠来源的赛前预览，伤病细节（Barrios myofascial injury、Sørloth 疑）与 Mundo Deportivo / SI 等独立来源交叉一致"
+      },
+      {
+        "claim": "两队同积 7 分（RS 第9、Atlético 第7），博彩市场仍将 Atlético 定为小幅客场热门；Polymarket 定价 away 0.445 / home 0.285 / draw 0.265（2026-09-13T17:00Z），与研究排序一致",
+        "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/20260913-real-sociedad-vs-atletico-madrid-lineups-prediction-betting-picks-odds",
+        "source_name": "Oddschecker + Polymarket gamma-api 实时盘口",
+        "published_at": "2026-09-13T16:00:00Z",
+        "supports": "away",
+        "reliability_note": "赔率聚合器与 Polymarket 官方 API 双源；仅作市场一致性佐证，非独立赛果证据"
+      },
+      {
+        "claim": "Real Sociedad 状态回升：开局两连败后近三轮不败（胜 Espanyol、平 Celta、胜 Elche），Oyarzabal 世界杯夺冠后恢复满状态，Anoeta 主场氛围强势；Atlético 主帅 Simeone 公开承认后防急需整改",
+        "source_url": "https://www.lines.com/prediction-markets/sports/soccer/lal-rso-mad-2026-09-13",
+        "source_name": "Lines.com 赛前分析（引用双方状态与 Simeone 采访）",
+        "published_at": "2026-09-13T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "预测类站点但事实性内容（战绩、积分、引语）与 WhoScored/SI 交叉一致；单预测站不作中高置信依据"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "San Sebastián 当晚天气预报未能从可靠气象源直接核实，9 月中旬巴斯克海岸无极端天气报告，视为非重大因素",
+      "正式首发名单开赛前约1小时才公布，probable XI 仍可能在个别位置（RS 第二中卫 Pacheco/Beitia、Atlético 边路轮换）变动",
+      "Sørloth 赛前状态为 doubtful，若临时进入名单对 Atlético 进攻是边际增量，不改变方向判断"
+    ],
+    "contrary_case": "Atlético 两连败且两场丢5球、Sørloth 与 Barrios 双双缺席、客场作战；而 RS 近三轮不败、Oyarzabal 状态火热、Anoeta 主场强势——主场爆冷取胜或逼平（Yes 之外的 draw）均有真实路径，away 0.445 的隐含概率并不构成强领先",
+    "summary": "T-2 晚期信号整体偏向客队不败：RS 临时失去整条常规中卫线（Jon Martín 停赛 + Zubeldia 赛前意外落名单 + Odriozola 长期伤缺），Atlético 虽状态回落但阵容深度和近 11 次交锋不败记录支撑其为市场小幅热门（away 0.445 / home 0.285 / draw 0.265，排序一致）。但 Atlético 自身两连败、防线松动且缺 Barrios/Sørloth，主客差距有限，置信度为 medium 而非 high；home 胜市场（Yes 0.285）不建议买入。",
+    "id": "daily-20260912T120522Z-m014-t2-26e327ca0115",
+    "case_id": "daily-20260912T120522Z-m014-t2-26e327ca0115",
+    "cutoff_at": "2026-09-13T17:15:00+00:00",
+    "phase": "T2",
+    "created_at": "2026-09-13T17:01:21.907249Z",
+    "case_hash": "sha256:361cb7c5abaa6e8e",
     "template_version": "1",
     "status": "PENDING"
   }

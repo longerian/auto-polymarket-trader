@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260912T120522Z-m014-t2-26e327ca0115",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:5c0fde2e7ba86281ef5defbc8c7459445a8ea2398b25dcb3ff002fcf5839d718",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-diario-as-marta-gonzalot-gipuzkoa",
+    "evidence-1-yahoo-sports-the-football-faithful"
+  ],
+  "rationale": "Research is well-constructed and internally consistent. The directional call (away ranked first) rests primarily on two strong, independent late signals: (1) Diario AS with a Real Sociedad beat reporter disclosing the entire usual center-back line is unavailable (Jon Martín suspension, Odriozola ACL, Zubeldia surprise squad omission) — a T-24+ material lineup signal from a tier-1 Spanish outlet; (2) Yahoo Sports preview cross-consistent with Mundo Deportivo/SI on Atlético absences (Barrios confirmed out, Sørloth doubtful). Both sources are reliable, dated within cutoff, and materially relevant. Market evidence (evidence-2) is correctly flagged as consistency corroboration only, not independent outcome evidence, and Polymarket pricing (away 0.445) matches the stated ranking — no conflict. Contrary case is honestly articulated (Atlético's own two-match losing streak, defensive leakage, home form/Oyarzabal), which justifies medium rather than high confidence and appropriately avoids recommending the home side at 0.285. Limitations (weather unverified, XI not final, Sørloth doubtful) are disclosed and non-directional. Weaknesses: evidence-3 (Lines.com) is a prediction aggregator properly down-weighted; some claims (H2H 11-match unbeaten run, Simeone quote) rest on secondary aggregation rather than primary citation, which caps confidence but does not undermine the ranking. No hindsight leakage detected; no veto triggers present. Verdict: CLEAR, material evidence = evidence-0 and evidence-1.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:8e29c7fd-eb07-4407-b592-47f8179ce333",
+    "run_id": "8e29c7fd-eb07-4407-b592-47f8179ce333",
+    "model": "glm-5.2"
+  }
+}

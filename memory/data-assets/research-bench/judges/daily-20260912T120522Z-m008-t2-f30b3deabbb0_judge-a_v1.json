@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260912T120522Z-m008-t2-f30b3deabbb0",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:7edc731aa7216c27300c9ad84e1ee92b76d7e09d421c8df85b628b8f582076be",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-goal-com",
+    "evidence-2-transfermarkt-de",
+    "evidence-3-bundesliga-com",
+    "evidence-4-espn"
+  ],
+  "rationale": "证据链完整且交叉一致：伤停信息由 Sports Mole、Goal.com、Transfermarkt 三方独立来源互相印证（Bayern 仅边缘缺阵，Elversberg 缺三名可用球员）；实力差距由 ESPN 独立统计（xG 3.01 vs 1.73）与联赛官方状态数据双重支撑；WeatherAPI 当日观测排除了天气风险。来源均为权威媒体/官方数据站，发布时间在截止前 48 小时内。推理质量高：明确列出 limitations（首发未公布、欧冠后 3 天恢复期、Elversberg 超额终结效率可能回归），陈述了 contrary_case 并与市场定价（draw 0.09）对照，因未决信号主动从 high 降为 medium confidence，排序与市场一致。扣分项：官方首发尚未公布带来轮换不确定性，且部分统计（场均 xG/控球率）基于极小样本赛季开局（2 轮），结论对这些数据的稳健性略有过载，但不足以动摇 CLEAR 判定。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:6834e46e-ebae-4678-9288-3e3fb77f0e3e",
+    "run_id": "6834e46e-ebae-4678-9288-3e3fb77f0e3e",
+    "model": "glm-5.2"
+  }
+}

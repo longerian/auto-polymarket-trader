@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m014-t2-26e327ca0115",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:5c0fde2e7ba86281ef5defbc8c7459445a8ea2398b25dcb3ff002fcf5839d718",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0-diario-as-marta-gonzalot-gipuzkoa",
+    "evidence-1-yahoo-sports-the-football-faithful",
+    "evidence-3-lines-com-simeone"
+  ],
+  "rationale": "研究质量良好：(1) 核心论据（RS 后防减员、Atlético 伤病与状态回落）来自主流体育媒体与跟队记者（Diario AS、Yahoo/TFF），伤病细节有跨源交叉印证，属 T-2 晚期可信信号；(2) 排序 away>home>draw 与 Polymarket 实时定价一致（market_consistency=aligned），且研究正确将市场数据仅作佐证而非独立证据；(3) 推理展现了自我校准——明确承认 contrary_case（RS 主场强势、Atlético 两连败丢5球），置信度定为 medium 而非 high，与 away 0.445 的弱热门定位相称；(4) limitations 诚实披露了首发未公布、Sørloth doubtful 等不确定性。无明显偏向、无选择性引用、无泄漏迹象。evidence-2 为市场一致性佐证，不计入实质证据。扣分点：单一预测站（Lines.com）支撑 home 方向论据的权重处理得当但整体证据仍以赛前预览类为主，故给 CLEAR 而非满分置信度。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:89a6005d-c39e-4b32-b99d-657debed7e47",
+    "run_id": "89a6005d-c39e-4b32-b99d-657debed7e47",
+    "model": "glm-5.2"
+  }
+}

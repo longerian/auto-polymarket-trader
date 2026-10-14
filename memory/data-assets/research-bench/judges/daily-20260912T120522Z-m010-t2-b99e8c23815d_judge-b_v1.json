@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260912T120522Z-m010-t2-b99e8c23815d",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7621e982393ed6c6d801f3cfd33f10e13509de56e70b3aceb664b9184de3e24c",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-la-gazzetta-dello-sport",
+    "evidence-1-virgilio-sport",
+    "evidence-2-sky-sport-italia",
+    "evidence-3-sports-mole"
+  ],
+  "rationale": "证据链质量较高：5条证据中有4条来自意大利权威/主流体育媒体（Gazzetta 转述官方比赛日名单、Sky Sport 阵容报道），外加独立数据站点 Sports Mole 的概率模型与市场赔率对照，信源相互独立且交叉印证。推理逻辑自洽：研究并非单边依赖市场赔率，而是通过双方伤停对比（那不勒斯7人缺阵但保留德布劳内中场质量 vs 博洛尼亚失去头号得分手奥尔索利尼+正印中锋多夫比克+主帅禁赛+客场0分）得出主胜首选，与市场温和热门及模型51%概率方向一致（market_consistency=aligned）。反例（contrary_case）被明确记录且纳入置信度校准——那不勒斯三连败、残阵、上赛季末主场3-2负于博洛尼亚的风险均有交代，medium 置信设置合理而非过度自信。局限性声明具体（首发未官宣、55-45位置竞争）。唯一保留：evidence-4（Oddschecker）为赔率聚合站点，对结论贡献边际，故不列为 material；反例风险真实存在使得置信度不至 0.9。整体符合 schema、market_id 绑定与 market-blind 合规，无 veto 理由。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0d0024fa-e0e7-47f7-9e76-046c1f30b81a",
+    "run_id": "0d0024fa-e0e7-47f7-9e76-046c1f30b81a",
+    "model": "glm-5.2"
+  }
+}

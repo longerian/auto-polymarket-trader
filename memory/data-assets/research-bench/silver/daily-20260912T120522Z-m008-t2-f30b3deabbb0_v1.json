@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m008-t2-f30b3deabbb0",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole",
+      "evidence-1-goal-com",
+      "evidence-2-transfermarkt-de",
+      "evidence-3-bundesliga-com",
+      "evidence-4-espn"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

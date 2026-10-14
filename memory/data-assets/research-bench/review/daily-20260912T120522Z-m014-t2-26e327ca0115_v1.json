@@ -1,0 +1,27 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m014-t2-26e327ca0115",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.75,
+        "material_evidence_ids": [
+          "evidence-0-diario-as-marta-gonzalot-gipuzkoa",
+          "evidence-1-yahoo-sports-the-football-faithful",
+          "evidence-3-lines-com-simeone"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-diario-as-marta-gonzalot-gipuzkoa",
+          "evidence-1-yahoo-sports-the-football-faithful"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

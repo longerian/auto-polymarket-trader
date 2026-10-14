@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260912T120522Z-m013-t2-56888df05433",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-1-spazioj-nuovevoci",
+    "evidence-4-dazn-italia",
+    "evidence-3-yahoo-sports-playmakerstats",
+    "evidence-0-sky-sport-italia"
+  ],
+  "rationale": "研究质量整体扎实：(1) 来源可靠性高且多层次——Sky Sport Italia、La Gazzetta dello Sport、DAZN 为意大利主流权威媒体，SpazioJ 为尤文专门跟队媒体（比赛日名单时效最强），Opta 数据经 Yahoo/Playmakerstats 第三方引述交叉验证；(2) 核心事实（尤文 8 人缺阵、Cambiaso 出局）由 SpazioJ、DAZN、Sky 三方独立一致确认，无孤证风险；(3) 推理链完整——排名 away>draw>home 与市场 0.58/0.24/0.17 排序一致，且 contrary_case 明确列出反方证据（近 3 主场萨索洛 2 胜尤文、上次交锋 1-1、应急中场与青年队替补），据此把 confidence 从 high 降为 medium 是诚实且恰当的校准，避免了过度自信；(4) limitations 主动披露了开球前 2 小时首发未公布、应急阵容战力量化困难等真实盲区。未见 hindsight 污染迹象（无比分暗示、无结果导向措辞）、未见引用捏合或市场锚定偏差。扣分点仅在于：历史对位样本量小（近 3 主场 2 胜）被用作降级依据略有 overweight 嫌疑，且 published_at 仅日期粒度的处理虽已披露但仍是小瑕疵。综合判定 CLEAR，confidence 0.82。material 证据选取支撑裁决核心（伤病确认与对位历史）的 4 项：evidence-1-spazioj-nuovevoci（比赛日官方名单最权威）、evidence-4-dazn-italia（伤停交叉验证）、evidence-3-yahoo-sports-playmakerstats（对位历史数据）、evidence-0-sky-sport-italia（赛季状态与阵容框架）。",
+  "packet_digest": "sha256:415e3344abe3e7183a7e3ae1ee68edb6257ba39edcc317ed806cc841e9feff70",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:6b599560-35b9-45a0-a5a9-9b671c984142",
+    "run_id": "6b599560-35b9-45a0-a5a9-9b671c984142",
+    "model": "glm-5.2"
+  }
+}

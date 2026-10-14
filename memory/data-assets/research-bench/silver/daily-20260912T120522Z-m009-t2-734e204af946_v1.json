@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m009-t2-734e204af946",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-manchester-city-fc-official-site",
+      "evidence-1-london-evening-standard",
+      "evidence-2-espn",
+      "evidence-3-dimers",
+      "evidence-4-sports-mole-weatherapi-timeanddate"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260912T120522Z-m009-t2-734e204af946",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:9247b3585b3e7ed424e4dd75d95319f426cbccc3c9affa01df128f3dd15d5bde",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-1-london-evening-standard",
+    "evidence-3-dimers",
+    "evidence-2-espn"
+  ],
+  "rationale": "评审B独立核对：(1) 信源质量高且多元——俱乐部官方发布会（一手）、主流大报Evening Standard、ESPN统计、Dimers模型+多庄赔率聚合、专业伤病站点Sports Mole，时间戳均在cutoff前，无未来信息泄漏迹象。(2) 伤停证据经T-24/T-2两轮复核且多处交叉印证（GIVEMESPORT、premierinjuries、oddschecker），确认过程规范。(3) 推理链条完整：状态差（曼城3连胜vs曼联1胜1平1负、xG/失球差）+伤病不对称（曼联5人缺阵+肖疑问 vs 曼城仅多库缺阵）→ 排序 away>home>draw，且诚实承认市场已充分定价（约48-52%，无显著错价），故 medium confidence 合理，contrary_case（曼联主场德比韧性、肖缺阵风险）被明确记录而非忽略。(4) ranking与confidence、market_consistency='aligned'自洽，无veto理由，limitations诚实登记（肖首发不确定但有多尔古替补方案）。无任何hallucination红旗或市场身份泄漏。判CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5a3b2e64-561e-475d-9e03-d66bf99e6e39",
+    "run_id": "5a3b2e64-561e-475d-9e03-d66bf99e6e39",
+    "model": "glm-5.2"
+  }
+}
