@@ -5,25 +5,31 @@ opportunity set and frames what could hypothetically be executed, with
 explicit evidence classes. Offline + deterministic + synthetic-fixture
 driven; no network, no production writes.
 
-Evidence classes (never upgrades silently):
-- ``simulated``  — fill simulation ran on a book that passed A1
-                   ``raw_book_valid``. STILL offline math
-                   (``mode=simulated_offline``), not a real execution.
-- ``hypothetical`` — a selection exists but PIT attempt lineage is NOT
-                   positively verified (A1 ``attempt_lineage_verified`` is
-                   UNKNOWN or the book is only ``preliminary_pit_candidate``).
-                   We may show the numbers, but they are explicitly
-                   non-PIT evidence and MUST be excluded from any
-                   "decision-time tradability" claim.
-- ``unknown``    — missing/invalid book or missing selection: no statement.
+Report contract (locked by review 2026-10-14):
+- **Same opportunity set**: every market in the input contributes exactly
+  four rows in fixed order (V1, V2, favorite, cash). Missing strategy
+  arms are explicit ``no_selection`` / unknown rows — never silently
+  dropped, never fabricated. Duplicate or illegal arms fail closed
+  (ValueError). ``count_per_arm == opportunity_set_size`` is machine-
+  checked inside ``build_report``.
+- **Fail-closed lineage**: this stage has NO positive attempt-lineage
+  verification path (Q3-B gate). An input claiming
+  ``attempt_lineage_verified='verified'`` is downgraded to hypothetical
+  with a ``lineage_untrusted`` flag — it can never mint a PIT-valid
+  sample. Non-cash PIT-valid counts are therefore structurally 0 and the
+  report says why.
+- **Fail-closed books**: a non-cash arm without ``token_id`` is
+  ``no_selection`` (the simulator is never invoked). A2 results of
+  ``invalid_book`` / ``empty_book`` / ``invalid_parameters`` force the
+  row to ``unknown`` with fill numbers stripped — only budget + reason
+  remain. ``raw_book_valid`` comes from raw input, so every row carries
+  ``evidence_source='unverified_input'``.
+- **cash is a structural baseline**: ``cash_baseline`` class, zero
+  spend, excluded from PIT-valid / executable tallies entirely.
 
-Hard boundaries (enforced in code, not just docs):
-1. Every simulated row carries ``mode=simulated_offline``.
-2. Rows without positively-verified lineage are labeled hypothetical and
-   are excluded from the PIT-valid subset counters.
-3. No code path claims executable Alpha: ``alpha_claim`` is a constant
-   ``none`` — real fee schedule + order rules + forward PIT capture are
-   Q3-B gates, absent here.
+Hard boundaries (enforced in code, not just docs): every row carries
+``mode=simulated_offline``; ``alpha_claim`` is the constant ``none`` —
+real fee schedule + order rules + forward PIT capture are Q3-B gates.
 """
 
 from __future__ import annotations
@@ -37,6 +43,10 @@ from trader.fill_simulator import DEFAULT_BUDGETS, simulate_fill
 MODE = "simulated_offline"
 ALPHA_CLAIM = "none"  # constant; no real fee/order evidence exists here
 ARMS = ("V1", "V2", "favorite", "cash")
+NON_CASH_ARMS = ("V1", "V2", "favorite")
+EVIDENCE_SOURCE = "unverified_input"
+# A2 statuses that mean "no statement possible" — numbers must be stripped
+A2_UNSIMULATABLE = ("invalid_book", "empty_book", "invalid_parameters")
 
 
 @dataclass(frozen=True)
@@ -44,19 +54,13 @@ class ArmSelection:
     arm: str                     # V1 | V2 | favorite | cash
     token_id: str | None = None  # None for cash / no selection
     asks: Sequence[dict] = field(default_factory=list)
-    # A1 evidence flags for the book backing this selection
+    # raw input flags — NOT trusted proof of A1 passage (evidence_source)
     raw_book_valid: bool = False
     attempt_lineage_verified: str = "UNKNOWN"
 
 
-def _evidence_class(sel: ArmSelection) -> str:
-    if sel.arm == "cash":
-        return "simulated"  # baseline: no book needed, no execution risk
-    if not sel.raw_book_valid or not sel.asks:
-        return "unknown"
-    if sel.attempt_lineage_verified != "verified":
-        return "hypothetical"
-    return "simulated"
+def _budget_stub(budget, status: str) -> dict:
+    return {"budget": str(budget), "status": status}
 
 
 def evaluate_arm(
@@ -69,32 +73,58 @@ def evaluate_arm(
     """One arm on one opportunity: evidence class + per-budget fills."""
     row = {
         "arm": sel.arm,
-        "evidence_class": _evidence_class(sel),
         "mode": MODE,
         "alpha_claim": ALPHA_CLAIM,
+        "evidence_source": EVIDENCE_SOURCE,
     }
+
     if sel.arm == "cash":
-        # cash baseline: no trade, nothing spent, nothing filled
+        row["evidence_class"] = "cash_baseline"  # structural baseline
         row["budgets"] = [
-            {
-                "budget": str(b), "status": "cash_baseline",
-                "filled_shares": "0", "total_cost": "0",
-            }
+            _budget_stub(b, "cash_baseline")
+            | {"filled_shares": "0", "total_cost": "0"}
             for b in budgets
         ]
         return row
-    if row["evidence_class"] == "unknown":
-        row["budgets"] = [
-            {"budget": str(b), "status": "unknown_no_valid_book"}
-            for b in budgets
-        ]
+
+    # ---- non-cash arms ----
+    row["token_id"] = sel.token_id
+
+    # lineage trust: this stage has no positive path — a claimed 'verified'
+    # is downgraded, never honored (B2)
+    if sel.attempt_lineage_verified == "verified":
+        row["lineage_untrusted"] = True
+    lineage_ok = False  # no upgrade path exists in A3, by construction
+
+    # no token -> no selection, simulator never invoked (B3)
+    if not sel.token_id:
+        row["evidence_class"] = "unknown"
+        row["selection_status"] = "no_selection"
+        row["budgets"] = [_budget_stub(b, "no_selection") for b in budgets]
         return row
-    row["budgets"] = [
-        simulate_fill(
-            sel.asks, b, fee_bps=fee_bps, min_order_size=min_order_size
-        ).as_dict()
+
+    # no usable book -> unknown, no numbers
+    if not sel.raw_book_valid or not sel.asks:
+        row["evidence_class"] = "unknown"
+        row["budgets"] = [_budget_stub(b, "unknown_no_valid_book") for b in budgets]
+        return row
+
+    fills = [
+        simulate_fill(sel.asks, b, fee_bps=fee_bps, min_order_size=min_order_size)
         for b in budgets
     ]
+    if any(f.status in A2_UNSIMULATABLE for f in fills):
+        # A2 said "no statement possible": strip numbers, force unknown (B3)
+        row["evidence_class"] = "unknown"
+        row["budgets"] = [
+            _budget_stub(b, "unknown_" + f.status) for b, f in zip(budgets, fills)
+        ]
+        return row
+
+    # book passed internal checks but lineage cannot be positively proven
+    # here: hypothetical, numbers shown but excluded from PIT-valid (B2)
+    row["evidence_class"] = "hypothetical" if not lineage_ok else "simulated"
+    row["budgets"] = [f.as_dict() for f in fills]
     return row
 
 
@@ -107,22 +137,45 @@ def build_report(
 ) -> dict:
     """Full framework report over one shared opportunity set.
 
-    ``opportunities``: market_id -> arm selections (arms may differ per
-    market; cash is the always-available baseline arm).
+    Every market yields exactly four rows (V1, V2, favorite, cash) in
+    fixed order; missing arms become explicit ``no_selection`` rows.
+    Duplicate or illegal arms raise ValueError (fail-closed).
     """
     detail = {}
-    counts: dict[str, dict[str, int]] = {
-        arm: {"simulated": 0, "hypothetical": 0, "unknown": 0} for arm in ARMS
+    by_arm: dict[str, dict[str, int]] = {
+        arm: {"simulated": 0, "hypothetical": 0, "unknown": 0, "cash_baseline": 0}
+        for arm in ARMS
     }
     for market_id, sels in opportunities.items():
-        detail[market_id] = [
-            evaluate_arm(s, budgets=budgets, fee_bps=fee_bps,
-                         min_order_size=min_order_size)
-            for s in sels
-        ]
-        for row in detail[market_id]:
-            if row["arm"] in counts:
-                counts[row["arm"]][row["evidence_class"]] += 1
+        seen: dict[str, ArmSelection | None] = {a: None for a in ARMS}
+        for s in sels:
+            if s.arm not in seen:
+                raise ValueError(
+                    f"market {market_id}: illegal arm {s.arm!r} (allowed: {ARMS})"
+                )
+            if seen[s.arm] is not None:
+                raise ValueError(f"market {market_id}: duplicate arm {s.arm!r}")
+            seen[s.arm] = s
+        rows = []
+        for arm in ARMS:  # fixed order, exactly four rows per market (B1)
+            sel = seen[arm]
+            if sel is None:
+                if arm == "cash":
+                    sel = ArmSelection(arm="cash")  # cash baseline always exists
+                else:
+                    sel = ArmSelection(arm=arm)  # -> no_selection / unknown
+            rows.append(evaluate_arm(sel, budgets=budgets, fee_bps=fee_bps,
+                                     min_order_size=min_order_size))
+            by_arm[arm][rows[-1]["evidence_class"]] += 1
+        detail[market_id] = rows
+
+    n = len(opportunities)
+    # machine check: same opportunity set — every arm's denominator is N (B1)
+    for arm, counts in by_arm.items():
+        if sum(counts.values()) != n:
+            raise AssertionError(f"arm {arm}: counts {counts} != N={n}")
+        if arm != "cash":
+            assert counts["simulated"] == 0, "no positive lineage path exists in A3"
 
     return {
         "mode": MODE,
@@ -131,13 +184,17 @@ def build_report(
             "simulated_is_offline_math": True,
             "pit_valid_requires_verified_lineage": True,
             "executable_alpha_requires_real_fee_and_order_evidence": True,
+            "input_lineage_claims_downgraded_not_honored": True,
         },
-        "arm_evidence_counts": counts,
-        "pit_valid_subset_note": (
-            "hypothetical rows are EXCLUDED from any PIT-valid tally; "
-            "attempt_lineage_verified has no positive path yet (A1), so "
-            "non-cash arms can currently only be hypothetical or unknown"
+        "opportunity_set_size": n,
+        "arm_evidence_counts": by_arm,
+        "pit_valid_counts": {arm: 0 for arm in NON_CASH_ARMS},
+        "pit_valid_zero_reason": (
+            "no positive attempt-lineage verification path exists in A3; "
+            "input-claimed 'verified' is downgraded (lineage_untrusted)"
         ),
+        "cash_is_structural_baseline": True,
+        "evidence_source": EVIDENCE_SOURCE,
         "opportunities": detail,
         "fee_model": "flat_bps_assumption",
         "fee_bps": str(fee_bps),
@@ -145,7 +202,8 @@ def build_report(
         "limitations": [
             "tick-size / order-precision rounding not applied",
             "flat fee is an assumption, not the venue schedule (Q3-B gate)",
-            "no forward-looking capture exists yet (Q2a accumulating)",
+            "no verified forward-PIT evidence attached to this offline synthetic report",
+            "raw_book_valid flags come from raw input (evidence_source=unverified_input)",
         ],
     }
 
