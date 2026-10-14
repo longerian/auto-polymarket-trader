@@ -134,6 +134,15 @@ def capture_market(
             if completed > target.starts_at:
                 failure = "kickoff_passed_before_completion"
                 break
+            # completeness contract: all 6 expected token books (3 outcomes
+            # x yes/no) must be present; partial books are never 'captured'.
+            returned_ids = {
+                str(b.get("asset_id")) for b in books if isinstance(b, dict)
+            }
+            missing = [t for t in token_ids if t not in returned_ids]
+            if missing:
+                failure = f"missing_books:{len(missing)}/{len(token_ids)}"
+                continue
             books_json = canonical_json(books)
             return {
                 "market_id": target.market_id,
@@ -183,30 +192,36 @@ def run_capture(
     for target in targets:
         row = capture_market(public, target)
         row["window_kind"] = window_kind
-        # fail-closed idempotency: same (market, window, capture-day) keeps
-        # the first row; captured rows are never overwritten.
-        cur = conn.execute(
-            """
-            SELECT status FROM pit_book_snapshots
-            WHERE market_id = ? AND window_kind = ?
-              AND date(capture_started_at) = date(?)
-            """,
-            (target.market_id, window_kind, row["capture_started_at"]),
+        capture_day = row["capture_started_at"][:10]
+        # Retry/recovery semantics (review R1-3): a prior 'captured' row is
+        # immutable evidence (skip); a prior 'data_unavailable' row is a
+        # mutable placeholder — a later successful capture REPLACES it.
+        # The UNIQUE(market_id, window_kind, capture_day) index guarantees
+        # concurrent runs cannot double-insert.
+        existing = conn.execute(
+            "SELECT id, status FROM pit_book_snapshots "
+            "WHERE market_id = ? AND window_kind = ? AND capture_day = ?",
+            (target.market_id, window_kind, capture_day),
         ).fetchone()
-        if cur is not None:
+        if existing is not None and existing["status"] == "captured":
             stats["skipped_existing"] += 1
             continue
+        if existing is not None:
+            conn.execute(
+                "DELETE FROM pit_book_snapshots WHERE id = ?", (existing["id"],)
+            )
         conn.execute(
             """
             INSERT INTO pit_book_snapshots (
-              market_id, event_id, window_kind, kickoff_at,
+              market_id, event_id, window_kind, kickoff_at, capture_day,
               capture_started_at, capture_completed_at, status,
               failure_reason, books_json, books_sha256, attempts
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 row["market_id"], row["event_id"], row["window_kind"],
-                row["kickoff_at"], row["capture_started_at"],
+                row["kickoff_at"], capture_day,
+                row["capture_started_at"],
                 row["capture_completed_at"], row["status"],
                 row["failure_reason"], row["books_json"], row["books_sha256"],
                 row["attempts"],
@@ -258,9 +273,12 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "report":
         print(json.dumps(report(conn), indent=2, ensure_ascii=False))
         return 0
+    import httpx
+
     from trader.polymarket_public import PublicPolymarket
 
-    stats = run_capture(conn, PublicPolymarket(), a.window)
+    public = PublicPolymarket(httpx.Client(timeout=20))
+    stats = run_capture(conn, public, a.window)
     print(json.dumps(stats, ensure_ascii=False))
     return 0
 

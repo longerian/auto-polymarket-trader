@@ -438,6 +438,7 @@ def _create_pit_capture_table(conn: sqlite3.Connection) -> None:
             event_id TEXT,
             window_kind TEXT NOT NULL CHECK (window_kind IN ('T24','T2')),
             kickoff_at TEXT NOT NULL,
+            capture_day TEXT NOT NULL,
             capture_started_at TEXT NOT NULL,
             capture_completed_at TEXT NOT NULL,
             status TEXT NOT NULL CHECK (status IN ('captured','data_unavailable')),
@@ -447,6 +448,10 @@ def _create_pit_capture_table(conn: sqlite3.Connection) -> None:
             attempts INTEGER NOT NULL DEFAULT 1
         )
         """
+    )
+    conn.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS uq_pit_books_market_window_day "
+        "ON pit_book_snapshots(market_id, window_kind, capture_day)"
     )
     conn.execute(
         "CREATE INDEX IF NOT EXISTS idx_pit_books_market_window "

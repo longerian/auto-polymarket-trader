@@ -121,3 +121,49 @@ def test_report_shape():
     w = rep["windows"]["T24"]
     assert w["status_counts"] == {"captured": 1}
     assert w["lead_hours_min"] is not None and 19 <= w["lead_hours_min"] <= 29
+
+
+def test_partial_books_rejected_as_missing_books():
+    conn = _db()
+    _seed_market(conn)
+    t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
+
+    class PartialPublic(FakePublic):
+        def request_books(self, token_ids):
+            return super().request_books(token_ids)[:4]  # drop 2 of 6
+
+    row = pit_capture.capture_market(PartialPublic(), t)
+    assert row["status"] == "data_unavailable"
+    assert row["failure_reason"].startswith("missing_books:2/")
+
+
+def test_data_unavailable_row_is_recoverable_same_day():
+    conn = _db()
+    _seed_market(conn)
+    stats1 = pit_capture.run_capture(conn, FakePublic(fail_times=99), "T24")
+    assert stats1["data_unavailable"] == 1
+    stats2 = pit_capture.run_capture(conn, FakePublic(), "T24")
+    assert stats2["captured"] == 1  # failure row replaced, not blocking
+    statuses = [r[0] for r in conn.execute(
+        "SELECT status FROM pit_book_snapshots")]
+    assert statuses == ["captured"]
+
+
+def test_unique_index_blocks_concurrent_double_insert():
+    conn = _db()
+    _seed_market(conn)
+    pit_capture.run_capture(conn, FakePublic(), "T24")
+    import pytest as _pytest
+    with _pytest.raises(sqlite3.IntegrityError):
+        conn.execute(
+            "INSERT INTO pit_book_snapshots (market_id, window_kind, kickoff_at,"
+            " capture_day, capture_started_at, capture_completed_at, status)"
+            " VALUES ('m1','T24','x','2026-10-14','a','b','captured')")
+
+
+def test_cli_constructs_real_public_adapter():
+    # regression for review R1-1: main() must build PublicPolymarket with an
+    # httpx.Client exactly like production (quote_freshness precedent).
+    import inspect
+    src = inspect.getsource(pit_capture.main)
+    assert "httpx.Client(timeout=20)" in src
