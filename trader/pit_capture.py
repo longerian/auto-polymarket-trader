@@ -1,0 +1,269 @@
+"""Q2a (#394): shadow pre-decision PIT orderbook capture.
+
+Observation-only sidecar. Captures FULL raw CLOB books (all depth levels,
+not just top-of-book) for upcoming football markets shortly BEFORE the
+production decision cutoffs (T24 / T2), with real wall-clock timestamps,
+canonical-JSON sha256 evidence, and a bounded retry contract. Failures are
+recorded as ``data_unavailable`` — never proxied from bookmaker odds, never
+backfilled after the fact.
+
+Hard boundaries (mirror Q1 quote_freshness):
+- zero writes to production tables (only its own ``pit_book_snapshots``);
+- zero influence on decisions, orders, or the freeze contract;
+- same public data source as production (``PublicPolymarket``), shadow-run
+  in a separate process.
+
+CLI:
+    python -m trader.pit_capture capture --db <trader.db> --window T24|T2
+    python -m trader.pit_capture report  --db <trader.db>
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sqlite3
+import sys
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+from pathlib import Path
+from typing import Any, Protocol
+
+WINDOWS: dict[str, dict[str, Any]] = {
+    # decision happens roughly this long before kickoff; capture window
+    # brackets the cutoff so the freshest book precedes the decision.
+    "T24": {"center": timedelta(hours=24), "half_width": timedelta(hours=4)},
+    "T2": {"center": timedelta(hours=2), "half_width": timedelta(minutes=45)},
+}
+MAX_ATTEMPTS = 3
+RETRY_BACKOFF_SECONDS = 2.0
+
+
+@dataclass(frozen=True)
+class CaptureTarget:
+    market_id: str
+    event_id: str | None
+    league: str
+    starts_at: datetime
+
+
+class _PublicLike(Protocol):
+    def refresh_market(
+        self, market_id: str, *, event_id: str | None = None, league: str | None = None
+    ) -> Any: ...
+
+    def request_books(self, token_ids: list[str]) -> Any: ...
+
+
+def _utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _parse_ts(raw: str) -> datetime:
+    dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
+def canonical_json(payload: Any) -> str:
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def plan_window(
+    conn: sqlite3.Connection, now: datetime, window_kind: str
+) -> list[CaptureTarget]:
+    """Eligible = markets whose kickoff falls inside the decision window
+    and which do not yet have a ``captured`` row for that window."""
+    spec = WINDOWS[window_kind]
+    lo = now + spec["center"] - spec["half_width"]
+    hi = now + spec["center"] + spec["half_width"]
+    done = {
+        row[0]
+        for row in conn.execute(
+            "SELECT market_id FROM pit_book_snapshots "
+            "WHERE window_kind = ? AND status = 'captured'",
+            (window_kind,),
+        )
+    }
+    targets: list[CaptureTarget] = []
+    for market_id, event_id, league, starts_at in conn.execute(
+        "SELECT market_id, event_id, league, starts_at FROM markets "
+        "ORDER BY starts_at"
+    ):
+        if market_id in done:
+            continue
+        try:
+            kickoff = _parse_ts(starts_at)
+        except ValueError:
+            continue
+        if lo <= kickoff <= hi:
+            targets.append(CaptureTarget(market_id, event_id, league, kickoff))
+    return targets
+
+
+def capture_market(
+    public: _PublicLike, target: CaptureTarget
+) -> dict[str, Any]:
+    """One bounded capture attempt set for a single market.
+
+    Returns a row payload (status captured/data_unavailable) WITHOUT any
+    knowledge of persistence; caller owns the transaction.
+    """
+    started = _utcnow()
+    attempts = 0
+    failure: str | None = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        attempts = attempt
+        try:
+            market = public.refresh_market(
+                target.market_id,
+                event_id=target.event_id,
+                league=target.league,
+            )
+            token_ids = [
+                token
+                for quote in market.quotes
+                for token in (quote.token_id, quote.no_token_id)
+                if token
+            ]
+            books = public.request_books(token_ids)
+            completed = _utcnow()
+            if completed > target.starts_at:
+                failure = "kickoff_passed_before_completion"
+                break
+            books_json = canonical_json(books)
+            return {
+                "market_id": target.market_id,
+                "event_id": target.event_id,
+                "window_kind": None,  # set by caller
+                "kickoff_at": target.starts_at.isoformat(),
+                "capture_started_at": started.isoformat(),
+                "capture_completed_at": completed.isoformat(),
+                "status": "captured",
+                "failure_reason": None,
+                "books_json": books_json,
+                "books_sha256": hashlib.sha256(books_json.encode()).hexdigest(),
+                "attempts": attempts,
+                "best_bid": str(min(
+                    (Decimal(str(lvl.get("price", "1"))) for b in books
+                     if isinstance(b, dict) for lvl in (b.get("bids") or [])),
+                    default=Decimal("0"))),
+            }
+        except Exception as exc:  # bounded retry, classified by caller
+            failure = f"{type(exc).__name__}: {exc}"[:500]
+    return {
+        "market_id": target.market_id,
+        "event_id": target.event_id,
+        "window_kind": None,
+        "kickoff_at": target.starts_at.isoformat(),
+        "capture_started_at": started.isoformat(),
+        "capture_completed_at": _utcnow().isoformat(),
+        "status": "data_unavailable",
+        "failure_reason": failure,
+        "books_json": None,
+        "books_sha256": None,
+        "attempts": attempts,
+        "best_bid": None,
+    }
+
+
+def run_capture(
+    conn: sqlite3.Connection, public: _PublicLike, window_kind: str
+) -> dict[str, int]:
+    import time
+
+    if window_kind not in WINDOWS:
+        raise ValueError(f"unknown window {window_kind!r}")
+    now = _utcnow()
+    targets = plan_window(conn, now, window_kind)
+    stats = {"eligible": len(targets), "captured": 0, "data_unavailable": 0, "skipped_existing": 0}
+    for target in targets:
+        row = capture_market(public, target)
+        row["window_kind"] = window_kind
+        # fail-closed idempotency: same (market, window, capture-day) keeps
+        # the first row; captured rows are never overwritten.
+        cur = conn.execute(
+            """
+            SELECT status FROM pit_book_snapshots
+            WHERE market_id = ? AND window_kind = ?
+              AND date(capture_started_at) = date(?)
+            """,
+            (target.market_id, window_kind, row["capture_started_at"]),
+        ).fetchone()
+        if cur is not None:
+            stats["skipped_existing"] += 1
+            continue
+        conn.execute(
+            """
+            INSERT INTO pit_book_snapshots (
+              market_id, event_id, window_kind, kickoff_at,
+              capture_started_at, capture_completed_at, status,
+              failure_reason, books_json, books_sha256, attempts
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                row["market_id"], row["event_id"], row["window_kind"],
+                row["kickoff_at"], row["capture_started_at"],
+                row["capture_completed_at"], row["status"],
+                row["failure_reason"], row["books_json"], row["books_sha256"],
+                row["attempts"],
+            ),
+        )
+        conn.commit()
+        stats[row["status"]] += 1
+        time.sleep(RETRY_BACKOFF_SECONDS)
+    return stats
+
+
+def report(conn: sqlite3.Connection) -> dict[str, Any]:
+    out: dict[str, Any] = {"windows": {}}
+    for window_kind in WINDOWS:
+        rows = conn.execute(
+            """
+            SELECT status, count(*) FROM pit_book_snapshots
+            WHERE window_kind = ? GROUP BY status
+            """,
+            (window_kind,),
+        ).fetchall()
+        ages = [
+            (_parse_ts(ko) - _parse_ts(cap)).total_seconds() / 3600.0
+            for ko, cap in conn.execute(
+                "SELECT kickoff_at, capture_completed_at FROM pit_book_snapshots "
+                "WHERE window_kind = ? AND status = 'captured'",
+                (window_kind,),
+            )
+        ]
+        out["windows"][window_kind] = {
+            "status_counts": {status: n for status, n in rows},
+            "lead_hours_min": round(min(ages), 2) if ages else None,
+            "lead_hours_max": round(max(ages), 2) if ages else None,
+        }
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="pit_capture")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("capture", help="shadow pre-decision book capture")
+    c.add_argument("--db", required=True)
+    c.add_argument("--window", required=True, choices=sorted(WINDOWS))
+    r = sub.add_parser("report", help="coverage / freshness report")
+    r.add_argument("--db", required=True)
+    a = p.parse_args(argv)
+
+    conn = sqlite3.connect(a.db)
+    if a.cmd == "report":
+        print(json.dumps(report(conn), indent=2, ensure_ascii=False))
+        return 0
+    from trader.polymarket_public import PublicPolymarket
+
+    stats = run_capture(conn, PublicPolymarket(), a.window)
+    print(json.dumps(stats, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -62,6 +62,7 @@ def apply_migrations(
         _add_missing_evolution_content_key_column(conn)
         _record_migration(conn, EVOLUTION_CONTENT_DEDUP_MIGRATION)
         _create_quote_freshness_tables(conn)
+        _create_pit_capture_table(conn)
         _record_migration(conn, QUOTE_FRESHNESS_MIGRATION)
         _add_missing_network_retry_columns(conn)
         conn.commit()
@@ -423,6 +424,33 @@ def _create_quote_freshness_tables(conn: sqlite3.Connection) -> None:
             status TEXT NOT NULL DEFAULT 'open'
         )
         """
+    )
+
+
+def _create_pit_capture_table(conn: sqlite3.Connection) -> None:
+    """Issue #394 Q2a: shadow pre-decision PIT orderbook capture (write-once
+    evidence rows; production tables untouched)."""
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS pit_book_snapshots (
+            id INTEGER PRIMARY KEY,
+            market_id TEXT NOT NULL,
+            event_id TEXT,
+            window_kind TEXT NOT NULL CHECK (window_kind IN ('T24','T2')),
+            kickoff_at TEXT NOT NULL,
+            capture_started_at TEXT NOT NULL,
+            capture_completed_at TEXT NOT NULL,
+            status TEXT NOT NULL CHECK (status IN ('captured','data_unavailable')),
+            failure_reason TEXT,
+            books_json TEXT,
+            books_sha256 TEXT,
+            attempts INTEGER NOT NULL DEFAULT 1
+        )
+        """
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_pit_books_market_window "
+        "ON pit_book_snapshots(market_id, window_kind)"
     )
 
 
