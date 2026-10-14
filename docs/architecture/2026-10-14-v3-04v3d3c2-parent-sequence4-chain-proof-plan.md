@@ -215,3 +215,23 @@ and typed persistence error tests. No additional read, retry, or write.
 
 Claude Code must correct this in the same session and commit code/tests;
 Codex alone will re-review the next exact head. No PASS is recorded.
+
+## Codex independent re-review R4 — comparison-side hostile exception text
+
+Reviewed exact Claude revision `367a6e331d157835a3276f9125a1f0be80c9ee39`.
+The R3 injected *read-method* errors are fixed by fresh fixed-text category
+errors. One analogous comparison-side gap remains: a duck port returns a
+hostile scene whose `__getattribute__` raises
+`SidecarParentSequence4ReadCorruption("HOSTILE-SCENE-SECRET")`. The scene
+constructor touches an attribute inside `_fenced`, whose
+`except SidecarParentSequence4ReadCorruption: raise` branch propagates the
+port-supplied exception object and text. This violates the same frozen
+value-free error rule for malformed present port data. Normalize **every**
+corruption emerging from comparison of injected scene values to a fresh
+fixed-text corruption raised outside the handler, preserving the category and
+suppressed cause/context; if retaining distinct known fixed messages, accept
+only an exact closed fixed-text whitelist, never arbitrary exception text.
+Add the hostile scene regression. Do not add reads, writes, policy, child
+lifecycle, or wider exception machinery. Claude Code must correct and commit
+in the same session; Codex alone will review the next exact head. No PASS is
+recorded.
