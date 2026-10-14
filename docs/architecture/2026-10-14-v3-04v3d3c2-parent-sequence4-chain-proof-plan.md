@@ -117,3 +117,43 @@ child lifecycle and sequence 5+ execution meaning; AgentResult/output,
 COLLECT/FINALIZE, parent finish, #260 global audit/GREEN, adapters and runtime,
 V2/production/cutover, and every strategy/research/risk/approval/trading
 semantic. Neither parent issue closes here.
+
+## Codex independent implementation review R1 — CHANGES REQUIRED
+
+Reviewed exact Claude implementation `269450589b11ed068d028eb165432cf76b171f85`.
+The implementer did not self-approve. Three independent hermetic probes over
+the new public seams reproduced failures inside this frozen read-only scope:
+
+1. After a genuine c4c2 completion, changing only the persisted sequence-3
+   SPAWN INTENT `recorded_at` to another canonical UTC value leaves the
+   checkpoint chain internally valid and the sequence-4 row byte-identical.
+   The application still returns `CURRENT_HEAD_SEQUENCE_4`. The genuine c4c2
+   inventory carries the **complete sequence-2 and sequence-3 records**, with
+   their recorded metadata, and c4c2 itself requires those exact predecessor
+   records. Compare the durable prefix to the genuine completion's carried
+   lineage: sequence 1 by its anchored proof fields (its recorded time is not
+   carried), sequences 2 and 3 in full record equality, and sequence 4 in full
+   equality. A changed predecessor recorded time is source mismatch, never a
+   proof. Cover both head-4 and historical-head scenes.
+2. A duck port returning a `SidecarParentSequence4DurableScene` copied from a
+   valid scene but with `transition_events=()` passes the scene's shape fence
+   and the application returns a proof for a RUNNING parent. The read
+   repository is strict, but the application advertises a proof while accepting
+   structurally valid, semantically false port data. Rerun the pure parent
+   transition and checkpoint chain validators over returned scene values (and
+   relevant parent fingerprint/contract checks) before a proof leaves the
+   application. A fake port remains test-only input, not an authority source;
+   internally inconsistent returned scenes must be typed fixed-text rejection
+   or corruption with no hostile exception leakage. Keep the one repository
+   read and no writer/authority boundary.
+3. A shape-valid registered occurrence whose parent is an initially scheduled
+   non-sidecar `DomainJob`, with a matching immutable fingerprint and empty
+   valid event/checkpoint ledgers, reaches the scene constructor's parent
+   contract failure. The outer generic handler maps that **present corruption**
+   to `SidecarParentSequence4ReadUnavailable`. Normalize the final scene
+   construction/parent-contract check as typed fixed-text corruption, while
+   preserving genuinely unavailable SQL/BEGIN/COMMIT/rollback failures.
+
+Claude Code must fix these inside the frozen module/test boundary in the
+**same session**, commit, and report only summary/evidence. Codex will review
+the new exact head; no PASS is recorded.
