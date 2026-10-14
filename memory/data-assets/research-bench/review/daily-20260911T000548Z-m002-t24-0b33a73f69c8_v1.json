@@ -19,6 +19,14 @@
         ]
       }
     ],
-    "reason": "low_confidence"
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "human-delegate-ai",
+      "adjudicated_at": "2026-10-14T23:35:00+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "authorized": "2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）",
+      "note": "双判一致WATCH(0.65/0.60);跟判"
+    }
   }
 ]
