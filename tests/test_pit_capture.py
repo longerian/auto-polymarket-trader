@@ -352,3 +352,69 @@ def test_out_of_window_captured_does_not_block_in_window_recapture():
     rows = list(conn.execute(
         "SELECT timing_class FROM pit_book_snapshots WHERE market_id='m1'"))
     assert len(rows) == 1
+
+
+def _insert_captured(conn, market_id, timing_class, books_json='[{"asset_id":"x"}]'):
+    conn.execute(
+        "INSERT INTO pit_book_snapshots (market_id, event_id, window_kind,"
+        " kickoff_at, capture_day, decision_cutoff_at, capture_started_at,"
+        " capture_completed_at, timing_class, status, books_json)"
+        " VALUES (?,?, 'T24','k',date('now'),'c','a','b',?,'captured',?)",
+        (market_id, "e1", timing_class, books_json),
+    )
+    conn.commit()
+
+
+def test_out_of_window_evidence_survives_failed_recapture():
+    # matrix row 3: old outside_window captured + new data_unavailable
+    # -> MUST keep the old evidence (no downgrade path).
+    conn = _db()
+    _seed_market(conn)
+    _insert_captured(conn, "m1", "outside_window_early", '[{"asset_id":"keep-me"}]')
+    stats = pit_capture.run_capture(conn, FakePublic(fail_times=99), "T24")
+    row = conn.execute(
+        "SELECT status, timing_class, books_json FROM pit_book_snapshots"
+        " WHERE market_id='m1'").fetchone()
+    assert row["status"] == "captured"
+    assert row["timing_class"] == "outside_window_early"
+    assert "keep-me" in row["books_json"]
+    assert stats["skipped_existing"] == 1
+
+
+def test_out_of_window_evidence_survives_another_out_of_window_capture():
+    # matrix row 4: old outside_window captured + new still out-of-window
+    # -> keep old (no churn between equivalent evidence rows).
+    conn = _db()
+    _seed_market(conn)
+    _insert_captured(conn, "m1", "outside_window_early", '[{"asset_id":"first"}]')
+    t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
+    row = pit_capture.capture_market(FakePublic(), t, "T24")
+    row["window_kind"] = "T24"
+    row["timing_class"] = "outside_window_late"  # simulate out-of-window arrival
+    stats = {"eligible": 1, "captured": 0, "data_unavailable": 0, "skipped_existing": 0}
+    pit_capture._persist_row(conn, row, row["capture_started_at"][:10], stats)
+    kept = conn.execute(
+        "SELECT books_json FROM pit_book_snapshots WHERE market_id='m1'"
+    ).fetchone()
+    assert "first" in kept["books_json"]
+    assert stats["skipped_existing"] == 1
+
+
+def test_out_of_window_upgrades_only_to_in_window_captured():
+    # matrix row 2: old outside_window captured + new in-window captured
+    # -> replacement allowed and final state is in-window.
+    conn = _db()
+    _seed_market(conn)
+    _insert_captured(conn, "m1", "outside_window_early", '[{"asset_id":"old"}]')
+    t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
+    row = pit_capture.capture_market(FakePublic(), t, "T24")
+    row["window_kind"] = "T24"
+    row["timing_class"] = "pre_decision"  # simulate in-window arrival
+    stats = {"eligible": 1, "captured": 0, "data_unavailable": 0, "skipped_existing": 0}
+    pit_capture._persist_row(conn, row, row["capture_started_at"][:10], stats)
+    assert stats["captured"] == 1
+    final = conn.execute(
+        "SELECT status, timing_class FROM pit_book_snapshots WHERE market_id='m1'"
+    ).fetchone()
+    assert final["status"] == "captured"
+    assert final["timing_class"] == "pre_decision"

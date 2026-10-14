@@ -303,19 +303,28 @@ def _persist_row(
             (row["market_id"], row["window_kind"], capture_day),
         ).fetchone()
         status = _row_status(existing) if existing is not None else None
-        if status == "data_unavailable":
-            pass  # replaceable placeholder
-        elif status == "captured":
+        if status == "captured":
             cur = conn.execute(
                 "SELECT timing_class FROM pit_book_snapshots WHERE id = ?",
                 (_row_id(existing),),
             ).fetchone()
             tc = cur[0] if cur is not None else None
             if tc in ("pre_decision", "post_cutoff"):
+                # in-window evidence is immutable
                 conn.rollback()
                 stats["skipped_existing"] += 1
                 return stats
-            # out-of-window captured: replaceable by an in-window sample
+            # out-of-window captured: upgrade ONLY to an in-window captured
+            # sample; failures or other out-of-window rows must NEVER
+            # downgrade/destroy existing book evidence (review #401 R1).
+            new_in_window = (
+                row["status"] == "captured"
+                and row["timing_class"] in ("pre_decision", "post_cutoff")
+            )
+            if not new_in_window:
+                conn.rollback()
+                stats["skipped_existing"] += 1
+                return stats
         if existing is not None:
             conn.execute(
                 "DELETE FROM pit_book_snapshots WHERE id = ?", (_row_id(existing),)
