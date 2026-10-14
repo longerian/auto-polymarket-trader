@@ -439,10 +439,13 @@ def _create_pit_capture_table(conn: sqlite3.Connection) -> None:
             window_kind TEXT NOT NULL CHECK (window_kind IN ('T24','T2')),
             kickoff_at TEXT NOT NULL,
             capture_day TEXT NOT NULL,
+            decision_cutoff_at TEXT,
             capture_started_at TEXT NOT NULL,
             capture_completed_at TEXT NOT NULL,
+            timing_class TEXT CHECK (timing_class IN ('pre_decision','post_cutoff') OR timing_class IS NULL),
             status TEXT NOT NULL CHECK (status IN ('captured','data_unavailable')),
             failure_reason TEXT,
+            outcome_map_json TEXT,
             books_json TEXT,
             books_sha256 TEXT,
             attempts INTEGER NOT NULL DEFAULT 1

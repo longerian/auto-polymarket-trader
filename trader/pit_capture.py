@@ -40,6 +40,10 @@ WINDOWS: dict[str, dict[str, Any]] = {
 MAX_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = 2.0
 
+# decision cutoff semantics: production decides roughly `center` before
+# kickoff; a T-window capture is only PRE-DECISION evidence if it completes
+# before that cutoff. `half_width` brackets the usable capture band.
+
 
 @dataclass(frozen=True)
 class CaptureTarget:
@@ -104,8 +108,30 @@ def plan_window(
     return targets
 
 
+def _validate_book_structure(books: list) -> str | None:
+    """Return a failure reason for malformed books, else None.
+    Each book must carry parseable bids/asks lists whose levels have
+    positive Decimal price and size."""
+    for b in books:
+        if not isinstance(b, dict):
+            return "not_dict"
+        for side in ("bids", "asks"):
+            levels = b.get(side)
+            if not isinstance(levels, list):
+                return f"{side}_not_list"
+            for lvl in levels:
+                try:
+                    price = Decimal(str(lvl.get("price")))
+                    size = Decimal(str(lvl.get("size")))
+                    if price <= 0 or size <= 0:
+                        return f"{side}_nonpositive"
+                except Exception:
+                    return f"{side}_unparseable"
+    return None
+
+
 def capture_market(
-    public: _PublicLike, target: CaptureTarget
+    public: _PublicLike, target: CaptureTarget, window_kind: str
 ) -> dict[str, Any]:
     """One bounded capture attempt set for a single market.
 
@@ -131,35 +157,50 @@ def capture_market(
             ]
             books = public.request_books(token_ids)
             completed = _utcnow()
+            cutoff = target.starts_at - WINDOWS[window_kind]["center"]
             if completed > target.starts_at:
                 failure = "kickoff_passed_before_completion"
                 break
             # completeness contract: all 6 expected token books (3 outcomes
-            # x yes/no) must be present; partial books are never 'captured'.
-            returned_ids = {
+            # x yes/no) must be present, structurally valid, non-duplicated;
+            # partial or malformed books are never 'captured'.
+            returned_ids = [
                 str(b.get("asset_id")) for b in books if isinstance(b, dict)
-            }
+            ]
             missing = [t for t in token_ids if t not in returned_ids]
             if missing:
                 failure = f"missing_books:{len(missing)}/{len(token_ids)}"
                 continue
+            if len(set(returned_ids)) != len(returned_ids):
+                failure = "duplicate_asset_ids"
+                continue
+            bad = _validate_book_structure(books)
+            if bad:
+                failure = f"malformed_book:{bad}"
+                continue
+            # immutable outcome -> token direction mapping (evidence for Q3)
+            outcome_map = {
+                str(q.outcome): {"yes": str(q.token_id), "no": str(q.no_token_id)}
+                for q in market.quotes
+            }
             books_json = canonical_json(books)
             return {
                 "market_id": target.market_id,
                 "event_id": target.event_id,
                 "window_kind": None,  # set by caller
                 "kickoff_at": target.starts_at.isoformat(),
+                "decision_cutoff_at": cutoff.isoformat(),
                 "capture_started_at": started.isoformat(),
                 "capture_completed_at": completed.isoformat(),
+                "timing_class": (
+                    "pre_decision" if completed <= cutoff else "post_cutoff"
+                ),
                 "status": "captured",
                 "failure_reason": None,
+                "outcome_map_json": canonical_json(outcome_map),
                 "books_json": books_json,
                 "books_sha256": hashlib.sha256(books_json.encode()).hexdigest(),
                 "attempts": attempts,
-                "best_bid": str(min(
-                    (Decimal(str(lvl.get("price", "1"))) for b in books
-                     if isinstance(b, dict) for lvl in (b.get("bids") or [])),
-                    default=Decimal("0"))),
             }
         except Exception as exc:  # bounded retry, classified by caller
             failure = f"{type(exc).__name__}: {exc}"[:500]
@@ -168,14 +209,18 @@ def capture_market(
         "event_id": target.event_id,
         "window_kind": None,
         "kickoff_at": target.starts_at.isoformat(),
+        "decision_cutoff_at": (
+            target.starts_at - WINDOWS[window_kind]["center"]
+        ).isoformat(),
         "capture_started_at": started.isoformat(),
         "capture_completed_at": _utcnow().isoformat(),
+        "timing_class": None,
         "status": "data_unavailable",
         "failure_reason": failure,
+        "outcome_map_json": None,
         "books_json": None,
         "books_sha256": None,
         "attempts": attempts,
-        "best_bid": None,
     }
 
 
@@ -190,22 +235,45 @@ def run_capture(
     targets = plan_window(conn, now, window_kind)
     stats = {"eligible": len(targets), "captured": 0, "data_unavailable": 0, "skipped_existing": 0}
     for target in targets:
-        row = capture_market(public, target)
-        row["window_kind"] = window_kind
-        capture_day = row["capture_started_at"][:10]
-        # Retry/recovery semantics (review R1-3): a prior 'captured' row is
-        # immutable evidence (skip); a prior 'data_unavailable' row is a
-        # mutable placeholder — a later successful capture REPLACES it.
-        # The UNIQUE(market_id, window_kind, capture_day) index guarantees
-        # concurrent runs cannot double-insert.
-        existing = conn.execute(
-            "SELECT id, status FROM pit_book_snapshots "
-            "WHERE market_id = ? AND window_kind = ? AND capture_day = ?",
-            (target.market_id, window_kind, capture_day),
-        ).fetchone()
-        if existing is not None and existing["status"] == "captured":
+        try:
+            row = capture_market(public, target, window_kind)
+            row["window_kind"] = window_kind
+            capture_day = row["capture_started_at"][:10]
+            # Atomic write (review R2-1): single short transaction per market;
+            # concurrent duplicate insertion loses cleanly via IntegrityError
+            # instead of crashing the whole sidecar run.
+            stats = _persist_row(conn, row, capture_day, stats)
+        except sqlite3.IntegrityError:
+            # concurrent run won the race — keep its row, count and continue
             stats["skipped_existing"] += 1
-            continue
+        except Exception as exc:  # per-market isolation: one bad market never kills the run
+            stats.setdefault("errors", 0)
+            stats["errors"] += 1
+            stats.setdefault("error_detail", []).append(
+                {"market_id": target.market_id, "reason": f"{type(exc).__name__}: {exc}"[:200]}
+            )
+        time.sleep(RETRY_BACKOFF_SECONDS)
+    return stats
+
+
+def _persist_row(
+    conn: sqlite3.Connection, row: dict[str, Any], capture_day: str, stats: dict[str, int]
+) -> dict[str, int]:
+    # Retry/recovery semantics (review R1-3): a prior 'captured' row is
+    # immutable evidence (skip); a prior 'data_unavailable' row is a
+    # mutable placeholder — a later successful capture REPLACES it.
+    # The UNIQUE(market_id, window_kind, capture_day) index guarantees
+    # concurrent runs cannot double-insert.
+    existing = conn.execute(
+        "SELECT id, status FROM pit_book_snapshots "
+        "WHERE market_id = ? AND window_kind = ? AND capture_day = ?",
+        (row["market_id"], row["window_kind"], capture_day),
+    ).fetchone()
+    if existing is not None and existing["status"] == "captured":
+        stats["skipped_existing"] += 1
+        return stats
+    try:
+        conn.execute("BEGIN IMMEDIATE")  # atomic: delete + insert as one txn
         if existing is not None:
             conn.execute(
                 "DELETE FROM pit_book_snapshots WHERE id = ?", (existing["id"],)
@@ -214,22 +282,25 @@ def run_capture(
             """
             INSERT INTO pit_book_snapshots (
               market_id, event_id, window_kind, kickoff_at, capture_day,
-              capture_started_at, capture_completed_at, status,
-              failure_reason, books_json, books_sha256, attempts
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              decision_cutoff_at, capture_started_at, capture_completed_at,
+              timing_class, status, failure_reason, outcome_map_json,
+              books_json, books_sha256, attempts
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 row["market_id"], row["event_id"], row["window_kind"],
-                row["kickoff_at"], capture_day,
-                row["capture_started_at"],
-                row["capture_completed_at"], row["status"],
-                row["failure_reason"], row["books_json"], row["books_sha256"],
+                row["kickoff_at"], capture_day, row["decision_cutoff_at"],
+                row["capture_started_at"], row["capture_completed_at"],
+                row["timing_class"], row["status"], row["failure_reason"],
+                row["outcome_map_json"], row["books_json"], row["books_sha256"],
                 row["attempts"],
             ),
         )
         conn.commit()
-        stats[row["status"]] += 1
-        time.sleep(RETRY_BACKOFF_SECONDS)
+    except Exception:
+        conn.rollback()
+        raise
+    stats[row["status"]] += 1
     return stats
 
 

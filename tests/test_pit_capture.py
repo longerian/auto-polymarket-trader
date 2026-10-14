@@ -26,12 +26,13 @@ class FakePublic:
             raise ConnectionError("boom")
 
         class Q:
-            def __init__(self, token_id, no_token_id):
+            def __init__(self, token_id, no_token_id, outcome="HOME"):
                 self.token_id = token_id
                 self.no_token_id = no_token_id
+                self.outcome = outcome
 
         class M:
-            quotes = (Q("100", "101"), Q("102", "103"), Q("104", "105"))
+            quotes = (Q("100", "101", "HOME"), Q("102", "103", "DRAW"), Q("104", "105", "AWAY"))
 
         return M()
 
@@ -75,7 +76,7 @@ def test_capture_success_row_has_full_evidence():
     conn = _db()
     starts = _seed_market(conn)
     t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
-    row = pit_capture.capture_market(FakePublic(), t)
+    row = pit_capture.capture_market(FakePublic(), t, 'T24')
     assert row["status"] == "captured"
     assert row["books_sha256"] and len(row["books_sha256"]) == 64
     books = json.loads(row["books_json"])
@@ -88,7 +89,7 @@ def test_bounded_retry_then_data_unavailable_never_fabricates():
     conn = _db()
     _seed_market(conn)
     t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
-    row = pit_capture.capture_market(FakePublic(fail_times=99), t)
+    row = pit_capture.capture_market(FakePublic(fail_times=99), t, 'T24')
     assert row["status"] == "data_unavailable"
     assert row["failure_reason"] and row["books_json"] is None
     assert row["attempts"] == pit_capture.MAX_ATTEMPTS
@@ -98,7 +99,7 @@ def test_transient_failure_recovers_within_budget():
     conn = _db()
     _seed_market(conn)
     t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
-    row = pit_capture.capture_market(FakePublic(fail_times=1), t)
+    row = pit_capture.capture_market(FakePublic(fail_times=1), t, 'T24')
     assert row["status"] == "captured"
     assert row["attempts"] == 2
 
@@ -132,7 +133,7 @@ def test_partial_books_rejected_as_missing_books():
         def request_books(self, token_ids):
             return super().request_books(token_ids)[:4]  # drop 2 of 6
 
-    row = pit_capture.capture_market(PartialPublic(), t)
+    row = pit_capture.capture_market(PartialPublic(), t, 'T24')
     assert row["status"] == "data_unavailable"
     assert row["failure_reason"].startswith("missing_books:2/")
 
@@ -167,3 +168,97 @@ def test_cli_constructs_real_public_adapter():
     import inspect
     src = inspect.getsource(pit_capture.main)
     assert "httpx.Client(timeout=20)" in src
+
+
+def test_duplicate_asset_ids_rejected():
+    conn = _db()
+    _seed_market(conn)
+    t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
+
+    class DupePublic(FakePublic):
+        def request_books(self, token_ids):
+            books = super().request_books(token_ids)
+            return books + [dict(books[0])]  # duplicate asset_id
+
+    row = pit_capture.capture_market(DupePublic(), t, "T24")
+    assert row["status"] == "data_unavailable"
+    assert row["failure_reason"] == "duplicate_asset_ids"
+
+
+def test_malformed_book_rejected():
+    conn = _db()
+    _seed_market(conn)
+    t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
+
+    class BadPublic(FakePublic):
+        def request_books(self, token_ids):
+            books = super().request_books(token_ids)
+            books[0] = {**books[0], "bids": [{"price": "nan", "size": "10"}]}
+            return books
+
+    row = pit_capture.capture_market(BadPublic(), t, "T24")
+    assert row["status"] == "data_unavailable"
+    assert row["failure_reason"].startswith("malformed_book:")
+
+
+def test_captured_row_has_timing_class_and_outcome_map():
+    conn = _db()
+    _seed_market(conn)
+    t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
+
+    class NamedPublic(FakePublic):
+        def refresh_market(self, market_id, *, event_id=None, league=None):
+            m = super().refresh_market(market_id, event_id=event_id, league=league)
+
+            class Q2:
+                def __init__(self, name, yes, no):
+                    self.outcome = name
+                    self.token_id = yes
+                    self.no_token_id = no
+
+            class M2:
+                quotes = (Q2("HOME", "100", "101"), Q2("DRAW", "102", "103"), Q2("AWAY", "104", "105"))
+            return M2()
+
+    row = pit_capture.capture_market(NamedPublic(), t, "T24")
+    assert row["status"] == "captured"
+    # kickoff in ~24h, T24 cutoff = kickoff-24h ≈ now → pre_decision
+    assert row["timing_class"] in ("pre_decision", "post_cutoff")
+    om = json.loads(row["outcome_map_json"])
+    assert om["HOME"] == {"yes": "100", "no": "101"}
+    assert row["decision_cutoff_at"]
+
+
+def test_cli_smoke_real_entrypoint():
+    import subprocess
+    import sys as _sys
+    r = subprocess.run(
+        [_sys.executable, "-m", "trader.pit_capture", "--help"],
+        capture_output=True, text=True, cwd=".", timeout=60,
+    )
+    assert r.returncode == 0, r.stderr
+    assert "capture" in r.stdout and "report" in r.stdout
+
+
+def test_concurrent_integrity_error_does_not_crash_run():
+    conn = _db()
+    conn.row_factory = sqlite3.Row  # run_capture needs Row access
+    _seed_market(conn)
+    import unittest.mock as mock
+
+    real_persist = pit_capture._persist_row
+
+    def race_then_clean(conn, row, day, stats):
+        # simulate a concurrent run inserting first: unique index fires
+        conn.execute(
+            "INSERT INTO pit_book_snapshots (market_id, event_id, window_kind,"
+            " kickoff_at, capture_day, capture_started_at, capture_completed_at, status)"
+            " VALUES (?,'e1','T24','k',?,'a','b','captured')",
+            (row["market_id"], day),
+        )
+        conn.commit()
+        return real_persist(conn, row, day, stats)
+
+    with mock.patch.object(pit_capture, "_persist_row", race_then_clean):
+        stats = pit_capture.run_capture(conn, FakePublic(), "T24")
+    assert stats["skipped_existing"] == 1  # lost race cleanly, run survived
