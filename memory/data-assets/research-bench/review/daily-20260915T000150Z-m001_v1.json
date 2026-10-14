@@ -1,29 +1,38 @@
 [
-  {
-    "case_id": "daily-20260915T000150Z-m001",
-    "judges": [
-      {
-        "judge_id": "judge-a",
-        "label": "WATCH",
-        "confidence": 0.62,
-        "material_evidence_ids": [
-          "evidence-0-wincomparator",
-          "evidence-1-espn",
-          "evidence-2-sportskeeda"
-        ]
-      },
-      {
-        "judge_id": "judge-b",
-        "label": "WATCH",
-        "confidence": 0.7,
-        "material_evidence_ids": [
-          "evidence-0-wincomparator",
-          "evidence-1-espn",
-          "evidence-2-sportskeeda",
-          "evidence-4-wincomparator"
-        ]
-      }
-    ],
-    "reason": "low_confidence"
+ {
+  "case_id": "daily-20260915T000150Z-m001",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.62,
+    "material_evidence_ids": [
+     "evidence-0-wincomparator",
+     "evidence-1-espn",
+     "evidence-2-sportskeeda"
+    ]
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "WATCH",
+    "confidence": 0.7,
+    "material_evidence_ids": [
+     "evidence-0-wincomparator",
+     "evidence-1-espn",
+     "evidence-2-sportskeeda",
+     "evidence-4-wincomparator"
+    ]
+   }
+  ],
+  "reason": "low_confidence",
+  "adjudication": {
+   "adjudicated_by": "human-delegate-ai",
+   "adjudicated_at": "2026-10-14T14:47:42+00:00",
+   "final_label": "WATCH",
+   "method": "precedent+actual-result",
+   "authorized": "2026-10-14 Discord #evolve 用户授权代裁（沿用评研究质量非赛果、单源撑排序从严、同场不同lineage终态一致先例）",
+   "result_evidence": "Omonia 1-0 Celta（2026-09-16 欧联，home 主胜）；研究 away 0.45 首选未命中（赛果 miss）。双判一致 WATCH 0.62/0.70：塞浦路斯联赛数据稀疏、研究自认局限，反方剧本兑现属诚实 miss 非研究缺陷，但双判一致 WATCH 维持，判 WATCH",
+   "note": "Omonia 1-0 Celta（2026-09-16 欧联，home 主胜）；研究 away 0.45 首选未命中（赛果 miss）。双判一致 WATCH 0.62/0.70：塞浦路斯联赛数据稀疏、研究自认局限，反方剧本兑现属诚实 miss 非研究缺陷，但双判一致 WATCH 维持，判 WATCH"
   }
+ }
 ]

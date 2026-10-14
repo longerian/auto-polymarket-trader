@@ -1,30 +1,39 @@
 [
-  {
-    "case_id": "edge-sized-v2:20260913T120153Z:4046412",
-    "judges": [
-      {
-        "judge_id": "judge-a",
-        "label": "WATCH",
-        "confidence": 0.65,
-        "material_evidence_ids": [
-          "evidence-0-sports-mole",
-          "evidence-1-sports-mole",
-          "evidence-2-toffeeweb",
-          "evidence-4-toffeeweb"
-        ]
-      },
-      {
-        "judge_id": "judge-b",
-        "label": "CLEAR",
-        "confidence": 0.7,
-        "material_evidence_ids": [
-          "evidence-0-sports-mole",
-          "evidence-1-sports-mole",
-          "evidence-2-toffeeweb",
-          "evidence-4-toffeeweb"
-        ]
-      }
-    ],
-    "reason": "judge_disagreement"
+ {
+  "case_id": "edge-sized-v2:20260913T120153Z:4046412",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.65,
+    "material_evidence_ids": [
+     "evidence-0-sports-mole",
+     "evidence-1-sports-mole",
+     "evidence-2-toffeeweb",
+     "evidence-4-toffeeweb"
+    ]
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "CLEAR",
+    "confidence": 0.7,
+    "material_evidence_ids": [
+     "evidence-0-sports-mole",
+     "evidence-1-sports-mole",
+     "evidence-2-toffeeweb",
+     "evidence-4-toffeeweb"
+    ]
+   }
+  ],
+  "reason": "judge_disagreement",
+  "adjudication": {
+   "adjudicated_by": "human-delegate-ai",
+   "adjudicated_at": "2026-10-14T14:47:42+00:00",
+   "final_label": "CLEAR",
+   "method": "precedent+actual-result",
+   "authorized": "2026-10-14 Discord #evolve 用户授权代裁（沿用评研究质量非赛果、单源撑排序从严、同场不同lineage终态一致先例）",
+   "result_evidence": "同场 Como vs Parma（daily-m001 已裁 CLEAR）：证据集相同（Sports Mole+Toffeeweb 双源）、研究方向命中；同场不同 lineage 终态一致，判 CLEAR",
+   "note": "同场 Como vs Parma（daily-m001 已裁 CLEAR）：证据集相同（Sports Mole+Toffeeweb 双源）、研究方向命中；同场不同 lineage 终态一致，判 CLEAR"
   }
+ }
 ]

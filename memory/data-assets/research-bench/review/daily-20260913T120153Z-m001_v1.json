@@ -1,29 +1,38 @@
 [
-  {
-    "case_id": "daily-20260913T120153Z-m001",
-    "judges": [
-      {
-        "judge_id": "judge-a",
-        "label": "WATCH",
-        "confidence": 0.65,
-        "material_evidence_ids": [
-          "evidence-0-sports-mole",
-          "evidence-1-sports-mole",
-          "evidence-2-toffeeweb",
-          "evidence-4-toffeeweb"
-        ]
-      },
-      {
-        "judge_id": "judge-b",
-        "label": "CLEAR",
-        "confidence": 0.65,
-        "material_evidence_ids": [
-          "evidence-0-sports-mole",
-          "evidence-2-toffeeweb",
-          "evidence-4-toffeeweb"
-        ]
-      }
-    ],
-    "reason": "judge_disagreement"
+ {
+  "case_id": "daily-20260913T120153Z-m001",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.65,
+    "material_evidence_ids": [
+     "evidence-0-sports-mole",
+     "evidence-1-sports-mole",
+     "evidence-2-toffeeweb",
+     "evidence-4-toffeeweb"
+    ]
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "CLEAR",
+    "confidence": 0.65,
+    "material_evidence_ids": [
+     "evidence-0-sports-mole",
+     "evidence-2-toffeeweb",
+     "evidence-4-toffeeweb"
+    ]
+   }
+  ],
+  "reason": "judge_disagreement",
+  "adjudication": {
+   "adjudicated_by": "human-delegate-ai",
+   "adjudicated_at": "2026-10-14T14:47:42+00:00",
+   "final_label": "CLEAR",
+   "method": "precedent+actual-result",
+   "authorized": "2026-10-14 Discord #evolve 用户授权代裁（沿用评研究质量非赛果、单源撑排序从严、同场不同lineage终态一致先例）",
+   "result_evidence": "Como 2-1 Parma（2026-09-14 意甲，gamma resolution home）；研究 home 0.60 首选命中。分歧案：证据 Sports Mole×2 + Toffeeweb×2 两独立出版方，结构检查全过，judge-a WATCH 0.65 系对证据广度的保守质疑，无 material 结构缺陷；沿用 9/17 PSG-Monaco 分歧裁 CLEAR 先例，判 CLEAR",
+   "note": "Como 2-1 Parma（2026-09-14 意甲，gamma resolution home）；研究 home 0.60 首选命中。分歧案：证据 Sports Mole×2 + Toffeeweb×2 两独立出版方，结构检查全过，judge-a WATCH 0.65 系对证据广度的保守质疑，无 material 结构缺陷；沿用 9/17 PSG-Monaco 分歧裁 CLEAR 先例，判 CLEAR"
   }
+ }
 ]
