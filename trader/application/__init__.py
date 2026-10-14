@@ -433,6 +433,29 @@ authorized policy, admission, schedulability, child success, parent
 success, or run GREEN claim — and the composition creates no binding
 or job row, exposes no write API, and performs no provider, Agent,
 clock, or network call.
+
+It also exposes the additive V3-04V3d3c2 durable parent and
+sequence-4 read-only chain proof composition in
+``trader.application.sidecar_parent_sequence4_proof``: the narrow
+one-method ``SidecarParentSequence4ProofPort`` Protocol over the one
+read-only durable parent scene repository seam, the closed
+``SidecarParentSequence4SourceMode`` classification, the plain
+immutable ``SidecarParentSequence4SourceProof`` value, and the one
+``prove_sidecar_parent_sequence4_source(port, completion)`` function
+that revalidates exactly one genuine committed c4c2 completion
+through the unchanged c4d1/c4c2 genuine-source handoff, performs
+exactly one repository read by the derived occurrence id, and
+independently compares the persisted sequence-4 row — recorded
+metadata included — plus the immutable parent lineage to the genuine
+source. The returned proof distinguishes the current head 4 from a
+historical slot under a complete valid head 5–8 and exposes the
+strictly decoded current parent status/attempt/lease as observations
+of that one completed read view only: it is never new-write
+permission, exact replay, registered children, schedulable, child
+success, parent finish, or run GREEN, a short prefix or a different
+source is typed fixed-text corruption and never a partial value, and
+the composition creates no binding or job row, exposes no write API,
+and performs no provider, Agent, clock, or network call.
 """
 
 from trader.application.product_control_read import (
@@ -550,6 +573,12 @@ from trader.application.sidecar_intent_issuance import (
     SidecarIntentIssuancePort,
     SidecarIntentIssuanceResult,
     SidecarNextIntentIssuanceService,
+)
+from trader.application.sidecar_parent_sequence4_proof import (
+    SidecarParentSequence4ProofPort,
+    SidecarParentSequence4SourceMode,
+    SidecarParentSequence4SourceProof,
+    prove_sidecar_parent_sequence4_source,
 )
 from trader.application.sidecar_prepare_assembler import (
     DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
@@ -986,6 +1015,9 @@ __all__ = [
     "SidecarChildBindingEvidenceStructure",
     "SidecarChildBindingRowStructure",
     "SidecarChildBindingStructuralReadPort",
+    "SidecarParentSequence4ProofPort",
+    "SidecarParentSequence4SourceMode",
+    "SidecarParentSequence4SourceProof",
     "VerifySidecarCollectEffectRequest",
     "VerifySidecarPrepareEffectRequest",
     "VerifySidecarSpawnEffectRequest",
@@ -1001,4 +1033,5 @@ __all__ = [
     "encode_sidecar_child_job_snapshot",
     "validate_sidecar_child_binding_evidence_rows",
     "read_sidecar_child_binding_structural_evidence",
+    "prove_sidecar_parent_sequence4_source",
 ]

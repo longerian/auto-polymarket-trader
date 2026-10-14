@@ -2167,11 +2167,16 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # the same public values with no port and no persistence,
         # V3-04V3d3b added the pure child-binding evidence codec
         # module over the same public values with no port and no
-        # persistence, and V3-04V3d3c1 added the read-only persisted
+        # persistence, V3-04V3d3c1 added the read-only persisted
         # child-binding structural read composition whose one-method
         # port delegates to the read-only sidecar repository seam over
         # the same public values (a read-only table-scoped seam, never
-        # a Product Control surface and never a write);
+        # a Product Control surface and never a write), and
+        # V3-04V3d3c2 added the read-only durable parent sequence-4
+        # chain proof composition whose one-method port delegates to
+        # the read-only durable parent scene repository seam over the
+        # same public values (likewise a read-only table-scoped seam,
+        # never a Product Control surface and never a write);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2195,6 +2200,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_job_spec.py",
             "sidecar_child_binding_evidence.py",
             "sidecar_child_binding_structural_read.py",
+            "sidecar_parent_sequence4_proof.py",
         ):
             continue
         source = path.read_text(encoding="utf-8")

@@ -47,6 +47,10 @@ from trader.persistence.sidecar_child_binding_read import (
     _CHILD_BINDING_READ_REPOSITORY_CAPABILITY,
     SidecarChildBindingReadRepository,
 )
+from trader.persistence.sidecar_parent_sequence4_read import (
+    _PARENT_SEQUENCE4_READ_REPOSITORY_CAPABILITY,
+    SidecarParentSequence4ReadRepository,
+)
 from trader.persistence.sidecar_repository import (
     _SIDECAR_REPOSITORY_CAPABILITY,
     DailyReviewSidecarRepository,
@@ -59,8 +63,9 @@ class CandidateStore:
     One connection, one store authority: the candidate repository, the
     narrower scheduled-job repository, the V3-03C2a agent acceptance
     repository, the V3-04V1 daily-review sidecar repository, the
-    V3-04V3d3c1 read-only structural child-job binding repository, and
-    the V3-03C2b publication repository (constructed
+    V3-04V3d3c1 read-only structural child-job binding repository, the
+    V3-04V3d3c2 read-only durable parent sequence-4 scene repository,
+    and the V3-03C2b publication repository (constructed
     per explicit root through ``publication_repository(root)``) share
     the same validated connection; there is no second SQLite truth.
     """
@@ -74,6 +79,7 @@ class CandidateStore:
         acceptance_repository: AgentAcceptanceRepository,
         sidecar_repository: DailyReviewSidecarRepository,
         child_binding_read_repository: SidecarChildBindingReadRepository,
+        parent_sequence4_read_repository: SidecarParentSequence4ReadRepository,
     ) -> None:
         self.conn = conn
         self.path = path
@@ -82,6 +88,7 @@ class CandidateStore:
         self._acceptance_repository = acceptance_repository
         self._sidecar_repository = sidecar_repository
         self._child_binding_read_repository = child_binding_read_repository
+        self._parent_sequence4_read_repository = parent_sequence4_read_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
@@ -120,6 +127,9 @@ class CandidateStore:
             child_binding_read_repository = SidecarChildBindingReadRepository(
                 conn, _CHILD_BINDING_READ_REPOSITORY_CAPABILITY
             )
+            parent_sequence4_read_repository = SidecarParentSequence4ReadRepository(
+                conn, _PARENT_SEQUENCE4_READ_REPOSITORY_CAPABILITY
+            )
         except BaseException:
             conn.close()
             raise
@@ -131,6 +141,7 @@ class CandidateStore:
             acceptance_repository,
             sidecar_repository,
             child_binding_read_repository,
+            parent_sequence4_read_repository,
         )
 
     def repository(self) -> CandidateRepository:
@@ -165,6 +176,21 @@ class CandidateStore:
         an exact replay resolver, and never a second SQLite truth.
         """
         return self._child_binding_read_repository
+
+    def parent_sequence4_read_repository(
+        self,
+    ) -> SidecarParentSequence4ReadRepository:
+        """The narrow V3-04V3d3c2 read-only durable parent scene
+        repository.
+
+        Constructed from this store's same validated isolated V3
+        connection; it owns only the bounded strictly decoded read-only
+        scene over one occurrence's registration, parent projection,
+        transition-event ledger, and checkpoint ledger. It is read-only
+        evidence, never a writer, a capability, or a sequence-4
+        authority, and never a second SQLite truth.
+        """
+        return self._parent_sequence4_read_repository
 
     def publication_repository(self, root: str | Path) -> AgentPublicationRepository:
         """The narrow V3-03C2b immutable publication repository.

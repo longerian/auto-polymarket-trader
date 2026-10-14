@@ -1942,10 +1942,12 @@ def test_module_imports_only_allowed_dependencies():
     # contracts, V3-04V3d1 added the additive prospective
     # child-job specification projection module over the same existing
     # contracts, V3-04V3d3b added the additive pure child-binding
-    # evidence codec module over the same existing contracts, and
+    # evidence codec module over the same existing contracts,
     # V3-04V3d3c1 added the additive persisted child-binding
     # structural read composition module over the same existing
-    # contracts; the 04A
+    # contracts, and V3-04V3d3c2 added the additive durable parent
+    # sequence-4 read-only chain proof composition module over the
+    # same existing contracts; the 04A
     # module's own dependency
     # fence above is unchanged.
     assert package_imports == {
@@ -1969,6 +1971,7 @@ def test_module_imports_only_allowed_dependencies():
         "trader.application.sidecar_child_job_spec",
         "trader.application.sidecar_child_binding_evidence",
         "trader.application.sidecar_child_binding_structural_read",
+        "trader.application.sidecar_parent_sequence4_proof",
         "trader.persistence.sidecar_spawn_attempt_request",
         "trader.persistence.sidecar_spawn_provider_outcome",
         "trader.persistence.sidecar_spawn_provider_reconciliation",

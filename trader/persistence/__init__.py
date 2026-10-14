@@ -19,7 +19,12 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``CandidateStore.child_job_binding_read_repository()`` (the one
   read-only V3-04V3d3c1 structural binding seam: untrusted snapshot
   evidence only, never a writer, registration verdict, or exact
-  replay resolver), and
+  replay resolver),
+  ``CandidateStore.parent_sequence4_read_repository()`` (the one
+  read-only V3-04V3d3c2 durable parent sequence-4 scene seam: one
+  bounded one-view strictly decoded read of the registration, parent
+  projection, transition-event ledger, and checkpoint ledger, never a
+  writer, capability, or sequence-4 authority), and
   ``CandidateStore.publication_repository(root)``: none of the repository
   classes is part of the package public API, and each constructor
   itself fails closed — an arbitrary, unvalidated, V2, mixed,
@@ -92,7 +97,13 @@ routing. It owns a completely isolated V3-only SQLite store:
   binding handoff — the plain immutable untrusted
   ``SidecarChildBindingStructuralRowSnapshot`` with its fixed redacted
   repr plus its typed rejection/corruption/read-unavailable error
-  trio — is re-exported from the read-only binding repository module;
+  trio — is re-exported from the read-only binding repository module,
+  as is the V3-04V3d3c2 read-only durable parent sequence-4 scene
+  handoff — the plain immutable
+  ``SidecarParentSequence4DurableScene`` with its fixed redacted repr,
+  the frozen ``SIDECAR_PARENT_EVENT_PROOF_BUDGET`` read ceiling, and
+  its own typed rejection/corruption/read-unavailable error trio —
+  from the read-only parent scene repository module;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -145,6 +156,9 @@ from trader.persistence.errors import (
     SidecarChildBindingReadUnavailable,
     SidecarOccurrenceConflict,
     SidecarOccurrenceCorruption,
+    SidecarParentSequence4ReadCorruption,
+    SidecarParentSequence4ReadRejection,
+    SidecarParentSequence4ReadUnavailable,
     SidecarRegistrationRejection,
     SidecarSpawnAttemptConflict,
     SidecarSpawnAttemptCorruption,
@@ -185,6 +199,10 @@ from trader.persistence.serialization import (
 )
 from trader.persistence.sidecar_child_binding_read import (
     SidecarChildBindingStructuralRowSnapshot,
+)
+from trader.persistence.sidecar_parent_sequence4_read import (
+    SIDECAR_PARENT_EVENT_PROOF_BUDGET,
+    SidecarParentSequence4DurableScene,
 )
 from trader.persistence.sidecar_spawn_attempt_request import (
     SidecarSpawnAttemptRequest,
@@ -310,6 +328,11 @@ __all__ = [
     "SidecarChildBindingReadRejection",
     "SidecarChildBindingReadUnavailable",
     "SidecarChildBindingStructuralRowSnapshot",
+    "SIDECAR_PARENT_EVENT_PROOF_BUDGET",
+    "SidecarParentSequence4DurableScene",
+    "SidecarParentSequence4ReadCorruption",
+    "SidecarParentSequence4ReadRejection",
+    "SidecarParentSequence4ReadUnavailable",
     "SidecarEvidenceRef",
     "SidecarOccurrenceConflict",
     "SidecarOccurrenceCorruption",
