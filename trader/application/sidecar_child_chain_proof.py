@@ -59,16 +59,19 @@ rows; a partial or malformed present batch can never become absence.
 
 The read repository is strict, but the port itself is not the
 repository, so before any proof leaves this composition the frozen
-scene contract, the per-child exact nested identity/error scalar
-contract on the current projection **and on every event's prior and
-result snapshots**, and the per-record canonical fingerprint and
-kernel semantics run again over the returned scene's own values — a
-structurally shape-valid but internally false scene, such as a
+scene contract, the per-child **complete exact snapshot contract** —
+the existing d3b encoder's own strict fence over every nested
+identity, error, status, instant, counter, and evidence scalar's
+exact built-in class, applied to the current projection **and to both
+snapshots of every event** — and the per-record canonical fingerprint
+and kernel semantics run again over the returned scene's own values —
+a structurally shape-valid but internally false scene, such as a
 reforged record digest, a kernel-false recorded result, or an
-equal-content scalar impostor inside a projection or an embedded
-event snapshot, is typed fixed-text corruption and never a proof. Over
-the proven scene the composition then proves the complete binding
-batch through the existing unchanged d3b structural
+equal-content scalar impostor (a ``str`` subclass ``subject_id``,
+``input_ref``, or any other nested scalar) inside a projection or an
+embedded event snapshot, is typed fixed-text corruption and never a
+proof. Over the proven scene the composition then proves the complete
+binding batch through the existing unchanged d3b structural
 validator — every BLOB independently decoded under the canonical
 UTF-8 JSON profile, all four digests recomputed, every redundant
 column and the complete 1..64 canonical membership checked against the
@@ -92,12 +95,13 @@ unavailable/uncertain read — neither collapsed nor wrapped.
 
 The module imports only the standard library, the public pure c4d1
 projector, the public pure d3b codec entries with their existing
-module-private strict decode handoff, the public ``trader.jobs``
-status, identity, transition-kernel, and chain vocabularies, the
-persistence error taxonomy, the public pure transition chain
-validator and canonical fingerprint/kernel helpers, and the read
-repository's plain scene value contract. It must not be imported by
-any scheduler, Agent, Product Control, CLI, V2, or trading module.
+module-private strict decode and exact-snapshot handoffs, the public
+``trader.jobs`` status, identity, transition-kernel, and chain
+vocabularies, the persistence error taxonomy, the public pure
+transition chain validator and canonical fingerprint/kernel helpers,
+and the read repository's plain scene value contract. It must not be
+imported by any scheduler, Agent, Product Control, CLI, V2, or
+trading module.
 """
 
 from __future__ import annotations
@@ -111,6 +115,7 @@ from trader.application.sidecar_child_binding_evidence import (
     SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION,
     _decode_canonical_object,
     _decode_snapshot_object,
+    _snapshot_is_encodable,
     validate_sidecar_child_binding_evidence_rows,
 )
 from trader.application.sidecar_child_job_spec import (
@@ -119,10 +124,7 @@ from trader.application.sidecar_child_job_spec import (
 )
 from trader.jobs import (
     DomainJob,
-    ErrorClassification,
-    JobIdentity,
     JobStatus,
-    JobSubjectType,
     JobTransition,
     JobTransitionResult,
 )
@@ -592,102 +594,44 @@ def _child_scene_self_consistent(
 ) -> None:
     """Reprove one returned child scene's own complete semantics.
 
-    Reruns the child projection's frozen constructor and exact nested
-    identity/error scalar contract, then every event record's own
-    frozen constructors — the record, its command, its result, and
-    both embedded snapshots — each embedded snapshot's exact nested
-    identity/error scalar contract included, re-derives each command's
-    canonical semantic fingerprint, and replays the unchanged kernel,
-    requiring the originally recorded fingerprint and result exactly:
-    a reforged digest, a kernel-false result, or an equal-content
-    scalar impostor inside a prior or result snapshot beside an intact
-    chain shape can never prove anything.
+    Reruns the frozen constructors of every event record — the record,
+    its command, its result, and both embedded snapshots — then the
+    complete exact snapshot contract over the current projection and
+    both snapshots of every event, through the existing d3b encoder's
+    own strict fence: every nested identity, error, status, instant,
+    counter, and evidence scalar's exact built-in class, with the
+    identity, error, and ``DomainJob`` constructors rerun inside. An
+    equal-content scalar impostor — a ``str`` subclass
+    ``subject_id``, ``input_ref``, or any other nested scalar —
+    survives the constructors, every content comparison, the kernel
+    replay, and the pure chain validator, so only that complete
+    exact-class fence rejects it before any comparison,
+    classification, or proof. Finally each command's canonical
+    semantic fingerprint is re-derived and the unchanged kernel
+    replayed, requiring the originally recorded fingerprint and
+    result exactly: a reforged digest or kernel-false result beside
+    an intact chain shape can never prove anything.
     """
 
     projection = child.current_projection
-    DomainJob.__post_init__(projection)
-    _require_exact_identity(projection.identity)
-    _require_exact_error(projection)
+    if not _snapshot_is_encodable(projection):
+        raise ValueError(_SCENE_INTEGRITY_TEXT)
     for record in child.transition_events:
         JobTransitionEventRecord.__post_init__(record)
         JobTransition.__post_init__(record.command)
         JobTransitionResult.__post_init__(record.result)
         DomainJob.__post_init__(record.prior_job)
         DomainJob.__post_init__(record.result.job)
-        # The exact nested identity/error scalar contract holds for
-        # **every** embedded snapshot, never only the projection: an
-        # equal-content scalar impostor — for example a ``str``
-        # subclass ``subject_id`` inside one event's prior or result
-        # snapshot — survives the constructors, every content
-        # comparison, the kernel replay, and the pure chain validator,
-        # so only these exact-class fences reject it before any
-        # comparison, classification, or proof.
-        _require_exact_identity(record.prior_job.identity)
-        _require_exact_error(record.prior_job)
-        _require_exact_identity(record.result.job.identity)
-        _require_exact_error(record.result.job)
+        # The complete exact snapshot contract holds for **every**
+        # embedded snapshot, never only the projection.
+        if not _snapshot_is_encodable(record.prior_job) or not _snapshot_is_encodable(
+            record.result.job
+        ):
+            raise ValueError(_SCENE_INTEGRITY_TEXT)
         if job_transition_semantic_fingerprint(record.command) != (record.fingerprint):
             raise ValueError(_SCENE_INTEGRITY_TEXT)
         if apply_job_transition(record.prior_job, record.command) != record.result:
             raise ValueError(_SCENE_INTEGRITY_TEXT)
-
-
-def _require_exact_identity(identity: object) -> None:
-    """Require the exact nested child-identity value contract.
-
-    ``DomainJob.__post_init__`` only requires an identity *instance*
-    and ``JobIdentity``'s own text checks are ``isinstance``-based, so
-    an equal-content scalar impostor — for example a ``str`` subclass
-    ``subject_id`` — survives every content comparison and the chain
-    validators. This boundary reruns the public pure identity
-    constructor and then requires every nested scalar's exact built-in
-    class — the established c4c2/d3c2 idiom — so the impostor rejects
-    as typed fixed-text corruption before any comparison,
-    classification, or proof.
-    """
-
-    if type(identity) is not JobIdentity:
-        _corrupt(_SCENE_INTEGRITY_TEXT)
-    constructor_ok = True
-    try:
-        JobIdentity.__post_init__(identity)
-    except Exception:
-        constructor_ok = False
-    if not constructor_ok or (
-        type(identity.job_id) is not str
-        or type(identity.job_type) is not str
-        or type(identity.subject_type) is not JobSubjectType
-        or type(identity.subject_id) is not str
-        or type(identity.idempotency_key) is not str
-    ):
-        _corrupt(_SCENE_INTEGRITY_TEXT)
-
-
-def _require_exact_error(job: DomainJob) -> None:
-    """Require the exact optional nested error classification.
-
-    ``DomainJob.__post_init__`` checks the optional
-    ``error_classification`` only by object class, so a reflectively
-    malformed nested value still passes the constructor and every
-    content comparison. This boundary requires the exact public
-    :class:`ErrorClassification` value whenever one is present and
-    reruns its public constructor, normalizing every failure to the
-    fixed integrity corruption category. A genuinely terminal child
-    carrying a well-formed classification stays valid scene truth.
-    """
-
-    error_classification = job.error_classification
-    if error_classification is None:
-        return
-    if type(error_classification) is not ErrorClassification:
-        _corrupt(_SCENE_INTEGRITY_TEXT)
-    constructor_ok = True
-    try:
-        ErrorClassification.__post_init__(error_classification)
-    except Exception:
-        constructor_ok = False
-    if not constructor_ok:
-        _corrupt(_SCENE_INTEGRITY_TEXT)
 
 
 # -- shared fixed helpers ------------------------------------------------------------

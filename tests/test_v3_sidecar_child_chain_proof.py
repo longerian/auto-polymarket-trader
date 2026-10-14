@@ -58,8 +58,10 @@ fresh fixed value-free errors of the exact categories — including
 constructed persistence errors of the three read categories, an
 unexpected persistence subclass, a callable raising hostile text, a
 scene whose attribute access raises typed or generic hostile errors,
-an equal-content scalar impostor inside a child projection, a
-reforged record digest, and scrambled children — with distinct
+an equal-content scalar impostor — nested identity or input-ref
+scalars alike — inside a child projection or inside an event's prior
+or result snapshot, a reforged record digest, and scrambled
+children — with distinct
 messages kept only through the exact closed fixed-text whitelist; the
 genuine source validated before the port is touched at all; and the
 existing d3c1/d3c2 read transactions never joined or claimed atomic
@@ -1584,6 +1586,89 @@ def test_a_result_snapshot_scalar_impostor_is_corruption(tmp_path):
                 result_job.identity,
                 subject_id=_StrSub(result_job.identity.subject_id),
             ),
+        )
+        served_result = dataclasses.replace(record.result, job=impostor_result_job)
+        served_record = dataclasses.replace(record, result=served_result)
+        served_child = dataclasses.replace(child, transition_events=(served_record,))
+        served = dataclasses.replace(
+            scene_value,
+            children=(served_child, *scene_value.children[1:]),
+        )
+        assert impostor_result_job == result_job
+        assert served_child == child
+        with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
+            prove_sidecar_child_job_chains(_ServingPort(served), completion)
+        _clean(excinfo, *_VALUE_FREE_GUARD_TOKENS)
+
+
+def test_a_projection_input_ref_impostor_is_corruption(tmp_path):
+    # The reproduced Codex R2 probe (1): one zero-event child's current
+    # projection carries an equal-content str subclass input_ref. The
+    # DomainJob constructor accepts it and content equality with the
+    # binding's decoded initial snapshot holds, so only the complete
+    # exact snapshot contract rejects it.
+    with c4b1._attempt_scene(tmp_path, "impostor-ref.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        scene_value = _valid_scene(scene, completion)
+        child = scene_value.children[0]
+        projection = child.current_projection
+        impostor = dataclasses.replace(
+            projection, input_ref=_StrSub(projection.input_ref)
+        )
+        served_child = dataclasses.replace(child, current_projection=impostor)
+        served = dataclasses.replace(
+            scene_value,
+            children=(served_child, *scene_value.children[1:]),
+        )
+        assert impostor == projection
+        assert served_child == child
+        with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
+            prove_sidecar_child_job_chains(_ServingPort(served), completion)
+        _clean(excinfo, *_VALUE_FREE_GUARD_TOKENS)
+
+
+def test_a_prior_snapshot_input_ref_impostor_is_corruption(tmp_path):
+    # The reproduced Codex R2 probe (2): after a valid claim event,
+    # only the prior snapshot's input_ref is the equal-content str
+    # subclass; the kernel replay and every content comparison stay
+    # satisfied.
+    with c4b1._attempt_scene(tmp_path, "impostor-prior-ref.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        _advance_child(scene.store.conn, seeded[0], "claimed")
+        scene_value = _valid_scene(scene, completion)
+        child = scene_value.children[0]
+        record = child.transition_events[0]
+        prior = record.prior_job
+        impostor_prior = dataclasses.replace(prior, input_ref=_StrSub(prior.input_ref))
+        served_record = dataclasses.replace(record, prior_job=impostor_prior)
+        served_child = dataclasses.replace(child, transition_events=(served_record,))
+        served = dataclasses.replace(
+            scene_value,
+            children=(served_child, *scene_value.children[1:]),
+        )
+        assert impostor_prior == prior
+        assert served_child == child
+        with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
+            prove_sidecar_child_job_chains(_ServingPort(served), completion)
+        _clean(excinfo, *_VALUE_FREE_GUARD_TOKENS)
+
+
+def test_a_result_snapshot_input_ref_impostor_is_corruption(tmp_path):
+    # The result-side counterpart of the reproduced R2 probe: the
+    # equal-content input_ref impostor sits inside the first event's
+    # recorded result snapshot.
+    with c4b1._attempt_scene(tmp_path, "impostor-result-ref.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        _advance_child(scene.store.conn, seeded[0], "claimed")
+        scene_value = _valid_scene(scene, completion)
+        child = scene_value.children[0]
+        record = child.transition_events[0]
+        result_job = record.result.job
+        impostor_result_job = dataclasses.replace(
+            result_job, input_ref=_StrSub(result_job.input_ref)
         )
         served_result = dataclasses.replace(record.result, job=impostor_result_job)
         served_record = dataclasses.replace(record, result=served_result)

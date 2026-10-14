@@ -32,7 +32,7 @@ duplicate: each child ``jobs`` projection through the V3-02C1 snapshot
 decoder, every child transition event through the V3-02C2 event decoder
 plus the pure anchored chain validator proving anchor, adjacency,
 identity, continuity, and head-projection agreement, and the binding
-rows copied as exact untrusted 43-column structural values with the
+rows copied as exact untrusted 42-column structural values with the
 BLOB bytes preserved without coercion. The queries are bounded and
 never an unbounded cross-product: the complete batch cardinality is
 preflighted at the existing 64-unit cap with the four payload BLOB
@@ -319,7 +319,7 @@ class SidecarChildChainDurableScene:
     """One plain frozen container over one completed durable read view.
 
     Carries the occurrence id, the complete occurrence-scoped binding
-    batch as exact untrusted 43-column row mappings — positionally
+    batch as exact untrusted 42-column row mappings — positionally
     parallel to ``children`` in the read's ordinal order — and one
     per-child scene for every referenced child job. The container is
     immutable with a fixed redacted repr, while the row mappings inside
@@ -353,7 +353,7 @@ class SidecarChildChainDurableScene:
         """Fence the parallel per-child tuple before any adoption.
 
         Runs only after the row fence has proven the exact bounded
-        tuple of exact 43-key dicts, so the zip is bounded and every
+        tuple of exact 42-key dicts, so the zip is bounded and every
         row lookup is a plain dict access. The per-child exact-type and
         positional child-job-id agreement keeps a scrambled or
         cross-wired children tuple out of every later comparison.
