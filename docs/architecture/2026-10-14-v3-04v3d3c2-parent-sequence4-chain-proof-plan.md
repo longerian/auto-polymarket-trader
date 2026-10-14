@@ -194,3 +194,24 @@ authorized. The operator-configured Claude Code session hit its five-hour
 service limit before committing the R1 edits; resume **that same session**
 after the reported reset, address these residuals, and leave the review
 decision to Codex. No PASS is recorded.
+
+## Codex independent re-review R3 — one remaining secret-safe port failure
+
+Reviewed exact Claude revision `70d14c5f5d60b689df12f50d19bd0087e48e1581`.
+All six prior external probes now reject as intended; the revised focused
+suite reports 87 passed. One independent injected-port probe still violates
+the frozen fixed value-free error contract. The application wraps ordinary
+`RuntimeError` from `reader(...)`, but its `except PersistenceError: raise`
+branch propagates any caller-supplied persistence exception object and text.
+A duck port raising `PersistenceError("HOSTILE-PERSISTENCE-SECRET")` leaks the
+sentinel as a raw generic error; a duck port raising
+`SidecarParentSequence4ReadCorruption("HOSTILE-TYPED-SECRET")` leaks that text
+too. The repository's own errors use fixed text, but an arbitrary injected
+port can construct these classes. Preserve the exact three error **categories**
+for repository reads, yet normalize their returned objects to fresh fixed
+value-free errors outside the handler; unexpected persistence subclasses are
+typed unavailable. Suppress both cause and context, and add hostile generic
+and typed persistence error tests. No additional read, retry, or write.
+
+Claude Code must correct this in the same session and commit code/tests;
+Codex alone will re-review the next exact head. No PASS is recorded.
