@@ -122,3 +122,87 @@ write fence, sequence 5+, AgentResult/output, COLLECT/FINALIZE, parent finish,
 #260 global audit/GREEN, concrete adapters, runtime, V2/production/cutover,
 and all strategy/research/risk/approval/execution semantics. Neither parent
 issue closes here.
+
+## Codex independent implementation review R1 — CHANGES REQUIRED
+
+Reviewed exact Claude implementation `207bb8f70dc64f2c319595acf5068b51864e6a25`.
+The implementer did not self-approve. An independent hermetic probe over the
+new injected read port reproduced a false proof: after a valid raw-SQL child
+claim event, replacing only the first event's `prior_job.identity.subject_id`
+with an equal-content `str` subclass leaves content equality, the transition
+kernel, and the generic chain check satisfied, so
+`prove_sidecar_child_job_chains` returns a proof. The current application
+checks exact nested identity/error types only on the current projection;
+event `prior_job` and `result.job` snapshots are constructor-rechecked but
+their nested scalar contract is not. The returned-scene proof must reject
+equal-content scalar impostors in **every event's** prior and result snapshots,
+not just the projection. Apply the same exact nested identity/error checks to
+both event snapshots, add a hostile-port regression for the reproduced prior
+case and its result counterpart, and preserve the one-read, fixed-value-free,
+read-only boundary. Codex alone will review the revised exact head; no PASS is
+recorded.
+
+## Codex independent re-review R2 — CHANGES REQUIRED
+
+Reviewed exact Claude revision `b4120fc`. The two R1 identity-impostor probes
+now reject. Two new independent hostile-port probes still return a proof: (1)
+replace only one zero-event current projection's `input_ref` with an
+equal-content `str` subclass, leaving it content-equal to the binding's initial
+snapshot; (2) after a valid claim event, replace only that event's prior
+snapshot `input_ref` with an equal-content `str` subclass. The application
+reruns `DomainJob.__post_init__`, which accepts these `str` subclasses, and
+content equality hides them. The existing d3b `_snapshot_is_encodable` helper
+already checks the complete exact scalar/nested snapshot contract; reuse it on
+the current projection and both snapshots of every event before returning a
+proof, or use an equivalent bounded pure strict check. Add regressions for
+both reproduced cases and for the event result snapshot. Keep errors fixed and
+value-free and the transaction/read-only boundary unchanged. Also correct
+the new module's repeated `43-column` wording: the v14 binding relation and
+the actual `_BINDING_READ_COLUMNS` tuple have **42** columns. Codex alone will
+review the revised exact head; no PASS is recorded.
+
+## Codex independent re-review R3 — CHANGES REQUIRED
+
+Reviewed exact Claude revision `f8e40bb`. The R1/R2 snapshot probes now reject.
+One remaining independent hostile-port probe still returns a false proof:
+after a valid raw-SQL claim event, replace only the event command's
+`idempotency_key` with an equal-content `str` subclass. The command's
+constructor and the kernel accept it, its semantic fingerprint is unchanged
+(that key is deliberately excluded from the semantic digest), and dataclass
+equality hides the noncanonical scalar. The composition returns a proof even
+though the strict persisted V3-02 decoder would never return that event. Fence
+the **complete exact scalar/enum/class shape** of every returned event record,
+its command, and its result, including their optional fields and UTC instants,
+before canonical fingerprint/kernel/chain comparison; keep using d3b's full
+strict snapshot helper for the embedded jobs. Add at least the reproduced
+command-key regression and representative record/result scalar-impostor tests.
+Do not change the V3-02 writer/decoder or broaden this PR. Preserve fresh fixed
+value-free errors and the one read-only transaction. Codex alone reviews the
+next exact head; no PASS is recorded.
+
+## Codex independent re-review R4 — PASS
+
+Reviewed exact Claude implementation `a6558bd` after the R1–R3 same-session
+revisions. The implementer did not self-approve. The complete binding batch,
+every child projection and each bounded full child-event ledger are read under
+one isolated V3 SQLite read transaction. The application revalidates the
+genuine c4c2 source, complete d3b bytes/digest/identity/batch evidence, bound
+initial SCHEDULED snapshot, every event's strict scalar/enum/class and kernel
+semantics, chain anchor/continuity, and current projection head. It returns
+only untrusted observations of that completed read view. No parent-chain
+snapshot is combined with it, and no writer, scheduler, policy, runtime,
+V2/live DB, or trading authority is introduced. The R1/R2/R3 independent
+hostile-port probes all reject with fresh fixed value-free corruption and no
+exception cause/context; a genuine scene still proves. **Codex review PASS**
+applies to this implementation plus this factual review record only.
+
+Independent Windows validation on the exact implementation head: 79 focused
+tests passed; all V3 `test_v3_*.py` tests passed (5,389 passed, 10 skipped);
+changed-file Ruff check and format, compilation, and diff whitespace checks
+passed. Claude Code also reported 21 Windows-compatible characterization
+tests passed. This is not a Windows full-suite green claim: the known
+POSIX-only `fcntl` collection modules remain outside this local selection.
+The final PR head still requires Linux `focused-tests`,
+`v3-characterization`, and `full-suite` green before merge to `v3`. This PASS
+does not consume the deferred registration, replay, scheduling, child-success,
+parent-finish, or run-GREEN work.
