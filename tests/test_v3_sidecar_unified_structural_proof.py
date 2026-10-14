@@ -72,11 +72,14 @@ fetch, or commit — hostile typed persistence errors and known-text
 spoofs of the repository's own fixed corruption texts raised from the
 first SELECT or from COMMIT included — every hostile fetched row
 object whose post-fetch field access raises typed hostile text inside
-the binding materialization or the scalar length preflight, and every
-hostile non-SQLite rollback failure normalize to the one fresh
-fixed-text unavailable outcome, while the repository's own validation
-categories surface only as fresh error objects of their own
-categories;
+the binding materialization or the scalar length preflight, every
+hostile scalar whose comparison dunders raise inside a drift
+comparison, and every hostile non-SQLite rollback failure normalize
+to the one fresh fixed-text unavailable outcome, while a finite
+over-limit cursor iterable is consumed only up to the documented row
+budget plus one overflow probe and rejects as the repository-owned
+oversized corruption, and the repository's own validation categories
+surface only as fresh error objects of their own categories;
 hostile ports and hostile scenes normalizing to fresh fixed value-free
 errors of the exact categories — including constructed persistence
 errors of the three read categories, an unexpected persistence
@@ -2396,28 +2399,98 @@ class _EvilRow:
         raise SidecarUnifiedReadCorruption(HOSTILE_TEXT)
 
 
+class _EvilScalar:
+    """A fetched scalar whose comparison dunders raise typed text."""
+
+    def __ne__(self, other):
+        raise SidecarUnifiedReadCorruption(HOSTILE_TEXT)
+
+    def __eq__(self, other):
+        raise SidecarUnifiedReadCorruption(HOSTILE_TEXT)
+
+
+class _EvilScalarRow:
+    """A fetched row whose every cell is a hostile scalar object."""
+
+    def __getitem__(self, key):
+        return _EvilScalar()
+
+
 class _EvilRowsCursor:
     """A cursor whose fetched rows are hostile row objects."""
 
+    def __init__(self, row_factory=None) -> None:
+        self._row_factory = row_factory
+
     def fetchone(self):
-        return _EvilRow()
+        return self._row_factory() if self._row_factory else _EvilRow()
 
     def fetchall(self):
-        return [_EvilRow()]
+        return [self.fetchone()]
 
 
 class _EvilRowsConn:
     """A connection serving hostile row objects for one scoped query."""
 
-    def __init__(self, conn, marker: str) -> None:
+    def __init__(self, conn, marker: str, row_factory=None) -> None:
         self._conn = conn
         self._marker = marker
+        self._row_factory = row_factory
         self.served = False
 
     def execute(self, sql, *args):
         if self._marker in sql:
             self.served = True
-            return _EvilRowsCursor()
+            return _EvilRowsCursor(self._row_factory)
+        return self._conn.execute(sql, *args)
+
+    def __getattr__(self, name):
+        return getattr(self._conn, name)
+
+
+class _FiniteOverLimitRows:
+    """A finite hostile iterable far beyond the documented row budget."""
+
+    TOTAL = 10_000
+
+    def __init__(self) -> None:
+        self.yielded = 0
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.yielded >= self.TOTAL:
+            raise StopIteration
+        self.yielded += 1
+        return (self.yielded, 16, 16, 16, 16)
+
+
+class _FiniteOverLimitCursor:
+    """A cursor whose fetchall returns the over-limit hostile iterable."""
+
+    def __init__(self) -> None:
+        self.rows = _FiniteOverLimitRows()
+
+    def fetchone(self):
+        return next(self.rows)
+
+    def fetchall(self):
+        return self.rows
+
+
+class _FiniteOverLimitConn:
+    """A connection serving the over-limit iterable for one query."""
+
+    def __init__(self, conn, marker: str) -> None:
+        self._conn = conn
+        self._marker = marker
+        self.cursor: _FiniteOverLimitCursor | None = None
+
+    def execute(self, sql, *args):
+        if self._marker in sql:
+            self.cursor = _FiniteOverLimitCursor()
+            return self.cursor
         return self._conn.execute(sql, *args)
 
     def __getattr__(self, name):
@@ -2568,6 +2641,65 @@ def test_a_hostile_preflight_length_row_is_the_fixed_unavailable(tmp_path):
             reader._conn = real_conn
         assert evil.served
         assert str(excinfo.value) == read_module._READ_UNAVAILABLE_TEXT
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo)
+
+
+def test_a_hostile_comparison_scalar_is_the_fixed_unavailable(tmp_path):
+    # The reproduced Codex R4 probe: the fetched binding row's cells
+    # read fine but return hostile scalar objects, and the first
+    # drift comparison invokes a __ne__ that raises
+    # SidecarUnifiedReadCorruption over hostile text. The comparison
+    # fence maps the raise to the one fresh fixed-text unavailable
+    # outcome, never the hostile text or a corruption category.
+    with c4b1._attempt_scene(tmp_path, "evil-scalar.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        evil = _EvilRowsConn(
+            real_conn,
+            "SELECT * FROM daily_review_sidecar_child_job_bindings",
+            row_factory=_EvilScalarRow,
+        )
+        reader._conn = evil
+        try:
+            with pytest.raises(SidecarUnifiedReadUnavailable) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert evil.served
+        assert str(excinfo.value) == read_module._READ_UNAVAILABLE_TEXT
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo)
+
+
+def test_a_finite_over_limit_cursor_iterable_is_bounded_to_the_budget(tmp_path):
+    # The bounded-materialization regression: the connection serves a
+    # finite hostile iterable of ten thousand rows for the scalar
+    # length preflight — far beyond the frozen 65-row batch budget —
+    # and the read consumes at most the documented 65 rows plus the
+    # single one-row overflow probe before rejecting as the
+    # repository-owned oversized-batch corruption; the remaining
+    # thousands of items are never pulled.
+    with c4b1._attempt_scene(tmp_path, "over-limit.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        over_limit = _FiniteOverLimitConn(real_conn, "length(source_payload)")
+        reader._conn = over_limit
+        try:
+            with pytest.raises(SidecarUnifiedReadCorruption) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert over_limit.cursor is not None
+        assert over_limit.cursor.rows.yielded == read_module._READ_ROW_LIMIT + 1
+        assert over_limit.cursor.rows.TOTAL == 10_000
+        assert str(excinfo.value) == read_module._OVERSIZED_BATCH_TEXT
         assert excinfo.value.__cause__ is None
         assert excinfo.value.__context__ is None
         _clean(excinfo)

@@ -89,10 +89,15 @@ every failure at those call sites into one module-private marker
 before it can carry any class or text, because a hostile connection
 can raise even the repository's own typed classes over hostile or
 spoofed fixed text from any SQL call — and every direct post-fetch
-field access outside the strictly fenced decoders runs through the
-same fence, because a hostile cursor can likewise return row objects
-whose access raises anything, so the marker covers the fetched rows
-too. A typed error reaching the
+field access, slice materialization, and comparison outside the
+strictly fenced decoders runs through the same fence, because a
+hostile cursor can likewise return row or scalar objects whose access
+or comparison dunders raise anything, so the marker covers the
+fetched rows and their values too. Every multi-row fetch is
+materialized by bounded manual iteration — at most the statement's
+documented row budget plus the single one-row overflow probe — so a
+hostile iterable that ignores the SQL ``LIMIT`` is consumed only up to
+that finite bound and never beyond. A typed error reaching the
 transaction shell's handlers therefore originates in the repository's
 own validation code by construction and re-emerges, after the handler
 and any best-effort rollback have finished, as a fresh fixed-text
@@ -197,6 +202,11 @@ _MAX_PAYLOAD_BYTES = 1_048_576
 #: before any payload byte is materialized, and never an admission,
 #: retry, deadline, or scheduler rule.
 _MAX_AGGREGATE_PAYLOAD_BYTES = 16 * 1_048_576
+
+#: The frozen count of payload-length cells one preflight row carries;
+#: the bounded scalar materialization consumes at most these four plus
+#: the single one-cell overflow probe, never a hostile unbounded slice.
+_LENGTH_CELL_COUNT = 4
 
 #: The fixed checkpoint sequence of the one SPAWN COMPLETED boundary
 #: the unified structural read view structurally presupposes — the v14
@@ -676,18 +686,27 @@ class SidecarUnifiedSceneReadRepository:
         except Exception:
             raise _SqlFailure() from None
 
-    def _rows(self, sql: str, parameters: tuple = ()):
+    def _rows(self, sql: str, parameters: tuple = (), limit: int | None = None):
         """One scoped multi-row SQL read under the origin marker.
 
-        The fetched container is copied into one plain bounded list
-        inside the fence, so a hostile fetch result that fails even to
-        iterate is a SQL-origin failure too; the copied rows are then
-        read only through :func:`_cell`/:func:`_tail`, which keep
-        every later field access on the same origin fence.
+        The fetched container is materialized inside the fence into one
+        plain list by bounded manual iteration, so a hostile fetch
+        result that fails to iterate is a SQL-origin failure and —
+        because a hostile iterable ignores the statement's SQL ``LIMIT``
+        — at most ``limit`` rows plus the single one-row overflow probe
+        are ever consumed, never an unbounded result. The copied rows
+        are then read only through :func:`_cell`/:func:`_tail`, and
+        every later comparison over them runs through :func:`_compare`,
+        which keep all post-fetch access on the same origin fence.
         """
 
         try:
-            return list(self._conn.execute(sql, parameters).fetchall())
+            rows = []
+            for row in self._conn.execute(sql, parameters).fetchall():
+                rows.append(row)
+                if limit is not None and len(rows) > limit:
+                    break
+            return rows
         except Exception:
             raise _SqlFailure() from None
 
@@ -726,11 +745,14 @@ class SidecarUnifiedSceneReadRepository:
         registration, projection, ledger, chain, or binding row is
         typed corruption; and every failure originating at a SQL call
         site — begin, any scoped execute or fetch, commit, any direct
-        post-fetch field access on a fetched row, or the best-effort
-        rollback — is the typed read-unavailable failure regardless of
-        the underlying exception's class or text, decided by the
-        private SQL origin fence rather than by any rendered text. No
-        caught exception object ever propagates: the
+        post-fetch field access or comparison on fetched data, or the
+        best-effort rollback — is the typed read-unavailable failure
+        regardless of the underlying exception's class or text,
+        decided by the private SQL origin fence rather than by any
+        rendered text, with every multi-row fetch materialized by
+        bounded iteration that never consumes beyond the documented
+        row budget plus one overflow probe. No caught exception object
+        ever propagates: the
         repository's own validation categories re-emerge only as fresh
         fixed-text error objects raised after the handler, while a
         failed cleanup supersedes any prior category the same way,
@@ -827,6 +849,7 @@ class SidecarUnifiedSceneReadRepository:
             "SELECT * FROM job_transition_events WHERE job_id = ? "
             "ORDER BY sequence LIMIT ?",
             (parent_job_id, _EVENT_READ_LIMIT),
+            limit=_EVENT_READ_LIMIT,
         )
         if len(event_rows) >= _EVENT_READ_LIMIT:
             raise SidecarUnifiedReadCorruption(_EVENT_LEDGER_OVERSIZED_TEXT)
@@ -844,6 +867,7 @@ class SidecarUnifiedSceneReadRepository:
             "SELECT * FROM daily_review_sidecar_checkpoints "
             "WHERE occurrence_id = ? ORDER BY sequence LIMIT ?",
             (occurrence_id, _CHECKPOINT_READ_LIMIT),
+            limit=_CHECKPOINT_READ_LIMIT,
         )
         if len(checkpoint_rows) >= _CHECKPOINT_READ_LIMIT:
             raise SidecarUnifiedReadCorruption(_CHECKPOINT_LEDGER_OVERSIZED_TEXT)
@@ -892,6 +916,7 @@ class SidecarUnifiedSceneReadRepository:
             "FROM daily_review_sidecar_child_job_bindings "
             "WHERE occurrence_id = ? ORDER BY unit_ordinal LIMIT ?",
             (occurrence_id, _READ_ROW_LIMIT),
+            limit=_READ_ROW_LIMIT,
         )
         if len(lengths) >= _READ_ROW_LIMIT:
             raise SidecarUnifiedReadCorruption(_OVERSIZED_BATCH_TEXT)
@@ -909,6 +934,7 @@ class SidecarUnifiedSceneReadRepository:
             "SELECT * FROM daily_review_sidecar_child_job_bindings "
             "WHERE occurrence_id = ? ORDER BY unit_ordinal LIMIT ?",
             (occurrence_id, _READ_ROW_LIMIT),
+            limit=_READ_ROW_LIMIT,
         )
         rows = tuple(
             self._structural_row(row, occurrence_id, registration_row) for row in stored
@@ -952,19 +978,25 @@ class SidecarUnifiedSceneReadRepository:
         Referential/row-shape checking only: the v14 foreign-key targets
         must exist inside this same read view and the local
         occurrence/checkpoint identity copies must agree with their
-        referenced rows. Every direct field access on a fetched row
-        runs through the private SQL origin fence, so a hostile cursor
-        row whose access raises anything is a read failure, never a
-        leaked class or text; genuine ``sqlite3.Row`` values pass
-        unchanged. The complete binding batch's structural validation
-        against the genuine source and the per-child chain proofs are
-        not performed here.
+        referenced rows. Every direct field access and every comparison
+        over fetched values runs through the private SQL origin fence,
+        so a hostile cursor row whose access or comparison dunders
+        raise anything is a read failure, never a leaked class or text;
+        genuine ``sqlite3.Row`` values pass unchanged. The complete
+        binding batch's structural validation against the genuine
+        source and the per-child chain proofs are not performed here.
         """
 
-        if _cell(row, "parent_job_id") != _cell(
-            registration_row, "parent_job_id"
-        ) or _cell(row, "parent_job_fingerprint") != _cell(
-            registration_row, "parent_job_fingerprint"
+        # Every comparison over fetched values runs under the origin
+        # fence: a hostile row can return scalar objects whose
+        # comparison dunders raise anything, so drift classification
+        # itself stays a repository-owned fresh fixed-text outcome.
+        if _compare(
+            lambda: (
+                _cell(row, "parent_job_id") != _cell(registration_row, "parent_job_id")
+                or _cell(row, "parent_job_fingerprint")
+                != _cell(registration_row, "parent_job_fingerprint")
+            )
         ):
             raise SidecarUnifiedReadCorruption(_OCCURRENCE_DRIFT_TEXT)
         checkpoint_row = self._row(
@@ -975,14 +1007,17 @@ class SidecarUnifiedSceneReadRepository:
         )
         if checkpoint_row is None:
             raise SidecarUnifiedReadCorruption(_MISSING_CHECKPOINT_TEXT)
-        if (
-            _cell(checkpoint_row, "occurrence_id") != occurrence_id
-            or _cell(checkpoint_row, "sequence")
-            != _cell(row, "source_checkpoint_sequence")
-            or _cell(checkpoint_row, "phase") != _cell(row, "source_checkpoint_phase")
-            or _cell(checkpoint_row, "kind") != _cell(row, "source_checkpoint_kind")
-            or _cell(checkpoint_row, "semantic_fingerprint")
-            != _cell(row, "source_checkpoint_fingerprint")
+        if _compare(
+            lambda: (
+                _cell(checkpoint_row, "occurrence_id") != occurrence_id
+                or _cell(checkpoint_row, "sequence")
+                != _cell(row, "source_checkpoint_sequence")
+                or _cell(checkpoint_row, "phase")
+                != _cell(row, "source_checkpoint_phase")
+                or _cell(checkpoint_row, "kind") != _cell(row, "source_checkpoint_kind")
+                or _cell(checkpoint_row, "semantic_fingerprint")
+                != _cell(row, "source_checkpoint_fingerprint")
+            )
         ):
             raise SidecarUnifiedReadCorruption(_CHECKPOINT_DRIFT_TEXT)
         child_job_row = self._row(
@@ -1008,6 +1043,7 @@ class SidecarUnifiedSceneReadRepository:
             "SELECT * FROM job_transition_events WHERE job_id = ? "
             "ORDER BY sequence LIMIT ?",
             (child_job_id, _EVENT_READ_LIMIT),
+            limit=_EVENT_READ_LIMIT,
         )
         if len(event_rows) >= _EVENT_READ_LIMIT:
             raise SidecarUnifiedReadCorruption(_CHILD_LEDGER_OVERSIZED_TEXT)
@@ -1069,10 +1105,40 @@ def _cell(row, key):
 
 
 def _tail(row):
-    """Read one fetched preflight row's length cells under the fence."""
+    """Read one fetched preflight row's length cells under the fence.
+
+    The slice result is materialized by bounded manual iteration — at
+    most the four length cells plus the single one-cell overflow probe
+    — so a hostile slice result can neither fail nor iterate beyond
+    that finite bound outside the fence.
+    """
+
+    cells = []
+    try:
+        for value in row[1:]:
+            cells.append(value)
+            if len(cells) > _LENGTH_CELL_COUNT:
+                break
+        return cells
+    except Exception:
+        raise _SqlFailure() from None
+
+
+def _compare(step):
+    """Run one post-fetch comparison under the SQL origin fence.
+
+    A fetched value is read-channel data too: a hostile row can return
+    scalar objects whose comparison dunders raise anything — the
+    repository's own typed classes over value-bearing text included —
+    so every direct comparison over fetched values outside the
+    strictly fenced decoders runs through this fence and any failure
+    becomes the module-private SQL-origin marker. Genuine
+    ``sqlite3.Row`` values are plain built-ins whose comparisons never
+    raise, so genuine drift classification is unchanged.
+    """
 
     try:
-        return row[1:]
+        return step()
     except Exception:
         raise _SqlFailure() from None
 
