@@ -78,8 +78,13 @@ is no proof, and an otherwise valid but different sequence-4 source or
 a changed predecessor fails closed; all are the typed fixed-text
 corruption/mismatch category, never absence, a shorter prefix, or a
 partial value. Malformed present data returned by a hostile port
-normalizes to the same fixed category so no scene-level argument or
-comparison error ever leaks. The repository's own typed failures keep
+normalizes to the same fixed category, and no exception object raised
+under an injected scene value ever propagates: a corruption keeps its
+distinct fixed message only when its text is exactly one of the
+module's closed fixed-text constants, so no scene-level argument,
+comparison, or attribute error — even one raising the typed classes
+over hostile text — ever leaks. The repository's own typed failures
+keep
 their exact categories — malformed request or unregistered occurrence
 rejection, present corruption, and the unavailable/uncertain read —
 neither collapsed nor wrapped.
@@ -228,6 +233,24 @@ _PROOF_SHAPE_TEXT = (
     "observations"
 )
 
+#: The one closed whitelist of this module's own fixed comparison
+#: texts. A corruption emerging from the comparison of injected scene
+#: values keeps its distinct message only when the caught error's text
+#: is exactly one of these value-free constants — a hostile scene can
+#: raise the same typed class over arbitrary text, so nothing else is
+#: ever propagated, and even a whitelisted message is re-raised as a
+#: fresh error object outside the handler.
+_KNOWN_COMPARISON_TEXTS = frozenset(
+    {
+        _PARENT_MISMATCH_TEXT,
+        _SHORT_PREFIX_TEXT,
+        _SOURCE_MISMATCH_TEXT,
+        _LINEAGE_MISMATCH_TEXT,
+        _SCENE_INTEGRITY_TEXT,
+        _MALFORMED_SCENE_TEXT,
+    }
+)
+
 #: The fixed checkpoint sequence of the one proven SPAWN COMPLETED
 #: boundary, and the last sequence of the fixed chain above it.
 _SPAWN_COMPLETION_SEQUENCE = 4
@@ -370,7 +393,10 @@ def prove_sidecar_parent_sequence4_source(
     four, a different sequence-4 source, a changed carried predecessor,
     an internally inconsistent scene, parent or registration mismatch,
     and malformed or hostile scene data all fail closed as the typed
-    fixed-text corruption/mismatch error; the port read's typed
+    fixed-text corruption/mismatch error — every corruption emerging
+    from the comparison of injected scene values is a fresh fixed-text
+    error whose distinct message survives only through the closed
+    fixed-text whitelist; the port read's typed
     rejection, corruption, and unavailable failures keep their exact
     categories as fresh fixed-text errors, and every other port read
     failure is the fixed typed unavailable/read failure. Nothing is
@@ -721,23 +747,36 @@ def _checkpoints_self_consistent(checkpoints) -> None:
 
 
 def _fenced(step, text: str) -> SidecarParentSequence4SourceProof:
-    """Run the comparison fence; normalize every foreign failure.
+    """Run the comparison fence; normalize every emerging failure.
 
-    The composition's own typed corruption/mismatch failures re-raise
-    unchanged (a bare re-raise mutates neither cause nor context);
-    every other failure inside the comparison — a hostile scene
-    property, constructor, or equality raising — normalizes to the one
-    typed fixed-text corruption raised only after the handler has
-    finished, so no hostile text survives a cause or context.
+    No exception object raised under an injected scene value ever
+    propagates — a hostile scene can raise the composition's own typed
+    corruption class over arbitrary value-bearing text from any
+    attribute access, constructor, or comparison. A caught corruption
+    keeps its distinct fixed message only when its text is exactly one
+    of the closed :data:`_KNOWN_COMPARISON_TEXTS` constants; every
+    other failure — whitelisted texts included — is re-raised as a
+    fresh fixed-text error of the same category, raised only after the
+    handler has finished so neither a cause nor a context can carry
+    the caught exception or its text.
     """
 
+    known_text: str | None = None
     try:
         return step()
-    except SidecarParentSequence4ReadCorruption:
-        raise
+    except SidecarParentSequence4ReadCorruption as typed:
+        rendered: str | None = None
+        try:
+            rendered = str(typed)
+        except Exception:
+            rendered = None
+        if rendered is not None and rendered in _KNOWN_COMPARISON_TEXTS:
+            known_text = rendered
     except Exception:
-        pass
-    _corrupt(text)
+        known_text = None
+    raise SidecarParentSequence4ReadCorruption(
+        known_text if known_text is not None else text
+    ) from None
 
 
 def _require(step, text: str) -> None:

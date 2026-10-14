@@ -43,7 +43,10 @@ value-bearing text — including constructed persistence errors of the
 three read categories or an unexpected persistence subclass —
 normalizes to fresh fixed value-free errors preserving the exact
 category, with unexpected subclasses typed unavailable and no
-port-supplied exception object or text ever propagating;
+port-supplied exception object or text ever propagating, and a
+hostile scene whose attribute access raises typed or generic hostile
+errors is likewise refixed, its distinct message kept only through
+the exact closed fixed-text whitelist;
 short, missing, duplicate,
 skipped, reordered, cross-occurrence and oversized checkpoint ledgers;
 missing, duplicate, gapped, conflicting and oversized parent event
@@ -1614,6 +1617,61 @@ def test_a_duck_scene_with_a_reforged_head_checkpoint_is_typed_corruption(tmp_pa
         with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
             prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
         _clean(excinfo, "e" * 64)
+
+
+class _HostileAttributeScene:
+    """A scene value whose every public attribute access raises."""
+
+    def __init__(self, error) -> None:
+        object.__setattr__(self, "_error", error)
+
+    def __getattribute__(self, name):
+        if name.startswith("_"):
+            return object.__getattribute__(self, name)
+        raise object.__getattribute__(self, "_error")
+
+
+def test_a_hostile_scene_attribute_raising_a_typed_secret_is_refixed(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "hostile-scene.db") as scene:
+        completion, _ = _committed(scene)
+        # The scene's attribute access raises the composition's own
+        # typed corruption class over hostile value-bearing text: the
+        # port-supplied exception object never propagates, and the
+        # fresh fixed malformed-scene message replaces it.
+        hostile = _HostileAttributeScene(
+            SidecarParentSequence4ReadCorruption(HOSTILE_TEXT)
+        )
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        assert str(excinfo.value) == composition_module._MALFORMED_SCENE_TEXT
+        _clean(excinfo)
+
+
+def test_a_hostile_scene_attribute_raising_whitelisted_text_keeps_it(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "hostile-whitelist.db") as scene:
+        completion, _ = _committed(scene)
+        # Only an exact closed fixed-text whitelist match keeps the
+        # distinct message, and even that is a fresh error object with
+        # cause and context suppressed.
+        hostile = _HostileAttributeScene(
+            SidecarParentSequence4ReadCorruption(
+                composition_module._SOURCE_MISMATCH_TEXT
+            )
+        )
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        assert str(excinfo.value) == composition_module._SOURCE_MISMATCH_TEXT
+        _clean(excinfo)
+
+
+def test_a_hostile_scene_attribute_raising_a_generic_error_is_refixed(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "hostile-generic.db") as scene:
+        completion, _ = _committed(scene)
+        hostile = _HostileAttributeScene(RuntimeError(HOSTILE_TEXT))
+        with pytest.raises(SidecarParentSequence4ReadCorruption) as excinfo:
+            prove_sidecar_parent_sequence4_source(_ServingPort(hostile), completion)
+        assert str(excinfo.value) == composition_module._MALFORMED_SCENE_TEXT
+        _clean(excinfo)
 
 
 def test_a_hostile_fingerprint_mismatch_is_typed_corruption(tmp_path):
