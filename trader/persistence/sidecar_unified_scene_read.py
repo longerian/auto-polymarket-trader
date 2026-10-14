@@ -70,34 +70,36 @@ over an existing occurrence is ``None`` only after the successful
 registered read and the complete valid parent scene; a partial or
 malformed present batch can never become absence.
 
-Failures classify in three fixed value-free categories with neither a
-``__cause__`` nor a ``__context__`` carrying any value: a malformed
-request argument — anything but an exact non-empty ``str`` — or an
-unregistered occurrence is a typed rejection raised before or inside
-the transaction with no repair; a present registration, projection,
-event ledger, checkpoint chain, binding row, or child scene that is
-missing, duplicate, skipped, reordered, foreign, forged, drifted,
-beyond the frozen read bounds, or otherwise invalid is typed
-fixed-text corruption — the typed no-proof/unsupported-history outcome
-for an over-budget ledger included; and a SQLite read, transaction
-begin/commit, or rollback failure — including a rollback failure after
-an already-classified corruption, which never leaks its prior category
-— is the one dedicated typed read-unavailable/uncertain failure,
-raised outside every except handler so no underlying SQLite error
-survives as hidden context, never absence or corruption. The
-repository's own classifications never propagate as the caught object:
-a typed error re-emerges with its own fixed category and text only
-when that text is exactly one of the module's closed fixed-text
-constants, always as a fresh error object raised after the handler,
-while every other typed error — a hostile connection raising these
-classes over arbitrary value-bearing text included — and every other
-exception raised through the transaction shell is the one fixed typed
-read-unavailable outcome, and a best-effort rollback that fails for
-any reason supersedes any already-classified category the same way. No
-id, handle, input byte, ref, token, path, digest, SQL text, or hostile
-exception text is ever exposed in a message, repr, or chained context,
-and no retry, repair, cleanup, row write, claim, provider call, clock,
-or network access follows any failure.
+Failures classify by **origin**, never by exception text, in three
+fixed value-free categories with neither a ``__cause__`` nor a
+``__context__`` carrying any value: a malformed request argument —
+anything but an exact non-empty ``str`` — or an unregistered occurrence
+is a typed rejection raised before or inside the transaction with no
+repair; a present registration, projection, event ledger, checkpoint
+chain, binding row, or child scene that is missing, duplicate,
+skipped, reordered, foreign, forged, drifted, beyond the frozen read
+bounds, or otherwise invalid is typed fixed-text corruption — the
+typed no-proof/unsupported-history outcome for an over-budget ledger
+included; and every failure originating at a SQL call site — ``BEGIN``,
+any scoped execute or fetch, ``COMMIT``, or the best-effort rollback —
+is the one dedicated typed read-unavailable/uncertain failure,
+regardless of the underlying exception's class or text. The origin
+fence is structural: the repository's private SQL wrappers convert
+every failure at those call sites into one module-private marker
+before it can carry any class or text, because a hostile connection
+can raise even the repository's own typed classes over hostile or
+spoofed fixed text from any SQL call — so a typed error reaching the
+transaction shell's handlers originates in the repository's own
+validation code by construction and re-emerges, after the handler and
+any best-effort rollback have finished, as a fresh fixed-text error
+object of its own category, never the caught object; a failed cleanup
+supersedes any already-classified category the same way. Every
+unavailable failure is raised outside every except handler so no
+underlying error survives as hidden context, never absence or
+corruption. No id, handle, input byte, ref, token, path, digest, SQL
+text, or hostile exception text is ever exposed in a message, repr, or
+chained context, and no retry, repair, cleanup, row write, claim,
+provider call, clock, or network access follows any failure.
 
 This module imports only the standard library, the public pure
 ``trader.jobs`` values, the public persistence error/schema contracts,
@@ -349,46 +351,22 @@ _READ_UNAVAILABLE_TEXT = (
 #: ``__context__`` can carry the underlying value-bearing error.
 _READ_FAILED = object()
 
-#: The one closed whitelist of this module's own fixed rejection texts.
-#: A typed error caught around the transaction is one of the
-#: repository's own classifications — and is re-raised as a fresh
-#: fixed-text error object of the same category outside the handler —
-#: only when its rendered text is exactly one of these constants. A
-#: hostile connection can construct the same typed classes over
-#: arbitrary value-bearing text, so nothing else ever propagates.
-_OWN_REJECTION_TEXTS = frozenset(
-    {
-        _MALFORMED_OCCURRENCE_TEXT,
-        _ABSENT_OCCURRENCE_TEXT,
-    }
-)
 
-#: The matching closed whitelist of this module's own fixed corruption
-#: texts, with the same fresh-fixed-object re-raise rule.
-_OWN_CORRUPTION_TEXTS = frozenset(
-    {
-        _OCCURRENCE_CORRUPT_TEXT,
-        _PARENT_ROW_MISSING_TEXT,
-        _PARENT_SNAPSHOT_CORRUPT_TEXT,
-        _EVENT_LEDGER_OVERSIZED_TEXT,
-        _EVENT_LEDGER_CORRUPT_TEXT,
-        _REGISTRATION_DRIFT_TEXT,
-        _CHECKPOINT_LEDGER_OVERSIZED_TEXT,
-        _CHECKPOINT_LEDGER_CORRUPT_TEXT,
-        _CHECKPOINT_PREFIX_SHORT_TEXT,
-        _OVERSIZED_BATCH_TEXT,
-        _OVERSIZED_PAYLOAD_TEXT,
-        _OVERSIZED_AGGREGATE_TEXT,
-        _OCCURRENCE_DRIFT_TEXT,
-        _MISSING_CHECKPOINT_TEXT,
-        _CHECKPOINT_DRIFT_TEXT,
-        _MISSING_CHILD_JOB_TEXT,
-        _CHILD_SNAPSHOT_CORRUPT_TEXT,
-        _CHILD_LEDGER_OVERSIZED_TEXT,
-        _CHILD_LEDGER_CORRUPT_TEXT,
-        _SCENE_CONTRACT_TEXT,
-    }
-)
+class _SqlFailure(Exception):
+    """Private origin marker for any failure at a SQL call site.
+
+    Raised with no text and no cause by the repository's private SQL
+    wrappers over ``BEGIN``, every scoped ``execute`` and its fetch,
+    and ``COMMIT``, regardless of the underlying exception's class or
+    text — a hostile connection can raise even the repository's own
+    typed classes over value-bearing or spoofed fixed text from any
+    SQL call, so origin, never text, decides the category. The marker
+    is module-private, never rendered, and mapped only to the one
+    fresh fixed-text read-unavailable failure.
+    """
+
+    __slots__ = ()
+
 
 _HEX_DIGITS = frozenset("0123456789abcdef")
 
@@ -673,6 +651,32 @@ class SidecarUnifiedSceneReadRepository:
             )
         self._conn = conn
 
+    # -- the private SQL origin fence -------------------------------------------
+
+    def _run(self, sql: str):
+        """Run one transaction statement; every failure becomes the marker."""
+
+        try:
+            return self._conn.execute(sql)
+        except Exception:
+            raise _SqlFailure() from None
+
+    def _row(self, sql: str, parameters: tuple = ()):
+        """One scoped single-row SQL read under the origin marker."""
+
+        try:
+            return self._conn.execute(sql, parameters).fetchone()
+        except Exception:
+            raise _SqlFailure() from None
+
+    def _rows(self, sql: str, parameters: tuple = ()):
+        """One scoped multi-row SQL read under the origin marker."""
+
+        try:
+            return self._conn.execute(sql, parameters).fetchall()
+        except Exception:
+            raise _SqlFailure() from None
+
     # -- the one durable unified scene read ------------------------------------
 
     def read_durable_unified_scene(
@@ -706,56 +710,60 @@ class SidecarUnifiedSceneReadRepository:
         container with a fixed redacted repr. An unregistered
         occurrence is the typed rejection; a present invalid
         registration, projection, ledger, chain, or binding row is
-        typed corruption; and a failed read, begin, commit, or rollback
-        is the typed read-unavailable failure. No caught exception
-        object ever propagates: a typed error keeps its own fixed
-        category and text only when that text is exactly one of the
-        module's closed fixed-text constants — always as a fresh error
-        object raised after the handler — while every other typed or
-        untyped failure through the connection, and any best-effort
-        rollback that fails for any reason, is the one fixed typed
-        read-unavailable failure with no cause, context, or prior
-        category. The lookup never writes.
+        typed corruption; and every failure originating at a SQL call
+        site — begin, any scoped execute or fetch, commit, or the
+        best-effort rollback — is the typed read-unavailable failure
+        regardless of the underlying exception's class or text,
+        decided by the private SQL origin fence rather than by any
+        rendered text. No caught exception object ever propagates: the
+        repository's own validation categories re-emerge only as fresh
+        fixed-text error objects raised after the handler, while a
+        failed cleanup supersedes any prior category the same way,
+        with no cause, context, or hostile text anywhere. The lookup
+        never writes.
         """
         if type(occurrence_id) is not str or not occurrence_id.strip():
             raise SidecarUnifiedReadRejection(_MALFORMED_OCCURRENCE_TEXT)
-        conn = self._conn
         outcome: object = _READ_FAILED
         classified: tuple | None = None
         try:
-            conn.execute("BEGIN")
+            self._run("BEGIN")
             outcome = self._durable_scene(occurrence_id)
-            conn.execute("COMMIT")
-        except SidecarUnifiedReadRejection as typed:
-            # A typed error is one of the repository's own
-            # classifications only when its rendered text is exactly
-            # one of the closed fixed-text constants; a hostile
-            # connection can construct these classes over arbitrary
-            # value-bearing text, so nothing else survives. The
-            # classified category is re-raised as a fresh fixed-text
-            # error object only after this handler — and any best-effort
-            # rollback — has finished, and a failed cleanup always
-            # supersedes it with the one fixed unavailable failure.
+            self._run("COMMIT")
+        except _SqlFailure:
+            # Every failure originating at a SQL call site — BEGIN, any
+            # scoped execute or fetch, or COMMIT — arrives only as this
+            # private origin marker, regardless of the underlying
+            # exception's class or text: a hostile connection can raise
+            # even the repository's own typed classes over hostile or
+            # spoofed fixed text from any SQL call, so origin, never
+            # text, decides the category. The outcome is the one fresh
+            # fixed-text read-unavailable failure, never absence or
+            # corruption and never a caller-supplied object.
             outcome = _READ_FAILED
-            classified = _own_classification(
-                typed, SidecarUnifiedReadRejection, _OWN_REJECTION_TEXTS
-            )
-            if not self._rollback():
-                classified = None
+            classified = None
+            self._rollback()
+        except SidecarUnifiedReadRejection as typed:
+            # With every SQL call site fenced, a typed error arriving
+            # here originates in the repository's own validation code
+            # and keeps its fixed category — re-raised as a fresh
+            # fixed-text error object only after this handler and any
+            # best-effort rollback have finished, while a failed
+            # cleanup always supersedes it with the unavailable
+            # failure.
+            outcome = _READ_FAILED
+            text = _fixed_text(typed)
+            if text is not None and self._rollback():
+                classified = (SidecarUnifiedReadRejection, text)
         except SidecarUnifiedReadCorruption as typed:
             outcome = _READ_FAILED
-            classified = _own_classification(
-                typed, SidecarUnifiedReadCorruption, _OWN_CORRUPTION_TEXTS
-            )
-            if not self._rollback():
-                classified = None
+            text = _fixed_text(typed)
+            if text is not None and self._rollback():
+                classified = (SidecarUnifiedReadCorruption, text)
         except Exception:
-            # Every other failure through the transaction shell — a
-            # SQLite error from BEGIN, any scoped SQL, or COMMIT, an
-            # unexpected persistence subclass, and any hostile
-            # value-bearing exception the connection raises — is the
-            # one fixed typed read-unavailable outcome, never absence
-            # or corruption and never the caller-supplied object.
+            # Any remaining non-SQL, non-typed failure through the
+            # transaction shell is the same one fixed typed
+            # read-unavailable outcome.
             outcome = _READ_FAILED
             classified = None
             self._rollback()
@@ -774,14 +782,13 @@ class SidecarUnifiedSceneReadRepository:
     def _durable_scene(self, occurrence_id: str) -> SidecarUnifiedDurableScene | None:
         """The one-read-view strictly decoded unified durable scene."""
 
-        conn = self._conn
         # The first scoped read starts the transaction's snapshot; the
         # complete parent scene runs first, exactly as the frozen d3c2
         # seam reads it, before any binding or child truth is touched.
-        registration_row = conn.execute(
+        registration_row = self._row(
             "SELECT * FROM daily_review_sidecar_occurrences WHERE occurrence_id = ?",
             (occurrence_id,),
-        ).fetchone()
+        )
         if registration_row is None:
             raise SidecarUnifiedReadRejection(_ABSENT_OCCURRENCE_TEXT)
         (
@@ -794,20 +801,18 @@ class SidecarUnifiedSceneReadRepository:
             lambda: decode_sidecar_occurrence_row(registration_row),
             _OCCURRENCE_CORRUPT_TEXT,
         )
-        job_row = conn.execute(
-            "SELECT * FROM jobs WHERE job_id = ?", (parent_job_id,)
-        ).fetchone()
+        job_row = self._row("SELECT * FROM jobs WHERE job_id = ?", (parent_job_id,))
         if job_row is None:
             raise SidecarUnifiedReadCorruption(_PARENT_ROW_MISSING_TEXT)
         parent_job = _strictly(
             lambda: decode_job_snapshot(job_row),
             _PARENT_SNAPSHOT_CORRUPT_TEXT,
         )
-        event_rows = conn.execute(
+        event_rows = self._rows(
             "SELECT * FROM job_transition_events WHERE job_id = ? "
             "ORDER BY sequence LIMIT ?",
             (parent_job_id, _EVENT_READ_LIMIT),
-        ).fetchall()
+        )
         if len(event_rows) >= _EVENT_READ_LIMIT:
             raise SidecarUnifiedReadCorruption(_EVENT_LEDGER_OVERSIZED_TEXT)
         records = _strictly(
@@ -820,11 +825,11 @@ class SidecarUnifiedSceneReadRepository:
         )
         if daily_review_sidecar_parent_fingerprint(parent_job) != stored_fingerprint:
             raise SidecarUnifiedReadCorruption(_REGISTRATION_DRIFT_TEXT)
-        checkpoint_rows = conn.execute(
+        checkpoint_rows = self._rows(
             "SELECT * FROM daily_review_sidecar_checkpoints "
             "WHERE occurrence_id = ? ORDER BY sequence LIMIT ?",
             (occurrence_id, _CHECKPOINT_READ_LIMIT),
-        ).fetchall()
+        )
         if len(checkpoint_rows) >= _CHECKPOINT_READ_LIMIT:
             raise SidecarUnifiedReadCorruption(_CHECKPOINT_LEDGER_OVERSIZED_TEXT)
         checkpoints = _strictly(
@@ -865,14 +870,14 @@ class SidecarUnifiedSceneReadRepository:
         # within the bound — a NULL or otherwise damaged column under a
         # relaxed table — is present corruption, never an unexpected
         # read failure.
-        lengths = conn.execute(
+        lengths = self._rows(
             "SELECT unit_ordinal, length(source_payload), "
             "length(envelope_payload), length(child_job_snapshot), "
             "length(child_input_payload) "
             "FROM daily_review_sidecar_child_job_bindings "
             "WHERE occurrence_id = ? ORDER BY unit_ordinal LIMIT ?",
             (occurrence_id, _READ_ROW_LIMIT),
-        ).fetchall()
+        )
         if len(lengths) >= _READ_ROW_LIMIT:
             raise SidecarUnifiedReadCorruption(_OVERSIZED_BATCH_TEXT)
         aggregate = 0
@@ -885,11 +890,11 @@ class SidecarUnifiedSceneReadRepository:
             raise SidecarUnifiedReadCorruption(_OVERSIZED_AGGREGATE_TEXT)
         if not lengths:
             return None
-        stored = conn.execute(
+        stored = self._rows(
             "SELECT * FROM daily_review_sidecar_child_job_bindings "
             "WHERE occurrence_id = ? ORDER BY unit_ordinal LIMIT ?",
             (occurrence_id, _READ_ROW_LIMIT),
-        ).fetchall()
+        )
         rows = tuple(
             self._structural_row(row, occurrence_id, registration_row) for row in stored
         )
@@ -937,19 +942,18 @@ class SidecarUnifiedSceneReadRepository:
         proofs are not performed here.
         """
 
-        conn = self._conn
         if (
             row["parent_job_id"] != registration_row["parent_job_id"]
             or row["parent_job_fingerprint"]
             != registration_row["parent_job_fingerprint"]
         ):
             raise SidecarUnifiedReadCorruption(_OCCURRENCE_DRIFT_TEXT)
-        checkpoint_row = conn.execute(
+        checkpoint_row = self._row(
             "SELECT occurrence_id, sequence, phase, kind, "
             "semantic_fingerprint FROM daily_review_sidecar_checkpoints "
             "WHERE checkpoint_id = ?",
             (row["source_checkpoint_id"],),
-        ).fetchone()
+        )
         if checkpoint_row is None:
             raise SidecarUnifiedReadCorruption(_MISSING_CHECKPOINT_TEXT)
         if (
@@ -961,9 +965,9 @@ class SidecarUnifiedSceneReadRepository:
             != row["source_checkpoint_fingerprint"]
         ):
             raise SidecarUnifiedReadCorruption(_CHECKPOINT_DRIFT_TEXT)
-        child_job_row = conn.execute(
+        child_job_row = self._row(
             "SELECT 1 FROM jobs WHERE job_id = ?", (row["child_job_id"],)
-        ).fetchone()
+        )
         if child_job_row is None:
             raise SidecarUnifiedReadCorruption(_MISSING_CHILD_JOB_TEXT)
         return {column: row[column] for column in _BINDING_READ_COLUMNS}
@@ -973,21 +977,18 @@ class SidecarUnifiedSceneReadRepository:
     ) -> tuple[SidecarUnifiedDurableChildScene, int]:
         """One referenced child's decoded scene and fetched row count."""
 
-        conn = self._conn
-        job_row = conn.execute(
-            "SELECT * FROM jobs WHERE job_id = ?", (child_job_id,)
-        ).fetchone()
+        job_row = self._row("SELECT * FROM jobs WHERE job_id = ?", (child_job_id,))
         if job_row is None:
             raise SidecarUnifiedReadCorruption(_MISSING_CHILD_JOB_TEXT)
         projection = _strictly(
             lambda: decode_job_snapshot(job_row),
             _CHILD_SNAPSHOT_CORRUPT_TEXT,
         )
-        event_rows = conn.execute(
+        event_rows = self._rows(
             "SELECT * FROM job_transition_events WHERE job_id = ? "
             "ORDER BY sequence LIMIT ?",
             (child_job_id, _EVENT_READ_LIMIT),
-        ).fetchall()
+        )
         if len(event_rows) >= _EVENT_READ_LIMIT:
             raise SidecarUnifiedReadCorruption(_CHILD_LEDGER_OVERSIZED_TEXT)
         child_records = _strictly(
@@ -1028,27 +1029,21 @@ class SidecarUnifiedSceneReadRepository:
             return False
 
 
-def _own_classification(typed: Exception, category, own_texts: frozenset[str]):
-    """Classify one caught typed error as this module's own fixed text.
+def _fixed_text(typed: Exception) -> str | None:
+    """Render one repository-owned typed error's fixed text safely.
 
-    A hostile connection can construct the repository's typed classes
-    over arbitrary value-bearing text and raise them from any SQL
-    call, so a caught error survives as one of the repository's own
-    classifications only when its rendered text is exactly one of the
-    closed fixed-text constants — and even then the caller re-raises a
-    fresh error object of that category outside the handler. A hostile
-    ``__str__``, hostile text, or anything else returns ``None`` and
-    becomes the one fixed typed read-unavailable failure.
+    With every SQL call site fenced behind the private origin marker,
+    a typed error reaching the transaction shell's handlers
+    originates in the repository's own validation code, whose messages
+    are all module constants; the defensive render returns ``None``
+    for any value that cannot render, and the caller then fails
+    closed to the one fixed typed read-unavailable failure.
     """
 
-    rendered: str | None = None
     try:
-        rendered = str(typed)
+        return str(typed)
     except Exception:
         return None
-    if rendered in own_texts:
-        return (category, rendered)
-    return None
 
 
 def _strictly(step, text: str):

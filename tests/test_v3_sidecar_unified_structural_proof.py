@@ -66,11 +66,14 @@ rollback uncertainty as the one dedicated typed read-unavailable
 error — raised outside every except handler so no hostile SQLite text
 survives a cause, context, or traceback, and a rollback failure after
 an already-classified corruption never leaking the prior category —
-including hostile typed persistence errors raised through the scoped
-SQL of an injected connection and hostile non-SQLite rollback
-failures, both normalizing to the one fresh fixed-text unavailable
-outcome while the repository's own closed fixed-text classifications
-surface only as fresh error objects of their own categories;
+with classification by SQL-call-site origin, never by exception text:
+every failure the connection raises at begin, any scoped execute or
+fetch, or commit — hostile typed persistence errors and known-text
+spoofs of the repository's own fixed corruption texts raised from the
+first SELECT or from COMMIT included — and every hostile non-SQLite
+rollback failure normalize to the one fresh fixed-text unavailable
+outcome, while the repository's own validation categories surface
+only as fresh error objects of their own categories;
 hostile ports and hostile scenes normalizing to fresh fixed value-free
 errors of the exact categories — including constructed persistence
 errors of the three read categories, an unexpected persistence
@@ -2422,13 +2425,15 @@ def test_hostile_typed_sql_errors_are_the_fixed_unavailable(tmp_path, hostile_er
         _clean(excinfo)
 
 
-def test_a_hostile_typed_sql_error_with_a_whitelisted_text_still_classifies(tmp_path):
-    # The whitelist edge of the same boundary: a typed error whose
-    # rendered text is exactly one of the repository's closed fixed
-    # constants keeps that fixed category and text — re-raised as a
-    # fresh error object, never the caught one, with no hostile
-    # context surviving even when the connection supplied the object.
-    with c4b1._attempt_scene(tmp_path, "hostile-known-sql.db") as scene:
+def test_a_known_text_spoof_from_the_first_sql_read_is_the_fixed_unavailable(tmp_path):
+    # The reproduced Codex R2 probe: a connection raising
+    # SidecarUnifiedReadCorruption over the repository's own
+    # _OVERSIZED_BATCH_TEXT from the FIRST scoped SELECT — before any
+    # binding query ran — must never classify as corruption. Origin,
+    # never text, decides the category, so the SQL-origin fence maps
+    # the spoof to the one fresh fixed-text unavailable outcome and
+    # the caught object never propagates.
+    with c4b1._attempt_scene(tmp_path, "spoof-known-sql.db") as scene:
         completion, _ = _committed(scene)
         _seed_genuine_batch(scene, completion)
         reader = _reader(scene.store)
@@ -2437,18 +2442,43 @@ def test_a_hostile_typed_sql_error_with_a_whitelisted_text_still_classifies(tmp_
         reader._conn = _TypedSqlErrorConn(
             real_conn,
             injected,
-            "FROM daily_review_sidecar_child_job_bindings",
+            "FROM daily_review_sidecar_occurrences",
         )
         try:
-            with pytest.raises(SidecarUnifiedReadCorruption) as excinfo:
+            with pytest.raises(SidecarUnifiedReadUnavailable) as excinfo:
                 reader.read_durable_unified_scene("occ-dr-1")
         finally:
             reader._conn = real_conn
-        assert str(excinfo.value) == read_module._OVERSIZED_BATCH_TEXT
+        assert str(excinfo.value) == read_module._READ_UNAVAILABLE_TEXT
         assert excinfo.value is not injected
         assert excinfo.value.__cause__ is None
         assert excinfo.value.__context__ is None
-        _clean(excinfo, HOSTILE_SQL_TEXT)
+        _clean(excinfo, read_module._OVERSIZED_BATCH_TEXT)
+
+
+def test_a_known_text_spoof_from_the_commit_path_is_the_fixed_unavailable(tmp_path):
+    # The commit-path counterpart: after a fully successful read of a
+    # genuine complete scene, a COMMIT raising the repository's own
+    # typed corruption over another of its own fixed texts is still a
+    # SQL-origin failure — the fresh fixed-text unavailable outcome,
+    # never corruption and never the caught object.
+    with c4b1._attempt_scene(tmp_path, "spoof-commit.db") as scene:
+        completion, _ = _committed(scene)
+        _seed_genuine_batch(scene, completion)
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        injected = SidecarUnifiedReadCorruption(read_module._SCENE_CONTRACT_TEXT)
+        reader._conn = _TypedSqlErrorConn(real_conn, injected, "COMMIT")
+        try:
+            with pytest.raises(SidecarUnifiedReadUnavailable) as excinfo:
+                reader.read_durable_unified_scene("occ-dr-1")
+        finally:
+            reader._conn = real_conn
+        assert str(excinfo.value) == read_module._READ_UNAVAILABLE_TEXT
+        assert excinfo.value is not injected
+        assert excinfo.value.__cause__ is None
+        assert excinfo.value.__context__ is None
+        _clean(excinfo, read_module._SCENE_CONTRACT_TEXT)
 
 
 def test_a_hostile_rollback_failure_supersedes_a_classified_corruption(tmp_path):
