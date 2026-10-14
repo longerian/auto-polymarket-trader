@@ -54,6 +54,7 @@ class EvidenceCheck:
     decision_ts: str  # ISO or UNKNOWN
     decision_ts_source: str  # "strategies.created_at" | UNKNOWN
     capture_vs_decision: str  # "before_decision" | "after_decision" | "no_decision_row" | UNKNOWN
+    timing_class: str = UNKNOWN
     problems: list[str] = field(default_factory=list)
 
     @property
@@ -65,6 +66,7 @@ class EvidenceCheck:
             and self.outcome_map_ok == "ok"
             and self.timestamps_ok == "ok"
             and self.capture_vs_decision == "before_decision"
+            and self.timing_class in ("pre_decision", "post_cutoff")
         )
 
 
@@ -116,18 +118,23 @@ def _check_outcome_map(outcome_map: dict, books: list) -> str:
 
 
 def resolve_decision_ts(
-    conn: sqlite3.Connection, market_id: str
+    conn: sqlite3.Connection, market_id: str, window_kind: str | None = None
 ) -> tuple[str, str]:
     """Actual production decision lineage: earliest strategies row for the
-    market. Missing rows are UNKNOWN — never inferred from kickoff."""
+    market **within the matching decision phase** (T24/T2). A T24 decision
+    must never timestamp a T2 capture. Missing or phase-mismatched rows are
+    UNKNOWN — never inferred from kickoff."""
+    if window_kind is None:
+        return UNKNOWN, UNKNOWN
     row = conn.execute(
-        "SELECT created_at FROM strategies WHERE market_id = ? "
+        "SELECT created_at FROM strategies "
+        "WHERE market_id = ? AND decision_phase = ? "
         "ORDER BY created_at LIMIT 1",
-        (market_id,),
+        (market_id, window_kind),
     ).fetchone()
     if row is None or not row[0]:
         return UNKNOWN, UNKNOWN
-    return str(row[0]), "strategies.created_at"
+    return str(row[0]), "strategies.created_at(phase=%s)" % window_kind
 
 
 def verify_row(conn: sqlite3.Connection, row: sqlite3.Row) -> EvidenceCheck:
@@ -205,8 +212,11 @@ def verify_row(conn: sqlite3.Connection, row: sqlite3.Row) -> EvidenceCheck:
         chk.timestamps_ok = "invalid_timestamps"
         chk.problems.append(chk.timestamps_ok)
 
-    # 5. actual decision lineage (UNKNOWN when no strategies row)
-    decision_ts, source = resolve_decision_ts(conn, row["market_id"])
+    # 5. actual decision lineage (UNKNOWN when no matching-phase row)
+    chk.timing_class = row["timing_class"] or UNKNOWN
+    decision_ts, source = resolve_decision_ts(
+        conn, row["market_id"], row["window_kind"]
+    )
     chk.decision_ts = decision_ts
     chk.decision_ts_source = source
     if decision_ts == UNKNOWN:
@@ -214,10 +224,18 @@ def verify_row(conn: sqlite3.Connection, row: sqlite3.Row) -> EvidenceCheck:
         chk.problems.append("decision_lineage_unknown")
     else:
         # no-lookahead rule: only books captured BEFORE the actual decision
-        # may ever enter an evaluation set
+        # may ever enter an evaluation set; malformed lineage -> UNKNOWN
+        try:
+            decision_dt = _parse_ts(decision_ts)
+        except Exception:
+            chk.decision_ts = UNKNOWN
+            chk.decision_ts_source = UNKNOWN
+            chk.capture_vs_decision = UNKNOWN
+            chk.problems.append("decision_ts_unparseable")
+            return chk
         chk.capture_vs_decision = (
             "before_decision"
-            if completed <= _parse_ts(decision_ts)
+            if completed <= decision_dt
             else "after_decision"
         )
         if chk.capture_vs_decision == "after_decision":

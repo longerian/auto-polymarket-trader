@@ -109,7 +109,7 @@ def test_fully_verified_before_decision():
     c = rep["checks"][0]
     assert rep["fully_verified"] == 1
     assert c["capture_vs_decision"] == "before_decision"
-    assert c["decision_ts_source"] == "strategies.created_at"
+    assert c["decision_ts_source"] == "strategies.created_at(phase=T2)"
 
 
 def test_missing_decision_lineage_is_unknown_never_inferred():
@@ -184,3 +184,75 @@ def test_non_captured_rows_skipped_entirely():
     conn.commit()
     rep = pit_evidence.verify_all(conn)
     assert rep["checked"] == 0
+
+
+def _insert_decision(conn, market_id, phase, created_at):
+    conn.execute(
+        "INSERT INTO strategies (market_id, created_at, decision_phase)"
+        " VALUES (?,?,?)", (market_id, created_at.isoformat(), phase),
+    )
+    conn.commit()
+
+
+def test_phase_mismatched_lineage_is_unknown():
+    # T24 capture + only a T2 strategies row -> UNKNOWN, never cross-phase
+    conn = _db()
+    row = _insert_captured_row(conn, market_id="pm", window_kind="T24")
+    _insert_decision(conn, "pm", "T2", NOW + timedelta(minutes=5))
+    c = pit_evidence.verify_all(conn, "pm")["checks"][0]
+    assert c["decision_ts"] == "UNKNOWN"
+    assert c["capture_vs_decision"] == "no_decision_row"
+
+
+def test_phase_matched_lineage_used_for_t2():
+    conn = _db()
+    _insert_captured_row(
+        conn, market_id="pt", window_kind="T2",
+        capture_completed=NOW - timedelta(hours=1),
+    )
+    # earlier T24 decision must NOT be used for the T2 capture
+    _insert_decision(conn, "pt", "T24", NOW - timedelta(hours=20))
+    _insert_decision(conn, "pt", "T2", NOW + timedelta(minutes=10))
+    c = pit_evidence.verify_all(conn, "pt")["checks"][0]
+    assert c["decision_ts_source"] == "strategies.created_at(phase=T2)"
+    assert c["capture_vs_decision"] == "before_decision"
+    assert c["fully_verified"] is True
+
+
+def test_malformed_decision_ts_degrades_to_unknown():
+    conn = _db()
+    _insert_captured_row(conn, market_id="md", window_kind="T2")
+    conn.execute(
+        "INSERT INTO strategies (market_id, created_at, decision_phase)"
+        " VALUES ('md','not-a-timestamp','T2')"
+    )
+    conn.commit()
+    c = pit_evidence.verify_all(conn, "md")["checks"][0]
+    assert c["decision_ts"] == "UNKNOWN"
+    assert "decision_ts_unparseable" in c["problems"]
+
+
+def test_out_of_window_capture_not_fully_verified():
+    # #401 semantics: valid sample must be in-window, even if pre-decision
+    conn = _db()
+    completed = NOW - timedelta(hours=1)
+    books = _books()
+    om = _outcome_map()
+    books_json = pit_evidence.canonical_json(books)
+    conn.execute(
+        "INSERT INTO pit_book_snapshots (market_id, event_id, window_kind,"
+        " kickoff_at, capture_day, decision_cutoff_at, capture_started_at,"
+        " capture_completed_at, timing_class, status, outcome_map_json,"
+        " books_json, books_sha256, attempts)"
+        " VALUES ('ow','e1','T2',?,?,?,?,?,'outside_window_early','captured',?,?,?,1)",
+        ((NOW + timedelta(hours=2)).isoformat(), completed.date().isoformat(),
+         (NOW - timedelta(hours=2)).isoformat(),
+         (completed - timedelta(seconds=30)).isoformat(), completed.isoformat(),
+         pit_evidence.canonical_json(om), books_json,
+         hashlib.sha256(books_json.encode()).hexdigest()),
+    )
+    _insert_decision(conn, "ow", "T2", NOW + timedelta(minutes=10))
+    conn.commit()
+    c = pit_evidence.verify_all(conn, "ow")["checks"][0]
+    assert c["capture_vs_decision"] == "before_decision"
+    assert c["fully_verified"] is False  # outside_window_early excluded
