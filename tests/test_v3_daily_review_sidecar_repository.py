@@ -2176,6 +2176,11 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # chain proof composition whose one-method port delegates to
         # the read-only durable parent scene repository seam over the
         # same public values (likewise a read-only table-scoped seam,
+        # never a Product Control surface and never a write), and
+        # V3-04V3d3c3 added the read-only persisted child-job chain
+        # proof composition whose one-method port delegates to the
+        # read-only durable child-chain scene repository seam over the
+        # same public values (likewise a read-only table-scoped seam,
         # never a Product Control surface and never a write);
         # every other application module —
         # the Product Control read/store boundary this fence was
@@ -2200,6 +2205,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_job_spec.py",
             "sidecar_child_binding_evidence.py",
             "sidecar_child_binding_structural_read.py",
+            "sidecar_child_chain_proof.py",
             "sidecar_parent_sequence4_proof.py",
         ):
             continue
