@@ -1,0 +1,31 @@
+{
+  "market_id": "5009006",
+  "attribution_class": "execution_of_known_risk",
+  "attribution_rationale": "Research forecast home 0.62 but explicitly documented the decisive risk in contrary_case and evidence: Hoffenheim's defensive collapse profile (conceding in 5 straight matches, zero clean sheets, ~2.5 conceded/game) and the possibility of HSV exploiting transitions. The actual defeat materialized exactly along that known path: Hoffenheim led 2-1 (53'), then conceded three times in the final phase — extending the conceding streak to 6 matches — after Bernardo's 66' second yellow. Match xG was essentially even (1.04 vs 1.13), so the underlying chance quality did not contradict the 'live away/draw' risk the research itself flagged. The proximate trigger (red card + two stoppage/late goals, 83' and 90+4') carries a genuine match_variance component, but the research knew the losing side's failure mode and still priced away at only 0.16, hence execution_of_known_risk rather than match_variance.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Hoffenheim lost 2-3 to HSV despite leading 2-1; after Bernardo's second yellow (66'), Hoffenheim conceded twice late (Moffi 83', Muheim 90+4'), suffering a third consecutive defeat and a sixth consecutive match conceding; match xG was 1.04-1.13 (essentially even).",
+      "post_match_source_url": "https://www.tsg-hoffenheim.de/en/news/overview/2026/10/tsg-lose-2-3-against-hsv",
+      "post_match_source_name": "TSG Hoffenheim official match report",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-10T22:30:00Z",
+      "reliability_note": "Official club channel; primary-source match account with full lineups, goal timeline, referee, and club xG/shot figures. Timestamp approximate (evening of matchday, 2026-10-10). Pre-cutoff signal check: Hoffenheim's conceding streak and zero clean sheets were already public pre-cutoff (OneFootball preview 2026-10-08, Football Whispers 2026-10-08), i.e. this risk was in the research evidence base.",
+      "observed_match_fact": "Score 2-3 (1-1 HT); goals Poulsen 12', Bornauw OG 45+6', Conté 53', Moffi 83', Muheim 90+4'; Bernardo sent off 66'; xG 1.04-1.13; shots 17-14; possession 64%-36%."
+    },
+    {
+      "post_match_claim": "Coach Ilzer called it 'a deserved victory for HSV' and admitted 'conceding three goals a game is too many', confirming the defensive-leak failure mode flagged pre-match; HSV coach Polzin said his side deliberately planned to blunt Hoffenheim's strengths.",
+      "post_match_source_url": "https://www.tsg-hoffenheim.de/en/news/overview/2026/10/conte-we-must-look-to-the-future",
+      "post_match_source_name": "TSG Hoffenheim official post-match quotes (Ilzer/Polzin/Schicker/players)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-10-10T23:00:00Z",
+      "reliability_note": "Official club channel publishing both coaches' direct post-match remarks. Timestamp approximate (post-match evening 2026-10-10). Pre-cutoff signal check: Hoffenheim's defensive frailty and Polzin's tactical adjustment (2-1 vs Köln) were both noted in the research artifact's contrary_case, so no unknown pre-cutoff signal emerges here.",
+      "observed_match_fact": "Both coaches' post-match assessments; TSG sporting director describing repeated cheap goals conceded."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "notes": {
+    "search_method": "web_search provider returned repeated fetch failures/timeouts; pivoted to direct club-channel retrieval per source ladder. TSG official match report and post-match presser quotes obtained (top-ladder sources). Lineups/official XI published ~1h before kickoff on 2026-10-10, i.e. after the 2026-10-09T00:11:42Z cutoff, so lineup-level information is post_decision_information and not a research gap.",
+    "why_not_research_gap": "No post-match claim was found whose pre-cutoff signal was public, material, directional for away, and absent from the research artifact. The losing mechanisms (defensive leaks, HSV transition threat, Polzin adjustment, Hajdari/Moffi uncertainty) were all documented pre-cutoff in evidence[] or contrary_case.",
+    "contrary_case_alignment": "The research's contrary_case explicitly allowed 'a narrow 1-0 HSV win is not out of the question' yet assigned away only 0.16 — the failure is probabilistic underweighting of a documented risk, not an information gap."
+  }
+}
