@@ -867,3 +867,180 @@ Review the above research assessment and provide your judgment.
 }}
 ```
 """
+
+
+# ---------------------------------------------------------------------------
+# Issue #407: human adjudication dual-write (ledger + review file)
+
+VALID_HUMAN_LABELS = ("CLEAR", "WATCH")
+
+
+def _atomic_write_json(path: Path, payload: Any) -> None:
+    """Write JSON atomically: tmp file + fsync + os.replace (issue #407)."""
+    import os
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(text)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+
+
+def apply_human_adjudication(
+    state_key: str,
+    final_label: str,
+    note: str,
+    *,
+    bench_root: str | Path = "data/research-bench",
+    state_path: str | Path | None = None,
+    adjudicated_by: str = "human",
+    method: str = "precedent+judge-verdict",
+    authorized: str | None = None,
+    adjudicated_at: str | None = None,
+) -> dict[str, Any]:
+    """Dual-write a human adjudication (issue #407).
+
+    Writes ``human_adjudication`` / ``human_adjudicated_at`` /
+    ``adjudication_note`` into the authoritative ledger
+    (``adjudication-state.json``) AND the ``adjudication`` object into the
+    corresponding review file (``review/{state_key}.json``).
+
+    Fail-closed rules:
+    - ``final_label`` must be CLEAR or WATCH
+    - the ledger entry must already exist (finalize ran first)
+    - the review file must exist (judge verdict persisted first)
+
+    Returns the adjudication object written to the review file.
+    """
+    if final_label not in VALID_HUMAN_LABELS:
+        raise ValueError(
+            f"apply_human_adjudication: invalid final_label {final_label!r}; "
+            f"expected one of {VALID_HUMAN_LABELS}"
+        )
+    bench = Path(bench_root)
+    if state_path is None:
+        state_path = bench / "adjudication-state.json"
+    spath = Path(state_path)
+    state = load_adjudication_state(spath)
+    entry = state.get(state_key)
+    if not isinstance(entry, dict) or not entry.get("completed"):
+        raise ValueError(
+            f"apply_human_adjudication: ledger entry {state_key!r} missing "
+            "or not completed; finalize must run before adjudication "
+            "(fail-closed, issue #407)"
+        )
+    review_path = bench / "review" / f"{state_key}.json"
+    if not review_path.exists():
+        raise FileNotFoundError(
+            f"apply_human_adjudication: review file not found: {review_path}; "
+            "refusing to dual-write (fail-closed, issue #407)"
+        )
+    when = adjudicated_at or _now_iso()
+    adj = {
+        "adjudicated_by": adjudicated_by,
+        "adjudicated_at": when,
+        "final_label": final_label,
+        "method": method,
+    }
+    if authorized:
+        adj["authorized"] = authorized
+    adj["note"] = note
+
+    # Validate review content BEFORE any write, so a bad shape leaves both
+    # the ledger and the review file untouched (fail-closed, issue #407).
+    try:
+        cases = json.loads(review_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        raise ValueError(
+            f"apply_human_adjudication: review file {review_path} "
+            f"unreadable: {exc} (fail-closed)"
+        ) from exc
+    if not isinstance(cases, list) or not cases:
+        raise ValueError(
+            f"apply_human_adjudication: review file {review_path} has "
+            "unexpected shape; expected non-empty list (fail-closed)"
+        )
+
+    # 1) ledger write (authoritative)
+    entry["human_adjudication"] = final_label
+    entry["human_adjudicated_at"] = when
+    entry["adjudication_note"] = note + (f";{authorized}" if authorized else "")
+    _atomic_write_json(spath, state)
+
+    # 2) review file write (mirror)
+    for case in cases:
+        case["adjudication"] = adj
+    _atomic_write_json(review_path, cases)
+    return adj
+
+
+def check_adjudication_consistency(
+    bench_root: str | Path = "data/research-bench",
+    state_path: str | Path | None = None,
+) -> list[dict[str, str]]:
+    """Verify ledger ⟺ review-file adjudication consistency (issue #407).
+
+    Drift is reported when:
+    - ledger has ``human_adjudication`` but review file missing
+    - ledger has it but review ``adjudication.final_label`` differs/absent
+    - review has ``adjudication`` but ledger lacks ``human_adjudication``
+    - labels disagree between the two
+
+    Returns a list of drift records; empty list means consistent.
+    """
+    bench = Path(bench_root)
+    if state_path is None:
+        state_path = bench / "adjudication-state.json"
+    state = load_adjudication_state(state_path)
+    drifts: list[dict[str, str]] = []
+    seen_review_keys: set[str] = set()
+    for key, entry in sorted(state.items()):
+        if not isinstance(entry, dict) or not entry.get("human_adjudication"):
+            continue
+        review_path = bench / "review" / f"{key}.json"
+        if not review_path.exists():
+            drifts.append({"key": key, "kind": "review_file_missing"})
+            continue
+        seen_review_keys.add(key)
+        try:
+            cases = json.loads(review_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError) as exc:
+            drifts.append({"key": key, "kind": "review_file_unreadable",
+                           "detail": str(exc)})
+            continue
+        labels = {
+            (c.get("adjudication") or {}).get("final_label")
+            for c in (cases if isinstance(cases, list) else [cases])
+        }
+        if not labels or labels == {None}:
+            drifts.append({"key": key, "kind": "review_adjudication_missing"})
+        elif labels != {entry["human_adjudication"]}:
+            drifts.append({
+                "key": key,
+                "kind": "label_mismatch",
+                "detail": f"ledger={entry['human_adjudication']} "
+                          f"review={sorted(str(x) for x in labels)}",
+            })
+    # reverse direction: review adjudication without ledger record
+    review_dir = bench / "review"
+    if review_dir.exists():
+        for rpath in sorted(review_dir.glob("*_v*.json")):
+            key = rpath.stem
+            if key in seen_review_keys:
+                continue
+            try:
+                cases = json.loads(rpath.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                continue  # covered by finalize-time validation, not #407
+            for c in (cases if isinstance(cases, list) else [cases]):
+                if (c.get("adjudication") or {}).get("final_label"):
+                    entry = state.get(key)
+                    if not (isinstance(entry, dict)
+                            and entry.get("human_adjudication")):
+                        drifts.append({
+                            "key": key,
+                            "kind": "ledger_adjudication_missing",
+                        })
+                    break
+    return drifts
