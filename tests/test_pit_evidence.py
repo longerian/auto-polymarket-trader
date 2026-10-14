@@ -70,7 +70,7 @@ def _insert_captured_row(
     if books_list is not None:  # allow storing non-list payload
         books_json = pit_evidence.canonical_json(books_list)
         sha = hashlib.sha256(books_json.encode()).hexdigest()
-    completed = capture_completed or (NOW - timedelta(hours=1))
+    completed = capture_completed or (NOW - timedelta(minutes=15))
     conn.execute(
         "INSERT INTO pit_book_snapshots (market_id, event_id, window_kind,"
         " kickoff_at, capture_day, decision_cutoff_at, capture_started_at,"
@@ -103,7 +103,7 @@ def test_fully_verified_before_decision():
     conn = _db()
     row = _insert_captured_row(
         conn, decision_at=NOW + timedelta(minutes=30),
-        capture_completed=NOW - timedelta(hours=1),
+        capture_completed=NOW - timedelta(minutes=15),
     )
     rep = pit_evidence.verify_all(conn, "m1")
     c = rep["checks"][0]
@@ -208,7 +208,7 @@ def test_phase_matched_lineage_used_for_t2():
     conn = _db()
     _insert_captured_row(
         conn, market_id="pt", window_kind="T2",
-        capture_completed=NOW - timedelta(hours=1),
+        capture_completed=NOW - timedelta(minutes=15),
     )
     # earlier T24 decision must NOT be used for the T2 capture
     _insert_decision(conn, "pt", "T24", NOW - timedelta(hours=20))
@@ -256,3 +256,102 @@ def test_out_of_window_capture_not_fully_verified():
     c = pit_evidence.verify_all(conn, "ow")["checks"][0]
     assert c["capture_vs_decision"] == "before_decision"
     assert c["fully_verified"] is False  # outside_window_early excluded
+    assert c["timing_class_recomputed"] == "outside_window_early"
+    assert c["timing_class_stored"] == "outside_window_early"
+
+
+def test_faked_pre_decision_stored_label_rejected():
+    # BLOCKER 2: stored timing_class is claims; the window is recomputed.
+    # completed 3h before kickoff (outside T2 band) but stored pre_decision.
+    conn = _db()
+    row = _insert_captured_row(
+        conn, market_id="fk", window_kind="T2",
+        capture_completed=NOW - timedelta(hours=1),  # 3h lead -> outside band
+    )
+    conn.execute(
+        "UPDATE pit_book_snapshots SET timing_class='pre_decision'"
+        " WHERE market_id='fk'"
+    )
+    _insert_decision(conn, "fk", "T2", NOW + timedelta(minutes=5))
+    c = pit_evidence.verify_all(conn, "fk")["checks"][0]
+    assert any(p.startswith("timing_class_mismatch") for p in c["problems"])
+    assert c["timing_class_recomputed"] == "outside_window_early"
+    assert c["timing_class_stored"] == "pre_decision"  # the faked label
+    assert c["fully_verified"] is False
+
+
+def test_same_phase_two_attempts_is_ambiguous_unknown():
+    # BLOCKER 1: book captured between two T24 attempts must not be
+    # timestamped by the earliest attempt's decision.
+    conn = _db()
+    _insert_captured_row(
+        conn, market_id="amb", window_kind="T24",
+        capture_completed=NOW - timedelta(minutes=15),
+    )
+    _insert_decision(conn, "amb", "T24", NOW - timedelta(hours=2))   # attempt A
+    _insert_decision(conn, "amb", "T24", NOW + timedelta(hours=2))   # attempt B
+    c = pit_evidence.verify_all(conn, "amb")["checks"][0]
+    assert c["decision_ts"] == "UNKNOWN"
+    assert c["capture_vs_decision"] == "no_decision_row_ambiguous_attempt"
+    assert c["fully_verified"] is False
+
+
+def test_t2_two_scoped_attempts_is_ambiguous_unknown():
+    conn = _db()
+    _insert_captured_row(
+        conn, market_id="t2a", window_kind="T2",
+        capture_completed=NOW - timedelta(minutes=15),
+    )
+    _insert_decision(conn, "t2a", "T2", NOW - timedelta(minutes=30))
+    _insert_decision(conn, "t2a", "T2", NOW + timedelta(minutes=30))
+    c = pit_evidence.verify_all(conn, "t2a")["checks"][0]
+    assert c["capture_vs_decision"] == "no_decision_row_ambiguous_attempt"
+
+
+def test_single_attempt_retry_consistent():
+    # one decision row: the same book verifies deterministically twice
+    conn = _db()
+    _insert_captured_row(
+        conn, market_id="one", window_kind="T2",
+        capture_completed=NOW - timedelta(minutes=15),
+    )
+    _insert_decision(conn, "one", "T2", NOW + timedelta(minutes=5))
+    r1 = pit_evidence.verify_all(conn, "one")["checks"][0]
+    r2 = pit_evidence.verify_all(conn, "one")["checks"][0]
+    assert r1 == r2 and r1["fully_verified"] is True
+
+
+def test_bad_capture_ts_with_good_strategy_no_crash():
+    # BLOCKER 3: unparseable capture timestamps must not raise; the row
+    # degrades to UNKNOWN and other rows still verify in the same run.
+    conn = _db()
+    _insert_captured_row(conn, market_id="bad", window_kind="T2")
+    conn.execute(
+        "UPDATE pit_book_snapshots SET capture_completed_at='garbage'"
+        " WHERE market_id='bad'"
+    )
+    _insert_captured_row(
+        conn, market_id="good", window_kind="T2",
+        capture_completed=NOW - timedelta(minutes=15),
+    )
+    _insert_decision(conn, "bad", "T2", NOW + timedelta(minutes=5))
+    _insert_decision(conn, "good", "T2", NOW + timedelta(minutes=5))
+    conn.commit()
+    rep = pit_evidence.verify_all(conn)
+    by_m = {c["market_id"]: c for c in rep["checks"]}
+    assert by_m["bad"]["timestamps_ok"] == "invalid_timestamps"
+    assert by_m["bad"]["capture_vs_decision"] == "UNKNOWN"
+    assert by_m["good"]["fully_verified"] is True
+
+
+def test_outcome_map_wrong_keys_rejected():
+    # lightweight: foo/bar/baz keys with valid token coverage must fail
+    conn = _db()
+    om = {
+        "foo": {"yes": "1000", "no": "1001"},
+        "bar": {"yes": "1002", "no": "1003"},
+        "baz": {"yes": "1004", "no": "1005"},
+    }
+    _insert_captured_row(conn, market_id="wm", outcome_map=om, decision_at=NOW)
+    c = pit_evidence.verify_all(conn, "wm")["checks"][0]
+    assert c["outcome_map_ok"] == "outcome_map_keys_invalid"

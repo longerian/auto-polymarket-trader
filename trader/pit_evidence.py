@@ -67,6 +67,7 @@ class EvidenceCheck:
             and self.timestamps_ok == "ok"
             and self.capture_vs_decision == "before_decision"
             and self.timing_class in ("pre_decision", "post_cutoff")
+            and not any(p.startswith("timing_class_mismatch") for p in self.problems)
         )
 
 
@@ -101,8 +102,8 @@ def _check_structure(books: list) -> str:
 
 
 def _check_outcome_map(outcome_map: dict, books: list) -> str:
-    if not isinstance(outcome_map, dict) or len(outcome_map) != 3:
-        return "outcome_map_not_three_outcomes"
+    if not isinstance(outcome_map, dict) or set(outcome_map) != {"home", "draw", "away"}:
+        return "outcome_map_keys_invalid"
     expected = set()
     for yes_no in outcome_map.values():
         if not isinstance(yes_no, dict) or set(yes_no) != {"yes", "no"}:
@@ -126,15 +127,19 @@ def resolve_decision_ts(
     UNKNOWN — never inferred from kickoff."""
     if window_kind is None:
         return UNKNOWN, UNKNOWN
-    row = conn.execute(
+    rows = conn.execute(
         "SELECT created_at FROM strategies "
-        "WHERE market_id = ? AND decision_phase = ? "
-        "ORDER BY created_at LIMIT 1",
+        "WHERE market_id = ? AND decision_phase = ? ORDER BY created_at",
         (market_id, window_kind),
-    ).fetchone()
-    if row is None or not row[0]:
+    ).fetchall()
+    if not rows or not rows[0][0]:
         return UNKNOWN, UNKNOWN
-    return str(row[0]), "strategies.created_at(phase=%s)" % window_kind
+    if len(rows) > 1:
+        # multiple attempts in the same phase (re-research, scoped retries):
+        # without a proven attempt->capture mapping we MUST NOT guess which
+        # decision timestamps this book (review BLOCKER 1)
+        return UNKNOWN, UNKNOWN
+    return str(rows[0][0]), "strategies.created_at(phase=%s)" % window_kind
 
 
 def verify_row(conn: sqlite3.Connection, row: sqlite3.Row) -> EvidenceCheck:
@@ -201,26 +206,48 @@ def verify_row(conn: sqlite3.Connection, row: sqlite3.Row) -> EvidenceCheck:
     if chk.outcome_map_ok not in ("ok", UNKNOWN):
         chk.problems.append(chk.outcome_map_ok)
 
-    # 4. timestamps sane
+    # 4. timestamps sane — failure stops all time-dependent comparisons
+    # (review BLOCKER 3: no assert, no UnboundLocalError, row continues
+    # through the report as UNKNOWN rather than crashing the run)
+    completed: datetime | None = None
     try:
         started = _parse_ts(row["capture_started_at"])
         completed = _parse_ts(row["capture_completed_at"])
         kickoff = _parse_ts(row["kickoff_at"])
-        assert started <= completed <= kickoff
+        if not (started <= completed <= kickoff):
+            raise ValueError("ordering")
         chk.timestamps_ok = "ok"
     except Exception:
         chk.timestamps_ok = "invalid_timestamps"
         chk.problems.append(chk.timestamps_ok)
+        return chk
 
-    # 5. actual decision lineage (UNKNOWN when no matching-phase row)
-    chk.timing_class = row["timing_class"] or UNKNOWN
+    # 4b. independently recompute the in-window status from actual times
+    # (review BLOCKER 2: stored timing_class is claims, not proof)
+    from trader.pit_capture import WINDOWS as _Q2A_WINDOWS, _timing_class as _q2a_tc
+
+    cutoff = kickoff - _Q2A_WINDOWS[row["window_kind"]]["center"]
+    recomputed = _q2a_tc(completed, cutoff, row["window_kind"])
+    stored = row["timing_class"] or UNKNOWN
+    chk.timing_class = recomputed
+    if stored != recomputed:
+        chk.problems.append(
+            f"timing_class_mismatch:stored={stored},recomputed={recomputed}"
+        )
     decision_ts, source = resolve_decision_ts(
         conn, row["market_id"], row["window_kind"]
     )
     chk.decision_ts = decision_ts
     chk.decision_ts_source = source
     if decision_ts == UNKNOWN:
-        chk.capture_vs_decision = "no_decision_row"
+        ambiguous = conn.execute(
+            "SELECT count(*) FROM strategies WHERE market_id = ? "
+            "AND decision_phase = ?",
+            (row["market_id"], row["window_kind"]),
+        ).fetchone()[0] > 1
+        chk.capture_vs_decision = (
+            "no_decision_row_ambiguous_attempt" if ambiguous else "no_decision_row"
+        )
         chk.problems.append("decision_lineage_unknown")
     else:
         # no-lookahead rule: only books captured BEFORE the actual decision
@@ -261,7 +288,8 @@ def verify_all(
                 "market_id": c.market_id,
                 "row_id": c.row_id,
                 "window_kind": row["window_kind"],
-                "timing_class": row["timing_class"],
+                "timing_class_stored": row["timing_class"],
+                "timing_class_recomputed": c.timing_class,
                 "books_sha256_ok": c.books_sha256_ok,
                 "books_complete": c.books_complete,
                 "books_structure_ok": c.books_structure_ok,
@@ -282,8 +310,23 @@ def verify_all(
             1 for c in checks if c["capture_vs_decision"] == "after_decision"
         ),
         "decision_lineage_unknown": sum(
-            1 for c in checks if c["capture_vs_decision"] == "no_decision_row"
+            1 for c in checks if c["capture_vs_decision"] in (
+                "no_decision_row", "no_decision_row_ambiguous_attempt",
+                UNKNOWN,
+            )
         ),
+        "unknown_reasons": {
+            "no_decision_row": sum(
+                1 for c in checks if c["capture_vs_decision"] == "no_decision_row"
+            ),
+            "ambiguous_attempt": sum(
+                1 for c in checks
+                if c["capture_vs_decision"] == "no_decision_row_ambiguous_attempt"
+            ),
+            "decision_ts_unparseable": sum(
+                1 for c in checks if "decision_ts_unparseable" in c["problems"]
+            ),
+        },
         "checks": checks,
     }
 
