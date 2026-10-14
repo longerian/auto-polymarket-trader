@@ -59,17 +59,21 @@ rows; a partial or malformed present batch can never become absence.
 
 The read repository is strict, but the port itself is not the
 repository, so before any proof leaves this composition the frozen
-scene contract, the per-child **complete exact snapshot contract** —
-the existing d3b encoder's own strict fence over every nested
-identity, error, status, instant, counter, and evidence scalar's
-exact built-in class, applied to the current projection **and to both
-snapshots of every event** — and the per-record canonical fingerprint
-and kernel semantics run again over the returned scene's own values —
-a structurally shape-valid but internally false scene, such as a
-reforged record digest, a kernel-false recorded result, or an
-equal-content scalar impostor (a ``str`` subclass ``subject_id``,
-``input_ref``, or any other nested scalar) inside a projection or an
-embedded event snapshot, is typed fixed-text corruption and never a
+scene contract, the per-child **complete exact shape contract** — the
+exact scalar/enum/class shape of every returned event record, its
+command, and its result (counters, keys, digests, enums, optional
+texts, and UTC instants included) plus the existing d3b encoder's own
+strict snapshot fence over every nested identity, error, status,
+instant, counter, and evidence scalar's exact built-in class, applied
+to the current projection **and to both snapshots of every event** —
+and the per-record canonical fingerprint and kernel semantics run
+again over the returned scene's own values — a structurally
+shape-valid but internally false scene, such as a reforged record
+digest, a kernel-false recorded result, or an equal-content scalar
+impostor (a ``str`` subclass ``subject_id``, ``input_ref``, or
+command ``idempotency_key``, a ``datetime`` subclass instant, or an
+enum/value impostor) inside a projection or an embedded event,
+command, or result value, is typed fixed-text corruption and never a
 proof. Over the proven scene the composition then proves the complete
 binding batch through the existing unchanged d3b structural
 validator — every BLOB independently decoded under the canonical
@@ -124,8 +128,10 @@ from trader.application.sidecar_child_job_spec import (
 )
 from trader.jobs import (
     DomainJob,
+    ErrorClassification,
     JobStatus,
     JobTransition,
+    JobTransitionKind,
     JobTransitionResult,
 )
 from trader.persistence.errors import (
@@ -596,21 +602,28 @@ def _child_scene_self_consistent(
 
     Reruns the frozen constructors of every event record — the record,
     its command, its result, and both embedded snapshots — then the
-    complete exact snapshot contract over the current projection and
-    both snapshots of every event, through the existing d3b encoder's
-    own strict fence: every nested identity, error, status, instant,
-    counter, and evidence scalar's exact built-in class, with the
-    identity, error, and ``DomainJob`` constructors rerun inside. An
+    complete exact shape contract over every returned value: the
+    record's, the command's, and the result's own exact
+    scalar/enum/class shape — counters, keys, digests, enums, optional
+    texts, and UTC instants included — plus the complete exact
+    snapshot contract over the current projection and both snapshots
+    of every event, through the existing d3b encoder's own strict
+    fence: every nested identity, error, status, instant, counter,
+    and evidence scalar's exact built-in class, with the identity,
+    error, and ``DomainJob`` constructors rerun inside. An
     equal-content scalar impostor — a ``str`` subclass
-    ``subject_id``, ``input_ref``, or any other nested scalar —
-    survives the constructors, every content comparison, the kernel
-    replay, and the pure chain validator, so only that complete
-    exact-class fence rejects it before any comparison,
-    classification, or proof. Finally each command's canonical
-    semantic fingerprint is re-derived and the unchanged kernel
-    replayed, requiring the originally recorded fingerprint and
-    result exactly: a reforged digest or kernel-false result beside
-    an intact chain shape can never prove anything.
+    ``subject_id``, ``input_ref``, command ``idempotency_key``, or
+    any other nested scalar, a ``datetime`` subclass instant, or an
+    enum/value impostor — survives the constructors, every content
+    comparison, the semantic fingerprint (which deliberately excludes
+    the command key), the kernel replay, and the pure chain
+    validator, so only that complete exact-class fence rejects it
+    before any comparison, classification, or proof. Finally each
+    command's canonical semantic fingerprint is re-derived and the
+    unchanged kernel replayed, requiring the originally recorded
+    fingerprint and result exactly: a reforged digest or
+    kernel-false result beside an intact chain shape can never prove
+    anything.
     """
 
     projection = child.current_projection
@@ -622,6 +635,7 @@ def _child_scene_self_consistent(
         JobTransitionResult.__post_init__(record.result)
         DomainJob.__post_init__(record.prior_job)
         DomainJob.__post_init__(record.result.job)
+        _require_exact_event_record(record)
         # The complete exact snapshot contract holds for **every**
         # embedded snapshot, never only the projection.
         if not _snapshot_is_encodable(record.prior_job) or not _snapshot_is_encodable(
@@ -632,6 +646,85 @@ def _child_scene_self_consistent(
             raise ValueError(_SCENE_INTEGRITY_TEXT)
         if apply_job_transition(record.prior_job, record.command) != record.result:
             raise ValueError(_SCENE_INTEGRITY_TEXT)
+
+
+def _require_exact_event_record(record: JobTransitionEventRecord) -> None:
+    """Require the record's, command's, and result's exact scalar shape.
+
+    The strict persisted V3-02 decoder never returns a record whose
+    own scalars — the schema version, job id, sequence, command key,
+    digest, and UTC recording instant — or whose command and result
+    values are anything but exact built-in and exact enum members:
+    their constructors are ``isinstance``-based, dataclass equality is
+    content-based, and the command's semantic fingerprint
+    deliberately excludes its idempotency key, so an equal-content
+    ``str`` subclass key, a ``datetime`` subclass instant, or an
+    enum/value impostor survives every constructor, comparison,
+    kernel replay, and chain check. This boundary requires the exact
+    class of every record, command, and result scalar — optional
+    texts, UTC instants, counters, and enums included — before any
+    fingerprint, kernel, anchor, or chain proof runs.
+    """
+
+    if type(record) is not JobTransitionEventRecord or (
+        type(record.schema_version) is not int
+        or type(record.job_id) is not str
+        or type(record.sequence) is not int
+        or type(record.idempotency_key) is not str
+        or type(record.fingerprint) is not str
+        or type(record.recorded_at) is not datetime
+    ):
+        raise ValueError(_SCENE_INTEGRITY_TEXT)
+    command = record.command
+    if type(command) is not JobTransition or (
+        type(command.kind) is not JobTransitionKind
+        or type(command.idempotency_key) is not str
+        or type(command.expected_attempt_count) is not int
+        or type(command.occurred_at) is not datetime
+    ):
+        raise ValueError(_SCENE_INTEGRITY_TEXT)
+    for name in (
+        "lease_owner",
+        "claim_token",
+        "runtime_ref",
+        "output_ref",
+        "output_hash",
+    ):
+        value = getattr(command, name)
+        if value is not None and type(value) is not str:
+            raise ValueError(_SCENE_INTEGRITY_TEXT)
+    if command.lease_until is not None and type(command.lease_until) is not datetime:
+        raise ValueError(_SCENE_INTEGRITY_TEXT)
+    _require_exact_error_value(command.error_classification)
+    result = record.result
+    if type(result) is not JobTransitionResult or (
+        type(result.kind) is not JobTransitionKind
+        or type(result.prior_status) is not JobStatus
+        or type(result.result_status) is not JobStatus
+        or type(result.prior_attempt_count) is not int
+        or type(result.result_attempt_count) is not int
+        or type(result.idempotency_key) is not str
+        or type(result.occurred_at) is not datetime
+    ):
+        raise ValueError(_SCENE_INTEGRITY_TEXT)
+    for name in ("output_ref", "output_hash", "runtime_ref"):
+        value = getattr(result, name)
+        if value is not None and type(value) is not str:
+            raise ValueError(_SCENE_INTEGRITY_TEXT)
+    _require_exact_error_value(result.error_classification)
+
+
+def _require_exact_error_value(error_classification: object) -> None:
+    """Require one optional nested error classification's exact shape."""
+
+    if error_classification is None:
+        return
+    if type(error_classification) is not ErrorClassification:
+        raise ValueError(_SCENE_INTEGRITY_TEXT)
+    try:
+        ErrorClassification.__post_init__(error_classification)
+    except Exception:
+        raise ValueError(_SCENE_INTEGRITY_TEXT) from None
 
 
 # -- shared fixed helpers ------------------------------------------------------------

@@ -58,10 +58,11 @@ fresh fixed value-free errors of the exact categories — including
 constructed persistence errors of the three read categories, an
 unexpected persistence subclass, a callable raising hostile text, a
 scene whose attribute access raises typed or generic hostile errors,
-an equal-content scalar impostor — nested identity or input-ref
-scalars alike — inside a child projection or inside an event's prior
-or result snapshot, a reforged record digest, and scrambled
-children — with distinct
+an equal-content scalar impostor — nested identity, input-ref,
+command-key, record-column, and UTC-instant scalars alike — inside a
+child projection, an event's prior or result snapshot, an event
+command, an event record column, or a recorded result, a reforged
+record digest, and scrambled children — with distinct
 messages kept only through the exact closed fixed-text whitelist; the
 genuine source validated before the port is touched at all; and the
 existing d3c1/d3c2 read transactions never joined or claimed atomic
@@ -1678,6 +1679,106 @@ def test_a_result_snapshot_input_ref_impostor_is_corruption(tmp_path):
             children=(served_child, *scene_value.children[1:]),
         )
         assert impostor_result_job == result_job
+        assert served_child == child
+        with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
+            prove_sidecar_child_job_chains(_ServingPort(served), completion)
+        _clean(excinfo, *_VALUE_FREE_GUARD_TOKENS)
+
+
+def test_a_command_key_impostor_is_corruption(tmp_path):
+    # The reproduced Codex R3 probe: after a valid claim event, only
+    # the event command's idempotency_key carries an equal-content str
+    # subclass. The command constructor, the kernel, dataclass equality,
+    # and the semantic fingerprint — which deliberately excludes the
+    # command key — all accept it; the strict persisted decoder would
+    # never return that event, so only the exact scalar shape fence
+    # rejects it.
+    with c4b1._attempt_scene(tmp_path, "impostor-cmd-key.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        _advance_child(scene.store.conn, seeded[0], "claimed")
+        scene_value = _valid_scene(scene, completion)
+        child = scene_value.children[0]
+        record = child.transition_events[0]
+        command = record.command
+        impostor_command = dataclasses.replace(
+            command, idempotency_key=_StrSub(command.idempotency_key)
+        )
+        served_record = dataclasses.replace(record, command=impostor_command)
+        served_child = dataclasses.replace(child, transition_events=(served_record,))
+        served = dataclasses.replace(
+            scene_value,
+            children=(served_child, *scene_value.children[1:]),
+        )
+        assert impostor_command == command
+        assert served_child == child
+        with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
+            prove_sidecar_child_job_chains(_ServingPort(served), completion)
+        _clean(excinfo, *_VALUE_FREE_GUARD_TOKENS)
+
+
+def test_a_record_scalar_impostor_is_corruption(tmp_path):
+    # A representative record-level scalar impostor: the event's own
+    # job_id column carries an equal-content str subclass. The record
+    # constructor's identity anchors and the chain validator's job-id
+    # check are content comparisons, so only the exact scalar shape
+    # fence rejects it.
+    with c4b1._attempt_scene(tmp_path, "impostor-rec.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        _advance_child(scene.store.conn, seeded[0], "claimed")
+        scene_value = _valid_scene(scene, completion)
+        child = scene_value.children[0]
+        record = child.transition_events[0]
+        served_record = dataclasses.replace(record, job_id=_StrSub(record.job_id))
+        served_child = dataclasses.replace(child, transition_events=(served_record,))
+        served = dataclasses.replace(
+            scene_value,
+            children=(served_child, *scene_value.children[1:]),
+        )
+        assert served_child == child
+        with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
+            prove_sidecar_child_job_chains(_ServingPort(served), completion)
+        _clean(excinfo, *_VALUE_FREE_GUARD_TOKENS)
+
+
+def test_a_result_instant_impostor_is_corruption(tmp_path):
+    # A representative result-side scalar impostor: the recorded
+    # result's occurrence instant is an equal-content datetime
+    # subclass. The result constructor, the kernel replay, and every
+    # content comparison accept it; only the exact UTC-instant class
+    # fence rejects it.
+    class _DtSub(datetime):
+        pass
+
+    with c4b1._attempt_scene(tmp_path, "impostor-res-at.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        _advance_child(scene.store.conn, seeded[0], "claimed")
+        scene_value = _valid_scene(scene, completion)
+        child = scene_value.children[0]
+        record = child.transition_events[0]
+        occurred = record.result.occurred_at
+        impostor_result = dataclasses.replace(
+            record.result,
+            occurred_at=_DtSub(
+                occurred.year,
+                occurred.month,
+                occurred.day,
+                occurred.hour,
+                occurred.minute,
+                occurred.second,
+                occurred.microsecond,
+                tzinfo=occurred.tzinfo,
+            ),
+        )
+        served_record = dataclasses.replace(record, result=impostor_result)
+        served_child = dataclasses.replace(child, transition_events=(served_record,))
+        served = dataclasses.replace(
+            scene_value,
+            children=(served_child, *scene_value.children[1:]),
+        )
+        assert impostor_result == record.result
         assert served_child == child
         with pytest.raises(SidecarChildChainReadCorruption) as excinfo:
             prove_sidecar_child_job_chains(_ServingPort(served), completion)
