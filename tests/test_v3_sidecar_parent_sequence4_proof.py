@@ -39,9 +39,11 @@ duck scenes with empty or truncated event ledgers under a RUNNING
 parent, reforged event or checkpoint digests, kernel-false recorded
 results, equal-content scalar impostors, or a drifted parent
 recompute are typed corruption; a callable port read raising hostile
-value-bearing text normalizes to the fixed typed unavailable error
-while the repository's own rejection, corruption and unavailable
-categories keep propagating unchanged;
+value-bearing text — including constructed persistence errors of the
+three read categories or an unexpected persistence subclass —
+normalizes to fresh fixed value-free errors preserving the exact
+category, with unexpected subclasses typed unavailable and no
+port-supplied exception object or text ever propagating;
 short, missing, duplicate,
 skipped, reordered, cross-occurrence and oversized checkpoint ledgers;
 missing, duplicate, gapped, conflicting and oversized parent event
@@ -96,6 +98,7 @@ from trader.jobs import DomainJob, JobIdentity, JobStatus, JobSubjectType
 from trader.persistence import (
     SIDECAR_PARENT_EVENT_PROOF_BUDGET,
     CandidateStore,
+    PersistenceError,
     SidecarParentSequence4DurableScene,
     SidecarParentSequence4ReadCorruption,
     SidecarParentSequence4ReadRejection,
@@ -650,6 +653,18 @@ class _RaisingPort:
         raise RuntimeError(HOSTILE_TEXT)
 
 
+class _TypedRaisingPort:
+    """A callable read method raising one supplied exception."""
+
+    def __init__(self, error) -> None:
+        self._error = error
+        self.calls = 0
+
+    def read_durable_parent_sequence4_scene(self, occurrence_id: str):
+        self.calls += 1
+        raise self._error
+
+
 def test_a_hostile_port_read_failure_is_a_fixed_typed_unavailable(tmp_path):
     with c4b1._attempt_scene(tmp_path, "raising-port.db") as scene:
         completion, _ = _committed(scene)
@@ -658,6 +673,58 @@ def test_a_hostile_port_read_failure_is_a_fixed_typed_unavailable(tmp_path):
             prove_sidecar_parent_sequence4_source(port, completion)
         # The hostile value-bearing exception text never survives the
         # fixed message, a cause, a context, or any traceback.
+        _clean(excinfo)
+        assert str(excinfo.value) == composition_module._PORT_READ_FAILED_TEXT
+        assert port.calls == 1
+
+
+def test_a_duck_port_raising_a_bare_persistence_error_is_typed_unavailable(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "bare-persistence.db") as scene:
+        completion, _ = _committed(scene)
+        port = _TypedRaisingPort(PersistenceError(HOSTILE_TEXT))
+        with pytest.raises(SidecarParentSequence4ReadUnavailable) as excinfo:
+            prove_sidecar_parent_sequence4_source(port, completion)
+        # An unexpected persistence subclass — not one of the three
+        # read categories — is the one fixed typed unavailable outcome;
+        # the hostile sentinel never survives anywhere.
+        _clean(excinfo)
+        assert str(excinfo.value) == composition_module._PORT_READ_FAILED_TEXT
+        assert port.calls == 1
+
+
+@pytest.mark.parametrize(
+    "error, category, text",
+    [
+        (
+            SidecarParentSequence4ReadRejection(HOSTILE_TEXT),
+            SidecarParentSequence4ReadRejection,
+            composition_module._PORT_REJECTED_TEXT,
+        ),
+        (
+            SidecarParentSequence4ReadCorruption(HOSTILE_TEXT),
+            SidecarParentSequence4ReadCorruption,
+            composition_module._PORT_CORRUPT_TEXT,
+        ),
+        (
+            SidecarParentSequence4ReadUnavailable(HOSTILE_TEXT),
+            SidecarParentSequence4ReadUnavailable,
+            composition_module._PORT_READ_FAILED_TEXT,
+        ),
+    ],
+)
+def test_a_duck_port_raising_a_typed_persistence_error_is_refixed(
+    tmp_path, error, category, text
+):
+    with c4b1._attempt_scene(tmp_path, "typed-persistence.db") as scene:
+        completion, _ = _committed(scene)
+        port = _TypedRaisingPort(error)
+        with pytest.raises(category) as excinfo:
+            prove_sidecar_parent_sequence4_source(port, completion)
+        # The exact category survives, but the port-supplied exception
+        # object never propagates: the fresh fixed value-free message
+        # replaces the hostile text with cause and context suppressed.
+        assert type(excinfo.value) is category
+        assert str(excinfo.value) == text
         _clean(excinfo)
         assert port.calls == 1
 

@@ -42,11 +42,16 @@ replace the genuine source: the public function accepts only the port
 and the completion, the one-method port protocol carries no write
 surface, and a hostile port attribute is normalized to the one fixed
 typed rejection without any hostile text surviving a cause or
-context. The one port read itself keeps the repository's exact typed
-rejection, corruption, and unavailable categories unchanged while
-every other port failure — a callable that raises anything, including
-hostile value-bearing text — normalizes to the one fixed typed
-unavailable/read failure with cause and context suppressed. The read
+context. The one port read preserves the repository's exact typed
+rejection, corruption, and unavailable **categories**, but the
+injected port — unlike the repository — can construct those classes
+over arbitrary value-bearing text, so no port-supplied exception
+object ever propagates: each classified outcome is re-raised as a
+fresh fixed value-free error of the same category outside the
+handler, and every other port failure — unexpected persistence
+subclasses and any callable that raises anything — is the one fixed
+typed unavailable/read failure, all with cause and context
+suppressed. The read
 repository is strict, but the port itself is not the repository, so
 before any proof leaves this composition the pure parent-constructor,
 exact nested parent identity/error scalar contract, per-event
@@ -115,7 +120,6 @@ from trader.jobs import (
     SidecarPhase,
 )
 from trader.persistence.errors import (
-    PersistenceError,
     SidecarParentSequence4ReadCorruption,
     SidecarParentSequence4ReadRejection,
     SidecarParentSequence4ReadUnavailable,
@@ -191,6 +195,25 @@ _PORT_READ_FAILED_TEXT = (
     "through the injected port; the read outcome is unknown and no "
     "proof is returned"
 )
+
+_PORT_REJECTED_TEXT = (
+    "the read-only durable parent sequence-4 scene read rejected the "
+    "request scope through the injected port; no proof is returned"
+)
+
+_PORT_CORRUPT_TEXT = (
+    "the read-only durable parent sequence-4 scene read decoded "
+    "present corruption through the injected port; no proof is "
+    "returned"
+)
+
+#: Private sentinels marking the one port read's classified failure
+#: outcome. Every fresh fixed-text error is raised only after the
+#: handler has finished, so neither ``__cause__`` nor ``__context__``
+#: can carry the port-supplied exception object or its text.
+_PORT_REJECTED = object()
+_PORT_CORRUPT = object()
+_PORT_UNAVAILABLE = object()
 
 _MALFORMED_SCENE_TEXT = (
     "the durable parent sequence-4 scene returned for the genuine "
@@ -326,9 +349,11 @@ def prove_sidecar_parent_sequence4_source(
     zero-write completion rejects with the typed fixed-secret-safe
     error before any port call. Then performs exactly one repository
     read strictly by the occurrence id derived from that projection —
-    the repository's exact typed rejection, corruption, and
-    unavailable failures propagate unchanged while every other port
-    failure normalizes to the fixed typed unavailable/read failure —
+    the read's typed rejection, corruption, and unavailable categories
+    survive as fresh fixed value-free errors of the same classes while
+    every other port failure, hostile value-bearing persistence
+    exceptions included, normalizes to the fixed typed
+    unavailable/read failure —
     reruns the pure parent transition-chain, checkpoint-chain, and
     immutable parent fingerprint revalidations plus the per-record
     canonical/kernel semantics and the exact nested parent contracts
@@ -345,11 +370,12 @@ def prove_sidecar_parent_sequence4_source(
     four, a different sequence-4 source, a changed carried predecessor,
     an internally inconsistent scene, parent or registration mismatch,
     and malformed or hostile scene data all fail closed as the typed
-    fixed-text corruption/mismatch error; the repository's own typed
+    fixed-text corruption/mismatch error; the port read's typed
     rejection, corruption, and unavailable failures keep their exact
-    categories, and every other port read failure is the fixed typed
-    unavailable/read failure. Nothing is created, written, claimed,
-    scheduled, replayed, or authorized, and no capability is returned.
+    categories as fresh fixed-text errors, and every other port read
+    failure is the fixed typed unavailable/read failure. Nothing is
+    created, written, claimed, scheduled, replayed, or authorized, and
+    no capability is returned.
     """
     # The genuine source is validated before the port is touched at
     # all: a forged completion rejects with zero port interaction, so a
@@ -378,21 +404,31 @@ def prove_sidecar_parent_sequence4_source(
         # Raised after the handler: no hostile property error survives
         # as a hidden cause or context.
         raise TypeError(_PORT_ARGUMENT_TEXT) from None
-    # Exactly one repository read. The repository's own typed
-    # rejection, corruption, and unavailable categories propagate
-    # unchanged; every other port failure — a callable that raises
-    # anything, including hostile value-bearing text — normalizes to
-    # the one fixed typed unavailable/read failure raised only after
-    # the handler has finished, so no hostile exception text survives
-    # a cause, context, message, or traceback.
-    read_failed = False
+    # Exactly one repository read. The read's typed rejection,
+    # corruption, and unavailable **categories** survive, but the
+    # injected port — unlike the repository — can construct those
+    # classes over arbitrary value-bearing text, so no port-supplied
+    # exception object ever propagates: each classified outcome is
+    # re-raised as a fresh fixed value-free error of the same category,
+    # and every other port failure — unexpected persistence subclasses
+    # and any callable that raises anything — is the one fixed typed
+    # unavailable/read failure. Every raise happens only after the
+    # handler has finished, so neither a cause nor a context can carry
+    # the port-supplied exception or its text.
+    outcome: object = None
     try:
         scene = reader(spec.occurrence_id)
-    except PersistenceError:
-        raise
+    except SidecarParentSequence4ReadRejection:
+        outcome = _PORT_REJECTED
+    except SidecarParentSequence4ReadCorruption:
+        outcome = _PORT_CORRUPT
     except Exception:
-        read_failed = True
-    if read_failed:
+        outcome = _PORT_UNAVAILABLE
+    if outcome is _PORT_REJECTED:
+        raise SidecarParentSequence4ReadRejection(_PORT_REJECTED_TEXT) from None
+    if outcome is _PORT_CORRUPT:
+        raise SidecarParentSequence4ReadCorruption(_PORT_CORRUPT_TEXT) from None
+    if outcome is _PORT_UNAVAILABLE:
         raise SidecarParentSequence4ReadUnavailable(_PORT_READ_FAILED_TEXT) from None
     # Every comparison over the returned scene then runs under one
     # fence so no hostile property or comparison error can ever leak
