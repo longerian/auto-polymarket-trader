@@ -1971,6 +1971,7 @@ def test_module_imports_only_allowed_dependencies():
         "trader.application.sidecar_child_job_spec",
         "trader.application.sidecar_child_binding_evidence",
         "trader.application.sidecar_child_binding_structural_read",
+        "trader.application.sidecar_child_chain_proof",
         "trader.application.sidecar_parent_sequence4_proof",
         "trader.persistence.sidecar_spawn_attempt_request",
         "trader.persistence.sidecar_spawn_provider_outcome",

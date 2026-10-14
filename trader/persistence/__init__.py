@@ -24,7 +24,14 @@ routing. It owns a completely isolated V3-only SQLite store:
   read-only V3-04V3d3c2 durable parent sequence-4 scene seam: one
   bounded one-view strictly decoded read of the registration, parent
   projection, transition-event ledger, and checkpoint ledger, never a
-  writer, capability, or sequence-4 authority), and
+  writer, capability, or sequence-4 authority),
+  ``CandidateStore.child_job_chain_read_repository()`` (the one
+  read-only V3-04V3d3c3 durable child-chain scene seam: one bounded
+  one-view strictly decoded read of the complete occurrence-scoped
+  child-binding batch, every referenced current child ``jobs``
+  projection, and every referenced child's complete bounded
+  transition-event ledger, never a writer, capability, registration
+  verdict, or replay resolver), and
   ``CandidateStore.publication_repository(root)``: none of the repository
   classes is part of the package public API, and each constructor
   itself fails closed — an arbitrary, unvalidated, V2, mixed,
@@ -103,7 +110,13 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``SidecarParentSequence4DurableScene`` with its fixed redacted repr,
   the frozen ``SIDECAR_PARENT_EVENT_PROOF_BUDGET`` read ceiling, and
   its own typed rejection/corruption/read-unavailable error trio —
-  from the read-only parent scene repository module;
+  from the read-only parent scene repository module, as is the
+  V3-04V3d3c3 read-only durable child-chain scene handoff — the plain
+  immutable ``SidecarChildChainDurableScene`` and
+  ``SidecarChildChainDurableChildScene`` with their fixed redacted
+  reprs, the frozen ``SIDECAR_CHILD_EVENT_PROOF_BUDGET`` read ceiling,
+  and their own typed rejection/corruption/read-unavailable error trio
+  — from the read-only child-chain scene repository module;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -154,6 +167,9 @@ from trader.persistence.errors import (
     SidecarChildBindingReadCorruption,
     SidecarChildBindingReadRejection,
     SidecarChildBindingReadUnavailable,
+    SidecarChildChainReadCorruption,
+    SidecarChildChainReadRejection,
+    SidecarChildChainReadUnavailable,
     SidecarOccurrenceConflict,
     SidecarOccurrenceCorruption,
     SidecarParentSequence4ReadCorruption,
@@ -199,6 +215,11 @@ from trader.persistence.serialization import (
 )
 from trader.persistence.sidecar_child_binding_read import (
     SidecarChildBindingStructuralRowSnapshot,
+)
+from trader.persistence.sidecar_child_chain_read import (
+    SIDECAR_CHILD_EVENT_PROOF_BUDGET,
+    SidecarChildChainDurableChildScene,
+    SidecarChildChainDurableScene,
 )
 from trader.persistence.sidecar_parent_sequence4_read import (
     SIDECAR_PARENT_EVENT_PROOF_BUDGET,
@@ -328,6 +349,12 @@ __all__ = [
     "SidecarChildBindingReadRejection",
     "SidecarChildBindingReadUnavailable",
     "SidecarChildBindingStructuralRowSnapshot",
+    "SidecarChildChainDurableChildScene",
+    "SidecarChildChainDurableScene",
+    "SidecarChildChainReadCorruption",
+    "SidecarChildChainReadRejection",
+    "SidecarChildChainReadUnavailable",
+    "SIDECAR_CHILD_EVENT_PROOF_BUDGET",
     "SIDECAR_PARENT_EVENT_PROOF_BUDGET",
     "SidecarParentSequence4DurableScene",
     "SidecarParentSequence4ReadCorruption",

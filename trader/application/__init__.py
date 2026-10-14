@@ -456,6 +456,34 @@ success, parent finish, or run GREEN, a short prefix or a different
 source is typed fixed-text corruption and never a partial value, and
 the composition creates no binding or job row, exposes no write API,
 and performs no provider, Agent, clock, or network call.
+
+It also exposes the additive V3-04V3d3c3 persisted child-job chain
+read-only proof composition in
+``trader.application.sidecar_child_chain_proof``: the narrow
+one-method ``SidecarChildChainProofPort`` Protocol over the one
+read-only durable child-chain scene repository seam, the plain
+immutable bounded-observation values
+``SidecarChildChainObservation``/``SidecarChildChainSourceProof``,
+and the one ``prove_sidecar_child_job_chains(port, completion)``
+function that revalidates exactly one genuine committed c4c2
+completion through the unchanged c4d1/c4c2 genuine-source handoff,
+performs exactly one repository read by the derived occurrence id,
+proves the complete binding batch through the existing d3b structural
+validator, and proves per child that the ledger is anchored at the
+exact initial SCHEDULED ``DomainJob`` snapshot encoded in its binding
+with exact 1..n sequences, gapless snapshot continuity, and a head
+equal to the current strictly decoded projection. The returned proof
+carries only bounded per-child observations of that one completed
+read view — a later valid status is never child success,
+schedulability, output validity, or policy authorization, and no
+status becomes a parent finish or run GREEN decision. An absent
+binding set over a successfully read registered occurrence returns
+``None``; a present but partial, invalid, cross-wired, or oversized
+batch is typed fixed-text corruption and never absence or a truncated
+proof. The composition reads no parent chain, joins no d3c1/d3c2 read
+transaction into an alleged atomic parent/child snapshot, creates no
+binding or job row, exposes no write API, and performs no provider,
+Agent, clock, or network call.
 """
 
 from trader.application.product_control_read import (
@@ -522,6 +550,12 @@ from trader.application.sidecar_child_binding_evidence import (
 from trader.application.sidecar_child_binding_structural_read import (
     SidecarChildBindingStructuralReadPort,
     read_sidecar_child_binding_structural_evidence,
+)
+from trader.application.sidecar_child_chain_proof import (
+    SidecarChildChainObservation,
+    SidecarChildChainProofPort,
+    SidecarChildChainSourceProof,
+    prove_sidecar_child_job_chains,
 )
 from trader.application.sidecar_child_job_spec import (
     SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
@@ -1015,6 +1049,9 @@ __all__ = [
     "SidecarChildBindingEvidenceStructure",
     "SidecarChildBindingRowStructure",
     "SidecarChildBindingStructuralReadPort",
+    "SidecarChildChainObservation",
+    "SidecarChildChainProofPort",
+    "SidecarChildChainSourceProof",
     "SidecarParentSequence4ProofPort",
     "SidecarParentSequence4SourceMode",
     "SidecarParentSequence4SourceProof",
@@ -1034,4 +1071,5 @@ __all__ = [
     "validate_sidecar_child_binding_evidence_rows",
     "read_sidecar_child_binding_structural_evidence",
     "prove_sidecar_parent_sequence4_source",
+    "prove_sidecar_child_job_chains",
 ]
