@@ -85,11 +85,15 @@ def plan_window(
     spec = WINDOWS[window_kind]
     lo = now + spec["center"] - spec["half_width"]
     hi = now + spec["center"] + spec["half_width"]
+    # Only an IN-WINDOW capture satisfies the window. Out-of-window rows
+    # (e.g. an early canary) must never block or substitute for the real
+    # sample (review 2026-10-14).
     done = {
         row[0]
         for row in conn.execute(
             "SELECT market_id FROM pit_book_snapshots "
-            "WHERE window_kind = ? AND status = 'captured'",
+            "WHERE window_kind = ? AND status = 'captured' "
+            "AND timing_class IN ('pre_decision','post_cutoff')",
             (window_kind,),
         )
     }
@@ -298,10 +302,20 @@ def _persist_row(
             "WHERE market_id = ? AND window_kind = ? AND capture_day = ?",
             (row["market_id"], row["window_kind"], capture_day),
         ).fetchone()
-        if existing is not None and _row_status(existing) == "captured":
-            conn.rollback()
-            stats["skipped_existing"] += 1
-            return stats
+        status = _row_status(existing) if existing is not None else None
+        if status == "data_unavailable":
+            pass  # replaceable placeholder
+        elif status == "captured":
+            cur = conn.execute(
+                "SELECT timing_class FROM pit_book_snapshots WHERE id = ?",
+                (_row_id(existing),),
+            ).fetchone()
+            tc = cur[0] if cur is not None else None
+            if tc in ("pre_decision", "post_cutoff"):
+                conn.rollback()
+                stats["skipped_existing"] += 1
+                return stats
+            # out-of-window captured: replaceable by an in-window sample
         if existing is not None:
             conn.execute(
                 "DELETE FROM pit_book_snapshots WHERE id = ?", (_row_id(existing),)

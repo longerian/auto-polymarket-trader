@@ -252,8 +252,9 @@ def test_concurrent_integrity_error_does_not_crash_run():
         # simulate a concurrent run inserting first: unique index fires
         conn.execute(
             "INSERT INTO pit_book_snapshots (market_id, event_id, window_kind,"
-            " kickoff_at, capture_day, capture_started_at, capture_completed_at, status)"
-            " VALUES (?,'e1','T24','k',?,'a','b','captured')",
+            " kickoff_at, capture_day, capture_started_at, capture_completed_at,"
+            " timing_class, status)"
+            " VALUES (?,'e1','T24','k',?,'a','b','pre_decision','captured')",
             (row["market_id"], day),
         )
         conn.commit()
@@ -314,3 +315,40 @@ def test_capture_retries_sleep_between_attempts(monkeypatch=None):
     with mock.patch.object(pit_capture.time, "sleep", side_effect=sleeps.append):
         pit_capture.capture_market(FakePublic(fail_times=2), t, "T24")
     assert sleeps == [2.0, 4.0]  # escalating backoff between failed attempts
+
+
+def test_out_of_window_captured_does_not_block_in_window_recapture():
+    # review 2026-10-14: an early canary row (outside_window_early) must not
+    # stop the real in-window capture later the same day.
+    conn = _db()
+    _seed_market(conn)
+    t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
+
+    class EarlyPublic(FakePublic):
+        def request_books(self, token_ids):
+            books = super().request_books(token_ids)
+            return books
+
+    # simulate an out-of-window captured row written earlier today
+    early = pit_capture.capture_market(EarlyPublic(), t, "T24")
+    early["timing_class"] = "outside_window_early"
+    day = early["capture_started_at"][:10]
+    conn.execute(
+        "INSERT INTO pit_book_snapshots (market_id, event_id, window_kind,"
+        " kickoff_at, capture_day, decision_cutoff_at, capture_started_at,"
+        " capture_completed_at, timing_class, status)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?)",
+        (early["market_id"], "e1", "T24", early["kickoff_at"], day,
+         early["decision_cutoff_at"], early["capture_started_at"],
+         early["capture_completed_at"], "outside_window_early", "captured"),
+    )
+    conn.commit()
+    # plan_window must NOT treat the early row as satisfying the window
+    targets = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")
+    assert [x.market_id for x in targets] == ["m1"]
+    # and run_capture must replace it with the in-window sample
+    stats = pit_capture.run_capture(conn, FakePublic(), "T24")
+    assert stats["captured"] == 1
+    rows = list(conn.execute(
+        "SELECT timing_class FROM pit_book_snapshots WHERE market_id='m1'"))
+    assert len(rows) == 1
