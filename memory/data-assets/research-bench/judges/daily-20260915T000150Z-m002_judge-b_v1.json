@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m002",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:45c8905050461e493857c78c53464315a3854813c439f115a648de7d201e4cfe",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-2-espn-fox-sports",
+    "evidence-3-wikipedia-2026-27-czech-first-league-statsultra-projections"
+  ],
+  "rationale": "Evidence base is official competition results and an authoritative league table, which is appropriate for a class-gap forecast. Reasoning is internally coherent: the away-favoring 0.55/0.25/0.20 distribution is explicitly tempered by Sparta's documented away fragility (0-3 at Lyon) and mixed domestic start (4W-0D-4L mid-table), both directly supported by cited evidence. Limitations are honestly disclosed (feature snapshot build_failed:team_unresolved, no head-to-head data, no lineup info at T-24) and the contrary case is substantive rather than pro-forma. Confidence is correctly capped at medium given the gaps. Minor deductions: all three ESPN items reuse a single match URL regardless of which tie they describe (weak source provenance hygiene, though claims are plausible official results), and the class-gap inference rests partly on model estimates (StatsUltra projections) rather than hard data. These flaws are procedural, not material enough to warrant WATCH; no veto triggers present and the stated probabilities are consistent with the evidence balance.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:93d35e93-0830-478d-a104-a3961916bacc",
+    "run_id": "93d35e93-0830-478d-a104-a3961916bacc",
+    "model": "glm-5.2"
+  }
+}

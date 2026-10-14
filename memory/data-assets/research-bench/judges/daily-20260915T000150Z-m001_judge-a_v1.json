@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:90ac499c394a114319eba612056f3ba4758ec5b25e246f4f24c3d5c0ef69c43d",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0-wincomparator",
+    "evidence-1-espn",
+    "evidence-2-sportskeeda"
+  ],
+  "rationale": "Research is internally coherent and market-blind compliant: ranking (away > draw > home) with explicit probabilities, a genuine contrary_case, disclosed limitations, and no fabricated vetoes. However, source quality is a weakness: the pivotal form stats (Celta 0W 4D 2L, 0.5 goals/game; Omonia 1.33/2.17 goals/game) come from a single aggregator (Wincomparator, evidence-0/evidence-4) flagged as 'not independently verified' and small-sample (6 matches); the key away-supporting H2H proxy (Omonia 0-4 vs Spanish clubs) and squad-quality lean (evidence-2/evidence-3) rest on one editorial preview (Sportskeeda) with approximate publish dates; only ESPN (evidence-1) corroborates Omonia's qualifying results, and even that page date is approximate. The away 0.45 lean is driven mainly by squad-quality priors and the proxy H2H rather than verified statistical data, while the packet itself concedes current form points the other way and no true H2H exists. Feature data was unavailable (build_failed:team_unresolved), so the assessment is entirely external-research-based. Nothing rises to VETO — no fabrication, no post-cutoff leakage, no contract violations — but the evidentiary base (two secondary sources, unverified stats, proxy H2H) is not robust enough for CLEAR. WATCH, medium confidence, driven by evidence-0 (Celta's poor form), evidence-1 (Omonia's qualification form), and evidence-2 (Spanish-opposition proxy), per packet digest sha256:90ac499c394a114319eba612056f3ba4758ec5b25e246f4f24c3d5c0ef69c43d",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9a188994-3e55-40e2-b344-5b134f7aa97d",
+    "run_id": "9a188994-3e55-40e2-b344-5b134f7aa97d",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m001",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-0-wincomparator",
+          "evidence-1-espn",
+          "evidence-2-sportskeeda"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0-wincomparator",
+          "evidence-1-espn",
+          "evidence-2-sportskeeda",
+          "evidence-4-wincomparator"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

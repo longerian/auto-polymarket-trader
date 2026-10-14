@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m002",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-2-espn-fox-sports",
+          "evidence-3-wikipedia-2026-27-czech-first-league-statsultra-projections",
+          "evidence-0-espn"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-espn",
+          "evidence-2-espn-fox-sports",
+          "evidence-3-wikipedia-2026-27-czech-first-league-statsultra-projections"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement"
+  }
+]

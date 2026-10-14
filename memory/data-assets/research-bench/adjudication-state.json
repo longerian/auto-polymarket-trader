@@ -5479,5 +5479,65 @@
     "human_adjudication": "CLEAR",
     "human_adjudicated_at": "2026-10-13T15:01:06.803780+00:00",
     "adjudication_note": "双判一致CLEAR低置信(0.75/0.72)程序性复核;核心论据(RS后防整条减员+马竞伤停)两强独立晚期信号交叉印证,Lines.com聚合站被正确降权,contrary_case诚实列出且medium置信克制;H2H/引语靠二手聚合属披露级;沿10/11 m003低置信程序性复核CLEAR先例"
+  },
+  "daily-20260914T000407Z-m001_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:24779b036fde933f",
+    "template_version": "1",
+    "completed_at": "2026-10-14T14:32:54.467451+00:00"
+  },
+  "daily-20260914T000407Z-m002_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:0bc1221dfca1a718",
+    "template_version": "1",
+    "completed_at": "2026-10-14T14:32:54.472771+00:00"
+  },
+  "daily-20260914T000407Z-m003_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:a105f40a512b2d8a",
+    "template_version": "1",
+    "completed_at": "2026-10-14T14:32:54.477452+00:00"
+  },
+  "daily-20260913T120153Z-m001-t2-8e69c12164ee_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:7520a7000306da5f",
+    "template_version": "1",
+    "completed_at": "2026-10-14T14:32:54.481968+00:00"
+  },
+  "daily-20260915T000150Z-m001_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:f96da04b2210c31c",
+    "template_version": "1",
+    "completed_at": "2026-10-14T14:32:54.486594+00:00"
+  },
+  "daily-20260915T000150Z-m002_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:df0f5190ba9fef48",
+    "template_version": "1",
+    "completed_at": "2026-10-14T14:32:54.491625+00:00"
   }
 }

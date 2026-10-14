@@ -1,0 +1,24 @@
+[
+  {
+    "case_id": "daily-20260914T000407Z-m001",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.55,
+        "material_evidence_ids": [
+          "evidence-0-espn"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0-espn"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260914T000407Z-m002",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:3dbc02853709f55237aa60794aaaf348ad3467483b88dd6f1f226449918df2b1",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-la-liga-standings",
+    "evidence-1-espn-la-liga-standings",
+    "evidence-4-footballfeaturesnapshotv1-computed-elo-recent-form-decision-at-2026-09-14t00-04-30z"
+  ],
+  "rationale": "The home-first ranking is well supported by mutually corroborating evidence: ESPN league standings (evidence-0/1) establish the extreme form gap (2nd vs 20th, +7 vs -8 GD), and the PIT-hashed feature snapshot (evidence-4) independently confirms recent-form divergence. Preview sources (evidence-2/3) add narrative color but are betting-preview quality; their factual claims are cross-checked against the snapshot, so I weight them as supporting, not material. Reasoning is adequately calibrated: probabilities (0.52/0.26/0.22) avoid overextrapolating a 4-match sample, the contrary case is genuinely engaged (near-equal Elo 1511.85 vs 1508.83, Valencia's strong 2025-26 finish, mean-reversion risk), and the 2-hour kickoff discrepancy is disclosed and correctly assessed as non-material to resolution. Missing lineup/injury data at T-24 is a known limitation and justifiably caps confidence at medium rather than invalidating the forecast. No schema or market-blind violations; no vetoes and none warranted. Minor deduction: reliance on early-season table position (small sample) and the Elo/form tension is handled but not fully resolved, hence CLEAR rather than a higher confidence score.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:55bdec64-799e-4cf0-b63f-cbc0ac6cf34a",
+    "run_id": "55bdec64-799e-4cf0-b63f-cbc0ac6cf34a",
+    "model": "glm-5.2"
+  }
+}

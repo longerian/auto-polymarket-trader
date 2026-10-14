@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260914T000407Z-m001",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:48b764e3a16cbbe843625e4a3338365332119057acef66381e90c17093fe1e36",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0-espn"
+  ],
+  "rationale": "The sole cited evidence item (evidence-0-espn, ESPN league-table snapshot) is from a reliable mainstream source and directly supports the stated table gap (Espanyol 7 pts/+3 GD vs Rayo 4 pts/-6 GD), which is accurately reflected in the ranking and contrary_case. However, several load-bearing claims in the summary — Rayo's strong home baseline (2 defeats in last 17 home games), Camello's scoring form, Espanyol's historical travel frailty, and H2H records — are asserted without any cited evidence items, and the internal feature snapshot was unavailable (build_failed:fixture_unresolved), leaving the assessment resting on uncited external research. The probability distribution is close (0.40/0.28/0.32) and consistent with the medium-confidence, no-veto stance, and the venue inconsistency was transparently disclosed and handled per contract. Reasoning is internally coherent and limitations are honestly reported, but the gap between cited evidence and the full argument warrants WATCH rather than CLEAR. Not a VETO: no fabricated sources, no hindsight leakage indicators, and the market-consistency claim is plausible given the narrow home lean.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:e2abaea7-1e79-4082-997d-f25a0598b484",
+    "run_id": "e2abaea7-1e79-4082-997d-f25a0598b484",
+    "model": "glm-5.2"
+  }
+}

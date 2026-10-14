@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260914T000407Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:48b764e3a16cbbe843625e4a3338365332119057acef66381e90c17093fe1e36",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "material_evidence_ids": [
+    "evidence-0-espn"
+  ],
+  "rationale": "Research is internally coherent and honest about limitations, but evidentiary support for the stated ranking is weak. Only one evidence item exists (ESPN standings snapshot), and it is explicitly tagged as supporting 'away' (Espanyol), while the final ranking favors 'home' (Rayo). The home lean rests on unverified claims in the summary (home baseline of 2 defeats in 17 home games, Camello's form, Espanyol's travel frailty) that are not backed by any cited evidence item — these factors appear only as narrative assertions. Additional concerns: (1) the feature snapshot failed (fixture_unresolved), so no internal data informed the assessment; (2) the venue is listed inconsistently across sources (Butarque/Leganés vs Rayo home), and the researcher resolved this by contract assumption rather than evidence, which directly undercuts the home-advantage pillar of the forecast; (3) the sole evidence item points in the opposite direction of the chosen ranking, with the acknowledged contrary case (3-point gap, +9 GD swing, H2H lead) being at least as strong as the supporting case. These are not integrity failures — sourcing is reliable (ESPN), limitations are transparently disclosed, and no hindsight contamination is apparent — but the evidential basis is too thin and partially contradictory to rate CLEAR. WATCH: the conclusion is defensible as judgment but under-evidenced.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:fce3f26b-66d9-4aa8-9cb6-4cc9f08fcfc7",
+    "run_id": "fce3f26b-66d9-4aa8-9cb6-4cc9f08fcfc7",
+    "model": "glm-5.2"
+  }
+}

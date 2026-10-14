@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m002",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:45c8905050461e493857c78c53464315a3854813c439f115a648de7d201e4cfe",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-2-espn-fox-sports",
+    "evidence-3-wikipedia-2026-27-czech-first-league-statsultra-projections",
+    "evidence-0-espn"
+  ],
+  "rationale": "Sources are authoritative (official competition results via ESPN/FOX, Wikipedia league table) and internally consistent with the stated forecast, so this is not a CLEAR rubber stamp issue — but it falls short of CLEAR because the evidence-to-conclusion mapping is asymmetric. The top-ranked outcome (away, 0.55) is supported only by class-gap inference; no evidence item affirmatively documents Sparta's current strength, and the only direct form evidence (mid-table 4W-0D-4L, 0-3 loss at Lyon) cuts against away dominance. Conversely, evidence favoring Ararat (eliminating Dynamo Kyiv at home, evidence-0) and mixed Sparta form (evidence-3) supports the 0.25/0.20 tail, which the packet's own contrary_case acknowledges as plausible. Probability calibration (0.55/0.25/0.20) is defensible but leans generous to the away side given the evidence actually cited; medium confidence and no vetoes are appropriate, and limitations are honestly disclosed (no lineups, no H2H, failed feature build). Verdict: sound but inference-heavy reasoning with a class-gap assumption doing most of the work — WATCH rather than CLEAR; no integrity, sourcing, or market-blindness violations warranting VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:caee41b2-36da-4246-b266-71652ac3e6e4",
+    "run_id": "caee41b2-36da-4246-b266-71652ac3e6e4",
+    "model": "glm-5.2"
+  }
+}

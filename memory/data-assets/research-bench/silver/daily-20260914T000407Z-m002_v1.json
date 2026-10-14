@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260914T000407Z-m002",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn-la-liga-standings",
+      "evidence-1-espn-la-liga-standings",
+      "evidence-4-footballfeaturesnapshotv1-computed-elo-recent-form-decision-at-2026-09-14t00-04-30z"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

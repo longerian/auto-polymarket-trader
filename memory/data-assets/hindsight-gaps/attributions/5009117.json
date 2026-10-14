@@ -1,0 +1,53 @@
+{
+  "market_id": "5009117",
+  "match": "Manchester United FC vs. Tottenham Hotspur FC (Premier League, 2026-10-10)",
+  "pick": "home",
+  "pick_probability": 0.57,
+  "research_forecast": {
+    "home": 0.45,
+    "draw": 0.28,
+    "away": 0.27,
+    "confidence": "medium"
+  },
+  "actual_outcome": "draw",
+  "actual_score": "1-1",
+  "resolved_at": "2026-10-10T19:10:16Z",
+  "decision_cutoff_at": "2026-10-10T14:47:03Z",
+  "research_artifact": "runs/20261009T000502Z/research/m015.json",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "The research forecast home 0.45 / draw 0.28 / away 0.27 — i.e., it already assigned ~55% to non-home outcomes, and its single-source evidence explicitly flagged United's winless run, defensive fragility (one clean sheet in seven), and a heavy injury list. The realized outcome was a 1-1 draw in which United led but conceded a stoppage-time equaliser to 10-man Tottenham (Solanke, after Bentancur's red card). None of the pre-match evidence pointed to a discrete, checkable signal that was missed: the game state (late equaliser against a side down to ten men) is within the residual variance a draw probability of 0.28 plus away 0.27 already priced in. The gap between the artifact's 0.45 home estimate and the delegated pick of 0.57 is a calibration/aggregation issue, not an evidence-availability issue; from the research side no pre-match published material would have justified a materially different probability. Therefore no research_gap missing_signal_candidates are warranted.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "A stoppage time equaliser meant Manchester United had to settle for a point in the Premier League, drawing 1-1 at home to 10-men Tottenham Hotspur",
+      "post_match_source_url": "https://www.manutd.com/en/news/report-united-1-tottenham-1-10-oct-2026",
+      "post_match_source_name": "Manchester United official site",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-10-10T21:30:00Z",
+      "reliability_note": "Club official match report; authoritative for final score and match events, but club-perspective framing"
+    },
+    {
+      "post_match_claim": "Tottenham recovered from a goal down and a red card to earn a late point at Manchester United and move off the bottom of the Premier League table",
+      "post_match_source_url": "https://www.theguardian.com/football/2026/oct/10/manchester-united-tottenham-premier-league-match-report",
+      "post_match_source_name": "The Guardian",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-10T21:45:00Z",
+      "reliability_note": "Major UK broadsheet match report; independent and detailed; exact publish timestamp approximate (matchday publication, full-time ~2026-10-10T19:00Z)"
+    },
+    {
+      "post_match_claim": "Dominic Solanke capitalised on weak Manchester United defending as winless Tottenham recovered from Rodrigo Bentancur's dismissal to snatch a late 1-1 draw at Old Trafford",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401878773",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-10T20:00:00Z",
+      "reliability_note": "ESPN match report; cross-confirms score, scorers timeline and Bentancur red card; publish timestamp approximate (shortly after full-time)"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "lesson_candidates": [
+    {
+      "lesson": "For bottom-table away sides with strong H2H records vs a dysfunctional mid-table host, weight the draw/away mass higher when the host has one clean sheet in seven and multiple defensive absences",
+      "support_status": "supported",
+      "basis": "Pre-match evidence (Sports Mole preview, already in artifact) flagged United's defensive absences and winless run; the artifact's 0.45 home was more cautious than the 0.57 pick"
+    }
+  ]
+}

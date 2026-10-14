@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260914T000407Z-m002",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:3dbc02853709f55237aa60794aaaf348ad3467483b88dd6f1f226449918df2b1",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-la-liga-standings",
+    "evidence-1-espn-la-liga-standings",
+    "evidence-4-footballfeaturesnapshotv1-computed-elo-recent-form-decision-at-2026-09-14t00-04-30z"
+  ],
+  "rationale": "Evidence base is strong and mutually corroborating: ESPN standings (major outlet reproducing official table) establish the extreme form gap (2nd vs 20th, +7 vs -8 GD), the internal feature snapshot independently confirms the same 10-match form divergence, and two external previews (Transfermarkt, Sportskeeda) are consistent with the snapshot facts. Reasoning is adequate and self-critical: medium confidence is appropriate given near-equal Elo ratings, small early-season sample size (4 matches), and a well-articulated contrary case (Valencia's strong prior-season finish, mean reversion). Limitations honestly flag missing lineup/injury data at T-24 and a minor kickoff-time data hygiene discrepancy. The 0.52/0.26/0.22 forecast is a reasonable, non-overconfident reading of the evidence; nothing indicates fabrication, hindsight leakage, or schema/market-binding violations. Remaining uncertainty (lineups, mean reversion) is inherent to a T-24 football forecast, not a research defect — hence CLEAR rather than WATCH.",
+  "packet_digest_check": "sha256:3dbc02853709f55237aa60794aaaf348ad3467483b88dd6f1f226449918df2b1",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:453d439e-8024-429c-8479-7c0c6dcf168c",
+    "run_id": "453d439e-8024-429c-8479-7c0c6dcf168c",
+    "model": "glm-5.2"
+  }
+}

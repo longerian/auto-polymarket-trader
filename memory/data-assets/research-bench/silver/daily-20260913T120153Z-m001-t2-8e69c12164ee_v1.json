@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260913T120153Z-m001-t2-8e69c12164ee",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-1-dazn-news-italia",
+      "evidence-2-sports-mole-opta",
+      "evidence-3-calcio-com"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

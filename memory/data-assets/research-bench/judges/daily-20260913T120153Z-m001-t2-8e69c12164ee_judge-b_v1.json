@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260913T120153Z-m001-t2-8e69c12164ee",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:5d05c1154a75c2c1254c55a07a2981fb7d16ff8dfa144ffe16c84ddd0daba267",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-1-dazn-news-italia",
+    "evidence-2-sports-mole-opta",
+    "evidence-3-calcio-com"
+  ],
+  "rationale": "三条证据相互独立且方向一致：DAZN Italia（主流转播平台编辑部）提供 T-2 首发概率与轮换动机，Sports Mole（含 Opta 统计）给出量化的状态差（Como 近5场 WWWDW、Parma 3轮1分且客场三连败零进球），Calcio.com 本地语源交叉验证并附模型概率（home ~65%）。结论 home > draw > away 与市场一致（market_consistency: aligned），置信度自评为 medium 且理由充分——明确保留欧冠后轮换不确定性与 Parma 低位防守导致的 ~22% 平局风险，未越级至 high。contrary_case 与 limitations 部分诚实披露了轮换首发临近开赛才确认的残余不确定性，并援引了 missing-signals 同场景先例作为降级依据，推理链完整、无后见之明泄漏迹象。无 veto 理由，无单一弱源被过度依赖。证据质量与推理充分性均达标，判 CLEAR；扣 0.18 反映首发未官方确认的残余不确定性而非流程缺陷。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:85599aec-469b-46b2-aa55-8d173f751702",
+    "run_id": "85599aec-469b-46b2-aa55-8d173f751702",
+    "model": "glm-5.2"
+  }
+}

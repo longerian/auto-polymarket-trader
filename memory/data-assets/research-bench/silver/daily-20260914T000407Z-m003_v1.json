@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260914T000407Z-m003",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-footballfeaturesnapshotv1-computed-elo-observed-at-2026-09-13t03-24-18z",
+      "evidence-1-footballfeaturesnapshotv1-recent-form-window-10",
+      "evidence-2-sportskeeda-match-preview",
+      "evidence-3-the-stats-zone-preview",
+      "evidence-4-ghanasoccernet-h2h-preview",
+      "evidence-5-footballfeaturesnapshotv1-elche-recent-form-matches"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

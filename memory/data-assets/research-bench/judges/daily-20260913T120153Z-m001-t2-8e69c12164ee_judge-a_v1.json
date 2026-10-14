@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260913T120153Z-m001-t2-8e69c12164ee",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-1-dazn-news-italia",
+    "evidence-2-sports-mole-opta",
+    "evidence-3-calcio-com"
+  ],
+  "rationale": "证据质量良好：三个独立来源（DAZN Italia 主流转播编辑部、Sports Mole 含 Opta 数据、意大利语本地预览）在方向上交叉一致，均支持 home，且分属不同类型（首发/伤停、量化状态、本地聚合模型），非同源复读。状态差论证充分：Como 近5场 WWWDW、欧冠与联赛双线大胜，Parma 3轮1分、客场三连败零进球、射正数联赛最差档，量化支撑扎实。推理链诚实：明确登记了欧冠后轮换不确定性、Parma 低位防守导致的 ~22% 平局威胁，并援引 missing-signals 同场景先例（2026-08-13 Benfica 轮换致平）作为 contrary case；据此将置信降为 medium 而非 high，属恰当的校准而非过度保守。ranking（home > draw > away）与证据强度和模型概率（65/22/13）一致，market_consistency=aligned 无异常。limitations 覆盖首发未最终确认与天气/行程核查，无重大遗漏信号。未发现契约违规、来源捏造迹象或市场盲区风险。扣分点仅在于：单场足球结果方差天然较高，且轮换信号在 cutoff 后才可能完全公开，故不给满置信。",
+  "packet_digest": "sha256:5d05c1154a75c2c1254c55a07a2981fb7d16ff8dfa144ffe16c84ddd0daba267",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:20c6302a-2f56-49f1-9959-11733dde3358",
+    "run_id": "20c6302a-2f56-49f1-9959-11733dde3358",
+    "model": "glm-5.2"
+  }
+}

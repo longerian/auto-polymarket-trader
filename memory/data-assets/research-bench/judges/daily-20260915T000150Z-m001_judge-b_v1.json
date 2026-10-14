@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260915T000150Z-m001",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:90ac499c394a114319eba612056f3ba4758ec5b25e246f4f24c3d5c0ef69c43d",
+  "label": "WATCH",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-wincomparator",
+    "evidence-1-espn",
+    "evidence-2-sportskeeda",
+    "evidence-4-wincomparator"
+  ],
+  "rationale": "The assessment is internally coherent and market-blind compliant: it weighs squad-quality priors (away) against current form (home/draw), produces a hedged distribution (0.26/0.29/0.45) with an explicit contrary case, and honestly discloses limitations (no PIT feature data, sparse Cypriot domestic data, proxy H2H). However, evidence quality caps this at WATCH rather than CLEAR: (1) the core form statistics (Celta 0W 4D 2L, 0.5 goals/game; Omonia 1.33-2.17 goals/game) come from a single aggregator (Wincomparator) flagged as not independently verified and based on small 6-match samples; (2) two of five items are editorial opinion from the same Sportskeeda preview, one of which is a proxy stat (0-4 vs Spanish opposition) with no prior direct H2H; (3) several published_at dates are approximations, weakening temporal anchoring; (4) the feature pipeline failed (team_unresolved), so no internal data corroborates the external narrative. The reasoning adequately reconciles conflicting signals and the confidence level (medium) is appropriate for the evidence base, so no veto is warranted — but conclusions materially rest on unverified aggregator stats and editorial proxies, meriting WATCH. Evidence items 0, 1, 2, and 4 are material to the ranking; item 3 (editorial squad-quality opinion) is duplicative of item 2's quality-gap signal and non-material on its own.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:2a76095f-38cd-4ef1-9306-3c38ac589818",
+    "run_id": "2a76095f-38cd-4ef1-9306-3c38ac589818",
+    "model": "glm-5.2"
+  }
+}

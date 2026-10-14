@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260914T000407Z-m003",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:e23a31e92b7afe58c72453c52094626d2e04997038f439eb37849aa88e3180fe",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-footballfeaturesnapshotv1-computed-elo-observed-at-2026-09-13t03-24-18z",
+    "evidence-1-footballfeaturesnapshotv1-recent-form-window-10",
+    "evidence-2-sportskeeda-match-preview",
+    "evidence-3-the-stats-zone-preview",
+    "evidence-4-ghanasoccernet-h2h-preview"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Primary quantitative evidence (Elo differential ~345 points, last-10 form 7W-1D-2L vs 2W-3D-5L with a 20:8 vs 12:20 goal asymmetry) comes from a point-in-time feature snapshot with a verifiable payload hash, and is independently corroborated by three secondary media previews on standings (2nd vs 19th), managerial/form context, and H2H (4-1 most recent meeting). The conclusion (away favourite, high confidence) follows directly from this convergent evidence. Contrary signals were actively sought and disclosed — Elche's 1-1 draw at Athletic and 2 goals in each of their last two league games are included as evidence-5 and echoed in the contrary_case and limitations. Limitations are honestly stated: no lineups/injuries at T-24, no xG data, and rotation risk for the favourite; these appropriately temper but do not undermine the directional call. Minor deductions: three of six sources are previews/aggregators with approximate publication timestamps, and the draw-adjusted risk of a rotated favourite is acknowledged but not quantified. Nothing approaches veto territory; no market prices were consulted, and the packet stays within its cutoff. Verdict: CLEAR with high confidence in the assessment quality, slightly reduced for reliance on media previews for standings corroboration.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e0fab9f8-eea1-4641-a64c-abd48a03ed48",
+    "run_id": "e0fab9f8-eea1-4641-a64c-abd48a03ed48",
+    "model": "glm-5.2"
+  }
+}

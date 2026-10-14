@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260914T000407Z-m003",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-footballfeaturesnapshotv1-computed-elo-observed-at-2026-09-13t03-24-18z",
+    "evidence-1-footballfeaturesnapshotv1-recent-form-window-10",
+    "evidence-2-sportskeeda-match-preview",
+    "evidence-4-ghanasoccernet-h2h-preview",
+    "evidence-5-footballfeaturesnapshotv1-elche-recent-form-matches"
+  ],
+  "rationale": "The research demonstrates strong multi-channel corroboration for the away (Real Madrid) forecast. The core quantitative evidence (Elo gap ~345 points, 10-match form asymmetry 7W-1D-2L vs 2W-3D-5L with a 12:20 goal differential against Elche) comes from a point-in-time feature snapshot with a verifiable payload hash, and is independently corroborated by secondary media sources on standings (19th vs 2nd), H2H (4-1 most recent), and managerial/form context. The conclusion follows directly and proportionately from the evidence: a 0.75/0.17/0.08 distribution with 'high' confidence is reasonable for a gap of this magnitude and is not over-extended. Notable strengths: contrary evidence (Elche's 1-1 draw at Athletic, 2 goals in each of last two matches) was explicitly surfaced and incorporated into the contrary case and limitations rather than ignored; limitations honestly flag missing lineup/injury data at T-24 and absence of xG. Weaknesses keeping this from maximum confidence: three of five supporting items are secondary/aggregator media with approximate publication timestamps rather than primary data, H2H sample is only two matches, and the acknowledged Madrid rotation risk at T-24 is a genuine unquantified uncertainty that the 'high' confidence label slightly understates. None of these rise to a WATCH-level defect — the quantitative core alone (Elo + form) would support the ranking — so the label is CLEAR with confidence 0.82.",
+  "packet_digest": "sha256:e23a31e92b7afe58c72453c52094626d2e04997038f439eb37849aa88e3180fe",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:8551f3d2-dd1c-4e70-a0f6-5fa6c05b4aba",
+    "run_id": "8551f3d2-dd1c-4e70-a0f6-5fa6c05b4aba",
+    "model": "glm-5.2"
+  }
+}
