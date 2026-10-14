@@ -1,0 +1,119 @@
+# V3-04V3d3c2 durable parent and sequence-4 read-only chain proof
+
+Status: **FROZEN CODEX PLAN — implementation pending**
+Date: 2026-10-14
+Parent / semantic ledger: #143 / #181
+Base and sole merge target: `v3` at `9454c192e75368f4d67efe271a89d26d167d98b5` (PR #399)
+Plan, acceptance, independent review: Codex
+Concrete code and tests: local Claude Code, operator-configured model
+
+## Decision and trust boundary
+
+Add one narrow read-only proof of the persisted parent occurrence and its
+sequence-4 SPAWN COMPLETED source. The request must carry the **genuine** c4c2
+COMMITTED result, validated through the existing c4d1/c4c2 handoff before
+store access. From that result alone derive the occurrence, immutable parent
+identity, and exact c4c2 checkpoint. No caller-supplied occurrence, checkpoint,
+parent, sequence, source bytes, count, or copied spec may replace it.
+
+The proof reads only the isolated, validated V3 store. One SQLite `BEGIN` read
+transaction covers the registered occurrence, current parent `jobs` projection,
+complete parent `job_transition_events` ledger, and complete sidecar checkpoint
+ledger. Strictly decode and validate the parent job snapshot, its full anchored
+transition chain and head, the occurrence registration and immutable parent
+fingerprint, and the full fixed-order checkpoint prefix and head. Independently
+compare the persisted sequence-4 row, including recorded metadata, to the
+genuine c4c2 checkpoint and its carried predecessor/parent lineage. A
+checkpoint digest or row-shape match alone does not prove the source. Do not
+load or validate any child job lifecycle or child binding row in this slice.
+
+Use bounded queries in that read view: at most nine checkpoint rows for the
+fixed eight-cell chain and a documented finite parent-event proof budget with
+one extra row to detect overflow. The bound is a read resource ceiling, not a
+job retry, admission, or scheduling rule. An oversized history is a typed
+no-proof corruption/unsupported-history outcome, never a truncated proof.
+Start the SQLite snapshot with the first scoped read; a concurrent writer may
+advance before or after it. The result describes exactly that completed read
+view and carries no continuing fence. No second independent repository read
+may be composed into an alleged single snapshot; no read after commit may
+repair or silently refresh it.
+
+The returned plain immutable proof distinguishes **head exactly sequence 4**
+from **historical sequence 4 under a complete valid head 5–8**. It may expose
+the strictly decoded current parent status/attempt/lease as observations, but
+must never label either mode as new-write permission, exact replay, registered
+children, schedulable, child success, parent finish, or GREEN. A historical
+sequence-4 slot cannot be fed back to mint a fresh c4c2 result or new-write
+authority. A terminal/reclaimed/renewed parent or drifted lease does not
+retroactively erase a genuine immutable source; it must be represented as the
+proven current parent state, not misclassified as current ownership. No policy
+decision or parent transition is made here. Existing c4c2 head-4 completion
+rules remain unchanged.
+
+## Module and failure boundary
+
+Prefer one new private read-only repository seam constructed through
+`CandidateStore` and one small application composition. Reuse the existing
+V3-02 job/event and sidecar checkpoint decoders and pure chain validators;
+do not duplicate a weaker decoder or invoke existing public read methods
+whose separate transactions would split the view. The repository may consume
+only a derived occurrence id and return plain typed proof data. The application
+validates the genuine source first, performs one repository read, and compares
+the exact durable source. The result carries no capability or writer method.
+Any necessary package exports and scope-guard registrations are additive.
+Do not change predecessor persistence or c4c2 semantics.
+
+Separate fixed value-free typed errors for malformed/non-genuine request,
+absent registered occurrence, present parent/job-event/checkpoint/source
+corruption or mismatch, and unavailable/uncertain read or commit. Missing,
+duplicate, skipped, reordered, foreign or forged events/checkpoints; a
+registration/immutable-parent mismatch; a changed current projection; or
+an otherwise valid but different sequence-4 source must fail closed. A valid
+prefix shorter than four is no proof. A read `BEGIN`, SQL, `COMMIT`, or rollback
+failure never becomes absence or a successful proof. Suppress value-bearing
+exception cause and context: no job id, handle, token, path, payload, hash,
+SQL text, or hostile exception text in error or repr. No retry, repair, write,
+provider call, clock, network, or file access follows a failure.
+
+No schema migration, binding/job writer, batch transaction, replay resolver,
+child DomainJob lifecycle, policy selection, production caller, V2/`data/`,
+Agent/Prefect/scheduler/Product Control/CLI/UI, or trading/research/risk/
+approval/execution behavior is in scope. The actual #229 is dual-judge
+`--max-batch` retryable-head starvation. The actual #260 is a dual-judge
+expected-versus-actual transcript audit. Neither is V3 scheduler or GREEN
+authorization.
+
+## Acceptance and rollback
+
+Hermetic `tmp_path` V3-store tests with fake genuine c4c2 sources must prove:
+head exactly four and valid historical five-plus; source equality down to
+recorded metadata; short, missing, duplicate, skipped, reordered, cross-
+occurrence and forged checkpoint rows; missing/duplicate/gapped/conflicting
+parent events and projection drift; reclaim, terminal and lease-only changes
+represented without write authority; foreign parent or immutable-registration
+drift; read/commit/rollback uncertainty; fixed secret-safe errors; and one
+consistent bounded read view with competing connections. The tests must not
+touch child job lifecycle or real `data/`. Existing c4c2, d2, d3a/b/c1 and
+V3-02 tests and guards remain green.
+
+Run focused, all V3, Windows-compatible characterization, changed-file Ruff,
+compile, diff and scope checks. Codex reviews the exact Claude implementation
+diff independently, returns concrete findings to the **same Claude Code
+session** until PASS, and alone records PASS. Final PR head must pass Linux
+`focused-tests`, `v3-characterization`, and `full-suite` before merging only to
+`v3`. If a safe bounded single-view historical proof cannot be delivered in
+this slice, stop at this ADR plus hermetic characterization; do not broaden the
+PR into a registration or replay writer.
+
+Rollback removes only the new read seam, composition, tests, exports and ADR;
+there is no migration or runtime dependency. After merge, update #143/#181
+with narrowly consumed and unconsumed semantics, fast-forward the clean
+primary `v3`, delete the merged local/remote feature branch, and remove only
+this task's worktree if no `data/` or protected content would be touched.
+
+Still unconsumed: atomic all-unit registration writer; strict binding/child
+job persisted resolver and exact replay; authorized input/envelope policy;
+child lifecycle and sequence 5+ execution meaning; AgentResult/output,
+COLLECT/FINALIZE, parent finish, #260 global audit/GREEN, adapters and runtime,
+V2/production/cutover, and every strategy/research/risk/approval/trading
+semantic. Neither parent issue closes here.
