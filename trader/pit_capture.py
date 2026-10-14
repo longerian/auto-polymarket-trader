@@ -29,6 +29,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
+import time
 from typing import Any, Protocol
 
 WINDOWS: dict[str, dict[str, Any]] = {
@@ -108,6 +109,16 @@ def plan_window(
     return targets
 
 
+def _timing_class(completed: datetime, cutoff: datetime, window_kind: str) -> str:
+    """Classify by ACTUAL capture completion time vs the nominal cutoff and
+    the usable band. 'outside_window' rows are kept as evidence but flagged:
+    they are neither pre-decision nor in-band samples."""
+    half = WINDOWS[window_kind]["half_width"]
+    if completed <= cutoff:
+        return "pre_decision" if completed >= cutoff - half else "outside_window_early"
+    return "post_cutoff" if completed <= cutoff + half else "outside_window_late"
+
+
 def _validate_book_structure(books: list) -> str | None:
     """Return a failure reason for malformed books, else None.
     Each book must carry parseable bids/asks lists whose levels have
@@ -123,8 +134,12 @@ def _validate_book_structure(books: list) -> str | None:
                 try:
                     price = Decimal(str(lvl.get("price")))
                     size = Decimal(str(lvl.get("size")))
-                    if price <= 0 or size <= 0:
-                        return f"{side}_nonpositive"
+                    if not price.is_finite() or not size.is_finite():
+                        return f"{side}_non_finite"
+                    if price <= 0 or price > 1:
+                        return f"{side}_price_out_of_band"
+                    if size <= 0:
+                        return f"{side}_nonpositive_size"
                 except Exception:
                     return f"{side}_unparseable"
     return None
@@ -192,9 +207,10 @@ def capture_market(
                 "decision_cutoff_at": cutoff.isoformat(),
                 "capture_started_at": started.isoformat(),
                 "capture_completed_at": completed.isoformat(),
-                "timing_class": (
-                    "pre_decision" if completed <= cutoff else "post_cutoff"
+                "timing_class": _timing_class(
+                    completed, cutoff, window_kind
                 ),
+                "decision_cutoff_source": "nominal",
                 "status": "captured",
                 "failure_reason": None,
                 "outcome_map_json": canonical_json(outcome_map),
@@ -204,6 +220,8 @@ def capture_market(
             }
         except Exception as exc:  # bounded retry, classified by caller
             failure = f"{type(exc).__name__}: {exc}"[:500]
+            if attempt < MAX_ATTEMPTS:
+                time.sleep(RETRY_BACKOFF_SECONDS * attempt)  # real backoff
     return {
         "market_id": target.market_id,
         "event_id": target.event_id,
@@ -215,6 +233,7 @@ def capture_market(
         "capture_started_at": started.isoformat(),
         "capture_completed_at": _utcnow().isoformat(),
         "timing_class": None,
+        "decision_cutoff_source": "nominal",
         "status": "data_unavailable",
         "failure_reason": failure,
         "outcome_map_json": None,
@@ -227,8 +246,6 @@ def capture_market(
 def run_capture(
     conn: sqlite3.Connection, public: _PublicLike, window_kind: str
 ) -> dict[str, int]:
-    import time
-
     if window_kind not in WINDOWS:
         raise ValueError(f"unknown window {window_kind!r}")
     now = _utcnow()
@@ -256,6 +273,16 @@ def run_capture(
     return stats
 
 
+def _row_id(row: Any) -> int:
+    return row["id"] if isinstance(row, sqlite3.Row) else row[0]
+
+
+def _row_status(row: Any) -> str:
+    """Work with both sqlite3.Row and plain tuple connections (R3 P0-1:
+    real CLI file DBs may lack a Row factory)."""
+    return row["status"] if isinstance(row, sqlite3.Row) else row[1]
+
+
 def _persist_row(
     conn: sqlite3.Connection, row: dict[str, Any], capture_day: str, stats: dict[str, int]
 ) -> dict[str, int]:
@@ -264,19 +291,20 @@ def _persist_row(
     # mutable placeholder — a later successful capture REPLACES it.
     # The UNIQUE(market_id, window_kind, capture_day) index guarantees
     # concurrent runs cannot double-insert.
-    existing = conn.execute(
-        "SELECT id, status FROM pit_book_snapshots "
-        "WHERE market_id = ? AND window_kind = ? AND capture_day = ?",
-        (row["market_id"], row["window_kind"], capture_day),
-    ).fetchone()
-    if existing is not None and existing["status"] == "captured":
-        stats["skipped_existing"] += 1
-        return stats
     try:
-        conn.execute("BEGIN IMMEDIATE")  # atomic: delete + insert as one txn
+        conn.execute("BEGIN IMMEDIATE")  # atomic: read + delete + insert as one txn
+        existing = conn.execute(
+            "SELECT id, status FROM pit_book_snapshots "
+            "WHERE market_id = ? AND window_kind = ? AND capture_day = ?",
+            (row["market_id"], row["window_kind"], capture_day),
+        ).fetchone()
+        if existing is not None and _row_status(existing) == "captured":
+            conn.rollback()
+            stats["skipped_existing"] += 1
+            return stats
         if existing is not None:
             conn.execute(
-                "DELETE FROM pit_book_snapshots WHERE id = ?", (existing["id"],)
+                "DELETE FROM pit_book_snapshots WHERE id = ?", (_row_id(existing),)
             )
         conn.execute(
             """
@@ -341,6 +369,7 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
 
     conn = sqlite3.connect(a.db)
+    conn.row_factory = sqlite3.Row
     if a.cmd == "report":
         print(json.dumps(report(conn), indent=2, ensure_ascii=False))
         return 0

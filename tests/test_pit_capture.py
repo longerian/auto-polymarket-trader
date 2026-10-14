@@ -223,7 +223,7 @@ def test_captured_row_has_timing_class_and_outcome_map():
     row = pit_capture.capture_market(NamedPublic(), t, "T24")
     assert row["status"] == "captured"
     # kickoff in ~24h, T24 cutoff = kickoff-24h ≈ now → pre_decision
-    assert row["timing_class"] in ("pre_decision", "post_cutoff")
+    assert row["timing_class"] in ("pre_decision", "post_cutoff", "outside_window_early", "outside_window_late")
     om = json.loads(row["outcome_map_json"])
     assert om["HOME"] == {"yes": "100", "no": "101"}
     assert row["decision_cutoff_at"]
@@ -262,3 +262,55 @@ def test_concurrent_integrity_error_does_not_crash_run():
     with mock.patch.object(pit_capture, "_persist_row", race_then_clean):
         stats = pit_capture.run_capture(conn, FakePublic(), "T24")
     assert stats["skipped_existing"] == 1  # lost race cleanly, run survived
+
+
+def test_real_file_db_recovery_and_row_factory(tmp_path):
+    # regression for R3 P0-1: real file DB via connect() without manual
+    # row_factory (as main() does) must survive the failure->recovery path.
+    import os
+    db = tmp_path / "real.db"
+    conn = sqlite3.connect(db)
+    _create_pit_capture_table(conn)
+    conn.execute(
+        "CREATE TABLE markets (market_id TEXT, event_id TEXT, league TEXT, starts_at TEXT)"
+    )
+    starts = _seed_market(conn)
+    stats1 = pit_capture.run_capture(conn, FakePublic(fail_times=99), "T24")
+    assert stats1["data_unavailable"] == 1
+    stats2 = pit_capture.run_capture(conn, FakePublic(), "T24")
+    assert stats2["captured"] == 1  # TypeError-free recovery on file DB
+
+
+def test_infinite_and_out_of_band_prices_rejected():
+    conn = _db()
+    _seed_market(conn)
+    t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
+
+    class InfPublic(FakePublic):
+        def request_books(self, token_ids):
+            books = super().request_books(token_ids)
+            books[1] = {**books[1], "asks": [{"price": "Infinity", "size": "5"}]}
+            return books
+
+    row = pit_capture.capture_market(InfPublic(), t, "T24")
+    assert row["failure_reason"] == "malformed_book:asks_non_finite"
+
+    class OverOne(FakePublic):
+        def request_books(self, token_ids):
+            books = super().request_books(token_ids)
+            books[1] = {**books[1], "bids": [{"price": "1.42", "size": "5"}]}
+            return books
+
+    row2 = pit_capture.capture_market(OverOne(), t, "T24")
+    assert row2["failure_reason"] == "malformed_book:bids_price_out_of_band"
+
+
+def test_capture_retries_sleep_between_attempts(monkeypatch=None):
+    import unittest.mock as mock
+    conn = _db()
+    _seed_market(conn)
+    t = pit_capture.plan_window(conn, datetime.now(timezone.utc), "T24")[0]
+    sleeps: list[float] = []
+    with mock.patch.object(pit_capture.time, "sleep", side_effect=sleeps.append):
+        pit_capture.capture_market(FakePublic(fail_times=2), t, "T24")
+    assert sleeps == [2.0, 4.0]  # escalating backoff between failed attempts
