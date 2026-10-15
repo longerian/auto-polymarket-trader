@@ -27,6 +27,14 @@
 - 验证: ❓ INCONCLUSIVE (2026-10-04, gate=INCONCLUSIVE, validation=V003)
 - usable_as_evolution_evidence: False
 
+### v2cal-31e3dba8c886 V2 shadow retrospective (research regime B) over 57 settled forecast-ledger samples: model hit rate on its frozen selected_outcome was 0.439 vs mean own-forecast probability 0.469 — the model was overconfident by 0.031 (mean model Brier 0.543; market benchmarks excluded by the market-blind lesson contract, #253).
+- 验证: ❓ INCONCLUSIVE (2026-10-11, gate=INCONCLUSIVE, validation=V001)
+- usable_as_evolution_evidence: False
+
+### v2cal-3b5b1ad45518 V2 shadow retrospective (research regime A) over 55 settled forecast-ledger samples: model hit rate on its frozen selected_outcome was 0.545 vs mean own-forecast probability 0.512 — the model was underconfident by 0.033 (mean model Brier 0.543; market benchmarks excluded by the market-blind lesson contract, #253).
+- 验证: ❓ INCONCLUSIVE (2026-10-11, gate=INCONCLUSIVE, validation=V001)
+- usable_as_evolution_evidence: False
+
 ### v2cal-6b73f4e92d2d V2 shadow retrospective over 90 settled forecast-ledger samples: model hit rate on its frozen selected_outcome was 0.533 vs mean own-forecast probability 0.492 — the model was underconfident by 0.041 (mean model Brier 0.514; market benchmarks excluded by the market-blind lesson contract, #253).
-- 验证: ❓ INCONCLUSIVE (2026-09-26, gate=INCONCLUSIVE, validation=V002)
+- 验证: ❓ INCONCLUSIVE (2026-10-10, gate=INCONCLUSIVE, validation=V003)
 - usable_as_evolution_evidence: False

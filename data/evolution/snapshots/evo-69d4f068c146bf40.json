@@ -1,0 +1,3875 @@
+{
+  "active_experiments": [
+    {
+      "base_version": "1.1.1",
+      "created_at": "2026-10-01T13:08:02.199040+00:00",
+      "experiment_id": "exp-69ec057dae14a186",
+      "falsification": "Reject if paired decision cumulative return regresses vs baseline 1.1.1 over the required shadow sample window (>=30 new paired samples), or paired hit rate drops more than 2pp.",
+      "hypothesis": "Raising minimum_top_gap from 0.10 to 0.12 filters ambiguous near-coinflip markets (the dense 0.42-0.55 leading-probability band where misses concentrate, incl. weekend draw-heavy batches: lessons #2/#8/#12), reducing false-positive entries without materially cutting high-edge volume.",
+      "last_evaluation": {
+        "baseline_eval": null,
+        "candidate_eval": null,
+        "checks": {
+          "baseline_eval_present": false,
+          "baseline_eval_provenance": false,
+          "candidate_eval_hard_pass": false,
+          "candidate_eval_present": false,
+          "candidate_eval_provenance": false,
+          "confidence_tier": false,
+          "coverage_evidence_available": false,
+          "lineage_integrity": true,
+          "paired_cumulative_return_non_regression": false,
+          "paired_drawdown_non_regression": false,
+          "paired_hit_rate_non_regression": true,
+          "paired_sample_size": false
+        },
+        "confidence_tier": "insufficient",
+        "evidence_gaps": [
+          "candidate_eval_missing",
+          "baseline_eval_missing",
+          "researchbench_metrics_unavailable",
+          "clv_status: unavailable/not_authoritative",
+          "paired_sample_count_insufficient",
+          "coverage_metric_unavailable: authoritative recommendation/decision source not persisted",
+          "researchbench_vetobench_unavailable"
+        ],
+        "mutation_performed": false,
+        "outcome": "HOLD",
+        "overall": {
+          "baseline_cumulative_return": 10.52,
+          "baseline_hit_rate": 0.666667,
+          "baseline_max_drawdown": 0.73,
+          "baseline_mean_return": 0.438333,
+          "baseline_median_return": 0.305,
+          "coverage_rate": null,
+          "delta_cumulative_return": -11.51,
+          "delta_hit_rate": 0.0,
+          "delta_max_drawdown": 2.63,
+          "delta_mean_return": -0.479583,
+          "delta_median_return": -0.175,
+          "no_trade_rate": null,
+          "sample_count": 24,
+          "shadow_cumulative_return": -0.99,
+          "shadow_hit_rate": 0.666667,
+          "shadow_max_drawdown": 3.36,
+          "shadow_mean_return": -0.04125,
+          "shadow_median_return": 0.13
+        },
+        "pair_count": 24,
+        "reasons": [
+          "paired_sample_size",
+          "confidence_tier",
+          "candidate_eval_present",
+          "baseline_eval_present",
+          "candidate_eval_provenance",
+          "baseline_eval_provenance",
+          "paired_cumulative_return_non_regression",
+          "paired_drawdown_non_regression",
+          "candidate_eval_hard_pass"
+        ],
+        "researchbench_metrics": null,
+        "subgroup_leagues": {
+          "bun": {
+            "baseline_cumulative_return": 0.58,
+            "baseline_hit_rate": 0.285714,
+            "baseline_max_drawdown": 1.42,
+            "baseline_mean_return": 0.082857,
+            "baseline_median_return": 0.0,
+            "coverage_rate": null,
+            "delta_cumulative_return": -3.47,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 2.25,
+            "delta_mean_return": -0.495714,
+            "delta_median_return": -0.69,
+            "no_trade_rate": null,
+            "sample_count": 7,
+            "shadow_cumulative_return": -2.89,
+            "shadow_hit_rate": 0.285714,
+            "shadow_max_drawdown": 3.67,
+            "shadow_mean_return": -0.412857,
+            "shadow_median_return": -0.69
+          },
+          "fl1": {
+            "baseline_cumulative_return": 3.1,
+            "baseline_hit_rate": 0.666667,
+            "baseline_max_drawdown": 0.0,
+            "baseline_mean_return": 0.516667,
+            "baseline_median_return": 0.55,
+            "coverage_rate": null,
+            "delta_cumulative_return": -3.11,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.06,
+            "delta_mean_return": -0.518333,
+            "delta_median_return": -0.435,
+            "no_trade_rate": null,
+            "sample_count": 6,
+            "shadow_cumulative_return": -0.01,
+            "shadow_hit_rate": 0.666667,
+            "shadow_max_drawdown": 1.06,
+            "shadow_mean_return": -0.001667,
+            "shadow_median_return": 0.115
+          },
+          "lal": {
+            "baseline_cumulative_return": 3.38,
+            "baseline_hit_rate": 1.0,
+            "baseline_max_drawdown": 0.0,
+            "baseline_mean_return": 0.676,
+            "baseline_median_return": 1.0,
+            "coverage_rate": null,
+            "delta_cumulative_return": -2.17,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": -0.434,
+            "delta_median_return": -0.73,
+            "no_trade_rate": null,
+            "sample_count": 5,
+            "shadow_cumulative_return": 1.21,
+            "shadow_hit_rate": 1.0,
+            "shadow_max_drawdown": 0.0,
+            "shadow_mean_return": 0.242,
+            "shadow_median_return": 0.27
+          }
+        },
+        "subgroup_t2": {
+          "baseline_cumulative_return": 11.0,
+          "baseline_hit_rate": 0.647059,
+          "baseline_max_drawdown": 0.0,
+          "baseline_mean_return": 0.647059,
+          "baseline_median_return": 1.0,
+          "coverage_rate": null,
+          "delta_cumulative_return": -11.51,
+          "delta_hit_rate": 0.0,
+          "delta_max_drawdown": 1.94,
+          "delta_mean_return": -0.677059,
+          "delta_median_return": -0.86,
+          "no_trade_rate": null,
+          "sample_count": 17,
+          "shadow_cumulative_return": -0.51,
+          "shadow_hit_rate": 0.647059,
+          "shadow_max_drawdown": 1.94,
+          "shadow_mean_return": -0.03,
+          "shadow_median_return": 0.14
+        },
+        "subgroup_t24": {
+          "baseline_cumulative_return": -0.48,
+          "baseline_hit_rate": 0.714286,
+          "baseline_max_drawdown": 1.42,
+          "baseline_mean_return": -0.068571,
+          "baseline_median_return": 0.1,
+          "coverage_rate": null,
+          "delta_cumulative_return": 0.0,
+          "delta_hit_rate": 0.0,
+          "delta_max_drawdown": 0.0,
+          "delta_mean_return": 0.0,
+          "delta_median_return": 0.0,
+          "no_trade_rate": null,
+          "sample_count": 7,
+          "shadow_cumulative_return": -0.48,
+          "shadow_hit_rate": 0.714286,
+          "shadow_max_drawdown": 1.42,
+          "shadow_mean_return": -0.068571,
+          "shadow_median_return": 0.1
+        }
+      },
+      "last_evaluation_hash": "701b95db0390ccd9b6dfb1074762e4b2088d0a5a009928f051e1f75e3e2ad555",
+      "last_notification": null,
+      "last_notified_hash": null,
+      "paired_samples": 24,
+      "parameter_changes": {
+        "minimum_top_gap": "0.12"
+      },
+      "proposal_fingerprint": "69ec057dae14a186f22ee5c417764fd1ac683d6b668f1760a8ec47b10b2a02e5",
+      "proposal_id": "evo-20261001-001",
+      "sample_tier": "insufficient",
+      "shadow_version": "1.3.0",
+      "status": "hold",
+      "strategy_key": "football_1x2_bounded_loss",
+      "updated_at": "2026-10-11T14:04:56.835951+00:00"
+    }
+  ],
+  "config_summary": {
+    "active_strategy_key": "football_1x2_bounded_loss",
+    "live_definitions": [
+      {
+        "key": "football_1x2_coverage",
+        "lifecycle": "live",
+        "version": "1.0.0"
+      },
+      {
+        "key": "football_1x2_bounded_loss",
+        "lifecycle": "live",
+        "version": "1.1.1"
+      }
+    ],
+    "shadow_definitions": [
+      {
+        "key": "football_1x2_bounded_loss",
+        "lifecycle": "shadow",
+        "version": "1.3.0"
+      }
+    ]
+  },
+  "eval_results": [],
+  "evolution_review": {
+    "active_shadow_count": 1,
+    "eval_failure_fingerprint": "2561a11f90bfb866ac917b672f953c97f60affeef462929adcec06a23d8b3754",
+    "eval_failures_detected": [
+      {
+        "name": "production_latest",
+        "pass_rate": 0.95,
+        "version": "unknown"
+      }
+    ],
+    "eval_failures_is_new": false,
+    "hindsight_pattern_fingerprint": "354fe33543e3acabff7a8f4acdf2e9e489fa72da6eedb077a4983bdc18a62bc4",
+    "hindsight_patterns_is_new": true,
+    "last_proposal_timestamp": "2026-10-01T13:08:02.199276+00:00",
+    "min_new_samples_required": 30,
+    "new_samples_since_last": 45,
+    "recommendation": "active_shadow_exists_no_new_proposal",
+    "repeating_pattern_fingerprint": null,
+    "repeating_patterns_detected": [],
+    "repeating_patterns_is_new": false,
+    "researchbench_fingerprint": "7d668c5c50db5243c21be02415cec0d01a0d8df3e6f496004ddba7345a401271",
+    "researchbench_is_new": true,
+    "resolved_sample_count": 482,
+    "sufficient_evidence": false,
+    "trigger_reason": [
+      "45 new resolved samples since last similar proposal (need \u226530)"
+    ],
+    "trigger_sources": []
+  },
+  "hindsight_patterns": {
+    "attribution_count": 17,
+    "available": true,
+    "provenance": "data/hindsight-gaps/attributions",
+    "signal_category_breakdown": {
+      "\u672a\u67e5": {
+        "count": 8,
+        "distinct_markets": 5,
+        "first_decision_cutoff_at": "2026-09-12T12:24:00+00:00",
+        "last_decision_cutoff_at": "2026-09-20T12:14:44+00:00",
+        "leagues": {
+          "unknown": 8
+        },
+        "market_ids": [
+          "3989310",
+          "4319487",
+          "4319505",
+          "4323343",
+          "4323357"
+        ]
+      },
+      "\u88ab\u6df9\u6ca1": {
+        "count": 4,
+        "distinct_markets": 2,
+        "first_decision_cutoff_at": "2026-09-12T12:24:00+00:00",
+        "last_decision_cutoff_at": "2026-09-20T12:03:58+00:00",
+        "leagues": {
+          "unknown": 4
+        },
+        "market_ids": [
+          "3989310",
+          "4323343"
+        ]
+      }
+    },
+    "win_loss_correlation": {
+      "\u672a\u67e5": {
+        "loss_markets": 0,
+        "unknown_outcome_markets": 5,
+        "win_markets": 0
+      },
+      "\u88ab\u6df9\u6ca1": {
+        "loss_markets": 0,
+        "unknown_outcome_markets": 2,
+        "win_markets": 0
+      }
+    }
+  },
+  "lesson_lifecycle": {
+    "available": true,
+    "steps": {
+      "load_or_bootstrap": {
+        "ok": true
+      },
+      "scan_drift": {
+        "marked_stale": [],
+        "ok": true,
+        "results": [],
+        "scanned": 0
+      },
+      "scan_staleness": {
+        "marked_stale": [],
+        "ok": true
+      },
+      "season_boundary_queue": {
+        "marked_stale": [],
+        "ok": true,
+        "queued": []
+      },
+      "validate_due": {
+        "backoff_deferred": [
+          {
+            "lesson_id": "L001",
+            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
+            "streak": 3
+          },
+          {
+            "lesson_id": "L002",
+            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
+            "streak": 3
+          },
+          {
+            "lesson_id": "L003",
+            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
+            "streak": 3
+          },
+          {
+            "lesson_id": "L004",
+            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
+            "streak": 3
+          },
+          {
+            "lesson_id": "L006",
+            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
+            "streak": 3
+          },
+          {
+            "lesson_id": "v2cal-31e3dba8c886",
+            "next_retry_at": "2026-10-18T13:07:46.178698+00:00",
+            "streak": 1
+          },
+          {
+            "lesson_id": "v2cal-3b5b1ad45518",
+            "next_retry_at": "2026-10-18T13:07:46.178698+00:00",
+            "streak": 1
+          }
+        ],
+        "due": [],
+        "ok": true,
+        "results": [],
+        "validated": 0
+      }
+    }
+  },
+  "lessons_learned": {
+    "available": true,
+    "path": "memory/patterns/lessons-learned.md",
+    "summary": "# Lessons Learned \u2014 Polymarket Trader\n\n> \u7edf\u8ba1\u6570\u636e\u6765\u6e90\uff1aperformance-summary CLI canonical projection\uff08trader/performance_query.py\uff09\uff0c\u975e AI \u4f30\u7b97\u3002\n> \u6700\u8fd1\u66f4\u65b0\uff1a2026-10-01 21:2x \u5317\u4eac\u65f6\u95f4\uff0821:00 run\uff1a\u8fde\u7eed\u7a7a\u7a97\u7b2c N \u65e5\uff0ccanonical \u7ef4\u6301 282 \u5e02\u573a/163 \u547d\u4e2d 57.8%\uff1bv1.2.0 shadow \u9000\u5f79\uff1b\u65b0 shadow v1.3.0\uff08minimum_top_gap 0.12\uff09\u4e0a\u7ebf\u6536\u96c6\uff1bhindsight checkpoint \u5bf9\u8d26\u540e pending=8\uff09\n\n## \u26a0\ufe0f \u6570\u636e\u6e90\u91cd\u5927\u4e8b\u4ef6\uff082026-08-29 \u8bb0\u5f55\uff09\n\n- **live DB\uff08data/trader.db\uff09\u4e8e 2026-08-28 21:45 \u88ab\u91cd\u7f6e**\uff08`data/apol-data-bak/`\uff0c\u542b `data-aside-112` \u5907\u4efd\u76ee\u5f55\uff09\uff1a\u5f53\u524d live \u5e93 strategy_results \u4ec5 1 \u6761\uff088/28 AC Milan \u4e3b\u80dc \u2705\uff09\n- **\u5b8c\u6574\u5386\u53f2\u4fdd\u7559\u5728** `data/apol-data-bak/data-aside-112/trader.db`\uff08266 \u6761 / 138 \u4e2d\uff0cresolved_at \u2264 2026-08-27T23:09Z\uff09\n- \u672c\u6587\u4ef6\u5386\u53f2\u7edf\u8ba1\uff08\u4e0b\u8868\"\u91cd\u7f6e\u524d\u5feb\u7167\"\u5217\uff09\u6765\u81ea\u8be5\u5907\u4efd\u5e93\u7684\u805a\u5408\u67e5\u8be2\uff1blive \u5217\u4e3a\u91cd\u7f6e\u540e\u771f\u5b9e\u503c\n- **\u5f85\u529e**\uff1a\u786e\u8ba4\u91cd\u7f6e\u610f\u56fe\uff08issue \u5f52\u6863 or \u4e8b\u6545\uff09\uff1beval-traces / research-bench \u72b6\u6001\u76ee\u5f55\u540c\u6279\u88ab\u6e05\u7a7a\uff0c\u5df2\u4ece\u5907\u4efd\u6062\u590d adjudication-state.json\n\n## \ud83d\udcc8 \u80dc\u7387\u8ffd\u8e2a\uff08canonical projection\uff09\n\n| \u6307\u6807 | \u91cd\u7f6e\u524d\u5feb\u7167\uff08apol-data-bak \u5e93\uff09 | live DB\uff08canonical projection\uff09 |\n|---|---|---|\n| \u7d2f\u8ba1\u7b56\u7565\u7ed3\u679c | 266 \u6761 | 282 distinct markets\uff08T2 196 / T24 86\uff09 |\n| \u7d2f\u8ba1\u547d\u4e2d | 138 \u6761 | 163 |\n| \u7b56\u7565\u7ea7\u80dc\u7387 | 51.9% | 57.8% |\n| \u6bd4\u8d5b\u7ea7\u80dc\u7387 | 52.5% | 57.8% |\n| paper_settled | 23 \u6761\uff08-$10.32\uff09 | 211 \u7b14\uff08+17.19 USD\uff0cexecuted_cost 1237.25\uff1b\u53e6\u6392\u9664 8 \u7b14\u91cd\u590d\u7ed3\u7b97 -5.04\uff09 |\n\n**live canonical \u5206\u8054\u8d5b\u8981\u70b9\uff08performance-summary 2026-09-21 \u8d77\u65e0\u65b0\u7ed3\u7b97\uff0c\u53e3\u5f84\u4e0d\u53d8\uff09\uff1a**\n- \u5f3a\u52bf\uff1aucl 35 \u6837\u672c 26 \u4e2d\uff0874.3%\uff0c\u591a\u65e5 >70%\uff09\uff1bkor 4/3\uff08\u5c0f\u6837\u672c\uff09\n- \u4e2d\u6e38\u504f\u5f3a\uff1asea 51 \u6837\u672c 35 \u4e2d\uff0868.6%\uff09\uff1blal 76 \u6837\u672c 51 \u4e2d\uff0867.1%\uff09\uff1buel 43 \u6837\u672c 26 \u4e2d\uff0860.5%\uff09\uff1bbun 40 \u6837\u672c 24 \u4e2d\uff0860.0%\uff09\n- \u4e2d\u6e38\uff1afl1 47 \u6837\u672c 26 \u4e2d\uff0855.3%\uff09\n- \u504f\u5f31\uff1a**epl 60 \u6837\u672c 29 \u4e2d\uff0848.3%\uff09**\uff1bmls 34 \u6837\u672c 16 \u4e2d\uff0847.1%\uff09\uff1bmex 19 \u6837\u672c 9 \u4e2d\uff0847.4%\uff09\uff1bbra 28 \u6837\u672c 10 \u4e2d\uff0835.7%\uff09\n\n**\u8fd1 3 \u65e5\u65f6\u95f4\u5206\u5e03**\uff08resolved_at\uff0cUTC\uff09\uff1a\n- 2026-09-16~21\uff1a\u89c1\u5bf9\u5e94\u65e5\u62a5\uff089/21 \u7ed3\u7b97 9/20 \u665a\u6279 16 \u5e02\u573a 8 \u4e2d 8 \u9519 50%\uff09\n- 2026-09-22 \u8d77\uff1a\u8fde\u7eed\u7a7a\u7a97\uff08\u56fd\u9645\u4f11\u8d5b\u7a97\uff09\uff0c\u65e0\u65b0 resolved \u884c\n- \u5f85 resolve\uff1a1 \u7b14 9/15 \u9057\u7559\u8ba2\u5355\uff08market 4182985\uff09\u957f\u671f\u672a\u7ed3\u7b97\uff08\u7b2c 17 \u5929\uff0c\u8fde\u7eed\u4e24\u65e5\u5efa\u8bae gamma \u76f4\u67e5\u672a\u6267\u884c\uff09\n\n**\u76ee\u6807**: \u4e09\u95e8\u79d1\u5b66\u76ee\u6807\uff08\u8dd1\u8d62\u5e02\u573a\u70ed\u95e8\u57fa\u51c6 / \u8d39\u540e\u671f\u671b\u4e3a\u6b63 / \u6821\u51c6\uff09+ 70% \u53c2\u8003\u7ebf\uff1blive canonical \u5f53\u524d 57.8%\uff0c\u5dee\u8ddd -12.2pp\uff1b**vs \u5e02\u573a\u70ed\u95e8\u57fa\u51c6 57.8%\uff0c\u8d85\u989d 0.0pp**\n\n---\n\n## \ud83d\udd11 \u89c2\u5bdf\u6027\u6559\u8bad (Observational Lessons)\n\n> \u26a0\ufe0f **\u4ee5\u4e0b\u4e3a\u89c2\u5bdf\u6027\u8bb0\u5f55\uff0c\u975e\u751f\u4ea7\u89c4\u5219\u3002\u4efb\u4f55\u7b56\u7565\u53d8\u66f4\u5fc5\u987b\u901a\u8fc7 shadow/paper \u2192 eval \u2192 \u4eba\u5de5\u5ba1\u6279\u6d41\u7a0b\u3002DO NOT APPLY TO LIVE.**\n\n### 1. \u5df4\u7532\u5e73\u5c40\u662f\u7cfb\u7edf\u6027\u98ce\u9669\uff08\u89c2\u5bdf\uff09\n- \u5df4\u7532\u6574\u4f53\u5e73\u5c40\u7387\u7ea6 33%\uff08\u5c0f\u6837\u672c\u89c2\u5bdf\uff09\uff1b\u4e2d\u6e38vs\u4e2d\u4e0b\u6e38\u5bf9\u51b3\u5c24\u5176\u5bb9\u6613\u5e73\u5c40\n- **\u89c2\u5bdf\u5047\u8bbe**: \u5f53\u53cc\u65b9\u8d5b\u5b63\u5e73\u5c40\u7387\u5747 >30% \u65f6\uff0c\u53ef\u80fd\u9700\u8981\u63d0\u9ad8\u5165\u573a\u95e8\u69db\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 1.5 \u6b27\u51a0\u6dd8\u6c70\u8d5b\u5e73\u5c40\u98ce\u9669\uff08\u89c2\u5bdf\uff1b2026-09-09 \u4fee\u6b63\uff09\n- \u4e24\u56de\u5408\u5236\u6dd8\u6c70\u8d5b\u5e73\u5c40/\u51b7\u95e8\u6982\u7387\u663e\u8457\u9ad8\u4e8e\u8054\u8d5b\uff08Lyon \u6b21\u56de\u5408\u4e3b\u8d1f Fenerbah\u00e7e \u7b49\uff09\n- **\u4fee\u6b63**\uff1a\u6b27\u51a0\u8054\u8d5b\u9636\u6bb5\uff08\u5355\u573a Swiss \u6a21\u578b\uff09\u6837\u672c 74.3%\uff0c8/27 \u9644\u52a0\u8d5b\u51b7\u95e8\u671f\u4e3b\u8981\u6765\u81ea\u4e24\u56de\u5408\u5236\uff1b0.43 \u95e8\u69db\u89c2\u5bdf\u671f\u7ee7\u7eed\n\n### 2. \u4f4e\u6982\u7387\u533a\u95f4\u98ce\u9669\uff08\u89c2\u5bdf\uff09\n- 0.45 \u533a\u95f4\u7684\u9884\u6d4b\u53ef\u9760\u6027\u5b58\u7591\uff1b**\u89c2\u5bdf\u5047\u8bbe**: 0.50 \u4ee5\u4e0b\u6982\u7387\u53ef\u80fd\u4e0d\u9002\u5408\u5165\u573a\uff08\u5f85\u66f4\u5927\u6837\u672c\u9a8c\u8bc1\uff09\n- 9/5 \u6279\u6b21\uff1aNewcastle 0.46 \u274c\u3001Fiorentina 0.42 \u274c\u3001Fulham 0.44 \u274c\u3001Nice 0.46 \u274c\uff1b9/11 Union Berlin 0.43 \u274c\uff1b9/12 \u6279\u6b21 0.42-0.55 \u5e26\u5bc6\u96c6 miss\uff1b9/13 \u53cd\u4f8b\uff1aLevante-Barcelona 0.84 \u2705\u3001Real Sociedad-Atl\u00e9tico 0.45 \u2705\n- **9/21 \u6279\u8bc1\u636e**\uff1a\u4e2d\u4f4e\u5e26\u5bc6\u96c6 miss \u518d\u73b0\u2014\u2014Fiorentina-Napoli 0.44 \u274c\u3001Nice-Lille 0.44 \u274c\u3001Fulham-Man Utd 0.49 \u274c\u3001Schalke-Elversberg 0.50 \u274c\u3001Frosinone-Como 0.65 \u274c\u3001Paderborn-Hoffenheim 0.57 \u274c\uff1b\u547d\u4e2d\u4fa7 Bournemouth-Liverpool 0.43 \u2705\u3001Getafe 0.48 \u2705 \u8bf4\u660e\u4ecd\u5c5e\"\u4e2d\u5e26+\u5bf9\u624b\u8d28\u91cf\"\u7ec4\u5408\u95ee\u9898\u800c\u975e\u5355\u7eaf\u6982\u7387\u5e26\n- **2026-10-01 \u6f14\u8fdb**\uff1a\u8be5\u89c2\u5bdf\u5df2\u4f5c\u4e3a hypothesis \u4f9d\u636e\u8fdb\u5165\u65b0 shadow v1.3.0\uff08minimum_top_gap 0.10\u21920.12\uff0c\u8fc7\u6ee4\u6a21\u7cca\u8fd1\u4e94\u4e94\u5f00\u5e02\u573a\uff09\uff0c\u914d\u5bf9\u6837\u672c\u6536\u96c6\u9a8c\u8bc1\u4e2d\n\n### 3. K\u8054\u8d5b\u89c2\u5bdf\u671f\n- \u7194\u65ad\u5df2\u89e3\u9664\uff088/26\uff09\uff1bcanonical 4 \u6837\u672c 3 \u4e2d\uff0875.0%\uff09\uff0c\u5c0f\u6837\u672c\uff0c\u7ef4\u6301 0.45 \u9ad8\u95e8\u69db\u89c2\u5bdf\n\n### 4. \u9ad8\u6982\u7387\u533a\u95f4\u98ce\u9669\uff08\u89c2\u5bdf\uff09\n- 0.60+ \u533a\u95f4\u5c0f\u6837\u672c\u53ef\u9760\uff0c\u4f46\u6b27\u6218/\u8c6a\u95e8\u9ad8\u6982\u7387\u2260\u786e\u5b9a\u6027\uff08\u7ea2\u661f 0.81 \u274c\u3001PSG \u5e73\u96f7\u6069 \u274c\u3001Chelsea home 0.81 \u274c\uff09\n- 9/13 \u53cd\u4f8b\uff1aBayern away 0.85 \u2705\u3001Man City \u5fb7\u6bd4\u5ba2\u80dc \u2705\u3001Barcelona \u5ba2\u80dc \u2705\n- **9/21 \u6279**\uff1aMan City 0.73 \u2705\u3001Marseille-PSG away \u2705\u2014\u2014\u8c6a\u95e8\u5f3a\u5f3a\u5bf9\u8bdd\u5ba2\u80dc\u6301\u7eed\u5151\u73b0\uff1bAtl\u00e9tico-Real away \u274c\uff08\u9a6c\u5fb7\u91cc\u5fb7\u6bd4\u4e3b\u573a\u80dc\uff0c\u5fb7\u6bd4\u7c7b\u7279\u6b8a\u573a\u666f\uff09\n- \u8c6a\u95e8\u8f6e\u6362\u5e45\u5ea6\uff08\u5468\u4e2d\u6b27\u6218\u540e\uff09\u4ecd\u662f T-2 lineup \u786e\u8ba4\u65f6\u7684\u5fc5\u67e5\u9879\uff089/12 Liverpool 0-0 \u6559\u8bad\uff09\n\n### 5. MLS \u4e2d\u6e38\u5bf9\u51b3\u5e73\u5c40/\u51b7\u95e8\u9ad8\u53d1\uff08\u89c2\u5bdf\uff09\n- \u5e73\u5c40\u4ecd\u662f\u6700\u5927\u6740\u624b\uff1b**\u89c2\u5bdf\u5047\u8bbe**: \u53cc\u65b9\u79ef\u5206\u5dee\u8ddd<10\u5206\u4e14\u5747\u5904\u5b63\u540e\u8d5b\u8fb9\u7f18\u65f6\u63d0\u9ad8\u95e8\u69db\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 6. \u4e3b\u573a\u9b54\u5492 vs \u5ba2\u573a\u72b6\u6001\u70ed\u5ea6\u51b2\u7a81\uff08\u89c2\u5bdf\uff09\n- **\u89c2\u5bdf\u5047\u8bbe**: research \u6a21\u677f\u589e\u52a0\"\u5386\u53f2\u4ea4\u950b\u4e3b\u573a\u4e0d\u8d25\"\u4fe1\u53f7\u6743\u91cd\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 7. \u591a\u7ebf\u4f5c\u6218\u8f6e\u6362\u4e0d\u786e\u5b9a\u6027\uff08\u89c2\u5bdf\uff09\n- **\u89c2\u5bdf\u5047\u8bbe**: \u5bc6\u96c6\u8d5b\u7a0b\uff08<3\u5929\u4f11\u606f\uff09\u573a\u666f\u964d\u4f4e confidence\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n- 9/5 \u8bc1\u636e\uff1aSchalke 0-0 Bayern\uff1b9/12 \u8bc1\u636e\uff1aLiverpool 0-0 Fulham\uff1b9/13 \u5bf9\u7167\uff1aAtalanta \u6b27\u6218\u62e5\u585e \u2192 1-2 Cagliari\n- **9/21 \u5bf9\u7167**\uff1aJuventus-Atalanta home \u2705\uff08\u65e0\u6b27\u6218\u62e5\u585e\u7684 Atalanta \u88ab\u6b63\u786e\u547d\u4e2d\u65b9\u5411\u76f8\u53cd\u4e00\u4fa7\uff09\n\n### 8. \u4e94\u4e94\u5f00\u6bd4\u8d5b\u5e94\u8df3\u8fc7\uff08\u89c2\u5bdf\uff09\n- **\u89c2\u5bdf\u5047\u8bbe**: \u6982\u7387<0.52 \u4e14 confidence=low \u573a\u666f\u81ea\u52a8 veto\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 9. \u6267\u884c\u4ecd\u662f\u74f6\u9888\n- paper \u7d2f\u8ba1 211 \u7b14 +17.19 USD\uff089/21 canonical \u540e\u65e0\u65b0\u7ed3\u7b97\uff09\uff1b9/20 \u6279 12 \u7b14 6/6 \u51c0 -5.12\n\n### 10. \u6b27\u6d32\u4e3b\u6d41\u8054\u8d5b\u5f00\u5b63\u5f3a\u52bf\uff08\u89c2\u5bdf\uff0c2026-08-26 \u65b0\u589e\uff1b2026-09-11 \u518d\u4fee\u6b63\uff1b2026-09-21 \u66f4\u65b0\uff09\n- epl \u5f00\u5b63\u6837\u672c 60 \u573a\u80dc\u7387 48.3%\uff1b\u6761\u76ee\u7ef4\u6301 0.45 \u89c2\u5bdf\u671f\n- **\u89c2\u5bdf\u5047\u8bbe**: \u5f00\u5b63\u524d 4-6 \u8f6e\u5bf9 epl 0.55 \u4ee5\u4e0b leading probability \u8c28\u614e\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 11. \u26a0\ufe0f \u6570\u636e\u57fa\u7840\u8bbe\u65bd\u98ce\u9669\uff082026-08-29 \u65b0\u589e\uff09\n- live DB \u91cd\u7f6e\u5bfc\u81f4\u7edf\u8ba1\u57fa\u51c6\u6e05\u96f6\uff1a\u6240\u6709\"\u6837\u672c\u22655\"\u7c7b\u8c03\u4f18\u89c4\u5219\u5728 live \u5e93\u6682\u65f6\u5168\u90e8\u65e0\u6cd5\u89e6\u53d1\n- **\u6559\u8bad**: \u91cd\u5927\u6570\u636e\u64cd\u4f5c\uff08reset/migrat"
+  },
+  "materializer_receipts": [
+    {
+      "base_strategy": {
+        "key": "football_1x2_bounded_loss",
+        "lifecycle": "live",
+        "version": "1.1.1"
+      },
+      "code_revision": "sha256:a014ab2821cfa01ef20dce775b7bcdfe1122f710d398f67bd0ba65231b2b573c",
+      "created_at": "2026-09-12T14:04:26.439543+00:00",
+      "fingerprint": "15f3006fc38d8a6b35597949ba6e679b336ca39969f143733f70f9e0346932ef",
+      "implementation_generation": "bounded_loss_market_consensus_v1_1",
+      "parameter_diff": {
+        "minimum_top_probability": {
+          "from": "0.42",
+          "to": "0.45"
+        }
+      },
+      "proposal_id": "evo-20260912-001",
+      "resolved_parameters": {
+        "max_loss_fraction": "0.20",
+        "minimum_evidence_sources": "2",
+        "minimum_top_gap": "0.10",
+        "minimum_top_probability": "0.45",
+        "standard_risk_multiplier": "0.50",
+        "strong_risk_multiplier": "1.00",
+        "strong_top_gap": "0.15",
+        "strong_top_probability": "0.55"
+      },
+      "shadow_strategy": {
+        "key": "football_1x2_bounded_loss",
+        "lifecycle": "shadow",
+        "version": "1.2.0"
+      },
+      "status": "active_shadow"
+    },
+    {
+      "base_strategy": {
+        "key": "football_1x2_bounded_loss",
+        "lifecycle": "live",
+        "version": "1.1.1"
+      },
+      "code_revision": "sha256:a014ab2821cfa01ef20dce775b7bcdfe1122f710d398f67bd0ba65231b2b573c",
+      "created_at": "2026-10-01T13:08:02.197404+00:00",
+      "fingerprint": "69ec057dae14a186f22ee5c417764fd1ac683d6b668f1760a8ec47b10b2a02e5",
+      "implementation_generation": "bounded_loss_market_consensus_v1_1",
+      "parameter_diff": {
+        "minimum_top_gap": {
+          "from": "0.10",
+          "to": "0.12"
+        }
+      },
+      "proposal_id": "evo-20261001-001",
+      "resolved_parameters": {
+        "max_loss_fraction": "0.20",
+        "minimum_evidence_sources": "2",
+        "minimum_top_gap": "0.12",
+        "minimum_top_probability": "0.42",
+        "standard_risk_multiplier": "0.50",
+        "strong_risk_multiplier": "1.00",
+        "strong_top_gap": "0.15",
+        "strong_top_probability": "0.55"
+      },
+      "shadow_strategy": {
+        "key": "football_1x2_bounded_loss",
+        "lifecycle": "shadow",
+        "version": "1.3.0"
+      },
+      "status": "active_shadow"
+    }
+  ],
+  "paired_evaluations": [
+    {
+      "evidence_bundle": {
+        "baseline_eval": null,
+        "baseline_strategy_version": "1.1.1",
+        "candidate_eval": null,
+        "candidate_strategy_version": "1.2.0",
+        "clv_status": "unavailable/not_authoritative",
+        "evidence_gaps": [
+          "candidate_eval_missing",
+          "baseline_eval_missing",
+          "researchbench_metrics_unavailable",
+          "clv_status: unavailable/not_authoritative",
+          "coverage_metric_unavailable: authoritative recommendation/decision source not persisted",
+          "researchbench_vetobench_unavailable"
+        ],
+        "mutation_performed": false,
+        "pair_count": 111,
+        "pair_keys": [
+          "football_1x2_bounded_loss:3986276:T2:daily-20260911T000548Z-m022-t2-50cd638aaefe:101332",
+          "football_1x2_bounded_loss:3989324:T2:daily-20260911T000548Z-m015-t2-6a135791e190:101329",
+          "football_1x2_bounded_loss:3989338:T2:daily-20260911T000548Z-m023-t2-5e80c583571d:101337",
+          "football_1x2_bounded_loss:4013938:T2:daily-20260912T120522Z-m010-t2-b99e8c23815d:101366",
+          "football_1x2_bounded_loss:4016607:T24:daily-20260912T120522Z-m003-t24-9f07e162b3dd:101309",
+          "football_1x2_bounded_loss:4016607:T2:daily-20260912T120522Z-m003-t2-209d99dfe8ec:101342",
+          "football_1x2_bounded_loss:4016609:T24:daily-20260912T120522Z-m005-t24-9f07e162b3dd:101311",
+          "football_1x2_bounded_loss:4016609:T2:daily-20260912T120522Z-m005-t2-e854404b3b70:101343",
+          "football_1x2_bounded_loss:4016612:T24:daily-20260912T120522Z-m002-t24-9f07e162b3dd:101308",
+          "football_1x2_bounded_loss:4016612:T2:daily-20260912T120522Z-m002-t2-19818e322ab5:101340",
+          "football_1x2_bounded_loss:4016640:T24:daily-20260912T120522Z-m007-t24-9f07e162b3dd:101313",
+          "football_1x2_bounded_loss:4016640:T2:daily-20260912T120522Z-m007-t2-d1f34db6b66e:101363",
+          "football_1x2_bounded_loss:4016645:T24:daily-20260912T120522Z-m008-t24-9f07e162b3dd:101314",
+          "football_1x2_bounded_loss:4016645:T2:daily-20260912T120522Z-m008-t2-f30b3deabbb0:101364",
+          "football_1x2_bounded_loss:4016659:T2:daily-20260912T120522Z-m012-t2-cfe4e0c61f4f:101369",
+          "football_1x2_bounded_loss:4019521:T2:daily-20260911T000548Z-m017-t2-002cc000816b:101331",
+          "football_1x2_bounded_loss:4019525:T2:daily-20260911T000548Z-m024-t2-5c879d113168:101338",
+          "football_1x2_bounded_loss:4019529:T24:daily-20260912T120522Z-m001-t24-9f07e162b3dd:101307",
+          "football_1x2_bounded_loss:4019529:T2:daily-20260912T120522Z-m001-t2-44c8e2a5691d:101339",
+          "football_1x2_bounded_loss:4019532:T24:daily-20260912T120522Z-m006-t24-9f07e162b3dd:101312",
+          "football_1x2_bounded_loss:4019532:T2:daily-20260912T120522Z-m006-t2-29851c355336:101362",
+          "football_1x2_bounded_loss:4046404:T2:daily-20260912T120522Z-m013-t2-56888df05433:101368",
+          "football_1x2_bounded_loss:4046408:T24:daily-20260913T120153Z-m002:101358",
+          "football_1x2_bounded_loss:4046408:T2:daily-20260913T120153Z-m002-t2-30a6fd9840fa:101388",
+          "football_1x2_bounded_loss:4046412:T24:daily-20260913T120153Z-m001:101357",
+          "football_1x2_bounded_loss:4046412:T2:daily-20260913T120153Z-m001-t2-8e69c12164ee:101387",
+          "football_1x2_bounded_loss:4046416:T24:daily-20260913T120153Z-m003:101359",
+          "football_1x2_bounded_loss:4046416:T2:daily-20260913T120153Z-m003-t2-d3fd7486d47c:101389",
+          "football_1x2_bounded_loss:4111371:T24:daily-20260914T000407Z-m002:101377",
+          "football_1x2_bounded_loss:4111371:T2:daily-20260914T000407Z-m002-t2-60811b1761c4:101425",
+          "football_1x2_bounded_loss:4111390:T24:daily-20260914T000407Z-m003:101378",
+          "football_1x2_bounded_loss:4111390:T2:daily-20260914T000407Z-m003-t2-193c748917ce:101426",
+          "football_1x2_bounded_loss:4158957:T24:daily-20260915T000150Z-m002:101396",
+          "football_1x2_bounded_loss:4158957:T2:daily-20260915T000150Z-m002-t2-a97b205303e1:101451",
+          "football_1x2_bounded_loss:4158960:T24:daily-20260915T000150Z-m001:101395",
+          "football_1x2_bounded_loss:4158960:T2:daily-20260915T000150Z-m001-t2-d86d3ea5b80f:101452",
+          "football_1x2_bounded_loss:4182978:T24:daily-20260915T000150Z-m003:101397",
+          "football_1x2_bounded_loss:4182978:T2:daily-20260915T000150Z-m003-t2-8293821e2c63:101454",
+          "football_1x2_bounded_loss:4182981:T24:daily-20260915T000150Z-m012:101406",
+          "football_1x2_bounded_loss:4182981:T2:daily-20260915T000150Z-m012-t2-805d5c6db294:101461",
+          "football_1x2_bounded_loss:4192753:T24:daily-20260915T000150Z-m009:101403",
+          "football_1x2_bounded_loss:4192759:T24:daily-20260915T000150Z-m007:101401",
+          "football_1x2_bounded_loss:4192759:T2:daily-20260915T000150Z-m007-t2-b81600751cc7:101457",
+          "football_1x2_bounded_loss:4192762:T24:daily-20260915T000150Z-m011:101405",
+          "football_1x2_bounded_loss:4192762:T2:daily-20260915T000150Z-m011-t2-af059efbeb70:101462",
+          "football_1x2_bounded_loss:4192765:T24:daily-20260915T000150Z-m008:101402",
+          "football_1x2_bounded_loss:4192765:T2:daily-20260915T000150Z-m008-t2-6d263bcdfbb8:101460",
+          "football_1x2_bounded_loss:4192768:T24:daily-20260915T000150Z-m006:101400",
+          "football_1x2_bounded_loss:4192768:T2:daily-20260915T000150Z-m006-t2-adcb6b4195e8:101455",
+          "football_1x2_bounded_loss:4192775:T24:daily-20260915T000150Z-m010:101404",
+          "football_1x2_bounded_loss:4192775:T2:daily-20260915T000150Z-m010-t2-f111f8fdf4f5:101459",
+          "football_1x2_bounded_loss:4192785:T2:daily-20260916T000325Z-m002-t2-81ed1dee5b5d:101498",
+          "football_1x2_bounded_loss:4192793:T24:daily-20260916T000325Z-m001-t24-e92d7bc1da32:101440",
+          "football_1x2_bounded_loss:4192793:T2:daily-20260916T000325Z-m001-t2-373f90102064:101499",
+          "football_1x2_bounded_loss:4208332:T24:daily-20260916T000325Z-m003-t24-e92d7bc1da32:101442",
+          "football_1x2_bounded_loss:4208332:T2:daily-20260916T000325Z-m003-t2-a3cffde0e2df:101500",
+          "football_1x2_bounded_loss:4208336:T24:daily-20260916T000325Z-m011-t24-e92d7bc1da32:101450",
+          "football_1x2_bounded_loss:4208336:T2:daily-20260916T000325Z-m011-t2-70d25e95a1c2:101508",
+          "football_1x2_bounded_loss:4223138:T24:daily-20260916T000325Z-m006-t24-e92d7bc1da32:101445",
+          "football_1x2_bounded_loss:4223138:T2:daily-20260916T000325Z-m006-t2-3d50a6b03fa2:101502",
+          "football_1x2_bounded_loss:4223147:T24:daily-20260916T000325Z-m004-t24-e92d7bc1da32:101443",
+          "football_1x2_bounded_loss:4223147:T2:daily-20260916T000325Z-m004-t2-2f266e16668a:101505",
+          "football_1x2_bounded_loss:4223165:T24:daily-20260916T000325Z-m005-t24-e92d7bc1da32:101444",
+          "football_1x2_bounded_loss:4223165:T2:daily-20260916T000325Z-m005-t2-b7cc513a387d:101506",
+          "football_1x2_bounded_loss:4223178:T24:daily-20260916T000325Z-m008-t24-e92d7bc1da32:101447",
+          "football_1x2_bounded_loss:4223178:T2:daily-20260916T000325Z-m008-t2-879a03b56b37:101504",
+          "football_1x2_bounded_loss:4223191:T24:daily-20260916T000325Z-m009-t24-e92d7bc1da32:101448",
+          "football_1x2_bounded_loss:4223191:T2:daily-20260916T000325Z-m009-t2-6b862c01fd7f:101507",
+          "football_1x2_bounded_loss:4237381:T24:daily-20260917T000347Z-m002:101476",
+          "football_1x2_bounded_loss:4237381:T2:daily-20260917T000347Z-m002-t2-e9c87e4893c4:101539",
+          "football_1x2_bounded_loss:4237382:T24:daily-20260917T000347Z-m001:101475",
+          "football_1x2_bounded_loss:4237382:T2:daily-20260917T000347Z-m001-t2-e49197d132a0:101537",
+          "football_1x2_bounded_loss:4240210:T24:daily-20260917T000347Z-m005:101479",
+          "football_1x2_bounded_loss:4240210:T2:daily-20260917T000347Z-m005-t2-ecf3bf22ba43:101540",
+          "football_1x2_bounded_loss:4273026:T24:daily-20260917T120056Z-m001:101496",
+          "football_1x2_bounded_loss:4273026:T2:daily-20260917T120056Z-m001-t2-400177efe3e1:101542",
+          "football_1x2_bounded_loss:4273047:T2:daily-20260918T000408Z-m011-t2-2002ad6d1784:101550",
+          "football_1x2_bounded_loss:4273050:T24:daily-20260918T000408Z-m007-t24-399737eecd68:101522",
+          "football_1x2_bounded_loss:4273050:T2:daily-20260918T000408Z-m007-t2-437d3fd8a221:101546",
+          "football_1x2_bounded_loss:4273069:T24:daily-20260918T000408Z-m009-t24-399737eecd68:101524",
+          "football_1x2_bounded_loss:4273069:T2:daily-20260918T000408Z-m009-t2-470f610c6c8b:101547",
+          "football_1x2_bounded_loss:4273087:T24:daily-20260918T000408Z-m019-t24-8e27b68b4c3d:101534",
+          "football_1x2_bounded_loss:4273087:T2:daily-20260918T000408Z-m019-t2-dff29c596c62:101553",
+          "football_1x2_bounded_loss:4273088:T24:daily-20260918T000408Z-m008-t24-399737eecd68:101523",
+          "football_1x2_bounded_loss:4273088:T2:daily-20260918T000408Z-m008-t2-056d070a6054:101548",
+          "football_1x2_bounded_loss:4273111:T24:daily-20260918T000408Z-m014-t24-8e27b68b4c3d:101529",
+          "football_1x2_bounded_loss:4273111:T2:daily-20260918T000408Z-m014-t2-a65260ccd8f3:101551",
+          "football_1x2_bounded_loss:4277502:T24:daily-20260918T000408Z-m010-t24-399737eecd68:101525",
+          "football_1x2_bounded_loss:4277502:T2:daily-20260918T000408Z-m010-t2-6a453b08c68e:101549",
+          "football_1x2_bounded_loss:4277516:T24:daily-20260918T000408Z-m015-t24-8e27b68b4c3d:101530",
+          "football_1x2_bounded_loss:4277516:T2:daily-20260918T000408Z-m015-t2-a58761f3f174:101552",
+          "football_1x2_bounded_loss:4277528:T24:daily-20260918T000408Z-m021-t24-8e27b68b4c3d:101536",
+          "football_1x2_bounded_loss:4277528:T2:daily-20260918T000408Z-m021-t2-fe1d0aef5491:101554",
+          "football_1x2_bounded_loss:4312329:T24:daily-20260920T000421Z-m007:101561",
+          "football_1x2_bounded_loss:4312329:T2:daily-20260920T000421Z-m007-t2-bc30dfca1e4f:101578",
+          "football_1x2_bounded_loss:4312333:T2:daily-20260920T000421Z-m014-t2-2331231fcb6e:101587",
+          "football_1x2_bounded_loss:4312337:T24:daily-20260920T000421Z-m019-t24-67f1aa0b087c:101573",
+          "football_1x2_bounded_loss:4319454:T2:daily-20260920T000421Z-m009-t2-9d423879d730:101583",
+          "football_1x2_bounded_loss:4319462:T24:daily-20260920T000421Z-m005:101559",
+          "football_1x2_bounded_loss:4319462:T2:daily-20260920T000421Z-m005-t2-191fd3876896:101577",
+          "football_1x2_bounded_loss:4319487:T24:daily-20260920T000421Z-m011-t24-c9c8c8496e0b:101565",
+          "football_1x2_bounded_loss:4319490:T2:daily-20260920T000421Z-m012-t2-49b763a2c071:101585",
+          "football_1x2_bounded_loss:4319505:T2:daily-20260920T000421Z-m017-t2-6024c770853e:101590",
+          "football_1x2_bounded_loss:4319506:T24:daily-20260920T000421Z-m018-t24-67f1aa0b087c:101572",
+          "football_1x2_bounded_loss:4319528:T2:daily-20260920T000421Z-m013-t2-22b116b1e4c6:101586",
+          "football_1x2_bounded_loss:4323335:T24:daily-20260920T000421Z-m002:101556",
+          "football_1x2_bounded_loss:4323335:T2:daily-20260920T000421Z-m002-t2-7731ad840d0b:101576",
+          "football_1x2_bounded_loss:4323343:T2:daily-20260920T000421Z-m010-t2-fe26b848c698:101581",
+          "football_1x2_bounded_loss:4323350:T24:daily-20260920T000421Z-m016-t24-67f1aa0b087c:101570",
+          "football_1x2_bounded_loss:4323350:T2:daily-20260920T000421Z-m016-t2-7af96a9ca921:101589",
+          "football_1x2_bounded_loss:4323357:T24:daily-20260920T000421Z-m015-t24-67f1aa0b087c:101569"
+        ],
+        "paired_metrics": {
+          "actual_execution": {
+            "baseline_executed_samples": 0,
+            "baseline_roi": null,
+            "baseline_total_cost": 0.0,
+            "baseline_total_pnl": 0.0,
+            "cost_available": true,
+            "note": "Shadow realized PnL is never fabricated. Only baseline (live) execution metrics are reported."
+          },
+          "baseline_version": "1.1.1",
+          "candidate_version": "1.2.0",
+          "confidence_tier": "stronger_evidence",
+          "evidence_gaps": [
+            "candidate_eval_missing",
+            "baseline_eval_missing",
+            "researchbench_metrics_unavailable",
+            "clv_status: unavailable/not_authoritative",
+            "coverage_metric_unavailable: authoritative recommendation/decision source not persisted"
+          ],
+          "lineage_integrity_ok": true,
+          "mutation_performed": false,
+          "overall": {
+            "baseline_cumulative_return": 31.05,
+            "baseline_hit_rate": 0.63964,
+            "baseline_max_drawdown": 1.12,
+            "baseline_mean_return": 0.27973,
+            "baseline_median_return": 0.26,
+            "coverage_rate": null,
+            "delta_cumulative_return": -30.96,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.56,
+            "delta_mean_return": -0.278919,
+            "delta_median_return": -0.07,
+            "no_trade_rate": null,
+            "sample_count": 111,
+            "shadow_cumulative_return": 0.09,
+            "shadow_hit_rate": 0.63964,
+            "shadow_max_drawdown": 2.68,
+            "shadow_mean_return": 0.000811,
+            "shadow_median_return": 0.19
+          },
+          "pair_count": 111,
+          "pair_keys": [
+            "football_1x2_bounded_loss:3986276:T2:daily-20260911T000548Z-m022-t2-50cd638aaefe:101332",
+            "football_1x2_bounded_loss:3989324:T2:daily-20260911T000548Z-m015-t2-6a135791e190:101329",
+            "football_1x2_bounded_loss:3989338:T2:daily-20260911T000548Z-m023-t2-5e80c583571d:101337",
+            "football_1x2_bounded_loss:4013938:T2:daily-20260912T120522Z-m010-t2-b99e8c23815d:101366",
+            "football_1x2_bounded_loss:4016607:T24:daily-20260912T120522Z-m003-t24-9f07e162b3dd:101309",
+            "football_1x2_bounded_loss:4016607:T2:daily-20260912T120522Z-m003-t2-209d99dfe8ec:101342",
+            "football_1x2_bounded_loss:4016609:T24:daily-20260912T120522Z-m005-t24-9f07e162b3dd:101311",
+            "football_1x2_bounded_loss:4016609:T2:daily-20260912T120522Z-m005-t2-e854404b3b70:101343",
+            "football_1x2_bounded_loss:4016612:T24:daily-20260912T120522Z-m002-t24-9f07e162b3dd:101308",
+            "football_1x2_bounded_loss:4016612:T2:daily-20260912T120522Z-m002-t2-19818e322ab5:101340",
+            "football_1x2_bounded_loss:4016640:T24:daily-20260912T120522Z-m007-t24-9f07e162b3dd:101313",
+            "football_1x2_bounded_loss:4016640:T2:daily-20260912T120522Z-m007-t2-d1f34db6b66e:101363",
+            "football_1x2_bounded_loss:4016645:T24:daily-20260912T120522Z-m008-t24-9f07e162b3dd:101314",
+            "football_1x2_bounded_loss:4016645:T2:daily-20260912T120522Z-m008-t2-f30b3deabbb0:101364",
+            "football_1x2_bounded_loss:4016659:T2:daily-20260912T120522Z-m012-t2-cfe4e0c61f4f:101369",
+            "football_1x2_bounded_loss:4019521:T2:daily-20260911T000548Z-m017-t2-002cc000816b:101331",
+            "football_1x2_bounded_loss:4019525:T2:daily-20260911T000548Z-m024-t2-5c879d113168:101338",
+            "football_1x2_bounded_loss:4019529:T24:daily-20260912T120522Z-m001-t24-9f07e162b3dd:101307",
+            "football_1x2_bounded_loss:4019529:T2:daily-20260912T120522Z-m001-t2-44c8e2a5691d:101339",
+            "football_1x2_bounded_loss:4019532:T24:daily-20260912T120522Z-m006-t24-9f07e162b3dd:101312",
+            "football_1x2_bounded_loss:4019532:T2:daily-20260912T120522Z-m006-t2-29851c355336:101362",
+            "football_1x2_bounded_loss:4046404:T2:daily-20260912T120522Z-m013-t2-56888df05433:101368",
+            "football_1x2_bounded_loss:4046408:T24:daily-20260913T120153Z-m002:101358",
+            "football_1x2_bounded_loss:4046408:T2:daily-20260913T120153Z-m002-t2-30a6fd9840fa:101388",
+            "football_1x2_bounded_loss:4046412:T24:daily-20260913T120153Z-m001:101357",
+            "football_1x2_bounded_loss:4046412:T2:daily-20260913T120153Z-m001-t2-8e69c12164ee:101387",
+            "football_1x2_bounded_loss:4046416:T24:daily-20260913T120153Z-m003:101359",
+            "football_1x2_bounded_loss:4046416:T2:daily-20260913T120153Z-m003-t2-d3fd7486d47c:101389",
+            "football_1x2_bounded_loss:4111371:T24:daily-20260914T000407Z-m002:101377",
+            "football_1x2_bounded_loss:4111371:T2:daily-20260914T000407Z-m002-t2-60811b1761c4:101425",
+            "football_1x2_bounded_loss:4111390:T24:daily-20260914T000407Z-m003:101378",
+            "football_1x2_bounded_loss:4111390:T2:daily-20260914T000407Z-m003-t2-193c748917ce:101426",
+            "football_1x2_bounded_loss:4158957:T24:daily-20260915T000150Z-m002:101396",
+            "football_1x2_bounded_loss:4158957:T2:daily-20260915T000150Z-m002-t2-a97b205303e1:101451",
+            "football_1x2_bounded_loss:4158960:T24:daily-20260915T000150Z-m001:101395",
+            "football_1x2_bounded_loss:4158960:T2:daily-20260915T000150Z-m001-t2-d86d3ea5b80f:101452",
+            "football_1x2_bounded_loss:4182978:T24:daily-20260915T000150Z-m003:101397",
+            "football_1x2_bounded_loss:4182978:T2:daily-20260915T000150Z-m003-t2-8293821e2c63:101454",
+            "football_1x2_bounded_loss:4182981:T24:daily-20260915T000150Z-m012:101406",
+            "football_1x2_bounded_loss:4182981:T2:daily-20260915T000150Z-m012-t2-805d5c6db294:101461",
+            "football_1x2_bounded_loss:4192753:T24:daily-20260915T000150Z-m009:101403",
+            "football_1x2_bounded_loss:4192759:T24:daily-20260915T000150Z-m007:101401",
+            "football_1x2_bounded_loss:4192759:T2:daily-20260915T000150Z-m007-t2-b81600751cc7:101457",
+            "football_1x2_bounded_loss:4192762:T24:daily-20260915T000150Z-m011:101405",
+            "football_1x2_bounded_loss:4192762:T2:daily-20260915T000150Z-m011-t2-af059efbeb70:101462",
+            "football_1x2_bounded_loss:4192765:T24:daily-20260915T000150Z-m008:101402",
+            "football_1x2_bounded_loss:4192765:T2:daily-20260915T000150Z-m008-t2-6d263bcdfbb8:101460",
+            "football_1x2_bounded_loss:4192768:T24:daily-20260915T000150Z-m006:101400",
+            "football_1x2_bounded_loss:4192768:T2:daily-20260915T000150Z-m006-t2-adcb6b4195e8:101455",
+            "football_1x2_bounded_loss:4192775:T24:daily-20260915T000150Z-m010:101404",
+            "football_1x2_bounded_loss:4192775:T2:daily-20260915T000150Z-m010-t2-f111f8fdf4f5:101459",
+            "football_1x2_bounded_loss:4192785:T2:daily-20260916T000325Z-m002-t2-81ed1dee5b5d:101498",
+            "football_1x2_bounded_loss:4192793:T24:daily-20260916T000325Z-m001-t24-e92d7bc1da32:101440",
+            "football_1x2_bounded_loss:4192793:T2:daily-20260916T000325Z-m001-t2-373f90102064:101499",
+            "football_1x2_bounded_loss:4208332:T24:daily-20260916T000325Z-m003-t24-e92d7bc1da32:101442",
+            "football_1x2_bounded_loss:4208332:T2:daily-20260916T000325Z-m003-t2-a3cffde0e2df:101500",
+            "football_1x2_bounded_loss:4208336:T24:daily-20260916T000325Z-m011-t24-e92d7bc1da32:101450",
+            "football_1x2_bounded_loss:4208336:T2:daily-20260916T000325Z-m011-t2-70d25e95a1c2:101508",
+            "football_1x2_bounded_loss:4223138:T24:daily-20260916T000325Z-m006-t24-e92d7bc1da32:101445",
+            "football_1x2_bounded_loss:4223138:T2:daily-20260916T000325Z-m006-t2-3d50a6b03fa2:101502",
+            "football_1x2_bounded_loss:4223147:T24:daily-20260916T000325Z-m004-t24-e92d7bc1da32:101443",
+            "football_1x2_bounded_loss:4223147:T2:daily-20260916T000325Z-m004-t2-2f266e16668a:101505",
+            "football_1x2_bounded_loss:4223165:T24:daily-20260916T000325Z-m005-t24-e92d7bc1da32:101444",
+            "football_1x2_bounded_loss:4223165:T2:daily-20260916T000325Z-m005-t2-b7cc513a387d:101506",
+            "football_1x2_bounded_loss:4223178:T24:daily-20260916T000325Z-m008-t24-e92d7bc1da32:101447",
+            "football_1x2_bounded_loss:4223178:T2:daily-20260916T000325Z-m008-t2-879a03b56b37:101504",
+            "football_1x2_bounded_loss:4223191:T24:daily-20260916T000325Z-m009-t24-e92d7bc1da32:101448",
+            "football_1x2_bounded_loss:4223191:T2:daily-20260916T000325Z-m009-t2-6b862c01fd7f:101507",
+            "football_1x2_bounded_loss:4237381:T24:daily-20260917T000347Z-m002:101476",
+            "football_1x2_bounded_loss:4237381:T2:daily-20260917T000347Z-m002-t2-e9c87e4893c4:101539",
+            "football_1x2_bounded_loss:4237382:T24:daily-20260917T000347Z-m001:101475",
+            "football_1x2_bounded_loss:4237382:T2:daily-20260917T000347Z-m001-t2-e49197d132a0:101537",
+            "football_1x2_bounded_loss:4240210:T24:daily-20260917T000347Z-m005:101479",
+            "football_1x2_bounded_loss:4240210:T2:daily-20260917T000347Z-m005-t2-ecf3bf22ba43:101540",
+            "football_1x2_bounded_loss:4273026:T24:daily-20260917T120056Z-m001:101496",
+            "football_1x2_bounded_loss:4273026:T2:daily-20260917T120056Z-m001-t2-400177efe3e1:101542",
+            "football_1x2_bounded_loss:4273047:T2:daily-20260918T000408Z-m011-t2-2002ad6d1784:101550",
+            "football_1x2_bounded_loss:4273050:T24:daily-20260918T000408Z-m007-t24-399737eecd68:101522",
+            "football_1x2_bounded_loss:4273050:T2:daily-20260918T000408Z-m007-t2-437d3fd8a221:101546",
+            "football_1x2_bounded_loss:4273069:T24:daily-20260918T000408Z-m009-t24-399737eecd68:101524",
+            "football_1x2_bounded_loss:4273069:T2:daily-20260918T000408Z-m009-t2-470f610c6c8b:101547",
+            "football_1x2_bounded_loss:4273087:T24:daily-20260918T000408Z-m019-t24-8e27b68b4c3d:101534",
+            "football_1x2_bounded_loss:4273087:T2:daily-20260918T000408Z-m019-t2-dff29c596c62:101553",
+            "football_1x2_bounded_loss:4273088:T24:daily-20260918T000408Z-m008-t24-399737eecd68:101523",
+            "football_1x2_bounded_loss:4273088:T2:daily-20260918T000408Z-m008-t2-056d070a6054:101548",
+            "football_1x2_bounded_loss:4273111:T24:daily-20260918T000408Z-m014-t24-8e27b68b4c3d:101529",
+            "football_1x2_bounded_loss:4273111:T2:daily-20260918T000408Z-m014-t2-a65260ccd8f3:101551",
+            "football_1x2_bounded_loss:4277502:T24:daily-20260918T000408Z-m010-t24-399737eecd68:101525",
+            "football_1x2_bounded_loss:4277502:T2:daily-20260918T000408Z-m010-t2-6a453b08c68e:101549",
+            "football_1x2_bounded_loss:4277516:T24:daily-20260918T000408Z-m015-t24-8e27b68b4c3d:101530",
+            "football_1x2_bounded_loss:4277516:T2:daily-20260918T000408Z-m015-t2-a58761f3f174:101552",
+            "football_1x2_bounded_loss:4277528:T24:daily-20260918T000408Z-m021-t24-8e27b68b4c3d:101536",
+            "football_1x2_bounded_loss:4277528:T2:daily-20260918T000408Z-m021-t2-fe1d0aef5491:101554",
+            "football_1x2_bounded_loss:4312329:T24:daily-20260920T000421Z-m007:101561",
+            "football_1x2_bounded_loss:4312329:T2:daily-20260920T000421Z-m007-t2-bc30dfca1e4f:101578",
+            "football_1x2_bounded_loss:4312333:T2:daily-20260920T000421Z-m014-t2-2331231fcb6e:101587",
+            "football_1x2_bounded_loss:4312337:T24:daily-20260920T000421Z-m019-t24-67f1aa0b087c:101573",
+            "football_1x2_bounded_loss:4319454:T2:daily-20260920T000421Z-m009-t2-9d423879d730:101583",
+            "football_1x2_bounded_loss:4319462:T24:daily-20260920T000421Z-m005:101559",
+            "football_1x2_bounded_loss:4319462:T2:daily-20260920T000421Z-m005-t2-191fd3876896:101577",
+            "football_1x2_bounded_loss:4319487:T24:daily-20260920T000421Z-m011-t24-c9c8c8496e0b:101565",
+            "football_1x2_bounded_loss:4319490:T2:daily-20260920T000421Z-m012-t2-49b763a2c071:101585",
+            "football_1x2_bounded_loss:4319505:T2:daily-20260920T000421Z-m017-t2-6024c770853e:101590",
+            "football_1x2_bounded_loss:4319506:T24:daily-20260920T000421Z-m018-t24-67f1aa0b087c:101572",
+            "football_1x2_bounded_loss:4319528:T2:daily-20260920T000421Z-m013-t2-22b116b1e4c6:101586",
+            "football_1x2_bounded_loss:4323335:T24:daily-20260920T000421Z-m002:101556",
+            "football_1x2_bounded_loss:4323335:T2:daily-20260920T000421Z-m002-t2-7731ad840d0b:101576",
+            "football_1x2_bounded_loss:4323343:T2:daily-20260920T000421Z-m010-t2-fe26b848c698:101581",
+            "football_1x2_bounded_loss:4323350:T24:daily-20260920T000421Z-m016-t24-67f1aa0b087c:101570",
+            "football_1x2_bounded_loss:4323350:T2:daily-20260920T000421Z-m016-t2-7af96a9ca921:101589",
+            "football_1x2_bounded_loss:4323357:T24:daily-20260920T000421Z-m015-t24-67f1aa0b087c:101569"
+          ],
+          "sample_window_end": "2026-09-20T21:17:41Z",
+          "sample_window_start": "2026-09-12T14:31:26.873706Z",
+          "strategy_key": "football_1x2_bounded_loss",
+          "subgroup_leagues": {
+            "bun": {
+              "baseline_cumulative_return": 4.5,
+              "baseline_hit_rate": 0.7,
+              "baseline_max_drawdown": 0.0,
+              "baseline_mean_return": 0.45,
+              "baseline_median_return": 0.215,
+              "coverage_rate": null,
+              "delta_cumulative_return": -4.59,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 1.07,
+              "delta_mean_return": -0.459,
+              "delta_median_return": -0.105,
+              "no_trade_rate": null,
+              "sample_count": 10,
+              "shadow_cumulative_return": -0.09,
+              "shadow_hit_rate": 0.7,
+              "shadow_max_drawdown": 1.07,
+              "shadow_mean_return": -0.009,
+              "shadow_median_return": 0.11
+            },
+            "epl": {
+              "baseline_cumulative_return": 4.93,
+              "baseline_hit_rate": 0.5625,
+              "baseline_max_drawdown": 1.06,
+              "baseline_mean_return": 0.308125,
+              "baseline_median_return": 0.33,
+              "coverage_rate": null,
+              "delta_cumulative_return": -5.21,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.6,
+              "delta_mean_return": -0.325625,
+              "delta_median_return": -0.065,
+              "no_trade_rate": null,
+              "sample_count": 16,
+              "shadow_cumulative_return": -0.28,
+              "shadow_hit_rate": 0.5625,
+              "shadow_max_drawdown": 1.66,
+              "shadow_mean_return": -0.0175,
+              "shadow_median_return": 0.265
+            },
+            "fl1": {
+              "baseline_cumulative_return": 4.13,
+              "baseline_hit_rate": 0.75,
+              "baseline_max_drawdown": 0.58,
+              "baseline_mean_return": 0.344167,
+              "baseline_median_return": 0.365,
+              "coverage_rate": null,
+              "delta_cumulative_return": -2.31,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.28,
+              "delta_mean_return": -0.1925,
+              "delta_median_return": -0.05,
+              "no_trade_rate": null,
+              "sample_count": 12,
+              "shadow_cumulative_return": 1.82,
+              "shadow_hit_rate": 0.75,
+              "shadow_max_drawdown": 0.86,
+              "shadow_mean_return": 0.151667,
+              "shadow_median_return": 0.315
+            },
+            "lal": {
+              "baseline_cumulative_return": 9.29,
+              "baseline_hit_rate": 0.65625,
+              "baseline_max_drawdown": 0.6,
+              "baseline_mean_return": 0.290312,
+              "baseline_median_return": 0.225,
+              "coverage_rate": null,
+              "delta_cumulative_return": -9.04,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 1.32,
+              "delta_mean_return": -0.2825,
+              "delta_median_return": -0.06,
+              "no_trade_rate": null,
+              "sample_count": 32,
+              "shadow_cumulative_return": 0.25,
+              "shadow_hit_rate": 0.65625,
+              "shadow_max_drawdown": 1.92,
+              "shadow_mean_return": 0.007812,
+              "shadow_median_return": 0.165
+            },
+            "sea": {
+              "baseline_cumulative_return": 3.62,
+              "baseline_hit_rate": 0.692308,
+              "baseline_max_drawdown": 0.65,
+              "baseline_mean_return": 0.278462,
+              "baseline_median_return": 0.22,
+              "coverage_rate": null,
+              "delta_cumulative_return": -3.42,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.65,
+              "delta_mean_return": -0.263077,
+              "delta_median_return": -0.02,
+              "no_trade_rate": null,
+              "sample_count": 13,
+              "shadow_cumulative_return": 0.2,
+              "shadow_hit_rate": 0.692308,
+              "shadow_max_drawdown": 1.3,
+              "shadow_mean_return": 0.015385,
+              "shadow_median_return": 0.2
+            },
+            "uel": {
+              "baseline_cumulative_return": 4.58,
+              "baseline_hit_rate": 0.571429,
+              "baseline_max_drawdown": 1.6,
+              "baseline_mean_return": 0.163571,
+              "baseline_median_return": 0.17,
+              "coverage_rate": null,
+              "delta_cumulative_return": -6.39,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 1.02,
+              "delta_mean_return": -0.228214,
+              "delta_median_return": -0.025,
+              "no_trade_rate": null,
+              "sample_count": 28,
+              "shadow_cumulative_return": -1.81,
+              "shadow_hit_rate": 0.571429,
+              "shadow_max_drawdown": 2.62,
+              "shadow_mean_return": -0.064643,
+              "shadow_median_return": 0.145
+            }
+          },
+          "subgroup_standard": {
+            "baseline_cumulative_return": 6.95,
+            "baseline_hit_rate": 0.484848,
+            "baseline_max_drawdown": 2.03,
+            "baseline_mean_return": 0.210606,
+            "baseline_median_return": 0.0,
+            "coverage_rate": null,
+            "delta_cumulative_return": -7.65,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.08,
+            "delta_mean_return": -0.231818,
+            "delta_median_return": -0.47,
+            "no_trade_rate": null,
+            "sample_count": 33,
+            "shadow_cumulative_return": -0.7,
+            "shadow_hit_rate": 0.484848,
+            "shadow_max_drawdown": 3.11,
+            "shadow_mean_return": -0.021212,
+            "shadow_median_return": -0.47
+          },
+          "subgroup_strong": {
+            "baseline_cumulative_return": 24.1,
+            "baseline_hit_rate": 0.705128,
+            "baseline_max_drawdown": 1.01,
+            "baseline_mean_return": 0.308974,
+            "baseline_median_return": 0.27,
+            "coverage_rate": null,
+            "delta_cumulative_return": -23.31,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.95,
+            "delta_mean_return": -0.298846,
+            "delta_median_return": -0.075,
+            "no_trade_rate": null,
+            "sample_count": 78,
+            "shadow_cumulative_return": 0.79,
+            "shadow_hit_rate": 0.705128,
+            "shadow_max_drawdown": 2.96,
+            "shadow_mean_return": 0.010128,
+            "shadow_median_return": 0.195
+          },
+          "subgroup_t2": {
+            "baseline_cumulative_return": 30.05,
+            "baseline_hit_rate": 0.622951,
+            "baseline_max_drawdown": 0.57,
+            "baseline_mean_return": 0.492623,
+            "baseline_median_return": 0.43,
+            "coverage_rate": null,
+            "delta_cumulative_return": -30.96,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.22,
+            "delta_mean_return": -0.507541,
+            "delta_median_return": -0.24,
+            "no_trade_rate": null,
+            "sample_count": 61,
+            "shadow_cumulative_return": -0.91,
+            "shadow_hit_rate": 0.622951,
+            "shadow_max_drawdown": 1.79,
+            "shadow_mean_return": -0.014918,
+            "shadow_median_return": 0.19
+          },
+          "subgroup_t24": {
+            "baseline_cumulative_return": 1.0,
+            "baseline_hit_rate": 0.66,
+            "baseline_max_drawdown": 2.02,
+            "baseline_mean_return": 0.02,
+            "baseline_median_return": 0.205,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "no_trade_rate": null,
+            "sample_count": 50,
+            "shadow_cumulative_return": 1.0,
+            "shadow_hit_rate": 0.66,
+            "shadow_max_drawdown": 2.02,
+            "shadow_mean_return": 0.02,
+            "shadow_median_return": 0.205
+          },
+          "unpaired_baseline_count": 466,
+          "unpaired_shadow_count": 0
+        },
+        "researchbench_metrics": null
+      },
+      "promotion_gate": {
+        "baseline_eval": null,
+        "candidate_eval": null,
+        "checks": {
+          "baseline_eval_present": false,
+          "baseline_eval_provenance": false,
+          "candidate_eval_hard_pass": false,
+          "candidate_eval_present": false,
+          "candidate_eval_provenance": false,
+          "confidence_tier": true,
+          "coverage_evidence_available": false,
+          "lineage_integrity": true,
+          "paired_cumulative_return_non_regression": false,
+          "paired_drawdown_non_regression": false,
+          "paired_hit_rate_non_regression": true,
+          "paired_sample_size": true
+        },
+        "mutation_performed": false,
+        "outcome": "HOLD",
+        "paired_evaluation": {
+          "actual_execution": {
+            "baseline_executed_samples": 0,
+            "baseline_roi": null,
+            "baseline_total_cost": 0.0,
+            "baseline_total_pnl": 0.0,
+            "cost_available": true,
+            "note": "Shadow realized PnL is never fabricated. Only baseline (live) execution metrics are reported."
+          },
+          "baseline_version": "1.1.1",
+          "candidate_version": "1.2.0",
+          "confidence_tier": "stronger_evidence",
+          "evidence_gaps": [
+            "candidate_eval_missing",
+            "baseline_eval_missing",
+            "researchbench_metrics_unavailable",
+            "clv_status: unavailable/not_authoritative",
+            "coverage_metric_unavailable: authoritative recommendation/decision source not persisted"
+          ],
+          "lineage_integrity_ok": true,
+          "mutation_performed": false,
+          "overall": {
+            "baseline_cumulative_return": 31.05,
+            "baseline_hit_rate": 0.63964,
+            "baseline_max_drawdown": 1.12,
+            "baseline_mean_return": 0.27973,
+            "baseline_median_return": 0.26,
+            "coverage_rate": null,
+            "delta_cumulative_return": -30.96,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.56,
+            "delta_mean_return": -0.278919,
+            "delta_median_return": -0.07,
+            "no_trade_rate": null,
+            "sample_count": 111,
+            "shadow_cumulative_return": 0.09,
+            "shadow_hit_rate": 0.63964,
+            "shadow_max_drawdown": 2.68,
+            "shadow_mean_return": 0.000811,
+            "shadow_median_return": 0.19
+          },
+          "pair_count": 111,
+          "pair_keys": [
+            "football_1x2_bounded_loss:3986276:T2:daily-20260911T000548Z-m022-t2-50cd638aaefe:101332",
+            "football_1x2_bounded_loss:3989324:T2:daily-20260911T000548Z-m015-t2-6a135791e190:101329",
+            "football_1x2_bounded_loss:3989338:T2:daily-20260911T000548Z-m023-t2-5e80c583571d:101337",
+            "football_1x2_bounded_loss:4013938:T2:daily-20260912T120522Z-m010-t2-b99e8c23815d:101366",
+            "football_1x2_bounded_loss:4016607:T24:daily-20260912T120522Z-m003-t24-9f07e162b3dd:101309",
+            "football_1x2_bounded_loss:4016607:T2:daily-20260912T120522Z-m003-t2-209d99dfe8ec:101342",
+            "football_1x2_bounded_loss:4016609:T24:daily-20260912T120522Z-m005-t24-9f07e162b3dd:101311",
+            "football_1x2_bounded_loss:4016609:T2:daily-20260912T120522Z-m005-t2-e854404b3b70:101343",
+            "football_1x2_bounded_loss:4016612:T24:daily-20260912T120522Z-m002-t24-9f07e162b3dd:101308",
+            "football_1x2_bounded_loss:4016612:T2:daily-20260912T120522Z-m002-t2-19818e322ab5:101340",
+            "football_1x2_bounded_loss:4016640:T24:daily-20260912T120522Z-m007-t24-9f07e162b3dd:101313",
+            "football_1x2_bounded_loss:4016640:T2:daily-20260912T120522Z-m007-t2-d1f34db6b66e:101363",
+            "football_1x2_bounded_loss:4016645:T24:daily-20260912T120522Z-m008-t24-9f07e162b3dd:101314",
+            "football_1x2_bounded_loss:4016645:T2:daily-20260912T120522Z-m008-t2-f30b3deabbb0:101364",
+            "football_1x2_bounded_loss:4016659:T2:daily-20260912T120522Z-m012-t2-cfe4e0c61f4f:101369",
+            "football_1x2_bounded_loss:4019521:T2:daily-20260911T000548Z-m017-t2-002cc000816b:101331",
+            "football_1x2_bounded_loss:4019525:T2:daily-20260911T000548Z-m024-t2-5c879d113168:101338",
+            "football_1x2_bounded_loss:4019529:T24:daily-20260912T120522Z-m001-t24-9f07e162b3dd:101307",
+            "football_1x2_bounded_loss:4019529:T2:daily-20260912T120522Z-m001-t2-44c8e2a5691d:101339",
+            "football_1x2_bounded_loss:4019532:T24:daily-20260912T120522Z-m006-t24-9f07e162b3dd:101312",
+            "football_1x2_bounded_loss:4019532:T2:daily-20260912T120522Z-m006-t2-29851c355336:101362",
+            "football_1x2_bounded_loss:4046404:T2:daily-20260912T120522Z-m013-t2-56888df05433:101368",
+            "football_1x2_bounded_loss:4046408:T24:daily-20260913T120153Z-m002:101358",
+            "football_1x2_bounded_loss:4046408:T2:daily-20260913T120153Z-m002-t2-30a6fd9840fa:101388",
+            "football_1x2_bounded_loss:4046412:T24:daily-20260913T120153Z-m001:101357",
+            "football_1x2_bounded_loss:4046412:T2:daily-20260913T120153Z-m001-t2-8e69c12164ee:101387",
+            "football_1x2_bounded_loss:4046416:T24:daily-20260913T120153Z-m003:101359",
+            "football_1x2_bounded_loss:4046416:T2:daily-20260913T120153Z-m003-t2-d3fd7486d47c:101389",
+            "football_1x2_bounded_loss:4111371:T24:daily-20260914T000407Z-m002:101377",
+            "football_1x2_bounded_loss:4111371:T2:daily-20260914T000407Z-m002-t2-60811b1761c4:101425",
+            "football_1x2_bounded_loss:4111390:T24:daily-20260914T000407Z-m003:101378",
+            "football_1x2_bounded_loss:4111390:T2:daily-20260914T000407Z-m003-t2-193c748917ce:101426",
+            "football_1x2_bounded_loss:4158957:T24:daily-20260915T000150Z-m002:101396",
+            "football_1x2_bounded_loss:4158957:T2:daily-20260915T000150Z-m002-t2-a97b205303e1:101451",
+            "football_1x2_bounded_loss:4158960:T24:daily-20260915T000150Z-m001:101395",
+            "football_1x2_bounded_loss:4158960:T2:daily-20260915T000150Z-m001-t2-d86d3ea5b80f:101452",
+            "football_1x2_bounded_loss:4182978:T24:daily-20260915T000150Z-m003:101397",
+            "football_1x2_bounded_loss:4182978:T2:daily-20260915T000150Z-m003-t2-8293821e2c63:101454",
+            "football_1x2_bounded_loss:4182981:T24:daily-20260915T000150Z-m012:101406",
+            "football_1x2_bounded_loss:4182981:T2:daily-20260915T000150Z-m012-t2-805d5c6db294:101461",
+            "football_1x2_bounded_loss:4192753:T24:daily-20260915T000150Z-m009:101403",
+            "football_1x2_bounded_loss:4192759:T24:daily-20260915T000150Z-m007:101401",
+            "football_1x2_bounded_loss:4192759:T2:daily-20260915T000150Z-m007-t2-b81600751cc7:101457",
+            "football_1x2_bounded_loss:4192762:T24:daily-20260915T000150Z-m011:101405",
+            "football_1x2_bounded_loss:4192762:T2:daily-20260915T000150Z-m011-t2-af059efbeb70:101462",
+            "football_1x2_bounded_loss:4192765:T24:daily-20260915T000150Z-m008:101402",
+            "football_1x2_bounded_loss:4192765:T2:daily-20260915T000150Z-m008-t2-6d263bcdfbb8:101460",
+            "football_1x2_bounded_loss:4192768:T24:daily-20260915T000150Z-m006:101400",
+            "football_1x2_bounded_loss:4192768:T2:daily-20260915T000150Z-m006-t2-adcb6b4195e8:101455",
+            "football_1x2_bounded_loss:4192775:T24:daily-20260915T000150Z-m010:101404",
+            "football_1x2_bounded_loss:4192775:T2:daily-20260915T000150Z-m010-t2-f111f8fdf4f5:101459",
+            "football_1x2_bounded_loss:4192785:T2:daily-20260916T000325Z-m002-t2-81ed1dee5b5d:101498",
+            "football_1x2_bounded_loss:4192793:T24:daily-20260916T000325Z-m001-t24-e92d7bc1da32:101440",
+            "football_1x2_bounded_loss:4192793:T2:daily-20260916T000325Z-m001-t2-373f90102064:101499",
+            "football_1x2_bounded_loss:4208332:T24:daily-20260916T000325Z-m003-t24-e92d7bc1da32:101442",
+            "football_1x2_bounded_loss:4208332:T2:daily-20260916T000325Z-m003-t2-a3cffde0e2df:101500",
+            "football_1x2_bounded_loss:4208336:T24:daily-20260916T000325Z-m011-t24-e92d7bc1da32:101450",
+            "football_1x2_bounded_loss:4208336:T2:daily-20260916T000325Z-m011-t2-70d25e95a1c2:101508",
+            "football_1x2_bounded_loss:4223138:T24:daily-20260916T000325Z-m006-t24-e92d7bc1da32:101445",
+            "football_1x2_bounded_loss:4223138:T2:daily-20260916T000325Z-m006-t2-3d50a6b03fa2:101502",
+            "football_1x2_bounded_loss:4223147:T24:daily-20260916T000325Z-m004-t24-e92d7bc1da32:101443",
+            "football_1x2_bounded_loss:4223147:T2:daily-20260916T000325Z-m004-t2-2f266e16668a:101505",
+            "football_1x2_bounded_loss:4223165:T24:daily-20260916T000325Z-m005-t24-e92d7bc1da32:101444",
+            "football_1x2_bounded_loss:4223165:T2:daily-20260916T000325Z-m005-t2-b7cc513a387d:101506",
+            "football_1x2_bounded_loss:4223178:T24:daily-20260916T000325Z-m008-t24-e92d7bc1da32:101447",
+            "football_1x2_bounded_loss:4223178:T2:daily-20260916T000325Z-m008-t2-879a03b56b37:101504",
+            "football_1x2_bounded_loss:4223191:T24:daily-20260916T000325Z-m009-t24-e92d7bc1da32:101448",
+            "football_1x2_bounded_loss:4223191:T2:daily-20260916T000325Z-m009-t2-6b862c01fd7f:101507",
+            "football_1x2_bounded_loss:4237381:T24:daily-20260917T000347Z-m002:101476",
+            "football_1x2_bounded_loss:4237381:T2:daily-20260917T000347Z-m002-t2-e9c87e4893c4:101539",
+            "football_1x2_bounded_loss:4237382:T24:daily-20260917T000347Z-m001:101475",
+            "football_1x2_bounded_loss:4237382:T2:daily-20260917T000347Z-m001-t2-e49197d132a0:101537",
+            "football_1x2_bounded_loss:4240210:T24:daily-20260917T000347Z-m005:101479",
+            "football_1x2_bounded_loss:4240210:T2:daily-20260917T000347Z-m005-t2-ecf3bf22ba43:101540",
+            "football_1x2_bounded_loss:4273026:T24:daily-20260917T120056Z-m001:101496",
+            "football_1x2_bounded_loss:4273026:T2:daily-20260917T120056Z-m001-t2-400177efe3e1:101542",
+            "football_1x2_bounded_loss:4273047:T2:daily-20260918T000408Z-m011-t2-2002ad6d1784:101550",
+            "football_1x2_bounded_loss:4273050:T24:daily-20260918T000408Z-m007-t24-399737eecd68:101522",
+            "football_1x2_bounded_loss:4273050:T2:daily-20260918T000408Z-m007-t2-437d3fd8a221:101546",
+            "football_1x2_bounded_loss:4273069:T24:daily-20260918T000408Z-m009-t24-399737eecd68:101524",
+            "football_1x2_bounded_loss:4273069:T2:daily-20260918T000408Z-m009-t2-470f610c6c8b:101547",
+            "football_1x2_bounded_loss:4273087:T24:daily-20260918T000408Z-m019-t24-8e27b68b4c3d:101534",
+            "football_1x2_bounded_loss:4273087:T2:daily-20260918T000408Z-m019-t2-dff29c596c62:101553",
+            "football_1x2_bounded_loss:4273088:T24:daily-20260918T000408Z-m008-t24-399737eecd68:101523",
+            "football_1x2_bounded_loss:4273088:T2:daily-20260918T000408Z-m008-t2-056d070a6054:101548",
+            "football_1x2_bounded_loss:4273111:T24:daily-20260918T000408Z-m014-t24-8e27b68b4c3d:101529",
+            "football_1x2_bounded_loss:4273111:T2:daily-20260918T000408Z-m014-t2-a65260ccd8f3:101551",
+            "football_1x2_bounded_loss:4277502:T24:daily-20260918T000408Z-m010-t24-399737eecd68:101525",
+            "football_1x2_bounded_loss:4277502:T2:daily-20260918T000408Z-m010-t2-6a453b08c68e:101549",
+            "football_1x2_bounded_loss:4277516:T24:daily-20260918T000408Z-m015-t24-8e27b68b4c3d:101530",
+            "football_1x2_bounded_loss:4277516:T2:daily-20260918T000408Z-m015-t2-a58761f3f174:101552",
+            "football_1x2_bounded_loss:4277528:T24:daily-20260918T000408Z-m021-t24-8e27b68b4c3d:101536",
+            "football_1x2_bounded_loss:4277528:T2:daily-20260918T000408Z-m021-t2-fe1d0aef5491:101554",
+            "football_1x2_bounded_loss:4312329:T24:daily-20260920T000421Z-m007:101561",
+            "football_1x2_bounded_loss:4312329:T2:daily-20260920T000421Z-m007-t2-bc30dfca1e4f:101578",
+            "football_1x2_bounded_loss:4312333:T2:daily-20260920T000421Z-m014-t2-2331231fcb6e:101587",
+            "football_1x2_bounded_loss:4312337:T24:daily-20260920T000421Z-m019-t24-67f1aa0b087c:101573",
+            "football_1x2_bounded_loss:4319454:T2:daily-20260920T000421Z-m009-t2-9d423879d730:101583",
+            "football_1x2_bounded_loss:4319462:T24:daily-20260920T000421Z-m005:101559",
+            "football_1x2_bounded_loss:4319462:T2:daily-20260920T000421Z-m005-t2-191fd3876896:101577",
+            "football_1x2_bounded_loss:4319487:T24:daily-20260920T000421Z-m011-t24-c9c8c8496e0b:101565",
+            "football_1x2_bounded_loss:4319490:T2:daily-20260920T000421Z-m012-t2-49b763a2c071:101585",
+            "football_1x2_bounded_loss:4319505:T2:daily-20260920T000421Z-m017-t2-6024c770853e:101590",
+            "football_1x2_bounded_loss:4319506:T24:daily-20260920T000421Z-m018-t24-67f1aa0b087c:101572",
+            "football_1x2_bounded_loss:4319528:T2:daily-20260920T000421Z-m013-t2-22b116b1e4c6:101586",
+            "football_1x2_bounded_loss:4323335:T24:daily-20260920T000421Z-m002:101556",
+            "football_1x2_bounded_loss:4323335:T2:daily-20260920T000421Z-m002-t2-7731ad840d0b:101576",
+            "football_1x2_bounded_loss:4323343:T2:daily-20260920T000421Z-m010-t2-fe26b848c698:101581",
+            "football_1x2_bounded_loss:4323350:T24:daily-20260920T000421Z-m016-t24-67f1aa0b087c:101570",
+            "football_1x2_bounded_loss:4323350:T2:daily-20260920T000421Z-m016-t2-7af96a9ca921:101589",
+            "football_1x2_bounded_loss:4323357:T24:daily-20260920T000421Z-m015-t24-67f1aa0b087c:101569"
+          ],
+          "sample_window_end": "2026-09-20T21:17:41Z",
+          "sample_window_start": "2026-09-12T14:31:26.873706Z",
+          "strategy_key": "football_1x2_bounded_loss",
+          "subgroup_leagues": {
+            "bun": {
+              "baseline_cumulative_return": 4.5,
+              "baseline_hit_rate": 0.7,
+              "baseline_max_drawdown": 0.0,
+              "baseline_mean_return": 0.45,
+              "baseline_median_return": 0.215,
+              "coverage_rate": null,
+              "delta_cumulative_return": -4.59,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 1.07,
+              "delta_mean_return": -0.459,
+              "delta_median_return": -0.105,
+              "no_trade_rate": null,
+              "sample_count": 10,
+              "shadow_cumulative_return": -0.09,
+              "shadow_hit_rate": 0.7,
+              "shadow_max_drawdown": 1.07,
+              "shadow_mean_return": -0.009,
+              "shadow_median_return": 0.11
+            },
+            "epl": {
+              "baseline_cumulative_return": 4.93,
+              "baseline_hit_rate": 0.5625,
+              "baseline_max_drawdown": 1.06,
+              "baseline_mean_return": 0.308125,
+              "baseline_median_return": 0.33,
+              "coverage_rate": null,
+              "delta_cumulative_return": -5.21,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.6,
+              "delta_mean_return": -0.325625,
+              "delta_median_return": -0.065,
+              "no_trade_rate": null,
+              "sample_count": 16,
+              "shadow_cumulative_return": -0.28,
+              "shadow_hit_rate": 0.5625,
+              "shadow_max_drawdown": 1.66,
+              "shadow_mean_return": -0.0175,
+              "shadow_median_return": 0.265
+            },
+            "fl1": {
+              "baseline_cumulative_return": 4.13,
+              "baseline_hit_rate": 0.75,
+              "baseline_max_drawdown": 0.58,
+              "baseline_mean_return": 0.344167,
+              "baseline_median_return": 0.365,
+              "coverage_rate": null,
+              "delta_cumulative_return": -2.31,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.28,
+              "delta_mean_return": -0.1925,
+              "delta_median_return": -0.05,
+              "no_trade_rate": null,
+              "sample_count": 12,
+              "shadow_cumulative_return": 1.82,
+              "shadow_hit_rate": 0.75,
+              "shadow_max_drawdown": 0.86,
+              "shadow_mean_return": 0.151667,
+              "shadow_median_return": 0.315
+            },
+            "lal": {
+              "baseline_cumulative_return": 9.29,
+              "baseline_hit_rate": 0.65625,
+              "baseline_max_drawdown": 0.6,
+              "baseline_mean_return": 0.290312,
+              "baseline_median_return": 0.225,
+              "coverage_rate": null,
+              "delta_cumulative_return": -9.04,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 1.32,
+              "delta_mean_return": -0.2825,
+              "delta_median_return": -0.06,
+              "no_trade_rate": null,
+              "sample_count": 32,
+              "shadow_cumulative_return": 0.25,
+              "shadow_hit_rate": 0.65625,
+              "shadow_max_drawdown": 1.92,
+              "shadow_mean_return": 0.007812,
+              "shadow_median_return": 0.165
+            },
+            "sea": {
+              "baseline_cumulative_return": 3.62,
+              "baseline_hit_rate": 0.692308,
+              "baseline_max_drawdown": 0.65,
+              "baseline_mean_return": 0.278462,
+              "baseline_median_return": 0.22,
+              "coverage_rate": null,
+              "delta_cumulative_return": -3.42,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.65,
+              "delta_mean_return": -0.263077,
+              "delta_median_return": -0.02,
+              "no_trade_rate": null,
+              "sample_count": 13,
+              "shadow_cumulative_return": 0.2,
+              "shadow_hit_rate": 0.692308,
+              "shadow_max_drawdown": 1.3,
+              "shadow_mean_return": 0.015385,
+              "shadow_median_return": 0.2
+            },
+            "uel": {
+              "baseline_cumulative_return": 4.58,
+              "baseline_hit_rate": 0.571429,
+              "baseline_max_drawdown": 1.6,
+              "baseline_mean_return": 0.163571,
+              "baseline_median_return": 0.17,
+              "coverage_rate": null,
+              "delta_cumulative_return": -6.39,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 1.02,
+              "delta_mean_return": -0.228214,
+              "delta_median_return": -0.025,
+              "no_trade_rate": null,
+              "sample_count": 28,
+              "shadow_cumulative_return": -1.81,
+              "shadow_hit_rate": 0.571429,
+              "shadow_max_drawdown": 2.62,
+              "shadow_mean_return": -0.064643,
+              "shadow_median_return": 0.145
+            }
+          },
+          "subgroup_standard": {
+            "baseline_cumulative_return": 6.95,
+            "baseline_hit_rate": 0.484848,
+            "baseline_max_drawdown": 2.03,
+            "baseline_mean_return": 0.210606,
+            "baseline_median_return": 0.0,
+            "coverage_rate": null,
+            "delta_cumulative_return": -7.65,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.08,
+            "delta_mean_return": -0.231818,
+            "delta_median_return": -0.47,
+            "no_trade_rate": null,
+            "sample_count": 33,
+            "shadow_cumulative_return": -0.7,
+            "shadow_hit_rate": 0.484848,
+            "shadow_max_drawdown": 3.11,
+            "shadow_mean_return": -0.021212,
+            "shadow_median_return": -0.47
+          },
+          "subgroup_strong": {
+            "baseline_cumulative_return": 24.1,
+            "baseline_hit_rate": 0.705128,
+            "baseline_max_drawdown": 1.01,
+            "baseline_mean_return": 0.308974,
+            "baseline_median_return": 0.27,
+            "coverage_rate": null,
+            "delta_cumulative_return": -23.31,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.95,
+            "delta_mean_return": -0.298846,
+            "delta_median_return": -0.075,
+            "no_trade_rate": null,
+            "sample_count": 78,
+            "shadow_cumulative_return": 0.79,
+            "shadow_hit_rate": 0.705128,
+            "shadow_max_drawdown": 2.96,
+            "shadow_mean_return": 0.010128,
+            "shadow_median_return": 0.195
+          },
+          "subgroup_t2": {
+            "baseline_cumulative_return": 30.05,
+            "baseline_hit_rate": 0.622951,
+            "baseline_max_drawdown": 0.57,
+            "baseline_mean_return": 0.492623,
+            "baseline_median_return": 0.43,
+            "coverage_rate": null,
+            "delta_cumulative_return": -30.96,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.22,
+            "delta_mean_return": -0.507541,
+            "delta_median_return": -0.24,
+            "no_trade_rate": null,
+            "sample_count": 61,
+            "shadow_cumulative_return": -0.91,
+            "shadow_hit_rate": 0.622951,
+            "shadow_max_drawdown": 1.79,
+            "shadow_mean_return": -0.014918,
+            "shadow_median_return": 0.19
+          },
+          "subgroup_t24": {
+            "baseline_cumulative_return": 1.0,
+            "baseline_hit_rate": 0.66,
+            "baseline_max_drawdown": 2.02,
+            "baseline_mean_return": 0.02,
+            "baseline_median_return": 0.205,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "no_trade_rate": null,
+            "sample_count": 50,
+            "shadow_cumulative_return": 1.0,
+            "shadow_hit_rate": 0.66,
+            "shadow_max_drawdown": 2.02,
+            "shadow_mean_return": 0.02,
+            "shadow_median_return": 0.205
+          },
+          "unpaired_baseline_count": 466,
+          "unpaired_shadow_count": 0
+        },
+        "reasons": [
+          "candidate_eval_present",
+          "baseline_eval_present",
+          "candidate_eval_provenance",
+          "baseline_eval_provenance",
+          "paired_cumulative_return_non_regression",
+          "paired_drawdown_non_regression",
+          "candidate_eval_hard_pass"
+        ]
+      }
+    },
+    {
+      "evidence_bundle": {
+        "baseline_eval": null,
+        "baseline_strategy_version": "1.1.1",
+        "candidate_eval": null,
+        "candidate_strategy_version": "1.3.0",
+        "clv_status": "unavailable/not_authoritative",
+        "evidence_gaps": [
+          "candidate_eval_missing",
+          "baseline_eval_missing",
+          "researchbench_metrics_unavailable",
+          "clv_status: unavailable/not_authoritative",
+          "paired_sample_count_insufficient",
+          "coverage_metric_unavailable: authoritative recommendation/decision source not persisted",
+          "researchbench_vetobench_unavailable"
+        ],
+        "mutation_performed": false,
+        "pair_count": 24,
+        "pair_keys": [
+          "football_1x2_bounded_loss:4970385:T24:daily-20261008T000405Z-m001:101591",
+          "football_1x2_bounded_loss:4970385:T2:daily-20261008T000405Z-m001-t2-f3f34de33857:101626",
+          "football_1x2_bounded_loss:5003798:T24:daily-20261009T000502Z-m013-t24-5a17eee3fb56:101643",
+          "football_1x2_bounded_loss:5003798:T2:daily-20261009T000502Z-m013-t2-3d21e106e373:101685",
+          "football_1x2_bounded_loss:5003802:T24:daily-20261009T000502Z-m021-t24-7cde68c79762:101651",
+          "football_1x2_bounded_loss:5003802:T2:daily-20261009T000502Z-m021-t2-7bf3a603b6b8:101690",
+          "football_1x2_bounded_loss:5008998:T2:daily-20261009T000502Z-m012-t2-8b2d1e045031:101684",
+          "football_1x2_bounded_loss:5009005:T2:daily-20261008T120115Z-m001-t2-95958304d9aa:101670",
+          "football_1x2_bounded_loss:5009006:T24:daily-20261009T000502Z-m006-t24-234369896043:101636",
+          "football_1x2_bounded_loss:5009006:T2:daily-20261009T000502Z-m006-t2-b549ab9f4331:101675",
+          "football_1x2_bounded_loss:5009024:T2:daily-20261009T000502Z-m017-t2-197e1a66d78a:101693",
+          "football_1x2_bounded_loss:5009030:T2:daily-20261009T000502Z-m005-t2-03d69a321d46:101677",
+          "football_1x2_bounded_loss:5009045:T2:daily-20261009T000502Z-m020-t2-ac4050fe3f0c:101692",
+          "football_1x2_bounded_loss:5009049:T2:daily-20261009T000502Z-m004-t2-a998ca56a0e1:101676",
+          "football_1x2_bounded_loss:5009062:T2:daily-20261009T000502Z-m018-t2-6e16e9314b7a:101689",
+          "football_1x2_bounded_loss:5009084:T24:daily-20261009T000502Z-m019-t24-7cde68c79762:101649",
+          "football_1x2_bounded_loss:5009084:T2:daily-20261009T000502Z-m019-t2-ea18e6eb504c:101691",
+          "football_1x2_bounded_loss:5009110:T2:daily-20261009T000502Z-m014-t2-45bce2e832e8:101686",
+          "football_1x2_bounded_loss:5009117:T2:daily-20261009T000502Z-m015-t2-ac1e460f2f6b:101687",
+          "football_1x2_bounded_loss:5015005:T2:daily-20261009T000502Z-m011-t2-539dd8b93951:101683",
+          "football_1x2_bounded_loss:5015038:T24:daily-20261009T000502Z-m016-t24-227f482fc979:101646",
+          "football_1x2_bounded_loss:5015038:T2:daily-20261009T000502Z-m016-t2-665afd8d77f6:101688",
+          "football_1x2_bounded_loss:5015068:T24:daily-20261009T000502Z-m022-t24-32bc4efe3d9e:101652",
+          "football_1x2_bounded_loss:5015068:T2:daily-20261009T000502Z-m022-t2-739bdc0284ea:101694"
+        ],
+        "paired_metrics": {
+          "actual_execution": {
+            "baseline_executed_samples": 0,
+            "baseline_roi": null,
+            "baseline_total_cost": 0.0,
+            "baseline_total_pnl": 0.0,
+            "cost_available": true,
+            "note": "Shadow realized PnL is never fabricated. Only baseline (live) execution metrics are reported."
+          },
+          "baseline_version": "1.1.1",
+          "candidate_version": "1.3.0",
+          "confidence_tier": "insufficient",
+          "evidence_gaps": [
+            "candidate_eval_missing",
+            "baseline_eval_missing",
+            "researchbench_metrics_unavailable",
+            "clv_status: unavailable/not_authoritative",
+            "paired_sample_count_insufficient",
+            "coverage_metric_unavailable: authoritative recommendation/decision source not persisted"
+          ],
+          "lineage_integrity_ok": true,
+          "mutation_performed": false,
+          "overall": {
+            "baseline_cumulative_return": 10.52,
+            "baseline_hit_rate": 0.666667,
+            "baseline_max_drawdown": 0.73,
+            "baseline_mean_return": 0.438333,
+            "baseline_median_return": 0.305,
+            "coverage_rate": null,
+            "delta_cumulative_return": -11.51,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 2.63,
+            "delta_mean_return": -0.479583,
+            "delta_median_return": -0.175,
+            "no_trade_rate": null,
+            "sample_count": 24,
+            "shadow_cumulative_return": -0.99,
+            "shadow_hit_rate": 0.666667,
+            "shadow_max_drawdown": 3.36,
+            "shadow_mean_return": -0.04125,
+            "shadow_median_return": 0.13
+          },
+          "pair_count": 24,
+          "pair_keys": [
+            "football_1x2_bounded_loss:4970385:T24:daily-20261008T000405Z-m001:101591",
+            "football_1x2_bounded_loss:4970385:T2:daily-20261008T000405Z-m001-t2-f3f34de33857:101626",
+            "football_1x2_bounded_loss:5003798:T24:daily-20261009T000502Z-m013-t24-5a17eee3fb56:101643",
+            "football_1x2_bounded_loss:5003798:T2:daily-20261009T000502Z-m013-t2-3d21e106e373:101685",
+            "football_1x2_bounded_loss:5003802:T24:daily-20261009T000502Z-m021-t24-7cde68c79762:101651",
+            "football_1x2_bounded_loss:5003802:T2:daily-20261009T000502Z-m021-t2-7bf3a603b6b8:101690",
+            "football_1x2_bounded_loss:5008998:T2:daily-20261009T000502Z-m012-t2-8b2d1e045031:101684",
+            "football_1x2_bounded_loss:5009005:T2:daily-20261008T120115Z-m001-t2-95958304d9aa:101670",
+            "football_1x2_bounded_loss:5009006:T24:daily-20261009T000502Z-m006-t24-234369896043:101636",
+            "football_1x2_bounded_loss:5009006:T2:daily-20261009T000502Z-m006-t2-b549ab9f4331:101675",
+            "football_1x2_bounded_loss:5009024:T2:daily-20261009T000502Z-m017-t2-197e1a66d78a:101693",
+            "football_1x2_bounded_loss:5009030:T2:daily-20261009T000502Z-m005-t2-03d69a321d46:101677",
+            "football_1x2_bounded_loss:5009045:T2:daily-20261009T000502Z-m020-t2-ac4050fe3f0c:101692",
+            "football_1x2_bounded_loss:5009049:T2:daily-20261009T000502Z-m004-t2-a998ca56a0e1:101676",
+            "football_1x2_bounded_loss:5009062:T2:daily-20261009T000502Z-m018-t2-6e16e9314b7a:101689",
+            "football_1x2_bounded_loss:5009084:T24:daily-20261009T000502Z-m019-t24-7cde68c79762:101649",
+            "football_1x2_bounded_loss:5009084:T2:daily-20261009T000502Z-m019-t2-ea18e6eb504c:101691",
+            "football_1x2_bounded_loss:5009110:T2:daily-20261009T000502Z-m014-t2-45bce2e832e8:101686",
+            "football_1x2_bounded_loss:5009117:T2:daily-20261009T000502Z-m015-t2-ac1e460f2f6b:101687",
+            "football_1x2_bounded_loss:5015005:T2:daily-20261009T000502Z-m011-t2-539dd8b93951:101683",
+            "football_1x2_bounded_loss:5015038:T24:daily-20261009T000502Z-m016-t24-227f482fc979:101646",
+            "football_1x2_bounded_loss:5015038:T2:daily-20261009T000502Z-m016-t2-665afd8d77f6:101688",
+            "football_1x2_bounded_loss:5015068:T24:daily-20261009T000502Z-m022-t24-32bc4efe3d9e:101652",
+            "football_1x2_bounded_loss:5015068:T2:daily-20261009T000502Z-m022-t2-739bdc0284ea:101694"
+          ],
+          "sample_window_end": "2026-10-10T22:26:31Z",
+          "sample_window_start": "2026-10-08T00:19:11.205234Z",
+          "strategy_key": "football_1x2_bounded_loss",
+          "subgroup_leagues": {
+            "bun": {
+              "baseline_cumulative_return": 0.58,
+              "baseline_hit_rate": 0.285714,
+              "baseline_max_drawdown": 1.42,
+              "baseline_mean_return": 0.082857,
+              "baseline_median_return": 0.0,
+              "coverage_rate": null,
+              "delta_cumulative_return": -3.47,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 2.25,
+              "delta_mean_return": -0.495714,
+              "delta_median_return": -0.69,
+              "no_trade_rate": null,
+              "sample_count": 7,
+              "shadow_cumulative_return": -2.89,
+              "shadow_hit_rate": 0.285714,
+              "shadow_max_drawdown": 3.67,
+              "shadow_mean_return": -0.412857,
+              "shadow_median_return": -0.69
+            },
+            "fl1": {
+              "baseline_cumulative_return": 3.1,
+              "baseline_hit_rate": 0.666667,
+              "baseline_max_drawdown": 0.0,
+              "baseline_mean_return": 0.516667,
+              "baseline_median_return": 0.55,
+              "coverage_rate": null,
+              "delta_cumulative_return": -3.11,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 1.06,
+              "delta_mean_return": -0.518333,
+              "delta_median_return": -0.435,
+              "no_trade_rate": null,
+              "sample_count": 6,
+              "shadow_cumulative_return": -0.01,
+              "shadow_hit_rate": 0.666667,
+              "shadow_max_drawdown": 1.06,
+              "shadow_mean_return": -0.001667,
+              "shadow_median_return": 0.115
+            },
+            "lal": {
+              "baseline_cumulative_return": 3.38,
+              "baseline_hit_rate": 1.0,
+              "baseline_max_drawdown": 0.0,
+              "baseline_mean_return": 0.676,
+              "baseline_median_return": 1.0,
+              "coverage_rate": null,
+              "delta_cumulative_return": -2.17,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.0,
+              "delta_mean_return": -0.434,
+              "delta_median_return": -0.73,
+              "no_trade_rate": null,
+              "sample_count": 5,
+              "shadow_cumulative_return": 1.21,
+              "shadow_hit_rate": 1.0,
+              "shadow_max_drawdown": 0.0,
+              "shadow_mean_return": 0.242,
+              "shadow_median_return": 0.27
+            }
+          },
+          "subgroup_standard": {
+            "baseline_cumulative_return": 2.0,
+            "baseline_hit_rate": 0.666667,
+            "baseline_max_drawdown": 0.0,
+            "baseline_mean_return": 0.666667,
+            "baseline_median_return": 1.0,
+            "coverage_rate": null,
+            "delta_cumulative_return": -1.51,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.46,
+            "delta_mean_return": -0.503333,
+            "delta_median_return": -0.54,
+            "no_trade_rate": null,
+            "sample_count": 3,
+            "shadow_cumulative_return": 0.49,
+            "shadow_hit_rate": 0.666667,
+            "shadow_max_drawdown": 0.46,
+            "shadow_mean_return": 0.163333,
+            "shadow_median_return": 0.46
+          },
+          "subgroup_strong": {
+            "baseline_cumulative_return": 8.52,
+            "baseline_hit_rate": 0.666667,
+            "baseline_max_drawdown": 0.73,
+            "baseline_mean_return": 0.405714,
+            "baseline_median_return": 0.28,
+            "coverage_rate": null,
+            "delta_cumulative_return": -10.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 2.63,
+            "delta_mean_return": -0.47619,
+            "delta_median_return": -0.15,
+            "no_trade_rate": null,
+            "sample_count": 21,
+            "shadow_cumulative_return": -1.48,
+            "shadow_hit_rate": 0.666667,
+            "shadow_max_drawdown": 3.36,
+            "shadow_mean_return": -0.070476,
+            "shadow_median_return": 0.13
+          },
+          "subgroup_t2": {
+            "baseline_cumulative_return": 11.0,
+            "baseline_hit_rate": 0.647059,
+            "baseline_max_drawdown": 0.0,
+            "baseline_mean_return": 0.647059,
+            "baseline_median_return": 1.0,
+            "coverage_rate": null,
+            "delta_cumulative_return": -11.51,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.94,
+            "delta_mean_return": -0.677059,
+            "delta_median_return": -0.86,
+            "no_trade_rate": null,
+            "sample_count": 17,
+            "shadow_cumulative_return": -0.51,
+            "shadow_hit_rate": 0.647059,
+            "shadow_max_drawdown": 1.94,
+            "shadow_mean_return": -0.03,
+            "shadow_median_return": 0.14
+          },
+          "subgroup_t24": {
+            "baseline_cumulative_return": -0.48,
+            "baseline_hit_rate": 0.714286,
+            "baseline_max_drawdown": 1.42,
+            "baseline_mean_return": -0.068571,
+            "baseline_median_return": 0.1,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "no_trade_rate": null,
+            "sample_count": 7,
+            "shadow_cumulative_return": -0.48,
+            "shadow_hit_rate": 0.714286,
+            "shadow_max_drawdown": 1.42,
+            "shadow_mean_return": -0.068571,
+            "shadow_median_return": 0.1
+          },
+          "unpaired_baseline_count": 582,
+          "unpaired_shadow_count": 0
+        },
+        "researchbench_metrics": null
+      },
+      "promotion_gate": {
+        "baseline_eval": null,
+        "candidate_eval": null,
+        "checks": {
+          "baseline_eval_present": false,
+          "baseline_eval_provenance": false,
+          "candidate_eval_hard_pass": false,
+          "candidate_eval_present": false,
+          "candidate_eval_provenance": false,
+          "confidence_tier": false,
+          "coverage_evidence_available": false,
+          "lineage_integrity": true,
+          "paired_cumulative_return_non_regression": false,
+          "paired_drawdown_non_regression": false,
+          "paired_hit_rate_non_regression": true,
+          "paired_sample_size": false
+        },
+        "mutation_performed": false,
+        "outcome": "HOLD",
+        "paired_evaluation": {
+          "actual_execution": {
+            "baseline_executed_samples": 0,
+            "baseline_roi": null,
+            "baseline_total_cost": 0.0,
+            "baseline_total_pnl": 0.0,
+            "cost_available": true,
+            "note": "Shadow realized PnL is never fabricated. Only baseline (live) execution metrics are reported."
+          },
+          "baseline_version": "1.1.1",
+          "candidate_version": "1.3.0",
+          "confidence_tier": "insufficient",
+          "evidence_gaps": [
+            "candidate_eval_missing",
+            "baseline_eval_missing",
+            "researchbench_metrics_unavailable",
+            "clv_status: unavailable/not_authoritative",
+            "paired_sample_count_insufficient",
+            "coverage_metric_unavailable: authoritative recommendation/decision source not persisted"
+          ],
+          "lineage_integrity_ok": true,
+          "mutation_performed": false,
+          "overall": {
+            "baseline_cumulative_return": 10.52,
+            "baseline_hit_rate": 0.666667,
+            "baseline_max_drawdown": 0.73,
+            "baseline_mean_return": 0.438333,
+            "baseline_median_return": 0.305,
+            "coverage_rate": null,
+            "delta_cumulative_return": -11.51,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 2.63,
+            "delta_mean_return": -0.479583,
+            "delta_median_return": -0.175,
+            "no_trade_rate": null,
+            "sample_count": 24,
+            "shadow_cumulative_return": -0.99,
+            "shadow_hit_rate": 0.666667,
+            "shadow_max_drawdown": 3.36,
+            "shadow_mean_return": -0.04125,
+            "shadow_median_return": 0.13
+          },
+          "pair_count": 24,
+          "pair_keys": [
+            "football_1x2_bounded_loss:4970385:T24:daily-20261008T000405Z-m001:101591",
+            "football_1x2_bounded_loss:4970385:T2:daily-20261008T000405Z-m001-t2-f3f34de33857:101626",
+            "football_1x2_bounded_loss:5003798:T24:daily-20261009T000502Z-m013-t24-5a17eee3fb56:101643",
+            "football_1x2_bounded_loss:5003798:T2:daily-20261009T000502Z-m013-t2-3d21e106e373:101685",
+            "football_1x2_bounded_loss:5003802:T24:daily-20261009T000502Z-m021-t24-7cde68c79762:101651",
+            "football_1x2_bounded_loss:5003802:T2:daily-20261009T000502Z-m021-t2-7bf3a603b6b8:101690",
+            "football_1x2_bounded_loss:5008998:T2:daily-20261009T000502Z-m012-t2-8b2d1e045031:101684",
+            "football_1x2_bounded_loss:5009005:T2:daily-20261008T120115Z-m001-t2-95958304d9aa:101670",
+            "football_1x2_bounded_loss:5009006:T24:daily-20261009T000502Z-m006-t24-234369896043:101636",
+            "football_1x2_bounded_loss:5009006:T2:daily-20261009T000502Z-m006-t2-b549ab9f4331:101675",
+            "football_1x2_bounded_loss:5009024:T2:daily-20261009T000502Z-m017-t2-197e1a66d78a:101693",
+            "football_1x2_bounded_loss:5009030:T2:daily-20261009T000502Z-m005-t2-03d69a321d46:101677",
+            "football_1x2_bounded_loss:5009045:T2:daily-20261009T000502Z-m020-t2-ac4050fe3f0c:101692",
+            "football_1x2_bounded_loss:5009049:T2:daily-20261009T000502Z-m004-t2-a998ca56a0e1:101676",
+            "football_1x2_bounded_loss:5009062:T2:daily-20261009T000502Z-m018-t2-6e16e9314b7a:101689",
+            "football_1x2_bounded_loss:5009084:T24:daily-20261009T000502Z-m019-t24-7cde68c79762:101649",
+            "football_1x2_bounded_loss:5009084:T2:daily-20261009T000502Z-m019-t2-ea18e6eb504c:101691",
+            "football_1x2_bounded_loss:5009110:T2:daily-20261009T000502Z-m014-t2-45bce2e832e8:101686",
+            "football_1x2_bounded_loss:5009117:T2:daily-20261009T000502Z-m015-t2-ac1e460f2f6b:101687",
+            "football_1x2_bounded_loss:5015005:T2:daily-20261009T000502Z-m011-t2-539dd8b93951:101683",
+            "football_1x2_bounded_loss:5015038:T24:daily-20261009T000502Z-m016-t24-227f482fc979:101646",
+            "football_1x2_bounded_loss:5015038:T2:daily-20261009T000502Z-m016-t2-665afd8d77f6:101688",
+            "football_1x2_bounded_loss:5015068:T24:daily-20261009T000502Z-m022-t24-32bc4efe3d9e:101652",
+            "football_1x2_bounded_loss:5015068:T2:daily-20261009T000502Z-m022-t2-739bdc0284ea:101694"
+          ],
+          "sample_window_end": "2026-10-10T22:26:31Z",
+          "sample_window_start": "2026-10-08T00:19:11.205234Z",
+          "strategy_key": "football_1x2_bounded_loss",
+          "subgroup_leagues": {
+            "bun": {
+              "baseline_cumulative_return": 0.58,
+              "baseline_hit_rate": 0.285714,
+              "baseline_max_drawdown": 1.42,
+              "baseline_mean_return": 0.082857,
+              "baseline_median_return": 0.0,
+              "coverage_rate": null,
+              "delta_cumulative_return": -3.47,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 2.25,
+              "delta_mean_return": -0.495714,
+              "delta_median_return": -0.69,
+              "no_trade_rate": null,
+              "sample_count": 7,
+              "shadow_cumulative_return": -2.89,
+              "shadow_hit_rate": 0.285714,
+              "shadow_max_drawdown": 3.67,
+              "shadow_mean_return": -0.412857,
+              "shadow_median_return": -0.69
+            },
+            "fl1": {
+              "baseline_cumulative_return": 3.1,
+              "baseline_hit_rate": 0.666667,
+              "baseline_max_drawdown": 0.0,
+              "baseline_mean_return": 0.516667,
+              "baseline_median_return": 0.55,
+              "coverage_rate": null,
+              "delta_cumulative_return": -3.11,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 1.06,
+              "delta_mean_return": -0.518333,
+              "delta_median_return": -0.435,
+              "no_trade_rate": null,
+              "sample_count": 6,
+              "shadow_cumulative_return": -0.01,
+              "shadow_hit_rate": 0.666667,
+              "shadow_max_drawdown": 1.06,
+              "shadow_mean_return": -0.001667,
+              "shadow_median_return": 0.115
+            },
+            "lal": {
+              "baseline_cumulative_return": 3.38,
+              "baseline_hit_rate": 1.0,
+              "baseline_max_drawdown": 0.0,
+              "baseline_mean_return": 0.676,
+              "baseline_median_return": 1.0,
+              "coverage_rate": null,
+              "delta_cumulative_return": -2.17,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.0,
+              "delta_mean_return": -0.434,
+              "delta_median_return": -0.73,
+              "no_trade_rate": null,
+              "sample_count": 5,
+              "shadow_cumulative_return": 1.21,
+              "shadow_hit_rate": 1.0,
+              "shadow_max_drawdown": 0.0,
+              "shadow_mean_return": 0.242,
+              "shadow_median_return": 0.27
+            }
+          },
+          "subgroup_standard": {
+            "baseline_cumulative_return": 2.0,
+            "baseline_hit_rate": 0.666667,
+            "baseline_max_drawdown": 0.0,
+            "baseline_mean_return": 0.666667,
+            "baseline_median_return": 1.0,
+            "coverage_rate": null,
+            "delta_cumulative_return": -1.51,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.46,
+            "delta_mean_return": -0.503333,
+            "delta_median_return": -0.54,
+            "no_trade_rate": null,
+            "sample_count": 3,
+            "shadow_cumulative_return": 0.49,
+            "shadow_hit_rate": 0.666667,
+            "shadow_max_drawdown": 0.46,
+            "shadow_mean_return": 0.163333,
+            "shadow_median_return": 0.46
+          },
+          "subgroup_strong": {
+            "baseline_cumulative_return": 8.52,
+            "baseline_hit_rate": 0.666667,
+            "baseline_max_drawdown": 0.73,
+            "baseline_mean_return": 0.405714,
+            "baseline_median_return": 0.28,
+            "coverage_rate": null,
+            "delta_cumulative_return": -10.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 2.63,
+            "delta_mean_return": -0.47619,
+            "delta_median_return": -0.15,
+            "no_trade_rate": null,
+            "sample_count": 21,
+            "shadow_cumulative_return": -1.48,
+            "shadow_hit_rate": 0.666667,
+            "shadow_max_drawdown": 3.36,
+            "shadow_mean_return": -0.070476,
+            "shadow_median_return": 0.13
+          },
+          "subgroup_t2": {
+            "baseline_cumulative_return": 11.0,
+            "baseline_hit_rate": 0.647059,
+            "baseline_max_drawdown": 0.0,
+            "baseline_mean_return": 0.647059,
+            "baseline_median_return": 1.0,
+            "coverage_rate": null,
+            "delta_cumulative_return": -11.51,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 1.94,
+            "delta_mean_return": -0.677059,
+            "delta_median_return": -0.86,
+            "no_trade_rate": null,
+            "sample_count": 17,
+            "shadow_cumulative_return": -0.51,
+            "shadow_hit_rate": 0.647059,
+            "shadow_max_drawdown": 1.94,
+            "shadow_mean_return": -0.03,
+            "shadow_median_return": 0.14
+          },
+          "subgroup_t24": {
+            "baseline_cumulative_return": -0.48,
+            "baseline_hit_rate": 0.714286,
+            "baseline_max_drawdown": 1.42,
+            "baseline_mean_return": -0.068571,
+            "baseline_median_return": 0.1,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "no_trade_rate": null,
+            "sample_count": 7,
+            "shadow_cumulative_return": -0.48,
+            "shadow_hit_rate": 0.714286,
+            "shadow_max_drawdown": 1.42,
+            "shadow_mean_return": -0.068571,
+            "shadow_median_return": 0.1
+          },
+          "unpaired_baseline_count": 582,
+          "unpaired_shadow_count": 0
+        },
+        "reasons": [
+          "paired_sample_size",
+          "confidence_tier",
+          "candidate_eval_present",
+          "baseline_eval_present",
+          "candidate_eval_provenance",
+          "baseline_eval_provenance",
+          "paired_cumulative_return_non_regression",
+          "paired_drawdown_non_regression",
+          "candidate_eval_hard_pass"
+        ]
+      }
+    }
+  ],
+  "production_evals": {
+    "production_latest": {
+      "_provenance": {
+        "exists": true,
+        "source": "data/eval-reports/production-latest.json"
+      },
+      "cases": [
+        {
+          "case_id": "production:wf-20261012T120101Z-3ae263dd869a",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261012T000510Z-e0e6fb43699d",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "t2_runs=9, completed=0, scheduled=9, running=0; pending T2 execution (not overdue)",
+              "name": "fact:automation.t2_has_success",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261010T000328Z-d383c90453e1",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "t2_runs=17, completed=17, scheduled=0, running=0, failed=0, missed=0",
+              "name": "fact:automation.t2_has_success",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261011T120037Z-f58cc9904dcd",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "t2_runs=4, completed=0, scheduled=4, running=0; pending T2 execution (not overdue)",
+              "name": "fact:automation.t2_has_success",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261009T000502Z-cc4607ee025b",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "t2_runs=22, completed=19, scheduled=0, running=0, failed=0, missed=3",
+              "name": "fact:automation.t2_has_success",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=3; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": false,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": false,
+          "score": 0.8333
+        },
+        {
+          "case_id": "production:wf-20261008T120115Z-5f62b490f9f1",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "t2_runs=2, completed=2, scheduled=0, running=0, failed=0, missed=0",
+              "name": "fact:automation.t2_has_success",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261008T000405Z-c3229fe476f0",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "t2_runs=3, completed=3, scheduled=0, running=0, failed=0, missed=0",
+              "name": "fact:automation.t2_has_success",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261007T120038Z-c37aa614edce",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261007T000356Z-ce2741e55d51",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261006T120044Z-72a3694c3391",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261006T000327Z-08083d416a89",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261005T120053Z-8423608ab824",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261005T000529Z-825bd40448b1",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261004T120051Z-33074c98c967",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261004T000237Z-7eedb33354c4",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261003T120102Z-533bedd2b6cf",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261003T000530Z-bb3d7e6f2a33",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261002T120129Z-ddd5b24ab112",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261002T000239Z-030557193cc2",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261001T120120Z-12a26f3abc79",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        }
+      ],
+      "pass_rate": 0.95,
+      "passed": false
+    }
+  },
+  "research_bench": {
+    "_provenance": {
+      "exists": true,
+      "source": "data/research-bench"
+    },
+    "pending_content_hash": "e7e1cd7e9ee92ab0",
+    "pending_judge_cases": 20,
+    "pending_provenance": "data/research-bench/pending-judge-cases.json",
+    "review_count": 74,
+    "review_items": [
+      {
+        "content_hash": "38c8d9c55a0f4dad",
+        "id": "daily-20260828T000518Z-m017_v1"
+      },
+      {
+        "content_hash": "a17bfd6d6f779ca7",
+        "id": "daily-20260828T144244Z-m017-t24-47ae7827b44b_v1"
+      },
+      {
+        "content_hash": "d99d831e2b005d0c",
+        "id": "daily-20260828T144244Z-m017_v1"
+      },
+      {
+        "content_hash": "82eb99edfc70b48e",
+        "id": "daily-20260828T144244Z-m022-t2-8111ec816302_v1"
+      },
+      {
+        "content_hash": "87892925e2c1cf38",
+        "id": "daily-20260828T144244Z-m024-t24-47ae7827b44b_v1"
+      },
+      {
+        "content_hash": "ba8ad419963bc4d6",
+        "id": "daily-20260828T144244Z-m024-t24-d651210adef2_v1"
+      },
+      {
+        "content_hash": "377d44cf375f7797",
+        "id": "daily-20260828T144244Z-m029-t2-8efbdfdf92de_v1"
+      },
+      {
+        "content_hash": "2b2eef7b3ed73b1e",
+        "id": "daily-20260828T144244Z-m032-t2-11b893198122_v1"
+      },
+      {
+        "content_hash": "b8345a84a1482aab",
+        "id": "daily-20260828T144244Z-m033-t2-a0eef446c248_v1"
+      },
+      {
+        "content_hash": "12d2b909d0899386",
+        "id": "daily-20260828T144244Z-m033-t24-e8e177364cfa_v1"
+      },
+      {
+        "content_hash": "7b92bf9367e89816",
+        "id": "daily-20260829T000519Z-m001-t2-7e966fcb8985_v1"
+      },
+      {
+        "content_hash": "46e4e398ea54936d",
+        "id": "daily-20260829T000519Z-m003-t24-b2673dd53c48_v1"
+      },
+      {
+        "content_hash": "7bb4e14f2bda5db1",
+        "id": "daily-20260829T000519Z-m003_v1"
+      },
+      {
+        "content_hash": "704cdb91c61de088",
+        "id": "daily-20260829T000519Z-m008-t24-b2673dd53c48_v1"
+      },
+      {
+        "content_hash": "5311728274171f1f",
+        "id": "daily-20260829T000519Z-m008_v1"
+      },
+      {
+        "content_hash": "36a6ae981881d67e",
+        "id": "daily-20260829T000519Z-m009-t24-b2673dd53c48_v1"
+      },
+      {
+        "content_hash": "c396563d96424a9e",
+        "id": "daily-20260829T000519Z-m009_v1"
+      },
+      {
+        "content_hash": "e51fe59c5f6b5e06",
+        "id": "daily-20260830T000603Z-m001_v1"
+      },
+      {
+        "content_hash": "3588d40484aab5ef",
+        "id": "daily-20260902T000527Z-m001-t2-3223dc44afd6_v1"
+      },
+      {
+        "content_hash": "aac8adffbd679ff0",
+        "id": "daily-20260902T000527Z-m001_v1"
+      },
+      {
+        "content_hash": "1985cf7f16dbf4c9",
+        "id": "daily-20260903T000536Z-m002_v1"
+      },
+      {
+        "content_hash": "c80badbd9378567b",
+        "id": "daily-20260903T000536Z-m004_v1"
+      },
+      {
+        "content_hash": "422bd6dd07fe7207",
+        "id": "daily-20260903T000536Z-m006_v1"
+      },
+      {
+        "content_hash": "b37226c24c5cf619",
+        "id": "daily-20260904T120149Z-m002_v1"
+      },
+      {
+        "content_hash": "c6df9fe4064b86e5",
+        "id": "daily-20260904T120149Z-m008-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "24106c09f49c122f",
+        "id": "daily-20260904T120149Z-m013-t24-2094f991323b_v1"
+      },
+      {
+        "content_hash": "cea62a5429c1bba8",
+        "id": "daily-20260904T120149Z-m016-t2-8ffbcd71b4b3_v1"
+      },
+      {
+        "content_hash": "38fd6dd3241c68ac",
+        "id": "daily-20260904T120149Z-m016-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "ed1a0f2720a9dfd0",
+        "id": "daily-20260904T120149Z-m017-t2-6040737d450d_v1"
+      },
+      {
+        "content_hash": "e28dbbe8a7f268db",
+        "id": "daily-20260904T120149Z-m019-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "1a45c09c999643e6",
+        "id": "daily-20260904T120149Z-m020-t2-f13c3baaa177_v1"
+      },
+      {
+        "content_hash": "c1d8445ddd8056a3",
+        "id": "daily-20260904T120149Z-m020-t24-2094f991323b_v1"
+      },
+      {
+        "content_hash": "370dd5c51ee1ac76",
+        "id": "daily-20260904T120149Z-m020-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "70407365a8a35795",
+        "id": "daily-20260904T120149Z-m021_v1"
+      },
+      {
+        "content_hash": "eaea3551ed381fa3",
+        "id": "daily-20260906T000458Z-m001-t2-c3b094b60ad4_v1"
+      },
+      {
+        "content_hash": "472f1966ea9f1e75",
+        "id": "daily-20260906T000458Z-m001_v1"
+      },
+      {
+        "content_hash": "07e5b6cc566b38ac",
+        "id": "daily-20260906T000458Z-m007-t2-3f045d6c0a61_v1"
+      },
+      {
+        "content_hash": "354f69ddb7f90786",
+        "id": "daily-20260906T000458Z-m008-t24-139ac12f8fe2_v1"
+      },
+      {
+        "content_hash": "12f000649778b3e7",
+        "id": "daily-20260906T000458Z-m008-t24-bee46c335bed_v1"
+      },
+      {
+        "content_hash": "4c23e5c3bee23bbd",
+        "id": "daily-20260906T000458Z-m008_v1"
+      },
+      {
+        "content_hash": "e0f11b25d9e27c1f",
+        "id": "daily-20260906T000458Z-m010_v1"
+      },
+      {
+        "content_hash": "f6ee6e1b00182975",
+        "id": "daily-20260906T000458Z-m013_v1"
+      },
+      {
+        "content_hash": "e1d9f033998a3594",
+        "id": "daily-20260906T000458Z-m014-t2-13b8a29f765e_v1"
+      },
+      {
+        "content_hash": "a0aacf64ad51c95d",
+        "id": "daily-20260906T000458Z-m016_v1"
+      },
+      {
+        "content_hash": "91e043b1c0ec1ac9",
+        "id": "daily-20260907T000302Z-m003_v1"
+      },
+      {
+        "content_hash": "0dfeb0313770f4c0",
+        "id": "daily-20260907T000302Z-m006_v1"
+      },
+      {
+        "content_hash": "3c4c9aad8fd13d31",
+        "id": "daily-20260908T000601Z-m002_v1"
+      },
+      {
+        "content_hash": "5b4d07f131856230",
+        "id": "daily-20260909T000505Z-m002-t2-02a09879e4b1_v1"
+      },
+      {
+        "content_hash": "095938638ed36359",
+        "id": "daily-20260911T000548Z-m002-t24-0b33a73f69c8_v1"
+      },
+      {
+        "content_hash": "e027fe59ac49201f",
+        "id": "daily-20260911T000548Z-m008-t24-0b33a73f69c8_v1"
+      },
+      {
+        "content_hash": "2bafdfe1ae60d274",
+        "id": "daily-20260911T000548Z-m010-t24-0b33a73f69c8_v1"
+      },
+      {
+        "content_hash": "db606495f88a6bee",
+        "id": "daily-20260911T000548Z-m011_v1"
+      },
+      {
+        "content_hash": "17e1a61d8af3d2dd",
+        "id": "daily-20260911T000548Z-m012-t24-0b33a73f69c8_v1"
+      },
+      {
+        "content_hash": "8dabbef641832ce5",
+        "id": "daily-20260911T000548Z-m023-t24-0b33a73f69c8_v1"
+      },
+      {
+        "content_hash": "c9404325d8652dba",
+        "id": "daily-20260911T000548Z-m023_v1"
+      },
+      {
+        "content_hash": "77ab9acf0827420e",
+        "id": "daily-20260911T000548Z-m024-t24-0b33a73f69c8_v1"
+      },
+      {
+        "content_hash": "f04b1476170db04c",
+        "id": "daily-20260911T000548Z-m024_v1"
+      },
+      {
+        "content_hash": "d82592f604f52630",
+        "id": "daily-20260912T120522Z-m002-t24-9f07e162b3dd_v1"
+      },
+      {
+        "content_hash": "b02abd5c3009d9dd",
+        "id": "daily-20260912T120522Z-m003_v1"
+      },
+      {
+        "content_hash": "6d4753d205c7d6ab",
+        "id": "daily-20260912T120522Z-m005-t24-9f07e162b3dd_v1"
+      },
+      {
+        "content_hash": "7c64b2979a5993a7",
+        "id": "daily-20260912T120522Z-m005_v1"
+      },
+      {
+        "content_hash": "4d3d971338537e29",
+        "id": "daily-20260912T120522Z-m006-t24-9f07e162b3dd_v1"
+      },
+      {
+        "content_hash": "723571eac4fb64e8",
+        "id": "daily-20260912T120522Z-m006_v1"
+      },
+      {
+        "content_hash": "69e8e401fab9ce34",
+        "id": "daily-20260912T120522Z-m009-t24-93c4cf19488c_v1"
+      },
+      {
+        "content_hash": "c5bad241b8089cb9",
+        "id": "daily-20260912T120522Z-m012_v1"
+      },
+      {
+        "content_hash": "9e803573ac987cbe",
+        "id": "daily-20260912T120522Z-m013_v1"
+      },
+      {
+        "content_hash": "923ac186a06676eb",
+        "id": "daily-20260913T120153Z-m001_v1"
+      },
+      {
+        "content_hash": "d08bd525350748f9",
+        "id": "edge-sized-v2:20260830T000603Z:3688206_v1"
+      },
+      {
+        "content_hash": "ff34e7be37656945",
+        "id": "edge-sized-v2:20260903T000536Z:3772660_v1"
+      },
+      {
+        "content_hash": "99f58422fd221493",
+        "id": "edge-sized-v2:20260903T000536Z:3772744_v1"
+      },
+      {
+        "content_hash": "3bb0ce59911ee91b",
+        "id": "edge-sized-v2:20260908T000601Z:3977532_v1"
+      },
+      {
+        "content_hash": "10a5cfede176c9d6",
+        "id": "edge-sized-v2:20260908T000601Z:3977536_v1"
+      },
+      {
+        "content_hash": "799ec5d5399308e2",
+        "id": "edge-sized-v2:20260911T000548Z:3989338_v1"
+      },
+      {
+        "content_hash": "a4bd4758adad1c89",
+        "id": "edge-sized-v2:20260912T120522Z:4016659_v1"
+      }
+    ],
+    "review_provenance": "data/research-bench/review",
+    "silver_count": 107,
+    "silver_items": [
+      {
+        "content_hash": "620ce1480a43ba6a",
+        "id": "daily-20260826T000342Z-m014-t24-5af848764a68_v1"
+      },
+      {
+        "content_hash": "2abf20a6f3adad96",
+        "id": "daily-20260828T000518Z-m002_v1"
+      },
+      {
+        "content_hash": "4d8458e35a88db04",
+        "id": "daily-20260828T000518Z-m004_v1"
+      },
+      {
+        "content_hash": "0ab6ffd353221db5",
+        "id": "daily-20260828T000518Z-m007_v1"
+      },
+      {
+        "content_hash": "dcc8e3e4f1eb73e5",
+        "id": "daily-20260828T000518Z-m012_v1"
+      },
+      {
+        "content_hash": "e8c743554312020a",
+        "id": "daily-20260828T000518Z-m025_v1"
+      },
+      {
+        "content_hash": "c4d66dfa5f458a6a",
+        "id": "daily-20260828T000518Z-m027_v1"
+      },
+      {
+        "content_hash": "3a7c56589a903999",
+        "id": "daily-20260828T144244Z-m004-t2-58099a98ce36_v1"
+      },
+      {
+        "content_hash": "590cd81c58cc9166",
+        "id": "daily-20260828T144244Z-m018-t2-9aabbd339761_v1"
+      },
+      {
+        "content_hash": "a9d5c74ef533e1ec",
+        "id": "daily-20260828T144244Z-m020-t24-47ae7827b44b_v1"
+      },
+      {
+        "content_hash": "0ee3346bc73d28d9",
+        "id": "daily-20260828T144244Z-m023-t2-70c17cff950a_v1"
+      },
+      {
+        "content_hash": "a1bc257489a79b82",
+        "id": "daily-20260828T144244Z-m024-t2-d1478d225e9c_v1"
+      },
+      {
+        "content_hash": "b8e46d16fda1f200",
+        "id": "daily-20260828T144244Z-m025-t2-0a3615400f4c_v1"
+      },
+      {
+        "content_hash": "c61cd00e9c124889",
+        "id": "daily-20260828T144244Z-m027-t2-e65d5ca1195a_v1"
+      },
+      {
+        "content_hash": "6caa36ae6bd97a07",
+        "id": "daily-20260829T000519Z-m002-t2-b8953db5bfaa_v1"
+      },
+      {
+        "content_hash": "049298f1912851d8",
+        "id": "daily-20260829T000519Z-m003-t2-48983b555d37_v1"
+      },
+      {
+        "content_hash": "8ac1b10a26cec8cf",
+        "id": "daily-20260829T000519Z-m004-t2-c300c33e13a5_v1"
+      },
+      {
+        "content_hash": "ece3b75b51fdbc4b",
+        "id": "daily-20260829T000519Z-m007-t2-d516a52ebc00_v1"
+      },
+      {
+        "content_hash": "3e1e91886eeee7ca",
+        "id": "daily-20260829T000519Z-m008-t2-d51f45983779_v1"
+      },
+      {
+        "content_hash": "17199b34a4b0b623",
+        "id": "daily-20260829T000519Z-m009-t24-b2673dd53c48_v1"
+      },
+      {
+        "content_hash": "54678e0a9d84995a",
+        "id": "daily-20260830T000603Z-m004_v1"
+      },
+      {
+        "content_hash": "2f447eabd6c8fa44",
+        "id": "daily-20260902T000527Z-m002-t2-59600806f2a9_v1"
+      },
+      {
+        "content_hash": "008cbb3a1c5ee63c",
+        "id": "daily-20260902T000527Z-m002_v1"
+      },
+      {
+        "content_hash": "494fa796bc0d7c2c",
+        "id": "daily-20260903T000536Z-m001-t2-2357b079d7d3_v1"
+      },
+      {
+        "content_hash": "4174bfa1f530a8d5",
+        "id": "daily-20260903T000536Z-m001_v1"
+      },
+      {
+        "content_hash": "afeb03c4facd2f93",
+        "id": "daily-20260903T000536Z-m003-t2-10525ca343e0_v1"
+      },
+      {
+        "content_hash": "cb43a39901560ef8",
+        "id": "daily-20260903T000536Z-m003_v1"
+      },
+      {
+        "content_hash": "5278b23f415ef6ff",
+        "id": "daily-20260903T000536Z-m004-t2-f98b09445a26_v1"
+      },
+      {
+        "content_hash": "48e4ac3b92c39c78",
+        "id": "daily-20260903T000536Z-m005-t2-665b30918e5e_v1"
+      },
+      {
+        "content_hash": "7904473bdaca971f",
+        "id": "daily-20260903T000536Z-m005_v1"
+      },
+      {
+        "content_hash": "8680f6ded6cfee11",
+        "id": "daily-20260903T000536Z-m006-t2-acf57bccade4_v1"
+      },
+      {
+        "content_hash": "a1b83cc601252255",
+        "id": "daily-20260903T123017Z-m001-t2-7bce00dde353_v1"
+      },
+      {
+        "content_hash": "db3d8edd17d1d0f8",
+        "id": "daily-20260903T123017Z-m001_v1"
+      },
+      {
+        "content_hash": "94d85cb460cf770c",
+        "id": "daily-20260904T120149Z-m001-t2-4af5b154a509_v1"
+      },
+      {
+        "content_hash": "335aeaa198071e44",
+        "id": "daily-20260904T120149Z-m002-t2-e78a5b32a121_v1"
+      },
+      {
+        "content_hash": "093b1c128426f8af",
+        "id": "daily-20260904T120149Z-m002-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "3b3485e8cfbc6ef8",
+        "id": "daily-20260904T120149Z-m003-t2-f1953fc71cd9_v1"
+      },
+      {
+        "content_hash": "4485a2cc089426d4",
+        "id": "daily-20260904T120149Z-m003-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "fe52926393e31e55",
+        "id": "daily-20260904T120149Z-m004-t2-55d6c87559d3_v1"
+      },
+      {
+        "content_hash": "899e08ae9f98bd32",
+        "id": "daily-20260904T120149Z-m005-t2-c1a1bde10386_v1"
+      },
+      {
+        "content_hash": "e0ef450ba02cdc72",
+        "id": "daily-20260904T120149Z-m005-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "39af58983cae6a71",
+        "id": "daily-20260904T120149Z-m007-t2-af5328863883_v1"
+      },
+      {
+        "content_hash": "c0641486e98fddd6",
+        "id": "daily-20260904T120149Z-m008-t2-1a5e186d9f65_v1"
+      },
+      {
+        "content_hash": "cb64cd9d2ff19fcc",
+        "id": "daily-20260904T120149Z-m009-t2-cbf226d3f654_v1"
+      },
+      {
+        "content_hash": "a5928822363dc3f2",
+        "id": "daily-20260904T120149Z-m010-t2-38bec6ee0017_v1"
+      },
+      {
+        "content_hash": "3f25a7f5e2499c12",
+        "id": "daily-20260904T120149Z-m010-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "b522ea9369a283fd",
+        "id": "daily-20260904T120149Z-m010_v1"
+      },
+      {
+        "content_hash": "da3edc9b06d8dbb1",
+        "id": "daily-20260904T120149Z-m013-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "c2b61b3920fb64c7",
+        "id": "daily-20260904T120149Z-m013_v1"
+      },
+      {
+        "content_hash": "41be68cb7cab275c",
+        "id": "daily-20260904T120149Z-m014-t2-54128774b001_v1"
+      },
+      {
+        "content_hash": "19c12a981e0b9ebb",
+        "id": "daily-20260904T120149Z-m014-t24-2094f991323b_v1"
+      },
+      {
+        "content_hash": "a06cde6854b17825",
+        "id": "daily-20260904T120149Z-m014-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "4eabd5f13cc42087",
+        "id": "daily-20260904T120149Z-m014_v1"
+      },
+      {
+        "content_hash": "9772e0b7d69c502e",
+        "id": "daily-20260904T120149Z-m015-t2-1e485646825d_v1"
+      },
+      {
+        "content_hash": "3d00cdd0434c5788",
+        "id": "daily-20260904T120149Z-m015-t24-2094f991323b_v1"
+      },
+      {
+        "content_hash": "1de004b67d225000",
+        "id": "daily-20260904T120149Z-m015-t24-5e7b95136b14_v1"
+      },
+      {
+        "content_hash": "ac8fdfc3fbf17064",
+        "id": "daily-20260904T120149Z-m015_v1"
+      },
+      {
+        "content_hash": "2019747d3e3236c0",
+        "id": "daily-20260904T120149Z-m016-t24-2094f991323b_v1"
+      },
+      {
+        "content_hash": "92202bb2cdeba7e9",
+        "id": "daily-20260904T120149Z-m017-t24-2094f991323b_v1"
+      },
+      {
+        "content_hash": "611374a7f75a5100",
+        "id": "daily-20260904T120149Z-m019-t24-2094f991323b_v1"
+      },
+      {
+        "content_hash": "f8300009dd4a56cc",
+        "id": "daily-20260906T000458Z-m006-t24-139ac12f8fe2_v1"
+      },
+      {
+        "content_hash": "e94eee6503883629",
+        "id": "daily-20260906T000458Z-m006_v1"
+      },
+      {
+        "content_hash": "8ee724ec9ef842c3",
+        "id": "daily-20260906T000458Z-m007-t24-139ac12f8fe2_v1"
+      },
+      {
+        "content_hash": "0653c6106f629569",
+        "id": "daily-20260906T000458Z-m007-t24-bee46c335bed_v1"
+      },
+      {
+        "content_hash": "8fb36348de470edc",
+        "id": "daily-20260906T000458Z-m007_v1"
+      },
+      {
+        "content_hash": "17f4d67ffa4d050c",
+        "id": "daily-20260906T000458Z-m009-t2-ff65a85863ab_v1"
+      },
+      {
+        "content_hash": "6d377dfe37824b05",
+        "id": "daily-20260906T000458Z-m009-t24-139ac12f8fe2_v1"
+      },
+      {
+        "content_hash": "cdcf56f57dd63e68",
+        "id": "daily-20260906T000458Z-m009-t24-bee46c335bed_v1"
+      },
+      {
+        "content_hash": "41548dd636a10cd4",
+        "id": "daily-20260906T000458Z-m009_v1"
+      },
+      {
+        "content_hash": "2b561cae82031a08",
+        "id": "daily-20260906T000458Z-m011-t24-bee46c335bed_v1"
+      },
+      {
+        "content_hash": "ad47aa03b97e5d92",
+        "id": "daily-20260906T000458Z-m019-t2-f0932ac7f3b2_v1"
+      },
+      {
+        "content_hash": "bdc84e88477f3f7e",
+        "id": "daily-20260907T000302Z-m003-t2-7e26430dc64e_v1"
+      },
+      {
+        "content_hash": "817b12a1cf663e97",
+        "id": "daily-20260907T000302Z-m004-t2-33458320543a_v1"
+      },
+      {
+        "content_hash": "a5cb2e42061a14eb",
+        "id": "daily-20260907T000302Z-m004_v1"
+      },
+      {
+        "content_hash": "ce8738cd7e4a1e07",
+        "id": "daily-20260907T000302Z-m006-t2-896bec765869_v1"
+      },
+      {
+        "content_hash": "dacfc1271e5264d9",
+        "id": "daily-20260908T000601Z-m001-t2-0ddbd1b2c5cd_v1"
+      },
+      {
+        "content_hash": "4403fbb1c00807ea",
+        "id": "daily-20260908T000601Z-m001_v1"
+      },
+      {
+        "content_hash": "f4f133ebe72028e0",
+        "id": "daily-20260908T000601Z-m003_v1"
+      },
+      {
+        "content_hash": "784909fe06697b47",
+        "id": "daily-20260908T000601Z-m004-t2-902f3b1bf5c6_v1"
+      },
+      {
+        "content_hash": "c3fe4ed8dde3743c",
+        "id": "daily-20260908T000601Z-m005-t2-5565ddb5c37a_v1"
+      },
+      {
+        "content_hash": "1fbff7f5d3c4b7e4",
+        "id": "daily-20260908T000601Z-m005_v1"
+      },
+      {
+        "content_hash": "074375436725d6e9",
+        "id": "daily-20260908T000601Z-m006-t2-ab072a9818eb_v1"
+      },
+      {
+        "content_hash": "d9aaec85233d9bff",
+        "id": "daily-20260908T000601Z-m006_v1"
+      },
+      {
+        "content_hash": "67a94210f1a88eda",
+        "id": "daily-20260909T000505Z-m002_v1"
+      },
+      {
+        "content_hash": "ab3fbd5ab8771e1b",
+        "id": "daily-20260909T000505Z-m003-t2-4c7f8985806b_v1"
+      },
+      {
+        "content_hash": "e1ead471cfedb10c",
+        "id": "daily-20260909T000505Z-m003_v1"
+      },
+      {
+        "content_hash": "0a3d690c17f43c97",
+        "id": "daily-20260909T000505Z-m004-t2-384c90657d36_v1"
+      },
+      {
+        "content_hash": "772f534af670ed72",
+        "id": "daily-20260909T000505Z-m004_v1"
+      },
+      {
+        "content_hash": "a315cd3c90da33f3",
+        "id": "daily-20260909T000505Z-m005-t2-a29cfc887790_v1"
+      },
+      {
+        "content_hash": "fe94011635c99015",
+        "id": "daily-20260910T000336Z-m001_v1"
+      },
+      {
+        "content_hash": "196a29c215699a65",
+        "id": "daily-20260910T000336Z-m002_v1"
+      },
+      {
+        "content_hash": "1df4a4037f0a2885",
+        "id": "daily-20260910T000336Z-m004-t2-31c7d0e3f1fa_v1"
+      },
+      {
+        "content_hash": "668aadcdf876ff40",
+        "id": "daily-20260910T000336Z-m004_v1"
+      },
+      {
+        "content_hash": "894ab84a365644b8",
+        "id": "daily-20260911T000548Z-m002-t2-e530c55d477d_v1"
+      },
+      {
+        "content_hash": "cf6fb833673992c5",
+        "id": "daily-20260911T000548Z-m003-t2-e29b586dfae6_v1"
+      },
+      {
+        "content_hash": "16c2d5128390ada6",
+        "id": "daily-20260911T000548Z-m004-t2-a03f98809df7_v1"
+      },
+      {
+        "content_hash": "61a4b4f1f38b7344",
+        "id": "daily-20260911T000548Z-m005-t2-bb13da12cb36_v1"
+      },
+      {
+        "content_hash": "8c71bf453645c350",
+        "id": "daily-20260911T000548Z-m005-t24-0b33a73f69c8_v1"
+      },
+      {
+        "content_hash": "7e780c96a2ea7658",
+        "id": "daily-20260911T000548Z-m005_v1"
+      },
+      {
+        "content_hash": "f0ee0697e9691d4c",
+        "id": "daily-20260911T000548Z-m009-t2-9829e043cfcf_v1"
+      },
+      {
+        "content_hash": "4b31797047d9baff",
+        "id": "daily-20260911T000548Z-m013-t2-af935878a2de_v1"
+      },
+      {
+        "content_hash": "acfaf434be8e769e",
+        "id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf_v1"
+      },
+      {
+        "content_hash": "e01b8f661c67f599",
+        "id": "daily-20260911T000548Z-m015-t2-6a135791e190_v1"
+      },
+      {
+        "content_hash": "d2b3209abe186006",
+        "id": "daily-20260911T000548Z-m017-t2-002cc000816b_v1"
+      },
+      {
+        "content_hash": "6d0ff891422a3997",
+        "id": "daily-20260911T000548Z-m022-t2-50cd638aaefe_v1"
+      },
+      {
+        "content_hash": "991ec2e3acaf41fb",
+        "id": "daily-20260912T120522Z-m001-t2-44c8e2a5691d_v1"
+      },
+      {
+        "content_hash": "e0e3d1db259ed491",
+        "id": "daily-20260912T120522Z-m005-t2-e854404b3b70_v1"
+      }
+    ],
+    "silver_provenance": "data/research-bench/silver"
+  },
+  "resolved_sample_count": 482,
+  "skipped_inactive_experiments": [],
+  "strategy_keys": [
+    "football_1x2_bounded_loss"
+  ],
+  "strategy_performance": [
+    {
+      "executed_samples": 0,
+      "hit_rate": 0.0,
+      "hits": 0,
+      "samples": 0,
+      "strategy_key": "football_1x2_coverage",
+      "total_cost": 0.0,
+      "total_pnl": 0.0,
+      "version": "1.0.0"
+    },
+    {
+      "executed_samples": 0,
+      "hit_rate": 0.0,
+      "hits": 0,
+      "samples": 0,
+      "strategy_key": "football_1x2_bounded_loss",
+      "total_cost": 0.0,
+      "total_pnl": 0.0,
+      "version": "1.0.0"
+    },
+    {
+      "executed_samples": 0,
+      "hit_rate": 0.0,
+      "hits": 0,
+      "samples": 0,
+      "strategy_key": "football_1x2_bounded_loss",
+      "total_cost": 0.0,
+      "total_pnl": 0.0,
+      "version": "1.1.0"
+    },
+    {
+      "executed_samples": 0,
+      "hit_rate": 0.593361,
+      "hits": 286,
+      "league_breakdown": {
+        "bra": 28,
+        "bun": 50,
+        "epl": 64,
+        "fl1": 57,
+        "kor": 4,
+        "lal": 85,
+        "mex": 19,
+        "mls": 34,
+        "sea": 63,
+        "ucl": 35,
+        "uel": 43
+      },
+      "lifecycle": "live",
+      "samples": 482,
+      "strategy_key": "football_1x2_bounded_loss",
+      "total_cost": 0.0,
+      "total_pnl": 0.0,
+      "version": "1.1.1"
+    },
+    {
+      "executed_samples": 0,
+      "hit_rate": 0.63964,
+      "hits": 71,
+      "league_breakdown": {
+        "bun": 10,
+        "epl": 16,
+        "fl1": 12,
+        "lal": 32,
+        "sea": 13,
+        "uel": 28
+      },
+      "lifecycle": "retired",
+      "samples": 111,
+      "strategy_key": "football_1x2_bounded_loss",
+      "total_cost": 0,
+      "total_pnl": 0,
+      "version": "1.2.0"
+    },
+    {
+      "executed_samples": 0,
+      "hit_rate": 0.697674,
+      "hits": 30,
+      "league_breakdown": {
+        "bun": 10,
+        "epl": 4,
+        "fl1": 9,
+        "lal": 8,
+        "sea": 12
+      },
+      "lifecycle": "shadow",
+      "samples": 43,
+      "strategy_key": "football_1x2_bounded_loss",
+      "total_cost": 0,
+      "total_pnl": 0,
+      "version": "1.3.0"
+    }
+  ],
+  "validated_lessons": {
+    "available": true,
+    "lessons": [
+      {
+        "actionability": null,
+        "confidence": {
+          "ci_95": null,
+          "effect_estimate": null,
+          "min_effect": 0.01,
+          "n": 24198,
+          "p_value": null,
+          "posterior_probability_effect_gt_min": null,
+          "q_value": null
+        },
+        "hypothesis_fingerprint": "sha256:90b316a9c546f8b01c0a39b3568bd0453cda05ad6c95895007ceba9ccf79f6af",
+        "lesson_id": "L005",
+        "lesson_type": "process_invariant",
+        "negative_interventions": [],
+        "role": "proposal_evidence_eligibility_only",
+        "statement": "football warehouse final_score \u89c2\u6d4b\u6ee1\u8db3 PIT provenance \u5951\u7ea6\uff08observed_at <= fetched_at\uff09",
+        "valid_until": "2027-09-13T13:03:27.959007+00:00",
+        "validation_ref": {
+          "completed_at": "2026-09-13T13:03:27.959007+00:00",
+          "gate": "SUPPORTED",
+          "validation_hash": "sha256:8f72bb79e80d0f0c55148072a99515b81f086033ca35b06a08b6938e46b7ea50",
+          "validation_id": "V001"
+        },
+        "windows": {
+          "holdout": null,
+          "validation": null
+        }
+      }
+    ],
+    "provenance": "data/lesson-registry"
+  }
+}

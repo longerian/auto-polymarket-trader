@@ -1,0 +1,472 @@
+POLYMARKET T-24 RESEARCH DELEGATION (v2 market-blind contract, issue #110)
+{
+  "authority_boundary": "specialist has zero trading/config/scheduler authority",
+  "candidate": {
+    "away_team": "Brighton & Hove Albion FC",
+    "competition": "epl",
+    "home_team": "Sunderland AFC",
+    "kickoff_utc": "2026-10-10T14:00:00+00:00",
+    "market_id": "5009033",
+    "question": "Sunderland AFC vs. Brighton & Hove Albion FC",
+    "rules": "This event is for the upcoming Premier League game, scheduled for Saturday, October 10, 2026 between Sunderland AFC and Brighton & Hove Albion FC. In the upcoming game, scheduled for October 10, 2026\nIf Sunderland AFC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 10, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 10, 2026\nIf Brighton & Hove Albion FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable."
+  },
+  "created_at": "2026-10-10T13:30:19.016516+00:00",
+  "deadline_epoch": 1791640740.0,
+  "feature_snapshot": {
+    "away": {
+      "elo": {
+        "observed_at": "2026-09-13T03:24:18.411642+00:00",
+        "provider": "computed-elo",
+        "reason": null,
+        "source_breakpoints": [],
+        "value": 1581.87
+      },
+      "recent_form": {
+        "draws": 1,
+        "goals_against": 12,
+        "goals_for": 23,
+        "losses": 4,
+        "matches": [
+          {
+            "fixture_id": "fx-eng-1-2026-27-brighton-vs-arsenal-league",
+            "goals_against": 0,
+            "goals_for": 3,
+            "kickoff_at": "2026-09-19T14:00:00+00:00",
+            "observed_at": "2026-09-19T16:00:00+00:00",
+            "result": "W"
+          },
+          {
+            "fixture_id": "fx-eng-1-2026-27-coventry-vs-brighton-league",
+            "goals_against": 0,
+            "goals_for": 5,
+            "kickoff_at": "2026-09-13T13:00:00+00:00",
+            "observed_at": "2026-09-13T15:00:00+00:00",
+            "result": "W"
+          },
+          {
+            "fixture_id": "fx-eng-1-2026-27-brighton-vs-leeds-league",
+            "goals_against": 1,
+            "goals_for": 1,
+            "kickoff_at": "2026-09-05T14:00:00+00:00",
+            "observed_at": "2026-09-05T16:00:00+00:00",
+            "result": "D"
+          },
+          {
+            "fixture_id": "fx-eng-1-2026-27-chelsea-vs-brighton-league",
+            "goals_against": 4,
+            "goals_for": 3,
+            "kickoff_at": "2026-08-30T13:00:00+00:00",
+            "observed_at": "2026-08-30T15:00:00+00:00",
+            "result": "L"
+          },
+          {
+            "fixture_id": "fx-eng-1-2026-27-brighton-vs-aston-villa-league",
+            "goals_against": 0,
+            "goals_for": 4,
+            "kickoff_at": "2026-08-23T13:00:00+00:00",
+            "observed_at": "2026-08-23T15:00:00+00:00",
+            "result": "W"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-brighton-vs-man-united-league",
+            "goals_against": 3,
+            "goals_for": 0,
+            "kickoff_at": "2026-05-24T15:00:00+00:00",
+            "observed_at": "2026-05-24T17:00:00+00:00",
+            "result": "L"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-leeds-vs-brighton-league",
+            "goals_against": 1,
+            "goals_for": 0,
+            "kickoff_at": "2026-05-17T14:00:00+00:00",
+            "observed_at": "2026-05-17T16:00:00+00:00",
+            "result": "L"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-brighton-vs-wolves-league",
+            "goals_against": 0,
+            "goals_for": 3,
+            "kickoff_at": "2026-05-09T14:00:00+00:00",
+            "observed_at": "2026-05-09T16:00:00+00:00",
+            "result": "W"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-newcastle-vs-brighton-league",
+            "goals_against": 3,
+            "goals_for": 1,
+            "kickoff_at": "2026-05-02T14:00:00+00:00",
+            "observed_at": "2026-05-02T16:00:00+00:00",
+            "result": "L"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-brighton-vs-chelsea-league",
+            "goals_against": 0,
+            "goals_for": 3,
+            "kickoff_at": "2026-04-21T19:00:00+00:00",
+            "observed_at": "2026-04-21T21:00:00+00:00",
+            "result": "W"
+          }
+        ],
+        "reason": null,
+        "window": 10,
+        "wins": 5
+      },
+      "team_id": "brighton"
+    },
+    "decision_at": "2026-10-10T13:30:18.771640+00:00",
+    "fixture_id": "fx-eng-1-2026-27-sunderland-vs-brighton-league",
+    "home": {
+      "elo": {
+        "observed_at": "2026-09-13T03:24:18.411642+00:00",
+        "provider": "computed-elo",
+        "reason": null,
+        "source_breakpoints": [],
+        "value": 1529.8
+      },
+      "recent_form": {
+        "draws": 3,
+        "goals_against": 18,
+        "goals_for": 12,
+        "losses": 4,
+        "matches": [
+          {
+            "fixture_id": "fx-eng-1-2026-27-man-city-vs-sunderland-league",
+            "goals_against": 5,
+            "goals_for": 3,
+            "kickoff_at": "2026-09-20T13:00:00+00:00",
+            "observed_at": "2026-09-20T15:00:00+00:00",
+            "result": "L"
+          },
+          {
+            "fixture_id": "fx-eng-1-2026-27-sunderland-vs-arsenal-league",
+            "goals_against": 2,
+            "goals_for": 0,
+            "kickoff_at": "2026-09-12T19:00:00+00:00",
+            "observed_at": "2026-09-12T21:00:00+00:00",
+            "result": "L"
+          },
+          {
+            "fixture_id": "fx-eng-1-2026-27-brentford-vs-sunderland-league",
+            "goals_against": 1,
+            "goals_for": 1,
+            "kickoff_at": "2026-09-05T14:00:00+00:00",
+            "observed_at": "2026-09-05T16:00:00+00:00",
+            "result": "D"
+          },
+          {
+            "fixture_id": "fx-eng-1-2026-27-sunderland-vs-fulham-league",
+            "goals_against": 0,
+            "goals_for": 1,
+            "kickoff_at": "2026-08-30T13:00:00+00:00",
+            "observed_at": "2026-08-30T15:00:00+00:00",
+            "result": "W"
+          },
+          {
+            "fixture_id": "fx-eng-1-2026-27-ipswich-vs-sunderland-league",
+            "goals_against": 2,
+            "goals_for": 1,
+            "kickoff_at": "2026-08-22T14:00:00+00:00",
+            "observed_at": "2026-08-22T16:00:00+00:00",
+            "result": "L"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-sunderland-vs-chelsea-league",
+            "goals_against": 1,
+            "goals_for": 2,
+            "kickoff_at": "2026-05-24T15:00:00+00:00",
+            "observed_at": "2026-05-24T17:00:00+00:00",
+            "result": "W"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-everton-vs-sunderland-league",
+            "goals_against": 1,
+            "goals_for": 3,
+            "kickoff_at": "2026-05-17T14:00:00+00:00",
+            "observed_at": "2026-05-17T16:00:00+00:00",
+            "result": "W"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-sunderland-vs-man-united-league",
+            "goals_against": 0,
+            "goals_for": 0,
+            "kickoff_at": "2026-05-09T14:00:00+00:00",
+            "observed_at": "2026-05-09T16:00:00+00:00",
+            "result": "D"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-wolves-vs-sunderland-league",
+            "goals_against": 1,
+            "goals_for": 1,
+            "kickoff_at": "2026-05-02T14:00:00+00:00",
+            "observed_at": "2026-05-02T16:00:00+00:00",
+            "result": "D"
+          },
+          {
+            "fixture_id": "fx-eng-1-2025-26-sunderland-vs-nott-m-forest-league",
+            "goals_against": 5,
+            "goals_for": 0,
+            "kickoff_at": "2026-04-24T19:00:00+00:00",
+            "observed_at": "2026-04-24T21:00:00+00:00",
+            "result": "L"
+          }
+        ],
+        "reason": null,
+        "window": 10,
+        "wins": 3
+      },
+      "team_id": "sunderland"
+    },
+    "injuries": {
+      "away_count": null,
+      "home_count": null,
+      "observed_at": null,
+      "reason": "no_injuries_observation_visible_at_decision_at",
+      "unattributed_count": null
+    },
+    "kickoff_at": "2026-10-10T14:00:00+00:00",
+    "lineups": {
+      "away_published": null,
+      "home_published": null,
+      "observed_at": null,
+      "reason": "no_lineups_observation_visible_at_decision_at"
+    },
+    "payload_hash": "sha256:fab79998a3338210510984159976e3ccbfaa56ec08c898531a33a8dda4532da8",
+    "schema_version": 1
+  },
+  "feature_snapshot_note": "FootballFeatureSnapshotV1 (point-in-time, decision_at cutoff). Fields may be null with a machine-readable 'reason' \u2014 data was missing/not collected at decision time. Report missing data honestly as null; NEVER invent, infer, or zero-fill a value.",
+  "feature_snapshot_status": "ok",
+  "forbidden_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261009T000502Z/research/m010.json",
+  "input_refs": [
+    {
+      "decision_at": "2026-10-10T13:30:18.771640+00:00",
+      "fixture_id": "fx-eng-1-2026-27-sunderland-vs-brighton-league",
+      "payload_hash": "sha256:fab79998a3338210510984159976e3ccbfaa56ec08c898531a33a8dda4532da8",
+      "type": "football_feature_snapshot_v1"
+    }
+  ],
+  "market_blind_contract": true,
+  "market_blind_note": "the producer must NOT receive or infer any decision-time market price (q/bid/ask/leader); ranking is derived deterministically from forecast_probabilities by the validator, not by the model",
+  "output_constraints": {
+    "expected_market_id": "5009033"
+  },
+  "output_contract": "research JSON v2 per trader.research_v2.load_research_v2: forecast_probabilities{home,draw,away}, confidence, veto_reasons, limitations, evidence[], non-empty contrary_case, summary \u2014 NO market_consistency (market is not visible to the producer)",
+  "output_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261009T000502Z/research/.staging/m010.json",
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "v2 research assessment: v1 negative-result assets + probabilities.\n\nNo ``market_consistency``: the producer is market-blind (issue\n#110 \u00a72.2). Ranking is derived, never model-authored.",
+    "properties": {
+      "confidence": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "contrary_case": {
+        "minLength": 1,
+        "title": "Contrary Case",
+        "type": "string"
+      },
+      "evidence": {
+        "default": [],
+        "items": {
+          "properties": {
+            "claim": {
+              "minLength": 1,
+              "title": "Claim",
+              "type": "string"
+            },
+            "published_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+              "title": "Published At",
+              "x-runtime-constraints": {
+                "required": "non-null",
+                "timezone-aware": "required"
+              }
+            },
+            "reliability_note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reliability Note"
+            },
+            "source_name": {
+              "minLength": 1,
+              "title": "Source Name",
+              "type": "string"
+            },
+            "source_url": {
+              "minLength": 1,
+              "title": "Source Url",
+              "type": "string"
+            },
+            "supports": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "home",
+                    "draw",
+                    "away"
+                  ],
+                  "title": "Outcome",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "claim",
+            "source_url",
+            "source_name"
+          ],
+          "title": "Evidence",
+          "type": "object"
+        },
+        "minItems": 1,
+        "title": "Evidence",
+        "type": "array"
+      },
+      "forecast_probabilities": {
+        "additionalProperties": false,
+        "description": "Market-blind 1X2 distribution. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): home + draw + away == 1 within tolerance 0.001. Tied probabilities are VALID; ranking is derived deterministically with a stable tie-break (home > draw > away) and never gates sample acceptance. See x-runtime-constraints.",
+        "properties": {
+          "away": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Away"
+          },
+          "draw": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Draw"
+          },
+          "home": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Home"
+          }
+        },
+        "required": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "title": "ForecastProbabilities",
+        "type": "object",
+        "x-runtime-constraints": {
+          "sum": {
+            "constraint": "home + draw + away == 1",
+            "enforced_by": "ForecastProbabilities.require_sum_near_one",
+            "message_tag": "[x-runtime-constraints:sum]",
+            "tolerance": "0.001"
+          }
+        }
+      },
+      "limitations": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "market_id": {
+        "minLength": 1,
+        "title": "Market Id",
+        "type": "string"
+      },
+      "researched_at": {
+        "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+        "format": "date-time",
+        "title": "Researched At",
+        "type": "string",
+        "x-runtime-constraints": {
+          "required": "non-null",
+          "timezone-aware": "required"
+        }
+      },
+      "summary": {
+        "minLength": 1,
+        "title": "Summary",
+        "type": "string"
+      },
+      "veto_reasons": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Veto Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "market_id",
+      "researched_at",
+      "forecast_probabilities",
+      "confidence",
+      "contrary_case",
+      "summary"
+    ],
+    "type": "object"
+  },
+  "output_schema_hash": "sha256:cb0f9d3a3d4cf84eecec8de72399be3966204ba39f3010f252feb2270b311ba6",
+  "output_schema_id": "research-assessment",
+  "output_schema_version": 2,
+  "parent_run_id": "20261009T000502Z",
+  "phase": "T24",
+  "research_regime": "B",
+  "subject_id": "m010",
+  "task_id": "20261009T000502Z-t24-v2-m010",
+  "time_budget_seconds": 600,
+  "workflow_id": "wf-20261009T000502Z-cc4607ee025b"
+}

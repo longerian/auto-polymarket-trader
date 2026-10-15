@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "tool": "web_fetch",
+  "error": "Web fetch extraction failed: Readability, provider fallback, and basic HTML cleanup returned no content."
+}
