@@ -33,7 +33,6 @@
       "final_label": "CLEAR",
       "method": "actual-result+user-final",
       "authorized": "用户 Discord #evolve 2026-09-17 22:58 终审裁定（分歧类留用户终审口径）",
-      "result_evidence": "PSG 1-2 AS Monaco, 2026-09-04 Ligue 1 MD3 Parc des Princes (ESPN/AS Monaco官网)；研究支持 away（Monaco，medium），下半场 Nazinho 58' + Idumbo 72' 逆转命中",
       "note": "judge-a CLEAR 0.78 vs judge-b WATCH 0.60 分歧；judge-b 质疑点为 PSG xG 2.19 vs 0.52 的场面反差，但方向判断（away 不败/客胜价值）正确且兑现，用户终审裁 CLEAR"
     }
   }

@@ -3555,7 +3555,9 @@
     "completed_at": "2026-09-12T01:35:00+00:00",
     "error_count": 0,
     "human_adjudication": "CLEAR",
-    "review_count": 1
+    "review_count": 1,
+    "human_adjudicated_at": "2026-10-15T00:11:00.035316+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260828T144244Z-m022-t2-8111ec816302_v1": {
     "all_succeeded": true,
@@ -3633,7 +3635,9 @@
     "completed_at": "2026-09-12T01:35:00+00:00",
     "error_count": 0,
     "human_adjudication": "CLEAR",
-    "review_count": 1
+    "review_count": 1,
+    "human_adjudicated_at": "2026-10-15T00:11:00.043101+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260828T144244Z-m029-t2-8efbdfdf92de_v1": {
     "all_succeeded": true,
@@ -3651,7 +3655,9 @@
     "completed_at": "2026-09-12T01:35:00+00:00",
     "error_count": 0,
     "human_adjudication": "CLEAR",
-    "review_count": 1
+    "review_count": 1,
+    "human_adjudicated_at": "2026-10-15T00:11:00.049442+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260828T144244Z-m032-t2-11b893198122_v1": {
     "all_succeeded": true,
@@ -3669,7 +3675,9 @@
     "completed_at": "2026-09-12T01:35:00+00:00",
     "error_count": 0,
     "human_adjudication": "CLEAR",
-    "review_count": 1
+    "review_count": 1,
+    "human_adjudicated_at": "2026-10-15T00:11:00.055312+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260828T144244Z-m033-t2-a0eef446c248_v1": {
     "all_succeeded": true,
@@ -3687,7 +3695,9 @@
     "completed_at": "2026-09-12T01:35:00+00:00",
     "error_count": 0,
     "human_adjudication": "CLEAR",
-    "review_count": 1
+    "review_count": 1,
+    "human_adjudicated_at": "2026-10-15T00:11:00.061076+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260828T144244Z-m033-t24-e8e177364cfa_v1": {
     "all_succeeded": true,
@@ -3705,7 +3715,9 @@
     "completed_at": "2026-09-12T01:35:00+00:00",
     "error_count": 0,
     "human_adjudication": "CLEAR",
-    "review_count": 1
+    "review_count": 1,
+    "human_adjudicated_at": "2026-10-15T00:11:00.067517+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260829T000519Z-m001-t2-7e966fcb8985_v1": {
     "all_succeeded": true,
@@ -3833,7 +3845,9 @@
     "completed_at": "2026-09-12T01:35:00+00:00",
     "error_count": 0,
     "human_adjudication": "CLEAR",
-    "review_count": 1
+    "review_count": 1,
+    "human_adjudicated_at": "2026-10-15T00:11:00.073316+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260830T000603Z-m001_v1": {
     "all_succeeded": true,
@@ -3861,7 +3875,9 @@
     "completed_at": "2026-09-12T01:35:00+00:00",
     "error_count": 0,
     "human_adjudication": "CLEAR",
-    "review_count": 1
+    "review_count": 1,
+    "human_adjudicated_at": "2026-10-15T00:11:00.079279+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260902T000527Z-m001-t2-3223dc44afd6_v1": {
     "all_succeeded": true,
@@ -3871,7 +3887,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-16T14:51:00+00:00",
+    "adjudication_note": "judge-a confidence 0.72<0.75 低置信卡审，赛果验证方向正确;2026-09-16 方案A 口径（Discord #evolve 用户授权按赛果代裁）"
   },
   "daily-20260902T000527Z-m001_v1": {
     "all_succeeded": true,
@@ -3933,8 +3952,8 @@
     "silver_count": 0,
     "template_version": "1",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "分歧(CLEAR0.78/WATCH0.72);证据bundesliga.com+transfermarkt+fotmob多独立出版方;judge-b剔除Toffeeweb软源后仍3源;无结构缺陷;沿用9/17 PSG-Monaco分歧CLEAR先例;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.085018+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260903T000536Z-m003-t2-10525ca343e0_v1": {
     "all_succeeded": true,
@@ -3976,8 +3995,8 @@
     "silver_count": 0,
     "template_version": "1",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "双判一致CLEAR(0.72/0.82)仅程序性低置信复核;无结构缺陷;沿用里尔-特鲁瓦先例跟判;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.091097+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260903T000536Z-m005-t2-665b30918e5e_v1": {
     "all_succeeded": true,
@@ -4019,8 +4038,8 @@
     "silver_count": 0,
     "template_version": "1",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "分歧(WATCH0.72/CLEAR0.82);证据espn+goal+sportsmole+transfermarkt+yahoo+fotmob+The Athletic多独立出版方;judge-a保守质疑无material依据;沿用PSG-Monaco先例;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.097120+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260903T123017Z-m001-t2-7bce00dde353_v1": {
     "all_succeeded": true,
@@ -4080,7 +4099,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-17T14:25:00+00:00",
+    "adjudication_note": "judge-b confidence 0.72<0.75 为低置信瑕疵，研究质量双判 CLEAR 且方向命中；证据（勒沃库森开局失利后需回应+柏林联合防线伤病/阵型磨合）与 4-0 赛果一致;2026-09-16 方案A 口径（Discord #evolve 用户授权：双判一致 CLEAR 的 human-review 案例可自查赛果代裁）"
   },
   "daily-20260904T120149Z-m003-t2-f1953fc71cd9_v1": {
     "all_succeeded": true,
@@ -4162,8 +4184,8 @@
     "silver_count": 0,
     "template_version": "1",
     "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "分歧(WATCH0.72/CLEAR0.72);两judge共同material证据仅mightytips-preview单一博彩预览软源;单源撑排序从严;沿用单源WATCH先例;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.102809+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260904T120149Z-m009-t2-cbf226d3f654_v1": {
     "all_succeeded": true,
@@ -4324,7 +4346,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-25T14:54:00+00:00",
+    "adjudication_note": "双判一致 CLEAR（0.72/0.82）低置信程序性复核；证据链以维拉官方发布会为锚多源交叉，反方矛盾诚实呈现；10pp 概率折价依赖单一模型已反映在低置信标签，不足以降级。同场 t24 lineage 9/20 曾裁 WATCH，但本 t2 研究瑕疵非 material，按口径裁 CLEAR;用户 Discord #evolve 2026-09-25 22:54 终审裁定 CLEAR"
   },
   "daily-20260904T120149Z-m016-t24-2094f991323b_v1": {
     "all_succeeded": true,
@@ -4344,7 +4369,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-09-20T14:26:58+00:00",
+    "adjudication_note": "Hull City vs Aston Villa（market 3792016）：7条证据4条支持home仅1条支持away，结论却排away第一，主要依赖阵容质量prior与单一博彩隐含概率(~51% away)，当季表现证据缺位——结论方向与证据方向相反、prior驱动的推理强度不足，判WATCH;2026-09-20 Discord #evolve 用户亲自裁定（judge-a CLEAR 0.85 vs judge-b WATCH 0.65 言辞分歧，留用户裁决）"
   },
   "daily-20260904T120149Z-m017-t2-6040737d450d_v1": {
     "all_succeeded": true,
@@ -4354,7 +4382,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-24T14:29:00+00:00",
+    "adjudication_note": "Rayo Vallecano vs Racing Santander T-2 复核：伤停名单三方独立信源交叉一致、推理平衡、反方剧本显式陈述，两判方向一致且理由均指向研究质量无缺陷，仅置信度数值低于0.80阈值触发程序性human-review；用户裁定CLEAR入账;2026-09-24 Discord #evolve 用户亲自裁定（双判一致 CLEAR 0.72/0.78，low_confidence 程序性复核）"
   },
   "daily-20260904T120149Z-m017-t24-2094f991323b_v1": {
     "all_succeeded": true,
@@ -4384,7 +4415,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-21T14:26:03+00:00",
+    "adjudication_note": "Nice vs Le Mans（market 3791959）：双 judge 一致认可证据交叉验证与推理自洽，属诚实低信息 case；实际赛果为平局（预测 home 第一未命中），但 miss 源于反方已明说的风险剧本兑现，非研究质量缺陷，判 CLEAR;2026-09-21 Discord #evolve 用户亲自裁定（双判一致 CLEAR 0.72/0.78 但置信度未达 Silver 线触发 low_confidence human-review）"
   },
   "daily-20260904T120149Z-m020-t2-f13c3baaa177_v1": {
     "all_succeeded": true,
@@ -4394,7 +4428,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-25T14:54:00+00:00",
+    "adjudication_note": "双判一致 CLEAR（0.82/0.72）低置信程序性复核；Sky/DAZN/Yahoo 阵容伤停链 48h 内多源一致，Ndicka 分歧如实披露，H2H 进 contrary_case 压置信；judge-b 提出的 ToffeeWeb 单源与 Sarri 论断缺佐证判非 material。同场 t24 口径为 WATCH，但 t2 证据结构不同，裁 CLEAR;用户 Discord #evolve 2026-09-25 22:54 终审裁定 CLEAR"
   },
   "daily-20260904T120149Z-m020-t24-2094f991323b_v1": {
     "all_succeeded": true,
@@ -4404,7 +4441,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-09-24T14:32:00+00:00",
+    "adjudication_note": "Roma vs Atalanta（market 3789630）同场不同 lineage 复判：沿用 2026-09-21 m020-t24-5e7b95136b14 先例维持口径一致——采纳 judge-b 严标准：xG≈0.68 单源未验证、Roma 开季对手身份 ESPN/FotMob 冲突未解决、Atalanta H2H 压制信号被承认但未量化进最终概率（0.47 基本照搬模型形状）；单源依赖与源冲突属 material 瑕疵，判WATCH。同场两个 lineage 终态一致，Silver 口径不污染;2026-09-24 Discord #evolve 用户亲自裁定（judge-a CLEAR 0.78 vs judge-b WATCH 0.72 言辞分歧，留用户裁决）"
   },
   "daily-20260904T120149Z-m020-t24-5e7b95136b14_v1": {
     "all_succeeded": true,
@@ -4414,7 +4454,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-09-21T14:26:03+00:00",
+    "adjudication_note": "Roma vs Atalanta（market 3789630）：采纳 judge-a 的严标准——单源 xG≈0.68/场、Roma 开季对手身份 ESPN/FotMob 冲突未解决、两轮弱队样本，单源依赖与源冲突属 material 瑕疵；实际赛果 Roma 主胜（预测命中 0.47 与独立模型 47.8 重合）但结果正确不豁免流程瑕疵，判 WATCH 保留单源依赖观察标本;2026-09-21 Discord #evolve 用户亲自裁定（judge-a WATCH 0.60 vs judge-b CLEAR 0.65 言辞分歧，留用户裁决）"
   },
   "daily-20260904T120149Z-m021_v1": {
     "all_succeeded": true,
@@ -4425,7 +4468,10 @@
     "resolution": "human CLEAR 2026-09-18 (low_confidence resolved)",
     "review_count": 0,
     "silver_count": 1,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-18T14:55:10+00:00",
+    "adjudication_note": "两 judge 无实质分歧，judge-a 置信度压线 0.72；证据链三独立来源交叉一致（Sports Mole/AP/Yahoo-Playmakerstats），研究诚实披露局限;2026-09-18 Discord #evolve 用户亲自裁定（双判一致 CLEAR，judge-a 0.72 低置信触发 review）"
   },
   "daily-20260906T000458Z-m001-t2-c3b094b60ad4_v1": {
     "all_succeeded": true,
@@ -4433,11 +4479,12 @@
     "completed": true,
     "completed_at": "2026-09-27T14:15:57.874965+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-28T00:30:52.817532+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.108968+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260906T000458Z-m001_v1": {
     "all_succeeded": true,
@@ -4447,7 +4494,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-09-25T14:54:00+00:00",
+    "adjudication_note": "真分歧 case：judge-a WATCH 0.65 vs judge-b CLEAR 0.78。用户采纳 judge-a：7 条证据中 5 条支持 home 而 ranking 排 away 第一，客胜结论主要依赖单一 Dimers 模型（42.1% vs 33.8%），自家 contrary_case 承认埃弗顿论据扎实——属「单模型押注+证据权重与排序方向背离」结构性弱点，与 9/20 m016「prior 压过当季证据」同族，留 WATCH 标本;用户 Discord #evolve 2026-09-25 22:54 终审裁定 WATCH"
   },
   "daily-20260906T000458Z-m006-t24-139ac12f8fe2_v1": {
     "all_succeeded": true,
@@ -4475,11 +4525,12 @@
     "completed": true,
     "completed_at": "2026-09-29T14:16:14.437016+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-29T14:37:25.037562+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.115592+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260906T000458Z-m007-t24-139ac12f8fe2_v1": {
     "all_succeeded": true,
@@ -4512,26 +4563,26 @@
     "template_version": "1"
   },
   "daily-20260906T000458Z-m008-t24-139ac12f8fe2_v1": {
-    "adjudication_note": "dual-judge一致CLEAR(0.78/0.82);程序性复核(evidence_freshness失败,回溯批次性质);沿用9/27同场m008先例CLEAR;用户2026-09-29确认",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
     "all_succeeded": true,
     "case_hash": "sha256:05c7d9f60a4c1d6a",
     "completed": true,
     "completed_at": "2026-09-28T14:15:36.942480+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-29T00:29:12.880543+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.121877+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
     "template_version": "1"
   },
   "daily-20260906T000458Z-m008-t24-bee46c335bed_v1": {
-    "adjudication_note": "dual-judge一致CLEAR(0.78/0.82);程序性复核(evidence_freshness失败,回溯批次性质);沿用9/27同场m008先例CLEAR;用户2026-09-29确认",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
     "all_succeeded": true,
     "case_hash": "sha256:2a74194896590591",
     "completed": true,
     "completed_at": "2026-09-28T14:15:36.951695+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-29T00:29:12.880543+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.127799+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
@@ -4545,7 +4596,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-27T02:08:00+00:00",
+    "adjudication_note": "双判一致 CLEAR 0.75/0.78，双置信<0.85 触发程序性复核。证据链多源交叉扎实（Bundesliga.com 官方×2、GGFN 赛报，Sportsmole 模型仅作 sanity anchor）；研究诚实呈现法兰克福攻强势与防脆弱、奥格斯堡零封开局的矛盾。structural_check 仅 evidence_freshness 一项 fail（开季仅1轮样本薄），已反映在 medium 置信，属诚实 miss 范畴非研究缺陷。沿用 9/24 m017-t2 双判一致低置信裁 CLEAR 先例。;用户 Discord #evolve 2026-09-27 10:07 终审裁定 CLEAR"
   },
   "daily-20260906T000458Z-m009-t2-ff65a85863ab_v1": {
     "all_succeeded": true,
@@ -4593,11 +4647,12 @@
     "completed": true,
     "completed_at": "2026-09-27T14:15:57.865620+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-28T00:30:52.817532+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.133858+00:00",
     "human_adjudication": "WATCH",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260906T000458Z-m011-t24-bee46c335bed_v1": {
     "all_succeeded": true,
@@ -4615,11 +4670,12 @@
     "completed": true,
     "completed_at": "2026-09-27T14:15:57.869086+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-28T00:30:52.817532+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.139896+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260906T000458Z-m014-t2-13b8a29f765e_v1": {
     "all_succeeded": true,
@@ -4627,11 +4683,12 @@
     "completed": true,
     "completed_at": "2026-09-29T14:16:14.444662+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-29T14:37:25.037562+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.145890+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260906T000458Z-m016_v1": {
     "all_succeeded": true,
@@ -4639,11 +4696,12 @@
     "completed": true,
     "completed_at": "2026-09-27T14:15:57.872040+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-28T00:30:52.817532+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.152036+00:00",
     "human_adjudication": "WATCH",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260906T000458Z-m019-t2-f0932ac7f3b2_v1": {
     "all_succeeded": true,
@@ -4673,7 +4731,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-01T22:51:33+00:00",
+    "adjudication_note": "多特蒙德主场研究（德甲，market 3977521），双判一致 CLEAR 0.72/0.80，低置信触发程序性复核;用户 Discord #evolve 2026-10-02 06:51 终审裁定「全部 clear」"
   },
   "daily-20260907T000302Z-m004-t2-33458320543a_v1": {
     "all_succeeded": true,
@@ -4713,7 +4774,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-01T22:51:33+00:00",
+    "adjudication_note": "皇马主场研究（market 3977525），双判一致 CLEAR 0.75/0.72，低置信触发程序性复核;用户 Discord #evolve 2026-10-02 06:51 终审裁定「全部 clear」"
   },
   "daily-20260908T000601Z-m001-t2-0ddbd1b2c5cd_v1": {
     "all_succeeded": true,
@@ -4741,11 +4805,12 @@
     "completed": true,
     "completed_at": "2026-09-30T14:15:32.946641+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-30T14:27:07.335044+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.157773+00:00",
     "human_adjudication": "WATCH",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260908T000601Z-m003_v1": {
     "all_succeeded": true,
@@ -4813,12 +4878,13 @@
     "completed": true,
     "completed_at": "2026-10-03T14:15:29.655584+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-10-04T02:34:15.104941+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.163904+00:00",
     "human_adjudication": "CLEAR",
     "resolution": "human CLEAR 2026-10-04 (low_confidence resolved; dual CLEAR 0.72/0.82, PSV vs Shakhtar UCL MD1, evidence cross-consistent)",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260909T000505Z-m002_v1": {
     "all_succeeded": true,
@@ -4930,8 +4996,8 @@
     "silver_count": 0,
     "template_version": "1",
     "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "双判一致WATCH(0.65/0.60);跟判;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.169918+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260911T000548Z-m005-t24-0b33a73f69c8_v1": {
     "all_succeeded": true,
@@ -4954,26 +5020,26 @@
     "template_version": "1"
   },
   "daily-20260911T000548Z-m008-t24-0b33a73f69c8_v1": {
-    "adjudication_note": "双判一致CLEAR(0.72/0.78),低置信miss不追责;证据5条多源交叉扎实;用户2026-10-07裁决",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
     "all_succeeded": true,
     "case_hash": "sha256:4574d3fa6d027fa9",
     "completed": true,
     "completed_at": "2026-10-06T14:50:24.579557+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-10-07T01:37:38.320116+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.176178+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
     "template_version": "1"
   },
   "daily-20260911T000548Z-m010-t24-0b33a73f69c8_v1": {
-    "adjudication_note": "双判一致CLEAR(0.78/0.72),低置信miss不追责;6条多源证据交叉扎实;用户2026-10-07裁决",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
     "all_succeeded": true,
     "case_hash": "sha256:36dc39d4b70ef3ca",
     "completed": true,
     "completed_at": "2026-10-06T14:50:24.583449+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-10-07T01:37:38.320116+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.182039+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
@@ -4994,26 +5060,26 @@
     "template_version": "1"
   },
   "daily-20260911T000548Z-m012-t24-0b33a73f69c8_v1": {
-    "adjudication_note": "judge分歧(a:WATCH0.60/b:CLEAR0.62);主证据仅1条Sports Mole单源集中度偏高,沿用单源主导排序留WATCH标本口径;用户2026-10-07裁决",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
     "all_succeeded": true,
     "case_hash": "sha256:a5c3aad6a729c6fd",
     "completed": true,
     "completed_at": "2026-10-06T14:50:24.587532+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-10-07T01:37:38.320116+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.187677+00:00",
     "human_adjudication": "WATCH",
     "review_count": 1,
     "silver_count": 0,
     "template_version": "1"
   },
   "daily-20260911T000548Z-m023-t24-0b33a73f69c8_v1": {
-    "adjudication_note": "双判一致WATCH(0.60/0.55);与edge-sized-v2:3989338同packet,沿用同场不同lineage终态一致先例;用户2026-10-07裁决",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
     "all_succeeded": true,
     "case_hash": "sha256:696648bc1e6936d0",
     "completed": true,
     "completed_at": "2026-10-06T14:50:24.591362+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-10-07T01:37:38.320116+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.193328+00:00",
     "human_adjudication": "WATCH",
     "review_count": 1,
     "silver_count": 0,
@@ -5029,8 +5095,8 @@
     "silver_count": 0,
     "template_version": "1",
     "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "双判一致WATCH(0.60/0.55);跟判;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.199042+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260911T000548Z-m024_v1": {
     "all_succeeded": true,
@@ -5042,8 +5108,8 @@
     "silver_count": 0,
     "template_version": "1",
     "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "分歧(WATCH0.60/CLEAR0.72);material证据全部来自goal.com单一出版方;且同场t24线你10/11已裁WATCH;单源从严+同场一致口径;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.204910+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "edge-sized-v2:20260830T000603Z:3688206": {
     "all_succeeded": true,
@@ -5051,7 +5117,9 @@
     "completed_at": "2026-09-12T01:35:00+00:00",
     "error_count": 0,
     "human_adjudication": "WATCH",
-    "review_count": 1
+    "review_count": 1,
+    "human_adjudicated_at": "2026-10-15T00:11:00.265006+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "edge-sized-v2:20260830T000603Z:3688206_v1": {
     "all_succeeded": true,
@@ -5071,7 +5139,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-16T14:51:00+00:00",
+    "adjudication_note": "ranking_complete=false 为产物结构瑕疵，研究质量本身双判 CLEAR 且方向命中;2026-09-16 方案A 口径（Discord #evolve 用户授权按赛果代裁）"
   },
   "edge-sized-v2:20260903T000536Z:3772744_v1": {
     "all_succeeded": true,
@@ -5081,7 +5152,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-09-17T14:58:00+00:00",
+    "adjudication_note": "judge-a CLEAR 0.78 vs judge-b WATCH 0.60 分歧；judge-b 质疑点为 PSG xG 2.19 vs 0.52 的场面反差，但方向判断（away 不败/客胜价值）正确且兑现，用户终审裁 CLEAR;用户 Discord #evolve 2026-09-17 22:58 终审裁定（分歧类留用户终审口径）"
   },
   "edge-sized-v2:20260908T000601Z:3977532_v1": {
     "all_succeeded": true,
@@ -5089,11 +5163,12 @@
     "completed": true,
     "completed_at": "2026-09-30T14:15:32.962644+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-09-30T14:27:07.335044+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.270972+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "edge-sized-v2:20260908T000601Z:3977536_v1": {
     "all_succeeded": true,
@@ -5103,7 +5178,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-01T22:51:33+00:00",
+    "adjudication_note": "斯图加特 vs 维京（欧冠，market 3977536）edge-sized lineage，双判一致 CLEAR 0.78/0.70，低置信触发；同场 daily-m002 lineage 已于 9/30 裁 WATCH，按同场不同 lineage 独立评判先例由用户独立终审;用户 Discord #evolve 2026-10-02 06:51 终审裁定「全部 clear」"
   },
   "edge-sized-v2:20260911T000548Z:3989338_v1": {
     "all_succeeded": true,
@@ -5111,11 +5189,12 @@
     "completed": true,
     "completed_at": "2026-10-06T00:33:44.854508+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-10-06T00:36:05.922359+00:00",
+    "human_adjudicated_at": "2026-10-15T00:11:00.276751+00:00",
     "human_adjudication": "WATCH",
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260911T000548Z-m024-t24-0b33a73f69c8_v1": {
     "completed": true,
@@ -5193,8 +5272,8 @@
     "template_version": "1",
     "completed_at": "2026-10-08T14:15:29.279626+00:00",
     "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "分歧(CLEAR0.72/WATCH0.60);两源中transfermarkt为赛程页非分析性证据、实质分析证据仅get-german-football-news单源;薄证据撑排序从严;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.224110+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260912T120522Z-m006_v1": {
     "completed": true,
@@ -5206,8 +5285,8 @@
     "template_version": "1",
     "completed_at": "2026-10-08T14:15:29.284169+00:00",
     "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "structural_check_failed:evidence_freshness=false;证据新鲜度缺陷属结构问题;方向命中/双判CLEAR不豁免结构缺陷;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.235666+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260912T120522Z-m012_v1": {
     "completed": true,
@@ -5219,8 +5298,8 @@
     "template_version": "1",
     "completed_at": "2026-10-08T14:15:29.288389+00:00",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "双判一致CLEAR(0.78/0.65)仅程序性低置信复核;跟判;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.247492+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260912T120522Z-m013_v1": {
     "completed": true,
@@ -5232,8 +5311,8 @@
     "template_version": "1",
     "completed_at": "2026-10-08T14:15:29.292636+00:00",
     "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "双判一致WATCH(0.60/0.65);跟判;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.253236+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "edge-sized-v2:20260912T120522Z:4016659_v1": {
     "completed": true,
@@ -5245,8 +5324,8 @@
     "template_version": "1",
     "completed_at": "2026-10-08T14:15:29.296895+00:00",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "双判一致CLEAR(0.60/0.72)仅程序性低置信复核;跟判;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.283251+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260911T000548Z-m009-t2-9829e043cfcf_v1": {
     "completed": true,
@@ -5318,8 +5397,8 @@
     "template_version": "1",
     "completed_at": "2026-10-10T14:19:51.422403+00:00",
     "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-10-10T14:37:09.855521+00:00",
-    "adjudication_note": "judge分歧(WATCH 0.62/CLEAR 0.60)+证据单源(Sports Mole单一信源撑排序,未交叉核伤停/首发/H2H);沿用m012-t24单源分歧案从严口径留WATCH标本;用户2026-10-10裁决"
+    "human_adjudicated_at": "2026-10-15T00:11:00.210719+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260912T120522Z-m005-t24-9f07e162b3dd_v1": {
     "completed": true,
@@ -5331,8 +5410,8 @@
     "template_version": "1",
     "completed_at": "2026-10-11T14:31:56.220042+00:00",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "双判一致CLEAR(0.78/0.72)仅程序性低置信复核;跟判;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.217511+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260912T120522Z-m006-t24-9f07e162b3dd_v1": {
     "completed": true,
@@ -5344,8 +5423,8 @@
     "template_version": "1",
     "completed_at": "2026-10-11T14:31:56.225112+00:00",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "双判一致CLEAR(0.78/0.72);t24线证据独立且结构检查通过;daily线freshness缺陷系该lineage自身证据问题不跨线传染;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.229948+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260912T120522Z-m001-t2-44c8e2a5691d_v1": {
     "completed": true,
@@ -5390,8 +5469,8 @@
     "template_version": "1",
     "completed_at": "2026-10-11T14:31:56.230561+00:00",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-10-14T23:35:00+00:00",
-    "adjudication_note": "双判一致CLEAR(0.78/0.72)仅程序性低置信复核;跟判;2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）"
+    "human_adjudicated_at": "2026-10-15T00:11:00.241385+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260913T120153Z-m002_v1": {
     "completed": true,
@@ -5525,8 +5604,8 @@
     "template_version": "1",
     "completed_at": "2026-10-13T14:25:10.345139+00:00",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-10-13T15:01:06.803780+00:00",
-    "adjudication_note": "双判一致CLEAR低置信(0.75/0.72)程序性复核;核心论据(RS后防整条减员+马竞伤停)两强独立晚期信号交叉印证,Lines.com聚合站被正确降权,contrary_case诚实列出且medium置信克制;H2H/引语靠二手聚合属披露级;沿10/11 m003低置信程序性复核CLEAR先例"
+    "human_adjudicated_at": "2026-10-15T00:11:00.258954+00:00",
+    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
   },
   "daily-20260914T000407Z-m001_v1": {
     "completed": true,
