@@ -124,3 +124,159 @@ resolver, authorized envelope/input/deadline/max-attempts policy, claim/lease
 write fence, sequence 5+ execution meaning, AgentResult/output,
 COLLECT/FINALIZE, parent finish, #260 global audit/GREEN, adapters and
 runtime, V2/production/cutover, and every trading-related semantic.
+
+## Codex independent implementation review R1 — CHANGES REQUIRED
+
+Reviewed exact Claude implementation `0284afa`. The implementer did not
+self-approve. Two independent injected-connection probes against the new
+repository reproduce one fixed-error/failure-classification defect:
+
+1. After a genuine complete scene, a connection wrapper that raises
+   `SidecarUnifiedReadCorruption("HOSTILE-SQL-SECRET")` from the first scoped
+   `SELECT` is propagated by the repository's broad `except PersistenceError:
+   raise` branch. SQL/read failure must be fresh fixed-text **unavailable**,
+   never caller-supplied corruption text or category.
+2. After one present binding row is corrupted, a connection wrapper that
+   raises `RuntimeError("HOSTILE-ROLLBACK-SECRET")` from `ROLLBACK` escapes
+   `_rollback`, carrying both the hostile text and prior corruption context.
+   A failed cleanup must supersede the prior category as fresh fixed-text
+   **unavailable** with no cause/context.
+
+Correct only the new unified repository's transaction/error boundary and add
+the two reproduced hostile-connection regressions. Preserve its single read
+transaction, existing public predecessor readers, data validation and narrow
+scope; no writer, policy or runtime change. Return a committed revision and
+validation evidence from the **same Claude Code session**. Codex alone will
+review the next exact head; **no PASS** is recorded.
+
+## Codex independent re-review R2 — CHANGES REQUIRED
+
+Reviewed exact Claude revision `63fdb5c`. The two original hostile-text
+probes now normalize, but the new whitelist still infers **error origin from
+error text**. An independent isolated scene probe wraps the first scoped
+`SELECT` and raises
+`SidecarUnifiedReadCorruption(_OVERSIZED_BATCH_TEXT)` from the connection.
+The new repository returns that fresh **corruption** category even though no
+batch query ran and the only event was a SQL/read failure. The revision's new
+whitelisted-text test explicitly accepts this false category. A hostile
+connection can spoof any known fixed text; exact wording cannot prove that
+the repository itself classified persisted data.
+
+Distinguish the **source** of failure: errors emerging from `BEGIN`, every
+SQL execute/fetch, `COMMIT`, and rollback uncertainty must be fresh fixed
+`SidecarUnifiedReadUnavailable` regardless of their class or wording;
+repository-owned pure/data validation may keep its distinct fixed rejection
+or corruption category. A narrow private SQL/fetch wrapper or equivalent
+internal sentinel is acceptable. Preserve the one read transaction and
+predecessor API behavior; do not broaden into writer/policy/runtime work.
+Replace the whitelisted-text edge test with this reproduced spoofed-known-text
+SQL regression and cover the same issue at another query or commit if useful.
+Return a committed same-session revision with focused validation. Codex alone
+reviews the next exact head; **no PASS** is recorded.
+
+## Codex independent re-review R3 — CHANGES REQUIRED
+
+Reviewed exact Claude revision `f11a9be8e97b9d780550276735db87689afe09fb`.
+The R2 first-SELECT and commit typed-spoof probes now yield fixed
+read-unavailable, and the original R1 probes stay closed. One remaining
+independent hostile-cursor probe still leaks value-bearing text **after a
+successful fetch**: a wrapper returns `[EvilRow()]` for the bounded full
+binding-row query, where `EvilRow.__getitem__` raises
+`SidecarUnifiedReadCorruption("HOSTILE-ROW-SECRET")`. The private `_rows`
+wrapper successfully returns the list; `_structural_row` accesses a field
+outside its SQL/fetch fence, and the transaction handler treats the injected
+exception as its own corruption. The public read raises `ReadCorruption` with
+the hostile text. A similar hostile row in the scalar length preflight must
+also fail fixed-text, never leak.
+
+Fence the **shape/source of rows returned by the SQL wrappers before any
+field access**, or safely normalize every post-fetch field access, while
+preserving strict decoder results for genuine `sqlite3.Row` values and the
+existing present-corruption versus read-unavailable separation. Add the
+reproduced full-binding-row regression and a scalar-preflight hostile-row
+regression. Keep the one transaction, resource limits and read-only scope;
+do not change predecessor public readers, schema, writer, policy or runtime.
+Return a committed same-session revision and focused evidence. Codex alone
+reviews the next exact head; **no PASS** is recorded.
+
+## Codex independent re-review R4 — CHANGES REQUIRED
+
+Reviewed exact Claude revision `f10b4bf`. The R3 field-access probes now
+normalize, but `_cell` only fences `row[key]`, not the **returned scalar**.
+An independent genuine isolated scene probe serves one fetched binding-row
+object whose `__getitem__` returns `EvilScalar`; its `__ne__` raises
+`SidecarUnifiedReadCorruption("HOSTILE-COMPARE-SECRET")`. The first parent
+identity comparison in `_structural_row` leaks this text as a public
+`ReadCorruption`. The row is supplied by the cursor, not a genuine
+`sqlite3.Row`, and no internal corruption finding can be inferred from its
+exception. A hostile scalar returned by a preflight slice or checkpoint-row
+access must likewise not escape during later comparison/iteration.
+
+Also, the new `_rows()` calls `list(fetchall())` on a cursor-supplied
+container without a limit. A hostile cursor can return an arbitrarily long or
+nonterminating iterable despite the SQL `LIMIT`, defeating the frozen whole
+view resource ceiling. A real SQLite `fetchall()` already returns a bounded
+list because of the query; do not consume arbitrary cursor iterables without
+an explicit cap.
+
+Fence the exact fetched row/container/value contract, or keep **all**
+post-fetch access, comparison and iteration inside a source-aware fixed-error
+boundary, while preserving genuine `sqlite3.Row` corruption classifications.
+Add the reproduced scalar-comparison regression and a finite over-limit
+cursor iterable regression that proves only the documented bound is consumed.
+Keep the one read transaction, predecessors and narrow read-only scope.
+Return a committed same-session revision and focused evidence. Codex alone
+reviews the next exact head; **no PASS** is recorded.
+
+## Codex independent re-review R5 — CHANGES REQUIRED
+
+Reviewed exact Claude revision `d689a62`. The R4 scalar-comparison leak now
+normalizes, but its new bounded iterator consumes **66** rows when called
+with `_READ_ROW_LIMIT = 65`; the new test asserts 66. The frozen ADR and
+repository contract specify **at most 65 binding scalar/length rows**, with
+the **65th itself** detecting overflow. The same off-by-one applies to the
+65-row event and nine-row checkpoint read budgets. A hostile cursor cannot be
+allowed one extra row simply because it ignores SQL `LIMIT`.
+
+Make the private multi-row helper require its explicit finite limit and stop
+after consuming **at most that limit**, then let the existing `len >= limit`
+classification detect overflow. Change the hostile iterable regression to
+assert exactly 65 of 10,000 binding rows consumed, and cover at least one
+event or checkpoint budget similarly. Preserve genuine `sqlite3.Row`
+classification, one transaction, and the R1–R4 fixed-text corrections. This
+is a narrow resource-bound correction only. Return a committed same-session
+revision and focused evidence. Codex alone reviews the next exact head;
+**no PASS** is recorded.
+
+## Codex independent re-review R6 — PASS
+
+Codex independently reviewed exact Claude implementation
+`d8a203f95149367a46d4023e306e4d999fc2fcae` after R1–R5 corrections in
+the same local Claude Code session. The implementer did not self-approve.
+The one repository-owned `BEGIN` read view covers occurrence registration,
+the full bounded parent event/checkpoint chains, the complete binding batch,
+and every referenced child projection/full bounded event ledger. The
+application revalidates the genuine c4c2/c4d1 source, d3b canonical complete
+batch, exact carried sequence-1/2/3 metadata and sequence-4 record, each
+bound initial SCHEDULED snapshot, and strict parent/child event semantics.
+Head exactly 4 is distinguished from a valid historical head 5–8. The
+result remains **UNTRUSTED structural evidence of one completed read view**;
+no registration, replay, claim/lease, policy, scheduling, child-success,
+parent-finish, GREEN or trading authority is conferred.
+
+Independent isolated V3 probes on this exact code head re-exercised SQL
+fixed-text spoofing, hostile fetched-row scalar comparison, and failed
+rollback: all yield fresh fixed value-free `ReadUnavailable` with no cause or
+context. A hostile 10,000-row iterable was consumed for exactly 65 binding
+rows and nine checkpoint rows, including each frozen overflow probe. The
+earlier R1–R5 findings are closed; the new repository never composes the
+predecessor public readers. **Codex review PASS** applies to this exact
+implementation and this factual ADR review record only.
+
+Independent local Windows validation: all V3 tests **5,510 passed / 10
+skipped**; Windows-compatible `v3_characterization` **22 passed**; changed
+Python Ruff check, new-file Ruff format, compilation and diff whitespace
+checks passed. Full Windows characterization collection is blocked by four
+unchanged POSIX `fcntl` imports; this is not a Windows full-suite claim.
+The **exact final PR head** still requires Linux `focused-tests`,
+`v3-characterization`, and `full-suite` green before merge only to `v3`.
