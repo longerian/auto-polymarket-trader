@@ -34,4 +34,4 @@
 
 # Raw provider payloads are byte-exact append-only evidence (issue #409):
 # never EOL-normalize them in Git or working trees.
-data/football/raw/** -text
+data/football/raw/** -text -eol
