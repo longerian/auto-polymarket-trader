@@ -1,11 +1,11 @@
 # V3-04V3d4a child envelope and immutable-input policy boundary
 
-Status: **FROZEN CODEX ADR — characterization only; policy decision pending**  
-Date: 2026-10-15  
-Parent / semantic ledger: #143 / #181  
-Base and sole merge target: `v3` at `1af5c955dd427d8506a653cb31733564d78a3a59` (PR #413)  
-Plan, acceptance, and independent review: Codex  
-Concrete test implementation: local Claude Code, operator-configured model
+- Status: **FROZEN CODEX ADR — characterization only; policy decision pending**
+- Date: 2026-10-15
+- Parent / semantic ledger: #143 / #181
+- Base and sole merge target: `v3` at `1af5c955dd427d8506a653cb31733564d78a3a59` (PR #413)
+- Plan, acceptance, and independent review: Codex
+- Concrete test implementation: local Claude Code, operator-configured model
 
 ## Decision
 
@@ -141,3 +141,27 @@ resolver, atomic all-unit registration writer, claim/lease fence, child
 lifecycle, sequence 5+, AgentResult/output, COLLECT/FINALIZE, parent finish,
 #260 audit/GREEN, adapters, Product Control/Prefect/scheduler/UI/runtime,
 V2/live data/production and strategy/research/risk/approval/trading semantics.
+
+## Codex independent implementation review — PASS
+
+Codex reviewed Claude Code's initial test commit `65b618f` and returned R1
+findings for missing negative/overflow attempt, malformed reference/hash,
+source-drift ownership, and content-addressed-reference evidence. Claude Code
+corrected the **same implementation session** in test-only commit `2ca8e22`;
+the implementer did not self-approve. Codex independently reviewed the exact
+revised test diff and original file. It proves two different complete detached
+envelopes over one genuine original or reconciled c4c2 source, byte-stable
+replay, fixed invalid-value rejection, altered-input/source relation failure,
+and the distinction between a syntactically content-addressed candidate ref
+and an immutable resolved input. The current structural acceptance of
+`max_attempts = 2**63` is recorded as undecided, not authorized. The
+characterization produces no policy, job, binding, writer or authority.
+
+Independent local Windows evidence: new d4a plus d3b predecessor tests **145
+passed**; all V3 files **5,522 passed / 10 skipped**; V3-file
+`v3_characterization` selection **11 passed**; changed-file Ruff check/format,
+Python compilation and diff scope/whitespace checks passed after removing
+Markdown hard-break whitespace. This is not a Windows full-suite claim. Codex
+records **review PASS** for the exact Claude test implementation `2ca8e22`
+and this factual ADR. The final PR head still requires Linux
+`focused-tests`, `v3-characterization`, and `full-suite` green before merge.
