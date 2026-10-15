@@ -1,0 +1,70 @@
+{
+ "market_id": "5009006",
+ "match": "TSG 1899 Hoffenheim vs. Hamburger SV (Bundesliga 2026/27, Matchday 5, 2026-10-10, SNP Arena Sinsheim)",
+ "pick": "home",
+ "actual_result": "away win 2-3",
+ "resolved_at": "2026-10-10T18:25:01Z",
+ "decision_cutoff_at": "2026-10-09T00:11:42Z",
+ "research_artifact": "runs/20261009T000502Z/research/m006.json",
+ "forecast_probabilities": {
+  "home": 0.62,
+  "draw": 0.22,
+  "away": 0.16
+ },
+ "post_match_evidence": [
+  {
+   "post_match_claim": "TSG Hoffenheim suffered their third consecutive competitive defeat, losing 2-3 (1-1) at home to Hamburger SV after falling behind early to Yussuf Poulsen (12') and conceding late goals to Moffi (83') and Muheim (90+4').",
+   "post_match_source_url": "https://www.tsg-hoffenheim.de/en/news/overview/2026/10/tsg-lose-2-3-against-hsv",
+   "post_match_source_name": "TSG Hoffenheim official website (tsg-hoffenheim.de)",
+   "post_match_source_type": "official_club",
+   "post_match_published_at": "2026-10-11T00:00:00Z",
+   "reliability_note": "Club official match report; highest rung of the post-match source ladder. Published date estimated from search-index date (2026-10-11); page could not be fetched directly (DNS resolved to blocked address), claim taken from indexed snippet."
+  },
+  {
+   "post_match_claim": "Hamburger SV won 3-2 away against a depleted Hoffenheim side (Eurosport.de: 'HSV gewinnt Spiel gegen dezimierte Hoffenheimer'), with goals from Poulsen (12'), Moffi (83') and Muheim (90+4') against Bornauw (45+6' own goal) and Conté (53').",
+   "post_match_source_url": "https://www.eurosport.de/fussball/bundesliga/2026-2027/live-tsg-1899-hoffenheim-hamburger-sv_mtc21893503/live-commentary.shtml",
+   "post_match_source_name": "Eurosport.de (German local/national media live ticker)",
+   "post_match_source_type": "professional_media",
+   "post_match_published_at": "2026-10-10T20:00:00Z",
+   "reliability_note": "German-language live ticker with full scorer list; explicitly describes Hoffenheim as 'dezimiert' (depleted). Published_at approximated to match evening (kick-off 15:30 local); timestamp not exact."
+  },
+  {
+   "post_match_claim": "Die TSG Hoffenheim verliert trotz Führung noch 2:3 gegen den Hamburger SV (Bundesliga.com official match report, Matchday 5, season 2026/27); Muheim struck in stoppage time for the win.",
+   "post_match_source_url": "https://www.bundesliga.com/de/bundesliga/news/tsg-hoffenheim-hamburger-sv-spieltag-5-spielbericht-highlights-39485",
+   "post_match_source_name": "Bundesliga.com (official league media)",
+   "post_match_source_type": "match_data",
+   "post_match_published_at": "2026-10-11T00:00:00Z",
+   "reliability_note": "Official league match report; confirms Hoffenheim lost 2:3 despite leading. Published date estimated from search-index date (~2026-10-11)."
+  },
+  {
+   "post_match_claim": "HSV came from behind to beat Hoffenheim 3-2 in Sinsheim with a late twist (Sofascore structured match record, Oct 10 2026, final score Hoffenheim 2-3 Hamburger SV).",
+   "post_match_source_url": "https://www.sofascore.com/football/match/hamburger-sv-tsg-hoffenheim/ubbsBdb",
+   "post_match_source_name": "Sofascore",
+   "post_match_source_type": "match_data",
+   "post_match_published_at": "2026-10-10T17:30:00Z",
+   "reliability_note": "Structured data provider; consistent with gamma settlement (score 2-3, away win). Timestamp approximated to full-time (kick-off 13:30 UTC + ~2h)."
+  }
+ ],
+ "missing_signal_candidates": [
+  {
+   "post_match_claim": "Hamburger SV won 3-2 away against a depleted Hoffenheim side (Eurosport.de: 'HSV gewinnt Spiel gegen dezimierte Hoffenheimer'), with goals from Poulsen (12'), Moffi (83') and Muheim (90+4') against Bornauw (45+6' own goal) and Conté (53').",
+   "pre_match_source_url": "https://onefootball.com/en/news/preview-tsg-hoffenheim-vs-hamburger-sv-team-news-lineups-predictions-bundesliga-1010-43578999",
+   "pre_match_published_at": "2026-10-08T14:00:00Z",
+   "decision_cutoff_at": "2026-10-09T00:11:42Z",
+   "evidence_diff_class": "未查",
+   "original_evidence_ref": "runs/20261009T000502Z/research/m006.json#evidence[5] (OneFootball preview) + limitations[3] feature snapshot build_failed:fixture_unresolved",
+   "note": "Pre-match research could not resolve Hoffenheim lineups/availability (Hajdari only 'a doubt', injuries 'incompletely sourced'), yet post-match German reporting frames the defeat around a depleted ('dezimierte') Hoffenheim squad. The research correctly identified the symptom (Hoffenheim conceding in 5 straight) but never quantified the availability shortfall that post-match reporting treats as central to the loss. [field-repair: original evidence_diff_class=material_information_uncaptured]"
+  },
+  {
+   "post_match_claim": "Hamburger SV won 3-2 away against a depleted Hoffenheim side (Eurosport.de: 'HSV gewinnt Spiel gegen dezimierte Hoffenheimer'), with goals from Poulsen (12'), Moffi (83') and Muheim (90+4') against Bornauw (45+6' own goal) and Conté (53').",
+   "pre_match_source_url": "https://footballwhispers.com/blog/hoffenheim-vs-hamburger-prediction-10-10-2026/",
+   "pre_match_published_at": "2026-10-08T23:00:00Z",
+   "decision_cutoff_at": "2026-10-09T00:11:42Z",
+   "evidence_diff_class": "被淹没",
+   "original_evidence_ref": "runs/20261009T000502Z/research/m006.json#evidence[4] (Football Whispers: Daka & Grønbæk out, Moffi 'to be assessed')",
+   "note": "Pre-match evidence treated HSV's attack as weakened by absences and listed Moffi merely as a doubt; in fact Moffi was available, played, and scored the 83rd-minute equaliser that turned the match. The research asymmetrically penalised HSV availability while Hoffenheim's availability was unknown — the one uncertainty that resolved adversely (depleted hosts) was the one never investigated. [field-repair: original evidence_diff_class=pre_match_uncertainty_resolved_adversarially]"
+  }
+ ],
+ "attribution_class": "research_gap",
+ "attribution_rationale": "The forecast (home 0.62) was overturned by a chaotic 2-3 home defeat decided in stoppage time (Muheim 90+4'). Hoffenheim led through a Bornauw own goal (45+6') and Conté (53') after Poulsen's early opener (12'), but conceded twice late (Moffi 83', Muheim 90+4'). Two processes were at play. (1) Known-risk-executed: Hoffenheim's chronic defensive frailty (no clean sheets, conceding in 5 straight) was explicitly captured in evidence and the contrary_case, which even flagged HSV's Glatzel/Königsdörffer transition threat — the risk materialised, but a 90+4' winner in a 5-goal game is a high-variance tail outcome rather than a probability-estimation failure. (2) Genuine research gap: lineup/availability could not be verified pre-match (feature snapshot fixture_unresolved); post-match reporting shows Hoffenheim were 'dezimiert' (depleted/short-handed), a squad-state signal never quantified, and Terem Moffi — listed only as a doubt and implicitly treated as an HSV absence factor — started, played, and scored the 83rd-minute equaliser. The pre-match model overweighted HSV absences while having near-zero resolution on Hoffenheim availability. Lesson: when fixture data is unresolved for one side only, availability asymmetry should have widened the home/draw/away spread or lowered confidence below 'medium'."
+}
