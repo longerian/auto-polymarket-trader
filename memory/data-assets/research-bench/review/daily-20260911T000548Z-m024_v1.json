@@ -23,14 +23,6 @@
         ]
       }
     ],
-    "reason": "judge_disagreement",
-    "adjudication": {
-      "adjudicated_by": "human-delegate-ai",
-      "adjudicated_at": "2026-10-14T23:35:00+00:00",
-      "final_label": "WATCH",
-      "method": "precedent+judge-verdict",
-      "authorized": "2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）",
-      "note": "分歧(WATCH0.60/CLEAR0.72);material证据全部来自goal.com单一出版方;且同场t24线你10/11已裁WATCH;单源从严+同场一致口径"
-    }
+    "reason": "judge_disagreement"
   }
 ]

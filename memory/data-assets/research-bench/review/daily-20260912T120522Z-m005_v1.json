@@ -21,14 +21,6 @@
         ]
       }
     ],
-    "reason": "judge_disagreement",
-    "adjudication": {
-      "adjudicated_by": "human-delegate-ai",
-      "adjudicated_at": "2026-10-14T23:35:00+00:00",
-      "final_label": "WATCH",
-      "method": "precedent+judge-verdict",
-      "authorized": "2026-10-15 Discord #evolve 用户授权按同口径代裁（沿用评研究质量非赛果、单源撑排序从严、双判一致跟判、同场不同lineage参照先例）",
-      "note": "分歧(CLEAR0.72/WATCH0.60);两源中transfermarkt为赛程页非分析性证据、实质分析证据仅get-german-football-news单源;薄证据撑排序从严"
-    }
+    "reason": "judge_disagreement"
   }
 ]
