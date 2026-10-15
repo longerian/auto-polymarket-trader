@@ -24,6 +24,13 @@
         ]
       }
     ],
-    "reason": "low_confidence"
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-15T23:29:34.288122+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "note": "双判一致CLEAR(0.68/0.72)仅低置信进人工;证据多源含LaLiga官方;预测主0.61方向正确,实际马竞4-0奥萨苏纳主胜命中;赛果2026-10-16核实(ESPN/Sofascore)"
+    }
   }
 ]

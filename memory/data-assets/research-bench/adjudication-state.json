@@ -5684,7 +5684,10 @@
     "error_count": 0,
     "case_hash": "sha256:5e44a67f4ff3699b",
     "template_version": "1",
-    "completed_at": "2026-10-15T14:48:40.177770+00:00"
+    "completed_at": "2026-10-15T14:48:40.177770+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-15T23:29:34.288122+00:00",
+    "adjudication_note": "双判一致CLEAR(0.68/0.72)仅低置信进人工;证据多源含LaLiga官方;预测主0.61方向正确,实际马竞4-0奥萨苏纳主胜命中;赛果2026-10-16核实(ESPN/Sofascore)"
   },
   "daily-20260915T000150Z-m006_v1": {
     "completed": true,
@@ -5704,7 +5707,10 @@
     "error_count": 0,
     "case_hash": "sha256:3627692af4a8b238",
     "template_version": "1",
-    "completed_at": "2026-10-15T14:48:40.188192+00:00"
+    "completed_at": "2026-10-15T14:48:40.188192+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-10-15T23:29:34.339823+00:00",
+    "adjudication_note": "judge分歧CLEAR0.70/WATCH0.70;迪纳摩客场战绩两源冲突未reconcile+零H2H+以超3轮小样本;研究给平0.28最低但实际0-0平局,平局被系统性低估,judge-b疑虑成立;赛果2026-10-16核实(VAVEL/The Athletic)"
   },
   "daily-20260915T000150Z-m008_v1": {
     "completed": true,
@@ -5714,6 +5720,9 @@
     "error_count": 0,
     "case_hash": "sha256:d2cd7fdc633fdfce",
     "template_version": "1",
-    "completed_at": "2026-10-15T14:48:40.193112+00:00"
+    "completed_at": "2026-10-15T14:48:40.193112+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-15T23:29:34.389375+00:00",
+    "adjudication_note": "judge分歧CLEAR0.78/WATCH0.72;证据6条多源含奥林匹亚科斯官网;预测主0.48方向正确,实际2-1主胜命中;build_failed属链路缺陷非研究质量;赛果2026-10-16核实(ESPN/FOX)"
   }
 }

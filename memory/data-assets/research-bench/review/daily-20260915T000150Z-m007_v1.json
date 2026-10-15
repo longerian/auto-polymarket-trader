@@ -24,6 +24,13 @@
         ]
       }
     ],
-    "reason": "judge_disagreement"
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-15T23:29:34.339823+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "note": "judge分歧CLEAR0.70/WATCH0.70;迪纳摩客场战绩两源冲突未reconcile+零H2H+以超3轮小样本;研究给平0.28最低但实际0-0平局,平局被系统性低估,judge-b疑虑成立;赛果2026-10-16核实(VAVEL/The Athletic)"
+    }
   }
 ]

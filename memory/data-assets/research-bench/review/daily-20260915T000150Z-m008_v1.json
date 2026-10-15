@@ -26,6 +26,13 @@
         ]
       }
     ],
-    "reason": "judge_disagreement"
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-15T23:29:34.389375+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "note": "judge分歧CLEAR0.78/WATCH0.72;证据6条多源含奥林匹亚科斯官网;预测主0.48方向正确,实际2-1主胜命中;build_failed属链路缺陷非研究质量;赛果2026-10-16核实(ESPN/FOX)"
+    }
   }
 ]
