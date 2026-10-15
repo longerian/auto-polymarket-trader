@@ -484,6 +484,40 @@ proof. The composition reads no parent chain, joins no d3c1/d3c2 read
 transaction into an alleged atomic parent/child snapshot, creates no
 binding or job row, exposes no write API, and performs no provider,
 Agent, clock, or network call.
+
+It also exposes the additive V3-04V3d3c4a unified parent, binding,
+and child structural read proof composition in
+``trader.application.sidecar_unified_structural_proof``: the narrow
+one-method ``SidecarUnifiedStructuralProofPort`` Protocol over the one
+read-only durable unified scene repository seam, the plain immutable
+``SidecarUnifiedStructuralSourceProof`` value, and the one
+``prove_sidecar_unified_structural_view(port, completion)`` function
+that revalidates exactly one genuine committed c4c2 completion
+through the unchanged c4d1/c4c2 genuine-source handoff, performs
+exactly one repository read by the derived occurrence id — one
+``BEGIN``/``COMMIT`` read transaction already covering every parent,
+checkpoint, binding, and child query — and proves the immutable
+parent identity and registration fingerprint, the complete carried
+sequence-1/2/3 lineage with recorded predecessor metadata, the
+persisted sequence-4 row down to recorded metadata, the complete
+binding batch through the existing d3b structural validator, and each
+child ledger's anchor at its binding-encoded exact initial SCHEDULED
+snapshot with head-equals-projection agreement, reusing the existing
+c2/c3 pure checks rather than duplicating a weaker codec. The
+returned proof distinguishes the current head 4 from a historical
+slot under a complete valid head 5–8 and carries only bounded parent
+and per-child observations of that one completed read view: it is
+never durable all-unit registration, exact replay, current ownership,
+a claim/lease write fence, envelope/input/deadline/max-attempts
+policy, admission or schedulability, child success, parent finish, or
+run GREEN, and a completed read view provides no fence against a
+writer committing afterward. An absent binding set over a
+successfully read registered occurrence returns ``None``; every
+present failure is typed fixed-text corruption and never absence. The
+composition never calls the d3c1, d3c2, or d3c3 public readers in
+sequence, joins no separately committed results into an alleged
+single snapshot, creates no binding or job row, exposes no write API,
+and performs no provider, Agent, clock, or network call.
 """
 
 from trader.application.product_control_read import (
@@ -765,6 +799,11 @@ from trader.application.sidecar_spawn_terminal_inventory import (
     SidecarSpawnTerminalInventoryRejection,
     SidecarSpawnTerminalInventoryVerifier,
     VerifySidecarSpawnTerminalInventoryRequest,
+)
+from trader.application.sidecar_unified_structural_proof import (
+    SidecarUnifiedStructuralProofPort,
+    SidecarUnifiedStructuralSourceProof,
+    prove_sidecar_unified_structural_view,
 )
 from trader.persistence.sidecar_spawn_attempt_request import (
     SIDECAR_SPAWN_ATTEMPT_ID_PREFIX,
@@ -1055,6 +1094,8 @@ __all__ = [
     "SidecarParentSequence4ProofPort",
     "SidecarParentSequence4SourceMode",
     "SidecarParentSequence4SourceProof",
+    "SidecarUnifiedStructuralProofPort",
+    "SidecarUnifiedStructuralSourceProof",
     "VerifySidecarCollectEffectRequest",
     "VerifySidecarPrepareEffectRequest",
     "VerifySidecarSpawnEffectRequest",
@@ -1072,4 +1113,5 @@ __all__ = [
     "read_sidecar_child_binding_structural_evidence",
     "prove_sidecar_parent_sequence4_source",
     "prove_sidecar_child_job_chains",
+    "prove_sidecar_unified_structural_view",
 ]

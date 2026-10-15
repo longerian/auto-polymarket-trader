@@ -2187,10 +2187,12 @@ def test_package_imports_exactly_the_declared_application_modules():
     # contracts, V3-04V3d3b the additive pure child-binding
     # evidence codec module over the same existing contracts,
     # V3-04V3d3c1 the additive persisted child-binding structural
-    # read composition module over the same existing contracts, and
+    # read composition module over the same existing contracts,
     # V3-04V3d3c2 the additive durable parent sequence-4 read-only
     # chain proof composition module over the same existing
-    # contracts, to the two V3-04A/04B package modules.
+    # contracts, and V3-04V3d3c4a the additive unified structural
+    # read proof composition module over the same existing contracts,
+    # to the two V3-04A/04B package modules.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
@@ -2214,6 +2216,7 @@ def test_package_imports_exactly_the_declared_application_modules():
         "trader.application.sidecar_child_binding_structural_read",
         "trader.application.sidecar_child_chain_proof",
         "trader.application.sidecar_parent_sequence4_proof",
+        "trader.application.sidecar_unified_structural_proof",
         "trader.persistence.sidecar_spawn_attempt_request",
         "trader.persistence.sidecar_spawn_provider_outcome",
         "trader.persistence.sidecar_spawn_provider_reconciliation",
