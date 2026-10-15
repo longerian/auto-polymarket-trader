@@ -768,6 +768,16 @@ _ALWAYS_UNRESOLVED_ORDER_STATUSES = (
     "pending_submit",
     "unknown_remote",
 )
+
+# Issue #416: order statuses that are terminal for approval-exemption
+# purposes — the order can no longer carry an in-flight remote obligation.
+# Everything else (live/delayed/pending_submit/unknown_remote/matched/
+# filled/PAPER-without-paper-payload) fails closed below.
+_APPROVAL_EXEMPT_TERMINAL_ORDER_STATUSES = (
+    "cancelled",
+    "expired",
+    "settled",
+)
 # Matched/filled orders stay unresolved exposure until durable resolution.
 _PRE_SETTLEMENT_UNRESOLVED_ORDER_STATUSES = (
     *_ALWAYS_UNRESOLVED_ORDER_STATUSES,
@@ -807,11 +817,14 @@ def has_execution_ambiguity(
     Used by both the t2_recheck_missing reconciler and the health check so
     the two can never disagree:
 
-    * Any ``execution_approvals`` row for the workflow fails closed with no
-      exceptions: an unconsumed approval may be mid-flight, a consumed one
+    * Any ``execution_approvals`` row for the workflow fails closed unless
+      every row is individually proven terminal-safe (issue #416): an
+      unconsumed approval may be mid-flight, a live (non-paper) consumed one
       has a live remote order, and even an invalidated one may have reached
       the venue before the local failure (identical authority to the #57
-      lifecycle reconcile fail-closed rule).
+      lifecycle reconcile fail-closed rule). A consumed approval is
+      terminal-safe only when its order is paper-only, the order's market
+      has a durable resolution, and the order has no confirmed fills.
     * Workflow in ``EXECUTING`` or ``MONITORING`` stage fails closed: these
       are remote-obligation stages defined by the #57 lifecycle reconcile
       and represent live trading/position state that cannot be terminalized
@@ -827,11 +840,7 @@ def has_execution_ambiguity(
       position risk.
     """
     if workflow_id:
-        row = conn.execute(
-            "SELECT 1 FROM execution_approvals WHERE workflow_id = ? LIMIT 1",
-            (workflow_id,),
-        ).fetchone()
-        if row is not None:
+        if _workflow_approvals_ambiguous(conn, workflow_id):
             return True
 
         row = conn.execute(
@@ -885,6 +894,101 @@ def has_execution_ambiguity(
             (market_id or "",),
         ).fetchone()
         if row is not None:
+            return True
+
+    return False
+
+
+def _workflow_approvals_ambiguous(
+    conn: sqlite3.Connection, workflow_id: str
+) -> bool:
+    """Issue #416: per-approval terminal-safety evaluation.
+
+    An approval row no longer blocks when ALL of the following hold:
+      1. it is consumed and links to a durable order row (order_id NOT NULL);
+      2. the order is paper-only (payload_json.paper_trading truthy or
+         status = 'PAPER') or carries an otherwise terminal status
+         (cancelled/expired/settled) -- no remote venue obligation can
+         still be in flight;
+      3. the order's market (via strategies -> research_runs) has a durable
+         resolution, so settlement is final;
+      4. no confirmed order_fills exist for that order's market.
+
+    Any deviation (unconsumed/unlinked approval, live order, unresolved
+    market, confirmed fills) keeps the fail-closed block. All rows must be
+    terminal-safe for the workflow to pass.
+    """
+    rows = conn.execute(
+        """
+        SELECT a.order_id AS order_id
+        FROM execution_approvals a
+        WHERE a.workflow_id = ?
+        """,
+        (workflow_id,),
+    ).fetchall()
+    if not rows:
+        return False
+
+    for row in rows:
+        if row["order_id"] is None:
+            # Unconsumed or invalidated without a durable order link: the
+            # approval may be mid-flight or may have reached the venue.
+            return True
+
+        order = conn.execute(
+            "SELECT status, payload_json FROM orders WHERE id = ?",
+            (row["order_id"],),
+        ).fetchone()
+        if order is None:
+            # Approval consumed but order row missing: obligation unknown.
+            return True
+
+        try:
+            payload = json.loads(order["payload_json"] or "{}")
+        except (TypeError, ValueError):
+            payload = {}
+        paper = (
+            bool(payload.get("paper_trading"))
+            or order["status"] == "PAPER"
+            or order["status"] in _APPROVAL_EXEMPT_TERMINAL_ORDER_STATUSES
+        )
+        if not paper:
+            # Live order: remote obligation may exist regardless of local
+            # bookkeeping state.
+            return True
+
+        order_market = conn.execute(
+            """
+            SELECT rr.market_id AS market_id
+            FROM orders o
+            JOIN strategies s ON o.strategy_id = s.id
+            JOIN research_runs rr ON s.research_id = rr.id
+            WHERE o.id = ?
+            LIMIT 1
+            """,
+            (row["order_id"],),
+        ).fetchone()
+        if order_market is None:
+            # Cannot prove which market the order belongs to.
+            return True
+
+        if not _market_durable_resolution(conn, order_market["market_id"]):
+            # Settlement outcome not final yet.
+            return True
+
+        fill = conn.execute(
+            """
+            SELECT 1
+            FROM order_fills f
+            JOIN orders o ON f.order_id = o.id
+            JOIN strategies s ON o.strategy_id = s.id
+            JOIN research_runs rr ON s.research_id = rr.id
+            WHERE rr.market_id = ? AND f.status = 'confirmed'
+            LIMIT 1
+            """,
+            (order_market["market_id"],),
+        ).fetchone()
+        if fill is not None:
             return True
 
     return False
