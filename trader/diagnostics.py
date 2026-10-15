@@ -912,7 +912,7 @@ def _workflow_approvals_ambiguous(
          still be in flight;
       3. the order's market (via strategies -> research_runs) has a durable
          resolution, so settlement is final;
-      4. no confirmed order_fills exist for that order's market.
+      4. no confirmed order_fills exist for that order itself.
 
     Any deviation (unconsumed/unlinked approval, live order, unresolved
     market, confirmed fills) keeps the fail-closed block. All rows must be
@@ -980,13 +980,10 @@ def _workflow_approvals_ambiguous(
             """
             SELECT 1
             FROM order_fills f
-            JOIN orders o ON f.order_id = o.id
-            JOIN strategies s ON o.strategy_id = s.id
-            JOIN research_runs rr ON s.research_id = rr.id
-            WHERE rr.market_id = ? AND f.status = 'confirmed'
+            WHERE f.order_id = ? AND f.status = 'confirmed'
             LIMIT 1
             """,
-            (order_market["market_id"],),
+            (row["order_id"],),
         ).fetchone()
         if fill is not None:
             return True
