@@ -1,0 +1,37 @@
+{
+  "market_id": "5009062",
+  "attribution_class": "match_variance",
+  "rationale": "Research assigned away 0.44 vs home 0.29 and explicitly flagged in contrary_case that Lorient grinding out a home result (0.29/0.27) was within the uncertainty band. Post-match evidence shows Paris FC dominated the match (60% possession, 17 shots vs 8, 9 corners vs 3) but lost 1-0 to a solid defensive Lorient performance and a goal from substitute Bernardeao — the away side generated the better underlying numbers and lost to finishing/conversion variance, not to a knowable pre-match factor. The research's core limitations (stale Elo, no injury/lineup data due to search timeouts) were honestly disclosed, but no pre-cutoff source has been identified whose content would have materially shifted probability toward home; the outcome is consistent with the assigned 0.29 home probability rather than evidence of a missed signal.",
+  "decision_cutoff_at": "2026-10-10T16:47:15.642081Z",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Paris FC dominated the match statistics at Lorient (60% possession, 17 shots to 8, nine corners to three) yet lost 1-0, making it a first warning rather than a deserved defeat on the balance of play",
+      "post_match_source_url": "https://morning-foot.com/ligue-1/lorient/lorient-paris-fc-1-0-resultat-resume-statistiques/",
+      "post_match_source_name": "Morning Foot",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-11T23:59:59Z",
+      "reliability_note": "Aggregated match statistics from a French football results site; directionally corroborated by L'Équipe's live report narrative; date-only publication date normalized to end-of-day 23:59:59Z per #383 precedent (actual time within 2026-10-11)",
+      "observed_match_fact": "Lorient 1-0 Paris FC; Paris FC 60% possession, 17 shots vs 8, 9 corners vs 3"
+    },
+    {
+      "post_match_claim": "Lorient inflicted Paris FC's first defeat of the season through renewed defensive solidity and a goal from substitute Bernardeau, while leaving doubts behind after a beneficial international break",
+      "post_match_source_url": "https://www.lequipe.fr/Football/match-direct/ligue-1/2026-2027/lorient-paris-fc-live/690307",
+      "post_match_source_name": "L'Équipe",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-11T23:59:59Z",
+      "reliability_note": "Leading French sports daily, live match report page; headline content captured from search snippet; date-only publication date normalized to end-of-day 23:59:59Z per #383 precedent (actual time within 2026-10-11)",
+      "observed_match_fact": "Lorient 1-0 Paris FC; decisive goal scored by substitute Bernardeau; first season defeat for Paris FC"
+    },
+    {
+      "post_match_claim": "FC Lorient's official match summary confirms the 1-0 home win over Paris FC at Stade du Moustoir",
+      "post_match_source_url": "https://www.fclorient.bzh/fc-lorient-paris-fc-1-0-le-resume-du-match/",
+      "post_match_source_name": "FC Lorient (official site)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-10-12T23:59:59Z",
+      "reliability_note": "Official club match report; publication date 12 Oct 2026 explicitly shown on page listing; date-only normalized to end-of-day 23:59:59Z per #383 precedent",
+      "observed_match_fact": "FC Lorient 1-0 Paris FC"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "verdict_note": "Classified as match_variance: the losing side produced superior underlying match statistics and the result hinged on a substitute's goal and defensive resilience, consistent with the tail of the research's 0.29 home / 0.44 away distribution rather than a research omission. No pre-cutoff (<= 2026-10-10T16:47:15Z) pre-match source contradicting the away-lean evidence base was identified; per schema, missing_signal_candidates is empty because attribution_class is not research_gap. Timestamp normalization note: three date-only post_match_published_at fields deterministically normalized to end-of-day 23:59:59Z (issue #383 precheck) by orchestrator before promote; no semantic change."
+}

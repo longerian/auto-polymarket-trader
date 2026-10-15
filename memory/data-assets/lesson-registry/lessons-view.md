@@ -38,3 +38,7 @@
 ### v2cal-6b73f4e92d2d V2 shadow retrospective over 90 settled forecast-ledger samples: model hit rate on its frozen selected_outcome was 0.533 vs mean own-forecast probability 0.492 — the model was underconfident by 0.041 (mean model Brier 0.514; market benchmarks excluded by the market-blind lesson contract, #253).
 - 验证: ❓ INCONCLUSIVE (2026-10-10, gate=INCONCLUSIVE, validation=V003)
 - usable_as_evolution_evidence: False
+
+### v2cal-73e7aaf92d15 V2 shadow retrospective (research regime B) over 87 settled forecast-ledger samples: model hit rate on its frozen selected_outcome was 0.529 vs mean own-forecast probability 0.494 — the model was underconfident by 0.035 (mean model Brier 0.507; market benchmarks excluded by the market-blind lesson contract, #253).
+- 验证: ❓ INCONCLUSIVE (2026-10-15, gate=INCONCLUSIVE, validation=V001)
+- usable_as_evolution_evidence: False

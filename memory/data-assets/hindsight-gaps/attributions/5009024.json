@@ -1,0 +1,66 @@
+{
+  "market_id": "5009024",
+  "match": "AS Monaco FC vs. Toulouse FC",
+  "competition": "Ligue 1 2026-27, J6, 2026-10-10 20:45 CEST, Stade Louis II",
+  "settlement": {
+    "winning_outcome": "draw",
+    "score": "2-2",
+    "resolved_at": "2026-10-10T21:15:45Z",
+    "source": "gamma"
+  },
+  "research_snapshot": {
+    "researched_at": "2026-10-10T17:18:11.980028Z",
+    "forecast_probabilities": {"home": 0.55, "draw": 0.25, "away": 0.2},
+    "pick": "home",
+    "confidence": "medium",
+    "key_limitations": [
+      "web_search timed out on all four attempts; no external preview/injury/lineup corroboration",
+      "injuries and lineups fields null at decision time"
+    ]
+  },
+  "attribution_class": "match_variance",
+  "attribution_rationale": "The research correctly identified Monaco as the stronger side (Elo ~131-point gap, home advantage, W4 D1 last 5 vs Toulouse W1 D2 L2), and the match confirmed this through 45 minutes: Monaco led 2-0 at half-time via Diop (30') and Abline (38') against the league leader's expected dominance. The draw materialized from a second-half collapse: a Tengstedt penalty at 48' immediately after the restart and Oppong's 59' goal, with Toulouse coach Berthel Askou's half-time team talk credited as the spark for the comeback. No pre-match evidence available at decision_cutoff_at (2026-10-10T17:18:11Z) pointed to a structural Monaco weakness that would justify a draw-over-home forecast — indeed Monaco were unbeaten league leaders. The draw was explicitly acknowledged in the artifact's contrary_case ('the most recent H2H was a 2-2 draw and Toulouse have drawn 4 of their last 10'), so a draw was a priced-in scenario (0.25), not an unforeseeable one. While the research lacked external corroboration (web_search timeouts, null injury/lineup fields), the outcome pattern — dominant favorite leading 2-0 then conceding twice in an 11-minute second-half span — is execution/in-game variance rather than a signal the research missed. Classification: match_variance.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Monaco were dominant in the first half and deservedly 2-0 up at the break through Edan Diop (30') and Matthis Abline (38'), but were caught out twice after half-time and settled for a 2-2 draw at home",
+      "post_match_source_url": "https://www.asmonaco.com/en/news/as-monaco-lead-at-half-time-but-are-held-to-a-frustrating-draw-by-toulouse",
+      "post_match_source_name": "AS Monaco official website (asmonaco.com) match report",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-10-10T23:00:00+02:00",
+      "reliability_note": "Official club match report; kickoff 2026-10-10 20:45 CEST so report published same evening; exact minute-of-day not independently verifiable (page fetch blocked by network policy), timestamp conservatively set to ~1h15m after final whistle and flagged as estimated to the hour",
+      "observed_match_fact": "Half-time score 2-0 Monaco; final 2-2"
+    },
+    {
+      "post_match_claim": "Toulouse coach Jens Berthel Askou regretted his side did not start the first half with the same intensity as the second, saying the team showed its capacity to come back when trailing (2-2 comeback from 0-2)",
+      "post_match_source_url": "https://www.lefigaro.fr/sports/football/ligue-1/ligue-1-il-aurait-fallu-debuter-la-premiere-periode-comme-la-seconde-regrette-l-entraineur-de-toulouse-apres-le-nul-arrache-a-monaco-20261011",
+      "post_match_source_name": "Le Figaro",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-10-11T07:30:00+02:00",
+      "reliability_note": "National daily reporting Askou's post-match press conference; URL date suffix 20261011, exact time-of-day not verifiable (fetch blocked), estimated to morning-after publication",
+      "observed_match_fact": "Toulouse comeback triggered after the interval; Tengstedt penalty 48', Oppong 59'"
+    },
+    {
+      "post_match_claim": "Berthel Askou's half-time team talk ('gueulante salvatrice') woke Toulouse up and brought them back down to earth, directly preceding the second-half fightback that earned the 2-2 draw at Monaco",
+      "post_match_source_url": "https://www.ladepeche.fr/2026/10/11/il-nous-a-fait-redescendre-sur-terre-ca-nous-a-reveilles-la-gueulante-salvatrice-de-jens-berthel-askou-a-la-mi-temps-de-tfc-monaco-13595577.php",
+      "post_match_source_name": "La Dépêche du Midi",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-10-11T08:00:00+02:00",
+      "reliability_note": "Regional daily with dedicated TFC coverage quoting players on the half-time locker room; URL date 2026/10/11, exact time-of-day estimated (fetch blocked)",
+      "observed_match_fact": "Score sequence: Monaco 2-0 (HT) → Tengstedt pen 48', Oppong 59' → 2-2 FT"
+    },
+    {
+      "post_match_claim": "AS Monaco, unbeaten league leaders under Filipe Luis, let the win slip in the second half and conceded a 2-2 home draw to Toulouse despite leading 2-0 at the break",
+      "post_match_source_url": "https://rmcsport.bfmtv.com/football/ligue-1/direct-monaco-toulouse-suivez-le-match-de-la-6e-journee-de-ligue-1_LS-202610100240.html",
+      "post_match_source_name": "RMC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-10T23:30:00+02:00",
+      "reliability_note": "Major French sports media live/report page; published same evening as the match ('l'ASM se saborde... concède le nul'); exact minute-of-day estimated (fetch blocked)",
+      "observed_match_fact": "Monaco entered the match as unbeaten Ligue 1 leaders; final 2-2 at Stade Louis II"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "process_notes": [
+    "Pre-match source ladder checked: Toulouse FC official site published both a pre-match presser (Tengstedt + Askou) and post-match presser; the pre-match presser noted Tengstedt '3 goals in 2 matches' — consistent with the research's existing awareness of Toulouse's attacking threat via H2H/form snapshot, and does not constitute a decisive uncited draw signal, so attribution remains match_variance with no missing_signal_candidates.",
+    "All post_match_published_at values carry timezone offsets per #383; page-level fetches were blocked by network policy so time-of-day precision is flagged in reliability_note for each entry; dates are confirmed via search-index metadata and URL date suffixes."
+  ]
+}
