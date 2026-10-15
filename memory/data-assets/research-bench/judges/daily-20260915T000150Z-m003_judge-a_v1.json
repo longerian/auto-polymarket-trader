@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m003",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0ac163f490bd97a01971ace1779015ed28cae3ae703bc68852a4048b02416b70",
+  "label": "CLEAR",
+  "confidence": 0.68,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-fixture-h2h-preview",
+    "evidence-1-eaglepredict-h2h-stats",
+    "evidence-3-laliga-com-official-fixtures-results"
+  ],
+  "rationale": "The research is internally consistent and adequately sourced for a medium-confidence home-lean. Core claims are corroborated across independent sources: league-table positions (Goal.com cross-checked vs sportstats365), H2H dominance (EaglePredict corroborated by Goal.com preview), and Osasuna's away frailty from the official LaLiga.com source. The assessment honestly discloses limitations (missing internal feature snapshot due to build_failed:fixture_unresolved, predicted rather than confirmed lineups, pending Sep 12 Osasuna result) and includes a genuine contrary case (fixture congestion, derby lookahead, Alvarez doubt) via The Athletic schedule evidence, which the probability blend (home 0.61 / draw 0.25 / away 0.14) appears to weigh rather than ignore. No vetoes and no signs of overconfidence — the medium confidence label matches the evidentiary gaps. Minor deductions: evidence-2 contains a vague description ('Celta-era opponents'), H2H counts are given as an imprecise range ('~20-21 of 28'), and the fatigue argument's Osasuna-away-relevance is diluted since the cited 2-0 upset was at El Sadar, not away. These weaken precision but do not undermine the directional conclusion; they justify confidence below CLEAR-typical highs but not a WATCH flag.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b2a724fb-2d1a-4df5-9f88-2ae959584b3a",
+    "run_id": "b2a724fb-2d1a-4df5-9f88-2ae959584b3a",
+    "model": "glm-5.2"
+  }
+}

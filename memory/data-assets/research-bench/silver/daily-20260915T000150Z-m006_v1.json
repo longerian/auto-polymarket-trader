@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m006",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-bayer04-de-official-club-site",
+      "evidence-2-soccervital",
+      "evidence-3-wikipedia-nk-celje-european-record",
+      "evidence-4-uefa-com-club-page"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

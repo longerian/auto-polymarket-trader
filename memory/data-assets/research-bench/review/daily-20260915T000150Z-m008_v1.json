@@ -1,0 +1,31 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m008",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-olympiacos-org-official-super-league-standings",
+          "evidence-2-wikipedia-2026-27-olympiacos-f-c-season",
+          "evidence-3-forebet-match-preview",
+          "evidence-4-wincomparator-match-preview",
+          "evidence-5-tactical-logic-ai-youtube-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-olympiacos-org-official-super-league-standings",
+          "evidence-2-wikipedia-2026-27-olympiacos-f-c-season",
+          "evidence-3-forebet-match-preview",
+          "evidence-5-tactical-logic-ai-youtube-preview"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement"
+  }
+]

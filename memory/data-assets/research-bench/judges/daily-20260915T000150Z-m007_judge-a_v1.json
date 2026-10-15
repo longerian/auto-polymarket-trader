@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260915T000150Z-m007",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-statz-dinamo-zagreb-stats-2026-2027",
+    "evidence-1-transfermarkt-gnk-dinamo-zagreb-schedule-26-27",
+    "evidence-3-fox-sports-be-er-sheva-israeli-premier-league-standings",
+    "evidence-5-transfermarkt-hapoel-beer-sheva-schedule-26-27"
+  ],
+  "rationale": "The away-first ranking is supported by multiple independent, reputable sources: Transfermarkt schedule data (evidence-1) confirming Dinamo's current league form and away win, Statz (evidence-0) quantifying strong overall metrics, and FOX Sports standings (evidence-3) documenting the hosts' poor home form — the latter being the most directly probative item for a home/away asymmetry. The YouTube xG preview (evidence-4) is a low-reliability source and was correctly weighted as corroborating rather than decisive. Reasoning is adequate: contrary evidence (Red Star home win, evidence-5) is surfaced and engaged in the contrary_case, the conflicting away-form signals between Statz and Transfermarkt are explicitly disclosed as a limitation rather than papered over, and the probability spread (0.42/0.30/0.28) appropriately reflects medium confidence with a substantial draw component rather than overconfidence. Minor weaknesses — missing H2H, 3-round small sample for Be'er Sheva, feature snapshot failure — are all self-disclosed and none is disqualifying. No overfitting to a single source; no signs of hindsight leakage. CLEAR with moderate confidence.",
+  "packet_digest": "sha256:8967548b6a3a756b37af0918666a8efc9eacdd9996d6dc1a8099dc1c25b3f061",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b3e64ebc-d145-4327-8621-cc6d5b36489a",
+    "run_id": "b3e64ebc-d145-4327-8621-cc6d5b36489a",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m007",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:8967548b6a3a756b37af0918666a8efc9eacdd9996d6dc1a8099dc1c25b3f061",
+  "label": "WATCH",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-1-transfermarkt-gnk-dinamo-zagreb-schedule-26-27",
+    "evidence-3-fox-sports-be-er-sheva-israeli-premier-league-standings",
+    "evidence-4-tactical-logic-ai-h-beer-sheva-vs-dinamo-zagreb-prediction-xg-analysis"
+  ],
+  "rationale": "The core 'away' thesis rests on a reasonably coherent evidence chain: Dinamo's strong domestic form (Transfermarkt schedule, reliable), Be'er Sheva's poor home form and negative GD in a 3-round sample (FOX Sports, reliable), and an xG projection favoring Dinamo (evidence-4). However, three issues keep this at WATCH rather than CLEAR: (1) the away-form conflict between Statz and Transfermarkt is acknowledged but never resolved, and Statz (evidence-0) is an aggregator of unknown reliability whose per-game stats may conflict with the 4-2 away win; (2) the only quantitative projection (evidence-4) is a YouTube 'AI' preview with no verifiable methodology — low reliability for a material claim; (3) the feature pipeline failed (build_failed:team_unresolved), so the assessment is external-research-only, and the honest limitations note a 3-round small sample for the hosts. Contrary evidence (evidence-5, home 1-0 vs Red Star) was properly surfaced and weighed in the contrary_case. The 0.42/0.30/0.28 distribution with medium confidence is defensible given mixed away signals and European cup dynamics, but the label is not CLEAR because the conclusion's most quantitative leg depends on weak sources and an explicit unresolved data conflict. No fabrication or hindsight indicators detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:9079eb8d-9d4f-44a2-8976-c3b6edf25826",
+    "run_id": "9079eb8d-9d4f-44a2-8976-c3b6edf25826",
+    "model": "glm-5.2"
+  }
+}

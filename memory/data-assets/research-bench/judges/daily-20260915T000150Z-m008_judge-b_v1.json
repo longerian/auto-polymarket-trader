@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260915T000150Z-m008",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:d79bc28f90e68d8b40c49acf5f4e6b47948ecd3657be5376d54018b8a7304052",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-olympiacos-org-official-super-league-standings",
+    "evidence-2-wikipedia-2026-27-olympiacos-f-c-season",
+    "evidence-3-forebet-match-preview",
+    "evidence-5-tactical-logic-ai-youtube-preview"
+  ],
+  "rationale": "The research is coherent and internally consistent: ranking (home > draw > away) is supported by an official standings table (evidence-0), an independent xG projection favoring the home side (evidence-5), and honest acknowledgment of Olympiacos's UCL qualifying exit (evidence-2) that tempers the home case. Limitations are candidly disclosed, including the failed internal feature pipeline (team_unresolved), reliance on external aggregator sources, small samples, and the absence of head-to-head history. A contrary case is articulated rather than suppressed. Two factors keep this at WATCH rather than CLEAR: (1) the quantitative xG anchor (evidence-5) comes from a low-authority automated YouTube preview, and the derived 0.48/0.27/0.25 distribution leans on it without methodological verification; (2) evidence-4 supports the away side with a small, opponent-quality-inflated sample, and the packet itself flags the adjustment as judgmental, so the away probability may be misestimated. No fabricated sources, no market-blind violations, no hindsight contamination indicators, and all evidence is timestamped before cutoff. Reasoning is adequate for a medium-confidence conclusion, but source quality is dominated by secondary aggregators plus one low-authority analytical source — adequate, not exemplary.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:2295e467-7cf8-47ec-814e-13a8f81ca2af",
+    "run_id": "2295e467-7cf8-47ec-814e-13a8f81ca2af",
+    "model": "glm-5.2"
+  }
+}

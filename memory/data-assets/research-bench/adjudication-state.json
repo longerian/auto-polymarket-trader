@@ -5675,5 +5675,45 @@
     "human_adjudication": "WATCH",
     "human_adjudicated_at": "2026-10-14T14:57:59.889802+00:00",
     "adjudication_note": "分歧(WATCH0.62/CLEAR0.72);Ararat1-4Sparta命中;0.55排序靠跨联赛prior驱动证据薄;与m016 prior族同;结果不豁免;2026-10-14 Discord #evolve 用户授权代裁"
+  },
+  "daily-20260915T000150Z-m003_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:5e44a67f4ff3699b",
+    "template_version": "1",
+    "completed_at": "2026-10-15T14:48:40.177770+00:00"
+  },
+  "daily-20260915T000150Z-m006_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:d3606eaf14c36ae1",
+    "template_version": "1",
+    "completed_at": "2026-10-15T14:48:40.183202+00:00"
+  },
+  "daily-20260915T000150Z-m007_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:3627692af4a8b238",
+    "template_version": "1",
+    "completed_at": "2026-10-15T14:48:40.188192+00:00"
+  },
+  "daily-20260915T000150Z-m008_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:d2cd7fdc633fdfce",
+    "template_version": "1",
+    "completed_at": "2026-10-15T14:48:40.193112+00:00"
   }
 }

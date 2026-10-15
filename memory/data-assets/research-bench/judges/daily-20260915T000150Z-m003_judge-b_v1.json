@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260915T000150Z-m003",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:0ac163f490bd97a01971ace1779015ed28cae3ae703bc68852a4048b02416b70",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-fixture-h2h-preview",
+    "evidence-1-eaglepredict-h2h-stats",
+    "evidence-3-laliga-com-official-fixtures-results",
+    "evidence-4-the-athletic-atletico-madrid-schedule"
+  ],
+  "rationale": "The research presents a coherent, well-sourced case for the home-first ranking. League-table claims are cross-checked (Goal.com vs sportstats365), H2H counts are corroborated by two independent sources, and the standings/form evidence comes from an official league source (LaLiga.com). A genuine contrary angle (fixture congestion, derby lookahead, Alvarez doubt) is explicitly sourced and engaged rather than ignored, and the probability blend (0.61/0.25/0.14) appropriately discounts for that risk instead of a naive home-boost. Limitations are candidly disclosed: no internal feature snapshot, predicted rather than confirmed lineups, and exclusion of stale reverse-fixture data. Weaknesses that keep confidence from being higher: evidence-2's claim text is partly garbled ('Celta-era opponents'), evidence-4 supports 'away' but its Osasuna-troubles-big-sides example is at El Sadar (their home ground), which is misapplied to an away-support argument for this venue, and no current-squad injury/suspension verification exists for 16 Sep. None of these undermine the core reasoning that a 4th-placed, H2H-dominant home side with a full-strength predicted XI should be ranked first at moderate probability. Medium confidence is an honest calibration. No veto triggers, no schema or market-binding violations detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0e4d41b3-cbc8-4ae7-ac9a-14b60af3d3d2",
+    "run_id": "0e4d41b3-cbc8-4ae7-ac9a-14b60af3d3d2",
+    "model": "glm-5.2"
+  }
+}

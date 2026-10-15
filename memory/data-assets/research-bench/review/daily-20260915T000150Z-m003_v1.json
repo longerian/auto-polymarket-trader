@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m003",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.68,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-fixture-h2h-preview",
+          "evidence-1-eaglepredict-h2h-stats",
+          "evidence-3-laliga-com-official-fixtures-results"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-fixture-h2h-preview",
+          "evidence-1-eaglepredict-h2h-stats",
+          "evidence-3-laliga-com-official-fixtures-results",
+          "evidence-4-the-athletic-atletico-madrid-schedule"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

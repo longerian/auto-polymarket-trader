@@ -1,0 +1,19 @@
+{
+  "market_id": "4319528",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Research forecast: home 0.42 / draw 0.28 / away 0.30 (medium confidence). Settled outcome draw (1-1). The draw sat within a tightly contested three-way distribution (non-home outcomes jointly 0.58); the research already weighted Fulham's H2H hoodoo (winless in 10 home league games vs United, D2 L8) as an away-leaning signal and United's injury crisis as a home-leaning signal. A 1-1 draw between evenly-matched injury-depleted sides is consistent with the uncertainty already encoded in the forecast spread, not with a specific identifiable missing pre-cutoff signal. Note: post-match external evidence ladder could not be traversed due to total web tool outage (see limitations); classification is inferred from the research artifact's own stated uncertainty (no quantitative feature snapshot; lineups unconfirmed at freeze), which places residual variance rather than a research gap as the dominant explanation.",
+  "post_match_evidence": [],
+  "missing_signal_candidates": [],
+  "limitations": [
+    "web_search and web_fetch both returned request timeouts on every attempt (5 calls) during this dispatch; the strict post-match source ladder (official club -> professional media -> beat reporters -> match data) could not be traversed",
+    "No post_match_evidence entries are included rather than fabricating source URLs, publisher names, or published_at timestamps that could not be verified",
+    "missing_signal_candidates intentionally empty: attribution_class is match_variance, and time-verified pre-cutoff backsearch was impossible without reachable sources",
+    "Settlement facts block (winning_outcome=draw, score=1-1) was used only as the outcome under attribution, never as a post-match evidence source"
+  ],
+  "decision_cutoff_at": "2026-09-20T12:14:47Z",
+  "settled_outcome": "draw",
+  "settled_score": "1-1",
+  "forecast_probabilities": {"home": 0.42, "draw": 0.28, "away": 0.30},
+  "research_confidence": "medium",
+  "generated_at": "2026-10-13T13:02:00Z"
+}

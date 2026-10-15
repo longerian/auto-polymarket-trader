@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260915T000150Z-m006",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:edb99973c52ab2705a4fcedfc1e6b24cf4cbf4d7c9703fb87cc07d4eb261e17b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-bayer04-de-official-club-site",
+    "evidence-2-soccervital",
+    "evidence-3-wikipedia-nk-celje-european-record",
+    "evidence-4-uefa-com-club-page"
+  ],
+  "rationale": "The assessment is well-constructed and internally consistent. Ranking (home > draw > away) with probabilities 0.68/0.20/0.12 is directly supported by the evidence: official club-site reports (highest reliability) establish Leverkusen's strong home form; the SoccerVital aggregation, though only a directional third-party indicator, is correctly weighted as such; Wikipedia/UEFA.com items establish Celje's genuine European pedigree and are honestly used to support the CONTRARY case rather than suppressed — a strong signal of epistemic integrity. The contrary case is substantive (rotation risk ahead of RB Leipzig, Celje's away-scoring streak and knockout pedigree) and is reflected in the medium confidence and draw/away tails rather than ignored. Limitations are candid and material (feature_snapshot build_failed, no lineup/team-news access, no primary Slovenian sources), which the medium confidence appropriately prices in. Veto list is empty and correctly so: no evidence of hindsight leakage, no fabricated sources, no overclaiming beyond what sources state. Minor deduction: reliance on a single aggregation site for the quantitative home/away power gap, and the 0.68 home probability is a judgment call the packet does not rigorously derive — hence CLEAR rather than a perfect score, and confidence below 0.9.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e780982e-4291-48e9-9b1b-b2045a25425c",
+    "run_id": "e780982e-4291-48e9-9b1b-b2045a25425c",
+    "model": "glm-5.2"
+  }
+}

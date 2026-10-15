@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m007",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0-statz-dinamo-zagreb-stats-2026-2027",
+          "evidence-1-transfermarkt-gnk-dinamo-zagreb-schedule-26-27",
+          "evidence-3-fox-sports-be-er-sheva-israeli-premier-league-standings",
+          "evidence-5-transfermarkt-hapoel-beer-sheva-schedule-26-27"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-1-transfermarkt-gnk-dinamo-zagreb-schedule-26-27",
+          "evidence-3-fox-sports-be-er-sheva-israeli-premier-league-standings",
+          "evidence-4-tactical-logic-ai-h-beer-sheva-vs-dinamo-zagreb-prediction-xg-analysis"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement"
+  }
+]

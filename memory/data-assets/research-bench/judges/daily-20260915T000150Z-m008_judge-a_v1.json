@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260915T000150Z-m008",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:d79bc28f90e68d8b40c49acf5f4e6b47948ecd3657be5376d54018b8a7304052",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-olympiacos-org-official-super-league-standings",
+    "evidence-2-wikipedia-2026-27-olympiacos-f-c-season",
+    "evidence-3-forebet-match-preview",
+    "evidence-4-wincomparator-match-preview",
+    "evidence-5-tactical-logic-ai-youtube-preview"
+  ],
+  "rationale": "The research is adequately sourced and internally consistent for a medium-confidence home-lean. Strengths: (1) an official primary source (Olympiacos.org standings) anchors the home side's domestic form; (2) Wikipedia corroborates the UCL-qualifying exit, a material adverse fact the researcher disclosed rather than hid; (3) away-side form is documented from two independent aggregators (Forebet, Wincomparator), and the contrary case is genuinely argued rather than strawmanned; (4) limitations are candidly stated, including the failed internal feature pipeline (team_unresolved) and the small, opponent-quality-inflated Jagiellonia sample, and the assessment appropriately falls back to external research only. Weaknesses that temper but do not overturn: the xG projection (evidence-5) rests on a single low-authority automated YouTube preview — given disproportionate weight as a quantitative anchor; aggregator stats are secondary sources with mixed-quality opposition; no head-to-head baseline exists. The final probability blend (0.48/0.27/0.25) is roughly consistent with the cited evidence mix, market_consistency is aligned, and no veto triggers are present. No evidence of hindsight contamination, result-peeking, or schema/binding violations. Verdict: CLEAR, with the noted reliance on a low-authority xG source being the main residual concern.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:309560f5-3662-4f02-9987-6c63b70c00fb",
+    "run_id": "309560f5-3662-4f02-9987-6c63b70c00fb",
+    "model": "glm-5.2"
+  }
+}

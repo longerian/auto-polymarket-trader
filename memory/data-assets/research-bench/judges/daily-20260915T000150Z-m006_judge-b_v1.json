@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m006",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:edb99973c52ab2705a4fcedfc1e6b24cf4cbf4d7c9703fb87cc07d4eb261e17b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-bayer04-de-official-club-site",
+    "evidence-2-soccervital",
+    "evidence-3-wikipedia-nk-celje-european-record"
+  ],
+  "rationale": "Research is adequate and internally consistent. Source mix is solid: two official-club match reports (high reliability, directly verifiable claims), a UEFA.com club page for opponent form, and Wikipedia for Celje's European run — the weakest quantitative input is the SoccerVital power-ranking aggregation, which the packet itself flags as 'directional indicator only'. Reasoning quality is good: the ranking (home > draw > away) is supported by a clear talent/venue gap, a stated probability distribution (0.68/0.20/0.12) matches the 'medium confidence, aligned' self-assessment, and a genuine contrary_case is constructed from the strongest opposing evidence (Celje's CL play-off pedigree, eight-match away-scoring streak, likely Leverkusen rotation) rather than dismissed. Limitations are honestly disclosed, including the internal feature-snapshot build failure — appropriately reflected in the medium confidence rather than hidden. No veto triggers: no circular reasoning, no unsupported certainty, no market-derived information leakage into the market-blind forecast. Minor deduction: only two league matches inform Leverkusen's form (small sample), opponent lineup uncertainty is unresolved, and the 0.68 home probability leans heavily on one third-party aggregator — but these are calibration caveats, not integrity defects.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:75241481-530d-4e56-9e06-24f256498e22",
+    "run_id": "75241481-530d-4e56-9e06-24f256498e22",
+    "model": "glm-5.2"
+  }
+}
