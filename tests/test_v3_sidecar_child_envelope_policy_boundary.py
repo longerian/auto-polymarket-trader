@@ -25,9 +25,32 @@ accepted external handle is proven embedded inside the canonical input
 bytes, and mutated input bytes always change the digest and fail the
 genuine source relation even after a fully self-consistent rebuild —
 they never alias the original proof. The V3-02 validity gates
-themselves are shown rejecting zero/bool attempts and boundary
-inversions with fixed value-free errors while still choosing nothing
-among the values they accept, deadline-equal-to-schedule included.
+themselves are shown rejecting zero/bool/negative attempts and
+boundary inversions with fixed value-free errors while still choosing
+nothing among the values they accept, deadline-equal-to-schedule
+included.
+
+The Codex R1 additions characterize the adjacent exact behavior:
+empty/blank input references and malformed input-hash digests reject
+value-free at the V3-02 gate and drifted row hash columns reject as
+``None`` at the codec gate; an attempt bound of ``2**63`` — one past
+the signed 64-bit SQLite INTEGER range — is currently accepted by the
+value gate, encodes canonically, and admits as a complete detached
+batch, so it is recorded here as structurally admissible but writer
+and policy *undecided*, never authorized, exactly because no writer
+exists to accept or refuse it durably; a syntactically
+content-addressed ``input_ref`` derived from the exact input digest
+admits as a plain candidate — and so does one carrying a mismatched
+digest, proving the codec never parses or dereferences the reference
+and no immutable resolver, namespace, or byte publication exists.
+Genuine source and embedded-handle drift against a different or
+mutated completion is deliberately not duplicated here: it is owned
+and proven by the named d3b suite tests
+``test_different_durable_scenes_never_alias_source_bytes``,
+``test_source_subset_and_altered_handle_return_none``,
+``test_altered_embedded_handle_returns_none``, and
+``test_nested_handle_mutation_cannot_source``, whose continued
+existence this module guards.
 """
 
 import copy
@@ -64,6 +87,25 @@ c4c2 = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(c4c2)
 c4b1 = c4c2.c4c1.c4b1
 
+# The focused d3b suite owns genuine source and embedded-handle drift
+# coverage; loading it file-direct lets the gap guard below assert the
+# owning tests still exist instead of duplicating them here.
+_D3B_SPEC = importlib.util.spec_from_file_location(
+    "focused_d3b_child_envelope_policy_boundary_reference",
+    Path(__file__).resolve().parent / "test_v3_sidecar_child_binding_evidence.py",
+)
+d3b = importlib.util.module_from_spec(_D3B_SPEC)
+_D3B_SPEC.loader.exec_module(d3b)
+
+#: The d3b tests that own genuine source/handle drift admission; this
+#: module characterizes the d4a deltas and never repeats their probes.
+_D3B_DRIFT_OWNERS = (
+    "test_different_durable_scenes_never_alias_source_bytes",
+    "test_source_subset_and_altered_handle_return_none",
+    "test_altered_embedded_handle_returns_none",
+    "test_nested_handle_mutation_cannot_source",
+)
+
 #: Caller-chosen untrusted sample scheduling instants — plain data no
 #: audited source fixes and this characterization never authorizes.
 CREATED_AT = datetime(2026, 10, 15, 8, 30, tzinfo=UTC)
@@ -83,6 +125,14 @@ VARIANT_A = {"max_attempts": 1, "deadline_at": CREATED_AT + timedelta(hours=6)}
 
 #: Envelope variant B: seven attempts, a forty-eight-hour cutoff.
 VARIANT_B = {"max_attempts": 7, "deadline_at": CREATED_AT + timedelta(hours=48)}
+
+#: One past the signed 64-bit SQLite INTEGER maximum (``2**63 - 1``):
+#: the attempt bound the current value gate still accepts.
+OVERSIZED_ATTEMPTS = 2**63
+
+#: Syntactic prefix of a sample content-addressed reference; nothing
+#: in the audited layers defines or dereferences this namespace.
+CONTENT_ADDRESSED_PREFIX = "v3://child-inputs/sha256:"
 
 #: Every durable table the genuine scene can touch; the no-write proof
 #: counts them all before and after encoding and validation.
@@ -176,6 +226,7 @@ def _variant_rows(
     deadline_at: datetime,
     policy: str = POLICY_CONTRACT,
     policy_version: int = POLICY_CONTRACT_VERSION,
+    input_ref: str = INPUT_REF,
 ):
     """One complete valid detached batch under one envelope choice.
 
@@ -194,6 +245,7 @@ def _variant_rows(
             input_hash=input_ev.sha256,
             max_attempts=max_attempts,
             deadline_at=deadline_at,
+            input_ref=input_ref,
         )
         snapshot_ev = encode_sidecar_child_job_snapshot(job)
         envelope_ev = encode_sidecar_child_binding_envelope(
@@ -526,3 +578,149 @@ def test_validity_gates_reject_invalid_scalars_but_choose_nothing(tmp_path):
         assert (
             rows_equal[0]["envelope_fingerprint"] != (rows_b[0]["envelope_fingerprint"])
         )
+
+
+def test_negative_attempts_empty_ref_and_bad_digest_fail_value_free(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "reject.db") as scene:
+        completion, _ = _committed(scene)
+        specs = project_sidecar_child_job_specs(completion)
+        spec = specs[0]
+        input_ev = encode_sidecar_child_input_payload(spec)
+        negative = {**VARIANT_A, "max_attempts": -1}
+        # Each invalid scalar rejects at the V3-02 value gate with one
+        # fixed value-free message naming only the expectation.
+        with pytest.raises(ValueError, match="max_attempts must be at least 1"):
+            _envelope_job(spec, input_hash=input_ev.sha256, **negative)
+        for bad_ref in ("", "   "):
+            with pytest.raises(ValueError, match="input_ref must be non-empty text"):
+                _envelope_job(
+                    spec,
+                    input_hash=input_ev.sha256,
+                    input_ref=bad_ref,
+                    **VARIANT_A,
+                )
+        for bad_hash in ("A" * 64, "a" * 63, "z" * 64, "", "0" * 63 + "G"):
+            with pytest.raises(
+                ValueError, match="input_hash must be a lowercase SHA-256 hex digest"
+            ):
+                _envelope_job(spec, input_hash=bad_hash, **VARIANT_A)
+
+
+def test_row_hash_drift_returns_none(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "hash-drift.db") as scene:
+        completion, _ = _committed(scene)
+        _, rows = _variant_rows(completion, **VARIANT_A)
+        for column in ("child_input_hash", "envelope_fingerprint"):
+            drifted = copy.deepcopy(rows)
+            drifted[0][column] = "0" * 64
+            assert (
+                validate_sidecar_child_binding_evidence_rows(completion, drifted)
+                is None
+            ), column
+
+
+# --  5. the attempt bound beyond the signed 64-bit store range ------------------------
+
+
+@pytest.mark.v3_characterization
+def test_attempt_bound_beyond_signed_sqlite_range_admits_undecided(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "oversized.db") as scene:
+        completion, _ = _committed(scene)
+        specs = project_sidecar_child_job_specs(completion)
+        input_ev = encode_sidecar_child_input_payload(specs[0])
+        # Current exact behavior, probed not assumed: 2**63 is one past
+        # the signed 64-bit SQLite INTEGER maximum, yet the V3-02 value
+        # gate accepts any int >= 1, the canonical JSON carries it, and
+        # the complete detached batch admits.
+        assert OVERSIZED_ATTEMPTS == 2**63
+        job = _envelope_job(
+            specs[0],
+            input_hash=input_ev.sha256,
+            max_attempts=OVERSIZED_ATTEMPTS,
+            deadline_at=VARIANT_A["deadline_at"],
+        )
+        assert job.max_attempts == OVERSIZED_ATTEMPTS
+        encode_sidecar_child_job_snapshot(job)
+        path = scene.store.path
+        before = {table: c4c2._row_count(path, table) for table in _DURABLE_TABLES}
+        _, rows = _variant_rows(
+            completion, **{**VARIANT_A, "max_attempts": OVERSIZED_ATTEMPTS}
+        )
+        structure = validate_sidecar_child_binding_evidence_rows(completion, rows)
+        assert structure is not None
+        assert [row.child_max_attempts for row in structure.rows] == [
+            OVERSIZED_ATTEMPTS
+        ] * len(specs)
+        after = {table: c4c2._row_count(path, table) for table in _DURABLE_TABLES}
+        # Structurally admissible is recorded as exactly that — never
+        # authorized. Whether any future writer could persist this
+        # bound (a signed 64-bit column could not hold it) is an open
+        # writer-side decision precisely because no writer exists;
+        # nothing was written and no child was registered.
+        assert after == before
+        assert after["daily_review_sidecar_child_job_bindings"] == 0
+        assert after["jobs"] == before["jobs"]
+
+
+# --  6. a syntactically content-addressed reference is a candidate only ---------------
+
+
+@pytest.mark.v3_characterization
+def test_content_addressed_input_ref_stays_candidate_only(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "content-addressed.db") as scene:
+        completion, _ = _committed(scene)
+        _, plain = _variant_rows(completion, **VARIANT_A)
+        addressed = CONTENT_ADDRESSED_PREFIX + plain[0]["child_input_payload_sha256"]
+        path = scene.store.path
+        before = {table: c4c2._row_count(path, table) for table in _DURABLE_TABLES}
+        # A reference derived from unit 1's exact input digest admits
+        # as a plain candidate: the structural result carries it
+        # verbatim, and every unit still carries its own genuine
+        # per-unit input digest beside it.
+        _, rows_ca = _variant_rows(completion, input_ref=addressed, **VARIANT_A)
+        structure_ca = validate_sidecar_child_binding_evidence_rows(completion, rows_ca)
+        assert structure_ca is not None
+        assert all(row.child_input_ref == addressed for row in structure_ca.rows)
+        assert (
+            addressed
+            == CONTENT_ADDRESSED_PREFIX + structure_ca.rows[0].child_input_hash
+        )
+        for row_ca, plain_row in zip(structure_ca.rows, plain):
+            assert row_ca.child_input_hash == plain_row["child_input_payload_sha256"]
+        # The codec has no resolver semantics at all: a reference whose
+        # embedded digest matches no unit's input bytes admits just as
+        # freely, carried verbatim — proof the reference is never
+        # parsed, dereferenced, or proven by these layers.
+        mismatched = CONTENT_ADDRESSED_PREFIX + "0" * 64
+        _, rows_wrong = _variant_rows(completion, input_ref=mismatched, **VARIANT_A)
+        structure_wrong = validate_sidecar_child_binding_evidence_rows(
+            completion, rows_wrong
+        )
+        assert structure_wrong is not None
+        assert all(row.child_input_ref == mismatched for row in structure_wrong.rows)
+        for row_wrong, plain_row in zip(structure_wrong.rows, plain):
+            assert row_wrong.child_input_hash == plain_row["child_input_payload_sha256"]
+        # No namespace, publication, or resolution happened anywhere:
+        # a matching digest alone still proves nothing about durable
+        # bytes, and nothing was written or registered.
+        after = {table: c4c2._row_count(path, table) for table in _DURABLE_TABLES}
+        assert after == before
+        assert after["daily_review_sidecar_child_job_bindings"] == 0
+
+
+# --  7. explicit non-duplication of d3b-owned drift coverage --------------------------
+
+
+def test_source_and_handle_drift_stays_owned_by_the_d3b_suite():
+    """The drift gap is covered by the named d3b tests, not repeated.
+
+    Genuine-source and embedded-handle drift against a different or
+    mutated completion — cross-scene aliasing, source subsets, altered
+    adjacent or embedded handles, nested handle mutation at the source
+    entry — is owned by the focused d3b suite. This guard makes that
+    ownership explicit and fails if any owner is renamed away.
+    """
+
+    for name in _D3B_DRIFT_OWNERS:
+        owner = getattr(d3b, name, None)
+        assert callable(owner), name
