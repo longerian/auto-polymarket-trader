@@ -139,14 +139,24 @@ def _ensure_row_factory(conn) -> None:
         conn.row_factory = sqlite3.Row
 
 
-def _matches_cached(conn) -> list[dict[str, Any]]:
-    """Per-connection match base with a cheap validity token (final_score
-    observation count) so a mutated warehouse invalidates the cache."""
-    token_row = conn.execute(
-        "SELECT COUNT(*) FROM feature_observations "
+def _conn_token(conn) -> tuple:
+    """Cache validity token: database identity + observation size —
+    a mutated warehouse (or a different database reusing a recycled
+    connection id) invalidates the cached match base."""
+    db_list = tuple(
+        row[0:3] for row in conn.execute("PRAGMA database_list").fetchall()
+    )
+    row = conn.execute(
+        "SELECT COUNT(*), COALESCE(MAX(id), 0) FROM feature_observations "
         "WHERE feature_key = 'final_score'"
     ).fetchone()
-    token = token_row[0]
+    return (db_list, row[0], row[1])
+
+
+def _matches_cached(conn) -> list[dict[str, Any]]:
+    """Per-connection match base with a validity token so a mutated
+    warehouse invalidates the cache."""
+    token = _conn_token(conn)
     cache = getattr(_matches_cached, "_cache", None)
     if cache is None:
         cache = {}
