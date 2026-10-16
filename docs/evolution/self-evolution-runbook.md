@@ -291,6 +291,25 @@ lessons-learned.md #2/#8/#12 小节只保留已裁定、低频变更的经验结
 （永不参与 pin）。变更钉住小节需一次性 re-pin：改 BACKFILLS 后
 `--recompute`（先例 5724ca4 / PR #424）。
 
+**合并后翻转（防回打，#425 follow-up P2-1）**：任何 re-pin PR 合并后、
+下一次 21:05 auto-backup 之前，必须把仓库侧翻转回 workspace
+（否则 backup_memory.sh 的 rsync 会用 stale 的 workspace 副本回打
+刚合并的 lessons-learned.md）：
+
+```bash
+cp ~/Documents/auto-polymarket-trader/memory/patterns/lessons-learned.md \
+   ~/.openclaw/workspace/memory/polymarket/patterns/lessons-learned.md
+sha256sum ~/Documents/auto-polymarket-trader/memory/patterns/lessons-learned.md \
+         ~/.openclaw/workspace/memory/polymarket/patterns/lessons-learned.md
+# 两侧哈希必须一致
+```
+
+`lesson-stats.md` 是每日推进的活账本（workspace 为 SSOT），无需翻转。
+机制兕底：backup_memory.sh 在 rsync 后、commit 前会跑
+`scripts/backfill_lineage_citations.py --proposal-id evo-20261001-001
+--verify-pins` 做一致性检查，不一致打 WARN（fail-soft，备份不阻断）
+并提示「workspace 翻转未执行，见 runbook」。
+
 ### First run a dry-run
 
 ```bash

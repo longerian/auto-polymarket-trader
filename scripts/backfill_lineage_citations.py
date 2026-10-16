@@ -63,6 +63,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -142,6 +143,80 @@ BACKFILLS: dict[str, dict] = {
 }
 
 
+def _pinned_sections_from_file(path: Path) -> dict[int, str]:
+    """Extract `### N. ...` sections (heading + body) from the lessons file.
+
+    Mirrors the parsing in tests/test_i425_stats_pin_split.py so the
+    fail-soft backup-time check (backup_memory.sh, issue #425 follow-up)
+    sees exactly what the CI drift check sees.
+    """
+    out: dict[int, list[str]] = {}
+    current: int | None = None
+    for line in path.read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"^(### \d+(?:\.\d+)?\. )", line)
+        if m:
+            current = int(float(line.split()[1].rstrip(".")))
+            out[current] = [line]
+        elif current is not None:
+            if line.startswith("#"):
+                current = None
+            else:
+                out[current].append(line)
+    return {
+        n: "\n".join(lines).rstrip("\n") for n, lines in out.items()
+    }
+
+
+def _verify_pins(
+    lineage: LineageStore, proposal_id: str, lessons_path: Path
+) -> list[str]:
+    """Compare pinned-section hashes of the LIVE lessons file against the
+    citation record in lineage.jsonl (falling back to BACKFILLS).
+
+    Fail-soft by design: callers print WARN lines and keep going (the
+    21:05 auto-backup must never be blocked), but a mismatch means the
+    repo-side lessons file no longer matches the pinned lineage record —
+    almost always the workspace copy was not flipped after a re-pin merge
+    (see docs/evolution/self-evolution-runbook.md, 「合并后翻转」).
+    """
+    entry = BACKFILLS[proposal_id]
+    expected: dict[str, str] = {}
+    for r in lineage.all_records():
+        if (
+            r["record_type"] == "proposal_cited_lessons"
+            and r["proposal_id"] == proposal_id
+        ):
+            expected = {
+                ref["lesson_id"]: ref["source_hash"]
+                for ref in r["lesson_refs"]
+            }
+            break
+    if not expected:
+        expected = {
+            ref["lesson_id"]: ref["source_hash"]
+            for ref in entry["lesson_refs"]
+        }
+    sections = _pinned_sections_from_file(lessons_path)
+    lines = []
+    mismatch = False
+    for lesson_id, want in sorted(expected.items()):
+        n = int(lesson_id.split("#")[1])
+        got = _source_hash(sections[n]) if n in sections else "<missing>"
+        ok = got == want
+        mismatch = mismatch or not ok
+        lines.append(
+            f"  {'OK ' if ok else 'DRIFT'} {lesson_id}: "
+            f"file={got[:19]}… lineage={want[:19]}…"
+        )
+    lines.insert(0, "VERIFY-PINS: " + ("FAIL" if mismatch else "PASS"))
+    if mismatch:
+        lines.append(
+            "WARN: workspace 翻转未执行，见 runbook "
+            "(docs/evolution/self-evolution-runbook.md 「合并后翻转」)"
+        )
+    return lines
+
+
 def _verify_chain(
     lineage: LineageStore, proposal_id: str, experiment_id: str
 ) -> list[str]:
@@ -184,6 +259,11 @@ def main() -> int:
                         default=Path("data/lesson-registry"))
     parser.add_argument("--verify", action="store_true",
                         help="read-only: report chain status, write nothing")
+    parser.add_argument("--verify-pins", action="store_true",
+                        help="read-only: compare pinned-section hashes of "
+                             "memory/patterns/lessons-learned.md against "
+                             "the lineage citation record; WARN-only, "
+                             "always exit 0 (fail-soft for auto-backup)")
     parser.add_argument("--recompute", action="store_true",
                         help="rewrite the existing citation record in place "
                              "with the current BACKFILLS refs and rebuild "
@@ -210,6 +290,16 @@ def main() -> int:
         )
         print("VERIFY:", "PASS" if ok else "FAIL")
         return 0 if ok else 1
+
+    if args.verify_pins:
+        # #425 follow-up P2-2: fail-soft pinned-section consistency check
+        # invoked by backup_memory.sh (workspace cron, 21:05 daily).
+        for line in _verify_pins(
+            lineage, args.proposal_id, ROOT / "memory" / "patterns"
+            / "lessons-learned.md"
+        ):
+            print(line)
+        return 0
 
     if args.recompute:
         # P2-3 migration path: rewrite the existing citation record with
