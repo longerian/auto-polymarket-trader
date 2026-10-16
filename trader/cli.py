@@ -603,7 +603,9 @@ def _v1s_shadow_phase(
             }
         )
         # quota gate transition (kimi → glm → no_run), fail-closed
-        transition = classify_delegation(shadow_record)
+        transition = classify_delegation(
+            shadow_record, state=quota_state["state"]
+        )
         if transition is not None and transition != quota_state["state"]:
             _record_transition(
                 transition,

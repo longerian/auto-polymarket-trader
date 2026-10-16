@@ -87,7 +87,19 @@ def load_quota_state(path: Path) -> dict[str, Any]:
             "updated_at": None,
             "evidence": [],
         }
-    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        # corrupt/unreadable daily state (partial write, disk hiccup)
+        # — #429 review P2-1: never let the read escape into the V1S
+        # finisher; fail-closed to the fresh kimi default (the gate
+        # re-derives from evidence on the next transition record).
+        return {
+            "schema": V1S_QUOTA_STATE_SCHEMA,
+            "state": QUOTA_KIMI,
+            "updated_at": None,
+            "evidence": [],
+        }
     if not isinstance(data, dict) or data.get("state") not in (
         QUOTA_KIMI,
         QUOTA_GLM,
@@ -121,8 +133,19 @@ def save_quota_state(
     tmp.replace(path)
 
 
-def classify_delegation(record: Any) -> str | None:
+def classify_delegation(
+    record: Any,
+    *,
+    state: str | None = None,
+) -> str | None:
     """Quota-gate transition implied by one delegation record, or None.
+
+    ``state`` is the CURRENT daily gate state (kimi/glm/no_run) so a
+    ``failed_provider`` outcome can distinguish "primary died, GLM
+    not yet tried" from "GLM was already the producer and also died"
+    (#429 review P1-2 — the pre-fix version mapped every
+    failed_provider straight to NO_RUN, closing the whole day without
+    ever attempting GLM).
 
     Mapping (fail-closed, conservative):
 
@@ -131,9 +154,15 @@ def classify_delegation(record: Any) -> str | None:
     - any completed/terminal record evidencing a kimi quota/rate/bill
       fallback (native-provider failover to GLM) ⇒ :data:`QUOTA_GLM`
       — the day's remaining spawns degrade fully to GLM;
-    - a terminal provider failure where the fallback layer was already
-      native-provider (Kimi AND GLM both unavailable) ⇒
-      :data:`QUOTA_NO_RUN` — the day closes as NO_RUN (non-fault).
+    - ``failed_provider`` WITH evidence GLM was already tried (the
+      day state is glm, the effective model is glm-family, or the
+      fallback layer was already native-provider — kimi AND GLM both
+      unavailable) ⇒ :data:`QUOTA_NO_RUN`;
+    - ``failed_provider`` WITHOUT GLM-tried evidence (transient
+      provider failure, e.g. a nonzero spawn exit before any fallback
+      engaged) ⇒ :data:`QUOTA_GLM` — the next spawn is pinned to the
+      GLM fallback ref and the day does NOT close on the first
+      transient fault.
     """
     status = getattr(record, "status", None)
     status_value = getattr(status, "value", status)
@@ -150,16 +179,23 @@ def classify_delegation(record: Any) -> str | None:
         if fallback_reason is not None
         else None
     )
+    _ = fallback_reason_value
+    glm_already_tried = (
+        fallback_layer_value == "native_provider"
+        or state == QUOTA_GLM
+        or "glm" in effective_model.lower()
+    )
     if status_value == "failed_provider":
-        if fallback_layer_value == "native_provider" or effective_model:
+        if glm_already_tried:
             # the native chain (kimi primary → GLM fallback) exhausted
             return QUOTA_NO_RUN
-        return QUOTA_NO_RUN
+        # transient provider death with GLM never attempted — retry
+        # the day's remaining spawns fully degraded to GLM
+        return QUOTA_GLM
     if fallback_layer_value == "native_provider" and effective_model:
         # proven native failover (typically kimi 403/quota → GLM):
         # degrade the day's remaining V1S spawns to GLM in full
         return QUOTA_GLM
-    _ = fallback_reason_value
     return None
 
 

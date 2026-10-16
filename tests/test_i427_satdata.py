@@ -729,6 +729,112 @@ def test_quota_gate_three_states(tmp_path):
     path = quota_state_path(tmp_path / "runs", datetime(2026, 10, 16, tzinfo=UTC))
     save_quota_state(path, load_quota_state(path), now=datetime.now(tz=UTC))
     assert load_quota_state(path)["state"] == QUOTA_KIMI
+
+
+def test_classify_delegation_transient_failure_retries_glm():
+    """#429 P1-2: failed_provider with NO GLM-tried evidence (e.g. a
+    nonzero spawn exit before any fallback engaged) must degrade to
+    GLM for a retry — not close the whole day as NO_RUN."""
+    transient = SimpleNamespace(
+        status=SimpleNamespace(value="failed_provider"),
+        effective_model="",  # spawn died before a winner was recorded
+        fallback_layer=FallbackLayer.NONE,
+        fallback_reason=FallbackReason.PROVIDER,
+    )
+    # day still on kimi → retry on GLM (next spawn pinned glm)
+    assert classify_delegation(transient, state=QUOTA_KIMI) == QUOTA_GLM
+    # day already degraded to glm and glm ALSO died → close the day
+    assert classify_delegation(transient, state=QUOTA_GLM) == QUOTA_NO_RUN
+    # effective model already glm-family → glm was tried → NO_RUN
+    glm_died = SimpleNamespace(
+        status=SimpleNamespace(value="failed_provider"),
+        effective_model="zai/glm-5.2",
+        fallback_layer=FallbackLayer.NONE,
+        fallback_reason=FallbackReason.PROVIDER,
+    )
+    assert classify_delegation(glm_died, state=QUOTA_KIMI) == QUOTA_NO_RUN
+    # no state supplied + no glm evidence → conservative GLM retry
+    assert classify_delegation(transient) == QUOTA_GLM
+
+
+def test_quota_gate_transient_spawn_nonzero_pins_glm_retry(tmp_path, monkeypatch):
+    """#429 P1-2 end-to-end: a nonzero (transient) spawn exit on the
+    first candidate degrades the day to GLM; the second candidate's
+    spawn is pinned to the repo GLM fallback ref and the day does
+    NOT close as NO_RUN."""
+    import trader.k3_dispatch as k3
+    from trader.cli import _v1s_shadow_phase
+
+    class _FlakySpawn(_WritingSpawn):
+        def __init__(self):
+            super().__init__(effective_model="zai/glm-5.2")
+            self.calls = 0
+
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kw):
+            self.calls += 1
+            if self.calls == 1:
+                # transient provider death: nonzero exit, no winner
+                return SimpleNamespace(
+                    returncode=1,
+                    effective_model="",
+                    fallback_used=False,
+                    fallback_layer=FallbackLayer.NONE,
+                    fallback_reason=FallbackReason.PROVIDER,
+                    raw_trace=None,
+                )
+            # GLM-pinned retry succeeds as a PROVEN native failover
+            # (fallback_used=True — a bare GLM win without fallback
+            # proof is a route mismatch, k3 fail-closed law)
+            outcome = super().__call__(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kw,
+            )
+            outcome.fallback_used = True
+            outcome.fallback_layer = FallbackLayer.NATIVE_PROVIDER
+            outcome.fallback_reason = FallbackReason.QUOTA
+            return outcome
+
+    spawn = _FlakySpawn()
+    monkeypatch.setattr(k3, "spawn_specialist", spawn)
+    budget_guard: dict = {}
+    results: list[dict] = []
+    runs_dir = tmp_path / "runs"
+    now = datetime.now(tz=UTC)
+    _v1s_shadow_phase(
+        enabled=True,
+        delegate=delegate_t24_candidate,
+        model_ref="kimi/kimi-for-coding",
+        run_id="run-1",
+        workflow_id="wf-1",
+        ordered_keys=["k1", "k2"],
+        by_key={k: _candidate(key=k) for k in ("k1", "k2")},
+        live_research_dir=tmp_path / "research",
+        shadow_research_dir=tmp_path / "research-v1s-shadow",
+        runs_dir=runs_dir,
+        time_budget_seconds=30,
+        now=now,
+        budget_probe=lambda: 600.0,
+        promote_lock=None,
+        wall_remaining=lambda: 600.0,
+        budget_allows=lambda remaining: True,
+        budget_guard=budget_guard,
+        results_out=results,
+        # dry_run=False — spawn_specialist is monkeypatched, so zero
+        # real model quota is consumed
+    )
+    # both candidates dispatched (day NOT closed on the transient fault)
+    assert spawn.calls == 2
+    assert len(results) == 2
+    assert "v1s_no_run" not in budget_guard
+    # candidate 1: kimi-primary spawn died nonzero (no override —
+    # nothing recorded); candidate 2: pinned to the repo GLM fallback
+    # ref, completed valid through a proven native failover
+    assert spawn.model_overrides == ["zai/glm-5.2"]
+    assert results[1]["status"] == "completed_valid"
+    state = load_quota_state(quota_state_path(runs_dir, now))
+    assert state["state"] == QUOTA_GLM
 def test_quota_gate_no_run_skips_remaining_candidates(tmp_path):
     from trader.cli import _v1s_shadow_phase
 
