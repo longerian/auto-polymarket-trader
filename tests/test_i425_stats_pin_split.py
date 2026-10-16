@@ -110,6 +110,54 @@ class TestSplitStructure:
                 )
 
 
+class TestRedTeamTamperDetection:
+    """#425 follow-up P3: mutate a pinned section and prove the drift
+    check logic actually goes RED (a green-only test can't guard anything)."""
+
+    def test_tampered_pinned_section_turns_check_red(self):
+        """Tamper section #2's body in an in-memory copy; the exact
+        assertion of test_pinned_sections_match_source_file must FAIL."""
+        text = LESSONS.read_text(encoding="utf-8")
+        tampered = text.replace(
+            "此后每日带日期证据一律记入 lesson-stats.md 的 #2 feed",
+            "TAMPERED: 结论被纂改，钉住小节被污染",
+            1,
+        )
+        assert tampered != text, "tamper substitution did not apply"
+        assert _pinned_hashes(tampered) != _backfill_hashes(), (
+            "mutating a pinned section must break the pinned-hash equality "
+            "(drift check is insensitive — #425 regression)"
+        )
+
+    def test_verify_pins_flag_flags_tampered_file(self, tmp_path: Path):
+        """The --verify-pins backup-time check (P2-2) must report FAIL
+        lines (with the runbook hint) on a tampered lessons file, yet
+        still exit 0 (fail-soft for the 21:05 cron)."""
+        import subprocess
+        import sys
+
+        from scripts import backfill_lineage_citations as bfl
+
+        text = LESSONS.read_text(encoding="utf-8")
+        tampered_path = tmp_path / "lessons-learned.md"
+        tampered_path.write_text(
+            text.replace("### 2. 低概率区间风险（观察）",
+                         "### 2. 低概率区间风险（观察·被纂改）", 1),
+            encoding="utf-8",
+        )
+        lineage = bfl.LineageStore(REPO / "data" / "lesson-registry")
+        lines = bfl._verify_pins(
+            lineage, "evo-20261001-001", tampered_path
+        )
+        assert lines[0] == "VERIFY-PINS: FAIL"
+        assert any("workspace 翻转未执行，见 runbook" in ln for ln in lines)
+        # sanity: untampered file passes
+        ok_lines = bfl._verify_pins(
+            lineage, "evo-20261001-001", LESSONS
+        )
+        assert ok_lines[0] == "VERIFY-PINS: PASS"
+
+
 class TestDailyStatsAdvanceDoesNotDriftPins:
     """Core acceptance line (#425): simulate the full chain
     'daily review advances stats + auto-backup commits the memory tree'
