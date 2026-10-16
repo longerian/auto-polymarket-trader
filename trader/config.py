@@ -430,6 +430,26 @@ class V1LShadowConfig(BaseModel):
         return self
 
 
+class V1SShadowConfig(BaseModel):
+    """#427 V1S shadow-arm configuration (ISOLATED arm identity).
+
+    Top-level — NOT under ``[strategy_v2]`` — for the same reason as
+    the #420 V1L section: ``strategy_v2_config_revision`` (the live
+    v1.1.1 decision identity hash) must stay byte-for-byte unaffected
+    by enabling the shadow arm.
+
+    The arm's single variable is the saturated PIT data block
+    (``trader.football.pit_saturated``); the production flag
+    ``strategy_v2.feature_snapshot_in_research`` stays OFF and the
+    V1S block is injected only through this section. Prediction-only:
+    the arm never places orders.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+
+
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -441,6 +461,11 @@ class AppConfig(BaseModel):
     #: Default OFF; absent section = factory default (baseline
     #: configs keep loading unchanged).
     v1l_shadow: V1LShadowConfig = Field(default_factory=V1LShadowConfig)
+
+    #: #427 V1S shadow arm (saturated PIT data block injection).
+    #: Default OFF; absent section = factory default (baseline
+    #: configs keep loading unchanged).
+    v1s_shadow: V1SShadowConfig = Field(default_factory=V1SShadowConfig)
 
     risk: RiskConfig
     trading: TradingConfig
