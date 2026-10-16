@@ -27,23 +27,24 @@ from __future__ import annotations
 import json
 import math
 import sqlite3
+import threading
+import time
 from pathlib import Path
 
 import pytest
 
+import trader.v1l_eval as v1l_eval
 from trader.cli import main
 from trader.v1l_eval import (
     backfill_v1l_eval,
-    find_pair_logs,
     market_implied_probs,
     v1l_eval_summary,
 )
 from trader.v1l_records import (
+    append_paired_decision,
     paired_decision_record,
     summarize_v1l_eval,
-    append_paired_decision,
 )
-
 
 # ── fixture builders ────────────────────────────────────────────────────
 
@@ -405,12 +406,21 @@ def test_dry_run_leaves_log_untouched(repo):
 # ── summary + stage machine ─────────────────────────────────────────────
 
 
-def _settled_row(net_v1l: float, net_live: float, brier_v1l: float, brier_live: float):
+def _settled_row(
+    net_v1l: float,
+    net_live: float,
+    brier_v1l: float,
+    brier_live: float,
+    gross_v1l: float | None = None,
+):
+    # gross defaults to net (zero-fee caliber) so existing tests keep
+    # their hand-computed expectations.
     return {
         "settled": True,
         "g1": {"brier_v1l": brier_v1l, "brier_live": brier_live, "brier_market": None},
         "g2": {"clv_v1l": 0.1, "clv_live": 0.05},
         "g3": {
+            "gross_roi_v1l": net_v1l if gross_v1l is None else gross_v1l,
             "net_roi_v1l": net_v1l,
             "net_roi_live": net_live,
             "net_roi_excess": net_v1l - net_live,
@@ -495,3 +505,328 @@ def test_cli_v1l_eval_exit0_and_json(repo, capsys, monkeypatch):
 def test_cli_v1l_eval_bad_paths_exit2(tmp_path, capsys):
     assert main(["v1l-eval", "--runs-dir", str(tmp_path / "nope")]) == 2
     assert main(["v1l-eval", "--db", str(tmp_path / "nope.db")]) == 2
+
+# ── #430 review P1/P2/P3 regressions ────────────────────────────────────
+
+
+def _second_pair(log: Path, phase: str, market_id: str, key: str,
+                  research: bool = False) -> None:
+    if research:
+        run_dir = log.parent
+        for sub in ("research", "research-v1l-shadow"):
+            d = run_dir / sub
+            d.mkdir(parents=True, exist_ok=True)
+            (d / f"{key}.json").write_text(
+                json.dumps(
+                    _research(market_id, {"home": "0.6", "draw": "0.2", "away": "0.2"})
+                ),
+                encoding="utf-8",
+            )
+        live_rp = str(run_dir / "research" / f"{key}.json")
+        shadow_rp = str(run_dir / "research-v1l-shadow" / f"{key}.json")
+    else:
+        live_rp = shadow_rp = "nowhere.json"
+    record = paired_decision_record(
+        run_id=log.parent.name,
+        candidate_key=key,
+        market_id=market_id,
+        phase=phase,
+        decided_at=DECIDED_AT,
+        live={"research_path": live_rp},
+        shadow={"research_path": shadow_rp},
+    )
+    assert append_paired_decision(log, record) == "appended"
+
+
+def test_concurrent_append_during_backfill_not_lost(repo, monkeypatch):
+    """P1-1: a record appended while a backfill holds the log lock
+    must survive the atomic rewrite (the appender retried onto the
+    post-replace inode instead of writing into the orphaned one).
+    """
+    tmp_path, runs = repo
+    log = runs / "run-1" / "v1l-pairs.jsonl"
+    conn = _conn(tmp_path / "trader.db")
+    appended = {}
+
+    def slow_append():
+        # waits on the log-level flock the backfill holds
+        _second_pair(log, "T12", "mkt-2", "k2")
+        appended["done"] = True
+
+    orig_fill = v1l_eval._fill_eval_row
+    fired = []
+
+    def hooked_fill(record, conn_, bases):
+        if not fired:
+            fired.append(True)
+            t = threading.Thread(target=slow_append)
+            t.start()
+            # give the appender time to open the (pre-replace) inode
+            # and block on the lock the backfill holds
+            time.sleep(0.4)
+        return orig_fill(record, conn_, bases)
+
+    monkeypatch.setattr(v1l_eval, "_fill_eval_row", hooked_fill)
+    report = backfill_v1l_eval(runs_dir=runs, conn=conn, repo_root=tmp_path)
+    for _ in range(200):
+        if appended.get("done"):
+            break
+        time.sleep(0.05)
+    conn.close()
+    assert appended.get("done") is True
+    assert report.filled == 1
+    rows = [
+        json.loads(line) for line in log.read_text().splitlines() if line.strip()
+    ]
+    by_key = {r["pair_key"]: r for r in rows}
+    # the concurrent append was NOT clobbered by the rewrite
+    assert "mkt-2:T12:v1l-shadow" in by_key
+    assert by_key["mkt-1:T24:v1l-shadow"]["eval"]["settled"] is True
+
+
+def test_concurrent_backfills_produce_intact_log(tmp_path):
+    """P1-1: two backfills racing on the same log never corrupt it."""
+    _build_db(tmp_path / "trader.db")
+    runs = _build_pair(tmp_path)
+    log = runs / "run-1" / "v1l-pairs.jsonl"
+    _second_pair(log, "T12", "mkt-1", "k2", research=True)  # fillable pair
+    barrier = threading.Barrier(2)
+    reports: list = []
+
+    def worker():
+        conn = _conn(tmp_path / "trader.db")
+        barrier.wait()
+        reports.append(
+            backfill_v1l_eval(runs_dir=runs, conn=conn, repo_root=tmp_path)
+        )
+        conn.close()
+
+    threads = [threading.Thread(target=worker) for _ in range(2)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(timeout=30)
+    assert not any(t.is_alive() for t in threads)
+    # exactly one fill per pair across both runs (idempotent under lock)
+    assert sum(r.filled for r in reports) == 2
+    # the file is intact: every line parses, both pairs settled once
+    rows = [
+        json.loads(line) for line in log.read_text().splitlines() if line.strip()
+    ]
+    assert len(rows) == 2
+    assert all(r["eval"].get("settled") is True for r in rows)
+    assert not list(log.parent.glob("*.tmp"))  # no tmp litter
+
+
+def _add_market_with_payloads(
+    db: Path, market_id: str, decision_payload: str
+) -> None:
+    conn = sqlite3.connect(db)
+    conn.execute(
+        "INSERT INTO markets VALUES (?,?,?,?,?,?,?,?,?)",
+        (market_id, "ev-1", "Test League", "t", KICKOFF, "1x2", 1, 0, "{}"),
+    )
+    conn.execute(
+        "INSERT INTO market_snapshots(market_id, captured_at, payload_json)"
+        " VALUES (?,?,?)",
+        (market_id, "2026-10-15T09:00:00Z", decision_payload),
+    )
+    conn.execute(
+        "INSERT INTO market_snapshots(market_id, captured_at, payload_json)"
+        " VALUES (?,?,?)",
+        (
+            market_id,
+            "2026-10-16T17:00:00Z",
+            _market_payload(market_id, CLOSE_QUOTES, KICKOFF),
+        ),
+    )
+    conn.execute(
+        "INSERT INTO market_resolutions VALUES (?,?,?,?,?)",
+        (market_id, "2026-10-16T22:00:00Z", "home", "gamma", "{}"),
+    )
+    conn.commit()
+    conn.close()
+
+
+def test_backfill_failsoft_invalid_snapshot_payload(tmp_path, monkeypatch):
+    """P1-2: one corrupted snapshot payload (UPDATE market_snapshots
+    with a残缺 payload) skips that pair as snapshot_payload_invalid;
+    the rest of the log still fills."""
+    _build_db(tmp_path / "trader.db")
+    _add_market_with_payloads(
+        tmp_path / "trader.db",
+        "mkt-bad",
+        '{"market_id": "mkt-bad"}',  # missing everything → ValidationError
+    )
+    run_dir = tmp_path / "runs" / "run-1"
+    live_dir = run_dir / "research"
+    shadow_dir = run_dir / "research-v1l-shadow"
+    shadow_dir.mkdir(parents=True)
+    live_dir.mkdir(parents=True, exist_ok=True)
+    (live_dir / "kb.json").write_text(
+        json.dumps(_research("mkt-bad", {"home": "0.6", "draw": "0.2", "away": "0.2"})),
+        encoding="utf-8",
+    )
+    (shadow_dir / "kb.json").write_text(
+        json.dumps(_research("mkt-bad", {"home": "0.6", "draw": "0.2", "away": "0.2"})),
+        encoding="utf-8",
+    )
+    record = paired_decision_record(
+        run_id="run-1",
+        candidate_key="kb",
+        market_id="mkt-bad",
+        phase="T24",
+        decided_at=DECIDED_AT,
+        live={"research_path": str(live_dir / "kb.json")},
+        shadow={"research_path": str(shadow_dir / "kb.json")},
+    )
+    log = run_dir / "v1l-pairs.jsonl"
+    append_paired_decision(log, record)
+
+    # good pair in the SAME log must still fill
+    good = paired_decision_record(
+        run_id="run-1",
+        candidate_key="kg",
+        market_id="mkt-1",
+        phase="T24",
+        decided_at=DECIDED_AT,
+        live={"research_path": str(run_dir / "research" / "k1.json")},
+        shadow={"research_path": str(run_dir / "research-v1l-shadow" / "k1.json")},
+    )
+    # mkt-1 research artifacts don't exist in this run dir — build db-only
+    # market mkt-1 has snapshots/resolution, but research files missing
+    # would skip as research_artifact_missing; instead point at the real ones
+    (run_dir / "research" / "k1.json").write_text(
+        json.dumps(
+            _research("mkt-1", {"home": "0.60", "draw": "0.25", "away": "0.15"})
+        ),
+        encoding="utf-8",
+    )
+    (run_dir / "research-v1l-shadow" / "k1.json").write_text(
+        json.dumps(
+            _research("mkt-1", {"home": "0.50", "draw": "0.30", "away": "0.20"})
+        ),
+        encoding="utf-8",
+    )
+    append_paired_decision(log, good)
+
+    conn = _conn(tmp_path / "trader.db")
+    report = backfill_v1l_eval(runs_dir=tmp_path / "runs", conn=conn)
+    conn.close()
+    assert report.filled == 1
+    assert report.skip_reasons.get("snapshot_payload_invalid") == 1
+    rows = [
+        json.loads(line) for line in log.read_text().splitlines() if line.strip()
+    ]
+    by_key = {r["pair_key"]: r for r in rows}
+    assert by_key["mkt-bad:T24:v1l-shadow"]["eval"]["skip_reason"] == (
+        "snapshot_payload_invalid"
+    )
+    assert by_key["mkt-1:T24:v1l-shadow"]["eval"]["settled"] is True
+
+
+def test_row_factory_required(repo):
+    """P3: name-based row access is a hard requirement, not a vibe."""
+    tmp_path, runs = repo
+    conn = sqlite3.connect(tmp_path / "trader.db")  # default factory
+    with pytest.raises(TypeError, match="row_factory"):
+        backfill_v1l_eval(runs_dir=runs, conn=conn, repo_root=tmp_path)
+    conn.close()
+
+
+def test_close_snapshot_strictly_before_kickoff(tmp_path):
+    """P3: a snapshot captured EXACTLY at kickoff is not a close line."""
+    _build_db(tmp_path / "trader.db")
+    # market whose ONLY post-decision snapshot sits at kickoff itself
+    conn = sqlite3.connect(tmp_path / "trader.db")
+    conn.execute(
+        "INSERT INTO markets VALUES (?,?,?,?,?,?,?,?,?)",
+        ("mkt-k", "ev-1", "Test League", "t", KICKOFF, "1x2", 1, 0, "{}"),
+    )
+    conn.execute(
+        "INSERT INTO market_snapshots(market_id, captured_at, payload_json)"
+        " VALUES (?,?,?)",
+        ("mkt-k", "2026-10-15T09:00:00Z",
+         _market_payload("mkt-k", DECISION_QUOTES, KICKOFF)),
+    )
+    conn.execute(
+        "INSERT INTO market_snapshots(market_id, captured_at, payload_json)"
+        " VALUES (?,?,?)",
+        ("mkt-k", "2026-10-16T17:00:00Z",
+         _market_payload("mkt-k", CLOSE_QUOTES, KICKOFF)),
+    )
+    # captured EXACTLY at kickoff — must be excluded from the close
+    conn.execute(
+        "INSERT INTO market_snapshots(market_id, captured_at, payload_json)"
+        " VALUES (?,?,?)",
+        ("mkt-k", "2026-10-16T18:00:00Z",  # == kickoff
+         _market_payload(
+             "mkt-k",
+             [_quote("home", "0.89", "0.91"),
+              _quote("draw", "0.04", "0.06"),
+              _quote("away", "0.01", "0.03")],
+             KICKOFF,
+         )),
+    )
+    conn.execute(
+        "INSERT INTO market_resolutions VALUES (?,?,?,?,?)",
+        ("mkt-k", "2026-10-16T22:00:00Z", "home", "gamma", "{}"),
+    )
+    conn.commit()
+    conn.close()
+    run_dir = tmp_path / "runs" / "run-1"
+    shadow_dir = run_dir / "research-v1l-shadow"
+    shadow_dir.mkdir(parents=True)
+    for sub in ("research", "research-v1l-shadow"):
+        (run_dir / sub).mkdir(parents=True, exist_ok=True)
+        (run_dir / sub / "kk.json").write_text(
+            json.dumps(
+                _research("mkt-k", {"home": "0.60", "draw": "0.25", "away": "0.15"})
+            ),
+            encoding="utf-8",
+        )
+    record = paired_decision_record(
+        run_id="run-1",
+        candidate_key="kk",
+        market_id="mkt-k",
+        phase="T24",
+        decided_at=DECIDED_AT,
+        live={"research_path": str(run_dir / "research" / "kk.json")},
+        shadow={"research_path": str(shadow_dir / "kk.json")},
+    )
+    log = run_dir / "v1l-pairs.jsonl"
+    append_paired_decision(log, record)
+    conn = _conn(tmp_path / "trader.db")
+    report = backfill_v1l_eval(runs_dir=tmp_path / "runs", conn=conn)
+    conn.close()
+    assert report.filled == 1
+    ev = json.loads(log.read_text().splitlines()[0])["eval"]
+    assert ev["settled"] is True
+    # the at-kickoff snapshot (mid 0.90) is excluded from the close
+    # lookup; the last STRICTLY pre-kickoff snapshot (17:00, mid 0.65)
+    # is the closing line instead
+    assert ev["g2"]["pre_kickoff_close_price_v1l"] == pytest.approx(0.65)
+    assert ev["g2"]["clv_v1l"] == pytest.approx((0.65 - 0.56) / 0.56)
+
+
+def test_top2_concentration_uses_gross_not_net():
+    """P2-1: with fees > 0, the top2 gate must split on GROSS 毛利
+    (charter wording) — net ROIs would understate big winners."""
+    # three winners: gross 1.0/1.0/0.1 but net 0.4/0.4/0.05 (fees)
+    rows = [
+        _settled_row(0.4, 0.0, 0.2, 0.3, gross_v1l=1.0),
+        _settled_row(0.4, 0.0, 0.2, 0.3, gross_v1l=1.0),
+        _settled_row(0.05, 0.0, 0.2, 0.3, gross_v1l=0.1),
+        # a loser (negative net AND gross) must not enter the pool
+        _settled_row(-1.0, 0.0, 0.2, 0.3, gross_v1l=-1.0),
+    ]
+    s = summarize_v1l_eval(rows)
+    # gross 口径: top2 = 2.0 of 2.1 total
+    assert s["g3_net_roi"]["top2_gross_profit_share_v1l"] == pytest.approx(
+        2.0 / 2.1
+    )
+    # net 口径 would give 0.8/0.85 — assert the divergence is real
+    assert s["g3_net_roi"]["top2_gross_profit_share_v1l"] != pytest.approx(
+        0.8 / 0.85
+    )
+    assert s["g3_net_roi"]["concentration_passes"] is False

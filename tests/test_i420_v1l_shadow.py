@@ -736,6 +736,10 @@ def _settled_row(pair_key: str, *, brier_v1l=0.5, brier_live=0.6,
     )
     row["g2"].update(clv_v1l=clv_v1l, clv_live=0.0)
     row["g3"].update(
+        # #430 review P2-1: top2 concentration reads gross 毛利 —
+        # keep gross == net here (zero-fee caliber) so existing
+        # hand-computed expectations are unchanged.
+        gross_roi_v1l=roi_v1l, gross_roi_live=roi_live,
         net_roi_v1l=roi_v1l, net_roi_live=roi_live, net_roi_excess=excess
     )
     return row

@@ -4133,7 +4133,14 @@ def _build_parser() -> argparse.ArgumentParser:
     v1l_eval.add_argument("--db", default=None)
     v1l_eval.add_argument("--dry-run", action="store_true")
     v1l_eval.add_argument("--summary-only", action="store_true")
-    v1l_eval.add_argument("--json", action="store_true")
+    v1l_eval.add_argument(
+        "--json",
+        action="store_true",
+        help=(
+            "compat no-op: v1l-eval ALWAYS emits canonical JSON on "
+            "stdout (kept so the cron invocation stays stable)"
+        ),
+    )
 
     performance_summary = subcommands.add_parser(
         "performance-summary",

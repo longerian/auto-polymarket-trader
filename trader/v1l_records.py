@@ -43,6 +43,10 @@ V1L_N_FORCE = 80
 #: candidate 毛利的 top2 占比须 <50%（V2 教训：72% 判不合格）。
 V1L_TOP2_CONCENTRATION_MAX = 0.5
 
+#: Retry budget when the log is atomically replaced (os.replace) while
+#: an append waits on the log-level flock (#430 review P1-1).
+_APPEND_LOCK_RETRIES = 5
+
 #: Canonical arm identities (mirror trader.lessons.v1l; duplicated as
 #: plain strings so this module stays dependency-free for eval runs).
 ARM_LIVE = "v1.1.1-live"
@@ -167,31 +171,47 @@ def append_paired_decision(path: str | Path, record: dict[str, Any]) -> str:
     # read-scan-then-append sequence atomic across concurrent
     # writers (the previous tmp-file dance was dead code — a temp
     # file was written and unlinked around an unrelated append).
-    with path.open("a+", encoding="utf-8") as handle:
-        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
-        try:
-            handle.seek(0)
-            for line in handle:
-                line = line.strip()
-                if not line:
+    # #430 review P1-1: the evaluation-side backfill rewrites the
+    # log via tmp + os.replace WHILE holding this same lock. A
+    # writer that opened the pre-replace inode could append into a
+    # file the rename just orphaned — so after acquiring the lock we
+    # verify the open handle still IS the live inode and retry on
+    # the fresh file otherwise (bounded retries, fail loud at the
+    # absurd limit).
+    for _attempt in range(_APPEND_LOCK_RETRIES):
+        with path.open("a+", encoding="utf-8") as handle:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            try:
+                if os.stat(path).st_ino != os.fstat(handle.fileno()).st_ino:
+                    # rewritten (os.replace) while we waited — retry
+                    # against the new inode; the lock is per-inode.
                     continue
-                try:
-                    existing = json.loads(line)
-                except json.JSONDecodeError:
-                    # A corrupted line is never silently rewritten —
-                    # surface it rather than append past it.
-                    raise ValueError(
-                        f"v1l pair log corrupted at {path} (unparseable line)"
-                    ) from None
-                if existing.get("pair_key") == pair_key:
-                    return "duplicate"
-            handle.seek(0, os.SEEK_END)
-            handle.write(payload + "\n")
-            handle.flush()
-            os.fsync(handle.fileno())
-        finally:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
-    return "appended"
+                handle.seek(0)
+                for line in handle:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        existing = json.loads(line)
+                    except json.JSONDecodeError:
+                        # A corrupted line is never silently rewritten —
+                        # surface it rather than append past it.
+                        raise ValueError(
+                            f"v1l pair log corrupted at {path} (unparseable line)"
+                        ) from None
+                    if existing.get("pair_key") == pair_key:
+                        return "duplicate"
+                handle.seek(0, os.SEEK_END)
+                handle.write(payload + "\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+            finally:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        return "appended"
+    raise RuntimeError(
+        f"v1l pair log {path} kept being replaced under the append lock "
+        f"({_APPEND_LOCK_RETRIES} retries) — refusing to risk a lost append"
+    )
 
 
 def load_paired_records(path: str | Path) -> list[dict[str, Any]]:
@@ -338,9 +358,17 @@ def summarize_v1l_eval(rows: list[dict[str, Any]]) -> dict[str, Any]:
         for r in settled
         if r["g3"]["net_roi_excess"] is not None
     ]
-    # Concentration (#420 §3): top2 winning pairs' share of the v1l
-    # arm's GROSS profit (sum of positive per-pair net ROIs).
-    winners = sorted((v for v in roi_v1l if v > 0), reverse=True)
+    # Concentration (#420 §3, #430 review P2-1): top2 winning
+    # pairs' share of the v1l arm's GROSS 毛利 (positive per-pair
+    # ``gross_roi_v1l``, the charter's literal wording — NOT net,
+    # which fees would shrink and could flip the gate when a
+    # snapshot fee descriptor is in play).
+    gross_v1l = [
+        r["g3"]["gross_roi_v1l"]
+        for r in settled
+        if r["g3"].get("gross_roi_v1l") is not None
+    ]
+    winners = sorted((v for v in gross_v1l if v > 0), reverse=True)
     gross = sum(winners)
     top2_share = (
         (sum(winners[:2]) / gross) if gross > 0 else None

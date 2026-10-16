@@ -37,13 +37,17 @@ semantics stay in ``trader.v1l_records`` (user 终审).
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import sqlite3
+import tempfile
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+from pydantic import ValidationError
 
 #: Reuse the repo's fee authority for the G3 扣费 caliber (#420 §4).
 from trader.fees import PlatformFeeDescriptor, platform_fee_per_share
@@ -63,6 +67,19 @@ DEFAULT_FEE_DESCRIPTOR = PlatformFeeDescriptor(
 )
 
 _OUTCOMES = ("home", "draw", "away")
+
+
+#: Retry budget when the log is atomically replaced (os.replace)
+#: while a backfill waits on the log-level flock (#430 review P1-1).
+_LOCK_RETRIES = 5
+
+
+class SnapshotPayloadError(Exception):
+    """A persisted ``market_snapshots`` payload failed schema validation.
+
+    Data condition, not a programming error: a single corrupted
+    snapshot must skip that pair (fail-soft), never abort the log.
+    """
 
 
 def _parse_ts(value: str | datetime | None) -> datetime | None:
@@ -109,20 +126,37 @@ def _ts_key(ts: datetime) -> str:
 
 
 def _snapshot_at_or_before(
-    conn: sqlite3.Connection, market_id: str, ts: datetime
+    conn: sqlite3.Connection,
+    market_id: str,
+    ts: datetime,
+    *,
+    strict_before: bool = False,
 ) -> tuple[datetime, FootballMarket] | None:
-    """Last persisted snapshot with ``captured_at <= ts``."""
+    """Last persisted snapshot with ``captured_at <= ts``.
+
+    ``strict_before=True`` uses ``captured_at < ts`` (closing-line
+    lookup: the pre-kickoff snapshot must precede kickoff, GEPA
+    口径 — a snapshot captured exactly at kickoff is NOT a close).
+    A payload that fails ``FootballMarket`` validation raises
+    :class:`SnapshotPayloadError` (caller maps it to a skip reason).
+    """
+    op = "<" if strict_before else "<="
     row = conn.execute(
-        "SELECT captured_at, payload_json FROM market_snapshots "
-        "WHERE market_id = ? AND captured_at <= ? "
-        "ORDER BY captured_at DESC, id DESC LIMIT 1",
+        f"SELECT captured_at, payload_json FROM market_snapshots "
+        f"WHERE market_id = ? AND captured_at {op} ? "
+        f"ORDER BY captured_at DESC, id DESC LIMIT 1",
         (market_id, _ts_key(ts)),
     ).fetchone()
     if row is None:
         return None
-    return _parse_ts(row["captured_at"]), FootballMarket.model_validate_json(
-        row["payload_json"]
-    )
+    try:
+        market = FootballMarket.model_validate_json(row["payload_json"])
+    except ValidationError as exc:
+        raise SnapshotPayloadError(
+            f"market {market_id}: invalid snapshot payload at "
+            f"captured_at={row['captured_at']}: {exc.errors()[:1]}"
+        ) from exc
+    return _parse_ts(row["captured_at"]), market
 
 
 # ── per-snapshot projections ────────────────────────────────────────────
@@ -277,7 +311,9 @@ def _fill_eval_row(
 
     kickoff = _kickoff(conn, market_id)
     close_snap = (
-        _snapshot_at_or_before(conn, market_id, kickoff)
+        _snapshot_at_or_before(
+            conn, market_id, kickoff, strict_before=True  # GEPA: < kickoff
+        )
         if kickoff is not None
         else None
     )
@@ -371,21 +407,89 @@ def _fill_eval_row(
     return eval_row, None
 
 
-def _rewrite_log(path: Path, records: list[dict[str, Any]]) -> None:
-    """Atomic whole-file rewrite (tmp + os.replace), flock-guarded."""
-    import fcntl
+def _rewrite_log_locked(
+    log_path: Path, records: list[dict[str, Any]]
+) -> None:
+    """Atomic whole-file rewrite. Caller holds the log-level flock.
 
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    with tmp.open("w", encoding="utf-8") as handle:
-        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
-        for record in records:
-            handle.write(
-                json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n"
+    The tmp file is uniquely named (``mkstemp`` in the log's own
+    directory — same filesystem, so ``os.replace`` is atomic) and is
+    unlinked on any failure; the shared log path is never opened for
+    writing (no truncate window a concurrent reader could observe).
+    """
+    fd, tmp_name = tempfile.mkstemp(
+        dir=log_path.parent, prefix=f"{log_path.name}.", suffix=".tmp"
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            for record in records:
+                handle.write(
+                    json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n"
+                )
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_name, log_path)
+    except BaseException:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
+def _backfill_one_log(
+    *,
+    log_path: Path,
+    lock_handle: Any,
+    conn: sqlite3.Connection,
+    bases: tuple[Path, ...],
+    report: BackfillReport,
+    dry_run: bool,
+) -> BackfillReport:
+    """Fill one log's unsettled records; caller holds the log flock."""
+    try:
+        lock_handle.seek(0)
+        records = [
+            json.loads(line)
+            for line in lock_handle.read().splitlines()
+            if line.strip()
+        ]
+    except (OSError, json.JSONDecodeError) as exc:
+        report.errors.append(f"{log_path}: unreadable log ({exc})")
+        return report
+    changed = False
+    for record in records:
+        report.pairs_seen += 1
+        if record.get("schema") != V1L_PAIR_SCHEMA:
+            report.skipped += 1
+            report.skip_reasons["unknown_schema"] = (
+                report.skip_reasons.get("unknown_schema", 0) + 1
             )
-        handle.flush()
-        os.fsync(handle.fileno())
-        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
-    os.replace(tmp, path)
+            continue
+        eval_row = record.get("eval") or {}
+        if eval_row.get("settled"):
+            report.already_settled += 1
+            continue
+        try:
+            filled, reason = _fill_eval_row(record, conn, bases)
+        except SnapshotPayloadError:
+            filled, reason = None, "snapshot_payload_invalid"
+        except sqlite3.Error as exc:
+            filled, reason = None, f"db_error:{exc}"
+        if reason is not None:
+            record["eval"] = {**eval_row, "skip_reason": reason}
+            report.skipped += 1
+            report.skip_reasons[reason] = (
+                report.skip_reasons.get(reason, 0) + 1
+            )
+            changed = True
+            continue
+        record["eval"] = filled
+        report.filled += 1
+        changed = True
+    if changed and not dry_run:
+        _rewrite_log_locked(log_path, records)
+    return report
 
 
 def find_pair_logs(runs_dir: str | Path) -> list[Path]:
@@ -409,53 +513,56 @@ def backfill_v1l_eval(
     """Backfill every unsettled pair record (idempotent, fail-soft).
 
     ``dry_run=True`` computes fills/skips but never rewrites a log.
+
+    Concurrency contract (#430 review P1-1): each log's whole
+    read→rewrite cycle runs under an **exclusive flock on the log
+    file itself** — the SAME lock ``append_paired_decision`` takes —
+        so a record appended while a backfill is in flight is always
+    read before the rewrite and never clobbered. ``conn`` must use
+    ``sqlite3.Row`` rows (name-based access) — asserted below.
     """
+    if conn.row_factory is not sqlite3.Row:
+        raise TypeError(
+            "backfill_v1l_eval requires conn.row_factory = sqlite3.Row "
+            "(name-based row access on markets/market_snapshots/"
+            "market_resolutions)"
+        )
     now = now or datetime.now(UTC)
     bases = [Path(repo_root)] if repo_root else []
     bases.append(Path(runs_dir).parent)
     report = BackfillReport()
     for log_path in find_pair_logs(runs_dir):
         report.logs += 1
-        try:
-            lines = log_path.read_text(encoding="utf-8").splitlines()
-            records = [
-                json.loads(line)
-                for line in lines
-                if line.strip()
-            ]
-        except (OSError, json.JSONDecodeError) as exc:
-            report.errors.append(f"{log_path}: unreadable log ({exc})")
-            continue
-        changed = False
-        for record in records:
-            report.pairs_seen += 1
-            if record.get("schema") != V1L_PAIR_SCHEMA:
-                report.skipped += 1
-                report.skip_reasons["unknown_schema"] = (
-                    report.skip_reasons.get("unknown_schema", 0) + 1
-                )
-                continue
-            eval_row = record.get("eval") or {}
-            if eval_row.get("settled"):
-                report.already_settled += 1
-                continue
-            try:
-                filled, reason = _fill_eval_row(record, conn, tuple(bases))
-            except sqlite3.Error as exc:
-                filled, reason = None, f"db_error:{exc}"
-            if reason is not None:
-                record["eval"] = {**eval_row, "skip_reason": reason}
-                report.skipped += 1
-                report.skip_reasons[reason] = (
-                    report.skip_reasons.get(reason, 0) + 1
-                )
-                changed = True
-                continue
-            record["eval"] = filled
-            report.filled += 1
-            changed = True
-        if changed and not dry_run:
-            _rewrite_log(log_path, records)
+        # Log-level exclusive lock covering read→rewrite — the same
+        # lock append_paired_decision holds, so concurrent appends
+        # serialize with the rewrite instead of being overwritten
+        # (#430 review P1-1). "a+" never truncates; we only write to
+        # a uniquely-named tmp + os.replace while holding the lock.
+        # After acquiring the lock we re-check the handle still IS
+        # the live inode (another backfill may have os.replace'd the
+        # log while we waited on the now-orphaned inode) and retry
+        # on the fresh file otherwise — a stale read can never be
+        # the basis of a rewrite.
+        for _attempt in range(_LOCK_RETRIES):
+            with log_path.open("a+", encoding="utf-8") as lock_handle:
+                fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX)
+                try:
+                    if (
+                        os.stat(log_path).st_ino
+                        != os.fstat(lock_handle.fileno()).st_ino
+                    ):
+                        continue  # replaced under us — reopen new inode
+                    report = _backfill_one_log(
+                        log_path=log_path,
+                        lock_handle=lock_handle,
+                        conn=conn,
+                        bases=tuple(bases),
+                        report=report,
+                        dry_run=dry_run,
+                    )
+                finally:
+                    fcntl.flock(lock_handle.fileno(), fcntl.LOCK_UN)
+            break
     return report
 
 
@@ -485,6 +592,7 @@ def load_records_quietly(path: Path) -> list[dict[str, Any]]:
 __all__ = [
     "DEFAULT_FEE_DESCRIPTOR",
     "BackfillReport",
+    "SnapshotPayloadError",
     "backfill_v1l_eval",
     "find_pair_logs",
     "market_implied_probs",
