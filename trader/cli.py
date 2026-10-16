@@ -1370,6 +1370,7 @@ class CodexTraderApp:
         import threading as _threading
 
         from trader.k3_dispatch import (
+            T24_DELEGATION_PHASE,
             T24_MARKER_DRAIN_TIMEOUT_SECONDS,
             T24InflightRegistry,
             concurrency_adjusted_remaining,
@@ -1455,12 +1456,18 @@ class CodexTraderApp:
 
             return _provider
 
-        def _t24_lesson_context_provider(candidate, at):
+        def _t24_lesson_context_provider(
+            candidate, at, lesson_id_whitelist=None
+        ):
             # #253: lazy per-candidate lesson retrieval from the #215
             # registry. Fail-open by construction inside
             # retrieve_lesson_context (missing registry / tampered log /
             # zero injectable lessons → status "unavailable", no lesson
             # block); the delegation is never blocked.
+            #
+            # #420 V1L: ``lesson_id_whitelist`` narrows retrieval to the
+            # user-approved hypothesis carriers (L003+L006) for the
+            # shadow arm only — None keeps live semantics.
             #
             # #302 PR-D3 / #308 review (P3-2): ``scene`` is
             # deliberately NOT derived here — the current T-24 market
@@ -1480,11 +1487,13 @@ class CodexTraderApp:
                     DEFAULT_REGISTRY_ROOT,
                     league=candidate.competition,
                     now=at.isoformat() if hasattr(at, "isoformat") else None,
+                    lesson_id_whitelist=lesson_id_whitelist,
                 )
 
             return _provider
 
         records_by_key: dict[str, object] = {}
+        v1l_shadow_results: list[dict[str, Any]] = []
         worker_error: BaseException | None = None
 
         # Issue #287: config-driven metadata model ref (envelope
@@ -1497,7 +1506,7 @@ class CodexTraderApp:
         k3_metadata_model_ref = resolve_k3_model_ref(self.config)
 
         def _delegate_worker(key: str, candidate):
-            return delegate_t24_candidate(
+            live_record = delegate_t24_candidate(
                 model_ref=k3_metadata_model_ref,
                 run_id=run_id,
                 workflow_id=wf,
@@ -1542,6 +1551,59 @@ class CodexTraderApp:
                     else None
                 ),
             )
+            # #420 V1L: hypothesis-carrier SHADOW arm — a SECOND,
+            # fully-isolated research delegation for the SAME market /
+            # same T-24 window, identical to the live v1.1.1 flow in
+            # every respect (v2 contract, same feature-snapshot wiring)
+            # except ONE variable: market-blind lesson injection from
+            # the user-approved carrier whitelist (L003+L006). The
+            # artifact lands under ``research-v1l-shadow/`` and NEVER
+            # feeds the live decision path (scan notes, receipts,
+            # finalize all read the live research dir / live task ids).
+            # Budget-guarded by the SAME fail-closed probe: an
+            # insufficient wall budget defers the shadow arm without
+            # touching the live delegation that already completed.
+            # The production flag stays OFF — this is the ONLY
+            # sanctioned lesson-injection path while V1L runs.
+            v1l_cfg = getattr(self.config, "v1l_shadow", None)
+            v1l_record = None
+            if v1l_cfg is not None and v1l_cfg.enabled:
+                from trader.lessons.v1l import V1L_ARM_ID
+
+                v1l_research_dir = (
+                    Path(research_dir).parent
+                    / f"{Path(research_dir).name}-v1l-shadow"
+                )
+                v1l_record = delegate_t24_candidate(
+                    model_ref=k3_metadata_model_ref,
+                    run_id=run_id,
+                    workflow_id=wf,
+                    candidate=candidate,
+                    research_dir=v1l_research_dir,
+                    runs_dir=self.runs_dir,
+                    time_budget_seconds=budget_seconds,
+                    now=now,
+                    marker=None,
+                    budget_probe=_budget_probe,
+                    promote_lock=promote_lock,
+                    research_contract="v2",
+                    feature_snapshot_provider=(
+                        _t24_feature_snapshot_provider(candidate, now)
+                        if getattr(
+                            self.config.strategy_v2,
+                            "feature_snapshot_in_research",
+                            False,
+                        )
+                        else None
+                    ),
+                    lesson_context_provider=_t24_lesson_context_provider(
+                        candidate,
+                        now,
+                        lesson_id_whitelist=tuple(v1l_cfg.lesson_whitelist),
+                    ),
+                    experiment_arm=V1L_ARM_ID,
+                )
+            return live_record, v1l_record
 
         pending_keys = list(batch_keys)
         futures: dict[concurrent.futures.Future, str] = {}
@@ -1567,7 +1629,95 @@ class CodexTraderApp:
                             if worker_error is None:
                                 worker_error = exc
                             continue
-                        records_by_key[key] = fut.result()
+                        live_record, v1l_record = fut.result()
+                        records_by_key[key] = live_record
+                        if v1l_record is not None:
+                            v1l_shadow_results.append(
+                                {
+                                    "candidate_key": key,
+                                    "task_id": v1l_record.task_id,
+                                    "status": v1l_record.status.value,
+                                    "lesson_context_status": (
+                                        v1l_record.lesson_context_status
+                                    ),
+                                    "lesson_injected_count": (
+                                        v1l_record.lesson_injected_count
+                                    ),
+                                }
+                            )
+                            # #420 V1L: decision-time PAIRED record —
+                            # durable, write-once (market+phase keyed,
+                            # rerun-safe). The pair log is shadow-
+                            # evidence ONLY and its failure modes are
+                            # fail-open to the live dispatch loop: a
+                            # pair-log problem is recorded, never
+                            # raised into the live path.
+                            try:
+                                from trader.v1l_records import (
+                                    append_paired_decision,
+                                    paired_decision_record,
+                                )
+
+                                _v1l_candidate = by_key.get(key)
+                                append_paired_decision(
+                                    Path(self.runs_dir)
+                                    / run_id
+                                    / "v1l-pairs.jsonl",
+                                    paired_decision_record(
+                                        run_id=run_id,
+                                        candidate_key=key,
+                                        market_id=(
+                                            _v1l_candidate.market_id
+                                            if _v1l_candidate is not None
+                                            else None
+                                        ),
+                                        phase=T24_DELEGATION_PHASE,
+                                        decided_at=(
+                                            v1l_record.finished_at
+                                            or v1l_record.started_at
+                                        ),
+                                        live={
+                                            "task_id": live_record.task_id,
+                                            "status": (
+                                                live_record.status.value
+                                            ),
+                                            "research_path": str(
+                                                Path(research_dir)
+                                                / f"{key}.json"
+                                            ),
+                                        },
+                                        shadow={
+                                            "task_id": v1l_record.task_id,
+                                            "status": (
+                                                v1l_record.status.value
+                                            ),
+                                            "research_path": str(
+                                                Path(research_dir).parent
+                                                / f"{Path(research_dir).name}-v1l-shadow"
+                                                / f"{key}.json"
+                                            ),
+                                            "lesson_context_status": (
+                                                v1l_record.lesson_context_status
+                                            ),
+                                            "lesson_injected_count": (
+                                                v1l_record.lesson_injected_count
+                                            ),
+                                        },
+                                        lesson_refs=v1l_record.lesson_refs,
+                                    ),
+                                )
+                            except Exception as v1l_exc:  # noqa: BLE001
+                                budget_guard.setdefault(
+                                    "v1l_pair_log_errors", []
+                                ).append(
+                                    {
+                                        "candidate_key": key,
+                                        "error": (
+                                            f"{type(v1l_exc).__name__}:"
+                                            f"{v1l_exc}"
+                                        ),
+                                    }
+                                )
                     if not pending_keys or stopped or worker_error is not None:
                         if futures:
                             concurrent.futures.wait(
@@ -1715,6 +1865,16 @@ class CodexTraderApp:
             "reconciled": reconciled,
             "marker_repaired": marker_repaired,
             "results": results,
+            "v1l_shadow": {
+                "enabled": bool(
+                    getattr(
+                        getattr(self.config, "v1l_shadow", None),
+                        "enabled",
+                        False,
+                    )
+                ),
+                "delegations": v1l_shadow_results,
+            },
             "remote_writes_allowed": False,
         }
 
