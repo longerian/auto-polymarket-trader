@@ -1,0 +1,15 @@
+[
+ {
+  "market_id": "3474300",
+  "league": "fl1",
+  "competition_id": "fra.1",
+  "home_market_name": "Paris Saint-Germain FC",
+  "away_market_name": "Stade Rennais FC 1901",
+  "home_team_id": "paris-sg",
+  "away_team_id": "rennes",
+  "kickoff_at": "2026-08-23T18:45:00+00:00",
+  "winning_outcome": "draw",
+  "fixture": null,
+  "season": null
+ }
+]

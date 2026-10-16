@@ -14,7 +14,7 @@
 data/*.db
 data/*.db-*
 reports/*
-runs/
+runs/*
 automation-runs/
 .codex/automation-runs/
 backups/
@@ -66,3 +66,8 @@ data/football/api_football_quota.json
 # not dirty the production checkout.
 data/lesson-candidates/
 .openclaw/tmp/
+
+# satdata-lab backtest artifacts (auditable, keep)
+!runs/satdata-lab/
+!runs/satdata-lab/**
+satdata-lab/outputs/prompts/

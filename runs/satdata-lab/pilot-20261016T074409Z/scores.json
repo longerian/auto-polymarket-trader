@@ -1,0 +1,20 @@
+{
+ "n": 20,
+ "a": {
+  "brier": 0.4982,
+  "logloss": 0.8637,
+  "hit": 0.65
+ },
+ "market": {
+  "brier": 0.4638,
+  "logloss": 0.8106,
+  "hit": 0.65
+ },
+ "b": {
+  "brier": 0.4829,
+  "logloss": 0.84,
+  "hit": 0.65
+ },
+ "b_minus_a_brier_mean": -0.0153,
+ "b_minus_m_brier_mean": 0.0191
+}

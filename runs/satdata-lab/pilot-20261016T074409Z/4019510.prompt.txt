@@ -1,0 +1,66 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-10T19:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-09-11T19:00:00+00:00
+Home team: Sevilla  |  Away team: Valencia
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Sevilla: 1480.1
+Valencia: 1476.1
+(Elo difference home-away: +4.0; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Sevilla: rank 7, 4P 2W 1D 1L, GF 7 GA 6 GD +1, 7 pts
+  Valencia: rank 20, 4P 0W 1D 3L, GF 1 GA 9 GD -8, 1 pts
+Neighbouring table rows:
+   5. La Coruna        4P 2W 2D 0L 8:5 GD+3 8pts
+   6. Ath Madrid       4P 2W 1D 1L 7:6 GD+1 7pts
+   7. Sevilla          4P 2W 1D 1L 7:6 GD+1 7pts
+   8. Osasuna          4P 2W 1D 1L 5:6 GD-1 7pts
+   9. Sociedad         5P 2W 1D 2L 6:8 GD-2 7pts
+
+=== RECENT FORM — last 10 completed matches, Sevilla (newest first) ===
+  - 2026-09-06 [esp.1] vs Espanol (A): 1-1 (D, shots 6-12 (SOT 3-3))
+  - 2026-08-29 [esp.1] vs Ath Madrid (H): 1-3 (A, shots 20-12 (SOT 5-5))
+  - 2026-08-22 [esp.1] vs Ath Bilbao (A): 3-1 (H, shots 7-18 (SOT 4-8))
+  - 2026-08-15 [esp.1] vs Vallecano (H): 2-1 (H, shots 13-6 (SOT 4-3))
+  - 2026-05-23 [esp.1] vs Celta (A): 0-1 (A, shots 9-12 (SOT 2-3))
+  - 2026-05-17 [esp.1] vs Real Madrid (H): 0-1 (A, shots 14-12 (SOT 6-1))
+  - 2026-05-13 [esp.1] vs Villarreal (A): 3-2 (H, shots 13-6 (SOT 5-4))
+  - 2026-05-09 [esp.1] vs Espanol (H): 2-1 (H, shots 21-10 (SOT 6-5))
+  - 2026-05-04 [esp.1] vs Sociedad (H): 1-0 (H, shots 19-6 (SOT 5-0))
+  - 2026-04-26 [esp.1] vs Osasuna (A): 1-2 (A, shots 8-15 (SOT 2-7))
+
+=== RECENT FORM — last 10 completed matches, Valencia (newest first) ===
+  - 2026-09-06 [esp.1] vs Barcelona (H): 0-5 (A, shots 3-25 (SOT 2-10))
+  - 2026-08-30 [esp.1] vs La Coruna (A): 1-3 (A, shots 12-11 (SOT 4-4))
+  - 2026-08-25 [esp.1] vs Betis (H): 0-1 (A, shots 16-15 (SOT 3-3))
+  - 2026-08-22 [esp.1] vs Celta (H): 0-0 (D, shots 8-7 (SOT 2-3))
+  - 2026-05-23 [esp.1] vs Barcelona (H): 3-1 (H, shots 19-11 (SOT 6-4))
+  - 2026-05-17 [esp.1] vs Sociedad (A): 4-3 (H, shots 13-8 (SOT 6-3))
+  - 2026-05-14 [esp.1] vs Vallecano (H): 1-1 (D, shots 12-6 (SOT 3-3))
+  - 2026-05-10 [esp.1] vs Ath Bilbao (A): 1-0 (H, shots 7-14 (SOT 3-4))
+  - 2026-05-02 [esp.1] vs Ath Madrid (H): 0-2 (A, shots 12-20 (SOT 0-5))
+  - 2026-04-25 [esp.1] vs Girona (H): 2-1 (H, shots 12-7 (SOT 3-4))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-03-21 [esp.1] Sevilla 0-2 Valencia
+  - 2025-12-07 [esp.1] Valencia 1-1 Sevilla
+  - 2025-04-11 [esp.1] Valencia 1-0 Sevilla
+  - 2025-01-11 [esp.1] Sevilla 1-1 Valencia
+  - 2024-02-17 [esp.1] Valencia 0-0 Sevilla
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).
