@@ -377,12 +377,70 @@ class ResearchRegimesConfig(BaseModel):
     boundaries: tuple[ResearchRegimeBoundaryConfig, ...] = Field(default=())
 
 
+class V1LShadowConfig(BaseModel):
+    """#420 V1L shadow-arm configuration (ISOLATED arm identity).
+
+    Deliberately a TOP-LEVEL section — NOT under ``[strategy_v2]`` —
+    so ``strategy_v2_config_revision`` (the v1.1.1 live A/B decision
+    identity hash) is byte-for-byte unaffected by enabling V1L: the
+    baseline cohort's ``config_revision`` must not drift when the
+    shadow arm is switched on (frozen-snapshot verification fails
+    closed on any drift of that hash).
+
+    The production flag ``strategy_v2.lesson_context_in_research``
+    stays OFF; the V1L arm is the ONLY sanctioned lesson-injection
+    path while the experiment runs (single-variable shadow per the
+    #420 charter).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    #: lesson-registry IDs allowed to inject into the V1L research
+    #: prompt. Must be non-empty when enabled (an empty whitelist
+    #: would be a silently-empty treatment arm).
+    lesson_whitelist: tuple[str, ...] = ()
+
+    @model_validator(mode="after")
+    def require_whitelist_when_enabled(self) -> "V1LShadowConfig":
+        # #420 review P2-1: while the experiment runs, the config
+        # whitelist MUST equal the SSOT carrier whitelist
+        # (trader.lessons.v1l.V1L_HYPOTHESIS_CARRIERS) — otherwise the
+        # readiness checklist's carrier exception (which reads the
+        # SSOT) would certify a treatment arm that differs from the
+        # one actually dispatched (留证口径 vs treatment 漂移).
+        from trader.lessons.v1l import V1L_HYPOTHESIS_CARRIERS
+
+        if not self.enabled:
+            return self
+        if not self.lesson_whitelist:
+            raise ValueError(
+                "v1l_shadow.enabled=true requires a non-empty "
+                "lesson_whitelist (#420: empty treatment arm)"
+            )
+        if set(self.lesson_whitelist) != set(V1L_HYPOTHESIS_CARRIERS):
+            raise ValueError(
+                "v1l_shadow.lesson_whitelist must equal the SSOT "
+                "carrier whitelist ("
+                + "+".join(V1L_HYPOTHESIS_CARRIERS)
+                + ") while #420 runs — edit "
+                "trader.lessons.v1l.V1L_HYPOTHESIS_CARRIERS to change "
+                "the treatment"
+            )
+        return self
+
+
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     research_regimes: ResearchRegimesConfig = Field(
         default_factory=ResearchRegimesConfig
     )
+
+    #: #420 V1L shadow arm (hypothesis-carrier lesson injection).
+    #: Default OFF; absent section = factory default (baseline
+    #: configs keep loading unchanged).
+    v1l_shadow: V1LShadowConfig = Field(default_factory=V1LShadowConfig)
 
     risk: RiskConfig
     trading: TradingConfig

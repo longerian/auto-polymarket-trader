@@ -36,6 +36,7 @@ the #215 event log (``LessonRegistry.projection``), consistent with
 
 from __future__ import annotations
 
+import hashlib
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -230,6 +231,7 @@ def retrieve_lesson_context(
     scene: str | None = None,
     now: str | None = None,
     max_lessons: int = MAX_INJECTED_LESSONS,
+    lesson_id_whitelist: frozenset[str] | tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     """Build the market-blind lesson wiring for ONE T-24 candidate.
 
@@ -257,6 +259,16 @@ def retrieve_lesson_context(
     Registry read errors surface as ``status="unavailable"`` with the
     reason recorded: a tampered/missing registry degrades the
     research input, it never blocks the delegation.
+
+    #420 V1L: ``lesson_id_whitelist`` (from the user-approved
+    hypothesis-carrier declaration, ``trader.lessons.v1l``) narrows
+    the injection to the listed lesson ids ONLY — every other
+    otherwise-eligible lesson is excluded with its own counter
+    (``excluded["whitelist"]``) so the audit trail shows the arm
+    restraint. ``None`` keeps the pre-#420 semantics exactly (all
+    eligible lessons inject). The whitelist NEVER loosens a filter:
+    a whitelisted lesson still passes support/market-blind/league
+    gating first.
     """
     wiring: dict[str, Any] = {
         "status": STATUS_UNAVAILABLE,
@@ -301,6 +313,10 @@ def retrieve_lesson_context(
         # not conflate "registry structure broken" with "statement
         # carried price language".
         "malformed": 0,
+        # #420 V1L: lessons dropped because they are outside the
+        # hypothesis-carrier whitelist (only counted when a
+        # whitelist is active).
+        "whitelist": 0,
     }
     wiring["league_canonical"] = canonical_league(league)
     # #271: the league match runs on canonicalized values — the
@@ -359,6 +375,11 @@ def retrieve_lesson_context(
             if entry.get("support_status") in INJECTABLE_SUPPORT_STATUSES:
                 excluded["market_content"] += 1
             continue
+        if lesson_id_whitelist is not None and str(
+            entry.get("lesson_id")
+        ) not in frozenset(lesson_id_whitelist):
+            excluded["whitelist"] += 1
+            continue
         selected.append(projected)
     # Stable ordering: supported first, then by lesson_id — the
     # rendered prompt block is deterministic for identical registry
@@ -366,6 +387,8 @@ def retrieve_lesson_context(
     selected.sort(key=lambda item: (item["reference_only"], str(item["lesson_id"])))
     wiring["lessons"] = selected[:max_lessons]
     wiring["excluded"] = excluded
+    if lesson_id_whitelist is not None:
+        wiring["lesson_id_whitelist"] = sorted(lesson_id_whitelist)
     if wiring["lessons"]:
         wiring["status"] = "ok"
     else:
@@ -440,9 +463,27 @@ def lesson_ledger_provenance(
                 "lesson_id": str(item.get("lesson_id")),
                 "lesson_type": str(item.get("lesson_type")),
                 "support_status": str(item.get("support_status")),
+                # #420 V1L 防漂移：注入 statement 的内容指纹
+                # （metadata-only 的哈希，不是 statement 本身——
+                # ledger 行仍不携带注入文本，指纹足以暴露任何
+                # 事后漂移/重写）。
+                "statement_sha256": (
+                    "sha256:"
+                    + hashlib.sha256(
+                        str(item.get("statement") or "").encode(
+                            "utf-8"
+                        )
+                    ).hexdigest()
+                ),
             }
             for item in lessons
         ]
+    # #420 V1L: the active hypothesis-carrier whitelist is stamped on
+    # the row (ids ONLY) so treatment segmentation can prove WHICH
+    # restraint produced the injected set.
+    whitelist = wiring.get("lesson_id_whitelist")
+    if whitelist is not None:
+        provenance["lesson_id_whitelist"] = [str(i) for i in whitelist]
     return provenance
 
 

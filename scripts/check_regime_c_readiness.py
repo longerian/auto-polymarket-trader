@@ -78,8 +78,9 @@ from trader.config import (  # noqa: E402
 from trader.models import StrategyLifecycle  # noqa: E402
 
 #: Checklist schema id (additive versioning; /3 adds the #379
-#: sequencing check "regime_b_conclusion_done").
-REGIME_C_READINESS_SCHEMA = "regime_c_readiness/3"
+#: sequencing check "regime_b_conclusion_done"; /4 adds the #420
+#: hypothesis-carrier exception on "domain_injectable_lessons").
+REGIME_C_READINESS_SCHEMA = "regime_c_readiness/4"
 
 #: #379: minimum settled edge-sized-v2 paper samples before the
 #: Regime B (V1/V2 same-card four-gate) ruling can even happen.
@@ -288,6 +289,9 @@ def check_injectable_buckets(
 
 def check_domain_injectable(
     entries: list[dict[str, Any]] | None,
+    *,
+    hypothesis_carriers: tuple[str, ...] | None = None,
+    carrier_citation: str | None = None,
 ) -> dict[str, Any]:
     """#302 PR-D3: domain-side Regime C condition.
 
@@ -303,6 +307,7 @@ def check_domain_injectable(
     （偏低）。
     """
     from trader.lessons.injection import project_lesson_market_blind
+    from trader.lessons.market_words import statement_is_market_blind
     from trader.lessons.spec import DIRECTION_WORDLIST, SCENE_WORDLIST
 
     if entries is None:
@@ -351,6 +356,65 @@ def check_domain_injectable(
         },
     }
     if supported_injectable == 0:
+        # #420 Regime C 门修订：hypothesis-carrier 例外路径。预注册
+        # 实验假设载体（用户显式批准的 lesson 白名单）允许在
+        # SUPPORTED 证据积累前开启 —— cohort 本身即验证集。例外
+        # 仅在载体白名单显式声明且全部载体可验证时生效：每条载体
+        # 必须存在、未被取代、非 refuted，且其陈述过 market-blind
+        # 内容检查（support 门槛被豁免——这正是 hypothesis-carrier
+        # 的定义）。任何载体不可用 → 维持原 PENDING 语义。
+        if entries is not None and hypothesis_carriers:
+            carrier_states: dict[str, str] = {}
+            carriers_ok = True
+            for carrier_id in hypothesis_carriers:
+                entry = next(
+                    (
+                        e
+                        for e in entries
+                        if e.get("lesson_id") == carrier_id
+                    ),
+                    None,
+                )
+                if (
+                    entry is None
+                    or entry.get("superseded_by")
+                    or entry.get("support_status") == "refuted"
+                ):
+                    carrier_states[carrier_id] = "missing_or_ineligible"
+                    carriers_ok = False
+                    continue
+                hypothesis = entry.get("hypothesis") or {}
+                if entry.get("lesson_type") == "domain_insight":
+                    statement = str(
+                        (hypothesis.get("judgement") or {}).get(
+                            "statement"
+                        )
+                        or ""
+                    )
+                else:
+                    statement = str(entry.get("statement") or "")
+                if not statement.strip() or not statement_is_market_blind(
+                    statement
+                ):
+                    carrier_states[carrier_id] = "market_content"
+                    carriers_ok = False
+                else:
+                    carrier_states[carrier_id] = "market_blind"
+            if carriers_ok:
+                return _result(
+                    PASS,
+                    (
+                        f"SUPPORTED 可注入 domain lesson 为 0，但存在显式"
+                        f"声明的 hypothesis-carrier 载体 "
+                        f"({len(hypothesis_carriers)} 条)——全部通过"
+                        " market-blind 验证，按 #420 章程例外通过"
+                    ),
+                    via="hypothesis_carrier",
+                    hypothesis_carriers=list(hypothesis_carriers),
+                    carrier_states=carrier_states,
+                    carrier_citation=carrier_citation,
+                    **details,
+                )
         return _result(
             PENDING,
             (
@@ -677,8 +741,27 @@ def build_checklist(
     db_path: Path | None = None,
     regime_b_marker_path: Path | None = None,
     regime_b_v2_lifecycle: Any = None,
+    hypothesis_carriers: tuple[str, ...] | None = None,
+    carrier_citation: str | None = None,
 ) -> dict[str, Any]:
     from datetime import UTC, datetime
+
+    # #420 review P2-1: hypothesis_carriers=() is the EXPLICIT
+    # disable contract — an empty tuple skips the carrier exception
+    # entirely (falls back to the original PENDING semantics), letting
+    # operators turn the #420 exception off after the experiment
+    # concludes without code changes. Only None (unset) inherits the
+    # SSOT default carrier whitelist.
+    if hypothesis_carriers is None:
+        # #420: default carrier declaration = the user-approved
+        # hypothesis-carrier whitelist (SSOT: trader.lessons.v1l).
+        from trader.lessons.v1l import (
+            V1L_CITATION,
+            V1L_HYPOTHESIS_CARRIERS,
+        )
+
+        hypothesis_carriers = V1L_HYPOTHESIS_CARRIERS
+        carrier_citation = carrier_citation or V1L_CITATION
 
     checks: dict[str, dict[str, Any]] = {}
 
@@ -715,7 +798,11 @@ def build_checklist(
         checks["registry_loadable"] = loadable
         checks["registry_chain_healthy"] = chain
         checks["injectable_lesson_buckets"] = check_injectable_buckets(entries)
-        checks["domain_injectable_lessons"] = check_domain_injectable(entries)
+        checks["domain_injectable_lessons"] = check_domain_injectable(
+            entries,
+            hypothesis_carriers=hypothesis_carriers,
+            carrier_citation=carrier_citation,
+        )
         checks["delegation_provenance_stamped"] = check_delegation_provenance(
             runs_dir, now=now
         )

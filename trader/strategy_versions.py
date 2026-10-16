@@ -128,7 +128,17 @@ EDGE_SIZED_V2_STRATEGY_KEY = "football_1x2_edge_sized"
 #: challenger. Engine generation is UNCHANGED (EDGE_SIZED_V2) —
 #: decision logic is untouched, this is a research-input + reporting
 #: change (see #138 regime-change policy).
-EDGE_SIZED_V2_VERSION = "2.6.1"
+#: 2.6.2 (2026-10-16, #420 V1L shadow-arm wiring): the V1L
+#: experiment wiring touched trader/config.py (new top-level
+#: [v1l_shadow] config section) — covered by the v2-engine
+#: code_revision content hash (bump-guard #294 SSOT), changing the
+#: hash without a version bump. 2.6.1's immutable registration is
+#: preserved as the historical row; 2.6.2 is the current (RETIRED,
+#: #415) registration. Engine generation is UNCHANGED
+#: (EDGE_SIZED_V2) — decision logic is untouched; the v1l arm is a
+#: shadow research delegation path that never feeds live decisions
+#: (same pattern as prior wiring-only bumps; see #254 family).
+EDGE_SIZED_V2_VERSION = "2.6.2"
 #: Deterministic id prefix for canonical v2 commitments (generation
 #: SSOT; replaces the retired ``v2:`` magic prefix).
 EDGE_SIZED_V2_ID_PREFIX = "edge-sized-v2:"
@@ -238,7 +248,8 @@ DEFAULT_STRATEGY_DEFINITIONS = (LEGACY_STRATEGY_DEFINITION,)
 #: (parameters/payload/code_revision stay immutable); the registry
 #: lifecycle sync in migrations._register_definitions propagates this
 #: to the strategy_definitions row on next startup. Historical 2.0.0–
-#: 2.6.1 registrations are preserved untouched as immutable rows.
+#: 2.6.1 registrations are preserved untouched as immutable rows
+#: (2.6.2 is the current RETIRED registration, #420 wiring bump).
 EDGE_SIZED_V2_DEFINITION = StrategyDefinitionConfig(
     key=EDGE_SIZED_V2_STRATEGY_KEY,
     version=EDGE_SIZED_V2_VERSION,

@@ -1522,6 +1522,14 @@ def delegate_t24_candidate(
     promote_lock: threading.Lock | None = None,
     feature_snapshot_provider: Callable[[], dict | None] | None = None,
     lesson_context_provider: Callable[[], dict | None] | None = None,
+    # #420 V1L: shadow-arm identity. When set ("v1l-shadow"), the
+    # delegation runs under an ISOLATED task/subject identity
+    # (``<key>::<arm>``) and the envelope is stamped with the arm —
+    # live v1.1.1 rows/envelopes are byte-identical to pre-#420
+    # (arm=None adds nothing). v1 contract + arm is rejected
+    # fail-closed: the v1 envelope has no lesson block, an arm would
+    # be a silent no-treatment mislabel.
+    experiment_arm: str | None = None,
     # Issue #287: metadata-only model ref (envelope model_ref + ledger
     # requested_model). The CLI entry resolves [k3_specialists].model_ref
     # from config and passes it down; None falls back to the legacy
@@ -1565,7 +1573,17 @@ def delegate_t24_candidate(
     # promotes to the SAME authoritative research path so the scan/
     # receipt/lineage machinery sees an identical layout.
     contract_is_v2 = research_contract == "v2"
-    task_id = t24_task_id(run_id, candidate.candidate_key)
+    if experiment_arm is not None and not contract_is_v2:
+        raise ValueError(
+            "experiment_arm requires the v2 research contract "
+            "(#420: the v1 envelope cannot carry lesson context)"
+        )
+    arm_subject = (
+        f"{candidate.candidate_key}::{experiment_arm}"
+        if experiment_arm is not None
+        else candidate.candidate_key
+    )
+    task_id = t24_task_id(run_id, arm_subject)
     # #270 Phase A: ledger-side lesson-treatment provenance — stamped
     # on EVERY delegation row, flag ON and OFF alike. Flag-OFF rows
     # (provider absent → status "unavailable", reason "wiring_off")
@@ -1613,7 +1631,7 @@ def delegate_t24_candidate(
             return DelegationRecord(
                 task_id=task_id,
                 phase=T24_DELEGATION_PHASE,
-                subject_id=candidate.candidate_key,
+                subject_id=arm_subject,
                 run_id=run_id,
                 workflow_id=workflow_id,
                 requested_model=k3_ref,
@@ -1624,6 +1642,7 @@ def delegate_t24_candidate(
                 research_regime=(
                     "B" if feature_snapshot_provider is not None else "A"
                 ),
+                experiment_arm=experiment_arm,
                 **lesson_provenance,
             )
     else:
@@ -1709,6 +1728,7 @@ def delegate_t24_candidate(
             dispatch_id=dispatch_id,
             feature_snapshot=feature_snapshot_wiring,
             lesson_context=lesson_context_wiring,
+            experiment_arm=experiment_arm,
         )
     else:
         _, message_path = build_t24_envelope(
@@ -1730,7 +1750,7 @@ def delegate_t24_candidate(
         DelegationRecord(
             task_id=task_id,
             phase=T24_DELEGATION_PHASE,
-            subject_id=candidate.candidate_key,
+            subject_id=arm_subject,
             run_id=run_id,
             workflow_id=workflow_id,
             requested_model=k3_ref,
@@ -1741,6 +1761,7 @@ def delegate_t24_candidate(
             started_at=utc_now_iso(),
             research_regime=research_regime,
             feature_snapshot_status=feature_snapshot_status,
+            experiment_arm=experiment_arm,
             **lesson_provenance,
         ),
         ledger,
@@ -2155,7 +2176,7 @@ def delegate_t24_candidate(
                 DelegationRecord(
                     task_id=task_id,
                     phase=T24_DELEGATION_PHASE,
-                    subject_id=candidate.candidate_key,
+                    subject_id=arm_subject,
                     run_id=run_id,
                     workflow_id=workflow_id,
                     requested_model=k3_ref,
@@ -2169,6 +2190,7 @@ def delegate_t24_candidate(
                     started_at=utc_now_iso(),
                     dispatch_id=dispatch_id,
                     attempt=2,
+                    experiment_arm=experiment_arm,
                     # Review P2-1: this durable in-flight row must carry
                     # the same regime/snapshot provenance as the
                     # attempt-1 intent record — otherwise an append-only
@@ -2204,6 +2226,8 @@ def delegate_t24_candidate(
                 attempt=2,
                 dispatch_id=dispatch_id,
                 feature_snapshot=feature_snapshot_wiring,
+                lesson_context=lesson_context_wiring,
+                experiment_arm=experiment_arm,
             )
             # PR-C (#236, #249 R1 P0-1): the attempt-2 semantic-retry
             # round persists its OWN dispatch-scoped sidecar — a
@@ -2417,7 +2441,7 @@ def delegate_t24_candidate(
     record = DelegationRecord(
         task_id=task_id,
         phase=T24_DELEGATION_PHASE,
-        subject_id=candidate.candidate_key,
+        subject_id=arm_subject,
         run_id=run_id,
         workflow_id=workflow_id,
         dispatch_id=dispatch_id,
@@ -2442,6 +2466,7 @@ def delegate_t24_candidate(
         finished_at=utc_now_iso(),
         research_regime=research_regime,
         feature_snapshot_status=feature_snapshot_status,
+        experiment_arm=experiment_arm,
         **lesson_provenance,
     )
     append_delegation_record(record, ledger)
@@ -2625,6 +2650,10 @@ def _reconcile_lesson_provenance(
         # #302 PR-D3: per-lesson refs survive reconciliation (the
         # terminal row inherits the intent row's injection refs).
         "lesson_refs": [dict(ref) for ref in (spawned.lesson_refs or ())]
+        or None,
+        # #420 V1L: the active carrier whitelist survives
+        # reconciliation the same way.
+        "lesson_id_whitelist": list(spawned.lesson_id_whitelist or ())
         or None,
     }
 

@@ -22,6 +22,7 @@ Contract under test (``trader/lessons/injection.py`` + Regime C 检查单):
 
 from __future__ import annotations
 
+import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -434,11 +435,20 @@ def test_provenance_records_lesson_refs_metadata_only() -> None:
             "lesson_id": "DI-001",
             "lesson_type": "domain_insight",
             "support_status": "supported",
+            # #420 V1L: 内容指纹（metadata 哈希，非 statement 本身）
+            "statement_sha256": (
+                "sha256:"
+                + hashlib.sha256(b"").hexdigest()
+            ),
         },
         {
             "lesson_id": "L-raw",
             "lesson_type": "rate_comparison",
             "support_status": "raw",
+            "statement_sha256": (
+                "sha256:"
+                + hashlib.sha256(b"").hexdigest()
+            ),
         },
     ]
     # metadata ONLY：无 statement、无价格/概率材料

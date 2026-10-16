@@ -132,6 +132,9 @@ def build_t24_envelope_v2(
     dispatch_id: str | None = None,
     feature_snapshot: dict | None = None,
     lesson_context: dict | None = None,
+    # #420 V1L: shadow-arm identity stamp ("v1l-shadow"). None keeps
+    # the envelope byte-identical to the pre-#420 live shape.
+    experiment_arm: str | None = None,
 ) -> tuple[str, Path]:
     """Render the Phase A v2 (market-blind) T-24 envelope.
 
@@ -148,7 +151,11 @@ def build_t24_envelope_v2(
       candidate/context leak fails here, fail-closed).
     """
     now = now or datetime.now(tz=UTC)
-    task_id = f"{run_id}-t24-v2-{candidate.candidate_key}"
+    task_id = (
+        f"{run_id}-t24-v2-{experiment_arm}-{candidate.candidate_key}"
+        if experiment_arm is not None
+        else f"{run_id}-t24-v2-{candidate.candidate_key}"
+    )
     staging = (
         Path(research_dir) / ".staging" / f"{candidate.candidate_key}.json"
     ).resolve()
@@ -202,6 +209,13 @@ def build_t24_envelope_v2(
             "specialist has zero trading/config/scheduler authority"
         ),
     }
+    if experiment_arm is not None:
+        # #420 V1L: durable arm identity INSIDE the exact producer
+        # payload — schema-parity audits can always tell a v1l-shadow
+        # envelope from a live v1.1.1 envelope by the payload itself,
+        # not by its directory location. Stamped before the blindness
+        # assert so a leaky future arm payload fails closed here.
+        envelope["experiment_arm"] = experiment_arm
     # #126 Phase D: feature-snapshot wiring into the market-blind
     # research input (input_refs + feature block). ``None`` (flag OFF)
     # leaves the envelope unchanged. Attached BEFORE the blindness

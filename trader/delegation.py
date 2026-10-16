@@ -304,6 +304,17 @@ class DelegationRecord(BaseModel):
     # （metadata ONLY，无 statement、无价格/概率材料）。
     # ``None`` = pre-D3 / 未注入行（flag OFF 对照组不变）。
     lesson_refs: list[dict[str, str]] | None = None
+    # #420 V1L: the ACTIVE hypothesis-carrier whitelist stamped on the
+    # row (ids ONLY — never lesson content) so treatment segmentation
+    # can prove which restraint produced the injected set. ``None`` =
+    # no whitelist active (pre-#420 rows / live v1.1.1 rows).
+    lesson_id_whitelist: list[str] | None = None
+    # #420 V1L: shadow-arm identity ("v1l-shadow") for delegations
+    # dispatched by the V1L hypothesis-carrier experiment. ``None`` =
+    # every pre-#420 / live v1.1.1 row (baseline cohort). Metadata
+    # ONLY — the arm changes which research prompt the specialist
+    # saw, never any live decision path.
+    experiment_arm: str | None = None
 
     @model_validator(mode="after")
     def reject_secret_like_content(self) -> DelegationRecord:
