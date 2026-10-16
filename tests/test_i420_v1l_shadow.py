@@ -565,6 +565,8 @@ def _base_config_kwargs() -> dict:
     import tomllib
 
     data = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
+    # 测试与生产开关状态解耦（实验启用后此段在生产为 true）
+    data.pop("v1l_shadow", None)
     return data
 
 
