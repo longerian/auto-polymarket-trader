@@ -75,6 +75,7 @@ from trader.config import (  # noqa: E402
     ab_decision_config_revision,
     load_config,
 )
+from trader.models import StrategyLifecycle  # noqa: E402
 
 #: Checklist schema id (additive versioning; /3 adds the #379
 #: sequencing check "regime_b_conclusion_done").
@@ -540,7 +541,7 @@ def check_regime_b_conclusion(
     db_path: Path,
     marker_path: Path,
     *,
-    v2_lifecycle: Any = None,
+    v2_lifecycle: StrategyLifecycle | None = None,
 ) -> dict[str, Any]:
     """#379: B-first sequencing gate — regime C must never read as
     promotion-ready before the Regime B (V1/V2 same-card four-gate)
@@ -563,7 +564,6 @@ def check_regime_b_conclusion(
         every cron) must NEVER write it. Missing/malformed/false →
         PENDING.
     """
-    from trader.models import StrategyLifecycle
     from trader.strategy_versions import EDGE_SIZED_V2_DEFINITION
 
     if v2_lifecycle is None:
