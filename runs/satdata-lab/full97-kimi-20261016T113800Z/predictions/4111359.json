@@ -1,0 +1,12 @@
+{
+ "market_id": "4111359",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.42,
+  "draw": 0.29,
+  "away": 0.29
+ },
+ "confidence": "low",
+ "evidence": "Elo +19 主微优；Vallecano 主场尚可但防守崩（14失球）；Espanol 客场一般、排名靠前靠主场；H2H 互有胜负。",
+ "veto_reasons": []
+}

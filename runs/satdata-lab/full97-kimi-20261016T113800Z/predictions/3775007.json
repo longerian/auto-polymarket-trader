@@ -1,0 +1,12 @@
+{
+ "market_id": "3775007",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.26,
+  "draw": 0.26,
+  "away": 0.48
+ },
+ "confidence": "medium",
+ "evidence": "Elo -127；Real Madrid 近10 W8D1、开季3连胜10:2；Betis 上轮 2-5 惨败 Levante 防守崩；H2H 皇马占优。",
+ "veto_reasons": []
+}

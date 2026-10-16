@@ -1,0 +1,12 @@
+{
+ "market_id": "3691284",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.72,
+  "draw": 0.18,
+  "away": 0.1
+ },
+ "confidence": "high",
+ "evidence": "Elo +203；Barcelona 近10 W8、开季 7:0；H2H 近5次不败（4胜1平）；Vallecano 客场对强队持续失分。",
+ "veto_reasons": []
+}

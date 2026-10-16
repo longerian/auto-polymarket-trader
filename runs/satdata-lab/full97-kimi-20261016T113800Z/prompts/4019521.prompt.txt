@@ -1,0 +1,66 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-11T16:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-09-12T16:30:00+00:00
+Home team: Ath Bilbao  |  Away team: Elche
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Ath Bilbao: 1500.3
+Elche: 1429.0
+(Elo difference home-away: +71.3; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Ath Bilbao: rank 10, 4P 2W 0D 2L, GF 6 GA 5 GD +1, 6 pts
+  Elche: rank 19, 4P 0W 1D 3L, GF 5 GA 12 GD -7, 1 pts
+Neighbouring table rows:
+   8. Osasuna          4P 2W 1D 1L 5:6 GD-1 7pts
+   9. Sociedad         5P 2W 1D 2L 6:8 GD-2 7pts
+  10. Ath Bilbao       4P 2W 0D 2L 6:5 GD+1 6pts
+  11. Levante          4P 1W 2D 1L 5:5 GD+0 5pts
+  12. Espanol          4P 1W 1D 2L 6:5 GD+1 4pts
+
+=== RECENT FORM — last 10 completed matches, Ath Bilbao (newest first) ===
+  - 2026-09-05 [esp.1] vs Ath Madrid (H): 3-0 (H, shots 11-15 (SOT 4-5))
+  - 2026-08-30 [esp.1] vs Celta (A): 2-0 (H, shots 17-8 (SOT 7-2))
+  - 2026-08-27 [esp.1] vs Barcelona (A): 0-2 (A, shots 5-22 (SOT 0-10))
+  - 2026-08-22 [esp.1] vs Sevilla (H): 1-3 (A, shots 18-7 (SOT 8-4))
+  - 2026-05-23 [esp.1] vs Real Madrid (A): 2-4 (A, shots 8-13 (SOT 2-8))
+  - 2026-05-17 [esp.1] vs Celta (H): 1-1 (D, shots 27-3 (SOT 9-2))
+  - 2026-05-13 [esp.1] vs Espanol (A): 0-2 (A, shots 11-12 (SOT 4-5))
+  - 2026-05-10 [esp.1] vs Valencia (H): 0-1 (A, shots 14-7 (SOT 4-3))
+  - 2026-05-02 [esp.1] vs Alaves (A): 4-2 (H, shots 9-7 (SOT 4-4))
+  - 2026-04-25 [esp.1] vs Ath Madrid (A): 2-3 (A, shots 12-6 (SOT 4-4))
+
+=== RECENT FORM — last 10 completed matches, Elche (newest first) ===
+  - 2026-09-07 [esp.1] vs Sociedad (H): 2-3 (A, shots 20-13 (SOT 10-6))
+  - 2026-08-28 [esp.1] vs Santander (A): 2-3 (A, shots 18-13 (SOT 7-6))
+  - 2026-08-23 [esp.1] vs Barcelona (H): 0-5 (A, shots 7-11 (SOT 2-7))
+  - 2026-08-17 [esp.1] vs La Coruna (A): 1-1 (D, shots 11-8 (SOT 6-3))
+  - 2026-05-23 [esp.1] vs Girona (A): 1-1 (D, shots 3-10 (SOT 1-7))
+  - 2026-05-17 [esp.1] vs Getafe (H): 1-0 (H, shots 10-4 (SOT 3-0))
+  - 2026-05-12 [esp.1] vs Betis (A): 1-2 (A, shots 8-16 (SOT 2-7))
+  - 2026-05-09 [esp.1] vs Alaves (H): 1-1 (D, shots 16-12 (SOT 5-4))
+  - 2026-05-03 [esp.1] vs Celta (A): 1-3 (A, shots 15-6 (SOT 4-4))
+  - 2026-04-26 [esp.1] vs Oviedo (A): 2-1 (H, shots 4-12 (SOT 4-3))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-02-20 [esp.1] Ath Bilbao 2-1 Elche
+  - 2025-10-19 [esp.1] Elche 0-0 Ath Bilbao
+  - 2023-05-28 [esp.1] Ath Bilbao 0-1 Elche
+  - 2022-09-11 [esp.1] Elche 1-4 Ath Bilbao
+  - 2022-04-03 [esp.1] Ath Bilbao 2-1 Elche
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

@@ -1,0 +1,12 @@
+{
+ "market_id": "3829927",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.23,
+  "away": 0.17
+ },
+ "confidence": "medium",
+ "evidence": "Elo +154；Arsenal 近10 W8、开季零封两连胜；Chelsea 虽两胜但丢5球防守差、近10 W3L6；H2H Arsenal 不败占优。",
+ "veto_reasons": []
+}

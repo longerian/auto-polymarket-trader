@@ -1,0 +1,12 @@
+{
+ "market_id": "4019529",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.42,
+  "draw": 0.34,
+  "away": 0.24
+ },
+ "confidence": "low",
+ "evidence": "Elo +6 持平主微优；两队均未尝胜绩、低进球（Celta 5轮2球、Malaga 4轮1球）；平局权重高；无 H2H。",
+ "veto_reasons": []
+}

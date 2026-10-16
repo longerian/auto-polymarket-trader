@@ -1,0 +1,12 @@
+{
+ "market_id": "4277502",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.42,
+  "draw": 0.3,
+  "away": 0.28
+ },
+ "confidence": "low",
+ "evidence": "Elo -2 持平主微优；Alaves 排名高但刚两连败丢状态；Ath Bilbao 主场回暖（3-0 Ath Madrid）；H2H 主场 2胜1平1负略优。德比战平局权重上调。",
+ "veto_reasons": []
+}

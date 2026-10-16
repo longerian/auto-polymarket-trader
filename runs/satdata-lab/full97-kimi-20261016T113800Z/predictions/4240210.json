@@ -1,0 +1,12 @@
+{
+ "market_id": "4240210",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.52,
+  "draw": 0.27,
+  "away": 0.21
+ },
+ "confidence": "medium",
+ "evidence": "Elo +49 主优；Elche 6轮不胜垫底丢16球、客场1平4负；Espanol 主场曾1-0胜 Elche（H2H 主场不败）。",
+ "veto_reasons": []
+}

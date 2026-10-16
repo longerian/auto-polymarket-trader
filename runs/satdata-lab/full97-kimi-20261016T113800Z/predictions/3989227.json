@@ -1,0 +1,12 @@
+{
+ "market_id": "3989227",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.47,
+  "draw": 0.27,
+  "away": 0.26
+ },
+ "confidence": "low",
+ "evidence": "Elo -6 持平但 Chelsea 主场；Hull 升班马开季2W1D零封、状态惊艳；Chelsea 近10 W3L6 且丢7球防守差；无 H2H。",
+ "veto_reasons": []
+}

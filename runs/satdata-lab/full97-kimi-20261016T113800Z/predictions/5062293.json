@@ -1,0 +1,12 @@
+{
+ "market_id": "5062293",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.56,
+  "draw": 0.25,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Elo +107；Rennes 主场强（3-1胜马赛）但上轮客场0-4崩；Auxerre 两连胜回暖但客场对里昂1-3；H2H 互爆无规律，主场略压。",
+ "veto_reasons": []
+}

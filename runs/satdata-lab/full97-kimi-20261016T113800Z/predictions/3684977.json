@@ -1,0 +1,12 @@
+{
+ "market_id": "3684977",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.48,
+  "draw": 0.27,
+  "away": 0.25
+ },
+ "confidence": "medium",
+ "evidence": "Elo +70 主场；双方近10场均 W4，Bologna 上季客胜 H2H、近3客场对强队不弱；Atalanta 略优但非压倒。",
+ "veto_reasons": []
+}

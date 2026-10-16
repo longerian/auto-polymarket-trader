@@ -1,0 +1,12 @@
+{
+ "market_id": "4111390",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.1,
+  "draw": 0.17,
+  "away": 0.73
+ },
+ "confidence": "high",
+ "evidence": "Elo -248；Real Madrid 近10 W8、5轮14:4；Elche 5轮不胜丢13球；H2H 皇马4胜1平（唯一平局在 Elche 主场2-2）。",
+ "veto_reasons": []
+}

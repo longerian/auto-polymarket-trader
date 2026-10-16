@@ -1,0 +1,52 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-04T14:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Premier League 2026-27 (season 2026-27)
+Kickoff: 2026-09-05T14:00:00+00:00
+Home team: Man City  |  Away team: Coventry
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Man City: 1678.4
+Coventry: 1473.3
+(Elo difference home-away: +205.1; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Man City: rank 1, 2P 2W 0D 0L, GF 6 GA 2 GD +4, 6 pts
+  Coventry: rank 17, 2P 0W 0D 2L, GF 0 GA 4 GD -4, 0 pts
+Neighbouring table rows:
+   1. Man City         2P 2W 0D 0L 6:2 GD+4 6pts
+   2. Arsenal          2P 2W 0D 0L 4:0 GD+4 6pts
+   3. Hull             2P 2W 0D 0L 3:0 GD+3 6pts
+
+=== RECENT FORM — last 10 completed matches, Man City (newest first) ===
+  - 2026-08-28 [eng.1] vs Crystal Palace (A): 4-1 (H, shots 18-9 (SOT 9-1))
+  - 2026-08-23 [eng.1] vs Bournemouth (H): 2-1 (H, shots 13-5 (SOT 6-4))
+  - 2026-05-24 [eng.1] vs Aston Villa (H): 1-2 (A, shots 16-12 (SOT 3-5))
+  - 2026-05-19 [eng.1] vs Bournemouth (A): 1-1 (D, shots 14-10 (SOT 5-2))
+  - 2026-05-13 [eng.1] vs Crystal Palace (H): 3-0 (H, shots 15-6 (SOT 4-2))
+  - 2026-05-09 [eng.1] vs Brentford (H): 3-0 (H, shots 25-4 (SOT 10-2))
+  - 2026-05-04 [eng.1] vs Everton (A): 3-3 (D, shots 21-14 (SOT 4-6))
+  - 2026-04-22 [eng.1] vs Burnley (A): 1-0 (H, shots 28-9 (SOT 9-1))
+  - 2026-04-19 [eng.1] vs Arsenal (H): 2-1 (H, shots 15-9 (SOT 5-3))
+  - 2026-04-12 [eng.1] vs Chelsea (A): 3-0 (H, shots 18-12 (SOT 8-3))
+
+=== RECENT FORM — last 2 completed matches, Coventry (newest first) ===
+  - 2026-08-29 [eng.1] vs Hull (H): 0-1 (A, shots 11-6 (SOT 3-2))
+  - 2026-08-21 [eng.1] vs Arsenal (A): 0-3 (A, shots 4-20 (SOT 1-6))
+
+=== HEAD-TO-HEAD, most recent 0 meetings ===
+  (no prior Man City vs Coventry meetings on record)
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

@@ -1,0 +1,12 @@
+{
+ "market_id": "3989284",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.25,
+  "away": 0.15
+ },
+ "confidence": "medium",
+ "evidence": "Elo +87；Freiburg 开季两连胜火力好（5:1）；M'gladbach 两连败丢7球；H2H Freiburg 五场不败（4胜1平）。",
+ "veto_reasons": []
+}

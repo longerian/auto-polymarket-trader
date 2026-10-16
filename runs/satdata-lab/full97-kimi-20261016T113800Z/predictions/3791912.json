@@ -1,0 +1,12 @@
+{
+ "market_id": "3791912",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.57,
+  "draw": 0.24,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Elo +122；Lens 主场火力强（5-2 Auxerre、4-0 Lyon）；Lorient 近10 W2D3L5、客场弱；H2H Lens 主场三连胜。",
+ "veto_reasons": []
+}

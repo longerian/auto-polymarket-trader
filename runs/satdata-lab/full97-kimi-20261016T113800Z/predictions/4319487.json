@@ -1,0 +1,12 @@
+{
+ "market_id": "4319487",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.2,
+  "draw": 0.28,
+  "away": 0.52
+ },
+ "confidence": "medium",
+ "evidence": "Elo -195；Lille 近10 W6D3L1 开季不败；Nice 近10 W0D7L3 无胜率、4轮1球；但 Nice 平局极多（D7）且 H2H 主场对 Lille 不败（2-0、2-2），平局权重上调。",
+ "veto_reasons": []
+}

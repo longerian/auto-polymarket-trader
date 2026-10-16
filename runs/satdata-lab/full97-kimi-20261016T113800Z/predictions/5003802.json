@@ -1,0 +1,12 @@
+{
+ "market_id": "5003802",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.55,
+  "draw": 0.25,
+  "away": 0.2
+ },
+ "confidence": "medium",
+ "evidence": "Elo +108 主优；Napoli 状态波动（主场曾负 Como）但 Frosinone 升班马客场对强队存疑；Frosinone 开季3W1D 状态好故不让分过深；H2H Napoli 不败。",
+ "veto_reasons": []
+}

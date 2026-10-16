@@ -1,0 +1,12 @@
+{
+ "market_id": "3755906",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.26,
+  "draw": 0.25,
+  "away": 0.49
+ },
+ "confidence": "medium",
+ "evidence": "Elo -108；Lille 近10 W6D3L1、刚逼平 PSG；H2H Lille 四连胜 Toulouse；Toulouse 防守数据差。",
+ "veto_reasons": []
+}

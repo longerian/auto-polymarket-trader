@@ -1,0 +1,12 @@
+{
+ "market_id": "3772744",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.5,
+  "draw": 0.26,
+  "away": 0.24
+ },
+ "confidence": "medium",
+ "evidence": "Elo +78 主场；PSG 开季两连平但火力在（4球）；Monaco 两连胜零封但 H2H 客场对 PSG 近两连败（1-3、1-4 客场进失反差大）。",
+ "veto_reasons": []
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "5003798",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.76,
+  "draw": 0.16,
+  "away": 0.08
+ },
+ "confidence": "high",
+ "evidence": "Elo +275 断层；Inter 近10不败、开季4W1D；Parma 5轮1胜且 H2H 近4次 Inter 3胜1平（场均净胜2球）。",
+ "veto_reasons": []
+}

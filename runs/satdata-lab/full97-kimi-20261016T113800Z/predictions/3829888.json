@@ -1,0 +1,12 @@
+{
+ "market_id": "3829888",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.34,
+  "draw": 0.29,
+  "away": 0.37
+ },
+ "confidence": "low",
+ "evidence": "Elo -83；Everton 开季不败（含2-0 Palace）主场稳；Man United 状态波动（5-2胜/0-2负）；H2H 近5次 United 4次拿分。均势偏客。",
+ "veto_reasons": []
+}

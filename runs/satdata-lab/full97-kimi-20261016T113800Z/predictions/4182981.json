@@ -1,0 +1,12 @@
+{
+ "market_id": "4182981",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.75,
+  "draw": 0.16,
+  "away": 0.09
+ },
+ "confidence": "high",
+ "evidence": "Elo +250；Barcelona 开季5连胜21:4 状态恐怖；Santander 升班马中游但客场对顶级队难爆冷；无 H2H。",
+ "veto_reasons": []
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "4208332",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.26,
+  "away": 0.16
+ },
+ "confidence": "medium",
+ "evidence": "Elo +117；Betis 近10 W7 且刚客胜 Villarreal、主场1-0皇马；Getafe 客场弱、进攻差（5轮3球）；H2H Betis 主场两连胜。",
+ "veto_reasons": []
+}

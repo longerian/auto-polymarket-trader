@@ -1,0 +1,12 @@
+{
+ "market_id": "3688206",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.24,
+  "draw": 0.24,
+  "away": 0.52
+ },
+ "confidence": "medium",
+ "evidence": "Elo -151；Arsenal 近10场 W8 且零封多；Villa 揭幕 0-4 惨败、状态起伏大；H2H 互有胜负。",
+ "veto_reasons": []
+}

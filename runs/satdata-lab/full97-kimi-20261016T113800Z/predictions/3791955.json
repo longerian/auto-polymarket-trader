@@ -1,0 +1,12 @@
+{
+ "market_id": "3791955",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.35,
+  "draw": 0.31,
+  "away": 0.34
+ },
+ "confidence": "low",
+ "evidence": "Elo -31 微弱客优；Freiburg 状态好（两场4-1）但客场对中游队未必稳；Paderborn 升班马主场首秀0-0；无 H2H 数据，不确定性高。",
+ "veto_reasons": []
+}

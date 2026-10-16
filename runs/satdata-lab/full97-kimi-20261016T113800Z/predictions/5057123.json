@@ -1,0 +1,12 @@
+{
+ "market_id": "5057123",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.3,
+  "draw": 0.29,
+  "away": 0.41
+ },
+ "confidence": "low",
+ "evidence": "Elo -117 客优；Milan 开季不败但平局多（D2）；Sassuolo 主场刚3-2胜尤文、H2H 主场对 Milan 上季2-0且历史互爆（曾2-5客胜）；爆冷土壤较高。",
+ "veto_reasons": []
+}

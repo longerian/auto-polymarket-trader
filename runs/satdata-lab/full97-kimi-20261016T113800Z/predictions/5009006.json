@@ -1,0 +1,12 @@
+{
+ "market_id": "5009006",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.53,
+  "draw": 0.25,
+  "away": 0.22
+ },
+ "confidence": "medium",
+ "evidence": "Elo +73；Hamburg 4轮丢13球、客场两连0-5崩盘；Hoffenheim 虽3败但有火力（7球）主场刚胜 Stuttgart；H2H 两连胜。",
+ "veto_reasons": []
+}

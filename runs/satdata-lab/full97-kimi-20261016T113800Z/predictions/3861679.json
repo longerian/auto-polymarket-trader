@@ -1,0 +1,12 @@
+{
+ "market_id": "3861679",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.46,
+  "draw": 0.29,
+  "away": 0.25
+ },
+ "confidence": "low",
+ "evidence": "Elo +26 主场微优；两队开季均1胜1负；Cagliari 客胜 Milan 状态不差；H2H 互有胜负无规律；中下游均势主略优。",
+ "veto_reasons": []
+}

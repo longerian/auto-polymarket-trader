@@ -1,0 +1,12 @@
+{
+ "market_id": "4273050",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.25,
+  "draw": 0.26,
+  "away": 0.49
+ },
+ "confidence": "medium",
+ "evidence": "Elo -142；Arsenal 开季4连胜丢1球、近10 W9；Brighton 火力好（13球）但刚3-4输 Chelsea 且 H2H 近5次不胜（0胜2平3负）。",
+ "veto_reasons": []
+}

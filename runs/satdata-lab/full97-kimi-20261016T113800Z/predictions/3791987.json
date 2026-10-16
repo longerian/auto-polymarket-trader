@@ -1,0 +1,12 @@
+{
+ "market_id": "3791987",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.38,
+  "draw": 0.29,
+  "away": 0.33
+ },
+ "confidence": "low",
+ "evidence": "Elo -37 客队微优；M'gladbach 主场曾4-0但开季0-3；Elversberg 升班马开季赢球状态好；无 H2H，不确定性高。",
+ "veto_reasons": []
+}

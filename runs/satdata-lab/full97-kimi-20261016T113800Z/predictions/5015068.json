@@ -1,0 +1,12 @@
+{
+ "market_id": "5015068",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.61,
+  "draw": 0.23,
+  "away": 0.16
+ },
+ "confidence": "medium",
+ "evidence": "Elo +105；Real Madrid 近10 W8、H2H 近5次对 Villarreal 4胜1平；Villarreal 状态回暖两连胜但客场稳定性差；皇马刚输马竞德比存小波动。",
+ "veto_reasons": []
+}
