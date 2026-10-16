@@ -26,12 +26,18 @@ bounded non-empty payload bytes, and the lowercase digest that must
 already be the SHA-256 of exactly those bytes and the digest embedded
 in the store path itself — so a path carrying one digest over another
 digest's bytes can never verify and no hostile value is ever
-traversed. The root must be caller-supplied and absolute, and any
+traversed. The root must be caller-supplied, absolute, and of one exact
+built-in type (a plain ``str`` or one concrete ``pathlib`` flavor),
+so a hostile subclass is refused before any of its methods is
+invoked; and any
 ``data`` path component — the production data tree, wherever that
 checkout lives, including this worktree's own tree, case aliases
 included — is refused conservatively on the caller spelling before
 any ``realpath``, ``stat``, or open, so the refused tree is never
-read, stat'ed, created, or mutated and need not exist. Every
+read, stat'ed, created, or mutated and need not exist. A malformed
+filesystem spelling (an embedded NUL) and every hostile root
+method normalize to the one fresh typed root rejection raised in
+normal flow with no cause and no context. Every
 component of the caller spelling is then lstat-walked before the
 resolution follows anything, so a symlink, junction, or reparse-point
 alias is rejected before it is ever followed; the strictly resolved
@@ -83,6 +89,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import pathlib
 import stat
 from pathlib import Path
 from typing import NoReturn
@@ -121,6 +128,21 @@ _STORE_SUFFIX = ".json"
 #: stat'ing, creating, or mutating the refused tree: it does not even
 #: have to exist for the refusal to fire.
 _REFUSED_DATA_COMPONENT = "data"
+
+#: The exact concrete ``pathlib`` path flavors accepted as a root
+#: alongside the exact built-in ``str``: any subclass — whose
+#: ``strip``, ``str``, ``parts``, or ``is_absolute`` behavior could
+#: be hostile — is refused before one of its methods is ever invoked,
+#: so no caller method call and no caller exception can leak.
+_CONCRETE_PATH_TYPES = frozenset(
+    flavor
+    for flavor in (
+        Path,
+        getattr(pathlib, "PosixPath", None),
+        getattr(pathlib, "WindowsPath", None),
+    )
+    if isinstance(flavor, type)
+)
 
 #: Whether this platform supports the no-follow descriptor read
 #: operations the pinned branch requires. Everywhere else the
@@ -218,6 +240,8 @@ def _read_verified_sidecar_child_input_content(
         _reject(_ARGUMENT_TEXT)
     resolved_root = _resolve_root(root)
     root_identity = _root_identity(resolved_root)
+    if root_identity is None:
+        _reject(_ROOT_REFUSED_TEXT)
     components = (_STORE_FIRST_COMPONENT, _STORE_SECOND_COMPONENT, shard)
     shard_text = str(resolved_root.joinpath(*components))
     absolute = shard_text + os.sep + filename
@@ -307,23 +331,32 @@ def _validated_payload(payload: object, sha256: object) -> None:
 def _resolve_root(root: object) -> Path:
     """Resolve the explicit root; refuse every uncontrolled spelling.
 
-    The root must be caller-supplied and absolute. The conservative
-    production-data refusal runs first, purely lexically on the
-    caller spelling — before any ``realpath``, ``stat``, or open — so
-    no ``data`` component anywhere in the spelling, case aliases
+    The root must be caller-supplied, absolute, and of one exact
+    built-in type — a plain ``str`` or one concrete ``pathlib`` flavor
+    — so a hostile subclass is refused before any of its methods is
+    invoked and no caller exception can leak. The conservative
+    production-data refusal runs next, purely lexically on the caller
+    spelling — before any ``realpath``, ``stat``, or open — so no
+    ``data`` component anywhere in the spelling, case aliases
     included, is ever followed into, and the refused tree need not
     exist. The caller spelling is then lstat-walked component by
     component, so a symlink, junction, or reparse-point alias is
     rejected before the resolution follows anything; only then is the
     path strictly resolved, and the resolved spelling is re-fenced
     for the same data-component refusal and re-walked.
-    ``Path.resolve()`` alone is never trusted.
+    ``Path.resolve()`` alone is never trusted. Every refusal —
+    including a malformed filesystem spelling such as an embedded NUL
+    that makes ``lstat`` or ``realpath`` raise ``ValueError`` — is
+    normalized to the one fresh fixed value-free typed root rejection
+    raised in normal flow, carrying no cause and no context.
     """
 
-    if isinstance(root, Path):
-        candidate = Path(str(root))
-    elif isinstance(root, str) and root.strip():
+    if type(root) is str:
+        if not root.strip():
+            _reject(_ROOT_REFUSED_TEXT)
         candidate = Path(root)
+    elif type(root) in _CONCRETE_PATH_TYPES:
+        candidate = Path(str(root))
     else:
         _reject(_ROOT_REFUSED_TEXT)
     if not candidate.is_absolute():
@@ -332,16 +365,30 @@ def _resolve_root(root: object) -> Path:
     # spelling and precedes every resolution, existence check, and
     # open: the refused tree is never read or mutated by the refusal.
     _refuse_data_components(candidate)
-    _require_ordinary_directory_chain(candidate)
-    try:
-        resolved = Path(os.path.realpath(str(candidate)))
-    except OSError:
+    if not _require_ordinary_directory_chain(candidate):
         _reject(_ROOT_REFUSED_TEXT)
-    if not resolved.is_absolute():
+    resolved = _strictly_resolved(candidate)
+    if resolved is None or not resolved.is_absolute():
         _reject(_ROOT_REFUSED_TEXT)
     _refuse_data_components(resolved)
-    _require_ordinary_directory_chain(resolved)
+    if not _require_ordinary_directory_chain(resolved):
+        _reject(_ROOT_REFUSED_TEXT)
     return resolved
+
+
+def _strictly_resolved(candidate: Path) -> Path | None:
+    """The strictly resolved spelling, or ``None`` when malformed.
+
+    A filesystem resolution failure — including the ``ValueError`` a
+    malformed spelling with an embedded NUL raises — normalizes to
+    ``None`` so the caller raises the one fresh typed root rejection
+    in normal flow, never a raw error and never a hidden context.
+    """
+
+    try:
+        return Path(os.path.realpath(str(candidate)))
+    except (OSError, ValueError):
+        return None
 
 
 def _refuse_data_components(path: Path) -> None:
@@ -361,22 +408,30 @@ def _refuse_data_components(path: Path) -> None:
             _reject(_ROOT_REFUSED_TEXT)
 
 
-def _require_ordinary_directory_chain(path: Path) -> None:
-    """lstat every component from the anchor: ordinary directories only."""
+def _require_ordinary_directory_chain(path: Path) -> bool:
+    """Whether every component from the anchor is an ordinary directory.
+
+    Purely a fact question: an unstat'able component — including the
+    ``ValueError`` a malformed spelling with an embedded NUL raises
+    from ``lstat`` — a non-directory, or a symlink, junction, or
+    reparse-point alias normalizes to a plain ``False`` so the caller
+    raises the one fresh typed root rejection in normal flow.
+    """
 
     current = path.anchor
     for component in path.parts[1:]:
         current = os.path.join(current, component)
         try:
             info = os.lstat(current)
-        except OSError:
-            _reject(_ROOT_REFUSED_TEXT)
+        except (OSError, ValueError):
+            return False
         if not stat.S_ISDIR(info.st_mode) or _is_reparse(info):
-            _reject(_ROOT_REFUSED_TEXT)
+            return False
+    return True
 
 
-def _root_identity(resolved_root: Path) -> tuple[int, int]:
-    """The root's current filesystem identity from a proven handle.
+def _root_identity(resolved_root: Path) -> tuple[int, int] | None:
+    """The root's current filesystem identity, or ``None`` unproven.
 
     Derived from an ordinary no-reparse root handle where the platform
     supports directory handles (an ``O_NOFOLLOW|O_DIRECTORY`` open
@@ -384,33 +439,36 @@ def _root_identity(resolved_root: Path) -> tuple[int, int]:
     walk just proved), otherwise from the root's own just-proven
     lstat — then compared again after the bounded read so a same-path
     replacement root can never silently stand in for the selected one.
+    Any failure normalizes to ``None`` so the caller raises the one
+    fresh typed root rejection in normal flow, with no cause and no
+    context ever carrying a raw filesystem error.
     """
 
     if _READ_DIRFD_OPERATIONS:
+        handle: int | None = None
         try:
             handle = os.open(
                 str(resolved_root), os.O_RDONLY | _BINARY | _NOFOLLOW | _DIRECTORY
             )
-        except OSError:
-            _reject(_ROOT_REFUSED_TEXT)
-        try:
             info = os.fstat(handle)
-        except OSError:
-            _safe_close(handle)
-            _reject(_ROOT_REFUSED_TEXT)
+        except (OSError, ValueError):
+            if handle is not None:
+                _safe_close(handle)
+            return None
         except BaseException:
-            _safe_close(handle)
+            if handle is not None:
+                _safe_close(handle)
             raise
         _safe_close(handle)
         if not stat.S_ISDIR(info.st_mode) or _is_reparse(info):
-            _reject(_ROOT_REFUSED_TEXT)
+            return None
         return (info.st_dev, info.st_ino)
     try:
         info = os.lstat(resolved_root)
-    except OSError:
-        _reject(_ROOT_REFUSED_TEXT)
+    except (OSError, ValueError):
+        return None
     if not stat.S_ISDIR(info.st_mode) or _is_reparse(info):
-        _reject(_ROOT_REFUSED_TEXT)
+        return None
     return (info.st_dev, info.st_ino)
 
 

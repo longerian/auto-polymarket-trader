@@ -173,7 +173,9 @@ def _fixture_file(root: Path, content: SidecarChildInputContent) -> Path:
     """
 
     shard = root / "child-inputs" / "sha256" / content.sha256[:2]
-    shard.mkdir(parents=True)
+    # Two units of one genuine batch can share the two-hex shard
+    # prefix, so the fixture shard directory is created idempotently.
+    shard.mkdir(parents=True, exist_ok=True)
     target = shard / f"{content.sha256}.json"
     target.write_bytes(content.payload)
     return target
@@ -698,6 +700,110 @@ def test_symlinked_or_junctioned_root_components_refuse(tmp_path):
         with pytest.raises(SidecarChildInputContentReadRejection) as error:
             resolve_sidecar_child_input_content(junction, completion, 1, content.ref)
         assert str(error.value) == _ROOT_REFUSED_TEXT
+
+
+class _HostileStr(str):
+    """A str subclass whose strip raises a caller secret."""
+
+    def strip(self):
+        raise RuntimeError("HOSTILE_ROOT_SECRET")
+
+
+def _assert_root_boundary_value_free(error: BaseException) -> None:
+    """The root boundary's stronger fence: no cause AND no context."""
+
+    assert str(error) == _ROOT_REFUSED_TEXT
+    assert error.__cause__ is None
+    assert error.__context__ is None
+    assert error.__suppress_context__ is True
+
+
+def test_hostile_root_subclass_and_nul_roots_are_normalized_value_free(tmp_path):
+    """The exact R2 reproductions, through the public resolver.
+
+    A str subclass whose ``strip`` raises a caller secret and an
+    absolute spelling with an embedded NUL both used to leak the raw
+    RuntimeError/ValueError out of the root boundary the composed
+    resolver reaches; both must normalize to one fresh fixed
+    value-free typed root rejection with no cause and no context.
+    """
+
+    with c4b1._attempt_scene(tmp_path, "hostile-root.db") as scene:
+        completion = _committed(scene)
+        content = derive_sidecar_child_input_content(completion, 1)
+        hostile_roots = (
+            _HostileStr(str(tmp_path)),
+            _HostileStr("not-even-absolute"),
+            str(tmp_path) + "\0hostile",
+            str(tmp_path) + "child-inputs\0/sha256",
+            Path(str(tmp_path) + "\0hostile"),
+        )
+        for hostile_root in hostile_roots:
+            with pytest.raises(SidecarChildInputContentReadRejection) as error:
+                resolve_sidecar_child_input_content(
+                    hostile_root, completion, 1, content.ref
+                )
+            _assert_root_boundary_value_free(error.value)
+            assert "HOSTILE_ROOT_SECRET" not in str(error.value)
+            assert "\x00" not in str(error.value)
+        # The same normalization holds through the module-private
+        # seam's root handling directly.
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            _read_verified_sidecar_child_input_content(
+                _HostileStr(str(tmp_path)),
+                content.store_path,
+                content.payload,
+                content.sha256,
+            )
+        _assert_root_boundary_value_free(error.value)
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            _read_verified_sidecar_child_input_content(
+                str(tmp_path) + "\0hostile",
+                content.store_path,
+                content.payload,
+                content.sha256,
+            )
+        _assert_root_boundary_value_free(error.value)
+        # Nothing was created while refusing hostile spellings.
+        assert not (tmp_path / "child-inputs").exists()
+
+
+def test_root_boundary_rejections_carry_no_cause_or_context(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "root-context.db") as scene:
+        completion = _committed(scene)
+        content = derive_sidecar_child_input_content(completion, 1)
+        file_root = tmp_path / "a-file"
+        file_root.write_bytes(b"not a directory")
+        refused = (
+            None,
+            42,
+            "",
+            "   ",
+            "child-inputs",
+            Path("relative-root"),
+            tmp_path / "does-not-exist",
+            file_root,
+            tmp_path / "data",
+            tmp_path / "work" / "data" / "root",
+        )
+        for root in refused:
+            with pytest.raises(SidecarChildInputContentReadRejection) as error:
+                resolve_sidecar_child_input_content(root, completion, 1, content.ref)
+            _assert_root_boundary_value_free(error.value)
+        # Valid plain str and Path roots still verify byte-for-byte.
+        root = _content_root(tmp_path)
+        target = _fixture_file(root, content)
+        assert (
+            resolve_sidecar_child_input_content(str(root), completion, 1, content.ref)
+            == content
+        )
+        assert (
+            resolve_sidecar_child_input_content(
+                Path(str(root)), completion, 1, content.ref
+            )
+            == content
+        )
+        assert target.read_bytes() == content.payload
 
 
 # --  5. the pre-existing subtree ------------------------------------------------------
