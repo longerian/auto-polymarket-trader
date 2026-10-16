@@ -221,9 +221,14 @@ def resolve_team_fuzzy(
         second = ranked[1]
         if (
             second[0][0] >= FUZZY_MIN_TOKEN_RATIO
-            and second[0][0] == best[0][0]
             and best[0][1] - second[0][1] < FUZZY_AMBIGUITY_MARGIN
         ):
+            # #429 review P3-1: the ambiguity rule is separation-based
+            # — best minus second full-string ratio < margin — with NO
+            # token-ratio equality precondition (the old `== best`
+            # guard only fired on exact token ties, letting a 0.75-vs-
+            # 0.75-style near-tie through whenever the token counts
+            # happened to differ by one pair).
             raise ValueError(
                 f"team_ambiguous: {display_name!r} ties "
                 f"{best[2]!r} and {second[2]!r} "

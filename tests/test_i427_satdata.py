@@ -281,6 +281,56 @@ def test_build_candidate_feature_snapshot_entity_root_cause(tmp_path):
     # fixture_unresolved
     assert not str(wiring["status"]).startswith("build_failed:fixture_unresolved")
     conn.close()
+
+
+def test_manual_override_tier_outranks_slug_and_alias(tmp_path):
+    """#429 P3-2: the curated MANUAL_OVERRIDES correction is checked
+    BEFORE the slug/alias tiers — a lucky slug collision on the raw
+    display name must never shadow the human-verified target."""
+    conn = sqlite3.connect(tmp_path / "wh.db")
+    conn.row_factory = sqlite3.Row
+    conn.executescript(
+        "CREATE TABLE teams (canonical_team_id TEXT PRIMARY KEY, name TEXT);"
+    )
+    # trap: "AC Milan" slugs to 'ac-milan', a WRONG warehouse id;
+    # the override must land on the real 'milan' row instead
+    conn.executemany(
+        "INSERT INTO teams VALUES (?, ?)",
+        [("ac-milan", "Trap Team"), ("milan", "Milan")],
+    )
+    kickoff = datetime(2026, 10, 30, 18, 0, tzinfo=UTC)
+    conn.execute(
+        "CREATE TABLE fixtures (canonical_fixture_id TEXT PRIMARY KEY, "
+        "competition_id TEXT, season TEXT, kickoff_at TEXT, "
+        "home_team_id TEXT, away_team_id TEXT, occurrence_key TEXT, "
+        "kickoff_precision TEXT)"
+    )
+    conn.execute(
+        "INSERT INTO fixtures VALUES ('fx-m', 'ita.1', '2026-27', ?, "
+        "'milan', 'inter', '1', 'day')",
+        (kickoff.isoformat(),),
+    )
+    conn.commit()
+    wh = StubWarehouse(conn)
+    from trader.football.research_wiring import _resolve_canonical_team_id
+
+    assert _resolve_canonical_team_id(wh, "AC Milan") == "milan"
+    conn.close()
+
+
+def test_fuzzy_ambiguity_margin_is_separation_based():
+    """#429 P3-1: ambiguity fires on best-minus-second full-string
+    separation < margin — no token-ratio equality precondition."""
+    # near-tie with DIFFERENT token ratios (the old equality guard
+    # would let it through; the separation rule must refuse)
+    teams = [
+        ("a", "Sporting Clube Dev One Two"),
+        ("b", "Sporting Clube Dev One Two U"),
+    ]
+    with pytest.raises(ValueError):
+        resolve_team_fuzzy("Sporting Clube Dev One Two", teams)
+
+
 # ── 2. PIT 快照构建器 + 泄漏扫描 ─────────────────────────────────────────
 
 

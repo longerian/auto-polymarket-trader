@@ -30,7 +30,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Any
 
-from trader.football.alias_fuzzy import resolve_team_fuzzy
+from trader.football.alias_fuzzy import MANUAL_OVERRIDES, resolve_team_fuzzy
 from trader.football.features import (
     UnknownFixtureError,
     build_feature_snapshot_v1,
@@ -86,6 +86,10 @@ def _resolve_canonical_team_id(
     ``build_failed:fixture_unresolved`` root cause where only ~34% of
     market display names resolved):
 
+    0. #427 auditable ``MANUAL_OVERRIDES`` errata table (exact
+       display-name → warehouse name) — checked FIRST (#429 review
+       P3-2: a curated, human-verified correction must outrank every
+       heuristic tier, never be shadowed by a lucky slug/alias hit);
     1. naive slug — if the identity slug of the display name IS a
        warehouse canonical team id (``Celta`` → ``celta``), use it;
     2. curated alias-group resolution against the warehouse ``teams``
@@ -101,6 +105,24 @@ def _resolve_canonical_team_id(
     Read through the warehouse connection (existing API surface) —
     no hardcoded DB path in the resolver.
     """
+    # tier 0 (#429 review P3-2): auditable manual overrides win over
+    # every heuristic tier — exact display-name match only. A target
+    # name absent from the warehouse team set falls through to the
+    # normal tiers below (fail-closed, never a hard stop here).
+    override_target = MANUAL_OVERRIDES.get(display_name)
+    if override_target is not None:
+        override_rows = warehouse.conn.execute(
+            "SELECT canonical_team_id FROM teams WHERE name = ?",
+            (override_target,),
+        ).fetchall()
+        if len(override_rows) == 1:
+            return str(override_rows[0][0])
+        if len(override_rows) > 1:
+            raise ValueError(
+                f"team_ambiguous: manual override target "
+                f"{override_target!r} matches "
+                f"{len(override_rows)} warehouse teams"
+            )
     slug = canonical_team_id(display_name)
     row = warehouse.conn.execute(
         "SELECT canonical_team_id FROM teams WHERE canonical_team_id = ?",
