@@ -273,8 +273,8 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
           daily review 主体继续（不中止 run）：
           1. spawn（信封携 resolve 出的绝对 staging 路径 + #333 结算事实块）
              → **有界等待**：
-             `python scripts/hindsight_staging_lifecycle.py check --market-id <id> --timeout 120`
-             （单 market 等待子预算 ≤120s，单次 exec ≤300s 契约不变）。
+             `python scripts/hindsight_staging_lifecycle.py check --market-id <id> --timeout 180`
+             （单 market 等待子预算 ≤180s，单次 exec ≤300s 契约不变；2026-10-16 用户批准 120s→180s：specialist staging 多次在 120-240s 区间晚到）。
              **#341 逃生铁律：check 返回 pending（超时未现 staging，含
              specialist 已报成功但 staging 缺失的沙盒滞留情形）→ 立即
              bail-out**：向 ledger 写诚实 attempt row（status 非 success、
