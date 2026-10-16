@@ -1,0 +1,120 @@
+# V3-04V3d4b1 isolated child-input content store foundation
+
+- Status: **FROZEN CODEX ADR — narrow read-only foundation**
+- Date: 2026-10-16
+- Parent / semantic ledger: #143 / #181
+- Base and sole merge target: `v3` at `42aebc370fd4e480b236df70412ff650ddf6f1d5` (PR #414)
+- Plan, acceptance, and independent review: Codex
+- Concrete code and tests: local Claude Code, operator-configured model
+
+## Decision
+
+This slice defines a single canonical child-input content namespace and a
+strict **read-only** resolver for bytes already present in an explicitly
+selected isolated V3 root. It does not publish, commit, adopt, repair, or
+register anything. The resolver derives its expected bytes exclusively from
+one genuine c4c2 `COMMITTED` completion via the complete c4d1 projection and
+d3b `encode_sidecar_child_input_payload`; it never trusts a supplied digest,
+copied spec, caller-supplied bytes, pathname, or a root as source authority.
+The returned exact bytes prove only a verified read at that instant. They do
+not prove a durable child-input publication or authorize an envelope/job.
+
+The d4a ADR proved that a hash-shaped ref is structurally admissible even
+when no artifact exists. C2b's immutable Agent-output protocol has a
+different C2a receipt authority and cannot be imported as child-input write
+authority. A safe writable content store would need its own pre-publication
+authority, ownership marker, no-replace publication, fsync boundary, and
+crash/commit-uncertainty recovery. These decisions are outside this small PR.
+In particular, an existing file with matching bytes is not silently adopted
+as a **committed** publication. A later ADR must define that state machine.
+
+## Namespace and pure derivation
+
+The exact version-1 reference grammar is
+`v3://child-inputs/sha256:<64 lowercase ASCII hex>`; its logical store path
+is exactly `child-inputs/sha256/<first-two-hex>/<full-64-hex>.json`. This is
+one fixed relative path derived internally from the digest, not a filesystem
+path supplied by a caller. Uppercase, truncated/extended digest, extra
+separator/query/fragment, drive/UNC/backslash, percent encoding, Unicode,
+NUL/control, dot segments, and any alternate spelling are rejected rather
+than normalized. The digest alone is never an authorization to read bytes.
+
+The public derivation accepts only a genuine original or reconciled c4c2
+completion plus an exact built-in integer unit ordinal in its complete
+descriptor inventory. It reprojects all units through c4d1, selects exactly
+one matching ordinal, encodes its exact d3b child input bytes, and returns a
+frozen, value-free-repr value with the canonical ref, digest, and immutable
+bytes. No caller may provide or override a spec, handle, source member, hash,
+or payload. Repeating the same genuine source yields byte-identical values;
+altering a bound source or handle changes the digest or fails genuine-source
+validation. This is still pure data, not a publication permission.
+
+## Read-only resolver and filesystem boundary
+
+The resolver accepts an explicit absolute existing ordinary root, the genuine
+completion, exact unit ordinal, and the exact canonical ref to be checked.
+The root is a storage location, not policy authorization. Reject a root in
+the repository's live `data/` tree and reject symbolic-link, junction, or
+reparse aliases and non-directory ancestors. The exact `child-inputs/sha256`
+subtree and the two-hex shard directory must already exist; the resolver
+creates nothing. It never follows a symlink/reparse point in any component,
+never opens a directory/special file as content, and refuses hard-linked
+content (`st_nlink != 1`). It pins and compares root, directory, and file
+identity before/after the bounded read; use no-follow descriptor operations
+where available and fail closed if a platform cannot establish a safe read.
+Do not rely on `Path.resolve()` alone. Read at most the d3b payload ceiling
+plus one byte (1,048,577); reject missing, empty, oversized, truncated,
+changed, or unreadable files. Compare the exact bytes, size, and SHA-256
+against the freshly derived canonical payload. Do not return unverified bytes
+or treat a matching digest alone as success. Any filesystem or hostile-value
+failure is a fixed, value-free typed rejection with suppressed exception
+chaining; no path, ref, content, source exception, handle, or secret leaks.
+
+The resolver is read-only. Even a successful read establishes no durable
+`COMMITTED` marker, persistence replay truth, or enduring immutability if a
+privileged external actor later mutates the file. Existing files in hermetic
+tests are fixtures, not claimed product publications. The future writable
+protocol must reverify the exact bytes and supply its own ownership/commit
+proof before a registration policy can use the ref.
+
+## Module, safety, and tests
+
+Add one isolated module under `trader/application/` for pure namespace/source
+derivation and a narrow `trader/persistence/` read-only filesystem resolver
+only if the two boundaries remain explicit. Add public exports only as needed,
+one focused hermetic test module, and minimal packaging/scope guard additions.
+No schema/migration, `CandidateStore` mutation API, child/binding writer,
+DomainJob creation or transition, Agent/Gateway/Prefect/scheduler/Product
+Control/CLI/UI/runtime wiring, V2/live DB/data access, production OpenClaw,
+or strategy/research/risk/approval/trading/execution behavior may change.
+
+Tests use `tmp_path` on Windows and WSL/Linux, genuine multi-unit original
+and reconciled c4c2 sources, and exact d3b byte vectors. Cover source/handle
+drift, ordinal and ref grammar, a supplied ref for the wrong genuine unit,
+same-byte repeat reads, different bytes at the same path, SHA collision
+simulation where feasible, absent/empty/truncated/oversized/tampered bytes,
+nonregular files, hostile path components and root aliases, symlinks/reparse
+points, hard links, path replacement/concurrent mutation, permission errors,
+and value-free exceptions. Verify no file creation/repair and no SQLite row
+change. A future publisher must separately test same/different content
+replay, no-replace, partial write, fsync/link/commit uncertainty, and recovery;
+this read-only PR must not claim those guarantees.
+
+Run focused predecessor and new tests, all V3, Windows-compatible
+characterization, Ruff, compile, packaging/scope guards, and diff checks.
+Codex reviews the exact Claude diff independently, returns findings to the
+same Claude Code session until review PASS, and alone records PASS. The final
+PR head must pass Linux `focused-tests`, `v3-characterization`, and
+`full-suite` before merge only to `v3`.
+
+Rollback removes these isolated modules, exports, tests, and ADR; there is no
+schema or product artifact to migrate or delete. After merge, update #143 and
+#181, fast-forward the clean primary `v3`, and remove only the merged branch
+and worktree if they contain no `data/` or protected contents.
+
+Still unconsumed: durable immutable publication/commit/recovery, root
+ownership policy, authorized `created_at`/`scheduled_at`/deadline/attempts,
+policy version/fingerprint and replay invalidation, all-unit registration,
+claim/lease fence, admission/retry, sequence 5+, child Agent output,
+COLLECT/FINALIZE, parent finish, #260 global audit/GREEN, adapters/runtime,
+V3-10 cutover, and all trading authority.
