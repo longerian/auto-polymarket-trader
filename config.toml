@@ -130,3 +130,7 @@ research_regime_b_effective = "2026-09-12T07:15:00+00:00"
 name = "B"
 effective = "2026-09-12T07:15:00+00:00"
 note = "#126 Phase D: FootballFeatureSnapshotV1 into T-24 research inputs (EDGE_SIZED_V2 2.0.0 -> 2.1.0)"
+
+[v1l_shadow]
+enabled = true
+lesson_whitelist = ["L003", "L006"]
