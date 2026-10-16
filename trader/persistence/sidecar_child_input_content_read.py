@@ -72,12 +72,14 @@ simulated digest collision over different bytes rejects. The
 verified on-disk bytes are returned; that return is only an instant
 observation of this one read, never a durable publication.
 
-Every failure is one typed fixed value-free rejection with
-suppressed exception chaining — a malformed argument, a refused root,
-an absent required subtree, an unreadable file, or present-but-wrong
-content — and no path, ref, digest, content, handle, or hostile
-exception text is ever exposed in a message, repr, or chained
-context. No retry, repair, cleanup, or write follows any failure.
+Every failure is one typed fixed value-free rejection raised in
+normal flow outside every active OS-failure handler — a malformed
+argument, a refused root, an absent required subtree, an unreadable
+file, or present-but-wrong content — so neither ``__cause__`` nor
+``__context__`` can carry a raw filesystem error or its filename,
+and no path, ref, digest, content, handle, or hostile exception
+text is ever exposed in a message, repr, or chained context. No
+retry, repair, cleanup, or write follows any failure.
 
 This module imports only the standard library and the persistence
 error contract; it imports no application module (the pure
@@ -192,6 +194,13 @@ _CONTENT_MISMATCH_TEXT = (
 )
 
 
+#: Private sentinel marking an OS failure whose typed unreadable
+#: rejection must be raised only after the except handler has
+#: finished, so neither ``__cause__`` nor ``__context__`` can carry
+#: the underlying value-bearing error or its filename.
+_UNREADABLE = object()
+
+
 class SidecarChildInputContentReadRejection(PersistenceError):
     """One typed fixed-secret-safe fail-closed filesystem read failure.
 
@@ -245,16 +254,18 @@ def _read_verified_sidecar_child_input_content(
     components = (_STORE_FIRST_COMPONENT, _STORE_SECOND_COMPONENT, shard)
     shard_text = str(resolved_root.joinpath(*components))
     absolute = shard_text + os.sep + filename
-    shard_fd, shard_identity = _pinned_shard_descriptor(resolved_root, components)
+    pinned = _pinned_shard_descriptor(resolved_root, components)
+    if pinned is None:
+        _reject(_SUBTREE_ABSENT_TEXT)
+    shard_fd, shard_identity = pinned
     try:
-        try:
-            if shard_fd is not None:
-                handle = os.open(
-                    filename, os.O_RDONLY | _BINARY | _NOFOLLOW, dir_fd=shard_fd
-                )
-            else:
-                handle = os.open(absolute, os.O_RDONLY | _BINARY)
-        except OSError:
+        handle = _open_leaf(absolute, filename, shard_fd)
+        if handle is None:
+            # The typed unreadable rejection is raised here in normal
+            # flow, after the open's except handler has finished, so
+            # neither __cause__ nor __context__ can carry the
+            # underlying FileNotFoundError/PermissionError and its
+            # filename.
             _reject(_CONTENT_UNREADABLE_TEXT)
         try:
             verified = _verified_read(handle, absolute, payload, sha256)
@@ -477,13 +488,15 @@ def _root_identity(resolved_root: Path) -> tuple[int, int] | None:
 
 def _pinned_shard_descriptor(
     resolved_root: Path, components: tuple[str, ...]
-) -> tuple[int | None, tuple[int, int]]:
+) -> tuple[int | None, tuple[int, int]] | None:
     """Bind the shard directory; return the pinned descriptor and identity.
 
     The fixed under-root chain — the subtree pair plus the shard —
     must already exist as ordinary non-reparse directories; the read
-    creates nothing, and an absent or aliased component is the typed
-    fixed-text subtree rejection. Where no-follow descriptor
+    creates nothing, and an absent, aliased, or unprovable component
+    normalizes to ``None`` so the caller raises the one fresh typed
+    subtree rejection in normal flow, with no cause and no context
+    carrying a raw filesystem error. Where no-follow descriptor
     operations are supported, the shard is additionally pinned by an
     ``O_NOFOLLOW|O_DIRECTORY`` descriptor whose ``fstat`` identity
     must equal the chain's just-proven identity, and the leaf open
@@ -494,42 +507,46 @@ def _pinned_shard_descriptor(
 
     shard_text = str(resolved_root.joinpath(*components))
     identity = _ordinary_shard_identity(resolved_root, components)
-    if _READ_DIRFD_OPERATIONS:
-        try:
-            descriptor = os.open(
-                shard_text, os.O_RDONLY | _BINARY | _NOFOLLOW | _DIRECTORY
-            )
-        except OSError:
-            _reject(_SUBTREE_ABSENT_TEXT)
-        try:
-            pinned = os.fstat(descriptor)
-            if (
-                not stat.S_ISDIR(pinned.st_mode)
-                or _is_reparse(pinned)
-                or (pinned.st_dev, pinned.st_ino) != identity
-            ):
-                _reject(_SUBTREE_ABSENT_TEXT)
-        except OSError:
+    if identity is None:
+        return None
+    if not _READ_DIRFD_OPERATIONS:
+        return None, identity
+    descriptor: int | None = None
+    proven = False
+    try:
+        descriptor = os.open(shard_text, os.O_RDONLY | _BINARY | _NOFOLLOW | _DIRECTORY)
+        pinned = os.fstat(descriptor)
+        proven = (
+            stat.S_ISDIR(pinned.st_mode)
+            and not _is_reparse(pinned)
+            and (pinned.st_dev, pinned.st_ino) == identity
+        )
+    except (OSError, ValueError):
+        proven = False
+    except BaseException:
+        if descriptor is not None:
             _safe_close(descriptor)
-            _reject(_SUBTREE_ABSENT_TEXT)
-        except BaseException:
+        raise
+    if not proven:
+        if descriptor is not None:
             _safe_close(descriptor)
-            raise
-        return descriptor, identity
-    return None, identity
+        return None
+    return descriptor, identity
 
 
 def _ordinary_shard_identity(
     resolved_root: Path, components: tuple[str, ...]
-) -> tuple[int, int]:
-    """lstat the fixed under-root chain; return the shard's identity.
+) -> tuple[int, int] | None:
+    """lstat the fixed under-root chain; return the shard's identity
+    or ``None`` unproven.
 
     Only the validated fixed components beneath the already-proven
     root are walked, so no caller spelling can redirect the chain;
     the subtree pair and shard must each be an ordinary non-reparse
     directory that exists right now. Any symlink, junction, reparse
-    point, file, or missing component is the typed fixed-text subtree
-    rejection and nothing is ever created.
+    point, file, missing component, or failed stat normalizes to
+    ``None`` — the caller's fresh typed subtree rejection — and
+    nothing is ever created.
     """
 
     current = str(resolved_root)
@@ -538,13 +555,30 @@ def _ordinary_shard_identity(
         current = os.path.join(current, component)
         try:
             info = os.lstat(current)
-        except OSError:
-            _reject(_SUBTREE_ABSENT_TEXT)
+        except (OSError, ValueError):
+            return None
         if not stat.S_ISDIR(info.st_mode) or _is_reparse(info):
-            _reject(_SUBTREE_ABSENT_TEXT)
+            return None
     if info is None:
-        _reject(_SUBTREE_ABSENT_TEXT)
+        return None
     return (info.st_dev, info.st_ino)
+
+
+def _open_leaf(absolute: str, filename: str, shard_fd: int | None) -> int | None:
+    """Open the leaf no-follow; return the handle or ``None``.
+
+    A missing, permission-denied, or otherwise unreadable leaf — or a
+    malformed spelling raising ``ValueError`` — normalizes to ``None``
+    so the caller raises the one fresh typed unreadable rejection in
+    normal flow, never a raw error and never a hidden context.
+    """
+
+    try:
+        if shard_fd is not None:
+            return os.open(filename, os.O_RDONLY | _BINARY | _NOFOLLOW, dir_fd=shard_fd)
+        return os.open(absolute, os.O_RDONLY | _BINARY)
+    except (OSError, ValueError):
+        return None
 
 
 def _shard_identity_holds(
@@ -583,72 +617,98 @@ def _verified_read(handle: int, absolute: str, payload: bytes, sha256: str) -> b
     payload — byte equality first, so a matching digest alone (or a
     simulated digest collision over different bytes) is never
     success. Any filesystem failure is the typed fixed-text
-    unreadable rejection; any present-but-wrong fact is the typed
-    fixed-text mismatch rejection.
+    unreadable rejection raised outside the active OS-failure
+    handler, so neither ``__cause__`` nor ``__context__`` carries the
+    raw error or its filename; any present-but-wrong fact is the
+    typed fixed-text mismatch rejection.
     """
 
+    outcome: object = _UNREADABLE
     try:
-        opened = os.fstat(handle)
-        listed = os.lstat(absolute)
-        if (
-            not stat.S_ISREG(opened.st_mode)
-            or not stat.S_ISREG(listed.st_mode)
-            or stat.S_ISLNK(listed.st_mode)
-            or _is_reparse(opened)
-            or _is_reparse(listed)
-            or opened.st_nlink != 1
-            or (opened.st_dev, opened.st_ino) != (listed.st_dev, listed.st_ino)
-            or opened.st_size != listed.st_size
-        ):
-            _reject(_CONTENT_MISMATCH_TEXT)
-        if opened.st_size == 0 or opened.st_size > _MAX_PAYLOAD_BYTES:
-            _reject(_CONTENT_MISMATCH_TEXT)
-        chunks: list[bytes] = []
-        total = 0
-        while True:
-            # Every request is capped to the remaining allowance, the
-            # ceiling plus exactly one overflow byte, so a growing or
-            # hostile file that keeps feeding data is refused at
-            # exactly the bound and never consumed beyond it.
-            allowance = _READ_LIMIT - total
-            chunk = os.read(handle, min(_READ_CHUNK, allowance))
-            if not chunk:
-                break
-            total += len(chunk)
-            # Reading the ceiling plus one byte proves the file is
-            # oversized: the one excess byte is read and then refused,
-            # never streamed.
-            if total >= _READ_LIMIT:
-                _reject(_CONTENT_MISMATCH_TEXT)
-            chunks.append(chunk)
-        actual = b"".join(chunks)
-        if len(actual) != opened.st_size:
-            _reject(_CONTENT_MISMATCH_TEXT)
-        after = os.fstat(handle)
-        if (
-            (after.st_dev, after.st_ino) != (opened.st_dev, opened.st_ino)
-            or after.st_size != opened.st_size
-            or after.st_mtime_ns != opened.st_mtime_ns
-            or after.st_ctime_ns != opened.st_ctime_ns
-            or after.st_nlink != 1
-        ):
-            _reject(_CONTENT_MISMATCH_TEXT)
-        relisted = os.lstat(absolute)
-        if (
-            not stat.S_ISREG(relisted.st_mode)
-            or _is_reparse(relisted)
-            or (relisted.st_dev, relisted.st_ino) != (opened.st_dev, opened.st_ino)
-            or relisted.st_size != opened.st_size
-            or relisted.st_nlink != 1
-        ):
-            _reject(_CONTENT_MISMATCH_TEXT)
+        outcome = _read_stable_bytes(handle, absolute)
     except OSError:
+        # The typed unreadable rejection is raised only after this
+        # handler has finished, so neither __cause__ nor __context__
+        # can carry the underlying value-bearing OS error or its
+        # filename; every present-but-wrong fact already rejected
+        # freshly inside the helper.
+        outcome = _UNREADABLE
+    if outcome is _UNREADABLE:
         _reject(_CONTENT_UNREADABLE_TEXT)
+    actual = outcome
     # Byte equality is checked first and is authoritative: a matching
     # digest alone — or a simulated collision — never succeeds.
     if actual != payload:
         _reject(_CONTENT_MISMATCH_TEXT)
     if hashlib.sha256(actual).hexdigest() != sha256:
+        _reject(_CONTENT_MISMATCH_TEXT)
+    return actual
+
+
+def _read_stable_bytes(handle: int, absolute: str) -> bytes:
+    """Read the bounded bytes and prove their stability, or raise.
+
+    Every OS interaction of the verified read — the before/after
+    handle stats, the path's own no-follow stats, and the
+    allowance-capped reads — lives here, with each present-but-wrong
+    fact rejecting freshly in normal flow and any ``OSError``
+    propagating to the caller, whose typed unreadable rejection is
+    also raised outside the active handler.
+    """
+
+    opened = os.fstat(handle)
+    listed = os.lstat(absolute)
+    if (
+        not stat.S_ISREG(opened.st_mode)
+        or not stat.S_ISREG(listed.st_mode)
+        or stat.S_ISLNK(listed.st_mode)
+        or _is_reparse(opened)
+        or _is_reparse(listed)
+        or opened.st_nlink != 1
+        or (opened.st_dev, opened.st_ino) != (listed.st_dev, listed.st_ino)
+        or opened.st_size != listed.st_size
+    ):
+        _reject(_CONTENT_MISMATCH_TEXT)
+    if opened.st_size == 0 or opened.st_size > _MAX_PAYLOAD_BYTES:
+        _reject(_CONTENT_MISMATCH_TEXT)
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        # Every request is capped to the remaining allowance, the
+        # ceiling plus exactly one overflow byte, so a growing or
+        # hostile file that keeps feeding data is refused at
+        # exactly the bound and never consumed beyond it.
+        allowance = _READ_LIMIT - total
+        chunk = os.read(handle, min(_READ_CHUNK, allowance))
+        if not chunk:
+            break
+        total += len(chunk)
+        # Reading the ceiling plus one byte proves the file is
+        # oversized: the one excess byte is read and then refused,
+        # never streamed.
+        if total >= _READ_LIMIT:
+            _reject(_CONTENT_MISMATCH_TEXT)
+        chunks.append(chunk)
+    actual = b"".join(chunks)
+    if len(actual) != opened.st_size:
+        _reject(_CONTENT_MISMATCH_TEXT)
+    after = os.fstat(handle)
+    if (
+        (after.st_dev, after.st_ino) != (opened.st_dev, opened.st_ino)
+        or after.st_size != opened.st_size
+        or after.st_mtime_ns != opened.st_mtime_ns
+        or after.st_ctime_ns != opened.st_ctime_ns
+        or after.st_nlink != 1
+    ):
+        _reject(_CONTENT_MISMATCH_TEXT)
+    relisted = os.lstat(absolute)
+    if (
+        not stat.S_ISREG(relisted.st_mode)
+        or _is_reparse(relisted)
+        or (relisted.st_dev, relisted.st_ino) != (opened.st_dev, opened.st_ino)
+        or relisted.st_size != opened.st_size
+        or relisted.st_nlink != 1
+    ):
         _reject(_CONTENT_MISMATCH_TEXT)
     return actual
 

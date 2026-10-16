@@ -868,6 +868,98 @@ def test_missing_file_rejects_without_creation(tmp_path):
         assert _tree_snapshot(root) == state
 
 
+def _assert_no_cause_or_context(error: BaseException, text: str) -> None:
+    """The OS-failure fence: fresh, value-free, cause- and context-free."""
+
+    assert str(error) == text
+    assert error.__cause__ is None
+    assert error.__context__ is None
+    assert error.__suppress_context__ is True
+
+
+def test_os_failures_reject_with_no_cause_or_context(tmp_path, monkeypatch):
+    """The exact R3 reproduction and its injected siblings.
+
+    A missing leaf, an injected read-stage OS failure carrying the
+    real filename, and an injected permission denial all used to
+    leave the raw FileNotFoundError/PermissionError as ``__context__``
+    of the typed rejection; every OS failure on the absent-subtree,
+    open, read, and stat paths must now produce one fresh fixed
+    value-free typed rejection raised outside the active handler,
+    with ``__cause__`` and ``__context__`` both ``None`` and no
+    filename or raw OS text echoed anywhere.
+    """
+
+    with c4b1._attempt_scene(tmp_path, "os-context.db") as scene:
+        completion = _committed(scene)
+        content = derive_sidecar_child_input_content(completion, 1)
+        root = _content_root(tmp_path)
+        target = _fixture_file(root, content)
+        # Positive control before and after every injected failure.
+        assert (
+            resolve_sidecar_child_input_content(root, completion, 1, content.ref)
+            == content
+        )
+
+        # The exact reproduction: a pre-existing shard with an absent
+        # leaf, through the composed public resolver.
+        target.unlink()
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            resolve_sidecar_child_input_content(root, completion, 1, content.ref)
+        _assert_no_cause_or_context(error.value, _CONTENT_UNREADABLE_TEXT)
+        assert content.sha256 not in str(error.value)
+        assert target.name not in str(error.value)
+        # And through the module-private seam.
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            _read_verified_sidecar_child_input_content(
+                root, content.store_path, content.payload, content.sha256
+            )
+        _assert_no_cause_or_context(error.value, _CONTENT_UNREADABLE_TEXT)
+
+        # An absent shard directory rejects freshly on the subtree
+        # path (the identity walk normalizes its OSError to None).
+        target.parent.rmdir()
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            resolve_sidecar_child_input_content(root, completion, 1, content.ref)
+        _assert_no_cause_or_context(error.value, _SUBTREE_ABSENT_TEXT)
+
+        # An injected read-stage OS failure carrying the real filename
+        # cannot leak it as message, cause, or context.
+        _fixture_file(root, content)
+        original_read = os.read
+
+        def _failing_read(fd, size):
+            raise OSError(2, "injected-os-SENTINEL", target)
+
+        monkeypatch.setattr(os, "read", _failing_read)
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            resolve_sidecar_child_input_content(root, completion, 1, content.ref)
+        _assert_no_cause_or_context(error.value, _CONTENT_UNREADABLE_TEXT)
+        assert "injected-os-SENTINEL" not in str(error.value)
+        assert str(target) not in str(error.value)
+
+        # An injected permission denial at the same stage is equally
+        # fresh and value-free.
+        def _denying_read(fd, size):
+            raise PermissionError(13, "permission-SENTINEL", target)
+
+        monkeypatch.setattr(os, "read", _denying_read)
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            _read_verified_sidecar_child_input_content(
+                root, content.store_path, content.payload, content.sha256
+            )
+        _assert_no_cause_or_context(error.value, _CONTENT_UNREADABLE_TEXT)
+        assert "permission-SENTINEL" not in str(error.value)
+        monkeypatch.setattr(os, "read", original_read)
+
+        # Positive control restored: the untouched file verifies again.
+        assert (
+            resolve_sidecar_child_input_content(root, completion, 1, content.ref)
+            == content
+        )
+        assert target.read_bytes() == content.payload
+
+
 def test_empty_truncated_extended_and_tampered_bytes_reject(tmp_path):
     with c4b1._attempt_scene(tmp_path, "tampered.db") as scene:
         completion = _committed(scene)
@@ -1031,6 +1123,9 @@ def test_unreadable_file_and_shard_reject_value_free(tmp_path):
                 resolve_sidecar_child_input_content(root, completion, 1, content.ref)
             _assert_value_free(error.value, _READ_TEXTS)
             assert str(error.value) == _CONTENT_UNREADABLE_TEXT
+            # A real kernel permission denial is also fresh and
+            # context-free on the open path.
+            _assert_no_cause_or_context(error.value, _CONTENT_UNREADABLE_TEXT)
         finally:
             os.chmod(target, 0o644)
         assert (
@@ -1043,6 +1138,8 @@ def test_unreadable_file_and_shard_reject_value_free(tmp_path):
             with pytest.raises(SidecarChildInputContentReadRejection) as error:
                 resolve_sidecar_child_input_content(root, completion, 1, content.ref)
             _assert_value_free(error.value, _READ_TEXTS)
+            assert error.value.__cause__ is None
+            assert error.value.__context__ is None
         finally:
             os.chmod(shard, 0o755)
 
