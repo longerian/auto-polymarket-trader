@@ -1,0 +1,12 @@
+{
+ "market_id": "4319506",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.22,
+  "draw": 0.24,
+  "away": 0.54
+ },
+ "confidence": "high",
+ "evidence": "Elo -117；Marseille 赛季1W3L 三连败(仅赢斯特拉斯堡)，PSG 虽开局平平但 H2H 近5次4胜、上季交锋5-0/3-0。",
+ "veto_reasons": []
+}

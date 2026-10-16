@@ -1,0 +1,12 @@
+{
+ "market_id": "5009084",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.65,
+  "draw": 0.22,
+  "away": 0.13
+ },
+ "confidence": "medium-high",
+ "evidence": "Elo +160、实力差距大；但 PSG 开局平庸(2W2D1L)、上季末客场连败，Le Mans 5场3平韧性足、对 Rennes 仅2-3。主胜为主、平局风险偏高。",
+ "veto_reasons": []
+}

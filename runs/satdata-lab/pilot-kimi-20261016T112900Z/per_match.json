@@ -1,0 +1,522 @@
+[
+ {
+  "market_id": "3791970",
+  "match": "Bayer 04 Leverkusen vs 1. FC Union Berlin",
+  "outcome": "home",
+  "a": {
+   "home": 0.58,
+   "draw": 0.24,
+   "away": 0.18
+  },
+  "b_kimi": {
+   "home": 0.55,
+   "draw": 0.24,
+   "away": 0.21
+  },
+  "b_glm": {
+   "home": 0.6,
+   "draw": 0.24,
+   "away": 0.16
+  },
+  "a_brier": 0.2664,
+  "bk_brier": 0.3042,
+  "bg_brier": 0.2432,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "4273088",
+  "match": "Everton FC vs Ipswich Town FC",
+  "outcome": "home",
+  "a": {
+   "home": 0.46,
+   "draw": 0.29,
+   "away": 0.25
+  },
+  "b_kimi": {
+   "home": 0.5,
+   "draw": 0.27,
+   "away": 0.23
+  },
+  "b_glm": {
+   "home": 0.55,
+   "draw": 0.27,
+   "away": 0.18
+  },
+  "a_brier": 0.4382,
+  "bk_brier": 0.3758,
+  "bg_brier": 0.3078,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "3965717",
+  "match": "Stade Rennais FC 1901 vs Olympique de Marseille",
+  "outcome": "home",
+  "a": {
+   "home": 0.42,
+   "draw": 0.28,
+   "away": 0.3
+  },
+  "b_kimi": {
+   "home": 0.48,
+   "draw": 0.26,
+   "away": 0.26
+  },
+  "b_glm": {
+   "home": 0.45,
+   "draw": 0.26,
+   "away": 0.29
+  },
+  "a_brier": 0.5048,
+  "bk_brier": 0.4056,
+  "bg_brier": 0.4542,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "5065315",
+  "match": "Real Betis Balompié vs CA Osasuna",
+  "outcome": "home",
+  "a": {
+   "home": 0.58,
+   "draw": 0.24,
+   "away": 0.18
+  },
+  "b_kimi": {
+   "home": 0.62,
+   "draw": 0.24,
+   "away": 0.14
+  },
+  "b_glm": {
+   "home": 0.66,
+   "draw": 0.21,
+   "away": 0.13
+  },
+  "a_brier": 0.2664,
+  "bk_brier": 0.2216,
+  "bg_brier": 0.1766,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "4312329",
+  "match": "Frosinone Calcio vs Como 1907",
+  "outcome": "home",
+  "a": {
+   "home": 0.23,
+   "draw": 0.27,
+   "away": 0.5
+  },
+  "b_kimi": {
+   "home": 0.2,
+   "draw": 0.25,
+   "away": 0.55
+  },
+  "b_glm": {
+   "home": 0.25,
+   "draw": 0.27,
+   "away": 0.48
+  },
+  "a_brier": 0.9158,
+  "bk_brier": 1.005,
+  "bg_brier": 0.8658,
+  "a_pick": "away",
+  "bk_pick": "away",
+  "bg_pick": "away"
+ },
+ {
+  "market_id": "3829936",
+  "match": "Eintracht Frankfurt vs FC Augsburg",
+  "outcome": "away",
+  "a": {
+   "home": 0.45,
+   "draw": 0.26,
+   "away": 0.29
+  },
+  "b_kimi": {
+   "home": 0.42,
+   "draw": 0.28,
+   "away": 0.3
+  },
+  "b_glm": {
+   "home": 0.44,
+   "draw": 0.28,
+   "away": 0.28
+  },
+  "a_brier": 0.7742,
+  "bk_brier": 0.7448,
+  "bg_brier": 0.7904,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "4319462",
+  "match": "Manchester City FC vs Sunderland AFC",
+  "outcome": "home",
+  "a": {
+   "home": 0.74,
+   "draw": 0.16,
+   "away": 0.1
+  },
+  "b_kimi": {
+   "home": 0.74,
+   "draw": 0.16,
+   "away": 0.1
+  },
+  "b_glm": {
+   "home": 0.72,
+   "draw": 0.17,
+   "away": 0.11
+  },
+  "a_brier": 0.1032,
+  "bk_brier": 0.1032,
+  "bg_brier": 0.1194,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "5009084",
+  "match": "Paris Saint-Germain FC vs Le Mans FC",
+  "outcome": "home",
+  "a": {
+   "home": 0.78,
+   "draw": 0.15,
+   "away": 0.07
+  },
+  "b_kimi": {
+   "home": 0.65,
+   "draw": 0.22,
+   "away": 0.13
+  },
+  "b_glm": {
+   "home": 0.78,
+   "draw": 0.14,
+   "away": 0.08
+  },
+  "a_brier": 0.0758,
+  "bk_brier": 0.1878,
+  "bg_brier": 0.0744,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "3796631",
+  "match": "Villarreal CF vs RC Deportivo A Coruña",
+  "outcome": "away",
+  "a": {
+   "home": 0.55,
+   "draw": 0.26,
+   "away": 0.19
+  },
+  "b_kimi": {
+   "home": 0.44,
+   "draw": 0.29,
+   "away": 0.27
+  },
+  "b_glm": {
+   "home": 0.52,
+   "draw": 0.26,
+   "away": 0.22
+  },
+  "a_brier": 1.0262,
+  "bk_brier": 0.8106,
+  "bg_brier": 0.9464,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "4046408",
+  "match": "Torino FC vs AS Roma",
+  "outcome": "away",
+  "a": {
+   "home": 0.2,
+   "draw": 0.26,
+   "away": 0.54
+  },
+  "b_kimi": {
+   "home": 0.17,
+   "draw": 0.24,
+   "away": 0.59
+  },
+  "b_glm": {
+   "home": 0.22,
+   "draw": 0.25,
+   "away": 0.53
+  },
+  "a_brier": 0.3192,
+  "bk_brier": 0.2546,
+  "bg_brier": 0.3318,
+  "a_pick": "away",
+  "bk_pick": "away",
+  "bg_pick": "away"
+ },
+ {
+  "market_id": "3965726",
+  "match": "1. FC Union Berlin vs FC Schalke 04",
+  "outcome": "away",
+  "a": {
+   "home": 0.42,
+   "draw": 0.33,
+   "away": 0.25
+  },
+  "b_kimi": {
+   "home": 0.4,
+   "draw": 0.3,
+   "away": 0.3
+  },
+  "b_glm": {
+   "home": 0.52,
+   "draw": 0.26,
+   "away": 0.22
+  },
+  "a_brier": 0.8478,
+  "bk_brier": 0.74,
+  "bg_brier": 0.9464,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "4319528",
+  "match": "Fulham FC vs Manchester United FC",
+  "outcome": "draw",
+  "a": {
+   "home": 0.42,
+   "draw": 0.28,
+   "away": 0.3
+  },
+  "b_kimi": {
+   "home": 0.26,
+   "draw": 0.27,
+   "away": 0.47
+  },
+  "b_glm": {
+   "home": 0.36,
+   "draw": 0.27,
+   "away": 0.37
+  },
+  "a_brier": 0.7848,
+  "bk_brier": 0.8214,
+  "bg_brier": 0.7994,
+  "a_pick": "home",
+  "bk_pick": "away",
+  "bg_pick": "away"
+ },
+ {
+  "market_id": "4319506",
+  "match": "Olympique de Marseille vs Paris Saint-Germain FC",
+  "outcome": "away",
+  "a": {
+   "home": 0.24,
+   "draw": 0.26,
+   "away": 0.5
+  },
+  "b_kimi": {
+   "home": 0.22,
+   "draw": 0.24,
+   "away": 0.54
+  },
+  "b_glm": {
+   "home": 0.22,
+   "draw": 0.22,
+   "away": 0.56
+  },
+  "a_brier": 0.3752,
+  "bk_brier": 0.3176,
+  "bg_brier": 0.2904,
+  "a_pick": "away",
+  "bk_pick": "away",
+  "bg_pick": "away"
+ },
+ {
+  "market_id": "4019510",
+  "match": "Sevilla FC vs Valencia CF",
+  "outcome": "home",
+  "a": {
+   "home": 0.55,
+   "draw": 0.26,
+   "away": 0.19
+  },
+  "b_kimi": {
+   "home": 0.52,
+   "draw": 0.27,
+   "away": 0.21
+  },
+  "b_glm": {
+   "home": 0.42,
+   "draw": 0.28,
+   "away": 0.3
+  },
+  "a_brier": 0.3062,
+  "bk_brier": 0.3474,
+  "bg_brier": 0.5048,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "3684972",
+  "match": "US Lecce vs AS Roma",
+  "outcome": "away",
+  "a": {
+   "home": 0.18,
+   "draw": 0.24,
+   "away": 0.58
+  },
+  "b_kimi": {
+   "home": 0.18,
+   "draw": 0.24,
+   "away": 0.58
+  },
+  "b_glm": {
+   "home": 0.28,
+   "draw": 0.26,
+   "away": 0.46
+  },
+  "a_brier": 0.2664,
+  "bk_brier": 0.2664,
+  "bg_brier": 0.4376,
+  "a_pick": "away",
+  "bk_pick": "away",
+  "bg_pick": "away"
+ },
+ {
+  "market_id": "4237382",
+  "match": "FC Bayern München vs 1. FC Union Berlin",
+  "outcome": "home",
+  "a": {
+   "home": 0.72,
+   "draw": 0.15,
+   "away": 0.13
+  },
+  "b_kimi": {
+   "home": 0.82,
+   "draw": 0.11,
+   "away": 0.07
+  },
+  "b_glm": {
+   "home": 0.8,
+   "draw": 0.13,
+   "away": 0.07
+  },
+  "a_brier": 0.1178,
+  "bk_brier": 0.0494,
+  "bg_brier": 0.0618,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "3989251",
+  "match": "Liverpool FC vs Fulham FC",
+  "outcome": "draw",
+  "a": {
+   "home": 0.66,
+   "draw": 0.21,
+   "away": 0.13
+  },
+  "b_kimi": {
+   "home": 0.58,
+   "draw": 0.25,
+   "away": 0.17
+  },
+  "b_glm": {
+   "home": 0.62,
+   "draw": 0.22,
+   "away": 0.16
+  },
+  "a_brier": 1.0766,
+  "bk_brier": 0.9278,
+  "bg_brier": 1.0184,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "4016659",
+  "match": "Stade Brestois 29 vs Paris Saint-Germain FC",
+  "outcome": "away",
+  "a": {
+   "home": 0.22,
+   "draw": 0.28,
+   "away": 0.5
+  },
+  "b_kimi": {
+   "home": 0.2,
+   "draw": 0.23,
+   "away": 0.57
+  },
+  "b_glm": {
+   "home": 0.2,
+   "draw": 0.24,
+   "away": 0.56
+  },
+  "a_brier": 0.3768,
+  "bk_brier": 0.2778,
+  "bg_brier": 0.2912,
+  "a_pick": "away",
+  "bk_pick": "away",
+  "bg_pick": "away"
+ },
+ {
+  "market_id": "4111371",
+  "match": "Deportivo Alavés vs Valencia CF",
+  "outcome": "away",
+  "a": {
+   "home": 0.52,
+   "draw": 0.26,
+   "away": 0.22
+  },
+  "b_kimi": {
+   "home": 0.53,
+   "draw": 0.26,
+   "away": 0.21
+  },
+  "b_glm": {
+   "home": 0.5,
+   "draw": 0.26,
+   "away": 0.24
+  },
+  "a_brier": 0.9464,
+  "bk_brier": 0.9726,
+  "bg_brier": 0.8952,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ },
+ {
+  "market_id": "4046416",
+  "match": "FC Internazionale Milano vs Udinese Calcio",
+  "outcome": "home",
+  "a": {
+   "home": 0.66,
+   "draw": 0.21,
+   "away": 0.13
+  },
+  "b_kimi": {
+   "home": 0.7,
+   "draw": 0.18,
+   "away": 0.12
+  },
+  "b_glm": {
+   "home": 0.74,
+   "draw": 0.16,
+   "away": 0.1
+  },
+  "a_brier": 0.1766,
+  "bk_brier": 0.1368,
+  "bg_brier": 0.1032,
+  "a_pick": "home",
+  "bk_pick": "home",
+  "bg_pick": "home"
+ }
+]

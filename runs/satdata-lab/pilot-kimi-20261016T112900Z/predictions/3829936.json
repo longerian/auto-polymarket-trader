@@ -1,0 +1,12 @@
+{
+ "market_id": "3829936",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.42,
+  "draw": 0.28,
+  "away": 0.3
+ },
+ "confidence": "medium",
+ "evidence": "Elo 持平（-1.4），主场优势含于评分故主队略优；Frankfurt 平局偏多（近10场4平），Augsburg 首轮3-0 but 客场历来疲软；H2H Frankfurt 3胜2平不败。",
+ "veto_reasons": []
+}

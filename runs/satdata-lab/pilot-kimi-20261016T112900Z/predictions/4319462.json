@@ -1,0 +1,12 @@
+{
+ "market_id": "4319462",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.74,
+  "draw": 0.16,
+  "away": 0.1
+ },
+ "confidence": "high",
+ "evidence": "Elo +209；City 四连胜零冷门，Sunderland 中下水平；H2H 上季客场3-0，唯一警示是1月0-0。",
+ "veto_reasons": []
+}

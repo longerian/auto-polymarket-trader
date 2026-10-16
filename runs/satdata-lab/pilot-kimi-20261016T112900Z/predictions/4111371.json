@@ -1,0 +1,12 @@
+{
+ "market_id": "4111371",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.53,
+  "draw": 0.26,
+  "away": 0.21
+ },
+ "confidence": "medium",
+ "evidence": "Elo +55；Alaves 榜3、5场3胜1平，Valencia 垫底1平4负进1球；但 H2H 上季 Valencia 3-2，近5次 Alaves 仅1胜。偏主队但收敛。",
+ "veto_reasons": []
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "4046408",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.17,
+  "draw": 0.24,
+  "away": 0.59
+ },
+ "confidence": "high",
+ "evidence": "Elo -196；Roma 三连胜0失球、近10场9胜1平，Torino 中下游且近况差；H2H Roma 近5次4胜。",
+ "veto_reasons": []
+}
