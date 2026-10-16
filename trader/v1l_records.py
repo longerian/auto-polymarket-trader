@@ -285,8 +285,17 @@ def summarize_v1l_eval(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if n < V1L_N_FORCE
         else "forced_final"
     )
-    brier_v1l = [r["g1"]["brier_v1l"] for r in settled if r["g1"]["brier_v1l"] is not None]
-    brier_live = [r["g1"]["brier_live"] for r in settled if r["g1"]["brier_live"] is not None]
+    # #420 review P3-3: PAIR-ALIGNED Brier lists — filter on the
+    # per-pair tuple so a one-sided None can never silently zip two
+    # different pair subsets into misaligned diffs.
+    _pairs = [
+        (r["g1"]["brier_v1l"], r["g1"]["brier_live"])
+        for r in settled
+        if r["g1"]["brier_v1l"] is not None
+        and r["g1"]["brier_live"] is not None
+    ]
+    brier_v1l = [a for a, _ in _pairs]
+    brier_live = [b for _, b in _pairs]
     brier_mkt = [
         r["g1"]["brier_market"] for r in settled if r["g1"]["brier_market"] is not None
     ]
@@ -324,9 +333,7 @@ def summarize_v1l_eval(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "mean_live": _mean(brier_live),
             "mean_market_implied": _mean(brier_mkt),
             "paired_diff_mean": (
-                _mean([a - b for a, b in zip(brier_v1l, brier_live, strict=True)])
-                if len(brier_v1l) == len(brier_live) and brier_v1l
-                else None
+                _mean([a - b for a, b in _pairs]) if _pairs else None
             ),
         },
         "g2_clv": {

@@ -801,3 +801,151 @@ def test_brier_and_logloss_scores() -> None:
         brier_score({"home": 0.5, "draw": 0.5}, "draw")
     with pytest.raises(ValueError):
         brier_score(probs, "corner")
+
+
+# ---------------------------------------------------------------------------
+# #420 review P1-1/P1-2/P2-2: cli wiring — dedicated post-live shadow phase
+# ---------------------------------------------------------------------------
+
+class _FakeStatus:
+    def __init__(self, value):
+        self.value = value
+
+
+class _FakeRecord:
+    def __init__(self, task_id, key):
+        self.task_id = task_id
+        self.status = _FakeStatus("completed_valid")
+        self.lesson_context_status = "injected"
+        self.lesson_injected_count = 2
+        self.lesson_refs = [
+            {"lesson_id": "L003", "statement_sha256": "deadbeef"},
+            {"lesson_id": "L006", "statement_sha256": "cafebabe"},
+        ]
+        self.started_at = "2026-10-16T07:00:00Z"
+        self.finished_at = "2026-10-16T07:05:00Z"
+        self.key = key
+
+
+class _FakeCandidate:
+    def __init__(self, market_id):
+        self.market_id = market_id
+
+
+def _phase_kwargs(tmp_path, delegate, wall_remaining=lambda: 1000.0):
+    from trader.k3_dispatch import budget_allows_new_delegation
+
+    return dict(
+        enabled=True,
+        delegate=delegate,
+        model_ref="kimi/kimi-for-coding",
+        run_id="run-x",
+        workflow_id="wf-x",
+        ordered_keys=["m001", "m002", "m003"],
+        records_by_key={"m001": _FakeRecord("t-live-1", "m001"),
+                        "m002": _FakeRecord("t-live-2", "m002"),
+                        "m003": _FakeRecord("t-live-3", "m003")},
+        by_key={"m001": _FakeCandidate("9001"),
+                "m002": _FakeCandidate("9002"),
+                "m003": _FakeCandidate("9003")},
+        live_research_dir=tmp_path / "research",
+        shadow_research_dir=tmp_path / "research-v1l-shadow",
+        runs_dir=tmp_path,
+        time_budget_seconds=600.0,
+        now=None,
+        budget_probe=lambda: 900.0,
+        promote_lock=None,
+        wall_remaining=wall_remaining,
+        budget_allows=budget_allows_new_delegation,
+        budget_guard={},
+        results_out=[],
+        feature_snapshot_provider_factory=lambda cand: None,
+        lesson_context_provider_factory=lambda cand: object(),
+    )
+
+
+def test_shadow_phase_runs_after_live_in_order_and_writes_pairs(tmp_path):
+    from trader.cli import _v1l_shadow_phase
+
+    calls = []
+
+    def delegate(**kw):
+        calls.append(kw["candidate"].market_id)
+        from trader.lessons.v1l import V1L_ARM_ID
+
+        assert kw["experiment_arm"] == V1L_ARM_ID == "v1l-shadow"
+        assert kw["marker"] is None
+        return _FakeRecord(f"t-shadow-{kw['candidate'].market_id}", kw["candidate"].market_id)
+
+    kw = _phase_kwargs(tmp_path, delegate)
+    _v1l_shadow_phase(**kw)
+    assert calls == ["9001", "9002", "9003"]
+    assert [r["candidate_key"] for r in kw["results_out"]] == [
+        "m001", "m002", "m003",
+    ]
+    pair_log = tmp_path / "run-x" / "v1l-pairs.jsonl"
+    assert pair_log.exists()
+    lines = pair_log.read_text().strip().splitlines()
+    assert len(lines) == 3
+
+
+def test_shadow_phase_budget_stop_defers_remaining(tmp_path):
+    from trader.cli import _v1l_shadow_phase
+
+    calls = []
+
+    def delegate(**kw):
+        calls.append(kw["candidate"].market_id)
+        return _FakeRecord("t", kw["candidate"].market_id)
+
+    state = {"n": 0}
+
+    def wall_remaining():
+        state["n"] += 1
+        # plenty before m001, then below the shared 360s floor
+        return 1000.0 if state["n"] == 1 else 1.0
+
+    kw = _phase_kwargs(tmp_path, delegate, wall_remaining=wall_remaining)
+    _v1l_shadow_phase(**kw)
+    assert calls == ["9001"]
+    stop = kw["budget_guard"]["v1l_shadow_stop"]
+    assert stop["stopped_at_candidate"] == "m002"
+    assert stop["stopped_reason"] == "remaining_below_threshold"
+
+
+def test_shadow_phase_delegate_exception_isolated_from_live(tmp_path):
+    from trader.cli import _v1l_shadow_phase
+
+    calls = []
+
+    def delegate(**kw):
+        mid = kw["candidate"].market_id
+        calls.append(mid)
+        if mid == "9002":
+            raise OSError("provider exploded")
+        return _FakeRecord("t", mid)
+
+    kw = _phase_kwargs(tmp_path, delegate)
+    _v1l_shadow_phase(**kw)  # must not raise
+    assert calls == ["9001", "9002", "9003"]
+    errs = kw["budget_guard"]["v1l_pair_log_errors"]
+    assert len(errs) == 1
+    assert errs[0]["candidate_key"] == "m002"
+    assert errs[0]["stage"] == "shadow_delegate"
+    assert "OSError" in errs[0]["error"]
+    assert [r["candidate_key"] for r in kw["results_out"]] == [
+        "m001", "m003",
+    ]
+
+
+def test_shadow_phase_disabled_is_noop(tmp_path):
+    from trader.cli import _v1l_shadow_phase
+
+    def delegate(**kw):  # pragma: no cover - must not be called
+        raise AssertionError("delegate must not run when disabled")
+
+    kw = _phase_kwargs(tmp_path, delegate)
+    kw["enabled"] = False
+    _v1l_shadow_phase(**kw)
+    assert kw["results_out"] == []
+    assert not (tmp_path / "run-x" / "v1l-pairs.jsonl").exists()

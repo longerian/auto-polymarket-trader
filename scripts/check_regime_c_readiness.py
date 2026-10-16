@@ -746,6 +746,12 @@ def build_checklist(
 ) -> dict[str, Any]:
     from datetime import UTC, datetime
 
+    # #420 review P2-1: hypothesis_carriers=() is the EXPLICIT
+    # disable contract — an empty tuple skips the carrier exception
+    # entirely (falls back to the original PENDING semantics), letting
+    # operators turn the #420 exception off after the experiment
+    # concludes without code changes. Only None (unset) inherits the
+    # SSOT default carrier whitelist.
     if hypothesis_carriers is None:
         # #420: default carrier declaration = the user-approved
         # hypothesis-carrier whitelist (SSOT: trader.lessons.v1l).
