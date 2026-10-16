@@ -30,6 +30,7 @@ from trader.risk_v2 import (
     idempotency_skip_count,
 )
 from trader.strategy_versions import (
+    EDGE_SIZED_V2_DEFINITION,
     STRATEGY_KEY,
     build_versioned_candidate,
     research_blockers_for_definition,
@@ -38,6 +39,22 @@ from trader.strategy_versions import (
 
 
 logger = logging.getLogger(__name__)
+
+
+def v2_sampling_enabled(config: Any) -> bool:
+    """Resolve the dual-paper generation flag for a finalize pass.
+
+    R2/R7 (PR #118): resolved BEFORE any fast path can return — an
+    existing plan alone is NOT the completion marker when the v2 pass
+    has not landed its artifact yet.
+
+    #415 (per #110 final adjudication 2026-10-16): a RETIRED V2
+    challenger must never sample new paper decisions — fail-closed on
+    the definition lifecycle SSOT regardless of ``strategy_v2.enabled``.
+    """
+    return bool(
+        getattr(config, "strategy_v2", None) and config.strategy_v2.enabled
+    ) and (EDGE_SIZED_V2_DEFINITION.lifecycle is not StrategyLifecycle.RETIRED)
 
 BEIJING = timezone(timedelta(hours=8), "Asia/Shanghai")
 RUN_ID_FORMAT = "%Y%m%dT%H%M%SZ"
@@ -414,9 +431,11 @@ def finalize_daily_run(
     # generation flag is resolved BEFORE any fast path can return —
     # an existing plan alone is NOT the completion marker when the
     # v2 pass has not landed its artifact yet.
-    v2_enabled = bool(
-        getattr(config, "strategy_v2", None) and config.strategy_v2.enabled
-    )
+    # #415 (per #110 final adjudication 2026-10-16): the V2 challenger
+    # is RETIRED — a retired challenger must never sample new paper
+    # decisions, regardless of the strategy_v2.enabled flag (fail-closed
+    # SSOT gate on the definition lifecycle).
+    v2_enabled = v2_sampling_enabled(config)
 
     input_fingerprint = _t24_input_fingerprint(daily_run_dir, manifest)
     run_dir = daily_run_dir

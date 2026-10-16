@@ -47,12 +47,11 @@ Checks (each maps to docs/regime-c-promotion-checklist.md):
 8. ``regime_b_conclusion_done`` — #379: 用户 2026-09-19 裁定
    regime C 开启时序必须排在 Regime B（V1/V2 同卡四 Gate 对照）
    终审之后；2026-09-21 的全绿简报因检查单缺此门而误导性邀请
-   提前开旗。两段式 fail-closed：(a) 样本门槛——trader.db 中
-   edge-sized-v2 已结算 paper 样本 ≥ ``REGIME_B_MIN_SAMPLES``
-   (30)，不足 → PENDING（报当前 n）；(b) 人工终审标记——
-   ``data/regime-b-conclusion.json`` 存在且 ``concluded=true``
-   （该文件由用户终审后人工落盘，本脚本永不写入），缺失/false →
-   PENDING。两项全过才 PASS。
+   提前开旗。#415（2026-10-16）语义收口：#110 终裁
+   （issuecomment-6204400049，V2 REJECTED @ n=24）已落盘，检测
+   V2 lifecycle 为 RETIRED 即 PASS（终裁已出即 done，不再依赖
+   n≥30 计数）；lifecycle 未退休时保留原两段式 fail-closed 门槛
+   （样本 ≥30 + 人工终审标记）作为历史路径。
 
 Usage:
     python scripts/check_regime_c_readiness.py            # repo defaults
@@ -76,6 +75,7 @@ from trader.config import (  # noqa: E402
     ab_decision_config_revision,
     load_config,
 )
+from trader.models import StrategyLifecycle  # noqa: E402
 
 #: Checklist schema id (additive versioning; /3 adds the #379
 #: sequencing check "regime_b_conclusion_done").
@@ -538,13 +538,20 @@ def check_hash_preview(config_path: Path) -> dict[str, Any]:
 
 
 def check_regime_b_conclusion(
-    db_path: Path, marker_path: Path
+    db_path: Path,
+    marker_path: Path,
+    *,
+    v2_lifecycle: StrategyLifecycle | None = None,
 ) -> dict[str, Any]:
     """#379: B-first sequencing gate — regime C must never read as
     promotion-ready before the Regime B (V1/V2 same-card four-gate)
     unified ruling is DONE by the user.
-
-    Two fail-closed sub-gates, both machine-verifiable:
+    #415 (2026-10-16): the #110 final adjudication
+    (issuecomment-6204400049, V2 REJECTED @ n=24) retired the
+    challenger — when the V2 definition lifecycle is RETIRED the
+    ruling is DONE by construction (PASS; no sample counting).
+    The legacy two-sub-gate fail-closed path below is retained for
+    non-retired lifecycles (historical semantics):
 
     (a) sample floor — read-only count of settled edge-sized-v2
         paper rows in ``trader.db``; < :data:`REGIME_B_MIN_SAMPLES`
@@ -557,11 +564,28 @@ def check_regime_b_conclusion(
         every cron) must NEVER write it. Missing/malformed/false →
         PENDING.
     """
+    from trader.strategy_versions import EDGE_SIZED_V2_DEFINITION
+
+    if v2_lifecycle is None:
+        v2_lifecycle = EDGE_SIZED_V2_DEFINITION.lifecycle
     details: dict[str, Any] = {
         "db_path": str(db_path),
         "marker_path": str(marker_path),
         "min_samples": REGIME_B_MIN_SAMPLES,
+        "v2_lifecycle": str(v2_lifecycle.value),
     }
+
+    if v2_lifecycle is StrategyLifecycle.RETIRED:
+        return _result(
+            PASS,
+            (
+                "Regime B 时序门通过：V2 已终裁退休（#110 final "
+                "adjudication 2026-10-16，issuecomment-6204400049；"
+                "终裁已出即 done，不再依赖 n≥30 计数；#415）"
+            ),
+            reason="regime_b_final_adjudication_retired",
+            **details,
+        )
 
     settled = None
     if db_path.is_file():
@@ -652,6 +676,7 @@ def build_checklist(
     now: str | None = None,
     db_path: Path | None = None,
     regime_b_marker_path: Path | None = None,
+    regime_b_v2_lifecycle: Any = None,
 ) -> dict[str, Any]:
     from datetime import UTC, datetime
 
@@ -700,6 +725,7 @@ def build_checklist(
             regime_b_marker_path
             if regime_b_marker_path is not None
             else ROOT / REGIME_B_MARKER_RELATIVE,
+            v2_lifecycle=regime_b_v2_lifecycle,
         )
         statuses = [c["status"] for c in checks.values()]
         ready = all(s == PASS for s in statuses)

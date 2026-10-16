@@ -38,6 +38,8 @@ from trader.config import (
 from trader.ledgers import LedgerStore
 from trader.models import ExecutionMode, FootballMarket, Outcome, OutcomeQuote
 
+pytestmark = pytest.mark.usefixtures("paper_v2_challenger")
+
 NOW = datetime(2026, 8, 29, 12, tzinfo=UTC)
 SNAPSHOT_TS = NOW - timedelta(seconds=60)
 

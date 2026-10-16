@@ -30,6 +30,8 @@ from trader.config import AppConfig, StrategyV2Config
 from trader.ledgers import LedgerStore
 from trader.models import FootballMarket, Outcome, OutcomeQuote
 
+pytestmark = pytest.mark.usefixtures("paper_v2_challenger")
+
 NOW = datetime(2026, 8, 29, 12, tzinfo=UTC)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

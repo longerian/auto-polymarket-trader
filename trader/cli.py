@@ -47,6 +47,7 @@ from trader.daily import (
     finalize_t2_run,
     prepare_daily_run,
     prepare_t2_run,
+    v2_sampling_enabled,
 )
 from trader.dashboard_server import serve_dashboard
 from trader.execution import (
@@ -233,10 +234,14 @@ class CodexTraderApp:
 
     def daily_finalize(self, *, run_id: str) -> str:
         global_blocker = None
-        v2_enabled = bool(
-            getattr(self.config, "strategy_v2", None)
-            and self.config.strategy_v2.enabled
-        )
+        # #415: post-retirement the production config keeps
+        # strategy_v2.enabled=true (settlement of the existing V2
+        # paper rows depends on it), so the finalize preflight must
+        # be selected from the same lifecycle-aware generation gate
+        # as sampling — otherwise a retired V2 with enabled=true
+        # would wrongly take the paper-baseline preflight and raise
+        # on the missing freeze context.
+        v2_enabled = v2_sampling_enabled(self.config)
         try:
             if v2_enabled:
                 # R9 (PR #118 P0-2): the dual-paper finalize's paper
@@ -3225,10 +3230,10 @@ class _CodexWorkflowActions:
         )
 
     def finalize_t24(self, run_id: str, now: datetime):
-        if bool(
-            getattr(self.app.config, "strategy_v2", None)
-            and self.app.config.strategy_v2.enabled
-        ):
+        # #415: same lifecycle-aware gate as daily_finalize — a
+        # retired V2 with strategy_v2.enabled=true must finalize via
+        # the live preflight, not the paper-baseline one.
+        if v2_sampling_enabled(self.app.config):
             # R8 (PR #118 P0-2): paper-only A/B baseline context.
             # R9 (PR #118 P0-2): the paper baseline path never
             # dereferences/builds the live gateway — a live_builder

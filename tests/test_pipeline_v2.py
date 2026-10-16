@@ -52,6 +52,8 @@ from trader.storage import Storage, StorageConflictError
 
 from test_issue110_phase_b_edge import _market, _research
 
+pytestmark = pytest.mark.usefixtures("paper_v2_challenger")
+
 NOW = datetime(2026, 8, 29, 12, tzinfo=UTC)
 SNAPSHOT_TS = NOW - timedelta(seconds=60)
 

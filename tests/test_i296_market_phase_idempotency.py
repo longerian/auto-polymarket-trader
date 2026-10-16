@@ -27,6 +27,7 @@ import json
 from datetime import timedelta
 from decimal import Decimal
 
+import pytest
 from test_pipeline_recovery import (
     NOW,
     RESEARCH_V2,
@@ -36,6 +37,8 @@ from test_pipeline_recovery import (
     _market,
     _prepare_run,
 )
+
+pytestmark = pytest.mark.usefixtures("paper_v2_challenger")
 
 RETRY_AT = NOW + timedelta(minutes=40)
 T2_AT = NOW + timedelta(hours=3, minutes=30)
