@@ -949,3 +949,145 @@ def test_shadow_phase_disabled_is_noop(tmp_path):
     _v1l_shadow_phase(**kw)
     assert kw["results_out"] == []
     assert not (tmp_path / "run-x" / "v1l-pairs.jsonl").exists()
+
+
+# ---------------------------------------------------------------------------
+# #420 review P2-1 / P2-2 / P3: whitelist lockstep, flock atomicity,
+# pair_key fallback, forced_final warning, whitelist in audit
+# ---------------------------------------------------------------------------
+
+
+def test_v1l_whitelist_must_match_ssot_carriers() -> None:
+    # #420 review P2-1: enabled configs whose whitelist drifts from
+    # the SSOT carrier declaration are REJECTED — 留证口径 (readiness
+    # checklist reads the SSOT) must equal the dispatched treatment.
+    data = _base_config_kwargs()
+    data["v1l_shadow"] = {"enabled": True, "lesson_whitelist": ["L003"]}
+    with pytest.raises(Exception, match="SSOT"):
+        AppConfig.model_validate(data)
+
+    data["v1l_shadow"] = {"enabled": True, "lesson_whitelist": ["L003", "L004"]}
+    with pytest.raises(Exception, match="V1L_HYPOTHESIS_CARRIERS|SSOT"):
+        AppConfig.model_validate(data)
+
+    # order-insensitive equality is accepted
+    data["v1l_shadow"] = {"enabled": True, "lesson_whitelist": ["L006", "L003"]}
+    cfg = AppConfig.model_validate(data)
+    assert set(cfg.v1l_shadow.lesson_whitelist) == {"L003", "L006"}
+
+    # disabled configs are exempt (whitelist irrelevant when OFF)
+    data["v1l_shadow"] = {"enabled": False, "lesson_whitelist": ["L999"]}
+    AppConfig.model_validate(data)
+
+
+def test_append_paired_decision_concurrent_distinct_and_duplicate(tmp_path):
+    # #420 review P2-2: flock makes duplicate-check + append atomic —
+    # concurrent writers of DISTINCT pairs never interleave/clobber,
+    # and concurrent writers of the SAME pair yield exactly one
+    # "appended".
+    import concurrent.futures
+
+    from trader.v1l_records import (
+        append_paired_decision,
+        load_paired_records,
+        paired_decision_record,
+    )
+
+    log = tmp_path / "v1l-pairs.jsonl"
+
+    def _record(mid: str) -> dict:
+        return paired_decision_record(
+            run_id="run-x",
+            candidate_key=f"k-{mid}",
+            market_id=mid,
+            phase="T24",
+            live={"task_id": f"live-{mid}"},
+            shadow={"task_id": f"shadow-{mid}"},
+        )
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(
+            pool.map(
+                lambda mid: append_paired_decision(log, _record(mid)),
+                [f"m{i:03d}" for i in range(32)],
+            )
+        )
+    assert results == ["appended"] * 32
+    rows = load_paired_records(log)
+    assert len(rows) == 32
+    assert len({r["pair_key"] for r in rows}) == 32
+
+    # same pair_key from many threads at once → exactly one append
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        dup = list(
+            pool.map(
+                lambda _: append_paired_decision(log, _record("m000")),
+                range(16),
+            )
+        )
+    assert dup.count("appended") == 0
+    assert dup.count("duplicate") == 16
+    assert len(load_paired_records(log)) == 32
+
+
+def test_pair_key_falls_back_to_candidate_when_market_id_missing() -> None:
+    # #420 review P3: no shared "None:T24:v1l-shadow" pair_key across
+    # candidates lacking market ids.
+    from trader.v1l_records import paired_decision_record
+
+    a = paired_decision_record(
+        run_id="r", candidate_key="k-a", market_id=None, phase="T24",
+        live={}, shadow={},
+    )
+    b = paired_decision_record(
+        run_id="r", candidate_key="k-b", market_id=None, phase="T24",
+        live={}, shadow={},
+    )
+    assert a["pair_key"] == "candidate:k-a:T24:v1l-shadow"
+    assert b["pair_key"] == "candidate:k-b:T24:v1l-shadow"
+    assert a["pair_key"] != b["pair_key"]
+
+
+def test_summarize_forced_final_carries_explicit_warning() -> None:
+    # #420 review P3: n>=80 surfaces an explicit warning, not just a
+    # stage rename.
+    from trader.v1l_records import V1L_N_FORCE, summarize_v1l_eval
+
+    rows = [
+        {
+            "settled": True,
+            "g1": {"brier_v1l": None, "brier_live": None, "brier_market": None},
+            "g2": {"clv_v1l": None, "clv_live": None},
+            "g3": {
+                "net_roi_v1l": None,
+                "net_roi_live": None,
+                "net_roi_excess": None,
+            },
+        }
+        for _ in range(V1L_N_FORCE)
+    ]
+    summary = summarize_v1l_eval(rows)
+    assert summary["adjudication"]["stage"] == "forced_final"
+    assert "forced_final" in summary["adjudication"]["warning"]
+    # below the force window there is no warning key
+    below = summarize_v1l_eval(rows[:10])
+    assert "warning" not in below["adjudication"]
+
+
+def test_injection_audit_binds_whitelist_into_block_hash() -> None:
+    # #420 review P3: the active carrier whitelist is part of the
+    # audited payload — different whitelists ⇒ different block hashes,
+    # even with identical injected statements.
+    from trader.v1l_records import injection_audit
+
+    refs = [{"lesson_id": "L003", "statement_sha256": "sha256:aa"}]
+    base = injection_audit(refs, ("L003", "L006"))
+    assert base["lesson_id_whitelist"] == ["L003", "L006"]
+    assert injection_audit(refs, ("L006", "L003"))["block_sha256"] == (
+        base["block_sha256"]
+    )
+    assert (
+        injection_audit(refs, ("L003",))["block_sha256"] != base["block_sha256"]
+    )
+    # no whitelist (legacy call) stays distinct from whitelisted runs
+    assert injection_audit(refs)["block_sha256"] != base["block_sha256"]

@@ -177,6 +177,7 @@ def _v1l_shadow_phase(
     results_out: list[dict[str, Any]],
     feature_snapshot_provider_factory: Callable[[Any], Any],
     lesson_context_provider_factory: Callable[[Any], Any],
+    lesson_id_whitelist: tuple[str, ...] = (),
 ) -> None:
     """#420 V1L: dedicated SHADOW dispatch phase.
 
@@ -287,6 +288,7 @@ def _v1l_shadow_phase(
                         ),
                     },
                     lesson_refs=shadow_record.lesson_refs,
+                    lesson_id_whitelist=lesson_id_whitelist,
                 ),
             )
         except Exception as exc:  # noqa: BLE001
@@ -1849,6 +1851,7 @@ class CodexTraderApp:
                         lesson_id_whitelist=tuple(v1l_cfg.lesson_whitelist),
                     )
                 ),
+                lesson_id_whitelist=tuple(v1l_cfg.lesson_whitelist),
             )
 
         def _result_row(key: str, record) -> dict[str, Any]:

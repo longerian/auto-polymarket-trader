@@ -23,6 +23,7 @@ over settled data.
 
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import os
@@ -62,7 +63,10 @@ def _sha256_json(payload: Any) -> str:
 # ── injection audit (防漂移) ─────────────────────────────────────────────
 
 
-def injection_audit(lesson_refs: list[dict[str, Any]] | None) -> dict[str, Any]:
+def injection_audit(
+    lesson_refs: list[dict[str, Any]] | None,
+    lesson_id_whitelist: "frozenset[str] | tuple[str, ...] | list[str] | None" = None,
+) -> dict[str, Any]:
     """Fingerprint the injected lesson set from ledger ``lesson_refs``.
 
     ``lesson_refs`` is the metadata-only projection stamped on the
@@ -70,16 +74,34 @@ def injection_audit(lesson_refs: list[dict[str, Any]] | None) -> dict[str, Any]:
     ``statement_sha256`` (#420); the whole injected set additionally
     gets a canonical ``block_sha256`` over the sorted refs — identical
     injected text ⇒ identical block hash, any drift ⇒ visible diff.
+
+    #420 review P3: ``lesson_id_whitelist`` (the active carrier
+    whitelist) is folded into the audited payload, so two runs with
+    DIFFERENT whitelists can never collide on the same block hash —
+    the fingerprint certifies the injected text AND the restraint
+    that produced it.
     """
     refs = sorted(
         (dict(r) for r in (lesson_refs or [])),
         key=lambda r: str(r.get("lesson_id")),
     )
-    return {
+    audit: dict[str, Any] = {
         "lesson_count": len(refs),
         "lessons": refs,
-        "block_sha256": _sha256_json(refs),
+        "block_sha256": _sha256_json(
+            {
+                "lessons": refs,
+                "lesson_id_whitelist": (
+                    sorted(str(i) for i in lesson_id_whitelist)
+                    if lesson_id_whitelist is not None
+                    else None
+                ),
+            }
+        ),
     }
+    if lesson_id_whitelist is not None:
+        audit["lesson_id_whitelist"] = sorted(str(i) for i in lesson_id_whitelist)
+    return audit
 
 
 # ── paired decision records (write-once) ────────────────────────────────
@@ -95,17 +117,22 @@ def paired_decision_record(
     shadow: dict[str, Any],
     lesson_refs: list[dict[str, Any]] | None = None,
     decided_at: str | None = None,
+    lesson_id_whitelist: "frozenset[str] | tuple[str, ...] | list[str] | None" = None,
 ) -> dict[str, Any]:
     """Build one decision-time pair record (NOT yet persisted).
 
     ``pair_key`` is (market_id, phase, arm): reruns of the same run
     (or a later run re-researching the same market+phase) hit the
-    write-once guard instead of double-counting the pair.
+    write-once guard instead of double-counting the pair. A missing
+    ``market_id`` falls back to ``candidate:<key>`` (#420 review P3)
+    so distinct candidates can never silently share a
+    ``"None:T24:v1l-shadow"`` pair.
     """
+    subject = market_id if market_id else f"candidate:{candidate_key}"
     return {
         "schema": V1L_PAIR_SCHEMA,
         "issue": 420,
-        "pair_key": f"{market_id}:{phase}:{ARM_V1L}",
+        "pair_key": f"{subject}:{phase}:{ARM_V1L}",
         "run_id": run_id,
         "candidate_key": candidate_key,
         "market_id": market_id,
@@ -113,7 +140,7 @@ def paired_decision_record(
         "decided_at": decided_at,
         "live": {"arm": ARM_LIVE, **live},
         "shadow": {"arm": ARM_V1L, **shadow},
-        "injection_audit": injection_audit(lesson_refs),
+        "injection_audit": injection_audit(lesson_refs, lesson_id_whitelist),
         # Pre-registered eval row — settlement-side fields stay null
         # until the market resolves; shape is frozen HERE so the
         # evaluation can never redefine its own judgement fields.
@@ -133,8 +160,17 @@ def append_paired_decision(path: str | Path, record: dict[str, Any]) -> str:
     if not pair_key or record.get("schema") != V1L_PAIR_SCHEMA:
         raise ValueError("v1l pair record must carry schema + pair_key")
     path = Path(path)
-    if path.exists():
-        with path.open("r", encoding="utf-8") as handle:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(record, ensure_ascii=False, sort_keys=True)
+    # #420 review P2-2: the duplicate-check + append run under an
+    # exclusive flock on the log itself, making the whole
+    # read-scan-then-append sequence atomic across concurrent
+    # writers (the previous tmp-file dance was dead code — a temp
+    # file was written and unlinked around an unrelated append).
+    with path.open("a+", encoding="utf-8") as handle:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        try:
+            handle.seek(0)
             for line in handle:
                 line = line.strip()
                 if not line:
@@ -149,20 +185,12 @@ def append_paired_decision(path: str | Path, record: dict[str, Any]) -> str:
                     ) from None
                 if existing.get("pair_key") == pair_key:
                     return "duplicate"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + f".tmp.{os.getpid()}")
-    payload = json.dumps(record, ensure_ascii=False, sort_keys=True)
-    # append under an exclusive create → rename dance keeps concurrent
-    # writers from interleaving lines (last-writer rename wins whole).
-    with tmp.open("w", encoding="utf-8") as handle:
-        handle.write(payload + "\n")
-        handle.flush()
-        os.fsync(handle.fileno())
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(payload + "\n")
-        handle.flush()
-        os.fsync(handle.fileno())
-    tmp.unlink(missing_ok=True)
+            handle.seek(0, os.SEEK_END)
+            handle.write(payload + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        finally:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
     return "appended"
 
 
@@ -327,6 +355,16 @@ def summarize_v1l_eval(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "n_start": V1L_N_START,
             "n_force": V1L_N_FORCE,
             "top2_concentration_max": V1L_TOP2_CONCENTRATION_MAX,
+            # #420 review P3: forced_final is EXPLICIT — n≥80 means
+            # no further accumulation is allowed; surface the warning
+            # in the summary itself instead of burying it in stage.
+            **({
+                "warning": (
+                    f"forced_final: n={n} >= {V1L_N_FORCE} — the "
+                    "pre-registered window is CLOSED; stop accumulating "
+                    "pairs and adjudicate on this cohort"
+                )
+            } if stage == "forced_final" else {}),
         },
         "g1_brier": {
             "mean_v1l": _mean(brier_v1l),

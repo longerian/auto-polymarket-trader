@@ -403,10 +403,29 @@ class V1LShadowConfig(BaseModel):
 
     @model_validator(mode="after")
     def require_whitelist_when_enabled(self) -> "V1LShadowConfig":
-        if self.enabled and not self.lesson_whitelist:
+        # #420 review P2-1: while the experiment runs, the config
+        # whitelist MUST equal the SSOT carrier whitelist
+        # (trader.lessons.v1l.V1L_HYPOTHESIS_CARRIERS) — otherwise the
+        # readiness checklist's carrier exception (which reads the
+        # SSOT) would certify a treatment arm that differs from the
+        # one actually dispatched (留证口径 vs treatment 漂移).
+        from trader.lessons.v1l import V1L_HYPOTHESIS_CARRIERS
+
+        if not self.enabled:
+            return self
+        if not self.lesson_whitelist:
             raise ValueError(
                 "v1l_shadow.enabled=true requires a non-empty "
                 "lesson_whitelist (#420: empty treatment arm)"
+            )
+        if set(self.lesson_whitelist) != set(V1L_HYPOTHESIS_CARRIERS):
+            raise ValueError(
+                "v1l_shadow.lesson_whitelist must equal the SSOT "
+                "carrier whitelist ("
+                + "+".join(V1L_HYPOTHESIS_CARRIERS)
+                + ") while #420 runs — edit "
+                "trader.lessons.v1l.V1L_HYPOTHESIS_CARRIERS to change "
+                "the treatment"
             )
         return self
 
