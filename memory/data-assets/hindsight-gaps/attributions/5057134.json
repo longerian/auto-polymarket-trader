@@ -1,0 +1,61 @@
+{
+  "market_id": "5057134",
+  "attribution_class": "match_variance",
+  "decision_cutoff_at": "2026-10-10T00:19:12.279830Z",
+  "researched_at": "2026-10-10T00:19:12.279830Z",
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261010T000328Z/research/m016.json",
+  "predicted_pick": "home",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "winning_outcome": "draw",
+  "resolved_at": "2026-10-11T21:01:17Z",
+  "score": "1-1",
+  "attribution_summary": "Research assigned draw 0.28 — statistically tied with the home pick (0.28) and second only to away (0.44) — and the contrary_case explicitly named 'a low-scoring draw' as a genuinely live outcome given Cagliari's elite defense (4 clean sheets in 5) and Juventus's modest away profile. The realized 1-1 (Maldini 20', Kolo Muani 81') landed inside the modeled probability support with a near-flat three-way distribution; no concrete pre-cutoff signal was verifiably available and omitted that would have materially separated draw from home (the known limitations — injuries/lineups unavailable, stale Elo, web_search outage — cut against certainty in both directions rather than specifically toward draw). Miss is therefore attributed to match variance on a correctly-modeled near-tossup, not to an identifiable research gap.",
+  "missing_signal_candidates": [],
+  "observations_post_cutoff": "Post-cutoff events (Kolo Muani only entering as a second-half substitute and equalizing at 81', Spalletti/Pisacane post-match red cards) are recorded as observations only; none were knowable before decision_cutoff_at and none are registered as missing signals.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Cagliari and Juventus drew 1-1 at the Sardegna Arena on 11 October 2026 (Serie A round 6): Daniel Maldini put Cagliari ahead at 20' (his fourth consecutive goal) and Randal Kolo Muani equalized at 81' with a header, sparing Juventus defeat. The result kept Cagliari fourth in the table with Juventus level on 11 points with Como.",
+      "post_match_source_url": "https://www.legaseriea.it/serie-a/news/cagliari-juventus-2026-2027-1-1-cronaca-risultato-gol",
+      "post_match_source_name": "Lega Serie A — official match report (legaseriea.it)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-11T22:55:00+02:00",
+      "reliability_note": "Lega Serie A official league site report; first-hand structured match account (scorers, minutes, table context). Published time is the report page's post-final window (full time ~22:52 CEST); top of the source ladder (league governing body) confirming the exact 1-1 scoreline resolved by the market."
+    },
+    {
+      "post_match_claim": "Maldini fa sognare il Cagliari, Kolo segna e spreca, pari Juve: Juventus risked the defeat for eighty minutes; Cagliari led through Daniel Maldini before Randal Kolo Muani's late header changed the ending, and the post-match saw red cards for Spalletti and Pisacane.",
+      "post_match_source_url": "https://www.gazzetta.it/Calcio/Serie-A/Juventus/11-10-2026/cagliari-juve-live-risultato-e-gol-in-diretta-serie-a.shtml",
+      "post_match_source_name": "La Gazzetta dello Sport — live report",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-11T23:59:59+02:00",
+      "reliability_note": "Gazzetta.it live/final match report for the 11 October 2026 fixture, published in the immediate post-final window (~23:00–23:30 CEST per site dateline 11-10-2026). Italian-language professional sports daily, second rung of the source ladder; corroborates the 1-1 draw and both scorers."
+    },
+    {
+      "post_match_claim": "Il Cagliari fa tremare la Juve, Kolo Muani salva i bianconeri (ANSA, TORINO 11 ottobre 2026 23:21): Cagliari went ahead through Maldini in the first half and Kolo Muani's late goal salvaged a 1-1 draw for Juventus; the equalizer came at the 81st minute.",
+      "post_match_source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/10/11/cagliari-juventus-1-1-diretta-e-foto_cb4a2a0c-9ece-40a7-b7b8-5c181c9966f6.html",
+      "post_match_source_name": "ANSA — national news agency match report",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-11T23:21:00+02:00",
+      "reliability_note": "ANSA wire report with explicit dateline timestamp '11 ottobre 2026, 23:21' (Rome, +02:00). National news agency; corroborates scoreline, scorer timing (81'), and narrative. Independent of Gazzetta."
+    },
+    {
+      "post_match_claim": "Cagliari-Juventus 1-1 pagelle: Daniel Maldini set another record for Cagliari and Elia Caprile was outstanding in goal, holding the Juventus attack until the 81st minute; on the Juventus side Zhegrova's second-half entrance changed the game and Kolo Muani (rated 6, saved only by the goal) equalized while Woltemade struggled (rated 4).",
+      "post_match_source_url": "https://www.unionesarda.it/sport/calcio/cagliari-juventus-le-pagelle-rossoblu-maldini-altro-record-caprile-fenomenale-yoiz8oby",
+      "post_match_source_name": "L'Unione Sarda — player ratings (local Cagliari daily)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-11T23:35:00+02:00",
+      "reliability_note": "L'Unione Sarda (Cagliari local professional daily) player ratings, published '11 ottobre 2026 alle 23:35' (+02:00 per page dateline). Local-language professional media covering the home side; corroborates the 1-1 and adds the Cagliari-side performance detail (Caprile outstanding) relevant to understanding how the draw materialized."
+    },
+    {
+      "post_match_claim": "Sky Sport pagelle Cagliari-Juventus 1-1 (6th matchday, Sunday 11 October 2026): the match finished 1-1 with Cagliari leading 1-0 at half-time after Maldini's 20th-minute opener and Juventus equalizing only at 81' through Kolo Muani after Zhegrova's introduction shifted the game.",
+      "post_match_source_url": "https://sport.sky.it/calcio/serie-a/2026/10/11/cagliari-juventus-pagelle",
+      "post_match_source_name": "Sky Sport Italia — match ratings",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-11T23:59:59+02:00",
+      "reliability_note": "Sky Sport Italia ratings page for the 11 October 2026 round-6 fixture (site dateline 2026/10/11, post-final). Professional broadcast media; corroborates the 1-1 draw structure (1-0 HT, late equalizer) that produced the draw outcome."
+    }
+  ]
+}

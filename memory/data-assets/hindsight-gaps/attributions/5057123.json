@@ -1,0 +1,80 @@
+{
+  "market_id": "5057123",
+  "attribution_class": "research_gap",
+  "one_sentence_attribution": "研究阶段因检索工具大面积失败，0.55/0.26/0.19 的概率完全建立在未经核实的结构性先验（'米兰历史 H2H 占优'）之上，而赛前已公开可得且本可查到的信号——近 9 次 H2H 萨索洛 7 场不败且上次直接对话 2-0 取胜、阿莫里姆治下米兰开季 5 轮 3 胜 2 平的平局密集型 profile、萨索洛主场连克都灵/尤文——本应将平局概率显著抬高于 0.26 并很可能翻转 ranking[0]，1-1 的赛果正是这些未纳入信号的兑现。",
+  "decision_context": {
+    "researched_at": "2026-10-10T00:24:01.219023Z",
+    "decision_cutoff_at": "2026-10-10T00:24:01.219023Z",
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261010T000328Z/research/m013.json",
+    "predicted_ranking_top": "away",
+    "forecast_probabilities": {"home": 0.19, "draw": 0.26, "away": 0.55},
+    "research_confidence": "low",
+    "research_limitations_acknowledged": "Web search timeouts and blocked stats sources (fbref, forebet, sofascore, wikipedia) meant no current-season form, standings, injury or lineup data and no H2H/Elo verification was possible; forecast was prior-driven."
+  },
+  "settlement_facts": {
+    "winning_outcome": "draw",
+    "resolved_at": "2026-10-11T18:23:31Z",
+    "source": "gamma",
+    "score": "1-1"
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Sassuolo were unbeaten in 7 of the last 9 Serie A head-to-heads with Milan (4 wins, 3 draws) and had won the most recent meeting 2-0 in May 2026, making this a recent bogey fixture for Milan rather than a Milan-dominated rivalry.",
+      "post_match_source_url": "https://www.ilveggente.it/2026/10/10/pronostico-sassuolo-milan-emilia-terra-amara-per-il-diavolo/",
+      "post_match_source_name": "Il Veggente (pronostico Sassuolo-Milan)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-10T14:00:00+02:00",
+      "reliability_note": "Italian betting-analysis outlet; H2H figures quoted in pre-match preview (URL date 2026-10-10, daytime publication, after decision_cutoff - used as hindsight observation only); exact H2H numbers cross-consistent with calciodangolo preview calling Sassuolo 'una bestia nera recente' for Milan."
+    },
+    {
+      "post_match_claim": "Milan drew 1-1 at Sassuolo in their first match back after the international break; Matteo Gabbia went off injured after 20 minutes and Milan stayed unbeaten but stuck on 12 points after six Serie A rounds (three wins, three draws) - a draw-heavy start under Ruben Amorim, not dominant form.",
+      "post_match_source_url": "https://www.acmilan.com/it/news/articoli/serie-a/2026-10-11/pareggio-al-rientro-dalla-sosta-sassuolo-milan-1-1",
+      "post_match_source_name": "ACMilan.com official match report",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-10-11T19:30:00Z",
+      "reliability_note": "Official club match report 'PAREGGIO AL RIENTRO DALLA SOSTA: SASSUOLO-MILAN 1-1'; publication time approximate (within ~1 hour of the 18:23Z final whistle); 12 points after 6 unbeaten rounds implies exactly 3W-3D, consistent with pre-break 11 pts/5 rounds reported by pazzidifanta and SNAI."
+    },
+    {
+      "post_match_claim": "Sassuolo had built their season almost entirely on home form - 7 points at the break from home wins over Torino (2-1) and Juventus (3-2) at the Mapei - making the trip to Reggio Emilia a far tougher assignment for Milan than the 'recently-promoted minnow' prior implied.",
+      "post_match_source_url": "https://www.fanpage.it/sport/calcio/sassuolo-milan-dove-vederla-oggi-in-tv-orario-formazioni-e-canale-in-diretta-e-streaming/",
+      "post_match_source_name": "Fanpage.it match-day preview",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-11T09:00:00Z",
+      "reliability_note": "Match-day (2026-10-11) preview confirming Sassuolo's home wins vs Torino and Juventus and away struggles (draw at Bologna, losses at Atalanta and Monza); publication time approximate (match-day morning)."
+    },
+    {
+      "post_match_claim": "The long international break broke both teams' rhythm - Milan in particular needed a long stretch of a slow, blocked match to find any flow, the classic post-break big-club away stalemate pattern.",
+      "post_match_source_url": "https://www.pianetamilan.it/partite/pagelle-milan/pagelle-sassuolo-milan-1-1-voti-e-giudizi-rossoneri-di-pianetamilan/",
+      "post_match_source_name": "PianetaMilan match ratings",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-10-11T20:30:00Z",
+      "reliability_note": "Milan beat outlet ratings piece ('La lunga sosta ha spezzato i ritmi...'); publication time approximate (evening after the 18:23Z final whistle)."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Sassuolo were unbeaten in 7 of the last 9 Serie A head-to-heads with Milan (4 wins, 3 draws) and had won the most recent meeting 2-0 in May 2026, making this a recent bogey fixture for Milan rather than a Milan-dominated rivalry.",
+      "pre_match_source_url": "https://calciodangolo.com/sassuolo-milan-pronostico-anteprima-e-probabili-formazioni-2/",
+      "pre_match_published_at": "2026-10-09T00:00:00Z",
+      "decision_cutoff_at": "2026-10-10T00:24:01.219023Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "runs/20261010T000328Z/research/m013.json#summary + limitations[2]: forecast rested on 'historical H2H dominance by Milan' while admitting 'no head-to-head... verification was possible' - the H2H prior was factually wrong and never checked against any pre-match source."
+    },
+    {
+      "post_match_claim": "Milan drew 1-1 at Sassuolo in their first match back after the international break; Matteo Gabbia went off injured after 20 minutes and Milan stayed unbeaten but stuck on 12 points after six Serie A rounds (three wins, three draws) - a draw-heavy start under Ruben Amorim, not dominant form.",
+      "pre_match_source_url": "https://www.pazzidifanta.com/news/sassuolo-milan-probabile-formazione-ruben-amorim-459799",
+      "pre_match_published_at": "2026-10-09T00:00:00Z",
+      "decision_cutoff_at": "2026-10-10T00:24:01.219023Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "runs/20261010T000328Z/research/m013.json#limitations[0]: 'no current-season form, standings... data could be retrieved'; the pre-match public standings picture (Milan 5th, 11 pts after 5 rounds, 3W-2D under Amorim per pazzidifanta/SNAI previews) was available on 2026-10-08/09 but never incorporated."
+    },
+    {
+      "post_match_claim": "Sassuolo had built their season almost entirely on home form - 7 points at the break from home wins over Torino (2-1) and Juventus (3-2) at the Mapei - making the trip to Reggio Emilia a far tougher assignment for Milan than the 'recently-promoted minnow' prior implied.",
+      "pre_match_source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/10/09-151748192/sassuolo-milan_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming",
+      "pre_match_published_at": "2026-10-09T13:17:48Z",
+      "decision_cutoff_at": "2026-10-10T00:24:01.219023Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "runs/20261010T000328Z/research/m013.json#summary: forecast assumed a 'squad-quality gap between AC Milan and promoted/second-tier-recent Sassuolo'; Tuttosport preview (2026-10-09, URL-embedded timestamp) already reported Sassuolo reaching the break on 7 points built on home wins - never retrieved."
+    }
+  ]
+}
