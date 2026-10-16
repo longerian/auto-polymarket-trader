@@ -120,7 +120,7 @@ class TestRedTeamTamperDetection:
         text = LESSONS.read_text(encoding="utf-8")
         tampered = text.replace(
             "此后每日带日期证据一律记入 lesson-stats.md 的 #2 feed",
-            "TAMPERED: 结论被纂改，钉住小节被污染",
+            "TAMPERED: 结论被篡改，钉住小节被污染",
             1,
         )
         assert tampered != text, "tamper substitution did not apply"
@@ -142,7 +142,7 @@ class TestRedTeamTamperDetection:
         tampered_path = tmp_path / "lessons-learned.md"
         tampered_path.write_text(
             text.replace("### 2. 低概率区间风险（观察）",
-                         "### 2. 低概率区间风险（观察·被纂改）", 1),
+                         "### 2. 低概率区间风险（观察·被篡改）", 1),
             encoding="utf-8",
         )
         lineage = bfl.LineageStore(REPO / "data" / "lesson-registry")
