@@ -118,3 +118,32 @@ policy version/fingerprint and replay invalidation, all-unit registration,
 claim/lease fence, admission/retry, sequence 5+, child Agent output,
 COLLECT/FINALIZE, parent finish, #260 global audit/GREEN, adapters/runtime,
 V3-10 cutover, and all trading authority.
+
+## Codex independent implementation review R1 — CHANGES REQUIRED
+
+Reviewed exact Claude implementation `8d21899`; the implementer did not
+self-approve. Three independent, isolated probes reproduced gaps within the
+frozen read-only contract:
+
+1. The exported `read_verified_sidecar_child_input_content` seam accepts a
+   canonical store path carrying digest A with payload/hash B. A tmp-path file
+   named for A but containing B returned B successfully. Require the path's
+   embedded digest to equal the expected digest and keep the source-derived
+   application resolver as the only public entry that can be mistaken for
+   genuine child-input resolution. Direct low-level bytes/hash/path arguments
+   must not be presented as source authority.
+2. `_LIVE_V2_DATA_DIRECTORY` resolves to **this task worktree's** `data/`,
+   while the integrated primary checkout's real `data/` is elsewhere. A
+   read-only predicate probe of the primary path returned not refused. Deny
+   any `data/` component conservatively before `realpath`, `stat`, or open,
+   and recheck the resolved spelling; also reject symlink/reparse aliases
+   before following them. Never probe the real tree while fixing this.
+3. `_verified_read` asks `os.read` for a full 1 MiB again after already
+   consuming 1 MiB. A controlled read oracle returned 2 MiB before rejection,
+   violating the ADR's at-most-1,048,577-byte bound. Cap each request to the
+   remaining allowance (including the one-byte overflow probe), then reject
+   on overflow. Add the exact reproduced regression.
+
+Correct these in the same Claude Code session and add focused tests. Preserve
+the no-write scope and the existing positive controls. Codex will re-review
+the revised exact head; no PASS is recorded.
