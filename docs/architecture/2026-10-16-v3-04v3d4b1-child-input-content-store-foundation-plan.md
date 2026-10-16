@@ -189,3 +189,19 @@ text with both `__cause__` and `__context__` `None` for missing file,
 permission denial and another injected filesystem failure, alongside valid
 controls. Do not echo a filename or raw OS exception in any returned error,
 and retain no-write/no-retry behavior. Codex will re-review; no PASS.
+
+## Codex independent re-review R4 — cross-platform test correction required
+
+Claude's same-session `e831b3c` closes the R3 missing-leaf and injected-read
+probes: each now has fixed text and `__cause__ is __context__ is None`.
+Changed-file Ruff/compile/diff checks also pass. Independent WSL/Linux
+focused tests report **180 passed, 1 skipped, 1 failed**. The sole failure is
+`test_symlinked_leaf_rejects`: the test requires content-mismatch text, but
+POSIX `O_NOFOLLOW` rejects the leaf at `os.open` and returns the fixed
+content-unreadable text. Windows fallback reaches the later lstat mismatch.
+Both are valid fail-closed outcomes under the ADR; the test must assert the
+correct platform/branch outcome (or accept exactly these two fixed categories)
+while still verifying no bytes, no cause/context, and no write. No resolver
+semantics should change just to satisfy the test. Revise the focused test in
+the same Claude Code session and rerun it on both Windows and WSL/Linux.
+Codex will review the revised exact head; no PASS is recorded yet.
