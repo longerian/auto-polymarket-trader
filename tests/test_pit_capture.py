@@ -154,12 +154,18 @@ def test_unique_index_blocks_concurrent_double_insert():
     conn = _db()
     _seed_market(conn)
     pit_capture.run_capture(conn, FakePublic(), "T24")
+    # Reuse the persisted row's real capture_day so the INSERT conflicts with
+    # the UNIQUE(market_id, window_kind, capture_day) index deterministically
+    # (a hardcoded calendar date would stop colliding once the day passes).
+    day = conn.execute(
+        "SELECT capture_day FROM pit_book_snapshots"
+    ).fetchone()[0]
     import pytest as _pytest
     with _pytest.raises(sqlite3.IntegrityError):
         conn.execute(
             "INSERT INTO pit_book_snapshots (market_id, window_kind, kickoff_at,"
             " capture_day, capture_started_at, capture_completed_at, status)"
-            " VALUES ('m1','T24','x','2026-10-14','a','b','captured')")
+            " VALUES ('m1','T24','x',?,'a','b','captured')", (day,))
 
 
 def test_cli_constructs_real_public_adapter():
