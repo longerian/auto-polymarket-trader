@@ -1049,7 +1049,26 @@ def test_symlinked_leaf_rejects(tmp_path):
         with pytest.raises(SidecarChildInputContentReadRejection) as error:
             resolve_sidecar_child_input_content(root, completion, 1, content.ref)
         _assert_value_free(error.value, _READ_TEXTS)
-        assert str(error.value) == _CONTENT_MISMATCH_TEXT
+        # Both branch outcomes are safe fail-closed refusals of the
+        # leaf symlink: the pinned POSIX branch rejects it at the
+        # no-follow open (content-unreadable), and the Windows
+        # identity-binding fallback follows it to the decoy and fails
+        # the post-open lstat agreement (content-mismatch). Exactly
+        # these two fixed categories, freshly and value-free.
+        outcome = str(error.value)
+        assert outcome in (_CONTENT_MISMATCH_TEXT, _CONTENT_UNREADABLE_TEXT)
+        _assert_no_cause_or_context(error.value, outcome)
+        # No bytes were returned and nothing was written: the decoy
+        # still holds only the fixture bytes and the tree still holds
+        # only the directories and the symlink the test planted.
+        assert decoy.read_bytes() == content.payload
+        shard_relative = f"child-inputs/sha256/{content.sha256[:2]}"
+        assert _tree_snapshot(root) == {
+            "child-inputs": ("other", b""),
+            "child-inputs/sha256": ("other", b""),
+            shard_relative: ("other", b""),
+            f"{shard_relative}/{content.sha256}.json": ("other", b""),
+        }
 
 
 def test_hard_linked_leaf_rejects(tmp_path):
