@@ -205,3 +205,34 @@ while still verifying no bytes, no cause/context, and no write. No resolver
 semantics should change just to satisfy the test. Revise the focused test in
 the same Claude Code session and rerun it on both Windows and WSL/Linux.
 Codex will review the revised exact head; no PASS is recorded yet.
+
+## Codex final independent implementation review — PASS
+
+Codex independently re-reviewed exact Claude implementation/test head
+`2484739` after same-session R1–R4 corrections and records **review PASS**.
+The implementer did not self-approve. The source-derived public resolver
+requires one genuine c4c2 result, complete c4d1 reprojection, exact d3b
+bytes, exact unit ordinal and canonical reference; the private reader checks
+the fixed path/digest/bytes relation and an existing ordinary isolated file
+with bounded no-follow/identity-checked access. It returns an instantaneous
+byte observation only. There is no publication, durable commit, ownership,
+registration, envelope policy, scheduling, runtime caller, or trading action.
+
+Codex reran the R1 path/payload mismatch, real-primary-`data/` lexical
+refusal, and growth-read-bound probes; each now rejects, with read requests
+`[1_048_576, 1]`. R2 hostile root subclass and NUL probes now yield fixed
+fresh typed errors with no cause/context. R3 missing-leaf and injected-read
+probes now likewise have no value-bearing exception context. R4 POSIX
+`O_NOFOLLOW` symlink refusal and Windows identity-fallback refusal are both
+tested as exact fixed categories. Independent exact-implementation-head
+Windows focused new/d4a/packaging tests: **55 passed, 1 skipped**;
+independent WSL/Linux new module: **36 passed, 1 skipped**; Claude's same-head
+WSL new+d4a+d3b selection: **181 passed, 1 skipped**. Claude's local Windows
+all-V3 batches before the final test-only R4 correction reported
+**3,775 passed / 10 skipped** plus **1,394 passed**; the final test-only
+module ran clean on both platforms. Changed-file Ruff, compilation,
+`git diff --check`, clean-worktree and scope inspection pass. This is local
+review evidence, not a claim of Linux full-suite CI.
+
+The final PR head still requires Linux `focused-tests`,
+`v3-characterization`, and `full-suite` green before merge only to `v3`.
