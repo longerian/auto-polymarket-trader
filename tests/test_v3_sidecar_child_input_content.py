@@ -21,11 +21,17 @@ simulated SHA-256 collision over different bytes still rejects.
 Missing, empty, truncated, extended, tampered, oversized,
 nonregular, symlinked, reparse-aliased, hard-linked, swapped, and
 unreadable content, hostile path components, alternate root
-spellings, symlink/junction roots, and the textual live-``data/``
-refusal all fail closed with one fixed value-free typed rejection
-with suppressed exception chaining, and no failing path ever creates
-or repairs one byte. Files written by this suite are hermetic test
-fixtures only — they are not claimed product publications.
+spellings, symlink/junction roots, and the conservative lexical
+``data``-component refusal (on the caller spelling before any
+resolution and again on the resolved spelling) all fail closed with
+one fixed value-free typed rejection with suppressed exception
+chaining, and no failing path ever creates or repairs one byte. The
+store path's embedded digest must agree with the expected payload
+digest, the bounded read never consumes more than the ceiling plus
+one overflow byte no matter how fast the file grows, and the
+low-level seam is not a package export. Files written by this suite
+are hermetic test fixtures only — they are not claimed product
+publications.
 """
 
 import importlib.util
@@ -67,10 +73,12 @@ from trader.persistence.sidecar_child_input_content_read import (
     _ARGUMENT_TEXT,
     _CONTENT_MISMATCH_TEXT,
     _CONTENT_UNREADABLE_TEXT,
+    _READ_CHUNK,
+    _READ_LIMIT,
     _ROOT_REFUSED_TEXT,
     _SUBTREE_ABSENT_TEXT,
     SidecarChildInputContentReadRejection,
-    read_verified_sidecar_child_input_content,
+    _read_verified_sidecar_child_input_content,
 )
 
 # The focused c4c2 suite is the single source of the genuine
@@ -567,23 +575,94 @@ def test_root_must_be_absolute_existing_ordinary_directories(tmp_path):
         assert _tree_snapshot(plain) == {}
 
 
-def test_root_inside_the_live_data_tree_is_refused_textually(tmp_path, monkeypatch):
-    import trader.persistence.sidecar_child_input_content_read as read_module
-
-    with c4b1._attempt_scene(tmp_path, "live-refusal.db") as scene:
+def test_data_component_roots_are_refused_lexically_before_any_access(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "data-refusal.db") as scene:
         completion = _committed(scene)
         content = derive_sidecar_child_input_content(completion, 1)
-        live = tmp_path / "guarded-data"
-        monkeypatch.setattr(read_module, "_LIVE_V2_DATA_DIRECTORY", live)
-        inside = live / "child-inputs" / "root"
-        for refused in (live, inside, tmp_path / "GUARDED-DATA"):
+        # Each refused spelling exists as one ordinary directory
+        # chain, so only the lexical fence — never a mere existence
+        # failure — can refuse it: any ``data`` component anywhere,
+        # the root itself, an ancestor above the root, or a
+        # case-folded alias, refuses wherever that tree lives.
+        existing = (
+            tmp_path / "data",
+            tmp_path / "work" / "data" / "isolated-root",
+            tmp_path / "project-root" / "Data" / "content",
+        )
+        for root in existing:
+            root.mkdir(parents=True, exist_ok=True)
             with pytest.raises(SidecarChildInputContentReadRejection) as error:
-                resolve_sidecar_child_input_content(refused, completion, 1, content.ref)
+                resolve_sidecar_child_input_content(root, completion, 1, content.ref)
             _assert_value_free(error.value, _READ_TEXTS)
             assert str(error.value) == _ROOT_REFUSED_TEXT
-        # The refusal is purely textual: the refused tree was never
-        # read, created, or mutated — it never had to exist.
-        assert not live.exists()
+        # A case-folded alias spelling refuses identically.
+        folded = tmp_path / "DATA"
+        folded.mkdir(parents=True, exist_ok=True)
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            resolve_sidecar_child_input_content(folded, completion, 1, content.ref)
+        assert str(error.value) == _ROOT_REFUSED_TEXT
+        # Nonexistent spellings refuse before any probe and nothing
+        # is ever created inside or beside the refused trees.
+        absent = tmp_path / "elsewhere" / "data" / "root"
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            resolve_sidecar_child_input_content(absent, completion, 1, content.ref)
+        assert str(error.value) == _ROOT_REFUSED_TEXT
+        assert not absent.exists()
+        for root in (*existing, folded):
+            assert _tree_snapshot(root) == {}
+
+
+def test_resolved_spelling_data_component_is_refused_after_resolution(
+    tmp_path, monkeypatch
+):
+    import trader.persistence.sidecar_child_input_content_read as read_module
+
+    with c4b1._attempt_scene(tmp_path, "resolved-refusal.db") as scene:
+        completion = _committed(scene)
+        content = derive_sidecar_child_input_content(completion, 1)
+        root = _content_root(tmp_path)
+        fabricated = tmp_path / "primary" / "data" / "resolved-root"
+        fabricated.mkdir(parents=True)
+        original_realpath = os.path.realpath
+
+        def _resolving_into_data(spelling):
+            # Delegate to the real resolution for anything but this
+            # test's root; for the root, report the spelling a
+            # platform normalization or hidden indirection could
+            # have introduced. The fabricated tree exists, so only
+            # the resolved-spelling lexical fence can refuse it.
+            if Path(spelling) == root:
+                return str(fabricated)
+            return original_realpath(spelling)
+
+        monkeypatch.setattr(os.path, "realpath", _resolving_into_data)
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            resolve_sidecar_child_input_content(root, completion, 1, content.ref)
+        _assert_value_free(error.value, _READ_TEXTS)
+        assert str(error.value) == _ROOT_REFUSED_TEXT
+        # The fabricated spelling was refused textually and never
+        # followed: nothing under it was created.
+        assert _tree_snapshot(fabricated) == {}
+        assert read_module._REFUSED_DATA_COMPONENT == "data"
+
+
+def test_alias_into_a_data_tree_is_refused_before_following(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "alias-data.db") as scene:
+        completion = _committed(scene)
+        content = derive_sidecar_child_input_content(completion, 1)
+        real = tmp_path / "work" / "data" / "real-root"
+        real.mkdir(parents=True)
+        alias = tmp_path / "alias-root"
+        if not _symlink_to(alias, real, directory=True):
+            pytest.skip("directory symlinks unavailable on this platform")
+        # The alias spelling itself carries no ``data`` component; the
+        # reparse component is rejected on the caller spelling before
+        # the resolution could ever follow it into the data tree.
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            resolve_sidecar_child_input_content(alias, completion, 1, content.ref)
+        _assert_value_free(error.value, _READ_TEXTS)
+        assert str(error.value) == _ROOT_REFUSED_TEXT
+        assert real.is_dir()
 
 
 def test_symlinked_or_junctioned_root_components_refuse(tmp_path):
@@ -897,7 +976,8 @@ def test_path_replacement_and_same_bytes_new_inode(tmp_path):
 def test_seam_rejects_hostile_arguments_value_free(tmp_path):
     with c4b1._attempt_scene(tmp_path, "seam.db") as scene:
         completion = _committed(scene)
-        content = derive_sidecar_child_input_content(completion, 1)
+        contents = _derived_units(completion)
+        content = contents[0]
         root = _content_root(tmp_path)
         _fixture_file(root, content)
         digest = content.sha256
@@ -926,7 +1006,7 @@ def test_seam_rejects_hostile_arguments_value_free(tmp_path):
         )
         for bad_path in bad_paths:
             with pytest.raises(SidecarChildInputContentReadRejection) as error:
-                read_verified_sidecar_child_input_content(
+                _read_verified_sidecar_child_input_content(
                     root, bad_path, content.payload, content.sha256
                 )
             _assert_value_free(error.value, _READ_TEXTS)
@@ -934,7 +1014,7 @@ def test_seam_rejects_hostile_arguments_value_free(tmp_path):
         bad_payloads = (None, "text", b"", b"x" * (1_048_577))
         for bad_payload in bad_payloads:
             with pytest.raises(SidecarChildInputContentReadRejection) as error:
-                read_verified_sidecar_child_input_content(
+                _read_verified_sidecar_child_input_content(
                     root, content.store_path, bad_payload, content.sha256
                 )
             assert str(error.value) == _ARGUMENT_TEXT
@@ -948,15 +1028,109 @@ def test_seam_rejects_hostile_arguments_value_free(tmp_path):
             digest[:-1] + "G",
         ):
             with pytest.raises(SidecarChildInputContentReadRejection) as error:
-                read_verified_sidecar_child_input_content(
+                _read_verified_sidecar_child_input_content(
                     root, content.store_path, content.payload, bad_digest
                 )
             assert str(error.value) == _ARGUMENT_TEXT
         # The one exact spelling verifies through the seam directly.
-        verified = read_verified_sidecar_child_input_content(
+        verified = _read_verified_sidecar_child_input_content(
             root, content.store_path, content.payload, content.sha256
         )
         assert verified == content.payload
+
+
+def test_seam_refuses_a_path_digest_over_another_payloads_bytes(tmp_path):
+    """The exact R1-1 reproduction: path digest A, payload/hash B.
+
+    A file named for unit 2's canonical digest but holding unit 1's
+    exact payload used to verify as unit 1's bytes; the seam must
+    require the store path's embedded digest, the supplied digest,
+    and the payload's digest to be one digest.
+    """
+
+    with c4b1._attempt_scene(tmp_path, "path-digest.db") as scene:
+        completion = _committed(scene)
+        first, second = _derived_units(completion)[:2]
+        assert first.sha256 != second.sha256
+        root = _content_root(tmp_path)
+        # The file named for A (unit 2's path) containing B (unit 1's
+        # exact canonical payload).
+        target = _fixture_file(root, second)
+        target.write_bytes(first.payload)
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            _read_verified_sidecar_child_input_content(
+                root, second.store_path, first.payload, first.sha256
+            )
+        _assert_value_free(error.value, _READ_TEXTS)
+        assert str(error.value) == _ARGUMENT_TEXT
+        # The reversed wiring rejects identically.
+        other = _fixture_file(root, first)
+        other.write_bytes(second.payload)
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            _read_verified_sidecar_child_input_content(
+                root, first.store_path, second.payload, second.sha256
+            )
+        assert str(error.value) == _ARGUMENT_TEXT
+        # The agreeing spelling still verifies: the fence narrows to
+        # the disagreement, never to a blanket refusal.
+        other.write_bytes(first.payload)
+        assert (
+            _read_verified_sidecar_child_input_content(
+                root, first.store_path, first.payload, first.sha256
+            )
+            == first.payload
+        )
+
+
+def test_the_low_level_seam_is_not_a_package_export():
+    import trader.persistence as package
+    import trader.persistence.sidecar_child_input_content_read as module
+
+    # The low-level caller bytes/hash/path surface is deliberately not
+    # a package export: only the genuine-source application resolver
+    # is a public entry that can be mistaken for child-input
+    # resolution. The typed filesystem rejection remains the seam's
+    # one package handoff because it propagates out of that resolver.
+    assert "read_verified_sidecar_child_input_content" not in package.__all__
+    assert not hasattr(package, "read_verified_sidecar_child_input_content")
+    assert not hasattr(module, "read_verified_sidecar_child_input_content")
+    assert "SidecarChildInputContentReadRejection" in package.__all__
+
+
+def test_bounded_read_consumes_at_most_the_ceiling_plus_one_byte(tmp_path, monkeypatch):
+    """The exact R1-3 reproduction: a read oracle that never ends.
+
+    A controlled ``os.read`` oracle serving every request in full —
+    a file growing as fast as the reader asks — must be refused after
+    consuming exactly the ceiling plus the one overflow byte, with
+    every request capped to the remaining allowance.
+    """
+
+    with c4b1._attempt_scene(tmp_path, "read-oracle.db") as scene:
+        completion = _committed(scene)
+        content = derive_sidecar_child_input_content(completion, 1)
+        root = _content_root(tmp_path)
+        _fixture_file(root, content)
+        requests: list[int] = []
+
+        def _growing_read(fd, size):
+            requests.append(int(size))
+            return b"0" * size
+
+        monkeypatch.setattr(os, "read", _growing_read)
+        with pytest.raises(SidecarChildInputContentReadRejection) as error:
+            _read_verified_sidecar_child_input_content(
+                root, content.store_path, content.payload, content.sha256
+            )
+        _assert_value_free(error.value, _READ_TEXTS)
+        assert str(error.value) == _CONTENT_MISMATCH_TEXT
+        # The first request is the full streaming chunk; the second is
+        # capped to the one remaining overflow byte; nothing beyond
+        # 1,048,577 bytes is ever requested or consumed.
+        assert _READ_CHUNK == 1_048_576
+        assert _READ_LIMIT == 1_048_577
+        assert requests == [1_048_576, 1]
+        assert sum(requests) == 1_048_577
 
 
 # --  8. fixed value-free failures everywhere -----------------------------------------

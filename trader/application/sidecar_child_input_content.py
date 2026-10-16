@@ -28,11 +28,12 @@ The module also exposes the one narrow composed read entry
 ``resolve_sidecar_child_input_content(root, completion,
 unit_ordinal, ref)``: it derives everything internally from the
 genuine completion, proves the supplied reference is exactly the
-derived canonical reference, and delegates every filesystem fact to
-the read-only ``trader.persistence.sidecar_child_input_content_read``
-seam, which enforces the explicit isolated root, the pre-existing
-subtree, the no-follow regular single-linked file, the bounded read,
-and the exact byte, size, and digest comparison. A successful read is
+derived canonical reference, and delegates every filesystem fact to the
+read-only ``trader.persistence.sidecar_child_input_content_read``
+module-private seam exported nowhere, which enforces the explicit
+isolated root, the pre-existing subtree, the no-follow regular
+single-linked file, the bounded read, and the exact byte, size, and
+digest comparison. A successful read is
 only an instant observation that the exact canonical bytes were
 present and verified at that moment: it establishes no durable
 ``COMMITTED`` publication marker, no persistence replay truth, no
@@ -75,7 +76,7 @@ from trader.application.sidecar_spawn_completion import (
     _validate_genuine_spawn_completion_result,
 )
 from trader.persistence.sidecar_child_input_content_read import (
-    read_verified_sidecar_child_input_content,
+    _read_verified_sidecar_child_input_content,
 )
 
 #: The frozen contract version of this content namespace.
@@ -256,7 +257,7 @@ def resolve_sidecar_child_input_content(
     supplied = _canonical_ref_digest(ref)
     if supplied != content.sha256:
         _reject(_REF_MISMATCH_TEXT)
-    read_verified_sidecar_child_input_content(
+    _read_verified_sidecar_child_input_content(
         root, content.store_path, content.payload, content.sha256
     )
     return content

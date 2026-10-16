@@ -4,35 +4,42 @@
 This module owns exactly one narrow read-only filesystem seam of the
 frozen child-input content namespace
 ``docs/architecture/2026-10-16-v3-04v3d4b1-child-input-content-store-foundation-plan.md``:
-:meth:`read_verified_sidecar_child_input_content` proves that the one
-fixed derived store path under one explicitly selected isolated V3
-content root currently holds one exact expected byte vector — and
+:meth:`_read_verified_sidecar_child_input_content` proves that the
+one fixed derived store path under one explicitly selected isolated
+V3 content root currently holds one exact expected byte vector — and
 nothing else. It creates, writes, repairs, adopts, quarantines,
 renames, and deletes nothing; there is no publication, commit,
 ownership marker, registration, replay, or write surface here, and no
 marker file is consulted because none exists: the root is a storage
-location, never policy authorization.
+location, never policy authorization. The seam is a module-private
+handoff exported nowhere: direct low-level bytes/hash/path arguments
+are never presented as source authority, and the composed application
+resolver carrying the genuine committed completion is the only public
+entry that can be mistaken for child-input resolution.
 
 The seam's expected values are supplied by the pure application
 derivation of the same slice, which derives them exclusively from one
 genuine committed c4c2 completion; the seam independently re-fences
-every argument — the fixed ``child-inputs/sha256/<two-hex>/<64-hex
->.json`` store-path shape, the bounded non-empty payload bytes, and
-the lowercase digest that must already be the SHA-256 of exactly
-those bytes — so no hostile value is ever traversed. The root must be
-caller-supplied and absolute; every component of both the caller
-spelling and the strictly resolved path — the root and all its
-ancestors — must exist right now as an ordinary non-reparse
-directory, so a symlink, junction, or reparse-point alias can never
-smuggle an uncontrolled directory into the read, and
-``Path.resolve()`` alone is never trusted. The resolved root may
-never be this checkout's live V2 production ``data/`` tree or live
-inside it — refused by textual identity, case aliases included,
-before any existence probe, so the refused tree is never read,
-stat'ed, created, or mutated and need not exist. The exact
-``child-inputs/sha256`` subtree and the two-hex shard directory must
-already exist as ordinary non-reparse directories; the resolver
-creates nothing.
+every argument and their agreement — the fixed
+``child-inputs/sha256/<two-hex>/<64-hex>.json`` store-path shape, the
+bounded non-empty payload bytes, and the lowercase digest that must
+already be the SHA-256 of exactly those bytes and the digest embedded
+in the store path itself — so a path carrying one digest over another
+digest's bytes can never verify and no hostile value is ever
+traversed. The root must be caller-supplied and absolute, and any
+``data`` path component — the production data tree, wherever that
+checkout lives, including this worktree's own tree, case aliases
+included — is refused conservatively on the caller spelling before
+any ``realpath``, ``stat``, or open, so the refused tree is never
+read, stat'ed, created, or mutated and need not exist. Every
+component of the caller spelling is then lstat-walked before the
+resolution follows anything, so a symlink, junction, or reparse-point
+alias is rejected before it is ever followed; the strictly resolved
+spelling is re-fenced for the same conservative data-component
+refusal and re-walked, and ``Path.resolve()`` alone is never trusted.
+The exact ``child-inputs/sha256`` subtree and the two-hex shard
+directory must already exist as ordinary non-reparse directories; the
+resolver creates nothing.
 
 The leaf file is opened through no-follow descriptor operations where
 the platform supports them — a pinned ``O_NOFOLLOW|O_DIRECTORY`` shard
@@ -44,8 +51,12 @@ The opened handle and the path's own no-follow stat must agree as one
 regular non-reparse single-linked (``st_nlink == 1``) file — a
 directory, special file, symlink, reparse point, or hard-linked
 content never opens as content. At most the canonical payload ceiling
-plus one byte (1,048,577) is read; a missing, empty, oversized,
-truncated, changed, or unreadable file rejects. Root, shard, and file
+plus one byte (1,048,577) is ever consumed from the file: every
+``os.read`` request is capped to the remaining allowance including
+the one overflow byte, so a growing or hostile file that keeps
+feeding data is refused at exactly the bound and never streamed
+beyond it; a missing, empty, oversized, truncated, changed, or
+unreadable file rejects. Root, shard, and file
 identities are pinned before the bounded read and compared after it,
 so a same-path replacement inside one read fails closed. Success
 requires the exact bytes, the exact size, and the exact SHA-256 of
@@ -87,7 +98,10 @@ _MAX_PAYLOAD_BYTES = 1_048_576
 #: without end-of-file proves the file is oversized.
 _READ_LIMIT = _MAX_PAYLOAD_BYTES + 1
 
-#: Streaming chunk size for the bounded read.
+#: Streaming chunk size of the bounded read; every individual
+#: ``os.read`` request is capped to the smaller of this and the
+#: remaining read allowance, so the ceiling-plus-one bound bounds the
+#: bytes ever consumed from the file, not just the bytes kept.
 _READ_CHUNK = 1 << 20
 
 #: The fixed first store-path component of the content namespace.
@@ -99,13 +113,14 @@ _STORE_SECOND_COMPONENT = "sha256"
 #: The fixed store-file suffix of the content namespace.
 _STORE_SUFFIX = ".json"
 
-#: The live V2 production data directory of this checkout — the
-#: repository root's own ``data/`` tree this module lives three levels
-#: beneath (``trader/persistence/``). Refused — textually, including
-#: case aliases — as a content root or as an ancestor of one, without
-#: ever reading, stat'ing, creating, or mutating it: the directory
-#: does not even have to exist for the refusal to fire.
-_LIVE_V2_DATA_DIRECTORY = Path(__file__).resolve().parents[2] / "data"
+#: The conservatively refused path-component spelling of any
+#: production data tree — the integrated primary checkout's real
+#: ``data/`` as much as this worktree's own — refused case-folded on
+#: both the caller spelling (before any ``realpath``, ``stat``, or
+#: open) and the strictly resolved spelling, without ever reading,
+#: stat'ing, creating, or mutating the refused tree: it does not even
+#: have to exist for the refusal to fire.
+_REFUSED_DATA_COMPONENT = "data"
 
 #: Whether this platform supports the no-follow descriptor read
 #: operations the pinned branch requires. Everywhere else the
@@ -133,8 +148,8 @@ _ARGUMENT_TEXT = (
 
 _ROOT_REFUSED_TEXT = (
     "the child input content root must be one explicit absolute path of "
-    "existing ordinary non-reparse directories that is not the live "
-    "production data tree"
+    "existing ordinary non-reparse directories whose caller and resolved "
+    "spellings carry no production data tree component"
 )
 
 _SUBTREE_ABSENT_TEXT = (
@@ -172,29 +187,35 @@ class SidecarChildInputContentReadRejection(PersistenceError):
         super().__init__(message)
 
 
-def read_verified_sidecar_child_input_content(
+def _read_verified_sidecar_child_input_content(
     root: object, store_path: object, payload: object, sha256: object
 ) -> bytes:
     """Return the on-disk bytes after proving them exactly expected.
 
     One bounded read-only verification of the fixed derived store path
     under the explicit isolated root: the root chain is proven
-    ordinary and refused against the live production data tree, the
+    ordinary and refused against every production data spelling, the
     pre-existing subtree and shard are proven ordinary, the leaf is
     opened no-follow and pinned as one regular single-linked file,
-    at most the payload ceiling plus one byte is read, root, shard,
-    and file identities are compared across the read, and the exact
-    bytes, size, and SHA-256 must equal the freshly expected canonical
-    payload — byte equality first, so a matching digest alone is
-    never success. The expected values themselves are supplied by the
-    pure application derivation of the same slice; this seam grants
-    them no authority and its success proves only an instant
-    observation, never a publication or commitment. Nothing is ever
-    created, written, repaired, or registered.
+    at most the payload ceiling plus one byte is ever consumed, root,
+    shard, and file identities are compared across the read, and the
+    exact bytes, size, and SHA-256 must equal the freshly expected
+    canonical payload — byte equality first, so a matching digest
+    alone is never success. The expected values themselves are
+    supplied by the pure application derivation of the same slice and
+    must fully agree — the store path's embedded digest, the supplied
+    digest, and the SHA-256 of the supplied bytes are one digest — so
+    a path carrying one digest over another digest's bytes never
+    verifies; this private handoff grants its callers no authority
+    and its success proves only an instant observation, never a
+    publication or commitment. Nothing is ever created, written,
+    repaired, or registered.
     """
 
-    shard, filename = _validated_store_path(store_path)
+    shard, filename, path_digest = _validated_store_path(store_path)
     _validated_payload(payload, sha256)
+    if path_digest != sha256:
+        _reject(_ARGUMENT_TEXT)
     resolved_root = _resolve_root(root)
     root_identity = _root_identity(resolved_root)
     components = (_STORE_FIRST_COMPONENT, _STORE_SECOND_COMPONENT, shard)
@@ -233,14 +254,16 @@ def read_verified_sidecar_child_input_content(
 # -- argument fences ----------------------------------------------------
 
 
-def _validated_store_path(store_path: object) -> tuple[str, str]:
-    """Fence the one fixed store-path shape; return shard and filename.
+def _validated_store_path(store_path: object) -> tuple[str, str, str]:
+    """Fence the one fixed store-path shape.
 
     Exactly ``child-inputs/sha256/<two lowercase hex>/<64 lowercase
     hex>.json``: four forward-slash components, the two fixed leading
     names, the shard equal to the first two digest characters, and
     nothing else — no backslash, drive, UNC, dot segment, percent
     encoding, Unicode, alternate depth, or extra suffix survives.
+    Returns the shard, the filename, and the digest the path itself
+    embeds, so the caller can prove it equals the expected digest.
     """
 
     if type(store_path) is not str:
@@ -260,7 +283,7 @@ def _validated_store_path(store_path: object) -> tuple[str, str]:
         _reject(_ARGUMENT_TEXT)
     if shard != digest[:2]:
         _reject(_ARGUMENT_TEXT)
-    return shard, filename
+    return shard, filename, digest
 
 
 def _validated_payload(payload: object, sha256: object) -> None:
@@ -284,49 +307,58 @@ def _validated_payload(payload: object, sha256: object) -> None:
 def _resolve_root(root: object) -> Path:
     """Resolve the explicit root; refuse every uncontrolled spelling.
 
-    The root must be caller-supplied and absolute. Every component
-    from the anchor down — of both the caller spelling and the
-    strictly resolved path — must exist as an ordinary non-reparse
-    directory right now, so a symlink, junction, or reparse-point
-    alias anywhere the caller spelled can never survive behind the
-    resolution; ``Path.resolve()`` alone is never trusted. The
-    resolved root may never be the live V2 production data directory
-    or live inside it — refused textually, case aliases included,
-    before any existence check.
+    The root must be caller-supplied and absolute. The conservative
+    production-data refusal runs first, purely lexically on the
+    caller spelling — before any ``realpath``, ``stat``, or open — so
+    no ``data`` component anywhere in the spelling, case aliases
+    included, is ever followed into, and the refused tree need not
+    exist. The caller spelling is then lstat-walked component by
+    component, so a symlink, junction, or reparse-point alias is
+    rejected before the resolution follows anything; only then is the
+    path strictly resolved, and the resolved spelling is re-fenced
+    for the same data-component refusal and re-walked.
+    ``Path.resolve()`` alone is never trusted.
     """
 
     if isinstance(root, Path):
-        candidate = root
+        candidate = Path(str(root))
     elif isinstance(root, str) and root.strip():
         candidate = Path(root)
     else:
         _reject(_ROOT_REFUSED_TEXT)
     if not candidate.is_absolute():
         _reject(_ROOT_REFUSED_TEXT)
+    # The data-component refusal is purely lexical on the caller
+    # spelling and precedes every resolution, existence check, and
+    # open: the refused tree is never read or mutated by the refusal.
+    _refuse_data_components(candidate)
+    _require_ordinary_directory_chain(candidate)
     try:
         resolved = Path(os.path.realpath(str(candidate)))
     except OSError:
         _reject(_ROOT_REFUSED_TEXT)
     if not resolved.is_absolute():
         _reject(_ROOT_REFUSED_TEXT)
-    # The live-V2 refusal is purely textual and precedes every
-    # existence check: the refused tree need not exist, and it is
-    # never read or mutated by the refusal itself.
-    _refuse_live_v2_root(resolved)
-    _require_ordinary_directory_chain(candidate)
+    _refuse_data_components(resolved)
     _require_ordinary_directory_chain(resolved)
     return resolved
 
 
-def _refuse_live_v2_root(resolved: Path) -> None:
-    """Refuse the live V2 production data tree as (or above) the root."""
+def _refuse_data_components(path: Path) -> None:
+    """Refuse any production-data component of one absolute spelling.
 
-    root_text = _binding_text(resolved)
-    live_text = _binding_text(_LIVE_V2_DATA_DIRECTORY)
-    folded = root_text.casefold()
-    live_folded = live_text.casefold()
-    if folded == live_folded or folded.startswith(live_folded + "/"):
-        _reject(_ROOT_REFUSED_TEXT)
+    Conservative and purely lexical: any component of the root or any
+    ancestor whose case-folded spelling equals the refused ``data``
+    component refuses the whole root, wherever that tree lives and
+    whether or not it exists, without ever stat'ing or opening it. A
+    root spelled through dot segments still exposes its literal
+    components, and the resolved-spelling recheck catches any platform
+    normalization a resolution could introduce.
+    """
+
+    for component in path.parts[1:]:
+        if component.casefold() == _REFUSED_DATA_COMPONENT:
+            _reject(_ROOT_REFUSED_TEXT)
 
 
 def _require_ordinary_directory_chain(path: Path) -> None:
@@ -484,7 +516,9 @@ def _verified_read(handle: int, absolute: str, payload: bytes, sha256: str) -> b
 
     The opened handle and the path's own no-follow stat must agree as
     one regular non-reparse single-linked file of a bounded non-empty
-    size; at most the payload ceiling plus one byte is read; the
+    size; at most the payload ceiling plus one byte is ever consumed
+    from the file because every request is capped to the remaining
+    allowance; the
     handle's identity, size, mtime, and ctime and the path's own
     identity are compared again after the read; and the exact bytes,
     size, and SHA-256 must equal the freshly expected canonical
@@ -514,7 +548,12 @@ def _verified_read(handle: int, absolute: str, payload: bytes, sha256: str) -> b
         chunks: list[bytes] = []
         total = 0
         while True:
-            chunk = os.read(handle, _READ_CHUNK)
+            # Every request is capped to the remaining allowance, the
+            # ceiling plus exactly one overflow byte, so a growing or
+            # hostile file that keeps feeding data is refused at
+            # exactly the bound and never consumed beyond it.
+            allowance = _READ_LIMIT - total
+            chunk = os.read(handle, min(_READ_CHUNK, allowance))
             if not chunk:
                 break
             total += len(chunk)
@@ -557,17 +596,6 @@ def _verified_read(handle: int, absolute: str, payload: bytes, sha256: str) -> b
 
 
 # -- fixed helpers -------------------------------------------------------
-
-
-def _binding_text(resolved: Path) -> str:
-    """The canonical exact binding text of one resolved root."""
-
-    text = str(resolved)
-    if os.sep != "/":
-        text = text.replace(os.sep, "/")
-    if text.endswith("/"):
-        text = text[:-1]
-    return text
 
 
 def _is_reparse(info: os.stat_result) -> bool:
