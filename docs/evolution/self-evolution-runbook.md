@@ -305,7 +305,7 @@ sha256sum ~/Documents/auto-polymarket-trader/memory/patterns/lessons-learned.md 
 ```
 
 `lesson-stats.md` 是每日推进的活账本（workspace 为 SSOT），无需翻转。
-机制兕底：backup_memory.sh 在 rsync 后、commit 前会跑
+机制兜底：backup_memory.sh 在 rsync 后、commit 前会跑
 `scripts/backfill_lineage_citations.py --proposal-id evo-20261001-001
 --verify-pins` 做一致性检查，不一致打 WARN（fail-soft，备份不阻断）
 并提示「workspace 翻转未执行，见 runbook」。
