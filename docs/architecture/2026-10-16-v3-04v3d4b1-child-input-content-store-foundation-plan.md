@@ -147,3 +147,22 @@ frozen read-only contract:
 Correct these in the same Claude Code session and add focused tests. Preserve
 the no-write scope and the existing positive controls. Codex will re-review
 the revised exact head; no PASS is recorded.
+
+## Codex independent re-review R2 — CHANGES REQUIRED
+
+The same-session Claude correction `c6b1374` closes all three R1 probes:
+path/payload digest mismatch rejects, the primary checkout's `data/` is
+refused before access, and a changing file's read requests are exactly
+`[1_048_576, 1]`. The low-level seam is no longer a package export.
+
+One public-root-input error boundary still leaks caller text. Passing a
+`str` subclass whose `strip()` raises `RuntimeError("HOSTILE_ROOT_SECRET")`
+to `_resolve_root` returns that raw exception and secret. An absolute string
+containing NUL yields raw `ValueError` from `lstat`. The composed public
+resolver passes its root directly to this function after genuine-source
+derivation, so both are reachable through that entry. Normalize malformed
+root type/method behavior and filesystem `ValueError` to one fresh fixed
+value-free typed root rejection, with no cause/context. Prefer exact built-in
+root input types or a safe conversion boundary; preserve valid `Path` and
+`str` controls and the lexical-before-IO `data/` refusal. Add reproducing
+tests without touching any real `data/` path. Codex will re-review; no PASS.
