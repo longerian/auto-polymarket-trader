@@ -30,6 +30,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Any
 
+from trader.football.alias_fuzzy import resolve_team_fuzzy
 from trader.football.features import (
     UnknownFixtureError,
     build_feature_snapshot_v1,
@@ -71,18 +72,31 @@ FIXTURE_MATCH_WINDOW = timedelta(hours=36)
 BUILD_FAILED_PREFIX = "build_failed:"
 
 
-def _resolve_canonical_team_id(warehouse, display_name: str) -> str:
+def _resolve_canonical_team_id(
+    warehouse,
+    display_name: str,
+    *,
+    competition_id: str | None = None,
+) -> str:
     """Display name (e.g. Polymarket's "RC Celta de Vigo") →
     warehouse canonical team id (e.g. ``celta``).
 
-    Two-step, fail-closed, NEVER fuzzy:
+    Four-step, fail-closed (#427 widened the pre-fuzzy contract by
+    explicit user ruling — the lab-verified tiers 3-4 close the
+    ``build_failed:fixture_unresolved`` root cause where only ~34% of
+    market display names resolved):
 
     1. naive slug — if the identity slug of the display name IS a
        warehouse canonical team id (``Celta`` → ``celta``), use it;
     2. curated alias-group resolution against the warehouse ``teams``
        table names (shared table with the api-football cold-start,
        ``trader.football.team_aliases``) — exactly one 100-score match
-       wins; zero ⇒ ``LookupError``, several ⇒ ``ValueError``.
+       wins; zero ⇒ fall through, several ⇒ ``ValueError``;
+    3. #427 auditable ``MANUAL_OVERRIDES`` errata table (exact
+       display-name → warehouse name);
+    4. #427 deterministic token-fuzzy fallback (stopword-stripped
+       token overlap, competition-scoped when the market league is
+       mappable) — fail-closed on both miss and ambiguity.
 
     Read through the warehouse connection (existing API surface) —
     no hardcoded DB path in the resolver.
@@ -94,13 +108,32 @@ def _resolve_canonical_team_id(warehouse, display_name: str) -> str:
     ).fetchone()
     if row is not None:
         return str(row[0])
-    teams = [
-        (str(r[0]), str(r[1]))
-        for r in warehouse.conn.execute(
+    if competition_id is not None:
+        team_rows = warehouse.conn.execute(
+            """
+            SELECT DISTINCT t.canonical_team_id, t.name
+            FROM teams t JOIN fixtures f
+              ON f.home_team_id = t.canonical_team_id
+             OR f.away_team_id = t.canonical_team_id
+            WHERE f.competition_id = ?
+            """,
+            (competition_id,),
+        ).fetchall()
+    else:
+        team_rows = warehouse.conn.execute(
             "SELECT canonical_team_id, name FROM teams"
         ).fetchall()
-    ]
-    return resolve_display_team(display_name, teams)
+    teams = [(str(r[0]), str(r[1])) for r in team_rows]
+    try:
+        return resolve_display_team(display_name, teams)
+    except LookupError:
+        # #427 tiers 3-4: the deterministic curated table missed —
+        # fall through to the auditable errata + token-fuzzy tiers
+        # (still fail-closed: miss ⇒ LookupError, tie ⇒ ValueError).
+        team_id, _name, _method = resolve_team_fuzzy(
+            display_name, teams, competition_id=competition_id
+        )
+        return team_id
 
 
 def resolve_fixture_for_candidate(
@@ -120,14 +153,23 @@ def resolve_fixture_for_candidate(
     exactly this gap). Fail-closed ambiguity:
 
     - no fixture row for the pairing → ``LookupError`` (unresolved)
-    - team name unresolvable → ``LookupError`` (fail-closed, no
-      fuzzy fallback)
+    - team name unresolvable → ``LookupError`` (fail-closed: the
+      #427 fuzzy tier also refuses silent guesses)
     - no kickoff revision visible → ``LookupError``
     - multiple fixtures in the window (e.g. a double header) →
       ``ValueError`` (ambiguous — never silently pick one)
     """
-    home_id = _resolve_canonical_team_id(warehouse, candidate.home_team)
-    away_id = _resolve_canonical_team_id(warehouse, candidate.away_team)
+    from trader.football.alias_fuzzy import market_competition_id
+
+    competition_id = market_competition_id(
+        getattr(candidate, "competition", None)
+    )
+    home_id = _resolve_canonical_team_id(
+        warehouse, candidate.home_team, competition_id=competition_id
+    )
+    away_id = _resolve_canonical_team_id(
+        warehouse, candidate.away_team, competition_id=competition_id
+    )
     rows = warehouse.conn.execute(
         """
         SELECT canonical_fixture_id FROM fixtures
@@ -305,7 +347,11 @@ def attach_feature_snapshot(
         refs.append(dict(wiring["input_ref"]))
         envelope["input_refs"] = refs
         envelope["feature_snapshot"] = wiring["feature_snapshot"]
-        envelope["feature_snapshot_note"] = FEATURE_SNAPSHOT_HONESTY_NOTE
+        # #427: an arm may carry its own honesty note (V1S saturated
+        # block); default stays the #126 FootballFeatureSnapshotV1 note.
+        envelope["feature_snapshot_note"] = (
+            wiring.get("note") or FEATURE_SNAPSHOT_HONESTY_NOTE
+        )
 
 
 __all__ = [

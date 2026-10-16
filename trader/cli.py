@@ -301,6 +301,387 @@ def _v1l_shadow_phase(
             )
 
 
+def _v1s_pit_saturated_provider(candidate, at):
+    """#427 V1S: lazy per-candidate saturated PIT snapshot wiring.
+
+    Reuses the #427-hardened entity resolver (manual overrides +
+    token-fuzzy tiers) for fixture resolution, then builds the
+    saturated block strictly as-of kickoff-24h with the fail-closed
+    leakage scan. Every failure mode converts to the wiring envelope
+    (``build_failed:<reason>``) — a snapshot/leak problem NEVER blocks
+    the research delegation itself (same contract as the #126 thin
+    snapshot wiring).
+    """
+
+    def _provider():
+        import hashlib
+
+        from trader.football.pit_saturated import (
+            PIT_SATURATED_INPUT_REF_TYPE,
+            PitLeakageViolation,
+            build_pit_saturated_snapshot,
+            canonical_snapshot_json,
+        )
+        from trader.football.research_wiring import (
+            resolve_fixture_for_candidate,
+        )
+        from trader.football.warehouse import FootballWarehouse
+        from trader.satdata import V1S_SATURATION_NOTE
+
+        def _failed(reason: str) -> dict[str, Any]:
+            return {
+                "status": f"build_failed:{reason}",
+                "regime": "B",
+                "input_ref": None,
+                "feature_snapshot": None,
+                "note": V1S_SATURATION_NOTE,
+            }
+
+        warehouse = FootballWarehouse.open()
+        try:
+            try:
+                fixture_id = resolve_fixture_for_candidate(
+                    warehouse, candidate
+                )
+            except LookupError:
+                return _failed("fixture_unresolved")
+            except ValueError:
+                return _failed("fixture_ambiguous")
+            row = warehouse.get_fixture(fixture_id)
+            if row is None:
+                return _failed("unknown_fixture")
+            try:
+                payload = build_pit_saturated_snapshot(
+                    warehouse.conn,
+                    fixture_id=fixture_id,
+                    competition_id=row["competition_id"],
+                    season=row["season"],
+                    kickoff=row["kickoff_at"],
+                    home_team_id=row["home_team_id"],
+                    away_team_id=row["away_team_id"],
+                )
+            except PitLeakageViolation:
+                # ⛔ fail-closed: a leaky block NEVER reaches the prompt
+                return _failed("leak_scan")
+            digest = hashlib.sha256(
+                canonical_snapshot_json(payload).encode("utf-8")
+            ).hexdigest()
+            return {
+                "status": "ok",
+                "regime": "B",
+                "input_ref": {
+                    "type": PIT_SATURATED_INPUT_REF_TYPE,
+                    "fixture_id": fixture_id,
+                    "as_of": payload["as_of"],
+                    "payload_hash": f"sha256:{digest}",
+                },
+                "feature_snapshot": payload,
+                "note": V1S_SATURATION_NOTE,
+            }
+        except Exception:  # noqa: BLE001 — fail-closed, never block
+            return _failed("provider_error")
+        finally:
+            warehouse.close()
+
+    return _provider
+
+
+def _v1s_now_iso() -> str:
+    return datetime.now(tz=UTC).isoformat()
+
+
+class _V1sDryRunSpawn:
+    """#427 V1S dry-run spawn: deterministic, consumes NO model quota.
+
+    Writes a schema-valid v2 research artifact (uniform 1/3 x 1/3 x
+    1/3 — deliberately uninformative, the dry run exercises the
+    PLUMBING, not forecasting) so the whole validate→promote→sample
+    lifecycle runs end-to-end without any provider call.
+    """
+
+    def __init__(self, market_id: str | None = None):
+        self.market_id = market_id
+        self.calls: list[dict] = []
+
+    def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+        envelope = json.loads(
+            Path(message_path).read_text(encoding="utf-8").split("\n", 1)[1]
+        )
+        self.calls.append({"task_id": task_id, "envelope": envelope})
+        out = Path(envelope["output_path"])
+        out.parent.mkdir(parents=True, exist_ok=True)
+        market = self.market_id or envelope["candidate"]["market_id"]
+        out.write_text(
+            json.dumps(
+                {
+                    "market_id": market,
+                    "researched_at": _v1s_now_iso(),
+                    "forecast_probabilities": {
+                        "home": "0.3333",
+                        "draw": "0.3334",
+                        "away": "0.3333",
+                    },
+                    "confidence": "low",
+                    "evidence": [
+                        {
+                            "claim": "dry-run plumbing validation",
+                            "source_url": "https://example.com/dry-run",
+                            "source_name": "v1s-dry-run",
+                            "published_at": envelope["created_at"],
+                        }
+                    ],
+                    "veto_reasons": [],
+                    "limitations": [
+                        "v1s dry-run: deterministic stub, no model quota consumed"
+                    ],
+                    "contrary_case": "dry-run plumbing validation only",
+                    "summary": "v1s dry-run",
+                }
+            ),
+            encoding="utf-8",
+        )
+        from types import SimpleNamespace
+
+        from trader.delegation import FallbackLayer
+
+        return SimpleNamespace(
+            returncode=0,
+            effective_model="kimi/kimi-for-coding",
+            fallback_used=False,
+            fallback_layer=FallbackLayer.NONE,
+            fallback_reason=None,
+            raw_trace={"dry_run": True},
+        )
+
+
+def _v1s_shadow_phase(
+    *,
+    enabled: bool,
+    delegate: Callable[..., Any],
+    model_ref: str | None,
+    run_id: str,
+    workflow_id: str,
+    ordered_keys: list[str],
+    by_key: dict[str, Any],
+    live_research_dir,
+    shadow_research_dir,
+    runs_dir,
+    time_budget_seconds: float | None,
+    now,
+    budget_probe: Callable[[], float | None],
+    promote_lock,
+    wall_remaining: Callable[[], float | None],
+    budget_allows: Callable[[float | None], bool],
+    budget_guard: dict[str, Any],
+    results_out: list[dict[str, Any]],
+    dry_run: bool = False,
+) -> None:
+    """#427 V1S: dedicated SHADOW dispatch phase (prediction-only).
+
+    Same isolation rules as the #420 V1L phase: strictly AFTER the
+    whole live batch settles, sequential, independently
+    budget-guarded, exception-isolated — the live v1.1.1 loop and the
+    V1L frozen-research sharing are never touched.
+
+    Quota gate (user ruling 2026-10-16, three states):
+
+    - kimi primary (``kimi/kimi-for-coding``);
+    - kimi 403/quota → the day's remaining V1S spawns are pinned to
+      the repo GLM fallback ref (full degradation, spawn-level
+      ``model_override`` — no ping-pong);
+    - GLM also unavailable → the day closes as NO_RUN (daily ledger
+      marker, NON-FAULT — ``budget_guard["v1s_no_run"]`` records the
+      close; nothing raises into the live path).
+
+    ``dry_run=True`` swaps the physical spawn for the deterministic
+    stub (:class:`_V1sDryRunSpawn`) — zero model quota, full
+    validate→promote→sample plumbing.
+    """
+    if not enabled:
+        return
+    import json as _json
+
+    from trader.delegation import GLM_FALLBACK_MODEL_REF
+    from trader.k3_dispatch import spawn_specialist
+    from trader.satdata import (
+        QUOTA_GLM,
+        QUOTA_NO_RUN,
+        V1S_ARM_ID,
+        append_v1s_sample,
+        classify_delegation,
+        load_quota_state,
+        quota_state_path,
+        save_quota_state,
+        v1s_sample_record,
+    )
+
+    state_path = quota_state_path(runs_dir, now)
+    quota_state = load_quota_state(state_path)
+    if quota_state["state"] == QUOTA_NO_RUN:
+        budget_guard["v1s_no_run"] = {
+            "reason": "daily_quota_state_no_run",
+            "state_path": str(state_path),
+        }
+        return
+
+    def _spawn(*, task_id, message_path, timeout_seconds, **kwargs):
+        if dry_run:
+            return _V1sDryRunSpawn()(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kwargs,
+            )
+        model_override = kwargs.get("model_override")
+        if quota_state["state"] == QUOTA_GLM and model_override is None:
+            kwargs = dict(kwargs)
+            kwargs["model_override"] = GLM_FALLBACK_MODEL_REF
+        return spawn_specialist(
+            task_id=task_id,
+            message_path=message_path,
+            timeout_seconds=timeout_seconds,
+            **kwargs,
+        )
+
+    samples_path = Path(str(runs_dir)) / run_id / "v1s-samples.jsonl"
+
+    def _record_transition(transition: str, evidence: dict) -> None:
+        quota_state["state"] = transition
+        quota_state.setdefault("evidence", []).append(evidence)
+        save_quota_state(state_path, quota_state, now=now)
+
+    for key in ordered_keys:
+        candidate = by_key.get(key)
+        if candidate is None:
+            continue
+        remaining = wall_remaining()
+        if not budget_allows(remaining):
+            stop = budget_guard.setdefault("v1s_shadow_stop", {})
+            stop["stopped_reason"] = (
+                "budget_unavailable_fail_closed"
+                if remaining is None
+                else "remaining_below_threshold"
+            )
+            stop["stopped_at_candidate"] = key
+            stop["remaining_seconds_at_stop"] = remaining
+            break
+        try:
+            shadow_record = delegate(
+                model_ref=model_ref,
+                run_id=run_id,
+                workflow_id=workflow_id,
+                candidate=candidate,
+                research_dir=shadow_research_dir,
+                runs_dir=runs_dir,
+                time_budget_seconds=time_budget_seconds,
+                now=now,
+                marker=None,
+                budget_probe=budget_probe,
+                promote_lock=promote_lock,
+                research_contract="v2",
+                spawn=_spawn,
+                feature_snapshot_provider=_v1s_pit_saturated_provider(
+                    candidate, now
+                ),
+                experiment_arm=V1S_ARM_ID,
+            )
+        except Exception as exc:  # noqa: BLE001
+            budget_guard.setdefault("v1s_shadow_errors", []).append(
+                {
+                    "candidate_key": key,
+                    "stage": "shadow_delegate",
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
+            )
+            continue
+        results_out.append(
+            {
+                "candidate_key": key,
+                "task_id": shadow_record.task_id,
+                "status": shadow_record.status.value,
+                "saturation_status": shadow_record.feature_snapshot_status,
+            }
+        )
+        # quota gate transition (kimi → glm → no_run), fail-closed
+        transition = classify_delegation(shadow_record)
+        if transition is not None and transition != quota_state["state"]:
+            _record_transition(
+                transition,
+                {
+                    "candidate_key": key,
+                    "task_id": shadow_record.task_id,
+                    "status": shadow_record.status.value,
+                    "effective_model": shadow_record.effective_model,
+                    "fallback_layer": (
+                        shadow_record.fallback_layer.value
+                        if shadow_record.fallback_layer is not None
+                        else None
+                    ),
+                },
+            )
+            if transition == QUOTA_NO_RUN:
+                budget_guard["v1s_no_run"] = {
+                    "reason": "producer_chain_unavailable",
+                    "stopped_at_candidate": key,
+                    "state_path": str(state_path),
+                }
+                break
+        # forecast-ledger-caliber sample (p_raw from the promoted v2
+        # artifact when the delegation completed valid; fail-open on
+        # any read error — the delegation row is already durable)
+        p_raw = None
+        research_path = (
+            Path(str(shadow_research_dir)) / f"{candidate.candidate_key}.json"
+        )
+        try:
+            if shadow_record.status.value == "completed_valid":
+                payload = _json.loads(
+                    research_path.read_text(encoding="utf-8")
+                )
+                raw = payload.get("forecast_probabilities")
+                if isinstance(raw, dict):
+                    p_raw = {
+                        str(k): str(v) for k, v in raw.items()
+                    }
+        except (OSError, ValueError):
+            p_raw = None
+        try:
+            append_v1s_sample(
+                samples_path,
+                v1s_sample_record(
+                    run_id=run_id,
+                    candidate_key=key,
+                    market_id=getattr(candidate, "market_id", None),
+                    decision_ts=(
+                        shadow_record.finished_at or shadow_record.started_at
+                    ),
+                    kickoff_utc=candidate.kickoff_utc.isoformat(),
+                    task_id=shadow_record.task_id,
+                    status=shadow_record.status.value,
+                    effective_model=shadow_record.effective_model,
+                    requested_model=shadow_record.requested_model,
+                    fallback_used=bool(shadow_record.fallback_used),
+                    fallback_layer=(
+                        shadow_record.fallback_layer.value
+                        if shadow_record.fallback_layer is not None
+                        else None
+                    ),
+                    saturation_status=shadow_record.feature_snapshot_status,
+                    p_raw=p_raw,
+                    research_path=str(research_path),
+                    quota_state=quota_state["state"],
+                ),
+            )
+        except Exception as exc:  # noqa: BLE001
+            budget_guard.setdefault("v1s_shadow_errors", []).append(
+                {
+                    "candidate_key": key,
+                    "stage": "sample_log",
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
+            )
+
+
 class CodexTraderApp:
     def __init__(
         self,
@@ -1517,7 +1898,6 @@ class CodexTraderApp:
         import threading as _threading
 
         from trader.k3_dispatch import (
-            T24_DELEGATION_PHASE,
             T24_MARKER_DRAIN_TIMEOUT_SECONDS,
             T24InflightRegistry,
             concurrency_adjusted_remaining,
@@ -1641,6 +2021,7 @@ class CodexTraderApp:
 
         records_by_key: dict[str, object] = {}
         v1l_shadow_results: list[dict[str, Any]] = []
+        v1s_shadow_results: list[dict[str, Any]] = []
         worker_error: BaseException | None = None
 
         # Issue #287: config-driven metadata model ref (envelope
@@ -1854,6 +2235,38 @@ class CodexTraderApp:
                 lesson_id_whitelist=tuple(v1l_cfg.lesson_whitelist),
             )
 
+        # #427 V1S: saturated-PIT shadow arm — post-live, post-V1L,
+        # same isolation contract (sequential, budget-guarded,
+        # exception-isolated; prediction-only). The live loop and the
+        # V1L frozen-research sharing above are untouched.
+        v1s_cfg = getattr(self.config, "v1s_shadow", None)
+        if v1s_cfg is not None and v1s_cfg.enabled:
+            _v1s_shadow_phase(
+                enabled=True,
+                delegate=delegate_t24_candidate,
+                model_ref=k3_metadata_model_ref,
+                run_id=run_id,
+                workflow_id=wf,
+                ordered_keys=[
+                    k for k in batch_keys if k in records_by_key
+                ],
+                by_key=by_key,
+                live_research_dir=research_dir,
+                shadow_research_dir=(
+                    Path(research_dir).parent
+                    / f"{Path(research_dir).name}-v1s-shadow"
+                ),
+                runs_dir=self.runs_dir,
+                time_budget_seconds=budget_seconds,
+                now=now,
+                budget_probe=_budget_probe,
+                promote_lock=promote_lock,
+                wall_remaining=_wall_remaining,
+                budget_allows=budget_allows_new_delegation,
+                budget_guard=budget_guard,
+                results_out=v1s_shadow_results,
+            )
+
         def _result_row(key: str, record) -> dict[str, Any]:
             return {
                 "candidate_key": key,
@@ -1938,6 +2351,16 @@ class CodexTraderApp:
                     )
                 ),
                 "delegations": v1l_shadow_results,
+            },
+            "v1s_shadow": {
+                "enabled": bool(
+                    getattr(
+                        getattr(self.config, "v1s_shadow", None),
+                        "enabled",
+                        False,
+                    )
+                ),
+                "delegations": v1s_shadow_results,
             },
             "remote_writes_allowed": False,
         }
