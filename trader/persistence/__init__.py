@@ -131,7 +131,19 @@ routing. It owns a completely isolated V3-only SQLite store:
   the frozen ``SIDECAR_UNIFIED_EVENT_PROOF_BUDGET`` and
   ``SIDECAR_UNIFIED_TOTAL_CHILD_EVENT_BUDGET`` read ceilings, and their
   own typed rejection/corruption/read-unavailable error trio — from
-  the read-only unified scene repository module;
+  the read-only unified scene repository module, as is the
+  V3-04V3d4b1 read-only child-input content filesystem seam — the
+  typed fixed-secret-safe ``SidecarChildInputContentReadRejection``
+  of the module-private bounded no-follow verification of one fixed
+  derived content store path under an explicitly selected isolated
+  ordinary root. The seam function itself
+  (``_read_verified_sidecar_child_input_content``) is deliberately
+  not a package export: direct low-level bytes/hash/path arguments
+  are never presented as source authority, and only the source-derived
+  application resolver of the same slice is a public entry (the seam
+  creates, writes, publishes, and registers nothing, and its success
+  is only an instant verified observation, never a durable
+  publication);
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -238,6 +250,9 @@ from trader.persistence.sidecar_child_chain_read import (
     SIDECAR_CHILD_EVENT_PROOF_BUDGET,
     SidecarChildChainDurableChildScene,
     SidecarChildChainDurableScene,
+)
+from trader.persistence.sidecar_child_input_content_read import (
+    SidecarChildInputContentReadRejection,
 )
 from trader.persistence.sidecar_parent_sequence4_read import (
     SIDECAR_PARENT_EVENT_PROOF_BUDGET,
@@ -378,6 +393,7 @@ __all__ = [
     "SidecarChildChainReadCorruption",
     "SidecarChildChainReadRejection",
     "SidecarChildChainReadUnavailable",
+    "SidecarChildInputContentReadRejection",
     "SIDECAR_CHILD_EVENT_PROOF_BUDGET",
     "SIDECAR_PARENT_EVENT_PROOF_BUDGET",
     "SIDECAR_UNIFIED_EVENT_PROOF_BUDGET",

@@ -518,6 +518,32 @@ composition never calls the d3c1, d3c2, or d3c3 public readers in
 sequence, joins no separately committed results into an alleged
 single snapshot, creates no binding or job row, exposes no write API,
 and performs no provider, Agent, clock, or network call.
+
+It also exposes the additive V3-04V3d4b1 canonical child-input
+content namespace and strict read-only resolver composition in
+``trader.application.sidecar_child_input_content``: the frozen
+version-1 reference grammar
+``v3://child-inputs/sha256:<64 lowercase ascii hex>`` with its
+internally derived fixed store path
+``child-inputs/sha256/<first-two-hex>/<full-64-hex>.json``, the typed
+fixed-secret-safe ``SidecarChildInputContentRejection``, the
+immutable value-free-repr ``SidecarChildInputContent`` value, the one
+pure ``derive_sidecar_child_input_content(completion, unit_ordinal)``
+derivation that revalidates exactly one genuine committed c4c2
+completion, reprojects the complete c4d1 spec set, selects exactly
+one unit by its exact integer ordinal, and encodes exactly that
+unit's d3b child input bytes, and the one composed
+``resolve_sidecar_child_input_content(root, completion,
+unit_ordinal, ref)`` read entry that derives everything from the
+genuine source, proves the supplied reference is exactly the derived
+canonical one, and delegates every filesystem fact to the narrow
+read-only
+``trader.persistence.sidecar_child_input_content_read`` seam. A
+successful read is only an instant observation that the exact
+canonical bytes were present and verified at that moment: never a
+durable publication, commitment, registration, or authorization, and
+the boundary publishes, writes, creates, repairs, or registers
+nothing.
 """
 
 from trader.application.product_control_read import (
@@ -590,6 +616,16 @@ from trader.application.sidecar_child_chain_proof import (
     SidecarChildChainProofPort,
     SidecarChildChainSourceProof,
     prove_sidecar_child_job_chains,
+)
+from trader.application.sidecar_child_input_content import (
+    SIDECAR_CHILD_INPUT_CONTENT_NAMESPACE_VERSION,
+    SIDECAR_CHILD_INPUT_REF_PREFIX,
+    SIDECAR_CHILD_INPUT_REF_SCHEMA,
+    SIDECAR_CHILD_INPUT_STORE_SUBTREE,
+    SidecarChildInputContent,
+    SidecarChildInputContentRejection,
+    derive_sidecar_child_input_content,
+    resolve_sidecar_child_input_content,
 )
 from trader.application.sidecar_child_job_spec import (
     SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
@@ -935,6 +971,10 @@ __all__ = [
     "SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION",
     "SIDECAR_CHILD_BINDING_SCHEMA_VERSION",
     "SIDECAR_CHILD_BINDING_SOURCE_PAYLOAD_SCHEMA",
+    "SIDECAR_CHILD_INPUT_CONTENT_NAMESPACE_VERSION",
+    "SIDECAR_CHILD_INPUT_REF_PREFIX",
+    "SIDECAR_CHILD_INPUT_REF_SCHEMA",
+    "SIDECAR_CHILD_INPUT_STORE_SUBTREE",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "AssembleSidecarPrepareManifestRequest",
@@ -1087,6 +1127,8 @@ __all__ = [
     "SidecarChildBindingEvidenceRejection",
     "SidecarChildBindingEvidenceStructure",
     "SidecarChildBindingRowStructure",
+    "SidecarChildInputContent",
+    "SidecarChildInputContentRejection",
     "SidecarChildBindingStructuralReadPort",
     "SidecarChildChainObservation",
     "SidecarChildChainProofPort",
@@ -1109,6 +1151,8 @@ __all__ = [
     "encode_sidecar_child_binding_source_payload",
     "encode_sidecar_child_input_payload",
     "encode_sidecar_child_job_snapshot",
+    "derive_sidecar_child_input_content",
+    "resolve_sidecar_child_input_content",
     "validate_sidecar_child_binding_evidence_rows",
     "read_sidecar_child_binding_structural_evidence",
     "prove_sidecar_parent_sequence4_source",
