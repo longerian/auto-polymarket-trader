@@ -1,0 +1,1110 @@
+[
+ {
+  "match": "Denmark vs Portugal",
+  "date": "2026-10-01",
+  "entry": {
+   "home": 0.265,
+   "draw": 0.255,
+   "away": 0.475
+  },
+  "close": {
+   "draw": {
+    "close": 0.255,
+    "t": 1790877619,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.245,
+    "t": 1790877620,
+    "n_pts": 167
+   },
+   "away": {
+    "close": 0.485,
+    "t": 1790877620,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Republic of Ireland vs Austria",
+  "date": "2026-10-01",
+  "entry": {
+   "home": 0.265,
+   "draw": 0.295,
+   "away": 0.445
+  },
+  "close": {
+   "draw": {
+    "close": 0.305,
+    "t": 1790877617,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.265,
+    "t": 1790877627,
+    "n_pts": 167
+   },
+   "away": {
+    "close": 0.435,
+    "t": 1790877617,
+    "n_pts": 168
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "France vs Italy",
+  "date": "2026-10-01",
+  "entry": {
+   "home": 0.695,
+   "draw": 0.185,
+   "away": 0.135
+  },
+  "close": {
+   "draw": {
+    "close": 0.195,
+    "t": 1790964044,
+    "n_pts": 167
+   },
+   "home": {
+    "close": 0.675,
+    "t": 1790964036,
+    "n_pts": 168
+   },
+   "away": {
+    "close": 0.135,
+    "t": 1790964038,
+    "n_pts": 168
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Wales vs Norway",
+  "date": "2026-10-01",
+  "entry": {
+   "home": 0.135,
+   "draw": 0.195,
+   "away": 0.675
+  },
+  "close": {
+   "draw": {
+    "close": 0.195,
+    "t": 1790877616,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.125,
+    "t": 1790877617,
+    "n_pts": 168
+   },
+   "away": {
+    "close": 0.685,
+    "t": 1790877624,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Germany vs Serbia",
+  "date": "2026-10-01",
+  "entry": {
+   "home": 0.805,
+   "draw": 0.135,
+   "away": 0.065
+  },
+  "close": {
+   "draw": {
+    "close": 0.125,
+    "t": 1790877622,
+    "n_pts": 167
+   },
+   "home": {
+    "close": 0.815,
+    "t": 1790877622,
+    "n_pts": 167
+   },
+   "away": {
+    "close": 0.055,
+    "t": 1790877626,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Israel vs Kosovo",
+  "date": "2026-10-01",
+  "entry": {
+   "home": 0.315,
+   "draw": 0.285,
+   "away": 0.395
+  },
+  "close": {
+   "draw": {
+    "close": 0.295,
+    "t": 1790877628,
+    "n_pts": 167
+   },
+   "home": {
+    "close": 0.345,
+    "t": 1790877626,
+    "n_pts": 167
+   },
+   "away": {
+    "close": 0.365,
+    "t": 1790877623,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Hungary vs Georgia",
+  "date": "2026-10-01",
+  "entry": {
+   "home": 0.465,
+   "draw": 0.285,
+   "away": 0.255
+  },
+  "close": {
+   "draw": {
+    "close": 0.295,
+    "t": 1790964043,
+    "n_pts": 167
+   },
+   "home": {
+    "close": 0.415,
+    "t": 1790964045,
+    "n_pts": 167
+   },
+   "away": {
+    "close": 0.285,
+    "t": 1790964039,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Ukraine vs Northern Ireland",
+  "date": "2026-10-01",
+  "entry": {
+   "home": 0.505,
+   "draw": 0.285,
+   "away": 0.215
+  },
+  "close": {
+   "draw": {
+    "close": 0.305,
+    "t": 1790964039,
+    "n_pts": 167
+   },
+   "home": {
+    "close": 0.475,
+    "t": 1790964041,
+    "n_pts": 167
+   },
+   "away": {
+    "close": 0.225,
+    "t": 1790964039,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Wales vs Denmark",
+  "date": "2026-10-03",
+  "entry": {
+   "home": 0.23,
+   "draw": 0.21,
+   "away": 0.55
+  },
+  "close": {
+   "draw": {
+    "close": 0.265,
+    "t": 1791136820,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.245,
+    "t": 1791136822,
+    "n_pts": 167
+   },
+   "away": {
+    "close": 0.485,
+    "t": 1791136821,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "USA vs Mexico",
+  "date": "2026-10-03",
+  "entry": {
+   "home": 0.4,
+   "draw": null,
+   "away": 0.35
+  },
+  "close": null,
+  "err": "no_event"
+ },
+ {
+  "match": "England vs Czechia",
+  "date": "2026-10-05",
+  "entry": {
+   "home": 0.88,
+   "draw": 0.1,
+   "away": 0.034
+  },
+  "close": {
+   "draw": {
+    "close": 0.085,
+    "t": 1791309622,
+    "n_pts": 169
+   },
+   "home": {
+    "close": 0.885,
+    "t": 1791309621,
+    "n_pts": 169
+   },
+   "away": {
+    "close": 0.0355,
+    "t": 1791309622,
+    "n_pts": 169
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Croatia vs Spain",
+  "date": "2026-10-05",
+  "entry": {
+   "home": 0.08,
+   "draw": 0.15,
+   "away": 0.79
+  },
+  "close": {
+   "draw": {
+    "close": 0.135,
+    "t": 1791309623,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.085,
+    "t": 1791309629,
+    "n_pts": 168
+   },
+   "away": {
+    "close": 0.785,
+    "t": 1791309624,
+    "n_pts": 168
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Moldova vs Slovakia",
+  "date": "2026-10-05",
+  "entry": {
+   "home": null,
+   "draw": null,
+   "away": null
+  },
+  "close": {
+   "draw": {
+    "close": 0.205,
+    "t": 1791309629,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.105,
+    "t": 1791309624,
+    "n_pts": 168
+   },
+   "away": {
+    "close": 0.695,
+    "t": 1791309625,
+    "n_pts": 168
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Kazakhstan vs Faroe Islands",
+  "date": "2026-10-05",
+  "entry": {
+   "home": null,
+   "draw": null,
+   "away": null
+  },
+  "close": {
+   "draw": {
+    "close": 0.325,
+    "t": 1791291623,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.355,
+    "t": 1791291620,
+    "n_pts": 169
+   },
+   "away": {
+    "close": 0.325,
+    "t": 1791291626,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Chicago Fire vs Vancouver Whitecaps",
+  "date": "2026-10-06",
+  "entry": {
+   "home": 0.35,
+   "draw": 0.24,
+   "away": 0.41
+  },
+  "close": {
+   "draw": {
+    "close": 0.245,
+    "t": 1791331229,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.325,
+    "t": 1791331227,
+    "n_pts": 168
+   },
+   "away": {
+    "close": 0.435,
+    "t": 1791331231,
+    "n_pts": 168
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Santos vs Flamengo",
+  "date": "2026-10-07",
+  "entry": {
+   "home": 0.235,
+   "draw": 0.255,
+   "away": 0.52
+  },
+  "close": {
+   "draw": {
+    "close": 0.245,
+    "t": 1791496821,
+    "n_pts": 169
+   },
+   "home": {
+    "close": 0.215,
+    "t": 1791496827,
+    "n_pts": 168
+   },
+   "away": {
+    "close": 0.545,
+    "t": 1791496823,
+    "n_pts": 169
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Athletico Paranaense vs Atletico Mineiro",
+  "date": "2026-10-07",
+  "entry": {
+   "home": null,
+   "draw": null,
+   "away": null
+  },
+  "close": null,
+  "err": "no_event"
+ },
+ {
+  "match": "Dortmund vs Werder Bremen",
+  "date": "2026-10-08",
+  "entry": {
+   "home": 0.725,
+   "draw": 0.165,
+   "away": 0.105
+  },
+  "close": {
+   "draw": {
+    "close": 0.175,
+    "t": 1791568850,
+    "n_pts": 169
+   },
+   "home": {
+    "close": 0.715,
+    "t": 1791568830,
+    "n_pts": 169
+   },
+   "away": {
+    "close": 0.115,
+    "t": 1791568854,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Lens vs Lyon",
+  "date": "2026-10-08",
+  "entry": {
+   "home": 0.395,
+   "draw": 0.255,
+   "away": 0.355
+  },
+  "close": {
+   "draw": {
+    "close": 0.265,
+    "t": 1791568844,
+    "n_pts": 169
+   },
+   "home": {
+    "close": 0.365,
+    "t": 1791568832,
+    "n_pts": 169
+   },
+   "away": {
+    "close": 0.365,
+    "t": 1791568843,
+    "n_pts": 169
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Liverpool vs Manchester City",
+  "date": "2026-10-10",
+  "entry": {
+   "home_liv": 0.33,
+   "draw": 0.25,
+   "away_mci": 0.42
+  },
+  "close": {
+   "draw": {
+    "close": 0.255,
+    "t": 1791730827,
+    "n_pts": 169
+   },
+   "home": {
+    "close": 0.275,
+    "t": 1791730831,
+    "n_pts": 157
+   },
+   "away": {
+    "close": 0.455,
+    "t": 1791730819,
+    "n_pts": 169
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Cagliari vs Juventus",
+  "date": "2026-10-11",
+  "entry": {
+   "home": null,
+   "draw": null,
+   "away": null,
+   "note": "Polymarket页面被区域墙挡住无法读价；博彩隐含Cagliari≈0.16,Juve≈0.63"
+  },
+  "close": {
+   "draw": {
+    "close": 0.245,
+    "t": 1791741623,
+    "n_pts": 169
+   },
+   "home": {
+    "close": 0.135,
+    "t": 1791741620,
+    "n_pts": 169
+   },
+   "away": {
+    "close": 0.615,
+    "t": 1791741629,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Coventry vs Newcastle",
+  "date": "2026-10-11",
+  "entry": {
+   "home": null,
+   "note": "Polymarket无法读价;博彩隐含Coventry≈0.29"
+  },
+  "close": {
+   "draw": {
+    "close": 0.265,
+    "t": 1791824427,
+    "n_pts": 166
+   },
+   "home": {
+    "close": 0.275,
+    "t": 1791824424,
+    "n_pts": 169
+   },
+   "away": {
+    "close": 0.455,
+    "t": 1791824425,
+    "n_pts": 169
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Hull City vs Everton",
+  "date": "2026-10-11",
+  "entry": {
+   "home": 0.79,
+   "away": 0.22
+  },
+  "close": {
+   "draw": {
+    "close": 0.285,
+    "t": 1791716435,
+    "n_pts": 169
+   },
+   "home": {
+    "close": 0.255,
+    "t": 1791716438,
+    "n_pts": 169
+   },
+   "away": {
+    "close": 0.465,
+    "t": 1791716441,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Liverpool vs Manchester City",
+  "date": "2026-10-11",
+  "entry": {
+   "home": null,
+   "draw": null,
+   "away": null
+  },
+  "close": {
+   "draw": {
+    "close": 0.255,
+    "t": 1791730827,
+    "n_pts": 169
+   },
+   "home": {
+    "close": 0.275,
+    "t": 1791730831,
+    "n_pts": 157
+   },
+   "away": {
+    "close": 0.455,
+    "t": 1791730819,
+    "n_pts": 169
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "LASK Linz vs Liverpool",
+  "date": "2026-10-13",
+  "entry": {
+   "lask": 0.09,
+   "draw": 0.15,
+   "liverpool": 0.77
+  },
+  "close": {
+   "draw": {
+    "close": 0.175,
+    "t": 1791990028,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.115,
+    "t": 1791990031,
+    "n_pts": 168
+   },
+   "away": {
+    "close": 0.705,
+    "t": 1791990035,
+    "n_pts": 164
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Bodo/Glimt vs Borussia Dortmund",
+  "date": "2026-10-13",
+  "entry": {
+   "bodo": null,
+   "draw": null,
+   "dortmund": null
+  },
+  "close": null,
+  "err": "no_event"
+ },
+ {
+  "match": "Feyenoord vs Como",
+  "date": "2026-10-13",
+  "entry": {
+   "feyenoord": null,
+   "draw": null,
+   "como": null
+  },
+  "close": null,
+  "err": "no_event"
+ },
+ {
+  "match": "Real Betis vs Porto",
+  "date": "2026-10-13",
+  "entry": {
+   "betis": null,
+   "draw": null,
+   "porto": null
+  },
+  "close": {
+   "draw": {
+    "close": 0.255,
+    "t": 1791997241,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.455,
+    "t": 1791997243,
+    "n_pts": 168
+   },
+   "away": {
+    "close": 0.275,
+    "t": 1791997241,
+    "n_pts": 168
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Shakhtar Donetsk vs AEK Athens",
+  "date": "2026-10-13",
+  "entry": {
+   "shakhtar": null,
+   "draw": null,
+   "aek": null
+  },
+  "close": {
+   "draw": {
+    "close": 0.285,
+    "t": 1791997245,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.365,
+    "t": 1791997244,
+    "n_pts": 168
+   },
+   "away": {
+    "close": 0.355,
+    "t": 1791997245,
+    "n_pts": 168
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "AS Roma vs Real Madrid",
+  "date": "2026-10-13",
+  "entry": {
+   "roma": null,
+   "draw": null,
+   "madrid": null
+  },
+  "close": {
+   "draw": {
+    "close": 0.245,
+    "t": 1791997241,
+    "n_pts": 168
+   },
+   "home": {
+    "close": 0.255,
+    "t": 1791997248,
+    "n_pts": 161
+   },
+   "away": {
+    "close": 0.505,
+    "t": 1791997245,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Salzburg vs AC Milan",
+  "date": "2026-10-14",
+  "entry": {
+   "home": 0.26,
+   "draw": 0.25,
+   "away": 0.5
+  },
+  "close": {
+   "draw": {
+    "close": 0.255,
+    "t": 1792080036,
+    "n_pts": 167
+   },
+   "home": {
+    "close": 0.245,
+    "t": 1792080038,
+    "n_pts": 167
+   },
+   "away": {
+    "close": 0.505,
+    "t": 1792080036,
+    "n_pts": 167
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Torreense vs Sunderland",
+  "date": "2026-10-14",
+  "entry": {
+   "home": 0.12,
+   "draw": 0.19,
+   "away": 0.71
+  },
+  "close": {
+   "draw": {
+    "close": 0.165,
+    "t": 1792080042,
+    "n_pts": 163
+   },
+   "home": {
+    "close": 0.085,
+    "t": 1792080042,
+    "n_pts": 161
+   },
+   "away": {
+    "close": 0.745,
+    "t": 1792080040,
+    "n_pts": 166
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Eintracht Frankfurt vs 1. FC Köln",
+  "date": "2026-10-15",
+  "entry": {
+   "frankfurt": 0.495,
+   "draw": 0.235,
+   "koln": 0.275
+  },
+  "close": null,
+  "err": "no_history"
+ },
+ {
+  "match": "Eintracht Frankfurt vs 1. FC Köln",
+  "date": "2026-10-15",
+  "entry": {
+   "frankfurt": 0.495,
+   "draw": 0.235,
+   "koln": 0.275
+  },
+  "close": null,
+  "err": "no_history"
+ },
+ {
+  "match": "Eintracht Frankfurt vs 1. FC Köln",
+  "date": "2026-10-15",
+  "entry": {
+   "frankfurt": 0.495,
+   "draw": 0.235,
+   "koln": 0.275
+  },
+  "close": null,
+  "err": "no_history"
+ },
+ {
+  "match": "Deportivo La Coruna vs Levante",
+  "date": "2026-10-15",
+  "entry": {
+   "depor": 0.455,
+   "draw": 0.275,
+   "levante": 0.265
+  },
+  "close": {
+   "draw": {
+    "close": 0.275,
+    "t": 1792108848,
+    "n_pts": 144
+   },
+   "home": {
+    "close": 0.465,
+    "t": 1792108829,
+    "n_pts": 147
+   },
+   "away": {
+    "close": 0.265,
+    "t": 1792108845,
+    "n_pts": 145
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Deportivo La Coruna vs Levante",
+  "date": "2026-10-15",
+  "entry": {
+   "depor": 0.455,
+   "draw": 0.275,
+   "levante": 0.265
+  },
+  "close": {
+   "draw": {
+    "close": 0.275,
+    "t": 1792108848,
+    "n_pts": 144
+   },
+   "home": {
+    "close": 0.465,
+    "t": 1792108829,
+    "n_pts": 147
+   },
+   "away": {
+    "close": 0.265,
+    "t": 1792108845,
+    "n_pts": 145
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Deportivo La Coruna vs Levante",
+  "date": "2026-10-15",
+  "entry": {
+   "depor": 0.455,
+   "draw": 0.275,
+   "levante": 0.265
+  },
+  "close": {
+   "draw": {
+    "close": 0.275,
+    "t": 1792108848,
+    "n_pts": 144
+   },
+   "home": {
+    "close": 0.465,
+    "t": 1792108829,
+    "n_pts": 147
+   },
+   "away": {
+    "close": 0.265,
+    "t": 1792108845,
+    "n_pts": 145
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Frosinone vs Sassuolo",
+  "date": "2026-10-15",
+  "entry": {
+   "frosinone": 0.375,
+   "draw": 0.265,
+   "sassuolo": 0.365
+  },
+  "close": {
+   "draw": {
+    "close": 0.255,
+    "t": 1792108829,
+    "n_pts": 147
+   },
+   "home": {
+    "close": 0.375,
+    "t": 1792108849,
+    "n_pts": 144
+   },
+   "away": {
+    "close": 0.365,
+    "t": 1792108850,
+    "n_pts": 143
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Frosinone vs Sassuolo",
+  "date": "2026-10-15",
+  "entry": {
+   "frosinone": 0.375,
+   "draw": 0.265,
+   "sassuolo": 0.365
+  },
+  "close": {
+   "draw": {
+    "close": 0.255,
+    "t": 1792108829,
+    "n_pts": 147
+   },
+   "home": {
+    "close": 0.375,
+    "t": 1792108849,
+    "n_pts": 144
+   },
+   "away": {
+    "close": 0.365,
+    "t": 1792108850,
+    "n_pts": 143
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Frosinone vs Sassuolo",
+  "date": "2026-10-15",
+  "entry": {
+   "frosinone": 0.375,
+   "draw": 0.265,
+   "sassuolo": 0.365
+  },
+  "close": {
+   "draw": {
+    "close": 0.255,
+    "t": 1792108829,
+    "n_pts": 147
+   },
+   "home": {
+    "close": 0.375,
+    "t": 1792108849,
+    "n_pts": 144
+   },
+   "away": {
+    "close": 0.365,
+    "t": 1792108850,
+    "n_pts": 143
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Le Mans vs Toulouse",
+  "date": "2026-10-15",
+  "entry": {
+   "le_mans": 0.315,
+   "draw": 0.275,
+   "toulouse": 0.415
+  },
+  "close": {
+   "draw": {
+    "close": 0.275,
+    "t": 1792108828,
+    "n_pts": 147
+   },
+   "home": {
+    "close": 0.315,
+    "t": 1792108830,
+    "n_pts": 147
+   },
+   "away": {
+    "close": 0.415,
+    "t": 1792108845,
+    "n_pts": 145
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Le Mans vs Toulouse",
+  "date": "2026-10-15",
+  "entry": {
+   "le_mans": 0.315,
+   "draw": 0.275,
+   "toulouse": 0.415
+  },
+  "close": {
+   "draw": {
+    "close": 0.275,
+    "t": 1792108828,
+    "n_pts": 147
+   },
+   "home": {
+    "close": 0.315,
+    "t": 1792108830,
+    "n_pts": 147
+   },
+   "away": {
+    "close": 0.415,
+    "t": 1792108845,
+    "n_pts": 145
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Le Mans vs Toulouse",
+  "date": "2026-10-15",
+  "entry": {
+   "le_mans": 0.315,
+   "draw": 0.275,
+   "toulouse": 0.415
+  },
+  "close": {
+   "draw": {
+    "close": 0.275,
+    "t": 1792108828,
+    "n_pts": 147
+   },
+   "home": {
+    "close": 0.315,
+    "t": 1792108830,
+    "n_pts": 147
+   },
+   "away": {
+    "close": 0.415,
+    "t": 1792108845,
+    "n_pts": 145
+   }
+  },
+  "err": null
+ },
+ {
+  "match": "Burnley vs Wolves",
+  "date": "2026-10-15",
+  "entry": {
+   "burnley": 0.325,
+   "draw": 0.275,
+   "wolves": 0.405
+  },
+  "close": null,
+  "err": "no_event"
+ },
+ {
+  "match": "Burnley vs Wolves",
+  "date": "2026-10-15",
+  "entry": {
+   "burnley": 0.325,
+   "draw": 0.275,
+   "wolves": 0.405
+  },
+  "close": null,
+  "err": "no_event"
+ },
+ {
+  "match": "Burnley vs Wolves",
+  "date": "2026-10-15",
+  "entry": {
+   "burnley": 0.325,
+   "draw": 0.275,
+   "wolves": 0.405
+  },
+  "close": null,
+  "err": "no_event"
+ }
+]
