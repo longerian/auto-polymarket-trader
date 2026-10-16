@@ -10,14 +10,17 @@ canonical reference, and store path — for byte-identical files that
 reached the canonical path through distinct fixture histories: direct
 pre-seeding, an atomic temporary-file rename (over an absent or a stale
 hostile target), and a modeled crash boundary where the content file is
-present but no separate commit record of any spelling exists anywhere.
-Because the observation is identical across those histories and stays
-invariant to any file outside the fixed store path, none of these
+present while this modeled fixture holds no separate publication record
+in its selected content root at the observed crash point. Because the
+observation is identical across those histories and stays invariant to
+an unrelated file beside the store within the same root, none of these
 successes can be named ``published``, ``owned``, ``committed``, or
 ``recovered`` on d4b1 evidence alone: a successful read proves only the
 instantaneous presence of the exact canonical bytes, fixture
 construction proves only test setup, and a modeled crash position
-proves no historical commit fact. A crash before the rename — staged
+proves no historical commit fact — d4b1 evidence cannot classify a
+record held outside the selected root or in any unspecified location,
+nor any historical ownership. A crash before the rename — staged
 exact bytes beside an absent canonical path — rejects exactly like any
 missing file, and that rejection equally proves no publication fact.
 
@@ -251,7 +254,7 @@ def test_direct_pre_seeded_bytes_read_exactly_for_every_unit(tmp_path):
         for spec, content in zip(specs, contents):
             # The success is one instantaneous exact-byte read of the
             # fixture — it is not a publication, ownership, commit, or
-            # recovery fact, and it changes no byte anywhere.
+            # recovery fact, and it changes no byte in the fixture tree.
             _observed_read(root, completion, spec.unit.ordinal, content)
         # The whole store holds exactly the four canonical files —
         # nothing else was created beside them.
@@ -299,13 +302,13 @@ def test_modeled_crash_boundary_reads_the_identical_value(tmp_path):
 
     The staged exact bytes beside an absent canonical path model the
     instant before the rename; the exact bytes at the canonical path
-    with no other file anywhere under the root model the instant after
-    it, with the separately hypothesized commit record still unwritten
-    (its format is deliberately unspecified — none is invented here).
-    The two reads differ only as absence and presence of the same
-    bytes: neither observation carries a historical commit fact, and
-    the success cannot be named ``recovered`` any more than
-    ``committed``.
+    model the instant after it, with this modeled fixture holding no
+    separate publication record in its selected content root at the
+    observed crash point (the record's format and location are
+    deliberately unspecified — none is invented here). The two reads
+    differ only as absence and presence of the same bytes: neither
+    observation carries a historical commit fact, and the success
+    cannot be named ``recovered`` any more than ``committed``.
     """
 
     with c4b1._attempt_scene(tmp_path, "crash.db") as scene:
@@ -333,9 +336,10 @@ def test_modeled_crash_boundary_reads_the_identical_value(tmp_path):
         # rename; this is fixture construction, not recovery.
         os.replace(temp, target)
         # Crash position 2: after the rename, before any commit-record
-        # write. The tree holds exactly the subtree directories and the
-        # one content file — no commit record of any spelling exists —
-        # and the read succeeds with the identical expected bytes.
+        # write. This fixture's selected content root holds exactly the
+        # subtree directories and the one content file — no separate
+        # publication record exists in it — and the read succeeds with
+        # the identical expected bytes.
         after_rename = _tree_snapshot(root)
         assert after_rename == {
             "child-inputs": ("other", b""),
@@ -344,11 +348,12 @@ def test_modeled_crash_boundary_reads_the_identical_value(tmp_path):
             _leaf_entry(content)[0]: _leaf_entry(content)[1],
         }
         resolved = _observed_read(root, completion, 1, content)
-        # The observation is equally invariant to any file outside the
-        # fixed store path: an unrelated crash leftover beside the
-        # store — standing in for whatever any future commit record
-        # might be — changes nothing about the read, so its presence or
-        # absence can never be an input to the observation.
+        # The observation is equally invariant to an unrelated file
+        # beside the store within this same root: the crash leftover
+        # changes nothing about the read, so a file outside the fixed
+        # leaf is not an input to the observation. d4b1 evidence cannot
+        # classify a record held outside the selected root or in any
+        # unspecified location, nor any historical ownership.
         leftover = root / "crash-leftover.tmp"
         leftover.write_bytes(b"unrelated crash leftover bytes")
         with_leftover = _tree_snapshot(root)
@@ -481,7 +486,7 @@ def test_missing_partial_drifted_and_newline_drifted_reject_without_repair(
         assert not target.exists()
         # Present but wrong: every drifted vector fails closed, and the
         # drifted bytes are left exactly as planted — no repair, no
-        # rewrite, no quarantine anywhere.
+        # rewrite, no quarantine anywhere in the fixture tree.
         for vector in drifted:
             target.write_bytes(vector)
             planted = _tree_snapshot(root)
