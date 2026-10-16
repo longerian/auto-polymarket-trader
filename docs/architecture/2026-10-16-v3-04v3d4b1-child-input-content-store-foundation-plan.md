@@ -166,3 +166,26 @@ value-free typed root rejection, with no cause/context. Prefer exact built-in
 root input types or a safe conversion boundary; preserve valid `Path` and
 `str` controls and the lexical-before-IO `data/` refusal. Add reproducing
 tests without touching any real `data/` path. Codex will re-review; no PASS.
+
+## Codex independent re-review R3 — CHANGES REQUIRED
+
+The same-session Claude correction `78d1498` closes both R2 root probes:
+hostile `str` subclasses and embedded NUL paths now yield fresh fixed root
+rejections with no cause or context. The repeated module failure was also
+correctly traced to a test fixture that created the same two-hex shard twice;
+the fixture now permits the existing shard.
+
+One filesystem-error edge still violates this ADR's value-free error
+contract. A missing leaf in a hermetic tmp root returns the fixed public
+`SidecarChildInputContentReadRejection`, but its `__context__` is the original
+`FileNotFoundError` with the exact filesystem filename attached. The low-level
+reader calls `_reject()` from inside `except OSError`; `raise ... from None`
+hides the context in the default traceback but does not remove it from the
+exception object. This is reachable through the composed public resolver
+after genuine-source derivation. Normalize OS failures outside active
+handlers, as R2 did for roots, across the new resolver's absent-subtree,
+open/read/stat and permission paths. Assert fresh fixed value-free exception
+text with both `__cause__` and `__context__` `None` for missing file,
+permission denial and another injected filesystem failure, alongside valid
+controls. Do not echo a filename or raw OS exception in any returned error,
+and retain no-write/no-retry behavior. Codex will re-review; no PASS.
