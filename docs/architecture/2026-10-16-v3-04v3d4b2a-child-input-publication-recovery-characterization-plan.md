@@ -84,6 +84,33 @@ to that same Claude Code session if needed, and alone records review PASS. The
 exact final PR head requires Linux `focused-tests`, `v3-characterization`, and
 `full-suite` green before merge only to `v3`.
 
+## Codex independent implementation review — PASS (local; Linux CI pending)
+
+Codex independently reviewed exact Claude test head `c7aac1f` and records
+**review PASS**. The initial R1 finding was a scope overstatement: root-local
+snapshots do not establish absence of an unspecified record outside the
+selected root. Claude corrected the same session in `c7aac1f`; the final
+wording now limits the modeled crash fixture to its selected content root and
+explicitly states that d4b1 cannot classify external/unspecified records or
+historical ownership. The implementer did not self-approve.
+
+Independent Windows validation on the exact executable test content at
+`c7aac1f`:
+
+- New d4b2a module: **6 passed**.
+- d4b2a plus d4b1/d4a/d3b/c4d1/c4c2 focused set: **395 passed, 1 skipped**.
+- Packaging/scope guards: **139 passed**.
+- V3 characterization: **16 passed, 5,559 deselected**.
+- All V3 files: **5,564 passed, 11 skipped**.
+- Changed-file Ruff check/format, Python compilation, and diff checks: PASS.
+
+An attempt to collect the entire `tests/` directory for marker selection on
+Windows encountered four pre-existing POSIX-only `fcntl` import collection
+errors; running the repository's V3 file selection directly passed. This is
+not a Windows full-suite claim. The exact final PR head still requires Linux
+`focused-tests`, `v3-characterization`, and `full-suite` green before merge to
+`v3`.
+
 Rollback removes only this ADR and its characterization tests. After merge,
 update #143/#181 with the consumed evidence and the remaining d4b2b gate,
 fast-forward the clean primary `v3`, and safely remove only the merged feature
