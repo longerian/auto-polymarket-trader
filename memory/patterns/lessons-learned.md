@@ -1,37 +1,16 @@
 # Lessons Learned — Polymarket Trader
 
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
-> 最近更新：2026-10-15 21:1x 北京时间（21:00 run：canonical 331 市场/195 命中 58.9%；今日欧战 MD 批 8 市场 5 中 3 错（全部中低带 miss）；hindsight drain 3 全部 match_variance（5009117/5009062/5009024）；修复 10/14 checkpoint 漂移（5009006）；pending 11）
+> **每日统计活账本已分离到 `memory/patterns/lesson-stats.md`（issue #425 方案 B）**：最近更新行、累计统计表、分联赛要点、每日结算明细、三门目标差距、钉住小节的每日证据 feed 均在该文件维护，本文件不参与每日统计更新。
 
 ## ⚠️ 数据源重大事件（2026-08-29 记录）
 
 - **live DB（data/trader.db）于 2026-08-28 21:45 被重置**（`data/apol-data-bak/`，含 `data-aside-112` 备份目录）：当前 live 库 strategy_results 仅 1 条（8/28 AC Milan 主胜 ✅）
 - **完整历史保留在** `data/apol-data-bak/data-aside-112/trader.db`（266 条 / 138 中，resolved_at ≤ 2026-08-27T23:09Z）
-- 本文件历史统计（下表"重置前快照"列）来自该备份库的聚合查询；live 列为重置后真实值
+- 历史统计（lesson-stats.md 胜率追踪表"重置前快照"列）来自该备份库的聚合查询；live 列为重置后真实值
 - **待办**：确认重置意图（issue 归档 or 事故）；eval-traces / research-bench 状态目录同批被清空，已从备份恢复 adjudication-state.json
 
-## 📈 胜率追踪（canonical projection）
-
-| 指标 | 重置前快照（apol-data-bak 库） | live DB（canonical projection） |
-|---|---|---|
-| 累计策略结果 | 266 条 | 331 distinct markets（T2 245 / T24 86） |
-| 累计命中 | 138 条 | 195 |
-| 策略级胜率 | 51.9% | 58.9% |
-| 比赛级胜率 | 52.5% | 58.9% |
-| paper_settled | 23 条（-$10.32） | 274 笔（+63.32 USD，executed_cost 1630.39；另排除 8 笔重复结算 -5.04） |
-
-**live canonical 分联赛要点（performance-summary 2026-10-15 canonical live 1.1.1 口径 T2+T24 合并）：**
-- 强势：ucl 53 样本 38 中（71.7%，本批 +9 自 72.7% 回落，仍 >70%）；kor 4/3（小样本）
-- 中游偏强：lal 85 样本 59 中（69.4%）；sea 65 样本 45 中（69.2%）；uel 43 样本 26 中（60.5%，本批 +2 全中）；fl1 57 样本 34 中（59.6%）；bun 50 样本 29 中（58.0%）
-- 中游：—
-- 偏弱：**epl 65 样本 31 中（47.7%）**；mls 34 样本 16 中（47.1%）；mex 19 样本 9 中（47.4%）；bra 28 样本 10 中（35.7%）
-
-**近 3 日时间分布**（resolved_at，UTC）：
-- 2026-10-12~14：见对应日报（10/12 周日批 7/10、10/13 晚批 1/2、10/14 欧冠 MD 批 6/9）
-- 2026-10-15：结算 10/14 欧战 MD 双日批 8 unique 市场 5 中 3 错（LASK-Liverpool/Slovan-Stuttgart/Roma-RealMadrid/Betis-Porto/Villa-Fener ✅；Feyenoord-Como 0.44 ❌、ManCity-PSG 0.49 ❌、Bodø/Glimt-Dortmund 0.44 ❌——3 错全部中低带、全部非 draw miss）
-- 待 resolve：4182985（9/15 遗留，第 30 天）、5158638/5184018 已结算、10/14 新单 13 笔（5187240/5187237/5187252/5187249/5211978/5211972/5211957/5211984/5187231/5187246/5211966/5211975 等）
-
-**目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 58.9%，差距 -11.1pp；**vs 市场热门基准 58.9%，超额 0.0pp**
+📈 胜率追踪 / 分联赛要点 / 每日结算明细 / 三门目标差距：见 `memory/patterns/lesson-stats.md`（每日活账本，不参与 lineage pin）。
 
 ---
 
@@ -51,9 +30,7 @@
 - 0.45 区间的预测可靠性存疑；**观察假设**: 0.50 以下概率可能不适合入场（待更大样本验证）
 - 9/5 批次：Newcastle 0.46 ❌、Fiorentina 0.42 ❌、Fulham 0.44 ❌、Nice 0.46 ❌；9/11 Union Berlin 0.43 ❌；9/12 批次 0.42-0.55 带密集 miss；9/13 反例：Levante-Barcelona 0.84 ✅、Real Sociedad-Atlético 0.45 ✅
 - **9/21 批证据**：中低带密集 miss 再现——Fiorentina-Napoli 0.44 ❌、Nice-Lille 0.44 ❌、Fulham-Man Utd 0.49 ❌、Schalke-Elversberg 0.50 ❌、Frosinone-Como 0.65 ❌、Paderborn-Hoffenheim 0.57 ❌；命中侧 Bournemouth-Liverpool 0.43 ✅、Getafe 0.48 ✅ 说明仍属"中带+对手质量"组合问题而非单纯概率带
-- **2026-10-13 证据**：Coventry-Newcastle pick away 0.46 ❌（低带客胜再 miss）；该观察已作为 hypothesis 依据进入 shadow v1.3.0（minimum_top_gap 0.10→0.12）
-- **2026-10-14 证据**：Sabah-Slavia pick away 0.52 ❌（欧战中低带客胜 miss 再 +1）
-- **2026-10-15 证据（三连）**：Feyenoord-Como pick away 0.44 ❌、ManCity-PSG pick home 0.49 ❌、Bodø/Glimt-Dortmund pick away 0.44 ❌——单批 3 错全部落在 0.44-0.49 中低带（v1.3.0 hypothesis 目标带），且全部非 draw miss
+- **已裁定（2026-10-01）**：该观察作为 hypothesis 依据进入 shadow v1.3.0（minimum_top_gap 0.10→0.12）；此后每日带日期证据一律记入 lesson-stats.md 的 #2 feed（#425 分离），本节不再追加
 
 ### 3. K联赛观察期
 - 熔断已解除（8/26）；canonical 4 样本 3 中（75.0%），小样本，维持 0.45 高门槛观察
@@ -78,7 +55,7 @@
 
 ### 8. 五五开比赛应跳过（观察）
 - **观察假设**: 概率<0.52 且 confidence=low 场景自动 veto（待 shadow 验证）
-- 10/15 ManCity-PSG 0.49 ❌ 为该场景再 +1（欧战豪门对决中带）
+- **已裁定（2026-10-01）**：与 #2 同源进入 v1.3.0 shadow 的 hypothesis 参考；此后每日带日期证据一律记入 lesson-stats.md 的 #8 feed（#425 分离），本节不再追加
 
 ### 9. 执行仍是瓶颈
 - paper 累计 274 笔 +63.32 USD（10/15 canonical 后，本批 +29.12 其中 edge-sized-v2 大单 +18.72）；10/15 批 paper 净 +29.12
@@ -95,7 +72,7 @@
 - 9/5 周六 18 场 7 平局；9/12 周六 16 场再现 7 平局；9/20（周日）16 市场 5 平局；10/10-11 周末批与 10/11 周日档继续 draw 集中
 - **观察假设**: 周末跨联赛大批（≥10 场）场次中，对 draw 概率 ≥0.26 且 top <0.56 的场次考虑跳过或降级（待 shadow 验证；与教训 #2/#8 同源）
 - 与 #2 一并作为 v1.3.0 shadow 的 hypothesis 参考
-- 10/15 反向注记：本批 3 错全部非 draw miss（欧战 MD 周中批），draw 集中风险主要在周末联赛批
+- **已裁定（2026-10-01）**：draw 集中风险定性为周末联赛批现象；此后每日带日期证据/反向注记一律记入 lesson-stats.md 的 #12 feed（#425 分离），本节不再追加
 
 ### 13. Hindsight 归因积累画像（2026-09-11 汇总；2026-10-15 更新）
 - 已完成 55 场错误市场归因：**research_gap 5 场**（9/12 Villa-Forest、9/20 Nice-Lille、9/20 Depor-Betis、9/20 Atlético-Real、9/20 Paderborn-Hoffenheim）——其余绝大多数为 execution_of_known_risk 与 match_variance
