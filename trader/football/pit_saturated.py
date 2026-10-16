@@ -24,9 +24,10 @@ duplication):
 underlying match must be fully finished AND reported strictly before
 ``as_of`` (kickoff + 2h visibility buffer < as_of). The snapshot must
 not contain the target fixture's own result or any later match.
-:func:`leak_scan_snapshot` re-checks the three violation classes —
+:func:`leak_scan_snapshot` re-checks the four violation classes —
 time out-of-bounds, target-fixture duplication, standings recount
-mismatch — and :func:`build_pit_saturated_snapshot` REFUSES to return
+mismatch, Elo inconsistency vs. the visible-set recompute — and
+:func:`build_pit_saturated_snapshot` REFUSES to return
 a payload on any violation (:class:`PitLeakageViolation`).
 
 Deterministic: same warehouse contents + same fixture ⇒ byte-equal
@@ -71,6 +72,51 @@ PIT_SATURATED_INPUT_REF_TYPE = "football_pit_saturated_v1"
 
 class PitLeakageViolation(Exception):
     """Fail-closed leakage-scan violation (#427, lab law preserved)."""
+
+
+def _elo_walk(
+    matches: list[dict[str, Any]],
+):
+    """Elo timeline generator: yields ``(visible_at, ratings)`` after
+    each match, where ``visible_at = kickoff + VISIBILITY_BUFFER``.
+
+    Lab rating algorithm verbatim (season-start 2/3 regression toward
+    1500, K=20·goal-difference multiplier, home advantage +65); the
+    timeline KEY carries the visibility buffer (#429 review P1-1):
+    a match contributes to ``elo_at(as_of)`` only once fully visible,
+    so a fixture kicking off within the buffer before ``as_of`` —
+    still in play at ``as_of`` — can never leak its live score into
+    the rating. Recomputing :func:`_elo_walk` over the visible set is
+    exactly what the leak-scan Elo consistency guard relies on.
+    """
+    rating: dict[str, float] = {}
+    last_season: dict[str, str] = {}
+    for match in matches:
+        for team in (match["home"], match["away"]):
+            prev = last_season.get(team)
+            if prev is not None and prev != match["season"]:
+                rating[team] = rating.get(team, 1500.0) * 2 / 3 + 1500.0 / 3
+            last_season[team] = match["season"]
+            rating.setdefault(team, 1500.0)
+        home_rating = rating[match["home"]]
+        away_rating = rating[match["away"]]
+        expected_home = 1.0 / (
+            1.0
+            + 10 ** ((away_rating - (home_rating + ELO_HOME_ADVANTAGE)) / 400.0)
+        )
+        if match["result"] == "H":
+            actual_home = 1.0
+        elif match["result"] == "D":
+            actual_home = 0.5
+        else:
+            actual_home = 0.0
+        goal_diff = abs(match["hg"] - match["ag"])
+        k = ELO_K * min(3.0, 1.0 + goal_diff * 0.5)
+        rating[match["home"]] = home_rating + k * (actual_home - expected_home)
+        rating[match["away"]] = away_rating + k * (
+            (1 - actual_home) - (1 - expected_home)
+        )
+        yield match["kickoff"] + VISIBILITY_BUFFER, dict(rating)
 
 
 def _parse_ts(value: str) -> datetime:
@@ -185,42 +231,15 @@ class _MatchIndex:
         self._elo_timeline: list[tuple[datetime, dict[str, float]]] = []
         self._compute_elo()
 
-    # ---- Elo (lab algorithm verbatim) ----
+    # ---- Elo (lab algorithm; timeline keys carry the visibility
+    # buffer — #429 review P1-1: a match only enters Elo once fully
+    # visible at kickoff + VISIBILITY_BUFFER, so an in-play score can
+    # never leak into an as_of rating) ----
     def _compute_elo(self) -> None:
-        rating: dict[str, float] = {}
-        last_season: dict[str, str] = {}
-        for match in self.matches:
-            for team in (match["home"], match["away"]):
-                prev = last_season.get(team)
-                if prev is not None and prev != match["season"]:
-                    rating[team] = rating.get(team, 1500.0) * 2 / 3 + 1500.0 / 3
-                last_season[team] = match["season"]
-                rating.setdefault(team, 1500.0)
-            home_rating = rating[match["home"]]
-            away_rating = rating[match["away"]]
-            expected_home = 1.0 / (
-                1.0
-                + 10
-                ** (
-                    (away_rating - (home_rating + ELO_HOME_ADVANTAGE)) / 400.0
-                )
-            )
-            if match["result"] == "H":
-                actual_home = 1.0
-            elif match["result"] == "D":
-                actual_home = 0.5
-            else:
-                actual_home = 0.0
-            goal_diff = abs(match["hg"] - match["ag"])
-            k = ELO_K * min(3.0, 1.0 + goal_diff * 0.5)
-            rating[match["home"]] = home_rating + k * (actual_home - expected_home)
-            rating[match["away"]] = away_rating + k * (
-                (1 - actual_home) - (1 - expected_home)
-            )
-            self._elo_timeline.append((match["kickoff"], dict(rating)))
+        self._elo_timeline = list(_elo_walk(self.matches))
 
     def elo_at(self, as_of: datetime) -> dict[str, float]:
-        keys = [kickoff for kickoff, _ in self._elo_timeline]
+        keys = [visible_at for visible_at, _ in self._elo_timeline]
         i = bisect.bisect_right(keys, as_of) - 1
         if i < 0:
             return {}
@@ -363,10 +382,15 @@ def leak_scan_snapshot(
        the payload more than the single header reference (its own
        result/row leaked into the data blocks);
     3. standings recount mismatch — a standings-window row's played
-       count differs from the recount over the visible set.
+       count differs from the recount over the visible set;
+    4. Elo inconsistency (#429 review P1-1) — the snapshot's home/
+       away Elo does not equal the rating recomputed over the
+       strictly-visible match set (e.g. an in-play score leaked into
+       the rating through the timeline keys).
     """
     violations: list[str] = []
     as_of = _parse_ts(snapshot["as_of"])
+    visible = index.visible_matches(as_of)
     for side in ("home", "away"):
         for match in snapshot[side]["recent"]:
             if _parse_ts(match["played_at"]) + VISIBILITY_BUFFER >= as_of:
@@ -379,8 +403,7 @@ def leak_scan_snapshot(
             violations.append(
                 f"h2h leak {match['played_at']} not fully visible before as_of"
             )
-    blob = json.dumps(snapshot)
-    if blob.count(fixture_id) > 1:
+    if _count_value(snapshot, fixture_id) > 1:
         violations.append("target fixture id appears more than once")
     target = next(
         (m for m in index.matches if m["fx"] == fixture_id), None
@@ -390,8 +413,7 @@ def leak_scan_snapshot(
             "target fixture already finished before as_of "
             "(kickoff anchor mismatch)"
         )
-    # standings recount guard
-    visible = index.visible_matches(as_of)
+    # standings recount guard (visible recomputed once, above)
     played: dict[str, int] = defaultdict(int)
     for match in visible:
         if (
@@ -407,7 +429,36 @@ def leak_scan_snapshot(
                 f"standings P mismatch for {row['team']}: "
                 f"{row['P']} != {played.get(team_id, 0)}"
             )
+    # Elo consistency guard (#429 review P1-1): the snapshot's Elo
+    # must equal the rating recomputed over the strictly-visible set
+    # (visible matches are filtered by kickoff + VISIBILITY_BUFFER <
+    # as_of, and _elo_walk timeline keys carry the same buffer, so
+    # the last yielded state is exactly elo_at(as_of)).
+    expected_elo: dict[str, float] = {}
+    for _visible_at, ratings in _elo_walk(visible):
+        expected_elo = ratings
+    for side in ("home", "away"):
+        team_id = snapshot[side]["team_id"]
+        want = round(expected_elo.get(team_id, 1500.0), 1)
+        if snapshot[side]["elo"] != want:
+            violations.append(
+                f"elo mismatch for {side} {team_id}: "
+                f"{snapshot[side]['elo']} != {want} (visible-set recompute)"
+            )
     return violations
+
+
+def _count_value(node: Any, needle: str) -> int:
+    """Structured occurrence count of an exact value in a JSON-like
+    tree (#429 review P3-3) — replaces the blob.count substring scan
+    (a substring collision like 'fx-1' matching 'fx-10' could both
+    false-positive and, for ids never serialized verbatim,
+    false-negative)."""
+    if isinstance(node, dict):
+        return sum(_count_value(v, needle) for v in node.values())
+    if isinstance(node, list):
+        return sum(_count_value(v, needle) for v in node)
+    return 1 if node == needle else 0
 
 
 def build_pit_saturated_snapshot(

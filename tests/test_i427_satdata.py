@@ -281,8 +281,6 @@ def test_build_candidate_feature_snapshot_entity_root_cause(tmp_path):
     # fixture_unresolved
     assert not str(wiring["status"]).startswith("build_failed:fixture_unresolved")
     conn.close()
-
-
 # ── 2. PIT 快照构建器 + 泄漏扫描 ─────────────────────────────────────────
 
 
@@ -402,6 +400,59 @@ def test_leak_scan_standings_recount_mismatch(tmp_path):
     violations = leak_scan_snapshot(snap, index, fixture_id="fx-target")
     assert any("standings P mismatch" in v for v in violations)
     conn.close()
+
+
+def test_leak_scan_elo_inconsistency(tmp_path):
+    """#429 P1-1: the scan recomputes Elo over the strictly-visible
+    set — a tampered (or buffer-leaked) rating is a violation."""
+    conn, target_kick = _pit_db(tmp_path)
+    snap = _build(conn, target_kick)
+    index = _index_for(conn)
+    snap["home"]["elo"] = round(snap["home"]["elo"] + 37.5, 1)
+    violations = leak_scan_snapshot(snap, index, fixture_id="fx-target")
+    assert any("elo mismatch" in v for v in violations)
+    conn.close()
+
+
+def test_elo_excludes_inplay_match_inside_visibility_buffer(tmp_path):
+    """#429 P1-1: a match kicked off 25h before kickoff is still IN
+    PLAY at as_of = kickoff-24h (kickoff_m + 2h buffer > as_of) — its
+    live score must NOT enter the Elo (the pre-fix bare-kickoff
+    bisect included it)."""
+    (tmp_path / "a").mkdir(parents=True, exist_ok=True)
+    conn, target_kick = _pit_db(tmp_path / "a")
+    baseline = _build(conn, target_kick)
+    conn.close()
+
+    (tmp_path / "b").mkdir(parents=True, exist_ok=True)
+    conn2, target_kick2 = _pit_db(tmp_path / "b")
+    # in-play-at-as_of match: kickoff 25h before the target kickoff
+    # → kickoff < as_of but kickoff + 2h > as_of (not fully visible)
+    _add_match(
+        conn2, "fx-inplay", "esp.1", "2026-27",
+        target_kick2 - timedelta(hours=25), "Celta", "Barcelona", 6, 0,
+    )
+    conn2.commit()
+    with_inplay = _build(conn2, target_kick2)
+    conn2.close()
+
+    assert (
+        with_inplay["home"]["elo"] == baseline["home"]["elo"]
+        and with_inplay["away"]["elo"] == baseline["away"]["elo"]
+    ), "in-play (not fully visible) score leaked into the Elo rating"
+
+    # control: the same match 27h before kickoff IS fully visible at
+    # as_of and must move the rating (guard against a vacuous pass)
+    (tmp_path / "c").mkdir(parents=True, exist_ok=True)
+    conn3, target_kick3 = _pit_db(tmp_path / "c")
+    _add_match(
+        conn3, "fx-visible", "esp.1", "2026-27",
+        target_kick3 - timedelta(hours=27), "Celta", "Barcelona", 6, 0,
+    )
+    conn3.commit()
+    visible_ctrl = _build(conn3, target_kick3)
+    conn3.close()
+    assert visible_ctrl["home"]["elo"] != baseline["home"]["elo"]
 
 
 def test_builder_fails_closed_on_leak(tmp_path, monkeypatch):
@@ -678,8 +729,6 @@ def test_quota_gate_three_states(tmp_path):
     path = quota_state_path(tmp_path / "runs", datetime(2026, 10, 16, tzinfo=UTC))
     save_quota_state(path, load_quota_state(path), now=datetime.now(tz=UTC))
     assert load_quota_state(path)["state"] == QUOTA_KIMI
-
-
 def test_quota_gate_no_run_skips_remaining_candidates(tmp_path):
     from trader.cli import _v1s_shadow_phase
 

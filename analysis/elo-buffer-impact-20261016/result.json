@@ -1,0 +1,10 @@
+{
+ "fixtures": 9205,
+ "sides_compared": 18410,
+ "sides_with_elo_delta": 0,
+ "affected_fraction": 0.0,
+ "max_abs_delta_elo": 0.0,
+ "mean_abs_delta_elo_affected": 0.0,
+ "brier_impact_worst_case_bound": 0.0,
+ "interpretation": "only fixtures with a prior match still in play at as_of (kickoff in [as_of-2h, as_of)) differ; the old keys let those live scores into the rating"
+}
