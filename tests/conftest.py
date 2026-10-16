@@ -93,3 +93,22 @@ def _isolated_db_path(tmp_path, monkeypatch):
     env_football = tmp_path / "data" / "football" / "football.db"
     monkeypatch.setenv(FOOTBALL_DB_ENV, str(env_football))
     yield env_db
+
+
+@pytest.fixture
+def paper_v2_challenger(monkeypatch):
+    """#415: EDGE_SIZED_V2 is RETIRED in the SSOT (per the #110 final
+    adjudication 2026-10-16), which fail-closes the daily dual-paper
+    sampling pass. Tests that exercise the dual-paper machinery
+    (recovery / idempotency / dual-paper regressions) re-activate a
+    PAPER copy of the challenger locally via this fixture — production
+    keeps sampling disabled for a retired challenger."""
+    from trader import daily, strategy_versions
+    from trader.models import StrategyLifecycle
+
+    paper = strategy_versions.EDGE_SIZED_V2_DEFINITION.model_copy(
+        update={"lifecycle": StrategyLifecycle.PAPER}
+    )
+    monkeypatch.setattr(strategy_versions, "EDGE_SIZED_V2_DEFINITION", paper)
+    monkeypatch.setattr(daily, "EDGE_SIZED_V2_DEFINITION", paper)
+    return paper

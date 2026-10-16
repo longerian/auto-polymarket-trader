@@ -230,14 +230,19 @@ LEGACY_STRATEGY_DEFINITION = StrategyDefinitionConfig(
 # startup always passes the explicit definitions from config.toml.
 DEFAULT_STRATEGY_DEFINITIONS = (LEGACY_STRATEGY_DEFINITION,)
 
-#: R4 (PR #118): the registered v2 challenger definition — a PAPER
-#: challenger that never competes for the live key. The v1.1.1 LIVE
-#: definition stays the baseline; promotion to live is an explicit
-#: operator decision gated on head-to-head evidence (#110 §九).
+#: R4 (PR #118): the registered v2 challenger definition — formerly a
+#: PAPER challenger that never competed for the live key. RETIRED
+#: (2026-10-16, #415): per the #110 final adjudication
+#: (issuecomment-6204400049) V2 is REJECTED @ n=24 — retired in place
+#: following the v1.2.0 precedent. lifecycle is mutable SSOT metadata
+#: (parameters/payload/code_revision stay immutable); the registry
+#: lifecycle sync in migrations._register_definitions propagates this
+#: to the strategy_definitions row on next startup. Historical 2.0.0–
+#: 2.6.1 registrations are preserved untouched as immutable rows.
 EDGE_SIZED_V2_DEFINITION = StrategyDefinitionConfig(
     key=EDGE_SIZED_V2_STRATEGY_KEY,
     version=EDGE_SIZED_V2_VERSION,
-    lifecycle=StrategyLifecycle.PAPER,
+    lifecycle=StrategyLifecycle.RETIRED,
     payload_schema_version=PAYLOAD_SCHEMA_VERSION,
     parameters={
         # deterministic knobs mirror config.strategy_v2 defaults; the

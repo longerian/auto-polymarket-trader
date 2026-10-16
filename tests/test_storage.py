@@ -354,10 +354,11 @@ def test_initialize_registers_live_and_shadow_definitions(tmp_path: Path) -> Non
     assert [(row["version"], row["lifecycle"]) for row in rows] == [
         ("1.0.0", "live"),
         ("1.1.0", "shadow"),
-        # R5 (PR #118 P1-1): the always-registered v2 paper challenger
-        # (tracks EDGE_SIZED_V2_VERSION; 2.0.0+ legacy rows in existing
-        # DBs remain untouched historical registrations)
-        (EDGE_SIZED_V2_VERSION, "paper"),
+        # R5 (PR #118 P1-1): the always-registered v2 challenger —
+        # RETIRED per #415 / #110 final adjudication (2026-10-16);
+        # historical 2.0.0+ legacy rows in existing DBs remain
+        # untouched immutable registrations
+        (EDGE_SIZED_V2_VERSION, "retired"),
     ]
 
 

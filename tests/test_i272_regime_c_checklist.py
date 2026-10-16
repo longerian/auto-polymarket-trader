@@ -58,6 +58,7 @@ from trader.lessons.spec import (  # noqa: E402
     LessonType,
     Population,
 )
+from trader.models import StrategyLifecycle  # noqa: E402
 
 NOW = "2026-09-19T00:00:00+00:00"
 
@@ -326,6 +327,7 @@ def test_all_green_promotion_ready(tmp_path: Path) -> None:
         now=NOW,
         db_path=db_path,
         regime_b_marker_path=marker_path,
+        regime_b_v2_lifecycle=StrategyLifecycle.PAPER,
     )
 
     assert checklist["checks"]["flag_lesson_context_off"]["status"] == "PASS"
@@ -382,6 +384,7 @@ def test_regime_b_below_sample_floor_is_pending(tmp_path: Path) -> None:
         now=NOW,
         db_path=db_path,
         regime_b_marker_path=marker_path,
+        regime_b_v2_lifecycle=StrategyLifecycle.PAPER,
     )
     regime_b = checklist["checks"]["regime_b_conclusion_done"]
     assert regime_b["status"] == "PENDING"
@@ -406,6 +409,7 @@ def test_regime_b_ruling_marker_missing_is_pending(tmp_path: Path) -> None:
         now=NOW,
         db_path=db_path,
         regime_b_marker_path=marker_path,
+        regime_b_v2_lifecycle=StrategyLifecycle.PAPER,
     )
     regime_b = checklist["checks"]["regime_b_conclusion_done"]
     assert regime_b["status"] == "PENDING"
@@ -422,6 +426,7 @@ def test_regime_b_db_missing_is_pending_not_crash(tmp_path: Path) -> None:
         tmp_path / "runs",
         db_path=tmp_path / "nonexistent" / "trader.db",
         regime_b_marker_path=tmp_path / "regime-b-conclusion.json",
+        regime_b_v2_lifecycle=StrategyLifecycle.PAPER,
     )
     regime_b = checklist["checks"]["regime_b_conclusion_done"]
     assert regime_b["status"] == "PENDING"
@@ -442,6 +447,7 @@ def test_regime_b_db_table_missing_is_pending_not_crash(tmp_path: Path) -> None:
         tmp_path / "runs",
         db_path=db_path,
         regime_b_marker_path=tmp_path / "regime-b-conclusion.json",
+        regime_b_v2_lifecycle=StrategyLifecycle.PAPER,
     )
     regime_b = checklist["checks"]["regime_b_conclusion_done"]
     assert regime_b["status"] == "PENDING"
@@ -465,6 +471,7 @@ def test_regime_b_marker_corrupt_json_is_pending_not_crash(tmp_path: Path) -> No
         now=NOW,
         db_path=db_path,
         regime_b_marker_path=marker_path,
+        regime_b_v2_lifecycle=StrategyLifecycle.PAPER,
     )
     regime_b = checklist["checks"]["regime_b_conclusion_done"]
     assert regime_b["status"] == "PENDING"
@@ -500,11 +507,36 @@ def test_regime_b_marker_scalar_and_loose_values_never_pass(tmp_path: Path) -> N
             now=NOW,
             db_path=db_path,
             regime_b_marker_path=marker_path,
+            regime_b_v2_lifecycle=StrategyLifecycle.PAPER,
         )
         regime_b = checklist["checks"]["regime_b_conclusion_done"]
         assert regime_b["status"] == "PENDING", bad_payload
         assert regime_b["details"]["concluded"] is False, bad_payload
         assert checklist["promotion_ready"] is False, bad_payload
+
+
+def test_regime_b_retired_lifecycle_passes_without_sample_count(tmp_path: Path) -> None:
+    """#415: per the #110 final adjudication (2026-10-16) the V2
+    challenger is RETIRED — the sequencing gate is DONE by
+    construction: PASS even below the legacy n>=30 floor and without
+    the hand-authored marker (终裁已出即 done)."""
+    from trader.strategy_versions import EDGE_SIZED_V2_DEFINITION
+
+    assert EDGE_SIZED_V2_DEFINITION.lifecycle is StrategyLifecycle.RETIRED
+    db_path, marker_path = _regime_b_state(
+        tmp_path, settled=REGIME_B_MIN_SAMPLES - 1, concluded=None
+    )
+    checklist = build_checklist(
+        _config_off(tmp_path),
+        tmp_path / "registry",
+        tmp_path / "runs",
+        now=NOW,
+        db_path=db_path,
+        regime_b_marker_path=marker_path,
+    )
+    regime_b = checklist["checks"]["regime_b_conclusion_done"]
+    assert regime_b["status"] == "PASS"
+    assert regime_b["details"]["reason"] == "regime_b_final_adjudication_retired"
 
 
 def test_no_ledger_records_is_pending_not_fail(tmp_path: Path) -> None:

@@ -21,6 +21,10 @@ import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import pytest
+
+pytestmark = pytest.mark.usefixtures("paper_v2_challenger")
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 POST_WIRING = datetime(2026, 9, 19, 3, 0, tzinfo=UTC)  # 11:00 +08
