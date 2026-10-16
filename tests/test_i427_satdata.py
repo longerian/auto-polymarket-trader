@@ -835,6 +835,44 @@ def test_quota_gate_transient_spawn_nonzero_pins_glm_retry(tmp_path, monkeypatch
     assert results[1]["status"] == "completed_valid"
     state = load_quota_state(quota_state_path(runs_dir, now))
     assert state["state"] == QUOTA_GLM
+
+
+def test_load_quota_state_corrupt_json_returns_fresh(tmp_path):
+    """#429 P2-1: a corrupt daily-state file must not crash the V1S
+    finisher — fail-closed to the fresh kimi default."""
+    from trader.satdata import V1S_QUOTA_STATE_SCHEMA
+
+    path = quota_state_path(tmp_path / "runs", datetime(2026, 10, 16, tzinfo=UTC))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("{not json at all", encoding="utf-8")
+    state = load_quota_state(path)
+    assert state == {
+        "schema": V1S_QUOTA_STATE_SCHEMA,
+        "state": QUOTA_KIMI,
+        "updated_at": None,
+        "evidence": [],
+    }
+
+
+def test_append_v1s_sample_lineage_dedup(tmp_path):
+    """#429 P3-5: a repeated (run_id, market_id) sample never
+    double-appends (crashed-and-rerun phase safety)."""
+    from trader.satdata import append_v1s_sample
+
+    path = tmp_path / "runs" / "run-1" / "v1s-samples.jsonl"
+    rec = {"run_id": "run-1", "market_id": "m-1", "p_raw": {"home": "0.6"}}
+    assert append_v1s_sample(path, rec) is True
+    # same lineage, different content — still a no-op
+    dup = dict(rec, p_raw={"home": "0.9"})
+    assert append_v1s_sample(path, dup) is False
+    # different market — appended
+    other = dict(rec, market_id="m-2")
+    assert append_v1s_sample(path, other) is True
+    lines = path.read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 2
+    assert json.loads(lines[0])["p_raw"] == {"home": "0.6"}
+
+
 def test_quota_gate_no_run_skips_remaining_candidates(tmp_path):
     from trader.cli import _v1s_shadow_phase
 

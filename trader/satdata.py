@@ -202,12 +202,30 @@ def classify_delegation(
 def append_v1s_sample(
     path: Path,
     record: dict[str, Any],
-) -> None:
-    """Append one forecast-ledger-aligned V1S sample (write-once JSONL,
-    rerun-safe by lineage key enforced by the caller)."""
+) -> bool:
+    """Append one forecast-ledger-aligned V1S sample (write-once
+    JSONL, lineage-deduped: a repeated ``(run_id, market_id)`` pair is
+    a NO-OP — #429 review P3-5, a crashed-and-rerun phase must not
+    double-append the same run's sample). Returns True when appended.
+    """
+    lineage = (record.get("run_id"), record.get("market_id"))
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_file():
+        try:
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    prior = json.loads(line)
+                except json.JSONDecodeError:
+                    continue  # unparseable legacy line — never blocks
+                if (prior.get("run_id"), prior.get("market_id")) == lineage:
+                    return False
+        except OSError:
+            pass  # unreadable ledger — append (best effort, as before)
     with path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    return True
 
 
 def v1s_sample_record(
