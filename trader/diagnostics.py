@@ -773,10 +773,22 @@ _ALWAYS_UNRESOLVED_ORDER_STATUSES = (
 # purposes — the order can no longer carry an in-flight remote obligation.
 # Everything else (live/delayed/pending_submit/unknown_remote/matched/
 # filled/PAPER-without-paper-payload) fails closed below.
+#
+# "settled" is NOT redundant: it is a distinct terminal status returned by
+# the Polymarket CLOB API for orders resolved at settlement (see
+# trader/execution.py terminal-status sets), separate from "cancelled"/
+# "expired" and distinct from market-level settlement.
+#
+# Trust premise (issue #416 review P2-2): the terminal-live exemption relies
+# on local bookkeeping being truthful. It can misfire only if ALL of the
+# following coincide: (a) the locally recorded terminal status is wrong,
+# (b) the market is already durably settled, and (c) the order has no
+# confirmed fills of its own. That triple coincidence is accepted residual
+# risk; live orders are never exempted on bookkeeping alone.
 _APPROVAL_EXEMPT_TERMINAL_ORDER_STATUSES = (
     "cancelled",
     "expired",
-    "settled",
+    "settled",  # CLOB terminal status, kept deliberately (see comment above)
 )
 # Matched/filled orders stay unresolved exposure until durable resolution.
 _PRE_SETTLEMENT_UNRESOLVED_ORDER_STATUSES = (
@@ -824,7 +836,8 @@ def has_execution_ambiguity(
       the venue before the local failure (identical authority to the #57
       lifecycle reconcile fail-closed rule). A consumed approval is
       terminal-safe only when its order is paper-only, the order's market
-      has a durable resolution, and the order has no confirmed fills.
+      has a durable resolution, and — for non-paper (live terminal) orders
+      — the order has no confirmed fills of its own.
     * Workflow in ``EXECUTING`` or ``MONITORING`` stage fails closed: these
       are remote-obligation stages defined by the #57 lifecycle reconcile
       and represent live trading/position state that cannot be terminalized
@@ -912,11 +925,15 @@ def _workflow_approvals_ambiguous(
          still be in flight;
       3. the order's market (via strategies -> research_runs) has a durable
          resolution, so settlement is final;
-      4. no confirmed order_fills exist for that order itself.
+      4. for non-paper orders: no confirmed order_fills exist for that
+         order itself. Paper fills are exempt from this check (issue #417
+         review P3-1): a paper fill carries no real capital obligation, so
+         a filled PAPER order on a durably settled market must not block
+         the diagnostic forever.
 
     Any deviation (unconsumed/unlinked approval, live order, unresolved
-    market, confirmed fills) keeps the fail-closed block. All rows must be
-    terminal-safe for the workflow to pass.
+    market, confirmed fills on a live order) keeps the fail-closed block.
+    All rows must be terminal-safe for the workflow to pass.
     """
     rows = conn.execute(
         """
@@ -947,12 +964,9 @@ def _workflow_approvals_ambiguous(
             payload = json.loads(order["payload_json"] or "{}")
         except (TypeError, ValueError):
             payload = {}
-        paper = (
-            bool(payload.get("paper_trading"))
-            or order["status"] == "PAPER"
-            or order["status"] in _APPROVAL_EXEMPT_TERMINAL_ORDER_STATUSES
-        )
-        if not paper:
+        is_paper = bool(payload.get("paper_trading")) or order["status"] == "PAPER"
+        terminal_live = order["status"] in _APPROVAL_EXEMPT_TERMINAL_ORDER_STATUSES
+        if not (is_paper or terminal_live):
             # Live order: remote obligation may exist regardless of local
             # bookkeeping state.
             return True
@@ -976,17 +990,22 @@ def _workflow_approvals_ambiguous(
             # Settlement outcome not final yet.
             return True
 
-        fill = conn.execute(
-            """
-            SELECT 1
-            FROM order_fills f
-            WHERE f.order_id = ? AND f.status = 'confirmed'
-            LIMIT 1
-            """,
-            (row["order_id"],),
-        ).fetchone()
-        if fill is not None:
-            return True
+        if not is_paper:
+            # Live (terminal-status) order: a confirmed fill still represents
+            # a real executed obligation, so keep blocking. Paper orders skip
+            # this check (issue #417 review P3-1) — paper fills have no real
+            # capital obligation.
+            fill = conn.execute(
+                """
+                SELECT 1
+                FROM order_fills f
+                WHERE f.order_id = ? AND f.status = 'confirmed'
+                LIMIT 1
+                """,
+                (row["order_id"],),
+            ).fetchone()
+            if fill is not None:
+                return True
 
     return False
 

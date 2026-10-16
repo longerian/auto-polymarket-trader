@@ -231,8 +231,13 @@ def test_paper_unresolved_market_still_blocks(operations):
     assert has_execution_ambiguity(conn, market_id="mkt-416c", workflow_id="wf-416c")
 
 
-def test_paper_resolved_with_confirmed_fill_still_blocks(operations):
-    """paper + settled market but a confirmed fill exists → ambiguity True."""
+def test_paper_filled_and_settled_no_longer_blocks(operations):
+    """paper + confirmed fill + settled market → ambiguity False.
+
+    Issue #417 review P3-1: a paper fill carries no real capital
+    obligation, so it must not keep the diagnostic blocked forever once
+    the market is durably resolved.
+    """
     kickoff = NOW - timedelta(hours=4)
     conn = operations.conn
     _seed_market(conn, "mkt-416d", kickoff)
@@ -252,7 +257,89 @@ def test_paper_resolved_with_confirmed_fill_still_blocks(operations):
     )
     conn.commit()
 
-    assert has_execution_ambiguity(conn, market_id="mkt-416d", workflow_id="wf-416d")
+    assert not has_execution_ambiguity(conn, market_id="mkt-416d", workflow_id="wf-416d")
+
+
+def test_live_terminal_with_confirmed_fill_still_blocks(operations):
+    """live terminal order (cancelled/expired/settled) + confirmed fill
+    → still ambiguous: a filled live order retains a real obligation."""
+    kickoff = NOW - timedelta(hours=4)
+    conn = operations.conn
+    _seed_market(conn, "mkt-416f2", kickoff)
+    _seed_workflow(conn, "wf-416f2")
+    _seed_diagnostic_run(conn, "t2-416f2", "wf-416f2", "mkt-416f2", kickoff)
+    _seed_paper_order(
+        conn,
+        order_id=9006,
+        strategy_id="strat-416f2",
+        market_id="mkt-416f2",
+        status="cancelled",
+        payload={"paper_trading": False},
+    )
+    _seed_approval(conn, workflow_id="wf-416f2", strategy_id="strat-416f2", order_id=9006)
+    _seed_settlement(conn, "mkt-416f2")
+    conn.execute(
+        """
+        INSERT INTO order_fills(
+            remote_trade_id, order_id, status, matched_at, token_id, side,
+            price, size, liquidity_role, updated_at, payload_json
+        ) VALUES ('rt-2', 9006, 'confirmed', ?, 'tok', 'BUY', '0.73', '10', 'taker', ?, '{}')
+        """,
+        (ISO, ISO),
+    )
+    conn.commit()
+
+    assert has_execution_ambiguity(conn, market_id="mkt-416f2", workflow_id="wf-416f2")
+
+
+def test_cross_workflow_fill_scoping(operations):
+    """Issue #417 review P3-2: fills are scoped to the approval's own
+    order only. A confirmed fill on another workflow's order (even on the
+    same market) must not block this workflow's paper approval, while the
+    live-filled workflow itself stays blocked."""
+    kickoff = NOW - timedelta(hours=4)
+    conn = operations.conn
+    _seed_market(conn, "mkt-416g", kickoff)
+
+    # Workflow A: paper order, no fills of its own.
+    _seed_workflow(conn, "wf-416g-a")
+    _seed_diagnostic_run(conn, "t2-416g-a", "wf-416g-a", "mkt-416g", kickoff)
+    _seed_paper_order(conn, order_id=9007, strategy_id="strat-416g-a", market_id="mkt-416g")
+    _seed_approval(conn, workflow_id="wf-416g-a", strategy_id="strat-416g-a", order_id=9007)
+
+    # Workflow B: live terminal order WITH a confirmed fill, same market.
+    _seed_workflow(conn, "wf-416g-b")
+    _seed_diagnostic_run(conn, "t2-416g-b", "wf-416g-b", "mkt-416g", kickoff)
+    _seed_paper_order(
+        conn,
+        order_id=9008,
+        strategy_id="strat-416g-b",
+        market_id="mkt-416g",
+        status="settled",
+        payload={"paper_trading": False},
+    )
+    _seed_approval(conn, workflow_id="wf-416g-b", strategy_id="strat-416g-b", order_id=9008)
+
+    _seed_settlement(conn, "mkt-416g")
+    conn.execute(
+        """
+        INSERT INTO order_fills(
+            remote_trade_id, order_id, status, matched_at, token_id, side,
+            price, size, liquidity_role, updated_at, payload_json
+        ) VALUES ('rt-3', 9008, 'confirmed', ?, 'tok', 'BUY', '0.73', '10', 'taker', ?, '{}')
+        """,
+        (ISO, ISO),
+    )
+    conn.commit()
+
+    # Workflow A: clean — the other workflow's fill must not leak in.
+    assert not has_execution_ambiguity(
+        conn, market_id="mkt-416g", workflow_id="wf-416g-a"
+    )
+    # Workflow B: blocked by its own confirmed live fill.
+    assert has_execution_ambiguity(
+        conn, market_id="mkt-416g", workflow_id="wf-416g-b"
+    )
 
 
 def test_unconsumed_approval_still_blocks(operations):
