@@ -1517,7 +1517,6 @@ class CodexTraderApp:
         import threading as _threading
 
         from trader.k3_dispatch import (
-            T24_DELEGATION_PHASE,
             T24_MARKER_DRAIN_TIMEOUT_SECONDS,
             T24InflightRegistry,
             concurrency_adjusted_remaining,
@@ -3639,6 +3638,55 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
 
         return run_cli(args)
 
+    if args.command == "v1l-eval":
+        from trader.dbpaths import repo_root, resolve_db_path
+        from trader.v1l_eval import backfill_v1l_eval, v1l_eval_summary
+
+        runs_dir = Path(args.runs_dir) if args.runs_dir else Path("runs")
+        if not runs_dir.is_dir():
+            print(
+                f"v1l_eval_rejected: runs dir not found: {runs_dir}",
+                file=sys.stderr,
+            )
+            return 2
+        db_path = (
+            Path(args.db) if args.db is not None else resolve_db_path(None)
+        )
+        if not db_path.is_file():
+            print(
+                f"v1l_eval_rejected: db not found: {db_path}",
+                file=sys.stderr,
+            )
+            return 2
+        import sqlite3
+
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        try:
+            if not args.summary_only:
+                report = backfill_v1l_eval(
+                    runs_dir=runs_dir,
+                    conn=conn,
+                    repo_root=repo_root(),
+                    dry_run=args.dry_run,
+                )
+            else:
+                report = None
+            summary = v1l_eval_summary(runs_dir)
+        finally:
+            conn.close()
+        result = {
+            "schema": "v1l_eval_cli/1",
+            "issue": 420,
+            "runs_dir": str(runs_dir),
+            "dry_run": bool(args.dry_run),
+            "summary_only": bool(args.summary_only),
+            "backfill": report.as_dict() if report is not None else None,
+            "progress": summary,
+        }
+        print(_canonical_json(result))
+        return 0
+
     app = app or CodexTraderApp()
     if args.command in {"execute", "daily-execute"}:
         if app.config.trading.mode is ExecutionMode.AUTO:
@@ -4072,6 +4120,27 @@ def _build_parser() -> argparse.ArgumentParser:
     four_gates.add_argument("--report", action="store_true")
     four_gates.add_argument("--report-dir", default=None)
     four_gates.add_argument("--json", action="store_true")
+
+    v1l_eval = subcommands.add_parser(
+        "v1l-eval",
+        help=(
+            "#420 V1L: backfill pre-registered G1/G2/G3 eval rows for "
+            "settled markets + experiment progress summary; idempotent, "
+            "fail-soft, read-only on the DB"
+        ),
+    )
+    v1l_eval.add_argument("--runs-dir", default=None)
+    v1l_eval.add_argument("--db", default=None)
+    v1l_eval.add_argument("--dry-run", action="store_true")
+    v1l_eval.add_argument("--summary-only", action="store_true")
+    v1l_eval.add_argument(
+        "--json",
+        action="store_true",
+        help=(
+            "compat no-op: v1l-eval ALWAYS emits canonical JSON on "
+            "stdout (kept so the cron invocation stays stable)"
+        ),
+    )
 
     performance_summary = subcommands.add_parser(
         "performance-summary",
