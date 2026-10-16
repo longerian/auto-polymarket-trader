@@ -284,6 +284,13 @@ evidence JSON 的 `validated_lessons[].validation_ref`），并且
 evo-20261001-001 的 observational 补录教训，
 `scripts/backfill_lineage_citations.py`）。
 
+**钉住与每日统计分离（issue #425）**：lineage 钉住的
+lessons-learned.md #2/#8/#12 小节只保留已裁定、低频变更的经验结论；
+每日统计（最近更新行/胜率追踪/分联赛要点/每日结算明细/三门目标差距）
+与钉住小节的每日带日期证据一律写 `memory/patterns/lesson-stats.md`
+（永不参与 pin）。变更钉住小节需一次性 re-pin：改 BACKFILLS 后
+`--recompute`（先例 5724ca4 / PR #424）。
+
 ### First run a dry-run
 
 ```bash
