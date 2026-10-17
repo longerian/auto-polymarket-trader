@@ -244,7 +244,12 @@ def make_blind_packet(case: dict[str, Any], cutoff_at: str | None = None) -> dic
     1. Determine cutoff time from parameter, case's ``cutoff_at``, or ``researched_at``.
     2. Filter evidence: only keep items with ``published_at <= cutoff_at``.
        Evidence with missing/invalid ``published_at`` is excluded (fail-closed).
-    3. Assign deterministic evidence IDs: ``evidence-{index}-{source_name_slug}``.
+    3. Assign deterministic short evidence IDs: ``evidence-{index}`` (Issue
+       #432).  Long slug IDs (``evidence-{index}-{source_name_slug}``) were
+       structurally truncated mid-ID by judges (literal ``…`` insertion),
+       causing permanent finalize rejections.  The legacy full slug form is
+       retained per-item as ``evidence_full_id`` for audit traceability and
+       legacy-transcript validation compatibility.
     4. Apply whitelist: only keep judge-approved research fields.
     5. Strip all extended hindsight keys recursively.
 
@@ -292,12 +297,15 @@ def make_blind_packet(case: dict[str, Any], cutoff_at: str | None = None) -> dic
         elif cutoff_dt:
             # missing/invalid published_at with a known cutoff → exclude
             continue
-        # Assign deterministic evidence ID
+        # Assign deterministic evidence ID (Issue #432: short form only —
+        # long slug IDs induced structural mid-ID truncation by judges).
+        # Legacy full-slug form kept as evidence_full_id for audit + compat.
         source_name = str(item.get("source_name", "unknown"))
         slug = _re.sub(r"[^a-z0-9]+", "-", source_name.lower()).strip("-") or "unknown"
-        evidence_id = f"evidence-{index}-{slug}"
+        evidence_id = f"evidence-{index}"
         item_with_id = dict(item)
         item_with_id["evidence_id"] = evidence_id
+        item_with_id["evidence_full_id"] = f"evidence-{index}-{slug}"
         # Strip hindsight from evidence items too
         item_with_id = _strip_extended_hindsight(item_with_id)
         filtered_evidence.append(item_with_id)

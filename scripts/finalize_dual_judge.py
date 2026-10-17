@@ -246,11 +246,9 @@ def _journal_evidence_drift(
         if not effective_cutoff:
             return records
         blind = prepare_blind_packet(case_entry, cutoff_at=effective_cutoff)
-        valid_ids = sorted(
-            str(item.get("evidence_id"))
-            for item in blind.get("evidence", [])
-            if isinstance(item, dict) and item.get("evidence_id")
-        )
+        from trader.dual_judge import collect_valid_evidence_ids
+
+        valid_ids = sorted(collect_valid_evidence_ids(blind))
         if not valid_ids:
             return records
         import time

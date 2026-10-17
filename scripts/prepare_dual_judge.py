@@ -98,6 +98,10 @@ Contract (mandatory):
   Do NOT retype, abbreviate, spell-correct, translate, or invent evidence
   IDs — finalize hard-verifies each ID against the packet and rejects the
   whole case on any mismatch (Issue #318).
+- NEVER truncate an evidence ID or insert `...` / `…` into it (Issue #432:
+  mid-ID ellipsis truncation is hard-rejected). Evidence IDs are
+  short codes such as `evidence-0` and `evidence-1` — copy each one whole
+  from the evidence table; there is nothing to shorten.
 
 --- BEGIN BLIND PACKET (inlined; relay verbatim) ---
 """
