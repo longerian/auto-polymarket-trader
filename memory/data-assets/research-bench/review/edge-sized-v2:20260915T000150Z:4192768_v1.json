@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260915T000150Z:4192768",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.8,
+        "material_evidence_ids": [
+          "evidence-0-bayer04-de-official-club-site",
+          "evidence-1-bayer04-de-official-club-site",
+          "evidence-2-soccervital",
+          "evidence-3-wikipedia-nk-celje-european-record",
+          "evidence-4-uefa-com-club-page"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0-bayer04-de-official-club-site",
+          "evidence-1-bayer04-de-official-club-site",
+          "evidence-2-soccervital",
+          "evidence-3-wikipedia-nk-celje-european-record",
+          "evidence-4-uefa-com-club-page"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

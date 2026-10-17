@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m012",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn",
+      "evidence-1-ghanasoccernet",
+      "evidence-2-espn",
+      "evidence-3-goal-com",
+      "evidence-4-goal-com"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

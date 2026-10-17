@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m013",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:796a24a5a6ca103182bf3945e4c14e45dac7b87c3a8b81e65f73ffb7e67331a3",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-whoscored-statistical-preview",
+    "evidence-1-sports-mole-match-preview",
+    "evidence-2-the-stats-zone-preview"
+  ],
+  "rationale": "The core thesis (away favorite, tempered by injuries) is supported by high-reliability evidence: WhoScored standings/form (evidence-0) and Sports Mole H2H corroborated by FotMob (evidence-1). The injury picture (evidence-2) is material because it is the packet's stated basis for trimming the away edge, and it is sourced consistently with WhoScored's injury board. Weaker items were properly down-weighted: the EaglePredict feed (evidence-3) has a mismatched/stale URL slug and was flagged as such, and the Tactical Logic YouTube xG model (evidence-4) is explicitly labeled low-to-medium weight — neither was used to overstate the case. Reasoning is internally consistent: ranking (away>draw>home) matches the 0.45/0.28/0.27 forecast, market_consistency is reported aligned, and a genuine contrary_case plus limitations (failed feature snapshot, small 5-gameweek sample, uncertain late team news) show calibrated humility rather than overconfidence. Medium confidence is appropriate given the absent feature model and unverifiable xG source. No schema, market-blind, or evidence-handling violations found; no veto grounds.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:c28592ee-b7d3-4ade-af54-757357536f7e",
+    "run_id": "c28592ee-b7d3-4ade-af54-757357536f7e",
+    "model": "glm-5.2"
+  }
+}

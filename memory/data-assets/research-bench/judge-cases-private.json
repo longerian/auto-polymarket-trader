@@ -1,298 +1,4 @@
 {
-  "daily-20260915T000150Z-m003": {
-    "market_id": "4182978",
-    "researched_at": "2026-09-15T00:04:01.551520Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "La Liga 2026-27 table after 4-5 rounds: Atletico Madrid sit 4th with 10 points from 5 (W-L-W-D-W, 10:6), while Osasuna are 8th with 7 points from 4 (5:6, -1 GD)",
-        "source_url": "https://www.goal.com/en/news/atletico-madrid-osasuna-tickets/blt907449a57236cfa8",
-        "source_name": "Goal.com fixture & H2H preview",
-        "published_at": "2026-09-14T12:00:00Z",
-        "supports": "home",
-        "reliability_note": "League table cross-checked against sportstats365.com standings; consistent"
-      },
-      {
-        "claim": "Head-to-head: Atletico Madrid have won ~20-21 of the last 28 meetings vs Osasuna (5 Osasuna wins, 2 draws); most recent meeting 12 May 2026 ended 2-1 to Atletico at El Sadar, and Atletico won 1-0 at home in Oct 2025",
-        "source_url": "https://eaglepredict.com/predictions/match/atletico-madrid-vs-ca-osasuna-prediction-la-liga-16-09-2026",
-        "source_name": "EaglePredict H2H stats",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "H2H counts corroborated by Goal.com preview; long-run home dominance in this fixture"
-      },
-      {
-        "claim": "Atletico recent form is mixed but strong at home: home record 2-0 opening win vs Celta-era opponents per Wikipedia grid (2-0), while away results include 3-0 loss at Athletic Club (Sep 5) and 2-1 loss at Liverpool in UCL (Sep 9); predicted XI (Oblak; Pubill, Romero, Le Normand, Grimaldo; Llorente, Baena, Hjulmand, Simeone; Lookman, Alvarez) shows a full-strength squad",
-        "source_url": "https://starting11.com/fixtures/atletico-madrid-vs-osasuna",
-        "source_name": "Starting11 predicted lineup (16 Sept 2026)",
-        "published_at": "2026-09-14T18:00:00Z",
-        "supports": "home",
-        "reliability_note": "Predicted lineup only; Julian Alvarez flagged as slight doubt"
-      },
-      {
-        "claim": "Osasuna enter off a 4-2 away defeat at Deportivo Alaves (Sep 6) and host Espanyol on Sep 12 before the midweek trip to Madrid; away form this season is 1W-0D-1L with 4:6 goals, a negative away goal difference",
-        "source_url": "https://www.laliga.com/en-GB/clubs/c-a-osasuna/next-matches",
-        "source_name": "LaLiga.com official fixtures/results",
-        "published_at": "2026-09-14T12:00:00Z",
-        "supports": "home",
-        "reliability_note": "Official league source; Sep 12 Espanyun result pending at research time, squad fitness after that match unknown"
-      },
-      {
-        "claim": "Contrary angle: midweek fixture congestion for Atletico (3 away matches in 8 days: Athletic Sep 5, Liverpool UCL Sep 9, Real Sociedad Sep 13) plus a Real Madrid derby looming Sep 20 creates rotation/fatigue risk, and Osasuna's counter-attacking style under a settled manager has historically troubled big sides at El Sadar (2-0 win May 2025)",
-        "source_url": "https://www.nytimes.com/athletic/football/team/atleti/schedule",
-        "source_name": "The Athletic - Atletico Madrid schedule",
-        "published_at": "2026-09-14T12:00:00Z",
-        "supports": "away",
-        "reliability_note": "Schedule-based fatigue argument; no direct injury report for Sep 16 confirmed"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot unavailable (build_failed:fixture_unresolved); assessment based solely on external research, no internal feature snapshot consumed",
-      "Confirmed lineups not yet announced (expected ~1h before kickoff); predicted XI used instead",
-      "Some search results reference the May 2026 reverse fixture (Osasuna home) and were excluded to avoid stale injury/suspension data; current-squad availability for 16 Sep not fully verified",
-      "No xG data from internal warehouse available for this assessment"
-    ],
-    "contrary_case": "Atletico have lost two of their last four away matches (0-3 at Athletic, 1-2 at Liverpool) and play a third road game in four days at Real Sociedad on Sep 13 immediately before this midweek fixture, then face the Madrid derby on Sep 20 — a classic rotation/letdown spot. Osasuna are a physical, well-coached side with 7 points from 4 and have beaten Atletico as recently as May 2025 (2-0). If Simeone rotates heavily with Alvarez doubtful and the derby in mind, a draw or an Osasuna smash-and-grab via set pieces is a live outcome.",
-    "summary": "Market-blind 1X2 forecast for Atletico Madrid vs Osasuna (La Liga, 2026-09-16 17:00 UTC, Riyadh Air Metropolitano). Atletico are 4th (10 pts/5) with dominant long-run H2H (~21 wins in last 28, including 2-1 at El Sadar in May 2026) and a full-strength predicted XI, while Osasuna sit 8th (7 pts/4) with a -1 GD and a recent 2-4 defeat at Alaves. The main counterweights are Atletico's fixture congestion (third match in a week, derby lookahead) and Alvarez's fitness doubt. Blending home advantage, squad-quality gap, and H2H with fatigue/rotation risk: home 0.61, draw 0.25, away 0.14, medium confidence, no vetoes.",
-    "id": "daily-20260915T000150Z-m003",
-    "case_id": "daily-20260915T000150Z-m003",
-    "cutoff_at": "2026-09-15T00:04:01.551520+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-15T00:08:09.158306Z",
-    "case_hash": "sha256:5e44a67f4ff3699b",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260915T000150Z-m006": {
-    "market_id": "4192768",
-    "researched_at": "2026-09-15T00:03:02.655149Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Bayer Leverkusen beat 1. FC Union Berlin 4-0 at home in Bundesliga Matchday 2 (first win of the 2026/27 season)",
-        "source_url": "https://www.bayer04.de/en-us",
-        "source_name": "bayer04.de (official club site)",
-        "published_at": "2026-09-11T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "official club match report"
-      },
-      {
-        "claim": "Leverkusen drew 2-2 away at FC Augsburg on Bundesliga Matchday 3 (Sep 12), salvaging a point with an 89th-minute equaliser",
-        "source_url": "https://www.bayer04.de/en-us",
-        "source_name": "bayer04.de (official club site)",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": "official club match report; shows Leverkusen not fully dominant away but unrelated to home fixture strength"
-      },
-      {
-        "claim": "Aggregated power rankings show Leverkusen strong at home (power 77.7, last-5 home avg 2.80 goals scored vs 1.07 conceded) while Celje's away power is 45.2",
-        "source_url": "https://www.soccervital.com/bayer-leverkusen-vs-nk-celje-soccer-prediction-jggag8jj4.html",
-        "source_name": "SoccerVital",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "third-party aggregation site; directional indicator only"
-      },
-      {
-        "claim": "NK Celje reached the 2026/27 Champions League play-off round, eliminating Egnatia and Ararat-Armenia before falling 3-2 on aggregate to Slovan Bratislava, dropping into the Europa League league phase",
-        "source_url": "https://en.wikipedia.org/wiki/NK_Celje",
-        "source_name": "Wikipedia (NK Celje European record)",
-        "published_at": "2026-09-10T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "shows Celje is a credible European competitor, not a passive minnow; supports the contrary case"
-      },
-      {
-        "claim": "Celje sit 3rd in the 2026/27 Slovenian First League (11 pts from 6 matches) with recent results including a 0-1 home loss to Koper (Sep 6) but a 3-0 cup win at Rudar Velenje (Sep 9) and have scored in eight consecutive away matches",
-        "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/59030--celje",
-        "source_name": "UEFA.com club page",
-        "published_at": "2026-09-09T00:00:00Z",
-        "supports": null,
-        "reliability_note": "mixed form; away-scoring streak slightly raises draw/away tails"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "feature_snapshot build_failed:team_unresolved — internal T-24 feature snapshot unavailable; assessment based solely on external research evidence",
-      "no access to team news/lineups closer to kickoff; probable rotation by Leverkusen ahead of RB Leipzig league fixture (Sep 20) cannot be quantified",
-      "NK Celje expected lineup and injury status not directly verified from primary Slovenian sources"
-    ],
-    "contrary_case": "Celje are reigning Slovenian champions with two consecutive European league-phase appearances and fought to extra time against Slovan Bratislava in the Champions League play-off — they have proven knockout-phase pedigree. They have scored in eight consecutive away matches and are on a run with only one draw in their last 11, meaning they tend to play decisive matches rather than park the bus. If Leverkusen rotate heavily with the RB Leipzig league fixture four days later, and Celje's compact 4-2-3-1 transition game connects as it did in Bratislava (1-1 away), an upset or a draw is a live outcome rather than a tail event.",
-    "summary": "UEFA Europa League league-phase opener at BayArena. Bayer Leverkusen (Bundesliga, new coach Carles Martínez) have a solid start to 2026/27 (4-0 home win vs Union Berlin, 2-2 at Augsburg) and a large home-strength edge in every aggregated metric. NK Celje are Slovenian champions who reached the Champions League play-off round before dropping into this competition, with real European pedigree but a materially lower talent ceiling and mixed domestic form. Market-blind forecast: home 0.68 / draw 0.20 / away 0.12 — strong home favourite, medium confidence due to unknown rotation and Celje's away-scoring consistency.",
-    "id": "daily-20260915T000150Z-m006",
-    "case_id": "daily-20260915T000150Z-m006",
-    "cutoff_at": "2026-09-15T00:03:02.655149+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-15T00:08:09.158306Z",
-    "case_hash": "sha256:d3606eaf14c36ae1",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260915T000150Z-m007": {
-    "market_id": "4192759",
-    "researched_at": "2026-09-15T00:05:52.535435Z",
-    "ranking": [
-      "away",
-      "home",
-      "draw"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Dinamo Zagreb sit 3rd in the 2026/27 Croatian 1. HNL with 13 points from 6 games (4W-1D-1L), averaging 2.3 goals scored and 1.2 conceded per game with 64.2% average possession.",
-        "source_url": "https://statz.ai/team/dinamo-zagreb",
-        "source_name": "Statz — Dinamo Zagreb Stats 2026/2027",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "away",
-        "reliability_note": null
-      },
-      {
-        "claim": "Dinamo Zagreb won 4-2 away at NK Osijek on 2026-09-12 and beat Hajduk-era rivals across recent rounds, showing strong current league form.",
-        "source_url": "https://www.transfermarkt.us/gnk-dinamo-zagreb/spielplan/verein/419/saison_id",
-        "source_name": "Transfermarkt — GNK Dinamo Zagreb Schedule 26/27",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "away",
-        "reliability_note": null
-      },
-      {
-        "claim": "Dinamo Zagreb were eliminated from Champions League qualifying by Viking FK (3-5 aggregate, 2026-08-26), dropping into the Europa League; their European away results this season were mixed.",
-        "source_url": "https://www.espn.com/soccer/team/results/_/id/597/dinamo-zagreb",
-        "source_name": "ESPN — Dinamo Zagreb 2026 Results",
-        "published_at": "2026-08-26T00:00:00Z",
-        "supports": null,
-        "reliability_note": null
-      },
-      {
-        "claim": "Hapoel Be'er Sheva (Israeli champions 2026) have 4 points from 3 Israeli Premier League games (1W-1D-1L, GF5 GA7, GD -2) with poor home form (0W-1D-1L).",
-        "source_url": "https://www.foxsports.com/soccer/hapoel-beer-sheva-team-standings",
-        "source_name": "FOX Sports — Be'er Sheva Israeli Premier League Standings",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "away",
-        "reliability_note": null
-      },
-      {
-        "claim": "An independent tactical/statistical preview projects Dinamo Zagreb as narrow favourites with projected xG Be'er Sheva 1.09 - Dinamo 1.34, expecting a tight match decided by transitions and set pieces.",
-        "source_url": "https://www.youtube.com/watch?v=oFOe0aiAcRM",
-        "source_name": "Tactical Logic AI — H. Beer Sheva vs Dinamo Zagreb Prediction & xG Analysis",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "away",
-        "reliability_note": null
-      },
-      {
-        "claim": "Hapoel Be'er Sheva won 1-0 at home against Red Star Belgrade in a UEFA qualifying 3rd round first leg (2026-08-04), showing competitive European home capability.",
-        "source_url": "https://www.transfermarkt.us/hapoel-beer-sheva/spielplan/verein/2976",
-        "source_name": "Transfermarkt — Hapoel Beer Sheva Schedule 26/27",
-        "published_at": "2026-08-04T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external research.",
-      "Dinamo Zagreb away form signals conflict between sources (Statz shows 0W-1D-1L away early-season snapshot vs Transfermarkt listing a 4-2 away win at Osijek on 2026-09-12); treated as mixed away reliability.",
-      "No direct H2H history found between the clubs; cross-competition strength inference only.",
-      "Israeli Premier League season only 3 rounds old; small-sample form readings for Hapoel Be'er Sheva."
-    ],
-    "contrary_case": "Hapoel Be'er Sheva are reigning Israeli champions playing at home, where they have historically been strong in European qualifiers (e.g. 1-0 home win over Red Star Belgrade in August 2026). Dinamo Zagreb's away record this season is inconsistent — winless in early away league games per one source and just eliminated in Champions League qualifying by Viking FK (losing the away leg 1-3). If Be'er Sheva's compact defensive block and home atmosphere frustrate Dinamo's possession game, a home win or grinding draw is a realistic outcome.",
-    "summary": "UEFA Europa League league-phase match: Hapoel Be'er Sheva (Israeli champions, 6th domestically with 4 pts from 3 games, poor home form 0W-1D-1L) host GNK Dinamo Zagreb (3rd in Croatian HNL, 4W-1D-1L, strong overall but eliminated from CL qualifying by Viking FK and with mixed away signals). External tactical preview projects Dinamo as narrow favourites (xG 1.09 vs 1.34). Market-blind forecast: away 0.42 / home 0.30 / draw 0.28 — Dinamo Zagreb moderate favourites with substantial draw probability given cup-European dynamics and the hosts' champion pedigree at home. Medium confidence, no vetoes.",
-    "id": "daily-20260915T000150Z-m007",
-    "case_id": "daily-20260915T000150Z-m007",
-    "cutoff_at": "2026-09-15T00:05:52.535435+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-15T00:08:09.158306Z",
-    "case_hash": "sha256:3627692af4a8b238",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260915T000150Z-m008": {
-    "market_id": "4192765",
-    "researched_at": "2026-09-15T00:03:33.526876Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Olympiacos are 3rd in the Greek Super League 2026/27 with 7 points from 3 matches (2W 1D 0L, 3 GF / 1 GA), unbeaten domestically.",
-        "source_url": "https://www.olympiacos.org/en/vathmologies/super-league",
-        "source_name": "Olympiacos.org (official Super League standings)",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Official club standings table."
-      },
-      {
-        "claim": "Olympiacos won 4 of their last 6 matches in all competitions (1 draw, 1 loss) and won 2 of 3 home games this season.",
-        "source_url": "https://www.wincomparator.com/predictions/olympiacos-jagiellonia-bialystok-8786940",
-        "source_name": "Wincomparator match preview",
-        "published_at": "2026-09-09T16:00:00Z",
-        "supports": "home",
-        "reliability_note": "Aggregator form stats, secondary source."
-      },
-      {
-        "claim": "Olympiacos were eliminated in Champions League 3rd qualifying round (0W 1D 1L, GD -1) and dropped into the Europa League league phase.",
-        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Olympiacos_F.C._season",
-        "source_name": "Wikipedia - 2026-27 Olympiacos F.C. season",
-        "published_at": "2026-08-30T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": "Wikipedia season page, updated to 30 Aug 2026."
-      },
-      {
-        "claim": "Jagiellonia have won 7 of their previous 11 matches and hold a 50% win rate on the road this campaign, sitting 5th in the Ekstraklasa.",
-        "source_url": "https://www.forebet.com/en/football/matches/olympiacos-fc-jagiellonia-2550340",
-        "source_name": "Forebet match preview",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Aggregator form stats."
-      },
-      {
-        "claim": "Jagiellonia average 3.67 goals per game over their last 6 (2.33 scored, 1.33 conceded), with over 2.5 goals in 83% of those matches.",
-        "source_url": "https://www.wincomparator.com/predictions/olympiacos-jagiellonia-bialystok-8786940",
-        "source_name": "Wincomparator match preview",
-        "published_at": "2026-09-09T16:00:00Z",
-        "supports": "away",
-        "reliability_note": "Aggregator stats against mixed-quality opposition; small sample."
-      },
-      {
-        "claim": "Independent xG-style analysis projects Olympiacos as measured home favourites with projected xG 1.75 vs 0.80 for Jagiellonia.",
-        "source_url": "https://www.youtube.com/watch?v=RygxSIKrMaA",
-        "source_name": "Tactical Logic AI (YouTube preview)",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Automated YouTube analytical preview; low-authority but methodologically explicit."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot build_failed:team_unresolved; assessment based solely on external research, no internal feature pipeline used.",
-      "Jagiellonia's recent sample (last 6 matches) is small and inflated by high-scoring Ekstraklasa outings; opponent-quality adjustment is judgmental.",
-      "No head-to-head history between these clubs; cross-competition baseline uncertainty is elevated."
-    ],
-    "contrary_case": "Jagiellonia arrive in strong scoring form (2.33 goals per game over last 6, 7 wins in 11) and are dangerous in transition and from set pieces; Olympiacos's domestic form has been defensively solid but low-volume going forward (3 goals in 3 league games) and they showed vulnerability in Champions League qualifying, so a tight, low-scoring draw or an efficient away smash-and-grab is entirely plausible.",
-    "summary": "UEFA Europa League league-phase opener at Karaiskakis. Olympiacos (3rd in Greece, unbeaten domestically but beaten in UCL qualifying) host Jagiellonia Bialystok (5th in Ekstraklasa, 7 wins in 11, 50% away win rate). Home advantage, a stingier defense (0.67 conceded per game recently) and squad depth favour Olympiacos, while Jagiellonia's superior scoring volume and road efficiency keep the away side live. Blending home-favourable xG projections with Jagiellonia's transition threat yields home 0.48 / draw 0.27 / away 0.25, medium confidence, no vetoes.",
-    "id": "daily-20260915T000150Z-m008",
-    "case_id": "daily-20260915T000150Z-m008",
-    "cutoff_at": "2026-09-15T00:03:33.526876+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-15T00:08:09.158306Z",
-    "case_hash": "sha256:d2cd7fdc633fdfce",
-    "template_version": "1",
-    "status": "PENDING"
-  },
   "daily-20260915T000150Z-m009": {
     "market_id": "4192753",
     "researched_at": "2026-09-15T00:06:51.558875Z",
@@ -461,6 +167,289 @@
     "phase": "T24",
     "created_at": "2026-09-15T00:08:09.158306Z",
     "case_hash": "sha256:6e58449ffd4a2bab",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260915T000150Z-m011": {
+    "market_id": "4192762",
+    "researched_at": "2026-09-15T00:04:58.992819Z",
+    "ranking": [
+      "home",
+      "away",
+      "draw"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "AZ Alkmaar top the Eredivisie with an unbeaten start (5W-1D-0L, 16 pts from 6 matches, +11 GD), including a 3-2 away win at Heerenveen and a 1-1 home draw vs Willem II on Sept 11, 2026",
+        "source_url": "https://www.goal.com/en/team/az-alkmaar/table/3kfktv64h7kg7zryax1wktr5r",
+        "source_name": "Goal.com - AZ Alkmaar Tables & Standings 2026/2027",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "aggregated league table; standings verified across Goal/FotMob/FOX with minor matchday lag"
+      },
+      {
+        "claim": "AZ have won their last 5 matches in all competitions (16 scored, 5 conceded), with attack described as 'firing on all cylinders'",
+        "source_url": "https://www.fotmob.com/en-GB/teams/10229/overview/az-alkmaar",
+        "source_name": "FotMob - AZ Alkmaar team overview",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "form summary from stats provider"
+      },
+      {
+        "claim": "Sunderland lost 0-2 at home to Arsenal on Sept 12, 2026 in the Premier League and drew 1-1 at Brentford on Sept 5; they won 1-0 vs Hull City in the EFL Cup on Sept 8",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/366/sunderland",
+        "source_name": "ESPN - Sunderland Results",
+        "published_at": "2026-09-13T00:00:00Z",
+        "supports": null,
+        "reliability_note": "results list, unambiguous"
+      },
+      {
+        "claim": "Sunderland's Habib Diarra is sidelined with a hamstring injury until late October 2026",
+        "source_url": "https://www.fotmob.com/matches/sunderland-vs-az-alkmaar/2w4bg3",
+        "source_name": "FotMob - Sunderland vs AZ Alkmaar match page (injury report)",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "single-source injury listing"
+      },
+      {
+        "claim": "European football returns to Sunderland's Stadium of Light for the first time in 53 years; local preview expects a tight game with Sunderland edging it 1-0, citing strong home atmosphere but acknowledging AZ are 'in really good form, really good side, European experience'",
+        "source_url": "https://www.youtube.com/watch?v=DwYzWZGai3g",
+        "source_name": "WTF Sunderland Podcast (YouTube) - Europa League Preview",
+        "published_at": "2026-09-13T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "fan podcast, biased toward Sunderland; useful only as sentiment/atmosphere signal"
+      },
+      {
+        "claim": "Match preview notes AZ travel to England off the back of a 3-2 away win at SC Heerenveen and the Willem II draw, keeping Maarten Martens' side firmly in the top half of the Eredivisie",
+        "source_url": "https://www.goal.com/en/news/sunderland-az-alkmaar-uefa-europa-league-preview/bltc7528f50e7c2402f",
+        "source_name": "Goal.com - Sunderland vs AZ Alkmaar UEFA Europa League preview",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "editorial preview"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "feature_snapshot unavailable (build_failed:team_unresolved); assessment based on external research only",
+      "no head-to-head history between the clubs; cross-league strength inferred indirectly",
+      "Eredivisie form quality may be inflated relative to Premier League opposition level"
+    ],
+    "contrary_case": "Sunderland are at home at a sold-out Stadium of Light hosting European football for the first time in 53 years — a significant atmospheric edge. AZ's flawless Eredivisie record has come entirely against Dutch opposition; the step up to face a Premier League side is untested this season, and Dutch league form has historically translated imperfectly away in England. AZ also conceded twice at home to bottom-side Willem II in their most recent outing, and Sunderland beat Hull midweek and drew at Brentford, showing competitive top-flight fitness. A narrow Sunderland win (as local previews predict) is entirely plausible.",
+    "summary": "UEFA Europa League league-phase opener at the Stadium of Light. AZ arrive as Eredivisie leaders (unbeaten, 16 scored in 6) and in clearly stronger domestic form than Sunderland, who lost 0-2 to Arsenal at the weekend and miss Habib Diarra. However, Sunderland's home advantage, PL-level baseline quality, and the raucous 53-year European reunion crowd partially offset AZ's form edge. Forecast: home 0.38 / draw 0.27 / away 0.35 — a near coin-flip slightly tilted to Sunderland, with AZ's European experience keeping the away side competitive. Medium confidence, no vetoes.",
+    "id": "daily-20260915T000150Z-m011",
+    "case_id": "daily-20260915T000150Z-m011",
+    "cutoff_at": "2026-09-15T00:04:58.992819+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-15T00:08:09.158306Z",
+    "case_hash": "sha256:3782d4dbf2937a92",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260915T000150Z-m012": {
+    "market_id": "4182981",
+    "researched_at": "2026-09-15T00:02:50.304843Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "high",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Barcelona have a perfect 4W-0D-0L league record with +15 goal difference, sitting atop La Liga",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401882871/racing-santander-barcelona",
+        "source_name": "ESPN",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Barcelona scored 21 goals and conceded 5 over their last six matches in all competitions, including a 4-2 league win over Levante and a 5-1 Champions League win over Feyenoord",
+        "source_url": "https://ghanasoccernet.com/latest-predictions/fc-barcelona-vs-racing-santander-prediction-preview-h2h-and-team-news-16-09-26",
+        "source_name": "GhanaSoccernet",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Racing Santander's last five league matches: W2 D1 L2, scoring 9 and conceding 9, including a 3-2 away loss at Rayo Vallecano and 1-0 loss at Getafe",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401882871/racing-santander-barcelona",
+        "source_name": "ESPN",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Racing are without Andres Martin through injury; their defensive record has been a major concern this season",
+        "source_url": "https://www.goal.com/en/news/barcelona-racing-santander-laliga-preview/blte6f988bebddc2e7d",
+        "source_name": "Goal.com",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Racing Santander showed attacking resilience with a 2-1 comeback win over Deportivo Alavés on Matchday 5, with Yassir Zabiri scoring twice (5 La Liga goals this season)",
+        "source_url": "https://www.goal.com/en/news/barcelona-racing-santander-laliga-preview/blte6f988bebddc2e7d",
+        "source_name": "Goal.com",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "away",
+        "reliability_note": null
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external research",
+      "No access to expected lineups or late injury news; kickoff is ~43h after research time",
+      "Racing Santander is a newly promoted side with limited top-flight sample (5 matches)"
+    ],
+    "contrary_case": "Racing arrive with genuine momentum from a comeback 2-1 win over Alavés and have scored in 4 of 5 league matches, with Zabiri in good scoring form (5 goals). Barcelona face fixture congestion with a Champions League campaign running concurrently, and heavy favorites at home occasionally drop points against compact low blocks — Racing have already drawn with Villarreal this season and their away losses were both by a single goal, so a draw or an upset is not implausible if Barcelona rotate heavily or waste chances.",
+    "summary": "La Liga Round 6 at Spotify Camp Nou. Barcelona are in dominant form: perfect league record (4/4 wins, +15 GD), 21 goals in their last six matches across competitions under Hansi Flick. Newly promoted Racing Santander (7 pts from 5, W2 D1 L2, 9/9 goals) have shown attacking spirit (Zabiri 5 goals, 2-1 comeback vs Alavés) but a leaky defense and limited squad depth. The talent and form gulf at home is decisive: forecast home 0.80 / draw 0.13 / away 0.07, high confidence, no veto.",
+    "id": "daily-20260915T000150Z-m012",
+    "case_id": "daily-20260915T000150Z-m012",
+    "cutoff_at": "2026-09-15T00:02:50.304843+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-15T00:08:09.158306Z",
+    "case_hash": "sha256:565a9339826641f1",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260915T000150Z-m013": {
+    "market_id": "4182985",
+    "researched_at": "2026-09-15T00:06:45.152201Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Athletic Club sit 9th with 7 points from 5 games while Levante are 13th with 5 points; Athletic have taken 7 points from their last three matches (form W-W-D) versus Levante's mixed L-D-W-D-L run.",
+        "source_url": "https://www.whoscored.com/matches/1994183/preview/spain-laliga-2026-2027-levante-athletic-club",
+        "source_name": "WhoScored statistical preview",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Aggregated league table and form data; high reliability for factual standings."
+      },
+      {
+        "claim": "Athletic have won 8 and drawn 3 of their last 11 meetings with Levante (all-time H2H 17 wins for Athletic, 5 for Levante, 4 draws), a strong historical away-side edge.",
+        "source_url": "https://www.sportsmole.co.uk/football/athletic-bilbao/preview/levante-vs-athletic-bilbao-prediction-team-news-lineups_605140.html",
+        "source_name": "Sports Mole match preview",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Established preview outlet; H2H figures corroborated by FotMob."
+      },
+      {
+        "claim": "Athletic arrive with significant defensive/attacking absences: D. Vivian and U. Egiluz out, G. Guruzeta, P. Canales and Beñat Prodos injured/doubtful, and Iñaki Williams questionable (ankle), weakening the away squad depth.",
+        "source_url": "https://www.thestatszone.com/levante-vs-athletic-bilbao-preview-team-news-prediction-223985",
+        "source_name": "The Stats Zone preview",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Team-news listings broadly consistent with WhoScored injury board."
+      },
+      {
+        "claim": "Levante's home form this season includes a 5-2 win over Betis and goalless draws away to Osasuna and Málaga, showing competitive resilience at Estadio Ciudad de Valencia despite a 2-4 home loss to Barcelona.",
+        "source_url": "https://eaglepredict.com/predictions/match/rayo-vallecano-vs-levante-ud-prediction-la-liga-16-03-2026",
+        "source_name": "EaglePredict season results feed",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "Match-result feed page; recent-results data appears current despite older URL slug."
+      },
+      {
+        "claim": "An independent xG model projects a near-even match (xG Levante 1.38 - Athletic 1.20, BTTS 32%), suggesting a one-goal game with substantial draw probability.",
+        "source_url": "https://www.youtube.com/watch?v=kVnOEGnQFPE",
+        "source_name": "Tactical Logic AI (YouTube preview)",
+        "published_at": "2026-09-13T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "Small automated channel; model methodology unverifiable, low-to-medium weight."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Feature snapshot unavailable (build_failed:fixture_unresolved); assessment based solely on external research sources.",
+      "No access to team training reports; final lineup and late injury news (notably I. Williams fitness) may shift outcome probabilities.",
+      "Pre-cutoff public form data limited to first five gameweeks of the 2026-27 season; small-sample caveats apply."
+    ],
+    "contrary_case": "Athletic's favoritism could prove overstated: they travel without Dani Vivian and Unai Egiluz at the back, may lack Guruzeta and a doubtful Iñaki Williams up front, and their strong recent run (wins over Celta/Atleti-level opponents) came with heavier personnel. Levante have already beaten Betis 5-2 at home this season and have drawn two of five league games, so a home draw or an upset home win at Ciutat de València is a live outcome — the all-time H2H edge also predates Levante's current promotion cycle.",
+    "summary": "La Liga Gameweek 6 at Estadio Ciudad de València. Athletic Club (9th, 7 pts, 7 from last 3) visit Levante (13th, 5 pts). Market-blind assessment: away side holds a clear quality, form and H2H edge (8W-3D in last 11 meetings), but a heavy injury list (Vivian, Egiluz out; Guruzeta, Canales, I. Williams doubtful) and Levante's solid home outputs (5-2 vs Betis) temper that edge. Forecast: away 0.45 / draw 0.28 / home 0.27, medium confidence, no vetoes.",
+    "id": "daily-20260915T000150Z-m013",
+    "case_id": "daily-20260915T000150Z-m013",
+    "cutoff_at": "2026-09-15T00:06:45.152201+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-15T00:08:09.158306Z",
+    "case_hash": "sha256:566e7a0531b11124",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "edge-sized-v2:20260915T000150Z:4192768": {
+    "market_id": "4192768",
+    "researched_at": "2026-09-15T00:03:02.655149Z",
+    "forecast_probabilities": {
+      "home": "0.68",
+      "draw": "0.2",
+      "away": "0.12"
+    },
+    "confidence": "medium",
+    "evidence": [
+      {
+        "claim": "Bayer Leverkusen beat 1. FC Union Berlin 4-0 at home in Bundesliga Matchday 2 (first win of the 2026/27 season)",
+        "source_url": "https://www.bayer04.de/en-us",
+        "source_name": "bayer04.de (official club site)",
+        "published_at": "2026-09-11T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "official club match report"
+      },
+      {
+        "claim": "Leverkusen drew 2-2 away at FC Augsburg on Bundesliga Matchday 3 (Sep 12), salvaging a point with an 89th-minute equaliser",
+        "source_url": "https://www.bayer04.de/en-us",
+        "source_name": "bayer04.de (official club site)",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "official club match report; shows Leverkusen not fully dominant away but unrelated to home fixture strength"
+      },
+      {
+        "claim": "Aggregated power rankings show Leverkusen strong at home (power 77.7, last-5 home avg 2.80 goals scored vs 1.07 conceded) while Celje's away power is 45.2",
+        "source_url": "https://www.soccervital.com/bayer-leverkusen-vs-nk-celje-soccer-prediction-jggag8jj4.html",
+        "source_name": "SoccerVital",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "third-party aggregation site; directional indicator only"
+      },
+      {
+        "claim": "NK Celje reached the 2026/27 Champions League play-off round, eliminating Egnatia and Ararat-Armenia before falling 3-2 on aggregate to Slovan Bratislava, dropping into the Europa League league phase",
+        "source_url": "https://en.wikipedia.org/wiki/NK_Celje",
+        "source_name": "Wikipedia (NK Celje European record)",
+        "published_at": "2026-09-10T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "shows Celje is a credible European competitor, not a passive minnow; supports the contrary case"
+      },
+      {
+        "claim": "Celje sit 3rd in the 2026/27 Slovenian First League (11 pts from 6 matches) with recent results including a 0-1 home loss to Koper (Sep 6) but a 3-0 cup win at Rudar Velenje (Sep 9) and have scored in eight consecutive away matches",
+        "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/59030--celje",
+        "source_name": "UEFA.com club page",
+        "published_at": "2026-09-09T00:00:00Z",
+        "supports": null,
+        "reliability_note": "mixed form; away-scoring streak slightly raises draw/away tails"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "feature_snapshot build_failed:team_unresolved — internal T-24 feature snapshot unavailable; assessment based solely on external research evidence",
+      "no access to team news/lineups closer to kickoff; probable rotation by Leverkusen ahead of RB Leipzig league fixture (Sep 20) cannot be quantified",
+      "NK Celje expected lineup and injury status not directly verified from primary Slovenian sources"
+    ],
+    "contrary_case": "Celje are reigning Slovenian champions with two consecutive European league-phase appearances and fought to extra time against Slovan Bratislava in the Champions League play-off — they have proven knockout-phase pedigree. They have scored in eight consecutive away matches and are on a run with only one draw in their last 11, meaning they tend to play decisive matches rather than park the bus. If Leverkusen rotate heavily with the RB Leipzig league fixture four days later, and Celje's compact 4-2-3-1 transition game connects as it did in Bratislava (1-1 away), an upset or a draw is a live outcome rather than a tail event.",
+    "summary": "UEFA Europa League league-phase opener at BayArena. Bayer Leverkusen (Bundesliga, new coach Carles Martínez) have a solid start to 2026/27 (4-0 home win vs Union Berlin, 2-2 at Augsburg) and a large home-strength edge in every aggregated metric. NK Celje are Slovenian champions who reached the Champions League play-off round before dropping into this competition, with real European pedigree but a materially lower talent ceiling and mixed domestic form. Market-blind forecast: home 0.68 / draw 0.20 / away 0.12 — strong home favourite, medium confidence due to unknown rotation and Celje's away-scoring consistency.",
+    "id": "edge-sized-v2:20260915T000150Z:4192768",
+    "case_id": "edge-sized-v2:20260915T000150Z:4192768",
+    "cutoff_at": "2026-09-15T00:03:02.655149+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-15T00:08:09.158306Z",
+    "case_hash": "sha256:38d87dabe7af9493",
     "template_version": "1",
     "status": "PENDING"
   }

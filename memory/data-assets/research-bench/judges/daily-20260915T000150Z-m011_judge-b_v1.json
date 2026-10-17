@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260915T000150Z-m011",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:c359edd15d76733783ddc14753760c7941fcb529638c0ca1c06b0d369de82fa1",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0-goal-com-az-alkmaar-tables-standings-2026-2027",
+    "evidence-1-fotmob-az-alkmaar-team-overview",
+    "evidence-2-espn-sunderland-results",
+    "evidence-5-goal-com-sunderland-vs-az-alkmaar-uefa-europa-league-preview"
+  ],
+  "rationale": "The research is broadly sound: league standings are cross-verified across multiple providers (evidence-0), Sunderland's recent results are unambiguous (evidence-2), the injury report is plausibly sourced though single-source (evidence-3), and the fan podcast is correctly downweighted as a sentiment-only signal (evidence-4). The forecast distribution (0.38/0.27/0.35) is coherent with the stated ranking and the assessment honestly surfaces a contrary case, limitations, and the Eredivisie-vs-PL form-inflation risk. However, there is a material internal inconsistency: evidence-1 claims AZ 'won their last 5 matches in all competitions', while evidence-0 and evidence-6 both record a 1-1 home draw vs Willem II on Sept 11 — AZ's most recent outing before cutoff. This inflated streak feeds directly into the 'away' form edge, so the away probability may be modestly overstated even if the near-coin-flip overall shape is reasonable. Additional minor inconsistency: evidence-6 says AZ are 'firmly in the top half' while evidence-0 has them top of the table (likely editorial lag, low impact). Also, evidence-5 is used only for atmosphere framing, which is appropriate. No vetoes: no fabricated-looking data, no hindsight leakage, sources are dated at/before cutoff, and the probability skew is mild relative to the uncertainty acknowledged. WATCH rather than CLEAR due to the contradictory form-streak claim underpinning the away tilt.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5564e301-885c-4266-a8b1-1a4d462e3ed0",
+    "run_id": "5564e301-885c-4266-a8b1-1a4d462e3ed0",
+    "model": "glm-5.2"
+  }
+}

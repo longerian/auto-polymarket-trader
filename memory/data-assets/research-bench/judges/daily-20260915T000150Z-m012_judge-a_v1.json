@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260915T000150Z-m012",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0aa3aff2798fe6ca6c77ec34be32c43cdf936cf75f2c9ec2850b7de93bab9ed4",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-1-ghanasoccernet",
+    "evidence-2-espn",
+    "evidence-3-goal-com",
+    "evidence-4-goal-com"
+  ],
+  "rationale": "Research is adequate for a CLEAR label. Evidence base is coherent and mutually corroborating: ESPN confirms Barcelona's perfect 4W-0D-0L league record and +15 GD (evidence-0-espn), GhanaSoccernet corroborates recent scoring form (21 scored, 5 conceded over six matches, evidence-1-ghanasoccernet), and two Goal.com items cover Racing's injury (Andres Martin out) and defensive frailty (evidence-3-goal-com) while fairly noting Racing's attacking resilience and Zabiri's form (evidence-4-goal-com). The contrary case is explicitly stated and reasonable (fixture congestion, rotation risk, low-block draws), showing non-one-sided reasoning. Ranking home > draw > away with 0.80/0.13/0.07 and 'high' confidence is proportionate to the demonstrated form and talent gulf at home against a newly promoted side. Source reliability is acceptable: two items from ESPN (major sports outlet), two from Goal.com (reputable football media), one from GhanaSoccernet (lower tier but used only as corroboration, not sole basis). No stale evidence (all published within 3 days of cutoff), no schema issues, market_id consistent. Deductions limiting confidence: the feature snapshot failed (team_unresolved), no lineup/injury coverage for Barcelona themselves despite ~43h to kickoff, and Racing's small top-flight sample (5 matches) makes away-side form estimates noisy. These are limitations, not red flags; none undermine the core home-dominance thesis.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:77937cfb-f5db-419c-90ef-8b642b9e7ba9",
+    "run_id": "77937cfb-f5db-419c-90ef-8b642b9e7ba9",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m009",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0-the-athletic-olympique-lyonnais-schedule-fixtures-2026-27",
+          "evidence-1-yahoo-sports-bein-sports-lyon-season-results",
+          "evidence-2-sports-mole-preview-anderlecht-vs-lyon",
+          "evidence-3-yahoo-sports-preview-anderlecht-vs-lyon",
+          "evidence-4-yahoo-sports-preview-anderlecht-vs-lyon-h2h",
+          "evidence-5-yahoo-sports-preview-anderlecht-vs-lyon-team-news"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.82,
+        "material_evidence_ids": [
+          "evidence-0-the-athletic-olympique-lyonnais-schedule-fixtures-2026-27",
+          "evidence-1-yahoo-sports-bein-sports-lyon-season-results",
+          "evidence-2-sports-mole-preview-anderlecht-vs-lyon",
+          "evidence-3-yahoo-sports-preview-anderlecht-vs-lyon",
+          "evidence-4-yahoo-sports-preview-anderlecht-vs-lyon-h2h",
+          "evidence-5-yahoo-sports-preview-anderlecht-vs-lyon-team-news",
+          "evidence-6-transfermarkt-rsc-anderlecht-vs-olympique-lyon-picks-16-09-2026"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

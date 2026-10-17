@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m013",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:796a24a5a6ca103182bf3945e4c14e45dac7b87c3a8b81e65f73ffb7e67331a3",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-whoscored-statistical-preview",
+    "evidence-1-sports-mole-match-preview",
+    "evidence-2-the-stats-zone-preview"
+  ],
+  "rationale": "The core away-favoring case rests on high-reliability sources: WhoScored for table/form facts, Sports Mole (corroborated by FotMob) for H2H, and The Stats Zone for injuries — all published pre-cutoff. The ranking (away > draw > home) and forecast (0.45/0.28/0.27) are consistent with this evidence base and appropriately tempered by the injury picture and Levante's home resilience. Weaknesses exist but are disclosed and handled: the EaglePredict item (evidence-3) has a URL slug inconsistent with its claimed content and is a low-tier feed; the xG projection (evidence-4) is from an unverifiable small YouTube channel. Both were correctly weighted toward 'draw' support only and did not drive the headline conclusion. Limitations (no feature snapshot, small 5-gameweek sample, lineup uncertainty) are honestly stated, and the contrary_case is substantive rather than perfunctory. No schema or market-blindness violations detected; market_id binding and ranking/forecast coherence check out. Minor deduction for reliance on two low-quality sources even as secondary support; not enough to downgrade below CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:454a7458-60c4-47f8-8223-eb9fd02fb5ff",
+    "run_id": "454a7458-60c4-47f8-8223-eb9fd02fb5ff",
+    "model": "glm-5.2"
+  }
+}

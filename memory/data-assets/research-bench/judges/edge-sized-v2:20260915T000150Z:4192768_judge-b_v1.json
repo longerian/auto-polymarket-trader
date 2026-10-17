@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260915T000150Z:4192768",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:190257aeb96e9f0f48ecd6904c5b15e6724ec9f5726079efaa914058fdde588e",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-bayer04-de-official-club-site",
+    "evidence-1-bayer04-de-official-club-site",
+    "evidence-2-soccervital",
+    "evidence-3-wikipedia-nk-celje-european-record",
+    "evidence-4-uefa-com-club-page"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Source quality is mixed but appropriate: two official club match reports (bayer04.de) directly verify Leverkusen's recent domestic form; UEFA.com and Wikipedia provide credible context on Celje's European pedigree and mixed domestic form; the only quantitative home/away edge (evidence-2, SoccerVital) is correctly flagged as a directional third-party aggregation rather than treated as authoritative. The assessor disclosed key limitations honestly — the internal T-24 feature snapshot failed (team_unresolved), lineup/rotation risk before the RB Leipzig fixture is unquantified, and Celje's injury/lineup status is unverified — and downgraded confidence to medium accordingly, which is the right calibration response. Notably, the packet builds a genuine contrary_case (Celje's away-scoring streak, knockout pedigree, rotation risk) rather than one-sided confirmation, and the null-support evidence-4 was retained instead of cherry-picked. The 0.68/0.20/0.12 forecast is a plausible mapping of the stated evidence to a strong-but-not-overwhelming home favourite; nothing in the packet suggests the probabilities are unsupported by the cited material. Residual weaknesses: the forecast's precise numeric calibration rests mainly on one aggregation site, and the home-form sample is only two Bundesliga matches — this justifies medium rather than high confidence, but not a WATCH. No schema, market-binding, or market-blindness violations observed. Verdict: CLEAR with moderate confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ebf6da15-a340-4f46-9d51-ff632445e106",
+    "run_id": "ebf6da15-a340-4f46-9d51-ff632445e106",
+    "model": "glm-5.2"
+  }
+}

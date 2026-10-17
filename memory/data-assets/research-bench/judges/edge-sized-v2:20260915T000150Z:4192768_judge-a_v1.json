@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260915T000150Z:4192768",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:190257aeb96e9f0f48ecd6904c5b15e6724ec9f5726079efaa914058fdde588e",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-bayer04-de-official-club-site",
+    "evidence-1-bayer04-de-official-club-site",
+    "evidence-2-soccervital",
+    "evidence-3-wikipedia-nk-celje-european-record",
+    "evidence-4-uefa-com-club-page"
+  ],
+  "rationale": "Evidence base is adequate and honestly sourced. Two items are official club match reports (bayer04.de) directly confirming Leverkusen's home and away domestic results — primary-source quality. Celje's European pedigree is corroborated by Wikipedia with a dated, specific claims chain (Egnatia, Ararat-Armenia, 3-2 agg vs Slovan Bratislava), and current domestic form/away-scoring streak by the UEFA.com club page — both reasonably reliable for directional purposes. The weakest item is SoccerVital (third-party aggregation, self-labeled 'directional indicator only'), but it is used only to corroborate the home-strength edge already supported by official results, not as the load-bearing source. Reasoning quality is strong: the assessment states an explicit market-blind forecast (0.68/0.20/0.12), matches its 'medium' confidence to articulated uncertainties (unknown Leverkusen rotation ahead of RB Leipzig, Celje lineup unverified), includes a genuine contrary_case grounded in cited evidence rather than boilerplate, and discloses the internal feature-snapshot build failure (team_unresolved) as a limitation rather than hiding it. No cherry-picking detected: contrary and mixed-form evidence (Augsburg draw, Koper loss, away-scoring streak) is included. Gaps (no lineup/team news, snapshot failure) justify medium confidence but do not rise to a WATCH flag, since the probability forecast already prices them in. Label CLEAR at 0.8 confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:06214332-5cd3-47f0-b8a5-0b72cd0dc506",
+    "run_id": "06214332-5cd3-47f0-b8a5-0b72cd0dc506",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260915T000150Z-m009",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:ce8e9062d9cfd7c44270547fccc9a39eb24fafef9742d059f60a6bc3f57a900b",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-the-athletic-olympique-lyonnais-schedule-fixtures-2026-27",
+    "evidence-1-yahoo-sports-bein-sports-lyon-season-results",
+    "evidence-2-sports-mole-preview-anderlecht-vs-lyon",
+    "evidence-3-yahoo-sports-preview-anderlecht-vs-lyon",
+    "evidence-4-yahoo-sports-preview-anderlecht-vs-lyon-h2h",
+    "evidence-5-yahoo-sports-preview-anderlecht-vs-lyon-team-news"
+  ],
+  "rationale": "The research is well-structured and internally coherent. Sources are mainstream sports journalism (The Athletic, beIN/Yahoo, Sports Mole, Transfermarkt) appropriate for a pre-match football assessment; all are dated within two days of the cutoff. Evidence spans both sides: Lyon's form and away record, Anderlecht's home strength and European home scoring run, sparse H2H, injuries, and a low-scoring profile — matching the stated probability forecast (away 0.42 / home 0.30 / draw 0.28) and the ranking away > home > draw. The contrary case is explicitly articulated (Anderlecht's six-match home unbeaten run, Sikan's UEL form, Lyon's non-dominant away displays), showing the researcher did not cherry-pick. Limitations are honestly disclosed (feature snapshot unavailable, unconfirmed lineups, sparse H2H) and confidence is appropriately medium. Minor deductions: reliance on multiple items from a single Yahoo preview for team news/H2H/injuries concentrates source risk, and 'three consecutive away matches unbeaten' is a modest sample; H2H of one dated match has limited predictive value — but these weaken confidence, not validity. No hindsight leakage indicators, no vetoes, no unsupported claims. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:5f18bc09-9836-4ae2-86b3-b770f63bc8dd",
+    "run_id": "5f18bc09-9836-4ae2-86b3-b770f63bc8dd",
+    "model": "glm-5.2"
+  }
+}

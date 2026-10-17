@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m013",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-whoscored-statistical-preview",
+          "evidence-1-sports-mole-match-preview",
+          "evidence-2-the-stats-zone-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-whoscored-statistical-preview",
+          "evidence-1-sports-mole-match-preview",
+          "evidence-2-the-stats-zone-preview"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

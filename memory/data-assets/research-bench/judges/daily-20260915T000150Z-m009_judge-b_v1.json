@@ -1,0 +1,24 @@
+{
+  "case_id": "daily-20260915T000150Z-m009",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:ce8e9062d9cfd7c44270547fccc9a39eb24fafef9742d059f60a6bc3f57a900b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-the-athletic-olympique-lyonnais-schedule-fixtures-2026-27",
+    "evidence-1-yahoo-sports-bein-sports-lyon-season-results",
+    "evidence-2-sports-mole-preview-anderlecht-vs-lyon",
+    "evidence-3-yahoo-sports-preview-anderlecht-vs-lyon",
+    "evidence-4-yahoo-sports-preview-anderlecht-vs-lyon-h2h",
+    "evidence-5-yahoo-sports-preview-anderlecht-vs-lyon-team-news",
+    "evidence-6-transfermarkt-rsc-anderlecht-vs-olympique-lyon-picks-16-09-2026"
+  ],
+  "rationale": "All seven evidence items are dated 2026-09-13/2026-09-14, before the 2026-09-15T00:06:51Z cutoff, with no hindsight indicators. Sources are reputable sports outlets (The Athletic, beIN/Yahoo, Sports Mole, Transfermarkt) appropriate for form, team news, and H2H claims. The ranking (away > home > draw) with forecast 0.42/0.28/0.30 is a reasonable, hedged synthesis: Lyon's overall quality and away form are weighed against Anderlecht's strong home/European record (evidence-2, evidence-3) and low-scoring profile (evidence-6), with injuries (evidence-5) tilting toward away. The contrary_case explicitly and fairly articulates the home-side counterargument, and limitations honestly disclose the failed feature snapshot, unconfirmed lineups, and sparse H2H. Minor deductions: reliance on journalistic projections, single-source H2H with limited predictive value, and no reliability notes attached to any evidence item — none rising to WATCH level. Research quality and reasoning adequacy are sound for a medium-confidence assessment.",
+  "packet_digest_copy": "sha256:ce8e9062d9cfd7c44270547fccc9a39eb24fafef9742d059f60a6bc3f57a900b",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:8100612f-8e35-4480-84c4-5abb8d2241f2",
+    "run_id": "8100612f-8e35-4480-84c4-5abb8d2241f2",
+    "model": "glm-5.2"
+  }
+}

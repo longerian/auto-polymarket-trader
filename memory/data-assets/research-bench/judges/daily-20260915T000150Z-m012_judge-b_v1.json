@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260915T000150Z-m012",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:0aa3aff2798fe6ca6c77ec34be32c43cdf936cf75f2c9ec2850b7de93bab9ed4",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-1-ghanasoccernet",
+    "evidence-2-espn",
+    "evidence-3-goal-com",
+    "evidence-4-goal-com"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. The ranking (home > draw > away) is directly supported by the evidence: evidence-0 (Barcelona's perfect 4W-0D-0L record, +15 GD, ESPN) and evidence-2 (Racing's W2 D1 L2, 9/9 goals, ESPN) together establish a large form and quality gap, corroborated by evidence-1's scoring aggregate (21 scored, 5 conceded over six matches) and evidence-3's injury/defense concerns for Racing. Sources are mainstream (ESPN, Goal.com) plus one secondary aggregator (GhanaSoccernet), with publication dates all pre-cutoff. The home probability of 0.80 for a top-form Barcelona side hosting a newly promoted team with a leaky defense is within a reasonable range. Contrary evidence (evidence-4, Racing's attacking resilience and Zabiri's form) is acknowledged and incorporated via the contrary_case rather than ignored, and the away tail (0.07) is not zero, showing the reasoning is not one-sided. Limitations are honestly disclosed (missing feature snapshot, no lineup news, 43h gap to kickoff), none of which undermine the conclusion. Minor deductions: no reliability_notes on any evidence item, reliance on one low-tier source (GhanaSoccernet), and the 0.80 point estimate sits at the aggressive end given Barcelona's concurrent Champions League fixture congestion and possible rotation — but these warrant monitoring, not escalation. No veto triggers present. Label: CLEAR, packet_digest: sha256:0aa3aff2798fe6ca6c77ec34be32c43cdf936cf75f2c9ec2850b7de93bab9ed4",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:a5847279-5594-4f0f-8eab-ae2b6dd08ae2",
+    "run_id": "a5847279-5594-4f0f-8eab-ae2b6dd08ae2",
+    "model": "glm-5.2"
+  }
+}
