@@ -134,3 +134,6 @@ note = "#126 Phase D: FootballFeatureSnapshotV1 into T-24 research inputs (EDGE_
 [v1l_shadow]
 enabled = true
 lesson_whitelist = ["L003", "L006"]
+
+[v1s_shadow]
+enabled = true
