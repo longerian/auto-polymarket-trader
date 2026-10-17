@@ -1,0 +1,57 @@
+{
+  "market_id": "5187240",
+  "match": "AC Sparta Praha vs. Lillestrøm SK",
+  "task_id": "2026-10-17-hindsight-5187240-a1",
+  "winning_outcome": "draw",
+  "score": "1-1",
+  "decision_cutoff_at": "2026-10-14T12:10:58Z",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Lillestrøm scored a stoppage-time equaliser to snatch a 1-1 draw in Prague after Sparta had led 1-0 since Alcócer's 56th-minute goal",
+      "post_match_source_url": "https://www.uefa.com/uefaeuropaleague/video/02aa-21d5ef565511-ffd35d1e951e-1000--europa-league-highlights-sparta-praha-1-1-lillestrom",
+      "post_match_source_name": "UEFA.com",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-15T23:59:59+02:00",
+      "reliability_note": "UEFA official highlights page; authoritative for final score and goal timing",
+      "observed_match_fact": "Sparta Praha 1-1 Lillestrøm, epet ARENA, 2026-10-15; equaliser in added time"
+    },
+    {
+      "post_match_claim": "Sparta coach Brian Priske said after the match: 'Of course I'm not satisfied with the final result. We stopped controlling the ball and the opponent's transitions. Unfortunately we only have a point'; assistant Ševínský added Sparta could have killed the game with two goals in the first half and lost the ball too often in midfield after the 60th minute",
+      "post_match_source_url": "https://isport.blesk.cz/clanek/fotbal-evropske-pohary-evropska-liga/480992/online-sparta-lillestrom-pridaji-domaci-druhou-vyhru-v-evropske-lize.html",
+      "post_match_source_name": "iSport.cz (Blesk)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-10-15T23:59:59+02:00",
+      "reliability_note": "leading Czech sports outlet with direct post-match quotes from head coach and assistant",
+      "observed_match_fact": "Sparta controlled most of the match, missed chances to score a second goal (Brunes shot saved, Irvine over, Mercado ineffective, possible penalty on Sochurek not given), then conceded in stoppage time"
+    },
+    {
+      "post_match_claim": "Sparta made five changes to their starting XI and the absentees' lack showed; right-back Jurásek (only his second start) delivered 7 crosses with only 2 accurate, and was substituted after an hour",
+      "post_match_source_url": "https://isport.blesk.cz/clanek/fotbal-evropske-pohary-evropska-liga/480992/online-sparta-lillestrom-pridaji-domaci-druhou-vyhru-v-evropske-lize.html",
+      "post_match_source_name": "iSport.cz (Blesk)",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-10-15T23:59:59+02:00",
+      "reliability_note": "detailed Czech match analysis with lineup and cross statistics",
+      "observed_match_fact": "rotation and absences weakened Sparta's right side and chance creation"
+    },
+    {
+      "post_match_claim": "Sparta lost the win in stoppage time; Czech headline coverage framed the result as 'disappointment at Sparta — Letenští lost the EL win in added time'",
+      "post_match_source_url": "https://tn.nova.cz/video/5615-fotbalove-sestrihy/574646-evropska-liga-sestrih-sparta-praha-vs-lillestroem-15-10-2026",
+      "post_match_source_name": "TN.cz (Nova)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-15T23:59:59+02:00",
+      "reliability_note": "mainstream Czech broadcaster match summary, consistent with UEFA and iSport reporting"
+    },
+    {
+      "post_match_claim": "Lillestrøm created real first-half chances (Ibrahimi forcing a save from Surovcík just before halftime) and were competitive throughout, consistent with their attacking profile noted pre-match",
+      "post_match_source_url": "https://www.youtube.com/watch?v=5VHs91CxHhw",
+      "post_match_source_name": "UEFA Europa League highlights (official broadcast transcript)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-15T23:59:59+02:00",
+      "reliability_note": "official broadcast highlights transcript; key chance timings verifiable against UEFA match centre",
+      "observed_match_fact": "0-0 at halftime; Alcócer 56' (assist Brunes); LSK best chance 45' Ibrahimi shot saved"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "summary": "赛果为1-1：Sparta第56分钟由Alcócer破门领先，直到补时阶段才被Lillestrøm绝平。研究artifact的方向判断（主队占优）在比赛中得到印证——Sparta大部分时间控制局面、创造出锁定胜局的机会（Brunes被扑、Irvine打飞、疑似点球未判），但未能打进第二球，最终在nastavení丢球。补时绝平属于典型的高方差尾部事件，而非决策时点可获得信息所指向的结果。需注意的次级信号：Sparta首发轮换5人且伤停（Alcócer/Rynes/Mbe Soh/Martinec缺阵名单在决策截止前已由Yahoo/OneFootball于10月13日刊出，但研究artifact未纳入），这解释了为何未能杀死比赛，但不足以证明决策时的信息缺口改变了平局概率的主导判断。因此归因为match_variance，missing_signal_candidates为空。"
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "5114397",
+  "match": "Coventry City FC vs. Newcastle United FC",
+  "task_id": "2026-10-17-hindsight-5114397-a1",
+  "winning_outcome": "home",
+  "score": "4-1",
+  "decision_cutoff_at": "2026-10-11T12:05:05Z",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Coventry 4-1 Newcastle（Rudoni 6' 点球、Cherif 48'、Simms 81'、Mfuni 86'；Botman 70' 为 Newcastle 扳回一球），Coventry 取得 25 年来首个英超主场胜利",
+      "post_match_source_url": "https://www.premierleague.com/en/match/2645248/coventry-city-vs-newcastle-united",
+      "post_match_source_name": "Premier League official match page",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-12T22:00:00+01:00",
+      "reliability_note": "英超官网官方比赛页，比分与进球时间线为权威记录；published_at 为比赛结束后页面定稿的估计时间",
+      "observed_match_fact": "HT 1-0（Rudoni 点球），Coventry 全场 4 球来自 9 次射门"
+    },
+    {
+      "post_match_claim": "Coventry 用一场 4-1 大胜跃出降级区，取得 25 年来首个顶级联赛主场胜利；Newcastle 上一次周一晚比赛被 Leeds 4-1 击溃，不到一个月后在 Coventry 遭遇同样命运",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401879267",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-12T22:15:00+01:00",
+      "reliability_note": "ESPN 赛后分析，专业媒体；published_at 为赛后报道估计时间",
+      "observed_match_fact": "Newcastle 连续第二个周一晚客场 1-4 惨败"
+    },
+    {
+      "post_match_claim": "比赛数据呈一边倒：Newcastle 控球 67% vs 33%、射门 19 vs 9，但进攻低效（多次越位、Wissa/Murphy/Barnes 等老将失误频出），防守端 Botman 送点、Hall 与 Joelinton 拖泥带水被断导致丢球，Coventry 以极高效率完成反击",
+      "post_match_source_url": "https://sports.yahoo.com/articles/coventry-city-4-newcastle-united-211231590.html",
+      "post_match_source_name": "Yahoo Sports (True Faith fan report with match stats)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-13T00:00:00+01:00",
+      "reliability_note": "球迷杂志 True Faith 撰写但附详细比赛数据（控球/射门），与 ESPN/BBC 叙事一致；published_at 为发布估计时间",
+      "observed_match_fact": "控球 67%/33%、射门 19/9，场面数据与比分严重背离（Coventry 高效终结 + Newcastle 浪费机会）"
+    },
+    {
+      "post_match_claim": "Coventry 主帅 Lampard 赛后表示'把脚踩在地上'保持冷静：球队凭'精彩进球、关键换人和年轻人的奔放自由'拿下本赛季主场首胜",
+      "post_match_source_url": "https://www.bbc.com/sport/football/videos/cqvgrp5225z7o",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-12T22:30:00+01:00",
+      "reliability_note": "BBC 官方赛后采访视频页；published_at 为发布估计时间",
+      "observed_match_fact": "Lampard 的换人（Simms 81' 进球）直接改变比赛"
+    },
+    {
+      "post_match_claim": "Coventry 取得背靠背连胜（森林 1-0 后再 4-1 Newcastle），27 年来首次击败 Newcastle；本场延续 Forest 一役的低位防守+高效反击打法",
+      "post_match_source_url": "https://www.youtube.com/watch?v=ogazRsmTE1c",
+      "post_match_source_name": "Coventry City FC official YouTube (extended highlights)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-10-13T08:00:00+01:00",
+      "reliability_note": "俱乐部官方集锦，发布于 2026-10-13；叙述与 BBC/ESPN 一致"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "summary": "归因结论：match_variance。赛前研究已正确捕捉双方基本面（Coventry 全联赛进球最少且主场全败、Newcastle 实力占优但客场防守隐患明显：1-4 负 Leeds、对 Hull 被射 22 次），且 contrary_case 已明确提示 Newcastle 客场不稳与升班马低位防守韧性等风险——不存在赛前可知但被完全遗漏的关键信号（主要风险点属于'被淹没'而非'未查'）。赛后数据显示 Newcastle 控球 67%、射门 19 比 9 全面占优，却因第 6 分钟点球失分、终结效率低下与后防个人失误（Botman 送点、Hall/Joelinton 被断）以 1-4 惨败，Coventry 用 9 次射门打进 4 球，属于典型的低概率尾部事件（研究估计主胜 0.19）。改进方向：研究证据单源（仅 Sports Mole）且特征快照构建失败，未来应多源交叉核验并对'控球强队客场 vs 摆大巴反击'型对局提高平局/爆冷权重，但本次失败本身不构成 research_gap，missing_signal_candidates 依规则置空。"
+}

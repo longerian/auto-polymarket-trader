@@ -1,0 +1,55 @@
+{
+  "market_id": "5065336",
+  "question": "Real Racing Club vs. Valencia CF (LaLiga, 2026-10-11)",
+  "winning_outcome": "draw",
+  "resolved_at": "2026-10-11T21:15:46Z",
+  "final_score": "2-2",
+  "decision_cutoff_at": "2026-10-11T00:09:40.104097Z",
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261010T000328Z/research/m017.json",
+  "prediction": {
+    "ranking": ["home", "away", "draw"],
+    "forecast_probabilities": {
+      "home": 0.36,
+      "draw": 0.3,
+      "away": 0.34
+    },
+    "confidence": "medium"
+  },
+  "attribution_class": "execution_of_known_risk",
+  "attribution_rationale": "研究已显式识别并写入 contrary_case 的风险链——Valencia 对 Racing 九场不败的 H2H、Aguirre 新帅上任的短期反弹效应、以及 Racing 近两场丢 12 球的主场防线脆弱性——最终以 2-2 的形式逐项兑现（Aguirre 首秀带走一分、双方对攻互有胜负机会的均势比赛）；预测本身仅给 home 0.36 vs draw 0.30/away 0.34 的边际优势（接近掷硬币），ranking[0]=home 是在明知这些反向证据的情况下执行的薄边际决策，而非遗漏了赛前可得的信号；未发现可验证的、发布于 decision_cutoff_at（2026-10-11T00:09:40Z，即比赛日 02:09 CEST）之前的未采纳公开信息（首发阵容约赛前 1 小时公布，属 cutoff 之后）。",
+  "missing_signal_candidates": [],
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Racing de Santander y Valencia firmaron tablas en El Sardinero (2-2), en el debut del mexicano Javier Aguirre como técnico valencianista, en un partido muy igualado, disputado de tú a tú y con opciones para ambos conjuntos para poder llevarse la victoria.",
+      "post_match_source_url": "https://www.infobae.com/espana/agencias/2026/10/11/2-2-racing-y-valencia-firman-tablas-en-el-regreso-de-aguirre-a-laliga/",
+      "post_match_source_name": "EFE (vía Infobae)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-11T23:00:00+02:00",
+      "reliability_note": "EFE 通讯社通稿（Agencia）；发布时间为赛后当晚（终场约 22:50 CEST 后的通稿档期），日期 2026-10-11 确证，具体分钟为档期近似；'de tú a tú' 的均势描述直接对应 contrary_case 中'Valencia 阵容质量更高+Aguirre 反弹'的已知风险。"
+    },
+    {
+      "post_match_claim": "El Valencia solo pudo sacar un empate de El Sardinero ante un buen Racing, en el estreno del técnico mexicano en el banquillo valencianista. Pudo llevarse los tres puntos (Hugo Duro falló un gol cantado en la última jugada del partido).",
+      "post_match_source_url": "https://amp.marca.com/futbol/laliga-ea-sports/racing-santander-valencia/2026/10/11/01_0101_20261011_189_191-directo.html",
+      "post_match_source_name": "Marca",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-11T22:55:00+02:00",
+      "reliability_note": "Marca 直接页 URL 含 2026/10/11 日期戳；发布时间取终场（约 22:50 CEST）后的直接页收尾更新，分钟为近似；胜负在最后一攻（Duro 失必进球）才定，说明 draw 在赛前合理概率区间内，属方差级边际而非信息级差距。"
+    },
+    {
+      "post_match_claim": "Empate con sabor a poco en El Sardinero: un punto que no sirve a nadie, con Dani Raba y David Otorbi en el marcador (Jornada 8, 11/10/2026 21:00 CEST).",
+      "post_match_source_url": "https://www.mundodeportivo.com/futbol/laliga/20261011/1004237594/empate-sabor-poco-sardinero.html",
+      "post_match_source_name": "Mundo Deportivo (Paula Lerín, corresponsal Valencia)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-11T23:25:00+02:00",
+      "reliability_note": "发布时间精确来源：页面标注 'Actualizado el 11/10/2026 23:25 CEST'；Valencia 跟随视角确认双方各有得分点、平局对两队保级形势均无实质帮助。"
+    },
+    {
+      "post_match_claim": "Goles: Daniel Raba Antolín (2'), Yassir Zabiri (32'), Iván Martín (47'), David Otorbi Ejededawe (65', su primer gol en Primera División) — El Sardinero, jornada 8 LaLiga EA Sports 2026-27.",
+      "post_match_source_url": "https://futboltotal.futbol/partido/racing-santander-vs-valencia-laliga-1570409",
+      "post_match_source_name": "Fútbol Total (structured match data)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-11T23:59:59+02:00",
+      "reliability_note": "结构化赛果数据；发布时间为赛后当晚（日期 2026-10-11 确证，分钟为近似）；早失球（2'）—追平—再交换进球的进程与赛前已知图景一致：Racing 主场进攻端（Zabiri 7 场 6 球延续）与防线脆弱性并存，双方攻防互抵收敛为平局。"
+    }
+  ]
+}
