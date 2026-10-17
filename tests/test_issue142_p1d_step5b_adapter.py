@@ -132,6 +132,8 @@ def test_prepare_emits_nonempty_blind_packets_and_spawn_entries(tmp_path: Path) 
     for s in spawn:
         md = s["blind_packet_md"]
         assert md.strip()  # never a 0-byte packet
+        assert "evidence-0" in md
+        # Issue #432: legacy long-slug form retained as evidence_full_id
         assert "evidence-0-club" in md
         assert "final_score" not in md  # hindsight stripped
         assert "attachment_name" not in s  # removed (Issue #218): attachments channel forbidden
@@ -140,7 +142,7 @@ def test_prepare_emits_nonempty_blind_packets_and_spawn_entries(tmp_path: Path) 
             f"judges/case-ok_{s['judge_id']}_v1.json"
         )
     assert _evidence_ids(entry) == [
-        "evidence-0-club", "evidence-1-league", "evidence-2-stats",
+        "evidence-0", "evidence-1", "evidence-2",
     ]
 
 
@@ -254,7 +256,7 @@ def _judge_inputs(case_id: str, judge_ids=("judge-a", "judge-b"),
             "judge_id": jid,
             "label": "CLEAR",
             "confidence": 0.9,
-            "material_evidence_ids": ["evidence-0-club"],
+            "material_evidence_ids": ["evidence-0-club"],  # legacy form still accepted (#432)
             "rationale": "solid",
         }
         if packet_digest is not None:

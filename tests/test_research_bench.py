@@ -60,7 +60,11 @@ def test_blind_packet_excludes_missing_published_at():
 
 
 def test_blind_packet_assigns_deterministic_evidence_ids():
-    """Evidence IDs must follow evidence-{index}-{source_name_slug} format."""
+    """Evidence IDs must follow short evidence-{index} format (Issue #432).
+
+    Legacy long slug form is preserved per-item as evidence_full_id for
+    audit traceability and legacy-transcript validation compatibility.
+    """
     case = {
         "id": "eid-test",
         "cutoff_at": "2026-08-09T12:00:00Z",
@@ -81,7 +85,12 @@ def test_blind_packet_assigns_deterministic_evidence_ids():
     }
     packet = make_blind_packet(case)
     ids = [e["evidence_id"] for e in packet["evidence"]]
-    assert ids == ["evidence-0-sports-mole", "evidence-1-bbc-sport"]
+    assert ids == ["evidence-0", "evidence-1"]
+    full_ids = [e["evidence_full_id"] for e in packet["evidence"]]
+    assert full_ids == [
+        "evidence-0-sports-mole",
+        "evidence-1-bbc-sport",
+    ]
 
 
 def test_blind_packet_strips_extended_hindsight():

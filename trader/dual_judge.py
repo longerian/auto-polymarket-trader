@@ -161,6 +161,16 @@ def validate_judge_output(
         )
     evidence_ids = tuple(str(item) for item in evidence_ids_raw)
 
+    # Issue #432: judges structurally truncated long IDs mid-string with a
+    # literal ellipsis.  Surface this failure mode explicitly so drift
+    # journals and error summaries name it.
+    ellipsis_ids = [eid for eid in evidence_ids if "…" in eid or "..." in eid]
+    if ellipsis_ids:
+        raise JudgeValidationError(
+            f"judge {judge_id}: material_evidence_ids contain truncated IDs "
+            f"(ellipsis inserted mid-ID; Issue #432): {ellipsis_ids}"
+        )
+
     # Validate evidence IDs are grounded in the blind packet
     if valid_evidence_ids is not None:
         ungrounded = [eid for eid in evidence_ids if eid not in valid_evidence_ids]
@@ -246,6 +256,40 @@ def adjudicate(
     return adjudicate_silver(decisions, min_confidence=min_confidence)
 
 
+# ---------------------------------------------------------------------------
+# Issue #432: valid evidence-ID set construction (short IDs + legacy compat)
+# ---------------------------------------------------------------------------
+
+def collect_valid_evidence_ids(blind: dict[str, Any]) -> frozenset[str]:
+    """Return all evidence IDs a judge may legitimately reference.
+
+    Issue #432: blind packets now carry short IDs (``evidence-{index}``).
+    Legacy packets/transcripts produced before the fix used long slug IDs
+    (``evidence-{index}-{source_name_slug}``); both forms are accepted so
+    historical transcripts still validate when finalize recomputes the
+    packet with the new ID scheme.
+    """
+    valid: set[str] = set()
+    for index, item in enumerate(blind.get("evidence", []) or []):
+        if not isinstance(item, dict):
+            continue
+        eid = item.get("evidence_id")
+        if eid:
+            valid.add(str(eid))
+        full_id = item.get("evidence_full_id")
+        if full_id:
+            valid.add(str(full_id))
+        else:
+            # Recompute legacy form from source_name for packets built by
+            # the pre-#432 generator (same slug rule as research_bench).
+            import re as _re
+
+            source_name = str(item.get("source_name", "unknown"))
+            slug = _re.sub(r"[^a-z0-9]+", "-", source_name.lower()).strip("-") or "unknown"
+            valid.add(f"evidence-{index}-{slug}")
+    return frozenset(valid)
+
+
 def run_dual_judge_offline(
     case: dict[str, Any],
     judge_a_output: dict[str, Any],
@@ -307,11 +351,7 @@ def run_dual_judge_offline(
     # cannot reference arbitrary IDs.
     valid_evidence_ids: frozenset[str]
     if blind.get("evidence"):
-        valid_evidence_ids = frozenset(
-            str(item.get("evidence_id", ""))
-            for item in blind.get("evidence", [])
-            if isinstance(item, dict) and item.get("evidence_id")
-        )
+        valid_evidence_ids = collect_valid_evidence_ids(blind)
     else:
         # Issue #100 B: fail closed BEFORE model execution — no judge spawn
         # when retained blind evidence is zero. Enforced in deterministic
@@ -854,6 +894,10 @@ Review the above research assessment and provide your judgment.
   `evidence_id` fields in this packet — no retyping, abbreviating,
   spell-correcting, or inventing IDs (Issue #318: finalize rejects the
   whole case on any ID mismatch).
+- NEVER truncate or shorten an ID, and NEVER insert `...` or `…` into it
+  (Issue #432: mid-ID ellipsis truncation is hard-rejected). Evidence IDs
+  are short codes (e.g. `evidence-0`) — copy each one whole; there is
+  nothing to shorten.
 
 **Output (JSON only, no prose outside JSON):**
 ```json
