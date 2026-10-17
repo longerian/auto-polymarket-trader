@@ -237,3 +237,27 @@ class TestPromptHardening:
         assert "NEVER truncate" in SPAWN_TASK_ROLE_PREAMBLE
         assert "…" in SPAWN_TASK_ROLE_PREAMBLE
         assert "short codes" in SPAWN_TASK_ROLE_PREAMBLE
+
+
+class TestReviewFixes:
+    """R1 review (PR #433) regression: P1 full_id leak, P2 fallback fabrication."""
+
+    def test_p1_evidence_full_id_not_leaked_into_judge_prompt(self):
+        md = format_blind_packet_for_prompt(_case(), "2026-09-15T00:00:00Z", "judge-a")
+        assert _M010_LONG_ID not in md
+        assert _M010_LONG_ID_6 not in md
+        assert "evidence_full_id" not in md
+        # short IDs still present for the judge to reference
+        assert "evidence-0" in md and "evidence-1" in md
+
+    def test_p2_no_fabricated_fallback_ids(self):
+        # Legacy blind packet carrying only its long-form evidence_id:
+        # collect_valid must NOT recompute/fabricate an extra "evidence-0-…"
+        # ID from the post-filter enumerate index (review P2).
+        legacy_blind = {
+            "evidence": [
+                {"evidence_id": "evidence-1-bbc-sport", "source_name": "BBC Sport"}
+            ]
+        }
+        valid = collect_valid_evidence_ids(legacy_blind)
+        assert valid == frozenset({"evidence-1-bbc-sport"})

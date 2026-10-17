@@ -133,8 +133,9 @@ def test_prepare_emits_nonempty_blind_packets_and_spawn_entries(tmp_path: Path) 
         md = s["blind_packet_md"]
         assert md.strip()  # never a 0-byte packet
         assert "evidence-0" in md
-        # Issue #432: legacy long-slug form retained as evidence_full_id
-        assert "evidence-0-club" in md
+        # Issue #432 (review P1): long-slug full_id must NOT leak into the
+        # judge prompt — it is the truncation-inducing environment factor.
+        assert "evidence-0-club" not in md
         assert "final_score" not in md  # hindsight stripped
         assert "attachment_name" not in s  # removed (Issue #218): attachments channel forbidden
         assert s["spawn_task_text"] and md in s["spawn_task_text"]

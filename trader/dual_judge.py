@@ -279,14 +279,10 @@ def collect_valid_evidence_ids(blind: dict[str, Any]) -> frozenset[str]:
         full_id = item.get("evidence_full_id")
         if full_id:
             valid.add(str(full_id))
-        else:
-            # Recompute legacy form from source_name for packets built by
-            # the pre-#432 generator (same slug rule as research_bench).
-            import re as _re
-
-            source_name = str(item.get("source_name", "unknown"))
-            slug = _re.sub(r"[^a-z0-9]+", "-", source_name.lower()).strip("-") or "unknown"
-            valid.add(f"evidence-{index}-{slug}")
+        # No recompute fallback: reconstructing legacy IDs from the filtered
+        # list mis-indexes (raw enumerate vs post-filter index) and can
+        # fabricate IDs that never existed (review P2, Issue #432).
+        # Legacy packets carry their long-form ID directly in evidence_id.
     return frozenset(valid)
 
 
@@ -865,6 +861,15 @@ def format_blind_packet_for_prompt(
         )
     evidence_str = "\n".join(evidence_lines) if evidence_lines else "(no evidence items)"
 
+    # Issue #432 (review P1): strip evidence_full_id from the inline JSON —
+    # the long slug form is the very environment factor that induced
+    # structural mid-ID truncation in judges.  The digest is still computed
+    # over the full blind payload (judge only echoes it, never recomputes).
+    prompt_blind = json.loads(json.dumps(blind, ensure_ascii=False))
+    for ev in prompt_blind.get("evidence", []) or []:
+        if isinstance(ev, dict):
+            ev.pop("evidence_full_id", None)
+
     return f"""## Blind Research Packet
 
 **Case ID:** {case_id}
@@ -874,7 +879,7 @@ def format_blind_packet_for_prompt(
 
 ### Research Assessment (hindsight-stripped)
 ```json
-{json.dumps(blind, ensure_ascii=False, indent=2)}
+{json.dumps(prompt_blind, ensure_ascii=False, indent=2)}
 ```
 
 ### Evidence Items
