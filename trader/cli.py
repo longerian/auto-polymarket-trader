@@ -454,6 +454,16 @@ class _V1sDryRunSpawn:
         )
 
 
+#: #434: minimum per-candidate specialist budget when GLM is the
+#: V1S producer. Measured pinned-GLM completions run ~5-10 minutes;
+#: the historical 600s default (further clamped by the wall budget)
+#: fired the CLI-side --timeout mid-flight, recording failed_provider
+#: while the stateful specialist session was still running (and later
+#: completed). The delegate-side wall clamp still caps/refuses the
+#: actual spawn window, so this floor never violates the cron budget.
+V1S_GLM_SPAWN_BUDGET_SECONDS = 900
+
+
 def _v1s_shadow_phase(
     *,
     enabled: bool,
@@ -524,6 +534,16 @@ def _v1s_shadow_phase(
         }
         return
 
+    def _glm_is_producer() -> bool:
+        """#434 P2: GLM is the day's producer when the gate already
+        degraded to GLM OR the V1S arm's model_ref requests GLM
+        directly (production pins GLM — the kimi channel is
+        quota-dead, so the daily 403 probe is pure waste)."""
+        return (
+            quota_state["state"] == QUOTA_GLM
+            or model_ref == GLM_FALLBACK_MODEL_REF
+        )
+
     def _spawn(*, task_id, message_path, timeout_seconds, **kwargs):
         if dry_run:
             return _V1sDryRunSpawn()(
@@ -533,7 +553,7 @@ def _v1s_shadow_phase(
                 **kwargs,
             )
         model_override = kwargs.get("model_override")
-        if quota_state["state"] == QUOTA_GLM and model_override is None:
+        if _glm_is_producer() and model_override is None:
             kwargs = dict(kwargs)
             kwargs["model_override"] = GLM_FALLBACK_MODEL_REF
         return spawn_specialist(
@@ -554,6 +574,21 @@ def _v1s_shadow_phase(
         candidate = by_key.get(key)
         if candidate is None:
             continue
+        # #434 P1: when GLM is the producer, the per-candidate
+        # requested budget is floored at the measured GLM latency
+        # (~5-10 min) so the CLI-side --timeout does not fire while
+        # the specialist session is still productively running. The
+        # whole-run wall clamp inside the delegate still applies (and
+        # refuses the spawn, DEFERRED_BUDGET — never failed_provider
+        # — when the remaining window cannot fit it), so the
+        # fail-closed budget contract is preserved.
+        candidate_budget = time_budget_seconds
+        if (
+            _glm_is_producer()
+            and candidate_budget is not None
+            and candidate_budget < V1S_GLM_SPAWN_BUDGET_SECONDS
+        ):
+            candidate_budget = V1S_GLM_SPAWN_BUDGET_SECONDS
         remaining = wall_remaining()
         if not budget_allows(remaining):
             stop = budget_guard.setdefault("v1s_shadow_stop", {})
@@ -573,7 +608,7 @@ def _v1s_shadow_phase(
                 candidate=candidate,
                 research_dir=shadow_research_dir,
                 runs_dir=runs_dir,
-                time_budget_seconds=time_budget_seconds,
+                time_budget_seconds=candidate_budget,
                 now=now,
                 marker=None,
                 budget_probe=budget_probe,
@@ -2246,7 +2281,15 @@ class CodexTraderApp:
             _v1s_shadow_phase(
                 enabled=True,
                 delegate=delegate_t24_candidate,
-                model_ref=k3_metadata_model_ref,
+                # #434 P2: the V1S arm may pin its producer model
+                # directly (production pins GLM — kimi is quota-dead,
+                # so the daily 403 probe is pure waste). The three
+                # state gate stays as the backstop: a genuine GLM
+                # provider death still closes the day as NO_RUN.
+                model_ref=(
+                    getattr(v1s_cfg, "model_ref", None)
+                    or k3_metadata_model_ref
+                ),
                 run_id=run_id,
                 workflow_id=wf,
                 ordered_keys=[

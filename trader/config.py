@@ -449,6 +449,14 @@ class V1SShadowConfig(BaseModel):
 
     enabled: bool = False
 
+    #: #434 P2: V1S producer model override (metadata model_ref +
+    #: spawn-level model pin). ``None`` (default) keeps the resolved
+    #: K3-family primary and the original three-state quota gate;
+    #: setting it to the repo GLM fallback ref pins the arm's producer
+    #: to GLM directly, skipping the daily kimi-403 probe while the
+    #: gate stays as the fail-closed backstop.
+    model_ref: str | None = None
+
 
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
