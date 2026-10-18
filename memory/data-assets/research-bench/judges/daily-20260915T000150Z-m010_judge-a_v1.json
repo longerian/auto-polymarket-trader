@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260915T000150Z-m010",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:a5c2be086357327954784e87351f706dfb0998fccbff3a30e6546f88f6fab727",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-6"
+  ],
+  "rationale": "The away-favorite conclusion is well-supported by multiple independent lines of evidence: Rennes' strong domestic start (evidence-0), full squad availability (evidence-1), Sturm Graz's mediocre domestic form (evidence-2), and Graz's attacking injuries (evidence-3), with the home-venue counterweight honestly acknowledged (evidence-6). Sources are mainstream and reputable (Wikipedia season pages, Sports Mole match preview published 1 day before cutoff, Transfermarkt), and publication dates all precede the cutoff. Reasoning is balanced: a substantive contrary_case is included, limitations candidly flag cross-competition calibration risk and unconfirmed lineups, and the probabilistic forecast (away 0.49 > draw 0.27 > home 0.24) is appropriately hedged rather than overconfident, consistent with the medium confidence rating. No vetoes were raised and none are warranted. Minor deductions: evidence-1 contains an internal oddity (referring to 'Habib Beye's successor Haise' as coach), sample sizes are small (4-5 matchdays), and Transfermarkt prediction pages are betting-tilted sources, so evidence-4 was given reduced weight. Overall the research meets quality and reasoning standards — CLEAR, with confidence reflecting residual cross-league calibration uncertainty rather than any identified deficiency. Also echoes packet_digest: sha256:a5c2be086357327954784e87351f706dfb0998fccbff3a30e6546f88f6fab727",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:dc955452-a475-4509-b9f1-e0b71e9689df",
+    "run_id": "dc955452-a475-4509-b9f1-e0b71e9689df",
+    "model": "glm-5.2"
+  }
+}

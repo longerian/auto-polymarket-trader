@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260914T000407Z-m002-t2-60811b1761c4",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "研究质量整体扎实：四条证据相互独立且交叉一致（积分/状态、Valencia 7人伤停、主帅解雇48小时备战、Alavés 缺阵有限），来源为西班牙本地专报（Comuniate、FútbolFantasy）与主流媒体（Eurosport），并有第三方（WhoScored、Mundo Deportivo、Tips.gg）交叉印证，可靠性充分。推理链完整：排名与主场全胜 vs 垫底且0.2场均进球的基本面差距直接支撑 home 排序，且与市场 home≈0.52-0.59 区间判定为 aligned，未显示过热或错价。反向情形处理诚实——历史交锋（近24次Valencia赢11）与换帅反弹均已列示，并据此将置信从 high 下调至 medium，limitations 明确标注首发名单未官宣与换帅效应不可量化的残余不确定性。未见选择性引用、来源单一依赖或与结论不符的证据操纵。唯一保留是全部证据方向一致偏向 home，反向证据仅以叙述形式呈现而未列入 evidence 表，属轻微不对称但不影响结论稳健性。综上 CLEAR。",
+  "packet_digest": "sha256:f21bf93bde174c967e8fb8678dae90493a41a1036b90abfa9ea10f963a9b085e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a1a78083-91fe-4c6c-a07c-546a98bf9e06",
+    "run_id": "a1a78083-91fe-4c6c-a07c-546a98bf9e06",
+    "model": "glm-5.2"
+  }
+}

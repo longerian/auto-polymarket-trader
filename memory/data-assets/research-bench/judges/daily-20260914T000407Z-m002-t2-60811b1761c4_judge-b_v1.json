@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260914T000407Z-m002-t2-60811b1761c4",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "研究质量良好：四条证据覆盖积分/状态、伤停、教练更迭、阵容完整性四个独立维度，均为截止时间前发布且标注了来源与发布时间。来源组合合理——Comuniate 与 FútbolFantasy 为逐轮更新的西班牙本地专报，Eurosport 为主流媒体，多条证据注明了跨源交叉一致性（伤停名单与 WhoScored、教练更迭与 Mundo Deportivo），可信度较高。推理充分：排名与主场全胜（evidence-0）、对手7人伤停（evidence-1）、换帅仅48小时备战且前5轮场均0.2球（evidence-2）、己方主力框架完整（evidence-3）共同支撑 home 排序，且与市场方向一致（aligned）。反向情形（历史交锋偏向 Valencia、换帅反弹效应）被明确列出并反映在 medium 而非 high 的置信度上，limitations 亦诚实披露了预测阵容非官宣的残余不确定性。未发现证据编造迹象、schema 一致、market-blind 合规。裁决 CLEAR，置信 0.85（未满分因预测阵容未官宣及反向历史样本未被量化对冲）。",
+  "packet_digest": "sha256:f21bf93bde174c967e8fb8678dae90493a41a1036b90abfa9ea10f963a9b085e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:53147521-978c-462c-95ca-1bcd5c6e9a7f",
+    "run_id": "53147521-978c-462c-95ca-1bcd5c6e9a7f",
+    "model": "glm-5.2"
+  }
+}

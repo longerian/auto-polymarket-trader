@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260916T000325Z-m001",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Evidence quality is good: standings and results come from an aggregator corroborated by multiple sources (evidence-0), encyclopedic Wikipedia for cup/Europa League qualification (evidence-1), ESPN for Hoffenheim's defensive record (evidence-4), and a mainstream season preview for the Bundesliga standing (evidence-3). The reasoning correctly weighs league-class differential (Bundesliga 5th vs mid-tier Greek side) against OFI's home form and Hoffenheim's defensive fragility (6 conceded in 3 league games), landing on a modest away lean (0.38/0.33/0.29) with medium confidence — a defensible, non-overconfident distribution. Strengths: explicit contrary_case articulating the class-edge argument, honest limitations (missing feature_snapshot, no injury/lineup data, cross-league uncertainty), and appropriate down-weighting of friendly results (evidence-5). Minor weaknesses: reliance on friendlies for evidence-5, absence of structured PIT lineup data, and a small inconsistency between the 4-match league record (3W-0D-1L) and the 5-match form line (3W-1D-1L) that is explainable by cup inclusion but not explicitly reconciled. None of these rise to a veto; the probability spread is tight and the uncertainty is acknowledged. Material evidence: the form data (evidence-2), the class baseline (evidence-3), and the defensive-fragility stats (evidence-4) are the load-bearing items for the final ranking.",
+  "packet_digest": "sha256:443c35454600d46ea623a50c4e9ff34447490a5d4661460dc9973355215c3b25",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:c6d05a7f-17bc-47fd-a73f-5d8ed538606b",
+    "run_id": "c6d05a7f-17bc-47fd-a73f-5d8ed538606b",
+    "model": "glm-5.2"
+  }
+}

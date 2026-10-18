@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260914T000407Z-m003-t2-193c748917ce",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:64d9fa2b40ed63a9a390b71c3e55483bee5866b692b4cfff5659181744c09d95",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Evidence-0 (Mundo Deportivo) and evidence-2 (Sports Mole) independently establish a large quality gap: Real Madrid 2nd with 12 pts and 2.8 goals/game vs Elche 19th with 2 pts, 0 home wins, and a poor recent form line (L-L-L-D-W-D), plus a dominant H2H record. Evidence-1 (AS) provides primary-tier squad news directly from the Madrid camp, identifying key absences (Militão, Mendy, Rodrygo) and returns, which is corroborated by evidence-3 (Yahoo/SB Nation) on the Elche side; the two team-news items are consistent with each other. The uncorroborated aggregator claim about suspensions was correctly discarded and documented as a limitation rather than silently ignored. The ranking away > draw > home matches the evidence, and the market consistency is noted as aligned rather than conflicting. Reasoning adequately surfaces the main residual risk (pre-Derbi rotation with XI unconfirmed ~60 min pre-match), which justifies medium confidence and draw as second-most-likely, and the contrary case is stated fairly rather than omitted. The weather check (evidence-4) was performed per protocol and found no material effect, so it is not central. Limitations are honest and specific (unconfirmed lineups, rotation risk, missing-signals register reviewed). No overconfidence, no reliance on weak or single-source claims for the core thesis, no hindsight contamination detected. Weaknesses are minor: all Spanish previews share the same match-preview news cycle (some risk of correlated reporting), and confidence in a heavy favorite is inherently capped by lineup uncertainty. Overall the evidence quality, source reliability, and reasoning adequacy are sufficient for a CLEAR label with high (but not maximal) confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b79f8e6e-556d-4528-9261-d595ba0604e1",
+    "run_id": "b79f8e6e-556d-4528-9261-d595ba0604e1",
+    "model": "glm-5.2"
+  }
+}

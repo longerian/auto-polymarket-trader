@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260914T000407Z-m003-t2-193c748917ce",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "Five evidence items from independent, primary-tier sources (Mundo Deportivo, AS, Sports Mole, Yahoo/SB Nation, El Confidencial/AEMET) converge on the same conclusion without apparent circularity: large table and form gap (RM 2nd, 12 pts, 2.8 goals/game vs Elche 19th, 2 pts, 0 home wins, 2GF/8GC at home), favorable H2H, confirmed squad recovery pattern, and no material weather/travel confounders. Reasoning quality is high: the assessment explicitly documents limitations (lineups unconfirmed, possible pre-Derbi rotation), investigated and rationally dismissed a contradictory aggregator claim for lack of primary corroboration, checked the missing-signals register, and articulated a genuine contrary case (rotation risk, Elche's home-only H2H wins) that justifies medium confidence and draw as second-ranked outcome rather than undermining the ranking. Market consistency is noted as aligned. Ranking away > draw > home is well supported by the evidence as of cutoff. No fabrication signals, no post-cutoff leakage, no schema or market-binding violations. Confidence in CLEAR is high but not maximal due to unverifiable source claims within the blind packet and inherent pre-match uncertainty.",
+  "packet_digest": "sha256:64d9fa2b40ed63a9a390b71c3e55483bee5866b692b4cfff5659181744c09d95",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:c55cfe61-cab7-4cba-8980-83595aa381b6",
+    "run_id": "c55cfe61-cab7-4cba-8980-83595aa381b6",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260915T000150Z:4192762",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:5c2d8096dfe1acdfed9f12af7b88c9a6a81f62c038a7405124bb368290567f95",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-5"
+  ],
+  "rationale": "Evidence base is mostly solid: league standings and results (evidence-0, evidence-2) come from reputable stats/editorial sources (Goal, ESPN, FotMob) with internally consistent claims (the 3-2 Heerenveen win and Willem II draw appear in multiple items, mutually corroborating). However, three weaknesses justify WATCH rather than CLEAR. (1) The injury claim (evidence-3) is single-source and materially tilts the forecast toward 'away'; a lone FotMob match-page listing is thin support for a probability-moving fact. (2) evidence-4 is a fan podcast, explicitly biased toward the home side; the researcher correctly downgrades it to sentiment, but it is also the only source articulating the home-side case, so the contrary view rests on weak sourcing. (3) The feature_snapshot failed (build_failed:team_unresolved), so the assessment is external-research only, and the packet itself concedes Eredivisie form quality may be inflated vs Premier League opposition — the core form-quality inference (AZ stronger domestic form → near parity despite PL baseline) is indirect with no head-to-head data. The reasoning is otherwise honest: forecast is a near coin-flip (0.38/0.27/0.35) at medium confidence, a contrary_case is stated, limitations are enumerated, and no evidence of hindsight leakage or market-blind violations is present. Adequate but not airtight: material conclusions rest partly on single-source items, so WATCH with moderate confidence is appropriate.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:9cab333b-c636-43cb-bf01-ac0d254531c0",
+    "run_id": "9cab333b-c636-43cb-bf01-ac0d254531c0",
+    "model": "glm-5.2"
+  }
+}

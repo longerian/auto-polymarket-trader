@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260915T000150Z-m010",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:a5c2be086357327954784e87351f706dfb0998fccbff3a30e6546f88f6fab727",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-6"
+  ],
+  "rationale": "The research is well-sourced and internally consistent. Six of seven evidence items are directly probative for the away-first ranking: Rennes' strong domestic start (evidence-0), full squad availability with an in-form striker (evidence-1), Sturm Graz's mid-table domestic position (evidence-2), Graz's attacking injuries (evidence-3), Rennes' recent UEL output (evidence-4), and Graz's home-venue factor honestly recorded as supporting 'home' (evidence-6) — the analyst did not suppress contrary evidence. Sources (Wikipedia season pages, Sports Mole match preview, Transfermarkt) are mainstream and appropriately matched to claims (form tables, team news, schedules). evidence-5 is contextual only and correctly flagged with supports=null and a reliability note, showing calibration discipline. Reasoning quality is high: a substantive contrary_case is stated (home atmosphere, Rennes' defensive fragility, Lepaul mini-drought), limitations candidly disclose the failed internal feature snapshot, missing head-to-head data, cross-competition calibration uncertainty, and unconfirmed lineups — all consistent with the medium (not high) confidence and a softish away probability of 0.49 that leaves 0.51 for non-away outcomes. The forecast distribution is proportionate to the evidence; no overconfidence, no fabrication, no market leakage detected. Minor deductions: reliance on a betting-preview source (Transfermarkt tips) for form claims is slightly weaker than primary statistics, and the internal feature snapshot was unavailable, forcing external-only assessment. These are adequately disclosed and do not rise to WATCH. Verdict: CLEAR.",
+  "packet_digest_echo_check": "sha256:a5c2be086357327954784e87351f706dfb0998fccbff3a30e6546f88f6fab727",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:234ac3e2-60a4-4577-a3bb-28ba93e131eb",
+    "run_id": "234ac3e2-60a4-4577-a3bb-28ba93e131eb",
+    "model": "glm-5.2"
+  }
+}

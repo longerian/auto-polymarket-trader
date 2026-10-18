@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260915T000150Z:4192762",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:5c2d8096dfe1acdfed9f12af7b88c9a6a81f62c038a7405124bb368290567f95",
+  "label": "Clear",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research uses verifiable, mainstream statistical sources (Goal.com standings cross-checked across providers, FotMob stats, ESPN results lists) for the core form claims, and the reasoning is internally consistent: AZ's unbeaten Eredivisie lead and 5-match win streak (evidence-0, evidence-1) versus Sunderland's mixed PL form and the Diarra injury (evidence-2, evidence-3) support a slight away lean, appropriately tempered by home advantage and the acknowledged Eredivisie-vs-PL competition-level caveat. The only weak source is the fan podcast (evidence-4), which the researcher correctly downgraded to a sentiment signal and used as the basis for the contrary case rather than the forecast. Limitations are honestly disclosed (feature_snapshot build failure, no head-to-head data, possible league-form inflation), and the 0.38/0.27/0.35 near-coin-flip forecast with medium confidence is well-calibrated to the uncertainty. No overclaiming, no fabricated evidence, no undisclosed bias. Minor deductions: injury claim rests on a single source, and cross-league strength inference is admittedly indirect — these warrant confidence below 'high' but not a WATCH escalation, since they are flagged and do not materially distort the conclusion.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2bc8637b-33d5-4eda-9abe-e8b041154e8a",
+    "run_id": "2bc8637b-33d5-4eda-9abe-e8b041154e8a",
+    "model": "glm-5.2"
+  }
+}

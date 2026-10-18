@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260915T000150Z:4192765",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:d359048a83e02591925142f4652fca718652464465b640e22061b7d03333be46",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3",
+    "evidence-5"
+  ],
+  "rationale": "Research is coherent and honest but has material quality caveats. Strengths: official standings (evidence-0) and Wikipedia season data (evidence-2) are verifiable primary/tertiary sources; the assessment states a contrary case, acknowledges small away-side sample and no head-to-head history, and produces a hedged 0.48/0.27/0.25 distribution rather than an overconfident point call. Weaknesses: (1) the internal feature pipeline failed (team_unresolved), so the entire probability blend rests on external research with a judgmental opponent-quality adjustment; (2) two of six sources (evidence-3, evidence-4) are aggregator match previews of moderate reliability, and Jagiellonia's goal volume is explicitly flagged as inflated by weak Ekstraklasa opposition; (3) the only quantitative xG anchor (evidence-5) is an automated YouTube preview the packet itself rates low-authority, yet it materially drives the home-favorite lean. The evidence adequately supports 'Olympiacos modest home favorite' but not the precision implied; medium stated confidence is appropriate. No integrity red flags, no hindsight leakage, no veto grounds — hence WATCH rather than VETO, and not CLEAR because the core quantitative basis is thin and partly low-authority.",
+  "packet_digest_note": "finalize echo: sha256:d359048a83e02591925142f4652fca718652464465b640e22061b7d03333be46",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:cba03818-f670-479d-a9a9-da368fc7d0fb",
+    "run_id": "cba03818-f670-479d-a9a9-da368fc7d0fb",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:443c35454600d46ea623a50c4e9ff34447490a5d4661460dc9973355215c3b25",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "Evidence quality is solid: standings and results claims are drawn from reputable aggregators (Sportstats365, ESPN, VAVEL, Wikipedia) with source URLs and publication dates, and cross-source corroboration is noted where available (evidence-0, evidence-1). The assessment properly triangulates both sides: OFI's strong form/home advantage (evidence-0, evidence-2, evidence-1) versus Hoffenheim's league-class edge but defensive fragility (evidence-3, evidence-4). Reasoning is internally consistent — the ranking (away > home > draw) matches the stated probabilities (0.38/0.33/0.29) and the moderate 'medium' confidence honestly reflects the cross-league uncertainty. Notably, the researcher included a substantive contrary_case and candid limitations (missing structured injury/lineup data, failed feature snapshot, cross-league comparability), which strengthens credibility. Minor deductions: two of six evidence items support 'home' yet the final ranking leans away with only a thin probability margin — the class-vs-form weighing is plausible but not decisive; friendly-match evidence (evidence-5) is correctly down-weighted; no independent odds/quantitative anchor is present. No vetoes warranted; no signs of hindsight contamination or fabricated sourcing. Overall a well-sourced, balanced, adequately hedged assessment — CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2340f74a-de57-4055-812f-62819c50073f",
+    "run_id": "2340f74a-de57-4055-812f-62819c50073f",
+    "model": "glm-5.2"
+  }
+}

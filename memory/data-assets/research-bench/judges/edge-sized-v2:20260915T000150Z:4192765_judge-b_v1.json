@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260915T000150Z:4192765",
+  "judge_id": "judge-b",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research is coherent, balanced, and honest about its limits, but does not rise to CLEAR. Strengths: an official primary source for Olympiacos's domestic standing (evidence-0), a neutral checkable source for the UCL qualifying elimination that contextualizes the home side (evidence-2), explicit disclosure of limitations (failed feature pipeline, small away sample, no H2H), a genuine contrary_case, and a probability estimate (0.48/0.27/0.25) that is plausibly calibrated for a league-phase opener. Weaknesses: the single most probative analytical input for the home-favourite lean is a low-authority automated YouTube xG preview (evidence-5), which the packet itself flags as low authority; the away-side form stats (evidence-3, evidence-4) come from aggregator previews against mixed-quality opposition and a 6-match sample the assessment admits is inflated; and the internal feature pipeline failed, so the entire assessment rests on external secondary sources. None of these defects is disqualifying — sources are dated, attributed, and reliability-noted, no fabricated confidence — but the combination of a low-authority headline xG source and small-sample supporting stats warrants WATCH rather than CLEAR. No veto grounds: no schema violations, evidence supports the stated directions, and the confidence level (medium) is appropriately matched to evidence quality.",
+  "packet_digest": "sha256:d359048a83e02591925142f4652fca718652464465b640e22061b7d03333be46",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:59dc09dd-f5ba-4b3a-a2ce-c999af9e8b8b",
+    "run_id": "59dc09dd-f5ba-4b3a-a2ce-c999af9e8b8b",
+    "model": "glm-5.2"
+  }
+}

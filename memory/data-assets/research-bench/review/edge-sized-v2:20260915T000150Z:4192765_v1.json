@@ -1,0 +1,30 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260915T000150Z:4192765",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-2",
+          "evidence-3",
+          "evidence-5"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-2",
+          "evidence-4",
+          "evidence-5"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]
