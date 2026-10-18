@@ -25,6 +25,14 @@
         ]
       }
     ],
-    "reason": "judge_disagreement"
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-18T01:11:59.470200+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "authorized": "user_approval_discord_20261018",
+      "note": "judge分歧案: judge-a CLEAR 0.78 / judge-b WATCH 0.62，分歧点为evidence-2/5单源认定，按『单源撑排序从严』口径裁WATCH"
+    }
   }
 ]

@@ -5793,7 +5793,10 @@
     "error_count": 0,
     "case_hash": "sha256:bb0d69019be38d93",
     "template_version": "1",
-    "completed_at": "2026-10-17T14:15:37.088503+00:00"
+    "completed_at": "2026-10-17T14:15:37.088503+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-10-18T01:12:06.371338+00:00",
+    "adjudication_note": "双判一致WATCH 0.60/0.60低置信，随判落WATCH;user_approval_discord_20261018"
   },
   "edge-sized-v2:20260915T000150Z:4192762_v1": {
     "completed": true,
@@ -5803,7 +5806,10 @@
     "error_count": 0,
     "case_hash": "sha256:47bf0ab6976fbd19",
     "template_version": "1",
-    "completed_at": "2026-10-17T14:15:37.093430+00:00"
+    "completed_at": "2026-10-17T14:15:37.093430+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-10-18T01:11:59.470200+00:00",
+    "adjudication_note": "judge分歧案: judge-a CLEAR 0.78 / judge-b WATCH 0.62，分歧点为evidence-2/5单源认定，按『单源撑排序从严』口径裁WATCH;user_approval_discord_20261018"
   },
   "daily-20260914T000407Z-m002-t2-60811b1761c4_v1": {
     "completed": true,
@@ -5833,6 +5839,9 @@
     "error_count": 0,
     "case_hash": "sha256:071ac81f60594750",
     "template_version": "1",
-    "completed_at": "2026-10-17T14:15:37.108914+00:00"
+    "completed_at": "2026-10-17T14:15:37.108914+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-18T01:12:06.425043+00:00",
+    "adjudication_note": "双判一致CLEAR 0.78/0.72低置信触发复核，材料证据evidence-2/3/4双认一致，裁CLEAR;user_approval_discord_20261018"
   }
 }

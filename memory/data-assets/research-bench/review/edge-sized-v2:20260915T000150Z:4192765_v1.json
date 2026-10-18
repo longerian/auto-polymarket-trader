@@ -25,6 +25,14 @@
         ]
       }
     ],
-    "reason": "low_confidence"
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-18T01:12:06.371338+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "authorized": "user_approval_discord_20261018",
+      "note": "双判一致WATCH 0.60/0.60低置信，随判落WATCH"
+    }
   }
 ]
