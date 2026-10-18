@@ -1,0 +1,85 @@
+{
+  "market_id": "5226620",
+  "winning_outcome": "draw",
+  "resolved_at": "2026-10-16T21:17:18Z",
+  "score": "1-1",
+  "decision_cutoff_at": "2026-10-16T12:02:09Z",
+  "research_run_id": "20261016T001319Z",
+  "research_candidate_key": "m004",
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261016T001319Z/research/m004.json",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.29,
+    "away": 0.27
+  },
+  "research_confidence": "medium",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "研究阶段已正确识别并量化了_draw_路径的核心已知风险：主队四大缺阵（Aubameyang/Casadó/Eddahchouri/Amatucci 停赛）显著削弱攻击输出、H2H 近 6 次 3 平、Levante 对塞维利亚补时第 100 分钟扳平的韧性（evidence[1]/[2]/[3] 及 contrary_case 均有记载），但仍判 home 0.44 > draw 0.29。赛程事实显示比赛本身并非信息缺失所致：Depor 由 Nsongo 63' 先进、全场射门 13-11 占优，Levante 仅在 82' 由 Dani Requena 一记威胁极低的远射因门将 Leo Román 的低级失误（'se comió el disparo'）扳平；随后 Jensen 第 88 分钟左右面对空门中横梁错失绝杀。即：结果由单次门将失误 + 单次门框事件这两个高方差瞬时事件决定，而非任何赛前可得信息（伤停、阵容、H2H、状态）未被纳入。平局落在此前已识别的 draw 风险分布之内（0.29），属于已知风险的实现 + 比赛级方差，而非研究缺口（research_gap）、已知风险执行失败（execution_of_known_risk 指仓位/执行问题，无证据）或决策后新信息（无赛前→赛间关键信息变更证据）。",
+  "evidence_diff": {
+    "confirmed_pre_match_signals": [
+      "evidence[1] 缺阵名单完全兑现：Ammatucci/Aubameyang/Casadó/Eddahchouri 均未出场（La Vanguardia 直播确认首发前名单一致）",
+      "evidence[2] H2H 平局倾向兑现：本场为该对赛近年又一次平局",
+      "evidence[3] Levante 末段韧性再次兑现：连续第二场在 80 分钟后关键进球（对 Sevilla 100'、本场 82'）"
+    ],
+    "contradicted_signals": [
+      "evidence[0]/[4] 预测共识倾向主胜，但实际主队仅靠门将失误丢掉领先"
+    ],
+    "unanticipated_signals": [
+      "门将 Leo Román 82' 低级失误直接导致丢分（非系统性可预测信号）",
+      "Jensen 88' 空门中框错失制胜球（纯方差事件）"
+    ]
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Deportivo 1-1 Levante: Nsongo 63' 首开纪录，Dani Requena 82'（Ratkov 助攻）扳平；Levante 连续第二场在 80 分钟后进球抢分，Jensen 曾中横梁错失空门绝杀",
+      "post_match_source_url": "https://www.marca.com/futbol/2026/10/16/deportivo-1-1-levante-resumen-video.html",
+      "post_match_source_name": "Marca",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-16T23:00:00Z",
+      "reliability_note": "西班牙主流体育媒体赛况综述；URL 仅含日期，published_at 为赛后当晚近似时间戳（误差<1h）"
+    },
+    {
+      "post_match_claim": "Levante 的扳平球源于门将 Leo Román 的失误：Requena 一记威胁不大的射门被 Román 直接漏入网内（'estuvo mal Leo Román ante un chut poco peligroso'）",
+      "post_match_source_url": "https://cadenaser.com/nacional/2026/10/16/deportivo-de-a-coruna-1-1-levante-resumen-resultado-y-goles-del-partido-de-la-jornada-9-de-laliga-ea-sports-cadena-ser",
+      "post_match_source_name": "Cadena SER",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-16T23:30:00Z",
+      "reliability_note": "西班牙全国性电台赛况报道；URL 仅含日期，published_at 为赛后当晚近似时间戳"
+    },
+    {
+      "post_match_claim": "Cope 战报同样将平局归因于门将失误：'acabó pagando caro un grosero error del portero Leo Román, que se comió el disparo de Dani Requena en el minuto 82'；Depor 延续五轮不胜，两队均延续无胜纪录",
+      "post_match_source_url": "https://www.cope.es/programas/tiempo-de-juego/cronica/directo-deportivo-coruna-levante-primera-division-novena-jornada-16-20261016_3457464.html",
+      "post_match_source_name": "Cadena COPE (Tiempo de Juego)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-16T22:45:00Z",
+      "reliability_note": "西班牙主流电台现场战报；URL 含日期串 20261016，published_at 为近似时间戳"
+    },
+    {
+      "post_match_claim": "比赛数据：射门 13-11（Depor 领先）、射正占优、控球 46.3-53.7、角球 3-5、88' Depor 方 Jensen（Whoscored 记录 88' woodwork/shot_saved 序列）击中门框——主队创造的机会质量不低于客队，平局非战术性压制所致",
+      "post_match_source_url": "https://www.whoscored.com/matches/1994182/live/spain-laliga-2026-2027-deportivo-de-a-coruna-levante",
+      "post_match_source_name": "WhoScored",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-16T21:10:00Z",
+      "reliability_significance": null,
+      "reliability_note": "专业比赛数据平台实时统计；published_at 为终场后数据定稿近似时间戳"
+    },
+    {
+      "post_match_claim": "Levante 方面确认本场缺 Hugo Sotelo、Etta Eyong、A. Primo 三人，且最终仅靠 82' Requena 远射经门将失误扳平、客队全场机会有限（Super Deporte：'donde no alcanza el fútbol llega el orgullo del Levante'）——客队并未表现出足以支撑不败的场上优势",
+      "post_match_source_url": "https://www.superdeporte.es/levante-ud/2026/10/16/cronica-levante-ud-deportivo-de-a-coruna-135432606.html",
+      "post_match_source_name": "Super Deporte",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-10-16T23:15:00Z",
+      "reliability_note": "Levante 跟队媒体战报；URL 含日期，published_at 为赛后当晚近似时间戳"
+    },
+    {
+      "post_match_claim": "赛后官方新闻发布会（Antonio Hidalgo 与 Luis Castro）：Hidalgo 阵容的核心缺阵（Aubameyang、Casadó、Eddahchouri、Amatucci）全部如赛前 footballwhispers 报道兑现，无临场新增伤停或阵容意外",
+      "post_match_source_url": "https://www.youtube.com/live/liXUG9Wjd64",
+      "post_match_source_name": "RC Deportivo / Levante UD 官方赛后发布会（RC Deportivo TV）",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-10-16T23:00:00Z",
+      "reliability_note": "俱乐部官方直播回放；published_at 为赛后发布会开始近似时间戳"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "notes": "attribution_class = match_variance：研究阶段已识别全部关键赛前信号（缺阵、H2H 平局倾向、Levante 晚段韧性），概率分布已将 draw 定为 0.29 的实质概率；实际结果由 82' 门将失误与 88' 空门中框两个高方差事件决定，落在已知风险分布内。若为 research_gap 才需 missing_signal_candidates，本例不适用，故为空数组。"
+}

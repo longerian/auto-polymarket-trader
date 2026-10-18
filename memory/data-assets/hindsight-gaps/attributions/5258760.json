@@ -1,0 +1,46 @@
+{
+  "market_id": "5258760",
+  "winning_outcome": "home",
+  "resolved_at": "2026-10-17T16:39:17Z",
+  "decision_cutoff_at": "2026-10-17T11:01:35Z",
+  "research_run_id": "20261016T001319Z",
+  "research_candidate_key": "m007",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Research forecast home=0.14/draw=0.24/away=0.62. The home-win mechanism was explicitly identified pre-match in contrary_case: Nicola debut bounce, Napoli midweek UCL fatigue (3-1 at Villarreal), defensive absences (Buongiorno/Favasuli/Vergara), and the text itself flagged 'or even a smash-and-grab home result is plausible despite the huge quality gap'. Post-match data confirms a variance-driven tail outcome, not an information gap: Napoli generated 2.44 xG vs Venezia's 0.63, 71% possession, 10 shots on goal vs 4, 12 corners vs 0, and lost primarily because De Bruyne (a 71st-minute substitute) had a penalty saved by Stankovic (9 saves total in match per ESPN/Lega Serie A) after Adams' 49' goal. The pre-match process was sound — contrary catalysts were documented and priced at 0.14+0.24=0.38 non-away mass — and the 14% branch materialized through in-game events (penalty miss, keeper heroics) that no pre-match research could predict. No missing pre-match signal is evident: team news, form, H2H, injuries, and manager change were all in evidence[]; official lineups (De Bruyne benched, Anguissa returning to bench) were released after the decision cutoff and would not have changed the away-lean assessment given Napoli's eventual statistical dominance.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Venezia beat Napoli 1-0 in Davide Nicola's debut, Adams scoring on 49' with a precise right-footed finish; Napoli pushed hard but Stankovic was in top form and repelled everything, giving Venezia their first three points of the season",
+      "post_match_source_url": "https://www.legaseriea.it/serie-a/news/venezia-napoli-2026-2027-1-0-cronaca-risultato-gol",
+      "post_match_source_name": "Lega Serie A (official match report)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-17T17:30:00+00:00",
+      "reliability_note": "Official league match report; kickoff 2026-10-17 15:00 CEST, article timestamp approximate to final-whistle-plus-edition window (date certain, time approximate to hour)"
+    },
+    {
+      "post_match_claim": "Adams scored the 49' winner; De Bruyne, on as a substitute, had a penalty saved by Stankovic; Napoli ended totally unbalanced and risked going 2-0 down on a Rrahmani counter saved by Meret",
+      "post_match_source_url": "https://sports.yahoo.com/articles/serie-venezia-1-0-napoli-150000937.html",
+      "post_match_source_name": "Yahoo Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-17T15:00:00+00:00",
+      "reliability_note": "Professional media match report with Getty photo captions; published near full time (URL slug suggests 15:00 UTC edition), time approximate to hour"
+    },
+    {
+      "post_match_claim": "Napoli lineup (3-4-2-1) under Allegri: Meret, Beukema, A. Rrahmani, Badiashile, Di Lorenzo, Lobotka, Gilmour, Spinazzola, Giovane, McTominay, Lucca; De Bruyne, Hojlund, Alisson Santos, Politano, Olivera all started on the bench; Stankovic made decisive late saves on Hojlund and Lobotka to preserve the 1-0",
+      "post_match_source_url": "https://www.sportmediaset.mediaset.it/calcio/seriea/serie-a-buona-la-prima-per-nicola-il-venezia-vince-1-0-con-la-rete-di-adams-crisi-napoli_117789116-202602k.shtml",
+      "post_match_source_name": "SportMediaset",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-17T15:30:00+00:00",
+      "reliability_note": "Italian professional media with full lineups, scorers (49' Adams) and bookings; article timestamp '17 Ott 2026 - 17:30' local (CEST) = 15:30 UTC"
+    },
+    {
+      "post_match_claim": "Match statistics: Venezia 0.63 xG vs Napoli 2.44 xG; possession 29% vs 71%; shots on goal 4 vs 10; big chances created 0 vs 1; corners 0 vs 12; accurate passes 232 (75%) vs 657 (90%); Venezia goalkeeper recorded 9 saves",
+      "post_match_source_url": "https://www.espn.com/soccer/team-stats/_/gameId/401874760/league/ita.1",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-17T15:00:00+00:00",
+      "reliability_note": "Provider match data finalized shortly after full time (kickoff 13:00 UTC, FT ~14:52 UTC); timestamp approximate to full-time window"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "evidence_diff_summary": "Pre-match evidence[] correctly captured all ex-ante signals relevant to the outcome: Venezia 0/18-point form, Nicola managerial debut (new-manager bounce), Napoli UCL midweek fatigue (3-1 at Villarreal), and defensive injury absences. Post-match facts (Lega Serie A, SportMediaset, Yahoo, ESPN) introduce no signal category that was absent from the pre-match record — the decisive in-match factors (De Bruyne penalty miss at ~70', Stankovic 9-save performance, low-conversion of 2.44 xG) are stochastic match events, not researchable pre-match information. Lineup sheet (De Bruyne benched, Anguissa back on bench) was released after the 11:01Z decision cutoff and, given Napoli's eventual statistical dominance, would not have reversed the away-lean forecast. Diff class: no material pre-decision evidence gap identified."
+}

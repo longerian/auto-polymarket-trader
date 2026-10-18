@@ -1,0 +1,49 @@
+{
+  "market_id": "5211969",
+  "winning_outcome": "draw",
+  "resolved_at": "2026-10-15T23:17:45Z",
+  "final_score": "1-1",
+  "decision_cutoff_at": "2026-10-15T00:05:26Z",
+  "research_run_id": "20261014T120113Z",
+  "research_candidate_key": "m013",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "forecast_top_pick": "home",
+  "attribution_class": "execution_of_known_risk",
+  "attribution_rationale": "研究 artifact 在赛前已明确识别并加权了本次亏损的驱动因素：(1) Sportskeeda 证据指出 NEC 六场不胜、近四个主场不胜、近九场仅一次上半场零封；(2) Sports Mole 证据指出后防减员（Nuytinck 长期缺阵、Emre Mor 存疑）；(3) contrary_case 明确写道 'an away win or draw is a realistic outcome given NEC's leaky first-half defending'，且 draw 被赋予 0.28 的非平凡概率。赛后事实（1-1，Levski 由 Reinaldo 半场前领先、Chery 第 62 分钟扳平、Schuurs 称其为 big disappointment）与赛前已知模式完全一致：NEC 在 10/10 对 Ajax 与 9/20 对 GAE 连续 1-1 战平，本场是其连续第三场 1-1。没有任何赛后证据揭示了决策时点（T-2，2026-10-15T00:05:26Z）之前可获得但被研究遗漏的信号——所有驱动因素均在 evidence[] 中存在且已被纳入概率分布，只是 home 0.44 的点估计对 draw 的让渡不足。这是对已识别风险的概率校准执行问题，而非研究缺口、赛后新信息或纯随机方差。",
+  "evidence_diff_summary": "post_match_evidence 与 research evidence[] 逐条对比：无新增信号类别。赛前 claim（NEC 六场不胜/主场四场不胜/防线伤病/Levski 冠军底蕴能拿分）全部被赛果直接验证；未发现赛前可获取但未进入 evidence[] 的信息类别（伤停、状态、赛程密度均已覆盖）。唯一缺口是 limitations 中自述的 'web_fetch blocked / feature_snapshot build_failed' 导致证据仅限 snippet，但该局限未造成方向性遗漏，仅降低置信度（confidence: medium）。",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "NEC Nijmegen drew 1-1 with Levski Sofia; Levski led 1-0 at half-time through Reinaldo before 38-year-old Tjaronn Chery equalised just after the hour mark, and defender Perr Schuurs described the result as 'a big disappointment'.",
+      "post_match_source_url": "https://sports.yahoo.com/articles/big-disappointment-former-qpr-forward-093500483.html",
+      "post_match_source_name": "Yahoo Sports (via Get Belgian and Dutch Football News)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-16T09:35:00Z",
+      "reliability_note": "aggregator republication of Dutch beat coverage (GBDN); includes direct post-match player quote from Perr Schuurs; exact publish timestamp from byline (Fri Oct 16 2026 9:35 AM UTC)"
+    },
+    {
+      "post_match_claim": "Official UEFA match page confirms N.E.C. vs Levski Sofia ended 1-1 in the 2026/27 Europa League league phase at the Goffertstadion.",
+      "post_match_source_url": "https://www.uefa.com/uefaeuropaleague/match/2050092--n-e-c-vs-levski-sofia",
+      "post_match_source_name": "UEFA.com",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-15T21:00:00Z",
+      "reliability_note": "competition-governing-body official page; publish timestamp approximate (reconstructed from 19:00 UTC kickoff + full-time), settled score corroborated by gamma resolution"
+    },
+    {
+      "post_match_claim": "Match data shows Levski goalkeeper Svetoslav Vutsov named Player of the Match (8.3 rating) in the 1-1 draw, with Reinaldo scoring Levski's goal; NEC started Dušan Tadić and Tjaronn Chery in a 3-4-2-1 under coach Dick Schreuder.",
+      "post_match_source_url": "https://www.fotmob.com/matches/nec-nijmegen-vs-levski-sofia/2f0kzg",
+      "post_match_source_name": "FotMob",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-15T21:05:00Z",
+      "reliability_note": "provider match-data page with player ratings and lineups; publish timestamp approximate (full-time update), details cross-consistent with Yahoo report and 365Scores lineup data"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "lesson": {
+    "lesson_text": "当 research 已识别主队持续不胜 + 连续 1-1 平局模式（NEC: 1-1, 1-1 近两场）且 contrary_case 明示平局现实可能时，home top-pick 的概率应向 draw 更多让渡；对 UEL 联赛阶段双方均寻求首分的均势对局，0.44/0.28/0.28 的分布对 draw 低估。执行层可考虑对 '连续平局模式 + 主队无胜' 组合设置 draw 权重上调或放弃该 candidate。",
+    "support_status": "single_case_unverified"
+  }
+}
