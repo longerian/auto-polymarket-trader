@@ -112,3 +112,106 @@ def paper_v2_challenger(monkeypatch):
     monkeypatch.setattr(strategy_versions, "EDGE_SIZED_V2_DEFINITION", paper)
     monkeypatch.setattr(daily, "EDGE_SIZED_V2_DEFINITION", paper)
     return paper
+
+
+# --- issue #427/#434: shared V1S shadow-arm test helpers --------------------
+#
+# These helpers were originally defined inside
+# ``tests/test_i427_satdata.py``; the #434 review (P1) found that
+# ``from tests.test_i427_satdata import ...`` is shadowed by a
+# top-level ``tests`` package that py-order-utils installs into
+# site-packages, breaking pytest collection for ANY test file that
+# uses the ``tests.`` prefix. Test modules import them plain:
+# ``from conftest import _candidate, _WritingSpawn`` (the tests dir is
+# on sys.path under pytest's default prepend import mode, and each
+# test module also inserts it explicitly).
+
+NOW = "2026-10-16T00:00:00+00:00"
+
+
+def _candidate(
+    market_id: str = "market-1",
+    key: str = "lal-a-b",
+    kickoff=None,
+):
+    from datetime import UTC, datetime
+
+    from trader.daily import DailyCandidate
+
+    kickoff = kickoff or datetime(2027, 8, 27, 12, 0, tzinfo=UTC)
+    return DailyCandidate(
+        candidate_key=key,
+        market_id=market_id,
+        event_id="event-1",
+        question=f"Will {key} home team win?",
+        competition="LAL",
+        home_team="RC Celta de Vigo",
+        away_team="FC Barcelona",
+        kickoff_utc=kickoff,
+        kickoff_beijing=kickoff,
+        rules="90 minutes",
+        rules_verified=True,
+        quotes=(),
+    )
+
+
+class _WritingSpawn:
+    """Deterministic spawn stub: writes a valid v2 research artifact."""
+
+    def __init__(self, effective_model="kimi/kimi-for-coding", fallback=False):
+        self.effective_model = effective_model
+        self.fallback = fallback
+        self.messages: list[dict] = []
+        self.model_overrides: list = []
+
+    def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+        import json
+        from pathlib import Path
+        from types import SimpleNamespace
+
+        from trader.delegation import FallbackLayer, FallbackReason
+
+        envelope = json.loads(
+            Path(message_path).read_text(encoding="utf-8").split("\n", 1)[1]
+        )
+        self.messages.append(envelope)
+        self.model_overrides.append(kwargs.get("model_override"))
+        out = Path(envelope["output_path"])
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(
+            json.dumps(
+                {
+                    "market_id": envelope["candidate"]["market_id"],
+                    "researched_at": NOW,
+                    "forecast_probabilities": {
+                        "home": "0.55",
+                        "draw": "0.25",
+                        "away": "0.20",
+                    },
+                    "confidence": "medium",
+                    "evidence": [
+                        {
+                            "claim": "home side favored",
+                            "source_url": "https://example.com/x",
+                            "source_name": "example",
+                            "published_at": "2026-10-15T00:00:00Z",
+                        }
+                    ],
+                    "veto_reasons": [],
+                    "limitations": [],
+                    "contrary_case": "away counterattack risk",
+                    "summary": "home favorite",
+                }
+            ),
+            encoding="utf-8",
+        )
+        return SimpleNamespace(
+            returncode=0,
+            effective_model=self.effective_model,
+            fallback_used=self.fallback,
+            fallback_layer=(
+                FallbackLayer.NATIVE_PROVIDER if self.fallback else FallbackLayer.NONE
+            ),
+            fallback_reason=(FallbackReason.QUOTA if self.fallback else None),
+            raw_trace={},
+        )

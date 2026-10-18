@@ -133,6 +133,30 @@ def save_quota_state(
     tmp.replace(path)
 
 
+def record_is_timeout_like(record: Any) -> bool:
+    """#434: is this terminal record TIMEOUT-class (ambiguous evidence)?
+
+    True when the terminal status is ``timed_out``, the fallback
+    reason is timeout, or the error_class mentions timeout — the
+    stateful specialist session may STILL complete after the
+    parent-side timeout, so this is never proof the producer died.
+    """
+    status = getattr(record, "status", None)
+    status_value = getattr(status, "value", status)
+    fallback_reason = getattr(record, "fallback_reason", None)
+    fallback_reason_value = (
+        getattr(fallback_reason, "value", fallback_reason)
+        if fallback_reason is not None
+        else None
+    )
+    error_class = str(getattr(record, "error_class", "") or "")
+    return (
+        status_value == "timed_out"
+        or fallback_reason_value == "timeout"
+        or "timeout" in error_class
+    )
+
+
 def classify_delegation(
     record: Any,
     *,
@@ -164,11 +188,16 @@ def classify_delegation(
       GLM fallback ref and the day does NOT close on the first
       transient fault;
     - (#434) any TIMEOUT-class terminal record (``timed_out`` status,
-      ``fallback_reason=timeout``, or a timeout ``error_class``) ⇒
-      ``None`` — a timeout is ambiguous evidence (the stateful
-      specialist session may complete AFTER the parent-side timeout,
-      as observed on 2026-10-17/18), so it never degrades and never
-      closes the day.
+      ``fallback_reason=timeout``, or a timeout ``error_class``) is
+      AMBIGUOUS evidence (the stateful specialist session may complete
+      AFTER the parent-side timeout, as observed on 2026-10-17/18) —
+      it never closes the day. #434 review P2-2: while the day is
+      still on the kimi channel a timeout degrades the day to GLM
+      (retry on the fallback producer — a hanging kimi must not pin
+      the whole day); once the day already degraded to GLM the
+      timeout returns ``None`` (the day stays open; only the
+      consecutive-timeout circuit breaker —
+      ``V1S_TIMEOUT_STRIKE_LIMIT`` in trader.cli — may close it).
     """
     status = getattr(record, "status", None)
     status_value = getattr(status, "value", status)
@@ -179,28 +208,20 @@ def classify_delegation(
         else None
     )
     effective_model = str(getattr(record, "effective_model", "") or "")
-    fallback_reason = getattr(record, "fallback_reason", None)
-    fallback_reason_value = (
-        getattr(fallback_reason, "value", fallback_reason)
-        if fallback_reason is not None
-        else None
-    )
-    error_class = str(getattr(record, "error_class", "") or "")
     # #434 P1: a TIMEOUT-class failure is NOT proof the producer died.
     # The OpenClaw agent session is stateful and keeps running after
     # the CLI-side timeout fires (observed: pinned-GLM completions
     # landed ~5 minutes AFTER the phase recorded the timeout as
     # failed_provider). A timeout-like terminal record therefore must
-    # NEVER close the day: the state stays unchanged (the next spawn
-    # is still pinned to GLM when the day already degraded) and the
-    # day only closes on NON-timeout provider evidence.
-    timeout_like_failure = (
-        status_value == "timed_out"
-        or fallback_reason_value == "timeout"
-        or "timeout" in error_class
-    )
-    if timeout_like_failure:
-        return None
+    # NEVER close the day. #434 review P2-2: on the kimi channel a
+    # timeout degrades to GLM (a hanging kimi must not pin the whole
+    # day); only once GLM is already the producer does the timeout
+    # leave the state unchanged (day stays open, the consecutive
+    # timeout strike counter watches for a genuinely dead provider).
+    if record_is_timeout_like(record):
+        if state == QUOTA_GLM or state == QUOTA_NO_RUN:
+            return None
+        return QUOTA_GLM
     glm_already_tried = (
         fallback_layer_value == "native_provider"
         or state == QUOTA_GLM
@@ -307,6 +328,7 @@ __all__ = [
     "classify_delegation",
     "load_quota_state",
     "quota_state_path",
+    "record_is_timeout_like",
     "save_quota_state",
     "v1s_sample_record",
 ]

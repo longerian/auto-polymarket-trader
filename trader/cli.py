@@ -463,6 +463,17 @@ class _V1sDryRunSpawn:
 #: actual spawn window, so this floor never violates the cron budget.
 V1S_GLM_SPAWN_BUDGET_SECONDS = 900
 
+#: #434 review P2-1: consecutive-timeout circuit breaker. A provider
+#: that is genuinely dead while every failure surfaces as timeout
+#: text (network black hole, persistent 504s) would otherwise keep the
+#: V1S daily gate open forever and burn the whole day's budget. After
+#: this many CONSECUTIVE timeout-class records with no completed_valid
+#: in between, the gate closes the day as NO_RUN (reason
+#: ``timeout_strike``). Any valid completion resets the counter — the
+#: "a late completion must not close the day" #434 semantics are
+#: preserved for any provider that is still producing winners.
+V1S_TIMEOUT_STRIKE_LIMIT = 5
+
 
 def _v1s_shadow_phase(
     *,
@@ -521,6 +532,7 @@ def _v1s_shadow_phase(
         classify_delegation,
         load_quota_state,
         quota_state_path,
+        record_is_timeout_like,
         save_quota_state,
         v1s_sample_record,
     )
@@ -663,6 +675,45 @@ def _v1s_shadow_phase(
                     "state_path": str(state_path),
                 }
                 break
+        # #434 review P2-1: consecutive-timeout circuit breaker. Track
+        # the streak of timeout-class records with no completed_valid
+        # in between; any valid completion resets it (a provider still
+        # producing winners is alive — a late completion still never
+        # closes the day). When the streak reaches the limit the gate
+        # closes NO_RUN so a provider that only ever presents as a
+        # network black hole cannot burn the whole day's budget.
+        if record_is_timeout_like(shadow_record):
+            quota_state["timeout_streak"] = (
+                int(quota_state.get("timeout_streak", 0)) + 1
+            )
+            save_quota_state(state_path, quota_state, now=now)
+        elif (
+            shadow_record.status.value == "completed_valid"
+            and quota_state.get("timeout_streak")
+        ):
+            quota_state["timeout_streak"] = 0
+            save_quota_state(state_path, quota_state, now=now)
+        if (
+            quota_state["state"] != QUOTA_NO_RUN
+            and int(quota_state.get("timeout_streak", 0))
+            >= V1S_TIMEOUT_STRIKE_LIMIT
+        ):
+            quota_state["state"] = QUOTA_NO_RUN
+            quota_state.setdefault("evidence", []).append(
+                {
+                    "candidate_key": key,
+                    "task_id": shadow_record.task_id,
+                    "reason": "timeout_strike",
+                    "timeout_streak": quota_state["timeout_streak"],
+                }
+            )
+            save_quota_state(state_path, quota_state, now=now)
+            budget_guard["v1s_no_run"] = {
+                "reason": "timeout_strike",
+                "stopped_at_candidate": key,
+                "state_path": str(state_path),
+            }
+            break
         # forecast-ledger-caliber sample (p_raw from the promoted v2
         # artifact when the delegation completed valid; fail-open on
         # any read error — the delegation row is already durable)
@@ -2287,8 +2338,7 @@ class CodexTraderApp:
                 # state gate stays as the backstop: a genuine GLM
                 # provider death still closes the day as NO_RUN.
                 model_ref=(
-                    getattr(v1s_cfg, "model_ref", None)
-                    or k3_metadata_model_ref
+                    v1s_cfg.model_ref or k3_metadata_model_ref
                 ),
                 run_id=run_id,
                 workflow_id=wf,

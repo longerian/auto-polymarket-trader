@@ -78,7 +78,11 @@ from trader.satdata import (  # noqa: E402
     save_quota_state,
 )
 
-NOW = "2026-10-16T00:00:00+00:00"
+TESTS_DIR = Path(__file__).resolve().parent
+if str(TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(TESTS_DIR))
+
+from conftest import NOW, _candidate, _WritingSpawn  # noqa: E402
 
 # ── warehouse fixture ─────────────────────────────────────────────────────
 
@@ -566,86 +570,6 @@ def test_preflight_script_exit_codes(tmp_path):
 
 
 # ── 3+4. V1S shadow 臂 + 额度门控 ────────────────────────────────────────
-
-
-def _candidate(
-    market_id: str = "market-1",
-    key: str = "lal-a-b",
-    kickoff: datetime | None = None,
-):
-    from trader.daily import DailyCandidate
-
-    kickoff = kickoff or datetime(2027, 8, 27, 12, 0, tzinfo=UTC)
-    return DailyCandidate(
-        candidate_key=key,
-        market_id=market_id,
-        event_id="event-1",
-        question=f"Will {key} home team win?",
-        competition="LAL",
-        home_team="RC Celta de Vigo",
-        away_team="FC Barcelona",
-        kickoff_utc=kickoff,
-        kickoff_beijing=kickoff,
-        rules="90 minutes",
-        rules_verified=True,
-        quotes=(),
-    )
-
-
-class _WritingSpawn:
-    def __init__(self, effective_model="kimi/kimi-for-coding", fallback=False):
-        self.effective_model = effective_model
-        self.fallback = fallback
-        self.messages: list[dict] = []
-        self.model_overrides: list[str | None] = []
-
-    def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
-        envelope = json.loads(
-            Path(message_path).read_text(encoding="utf-8").split("\n", 1)[1]
-        )
-        self.messages.append(envelope)
-        self.model_overrides.append(kwargs.get("model_override"))
-        out = Path(envelope["output_path"])
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(
-            json.dumps(
-                {
-                    "market_id": envelope["candidate"]["market_id"],
-                    "researched_at": NOW,
-                    "forecast_probabilities": {
-                        "home": "0.55",
-                        "draw": "0.25",
-                        "away": "0.20",
-                    },
-                    "confidence": "medium",
-                    "evidence": [
-                        {
-                            "claim": "home side favored",
-                            "source_url": "https://example.com/x",
-                            "source_name": "example",
-                            "published_at": "2026-10-15T00:00:00Z",
-                        }
-                    ],
-                    "veto_reasons": [],
-                    "limitations": [],
-                    "contrary_case": "away counterattack risk",
-                    "summary": "home favorite",
-                }
-            ),
-            encoding="utf-8",
-        )
-        return SimpleNamespace(
-            returncode=0,
-            effective_model=self.effective_model,
-            fallback_used=self.fallback,
-            fallback_layer=(
-                FallbackLayer.NATIVE_PROVIDER if self.fallback else FallbackLayer.NONE
-            ),
-            fallback_reason=(
-                FallbackReason.QUOTA if self.fallback else None
-            ),
-            raw_trace={},
-        )
 
 
 def _sat_wiring():
