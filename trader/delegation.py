@@ -476,13 +476,17 @@ def classify_provider_failure(message: str | Exception) -> FallbackReason:
         for marker in ("billing", "subscription", "payment", "insufficient credit")
     ):
         return FallbackReason.BILLING
-    if any(marker in text for marker in ("timeout", "timed out", "deadline exceeded")):
-        return FallbackReason.TIMEOUT
     if any(
         marker in text
         for marker in ("401", "403", "unauthorized", "forbidden", "invalid api key")
     ):
+        # #434 review P2-3: AUTH outranks TIMEOUT — a mixed stderr like
+        # "request forbidden (403); context deadline exceeded" is a
+        # provider rejection, not an ambiguous timeout; bucketing it
+        # TIMEOUT would keep the V1S quota gate open on a dead account.
         return FallbackReason.AUTH
+    if any(marker in text for marker in ("timeout", "timed out", "deadline exceeded")):
+        return FallbackReason.TIMEOUT
     return FallbackReason.PROVIDER
 
 

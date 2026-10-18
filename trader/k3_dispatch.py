@@ -66,6 +66,7 @@ from trader.delegation import (
     FallbackLayer,
     FallbackReason,
     append_delegation_record,
+    classify_provider_failure,
     collect_quarantine_artifacts,
     decide_fallback,
     default_ledger_path,
@@ -1074,12 +1075,24 @@ def spawn_specialist(
         except (json.JSONDecodeError, TypeError):
             trace = None
     if completed.returncode != 0 or trace is None:
+        # #434 P1: a nonzero CLI exit is NOT automatically a provider
+        # death — the OpenClaw CLI exits nonzero on its own internal
+        # ``--timeout`` while the underlying agent session keeps
+        # running (observed in #434: the specialist finished GLM ~5
+        # minutes AFTER the parent recorded failed_provider and the
+        # V1S quota gate closed the whole day). Classify the failure
+        # bucket from the actual stderr/stdout text so a CLI-internal
+        # timeout stays durably distinguishable from a real provider
+        # fault.
+        failure_text = " ".join(
+            part for part in (completed.stderr, completed.stdout) if part
+        ) or "provider failure"
         return SpawnOutcome(
             returncode=completed.returncode,
             effective_model="",
             fallback_used=False,
             fallback_layer=FallbackLayer.NONE,
-            fallback_reason=FallbackReason.PROVIDER,
+            fallback_reason=classify_provider_failure(failure_text),
             raw_trace=None,
             # #236 PR-C2: rc!=0 / trace-unparseable stdout is still
             # exact negative evidence — persisted (bounded) by the
@@ -1991,6 +2004,7 @@ def delegate_t24_candidate(
             break
         if (
             not semantic_retry_used
+            and k3_ref != GLM_FALLBACK_MODEL_REF
             and outcome.effective_model == GLM_FALLBACK_MODEL_REF
             and not outcome.fallback_used
         ):
@@ -2754,6 +2768,7 @@ def reconcile_terminal_accounting(
     # must never be laundered into COMPLETED_VALID / reconciled_promoted.
     route_mismatch = (
         not semantic_retry_intent
+        and k3_ref != GLM_FALLBACK_MODEL_REF
         and identity is not None
         and str(identity.get("effective_model") or "")
         == GLM_FALLBACK_MODEL_REF

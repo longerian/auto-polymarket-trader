@@ -137,3 +137,6 @@ lesson_whitelist = ["L003", "L006"]
 
 [v1s_shadow]
 enabled = true
+# #434 P2: kimi 配额长期 403 — V1S 生产 producer 直接指定 GLM，
+# 省掉每日一次的 403 探测浪费；三态门仍作兜底（GLM 真死仍 NO_RUN 关门）
+model_ref = "zai/glm-5.2"
