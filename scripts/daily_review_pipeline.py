@@ -28,6 +28,14 @@ report skeleton; no network, no LLM):
    ``data/hindsight-gaps/state.json`` (issue #250 zone). A missing or
    corrupt hindsight zone is reported as an error field, not fatal: the
    settlement stats and report skeleton remain valid.
+   Since #436 the checkpoint **write path is automated**: right after
+   the settlement read, ``hindsight_checkpoint_sync.py`` registers the
+   day's decision-miss markets into ``pending`` and migrates consumed
+   (attribution-complete) subjects to ``analyzed`` — atomically,
+   idempotently, fail-closed. ``reconcile_hindsight_checkpoint.py``
+   stays a **dry-run audit layer** after the sync step (it only reports
+   residual drift, never writes), replacing the manual
+   reconcile+手工补登记 loop that caused the daily checkpoint drift.
 4. **Daily report skeleton** — write the workspace-authoritative
    ``~/.openclaw/workspace/memory/polymarket/reviews/YYYY-MM-DD_daily.md``
    with the statistical sections filled deterministically and explicit
@@ -119,6 +127,15 @@ _recon_spec = _ilu.spec_from_file_location(
 )
 reconcile_hindsight_checkpoint = _ilu.module_from_spec(_recon_spec)
 _recon_spec.loader.exec_module(reconcile_hindsight_checkpoint)
+
+# #436：checkpoint 登记写路径（新 error market 注册 + pending→analyzed
+# 迁移，pipeline 自动 apply）；reconcile 降级为对账/审计层（下见）。
+_SYNC_PATH = Path(__file__).with_name("hindsight_checkpoint_sync.py")
+_sync_spec = _ilu.spec_from_file_location(
+    "hindsight_checkpoint_sync", _SYNC_PATH
+)
+hindsight_checkpoint_sync = _ilu.module_from_spec(_sync_spec)
+_sync_spec.loader.exec_module(hindsight_checkpoint_sync)
 
 TZ = ZoneInfo("Asia/Shanghai")
 
@@ -451,6 +468,7 @@ def render_skeleton(
     t2: dict[str, Any] | None = None,
     baseline: dict[str, Any] | None = None,
     hindsight_reconcile: dict[str, Any] | None = None,
+    hindsight_sync: dict[str, Any] | None = None,
 ) -> str:
     """Deterministic report skeleton: stats filled, LLM sections left as
     explicit placeholder markers."""
@@ -517,6 +535,47 @@ def render_skeleton(
         lines.append("<!-- LLM:FILL:ATTRIBUTION 当日无未命中样本或空窗，按需说明 -->")
     lines.append("")
     lines.append("### 🔍 Hindsight Gap")
+    if hindsight_sync is not None:
+        # #436：checkpoint 自动同步结果小节（写路径，结算后自动 apply）
+        if hindsight_sync.get("status") == "STATE_ERROR":
+            lines.append(
+                f"- ⚠️ checkpoint 同步 fail-closed："
+                f"{hindsight_sync['error']}（零写入，待人工介入）"
+            )
+        elif hindsight_sync.get("status") == "WRITE_ERROR":
+            lines.append(
+                f"- ⚠️ checkpoint 同步写入失败："
+                f"{hindsight_sync['error']}（零写入成功，待人工介入）"
+            )
+        else:
+            registered = hindsight_sync.get("registered") or []
+            migrated = hindsight_sync.get("migrated") or []
+            if hindsight_sync.get("corrupt_lines"):
+                corrupt = hindsight_sync["corrupt_lines"]
+                lines.append(
+                    f"- ⚠️ delegations jsonl 存在 {len(corrupt)} 行损坏行"
+                    "（已跳过，事实源可能不完整，存在漏迁风险）："
+                )
+                for loc in corrupt:
+                    lines.append(f"  - {loc}")
+            if registered or migrated:
+                lines.append(
+                    f"- ✅ checkpoint 同步（#436 自动）：新登记 "
+                    f"{len(registered)} 场 error market，迁移 "
+                    f"{len(migrated)} 场 pending→analyzed"
+                )
+                for r in registered:
+                    lines.append(
+                        f"  - [注册] market={r['market_id']} "
+                        f"{r.get('match') or ''}（{r.get('date')}）"
+                    )
+                for m in migrated:
+                    lines.append(
+                        f"  - [迁移] market={m['market_id']} "
+                        f"{m.get('match') or ''} 来源={m['source']}"
+                    )
+            elif not hindsight_sync.get("corrupt_lines"):
+                lines.append("- checkpoint 同步：无变更（登记与迁移均已一致）")
     if hindsight_reconcile is not None:
         # #352：对账结果小节（dry-run 差异报告）
         if hindsight_reconcile.get("status") == "STATE_ERROR":
@@ -541,9 +600,10 @@ def render_skeleton(
                     lines.append(f"  - {loc}")
             if hindsight_reconcile.get("candidates"):
                 lines.append(
-                    f"- ⚠️ 对账检测到 {len(hindsight_reconcile['candidates'])} 场"
-                    "漂移（已消费未迁移，dry-run 仅报告；"
-                    "运行 reconcile_hindsight_checkpoint.py --apply 修复）："
+                    f"- ⚠️ 审计层检测到 {len(hindsight_reconcile['candidates'])} 场"
+                    "残留漂移（已消费未迁移；#436 sync 已自动收敛后仍"
+                    "存在，通常为手工回退，运行 reconcile "
+                    "--apply 前先人工核实）："
                 )
                 for c in hindsight_reconcile["candidates"]:
                     lines.append(
@@ -672,8 +732,30 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
         return EXIT_DB_ERROR, result
 
     try:
-        # #352 前置步骤：读取 pending 之前先对账（dry-run，只打印差异，
-        # 不落盘；报告骨架中输出对账结果小节）。
+        # #436 写路径：结算读取完成后立即同步 checkpoint——当日 decision
+        # miss 市场自动注册进 pending、已消费（attribution 工件存在）的
+        # pending 自动迁 analyzed；原子写、幂等、fail-closed（state 损坏
+        # 时零写入并结构化报告，不阻塞结算统计）。pipeline --dry-run 时
+        # 同步亦为 dry-run（零写入），只预览将要发生的变更。
+        misses = [r for r in day_rows if not r["decision_hit"]]
+        sync_info = hindsight_checkpoint_sync.sync(
+            Path(args.hindsight_dir),
+            misses,
+            review_date=args.date,
+            apply=not args.dry_run,
+        )
+        if sync_info.get("status") not in ("OK", "STATE_ERROR") or (
+            sync_info.get("registered") or sync_info.get("migrated")
+        ):
+            print(
+                "[hindsight-sync] "
+                + hindsight_checkpoint_sync._render_report(sync_info),
+                file=sys.stderr,
+            )
+        result["hindsight_sync"] = sync_info
+        # #352/#354 审计层：sync 之后对账应恒为一致；reconcile 降级为
+        # dry-run 对账/审计（只报告残留差异不落盘，#354 评审约定保留），
+        # 残留候选即 sync 未覆盖的漂移（如手工编辑引入的回退）。
         reconcile_info = reconcile_hindsight_checkpoint.reconcile(
             Path(args.hindsight_dir), apply=False
         )
@@ -694,6 +776,7 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
                 t2,
                 baseline,
                 hindsight_reconcile=reconcile_info,
+                hindsight_sync=sync_info,
             )
             if want_stats
             else None
