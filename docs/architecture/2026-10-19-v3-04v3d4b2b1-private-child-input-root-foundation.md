@@ -1,7 +1,7 @@
-# V3-04V3d4b2b child-input durable publication and recovery protocol
+# V3-04V3d4b2b1 privately initialized child-input root foundation
 
-- Status: **FROZEN CODEX ADR — filesystem writer blocked on trust-anchor decision**
-- Date: 2026-10-18
+- Status: **FROZEN CODEX ADR — d4b2b1 private-root foundation authorized; content writer is a later gate**
+- Date: 2026-10-19
 - Parent / semantic ledger: #143 / #181
 - Base and sole merge target: `v3` at `81a2618304c7d63f79c7aeb1b42ed61cb4b5e645` (PR #431)
 - Plan, threat model, acceptance, and independent review: Codex
@@ -9,39 +9,44 @@
 
 ## Decision and boundary
 
-This ADR freezes the proposed byte format, no-replace protocol, durability
-boundary, and crash classifications so the missing authority is concrete. It
-does **not** yet authorize filesystem mutation or a `COMMITTED` result. A
-critical trust-anchor decision remains open: d4b1 accepts an explicitly
-selected existing root but establishes neither exclusive ownership of that
-root nor an authenticated durable writer identity. Any actor able to write the
-root can pre-seed a structurally valid intent and commit record, choose a
-nonce, and create matching content/file identities. Re-reading those values,
-even with a genuine c4c2 source and exact bytes, cannot prove that this
-publication protocol created them. A random nonce prevents guessing a nonce
-after a real claim, but does not authenticate a complete forged first claim.
-File identity proves continuity only after the ownership record itself is
-trusted. The existing sources and #143/#181 handoffs cited by d4b1/d4b2a do not
-grant that root trust or provide a separate protected ledger/key. Therefore the
-implementation must stop at a source-bound value/codec or characterization
-slice until the trust anchor is explicitly chosen; it must not implement the
-filesystem writer, recovery, or `COMMITTED` status by treating record presence
-as authority.
+This ADR freezes the private-root trust anchor selected by the operator,
+alongside the exact byte format, no-replace protocol, durability boundary, and
+crash classifications. d4b1's read-only resolver remains available for its
+existing explicitly selected roots; the new writer accepts only a root that
+has been initialized by the new protocol. The trust boundary is a newly created
+POSIX directory owned by the current effective uid, mode `0700`, with every
+store directory mode `0700` and every protocol regular file mode `0600`. The
+root contains a strict versioned identity record bound to its device/inode.
+The writer rechecks ownership, modes, identities, file types and no-follow
+status on every call. The security model trusts processes running as that same
+uid; other users cannot write, replace or remove the root or its contents.
+Windows remains read-only for d4b1 and returns `DURABILITY_UNSUPPORTED` before
+writer mutation because this ADR requires POSIX directory fsync and does not
+define a Windows ACL/flush implementation.
 
-Potential trust anchors have different semantics and are not interchangeable:
-an initialized protocol-exclusive root with an enforceable ownership boundary;
-a separate protected durable authority ledger/key; or no cross-process recovery
-and no replayed `COMMITTED` result. This ADR does not select among them.
+An absent root is created with exclusive `mkdir(0700)`; its parent must exist,
+must not be a symlink/reparse point, and every ancestor must be non-writable by
+group/other or be a sticky shared directory (such as `/tmp`). Existing roots
+are accepted only when the exact root record, owner, permissions and directory
+identity validate. An existing root without that record, a malformed record,
+wrong owner/mode, or any foreign object is a fixed rejection. Initialization
+never adopts or repairs existing trees. If a crash leaves a newly made root
+without a complete durable root record, it is `ROOT_INITIALIZATION_INCOMPLETE`
+and remains unusable; do not repair or clean it automatically. A fresh unused
+path is required. This makes the directory permission boundary—not a matching
+content file or marker alone—the provenance anchor. Same-uid processes are
+within the operator's trust boundary; defense against a malicious same-uid
+writer is not claimed.
 
-This slice adds the first durable write protocol for one immutable child-input
-object. It consumes one exact genuine c4c2 `COMMITTED` result, revalidates it
-through the existing c4d1/d3b source derivation, and writes only the resulting
-exact d3b bytes into the already-selected isolated V3 content root from d4b1.
-The operation is per unit; there is no multi-unit transaction or batch-success
-claim. A successful return means one exact content object and its protocol
-commit record crossed the durability boundary defined below. It does not create
-or register a child job or binding, approve an envelope, claim/schedule work,
-run a phase, or establish child/parent success.
+The full protocol below is the frozen design boundary for d4b2b. Because root
+bootstrap and crash-safe content publication are independently testable and
+the latter is a substantially larger filesystem state machine, this PR is
+bounded to **d4b2b1: private-root initialization and verification**. It creates
+only a fresh private root, its versioned root record, and fixed namespace
+directories. It does not write any child-input payload, publication intent, or
+commit record; it cannot return publication `COMMITTED`, recover a content
+publication, or claim ownership of any content leaf. The per-unit content
+writer specified below is a later independently reviewed gate.
 
 The d4b1 resolver remains read-only and unchanged. A byte read, matching digest,
 canonical path, pre-seeded content, temporary file, ownership intent alone, or
@@ -64,24 +69,32 @@ the c4c2 result is not a current-parent read or a child-execution capability.
 
 ## Authority and public operation
 
-Add one narrow application entry accepting exactly: the genuine c4c2 completion
-object, an exact built-in integer unit ordinal, and an explicit absolute root.
-The application entry derives the expected `SidecarChildInputContent` by calling
-the unchanged d4b1 derivation. It takes no caller-supplied bytes, digest, ref,
-spec, accepted handle, source fingerprint, nonce, time, or destination path.
-Before any filesystem mutation, the d4b1 genuine-result handoff and complete
-c4d1 projection must pass, the selected ordinal must exist exactly once, and
-the d3b payload/ref/digest must be freshly derived. Preserve the existing
-lexical and filesystem rejection of the live `data/` tree and aliases.
+For d4b2b1, expose exactly `initialize_sidecar_child_input_content_root(root)`
+and `verify_sidecar_child_input_content_root(root)`. Both accept only an
+explicit absolute path and reject caller-supplied source, bytes, digest, ref,
+spec, handle, nonce, time, or destination leaf. Initialization creates only a
+missing private root and its fixed namespace, or verifies/replays an already
+initialized root. Preserve the existing lexical and filesystem rejection of
+the live `data/` tree and aliases.
+The later content-writer gate will accept exactly the genuine c4c2 completion,
+an exact built-in integer unit ordinal, and this initialized root; it will
+derive expected `SidecarChildInputContent` through unchanged d4b1 and accept no
+caller-supplied payload or publication fields.
 
-The persistence writer accepts only that internally derived value through a
-private application-to-persistence call. It validates the exact content class
-and reruns its invariants; it is not a public byte/path publication API. The
-writer performs no SQLite/DB access, network/process/environment/clock read,
-Agent/Prefect/Gateway call, provider operation, child-job/binding write, or
-trading operation. It must not be imported or called by scheduler, runtime,
-Product Control, V2, CLI/UI, or production workflow code. It reads no live DB or
-live runtime data.
+The d4b2b1 root initializer/reader performs no SQLite/DB access,
+network/process/environment/clock read, Agent/Prefect/Gateway call, provider
+operation, child-job/binding write, or trading operation. It must not be
+imported or called by scheduler, runtime, Product Control, V2, CLI/UI, or
+production workflow code. It reads no live DB or live runtime data. Later, the
+content persistence writer may accept only an internally derived exact content
+value through a private application-to-persistence call.
+
+## Full content-writer follow-up contract (not part of d4b2b1)
+
+All writer identity, intent/commit, no-replace, durability, and content crash
+rules below are frozen requirements for a later d4b2b implementation gate.
+They describe the later per-unit operation and do not grant d4b2b1 any content
+write or publication-result authority.
 
 The operation's deterministic identity is
 `v3cip_` plus SHA-256 over canonical UTF-8 JSON for the tuple of the fixed
@@ -97,11 +110,34 @@ intent and commit records and reused only when recovering that exact intent.
 
 Use the one d4b1-derived content path unchanged:
 `child-inputs/sha256/<first-two-hex>/<full-64-hex>.json`.
-All protocol records and temporary files for one content digest are siblings
-inside that already-existing shard directory; never create a missing root,
-subtree, or shard. Require the existing d4b1 root/path checks, ordinary local
+The root initializer creates `child-inputs/sha256` as private directories;
+the writer creates a missing two-hex shard by exclusive `mkdir(0700)` and
+fsyncs the containing directory before creating any protocol file. All records
+and temporary files for one digest are siblings inside that shard. Require the
+existing d4b1 root/path checks, the new private-root proof, ordinary local
 filesystem, pinned directory identity, no symlink/junction/reparse traversal,
 and no-follow regular-file access. Do not accept caller-controlled path text.
+
+The root record name is `.child-input-store-root.v1.json`. Its exact canonical
+UTF-8 JSON format follows the same strict codec profile as the publication
+records and has exactly these fields:
+
+```json
+{"$schema":"v3.sidecar-child-input-store-root.v1","store_id":"<32 lowercase hex>","owner_uid":"<1-16 lowercase hex>","root_identity":{"kind":"posix-dev-ino-v1","device":"<1-16 lowercase hex>","file":"<1-16 lowercase hex>"}}
+```
+
+`store_id` is 128 random bits from the OS CSPRNG. Create the marker exclusively
+as mode `0600`, flush the file, reopen and verify exact bytes/owner/mode, then
+fsync the root directory. Create each initial subtree directory at mode `0700`
+and fsync its parent before proceeding. The root record is capped at 1,024
+bytes. The initial root contains only this marker and the fixed `child-inputs`
+directory; that directory contains only `sha256`; shard traversal is bounded
+to the exact digest-derived shard the later writer needs. Initialization is
+idempotent only for an already valid private root record; it rejects every
+existing unmarked root or unexpected entry at a checked directory level.
+`verify_sidecar_child_input_content_root` returns a frozen, value-only root
+identity with fixed redacted `repr`; it is not a capability or publication
+result. Later writers must reopen and independently revalidate all root facts.
 
 The one ownership intent name is
 `.<full-digest>.publication-intent.v1.json`; the one commit record name is
@@ -142,7 +178,7 @@ The write ceiling is exactly the unchanged d3b maximum payload size; each
 intent/commit record is capped at exactly 4,096 bytes before parse and after
 canonical encoding.
 
-## No-replace, ownership, conflicts, and commit point
+## No-replace, ownership, conflicts, and commit point — follow-up gate
 
 The writer stages the exact d3b bytes using exclusive creation of the
 nonce-named temporary payload, writes them without decoding/re-encoding,
@@ -197,7 +233,7 @@ preserved as owned/incomplete or uncertain state; it is never retried in a
 loop. Caller may make one later invocation, which independently revalidates
 the genuine source and exact durable record chain.
 
-## File and directory durability; platform contract
+## File and directory durability; platform contract — follow-up gate
 
 Before a file can be linked to an authoritative name, flush its file handle
 with `fsync` and verify through a fresh no-follow handle. After every change to
@@ -221,13 +257,24 @@ available to this protocol. Do not downgrade `COMMITTED` to visibility-only or
 best-effort durability. A future Windows durable implementation requires a
 separate OS-specific review and ADR amendment before changing this rule.
 
-## Crash and recovery classification
+## Crash and recovery classification — follow-up gate
 
 Recovery is one bounded state inspection and at most the next safe transition;
 no search, globbing, cleanup sweep, time-based expiry, or retry loop is allowed.
 Inspect only the exact digest-derived content, intent and commit leaves and the
 nonce named in a strictly validated intent. The exact source is freshly
 rederived from a genuine c4c2 result on every call.
+
+Root initialization is a prerequisite and has its own conservative boundary:
+
+| Crash/error position | Durable state that may be observed | Classification and allowed next action |
+| --- | --- | --- |
+| Before exclusive root `mkdir` | Selected root absent | `NOT_INITIALIZED`; a new call may initialize it. |
+| After root `mkdir`, before complete root marker | Private empty/partial root, possibly a partial fixed marker | `ROOT_INITIALIZATION_INCOMPLETE`; refuse this root permanently; do not repair, remove, or adopt it. Choose a fresh absent path. |
+| Root marker file fsynced, before root directory fsync | Marker may survive or be absent after crash | If absent or malformed, `ROOT_INITIALIZATION_INCOMPLETE`; if exact marker is present, verify root identity/uid/mode and fsync the root directory, then continue initialization. |
+| Root marker and root directory fsync complete, before subtree creation | Valid private root record; subtrees absent | `ROOT_READY_SUBTREES_PENDING`; create only the fixed missing subtrees with exclusive `mkdir(0700)` and fsync each parent. Any unexpected entry is conflict. |
+| Subtree created, before parent directory fsync | Subtree may exist or disappear after crash | Revalidate exact directory identity/type/uid/mode; fsync its parent before use. A mismatch is conflict. |
+| Root marker and fixed subtrees durable | Valid private root | `ROOT_READY`; proceed to source-bound publication. |
 
 | Crash/error position | Durable state that may be observed | Classification and allowed next action |
 | --- | --- | --- |
@@ -255,35 +302,37 @@ content leaf.
 
 ## Allowed changes and acceptance
 
-Until the trust-anchor decision is supplied, allowed changes are this ADR and
-hermetic pure characterization only. No public or private filesystem writer,
-mutation, recovery, persisted commit interpretation, or `COMMITTED` result is
-authorized. After the trust anchor is separately frozen, a later ADR may
-authorize one isolated application publication service and private filesystem
-writer seam, additive exports only if indispensable, one focused hermetic test
-module, and minimal packaging/scope-guard allowlists. No schema/migration,
+For d4b2b1, allowed changes are limited to one isolated application root
+initializer/verifier, its private POSIX root-record filesystem seam, additive
+exports only if indispensable, one focused hermetic test module, minimal
+packaging/scope-guard allowlists, this ADR and a factual Codex review record.
+The later content writer must not be implemented in this PR. No schema/migration,
 SQLite table, child binding writer, `DomainJob` creation/transition, envelope policy, scheduling/claim,
 Agent/Gateway/Prefect/Product Control/CLI/UI/runtime wiring, V2/live/production
 path, or trading/research/risk/approval semantic change. Do not modify d4b1's
 read-only contract. All tests use `tmp_path` or an isolated worktree; never
 open, move, rename, copy, clean or otherwise inspect main-checkout `data/`.
 
-Focused tests must use genuine original and reconciled c4c2 results, complete
-c4d1 projection, and exact d3b payloads. Cover first publication, exact
-committed replay, exact pre-seeded content conflict, differing pre-seeded
-content, stale/malformed/cross-wired intent and commit records, each crash
-boundary via narrow injected filesystem-operation faults, concurrent no-replace
-claim/content/commit races, mutation and identity replacement, strict format
-and bounds, exact byte/newline preservation, hard links/symlinks/path swap,
-fsync failures at file and directory boundaries, and fixed secret-safe errors
-with empty cause/context. Verify fixtures remain unchanged for conflict paths
-and no cleanup/adoption occurs. On Windows, assert `DURABILITY_UNSUPPORTED`
-before the first filesystem mutation. Do not use fixture Agent smoke: this
-slice touches no orchestration.
+For d4b2b1, focused tests use only `tmp_path` roots. Cover fresh exclusive
+initialization, exact replay of a valid private root, source-independent fixed
+root-record bytes/schema, strict decode/re-encode, malformed and pre-existing
+unmarked roots, wrong uid/mode, symlink/reparse and writable/shared ancestors,
+root or marker identity replacement, every initialization crash point,
+secret-safe errors with empty cause/context, and no adoption/repair/cleanup.
+Verify root and fixed directory modes, file mode, owner and fsync order on
+supported POSIX. On Windows, assert `DURABILITY_UNSUPPORTED` before the first
+filesystem mutation. Prove this API writes no content/intent/commit leaf and
+returns no `COMMITTED` disposition. Do not use fixture Agent smoke: this slice
+touches no orchestration.
 
-Run the d4b2b/d4b2a/d4b1/d3b/c4d1/c4c2 focused suites, packaging/scope guards,
-all V3 suites, V3 characterization, changed-file Ruff/compile/diff checks, and
-the local full suite where supported. Codex independently adversarially reviews
+The later writer gate must add the c4c2 original/reconciled scenes and all
+content publication, replay, crash-matrix, no-replace, exact-byte, race, and
+fsync tests listed above; it is independently required before any content
+`COMMITTED` result exists.
+
+Run the d4b2b1/d4b2a/d4b1 focused suites, packaging/scope guards, all V3 suites,
+V3 characterization, changed-file Ruff/compile/diff checks, and the local full
+suite where supported. Codex independently adversarially reviews
 the exact implementation head and validation evidence, sends concrete findings
 to the same Claude Code session, and alone records PASS. The exact final PR
 head requires Linux `focused-tests`, `v3-characterization`, and `full-suite`
