@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260916T000325Z-m008",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-5"
+  ],
+  "rationale": "The research is well-sourced and internally coherent for a medium-confidence assessment. The fixture, venue, and date are confirmed by the club's official site (evidence-0, highest reliability). Recent form for both sides is drawn from reputable aggregators (evidence-1, evidence-3) with concrete match results and dates, all published before cutoff. Injury/availability pictures for both teams are documented from FotMob and WhoScored previews (evidence-2, evidence-5), and — importantly — the evidence cutting against the home pick (Juventus's heavy injury/suspension burden and defensive slump) was surfaced and explicitly weighed rather than ignored; the contrary_case articulates the draw/away scenario honestly. The 0.60/0.25/0.15 allocation is a defensible discount from a typical elite-vs-midtable home line given the rotation risk, and 'aligned' market consistency plus zero vetoes is consistent with the evidence mix. Weaknesses: evidence-4 (Wikipedia) adds background but little marginal predictive value and slightly tensions with the contrary case's Olympiacos claim; the feature model failed (team_unresolved) so the assessment rests solely on external research, and cross-league strength comparison is qualitative — both are disclosed in limitations. These are disclosed methodological gaps, not integrity or leakage issues, so CLEAR rather than WATCH.",
+  "packet_digest": "sha256:2b1678871e75cf8968afeb3eb8e49ee02973e72825ff3a20c7990d2f97f4a1b5",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:44a5ed9e-5f3d-42e4-90f1-a941dce69f59",
+    "run_id": "44a5ed9e-5f3d-42e4-90f1-a941dce69f59",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m005",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research demonstrates adequate evidence quality, source reliability, and reasoning. Core claims are grounded in reliable sources: Celtic's winning run (Wikipedia, evidence-0), Ferencvaros's qualifying and domestic form (The Athletic, evidence-1), and the injury/availability asymmetry (FotMob, evidence-4) — all reputable aggregators. Weaker sources are handled properly: the fan-media item (evidence-2) is corroborated by the FotMob form feed, and the small YouTube analytics channel (evidence-5) is explicitly downgraded to a directional cross-check with methodology caveats. The stale H2H (evidence-3) is itself flagged as low predictive weight. Reasoning is balanced: the assessment acknowledges a credible contrary case (Ferencvaros rhythm, clean injury report, Celtic rotation risk before the derby), assigns a moderate home edge (0.46) rather than overconfident odds, and the 'medium' confidence is consistent with the mixed evidence. Limitations are honestly disclosed, including the failed feature pipeline and pre-T-2 lineup uncertainty, and no veto conditions are present. Minor deductions: reliance on secondary/encyclopedic aggregation rather than primary club or competition sources, the unaudited xG model, and the fan-media citation; none of these rise to a WATCH-level integrity concern given they are disclosed and cross-checked. The home-favourite ranking is adequately supported by venue, form, and modest model convergence.",
+  "packet_digest": "sha256:9ffd1862fc05e40f3c7e2c2cfa59e4534af4185e43a98dead03c4e5c8624ccd1",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:dc4e99ba-09de-4f49-96ba-70a05a275e41",
+    "run_id": "dc4e99ba-09de-4f49-96ba-70a05a275e41",
+    "model": "glm-5.2"
+  }
+}

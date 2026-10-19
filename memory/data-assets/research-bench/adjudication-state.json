@@ -5843,5 +5843,65 @@
     "human_adjudication": "CLEAR",
     "human_adjudicated_at": "2026-10-18T01:12:06.425043+00:00",
     "adjudication_note": "双判一致CLEAR 0.78/0.72低置信触发复核，材料证据evidence-2/3/4双认一致，裁CLEAR;user_approval_discord_20261018"
+  },
+  "daily-20260916T000325Z-m003_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:e165b598a3efd0a8",
+    "template_version": "1",
+    "completed_at": "2026-10-18T14:15:57.661224+00:00"
+  },
+  "daily-20260916T000325Z-m004_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:c7d78e683c4dd1d0",
+    "template_version": "1",
+    "completed_at": "2026-10-18T14:15:57.668660+00:00"
+  },
+  "daily-20260916T000325Z-m005_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:bf9a95089d95eb79",
+    "template_version": "1",
+    "completed_at": "2026-10-18T14:15:57.675270+00:00"
+  },
+  "daily-20260916T000325Z-m006_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:18b5b4e931e426e4",
+    "template_version": "1",
+    "completed_at": "2026-10-18T14:15:57.681422+00:00"
+  },
+  "daily-20260916T000325Z-m008_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:19b7ba0a5d4ffa0d",
+    "template_version": "1",
+    "completed_at": "2026-10-18T14:15:57.687571+00:00"
+  },
+  "daily-20260916T000325Z-m009_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:554493ad3afe0dcc",
+    "template_version": "1",
+    "completed_at": "2026-10-18T14:15:57.693685+00:00"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m006",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is internally consistent and well-hedged. Probabilities (home 0.48, draw 0.27, away 0.25) align with the stated ranking and the mixed evidence: Palace's home advantage and superior squad quality weighed against poor recent home form (one win in last five at Selhurst Park, evidence-0), striker absences reported via media aggregation (evidence-2), and Lech Poznan's emphatic qualification results with away-scoring ability (evidence-3, evidence-4; the 7-0 home + 2-2 away vs Thun correctly sums to the 9-2 aggregate, no contradiction). Sources are mainstream (ESPN fixture database, Goal.com preview) plus one aggregator (ScoresAndStats) — adequate reliability for a medium-confidence call. Limitations are honestly disclosed: no structured PIT feature snapshot (build failed), injury status from media reports only, small head-to-head sample. A contrary case is explicitly articulated. Weaknesses — approximate publication dates, reliance on media-sourced injury news for a claim that materially depresses the home probability, and modest weight on qualifying results against weaker opposition (Thun, Klaksvik) — justify not rating this higher, but none rises to a veto or even a WATCH: the conclusion is proportionate to the evidence and uncertainty is appropriately surfaced.",
+  "packet_digest": "sha256:04bbe58b19ae10a0441bb5859bcd630e0d367b1edc1584238604bebc930faaee",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:84d4cb02-373a-4567-9cb7-8e2380d4c6e9",
+    "run_id": "84d4cb02-373a-4567-9cb7-8e2380d4c6e9",
+    "model": "glm-5.2"
+  }
+}

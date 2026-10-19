@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260916T000325Z-m006",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:04bbe58b19ae10a0441bb5859bcd630e0d367b1edc1584238604bebc930faaee",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Five evidence items from recognizable sources (ESPN fixture data, Goal.com preview, ScoresAndStats predictions) directly support the stated reasoning on both sides: Palace's mixed home form (evidence-0), context of new coach and Conference League winner status (evidence-1), striker absences (evidence-2), and Lech Poznan's strong qualifying/away-scoring record (evidence-3, evidence-4). The ranking (home > draw > away) with probabilities 0.48/0.27/0.25 is a coherent, appropriately hedged calibration given the evidence: home advantage and squad quality are weighed against poor recent home results and Mateta's absence, and the draw/away mass (0.52 combined) honestly reflects that risk. The contrary_case is substantive and engages the strongest counter-arguments rather than strawmanning. Limitations are transparently disclosed, including the failed PIT feature snapshot build and reliance on media-reported (not official) injury news, which appropriately justifies the medium confidence rating. Publication dates are flagged as approximate, a minor weakness, and there is a small internal inconsistency ('Isham' vs 'Ishak' in the contrary_case), but neither rises to a material integrity issue. No fabricated claims, no hindsight leakage, no unsupported leaps. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:28f44f86-e449-48f7-babc-e4a13cabf0a7",
+    "run_id": "28f44f86-e449-48f7-babc-e4a13cabf0a7",
+    "model": "glm-5.2"
+  }
+}

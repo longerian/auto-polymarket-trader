@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260916T000325Z-m004",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:2feb7b4e34f0a3ea09331d609bec4955c0cf2bdc88b6e9d01d15883471a0dc44",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The assessment is well-grounded and internally consistent. Core factual claims (Beşiktaş domestic form, perfect home record, Marseille's 3-match losing streak and zero away goals) are drawn from cross-checkable statistical sources (FootyStats, ESPN fixture list, Wikipedia tables sourced from Soccerway/Ligue 1 official, WhoScored preview), with reliability notes indicating cross-verification. The reasoning correctly caps confidence at medium: it acknowledges small early-season samples, cross-competition uncertainty, sparse/old H2H, missing lineup data at T-24, and an honest contrary_case (evidence-5: Marseille's superior squad value and competitiveness in the 2-3 Paris FC loss). Probabilities (0.48/0.27/0.25) match the stated ranking and 'aligned' market consistency is plausible given the form gap. Weaknesses are minor: evidence-2 (Vlahović goal count) comes from a betting-preview site with lower reliability and no cross-check, the squad-value claim in evidence-5 is qualitative, and the feature-snapshot failure means the assessment rests solely on external evidence — but these are disclosed in limitations rather than hidden. No hindsight leakage, no market pricing used, no veto conditions present. CLEAR at 0.78 confidence, docked for the single-source evidence-2 and absence of structured injury/lineup data.",
+  "packet_digest_note": "sha256:2feb7b4e34f0a3ea09331d609bec4955c0cf2bdc88b6e9d01d15883471a0dc44",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:54516592-f0c0-45ad-b810-e65b91075ad1",
+    "run_id": "54516592-f0c0-45ad-b810-e65b91075ad1",
+    "model": "glm-5.2"
+  }
+}

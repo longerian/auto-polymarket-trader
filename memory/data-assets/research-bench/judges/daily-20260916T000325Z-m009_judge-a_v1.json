@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m009",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:7c6255366afa92750ba04b4f0afcc94ecc876255a21838c155d02d9cd7ef8a4c",
+  "label": "CLEAR",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The assessment is internally consistent and epistemically honest. It ranks home>draw>away with a moderate 0.44/0.30/0.26 distribution that does not overstate the edge, and it explicitly incorporates contrary evidence rather than cherry-picking: Lillestrøm's poor home record (4 losses in last 6 at Åråsen), a draw-leaning Forebet model, and Torreense's proven cup pedigree are all surfaced in the evidence set and the contrary_case. Source quality is mixed — FotMob and Wikipedia are reasonable for standings/form facts, while SoccerVital and Forebet are lower-tier predictive sites — but the core factual claims (league positions, recent results, qualification routes) are corroborated across independent sources, and no evidence item is materially fabricated on its face. Key weaknesses are properly disclosed in limitations: the structured feature build failed (team_unresolved), no injury/lineup PIT data, no head-to-head baseline, and Torreense is a group-stage debutant — all of which justify the 'medium' confidence rather than demanding a veto. The market-blind constraint appears respected (summary states no market prices were accessed). The home lean is adequately supported by converging signals: top-flight vs second-division status, active European qualifying mileage (evidence-1), power-rating gap (evidence-3), and Torreense's recent 0-3 home loss; the fat draw/away tail is appropriately retained via evidence-4 and evidence-5. I flag evidence-0, evidence-3, evidence-4, evidence-5 as material: they carry both the positive case and the tempered-tail reasoning. No hindsight leakage, no schema violations, no unsupported claims that would warrant WATCH or VETO. Confidence in this CLEAR label is moderate (0.62) because the entire assessment rests on external research after the feature-pipeline failure, and two of six sources are low-authority prediction sites.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:ea242ca0-532d-484b-908c-64b1e93f1158",
+    "run_id": "ea242ca0-532d-484b-908c-64b1e93f1158",
+    "model": "glm-5.2"
+  }
+}

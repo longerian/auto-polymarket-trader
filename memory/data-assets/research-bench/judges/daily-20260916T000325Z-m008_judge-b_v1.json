@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260916T000325Z-m008",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:2b1678871e75cf8968afeb3eb8e49ee02973e72825ff3a20c7990d2f97f4a1b5",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The assessment is well-grounded and internally consistent. Evidence spans primary/official sources (Juventus.com for fixture date/venue), reputable aggregators for recent form on both sides (Football Web Pages, ESPN), and specialist match-preview data for injuries (FotMob, WhoScored). Claims are checkable, dated before cutoff, and directly relevant to ranking home > draw > away. The reasoning adequately weighs both directions: home support rests on squad-quality gap, home advantage, and NEC's poor league form (evidence-3, evidence-4), while contrary factors (Juventus defensive slump, heavy injury/suspension list, classic Europa League rotation trap) are explicitly surfaced in the contrary_case — appropriately tempering the home edge to 0.60 with medium confidence rather than an overconfident elite-favorite line. Limitations are honestly disclosed, including the missing quantitative feature snapshot and the cross-league gap being estimated rather than modeled. Two minor deductions: (1) the contrary_case cites NEC 'beating Olympiacos in CL qualifying', which is not backed by any evidence item (evidence-4 only documents the Bodø/Glimt play-off loss), a small unsupported aside; (2) the 0.60/0.25/0.15 split is stated without explicit derivation. Neither rises to WATCH: core claims are all source-backed, supports fields are coherent with the claims, and no market-blind or schema violations are present. No vetoes were proposed and none are warranted.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5250bfdc-bfb4-4a7d-8df9-3fd686108846",
+    "run_id": "5250bfdc-bfb4-4a7d-8df9-3fd686108846",
+    "model": "glm-5.2"
+  }
+}

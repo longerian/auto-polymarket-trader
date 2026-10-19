@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260916T000325Z-m003",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:74f7379862826d6a077f0349dd35cfb42c4433df79e6e1583da182ae4345a359",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "rationale": "The home>draw>away ranking is adequately supported by multiple converging, independent lines of evidence: (1) ESPN league standings (a high-reliability primary source) confirm Betis's strong early-season position (evidence-0); (2) home/away form splits with xG comparison favor Betis, though the small 2-match sample is honestly flagged (evidence-1); (3) Getafe's winless away record and recent away losses corroborate the away-side weakness (evidence-2). Reasoning quality is good: the assessment includes an explicit contrary_case acknowledging Getafe's low-block style, the most recent H2H loss, fixture congestion, and regression risk, and sets draw (0.28) well above away (0.20), which is consistent with that counter-analysis. Limitations are transparently disclosed (PIT snapshot build failure, 5-round sample noise, no structured injury data). Weaknesses: reliance on betting-preview sites (Betshoot, Sportskeeda) of moderate reliability for xG and H2H claims, editorial predictions given low weight appropriately, and the small-sample caveat applies broadly to all form stats. None of these rise to a veto or watch-level concern; they are normal early-season uncertainty already reflected in the medium confidence rating. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:839c593a-5ec5-4e84-a919-f8f85c476264",
+    "run_id": "839c593a-5ec5-4e84-a919-f8f85c476264",
+    "model": "glm-5.2"
+  }
+}

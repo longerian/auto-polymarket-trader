@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260916T000325Z-m003",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:74f7379862826d6a077f0349dd35cfb42c4433df79e6e1583da182ae4345a359",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "rationale": "The home-leaning ranking is well supported. evidence-0 (ESPN official standings) is a high-reliability primary source confirming Betis's 3rd-place, 12-point form. evidence-2 (Sportskeeda) documents Getafe's winless away record and 14th-place standing, directly supporting home > away. evidence-1 provides xG differentiation (1.16 vs 0.58) with an honest small-sample caveat disclosed in the reliability_note. Contrary evidence (evidence-4, Getafe's March 2026 H2H win) is acknowledged and weighed, and the contrary_case articulates the draw/away risk (Bordalas low-block, set pieces, fixture congestion). Weaknesses keeping this from maximal confidence: two of six items are editorial/betting-preview sources (Betshoot, Sports Mole prediction) of modest reliability; the internal PIT feature snapshot failed (fixture_unresolved), so the assessment rests entirely on external media; and the 5-round early-season sample is noisy, a limitation the producer correctly disclosed. The reasoning chain (standings + home/away splits + xG + H2H) is coherent, conclusions are calibrated to medium confidence, no market data was referenced, and limitations are candidly stated. No vetoes were raised and none is warranted on evidence-quality grounds.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:8b016c25-f3ec-47ba-9478-8e1fa4a1d18d",
+    "run_id": "8b016c25-f3ec-47ba-9478-8e1fa4a1d18d",
+    "model": "glm-5.2"
+  }
+}

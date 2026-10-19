@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260916T000325Z-m004",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:2feb7b4e34f0a3ea09331d609bec4955c0cf2bdc88b6e9d01d15883471a0dc44",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The assessment is well-supported and internally coherent. Beşiktaş's home strength claim rests on multiple cross-checked sources (FootyStats figures verified against ESPN fixture lists — evidence-0, evidence-1), while Marseille's poor form is documented by a reliably-sourced Wikipedia season table (evidence-3) and an independent WhoScored statistical preview (evidence-4). The conclusion (home lean, medium confidence) is appropriately calibrated: it explicitly acknowledges the contrary case (evidence-5 — Marseille's superior squad value, competitive 2-3 loss to Paris FC, cup-context volatility), keeps draw/away probabilities fairly flat (0.27/0.25), and names the correct limitations (no injury/lineup PIT data, unobserved Europa League league-phase form, sparse/old H2H, feature snapshot unavailable). No market pricing was used, veto conditions were correctly evaluated as absent, and evidence dates all precede the cutoff. Weaknesses are minor: evidence-2 (Vlahović form) is a betting-preview narrative of lower reliability, and the away-form-zero-goals stat is drawn from a very small sample — but neither is load-bearing for the medium-confidence home lean. No red flags for hallucination, lookahead, or overclaiming.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:6c0fe106-ee7e-43ee-964a-cf91e04fd934",
+    "run_id": "6c0fe106-ee7e-43ee-964a-cf91e04fd934",
+    "model": "glm-5.2"
+  }
+}

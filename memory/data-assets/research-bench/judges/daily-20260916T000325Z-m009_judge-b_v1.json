@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m009",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7c6255366afa92750ba04b4f0afcc94ecc876255a21838c155d02d9cd7ef8a4c",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The assessment is well-constructed and internally consistent. Evidence quality is good: primary form/standing claims (evidence-0, evidence-2) come from FotMob and Wikipedia/Liga Portugal, which are reliable for standings and factual competition history; the comparative form and power-rating evidence (evidence-3) is from a lower-tier prediction site (SoccerVital) but is corroborated in direction by the other items. Crucially, the research does not cherry-pick: it includes contrary evidence — Lillestrøm's poor home record and a statistical model favouring the draw (evidence-4) plus Torreense's cup giant-killing pedigree (evidence-5) — and encodes this in the final distribution (0.44/0.30/0.26 with a 'fat draw/away tail'), matching medium confidence. The limitations section is candid (feature snapshot build failure, no H2H, no injury/lineup PIT data, Torreense debut uncertainty), and market_consistency is plausible given no market prices were accessed (no lookahead risk). Reasoning chain from evidence to ranking to probabilities is transparent and adequately hedged. No vetoes warranted; no signs of hindsight contamination, fabrication, or overconfidence. Minor deductions only: reliance on a single statistical model for the draw tail, and the low-reliability prediction-site power ratings, which are directional rather than decisive — hence CLEAR rather than anything stronger than ~0.82 confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:6a78e7d5-a1e7-4bd6-84cd-67b4cf98f379",
+    "run_id": "6a78e7d5-a1e7-4bd6-84cd-67b4cf98f379",
+    "model": "glm-5.2"
+  }
+}

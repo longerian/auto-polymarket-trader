@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m005",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research is internally coherent and procedurally sound. Evidence quality: the core claims rest on reasonably reliable sources — Wikipedia season aggregation (evidence-0), The Athletic match feed (evidence-1), UEFA official H2H (evidence-3), and FotMob availability data (evidence-4). Weaker sources are properly flagged and down-weighted: the fan-media item (evidence-2) is explicitly noted as corroborated by FotMob, and the YouTube xG model (evidence-5) is labeled a directional cross-check with unaudited methodology. Reasoning adequacy: the assessment weighs both sides — Celtic home form and positive H2H versus Ferencvaros' qualification form, unbeaten domestic run, clean injury report, and Celtic absences/derby rotation risk — and lands on a moderate home edge (0.46/0.27/0.27) rather than an overconfident stance, which is consistent with the mixed evidence. The contrary_case is substantive and honestly engaged. Limitations are candidly disclosed (no internal feature pipeline, pre-T-2 lineup info, judgmental strength-of-schedule adjustment on the 7-0 result), and no veto triggers are present. Minor deductions: the small-sample H2H is given slightly more narrative weight than its reliability note warrants, and two of six sources are low-tier (fan Facebook post, small YouTube channel), but neither materially distorts the conclusion. Nothing suggests hindsight contamination or overreach beyond what the cutoff-time evidence supports.",
+  "packet_digest": "sha256:9ffd1862fc05e40f3c7e2c2cfa59e4534af4185e43a98dead03c4e5c8624ccd1",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1ae1f6a5-a3ae-4b22-bd05-cbebdf38fdc9",
+    "run_id": "1ae1f6a5-a3ae-4b22-bd05-cbebdf38fdc9",
+    "model": "glm-5.2"
+  }
+}
