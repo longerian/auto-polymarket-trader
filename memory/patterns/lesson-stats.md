@@ -8,30 +8,31 @@
 > 每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-10-18 21:10 北京时间（21:00 run：canonical 364 市场/218 命中 59.9%；周六欧洲大联批 14 unique 市场 8 中 6 错（4 draw miss + 2 爆冷）；bun 三连 miss 触发熔断至 10-25；hindsight reconcile 迁移 8 + 补登记 8 + drain 3 全成功（5211969 execution_of_known_risk / 5226620 match_variance / 5258760 match_variance）；paper_cash +11.24 至 73.12；pending 6）
+> 最近更新：2026-10-19 21:13 北京时间（21:00 run：canonical 381 市场/231 命中 60.63% 首跨 60% 线→仓位 0.008→0.012；周日批 10 unique 市场 7 中 3 错全为方向性爆冷；bun 熔断维持；hindsight reconcile 迁移 8 + 补登记 8（漂移第5日）+ drain 3（2 成功 1 promote exit4）；paper_cash +35.16 至 108.28；pending 7）
 
 ## 📈 胜率追踪（canonical projection）
 
 | 指标 | 重置前快照（apol-data-bak 库） | live DB（canonical projection） |
 |---|---|---|
-| 累计策略结果 | 266 条 | 364 distinct markets（T2 276 / T24 88） |
-| 累计命中 | 138 条 | 218 |
-| 策略级胜率 | 51.9% | 59.9% |
-| 比赛级胜率 | 52.5% | 59.9% |
-| paper_settled | 23 条（-$10.32） | 308 笔（+73.12 USD，executed_cost 1836.91；另排除 8 笔重复结算 -5.04） |
+| 累计策略结果 | 266 条 | 381 distinct markets（T2 293 / T24 88） |
+| 累计命中 | 138 条 | 231 |
+| 策略级胜率 | 51.9% | 60.6% |
+| 比赛级胜率 | 52.5% | 60.6% |
+| paper_settled | 23 条（-$10.32） | 323 笔（+108.28 USD，executed_cost 1915.44；另排除 8 笔重复结算 -5.04） |
 
-**live canonical 分联赛要点（performance-summary 2026-10-18 canonical live 1.1.1 口径 T2+T24 合并）：**
+**live canonical 分联赛要点（performance-summary 2026-10-19 canonical live 1.1.1 口径 T2+T24 合并）：**
 - 强势：ucl 53 样本 38 中（71.7%，>70% 观察期维持，本批无新 ucl 结算）；kor 4/3（小样本）
-- 中游偏强：uel 70 样本 48 中（68.6%）；sea 68 样本 47 中（69.1%，本批 +2✅+1❌）；lal 88 样本 60 中（68.2%，本批 +1✅+1❌）；fl1 61 样本 37 中（60.7%，本批 +2✅+1❌）
-- 中游：bun 55 样本 31 中（56.4%，本批 +1✅+3❌，三连 miss 触发熔断）
-- 偏弱：**epl 66 样本 32 中（48.5%）**；mls 34 样本 16 中（47.1%）；mex 19 样本 9 中（47.4%）；bra 28 样本 10 中（35.7%）
+- 中游偏强：**lal 93 样本 65 中（69.9%，距 70% 仅 0.1pp，本批 +2✅ Málaga/Real Madrid）**；uel 70 样本 48 中（68.6%）；sea 72 样本 49 中（68.1%，本批 +1✅ Milan +1❌ Juventus）；fl1 66 样本 40 中（60.6%，本批 +1✅+2❌）
+- 中游：bun 56 样本 32 中（57.1%，无新 bun 结算，熔断中）
+- 偏弱：**epl 70 样本 36 中（51.4%，本批 +1✅ Forest-Arsenal，重返 (50%,70%) 区间）**；mls 34 样本 16 中（47.1%）；mex 19 样本 9 中（47.4%）；bra 28 样本 10 中（35.7%）
 
 **近 3 日时间分布**（resolved_at，UTC）：
 - 2026-10-16~17：见对应日报（10/16 欧战 MD2 晚间批 13/15、10/17 T-2 小批 2/3）
 - 2026-10-18：结算周六欧洲大联批 14 unique 市场 8 中 6 错（57.1%）：命中 Fulham-Hull ✅、ManCity-Ipswich ✅、Strasbourg-PSG ✅、Bologna-Inter ✅、Bayern-Leipzig ✅、Betis-Barcelona ✅、Roma-Genoa ✅、Troyes-Lens ✅；miss Union Berlin-Dortmund ❌（draw）、Hamburg-Stuttgart ❌（home 爆冷）、Bremen-Paderborn ❌（draw）、Villarreal-Elche ❌（draw）、Venezia-Napoli ❌（home 爆冷）、Lille-Brest ❌（draw）
-- 待 resolve：4182985（9/15 遗留，第 33 天）、5315566/5311886/5311865/5311859/5308190/5311876/5315573（10/17 新单 7 笔）
+- 2026-10-19：结算周日批 10 unique 市场 7 中 3 错（70%）：命中 Celta-Alavés ✅、Paris FC-Rennes ✅、Forest-Arsenal ✅、Milan-Atalanta ✅、Málaga-Real Sociedad ✅、Lyon-Nice ✅、Real Madrid-Sevilla ✅；miss Le Havre-Auxerre ❌（away 爆冷）、Lorient-Monaco ❌（home 爆冷）、Juventus-Lazio ❌（away 爆冷）——3 错全为方向性爆冷非 draw miss
+- 待 resolve：4182985（9/15 遗留，第 34 天）
 
-**目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 59.9%，差距 -10.1pp；**vs 市场热门基准 59.6%，超额 +0.3pp（连续第三日正超额）**
+**目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 60.6%，差距 -9.4pp；**vs 市场热门基准 60.4%，超额 +0.3pp（连续第四日正超额）**
 
 ## 🧾 钉住小节每日证据 feed（#2/#8/#12）
 
