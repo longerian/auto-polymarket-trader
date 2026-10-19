@@ -2191,7 +2191,11 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # namespace and read-only resolver composition whose one
         # composed read entry delegates the filesystem mechanics to
         # the read-only content store seam (no SQLite surface and
-        # never a write);
+        # never a write), and V3-04V3d4b2b1 added the private
+        # child-input content root initializer/verifier composition
+        # whose two public operations delegate the POSIX private-root
+        # mechanics to the one new private root-store seam (no SQLite
+        # surface and never a content write);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2217,6 +2221,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_binding_structural_read.py",
             "sidecar_child_chain_proof.py",
             "sidecar_child_input_content.py",
+            "sidecar_child_input_content_root.py",
             "sidecar_parent_sequence4_proof.py",
             "sidecar_unified_structural_proof.py",
         ):

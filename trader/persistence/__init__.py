@@ -136,9 +136,18 @@ routing. It owns a completely isolated V3-only SQLite store:
   typed fixed-secret-safe ``SidecarChildInputContentReadRejection``
   of the module-private bounded no-follow verification of one fixed
   derived content store path under an explicitly selected isolated
-  ordinary root. The seam function itself
-  (``_read_verified_sidecar_child_input_content``) is deliberately
-  not a package export: direct low-level bytes/hash/path arguments
+  ordinary root, as is the V3-04V3d4b2b1 private child-input content
+  root initializer/verifier seam — the typed fixed-secret-safe
+  ``SidecarChildInputContentRootStoreRejection`` of the
+  module-private POSIX private-root creation/verification that
+  creates only a fresh private ``0700`` root, its exact canonical
+  versioned root record, and the two fixed ``0700`` namespace
+  directories and never a content payload, publication intent, or
+  commit record. The seam functions themselves
+  (``_read_verified_sidecar_child_input_content``,
+  ``_initialize_private_sidecar_child_input_content_root``, and
+  ``_verify_private_sidecar_child_input_content_root``) are deliberately
+  not package exports: direct low-level bytes/hash/path arguments
   are never presented as source authority, and only the source-derived
   application resolver of the same slice is a public entry (the seam
   creates, writes, publishes, and registers nothing, and its success
@@ -253,6 +262,9 @@ from trader.persistence.sidecar_child_chain_read import (
 )
 from trader.persistence.sidecar_child_input_content_read import (
     SidecarChildInputContentReadRejection,
+)
+from trader.persistence.sidecar_child_input_content_root_store import (
+    SidecarChildInputContentRootStoreRejection,
 )
 from trader.persistence.sidecar_parent_sequence4_read import (
     SIDECAR_PARENT_EVENT_PROOF_BUDGET,
@@ -394,6 +406,7 @@ __all__ = [
     "SidecarChildChainReadRejection",
     "SidecarChildChainReadUnavailable",
     "SidecarChildInputContentReadRejection",
+    "SidecarChildInputContentRootStoreRejection",
     "SIDECAR_CHILD_EVENT_PROOF_BUDGET",
     "SIDECAR_PARENT_EVENT_PROOF_BUDGET",
     "SIDECAR_UNIFIED_EVENT_PROOF_BUDGET",
