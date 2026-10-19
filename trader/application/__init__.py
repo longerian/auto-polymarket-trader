@@ -544,6 +544,26 @@ canonical bytes were present and verified at that moment: never a
 durable publication, commitment, registration, or authorization, and
 the boundary publishes, writes, creates, repairs, or registers
 nothing.
+
+It also exposes the additive V3-04V3d4b2b1 private child-input
+content root initializer/verifier in
+``trader.application.sidecar_child_input_content_root``: exactly the
+two public operations
+``initialize_sidecar_child_input_content_root(root)`` and
+``verify_sidecar_child_input_content_root(root)``, each accepting
+only one explicit absolute root path, plus the frozen
+value-only-repr ``SidecarChildInputContentRootIdentity`` and the
+fixed record schema/name/identity-kind constants. Every filesystem
+fact is delegated to the narrow private POSIX root-record seam
+``trader.persistence.sidecar_child_input_content_root_store``:
+initialization creates only a fresh private ``0700`` root, its exact
+canonical versioned root record, and the two fixed ``0700``
+namespace directories — or replays/completes an already initialized
+root — and verification is strictly read-only. The slice writes no
+child-input payload, publication intent, or commit record and can
+never return a publication ``COMMITTED`` disposition; on Windows both
+operations fail with the one fixed durability rejection before the
+first filesystem mutation.
 """
 
 from trader.application.product_control_read import (
@@ -626,6 +646,14 @@ from trader.application.sidecar_child_input_content import (
     SidecarChildInputContentRejection,
     derive_sidecar_child_input_content,
     resolve_sidecar_child_input_content,
+)
+from trader.application.sidecar_child_input_content_root import (
+    SIDECAR_CHILD_INPUT_STORE_ROOT_IDENTITY_KIND,
+    SIDECAR_CHILD_INPUT_STORE_ROOT_RECORD_NAME,
+    SIDECAR_CHILD_INPUT_STORE_ROOT_SCHEMA,
+    SidecarChildInputContentRootIdentity,
+    initialize_sidecar_child_input_content_root,
+    verify_sidecar_child_input_content_root,
 )
 from trader.application.sidecar_child_job_spec import (
     SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
@@ -975,6 +1003,9 @@ __all__ = [
     "SIDECAR_CHILD_INPUT_REF_PREFIX",
     "SIDECAR_CHILD_INPUT_REF_SCHEMA",
     "SIDECAR_CHILD_INPUT_STORE_SUBTREE",
+    "SIDECAR_CHILD_INPUT_STORE_ROOT_IDENTITY_KIND",
+    "SIDECAR_CHILD_INPUT_STORE_ROOT_RECORD_NAME",
+    "SIDECAR_CHILD_INPUT_STORE_ROOT_SCHEMA",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "AssembleSidecarPrepareManifestRequest",
@@ -1129,6 +1160,7 @@ __all__ = [
     "SidecarChildBindingRowStructure",
     "SidecarChildInputContent",
     "SidecarChildInputContentRejection",
+    "SidecarChildInputContentRootIdentity",
     "SidecarChildBindingStructuralReadPort",
     "SidecarChildChainObservation",
     "SidecarChildChainProofPort",
@@ -1153,6 +1185,8 @@ __all__ = [
     "encode_sidecar_child_job_snapshot",
     "derive_sidecar_child_input_content",
     "resolve_sidecar_child_input_content",
+    "initialize_sidecar_child_input_content_root",
+    "verify_sidecar_child_input_content_root",
     "validate_sidecar_child_binding_evidence_rows",
     "read_sidecar_child_binding_structural_evidence",
     "prove_sidecar_parent_sequence4_source",
