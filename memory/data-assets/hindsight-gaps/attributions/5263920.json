@@ -1,0 +1,98 @@
+{
+  "market_id": "5263920",
+  "resolved_outcome": "draw",
+  "resolved_score": "2-2",
+  "resolved_at": "2026-10-17T16:39:17Z",
+  "our_pick": "home",
+  "our_pick_probability": 0.56,
+  "paper_pnl": -7.48,
+  "decision_cutoff_at": "2026-10-17T11:30:57Z",
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261016T001319Z/research/m012.json",
+  "attribution_class": "execution_of_known_risk",
+  "attribution_rationale": "The draw materialized through a risk that was explicitly identified in the decision-time contrary_case: Werder Bremen's leaky defense and draw tendency. Kicker's post-match report attributes both Paderborn goals (Marino 18', Tigges 30') to two individual SVW errors, and sportschau notes this was Bremen's THIRD consecutive Bundesliga match going 0-2 down (Freiburg, Dortmund, now Paderborn) — a slow-start/defensive-frailty pattern already visible in the pre-match record (2-2 vs Dortmund, 2-2 vs Koln, 4-1 loss at Freiburg, 18 conceded in last 10). The research artifact flagged exactly this ('Bremen's leaky defense (18 conceded in last 10) keeps both draw and away live') but still weighted form/H2H to home 0.54 with draw only 0.26. Noll's outstanding goalkeeping (late saves vs Weiser 80', Füllkrug 81', Stalmach 82') is a secondary variance amplifier. No evidence of a decidable pre-match signal that the research failed to consult; the risk was known, priced too low.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Paderborn capitalized ice-cold on two individual Werder Bremen errors for their goals (Marino 18', Tigges 30.), while SCP keeper Noll was the point-guarantor with late saves",
+      "post_match_source_url": "https://www.kicker.de/bremen-gegen-paderborn-2026-bundesliga-5226860/spielbericht",
+      "post_match_source_name": "kicker.de",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-17T18:30:00+02:00",
+      "reliability_note": "kicker is a top-tier German football professional outlet; published_at approximate (evening of matchday, after FT), unambiguous post-decision either way",
+      "observed_match_fact": "0-2 halftime for the promoted side from two SVW defensive errors; 2-2 FT",
+      "pre_match_backsearch": {
+        "pre_match_source_url": "https://sports.yahoo.com/articles/preview-werder-bremen-vs-sc-134500644.html",
+        "pre_match_source_name": "Yahoo Sports (Playmakerstats preview)",
+        "pre_match_published_at": "2026-10-16T20:00:00Z",
+        "published_before_decision_cutoff": true,
+        "finding": "The pre-match public record already showed Bremen conceding in every match incl. 4-1 at Freiburg, 2-2 vs Dortmund, 2-2 vs Koln — defensive error-proneness was observable and WAS cited in the research artifact's contrary_case, so this is execution_of_known_risk, not an unconsulted signal"
+      }
+    },
+    {
+      "post_match_claim": "For the third consecutive Bundesliga match Werder Bremen trailed 0-2, and for the third time did not lose — Füllkrug's double (59., 65. penalty) salvaged a 2-2 against Paderborn after first-half goals from Marino (18.) and Tigges (30.)",
+      "post_match_source_url": "https://www.sportschau.de/fussball/bundesliga/werder-schafft-naechste-zwei-tore-comeback,spielbericht-werder-bremen-sc-paderborn-100.html",
+      "post_match_source_name": "sportschau.de (ARD, Lukas Thiele)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-17T18:00:00+02:00",
+      "reliability_note": "ARD Sportschau is German public-broadcast professional media; published_at approximate (matchday evening), post-decision either way",
+      "observed_match_fact": "Third straight 0-2 deficit comeback; Weiser introduced at HT changed the game; Noll saved vs Weiser (80.), Füllkrug (81.), Stalmach (82.)",
+      "pre_match_backsearch": {
+        "pre_match_source_url": "https://www.heidelberg24.de/sport/fussball/werder-bremen-grosse-chance-sc-paderborn-daniel-thioune-warnt-liveticker-bundesliga-tore-live-ticker-zr-94544985.html",
+        "pre_match_source_name": "DeichStube/heidelberg24 Vorbericht",
+        "pre_match_published_at": "2026-10-17T04:00:00Z",
+        "published_before_decision_cutoff": true,
+        "finding": "Pre-match coverage documented the recurring deficit-comeback pattern (Dortmund 2-2 after being behind late, defensive battle) and Thioune explicitly warning against Paderborn's box entries — the recurring slow-start/draw pattern was publicly visible before the cutoff and partially captured in research evidence (draws vs Dortmund/Koln), but its frequency (0-2 deficits repeatedly) was not separately weighted"
+      }
+    },
+    {
+      "post_match_claim": "Thioune post-match: Paderborn sat with ten players behind the ball and stressed Bremen in possession; he credited the opposition keeper as having 'earned this point' for Paderborn, while praising his own side's attitude after the 0-2",
+      "post_match_source_url": "https://www.youtube.com/watch?v=ozkS-NatuHk",
+      "post_match_source_name": "SV Werder Bremen official post-match press conference (YouTube)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-10-17T19:00:00+02:00",
+      "reliability_note": "Official club channel press conference recording with audible German transcript; published_at approximate (published shortly after the presser), post-decision either way",
+      "observed_match_fact": "40,517 spectators, 2-2; guest coach Kettemann and Thioune both present",
+      "pre_match_backsearch": {
+        "pre_match_source_url": "https://www.heidelberg24.de/sport/fussball/werder-bremen-grosse-chance-sc-paderborn-daniel-thioune-warnt-liveticker-bundesliga-tore-live-ticker-zr-94544985.html",
+        "pre_match_source_name": "DeichStube/heidelberg24 Vorbericht",
+        "pre_match_published_at": "2026-10-17T04:00:00Z",
+        "published_before_decision_cutoff": true,
+        "finding": "Thioune's pre-match presser (same outlet family) already warned about Paderborn's box entries and rejected the 'Pflichtsieg' (must-win) framing — the promoted side's compact counter-approach was publicly known pre-match; a promoted underdog parking deep and forcing a low-quality grind is a structural draw risk, not new information"
+      }
+    },
+    {
+      "post_match_claim": "Paderborn goalkeeper Nahuel Noll made nine saves under pressure against Werder Bremen to help the promoted side hold the point",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401884766/sc-paderborn-07-werder-bremen",
+      "post_match_source_name": "ESPN match data / plaantik match note",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-17T17:00:00Z",
+      "reliability_note": "Save count cross-referenced between ESPN match page and plaantik match note; kicker independently calls Noll 'ein Punktgarant'; published_at approximate (post-FT data), post-decision either way",
+      "observed_match_fact": "Noll saves vs Weiser (80.), Füllkrug (81.), Stalmach (82.); Bremen pushed for the winner after 2-2",
+      "pre_match_backsearch": {
+        "pre_match_source_url": "https://sports.yahoo.com/articles/preview-werder-bremen-vs-sc-134500644.html",
+        "pre_match_source_name": "Yahoo Sports (Playmakerstats preview)",
+        "pre_match_published_at": "2026-10-16T20:00:00Z",
+        "published_before_decision_cutoff": true,
+        "finding": "Noll started all five Bundesliga matches for Paderborn (ESPN 2026-27 stats) — his baseline was publicly observable, but a nine-save outlier performance is not predictable from pre-match data; treated as variance amplifier of the known draw risk, not a research gap"
+      }
+    }
+  ],
+  "missing_signal_candidates": [],
+  "evidence_diff": [
+    {
+      "original_evidence_ref": "runs/20261016T001319Z/research/m012.json evidence[0] (Sports Mole, Bremen form W W D D)",
+      "diff": "Accurate but framed favorably: the two draws (Koln 1-1, Dortmund 2-2) and the Freiburg 4-1 loss pattern were underweighted — Bremen's season already contained two home-relevant draws in four unbeaten games; the same form line supports draw ~0.30+",
+      "diff_class": "被淹没"
+    },
+    {
+      "original_evidence_ref": "runs/20261016T001319Z/research/m012.json contrary_case ('leaky defense, 18 conceded in last 10, keeps draw live')",
+      "diff": "The draw driver was named in the artifact but priced at only 0.26; the recurring 0-2-deficit pattern (Freiburg, Dortmund, and now Paderborn) shows a systematic, not incidental, defensive fragility",
+      "diff_class": "被淹没"
+    },
+    {
+      "original_evidence_ref": "runs/20261016T001319Z/research/m012.json evidence[2] (Yahoo injury list)",
+      "diff": "Injury facts correct and were arguably underweighted (Stage/Lynen absences hit midfield control), but no post-match source identifies absences as decisive — errors came from available players; not a gap",
+      "diff_class": "观察"
+    }
+  ],
+  "conclusion": "execution_of_known_risk: the draw came from the exact defensive-error / deficit-comeback pattern the research artifact itself flagged in contrary_case (18 conceded in last 10; draws vs Koln and Dortmund), amplified by an unpredictable nine-save outlier from Noll. The 0.26 draw probability underweighted the frequency of Bremen's draw-shaped results; no pre-decision public signal we failed to consult."
+}

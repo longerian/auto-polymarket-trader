@@ -1,0 +1,106 @@
+{
+  "market_id": "5263902",
+  "task_type": "hindsight_attribution",
+  "match": "Hamburger SV vs. VfB Stuttgart (Bundesliga 2026/27 MD6, Volksparkstadion, 2026-10-17)",
+  "settled_outcome": {
+    "winning_outcome": "home",
+    "score": "1-0",
+    "resolved_at": "2026-10-17T16:39:17Z",
+    "source": "gamma"
+  },
+  "decision_context": {
+    "our_pick": "away",
+    "our_probability": 0.54,
+    "forecast_probabilities": { "home": 0.25, "draw": 0.24, "away": 0.51 },
+    "decision_cutoff_at": "2026-10-17T11:48:33Z",
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261016T001319Z/research/m010.json",
+    "paper_pnl": -3.73
+  },
+  "attribution_class": "match_variance",
+  "attribution_rationale": "The proximate cause of the wrong pick was outcome variance inside a forecast tail that the research DID document, not missing information. Match data shows Stuttgart dominated the underlying performance — xG 2.67 vs HSV 0.93 (NDR), 24 shots to ~12, 66% possession, 5 big chances created to 3, Undav hit the post (ESPN/HSV report) — yet HSV won via a 25-metre Muheim screamer in the 88th minute while keeper Daniel Heuer Fernandes posted a 9.2 rating (Sofascore) with 5 saves. The research had already captured the home-win pathway explicitly (contrary_case: HSV back-to-back wins chasing a first three-match Bundesliga streak since 2011; Stuttgart had lost their last three top-flight visits to Hamburg; evidence[2] H2H), and still assigned home only 0.25 — a known 25% tail that materialised. The specific mechanism (opposition GK career day + woodwork + an 88th-minute long-range wonder goal against the run of xG) is not pre-match knowable signal; it is conversion variance. Secondary shading: the outcome ALSO traces a documented known-risk pathway (HSV Hamburg-jinx pattern over VfB, including HSV's late home winner over Stuttgart the previous year per kicker), which pushes toward execution_of_known_risk; on balance the xG dominance (Stuttgart 2.67-0.93) makes variance the primary class, with the known-risk exposure noted as a sizing lesson (0.54 stake into a 0.46 non-away mass against a documented home-jinx H2H pattern).",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "VfB dominated the shot volume and possession but lost: 24 shots (~2x HSV's total), 66% possession, coach Sebastian Hoeneß called it 'a harsh defeat — we had enough chances to take the lead and often controlled the transition moments'; the club report's headline summary is 'made the game — but lost it late'.",
+      "post_match_source_url": "https://www.vfb.de/de/vfb/aktuell/neues/profis/2627/rueckblick-auf-hamburger-sv-gegen-vfb-stuttgart",
+      "post_match_source_name": "VfB Stuttgart official club match review (vfb.de)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-10-17T21:00:00Z",
+      "reliability_note": "Official club editorial; shot/possession figures align with NDR and ESPN independent counts. Published time is an evening-of-match estimate from the dated article page (17.10.2026).",
+      "observed_match_fact": "HSV 1-0 VfB; Muheim 88'; 0-0 at HT; Stuttgart 24 shots, 66% possession."
+    },
+    {
+      "post_match_claim": "Match statistics show Stuttgart's xG of 2.67 versus HSV's 0.93 — the Swabians failed to convert a dominant underlying performance, while HSV's win came from a 'Lucky Punch' long-range strike by Miro Muheim in the 88th minute.",
+      "post_match_source_url": "https://www.ndr.de/sport/ergebnisse/spielstatistik-5950.html",
+      "post_match_source_name": "NDR Sport Spielstatistik (Hamburger SV - VfB Stuttgart, 6. Spieltag)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-17T16:30:00Z",
+      "reliability_note": "Public broadcaster match-data page; xG figures (2.67 vs 0.93) broadly consistent with ESPN's 1.69-1.42 Opta-style split and the fussballnationalmannschaft.net aggregator (1.73 vs 1.46). Published-at reflects final-whistle page state (~18:30 local / 16:30Z).",
+      "observed_match_fact": "xG HSV 0.93 - VfB 2.67; goal 1:0 M. Muheim (88.), assist El Ouahdi; attendance 57,000 (sold out)."
+    },
+    {
+      "post_match_claim": "HSV earned a third consecutive Bundesliga win for the first time since 2011 in front of a 57,000 sell-out, despite the visitors making the brighter start and missing numerous chances including an Undav shot off the post; Muheim decided it with an unstoppable ~25-metre strike in the 88th minute.",
+      "post_match_source_url": "https://www.hsv.de/en/news/1-0-muheim-s-late-game-winner-brings-vfb-stuttgart-to-their-knees",
+      "post_match_source_name": "Hamburger SV official match report (hsv.de)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-17T19:00:00Z",
+      "reliability_note": "Official club report; lineups and events corroborated by OneFootball and the Bundesliga official highlights. Published time is an evening-of-match estimate from the dated article (17.10.2026).",
+      "observed_match_fact": "1-0 (0-0); Muheim 88' (assist El Ouahdi); Undav hit the post; HSV XI incl. Heuer Fernandes, Capaldo, Bornauw, Omari, Muheim, Vieira, Poulsen."
+    },
+    {
+      "post_match_claim": "HSV goalkeeper Daniel Heuer Fernandes was the best player on the pitch with a 9.2 Sofascore rating behind a numbers-backed clean sheet (5 saves), repeatedly denying Stuttgart's chances — the decisive individual performance gap between xG and scoreline.",
+      "post_match_source_url": "https://www.sofascore.com/news/hamburger-sv-1-0-stuttgart-muheim-late-winner-fernandes-shines",
+      "post_match_source_name": "Sofascore News — 'Hamburger SV 1-0 Stuttgart: Muheim late winner, Fernandes shines'",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-17T18:00:00Z",
+      "reliability_note": "Rating-provider editorial; 9.2 rating and 5-save count corroborated by ESPN team stats (5 saves, 2 for Seimen). Individual ratings are model-derived, treat magnitude with care."
+    },
+    {
+      "post_match_claim": "The late HSV winner over Stuttgart was a repeat pattern: kicker's post-match video notes Hoeneß lamenting that HSV 'particularly like' scoring late winners against his side, with HSV having already beaten Stuttgart with a late home goal the previous year — the Hamburg-jinx H2H pattern.",
+      "post_match_source_url": "https://www.kicker.de/hoeness-hadert-mit-hsv-momenten-besonders-gerne-gegen-uns-1262428/video",
+      "post_match_source_name": "kicker.de — 'Hoeneß hadert mit HSV-Momenten: Besonders gerne gegen uns'",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-10-17T20:00:00Z",
+      "reliability_note": "kicker post-match press-conference video summary; coach quote paraphrased in kicker editorial. Published time is an evening-of-match estimate.",
+      "observed_match_fact": "HSV beat Stuttgart with a late home goal for the second consecutive season at the Volksparkstadion."
+    }
+  ],
+  "pre_match_backsearch": [
+    {
+      "post_match_claim": "VfB dominated the shot volume and possession but lost: 24 shots (~2x HSV's total), 66% possession, coach Sebastian Hoeneß called it 'a harsh defeat — we had enough chances to take the lead and often controlled the transition moments'; the club report's headline summary is 'made the game — but lost it late'.",
+      "pre_match_source_url": "https://m.dongqiudi.com/en/preview/54494516",
+      "pre_match_published_at": "2026-10-12T16:03:00Z",
+      "decision_cutoff_at": "2026-10-17T11:48:33Z",
+      "evidence_diff_class": "观察",
+      "original_evidence_ref": "research/m010.json evidence[0] (league table/form) — the specific on-day conversion collapse and 66%-possession dominance were not knowable pre-match; pre-match data actually argued FOR Stuttgart (better GD, 8 scored). Diff class 观察 = post-mortem-only, not register-eligible."
+    },
+    {
+      "post_match_claim": "Match statistics show Stuttgart's xG of 2.67 versus HSV's 0.93 — the Swabians failed to convert a dominant underlying performance, while HSV's win came from a 'Lucky Punch' long-range strike by Miro Muheim in the 88th minute.",
+      "pre_match_source_url": "https://www.liontips.com/tips/2026/10/16/hamburg-stuttgart-betting-tip-cf-1-82-and-bets-on-the-bundesliga-match-october-17-2026",
+      "pre_match_published_at": "2026-10-16T00:00:00Z",
+      "decision_cutoff_at": "2026-10-17T11:48:33Z",
+      "evidence_diff_class": "观察",
+      "original_evidence_ref": "research/m010.json evidence[4] (liontips xG edge for Stuttgart ~1.28-2.57) — pre-match xG edge was correctly attributed to Stuttgart and already reflected in away 0.51; the 0-3 scoreline-vs-xG reversal on the day is outcome variance, not a missing pre-match signal. 观察 = post-mortem-only."
+    },
+    {
+      "post_match_claim": "HSV earned a third consecutive Bundesliga win for the first time since 2011 in front of a 57,000 sell-out, despite the visitors making the brighter start and missing numerous chances including an Undav shot off the post; Muheim decided it with an unstoppable ~25-metre strike in the 88th minute.",
+      "pre_match_source_url": "https://www.youtube.com/watch?v=1KkND7ZLbqI",
+      "pre_match_published_at": "2026-10-15T00:00:00Z",
+      "decision_cutoff_at": "2026-10-17T11:48:33Z",
+      "evidence_diff_class": "观察",
+      "original_evidence_ref": "research/m010.json contrary_case — HSV's back-to-back wins chasing a first three-straight streak in ~16 years was explicitly documented pre-match (also in Polzin's 2026-10-15 presser), and the research still assigned home only 0.25. The pathway was known and priced; the specific realization (woodwork, 88' screamer) is variance. 观察 = post-mortem-only."
+    },
+    {
+      "post_match_claim": "The late HSV winner over Stuttgart was a repeat pattern: kicker's post-match video notes Hoeneß lamenting that HSV 'particularly like' scoring late winners against his side, with HSV having already beaten Stuttgart with a late home goal the previous year — the Hamburg-jinx H2H pattern.",
+      "pre_match_source_url": "https://www.goonersguide.com/football-pick-60100-Hamburger-SV-vs-VfB-Stuttgart.htm",
+      "pre_match_published_at": "2026-10-14T00:00:00Z",
+      "decision_cutoff_at": "2026-10-17T11:48:33Z",
+      "evidence_diff_class": "被淹没",
+      "original_evidence_ref": "research/m010.json evidence[2] — 'Stuttgart's recent record in Hamburg is weaker (three straight top-flight away defeats there)' WAS present in the pre-match evidence set but was tagged supports=away and functionally downweighted; the repeat late-winner pattern (HSV late home winner over VfB the previous year) was available in H2H detail but never surfaced as a distinct home-supporting signal. 因为 attribution_class=match_variance（非 research_gap），本条不进入 missing_signal_candidates register（被淹没 条目仅作 diff 记录）。"
+    }
+  ],
+  "lessons": [
+    "Sizing: a 0.54 probability stake still leaves a 46% combined draw/home mass; when contrary_case explicitly names a specific losing pathway (documented Hamburg-jinx H2H + home momentum), consider trimming stake size rather than only shifting the mean.",
+    "H2H venue splits (three straight Stuttgart top-flight losses in Hamburg, consecutive-season late HSV home winners) deserve explicit weighting as home-supporting signals instead of being folded into a generic H2H line tagged supports=away.",
+    "No research_gap register item: the pre-match evidence set (form, H2H, team news, xG edge) was adequate; the outcome was a documented-tail realization driven by on-day conversion variance (opposition GK 9.2/5 saves, woodwork, 88' 25m strike) against a 2.67-0.93 xG dominance for the picked side."
+  ]
+}
