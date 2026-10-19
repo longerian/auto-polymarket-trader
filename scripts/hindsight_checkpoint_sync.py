@@ -159,6 +159,14 @@ def sync(
     except ValueError as exc:
         return {**result, "status": "STATE_ERROR", "error": str(exc)}
 
+    state_path = data_dir / "state.json"
+    # 过渡期并发防护（P3-1）：load 与 write 之间若 state.json 被并发修改
+    # （如复盘 agent 手工编辑），拒绝写盘避免 last-write-wins 丢写
+    try:
+        mtime_before = state_path.stat().st_mtime_ns
+    except OSError as exc:
+        return {**result, "status": "STATE_ERROR", "error": str(exc)}
+
     pending = state.get("pending", [])
     analyzed = state.get("analyzed", [])
     if not isinstance(pending, list) or not isinstance(analyzed, list):
@@ -198,11 +206,30 @@ def sync(
     result["corrupt_lines"] = corrupt_lines
 
     pending_after_registration = pending + new_entries
+    # P3-2：analyzed 中已存在的 market_id 不再重复迁移（病态双登记防御）
+    analyzed_ids = {
+        str(e.get("market_id"))
+        for e in analyzed
+        if isinstance(e, dict) and e.get("market_id")
+    }
     kept_pending: list[Any] = []
     new_analyzed: list[Any] = []
     for entry in pending_after_registration:
         subject = str(entry.get("market_id", "")) if isinstance(entry, dict) else ""
-        if subject and subject in consumed:
+        if not subject:
+            kept_pending.append(entry)
+        elif subject in analyzed_ids and subject in consumed:
+            # P3-2：病态双登记（已消费且已在 analyzed）→ 从 pending 移除、
+            # 不重复追加 analyzed（去重，不产生重复条目）；未消费的
+            # pending 副本保留，避免静默丢失待归因跟踪
+            result["migrated"].append(
+                {
+                    "market_id": subject,
+                    "match": entry.get("match"),
+                    "source": "dedup_already_analyzed",
+                }
+            )
+        elif subject in consumed:
             info = consumed[subject]
             cls = _read_attribution_class(Path(info["artifact"]))
             migrated_entry = dict(entry)
@@ -220,7 +247,8 @@ def sync(
             kept_pending.append(entry)
     result["pending_after"] = len(kept_pending)
 
-    changed = bool(new_entries or new_analyzed)
+    # 去重迁移仅改变 pending（无 new_analyzed），也计入变更触发落盘
+    changed = bool(new_entries or new_analyzed or result["migrated"])
     if not (apply and changed):
         return {**result, "status": "OK"}
 
@@ -235,12 +263,26 @@ def sync(
             ),
         }
 
+    # 写前复核 mtime：并发修改 → 拒写（零写入）
+    try:
+        if state_path.stat().st_mtime_ns != mtime_before:
+            return {
+                **result,
+                "status": "WRITE_ERROR",
+                "error": (
+                    "state.json 在本次同步期间被并发修改（mtime 变化），"
+                    "拒绝写盘避免丢写"
+                ),
+            }
+    except OSError as exc:
+        return {**result, "status": "WRITE_ERROR", "error": str(exc)}
+
     state["pending"] = kept_pending
     state["analyzed"] = analyzed + new_analyzed
     state["updated_at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         _atomic_write_text(
-            data_dir / "state.json",
+            state_path,
             json.dumps(state, ensure_ascii=False, indent=2) + "\n",
         )
     except OSError as exc:
@@ -360,7 +402,14 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_STATE_ERROR
     if status == "WRITE_ERROR":
         return EXIT_WRITE_ERROR
-    if args.strict and result.get("corrupt_lines"):
+    # strict 退出码 2 仅在本会话存在潜在写入时触发（与 sync 内部
+    # STRICT_VIOLATION 语义一致；dry-run/零变更时只告警不罚退出码）
+    if (
+        args.strict
+        and result.get("corrupt_lines")
+        and args.apply
+        and (result.get("registered") or result.get("migrated"))
+    ):
         return EXIT_STATE_ERROR
     return EXIT_OK
 

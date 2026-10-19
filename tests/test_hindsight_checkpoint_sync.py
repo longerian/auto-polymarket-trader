@@ -281,3 +281,106 @@ def test_missing_db_fail_closed(tmp_path: Path) -> None:
     proc = _run(data_dir, tmp_path / "nope.db", "--apply")
     assert proc.returncode != EXIT_OK
     assert "DB" in proc.stderr or "DB" in proc.stdout
+
+
+def test_p3_2_migration_skips_subject_already_in_analyzed(tmp_path: Path) -> None:
+    """P3-2：pending/analyzed 病态双登记时，迁移不产生 analyzed 重复条目。"""
+    data_dir = tmp_path / "hindsight-gaps"
+    db = tmp_path / "trader.db"
+    entry = {"market_id": "m-miss", "match": "Arsenal vs Chelsea",
+             "date": REVIEW_DATE, "note": "dup"}
+    _write_state(data_dir, pending=[entry], analyzed=[dict(entry)])
+    _seed_db(db)
+    _write_consumed(data_dir, "m-miss")
+
+    proc = _run(data_dir, db, "--apply")
+    assert proc.returncode == EXIT_OK
+    state = _read_state(data_dir)
+    analyzed_ids = [e["market_id"] for e in state["analyzed"]]
+    assert analyzed_ids.count("m-miss") == 1  # 不重复迁移
+    assert all(e["market_id"] != "m-miss" for e in state["pending"])
+
+
+def test_p3_3_strict_dry_run_and_no_change_exit_zero(tmp_path: Path) -> None:
+    """P3-3：strict 退出码 2 仅在本会话存在潜在写入时触发。"""
+    # dry-run：损坏行只告警，退出码 0
+    data_dir = tmp_path / "hindsight-gaps"
+    db = tmp_path / "trader.db"
+    _write_state(data_dir, pending=[])
+    _seed_db(db)
+    (data_dir / "delegations-2026-10-10.jsonl").write_text(
+        "{broken json line\n", encoding="utf-8"
+    )
+    proc = _run(data_dir, db, "--strict")  # 无 --apply
+    assert proc.returncode == EXIT_OK
+    assert "损坏行" in proc.stdout
+
+    # apply 但零变更（已登记、无待迁移）：strict 亦退出 0
+    data_dir2 = tmp_path / "hindsight-gaps2"
+    db2 = tmp_path / "trader2.db"
+    _write_state(
+        data_dir2,
+        pending=[],
+        analyzed=[{"market_id": "m-miss", "match": "Arsenal vs Chelsea",
+                   "date": REVIEW_DATE, "note": "done"}],
+    )
+    _seed_db(db2)
+    (data_dir2 / "delegations-2026-10-10.jsonl").write_text(
+        "{broken json line\n", encoding="utf-8"
+    )
+    proc2 = _run(data_dir2, db2, "--apply", "--strict")
+    assert proc2.returncode == EXIT_OK
+
+
+def test_p3_1_concurrent_state_mtime_change_refuses_write(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """P3-1：load 与 write 之间 state.json 被并发修改 → 拒写（零写入）。"""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("hcs", SCRIPT)
+    hcs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hcs)
+
+    data_dir = tmp_path / "hindsight-gaps"
+    _write_state(data_dir, pending=[])
+    db = tmp_path / "trader.db"
+    _seed_db(db)
+    before = (data_dir / "state.json").read_text(encoding="utf-8")
+
+    real_collect = hcs._collect_consumed_subjects
+
+    def racing_collect(d):
+        # 在 load 之后、写前模拟并发手工编辑（改内容并推进 mtime）
+        p = d / "state.json"
+        st = json.loads(p.read_text(encoding="utf-8"))
+        st["note"] = "concurrent manual edit"
+        p.write_text(json.dumps(st, ensure_ascii=False, indent=2) + "\n",
+                     encoding="utf-8")
+        import os
+        os.utime(p, ns=(p.stat().st_atime_ns, p.stat().st_mtime_ns + 1_000_000))
+        return real_collect(d)
+
+    monkeypatch.setattr(hcs, "_collect_consumed_subjects", racing_collect)
+
+    import sqlite3 as _sq
+    conn = _sq.connect(f"file:{db}?mode=ro", uri=True)
+    conn.row_factory = _sq.Row
+    rows = []
+    # 复用 pipeline 查询口径
+    _pipe_spec = importlib.util.spec_from_file_location(
+        "drp", REPO_ROOT / "scripts" / "daily_review_pipeline.py")
+    drp = importlib.util.module_from_spec(_pipe_spec)
+    _pipe_spec.loader.exec_module(drp)
+    start, end = drp.beijing_window_utc(REVIEW_DATE)
+    rows = [dict(r) for r in drp.query_day_settlements(conn, start, end)]
+    conn.close()
+    misses = [r for r in rows if not r["decision_hit"]]
+
+    result = hcs.sync(data_dir, misses, review_date=REVIEW_DATE, apply=True)
+    assert result["status"] == "WRITE_ERROR"
+    assert "并发修改" in result["error"]
+    # 写被拒绝：state.json 保留并发编辑者的内容
+    after = json.loads((data_dir / "state.json").read_text(encoding="utf-8"))
+    assert after["note"] == "concurrent manual edit"
+    assert before != (data_dir / "state.json").read_text(encoding="utf-8")
