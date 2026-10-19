@@ -56,10 +56,13 @@ whose caller and strictly resolved spellings carry no production
 ``data`` tree component (case-folded, whether or not the tree exists)
 and are lstat-walked so no symlink, junction, or reparse-point alias
 is ever followed. On any platform that cannot provide the required
-POSIX no-follow descriptor operations — Windows above all — both
-operations fail with the one fixed durability rejection before the
-first filesystem access, so no mutation is ever attempted there; the
-d4b1 read-only resolver remains available unchanged.
+POSIX no-follow descriptor operations and the ``O_NOFOLLOW``,
+``O_DIRECTORY``, and ``O_NONBLOCK`` flags themselves — Windows above
+all, and any POSIX platform without the non-standard no-follow flags
+— both operations fail with the one fixed durability rejection
+before the first filesystem access, so no mutation is ever attempted
+and no weaker open, follow, or blocking semantics are silently
+substituted; the d4b1 read-only resolver remains available unchanged.
 
 Every failure is one typed fixed value-free rejection raised in
 normal flow outside every active OS-failure handler — a refused root,
@@ -139,18 +142,28 @@ _CONCRETE_PATH_TYPES = frozenset(
     if isinstance(flavor, type)
 )
 
-#: Whether this platform provides the no-follow descriptor operations
-#: the private-root protocol requires: relative no-follow opens,
-#: relative stats, relative exclusive directory creation, and
-#: descriptor directory listing. Everywhere else — Windows above all
-#: — both operations fail closed with the fixed durability rejection
-#: before the first filesystem access, so no mutation is attempted.
+#: Whether this platform provides the operations the private-root
+#: protocol requires. POSIX alone is not sufficient: the protocol
+#: needs relative no-follow opens and stats, relative exclusive
+#: directory creation, and descriptor directory listing — AND the
+#: ``O_NOFOLLOW``, ``O_DIRECTORY``, and ``O_NONBLOCK`` flags
+#: themselves, because POSIX does not standardize the two no-follow
+#: flags (they are widespread Unix extensions; ``O_NONBLOCK`` is
+#: standard but the gate still requires its presence explicitly
+#: rather than trusting the platform). A POSIX platform missing any
+#: one of them, and every non-POSIX platform — Windows above all —
+#: fails closed with the fixed durability rejection before the first
+#: filesystem access, so no weaker open, follow, or blocking
+#: semantics are ever silently substituted.
 _ROOT_STORE_OPERATIONS = (
     os.name == "posix"
     and os.open in os.supports_dir_fd
     and os.stat in os.supports_dir_fd
     and os.mkdir in os.supports_dir_fd
     and os.listdir in os.supports_fd
+    and getattr(os, "O_NOFOLLOW", None) is not None
+    and getattr(os, "O_DIRECTORY", None) is not None
+    and getattr(os, "O_NONBLOCK", None) is not None
 )
 
 _REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
@@ -328,8 +341,12 @@ def _encode_root_record(
             allow_nan=False,
         ).encode("utf-8")
     except Exception:
-        _reject(_DURABILITY_UNSUPPORTED_TEXT)
-    if len(blob) > _MAX_ROOT_RECORD_BYTES:
+        blob = None
+    if blob is None or len(blob) > _MAX_ROOT_RECORD_BYTES:
+        # The outcome is normalized and the typed rejection is raised
+        # only after the except handler has finished, so neither
+        # ``__cause__`` nor ``__context__`` can carry the raw encoder
+        # error or its text.
         _reject(_DURABILITY_UNSUPPORTED_TEXT)
     return blob
 
@@ -612,11 +629,20 @@ def _exclusive_mkdir(name: str, mode: int, dir_fd: int) -> object:
 
 def _flush_or_refuse(fd: int) -> None:
     """Flush one pinned descriptor or fail closed on the durability
-    category; success is never claimed for an unflushed fact."""
+    category; success is never claimed for an unflushed fact.
 
+    The flush outcome is normalized here and the typed rejection is
+    raised only after the except handler has finished, so neither
+    ``__cause__`` nor ``__context__`` can carry the raw OS error.
+    """
+
+    flushed = False
     try:
         os.fsync(fd)
+        flushed = True
     except OSError:
+        flushed = False
+    if not flushed:
         _reject(_DURABILITY_UNSUPPORTED_TEXT)
 
 

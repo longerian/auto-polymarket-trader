@@ -51,6 +51,7 @@ import json
 import os
 import signal
 import stat
+import traceback
 from pathlib import Path
 
 import pytest
@@ -143,10 +144,16 @@ def _tree_snapshot(root: Path) -> dict:
 
 
 def _assert_value_free(error: BaseException) -> None:
-    """Assert one typed failure is exactly a fixed value-free text."""
+    """Assert one typed failure is exactly a fixed value-free text.
+
+    The chain must be genuinely empty — ``__cause__`` and
+    ``__context__`` both ``None`` — because ``from None`` alone only
+    suppresses the display of a still-populated context.
+    """
 
     assert str(error) in _REJECTION_TEXTS, str(error)
     assert error.__cause__ is None
+    assert error.__context__ is None
     assert error.__suppress_context__ is True
 
 
@@ -1072,7 +1079,156 @@ def test_initialization_flushes_files_and_parents_in_the_frozen_order(
     assert [event for event in events if event[0] == "fsync"] == []
 
 
-# --  8. the Windows durability refusal ----------------------------------
+# --  8. the fail-closed error hygiene -----------------------------------
+
+
+@posix_only
+def test_flush_failure_rejects_with_no_chained_context_and_crash_state(
+    tmp_path, monkeypatch
+):
+    sentinel = "codex-sentinel-fsync-failure-9027a16"
+
+    def _failing_fsync(fd):
+        raise OSError(sentinel)
+
+    # The first flush of the fresh path — the parent flush right
+    # after the exclusive root mkdir — fails with a value-bearing
+    # OSError: the typed rejection must carry neither cause nor
+    # context, and no rendering may expose the sentinel.
+    root = tmp_path / "flush-fail"
+    with monkeypatch.context() as patched:
+        patched.setattr(os, "fsync", _failing_fsync)
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            initialize_sidecar_child_input_content_root(root)
+    error = excinfo.value
+    assert str(error) == _DURABILITY_UNSUPPORTED_TEXT
+    assert error.__cause__ is None
+    assert error.__context__ is None
+    assert error.__suppress_context__ is True
+    formatted = "".join(
+        traceback.format_exception(type(error), error, error.__traceback__)
+    )
+    assert sentinel not in formatted
+    assert sentinel not in str(error)
+    assert sentinel not in repr(error)
+    # The frozen crash row for a failure after the root mkdir: the
+    # empty private root stays exactly as the filesystem left it —
+    # permanently incomplete, never repaired, removed, or adopted.
+    assert root.is_dir()
+    assert list(root.iterdir()) == []
+    _assert_rejects(
+        verify_sidecar_child_input_content_root,
+        root,
+        _ROOT_INITIALIZATION_INCOMPLETE_TEXT,
+    )
+    _assert_rejects(
+        initialize_sidecar_child_input_content_root,
+        root,
+        _ROOT_INITIALIZATION_INCOMPLETE_TEXT,
+    )
+    assert list(root.iterdir()) == []
+    # The same proof at the post-marker root-directory flush of a
+    # valid pending root: nothing is created or rewritten, the exact
+    # marker remains, and the root stays completable by a later real
+    # initialization.
+    pending = tmp_path / "flush-fail-pending"
+    pending.mkdir(0o700)
+    blob = _plant_record(pending)
+    planted = _tree_snapshot(pending)
+    with monkeypatch.context() as patched:
+        patched.setattr(os, "fsync", _failing_fsync)
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            initialize_sidecar_child_input_content_root(pending)
+    error = excinfo.value
+    assert str(error) == _DURABILITY_UNSUPPORTED_TEXT
+    assert error.__cause__ is None
+    assert error.__context__ is None
+    assert sentinel not in "".join(
+        traceback.format_exception(type(error), error, error.__traceback__)
+    )
+    assert _tree_snapshot(pending) == planted
+    _assert_rejects(
+        verify_sidecar_child_input_content_root,
+        pending,
+        _ROOT_NAMESPACE_PENDING_TEXT,
+    )
+    identity = initialize_sidecar_child_input_content_root(pending)
+    assert identity.store_id == "ab" * 16
+    assert blob == (pending / SIDECAR_CHILD_INPUT_STORE_ROOT_RECORD_NAME).read_bytes()
+
+
+@posix_only
+def test_encode_failure_rejects_with_no_chained_context(tmp_path, monkeypatch):
+    sentinel = "codex-sentinel-encode-failure-9027a16"
+
+    def _failing_dumps(*args, **kwargs):
+        raise Exception(sentinel)
+
+    import trader.persistence.sidecar_child_input_content_root_store as seam
+
+    # A failing canonical encoder inside the boundary must surface as
+    # the fixed durability rejection with a fully empty exception
+    # chain — never the raw encoder error or its text.
+    root = tmp_path / "encode-fail"
+    with monkeypatch.context() as patched:
+        patched.setattr(seam.json, "dumps", _failing_dumps)
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            initialize_sidecar_child_input_content_root(root)
+    error = excinfo.value
+    assert str(error) == _DURABILITY_UNSUPPORTED_TEXT
+    assert error.__cause__ is None
+    assert error.__context__ is None
+    assert error.__suppress_context__ is True
+    formatted = "".join(
+        traceback.format_exception(type(error), error, error.__traceback__)
+    )
+    assert sentinel not in formatted
+    assert sentinel not in str(error)
+    assert sentinel not in repr(error)
+    # The root mkdir and its parent flush already happened before the
+    # encoder ran: the durable state is the permanent empty root.
+    assert root.is_dir()
+    assert list(root.iterdir()) == []
+    _assert_rejects(
+        verify_sidecar_child_input_content_root,
+        root,
+        _ROOT_INITIALIZATION_INCOMPLETE_TEXT,
+    )
+
+
+@posix_only
+def test_flagless_platform_fails_closed_before_any_filesystem_access(
+    tmp_path, monkeypatch
+):
+    import trader.persistence.sidecar_child_input_content_root_store as seam
+
+    # The platform contract is explicit: POSIX alone is not enough —
+    # the descriptor operations AND the O_NOFOLLOW/O_DIRECTORY/
+    # O_NONBLOCK flags must exist, because POSIX itself does not
+    # standardize the two no-follow flags. A platform without them
+    # fails closed with the fixed durability rejection before any
+    # filesystem access.
+    assert seam._ROOT_STORE_OPERATIONS
+    existing = tmp_path / "existing"
+    existing.mkdir(0o700)
+    before = _tree_snapshot(existing)
+    with monkeypatch.context() as patched:
+        patched.setattr(seam, "_ROOT_STORE_OPERATIONS", False)
+        _assert_rejects(
+            initialize_sidecar_child_input_content_root,
+            tmp_path / "fresh",
+            _DURABILITY_UNSUPPORTED_TEXT,
+        )
+        assert not (tmp_path / "fresh").exists()
+        _assert_rejects(
+            verify_sidecar_child_input_content_root,
+            existing,
+            _DURABILITY_UNSUPPORTED_TEXT,
+        )
+    assert _tree_snapshot(existing) == before
+
+
+# --  9. the Windows durability refusal ----------------------------------
 
 
 @windows_only
