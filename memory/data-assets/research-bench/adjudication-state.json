@@ -5852,7 +5852,10 @@
     "error_count": 0,
     "case_hash": "sha256:e165b598a3efd0a8",
     "template_version": "1",
-    "completed_at": "2026-10-18T14:15:57.661224+00:00"
+    "completed_at": "2026-10-18T14:15:57.661224+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-19T01:42:22.497431+00:00",
+    "adjudication_note": "双判一致CLEAR低置信触发复核，两判材料证据重叠一致，按先例口径裁CLEAR（2026-10-19 #evolve 批量批准）;user_approval_discord_20261019"
   },
   "daily-20260916T000325Z-m004_v1": {
     "completed": true,
@@ -5872,7 +5875,10 @@
     "error_count": 0,
     "case_hash": "sha256:bf9a95089d95eb79",
     "template_version": "1",
-    "completed_at": "2026-10-18T14:15:57.675270+00:00"
+    "completed_at": "2026-10-18T14:15:57.675270+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-19T01:42:22.553313+00:00",
+    "adjudication_note": "双判一致CLEAR低置信触发复核，两判材料证据重叠一致，按先例口径裁CLEAR（2026-10-19 #evolve 批量批准）;user_approval_discord_20261019"
   },
   "daily-20260916T000325Z-m006_v1": {
     "completed": true,
@@ -5882,7 +5888,10 @@
     "error_count": 0,
     "case_hash": "sha256:18b5b4e931e426e4",
     "template_version": "1",
-    "completed_at": "2026-10-18T14:15:57.681422+00:00"
+    "completed_at": "2026-10-18T14:15:57.681422+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-19T01:42:22.603982+00:00",
+    "adjudication_note": "双判一致CLEAR低置信触发复核，两判材料证据重叠一致，按先例口径裁CLEAR（2026-10-19 #evolve 批量批准）;user_approval_discord_20261019"
   },
   "daily-20260916T000325Z-m008_v1": {
     "completed": true,
@@ -5892,7 +5901,10 @@
     "error_count": 0,
     "case_hash": "sha256:19b7ba0a5d4ffa0d",
     "template_version": "1",
-    "completed_at": "2026-10-18T14:15:57.687571+00:00"
+    "completed_at": "2026-10-18T14:15:57.687571+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-19T01:42:22.653387+00:00",
+    "adjudication_note": "双判一致CLEAR低置信触发复核，两判材料证据重叠一致，按先例口径裁CLEAR（2026-10-19 #evolve 批量批准）;user_approval_discord_20261019"
   },
   "daily-20260916T000325Z-m009_v1": {
     "completed": true,
@@ -5902,6 +5914,9 @@
     "error_count": 0,
     "case_hash": "sha256:554493ad3afe0dcc",
     "template_version": "1",
-    "completed_at": "2026-10-18T14:15:57.693685+00:00"
+    "completed_at": "2026-10-18T14:15:57.693685+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-19T01:42:22.704784+00:00",
+    "adjudication_note": "双判一致CLEAR低置信触发复核，两判材料证据重叠一致，按先例口径裁CLEAR（2026-10-19 #evolve 批量批准）;user_approval_discord_20261019"
   }
 }

@@ -25,6 +25,14 @@
         ]
       }
     ],
-    "reason": "low_confidence"
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-19T01:42:22.553313+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "authorized": "user_approval_discord_20261019",
+      "note": "双判一致CLEAR低置信触发复核，两判材料证据重叠一致，按先例口径裁CLEAR（2026-10-19 #evolve 批量批准）"
+    }
   }
 ]
