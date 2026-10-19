@@ -49,6 +49,7 @@ import dataclasses
 import inspect
 import json
 import os
+import signal
 import stat
 from pathlib import Path
 
@@ -731,6 +732,42 @@ def test_hard_linked_marker_is_a_conflict(tmp_path):
     )
     assert _tree_snapshot(root) == planted
     assert alias.read_bytes() == blob
+
+
+@posix_only
+def test_fifo_marker_entry_rejects_promptly_without_hanging(tmp_path):
+    root = tmp_path / "fifo-marker"
+    root.mkdir(0o700)
+    marker = root / SIDECAR_CHILD_INPUT_STORE_ROOT_RECORD_NAME
+    os.mkfifo(str(marker))
+    planted = _tree_snapshot(root)
+    # A blocking marker open would hang this test forever; the alarm
+    # converts any hang into a prompt failure, so the two rejections
+    # below are proven bounded — not merely correct when they return.
+
+    def _blocked(signum, frame):
+        raise AssertionError("marker verification blocked on a non-regular entry")
+
+    previous = signal.signal(signal.SIGALRM, _blocked)
+    signal.setitimer(signal.ITIMER_REAL, 10.0)
+    try:
+        _assert_rejects(
+            verify_sidecar_child_input_content_root,
+            root,
+            _ROOT_CONFLICT_TEXT,
+        )
+        _assert_rejects(
+            initialize_sidecar_child_input_content_root,
+            root,
+            _ROOT_CONFLICT_TEXT,
+        )
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+    # The planted FIFO is left exactly as planted — never read,
+    # unlinked, or repaired — and stays a non-regular entry.
+    assert _tree_snapshot(root) == planted
+    assert stat.S_ISFIFO(os.stat(marker).st_mode)
 
 
 @posix_only

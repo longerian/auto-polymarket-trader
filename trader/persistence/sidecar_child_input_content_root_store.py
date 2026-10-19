@@ -38,7 +38,10 @@ existing unmarked root, a foreign entry at the checked root and
 ``child-inputs`` directory levels, a wrong directory or file mode, a
 hard-linked marker, a replaced root or marker identity, or a foreign
 owner-uid record is a fixed conflict, and nothing is ever adopted,
-repaired, or cleaned. Every call rechecks ownership, modes,
+repaired, or cleaned. A non-regular FIFO or device entry planted at
+the marker name is opened non-blocking and rejected by the same
+regular-file fact check, so no hostile entry can ever block the
+bounded verification. Every call rechecks ownership, modes,
 identities, file types, and no-follow status through pinned
 descriptors, and the verified identity of the root, the record bytes,
 and both namespace directories are compared again before any result
@@ -154,6 +157,7 @@ _REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
 _BINARY = getattr(os, "O_BINARY", 0)
 _NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
 _DIRECTORY = getattr(os, "O_DIRECTORY", 0)
+_NONBLOCK = getattr(os, "O_NONBLOCK", 0)
 
 _HEX_DIGITS = frozenset("0123456789abcdef")
 
@@ -628,16 +632,23 @@ def _listed_entries(dir_fd: int) -> list[str] | None:
 def _read_marker(dir_fd: int) -> tuple[os.stat_result, bytes] | None:
     """The marker's no-follow facts and bounded bytes, or ``None``.
 
-    The marker is opened no-follow relative to the pinned root
-    descriptor, its ``fstat`` and at most the record ceiling plus one
-    byte are read through the one handle, and any failure normalizes
-    to ``None`` so the caller rejects freshly in normal flow.
+    The marker is opened no-follow and non-blocking relative to the
+    pinned root descriptor, so a planted FIFO or device entry at the
+    marker name can never block the open or the read — the open
+    returns immediately and the caller's regular-file fact check
+    rejects the entry as the fixed conflict. A non-blocking regular
+    file is unaffected, so genuine markers read exactly as before;
+    the ``fstat`` and at most the record ceiling plus one byte are
+    read through the one handle, and any failure — including the
+    ``EAGAIN`` a non-regular non-blocking entry can raise —
+    normalizes to ``None`` so the caller rejects freshly in normal
+    flow.
     """
 
     try:
         fd = os.open(
             _RECORD_NAME,
-            os.O_RDONLY | _BINARY | _NOFOLLOW,
+            os.O_RDONLY | _BINARY | _NOFOLLOW | _NONBLOCK,
             dir_fd=dir_fd,
         )
     except (OSError, ValueError):
