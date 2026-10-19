@@ -22,9 +22,11 @@ Scope 纪律（#352 评审约定）：
 - state.json 缺失/损坏 → fail-closed：结构化报错退出，不写任何文件；
 - delegations jsonl 损坏行（非法 JSON）→ 跳过但计数，报告输出显著告警
   （事实源可能不完整）；``--strict`` 下损坏行直接以退出码 2 fail-closed；
-- 评审约定（#354 review P3-7）：daily_review_pipeline 恒以 dry-run 调用
-  本对账（只报告差异），人工 ``--apply`` 落盘迁移是既定评审流程，
-  pipeline 不会自动 apply。
+- 评审约定（#354 review P3-7 → #436 更新）：daily_review_pipeline 对
+  本对账恒以 dry-run 调用（只报告差异，不落盘）——#436 起 pipeline 的
+  落盘写路径由 ``hindsight_checkpoint_sync.py`` 承担（自动注册新 error
+  market + 自动迁移，见该脚本），本脚本降级为 sync 之后的**对账/审计
+  层**：报告 sync 未覆盖的残留漂移，人工 ``--apply`` 仍是兜底修复路径。
 
 用法::
 
