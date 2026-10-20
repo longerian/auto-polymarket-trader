@@ -109,3 +109,34 @@ byte-identical and this digest owning nothing; 4097 entries overflow
 the single bounded observation itself and refuse before mutation.
 The exactly-one-observation regression is unchanged and still
 passes.
+
+### R3 addendum — exclusive namespace lock (Codex P1 on `a38f643`)
+
+Codex's re-review found a residual race in the headroom admission:
+two different digests sharing one two-hex shard namespace can
+concurrently make the same near-cap observation, both pass
+`len(names) + 3 <= 4096`, and jointly exceed the cap — again stranding
+writer-created intents. The Codex-owned ADR and plan amendments now
+require an exclusive nonblocking advisory lock on the pinned fixed
+`sha256` namespace directory, acquired before shard creation,
+observation, and every protocol mutation, and held through the final
+descriptor revalidation; contention is a fixed conflict before
+mutation, an unavailable or failed locking primitive is the fixed
+durability refusal, the kernel lock adds no protocol leaf, and
+closing the pinned descriptor releases it.
+
+The seam implements the amendment exactly: `_lock_namespace_or_refuse`
+takes `flock(LOCK_EX | LOCK_NB)` on the pinned `sha256` descriptor
+immediately after the pinned chain opens and before `_ensure_shard`,
+the platform gate now requires the locking primitive (so Windows and
+any lockless platform still refuse with the fixed durability
+rejection before the first filesystem access), `BlockingIOError`
+normalizes to the fixed contention conflict and every other lock
+failure to the fixed durability refusal, and the lock's lifetime is
+the pinned descriptor's — the existing `finally` close both ends the
+invocation and releases the lock after the final revalidation. The
+regression holds the lock on a separately opened descriptor, invokes
+staging, asserts the fixed contention conflict with a byte-identical
+root and no shard created, then proves staging proceeds once the
+holder closes its descriptor; the headroom and one-observation
+regressions are unchanged and still pass.

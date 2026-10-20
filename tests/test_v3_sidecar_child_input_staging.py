@@ -1476,6 +1476,48 @@ def test_fresh_staging_without_headroom_refuses_before_mutation(tmp_path):
 
 
 @posix_only
+def test_namespace_lock_contention_refuses_before_mutation(tmp_path):
+    """The R3 concurrent-writer serialization regression.
+
+    A separately opened descriptor holding the exclusive nonblocking
+    advisory lock on the pinned ``sha256`` namespace directory makes
+    every staging invocation refuse with the fixed contention
+    conflict before any mutation — not even the missing shard is
+    created — and staging proceeds normally once the holder closes
+    its descriptor.
+    """
+
+    import fcntl
+
+    with c4b1._attempt_scene(tmp_path, "lock.db") as scene:
+        completion = _committed(scene)
+        content = _derived(completion, 1)
+        root = _init_root(tmp_path)
+        holder = os.open(
+            root / "child-inputs" / "sha256",
+            os.O_RDONLY | os.O_DIRECTORY,
+        )
+        try:
+            fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            before = _tree_snapshot(root)
+            _assert_staging_rejects(
+                lambda: stage_sidecar_child_input_content(root, completion, 1),
+                _STAGING_CONFLICT_TEXT,
+            )
+            # Byte-identical root: no shard, leaf, or temporary was
+            # created under contention.
+            assert _tree_snapshot(root) == before
+            assert not _shard(root, content.sha256).exists()
+        finally:
+            os.close(holder)
+        # Closing the holder's descriptor releases the kernel lock
+        # and the same publication stages normally.
+        assert stage_sidecar_child_input_content(
+            root, completion, 1
+        ) is SidecarChildInputStagingDisposition.OWNED_NOT_PUBLISHED
+
+
+@posix_only
 def test_shard_observation_overflows_fail_closed_at_the_cap(tmp_path):
     with c4b1._attempt_scene(tmp_path, "cap-overflow.db") as scene:
         completion = _committed(scene)

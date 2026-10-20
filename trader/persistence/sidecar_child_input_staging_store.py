@@ -98,20 +98,32 @@ just-created temporaries; a later invocation ignores foreign-nonce
 orphan temporaries whenever the exact matching durable intent
 governs.
 
+One exclusive nonblocking advisory lock over the pinned fixed
+``sha256`` namespace directory — the Codex R3 amendment — is
+acquired after the pinned chain opens and before the first possible
+mutation (the shard's creation, the bounded observation, and every
+protocol file operation), and is held through the final descriptor
+revalidation; closing the pinned descriptor releases it. The lock
+serializes concurrent writers sharing one two-hex shard namespace so
+two near-cap digests can never both admit and jointly exceed the
+observation cap; contention is the fixed value-free conflict with no
+mutation, an unavailable or failed lock primitive is the fixed
+durability refusal, and the kernel lock adds no protocol leaf.
+
 On any platform that cannot provide the required POSIX descriptor
 operations, the ``O_NOFOLLOW``/``O_DIRECTORY``/``O_NONBLOCK`` flags,
-relative no-replace hard-link and unlink creation, and file and
-directory fsync — Windows above all — the seam fails with the one
-fixed durability rejection before the first filesystem access, so no
-mutation is ever attempted. Root-selection and root-verification
-failures keep the d4b2b1 typed categories; every staging failure is
-one typed fixed value-free rejection raised in normal flow outside
-every active OS-failure handler, so neither ``__cause__`` nor
-``__context__`` can carry a raw filesystem error or its filename, and
-no path, identity, nonce, digest, handle, payload, or hostile
-exception text is ever exposed in a message, repr, or chained
-context. No retry, repair, cleanup, or content write follows any
-failure.
+relative no-replace hard-link and unlink creation, the exclusive
+nonblocking namespace lock, and file and directory fsync — Windows
+above all — the seam fails with the one fixed durability rejection
+before the first filesystem access, so no mutation is ever
+attempted. Root-selection and root-verification failures keep the
+d4b2b1 typed categories; every staging failure is one typed fixed
+value-free rejection raised in normal flow outside every active
+OS-failure handler, so neither ``__cause__`` nor ``__context__`` can
+carry a raw filesystem error or its filename, and no path, identity,
+nonce, digest, handle, payload, or hostile exception text is ever
+exposed in a message, repr, or chained context. No retry, repair,
+cleanup, or content write follows any failure.
 
 This module imports only the standard library, the persistence error
 contract, and module-private helpers of the frozen d4b2b1 private
@@ -129,6 +141,12 @@ import os
 import secrets
 import stat
 from typing import NoReturn
+
+try:  # POSIX-only advisory locking; the platform gate refuses every
+    # platform without it before the first filesystem access.
+    import fcntl as _fcntl
+except ImportError:  # pragma: no cover - Windows and like platforms
+    _fcntl = None  # type: ignore[assignment]
 
 from trader.persistence.errors import PersistenceError
 from trader.persistence.sidecar_child_input_content_root_store import (
@@ -191,6 +209,19 @@ _SHARD_NAME_CAP = 4096
 #: inspect, and the fixed conflict refuses before any mutation.
 _STAGE_HEADROOM_NAMES = 3
 
+#: Whether the platform provides the exclusive nonblocking advisory
+#: file lock over the pinned ``sha256`` namespace directory that
+#: serializes concurrent writers sharing one shard namespace — the
+#: Codex R3 amendment to the d4b2b1 protocol. A platform without the
+#: primitive fails closed with the fixed durability rejection before
+#: the first filesystem access.
+_NAMESPACE_LOCK_OPERATIONS = (
+    _fcntl is not None
+    and hasattr(_fcntl, "flock")
+    and hasattr(_fcntl, "LOCK_EX")
+    and hasattr(_fcntl, "LOCK_NB")
+)
+
 #: The unchanged d3b maximum payload size restated at this seam; the
 #: application layer never imports upward, so the write ceiling is
 #: frozen here independently.
@@ -220,15 +251,17 @@ _HEX_DIGITS = frozenset("0123456789abcdef")
 
 #: Whether this platform provides every operation the staging
 #: protocol requires: the complete d4b2b1 private-root operation set
-#: plus relative no-replace hard-link creation, relative unlink, and
-#: no-follow link semantics. Every other platform — Windows above all
-#: — fails closed with the fixed durability rejection before the
-#: first filesystem access.
+#: plus relative no-replace hard-link creation, relative unlink,
+#: no-follow link semantics, and the exclusive nonblocking namespace
+#: advisory lock. Every other platform — Windows above all — fails
+#: closed with the fixed durability rejection before the first
+#: filesystem access.
 _STAGING_OPERATIONS = (
     _ROOT_STORE_OPERATIONS
     and os.link in os.supports_dir_fd
     and os.link in os.supports_follow_symlinks
     and os.unlink in os.supports_dir_fd
+    and _NAMESPACE_LOCK_OPERATIONS
 )
 
 _STAGING_ARGUMENT_TEXT = (
@@ -332,6 +365,13 @@ def _stage_private_sidecar_child_input_content(
         root_fd, child_fd, sha_fd, root_blob = _open_pinned_chain(
             parent_fd, resolved.name, (device, file, owner_uid, store_id)
         )
+        # The exclusive namespace lock is held from before the first
+        # possible mutation — the shard's creation — through the final
+        # descriptor revalidation, and is released only by the close
+        # of the pinned ``sha256`` descriptor in the ``finally``
+        # below: two concurrent writers sharing one shard namespace
+        # can never both admit against the same near-cap observation.
+        _lock_namespace_or_refuse(sha_fd)
         root_identity = _identity_of(root_fd)
         child_identity = _identity_of(child_fd)
         sha_identity = _identity_of(sha_fd)
@@ -554,6 +594,37 @@ def _identity_of(fd: int) -> tuple[int, int]:
     if not _is_private_directory(info):
         _reject(_STAGING_CONFLICT_TEXT)
     return (info.st_dev, info.st_ino)
+
+
+def _lock_namespace_or_refuse(sha_fd: int) -> None:
+    """Take the exclusive nonblocking namespace lock, or refuse.
+
+    One exclusive advisory lock over the pinned fixed ``sha256``
+    namespace directory — the Codex R3 amendment to the d4b2b1
+    protocol — serializes every concurrent writer that shares the
+    two-hex shard namespace, so two digests near the observation cap
+    can never both admit and jointly strand writer-created intents.
+    Contention is the one fixed value-free conflict before any
+    mutation; a missing or failed lock primitive is the fixed
+    durability refusal. The kernel lock adds no protocol leaf and
+    lives and dies with the pinned descriptor: its close releases it,
+    after the final descriptor revalidation has completed.
+    """
+
+    if not _NAMESPACE_LOCK_OPERATIONS:
+        _reject(_DURABILITY_UNSUPPORTED_TEXT)
+    contended = False
+    failed = False
+    try:
+        _fcntl.flock(sha_fd, _fcntl.LOCK_EX | _fcntl.LOCK_NB)
+    except BlockingIOError:
+        contended = True
+    except (OSError, ValueError):
+        failed = True
+    if contended:
+        _reject(_STAGING_CONFLICT_TEXT)
+    if failed:
+        _reject(_DURABILITY_UNSUPPORTED_TEXT)
 
 
 def _flush_or_refuse(fd: int) -> None:
