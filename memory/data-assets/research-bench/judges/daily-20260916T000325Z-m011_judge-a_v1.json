@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m011",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:40a38c4db606535bc4268724a4bc865fb033e8a0c3272b7552e1b0af892ad9dc",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-5"
+  ],
+  "rationale": "The research demonstrates adequate evidence quality, source reliability, and reasoning for a CLEAR rating. Strengths: (1) The away-favoring case rests on quantified, reproducible inputs — computed Elo gap (~133 pts, evidence-0) and season xG differentials from ESPN (evidence-1) — rather than narrative assertion. (2) Reasoning is balanced: contrary evidence (evidence-2, evidence-3, evidence-4) is actively incorporated, with an explicit contrary_case section and probability tempering (away only 0.42, not an overconfident favorite call despite the Elo gap). (3) Probabilities are internally coherent (sum to 1.0, ranking matches stated probability ordering home<draw<away, consistent with 'medium' confidence). (4) Honest disclosure of limitations: structural T-24 lineup blind spot, unknown rotation magnitude after the 9/14 Betis fixture, injuries derived from public reports rather than PIT warehouse, and an incidentally-displayed bookmaker odds page explicitly declared unused per market-blind contract. (5) No veto conditions were triggered or warranted — no signs of hindsight leakage, source fabrication, or unsupported claims. Weaknesses keeping confidence below 0.85: evidence-3's phrasing ('0W-2D-3L before the 9/14 Betis loss made it 0W-2D-3L+L') is internally confusing; injury sourcing (evidence-5) is from a public pre-match report rather than the structured warehouse the framework prefers; and H2H evidence (evidence-4) is a small sample that only weakly supports home and is non-material. None of these rise to WATCH-level concern since they were self-disclosed and did not anchor the forecast.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a294f0f1-fd15-4eed-94ac-59a07ab0d2ff",
+    "run_id": "a294f0f1-fd15-4eed-94ac-59a07ab0d2ff",
+    "model": "glm-5.2"
+  }
+}

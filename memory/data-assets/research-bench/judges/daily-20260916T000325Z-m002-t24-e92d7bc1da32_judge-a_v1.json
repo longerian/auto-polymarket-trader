@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1",
+    "evidence-2",
+    "evidence-5",
+    "evidence-0"
+  ],
+  "rationale": "The assessment is well-constructed and internally consistent. Core form data (Salzburg unbeaten 9W-3D, 33:8; Levski's 4-0 aggregate AEK defeat and 0-0 domestic draw) is sourced from high-reliability records (Transfermarkt, ESPN) and the lower-tier tipping-site claims are explicitly cross-corroborated rather than taken at face value. Reasoning is balanced: the away-favoring conclusion is supported by multiple independent lines (form gap, qualification results, squad eligibility gaps for Levski), while the contrary case for home/draw (Levski unbeaten at home, held AEK 0-0, Salzburg away softness plus 4-6 defensive absences incl. first-choice keeper) is honestly presented and reflected in the draw probability (0.26) rather than suppressed. Limitations are candid: market-blind constraint acknowledged, small-sample and cross-league form-comparison caveats flagged, injury severity uncertainty noted, and the missing feature snapshot (build_failed:team_unresolved) is disclosed rather than hidden — the qualitative nature of the assessment is transparent. No vetoes, probabilities roughly consistent with a medium-confidence away lean. Minor deductions: reliance on betting-preview sites (FreeTips, Ratingbet) for team news and Levski pedigree (evidence-3, evidence-6) is unverified against official club sources, and the home 0.22 estimate leans on champion pedigree in a materially weaker league — but these are secondary supports, not the backbone of the ranking. No integrity red flags; no hindsight contamination detected.",
+  "packet_digest": "sha256:83a97265d93454f3ac08733085148540b8af52173f07c0893f500b56a3827088",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9206b7d3-3e26-4b00-be55-2173858dead6",
+    "run_id": "9206b7d3-3e26-4b00-be55-2173858dead6",
+    "model": "glm-5.2"
+  }
+}

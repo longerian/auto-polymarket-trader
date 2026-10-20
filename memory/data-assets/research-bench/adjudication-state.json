@@ -5918,5 +5918,65 @@
     "human_adjudication": "CLEAR",
     "human_adjudicated_at": "2026-10-19T01:42:22.704784+00:00",
     "adjudication_note": "双判一致CLEAR低置信触发复核，两判材料证据重叠一致，按先例口径裁CLEAR（2026-10-19 #evolve 批量批准）;user_approval_discord_20261019"
+  },
+  "daily-20260916T000325Z-m011_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:f8d6ad001d0d26ce",
+    "template_version": "1",
+    "completed_at": "2026-10-19T15:16:51.225322+00:00"
+  },
+  "edge-sized-v2:20260916T000325Z:4192793_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:61aa79ba76272673",
+    "template_version": "1",
+    "completed_at": "2026-10-19T15:16:51.231894+00:00"
+  },
+  "edge-sized-v2:20260916T000325Z:4223138_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:56f2c099854ebb51",
+    "template_version": "1",
+    "completed_at": "2026-10-19T15:16:51.237692+00:00"
+  },
+  "edge-sized-v2:20260916T000325Z:4223178_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:c039eb1be63cc1b8",
+    "template_version": "1",
+    "completed_at": "2026-10-19T15:16:51.243501+00:00"
+  },
+  "daily-20260916T000325Z-m002-t24-e92d7bc1da32_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:759c6da980baf9eb",
+    "template_version": "1",
+    "completed_at": "2026-10-19T15:16:51.249396+00:00"
+  },
+  "daily-20260916T000325Z-m004-t24-e92d7bc1da32_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:602aa69f9b69d7bf",
+    "template_version": "1",
+    "completed_at": "2026-10-19T15:16:51.255366+00:00"
   }
 }

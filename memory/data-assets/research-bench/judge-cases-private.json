@@ -1,82 +1,381 @@
 {
-  "daily-20260916T000325Z-m003": {
-    "market_id": "4208332",
-    "researched_at": "2026-09-16T00:06:16.553976Z",
+  "daily-20260916T000325Z-m011": {
+    "market_id": "4208336",
+    "researched_at": "2026-09-16T00:07:38.653674Z",
     "ranking": [
-      "home",
+      "away",
       "draw",
-      "away"
+      "home"
     ],
     "confidence": "medium",
     "market_consistency": "aligned",
     "evidence": [
       {
-        "claim": "Real Betis sit 3rd in La Liga 2026-27 with 4 wins, 0 draws, 1 loss (12 points from 5 games), in strong early-season form",
-        "source_url": "https://www.espn.com/soccer/standings/_/league/esp.1",
-        "source_name": "ESPN La Liga 2026-27 standings",
+        "claim": "Elo ratings at decision time: Villarreal 1618.22 vs Málaga 1485.37, a ~133-point gap implying a clearly favored away side after home-advantage adjustment",
+        "source_url": "file://feature_snapshot/3ba0a4a409f9d8ca51abe3e1a96182801e2657f627a7cf40bb1a6fac97c72a47",
+        "source_name": "computed-elo (feature snapshot fx-esp-1-2026-27-malaga-vs-villarreal-league)",
+        "published_at": "2026-09-13T03:24:18Z",
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Season xG differential: Villarreal avg xG 1.28 vs xGA 1.08 (xG diff +0.2 to +0.7 by source); Málaga avg xG ~1.08 vs xGA ~1.28 — Villarreal's underlying chance creation outperforms its 18th-place standing, while Málaga attack is among the league's weakest (0.3-0.4 goals/game)",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401882869/villarreal-malaga",
+        "source_name": "ESPN match page team stats (Málaga v Villarreal, Sep 17 2026)",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Málaga winless this season (0W-3D-2L, 3 points, 17th) with only 2 goals scored in 5 league games; both home matches ended in draws (0-0 vs Levante, 1-1 vs Deportivo)",
+        "source_url": "file://feature_snapshot/3ba0a4a409f9d8ca51abe3e1a96182801e2657f627a7cf40bb1a6fac97c72a47",
+        "source_name": "Feature snapshot recent_form (window matches vs Celta/Levante/Real Madrid/Depor/Atlético)",
+        "published_at": "2026-09-13T13:00:00Z",
+        "supports": "draw",
+        "reliability_note": null
+      },
+      {
+        "claim": "Villarreal also winless in La Liga 2026/27 (0W-2D-3L before the 9/14 Betis loss made it 0W-2D-3L+L), conceding 2+ goals in four of five league matches and losing at Dortmund 3-2 in midweek — leaky defense and fixture congestion undercut the away favorite",
+        "source_url": "https://onefootball.com/en/news/preview-malaga-cf-vs-villarreal-cf-team-news-lineups-predictions-la-liga-1709-43465841",
+        "source_name": "OneFootball match preview (15 Sep 2026) + FOX Sports previous games",
+        "published_at": "2026-09-14T20:00:00Z",
+        "supports": "draw",
+        "reliability_note": null
+      },
+      {
+        "claim": "Head-to-head recent history: last meeting ended Málaga 1-0 Villarreal; historical H2H sample leans Villarreal (4 of 6) but includes a home Málaga win",
+        "source_url": "https://www.forebet.com/en/football/matches/m%C3%A1laga-cf-villarreal-2495218",
+        "source_name": "Forebet H2H stats page",
         "published_at": "2026-09-15T00:00:00Z",
         "supports": "home",
         "reliability_note": null
       },
       {
-        "claim": "Betis have won both home matches this season without conceding, with home xG averaging 1.16 vs Getafe's 0.58 xG away",
-        "source_url": "https://www.betshoot.com/football/19732690-Real-Betis-vs-Getafe-prediction",
-        "source_name": "Betshoot match stats preview",
+        "claim": "Málaga injury list is heavy in defense: Calero (rib), Diarra (calf), Murillo (knee) all out plus Lobete (ACL) and Ochoa (knee); Villarreal missing only Foyth (muscle) — home backline depth is the thinner of the two",
+        "source_url": "https://www.nytimes.com/athletic/football/game/m%C3%A1laga-vs-villarreal/WcsJp9J4ZoGGsSdG",
+        "source_name": "The Athletic injury report (Málaga vs Villarreal, Sep 17 2026)",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": "away",
+        "reliability_note": null
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "No structured injuries observation visible at decision_at; injury info derived from public pre-match reports, not PIT warehouse evidence",
+      "Lineups not published at T-24 cutoff (expected; official lineups release ~1h before kickoff, structural T-24 blind spot, cf. issue #133)",
+      "Villarreal played Real Betis on 2026-09-14 and Borussia Dortmund on 2026-09-08 (Europa/continental congestion); rotation magnitude at T-24 unknown",
+      "Note: a search result page (foxsports.com) incidentally displayed bookmaker odds content; per market-blind contract these were not used in any way to derive or anchor the forecast"
+    ],
+    "contrary_case": "Villarreal are also winless (18th, 2 points), have lost four of their last six in all competitions conceding 2+ goals repeatedly, and are on a congested calendar (Betis 9/14 after Dortmund 9/8) — a fatigued, leaky away side facing a defensively organized Málaga that has drawn both home games 0-0/1-1 and beat Villarreal 1-0 in the last H2H meeting could plausibly hold for a home draw or even a narrow home win, making the away forecast far from safe.",
+    "summary": "Market-blind forecast: Villarreal favored on Elo gap (~133 pts) and clearly superior underlying xG/creative numbers (Mikautadze/Pépé/Moreno attack vs league-worst Málaga offense), but their winless streak, poor defensive record (2+ conceded in 4 of 5), and midweek congestion temper the edge. Málaga are defensively resilient at home but score too little (2 goals in 5) to be trusted for a win, compounded by defensive injuries. Probabilities: home 0.28 / draw 0.30 / away 0.42; medium confidence, no vetoes.",
+    "id": "daily-20260916T000325Z-m011",
+    "case_id": "daily-20260916T000325Z-m011",
+    "cutoff_at": "2026-09-16T00:07:38.653674+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-16T00:07:43.977080Z",
+    "case_hash": "sha256:f8d6ad001d0d26ce",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "edge-sized-v2:20260916T000325Z:4192793": {
+    "market_id": "4192793",
+    "researched_at": "2026-09-16T00:04:44.672757Z",
+    "forecast_probabilities": {
+      "home": "0.33",
+      "draw": "0.29",
+      "away": "0.38"
+    },
+    "confidence": "medium",
+    "evidence": [
+      {
+        "claim": "OFI Crete sit 3rd in the Greek Super League 2026-27 with 3W-0D-1L, 6:2 goal difference after 4 matches",
+        "source_url": "https://sportstats365.com/football/super-league-gr/2026-2027/teams/ofi-crete",
+        "source_name": "Sportstats365 - Super League 2026/2027 standings",
         "published_at": "2026-09-15T00:00:00Z",
         "supports": "home",
-        "reliability_note": "xG based on only 2 home/2 away matches; small sample"
+        "reliability_note": "aggregator standings; consistent with multiple sources (AiScore, FBref)"
       },
       {
-        "claim": "Getafe are 14th with 5 points (1W-2D-2L), winless away, having lost their three most recent away matches including 3-0 at Alaves and 1-0 at Osasuna",
-        "source_url": "https://www.sportskeeda.com/football/real-betis-vs-getafe-prediction-betting-tips-september-17th-2026",
-        "source_name": "Sportskeeda preview",
+        "claim": "OFI won the 2025-26 Greek Cup and qualified for the 2026-27 Europa League league phase via a 5-0 aggregate play-off win over CSKA Sofia (3-0 home, 2-0 away)",
+        "source_url": "https://en.wikipedia.org/wiki/OFI_Crete_F.C.",
+        "source_name": "Wikipedia - OFI Crete F.C.",
+        "published_at": "2026-09-10T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "encyclopedic; corroborated by VAVEL results listing"
+      },
+      {
+        "claim": "OFI's recent run: 3W 1D 1L in last 5 with 8 goals scored and 2 conceded, including home wins over Kifisia (2-0), Nestos Chrisoupolis (3-0, cup) and only a 1-2 loss at Aris",
+        "source_url": "https://www.vavel.com/en-us/data/ofi-creta/results",
+        "source_name": "VAVEL - OFI Creta results 2026-2027",
         "published_at": "2026-09-15T00:00:00Z",
         "supports": "home",
         "reliability_note": null
       },
       {
-        "claim": "Getafe drew 1-1 at home to Deportivo La Coruna on 13 Sep 2026, conceding a late Aubameyang equalizer after leading; only 36% possession suggests limited control even at home",
-        "source_url": "https://www.betshoot.com/football/19732690-Real-Betis-vs-Getafe-prediction",
-        "source_name": "Betshoot match stats",
+        "claim": "Hoffenheim finished 5th in the 2025-26 Bundesliga (61 pts) under Christian Ilzer, qualifying for the Europa League — a strong season by club standards",
+        "source_url": "https://sports.yahoo.com/articles/tsg-hoffenheim-2026-27-season-083000615.html",
+        "source_name": "Yahoo Sports / Bulinews - TSG Hoffenheim 2026/27 season preview",
+        "published_at": "2026-08-05T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "pre-season preview; league standing is historical fact"
+      },
+      {
+        "claim": "Hoffenheim's 2026-27 Bundesliga start is shaky defensively: 2-3 home loss to Borussia Dortmund (Sep 5), 3-2 loss at Köln (Aug 29), 2-1 home win vs Stuttgart (Sep 12) — 6 conceded in 3 matches",
+        "source_url": "https://www.espn.com/soccer/team/stats/_/id/7911/league/GER.1/view/performance",
+        "source_name": "ESPN - TSG Hoffenheim 2026-27 performance stats",
         "published_at": "2026-09-13T00:00:00Z",
         "supports": "home",
         "reliability_note": null
       },
       {
-        "claim": "Betis have won 3 of the last 6 meetings with Getafe, but Getafe won the most recent clash 2-0 in March 2026, showing Bordalas sides can beat Betis",
-        "source_url": "https://www.sportsmole.co.uk/football/betis/preview/betis-vs-getafe-prediction-team-news-lineups_605159.html",
-        "source_name": "Sports Mole preview",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "H2H small sample"
-      },
-      {
-        "claim": "Sports Mole predicts Betis 2-0, backing Pellegrini's in-form side at home",
-        "source_url": "https://www.sportsmole.co.uk/football/betis/preview/betis-vs-getafe-prediction-team-news-lineups_605159.html",
-        "source_name": "Sports Mole",
-        "published_at": "2026-09-15T00:00:00Z",
+        "claim": "Hoffenheim's pre-season included heavy defeats to stronger opposition (3-0 loss at Tottenham, 4-1 loss to Mönchengladbach), suggesting results degrade as opponent level rises",
+        "source_url": "https://sports.yahoo.com/articles/tsg-hoffenheim-2026-27-season-083000615.html",
+        "source_name": "Yahoo Sports / Bulinews - TSG Hoffenheim 2026/27 season preview",
+        "published_at": "2026-08-05T00:00:00Z",
         "supports": "home",
-        "reliability_note": "editorial prediction, not statistical model"
+        "reliability_note": "friendlies, lower weight"
       }
     ],
     "veto_reasons": [],
     "limitations": [
-      "feature_snapshot_status build_failed:fixture_unresolved — no internal PIT feature snapshot available; assessment based solely on external research",
-      "early-season sample (5 rounds) makes team strength estimates noisy",
-      "no structured PIT injury/lineup evidence; injury info from media previews only"
+      "feature_snapshot unavailable (build_failed:team_unresolved) — assessment based solely on external web research",
+      "no structured PIT injury/lineup evidence; official lineups not published at T-24",
+      "Greek Super League opponent quality differs materially from Bundesliga; cross-league comparison adds uncertainty"
     ],
-    "contrary_case": "Getafe under Bordalas are a classic low-block, physical, set-piece-oriented side that thrives in grinding out away draws or smash-and-grab wins against possession teams; they won the last H2H 2-0 in March 2026 and Betis's defensive record this season (6 conceded in 5) is not airtight. Betis also face fixture congestion with European commitments, and early-season form can regress; a tight, low-scoring draw or a Getafe goal from a set piece could flip the result.",
-    "summary": "Market-blind T-24 assessment for Real Betis vs Getafe (La Liga, 2026-09-17 17:00 UTC). Betis enter 3rd with 12 points (4W-0D-1L), perfect home record with zero goals conceded at home, and clear xG superiority (1.16 vs 0.58 away xG). Getafe are 14th with 5 points, winless away (0W-1D-2L, all recent away matches lost) and labored even in home draws. H2H slightly favors Betis (3 of last 6) though Getafe won the most recent meeting. Forecast: home 0.52 / draw 0.28 / away 0.20, medium confidence, no vetoes. Ranking (home > draw > away) is derived by the validator; this producer had no access to any market price.",
-    "id": "daily-20260916T000325Z-m003",
-    "case_id": "daily-20260916T000325Z-m003",
-    "cutoff_at": "2026-09-16T00:06:16.553976+00:00",
+    "contrary_case": "Hoffenheim remain a clear class edge: a Bundesliga 5th-place side with 61 points last season facing a mid-tier Greek club. Their only 2026-27 defeats came against top Bundesliga opposition (Dortmund, Köln away in a tight 3-2), and they beat Stuttgart 2-1 most recently. If Hoffenheim's attacking quality (top-4 Bundesliga pass volume) translates against OFI's defence, and their European experience tells, an away win is well within reach; OFI's hot start has come against modest domestic opposition and their only step up (Aris away) ended in defeat.",
+    "summary": "UEFA Europa League league phase, OFI (GRE) hosting TSG 1899 Hoffenheim (GER) in Heraklion. Market-blind assessment: OFI are in excellent early-season form (3rd in Greece, 3W1D1L last five, only 2 goals conceded, Greek Cup holders who eliminated CSKA Sofia 5-0 on aggregate) and enjoy home advantage plus a passionate Crete crowd. Hoffenheim carry the league-quality edge (Bundesliga 5th in 2025-26) but have started 2026-27 poorly at the back (6 conceded in 3 league games) and face a long away trip. Weighing league-class differential against form, home strength and defensive fragility, we forecast a modest away lean: home 0.33 / draw 0.29 / away 0.38, medium confidence, no vetoes.",
+    "id": "edge-sized-v2:20260916T000325Z:4192793",
+    "case_id": "edge-sized-v2:20260916T000325Z:4192793",
+    "cutoff_at": "2026-09-16T00:04:44.672757+00:00",
     "phase": "T24",
     "created_at": "2026-09-16T00:07:43.977080Z",
-    "case_hash": "sha256:e165b598a3efd0a8",
+    "case_hash": "sha256:61aa79ba76272673",
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260916T000325Z-m004": {
+  "edge-sized-v2:20260916T000325Z:4223138": {
+    "market_id": "4223138",
+    "researched_at": "2026-09-16T00:05:33.917577Z",
+    "forecast_probabilities": {
+      "home": "0.48",
+      "draw": "0.27",
+      "away": "0.25"
+    },
+    "confidence": "medium",
+    "evidence": [
+      {
+        "claim": "Crystal Palace's recent form is mixed: last five matches W2 L3 (L 0-2 Everton, L 1-4 Man City, W 3-2 Fulham, W 3-0 Middlesbrough, L 2-3 Ipswich at home), with only one win in their last five at Selhurst Park",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401915569/lech-poznan-crystal-palace",
+        "source_name": "ESPN",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": null,
+        "reliability_note": "publication date approximate; match results from ESPN fixture database"
+      },
+      {
+        "claim": "Palace enter as 2025-26 UEFA Conference League winners and are adjusting to life after Glasner under new head coach Pierre Sage; Daichi Kamada has contributed to four goals in Palace's last three games",
+        "source_url": "https://www.goal.com/en/news/crystal-palace-lech-poznan-europa-league-preview/bltab43a974c7b0b0a6",
+        "source_name": "Goal.com",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "publication date approximate (match preview window)"
+      },
+      {
+        "claim": "Jean-Philippe Mateta is out with a hamstring injury and Eddie Nketiah is doubtful, weakening Palace's striker options for this fixture",
+        "source_url": "https://www.scoresandstats.com/predictions/soccer/uefa-europa-league/crystal-palace-vs-lech-poznan-picks-predictions-and-odds",
+        "source_name": "ScoresAndStats",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "publication date approximate; injury reporting from media aggregation, not official club release"
+      },
+      {
+        "claim": "Lech Poznan qualified for the league phase emphatically (9-2 aggregate vs Thun in playoff, 6-0 aggregate vs Klaksvik in Q3) and show attacking quality with transition threats (Ishak, Palma, Walemark), though domestically volatile (recent 2-1 loss at Gornik Zabrze after wins over Rakow and Jagiellonia)",
+        "source_url": "https://www.scoresandstats.com/predictions/soccer/uefa-europa-league/crystal-palace-vs-lech-poznan-picks-predictions-and-odds",
+        "source_name": "ScoresAndStats",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "publication date approximate"
+      },
+      {
+        "claim": "Lech Poznan recent European qualification results confirm strong away-scoring ability (2-2 at Thun with 7-0 home leg, 5-0 away at Klaksvik)",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401915569/lech-poznan-crystal-palace",
+        "source_name": "ESPN",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "publication date approximate; results from ESPN fixture database"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "feature_snapshot_status build_failed:team_unresolved; no structured PIT feature snapshot available, assessment based on external research only",
+      "no structured lineups/injuries PIT evidence; injury status (e.g. Mateta) from media reports only, official team news unavailable at research time",
+      "head-to-head competitive sample between clubs is small; European league-phase motivation and rotation depth for both sides uncertain"
+    ],
+    "contrary_case": "Palace are without first-choice striker Mateta (hamstring) with Nketiah doubtful, have won just once in their last five at Selhurst Park including a 2-3 home loss to newly-promoted Ipswich, and are still adjusting under a new head coach; Lech Poznan dominated their Europa League qualifying ties (9-2 agg vs Thun, 6-0 agg vs Klaksvik) and carry enough transition threat via Isham/Palma/Walemark to punish Palace's high wing-backs, making an away win or draw in London a realistic outcome.",
+    "summary": "Crystal Palace host Lech Poznan in UEL league-phase matchday 1 as reigning Conference League winners, but enter with mixed form (W2 L3 last five, one win in last five at Selhurst Park) and key attacking absences (Mateta out, Nketiah doubtful) under new coach Pierre Sage. Lech Poznan qualified emphatically and are dangerous in transition, though their domestic form is volatile and the step up in opponent quality at Selhurst Park is significant. Balancing Palace's home advantage and squad quality against their poor recent home results and striker absences, this is a moderate home-lean with substantial draw/away risk: home 0.48, draw 0.27, away 0.25. Medium confidence.",
+    "id": "edge-sized-v2:20260916T000325Z:4223138",
+    "case_id": "edge-sized-v2:20260916T000325Z:4223138",
+    "cutoff_at": "2026-09-16T00:05:33.917577+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-16T00:07:43.977080Z",
+    "case_hash": "sha256:56f2c099854ebb51",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "edge-sized-v2:20260916T000325Z:4223178": {
+    "market_id": "4223178",
+    "researched_at": "2026-09-16T00:04:47.741006Z",
+    "forecast_probabilities": {
+      "home": "0.6",
+      "draw": "0.25",
+      "away": "0.15"
+    },
+    "confidence": "medium",
+    "evidence": [
+      {
+        "claim": "Juventus opened their Europa League league-phase campaign at home vs NEC on 17 September 2026 at Allianz Stadium.",
+        "source_url": "https://www.juventus.com/en/news/articles/bianconeri-s-europa-league-calendar-confirmed-29-08-26",
+        "source_name": "Juventus.com official",
+        "published_at": "2026-08-29T00:00:00Z",
+        "supports": null,
+        "reliability_note": null
+      },
+      {
+        "claim": "Juventus Serie A form is mixed: won opener vs Parma, drew 1-1 with AC Milan (6 Sep), then lost 3-2 away at Sassuolo (13 Sep).",
+        "source_url": "https://www.footballwebpages.co.uk/italian-serie-a/fixtures-results",
+        "source_name": "Football Web Pages - Serie A fixtures/results",
+        "published_at": "2026-09-13T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Juventus carry a significant injury list for the match: Yildiz, Thuram (out long-term), Locatelli, McKennie, Cabal, Boga listed out, and Lloyd Kelly suspended for 17 September; Cambiaso only returning to training.",
+        "source_url": "https://www.fotmob.com/matches/nec-nijmegen-vs-juventus/2s8kx4",
+        "source_name": "FotMob match page (missing players)",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "NEC Nijmegen recent Eredivisie form is poor: 3-0 loss at SC Cambuur (12 Sep), 2-2 home draw vs Excelsior (8 Sep), 1-3 home loss vs Feyenoord (5 Sep).",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/147/nec-nijmegen",
+        "source_name": "ESPN - NEC Nijmegen results",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "NEC qualified for the 2026-27 Europa League via transfer from Champions League qualifying after losing the play-off round to Bodø/Glimt (1-6 aggregate).",
+        "source_url": "https://en.wikipedia.org/wiki/NEC_Nijmegen",
+        "source_name": "Wikipedia - NEC Nijmegen",
+        "published_at": "2026-09-01T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "NEC have multiple players out for this match per the statistical preview (Crettaz, Hansen-Aarøen, Tahaui, Entius, Moslih, Fonville, Kaplan among others).",
+        "source_url": "https://www.whoscored.com/matches/2029639/preview/europe-europa-league-2026-2027-juventus-nec-nijmegen",
+        "source_name": "WhoScored statistical preview",
+        "published_at": "2026-09-14T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Feature snapshot unavailable (build_failed:team_unresolved); assessment based on external research only.",
+      "No structured lineups/injuries data available pre-deadline; injury picture assembled from preview pages which may lag official team news.",
+      "Eredivisie vs Serie A cross-league strength gap estimated from general league coefficients, not from a quantitative model."
+    ],
+    "contrary_case": "Juventus are in a defensive slump (5 goals conceded across the Milan draw and Sassuolo loss) and are missing Yildiz, Thuram, Locatelli, McKennie, Cabal, plus suspended Kelly, so a heavily rotated back line faces an NEC side that, despite poor recent results, plays progressive attacking football that has troubled bigger sides and reached European football by beating Olympiacos in CL qualifying. A disjointed Juventus rotation on a Thursday night is a classic Europa League trap spot; a draw (or even an NEC away win in a high-variance scenario) is plausible if Juventus treat the fixture with low priority.",
+    "summary": "Juventus host NEC Nijmegen in their Europa League league-phase opener as clear favorites on squad quality and home advantage at Allianz Stadium, against a NEC side in poor league form (3-0 loss at Cambuur, 2-2 vs Excelsior, 1-3 vs Feyenoord) and carrying their own long injury list. Juventus's own form is mixed (W, D, L in Serie A with 5 goals conceded in the last two) and they have a heavy injury/suspension burden, which trims the home edge below a typical elite-vs-midcase matchup. Net assessment: home 0.60 / draw 0.25 / away 0.15, medium confidence, no vetoes.",
+    "id": "edge-sized-v2:20260916T000325Z:4223178",
+    "case_id": "edge-sized-v2:20260916T000325Z:4223178",
+    "cutoff_at": "2026-09-16T00:04:47.741006+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-16T00:07:43.977080Z",
+    "case_hash": "sha256:c039eb1be63cc1b8",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260916T000325Z-m002-t24-e92d7bc1da32": {
+    "market_id": "4192785",
+    "researched_at": "2026-09-16T12:05:37.664799Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "RB Salzburg are 2nd in the Austrian Bundesliga with 4 wins and 1 draw in 5 matches (13 pts, +11 GD), unbeaten domestically, and have won 7 of their last 8 games across all competitions.",
+        "source_url": "https://www.freetips.com/football/uefa-europa-league/levski-sofia-vs-salzburg-tips-20260915-0029",
+        "source_name": "FreeTips (Vedran Ostojic)",
+        "published_at": "2026-09-15T18:26:00Z",
+        "supports": "away",
+        "reliability_note": "Aggregator/tipping site; form data corroborated by Transfermarkt and FotMob league table."
+      },
+      {
+        "claim": "RB Salzburg overall 2026-27 record is 12 matches, 9 wins, 3 draws, 0 losses, 33:8 goals; they qualified for the Europa League league phase via playoff wins over Pafos and Mjallby (clean sheets in both legs vs Mjallby).",
+        "source_url": "https://www.transfermarkt.us/red-bull-salzburg/spielplan/verein/409",
+        "source_name": "Transfermarkt - Red Bull Salzburg Schedule 26/27",
+        "published_at": "2026-09-16T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Transfermarkt schedule/records page, retrieved 2026-09-16; highly reliable for results data."
+      },
+      {
+        "claim": "Levski Sofia's Champions League qualifying campaign ended with a 4-0 aggregate defeat to AEK Athens (0-0 home, 0-4 away), dropping them into the Europa League; their last domestic outing was a 0-0 draw vs Botev Vratsa, showing a recent dip in form.",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401915584/rb-salzburg-levski-sofia",
+        "source_name": "ESPN - Levski Sofia vs. RB Salzburg match page",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "ESPN match records; consistent with Ratingbet preview."
+      },
+      {
+        "claim": "Levski are missing several players: Serafimov and Bouras injured, Kirilov, Sangare and Kamdem ineligible for the European squad.",
+        "source_url": "https://www.freetips.com/football/uefa-europa-league/levski-sofia-vs-salzburg-tips-20260915-0029",
+        "source_name": "FreeTips - team news & predicted lineups",
+        "published_at": "2026-09-15T18:26:00Z",
+        "supports": "away",
+        "reliability_note": "Predicted lineup from tipping site; squad-eligibility details plausible but not officially confirmed."
+      },
+      {
+        "claim": "Salzburg travel with defensive injuries: Fruchtl, Omoregie, Diabate, Diakite (and per other reports Chase and Moser) miss out, slightly weakening the away side.",
+        "source_url": "https://sports.yahoo.com/articles/preview-levski-sofia-vs-red-170500212.html",
+        "source_name": "Yahoo Sports - Preview | Levski Sofia vs Red Bull Salzburg",
+        "published_at": "2026-09-15T17:05:00Z",
+        "supports": "home",
+        "reliability_note": "Injury lists from preview aggregators (Yahoo/playmakerstats, FreeTips); moderate confidence."
+      },
+      {
+        "claim": "Levski are reigning Bulgarian champions (first title since 2009, ending Ludogorets' dominance) and won every domestic match this season before the Botev Vratsa draw; they beat Borac, Craiova and Kairat in UCL qualifying, showing real home resilience (unbeaten at home in qualifying).",
+        "source_url": "https://ratingbet.com/predictions/levski-vs-red-bull-prediction-expert-analysis-possible-lineups-september-17-2026",
+        "source_name": "Ratingbet.com - Levski vs Red Bull prediction",
+        "published_at": "2026-09-15T14:15:00Z",
+        "supports": "home",
+        "reliability_note": "Betting-preview site; factual background consistent with ESPN/other records."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "No access to decision-time market prices or bookmaker odds by contract (market-blind, issue #110); probabilities derived from form, qualification results, and injury news only.",
+      "Levski home form in Europe (0-0 vs AEK, wins vs Kairat) is a small sample; Bulgarian league strength is materially below Austrian Bundesliga, complicating cross-league form comparison.",
+      "Salzburg have significant defensive/fitness absences (Fruchtl, Omoregie, Diabate, Diakite, Chase, Moser) which could degrade their usual away control; severity uncertain.",
+      "feature_snapshot_status build_failed:team_unresolved — no model feature snapshot was available; this assessment is purely qualitative research."
+    ],
+    "contrary_case": "Levski are unbeaten at home this season, are reigning Bulgarian champions who dismantled Ludogorets' dynasty, and held AEK Athens (a clearly stronger side than Salzburg's current level) to 0-0 at home in UCL playoff. Salzburg's away record is markedly weaker than their home form (2 draws in 3 away Bundesliga matches) and they travel with at least four defensive absences including first-choice keeper Fruchtl. A packed Vasil Levski National Stadium in the club's first major European group-stage night since 2010-11 is a classic upset-script environment; a draw or narrow home result is entirely plausible.",
+    "summary": "UEFA Europa League league-phase opener at Vasil Levski National Stadium, Sofia. RB Salzburg arrive as clear on-pitch favorites: unbeaten all season (9W-3D in 12), 2nd in the Austrian Bundesliga, scoring freely (33:8), while Levski's recent form has dipped (0-0 vs Botev Vratsa, 0-4 aggregate loss to AEK in UCL playoff) and they are without several squad players for Europe. However, Salzburg's away form is softer (draws at Ried and in qualifying at Pafos), they carry multiple defensive injuries, and Levski's home resilience plus champion pedigree gives the hosts a credible draw/upset path. Market-blind assessment: home 0.22 / draw 0.26 / away 0.52, medium confidence, no vetoes.",
+    "id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32",
+    "case_id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32",
+    "cutoff_at": "2026-09-16T12:05:37.664799+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-16T12:06:22.200950Z",
+    "case_hash": "sha256:759c6da980baf9eb",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260916T000325Z-m004-t24-e92d7bc1da32": {
     "market_id": "4223147",
     "researched_at": "2026-09-16T00:06:47.333824Z",
     "ranking": [
@@ -145,313 +444,12 @@
     ],
     "contrary_case": "Marseille's underlying quality is far above their current table position: they were competitive in the 2-3 loss to Paris FC (Gouiri brace) and their squad depth exceeds Beşiktaş's on paper. Early-season small samples exaggerate form gaps; a first European away fixture often sees teams park a low block, and Beşiktaş's front-foot home approach concedes transition chances (0.99 xGA away, 0.73 at home is good but not impenetrable). If Marseille stabilize tactically, an away win or a grinding draw is entirely plausible, and the 2007/08 H2H showed these fixtures can go either way.",
     "summary": "T-24 market-blind assessment (issue #110 v2, regime B). Beşiktaş enter matchday 1 in strong form: 2nd in the Süper Lig (4W-1L), three straight wins with 11 goals scored, perfect home record (3-0-0), and 5 wins from 6 Europa League qualifiers, with Vlahović (4 goals in 5) leading the line. Marseille arrive in crisis: 12th in Ligue 1 with 1 win from 4, a three-match losing streak, and zero goals in away fixtures. Form, home advantage at Tüpraş Stadium, and attacking momentum point to a home lean (home 0.48), but Marseille's superior squad quality, small early-season samples, and cup-context volatility cap confidence at medium with a fairly flat draw/away split (0.27/0.25). No veto conditions identified; feature snapshot was unavailable (team_unresolved) so this rests on external evidence only.",
-    "id": "daily-20260916T000325Z-m004",
-    "case_id": "daily-20260916T000325Z-m004",
+    "id": "daily-20260916T000325Z-m004-t24-e92d7bc1da32",
+    "case_id": "daily-20260916T000325Z-m004-t24-e92d7bc1da32",
     "cutoff_at": "2026-09-16T00:06:47.333824+00:00",
     "phase": "T24",
-    "created_at": "2026-09-16T00:07:43.977080Z",
-    "case_hash": "sha256:c7d78e683c4dd1d0",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260916T000325Z-m005": {
-    "market_id": "4223165",
-    "researched_at": "2026-09-16T00:07:29.327681Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Celtic enter on a winning run in all competitions: 2-1 vs Falkirk (Aug 29), 3-0 vs Aberdeen (Sep 2), 2-1 at St Mirren (Sep 5), 1-0 at St Johnstone (Sep 9), with new striker Duran scoring repeatedly.",
-        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Celtic_F.C._season",
-        "source_name": "Wikipedia - 2026-27 Celtic F.C. season",
-        "published_at": "2026-09-09T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Match results as of 9 September 2026; encyclopedic aggregation of official results."
-      },
-      {
-        "claim": "Ferencvaros qualified for the Europa League league phase by eliminating Trabzonspor (4-0 home, 1-0 away) and Gornik Zabrze, and are in strong domestic form (3-0 at Gyori ETO, 2-1 at Puskas Academy, 2-2 draw with Ujpest, and a 7-0 win in their final match before facing Celtic).",
-        "source_url": "https://www.nytimes.com/athletic/football/game/celtic-vs-ferencv%C3%A1ros/qcwuo3UTfMANR2Gb",
-        "source_name": "The Athletic - Celtic vs Ferencvaros match page",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Recent-results feed aggregated from official competition data; publication date approximate."
-      },
-      {
-        "claim": "Ferencvaros won their final match before the Celtic fixture 7-0, and under previous boss Robbie Keane missed the Hungarian title for the first time in eight years last season, indicating a strong but no longer domestically dominant side.",
-        "source_url": "https://www.facebook.com/Thecelticwayoflife/posts/1480348160793695",
-        "source_name": "The Celtic Way of Life (fan media)",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Fan-run outlet quoting results; scoreline corroborated by FotMob form feed."
-      },
-      {
-        "claim": "Head-to-head at competitive level: Celtic 2 wins (2-0 home in 2021-22 Europa League group, 3-2 away in Budapest), Ferencvaros 1 win (2-1 at Celtic Park in the 2020-21 Champions League qualifier behind closed doors).",
-        "source_url": "https://www.uefa.com/uefaeuropaleague/match/2033231--ferencvaros-vs-celtic",
-        "source_name": "UEFA.com match history",
-        "published_at": "2021-10-19T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "H2H sample is small (3 matches) and several years old; limited predictive weight."
-      },
-      {
-        "claim": "Celtic have multiple unavailable players for the fixture: Alistair Johnston (injury), Jota (injury), Callum Osmand (injury), Alex Oxlade-Chamberlain (suspension); Ferencvaros report no unavailable players.",
-        "source_url": "https://www.fotmob.com/matches/ferencvaros-vs-celtic/2q1knv",
-        "source_name": "FotMob match page",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "Pre-match availability listing; subject to change before kickoff."
-      },
-      {
-        "claim": "Independent xG-style analysis projects Celtic as modest home favourites with expected goals around Celtic 1.55 - Ferencvaros 0.95 and most compatible scorelines 1-0 or 2-1.",
-        "source_url": "https://www.youtube.com/watch?v=Y_oPwbRkqJk",
-        "source_name": "Tactical Logic AI (YouTube preview, posted 2026-09-14)",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Small analytics channel; model methodology unaudited, used only as a directional cross-check."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot build_failed:team_unresolved — assessment based solely on external research, no internal feature pipeline.",
-      "Lineup information is pre-T-2; official lineups are not yet published, and Celtic may rotate with the Old Firm derby scheduled three days later.",
-      "Ferencvaros' 7-0 result came against weaker domestic opposition; strength-of-schedule adjustment is judgmental, not model-derived."
-    ],
-    "contrary_case": "Ferencvaros are arguably in the better competitive rhythm: they dismantled Trabzonspor 5-0 on aggregate to qualify, are unbeaten in domestic play, and arrive off a 7-0 win with a clean injury report, while Celtic are missing first-choice right-back Johnston, winger Jota and suspended Oxlade-Chamberlain, and face a Rangers derby three days later that creates rotation and focus risk. Ferencvaros have already won at Celtic Park in 2020, and their counter-attacking outlets (Joseph, Yusuf) are well suited to punishing a high defensive line in a European night game state.",
-    "summary": "Celtic are deserved home favourites at Celtic Park under Martin O'Neill: a four-match winning run including 3-0 over Aberdeen, a proven scorer in Duran, and a positive recent H2H (2 wins in 3). However, Ferencvaros are the strongest possible league-phase opponent tier: Europa League qualifiers won convincingly (5-0 agg vs Trabzonspor), unbeaten domestically with a 7-0 statement win, and Celtic carry notable absences plus derby-adjacent rotation risk. Forecast: home 0.46 / draw 0.27 / away 0.27, medium confidence, no vetoes — an away/draw upset path is credible enough that the home edge is moderate rather than commanding.",
-    "id": "daily-20260916T000325Z-m005",
-    "case_id": "daily-20260916T000325Z-m005",
-    "cutoff_at": "2026-09-16T00:07:29.327681+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-16T00:07:43.977080Z",
-    "case_hash": "sha256:bf9a95089d95eb79",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260916T000325Z-m006": {
-    "market_id": "4223138",
-    "researched_at": "2026-09-16T00:05:33.917577Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Crystal Palace's recent form is mixed: last five matches W2 L3 (L 0-2 Everton, L 1-4 Man City, W 3-2 Fulham, W 3-0 Middlesbrough, L 2-3 Ipswich at home), with only one win in their last five at Selhurst Park",
-        "source_url": "https://www.espn.com/soccer/match/_/gameId/401915569/lech-poznan-crystal-palace",
-        "source_name": "ESPN",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": null,
-        "reliability_note": "publication date approximate; match results from ESPN fixture database"
-      },
-      {
-        "claim": "Palace enter as 2025-26 UEFA Conference League winners and are adjusting to life after Glasner under new head coach Pierre Sage; Daichi Kamada has contributed to four goals in Palace's last three games",
-        "source_url": "https://www.goal.com/en/news/crystal-palace-lech-poznan-europa-league-preview/bltab43a974c7b0b0a6",
-        "source_name": "Goal.com",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "publication date approximate (match preview window)"
-      },
-      {
-        "claim": "Jean-Philippe Mateta is out with a hamstring injury and Eddie Nketiah is doubtful, weakening Palace's striker options for this fixture",
-        "source_url": "https://www.scoresandstats.com/predictions/soccer/uefa-europa-league/crystal-palace-vs-lech-poznan-picks-predictions-and-odds",
-        "source_name": "ScoresAndStats",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "publication date approximate; injury reporting from media aggregation, not official club release"
-      },
-      {
-        "claim": "Lech Poznan qualified for the league phase emphatically (9-2 aggregate vs Thun in playoff, 6-0 aggregate vs Klaksvik in Q3) and show attacking quality with transition threats (Ishak, Palma, Walemark), though domestically volatile (recent 2-1 loss at Gornik Zabrze after wins over Rakow and Jagiellonia)",
-        "source_url": "https://www.scoresandstats.com/predictions/soccer/uefa-europa-league/crystal-palace-vs-lech-poznan-picks-predictions-and-odds",
-        "source_name": "ScoresAndStats",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "publication date approximate"
-      },
-      {
-        "claim": "Lech Poznan recent European qualification results confirm strong away-scoring ability (2-2 at Thun with 7-0 home leg, 5-0 away at Klaksvik)",
-        "source_url": "https://www.espn.com/soccer/match/_/gameId/401915569/lech-poznan-crystal-palace",
-        "source_name": "ESPN",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "publication date approximate; results from ESPN fixture database"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "feature_snapshot_status build_failed:team_unresolved; no structured PIT feature snapshot available, assessment based on external research only",
-      "no structured lineups/injuries PIT evidence; injury status (e.g. Mateta) from media reports only, official team news unavailable at research time",
-      "head-to-head competitive sample between clubs is small; European league-phase motivation and rotation depth for both sides uncertain"
-    ],
-    "contrary_case": "Palace are without first-choice striker Mateta (hamstring) with Nketiah doubtful, have won just once in their last five at Selhurst Park including a 2-3 home loss to newly-promoted Ipswich, and are still adjusting under a new head coach; Lech Poznan dominated their Europa League qualifying ties (9-2 agg vs Thun, 6-0 agg vs Klaksvik) and carry enough transition threat via Isham/Palma/Walemark to punish Palace's high wing-backs, making an away win or draw in London a realistic outcome.",
-    "summary": "Crystal Palace host Lech Poznan in UEL league-phase matchday 1 as reigning Conference League winners, but enter with mixed form (W2 L3 last five, one win in last five at Selhurst Park) and key attacking absences (Mateta out, Nketiah doubtful) under new coach Pierre Sage. Lech Poznan qualified emphatically and are dangerous in transition, though their domestic form is volatile and the step up in opponent quality at Selhurst Park is significant. Balancing Palace's home advantage and squad quality against their poor recent home results and striker absences, this is a moderate home-lean with substantial draw/away risk: home 0.48, draw 0.27, away 0.25. Medium confidence.",
-    "id": "daily-20260916T000325Z-m006",
-    "case_id": "daily-20260916T000325Z-m006",
-    "cutoff_at": "2026-09-16T00:05:33.917577+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-16T00:07:43.977080Z",
-    "case_hash": "sha256:18b5b4e931e426e4",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260916T000325Z-m008": {
-    "market_id": "4223178",
-    "researched_at": "2026-09-16T00:04:47.741006Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Juventus opened their Europa League league-phase campaign at home vs NEC on 17 September 2026 at Allianz Stadium.",
-        "source_url": "https://www.juventus.com/en/news/articles/bianconeri-s-europa-league-calendar-confirmed-29-08-26",
-        "source_name": "Juventus.com official",
-        "published_at": "2026-08-29T00:00:00Z",
-        "supports": null,
-        "reliability_note": null
-      },
-      {
-        "claim": "Juventus Serie A form is mixed: won opener vs Parma, drew 1-1 with AC Milan (6 Sep), then lost 3-2 away at Sassuolo (13 Sep).",
-        "source_url": "https://www.footballwebpages.co.uk/italian-serie-a/fixtures-results",
-        "source_name": "Football Web Pages - Serie A fixtures/results",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "Juventus carry a significant injury list for the match: Yildiz, Thuram (out long-term), Locatelli, McKennie, Cabal, Boga listed out, and Lloyd Kelly suspended for 17 September; Cambiaso only returning to training.",
-        "source_url": "https://www.fotmob.com/matches/nec-nijmegen-vs-juventus/2s8kx4",
-        "source_name": "FotMob match page (missing players)",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "away",
-        "reliability_note": null
-      },
-      {
-        "claim": "NEC Nijmegen recent Eredivisie form is poor: 3-0 loss at SC Cambuur (12 Sep), 2-2 home draw vs Excelsior (8 Sep), 1-3 home loss vs Feyenoord (5 Sep).",
-        "source_url": "https://www.espn.com/soccer/team/results/_/id/147/nec-nijmegen",
-        "source_name": "ESPN - NEC Nijmegen results",
-        "published_at": "2026-09-12T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "NEC qualified for the 2026-27 Europa League via transfer from Champions League qualifying after losing the play-off round to Bodø/Glimt (1-6 aggregate).",
-        "source_url": "https://en.wikipedia.org/wiki/NEC_Nijmegen",
-        "source_name": "Wikipedia - NEC Nijmegen",
-        "published_at": "2026-09-01T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "NEC have multiple players out for this match per the statistical preview (Crettaz, Hansen-Aarøen, Tahaui, Entius, Moslih, Fonville, Kaplan among others).",
-        "source_url": "https://www.whoscored.com/matches/2029639/preview/europe-europa-league-2026-2027-juventus-nec-nijmegen",
-        "source_name": "WhoScored statistical preview",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot unavailable (build_failed:team_unresolved); assessment based on external research only.",
-      "No structured lineups/injuries data available pre-deadline; injury picture assembled from preview pages which may lag official team news.",
-      "Eredivisie vs Serie A cross-league strength gap estimated from general league coefficients, not from a quantitative model."
-    ],
-    "contrary_case": "Juventus are in a defensive slump (5 goals conceded across the Milan draw and Sassuolo loss) and are missing Yildiz, Thuram, Locatelli, McKennie, Cabal, plus suspended Kelly, so a heavily rotated back line faces an NEC side that, despite poor recent results, plays progressive attacking football that has troubled bigger sides and reached European football by beating Olympiacos in CL qualifying. A disjointed Juventus rotation on a Thursday night is a classic Europa League trap spot; a draw (or even an NEC away win in a high-variance scenario) is plausible if Juventus treat the fixture with low priority.",
-    "summary": "Juventus host NEC Nijmegen in their Europa League league-phase opener as clear favorites on squad quality and home advantage at Allianz Stadium, against a NEC side in poor league form (3-0 loss at Cambuur, 2-2 vs Excelsior, 1-3 vs Feyenoord) and carrying their own long injury list. Juventus's own form is mixed (W, D, L in Serie A with 5 goals conceded in the last two) and they have a heavy injury/suspension burden, which trims the home edge below a typical elite-vs-midcase matchup. Net assessment: home 0.60 / draw 0.25 / away 0.15, medium confidence, no vetoes.",
-    "id": "daily-20260916T000325Z-m008",
-    "case_id": "daily-20260916T000325Z-m008",
-    "cutoff_at": "2026-09-16T00:04:47.741006+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-16T00:07:43.977080Z",
-    "case_hash": "sha256:19b7ba0a5d4ffa0d",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260916T000325Z-m009": {
-    "market_id": "4223191",
-    "researched_at": "2026-09-16T00:05:48.798766Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Lillestrøm SK sit 5th in the Norwegian Eliteserien with 9W-2D-8L (GD 0) after 19-20 rounds and come off a 2-0 home win over Vålerenga (Sep 12), plus a 2-1 away win at Brann in their recent five (3 wins in last 5 across competitions)",
-        "source_url": "https://www.fotmob.com/teams/8476/overview/lillestrom",
-        "source_name": "FotMob / Transfermarkt",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "Lillestrøm qualified for the Europa League league phase via the qualifying route, eliminating Egnatia (0-0 away, 2-1 home), giving them current-season European match practice that Torreense lack",
-        "source_url": "https://www.fotmob.com/teams/8476/overview/lillestrom",
-        "source_name": "FotMob",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "SCU Torreense are a Portuguese second-division side (13th in Liga Portugal 2 early season) who reached the UEL only by winning the 2026 Taça de Portugal final 2-1 vs Sporting, and lost their promotion play-off to Casa Pia; they recently lost 0-3 at home to FC Vizela (Aug 29)",
-        "source_url": "https://en.wikipedia.org/wiki/S.C.U._Torreense",
-        "source_name": "Wikipedia / Liga Portugal",
-        "published_at": "2026-06-24T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "Torreense recent form is draw-heavy and low-output: 1W-3D-1L over their last five with power rating 41.7 vs Lillestrøm's 68.9, and their away-only last-5 record is 1W-2D-2L (5:5 goals)",
-        "source_url": "https://www.soccervital.com/lillestrom-vs-torreense-soccer-prediction-jggag8j25.html",
-        "source_name": "SoccerVital",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      },
-      {
-        "claim": "Lillestrøm's home form is a genuine weakness: three draws in their last six matches overall and four defeats in their most recent six home games, which keeps the draw/away tails alive; a statistical model (Forebet) actually projects a draw-leaning distribution 32/38/30 with a 2-2 correct-score mode",
-        "source_url": "https://www.forebet.com/en/football/matches/lillestrom-sk-uni%C3%A3o-torreense-2550347",
-        "source_name": "Forebet",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": null
-      },
-      {
-        "claim": "Torreense's historic cup run demonstrates genuine giant-killing capacity (beat Sporting CP in the final), and tactical previews describe a compact 4-3-3 deep block capable of frustrating hosts and threatening on counters",
-        "source_url": "https://www.scoresandstats.com/predictions/soccer/uefa-europa-league/lillestrom-vs-torreense-picks-predictions-and-odds",
-        "source_name": "ScoresAndStats match research",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "away",
-        "reliability_note": null
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot build_failed:team_unresolved (Norwegian/Portuguese second-tier clubs not in fixture warehouse); assessment relies on external research only",
-      "No structured head-to-head data available (first-ever competitive meeting between the clubs)",
-      "No access to injury/lineup PIT evidence; probable lineups unverified",
-      "Torreense European group-stage debut introduces high uncertainty (no recent continental baseline)"
-    ],
-    "contrary_case": "Lillestrøm are a poor home side this season (4 defeats in their last 6 at Åråsen, league GD of exactly 0) and one statistical model even favours the draw (32/38/30). Torreense have already proven they can beat elite opposition away from expectations — they won the Taça de Portugal final against Sporting CP — and their deep, compact 4-3-3 with counter-attacking threat is exactly the profile that frustrates a shaky home defence on a continent-stage debut night; a draw or an away smash-and-grab is fully plausible.",
-    "summary": "UEL league-phase opener at Åråsen. Lillestrøm (Eliteserien 5th, active European qualifying mileage, 3 wins in last 5 including a 2-0 home win last weekend) host Torreense, a Portuguese second-division cup-winner making its group-stage debut with mixed 1W-3D-1L form, a recent 0-3 home loss to Vizela, and a much lower statistical power rating. Base rates for a mid-table top-flight host vs a second-division debutant suggest home advantage, but Lillestrøm's poor home record (4 losses in last 6 at Åråsen) and Torreense's proven cup pedigree temper the edge, producing a home-lean distribution with a fat draw/away tail: home 0.44 / draw 0.30 / away 0.26, medium confidence, no vetoes. Forecast derived only from form/qualitative/statistical-model evidence; no market prices were accessed.",
-    "id": "daily-20260916T000325Z-m009",
-    "case_id": "daily-20260916T000325Z-m009",
-    "cutoff_at": "2026-09-16T00:05:48.798766+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-16T00:07:43.977080Z",
-    "case_hash": "sha256:554493ad3afe0dcc",
+    "created_at": "2026-09-16T12:06:22.200950Z",
+    "case_hash": "sha256:602aa69f9b69d7bf",
     "template_version": "1",
     "status": "PENDING"
   }

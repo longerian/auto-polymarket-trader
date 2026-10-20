@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m004-t24-e92d7bc1da32",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The home-lean thesis rests on converging, independently sourced evidence: Beşiktaş domestic form (evidence-0, FootyStats cross-checked against ESPN) and perfect home record with xG figures (evidence-1, results verified via ESPN fixture list) corroborate each other; Marseille's crisis indicators (evidence-3 Wikipedia table with Soccerway/Ligue 1 provenance; evidence-4 WhoScored statistical preview) are consistent across two independent sources. Reasoning adequacy is good: the assessment explicitly enumerates limitations (missing feature snapshot, no PIT injury/lineup data, matchday-1 unobserved EL form, sparse old H2H), includes a genuine contrary case (evidence-5, squad-quality and cup-context divergence), and calibrates confidence to medium with a fairly flat draw/away split rather than over-extrapolating form. No veto conditions; no market pricing was improperly used (market-blind regime respected; evidence-2's VegasOdds preview was used only for the Vlahović scoring fact, not odds). Minor deductions: evidence-2 is a low-authority betting preview used uncritically for the player-form claim, and the small early-season sample size (4 league games, 0 EL games) limits the strength of the form gap — but the packet itself acknowledges both concerns, so they reduce confidence rather than warrant WATCH. Material evidence: the four form/crisis items above are sufficient and mutually corroborating.",
+  "packet_digest": "sha256:bdb5554b7b89ea8abfb0f79826af370b969a65237890032e344638ab9893f7fd",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b91df666-9ed8-4d1b-87ba-30a37892ea77",
+    "run_id": "b91df666-9ed8-4d1b-87ba-30a37892ea77",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "case_id": "daily-20260916T000325Z-m004-t24-e92d7bc1da32",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-3",
+          "evidence-4"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.8,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-3",
+          "evidence-4"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m004-t24-e92d7bc1da32",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The assessment meets the contract. Evidence quality is good: the two core claims (Beşiktaş domestic/home form and Marseille's poor away/league form) are corroborated across independent sources — FootyStats cross-checked against ESPN fixture lists (evidence-0, evidence-1), and Wikipedia tables sourced from Soccerway/Ligue 1 official plus a WhoScored statistical preview (evidence-3, evidence-4). Supporting items (evidence-1, evidence-2) add attacking-detail context but rely partly on preview narrative (VegasOdds), correctly flagged as such and given appropriate weight. Market-blind compliance holds: the summary explicitly states no market pricing was used and the reasoning rests on external evidence only. Reasoning adequacy is solid: the home lean is supported by converging form, home record, and attacking momentum, while confidence is appropriately capped at medium with a flat draw/away split, justified by the contrary case (squad-quality gap, small early-season samples, cup-context volatility, sparse old H2H). Limitations are honestly stated, including the feature-snapshot failure (team_unresolved) and lack of injury/lineup data at T-24 — material gaps that justify medium rather than high confidence but do not undermine the directional conclusion. No veto conditions, no fabricated evidence, ranking is internally consistent with the evidence set. Deduction of 0.2 confidence reflects the preview-narrative dependence of the Vlahović claim and the unavailability of structured team-level data.",
+  "packet_digest": "sha256:bdb5554b7b89ea8abfb0f79826af370b969a65237890032e344638ab9893f7fd",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0cbd9e3a-7e6b-4f7f-b7cc-cd487d61e64b",
+    "run_id": "0cbd9e3a-7e6b-4f7f-b7cc-cd487d61e64b",
+    "model": "glm-5.2"
+  }
+}

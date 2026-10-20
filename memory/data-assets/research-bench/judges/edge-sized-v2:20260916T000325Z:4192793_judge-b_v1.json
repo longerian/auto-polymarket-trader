@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260916T000325Z:4192793",
+  "judge_id": "judge-b",
+  "label": "Clear",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. OFI's form and standing claims (evidence-0, evidence-3) are corroborated across multiple aggregators (AiScore, FBref, VAVEL), and the Greek Cup/qualification history (evidence-1) is encyclopedic and corroborated. Hoffenheim's league-class edge (evidence-3 of the away case, i.e., evidence-3 in table = actually evidence-3 supports home; the class edge is evidence-3's sibling: evidence-3 covers OFI run) — correction: the league-class claim is evidence-3 of the packet's table numbering [4] (evidence-3), which is a historical fact from a credible preview, and the defensive fragility (evidence-4, ESPN) is a primary stats source. Reasoning adequately weighs both sides: it acknowledges Hoffenheim's class edge in a contrary_case, justifies a modest 0.38 away lean from form/home/defensive factors rather than overclaiming, sets medium confidence, and lists honest limitations (no injury/lineup data, cross-league uncertainty, feature_snapshot unavailable). Pre-season friendly evidence (evidence-5) is appropriately down-weighted by the researcher. No schema violations, market_id binding is consistent, no hindsight leakage detected. Minor deductions: reliance on a single pre-season preview for Hoffenheim context, and no structured PIT lineup evidence, which the assessment itself flags. No grounds for WATCH or VETO.",
+  "packet_digest": "sha256:2abfdd62fcf458b611227247f28a9d8cabb9b8d6ef70a48f894e6a919bd18f0c",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:fd579132-fd5e-4344-8cfb-268694256b3a",
+    "run_id": "fd579132-fd5e-4344-8cfb-268694256b3a",
+    "model": "glm-5.2"
+  }
+}

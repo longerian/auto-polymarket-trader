@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260916T000325Z:4192793",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:2abfdd62fcf458b611227247f28a9d8cabb9b8d6ef70a48f894e6a919bd18f0c",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is adequate for a medium-confidence, modestly-sized forecast. Evidence quality: standings (evidence-0) come from an aggregator but are noted as consistent with AiScore and FBref; the cup/Europa League qualification claim (evidence-1) is encyclopedic and corroborated; recent-form data for both sides (evidence-2, evidence-4) come from reputable results/stats outlets (VAVEL, ESPN) published within days of the cutoff. Hoffenheim's league-class edge is a historical fact (evidence-3), correctly cited as such despite the source being a pre-season preview. Reasoning adequately weighs both directions: it credits OFI's form, home advantage and Greek Cup pedigree while acknowledging Hoffenheim's Bundesliga 5th-place class edge, and it includes a genuine contrary_case rather than one-sided narrative. The forecast (0.33/0.29/0.38) is a modest away lean, well-hedged rather than overconfident, consistent with medium confidence. Limitations are honestly disclosed: no injury/lineup PIT data at T-24 and cross-league comparison uncertainty — these reduce confidence but do not invalidate the approach for a low-conviction lean. Weaknesses: evidence-5 (friendlies, explicitly lower weight) is thin support and should not be material; no head-to-head or European-away-travel fatigue quantification; the summary's 'top-4 Bundesliga pass volume' claim in the contrary case is unverified by any evidence item. None of these rise to WATCH-level concern given the small sizing implied by a medium-confidence, near-even probability distribution. No vetoes were claimed and none are warranted on the evidence presented.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e01b2456-fe31-4432-ba42-9c730a845f46",
+    "run_id": "e01b2456-fe31-4432-ba42-9c730a845f46",
+    "model": "glm-5.2"
+  }
+}

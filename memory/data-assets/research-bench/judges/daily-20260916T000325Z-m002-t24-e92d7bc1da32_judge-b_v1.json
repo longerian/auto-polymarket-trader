@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1",
+    "evidence-2",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The assessment presents a coherent, well-sourced case for the 'away' ranking with medium confidence. Core factual claims rest on highly reliable primary-record sources: Transfermarkt for Salzburg's 12-match unbeaten record and qualification path (evidence-1) and ESPN for Levski's 0-4 aggregate defeat to AEK and domestic dip (evidence-2), which are appropriate anchors for a form-based probability estimate. Counter-evidence is genuinely incorporated rather than ignored: Salzburg's defensive absences (evidence-4) and Levski's champion pedigree and home resilience (evidence-5) are weighted into the 0.22/0.26/0.52 split, and an explicit contrary_case articulates the upset path. Weaker items (evidence-0, evidence-3 from tipping-site aggregators) are corroborated by the stronger sources per reliability notes, so they are not material pillars. Limitations are candidly disclosed, including market-blindness, small-sample home form, injury severity uncertainty, and the missing feature snapshot (build_failed) — the fallback to qualitative reasoning is honest and does not overstate precision. No vetoes, no schema inconsistencies, market_id binding intact, no hindsight contamination indicators. The 0.52 away probability is defensible given the strength gap but properly tempered by away-form and injury caveats. Deductions: reliance on betting-preview sites for the home-side case and the absent quantitative feature snapshot keep this short of exemplary, hence WATCH-level concerns noted but overall CLEAR.",
+  "packet_digest": "sha256:83a97265d93454f3ac08733085148540b8af52173f07c0893f500b56a3827088",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:fb356f22-bb6f-40e9-8441-99b62e9440bf",
+    "run_id": "fb356f22-bb6f-40e9-8441-99b62e9440bf",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "edge-sized-v2:20260916T000325Z:4223178",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:9491ad292be1007ac2329e494481cf0a5b7b2d1709bff48a57e0e4d9238d5528",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "Evidence base is well-sourced and internally consistent. The market-defining fact (Juventus home vs NEC, 17 Sep 2026, Allianz Stadium) comes from the club's official site (evidence-0), the most reliable source available. Form and injury claims are drawn from reputable aggregators (Football Web Pages, ESPN, FotMob, WhoScored) with publication dates all before the cutoff. Reasoning is balanced: it correctly weighs both sides' poor form and heavy injury lists, trims the home edge below a typical elite-vs-mid mismatch, includes an explicit contrary_case (Europa League rotation trap, disjointed back line), and discloses limitations honestly (missing feature snapshot, no structured lineup data, cross-league gap only qualitatively estimated). Material evidence: evidence-2 (Juventus injury/suspension burden, the main factor trimming the home edge), evidence-3 (NEC's poor recent form), evidence-4 (NEC's European pedigree context). No evidence contradicts the market premise or the assigned direction; no fabrication or hindsight indicators detected. Medium confidence is appropriately calibrated given the acknowledged data gaps. No veto grounds exist.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:617bc834-3b86-4478-9e68-dfc45b9f1680",
+    "run_id": "617bc834-3b86-4478-9e68-dfc45b9f1680",
+    "model": "glm-5.2"
+  }
+}

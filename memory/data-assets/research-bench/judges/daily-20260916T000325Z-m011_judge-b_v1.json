@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m011",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:40a38c4db606535bc4268724a4bc865fb033e8a0c3272b7552e1b0af892ad9dc",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-5"
+  ],
+  "rationale": "The forecast is well-constructed and internally coherent. Strengths: (1) evidence-0 provides a quantitative Elo gap (~133 pts) from a computed feature snapshot, an internally consistent primary signal for the away favorite; (2) evidence-1 (ESPN team stats) corroborates with season xG differentials, giving independent triangulation rather than single-source reasoning; (3) the packet does not overclaim — it explicitly tempers the away edge with evidence-3 (Villarreal winless, 2+ conceded in 4 of 5, fixture congestion after Dortmund 9/8 and Betis 9/14), which is reflected in the modest away probability (0.42) rather than a confident favorite; (4) evidence-5 (The Athletic injury report) is a high-reliability source supporting the away lean via Málaga's defensive absences; (5) a genuine contrary_case is articulated and honestly priced in (draw 0.30). Weaknesses are minor: the limitations section honestly flags the unstructured injury sourcing, the structural lineup blind spot at T-24, and an incidental bookmaker-odds exposure that was correctly quarantined per the market-blind contract; the xG figures in evidence-1 are given as ranges (+0.2 to +0.7) without per-source breakdown, and H2H evidence-4 is a small sample (6 meetings) that only weakly supports home. None of these rise to WATCH-level concern: sources are diverse (snapshot, ESPN, OneFootball, Forebet, The Athletic), published before cutoff, claims are internally consistent, and the probability assignment (0.28/0.30/0.42, medium confidence) is proportionate to the mixed evidence. No vetoes, no schema violations, market_id binding present, hindsight contamination not apparent.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:768831fc-ff61-47d7-b5dd-76de3fc1009f",
+    "run_id": "768831fc-ff61-47d7-b5dd-76de3fc1009f",
+    "model": "glm-5.2"
+  }
+}

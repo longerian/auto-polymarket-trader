@@ -1,0 +1,19 @@
+{
+  "case_id": "edge-sized-v2:20260916T000325Z:4223138",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:8ca3bb4479ed6ed0acc2cf235832f083ec7f219bf8ffcd27ef29a994b6f242bc",
+  "label": "CLEAR",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The assessment is internally coherent and well-hedged. Evidence quality is acceptable: recent form and Lech's qualifying results (evidence-0, evidence-4) come from ESPN's fixture database, a reliable primary-adjacent source for match results; the Goal.com preview (evidence-1) is standard editorial context. The weakest link is evidence-2 (Mateta out / Nketiah doubtful) from ScoresAndStats, a media aggregator with no official club confirmation — but the packet itself flags this in reliability_note and limitations, and the conclusion appropriately hedges with a draw/away mass of 0.52 rather than a strong home call. The 0.48/0.27/0.25 distribution is consistent with the cited evidence (Palace home advantage and squad quality vs. poor home form, striker absences, dangerous Lech transitions) and does not overstate the edge. The contrary_case and limitations sections are substantive and honestly disclose the missing PIT feature snapshot and lineup data. While the evidence base is thinner than ideal (approximate publication dates, two items from a single aggregator URL), the conclusion drawn is a moderate, well-supported lean rather than an aggressive claim, and the stated medium confidence is calibrated. No red flags warranting WATCH or VETO; the caveats are disclosed rather than hidden. Rationale for materiality: evidence-0 (home form weakness) and evidence-2 (striker absences) directly justify the below-typical home probability, and evidence-3 (Lech's emphatic qualification and transition threat) justifies the elevated away probability.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:15f6e3a2-c46f-48a7-b0bd-fa46f3076f72",
+    "run_id": "15f6e3a2-c46f-48a7-b0bd-fa46f3076f72",
+    "model": "glm-5.2"
+  }
+}

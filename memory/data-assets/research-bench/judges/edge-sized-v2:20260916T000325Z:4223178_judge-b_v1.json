@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260916T000325Z:4223178",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:9491ad292be1007ac2329e494481cf0a5b7b2d1709bff48a57e0e4d9238d5528",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-5"
+  ],
+  "rationale": "The assessment is well-grounded and internally consistent. Evidence covers all key decision inputs: fixture/venue confirmation from the club's official site (evidence-0), both teams' recent form from reputable results aggregators (evidence-1, evidence-3), and injury/absence pictures from FotMob and WhoScored previews (evidence-2, evidence-5). Claims are mutually consistent and the summary's probability tilt (home 0.60/draw 0.25/away 0.15) is a reasonable synthesis of squad-quality gap plus home advantage, appropriately trimmed by Juventus's injury burden and defensive slump. Strengths: a genuine contrary_case articulating the trap-spot scenario, explicit limitations (no feature snapshot, no structured lineup data, cross-league gap estimated qualitatively), and medium confidence that matches the evidence depth. Weaknesses are minor and disclosed: injury data from preview pages may lag official team news, and evidence-4 (NEC's European qualification route, Wikipedia) is contextual but non-material. No overclaiming, no veto triggers, no unsupported leaps; the reasoning adequately supports the stated probabilities. Verdict: CLEAR, with the caveat that confidence should not be elevated above medium given the missing structured lineup/injury data.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:2e2418ab-3598-456e-88dd-f5c41b8e69e0",
+    "run_id": "2e2418ab-3598-456e-88dd-f5c41b8e69e0",
+    "model": "glm-5.2"
+  }
+}

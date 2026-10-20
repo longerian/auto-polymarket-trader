@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260916T000325Z:4223138",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8ca3bb4479ed6ed0acc2cf235832f083ec7f219bf8ffcd27ef29a994b6f242bc",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research presents a coherent, balanced case with multiple independently-directional items: home weakness (evidence-0, ESPN fixture data), striker absences (evidence-2), and Lech Poznan's emphatic qualification and away-scoring record (evidence-3, evidence-4). The final probability distribution (home 0.48, draw 0.27, away 0.25) is consistent with the assembled evidence and appropriately reflects both Palace's home/squad advantage and their poor home form plus absences. However, several weaknesses prevent a Clear rating: (1) all publication dates are approximate, weakening temporal anchoring; (2) the injury evidence (Mateta out, Nketiah doubtful) comes from media aggregation rather than official team news, yet it materially drives the away/draw tilt; (3) the structured PIT feature snapshot failed to build (team_unresolved), so the assessment rests entirely on external narrative sources; (4) Lech's qualifying results came against materially weaker opposition (Thun, Klaksvik), limiting transferability to a Premier League side at home. No veto triggers: sources are mainstream and plausible, claims are internally consistent, contrary evidence is acknowledged, and confidence is honestly stated as medium. This is a reasonable but not fully rigorous assessment — Watch is appropriate.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1c462e6f-9b8f-4e9a-84a7-dc1cea563643",
+    "run_id": "1c462e6f-9b8f-4e9a-84a7-dc1cea563643",
+    "model": "glm-5.2"
+  }
+}
