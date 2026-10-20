@@ -5993,5 +5993,74 @@
     "human_adjudication": "CLEAR",
     "human_adjudicated_at": "2026-10-20T00:26:27.125210+00:00",
     "adjudication_note": "双判一致 CLEAR 但置信度<0.80，程序性复核；沿用先例（评研究质量非赛果）裁 CLEAR;Discord #evolve 2026-10-20 08:25 用户裁定"
+  },
+  "daily-20260915T000150Z-m006-t2-adcb6b4195e8_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:d5897a1db715462b",
+    "template_version": "1",
+    "completed_at": "2026-10-20T14:15:49.736302+00:00"
+  },
+  "daily-20260915T000150Z-m005-t2-d181a647cc19_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:d37af7485511b082",
+    "template_version": "1",
+    "completed_at": "2026-10-20T14:15:49.742723+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-20T14:45:43.732917+00:00",
+    "adjudication_note": "双判一致 CLEAR 但置信度<0.80，程序性复核；沿用先例（评研究质量非赛果）裁 CLEAR;Discord #evolve 2026-10-20 22:45 用户裁定"
+  },
+  "daily-20260915T000150Z-m010-t2-f111f8fdf4f5_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:710ed80c5284d161",
+    "template_version": "1",
+    "completed_at": "2026-10-20T14:15:49.748036+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-20T14:45:43.784575+00:00",
+    "adjudication_note": "judge分歧案：模型与市场隐含约10个百分点张力已如实披露、结论克制倾向no_trade体现价值边际意识，按评研究质量口径裁 CLEAR;Discord #evolve 2026-10-20 22:45 用户裁定"
+  },
+  "daily-20260915T000150Z-m012-t2-805d5c6db294_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:baa7b77fa11dc25a",
+    "template_version": "1",
+    "completed_at": "2026-10-20T14:15:49.753607+00:00"
+  },
+  "daily-20260915T000150Z-m011-t2-af059efbeb70_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:fdeb15499ec043da",
+    "template_version": "1",
+    "completed_at": "2026-10-20T14:15:49.758885+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-20T14:45:43.834636+00:00",
+    "adjudication_note": "双判一致 CLEAR 但置信度<0.80，程序性复核；沿用先例（评研究质量非赛果）裁 CLEAR;Discord #evolve 2026-10-20 22:45 用户裁定"
+  },
+  "daily-20260915T000150Z-m013-t2-11daa1496fc5_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:da69383e6e51e3e0",
+    "template_version": "1",
+    "completed_at": "2026-10-20T14:15:49.764116+00:00"
   }
 }
