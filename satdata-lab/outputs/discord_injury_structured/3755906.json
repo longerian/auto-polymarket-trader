@@ -1,0 +1,74 @@
+{
+ "market_id": "3755906",
+ "match": "Toulouse FC vs Lille OSC",
+ "kickoff": "2026-09-03T18:45:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Toulouse FC",
+   "player": "Methalie",
+   "type": "suspension",
+   "detail": "停赛缺阵",
+   "quote": "- Toulouse 缺阵：Methalie 停赛、Francis 伤（腘绳肌）、Dönnum 不确定（个人原因）；Lille 近乎全主力（仅 Igamane 伤缺，Nianzou 不确定）",
+   "message_id": "1545113030185058344",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Toulouse FC",
+   "player": "Francis",
+   "type": "injury",
+   "detail": "腘绳肌伤缺阵",
+   "quote": "- Toulouse 缺阵：Methalie 停赛、Francis 伤（腘绳肌）、Dönnum 不确定（个人原因）；Lille 近乎全主力（仅 Igamane 伤缺，Nianzou 不确定）",
+   "message_id": "1545113030185058344",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Toulouse FC",
+   "player": "Dønnum",
+   "type": "doubt",
+   "detail": "不确定（个人原因）",
+   "quote": "- Toulouse 缺阵：Methalie 停赛、Francis 伤（腘绳肌）、Dönnum 不确定（个人原因）；Lille 近乎全主力（仅 Igamane 伤缺，Nianzou 不确定）",
+   "message_id": "1545113030185058344",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Lille OSC",
+   "player": "Igamane",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- Toulouse 缺阵：Methalie 停赛、Francis 伤（腘绳肌）、Dönnum 不确定（个人原因）；Lille 近乎全主力（仅 Igamane 伤缺，Nianzou 不确定）",
+   "message_id": "1545113030185058344",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Lille OSC",
+   "player": "Nianzou",
+   "type": "doubt",
+   "detail": "不确定",
+   "quote": "- Toulouse 缺阵：Methalie 停赛、Francis 伤（腘绳肌）、Dönnum 不确定（个人原因）；Lille 近乎全主力（仅 Igamane 伤缺，Nianzou 不确定）",
+   "message_id": "1545113030185058344",
+   "pit_class": "t2"
+  },
+  {
+   "side": "unknown",
+   "team_name": "",
+   "player": "André",
+   "type": "suspension",
+   "detail": "停赛，信息源冲突",
+   "quote": "- T-2 研究已完成并写入 research/m001.json：排序 away > draw > home，中等置信，与市场一致（Lille 客胜 ~44-46%，H2H 四连胜含上赛季客场 4-0；Toulouse 缺 Francis、Dønnum 存疑；André 停赛信息源冲突已记 limitations；欧战夹击降速信号已复核无证据）",
+   "message_id": "1545113653609767052",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 1,
+  "home_doubt": 1,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

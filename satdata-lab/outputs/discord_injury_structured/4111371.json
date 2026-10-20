@@ -1,0 +1,134 @@
+{
+ "market_id": "4111371",
+ "match": "Deportivo Alavés vs Valencia CF",
+ "kickoff": "2026-09-15T18:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Deportivo Alavés",
+   "player": "Garcés",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Deportivo Alavés",
+   "player": "M. Rodríguez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Deportivo Alavés",
+   "player": "Mañas",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Tárrega",
+   "type": "injury",
+   "detail": "7人伤缺之一",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Diakhaby",
+   "type": "injury",
+   "detail": "7人伤缺之一",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Copete",
+   "type": "injury",
+   "detail": "7人伤缺之一",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Foulquier",
+   "type": "injury",
+   "detail": "7人伤缺之一",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Sadiq",
+   "type": "injury",
+   "detail": "7人伤缺之一",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Diego López",
+   "type": "injury",
+   "detail": "7人伤缺之一",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Canós",
+   "type": "injury",
+   "detail": "7人伤缺之一",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Guido",
+   "type": "doubt",
+   "detail": "仓促复出存疑",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Rioja",
+   "type": "doubt",
+   "detail": "仓促复出存疑",
+   "quote": "- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整",
+   "message_id": "1549450270734291005",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 7,
+  "home_doubt": 0,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

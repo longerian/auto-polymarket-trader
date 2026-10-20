@@ -1,0 +1,84 @@
+{
+ "market_id": "3789626",
+ "match": "FC Internazionale Milano vs SSC Napoli",
+ "kickoff": "2026-09-05T16:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "FC Internazionale Milano",
+   "player": "Spence",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **伤停刷新**：Napoli 减员严重 — McTominay 因心律不齐接受心脏手术缺战数周（Football Italia/开赛日），Buongiorno、Marianucci、Mazzocchi 伤缺，Badiashile 未就绪；Inter 方面 Spence 伤缺、Thuram 未达 100%，其余齐整",
+   "message_id": "1545800017875312752",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Internazionale Milano",
+   "player": "Thuram",
+   "type": "doubt",
+   "detail": "未达 100%",
+   "quote": "- **伤停刷新**：Napoli 减员严重 — McTominay 因心律不齐接受心脏手术缺战数周（Football Italia/开赛日），Buongiorno、Marianucci、Mazzocchi 伤缺，Badiashile 未就绪；Inter 方面 Spence 伤缺、Thuram 未达 100%，其余齐整",
+   "message_id": "1545800017875312752",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "McTominay",
+   "type": "injury",
+   "detail": "心律不齐心脏手术，缺战数周",
+   "quote": "- **伤停刷新**：Napoli 减员严重 — McTominay 因心律不齐接受心脏手术缺战数周（Football Italia/开赛日），Buongiorno、Marianucci、Mazzocchi 伤缺，Badiashile 未就绪；Inter 方面 Spence 伤缺、Thuram 未达 100%，其余齐整",
+   "message_id": "1545800017875312752",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Buongiorno",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **伤停刷新**：Napoli 减员严重 — McTominay 因心律不齐接受心脏手术缺战数周（Football Italia/开赛日），Buongiorno、Marianucci、Mazzocchi 伤缺，Badiashile 未就绪；Inter 方面 Spence 伤缺、Thuram 未达 100%，其余齐整",
+   "message_id": "1545800017875312752",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Marianucci",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **伤停刷新**：Napoli 减员严重 — McTominay 因心律不齐接受心脏手术缺战数周（Football Italia/开赛日），Buongiorno、Marianucci、Mazzocchi 伤缺，Badiashile 未就绪；Inter 方面 Spence 伤缺、Thuram 未达 100%，其余齐整",
+   "message_id": "1545800017875312752",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Mazzocchi",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **伤停刷新**：Napoli 减员严重 — McTominay 因心律不齐接受心脏手术缺战数周（Football Italia/开赛日），Buongiorno、Marianucci、Mazzocchi 伤缺，Badiashile 未就绪；Inter 方面 Spence 伤缺、Thuram 未达 100%，其余齐整",
+   "message_id": "1545800017875312752",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Badiashile",
+   "type": "doubt",
+   "detail": "未就绪",
+   "quote": "- **伤停刷新**：Napoli 减员严重 — McTominay 因心律不齐接受心脏手术缺战数周（Football Italia/开赛日），Buongiorno、Marianucci、Mazzocchi 伤缺，Badiashile 未就绪；Inter 方面 Spence 伤缺、Thuram 未达 100%，其余齐整",
+   "message_id": "1545800017875312752",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 4,
+  "home_doubt": 1,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

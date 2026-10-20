@@ -1,0 +1,74 @@
+{
+ "market_id": "4111390",
+ "match": "Elche CF vs Real Madrid CF",
+ "kickoff": "2026-09-15T19:30:00+00:00",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Rodrygo",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- 伤停：皇马 Rodrygo/Mendy/Militão 长期缺阵，但 Asencio/Tchouaméni/Endrick 已复出；AS 24人名单排除 aggregator 误报的停赛",
+   "message_id": "1549472819706855508",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Mendy",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- 伤停：皇马 Rodrygo/Mendy/Militão 长期缺阵，但 Asencio/Tchouaméni/Endrick 已复出；AS 24人名单排除 aggregator 误报的停赛",
+   "message_id": "1549472819706855508",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Militão",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- 伤停：皇马 Rodrygo/Mendy/Militão 长期缺阵，但 Asencio/Tchouaméni/Endrick 已复出；AS 24人名单排除 aggregator 误报的停赛",
+   "message_id": "1549472819706855508",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Asencio",
+   "type": "returning",
+   "detail": "已复出",
+   "quote": "- 伤停：皇马 Rodrygo/Mendy/Militão 长期缺阵，但 Asencio/Tchouaméni/Endrick 已复出；AS 24人名单排除 aggregator 误报的停赛",
+   "message_id": "1549472819706855508",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Tchouaméni",
+   "type": "returning",
+   "detail": "已复出",
+   "quote": "- 伤停：皇马 Rodrygo/Mendy/Militão 长期缺阵，但 Asencio/Tchouaméni/Endrick 已复出；AS 24人名单排除 aggregator 误报的停赛",
+   "message_id": "1549472819706855508",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Endrick",
+   "type": "returning",
+   "detail": "已复出",
+   "quote": "- 伤停：皇马 Rodrygo/Mendy/Militão 长期缺阵，但 Asencio/Tchouaméni/Endrick 已复出；AS 24人名单排除 aggregator 误报的停赛",
+   "message_id": "1549472819706855508",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

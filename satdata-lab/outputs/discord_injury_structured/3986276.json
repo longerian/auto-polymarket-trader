@@ -1,0 +1,94 @@
+{
+ "market_id": "3986276",
+ "match": "Atalanta BC vs Cagliari Calcio",
+ "kickoff": "2026-09-12T18:45:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Atalanta BC",
+   "player": "Gaetano",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补",
+   "message_id": "1548374476436279297",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Atalanta BC",
+   "player": "Hien",
+   "type": "injury",
+   "detail": "伤缺（轮换级）",
+   "quote": "- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补",
+   "message_id": "1548374476436279297",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Atalanta BC",
+   "player": "Sulemana",
+   "type": "injury",
+   "detail": "伤缺（轮换级）",
+   "quote": "- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补",
+   "message_id": "1548374476436279297",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Cagliari Calcio",
+   "player": "Idrissi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补",
+   "message_id": "1548374476436279297",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Cagliari Calcio",
+   "player": "Trepy",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补",
+   "message_id": "1548374476436279297",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Cagliari Calcio",
+   "player": "Borrelli",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补",
+   "message_id": "1548374476436279297",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Cagliari Calcio",
+   "player": "Felici",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补",
+   "message_id": "1548374476436279297",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Cagliari Calcio",
+   "player": "Mina",
+   "type": "returning",
+   "detail": "伤愈仅替补",
+   "quote": "- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补",
+   "message_id": "1548374476436279297",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 4,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

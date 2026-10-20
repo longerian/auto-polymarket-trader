@@ -1,0 +1,104 @@
+{
+ "market_id": "4019529",
+ "match": "RC Celta de Vigo vs Málaga CF",
+ "kickoff": "2026-09-13T12:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "RC Celta de Vigo",
+   "player": "Febas",
+   "type": "injury",
+   "detail": "肋骨挫伤",
+   "quote": "- 伤停刷新：Málaga 缺 Lobete（ACL）、Ochoa、Diarra、Calero、Haitam，Murillo 疑问——主力防线大半缺阵；Celta 仅 Febas（肋骨挫伤）+一名训练小伤待评估",
+   "message_id": "1548635825602822145",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "RC Celta de Vigo",
+   "player": "Borja Iglesias",
+   "type": "returning",
+   "detail": "回归合练",
+   "quote": "- T-2 复核要点：马拉加 Lobete（ACL 赛季报销）/Ochoa/Diarra 确认缺席，Murillo/Calero/Niño 存疑，4轮失7球全联赛最差防守；塞尔塔 Borja Iglesias 回归合练；missing-signals 登记表中「欧战夹击轮换」场景已纳入 contrary case（塞尔塔下周中欧联对 Omonia），故不给 high confidence",
+   "message_id": "1548634715156643858",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Lobete",
+   "type": "injury",
+   "detail": "ACL 伤缺",
+   "quote": "- 伤停刷新：Málaga 缺 Lobete（ACL）、Ochoa、Diarra、Calero、Haitam，Murillo 疑问——主力防线大半缺阵；Celta 仅 Febas（肋骨挫伤）+一名训练小伤待评估",
+   "message_id": "1548635825602822145",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Ochoa",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Málaga 缺 Lobete（ACL）、Ochoa、Diarra、Calero、Haitam，Murillo 疑问——主力防线大半缺阵；Celta 仅 Febas（肋骨挫伤）+一名训练小伤待评估",
+   "message_id": "1548635825602822145",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Diarra",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Málaga 缺 Lobete（ACL）、Ochoa、Diarra、Calero、Haitam，Murillo 疑问——主力防线大半缺阵；Celta 仅 Febas（肋骨挫伤）+一名训练小伤待评估",
+   "message_id": "1548635825602822145",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Calero",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Málaga 缺 Lobete（ACL）、Ochoa、Diarra、Calero、Haitam，Murillo 疑问——主力防线大半缺阵；Celta 仅 Febas（肋骨挫伤）+一名训练小伤待评估",
+   "message_id": "1548635825602822145",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Haitam",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Málaga 缺 Lobete（ACL）、Ochoa、Diarra、Calero、Haitam，Murillo 疑问——主力防线大半缺阵；Celta 仅 Febas（肋骨挫伤）+一名训练小伤待评估",
+   "message_id": "1548635825602822145",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Murillo",
+   "type": "doubt",
+   "detail": "疑问",
+   "quote": "- 伤停刷新：Málaga 缺 Lobete（ACL）、Ochoa、Diarra、Calero、Haitam，Murillo 疑问——主力防线大半缺阵；Celta 仅 Febas（肋骨挫伤）+一名训练小伤待评估",
+   "message_id": "1548635825602822145",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Niño",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- T-2 复核要点：马拉加 Lobete（ACL 赛季报销）/Ochoa/Diarra 确认缺席，Murillo/Calero/Niño 存疑，4轮失7球全联赛最差防守；塞尔塔 Borja Iglesias 回归合练；missing-signals 登记表中「欧战夹击轮换」场景已纳入 contrary case（塞尔塔下周中欧联对 Omonia），故不给 high confidence",
+   "message_id": "1548634715156643858",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 5,
+  "home_doubt": 0,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

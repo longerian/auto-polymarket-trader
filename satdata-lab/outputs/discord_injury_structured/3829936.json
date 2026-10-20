@@ -1,0 +1,13 @@
+{
+ "market_id": "3829936",
+ "match": "Eintracht Frankfurt vs FC Augsburg",
+ "kickoff": "2026-09-06T15:30:00+00:00",
+ "records": [],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "empty"
+}

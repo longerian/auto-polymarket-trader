@@ -1,0 +1,84 @@
+{
+ "market_id": "3829888",
+ "match": "Everton FC vs Manchester United FC",
+ "kickoff": "2026-09-06T13:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Everton FC",
+   "player": "Nørgaard",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**：曼联伤员均为轮换/替补深度（Amad、Mount、Ugarte、Baleba、De Ligt、Heaton），主力攻击线（Fernandes、Cunha、Mbeumo、Rashford）健康；埃弗顿缺 Nørgaard",
+   "message_id": "1546113297772839003",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Amad",
+   "type": "injury",
+   "detail": "伤缺（轮换/替补深度）",
+   "quote": "- **伤停刷新**：曼联伤员均为轮换/替补深度（Amad、Mount、Ugarte、Baleba、De Ligt、Heaton），主力攻击线（Fernandes、Cunha、Mbeumo、Rashford）健康；埃弗顿缺 Nørgaard",
+   "message_id": "1546113297772839003",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Mount",
+   "type": "injury",
+   "detail": "伤缺（轮换/替补深度）",
+   "quote": "- **伤停刷新**：曼联伤员均为轮换/替补深度（Amad、Mount、Ugarte、Baleba、De Ligt、Heaton），主力攻击线（Fernandes、Cunha、Mbeumo、Rashford）健康；埃弗顿缺 Nørgaard",
+   "message_id": "1546113297772839003",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Ugarte",
+   "type": "injury",
+   "detail": "伤缺（轮换/替补深度）",
+   "quote": "- **伤停刷新**：曼联伤员均为轮换/替补深度（Amad、Mount、Ugarte、Baleba、De Ligt、Heaton），主力攻击线（Fernandes、Cunha、Mbeumo、Rashford）健康；埃弗顿缺 Nørgaard",
+   "message_id": "1546113297772839003",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Baleba",
+   "type": "injury",
+   "detail": "伤缺（轮换/替补深度）",
+   "quote": "- **伤停刷新**：曼联伤员均为轮换/替补深度（Amad、Mount、Ugarte、Baleba、De Ligt、Heaton），主力攻击线（Fernandes、Cunha、Mbeumo、Rashford）健康；埃弗顿缺 Nørgaard",
+   "message_id": "1546113297772839003",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "De Ligt",
+   "type": "injury",
+   "detail": "伤缺（轮换/替补深度）",
+   "quote": "- **伤停刷新**：曼联伤员均为轮换/替补深度（Amad、Mount、Ugarte、Baleba、De Ligt、Heaton），主力攻击线（Fernandes、Cunha、Mbeumo、Rashford）健康；埃弗顿缺 Nørgaard",
+   "message_id": "1546113297772839003",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Heaton",
+   "type": "injury",
+   "detail": "伤缺（轮换/替补深度）",
+   "quote": "- **伤停刷新**：曼联伤员均为轮换/替补深度（Amad、Mount、Ugarte、Baleba、De Ligt、Heaton），主力攻击线（Fernandes、Cunha、Mbeumo、Rashford）健康；埃弗顿缺 Nørgaard",
+   "message_id": "1546113297772839003",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 6,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

@@ -1,0 +1,84 @@
+{
+ "market_id": "4319528",
+ "match": "Fulham FC vs Manchester United FC",
+ "kickoff": "2026-09-20T15:30:00+00:00",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Shaw",
+   "type": "doubt",
+   "detail": "成疑",
+   "quote": "- 伤停刷新：曼联 Shaw 成疑、Amad/Heaton/Ugarte 伤缺，Baleba/De Ligt 接近复出；富勒姆 Sessegnon 可能入名单；双方无停赛",
+   "message_id": "1551224926592303177",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Amad",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 伤停刷新：曼联 Shaw 成疑、Amad/Heaton/Ugarte 伤缺，Baleba/De Ligt 接近复出；富勒姆 Sessegnon 可能入名单；双方无停赛",
+   "message_id": "1551224926592303177",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Heaton",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 伤停刷新：曼联 Shaw 成疑、Amad/Heaton/Ugarte 伤缺，Baleba/De Ligt 接近复出；富勒姆 Sessegnon 可能入名单；双方无停赛",
+   "message_id": "1551224926592303177",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Ugarte",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 伤停刷新：曼联 Shaw 成疑、Amad/Heaton/Ugarte 伤缺，Baleba/De Ligt 接近复出；富勒姆 Sessegnon 可能入名单；双方无停赛",
+   "message_id": "1551224926592303177",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "Baleba",
+   "type": "returning",
+   "detail": "接近复出",
+   "quote": "- 伤停刷新：曼联 Shaw 成疑、Amad/Heaton/Ugarte 伤缺，Baleba/De Ligt 接近复出；富勒姆 Sessegnon 可能入名单；双方无停赛",
+   "message_id": "1551224926592303177",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Manchester United FC",
+   "player": "De Ligt",
+   "type": "returning",
+   "detail": "接近复出",
+   "quote": "- 伤停刷新：曼联 Shaw 成疑、Amad/Heaton/Ugarte 伤缺，Baleba/De Ligt 接近复出；富勒姆 Sessegnon 可能入名单；双方无停赛",
+   "message_id": "1551224926592303177",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Fulham FC",
+   "player": "Sessegnon",
+   "type": "returning",
+   "detail": "可能入名单",
+   "quote": "- 伤停刷新：曼联 Shaw 成疑、Amad/Heaton/Ugarte 伤缺，Baleba/De Ligt 接近复出；富勒姆 Sessegnon 可能入名单；双方无停赛",
+   "message_id": "1551224926592303177",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

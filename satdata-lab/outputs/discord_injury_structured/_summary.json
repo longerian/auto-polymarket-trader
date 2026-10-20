@@ -1,0 +1,11 @@
+{
+ "total": 92,
+ "extracted": 77,
+ "team_level_only": 1,
+ "empty": 14,
+ "player_records_total": 592,
+ "by_pit_class": {
+  "t24": 11,
+  "t2": 581
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "market_id": "4323350",
+ "match": "Villarreal CF vs Levante UD",
+ "kickoff": "2026-09-20T16:30:00+00:00",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "Levante UD",
+   "player": "Etta Eyong",
+   "type": "injury",
+   "detail": "大腿伤缺阵",
+   "quote": "- **伤病/首发**：莱万特 Etta Eyong（大腿）、Hugo Sotelo、门将 Alex Primo 缺阵；比利亚雷亚尔租将 Thiago Fernández / Dani Requena 可出战旧主（Mundo Deportivo，赛前约10h）",
+   "message_id": "1551239910726565919",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Levante UD",
+   "player": "Hugo Sotelo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤病/首发**：莱万特 Etta Eyong（大腿）、Hugo Sotelo、门将 Alex Primo 缺阵；比利亚雷亚尔租将 Thiago Fernández / Dani Requena 可出战旧主（Mundo Deportivo，赛前约10h）",
+   "message_id": "1551239910726565919",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Levante UD",
+   "player": "Alex Primo",
+   "type": "injury",
+   "detail": "门将缺阵",
+   "quote": "- **伤病/首发**：莱万特 Etta Eyong（大腿）、Hugo Sotelo、门将 Alex Primo 缺阵；比利亚雷亚尔租将 Thiago Fernández / Dani Requena 可出战旧主（Mundo Deportivo，赛前约10h）",
+   "message_id": "1551239910726565919",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

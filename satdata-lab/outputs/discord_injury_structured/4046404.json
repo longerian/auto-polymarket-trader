@@ -1,0 +1,114 @@
+{
+ "market_id": "4046404",
+ "match": "US Sassuolo Calcio vs Juventus FC",
+ "kickoff": "2026-09-13T18:45:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Volpato",
+   "type": "injury",
+   "detail": "缺阵约 4 周",
+   "quote": "- 萨索洛 Volpato 缺阵约 4 周，Berardi 回归首发；近 3 个主场对尤文 2 胜、上次交锋 1-1（Sky/Gazzetta/Yahoo-Opta 交叉）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Berardi",
+   "type": "returning",
+   "detail": "回归首发",
+   "quote": "- 萨索洛 Volpato 缺阵约 4 周，Berardi 回归首发；近 3 个主场对尤文 2 胜、上次交锋 1-1（Sky/Gazzetta/Yahoo-Opta 交叉）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Yildiz",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Thuram",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Locatelli",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Boga",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Cabal",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Ekhator",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "McKennie",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Cambiaso",
+   "type": "injury",
+   "detail": "比赛日官方名单出局（new_since_t24）",
+   "quote": "- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）",
+   "message_id": "1548736767102820463",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 8,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

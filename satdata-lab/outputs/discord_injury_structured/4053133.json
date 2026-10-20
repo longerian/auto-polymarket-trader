@@ -1,0 +1,64 @@
+{
+ "market_id": "4053133",
+ "match": "Villarreal CF vs Real Betis Balompié",
+ "kickoff": "2026-09-14T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Villarreal CF",
+   "player": "Romero",
+   "type": "doubt",
+   "detail": "肌肉伤未随队合练存疑",
+   "quote": "- 伤停刷新：Villarreal 后防 Romero/Foyth 肌肉伤未随队合练存疑；Betis 仅 Ruibal 确认缺阵，Abde 退烧回归、Llorente 戴面具复出，无停赛",
+   "message_id": "1549102751177375797",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Villarreal CF",
+   "player": "Foyth",
+   "type": "doubt",
+   "detail": "肌肉伤未随队合练存疑",
+   "quote": "- 伤停刷新：Villarreal 后防 Romero/Foyth 肌肉伤未随队合练存疑；Betis 仅 Ruibal 确认缺阵，Abde 退烧回归、Llorente 戴面具复出，无停赛",
+   "message_id": "1549102751177375797",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Betis Balompié",
+   "player": "Ruibal",
+   "type": "injury",
+   "detail": "确认缺阵",
+   "quote": "- 伤停刷新：Villarreal 后防 Romero/Foyth 肌肉伤未随队合练存疑；Betis 仅 Ruibal 确认缺阵，Abde 退烧回归、Llorente 戴面具复出，无停赛",
+   "message_id": "1549102751177375797",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Betis Balompié",
+   "player": "Abde",
+   "type": "returning",
+   "detail": "退烧回归",
+   "quote": "- 伤停刷新：Villarreal 后防 Romero/Foyth 肌肉伤未随队合练存疑；Betis 仅 Ruibal 确认缺阵，Abde 退烧回归、Llorente 戴面具复出，无停赛",
+   "message_id": "1549102751177375797",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Betis Balompié",
+   "player": "Llorente",
+   "type": "returning",
+   "detail": "戴面具复出",
+   "quote": "- 伤停刷新：Villarreal 后防 Romero/Foyth 肌肉伤未随队合练存疑；Betis 仅 Ruibal 确认缺阵，Abde 退烧回归、Llorente 戴面具复出，无停赛",
+   "message_id": "1549102751177375797",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 1,
+  "home_doubt": 2,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

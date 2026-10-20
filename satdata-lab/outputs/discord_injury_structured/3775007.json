@@ -1,0 +1,114 @@
+{
+ "market_id": "3775007",
+ "match": "Real Betis Balompié vs Real Madrid CF",
+ "kickoff": "2026-09-04T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Real Betis Balompié",
+   "player": "Abde",
+   "type": "injury",
+   "detail": "病毒感染缺阵",
+   "quote": "- 贝蒂斯缺 Abde（病毒）、Ceballos、Lo Celso，上轮 2-5 负 Levante",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Betis Balompié",
+   "player": "Ceballos",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 贝蒂斯缺 Abde（病毒）、Ceballos、Lo Celso，上轮 2-5 负 Levante",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Betis Balompié",
+   "player": "Lo Celso",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 贝蒂斯缺 Abde（病毒）、Ceballos、Lo Celso，上轮 2-5 负 Levante",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Militão",
+   "type": "injury",
+   "detail": "7人缺阵之一，出局",
+   "quote": "- 皇马 7 人缺阵（Militão/Asencio/Mendy/Rodrygo/Pitarch 出局；Tchouaméni/Endrick 存疑），防线深度受损",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Asencio",
+   "type": "injury",
+   "detail": "7人缺阵之一，出局",
+   "quote": "- 皇马 7 人缺阵（Militão/Asencio/Mendy/Rodrygo/Pitarch 出局；Tchouaméni/Endrick 存疑），防线深度受损",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Mendy",
+   "type": "injury",
+   "detail": "7人缺阵之一，出局",
+   "quote": "- 皇马 7 人缺阵（Militão/Asencio/Mendy/Rodrygo/Pitarch 出局；Tchouaméni/Endrick 存疑），防线深度受损",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Rodrygo",
+   "type": "injury",
+   "detail": "7人缺阵之一，出局",
+   "quote": "- 皇马 7 人缺阵（Militão/Asencio/Mendy/Rodrygo/Pitarch 出局；Tchouaméni/Endrick 存疑），防线深度受损",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Pitarch",
+   "type": "injury",
+   "detail": "7人缺阵之一，出局",
+   "quote": "- 皇马 7 人缺阵（Militão/Asencio/Mendy/Rodrygo/Pitarch 出局；Tchouaméni/Endrick 存疑），防线深度受损",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Tchouaméni",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 皇马 7 人缺阵（Militão/Asencio/Mendy/Rodrygo/Pitarch 出局；Tchouaméni/Endrick 存疑），防线深度受损",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Madrid CF",
+   "player": "Endrick",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 皇马 7 人缺阵（Militão/Asencio/Mendy/Rodrygo/Pitarch 出局；Tchouaméni/Endrick 存疑），防线深度受损",
+   "message_id": "1545480451295019198",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 5,
+  "home_doubt": 0,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

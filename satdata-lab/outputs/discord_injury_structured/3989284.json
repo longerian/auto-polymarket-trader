@@ -1,0 +1,74 @@
+{
+ "market_id": "3989284",
+ "match": "SC Freiburg vs Borussia Mönchengladbach",
+ "kickoff": "2026-09-12T13:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "SC Freiburg",
+   "player": "Osterhage",
+   "type": "returning",
+   "detail": "已回归合练（官方公告无缺阵）",
+   "quote": "- **伤停对比悬殊**：弗赖堡官方公告无缺阵（Osterhage 已回归合练）；门兴缺 Castrop、Leopold、Konoplia、Hashioka、Kühn 五人",
+   "message_id": "1548295148474081292",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Castrop",
+   "type": "injury",
+   "detail": "缺阵五人之一",
+   "quote": "- **伤停对比悬殊**：弗赖堡官方公告无缺阵（Osterhage 已回归合练）；门兴缺 Castrop、Leopold、Konoplia、Hashioka、Kühn 五人",
+   "message_id": "1548295148474081292",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Leopold",
+   "type": "injury",
+   "detail": "缺阵五人之一",
+   "quote": "- **伤停对比悬殊**：弗赖堡官方公告无缺阵（Osterhage 已回归合练）；门兴缺 Castrop、Leopold、Konoplia、Hashioka、Kühn 五人",
+   "message_id": "1548295148474081292",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Konoplia",
+   "type": "injury",
+   "detail": "缺阵五人之一",
+   "quote": "- **伤停对比悬殊**：弗赖堡官方公告无缺阵（Osterhage 已回归合练）；门兴缺 Castrop、Leopold、Konoplia、Hashioka、Kühn 五人",
+   "message_id": "1548295148474081292",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Hashioka",
+   "type": "injury",
+   "detail": "缺阵五人之一",
+   "quote": "- **伤停对比悬殊**：弗赖堡官方公告无缺阵（Osterhage 已回归合练）；门兴缺 Castrop、Leopold、Konoplia、Hashioka、Kühn 五人",
+   "message_id": "1548295148474081292",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Kühn",
+   "type": "injury",
+   "detail": "缺阵五人之一",
+   "quote": "- **伤停对比悬殊**：弗赖堡官方公告无缺阵（Osterhage 已回归合练）；门兴缺 Castrop、Leopold、Konoplia、Hashioka、Kühn 五人",
+   "message_id": "1548295148474081292",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 5,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

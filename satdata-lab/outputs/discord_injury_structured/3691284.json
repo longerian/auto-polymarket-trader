@@ -1,0 +1,13 @@
+{
+ "market_id": "3691284",
+ "match": "FC Barcelona vs Rayo Vallecano de Madrid",
+ "kickoff": "2026-08-31T19:30:00+00:00",
+ "records": [],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "empty"
+}

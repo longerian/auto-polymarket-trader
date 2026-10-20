@@ -1,0 +1,64 @@
+{
+ "market_id": "3989338",
+ "match": "Sunderland AFC vs Arsenal FC",
+ "kickoff": "2026-09-12T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Sunderland AFC",
+   "player": "Habib Diarra",
+   "type": "injury",
+   "detail": "大腿伤缺阵 6-8 周",
+   "quote": "- 桑德兰减员：Habib Diarra（大腿，6-8 周）+ Mundle（膝）缺阵，中场创造力受损，场均仅 1 球",
+   "message_id": "1548382590719893678",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Sunderland AFC",
+   "player": "Mundle",
+   "type": "injury",
+   "detail": "膝伤缺阵",
+   "quote": "- 桑德兰减员：Habib Diarra（大腿，6-8 周）+ Mundle（膝）缺阵，中场创造力受损，场均仅 1 球",
+   "message_id": "1548382590719893678",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Arsenal FC",
+   "player": "Saliba",
+   "type": "injury",
+   "detail": "背伤长期缺阵",
+   "quote": "- Arteta 周五发布会确认无新增伤病，White 无碍，唯一缺阵 Saliba（背伤长期）",
+   "message_id": "1548382590719893678",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Arsenal FC",
+   "player": "Timber",
+   "type": "doubt",
+   "detail": "赛前体测存疑（非首发刚需）",
+   "quote": "- Timber/Mosquera 赛前体测存疑但非首发刚需（Konsa 搭 Gabriel）",
+   "message_id": "1548382590719893678",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Arsenal FC",
+   "player": "Mosquera",
+   "type": "doubt",
+   "detail": "赛前体测存疑（非首发刚需）",
+   "quote": "- Timber/Mosquera 赛前体测存疑但非首发刚需（Konsa 搭 Gabriel）",
+   "message_id": "1548382590719893678",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

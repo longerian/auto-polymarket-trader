@@ -1,0 +1,94 @@
+{
+ "market_id": "3989249",
+ "match": "BV Borussia 09 Dortmund vs SC Paderborn 07",
+ "kickoff": "2026-09-12T13:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Schlotterbeck",
+   "type": "returning",
+   "detail": "踝伤愈回归，Kovač 确认可用",
+   "quote": "- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵",
+   "message_id": "1548299269696389174",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Bensebaini",
+   "type": "returning",
+   "detail": "肋伤愈回归",
+   "quote": "- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵",
+   "message_id": "1548299269696389174",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Can",
+   "type": "injury",
+   "detail": "ACL 缺阵",
+   "quote": "- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵",
+   "message_id": "1548299269696389174",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Konstantelias",
+   "type": "injury",
+   "detail": "ACL 缺阵",
+   "quote": "- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵",
+   "message_id": "1548299269696389174",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Mané",
+   "type": "injury",
+   "detail": "肌肉伤缺阵",
+   "quote": "- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵",
+   "message_id": "1548299269696389174",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Lerma",
+   "type": "injury",
+   "detail": "肌肉伤缺阵",
+   "quote": "- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵",
+   "message_id": "1548299269696389174",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Inácio",
+   "type": "suspension",
+   "detail": "停赛末场",
+   "quote": "- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵",
+   "message_id": "1548299269696389174",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Karetsas",
+   "type": "injury",
+   "detail": "周四官方确认继续缺阵",
+   "quote": "- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵",
+   "message_id": "1548299269696389174",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 6,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

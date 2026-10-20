@@ -1,0 +1,104 @@
+{
+ "market_id": "3791912",
+ "match": "Racing Club de Lens vs FC Lorient",
+ "kickoff": "2026-09-05T15:15:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Racing Club de Lens",
+   "player": "Baidoo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga",
+   "message_id": "1545789201486844038",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Racing Club de Lens",
+   "player": "Chavez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga",
+   "message_id": "1545789201486844038",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Racing Club de Lens",
+   "player": "Gradit",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga",
+   "message_id": "1545789201486844038",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Racing Club de Lens",
+   "player": "Antonio",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga",
+   "message_id": "1545789201486844038",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Racing Club de Lens",
+   "player": "Celik",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga",
+   "message_id": "1545789201486844038",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Racing Club de Lens",
+   "player": "Edouard",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga",
+   "message_id": "1545789201486844038",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Racing Club de Lens",
+   "player": "Abdulhamid",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga",
+   "message_id": "1545789201486844038",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Lorient",
+   "player": "Bamba",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga",
+   "message_id": "1545789201486844038",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Lorient",
+   "player": "Fadiga",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga",
+   "message_id": "1545789201486844038",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 2,
+  "home_doubt": 3,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

@@ -1,0 +1,47 @@
+{
+ "market_id": "4312329",
+ "match": "Frosinone Calcio vs Como 1907",
+ "kickoff": "2026-09-20T13:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Frosinone Calcio",
+   "player": "Grillitsch",
+   "type": "injury",
+   "detail": "大腿伤缺阵",
+   "quote": "- 伤停一边倒：Frosinone 缺 Grillitsch（大腿）、Terzic（腘绳肌）、Addai；Como 全员健康、无停赛（Virgilio/Eurosport/Pronostici Sportivi 交叉确认）",
+   "message_id": "1551194254775160944",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Frosinone Calcio",
+   "player": "Terzic",
+   "type": "injury",
+   "detail": "腘绳肌伤缺阵",
+   "quote": "- 伤停一边倒：Frosinone 缺 Grillitsch（大腿）、Terzic（腘绳肌）、Addai；Como 全员健康、无停赛（Virgilio/Eurosport/Pronostici Sportivi 交叉确认）",
+   "message_id": "1551194254775160944",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Frosinone Calcio",
+   "player": "Addai",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停一边倒：Frosinone 缺 Grillitsch（大腿）、Terzic（腘绳肌）、Addai；Como 全员健康、无停赛（Virgilio/Eurosport/Pronostici Sportivi 交叉确认）",
+   "message_id": "1551194254775160944",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted",
+ "team_level_notes": [
+  "Como 全员健康、无停赛（队伍级）"
+ ]
+}

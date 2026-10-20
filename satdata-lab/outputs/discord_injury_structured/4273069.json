@@ -1,0 +1,124 @@
+{
+ "market_id": "4273069",
+ "match": "Newcastle United FC vs Hull City AFC",
+ "kickoff": "2026-09-19T14:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Newcastle United FC",
+   "player": "Elanga",
+   "type": "doubt",
+   "detail": "待 MRI 评估",
+   "quote": "- 纽卡伤兵满营：Jaissle 确认 8 人缺阵（Elanga 待 MRI、Burn/Joelinton/Ramsey/Osula/Gonzalez/Jaouen/Dedic），上轮 1-4 惨败利兹，主场胜率仅 17%",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Newcastle United FC",
+   "player": "Burn",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 纽卡伤兵满营：Jaissle 确认 8 人缺阵（Elanga 待 MRI、Burn/Joelinton/Ramsey/Osula/Gonzalez/Jaouen/Dedic），上轮 1-4 惨败利兹，主场胜率仅 17%",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Newcastle United FC",
+   "player": "Joelinton",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 纽卡伤兵满营：Jaissle 确认 8 人缺阵（Elanga 待 MRI、Burn/Joelinton/Ramsey/Osula/Gonzalez/Jaouen/Dedic），上轮 1-4 惨败利兹，主场胜率仅 17%",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Newcastle United FC",
+   "player": "Ramsey",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 纽卡伤兵满营：Jaissle 确认 8 人缺阵（Elanga 待 MRI、Burn/Joelinton/Ramsey/Osula/Gonzalez/Jaouen/Dedic），上轮 1-4 惨败利兹，主场胜率仅 17%",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Newcastle United FC",
+   "player": "Osula",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 纽卡伤兵满营：Jaissle 确认 8 人缺阵（Elanga 待 MRI、Burn/Joelinton/Ramsey/Osula/Gonzalez/Jaouen/Dedic），上轮 1-4 惨败利兹，主场胜率仅 17%",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Newcastle United FC",
+   "player": "Gonzalez",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 纽卡伤兵满营：Jaissle 确认 8 人缺阵（Elanga 待 MRI、Burn/Joelinton/Ramsey/Osula/Gonzalez/Jaouen/Dedic），上轮 1-4 惨败利兹，主场胜率仅 17%",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Newcastle United FC",
+   "player": "Jaouen",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 纽卡伤兵满营：Jaissle 确认 8 人缺阵（Elanga 待 MRI、Burn/Joelinton/Ramsey/Osula/Gonzalez/Jaouen/Dedic），上轮 1-4 惨败利兹，主场胜率仅 17%",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Newcastle United FC",
+   "player": "Dedic",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 纽卡伤兵满营：Jaissle 确认 8 人缺阵（Elanga 待 MRI、Burn/Joelinton/Ramsey/Osula/Gonzalez/Jaouen/Dedic），上轮 1-4 惨败利兹，主场胜率仅 17%",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hull City AFC",
+   "player": "Mendy",
+   "type": "injury",
+   "detail": "头伤送医，8人缺阵之一",
+   "quote": "- 赫尔城升班马不败（8分第4/5），4轮仅丢2球、3零封联赛最佳；但自身也有 8 人缺阵（Mendy 头伤送医、Butland、Hughes 等），客场成色未验",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hull City AFC",
+   "player": "Butland",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 赫尔城升班马不败（8分第4/5），4轮仅丢2球、3零封联赛最佳；但自身也有 8 人缺阵（Mendy 头伤送医、Butland、Hughes 等），客场成色未验",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hull City AFC",
+   "player": "Hughes",
+   "type": "injury",
+   "detail": "8人缺阵之一",
+   "quote": "- 赫尔城升班马不败（8分第4/5），4轮仅丢2球、3零封联赛最佳；但自身也有 8 人缺阵（Mendy 头伤送医、Butland、Hughes 等），客场成色未验",
+   "message_id": "1550847431120523289",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 7,
+  "away_inj": 3,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

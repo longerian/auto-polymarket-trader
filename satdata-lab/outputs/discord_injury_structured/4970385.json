@@ -1,0 +1,64 @@
+{
+ "market_id": "4970385",
+ "match": "BV Borussia 09 Dortmund vs SV Werder Bremen",
+ "kickoff": "2026-10-09T18:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Ryerson",
+   "type": "injury",
+   "detail": "伤病6人之一（主要方差源）",
+   "quote": "预测 home 0.60 / draw 0.22 / away 0.18（gap 0.38，medium）——多特 12 分全胜领跑 + H2H 21胜7平5负 + 主场 11 场不败；⚠️ 伤病 6 人（Ryerson/Schlotterbeck/Mane/Lerma 等）+ Karetsas 疑病，是主要方差源",
+   "message_id": "1557548210086477928",
+   "pit_class": "t24"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Schlotterbeck",
+   "type": "injury",
+   "detail": "伤病6人之一（主要方差源）",
+   "quote": "预测 home 0.60 / draw 0.22 / away 0.18（gap 0.38，medium）——多特 12 分全胜领跑 + H2H 21胜7平5负 + 主场 11 场不败；⚠️ 伤病 6 人（Ryerson/Schlotterbeck/Mane/Lerma 等）+ Karetsas 疑病，是主要方差源",
+   "message_id": "1557548210086477928",
+   "pit_class": "t24"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Mane",
+   "type": "injury",
+   "detail": "伤病6人之一（主要方差源）",
+   "quote": "预测 home 0.60 / draw 0.22 / away 0.18（gap 0.38，medium）——多特 12 分全胜领跑 + H2H 21胜7平5负 + 主场 11 场不败；⚠️ 伤病 6 人（Ryerson/Schlotterbeck/Mane/Lerma 等）+ Karetsas 疑病，是主要方差源",
+   "message_id": "1557548210086477928",
+   "pit_class": "t24"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Lerma",
+   "type": "injury",
+   "detail": "伤病6人之一（主要方差源）",
+   "quote": "预测 home 0.60 / draw 0.22 / away 0.18（gap 0.38，medium）——多特 12 分全胜领跑 + H2H 21胜7平5负 + 主场 11 场不败；⚠️ 伤病 6 人（Ryerson/Schlotterbeck/Mane/Lerma 等）+ Karetsas 疑病，是主要方差源",
+   "message_id": "1557548210086477928",
+   "pit_class": "t24"
+  },
+  {
+   "side": "home",
+   "team_name": "BV Borussia 09 Dortmund",
+   "player": "Karetsas",
+   "type": "doubt",
+   "detail": "疑病",
+   "quote": "预测 home 0.60 / draw 0.22 / away 0.18（gap 0.38，medium）——多特 12 分全胜领跑 + H2H 21胜7平5负 + 主场 11 场不败；⚠️ 伤病 6 人（Ryerson/Schlotterbeck/Mane/Lerma 等）+ Karetsas 疑病，是主要方差源",
+   "message_id": "1557548210086477928",
+   "pit_class": "t24"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 0,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

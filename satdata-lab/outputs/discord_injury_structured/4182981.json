@@ -1,0 +1,74 @@
+{
+ "market_id": "4182981",
+ "match": "FC Barcelona vs Real Racing Club",
+ "kickoff": "2026-09-16T19:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "FC Barcelona",
+   "player": "De Jong",
+   "type": "injury",
+   "detail": "长期伤员缺阵",
+   "quote": "- 巴萨仅长期伤员 De Jong、Bardghji 缺阵；Gerard Martín 伤愈可用；Flick 全线轮换但骨架仍在（Lamine、Raphinha、Pedri、Olmo 领衔）",
+   "message_id": "1549842993584799815",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Barcelona",
+   "player": "Bardghji",
+   "type": "injury",
+   "detail": "长期伤员缺阵",
+   "quote": "- 巴萨仅长期伤员 De Jong、Bardghji 缺阵；Gerard Martín 伤愈可用；Flick 全线轮换但骨架仍在（Lamine、Raphinha、Pedri、Olmo 领衔）",
+   "message_id": "1549842993584799815",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Barcelona",
+   "player": "Gerard Martín",
+   "type": "returning",
+   "detail": "伤愈可用",
+   "quote": "- 巴萨仅长期伤员 De Jong、Bardghji 缺阵；Gerard Martín 伤愈可用；Flick 全线轮换但骨架仍在（Lamine、Raphinha、Pedri、Olmo 领衔）",
+   "message_id": "1549842993584799815",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Racing Club",
+   "player": "Andrés Martín",
+   "type": "injury",
+   "detail": "膝伤缺阵",
+   "quote": "- Racing 新升级队（1胜1平2负），缺 Andrés Martín（膝伤）+ André Almeida（停赛），Eriksoon 肩伤存疑；卖走核心 Sergio Martínez 后中场重组",
+   "message_id": "1549842993584799815",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Racing Club",
+   "player": "André Almeida",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- Racing 新升级队（1胜1平2负），缺 Andrés Martín（膝伤）+ André Almeida（停赛），Eriksoon 肩伤存疑；卖走核心 Sergio Martínez 后中场重组",
+   "message_id": "1549842993584799815",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Real Racing Club",
+   "player": "Eriksoon",
+   "type": "doubt",
+   "detail": "肩伤存疑",
+   "quote": "- Racing 新升级队（1胜1平2负），缺 Andrés Martín（膝伤）+ André Almeida（停赛），Eriksoon 肩伤存疑；卖走核心 Sergio Martínez 后中场重组",
+   "message_id": "1549842993584799815",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

@@ -1,0 +1,84 @@
+{
+ "market_id": "4277502",
+ "match": "Athletic Club vs Deportivo Alavés",
+ "kickoff": "2026-09-19T14:15:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Athletic Club",
+   "player": "Vivian",
+   "type": "injury",
+   "detail": "内收肌伤确认缺阵",
+   "quote": "- 主队伤情较 T-24 明显好转：仅 Vivian（内收肌）确认缺阵，Guruzeta/Iñaki Williams 复出、Canales 已合练（Fútbol Fantasy 9/18 + Mundo Deportivo 交叉）",
+   "message_id": "1550858129057648682",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Athletic Club",
+   "player": "Guruzeta",
+   "type": "returning",
+   "detail": "复出",
+   "quote": "- 主队伤情较 T-24 明显好转：仅 Vivian（内收肌）确认缺阵，Guruzeta/Iñaki Williams 复出、Canales 已合练（Fútbol Fantasy 9/18 + Mundo Deportivo 交叉）",
+   "message_id": "1550858129057648682",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Athletic Club",
+   "player": "Iñaki Williams",
+   "type": "returning",
+   "detail": "复出",
+   "quote": "- 主队伤情较 T-24 明显好转：仅 Vivian（内收肌）确认缺阵，Guruzeta/Iñaki Williams 复出、Canales 已合练（Fútbol Fantasy 9/18 + Mundo Deportivo 交叉）",
+   "message_id": "1550858129057648682",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Athletic Club",
+   "player": "Canales",
+   "type": "returning",
+   "detail": "已合练",
+   "quote": "- 主队伤情较 T-24 明显好转：仅 Vivian（内收肌）确认缺阵，Guruzeta/Iñaki Williams 复出、Canales 已合练（Fútbol Fantasy 9/18 + Mundo Deportivo 交叉）",
+   "message_id": "1550858129057648682",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Deportivo Alavés",
+   "player": "Garcés",
+   "type": "injury",
+   "detail": "长期伤员缺阵",
+   "quote": "- Alavés 三名长期伤员缺阵（Garcés/M. Rodríguez/Mañas），客场 0 胜且近期回落，H2H 上次 4-2 主胜",
+   "message_id": "1550858129057648682",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Deportivo Alavés",
+   "player": "M. Rodríguez",
+   "type": "injury",
+   "detail": "长期伤员缺阵",
+   "quote": "- Alavés 三名长期伤员缺阵（Garcés/M. Rodríguez/Mañas），客场 0 胜且近期回落，H2H 上次 4-2 主胜",
+   "message_id": "1550858129057648682",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Deportivo Alavés",
+   "player": "Mañas",
+   "type": "injury",
+   "detail": "长期伤员缺阵",
+   "quote": "- Alavés 三名长期伤员缺阵（Garcés/M. Rodríguez/Mañas），客场 0 胜且近期回落，H2H 上次 4-2 主胜",
+   "message_id": "1550858129057648682",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

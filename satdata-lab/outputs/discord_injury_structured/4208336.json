@@ -1,0 +1,104 @@
+{
+ "market_id": "4208336",
+ "match": "Málaga CF vs Villarreal CF",
+ "kickoff": "2026-09-17T19:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Málaga CF",
+   "player": "Lobete",
+   "type": "injury",
+   "detail": "8+人缺阵之一",
+   "quote": "- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停",
+   "message_id": "1550208825259327541",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Málaga CF",
+   "player": "Murillo",
+   "type": "injury",
+   "detail": "8+人缺阵之一",
+   "quote": "- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停",
+   "message_id": "1550208825259327541",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Málaga CF",
+   "player": "Ochoa",
+   "type": "injury",
+   "detail": "8+人缺阵之一",
+   "quote": "- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停",
+   "message_id": "1550208825259327541",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Málaga CF",
+   "player": "Diarra",
+   "type": "injury",
+   "detail": "8+人缺阵之一",
+   "quote": "- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停",
+   "message_id": "1550208825259327541",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Málaga CF",
+   "player": "Cajuste",
+   "type": "injury",
+   "detail": "8+人缺阵之一",
+   "quote": "- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停",
+   "message_id": "1550208825259327541",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Málaga CF",
+   "player": "Aznou",
+   "type": "injury",
+   "detail": "8+人缺阵之一",
+   "quote": "- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停",
+   "message_id": "1550208825259327541",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Málaga CF",
+   "player": "Calero",
+   "type": "doubt",
+   "detail": "肋骨存疑",
+   "quote": "- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停",
+   "message_id": "1550208825259327541",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Villarreal CF",
+   "player": "Foyth",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停",
+   "message_id": "1550208825259327541",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Villarreal CF",
+   "player": "Romero",
+   "type": "returning",
+   "detail": "已复出",
+   "quote": "- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停",
+   "message_id": "1550208825259327541",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 6,
+  "away_inj": 1,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

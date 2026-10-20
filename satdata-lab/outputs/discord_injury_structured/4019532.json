@@ -1,0 +1,64 @@
+{
+ "market_id": "4019532",
+ "match": "Levante UD vs FC Barcelona",
+ "kickoff": "2026-09-13T14:15:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Levante UD",
+   "player": "Etta Eyong",
+   "type": "injury",
+   "detail": "肌肉伤缺阵",
+   "quote": "- 莱万特第 11 位（5 分），上轮 0-0 平马拉加；仅 Etta Eyong（肌肉伤）、Álex Primo 两处减员",
+   "message_id": "1548668909635239991",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Levante UD",
+   "player": "Álex Primo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 莱万特第 11 位（5 分），上轮 0-0 平马拉加；仅 Etta Eyong（肌肉伤）、Álex Primo 两处减员",
+   "message_id": "1548668909635239991",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Barcelona",
+   "player": "de Jong",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- 巴萨联赛 4 战全胜领跑（进 17 失 2），周中欧冠 5-1 费耶诺德、上轮同城客场 5-0 瓦伦西亚；伤停仅长期病号 de Jong / Bardghji，无停赛，Eric García 戴面具复出，Yamal/Raphinha/Pedri/Rodri 齐整",
+   "message_id": "1548668909635239991",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Barcelona",
+   "player": "Bardghji",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- 巴萨联赛 4 战全胜领跑（进 17 失 2），周中欧冠 5-1 费耶诺德、上轮同城客场 5-0 瓦伦西亚；伤停仅长期病号 de Jong / Bardghji，无停赛，Eric García 戴面具复出，Yamal/Raphinha/Pedri/Rodri 齐整",
+   "message_id": "1548668909635239991",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Barcelona",
+   "player": "Eric García",
+   "type": "returning",
+   "detail": "戴面具复出",
+   "quote": "- 巴萨联赛 4 战全胜领跑（进 17 失 2），周中欧冠 5-1 费耶诺德、上轮同城客场 5-0 瓦伦西亚；伤停仅长期病号 de Jong / Bardghji，无停赛，Eric García 戴面具复出，Yamal/Raphinha/Pedri/Rodri 齐整",
+   "message_id": "1548668909635239991",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

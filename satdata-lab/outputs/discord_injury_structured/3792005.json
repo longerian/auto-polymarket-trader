@@ -1,0 +1,84 @@
+{
+ "market_id": "3792005",
+ "match": "FC Schalke 04 vs FC Bayern München",
+ "kickoff": "2026-09-05T16:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "FC Schalke 04",
+   "player": "Schallenberg",
+   "type": "suspension",
+   "detail": "停赛（主帅发布会确认）",
+   "quote": "- 沙尔克：Schallenberg 停赛（主帅 Muslić 发布会确认，Tanaka 顶替）、Gantenbein/Lasme/Gülasi 伤缺、Karaman 存疑；升班马首轮 0-3 负奥格斯堡",
+   "message_id": "1545811248749346927",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Schalke 04",
+   "player": "Gantenbein",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 沙尔克：Schallenberg 停赛（主帅 Muslić 发布会确认，Tanaka 顶替）、Gantenbein/Lasme/Gülasi 伤缺、Karaman 存疑；升班马首轮 0-3 负奥格斯堡",
+   "message_id": "1545811248749346927",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Schalke 04",
+   "player": "Lasme",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 沙尔克：Schallenberg 停赛（主帅 Muslić 发布会确认，Tanaka 顶替）、Gantenbein/Lasme/Gülasi 伤缺、Karaman 存疑；升班马首轮 0-3 负奥格斯堡",
+   "message_id": "1545811248749346927",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Schalke 04",
+   "player": "Gülasi",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 沙尔克：Schallenberg 停赛（主帅 Muslić 发布会确认，Tanaka 顶替）、Gantenbein/Lasme/Gülasi 伤缺、Karaman 存疑；升班马首轮 0-3 负奥格斯堡",
+   "message_id": "1545811248749346927",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Schalke 04",
+   "player": "Karaman",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 沙尔克：Schallenberg 停赛（主帅 Muslić 发布会确认，Tanaka 顶替）、Gantenbein/Lasme/Gülasi 伤缺、Karaman 存疑；升班马首轮 0-3 负奥格斯堡",
+   "message_id": "1545811248749346927",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Bayern München",
+   "player": "Musiala",
+   "type": "injury",
+   "detail": "患病缺阵",
+   "quote": "- 拜仁：八连胜开局，Musiala（患病）与 Gnabry 缺阵，轮换深度充足",
+   "message_id": "1545811248749346927",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Bayern München",
+   "player": "Gnabry",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 拜仁：八连胜开局，Musiala（患病）与 Gnabry 缺阵，轮换深度充足",
+   "message_id": "1545811248749346927",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 2,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

@@ -1,0 +1,64 @@
+{
+ "market_id": "4016645",
+ "match": "SV 07 Elversberg vs FC Bayern München",
+ "kickoff": "2026-09-13T15:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "SV 07 Elversberg",
+   "player": "Zimmerschied",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Bayern 仅 Gnabry（训练落后）等边缘缺阵，Kane 周中欧冠连续 8 场破门、Musiala 病愈复出即进球；Elversberg 缺 Zimmerschied/Seifert + Wagner 停赛",
+   "message_id": "1548687854203306066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SV 07 Elversberg",
+   "player": "Seifert",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Bayern 仅 Gnabry（训练落后）等边缘缺阵，Kane 周中欧冠连续 8 场破门、Musiala 病愈复出即进球；Elversberg 缺 Zimmerschied/Seifert + Wagner 停赛",
+   "message_id": "1548687854203306066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SV 07 Elversberg",
+   "player": "Wagner",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 伤停刷新：Bayern 仅 Gnabry（训练落后）等边缘缺阵，Kane 周中欧冠连续 8 场破门、Musiala 病愈复出即进球；Elversberg 缺 Zimmerschied/Seifert + Wagner 停赛",
+   "message_id": "1548687854203306066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Bayern München",
+   "player": "Gnabry",
+   "type": "injury",
+   "detail": "训练落后，边缘缺阵",
+   "quote": "- 伤停刷新：Bayern 仅 Gnabry（训练落后）等边缘缺阵，Kane 周中欧冠连续 8 场破门、Musiala 病愈复出即进球；Elversberg 缺 Zimmerschied/Seifert + Wagner 停赛",
+   "message_id": "1548687854203306066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Bayern München",
+   "player": "Musiala",
+   "type": "returning",
+   "detail": "病愈复出即进球",
+   "quote": "- 伤停刷新：Bayern 仅 Gnabry（训练落后）等边缘缺阵，Kane 周中欧冠连续 8 场破门、Musiala 病愈复出即进球；Elversberg 缺 Zimmerschied/Seifert + Wagner 停赛",
+   "message_id": "1548687854203306066",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

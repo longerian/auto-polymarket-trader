@@ -1,0 +1,94 @@
+{
+ "market_id": "3772660",
+ "match": "Ipswich Town FC vs Liverpool FC",
+ "kickoff": "2026-09-04T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Ipswich Town FC",
+   "player": "Philogene-Bidace",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 双方伤停：Ipswich 缺 Philogene-Bidace/Matusiwa/Taylor；Liverpool 缺 Ekitike/Leoni/Bradley",
+   "message_id": "1545479413356036206",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Ipswich Town FC",
+   "player": "Matusiwa",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 双方伤停：Ipswich 缺 Philogene-Bidace/Matusiwa/Taylor；Liverpool 缺 Ekitike/Leoni/Bradley",
+   "message_id": "1545479413356036206",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Ipswich Town FC",
+   "player": "Taylor",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 双方伤停：Ipswich 缺 Philogene-Bidace/Matusiwa/Taylor；Liverpool 缺 Ekitike/Leoni/Bradley",
+   "message_id": "1545479413356036206",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Liverpool FC",
+   "player": "Ekitike",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 双方伤停：Ipswich 缺 Philogene-Bidace/Matusiwa/Taylor；Liverpool 缺 Ekitike/Leoni/Bradley",
+   "message_id": "1545479413356036206",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Liverpool FC",
+   "player": "Leoni",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 双方伤停：Ipswich 缺 Philogene-Bidace/Matusiwa/Taylor；Liverpool 缺 Ekitike/Leoni/Bradley",
+   "message_id": "1545479413356036206",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Liverpool FC",
+   "player": "Bradley",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 双方伤停：Ipswich 缺 Philogene-Bidace/Matusiwa/Taylor；Liverpool 缺 Ekitike/Leoni/Bradley",
+   "message_id": "1545479413356036206",
+   "pit_class": "t2"
+  },
+  {
+   "side": "unknown",
+   "team_name": "",
+   "player": "Gomez",
+   "type": "injury",
+   "detail": "确认缺席，下周才恢复合练（T-24 乐观暗示被纠正）",
+   "quote": "- Iraola 赛前发布会（T-1）：Gomez 确认缺席（下周才恢复合练，纠正了 T-24 的乐观暗示）；Chiesa 接近复出但存疑；新援 Barcola（£123m）可用、可能首秀",
+   "message_id": "1545479413356036206",
+   "pit_class": "t2"
+  },
+  {
+   "side": "unknown",
+   "team_name": "",
+   "player": "Chiesa",
+   "type": "doubt",
+   "detail": "接近复出但存疑",
+   "quote": "- Iraola 赛前发布会（T-1）：Gomez 确认缺席（下周才恢复合练，纠正了 T-24 的乐观暗示）；Chiesa 接近复出但存疑；新援 Barcola（£123m）可用、可能首秀",
+   "message_id": "1545479413356036206",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

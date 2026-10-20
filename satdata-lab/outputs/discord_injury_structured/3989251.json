@@ -1,0 +1,13 @@
+{
+ "market_id": "3989251",
+ "match": "Liverpool FC vs Fulham FC",
+ "kickoff": "2026-09-12T14:00:00+00:00",
+ "records": [],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "empty"
+}

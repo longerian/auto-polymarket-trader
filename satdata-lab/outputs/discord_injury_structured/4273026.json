@@ -1,0 +1,74 @@
+{
+ "market_id": "4273026",
+ "match": "Tottenham Hotspur FC vs Aston Villa FC",
+ "kickoff": "2026-09-19T11:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Simons",
+   "type": "injury",
+   "detail": "攻击线伤情严重，缺阵",
+   "quote": "- 双方开季 4 轮不胜（热刺 17 名 2 分 / 维拉 19 名 1 分），热刺攻击线伤情严重（Simons/Kulusevski/Odobert/Mudryk 缺阵，Porro/Udogie 存疑）",
+   "message_id": "1550115536380235789",
+   "pit_class": "t24"
+  },
+  {
+   "side": "home",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Kulusevski",
+   "type": "injury",
+   "detail": "攻击线伤情严重，缺阵",
+   "quote": "- 双方开季 4 轮不胜（热刺 17 名 2 分 / 维拉 19 名 1 分），热刺攻击线伤情严重（Simons/Kulusevski/Odobert/Mudryk 缺阵，Porro/Udogie 存疑）",
+   "message_id": "1550115536380235789",
+   "pit_class": "t24"
+  },
+  {
+   "side": "home",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Odobert",
+   "type": "injury",
+   "detail": "攻击线伤情严重，缺阵",
+   "quote": "- 双方开季 4 轮不胜（热刺 17 名 2 分 / 维拉 19 名 1 分），热刺攻击线伤情严重（Simons/Kulusevski/Odobert/Mudryk 缺阵，Porro/Udogie 存疑）",
+   "message_id": "1550115536380235789",
+   "pit_class": "t24"
+  },
+  {
+   "side": "home",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Mudryk",
+   "type": "injury",
+   "detail": "攻击线伤情严重，缺阵",
+   "quote": "- 双方开季 4 轮不胜（热刺 17 名 2 分 / 维拉 19 名 1 分），热刺攻击线伤情严重（Simons/Kulusevski/Odobert/Mudryk 缺阵，Porro/Udogie 存疑）",
+   "message_id": "1550115536380235789",
+   "pit_class": "t24"
+  },
+  {
+   "side": "home",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Porro",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 双方开季 4 轮不胜（热刺 17 名 2 分 / 维拉 19 名 1 分），热刺攻击线伤情严重（Simons/Kulusevski/Odobert/Mudryk 缺阵，Porro/Udogie 存疑）",
+   "message_id": "1550115536380235789",
+   "pit_class": "t24"
+  },
+  {
+   "side": "home",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Udogie",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 双方开季 4 轮不胜（热刺 17 名 2 分 / 维拉 19 名 1 分），热刺攻击线伤情严重（Simons/Kulusevski/Odobert/Mudryk 缺阵，Porro/Udogie 存疑）",
+   "message_id": "1550115536380235789",
+   "pit_class": "t24"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 0,
+  "home_doubt": 2,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

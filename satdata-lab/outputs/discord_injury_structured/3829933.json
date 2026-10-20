@@ -1,0 +1,74 @@
+{
+ "market_id": "3829933",
+ "match": "Angers SCO vs Stade Rennais FC 1901",
+ "kickoff": "2026-09-06T15:15:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Angers SCO",
+   "player": "Koffi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 雷恩 2 战 4 分、Lepaul 连续进球；昂热 Koffi/Ekomié/Koyalipou 缺阵、van den Boomen 伤疑，主场曾 0-2 负里尔",
+   "message_id": "1546147494747181189",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Angers SCO",
+   "player": "Ekomié",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 雷恩 2 战 4 分、Lepaul 连续进球；昂热 Koffi/Ekomié/Koyalipou 缺阵、van den Boomen 伤疑，主场曾 0-2 负里尔",
+   "message_id": "1546147494747181189",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Angers SCO",
+   "player": "Koyalipou",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 雷恩 2 战 4 分、Lepaul 连续进球；昂热 Koffi/Ekomié/Koyalipou 缺阵、van den Boomen 伤疑，主场曾 0-2 负里尔",
+   "message_id": "1546147494747181189",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Angers SCO",
+   "player": "van den Boomen",
+   "type": "doubt",
+   "detail": "伤疑",
+   "quote": "- 雷恩 2 战 4 分、Lepaul 连续进球；昂热 Koffi/Ekomié/Koyalipou 缺阵、van den Boomen 伤疑，主场曾 0-2 负里尔",
+   "message_id": "1546147494747181189",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Angers SCO",
+   "player": "Raolisoa",
+   "type": "returning",
+   "detail": "回归已核",
+   "quote": "- missing-signals 登记表无 Ligue 1 命中条目；必查项（伤停/首发/官方名单）已刷新：Gilli 20 人名单、Raolisoa 回归已核",
+   "message_id": "1546147494747181189",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Stade Rennais FC 1901",
+   "player": "Samba",
+   "type": "doubt",
+   "detail": "门将伤疑",
+   "quote": "- 反面：雷恩两场均被追平后逆转（2 场丢 4 球），Samba 门将伤疑，平局风险 ~25%，置信不足以 high",
+   "message_id": "1546147494747181189",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 0,
+  "home_doubt": 1,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

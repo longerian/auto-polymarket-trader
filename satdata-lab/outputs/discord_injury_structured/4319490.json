@@ -1,0 +1,13 @@
+{
+ "market_id": "4319490",
+ "match": "FC Schalke 04 vs SV 07 Elversberg",
+ "kickoff": "2026-09-20T15:30:00+00:00",
+ "records": [],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "empty"
+}

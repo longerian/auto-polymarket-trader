@@ -1,0 +1,144 @@
+{
+ "market_id": "4323335",
+ "match": "Getafe CF vs Málaga CF",
+ "kickoff": "2026-09-20T12:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Getafe CF",
+   "player": "Abqar",
+   "type": "injury",
+   "detail": "伤停缺阵5人之一",
+   "quote": "- Getafe 缺阵 5 人：Abqar/Juanmi/Uche/Femenía 伤停 + Mario Martín 停赛，Mayoral 疑伤（La Opinión de Málaga，赛前 2h 刷新）",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Getafe CF",
+   "player": "Juanmi",
+   "type": "injury",
+   "detail": "伤停缺阵5人之一",
+   "quote": "- Getafe 缺阵 5 人：Abqar/Juanmi/Uche/Femenía 伤停 + Mario Martín 停赛，Mayoral 疑伤（La Opinión de Málaga，赛前 2h 刷新）",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Getafe CF",
+   "player": "Uche",
+   "type": "injury",
+   "detail": "伤停缺阵5人之一",
+   "quote": "- Getafe 缺阵 5 人：Abqar/Juanmi/Uche/Femenía 伤停 + Mario Martín 停赛，Mayoral 疑伤（La Opinión de Málaga，赛前 2h 刷新）",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Getafe CF",
+   "player": "Femenía",
+   "type": "injury",
+   "detail": "伤停缺阵5人之一",
+   "quote": "- Getafe 缺阵 5 人：Abqar/Juanmi/Uche/Femenía 伤停 + Mario Martín 停赛，Mayoral 疑伤（La Opinión de Málaga，赛前 2h 刷新）",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Getafe CF",
+   "player": "Mario Martín",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- Getafe 缺阵 5 人：Abqar/Juanmi/Uche/Femenía 伤停 + Mario Martín 停赛，Mayoral 疑伤（La Opinión de Málaga，赛前 2h 刷新）",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Getafe CF",
+   "player": "Mayoral",
+   "type": "doubt",
+   "detail": "疑伤",
+   "quote": "- Getafe 缺阵 5 人：Abqar/Juanmi/Uche/Femenía 伤停 + Mario Martín 停赛，Mayoral 疑伤（La Opinión de Málaga，赛前 2h 刷新）",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Cajuste",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- Málaga 伤情更重：Cajuste/Murillo/Ochoa/Lobete 长期缺阵，Calero 刚恢复部分训练，Abaida 个人原因缺席，Aznou 胃病毒疑",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Murillo",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- Málaga 伤情更重：Cajuste/Murillo/Ochoa/Lobete 长期缺阵，Calero 刚恢复部分训练，Abaida 个人原因缺席，Aznou 胃病毒疑",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Ochoa",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- Málaga 伤情更重：Cajuste/Murillo/Ochoa/Lobete 长期缺阵，Calero 刚恢复部分训练，Abaida 个人原因缺席，Aznou 胃病毒疑",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Lobete",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- Málaga 伤情更重：Cajuste/Murillo/Ochoa/Lobete 长期缺阵，Calero 刚恢复部分训练，Abaida 个人原因缺席，Aznou 胃病毒疑",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Calero",
+   "type": "doubt",
+   "detail": "刚恢复部分训练",
+   "quote": "- Málaga 伤情更重：Cajuste/Murillo/Ochoa/Lobete 长期缺阵，Calero 刚恢复部分训练，Abaida 个人原因缺席，Aznou 胃病毒疑",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Abaida",
+   "type": "rest",
+   "detail": "个人原因缺席",
+   "quote": "- Málaga 伤情更重：Cajuste/Murillo/Ochoa/Lobete 长期缺阵，Calero 刚恢复部分训练，Abaida 个人原因缺席，Aznou 胃病毒疑",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Málaga CF",
+   "player": "Aznou",
+   "type": "doubt",
+   "detail": "胃病毒疑",
+   "quote": "- Málaga 伤情更重：Cajuste/Murillo/Ochoa/Lobete 长期缺阵，Calero 刚恢复部分训练，Abaida 个人原因缺席，Aznou 胃病毒疑",
+   "message_id": "1551171653084516353",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 5,
+  "home_doubt": 1,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

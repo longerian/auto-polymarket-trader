@@ -1,0 +1,54 @@
+{
+ "market_id": "3770178",
+ "match": "Genoa CFC vs Como 1907",
+ "kickoff": "2026-09-04T18:45:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Genoa CFC",
+   "player": "Venturino",
+   "type": "injury",
+   "detail": "缺席（无停赛）",
+   "quote": "- **伤停刷新**：Genoa 无停赛，Venturino/Nuredini/Havel 缺席；Como 无停赛，Addai 伤缺（预计第6轮复出）",
+   "message_id": "1545476309600182395",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Genoa CFC",
+   "player": "Nuredini",
+   "type": "injury",
+   "detail": "缺席（无停赛）",
+   "quote": "- **伤停刷新**：Genoa 无停赛，Venturino/Nuredini/Havel 缺席；Como 无停赛，Addai 伤缺（预计第6轮复出）",
+   "message_id": "1545476309600182395",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Genoa CFC",
+   "player": "Havel",
+   "type": "injury",
+   "detail": "缺席（无停赛）",
+   "quote": "- **伤停刷新**：Genoa 无停赛，Venturino/Nuredini/Havel 缺席；Como 无停赛，Addai 伤缺（预计第6轮复出）",
+   "message_id": "1545476309600182395",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Como 1907",
+   "player": "Addai",
+   "type": "injury",
+   "detail": "伤缺，预计第6轮复出",
+   "quote": "- **伤停刷新**：Genoa 无停赛，Venturino/Nuredini/Havel 缺席；Como 无停赛，Addai 伤缺（预计第6轮复出）",
+   "message_id": "1545476309600182395",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

@@ -1,0 +1,64 @@
+{
+ "market_id": "4016607",
+ "match": "Lille OSC vs ES Troyes AC",
+ "kickoff": "2026-09-13T13:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Lille OSC",
+   "player": "Igamane",
+   "type": "injury",
+   "detail": "膝伤缺阵",
+   "quote": "- Lille 联赛开局不败（2胜1平），阵容接近完整（仅 Igamane 膝伤、Bodart 离队），Mbappé 欧战红牌不影响联赛",
+   "message_id": "1548653751559131271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "ES Troyes AC",
+   "player": "Boura",
+   "type": "injury",
+   "detail": "升班马防线伤停集中，缺席",
+   "quote": "- Troyes 升班马防线伤停集中（Boura、Titi、Gozzi 缺席，Fatah 腘绳肌撕裂），上场 2-6 惨败 Strasbourg",
+   "message_id": "1548653751559131271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "ES Troyes AC",
+   "player": "Titi",
+   "type": "injury",
+   "detail": "升班马防线伤停集中，缺席",
+   "quote": "- Troyes 升班马防线伤停集中（Boura、Titi、Gozzi 缺席，Fatah 腘绳肌撕裂），上场 2-6 惨败 Strasbourg",
+   "message_id": "1548653751559131271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "ES Troyes AC",
+   "player": "Gozzi",
+   "type": "injury",
+   "detail": "升班马防线伤停集中，缺席",
+   "quote": "- Troyes 升班马防线伤停集中（Boura、Titi、Gozzi 缺席，Fatah 腘绳肌撕裂），上场 2-6 惨败 Strasbourg",
+   "message_id": "1548653751559131271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "ES Troyes AC",
+   "player": "Fatah",
+   "type": "injury",
+   "detail": "腘绳肌撕裂",
+   "quote": "- Troyes 升班马防线伤停集中（Boura、Titi、Gozzi 缺席，Fatah 腘绳肌撕裂），上场 2-6 惨败 Strasbourg",
+   "message_id": "1548653751559131271",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 4,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

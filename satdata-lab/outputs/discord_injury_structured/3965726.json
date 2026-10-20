@@ -1,0 +1,16 @@
+{
+ "market_id": "3965726",
+ "match": "1. FC Union Berlin vs FC Schalke 04",
+ "kickoff": "2026-09-11T18:30:00+00:00",
+ "records": [],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "team_level_only",
+ "team_level_notes": [
+  "T-24 扫描：沙尔克刚 0-0 逼平拜仁 + 伤停名单双长，contrary_case 较重（队伍级，无球员名）"
+ ]
+}
