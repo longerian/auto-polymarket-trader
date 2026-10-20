@@ -25,6 +25,14 @@
         ]
       }
     ],
-    "reason": "low_confidence"
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-20T00:26:27.334702+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-20 08:25 用户裁定",
+      "note": "双判一致 CLEAR 但置信度<0.80，程序性复核；沿用先例（评研究质量非赛果）裁 CLEAR"
+    }
   }
 ]
