@@ -1,0 +1,12 @@
+{
+ "market_id": "4016609",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.64,
+  "draw": 0.21,
+  "away": 0.15
+ },
+ "confidence": "high",
+ "evidence": "**Reasoning:** - **Elo:** Leipzig +125.3 over Hamburg (home advantage already baked in) → expected-score ~0.67, a strong favorite baseline. - **Table/form:** Hamburg sit 18th (dead last), winless, scoreless (0 GF), and −7 GD after two matches, including a 0–5 home thrashing by Mainz where they managed 1 shot on target. Leipzig are mid-table (9th) with a mixed but solid start, and their home form i…",
+ "veto_reasons": []
+}

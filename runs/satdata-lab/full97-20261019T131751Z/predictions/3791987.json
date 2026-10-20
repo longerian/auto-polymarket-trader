@@ -1,0 +1,12 @@
+{
+ "market_id": "3791987",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.34,
+  "draw": 0.26,
+  "away": 0.4
+ },
+ "confidence": "low",
+ "evidence": "Elversberg has the higher Elo and the better current snapshot, while M’gladbach are bottom-half after a heavy opening defeat. However, one-match form is noisy: Elversberg’s 3–2 win came despite being outshot by Leverkusen, and M’gladbach’s home record last season was respectable. The Elo gap is modest once home context is considered, so this looks close rather than a strong away lock.",
+ "veto_reasons": []
+}

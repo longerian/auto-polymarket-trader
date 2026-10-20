@@ -1,0 +1,12 @@
+{
+ "market_id": "5098083",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.69,
+  "draw": 0.2,
+  "away": 0.11
+ },
+ "confidence": "high",
+ "evidence": "## Analysis **Elo gap (+206.4 for Atalanta):** This is a large differential, roughly equivalent to a strong favorite at home. The ratings already embed home advantage, so the raw gap of 206 points translates to roughly a 72–75% expected score expectation for Atalanta in a neutral Elo model. **Table position:** Atalanta sit 11th (6 pts) while Venezia are bottom (20th, 0 pts, 0 wins in 5, GD -9, 13 …",
+ "veto_reasons": []
+}

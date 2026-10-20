@@ -1,0 +1,12 @@
+{
+ "market_id": "3829950",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.45,
+  "draw": 0.27,
+  "away": 0.28
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning: - **Elo**: Marseille +17.7 is a very small gap once home advantage (~+65) is already baked in, giving Marseille only a slight expected-score edge (~52–53%), i.e. a marginal home lean at best. - **Table/form**: Early-season sample is tiny, but Paris FC are unbeaten (rank 4, 0 goals conceded) while Marseille are 8th and were beaten 0-2 at Monaco. Paris FC also beat PSG to end last season,…",
+ "veto_reasons": []
+}

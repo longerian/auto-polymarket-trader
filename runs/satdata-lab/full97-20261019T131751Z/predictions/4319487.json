@@ -1,0 +1,12 @@
+{
+ "market_id": "4319487",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.19,
+  "draw": 0.25,
+  "away": 0.56
+ },
+ "confidence": "medium",
+ "evidence": "Analysis: - **Elo gap**: Lille leads by ~195 points even after Nice's home advantage (~65) is built in — a large quality gap, pointing strongly to the away side. - **Table/form**: Nice sit 18th, winless (0W 2D 2L, just 1 goal scored in 4 games); Lille sit 2nd, unbeaten (3W 1D 0L). Both attack (Lille 7 GF / 2 GA) and defense favor Lille. - **Shots/underlying numbers**: Nice's matches are low-event …",
+ "veto_reasons": []
+}

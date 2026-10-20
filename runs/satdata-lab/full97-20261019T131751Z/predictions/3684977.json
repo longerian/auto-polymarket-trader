@@ -1,0 +1,12 @@
+{
+ "market_id": "3684977",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.52,
+  "draw": 0.25,
+  "away": 0.23
+ },
+ "confidence": "medium",
+ "evidence": "Elo gives Atalanta a clear edge: +69.9 raw, ~+135 once the embedded home advantage is accounted for, which translates to a roughly 0.65–0.69 Elo expectancy. The early table is a tiny sample but nods the same way (Atalanta won 2–1; Bologna lost 0–1 at home to Lazio). Over the last 10, Atalanta are 4W-3D-3L vs Bologna’s 3W-2D-5L, though the underlying shots warn against overconfidence: Atalanta were…",
+ "veto_reasons": []
+}

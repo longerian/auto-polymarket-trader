@@ -1,0 +1,12 @@
+{
+ "market_id": "3770178",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.17,
+  "draw": 0.24,
+  "away": 0.59
+ },
+ "confidence": "medium",
+ "evidence": "- **Elo**: Como (1632.4) leads Genoa (1445.9) by 186.5 even *after* the ~+65 home edge is baked in, implying a strong genuine superiority (raw expected-score ≈ 25/75). - **Table**: Como 8th on 4 pts (3:2); Genoa 16th on 0 pts (0:3), winless and goalless so far. - **Form**: Genoa are winless in 7 (L,L,L,L,D,D,L most recent), with only 5 goals in their last 10 and 0 in their last 3. Como are unbeate…",
+ "veto_reasons": []
+}

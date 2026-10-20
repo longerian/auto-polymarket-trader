@@ -1,0 +1,12 @@
+{
+ "market_id": "3791912",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.57,
+  "draw": 0.24,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "**Reasoning:** - **Elo:** Lens lead by ~122 points, and since home advantage (~+65) is already embedded in the ratings, this is a sizable quality gap — the Elo expectation implies Lens pick up roughly 0.67 expected points share (win + half draw), i.e., a clear favorite but not overwhelming. - **Table/form:** Early-season sample (2 games), but Lens sit 7th with a win and a narrow away loss, while L…",
+ "veto_reasons": []
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "5015068",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.64,
+  "draw": 0.22,
+  "away": 0.14
+ },
+ "confidence": "high",
+ "evidence": "Reasoning: Real Madrid holds a clear edge across every signal. The Elo gap (+104.9, with home advantage baked in) corresponds to roughly a 65% expected result share for the home side. The table gap is substantial (15 vs 8 points, +10 vs +1 GD after 7 rounds). Madrid's form is strong at home (4-1, 4-0, 4-1 wins with dominant shot counts), while Villarreal has been inconsistent, though their last tw…",
+ "veto_reasons": []
+}

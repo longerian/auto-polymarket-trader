@@ -1,0 +1,12 @@
+{
+ "market_id": "4273026",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.35,
+  "draw": 0.33,
+  "away": 0.32
+ },
+ "confidence": "low",
+ "evidence": "Reasoning: - **Elo**: Villa +79 higher, but home advantage (~+65) is already embedded, so the effective gap is only ~14 in Villa's favor — a near coin-flip. - **Table/form**: Both sides are winless and bottom-half (Spurs 17th, 2 pts; Villa 19th, 1 pt). Spurs have scored 0 goals in 4 games; Villa just 1. Spurs' last two are 0-0 draws with credible shot volume; Villa are leaking chances (22 shots co…",
+ "veto_reasons": []
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "4019529",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.44,
+  "draw": 0.31,
+  "away": 0.25
+ },
+ "confidence": "low",
+ "evidence": "The Elo gap is minimal (+5.6 with home advantage already embedded), so the match is close to a coin-flip with a slight lean to Celta. The table shows both winless and near the bottom: Celta are a bit more stable (3 draws in 5, 2:5) while Malaga have the weaker attack/defense profile (1:7 in 4). Celta’s recent form is draw-heavy with modest shot creation; Malaga have struggled for shots on target o…",
+ "veto_reasons": []
+}

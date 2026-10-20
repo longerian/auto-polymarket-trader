@@ -1,0 +1,12 @@
+{
+ "market_id": "3989227",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.47,
+  "draw": 0.27,
+  "away": 0.26
+ },
+ "confidence": "medium",
+ "evidence": "- **Elo:** Raw gap is Hull +5.9, but with ~+65 home advantage baked in, Chelsea’s *effective* edge at Stamford Bridge is roughly +59 Elo — a clear but not commanding home-favorite position (expected score ≈ 0.58). - **Table/form (small 3-game sample):** Hull are the surprise package — unbeaten (2W 1D), 0 goals conceded, three clean sheets, including a 2–0 home win over Man Utd and a gritty 1–0 at …",
+ "veto_reasons": []
+}

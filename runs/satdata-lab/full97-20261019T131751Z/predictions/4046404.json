@@ -1,0 +1,12 @@
+{
+ "market_id": "4046404",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.23,
+  "draw": 0.25,
+  "away": 0.52
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning from the snapshot: - **Elo:** Juventus are ~131.7 clear, and even after the built-in ~65 home edge the effective gap is ~67 in Juventus' favour — a solid away lean (~55–60% win expectancy territory before the draw is carved out). - **Table/season start:** Juventus unbeaten (2W 1D 0L) with an elite 4:1 goal line; Sassuolo are mid-table (1W 1D 1L, 5:5), defensively open. - **Form/shots:** …",
+ "veto_reasons": []
+}

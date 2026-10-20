@@ -1,0 +1,12 @@
+{
+ "market_id": "3691276",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.47,
+  "draw": 0.29,
+  "away": 0.24
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning: - **Elo:** Raw ratings favor Getafe by 8.5, but applying the ~+65 home edge gives Osasuna an effective edge of ~+56 Elo — a modest home lean (roughly high-50s % win expectancy before splitting out draws). - **Table/form:** Early-season Osasuna are unbeaten (W at Celta, D vs Levante) with a +1 GD and strong shot control (13-4 and 12-11, SOT 7-1 vs Levante). Getafe are 1W-1L with a -2 GD;…",
+ "veto_reasons": []
+}

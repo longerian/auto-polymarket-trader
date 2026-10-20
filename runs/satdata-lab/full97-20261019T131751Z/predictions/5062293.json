@@ -1,0 +1,12 @@
+{
+ "market_id": "5062293",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.57,
+  "draw": 0.25,
+  "away": 0.18
+ },
+ "confidence": "medium",
+ "evidence": "- **Elo:** Rennes lead by +106.8 even with home advantage already baked in, so they are the clearly stronger side. A pure Elo expected-score (~0.65) maps to roughly home ~0.57 / draw ~0.25 / away ~0.18. - **Table:** Rennes 5th (10 pts) vs Auxerre 11th (6 pts); Auxerre's GD -5 and 12 goals conceded hint at a leaky defense. - **Form:** Rennes are unbeaten at home this season (Marseille 1-0, Le Mans …",
+ "veto_reasons": []
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "4312337",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.7,
+  "draw": 0.18,
+  "away": 0.12
+ },
+ "confidence": "high",
+ "evidence": "Elo gap is a strong ~141 points in Milan’s favor with home edge baked in, pointing to a clear favorite. The table shows Milan unbeaten (2W-2D) with a +3 GD versus Lecce at 12th with a −2 GD. Underlying shots support Milan too: Lecce’s two wins came while being heavily outshot (7-19 vs Monza, 12-19 at Venezia), suggesting fortune rather than dominance, whereas Milan generally controls shot volume. …",
+ "veto_reasons": []
+}

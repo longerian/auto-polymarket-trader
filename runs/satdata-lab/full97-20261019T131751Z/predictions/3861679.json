@@ -1,0 +1,12 @@
+{
+ "market_id": "3861679",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.44,
+  "draw": 0.29,
+  "away": 0.27
+ },
+ "confidence": "low",
+ "evidence": "**Reasoning:** - **Elo:** Cagliari leads by +25.9, with home advantage (~+65) already embedded in the ratings. This makes Cagliari a modest, not strong, favorite — typical of a lower-mid-table home side vs a lower-mid-table away side. - **Table:** Identical records (1W-0D-1L, 3 pts), but Cagliari's GD (0) is healthier than Lecce's (-2), reflecting Lecce's 0-4 home thrashing by Roma. - **Form:** Bo…",
+ "veto_reasons": []
+}

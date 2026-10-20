@@ -1,0 +1,7 @@
+HTTP 429, retry 1 in 120s
+HTTP 429, retry 2 in 1200s
+HTTP 429, retry 3 in 1200s
+[10/30] flushed; last=4273050 {'home': 0.18, 'draw': 0.25, 'away': 0.57}
+[20/30] flushed; last=5009006 {'home': 0.58, 'draw': 0.24, 'away': 0.18}
+[30/30] flushed; last=5098083 {'home': 0.69, 'draw': 0.2, 'away': 0.11}
+run full97-20261019T131751Z: 72/72 predictions on disk; skipped=[]

@@ -1,0 +1,12 @@
+{
+ "market_id": "4019525",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.7,
+  "draw": 0.18,
+  "away": 0.12
+ },
+ "confidence": "high",
+ "evidence": "**Reasoning** - **Elo:** +154.3 gap in Madrid's favour (~71% expected score) — Madrid are clear favourites, and home advantage is already baked in, so this is a strong raw signal. - **Table/quality:** 3rd vs 14th; Madrid +7 GD vs Vallecano −3 GD after 4 rounds, a sizeable early-season quality gap. - **Form:** Madrid's only loss was a 0–1 at Betis despite 20 shots (unlucky/variance-heavy), while th…",
+ "veto_reasons": []
+}

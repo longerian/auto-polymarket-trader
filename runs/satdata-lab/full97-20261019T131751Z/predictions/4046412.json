@@ -1,0 +1,12 @@
+{
+ "market_id": "4046412",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.64,
+  "draw": 0.23,
+  "away": 0.13
+ },
+ "confidence": "high",
+ "evidence": "Reasoning from the data: - **Elo:** Como leads by +207.8, with home advantage already embedded. That maps to roughly a 0.75–0.78 expected result for Como — a strong favorite. - **Table/form:** Como sits 6th, unbeaten (2W-1D, 7:3) and scoring freely away from home (4-1 at Genoa, 2-1 at Napoli, 20+ shots each time). Parma is 17th, winless (0W-1D-2L), with just 1 goal in 3 games and heavily outshot (…",
+ "veto_reasons": []
+}
