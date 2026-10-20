@@ -1416,37 +1416,85 @@ def test_each_invocation_makes_exactly_one_bounded_shard_observation(
             assert unbounded_shard_listings[0] == 0
 
 
+def _plant_co_tenants(shard: Path, prefix: str, count: int, digest: str) -> None:
+    """Plant grammar-valid sibling co-tenant content leaves."""
+
+    for index in range(count):
+        sibling = prefix + f"{index:062x}"
+        assert sibling != digest
+        (shard / f"{sibling}.json").write_bytes(b"co-tenant")
+
+
 @posix_only
-def test_shard_observation_overflows_fail_closed_at_the_cap(tmp_path):
-    with c4b1._attempt_scene(tmp_path, "cap.db") as scene:
+def test_fresh_staging_admits_at_the_headroom_boundary_and_recovers(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "cap-admit.db") as scene:
         completion = _committed(scene)
         content = _derived(completion, 1)
         root = _init_root(tmp_path)
         shard = _plant_shard(root, content.sha256)
         prefix = content.sha256[:2]
-        # Exactly the cap of grammar-valid sibling co-tenant names:
-        # the one bounded observation is at the ceiling and staging
-        # proceeds.
-        for index in range(_SHARD_NAME_CAP):
-            sibling = prefix + f"{index:062x}"
-            assert sibling != content.sha256
-            (shard / f"{sibling}.json").write_bytes(b"co-tenant")
+        # Exactly the admissible boundary: the observed names leave
+        # the three frozen crash-boundary slots free (payload
+        # temporary, record temporary, intent leaf), so staging
+        # proceeds and the durable state stays inspectable.
+        _plant_co_tenants(shard, prefix, _SHARD_NAME_CAP - 3, content.sha256)
         assert stage_sidecar_child_input_content(
             root, completion, 1
         ) is SidecarChildInputStagingDisposition.OWNED_NOT_PUBLISHED
-        # One entry beyond the cap — the staged pair now occupies the
-        # shard too — overflows the next observation: the fixed
-        # conflict fires before any mutation, the tree is
-        # byte-identical, and this digest still owns exactly what it
-        # owned before.
+        # The next invocation's single bounded observation still sees
+        # every entry — the writer never manufactured an unrecoverable
+        # overflow — and the frozen recovery continuation replays.
+        assert stage_sidecar_child_input_content(
+            root, completion, 1
+        ) is SidecarChildInputStagingDisposition.OWNED_NOT_PUBLISHED
+        assert not _target(root, content.sha256).exists()
+        assert not _commit_path(root, content.sha256).exists()
+
+
+@posix_only
+def test_fresh_staging_without_headroom_refuses_before_mutation(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "cap-headroom.db") as scene:
+        completion = _committed(scene)
+        content = _derived(completion, 1)
+        root = _init_root(tmp_path)
+        shard = _plant_shard(root, content.sha256)
+        _plant_co_tenants(
+            shard, content.sha256[:2], _SHARD_NAME_CAP - 2, content.sha256
+        )
+        # One slot short of the frozen headroom: the observation
+        # itself succeeds, but the fresh transition is refused before
+        # any mutation — the tree is byte-identical and this digest
+        # owns nothing.
         before = _tree_snapshot(root)
         _assert_staging_rejects(
             lambda: stage_sidecar_child_input_content(root, completion, 1),
             _STAGING_CONFLICT_TEXT,
         )
         assert _tree_snapshot(root) == before
-        assert not _target(root, content.sha256).exists()
-        assert not _commit_path(root, content.sha256).exists()
+        assert not _intent_path(root, content.sha256).exists()
+        assert not any(shard.glob(f".{content.sha256}.*"))
+
+
+@posix_only
+def test_shard_observation_overflows_fail_closed_at_the_cap(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "cap-overflow.db") as scene:
+        completion = _committed(scene)
+        content = _derived(completion, 1)
+        root = _init_root(tmp_path)
+        shard = _plant_shard(root, content.sha256)
+        _plant_co_tenants(
+            shard, content.sha256[:2], _SHARD_NAME_CAP + 1, content.sha256
+        )
+        # One entry beyond the observation cap: the bounded iterator
+        # itself overflows and the fixed conflict fires before any
+        # mutation with the tree byte-identical.
+        before = _tree_snapshot(root)
+        _assert_staging_rejects(
+            lambda: stage_sidecar_child_input_content(root, completion, 1),
+            _STAGING_CONFLICT_TEXT,
+        )
+        assert _tree_snapshot(root) == before
+        assert not _intent_path(root, content.sha256).exists()
 
 
 # --  9. injected failures at every durability boundary -------------------

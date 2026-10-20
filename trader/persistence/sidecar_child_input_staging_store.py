@@ -63,7 +63,13 @@ classifications require. The observation is capped at 4096 names by
 a lazy directory iterator that stops at the cap plus the one
 overflow entry — never an unbounded whole-directory materialization
 — and an overflow or any observation failure is the one fixed
-value-free conflict with no mutation. No leaf is ever opened, read,
+value-free conflict with no mutation. A fresh staging transition
+additionally requires the frozen crash-boundary headroom of three
+free entry slots under the cap — the payload temporary, record
+temporary, and intent leaf can coexist at a crash boundary — and
+refuses before any mutation when it is unavailable, so this writer
+can never create a state its own next bounded recovery cannot
+inspect. No leaf is ever opened, read,
 unlinked, or adopted other than this digest's canonical content,
 intent, and commit names (by name) and the nonce-named temporaries
 of a strictly validated matching intent; grammar-valid names of
@@ -176,6 +182,14 @@ _MAX_INTENT_RECORD_BYTES = 4096
 #: construction and an overflow — more entries than the cap — fails
 #: closed as the fixed conflict with no mutation.
 _SHARD_NAME_CAP = 4096
+
+#: The frozen fresh-staging headroom under the observation cap: the
+#: payload temporary, record temporary, and intent leaf can coexist
+#: at a crash boundary, so a fresh transition is admitted only when
+#: the observed names leave these three slots free — otherwise the
+#: writer could create a state its own next bounded recovery cannot
+#: inspect, and the fixed conflict refuses before any mutation.
+_STAGE_HEADROOM_NAMES = 3
 
 #: The unchanged d3b maximum payload size restated at this seam; the
 #: application layer never imports upward, so the write ceiling is
@@ -625,7 +639,10 @@ def _protocol_transition(
     the one mechanism the frozen orphan-temporary and unknown-leaf
     classifications require; from its classification the invocation
     takes at most the next safe transition, and no second observation
-    ever runs.
+    ever runs. A fresh transition is admitted only with the frozen
+    crash-boundary headroom — three free entry slots under the
+    observation cap — so the writer can never create a state its own
+    next bounded recovery cannot inspect.
     """
 
     names = _bounded_shard_names(shard_fd)
@@ -647,6 +664,14 @@ def _protocol_transition(
         return
     if state["temps"]:
         _reject(_UNOWNED_TEMP_TEXT)
+    if len(names) + _STAGE_HEADROOM_NAMES > _SHARD_NAME_CAP:
+        # The frozen fresh-staging admission: without three free
+        # slots under the observation cap for the payload temporary,
+        # record temporary, and intent leaf that can coexist at a
+        # crash boundary, this writer could create a state its own
+        # next bounded recovery cannot inspect — refuse before any
+        # mutation.
+        _reject(_STAGING_CONFLICT_TEXT)
     _stage_fresh(
         shard_fd,
         digest,

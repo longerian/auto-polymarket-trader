@@ -82,6 +82,30 @@ The seam implements that clarification exactly:
   payload); the shard is never enumerated a second time.
 - Regressions pin: exactly one bounded observation per invocation
   across fresh staging and recovery with the unbounded listing never
-  applied to the shard; the 4096-entry cap proceeding at exactly the
-  cap and failing closed without mutation at cap+1; and
-  sibling-digest protocol leaves never blocking or being touched.
+  applied to the shard; and sibling-digest protocol leaves never
+  blocking or being touched.
+
+### R2 addendum — fresh-stage headroom (Codex P1 on `1814894`)
+
+Codex's re-review found that R1's cap regression staged successfully
+at exactly 4096 sibling names, so the writer's own intent and staged
+payload pushed the shard past the cap and the next bounded recovery
+overflowed into a permanent conflict — a crash-recoverability
+violation on state this writer created. The Codex-owned ADR and plan
+amendments now freeze the admission rule: before a fresh staging
+transition, at least three free entry slots under the 4096-name cap
+are required — for the payload temporary, record temporary, and
+intent leaf that can coexist at a crash boundary — and if that
+headroom is unavailable the fixed conflict refuses before mutation,
+so this writer can never create a state its own next bounded
+recovery cannot inspect.
+
+The seam implements the admission exactly once, between the
+classification and `_stage_fresh`: `len(names) + 3 > 4096` refuses.
+Revised regressions pin the boundaries: 4093 initial co-tenant
+entries stage and the next invocation recovers through the frozen
+continuation; 4094 entries (one slot short) refuse with the tree
+byte-identical and this digest owning nothing; 4097 entries overflow
+the single bounded observation itself and refuse before mutation.
+The exactly-one-observation regression is unchanged and still
+passes.
