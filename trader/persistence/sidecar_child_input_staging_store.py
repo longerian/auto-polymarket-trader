@@ -1,25 +1,36 @@
-"""Private POSIX source-bound child-input owned-staging writer seam
-(V3-04V3d4b2b2a).
+"""Private POSIX source-bound child-input staging/publication writer
+seam (V3-04V3d4b2b2a/d4b2b2b).
 
 This module owns exactly one narrow filesystem seam of the frozen
 owned-staging slice
 ``docs/architecture/2026-10-20-v3-04v3d4b2b2a-child-input-owned-staging-plan.md``
+and the durable publication slice
+``docs/architecture/2026-10-20-v3-04v3d4b2b2b-child-input-durable-publication-plan.md``
 over the binding d4b2b1 publication protocol
-``docs/architecture/2026-10-19-v3-04v3d4b2b1-private-child-input-root-foundation.md``:
-the module-private handoff
-``_stage_private_sidecar_child_input_content`` stages the exact d3b
-bytes of one genuine source/unit beneath one revalidated private
-root and durably publishes the exact versioned ownership intent with
-no-replace semantics — and nothing else. The one normal outcome is
-``None`` to the application entry, which maps it to the fixed
-value-only ``OWNED_NOT_PUBLISHED`` disposition: the intent owns a
-staged payload under this protocol. That state is not a child input
-at the canonical path, not a readable d4b1 content leaf, not a
-registration, and not an execution capability, and this seam can
-never create or link the canonical content leaf
-``<digest>.json``, never creates or reads a commit record, and never
-returns a ``COMMITTED`` fact — the content/commit publication
-authority is the separately reviewed d4b2b2b gate.
+``docs/architecture/2026-10-19-v3-04v3d4b2b1-private-child-input-root-foundation.md``
+including its 2026-10-20 bounded-shard-name clarification. It hosts
+exactly two module-private handoffs. The d4b2b2a handoff
+``_stage_private_sidecar_child_input_content`` keeps its frozen
+ceiling unchanged: it stages the exact d3b bytes of one genuine
+source/unit beneath one revalidated private root, durably publishes
+the exact versioned ownership intent with no-replace semantics, and
+nothing else — its one normal outcome is ``None`` to the application
+entry, which maps it to the fixed value-only
+``OWNED_NOT_PUBLISHED`` disposition, it never creates or links the
+canonical content leaf ``<digest>.json``, never creates or reads a
+commit record, and never claims a committed publication. The
+d4b2b2b handoff ``_publish_private_sidecar_child_input_content`` is
+the one complete writer/replay path over the same seam: it requires
+a valid durable matching intent and its nonce-bound staged payload,
+publishes the canonical content leaf only by atomic same-directory
+no-replace hard link from that exact staged inode, removes only the
+verified staging link, writes and durably publishes the exact
+matching commit record through the already validated intent nonce,
+and returns ``None`` — the sole ``COMMITTED`` disposition — only
+after the complete exact-byte, identity, source, record-chain,
+single-link, and directory-durability verification, replay included.
+No other surface of this seam can produce a committed publication
+fact, and the staged-intent state alone never becomes one.
 
 Every call independently revalidates the initialized private root
 through the unchanged d4b2b1 seam — the typed d4b2b1 root-store
@@ -97,6 +108,41 @@ conflict with every file preserved, including this invocation's own
 just-created temporaries; a later invocation ignores foreign-nonce
 orphan temporaries whenever the exact matching durable intent
 governs.
+
+The d4b2b2b publication handoff runs the same one bounded
+name-only observation and then drives the frozen protocol to its
+complete proof: from no protocol leaf of this digest it performs the
+d4b2b2a fresh staging and continues straight through content
+publication, staging unlink, and commit publication; from an
+observed mid-state it performs exactly the transitions the frozen
+d4b2b1 crash table allows for that state — the intent-link crash
+row completes the intent phase first, an intent plus its proven
+staged payload performs the no-replace content link, a present
+target is proven the intent's own staged inode by identity and
+exact bytes with its staging hard link removed only after the
+directory is re-flushed and the target re-proven single-linked, and
+the commit record is written only over a proven single-link target.
+The commit temporary is created exclusively under the already
+validated intent nonce; a crash-row temporary at that exact
+nonce-bound name is opened only after the intent governs and is
+adopted only when it carries the exact complete canonical commit
+bytes — a partial or mismatched temporary is preserved without
+authority and conflicts. Every publication transition accounts for
+the additional names it may create against the same 4096-name
+observation cap from the complete observed count — the preserved
+same-digest foreign-nonce temporaries are never removed and never
+discounted — with the fresh path reserving its full four-name peak
+and each continuation reserving the additional names of its own
+crash-boundary peak, so content or commit publication is never
+started without that headroom and the writer can never create a
+state its own next bounded recovery cannot inspect. A commit leaf is
+authority only in combination with its exact valid matching intent
+and the identity-bound content: a foreign or malformed commit, a
+wrong intent hash, source, unit, reference, digest, size, nonce, or
+target identity, a staged temporary coexisting with a commit, a
+multi-linked leaf without its protocol partner, or any drift is the
+one fixed value-free conflict with every file preserved, and no
+inference, adoption, cleanup, repair, or retry ever runs.
 
 One exclusive nonblocking advisory lock over the pinned fixed
 ``sha256`` namespace directory — the Codex R3 amendment — is
@@ -238,9 +284,26 @@ _REF_PREFIX = "v3://child-inputs/sha256:"
 #: The one fixed ownership-intent leaf name suffix.
 _INTENT_NAME_SUFFIX = ".publication-intent.v1.json"
 
-#: The one fixed commit-record leaf name suffix — never created,
-#: linked, adopted, or read by this slice.
+#: The exact schema marker of the versioned commit record — the one
+#: record the d4b2b2b publication handoff alone writes, links, and
+#: validates; the d4b2b2a staging handoff never touches it.
+_COMMIT_SCHEMA = "v3.sidecar-child-input-publication-commit.v1"
+
+#: The frozen commit-record byte ceiling, before parse and after
+#: canonical encoding.
+_MAX_COMMIT_RECORD_BYTES = 4096
+
+#: The one fixed commit-record leaf name suffix — created, linked,
+#: and validated only by the d4b2b2b publication handoff.
 _COMMIT_NAME_SUFFIX = ".publication-commit.v1.json"
+
+#: The most protocol names one digest may hold at any publication
+#: crash boundary: the durable intent, the canonical content target,
+#: the commit leaf, and the one record temporary that coexists with
+#: the commit link. Every publication transition accounts for this
+#: peak against the observation cap so no step the writer takes can
+#: exceed what its own next bounded recovery can inspect.
+_PUBLICATION_PEAK_NAMES = 4
 
 #: The fixed payload temporary name suffix.
 _PAYLOAD_TEMP_SUFFIX = ".payload.tmp"
@@ -408,6 +471,98 @@ def _stage_private_sidecar_child_input_content(
         _safe_close(parent_fd)
 
 
+def _publish_private_sidecar_child_input_content(
+    root: object,
+    payload: bytes,
+    payload_sha256: str,
+    publication_id: str,
+    source_payload_sha256: str,
+    unit_ordinal: int,
+    child_input_ref: str,
+) -> None:
+    """Publish one genuine unit's canonical content and commit record.
+
+    The one d4b2b2b writer/replay handoff over the same revalidated
+    private root and pinned chain as staging: the full d4b2b1 root
+    revalidation, the exclusive namespace lock, the exclusive or
+    revalidated shard, then one bounded name-only observation and the
+    frozen publication state machine. The returned ``None`` is the
+    sole committed observation — it is returned only after the
+    complete exact-byte, identity, source, record-chain, single-link,
+    and directory-durability verification with a fresh final shard
+    fsync, on fresh publication and replay alike. Every failure is
+    the one typed fixed value-free refusal with every file preserved.
+    """
+
+    _fence_staging_arguments(
+        payload,
+        payload_sha256,
+        publication_id,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_ref,
+    )
+    if not _STAGING_OPERATIONS:
+        _reject(_DURABILITY_UNSUPPORTED_TEXT)
+    # The same full d4b2b1 private-root revalidation as staging: its
+    # typed fixed value-free rejections propagate unchanged, and the
+    # platform gate above keeps every unsupported platform — Windows
+    # above all — from touching the filesystem at all.
+    store_id, owner_uid, device, file = (
+        _verify_private_sidecar_child_input_content_root(root)
+    )
+    resolved = _resolve_selected_root(root)
+    digest = payload_sha256
+    parent_fd = _open_pinned_directory(str(resolved.parent), None)
+    if parent_fd is None or not _pinned_ordinary_directory(parent_fd):
+        _reject(_STAGING_CONFLICT_TEXT)
+    root_fd: int | None = None
+    child_fd: int | None = None
+    sha_fd: int | None = None
+    shard_fd: int | None = None
+    try:
+        root_fd, child_fd, sha_fd, root_blob = _open_pinned_chain(
+            parent_fd, resolved.name, (device, file, owner_uid, store_id)
+        )
+        # The same exclusive namespace lock as staging, held from the
+        # first possible mutation through the final descriptor
+        # revalidation and released by the pinned descriptor's close.
+        _lock_namespace_or_refuse(sha_fd)
+        root_identity = _identity_of(root_fd)
+        child_identity = _identity_of(child_fd)
+        sha_identity = _identity_of(sha_fd)
+        shard_fd = _ensure_shard(sha_fd, digest[:2])
+        shard_identity = _identity_of(shard_fd)
+        _publication_transition(
+            shard_fd,
+            digest,
+            payload,
+            publication_id,
+            source_payload_sha256,
+            unit_ordinal,
+            child_input_ref,
+        )
+        _chain_revalidation(
+            parent_fd,
+            resolved.name,
+            root_fd,
+            child_fd,
+            sha_fd,
+            shard_fd,
+            root_blob,
+            root_identity,
+            child_identity,
+            sha_identity,
+            shard_identity,
+        )
+    finally:
+        _safe_close_fd(shard_fd)
+        _safe_close_fd(sha_fd)
+        _safe_close_fd(child_fd)
+        _safe_close_fd(root_fd)
+        _safe_close(parent_fd)
+
+
 # -- the strict staging-argument fence ------------------------------------
 
 
@@ -446,9 +601,7 @@ def _fence_staging_arguments(
     if (
         type(publication_id) is not str
         or not publication_id.startswith(_PUBLICATION_ID_PREFIX)
-        or not _is_lower_hex(
-            publication_id[len(_PUBLICATION_ID_PREFIX) :], 64, 64
-        )
+        or not _is_lower_hex(publication_id[len(_PUBLICATION_ID_PREFIX) :], 64, 64)
     ):
         _reject(_STAGING_ARGUMENT_TEXT)
     if (
@@ -457,9 +610,7 @@ def _fence_staging_arguments(
     ):
         _reject(_STAGING_ARGUMENT_TEXT)
     if (
-        _derive_publication_id(
-            source_payload_sha256, unit_ordinal, payload_sha256
-        )
+        _derive_publication_id(source_payload_sha256, unit_ordinal, payload_sha256)
         != publication_id
     ):
         _reject(_STAGING_ARGUMENT_TEXT)
@@ -503,10 +654,7 @@ def _derive_publication_id(
         )
     except Exception:
         _reject(_DURABILITY_UNSUPPORTED_TEXT)
-    return (
-        _PUBLICATION_ID_PREFIX
-        + hashlib.sha256(text.encode("utf-8")).hexdigest()
-    )
+    return _PUBLICATION_ID_PREFIX + hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 # -- the pinned private-root chain and the derived shard ------------------
@@ -673,23 +821,23 @@ def _chain_revalidation(
         (shard_fd, shard_identity),
     ):
         info = _fstat_or_none(fd)
-        if not _is_private_directory(info) or (
-            info.st_dev,
-            info.st_ino,
-        ) != identity:
+        if (
+            not _is_private_directory(info)
+            or (
+                info.st_dev,
+                info.st_ino,
+            )
+            != identity
+        ):
             _reject(_STAGING_CONFLICT_TEXT)
     reopened = _open_pinned_directory(name, parent_fd)
     info = _fstat_or_none(reopened) if reopened is not None else None
     if reopened is not None:
         _safe_close(reopened)
-    if not _is_private_directory(info) or (info.st_dev, info.st_ino) != (
-        root_identity
-    ):
+    if not _is_private_directory(info) or (info.st_dev, info.st_ino) != (root_identity):
         _reject(_STAGING_CONFLICT_TEXT)
     loaded = _read_marker(root_fd)
-    if loaded is None or loaded[1] != root_blob or not _marker_facts_hold(
-        loaded[0]
-    ):
+    if loaded is None or loaded[1] != root_blob or not _marker_facts_hold(loaded[0]):
         _reject(_STAGING_CONFLICT_TEXT)
 
 
@@ -851,6 +999,203 @@ def _classify_shard(entries: list[str], digest: str) -> dict:
     return state
 
 
+# -- the one bounded publication transition -------------------------------
+
+
+def _classify_publication_state(entries: list[str], digest: str) -> dict:
+    """The bounded publication classification of the observed names.
+
+    The same single name-only observation and fixed grammar as
+    staging, refined to the publication question: which protocol
+    leaves of this exact digest exist, and under which nonces its
+    temporaries sit. No leaf is opened here; grammar-valid names of
+    other digests remain tolerated co-tenants and any unrecognized
+    name is the fixed preserved conflict. The nonce sets drive the
+    frozen rule that only a strictly validated matching intent ever
+    binds a temporary name: foreign-nonce temporaries are preserved
+    and ignored whenever the intent governs, and an orphan temporary
+    without one is the preserved ``UNOWNED_TEMP`` refusal.
+    """
+
+    state: dict = {
+        "target": False,
+        "intent": False,
+        "commit": False,
+        "payload_nonces": set(),
+        "record_nonces": set(),
+        "count": 0,
+    }
+    for name in entries:
+        parsed = _parse_protocol_entry(name)
+        if parsed is None:
+            _reject(_STAGING_CONFLICT_TEXT)
+        kind, entry_digest, nonce = parsed
+        if entry_digest != digest:
+            continue
+        state["count"] += 1
+        if kind == "content":
+            state["target"] = True
+        elif kind == "intent":
+            state["intent"] = True
+        elif kind == "commit":
+            state["commit"] = True
+        elif kind == "payload-temp":
+            state["payload_nonces"].add(nonce)
+        else:
+            state["record_nonces"].add(nonce)
+    return state
+
+
+def _publication_transition(
+    shard_fd: int,
+    digest: str,
+    payload: bytes,
+    publication_id: str,
+    source_payload_sha256: str,
+    unit_ordinal: int,
+    child_input_ref: str,
+) -> None:
+    """Classify the shard once, then drive the publication to proof.
+
+    The one bounded observation of this invocation feeds the frozen
+    d4b2b2b state machine, and no second observation ever runs: a
+    present commit replays the complete committed proof; a governing
+    intent continues through the crash-table transitions its exact
+    on-disk state allows; and a digest owning nothing runs the fresh
+    staging phase straight through content and commit publication.
+    Every adding transition is admitted only with the frozen peak
+    headroom under the observation cap, refused before any mutation
+    when unavailable.
+    """
+
+    names = _bounded_shard_names(shard_fd)
+    if names is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    state = _classify_publication_state(names, digest)
+    if state["commit"]:
+        # A commit leaf is authority only together with its exact
+        # valid matching intent and identity-bound content target.
+        _replay_committed(
+            shard_fd,
+            digest,
+            payload,
+            publication_id,
+            source_payload_sha256,
+            unit_ordinal,
+            child_input_ref,
+            state,
+        )
+        return
+    if not state["intent"]:
+        if state["target"] or state["payload_nonces"] or state["record_nonces"]:
+            if state["target"]:
+                # Pre-existing content without a governing intent is
+                # foreign, exact bytes included; never adopted.
+                _reject(_STAGING_CONFLICT_TEXT)
+            _reject(_UNOWNED_TEMP_TEXT)
+        # The fresh publication peak — intent, target, commit leaf,
+        # and one record temporary — must fit the observation cap
+        # this writer's own next bounded recovery inspects under.
+        if len(names) + _PUBLICATION_PEAK_NAMES > _SHARD_NAME_CAP:
+            _reject(_STAGING_CONFLICT_TEXT)
+        nonce, intent_blob, staged_identity, payload_name = _stage_fresh_owned(
+            shard_fd,
+            digest,
+            payload,
+            publication_id,
+            source_payload_sha256,
+            unit_ordinal,
+            child_input_ref,
+        )
+        target_identity = _publish_content_leaf(
+            shard_fd, digest, payload, payload_name, staged_identity
+        )
+        _publish_commit_record(
+            shard_fd,
+            digest,
+            payload,
+            publication_id,
+            source_payload_sha256,
+            unit_ordinal,
+            child_input_ref,
+            nonce,
+            intent_blob,
+            target_identity,
+        )
+        return
+    # A durable intent governs and no commit exists: validate it
+    # against the freshly derived source facts first, then refuse
+    # before any mutation when the remaining transitions lack the
+    # frozen headroom. The admission is computed from the complete
+    # observed count — the preserved same-digest foreign-nonce
+    # temporaries are never removed and are never discounted — plus
+    # the additional names this exact continuation may create at its
+    # crash-boundary peak: from the two governing names of an owned
+    # staging or a claimed single-link target the peak of four adds
+    # two, and from the three names of the linked staging row it
+    # adds only the one commit-record temporary.
+    nonce, intent_blob, staged_identity, intent_info = _validate_governing_intent(
+        shard_fd,
+        digest,
+        payload,
+        publication_id,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_ref,
+    )
+    additional = (
+        _PUBLICATION_PEAK_NAMES - 3
+        if state["target"] and nonce in state["payload_nonces"]
+        else _PUBLICATION_PEAK_NAMES - 2
+    )
+    if len(names) + additional > _SHARD_NAME_CAP:
+        _reject(_STAGING_CONFLICT_TEXT)
+    payload_name = f".{digest}.{nonce}{_PAYLOAD_TEMP_SUFFIX}"
+    if state["target"]:
+        if intent_info.st_nlink != 1:
+            # The intent's own record phase is complete here; any
+            # remaining link to its inode is foreign and never
+            # claimed.
+            _reject(_STAGING_CONFLICT_TEXT)
+        target_identity = _claim_linked_target(
+            shard_fd, digest, payload, staged_identity, nonce, state
+        )
+    else:
+        if nonce not in state["payload_nonces"]:
+            # An intent without its nonce-bound staged payload cannot
+            # prove staging continuity and is never continued.
+            _reject(_STAGING_CONFLICT_TEXT)
+        if nonce in state["record_nonces"]:
+            _complete_intent_record_unlink(
+                shard_fd,
+                digest,
+                nonce,
+                intent_blob,
+                intent_info,
+                staged_identity,
+            )
+        elif intent_info.st_nlink != 1:
+            # No protocol second link exists, so any extra link to the
+            # intent inode is foreign and the leaf is never claimed.
+            _reject(_STAGING_CONFLICT_TEXT)
+        _prove_staged_payload(shard_fd, payload_name, payload, staged_identity)
+        target_identity = _publish_content_leaf(
+            shard_fd, digest, payload, payload_name, staged_identity
+        )
+    _publish_commit_record(
+        shard_fd,
+        digest,
+        payload,
+        publication_id,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_ref,
+        nonce,
+        intent_blob,
+        target_identity,
+    )
+
+
 # -- the fresh staging path -----------------------------------------------
 
 
@@ -865,11 +1210,49 @@ def _stage_fresh(
 ) -> None:
     """Stage the exact bytes and publish the exact intent, once."""
 
+    nonce, intent_blob, staged_identity, payload_name = _stage_fresh_owned(
+        shard_fd,
+        digest,
+        payload,
+        publication_id,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_ref,
+    )
+    _final_owned_revalidation(
+        shard_fd,
+        digest,
+        payload,
+        intent_blob,
+        staged_identity,
+        payload_name,
+    )
+
+
+def _stage_fresh_owned(
+    shard_fd: int,
+    digest: str,
+    payload: bytes,
+    publication_id: str,
+    source_payload_sha256: str,
+    unit_ordinal: int,
+    child_input_ref: str,
+) -> tuple[str, bytes, tuple[int, int], str]:
+    """Run the fresh staging phase; return the durable owned facts.
+
+    The complete d4b2b2a fresh-staging sequence unchanged — exclusive
+    nonce-named payload and record temporaries, the exact canonical
+    intent published by same-directory no-replace hard link, the
+    record temporary unlinked only after it is proven the intent's
+    own inode, and the shard directory flushed — returning the nonce,
+    the exact canonical intent bytes, the staged inode identity, and
+    the nonce-bound staged payload name the caller needs to continue
+    into content and commit publication.
+    """
+
     nonce = secrets.token_hex(16)
     payload_name = f".{digest}.{nonce}{_PAYLOAD_TEMP_SUFFIX}"
-    staged_identity = _create_exclusive_verified_file(
-        shard_fd, payload_name, payload
-    )
+    staged_identity = _create_exclusive_verified_file(shard_fd, payload_name, payload)
     intent_blob = _encode_intent(
         publication_id=publication_id,
         source_payload_sha256=source_payload_sha256,
@@ -903,14 +1286,7 @@ def _stage_fresh(
         _reject(_STAGING_CONFLICT_TEXT)
     _unlink_or_refuse(shard_fd, record_name)
     _flush_or_refuse(shard_fd)
-    _final_owned_revalidation(
-        shard_fd,
-        digest,
-        payload,
-        intent_blob,
-        staged_identity,
-        payload_name,
-    )
+    return nonce, intent_blob, staged_identity, payload_name
 
 
 def _create_exclusive_verified_file(
@@ -929,12 +1305,7 @@ def _create_exclusive_verified_file(
     try:
         fd = os.open(
             name,
-            os.O_WRONLY
-            | os.O_CREAT
-            | os.O_EXCL
-            | _BINARY
-            | _NOFOLLOW
-            | _NONBLOCK,
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | _BINARY | _NOFOLLOW | _NONBLOCK,
             _PRIVATE_FILE_MODE,
             dir_fd=shard_fd,
         )
@@ -947,9 +1318,7 @@ def _create_exclusive_verified_file(
     else:
         existed = False
     if fd is None:
-        _reject(
-            _STAGING_CONFLICT_TEXT if existed else _DURABILITY_UNSUPPORTED_TEXT
-        )
+        _reject(_STAGING_CONFLICT_TEXT if existed else _DURABILITY_UNSUPPORTED_TEXT)
     durable = False
     try:
         if _write_all(fd, blob):
@@ -1128,9 +1497,7 @@ def _prove_staged_payload(
         _reject(_STAGING_CONFLICT_TEXT)
 
 
-def _fsync_entry(
-    shard_fd: int, name: str, identity: tuple[int, int]
-) -> None:
+def _fsync_entry(shard_fd: int, name: str, identity: tuple[int, int]) -> None:
     """Re-fsync one proven staged file through a fresh no-follow handle."""
 
     fd: int | None = None
@@ -1187,13 +1554,611 @@ def _final_owned_revalidation(
     if intent is None:
         _reject(_STAGING_CONFLICT_TEXT)
     info, blob = intent
-    if blob != intent_blob or info.st_nlink != 1 or not _private_file_facts(
-        info
-    ):
+    if blob != intent_blob or info.st_nlink != 1 or not _private_file_facts(info):
         _reject(_STAGING_CONFLICT_TEXT)
     _prove_staged_payload(shard_fd, payload_name, payload, staged_identity)
     _require_absent(shard_fd, f"{digest}.json")
     _require_absent(shard_fd, f".{digest}{_COMMIT_NAME_SUFFIX}")
+
+
+# -- the durable publication transitions ----------------------------------
+
+
+def _validate_governing_intent(
+    shard_fd: int,
+    digest: str,
+    payload: bytes,
+    publication_id: str,
+    source_payload_sha256: str,
+    unit_ordinal: int,
+    child_input_ref: str,
+) -> tuple[str, bytes, tuple[int, int], os.stat_result]:
+    """Prove the durable intent governs exactly this fresh source.
+
+    The exact canonical intent bytes are reopened no-follow,
+    strict-decoded, and cross-checked field by field against the
+    freshly derived publication identity, source digest, ordinal,
+    canonical reference, digest, and payload size. Any drift — a
+    foreign schema, identity, source field, ordinal, reference,
+    digest, size, or a noncanonical byte — is the one fixed
+    conflict; the caller binds the returned nonce and staged inode
+    identity to every later transition.
+    """
+
+    intent_name = f".{digest}{_INTENT_NAME_SUFFIX}"
+    loaded = _load_entry(shard_fd, intent_name, _MAX_INTENT_RECORD_BYTES)
+    if loaded is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    info, blob = loaded
+    if not _private_file_facts(info):
+        _reject(_STAGING_CONFLICT_TEXT)
+    decoded = _decode_intent(blob)
+    if decoded is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    (
+        recorded_id,
+        recorded_source,
+        recorded_ordinal,
+        recorded_ref,
+        recorded_digest,
+        recorded_size,
+        nonce,
+        staged_device,
+        staged_file,
+    ) = decoded
+    if (
+        recorded_id != publication_id
+        or recorded_source != source_payload_sha256
+        or recorded_ordinal != unit_ordinal
+        or recorded_ref != child_input_ref
+        or recorded_digest != digest
+        or recorded_size != len(payload)
+    ):
+        _reject(_STAGING_CONFLICT_TEXT)
+    staged_identity = (int(staged_device, 16), int(staged_file, 16))
+    return nonce, blob, staged_identity, info
+
+
+def _complete_intent_record_unlink(
+    shard_fd: int,
+    digest: str,
+    nonce: str,
+    intent_blob: bytes,
+    intent_info: os.stat_result,
+    staged_identity: tuple[int, int],
+) -> None:
+    """Finish the intent-link crash row, then re-flush and continue.
+
+    The one d4b2b2a continuation the publication state machine may
+    still owe: the record temporary is unlinked only because it is
+    proven the intent leaf's own exact second link, the intent-bound
+    staged payload and the shard directory are re-fsynced, and every
+    other fact is preserved untouched.
+    """
+
+    record_name = f".{digest}.{nonce}{_RECORD_TEMP_SUFFIX}"
+    record = _load_entry(shard_fd, record_name, _MAX_INTENT_RECORD_BYTES)
+    if record is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    rinfo, rblob = record
+    if (
+        not _private_file_facts(rinfo)
+        or rblob != intent_blob
+        or (rinfo.st_dev, rinfo.st_ino) != (intent_info.st_dev, intent_info.st_ino)
+    ):
+        _reject(_STAGING_CONFLICT_TEXT)
+    _unlink_or_refuse(shard_fd, record_name)
+    _flush_or_refuse(shard_fd)
+    _fsync_entry(
+        shard_fd,
+        f".{digest}.{nonce}{_PAYLOAD_TEMP_SUFFIX}",
+        staged_identity,
+    )
+    _flush_or_refuse(shard_fd)
+
+
+def _publish_content_leaf(
+    shard_fd: int,
+    digest: str,
+    payload: bytes,
+    payload_name: str,
+    staged_identity: tuple[int, int],
+) -> tuple[int, int]:
+    """Link the staged inode to the canonical leaf, then retire staging.
+
+    The canonical content path is published only by one atomic
+    same-directory no-replace hard link from the exact staged inode;
+    the target is reopened no-follow and proven the intent's staged
+    identity carrying the freshly derived source bytes, the staging
+    name is unlinked only after it is proven to still identify that
+    same inode, the shard directory is flushed, and the retired
+    target is proven single-linked. Any mismatch or collision is the
+    one fixed conflict with every file preserved.
+    """
+
+    target_name = f"{digest}.json"
+    _link_no_replace(shard_fd, payload_name, target_name)
+    loaded = _load_entry(shard_fd, target_name, _MAX_PAYLOAD_BYTES)
+    if loaded is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    info, actual = loaded
+    if (
+        actual != payload
+        or info.st_size != len(payload)
+        or (info.st_dev, info.st_ino) != staged_identity
+        or info.st_nlink != 2
+        or not _private_file_facts(info)
+    ):
+        _reject(_STAGING_CONFLICT_TEXT)
+    staged = _load_entry(shard_fd, payload_name, _MAX_PAYLOAD_BYTES)
+    if staged is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    sinfo, sblob = staged
+    if (
+        sblob != payload
+        or sinfo.st_size != len(payload)
+        or (sinfo.st_dev, sinfo.st_ino) != staged_identity
+        or sinfo.st_nlink != 2
+        or not _private_file_facts(sinfo)
+    ):
+        _reject(_STAGING_CONFLICT_TEXT)
+    _unlink_or_refuse(shard_fd, payload_name)
+    _flush_or_refuse(shard_fd)
+    return _prove_single_linked_target(shard_fd, digest, payload, staged_identity)
+
+
+def _claim_linked_target(
+    shard_fd: int,
+    digest: str,
+    payload: bytes,
+    staged_identity: tuple[int, int],
+    nonce: str,
+    state: dict,
+) -> tuple[int, int]:
+    """Claim a present target, retiring its staging link if it remains.
+
+    The content-link and staging-unlink crash rows over one
+    observable tree: the target is proven the intent's own staged
+    inode by identity and exact bytes. With the nonce-bound staging
+    name still present, both links must identify that same inode —
+    the directory is re-flushed, only that verified staging name is
+    unlinked, and the directory is flushed again. Without it, the
+    target must already be single-linked and the directory is
+    re-flushed to resolve the unlink uncertainty. A foreign identity
+    — exact bytes included — or any unaccounted link is the one
+    fixed conflict with every file preserved.
+    """
+
+    target_name = f"{digest}.json"
+    loaded = _load_entry(shard_fd, target_name, _MAX_PAYLOAD_BYTES)
+    if loaded is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    info, actual = loaded
+    if (
+        actual != payload
+        or info.st_size != len(payload)
+        or (info.st_dev, info.st_ino) != staged_identity
+        or not _private_file_facts(info)
+    ):
+        # A target that is not the intent's staged inode is foreign,
+        # matching bytes included: never adopted or completed.
+        _reject(_STAGING_CONFLICT_TEXT)
+    payload_name = f".{digest}.{nonce}{_PAYLOAD_TEMP_SUFFIX}"
+    if nonce in state["payload_nonces"]:
+        staged = _load_entry(shard_fd, payload_name, _MAX_PAYLOAD_BYTES)
+        if staged is None:
+            _reject(_STAGING_CONFLICT_TEXT)
+        sinfo, sblob = staged
+        if (
+            sblob != payload
+            or sinfo.st_size != len(payload)
+            or (sinfo.st_dev, sinfo.st_ino) != staged_identity
+            or sinfo.st_nlink != 2
+            or info.st_nlink != 2
+            or not _private_file_facts(sinfo)
+        ):
+            # Both fresh facts must show exactly the two protocol
+            # links — target and staging name — identifying the same
+            # staged inode, or nothing is claimed or unlinked.
+            _reject(_STAGING_CONFLICT_TEXT)
+        _flush_or_refuse(shard_fd)
+        _unlink_or_refuse(shard_fd, payload_name)
+        _flush_or_refuse(shard_fd)
+    else:
+        if info.st_nlink != 1:
+            # No protocol staging link exists, so any extra link is
+            # foreign and the target is never claimed.
+            _reject(_STAGING_CONFLICT_TEXT)
+        _flush_or_refuse(shard_fd)
+    return _prove_single_linked_target(shard_fd, digest, payload, staged_identity)
+
+
+def _prove_single_linked_target(
+    shard_fd: int,
+    digest: str,
+    payload: bytes,
+    staged_identity: tuple[int, int],
+) -> tuple[int, int]:
+    """Reopen the canonical target and prove it exact and single-linked."""
+
+    loaded = _load_entry(shard_fd, f"{digest}.json", _MAX_PAYLOAD_BYTES)
+    if loaded is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    info, actual = loaded
+    if (
+        actual != payload
+        or info.st_size != len(payload)
+        or (info.st_dev, info.st_ino) != staged_identity
+        or info.st_nlink != 1
+        or not _private_file_facts(info)
+    ):
+        _reject(_STAGING_CONFLICT_TEXT)
+    return (info.st_dev, info.st_ino)
+
+
+def _commit_record_temp(shard_fd: int, name: str, blob: bytes) -> tuple[int, int]:
+    """Create — or adopt the exact complete — commit record temporary.
+
+    One exclusive ``0600`` no-follow creation, every canonical byte
+    written, the file flushed, and the exact bytes, size, identity,
+    and single link proven through a fresh handle. A crash-row
+    temporary already sitting at this exact nonce-bound name is
+    adopted only when it carries the exact complete canonical commit
+    record — then re-fsynced through a fresh handle so its durability
+    is proven now — while a partial, oversized, multi-linked, or
+    otherwise mismatched temporary is preserved without authority
+    and conflicts; nothing is ever overwritten or cleaned.
+    """
+
+    fd: int | None = None
+    existed = False
+    try:
+        fd = os.open(
+            name,
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | _BINARY | _NOFOLLOW | _NONBLOCK,
+            _PRIVATE_FILE_MODE,
+            dir_fd=shard_fd,
+        )
+    except FileExistsError:
+        existed = True
+    except (OSError, ValueError):
+        fd = None
+    if existed:
+        loaded = _load_entry(shard_fd, name, _MAX_COMMIT_RECORD_BYTES)
+        if loaded is None:
+            _reject(_STAGING_CONFLICT_TEXT)
+        info, actual = loaded
+        if (
+            actual != blob
+            or info.st_size != len(blob)
+            or info.st_nlink != 1
+            or not _private_file_facts(info)
+        ):
+            _reject(_STAGING_CONFLICT_TEXT)
+        _fsync_entry(shard_fd, name, (info.st_dev, info.st_ino))
+        return (info.st_dev, info.st_ino)
+    if fd is None:
+        _reject(_DURABILITY_UNSUPPORTED_TEXT)
+    durable = False
+    try:
+        if _write_all(fd, blob):
+            try:
+                os.fsync(fd)
+                durable = True
+            except OSError:
+                durable = False
+    finally:
+        _safe_close(fd)
+    if not durable:
+        _reject(_DURABILITY_UNSUPPORTED_TEXT)
+    loaded = _load_entry(shard_fd, name, len(blob))
+    if loaded is None:
+        _reject(_DURABILITY_UNSUPPORTED_TEXT)
+    info, actual = loaded
+    if (
+        actual != blob
+        or info.st_size != len(blob)
+        or info.st_nlink != 1
+        or not _private_file_facts(info)
+    ):
+        _reject(_STAGING_CONFLICT_TEXT)
+    return (info.st_dev, info.st_ino)
+
+
+def _publish_commit_record(
+    shard_fd: int,
+    digest: str,
+    payload: bytes,
+    publication_id: str,
+    source_payload_sha256: str,
+    unit_ordinal: int,
+    child_input_ref: str,
+    nonce: str,
+    intent_blob: bytes,
+    target_identity: tuple[int, int],
+) -> None:
+    """Write, durably publish, and fully verify the commit record.
+
+    Only over a proven single-link target: the exact canonical commit
+    record — carrying the SHA-256 of the exact on-disk intent bytes,
+    the validated intent nonce, and the target's stable identity — is
+    created as the nonce-named record temporary, flushed, and proven
+    exact, then published to the fixed commit leaf by one
+    same-directory no-replace hard link, the temporary unlinked only
+    after the leaf is proven its own inode carrying the exact bytes,
+    and the shard directory flushed. The complete final proof — with
+    its fresh directory fsync — follows before any committed
+    observation is returned.
+    """
+
+    commit_blob = _encode_commit(
+        publication_id=publication_id,
+        intent_sha256=hashlib.sha256(intent_blob).hexdigest(),
+        source_payload_sha256=source_payload_sha256,
+        unit_ordinal=unit_ordinal,
+        child_input_ref=child_input_ref,
+        child_input_sha256=digest,
+        payload_size=len(payload),
+        nonce=nonce,
+        device=format(target_identity[0], "x"),
+        file=format(target_identity[1], "x"),
+    )
+    record_name = f".{digest}.{nonce}{_RECORD_TEMP_SUFFIX}"
+    record_identity = _commit_record_temp(shard_fd, record_name, commit_blob)
+    commit_name = f".{digest}{_COMMIT_NAME_SUFFIX}"
+    _link_no_replace(shard_fd, record_name, commit_name)
+    linked = _load_entry(shard_fd, commit_name, _MAX_COMMIT_RECORD_BYTES)
+    if linked is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    info, blob = linked
+    if (
+        blob != commit_blob
+        or (info.st_dev, info.st_ino) != record_identity
+        or info.st_nlink != 2
+        or not _private_file_facts(info)
+    ):
+        # The authoritative commit leaf must be exactly the verified
+        # record temporary's own inode — two links and no other — or
+        # nothing is claimed.
+        _reject(_STAGING_CONFLICT_TEXT)
+    _unlink_or_refuse(shard_fd, record_name)
+    _flush_or_refuse(shard_fd)
+    _final_committed_revalidation(
+        shard_fd,
+        digest,
+        payload,
+        publication_id,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_ref,
+        nonce,
+        intent_blob,
+        target_identity,
+    )
+
+
+def _replay_committed(
+    shard_fd: int,
+    digest: str,
+    payload: bytes,
+    publication_id: str,
+    source_payload_sha256: str,
+    unit_ordinal: int,
+    child_input_ref: str,
+    state: dict,
+) -> None:
+    """Replay the complete committed proof over the exact record chain.
+
+    A present commit leaf is authority only in combination: the
+    durable intent is revalidated against the freshly derived source
+    facts and proven single-linked, the target is proven the
+    intent's staged inode with the exact bytes and single link, and
+    the commit record is strict-decoded and cross-checked in full —
+    the exact intent hash and every source/unit/ref/digest/size/
+    nonce/target-identity relationship. A surviving nonce-bound
+    record temporary is removed only after it is proven the commit
+    leaf's own exact second link, and the shard directory re-flushed;
+    the staged payload temporary must be absent. The full final
+    proof and a fresh directory fsync complete the replay; any
+    mismatch is the one fixed conflict with every file preserved.
+    """
+
+    if not (state["intent"] and state["target"]):
+        _reject(_STAGING_CONFLICT_TEXT)
+    nonce, intent_blob, staged_identity, intent_info = _validate_governing_intent(
+        shard_fd,
+        digest,
+        payload,
+        publication_id,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_ref,
+    )
+    if intent_info.st_nlink != 1:
+        _reject(_STAGING_CONFLICT_TEXT)
+    record_name = f".{digest}.{nonce}{_RECORD_TEMP_SUFFIX}"
+    if nonce in state["payload_nonces"]:
+        # The staged payload is retired before any commit exists; a
+        # surviving one next to a commit leaf is a foreign fact.
+        _reject(_STAGING_CONFLICT_TEXT)
+    target_identity = _prove_single_linked_target(
+        shard_fd, digest, payload, staged_identity
+    )
+    commit_name = f".{digest}{_COMMIT_NAME_SUFFIX}"
+    loaded = _load_entry(shard_fd, commit_name, _MAX_COMMIT_RECORD_BYTES)
+    if loaded is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    info, blob = loaded
+    if not _private_file_facts(info):
+        _reject(_STAGING_CONFLICT_TEXT)
+    decoded = _decode_commit(blob)
+    if decoded is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    if not _commit_record_holds(
+        decoded,
+        digest,
+        payload,
+        publication_id,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_ref,
+        nonce,
+        intent_blob,
+        target_identity,
+    ):
+        _reject(_STAGING_CONFLICT_TEXT)
+    commit_identity = (info.st_dev, info.st_ino)
+    if nonce in state["record_nonces"]:
+        if info.st_nlink != 2:
+            _reject(_STAGING_CONFLICT_TEXT)
+        record = _load_entry(shard_fd, record_name, _MAX_COMMIT_RECORD_BYTES)
+        if record is None:
+            _reject(_STAGING_CONFLICT_TEXT)
+        rinfo, rblob = record
+        if (
+            not _private_file_facts(rinfo)
+            or rblob != blob
+            or (rinfo.st_dev, rinfo.st_ino) != commit_identity
+        ):
+            _reject(_STAGING_CONFLICT_TEXT)
+        _unlink_or_refuse(shard_fd, record_name)
+        _flush_or_refuse(shard_fd)
+    elif info.st_nlink != 1:
+        # No protocol second link exists, so any extra link is
+        # foreign and the commit leaf is never claimed.
+        _reject(_STAGING_CONFLICT_TEXT)
+    _final_committed_revalidation(
+        shard_fd,
+        digest,
+        payload,
+        publication_id,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_ref,
+        nonce,
+        intent_blob,
+        target_identity,
+    )
+
+
+def _final_committed_revalidation(
+    shard_fd: int,
+    digest: str,
+    payload: bytes,
+    publication_id: str,
+    source_payload_sha256: str,
+    unit_ordinal: int,
+    child_input_ref: str,
+    nonce: str,
+    intent_blob: bytes,
+    target_identity: tuple[int, int],
+) -> None:
+    """Re-prove the complete committed state through exact names.
+
+    By exact deterministic name only, never a second observation: the
+    durable intent is reopened and proven the exact single-linked
+    canonical bytes, the target the exact single-linked source bytes
+    at the stable identity, the commit leaf the strict-decoded
+    canonical record holding every frozen relationship, and both
+    nonce-bound temporaries absent. The pinned shard directory is
+    then freshly flushed — the one final durability proof — after
+    which, and only after which, the caller may report the committed
+    observation.
+    """
+
+    intent_name = f".{digest}{_INTENT_NAME_SUFFIX}"
+    intent = _load_entry(shard_fd, intent_name, _MAX_INTENT_RECORD_BYTES)
+    if intent is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    info, blob = intent
+    if blob != intent_blob or info.st_nlink != 1 or not _private_file_facts(info):
+        _reject(_STAGING_CONFLICT_TEXT)
+    target = _load_entry(shard_fd, f"{digest}.json", _MAX_PAYLOAD_BYTES)
+    if target is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    tinfo, tblob = target
+    if (
+        tblob != payload
+        or tinfo.st_size != len(payload)
+        or tinfo.st_nlink != 1
+        or (tinfo.st_dev, tinfo.st_ino) != target_identity
+        or not _private_file_facts(tinfo)
+    ):
+        _reject(_STAGING_CONFLICT_TEXT)
+    commit_name = f".{digest}{_COMMIT_NAME_SUFFIX}"
+    commit = _load_entry(shard_fd, commit_name, _MAX_COMMIT_RECORD_BYTES)
+    if commit is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    cinfo, cblob = commit
+    if cinfo.st_nlink != 1 or not _private_file_facts(cinfo):
+        _reject(_STAGING_CONFLICT_TEXT)
+    decoded = _decode_commit(cblob)
+    if decoded is None:
+        _reject(_STAGING_CONFLICT_TEXT)
+    if not _commit_record_holds(
+        decoded,
+        digest,
+        payload,
+        publication_id,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_ref,
+        nonce,
+        intent_blob,
+        target_identity,
+    ):
+        _reject(_STAGING_CONFLICT_TEXT)
+    _require_absent(shard_fd, f".{digest}.{nonce}{_PAYLOAD_TEMP_SUFFIX}")
+    _require_absent(shard_fd, f".{digest}.{nonce}{_RECORD_TEMP_SUFFIX}")
+    _flush_or_refuse(shard_fd)
+
+
+def _commit_record_holds(
+    decoded: tuple,
+    digest: str,
+    payload: bytes,
+    publication_id: str,
+    source_payload_sha256: str,
+    unit_ordinal: int,
+    child_input_ref: str,
+    nonce: str,
+    intent_blob: bytes,
+    target_identity: tuple[int, int],
+) -> bool:
+    """Whether one decoded commit record holds every frozen relation.
+
+    The exact intent hash over the on-disk intent bytes, the exact
+    deterministic publication identity, the complete source digest,
+    ordinal, canonical reference, child-input digest, and payload
+    size, the validated intent nonce, and the stable target file
+    identity — every field of the frozen key set against the freshly
+    derived facts and the proven target.
+    """
+
+    (
+        recorded_id,
+        recorded_intent_sha,
+        recorded_source,
+        recorded_ordinal,
+        recorded_ref,
+        recorded_digest,
+        recorded_size,
+        recorded_nonce,
+        recorded_device,
+        recorded_file,
+    ) = decoded
+    return (
+        recorded_id == publication_id
+        and recorded_intent_sha == hashlib.sha256(intent_blob).hexdigest()
+        and recorded_source == source_payload_sha256
+        and recorded_ordinal == unit_ordinal
+        and recorded_ref == child_input_ref
+        and recorded_digest == digest
+        and recorded_size == len(payload)
+        and recorded_nonce == nonce
+        and (recorded_device, recorded_file)
+        == (format(target_identity[0], "x"), format(target_identity[1], "x"))
+    )
 
 
 def _entry_present(dir_fd: int, name: str) -> bool:
@@ -1328,11 +2293,7 @@ def _decode_intent(blob: object) -> tuple | None:
     input.
     """
 
-    if (
-        type(blob) is not bytes
-        or not blob
-        or len(blob) > _MAX_INTENT_RECORD_BYTES
-    ):
+    if type(blob) is not bytes or not blob or len(blob) > _MAX_INTENT_RECORD_BYTES:
         return None
     if blob.startswith(b"\xef\xbb\xbf"):
         return None
@@ -1367,9 +2328,7 @@ def _decode_intent(blob: object) -> tuple | None:
     nonce = decoded["nonce"]
     ref = decoded["child_input_ref"]
     child_sha = decoded["child_input_sha256"]
-    if decoded["$schema"] != _INTENT_SCHEMA or identity["kind"] != (
-        _IDENTITY_KIND
-    ):
+    if decoded["$schema"] != _INTENT_SCHEMA or identity["kind"] != (_IDENTITY_KIND):
         return None
     if not (
         type(publication_id) is str
@@ -1402,6 +2361,179 @@ def _decode_intent(blob: object) -> tuple | None:
         return None
     return (
         publication_id,
+        decoded["source_payload_sha256"],
+        decoded["unit_ordinal"],
+        ref,
+        child_sha,
+        decoded["payload_size"],
+        nonce,
+        identity["device"],
+        identity["file"],
+    )
+
+
+# -- the strict commit-record codec ----------------------------------------
+
+
+def _encode_commit(
+    *,
+    publication_id: str,
+    intent_sha256: str,
+    source_payload_sha256: str,
+    unit_ordinal: int,
+    child_input_ref: str,
+    child_input_sha256: str,
+    payload_size: int,
+    nonce: str,
+    device: str,
+    file: str,
+) -> bytes:
+    """The exact canonical bytes of one commit record.
+
+    Sorted keys, compact separators, non-escaped Unicode, and no NaN
+    or infinities — the established strict codec profile — over
+    exactly the frozen key set and capped at the record ceiling
+    before and after encoding. The internally derived field values
+    are fenced first, so no hostile value reaches the encoder; the
+    intent hash is always the SHA-256 of the exact on-disk intent
+    bytes and the file identity always the proven target's.
+    """
+
+    if not (
+        type(publication_id) is str
+        and publication_id.startswith(_PUBLICATION_ID_PREFIX)
+        and _is_lower_hex(publication_id[len(_PUBLICATION_ID_PREFIX) :], 64, 64)
+        and _is_lower_hex(intent_sha256, 64, 64)
+        and _is_lower_hex(source_payload_sha256, 64, 64)
+        and type(unit_ordinal) is int
+        and 1 <= unit_ordinal <= _MAX_BATCH_UNITS
+        and type(child_input_ref) is str
+        and child_input_ref == _REF_PREFIX + child_input_sha256
+        and _is_lower_hex(child_input_sha256, 64, 64)
+        and type(payload_size) is int
+        and 1 <= payload_size <= _MAX_PAYLOAD_BYTES
+        and _is_lower_hex(nonce, 32, 32)
+        and _is_lower_hex(device, 1, 16)
+        and _is_lower_hex(file, 1, 16)
+    ):
+        _reject(_STAGING_ARGUMENT_TEXT)
+    record = {
+        "$schema": _COMMIT_SCHEMA,
+        "child_input_ref": child_input_ref,
+        "child_input_sha256": child_input_sha256,
+        "intent_sha256": intent_sha256,
+        "nonce": nonce,
+        "payload_size": payload_size,
+        "publication_id": publication_id,
+        "source_payload_sha256": source_payload_sha256,
+        "target_file_identity": {
+            "device": device,
+            "file": file,
+            "kind": _IDENTITY_KIND,
+        },
+        "unit_ordinal": unit_ordinal,
+    }
+    try:
+        blob = json.dumps(
+            record,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+    except Exception:
+        blob = None
+    if blob is None or not 1 <= len(blob) <= _MAX_COMMIT_RECORD_BYTES:
+        _reject(_DURABILITY_UNSUPPORTED_TEXT)
+    return blob
+
+
+def _decode_commit(blob: object) -> tuple | None:
+    """Strictly decode one commit record, or ``None``.
+
+    Every noncanonical aspect of untrusted bytes rejects to ``None``
+    under the same strict profile as the intent codec: wrong or
+    empty or oversized type, BOM, malformed UTF-8, unpaired
+    surrogates, duplicate object keys, NaN or infinities, leading or
+    trailing or insignificant whitespace, any differently ordered or
+    spaced re-encoding, a wrong record type, a wrong schema or
+    identity kind, an inexact key set, non-exact built-in field
+    types, and every wrong-shape hex or grammar value. The result —
+    when not ``None`` — is the exact decoded record of
+    byte-canonical input.
+    """
+
+    if type(blob) is not bytes or not blob or len(blob) > _MAX_COMMIT_RECORD_BYTES:
+        return None
+    if blob.startswith(b"\xef\xbb\xbf"):
+        return None
+    try:
+        decoded = json.loads(
+            blob.decode("utf-8"),
+            object_pairs_hook=_reject_duplicate_object_keys,
+            parse_constant=_reject_json_constant,
+        )
+    except Exception:
+        return None
+    if type(decoded) is not dict or set(decoded) != {
+        "$schema",
+        "child_input_ref",
+        "child_input_sha256",
+        "intent_sha256",
+        "nonce",
+        "payload_size",
+        "publication_id",
+        "source_payload_sha256",
+        "target_file_identity",
+        "unit_ordinal",
+    }:
+        return None
+    identity = decoded["target_file_identity"]
+    if type(identity) is not dict or set(identity) != {
+        "kind",
+        "device",
+        "file",
+    }:
+        return None
+    publication_id = decoded["publication_id"]
+    nonce = decoded["nonce"]
+    ref = decoded["child_input_ref"]
+    child_sha = decoded["child_input_sha256"]
+    if decoded["$schema"] != _COMMIT_SCHEMA or identity["kind"] != (_IDENTITY_KIND):
+        return None
+    if not (
+        type(publication_id) is str
+        and publication_id.startswith(_PUBLICATION_ID_PREFIX)
+        and _is_lower_hex(publication_id[len(_PUBLICATION_ID_PREFIX) :], 64, 64)
+        and _is_lower_hex(decoded["source_payload_sha256"], 64, 64)
+        and _is_lower_hex(decoded["intent_sha256"], 64, 64)
+        and type(decoded["unit_ordinal"]) is int
+        and 1 <= decoded["unit_ordinal"] <= _MAX_BATCH_UNITS
+        and type(ref) is str
+        and ref == _REF_PREFIX + child_sha
+        and _is_lower_hex(child_sha, 64, 64)
+        and type(decoded["payload_size"]) is int
+        and 1 <= decoded["payload_size"] <= _MAX_PAYLOAD_BYTES
+        and _is_lower_hex(nonce, 32, 32)
+        and _is_lower_hex(identity["device"], 1, 16)
+        and _is_lower_hex(identity["file"], 1, 16)
+    ):
+        return None
+    try:
+        recanonical = json.dumps(
+            decoded,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+    except Exception:
+        return None
+    if recanonical != blob:
+        return None
+    return (
+        publication_id,
+        decoded["intent_sha256"],
         decoded["source_payload_sha256"],
         decoded["unit_ordinal"],
         ref,
