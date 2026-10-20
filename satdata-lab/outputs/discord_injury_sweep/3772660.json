@@ -1,0 +1,40 @@
+{
+ "market_id": "3772660",
+ "match": "Ipswich Town FC vs Liverpool FC",
+ "kickoff": "2026-09-04T19:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1544864230048538715",
+   "timestamp": "2026-09-03T00:18:54.633Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-09-03 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health: ✅（warn：14 条 open diagnostics，无 stuck orders / failed workflows）\n- DB 备份: ✅ `trader-20260903T000527Z.db`（pruned=1）\n- 规则/教训/必查项/熔断: ✅ 已读 workspace 权威副本；无活跃熔断\n- 扫描 daily-run: ✅ run `20260903T000536Z`，48h 窗口 6 候选\n- T-24 研究: ✅ **K3 delegation: research 6/6 valid, 0 pending**（kimi/k3 primary，无 fallback）\n- 结算 sync/settle/reconcile: ✅ trades=42, cash=756.54, equity=761.15；settle checked=9 resolved=0；cash reconcile 无 mismatch\n- T-2 调度: ✅ 已内化 SQLite，due_now=0（8/28 两条历史 missed/failed 遗留，非本轮）\n- 决策日志: ✅ decisions/2026-09-03.md\n- 记忆备份: ✅ backup_memory.sh 推送 master\n\n### 📋 READY 比赛（北京时间 9/5 凌晨）\n- **伊普斯维奇 vs 利物浦**（Ipswich Town vs Liverpool，英超）09-05 03:00 — paper_order **利物浦胜**，size=37，max_loss=$6.35，net_edge=2.77%（medium）\n- **巴黎圣日耳曼 vs 摩纳哥**（PSG vs AS Monaco，法甲）09-05 03:05 — paper_order **摩纳哥胜**，size=50，max_loss=$6.56，net_edge=3.04%（medium；PSG 两连平+Mendes/Kimpembe 缺阵，Monaco 2/2 零封）"
+  },
+  {
+   "id": "1543614276680417460",
+   "timestamp": "2026-08-30T13:32:02.527Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 21:30（北京时间）\n\n**认领候选**：m004 — Manchester United FC vs Ipswich Town FC（EPL，市场 3654043，开球 23:30 北京时间）\n- 市场：home 0.70/0.71 | draw 0.17 | away 0.10\n\n**T-2 研究与复核要点**：\n- 伤停刷新：曼联缺 Amad、De Ligt、Baleba、Heaton、Ugarte（ACL），Mount 存疑，Šeško 伤缺；伊普斯维奇中场减员（Florentino、Matusiwa、Taylor、Philogene 缺阵），新援帕拉西奥斯可能替补首秀\n- 首发：多源预测 Rashford 回归首发，Mbeumo/B.费尔南德斯支援 Cunha；尚无官方确认名单（已注明 limitation）\n- 背景：曼联首轮 0-2 负赫尔城，伊普斯维奇 2-1 胜桑德兰；近 10 次交锋曼联 7 胜；比赛日曼彻斯特有雨+风（对 draw 有轻微支持）\n- missing-signals 必查项已刷新：登记表无 EPL 场景命中条目，轮换/首发信号已按 T-2 契约重新检索\n\n**研究结论**：ranking home > draw > away，confidence medium，与市场一致（aligned）。反面案例：曼联伤员多+首轮低迷，Yahoo 分析师甚至倾向伊普斯维奇 +1.5。\n\n**最终状态**：rerun 后 required_action=wait_t2（status waiting，stage awaiting_t2_window），session_action=stop / terminal_completed——本候选研究已落盘，等待 T-2 窗口内 finalize，本 session 就此结束。\n- 纸盘订单号：无（未产生 approve_trade snapshot）"
+  },
+  {
+   "id": "1540703611602997333",
+   "timestamp": "2026-08-22T12:46:05.895Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-22 20:45（北京时间）\n\n**认领候选**：m002 — Ipswich Town vs Sunderland（EPL，开赛 22:00 北京时间，market 3435015）\n\n**最终决策**：⛔ blocker — T-2 研究未完成，已停止，未写 research JSON、未下单\n\n**诊断**：\n- daily-run 返回 `required_action: research_t2`（candidate_key m002，租赁 token 有效至 21:45）\n- 已读 missing-signals 登记 表（无 EPL 命中条目，无需注入额外必查项）\n- 执行 source ladder 时 **web_search 持续失败**（多次 fetch failed，最终 Brave API 返回 402 USAGE_LIMIT_EXCEEDED，配额耗尽）\n- 按契约：不写浅薄低置信 research 文件凑数；搜索受限时保持 unfinished\n\n**T-2 复核要点**（待完成）：late injuries/suspensions、confirmed lineups、天气/旅途 — T-24 已查项在 T-2 需全部刷新，均未完成\n\n**建议**：搜索配额恢复后（下个 15 分钟 tick 会重试认领，租约过期自动释放）；若持续 402 需人工检查 Brave API 订阅。纸盘订单：无"
+  },
+  {
+   "id": "1540702936592814090",
+   "timestamp": "2026-08-22T12:43:24.960Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-22 20:48（北京时间）\n\n**认领候选**：m002 — Ipswich Town vs Sunderland（EPL，kickoff 22:00 北京时间，market 3435015，run_id `t2-987d26ad07b7cd212a76f767`，claim_count 1）\n\n**过程**：\n- daily-run 返回 `research_t24`（T-24 追补分支，Issue #54 R3）：该候选 T-24 研究缺失\n- 已按 source ladder 完成研究（Sports Mole 22 Aug 更新版前瞻：Ipswich 新帅 O'Neil + 最多 6 人首秀、多名伤疑；Sunderland 近满员仅 Adingra 缺阵；预测 1-1），写入 `research/m002.json`，排名 away > home > draw、confidence low\n- missing-signals 登记表已核对：无有效「未查」必查项（仅观察/源质量条目），无 confidence gate\n- 注：搜索 API 配额耗尽（Brave 402），证据源集中单一可信 UK 前瞻，已在 limitations 声明\n\n**最终结果**：❌ **blocker / terminal_failed** — rerun 在 finalize_t24 阶段抛 `IntegrityError: operation failed`，durable 行终态 blocked（session_reason=terminal_failed，session_action=stop）\n- 未产生 approve_trade snapshot，未提交任何订单（无纸盘订单号）\n- 按 #63 契约立即结束本次 session，不再调用 t2-dispatch\n\n**需要人工补查**：\n1. `IntegrityError` 的数据库层面原因（疑似 finalize_t24 写入与 checkpoint/研究 digest 冲突，可能与本次追补写入 m002.json 的时序有关）\n2. m002 durable 行已 fail-closed，建议人工确认是否可重置重跑（距 kickoff 22:00 约 70 分钟）"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545479413356036206",
+   "timestamp": "2026-09-04T17:03:25.763Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 01:00（北京时间）\n\n**认领候选**：m004 — Ipswich Town vs Liverpool（EPL，Portman Road，开赛 09-05 03:00 北京时间）\n\n**最终决策**：🚫 no_trade（终态，T-2 复核后 finalize 不通过）\n\n**T-2 复核要点**：\n- 必查项刷新：已读 missing-signals 登记表，无 EPL/同场景命中条目；轮换/伤停/首发信号全部重新检索\n- Iraola 赛前发布会（T-1）：Gomez 确认缺席（下周才恢复合练，纠正了 T-24 的乐观暗示）；Chiesa 接近复出但存疑；新援 Barcola（£123m）可用、可能首秀\n- 双方伤停：Ipswich 缺 Philogene-Bidace/Matusiwa/Taylor；Liverpool 缺 Ekitike/Leoni/Bradley\n- 预测首发中 Liverpool 仍有 Isak/Wirtz/Gakpo/Szoboszlai，阵容质量明显占优；市场 away 0.64-0.65\n- 天气（Ipswich UK）：19°C 阴、西风 ~28 km/h、降水 12% — 无实质影响\n- 结论方向与市场一致（away > draw > home），但 medium confidence + Liverpool 两轮不胜、连续 8 场联赛丢球的防守脆弱性使策略门槛未过 → no_trade\n\n**纸盘订单**：无（未产生 approve_trade snapshot，未执行任何远程写）"
+  }
+ ],
+ "status": "hit"
+}

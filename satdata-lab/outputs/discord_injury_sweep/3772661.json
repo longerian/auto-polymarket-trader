@@ -1,0 +1,22 @@
+{
+ "market_id": "3772661",
+ "match": "Olympique Lyonnais vs AJ Auxerre",
+ "kickoff": "2026-09-04T17:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543308475747008512",
+   "timestamp": "2026-08-29T17:16:53.903Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 01:15（北京时间）\n\n**认领候选**：m025 — Olympique Lyonnais vs Le Havre AC（Ligue 1，开赛 08-30 02:45，market 3621942）\n\n**最终决策**：T-2 研究完成 → preflight 全绿 → `approve_trade`（BUY home @ 0.67，size 11.17，max loss $7.61，conservative 模式）。执行 `daily-auto-execute` 时被系统拦下：**automatic trading is halted by an open diagnostic**（存在未关闭的诊断开关），订单未提交，无纸盘订单号。\n\n**T-2 复核要点**（missing-signals 无 fl1 命中条目，按通用契约刷新）：\n- 伤停：里昂缺 Duranville，Merah/Sulc/Bidstrup 存疑；勒阿弗尔缺 Zagadou/Mambimbi/Touré 且夏窗 8 人离队，深度大减\n- 首发：Maxifoot/Sport.fr 当日 compos probables 一致，里昂 Openda 核心阵容；欧冠出局后存在轮换变量（门将二选一）\n- 状态：里昂首轮 2-0 胜图卢兹（0 失球），勒阿弗尔 0 分 0 进球；上季同对阵 0-0\n- 排名 home > draw > away，置信 medium（疲劳+轮换不确定性），与市场方向一致\n- 天气晴，无实质影响\n\n⚠️ 需人工处理：关闭 open diagnostic 后该候选窗口（开赛 02:45 前仍有 ~1h）可人工或下个 tick 重试；本次 session 按 session_action=stop 结束。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545449224198553771",
+   "timestamp": "2026-09-04T15:03:28.107Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-04 23:00（北京时间）\n\n**认领候选**：m001 — Olympique Lyonnais vs AJ Auxerre（Ligue 1，开球 09-05 01:00 北京时间）\n**最终决策**：终态 `no_trade`（T-2 复核后策略判定不交易，无订单提交）\n\n**T-2 复核要点**：\n- 里昂阵容近乎完整（仅 Duranville 缺席），沿用 4-3-3 主力框架（Eurosport France 预计首发）\n- 欧塞尔两连败垫底，6 人伤停（Dioussé、S. Fofana、Okoh、Senaya、Tuanzebe、Sierralta），Oppegård 存疑（WhoScored）\n- H2H：里昂主场近 7 场对 AJA 不败（5 胜）；上次交手 3-2（Sports Mole）\n- 场地天气：Décines 晴热无雨、微风，无实质影响（WindBorne/WeatherAPI）\n- 风险面：里昂近期波动（上轮 1-1 平勒阿弗尔、欧冠资格赛出局），故研究置信 medium，市场 home 0.68 与判断方向一致\n- missing-signals 登记表无 fl1/同场景命中条目，无需强制刷新项\n\n**纸盘订单**：无（no_trade 终态，未触发 approve_trade）\n\nsession_action=stop（terminal_no_trade），本次 tick 结束。"
+  }
+ ],
+ "status": "hit"
+}

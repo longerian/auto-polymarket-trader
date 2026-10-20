@@ -1,0 +1,28 @@
+{
+ "market_id": "4046404",
+ "match": "US Sassuolo Calcio vs Juventus FC",
+ "kickoff": "2026-09-13T18:45:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1546158766351978636",
+   "timestamp": "2026-09-06T14:02:56.139Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 22:00（北京时间）\n\n**认领候选**：m010 — Bologna FC 1909 vs US Sassuolo Calcio（Serie A，market 3825449，开球 09-07 00:00 北京时间）\n\n**最终决策**：❌ no_trade（终态）— T-2 复核后策略门槛未通过（bounded-loss 市场强度 gate：home 报价 0.49/0.50，主队 0 分 0 进球开局 + Orsolini 缺阵，信号不支持满足条件的下注）\n\n**T-2 复核要点**：\n- 伤停刷新（Infobetting，数据截至 06/09 03:59 当地）：Bologna 缺 Orsolini、El Azzouzi；Sassuolo 缺 Walukiewicz、Candè、Pieragnolo、Boloca、Koné I.；两队无停赛\n- 首发（Sky/Tuttosport）：Bologna 4-2-3-1（Skorupski; Zortea, Heggem, Theate, Miranda; Ferguson, Moro; Bernardeschi, Odgaard, Cambiaghi; Piccoli）；Sassuolo 存 Berardi 首发/替补之争（DAZN 与 Goal/Sky 信号冲突，已记 limitations，confidence 限 medium）\n- 状态：Bologna 两连败 0 进球（Tedesco 新帅）；Sassuolo 2-1 胜 Torino 带势头\n- 天气：博洛尼亚晴热 ~33-34°C、无降水，无实质影响\n- missing-signals 必查项刷新：无 Serie A 命中条目\n\n**纸盘订单**：无（no_trade，未触发 auto-execute）"
+  },
+  {
+   "id": "1543275205806526688",
+   "timestamp": "2026-08-29T15:04:41.731Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:05（北京时间）\n\n**认领候选**：m021 — US Sassuolo Calcio vs. Torino FC（Serie A，market 3618916，开球 08-30 00:30 北京时间）\n\n**执行过程**：\n- 首次 daily-run 返回 `research_t24` → 触发 T-24 追补分支（Issue #54 R3）：该候选 T-24 研究缺失（base batch 延迟）\n- 已按 source ladder 完成研究并写入 `runs/20260828T144244Z/research/m021.json`（ranking: home > draw > away，confidence: medium，与市场一致；Sassuolo 主场轻微热门 ~43-45%，但伤停严重，Torino H2H 占优）\n- 复查 missing-signals 登记表：无 Serie A 命中条目；已刷新伤停/首发信号（Berardi、Pinamonti 离队等 7+ 缺阵；Torino Cömert 停赛、Zapata 存疑）\n- 重跑同一命令后引擎仍返回 `research_t24` / `status: waiting`，且 **session_action=stop（budget_deferred）**——tick 预算耗尽，finalize_t24 未消化新 artifact，阶梯未推进\n\n**最终决策**：无（未到达 approve_trade / no_trade 终态，无订单提交）\n\n**后续**：按契约本次 session 到此为止。下一轮 dispatcher tick（15 分钟后）租约会重新覆盖 m021，届时应直接走 T-2 阶梯消化已有研究。若再次 budget_deferred，建议人工检查 finalize_t24 的预算配置。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548736767102820463",
+   "timestamp": "2026-09-13T16:46:59.415Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-14 00:45（北京时间）\n\n**认领候选**：m013 — US Sassuolo Calcio vs Juventus FC（Serie A，开球 02:45 北京时间）\n**最终决策**：approve_trade → 纸盘提交成功（PAPER）\n\n**T-2 复核要点**\n- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）\n- 萨索洛 Volpato 缺阵约 4 周，Berardi 回归首发；近 3 个主场对尤文 2 胜、上次交锋 1-1（Sky/Gazzetta/Yahoo-Opta 交叉）\n- 天气：雷焦艾米利亚夜间晴 ~20°C 无降水，无实质影响\n- missing-signals 登记表无 Serie A 场景命中，无新增必查项\n- 结论：away > draw > home，与市场一致（0.58/0.24/0.17），但伤病紧急状态 + 主队对位记录 → medium confidence，不给 high\n\n**纸盘订单**\n- `paper-daily-20260912T120522Z-m013-t2-56888df05433-1_1_1-conservative-1789318002`\n- BUY away YES @ 0.59 × 12.66 shares，max loss $7.62（风险预算 20%），GTC 至 18:44 UTC\n\nsession_action=stop（候选终态完成），兄弟候选归下一 15 分钟 tick。"
+  }
+ ],
+ "status": "hit"
+}

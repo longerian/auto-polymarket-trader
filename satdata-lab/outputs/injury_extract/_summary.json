@@ -1,0 +1,18 @@
+{
+  "total": 80,
+  "extracted": 2,
+  "unparseable": 0,
+  "empty": 78,
+  "players_total": 16,
+  "unique_players": 8,
+  "top_files_by_records": [
+    {"file": "runs/20260825T000340Z/research/.staging/m001.json", "records": 18}
+  ],
+  "notes": {
+    "players_total_semantics": "16 player-records total across match files (8 unique Real Madrid players, each extracted for 2 matches); 18 records counting the 2 expected-lineup entries.",
+    "empty_reason": "78 of 80 matches: the flagged 'injury' keyword in v2 envelope files is the feature_snapshot schema field 'injuries' with structured null ({home_count:null, away_count:null, observed_at:null, reason:'no_injuries_observation_visible_at_decision_at'}) — no player-level injury/suspension prose exists in those files. This is an explicit no-data marker, not vague prose, hence status='empty' rather than 'unparseable'.",
+    "v1_files": "Only 2 v1-schema files contain evidence prose: runs/20260825T000340Z/.../m001.json (Real Madrid / Real Sociedad injury lists, researched_at 2026-08-25T06:15:00Z) and runs/20260828T144244Z/.../m019.json (Monza/Udinese, not used by any covered match involving those teams).",
+    "pit_leakage_check": "evidence_as_of is the max file timestamp among files captured BEFORE that match's kickoff (PIT-safe). 45/80 matches have evidence_as_of=null because ALL their listed injury files were captured after kickoff (envelopes built for other candidate matches). Only 2 extractions were made, both sourced from the 2026-08-25 file, pre-kickoff for both target matches (2026-09-04 and 2026-09-12). No market prices or post-match info was read.",
+    "audit_issue": "injury_coverage_audit.json's covered_injury=80 is largely a false positive: the matcher counted the schema field name 'injuries' in v2 delegation envelopes (which are input contracts, not research outputs with evidence prose)."
+  }
+}

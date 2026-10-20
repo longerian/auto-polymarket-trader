@@ -1,0 +1,40 @@
+{
+ "market_id": "4046408",
+ "match": "Torino FC vs AS Roma",
+ "kickoff": "2026-09-14T16:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1546158766351978636",
+   "timestamp": "2026-09-06T14:02:56.139Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 22:00（北京时间）\n\n**认领候选**：m010 — Bologna FC 1909 vs US Sassuolo Calcio（Serie A，market 3825449，开球 09-07 00:00 北京时间）\n\n**最终决策**：❌ no_trade（终态）— T-2 复核后策略门槛未通过（bounded-loss 市场强度 gate：home 报价 0.49/0.50，主队 0 分 0 进球开局 + Orsolini 缺阵，信号不支持满足条件的下注）\n\n**T-2 复核要点**：\n- 伤停刷新（Infobetting，数据截至 06/09 03:59 当地）：Bologna 缺 Orsolini、El Azzouzi；Sassuolo 缺 Walukiewicz、Candè、Pieragnolo、Boloca、Koné I.；两队无停赛\n- 首发（Sky/Tuttosport）：Bologna 4-2-3-1（Skorupski; Zortea, Heggem, Theate, Miranda; Ferguson, Moro; Bernardeschi, Odgaard, Cambiaghi; Piccoli）；Sassuolo 存 Berardi 首发/替补之争（DAZN 与 Goal/Sky 信号冲突，已记 limitations，confidence 限 medium）\n- 状态：Bologna 两连败 0 进球（Tedesco 新帅）；Sassuolo 2-1 胜 Torino 带势头\n- 天气：博洛尼亚晴热 ~33-34°C、无降水，无实质影响\n- missing-signals 必查项刷新：无 Serie A 命中条目\n\n**纸盘订单**：无（no_trade，未触发 auto-execute）"
+  },
+  {
+   "id": "1545750872628269137",
+   "timestamp": "2026-09-05T11:02:06.697Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:00（北京时间）\n\n**认领候选**：m001 — ACF Fiorentina vs Torino FC（Serie A，开球 21:00，market 3789622）\n**run_id**：t2-64e1b0c86f26647397bde81e\n\n## T-2 复核要点（意大利语源阶梯已完成）\n- **伤停**：双方均无停赛；Fiorentina 仅缺 Parisi（Kean 另列缺阵）；Torino 缺 Casadei（肌腱不适，确认缺阵），Israel/Pellegri 待评估（Gazzetta + DAZN + Tuttofantacalcio 三源交叉）\n- **状态**：两队均 0 分。Fiorentina 联赛两连败（0-4 Roma、0-3 Frosinone）；Torino 联赛 0 分且周中 Coppa Italia 0-1 负 Monza 出局\n- **反证（已计入）**：Grosso 生涯 3 战 Torino 全败；上次交锋 2-2；Fiorentina 主场刚负升班马 → 置信度压至 medium，非 high\n- **天气**：佛罗伦萨比赛日高温，两队同等受影响，非重大\n- **missing-signals 登记**：无 Serie A 同场景条目命中；轮换/首发信号已按 T-2 契约刷新\n\n## 最终决策\n研究 JSON 已写入并被消费，阶梯推进到 **preflight_ready**，但在预检执行阶段遭遇 **ConnectError: operation failed**（网络连接失败，required_action=investigate，session_action=stop）。按契约本 session 立即终止，不再认领下一个候选。\n\n**无订单提交**（纸盘订单号：无）。research 快照已持久化，下一次 occurrence 会从此恢复；若 ConnectError 持续，建议人工检查网络/API 连通性。"
+  },
+  {
+   "id": "1543275205806526688",
+   "timestamp": "2026-08-29T15:04:41.731Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:05（北京时间）\n\n**认领候选**：m021 — US Sassuolo Calcio vs. Torino FC（Serie A，market 3618916，开球 08-30 00:30 北京时间）\n\n**执行过程**：\n- 首次 daily-run 返回 `research_t24` → 触发 T-24 追补分支（Issue #54 R3）：该候选 T-24 研究缺失（base batch 延迟）\n- 已按 source ladder 完成研究并写入 `runs/20260828T144244Z/research/m021.json`（ranking: home > draw > away，confidence: medium，与市场一致；Sassuolo 主场轻微热门 ~43-45%，但伤停严重，Torino H2H 占优）\n- 复查 missing-signals 登记表：无 Serie A 命中条目；已刷新伤停/首发信号（Berardi、Pinamonti 离队等 7+ 缺阵；Torino Cömert 停赛、Zapata 存疑）\n- 重跑同一命令后引擎仍返回 `research_t24` / `status: waiting`，且 **session_action=stop（budget_deferred）**——tick 预算耗尽，finalize_t24 未消化新 artifact，阶梯未推进\n\n**最终决策**：无（未到达 approve_trade / no_trade 终态，无订单提交）\n\n**后续**：按契约本次 session 到此为止。下一轮 dispatcher tick（15 分钟后）租约会重新覆盖 m021，届时应直接走 T-2 阶梯消化已有研究。若再次 budget_deferred，建议人工检查 finalize_t24 的预算配置。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1549068916783841361",
+   "timestamp": "2026-09-14T14:46:50.070Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-14 22:45（北京时间）\n\n**认领候选**：m002 — Torino FC vs AS Roma（Serie A 第4轮，开球 09-15 00:30 北京时间，market 4046408）\n\n**最终决策**：终态 `no_trade`（T-2 复核未触发交易，无订单提交）\n\n**T-2 复核要点**：\n- ranking：away > draw > home，与市场一致（away 0.63 / draw 0.22 / home 0.13）\n- Roma 联赛三连胜零封领跑，Malen 5 球、Dybala 4 助攻；Torino 锋线人荒（Adams、Casadei 缺阵，Simeone 不满血，Coco 存疑）\n- 但 Roma 刚踢完 9/10 欧冠客场（1-1 Fenerbahçe），赛程密集存在轮换不确定性（Dybala 首发与否各家报道分歧），置信度 medium，不足以通过交易 gate → no_trade\n- missing-signals 登记表无 Serie A 场景命中，无未覆盖必查项\n\n**纸盘订单**：无\n\n候选已终态，本 session 结束；到期兄弟候选（4046412 等）归下一个 15 分钟 tick 认领。"
+  },
+  {
+   "id": "1549065583092433007",
+   "timestamp": "2026-09-14T14:33:35.256Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-14 22:45（北京时间）\n\n**认领候选**：m002 — Torino FC vs AS Roma（市场 4046408，Serie A，开球 09-15 00:30 北京时间）\n\n**最终状态**：⛔ blocker — `budget_deferred`（session_action=stop）\noccurrence 被持久化重新入队，本 worker 的租约已释放，claim token 已过期。本次 session 按契约立即停止，不再调用 t2-dispatch；下一个 15 分钟固定 tick 会重新认领并从持久化 checkpoint（已写入的 T-2 研究）续跑。\n\n**T-2 复核要点**（研究已完成并写入 research-t2/m002.json，排序 away > draw > home，confidence: medium，与市场 away 0.63/0.64 对齐）：\n- 罗马：意甲 3 连胜 0 失球领跑；9月13日官方召集名单 Koné 回归、Pellegrini 伤愈入列、无停赛；9月10日欧冠客场后的轮换（Dybala 或替补）是主要变量\n- 都灵：伤兵满营（Adams/Casadei/Rodriguez/Israel/Pellegri 缺席，Simeone 背伤恐不首发，Coco 膝伤成疑）；但上轮 2-1 逆转佛罗伦萨 + 主场多休整构成反向情形\n- 历史交锋 Opta：都灵近 9 个主场对罗马 1 胜 1 平 7 负\n- missing-signals 登记表无 Serie A 命中条目；轮换/首发类信号已按契约在 T-2 重新检索刷新（以官方 convocati + Sky/Goal 意大利源为准）\n\n**纸盘订单**：无（未进入 approve_trade / preflight，无远程写入）\n\n**提醒**：下一个 tick 预计恢复该候选并走 finalize/决策阶梯，无需人工干预；若连续出现 budget_deferred，建议人工检查 tick 预算配置。"
+  }
+ ],
+ "status": "hit"
+}

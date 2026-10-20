@@ -1,0 +1,40 @@
+{
+ "market_id": "3755906",
+ "match": "Toulouse FC vs Lille OSC",
+ "kickoff": "2026-09-03T18:45:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543312722911830068",
+   "timestamp": "2026-08-29T17:33:46.506Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 01:39（北京时间）\n\n**认领候选**：m026 — Stade Brestois 29 vs. Toulouse FC（法甲第2轮，开球 08-30 02:45 北京时间，market 3621960）\n\n**过程**：\n- 首次 daily-run 返回 `research_t24` → 触发 Issue #54 R3 T-24 追补分支（该候选 T-24 研究缺失，T-2 窗口先于下一个 base 槽位开启）\n- 已完成 source ladder 检索（阵容/伤停/赔率/H2H；missing-signals 登记表无法甲命中条目，无未查项需要注入）\n- 已写入 `runs/20260828T144244Z/research/m026.json`：排名 home > away > draw，**medium** 置信（阵容仅为预测、无权威伤停公报，按契约不给 high），市场一致（主 2.55 / 平 3.20 / 客 2.70 ≈ PM 0.36/0.29/0.36），无 veto\n- 两次 rerun 后第三次返回 `session_action=stop, session_reason=budget_deferred`（tick 预算耗尽）\n\n**最终决策**：未达终态，无交易决策、无纸盘订单。durable 行仍为 running（research_t24 阶段，claim 已记录），租约内的未完成工作将由下一个 15 分钟 tick 续作。\n\n**T-2 复核要点（下一 tick 续作时执行）**：确认首发/伤停公报刷新（轮换类信号临近开赛才公开）、赔率变动复核，然后走完 T-2 阶梯至终态。"
+  },
+  {
+   "id": "1543312138083237888",
+   "timestamp": "2026-08-29T17:31:27.072Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 01:30（北京时间）\n\n**认领**：m026 — Stade Brestois 29 vs Toulouse FC（fl1，开球 08-30 02:45 北京，run_id t2-8611216629b51dc9fa7c362c）\n\n**过程**：\n- daily-run 返回 `required_action=research_t24`（T-24 研究缺失，base batch 延迟），走追补分支\n- 已完成 T-24 研究：法/英双语 source ladder（Yahoo/Playmakerstats、Sports Mole、WhoScored、Sportsgambler/Oddspedia、Football Whispers），写入 `runs/20260828T144244Z/research/m026.json`\n- **T-2 复核要点**：双方均无胜绩（布雷斯特 2-2 平勒芒、图卢兹 0-2 负里昂）；赔率接近五五开（主 ~2.55 / 平 ~3.20 / 客 ~2.62-2.70，与 Polymarket 0.35/0.28/0.35 一致）；主队缺 Chardonnet、Magnetti 存疑，客队缺 Donnum/Aradj/Francis 但 Vossah 解禁复出；H2H 图卢兹占优（上次 2-0）；missing-signals 表无 fl1 命中条目，无 SEO 垃圾源进入 evidence\n- 研究结论：home > draw > away，**medium confidence**（无明确领导性优势），无 veto\n- rerun 后 finalize_t24 因 tick 预算被推迟（`session_reason=budget_deferred`，`session_action=stop`），scan-progress 复核 m026 尚在 remaining 中——文件已落盘，**下次 tick 会补 finalize 并继续 T-2 阶梯**\n\n**最终决策**：未到达（本 tick 停在 budget_deferred，非交易终态）\n**纸盘订单**：无（无远程写入）\n\n按 stop 契约，本次 session 到此结束，不再调用 t2-dispatch。"
+  },
+  {
+   "id": "1543309058109350008",
+   "timestamp": "2026-08-29T17:19:12.749Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 01:31（北京时间）\n\n**认领候选**：m026 — Stade Brestois 29 vs Toulouse FC（Ligue 1 J2，开赛 02:45 北京时间）\n\n**本次进展**：该候选 T-24 研究缺失（base batch 延迟），已按 T-24 追补分支完成研究并写入 `research/m026.json`：\n- 伤停：Brest 缺 Chardonnet、Bourgault，Magnetti 成疑；Toulouse 无重大缺阵\n- 赔率/市场：home ~2.55 vs away ~2.70，Polymarket home/away ask 双 0.36，接近均势\n- H2H：2026-01 Toulouse 客场 2-0 胜；两队首轮 Brest 2-2、Toulouse 0-2 负 Lyon\n- 必查项刷新：missing-signals 登记表无 Ligue 1 命中；compos probables 已多源核对\n- 初步 ranking：home > away > draw，confidence low（市场领导度极弱）\n\n**最终决策**：本 tick 因预算自检触发 `budget_deferred`（剩余 794s < 840s 阈值）提前收尾，候选已 durable requeue，finalize_t24 digest 覆盖与 T-2 阶梯由下一个 15 分钟 tick 续跑。无纸盘订单，无 missed。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545113653609767052",
+   "timestamp": "2026-09-03T16:50:01.844Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-04 00:55（北京时间）\n\n**认领候选**：m001 — Toulouse FC vs Lille OSC（Ligue 1，开球 02:45 北京时间，market 3755906，run_id t2-8864cb987fc29bce1a6029a6）\n\n**最终决策**：⚠️ blocker（未下单，无纸盘订单号）\n\n**过程**：\n- T-2 研究已完成并写入 research/m001.json：排序 away > draw > home，中等置信，与市场一致（Lille 客胜 ~44-46%，H2H 四连胜含上赛季客场 4-0；Toulouse 缺 Francis、Dønnum 存疑；André 停赛信息源冲突已记 limitations；欧战夹击降速信号已复核无证据）\n- 重新运行 daily-run 后进入 preflight_ready 阶段时远程连接失败：`ConnectError: operation failed`（另有一次 py_clob_client SSL EOF 报错）\n- required_action=investigate，session_action=stop → 按契约终止本次 session，未再调用 t2-dispatch\n\n**建议**：检查本机到 Polymarket CLOB API 的网络/代理连通性后人工补查该候选 preflight；下一个 T-2 occurrence 会自动重试。"
+  },
+  {
+   "id": "1545113030185058344",
+   "timestamp": "2026-09-03T16:47:33.208Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-04 00:45（北京时间）\n\n**认领候选**：m001 — Toulouse FC vs Lille OSC（fl1，开球 02:45 北京时间，market 3755906）\n\n**本 tick 结果**：`budget_deferred`（非终态，durable requeue）\n- T-2 研究已完成并写入 checkpoint（research/m001.json），5 条证据、3+ 独立来源（Sport.fr / TopMercato / WhoScored / Starting11 / Météocity）\n- 复跑 daily-run 时代码判定剩余预算 787s < 840s 阈值（重研究预留 720s + finalize 尾部 120s）→ session_action=stop，候选自动 requeue，**不从头重做**，下一个 15 分钟 tick 从 checkpoint 续跑 finalize\n- 无订单提交，无远程写\n\n**T-2 复核要点**（已按 missing-signals 契约刷新必查项；登记表无 fl1 同场景命中，UEL 轮换场景已在 contrary_case 显式处理）：\n- 排名倾向：away > draw > home，与市场一致（0.51/0.26/0.22），置信 medium（官方首发未公布 + Lille 仅约 51%）\n- Toulouse 缺阵：Methalie 停赛、Francis 伤（腘绳肌）、Dönnum 不确定（个人原因）；Lille 近乎全主力（仅 Igamane 伤缺，Nianzou 不确定）\n- 轮换风险：Lille 周二欧冠对 Betis（9/8），但多家法媒 compos 显示主力尽出、赛前无收力意向\n- H2H：Lille 对 Toulouse 四连胜（上赛季客场 0-4）\n- 天气：图卢兹晚晴、约 27-31°C、无雨无风，无实质影响\n\n**下一步**：下一 tick（01:00）从 checkpoint 续跑 finalize → 阶梯终态判定（approve_trade / no_trade），届时再报告最终决策与纸盘订单（如有）。"
+  }
+ ],
+ "status": "hit"
+}

@@ -1,0 +1,28 @@
+{
+ "market_id": "4182981",
+ "match": "FC Barcelona vs Real Racing Club",
+ "kickoff": "2026-09-16T19:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548272398128910399",
+   "timestamp": "2026-09-12T10:01:45.224Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 18:04（北京时间）\n\n**认领候选**：m001 — 桑坦德竞技 vs 阿拉维斯（西甲第5轮，开球 20:00 北京时间，market 4019514）\n\n**最终决策**：`no_trade`（终态，无下单）\n\n**T-2 复核要点**：\n- **伤停刷新**：Racing 确认缺 Andrés Martín（膝伤）与 Simon Eriksson（肩部肌腱病变，最终名单落选）；阿拉维斯仅缺 Mikel Rodríguez / Garcés（均非核心），Toni Martínez 疑——无临场新增\n- **状态**：阿拉维斯 3胜1平不败列第2（上轮 5-2 胜奥萨苏纳）；Racing 4分列第13；历史交锋阿拉维斯近9场 6胜3平\n- **天气**：桑坦德 21°C 局部多云无雨，无影响\n- **missing-signals**：登记表无西甲命中；轮换/首发必查项已用 9/10–9/11 本地源（El Desmarque、AS、FútbolFantasy）重新刷新\n- 研究排序 away > home > draw（medium，与市场轻微 away 倾向一致），但市场 home/away 定价近乎持平（0.36/0.37），策略 gate 最终判定 no_trade\n\n无 missed、无 blocker、无纸盘订单。session 结束。"
+  },
+  {
+   "id": "1547578757689249926",
+   "timestamp": "2026-09-10T12:05:28.456Z",
+   "pit_class": "t24",
+   "content": "- 研究倾向：客胜阿拉维斯 0.42 / 平 0.30 / 主胜 0.28，confidence medium\n  - 关键信息：阿拉维斯联赛第 2（开季小样本）且近期状态强；桑坦德主场有竞争力（3-2 胜 Elche、2-2 平 Villarreal）；8/7 友谊赛 1-1；双方均有伤停（Racing 门将 Eriksson 缺阵；Alavés Garces/Rodríguez 缺阵）\n  - ⚠️ top 0.42 < 西甲 0.45 门槛，若 T-2 无新信息大概率 NO_TRADE\n  - T-2 指令：9/12 18:00（北京）SQLite 已排程，dispatcher 自动认领\n\n### 🚫 NO TRADE 比赛\n本批无（无 veto 落地，m001 待 T-2 终判）\n\n### 📦 scan_batch 进度\n- completed=1 / remaining=0 / batch_done=1/1，research_complete ✅\n- 下一批预告：无未完成候选；下一次扫描槽位 9/11 08:00\n\n### 🎚️ 当前策略参数\n- 全局：min_top_prob 0.42 / min_gap 0.10 / strong 0.55+0.15 / 仓位 0.008 / 日上限 3 单\n- 联赛覆盖：西甲 0.45｜意甲/法甲/欧联杯 0.40｜巴甲/K联赛/MLS/墨西哥/欧冠 0.45\n\nK3 delegation: research 1/1 valid, 0 pending"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1549842993584799815",
+   "timestamp": "2026-09-16T18:02:44.361Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-17 02:00（北京时间）\n\n**认领候选**：m012 — FC Barcelona vs Real Racing Club（LaLiga 第6轮，开赛 09-17 03:30 北京时间，market 4182981）\n\n**最终决策**：❌ **no_trade**（终态，无订单提交，纸盘订单号：无）\n\n**T-2 复核要点**：\n- **必查项刷新**（missing-signals 登记表）：无 LaLiga 同联赛/同场景命中；轮换类信号已按契约重新检索\n- **伤停/首发刷新**（西语源为主，Marca / AS / SI-西语交叉）：\n  - 巴萨仅长期伤员 De Jong、Bardghji 缺阵；Gerard Martín 伤愈可用；Flick 全线轮换但骨架仍在（Lamine、Raphinha、Pedri、Olmo 领衔）\n  - Racing 新升级队（1胜1平2负），缺 Andrés Martín（膝伤）+ André Almeida（停赛），Eriksoon 肩伤存疑；卖走核心 Sergio Martínez 后中场重组\n  - 主队追求联赛六连胜、独居榜首，排名 home > draw > away，高置信、与市场一致\n- **天气/行程**：巴塞罗那当晚 ~24°C、低降雨概率，无实质影响\n- **结论**：研究证据与市场定价方向一致（home 强势），系统确定性复核后判 **no_trade**（无错误定价优势，不满足进场条件），候选对该 workflow 终态\n\nsession_action=stop，本次 tick 结束，共 1 个候选处理完毕。"
+  }
+ ],
+ "status": "hit"
+}

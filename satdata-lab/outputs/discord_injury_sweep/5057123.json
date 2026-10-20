@@ -1,0 +1,52 @@
+{
+ "market_id": "5057123",
+ "match": "US Sassuolo Calcio vs AC Milan",
+ "kickoff": "2026-10-11T16:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1550548609626280077",
+   "timestamp": "2026-09-18T16:46:36.335Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 00:59（北京时间）\n\n**认领候选**：m003 — AC Monza vs US Sassuolo Calcio（Serie A，开球 09-19 02:45 北京时间，market 4233527，run_id t2-00c1445fd40f7e3fe785cfc3）\n\n**最终决策**：🚫 终态 no_trade（T-2 review finalized no_trade，candidate terminal；session_action=stop，本次 tick 到此结束，不再认领下一个）\n\n**T-2 复核要点**：\n- 排序 away > home > draw，置信 medium，与市场对齐（away 0.36 / home 0.33 / draw 0.29，价差极窄）\n- 必查项刷新（missing-signals 闭环）：无同联赛命中条目；伤停/首发已在 T-2 重查——Sassuolo 赛日官宣 7 人缺阵（Idzes 新增四头肌伤、Candé、Walukiewicz、Pieragnolo、Boloca、Koné、Volpato），无停赛；Monza 缺 Pessina/Ciurria/Ngonge/Ziolkowski，Mangas 回归\n- Sassuolo 状态火热（3-2 胜尤文、4 场不败、连续 6 场进球），但客场 2 连不胜 + 连续 5 场失球 + 后防减员严重；Monza 仅 1 分但连续 6 场破门、上次交锋 1-0 取胜\n- 结论：客队优势过于微弱、盘口过度紧凑，不足以支撑下注 → no_trade\n\n**纸盘订单**：无（未产生 approve_trade snapshot，无远程写入）"
+  },
+  {
+   "id": "1548736767102820463",
+   "timestamp": "2026-09-13T16:46:59.415Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-14 00:45（北京时间）\n\n**认领候选**：m013 — US Sassuolo Calcio vs Juventus FC（Serie A，开球 02:45 北京时间）\n**最终决策**：approve_trade → 纸盘提交成功（PAPER）\n\n**T-2 复核要点**\n- 尤文 8 人缺阵确认（Yildiz/Thuram/Locatelli/Boga/Cabal/Ekhator/McKennie/Cambiaso），比赛日官方名单 Cambiaso 出局、征召 3 名 Next Gen（SpazioJ 当日 13:00）\n- 萨索洛 Volpato 缺阵约 4 周，Berardi 回归首发；近 3 个主场对尤文 2 胜、上次交锋 1-1（Sky/Gazzetta/Yahoo-Opta 交叉）\n- 天气：雷焦艾米利亚夜间晴 ~20°C 无降水，无实质影响\n- missing-signals 登记表无 Serie A 场景命中，无新增必查项\n- 结论：away > draw > home，与市场一致（0.58/0.24/0.17），但伤病紧急状态 + 主队对位记录 → medium confidence，不给 high\n\n**纸盘订单**\n- `paper-daily-20260912T120522Z-m013-t2-56888df05433-1_1_1-conservative-1789318002`\n- BUY away YES @ 0.59 × 12.66 shares，max loss $7.62（风险预算 20%），GTC 至 18:44 UTC\n\nsession_action=stop（候选终态完成），兄弟候选归下一 15 分钟 tick。"
+  },
+  {
+   "id": "1546158766351978636",
+   "timestamp": "2026-09-06T14:02:56.139Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 22:00（北京时间）\n\n**认领候选**：m010 — Bologna FC 1909 vs US Sassuolo Calcio（Serie A，market 3825449，开球 09-07 00:00 北京时间）\n\n**最终决策**：❌ no_trade（终态）— T-2 复核后策略门槛未通过（bounded-loss 市场强度 gate：home 报价 0.49/0.50，主队 0 分 0 进球开局 + Orsolini 缺阵，信号不支持满足条件的下注）\n\n**T-2 复核要点**：\n- 伤停刷新（Infobetting，数据截至 06/09 03:59 当地）：Bologna 缺 Orsolini、El Azzouzi；Sassuolo 缺 Walukiewicz、Candè、Pieragnolo、Boloca、Koné I.；两队无停赛\n- 首发（Sky/Tuttosport）：Bologna 4-2-3-1（Skorupski; Zortea, Heggem, Theate, Miranda; Ferguson, Moro; Bernardeschi, Odgaard, Cambiaghi; Piccoli）；Sassuolo 存 Berardi 首发/替补之争（DAZN 与 Goal/Sky 信号冲突，已记 limitations，confidence 限 medium）\n- 状态：Bologna 两连败 0 进球（Tedesco 新帅）；Sassuolo 2-1 胜 Torino 带势头\n- 天气：博洛尼亚晴热 ~33-34°C、无降水，无实质影响\n- missing-signals 必查项刷新：无 Serie A 命中条目\n\n**纸盘订单**：无（no_trade，未触发 auto-execute）"
+  },
+  {
+   "id": "1543275205806526688",
+   "timestamp": "2026-08-29T15:04:41.731Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:05（北京时间）\n\n**认领候选**：m021 — US Sassuolo Calcio vs. Torino FC（Serie A，market 3618916，开球 08-30 00:30 北京时间）\n\n**执行过程**：\n- 首次 daily-run 返回 `research_t24` → 触发 T-24 追补分支（Issue #54 R3）：该候选 T-24 研究缺失（base batch 延迟）\n- 已按 source ladder 完成研究并写入 `runs/20260828T144244Z/research/m021.json`（ranking: home > draw > away，confidence: medium，与市场一致；Sassuolo 主场轻微热门 ~43-45%，但伤停严重，Torino H2H 占优）\n- 复查 missing-signals 登记表：无 Serie A 命中条目；已刷新伤停/首发信号（Berardi、Pinamonti 离队等 7+ 缺阵；Torino Cömert 停赛、Zapata 存疑）\n- 重跑同一命令后引擎仍返回 `research_t24` / `status: waiting`，且 **session_action=stop（budget_deferred）**——tick 预算耗尽，finalize_t24 未消化新 artifact，阶梯未推进\n\n**最终决策**：无（未到达 approve_trade / no_trade 终态，无订单提交）\n\n**后续**：按契约本次 session 到此为止。下一轮 dispatcher tick（15 分钟后）租约会重新覆盖 m021，届时应直接走 T-2 阶梯消化已有研究。若再次 budget_deferred，建议人工检查 finalize_t24 的预算配置。"
+  },
+  {
+   "id": "1549828246495952897",
+   "timestamp": "2026-09-16T17:04:08.381Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-17 01:02（北京时间）\n\n**认领候选**：m005 — AC Milan vs Sport Lisboa e Benfica（UEL，kickoff 09-17 03:00 北京时间，San Siro）\n\n**最终决策**：✅ approve_trade（auto，conservative 模式）→ 纸盘已下单\n- 纸盘订单号：`paper-daily-20260915T000150Z-m005-t2-d181a647cc19-1_1_1-conservative-1789578228`（remote_status: PAPER）\n- 方向：BUY home（Milan 胜）@ 0.43，size 8.61，最大损失 3.81（20% 风险预算内）\n- Policy gates：全部 eligible（orders_today=0，无 reasons）\n\n**T-2 复核要点**：\n- 🔄 **米兰轮换**（missing-signals 必查项已刷新）：Sky Sport Italia 赛日预览确认 Amorim 大幅轮换——Modric/Rabiot 轮休，Musah/Jashari/Terracciano/Bartesaghi 预计首发，3-4-2-1\n- 🏥 **伤停**：Benfica 缺 Bah（肩）与 Umeh（肌肉），右路 ballottaggio Banjaqui/Aursnes；Milan 无新增缺席\n- 📊 **状态对比**：Benfica 各线 7 连胜、本赛季不败 vs Milan 联赛两连平（2-2 Lazio）；上次交锋 1-1\n- ⚠️ 因轮换幅度大 + 客队状态火热，研究置信度定为 **low**，排序 home > away > draw，与市场方向（主队小热门）一致\n\nresearch artifact 已写入该 lineage 的 research/m005.json，终态 terminal_completed。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1558842728018870385",
+   "timestamp": "2026-10-11T14:04:28.257Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-11 22:01（北京时间）\n\n**认领候选**：m013 — US Sassuolo Calcio vs AC Milan（Serie A 第6轮，开球 2026-10-12 00:00 北京时间）\n**最终决策**：approve_trade → 已自动提交（纸盘 PAPER）\n\n**T-2 复核要点**\n- 阵容/伤停刷新（意语本地源：MilanNews、Canale Sassuolo、Virgilio）：米兰 Saelemaekers 缺席至 2027 年 1 月、Estupiñán 赛日存疑（Bartesaghi 顶替）；Sassuolo 缺 Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑。双方无停赛\n- 状态/数据：米兰联赛不败（3胜2平、xG 1.54 对 1.26、客场全胜）；Sassuolo 主场全胜（含 3-2 尤文）+ 上次 H2H 2-0 胜米兰 → 实质反向风险，置信定 medium（不给 high）\n- missing-signals 登记表无 Serie A / 本场场景命中行，无强制必查项注入；无 K3 escalation 触发\n- 排序 away > draw > home，与市场 away≈0.52-0.53 aligned\n\n**纸盘订单**：`paper-daily-20261010T000328Z-m013-t2-12ba9d64aef7-1_1_1-conservative-1791727452`（BUY away 7.02 股 @ 0.53，max loss $3.81，status PAPER / eligible）\n\n候选已终态（terminal_completed，session stop），下一个到期兄弟候选归下一个 15 分钟 tick 认领。"
+  },
+  {
+   "id": "1558841962927231141",
+   "timestamp": "2026-10-11T14:01:25.845Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-11 22:00（北京时间）\n\n**认领候选**：m013 — US Sassuolo Calcio vs AC Milan（Serie A 第6轮，北京时间 10-12 00:00 开球，market 5057123）\n\n**最终状态**：❌ blocker — `claim_ownership_lost`（session_action=stop，已按契约立即终止，未再调用 t2-dispatch）\n\n**过程与 T-2 复核要点**：\n- 认领成功后完成 T-2 研究 source ladder（意大利语优先）：Sky Sport 第6轮伤停汇总 + 预测首发、Tuttosport 状态近况、DAZN 逐队伤停、Football Faithful/Yahoo 英文交叉，≥3 条证据、≥2 独立出版方\n- 伤停刷新（missing-signals 契约）：萨索洛 Idzes/Volpato/Candè/Koné 缺阵，Muric/Boloca/Walukiewicz 成疑；米兰 Saelemaekers 踝伤缺阵 4 个月，Estupiñán 10-9 恢复合练\n- 排序 away > draw > home，medium confidence，与市场（away 0.52）aligned；反向案例：萨索洛主场全胜（含 3-2 尤文）\n- 研究文件已写入 research-t2/m013.json；随后 rerun 时租约被更新 dispatcher tick 取代（claim token 不再匹配 durable 行）\n\n**诊断**：租约竞争丢失（可能被后续 tick 或 requeue 接管）——属可恢复 blocker，下一个固定 tick 会接管该候选，无需人工干预；若持续出现请检查是否存在并发 worker。\n\n**纸盘订单**：无（未到达 approve_trade snapshot）"
+  }
+ ],
+ "status": "hit"
+}

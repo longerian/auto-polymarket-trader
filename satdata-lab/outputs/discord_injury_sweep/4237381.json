@@ -1,0 +1,64 @@
+{
+ "market_id": "4237381",
+ "match": "AS Monaco FC vs Racing Club de Lens",
+ "kickoff": "2026-09-18T18:45:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548321470843723877",
+   "timestamp": "2026-09-12T13:16:45.071Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 21:15（北京时间）\n\n**认领候选**：m013 — RC Strasbourg vs AS Monaco（Ligue 1，Meinau，北京时间 23:15 开球）\n**最终决策**：approve_trade → 自动执行 ✅\n\n**T-2 复核要点**\n- 伤停刷新：斯特拉斯堡缺 Panichelli（ACL）、Godo、Oyedele、Sobol（停赛）；摩纳哥缺 Minamino、Salisu（ACL）、Fati、Balogun（疑）、Edan Diop——双方缺席均非首发核心，probable XI 与近轮实际首发高度重合（法文本地源 Ouest-France/Match in Monégasque 交叉确认）\n- 状态：摩纳哥 3 战全胜榜首、上轮客胜 PSG（Hradecky 9 扑）；斯特拉斯堡 6-2 大胜特鲁瓦，但场均失球 2.5\n- missing-signals 登记表已读：无法甲场景命中，无需额外必查项\n- 反向证据：上次 Meinau 交锋斯特拉斯堡 5-4 取胜、主队火力不俗 → 置信度 medium\n- 天气无实质影响（晴、~18°C、无雨）\n\n**订单**：纸盘 `paper-daily-20260911T000548Z-m013-t2-af935878a2de-1_1_1-conservative-1789218985`\nBUY away (Monaco) @ 0.45 限价，max loss $3.81（0.5% equity，conservative 模式），策略 football_1x2_bounded_loss v1.1.1\n\nsession_action=stop（terminal_completed），本次 tick 结束。"
+  },
+  {
+   "id": "1545487097568170066",
+   "timestamp": "2026-09-04T17:33:57.822Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 01:33（北京时间）\n\n**认领候选**：m006 — Paris Saint-Germain FC vs AS Monaco FC（Ligue 1，开球 09-05 03:05 北京时间，market 3772744）\n\n**最终决策**：研究排序 home > draw > away，medium confidence，与市场一致（home 0.72/0.73）。preflight 通过，策略 `football_1x2_bounded_loss`（conservative）：BUY home YES @ 0.73，size 10.29，max loss 7.61（20% 风险预算）。⚠️ **下单被 halt 拒绝：存在未关闭的 open diagnostic（automatic trading is halted），无订单提交**，session_action=stop，本次 tick 结束。请人工检查诊断面板后决定是否补跑。\n\n**T-2 复核要点**：\n- 巴黎伤停收窄：Dembélé 回归合练、Doué 肌肉小伤无碍；仅 Mendes 停赛（左路 Digne/Zaïre-Emery 客串为软肋）\n- 摩纳哥减员严重：Salisu/Minamino/Fati/Diop 伤缺，Balogun 存疑；Brunner 单箭头\n- 反例：摩纳哥两连胜领跑、上赛季联赛双杀 PSG → 置信度止步 medium\n- 已按契约读取 missing-signals.md 并刷新轮换/首发/天气（巴黎傍晚晴、无材质性影响）；登记表无 fl1 命中\n- 证据：CulturePSG、Le Parisien、WhoScored、PSG 官方 + 天气数据（≥2 独立源）\n\n**纸盘订单号**：无（auto-execute halted，remote_order_id=null）"
+  },
+  {
+   "id": "1545486453654556692",
+   "timestamp": "2026-09-04T17:31:24.301Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 01:30（北京时间）\n\n**认领候选**：m006 — PSG vs AS Monaco（Ligue 1，开赛 09-05 03:05 北京时间，市场 3772744）\n\n**处理结果**：\n- 完成 T-2 source ladder（法文本地源优先：ParisFans 官方 23 人大名单、CulturePSG absents/compos、交叉 Yahoo/Playmakerstats、Sports Mole、ESPN）\n- research-t2/m006.json 已写入（排序 home > draw > away，confidence **medium**，与市场 home 0.72/0.73 一致）\n- **最终状态：session_action=stop（budget_deferred）**，阶梯未走到 approve_trade / no_trade，无纸盘订单\n- 诊断：第二次 daily-run 返回 `budget_deferred`（tick 预算分配问题，非研究缺失），候选仍处 awaiting_t2_window/pending，研究文件已持久化，下一次 occurrence 会续用\n\n**T-2 复核要点（missing-signals 刷新）**：\n- 登记表无 Ligue 1 / 本场同场景命中，无新增必查项\n- 轮换/伤停已刷新：PSG 仅 Mendes 停赛（Digne 预计顶替），Dembélé/Neves 回归大名单；Monaco 伤缺 Salisu/Minamino/Fati/Diop，Balogun 存疑\n- 反面证据已计入：PSG 两连平慢热 vs Monaco 六分领跑、上次交锋 0-3 负，故未给 high confidence\n\n⚠️ budget_deferred 属调度侧信号，建议人工确认下一次 tick 是否正常消费已写入的 research JSON。本次 session 就此结束（契约规定 stop 后不再调 t2-dispatch）。"
+  },
+  {
+   "id": "1545482805360861246",
+   "timestamp": "2026-09-04T17:16:54.480Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 01:15（北京时间）\n\n**认领候选**：m006 — Paris Saint-Germain FC vs AS Monaco FC（fl1，开球 09-05 03:05 北京时间，run t2-d32abe766307fe356eebb154）\n\n**最终结果**：本 session 结束于 `session_action=stop`（reason: budget_deferred）——阶梯未走到 approve_trade / no_trade 终态，无纸盘订单、无任何远程写。\n\n**T-2 复核要点**（研究已完成并写入 durable checkpoint `research-t2/m006.json`，下次 occurrence 直接复用）：\n- **必查项刷新**：已读 missing-signals 登记表，无 Ligue 1 同场景未查条目\n- **PSG**：官方 21 人大名单（比赛日发布）Dembélé、João Neves 回归；缺 Digne（选择）、Nuno Mendes（停赛第 3 场）、Ndjantou、Longoni；前两轮联赛均 2-2 平，开局平淡\n- **摩纳哥**：联赛领头羊（2 战 2 胜 0 失球，含 2-0 胜马赛），但伤停 6-7 人：Salisu、Minamino、Fati、Diop、Teze 确定缺，Balogun、Abline 存疑\n- **结论**：home > draw > away，中等置信，与市场方向一致；反向证据为摩纳哥火热状态 + 今年 3 月曾客胜王子公园\n- 局限：官方首发开赛前 1 小时才公布；无实质天气信号\n\n⚠️ 因 budget_deferred 提前终止，该候选未完成 finalize/决策，留给下一次 t2-dispatch occurrence 接续（研究文件已是 checkpoint，不会重做）。"
+  },
+  {
+   "id": "1544864230048538715",
+   "timestamp": "2026-09-03T00:18:54.633Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-09-03 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health: ✅（warn：14 条 open diagnostics，无 stuck orders / failed workflows）\n- DB 备份: ✅ `trader-20260903T000527Z.db`（pruned=1）\n- 规则/教训/必查项/熔断: ✅ 已读 workspace 权威副本；无活跃熔断\n- 扫描 daily-run: ✅ run `20260903T000536Z`，48h 窗口 6 候选\n- T-24 研究: ✅ **K3 delegation: research 6/6 valid, 0 pending**（kimi/k3 primary，无 fallback）\n- 结算 sync/settle/reconcile: ✅ trades=42, cash=756.54, equity=761.15；settle checked=9 resolved=0；cash reconcile 无 mismatch\n- T-2 调度: ✅ 已内化 SQLite，due_now=0（8/28 两条历史 missed/failed 遗留，非本轮）\n- 决策日志: ✅ decisions/2026-09-03.md\n- 记忆备份: ✅ backup_memory.sh 推送 master\n\n### 📋 READY 比赛（北京时间 9/5 凌晨）\n- **伊普斯维奇 vs 利物浦**（Ipswich Town vs Liverpool，英超）09-05 03:00 — paper_order **利物浦胜**，size=37，max_loss=$6.35，net_edge=2.77%（medium）\n- **巴黎圣日耳曼 vs 摩纳哥**（PSG vs AS Monaco，法甲）09-05 03:05 — paper_order **摩纳哥胜**，size=50，max_loss=$6.56，net_edge=3.04%（medium；PSG 两连平+Mendes/Kimpembe 缺阵，Monaco 2/2 零封）"
+  },
+  {
+   "id": "1543678655543124118",
+   "timestamp": "2026-08-30T17:47:51.644Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 01:45（北京时间）\n\n**认领候选**：m007 — AS Monaco FC vs Olympique de Marseille（Ligue 1，开球 08-31 02:45 北京时间，市场 3654009）\n\n**最终决策**：approve_trade → 纸盘提交成功（auto conservative）\n\n**T-2 复核要点**：\n- 伤停刷新：摩纳哥大面积缺阵（Minamino/Salisu 十字韧带、Teze/Diop/Adingra 伤、Mawissa 停赛，Balogun/Abline/Fati 存疑）且距周四欧协联仅 3 天；马赛同样 Balerdi/Gigot/Harit out、Timber 停赛、Aguerd 存疑\n- 状态：摩纳哥 3 战全胜（含 4-1 胜 Górnik Zabrze）；马赛首轮 4-0 大胜且一周休整；H2H 近 5 次摩纳哥 3-2\n- 天气：摩纳哥周日晚晴、约 24-25°C、无降水，无实质影响\n- missing-signals 登记表已读：无 fl1 直接命中条目，但按轮换/首发契约仅给 medium confidence，排序 home > away > draw，与市场（0.44/0.31/0.27）一致\n\n**纸盘订单**：`paper-daily-20260829T000519Z-m007-t2-d516a52ebc00-1_1_1-conservative-1788112038`（BUY home @ 0.44，size 8.41，max loss 3.80）\n\n任务终态 terminal_completed，session 结束。"
+  },
+  {
+   "id": "1541086260364583023",
+   "timestamp": "2026-08-23T14:06:36.469Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-23 22:00（北京时间）\n\n## 认领候选\n- **市场 ID**: 3474281\n- **比赛**: Le Havre AC vs AS Monaco FC (Ligue 1)\n- **开球时间**: 2026-08-23 23:15 (北京时间)\n\n## 最终决策\n**no_trade** - 终态完成，未提交订单\n\n## T-2 复核要点\n- **伤停情况**:\n  - Monaco: 4名关键球员缺阵（停赛: Christian Mawissa；受伤: Ansu Fati、Mohammed Salisu、Takumi Minamino）\n  - Le Havre: 2名伤员（Felix Mambimbi 跟腱伤至10月初、Stephan Zagadou 十字韧带伤至1月）\n\n- **证据质量**:\n  - 使用了 FotMob（伤停数据）、OneFootball（赛前分析）、SportsGambler（赔率分析）等3个来源"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1550552613408481372",
+   "timestamp": "2026-09-18T17:02:30.911Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 01:10（北京时间）\n\n**认领候选**：m002 — AS Monaco vs RC Lens（法甲第5轮，Louis-II，北京时间 02:45 开球）\n**最终决策**：approve_trade → 纸盘自动执行 ✅（PAPER）\n\n**T-2 复核要点**\n- 法语源阶梯：Yahoo/playmakerstats 预览、RueDesJoueurs（J-1 compos）、Sportytrader 模型、Monaco-Matin（本地报）、ESPN/Scores24 统计与 H2H\n- 排名 home > draw > away，置信 **medium**，与市场一致（home 0.49 / draw 0.26 / away 0.26）\n- 支持：摩纳哥第2、不败（10分），防守 0.5 失球/场；朗斯第10、0 零封、xGA 1.87；上次交锋摩纳哥 3-2\n- 反面：摩纳哥进攻端缺员（Fati、Teze、Coulibaly 等，Balogun/Minamino 存疑 + 一名边锋 psoas 存疑）；Sportytrader 仅给主胜 43.1%\n- 已剔除过期信号：2月旧闻中 Golovin/Vanderson 停赛属上次交锋，与本场无关\n- missing-signals 登记表无 Ligue 1 命中项；周中欧战疲劳信号已核查（摩纳哥本周无欧战，上轮 9/12 vs 斯特拉斯堡）\n\n**纸盘订单**：`paper-daily-20260917T000347Z-m002-t2-e9c87e4893c4-1_1_1-conservative-1789750933`\nBUY home @ 0.50 × 7.43 股，max_loss $3.81（conservative 模式，策略 1.1.1）\n\nsession_action=stop（terminal_completed），本 tick 结束。"
+  },
+  {
+   "id": "1550548977475260458",
+   "timestamp": "2026-09-18T16:48:04.037Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 00:55（北京时间）\n\n**认领候选**：m002 — AS Monaco vs RC Lens（Ligue 1，开球 09-19 02:45 北京时间，market 4237381）\n\n**最终状态**：`budget_deferred`（session_action=stop）— 本次 occurrence 被持久重新排队，租约已释放，下一个 15 分钟 dispatcher tick 会重新认领并从持久化 research checkpoint 续跑。**未下单，无纸盘订单号。**\n\n**T-2 复核要点**（research-t2/m002.json 已写入 durable checkpoint）：\n- 摩纳哥联赛 3胜1平 10 分列第 2，全赛事五连胜（含胜 PSG/马赛），主场强势\n- 朗斯 4 分列第 10，防线伤停危机（Nawrocki ACL、Baidoo、Chávez、Abdulhamid、Titraoui），上轮 2-2 平勒芒\n- 法语源确认 Golovin 停赛 + 摩纳哥约 8 人伤缺（Fati 存疑），两队均大面积缺员\n- 反面证据：朗斯近 6 次做客 5 场不败、上赛季同场 4-1 胜摩纳哥（H2H）\n- 初步排序 home > draw > away，置信 medium，与市场（home ~0.50）方向一致\n\n**missing-signals 必查项刷新**：已读权威副本，无 fl1 同联赛命中条目；轮换/伤停/首发信号已在 T-2 重新检索覆盖（法语 compos + WhoScored/FotMob 交叉）。"
+  }
+ ],
+ "status": "hit"
+}

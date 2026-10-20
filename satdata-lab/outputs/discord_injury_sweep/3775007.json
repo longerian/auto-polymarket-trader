@@ -1,0 +1,15 @@
+{
+ "market_id": "3775007",
+ "match": "Real Betis Balompié vs Real Madrid CF",
+ "kickoff": "2026-09-04T19:00:00+00:00",
+ "t24_messages": [],
+ "t2_messages": [
+  {
+   "id": "1545480451295019198",
+   "timestamp": "2026-09-04T17:07:33.227Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 01:20（北京时间）\n\n**认领候选**：m005 — Real Betis vs Real Madrid（lal，开球 2026-09-05 03:00 北京时间，market 3775007）\n\n**T-2 复核要点**（研究 JSON 已写入并通过）：\n- 皇马 3 战全胜领跑，Mbappé 4 球；预计首发保留 Vinícius/Bellingham/Mbappé 全攻击线，赛前无轮换信号（Champions 在下周）\n- 皇马 7 人缺阵（Militão/Asencio/Mendy/Rodrygo/Pitarch 出局；Tchouaméni/Endrick 存疑），防线深度受损\n- 贝蒂斯缺 Abde（病毒）、Ceballos、Lo Celso，上轮 2-5 负 Levante\n- 塞维利亚天气多云无降水，无实质影响\n- missing-signals 登记表无 La Liga 同场景命中；轮换/伤停必查项已刷新\n- 研究结论：away > draw > home，与市场一致（~0.66/0.18/0.14），confidence: medium\n\n**最终状态**：❌ blocker — preflight 阶段 Polymarket CLOB 远程读取 SSL 握手超时（`ReadTimeout: operation failed`），required_action=investigate，session_action=stop。研究检查点已落盘，未产生任何订单，无远程写入。\n\n**处置**：按契约本 session 到此终止，不再认领后续候选。下一个 dispatcher tick 会自动重试该候选（租约过期后）。若持续超时，建议人工检查网络出口对 gamma/clob.polymarket.com 的连通性。"
+  }
+ ],
+ "status": "hit"
+}

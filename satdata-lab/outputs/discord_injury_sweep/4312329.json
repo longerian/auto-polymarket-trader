@@ -1,0 +1,46 @@
+{
+ "market_id": "4312329",
+ "match": "Frosinone Calcio vs Como 1907",
+ "kickoff": "2026-09-20T13:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548287456934367234",
+   "timestamp": "2026-09-12T11:01:35.523Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 19:00（北京时间）\n\n**认领候选**：m001 — Genoa CFC vs Frosinone Calcio（Serie A，开球 21:00 北京时间，market 3986272）\n\n**最终决策**：⛔ no_trade（终态，T-2 复核后判定不交易）\n\n**T-2 复核要点**：\n- 伤停刷新（DAZN Italia）：Genoa 缺 Venturino（膝）、Havel（脚踝），Haverl/Traoré 成疑；Frosinone 伤停干净\n- 状态面：Genoa 三连败垫底区（上轮 1-4 负 Como，xG 0.7/失球 2.3）；Frosinone 升班马开局强势（Raimondo 4 球）\n- 首发仍为 probabili formazioni，Genoa 三天后有意大利杯，轮换风险未消除\n- 研究排序 away > draw > home，但市场定价 home 0.43 第一，方向冲突 → medium confidence、market_consistency=conflicting，不足以支撑下单\n\n**纸盘订单**：无（未达 approve_trade，无远程写入）\n\nmissing-signals 登记表无 Serie A 同场景命中条目；session_action=stop，本次 tick 结束。"
+  },
+  {
+   "id": "1546120685125107817",
+   "timestamp": "2026-09-06T11:31:36.867Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 19:50（北京时间）\n\n**认领候选**：m003 — Frosinone Calcio vs Venezia FC（Serie A 第3轮，开球 21:00 北京时间，run t2-47870354552ff0be20bed3d4）\n\n**最终决策**：❌ no_trade（终态，策略 gates 未通过自动下单位置；无纸盘订单）\n\n**T-2 复核要点**（medium confidence，ranking: home > draw > away，与市场 home 0.37 / draw 0.28 / away 0.35 基本一致）：\n- 阵容/伤停刷新（Gazzetta 9/6 早7点更新）：Frosinone 无停赛无伤缺，Schmid 小腿伤愈回到首发；Venezia 缺 Sverko（髋，约第8轮回归）、Franjic（肩，米兰一役受伤）、Adorante（背）、Moreno（待评估），双方均无停赛\n- 近况：Frosinone 客场 3-0 胜 Fiorentina（上轮零封），Venezia 联赛两连败零进球、各项赛事三连败\n- 反面证据：市场定价接近五五开；Venezia 阵容仍有顶级联赛级别球员，上次交锋 2-1 取胜\n- missing-signals 登记表检查：无同联赛/同场景未查项命中；已剔除非权威聚合源\n\n**结论**：研究完成并落盘（runs/20260906T000458Z/t2/m003/.../research/m003.json），复核后 finalize 判定 no_trade，session 结束，不再认领下一候选。"
+  },
+  {
+   "id": "1545750872628269137",
+   "timestamp": "2026-09-05T11:02:06.697Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:00（北京时间）\n\n**认领候选**：m001 — ACF Fiorentina vs Torino FC（Serie A，开球 21:00，market 3789622）\n**run_id**：t2-64e1b0c86f26647397bde81e\n\n## T-2 复核要点（意大利语源阶梯已完成）\n- **伤停**：双方均无停赛；Fiorentina 仅缺 Parisi（Kean 另列缺阵）；Torino 缺 Casadei（肌腱不适，确认缺阵），Israel/Pellegri 待评估（Gazzetta + DAZN + Tuttofantacalcio 三源交叉）\n- **状态**：两队均 0 分。Fiorentina 联赛两连败（0-4 Roma、0-3 Frosinone）；Torino 联赛 0 分且周中 Coppa Italia 0-1 负 Monza 出局\n- **反证（已计入）**：Grosso 生涯 3 战 Torino 全败；上次交锋 2-2；Fiorentina 主场刚负升班马 → 置信度压至 medium，非 high\n- **天气**：佛罗伦萨比赛日高温，两队同等受影响，非重大\n- **missing-signals 登记**：无 Serie A 同场景条目命中；轮换/首发信号已按 T-2 契约刷新\n\n## 最终决策\n研究 JSON 已写入并被消费，阶梯推进到 **preflight_ready**，但在预检执行阶段遭遇 **ConnectError: operation failed**（网络连接失败，required_action=investigate，session_action=stop）。按契约本 session 立即终止，不再认领下一个候选。\n\n**无订单提交**（纸盘订单号：无）。research 快照已持久化，下一次 occurrence 会从此恢复；若 ConnectError 持续，建议人工检查网络/API 连通性。"
+  },
+  {
+   "id": "1543301607297392790",
+   "timestamp": "2026-08-29T16:49:36.337Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 00:55（北京时间）\n\n## 认领候选\n- **m027 · Juventus FC vs Parma Calcio 1913**（Serie A，market 3618949，kickoff 08-30 02:45 北京时间）\n\n## 最终决策\n- **研究结论**：home 第一，**high** 置信，与市场一致（主胜约 1.20）\n- daily-run 阶梯走完 → **approve_trade**（auto 模式，快照：BUY home @0.80，size 9.42，max loss 7.61）\n\n## T-2 复核要点\n- 伤停刷新（Sky/DAZN 意语源）：Juve 缺 Yıldız、McKennie（官宣），Thuram 待定，无停赛；David/Alajbegović 补位。Parma 缺 Nicolussi Caviglia，Britschgi 停赛期满复出\n- 状态与历史：Juve 首轮客场 1-0 胜 Frosinone（xG 1.99），主场对 Parma 28 胜、近 9 次主场交锋不败；Parma 客场揭监近 21 季仅 1 胜\n- 天气：都灵晚间晴、23-28°C、无降雨，无实质影响\n- missing-signals 登记表已读，无同联赛/场景未查项命中\n\n## ⚠️ 执行结果：未下单（halted）\n- 第一次 `daily-auto-execute`：CLOB API 读超时（preflight 同步阶段，**未提交订单**）"
+  },
+  {
+   "id": "1541112280769634375",
+   "timestamp": "2026-08-23T15:50:00.217Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-23 23:57（北京时间）\n\n**认领候选**：m007 — Frosinone vs Juventus（意甲第1轮，开赛 08-24 00:30 北京时间）\n**最终决策**：T-2 研究完成 → 策略计划已生成（away > draw > home，medium confidence，市场一致 aligned）。本次 tick 终态 `wait_t2`（terminal_completed，session_action=stop），预检/执行留给下一个 T-2 槽位，无纸盘订单。\n\n**T-2 复核要点**：\n- ✅ 必查项已刷新（missing-signals 登记表无 Serie A 命中；伪装源排除规则已应用）\n- 官方源：Juventus.com 官方集训名单（22日发布）— Gatti、Ekhator 缺阵，核心阵容齐整\n- 首发：Sky Sport / Corriere dello Sport（比赛日实时刷新）— Vicario 首发，Kolo Muani、Yildiz、Conceicao 领衔 4-2-3-1；Frosinone 升班马无明显伤停优势\n- 停赛：双方无（infobetting 面板与官方名单交叉验证）\n- 天气：Frosinone 晴，~30-33°C，无实质影响；无旅途/临时变动消息\n- 证据：3+ 独立来源（俱乐部官方 + 2 家主流媒体），置信度上限 high，因新赛季揭幕战方差 + 首发尚未官方最终确认，压至 medium\n\n⚠️ 备注：daily-run 期间 Polymarket CLOB API 出现多次 SSL 超时（py_clob_client_v2 报错），未影响研究落盘与策略生成，但建议关注网络稳定性对后续 preflight 的影响。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1551194254775160944",
+   "timestamp": "2026-09-20T11:32:10.134Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 19:30（北京时间）\n\n**认领候选**：m007 — Frosinone Calcio vs Como 1907（Serie A 第5轮，开球 21:00）\n\n**最终决策**：approve_trade（auto-enabled，conservative 模式）\n**纸盘订单**：`paper-daily-20260920T000421Z-m007-t2-bc30dfca1e4f-1_1_1-conservative-1789903912`（PAPER 状态）\n**策略**：BUY away（Como 胜）@ 限价 0.65，规模 11.52，最大亏损 $7.62（≤20% 风险预算），全部 gates 通过\n\n**T-2 复核要点**（开赛日刷新，missing-signals 登记表无同场景命中）：\n- 伤停一边倒：Frosinone 缺 Grillitsch（大腿）、Terzic（腘绳肌）、Addai；Como 全员健康、无停赛（Virgilio/Eurosport/Pronostici Sportivi 交叉确认）\n- Como 开局不败（10 分第5），2026 年客场 9胜3平1负拿 30 分，客场攻击力顶级；Frosinone 虽开局 7 分但中场深度受损\n- 天气晴好（26°C 无雨），无实质影响；意甲首次交手，低级别 H2H 偏 Frosinone（限制置信度至 medium）\n- 排序 away > home > draw，与市场一致"
+  }
+ ],
+ "status": "hit"
+}

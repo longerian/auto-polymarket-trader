@@ -1,0 +1,24 @@
+{
+ "total": 92,
+ "hit_t24": 88,
+ "hit_t2": 78,
+ "hit_any": 92,
+ "no_hit": 0,
+ "search_failed": 0,
+ "t24_msg_total": 351,
+ "t2_msg_total": 101,
+ "monthly": {
+  "2026-08": {
+   "hit": 5,
+   "total": 5
+  },
+  "2026-09": {
+   "hit": 73,
+   "total": 73
+  },
+  "2026-10": {
+   "hit": 14,
+   "total": 14
+  }
+ }
+}

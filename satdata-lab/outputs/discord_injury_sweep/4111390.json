@@ -1,0 +1,58 @@
+{
+ "market_id": "4111390",
+ "match": "Elche CF vs Real Madrid CF",
+ "kickoff": "2026-09-15T19:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548344245381759139",
+   "timestamp": "2026-09-12T14:47:14.944Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 22:52（北京时间）\n\n**认领候选**：m017 — Athletic Club vs Elche CF（LaLiga J5，开球 09-13 00:30 北京时间，market 4019521）\n\n**最终决策**：✅ approve_trade → 自动执行完成（paper 盘）\n- 方向：BUY home（Athletic 胜）@ 限价 0.70，规模 10.71，bounded-loss conservative 模式，最大损失 7.61（风险预算内）\n- 纸盘订单号：`paper-daily-20260911T000548Z-m017-t2-002cc000816b-1_1_1-conservative-1789224420`（status: PAPER）\n\n**T-2 复核要点**：\n- 状态反差：Athletic 两连胜零封（3-0 胜 Atlético）；Elche 4轮1分、丢12球、3连败\n- 开赛日官方23人名单已核（El Correo）：Guruzeta/Vivian 等伤缺但主力框架齐整；Elche 仅 Boayar/Yago Santiago 缺席\n- 天气：毕尔巴鄂晴、~22°C，无实质影响\n- missing-signals 登记表已读，无 LaLiga 场景命中；无停赛/轮换红旗\n\n**终态**：terminal_completed，session 结束（session_action=stop）"
+  },
+  {
+   "id": "1547578757689249926",
+   "timestamp": "2026-09-10T12:05:28.456Z",
+   "pit_class": "t24",
+   "content": "- 研究倾向：客胜阿拉维斯 0.42 / 平 0.30 / 主胜 0.28，confidence medium\n  - 关键信息：阿拉维斯联赛第 2（开季小样本）且近期状态强；桑坦德主场有竞争力（3-2 胜 Elche、2-2 平 Villarreal）；8/7 友谊赛 1-1；双方均有伤停（Racing 门将 Eriksson 缺阵；Alavés Garces/Rodríguez 缺阵）\n  - ⚠️ top 0.42 < 西甲 0.45 门槛，若 T-2 无新信息大概率 NO_TRADE\n  - T-2 指令：9/12 18:00（北京）SQLite 已排程，dispatcher 自动认领\n\n### 🚫 NO TRADE 比赛\n本批无（无 veto 落地，m001 待 T-2 终判）\n\n### 📦 scan_batch 进度\n- completed=1 / remaining=0 / batch_done=1/1，research_complete ✅\n- 下一批预告：无未完成候选；下一次扫描槽位 9/11 08:00\n\n### 🎚️ 当前策略参数\n- 全局：min_top_prob 0.42 / min_gap 0.10 / strong 0.55+0.15 / 仓位 0.008 / 日上限 3 单\n- 联赛覆盖：西甲 0.45｜意甲/法甲/欧联杯 0.40｜巴甲/K联赛/MLS/墨西哥/欧冠 0.45\n\nK3 delegation: research 1/1 valid, 0 pending"
+  },
+  {
+   "id": "1546573607965302794",
+   "timestamp": "2026-09-07T17:31:22.087Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-08 01:30（北京时间）\n\n**认领候选**：m019 — Elche CF vs Real Sociedad（La Liga J4，开赛 09-08 03:30 北京时间）\n\n**最终决策**：❌ 终态 no_trade（T-2 复核未通过策略门，无纸盘订单）\n\n**T-2 复核要点**：\n- Elche：3 轮 1 分丢 9 球排名第 19；主力中卫 Affengruber 转会 Fulham 离队；Yago Santiago 确定缺阵，Boayar/Lemar/Fer Niño 伤疑；4 名压哨新援待磨合\n- Real Sociedad：近两轮 4 分状态回升，Odriozola/Marín 缺阵影响有限，Pacheco 回归大名单，主帅 Matarazzo 解禁复出\n- 研究排名 away > home > draw（medium confidence），与市场 away 0.46-0.47 一致；但双方首发均未官宣、客队存在轮换变数，不足以支撑进场\n- 必查项（伤停/首发/轮换/天气）已按 missing-signals 契约全部刷新：场地约 28°C 无极端天气，无重大旅行因素\n\n**状态**：session_action=stop（terminal_no_trade），本次 tick 结束，未做任何远程写操作"
+  },
+  {
+   "id": "1542927188381270038",
+   "timestamp": "2026-08-28T16:01:47.911Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 00:10（北京时间）\n\n**认领候选**：m001 — Real Racing Club vs Elche CF（LaLiga J3，开球 01:00 北京时间，market 3599360）\n\n**本次进展**：\n- T-24 追补分支（Issue #54 R3）：该候选 T-24 研究缺失，已完成西班牙语 source ladder（Fútbol Fantasy、AS.com、Yahoo/Playmakerstats、Sports Mole 四源交叉），写入 `research/m001.json` checkpoint\n- 研究结论：home > draw > away，medium confidence，与市场一致（home ask 0.48）；Elche 两名确认伤员缺阵且上轮 0-5 惨败巴萨，但 Racing 火力有限、平局风险实际存在\n\n**终止原因**：下一次 rerun 输出 `session_action=stop / budget_deferred`（剩余预算 810s < 840s 阈值，Issue #63 P2-1）——候选已 durable requeue，租约释放、checkpoint 完好，finalize_t24 digest 未覆盖\n\n**下一步**：归下一个 15 分钟 tick 认领续跑（research_t24 → finalize → T-2 阶梯）。无纸盘订单。"
+  },
+  {
+   "id": "1541160555786797067",
+   "timestamp": "2026-08-23T19:01:49.878Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 03:08（北京时间）\n\n**认领候选**：m027 — Elche CF vs FC Barcelona（LaLiga J2，开赛 03:30 BJT）\n\n**T-2 复核要点**（已按 missing-signals 契约刷新轮换/伤停/首发信号，无未查级命中）：\n- 巴萨赛季正式首秀：Flick 赛前发布会确认 Rodri 未准备好首秀；De Jong、Bardghji 长期伤缺；无停赛；季前全胜（含 Gamper 杯胜 Al-Ahly）\n- Elche 四人伤缺（Yago Santiago、Diangana、Osorio、Boayar），J1 客场 1-1 平 Deportivo\n- 双方首发为高概率预测（官方名单开赛前约1小时公布），Martínez Valero 约28°C 无极端天气\n- 研究结论：away 第一（巴萨近4次联赛交锋全胜），与市场 ≈0.72 一致，confidence medium\n\n**最终决策**：preflight 全部通过（ready，conservative 模式，BUY away YES @0.73，size 10.31，max loss 7.63）→ approve_trade → 执行 daily-auto-execute\n\n**结果**：⛔ **halted — automatic trading is halted by an open diagnostic**（存在未关闭的诊断任务，自动交易被全局暂停）\n- 未提交任何真实订单（remote_order_id: null）\n- 纸盘订单号：无（执行被 halt 门拦截）\n\n需要人工处理该 open diagnostic 后恢复自动交易；本 session 按 session_action=stop 结束，不再认领后续候选。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1549472819706855508",
+   "timestamp": "2026-09-15T17:31:48.031Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-16 01:30（北京时间）\n\n**认领候选**：m003 — Elche CF vs Real Madrid CF（La Liga J6，开球 09-16 03:30 北京时间）\n\n**最终决策**：approve_trade → daily-auto-execute ✅ eligible（PAPER 纸盘）\n\n**订单详情**\n- 策略：football_1x2_bounded_loss（conservative）\n- 方向：BUY away（皇马胜）@ 限价 0.81，数量 9.31\n- 最大损失：$7.61（预算上限内）\n- 纸盘订单号：`paper-daily-20260914T000407Z-m003-t2-193c748917ce-1_1_1-conservative-1789493491`\n\n**T-2 复核要点**\n- 必查项刷新：missing-signals 登记表无 La Liga 条目；轮换/伤停/首发均已重检\n- 皇马 2位（12分，场均2.8球）vs Elche 19位（2分，主场0胜）；H2H 54战皇马35胜\n- 伤停：皇马 Rodrygo/Mendy/Militão 长期缺阵，但 Asencio/Tchouaméni/Endrick 已复出；AS 24人名单排除 aggregator 误报的停赛\n- 天气：Elche 晴，无影响；反例为周日马德里德比前的轮换风险 → 置信 medium，ranking away > draw > home，与市场一致（aligned）"
+  },
+  {
+   "id": "1549372865638568058",
+   "timestamp": "2026-09-15T10:54:37.124Z",
+   "pit_class": "t2",
+   "content": "刚查完，结论：**影响很小，基本是虚惊，窗口刚好错开了**。\n\n**时间线关键点**：\n- 报错时间约 18:45，glm-4.7 的 5 小时限额**重置点是 18:45:37——已经过了**（现在 18:53）\n- 失败的是 T-2 Dispatcher 的一个 15 分钟 tick，fail-closed 契约下候选不会被丢，下一个 tick（重置后）会自动重新认领重试\n\n**今晚真正的 T-2 窗口都在重置之后才打开**：\n- Rayo vs Espanyol：开球 17:00Z → T-2 窗口约 **23:00（GMT+8）**\n- Alavés vs Valencia：开球 18:00Z → 窗口约 **00:00**\n- Elche vs Real Madrid：开球 19:30Z → 窗口约 **01:30**\n\n也就是说额度恢复后有 4 个多小时缓冲，三场的 T-2 研究和下单都不受影响。\n\n**DB 现状核实**：两个 active workflow（9/15、9/14 的 run）都停在 awaiting_t2_window，consecutive_failures=0，无 open 诊断——账面干净。\n\n**需要留意的一点**：zai/glm-5.2 那边是\"cooldown (suspending lanes)\"，冷却解除通常要几分钟到十几分钟。建议等 19:00 的 tick 跑完确认 dispatcher 恢复正常（我可以到点看一眼）。另外 22:00 进化复盘 cron 也在重置后，正常不受影响；今晚 23:00 起是真正的额度消耗高峰，如果 5 小时窗内三场研究+复盘叠 K3 周配额也耗尽的情况，fallback 压力会集中在 GLM 上——到时候看实际消耗再说。"
+  },
+  {
+   "id": "1549372447621513247",
+   "timestamp": "2026-09-15T10:52:57.461Z",
+   "pit_class": "t2",
+   "content": "先确认一下：你说的额度是哪个——GLM Coding Plan 的 MCP 调用额度（search-prime/web-reader），还是 Tavily 搜索、或者 API-Football？我按影响面给你过一遍：\n\n**如果是搜索类额度（GLM search-prime 或 Tavily）耗尽，受影响的：**\n- ⚠️ **今晚 T-24/T-2 研究**：研究者靠 web 搜索抓伤停/状态/新闻，搜索不可用的话研究质量降级（研究本身是 LLM 调用，还走模型额度）\n- ⚠️ **22:00 进化复盘里的 hindsight 归因**（依赖搜索，之前就发生过因搜索配额 pending 积压补跑）\n- ⚠️ 每日三大资讯播报（马斯克帝国晨报等，重度依赖搜索）\n\n**不受影响的（纯 HTTP 拉数，不吃模型/搜索额度）：**\n- ✅ 每日增量 ingest（football-data/Understat/ClubElo，12:43 刚跑的 10/10 fresh，#232 修复生效）\n- ✅ T-2 执行链路：下单、风控、结算（走 Polymarket API）\n- ✅ dashboard、备份、各验证 cron\n\n**如果是 GLM 模型额度耗尽**，那影响就大了：研究委派、dual-judge、进化复盘全链路停摆——但按 K3/GLM 的历史经验，网关会 failover，只是质量降级。\n\n今晚 20:00 前后就有 T-2 窗口（今天有 Rayo vs Espanyol、Elche vs Real Madrid 等场次），如果确实是搜索额度没了，研究降级今晚就会体现。告诉我是哪个额度，我去看对应链路的降级行为和兜底。"
+  }
+ ],
+ "status": "hit"
+}

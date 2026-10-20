@@ -1,0 +1,28 @@
+{
+ "market_id": "3989249",
+ "match": "BV Borussia 09 Dortmund vs SC Paderborn 07",
+ "kickoff": "2026-09-12T13:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1545762282750091284",
+   "timestamp": "2026-09-05T11:47:27.082Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:55（北京时间）\n\n**认领候选**：m004 — SC Paderborn 07 vs SC Freiburg（德甲，开球 21:30 北京时间，market 3791955）\n\n**T-2 复核要点**\n- 已读 missing-signals 登记表：无德甲/Bundesliga 场景命中条目，无强制未查项\n- 帕德博恩赛前确认 6 人缺阵（Gayret、Awortwie-Grant、Eickel、Michel、Götze、Klaas），升班马进攻端首轮 0 进球\n- 弗赖堡四线全胜状态火热（4-1 不来梅、双杀 Motherwell、5-1 杜塞尔多夫、3-0 水晶宫），仅 Osterhage/Muslija/Yamamoto 缺阵，主力框架完整（SC Freiburg 官网一手来源 + Sports Mole/WhoScored 交叉验证）\n- 天气：17-21°C 多云零星阵雨、西风阵风约 44 km/h，双方共同条件，无重大影响\n- 研究 JSON 已写入 research/m004.json：ranking away > draw > home，medium 置信，与市场（away ~0.50）一致\n\n**最终决策**：❌ blocker 终止（session_action=stop）\n- rerun daily-run 后返回 `required_action=investigate`，`blockers: [\"ConnectError: operation failed\"]`（远程 API 连接失败，preflight 未能执行）\n- 未产生 approve_trade / no_trade 终态，未下任何订单（纸盘订单号：无）\n\n**后续**：本次 session 按契约立即结束，不再调 t2-dispatch。建议人工检查网络/Polymarket API 连通性后让下一个 tick 重试（研究文件已是 durable checkpoint，不会重做）。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548299269696389174",
+   "timestamp": "2026-09-12T11:48:31.905Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 19:46（北京时间）\n\n**认领候选**：m003 — BV Borussia 09 Dortmund vs SC Paderborn 07（bun，开球 21:30）\n**run_id**: t2-c10e054cead44cb9cb1ae88b\n\n**最终决策**：✅ approve_trade → daily-auto-execute → **eligible**（PAPER 模式）\n- 策略：football_1x2_bounded_loss conservative（BUY home @ 0.77，target 9.77 股，max loss 7.61）\n- 纸盘订单号：`paper-daily-20260911T000548Z-m003-t2-e29b586dfae6-1_1_1-conservative-1789213697`\n\n**T-2 复核要点**：\n- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵\n- 状态：BVB 各赛事四连胜，Guirassy 周中欧冠对 Villarreal 梅开二度；Paderborn 升班马两轮不胜，近 6 场德甲 5 场半全场皆负\n- 风险（medium 而非 high 的原因）：欧冠后仅 3 天半休整 + 伤停长名单压缩轮换深度，存在平局路径\n- missing-signals 登记表已读：无 Bundesliga/同场景命中条目，无需注入额外必查项\n- 排序 home > draw > away，与市场 0.76/0.77 aligned\n\n**状态**：terminal_completed（session_action=stop），本次 session 结束，不再继续认领"
+  },
+  {
+   "id": "1548295729573924875",
+   "timestamp": "2026-09-12T11:34:27.874Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 19:33（北京时间）\n\n**认领候选**：m002 — 1. FSV Mainz 05 vs Eintracht Frankfurt（bun，开球 21:30 北京时间，MEWA Arena）\n**run_id**：t2-890c2b55a572a506351566c5\n\n**最终决策**：approve_trade → 纸盘下单 ✅\n- 策略：football_1x2_bounded_loss v1.1.1（conservative）\n- BUY home（Mainz 胜）@ 0.55 × 6.77 份，最大损失 $3.81（风险预算 20%），到期 13:29 UTC\n- 纸盘订单号：`paper-daily-20260911T000548Z-m002-t2-e530c55d477d-1_1_1-conservative-1789212849`\n- 策略 gates 全部 eligible，无 blocker\n\n**T-2 复核要点**（missing-signals 已读：无同联赛必查项命中，源质量条目已规避）：\n- 伤停刷新：Mainz 缺 Kohr/Widmer/Nebel/Silas/Martel，门将 Zentner 预计复出；Frankfurt 缺 Knauff/Ngankam，Collins 存疑、Chaïbi/Pimpong 生病、Doan 状态来源冲突（记入 limitations）\n- 形态：Mainz 开季不败（0-0 Paderborn、5-0 Hamburg），Frankfurt 2 轮丢 3+ 球仅 1 分\n- H2H：Mainz 主场对 Frankfurt 18 场仅 1 负（7W 10D），上次交手 2-1 胜\n- 天气：多云 ~24°C 无雨微风，无实质影响\n- 排序 [home, draw, away]，confidence medium，与市场（home 0.54/0.55）aligned；平局倾向已列入 contrary case"
+  }
+ ],
+ "status": "hit"
+}

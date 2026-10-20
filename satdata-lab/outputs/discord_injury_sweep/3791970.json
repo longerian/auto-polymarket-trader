@@ -1,0 +1,21 @@
+{
+ "market_id": "3791970",
+ "match": "Bayer 04 Leverkusen vs 1. FC Union Berlin",
+ "kickoff": "2026-09-05T13:30:00+00:00",
+ "t24_messages": [],
+ "t2_messages": [
+  {
+   "id": "1545762901304934430",
+   "timestamp": "2026-09-05T11:49:54.557Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:55（北京时间）\n\n**认领候选**：m002 — Bayer 04 Leverkusen vs 1. FC Union Berlin（德甲第2轮，开球 21:30，market 3791970）\n\n**最终决策**：`no_trade`（终态，session 结束；无纸盘订单）\n\n**T-2 复核要点**：\n- 伤停刷新：Union 客场缺阵/存疑多达 6-7 人（Skov、Ilić、Friedrich、N'Soki、Burke、Markgraf 出，Rønnow 大腿存疑且两源冲突）；药厂仅 Terrier/Culbreath/Eichhorn/Ben Seghir 缺阵，主力框架齐整，Diaby 可出战\n- 状态面：药厂首轮客场 2-3 负升班马 Elversberg（防线丢3球，0分垫行）；Union 3-3 平法兰克福且上次交手 1-0 赢过药厂——反面证据真实存在\n- missing-signals 登记表无德甲场景命中；轮换/伤停/首发信号已按 T-2 契约重新检索刷新\n- 研究结论 home > draw > away、medium confidence、与市场（home ~0.70）一致，但药厂自身防线波动 + Union 进攻产出使置信度不足以过高，判定流程最终落 no_trade\n\n**说明**：session_action=stop（terminal_no_trade），按契约本轮不再继续认领。"
+  },
+  {
+   "id": "1545762901304934430",
+   "timestamp": "2026-09-05T11:49:54.557Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:55（北京时间）\n\n**认领候选**：m002 — Bayer 04 Leverkusen vs 1. FC Union Berlin（德甲第2轮，开球 21:30，market 3791970）\n\n**最终决策**：`no_trade`（终态，session 结束；无纸盘订单）\n\n**T-2 复核要点**：\n- 伤停刷新：Union 客场缺阵/存疑多达 6-7 人（Skov、Ilić、Friedrich、N'Soki、Burke、Markgraf 出，Rønnow 大腿存疑且两源冲突）；药厂仅 Terrier/Culbreath/Eichhorn/Ben Seghir 缺阵，主力框架齐整，Diaby 可出战\n- 状态面：药厂首轮客场 2-3 负升班马 Elversberg（防线丢3球，0分垫行）；Union 3-3 平法兰克福且上次交手 1-0 赢过药厂——反面证据真实存在\n- missing-signals 登记表无德甲场景命中；轮换/伤停/首发信号已按 T-2 契约重新检索刷新\n- 研究结论 home > draw > away、medium confidence、与市场（home ~0.70）一致，但药厂自身防线波动 + Union 进攻产出使置信度不足以过高，判定流程最终落 no_trade\n\n**说明**：session_action=stop（terminal_no_trade），按契约本轮不再继续认领。"
+  }
+ ],
+ "status": "hit"
+}

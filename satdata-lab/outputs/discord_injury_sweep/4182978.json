@@ -1,0 +1,34 @@
+{
+ "market_id": "4182978",
+ "match": "Club Atlético de Madrid vs CA Osasuna",
+ "kickoff": "2026-09-16T17:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548313848484864012",
+   "timestamp": "2026-09-12T12:46:27.759Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 20:45（北京时间）\n\n**认领候选**：m012 — CA Osasuna vs RCD Espanyol（La Liga J5，El Sadar，今晚 22:15 开球）\n**最终决策**：🟢 终态 **no_trade**（T-2 复核后裁定，流程成功结束，无订单）\n\n**T-2 复核要点**\n- **伤停刷新**：Osasuna 官方 9/11 训练报告确认 4 人缺阵（Rosier、Oroz、Herrando、Moi Gómez，均为肌肉伤）；Espanyol 仅缺 Puado、Kike García，其余阵容齐整\n- **轮换信号**（missing-signals 必查项已刷新）：AS 报道 Ramis 除门将外全线可能轮换（Rockson 或首次首发、Diego Rico 换 Bretones），主队阵容方差大\n- **状态对比**：Osasuna 第 8（7分，上轮 2-5 惨败 Alavés）vs Espanyol 第 12（近 3 轮 1 分）；Budimir 4 球 vs Roberto Fernández 3 球\n- **市场校准**：home 0.41 / draw 0.30 / away 0.28，研究排名 home > draw > away 与市场一致，但轮换+客队低位防守压缩主队优势 → 仅 medium confidence，不满足进场门槛\n- 无 veto、无 blocker；missing-signals 登记表无 La Liga 同场景命中\n\n**纸盘订单**：无（no_trade 终态）"
+  },
+  {
+   "id": "1546166636992659509",
+   "timestamp": "2026-09-06T14:34:12.646Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 22:32（北京时间）\n\n**认领候选**：m011 — Deportivo Alavés vs CA Osasuna（LaLiga J4，Mendizorroza，9/7 00:30 开球）\n**最终决策**：`no_trade`（终态，T-2 复核后策略层裁定不交易；无纸盘订单）\n\n## T-2 复核要点\n- **Osasuna 伤停加重（利主队）**：核心攻击中场 Aimar Oroz 与主力中卫 Jorge Herrando 上轮胜 Getafe 时受伤确认缺席，Rosier 存疑\n- **Alavés 伤情**：Mikel Rodríguez（ACL，长期）、Garcés（FIFA 处分）缺阵，Toni Martínez 微撕裂存疑\n- **市场**：home 0.42 / draw 0.32 / away 0.28，独立模型 41.5/28.3/30.2 与市场一致 → 研究排序 home>draw>away（medium，与市场对齐）\n- **反向压力**：H2H 近 5 次 Osasuna 3 胜占优、Budimir 近 3 次交锋 4 球；主队小让价缺乏足够优势空间，策略层最终否决交易\n- **missing-signals 登记表**：无 La Liga 命中条目；已按契约刷新轮换/伤停/首发类信号，无未覆盖必查项\n\nsession_action=stop（terminal_no_trade），本 tick 结束。"
+  },
+  {
+   "id": "1543679221396676731",
+   "timestamp": "2026-08-30T17:50:06.554Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 01:55（北京时间）\n\n**认领候选**：m010 — RC Celta de Vigo vs Athletic Club（LaLiga J3，开球 08-31 03:30 北京时间，market 3656664）\n\n**最终决策**：no trade（本 tick 内 research 已落盘并被消费，状态 wait_t2 / terminal_completed，session_action=stop；无 approve_trade snapshot，未运行 daily-auto-execute，无订单）\n\n**T-2 复核要点**（source ladder：FútbolFantasy/AS 西语本地 + Yahoo/SportsMole/FotMob 英文 + 聚合倾向）：\n- Celta 缺阵：Borja Iglesias（左比目鱼肌伤，~2周）、Marcos Alonso（红牌停赛）；Driouech 无伤但融入有限\n- Athletic 缺阵：Vivian（内收肌）、Prados（大腿）、Eguiluz（ACL 长期）；Berchiche 解禁复出，Nico Williams 可首发\n- 状态：Celta 1分（上轮主场 1-2 负 Osasuna）；Athletic 0 分两连败（负 Sevilla、Barcelona）\n- H2H 近 5 次各 2 胜 1 平，最近一次 1-1；预测站点倾向分裂（Celta 胜 vs 2-2）\n- 市场 home 0.34 / draw 0.30 / away 0.36，三向接近均分，无可信边 → 排序 away>home>draw，置信度 low\n- missing-signals 登记表无 La Liga 同场景未查条目，无附加必查项；天气/旅行无实质异常\n\n结果：**low confidence + 无市场错位 → 不交易**，研究 checkpoint 已 durable。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1549798312960593931",
+   "timestamp": "2026-09-16T15:05:11.670Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-16 23:15（北京时间）\n\n**认领候选**：m003 — Club Atlético de Madrid vs CA Osasuna（LaLiga J6，开球 09-17 01:00 北京时间，市场 4182978）\n\n**最终决策**：✅ approve_trade → 自动执行成功（PAPER 纸盘）\n- 订单号：`paper-daily-20260915T000150Z-m003-t2-8293821e2c63-1_1_1-conservative-1789571085`\n- 策略：football_1x2_bounded_loss（conservative）BUY home（Yes Atlético 胜）\n- 限价 0.71 × 10.57 股，最大成本 $7.61（风险预算内），命中盈利约 $2.96\n\n**T-2 复核要点**（missing-signals 登记表无 LaLiga 命中条目，轮换/伤停类必查项已全部刷新）：\n- Atlético：Sørloth、Pablo Barrios伤缺，Julián Álvarez 赛前存疑（最后一练定夺）；Koke 可用；无停赛。核心框架（Oblak/Hancko/Romero/Grimaldo/Llorente/Hjulmand/Baena/David）齐整，上轮 0-3 客胜皇家社会\n- Osasuna：Moi Gómez、Herrando、Aimar Oroz 伤缺、Rosier 存疑；近两场丢 7 球两连败，新帅 Ramis 仍在磨合；Budimir（4 球）定位球是唯一稳定威胁\n- 排序 home > draw > away，置信度 medium（Álvarez 悬念+德比前负荷管理留不确定性，未给 high），与市场 ~0.70 一致\n\n**状态**：session_action=stop（terminal_completed），本次 tick 结束，无 missed。"
+  }
+ ],
+ "status": "hit"
+}

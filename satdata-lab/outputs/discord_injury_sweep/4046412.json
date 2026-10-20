@@ -1,0 +1,34 @@
+{
+ "market_id": "4046412",
+ "match": "Como 1907 vs Parma Calcio 1913",
+ "kickoff": "2026-09-14T16:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1546135588569358427",
+   "timestamp": "2026-09-06T12:30:50.125Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 20:42（北京时间）\n\n**认领候选**：m004 — Parma Calcio 1913 vs AC Monza（Serie A 第3轮，Tardini，21:00 开球）\n**最终决策**：`no_trade`（终态，未下单，无纸盘订单）\n\n## T-2 复核要点\n- **伤停刷新**：Parma 缺 Nicolussi Caviglia（耻骨术后长期缺阵），Bernabé/Diallo 存疑；Monza 缺 Pessina（膝伤至10-11月）、Ciurria 待评估、Varela（开季3场4球）内收肌伤，Cutrone 伤愈复出\n- **首发**：开赛前官方名单尚未公布，基于 Sky Sport/Tuttosport 赛前日大概率阵容（Parma 3-5-2，Monza 3-4-2-1），个别位置仍有变数\n- **格局**：两队均 0 分，Parma 主场轻微热门（≈2.45）；但 Parma 联赛+杯赛三连败且 0 进球，历史交锋近 8 次 6 平（上次 1-1），平局风险显著 → 仅 medium confidence\n- **missing-signals 闭环**：登记表无 Serie A 常规联赛场景命中条目；轮换/伤停/首发必查项已在 T-2 全量刷新，无 high confidence 资格\n- **限制**：帕尔马天气专项检索失败（无极端天气线索），已记入 limitations\n\n结论：T-2 复核后 finalize 判定 no_trade（市场接近五五开+平局高企，无可执行 edge）。session_action=stop，本 tick 结束。"
+  },
+  {
+   "id": "1543301607297392790",
+   "timestamp": "2026-08-29T16:49:36.337Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 00:55（北京时间）\n\n## 认领候选\n- **m027 · Juventus FC vs Parma Calcio 1913**（Serie A，market 3618949，kickoff 08-30 02:45 北京时间）\n\n## 最终决策\n- **研究结论**：home 第一，**high** 置信，与市场一致（主胜约 1.20）\n- daily-run 阶梯走完 → **approve_trade**（auto 模式，快照：BUY home @0.80，size 9.42，max loss 7.61）\n\n## T-2 复核要点\n- 伤停刷新（Sky/DAZN 意语源）：Juve 缺 Yıldız、McKennie（官宣），Thuram 待定，无停赛；David/Alajbegović 补位。Parma 缺 Nicolussi Caviglia，Britschgi 停赛期满复出\n- 状态与历史：Juve 首轮客场 1-0 胜 Frosinone（xG 1.99），主场对 Parma 28 胜、近 9 次主场交锋不败；Parma 客场揭监近 21 季仅 1 胜\n- 天气：都灵晚间晴、23-28°C、无降雨，无实质影响\n- missing-signals 登记表已读，无同联赛/场景未查项命中\n\n## ⚠️ 执行结果：未下单（halted）\n- 第一次 `daily-auto-execute`：CLOB API 读超时（preflight 同步阶段，**未提交订单**）"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1549065137535844413",
+   "timestamp": "2026-09-14T14:31:49.027Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-14 22:30（北京时间）\n\n**认领候选**：m001 — Como 1907 vs Parma Calcio 1913（Serie A，开球 09-15 00:30 北京时间）\n**最终决策**：approve_trade → 已自动执行（paper）\n**订单**：BUY Como 胜 @ 0.80 × 9.43 股，最大损失 $7.62（conservative 有界损失，策略 1.1.1）\n**纸盘订单号**：`paper-daily-20260913T120153Z-m001-t2-8e69c12164ee-1_1_1-conservative-1789396289`（状态 PAPER，policy eligible，无 blocker）\n\n**T-2 复核要点**（research JSON 已写入 lineage）：\n- 伤停刷新：Como 缺 Addai/Kuehn，Parma 缺 Bernabé/Nicolussi Caviglia；双方无停赛（双方官方召集名单，18:05 更新）\n- 首发轮换：Como 欧冠 4-1 莱比锡后存在 ballottaggi（Milla/Perrone、Douvikas/Kean），Parma 沿用 1-1 平 Monza 的 3-5-2 基本盘\n- 状态差：Como 近5场 WWWDW / Parma 3轮1分、客场三连败零进球；模型 Como 胜约 65%\n- 置信 medium（missing-signals 轮换场景先例未被最终官方首发完全覆盖，不满足 high）\n- 天气/旅行无实质性影响\n\n候选已至终态（terminal_completed），本次 session 结束。"
+  },
+  {
+   "id": "1549065137535844413",
+   "timestamp": "2026-09-14T14:31:49.027Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-14 22:30（北京时间）\n\n**认领候选**：m001 — Como 1907 vs Parma Calcio 1913（Serie A，开球 09-15 00:30 北京时间）\n**最终决策**：approve_trade → 已自动执行（paper）\n**订单**：BUY Como 胜 @ 0.80 × 9.43 股，最大损失 $7.62（conservative 有界损失，策略 1.1.1）\n**纸盘订单号**：`paper-daily-20260913T120153Z-m001-t2-8e69c12164ee-1_1_1-conservative-1789396289`（状态 PAPER，policy eligible，无 blocker）\n\n**T-2 复核要点**（research JSON 已写入 lineage）：\n- 伤停刷新：Como 缺 Addai/Kuehn，Parma 缺 Bernabé/Nicolussi Caviglia；双方无停赛（双方官方召集名单，18:05 更新）\n- 首发轮换：Como 欧冠 4-1 莱比锡后存在 ballottaggi（Milla/Perrone、Douvikas/Kean），Parma 沿用 1-1 平 Monza 的 3-5-2 基本盘\n- 状态差：Como 近5场 WWWDW / Parma 3轮1分、客场三连败零进球；模型 Como 胜约 65%\n- 置信 medium（missing-signals 轮换场景先例未被最终官方首发完全覆盖，不满足 high）\n- 天气/旅行无实质性影响\n\n候选已至终态（terminal_completed），本次 session 结束。"
+  }
+ ],
+ "status": "hit"
+}

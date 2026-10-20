@@ -1,0 +1,21 @@
+{
+  "market_id": "4019525",
+  "match": "Real Madrid CF vs Rayo Vallecano de Madrid",
+  "kickoff": "2026-09-12T19:00:00+00:00",
+  "evidence_as_of": "2026-08-25T06:15:00+00:00",
+  "injuries": [
+    {"side": "home", "team_name": "Real Madrid CF", "player": "Militão", "type": "injury", "detail": "muscle, out until late Sep", "source_file": "runs/20260825T000340Z/research/.staging/m001.json", "quote": "Real Madrid injury list for this match: Militão (muscle, out until late Sep), Rodrygo (ACL, out until Oct), Asencio (muscle, out until mid-Sep), Mendy (tendon, long-term), Pitarch (knee, out until Sep)."},
+    {"side": "home", "team_name": "Real Madrid CF", "player": "Rodrygo", "type": "injury", "detail": "ACL, out until Oct", "source_file": "runs/20260825T000340Z/research/.staging/m001.json", "quote": "Rodrygo (ACL, out until Oct)"},
+    {"side": "home", "team_name": "Real Madrid CF", "player": "Asencio", "type": "injury", "detail": "muscle, out until mid-Sep", "source_file": "runs/20260825T000340Z/research/.staging/m001.json", "quote": "Asencio (muscle, out until mid-Sep)"},
+    {"side": "home", "team_name": "Real Madrid CF", "player": "Mendy", "type": "injury", "detail": "tendon, long-term", "source_file": "runs/20260825T000340Z/research/.staging/m001.json", "quote": "Mendy (tendon, long-term)"},
+    {"side": "home", "team_name": "Real Madrid CF", "player": "Pitarch", "type": "injury", "detail": "knee, out until Sep", "source_file": "runs/20260825T000340Z/research/.staging/m001.json", "quote": "Pitarch (knee, out until Sep)"},
+    {"side": "home", "team_name": "Real Madrid CF", "player": "Tchouameni", "type": "doubt", "detail": "muscle problem, rated a doubt", "source_file": "runs/20260825T000340Z/research/.staging/m001.json", "quote": "Tchouameni (muscle) and Endrick (muscle) are doubts."},
+    {"side": "home", "team_name": "Real Madrid CF", "player": "Endrick", "type": "doubt", "detail": "muscle problem, rated a doubt", "source_file": "runs/20260825T000340Z/research/.staging/m001.json", "quote": "Tchouameni (muscle) and Endrick (muscle) are doubts."},
+    {"side": "home", "team_name": "Real Madrid CF", "player": "Bellingham", "type": "doubt", "detail": "ice on ankle after Espanyol match", "source_file": "runs/20260825T000340Z/research/.staging/m001.json", "quote": "Bellingham had ice on ankle after Espanyol match, late check needed."}
+  ],
+  "suspensions": [],
+  "expected_lineups": [
+    {"side": "home", "team_name": "Real Madrid CF", "missing": ["Militão", "Rodrygo", "Asencio", "Mendy", "Pitarch"], "source_file": "runs/20260825T000340Z/research/.staging/m001.json", "quote": "Real Madrid's expected XI (4-2-3-1): Courtois; Trent/Dumfries, Konaté, Huijsen, Carreras/Cucurella; Valverde, Bernardo Silva; Güler, Bellingham, Vinícius; Mbappé. Despite injuries, the starting XI remains world-class with Mbappé, Vinícius, Bellingham, and new signings Bernardo Silva, Konaté, Huijsen."}
+  ],
+  "status": "extracted"
+}

@@ -1,0 +1,22 @@
+{
+ "market_id": "4208332",
+ "match": "Real Betis Balompié vs Getafe CF",
+ "kickoff": "2026-09-17T17:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1549102751177375797",
+   "timestamp": "2026-09-14T17:01:16.818Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-15 01:00（北京时间）\n\n**认领候选**：m005 — Villarreal CF vs Real Betis（西甲 J5，开赛 09-15 03:00 北京时间，market 4053133）\n\n**最终决策**：终态 **no_trade**（策略门控裁决，未下单）\n\n**T-2 复核要点**：\n- 伤停刷新：Villarreal 后防 Romero/Foyth 肌肉伤未随队合练存疑；Betis 仅 Ruibal 确认缺阵，Abde 退烧回归、Llorente 戴面具复出，无停赛\n- 近况：Betis 联赛 9 分（含 1-0 胜皇马）+ 欧冠客胜里尔；Villarreal 联赛未尝胜绩（2 平 2 负）+ 主场连败 Dortmund/Depor\n- 研究排序 away > home > draw（中等置信），但**市场定价明显偏向主胜（~48% vs 客胜 ~26%）**，与公开证据严重冲突 → market_consistency=conflicted，不给高置信，被门控否决为 no_trade\n- missing-signals 登记表无同联赛命中项；官方首发开赛前 ~60 分钟才公布，已在 limitations 注明\n\n**纸盘订单号**：无（no_trade）"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1550171208220286987",
+   "timestamp": "2026-09-17T15:46:56.828Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-17 23:46（北京时间）\n\n**认领候选**：m003 — Real Betis vs Getafe CF（LaLiga J6，开赛 09-18 01:00 北京时间）\n\n**最终决策**：✅ approve_trade → auto-execute 已通过全部 gates，提交**纸盘订单**（PAPER）\n\n- 订单号：`paper-daily-20260916T000325Z-m003-t2-a3cffde0e2df-1_1_1-conservative-1789660000`\n- 方向：BUY home（Betis 胜）@ 0.64，11.69 份，最大成本/损失 $7.62（风险预算内），命中盈利约 $4.07\n\n**T-2 复核要点**（missing-signals 契约已执行，登记表无同联赛命中，但轮换场景按契约刷新）：\n- **轮换信号刷新**：Pellegrini 一周三赛宣布轮换，但官方 24 人名单确认 Abde、Ceballos 在列，Isco 存疑；Betis 仅缺 Ruibal/Llorente → 未压低至低置信\n- **Getafe 伤停**：Abqar、Femenía、Uche、Juanmi 四人缺阵，Satriano/Serrano 存疑；客场仅约 0.85 分/场，5 轮丢 6 球\n- **近况**：Betis 12/15 分、近 5 场 4 胜；博彩隐含 ~57-60% 与市场 0.63/0.64 对齐\n- 结论 ranking：home > draw > away，**medium 置信**（轮换不确定性限制为非 high）\n\n**状态**：候选 m003 已到终态（terminal_completed），本 session 结束，不再继续认领。"
+  }
+ ],
+ "status": "hit"
+}

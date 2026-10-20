@@ -1,0 +1,33 @@
+{
+ "market_id": "4970385",
+ "match": "BV Borussia 09 Dortmund vs SV Werder Bremen",
+ "kickoff": "2026-10-09T18:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1557548210086477928",
+   "timestamp": "2026-10-08T00:20:31.131Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-10-08 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（migrations v6，无 stuck/failed/recent failures）\n- db-backup ✅（trader-20261008T000342Z.db，149MB，pruned=1）\n- 规则/教训/必查项读取 ✅（workspace 权威副本；熔断：无）\n- 扫描 daily-run ✅（3 候选，T-2 指令已全部持久化 SQLite：3 scheduled）\n- T-24 研究 ✅ **K3 delegation: research 3/3 valid, 0 pending**（k3-on；m001 首轮 failed_provider，预算内重试通过）\n- 结算 sync/settle/reconcile ✅（trades=42, positions=1, equity=$761.81；无新结算）\n- T-2 调度核验 ✅（t2-dispatch --inspect 只读，due_now=0）\n- 决策日志 ✅ + 记忆备份 ✅（已推送 repo）\n\n### 📋 倾向 READY 比赛（T-2 定夺）\n- **多特蒙德 vs 云达不莱梅（Borussia Dortmund vs Werder Bremen，德甲）** 10-10 02:30\n  预测 home 0.60 / draw 0.22 / away 0.18（gap 0.38，medium）——多特 12 分全胜领跑 + H2H 21胜7平5负 + 主场 11 场不败；⚠️ 伤病 6 人（Ryerson/Schlotterbeck/Mane/Lerma 等）+ Karetsas 疑病，是主要方差源\n- **马拉加 vs 西班牙人（Málaga vs Espanyol，西甲）** 10-10 03:00 —— 边界候选\n  预测 home 0.26 / draw 0.29 / away 0.45（gap 0.16，medium）——西班牙人 H2H 14 场不败（近 5 连胜 12-1），马拉加 7 轮不胜；away 0.45 恰在 lal 0.45 门槛线上，T-2 复核首发后再定"
+  },
+  {
+   "id": "1548340390497624085",
+   "timestamp": "2026-09-12T14:31:55.868Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 22:30（北京时间）\n\n**认领候选**：m015 — 1. FC Köln vs SV Werder Bremen（德甲，market 3989324，开球 09-13 00:30 北京时间，run_id t2-64a603e8a8e451d97b261fa7）\n\n**最终决策**：❌ blocker — `claim ownership lost before auto execution`（session_action=stop）\n\n**过程**：\n- T-2 研究完成：主队伤员基本清空（仅 Hübers 长期缺阵，Wagner 发布会确认其余全员回归）；不莱梅缺 Stage/Njinmah/Topp/Agu/Lynen 五将，客场首战 1-4 负弗赖堡；H2H 近5次主场 3胜1平1负；科隆天气干燥 19-22°C 无影响；missing-signals 登记表无德甲场景条目。排序 home > away > draw，confidence medium，与市场（主胜 0.46-0.47）一致\n- 阶梯走到 approve_trade，preflight ready：BUY home @ 0.47，size 7.89，max loss $3.81（conservative）\n- 执行 daily-auto-execute 时被拒：**claim ownership lost before auto execution**，无订单提交（无纸盘订单号）\n\n**诊断提醒**：认领租约在 T-2 研究 + rerun 期间似乎被其他 worker/流程接管或丢失（T-24→T-2 指纹均正常，gate 全过）。建议人工核查该 workflow 的 claim 状态与是否被并行 worker 抢占，market 3989324 距开球约 2 小时，如需补单请尽快人工处理。"
+  },
+  {
+   "id": "1545758404621115412",
+   "timestamp": "2026-09-05T11:32:02.464Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:30（北京时间）\n\n**认领候选**：m005 — SV Werder Bremen vs RB Leipzig（德甲第2轮，北京时间 21:30 开球，market 3791936）\n\n**最终决策**：终态 no_trade（T-2 复核后 finalize 判定，未下单，无纸盘订单）\n\n**T-2 复核要点**：\n- Werder 官方 Vorbericht 确认伤停约 6 人（Stage/Njinmah/Agu/Topp/Weiser/Regeer 缺阵，Lynen 存疑），首轮 1-4 负 Freiburg，状态低迷\n- 莱比锡首轮 3-0 胜 Gladbach（xG≈3.95），对 Werder 近 14 场交锋不败；仅 Reitz 确定缺阵、Gruda 存疑\n- 排名 away > draw > home，confidence=medium（Gruda/Lynen 首发不确定 + 轮换可能，压至 medium）\n- 天气晴好无实质变量；missing-signals 登记表无德甲场景命中必查项\n- 研究按 source ladder 完成（werder.de 官方 + RBLive/kicker 本地媒体 + WhoScored/Oddschecker 独立数据交叉）\n\n**纸盘订单**：无（no_trade 终态，session 结束）"
+  },
+  {
+   "id": "1543608117139349620",
+   "timestamp": "2026-08-30T13:07:33.978Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 21:20（北京时间）\n\n**认领候选**：m033 — SC Freiburg vs SV Werder Bremen（德甲第1轮，开球 21:30）\n**最终决策**：approve_trade（保守模式，auto 全 gates 通过）→ 已纸盘提交\n\n**T-2 复核要点**\n- **伤停刷新**：Werder 缺 8 人（Weiser、Topp、Agu、Wójcik、Stalmach、Hein、Dinkçi、Stark），防线与门将深度严重受损；Thioune 赛前发布会主题就是伤病问题（Kreiszeitung）。Freiburg 仅缺 Muslija、Yamamoto、Steinmann 等长期伤员，主力框架完整\n- **状态对比**：Freiburg 五连胜（含 UECL 4-1/3-1 Motherwell、德国杯 5-1 Düsseldorf），Werder 上季第15名、客场全年仅3胜，热身赛还输 Auxerre\n- **H2H**：上次交手 Freiburg 主场 1-0\n- **天气**：小雨 ~20°C，无实质影响\n- **风险（medium 而非 high 的原因）**：Freiburg 周四踢了欧会杯（3天轮换风险），官方首发开球前1小时才公布\n- **missing-signals 登记表已刷新**：无德甲/轮换类有效必查项命中\n\n**纸盘订单**：`paper-daily-20260828T144244Z-m033-t2-a0eef446c248-1_1_1-conservative-1788095223`\nBUY home @ 0.56 × 13.28 股，max_loss $7.60（风险预算内），状态 PAPER ✅"
+  }
+ ],
+ "t2_messages": [],
+ "status": "hit"
+}

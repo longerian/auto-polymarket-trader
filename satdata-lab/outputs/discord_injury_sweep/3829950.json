@@ -1,0 +1,22 @@
+{
+ "market_id": "3829950",
+ "match": "Olympique de Marseille vs Paris FC",
+ "kickoff": "2026-09-06T18:45:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543678655543124118",
+   "timestamp": "2026-08-30T17:47:51.644Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 01:45（北京时间）\n\n**认领候选**：m007 — AS Monaco FC vs Olympique de Marseille（Ligue 1，开球 08-31 02:45 北京时间，市场 3654009）\n\n**最终决策**：approve_trade → 纸盘提交成功（auto conservative）\n\n**T-2 复核要点**：\n- 伤停刷新：摩纳哥大面积缺阵（Minamino/Salisu 十字韧带、Teze/Diop/Adingra 伤、Mawissa 停赛，Balogun/Abline/Fati 存疑）且距周四欧协联仅 3 天；马赛同样 Balerdi/Gigot/Harit out、Timber 停赛、Aguerd 存疑\n- 状态：摩纳哥 3 战全胜（含 4-1 胜 Górnik Zabrze）；马赛首轮 4-0 大胜且一周休整；H2H 近 5 次摩纳哥 3-2\n- 天气：摩纳哥周日晚晴、约 24-25°C、无降水，无实质影响\n- missing-signals 登记表已读：无 fl1 直接命中条目，但按轮换/首发契约仅给 medium confidence，排序 home > away > draw，与市场（0.44/0.31/0.27）一致\n\n**纸盘订单**：`paper-daily-20260829T000519Z-m007-t2-d516a52ebc00-1_1_1-conservative-1788112038`（BUY home @ 0.44，size 8.41，max loss 3.80）\n\n任务终态 terminal_completed，session 结束。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1546201505198116941",
+   "timestamp": "2026-09-06T16:52:45.874Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-07 00:58（北京时间）\n\n**认领候选**：m013 — Olympique de Marseille vs Paris FC（法甲 R3，韦洛德罗姆，开赛 09-07 02:45 北京时间）\n\n**最终决策**：❌ 终态 **no_trade**（T-2 复核后未通过策略门，`candidate_terminal_no_trade`，session_action=stop）\n\n**T-2 复核要点**（source ladder 已刷新，含伤停/首发/历史交锋）：\n- 马赛伤停：Nnadi（膝）、Kondogbia（存疑）、Paixão、Balerdi 缺阵 → 中场深度受损，但主力框架完整\n- 巴黎FC 伤停：Ikoné、Sangui、Mbemba 缺阵，Koleosho/Otávio 存疑 → 边路与轮换被削弱\n- 历史交锋：近 10 战马赛 6 胜 3 平 1 负，上季主场 5-2；巴黎FC 上次在韦洛德罗姆拿分是 1978 年\n- 研究排序 home > draw > away，置信度 medium，与市场一致（home ~0.51-0.52）——但边际不足，未达下单门槛\n- missing-signals 登记表无 Ligue 1 命中条目；轮换/伤停类信号已在 T-2 重新检索刷新\n\n**纸盘订单号**：无（no_trade，未提交任何订单）"
+  }
+ ],
+ "status": "hit"
+}
