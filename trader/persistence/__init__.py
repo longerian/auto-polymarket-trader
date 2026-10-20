@@ -143,27 +143,16 @@ routing. It owns a completely isolated V3-only SQLite store:
   creates only a fresh private ``0700`` root, its exact canonical
   versioned root record, and the two fixed ``0700`` namespace
   directories and never a content payload, publication intent, or
-  commit record, as is the V3-04V3d4b2b2a source-bound child-input
-  owned-staging writer seam — the typed fixed-secret-safe
-  ``SidecarChildInputStagingStoreRejection`` of the module-private
-  POSIX staging that revalidates the private root, stages the exact
-  d3b bytes under one fresh OS-CSPRNG nonce, and durably publishes
-  the exact canonical ownership intent by same-directory no-replace
-  hard link — whose success is only the ``OWNED_NOT_PUBLISHED``
-  owned-staging observation, never a canonical content leaf, commit
-  record, or ``COMMITTED`` publication fact. The seam functions
-  themselves (``_read_verified_sidecar_child_input_content``,
-  ``_initialize_private_sidecar_child_input_content_root``,
-  ``_verify_private_sidecar_child_input_content_root``, and
-  ``_stage_private_sidecar_child_input_content``) are deliberately
+  commit record. The seam functions themselves
+  (``_read_verified_sidecar_child_input_content``,
+  ``_initialize_private_sidecar_child_input_content_root``, and
+  ``_verify_private_sidecar_child_input_content_root``) are deliberately
   not package exports: direct low-level bytes/hash/path arguments
   are never presented as source authority, and only the source-derived
-  application resolver of the same slice is a public entry (the read
-  seams create, write, publish, and register nothing, and their
-  success is only an instant verified observation, never a durable
-  publication; the one staging seam is reachable only through the
-  source-bound application entry of its own slice, which alone
-  derives every staged fact from the genuine source);
+  application resolver of the same slice is a public entry (the seam
+  creates, writes, publishes, and registers nothing, and its success
+  is only an instant verified observation, never a durable
+  publication);
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -276,9 +265,6 @@ from trader.persistence.sidecar_child_input_content_read import (
 )
 from trader.persistence.sidecar_child_input_content_root_store import (
     SidecarChildInputContentRootStoreRejection,
-)
-from trader.persistence.sidecar_child_input_staging_store import (
-    SidecarChildInputStagingStoreRejection,
 )
 from trader.persistence.sidecar_parent_sequence4_read import (
     SIDECAR_PARENT_EVENT_PROOF_BUDGET,
@@ -421,7 +407,6 @@ __all__ = [
     "SidecarChildChainReadUnavailable",
     "SidecarChildInputContentReadRejection",
     "SidecarChildInputContentRootStoreRejection",
-    "SidecarChildInputStagingStoreRejection",
     "SIDECAR_CHILD_EVENT_PROOF_BUDGET",
     "SIDECAR_PARENT_EVENT_PROOF_BUDGET",
     "SIDECAR_UNIFIED_EVENT_PROOF_BUDGET",

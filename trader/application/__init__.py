@@ -564,30 +564,6 @@ child-input payload, publication intent, or commit record and can
 never return a publication ``COMMITTED`` disposition; on Windows both
 operations fail with the one fixed durability rejection before the
 first filesystem mutation.
-
-It also exposes the additive V3-04V3d4b2b2a source-bound child-input
-owned staging in ``trader.application.sidecar_child_input_staging``:
-exactly one public operation,
-``stage_sidecar_child_input_content(root, completion, unit_ordinal)``,
-plus the closed one-member value-only disposition
-``SidecarChildInputStagingDisposition`` and the frozen publication
-identity constants. The entry accepts only a genuine original or
-reconciled c4c2 ``COMMITTED`` completion, one exact built-in integer
-unit ordinal, and one explicit initialized private root path; every
-staged fact is derived internally through the unchanged d4b1 content
-deriver and d3b source-payload encoder, and every filesystem fact is
-delegated to the narrow private POSIX staging seam
-``trader.persistence.sidecar_child_input_staging_store`` over the
-revalidated private root. The durable outcome is exactly the
-``OWNED_NOT_PUBLISHED`` owned-staging observation — the exact
-ownership intent owns a nonce-bound staged payload proven exact by
-bytes, size, digest, and stable identity after the frozen fsync
-order — carrying no payload bytes, ref, digest, nonce, path, or
-capability. No canonical content leaf is created, linked, or
-adopted, no commit record is read or written, and no ``COMMITTED``
-publication result exists anywhere on this surface; on Windows the
-operation fails with the one fixed durability rejection before the
-first filesystem mutation.
 """
 
 from trader.application.product_control_read import (
@@ -678,13 +654,6 @@ from trader.application.sidecar_child_input_content_root import (
     SidecarChildInputContentRootIdentity,
     initialize_sidecar_child_input_content_root,
     verify_sidecar_child_input_content_root,
-)
-from trader.application.sidecar_child_input_staging import (
-    SIDECAR_CHILD_INPUT_PUBLICATION_ID_PREFIX,
-    SIDECAR_CHILD_INPUT_PUBLICATION_IDENTITY_SCHEMA,
-    SIDECAR_CHILD_INPUT_PUBLICATION_INTENT_SCHEMA,
-    SidecarChildInputStagingDisposition,
-    stage_sidecar_child_input_content,
 )
 from trader.application.sidecar_child_job_spec import (
     SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
@@ -1218,11 +1187,6 @@ __all__ = [
     "resolve_sidecar_child_input_content",
     "initialize_sidecar_child_input_content_root",
     "verify_sidecar_child_input_content_root",
-    "SIDECAR_CHILD_INPUT_PUBLICATION_IDENTITY_SCHEMA",
-    "SIDECAR_CHILD_INPUT_PUBLICATION_ID_PREFIX",
-    "SIDECAR_CHILD_INPUT_PUBLICATION_INTENT_SCHEMA",
-    "SidecarChildInputStagingDisposition",
-    "stage_sidecar_child_input_content",
     "validate_sidecar_child_binding_evidence_rows",
     "read_sidecar_child_binding_structural_evidence",
     "prove_sidecar_parent_sequence4_source",

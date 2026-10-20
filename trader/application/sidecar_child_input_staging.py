@@ -19,11 +19,12 @@ sources are never promoted to current-parent reads or execution
 capabilities.
 
 The deterministic publication identity is the frozen d4b2b1 tuple
-identity — ``v3cip_`` plus SHA-256 over canonical UTF-8 JSON of the
-fixed identity domain marker, the complete d3b source-payload
-SHA-256, the exact unit ordinal, and the exact child-input SHA-256 —
-computed inside the persistence seam and never accepted from a
-caller. Every filesystem fact is delegated to the narrow private
+identity — ``v3cip_`` plus SHA-256 over the canonical UTF-8 JSON
+array of the ordered tuple of the fixed identity domain marker, the
+complete d3b source-payload SHA-256, the exact unit ordinal, and the
+exact child-input SHA-256 — computed inside the persistence seam and
+never accepted from a caller. Every filesystem fact is delegated to
+the narrow private
 POSIX staging seam
 ``trader.persistence.sidecar_child_input_staging_store``: the
 private root is revalidated and reopened through pinned no-follow

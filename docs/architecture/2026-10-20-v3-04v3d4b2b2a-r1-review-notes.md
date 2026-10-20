@@ -1,0 +1,87 @@
+# V3-04V3d4b2b2a R1 review findings — resolutions and the bounded-inspection analysis
+
+- Status: **FACTUAL REVIEW/VALIDATION NOTE — no protocol authority granted**
+- Date: 2026-10-20
+- Reviewed implementation HEAD (R1): `6fa9a56e7c91d2ea1972d5c5b0118ff35b6c0297`
+- Reviewer: Codex (independent exact-head review, R1 CHANGES REQUIRED)
+
+## Finding 1 — import boundary (P1): resolved by removal
+
+Both package aggregators imported the new staging modules, so any
+`trader.application.*` / `trader.persistence.*` import loaded a staging
+surface transitively. The aggregator imports, exports, docstring
+paragraphs, and the two Product Control import-allowlist additions are
+reverted; the public API (entry, disposition, constants, typed
+rejection) now lives only on its dedicated module paths, the new suite
+imports only those paths, and a fresh-process regression proves
+importing `trader.application.product_control_read` and
+`trader.persistence.sidecar_child_binding_read` loads neither staging
+module. The repository source-text fence allowlist entry stays (it is
+a file-content fence over `trader/application/*.py`, not a Product
+Control import set, and the module still exists).
+
+## Finding 2 — identity encoding (P1): resolved to the frozen tuple array
+
+`_derive_publication_id` now encodes the frozen tuple exactly as the
+ADR words it: the ordered four-element tuple
+`(identity_domain_marker, source_payload_sha256, unit_ordinal,
+child_input_sha256)` as a canonical UTF-8 JSON **array** (compact
+separators, non-escaped Unicode, no NaN/infinities), `v3cip_` plus
+SHA-256 unchanged. A new fixed-vector test pins the encoding with an
+independently computed expectation (literal array text plus a
+hard-coded digest) that never calls the derivation to form it.
+
+## Finding 3 — bounded inspection (P1): resolved by the Codex clarification
+
+Codex asked first whether a safe implementation can honor both the
+d4b2b1 exact-leaf rule ("Inspect only the exact digest-derived
+content, intent and commit leaves and the nonce named in a strictly
+validated intent ... no search, globbing, cleanup sweep") and the
+d4b2b2a classifications the same documents mandate (orphan temporary
+→ `UNOWNED_TEMP`; unknown leaf and directory drift → fixed conflict).
+Under opens-only-at-the-four-names the mandated classifications are
+unimplementable — the temp namespace embeds an unknowable 128-bit
+nonce without a validated intent, and an unknown leaf at an arbitrary
+name is invisible — so the analysis concluded a bounded name-only
+shard observation was required, flagged the reading for Codex, and
+made no silent reinterpretation.
+
+Codex has now resolved the boundary in the Codex-owned documents: the
+dated clarification "Codex clarification — bounded shard-name
+classification (2026-10-20)" appended to the d4b2b1 ADR
+(`2026-10-19-v3-04v3d4b2b1-private-child-input-root-foundation.md`)
+and the rewritten recovery paragraph of the d4b2b2a plan
+(`2026-10-20-v3-04v3d4b2b2a-child-input-owned-staging-plan.md`). The
+exact-leaf rule limits which files may be opened, read, adopted,
+unlinked, or treated as protocol authority; it does not prohibit
+observing directory-entry names in the one pinned digest-derived
+shard, and each invocation may make exactly one single-level,
+name-only observation of that shard, capped at 4096 entries, with
+overflow or observation failure the fixed conflict and no mutation.
+
+The seam implements that clarification exactly:
+
+- `_bounded_shard_names` performs the one observation with a lazy
+  directory iterator (`os.scandir` over the pinned descriptor, which
+  does not consume it) that **stops at the cap plus the one overflow
+  entry** — never an unbounded `os.listdir` whole-directory
+  materialization; overflow or any observation failure normalizes to
+  the fixed conflict before any mutation.
+- Names are classified against the fixed protocol grammar; only this
+  digest's own protocol names inform the transition, grammar-valid
+  sibling-digest names are ignored co-tenants, an unrecognized name
+  is the fixed conflict preserved, and an orphan temporary without a
+  governing intent is `UNOWNED_TEMP`, preserved and never opened.
+- **No leaf is ever opened, read, unlinked, or adopted other than**
+  this digest's exact target/intent/commit names and the nonce-named
+  temporaries of a strictly validated matching intent.
+- The R1 second enumeration in the post-transition revalidation is
+  removed: the final state is proven through the exact deterministic
+  names and their file identities alone (no-follow stat for target
+  and commit absence, exact reload for the intent and staged
+  payload); the shard is never enumerated a second time.
+- Regressions pin: exactly one bounded observation per invocation
+  across fresh staging and recovery with the unbounded listing never
+  applied to the shard; the 4096-entry cap proceeding at exactly the
+  cap and failing closed without mutation at cap+1; and
+  sibling-digest protocol leaves never blocking or being touched.

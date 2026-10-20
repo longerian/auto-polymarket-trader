@@ -41,9 +41,10 @@ no-follow, and proven exact by bytes, size, SHA-256, and stable
 device/inode identity. The intent record —
 ``.<digest>.publication-intent.v1.json`` — is canonical JSON of the
 frozen key set carrying the deterministic ``v3cip_`` publication
-identity (SHA-256 over canonical UTF-8 JSON of the frozen identity
-domain marker, the complete d3b source-payload digest, the exact unit
-ordinal, and the exact child-input digest), written to one
+identity (SHA-256 over the canonical UTF-8 JSON array of the frozen
+ordered tuple: the identity domain marker, the complete d3b
+source-payload digest, the exact unit ordinal, and the exact
+child-input digest), written to one
 exclusively created nonce-named record temporary, flushed and
 reverified, then published by atomic same-directory no-replace hard
 link, the record temporary unlinked only after it is proven the same
@@ -52,30 +53,44 @@ exact linked inode and record, and the shard directory fsynced. No
 globbing, cleanup sweep, repair, quarantine, or adoption of an
 unowned file ever runs.
 
-Recovery is one bounded inspection of the pinned shard listing
-classified against the fixed protocol name grammar — the canonical
-content leaf and commit names of any digest, the intent name of this
-digest, and this digest's nonce-named temporaries — followed by at
-most the next safe staging/intent transition. A pre-existing target
-or commit leaf of this digest, a foreign intent (any mismatched
-schema, identity, source field, ordinal, reference, digest, or
-size), a missing or mismatched staged payload, a bad file identity,
-a hard link that is not the intent's own record temporary, a symlink
-or non-regular entry, a malformed or oversized record, an unknown
-leaf, or directory drift is the one fixed value-free conflict with
-every file preserved. An orphan temporary without a valid durable
-matching intent is the fixed ``UNOWNED_TEMP`` refusal, preserved and
-never read as authority or cleaned. An exact valid matching intent
-whose nonce-named staged payload proves byte, size, digest, and
-identity continuity is the frozen recovery continuation: any
-same-inode record temporary is unlinked, the staged file and shard
-directory re-fsynced, and every fact rechecked — the intent-link
-ambiguity is resolved only when the exact canonical intent, staged
-inode, freshly derived source fields, and nonce relation all
-validate. A no-replace link collision is the fixed conflict with
-every file preserved, including this invocation's own just-created
-temporaries; a later invocation ignores foreign-nonce orphan
-temporaries whenever the exact matching durable intent governs.
+Recovery is one bounded inspection and at most the next safe
+staging/intent transition: exactly one single-level, name-only
+observation of the pinned digest-derived shard — the Codex
+clarification of 2026-10-20 recorded in the d4b2b1 ADR — classifies
+observed entry names against the fixed protocol grammar, the
+mechanism the frozen orphan-temporary and unknown-leaf
+classifications require. The observation is capped at 4096 names by
+a lazy directory iterator that stops at the cap plus the one
+overflow entry — never an unbounded whole-directory materialization
+— and an overflow or any observation failure is the one fixed
+value-free conflict with no mutation. No leaf is ever opened, read,
+unlinked, or adopted other than this digest's canonical content,
+intent, and commit names (by name) and the nonce-named temporaries
+of a strictly validated matching intent; grammar-valid names of
+sibling digests sharing the shard are tolerated co-tenants, never
+opened or read, and no second observation ever runs — after a
+transition the required final state is proven through the exact
+deterministic names and their file identities alone. A pre-existing
+target or commit leaf of this digest, a foreign intent (any
+mismatched schema, identity, source field, ordinal, reference,
+digest, or size), a missing or mismatched staged payload, a bad file
+identity, a hard link that is not the intent's own record temporary,
+a symlink or non-regular entry, a malformed or oversized record, an
+unknown leaf, or directory drift is the one fixed value-free
+conflict with every file preserved. An orphan temporary without a
+valid durable matching intent is the fixed ``UNOWNED_TEMP`` refusal,
+preserved and never read as authority or cleaned. An exact valid
+matching intent whose nonce-named staged payload proves byte, size,
+digest, and identity continuity is the frozen recovery continuation:
+any same-inode record temporary is unlinked, the staged file and
+shard directory re-fsynced, and every fact rechecked — the
+intent-link ambiguity is resolved only when the exact canonical
+intent, staged inode, freshly derived source fields, and nonce
+relation all validate. A no-replace link collision is the fixed
+conflict with every file preserved, including this invocation's own
+just-created temporaries; a later invocation ignores foreign-nonce
+orphan temporaries whenever the exact matching durable intent
+governs.
 
 On any platform that cannot provide the required POSIX descriptor
 operations, the ``O_NOFOLLOW``/``O_DIRECTORY``/``O_NONBLOCK`` flags,
@@ -154,6 +169,13 @@ _IDENTITY_KIND = "posix-dev-ino-v1"
 #: The frozen intent-record byte ceiling, before parse and after
 #: canonical encoding.
 _MAX_INTENT_RECORD_BYTES = 4096
+
+#: The frozen ceiling of the one bounded shard-name observation: a
+#: lazy directory iterator reads at most this many names plus the
+#: one overflow entry and stops, so classification is bounded by
+#: construction and an overflow — more entries than the cap — fails
+#: closed as the fixed conflict with no mutation.
+_SHARD_NAME_CAP = 4096
 
 #: The unchanged d3b maximum payload size restated at this seam; the
 #: application layer never imports upward, so the write ceiling is
@@ -393,11 +415,13 @@ def _derive_publication_id(
 ) -> str:
     """The deterministic publication identity of one source/unit.
 
-    The frozen d4b2b1 tuple identity: SHA-256 over canonical UTF-8
-    JSON — sorted keys, compact separators, non-escaped Unicode, no
-    NaN or infinities, never delimiter concatenation — of the fixed
-    identity domain marker, the complete d3b source-payload digest,
-    the exact unit ordinal, and the exact child-input digest.
+    The frozen d4b2b1 tuple identity: SHA-256 over the canonical
+    UTF-8 JSON encoding of the ordered tuple — compact separators,
+    non-escaped Unicode, no NaN or infinities, never delimiter
+    concatenation — of the fixed identity domain marker, the complete
+    d3b source-payload digest, the exact unit ordinal, and the exact
+    child-input digest, in exactly that order, prefixed by the one
+    fixed opaque prefix.
     """
 
     if (
@@ -409,16 +433,15 @@ def _derive_publication_id(
         or not 1 <= unit_ordinal <= _MAX_BATCH_UNITS
     ):
         _reject(_STAGING_ARGUMENT_TEXT)
-    payload = {
-        "$schema": _PUBLICATION_IDENTITY_SCHEMA,
-        "child_input_sha256": child_input_sha256,
-        "source_payload_sha256": source_payload_sha256,
-        "unit_ordinal": unit_ordinal,
-    }
+    identity_tuple = [
+        _PUBLICATION_IDENTITY_SCHEMA,
+        source_payload_sha256,
+        unit_ordinal,
+        child_input_sha256,
+    ]
     try:
         text = json.dumps(
-            payload,
-            sort_keys=True,
+            identity_tuple,
             separators=(",", ":"),
             ensure_ascii=False,
             allow_nan=False,
@@ -596,12 +619,19 @@ def _protocol_transition(
     unit_ordinal: int,
     child_input_ref: str,
 ) -> None:
-    """Classify the shard once, then perform at most one transition."""
+    """Classify the shard once, then perform at most one transition.
 
-    listing = _listed_entries(shard_fd)
-    if listing is None:
+    The single bounded name-only observation of the pinned shard is
+    the one mechanism the frozen orphan-temporary and unknown-leaf
+    classifications require; from its classification the invocation
+    takes at most the next safe transition, and no second observation
+    ever runs.
+    """
+
+    names = _bounded_shard_names(shard_fd)
+    if names is None:
         _reject(_STAGING_CONFLICT_TEXT)
-    state = _classify_shard(listing, digest)
+    state = _classify_shard(names, digest)
     if state["commit"] or state["target"]:
         _reject(_STAGING_CONFLICT_TEXT)
     if state["intent"]:
@@ -613,11 +643,9 @@ def _protocol_transition(
             source_payload_sha256,
             unit_ordinal,
             child_input_ref,
-            state["payload_nonces"],
-            state["record_nonces"],
         )
         return
-    if state["payload_nonces"] or state["record_nonces"]:
+    if state["temps"]:
         _reject(_UNOWNED_TEMP_TEXT)
     _stage_fresh(
         shard_fd,
@@ -670,25 +698,49 @@ def _parse_protocol_entry(name: object) -> tuple[str, str, str] | None:
     return None
 
 
-def _classify_shard(entries: list[str], digest: str) -> dict:
-    """The bounded classification of one shard listing for one digest."""
+def _bounded_shard_names(shard_fd: int) -> list[str] | None:
+    """The one bounded single-level name-only observation of a shard.
 
-    state = {
-        "target": False,
-        "intent": False,
-        "commit": False,
-        "payload_nonces": frozenset(),
-        "record_nonces": frozenset(),
-    }
-    payload_nonces: set[str] = set()
-    record_nonces: set[str] = set()
+    A lazy directory iterator observes entry names and stops at the
+    frozen cap plus the one overflow entry — never an unbounded
+    whole-directory materialization, and never one leaf opened. Any
+    observation failure or overflow normalizes to ``None`` so the
+    caller refuses with the fixed conflict before any mutation; the
+    pinned descriptor itself stays valid and open.
+    """
+
+    names: list[str] = []
+    try:
+        with os.scandir(shard_fd) as iterator:
+            for entry in iterator:
+                names.append(entry.name)
+                if len(names) > _SHARD_NAME_CAP:
+                    return None
+    except (OSError, ValueError):
+        return None
+    return names
+
+
+def _classify_shard(entries: list[str], digest: str) -> dict:
+    """The bounded classification of the observed shard names.
+
+    Every observed name is parsed against the fixed protocol grammar
+    — constant work per name, bounded by the observation cap — and no
+    leaf is opened: grammar-valid names of other digests are
+    tolerated co-tenants, any other spelling is an unknown leaf that
+    can never prove writer ownership or durability and is preserved
+    and refused, and only this digest's own protocol names inform the
+    transition decision.
+    """
+
+    state = {"target": False, "intent": False, "commit": False, "temps": False}
     for name in entries:
         parsed = _parse_protocol_entry(name)
         if parsed is None:
             # An unknown leaf can never prove writer ownership or
             # durability; it is preserved and refused.
             _reject(_STAGING_CONFLICT_TEXT)
-        kind, entry_digest, nonce = parsed
+        kind, entry_digest, _ = parsed
         if entry_digest != digest:
             continue
         if kind == "content":
@@ -697,12 +749,8 @@ def _classify_shard(entries: list[str], digest: str) -> dict:
             state["intent"] = True
         elif kind == "commit":
             state["commit"] = True
-        elif kind == "payload-temp":
-            payload_nonces.add(nonce)
         else:
-            record_nonces.add(nonce)
-    state["payload_nonces"] = frozenset(payload_nonces)
-    state["record_nonces"] = frozenset(record_nonces)
+            state["temps"] = True
     return state
 
 
@@ -765,7 +813,6 @@ def _stage_fresh(
         intent_blob,
         staged_identity,
         payload_name,
-        nonce,
     )
 
 
@@ -885,8 +932,6 @@ def _recover_owned_intent(
     source_payload_sha256: str,
     unit_ordinal: int,
     child_input_ref: str,
-    payload_nonces: frozenset,
-    record_nonces: frozenset,
 ) -> None:
     """Prove one durable intent's continuity, then finish its phase.
 
@@ -896,11 +941,11 @@ def _recover_owned_intent(
     transition completes the intent publication — unlinking only a
     record temporary proven to be the intent's own second link —
     after which the staged file and shard directory are re-fsynced
-    and every fact rechecked. Orphan temporaries of other nonces are
-    preserved and never read as authority; a foreign or malformed
-    intent, a missing or mismatched staged payload, or any drift is
-    the fixed conflict. No content leaf is linked and no commit
-    record exists on this path.
+    and every fact rechecked by exact name. Orphan temporaries of
+    other nonces are preserved and never read as authority; a foreign
+    or malformed intent, a missing or mismatched staged payload, or
+    any drift is the fixed conflict. No content leaf is linked and no
+    commit record exists on this path.
     """
 
     intent_name = f".{digest}{_INTENT_NAME_SUFFIX}"
@@ -937,7 +982,7 @@ def _recover_owned_intent(
     payload_name = f".{digest}.{nonce}{_PAYLOAD_TEMP_SUFFIX}"
     record_name = f".{digest}.{nonce}{_RECORD_TEMP_SUFFIX}"
     _prove_staged_payload(shard_fd, payload_name, payload, staged_identity)
-    if nonce in record_nonces:
+    if _entry_present(shard_fd, record_name):
         # The intent-link-before-unlink crash row: the record
         # temporary is unlinked only because it is proven the intent
         # leaf's own exact second link.
@@ -960,7 +1005,7 @@ def _recover_owned_intent(
     _fsync_entry(shard_fd, payload_name, staged_identity)
     _flush_or_refuse(shard_fd)
     _final_owned_revalidation(
-        shard_fd, digest, payload, blob, staged_identity, payload_name, nonce
+        shard_fd, digest, payload, blob, staged_identity, payload_name
     )
 
 
@@ -1027,17 +1072,17 @@ def _final_owned_revalidation(
     intent_blob: bytes,
     staged_identity: tuple[int, int],
     payload_name: str,
-    nonce: str,
 ) -> None:
     """Re-prove the complete owned-staging state before success.
 
-    The durable intent is reopened no-follow and proven the exact
-    single-linked canonical bytes; the nonce-bound staged payload is
-    reopened and proven exact by bytes, size, and stable identity;
-    and the shard is re-listed and re-classified so the canonical
-    content leaf and commit record of this digest are still absent
-    and no unknown leaf appeared. Only then is the owned-staging
-    observation — never a publication fact — returned.
+    The recheck is by exact deterministic name only, never a second
+    listing: the durable intent is reopened no-follow and proven the
+    exact single-linked canonical bytes; the nonce-bound staged
+    payload is reopened and proven exact by bytes, size, and stable
+    identity; and the canonical content leaf and commit record of
+    this digest are proven absent by no-follow stat of exactly those
+    two names. Only then is the owned-staging observation — never a
+    publication fact — returned.
     """
 
     intent_name = f".{digest}{_INTENT_NAME_SUFFIX}"
@@ -1050,16 +1095,37 @@ def _final_owned_revalidation(
     ):
         _reject(_STAGING_CONFLICT_TEXT)
     _prove_staged_payload(shard_fd, payload_name, payload, staged_identity)
-    listing = _listed_entries(shard_fd)
-    if listing is None:
-        _reject(_STAGING_CONFLICT_TEXT)
-    state = _classify_shard(listing, digest)
-    if (
-        state["target"]
-        or state["commit"]
-        or not state["intent"]
-        or nonce not in state["payload_nonces"]
-    ):
+    _require_absent(shard_fd, f"{digest}.json")
+    _require_absent(shard_fd, f".{digest}{_COMMIT_NAME_SUFFIX}")
+
+
+def _entry_present(dir_fd: int, name: str) -> bool:
+    """Whether one exact name is present, by no-follow stat alone.
+
+    Presence is proven without opening the leaf and without a
+    listing: a symlink or any other entry kind at the exact name
+    counts as present; an unstatable-but-not-absent outcome fails
+    closed on the durability category rather than guessing.
+    """
+
+    try:
+        os.stat(name, dir_fd=dir_fd, follow_symlinks=False)
+    except FileNotFoundError:
+        return False
+    except (OSError, ValueError):
+        _reject(_DURABILITY_UNSUPPORTED_TEXT)
+    return True
+
+
+def _require_absent(dir_fd: int, name: str) -> None:
+    """Require one exact protocol name to be absent.
+
+    Any present entry at the exact name — whatever its kind,
+    including a symlink — is the fixed conflict; this slice creates,
+    links, and claims nothing at that name.
+    """
+
+    if _entry_present(dir_fd, name):
         _reject(_STAGING_CONFLICT_TEXT)
 
 

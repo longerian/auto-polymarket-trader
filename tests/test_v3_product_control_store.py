@@ -2196,10 +2196,8 @@ def test_package_imports_exactly_the_declared_application_modules():
     # namespace and read-only resolver composition module, and
     # V3-04V3d4b2b1 the additive private child-input content root
     # initializer/verifier composition module over the one new
-    # private root-store persistence seam, and V3-04V3d4b2b2a the
-    # additive source-bound child-input owned staging composition
-    # module over the one new private staging persistence seam, to
-    # the two V3-04A/04B package modules.
+    # private root-store persistence seam, to the two
+    # V3-04A/04B package modules.
     assert package_imports == {
         "trader.application.product_control_read",
         "trader.application.product_control_store",
@@ -2224,7 +2222,6 @@ def test_package_imports_exactly_the_declared_application_modules():
         "trader.application.sidecar_child_chain_proof",
         "trader.application.sidecar_child_input_content",
         "trader.application.sidecar_child_input_content_root",
-        "trader.application.sidecar_child_input_staging",
         "trader.application.sidecar_parent_sequence4_proof",
         "trader.application.sidecar_unified_structural_proof",
         "trader.persistence.sidecar_spawn_attempt_request",

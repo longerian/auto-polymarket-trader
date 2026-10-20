@@ -44,20 +44,15 @@ import inspect
 import json
 import os
 import stat
+import subprocess
+import sys
 import traceback
 from pathlib import Path
 
 import pytest
 
-from trader.application import (
-    SIDECAR_CHILD_INPUT_PUBLICATION_ID_PREFIX,
-    SIDECAR_CHILD_INPUT_PUBLICATION_IDENTITY_SCHEMA,
-    SIDECAR_CHILD_INPUT_PUBLICATION_INTENT_SCHEMA,
-    SidecarChildInputStagingDisposition,
-    derive_sidecar_child_input_content,
+from trader.application.sidecar_child_binding_evidence import (
     encode_sidecar_child_binding_source_payload,
-    initialize_sidecar_child_input_content_root,
-    stage_sidecar_child_input_content,
 )
 from trader.application.sidecar_child_input_content import (
     _NOT_GENUINE_COMPLETION_TEXT as _APP_GENUINE_TEXT,
@@ -67,16 +62,24 @@ from trader.application.sidecar_child_input_content import (
 )
 from trader.application.sidecar_child_input_content import (
     SidecarChildInputContentRejection,
+    derive_sidecar_child_input_content,
 )
-from trader.persistence import (
-    SidecarChildInputContentRootStoreRejection,
-    SidecarChildInputStagingStoreRejection,
+from trader.application.sidecar_child_input_content_root import (
+    initialize_sidecar_child_input_content_root,
+)
+from trader.application.sidecar_child_input_staging import (
+    SIDECAR_CHILD_INPUT_PUBLICATION_ID_PREFIX,
+    SIDECAR_CHILD_INPUT_PUBLICATION_IDENTITY_SCHEMA,
+    SIDECAR_CHILD_INPUT_PUBLICATION_INTENT_SCHEMA,
+    SidecarChildInputStagingDisposition,
+    stage_sidecar_child_input_content,
 )
 from trader.persistence.sidecar_child_input_content_root_store import (
     _ROOT_CONFLICT_TEXT,
     _ROOT_INITIALIZATION_INCOMPLETE_TEXT,
     _ROOT_NOT_INITIALIZED_TEXT,
     _ROOT_REFUSED_TEXT,
+    SidecarChildInputContentRootStoreRejection,
 )
 from trader.persistence.sidecar_child_input_staging_store import (
     _DURABILITY_UNSUPPORTED_TEXT,
@@ -84,9 +87,11 @@ from trader.persistence.sidecar_child_input_staging_store import (
     _MAX_INTENT_RECORD_BYTES,
     _MAX_PAYLOAD_BYTES,
     _PUBLICATION_ID_PREFIX,
+    _SHARD_NAME_CAP,
     _STAGING_ARGUMENT_TEXT,
     _STAGING_CONFLICT_TEXT,
     _UNOWNED_TEMP_TEXT,
+    SidecarChildInputStagingStoreRejection,
     _decode_intent,
     _derive_publication_id,
     _encode_intent,
@@ -390,8 +395,9 @@ def test_the_public_surface_is_exactly_one_entry_and_one_disposition():
 
 
 def test_no_committed_surface_exists_anywhere():
+    import trader.application as application_package
     import trader.application.sidecar_child_input_staging as app_module
-    import trader.persistence as package
+    import trader.persistence as persistence_package
     import trader.persistence.sidecar_child_input_staging_store as seam
 
     for module in (app_module, seam):
@@ -400,12 +406,83 @@ def test_no_committed_surface_exists_anywhere():
     assert "COMMITTED" not in {
         member.name for member in SidecarChildInputStagingDisposition
     }
-    assert "SidecarChildInputStagingStoreRejection" in package.__all__
-    # The low-level seam handoff is deliberately not a package export.
-    assert "_stage_private_sidecar_child_input_content" not in package.__all__
+    # Neither staging module is a package aggregate export: the public
+    # API lives only on its dedicated module paths, so no unrelated
+    # import of either package can load a staging surface.
+    for aggregator in (application_package, persistence_package):
+        assert "stage_sidecar_child_input_content" not in aggregator.__all__
+        assert "SidecarChildInputStagingDisposition" not in aggregator.__all__
+        assert "SidecarChildInputStagingStoreRejection" not in (
+            aggregator.__all__
+        )
+        assert "_stage_private_sidecar_child_input_content" not in (
+            aggregator.__all__
+        )
+
+
+def test_importing_product_control_modules_loads_no_staging_surface():
+    """The R1 import-boundary regression, proven in a fresh process.
+
+    Importing the Product Control application module or any
+    persistence module executes its package aggregator; neither may
+    transitively load either staging module.
+    """
+
+    probe = (
+        "import json, sys\n"
+        "import trader.application.product_control_read\n"
+        "import trader.persistence.sidecar_child_binding_read\n"
+        "watched = [\n"
+        "    'trader.application.sidecar_child_input_staging',\n"
+        "    'trader.persistence.sidecar_child_input_staging_store',\n"
+        "]\n"
+        "print(json.dumps([name for name in watched if name in sys.modules]))\n"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", probe],
+        capture_output=True,
+        text=True,
+        cwd=Path(__file__).resolve().parents[1],
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == []
 
 
 # --  2. the deterministic publication identity --------------------------
+
+
+def test_publication_identity_matches_an_independent_fixed_vector():
+    """The identity is the frozen tuple-array grammar, pinned by a
+    vector computed here without ever calling the derivation.
+
+    The expected value is the literal SHA-256 of the canonical JSON
+    array ``["v3.sidecar-child-input-publication-identity.v1",
+    <source sha-256>, 3, <child sha-256>]`` — compact separators and
+    non-escaped Unicode — computed independently of the seam.
+    """
+
+    source_sha256 = "cd" * 32
+    child_sha256 = "ef" * 32
+    identity_tuple = json.dumps(
+        [
+            SIDECAR_CHILD_INPUT_PUBLICATION_IDENTITY_SCHEMA,
+            source_sha256,
+            3,
+            child_sha256,
+        ],
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    assert identity_tuple == (
+        '["v3.sidecar-child-input-publication-identity.v1",'
+        f'"{source_sha256}",3,"{child_sha256}"]'
+    )
+    expected = "v3cip_" + hashlib.sha256(identity_tuple.encode("utf-8")).hexdigest()
+    assert expected == (
+        "v3cip_356cdbf7ec9125263b590b63097a487efc656fba22bb6297842514d58e45eb1e"
+    )
+    assert _derive_publication_id(source_sha256, 3, child_sha256) == expected
 
 
 def test_publication_identity_is_deterministic_and_source_bound(tmp_path):
@@ -423,20 +500,24 @@ def test_publication_identity_is_deterministic_and_source_bound(tmp_path):
             assert _publication_id(original, 2) != first
             assert _publication_id(original, 3) != first
             assert _publication_id(reconciled, 1) != first
-            # The identity is SHA-256 over the canonical JSON of the
-            # frozen tuple — independently recomputed here, never a
-            # delimiter concatenation.
+            # The identity is SHA-256 over the canonical JSON array of
+            # the frozen ordered tuple — independently recomputed
+            # here, never a keyed object or delimiter concatenation.
             content = _derived(original, 1)
             source = encode_sidecar_child_binding_source_payload(original)
-            tuple_bytes = _canonical_bytes(
-                {
-                    "$schema": SIDECAR_CHILD_INPUT_PUBLICATION_IDENTITY_SCHEMA,
-                    "child_input_sha256": content.sha256,
-                    "source_payload_sha256": source.sha256,
-                    "unit_ordinal": 1,
-                }
+            tuple_text = json.dumps(
+                [
+                    SIDECAR_CHILD_INPUT_PUBLICATION_IDENTITY_SCHEMA,
+                    source.sha256,
+                    1,
+                    content.sha256,
+                ],
+                separators=(",", ":"),
+                ensure_ascii=False,
             )
-            assert first == "v3cip_" + hashlib.sha256(tuple_bytes).hexdigest()
+            assert first == "v3cip_" + hashlib.sha256(
+                tuple_text.encode("utf-8")
+            ).hexdigest()
 
 
 def test_publication_identity_derivation_fences_its_arguments():
@@ -1239,6 +1320,133 @@ def test_foreign_extra_link_on_intent_conflicts(tmp_path):
             _STAGING_CONFLICT_TEXT,
         )
         assert _tree_snapshot(root) == before
+
+
+@posix_only
+def test_sibling_publications_in_a_shared_shard_are_never_inspected(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "sibling.db") as scene:
+        completion = _committed(scene)
+        content = _derived(completion, 1)
+        root = _init_root(tmp_path)
+        shard = _plant_shard(root, content.sha256)
+        sibling = content.sha256[:2] + "0" * 62
+        assert sibling != content.sha256
+        # Grammar-valid protocol leaves of a sibling digest sharing
+        # the two-hex shard are tolerated co-tenants.
+        planted = (
+            _plant_file(shard / f"{sibling}.json", b"sibling-content"),
+            _plant_file(
+                shard / f".{sibling}.publication-intent.v1.json", b"{}"
+            ),
+            _plant_file(
+                shard / f".{sibling}.{'aa' * 16}.payload.tmp", b"partial"
+            ),
+        )
+        assert stage_sidecar_child_input_content(
+            root, completion, 1
+        ) is SidecarChildInputStagingDisposition.OWNED_NOT_PUBLISHED
+        # Never opened, read as authority, unlinked, or claimed: the
+        # sibling bytes are byte-identical and this digest owns only
+        # its own leaves.
+        assert planted[0].read_bytes() == b"sibling-content"
+        assert planted[1].read_bytes() == b"{}"
+        assert planted[2].read_bytes() == b"partial"
+        assert not _target(root, content.sha256).exists()
+        assert not _commit_path(root, content.sha256).exists()
+
+
+@posix_only
+def test_each_invocation_makes_exactly_one_bounded_shard_observation(
+    tmp_path, monkeypatch
+):
+    """The R1 bounded-inspection regression.
+
+    Exactly one capped name-only observation of the pinned shard
+    happens per invocation — the single grammar classification — and
+    the recovery continuation rechecks by exact deterministic name
+    only; the unbounded whole-directory listing is never applied to
+    the shard.
+    """
+
+    import trader.persistence.sidecar_child_input_staging_store as seam
+
+    with c4b1._attempt_scene(tmp_path, "one-listing.db") as scene:
+        completion = _committed(scene)
+        root = _init_root(tmp_path)
+        excluded = {
+            os.stat(root).st_ino,
+            os.stat(root / "child-inputs").st_ino,
+        }
+        real_bounded = seam._bounded_shard_names
+        real_listed = seam._listed_entries
+        observations = [0]
+        unbounded_shard_listings = [0]
+
+        def _counting_bounded(fd):
+            observations[0] += 1
+            return real_bounded(fd)
+
+        def _guarded_listed(fd):
+            entries = real_listed(fd)
+            if entries is not None:
+                try:
+                    info = os.fstat(fd)
+                except OSError:
+                    info = None
+                if (
+                    info is not None
+                    and stat.S_ISDIR(info.st_mode)
+                    and info.st_ino not in excluded
+                ):
+                    unbounded_shard_listings[0] += 1
+            return entries
+
+        with monkeypatch.context() as patched:
+            patched.setattr(seam, "_bounded_shard_names", _counting_bounded)
+            patched.setattr(seam, "_listed_entries", _guarded_listed)
+            assert stage_sidecar_child_input_content(
+                root, completion, 1
+            ) is SidecarChildInputStagingDisposition.OWNED_NOT_PUBLISHED
+            assert observations[0] == 1
+            assert unbounded_shard_listings[0] == 0
+            assert stage_sidecar_child_input_content(
+                root, completion, 1
+            ) is SidecarChildInputStagingDisposition.OWNED_NOT_PUBLISHED
+            assert observations[0] == 2
+            assert unbounded_shard_listings[0] == 0
+
+
+@posix_only
+def test_shard_observation_overflows_fail_closed_at_the_cap(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "cap.db") as scene:
+        completion = _committed(scene)
+        content = _derived(completion, 1)
+        root = _init_root(tmp_path)
+        shard = _plant_shard(root, content.sha256)
+        prefix = content.sha256[:2]
+        # Exactly the cap of grammar-valid sibling co-tenant names:
+        # the one bounded observation is at the ceiling and staging
+        # proceeds.
+        for index in range(_SHARD_NAME_CAP):
+            sibling = prefix + f"{index:062x}"
+            assert sibling != content.sha256
+            (shard / f"{sibling}.json").write_bytes(b"co-tenant")
+        assert stage_sidecar_child_input_content(
+            root, completion, 1
+        ) is SidecarChildInputStagingDisposition.OWNED_NOT_PUBLISHED
+        # One entry beyond the cap — the staged pair now occupies the
+        # shard too — overflows the next observation: the fixed
+        # conflict fires before any mutation, the tree is
+        # byte-identical, and this digest still owns exactly what it
+        # owned before.
+        before = _tree_snapshot(root)
+        _assert_staging_rejects(
+            lambda: stage_sidecar_child_input_content(root, completion, 1),
+            _STAGING_CONFLICT_TEXT,
+        )
+        assert _tree_snapshot(root) == before
+        assert not _target(root, content.sha256).exists()
+        assert not _commit_path(root, content.sha256).exists()
 
 
 # --  9. injected failures at every durability boundary -------------------
