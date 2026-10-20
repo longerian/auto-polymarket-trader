@@ -5953,7 +5953,10 @@
     "error_count": 0,
     "case_hash": "sha256:56f2c099854ebb51",
     "template_version": "1",
-    "completed_at": "2026-10-19T15:16:51.237692+00:00"
+    "completed_at": "2026-10-19T15:16:51.237692+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-20T00:35:25.407328+00:00",
+    "adjudication_note": "judge分歧案：单源伤停证据已如实披露、结论温和且与证据自洽，赛果验证方向命中（水晶宫4-0主胜）；按评研究质量口径裁 CLEAR;Discord #evolve 2026-10-20 08:35 用户裁定"
   },
   "edge-sized-v2:20260916T000325Z:4223178_v1": {
     "completed": true,
