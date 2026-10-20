@@ -1518,6 +1518,38 @@ def test_namespace_lock_contention_refuses_before_mutation(tmp_path):
 
 
 @posix_only
+def test_failed_lock_primitive_rejects_durably_before_mutation(
+    tmp_path, monkeypatch
+):
+    """The R4 lock-primitive failure regression.
+
+    A failing ``flock`` — anything other than contention — is the
+    fixed durability refusal before any mutation: the initialized
+    root is byte-identical and not even the shard exists.
+    """
+
+    import trader.persistence.sidecar_child_input_staging_store as seam
+
+    with c4b1._attempt_scene(tmp_path, "lock-fail.db") as scene:
+        completion = _committed(scene)
+        content = _derived(completion, 1)
+        root = _init_root(tmp_path)
+
+        def _failing_flock(fd, operation):
+            raise OSError("lock-service-down")
+
+        with monkeypatch.context() as patched:
+            patched.setattr(seam._fcntl, "flock", _failing_flock)
+            before = _tree_snapshot(root)
+            _assert_staging_rejects(
+                lambda: stage_sidecar_child_input_content(root, completion, 1),
+                _DURABILITY_UNSUPPORTED_TEXT,
+            )
+        assert _tree_snapshot(root) == before
+        assert not _shard(root, content.sha256).exists()
+
+
+@posix_only
 def test_shard_observation_overflows_fail_closed_at_the_cap(tmp_path):
     with c4b1._attempt_scene(tmp_path, "cap-overflow.db") as scene:
         completion = _committed(scene)

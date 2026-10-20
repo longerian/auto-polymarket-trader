@@ -140,3 +140,18 @@ staging, asserts the fixed contention conflict with a byte-identical
 root and no shard created, then proves staging proceeds once the
 holder closes its descriptor; the headroom and one-observation
 regressions are unchanged and still pass.
+
+### R4 addendum — durability text and lock-primitive failure (Codex R4)
+
+Codex's exact-head review required two small corrections. First, the
+fixed durability text now enumerates the exclusive advisory lock the
+protocol requires — a failed or missing lock primitive returns that
+one category — with the fixed value-free behavior unchanged and every
+assertion still binding to the single constant. Second, a regression
+monkeypatches ``flock`` to raise ``OSError`` and proves staging
+returns the fixed durability rejection before any mutation: the
+initialized root stays byte-identical and no shard is created; the
+contention regression is unchanged. Both new modules' dependency
+claims now say the seam performs no *subprocess* access — the
+advisory namespace lock is an in-process kernel call and never
+launches or signals another process.

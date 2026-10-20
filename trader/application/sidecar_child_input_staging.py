@@ -61,9 +61,11 @@ nonce, digest, payload, or hostile value is ever rendered.
 This module imports only the standard library, the unchanged d4b1
 content deriver, the pure d3b source-payload encoder, the public
 pure c4c2 committed result type, and the one private staging
-filesystem seam; it performs no database, network, process,
-environment, or clock access, and it must not be imported by any
-scheduler, runtime, Product Control, CLI, UI, V2, or trading module.
+filesystem seam; it performs no database, network, subprocess,
+environment, or clock access — the persistence layer's advisory
+namespace lock is an in-process kernel call and never launches a
+process — and it must not be imported by any scheduler, runtime,
+Product Control, CLI, UI, V2, or trading module.
 """
 
 from __future__ import annotations

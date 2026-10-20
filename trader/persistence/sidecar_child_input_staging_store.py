@@ -129,8 +129,9 @@ This module imports only the standard library, the persistence error
 contract, and module-private helpers of the frozen d4b2b1 private
 root-store seam; it imports no application module, no scheduler, no
 Agent, no Product Control, no CLI, no V2, and no trading surface, and
-it performs no database, network, process, environment, or clock
-access of any kind.
+it performs no database, network, subprocess, environment, or clock
+access of any kind — the advisory namespace lock is an in-process
+kernel call and never launches or signals another process.
 """
 
 from __future__ import annotations
@@ -274,9 +275,9 @@ _STAGING_ARGUMENT_TEXT = (
 _DURABILITY_UNSUPPORTED_TEXT = (
     "the child input staging protocol requires a platform and "
     "filesystem providing exclusive no-follow creation, atomic "
-    "same-directory no-replace hard links, stable file identity, and "
-    "file and directory fsync; this platform or filesystem does not, "
-    "so the operation fails closed"
+    "same-directory no-replace hard links, stable file identity, "
+    "exclusive advisory locking, and file and directory fsync; this "
+    "platform or filesystem does not, so the operation fails closed"
 )
 
 _STAGING_CONFLICT_TEXT = (
