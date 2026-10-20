@@ -2195,7 +2195,12 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # child-input content root initializer/verifier composition
         # whose two public operations delegate the POSIX private-root
         # mechanics to the one new private root-store seam (no SQLite
-        # surface and never a content write);
+        # surface and never a content write), and V3-04V3d4b2b2a
+        # added the source-bound child-input owned staging
+        # composition whose one public operation delegates the POSIX
+        # staging mechanics to the one new private staging seam (no
+        # SQLite surface and never a canonical content or commit
+        # write);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2222,6 +2227,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_chain_proof.py",
             "sidecar_child_input_content.py",
             "sidecar_child_input_content_root.py",
+            "sidecar_child_input_staging.py",
             "sidecar_parent_sequence4_proof.py",
             "sidecar_unified_structural_proof.py",
         ):

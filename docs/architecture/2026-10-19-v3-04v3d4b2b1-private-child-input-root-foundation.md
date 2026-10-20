@@ -265,6 +265,51 @@ Inspect only the exact digest-derived content, intent and commit leaves and the
 nonce named in a strictly validated intent. The exact source is freshly
 rederived from a genuine c4c2 result on every call.
 
+### Codex clarification — bounded shard-name classification (2026-10-20)
+
+The exact-leaf rule above limits which files may be opened, read, adopted,
+unlinked, or treated as protocol authority. It does not prohibit observing
+directory-entry names in the one pinned digest-derived shard: that bounded
+name observation is required to make the crash table's `UNOWNED_TEMP` and
+unknown/foreign-leaf classifications possible when a temporary's nonce is
+unknown. This clarification resolves the wording for the d4b2b2a staging
+boundary and does not grant authority from a filename.
+
+Each invocation may make exactly one single-level, name-only observation of
+its pinned shard, capped at 4096 entries; if more entries exist or the bounded
+observation fails, return the fixed conflict/unknown result without mutation.
+Classify each observed name against the fixed protocol grammar. Grammar-valid
+entries for other full digests sharing the two-hex shard are co-tenants and
+are ignored for this invocation. An orphan temporary for this invocation is
+classified as `UNOWNED_TEMP`, preserved, and never opened. Any unrecognized
+name is a fixed conflict and is preserved. The only leaf access allowed is
+the current digest's exact target, intent, and commit names, plus temporary
+names from a strictly validated matching intent. After a transition, prove
+the required final state through those exact names and their file identities;
+do not enumerate the shard a second time. The entry cap makes name
+classification bounded; reaching the cap fails closed. Before a fresh staging
+transition, require at least three free entry slots under this cap for the
+payload temp, record temp, and intent leaf that can coexist at a crash boundary.
+If that headroom is unavailable, refuse before mutation so this writer cannot
+create a state that its next bounded recovery cannot inspect.
+To keep that capacity decision valid across concurrent calls, acquire an
+exclusive nonblocking advisory lock on the pinned fixed `sha256` namespace
+directory before shard creation, observation, or protocol mutation, and hold
+it through final descriptor revalidation. Contention is a fixed conflict with
+no mutation; unavailable or failed locking is the fixed durability refusal.
+The kernel lock adds no protocol leaf and is released when the pinned
+descriptor closes, including process termination.
+
+For clarity, `UNOWNED_TEMP` is the result when this digest has one or more
+temporary names but no exact intent leaf governing this publication. If an
+exact, canonical, durable intent is present and validates against the fresh
+source and its nonce-bound staged payload, temporary names for other nonces
+are preserved and ignored; recovery opens or unlinks only the names bound by
+that validated intent. Such extra names never establish ownership and never
+change the disposition of the independently validated intent state. A
+malformed/foreign intent or any mismatch at the intent-bound names remains a
+fixed conflict.
+
 Root initialization is a prerequisite and has its own conservative boundary:
 
 | Crash/error position | Durable state that may be observed | Classification and allowed next action |
