@@ -155,3 +155,18 @@ contention regression is unchanged. Both new modules' dependency
 claims now say the seam performs no *subprocess* access — the
 advisory namespace lock is an in-process kernel call and never
 launches or signals another process.
+
+## Codex final review — PASS (2026-10-20)
+
+Codex independently reviewed the implementation through `408c5e2` and
+the governing ADR/plan clarification at `25db6db`. Findings R1–R4 were
+resolved in the implementation and regression tests above. The exact
+reviewed tree passed the focused WSL suite (601 passed, 4 skipped), the
+focused Windows suite (159 passed, 33 skipped), Ruff, compileall, diff
+checks, and the complete V3 WSL suite (5635 passed, 13 skipped). The
+implementation remains limited to source-bound durable owned staging;
+it cannot create content/commit leaves or return `COMMITTED`.
+
+This records Codex's local implementation review PASS. The PR-head
+`focused-tests`, `v3-characterization`, and `full-suite` checks remain
+required and must be green before merge.
