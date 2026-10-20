@@ -81,14 +81,43 @@ must never be translated to `COMMITTED`. The public application module and
 package exports must not expose a persistence-level writer or any result
 constructible by a caller that could be confused for committed content.
 
-Recovery is one bounded inspection of only the deterministic target, exact
-intent and commit names, plus the nonce named by a strictly validated matching
-intent. This phase may perform at most the next safe staging/intent transition.
-An orphan temp without a valid durable matching intent is `UNOWNED_TEMP` and
-is preserved. A pre-existing target, commit, foreign intent, unknown leaf,
-bad identity, hard link, symlink, malformed record, unexpected schema, or
-directory drift is a fixed value-free conflict; no file is adopted or
-cleaned. Intent-link-before-directory-fsync ambiguity may be resolved only
+Recovery makes exactly one bounded, single-level, name-only observation of
+the pinned digest-derived shard, capped at 4096 entries; overflow or an
+observation error is a fixed conflict with no mutation. It classifies names
+against the fixed protocol grammar so it can preserve and report an orphan
+temp as `UNOWNED_TEMP` and refuse an unknown leaf. Grammar-valid entries for
+other full digests sharing the shard are co-tenants and are ignored. The
+observation grants no authority from names: open/read/unlink only this
+publication's exact deterministic target, intent, or commit names and
+temporary names named by a strictly validated matching intent. After the one
+observation and at most the next safe staging/intent transition, final
+revalidation uses only those exact names and their file identities; do not
+enumerate the shard a second time. Before a fresh staging transition, require
+three free entry slots under the cap for the payload temp, record temp, and
+intent leaf that can coexist at a crash boundary; if that headroom is
+unavailable, refuse before mutation. This prevents staging from creating a
+state its next bounded recovery cannot inspect. Acquire an exclusive
+nonblocking advisory lock on the pinned fixed `sha256` namespace directory
+before shard creation, observation, or protocol mutation, and hold it through
+final descriptor revalidation so concurrent calls cannot both spend the same
+headroom. Lock contention is a fixed conflict before mutation; an unavailable
+or failed locking primitive is the fixed durability refusal. The kernel lock
+adds no protocol leaf and is released when the pinned descriptor closes,
+including process termination. These rules are the Codex
+clarification recorded in the 2026-10-20 amendment to the d4b2b1 ADR.
+
+`UNOWNED_TEMP` applies when one or more temporary names for this digest are
+present without an exact intent leaf governing the publication. If an exact,
+canonical, durable intent validates against the fresh source and its
+nonce-bound staged payload, temporary names for other nonces are preserved
+and ignored; recovery opens or unlinks only names bound by that validated
+intent. Those extra names never establish ownership or change the disposition
+of the independently validated intent. A malformed/foreign intent or any
+mismatch at the intent-bound names is a fixed conflict. A pre-existing target,
+commit, foreign intent,
+unknown leaf, bad identity, hard link, symlink, malformed record, unexpected
+schema, or directory drift is a fixed value-free conflict; no file is adopted
+or cleaned. Intent-link-before-directory-fsync ambiguity may be resolved only
 when the exact canonical intent, staged inode, freshly derived source fields,
 and nonce relation all validate; then re-fsync and re-check before continuing.
 
@@ -121,7 +150,9 @@ Tests must use genuine multi-unit original and reconciled c4c2 completion
 fixtures and exact d3b bytes. Cover exact source and ordinal binding, invalid
 and forged/copy/replaced source inputs, deterministic identity, nonce
 uniqueness/grammar, strict intent codec/key/type/canonical-byte checks, root
-and shard revalidation, exclusive private staging, regular-file/no-follow/
+and shard revalidation, the 4096-entry bound, overflow refusal, fresh-stage
+headroom refusal without mutation, concurrent-call serialization and lock
+contention refusal, exclusive private staging, regular-file/no-follow/
 identity checks, single-link requirements, no-replace collisions, no adoption
 of exact pre-seeded target/temp/intent, and every crash boundary through
 durable intent. Inject short writes, file and directory fsync failures,
