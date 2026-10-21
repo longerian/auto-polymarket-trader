@@ -307,7 +307,10 @@ def claim_sidecar_child_job(
         _reject(_POLICY_MISMATCH_TEXT)
     # The explicit V3-02 claim inputs become one claim transition
     # inside; a command the unchanged contract refuses never reaches
-    # the verifier or the store.
+    # the verifier or the store, and the typed failure is raised in
+    # normal flow so no value-bearing construction rejection survives
+    # as a hidden cause or context.
+    transition = None
     try:
         transition = JobTransition(
             kind=JobTransitionKind.CLAIM,
@@ -319,6 +322,8 @@ def claim_sidecar_child_job(
             lease_until=command.lease_until,
         )
     except Exception:
+        transition = None
+    if transition is None:
         _reject(_MALFORMED_COMMAND_TEXT)
     specs = project_sidecar_child_job_specs(completion)
     source = encode_sidecar_child_binding_source_payload(completion)
@@ -373,17 +378,25 @@ def claim_sidecar_child_job(
 
 
 def _receipt(outcome: SidecarChildClaimStoreOutcome) -> SidecarChildClaimReceipt:
-    """Assemble the one redacted receipt of a proven outcome."""
+    """Assemble the one redacted receipt of a proven outcome.
+
+    The typed failure is raised only after the handler has finished,
+    so neither ``__cause__`` nor ``__context__`` can carry a
+    value-bearing construction rejection.
+    """
 
     try:
-        return SidecarChildClaimReceipt(
+        receipt = SidecarChildClaimReceipt(
             disposition=outcome.disposition,
             occurrence_id=outcome.occurrence_id,
             child_job_id=outcome.child_job_id,
             result=outcome.result,
         )
     except ValueError:
+        receipt = None
+    if receipt is None:
         _reject(_RECEIPT_INVALID_TEXT)
+    return receipt
 
 
 def _reject(message: str) -> NoReturn:

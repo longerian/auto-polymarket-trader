@@ -359,26 +359,23 @@ class SidecarChildClaimRepository:
         the one fixed outcome-unknown failure. No retry, repair,
         sibling fallback, or lease derivation ever follows.
         """
-        if type(batch) is not SidecarChildRegistrationBatch:
-            raise TypeError(_TYPE_ERROR_TEXT)
-        try:
-            SidecarChildRegistrationBatch.__post_init__(batch)
-        except Exception:
-            raise TypeError(_TYPE_ERROR_TEXT) from None
         if (
-            type(child_job_id) is not str
+            type(batch) is not SidecarChildRegistrationBatch
+            or not _proves_own_shape(
+                lambda: SidecarChildRegistrationBatch.__post_init__(batch)
+            )
+            or type(child_job_id) is not str
             or not child_job_id.strip()
             or len(child_job_id) > 256
-        ):
-            raise TypeError(_TYPE_ERROR_TEXT)
-        if (
-            type(command) is not JobTransition
+            or type(command) is not JobTransition
             or command.kind is not JobTransitionKind.CLAIM
+            or not _proves_own_shape(
+                lambda: JobTransition.__post_init__(command)
+            )
         ):
-            raise TypeError(_TYPE_ERROR_TEXT)
-        try:
-            JobTransition.__post_init__(command)
-        except Exception:
+            # The fence's one typed failure is raised in normal flow —
+            # no value-bearing shape rejection survives as a hidden
+            # cause or context.
             raise TypeError(_TYPE_ERROR_TEXT) from None
         outcome: object = _CLAIM_FAILED
         failure: BaseException | None = None
@@ -387,7 +384,7 @@ class SidecarChildClaimRepository:
             self._conn.execute("BEGIN IMMEDIATE")
             begun = True
             result = self._claim_locked(batch, child_job_id, command)
-            self._conn.execute("COMMIT")
+            self._commit()
             outcome = result
         except sqlite3.IntegrityError:
             # Under the write lock and the just-proven chain, an
@@ -704,16 +701,16 @@ class SidecarChildClaimRepository:
         the kernel's own, evaluated from the explicit command time;
         nothing is derived, clipped, or clock-read here. Every typed
         kernel rejection is normalized to the one fixed value-free
-        claim rejection with suppressed chaining before it can escape
-        this transaction.
+        claim rejection, raised only after the handler has finished so
+        neither ``__cause__`` nor ``__context__`` can carry the
+        kernel's rejection.
         """
 
         try:
             return apply_job_transition(current, command)
         except JobTransitionRejection:
-            raise SidecarChildClaimStoreRejection(
-                _KERNEL_REJECTION_TEXT
-            ) from None
+            pass
+        raise SidecarChildClaimStoreRejection(_KERNEL_REJECTION_TEXT) from None
 
     def _outcome(
         self,
@@ -722,17 +719,25 @@ class SidecarChildClaimRepository:
         unit: SidecarChildRegistrationUnit,
         result: JobTransitionResult,
     ) -> SidecarChildClaimStoreOutcome:
-        """Assemble the one immutable claim outcome."""
+        """Assemble the one immutable claim outcome.
+
+        The typed failure is raised only after the handler has
+        finished, so neither ``__cause__`` nor ``__context__`` can
+        carry a value-bearing construction rejection.
+        """
 
         try:
-            return SidecarChildClaimStoreOutcome(
+            outcome = SidecarChildClaimStoreOutcome(
                 disposition=disposition,
                 occurrence_id=batch.occurrence_id,
                 child_job_id=unit.child_job.identity.job_id,
                 result=result,
             )
         except ValueError:
+            outcome = None
+        if outcome is None:
             raise SidecarChildClaimStoreConflict(_BATCH_CONFLICT_TEXT) from None
+        return outcome
 
     # -- the verbatim V3-02 event/projection persistence -------------------
 
@@ -842,6 +847,18 @@ class SidecarChildClaimRepository:
 
     # -- the transaction boundary helpers -----------------------------------
 
+    def _commit(self) -> None:
+        """The one transaction commit seam.
+
+        Narrow and private like the registration writer's: the sole
+        ``COMMIT`` of the claim transaction routes through here so the
+        commit boundary itself is one named step of this repository,
+        with the rollback/unknown guarantees living unchanged in the
+        handlers around it.
+        """
+
+        self._conn.execute("COMMIT")
+
     def _rollback_proven(self, begun: bool) -> bool:
         """Attempt one rollback; ``True`` only when non-commit is proven.
 
@@ -875,6 +892,22 @@ class SidecarChildClaimRepository:
 
 
 # -- fixed helpers -----------------------------------------------------------
+
+
+def _proves_own_shape(step) -> bool:
+    """Whether one frozen value's own shape revalidation passes.
+
+    The thunk re-runs a frozen value's ``__post_init__`` shape proof;
+    the boolean keeps the caller's typed failure in normal flow so no
+    value-bearing shape rejection can survive as a hidden cause or
+    context.
+    """
+
+    try:
+        step()
+    except Exception:
+        return False
+    return True
 
 
 def _strictly(step, text: str = _SCENE_CORRUPT_TEXT):
