@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260915T000150Z-m013-t2-11daa1496fc5",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:bc2b3155a96dabe0377801b58d0a1c03ce7e1d8a0b01b24ef6225a7ef596fa88",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "六条证据中五条为伤停/近况事实类信息，来源均为西班牙本地主流（FútbolFantasy、AS 瓦伦西亚跟队、Mundo Deportivo）或可交叉核验的数据型预览（Yahoo/Playmakerstats），且相互一致（Sotelo、Etta Eyong、Vivian 等伤停在多源间闭环）。关键的 T-2 晚期信号（Iñaki Williams 恢复，RotoWire，赛前一晚）直接解决了此前最大出场疑点，时间线完整。研究结论 away 优先与此证据集自洽：Athletic 缺阵者非核心结构损失，Levante 防线/中场厚度受损更重，且有排名、近况、上次交锋 4-2 等可核验事实支撑。evidence-5（Sports Mole 预测）仅作 contrary 校验，未被单独倚重，处理得当。缺陷：home/draw 市场价几乎并列（0.28 vs 0.27），第二/第三排序证据支撑薄弱，且正确地以 medium 置信度并在 limitations 中披露；首发未官宣的不确定性也已声明。contrary_case 与 summary 对主场反弹风险的表述诚实、未回避。综合判断证据质量高、来源可靠、推理与证据匹配且不确定性披露充分，主排序（away 第一）成立无疑，次级排序的弱点已被置信度校准覆盖，故判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:1bfddcbd-99e1-4be5-9a73-2a17beb98da2",
+    "run_id": "1bfddcbd-99e1-4be5-9a73-2a17beb98da2",
+    "model": "glm-5.2"
+  }
+}

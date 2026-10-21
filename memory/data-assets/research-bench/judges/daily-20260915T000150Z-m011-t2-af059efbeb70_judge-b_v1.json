@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260915T000150Z-m011-t2-af059efbeb70",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:4a219733d070a686f1d5035717e585da1d26e5bc988e46bd2a0c7cfb26d531cc",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The assessment demonstrates sound evidence practice and balanced reasoning. Strengths: (1) All five evidence items are specific, falsifiable claims (injury lists, league tables, historical H2H, lineup projections) from established outlets (Sports Mole, WhoScored, Yahoo/Playmakerstats, Football Whispers), each with named cross-corroboration rather than single-source reliance. (2) Source dates (9/15–9/16) are proximate to the cutoff and to the T-2 decision point. (3) The reasoning appropriately caps confidence at medium: it acknowledges the home side's poor domestic form, AZ's unbeaten start, unquantifiable occasion factors, and unconfirmed lineup doubts — a genuine contrary case is articulated rather than suppressed, and the disconfirming domestic-form signal (evidence-4) was explicitly preserved per the missing-signals register rule. (4) The ranking home > draw > away aligned with market (0.64/0.21/0.13) is a defensible synthesis of the stated evidence, not an echo of unstated outcome knowledge. Weaknesses (not veto-grade): evidence-1's opening phrase 'AZ arrive off form' contradicts its own parenthetical (6W-1D unbeaten, 2nd place) — the supporting detail (1-1 vs Willem II, 11 defeats at English grounds) is internally consistent but the wording is sloppy; the 11-defeats historical stat spans decades and has modest predictive value for a first-ever competitive meeting; and the H2H/'English grounds' framing is mildly confirmatory toward the home pick. These flaws are minor relative to the overall quality, specificity, and balance of the packet, so the case is cleared at moderate-high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:02cca198-34d9-425a-a09d-3497d3d36ff7",
+    "run_id": "02cca198-34d9-425a-a09d-3497d3d36ff7",
+    "model": "glm-5.2"
+  }
+}

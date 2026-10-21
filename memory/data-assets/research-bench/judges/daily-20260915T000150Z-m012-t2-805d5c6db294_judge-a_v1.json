@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260915T000150Z-m012-t2-805d5c6db294",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:d83d4c22dd849a2fbfd3a77968f4f7007f33746cace488f4b1ac1d0cffde3ea1",
+  "label": "CLEAR",
+  "confidence": 0.86,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is well-sourced and internally consistent. Team news and probable lineups are corroborated across three independent outlets of recognized standing in Spanish sports media (Marca, AS, Sports Illustrated en español): Barcelona's only absences are known long-term injuries (De Jong, Bardghji), while Flick's rotation still fields a clearly superior eleven (Lamine Yamal, Raphinha, Pedri, Olmo). Racing-specific evidence is also cross-confirmed: newly promoted side with modest form (1W-1D-2L) and multiple midfield absences (Andrés Martín injured, André Almeida suspended, Eriksoon doubtful). The reasoning is adequate: the home > draw > away ranking with high confidence follows directly from the assembled evidence, is consistent with the stated market alignment, and the assessment honestly discloses limitations (lineups still probable at T-2, narrow-margin losses limiting form read) plus a genuine contrary case (post-Champions rotation risk). Reliance on three same-source SI items (evidence-0/2/3) is a minor concentration weakness, but the core claims are independently corroborated by Marca and AS. No red flags for fabrication, cutoff violation, or reasoning gaps. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e492d226-1f7e-4557-8183-c8541a38af1a",
+    "run_id": "e492d226-1f7e-4557-8183-c8541a38af1a",
+    "model": "glm-5.2"
+  }
+}

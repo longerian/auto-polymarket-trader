@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m011-t2-af059efbeb70",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-20T14:45:43.834636+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-20 22:45 用户裁定",
+      "note": "双判一致 CLEAR 但置信度<0.80，程序性复核；沿用先例（评研究质量非赛果）裁 CLEAR"
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m006-t2-adcb6b4195e8",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3"
+  ],
+  "rationale": "证据质量良好：伤停清单（evidence-0）由 Yahoo/bulinews 与 FotMob 独立时间线（evidence-3）交叉互证，一致性高；对手动荡基本面（换帅首秀、主力中卫伤缺、联赛 1 胜 3 负，evidence-1）为可核实的硬事实且多源同源供稿确认。推理链完整：正确识别缺口集中在轮换深度而非核心中轴，明确排除 UEL 次回合轮换场景，contrary_case 实质性地指出防线松懈与平局路径而非装饰性，confidence 取 medium 与不确定性（Maza 出战成疑、新帅首秀提振不可量化）相称，排名 home > draw > away 与证据强度一致。扣分项：evidence-2 为博彩预览类站点（自知并降权使用），Celje 侧独立 scouting 深度有限，气象为'无已知信号'而非确认。整体无market-blind违规，无过度自信，足以支撑 CLEAR。",
+  "packet_digest": "sha256:8ae25b96ef9ac05d423709b23da5492b1e1f381cc685e508b90dccc7bd1822fd",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:73e3fb98-84bc-46c3-a69d-32c405dc2e79",
+    "run_id": "73e3fb98-84bc-46c3-a69d-32c405dc2e79",
+    "model": "glm-5.2"
+  }
+}

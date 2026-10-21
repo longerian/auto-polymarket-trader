@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260915T000150Z-m010-t2-f111f8fdf4f5",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:d23fd8865bd371e7f84081df9ae0c87d518a1d126b4a47ee047e38707d1c7e3e",
+  "label": "Clear",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "rationale": "研究流程合格。证据来源可靠且可交叉验证：L'Équipe（经 OneFootball 转引）为法国一线权威媒体且 T-2 当日发布，直接覆盖 UEL 轮换必查项；Transfermarkt 缺阵名单与多方预览一致；Sports Mole 独立统计模型提供市场化校验。最关键的是反向证据处理得当：轮换消息与模型定价（42.4% vs 市场隐含 ~53%）均指向客队定价偏贵，研究者据此将置信度降至 medium 并明确倾向 no_trade/让市场定价，体现了克制与价值边际意识，而非强行看多。局限性披露诚实（预计首发非官方确认、一手报道依赖转引）。无 veto 理由，无事后信息泄露迹象（研究时间 17:36 与发布时间自洽，未引用比赛结果）。方向排序（away>home>draw）有阵容深度、休息天数、缺阵对比与历史交锋的多重支持，即便存在轮换折价也仅削弱而非颠覆排序。保留少量不确定性：轮换幅度未官方确认，且转引链条未回到一手原文，故不给满分置信度。",
+  "packet_digest_copied": "sha256:d23fd8865bd371e7f84081df9ae0c87d518a1d126b4a47ee047e38707d1c7e3e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ccc889d6-dde4-4217-aaed-2e03d5fa4a02",
+    "run_id": "ccc889d6-dde4-4217-aaed-2e03d5fa4a02",
+    "model": "glm-5.2"
+  }
+}

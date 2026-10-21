@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260915T000150Z-m012-t2-805d5c6db294",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:d83d4c22dd849a2fbfd3a77968f4f7007f33746cace488f4b1ac1d0cffde3ea1",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "研究质量总体扎实。来源可靠性良好：Marca 和 AS 均为西班牙主流体育媒体，SI 西语版为稳定体育媒体，三者就巴塞罗那伤病状况（De Jong、Bardghji 长期伤缺）与轮换预期相互印证（evidence-0/1/4 一致），无矛盾。对手侧证据（evidence-2/3）覆盖 Racing 升班马身份、近期战绩（1胜1平2负）及关键缺席（Andrés Martín 伤、Almeida 停赛），与主队优势判断直接相关，构成实质支撑。推理路径完整：给出了 home > draw > away 排序、高置信度，并如实披露了局限性（仅为 probable 阵容、T-2 时点、Racing 两场失利分差小）与反方论据（欧冠后轮换可能导致平局），且结论与市场对齐而非逆向冒险。扣分点：SI 来源占 5 条中的 3 条且同一 URL，来源多样性一般；比赛日当天官方大名单未出，probable 阵容存在不确定性但已在 limitations 中声明。综合评定为 CLEAR，无否决理由。",
+  "packet_digest_check": "sha256:d83d4c22dd849a2fbfd3a77968f4f7007f33746cace488f4b1ac1d0cffde3ea1",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f81231bf-fa89-40e8-9b2e-183fc3ce77f7",
+    "run_id": "f81231bf-fa89-40e8-9b2e-183fc3ce77f7",
+    "model": "glm-5.2"
+  }
+}

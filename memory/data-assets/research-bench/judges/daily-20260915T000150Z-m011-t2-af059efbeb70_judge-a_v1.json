@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260915T000150Z-m011-t2-af059efbeb70",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is methodologically sound and internally consistent. Source reliability is good: Sports Mole (established UK preview outlet), WhoScored (structured injury data), and Yahoo/Playmakerstats are independently cited and cross-corroborated per reliability notes. Evidence quality is high: evidence-0 establishes Sunderland's near full-strength UEL squad with specific named injuries (Diarra, Mundle) and Reinildo's availability; evidence-2 identifies AZ's late fitness doubts (Daal, Chávez) on top of confirmed outs (Kasius, Smit); evidence-3 supports lineup continuity at T-2; evidence-1 documents AZ's poor all-time record at English grounds (11 UEFA defeats). Reasoning adequacy: the packet explicitly includes the missing-signals register rule by surfacing the contrary domestic-form signal (evidence-4: Sunderland 14th with 4 pts, 0-2 loss to Arsenal) and a genuine contrary_case (AZ unbeaten, 6W-1D, scoring freely), which correctly caps confidence at medium rather than high. The home > draw > away ranking aligned with market prices (0.64/0.21/0.13) is a reasonable inference from the assembled evidence, not overreach. Limitations are honestly disclosed (unconfirmed AZ lineup doubts, no direct H2H sample, unquantifiable occasion factor). Minor blemish: evidence-1's phrase 'arrive off form' is internally inconsistent with the cited 6W-1D unbeaten record (the intended meaning — recent stumbles vs Willem II — is still recoverable from context), and evidence-4 and evidence-1 reuse the same Football Whispers source, slightly reducing source diversity. Neither flaw undermines the conclusion. No fabricated claims, no hindsight leakage detected, market-blinding respected.",
+  "packet_digest": "sha256:4a219733d070a686f1d5035717e585da1d26e5bc988e46bd2a0c7cfb26d531cc",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9ac4e73b-2761-4f73-becd-1dc4af2172bf",
+    "run_id": "9ac4e73b-2761-4f73-becd-1dc4af2172bf",
+    "model": "glm-5.2"
+  }
+}

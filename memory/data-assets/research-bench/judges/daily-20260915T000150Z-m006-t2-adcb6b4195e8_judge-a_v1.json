@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m006-t2-adcb6b4195e8",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8ae25b96ef9ac05d423709b23da5492b1e1f381cc685e508b90dccc7bd1822fd",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3"
+  ],
+  "rationale": "研究质量良好。排名 home > draw > away 有充分证据支撑：(1) 伤停清单经 Yahoo/bulinews 与 FotMob 独立时间线交叉验证（evidence-0, evidence-3），且正确区分了'轮换深度受损'与'核心中轴完好'这一关键区别；(2) Celje 换帅动荡、联赛 1 胜 3 负、主力中卫长期缺阵（evidence-1）为可核实的多重事实，构成明确的基本面差距。推理有节制：confidence 取 medium 而非 high，明确列出了主队防守松懈（对 Elversberg/Augsburg 的失球）与大量边路缺阵作为 contrary case，limitations 部分诚实标注了 Maza 出战成疑、新帅首秀不可量化等盲点，未过度声明。evidence-2（博彩预览类站点）被恰当地定位为支持性证据而非单一依据，且其数据陈述声称与 WhoScored/FotMob 一致。evidence-4 用于排除赛制性轮换场景，属合理的边界确认。证据来源多样（官方训练视频、独立数据站、德语区媒体）、时间均在 cutoff 之前、market_consistency 与定价一致。无 veto 理由，无材料造假或 market-blind 违规迹象。扣分项：新帅首秀提振与 Maza 状态的不确定性未被量化，但研究已如实披露，不构成 WATCH 级别的程序缺陷。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2a689634-5aaa-4011-a762-7d0e5e48cce1",
+    "run_id": "2a689634-5aaa-4011-a762-7d0e5e48cce1",
+    "model": "glm-5.2"
+  }
+}

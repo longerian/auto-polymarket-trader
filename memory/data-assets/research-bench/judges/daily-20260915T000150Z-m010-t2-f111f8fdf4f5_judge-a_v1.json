@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260915T000150Z-m010-t2-f111f8fdf4f5",
+  "judge_id": "judge-a",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2"
+  ],
+  "rationale": "研究整体质量良好：证据来源可靠（L'Équipe 转引、Transfermarkt、Sports Mole、BBC），方向推理（阵容深度、休息天数差、主队缺阵更多、历史交锋）链条清晰，且明确登记了反方证据与局限性（轮换仅为预计首发、一手报道未直接抓取）。判 WATCH 而非 CLEAR 的原因：(1) 关键的轮换证据（evidence-0）来自二手转引且首发未获官方确认，是决定性变量；(2) 研究自身承认统计模型（Rennes 42.4%）与市场定价（~53%）存在约 10 个百分点的显著分歧，且结论滑向 no_trade/让市场定价，即研究实际上未给出可执行的价值边际，这一内部张力需要委派方复核而非直接放行。未达 VETO：无幻觉迹象，无 hindsight 污染，market_consistency 声明与证据方向一致，limitations 诚实披露。",
+  "packet_digest": "sha256:d23fd8865bd371e7f84081df9ae0c87d518a1d126b4a47ee047e38707d1c7e3e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:ecaacfed-bf2c-48e2-b8df-e1862c04ecd0",
+    "run_id": "ecaacfed-bf2c-48e2-b8df-e1862c04ecd0",
+    "model": "glm-5.2"
+  }
+}

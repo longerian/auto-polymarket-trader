@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260915T000150Z-m005-t2-d181a647cc19",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:f9f23555af523fe2bce2eeff1046e5458de4a268704563fb19ac6d301e9ace3f",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "材料质量整体良好：5 条证据均来自主流/门户体育媒体（Sky Sport Italia、Virgilio、Observador、Yahoo/Playmakerstats、Infobetting），发布时间均在 T-2 窗口内且早于截止时间，可核验性较强。推理链完整：米兰轮换（evidence-0，Sky 阵容预览）与本菲卡缺阵情况（evidence-1）构成阵容面基础；两队状态对比（evidence-2）与历史交锋（evidence-3）补充语境；市场方向确认（evidence-4）仅作参照并明确标注，未单独构成依据，处理得当。诚实度良好：置信度自评为 low，与'轮换幅度大、本菲卡 7 连胜'的不确定性一致；contrary_case 完整陈述了反向路径；limitations 如实列出官方 UEFA 名单未公布、临场变化风险。排序 home>away>draw 与市场 aligned，方向判断有据。保留点：全部阵容信息基于赛前预览而非官方名单，且 evidence-0 的轮换信息同时削弱主队（被标记为 supports away），主队优势论证主要依赖市场与主场惯性而非独立强证据，故不给满置信。综合判 CLEAR，置信 0.7。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:8bb8a6bb-77e4-4292-8a09-d6ce835cc01d",
+    "run_id": "8bb8a6bb-77e4-4292-8a09-d6ce835cc01d",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260915T000150Z-m013-t2-11daa1496fc5",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:bc2b3155a96dabe0377801b58d0a1c03ce7e1d8a0b01b24ef6225a7ef596fa88",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "证据质量高：伤停信息由 FútbolFantasy、Mundo Deportivo、AS.com 三家西班牙本地/主流源交叉一致，且 AS 引用为瓦伦西亚跟队记者，可靠性充分。evidence-2（Iñaki Williams 完全恢复）是临近开赛的晚期可用性刷新，直接消解了此前 doubt 状态，属关键判据，且与研究结论 'away 优先' 的推理链条闭环。evidence-3 提供可核验的排名、近况与交锋数据支撑 away 首选。研究明确标注 medium 置信度并诚实列出 home/draw 市场价接近、Levante 主场进攻余量、首发未官宣三项局限，contrary_case 有实质内容而非敷衍。市场方向与排序一致（aligned）。次要保留：home/draw 二三位排序证据薄弱（研究自己也承认对样本噪声敏感），但这不影响首选 away 方向的判断；evidence-5（Sports Mole 单站预测）仅作 contrary 校验补充，未单独作为依据，处理方式合规。综合评估：证据来源多元且交叉验证、时间线覆盖 T-2 刷新要求、推理与置信度声明相称，判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1d1d77e1-7b94-4d06-9a6b-5e84017e7fef",
+    "run_id": "1d1d77e1-7b94-4d06-9a6b-5e84017e7fef",
+    "model": "glm-5.2"
+  }
+}
