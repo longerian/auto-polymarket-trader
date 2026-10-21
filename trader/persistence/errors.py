@@ -678,3 +678,57 @@ class SidecarStoreError(PersistenceError):
     is never reported as absent: the caller resolves it only by exact
     replay or read.
     """
+
+
+class SidecarChildInputPublicationReadRejection(PersistenceError):
+    """The read-only child-input publication verification failed.
+
+    One unit's durable d4b2b2b intent/commit/content record chain is
+    absent, partial, malformed, noncanonical, or in conflict with the
+    freshly derived source/unit/ref/digest/size/nonce/target facts —
+    or the seam arguments are not the internally derived facts. The
+    failure is one typed fixed value-free rejection: nothing is
+    adopted, repaired, or claimed, no registration fact is derived,
+    and no path, identity, publication id, nonce, digest, handle,
+    payload, or hostile exception text is ever echoed.
+    """
+
+
+class SidecarChildRegistrationStoreRejection(PersistenceError):
+    """The all-unit child registration cannot proceed; nothing committed.
+
+    A malformed registration argument, an absent occurrence, a
+    mismatched durable parent or source checkpoint, the frozen
+    fresh-registration fence (a parent not currently running, a stale
+    claim token or attempt, a command time outside the parent lease
+    and deadline window, a checkpoint head beyond the exact sequence-4
+    completion, or a missing fresh-write authorization), or a proven
+    pre-commit insert failure. A proven rollback makes this a fixed
+    non-commit rejection: no child job or binding row from the
+    invocation survives, and no value is echoed.
+    """
+
+
+class SidecarChildRegistrationStoreConflict(PersistenceError):
+    """A persisted child-registration state conflicts or is corrupt.
+
+    A partial, extra, duplicate, divergent, or cross-wired binding or
+    child-job set, a collision on any child job id, job idempotency
+    key, binding id, unit, ordinal, spec, occurrence, or source
+    checkpoint, a malformed persisted row/event chain, or any
+    differing persisted field fails closed as typed fixed-text
+    conflict/corruption. A batch is never finished, repaired,
+    normalized, replaced, deleted, or adopted, preexisting facts stay
+    preserved, and no value is echoed.
+    """
+
+
+class SidecarChildRegistrationStoreUnknown(PersistenceError):
+    """The all-unit child registration commit outcome is unknown.
+
+    The failure may sit exactly at a commit or rollback boundary, so
+    durable state is never reported as absent or committed: the
+    caller resolves it only by a fresh strict read or an exact replay
+    call, and no automatic retry, repair, or cleanup follows. No raw
+    SQLite text or exception chaining is exposed.
+    """

@@ -572,6 +572,18 @@ scheduler, Product Control, CLI, UI, V2, or trading module from
 importing it, and importing this package would execute this ``__init__``
 — so consumers must import that module directly and every package-level
 import fence keeps proving it stays unloaded by package import.
+
+The isolated V3-04V3d4c2 atomic all-unit child registration module
+``trader.application.sidecar_child_registration`` is likewise
+deliberately NOT imported or re-exported here: it is the one narrow
+write authority of that slice over the already-open isolated V3
+store, the frozen ADR forbids any scheduler, runtime, Agent, Product
+Control, CLI, UI, V2, or trading module from importing it, and
+importing this package would execute this ``__init__`` — so consumers
+must import that module directly, every package-level import fence
+keeps proving it stays unloaded by package import, and the private
+writer seam stays reachable only through the one
+``CandidateStore.child_registration_repository`` factory.
 """
 
 from trader.application.product_control_read import (

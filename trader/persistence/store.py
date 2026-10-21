@@ -51,6 +51,10 @@ from trader.persistence.sidecar_child_chain_read import (
     _CHILD_CHAIN_READ_REPOSITORY_CAPABILITY,
     SidecarChildChainReadRepository,
 )
+from trader.persistence.sidecar_child_registration_store import (
+    _CHILD_REGISTRATION_REPOSITORY_CAPABILITY,
+    SidecarChildRegistrationRepository,
+)
 from trader.persistence.sidecar_parent_sequence4_read import (
     _PARENT_SEQUENCE4_READ_REPOSITORY_CAPABILITY,
     SidecarParentSequence4ReadRepository,
@@ -92,6 +96,7 @@ class CandidateStore:
         parent_sequence4_read_repository: SidecarParentSequence4ReadRepository,
         child_chain_read_repository: SidecarChildChainReadRepository,
         unified_scene_read_repository: SidecarUnifiedSceneReadRepository,
+        child_registration_repository: SidecarChildRegistrationRepository,
     ) -> None:
         self.conn = conn
         self.path = path
@@ -103,6 +108,7 @@ class CandidateStore:
         self._parent_sequence4_read_repository = parent_sequence4_read_repository
         self._child_chain_read_repository = child_chain_read_repository
         self._unified_scene_read_repository = unified_scene_read_repository
+        self._child_registration_repository = child_registration_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
@@ -150,6 +156,9 @@ class CandidateStore:
             unified_scene_read_repository = SidecarUnifiedSceneReadRepository(
                 conn, _UNIFIED_SCENE_READ_REPOSITORY_CAPABILITY
             )
+            child_registration_repository = SidecarChildRegistrationRepository(
+                conn, _CHILD_REGISTRATION_REPOSITORY_CAPABILITY
+            )
         except BaseException:
             conn.close()
             raise
@@ -164,6 +173,7 @@ class CandidateStore:
             parent_sequence4_read_repository,
             child_chain_read_repository,
             unified_scene_read_repository,
+            child_registration_repository,
         )
 
     def repository(self) -> CandidateRepository:
@@ -250,6 +260,25 @@ class CandidateStore:
         truth.
         """
         return self._unified_scene_read_repository
+
+    def child_registration_repository(
+        self,
+    ) -> SidecarChildRegistrationRepository:
+        """The narrow V3-04V3d4c2 atomic all-unit child-registration
+        writer.
+
+        Constructed from this store's same validated isolated V3
+        connection; it owns the one ``BEGIN IMMEDIATE`` transaction
+        that strictly reloads the durable parent/checkpoint chains,
+        resolves exact replay read-only, enforces the frozen
+        fresh-registration fence, and inserts every child job and
+        immutable v14 binding row of one complete batch before one
+        commit. It is private to the registration seam: it is not
+        exported from the package public API and connects to no
+        scheduler, runtime, Agent, Product Control, CLI, or V2
+        surface, and never a second SQLite truth.
+        """
+        return self._child_registration_repository
 
     def publication_repository(self, root: str | Path) -> AgentPublicationRepository:
         """The narrow V3-03C2b immutable publication repository.

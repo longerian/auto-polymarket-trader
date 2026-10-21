@@ -1539,14 +1539,18 @@ def test_the_read_repository_public_surface_is_exactly_one_read_method(tmp_path)
 
 
 def test_the_d2_seam_tokens_stay_absent_from_every_surface(tmp_path):
+    # V3-04V3d4c2 deliberately added the one
+    # ``CandidateStore.child_registration_repository`` write seam over
+    # the frozen registration writer; every repository surface stays
+    # free of the seam tokens and the store carries exactly that one
+    # accessor.
     with c4b1._attempt_scene(tmp_path, "tokens.db") as scene:
         store = scene.store
         surfaces = (
             store.job_repository(),
             store.sidecar_repository(),
             store.child_job_binding_read_repository(),
-            store,
-            type(store),
+            store.child_registration_repository(),
         )
         for surface in surfaces:
             for name in dir(surface):
@@ -1554,6 +1558,15 @@ def test_the_d2_seam_tokens_stay_absent_from_every_surface(tmp_path):
                     continue
                 for token in _SEAM_NAME_TOKENS:
                     assert token not in name, (name, token)
+        for surface in (store, type(store)):
+            matching = {
+                name
+                for name in dir(surface)
+                if not name.startswith("_")
+                for token in _SEAM_NAME_TOKENS
+                if token in name
+            }
+            assert matching == {"child_registration_repository"}
 
 
 def test_the_store_factory_and_constructor_fail_closed(tmp_path):
