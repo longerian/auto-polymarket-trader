@@ -44,13 +44,19 @@ Any per-item failure → ``journal_domain_insight_drop`` (append to
 run NEVER blocks the caller (fail-open, same contract as the
 settlement-hook hindsight emission).
 
-Inputs are strictly read-only: ledgers.db settled V2 samples
-(canonical per-market row: earliest decision lineage wins,
-duplicate-marked provenance rows excluded), the attribution zone,
+Inputs are strictly read-only: trader.db settled V1/V1L forecast
+samples (``forecast_samples.settled_forecast_samples`` — research_runs
+assessments carrying forecast_probabilities joined with
+market_resolutions; canonical per-market row: earliest decision
+lineage wins. #446 switched this domain from the retired V2
+forecast-ledger, which stopped receiving new rows after the
+2026-10-16 V2 retirement and structurally starved the distiller),
+the attribution zone,
 trader.db market league metadata (#374: plus the trader.db
 ``market_resolutions`` table — read-only, fail-closed — used to
 split the settled-miss drop into ``not_settled`` vs
-``resolved_but_no_v2_sample`` so a resolved-but-never-in-V2 market
+``resolved_but_no_forecast_sample`` so a resolved-but-never-
+researched market
 is never mislabeled as "waiting for settlement"), and
 football-warehouse
 ``feature_observations`` corroboration (xG / HS / HST / standings /
@@ -98,8 +104,13 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
+from trader.lessons.forecast_samples import (
+    LEGACY_RESOLVED_NO_SAMPLE_OUTCOME,
+    TraderDbReadError,
+    resolved_market_ids,
+    settled_forecast_samples,
+)
 from trader.lessons.gate import evaluate_scenario_cohort_gate
-from trader.lessons.hindsight_v2 import _settled_v2_samples
 from trader.lessons.spec import (
     DOMAIN_INSIGHT_LEAGUE_EXTENSIONS,
     DOMAIN_INSIGHT_N_MIN,
@@ -181,14 +192,6 @@ OUTCOME_MAPPABLE_DIRECTIONS: frozenset[str] = frozenset(
 )
 
 
-class TraderDbReadError(RuntimeError):
-    """Transient trader.db read failure (sqlite busy / locked / I/O).
-
-    Distinguishes a retryable outage from a permanent
-    league-outside-domain verdict (#376 review P1-1).
-    """
-
-
 @dataclass(frozen=True)
 class DistillCase:
     """One joined (attribution ∩ settled-sample) input case."""
@@ -203,24 +206,25 @@ class DistillCase:
     source_reliability: str = ""
 
 
-#: #374: drop-reason taxonomy for the settled check. The distiller's
-#: settled 口径 is "has a V2 settled sample in ledgers.db"; a market
-#: can be RESOLVED in trader.db ``market_resolutions`` yet have zero
-#: V2 samples (e.g. it ran the daily 1.1.1 conservative chain and
-#: never entered the V2 pipeline). Such markets used to collapse into
-#: the misleading ``not_settled`` label. Keep the two reasons
-#: distinct: ``not_settled`` = no resolution at all;
-#: ``resolved_but_no_v2_sample`` = resolved upstream, no V2 sample.
+#: #446: drop-reason taxonomy for the settled check. The distiller's
+#: settled 口径 is now "has a settled forecast sample in trader.db
+#: (research_runs ∩ market_resolutions, the V1/V1L domain)". V2 was
+#: retired 2026-10-16 (#415/#418) — keep the legacy constant as an
+#: alias for watermark/report compatibility; the live reason is
+#: ``resolved_but_no_forecast_sample``.
 NOT_SETTLED = "not_settled"
+RESOLVED_NO_FORECAST_SAMPLE = "resolved_but_no_forecast_sample"
+#: #374 legacy spelling — new code never emits it, but historical
+#: watermark entries and reports may carry it.
 RESOLVED_NO_V2_SAMPLE = "resolved_but_no_v2_sample"
 
-#: #373/#374 interface: drop reasons that are PERMANENT for the
-#: attribution zone — the market can never become a V2 candidate
-#: later, so the #373 consumption-watermark absorption judges
-#: terminality by membership in this set (single shared point; both
-#: PRs rebase against it).
+#: #373/#374/#446 interface: drop reasons that are PERMANENT for the
+#: attribution zone — the market can never become a candidate later,
+#: so the #373 consumption-watermark absorption judges terminality
+#: by membership in this set (single shared point).
 PERMANENT_DROP_REASONS = frozenset(
     {
+        RESOLVED_NO_FORECAST_SAMPLE,
         RESOLVED_NO_V2_SAMPLE,
         "league_outside_domain_or_unavailable",
     }
@@ -231,13 +235,18 @@ PERMANENT_DROP_REASONS = frozenset(
 #: for Polymarket to settle.
 DROP_REASON_LABELS = {
     NOT_SETTLED: (
-        "no V2 settled sample AND no trader.db market_resolution — "
-        "the market is genuinely unresolved"
+        "no settled forecast sample AND no trader.db market_resolution "
+        "— the market is genuinely unresolved"
+    ),
+    RESOLVED_NO_FORECAST_SAMPLE: (
+        "market IS resolved in trader.db (market_resolutions) but has "
+        "no usable research_runs forecast (no assessment with full "
+        "forecast_probabilities) — not waiting on Polymarket"
     ),
     RESOLVED_NO_V2_SAMPLE: (
-        "market IS resolved in trader.db (market_resolutions) but "
-        "never entered the V2 pipeline (no forecast_ledger sample) — "
-        "not waiting on Polymarket"
+        "[legacy #374 spelling] market resolved upstream but never "
+        "entered the retired V2 pipeline; superseded by "
+        "resolved_but_no_forecast_sample"
     ),
 }
 
@@ -330,6 +339,9 @@ def compute_pre_match_claim_ref(settled_row: dict[str, Any]) -> str:
                 "prompt_hash",
                 "code_revision",
                 "research_schema_version",
+                # #446: V1/V1L trader.db provenance shape
+                "research_run_id",
+                "assessment_sha256",
             )
         },
     }
@@ -376,22 +388,34 @@ def expected_source_reliability(attribution: dict[str, Any]) -> str:
 
 
 def _settled_canonical_by_market(
-    ledgers_db: str | Path,
+    trader_db: str | Path | None,
 ) -> dict[str, dict[str, Any]]:
-    """Settled V2 samples keyed by market_id, canonical 口径.
+    """Settled forecast samples keyed by market_id, canonical 口径.
 
-    - settled = outcome / selected_outcome / brier_score all present
-      (same surface as ``hindsight_v2._settled_v2_samples``);
+    #446: the sample domain switched from the retired V2
+    forecast-ledger to the live V1/V1L face in trader.db
+    (``forecast_samples.settled_forecast_samples`` — research_runs
+    assessments carrying full forecast_probabilities joined with
+    market_resolutions). Same canonical rules as before:
+
+    - settled = outcome / selected_outcome / brier_score all present;
     - one row per market: the EARLIEST decision lineage wins (a
-      market re-forecast later in the day is a regeneration, not a
-      second sample);
-    - rows whose provenance carries an explicit duplicate marker are
-      excluded outright.
+      market re-forecast later is a regeneration, not a second
+      sample);
+    - an unreadable/absent db yields an EMPTY dict (fail-closed:
+      never a guessed sample) — transient sqlite errors raise
+      ``TraderDbReadError`` so the caller can drop retryable.
     """
+    if trader_db is None or not Path(trader_db).exists():
+        return {}
+    samples = settled_forecast_samples(trader_db)
     by_market: dict[str, dict[str, Any]] = {}
-    for row in _settled_v2_samples(ledgers_db):
-        prov = row.get("provenance")
-        if isinstance(prov, dict) and prov.get("duplicate"):
+    for row in samples:
+        if not (
+            row.get("outcome") is not None
+            and row.get("selected_outcome") is not None
+            and row.get("brier_score") is not None
+        ):
             continue
         market_id = str(row["market_id"])
         current = by_market.get(market_id)
@@ -636,7 +660,21 @@ def load_distill_cases(
 
     report = DistillReport()
     adir = Path(attributions_dir) if attributions_dir else default_attributions_dir()
-    settled = _settled_canonical_by_market(ledgers_db)
+    # #446: sample domain = trader.db research_runs ×
+    # market_resolutions (V1/V1L forecast face). trader.db is now a
+    # hard prerequisite for the settled check itself — load it once
+    # (read-only, fail-closed) instead of the retired V2 ledger.
+    settled: dict[str, dict[str, Any]] = {}
+    resolved_ids: set[str] = set()
+    db_read_failed = False
+    if trader_db is not None and Path(trader_db).exists():
+        try:
+            settled = _settled_canonical_by_market(trader_db)
+            resolved_ids = resolved_market_ids(trader_db)
+        except TraderDbReadError:
+            # transient sqlite outage — every candidate drops with
+            # the RETRYABLE reason (never a guessed no-sample)
+            db_read_failed = True
     paths = list(adir.glob("*.json")) if adir.exists() else []
     paths.sort(key=lambda p: (p.stat().st_mtime_ns, p.name), reverse=True)
     skip = skip_market_ids or frozenset()
@@ -652,31 +690,29 @@ def load_distill_cases(
         except Exception as exc:  # noqa: BLE001 — per-file fail-open
             report.drop(market_id, f"attribution_invalid:{type(exc).__name__}")
             continue
-        row = settled.get(market_id)
-        if row is None:
-            # #374: split the settled miss by trader.db evidence —
-            # resolved upstream (no V2 sample) vs genuinely
-            # unresolved. When trader.db is unavailable we cannot
-            # distinguish, so fail closed to ``not_settled`` (the
-            # dedicated trader_db drop reasons only fire for cases
-            # that made it past the settled check).
-            resolved = (
-                trader_db is not None
-                and Path(trader_db).exists()
-                and _market_resolved(trader_db, market_id)
-            )
-            report.drop(
-                market_id,
-                RESOLVED_NO_V2_SAMPLE if resolved else NOT_SETTLED,
-            )
-            continue
-        # P2-1 (review): an absent trader.db must fail EXPLICITLY,
-        # never as a misleading per-market league drop.
+        # #446: the settled check now reads trader.db itself, so the
+        # explicit env-gap reasons fire before it (per-candidate).
         if trader_db is None:
             report.drop(market_id, "trader_db_required")
             continue
         if not Path(trader_db).exists():
             report.drop(market_id, "trader_db_unavailable")
+            continue
+        if db_read_failed:
+            # transient sqlite outage — retryable, never absorbed
+            report.drop(market_id, "trader_db_read_error")
+            continue
+        row = settled.get(market_id)
+        if row is None:
+            # #374/#446: split the settled miss by trader.db evidence
+            # — resolved upstream (no usable forecast sample) vs
+            # genuinely unresolved.
+            report.drop(
+                market_id,
+                RESOLVED_NO_FORECAST_SAMPLE
+                if market_id in resolved_ids
+                else NOT_SETTLED,
+            )
             continue
         try:
             league = (
@@ -1128,6 +1164,41 @@ def _emit_inner(
     # P2-2 (review): consumption watermark — terminal-outcome
     # attributions never re-enter the candidate pool or the budget.
     consumed_state = _load_consumed_state(registry_root)
+    registry = None if audit else LessonRegistry(Path(registry_root))
+    # #446 one-time watermark migration: entries consumed under the
+    # retired V2 domain with outcome
+    # ``dropped_permanent:resolved_but_no_v2_sample`` are freed —
+    # under the new V1/V1L sample domain those very markets are the
+    # primary candidate class (resolved + researched). "Drop is
+    # terminal, never re-dispatched" still holds for every reason
+    # the current code emits; this migration only removes outcomes
+    # the new code can never write again (fail-closed: exact string
+    # match). Runs BEFORE the candidate load so a freed market
+    # re-enters the pool on this very run; non-audit runs persist
+    # the cleaned state immediately.
+    freed_legacy = [
+        mid
+        for mid, rec in consumed_state.items()
+        if isinstance(rec, dict)
+        and rec.get("outcome") == LEGACY_RESOLVED_NO_SAMPLE_OUTCOME
+    ]
+    if freed_legacy:
+        for mid in freed_legacy:
+            consumed_state.pop(mid)
+        journal_domain_insight_drop(
+            {
+                "event": "domain_insight_state_migrated",
+                "freed_markets": len(freed_legacy),
+                "from_outcome": LEGACY_RESOLVED_NO_SAMPLE_OUTCOME,
+                "as_of": as_of_iso,
+            }
+        )
+        if not audit:
+            if registry is not None:
+                with registry.writer_lock():
+                    _save_consumed_state(registry_root, consumed_state)
+            else:
+                _save_consumed_state(registry_root, consumed_state)
     cases, load_report = load_distill_cases(
         ledgers_db,
         attributions_dir=attributions_dir,
@@ -1158,8 +1229,10 @@ def _emit_inner(
             }
             report.consumed.append(drop_entry["market_id"])
 
-    registry = None if audit else LessonRegistry(Path(registry_root))
-    settled_by_market = _settled_canonical_by_market(ledgers_db)
+    try:
+        settled_by_market = _settled_canonical_by_market(trader_db)
+    except TraderDbReadError:
+        settled_by_market = {}
 
     # P2-4 (review): re-adjudicate stale/expired SUPPORTED domain
     # chains (validate_all skips domain_insight by design). Runs even

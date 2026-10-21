@@ -19,11 +19,9 @@ from __future__ import annotations
 import json
 import pathlib
 import sqlite3
-from datetime import datetime
 
 import pytest
 
-from trader.ledgers import LedgerStore
 from trader.lessons.domain_distiller import (
     build_distill_prompt,
     emit_v2_domain_insight_lessons,
@@ -40,24 +38,50 @@ MARKET = "3989324"
 AS_OF = "2026-09-21T21:40:00+00:00"
 
 
-def _record_settled(store, market_id, *, decision_ts="2026-09-20T12:00:00+00:00"):
-    fid = store.record_forecast(
-        market_id=market_id,
-        decision_ts=datetime.fromisoformat(decision_ts),
-        snapshot_ts=datetime.fromisoformat(decision_ts),
-        snapshot_id=1,
-        lineage_key=f"lk-{market_id}",
-        p_raw={"home": "0.4", "draw": "0.3", "away": "0.3"},
-        p_calibrated={"home": "0.4", "draw": "0.3", "away": "0.3"},
-        calibration_version="identity-v0",
-        provenance={"dispatch_id": f"d-{market_id}", "prompt_hash": "ph"},
-        q_mid={"home": "0.4", "draw": "0.3", "away": "0.3"},
-        best_bid={"home": "0.39", "draw": "0.29", "away": "0.29"},
-        best_ask={"home": "0.41", "draw": "0.31", "away": "0.31"},
-        spread={"home": "0.02", "draw": "0.02", "away": "0.02"},
-        selected_outcome="home",
+def _research_assessment(market_id, probs=None):
+    if probs is None:
+        probs = {"home": "0.4", "draw": "0.3", "away": "0.3"}
+    return {
+        "market_id": market_id,
+        "researched_at": "2026-09-20T12:00:00+00:00",
+        "forecast_probabilities": probs,
+        "confidence": "medium",
+        "evidence": [],
+        "veto_reasons": [],
+        "limitations": [],
+        "contrary_case": "n/a",
+        "summary": "n/a",
+    }
+
+
+def _record_settled(trader_db, market_id, *, decision_ts="2026-09-20T12:00:00+00:00",
+                     outcome="draw", probs=None):
+    """#446: seed a settled V1/V1L forecast sample in trader.db.
+
+    research_runs (assessment with forecast_probabilities) joined
+    with market_resolutions — the new sample domain. Default probs
+    argmax home, winning draw (mirrors the retired V2 fixture rows).
+    """
+    assessment = _research_assessment(market_id, probs)
+    assessment["researched_at"] = decision_ts
+    conn = sqlite3.connect(trader_db)
+    conn.execute(
+        "INSERT OR REPLACE INTO research_runs VALUES "
+        "(?, ?, 'T24', ?, ?)",
+        (
+            f"rr-{market_id}",
+            market_id,
+            decision_ts,
+            json.dumps(assessment, ensure_ascii=False),
+        ),
     )
-    store.settle_forecast(forecast_id=fid, winning_outcome="draw")
+    conn.execute(
+        "INSERT OR REPLACE INTO market_resolutions VALUES "
+        "(?, ?, ?, 'gamma', '{}')",
+        (market_id, decision_ts, outcome),
+    )
+    conn.commit()
+    conn.close()
 
 
 def _attribution(market_id=MARKET, *, attribution_class="execution_of_known_risk"):
@@ -81,8 +105,6 @@ def _attribution(market_id=MARKET, *, attribution_class="execution_of_known_risk
 def env(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     ledgers = tmp_path / "ledgers.db"
-    store = LedgerStore(ledgers)
-    _record_settled(store, MARKET)
 
     trader_db = tmp_path / "trader.db"
     conn = sqlite3.connect(trader_db)
@@ -105,8 +127,21 @@ def env(tmp_path, monkeypatch):
         )
         """
     )
+    # #446: research_runs — the V1/V1L forecast sample domain.
+    conn.execute(
+        """
+        CREATE TABLE research_runs (
+            id TEXT PRIMARY KEY,
+            market_id TEXT NOT NULL,
+            phase TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            assessment_json TEXT NOT NULL
+        )
+        """
+    )
     conn.commit()
     conn.close()
+    _record_settled(trader_db, MARKET)
 
     adir = tmp_path / "attributions"
     adir.mkdir()
@@ -319,11 +354,12 @@ def test_not_settled_dropped(env):
     assert "not_settled" in report["drop_reason_notes"]
 
 
-def test_resolved_but_no_v2_sample_dropped(env):
-    """#374 三类回归之二：trader.db 已结算但从未进 V2 管线。
+def test_resolved_but_no_forecast_sample_dropped(env):
+    """#374/#446 回归：trader.db 已结算但无可用 research_runs 预测。
 
-    复现 #374 现象：7 个 gamma 结算市场被误标 not_settled。有
-    resolution 行、无 V2 settled 样本 → 细分 reason + 报告文案。
+    有 resolution 行、无 forecast 样本（assessment 无完整
+    forecast_probabilities）→ 细分 reason + 报告文案（旧口径
+    ``resolved_but_no_v2_sample`` 的 V1 域继任者）。
     """
     conn = sqlite3.connect(env["trader_db"])
     conn.execute(
@@ -336,22 +372,17 @@ def test_resolved_but_no_v2_sample_dropped(env):
         json.dumps(_attribution("4323343")), encoding="utf-8"
     )
     report = _run(env, lambda p: "{}")
-    assert report["drop_reasons"].get("resolved_but_no_v2_sample") == 1
+    assert report["drop_reasons"].get("resolved_but_no_forecast_sample") == 1
     assert not report["drop_reasons"].get("not_settled")
     notes = report["drop_reason_notes"]
-    assert "never entered the V2 pipeline" in notes.get(
-        "resolved_but_no_v2_sample", ""
+    assert "no usable research_runs forecast" in notes.get(
+        "resolved_but_no_forecast_sample", ""
     )
 
 
-def test_resolved_market_with_v2_sample_is_candidate(env, monkeypatch):
-    """#374 三类回归之三：已结算且有 V2 样本 → 正常候选，不 drop。"""
+def test_resolved_market_with_forecast_sample_is_candidate(env, monkeypatch):
+    """#374/#446 三类回归之三：已结算且有 forecast 样本 → 正常候选。"""
     conn = sqlite3.connect(env["trader_db"])
-    conn.execute(
-        "INSERT INTO market_resolutions VALUES "
-        "(?, '2026-09-20T21:00:00+00:00', 'draw', 'gamma', '{}')",
-        (MARKET,),
-    )
     conn.execute(
         "INSERT INTO markets VALUES ('4323343', 'Premier League')"
     )
@@ -360,8 +391,7 @@ def test_resolved_market_with_v2_sample_is_candidate(env, monkeypatch):
     (env["adir"] / "4323343.json").write_text(
         json.dumps(_attribution("4323343")), encoding="utf-8"
     )
-    store = LedgerStore(env["ledgers"])
-    _record_settled(store, "4323343")
+    _record_settled(env["trader_db"], "4323343")
     captured = _capture_case(env, monkeypatch)
     _llm_ok.case = captured  # type: ignore[attr-defined]
     report = _run(env, _llm_ok)
@@ -383,16 +413,25 @@ def test_resolution_lookup_fail_closed_on_missing_table(env):
         json.dumps(_attribution("5555556")), encoding="utf-8"
     )
     report = _run(env, lambda p: "{}")
-    assert report["drop_reasons"].get("not_settled") == 1
-    assert not report["drop_reasons"].get("resolved_but_no_v2_sample")
+    # #446: with market_resolutions gone the join yields zero settled
+    # samples, so BOTH attribution files (fixture MARKET + this
+    # test's 5555556) fail closed to not_settled — never a resolved
+    # claim on unreadable evidence.
+    assert report["drop_reasons"].get("not_settled") == 2
+    assert not report["drop_reasons"].get("resolved_but_no_forecast_sample")
 
 
 def test_permanent_drop_reasons_taxonomy():
-    """#373/#374 接口：永久性 drop reason 集合收敛于此。"""
+    """#373/#374/#446 接口：永久性 drop reason 集合收敛于此。"""
     from trader.lessons.domain_distiller import PERMANENT_DROP_REASONS
 
     assert PERMANENT_DROP_REASONS == frozenset(
-        {"resolved_but_no_v2_sample", "league_outside_domain_or_unavailable"}
+        {
+            "resolved_but_no_forecast_sample",
+            # legacy #374 spelling kept for watermark/report compat
+            "resolved_but_no_v2_sample",
+            "league_outside_domain_or_unavailable",
+        }
     )
 
 
@@ -403,8 +442,7 @@ def test_league_outside_domain_dropped(env):
     )
     conn.commit()
     conn.close()
-    store = LedgerStore(env["ledgers"])
-    _record_settled(store, "7777777")
+    _record_settled(env["trader_db"], "7777777")
     (env["adir"] / "7777777.json").write_text(
         json.dumps(_attribution("7777777")), encoding="utf-8"
     )
@@ -427,8 +465,7 @@ def test_373_permanent_drop_absorbed_into_watermark(env):
     )
     conn.commit()
     conn.close()
-    store = LedgerStore(env["ledgers"])
-    _record_settled(store, "7777777")
+    _record_settled(env["trader_db"], "7777777")
     (env["adir"] / "7777777.json").write_text(
         json.dumps(_attribution("7777777")), encoding="utf-8"
     )
@@ -461,8 +498,7 @@ def test_376_trader_db_read_error_is_transient(env, monkeypatch):
     conn.execute("INSERT INTO markets VALUES ('7777777', 'K League 1')")
     conn.commit()
     conn.close()
-    store = LedgerStore(env["ledgers"])
-    _record_settled(store, "7777777")
+    _record_settled(env["trader_db"], "7777777")
     (env["adir"] / "7777777.json").write_text(
         json.dumps(_attribution("7777777")), encoding="utf-8"
     )
@@ -511,8 +547,7 @@ def test_376_cleanup_script_fail_closed_on_corrupt_state(
     conn.execute("INSERT INTO markets VALUES ('7777777', 'K League 1')")
     conn.commit()
     conn.close()
-    store = LedgerStore(env["ledgers"])
-    _record_settled(store, "7777777")
+    _record_settled(env["trader_db"], "7777777")
     (env["adir"] / "7777777.json").write_text(
         json.dumps(_attribution("7777777")), encoding="utf-8"
     )
@@ -599,8 +634,7 @@ def test_373_audit_never_absorbs_permanent_drops(env):
     )
     conn.commit()
     conn.close()
-    store = LedgerStore(env["ledgers"])
-    _record_settled(store, "7777777")
+    _record_settled(env["trader_db"], "7777777")
     (env["adir"] / "7777777.json").write_text(
         json.dumps(_attribution("7777777")), encoding="utf-8"
     )
@@ -623,8 +657,7 @@ def test_373_cleanup_script_dry_run_then_apply(env, monkeypatch):
     )
     conn.commit()
     conn.close()
-    store = LedgerStore(env["ledgers"])
-    _record_settled(store, "7777777")
+    _record_settled(env["trader_db"], "7777777")
     (env["adir"] / "7777777.json").write_text(
         json.dumps(_attribution("7777777")), encoding="utf-8"
     )
@@ -737,8 +770,7 @@ def _add_case(env, market_id, outcome="draw"):
     )
     conn.commit()
     conn.close()
-    store = LedgerStore(env["ledgers"])
-    _record_settled(store, market_id)
+    _record_settled(env["trader_db"], market_id)
     (env["adir"] / f"{market_id}.json").write_text(
         json.dumps(_attribution(market_id)), encoding="utf-8"
     )
