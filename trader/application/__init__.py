@@ -582,8 +582,8 @@ Control, CLI, UI, V2, or trading module from importing it, and
 importing this package would execute this ``__init__`` — so consumers
 must import that module directly, every package-level import fence
 keeps proving it stays unloaded by package import, and the private
-writer seam stays reachable only through the one
-``CandidateStore.child_registration_repository`` factory.
+writer seam stays reachable only through the store factory's
+private construction plumbing, with no public store accessor.
 """
 
 from trader.application.product_control_read import (

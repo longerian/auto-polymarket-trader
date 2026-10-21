@@ -61,7 +61,8 @@ separately by the read-only d4b2b2b verifier seam before the
 transaction begins. Failures carry neither ``__cause__`` nor
 ``__context__`` values: no id, handle, token, payload, hash, SQL
 text, or hostile exception text is ever exposed. The repository is
-constructed only through :meth:`CandidateStore.child_registration_repository`,
+constructed only through the store factory's private construction
+plumbing (no public accessor),
 is not exported from the package public API, and imports only the
 standard library, the public pure ``trader.jobs`` values, and the
 existing predecessor decoders/validators of the persistence layer;
@@ -565,7 +566,7 @@ class SidecarChildRegistrationRepository:
     """The one atomic all-unit child-job/binding batch writer.
 
     Constructed only by
-    :meth:`CandidateStore.child_registration_repository`, which shares
+    the ``CandidateStore`` factory's private construction plumbing, which shares
     the connection ``CandidateStore.open`` already validated,
     migrated, and foreign-key-enabled. The private capability token
     is a naming convention that can be imported, so construction
@@ -582,7 +583,8 @@ class SidecarChildRegistrationRepository:
         if capability is not _CHILD_REGISTRATION_REPOSITORY_CAPABILITY:
             raise TypeError(
                 "SidecarChildRegistrationRepository is constructed only "
-                "through CandidateStore.child_registration_repository, "
+                "through the CandidateStore factory's private "
+                "construction plumbing, "
                 "which validates store identity and schema before any "
                 "repository use"
             )

@@ -363,8 +363,15 @@ def register_sidecar_child_jobs(
         units=units,
         authorization=authorization_tuple,
     )
-    outcome = store.child_registration_repository().register_sidecar_child_job_batch(
-        batch
+    # The one writer handoff: the store deliberately exposes no public
+    # accessor for the registration repository — the frozen d3c-family
+    # surface guards hold ``CandidateStore``'s public names free of
+    # every child-registration seam token — so this seam consumes the
+    # store's private, once-per-open construction directly.
+    outcome = (
+        store._child_registration_repository.register_sidecar_child_job_batch(
+            batch
+        )
     )
     # The post-transaction strict decode of the persisted complete
     # batch against the genuine source — required before any receipt,

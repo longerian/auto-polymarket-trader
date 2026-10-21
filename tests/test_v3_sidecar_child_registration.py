@@ -950,7 +950,7 @@ def test_the_fence_rejects_at_the_parent_deadline_boundary(tmp_path):
         checkpoints = scene.repository.get("occ-dr-1").checkpoints
         deadline = datetime(2026, 10, 5, 10, 40, tzinfo=UTC)
         fenced_parent = dataclasses.replace(parent, deadline_at=deadline)
-        repository = scene.store.child_registration_repository()
+        repository = scene.store._child_registration_repository
         base = dict(
             occurrence_id=policy.occurrence_id,
             parent_job_id=specs[0].parent_job_identity.job_id,

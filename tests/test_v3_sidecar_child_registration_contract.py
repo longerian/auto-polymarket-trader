@@ -30,9 +30,10 @@ never a write API), and that
 no repository write surface or the ``create`` signature exposes
 a child registration or batch seam — each an absence assertion an
 unrelated future schema or API addition cannot trip (V3-04V3d4c2
-later added the one deliberate ``CandidateStore
-.child_registration_repository`` seam; the guard now freezes that
-exact single surface instead of total absence). The c4d1
+later added the one deliberate registration writer, constructed by
+the store factory per open and reachable only through the private
+``_child_registration_repository`` field; every public store surface
+stays free of the seam tokens). The c4d1
 no-write/completeness proof and the per-row partial-batch
 characterization carry the ``v3_characterization`` marker so the CI
 gate exercises this slice. No child
@@ -488,23 +489,26 @@ def test_no_current_relation_is_a_child_registration_binding(tmp_path):
 
 
 def test_the_child_registration_seam_exists_exactly_once(tmp_path):
-    """The V3-04V3d4c2 seam is the one deliberate write surface.
+    """The V3-04V3d4c2 seam is the one deliberate private write surface.
 
     The original d2 guard froze the absent write surface until the
     registration PR deliberately added it; V3-04V3d4c2 is that PR. The
-    seam now exists exactly once — the one
-    ``CandidateStore.child_registration_repository`` factory over the
-    already validated isolated connection — while the generic
-    ``JobRepository``/``create`` signature and the sidecar repository
-    stay free of any child-registration or batch write surface, and
-    nothing else on the store or the repository class exposes one.
+    seam exists exactly once — the one repository constructed by the
+    store factory per open and reachable only through the private
+    ``_child_registration_repository`` field consumed by the one
+    application registration seam — while ``CandidateStore`` and every
+    store instance keep their public names free of every seam token
+    (the frozen d3c-family surface guards hold that edge), and the
+    generic ``JobRepository``/``create`` signature and the sidecar
+    repository stay free of any child-registration or batch write
+    surface.
     """
     from trader.persistence.sidecar_child_registration_store import (
         SidecarChildRegistrationRepository,
     )
 
     with _open(tmp_path, "api.db") as store:
-        repository = store.child_registration_repository()
+        repository = store._child_registration_repository
         assert type(repository) is SidecarChildRegistrationRepository
         # The one public batch method; no other public write surface.
         assert _public_names(repository) == {
@@ -524,13 +528,9 @@ def test_the_child_registration_seam_exists_exactly_once(tmp_path):
             "self",
             "job",
         ]
-        # The store exposes exactly the one registration accessor; no
-        # other store-level name carries the seam tokens.
-        matching = {
-            name
-            for name in _public_names(CandidateStore)
-            | _public_names(store)
-            for token in _SEAM_NAME_TOKENS
-            if token in name
-        }
-        assert matching == {"child_registration_repository"}
+        # No public store-level name carries any seam token: the
+        # writer is reachable only through the private field.
+        for surface in (CandidateStore, store):
+            for name in _public_names(surface):
+                for token in _SEAM_NAME_TOKENS:
+                    assert token not in name, (name, token)
