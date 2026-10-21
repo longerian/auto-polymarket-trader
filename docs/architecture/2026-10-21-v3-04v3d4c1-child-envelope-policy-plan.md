@@ -17,10 +17,15 @@ or grant scheduling, child-success, parent-finish, GREEN, approval, or execution
 authority.
 
 The policy has one fixed version, `daily-review-sidecar-child-envelope.v1`.
-Callers provide only the genuine completion. They cannot provide a clock, unit
-set, deadline, attempt count, input ref/hash, route/profile, version, or policy
-text. The implementation revalidates the genuine completion, reprojects the
-complete c4d1 inventory, and derives all child values from that source.
+Callers provide the genuine completion and the exact parent `DomainJob`
+snapshot whose identity/fingerprint are already bound by that completion's
+descriptor. The policy reruns the public parent fingerprint derivation and
+requires exact equality with the source-bound parent identity/fingerprint
+before using its deadline; a caller cannot choose a different parent or
+deadline. Callers cannot provide a clock, unit set, child deadline, attempt
+count, input ref/hash, route/profile, version, or policy text. The
+implementation revalidates the genuine completion, reprojects the complete
+c4d1 inventory, and derives all child values from those bound inputs.
 
 ### Creation and schedule
 
@@ -47,8 +52,10 @@ review interval without an arbitrary duration or timezone database dependency.
 
 Cap that child-specific boundary at the parent deadline so child work cannot
 outlive its owning sidecar occurrence. The result is
-`min(next_12_hour_boundary(recorded_at), parent.deadline_at)`. If the cap is
-not strictly later than `scheduled_at`, reject the source as expired. V3-02's
+`min(next_12_hour_boundary(recorded_at), parent.deadline_at)`. The parent
+deadline participates only as a bound on the independently derived child
+window; the child deadline is never copied from the parent by default. If the
+cap is not strictly later than `scheduled_at`, reject the source as expired. V3-02's
 deadline is exclusive for work transitions: an operation at equality is
 expired. Handle date rollover in UTC and reject any datetime overflow; never
 wrap, clamp, or consult current time.
@@ -139,6 +146,9 @@ fixture; never access the primary checkout's `data/`.
   complete ordered descriptor unit; copied, forged, partial, reordered,
   subclassed, reflectively changed, non-COMMITTED, or reused-capability inputs
   fail closed before returning any candidate.
+- A supplied parent snapshot is reconstructed and fingerprint-compared to the
+  exact source-bound parent identity/fingerprint before its deadline is used;
+  a modified deadline or any other changed parent field rejects.
 - No caller-supplied choice can affect source membership, times, policy key or
   version, attempts, input ref/hash/bytes, route, or profile.
 - Creation/schedule use exact source `recorded_at`; test UTC 00:00/12:00
