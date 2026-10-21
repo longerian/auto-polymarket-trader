@@ -244,7 +244,11 @@ def test_market_competition_id_mapping():
     assert market_competition_id("sea") == "ita.1"
     assert market_competition_id("fl1") == "fra.1"
     assert market_competition_id(None) is None
-    assert market_competition_id("ucl") is None
+    # #443: UCL/UEL now map (euro-cup warehouse 补源); a genuinely
+    # unmapped competition still resolves to None
+    assert market_competition_id("ucl") == "ucl"
+    assert market_competition_id("uel") == "uel"
+    assert market_competition_id("mls") is None
 
 
 def test_production_resolver_falls_through_to_override_tier(tmp_path):
@@ -703,13 +707,14 @@ def test_v1s_provider_preserves_failure_reason(tmp_path, monkeypatch):
     # 1. team names absent from the warehouse → team_unresolved
     wiring = _v1s_pit_saturated_provider(unknown, at=lambda: None)()
     assert wiring["status"] == "build_failed:team_unresolved", wiring
-    # 2. teams resolve (unscoped competition so the empty fixtures
-    #    table does not empty the team set) but no fixture row for the
-    #    pairing → fixture_unresolved
+    # 2. teams resolve (competition left None so the empty fixtures
+    #    table does not empty the team set — before #443 "ucl" was
+    #    the unmapped equivalent) but no fixture row for the pairing
+    #    → fixture_unresolved
     known = SimpleNamespace(
         home_team="RC Celta de Vigo",
         away_team="FC Barcelona",
-        competition="ucl",
+        competition=None,
         kickoff_utc=kickoff,
     )
     wiring2 = _v1s_pit_saturated_provider(known, at=lambda: None)()

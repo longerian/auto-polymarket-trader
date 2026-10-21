@@ -29,6 +29,7 @@ from trader.football.providers import (
     api_football,
     clubelo,
     computed_elo,
+    espn,
     football_data,
     open_meteo,
     understat,
@@ -163,6 +164,8 @@ def ingest_free_providers(
     understat_leagues: Iterable[str] = (),
     understat_season_year: int | None = None,
     understat_runner=None,
+    espn_competitions: Iterable[str] = (),
+    espn_dates: Iterable[str] | None = None,
     raw_root=None,
     fetch: Fetch | None = None,
 ) -> FreeProviderIngestReport:
@@ -188,6 +191,16 @@ def ingest_free_providers(
     browser transport (tests); each league is isolated — a fetch or
     data failure records a ``fetch_failed`` outcome and never blocks
     the remaining providers or leagues.
+
+    ``espn_competitions``: optional ESPN euro-cup stage (issue #443;
+    subset of ``espn.ESPN_COMPETITIONS``, e.g. ``("ucl", "uel")``).
+    Default empty = OFF. Each competition × date scoreboard is one
+    isolated source (#196 Understat pattern): a fetch/payload/drift
+    failure records a ``fetch_failed`` outcome and never blocks the
+    remaining providers. ``espn_dates`` defaults to
+    :func:`espn.default_espn_dates` (today + 2-day lookback — euro
+    rounds spread over Tue/Wed evenings and the morning-after ingest
+    must still see yesterday's results).
     """
     fetched = canonical_utc(fetched_at or utc_now_iso())
     now_iso = now or fetched
@@ -305,6 +318,51 @@ def ingest_free_providers(
                 # acquisition instant) degrades ONLY this league's
                 # source for this run — observable here, never an
                 # uncaught crash that blocks anything else.
+                outcome.fail(f"{type(exc).__name__}: {exc}")
+            report.outcomes.append(outcome)
+
+    # -- ESPN euro cups (optional; UCL/UEL warehouse 补源, #443) ------
+    dates = (
+        list(espn_dates)
+        if espn_dates is not None
+        else espn.default_espn_dates()
+    )
+    for competition in espn_competitions:
+        try:
+            espn_slug = espn.espn_slug(competition)
+        except ValueError as exc:
+            outcome = IngestOutcome(
+                provider=espn.PROVIDER,
+                source=str(competition),
+                status="fetch_failed",
+            )
+            outcome.fail(f"ValueError: {exc}")
+            report.outcomes.append(outcome)
+            continue
+        for date in dates:
+            outcome = IngestOutcome(
+                provider=espn.PROVIDER,
+                source=f"{espn_slug}/{date}",
+                status="fresh",
+            )
+            try:
+                payload = espn.fetch_espn_scoreboard(
+                    competition, date=date, fetch=fetch
+                )
+                outcome = espn.ingest_espn_scoreboard(
+                    warehouse,
+                    payload,
+                    competition=competition,
+                    fetched_at=fetched,
+                    now=now_iso,
+                    raw_root=raw_root,
+                )
+                outcome.source = f"{espn_slug}/{date}"
+            except (ProviderFetchError, *_DRIFT_ERRORS) as exc:
+                # Same isolation gate as every other stage (#196
+                # Understat pattern): one competition-date outage
+                # degrades ONLY this source — observable here, never
+                # an uncaught crash blocking anything else.
                 outcome.fail(f"{type(exc).__name__}: {exc}")
             report.outcomes.append(outcome)
 

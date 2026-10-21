@@ -190,6 +190,41 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"elche cf", "elche"}),
     frozenset({"fc barcelona", "barcelona"}),
     frozenset({"sporting gijon", "sporting de gijon", "sp gijon"}),
+    # -- Euro cups UCL/UEL (issue #443: warehouse 补源, add-only). ----
+    # Variants for non-five-league euro participants: market display
+    # names / official club names / common English variants. Every
+    # group is disjoint with all variants above (import-time guard).
+    frozenset({"slavia prague", "slavia praha", "sk slavia praha"}),
+    frozenset({"sabah fk", "sabah"}),
+    frozenset({"psv eindhoven", "psv", "psv philips"}),
+    frozenset({"fc porto", "porto", "futebol clube do porto"}),
+    frozenset({"aek athens", "aek", "aek fc"}),
+    frozenset({"bodo glimt", "fk bodo glimt", "bodoe glimt",
+               "bodo/glimt"}),
+    frozenset({"fenerbahce", "fenerbahce sk", "fenerbahce as"}),
+    frozenset({"slovan bratislava", "sk slovan bratislava"}),
+    frozenset({"galatasaray", "galatasaray sk"}),
+    frozenset({"celtic", "celtic fc", "the celts"}),
+    frozenset({"shakhtar donetsk", "fc shakhtar donetsk"}),
+    frozenset({"gnk dinamo zagreb", "dinamo zagreb", "dinamo"}),
+    frozenset({"fc red bull salzburg", "red bull salzburg", "salzburg",
+               "rb salzburg"}),
+    frozenset({"sl benfica", "benfica"}),
+    frozenset({"sporting cp", "sporting clube de portugal",
+               "sporting lisbon", "sporting"}),
+    frozenset({"club brugge", "brugge", "club brugge kv"}),
+    frozenset({"feyenoord", "feyenoord rotterdam"}),
+    frozenset({"afc ajax", "ajax", "ajax amsterdam"}),
+    frozenset({"olympiacos", "olympiacos fc", "olympiakos"}),
+    frozenset({"ferencvaros", "ferencvarosi tc", "fradi"}),
+    frozenset({"bsc young boys", "young boys", "bsc young boys bern"}),
+    frozenset({"fc basel", "basel"}),
+    frozenset({"fc kobenhavn", "fc copenhagen", "copenhagen",
+               "kobenhavn"}),
+    frozenset({"maccabi tel aviv", "maccabi"}),
+    frozenset({"fk qarabag", "qarabag", "qarabag fk"}),
+    frozenset({"fc astana", "astana"}),
+    frozenset({"fk zalgiris", "zalgiris"}),
 )
 
 _ALIAS_INDEX: dict[str, frozenset[str]] = {}

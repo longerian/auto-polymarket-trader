@@ -270,6 +270,23 @@ def main(argv: list[str] | None = None) -> int:
         "default: derived from --season)",
     )
     parser.add_argument(
+        "--espn-competitions",
+        default="ucl,uel",
+        metavar="COMP[,COMP...]",
+        help="ingest the ESPN public euro-cup scoreboards for the "
+        "given canonical competitions (one of: ucl, uel; issue "
+        "#443). Default: ucl,uel. Pass an empty string to disable "
+        "the stage. Each competition x date is failure-isolated "
+        "inside the free-provider pass",
+    )
+    parser.add_argument(
+        "--espn-dates",
+        default=None,
+        metavar="YYYYMMDD[,YYYYMMDD...]",
+        help="explicit ESPN scoreboard dates (single dates only — the "
+        "API rejects ranges; default: today + 2-day lookback)",
+    )
+    parser.add_argument(
         "--skip-football-data", action="store_true"
     )
     parser.add_argument(
@@ -627,6 +644,24 @@ def main(argv: list[str] | None = None) -> int:
                 ]
             ),
             understat_season_year=args.understat_season_year,
+            espn_competitions=(
+                ()
+                if not args.espn_competitions
+                else [
+                    c.strip()
+                    for c in args.espn_competitions.split(",")
+                    if c.strip()
+                ]
+            ),
+            espn_dates=(
+                None
+                if not args.espn_dates
+                else [
+                    d.strip()
+                    for d in args.espn_dates.split(",")
+                    if d.strip()
+                ]
+            ),
             raw_root=raw_root,
         )
         print(report.summary())
