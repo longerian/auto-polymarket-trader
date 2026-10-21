@@ -40,8 +40,12 @@ GOLDEN_EURO_NAMES: dict[str, tuple[str, ...]] = {
     "slovan-bratislava": ("Slovan Bratislava", "SK Slovan Bratislava"),
     "psv-eindhoven": ("PSV Eindhoven", "PSV"),
     "porto": ("FC Porto", "Porto"),
-    "aek-athens": ("AEK Athens", "AEK"),
-    "bodo-glimt": ("Bodo/Glimt", "Bodo Glint", "FK Bodo/Glimt"),
+    # NOTE (review P1/P2): bare "AEK" removed — ambiguous names
+    # (AEK/Dinamo/Maccabi/Sporting) must stay team_unresolved, so it
+    # is no longer a golden variant. Non-ASCII ESPN display names
+    # (ø) added as golden variants for the ASCII-fold fix.
+    "aek-athens": ("AEK Athens", "AEK FC"),
+    "bodo-glimt": ("Bodo/Glimt", "Bodo Glint", "FK Bodo/Glimt", "Bodø/Glimt"),
     "napoli": ("Napoli", "SSC Napoli"),
     "manchester-city": ("Manchester City FC", "Man City"),
     "liverpool": ("Liverpool FC", "Liverpool"),
@@ -56,6 +60,7 @@ GOLDEN_EURO_NAMES: dict[str, tuple[str, ...]] = {
     "borussia-dortmund": ("Borussia Dortmund", "Dortmund"),
     "vfb-stuttgart": ("VfB Stuttgart", "Stuttgart"),
     "atletico-madrid": ("Atlético Madrid", "Atletico Madrid"),
+    "f-c-kbenhavn": ("F.C. København", "FC Copenhagen", "København"),
 }
 
 

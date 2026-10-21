@@ -271,13 +271,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--espn-competitions",
-        default="ucl,uel",
+        default=None,
         metavar="COMP[,COMP...]",
         help="ingest the ESPN public euro-cup scoreboards for the "
         "given canonical competitions (one of: ucl, uel; issue "
-        "#443). Default: ucl,uel. Pass an empty string to disable "
-        "the stage. Each competition x date is failure-isolated "
-        "inside the free-provider pass",
+        "#443). Default: DISABLED — matches the orchestrator default "
+        "(OFF) so existing scheduled ingests are not silently "
+        "switched onto the new stage (review P3); pass ucl,uel "
+        "explicitly to enable. Each competition x date is failure-"
+        "isolated inside the free-provider pass",
     )
     parser.add_argument(
         "--espn-dates",

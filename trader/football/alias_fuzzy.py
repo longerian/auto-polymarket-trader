@@ -72,6 +72,15 @@ LEAGUE_TO_COMP: dict[str, str] = {
 _LEAGUE_KEY_RE = re.compile(r"[\s_]+")
 
 
+#: Precomputed whitespace/underscore-collapsed lookup table (issue
+#: #443 review P3: module-level constant, not first-call function
+#: attribute state).
+_LEAGUE_LOOKUP_INDEX: dict[str, str] = {
+    _LEAGUE_KEY_RE.sub(" ", key).strip(): value
+    for key, value in LEAGUE_TO_COMP.items()
+}
+
+
 def _league_lookup(competition: str) -> str | None:
     """Whitespace/underscore-tolerant LEAGUE_TO_COMP lookup (both
     the query AND every key collapse through the same normalizer,
@@ -79,14 +88,7 @@ def _league_lookup(competition: str) -> str | None:
     normalized = _LEAGUE_KEY_RE.sub(" ", competition.strip().lower()).strip()
     if not normalized:
         return None
-    table = getattr(_league_lookup, "_index", None)
-    if table is None:
-        table = {
-            _LEAGUE_KEY_RE.sub(" ", key).strip(): value
-            for key, value in LEAGUE_TO_COMP.items()
-        }
-        _league_lookup._index = table  # type: ignore[attr-defined]
-    return table.get(normalized)
+    return _LEAGUE_LOOKUP_INDEX.get(normalized)
 
 #: Tokens that carry no team identity (club-legal suffixes etc.).
 STOPWORDS: frozenset[str] = frozenset(

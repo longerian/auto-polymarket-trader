@@ -354,6 +354,7 @@ def ingest_espn_scoreboard(
     fetch_utc = canonical_utc(fetched_at)
     competition_id = canonical_competition_id(key=competition)
     if isinstance(payload, dict):
+        document = payload
         from trader.football.snapshot import canonical_json
 
         payload_bytes = canonical_json(payload).encode("utf-8")
@@ -361,6 +362,15 @@ def ingest_espn_scoreboard(
         payload_bytes = payload if isinstance(payload, bytes) else str(
             payload
         ).encode("utf-8")
+        # parse ONCE here (review P3): malformed bytes defer to
+        # parse_espn_scoreboard below, which raises the contract
+        # ProviderDataError.
+        try:
+            import json as _json
+
+            document = _json.loads(payload_text(payload_bytes))
+        except ValueError:
+            document = None
     payload_hash = raw_payload_hash(payload_bytes)
     if raw_root is not None:
         artifact = persist_raw_artifact(
@@ -373,7 +383,7 @@ def ingest_espn_scoreboard(
         )
         outcome.raw_artifact = str(artifact)
 
-    events = parse_espn_scoreboard(payload)
+    events = parse_espn_scoreboard(document if document is not None else payload)
 
     # -- pass 1: normalize the whole payload, no writes yet ----------
     normalized: list[dict] = []
@@ -421,21 +431,8 @@ def ingest_espn_scoreboard(
         )
 
     # -- pass 2: write the fully validated payload ---------------------
-    league_name = None
-    if isinstance(payload, (str, bytes)):
-        import json as _json
-
-        try:
-            document = _json.loads(payload_text(payload))
-            leagues = document.get("leagues") or []
-            if leagues:
-                league_name = str(leagues[0].get("name") or "") or None
-        except ValueError:
-            league_name = None
-    else:
-        leagues = payload.get("leagues") or []
-        if leagues:
-            league_name = str(leagues[0].get("name") or "") or None
+    leagues = (document or {}).get("leagues") or [] if isinstance(document, dict) else []
+    league_name = str(leagues[0].get("name") or "") or None if leagues else None
     warehouse.upsert_competition(
         competition_id,
         league_name or competition_id.upper(),
@@ -443,7 +440,6 @@ def ingest_espn_scoreboard(
         now=now,
     )
     warehouse.alias_competition(PROVIDER, espn_slug(competition), competition_id)
-    outcome.teams_written += 1  # competition row counts as entity write
 
     for entry in normalized:
         event = entry["event"]

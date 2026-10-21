@@ -42,7 +42,11 @@ from trader.football.providers import espn
 from trader.football.providers.base import ProviderFetchError
 from trader.football.providers.orchestrator import ingest_free_providers
 from trader.football.research_wiring import resolve_fixture_for_candidate
-from trader.football.team_aliases import resolve_display_team
+from trader.football.team_aliases import (
+    match_team,
+    normalize_name,
+    resolve_display_team,
+)
 from trader.football.warehouse import FootballWarehouse
 
 NOW = "2026-10-21T01:30:00+00:00"
@@ -346,8 +350,9 @@ class TestEspnIngest:
         )
         assert outcome.status == "fresh"
         assert outcome.fixtures_written == 2
-        # 1 competition + 4 new euro teams
-        assert outcome.teams_written == 5
+        # 4 new euro teams (competition row no longer inflates the
+        # teams_written stat — review P3)
+        assert outcome.teams_written == 4
         assert outcome.observations_recorded == 1
         assert outcome.raw_artifact and Path(outcome.raw_artifact).exists()
 
@@ -594,6 +599,64 @@ class TestEuroAliases:
         assert market_competition_id(None) is None
         assert market_competition_id("MLS") is None
 
+    def test_bare_ambiguous_euro_names_fail_closed(self):
+        # review P1: AEK/Dinamo/Maccabi/Sporting are ambiguous inside
+        # the ESPN euro scope (Athens vs Larnaca, Zagreb vs Kyiv,
+        # Tel Aviv vs Haifa, CP vs Gijon) — a bare market name must
+        # raise team_unresolved, NEVER a persisted silent binding.
+        teams = [
+            ("aek-athens", "AEK Athens"),
+            ("dinamo-zagreb", "GNK Dinamo Zagreb"),
+            ("maccabi-tel-aviv", "Maccabi Tel Aviv"),
+            ("sporting-cp", "Sporting CP"),
+        ]
+        for bare in ("AEK", "Dinamo", "Maccabi", "Sporting"):
+            with pytest.raises(LookupError):
+                resolve_display_team(bare, teams)
+        # disambiguated full names still resolve
+        assert resolve_display_team("AEK Athens", teams) == "aek-athens"
+        assert resolve_display_team("Dinamo Zagreb", teams) == (
+            "dinamo-zagreb"
+        )
+        assert resolve_display_team("Maccabi Tel Aviv", teams) == (
+            "maccabi-tel-aviv"
+        )
+        assert resolve_display_team("Sporting Lisbon", teams) == (
+            "sporting-cp"
+        )
+
+    def test_non_ascii_espn_names_normalize_into_groups(self):
+        # review P2: ESPN live payloads report ``F.C. København`` /
+        # ``Bodø/Glimt``; the slug minter drops ø entirely, so without
+        # ASCII folding these names could never hit their curated
+        # groups (verified live: canonical_team_id('F.C. København')
+        # == 'f-c-kbenhavn').
+        # dots split into spaces (pre-existing punctuation rule)
+        assert normalize_name("F.C. København") == "f c kobenhavn"
+        assert normalize_name("FC København") == "fc kobenhavn"
+        assert normalize_name("Bodø/Glimt") == "bodo glimt"
+        assert normalize_name("Fenerbahçe SK") == "fenerbahce sk"
+        # real ESPN warehouse row vs market display name → 100
+        matched, candidates = match_team(
+            "FC Copenhagen", [("f-c-kbenhavn", "F.C. København")]
+        )
+        assert matched == "f-c-kbenhavn"
+        assert candidates[0].score == 100
+        matched, candidates = match_team(
+            "Bodo Glimt", [("bodo-glimt", "Bodø/Glimt")]
+        )
+        assert matched == "bodo-glimt"
+        assert candidates[0].score == 100
+        # groups still bind through both shapes
+        teams = [
+            ("f-c-kbenhavn", "F.C. København"),
+            ("bodo-glimt", "Bodø/Glimt"),
+        ]
+        assert resolve_display_team("Copenhagen", teams) == (
+            "f-c-kbenhavn"
+        )
+        assert resolve_display_team("FK Bodø/Glimt", teams) == "bodo-glimt"
+
     def test_token_fuzzy_resolves_euro_display_names(self):
         teams = [
             ("bodo-glimt", "Bodo/Glimt"),
@@ -697,8 +760,19 @@ class TestV1sEuroEndToEnd:
         _seed_euro_universe(wh)
         # pre-#443 this raised team_unresolved (warehouse had no euro
         # teams at all); now the ESPN-seeded set resolves.
-        for name in ("Slavia Prague", "AEK Athens", "Porto"):
-            assert canonical_team_id(name) or True  # slug helper intact
+        rows = [
+            (str(r[0]), str(r[1]))
+            for r in wh.conn.execute(
+                "SELECT canonical_team_id, name FROM teams"
+            ).fetchall()
+        ]
+        for name, expected in (
+            ("Slavia Prague", "slavia-prague"),
+            ("AEK Athens", "aek-athens"),
+            ("Porto", "fc-porto"),
+        ):
+            matched, _ = match_team(name, rows)
+            assert matched == expected, (name, matched)
         candidate = self.candidate()
         try:
             resolve_fixture_for_candidate(wh, candidate)
