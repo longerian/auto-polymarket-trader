@@ -28,7 +28,10 @@ competing starts serialize with the loser rejecting. The kernel-edge
 matrix covers before-scheduled (created equals scheduled there), at
 and after the deadline, wrong attempt, wrong token, at and after the
 lease expiry (the stale claim), a scheduled never-claimed child, and
-a selected id outside or ambiguous within the exact batch. Injected
+a selected id outside the exact batch — while the schema's existing
+UNIQUE constraint on the persisted binding's ``child_job_id`` keeps
+the ambiguous batch, a duplicated persisted child id, unrepresentable
+at all. Injected
 insert/update/commit failures prove a confirmed rollback leaves no
 start, an uncertain outcome is the one fixed unknown failure
 resolvable only by strict reread or replay, and no partial,
@@ -1078,16 +1081,27 @@ def test_persisted_corruption_never_becomes_a_repair_or_start(
                 tuple(row.values()),
             )
         elif corrupt == "ambiguous-duplicate":
-            # Unit 2's binding is rewired to unit 1's child job id, so
-            # the requested id would name two units of the persisted
-            # set: the exact complete-batch proof fails first, and the
-            # id can never resolve to exactly one child.
-            conn.execute(
-                "UPDATE daily_review_sidecar_child_job_bindings "
-                "SET child_job_id = (SELECT child_job_id FROM "
-                "daily_review_sidecar_child_job_bindings "
-                "WHERE unit_ordinal = 1) WHERE unit_ordinal = 2"
-            )
+            # A duplicated persisted child id — the requested id
+            # naming two units of one batch — is unrepresentable
+            # through this schema: the existing UNIQUE constraint on
+            # ``daily_review_sidecar_child_job_bindings.child_job_id``
+            # rejects the rewiring mutation itself, so an ambiguous
+            # batch can never exist for the START gate (or any seam)
+            # to observe, and the failed mutation changes nothing.
+            duplicate_bindings = _bindings_snapshot(scene.store)
+            duplicate_jobs = _jobs_snapshot(scene.store)
+            duplicate_events = _events_snapshot(scene.store)
+            with pytest.raises(sqlite3.IntegrityError):
+                conn.execute(
+                    "UPDATE daily_review_sidecar_child_job_bindings "
+                    "SET child_job_id = (SELECT child_job_id FROM "
+                    "daily_review_sidecar_child_job_bindings "
+                    "WHERE unit_ordinal = 1) WHERE unit_ordinal = 2"
+                )
+            assert _bindings_snapshot(scene.store) == duplicate_bindings
+            assert _jobs_snapshot(scene.store) == duplicate_jobs
+            assert _events_snapshot(scene.store) == duplicate_events
+            return
         elif corrupt == "child-projection-drift":
             conn.execute(
                 "UPDATE jobs SET attempt_count = 2 WHERE job_id = "
