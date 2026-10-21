@@ -564,6 +564,14 @@ child-input payload, publication intent, or commit record and can
 never return a publication ``COMMITTED`` disposition; on Windows both
 operations fail with the one fixed durability rejection before the
 first filesystem mutation.
+
+The isolated V3-04V3d4c1 source-bound child-envelope policy module
+``trader.application.sidecar_child_envelope_policy`` is deliberately
+NOT imported or re-exported here: the frozen ADR forbids any runtime,
+scheduler, Product Control, CLI, UI, V2, or trading module from
+importing it, and importing this package would execute this ``__init__``
+— so consumers must import that module directly and every package-level
+import fence keeps proving it stays unloaded by package import.
 """
 
 from trader.application.product_control_read import (

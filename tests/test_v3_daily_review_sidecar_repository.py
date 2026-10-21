@@ -2205,7 +2205,10 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # public operation delegates the POSIX content/commit
         # publication mechanics to that same private seam extended by
         # its frozen plan (likewise no SQLite surface; the sole
-        # COMMITTED disposition is filesystem evidence only);
+        # COMMITTED disposition is filesystem evidence only), and
+        # V3-04V3d4c1 added the pure source-bound child-envelope
+        # policy module (zero IO and no SQLite surface; pure
+        # candidate evidence only);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2234,6 +2237,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_input_content_root.py",
             "sidecar_child_input_staging.py",
             "sidecar_child_input_publication.py",
+            "sidecar_child_envelope_policy.py",
             "sidecar_parent_sequence4_proof.py",
             "sidecar_unified_structural_proof.py",
         ):
