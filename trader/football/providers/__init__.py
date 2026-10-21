@@ -82,6 +82,15 @@ from trader.football.providers.football_data_fixtures import (
     fetch_fixtures_csv,
     ingest_football_data_fixtures,
 )
+from trader.football.providers.espn import (
+    ESPN_COMPETITIONS,
+    default_espn_dates,
+    espn_slug,
+    fetch_espn_scoreboard,
+    ingest_espn_scoreboard,
+    parse_espn_scoreboard,
+    scoreboard_url,
+)
 from trader.football.providers.open_meteo import (
     FORECAST_URL,
     SINGLE_RUNS_URL,
@@ -118,6 +127,7 @@ __all__ = [
     "FOOTBALL_DATA_DIVISIONS",
     "FOOTBALL_DATA_FIXTURES_URL",
     "FORECAST_URL",
+    "ESPN_COMPETITIONS",
     "FreeProviderIngestReport",
     "IngestOutcome",
     "ProviderDataError",
@@ -133,7 +143,9 @@ __all__ = [
     "build_and_persist_snapshot",
     "build_pit_forecast_url",
     "compute_elo_table",
-    "fetch_fixtures_csv",
+    "default_espn_dates",
+    "espn_slug",
+    "fetch_espn_scoreboard",
     "fetch_understat_dates_data",
     "http_fetch_bytes",
     "http_fetch_text",
@@ -141,6 +153,7 @@ __all__ = [
     "ingest_api_football_payload",
     "ingest_clubelo_ratings",
     "ingest_computed_elo_ratings",
+    "ingest_espn_scoreboard",
     "ingest_football_data_fixtures",
     "ingest_football_data_season",
     "ingest_free_providers",
@@ -151,6 +164,7 @@ __all__ = [
     "parse_clubelo_csv",
     "parse_football_data_csv",
     "parse_forecast_payload",
+    "parse_espn_scoreboard",
     "parse_understat_dates_data",
     "persist_raw_artifact",
     "quarantine_raw_artifacts",
@@ -159,6 +173,7 @@ __all__ = [
     "scan_raw_integrity",
     "record_weather_fetch_failure",
     "resolve_api_key",
+    "scoreboard_url",
     "season_code",
     "weather_at_kickoff",
 ]

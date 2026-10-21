@@ -52,7 +52,43 @@ LEAGUE_TO_COMP: dict[str, str] = {
     "fl1": "fra.1",
     "ligue_1": "fra.1",
     "fra.1": "fra.1",
+    # -- euro cups (issue #443: UCL/UEL warehouse 补源) ---------------
+    "ucl": "ucl",
+    "champions_league": "ucl",
+    "champions league": "ucl",
+    "uefa champions league": "ucl",
+    "uefa.champions": "ucl",
+    "uel": "uel",
+    "europa_league": "uel",
+    "europa league": "uel",
+    "uefa europa league": "uel",
+    "uefa.europa": "uel",
 }
+
+#: Whitespace-tolerant lookup: market competition strings arrive in
+#: many shapes ("UCL", "Uefa Champions League", "champions_league");
+#: underscores and repeated spaces collapse before the table lookup
+#: so every key above matches its spaced/underscored siblings too.
+_LEAGUE_KEY_RE = re.compile(r"[\s_]+")
+
+
+#: Precomputed whitespace/underscore-collapsed lookup table (issue
+#: #443 review P3: module-level constant, not first-call function
+#: attribute state).
+_LEAGUE_LOOKUP_INDEX: dict[str, str] = {
+    _LEAGUE_KEY_RE.sub(" ", key).strip(): value
+    for key, value in LEAGUE_TO_COMP.items()
+}
+
+
+def _league_lookup(competition: str) -> str | None:
+    """Whitespace/underscore-tolerant LEAGUE_TO_COMP lookup (both
+    the query AND every key collapse through the same normalizer,
+    so ``la_liga`` ≡ ``la liga`` ≡ ``la  liga`` all resolve)."""
+    normalized = _LEAGUE_KEY_RE.sub(" ", competition.strip().lower()).strip()
+    if not normalized:
+        return None
+    return _LEAGUE_LOOKUP_INDEX.get(normalized)
 
 #: Tokens that carry no team identity (club-legal suffixes etc.).
 STOPWORDS: frozenset[str] = frozenset(
@@ -104,8 +140,7 @@ def market_competition_id(competition: str | None) -> str | None:
     """
     if not competition:
         return None
-    key = competition.strip().lower()
-    return LEAGUE_TO_COMP.get(key)
+    return _league_lookup(competition)
 
 
 def normalize_tokens(name: str) -> list[str]:
