@@ -184,3 +184,26 @@ the registration boundary, claim/lease policy, retry classification/backoff,
 child lifecycle, sequence 5+, Agent output, COLLECT/FINALIZE, parent finish,
 global completeness/GREEN, adapters, Product Control, Prefect, scheduler,
 UI/runtime, V3-10 cutover, and all trading authority.
+
+## Codex independent implementation review — PASS
+
+Codex independently reviewed the exact implementation head
+`89c9e5273da1659cbfeb5e027b98147c9b8d4733` after same-session R1–R3
+corrections. R1 removed the policy from the general `trader.application`
+exports and added a fresh-process import-boundary guard. R2 made each result
+constructor prove its canonical policy proof belongs to its exact candidate
+batch. R3 bound the complete parent, descriptor, inventory, and checkpoint
+provenance plus every unit/proof/spec object to the same exact input bytes,
+with closed top-level and unit proof key sets and digest-recomputed forgery
+regressions. Source authenticity remains at the derivation boundary. The
+implementation creates no registration, publication, scheduling, runtime, or
+trading authority.
+
+Codex independently ran the focused policy and package/import-boundary checks:
+**26 passed**. The complete local V3 suite passed: **5,614 passed, 113
+skipped**. Changed-file Ruff check and format, compilation, and
+`git diff --check` also passed; the worktree is clean. This is local review
+evidence, not a claim of Linux CI.
+
+The exact PR head still requires Linux `focused-tests`,
+`v3-characterization`, and `full-suite` green before merge only to `v3`.
