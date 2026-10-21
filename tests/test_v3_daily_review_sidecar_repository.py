@@ -2208,11 +2208,16 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # COMMITTED disposition is filesystem evidence only), and
         # V3-04V3d4c1 added the pure source-bound child-envelope
         # policy module (zero IO and no SQLite surface; pure
-        # candidate evidence only), and V3-04V3d4c2 added the
+        # candidate evidence only), V3-04V3d4c2 added the
         # atomic all-unit child registration module over the same
         # public values whose one write transaction delegates to the
         # one new private registration writer seam behind the store
-        # factory (the only write authority of this family, never
+        # factory (the only all-unit write authority of this family,
+        # never exported from the package public API), and
+        # V3-04V3d4c3 added the exact registered-child claim module
+        # over the same public values whose one write transaction
+        # delegates to the one new private claim writer seam behind
+        # the store factory (one explicitly named child only, never
         # exported from the package public API);
         # every other application module —
         # the Product Control read/store boundary this fence was
@@ -2244,6 +2249,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_input_publication.py",
             "sidecar_child_envelope_policy.py",
             "sidecar_child_registration.py",
+            "sidecar_child_claim.py",
             "sidecar_parent_sequence4_proof.py",
             "sidecar_unified_structural_proof.py",
         ):
