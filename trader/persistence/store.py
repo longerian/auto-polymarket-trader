@@ -59,6 +59,10 @@ from trader.persistence.sidecar_child_registration_store import (
     _CHILD_REGISTRATION_REPOSITORY_CAPABILITY,
     SidecarChildRegistrationRepository,
 )
+from trader.persistence.sidecar_child_start_store import (
+    _CHILD_START_REPOSITORY_CAPABILITY,
+    SidecarChildStartRepository,
+)
 from trader.persistence.sidecar_parent_sequence4_read import (
     _PARENT_SEQUENCE4_READ_REPOSITORY_CAPABILITY,
     SidecarParentSequence4ReadRepository,
@@ -102,6 +106,7 @@ class CandidateStore:
         unified_scene_read_repository: SidecarUnifiedSceneReadRepository,
         _child_registration_repository: SidecarChildRegistrationRepository,
         _child_claim_repository: SidecarChildClaimRepository,
+        _child_start_repository: SidecarChildStartRepository,
     ) -> None:
         self.conn = conn
         self.path = path
@@ -115,6 +120,7 @@ class CandidateStore:
         self._unified_scene_read_repository = unified_scene_read_repository
         self._child_registration_repository = _child_registration_repository
         self._child_claim_repository = _child_claim_repository
+        self._child_start_repository = _child_start_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
@@ -168,6 +174,9 @@ class CandidateStore:
             child_claim_repository = SidecarChildClaimRepository(
                 conn, _CHILD_CLAIM_REPOSITORY_CAPABILITY
             )
+            child_start_repository = SidecarChildStartRepository(
+                conn, _CHILD_START_REPOSITORY_CAPABILITY
+            )
         except BaseException:
             conn.close()
             raise
@@ -184,6 +193,7 @@ class CandidateStore:
             unified_scene_read_repository,
             child_registration_repository,
             child_claim_repository,
+            child_start_repository,
         )
 
     def repository(self) -> CandidateRepository:
@@ -291,6 +301,17 @@ class CandidateStore:
     # scheduling, or lease derivation, connects to no scheduler,
     # runtime, Agent, Product Control, CLI, or V2 surface, and is never
     # a second SQLite truth.
+
+    # The V3-04V3d4c4 exact registered-child START writer is likewise
+    # deliberately NOT exposed through any public accessor: the same
+    # frozen surface guards hold ``CandidateStore``'s public names free
+    # of every child-start seam token. The repository is constructed
+    # once per store in ``open`` and reachable only through the private
+    # ``_child_start_repository`` field consumed by the one application
+    # start seam of that slice; it performs no scan, selection,
+    # scheduling, or lease renewal/reclaim, asserts no external runtime
+    # fact, connects to no scheduler, runtime, Agent, Product Control,
+    # CLI, or V2 surface, and is never a second SQLite truth.
 
     def publication_repository(self, root: str | Path) -> AgentPublicationRepository:
         """The narrow V3-03C2b immutable publication repository.
