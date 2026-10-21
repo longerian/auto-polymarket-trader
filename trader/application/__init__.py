@@ -584,6 +584,19 @@ must import that module directly, every package-level import fence
 keeps proving it stays unloaded by package import, and the private
 writer seam stays reachable only through the store factory's
 private construction plumbing, with no public store accessor.
+
+The isolated V3-04V3d4c3 exact registered-child claim module
+``trader.application.sidecar_child_claim`` is likewise deliberately
+NOT imported or re-exported here: it is the one narrow claim
+authority of that slice over the already-open isolated V3 store and
+the exact complete d4c2-registered batch, the frozen ADR forbids any
+scheduler, runtime, Agent, Product Control, CLI, UI, V2, or trading
+module from importing it, and importing this package would execute
+this ``__init__`` — so consumers must import that module directly,
+every package-level import fence keeps proving it stays unloaded by
+package import, and the private writer seam stays reachable only
+through the store factory's private construction plumbing, with no
+public store accessor.
 """
 
 from trader.application.product_control_read import (
