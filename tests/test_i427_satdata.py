@@ -674,6 +674,49 @@ def test_v1s_shadow_phase_dry_run_writes_samples(tmp_path, monkeypatch):
     conn.close()
 
 
+def test_v1s_provider_preserves_failure_reason(tmp_path, monkeypatch):
+    """Reason fidelity (#427 follow-up, 2026-10-21 triage).
+
+    Production 10/19-10/21 samples logged 24/26 saturation failures as
+    ``build_failed:fixture_unresolved`` while the real cause was
+    ``team_unresolved`` (warehouse has no UCL/UEL teams). The V1S
+    provider must surface the resolver's true reason prefix, not
+    collapse every LookupError to fixture_unresolved.
+    """
+    from trader.cli import _v1s_pit_saturated_provider
+    from trader.football.warehouse import FootballWarehouse
+
+    conn = _make_db(tmp_path / "wh.db")
+    stub = StubWarehouse(conn)
+    monkeypatch.setattr(
+        FootballWarehouse, "open", classmethod(lambda cls: stub)
+    )
+    kickoff = datetime.now(tz=UTC) + timedelta(days=3)
+    from types import SimpleNamespace
+
+    unknown = SimpleNamespace(
+        home_team="FK Shakhtar Donetsk",
+        away_team="MH Hapoel Be'er Sheva",
+        competition="ucl",
+        kickoff_utc=kickoff,
+    )
+    # 1. team names absent from the warehouse → team_unresolved
+    wiring = _v1s_pit_saturated_provider(unknown, at=lambda: None)()
+    assert wiring["status"] == "build_failed:team_unresolved", wiring
+    # 2. teams resolve (unscoped competition so the empty fixtures
+    #    table does not empty the team set) but no fixture row for the
+    #    pairing → fixture_unresolved
+    known = SimpleNamespace(
+        home_team="RC Celta de Vigo",
+        away_team="FC Barcelona",
+        competition="ucl",
+        kickoff_utc=kickoff,
+    )
+    wiring2 = _v1s_pit_saturated_provider(known, at=lambda: None)()
+    assert wiring2["status"] == "build_failed:fixture_unresolved", wiring2
+    conn.close()
+
+
 def test_quota_gate_three_states(tmp_path):
     # state 1: kimi direct — no transition
     ok_kimi = SimpleNamespace(
