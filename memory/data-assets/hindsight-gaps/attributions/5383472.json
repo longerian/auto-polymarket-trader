@@ -1,0 +1,20 @@
+{
+  "task_id": "2026-10-21-hindsight-5383472-a1",
+  "phase": "hindsight_attribution",
+  "parent_run_id": "daily-review-2026-10-21",
+  "market_id": "5383472",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Forecast (home 0.46 / draw 0.27 / away 0.27, medium confidence) already encoded the key risk in its contrary_case: Fenerbahce's European fragility (1 pt from 2 games, GF 1 GA 7, 0-6 at Villa four days before) against a Slavia side that had shown attacking capability (2 goals vs Lens). The realized draw 2-2 was an outcome inside the model's 27% draw mass and consistent with the documented European-fragility scenario; the research artifact's evidence[] covered standings, both sides' recent form, H2H, and Slavia's absentee list, and no verifiable pre-cutoff missing signal could be identified. External web search/fetch was unavailable during this hindsight run (DNS blocked, zero search results), so no additional post-match journalistic evidence could be gathered; attribution rests on the deterministic settlement fact plus the decision-time artifact. Therefore this is classified as match variance rather than research gap, execution of known risk (the draw was not the singled-out contrary scenario but was within it), or post-decision information.",
+  "decision_cutoff_at": "2026-10-19T00:08:23.235755Z",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Fenerbahçe SK vs. SK Slavia Praha ended 2-2; winning outcome: draw",
+      "post_match_source_url": "polymarket://gamma/resolution/5383472",
+      "post_match_source_name": "Polymarket gamma resolution (settlement fact #333, injected in delegation envelope)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-20T18:55:45.933201Z",
+      "reliability_note": "Deterministic settlement fact injected by orchestrator (#333), verbatim preserved; authoritative for score and outcome. Used as match_data because all external web sources were unreachable during this hindsight run (DNS resolution blocked / zero search results); no independent journalistic corroboration was obtainable, and no claims beyond the settlement fact are asserted."
+    }
+  ],
+  "missing_signal_candidates": []
+}

@@ -1,0 +1,40 @@
+{
+  "market_id": "5409388",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Decision-time forecast gave away 0.31 (vs home 0.42 / draw 0.27), and the artifact's contrary_case explicitly identified the realized away-win path (PSV elite domestic attack, xG 2.37/match; Porto 0 points and 5 conceded in Europe; Porto form built on weaker domestic opposition). The realized outcome was a tight 0-1 decided by a single 57th-minute goal (Guus Til, Sven Mijnans assist) in a match post-match reports describe as 'hard-earned' for PSV. A 31% probability materializing is within normal match variance, not a tail requiring a missing-signal explanation. Known limitations (stale Pepi injury note, missing H2H, unresolved UCL standings conflict, no fixture-specific lineup) were documented at decision time; official lineups are published ~1h before kickoff (2026-10-20 evening), i.e. after the 2026-10-19T00:07:32Z cutoff, so lineup uncertainty was structurally irreducible pre-cutoff rather than a research gap. No concrete evidence found of a decisive team-news or injury development publicly breaking between cutoff and kickoff.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "PSV beat Porto 1-0 at Estádio do Dragão in Champions League matchday 3 on 2026-10-20; the only goal came from Guus Til (57', assist Sven Mijnans), HT 0-0.",
+      "post_match_source_url": "https://www.myfootballfacts.com/match/uefa-champions-league-2026-27-porto-vs-psv-2026-10-20/",
+      "post_match_source_name": "My Football Facts - FC Porto v PSV Eindhoven 0-1 match report",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-21T00:00:00Z",
+      "reliability_note": "Structured match-data page (scorer, minute, assist, venue); indexed ~1 day post-match; published_at approximate to nearest day (UTC), tz-aware."
+    },
+    {
+      "post_match_claim": "PSV secured a hard-earned 1-0 win over winless Porto; the Dutch visitors took a 57th-minute lead when they got in down the right and Guus Til converted Sven Mijnans' shot at the back post.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/cvj6jrlxejjdt",
+      "post_match_source_name": "BBC Sport live report - Porto 0-1 PSV Eindhoven",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-20T22:00:00Z",
+      "reliability_note": "BBC Sport live page, high reliability; published_at estimated from search-index age (~15-16h before 2026-10-21T13:00Z), tz-aware UTC, approximate to nearest hour."
+    },
+    {
+      "post_match_claim": "PSV overcame the odds at the Estádio do Dragão, running out 1-0 winners over FC Porto to grab their first Champions League win of the campaign while Porto remained winless in Europe.",
+      "post_match_source_url": "https://www.flashscore.com/news/soccer-champions-league-fc-porto-psv-report-october-20-2026/EsgAPVFG/",
+      "post_match_source_name": "Flashscore match report - Porto slip up again as Dutch champions PSV grab first Champions League win",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-21T03:00:00Z",
+      "reliability_note": "Aggregator news report, medium-high reliability for scoreline and context; published_at estimated from search-index age (~10h before 2026-10-21T13:00Z), tz-aware UTC, approximate to nearest hour."
+    },
+    {
+      "post_match_claim": "Final score FC Porto 0-1 PSV with full player stats registered under ESPN gameId 401915398 (2026-10-20), consistent with a single-goal away win.",
+      "post_match_source_url": "https://www.espn.com/soccer/player-stats/_/gameId/401915398",
+      "post_match_source_name": "ESPN - FC Porto 0-1 PSV (Oct 20, 2026) player stats",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-20T23:00:00Z",
+      "reliability_note": "ESPN structured match data, high reliability; page populated post-match (kickoff ~2026-10-20T19:00Z); published_at approximate to nearest hour, tz-aware UTC."
+    }
+  ],
+  "missing_signal_candidates": []
+}

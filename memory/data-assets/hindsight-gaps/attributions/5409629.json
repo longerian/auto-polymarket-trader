@@ -1,0 +1,39 @@
+{
+  "market_id": "5409629",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "VfB Stuttgart 1-1 Atlético Madrid (2026-10-20): Leweling gave Stuttgart the lead; Julián Alvarez equalised in the second half as 10-man Atlético held on for the draw.",
+      "post_match_source_url": "https://www.beinsports.com/en-mena/football/uefa-champions-league/articles-video/atl%C3%A9tico-earn-a-1-1-draw-with-vfb-stuttgart-despite-playing-with-10-men-in-the-uefa-champions-league-2026-10-20",
+      "post_match_source_name": "beIN Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-20T22:00:00Z",
+      "reliability_note": "Professional media match report; published_at approximated from search-index timestamp (UTC), consistent with full-time ~21:50 local (+02:00); web_fetch of full article blocked by network policy, claim taken from indexed snippet."
+    },
+    {
+      "post_match_claim": "Stuttgart dominated long stretches against Atlético and squandered the win despite a man advantage; a 'deep-sleep moment' (Tiefschlaf-Moment) cost them the lead after Leweling's opener.",
+      "post_match_source_url": "https://www.kicker.at/stuttgart-gegen-atl-madrid-2026-champions-league-5264378/spielbericht",
+      "post_match_source_name": "kicker (AT)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-20T22:30:00Z",
+      "reliability_note": "German-language professional match report (Spielbericht); published_at approximated from search-index '16 hours ago' relative to retrieval ~2026-10-21T13:30Z; fetch blocked, claim from indexed snippet."
+    },
+    {
+      "post_match_claim": "Julián Alvarez scored his first goal of the season to help 10-man Atlético earn the draw at Stuttgart.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/cqvg0d2vlyyzt",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-20T21:55:00Z",
+      "reliability_note": "BBC live-report page; published_at approximated from full-time timing (~21:50 local CEST = 19:50 UTC is kick-off-dependent; timestamp estimated from search-index '16 hours ago'); fetch blocked, claim from indexed snippet."
+    },
+    {
+      "post_match_claim": "Sky Sport DE: Stuttgart missed the win against Atlético despite a strong performance and numerical superiority (Überzahl); Hoeneß's side, disappointing domestically, led through Leweling.",
+      "post_match_source_url": "https://sport.sky.de/fussball/artikel/vfb-stuttgart-verpasst-sieg-gegen-atletico-madrid-trotz-starker-leistung-und-ueberzahl/13601579/34171",
+      "post_match_source_name": "Sky Sport Deutschland",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-20T22:15:00Z",
+      "reliability_note": "German professional media; published_at approximated from search-index '16 hours ago' at retrieval time ~2026-10-21T13:30Z (UTC ≈ 2026-10-21T05:30Z minus 16h ≈ 2026-10-20T22:15Z); fetch blocked, claim from indexed snippet."
+    }
+  ],
+  "missing_signal_candidates": []
+}

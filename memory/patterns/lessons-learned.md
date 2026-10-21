@@ -24,7 +24,7 @@
 
 ### 1.5 欧冠淘汰赛平局风险（观察；2026-09-09 修正）
 - 两回合制淘汰赛平局/冷门概率显著高于联赛（Lyon 次回合主负 Fenerbahçe 等）
-- **修正**：欧冠联赛阶段（单场 Swiss 模型）样本 71.7%，8/27 附加赛冷门期主要来自两回合制；0.43 门槛观察期继续
+- **修正**：欧冠联赛阶段（单场 Swiss 模型）样本 60 场 70.0%，8/27 附加赛冷门期主要来自两回合制；0.43 门槛观察期继续
 
 ### 2. 低概率区间风险（观察）
 - 0.45 区间的预测可靠性存疑；**观察假设**: 0.50 以下概率可能不适合入场（待更大样本验证）
@@ -39,7 +39,8 @@
 - 0.60+ 区间小样本可靠，但欧战/豪门高概率≠确定性（红星 0.81 ❌、PSG 平雷恩 ❌、Chelsea home 0.81 ❌）
 - 9/13 反例：Bayern away 0.85 ✅、Man City 德比客胜 ✅、Barcelona 客胜 ✅
 - **10/13 hindsight 证据（5009049 Augsburg-Bayern 2-2）**：0.84 away 高概率 miss——德甲历史最快进球（8.4 秒 Neuer 开球失误）+ VAR 越位取消扳平 + Kane 中楣，纯比赛方差，无赛前可知信号
-- **10/14 证据（双 miss，待 3a drain）**：Inter-Brugge 0.79 home ❌（客胜爆冷）+ Viking-Bayern 0.88 away ❌（平局，Bayern 连续第二场 draw miss）——**Bayern 欧战 MD 周轮换/赛程拥塞应作为 T-2 lineup 必查项加权核对**（与 #7 交叉）
+- **10/14 证据（双 miss，已 drain）**：Inter-Brugge 0.79 home ❌（客胜爆冷）+ Viking-Bayern 0.88 away ❌（平局）——**Bayern 欧战 MD 周轮换/赛程拥塞应作为 T-2 lineup 必查项加权核对**（与 #7 交叉）
+- **10/21 证据（已 drain）**：Porto-PSV 0.65 home ❌（0-1 客胜，Til 57'；contrary_case 已列 PSV 客胜路径）——中带欧战 miss 归 match_variance
 - 豪门轮换幅度（周中欧战后）仍是 T-2 lineup 确认时的必查项（9/12 Liverpool 0-0 教训）
 
 ### 5. MLS 中游对决平局/冷门高发（观察）
@@ -51,17 +52,17 @@
 ### 7. 多线作战轮换不确定性（观察）
 - **观察假设**: 密集赛程（<3天休息）场景降低 confidence（待 shadow 验证）
 - 9/5 证据：Schalke 0-0 Bayern；9/12 证据：Liverpool 0-0 Fulham；9/13 对照：Atalanta 欧战拥塞 → 1-2 Cagliari
-- **10/13 对照**：Atalanta-Venezia 主胜 ✅；**10/14 反证**：Viking-Bayern 0.88 ❌（拜仁周中欧战 MD 后联赛客平弱旅）——欧战 MD 周后的联赛豪门客场是高危场景，drain 后定分类
+- **10/13 对照**：Atalanta-Venezia 主胜 ✅；**10/14 反证**：Viking-Bayern 0.88 ❌（拜仁周中欧战 MD 后联赛客平弱旅）——欧战 MD 周后的联赛豪门客场是高危场景
 
 ### 8. 五五开比赛应跳过（观察）
 - **观察假设**: 概率<0.52 且 confidence=low 场景自动 veto（待 shadow 验证）
 - **已裁定（2026-10-01）**：与 #2 同源进入 v1.3.0 shadow 的 hypothesis 参考；此后每日带日期证据一律记入 lesson-stats.md 的 #8 feed（#425 分离），本节不再追加
 
 ### 9. 执行仍是瓶颈
-- paper 累计 274 笔 +63.32 USD（10/15 canonical 后，本批 +29.12 其中 edge-sized-v2 大单 +18.72）；10/15 批 paper 净 +29.12
+- paper 累计 329 笔 +108.90 USD（10/21 canonical 后，本批 -3.59）；10/21 批 paper 净 -3.59
 
-### 10. 欧洲主流联赛开季强势（观察，2026-08-26 新增；2026-09-11 再修正；2026-10-15 更新）
-- epl 样本 65 场胜率 47.7%（10/14-15 无新 epl 结算，维持）；条目维持 0.45 观察期
+### 10. 欧洲主流联赛开季强势（观察，2026-08-26 新增；2026-09-11 再修正；2026-10-20 更新）
+- epl 样本 71 场胜率 52.1%（10/20-21 无新 epl 结算，维持）；条目维持 0.45 观察期
 - **观察假设**: 开季前 4-6 轮对 epl 0.55 以下 leading probability 谨慎（待 shadow 验证）
 
 ### 11. ⚠️ 数据基础设施风险（2026-08-29 新增）
@@ -74,30 +75,28 @@
 - 与 #2 一并作为 v1.3.0 shadow 的 hypothesis 参考
 - **已裁定（2026-10-01）**：draw 集中风险定性为周末联赛批现象；此后每日带日期证据/反向注记一律记入 lesson-stats.md 的 #12 feed（#425 分离），本节不再追加
 
-### 13. Hindsight 归因积累画像（2026-09-11 汇总；2026-10-15 更新）
-- 已完成 55 场错误市场归因：**research_gap 5 场**（9/12 Villa-Forest、9/20 Nice-Lille、9/20 Depor-Betis、9/20 Atlético-Real、9/20 Paderborn-Hoffenheim）——其余绝大多数为 execution_of_known_risk 与 match_variance
-- **2026-10-15 run（drain 3 全部成功）**：5009117 Man Utd-Tottenham（match_variance：research home 仅 0.45，补时被 10 人热刺扳平，定价内残差；pick 0.57 vs research 0.45 为校准问题）；5009062 Lorient-Paris FC（match_variance：Paris FC 60% 控球 17 射压制但 0-1，conversion variance；#383 date-only 时间戳由编排层按 4319490 先例规范化后 promote 成功）；5009024 Monaco-Toulouse（match_variance：2-0 领先后 48'/59' 连丢，contrary_case 已列 draw 0.25 定价内）
-- **10/14 checkpoint 漂移事件**：10/14 run 声称已写 checkpoint 但 state.json 未落地（updated_at 停留 10/13）；10/15 管线 reconcile 捕获并由编排层修复（5009006 backfill + 10/14 三场错误市场补登记）——**run 收尾建议用 pipeline --step hindsight-reconcile dry-run 自检**
-- **pending 剩余 11 场**（4319528/5057123/5057134/5065336/5114397/5134409/5158620/5158627/5158638/5184010/5184014）
-- 含义：miss 主要不是"漏查信号"而是"已知风险下注"与"随机性"；missing-signals 登记表维持 6 条；specialist schema 纪律在枚举提示信封下已改善（本 run 3/3 promote 成功，1 场仅需时间戳规范化）
+### 13. Hindsight 归因积累画像（2026-09-11 汇总；2026-10-21 更新）
+- 已完成 58 场错误市场归因：**research_gap 5 场**（9/12 Villa-Forest、9/20 Nice-Lille、9/20 Depor-Betis、9/20 Atlético-Real、9/20 Paderborn-Hoffenheim）——其余绝大多数为 execution_of_known_risk 与 match_variance
+- **2026-10-21 run（drain 3/3 全成功）**：5383472 Fener-Slavia（match_variance：draw 2-2 落 0.27 draw mass，contrary_case 已列费内欧战脆弱；specialist 外网不可达，归因基于 #333 结算事实+决策 artifact，reliability_note 已声明）、5409629 Stuttgart-Atlético（match_variance：10 人 Atlético 扳平 1-1，Stuttgart 多一人未转化）、5409388 Porto-PSV（match_variance：contrary_case 已列 PSV 客胜路径 0.31 兑现，阵容公布在 cutoff 后）
+- **pending 剩余 0 场**——backlog 首次清零；#436 自动迁移连续第二日无人工 reconcile；5263867 staging 滞留仓库未 promote（遗留观察，人工决定）
+- 含义：miss 主要不是"漏查信号"而是"已知风险下注"与"随机性"；missing-signals 登记表维持既有条目
 
 ### 14. edge-sized-v2 影子与主策略分歧（2026-09-10 新增；2026-10-15 更新）
 - 10/15 强兑现样本：Feyenoord-Como 同市场 conservative away 0.44 ❌ vs edge-sized-v2 home ✅ +18.72（单笔最大贡献）；高方差定性维持，继续 shadow 积累
 - 10/14 新增 5 笔 edge-sized-v2 单待结算
 
-### 15. 🧬 shadow 实验状态核对（2026-09-13 新增；2026-10-15 更新）
-- **v1.2.0 已退役**（retired，111 对历史窗口 hit 69.6%）；**active shadow exp-69ec057dae14a186（v1.3.0，minimum_top_gap 0.10→0.12）status=hold**：当前窗口 paired 55 对（≥30 已过线），hit_rate 69.1% delta 0.0、cumulative_return delta 0.0（shadow 2.52 vs baseline 2.52）、drawdown delta 0.0——**三项非回归全部通过**，HOLD 阻塞项仅为 eval 侧证据缺口（candidate/baseline_eval_missing，low_confidence）；10/15 批 3 错全部落在 hypothesis 目标带（0.44-0.49），方向一致继续积累
-- evolution review evo-09a6160430cb5042：active_shadow_exists_no_new_proposal（66 新样本 ≥30 触发审视，不生成新 proposal）
-- lesson lifecycle：v2cal-73e7aaf92d15 validate INCONCLUSIVE（n=39，p=0.205，holdout 效应塌缩）；L001-L004/L006 backoff 至 11/01、v2cal-3b5b1ad45518 backoff 至 10/18
-- production eval 指纹 pass_rate 0.90 且 eval_failures_is_new=true——sidecar 域观察项，core run 不消费
+### 15. 🧬 shadow 实验状态核对（2026-09-13 新增；2026-10-21 更新）
+- **v1.2.0 已退役**（retired，111 对历史窗口 hit 69.6%）；**active shadow exp-69ec057dae14a186（v1.3.0，minimum_top_gap 0.10→0.12）status=hold**：当前 132 样本 95 中（71.97%），paired 125 对（≥30 已过线）；HOLD 阻塞项仍为 eval 侧证据缺口（candidate/baseline_eval_missing，low_confidence，sidecar 域）
+- evolution review evo-09a6160430cb5042 类（10/21）：active_shadow_exists_no_new_proposal（573 resolved 样本触发审视，不生成新 proposal）
+- lesson lifecycle：v2cal-73e7aaf92d15 validate INCONCLUSIVE（n=39，p=0.205）；L001-L004/L006 backoff 至 11/01、v2cal-3b5b1ad45518 backoff 至 10/18
 - lineage_warning 复查（10/01 遗留）：evo-20261001-001 proposal 无 cited-lessons record——实验继续 hold，无进一步影响
 
 ## 🎚️ 调优规则状态
 
 | # | 规则 | 状态 | 详情 |
 |---|---|---|---|
-| 1 | 联赛门槛自动调整 | ✅ 触发（全部一调一停维持） | epl 47.7%（65 样本）/bra 35.7%（28）/mls 47.1%（34）/mex 47.4%（19）维持 0.45；ucl 71.7%（53 样本，本批 +9 自 72.7% 回落）再触发维持 0.43；lal 69.4%/sea 69.2% 区间内不动（均 <70%） |
-| 2 | 联赛熔断 | ❎ 不触发 | 今日 3 错（ucl）均被批内 ucl 命中打断，无联赛达 3 连错；sea 旧观察期 2 连错未变（今日无 sea 结算） |
+| 1 | 联赛门槛自动调整 | ✅ 触发（全部一调一停维持） | ucl 本批 +7 样本 +4 中至 60 样本 42 中 **70.0% 恰落边界（未 >70%）不触发**，一调一停维持 0.43；epl 52.1%（71）/bra 35.7%（28）/mls 47.1%（34）/mex 47.4%（19）<50% 维持 0.45；lal 69.9%（93）/sea 68.1%（72）/uel 68.6%（70）/fl1 60.6%（66）区间内不动 |
+| 2 | 联赛熔断 | ❎ 不触发 | 本批 3 错全为 ucl：Stuttgart ❌+Porto ❌ 仅 2 连错即被 Liverpool ✅（21:59Z）打断；德甲熔断维持至 10-25（今日无 bun 结算） |
 | 3 | 置信度校准 | ❎ 不触发 | 样本不足 |
-| 4 | 仓位动态调整 | ❎ 不触发 | canonical 58.9%∈(45%,60%)，维持 0.008 |
+| 4 | 仓位动态调整 | ❎ 不触发（维持 0.012） | canonical 60.7% ≥60%，加仓后第二日观察期 |
 | 5 | 跳过策略优化 | ❎ 不触发 | 无跳过准确率数据 |
