@@ -31,6 +31,7 @@ brier 沿用 ``trader.ledgers._brier`` 的定义（三结局 (p - actual)^2 之�
 from __future__ import annotations
 
 import json
+import math
 import sqlite3
 from hashlib import sha256
 from pathlib import Path
@@ -61,15 +62,23 @@ def _connect_ro(trader_db: str | Path) -> sqlite3.Connection:
 
 
 def _is_missing_table(exc: sqlite3.Error) -> bool:
-    """``no such table`` → structural absence (empty set), not outage."""
+    """``no such table`` → structural absence (empty set), not outage.
+
+    Note (P3-2, review): a future ``no such column`` schema drift is
+    deliberately NOT treated as structural — it stays a transient
+    ``TraderDbReadError`` (fail-safe: retries forever rather than
+    silently claiming an empty domain). An ops-visible escalation
+    belongs to the caller's monitoring, not this layer.
+    """
     return "no such table" in str(exc).lower()
 
 
 def _parse_probs(raw: Any) -> dict[str, float] | None:
     """assessment.forecast_probabilities → {home,draw,away} floats.
 
-    Any missing key / non-finite value → None (not a usable sample —
-    deterministic exclusion, never a guessed probability).
+    Any missing key / non-finite value (NaN / inf — Python json
+    parses bare ``NaN``/``Infinity`` literals) → None (not a usable
+    sample — deterministic exclusion, never a guessed probability).
     """
     if not isinstance(raw, dict):
         return None
@@ -80,14 +89,25 @@ def _parse_probs(raw: Any) -> dict[str, float] | None:
             p = float(value)
         except (TypeError, ValueError):
             return None
+        if not math.isfinite(p):
+            return None
         probs[outcome] = p
     return probs
 
 
 def _brier(probs: dict[str, float], winning: str) -> float:
-    """Multi-class Brier over the three outcomes (ledgers 口径)."""
-    return sum(
-        (probs[o] - (1.0 if o == winning else 0.0)) ** 2 for o in OUTCOMES
+    """Multi-class Brier over the three outcomes (ledgers 口径).
+
+    Rounded to 12 decimals — the ledgers writer stores Decimal; a raw
+    float repr would leak ``0.0757999999999999``-style artifacts into
+    the TEXT column (P3-1, review).
+    """
+    return round(
+        sum(
+            (probs[o] - (1.0 if o == winning else 0.0)) ** 2
+            for o in OUTCOMES
+        ),
+        12,
     )
 
 
@@ -123,6 +143,7 @@ def settled_forecast_samples(trader_db: str | Path) -> list[dict[str, Any]]:
                    m.winning_outcome
             FROM research_runs r
             JOIN market_resolutions m ON m.market_id = r.market_id
+            ORDER BY r.market_id, r.id
             """
         ).fetchall()
     except sqlite3.Error as exc:

@@ -320,11 +320,13 @@ def _canonical(obj: Any) -> str:
 def compute_pre_match_claim_ref(settled_row: dict[str, Any]) -> str:
     """Deterministic pre-match claim hash reference.
 
-    Hashed over the settled forecast-ledger row's research
-    provenance (dispatch/prompt/code identity — the canonical
-    pre-match research reference) + market/decision identity. The
-    hash is recomputable from ledgers.db alone, which is exactly
-    what the validation layer checks (``claim_ref 可解析``).
+    Hashed over the settled forecast row's research provenance
+    (dispatch/prompt/code identity — the canonical pre-match research
+    reference) + market/decision identity. Since #446 the settled row
+    comes from trader.db (research_runs provenance: research_run_id /
+    assessment_sha256), so the hash source is trader.db, not
+    ledgers.db; both the registration and the validation side derive
+    it from the same ``DistillCase`` payload (``claim_ref 可解斘2``).
     """
     prov = settled_row.get("provenance")
     if not isinstance(prov, dict):
@@ -424,36 +426,6 @@ def _settled_canonical_by_market(
         ):
             by_market[market_id] = row
     return by_market
-
-
-def _market_resolved(trader_db: str | Path, market_id: str) -> bool:
-    """#374: does trader.db ``market_resolutions`` hold this market?
-
-    Read-only and fail-closed: any error (missing db / missing
-    table / sqlite failure) → ``False``, i.e. we never claim a
-    market is resolved on unreadable evidence — the drop stays
-    ``not_settled``. trader.db is already an existing collect-flow
-    input (the league lookup reads it); no new ingest.
-    """
-    try:
-        import sqlite3
-
-        conn = sqlite3.connect(
-            f"file:{Path(trader_db).resolve()}?mode=ro", uri=True
-        )
-    except sqlite3.Error:
-        return False
-    try:
-        row = conn.execute(
-            "SELECT 1 FROM market_resolutions WHERE market_id = ? "
-            "LIMIT 1",
-            (market_id,),
-        ).fetchone()
-    except sqlite3.Error:
-        return False
-    finally:
-        conn.close()
-    return row is not None
 
 
 def _market_league(trader_db: str | Path, market_id: str) -> str | None:
@@ -650,6 +622,12 @@ def load_distill_cases(
     skip_market_ids: frozenset[str] | None = None,
 ) -> tuple[list[DistillCase], DistillReport]:
     """Join attribution artifacts with settled samples (read-only).
+
+    Note (#446): ``ledgers_db`` is DEPRECATED and ignored — the
+    sample domain moved from the V2 forecast-ledger to trader.db
+    (research_runs × market_resolutions). The parameter stays in
+    the signature for CLI / cleanup-script compatibility; remove
+    it at the next breaking-cleanup pass.
 
     ``skip_market_ids`` (P2-2): consumption-watermark drainage —
     terminal-outcome markets never re-enter the candidate pool nor

@@ -110,7 +110,8 @@ def test_join_produces_settled_row_fields(db):
     assert row["outcome"] == "away"
     assert row["decision_hit"] is True
     # brier = (0.27)^2 + (0.25)^2 + (1-0.48)^2 = 0.4018
-    assert row["brier_score"] == str(0.27**2 + 0.25**2 + 0.52**2)
+    # P3-1 (review): brier rounded to 12 decimals — no float-repr artifacts
+    assert row["brier_score"] == "0.4058"
     assessment_raw = json.dumps(_assessment(MARKET))
     assert row["provenance"] == {
         "research_run_id": f"rr-{MARKET}",
@@ -156,6 +157,27 @@ def test_rows_without_full_probabilities_excluded(db):
         _assessment("2222223", probs={"home": "0.5", "draw": "0.5"}),
     )
     _resolve(db, "2222223")
+    assert settled_forecast_samples(db) == []
+
+
+def test_nan_probability_excluded_deterministically(db):
+    # P2-1 (review): json.loads accepts bare NaN literals — a NaN
+    # prob must be excluded, never become an argmax-"home" sample.
+    _add_run(
+        db,
+        "rr-nan",
+        "2222230",
+        {
+            "market_id": "2222230",
+            "researched_at": "2026-08-30T00:12:00Z",
+            "forecast_probabilities": {
+                "home": float("nan"),
+                "draw": 0.25,
+                "away": 0.25,
+            },
+        },
+    )
+    _resolve(db, "2222230")
     assert settled_forecast_samples(db) == []
 
 
