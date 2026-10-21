@@ -24,12 +24,12 @@
       "no_post_cutoff_evidence": true
     },
     "adjudication": {
-      "adjudicated_by": "human",
-      "adjudicated_at": "2026-10-15T00:11:00.265006+00:00",
+      "adjudicated_by": "longerian(via-AI-delegation)",
+      "adjudicated_at": "2026-10-21T14:46:29.102825+00:00",
       "final_label": "WATCH",
       "method": "precedent+judge-verdict",
-      "authorized": "2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
-      "note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳"
+      "authorized": "Discord #evolve 2026-10-21: 按历史裁决口径代裁；纠偏 2026-10-21 误裁",
+      "note": "纠正：本案 2026-09-12 已按 8/20 授权先例裁 WATCH（Aston Villa vs Arsenal，ranking_complete 结构缺陷成立），今日 CLEAR 属重复裁决，按『人工已裁不重判』恢复 WATCH"
     }
   },
   {

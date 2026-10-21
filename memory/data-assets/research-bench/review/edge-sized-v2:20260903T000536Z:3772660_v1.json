@@ -26,12 +26,12 @@
       "no_post_cutoff_evidence": true
     },
     "adjudication": {
-      "adjudicated_by": "human-delegate-ai",
-      "adjudicated_at": "2026-09-16T14:51:00+00:00",
+      "adjudicated_by": "longerian(via-AI-delegation)",
+      "adjudicated_at": "2026-10-21T14:45:53.252405+00:00",
       "final_label": "CLEAR",
-      "method": "actual-result",
-      "authorized": "2026-09-16 方案A 口径（Discord #evolve 用户授权按赛果代裁）",
-      "note": "ranking_complete=false 为产物结构瑕疵，研究质量本身双判 CLEAR 且方向命中"
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-21: 按历史裁决口径代裁",
+      "note": "仅结构检查 ranking_complete 缺项，内容无瑕疵，沿用 9/30 先例"
     }
   }
 ]

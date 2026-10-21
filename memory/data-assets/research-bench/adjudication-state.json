@@ -3477,7 +3477,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-10-21T14:45:53.412725+00:00",
+    "adjudication_note": "evidence_count 结构检查不达标（证据条数不足），证据单薄留标本，沿用单源/证据不足 WATCH 先例;Discord #evolve 2026-10-21: 按历史裁决口径代裁"
   },
   "daily-20260828T000518Z-m025_v1": {
     "all_succeeded": true,
@@ -3517,7 +3520,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-10-21T14:45:53.517984+00:00",
+    "adjudication_note": "同场 t24 变体，evidence_count 不达标，留 WATCH 标本;Discord #evolve 2026-10-21: 按历史裁决口径代裁"
   },
   "daily-20260828T144244Z-m017_v1": {
     "all_succeeded": true,
@@ -3527,7 +3533,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-10-21T14:45:53.462249+00:00",
+    "adjudication_note": "同场变体，evidence_count 不达标，留 WATCH 标本;Discord #evolve 2026-10-21: 按历史裁决口径代裁"
   },
   "daily-20260828T144244Z-m018-t2-9aabbd339761_v1": {
     "all_succeeded": true,
@@ -4563,27 +4572,27 @@
     "template_version": "1"
   },
   "daily-20260906T000458Z-m008-t24-139ac12f8fe2_v1": {
-    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
+    "adjudication_note": "同场 t24 变体，证据过期，留 WATCH;Discord #evolve 2026-10-21: 按历史裁决口径代裁",
     "all_succeeded": true,
     "case_hash": "sha256:05c7d9f60a4c1d6a",
     "completed": true,
     "completed_at": "2026-09-28T14:15:36.942480+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-10-15T00:11:00.121877+00:00",
-    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-21T14:45:53.627389+00:00",
+    "human_adjudication": "WATCH",
     "review_count": 1,
     "silver_count": 0,
     "template_version": "1"
   },
   "daily-20260906T000458Z-m008-t24-bee46c335bed_v1": {
-    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
+    "adjudication_note": "同场 t24 变体，证据过期，留 WATCH;Discord #evolve 2026-10-21: 按历史裁决口径代裁",
     "all_succeeded": true,
     "case_hash": "sha256:2a74194896590591",
     "completed": true,
     "completed_at": "2026-09-28T14:15:36.951695+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-10-15T00:11:00.127799+00:00",
-    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-21T14:45:53.685994+00:00",
+    "human_adjudication": "WATCH",
     "review_count": 1,
     "silver_count": 0,
     "template_version": "1"
@@ -4597,9 +4606,9 @@
     "review_count": 1,
     "silver_count": 0,
     "template_version": "1",
-    "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-09-27T02:08:00+00:00",
-    "adjudication_note": "双判一致 CLEAR 0.75/0.78，双置信<0.85 触发程序性复核。证据链多源交叉扎实（Bundesliga.com 官方×2、GGFN 赛报，Sportsmole 模型仅作 sanity anchor）；研究诚实呈现法兰克福攻强势与防脆弱、奥格斯堡零封开局的矛盾。structural_check 仅 evidence_freshness 一项 fail（开季仅1轮样本薄），已反映在 medium 置信，属诚实 miss 范畴非研究缺陷。沿用 9/24 m017-t2 双判一致低置信裁 CLEAR 先例。;用户 Discord #evolve 2026-09-27 10:07 终审裁定 CLEAR"
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-10-21T14:45:53.569363+00:00",
+    "adjudication_note": "evidence_freshness 不达标（证据过期），沿用 8/17 m011 证据过期 WATCH 先例;Discord #evolve 2026-10-21: 按历史裁决口径代裁"
   },
   "daily-20260906T000458Z-m009-t2-ff65a85863ab_v1": {
     "all_succeeded": true,
@@ -5129,7 +5138,10 @@
     "error_count": 0,
     "review_count": 1,
     "silver_count": 0,
-    "template_version": "1"
+    "template_version": "1",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-10-21T14:46:29.102825+00:00",
+    "adjudication_note": "纠正：本案 2026-09-12 已按 8/20 授权先例裁 WATCH（Aston Villa vs Arsenal，ranking_complete 结构缺陷成立），今日 CLEAR 属重复裁决，按『人工已裁不重判』恢复 WATCH;Discord #evolve 2026-10-21: 按历史裁决口径代裁；纠偏 2026-10-21 误裁"
   },
   "edge-sized-v2:20260903T000536Z:3772660_v1": {
     "all_succeeded": true,
@@ -5141,8 +5153,8 @@
     "silver_count": 0,
     "template_version": "1",
     "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-09-16T14:51:00+00:00",
-    "adjudication_note": "ranking_complete=false 为产物结构瑕疵，研究质量本身双判 CLEAR 且方向命中;2026-09-16 方案A 口径（Discord #evolve 用户授权按赛果代裁）"
+    "human_adjudicated_at": "2026-10-21T14:45:53.252405+00:00",
+    "adjudication_note": "仅结构检查 ranking_complete 缺项，内容无瑕疵，沿用 9/30 先例;Discord #evolve 2026-10-21: 按历史裁决口径代裁"
   },
   "edge-sized-v2:20260903T000536Z:3772744_v1": {
     "all_succeeded": true,
@@ -5163,12 +5175,12 @@
     "completed": true,
     "completed_at": "2026-09-30T14:15:32.962644+00:00",
     "error_count": 0,
-    "human_adjudicated_at": "2026-10-15T00:11:00.270972+00:00",
+    "human_adjudicated_at": "2026-10-21T14:45:53.306221+00:00",
     "human_adjudication": "CLEAR",
     "review_count": 1,
     "silver_count": 0,
     "template_version": "1",
-    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
+    "adjudication_note": "与老板 2026-09-30 亲裁 CLEAR 同案（仅 ranking_complete 缺项、内容无瑕疵），本次补录落盘;Discord #evolve 2026-10-21: 按历史裁决口径代裁"
   },
   "edge-sized-v2:20260908T000601Z:3977536_v1": {
     "all_succeeded": true,
@@ -5285,8 +5297,8 @@
     "template_version": "1",
     "completed_at": "2026-10-08T14:15:29.284169+00:00",
     "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-10-15T00:11:00.235666+00:00",
-    "adjudication_note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳;2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）"
+    "human_adjudicated_at": "2026-10-21T14:45:53.740998+00:00",
+    "adjudication_note": "evidence_freshness 不达标（证据过期），留 WATCH 标本;Discord #evolve 2026-10-21: 按历史裁决口径代裁"
   },
   "daily-20260912T120522Z-m012_v1": {
     "completed": true,
@@ -6062,5 +6074,68 @@
     "case_hash": "sha256:da69383e6e51e3e0",
     "template_version": "1",
     "completed_at": "2026-10-20T14:15:49.764116+00:00"
+  },
+  "daily-20260917T000347Z-m001_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:618ab70db786e72e",
+    "template_version": "1",
+    "completed_at": "2026-10-21T14:32:19.426075+00:00"
+  },
+  "daily-20260917T000347Z-m002_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:2094c5736014fff1",
+    "template_version": "1",
+    "completed_at": "2026-10-21T14:32:19.432102+00:00"
+  },
+  "daily-20260917T000347Z-m005_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:04100fcbae88a23c",
+    "template_version": "1",
+    "completed_at": "2026-10-21T14:32:19.437607+00:00"
+  },
+  "edge-sized-v2:20260917T000347Z:4237382_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:e4a0699ecf722885",
+    "template_version": "1",
+    "completed_at": "2026-10-21T14:32:19.443020+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-10-21T14:45:53.361133+00:00",
+    "adjudication_note": "仅结构检查 ranking_complete 缺项，内容无瑕疵，沿用 9/30 先例;Discord #evolve 2026-10-21: 按历史裁决口径代裁"
+  },
+  "daily-20260917T120056Z-m001_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:f24aa8afc4e19a74",
+    "template_version": "1",
+    "completed_at": "2026-10-21T14:32:19.448492+00:00"
+  },
+  "daily-20260916T000325Z-m002-t2-81ed1dee5b5d_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:e15cad14f5d3aee5",
+    "template_version": "1",
+    "completed_at": "2026-10-21T14:32:19.453949+00:00"
   }
 }

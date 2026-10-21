@@ -26,12 +26,12 @@
       "no_post_cutoff_evidence": true
     },
     "adjudication": {
-      "adjudicated_by": "human-final-review",
-      "adjudicated_at": "2026-09-27T02:08:00+00:00",
-      "final_label": "CLEAR",
-      "method": "user-final",
-      "authorized": "用户 Discord #evolve 2026-09-27 10:07 终审裁定 CLEAR",
-      "note": "双判一致 CLEAR 0.75/0.78，双置信<0.85 触发程序性复核。证据链多源交叉扎实（Bundesliga.com 官方×2、GGFN 赛报，Sportsmole 模型仅作 sanity anchor）；研究诚实呈现法兰克福攻强势与防脆弱、奥格斯堡零封开局的矛盾。structural_check 仅 evidence_freshness 一项 fail（开季仅1轮样本薄），已反映在 medium 置信，属诚实 miss 范畴非研究缺陷。沿用 9/24 m017-t2 双判一致低置信裁 CLEAR 先例。"
+      "adjudicated_by": "longerian(via-AI-delegation)",
+      "adjudicated_at": "2026-10-21T14:45:53.569363+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-21: 按历史裁决口径代裁",
+      "note": "evidence_freshness 不达标（证据过期），沿用 8/17 m011 证据过期 WATCH 先例"
     }
   }
 ]

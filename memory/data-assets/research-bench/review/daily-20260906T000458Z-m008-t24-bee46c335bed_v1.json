@@ -26,12 +26,12 @@
       "no_post_cutoff_evidence": true
     },
     "adjudication": {
-      "adjudicated_by": "human",
-      "adjudicated_at": "2026-10-15T00:11:00.127799+00:00",
-      "final_label": "CLEAR",
+      "adjudicated_by": "longerian(via-AI-delegation)",
+      "adjudicated_at": "2026-10-21T14:45:53.685994+00:00",
+      "final_label": "WATCH",
       "method": "precedent+judge-verdict",
-      "authorized": "2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
-      "note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳"
+      "authorized": "Discord #evolve 2026-10-21: 按历史裁决口径代裁",
+      "note": "同场 t24 变体，证据过期，留 WATCH"
     }
   }
 ]
