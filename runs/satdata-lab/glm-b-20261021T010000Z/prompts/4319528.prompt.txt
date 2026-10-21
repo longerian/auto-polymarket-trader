@@ -1,0 +1,65 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-19T15:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Premier League 2026-27 (season 2026-27)
+Kickoff: 2026-09-20T15:30:00+00:00
+Home team: Fulham  |  Away team: Man United
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Fulham: 1466.0
+Man United: 1581.8
+(Elo difference home-away: -115.8; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Fulham: rank 19, 4P 0W 1D 3L, GF 4 GA 7 GD -3, 1 pts
+  Man United: rank 13, 4P 1W 1D 2L, GF 7 GA 7 GD +0, 4 pts
+Neighbouring table rows:
+  17. Crystal Palace   4P 1W 0D 3L 6:11 GD-5 3pts
+  18. Tottenham        5P 0W 2D 3L 2:8 GD-6 2pts
+  19. Fulham           4P 0W 1D 3L 4:7 GD-3 1pts
+  20. Coventry         4P 0W 0D 4L 0:10 GD-10 0pts
+
+=== RECENT FORM — last 10 completed matches, Fulham (newest first) ===
+  - 2026-09-12 [eng.1] vs Liverpool (A): 0-0 (D, shots 10-14 (SOT 4-3))
+  - 2026-09-05 [eng.1] vs Crystal Palace (H): 2-3 (A, shots 25-10 (SOT 6-5))
+  - 2026-08-30 [eng.1] vs Sunderland (A): 0-1 (A, shots 11-12 (SOT 0-4))
+  - 2026-08-24 [eng.1] vs Chelsea (H): 2-3 (A, shots 14-18 (SOT 6-6))
+  - 2026-05-24 [eng.1] vs Newcastle (H): 2-0 (H, shots 21-7 (SOT 6-2))
+  - 2026-05-17 [eng.1] vs Wolves (A): 1-1 (D, shots 13-11 (SOT 5-3))
+  - 2026-05-09 [eng.1] vs Bournemouth (H): 0-1 (A, shots 14-10 (SOT 2-5))
+  - 2026-05-02 [eng.1] vs Arsenal (A): 0-3 (A, shots 10-18 (SOT 1-9))
+  - 2026-04-25 [eng.1] vs Aston Villa (H): 1-0 (H, shots 13-10 (SOT 6-1))
+  - 2026-04-18 [eng.1] vs Brentford (A): 0-0 (D, shots 11-13 (SOT 0-4))
+
+=== RECENT FORM — last 10 completed matches, Man United (newest first) ===
+  - 2026-09-13 [eng.1] vs Man City (H): 0-1 (A, shots 16-6 (SOT 3-2))
+  - 2026-09-06 [eng.1] vs Everton (A): 2-2 (D, shots 14-18 (SOT 3-6))
+  - 2026-08-30 [eng.1] vs Ipswich (H): 5-2 (H, shots 33-9 (SOT 11-5))
+  - 2026-08-22 [eng.1] vs Hull (A): 0-2 (A, shots 21-8 (SOT 5-4))
+  - 2026-05-24 [eng.1] vs Brighton (A): 3-0 (H, shots 11-13 (SOT 7-2))
+  - 2026-05-17 [eng.1] vs Nott'm Forest (H): 3-2 (H, shots 29-11 (SOT 8-4))
+  - 2026-05-09 [eng.1] vs Sunderland (A): 0-0 (D, shots 11-15 (SOT 1-4))
+  - 2026-05-03 [eng.1] vs Liverpool (H): 3-2 (H, shots 18-13 (SOT 6-5))
+  - 2026-04-27 [eng.1] vs Brentford (H): 2-1 (H, shots 11-12 (SOT 6-4))
+  - 2026-04-18 [eng.1] vs Chelsea (A): 1-0 (H, shots 4-21 (SOT 1-3))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-02-01 [eng.1] Man United 3-2 Fulham
+  - 2025-08-24 [eng.1] Fulham 1-1 Man United
+  - 2025-01-26 [eng.1] Fulham 0-1 Man United
+  - 2024-08-16 [eng.1] Man United 1-0 Fulham
+  - 2024-02-24 [eng.1] Man United 1-2 Fulham
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

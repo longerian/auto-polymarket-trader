@@ -1,0 +1,54 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-11T13:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Bundesliga 2026-27 (season 2026-27)
+Kickoff: 2026-09-12T13:30:00+00:00
+Home team: Dortmund  |  Away team: Paderborn
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Dortmund: 1659.4
+Paderborn: 1485.6
+(Elo difference home-away: +173.8; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Dortmund: rank 3, 2P 2W 0D 0L, GF 5 GA 2 GD +3, 6 pts
+  Paderborn: rank 12, 2P 0W 1D 1L, GF 0 GA 1 GD -1, 1 pts
+Neighbouring table rows:
+   1. Augsburg         2P 2W 0D 0L 7:1 GD+6 6pts
+   2. Freiburg         2P 2W 0D 0L 5:1 GD+4 6pts
+   3. Dortmund         2P 2W 0D 0L 5:2 GD+3 6pts
+   4. Elversberg       2P 2W 0D 0L 7:5 GD+2 6pts
+   5. Mainz            2P 1W 1D 0L 5:0 GD+5 4pts
+
+=== RECENT FORM — last 10 completed matches, Dortmund (newest first) ===
+  - 2026-09-05 [ger.1] vs Hoffenheim (A): 3-2 (H, shots 11-18 (SOT 4-6))
+  - 2026-08-29 [ger.1] vs Hamburg (H): 2-0 (H, shots 20-8 (SOT 6-3))
+  - 2026-05-16 [ger.1] vs Werder Bremen (A): 2-0 (H, shots 17-9 (SOT 9-3))
+  - 2026-05-08 [ger.1] vs Ein Frankfurt (H): 3-2 (H, shots 13-9 (SOT 8-4))
+  - 2026-05-03 [ger.1] vs M'gladbach (A): 0-1 (A, shots 6-12 (SOT 1-4))
+  - 2026-04-26 [ger.1] vs Freiburg (H): 4-0 (H, shots 17-7 (SOT 5-4))
+  - 2026-04-18 [ger.1] vs Hoffenheim (A): 1-2 (A, shots 8-13 (SOT 3-4))
+  - 2026-04-11 [ger.1] vs Leverkusen (H): 0-1 (A, shots 14-11 (SOT 1-4))
+  - 2026-04-04 [ger.1] vs Stuttgart (A): 2-0 (H, shots 5-13 (SOT 3-3))
+  - 2026-03-21 [ger.1] vs Hamburg (H): 3-2 (H, shots 24-4 (SOT 8-4))
+
+=== RECENT FORM — last 2 completed matches, Paderborn (newest first) ===
+  - 2026-09-05 [ger.1] vs Freiburg (H): 0-1 (A, shots 14-16 (SOT 3-5))
+  - 2026-08-29 [ger.1] vs Mainz (A): 0-0 (D, shots 10-21 (SOT 0-4))
+
+=== HEAD-TO-HEAD, most recent 0 meetings ===
+  (no prior Dortmund vs Paderborn meetings on record)
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Dortmund: Schlotterbeck（预计复出/回归）、Bensebaini（预计复出/回归）、Can（伤缺）、Konstantelias（伤缺）、Mané（伤缺）、Lerma（伤缺）、Inácio（停赛）、Karetsas（伤缺）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

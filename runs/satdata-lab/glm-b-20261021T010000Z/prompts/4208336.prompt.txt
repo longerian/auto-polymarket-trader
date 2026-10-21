@@ -1,0 +1,57 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-16T19:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-09-17T19:30:00+00:00
+Home team: Malaga  |  Away team: Villarreal
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Malaga: 1475.1
+Villarreal: 1534.3
+(Elo difference home-away: -59.2; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Malaga: rank 18, 5P 0W 3D 2L, GF 2 GA 8 GD -6, 3 pts
+  Villarreal: rank 19, 5P 0W 2D 3L, GF 7 GA 10 GD -3, 2 pts
+Neighbouring table rows:
+  16. Celta            6P 0W 4D 2L 3:6 GD-3 4pts
+  17. Valencia         6P 1W 1D 4L 2:10 GD-8 4pts
+  18. Malaga           5P 0W 3D 2L 2:8 GD-6 3pts
+  19. Villarreal       5P 0W 2D 3L 7:10 GD-3 2pts
+  20. Elche            6P 0W 2D 4L 8:16 GD-8 2pts
+
+=== RECENT FORM — last 5 completed matches, Malaga (newest first) ===
+  - 2026-09-13 [esp.1] vs Celta (A): 1-1 (D, shots 12-17 (SOT 2-5))
+  - 2026-09-06 [esp.1] vs Levante (H): 0-0 (D, shots 10-11 (SOT 3-3))
+  - 2026-08-30 [esp.1] vs Real Madrid (A): 0-4 (A, shots 14-19 (SOT 1-8))
+  - 2026-08-24 [esp.1] vs La Coruna (H): 1-1 (D, shots 13-6 (SOT 2-4))
+  - 2026-08-19 [esp.1] vs Ath Madrid (A): 0-2 (A, shots 5-15 (SOT 1-6))
+
+=== RECENT FORM — last 10 completed matches, Villarreal (newest first) ===
+  - 2026-09-14 [esp.1] vs Betis (H): 1-2 (A, shots 14-26 (SOT 8-12))
+  - 2026-09-05 [esp.1] vs La Coruna (H): 2-3 (A, shots 17-8 (SOT 5-3))
+  - 2026-08-28 [esp.1] vs Alaves (A): 0-1 (A, shots 19-9 (SOT 6-2))
+  - 2026-08-23 [esp.1] vs Ath Madrid (A): 2-2 (D, shots 13-19 (SOT 6-4))
+  - 2026-08-16 [esp.1] vs Santander (A): 2-2 (D, shots 12-17 (SOT 7-3))
+  - 2026-05-24 [esp.1] vs Ath Madrid (H): 5-1 (H, shots 14-9 (SOT 8-4))
+  - 2026-05-17 [esp.1] vs Vallecano (A): 0-2 (A, shots 11-15 (SOT 2-7))
+  - 2026-05-13 [esp.1] vs Sevilla (H): 2-3 (A, shots 6-13 (SOT 4-5))
+  - 2026-05-10 [esp.1] vs Mallorca (A): 1-1 (D, shots 7-18 (SOT 2-8))
+  - 2026-05-02 [esp.1] vs Levante (H): 5-1 (H, shots 20-12 (SOT 8-3))
+
+=== HEAD-TO-HEAD, most recent 0 meetings ===
+  (no prior Malaga vs Villarreal meetings on record)
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

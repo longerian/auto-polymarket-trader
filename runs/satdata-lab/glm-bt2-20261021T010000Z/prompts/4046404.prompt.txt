@@ -1,0 +1,67 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-12T18:45:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Serie A 2026-27 (season 2026-27)
+Kickoff: 2026-09-13T18:45:00+00:00
+Home team: Sassuolo  |  Away team: Juventus
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Sassuolo: 1484.7
+Juventus: 1616.4
+(Elo difference home-away: -131.7; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Sassuolo: rank 10, 3P 1W 1D 1L, GF 5 GA 5 GD +0, 4 pts
+  Juventus: rank 7, 3P 2W 1D 0L, GF 4 GA 1 GD +3, 7 pts
+Neighbouring table rows:
+   8. Atalanta         3P 2W 0D 1L 4:3 GD+1 6pts
+   9. Cagliari         3P 2W 0D 1L 2:1 GD+1 6pts
+  10. Sassuolo         3P 1W 1D 1L 5:5 GD+0 4pts
+  11. Udinese          3P 1W 1D 1L 5:5 GD+0 4pts
+  12. Napoli           3P 1W 0D 2L 5:5 GD+0 3pts
+
+=== RECENT FORM — last 10 completed matches, Sassuolo (newest first) ===
+  - 2026-09-06 [ita.1] vs Bologna (A): 2-2 (D, shots 15-21 (SOT 6-5))
+  - 2026-08-29 [ita.1] vs Torino (H): 2-1 (H, shots 19-10 (SOT 7-4))
+  - 2026-08-23 [ita.1] vs Atalanta (A): 1-2 (A, shots 22-14 (SOT 8-7))
+  - 2026-05-24 [ita.1] vs Parma (A): 0-1 (A, shots 6-16 (SOT 1-3))
+  - 2026-05-17 [ita.1] vs Lecce (H): 2-3 (A, shots 15-11 (SOT 6-6))
+  - 2026-05-08 [ita.1] vs Torino (A): 1-2 (A, shots 13-18 (SOT 7-4))
+  - 2026-05-03 [ita.1] vs Milan (H): 2-0 (H, shots 13-7 (SOT 4-1))
+  - 2026-04-26 [ita.1] vs Fiorentina (A): 0-0 (D, shots 11-22 (SOT 1-5))
+  - 2026-04-17 [ita.1] vs Como (H): 2-1 (H, shots 11-12 (SOT 4-3))
+  - 2026-04-12 [ita.1] vs Genoa (A): 1-2 (A, shots 15-14 (SOT 6-7))
+
+=== RECENT FORM — last 10 completed matches, Juventus (newest first) ===
+  - 2026-09-06 [ita.1] vs Milan (H): 1-1 (D, shots 14-3 (SOT 5-1))
+  - 2026-08-29 [ita.1] vs Parma (H): 2-0 (H, shots 21-4 (SOT 6-3))
+  - 2026-08-23 [ita.1] vs Frosinone (A): 1-0 (H, shots 20-11 (SOT 5-2))
+  - 2026-05-24 [ita.1] vs Torino (A): 2-2 (D, shots 17-12 (SOT 4-5))
+  - 2026-05-17 [ita.1] vs Fiorentina (H): 0-2 (A, shots 26-10 (SOT 9-4))
+  - 2026-05-09 [ita.1] vs Lecce (A): 1-0 (H, shots 15-8 (SOT 6-3))
+  - 2026-05-03 [ita.1] vs Verona (H): 1-1 (D, shots 29-7 (SOT 7-3))
+  - 2026-04-26 [ita.1] vs Milan (A): 0-0 (D, shots 10-8 (SOT 5-1))
+  - 2026-04-19 [ita.1] vs Bologna (H): 2-0 (H, shots 14-7 (SOT 4-0))
+  - 2026-04-11 [ita.1] vs Atalanta (A): 1-0 (H, shots 7-22 (SOT 2-3))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-03-21 [ita.1] Juventus 1-1 Sassuolo
+  - 2026-01-06 [ita.1] Sassuolo 0-3 Juventus
+  - 2024-01-16 [ita.1] Juventus 3-0 Sassuolo
+  - 2023-09-23 [ita.1] Sassuolo 4-2 Juventus
+  - 2023-04-16 [ita.1] Sassuolo 1-0 Juventus
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Sassuolo: Volpato（伤缺）、Berardi（预计复出/回归）
+  Juventus: Yildiz（伤缺）、Thuram（伤缺）、Locatelli（伤缺）、Boga（伤缺）、Cabal（伤缺）、Ekhator（伤缺）、McKennie（伤缺）、Cambiaso（伤缺 [T-24后新增]）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

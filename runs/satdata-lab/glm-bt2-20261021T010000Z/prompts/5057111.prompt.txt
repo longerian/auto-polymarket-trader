@@ -1,0 +1,67 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-10-10T13:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Serie A 2026-27 (season 2026-27)
+Kickoff: 2026-10-11T13:00:00+00:00
+Home team: Lazio  |  Away team: Monza
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Lazio: 1586.5
+Monza: 1347.9
+(Elo difference home-away: +238.6; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Lazio: rank 3, 5P 4W 1D 0L, GF 8 GA 3 GD +5, 13 pts
+  Monza: rank 16, 5P 1W 1D 3L, GF 8 GA 12 GD -4, 4 pts
+Neighbouring table rows:
+   1. Roma             5P 4W 1D 0L 14:3 GD+11 13pts
+   2. Inter            5P 4W 1D 0L 15:8 GD+7 13pts
+   3. Lazio            5P 4W 1D 0L 8:3 GD+5 13pts
+   4. Cagliari         5P 4W 0D 1L 5:2 GD+3 12pts
+   5. Milan            5P 3W 2D 0L 10:4 GD+6 11pts
+
+=== RECENT FORM — last 10 completed matches, Lazio (newest first) ===
+  - 2026-09-19 [ita.1] vs Venezia (A): 2-0 (H, shots 12-17 (SOT 2-6))
+  - 2026-09-12 [ita.1] vs Milan (H): 2-2 (D, shots 8-16 (SOT 6-7))
+  - 2026-09-07 [ita.1] vs Udinese (A): 2-1 (H, shots 19-10 (SOT 6-6))
+  - 2026-08-30 [ita.1] vs Genoa (H): 1-0 (H, shots 15-8 (SOT 2-1))
+  - 2026-08-24 [ita.1] vs Bologna (A): 1-0 (H, shots 10-14 (SOT 3-5))
+  - 2026-05-23 [ita.1] vs Pisa (H): 2-1 (H, shots 15-8 (SOT 9-2))
+  - 2026-05-17 [ita.1] vs Roma (A): 0-2 (A, shots 6-16 (SOT 2-7))
+  - 2026-05-09 [ita.1] vs Inter (H): 0-3 (A, shots 9-14 (SOT 5-5))
+  - 2026-05-04 [ita.1] vs Cremonese (A): 2-1 (H, shots 8-13 (SOT 3-5))
+  - 2026-04-27 [ita.1] vs Udinese (H): 3-3 (D, shots 13-16 (SOT 5-7))
+
+=== RECENT FORM — last 10 completed matches, Monza (newest first) ===
+  - 2026-09-18 [ita.1] vs Sassuolo (H): 2-1 (H, shots 15-20 (SOT 6-8))
+  - 2026-09-13 [ita.1] vs Lecce (A): 2-3 (A, shots 19-7 (SOT 11-3))
+  - 2026-09-06 [ita.1] vs Parma (A): 1-1 (D, shots 16-7 (SOT 5-3))
+  - 2026-08-29 [ita.1] vs Udinese (H): 2-3 (A, shots 15-12 (SOT 5-5))
+  - 2026-08-22 [ita.1] vs Inter (A): 1-4 (A, shots 7-13 (SOT 3-5))
+  - 2025-05-24 [ita.1] vs Milan (A): 0-2 (A, shots 6-21 (SOT 2-6))
+  - 2025-05-18 [ita.1] vs Empoli (H): 1-3 (A, shots 12-9 (SOT 4-4))
+  - 2025-05-11 [ita.1] vs Udinese (A): 2-1 (H, shots 5-21 (SOT 2-5))
+  - 2025-05-04 [ita.1] vs Atalanta (H): 0-4 (A, shots 13-15 (SOT 7-5))
+  - 2025-04-27 [ita.1] vs Juventus (A): 0-2 (A, shots 12-10 (SOT 3-5))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2025-02-09 [ita.1] Lazio 5-1 Monza
+  - 2024-11-10 [ita.1] Monza 0-1 Lazio
+  - 2024-05-04 [ita.1] Monza 2-2 Lazio
+  - 2023-09-23 [ita.1] Lazio 1-1 Monza
+  - 2023-04-02 [ita.1] Monza 0-2 Lazio
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Lazio: Gudmundsson（伤缺）、Cataldi（伤缺）、Marusic（伤缺）、Rovella（伤缺）、Cancellieri（伤缺）、Przyborek（伤缺）
+  Monza: Pessina（伤缺）、Ciurria（伤缺）、Ziółkowski（伤缺）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

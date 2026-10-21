@@ -1,0 +1,67 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-10-09T19:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-10-10T19:00:00+00:00
+Home team: Real Madrid  |  Away team: Villarreal
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Real Madrid: 1672.4
+Villarreal: 1567.5
+(Elo difference home-away: +104.9; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Real Madrid: rank 4, 7P 5W 0D 2L, GF 18 GA 8 GD +10, 15 pts
+  Villarreal: rank 9, 7P 2W 2D 3L, GF 13 GA 12 GD +1, 8 pts
+Neighbouring table rows:
+   2. Ath Madrid       7P 5W 1D 1L 16:7 GD+9 16pts
+   3. Betis            7P 5W 1D 1L 9:7 GD+2 16pts
+   4. Real Madrid      7P 5W 0D 2L 18:8 GD+10 15pts
+   5. Sevilla          7P 4W 1D 2L 10:9 GD+1 13pts
+   6. Alaves           7P 3W 2D 2L 11:6 GD+5 11pts
+
+=== RECENT FORM — last 10 completed matches, Real Madrid (newest first) ===
+  - 2026-09-20 [esp.1] vs Ath Madrid (A): 1-2 (A, shots 8-18 (SOT 3-9))
+  - 2026-09-15 [esp.1] vs Elche (A): 3-2 (H, shots 20-11 (SOT 4-3))
+  - 2026-09-12 [esp.1] vs Vallecano (H): 4-1 (H, shots 24-18 (SOT 11-7))
+  - 2026-09-04 [esp.1] vs Betis (A): 0-1 (A, shots 20-10 (SOT 8-5))
+  - 2026-08-30 [esp.1] vs Malaga (H): 4-0 (H, shots 19-14 (SOT 8-1))
+  - 2026-08-26 [esp.1] vs Sociedad (H): 4-1 (H, shots 20-10 (SOT 11-3))
+  - 2026-08-22 [esp.1] vs Espanol (A): 2-1 (H, shots 21-8 (SOT 8-3))
+  - 2026-05-23 [esp.1] vs Ath Bilbao (H): 4-2 (H, shots 13-8 (SOT 8-2))
+  - 2026-05-17 [esp.1] vs Sevilla (A): 1-0 (H, shots 12-14 (SOT 1-6))
+  - 2026-05-14 [esp.1] vs Oviedo (H): 2-0 (H, shots 19-9 (SOT 7-1))
+
+=== RECENT FORM — last 10 completed matches, Villarreal (newest first) ===
+  - 2026-09-20 [esp.1] vs Levante (H): 3-1 (H, shots 21-6 (SOT 7-1))
+  - 2026-09-17 [esp.1] vs Malaga (A): 3-1 (H, shots 16-5 (SOT 7-1))
+  - 2026-09-14 [esp.1] vs Betis (H): 1-2 (A, shots 14-26 (SOT 8-12))
+  - 2026-09-05 [esp.1] vs La Coruna (H): 2-3 (A, shots 17-8 (SOT 5-3))
+  - 2026-08-28 [esp.1] vs Alaves (A): 0-1 (A, shots 19-9 (SOT 6-2))
+  - 2026-08-23 [esp.1] vs Ath Madrid (A): 2-2 (D, shots 13-19 (SOT 6-4))
+  - 2026-08-16 [esp.1] vs Santander (A): 2-2 (D, shots 12-17 (SOT 7-3))
+  - 2026-05-24 [esp.1] vs Ath Madrid (H): 5-1 (H, shots 14-9 (SOT 8-4))
+  - 2026-05-17 [esp.1] vs Vallecano (A): 0-2 (A, shots 11-15 (SOT 2-7))
+  - 2026-05-13 [esp.1] vs Sevilla (H): 2-3 (A, shots 6-13 (SOT 4-5))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-01-24 [esp.1] Villarreal 0-2 Real Madrid
+  - 2025-10-04 [esp.1] Real Madrid 3-1 Villarreal
+  - 2025-03-15 [esp.1] Villarreal 1-2 Real Madrid
+  - 2024-10-05 [esp.1] Real Madrid 2-0 Villarreal
+  - 2024-05-19 [esp.1] Villarreal 4-4 Real Madrid
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Real Madrid: Huijsen（停赛）、Mendy（伤缺）、Asencio（伤缺）、Rodrygo（伤缺）、Militão（伤缺）、Mbappé（出战存疑）、Konaté（出战存疑）、Valverde（出战存疑）
+  Villarreal: Buchanan（伤缺）、Akhomach（预计复出/回归）、Comesaña（预计复出/回归）、Foyth（预计复出/回归）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

@@ -1,0 +1,66 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-17T18:45:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Ligue 1 2026-27 (season 2026-27)
+Kickoff: 2026-09-18T18:45:00+00:00
+Home team: Monaco  |  Away team: Lens
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Monaco: 1601.6
+Lens: 1578.8
+(Elo difference home-away: +22.8; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Monaco: rank 2, 4P 3W 1D 0L, GF 6 GA 2 GD +4, 10 pts
+  Lens: rank 10, 4P 1W 1D 2L, GF 8 GA 7 GD +1, 4 pts
+Neighbouring table rows:
+   1. Lille            4P 3W 1D 0L 7:2 GD+5 10pts
+   2. Monaco           4P 3W 1D 0L 6:2 GD+4 10pts
+   3. Rennes           4P 3W 1D 0L 8:5 GD+3 10pts
+   4. Lyon             4P 2W 2D 0L 6:2 GD+4 8pts
+
+=== RECENT FORM — last 10 completed matches, Monaco (newest first) ===
+  - 2026-09-12 [fra.1] vs Strasbourg (A): 1-1 (D, shots 12-13 (SOT 3-2))
+  - 2026-09-04 [fra.1] vs Paris SG (A): 2-1 (H, shots 4-23 (SOT 2-10))
+  - 2026-08-30 [fra.1] vs Marseille (H): 2-0 (H, shots 11-13 (SOT 5-2))
+  - 2026-08-23 [fra.1] vs Le Havre (A): 1-0 (H, shots 15-15 (SOT 7-4))
+  - 2026-05-17 [fra.1] vs Strasbourg (A): 4-5 (A, shots 21-15 (SOT 8-7))
+  - 2026-05-10 [fra.1] vs Lille (H): 0-1 (A, shots 7-7 (SOT 3-2))
+  - 2026-05-02 [fra.1] vs Metz (A): 2-1 (H, shots 15-13 (SOT 3-1))
+  - 2026-04-25 [fra.1] vs Toulouse (A): 2-2 (D, shots 8-18 (SOT 5-5))
+  - 2026-04-19 [fra.1] vs Auxerre (H): 2-2 (D, shots 15-12 (SOT 6-7))
+  - 2026-04-10 [fra.1] vs Paris FC (A): 1-4 (A, shots 19-12 (SOT 5-6))
+
+=== RECENT FORM — last 10 completed matches, Lens (newest first) ===
+  - 2026-09-13 [fra.1] vs Le Mans (A): 2-2 (D, shots 16-13 (SOT 6-5))
+  - 2026-09-05 [fra.1] vs Lorient (H): 0-1 (A, shots 17-8 (SOT 6-3))
+  - 2026-08-29 [fra.1] vs Strasbourg (A): 1-2 (A, shots 17-16 (SOT 7-7))
+  - 2026-08-22 [fra.1] vs Auxerre (H): 5-2 (H, shots 12-10 (SOT 9-4))
+  - 2026-05-17 [fra.1] vs Lyon (A): 4-0 (H, shots 14-16 (SOT 4-4))
+  - 2026-05-13 [fra.1] vs Paris SG (H): 0-2 (A, shots 25-10 (SOT 10-3))
+  - 2026-05-08 [fra.1] vs Nantes (H): 1-0 (H, shots 14-15 (SOT 5-3))
+  - 2026-05-02 [fra.1] vs Nice (A): 1-1 (D, shots 16-9 (SOT 4-2))
+  - 2026-04-24 [fra.1] vs Brest (A): 3-3 (D, shots 25-6 (SOT 7-3))
+  - 2026-04-17 [fra.1] vs Toulouse (H): 3-2 (H, shots 41-5 (SOT 13-2))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-02-21 [fra.1] Lens 2-3 Monaco
+  - 2025-11-08 [fra.1] Monaco 1-4 Lens
+  - 2025-05-17 [fra.1] Lens 4-0 Monaco
+  - 2024-09-01 [fra.1] Monaco 1-1 Lens
+  - 2024-02-25 [fra.1] Lens 2-3 Monaco
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Monaco: Fati（伤缺）、Teze（伤缺）、Coulibaly（伤缺）、Balogun（出战存疑）、Minamino（出战存疑）
+  Lens: Nawrocki（伤缺）、Baidoo（伤缺）、Chávez（伤缺）、Abdulhamid（伤缺）、Titraoui（伤缺）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

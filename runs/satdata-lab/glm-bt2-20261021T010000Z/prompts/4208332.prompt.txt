@@ -1,0 +1,67 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-16T17:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-09-17T17:00:00+00:00
+Home team: Betis  |  Away team: Getafe
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Betis: 1594.4
+Getafe: 1477.0
+(Elo difference home-away: +117.4; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Betis: rank 3, 5P 4W 0D 1L, GF 7 GA 6 GD +1, 12 pts
+  Getafe: rank 15, 5P 1W 2D 2L, GF 3 GA 6 GD -3, 5 pts
+Neighbouring table rows:
+   1. Barcelona        5P 5W 0D 0L 21:4 GD+17 15pts
+   2. Real Madrid      6P 5W 0D 1L 17:6 GD+11 15pts
+   3. Betis            5P 4W 0D 1L 7:6 GD+1 12pts
+   4. Alaves           6P 3W 1D 2L 11:6 GD+5 10pts
+   5. Ath Madrid       5P 3W 1D 1L 10:6 GD+4 10pts
+
+=== RECENT FORM — last 10 completed matches, Betis (newest first) ===
+  - 2026-09-14 [esp.1] vs Villarreal (A): 2-1 (H, shots 26-14 (SOT 12-8))
+  - 2026-09-04 [esp.1] vs Real Madrid (H): 1-0 (H, shots 10-20 (SOT 5-8))
+  - 2026-08-29 [esp.1] vs Levante (A): 2-5 (A, shots 20-19 (SOT 6-10))
+  - 2026-08-25 [esp.1] vs Valencia (A): 1-0 (H, shots 15-16 (SOT 3-3))
+  - 2026-08-21 [esp.1] vs Sociedad (H): 1-0 (H, shots 18-9 (SOT 7-3))
+  - 2026-05-23 [esp.1] vs Levante (H): 2-1 (H, shots 18-15 (SOT 8-7))
+  - 2026-05-17 [esp.1] vs Barcelona (A): 1-3 (A, shots 7-15 (SOT 2-9))
+  - 2026-05-12 [esp.1] vs Elche (H): 2-1 (H, shots 16-8 (SOT 7-2))
+  - 2026-05-09 [esp.1] vs Sociedad (A): 2-2 (D, shots 14-14 (SOT 6-6))
+  - 2026-05-03 [esp.1] vs Oviedo (H): 3-0 (H, shots 10-17 (SOT 5-5))
+
+=== RECENT FORM — last 10 completed matches, Getafe (newest first) ===
+  - 2026-09-13 [esp.1] vs La Coruna (H): 1-1 (D, shots 15-10 (SOT 4-3))
+  - 2026-09-07 [esp.1] vs Celta (H): 1-1 (D, shots 10-16 (SOT 2-3))
+  - 2026-08-31 [esp.1] vs Osasuna (A): 0-1 (A, shots 11-10 (SOT 1-2))
+  - 2026-08-23 [esp.1] vs Santander (H): 1-0 (H, shots 12-6 (SOT 1-3))
+  - 2026-08-15 [esp.1] vs Alaves (A): 0-3 (A, shots 6-18 (SOT 2-8))
+  - 2026-05-23 [esp.1] vs Osasuna (H): 1-0 (H, shots 6-11 (SOT 3-5))
+  - 2026-05-17 [esp.1] vs Elche (A): 0-1 (A, shots 4-10 (SOT 0-3))
+  - 2026-05-13 [esp.1] vs Mallorca (H): 3-1 (H, shots 6-9 (SOT 4-2))
+  - 2026-05-10 [esp.1] vs Oviedo (A): 0-0 (D, shots 22-8 (SOT 4-4))
+  - 2026-05-03 [esp.1] vs Vallecano (H): 0-2 (A, shots 13-10 (SOT 3-6))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-03-08 [esp.1] Getafe 2-0 Betis
+  - 2025-12-21 [esp.1] Betis 4-0 Getafe
+  - 2025-02-23 [esp.1] Getafe 1-2 Betis
+  - 2024-09-18 [esp.1] Betis 2-1 Getafe
+  - 2024-02-04 [esp.1] Betis 1-1 Getafe
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Betis: Ruibal（伤缺）、Llorente（伤缺）、Isco（出战存疑）
+  Getafe: Abqar（伤缺）、Femenía（伤缺）、Uche（伤缺）、Juanmi（伤缺）、Satriano（出战存疑）、Serrano（出战存疑）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

@@ -1,0 +1,56 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-18T14:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Premier League 2026-27 (season 2026-27)
+Kickoff: 2026-09-19T14:00:00+00:00
+Home team: Newcastle  |  Away team: Hull
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Newcastle: 1506.5
+Hull: 1538.2
+(Elo difference home-away: -31.7; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Newcastle: rank 12, 4P 1W 2D 1L, GF 7 GA 8 GD -1, 5 pts
+  Hull: rank 4, 4P 2W 2D 0L, GF 5 GA 2 GD +3, 8 pts
+Neighbouring table rows:
+  10. Ipswich          4P 2W 0D 2L 7:10 GD-3 6pts
+  11. Nott'm Forest    4P 1W 2D 1L 4:4 GD+0 5pts
+  12. Newcastle        4P 1W 2D 1L 7:8 GD-1 5pts
+  13. Man United       4P 1W 1D 2L 7:7 GD+0 4pts
+  14. Sunderland       4P 1W 1D 2L 3:5 GD-2 4pts
+
+=== RECENT FORM — last 10 completed matches, Newcastle (newest first) ===
+  - 2026-09-14 [eng.1] vs Leeds (A): 1-4 (A, shots 7-15 (SOT 5-6))
+  - 2026-09-05 [eng.1] vs Bournemouth (H): 2-2 (D, shots 8-17 (SOT 2-5))
+  - 2026-08-29 [eng.1] vs Tottenham (A): 2-0 (H, shots 11-17 (SOT 2-6))
+  - 2026-08-23 [eng.1] vs Liverpool (H): 2-2 (D, shots 13-27 (SOT 4-7))
+  - 2026-05-24 [eng.1] vs Fulham (A): 0-2 (A, shots 7-21 (SOT 2-6))
+  - 2026-05-17 [eng.1] vs West Ham (H): 3-1 (H, shots 15-15 (SOT 7-8))
+  - 2026-05-10 [eng.1] vs Nott'm Forest (A): 1-1 (D, shots 16-17 (SOT 6-6))
+  - 2026-05-02 [eng.1] vs Brighton (H): 3-1 (H, shots 13-13 (SOT 6-4))
+  - 2026-04-25 [eng.1] vs Arsenal (A): 0-1 (A, shots 13-11 (SOT 3-4))
+  - 2026-04-18 [eng.1] vs Bournemouth (H): 1-2 (A, shots 12-12 (SOT 3-3))
+
+=== RECENT FORM — last 4 completed matches, Hull (newest first) ===
+  - 2026-09-12 [eng.1] vs Chelsea (A): 2-2 (D, shots 14-12 (SOT 5-7))
+  - 2026-09-05 [eng.1] vs Aston Villa (H): 0-0 (D, shots 11-13 (SOT 4-1))
+  - 2026-08-29 [eng.1] vs Coventry (A): 1-0 (H, shots 6-11 (SOT 2-3))
+  - 2026-08-22 [eng.1] vs Man United (H): 2-0 (H, shots 8-21 (SOT 4-5))
+
+=== HEAD-TO-HEAD, most recent 0 meetings ===
+  (no prior Newcastle vs Hull meetings on record)
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

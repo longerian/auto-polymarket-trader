@@ -1,0 +1,66 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-05T15:15:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Ligue 1 2026-27 (season 2026-27)
+Kickoff: 2026-09-06T15:15:00+00:00
+Home team: Angers  |  Away team: Rennes
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Angers: 1440.9
+Rennes: 1579.3
+(Elo difference home-away: -138.4; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Angers: rank 9, 2P 1W 0D 1L, GF 3 GA 3 GD +0, 3 pts
+  Rennes: rank 5, 2P 1W 1D 0L, GF 5 GA 4 GD +1, 4 pts
+Neighbouring table rows:
+   7. Lens             2P 1W 0D 1L 6:4 GD+2 3pts
+   8. Marseille        2P 1W 0D 1L 4:2 GD+2 3pts
+   9. Angers           2P 1W 0D 1L 3:3 GD+0 3pts
+  10. Strasbourg       2P 1W 0D 1L 2:5 GD-3 3pts
+  11. Brest            2P 0W 2D 0L 4:4 GD+0 2pts
+
+=== RECENT FORM — last 10 completed matches, Angers (newest first) ===
+  - 2026-08-29 [fra.1] vs Auxerre (A): 3-1 (H, shots 15-20 (SOT 6-7))
+  - 2026-08-23 [fra.1] vs Lille (H): 0-2 (A, shots 20-11 (SOT 2-8))
+  - 2026-05-17 [fra.1] vs Brest (A): 1-1 (D, shots 8-18 (SOT 2-5))
+  - 2026-05-10 [fra.1] vs Strasbourg (H): 1-1 (D, shots 11-15 (SOT 4-6))
+  - 2026-05-03 [fra.1] vs Auxerre (A): 1-3 (A, shots 9-19 (SOT 3-10))
+  - 2026-04-25 [fra.1] vs Paris SG (H): 0-3 (A, shots 6-17 (SOT 1-10))
+  - 2026-04-18 [fra.1] vs Le Havre (H): 1-1 (D, shots 11-16 (SOT 5-8))
+  - 2026-04-11 [fra.1] vs Rennes (A): 1-2 (A, shots 6-15 (SOT 4-7))
+  - 2026-04-05 [fra.1] vs Lyon (H): 0-0 (D, shots 7-11 (SOT 1-2))
+  - 2026-03-20 [fra.1] vs Lens (A): 1-5 (A, shots 16-26 (SOT 5-9))
+
+=== RECENT FORM — last 10 completed matches, Rennes (newest first) ===
+  - 2026-08-30 [fra.1] vs Le Mans (H): 3-2 (H, shots 22-12 (SOT 8-5))
+  - 2026-08-23 [fra.1] vs Paris SG (H): 2-2 (D, shots 9-19 (SOT 3-5))
+  - 2026-05-17 [fra.1] vs Marseille (A): 1-3 (A, shots 27-27 (SOT 6-11))
+  - 2026-05-10 [fra.1] vs Paris FC (H): 2-1 (H, shots 14-11 (SOT 5-1))
+  - 2026-05-03 [fra.1] vs Lyon (A): 2-4 (A, shots 8-16 (SOT 5-9))
+  - 2026-04-26 [fra.1] vs Nantes (H): 2-1 (H, shots 14-24 (SOT 5-8))
+  - 2026-04-19 [fra.1] vs Strasbourg (A): 3-0 (H, shots 26-9 (SOT 9-1))
+  - 2026-04-11 [fra.1] vs Angers (H): 2-1 (H, shots 15-6 (SOT 7-4))
+  - 2026-04-04 [fra.1] vs Brest (A): 4-3 (H, shots 15-10 (SOT 7-4))
+  - 2026-03-22 [fra.1] vs Metz (H): 0-0 (D, shots 25-7 (SOT 8-2))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-04-11 [fra.1] Rennes 2-1 Angers
+  - 2025-08-31 [fra.1] Angers 1-1 Rennes
+  - 2025-03-30 [fra.1] Angers 0-3 Rennes
+  - 2024-12-15 [fra.1] Rennes 2-0 Angers
+  - 2023-04-30 [fra.1] Rennes 4-2 Angers
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

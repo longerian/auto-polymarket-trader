@@ -1,0 +1,122 @@
+[
+ {
+  "market_id": "3684972",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3684972.prompt.txt"
+ },
+ {
+  "market_id": "3684977",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3684977.prompt.txt"
+ },
+ {
+  "market_id": "3688206",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3688206.prompt.txt"
+ },
+ {
+  "market_id": "3691276",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3691276.prompt.txt"
+ },
+ {
+  "market_id": "3691284",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3691284.prompt.txt"
+ },
+ {
+  "market_id": "3755906",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3755906.prompt.txt"
+ },
+ {
+  "market_id": "3757656",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3757656.prompt.txt"
+ },
+ {
+  "market_id": "3770178",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3770178.prompt.txt"
+ },
+ {
+  "market_id": "3772656",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3772656.prompt.txt"
+ },
+ {
+  "market_id": "3772660",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3772660.prompt.txt"
+ },
+ {
+  "market_id": "3772661",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3772661.prompt.txt"
+ },
+ {
+  "market_id": "3772744",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3772744.prompt.txt"
+ },
+ {
+  "market_id": "3775007",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3775007.prompt.txt"
+ },
+ {
+  "market_id": "3789626",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3789626.prompt.txt"
+ },
+ {
+  "market_id": "3791912",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3791912.prompt.txt"
+ },
+ {
+  "market_id": "3791955",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3791955.prompt.txt"
+ },
+ {
+  "market_id": "3791978",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3791978.prompt.txt"
+ },
+ {
+  "market_id": "3791987",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3791987.prompt.txt"
+ },
+ {
+  "market_id": "3792005",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3792005.prompt.txt"
+ },
+ {
+  "market_id": "3792010",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3792010.prompt.txt"
+ },
+ {
+  "market_id": "3796631",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3796631.prompt.txt"
+ },
+ {
+  "market_id": "3825449",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3825449.prompt.txt"
+ },
+ {
+  "market_id": "3829888",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3829888.prompt.txt"
+ },
+ {
+  "market_id": "3829927",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3829927.prompt.txt"
+ },
+ {
+  "market_id": "3829933",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3829933.prompt.txt"
+ },
+ {
+  "market_id": "3829936",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3829936.prompt.txt"
+ },
+ {
+  "market_id": "3829950",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3829950.prompt.txt"
+ },
+ {
+  "market_id": "3832912",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3832912.prompt.txt"
+ },
+ {
+  "market_id": "3861679",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3861679.prompt.txt"
+ },
+ {
+  "market_id": "3965726",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3965726.prompt.txt"
+ }
+]

@@ -1,0 +1,53 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-04T13:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Bundesliga 2026-27 (season 2026-27)
+Kickoff: 2026-09-05T13:30:00+00:00
+Home team: Paderborn  |  Away team: Freiburg
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Paderborn: 1502.1
+Freiburg: 1532.9
+(Elo difference home-away: -30.8; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Paderborn: rank 11, 1P 0W 1D 0L, GF 0 GA 0 GD +0, 1 pts
+  Freiburg: rank 2, 1P 1W 0D 0L, GF 4 GA 1 GD +3, 3 pts
+Neighbouring table rows:
+   9. Union Berlin     1P 0W 1D 0L 3:3 GD+0 1pts
+  10. Mainz            1P 0W 1D 0L 0:0 GD+0 1pts
+  11. Paderborn        1P 0W 1D 0L 0:0 GD+0 1pts
+  12. Hoffenheim       1P 0W 0D 1L 2:3 GD-1 0pts
+  13. Leverkusen       1P 0W 0D 1L 2:3 GD-1 0pts
+
+=== RECENT FORM — last 1 completed matches, Paderborn (newest first) ===
+  - 2026-08-29 [ger.1] vs Mainz (A): 0-0 (D, shots 10-21 (SOT 0-4))
+
+=== RECENT FORM — last 10 completed matches, Freiburg (newest first) ===
+  - 2026-08-30 [ger.1] vs Werder Bremen (H): 4-1 (H, shots 19-9 (SOT 5-3))
+  - 2026-05-16 [ger.1] vs RB Leipzig (H): 4-1 (H, shots 11-14 (SOT 5-6))
+  - 2026-05-10 [ger.1] vs Hamburg (A): 2-3 (A, shots 5-14 (SOT 3-5))
+  - 2026-05-03 [ger.1] vs Wolfsburg (H): 1-1 (D, shots 11-13 (SOT 3-4))
+  - 2026-04-26 [ger.1] vs Dortmund (A): 0-4 (A, shots 7-17 (SOT 4-5))
+  - 2026-04-19 [ger.1] vs Heidenheim (H): 2-1 (H, shots 17-13 (SOT 4-2))
+  - 2026-04-12 [ger.1] vs Mainz (A): 1-0 (H, shots 8-10 (SOT 3-3))
+  - 2026-04-04 [ger.1] vs Bayern Munich (H): 2-3 (A, shots 13-21 (SOT 4-9))
+  - 2026-03-22 [ger.1] vs St Pauli (A): 2-1 (H, shots 15-12 (SOT 6-5))
+  - 2026-03-15 [ger.1] vs Union Berlin (H): 0-1 (A, shots 19-9 (SOT 6-4))
+
+=== HEAD-TO-HEAD, most recent 0 meetings ===
+  (no prior Paderborn vs Freiburg meetings on record)
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).
