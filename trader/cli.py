@@ -343,10 +343,20 @@ def _v1s_pit_saturated_provider(candidate, at):
                 fixture_id = resolve_fixture_for_candidate(
                     warehouse, candidate
                 )
-            except LookupError:
-                return _failed("fixture_unresolved")
-            except ValueError:
-                return _failed("fixture_ambiguous")
+            except LookupError as exc:
+                # reason fidelity (#427 follow-up, 2026-10-21 production
+                # triage): resolve_fixture_for_candidate raises distinct
+                # LookupError reasons (``team_unresolved`` from the alias
+                # tiers, ``fixture_unresolved`` for pairing/kickoff gaps).
+                # Collapsing everything to "fixture_unresolved" hid the
+                # actual root cause in 24/26 production samples — surface
+                # the true prefix instead (same convention as
+                # build_candidate_feature_snapshot in research_wiring).
+                reason = str(exc).split(":", 1)[0].strip()
+                return _failed(reason or "fixture_unresolved")
+            except ValueError as exc:
+                reason = str(exc).split(":", 1)[0].strip()
+                return _failed(reason or "fixture_ambiguous")
             row = warehouse.get_fixture(fixture_id)
             if row is None:
                 return _failed("unknown_fixture")
