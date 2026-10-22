@@ -35,7 +35,13 @@ one fixed conflict, a key recorded by the generic writer as a
 running-source reclaim is never replay authority, a later distinct
 key may recover only the newly proven expired lease, and competing
 reclaims serialize with the loser re-evaluating against the
-committed lease. The kernel-edge matrix covers before-scheduled,
+committed lease — proven again by two connections whose begin
+transactions queue behind one deliberately held write lock, are
+signalled only by a per-connection begin-attempt trace, and are
+then released to serialize: the same expired child and occurrence
+moment under distinct keys commit exactly one reclaim while the
+loser rejects against the winner's fresh lease. The kernel-edge
+matrix covers before-scheduled,
 deadline equality/after, wrong attempts, before the expired lease,
 token not rotated, and at/before-occurrence and beyond-deadline new
 leases. Injected insert/update/commit failures prove a confirmed
@@ -62,6 +68,7 @@ import json
 import sqlite3
 import subprocess
 import sys
+import threading
 from datetime import timedelta
 from pathlib import Path
 
@@ -786,6 +793,184 @@ def test_competing_distinct_key_reclaims_serialize_the_loser_re_evaluates(
                 SidecarChildReclaimDisposition.EXACT_REPLAY
             )
             assert replay.result == winner.result
+
+
+@posix_only
+def test_two_connections_queued_at_begin_immediate_commit_exactly_one_reclaim(
+    tmp_path,
+):
+    """Two reclaims deterministically queue at one BEGIN IMMEDIATE.
+
+    A separate lock connection holds ``BEGIN IMMEDIATE`` over the
+    same isolated store before either worker starts. Each worker
+    then opens its own store inside its own thread, installs a
+    connection trace callback that signals only when the exact
+    ``BEGIN IMMEDIATE`` statement itself is attempted — recording no
+    other SQL text — and calls the entry over the same expired
+    CLAIMED/no-START child at the same occurrence moment with a
+    distinct command key and rotated token. Both transactions
+    therefore provably attempt their begin while the write lock is
+    held and block there; the test waits for both begin signals,
+    rolls the lock connection back, and lets the two queued
+    transactions serialize. Exactly one reclaim commits, and the
+    loser — granted the write lock only after the winner's commit —
+    strictly reloads the current head inside its own transaction and
+    fails closed through the kernel, because its frozen command now
+    proves the superseded attempt and an occurrence strictly before
+    the winner's committed fresh lease_until. The durable result is
+    exactly one event and one projection mutation whatever the
+    interleaving.
+    """
+
+    with _claimed(tmp_path, "concurrent.db") as (
+        completion,
+        parent,
+        scene,
+        root,
+        policy,
+        receipt,
+        claimed,
+    ):
+        policy_value = derive_sidecar_child_envelope_policy(completion, parent)
+        commands = {
+            key: _command(claimed, key=key, token=f"rotated-{mark}-" + d4c2._SENTINEL)
+            for key, mark in (("reclaim-k-race-a", "a"), ("reclaim-k-race-b", "b"))
+        }
+        jobs_before = _jobs_snapshot(scene.store)
+        events_before = _events_snapshot(scene.store)
+        bindings_before = _bindings_snapshot(scene.store)
+        begins = {key: threading.Event() for key in commands}
+        results = {}
+        # One separate connection holds the database write lock so
+        # both transactions queue at the very same ``BEGIN IMMEDIATE``
+        # boundary: a barrier before the entry cannot prove that,
+        # because each caller verifies the source and the unit
+        # publications before any SQL begins.
+        lock_store = CandidateStore.open(scene.store.path)
+        threads = []
+        try:
+            lock_store.conn.execute("BEGIN IMMEDIATE")
+
+            def attempt(key: str) -> None:
+                store = CandidateStore.open(scene.store.path)
+                try:
+                    store.conn.execute("PRAGMA busy_timeout = 30000")
+
+                    def traced(statement: str) -> None:
+                        # Only the exact begin statement is matched;
+                        # no SQL text is recorded, logged, or rendered
+                        # anywhere.
+                        if statement == "BEGIN IMMEDIATE":
+                            begins[key].set()
+
+                    store.conn.set_trace_callback(traced)
+                    results[key] = (
+                        "reclaimed",
+                        reclaim_sidecar_child_job(
+                            store,
+                            root,
+                            completion,
+                            parent,
+                            policy_value,
+                            commands[key],
+                        ),
+                    )
+                except Exception as caught:
+                    results[key] = ("failed", caught)
+                finally:
+                    store.close()
+
+            threads = [
+                threading.Thread(target=attempt, args=(key,), name=key)
+                for key in commands
+            ]
+            for thread in threads:
+                thread.start()
+            # Both transactions have signalled their begin attempt
+            # and are blocked on the held lock; releasing it lets the
+            # two queued transactions serialize.
+            for key, begin in begins.items():
+                assert begin.wait(timeout=30), key
+            lock_store.conn.execute("ROLLBACK")
+        finally:
+            # Even on an assertion or timeout the held lock is
+            # released first, both workers are joined and their own
+            # connections closed, and the lock connection closes.
+            with contextlib.suppress(sqlite3.Error):
+                lock_store.conn.execute("ROLLBACK")
+            for thread in threads:
+                thread.join(timeout=60)
+            lock_store.close()
+            assert all(not thread.is_alive() for thread in threads)
+        assert set(results) == set(commands)
+
+        # Exactly one of the two serialized reclaims commits.
+        winners = [
+            key for key, (kind, _) in results.items() if kind == "reclaimed"
+        ]
+        assert len(winners) == 1, {key: results[key][0] for key in results}
+        winner_key = winners[0]
+        loser_key = next(key for key in commands if key != winner_key)
+        winner = results[winner_key][1]
+        assert winner.disposition is SidecarChildReclaimDisposition.RECLAIMED
+        assert winner.child_job_id == claimed.identity.job_id
+        assert winner.result.prior_status.value == "claimed"
+        assert winner.result.prior_attempt_count == 1
+        assert winner.result.result_attempt_count == 2
+        # The loser failed closed after its locked reload: the fixed
+        # value-free failure shape is proven before any diagnostic,
+        # and no assertion message ever renders the raw exception.
+        loser_kind, loser_error = results[loser_key]
+        assert loser_kind == "failed"
+        _assert_value_free(loser_error)
+        assert isinstance(
+            loser_error, SidecarChildReclaimStoreRejection
+        ), type(loser_error).__name__
+        assert str(loser_error) == _KERNEL_REJECTION_TEXT
+        assert d4c2._SENTINEL not in str(loser_error)
+        # The rejection is explained by the strict reload: the
+        # loser's frozen command — the winner's very occurrence
+        # moment and prior attempt — now proves an attempt already
+        # superseded and an occurrence strictly before the winner's
+        # committed fresh lease_until, so the kernel's exact-prior
+        # and expired-lease boundaries both fail closed after the
+        # reload.
+        assert commands[loser_key].occurred_at == commands[winner_key].occurred_at
+        assert commands[loser_key].occurred_at < winner.result.job.lease_until
+        assert commands[loser_key].expected_attempt_count == 1
+        assert winner.result.job.attempt_count == 2
+        assert winner.result.job.lease_until == commands[winner_key].lease_until
+        assert winner.result.job.claim_token == commands[winner_key].claim_token
+        # Exactly one mutation survives: one new event for the named
+        # child under the winner's key alone, one projection row
+        # changed, and no sibling, binding, or parent row touched.
+        assert _child_events(scene.store, claimed.identity.job_id) == 2
+        final = scene.store.job_repository().get(claimed.identity.job_id)
+        assert final == winner.result.job
+        events_after = _events_snapshot(scene.store)
+        assert len(events_after) == len(events_before) + 1
+        (added,) = [row for row in events_after if row not in events_before]
+        assert added[0] == claimed.identity.job_id
+        assert added[2] == winner_key
+        jobs_after = _jobs_snapshot(scene.store)
+        assert set(jobs_after) == set(jobs_before)
+        changed = {
+            job_id
+            for job_id in jobs_after
+            if jobs_after[job_id] != jobs_before[job_id]
+        }
+        assert changed == {claimed.identity.job_id}
+        assert _bindings_snapshot(scene.store) == bindings_before
+        for other in (
+            policy.candidates[0],
+            policy.candidates[2],
+            policy.candidates[3],
+        ):
+            assert _child_events(scene.store, other.child_job_id) == 0
+        # A fresh third connection sees the one committed reclaim.
+        with d4c2._rival(scene) as fresh:
+            assert fresh.job_repository().get(claimed.identity.job_id) == final
+            assert _child_events(fresh, claimed.identity.job_id) == 2
 
 
 # -- 3. the pre-kernel state gate: claimed-only, never-started ---------------------
