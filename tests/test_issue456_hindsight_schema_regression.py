@@ -94,7 +94,7 @@ def test_legacy_non_enum_source_types_rejected(tmp_path: Path, bad_type: str) ->
     """5065336 / 5263867 legacy stagings: every non-enum source_type fails."""
     from trader.delegation import HindsightValidationError, validate_hindsight_attribution
 
-    payload = _repaired_payload()
+    payload = _repaired_payload("5065336")
     payload["post_match_evidence"][0]["post_match_source_type"] = bad_type
     staging = _staging_write(tmp_path, "5065336", payload)
     with pytest.raises(HindsightValidationError, match="source_type invalid"):
