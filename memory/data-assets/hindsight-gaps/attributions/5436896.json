@@ -1,0 +1,93 @@
+{
+  "market_id": "5436896",
+  "attribution_type": "hindsight_gap_attribution",
+  "attempt": "a2",
+  "attribution_class": "research_gap",
+  "match": "FC Bayern München vs. Arsenal FC (UEFA Champions League, 2026-10-21T19:00Z, Allianz Arena)",
+  "resolution_facts": {
+    "winning_outcome": "draw",
+    "score": "2-2",
+    "resolved_at": "2026-10-21T21:36:50.211368Z",
+    "source": "gamma"
+  },
+  "decision_cutoff_at": "2026-10-21T12:02:21.615635Z",
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261021T000543Z/research/m001.json",
+  "run_id": "20261021T000543Z",
+  "candidate_key": "m001",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.26,
+    "away": 0.32
+  },
+  "error_characterization": {
+    "forecast_rank_of_winning_outcome": 3,
+    "draw_probability_forecast": 0.26,
+    "realized_outcome": "draw",
+    "summary": "Research ranked draw last (0.26) behind home (0.42) and away (0.32); the match ended 2-2. The draw was structurally underestimated: the research's own summary acknowledged the two elite signals (Bayern home fortress vs Arsenal's 8-match unbeaten UCL away run with 5 clean sheets) 'roughly offset', which logically implies an elevated draw probability, yet the aggregation still assigned draw only 0.26 and tilted residual mass to home."
+  },
+  "gap_classification": {
+    "primary_class": "research_gap",
+    "secondary_class": "variance",
+    "reasoning": "research_gap: the evidence base consisted solely of aggregate form/H2H snippets; no defensive-fragility, lineup, or injury signal was captured, and at least one pre-cutoff public source carrying a materially draw-relevant signal (Bayern conceding in 4 of their last 5, Arsenal scoring in every away match) was not retrieved. variance: even on the evidence in hand, the acknowledged 'offsetting elite signals' conclusion should have pushed draw probability materially above 0.26; the Bayesian aggregation underweighted the draw mass implied by the researcher's own parity finding, which is a calibration error on available evidence rather than missing information."
+  },
+  "evidence_diff": {
+    "method": "forward retrieval from research artifact evidence list; backward (post-match) retrieval of pre-match sources via search ladder; web_fetch unavailable (private-IP network filter), so verification limited to search snippets",
+    "findings": [
+      "All four research evidence items were aggregate form/H2H stats (Bayern home record, Arsenal away run, H2H, Bayern win streak); none addressed defensive weakness, expected lineups, or injury status — a coverage gap the artifact itself flagged ('no verified injury/lineup data').",
+      "A pre-cutoff source (TNT Sports preview, published ~2026-10-19, i.e. before the 2026-10-21T12:02:21Z cutoff) carried a draw-relevant signal absent from the evidence list: Bayern conceded in four of their last five matches while Arsenal had scored in every away match — mutual scoring capability plus Bayern defensive fragility supports elevated draw probability and tempers home 0.42.",
+      "Post-cutoff-only information (confirmed lineups ~1h before the 19:00Z kickoff, heavy rotation with a combined 11 changes from both sides' previous UCL XIs, Arsenal without Saka) could not have entered the 12:02Z decision; rotation/lineup uncertainty was foreseeable but unverifiable at cutoff given the feature_snapshot build failure (team_unresolved) and blocked web_fetch.",
+      "Post-match facts consistent with draw: Bayern 2-2 Arsenal; Kane scored (10th consecutive UCL match with a goal); Arsenal's Declan Rice influential late; the evenly-matched contest the parity reading implied."
+    ]
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Bayern's defensive fragility (conceded in four of their last five matches pre-match) combined with Arsenal scoring in every away match indicated a high-quality, mutually-capable contest with elevated draw probability; the realized 2-2 draw confirms this reading. The research evidence base contained no defensive-fragility signal for Bayern.",
+      "post_match_source_url": "https://www.tntsports.co.uk/betting/tips/bayern-munich-vs-arsenal-prediction-tips-and-odds-21-10-26/",
+      "post_match_source_name": "TNT Sports — Bayern Munich vs Arsenal prediction, tips and odds",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-19T00:00:00Z",
+      "reliability_note": "Pre-cutoff publication (~2026-10-19, two days before the 2026-10-21T12:02:21Z decision cutoff); content verified only via search-result snippets because web_fetch was blocked (private-IP network filter); published_at approximated from relative snippet timestamp ('3 days ago' relative to 2026-10-22T13:07Z). Post-match facts (2-2, Kane scoring his 10th consecutive UCL match, Rice influential late) drawn from match-report snippets (Arsenal.com report, ESPN, bulinews, fcbayern.com liveticker)."
+    },
+    {
+      "post_match_claim": "Bayern 2-2 Arsenal: the match ended in the draw the research ranked last (0.26). Kane scored (10th consecutive UCL match with a goal); Arsenal's Declan Rice was influential late; the evenly-matched contest the parity reading implied.",
+      "post_match_source_url": "https://www.arsenal.com/news/report-bayern-munich-arsenal",
+      "post_match_source_name": "Arsenal.com — Bayern München vs Arsenal match report",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-10-21T22:00:00Z",
+      "reliability_note": "Official club match report; corroborated by ESPN, bulinews, and fcbayern.com liveticker snippets; verified only via search snippets due to blocked web_fetch; published_at approximate."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Bayern's defensive fragility (conceded in four of their last five matches pre-match) combined with Arsenal scoring in every away match indicated a high-quality, mutually-capable contest with elevated draw probability; the realized 2-2 draw confirms this reading. The research evidence base contained no defensive-fragility signal for Bayern.",
+      "pre_match_source_url": "https://www.tntsports.co.uk/betting/tips/bayern-munich-vs-arsenal-prediction-tips-and-odds-21-10-26/",
+      "pre_match_published_at": "2026-10-19T00:00:00Z",
+      "decision_cutoff_at": "2026-10-21T12:02:21.615635Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "runs/20261021T000543Z/research/m001.json#evidence (no corresponding entry; signal absent from all four evidence items)"
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "url": "https://www.si.com/soccer/bayern-munich-vs-arsenal-preview-predictions-lineups-10-21-26",
+      "reason": "published_at ~2026-10-21T13:00Z, after decision_cutoff_at (published_after_cutoff)"
+    },
+    {
+      "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-bayern-predicted-lineup-confirmed-team-news-injury-latest-2026-champions-league-b1301552.html",
+      "reason": "published_at ~2026-10-21T17:00Z (matchday team-news cycle), after decision_cutoff_at (published_after_cutoff)"
+    },
+    {
+      "url": "https://footystats.org/europe/fc-bayern-munchen-vs-arsenal-fc-h2h-stats",
+      "reason": "evergreen H2H page, no verifiable published_at <= decision_cutoff_at (timestamp unverifiable)"
+    }
+  ],
+  "lessons_for_pipeline": [
+    "When the research summary itself concludes that opposing elite signals 'roughly offset', enforce a draw-probability floor check in aggregation (0.26 for a parity reading between two elite sides was internally inconsistent).",
+    "Defensive-fragility signals (conceded-in-N-of-M runs) are a distinct retrieval class from win/loss form; add them to the source ladder for 1X2 markets.",
+    "feature_snapshot failure (team_unresolved) plus blocked web_fetch left lineup/injury blind at cutoff; either gate low-confidence research or broaden retrieval fallback before allowing a medium-confidence 1X2 forecast."
+  ],
+  "summary": "Attribution class: research_gap (a1 gap_classification.primary_class preserved). The pre-decision evidence base for market 5436896 (FC Bayern München vs. Arsenal FC, UCL 2026-10-21) consisted solely of aggregate form/H2H snippets and contained no defensive-fragility, lineup, or injury signal, despite at least one pre-cutoff public source (TNT Sports preview, ~2026-10-19) carrying a materially draw-relevant signal: Bayern conceded in four of their last five matches while Arsenal scored in every away match. That missing signal supported elevated draw probability; the match resolved 2-2 (draw), which the research had ranked last at 0.26 behind home 0.42 and away 0.32. Secondary variance component noted: even on evidence in hand, the acknowledged 'roughly offset' elite signals implied draw > 0.26. Decision cutoff 2026-10-21T12:02:21.615635Z; post-cutoff lineup news (rotation, Saka out) excluded from attribution.",
+  "reliability_note": "web_fetch was blocked throughout by network policy (private-IP filter), so source content was verified only via search-result snippets; published_at values are approximated from relative snippet timestamps ('3 days ago' for the TNT Sports candidate relative to 2026-10-22T13:07Z) and carry timestamp uncertainty, but all included candidates are conservatively dated at least a full day before the decision cutoff. Post-match claims are drawn from match-report snippets (Arsenal.com report, ESPN, bulinews, fcbayern.com liveticker).",
+  "generated_at": "2026-10-22T13:10:00Z",
+  "generator": "polymarket-specialist hindsight attribution, attempt a2 (schema-compliant rewrite of a1)"
+}

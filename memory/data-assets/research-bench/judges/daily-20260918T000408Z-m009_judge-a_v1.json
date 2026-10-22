@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260918T000408Z-m009",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:977c7c50fc71c85a7de7ff58e4d273d70f160e289b1a42fe5e6ac37d33000edc",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-6"
+  ],
+  "rationale": "The assessment is well-sourced and internally coherent. Core form claims rest on the Premier League official site (evidence-2) and ESPN match data (evidence-3), both high-reliability primary/statistical sources; injury news (evidence-1) comes from a standard editorial team-news aggregator with an appropriate caveat about kickoff-day changes. The reasoning correctly balances Newcastle's squad-quality edge (evidence-6) against poor recent form (evidence-0) and Hull's unbeaten defensive start, and the 0.48/0.28/0.24 forecast with medium confidence is a defensible calibration rather than an overreach. Limitations are honestly disclosed: small four-match sample for Hull, failed quantitative feature build forcing qualitative-only inference, and market-blind producer. Minor weaknesses: evidence-0's aggregated source has an approximate last-updated date; evidence-6 leans on qualitative squad-quality judgment and cites the injured Elanga among season scorers (a mild internal tension, though season-long scorer stats are not invalidated by current injury); the decade-old H2H (evidence-5) is properly downweighted. None of these rise to a WATCH-level concern; they are acknowledged uncertainties consistent with the stated medium confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:299a0118-3da8-4e04-b2d9-26f5a0771d8a",
+    "run_id": "299a0118-3da8-4e04-b2d9-26f5a0771d8a",
+    "model": "glm-5.2"
+  }
+}

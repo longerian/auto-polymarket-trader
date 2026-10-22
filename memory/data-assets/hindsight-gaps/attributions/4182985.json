@@ -1,0 +1,66 @@
+{
+  "market_id": "4182985",
+  "attribution_type": "hindsight_gap_attribution",
+  "attempt": "a1-manual-repair",
+  "attribution_class": "match_variance",
+  "match": "Levante UD vs. Athletic Club (La Liga Jornada 6, rescheduled, 2026-10-21)",
+  "resolution_facts": {
+    "winning_outcome": "home",
+    "score": "3-1",
+    "resolved_at": "2026-10-21T20:39:46.165505Z",
+    "source": "gamma"
+  },
+  "decision_cutoff_at": "2026-10-20T00:12:50.913494Z",
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261020T000401Z/research/m003.json",
+  "research_snapshot": {
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261020T000401Z/research/m003.json",
+    "researched_at": "2026-10-20T00:12:50.913494Z",
+    "forecast_probabilities": {
+      "home": 0.33,
+      "draw": 0.27,
+      "away": 0.4
+    },
+    "confidence": "medium",
+    "picked_outcome": "away",
+    "realized_probability_gap": 0.07
+  },
+  "classification": "variance",
+  "classification_rationale": "The realized outcome (home win, P=0.33) was inside the researched support and was explicitly anticipated by the artifact's contrary_case and by three 'supports: home' evidence items (home/away power-rank split 61.6 vs 33.8; Levante 6-straight home wins with 2+ goals in five; Iván Romero's 8 goals, 6 at home). No forecast probability mass was near zero; a 0.33-probability outcome materializing is ordinary binomial variance, not a structural blind spot. Post-hoc source ladder confirms the key uncertainty driver — Athletic's final squad (Nico Williams returning to the squad while Sancet, Guruzeta and two others remained out; four absences) — was only published in the convocatoria on 2026-10-21 ~11:00 CEST (comuniate.com, deia.eus, bilbaohiria.com, AS), i.e. AFTER decision_cutoff_at (~43h before kickoff), making it structurally unknowable at decision time rather than a retrievable miss. The research already captured Nico Williams' Oct 19 return to group training and the full doubtful list at T-43h.",
+  "evidence_diff": {
+    "post_match_claims_verified": [
+      "Levante won 3-1 (gamma resolution, deterministic injection #333)",
+      "Nico Williams was included in the Athletic squad (returned from thigh injury) but Athletic still had four absences incl. Sancet and Guruzeta — AS/comuniate/Deia/BilbaoHiria, all published 2026-10-21, post-cutoff",
+      "Cadena SER match report: 'errores imperdonables' (individual errors) condemned Athletic — match-execution noise, not a pre-cutoff observable signal"
+    ],
+    "pre_cutoff_evidence_base": "The artifact's 10-item evidence set already included the strongest pre-cutoff home-side signals (home/away split, Levante home form, Romero home-scoring split, Athletic injury list at T-43h). No material pre-cutoff signal was identified in post-hoc search that was missing from the research set.",
+    "diff_class": "no_material_pre_cutoff_diff"
+  },
+  "missing_signal_candidates": [],
+  "missing_signal_candidates_note": "Empty by construction: the only candidate gaps found (final Athletic convocatoria confirming Nico Williams in squad / Sancet-Guruzeta out; match-report error narrative) were all published 2026-10-21, after decision_cutoff_at 2026-10-20T00:12:50.913494Z, and therefore fail the published_at <= decision_cutoff_at gate. Per delegation contract they cannot be listed as research_gap candidates.",
+  "lesson": {
+    "candidate_lesson": "For rescheduled midweek fixtures, squad-list information crystallizes ~T-8h and is structurally unavailable at T-24 research cutoff; widen outcome uncertainty bands (or reduce confidence to low-medium) when injury situations are extensive and evolving, rather than treating 'final availability uncertain' as a symmetric risk.",
+    "support_status": "speculative_single_case"
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Levante won 3-1 (Roger Brugué brace, goals also from Berenguer and Karl Etta Eyong); the realized outcome (home win, P=0.33) was inside the researched support and explicitly anticipated by the artifact's contrary_case and 'supports: home' evidence items. Ordinary binomial variance, not a structural blind spot.",
+      "post_match_source_url": "https://www.flashscore.ca/news/soccer-laliga-levante-athletic-club-report-2026-10-21/2gOjO1Dr/",
+      "post_match_source_name": "Flashscore — LaLiga: Levante vs Athletic Club report",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-21T23:00:00Z",
+      "reliability_note": "Post-match match report published 2026-10-21, after decision_cutoff_at 2026-10-20T00:12:50Z; used solely to verify the realized outcome narrative; settled facts taken from deterministic gamma injection #333."
+    },
+    {
+      "post_match_claim": "Match details: La Liga 2026/27 Matchweek 6, 21 Oct 2026, Estadio Ciudad de Valencia; Levante ended their near eight-year winless run against Athletic with the 3-1 result.",
+      "post_match_source_url": "https://m.dongqiudi.com/en/match/54493251",
+      "post_match_source_name": "Dongqiudi — Levante 3-1 Athletic Club: La Liga report",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-21T23:00:00Z",
+      "reliability_note": "Corroborating match-data report published post-match; no pre-cutoff signal content; all settled facts sourced from deterministic injection #333, no market prices consulted."
+    }
+  ],
+  "reliability_note": "specialist-delegation.md was not present at the referenced paths (~/.openclaw/prompts/ and repo prompts/); schema was followed per the task's verbatim field encoding. External network WAS reachable: post-hoc verification via web search confirmed the resolution context and convocatoria timing (AS, comuniate, Deia, BilbaoHiria, Cadena SER). Settled facts used exclusively from deterministic injection (#333); no market prices/odds consulted. Research-gap rejection is time-gate-based (all candidates post-cutoff), so classification rests on the frozen research artifact plus post-hoc timing verification.",
+  "summary": "Manual schema repair (2026-10-22): original a1 artifact (hindsight-attribution/1 legacy shape) converted to current schema; attribution_class mapped from classification 'variance' -> 'match_variance'; post_match_evidence entries added from post-hoc verified public match reports; content fields unchanged from original specialist artifact.",
+  "generated_at": "2026-10-22T14:20:00Z",
+  "generator": "manual-repair/by-main-agent"
+}

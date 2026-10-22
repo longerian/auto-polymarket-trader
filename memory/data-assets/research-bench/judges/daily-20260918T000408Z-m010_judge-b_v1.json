@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m010",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:24eebceb29fdca1b0d39682b46e99b839a45b4d1fe3292fe89e0be840e411f3d",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-5"
+  ],
+  "rationale": "The home-first ranking is adequately supported by converging, independent evidence: an official league source for Athletic's form (evidence-0, highest reliability), a preview citing the table and Alaves' back-to-back losses (evidence-1), H2H history from an aggregator (evidence-2), and venue history plus an xG projection (evidence-5). The probability forecast (0.52/0.28/0.20) is consistent with the stated medium confidence and the evidence mix. Contrary evidence (evidence-3, evidence-4) is acknowledged via an explicit contrary_case, which is good practice. Deductions: (1) internal quantitative features were unavailable (build_failed), so the assessment rests entirely on external previews of varying quality (one is a prediction aggregator/AI xG source); (2) Athletic's midweek fixture status was unconfirmed, leaving fatigue/sharpness unknown; (3) injury lists noted as inconsistent across aggregators. These limitations are honestly disclosed and do not undermine the directional reasoning, but they justify withholding a higher confidence. No signs of fabrication, market-blind rules appear respected, no vetoes were issued nor warranted on the stated evidence. CLEAR at moderate confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:803c7ff0-4836-4395-9372-7a14ec2c12c2",
+    "run_id": "803c7ff0-4836-4395-9372-7a14ec2c12c2",
+    "model": "glm-5.2"
+  }
+}

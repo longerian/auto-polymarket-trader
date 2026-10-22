@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m007",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:863f5c41f75bdd37f56480652d531ca0ccee709384508c7c0e2bce41453db21d",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is coherent, well-sourced, and internally consistent. The core case for the away favorite rests on multiple independent lines: league position/form (evidence-0, corroborated against the decision-time feature snapshot), a large computed-Elo edge from a verifiable snapshot with payload hash (evidence-1), and historical H2H dominance (evidence-2). Contrary evidence for the home side (Brighton's strong home form, evidence-3) and Arsenal defensive absences (evidence-4) is properly surfaced and weighed in the contrary_case and in the probability split (0.52/0.26/0.22), showing genuine two-sided reasoning rather than confirmation bias. Limitations are candidly disclosed: injury data absent from the snapshot and gathered from previews (evidence-4/5 uncertainty explicitly flagged), market-blind contract honored (no odds consulted), and Elo staleness (observed 2026-09-13) acknowledged. The medium confidence rating matches the residual uncertainty. Minor deductions: reliance on an aggregator (Tips.gg) for two evidence items, and no bookmaker-odds anchor under the market-blind constraint — but these do not rise to WATCH-level concern given the disclosed limitations and consistent cross-corroboration.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:1d350918-626c-4418-882e-95b48caac703",
+    "run_id": "1d350918-626c-4418-882e-95b48caac703",
+    "model": "glm-5.2"
+  }
+}

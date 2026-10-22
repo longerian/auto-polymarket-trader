@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260918T000408Z-m015",
+  "judge_id": "judge-b",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "Research is coherent and well-sourced but carries material tension that justifies WATCH rather than CLEAR. Strengths: five distinct evidence items from reputable outlets (ESPN/FootyStats, The Athletic, Sports Mole, Sportskeeda) with dates at or before cutoff; explicit limitations (Aspas injury, Barcelona-score distortion of Racing's defensive numbers, UEL fatigue); a genuine contrary_case section; and a self-consistent probability forecast (0.46/0.28/0.26) matching the home>draw>away ranking and 'aligned' market consistency. Concerns: (1) the ranking places home first yet two of five evidence items support away and the summary itself concedes Celta are winless with the league's weakest attack (0.50 goals/game, evidence-1) and missing their key attacker — a 0.46 home probability is a substantial conviction for a winless side, and the packet acknowledges only a 'modest home edge'; (2) the home case leans heavily on Racing's defensive record (evidence-3), which the researcher's own limitations flag as distorted by a 7-2 Barcelona loss; (3) H2H support (evidence-4) is a sparse single-match sample from a lower-profile source (Sportskeeda) and is stale (2025 cup tie); (4) evidence-1's injury claim is sourced from a box-score page rather than a direct team bulletin, slightly overstated in its reliability_note. No integrity red flags, no fabricated-looking data, no hindsight leakage; hence not VETO. But the divergence between a winless home side and a 0.46 probability, plus reliance on potentially distorted defensive stats, means the conclusion merits monitoring rather than clear acceptance.",
+  "packet_digest": "sha256:4b06b12ca4548cfe251e16da00b9e990eccb9948518267e3aac957111e6ae7de",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:1014091f-d0e7-42fe-bcd7-2bf00840f2cd",
+    "run_id": "1014091f-d0e7-42fe-bcd7-2bf00840f2cd",
+    "model": "glm-5.2"
+  }
+}

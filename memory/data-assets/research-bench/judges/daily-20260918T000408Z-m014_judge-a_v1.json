@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260918T000408Z-m014",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8e7584be5dbaa11df7ab6f08fc3d79e7f481e9a10b9a5c4864004f67930647b5",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "The research is coherent and internally consistent: the core case (Coventry's dire start — 0 pts, 0 GF, 10 GA per evidence-0; Forest's first win at Villa per evidence-1; attacking absences per evidence-4) is drawn from multiple independent sources (Football Whispers, Wikipedia, Sports Mole, Yahoo/Playmakerstats), and the reasoning properly weighs contrary factors (Forest's home scoring drought, defensive injury doubts) in a contrary_case, with honest limitations disclosed (feature snapshot build failed, lineups unconfirmed). However, three issues prevent a CLEAR rating: (1) evidence-4 attributes Taiwo Awoniyi's suspension to weakening Coventry's attack, but Awoniyi is a Nottingham Forest player — this is a likely factual/source-attribution error that went unflagged and no reliability_note was attached to any evidence item; (2) the quantitative forecast (0.58/0.27/0.15) is presented without any derivation or odds benchmark, so its calibration cannot be audited from the packet; (3) heavy reliance on same-day betting-preview content (Football Whispers cited for three of six items) introduces correlated source risk. None of these rises to a veto — the directional conclusion is adequately supported and no hindsight contamination is apparent — but the Awoniyi misattribution and unauditable probability derivation warrant WATCH-level scrutiny.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:53a5fac7-0a8e-43a1-901e-c97b6356a7e1",
+    "run_id": "53a5fac7-0a8e-43a1-901e-c97b6356a7e1",
+    "model": "glm-5.2"
+  }
+}

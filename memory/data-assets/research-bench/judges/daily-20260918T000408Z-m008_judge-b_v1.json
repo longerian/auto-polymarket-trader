@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260918T000408Z-m008",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:8c9ca05c19c668c59c29eef96fe40e45cea85a8527cec9affb3a2d39d19d1b46",
+  "label": "WATCH",
+  "confidence": 0.68,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "Research is coherent and internally consistent, with an honest limitations section (market-blind, feature snapshot unavailable, 4-game small sample) and a substantive contrary_case. The home-favoring ranking rests primarily on evidence-0 (league-table data, highest reliability in the packet) and evidence-2 (Ipswich's leaky defense per a betting-stats page of moderate reliability); evidence-3 adds a draw-inflating H2H signal that the forecast (home 0.46 / draw 0.29) appropriately prices in. However, three caveats keep this short of CLEAR: (1) the core form comparison depends on a betting-tips source whose concession average explicitly may mix cup fixtures, and the summary's '12 conceded in last 5 away' figure is not traceable to any cited evidence item; (2) opaque third-party 'power ratings' (evidence-3) are used as corroborating signal despite acknowledged methodological opacity; (3) early-season sample with draw-heavy home form means the home/draw separation is fragile — the packet itself concedes draw/away covers ~54% of its own probability mass. No veto triggers: sources are dated before cutoff, no market data consulted, and reasoning adequacy is acceptable. WATCH is warranted: the directional lean is defensible but the confidence calibration (medium) sits appropriately at the edge given source quality and small-sample variance.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:3aa991dc-a211-4782-b98f-c90b9e557a97",
+    "run_id": "3aa991dc-a211-4782-b98f-c90b9e557a97",
+    "model": "glm-5.2"
+  }
+}

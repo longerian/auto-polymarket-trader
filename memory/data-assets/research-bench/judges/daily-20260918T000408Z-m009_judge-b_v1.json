@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260918T000408Z-m009",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-6"
+  ],
+  "rationale": "The assessment is well-constructed and internally consistent. Evidence quality is good: form and league-standing claims are anchored to the Premier League official site and ESPN match data (evidence-2, evidence-3), injury news to a dedicated Sports Mole preview (evidence-1), and recent form to a dated preview page (evidence-0). Sources are appropriate for the claims made, with honest reliability notes (approximate update dates, kickoff-day availability risk, stale H2H). The reasoning correctly balances the home favorite's superior squad and venue (evidence-6) against credible contrary signals: Newcastle's poor last-10 form and 1.6 goals conceded/game, a significant injury list, and Hull's unbeaten start built on defensive structure. The 0.48/0.28/0.24 forecast with 'home' top ranking is a defensible moderate stance given the narrowing gap. Limitations are candid and material: the quantitative feature pipeline failed (Elo/H2H aggregates unavailable), Hull's top-flight sample is only four matches, and the producer is market-blind. These weaken but do not undermine the qualitative reasoning, which is transparent and adequately sourced. The old H2H (2014, evidence-5) is properly discounted. No fabricated claims, no contract violations, no vetoes needed. Residual concern is modest: the home-lean rests partly on qualitative squad-quality judgment (evidence-6), so a WATCH-level caution could be argued, but overall evidence and reasoning meet the CLEAR bar.",
+  "packet_digest": "sha256:977c7c50fc71c85a7de7ff58e4d273d70f160e289b1a42fe5e6ac37d33000edc",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:92beed2c-eaea-42e5-8ea6-c91630c320f8",
+    "run_id": "92beed2c-eaea-42e5-8ea6-c91630c320f8",
+    "model": "glm-5.2"
+  }
+}
