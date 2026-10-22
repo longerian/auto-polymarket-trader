@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260916T000325Z-m002-t2-81ed1dee5b5d",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:c037293a7a7279f6f0bac8ff56813201108ad96ee54ea052da2f87a6815b284b",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Directional evidence rests on primary-quality reporting: LAOLA1/APA match-day preview with direct Röhl press quotes (evidence-0, evidence-4) and fresh local beat reporting on the Moubarik injury from Gong.bg citing Match Telegraph (evidence-1), both at or near cutoff. The aggregate preview (evidence-2) is lower-tier but explicitly cross-checked against independent team-news and odds sources, and is consistent with the local reporting. Claims are specific (dates, scorelines, player names, odds ranges), sources are dated within T-2 of cutoff, and each item carries a candid reliability note. Reasoning is adequate: the away > draw > home ranking follows from documented Levski form/fixture congestion, a fresh injury doubt, Salzburg's domestic scoring form and stated intent, with a genuine contrary_case (Levski 89% home win rate, Salzburg patchy away form, 8+ absences) and honest limitations (lineups unconfirmed, goalkeeper uncertainty). Market consistency is self-declared as aligned and the pricing cited (~2.2-2.4 vs 2.9-3.0, ~68-72%) is plausible for the stated ranking; medium confidence is appropriately calibrated given the unresolved lineup risks. evidence-3 is contextual only and correctly not used directionally. No overconfidence, no hindsight leakage, no reliance on a single weak source for the core call. Minor deduction: evidence-2 comes from a betting-preview aggregator and the Salzburg 'strong XI' claim is partly speculative pre-lineup, which is why confidence is 0.8 rather than higher, and WATCH is not warranted because these weaknesses are disclosed and the directional thesis does not depend solely on the weakest source.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:f131ca9e-566f-43f9-943b-5ca3e5102525",
+    "run_id": "f131ca9e-566f-43f9-943b-5ca3e5102525",
+    "model": "glm-5.2"
+  }
+}

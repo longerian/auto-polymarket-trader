@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260917T000347Z:4237382",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:0a72b5415b5ddce0498766830781409f6ec5b55f67473dd501de71f7a569faac",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The assessment is internally consistent and adequately sourced for a medium-confidence call. Evidence covers both sides: Bayern's strong form (evidence-0), Bayern's significant absentee list (evidence-1), and Union's goalkeeper uncertainty plus defensive-depth losses (evidence-2, evidence-3), the latter being the strongest supporting angle for the 0.72 home probability. Sources are secondary preview articles rather than primary confirmations, but the researcher transparently flags this in limitations (lineups predicted not confirmed; feature snapshot failed; second search irrelevant). The contrary case is genuine and substantive — it takes the depleted Bayern spine, congestion, and Union's historical low-block competitiveness at the Allianz seriously rather than dismissing them. Probability distribution (0.72/0.15/0.13) is plausible for a heavily depleted but superior home side facing an away side with keeper instability, and 'medium' confidence is an honest calibration given the reliance on two preview sources. No schema violations, market_id binding is consistent, and no hindsight leakage indicators are present. Minor deduction: all evidence clusters around two same-day previews, so source diversity is thin and the away-tail scenario is not directly evidenced — but this supports WATCH-level caution, not a veto. Not quite a full-credit case due to thin sourcing and the failed feature build; CLEAR with moderately high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:8742357a-8426-4644-87c1-b394f879fb8e",
+    "run_id": "8742357a-8426-4644-87c1-b394f879fb8e",
+    "model": "glm-5.2"
+  }
+}

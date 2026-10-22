@@ -1,0 +1,19 @@
+{
+  "case_id": "edge-sized-v2:20260917T000347Z:4237382",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "rationale": "The research is internally coherent and honest about its limits. Evidence base is modest (two secondary preview sources, one day before cutoff), but the claims are plausible, mutually consistent, and directly material: Bayern's strong form (evidence-0), Bayern's heavy absentee list (evidence-1), and Union's goalkeeper crisis (evidence-2) collectively support the home-leaning forecast. The assessment explicitly surfaces a substantive contrary case (depleted Bayern spine on short rest vs. disciplined low-block Union), which is the main risk to the 0.72 home probability, and does not overclaim — confidence is capped at medium. Limitations are candidly disclosed (feature snapshot build failure, predicted rather than confirmed lineups, one failed form search). No vetoes raised, none warranted on the stated evidence. Shortcomings that keep this from a higher score: both sources are previews of the same match (potential echo-chamber overlap rather than independent corroboration), no odds-market or statistical baseline is cited to anchor the 0.72/0.15/0.13 distribution, and evidence-3 is marginal rather than decisive. None of these rise to WATCH-level concern; the conclusion is adequately supported for a medium-confidence call.",
+  "packet_digest": "sha256:0a72b5415b5ddce0498766830781409f6ec5b55f67473dd501de71f7a569faac",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:b8f59418-cd29-4b37-a148-da514fba717c",
+    "run_id": "b8f59418-cd29-4b37-a148-da514fba717c",
+    "model": "glm-5.2"
+  }
+}

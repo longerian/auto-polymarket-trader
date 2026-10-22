@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260917T120056Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:fb54945f8c2e3c6aa6c5ef958df3a1ef7dab892cf92271d135f88d12a47feb35",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is internally coherent and well-sourced. Evidence draws on primary/official sources (Premier League table, ESPN match data) for the table positions, form lines, and xG splits, and reputable match-preview journalism (Goal.com, corroborated by The Athletic) for injury lists. Claims are consistent across items: both sides winless, Spurs marginally better placed (2 pts vs 1, GD -5 vs -6) with home advantage, both squads heavily depleted. The reasoning transparently reconciles the form signals (two straight 0-0s, low xG for/against) with a slight home lean (0.40) and fat draw probability (0.30), which is a defensible read of the stated evidence. Strengths: explicit limitations section (small 4-game samples, unresolved late fitness tests on Porro/Udogie, failed quantitative feature snapshot), a genuine contrary_case arguing against the home lean, and a self-declared low confidence matching the ambiguity. Weaknesses: no odds/benchmark for the claimed 'market_consistency: aligned' is substantiated in the packet; probability numbers are qualitative judgments without a quantitative anchor due to the failed feature build; and evidence-3's source_name/URL pairing is slightly muddled (Goal.com preview attributed to a nytimes.com/Athletic URL). These are minor calibration caveats, not integrity or sufficiency failures — the evidence base is adequate for a low-confidence lean and the reasoning is honest about its limits. No fabrication signals, no hindsight leakage, no veto triggers.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:c50ca503-8e5e-4812-8a07-6af685c9a390",
+    "run_id": "c50ca503-8e5e-4812-8a07-6af685c9a390",
+    "model": "glm-5.2"
+  }
+}

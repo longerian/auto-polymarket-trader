@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260917T000347Z-m005",
+  "judge_id": "judge-b",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3"
+  ],
+  "rationale": "The evidence base is coherent and internally consistent: league-table gap (evidence-0) and form lines (evidence-1) cross-corroborate between two independent sources (WhoScored, Sports Mole), and the individual-quality argument (evidence-3) supports the home-leaning ranking. Sources are mid-tier but appropriate for qualitative previews, published pre-cutoff (2026-09-15/16), and the assessment honestly discloses limitations. However, the case is WATCH rather than CLEAR for three reasons: (1) the quantitative feature snapshot failed (build_failed:fixture_unresolved), so the forecast rests entirely on qualitative previews with no model-based grounding; (2) one search query failed, narrowing the evidence base below the usual standard; (3) the packet's own contrary_case is substantial — Espanyol's one-win-in-nine streak, El Hilali's suspension (evidence-2), and Elche's two draws in six suggest the home/draw/away split of 0.48/0.28/0.24 may underweight draw/away outcomes. evidence-4 (single-match H2H) is acknowledged by the researcher as low predictive weight and is not material. No schema, market_id-binding, or market-blind violations detected (bookmaker odds were correctly excluded), so VETO is unwarranted. Medium confidence in the ranking is defensible, but the missing feature layer and thin evidence width justify continued monitoring rather than a clean pass.",
+  "packet_digest": "sha256:3b07cf552b8891e67d59649e10cdef11e9b85adefd3f2831d7310d64421d15c7",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:1de5776b-0fba-4c7f-86fb-02d01a55b36d",
+    "run_id": "1de5776b-0fba-4c7f-86fb-02d01a55b36d",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260917T000347Z-m002",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:225835b7773710cf471588d8bc3a69270eb4a9510b6e5c0e342c751342675684",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The home-lean forecast is adequately supported and honestly bounded. Evidence quality: coaching change (evidence-0, Le Figaro) and Lens injury crisis (evidence-1, Transfermarkt/FotMob) come from reliable mainstream/database sources; Monaco's unbeaten run (evidence-2, official Ligue 1 channel) is factual results data; Lens poor form (evidence-3) is from a point-in-time feature snapshot. Reasoning adequacy: probabilities (0.46/0.27/0.27) are deliberately moderate, the contrary_case explicitly credits near-identical Elo, Monaco's own attacking injuries (evidence-4), and possible new-manager bounce, and limitations candidly flag the kickoff-time discrepancy and null injury fields in the snapshot. No overreach beyond evidence, no veto triggers, market-blind compliance stated. Weaknesses that keep this from higher confidence: evidence-3's source URL is a repo, not a primary record; injury data may lag; the kickoff-time mismatch (9/18 18:45Z vs 9/19 12:00Z) is unresolved — a genuine envelope ambiguity, though it does not undermine the directional analysis. Overall the research is sound, calibrated, and transparent — CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:a05d7785-2b0b-4c1f-a2e5-2416a3c13a3e",
+    "run_id": "a05d7785-2b0b-4c1f-a2e5-2416a3c13a3e",
+    "model": "glm-5.2"
+  }
+}

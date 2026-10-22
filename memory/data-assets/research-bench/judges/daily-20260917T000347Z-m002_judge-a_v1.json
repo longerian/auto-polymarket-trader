@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260917T000347Z-m002",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:225835b7773710cf471588d8bc3a69270eb4a9510b6e5c0e342c751342675684",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Evidence-0 (Toppmöller firing, Le Figaro — major French outlet, dated two days pre-match) and evidence-2 (Monaco unbeaten run incl. win at PSG, official Ligue 1 channel) are factual, verifiable claims from reliable sources. Evidence-1 and evidence-3 are drawn from aggregated databases and point-in-time feature snapshots; reliability is lower (return dates approximate, possible lag) but they are consistent with each other and plausibly support the home lean. Reasoning is adequate: medium confidence with deliberately non-extreme probabilities (0.46/0.27/0.27), an explicit contrary_case acknowledging near-identical Elo, Monaco's own injuries (evidence-4), and possible new-manager bounce — appropriate epistemic humility. Limitations are candidly disclosed (kickoff time mismatch unresolved, null injury fields, market-blind constraint). No vetoes and none warranted. Minor deductions: evidence-3's source URL is a repo (weak provenance for an evidence citation), and the kickoff discrepancy between envelope and snapshot is material enough to warrant caution, but neither undermines the direction or calibration of the forecast. Overall the ranking is supported by the evidence and the confidence level matches evidentiary strength.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:da0871bd-8509-456b-b741-d8633d1258ca",
+    "run_id": "da0871bd-8509-456b-b741-d8633d1258ca",
+    "model": "glm-5.2"
+  }
+}

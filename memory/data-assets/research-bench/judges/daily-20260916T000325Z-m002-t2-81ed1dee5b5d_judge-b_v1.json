@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260916T000325Z-m002-t2-81ed1dee5b5d",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:c037293a7a7279f6f0bac8ff56813201108ad96ee54ea052da2f87a6815b284b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "研究过程合规且质量较高。来源多元且互补：LAOLA1（APA通讯社）提供带直接引语的赛前发布会报道（evidence-0, evidence-4），可靠性高；Gong.bg是贴近俱乐部的保加利亚主流足球门户，提供T-2时效的伤病新闻（evidence-1）；Toffeeweb/Oddspicker的赔率预览明确注明与其他团队新闻源（footballpredictions.net、wincomparator）交叉核对（evidence-2）；Forebet/FOX仅用于形式与天气背景，未用作方向性判断（evidence-3），来源用途划分清晰。推论链条完整：Levski近期状态差（0-0、2-4、0-4）+新增伤病 vs Salzburg国内进攻火力与主帅明确取分意图，得出away>draw>home排名，与市场定价一致（标记为aligned，未谎称独立于市场）。诚实披露了关键局限：T-2无官方首发、Salzburg自身8+人伤停、Moubarik状态未决，并给出了实质性的反方论据（Levski主场89%胜率、坐满的主场、Salzburg客场平平）。置信度medium与上述不确定性相称，无过度自信。未发现信息泄漏、market-blind违规或硬编结论迹象，判CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d166afea-1d95-4d97-a128-5d9e24840ba8",
+    "run_id": "d166afea-1d95-4d97-a128-5d9e24840ba8",
+    "model": "glm-5.2"
+  }
+}

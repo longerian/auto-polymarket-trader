@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260917T000347Z-m001",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:38b287b190230d7034ba9c09208ed43276b6a9a4ffb28b47b9d950bad2b0de88",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The assessment is internally consistent and market-aligned: ranking home/draw/away matches the 0.72/0.15/0.13 forecast, and the reasoning explicitly weighs Bayern's strong form (4-1 vs Atalanta) against an unusually long absentee list, while noting Union's goalkeeper crisis. The contrary case is genuine and substantive rather than perfunctory. However, evidence quality caps this at WATCH rather than CLEAR: (1) all four items derive from only two secondary preview articles, both dated the day before the cutoff, with no primary/official team-news confirmation; (2) lineups are explicitly predicted, not confirmed, and the packet itself concedes no access to live injury/training updates; (3) the internal feature pipeline failed (build_failed:team_unresolved), so the entire assessment rests on open-web fallback; (4) a second form-oriented search returned irrelevant results, leaving season-form context thin. All limitations are honestly disclosed and no veto trigger (fabrication, market inconsistency, unsupported claim) is present. The evidence is adequate to support a medium-confidence home lean, but the two-source preview dependency and unconfirmed team news warrant continued monitoring rather than a clean pass.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:afe1c5f0-3322-4291-9548-35e874f63490",
+    "run_id": "afe1c5f0-3322-4291-9548-35e874f63490",
+    "model": "glm-5.2"
+  }
+}

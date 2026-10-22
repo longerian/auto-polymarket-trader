@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260917T000347Z-m005",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3"
+  ],
+  "rationale": "Research quality is adequate for a CLEAR rating with moderate confidence. Strengths: (1) core claims are corroborated across two independent sources — the league-table/form picture (evidence-0, evidence-1) is consistent between WhoScored's statistical preview and Sports Mole's editorial preview; (2) sources are mainstream, pre-cutoff (published 2026-09-13 to 09-16 vs cutoff 2026-09-17T00:05Z), and appropriately annotated with reliability caveats (e.g., single-match H2H flagged as limited predictive weight); (3) the reasoning is balanced — the contrary case explicitly cites Espanyol's own poor streak (1 win in nine), the El Hilali suspension, and the draw risk, and the forecast (home 0.48 / draw 0.28 / away 0.24) is a measured favorite-lean rather than an overconfident call, consistent with 'medium' confidence; (4) market-blind compliance is respected — the surfaced bookmaker-odds page was excluded per contract. Weaknesses keeping confidence below high: the feature/quantitative snapshot was unavailable (build_failed:fixture_unresolved), so the forecast rests on qualitative previews only; one search query failed, narrowing the evidence base; team news (evidence-2) predates confirmed lineups; and evidence-4 (single-match H2H) adds little. None of these rise to a WATCH-level integrity concern — they are transparently disclosed limitations, and no evidence appears fabricated, hindsight-contaminated, or inconsistent with the cutoff. Material evidence: the table position (evidence-0), corroborating form lines (evidence-1), and the individual-quality edge (evidence-3) are the load-bearing items for the home-leaning ranking.",
+  "packet_digest": "sha256:3b07cf552b8891e67d59649e10cdef11e9b85adefd3f2831d7310d64421d15c7",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:19811a5b-f1c6-4812-8639-65b8bfe45c5b",
+    "run_id": "19811a5b-f1c6-4812-8639-65b8bfe45c5b",
+    "model": "glm-5.2"
+  }
+}
