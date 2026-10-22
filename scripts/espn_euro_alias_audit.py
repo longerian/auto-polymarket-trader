@@ -39,7 +39,6 @@ GOLDEN_EURO_NAMES: dict[str, tuple[str, ...]] = {
     "sabah-fk": ("Sabah FK", "Sabah"),
     "slovan-bratislava": ("Slovan Bratislava", "SK Slovan Bratislava"),
     "psv-eindhoven": ("PSV Eindhoven", "PSV"),
-    "porto": ("FC Porto", "Porto"),
     # NOTE (review P1/P2): bare "AEK" removed — ambiguous names
     # (AEK/Dinamo/Maccabi/Sporting) must stay team_unresolved, so it
     # is no longer a golden variant. Non-ASCII ESPN display names
@@ -47,20 +46,32 @@ GOLDEN_EURO_NAMES: dict[str, tuple[str, ...]] = {
     "aek-athens": ("AEK Athens", "AEK FC"),
     "bodo-glimt": ("Bodo/Glimt", "Bodo Glint", "FK Bodo/Glimt", "Bodø/Glimt"),
     "napoli": ("Napoli", "SSC Napoli"),
-    "manchester-city": ("Manchester City FC", "Man City"),
+    "man-city": ("Manchester City FC", "Man City"),
     "liverpool": ("Liverpool FC", "Liverpool"),
     "villarreal": ("Villarreal", "Villarreal CF"),
     "barcelona": ("Barcelona", "FC Barcelona"),
-    "paris-saint-germain": (
+    "paris-sg": (
         "Paris Saint-Germain FC",
         "Paris Saint Germain",
         "PSG",
     ),
-    "as-roma": ("AS Roma", "Roma"),
-    "borussia-dortmund": ("Borussia Dortmund", "Dortmund"),
-    "vfb-stuttgart": ("VfB Stuttgart", "Stuttgart"),
-    "atletico-madrid": ("Atlético Madrid", "Atletico Madrid"),
-    "f-c-kbenhavn": ("F.C. København", "FC Copenhagen", "København"),
+    "roma": ("AS Roma", "Roma"),
+    "dortmund": ("Borussia Dortmund", "Dortmund"),
+    "stuttgart": ("VfB Stuttgart", "Stuttgart"),
+    "ath-madrid": ("Atlético Madrid", "Atletico Madrid"),
+    "fc-porto": ("FC Porto", "Porto"),
+    # NOTE (2026-10-22 production calibration, follow-up to #443):
+    # canonical keys re-pinned to the PRODUCTION warehouse scheme —
+    # euro ingest aliases ESPN ids onto the pre-existing football-data
+    # league canonicals (man-city/paris-sg/roma/...), which is the
+    # desired behavior: one canonical per club across competitions so
+    # league Elo/xG joins work for euro fixtures. The original staging
+    # names (manchester-city/porto/...) were an artifact of the merge-
+    # time verification db, never of production. The København entry
+    # was removed: FC København is not a 2026-27 UCL/UEL participant on
+    # any ESPN scoreboard since 2026-09-15 (raw grep empty), so its
+    # variants can never resolve; re-add with the real canonical when
+    # they qualify.
 }
 
 
