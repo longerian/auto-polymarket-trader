@@ -1,336 +1,7 @@
 {
-  "daily-20260917T000347Z-m001": {
-    "market_id": "4237382",
-    "researched_at": "2026-09-17T00:05:33.721690Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Bayern beat Atalanta 4-1 midweek, indicating strong current form despite a congested schedule",
-        "source_url": "https://bulinews.com/bayern-union-berlin-preview-team-news-and-predicted-linueps",
-        "source_name": "Bulinews",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Preview article; match result referenced as fact"
-      },
-      {
-        "claim": "Bayern miss Musiala, Davies, Neuer, Ulreich through injury and Díaz, Tah, Jackson through suspension; Pavlović doubtful after a knock",
-        "source_url": "https://bulinews.com/bayern-union-berlin-preview-team-news-and-predicted-linueps",
-        "source_name": "Bulinews",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Predicted lineups; matchday decisions pending"
-      },
-      {
-        "claim": "Union Berlin have goalkeeper issues: Rønnow returning from injury and not certain to start, backup Raab out with a broken hand, and Schäfer suspended",
-        "source_url": "https://thefootballfaithful.com/bayern-munich-vs-union-berlin-match-preview-and-team-news",
-        "source_name": "The Football Faithful",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Secondary source; keeper availability uncertainty noted"
-      },
-      {
-        "claim": "Union also sidelined Diogo Leite and Robert Skov until after the international break, weakening their defensive depth",
-        "source_url": "https://thefootballfaithful.com/bayern-munich-vs-union-berlin-match-preview-and-team-news",
-        "source_name": "The Football Faithful",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot build_failed:team_unresolved per envelope — assessment based solely on open-web research",
-      "No access to live training/injury confirmations; lineup info is predicted, not confirmed",
-      "Second web search for season form returned irrelevant results; form context relies on the bulinews/thefootballfaithful previews"
-    ],
-    "contrary_case": "Bayern are without first-choice keeper Neuer, Musiala, and Davies, plus three suspended regulars (Díaz, Tah, Jackson), with Pavlović doubtful — an unusually depleted spine playing three days after a Champions League fixture. Union under Svensson are physically strong, tactically disciplined, and have historically competed well at the Allianz with low blocks; if Rønnow returns fit and the defensive core holds, a draw or smash-and-grab away result is a live tail outcome.",
-    "summary": "Bundesliga matchday fixture at the Allianz Arena (kickoff 2026-09-18 18:30 UTC). Bayern enter in strong form (4-1 vs Atalanta midweek) and are heavy home favorites on fundamental quality and depth, despite a notable absentee list (Neuer, Musiala, Davies injured; Díaz, Tah, Jackson suspended; Pavlović doubtful). Union Berlin travel with serious goalkeeping uncertainty (Rønnow race to be fit, Raab out with broken hand), Schäfer suspended, and Leite/Skov sidelined. Forecast: home 0.72 / draw 0.15 / away 0.13, medium confidence, no vetoes.",
-    "id": "daily-20260917T000347Z-m001",
-    "case_id": "daily-20260917T000347Z-m001",
-    "cutoff_at": "2026-09-17T00:05:33.721690+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-17T00:07:49.021119Z",
-    "case_hash": "sha256:618ab70db786e72e",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260917T000347Z-m002": {
-    "market_id": "4237381",
-    "researched_at": "2026-09-17T00:06:26.990144Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Lens fired head coach Dino Toppmöller on 2026-09-15; assistant Yannick Cahuzac will be on the bench for the Friday trip to Monaco (round 5 opener).",
-        "source_url": "https://www.lefigaro.fr/sports/football/ligue-1/ligue-1-lens-annonce-le-depart-de-son-entraineur-dino-toppmoeller-20260915",
-        "source_name": "Le Figaro",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Le Figaro, major French outlet; coaching change is factual."
-      },
-      {
-        "claim": "Lens are missing at least five defenders to injury (Titraoui, Nawrocki ACL, Abdulhamid, Chavez, Baidoo), plus long-term CB absences Gradit (broken leg) and Celik (meniscus) per Transfermarkt — a severe centre-back crisis.",
-        "source_url": "https://www.transfermarkt.us/rc-lens/sperrenundverletzungen/verein/826",
-        "source_name": "FotMob / Transfermarkt",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Aggregated injury databases; return dates approximate."
-      },
-      {
-        "claim": "Monaco are unbeaten this season: W at PSG (2-1), W vs Marseille (2-0), W at Le Havre (1-0), D at Strasbourg (1-1); striker Paris Brunner in scoring form.",
-        "source_url": "https://www.youtube.com/watch?v=Cqtf-MCLzaA",
-        "source_name": "Ligue 1 McDonald's (official YouTube)",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Official Ligue 1 highlights channel; results factual."
-      },
-      {
-        "claim": "Lens recent league form is poor: L 0-1 home to Lorient, L 1-2 at Strasbourg, D 2-2 at Le Mans — one win in their last four.",
-        "source_url": "https://github.com/longerian/auto-polymarket-trader",
-        "source_name": "FootballFeatureSnapshotV1 (fx-fra-1-2026-27)",
-        "published_at": "2026-09-13T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Derived from feature snapshot match records (point-in-time)."
-      },
-      {
-        "claim": "Monaco have their own unavailability list: Teze, Coulibaly, Balogun, Fati, Minamino all injured, thinning attacking depth at home.",
-        "source_url": "https://www.fotmob.com/en-GB/matches/lens-vs-monaco/2szdfy",
-        "source_name": "FotMob",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "away",
-        "reliability_note": "FotMob unavailability list, retrieved near research time."
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Envelope kickoff_utc (2026-09-18T18:45Z) differs from feature snapshot kickoff_at (2026-09-19T12:00Z); match date/timeslot uncertainty not resolvable market-blind.",
-      "Injury/lineup fields null in snapshot; injury picture assembled from third-party databases (FotMob/Transfermarkt) retrieved at research time, may lag.",
-      "Lens interim-coach situation is very fresh (announced 2026-09-15); new-manager bounce vs further disruption is genuinely uncertain.",
-      "No decision-time market information used; producer is market-blind per contract."
-    ],
-    "contrary_case": "Elo ratings are essentially level (Lens 1647.9 vs Monaco 1647.1), and Lens won at Lyon 4-0 late last season and beat PSG in the Trophée des Champions under the departed Toppmöller — the squad has elite-away upside. Coaching changes often produce an immediate bounce (new-manager effect), and Monaco's five injuries include key attackers (Balogun, Fati, Minamino), while Monaco needed a spectacular late Brunner strike to salvage a 1-1 at Strasbourg last round. An away win or draw is entirely plausible; the home edge is moderate, not dominant.",
-    "summary": "Monaco vs Lens (Ligue 1, Stade Louis-II). Market-blind forecast favors Monaco: home 0.46 / draw 0.27 / away 0.27, medium confidence, no vetoes. Basis: Monaco unbeaten this season including a win at PSG; Lens enter with one win in four, a defence gutted by injuries (4+ CBs out), and a coaching change two days before the match (Toppmöller fired 9/15, interim Cahuzac). Counterweights: near-identical Elo, Monaco's own injury list, and possible new-manager bounce keep away/draw live — probabilities are deliberately not extreme.",
-    "id": "daily-20260917T000347Z-m002",
-    "case_id": "daily-20260917T000347Z-m002",
-    "cutoff_at": "2026-09-17T00:06:26.990144+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-17T00:07:49.021119Z",
-    "case_hash": "sha256:2094c5736014fff1",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260917T000347Z-m005": {
-    "market_id": "4240210",
-    "researched_at": "2026-09-17T00:05:27.431757Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "La Liga table after 6 gameweeks: Espanyol 8th with 2W-1D-3L (7 pts) while Elche sit 20th, winless at 0W-2D-4L (2 pts)",
-        "source_url": "https://www.whoscored.com/matches/1994153/preview/spain-laliga-2026-2027-espanyol-elche",
-        "source_name": "WhoScored statistical preview",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Aggregated match-statistics site; table/absence data generally reliable"
-      },
-      {
-        "claim": "Recent form: Espanyol W-L-L-D-W-L, Elche D-L-L-L-D-L — both lost last time out but Elche remain winless in the league this season",
-        "source_url": "https://www.sportsmole.co.uk/football/espanyol/preview/espanyol-vs-elche-prediction-team-news-lineups_605215.html",
-        "source_name": "Sports Mole preview (Matt Law)",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Editorial preview, form lines consistent with league table"
-      },
-      {
-        "claim": "Team news: Espanyol right-back Omar El Hilali is suspended (red card vs Rayo Vallecano); Elche missing Yago Santiago (knee) and Adam Boayar (muscular)",
-        "source_url": "https://www.sportsmole.co.uk/football/espanyol/preview/espanyol-vs-elche-prediction-team-news-lineups_605215.html",
-        "source_name": "Sports Mole preview (Matt Law)",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Preview published pre-match; lineups not yet confirmed"
-      },
-      {
-        "claim": "Espanyol's attacking threat led by R. Fernandez (6 league goals, team-top rating 7.26) gives them a clear edge in individual quality over newly-promoted Elche",
-        "source_url": "https://www.whoscored.com/matches/1994153/preview/spain-laliga-2026-2027-espanyol-elche",
-        "source_name": "WhoScored statistical preview",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Player ratings/stats from stats aggregator"
-      },
-      {
-        "claim": "Historical head-to-head: last meeting between the sides ended 1-0 to Espanyol",
-        "source_url": "https://sports.yahoo.com/articles/preview-elche-vs-espanyol-team-130500377.html",
-        "source_name": "Yahoo Sports preview",
-        "published_at": "2026-09-13T12:25:00Z",
-        "supports": "home",
-        "reliability_note": "Single-match H2H, limited predictive weight"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot unavailable upstream (build_failed:fixture_unresolved); assessment based on qualitative form, table position and team news from public previews only",
-      "One search query failed (network error); evidence base is narrower than usual",
-      "A bookmaker-odds page surfaced in search results; per market-blind contract its prices were excluded from the forecast"
-    ],
-    "contrary_case": "Espanyol are themselves in poor recent form (1 win in their last nine league games per streak data, three straight home-adjacent slumps and losses to Rayo and Atletico), are without suspended first-choice right-back El Hilali, and newly-promoted sides often raise their level against beatable opponents — Elche have drawn two of six and were competitive in those games, so an away draw or smash-and-grab win at the RCDE Stadium is a live outcome.",
-    "summary": "La Liga GW7 at RCDE Stadium: 8th-placed Espanyol (7 pts, W-L-L-D-W-L) host winless bottom side Elche (2 pts, 0W-2D-4L, newly promoted). Espanyol hold clear quality edges (R. Fernandez 6 goals) and home advantage, offset by their own poor streak (one win in nine), El Hilali's suspension, and both teams entering off defeats. Forecast: home 0.48 / draw 0.28 / away 0.24, medium confidence, no vetoes.",
-    "id": "daily-20260917T000347Z-m005",
-    "case_id": "daily-20260917T000347Z-m005",
-    "cutoff_at": "2026-09-17T00:05:27.431757+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-17T00:07:49.021119Z",
-    "case_hash": "sha256:04100fcbae88a23c",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "edge-sized-v2:20260917T000347Z:4237382": {
-    "market_id": "4237382",
-    "researched_at": "2026-09-17T00:05:33.721690Z",
-    "forecast_probabilities": {
-      "home": "0.72",
-      "draw": "0.15",
-      "away": "0.13"
-    },
-    "confidence": "medium",
-    "evidence": [
-      {
-        "claim": "Bayern beat Atalanta 4-1 midweek, indicating strong current form despite a congested schedule",
-        "source_url": "https://bulinews.com/bayern-union-berlin-preview-team-news-and-predicted-linueps",
-        "source_name": "Bulinews",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Preview article; match result referenced as fact"
-      },
-      {
-        "claim": "Bayern miss Musiala, Davies, Neuer, Ulreich through injury and Díaz, Tah, Jackson through suspension; Pavlović doubtful after a knock",
-        "source_url": "https://bulinews.com/bayern-union-berlin-preview-team-news-and-predicted-linueps",
-        "source_name": "Bulinews",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": null,
-        "reliability_note": "Predicted lineups; matchday decisions pending"
-      },
-      {
-        "claim": "Union Berlin have goalkeeper issues: Rønnow returning from injury and not certain to start, backup Raab out with a broken hand, and Schäfer suspended",
-        "source_url": "https://thefootballfaithful.com/bayern-munich-vs-union-berlin-match-preview-and-team-news",
-        "source_name": "The Football Faithful",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Secondary source; keeper availability uncertainty noted"
-      },
-      {
-        "claim": "Union also sidelined Diogo Leite and Robert Skov until after the international break, weakening their defensive depth",
-        "source_url": "https://thefootballfaithful.com/bayern-munich-vs-union-berlin-match-preview-and-team-news",
-        "source_name": "The Football Faithful",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": null
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Feature snapshot build_failed:team_unresolved per envelope — assessment based solely on open-web research",
-      "No access to live training/injury confirmations; lineup info is predicted, not confirmed",
-      "Second web search for season form returned irrelevant results; form context relies on the bulinews/thefootballfaithful previews"
-    ],
-    "contrary_case": "Bayern are without first-choice keeper Neuer, Musiala, and Davies, plus three suspended regulars (Díaz, Tah, Jackson), with Pavlović doubtful — an unusually depleted spine playing three days after a Champions League fixture. Union under Svensson are physically strong, tactically disciplined, and have historically competed well at the Allianz with low blocks; if Rønnow returns fit and the defensive core holds, a draw or smash-and-grab away result is a live tail outcome.",
-    "summary": "Bundesliga matchday fixture at the Allianz Arena (kickoff 2026-09-18 18:30 UTC). Bayern enter in strong form (4-1 vs Atalanta midweek) and are heavy home favorites on fundamental quality and depth, despite a notable absentee list (Neuer, Musiala, Davies injured; Díaz, Tah, Jackson suspended; Pavlović doubtful). Union Berlin travel with serious goalkeeping uncertainty (Rønnow race to be fit, Raab out with broken hand), Schäfer suspended, and Leite/Skov sidelined. Forecast: home 0.72 / draw 0.15 / away 0.13, medium confidence, no vetoes.",
-    "id": "edge-sized-v2:20260917T000347Z:4237382",
-    "case_id": "edge-sized-v2:20260917T000347Z:4237382",
-    "cutoff_at": "2026-09-17T00:05:33.721690+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-17T00:07:49.021119Z",
-    "case_hash": "sha256:e4a0699ecf722885",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260917T120056Z-m001": {
-    "market_id": "4273026",
-    "researched_at": "2026-09-17T12:04:16.430939Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "low",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "Tottenham are 17th in the Premier League with 0W-2D-2L and only 2 points from 4 games (GD -5), form L 3-0 @BRE, L 0-2 v NEW, D 0-0 @NFO, D 0-0 v EVE",
-        "source_url": "https://www.premierleague.com/en/clubs/6/tottenham-hotspur/overview",
-        "source_name": "Premier League official site",
-        "published_at": "2026-09-12T16:00:00Z",
-        "supports": "draw",
-        "reliability_note": "Official league table and matchweek results"
-      },
-      {
-        "claim": "Aston Villa sit 19th with 0W-1D-3L, 1 point and GD -6, including heavy defeats (e.g. 4-0 loss to Brighton in recent matches), a worse start than Spurs",
-        "source_url": "https://www.espn.com/soccer/match/_/gameId/401879269/aston-villa-tottenham-hotspur",
-        "source_name": "ESPN",
-        "published_at": "2026-09-12T16:00:00Z",
-        "supports": "home",
-        "reliability_note": "Official table; recent-results list from ESPN match page"
-      },
-      {
-        "claim": "Spurs have major attacking absences: Xavi Simons and Dejan Kulusevski (ACL), Wilson Odobert (ACL), Mykhaylo Mudryk (ankle), plus doubts over Pedro Porro and Destiny Udogie — a heavily depleted squad under De Zerbi",
-        "source_url": "https://www.goal.com/en/news/tottenham-hotspur-aston-villa-premier-league-preview/blt4636d631e6bb7d39",
-        "source_name": "Goal.com match preview",
-        "published_at": "2026-09-15T10:00:00Z",
-        "supports": "away",
-        "reliability_note": "Match preview published in matchweek; injury statuses may update closer to kickoff"
-      },
-      {
-        "claim": "Villa also carry a lengthy absentee list: Amadou Onana (ACL), Leon Goretzka, Brian Madjo, Pau Torres (hamstring/ankle), Ian Maatsen and Matty Cash, testing Emery's squad depth",
-        "source_url": "https://www.nytimes.com/athletic/football/game/aston-villa-vs-tottenham-hotspur/G7X32iUIwZk9qAvq",
-        "source_name": "Goal.com match preview / The Athletic injury report",
-        "published_at": "2026-09-15T10:00:00Z",
-        "supports": "home",
-        "reliability_note": "Same match preview; per-Athletic injury report corroborates the names"
-      },
-      {
-        "claim": "Spurs' season xG splits (avg xG ~0.93, xG conceded ~1.81) show a side that creates little and concedes more, yet their last two league games were 0-0 draws, indicating increasingly defensive, low-scoring setups",
-        "source_url": "https://www.espn.com/soccer/match/_/gameId/401879269/aston-villa-tottenham-hotspur",
-        "source_name": "ESPN match page team stats",
-        "published_at": "2026-09-16T12:00:00Z",
-        "supports": "draw",
-        "reliability_note": "Team averages through 4 league games; small sample"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Both sides are winless after 4 league rounds (Spurs 17th/2pts, Villa 19th/1pt), so historical strength priors conflict sharply with current-season signals, widening true uncertainty",
-      "Late fitness calls on Pedro Porro and Destiny Udogie (Spurs) are unresolved at research time and could materially change either side's defensive setup",
-      "Feature snapshot build failed (team_unresolved), so no model-based quantitative anchor was available; probabilities derive from qualitative form, table and injury evidence only"
-    ],
-    "contrary_case": "The case against a Tottenham win: Spurs are winless with an attack crippled by season-long injuries (Simons/Kulusevski/Odobert all ACL, Mudryk out, Porro and Udogie doubts), averaging under 1.0 xG per game and scoring just 2 league goals all season. Villa's superior squad core (McGinn, Konsa, new signing Alysson already scoring) under an established manager in Emery could easily exploit a makeshift Spurs back line even away from home; Villa's own injury crisis is the main thing keeping them from being clear favourites. A third consecutive low-scoring 0-0-style draw for Spurs is also very plausible given both sides' blunt attacks.",
-    "summary": "A bottom-of-the-table clash: winless 17th-placed Spurs host 19th-placed Villa, both sides ravaged by injuries. Spurs hold home advantage, a marginally better record (2 pts vs 1) and face a Villa side with an equally deep absentee list and worse goal difference; Villa counter with a stronger institutional core and Emery's track record against a De Zerbi project still seeking its first league win. Spurs' back-to-back 0-0s point to a tight, low-scoring fixture. Net: slight home lean (0.40) with a fat draw probability (0.30), low confidence given the extreme form/quality ambiguity on both sides.",
-    "id": "daily-20260917T120056Z-m001",
-    "case_id": "daily-20260917T120056Z-m001",
-    "cutoff_at": "2026-09-17T12:04:16.430939+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-17T12:04:37.061469Z",
-    "case_hash": "sha256:f24aa8afc4e19a74",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260916T000325Z-m002-t2-81ed1dee5b5d": {
-    "market_id": "4192785",
-    "researched_at": "2026-09-17T15:05:00Z",
+  "daily-20260918T000408Z-m007": {
+    "market_id": "4273050",
+    "researched_at": "2026-09-18T12:06:15.781020Z",
     "ranking": [
       "away",
       "draw",
@@ -340,60 +11,452 @@
     "market_consistency": "aligned",
     "evidence": [
       {
-        "claim": "Levski head into the opener off poor recent results: 0-0 home draw vs Botev Vratsa (Sep 13), a 2-4 Supercup derby loss to CSKA Sofia, and a 0-4 playoff defeat at AEK Athens that confined them to the Europa League — the step up in class is significant.",
-        "source_url": "https://www.laola1.at/de/red/fussball/europa-league/news/salzburg-will-zum-europa-league-auftakt-in-sofia-anschreiben",
-        "source_name": "LAOLA1 (APA)",
-        "published_at": "2026-09-17T10:00:00Z",
-        "supports": "away",
-        "reliability_note": "Austrian major sports outlet (APA wire) with direct quotes from Salzburg camp; match-day preview, high reliability"
-      },
-      {
-        "claim": "Levski have a fresh injury concern: midfielder Mehdi Moubarik was forced off injured in the 57th minute vs Botev Vratsa and his participation against Salzburg is under serious doubt, adding to absences including Makoun, Sangaré, Serafimov and Kamdem.",
-        "source_url": "https://gong.bg/bg-football/efbet-liga/nov-problem-za-levski-i-velaskes-predi-macha-sys-zalcburg-905998",
-        "source_name": "Gong.bg (citing Match Telegraph)",
-        "published_at": "2026-09-16T08:00:00Z",
-        "supports": "away",
-        "reliability_note": "Leading Bulgarian football portal, local beat reporting close to the club; T-2 fresh injury news"
-      },
-      {
-        "claim": "Salzburg carry strong domestic form (unbeaten run incl. 5-1, 4-1, 3-0 wins) and despite a long absentee list (Omoregie, Chase, Moser, Früchtl, Diakité, Diabaté, Vertessen injured; Matijasevic suspended) still field a quality XI around Tabaković, Konaté and Kjærgaard; bookmakers price Salzburg clear favourites (~2.2-2.4) vs Levski (~2.9-3.0).",
-        "source_url": "https://www.toffeeweb.com/int/levski-sofia-vs-salzburg-predictions-picks-odds-17-09-2026",
-        "source_name": "Toffeeweb / Oddspicker preview (odds recorded 16 Sep 2026)",
-        "published_at": "2026-09-16T00:42:00Z",
-        "supports": "away",
-        "reliability_note": "Cross-checked against footballpredictions.net team news (same Salzburg injury list) and wincomparator odds; aggregate-level but consistent with local reporting"
-      },
-      {
-        "claim": "Salzburg's Europa League qualifying form (wins over Mjällby and Pafos) and Levski's home strength (89% home win rate domestically per Forebet) pull in opposite directions; FOX weather forecast for Sofia is partly cloudy with no material weather disruption expected at Vasil Levski National Stadium.",
-        "source_url": "https://www.forebet.com/bg/football/matches/levski-sofia-rb-salzburg-2550343",
-        "source_name": "Forebat BG / FOX Sports matchup page",
+        "claim": "Arsenal sit top of the Premier League with a perfect 12 points from 4 games, winning 9 of their last 10 league matches (17 for, 4 against).",
+        "source_url": "https://tips.gg/article/brighton-hove-albion-vs-arsenal-head-to-head-19-09-2026",
+        "source_name": "Tips.gg head-to-head preview",
         "published_at": "2026-09-17T00:00:00Z",
         "supports": "away",
-        "reliability_note": "Statistical aggregator used only for form/venue context, not for directional call; weather from FOX match page"
+        "reliability_note": "Aggregator; form figures consistent with feature snapshot (9W-1L last 10)."
       },
       {
-        "claim": "Salzburg manager Danny Röhl explicitly targets points in the league-phase opener ('Solche Spiele sind genau das, wofür man arbeitet'), indicating a serious away setup rather than heavy rotation; Levski coach Julio Velázquez sets up compact 4-2-3-1 looking to defend deep and counter.",
-        "source_url": "https://www.laola1.at/de/red/fussball/europa-league/news/salzburg-will-zum-europa-league-auftakt-in-sofia-anschreiben",
-        "source_name": "LAOLA1 (APA)",
-        "published_at": "2026-09-17T10:00:00Z",
+        "claim": "Computed Elo at decision time: Arsenal 1802.31 vs Brighton 1581.87, a ~220-point away edge.",
+        "source_url": "file://feature_snapshot/fx-eng-1-2026-27-brighton-vs-arsenal-league",
+        "source_name": "FootballFeatureSnapshotV1 (computed-elo, observed 2026-09-13)",
+        "published_at": "2026-09-13T03:24:18Z",
         "supports": "away",
-        "reliability_note": "Direct manager quotes from pre-match press conference carried by Austrian press agency"
+        "reliability_note": "Decision-time snapshot, payload sha256:869a574604bf23b356cbac9f764151f29539fed90bf3320a85d3e42d2d24ace5."
+      },
+      {
+        "claim": "Head-to-head record leans Arsenal: 11 wins to Brighton's 6 with 5 draws in 22 recorded meetings; the last meeting ended 1-0 to Arsenal.",
+        "source_url": "https://tips.gg/article/brighton-hove-albion-vs-arsenal-head-to-head-19-09-2026",
+        "source_name": "Tips.gg head-to-head preview",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Brighton are 5th with 7 points, unbeaten at home this season (4-0 vs Aston Villa) and coming off a 5-0 win at Coventry plus a 3-2 EFL Cup win at Manchester United.",
+        "source_url": "https://onefootball.com/en/news/preview-brighton-hove-albion-vs-arsenal-team-news-lineups-predictions-premier-league-1909-43477453",
+        "source_name": "OneFootball match preview",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Preview content; match facts corroborated by feature snapshot (5-0 at Coventry on 2026-09-13)."
+      },
+      {
+        "claim": "Arsenal defensive absences: William Saliba (back) out, Jurrien Timber doubtful; Ezri Konsa expected to partner Gabriel.",
+        "source_url": "https://www.rotowire.com/soccer/article/brighton-vs-arsenal-prediction-predicted-lineups-team-news-134871",
+        "source_name": "RotoWire preview (team news)",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Team-news projections; lineup not confirmed at decision time."
+      },
+      {
+        "claim": "Brighton injury list: Mitoma doubtful, Minteh (foot), Ferguson, Tzimas, Hinshelwood sidelined or doubtful.",
+        "source_url": "https://sports.yahoo.com/articles/preview-brighton-hove-albion-vs-140500732.html",
+        "source_name": "Yahoo Sports preview",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Statuses uncertain; several may yet feature."
       }
     ],
     "veto_reasons": [],
     "limitations": [
-      "Official confirmed lineups not yet published at research time (~T-2); projected XIs are speculative",
-      "Salzburg's own injury list is unusually long (8+ players), and Früchtl's status affects goalkeeper choice; a weakened Salzburg XI increases draw/home tail risk",
-      "Moubarik (Levski) participation unresolved at research cutoff"
+      "Injury and lineup data were not present in the decision-time feature snapshot (null with reason); injury picture was gathered from public previews and may shift before kickoff.",
+      "No decision-time market price or bookmaker odds were consulted (market-blind contract); probabilities rest solely on form, Elo, H2H and reported team news.",
+      "Elo values observed at 2026-09-13, before Brighton's 5-0 win at Coventry and midweek EFL Cup matches."
     ],
-    "contrary_case": "Levski are Bulgarian champions with a strong home record (89% home wins domestically) playing at a sold-out national stadium; Salzburg's away form in 2026 has been patchy (1-1 draws at Ried and Wolfsberger, defeats at LASK and Rapid in the spring) and their massive injury list could neutralize their class edge, making a low-scoring draw or home upset live outcomes.",
-    "summary": "Levski's domestic stumble (0-0 Botev, 2-4 Supercup), the 0-4 CL playoff exit to AEK, and a fresh Moubarik injury doubt contrast with Salzburg's strong domestic scoring form and explicit intent from Röhl to take points despite a long absentee list; bookmaker and market pricing both favour the away side (~68-72%). Ranking away > draw > home, aligned with market at medium confidence given unresolved lineup and Salzburg injury-count uncertainty.",
-    "id": "daily-20260916T000325Z-m002-t2-81ed1dee5b5d",
-    "case_id": "daily-20260916T000325Z-m002-t2-81ed1dee5b5d",
-    "cutoff_at": "2026-09-17T15:05:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-17T14:46:23.674206Z",
-    "case_hash": "sha256:e15cad14f5d3aee5",
+    "contrary_case": "Brighton are a strong home side under Hürzeler, unbeaten at the Amex this season (4-0 vs Aston Villa) and scoring freely (22 goals in last 10 per the snapshot, 2.17 points per game over their last six). Arsenal are missing Saliba at the heart of defence and Timber is doubtful, and rotated heavily midweek; a high-tempo home performance with Brighton's attacking depth (Kostoulas, Yalcouyé, Gross set-piece quality) could realistically force at least a draw — Arsenal's narrow 1-0 wins (Sunderland, Villa) show they can be contained to slim margins.",
+    "summary": "Arsenal enter as clear favorites: top of the table with a perfect 12/12, 9 wins in their last 10, a ~220-point Elo edge (1802 vs 1582), and historical dominance in this fixture (11W-6D-5L in 22 H2H meetings, last meeting won 1-0). Brighton, however, are no pushover at the Amex — 5th in the table, 4-0 home winners over Villa, 5-0 at Coventry last weekend, and a midweek cup win at Old Trafford — while Arsenal miss Saliba (back) with Timber doubtful. Balancing the class gap against Brighton's home firepower and Arsenal's defensive absences: away 0.52 / draw 0.26 / home 0.22, medium confidence, no vetoes.",
+    "id": "daily-20260918T000408Z-m007",
+    "case_id": "daily-20260918T000408Z-m007",
+    "cutoff_at": "2026-09-18T12:06:15.781020+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-18T12:08:28.609295Z",
+    "case_hash": "sha256:721d360cb67a3c1b",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260918T000408Z-m008": {
+    "market_id": "4273088",
+    "researched_at": "2026-09-18T12:08:22.561262Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Everton are unbeaten in the 2026-27 Premier League after 4 games (1W 3D, 5:3 goals, 6 pts, 9th place), including a 2-2 home draw with Manchester United and a 0-0 draw at Tottenham.",
+        "source_url": "https://www.footballwebpages.co.uk/everton/league-table",
+        "source_name": "Football Web Pages - Premier League 2026-2027 league table",
+        "published_at": "2026-09-14T20:53:26Z",
+        "supports": "home",
+        "reliability_note": "Aggregated league table data, high reliability."
+      },
+      {
+        "claim": "Everton won their most recent fixture 1-0 vs Wolverhampton (Carabao Cup, 2026-09-16) and their home record this season is 1W 1D with 4:2 goals, showing solid defensive form under David Moyes.",
+        "source_url": "https://onefootball.com/en/news/preview-everton-vs-ipswich-town-team-news-lineups-predictions-premier-league-1909-43477482",
+        "source_name": "OneFootball - Preview: Everton vs Ipswich Town",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Fixture/result data from match previews; cross-corroborated by Transfermarkt record."
+      },
+      {
+        "claim": "Ipswich have 6 points from 4 games but with a -3 goal difference (10th), including a 3-2 away win at Crystal Palace (2026-09-12) but a 0-2 home loss to Liverpool (2026-09-04) and a 2-4 Carabao Cup loss to Arsenal (2026-09-15), conceding heavily (last 6: 2.5 goals conceded/game average).",
+        "source_url": "https://www.sportytrader.com/us/picks/everton-ipswich-town-373527",
+        "source_name": "SportyTrader - Everton vs Ipswich Town betting tips",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Results data from betting stats page; goal concession averages may include cup matches."
+      },
+      {
+        "claim": "The last head-to-head meeting between Everton and Ipswich ended 2-2, and Everton's defensive power rating in the last 5 games (58.1) notably exceeds Ipswich's (42.0).",
+        "source_url": "https://www.soccervital.com/everton-vs-ipswich-soccer-prediction-jggag9622.html",
+        "source_name": "Soccervital - Everton vs Ipswich prediction and preview",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "Power ratings are third-party aggregates with opaque methodology; H2H draw indicates competitive matchups."
+      },
+      {
+        "claim": "Ipswich's Leif Davis has contributed to three goals (two goals, one assist) in his last three top-flight appearances, and captain Dara O'Shea and Issa Diop are expected to return in defence, strengthening the away side.",
+        "source_url": "https://www.sportsmole.co.uk/football/everton/preview/everton-vs-ipswich-prediction-team-news-lineups_605292.html",
+        "source_name": "Sports Mole - Preview: Everton vs Ipswich Town",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Team news from Sports Mole preview; lineup availability still subject to late calls."
+      },
+      {
+        "claim": "Everton have injury concerns: Christian Norgaard (groin) is only targeting a post-international-break return and Merlin Rohl faces a late fitness test, thinning midfield options.",
+        "source_url": "https://www.sportsmole.co.uk/football/everton/preview/everton-vs-ipswich-prediction-team-news-lineups_605292.html",
+        "source_name": "Sports Mole - Preview: Everton vs Ipswich Town",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Standard preview-sourced injury reporting."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Market-blind contract: no bookmaker odds or market prices were consulted; probabilities derived solely from team form, fixtures, and reported team news.",
+      "Feature snapshot unavailable upstream (build_failed:team_unresolved), so no model-based feature inputs could be used.",
+      "Early-season sample (4 league games each); small-sample variance is high."
+    ],
+    "contrary_case": "The case against an Everton win: Everton's league record is draw-heavy (3 draws in 4), and their recent inability to convert dominance into wins (0-0 at Tottenham, 2-2 vs Man Utd) suggests a home stalemate is a very live outcome — the last H2H also finished 2-2. Ipswich are a promoted side in the top half on merit, already winning away at Crystal Palace this season, with an in-form attacking left-back (Davis) and defensive reinforcements (O'Shea, Diop) returning. Everton are without Norgaard and possibly Rohl in midfield. If Ipswich's high-variance away approach (BTTS in 80% of recent games) lands early, an away upset is plausible; market-blind, the main contrary lean is toward draw/away covering roughly 54% of probability mass.",
+    "summary": "Everton host Ipswich at Hill Dickinson Stadium unbeaten (1W 3D, 5:3) with a strong defensive base under Moyes plus new attacking signings (Grealish, Dewsbury-Hall, Barry), while Ipswich sit level on 6 points but with a leaky defense (12 conceded in last 5 away, -3 GD) and arrive off a 2-4 cup defeat to Arsenal. Home edge plus superior defensive solidity points to Everton as modest favorites; however Everton's draw tendency and competitive H2H keep the draw elevated. Forecast: home 0.46 / draw 0.29 / away 0.25, medium confidence, no vetoes.",
+    "id": "daily-20260918T000408Z-m008",
+    "case_id": "daily-20260918T000408Z-m008",
+    "cutoff_at": "2026-09-18T12:08:22.561262+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-18T12:08:28.609295Z",
+    "case_hash": "sha256:b0a4ed78065ec0cd",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260918T000408Z-m009": {
+    "market_id": "4273069",
+    "researched_at": "2026-09-18T12:03:19.902967Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Newcastle lost their most recent match 4-1 away to Leeds United; their last-10 record across competitions is 3W-3D-4L, conceding 1.6 goals per game on average.",
+        "source_url": "https://www.sportsgambler.com/betting-tips/football/newcastle-vs-hull-prediction-lineups-odds-2026-09-19",
+        "source_name": "Sports Gambler - Newcastle vs Hull preview",
+        "published_at": "2026-09-16T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Aggregated stats page; last-updated date approximate."
+      },
+      {
+        "claim": "Newcastle have multiple attacking absences: Anthony Elanga (knock, out until mid-October), Jacob Ramsey (thigh), plus Joelinton (muscle, mid-October) and Daniel Burn (ankle, late September) sidelined; Nico Gonzalez (head) doubtful.",
+        "source_url": "https://sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-hull-city-prediction-team-news-lineups_605288.html",
+        "source_name": "Sports Mole - Preview: Newcastle vs Hull City",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Editorial team-news aggregation; kickoff-day updates may change availability."
+      },
+      {
+        "claim": "Hull City are unbeaten after four Premier League matchweeks (2-0 W vs Man Utd, 1-0 W at Coventry, 0-0 D vs Aston Villa, 2-2 D at Chelsea), one of only four unbeaten sides in the division.",
+        "source_url": "https://www.premierleague.com/en/clubs/88/hull-city/overview",
+        "source_name": "Premier League official site - Hull City overview",
+        "published_at": "2026-09-16T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "League table/form data; cross-checked against Premier League site."
+      },
+      {
+        "claim": "Hull drew 2-2 at Chelsea on Sep 12 despite only 32% possession, with Mohamed Belloumi scoring twice, showing competitive away performances against top sides.",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/306/hull-city",
+        "source_name": "ESPN - Hull City Results",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Match report data."
+      },
+      {
+        "claim": "Hull won promotion with a defensively elite run (no goals conceded in three playoff matches) under manager Sergej Jakirovic and have carried that defensive structure into the top flight.",
+        "source_url": "https://www.nytimes.com/athletic/7363190/2026/06/19/hull-city-premier-league-fixtures-2026-27-schedule",
+        "source_name": "The Athletic - Hull City Premier League fixtures 2026-27",
+        "published_at": "2026-06-19T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "Season-preview journalism."
+      },
+      {
+        "claim": "Newcastle are winless in their last three home Premier League meetings with Hull (D1 L2), most recently a 2-2 draw in September 2014, a modest historical head-to-head negative.",
+        "source_url": "https://sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-hull-city-prediction-team-news-lineups_605288.html",
+        "source_name": "Sports Mole - Preview: Newcastle vs Hull City",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "Historical H2H; matches are over a decade old so limited predictive weight."
+      },
+      {
+        "claim": "Newcastle remain a materially stronger squad on paper, playing at St James' Park, with William Osula (4 goals), Harvey Barnes (3) and Anthony Elanga (2) among the scorers this season, supporting home-favorite status despite injuries.",
+        "source_url": "https://www.sportsgambler.com/betting-tips/football/newcastle-vs-hull-prediction-lineups-odds-2026-09-19",
+        "source_name": "Sports Gambler - Newcastle vs Hull preview",
+        "published_at": "2026-09-16T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Squad-quality judgment inferred from squad stats; qualitative."
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Hull City are a newly promoted side with only four Premier League matches this season; sample size for form-based inference is small.",
+      "Feature snapshot build failed (team_unresolved), so quantitative model features (Elo/H2H aggregates) were unavailable; assessment relies on qualitative recent-form and injury reporting.",
+      "Producer is market-blind per issue #110 contract; no market prices or bookmaker odds were consulted."
+    ],
+    "contrary_case": "The case for Hull avoiding defeat is real: they are one of only four unbeaten teams after four matchweeks, have already taken points off Chelsea and Manchester United, and are built on an elite defensive structure carried over from their promotion playoffs. Newcastle arrive off a 4-1 defeat at Leeds with a 3W-3D-4L last-10 record, conceding 1.6 goals per game, and are missing Elanga, Ramsey, Joelinton and Burn with Gonzalez doubtful. Newcastle are also historically winless in their last three home league meetings with Hull. If Hull's low-block resilience holds and Newcastle's reshuffled attack misfires, a draw or even an away win is entirely plausible.",
+    "summary": "Newcastle are favored at home on squad quality and venue, but their shaky recent form (4-1 loss at Leeds, 3W-3D-4L last 10, 1.6 goals conceded/game) plus a significant injury list sharply narrows the gap against a Hull side that is unbeaten after four matchweeks with a strong defensive identity under Sergej Jakirović (points taken off Man Utd, Chelsea, Villa). Forecast: home 0.48 / draw 0.28 / away 0.24, medium confidence, no vetoes. Key swing factors: late fitness tests for Newcastle's doubtful players and whether Hull's defensive block survives early St James' Park pressure.",
+    "id": "daily-20260918T000408Z-m009",
+    "case_id": "daily-20260918T000408Z-m009",
+    "cutoff_at": "2026-09-18T12:03:19.902967+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-18T12:08:28.609295Z",
+    "case_hash": "sha256:b1e4ffdf029aa8e9",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260918T000408Z-m010": {
+    "market_id": "4277502",
+    "researched_at": "2026-09-18T12:05:16.305897Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Athletic Club sit 9th with 7 points from 5 matches (2W-1D-2L); recent form strong: 3-0 home win over Atletico Madrid (Sep 5), 2-0 away win at Celta, 1-1 draw vs Elche (Sep 12)",
+        "source_url": "https://www.laliga.com/en-GB/clubs/athletic-club/results",
+        "source_name": "LALIGA official site - Athletic Club results",
+        "published_at": "2026-09-12T16:30:00Z",
+        "supports": "home",
+        "reliability_note": "official league results page"
+      },
+      {
+        "claim": "Alaves are 6th with 10 points from 6 matches but lost their most recent match 0-1 at home to Valencia (2026-09-15) and lost 2-1 at Racing Santander on Sep 12",
+        "source_url": "https://onefootball.com/en/news/preview-athletic-bilbao-vs-alaves-team-news-lineups-predictions-la-liga-1909-43477536",
+        "source_name": "OneFootball preview (playmakerstats data)",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "preview citing league table and recent results"
+      },
+      {
+        "claim": "Head-to-head heavily favors Athletic: 17 wins vs 7 for Alaves in 31 meetings (7 draws); average total only 2.23 goals, BTTS in 39%; last meeting ended Athletic 4-2",
+        "source_url": "https://scores24.live/en/soccer/m-19-09-2026-athletic-bilbao-deportivo-alaves-prediction",
+        "source_name": "Scores24 match preview",
+        "published_at": "2026-09-16T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "aggregator H2H statistics"
+      },
+      {
+        "claim": "Alaves started the season unbeaten before the Racing Santander loss: 1-1 at Rayo, 1-0 vs Villarreal, 5-2 vs Osasuna (2026-09-06) - a strong attacking start with 10 points, ahead of Athletic in the table",
+        "source_url": "https://cupchances.com/en/alaves-recent-form-2026",
+        "source_name": "CupChances - Alaves Form 2026",
+        "published_at": "2026-09-12T12:00:00Z",
+        "supports": "away",
+        "reliability_note": "third-party form tracker, matches other sources"
+      },
+      {
+        "claim": "Athletic have notable absences: Unai Egiluz (ACL, out), with Guruzeta (hamstring), Dani Vivian (groin), Peio Canales (muscle), Iñaki Williams doubtful; Alaves missing Aitor Mañas, Mikel Rodríguez, Facundo Garcés plus Mikel Ulacia (ACL)",
+        "source_url": "https://www.365scores.com/en-us/football/match/laliga-11/alaves-athletic-bilbao-144-168-11",
+        "source_name": "365Scores match page",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "injury lists vary slightly between aggregators (365Scores vs The Athletic)"
+      },
+      {
+        "claim": "Basque derby at San Mames: Athletic historically dominant at home vs Alaves (had an 11-match unbeaten home run in this fixture before a rare 1-0 home loss in the most recent home meeting); analysts project xG about 1.43-1.22 in Athletic's favor with a low-scoring match expected",
+        "source_url": "https://ghanasoccernet.com/latest-predictions/athletic-club-vs-deportivo-alaves-prediction-preview-h2h-and-team-news-19-09-26",
+        "source_name": "Ghanasoccernet preview / Tactical Logic AI xG analysis",
+        "published_at": "2026-09-16T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "prediction aggregator and tactical preview channel"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Athletic's midweek Round 6 fixture at Levante (2026-09-16) could not be confirmed as played; a tweet from the club referencing checks by LaLiga suggests possible postponement, so Athletic's freshest match sharpness/fatigue state is uncertain",
+      "feature_snapshot_status was build_failed:fixture_unresolved, so no internal quantitative fixture features were available; assessment relies on external reports only",
+      "Alaves manager change fallout and exact injury statuses closer to kickoff not fully verified"
+    ],
+    "contrary_case": "Alaves sit above Athletic in the table (10 pts vs 7) and their early season has been stronger on underlying numbers, with 11 goals scored in 6 games and a 5-2 demolition of Osasuna. Athletic's campaign has been inconsistent (losses to Sevilla and Barcelona), key defenders Vivian and Guruzeta are injured or doubtful, and Alaves won the last away fixture at San Mames 1-0 — so an away result or a tight low-scoring draw is a genuinely plausible outcome.",
+    "summary": "Basque derby at San Mames (2026-09-19 14:15Z). Athletic (9th, 7 pts) host an Alaves side sitting 6th with 10 pts but arriving off back-to-back losses (Racing 1-2, Valencia 0-1) and league-high foul/card numbers that invite pressure away from home. Athletic's home form is their strongest signal (3-0 vs Atletico, 2-0 at Celta) and the H2H record is decisively theirs (17W-7D-7L in 31), though absences (Egiluz out; Vivian/Guruzeta doubtful) and an unconfirmed midweek Levante fixture add uncertainty. Forecast: home 0.52 / draw 0.28 / away 0.20, medium confidence, no vetoes.",
+    "id": "daily-20260918T000408Z-m010",
+    "case_id": "daily-20260918T000408Z-m010",
+    "cutoff_at": "2026-09-18T12:05:16.305897+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-18T12:08:28.609295Z",
+    "case_hash": "sha256:eb8179243c8512bf",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260918T000408Z-m014": {
+    "market_id": "4273111",
+    "researched_at": "2026-09-18T12:04:15.195595Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Coventry sit bottom of the Premier League with 0 points, 0 goals scored and 10 conceded from their first four games of 2026-27",
+        "source_url": "https://footballwhispers.com/blog/nottingham-forest-vs-coventry-city-prediction-preview-betting-tips-19-09-2026",
+        "source_name": "Football Whispers preview",
+        "published_at": "2026-09-18T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Forest earned their first win of the season away at Aston Villa (2-1) in gameweek 4, moving to 5 points and 11th place under Oliver Glasner",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nottingham_Forest_F.C._season",
+        "source_name": "Wikipedia - 2026-27 Nottingham Forest F.C. season",
+        "published_at": "2026-09-12T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Forest have yet to score a home goal this season, drawing blanks at the City Ground against Leeds and Tottenham (0-0 vs Spurs confirmed)",
+        "source_url": "https://www.sportsmole.co.uk/football/nottingham-forest/preview/nottm-forest-vs-coventry-prediction-team-news-lineups_605248.html",
+        "source_name": "Sports Mole preview",
+        "published_at": "2026-09-18T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": null
+      },
+      {
+        "claim": "Forest defenders Nikola Milenkovic and Jair Cunha are hamstring doubts; three defenders are injury concerns for the hosts",
+        "source_url": "https://footballwhispers.com/blog/nottingham-forest-vs-coventry-city-prediction-preview-betting-tips-19-09-2026",
+        "source_name": "Football Whispers / Sports Mole previews",
+        "published_at": "2026-09-18T00:00:00Z",
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Coventry's Haji Wright is injured and Taiwo Awoniyi is suspended, weakening the visitors' attack further",
+        "source_url": "https://footballwhispers.com/blog/nottingham-forest-vs-coventry-city-prediction-preview-betting-tips-19-09-2026",
+        "source_name": "Football Whispers preview",
+        "published_at": "2026-09-18T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "The last head-to-head meeting ended in a 2-0 Nottingham Forest win; Frank Lampard has faced Forest five times with only one win",
+        "source_url": "https://sports.yahoo.com/articles/preview-nottingham-forest-vs-coventry-164000061.html",
+        "source_name": "Yahoo Sports / Playmakerstats preview",
+        "published_at": "2026-09-18T00:00:00Z",
+        "supports": "home",
+        "reliability_note": null
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "feature_snapshot build_failed:fixture_unresolved; assessment based solely on public reporting",
+      "no access to final confirmed lineups; defensive fitness calls for Forest go down to matchday"
+    ],
+    "contrary_case": "Coventry can capitalize on Forest's blunt home form: the hosts have failed to score in any home league game this season (blanks vs Leeds twice-referenced run and Tottenham), while Milenkovic and Cunha are hamstring doubts that could force a reshuffled back line. A newly promoted side with nothing to lose facing a nervous City Ground crowd makes a scrappy draw — or even an away smash-and-grab — a live outcome despite Coventry's dire start.",
+    "summary": "Forest host winless, goalless Coventry (0 pts, 0 GF, 10 GA in 4) fresh from a confidence-boosting 2-1 away win at Aston Villa, with Coventry missing Haji Wright (injury) and Taiwo Awoniyi (suspension). The gap in squad quality and form points clearly to the hosts, tempered by Forest's own home scoring drought (0 home league goals), defensive injury doubts (Milenkovic, Cunha), and the classic promoted-underdog variance. Forecast: home 0.58 / draw 0.27 / away 0.15, medium confidence, no vetoes.",
+    "id": "daily-20260918T000408Z-m014",
+    "case_id": "daily-20260918T000408Z-m014",
+    "cutoff_at": "2026-09-18T12:04:15.195595+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-18T12:08:28.609295Z",
+    "case_hash": "sha256:6e2275b62f1575ea",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260918T000408Z-m015": {
+    "market_id": "4277516",
+    "researched_at": "2026-09-18T12:07:40.295298Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Celta are winless in La Liga 2026/27 (0W-4D-2L, 4 pts, 16th) but have drawn three straight league matches (Málaga 1-1, Getafe, Real Sociedad 0-0) and concede only 1.0 goals/game, best-tier defensively",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401882864/racing-santander-celta-vigo",
+        "source_name": "ESPN / FootyStats",
+        "published_at": "2026-09-16T00:00:00Z",
+        "supports": "draw",
+        "reliability_note": "Aggregated league statistics; consistent across FootyStats and ESPN"
+      },
+      {
+        "claim": "Celta's attacking output is weak (0.50 goals/game, 18th in La Liga) and Iago Aspas is out with a thigh injury, limiting their ability to convert home advantage into a win",
+        "source_url": "https://www.nytimes.com/athletic/football/game/celta-de-vigo-vs-racing-de-santander/8tIE0zyhbauPrLAl",
+        "source_name": "The Athletic",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Injury report from team medical bulletin via The Athletic box score"
+      },
+      {
+        "claim": "Racing Santander sit 10th with 7 points and score 1.83 goals/game (4th best), with Yassir Zabiri on 6 goals in 6 league games — a high-volume transition attack",
+        "source_url": "https://www.nytimes.com/athletic/football/game/celta-de-vigo-vs-racing-de-santander/8tIE0zyhbauPrLAl",
+        "source_name": "The Athletic / ESPN",
+        "published_at": "2026-09-16T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "League season stats"
+      },
+      {
+        "claim": "Racing's defense is the worst tier in La Liga (2.67 conceded/game, 19th), including a 7-2 defeat to Barcelona on matchday 6, and they will miss Andrés Martín (knee) and S. Eriksson (shoulder), with Pedro Felipe doubtful",
+        "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-racing-prediction-team-news-lineups_605344.html",
+        "source_name": "Sports Mole",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Preview with team news; injury statuses from Sports Mole"
+      },
+      {
+        "claim": "Celta won the only recent H2H meeting 3-2 (2025 Copa del Rey) and Racing have not won away at Balaídos in over two decades",
+        "source_url": "https://www.sportskeeda.com/football/celta-vigo-vs-racing-santander-prediction-betting-tips-september-19th-2026",
+        "source_name": "Sportskeeda",
+        "published_at": "2026-09-15T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Historical H2H; sparse sample due to Racing's long top-flight absence"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Iago Aspas (thigh) ruled out — Celta's most experienced attacker absent, attacking ceiling uncertain",
+      "Racing's 7-2 loss to Barcelona distorts their defensive numbers; underlying transition attack remains dangerous (Zabiri 6 goals in 6)",
+      "Celta played a UEL fixture on 2026-09-16, giving one fewer rest day than Racing (who also played Barcelona the same day)"
+    ],
+    "contrary_case": "Racing win: Celta remain winless with the league's weakest attack (0.50 goals/game) and are now without Iago Aspas, while midweek European exertions (1-0 loss to Omonia) add fatigue. Racing's vertical transition game has scored against five of their last six opponents (1.83 goals/game, Zabiri 6 in 6) and can exploit a Celta side that has failed to close out winnable home games (0W-1D-2L at Balaídos). Racing have won two of their last four league matches and are in superior form.",
+    "summary": "Celta host Racing at Balaídos as nominal favorites despite being winless (0W-4D-2L): their defense is top-tier (1.0 conceded/game) and three straight draws show resilience, while Racing's league-worst defense (2.67 conceded/game) and away absences give Celta the best remaining chance to open their account. However, Celta's blunt attack worsened by Aspas's thigh injury, Racing's dangerous transition scoring (Zabiri 6 goals), and both sides' midweek fixtures make this a modest home edge rather than a clear favorite. Forecast: home 0.46 / draw 0.28 / away 0.26, medium confidence, no vetoes.",
+    "id": "daily-20260918T000408Z-m015",
+    "case_id": "daily-20260918T000408Z-m015",
+    "cutoff_at": "2026-09-18T12:07:40.295298+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-18T12:08:28.609295Z",
+    "case_hash": "sha256:67f93f27dc7b66e8",
     "template_version": "1",
     "status": "PENDING"
   }
