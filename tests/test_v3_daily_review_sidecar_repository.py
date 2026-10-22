@@ -2232,6 +2232,12 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # task projection composing the same public values, the c5b
         # lineage verifier, and the d3c3 child-chain proof into one
         # inert V2a-routed task (likewise zero writes and never
+        # exported from the package public API), and V3-04V3d4c5d1
+        # added the read-only dispatch-intent boundary proof over the
+        # same public values and the same two read-only seams — under
+        # that ADR's blocked-write conditional it names the one
+        # missing trusted profile-evidence binding and implements no
+        # write capability at all (likewise zero writes and never
         # exported from the package public API);
         # every other application module —
         # the Product Control read/store boundary this fence was
@@ -2268,6 +2274,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_claim.py",
             "sidecar_child_start.py",
             "sidecar_child_routed_task_projection.py",
+            "sidecar_child_dispatch_intent_boundary.py",
             "sidecar_parent_sequence4_proof.py",
             "sidecar_unified_structural_proof.py",
         ):
