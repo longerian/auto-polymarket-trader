@@ -2243,7 +2243,13 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # mint over the single unchanged c5c projection call — an
         # observation-only capability with no consumer, validator, or
         # authorization surface (likewise zero writes and never
-        # exported from the package public API);
+        # exported from the package public API), and V3-04V3d4c7a
+        # added the exact registered-child lease RENEW module over
+        # the same public values whose one write transaction delegates
+        # to the one new private renew writer seam behind the store
+        # factory (one explicitly named currently claimed-or-running
+        # child's owned lease only, never exported from the package
+        # public API);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2278,6 +2284,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_registration.py",
             "sidecar_child_claim.py",
             "sidecar_child_start.py",
+            "sidecar_child_renew.py",
             "sidecar_child_routed_task_projection.py",
             "sidecar_child_dispatch_intent_boundary.py",
             "sidecar_started_child_binding_capability.py",

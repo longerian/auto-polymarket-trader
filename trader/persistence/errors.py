@@ -843,3 +843,44 @@ class SidecarChildStartStoreUnknown(PersistenceError):
     of the start command, and no automatic retry, repair, or cleanup
     follows. No raw SQLite text or exception chaining is exposed.
     """
+
+
+class SidecarChildRenewStoreRejection(PersistenceError):
+    """The one named-child lease RENEW cannot proceed; nothing committed.
+
+    A malformed renew argument, a child id outside the exact complete
+    batch, the unchanged V3-02 renew kernel rejecting the named child
+    (a stale expected attempt count, a non-claimed/non-running state, a
+    wrong lease owner or claim token, a command time before
+    ``scheduled_at``, at or after ``deadline_at``, or at or after the
+    active ``lease_until``, or a requested expiry that does not
+    strictly extend the current lease or exceeds the deadline), or a
+    proven pre-commit insert/update failure. A proven rollback makes
+    this a fixed non-commit rejection: no renew event or projection
+    change from the invocation survives, and no value is echoed.
+    """
+
+
+class SidecarChildRenewStoreConflict(PersistenceError):
+    """A persisted child-RENEW state conflicts or is corrupt.
+
+    A partial, extra, duplicate, divergent, or cross-wired persisted
+    binding or child-job set, a malformed persisted parent/child event
+    chain or projection head, a noncanonical persisted batch timestamp,
+    or the same renew command idempotency key already recorded for the
+    named child with different semantic content fails closed as typed
+    fixed-text conflict/corruption. Nothing is repaired, normalized,
+    replaced, deleted, or adopted, preexisting facts stay preserved,
+    and no value is echoed.
+    """
+
+
+class SidecarChildRenewStoreUnknown(PersistenceError):
+    """The one named-child lease RENEW commit outcome is unknown.
+
+    The failure may sit exactly at a commit or rollback boundary, so
+    durable state is never reported as absent or committed: the
+    caller resolves it only by a fresh strict read or an exact replay
+    of the renew command, and no automatic retry, repair, or cleanup
+    follows. No raw SQLite text or exception chaining is exposed.
+    """
