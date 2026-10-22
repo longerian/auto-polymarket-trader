@@ -106,6 +106,8 @@ _SPEC = importlib.util.spec_from_file_location(
 c5c = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(c5c)
 
+d4c3 = c5c.d4c3
+d4c4 = c5c.d4c4
 d4c2 = c5c.d4c2
 
 posix_only = c5c.posix_only
@@ -280,6 +282,18 @@ def test_the_two_judge_capabilities_are_mutually_distinct(tmp_path):
         receipt,
         result,
     ):
+        # The scene harness starts only child 1 (Judge A); start child
+        # 2 (Judge B) through the same genuine claim/start writers, so
+        # both capabilities mint over validly STARTED RUNNING children.
+        # No completion or failure transition exists anywhere in this
+        # scene.
+        candidate = policy.candidates[1]
+        d4c3._claim(scene, root, completion, parent, d4c3._command(candidate))
+        claimed = scene.store.job_repository().get(candidate.child_job_id)
+        assert claimed.status.value == "claimed"
+        d4c4._start(scene, root, completion, parent, d4c4._command(claimed))
+        running = scene.store.job_repository().get(candidate.child_job_id)
+        assert running.status.value == "running"
         first = _mint(
             scene, root, completion, parent, policy,
             policy.candidates[0].child_job_id,
@@ -669,13 +683,17 @@ def test_corrupt_event_head_rejects_a_fresh_mint(tmp_path):
         scene.store.close()
         c5c._mutate(
             scene.store.path,
-            "UPDATE job_transition_events SET fingerprint = ? "
-            "WHERE job_id = ? AND sequence = 2",
-            ("b" * 64, child_job_id),
+            (
+                "UPDATE job_transition_events SET fingerprint = ? "
+                "WHERE job_id = ? AND sequence = 2",
+                ("b" * 64, child_job_id),
+            ),
         )
     with CandidateStore.open(scene.store.path) as reopened:
         with pytest.raises(SidecarChildChainReadCorruption) as caught:
-            _mint(reopened, root, completion, parent, policy, child_job_id)
+            mint_started_sidecar_child_binding_capability(
+                reopened, root, completion, parent, policy, child_job_id
+            )
         assert _SENTINEL not in str(caught.value)
     assert c5c._table_counts(scene.store.path) == before
     # The already-minted capability stays an inert immutable record.
