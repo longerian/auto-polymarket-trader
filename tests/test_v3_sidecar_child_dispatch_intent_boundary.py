@@ -60,6 +60,7 @@ import importlib.util
 import inspect
 import subprocess
 import sys
+from datetime import timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -70,6 +71,7 @@ from trader.agents.routing import (
     derive_agent_route_snapshot,
 )
 from trader.application.sidecar_child_dispatch_intent_boundary import (
+    _BOUNDARY_CLOCK_TEXT,
     _ENTRY_ARGUMENT_TEXT,
     _FENCE_MISMATCH_TEXT,
     _RESULT_SHAPE_TEXT,
@@ -117,6 +119,24 @@ def _root_files(root) -> list[str]:
     return sorted(str(path.relative_to(root)) for path in Path(root).rglob("*"))
 
 
+def _freeze_boundary_clock(monkeypatch, module, lease_until):
+    """Pin the fence's current-time boundary just inside the lease.
+
+    The proof owns its time authority — the public entry accepts no
+    clock — so tests freeze the module-private canonical-time seam to
+    one deterministic instant strictly before the child's durable
+    lease expiry, keeping every positive proof independent of real
+    wall-clock time. The proof's own reader still fences the seam
+    read, exactly as it fences the real wall clock.
+    """
+
+    monkeypatch.setattr(
+        module,
+        "_current_utc_instant",
+        lambda: lease_until - timedelta(microseconds=1),
+    )
+
+
 #: The one closed field set of the boundary proof: bounded redacted
 #: child, batch, anchored-chain, fence, task-digest, and route-profile
 #: observations plus the one named missing trusted binding — and
@@ -145,8 +165,10 @@ _PROOF_FIELDS = frozenset(
 
 @posix_only
 def test_judge_a_started_child_boundary_proves_and_names_the_missing_binding(
-    tmp_path,
+    tmp_path, monkeypatch
 ):
+    import trader.application.sidecar_child_dispatch_intent_boundary as module
+
     with c5c._started(tmp_path, "boundary-a.db", index=0) as (
         completion,
         parent,
@@ -160,6 +182,8 @@ def test_judge_a_started_child_boundary_proves_and_names_the_missing_binding(
         child_job_id = policy.candidates[0].child_job_id
         running = scene.store.job_repository().get(child_job_id)
         assert running.status.value == "running"
+        assert running.lease_until is not None
+        _freeze_boundary_clock(monkeypatch, module, running.lease_until)
         before_counts = d4c2._counts(scene)
         before_files = _root_files(root)
         proof = _prove(scene, root, completion, parent, policy, child_job_id)
@@ -197,7 +221,9 @@ def test_judge_a_started_child_boundary_proves_and_names_the_missing_binding(
 
 
 @posix_only
-def test_judge_b_started_child_boundary_proves(tmp_path):
+def test_judge_b_started_child_boundary_proves(tmp_path, monkeypatch):
+    import trader.application.sidecar_child_dispatch_intent_boundary as module
+
     with c5c._started(tmp_path, "boundary-b.db", index=1) as (
         completion,
         parent,
@@ -210,6 +236,8 @@ def test_judge_b_started_child_boundary_proves(tmp_path):
         task = result.task_binding_evidence.tasks[1]
         child_job_id = policy.candidates[1].child_job_id
         running = scene.store.job_repository().get(child_job_id)
+        assert running.lease_until is not None
+        _freeze_boundary_clock(monkeypatch, module, running.lease_until)
         before_counts = d4c2._counts(scene)
         proof = _prove(scene, root, completion, parent, policy, child_job_id)
         assert proof.unit_ordinal == 2
@@ -396,13 +424,119 @@ def test_leaseless_running_fence_observation_rejects(tmp_path, monkeypatch):
         assert d4c2._counts(scene) == before
 
 
+@posix_only
+def test_expired_lease_fence_rejects(tmp_path, monkeypatch):
+    """The fence is live only strictly inside its expiry instant.
+
+    The current-time boundary is read by the proof itself — never
+    supplied by the caller — so freezing the module-private canonical
+    seam to the child's exact durable lease expiry, and one
+    microsecond past it, must both fail closed, while one microsecond
+    before it still proves. Exact equality at the expiry is already
+    expired.
+    """
+
+    import trader.application.sidecar_child_dispatch_intent_boundary as module
+
+    with c5c._started(tmp_path, "boundary-expired.db", index=0) as context:
+        completion, parent, scene, root, policy, receipt, result = context
+        child_job_id = policy.candidates[0].child_job_id
+        running = scene.store.job_repository().get(child_job_id)
+        assert running.lease_until is not None
+        before = d4c2._counts(scene)
+
+        def boundary_at(instant):
+            return lambda: instant
+
+        # Exact equality at the expiry instant is already expired.
+        monkeypatch.setattr(
+            module,
+            "_current_utc_instant",
+            boundary_at(running.lease_until),
+        )
+        with pytest.raises(
+            SidecarChildDispatchIntentBoundaryRejection, match=_FENCE_MISMATCH_TEXT
+        ) as caught:
+            _prove(scene, root, completion, parent, policy, child_job_id)
+        assert _SENTINEL not in str(caught.value)
+        # One microsecond past the expiry instant is expired.
+        monkeypatch.setattr(
+            module,
+            "_current_utc_instant",
+            boundary_at(running.lease_until + timedelta(microseconds=1)),
+        )
+        with pytest.raises(
+            SidecarChildDispatchIntentBoundaryRejection, match=_FENCE_MISMATCH_TEXT
+        ):
+            _prove(scene, root, completion, parent, policy, child_job_id)
+        # One microsecond before the expiry instant is still live.
+        monkeypatch.setattr(
+            module,
+            "_current_utc_instant",
+            boundary_at(running.lease_until - timedelta(microseconds=1)),
+        )
+        proof = _prove(scene, root, completion, parent, policy, child_job_id)
+        assert proof.lease_held is True
+        assert proof.lease_until == running.lease_until
+        assert d4c2._counts(scene) == before
+
+
+@posix_only
+def test_boundary_clock_failures_reject_secret_safe(tmp_path, monkeypatch):
+    """A raising or non-UTC boundary clock read is one fixed rejection.
+
+    The seam is the proof's own time authority, so a hostile read —
+    one that raises value-bearing text, a naive instant, a wrong
+    type, or a nonzero-offset instant — must normalize to the one
+    fixed typed boundary-clock text with no exception chaining, never
+    a leaked comparison error or a rendered hostile value.
+    """
+
+    import trader.application.sidecar_child_dispatch_intent_boundary as module
+
+    with c5c._started(tmp_path, "boundary-clock.db", index=0) as context:
+        completion, parent, scene, root, policy, receipt, result = context
+        child_job_id = policy.candidates[0].child_job_id
+        running = scene.store.job_repository().get(child_job_id)
+        assert running.lease_until is not None
+        before = d4c2._counts(scene)
+
+        def hostile_raise():
+            raise RuntimeError("secret-clock-context")
+
+        for hostile in (
+            hostile_raise,
+            lambda: running.lease_until.replace(tzinfo=None),
+            lambda: "2026-10-21T03:00:00+00:00",
+            lambda: running.lease_until.replace(
+                tzinfo=timezone(timedelta(hours=3))
+            ),
+        ):
+            monkeypatch.setattr(module, "_current_utc_instant", hostile)
+            with pytest.raises(
+                SidecarChildDispatchIntentBoundaryRejection,
+                match=_BOUNDARY_CLOCK_TEXT,
+            ) as caught:
+                _prove(scene, root, completion, parent, policy, child_job_id)
+            assert str(caught.value) == _BOUNDARY_CLOCK_TEXT
+            assert "secret-clock-context" not in str(caught.value)
+            assert caught.value.__cause__ is None
+            assert caught.value.__context__ is None
+        assert d4c2._counts(scene) == before
+
+
 # -- 4. the result's own shape fence ---------------------------------------------
 
 
 @posix_only
-def test_result_constructor_rejects_drifted_shapes(tmp_path):
+def test_result_constructor_rejects_drifted_shapes(tmp_path, monkeypatch):
+    import trader.application.sidecar_child_dispatch_intent_boundary as module
+
     with c5c._started(tmp_path, "boundary-shape.db", index=0) as context:
         completion, parent, scene, root, policy, receipt, result = context
+        running = scene.store.job_repository().get(policy.candidates[0].child_job_id)
+        assert running.lease_until is not None
+        _freeze_boundary_clock(monkeypatch, module, running.lease_until)
         proof = _prove(
             scene, root, completion, parent, policy, policy.candidates[0].child_job_id
         )

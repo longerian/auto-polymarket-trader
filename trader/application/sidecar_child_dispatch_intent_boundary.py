@@ -54,11 +54,18 @@ seams without weakening or duplicating their authority:
    second completed read view of the same isolated store: the
    observed current status must still be exactly ``RUNNING``, the
    anchored transition-event count must agree with the projection's
-   proven count, and the child must hold a live lease pair (owner
-   and expiry present). The claim token is never read, compared,
-   rendered, or carried: it stays in the store, and only the future
-   separately authorized intent transaction may ever establish the
-   in-memory token fence and persist a domain-separated digest.
+   proven count, and the child must hold a live lease pair — owner
+   and expiry present and the expiry strictly later than the proof's
+   own current-time boundary read, where exact equality at the
+   expiry instant already fails closed. The boundary instant is read
+   by the module itself through the repo's canonical expression,
+   ``datetime.now(UTC)``, behind one module-private seam:
+   the public entry accepts no clock argument, because a
+   caller-provided instant would be the caller override the frozen
+   ADR forbids. The claim token is never read, compared, rendered,
+   or carried: it stays in the store, and only the future separately
+   authorized intent transaction may ever establish the in-memory
+   token fence and persist a domain-separated digest.
 3. The route/profile observations that are provable from the frozen
    routing authority alone: the current route fingerprint and the
    approved ``agent_profile_id`` of the routed task's snapshot.
@@ -83,7 +90,7 @@ Product Control, CLI, UI, V2, or trading module may import it.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from enum import Enum
 from pathlib import Path
 from typing import NoReturn
@@ -141,8 +148,14 @@ _ENTRY_ARGUMENT_TEXT = (
 _FENCE_MISMATCH_TEXT = (
     "the durable lease-fence observation of the selected RUNNING child "
     "is absent, disagrees with the proven projection on the anchored "
-    "event count, or holds no live lease pair; the dispatch-intent "
-    "boundary fails closed"
+    "event count, or holds no lease pair still live at the "
+    "current-time boundary; the dispatch-intent boundary fails closed"
+)
+
+_BOUNDARY_CLOCK_TEXT = (
+    "the current-time boundary read of the selected child's lease fence "
+    "failed or is not one exact UTC instant; no dispatch-intent boundary "
+    "proof is returned"
 )
 
 _RESULT_SHAPE_TEXT = (
@@ -303,12 +316,14 @@ def prove_started_sidecar_child_dispatch_intent_boundary(
     lease-fence observation in a second completed read view of the
     same isolated store: still exactly ``RUNNING``, the anchored
     event count agreeing with the projection, and a live lease pair
-    held. Returns the fixed redacted observation set plus the one
-    frozen missing-binding member that, under the current
-    interfaces, forbids every durable intent write. Performs zero
-    writes and zero backend/provider/runtime/Agent calls; every
-    c5d1-specific failure is fixed, typed, and secret-safe, and the
-    predecessor seams keep their own typed rejection families.
+    held — expiry strictly later than the module's own current-time
+    boundary read, exact equality already expired. Returns the fixed
+    redacted observation set plus the one frozen missing-binding
+    member that, under the current interfaces, forbids every durable
+    intent write. Performs zero writes and zero
+    backend/provider/runtime/Agent calls; every c5d1-specific
+    failure is fixed, typed, and secret-safe, and the predecessor
+    seams keep their own typed rejection families.
     """
 
     if (
@@ -333,8 +348,9 @@ def prove_started_sidecar_child_dispatch_intent_boundary(
     # 2. The durable lease-fence observation in a second completed
     # read view: the fence facts the frozen ADR requires the future
     # intent transaction to revalidate — still exactly RUNNING at
-    # the same anchored event count, with a live lease pair held.
-    # The claim token itself is never read or carried.
+    # the same anchored event count, with a lease pair still live at
+    # the module's own current-time boundary. The claim token itself
+    # is never read or carried.
     fence = prove_sidecar_child_job_chains(
         store.child_job_chain_read_repository(), completion
     )
@@ -351,6 +367,14 @@ def prove_started_sidecar_child_dispatch_intent_boundary(
         or observation.lease_owner is None
         or observation.lease_until is None
     ):
+        _reject(_FENCE_MISMATCH_TEXT)
+    # The live-lease proof's time authority: one current-time
+    # boundary read owned by this module — never a caller argument —
+    # and the durable expiry must be strictly later than it, so an
+    # expired lease, including exact equality at the expiry instant,
+    # is the fixed fence failure with no proof returned.
+    boundary_time = _read_boundary_clock()
+    if observation.lease_until <= boundary_time:
         _reject(_FENCE_MISMATCH_TEXT)
     # 3. The route/profile observations provable from the frozen
     # routing authority alone, plus the exact named missing binding.
@@ -377,6 +401,53 @@ def _reject(message: str) -> NoReturn:
     """Raise the typed fixed-secret-safe boundary rejection."""
 
     raise SidecarChildDispatchIntentBoundaryRejection(message) from None
+
+
+def _current_utc_instant() -> datetime:
+    """The repo's canonical wall-clock expression, behind one seam.
+
+    ``datetime.now(UTC)`` is the repo's canonical current UTC read;
+    this one module-private function is its only use in this module,
+    so focused tests freeze the boundary instant here
+    deterministically. It is deliberately not a parameter of the
+    public entry: a caller-provided instant would be the caller
+    override the frozen ADR forbids, and the reader below treats
+    this seam exactly like an untrusted port — a raising or
+    wrong-shaped read is the one fixed typed rejection.
+    """
+
+    return datetime.now(UTC)
+
+
+def _read_boundary_clock() -> datetime:
+    """Read and prove the one UTC current-time boundary of the fence.
+
+    Reads the canonical seam once inside a handler and proves the
+    returned value is exactly one zero-UTC ``datetime`` — the seam is
+    module-private but treated as an untrusted source, exactly like
+    the frozen V2b/V3-03 clock readers prove their injected ports —
+    so a read that raises, or yields anything but one exact UTC
+    instant, normalizes to the one fixed typed boundary-clock
+    rejection raised only after the handler has finished, with
+    neither a cause nor a context able to carry a hostile exception
+    object or its text.
+    """
+
+    value: object = None
+    try:
+        candidate = _current_utc_instant()
+        if (
+            type(candidate) is not datetime
+            or type(candidate.tzinfo) is not timezone
+            or candidate.utcoffset() != timedelta(0)
+        ):
+            candidate = None
+        value = candidate
+    except Exception:
+        value = None
+    if value is None:
+        _reject(_BOUNDARY_CLOCK_TEXT)
+    return value
 
 
 _HEX_DIGITS = frozenset("0123456789abcdef")
