@@ -82,6 +82,7 @@ import copy
 import dataclasses
 import hashlib
 import importlib.util
+import json
 import sqlite3
 import traceback
 from datetime import UTC, datetime, timedelta
@@ -99,6 +100,7 @@ from trader.application import (
 from trader.application.sidecar_child_binding_evidence import (
     _decode_canonical_object,
     _decode_snapshot_object,
+    encode_sidecar_child_job_snapshot,
 )
 from trader.jobs import (
     DomainJob,
@@ -400,6 +402,26 @@ def _complete_command(job: DomainJob, key: str, occurred_at: datetime) -> JobTra
         claim_token=job.claim_token,
         output_ref=f"runs/run-fx/outputs/{key}.json",
         output_hash=hashlib.sha256(b"fx-output").hexdigest(),
+    )
+
+
+def _renew_command(job: DomainJob, key: str, occurred_at: datetime) -> JobTransition:
+    """One kernel-valid RUNNING lease renewal (test fixture only).
+
+    Keeps the child exactly RUNNING and changes only the lease, so a
+    newly added scene can demonstrate a changed RUNNING head without
+    any terminal transition — no newly added test may complete or
+    fail a child (V3-04V3d4c6b).
+    """
+
+    return JobTransition(
+        kind=JobTransitionKind.RENEW,
+        idempotency_key=key,
+        expected_attempt_count=job.attempt_count,
+        occurred_at=occurred_at,
+        lease_owner=job.lease_owner,
+        claim_token=job.claim_token,
+        lease_until=job.lease_until + (job.deadline_at - job.lease_until) / 2,
     )
 
 
@@ -924,6 +946,160 @@ def test_valid_later_transition_states_stay_observations_only(tmp_path):
         assert not hasattr(proof, "parent_status")
         assert not hasattr(proof, "green")
         assert not hasattr(proof, "schedulable")
+
+
+# -- the additive event-head fingerprint observation (V3-04V3d4c6b) ---------------
+
+
+def _expected_event_head_fingerprint(events, head) -> str:
+    """Independently recompute the frozen event-head fingerprint.
+
+    The oracle mirrors the frozen ADR rule exactly: the domain-separated
+    canonical JSON of the verified last event record's complete identity
+    — schema version, job id, sequence, per-event idempotency key,
+    semantic fingerprint, and recording time — plus the canonical
+    digest of the resulting head snapshot — or, for the valid empty
+    ledger, the distinct domain-separated initial-snapshot head form
+    over the bound initial SCHEDULED snapshot.
+    """
+
+    head_digest = encode_sidecar_child_job_snapshot(head).sha256
+    if events:
+        last = events[-1]
+        payload = {
+            "$schema": "v3.daily-review-sidecar.child-chain.event-head.v1",
+            "event_schema_version": last.schema_version,
+            "job_id": last.job_id,
+            "sequence": last.sequence,
+            "idempotency_key": last.idempotency_key,
+            "semantic_fingerprint": last.fingerprint,
+            "recorded_at": last.recorded_at.isoformat(),
+            "head_snapshot_sha256": head_digest,
+        }
+    else:
+        payload = {
+            "$schema": (
+                "v3.daily-review-sidecar.child-chain.initial-snapshot-head.v1"
+            ),
+            "head_snapshot_sha256": head_digest,
+        }
+    return hashlib.sha256(
+        json.dumps(
+            payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        ).encode("utf-8")
+    ).hexdigest()
+
+
+def test_zero_event_children_observe_the_initial_snapshot_head_form(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "head-zero.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        proof = _prove(_reader(scene.store), completion)
+        assert proof is not None
+        observed = {item.unit_ordinal: item for item in proof.children}
+        for row in seeded:
+            observation = observed[row["unit_ordinal"]]
+            assert observation.transition_event_count == 0
+            # The empty-chain head is the explicit domain-separated
+            # initial-snapshot form over the bound initial snapshot.
+            assert observation.event_head_fingerprint == (
+                _expected_event_head_fingerprint((), _decoded_initial(row))
+            )
+        # Distinct children carry distinct initial snapshots, so the
+        # observed heads are distinct — and none collides with any
+        # non-empty-chain head form.
+        values = {item.event_head_fingerprint for item in proof.children}
+        assert len(values) == 4
+
+
+def test_transitioned_children_observe_their_verified_event_heads(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "head-states.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        states = ("zero", "claimed", "running", "running")
+        heads = {}
+        for row, state in zip(seeded, states):
+            heads[row["unit_ordinal"]] = _advance_child(
+                scene.store.conn, row, state
+            )
+        # The fourth child stays exactly RUNNING — no newly added
+        # scene completes or fails a child — but its head changes
+        # through one kernel-valid lease renewal.
+        renewed = heads[seeded[3]["unit_ordinal"]]
+        _record_event(
+            scene.store.conn,
+            renewed,
+            _renew_command(
+                renewed,
+                "fx-head-renew",
+                renewed.started_at
+                + (renewed.lease_until - renewed.started_at) / 2,
+            ),
+            3,
+        )
+        proof = _prove(_reader(scene.store), completion)
+        assert proof is not None
+        observed = {item.unit_ordinal: item for item in proof.children}
+        assert observed[4].current_status is JobStatus.RUNNING
+        assert observed[4].transition_event_count == 3
+        durable = _reader(scene.store).read_durable_child_chain_scene("occ-dr-1")
+        assert durable is not None
+        for row, child in zip(seeded, durable.children):
+            observation = observed[row["unit_ordinal"]]
+            # Every non-empty ledger's head fingerprint is exactly the
+            # frozen rule over that child's own verified last event and
+            # canonical resulting head snapshot.
+            if child.transition_events:
+                assert observation.event_head_fingerprint == (
+                    _expected_event_head_fingerprint(
+                        child.transition_events, child.current_projection
+                    )
+                )
+        # The four different heads (initial, claimed, started, and the
+        # renewed still-RUNNING one) observe four distinct
+        # fingerprints.
+        values = {item.event_head_fingerprint for item in proof.children}
+        assert len(values) == 4
+
+
+def test_a_later_valid_event_changes_the_observed_event_head(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "head-change.db") as scene:
+        completion, _ = _committed(scene)
+        _, seeded = _seed_genuine_batch(scene, completion)
+        row = seeded[0]
+        running = _advance_child(scene.store.conn, row, "running")
+        first = _prove(_reader(scene.store), completion)
+        assert first is not None
+        first_fingerprint = first.children[0].event_head_fingerprint
+        # One more kernel-valid lease renewal over the same anchored
+        # chain — the child stays exactly RUNNING, and the head
+        # observation must change after the full re-proof.
+        _record_event(
+            scene.store.conn,
+            running,
+            _renew_command(
+                running,
+                "fx-head-renew",
+                running.started_at
+                + (running.lease_until - running.started_at) / 2,
+            ),
+            3,
+        )
+        second = _prove(_reader(scene.store), completion)
+        assert second is not None
+        assert second.children[0].current_status is JobStatus.RUNNING
+        assert second.children[0].transition_event_count == 3
+        assert (
+            second.children[0].event_head_fingerprint != first_fingerprint
+        )
+        durable = _reader(scene.store).read_durable_child_chain_scene("occ-dr-1")
+        assert durable is not None
+        child = durable.children[0]
+        assert second.children[0].event_head_fingerprint == (
+            _expected_event_head_fingerprint(
+                child.transition_events, child.current_projection
+            )
+        )
 
 
 def test_an_absent_binding_set_over_a_registered_occurrence_is_none(tmp_path):
@@ -2003,6 +2179,8 @@ def test_the_new_modules_import_only_allowed_dependencies():
         "__future__",
         "dataclasses",
         "datetime",
+        "hashlib",
+        "json",
         "typing",
         "trader.application.sidecar_child_binding_evidence",
         "trader.application.sidecar_child_job_spec",
@@ -2098,6 +2276,7 @@ def test_proof_and_observation_shape_fences_reject_hostile_values():
             lease_owner=None,
             lease_until=None,
             transition_event_count=0,
+            event_head_fingerprint="a" * 64,
         )
     with pytest.raises(ValueError):
         SidecarChildChainObservation(
@@ -2107,6 +2286,7 @@ def test_proof_and_observation_shape_fences_reject_hostile_values():
             lease_owner=None,
             lease_until=None,
             transition_event_count=0,
+            event_head_fingerprint="a" * 64,
         )
     with pytest.raises(ValueError):
         SidecarChildChainObservation(
@@ -2116,7 +2296,21 @@ def test_proof_and_observation_shape_fences_reject_hostile_values():
             lease_owner="owner-fx",
             lease_until=None,
             transition_event_count=0,
+            event_head_fingerprint="a" * 64,
         )
+    # The event-head observation is exactly one lowercase SHA-256 hex
+    # digest, never free text, an uppercase spelling, or a wrong length.
+    for drift in ("not-a-digest", "A" * 64, "a" * 63):
+        with pytest.raises(ValueError):
+            SidecarChildChainObservation(
+                unit_ordinal=1,
+                current_status=JobStatus.SCHEDULED,
+                attempt_count=0,
+                lease_owner=None,
+                lease_until=None,
+                transition_event_count=0,
+                event_head_fingerprint=drift,
+            )
     with pytest.raises(ValueError):
         SidecarChildChainSourceProof(
             occurrence_id="",
@@ -2129,6 +2323,7 @@ def test_proof_and_observation_shape_fences_reject_hostile_values():
                     lease_owner=None,
                     lease_until=None,
                     transition_event_count=0,
+                    event_head_fingerprint="a" * 64,
                 ),
             ),
         )

@@ -46,7 +46,9 @@ contacted.
 
 import contextlib
 import dataclasses
+import hashlib
 import importlib.util
+import json
 import sqlite3
 import subprocess
 import sys
@@ -60,6 +62,15 @@ from trader.agents.routing import (
     AgentRole,
     _carries_central_factory_capability,
     derive_agent_route_snapshot,
+)
+from trader.application.sidecar_child_binding_evidence import (
+    encode_sidecar_child_binding_source_payload,
+)
+from trader.application.sidecar_child_chain_proof import (
+    prove_sidecar_child_job_chains,
+)
+from trader.application.sidecar_child_input_content import (
+    derive_sidecar_child_input_content,
 )
 from trader.application.sidecar_child_job_spec import (
     project_sidecar_child_job_specs,
@@ -86,6 +97,9 @@ from trader.persistence.errors import (
     SidecarChildChainReadCorruption,
     SidecarPrepareTaskBindingEvidenceCorruption,
     SidecarPrepareTaskBindingEvidenceRejection,
+)
+from trader.persistence.sidecar_child_input_staging_store import (
+    _derive_publication_id,
 )
 from trader.persistence.store import CandidateStore
 
@@ -211,6 +225,108 @@ def _evidence_task(result, index: int):
     return task
 
 
+def _chain_observation(scene, completion, unit_ordinal: int):
+    """The d3c3 observation of one child over the same store."""
+
+    proof = prove_sidecar_child_job_chains(
+        scene.store.child_job_chain_read_repository(), completion
+    )
+    assert proof is not None
+    for child in proof.children:
+        if child.unit_ordinal == unit_ordinal:
+            return child
+    raise AssertionError("child-chain observation not found")
+
+
+def _expected_unit_publications(completion):
+    """Independently derive every unit's publication binding tuple."""
+
+    source = encode_sidecar_child_binding_source_payload(completion)
+    publications = []
+    for ordinal in range(1, len(project_sidecar_child_job_specs(completion)) + 1):
+        content = derive_sidecar_child_input_content(completion, ordinal)
+        publications.append(
+            (
+                ordinal,
+                _derive_publication_id(source.sha256, ordinal, content.sha256),
+                content.ref,
+                content.sha256,
+            )
+        )
+    return tuple(publications)
+
+
+def _expected_source_batch_fingerprint(completion, result, index: int, **drift):
+    """Independently recompute the c5c source/batch proof fingerprint.
+
+    The oracle mirrors the frozen rule exactly: the domain-separated
+    canonical JSON over the verified c5b manifest/evidence lineage
+    identities and fingerprints, the complete registered batch's
+    canonical source digest and per-unit committed publication
+    id/ref/digest bindings, and the selected registration/task-binding/
+    route identity. Keyword drifts substitute one covered input to
+    prove the derivation is difference-bound.
+    """
+
+    evidence = result.task_binding_evidence
+    task = evidence.tasks[index]
+    values = {
+        "occurrence_id": evidence.occurrence_id,
+        "manifest_id": evidence.manifest_id,
+        "manifest_fingerprint": evidence.manifest_fingerprint,
+        "work_plan_sha256": evidence.work_plan_sha256,
+        "intent_fingerprint": evidence.intent_fingerprint,
+        "evidence_id": evidence.evidence_id,
+        "evidence_fingerprint": evidence.evidence_fingerprint,
+        "source_payload_sha256": encode_sidecar_child_binding_source_payload(
+            completion
+        ).sha256,
+        "unit_publications": _expected_unit_publications(completion),
+        "selected_unit_ordinal": task.ordinal,
+        "selected_child_job_id": project_sidecar_child_job_specs(completion)[
+            index
+        ].job_identity.job_id,
+        "selected_task_id": task.task_id,
+        "selected_task_spec_sha256": task.task_spec_sha256,
+        "selected_blind_packet_sha256": task.blind_packet_sha256,
+        "selected_route_id": task.route_id,
+        "selected_route_fingerprint": task.route_fingerprint,
+    }
+    values.update(drift)
+    payload = {
+        "$schema": (
+            "v3.daily-review-sidecar.started-child.source-batch-proof.v1"
+        ),
+        "occurrence_id": values["occurrence_id"],
+        "manifest_id": values["manifest_id"],
+        "manifest_fingerprint": values["manifest_fingerprint"],
+        "work_plan_sha256": values["work_plan_sha256"],
+        "intent_fingerprint": values["intent_fingerprint"],
+        "evidence_id": values["evidence_id"],
+        "evidence_fingerprint": values["evidence_fingerprint"],
+        "source_payload_sha256": values["source_payload_sha256"],
+        "batch_unit_count": len(values["unit_publications"]),
+        "unit_publications": [
+            [ordinal, publication_id, ref, content_sha256]
+            for ordinal, publication_id, ref, content_sha256 in values[
+                "unit_publications"
+            ]
+        ],
+        "selected_unit_ordinal": values["selected_unit_ordinal"],
+        "selected_child_job_id": values["selected_child_job_id"],
+        "selected_task_id": values["selected_task_id"],
+        "selected_task_spec_sha256": values["selected_task_spec_sha256"],
+        "selected_blind_packet_sha256": values["selected_blind_packet_sha256"],
+        "selected_route_id": values["selected_route_id"],
+        "selected_route_fingerprint": values["selected_route_fingerprint"],
+    }
+    return hashlib.sha256(
+        json.dumps(
+            payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        ).encode("utf-8")
+    ).hexdigest()
+
+
 def _root_files(root) -> list[str]:
     return sorted(str(path.relative_to(root)) for path in Path(root).rglob("*"))
 
@@ -305,6 +421,30 @@ def test_judge_a_started_child_projects(tmp_path):
         assert projection.batch_unit_count == 4
         assert projection.transition_event_count == 2
         assert projection.task_spec_sha256 == task.task_spec_sha256
+        # The additive source/batch proof fingerprint (V3-04V3d4c6b)
+        # is the frozen domain-separated rule over the verified
+        # manifest/evidence lineage, the complete batch's publications,
+        # and the selected binding — one lowercase SHA-256 hex digest.
+        assert projection.source_batch_fingerprint == (
+            _expected_source_batch_fingerprint(completion, result, 0)
+        )
+        assert len(projection.source_batch_fingerprint) == 64
+        assert all(
+            char in "0123456789abcdef"
+            for char in projection.source_batch_fingerprint
+        )
+        # The additive event-head observation (V3-04V3d4c6b) is exactly
+        # the d3c3 observation of this child over the same child-chain
+        # proof view: one lowercase SHA-256 hex digest.
+        observation = _chain_observation(scene, completion, 1)
+        assert projection.event_head_fingerprint == (
+            observation.event_head_fingerprint
+        )
+        assert len(projection.event_head_fingerprint) == 64
+        assert all(
+            char in "0123456789abcdef"
+            for char in projection.event_head_fingerprint
+        )
         assert repr(projection) == (
             "<started sidecar child routed agent task projection>"
         )
@@ -346,7 +486,93 @@ def test_judge_b_started_child_projects(tmp_path):
         assert projection.unit_ordinal == 2
         assert projection.batch_unit_count == 4
         assert projection.transition_event_count == 2
+        # The selected Judge B binding derives a distinct source/batch
+        # proof fingerprint from the same verified batch.
+        assert projection.source_batch_fingerprint == (
+            _expected_source_batch_fingerprint(completion, result, 1)
+        )
+        observation = _chain_observation(scene, completion, 2)
+        assert projection.event_head_fingerprint == (
+            observation.event_head_fingerprint
+        )
         assert d4c2._counts(scene) == before_counts
+
+
+@posix_only
+def test_source_batch_proof_fingerprint_is_derivation_bound(tmp_path):
+    """The source/batch proof fingerprint binds the verified proofs.
+
+    Every covered input — the manifest/evidence lineage identities and
+    fingerprints, the canonical registered-batch source digest, one
+    unit's committed publication digest, and the selected
+    registration/task-binding/route identity — changes the derived
+    value, and no caller field can supply it: the projection entry's
+    parameter set carries no digest input, and the value is derived
+    inside the module only after the complete proofs succeed.
+    """
+
+    with _started(tmp_path, "projection-source-batch.db", index=0) as (
+        completion,
+        parent,
+        scene,
+        root,
+        policy,
+        receipt,
+        result,
+    ):
+        projection = _project(
+            scene, root, completion, parent, policy,
+            policy.candidates[0].child_job_id,
+        )
+        genuine = _expected_source_batch_fingerprint(completion, result, 0)
+        assert projection.source_batch_fingerprint == genuine
+        publications = _expected_unit_publications(completion)
+        drifted_publication = (
+            publications[0][0],
+            publications[0][1],
+            publications[0][2],
+            "d" * 64,
+        )
+        for drift in (
+            {"manifest_id": "drspm-forged"},
+            {"manifest_fingerprint": "e" * 64},
+            {"work_plan_sha256": "1" * 64},
+            {"intent_fingerprint": "2" * 64},
+            {"evidence_id": "drspe-forged"},
+            {"evidence_fingerprint": "3" * 64},
+            {"source_payload_sha256": "4" * 64},
+            {"unit_publications": (drifted_publication, *publications[1:])},
+            {"selected_child_job_id": "drscj-forged"},
+            {"selected_task_id": "task-forged"},
+            {"selected_task_spec_sha256": "5" * 64},
+            {"selected_blind_packet_sha256": "6" * 64},
+            {"selected_route_id": "route-forged"},
+            {"selected_route_fingerprint": "7" * 64},
+        ):
+            drifted = _expected_source_batch_fingerprint(
+                completion, result, 0, **drift
+            )
+            assert drifted != genuine, sorted(drift)
+        # The two judges' selected bindings derive distinct values over
+        # the same verified batch.
+        other = _expected_source_batch_fingerprint(completion, result, 1)
+        assert other != genuine
+        # No caller field can supply the value: the projection entry
+        # accepts exactly the six proof inputs and nothing else.
+        import inspect
+
+        assert list(
+            inspect.signature(
+                project_started_sidecar_child_routed_agent_task
+            ).parameters
+        ) == [
+            "store",
+            "root",
+            "completion",
+            "parent_job",
+            "policy",
+            "child_job_id",
+        ]
 
 
 # -- 2. fail-closed child selection ----------------------------------------------
@@ -694,6 +920,8 @@ def test_result_constructor_rejects_drifted_shapes(tmp_path):
             "unit_ordinal": projection.unit_ordinal,
             "batch_unit_count": projection.batch_unit_count,
             "transition_event_count": projection.transition_event_count,
+            "event_head_fingerprint": projection.event_head_fingerprint,
+            "source_batch_fingerprint": projection.source_batch_fingerprint,
             "task_spec_sha256": projection.task_spec_sha256,
         }
         for drift in (
@@ -703,6 +931,12 @@ def test_result_constructor_rejects_drifted_shapes(tmp_path):
             {"task_spec_sha256": "not-a-digest"},
             {"task_spec_sha256": "A" * 64},
             {"task_spec_sha256": "a" * 63},
+            {"event_head_fingerprint": "not-a-digest"},
+            {"event_head_fingerprint": "A" * 64},
+            {"event_head_fingerprint": "a" * 63},
+            {"source_batch_fingerprint": "not-a-digest"},
+            {"source_batch_fingerprint": "A" * 64},
+            {"source_batch_fingerprint": "a" * 63},
         ):
             with pytest.raises(ValueError, match=_RESULT_SHAPE_TEXT):
                 SidecarStartedChildRoutedAgentTaskProjection(**{**base, **drift})
@@ -846,6 +1080,8 @@ _ALLOWED_MODULE_IMPORTS = frozenset(
     {
         "__future__",
         "dataclasses",
+        "hashlib",
+        "json",
         "pathlib",
         "typing",
         "trader.agents.contracts",

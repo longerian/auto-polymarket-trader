@@ -310,6 +310,8 @@ _PROJECTION_RESULT_FIELDS = (
     "unit_ordinal",
     "batch_unit_count",
     "transition_event_count",
+    "event_head_fingerprint",
+    "source_batch_fingerprint",
     "task_spec_sha256",
 )
 _ROUTE_SNAPSHOT_FIELDS = (
