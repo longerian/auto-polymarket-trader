@@ -53,8 +53,11 @@ owner and claim token, ``created_at <= scheduled_at <= occurred_at``
 with ``occurred_at`` strictly before both the active ``lease_until``
 and the hard ``deadline_at``, and a requested expiry strictly beyond
 the current lease and no later than the deadline — every freshness
-relation evaluated from the explicit command time; no clock is read)
-and persists exactly one event row and one lease-fenced
+relation evaluated from the explicit command time, with no clock
+reading participating in any renewal decision; the one wall-clock
+value this seam writes is the existing V3-02 ``recorded_at`` event
+persistence metadata stamped at the insert, never an authority
+input) and persists exactly one event row and one lease-fenced
 compare-and-swapped projection update before the one commit. The
 bounded edge changes exactly the named job's ``lease_until`` — which
 may defer that job's future eligibility for the separately defined
@@ -696,11 +699,15 @@ class SidecarChildRenewRepository:
 
         Every status, attempt, owner, token, lease, and freshness
         relation is the kernel's own, evaluated from the explicit
-        command time; nothing is derived, clipped, clock-read,
-        claimed, started, or reclaimed here, and the kernel alone
-        decides that the current head is ``CLAIMED`` or ``RUNNING``
-        and that the requested expiry strictly extends the current
-        lease within the deadline. Every typed kernel rejection is
+        command time; nothing is derived, clipped, claimed, started,
+        or reclaimed here and the pure kernel application itself
+        reads no clock — the only wall-clock value on the write path
+        is the existing V3-02 ``recorded_at`` event metadata stamped
+        later at the insert seam, persistence bookkeeping that is
+        never an authority input. The kernel alone decides that the
+        current head is ``CLAIMED`` or ``RUNNING`` and that the
+        requested expiry strictly extends the current lease within
+        the deadline. Every typed kernel rejection is
         normalized to the one fixed value-free renew rejection,
         raised only after the handler has finished so neither
         ``__cause__`` nor ``__context__`` can carry the kernel's

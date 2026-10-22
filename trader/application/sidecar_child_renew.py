@@ -22,8 +22,11 @@ The renew command's owner, token, and requested expiry are
 credentials of the existing lease being extended, never a request to
 claim, reclaim, start, schedule, or derive a lease and never an
 assertion of any external runtime fact: the unchanged V3-02 kernel
-evaluates every freshness relation from the explicit command time,
-no clock is read, the status, attempt count, owner, and token pass
+evaluates every freshness relation from the explicit command time —
+no clock reading participates in any renewal decision; the one
+wall-clock value the write path persists is the existing V3-02
+``recorded_at`` event metadata, never an authority input — the
+status, attempt count, owner, and token pass
 through unchanged, exactly the named job's ``lease_until`` moves,
 and the claim token is compared in memory and persisted only in the
 existing V3-02 job/event evidence, never rendered or logged. The
