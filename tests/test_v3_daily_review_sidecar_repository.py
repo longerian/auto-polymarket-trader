@@ -2223,7 +2223,11 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # same public values whose one write transaction delegates to
         # the one new private start writer seam behind the store
         # factory (one explicitly named previously claimed child
-        # only, never exported from the package public API);
+        # only, never exported from the package public API), and
+        # V3-04V3d4c5b added the additive task-binding evidence
+        # publication service and read-only lineage verifier over the
+        # same public values plus the one new evidence repository
+        # seam (likewise never exported from the package public API);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2237,6 +2241,8 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_prepare_effect_proof.py",
             "sidecar_prepare_fact_producer.py",
             "sidecar_prepare_persistence.py",
+            "sidecar_prepare_evidence_publication.py",
+            "sidecar_prepare_evidence_lineage.py",
             "sidecar_spawn_intent.py",
             "sidecar_spawn_attempt_request.py",
             "sidecar_spawn_completion.py",

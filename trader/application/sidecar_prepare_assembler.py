@@ -122,6 +122,8 @@ from trader.agents import (
     route_agent_task,
 )
 from trader.jobs import (
+    DAILY_REVIEW_PREPARE_TASK_BINDING_EVIDENCE_SCHEMA_VERSION,
+    SIDECAR_PREPARE_TASK_SPEC_PAYLOAD_SCHEMA,
     AcceptSidecarPrepareManifestCommand,
     DailyReviewSidecarOccurrence,
     DailyReviewSidecarPrepareManifest,
@@ -135,13 +137,18 @@ from trader.jobs import (
     SidecarPrepareOutputExpectation,
     SidecarPrepareRouteRef,
     SidecarPrepareTask,
+    SidecarPrepareTaskBindingEvidence,
+    SidecarPrepareTaskBindingEvidenceBatch,
+    SidecarPrepareTaskInputRef,
     SidecarPrepareWorkItem,
     SidecarPrepareWorkPlanRef,
     build_daily_review_sidecar_prepare_manifest,
+    build_sidecar_prepare_task_binding_evidence,
     derive_sidecar_prepare_blind_packet_id,
     derive_sidecar_prepare_route_id,
     derive_sidecar_prepare_work_plan_id,
     project_daily_review_sidecar_continuation,
+    sidecar_prepare_task_spec_sha256,
 )
 from trader.jobs.daily_review_sidecar import SIDECAR_IDENTIFIER_MAX_LENGTH
 
@@ -160,7 +167,10 @@ SIDECAR_PREPARE_FACT_SET_FINGERPRINT_SCHEMA = (
 )
 
 #: Domain-separation tag of the canonical task-spec digest payload.
-SIDECAR_PREPARE_TASK_SPEC_SCHEMA = "v3.daily-review-sidecar.prepare-task-spec.v1"
+#: Single-sourced in ``trader.jobs`` since V3-04V3d4c5b; this binding
+#: keeps the historical module-local name stable and the digest rule
+#: byte-identical to the pre-d4c5b assembler output.
+SIDECAR_PREPARE_TASK_SPEC_SCHEMA = SIDECAR_PREPARE_TASK_SPEC_PAYLOAD_SCHEMA
 
 #: Domain-separation tag of the canonical work-item semantic payload.
 SIDECAR_PREPARE_WORK_ITEM_SEMANTIC_SCHEMA = (
@@ -578,6 +588,7 @@ class _AssemblerCapability:
         "_fact_set_fingerprint",
         "_manifest",
         "_accept_command",
+        "_evidence",
         "_result",
     )
 
@@ -590,6 +601,7 @@ class _AssemblerCapability:
         fact_set_fingerprint: str,
         manifest: DailyReviewSidecarPrepareManifest,
         accept_command: AcceptSidecarPrepareManifestCommand,
+        evidence: SidecarPrepareTaskBindingEvidenceBatch,
     ) -> None:
         if token is not _ASSEMBLY_TOKEN:
             _reject("assembly capability is minted only by the assembler")
@@ -598,6 +610,7 @@ class _AssemblerCapability:
         object.__setattr__(self, "_fact_set_fingerprint", fact_set_fingerprint)
         object.__setattr__(self, "_manifest", manifest)
         object.__setattr__(self, "_accept_command", accept_command)
+        object.__setattr__(self, "_evidence", evidence)
         object.__setattr__(self, "_result", None)
 
     def _bind_result(self, result: "SidecarPrepareAssemblyResult") -> None:
@@ -631,13 +644,17 @@ class SidecarPrepareAssemblyResult:
     """One genuine immutable deterministic assembly result.
 
     Carries the exact canonical work-plan bytes, their digest, the
-    fact-set fingerprint, the exact C1 manifest, and the exact C1
-    acceptance command, plus the module-private assembler capability
+    fact-set fingerprint, the exact C1 manifest, the exact C1
+    acceptance command, and — since V3-04V3d4c5b — the exact immutable
+    versioned task-binding evidence batch captured from the original
+    routed task objects, plus the module-private assembler capability
     in ``_capability`` — excluded from ``repr``, equality, and hash.
     Construction re-proves the complete result semantics: the digest
     recomputes from the exact bytes, the command binds exactly this
-    manifest, the manifest binds exactly this work-plan digest, and
-    the capability was minted for exactly these values — then (for the
+    manifest, the manifest binds exactly this work-plan digest, the
+    evidence batch binds exactly this manifest and agrees task for
+    task with its work items in the fixed Judge A/B order, and the
+    capability was minted for exactly these values — then (for the
     exact class only) binds that capability to exactly this one result
     object, so re-running the same invariants over the original stays
     valid while a second exact-class construction replaying the genuine
@@ -655,6 +672,7 @@ class SidecarPrepareAssemblyResult:
     work_plan_sha256: str
     manifest: DailyReviewSidecarPrepareManifest
     accept_command: AcceptSidecarPrepareManifestCommand
+    task_binding_evidence: SidecarPrepareTaskBindingEvidenceBatch
     _capability: _AssemblerCapability | None = field(
         default=None, repr=False, compare=False, kw_only=True
     )
@@ -685,6 +703,9 @@ class SidecarPrepareAssemblyResult:
             _reject("the manifest must bind the result's exact work-plan digest")
         if self.manifest.occurrence_id != self.accept_command.occurrence_id:
             _reject("the manifest and the accept command must bind one occurrence")
+        _require_evidence_matches_manifest(
+            self.task_binding_evidence, self.manifest
+        )
         if type(self._capability) is not _AssemblerCapability:
             _reject("an assembly result requires the assembler capability")
         capability = self._capability
@@ -694,6 +715,7 @@ class SidecarPrepareAssemblyResult:
             or capability._fact_set_fingerprint != self.fact_set_fingerprint
             or capability._manifest is not self.manifest
             or capability._accept_command is not self.accept_command
+            or capability._evidence is not self.task_binding_evidence
         ):
             _reject(
                 "the assembler capability does not match this result's "
@@ -838,6 +860,7 @@ def assemble_sidecar_prepare_manifest(
     source_by_digest = {fact.source_sha256: fact for fact in facts.source_facts}
     work_items: list[SidecarPrepareWorkItem] = []
     plan_candidates: list[dict] = []
+    evidence_tasks: list[SidecarPrepareTaskBindingEvidence] = []
     for candidate in facts.candidates:
         if candidate.disposition is PrepareCandidateDisposition.READY:
             if candidate.deadline <= intent.occurred_at:
@@ -845,11 +868,18 @@ def assemble_sidecar_prepare_manifest(
                     "a ready candidate's deadline must be strictly after "
                     "the durable prepare intent time"
                 )
-            work_item, plan_entry = _assemble_ready_candidate(
-                occurrence, intent, candidate, request, source_by_digest
+            work_item, plan_entry, evidence_pair = _assemble_ready_candidate(
+                occurrence,
+                intent,
+                candidate,
+                request,
+                source_by_digest,
+                work_item_ordinal=len(work_items) + 1,
+                task_ordinal=len(evidence_tasks) + 1,
             )
             work_items.append(work_item)
             plan_candidates.append(plan_entry)
+            evidence_tasks.extend(evidence_pair)
         else:
             plan_candidates.append(_non_ready_plan_candidate(candidate))
 
@@ -879,6 +909,19 @@ def assemble_sidecar_prepare_manifest(
         work_plan=work_plan,
         work_items=tuple(work_items),
     )
+    evidence = build_sidecar_prepare_task_binding_evidence(
+        evidence_schema_version=(
+            DAILY_REVIEW_PREPARE_TASK_BINDING_EVIDENCE_SCHEMA_VERSION
+        ),
+        occurrence_id=occurrence.occurrence_id,
+        intent_checkpoint_id=intent.checkpoint_id,
+        intent_fingerprint=intent.semantic_fingerprint,
+        manifest_id=manifest.manifest_id,
+        manifest_fingerprint=manifest.manifest_fingerprint,
+        work_plan_id=work_plan.plan_id,
+        work_plan_sha256=work_plan_sha256,
+        tasks=tuple(evidence_tasks),
+    )
     accept_command = AcceptSidecarPrepareManifestCommand(
         occurrence_id=occurrence.occurrence_id,
         expected_attempt_count=request.expected_attempt_count,
@@ -893,6 +936,7 @@ def assemble_sidecar_prepare_manifest(
         work_plan_sha256=work_plan_sha256,
         manifest=manifest,
         accept_command=accept_command,
+        task_binding_evidence=evidence,
         _capability=_AssemblerCapability(
             _ASSEMBLY_TOKEN,
             work_plan_bytes=work_plan_bytes,
@@ -900,8 +944,62 @@ def assemble_sidecar_prepare_manifest(
             fact_set_fingerprint=facts.fact_set_fingerprint,
             manifest=manifest,
             accept_command=accept_command,
+            evidence=evidence,
         ),
     )
+
+
+def _require_evidence_matches_manifest(
+    evidence: SidecarPrepareTaskBindingEvidenceBatch,
+    manifest: DailyReviewSidecarPrepareManifest,
+) -> None:
+    """Require the evidence batch to bind exactly this manifest.
+
+    The result-level evidence fence (V3-04V3d4c5b): the batch names
+    this exact occurrence, intent, manifest identity/fingerprint, and
+    work-plan identity/digest, and carries exactly one evidence task
+    per manifest work-item task in the same fixed order with exact
+    agreement on every field both carry. A partial, reordered,
+    cross-wired, or foreign batch never mints a genuine result.
+    """
+
+    if type(evidence) is not SidecarPrepareTaskBindingEvidenceBatch:
+        _reject("task_binding_evidence must be a task-binding evidence batch")
+    if (
+        evidence.occurrence_id != manifest.occurrence_id
+        or evidence.intent_checkpoint_id != manifest.intent_checkpoint_id
+        or evidence.intent_fingerprint != manifest.intent_fingerprint
+        or evidence.manifest_id != manifest.manifest_id
+        or evidence.manifest_fingerprint != manifest.manifest_fingerprint
+        or evidence.work_plan_id != manifest.work_plan.plan_id
+        or evidence.work_plan_sha256 != manifest.work_plan.sha256
+    ):
+        _reject("the evidence batch must bind the result's exact manifest")
+    manifest_tasks = [
+        (item.work_item_id, task)
+        for item in manifest.work_items
+        for task in item.tasks
+    ]
+    if evidence.task_count != len(manifest_tasks) or len(evidence.tasks) != len(
+        manifest_tasks
+    ):
+        _reject("the evidence batch must carry every manifest task exactly")
+    for evidence_task, (work_item_id, task) in zip(
+        evidence.tasks, manifest_tasks
+    ):
+        if (
+            evidence_task.work_item_id != work_item_id
+            or evidence_task.task_id != task.task_id
+            or evidence_task.task_spec_sha256 != task.task_spec_sha256
+            or evidence_task.route_id != task.route.route_id
+            or evidence_task.route_fingerprint != task.route.route_fingerprint
+            or evidence_task.blind_packet_id != task.blind_packet.blind_packet_id
+            or evidence_task.blind_packet_sha256 != task.blind_packet.sha256
+        ):
+            _reject(
+                "the evidence batch must agree with the manifest task for "
+                "task exactly"
+            )
 
 
 def _require_genuine_prepare_facts(facts: DailyReviewPrepareFactSet) -> None:
@@ -1083,20 +1181,29 @@ def _assemble_ready_candidate(
     candidate: PrepareCandidateFact,
     request: AssembleSidecarPrepareManifestRequest,
     source_by_digest: dict,
+    *,
+    work_item_ordinal: int,
+    task_ordinal: int,
 ):
-    """Build one ready candidate's C1 work item and plan entry.
+    """Build one ready candidate's C1 work item, plan entry, and evidence.
 
     Calls the V2a route factory exactly once for Judge A and once for
     Judge B in the fixed order, derives the complete task identities,
-    and returns the one work item plus the plan candidate entry. The
+    and returns the one work item, the plan candidate entry, and the
+    pair of original task-binding evidence values captured from the
+    exact routed task objects while they are still in memory. The
     routed tasks are in-memory policy evidence only.
     """
 
     binding = _task_binding_payload(occurrence, intent, candidate)
     source_fact = source_by_digest[candidate.source_sha256]
     source_ref = _source_artifact_ref(source_fact)
+    work_item_id = SIDECAR_PREPARE_WORK_ITEM_ID_PREFIX + _tagged_digest(
+        SIDECAR_PREPARE_WORK_ITEM_ID_SCHEMA, binding
+    )
     prepare_tasks: list[SidecarPrepareTask] = []
     plan_tasks: list[dict] = []
+    evidence_tasks: list[SidecarPrepareTaskBindingEvidence] = []
     for packet in candidate.blind_packets:
         packet_binding = {
             **binding,
@@ -1134,11 +1241,18 @@ def _assemble_ready_candidate(
         task = _build_prepare_task(routed, packet, packet_binding)
         prepare_tasks.append(task)
         plan_tasks.append(_plan_task_entry(task, packet))
+        evidence_tasks.append(
+            _capture_task_binding_evidence(
+                routed,
+                packet,
+                candidate,
+                work_item_id=work_item_id,
+                work_item_ordinal=work_item_ordinal,
+                ordinal=task_ordinal + len(evidence_tasks),
+            )
+        )
     work_item = SidecarPrepareWorkItem(
-        work_item_id=(
-            SIDECAR_PREPARE_WORK_ITEM_ID_PREFIX
-            + _tagged_digest(SIDECAR_PREPARE_WORK_ITEM_ID_SCHEMA, binding)
-        ),
+        work_item_id=work_item_id,
         semantic_sha256=_sha256_hex(
             _canonical_json(
                 {
@@ -1158,7 +1272,70 @@ def _assemble_ready_candidate(
     )
     entry = _candidate_payload(candidate)
     entry["tasks"] = plan_tasks
-    return work_item, entry
+    return work_item, entry, tuple(evidence_tasks)
+
+
+def _capture_task_binding_evidence(
+    routed,
+    packet: PrepareBlindPacketFact,
+    candidate: PrepareCandidateFact,
+    *,
+    work_item_id: str,
+    work_item_ordinal: int,
+    ordinal: int,
+) -> SidecarPrepareTaskBindingEvidence:
+    """Capture one exact original routed-task binding (V3-04V3d4c5b).
+
+    Reads only the exact routed task object and its V2a route snapshot
+    while the routed task is still in memory: the original task and
+    subject identities, the ordered original input refs, the original
+    UTC creation/cutoff/deadline, the original invocation provenance,
+    the registered route identity, the role-bound packet binding, and
+    the existing task-spec digest. The strict constructor re-proves
+    the digest from exactly these values, so any substituted caller
+    value rejects here.
+    """
+
+    snapshot = routed.snapshot
+    task = routed.task
+    return SidecarPrepareTaskBindingEvidence(
+        ordinal=ordinal,
+        work_item_ordinal=work_item_ordinal,
+        role=packet.role.value,
+        work_item_id=work_item_id,
+        candidate_id=candidate.candidate_id,
+        source_sha256=candidate.source_sha256,
+        task_id=task.identity.task_id,
+        subject_id=task.identity.subject_id,
+        input_refs=tuple(
+            SidecarPrepareTaskInputRef(ref=item.ref, sha256=item.sha256)
+            for item in task.input_refs
+        ),
+        created_at=task.created_at,
+        decision_cutoff=task.decision_cutoff,
+        deadline=task.deadline,
+        invocation_id=task.expected_provenance.invocation_id,
+        code_revision=task.expected_provenance.code_revision,
+        route_id=derive_sidecar_prepare_route_id(snapshot.route_fingerprint),
+        route_fingerprint=snapshot.route_fingerprint,
+        blind_packet_id=derive_sidecar_prepare_blind_packet_id(
+            packet.packet_sha256
+        ),
+        blind_packet_sha256=packet.packet_sha256,
+        task_spec_sha256=sidecar_prepare_task_spec_sha256(
+            task_id=task.identity.task_id,
+            subject_id=task.identity.subject_id,
+            input_refs=tuple(
+                (item.ref, item.sha256) for item in task.input_refs
+            ),
+            created_at=task.created_at,
+            decision_cutoff=task.decision_cutoff,
+            deadline=task.deadline,
+            invocation_id=task.expected_provenance.invocation_id,
+            code_revision=task.expected_provenance.code_revision,
+            route_fingerprint=snapshot.route_fingerprint,
+        ),
+    )
 
 
 def _build_prepare_task(
@@ -1176,23 +1353,18 @@ def _build_prepare_task(
 
     snapshot = routed.snapshot
     task = routed.task
-    task_spec_sha256 = _sha256_hex(
-        _canonical_json(
-            {
-                "$schema": SIDECAR_PREPARE_TASK_SPEC_SCHEMA,
-                "business_inputs": {
-                    "task_id": task.identity.task_id,
-                    "subject_id": task.identity.subject_id,
-                    "input_refs": [[ref.ref, ref.sha256] for ref in task.input_refs],
-                    "created_at": task.created_at.isoformat(),
-                    "decision_cutoff": task.decision_cutoff.isoformat(),
-                    "deadline": task.deadline.isoformat(),
-                    "invocation_id": task.expected_provenance.invocation_id,
-                    "code_revision": task.expected_provenance.code_revision,
-                },
-                "route_fingerprint": snapshot.route_fingerprint,
-            }
-        )
+    task_spec_sha256 = sidecar_prepare_task_spec_sha256(
+        task_id=task.identity.task_id,
+        subject_id=task.identity.subject_id,
+        input_refs=tuple(
+            (ref.ref, ref.sha256) for ref in task.input_refs
+        ),
+        created_at=task.created_at,
+        decision_cutoff=task.decision_cutoff,
+        deadline=task.deadline,
+        invocation_id=task.expected_provenance.invocation_id,
+        code_revision=task.expected_provenance.code_revision,
+        route_fingerprint=snapshot.route_fingerprint,
     )
     return SidecarPrepareTask(
         task_id=task.identity.task_id,

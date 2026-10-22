@@ -2353,6 +2353,7 @@ def test_direct_construction_and_forged_capabilities_cannot_masquerade():
             work_plan_sha256=genuine.work_plan_sha256,
             manifest=genuine.manifest,
             accept_command=genuine.accept_command,
+            task_binding_evidence=genuine.task_binding_evidence,
         )
     with pytest.raises(ValueError):
         SidecarPrepareAssemblyResult(
@@ -2362,6 +2363,7 @@ def test_direct_construction_and_forged_capabilities_cannot_masquerade():
             work_plan_sha256=genuine.work_plan_sha256,
             manifest=genuine.manifest,
             accept_command=genuine.accept_command,
+            task_binding_evidence=genuine.task_binding_evidence,
             _capability=SimpleNamespace(),
         )
     with pytest.raises(ValueError):
@@ -2406,6 +2408,12 @@ def test_direct_construction_and_forged_capabilities_cannot_masquerade():
         genuine._capability._manifest = other.manifest
     with pytest.raises((AttributeError, TypeError, ValueError)):
         del genuine._capability._manifest
+    # V3-04V3d4c5b: a foreign or missing evidence batch never
+    # masquerades as this result's semantics.
+    with pytest.raises(ValueError):
+        dataclasses.replace(
+            genuine, task_binding_evidence=other.task_binding_evidence
+        )
     # Equality/hash never consider the private capability.
     assert genuine == _assemble()
     assert len({genuine, _assemble()}) == 1
@@ -2425,6 +2433,7 @@ def test_exact_class_clone_with_the_genuine_capability_cannot_construct():
             work_plan_sha256=genuine.work_plan_sha256,
             manifest=genuine.manifest,
             accept_command=genuine.accept_command,
+            task_binding_evidence=genuine.task_binding_evidence,
             _capability=genuine._capability,
         )
     # Identity rebinding through replace() rejects for the same reason.
@@ -2577,6 +2586,7 @@ def test_result_and_rejection_prove_only_deterministic_assembly():
         "work_plan_sha256",
         "manifest",
         "accept_command",
+        "task_binding_evidence",
     ]
     tree = ast.parse(Path(assembler_module.__file__).read_text(encoding="utf-8"))
     identifiers = set()
