@@ -132,7 +132,10 @@ effective = "2026-09-12T07:15:00+00:00"
 note = "#126 Phase D: FootballFeatureSnapshotV1 into T-24 research inputs (EDGE_SIZED_V2 2.0.0 -> 2.1.0)"
 
 [v1l_shadow]
-enabled = true
+# 2026-10-22 用户终审裁定 REJECTED（#420）：n=80 配对/45 结算，G1 Brier 0.5576 未跑赢
+# live 0.5505 与市场隐含 0.5299；G2 CLV -0.0063（击败收盘线 44.4%）；仅 G3 超额
+# +1.25pp 不构成 lesson 注入有效证据。臂退休，L003/L006 载体结论留档。
+enabled = false
 lesson_whitelist = ["L003", "L006"]
 
 [v1s_shadow]
