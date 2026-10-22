@@ -278,6 +278,8 @@ from trader.jobs import (
     SidecarCheckpointRecord,
     SidecarPhase,
     SidecarPrepareManifestRecord,
+    SidecarPrepareTaskBindingEvidenceBatch,
+    SidecarPrepareTaskBindingEvidenceRecord,
     require_sidecar_parent_contract,
     sidecar_boundary_for_sequence,
 )
@@ -290,6 +292,9 @@ from trader.persistence.errors import (
     SidecarPrepareManifestConflict,
     SidecarPrepareManifestCorruption,
     SidecarPrepareManifestRejection,
+    SidecarPrepareTaskBindingEvidenceConflict,
+    SidecarPrepareTaskBindingEvidenceCorruption,
+    SidecarPrepareTaskBindingEvidenceRejection,
     SidecarRegistrationRejection,
     SidecarSpawnAttemptConflict,
     SidecarSpawnAttemptCorruption,
@@ -313,7 +318,7 @@ from trader.persistence.job_events import (
 )
 from trader.persistence.job_repository import decode_job_snapshot
 from trader.persistence.schema import validate_existing_store
-from trader.persistence.serialization import format_utc
+from trader.persistence.serialization import format_utc, parse_exact_utc
 from trader.persistence.sidecar_checkpoint import (
     daily_review_sidecar_parent_fingerprint,
     decode_sidecar_checkpoint_row,
@@ -326,6 +331,10 @@ from trader.persistence.sidecar_checkpoint import (
 from trader.persistence.sidecar_prepare_manifest import (
     decode_sidecar_prepare_manifest_row,
     sidecar_prepare_manifest_row,
+)
+from trader.persistence.sidecar_prepare_task_binding_evidence import (
+    decode_sidecar_prepare_task_binding_evidence_row,
+    sidecar_prepare_task_binding_evidence_row,
 )
 from trader.persistence.sidecar_spawn_attempt_request import (
     SIDECAR_SPAWN_ATTEMPT_REQUEST_COLUMNS,
@@ -921,7 +930,6 @@ class DailyReviewSidecarRepository:
                 "occurrence that is not registered in this store"
             )
         occurrence = self._load_occurrence_row(registration_row)
-        records = occurrence.checkpoints
 
         # Replay first: an existing row decides before any ownership
         # or prefix requirement, so an exact re-issue succeeds even
@@ -930,6 +938,66 @@ class DailyReviewSidecarRepository:
         if existing is not None:
             return self._replay_prepare_manifest(command, occurrence, existing)
 
+        values = self._authorize_new_prepare_acceptance(command, occurrence)
+        self._conn.execute(
+            """
+            INSERT INTO daily_review_sidecar_prepare_manifests (
+              manifest_id, occurrence_id, manifest_schema_version,
+              producer_contract, producer_contract_version, parent_job_id,
+              parent_job_fingerprint, intent_checkpoint_id,
+              intent_fingerprint, intent_operation_key,
+              intent_idempotency_key, manifest_fingerprint, work_plan_id,
+              work_plan_sha256, input_count, work_item_count, task_count,
+              output_expectation_count, authorized_attempt_count,
+              accepted_at, recorded_at, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                      ?, ?, ?, ?)
+            """,
+            (
+                values["manifest_id"],
+                values["occurrence_id"],
+                values["manifest_schema_version"],
+                values["producer_contract"],
+                values["producer_contract_version"],
+                values["parent_job_id"],
+                values["parent_job_fingerprint"],
+                values["intent_checkpoint_id"],
+                values["intent_fingerprint"],
+                values["intent_operation_key"],
+                values["intent_idempotency_key"],
+                values["manifest_fingerprint"],
+                values["work_plan_id"],
+                values["work_plan_sha256"],
+                values["input_count"],
+                values["work_item_count"],
+                values["task_count"],
+                values["output_expectation_count"],
+                values["authorized_attempt_count"],
+                values["accepted_at"],
+                values["recorded_at"],
+                values["payload_json"],
+            ),
+        )
+        return decode_sidecar_prepare_manifest_row(
+            self._manifest_row("manifest_id", values["manifest_id"])
+        )
+
+    def _authorize_new_prepare_acceptance(
+        self,
+        command: AcceptSidecarPrepareManifestCommand,
+        occurrence: DailyReviewSidecarOccurrence,
+    ) -> dict:
+        """The frozen C1 new-acceptance fence set, shared unchanged.
+
+        The exact prefix, binding, ownership, time, and store-clock
+        checks of the pre-d4c5b new-acceptance path in their exact
+        order, ending with the redundant manifest-row values. The
+        manifest-only path and the d4c5b evidence path run this one
+        fence set inside their own transactions; neither can accept
+        under weaker checks.
+        """
+
+        records = occurrence.checkpoints
         if not records:
             raise SidecarPrepareManifestRejection(
                 "a prepare-manifest acceptance requires the occurrence's "
@@ -1000,53 +1068,11 @@ class DailyReviewSidecarRepository:
                 "store's own clock sampled for this commit; a future "
                 "event time is never accepted"
             )
-        values = sidecar_prepare_manifest_row(
+        return sidecar_prepare_manifest_row(
             command.manifest,
             authorized_attempt_count=command.expected_attempt_count,
             accepted_at=command.occurred_at,
             recorded_at=recorded_at,
-        )
-        self._conn.execute(
-            """
-            INSERT INTO daily_review_sidecar_prepare_manifests (
-              manifest_id, occurrence_id, manifest_schema_version,
-              producer_contract, producer_contract_version, parent_job_id,
-              parent_job_fingerprint, intent_checkpoint_id,
-              intent_fingerprint, intent_operation_key,
-              intent_idempotency_key, manifest_fingerprint, work_plan_id,
-              work_plan_sha256, input_count, work_item_count, task_count,
-              output_expectation_count, authorized_attempt_count,
-              accepted_at, recorded_at, payload_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                      ?, ?, ?, ?)
-            """,
-            (
-                values["manifest_id"],
-                values["occurrence_id"],
-                values["manifest_schema_version"],
-                values["producer_contract"],
-                values["producer_contract_version"],
-                values["parent_job_id"],
-                values["parent_job_fingerprint"],
-                values["intent_checkpoint_id"],
-                values["intent_fingerprint"],
-                values["intent_operation_key"],
-                values["intent_idempotency_key"],
-                values["manifest_fingerprint"],
-                values["work_plan_id"],
-                values["work_plan_sha256"],
-                values["input_count"],
-                values["work_item_count"],
-                values["task_count"],
-                values["output_expectation_count"],
-                values["authorized_attempt_count"],
-                values["accepted_at"],
-                values["recorded_at"],
-                values["payload_json"],
-            ),
-        )
-        return decode_sidecar_prepare_manifest_row(
-            self._manifest_row("manifest_id", values["manifest_id"])
         )
 
     def _replay_prepare_manifest(
@@ -1187,6 +1213,323 @@ class DailyReviewSidecarRepository:
     def _manifest_row(self, column: str, value: str) -> sqlite3.Row | None:
         return self._conn.execute(
             "SELECT * FROM daily_review_sidecar_prepare_manifests "
+            f"WHERE {column} = ?",
+            (value,),
+        ).fetchone()
+
+    # -- task-binding evidence acceptance and read (V3-04V3d4c5b) ------------
+
+    def accept_prepare_manifest_with_task_binding_evidence(
+        self,
+        command: AcceptSidecarPrepareManifestCommand,
+        evidence: SidecarPrepareTaskBindingEvidenceBatch,
+    ) -> SidecarPrepareTaskBindingEvidenceRecord:
+        """Accept one manifest and its complete evidence batch atomically.
+
+        One ``BEGIN IMMEDIATE`` transaction runs the unchanged C1
+        fences and commits the first manifest acceptance and the
+        complete versioned task-binding evidence batch together: if
+        either write fails, neither becomes visible. An exact retry
+        after an unknown outcome succeeds only when both the exact
+        manifest and the exact complete evidence batch already exist
+        and strictly verify; a manifest that already exists without
+        this evidence generation is a legacy row that rejects — no
+        evidence is ever added later, backfilled, or inferred. The
+        existing manifest-only ``accept_prepare_manifest`` semantics
+        stay unchanged for existing callers.
+        """
+        if type(command) is not AcceptSidecarPrepareManifestCommand:
+            raise TypeError(
+                "accept_prepare_manifest_with_task_binding_evidence "
+                "requires a prepare-manifest command"
+            )
+        if type(evidence) is not SidecarPrepareTaskBindingEvidenceBatch:
+            raise TypeError(
+                "accept_prepare_manifest_with_task_binding_evidence "
+                "requires a task-binding evidence batch"
+            )
+        conn = self._conn
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            record = self._accept_with_evidence_locked(command, evidence)
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(_PREPARE_ACCEPT_ERROR_TEXT) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _accept_with_evidence_locked(
+        self,
+        command: AcceptSidecarPrepareManifestCommand,
+        evidence: SidecarPrepareTaskBindingEvidenceBatch,
+    ) -> SidecarPrepareTaskBindingEvidenceRecord:
+        """Decide evidence-aware replay or the one authorized new pair."""
+
+        occurrence_id = command.occurrence_id
+        registration_row = self._occurrence_row("occurrence_id", occurrence_id)
+        if registration_row is None:
+            raise SidecarPrepareTaskBindingEvidenceRejection(
+                "the task-binding evidence acceptance references a sidecar "
+                "occurrence that is not registered in this store"
+            )
+        occurrence = self._load_occurrence_row(registration_row)
+        manifest = command.manifest
+        if (
+            evidence.occurrence_id != occurrence_id
+            or evidence.manifest_id != manifest.manifest_id
+            or evidence.manifest_fingerprint != manifest.manifest_fingerprint
+            or evidence.intent_checkpoint_id != manifest.intent_checkpoint_id
+            or evidence.intent_fingerprint != manifest.intent_fingerprint
+            or evidence.work_plan_id != manifest.work_plan.plan_id
+            or evidence.work_plan_sha256 != manifest.work_plan.sha256
+        ):
+            raise SidecarPrepareTaskBindingEvidenceRejection(
+                "the task-binding evidence batch does not bind the exact "
+                "manifest of the acceptance command; drift is never "
+                "adopted"
+            )
+        existing = self._manifest_row("occurrence_id", occurrence_id)
+        if existing is not None:
+            return self._replay_with_evidence_locked(
+                command, evidence, occurrence, existing
+            )
+        if self._evidence_row("occurrence_id", occurrence_id) is not None:
+            raise SidecarPrepareTaskBindingEvidenceCorruption(
+                "the persisted task-binding evidence row exists without "
+                "its manifest; corrupt rows are never normalized or "
+                "repaired"
+            )
+        values = self._authorize_new_prepare_acceptance(command, occurrence)
+        evidence_values = sidecar_prepare_task_binding_evidence_row(
+            evidence,
+            accepted_at=command.occurred_at,
+            recorded_at=parse_exact_utc(
+                "recorded_at", values["recorded_at"]
+            ),
+        )
+        self._conn.execute(
+            """
+            INSERT INTO daily_review_sidecar_prepare_manifests (
+              manifest_id, occurrence_id, manifest_schema_version,
+              producer_contract, producer_contract_version, parent_job_id,
+              parent_job_fingerprint, intent_checkpoint_id,
+              intent_fingerprint, intent_operation_key,
+              intent_idempotency_key, manifest_fingerprint, work_plan_id,
+              work_plan_sha256, input_count, work_item_count, task_count,
+              output_expectation_count, authorized_attempt_count,
+              accepted_at, recorded_at, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                      ?, ?, ?, ?)
+            """,
+            (
+                values["manifest_id"],
+                values["occurrence_id"],
+                values["manifest_schema_version"],
+                values["producer_contract"],
+                values["producer_contract_version"],
+                values["parent_job_id"],
+                values["parent_job_fingerprint"],
+                values["intent_checkpoint_id"],
+                values["intent_fingerprint"],
+                values["intent_operation_key"],
+                values["intent_idempotency_key"],
+                values["manifest_fingerprint"],
+                values["work_plan_id"],
+                values["work_plan_sha256"],
+                values["input_count"],
+                values["work_item_count"],
+                values["task_count"],
+                values["output_expectation_count"],
+                values["authorized_attempt_count"],
+                values["accepted_at"],
+                values["recorded_at"],
+                values["payload_json"],
+            ),
+        )
+        self._conn.execute(
+            """
+            INSERT INTO daily_review_sidecar_prepare_task_binding_evidence (
+              evidence_id, occurrence_id, manifest_id,
+              evidence_schema_version, intent_checkpoint_id,
+              intent_fingerprint, work_plan_id, work_plan_sha256,
+              manifest_fingerprint, task_count, evidence_fingerprint,
+              accepted_at, recorded_at, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                evidence_values["evidence_id"],
+                evidence_values["occurrence_id"],
+                evidence_values["manifest_id"],
+                evidence_values["evidence_schema_version"],
+                evidence_values["intent_checkpoint_id"],
+                evidence_values["intent_fingerprint"],
+                evidence_values["work_plan_id"],
+                evidence_values["work_plan_sha256"],
+                evidence_values["manifest_fingerprint"],
+                evidence_values["task_count"],
+                evidence_values["evidence_fingerprint"],
+                evidence_values["accepted_at"],
+                evidence_values["recorded_at"],
+                evidence_values["payload_json"],
+            ),
+        )
+        stored_manifest_row = self._manifest_row(
+            "manifest_id", values["manifest_id"]
+        )
+        stored_evidence_row = self._evidence_row(
+            "occurrence_id", occurrence_id
+        )
+        return self._assemble_evidence_record(
+            decode_sidecar_prepare_manifest_row(stored_manifest_row),
+            stored_evidence_row,
+        )
+
+    def _replay_with_evidence_locked(
+        self,
+        command: AcceptSidecarPrepareManifestCommand,
+        evidence: SidecarPrepareTaskBindingEvidenceBatch,
+        occurrence: DailyReviewSidecarOccurrence,
+        row: sqlite3.Row,
+    ) -> SidecarPrepareTaskBindingEvidenceRecord:
+        """Resolve the evidence-aware replay edge of one occurrence.
+
+        The stored manifest row is strictly decoded with full lineage
+        revalidation exactly like the manifest-only replay, and the
+        stored evidence row must exist and strictly verify: a manifest
+        that already exists without this evidence generation is a
+        legacy row that rejects — evidence is never added later. With
+        both rows present, the incoming command must reconstruct the
+        stored manifest semantics and the incoming evidence batch must
+        equal the stored batch exactly; anything else is the typed
+        conflict with nothing adopted. No current lease, attempt, or
+        prefix is required because replay grants no new write.
+        """
+
+        record = decode_sidecar_prepare_manifest_row(row)
+        self._revalidate_prepare_manifest_record(record, occurrence)
+        evidence_row = self._evidence_row(
+            "occurrence_id", command.occurrence_id
+        )
+        if evidence_row is None:
+            raise SidecarPrepareTaskBindingEvidenceRejection(
+                "the sidecar occurrence already carries a recorded prepare "
+                "manifest without this task-binding evidence generation; "
+                "legacy rows are never backfilled"
+            )
+        combined = self._assemble_evidence_record(record, evidence_row)
+        if (
+            command.manifest.manifest_fingerprint
+            != record.manifest.manifest_fingerprint
+            or command.manifest.manifest_id != record.manifest.manifest_id
+        ):
+            raise SidecarPrepareManifestConflict(
+                "the sidecar occurrence already carries a recorded prepare "
+                "manifest with different semantics; nothing is adopted, "
+                "overwritten, or repaired"
+            )
+        if evidence != combined.evidence:
+            raise SidecarPrepareTaskBindingEvidenceConflict(
+                "the sidecar occurrence already carries a recorded "
+                "task-binding evidence batch with different semantics; "
+                "nothing is adopted, overwritten, or repaired"
+            )
+        return combined
+
+    def get_prepare_task_binding_evidence(
+        self, occurrence_id: str
+    ) -> SidecarPrepareTaskBindingEvidenceRecord | None:
+        """Return the strictly decoded manifest-plus-evidence record,
+        or ``None`` only when no manifest exists.
+
+        One read transaction over the registration, the manifest row
+        with its full lineage revalidation, and the evidence row with
+        its canonical payload and redundant-column proof. A present
+        manifest without an evidence row is a legacy row that fails
+        closed as the typed evidence rejection — never absence, a
+        partial value, or a repair. The lookup never writes.
+        """
+        _require_text("occurrence_id", occurrence_id)
+        conn = self._conn
+        try:
+            conn.execute("BEGIN")
+            manifest_row = self._manifest_row("occurrence_id", occurrence_id)
+            if manifest_row is None:
+                record = None
+            else:
+                evidence_row = self._evidence_row(
+                    "occurrence_id", occurrence_id
+                )
+                if evidence_row is None:
+                    raise SidecarPrepareTaskBindingEvidenceRejection(
+                        "the sidecar occurrence carries a recorded prepare "
+                        "manifest without this task-binding evidence "
+                        "generation; legacy rows are never backfilled"
+                    )
+                record = self._assemble_evidence_record(
+                    self._read_manifest_row(manifest_row), evidence_row
+                )
+            conn.execute("COMMIT")
+            return record
+        except PersistenceError:
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise SidecarStoreError(_PREPARE_READ_ERROR_TEXT) from None
+        except BaseException:
+            self._rollback()
+            raise
+
+    def _assemble_evidence_record(
+        self,
+        record: SidecarPrepareManifestRecord,
+        evidence_row: sqlite3.Row,
+    ) -> SidecarPrepareTaskBindingEvidenceRecord:
+        """Decode one evidence row and prove it belongs to the manifest.
+
+        The evidence row's payload and redundant columns are strictly
+        decoded, and its manifest binding plus acceptance metadata
+        must equal the manifest record's own row exactly — the two
+        rows committed in one transaction or not at all, so any drift
+        between them is typed corruption, never a readable record.
+        """
+
+        batch, accepted_at, recorded_at = (
+            decode_sidecar_prepare_task_binding_evidence_row(evidence_row)
+        )
+        if (
+            batch.manifest_id != record.manifest.manifest_id
+            or batch.manifest_fingerprint != record.manifest.manifest_fingerprint
+            or batch.occurrence_id != record.manifest.occurrence_id
+            or batch.intent_checkpoint_id != record.manifest.intent_checkpoint_id
+            or batch.intent_fingerprint != record.manifest.intent_fingerprint
+            or batch.work_plan_id != record.manifest.work_plan.plan_id
+            or batch.work_plan_sha256 != record.manifest.work_plan.sha256
+            or accepted_at != record.accepted_at
+            or recorded_at != record.recorded_at
+        ):
+            raise SidecarPrepareTaskBindingEvidenceCorruption(
+                "the persisted task-binding evidence row does not bind the "
+                "exact manifest row of its occurrence; corrupt rows are "
+                "never normalized or repaired"
+            ) from None
+        return SidecarPrepareTaskBindingEvidenceRecord(
+            evidence=batch,
+            manifest=record.manifest,
+            authorized_attempt_count=record.authorized_attempt_count,
+            accepted_at=record.accepted_at,
+            recorded_at=record.recorded_at,
+        )
+
+    def _evidence_row(self, column: str, value: str) -> sqlite3.Row | None:
+        return self._conn.execute(
+            "SELECT * FROM daily_review_sidecar_prepare_task_binding_evidence "
             f"WHERE {column} = ?",
             (value,),
         ).fetchone()

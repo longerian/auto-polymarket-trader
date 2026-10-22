@@ -182,8 +182,11 @@ _PREDECESSOR_SOURCE_DIGESTS = {
     "trader/persistence/job_events.py": (
         "88ef2035f75e3130b451abe1641e3b1839cb7d3d2ad18f91519e8efe9807bb6f"
     ),
+    # V3-04V3d4c5b re-froze this digest: the repository gained the two
+    # additive task-binding evidence methods (new acceptance and read
+    # edges only; the manifest-only semantics above are unchanged).
     "trader/persistence/sidecar_repository.py": (
-        "04b7e967af89b32b3c9f4cb6d68d14ebe8726428fa3c6fe6d85e359e8bc61fb7"
+        "b9f9bf50b78faba3061b0f9b6cd4c229ac794e510a2d67a714abe627244f007c"
     ),
 }
 

@@ -746,6 +746,7 @@ def test_lookalike_results_fail_through_the_private_validator(tmp_path):
             work_plan_sha256=genuine.work_plan_sha256,
             manifest=genuine.manifest,
             accept_command=genuine.accept_command,
+            task_binding_evidence=genuine.task_binding_evidence,
             _capability=genuine._capability,
         )
         for bad in (
@@ -778,6 +779,7 @@ def test_lookalike_results_fail_through_the_private_validator(tmp_path):
                 work_plan_sha256=genuine.work_plan_sha256,
                 manifest=genuine.manifest,
                 accept_command=genuine.accept_command,
+                task_binding_evidence=genuine.task_binding_evidence,
             )
         # A genuine result is still accepted after every fake attempt.
         record = SidecarPreparePersistenceService(
@@ -796,6 +798,7 @@ def test_lookalike_results_fail_through_the_private_validator(tmp_path):
         ("work_plan_sha256", "0" * 64),
         ("manifest", "OTHER_MANIFEST"),
         ("accept_command", "OTHER_COMMAND"),
+        ("task_binding_evidence", "OTHER_EVIDENCE"),
         ("_capability", None),
         ("_capability", "OTHER_CAPABILITY"),
     ],
@@ -809,6 +812,7 @@ def test_reflective_mutation_of_every_field_fails_before_any_port_call(
         replacements = {
             "OTHER_MANIFEST": other.manifest,
             "OTHER_COMMAND": other.accept_command,
+            "OTHER_EVIDENCE": other.task_binding_evidence,
             "OTHER_CAPABILITY": other._capability,
         }
         value = replacements.get(tampered, tampered)
@@ -850,6 +854,7 @@ def test_exact_class_clone_with_the_exact_genuine_capability_fails_before_any_po
                 work_plan_sha256=genuine.work_plan_sha256,
                 manifest=genuine.manifest,
                 accept_command=genuine.accept_command,
+                task_binding_evidence=genuine.task_binding_evidence,
                 _capability=genuine._capability,
             )
         smuggled = object.__new__(SidecarPrepareAssemblyResult)

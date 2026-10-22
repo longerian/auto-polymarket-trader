@@ -181,6 +181,23 @@ sequence-4 source, the handle-inside-input-payload correlation, and
 cross-row batch completeness are future strict decoder proofs, never
 SQL facts. The table owns no writer, reader, or repository seam in
 this generation and alters no earlier table.
+Schema v15
+(``daily-review-sidecar-prepare-task-binding-evidence-v1``) adds the
+V3-04V3d4c5b ``daily_review_sidecar_prepare_task_binding_evidence``
+table: exactly one immutable, content-addressed source-bound
+task-binding evidence batch per occurrence, committed atomically with
+the first acceptance of the exact manifest row it references — the
+opaque derived evidence id (exact primary key), the unique
+foreign-keyed occurrence, sequence-1 intent, and manifest bindings,
+the exact evidence schema version, the redundant lineage columns
+(intent fingerprint, work-plan id/digest, manifest fingerprint, task
+count), the globally unique batch fingerprint, the acceptance and
+store-clock recording times, and the canonical payload text that is
+the exact fingerprint preimage. CHECK constraints are the write-path
+half of the fence only; the strict codec's domain reconstruction is
+the final authority. The migration is additive and creates no
+evidence row for old manifests: existing and legacy manifest rows
+stay evidence-missing forever and fail closed on the evidence edge.
 A
 fresh store initializes the cumulative
 schema and every exact ledger row in one transaction; an exact older
@@ -219,7 +236,7 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 14
+V3_SCHEMA_VERSION = 15
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
@@ -244,6 +261,10 @@ V3_MIGRATION_V14 = (
     14,
     "daily-review-sidecar-child-job-bindings-v1",
 )
+V3_MIGRATION_V15 = (
+    15,
+    "daily-review-sidecar-prepare-task-binding-evidence-v1",
+)
 
 #: The exact complete ledger history a current-version store must show.
 V3_LEDGER_HISTORY = (
@@ -261,6 +282,7 @@ V3_LEDGER_HISTORY = (
     V3_MIGRATION_V12,
     V3_MIGRATION_V13,
     V3_MIGRATION_V14,
+    V3_MIGRATION_V15,
 )
 
 #: Tables introduced by each ledger version, in order. The v4 and v5
@@ -298,6 +320,7 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
         {"daily_review_sidecar_spawn_provider_reconciliations"}
     ),
     14: frozenset({"daily_review_sidecar_child_job_bindings"}),
+    15: frozenset({"daily_review_sidecar_prepare_task_binding_evidence"}),
 }
 
 #: The V3 store's own migration ledger table.
@@ -725,6 +748,24 @@ REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
             "registered_at",
         }
     ),
+    "daily_review_sidecar_prepare_task_binding_evidence": frozenset(
+        {
+            "evidence_id",
+            "occurrence_id",
+            "manifest_id",
+            "evidence_schema_version",
+            "intent_checkpoint_id",
+            "intent_fingerprint",
+            "work_plan_id",
+            "work_plan_sha256",
+            "manifest_fingerprint",
+            "task_count",
+            "evidence_fingerprint",
+            "accepted_at",
+            "recorded_at",
+            "payload_json",
+        }
+    ),
 }
 
 #: Unique key shapes that the repository's concurrency and idempotency
@@ -781,6 +822,15 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
     "daily_review_sidecar_prepare_manifests": (
         ("occurrence_id",),
         ("intent_checkpoint_id",),
+    ),
+    # One evidence batch per occurrence, per manifest, and per
+    # content-addressed fingerprint: the evidence generation commits
+    # atomically with the first manifest acceptance and can never be
+    # added to, replaced, or duplicated afterwards.
+    "daily_review_sidecar_prepare_task_binding_evidence": (
+        ("occurrence_id",),
+        ("manifest_id",),
+        ("evidence_fingerprint",),
     ),
     # The globally unique request idempotency key is the replay edge;
     # the per-intent unit id and unit ordinal pairs make one spawn
@@ -899,6 +949,7 @@ REQUIRED_PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "daily_review_sidecar_occurrences": ("occurrence_id",),
     "daily_review_sidecar_checkpoints": ("checkpoint_id",),
     "daily_review_sidecar_prepare_manifests": ("manifest_id",),
+    "daily_review_sidecar_prepare_task_binding_evidence": ("evidence_id",),
     "daily_review_sidecar_spawn_attempt_requests": ("attempt_id",),
     "daily_review_sidecar_spawn_provider_attempts": ("authorization_id",),
     "daily_review_sidecar_spawn_provider_outcomes": ("outcome_id",),
@@ -1057,6 +1108,30 @@ REQUIRED_FOREIGN_KEYS: dict[str, tuple[tuple[str, str, str], ...]] = {
             "checkpoint_id",
         ),
         ("child_job_id", "jobs", "job_id"),
+    ),
+    # An evidence batch must reference the registered sidecar
+    # occurrence it belongs to, the checkpoint row of the exact
+    # sequence-1 prepare intent its manifest binds, and the exact
+    # persisted manifest row it was committed atomically with; the
+    # proofs that the bound manifest is that occurrence's one manifest
+    # and the payload reconstructs are same-transaction domain
+    # validations, not SQL constraints.
+    "daily_review_sidecar_prepare_task_binding_evidence": (
+        (
+            "occurrence_id",
+            "daily_review_sidecar_occurrences",
+            "occurrence_id",
+        ),
+        (
+            "intent_checkpoint_id",
+            "daily_review_sidecar_checkpoints",
+            "checkpoint_id",
+        ),
+        (
+            "manifest_id",
+            "daily_review_sidecar_prepare_manifests",
+            "manifest_id",
+        ),
     ),
 }
 
@@ -2213,6 +2288,83 @@ def _sidecar_child_job_bindings_ddl_statements() -> tuple[str, ...]:
     )
 
 
+def _sidecar_prepare_task_binding_evidence_ddl_statements() -> tuple[str, ...]:
+    """The schema-v15 statements: the source-bound evidence table.
+
+    Every row freezes exactly one immutable versioned source-bound
+    task-binding evidence batch committed atomically with the first
+    acceptance of one exact daily-review PREPARE manifest: the opaque
+    derived evidence id (exact primary key), the unique foreign-keyed
+    occurrence and exact manifest bindings, the exact evidence schema
+    version, the unique foreign-keyed sequence-1 intent binding, the
+    redundant indexed lineage columns (intent fingerprint, work-plan
+    id/digest, manifest fingerprint, task count), the globally unique
+    content-addressed batch fingerprint, the acceptance/recording
+    times, and the canonical payload text that is the exact batch
+    fingerprint preimage. The CHECK constraints are the write-path
+    half of the fail-closed guarantee; the read path recomputes and
+    compares every redundant column and the entire semantic batch
+    through the strict codec, so domain reconstruction — not the
+    constraint — is the final authority. A manifest accepted by the
+    pre-evidence C1 path carries no evidence row in this or any later
+    generation: the migration is additive and creates no evidence rows
+    for old manifests, and no backfill path exists.
+    """
+    return (
+        """
+        CREATE TABLE daily_review_sidecar_prepare_task_binding_evidence (
+          evidence_id TEXT NOT NULL PRIMARY KEY CHECK (
+            typeof(evidence_id) = 'text' AND evidence_id <> ''
+          ),
+          occurrence_id TEXT NOT NULL CHECK (
+            typeof(occurrence_id) = 'text' AND occurrence_id <> ''
+          ) REFERENCES daily_review_sidecar_occurrences(occurrence_id),
+          manifest_id TEXT NOT NULL CHECK (
+            typeof(manifest_id) = 'text' AND manifest_id <> ''
+          ) REFERENCES daily_review_sidecar_prepare_manifests(manifest_id),
+          evidence_schema_version INTEGER NOT NULL CHECK (
+            typeof(evidence_schema_version) = 'integer'
+            AND evidence_schema_version = 1
+          ),
+          intent_checkpoint_id TEXT NOT NULL REFERENCES
+            daily_review_sidecar_checkpoints(checkpoint_id),
+          intent_fingerprint TEXT NOT NULL CHECK (
+            length(intent_fingerprint) = 64
+            AND intent_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          work_plan_id TEXT NOT NULL CHECK (
+            typeof(work_plan_id) = 'text' AND work_plan_id <> ''
+          ),
+          work_plan_sha256 TEXT NOT NULL CHECK (
+            length(work_plan_sha256) = 64
+            AND work_plan_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          manifest_fingerprint TEXT NOT NULL CHECK (
+            length(manifest_fingerprint) = 64
+            AND manifest_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          task_count INTEGER NOT NULL CHECK (
+            typeof(task_count) = 'integer' AND task_count >= 0
+          ),
+          evidence_fingerprint TEXT NOT NULL CHECK (
+            length(evidence_fingerprint) = 64
+            AND evidence_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          accepted_at TEXT NOT NULL,
+          recorded_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL,
+          UNIQUE (occurrence_id),
+          UNIQUE (manifest_id),
+          UNIQUE (evidence_fingerprint)
+        )
+        """,
+        """
+        CREATE INDEX idx_sidecar_prepare_task_binding_evidence_manifest
+        ON daily_review_sidecar_prepare_task_binding_evidence(manifest_id)
+        """,
+    )
+
+
 def _ddl_statements() -> tuple[str, ...]:
     states = _state_values()
     return (
@@ -2319,6 +2471,7 @@ def _ddl_statements() -> tuple[str, ...]:
         *_sidecar_spawn_provider_outcomes_ddl_statements(),
         *_sidecar_spawn_provider_reconciliations_ddl_statements(),
         *_sidecar_child_job_bindings_ddl_statements(),
+        *_sidecar_prepare_task_binding_evidence_ddl_statements(),
     )
 
 
@@ -2545,6 +2698,24 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
         V3_MIGRATION_V13,
     ]:
         _upgrade_v13_to_v14(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [
+        V3_MIGRATION_V1,
+        V3_MIGRATION_V2,
+        V3_MIGRATION_V3,
+        V3_MIGRATION_V4,
+        V3_MIGRATION_V5,
+        V3_MIGRATION_V6,
+        V3_MIGRATION_V7,
+        V3_MIGRATION_V8,
+        V3_MIGRATION_V9,
+        V3_MIGRATION_V10,
+        V3_MIGRATION_V11,
+        V3_MIGRATION_V12,
+        V3_MIGRATION_V13,
+        V3_MIGRATION_V14,
+    ]:
+        _upgrade_v14_to_v15(conn)
     # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
@@ -2802,6 +2973,37 @@ def _upgrade_v13_to_v14(conn: sqlite3.Connection) -> None:
     )
 
 
+def _upgrade_v14_to_v15(conn: sqlite3.Connection) -> None:
+    # The V3-04V3d4c5b source-bound task-binding evidence generation:
+    # the one new isolated table and the ledger row, committed
+    # atomically together. The migration is purely additive — it
+    # creates no evidence row for any existing manifest and alters no
+    # earlier table — and an exact v13 store reaches it only through
+    # the unchanged v14 step above.
+    _apply_registered_migration(
+        conn,
+        prior_history=(
+            V3_MIGRATION_V1,
+            V3_MIGRATION_V2,
+            V3_MIGRATION_V3,
+            V3_MIGRATION_V4,
+            V3_MIGRATION_V5,
+            V3_MIGRATION_V6,
+            V3_MIGRATION_V7,
+            V3_MIGRATION_V8,
+            V3_MIGRATION_V9,
+            V3_MIGRATION_V10,
+            V3_MIGRATION_V11,
+            V3_MIGRATION_V12,
+            V3_MIGRATION_V13,
+            V3_MIGRATION_V14,
+        ),
+        validate_prior=_validate_v14_identity,
+        ddl=_sidecar_prepare_task_binding_evidence_ddl_statements(),
+        ledger_row=V3_MIGRATION_V15,
+    )
+
+
 def _apply_registered_migration(
     conn: sqlite3.Connection,
     *,
@@ -3044,6 +3246,21 @@ def _validate_v13_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     _validate_lookup_indexes(conn, scope=v13_scope)
     _validate_partial_unique_indexes(conn, scope=v13_scope)
     _validate_foreign_keys(conn, scope=v13_scope)
+
+
+def _validate_v14_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v14 store shape, the ledger table included.
+
+    The v15 task-binding evidence upgrade re-proves this exact shape
+    under the write lock before the new table and ledger row commit.
+    """
+    v14_scope = _tables_through(14) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v14_scope)
+    _validate_primary_keys(conn, scope=v14_scope)
+    _validate_unique_indexes(conn, scope=v14_scope)
+    _validate_lookup_indexes(conn, scope=v14_scope)
+    _validate_partial_unique_indexes(conn, scope=v14_scope)
+    _validate_foreign_keys(conn, scope=v14_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:

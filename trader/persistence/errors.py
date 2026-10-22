@@ -393,6 +393,38 @@ class SidecarPrepareManifestCorruption(PersistenceError):
     """
 
 
+class SidecarPrepareTaskBindingEvidenceRejection(PersistenceError):
+    """The task-binding evidence edge fails closed (V3-04V3d4c5b).
+
+    The evidence acceptance or read cannot be authorized: the exact
+    genuine manifest-and-evidence pair does not both exist and strictly
+    verify — a manifest row that already exists without this evidence
+    generation is a legacy row that stays evidence-missing forever, a
+    required downstream association is absent, or a request binding
+    does not equal the durable truth. Legacy rows are never backfilled
+    and the proof is never weakened.
+    """
+
+
+class SidecarPrepareTaskBindingEvidenceConflict(PersistenceError):
+    """The task-binding evidence conflicts with durable facts.
+
+    The same occurrence already carries a manifest or evidence batch
+    with different semantics: nothing is adopted, overwritten,
+    completed, or repaired.
+    """
+
+
+class SidecarPrepareTaskBindingEvidenceCorruption(PersistenceError):
+    """A persisted task-binding evidence row does not reconstruct.
+
+    A row, canonical payload, redundant column, derived identity, or
+    manifest binding that does not reconstruct canonically fails
+    closed; it never becomes absence, a partial value, a
+    normalization, or a repair.
+    """
+
+
 class SidecarSpawnAttemptRejection(PersistenceError):
     """record_spawn_attempt() cannot authorize a new request row.
 
