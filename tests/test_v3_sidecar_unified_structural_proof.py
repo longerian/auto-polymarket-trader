@@ -3055,6 +3055,7 @@ def test_proof_and_scene_shape_fences_reject_hostile_values():
         lease_owner=None,
         lease_until=None,
         transition_event_count=0,
+        event_head_fingerprint="a" * 64,
     )
     with pytest.raises(ValueError):
         SidecarUnifiedStructuralSourceProof(

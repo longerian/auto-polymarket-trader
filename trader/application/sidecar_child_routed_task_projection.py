@@ -82,8 +82,16 @@ chaining — no source value, handle, payload, ref, hash, token, path,
 or hostile exception text is ever rendered — and the predecessor
 seams keep their own typed families. The companion result carries
 only bounded redacted observations sufficient to identify the
-selected child and the completed proof; its fixed ``repr`` renders no
-source value. Production composition and behavior are unchanged: no
+selected child and the completed proof — including, additively
+(V3-04V3d4c6b), the verified event-head fingerprint carried out of
+the same child-chain proof view and one source/batch proof
+fingerprint derived inside this module only after its complete proofs
+succeed, over the verified c5b manifest/evidence lineage identities
+and fingerprints, the complete batch's canonical source digest and
+committed publication bindings, and the selected registration/task-
+binding/route identity (an opaque audit comparison value, never
+authentication by itself); its fixed ``repr`` renders no source
+value. Production composition and behavior are unchanged: no
 production call site is authorized, importing ``trader.application``
 must never load this module, and this module must not be imported by
 any scheduler, runtime, Agent, Product Control, CLI, UI, V2, or
@@ -93,6 +101,8 @@ trading module.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from hashlib import sha256
+from json import dumps
 from pathlib import Path
 from typing import NoReturn
 
@@ -218,6 +228,16 @@ _RESULT_SHAPE_TEXT = (
     "observations"
 )
 
+#: Module-private domain-separation tag of the source/batch proof
+#: fingerprint (V3-04V3d4c6b): the audit binding over the verified c5b
+#: manifest/evidence lineage identities and fingerprints, the complete
+#: registered batch's canonical source digest and per-unit committed
+#: child-input publication identities/refs/digests, and the selected
+#: registration/task-binding/route identity.
+_SOURCE_BATCH_PROOF_FINGERPRINT_SCHEMA = (
+    "v3.daily-review-sidecar.started-child.source-batch-proof.v1"
+)
+
 
 class SidecarChildRoutedTaskProjectionRejection(Exception):
     """One typed fixed-secret-safe fail-closed projection failure.
@@ -252,7 +272,11 @@ class SidecarStartedChildRoutedAgentTaskProjection:
     source/batch/publication/binding/anchored-chain proof: the child
     job id, the occurrence, the unit ordinal inside the complete
     batch cardinality, the proven complete transition-event count of
-    the anchored chain, and the recomputed original task-spec digest.
+    the anchored chain, the verified event-head fingerprint of that
+    same child-chain proof view (additively, V3-04V3d4c6b), the
+    source/batch proof fingerprint derived inside this module only
+    after its complete proofs succeed, and the recomputed original
+    task-spec digest.
     It grants no claim, lease, execution, runtime, scheduling,
     child-success, parent-finish, acceptance, or trading authority,
     and the fixed redacted ``repr`` renders no source value.
@@ -264,6 +288,8 @@ class SidecarStartedChildRoutedAgentTaskProjection:
     unit_ordinal: int
     batch_unit_count: int
     transition_event_count: int
+    event_head_fingerprint: str
+    source_batch_fingerprint: str
     task_spec_sha256: str
 
     _REPR_TEXT = "<started sidecar child routed agent task projection>"
@@ -279,9 +305,13 @@ class SidecarStartedChildRoutedAgentTaskProjection:
                 or len(value) > _IDENTIFIER_MAX_LENGTH
             ):
                 raise ValueError(_RESULT_SHAPE_TEXT) from None
-        # The recomputed original task-spec digest is exactly one
-        # lowercase SHA-256 hex digest, never free text.
-        if not _is_hex64(self.task_spec_sha256):
+        # The recomputed original task-spec digest, the verified
+        # event-head fingerprint, and the derived source/batch proof
+        # fingerprint are each exactly one lowercase SHA-256 hex
+        # digest, never free text.
+        if not _is_hex64(self.task_spec_sha256) or not _is_hex64(
+            self.event_head_fingerprint
+        ) or not _is_hex64(self.source_batch_fingerprint):
             raise ValueError(_RESULT_SHAPE_TEXT) from None
         if type(self.batch_unit_count) is not int or not (
             1 <= self.batch_unit_count <= _MAX_BATCH_UNITS
@@ -419,22 +449,27 @@ def project_started_sidecar_child_routed_agent_task(
         _reject(_BATCH_DERIVATION_TEXT)
     # 2. Every unit's source-bound d4b2b2b committed publication
     # against the explicit root: the registration flow's own
-    # filesystem proof, replayed read-only.
+    # filesystem proof, replayed read-only. The verified per-unit
+    # publication identity/ref/digest of the complete batch is
+    # collected here — one input of the source/batch proof
+    # fingerprint derived only after every proof has succeeded.
+    publications: list[tuple[int, str, str, str]] = []
     for unit in units:
-        content = derive_sidecar_child_input_content(
-            completion, unit.row["unit_ordinal"]
+        ordinal = unit.row["unit_ordinal"]
+        content = derive_sidecar_child_input_content(completion, ordinal)
+        publication_id = _derive_publication_id(
+            source.sha256, ordinal, content.sha256
         )
         _verify_private_sidecar_child_input_publication(
             root,
             content.payload,
             content.sha256,
-            _derive_publication_id(
-                source.sha256, unit.row["unit_ordinal"], content.sha256
-            ),
+            publication_id,
             source.sha256,
-            unit.row["unit_ordinal"],
+            ordinal,
             content.ref,
         )
+        publications.append((ordinal, publication_id, content.ref, content.sha256))
     # 3. The d4c5b evidence and its complete downstream association:
     # the manifest/evidence pair, the registration lineage, and every
     # unit's durable publication over the same store and root.
@@ -473,6 +508,31 @@ def project_started_sidecar_child_routed_agent_task(
     )
     routed = _mint_routed_task(selection, evidence_task)
     _prove_minted_task_agreement(routed, snapshot, evidence_task)
+    # The additive source/batch proof fingerprint (V3-04V3d4c6b),
+    # derived only here — after every proof above has succeeded —
+    # over this projection's own verified observations: the c5b
+    # manifest/evidence lineage identities and fingerprints, the
+    # complete batch's canonical source digest and committed
+    # publication bindings, and the selected registration/task-
+    # binding/route identity.
+    source_batch_fingerprint = _derive_source_batch_proof_fingerprint(
+        occurrence_id=occurrence_id,
+        manifest_id=record.evidence.manifest_id,
+        manifest_fingerprint=record.evidence.manifest_fingerprint,
+        work_plan_sha256=record.evidence.work_plan_sha256,
+        intent_fingerprint=record.evidence.intent_fingerprint,
+        evidence_id=record.evidence.evidence_id,
+        evidence_fingerprint=record.evidence.evidence_fingerprint,
+        source_payload_sha256=source.sha256,
+        unit_publications=tuple(publications),
+        selected_unit_ordinal=selected.unit.ordinal,
+        selected_child_job_id=selected.job_identity.job_id,
+        selected_task_id=evidence_task.task_id,
+        selected_task_spec_sha256=evidence_task.task_spec_sha256,
+        selected_blind_packet_sha256=evidence_task.blind_packet_sha256,
+        selected_route_id=evidence_task.route_id,
+        selected_route_fingerprint=evidence_task.route_fingerprint,
+    )
     return SidecarStartedChildRoutedAgentTaskProjection(
         routed_task=routed,
         child_job_id=selected.job_identity.job_id,
@@ -480,6 +540,12 @@ def project_started_sidecar_child_routed_agent_task(
         unit_ordinal=selected.unit.ordinal,
         batch_unit_count=len(specs),
         transition_event_count=observation.transition_event_count,
+        # The additive event-head observation (V3-04V3d4c6b) carried
+        # out of the same child-chain proof view that proved this
+        # child's anchored chain — never synthesized from caller
+        # fields, and an observation of that one completed read only.
+        event_head_fingerprint=observation.event_head_fingerprint,
+        source_batch_fingerprint=source_batch_fingerprint,
         task_spec_sha256=evidence_task.task_spec_sha256,
     )
 
@@ -673,6 +739,76 @@ def _prove_minted_task_agreement(
         != task.task_spec_sha256
     ):
         _reject(_TASK_MISMATCH_TEXT)
+
+
+def _derive_source_batch_proof_fingerprint(
+    *,
+    occurrence_id: str,
+    manifest_id: str,
+    manifest_fingerprint: str,
+    work_plan_sha256: str,
+    intent_fingerprint: str,
+    evidence_id: str,
+    evidence_fingerprint: str,
+    source_payload_sha256: str,
+    unit_publications: tuple,
+    selected_unit_ordinal: int,
+    selected_child_job_id: str,
+    selected_task_id: str,
+    selected_task_spec_sha256: str,
+    selected_blind_packet_sha256: str,
+    selected_route_id: str,
+    selected_route_fingerprint: str,
+) -> str:
+    """Derive the source/batch proof fingerprint of one proven read.
+
+    SHA-256 over the domain-separated canonical JSON of exactly this
+    projection's verified observations: the verified c5b
+    manifest/evidence lineage identities and fingerprints
+    (``manifest_id``/``manifest_fingerprint``/``work_plan_sha256``/
+    ``intent_fingerprint``/``evidence_id``/``evidence_fingerprint``),
+    the complete registered batch's canonical source-payload digest
+    and every unit's committed child-input publication
+    identity/ref/content-digest in canonical ordinal order, and the
+    selected registration/task-binding/route identity. The value is an
+    opaque audit comparison binding over verified observations —
+    content integrity, never authenticity by itself; authenticity is
+    only ever the complete proof path that precedes this derivation,
+    and no caller field ever enters it. Pure derivation over
+    already-proven values: no port, store, or filesystem access
+    happens here.
+    """
+
+    payload = {
+        "$schema": _SOURCE_BATCH_PROOF_FINGERPRINT_SCHEMA,
+        "occurrence_id": occurrence_id,
+        "manifest_id": manifest_id,
+        "manifest_fingerprint": manifest_fingerprint,
+        "work_plan_sha256": work_plan_sha256,
+        "intent_fingerprint": intent_fingerprint,
+        "evidence_id": evidence_id,
+        "evidence_fingerprint": evidence_fingerprint,
+        "source_payload_sha256": source_payload_sha256,
+        "batch_unit_count": len(unit_publications),
+        "unit_publications": [
+            [ordinal, publication_id, ref, content_sha256]
+            for ordinal, publication_id, ref, content_sha256 in (
+                unit_publications
+            )
+        ],
+        "selected_unit_ordinal": selected_unit_ordinal,
+        "selected_child_job_id": selected_child_job_id,
+        "selected_task_id": selected_task_id,
+        "selected_task_spec_sha256": selected_task_spec_sha256,
+        "selected_blind_packet_sha256": selected_blind_packet_sha256,
+        "selected_route_id": selected_route_id,
+        "selected_route_fingerprint": selected_route_fingerprint,
+    }
+    return sha256(
+        dumps(
+            payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        ).encode("utf-8")
+    ).hexdigest()
 
 
 def _reject(message: str) -> NoReturn:

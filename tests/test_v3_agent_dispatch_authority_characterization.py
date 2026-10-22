@@ -101,6 +101,8 @@ _PROJECTION_RESULT_FIELDS = (
     "unit_ordinal",
     "batch_unit_count",
     "transition_event_count",
+    "event_head_fingerprint",
+    "source_batch_fingerprint",
     "task_spec_sha256",
 )
 
@@ -217,6 +219,8 @@ def _projection_over(
         unit_ordinal=1,
         batch_unit_count=4,
         transition_event_count=2,
+        event_head_fingerprint="b" * 64,
+        source_batch_fingerprint="c" * 64,
         task_spec_sha256=digest,
     )
 

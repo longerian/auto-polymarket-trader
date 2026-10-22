@@ -125,6 +125,7 @@ from trader.application.sidecar_child_chain_proof import (
     SidecarChildChainObservation,
     _bound_initial_snapshot,
     _child_scene_self_consistent,
+    _derive_sidecar_child_event_head_fingerprint,
 )
 from trader.application.sidecar_child_job_spec import (
     SidecarChildJobSpec,
@@ -649,6 +650,14 @@ def _prove_over_scene(
                 lease_owner=projection.lease_owner,
                 lease_until=projection.lease_until,
                 transition_event_count=len(events),
+                # The additive event-head observation (V3-04V3d4c6b),
+                # derived through the same one frozen chain-proof rule
+                # strictly after this view's strict chain validation.
+                event_head_fingerprint=(
+                    _derive_sidecar_child_event_head_fingerprint(
+                        events, projection
+                    )
+                ),
             )
         )
     head = len(checkpoints)

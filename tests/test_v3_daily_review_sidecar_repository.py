@@ -2238,6 +2238,11 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # that ADR's blocked-write conditional it names the one
         # missing trusted profile-evidence binding and implements no
         # write capability at all (likewise zero writes and never
+        # exported from the package public API), and V3-04V3d4c6b
+        # added the read-only private STARTED-child binding capability
+        # mint over the single unchanged c5c projection call — an
+        # observation-only capability with no consumer, validator, or
+        # authorization surface (likewise zero writes and never
         # exported from the package public API);
         # every other application module —
         # the Product Control read/store boundary this fence was
@@ -2275,6 +2280,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_start.py",
             "sidecar_child_routed_task_projection.py",
             "sidecar_child_dispatch_intent_boundary.py",
+            "sidecar_started_child_binding_capability.py",
             "sidecar_parent_sequence4_proof.py",
             "sidecar_unified_structural_proof.py",
         ):

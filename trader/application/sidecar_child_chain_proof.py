@@ -14,7 +14,14 @@ against that genuine source and every referenced child's persisted
 ledger agree with the exact initial SCHEDULED ``DomainJob`` snapshot
 encoded in its binding. The returned plain immutable proof carries
 only bounded per-child observations — the observed current status,
-attempt count, lease pair, and event count of that one read view. A
+attempt count, lease pair, event count, and (additively,
+V3-04V3d4c6b) event-head fingerprint of that one read view: the
+domain-separated digest over the verified last event record's
+complete exact-record identity — schema version, job id, sequence,
+per-event idempotency key, semantic fingerprint, and UTC recording
+time — plus the canonical resulting ``DomainJob`` head digest, or
+the distinct domain-separated initial-snapshot head form for the
+valid empty ledger. A
 later valid status is reported only as an observed state: it is never
 interpreted as child success, schedulability, output validity, or
 policy authorization, and no status is ever transformed into a parent
@@ -112,6 +119,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+from json import dumps
 from typing import NoReturn, Protocol
 
 from trader.application.sidecar_child_binding_evidence import (
@@ -120,6 +129,7 @@ from trader.application.sidecar_child_binding_evidence import (
     _decode_canonical_object,
     _decode_snapshot_object,
     _snapshot_is_encodable,
+    encode_sidecar_child_job_snapshot,
     validate_sidecar_child_binding_evidence_rows,
 )
 from trader.application.sidecar_child_job_spec import (
@@ -152,6 +162,24 @@ from trader.persistence.sidecar_child_chain_read import (
 
 #: The frozen maximum cardinality of one descriptor unit batch (d3a).
 _MAX_BATCH_UNITS = 64
+
+#: Module-private domain-separation tag of the non-empty-chain
+#: event-head fingerprint (V3-04V3d4c6b): the verified last event
+#: record's complete exact-record identity — schema version, job id,
+#: sequence, per-event idempotency key, semantic fingerprint, and UTC
+#: recording time — plus the canonical digest of the resulting head
+#: snapshot.
+_EVENT_HEAD_FINGERPRINT_SCHEMA = (
+    "v3.daily-review-sidecar.child-chain.event-head.v1"
+)
+
+#: Module-private domain-separation tag of the explicit empty-chain
+#: initial-snapshot head form: the canonical digest of the bound
+#: initial SCHEDULED snapshot, kept distinct from every non-empty head
+#: by its own schema tag.
+_INITIAL_HEAD_FINGERPRINT_SCHEMA = (
+    "v3.daily-review-sidecar.child-chain.initial-snapshot-head.v1"
+)
 
 _PORT_ARGUMENT_TEXT = (
     "prove_sidecar_child_job_chains requires one port carrying the "
@@ -249,9 +277,16 @@ class SidecarChildChainObservation:
     Carries the unit ordinal that correlates the observation to the
     validated batch membership, the strictly decoded observed current
     status, attempt count, lease pair, and transition-event count of
-    that child inside the one completed read view. Every field is an
-    observation only: a later valid status is never child success,
-    schedulability, output validity, or policy authorization, and no
+    that child inside the one completed read view, plus the additive
+    event-head fingerprint (V3-04V3d4c6b): the domain-separated digest
+    over the verified last event record's sequence and semantic
+    fingerprint and the canonical resulting ``DomainJob`` head snapshot
+    — or, for the valid empty ledger, the distinct domain-separated
+    initial-snapshot head form over the bound initial SCHEDULED
+    snapshot. Every field is an observation only: a later valid status
+    is never child success, schedulability, output validity, or policy
+    authorization, the event-head fingerprint is a mint-time read-view
+    observation that any later write can immediately invalidate, and no
     observation is a capability, a claim token, or write authority.
     Direct construction is a pure shape fence only — a
     self-consistent value proves nothing about any durable store.
@@ -263,6 +298,7 @@ class SidecarChildChainObservation:
     lease_owner: str | None
     lease_until: datetime | None
     transition_event_count: int
+    event_head_fingerprint: str
 
     _REPR_TEXT = "<sidecar child-chain observation>"
 
@@ -291,6 +327,10 @@ class SidecarChildChainObservation:
             type(self.transition_event_count) is not int
             or self.transition_event_count < 0
         ):
+            raise ValueError(_PROOF_SHAPE_TEXT)
+        # The event-head observation is exactly one lowercase SHA-256
+        # hex digest, never free text.
+        if not _is_hex64(self.event_head_fingerprint):
             raise ValueError(_PROOF_SHAPE_TEXT)
 
     def __repr__(self) -> str:
@@ -561,6 +601,18 @@ def _prove_over_scene(
                 lease_owner=projection.lease_owner,
                 lease_until=projection.lease_until,
                 transition_event_count=len(events),
+                # The additive event-head observation (V3-04V3d4c6b):
+                # derived only here, strictly after the strict chain
+                # validation above has re-proven the complete anchored
+                # ledger and the head-equals-projection agreement over
+                # this child's own verified values. It is never
+                # synthesized from caller fields, and it is an
+                # observation of this one completed read view only.
+                event_head_fingerprint=(
+                    _derive_sidecar_child_event_head_fingerprint(
+                        events, projection
+                    )
+                ),
             )
         )
     return SidecarChildChainSourceProof(
@@ -568,6 +620,52 @@ def _prove_over_scene(
         batch_unit_count=structure.batch_unit_count,
         children=tuple(observations),
     )
+
+
+def _derive_sidecar_child_event_head_fingerprint(
+    events: tuple, head: DomainJob
+) -> str:
+    """Derive the frozen event-head fingerprint of one proven child.
+
+    The one frozen rule (V3-04V3d4c6b): for a non-empty ledger, the
+    domain-separated canonical JSON of the verified last event
+    record's complete exact-record identity — its schema version, job
+    id, sequence, per-event idempotency key, semantic fingerprint,
+    and UTC recording time — plus the canonical digest of the
+    resulting ``DomainJob`` head snapshot; for the valid empty
+    ledger, the distinct domain-separated initial-snapshot head form
+    over the same canonical head digest (the bound initial SCHEDULED
+    snapshot, which the anchor proof has already required to equal
+    the projection). The head snapshot digest is the existing d3b
+    canonical snapshot encoding's own digest — no duplicate codec
+    exists here — and the caller must already have re-proven the
+    strict chain validation over exactly these events and this head;
+    the helper itself performs no validation and grants no authority.
+    """
+
+    head_digest = encode_sidecar_child_job_snapshot(head).sha256
+    if events:
+        last = events[-1]
+        payload = {
+            "$schema": _EVENT_HEAD_FINGERPRINT_SCHEMA,
+            "event_schema_version": last.schema_version,
+            "job_id": last.job_id,
+            "sequence": last.sequence,
+            "idempotency_key": last.idempotency_key,
+            "semantic_fingerprint": last.fingerprint,
+            "recorded_at": last.recorded_at.isoformat(),
+            "head_snapshot_sha256": head_digest,
+        }
+    else:
+        payload = {
+            "$schema": _INITIAL_HEAD_FINGERPRINT_SCHEMA,
+            "head_snapshot_sha256": head_digest,
+        }
+    return sha256(
+        dumps(
+            payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        ).encode("utf-8")
+    ).hexdigest()
 
 
 def _bound_initial_snapshot(binding_row: dict) -> DomainJob | None:
@@ -792,3 +890,16 @@ def _corrupt(message: str) -> NoReturn:
     """Raise the typed fixed-secret-safe corruption/mismatch error."""
 
     raise SidecarChildChainReadCorruption(message) from None
+
+
+_HEX_DIGITS = frozenset("0123456789abcdef")
+
+
+def _is_hex64(value: object) -> bool:
+    """Whether the value is exactly one lowercase SHA-256 hex digest."""
+
+    return (
+        type(value) is str
+        and len(value) == 64
+        and all(char in _HEX_DIGITS for char in value)
+    )
