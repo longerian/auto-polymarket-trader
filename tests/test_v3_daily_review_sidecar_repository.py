@@ -2227,7 +2227,12 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # V3-04V3d4c5b added the additive task-binding evidence
         # publication service and read-only lineage verifier over the
         # same public values plus the one new evidence repository
-        # seam (likewise never exported from the package public API);
+        # seam (likewise never exported from the package public API),
+        # and V3-04V3d4c5c added the read-only STARTED-child routed
+        # task projection composing the same public values, the c5b
+        # lineage verifier, and the d3c3 child-chain proof into one
+        # inert V2a-routed task (likewise zero writes and never
+        # exported from the package public API);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2262,6 +2267,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_registration.py",
             "sidecar_child_claim.py",
             "sidecar_child_start.py",
+            "sidecar_child_routed_task_projection.py",
             "sidecar_parent_sequence4_proof.py",
             "sidecar_unified_structural_proof.py",
         ):
