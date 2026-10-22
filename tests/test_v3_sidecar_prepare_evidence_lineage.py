@@ -167,11 +167,17 @@ def _evidence_record(scene, result):
     return record
 
 
-def _mutate(path: Path, *statements: str) -> None:
+def _mutate(path: Path, *statements: object) -> None:
+    """Execute bare SQL statements and ``(sql, params)`` pairs."""
+
     conn = sqlite3.connect(str(path))
     try:
         for statement in statements:
-            conn.execute(statement)
+            if isinstance(statement, tuple):
+                sql, params = statement
+                conn.execute(sql, params)
+            else:
+                conn.execute(statement)
         conn.commit()
     finally:
         conn.close()
@@ -245,12 +251,16 @@ def test_cross_wired_child_inputs_fail_closed(tmp_path):
         first, second = rows[0], rows[1]
         _mutate(
             scene.store.path,
-            "UPDATE daily_review_sidecar_child_job_bindings "
-            "SET child_input_payload = ? WHERE unit_ordinal = 1",
-            (second[1],),
-            "UPDATE daily_review_sidecar_child_job_bindings "
-            "SET child_input_payload = ? WHERE unit_ordinal = 2",
-            (first[1],),
+            (
+                "UPDATE daily_review_sidecar_child_job_bindings "
+                "SET child_input_payload = ? WHERE unit_ordinal = 1",
+                (second[1],),
+            ),
+            (
+                "UPDATE daily_review_sidecar_child_job_bindings "
+                "SET child_input_payload = ? WHERE unit_ordinal = 2",
+                (first[1],),
+            ),
         )
     with CandidateStore.open(scene.store.path) as reopened:
         with pytest.raises(SidecarPrepareTaskBindingEvidenceCorruption):
@@ -305,7 +315,9 @@ def test_removed_publication_leaf_fails_closed(tmp_path):
 
         payload = _binding_rows(scene.store.path)[0][1]
         digest = hashlib.sha256(payload).hexdigest()
-        leaf = Path(root) / "sha256" / digest[:2] / f"{digest}.json"
+        leaf = (
+            Path(root) / "child-inputs" / "sha256" / digest[:2] / f"{digest}.json"
+        )
         assert leaf.exists()
         leaf.unlink()
     with CandidateStore.open(scene.store.path) as reopened:
