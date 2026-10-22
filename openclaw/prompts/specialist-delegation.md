@@ -276,6 +276,26 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
   `validate_hindsight_attribution` 再原子 promote 到
   `data/hindsight-gaps/attributions/<market_id>.json`）；编排层禁止手工
   拼 shell 做 validate/promote，只允许跑该脚本入口（#338 同模式）
+- **写入前自检（#456，specialist 义务，写 staging 之前的最后一道闸）**：
+  落盘前 specialist 必须对即将写入的 JSON 做**本地静态自检**，不合格
+  先自纠、纠不完如实上报失败，禁止把违规产物写进 staging 等编排层
+  validator 事后拦截（每案会 burn 两轮重试预算后 fail-closed）：
+  1. `json.loads` 解析通过（无裸尾逗号/单引号/注释）；
+  2. 必填结构齐全：`market_id`、`attribution_class` 为四枚举之一、
+     `post_match_evidence[]` 非空且每条六个必填字段全在
+     （claim/url/name/source_type/published_at/reliability_note）；
+  3. 枚举自查：`post_match_source_type` 必须命中八枚举
+     （official_club|coach_presser|player_interview|official_match_report|
+     professional_media|beat_reporter|tactical_analysis|match_data），
+     **禁止自造自由文本**（#456 事故正例：填
+     "pre-match preview (retrospectively validated...)" 被拒）；
+     `evidence_diff_class` 必须命中 未查|被淹没|源质量|观察，
+     **"research_gap" 不是合法值**（#456 事故正例）；
+  4. 所有时间戳 tz-aware（`...Z` 或 `±HH:MM`），date-only / naive 拒写；
+  5. `missing_signal_candidates` 仅 research_gap 类非空，其他三类为
+     空数组。
+  自检通过才允许写 staging；发现的问题（枚举拼错、时间戳 naive、
+  旧版 schema 形状）一律在本地改完再写，**不得带病落盘**。
 - 权威完成事实 = promote 后的 authoritative artifact；staging 不是
   checkpoint，验证失败且无 retry 预算 → `discard_staged_research`，
   market 保持 pending 留给下一次复盘 run
