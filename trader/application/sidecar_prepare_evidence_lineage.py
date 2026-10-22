@@ -114,12 +114,16 @@ def _prove_registration_lineage(record, snapshot) -> None:
     each row's committed d3b child-input payload — whose nested unit
     is the flattened c4a spawn unit — must name the same task id,
     task-spec digest, route identity, blind-packet binding, and work
-    item as the evidence task of its ordinal, and the row's unit
-    identity/ordinal must agree with the payload's own unit binding.
+    item as the evidence task of its ordinal, must carry the unit's
+    exact work-item ordinal, the fixed Judge A/B in-work-item task
+    ordinal (1 then 2), and the manifest work item's semantic digest,
+    and the row's unit identity/ordinal must agree with the payload's
+    own unit binding.
     """
 
     rows = snapshot.rows
     evidence = record.evidence
+    manifest = record.manifest
     if len(rows) != evidence.task_count:
         raise SidecarPrepareTaskBindingEvidenceCorruption(
             _LINEAGE_CONFLICT_TEXT
@@ -138,6 +142,11 @@ def _prove_registration_lineage(record, snapshot) -> None:
         ) from None
     for task in evidence.tasks:
         row = by_ordinal[task.ordinal]
+        if not 1 <= task.work_item_ordinal <= len(manifest.work_items):
+            raise SidecarPrepareTaskBindingEvidenceCorruption(
+                _LINEAGE_CONFLICT_TEXT
+            ) from None
+        work_item = manifest.work_items[task.work_item_ordinal - 1]
         try:
             payload = json.loads(bytes(row["child_input_payload"]).decode("utf-8"))
             if type(payload) is not dict:
@@ -157,11 +166,19 @@ def _prove_registration_lineage(record, snapshot) -> None:
             or unit.get("blind_packet_id") != task.blind_packet_id
             or unit.get("blind_packet_sha256") != task.blind_packet_sha256
             or unit.get("work_item_id") != task.work_item_id
+            or unit.get("work_item_id") != work_item.work_item_id
+            or unit.get("work_item_semantic_sha256")
+            != work_item.semantic_sha256
             or unit.get("unit_id") != row["unit_id"]
             # Exact int first: a JSON boolean never passes the
             # identity comparison even though true == 1 in Python.
             or type(unit.get("ordinal")) is not int
             or unit.get("ordinal") != row["unit_ordinal"]
+            or type(unit.get("work_item_ordinal")) is not int
+            or unit.get("work_item_ordinal") != task.work_item_ordinal
+            or type(unit.get("task_ordinal")) is not int
+            or unit.get("task_ordinal")
+            != (task.ordinal - (task.work_item_ordinal - 1) * 2)
         ):
             raise SidecarPrepareTaskBindingEvidenceCorruption(
                 _LINEAGE_CONFLICT_TEXT

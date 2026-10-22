@@ -955,20 +955,23 @@ def test_lineage_verifier_requires_the_publication_root(tmp_path):
             )
 
 
-def _lineage_unit_payload(task, ordinal: int) -> bytes:
+def _lineage_unit_payload(task, ordinal: int, semantic_sha256: str) -> bytes:
     """One well-formed d3b child-input payload for one evidence task."""
 
     return json.dumps(
         {
             "unit": {
                 "ordinal": ordinal,
+                "work_item_ordinal": task.work_item_ordinal,
+                "task_ordinal": ordinal - (task.work_item_ordinal - 1) * 2,
+                "work_item_id": task.work_item_id,
+                "work_item_semantic_sha256": semantic_sha256,
                 "task_id": task.task_id,
                 "task_spec_sha256": task.task_spec_sha256,
                 "route_id": task.route_id,
                 "route_fingerprint": task.route_fingerprint,
                 "blind_packet_id": task.blind_packet_id,
                 "blind_packet_sha256": task.blind_packet_sha256,
-                "work_item_id": task.work_item_id,
                 "unit_id": f"unit-{ordinal}",
             }
         },
@@ -1005,6 +1008,9 @@ def _lineage_stub_store(scene: _Scene, rows: list):
         "scalar-unit",
         "list-payload",
         "true-ordinal",
+        "wrong-work-item-ordinal",
+        "wrong-task-ordinal",
+        "wrong-semantic-sha",
     ],
 )
 def test_lineage_verifier_fails_closed_on_invalid_binding_shapes(
@@ -1015,20 +1021,36 @@ def test_lineage_verifier_fails_closed_on_invalid_binding_shapes(
     # payload shapes — including a scalar ``unit`` and a JSON-boolean
     # embedded ordinal — never leak a raw AttributeError and never
     # pass the identity comparison (true != 1 under the exact-int
-    # fence). Every case supplies the complete four-task batch so the
-    # cardinality fence never short-circuits the shape under test;
-    # nothing is written on any path.
+    # fence). The unit's work-item ordinal, fixed Judge A/B
+    # in-work-item task ordinal, and the manifest work item's semantic
+    # digest are each proven against the manifest. Every case supplies
+    # the complete four-task batch so the cardinality fence never
+    # short-circuits the shape under test; nothing is written on any
+    # path.
     from trader.application.sidecar_prepare_evidence_lineage import (
         verify_sidecar_prepare_task_binding_evidence_lineage,
     )
+
+    def reunit(payload: bytes, **overrides) -> bytes:
+        unit = json.loads(payload)["unit"]
+        unit.update(overrides)
+        return json.dumps(
+            {"unit": unit}, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
 
     with _Scene(tmp_path, f"lineage-{label}.db") as scene:
         result = _genuine_result(scene, ["cand-1", "cand-2"])
         _accept_with_evidence(scene, result)
         tasks = result.task_binding_evidence.tasks
         assert len(tasks) == 4
+        semantic = {
+            index + 1: item.semantic_sha256
+            for index, item in enumerate(result.manifest.work_items)
+        }
         payloads = {
-            task.ordinal: _lineage_unit_payload(task, task.ordinal)
+            task.ordinal: _lineage_unit_payload(
+                task, task.ordinal, semantic[task.work_item_ordinal]
+            )
             for task in tasks
         }
         rows = [
@@ -1054,11 +1076,21 @@ def test_lineage_verifier_fails_closed_on_invalid_binding_shapes(
             # The unit of ordinal 1 claims the JSON boolean true as its
             # embedded ordinal; true == 1 in Python, so only the
             # exact-int fence rejects it.
-            unit = json.loads(payloads[1])["unit"]
-            unit["ordinal"] = True
-            rows[0]["child_input_payload"] = json.dumps(
-                {"unit": unit}, sort_keys=True, separators=(",", ":")
-            ).encode("utf-8")
+            rows[0]["child_input_payload"] = reunit(payloads[1], ordinal=True)
+        elif label == "wrong-work-item-ordinal":
+            # The first unit claims membership of the second work item
+            # while every other association stays exact.
+            rows[0]["child_input_payload"] = reunit(
+                payloads[1], work_item_ordinal=2
+            )
+        elif label == "wrong-task-ordinal":
+            # The Judge A unit claims the Judge B in-work-item position.
+            rows[0]["child_input_payload"] = reunit(payloads[1], task_ordinal=2)
+        elif label == "wrong-semantic-sha":
+            # The unit claims a foreign work-item semantic digest.
+            rows[0]["child_input_payload"] = reunit(
+                payloads[1], work_item_semantic_sha256="0" * 64
+            )
         else:
             rows[0]["child_input_payload"] = b"[1, 2]"
         with pytest.raises(SidecarPrepareTaskBindingEvidenceCorruption):
