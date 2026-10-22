@@ -214,7 +214,7 @@ def test_full_lineage_verifies_with_publication(tmp_path):
         )
         assert verified.evidence == result.task_binding_evidence
         assert verified.manifest == result.manifest
-        assert _counts(scene.path) == {
+        assert _counts(scene.store.path) == {
             "daily_review_sidecar_prepare_manifests": 1,
             "daily_review_sidecar_prepare_task_binding_evidence": 1,
             "daily_review_sidecar_child_job_bindings": 4,
@@ -241,10 +241,10 @@ def test_cross_wired_child_inputs_fail_closed(tmp_path):
         tmp_path, "lineage-cross.db"
     ) as (scene, root, result, receipt):
         scene.store.close()
-        rows = _binding_rows(scene.path)
+        rows = _binding_rows(scene.store.path)
         first, second = rows[0], rows[1]
         _mutate(
-            scene.path,
+            scene.store.path,
             "UPDATE daily_review_sidecar_child_job_bindings "
             "SET child_input_payload = ? WHERE unit_ordinal = 1",
             (second[1],),
@@ -252,7 +252,7 @@ def test_cross_wired_child_inputs_fail_closed(tmp_path):
             "SET child_input_payload = ? WHERE unit_ordinal = 2",
             (first[1],),
         )
-    with CandidateStore.open(scene.path) as reopened:
+    with CandidateStore.open(scene.store.path) as reopened:
         with pytest.raises(SidecarPrepareTaskBindingEvidenceCorruption):
             verify_sidecar_prepare_task_binding_evidence_lineage(
                 reopened, "occ-dr-1", root=root
@@ -266,11 +266,11 @@ def test_partial_registration_batch_fails_closed(tmp_path):
     ) as (scene, root, result, receipt):
         scene.store.close()
         _mutate(
-            scene.path,
+            scene.store.path,
             "DELETE FROM daily_review_sidecar_child_job_bindings "
             "WHERE unit_ordinal = 4",
         )
-    with CandidateStore.open(scene.path) as reopened:
+    with CandidateStore.open(scene.store.path) as reopened:
         with pytest.raises(SidecarPrepareTaskBindingEvidenceCorruption):
             verify_sidecar_prepare_task_binding_evidence_lineage(
                 reopened, "occ-dr-1", root=root
@@ -303,12 +303,12 @@ def test_removed_publication_leaf_fails_closed(tmp_path):
         # that unit must fail closed through the unchanged seam.
         import hashlib
 
-        payload = _binding_rows(scene.path)[0][1]
+        payload = _binding_rows(scene.store.path)[0][1]
         digest = hashlib.sha256(payload).hexdigest()
         leaf = Path(root) / "sha256" / digest[:2] / f"{digest}.json"
         assert leaf.exists()
         leaf.unlink()
-    with CandidateStore.open(scene.path) as reopened:
+    with CandidateStore.open(scene.store.path) as reopened:
         with pytest.raises(Exception) as caught:
             verify_sidecar_prepare_task_binding_evidence_lineage(
                 reopened, "occ-dr-1", root=root
