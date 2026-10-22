@@ -1,0 +1,40 @@
+{
+  "market_id": "5409777",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Galatasaray came from behind to beat Lille 4-2 at Stade Pierre-Mauroy, claiming their first Champions League points of the campaign (final score 2-4, away win).",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/c6ly3z9772g7t",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-21T22:30:00Z",
+      "reliability_note": "Claim sourced from web_search snippet; web_fetch blocked by private-IP filter, full page not retrievable. published_at is an approximation (match-day evening, consistent with resolved_at 2026-10-21T19:17:46Z) and flagged approximate."
+    },
+    {
+      "post_match_claim": "Galatasaray's goals came from Akgün, Batrakov, Torreira and Osimhen — i.e. the exact attacking core (Osimhen/Batrakov) that the pre-match research had identified in its contrary_case materialized as the decisive threat.",
+      "post_match_source_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/all-goals-lille-vs-galatasaray-uefa-champions-league-2026-10-21",
+      "post_match_source_name": "beIN Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-21T22:00:00Z",
+      "reliability_note": "Sourced from web_search snippet only (fetch blocked by private-IP filter); published_at approximate to match-day evening."
+    },
+    {
+      "post_match_claim": "The win broke a five-game losing run away from home in the UEFA Champions League for Galatasaray — consistent with the pre-match view that their away European record was poor, i.e. the away win was a tail outcome relative to that history, not a foregone conclusion.",
+      "post_match_source_url": "https://www.flashscore.co.za/news/soccer-champions-league-lille-galatasaray-report-2026-10-21/AJRbMure/",
+      "post_match_source_name": "Flashscore",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-21T22:00:00Z",
+      "reliability_note": "Sourced from web_search snippet only (fetch blocked by private-IP filter); published_at approximate."
+    },
+    {
+      "post_match_claim": "Match data: Galatasaray converted 3 of 4 big chances vs Lille's 2, with 27 touches in the opposition box vs Lille's 22 — a high-variance, high-quality away finishing performance rather than a structurally dominant away display.",
+      "post_match_source_url": "https://gh.soccerway.com/match/galatasaray-riaqqurF/lille-pfDZL71o/summary/stats/?mid=nRzlASTh",
+      "post_match_source_name": "Soccerway",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-21T22:30:00Z",
+      "reliability_note": "Sourced from web_search snippet only (fetch blocked by private-IP filter); published_at approximate (post-match stats page)."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "summary": "Forecast (home 0.42 / draw 0.28 / away 0.30) ranked home first but already priced the away-win path at 0.30, and the entire realized away narrative (Osimhen/Batrakov leading a 4-2 win against a Lille side missing Tiago Santos, Ueda and Ethan Mbappé) was explicitly present in the frozen decision artifact's evidence[] (Sports Mole 2026-10-19, ESPN 2026-10-13) and contrary_case. Forward/reverse source-ladder searches (predicted lineups, pre-match team news) surfaced no verifiable pre-cutoff source absent from the research. No unqueried or qualitatively new pre-cutoff signal was found, so the class is match_variance: the documented ~30% away branch materialized. Evidence diff on the closest candidate signal (Osimhen/Batrakov attack quality) resolves to 被淹没-weighting at most, but with attribution_class != research_gap the missing_signal_candidates list is empty by contract. Reliability: external web_fetch was blocked by the private-IP network filter for all post-match report URLs; post-match evidence relies on web_search snippets with approximate (tz-aware) match-day timestamps, as declared per-item in reliability_note."
+}
