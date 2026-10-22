@@ -76,17 +76,22 @@ future slice, not this PR.
    of invocation: neither can authorize a first dispatch nor resolve an
    ambiguous transport outcome.
 5. **V3-02** (`trader.jobs.job.DomainJob`) holds the child identity,
-   status, attempt count, lease owner, claim token, lease expiry, and
-   the anchored event head; START is `CLAIMED → RUNNING`. That
-   lease-fenced current job state is a **necessary fence** a future
-   intent must revalidate — it is not, by itself, authority for
-   external dispatch, and no existing surface converts it into a
-   durable, child-bound, lease-fenced, restart-safe dispatch
-   authorization. Only a separately committed durable intent transaction
-   that revalidates that state transactionally against isolated V3
-   state can become the future dispatch authority. The c5c projection
-   is read-only and is no such transaction, so a stale START or result
-   receipt grants no current dispatch authority.
+   status, attempt count, lease owner, claim token, and lease expiry;
+   START is `CLAIMED → RUNNING`. The anchored transition events and
+   their head live in the separately persisted job-transition event
+   ledger, not on the job snapshot: the c5c chain proof validates that
+   ledger — anchored at the immutable registered snapshot, gapless,
+   its head equal to the current projection — against the current
+   `DomainJob` projection. That lease-fenced current job state plus
+   the proven ledger is a **necessary fence** a future intent must
+   revalidate — it is not, by itself, authority for external dispatch,
+   and no existing surface converts it into a durable, child-bound,
+   lease-fenced, restart-safe dispatch authorization. Only a separately
+   committed durable intent transaction that revalidates that state
+   transactionally against isolated V3 state can become the future
+   dispatch authority. The c5c projection is read-only and is no such
+   transaction, so a stale START or result receipt grants no current
+   dispatch authority.
 
 ## Evidence gates
 
@@ -143,7 +148,10 @@ isolated V3 state before issuing any first-dispatch intent:
   and its validity;
 - the current lease owner, attempt/fence and claim-token binding —
   persisting a safe digest/private fence only, never logging the token —
-  plus the lease expiry and the current anchored event head/sequence.
+  plus the lease expiry and the current anchored event-head
+  id/sequence/fingerprint, taken from the separately persisted, proven
+  job-transition event ledger together with the current job projection
+  and transactionally re-read at intent issuance.
 
 A route/profile snapshot can never substitute for the child/lease fence,
 and the fence itself is necessary but never sufficient: the revalidated
