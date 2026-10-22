@@ -32,6 +32,7 @@ import importlib.util
 import os
 import sqlite3
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -58,9 +59,28 @@ posix_only = pytest.mark.skipif(not _POSIX, reason="posix-only protocol")
 
 #: The genuine scene's fixed facts reused from the d4c2 harness.
 _MID_LEASE = d4c2._MID_LEASE
+_LEASE_END = d4c2._LEASE_END
 _FAR_PARENT_DEADLINE = d4c2._FAR_PARENT_DEADLINE
 _PARENT_TOKEN = d4c2._PARENT_TOKEN
-_RECORDED_AT = d4c2.c4b1.NOW + d4c2.timedelta(minutes=30)
+
+
+def _scene_recorded_at() -> datetime:
+    """The frozen store clock of one evidence scene, computed per scene.
+
+    Every fixed request instant of the harness (the latest is
+    ``_MID_LEASE``) must strictly precede the frozen store clock, and
+    the clock itself must stay strictly inside the parent's lease
+    window. Anchoring to the real clock with hard clamps keeps the
+    scene valid no matter when the suite starts or how long it has
+    already run: a late-starting run can never freeze the store clock
+    on or before a request instant, and no run can freeze it at or
+    past lease expiry.
+    """
+
+    floor = _MID_LEASE + d4c2.timedelta(seconds=1)
+    ceiling = _LEASE_END - d4c2.timedelta(seconds=1)
+    now = datetime.now(tz=UTC)
+    return min(max(now, floor), ceiling)
 
 
 @contextmanager
@@ -109,7 +129,7 @@ def _evidence_scene(tmp_path, name: str):
         with d4c2._genuine(
             tmp_path,
             name,
-            recorded_at=_RECORDED_AT,
+            recorded_at=_scene_recorded_at(),
             parent_deadline=_FAR_PARENT_DEADLINE,
         ) as context:
             completion, parent, scene = context
@@ -121,6 +141,7 @@ def _evidence_scene(tmp_path, name: str):
         CandidateStore.sidecar_repository = real_factory
 
 
+@contextmanager
 def _registered_with_evidence(tmp_path, name: str):
     """One fully registered evidence scene, from evidence to bindings."""
 
