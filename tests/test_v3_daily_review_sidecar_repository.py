@@ -2255,7 +2255,14 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # one new private reclaim writer seam behind the store
         # factory (one explicitly named currently claimed child
         # proven never started only, never exported from the package
-        # public API);
+        # public API), and V3-04V3d4c7c added the exact
+        # registered-child never-STARTed EXPIRE module over the same
+        # public values whose one write transaction delegates to the
+        # one new private expire writer seam behind the store
+        # factory (one explicitly named currently scheduled-or-
+        # claimed child proven never started at or after its hard
+        # deadline only, never exported from the package public
+        # API);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2292,6 +2299,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_start.py",
             "sidecar_child_renew.py",
             "sidecar_child_reclaim.py",
+            "sidecar_child_expire.py",
             "sidecar_child_routed_task_projection.py",
             "sidecar_child_dispatch_intent_boundary.py",
             "sidecar_started_child_binding_capability.py",

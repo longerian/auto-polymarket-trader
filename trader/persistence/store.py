@@ -55,6 +55,10 @@ from trader.persistence.sidecar_child_claim_store import (
     _CHILD_CLAIM_REPOSITORY_CAPABILITY,
     SidecarChildClaimRepository,
 )
+from trader.persistence.sidecar_child_expire_store import (
+    _CHILD_EXPIRE_REPOSITORY_CAPABILITY,
+    SidecarChildExpireRepository,
+)
 from trader.persistence.sidecar_child_reclaim_store import (
     _CHILD_RECLAIM_REPOSITORY_CAPABILITY,
     SidecarChildReclaimRepository,
@@ -117,6 +121,7 @@ class CandidateStore:
         _child_start_repository: SidecarChildStartRepository,
         _child_renew_repository: SidecarChildRenewRepository,
         _child_reclaim_repository: SidecarChildReclaimRepository,
+        _child_expire_repository: SidecarChildExpireRepository,
     ) -> None:
         self.conn = conn
         self.path = path
@@ -133,6 +138,7 @@ class CandidateStore:
         self._child_start_repository = _child_start_repository
         self._child_renew_repository = _child_renew_repository
         self._child_reclaim_repository = _child_reclaim_repository
+        self._child_expire_repository = _child_expire_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
@@ -195,6 +201,9 @@ class CandidateStore:
             child_reclaim_repository = SidecarChildReclaimRepository(
                 conn, _CHILD_RECLAIM_REPOSITORY_CAPABILITY
             )
+            child_expire_repository = SidecarChildExpireRepository(
+                conn, _CHILD_EXPIRE_REPOSITORY_CAPABILITY
+            )
         except BaseException:
             conn.close()
             raise
@@ -214,6 +223,7 @@ class CandidateStore:
             child_start_repository,
             child_renew_repository,
             child_reclaim_repository,
+            child_expire_repository,
         )
 
     def repository(self) -> CandidateRepository:
@@ -360,6 +370,23 @@ class CandidateStore:
     # scheduling, dispatch, or capability refresh, connects to no
     # scheduler, runtime, Agent, Product Control, CLI, or V2 surface,
     # and is never a second SQLite truth.
+
+    # The V3-04V3d4c7c exact registered-child never-STARTed EXPIRE
+    # writer is likewise deliberately NOT exposed through any public
+    # accessor: the same frozen surface guards hold
+    # ``CandidateStore``'s public names free of every child-expire
+    # seam token. The repository is constructed once per store in
+    # ``open`` and reachable only through the private
+    # ``_child_expire_repository`` field consumed by the one
+    # application expire seam of that slice; it expires exactly one
+    # named currently scheduled-or-claimed child proven never started
+    # — at or after its hard deadline only, never a running child,
+    # never a child whose history holds a START, never any other row
+    # — and performs no claim, renew, reclaim, retry, backoff, scan,
+    # selection, due selection, scheduling, dispatch, or capability
+    # refresh, connects to no scheduler, runtime, Agent, Product
+    # Control, CLI, or V2 surface, and is never a second SQLite
+    # truth.
 
     def publication_repository(self, root: str | Path) -> AgentPublicationRepository:
         """The narrow V3-03C2b immutable publication repository.

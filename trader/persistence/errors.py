@@ -930,3 +930,47 @@ class SidecarChildReclaimStoreUnknown(PersistenceError):
     of the reclaim command, and no automatic retry, repair, or cleanup
     follows. No raw SQLite text or exception chaining is exposed.
     """
+
+
+class SidecarChildExpireStoreRejection(PersistenceError):
+    """The one named-child never-STARTed expire cannot proceed;
+    nothing committed.
+
+    A malformed expire argument, a child id outside the exact complete
+    batch, a selected child that is not currently scheduled or claimed,
+    or whose complete anchored history contains a START event, or an
+    occurrence time before the current hard ``deadline_at``, or the
+    unchanged V3-02 expire kernel rejecting the named child, or a
+    proven pre-commit insert/update failure. A proven rollback makes
+    this a fixed non-commit rejection: no expire event or projection
+    change from the invocation survives, and no value is echoed.
+    """
+
+
+class SidecarChildExpireStoreConflict(PersistenceError):
+    """A persisted child-EXPIRE state conflicts or is corrupt.
+
+    A partial, extra, duplicate, divergent, or cross-wired persisted
+    binding or child-job set, a malformed persisted parent/child event
+    chain or projection head, a noncanonical persisted batch timestamp,
+    the same expire command idempotency key already recorded for the
+    named child with different semantic content, or a recorded command
+    key that does not prove one expire from a scheduled-or-claimed
+    prior snapshot with exactly DEADLINE_EXPIRED and TASK at or after
+    the deadline and no earlier START in its prefix fails closed as
+    typed fixed-text conflict/corruption. Nothing is repaired,
+    normalized, replaced, deleted, or adopted, preexisting facts stay
+    preserved, and no value is echoed.
+    """
+
+
+class SidecarChildExpireStoreUnknown(PersistenceError):
+    """The one named-child never-STARTed expire commit outcome is
+    unknown.
+
+    The failure may sit exactly at a commit or rollback boundary, so
+    durable state is never reported as absent or committed: the
+    caller resolves it only by a fresh strict read or an exact replay
+    of the expire command, and no automatic retry, repair, or cleanup
+    follows. No raw SQLite text or exception chaining is exposed.
+    """
