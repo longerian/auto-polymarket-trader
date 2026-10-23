@@ -20,8 +20,13 @@ occurrence, and — the V3-04V3e1c extension — the complete
 occurrence-scoped frozen-v14 child-job binding batch, selected the
 same two-arm way over this read view's own bounded checkpoint keys
 with every selected row's redundant occurrence binding validated the
-same way, and returns the strictly decoded values as one plain frozen
-scene container with a fixed redacted repr — nothing more. The deferred read transaction
+same way, and — the V3-04V3e1d extension — every referenced child's
+current ``jobs`` projection and complete bounded
+``job_transition_events`` ledger, read strictly after the complete
+binding batch and its existing local structural checks in the same
+one transaction, and returns the strictly decoded values as one plain
+frozen scene container with a fixed redacted repr — nothing more. The
+deferred read transaction
 starts its snapshot with the first scoped read, so a concurrent writer
 may commit before or after it; the result describes exactly that one
 completed read view and carries no ongoing fence. The V3-04V1, c2b,
@@ -122,7 +127,13 @@ way at the frozen 64-row batch bound with each row's unit ordinal and
 all four of its payload BLOB byte lengths — measured through
 ``length(CAST(... AS BLOB))`` — before one payload byte is
 materialized, all lengths together at most the frozen binding
-aggregate bound. Each provider
+aggregate bound; and — the e1d extension — every referenced child's
+event ledger fetched as at most
+:data:`SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET` plus one
+ordered rows, with at most
+:data:`SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_EVENT_ROWS` total child
+event rows — overflow probes included — materialized across the whole
+batch. Each provider
 batch is scoped by the requested occurrence **or** the same read
 view's own bounded durable association keys — the batch's own c4b1
 attempt ids for the authorizations, its decoded authorization ids for
@@ -157,11 +168,26 @@ completion its every row binds is present corruption — never a
 silently deduplicated, truncated, or absent batch. The binding rows
 are copied as untrusted structural comparison targets only: this
 seam proves no manifest-to-child binding semantics, runs no d3b
-validator that would demand a genuine c4c2 completion, never queries
-the child ``jobs`` projection or any child event chain, never reads
+validator that would demand a genuine c4c2 completion, never reads
 one child input publication byte, and leaves every downstream
-question — child currency, claim, execution, output, delivery, or
-parent completion — unproven.
+question — child claim authority, execution, output, delivery, or
+parent completion — unproven. The e1d extension reads, per selected
+binding row and only after the complete batch has been fetched and
+structurally fenced, exactly one current child ``jobs`` projection
+and its complete bounded ordered event ledger — at most 64 events
+per child with the 65th row as the overflow probe, and at most
+``64 * 65 = 4,160`` total child event rows materialized across the
+whole batch including the per-child probes — through the unchanged
+V3-02C1 snapshot decoder, V3-02C2 event decoder, and pure anchored
+chain validator, never an unbounded join or cross-product and always
+inside the one read transaction; a missing child projection, an
+oversized child history, or a malformed or head-drifted ledger is
+typed fixed-text corruption, never absence. The decoded child scenes
+are carried paired in exact binding-unit-ordinal order with the
+complete binding rows as one frozen redacted structural view only:
+the seam still proves no binding semantics and no downstream fact —
+child currentness after the commit, schedulability, claim/lease
+authority, execution, output validity, or delivery stays unproven.
 
 Failures classify by **origin**, never by exception text, in three
 fixed value-free categories with neither a ``__cause__`` nor a
@@ -434,6 +460,33 @@ SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_AGGREGATE_MAX_BYTES = (
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS
     * SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES
     * 4
+)
+
+#: The documented finite per-child event proof budget of one read view
+#: (V3-04V3e1d), mirroring the frozen d3c3/d3c4a per-child ceiling. The
+#: bound is a read resource ceiling over one referenced child's
+#: complete transition-event ledger and never a job retry, admission,
+#: claim, deadline, or scheduling rule: a child history beyond the
+#: budget is the typed fixed-text no-proof unsupported-history
+#: outcome, never a truncated view.
+SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET = 64
+
+#: One row beyond the per-child proof budget detects overflow, so each
+#: referenced child's single ordered event read fetches at most 65 rows
+#: and never materializes an unbounded result.
+_CHILD_EVENT_READ_LIMIT = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET + 1
+)
+
+#: The frozen maximum total of child transition-event rows one read
+#: view may materialize across the whole binding batch — the frozen
+#: batch bound times the per-child fetch limit (64 * 65 = 4,160),
+#: per-child overflow probes included. The bound is a read resource
+#: ceiling enforced across the batch while every child read stays
+#: inside the one transaction; it is never an admission, retry,
+#: deadline, or scheduler rule.
+SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_EVENT_ROWS = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS * _CHILD_EVENT_READ_LIMIT
 )
 
 #: The valid V3-04V1 occurrence value permits an empty checkpoint
@@ -713,6 +766,31 @@ _CHILD_BINDING_DUPLICATE_TEXT = (
     "corrupt rows are never deduplicated or repaired"
 )
 
+_CHILD_JOB_MISSING_TEXT = (
+    "the persisted child-job binding row references a child jobs row "
+    "that does not exist in this store"
+)
+
+_CHILD_SNAPSHOT_CORRUPT_TEXT = (
+    "the persisted child job projection does not reconstruct as a "
+    "valid immutable DomainJob snapshot; corrupt rows are never "
+    "normalized or repaired"
+)
+
+_CHILD_LEDGER_OVERSIZED_TEXT = (
+    "the persisted child transition-event ledger is beyond the frozen "
+    "finite per-child or total prepare/spawn audit proof budget; an "
+    "oversized history is a typed no-proof unsupported-history "
+    "outcome, never a truncated view"
+)
+
+_CHILD_LEDGER_CORRUPT_TEXT = (
+    "the persisted child transition-event ledger does not reconstruct "
+    "as the complete anchored chain of kernel-accepted transitions "
+    "whose head equals the current projection; corrupt rows are never "
+    "normalized or repaired"
+)
+
 _SCENE_SHAPE_TEXT = (
     "the durable prepare/spawn audit scene requires one bounded exact "
     "occurrence id, one parent DomainJob with the sidecar parent "
@@ -734,7 +812,10 @@ _SCENE_SHAPE_TEXT = (
     "whose every row carries exactly the frozen binding column set "
     "with exact scalar classes, a strictly ascending unique unit "
     "ordinal, and this occurrence, and whose presence requires the "
-    "sequence-4 chain its every row binds"
+    "sequence-4 chain its every row binds, plus one bounded parallel "
+    "tuple of per-child projection-and-ledger scenes in binding "
+    "unit-ordinal order, each carrying exactly the child job id of "
+    "its paired binding row"
 )
 
 #: The exact 42 frozen-v14 columns of one child-job binding row,
@@ -896,6 +977,58 @@ _HEX_DIGITS = frozenset("0123456789abcdef")
 
 
 @dataclass(frozen=True, slots=True, repr=False)
+class SidecarPrepareSpawnAuditChildScene:
+    """One referenced child's strictly decoded durable read view.
+
+    Carries the child job id, the current strictly decoded ``jobs``
+    projection, and the complete bounded strictly decoded
+    ``job_transition_events`` ledger of that child inside the one
+    completed audit read view — the e1d extension of the scene,
+    decoded through the unchanged V3-02C1/V3-02C2 codecs and the pure
+    anchored chain validator inside the same ``BEGIN``/``COMMIT``
+    transaction that read the complete binding batch. The plain
+    frozen container is restated here — not imported from the sibling
+    d3c3/d3c4a read modules, whose frozen import fences forbid any
+    other persistence file from mentioning them — over exactly the
+    same shape those seams froze; no decoder or validator is
+    duplicated. It is untrusted input to the application audit's
+    per-child current-chain proof: it is never a capability, never
+    write authority, never a schedulability or child success claim,
+    and never a registration or replay verdict. Constructing one
+    directly is a pure shape fence only; a self-consistent value
+    proves nothing about any durable store.
+    """
+
+    child_job_id: str
+    current_projection: DomainJob
+    transition_events: tuple[JobTransitionEventRecord, ...]
+
+    _REPR_TEXT = "<durable prepare/spawn audit child read scene>"
+
+    def __post_init__(self) -> None:
+        if type(self.child_job_id) is not str or not self.child_job_id.strip():
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        if type(self.current_projection) is not DomainJob:
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        if self.current_projection.identity.job_id != self.child_job_id:
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        if (
+            type(self.transition_events) is not tuple
+            or len(self.transition_events)
+            > SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET
+        ):
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        for record in self.transition_events:
+            if type(record) is not JobTransitionEventRecord:
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            if record.job_id != self.child_job_id:
+                raise ValueError(_SCENE_SHAPE_TEXT)
+
+    def __repr__(self) -> str:
+        return self._REPR_TEXT
+
+
+@dataclass(frozen=True, slots=True, repr=False)
 class SidecarPrepareSpawnAuditScene:
     """One plain frozen container over one completed audit read view.
 
@@ -929,8 +1062,15 @@ class SidecarPrepareSpawnAuditScene:
     its every row binds. The binding rows are carried as untrusted
     structural comparison targets only: this container proves no
     manifest-to-child binding semantics, no child currency, claim,
-    execution, output, delivery, or parent completion, and embeds no
-    child ``jobs`` projection or event-chain observation. The container is
+    execution, output, delivery, or parent completion. The e1d
+    extension additionally carries one strictly decoded child scene
+    per binding row — the referenced child's current ``jobs``
+    projection and complete bounded ordered event ledger of the same
+    read view — paired in exact binding-unit-ordinal order, each
+    decoded through the unchanged V3-02 codecs and the pure anchored
+    chain validator inside the same transaction; the child scenes
+    stay untrusted structural comparison targets too, and the empty
+    batch pairs with the empty child-scene tuple. The container is
     immutable with a fixed redacted repr. The scene is **UNTRUSTED /
     STRUCTURAL evidence of one consistent read view only** — it is
     never a completion gate, a GREEN or success claim, an
@@ -956,6 +1096,7 @@ class SidecarPrepareSpawnAuditScene:
         SidecarSpawnProviderReconciliationObservationRecord, ...
     ]
     child_bindings: tuple[dict, ...]
+    child_scenes: tuple[SidecarPrepareSpawnAuditChildScene, ...]
 
     _REPR_TEXT = "<durable prepare/spawn audit read scene>"
 
@@ -1230,6 +1371,24 @@ class SidecarPrepareSpawnAuditScene:
             binding_child_ids.add(row["child_job_id"])
             binding_spec_ids.add(row["spec_id"])
             binding_unit_ids.add(row["unit_id"])
+        # The e1d child scenes: one strictly decoded per-child
+        # projection-and-ledger view per binding row, paired in exact
+        # binding-unit-ordinal order. The pairing fence runs only after
+        # the row fence above has proven the exact bounded tuple of
+        # plain row mappings, so the zip is bounded and every row
+        # lookup is a plain dict access; a scrambled, short, extra, or
+        # cross-wired child-scene tuple never reaches the application
+        # audit's comparisons.
+        if (
+            type(self.child_scenes) is not tuple
+            or len(self.child_scenes) != len(self.child_bindings)
+        ):
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        for row, child in zip(self.child_bindings, self.child_scenes):
+            if type(child) is not SidecarPrepareSpawnAuditChildScene:
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            if child.child_job_id != row["child_job_id"]:
+                raise ValueError(_SCENE_SHAPE_TEXT)
 
     def __repr__(self) -> str:
         return self._REPR_TEXT
@@ -1362,9 +1521,15 @@ class SidecarPrepareSpawnAuditReadRepository:
         cardinality/length/aggregate preflight over each row's unit
         ordinal and four payload BLOB byte lengths, scoped the same
         two-arm way over this read view's own checkpoint keys, copied
-        as exact untrusted 42-column structural mappings without one
-        child ``jobs`` projection, event-chain, or child input
-        publication read; the deferred
+        as exact untrusted 42-column structural mappings, and — the
+        V3-04V3e1d extension — every referenced child's current
+        ``jobs`` projection and complete bounded event ledger, read
+        only after the complete binding batch and its local structural
+        checks, decoded through the unchanged V3-02 codecs and the
+        pure anchored chain validator, with a missing child
+        projection and an over-budget child history typed present
+        corruption, all inside the same one read transaction and never
+        one child input publication byte; the deferred
         snapshot starts with the first scoped read and the returned
         scene describes exactly that completed read view with no
         ongoing fence. Every projection, event, checkpoint, manifest,
@@ -1729,6 +1894,12 @@ class SidecarPrepareSpawnAuditReadRepository:
             occurrence_id, provider_attempts, provider_outcomes
         )
         child_bindings = self._child_binding_batch(occurrence_id, checkpoints)
+        # The e1d extension: the referenced child projections and
+        # ledgers are read only after the complete binding batch has
+        # been fetched and structurally fenced, strictly inside the
+        # same read transaction, in deterministic binding-unit-ordinal
+        # order.
+        child_scenes = self._child_chain_scenes(child_bindings)
         # The final assembly reruns the frozen scene contract — the
         # sidecar parent contract, the bounded non-empty checkpoint
         # tuple in fixed sequence order, the manifest presence fence,
@@ -1750,6 +1921,7 @@ class SidecarPrepareSpawnAuditReadRepository:
                 provider_outcomes=provider_outcomes,
                 provider_reconciliations=provider_observations,
                 child_bindings=child_bindings,
+                child_scenes=child_scenes,
             ),
             _SCENE_CONTRACT_TEXT,
         )
@@ -2235,6 +2407,95 @@ class SidecarPrepareSpawnAuditReadRepository:
             _CHILD_BINDING_DUPLICATE_TEXT,
         )
         return tuple(copied)
+
+    # -- the e1d child current-chain reads ---------------------------------------
+
+    def _child_chain_scenes(
+        self,
+        child_bindings: tuple[dict, ...],
+    ) -> tuple[SidecarPrepareSpawnAuditChildScene, ...]:
+        """The referenced children's decoded scenes, in binding order.
+
+        Reads exactly one current ``jobs`` projection and one complete
+        bounded ordered event ledger per selected binding row — never
+        an unbounded join or cross-product, all values bound, only
+        fixed SQL identifiers and clauses interpolated — strictly
+        inside the same read transaction, in deterministic
+        binding-unit-ordinal order, and only after the caller's
+        complete binding batch has been fetched and structurally
+        fenced. The frozen total child-event ceiling — overflow probes
+        included — is enforced across the whole batch while every
+        child read stays inside the one transaction.
+        """
+
+        scenes: list = []
+        total_event_rows = 0
+        for row in child_bindings:
+            scene, fetched = self._child_scene(row["child_job_id"])
+            scenes.append(scene)
+            total_event_rows += fetched
+            if total_event_rows > SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_EVENT_ROWS:
+                raise SidecarPrepareSpawnAuditReadCorruption(
+                    _CHILD_LEDGER_OVERSIZED_TEXT
+                )
+        return tuple(scenes)
+
+    def _child_scene(
+        self,
+        child_job_id: str,
+    ) -> tuple[SidecarPrepareSpawnAuditChildScene, int]:
+        """One referenced child's decoded scene and fetched row count.
+
+        The projection decodes through the unchanged V3-02C1 snapshot
+        decoder and the ledger through the unchanged V3-02C2 event
+        decoder plus the pure anchored chain validator proving anchor,
+        adjacency, identity, continuity, and head-projection agreement
+        — never a weaker duplicate codec. A missing child projection
+        is typed present corruption, never absence; the per-child
+        fetch is bounded at the frozen event budget plus one row, so
+        the 65th row is itself the overflow probe and an oversized
+        child history is the typed no-proof unsupported-history
+        outcome, never a truncated view.
+        """
+
+        job_row = self._row(
+            "SELECT * FROM jobs WHERE job_id = ?", (child_job_id,)
+        )
+        if job_row is None:
+            raise SidecarPrepareSpawnAuditReadCorruption(_CHILD_JOB_MISSING_TEXT)
+        projection = _strictly(
+            lambda: decode_job_snapshot(job_row),
+            _CHILD_SNAPSHOT_CORRUPT_TEXT,
+        )
+        event_rows = self._rows(
+            "SELECT * FROM job_transition_events WHERE job_id = ? "
+            "ORDER BY sequence LIMIT ?",
+            (child_job_id, _CHILD_EVENT_READ_LIMIT),
+            limit=_CHILD_EVENT_READ_LIMIT,
+        )
+        if len(event_rows) >= _CHILD_EVENT_READ_LIMIT:
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _CHILD_LEDGER_OVERSIZED_TEXT
+            )
+        records = _strictly(
+            lambda: [decode_job_transition_event(row) for row in event_rows],
+            _CHILD_LEDGER_CORRUPT_TEXT,
+        )
+        _strictly(
+            lambda: validate_transition_chain(
+                child_job_id, records, projection
+            ),
+            _CHILD_LEDGER_CORRUPT_TEXT,
+        )
+        scene = _strictly(
+            lambda: SidecarPrepareSpawnAuditChildScene(
+                child_job_id=child_job_id,
+                current_projection=projection,
+                transition_events=tuple(records),
+            ),
+            _SCENE_CONTRACT_TEXT,
+        )
+        return scene, len(event_rows)
 
     def _rollback(self) -> bool:
         """Best-effort rollback; reports whether cleanup succeeded.

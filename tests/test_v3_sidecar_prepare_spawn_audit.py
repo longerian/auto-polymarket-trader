@@ -1,12 +1,14 @@
-"""V3-04V3e1b/e1c occurrence-scoped PREPARE/SPAWN evidence audit tests.
+"""V3-04V3e1b/e1c/e1d occurrence-scoped PREPARE/SPAWN evidence audit tests.
 
 Exercises the frozen contracts of
 ``docs/architecture/2026-10-23-v3-04v3e1a-occurrence-scoped-prepare-
 spawn-audit-plan.md``, its V3-04V3e1b extension
 ``docs/architecture/2026-10-23-v3-04v3e1b-terminal-inventory-
-fingerprint-audit-plan.md``, and its V3-04V3e1c extension
+fingerprint-audit-plan.md``, its V3-04V3e1c extension
 ``docs/architecture/2026-10-23-v3-04v3e1c-child-registration-binding-
-batch-audit-adr.md`` over both surfaces — the read-only durable
+batch-audit-adr.md``, and its V3-04V3e1d extension
+``docs/architecture/2026-10-24-v3-04v3e1d-child-current-chain-audit-
+adr.md`` over both surfaces — the read-only durable
 prepare/spawn audit scene repository seam
 (:mod:`trader.persistence.sidecar_prepare_spawn_audit_read`) and the
 read-only application audit composition
@@ -44,9 +46,15 @@ the batch freshly re-derived through the public c4d1 projector, d4c1
 policy, and d3b encoders over the same read view's validated facts —
 every payload byte, every copied fingerprint, the initial scheduled
 snapshot, the deterministic binding id, and the one identical
-canonical registration timestamp — is
-``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_VERIFIED_
-DOWNSTREAM_UNPROVEN``, never GREEN, complete, successful, or
+canonical registration timestamp — is refined once more by the e1d
+extension: only the complete verified batch whose every referenced
+child — read in the same one SQLite snapshot — carries a structurally
+valid current projection and a complete bounded event ledger anchored
+at its binding's exact initial ``SCHEDULED`` snapshot is
+``CHILD_CURRENT_CHAINS_STRUCTURALLY_VALID_DOWNSTREAM_UNPROVEN``,
+carrying only bounded per-child observations (current status, attempt
+count, lease pair, transition-event count, and the frozen d3c3
+event-head fingerprint), never GREEN, complete, successful, or
 permission to continue; a
 strictly valid empty work-items plan is
 ``ZERO_EXPECTED_TASKS``, an observation and never a success;
@@ -76,10 +84,13 @@ or expired-policy-source binding row — is
 absence. Expected work comes only from the strictly persisted c3c1
 manifest; no caller expected count, LLM, provider, or c4c2 completion
 is ever an anchor, the missing-SPAWN case is observed without
-requiring a genuine completion to detect its absence, and the binding
-batch is read in the same one snapshot without one child ``jobs``
-projection, event-chain, or child input publication byte ever being
-read. No id, handle,
+requiring a genuine completion to detect its absence, the binding
+batch and every referenced child projection and event ledger are read
+in the same one snapshot while one child input publication byte is
+never read, and a present binding batch with a missing child
+projection, cross-wired child scene, unanchored/gapped/reforged/
+kernel-false/noncanonical/head-drifted/impostor-bearing chain, or
+over-limit history is ``CORRUPT_OR_UNSUPPORTED``, never absence. No id, handle,
 ref, digest, payload, SQL, or hostile exception text ever escapes
 into an error, repr, or chained context; multi-row reads iterate the
 cursor bounded and never call ``fetchall``. Closed guards prove the two
@@ -115,10 +126,15 @@ from trader.application import (
 )
 from trader.application.sidecar_child_binding_evidence import (
     SIDECAR_CHILD_BINDING_SCHEMA_VERSION,
+    _decode_canonical_object,
+    _decode_snapshot_object,
     encode_sidecar_child_binding_envelope,
     encode_sidecar_child_binding_source_payload,
     encode_sidecar_child_input_payload,
     encode_sidecar_child_job_snapshot,
+)
+from trader.application.sidecar_child_chain_proof import (
+    SidecarChildChainObservation,
 )
 from trader.application.sidecar_child_envelope_policy import (
     derive_sidecar_child_envelope_policy,
@@ -134,24 +150,34 @@ from trader.jobs import (
     DailyReviewSidecarPrepareManifest,
     DomainJob,
     JobStatus,
+    JobTransition,
+    JobTransitionKind,
     SidecarCheckpointCommand,
     SidecarCheckpointKind,
     SidecarEvidenceRef,
     SidecarPhase,
+    apply_job_transition,
     derive_sidecar_prepare_manifest_id,
     sidecar_prepare_manifest_payload,
 )
 from trader.persistence import (
     SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES,
+    SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET,
     SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET,
     SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS,
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_EVENT_ROWS,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS,
     CandidateStore,
     SidecarPrepareSpawnAuditReadCorruption,
     SidecarPrepareSpawnAuditReadRejection,
     SidecarPrepareSpawnAuditReadUnavailable,
+    SidecarPrepareSpawnAuditScene,
+)
+from trader.persistence.job_events import (
+    encode_event_payloads,
+    job_transition_semantic_fingerprint,
 )
 from trader.persistence.serialization import canonical_json, format_utc, sha256_hex
 from trader.persistence.sidecar_checkpoint import (
@@ -237,6 +263,10 @@ CHILD_VERIFIED = (
     SidecarPrepareSpawnAuditClassification
     .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_VERIFIED_DOWNSTREAM_UNPROVEN
 )
+CHILD_CHAINS = (
+    SidecarPrepareSpawnAuditClassification
+    .CHILD_CURRENT_CHAINS_STRUCTURALLY_VALID_DOWNSTREAM_UNPROVEN
+)
 ZERO_TASKS = SidecarPrepareSpawnAuditClassification.ZERO_EXPECTED_TASKS
 READ_UNAVAILABLE = (
     SidecarPrepareSpawnAuditClassification.READ_UNAVAILABLE
@@ -250,6 +280,7 @@ _THE_CLASSIFICATION_VOCABULARY = frozenset(
         SPAWN_PRESENT,
         CHILD_ABSENT,
         CHILD_VERIFIED,
+        CHILD_CHAINS,
         ZERO_TASKS,
         READ_UNAVAILABLE,
         CORRUPT,
@@ -868,15 +899,18 @@ class _RecordingConn:
     recording makes the query ORDER of one read observable from the
     outside, so a test can prove a rejection happened inside a bounded
     scalar preflight and a later full-row payload SELECT was never
-    issued.
+    issued. The parallel ``calls`` list additionally records each
+    statement's bound parameters, so read-key order is observable too.
     """
 
     def __init__(self, conn) -> None:
         self._conn = conn
         self.statements: list[str] = []
+        self.calls: list[tuple[str, tuple]] = []
 
     def execute(self, sql, *args):
         self.statements.append(sql)
+        self.calls.append((sql, args))
         return self._conn.execute(sql, *args)
 
     def __getattr__(self, name):
@@ -2032,6 +2066,94 @@ def test_observation_shape_fences_reject_hostile_values():
         parent_lease_owner=None,
         parent_lease_until=None,
     )
+    # The e1d shape fences: only the child current-chain classification
+    # carries child observations — one plain d3c3 observation value per
+    # verified binding ordinal in canonical order — and every other
+    # classification must carry none.
+    _zero_child = SidecarChildChainObservation(
+        unit_ordinal=1,
+        current_status=JobStatus.SCHEDULED,
+        attempt_count=0,
+        lease_owner=None,
+        lease_until=None,
+        transition_event_count=0,
+        event_head_fingerprint="a" * 64,
+    )
+    with pytest.raises(ValueError):
+        # The e1d classification requires its child observations.
+        SidecarPrepareSpawnAuditObservation(
+            occurrence_id="occ-fx",
+            classification=CHILD_CHAINS,
+            checkpoint_head_sequence=4,
+            expected_task_count=1,
+            expected_task_ids=("task-1",),
+            observed_spawn_unit_count=1,
+            parent_status=c4b1.JobStatus.RUNNING,
+            parent_attempt_count=1,
+            parent_lease_owner=None,
+            parent_lease_until=None,
+            child_chains=None,
+        )
+    with pytest.raises(ValueError):
+        # One observation per expected task, in canonical ordinal
+        # order — never a mismatched count or a gapped ordinal.
+        SidecarPrepareSpawnAuditObservation(
+            occurrence_id="occ-fx",
+            classification=CHILD_CHAINS,
+            checkpoint_head_sequence=4,
+            expected_task_count=2,
+            expected_task_ids=("task-1", "task-2"),
+            observed_spawn_unit_count=2,
+            parent_status=c4b1.JobStatus.RUNNING,
+            parent_attempt_count=1,
+            parent_lease_owner=None,
+            parent_lease_until=None,
+            child_chains=(_zero_child,),
+        )
+    with pytest.raises(ValueError):
+        # Every member is exactly the plain d3c3 observation value.
+        SidecarPrepareSpawnAuditObservation(
+            occurrence_id="occ-fx",
+            classification=CHILD_CHAINS,
+            checkpoint_head_sequence=4,
+            expected_task_count=1,
+            expected_task_ids=("task-1",),
+            observed_spawn_unit_count=1,
+            parent_status=c4b1.JobStatus.RUNNING,
+            parent_attempt_count=1,
+            parent_lease_owner=None,
+            parent_lease_until=None,
+            child_chains=("not-an-observation",),
+        )
+    with pytest.raises(ValueError):
+        # No other classification may carry child observations.
+        SidecarPrepareSpawnAuditObservation(
+            occurrence_id="occ-fx",
+            classification=SPAWN_MISSING,
+            checkpoint_head_sequence=2,
+            expected_task_count=1,
+            expected_task_ids=("task-1",),
+            observed_spawn_unit_count=0,
+            parent_status=c4b1.JobStatus.RUNNING,
+            parent_attempt_count=1,
+            parent_lease_owner=None,
+            parent_lease_until=None,
+            child_chains=(_zero_child,),
+        )
+    # The well-formed e1d observation itself constructs.
+    SidecarPrepareSpawnAuditObservation(
+        occurrence_id="occ-fx",
+        classification=CHILD_CHAINS,
+        checkpoint_head_sequence=4,
+        expected_task_count=1,
+        expected_task_ids=("task-1",),
+        observed_spawn_unit_count=1,
+        parent_status=c4b1.JobStatus.RUNNING,
+        parent_attempt_count=1,
+        parent_lease_owner=None,
+        parent_lease_until=None,
+        child_chains=(_zero_child,),
+    )
 
 
 # -- matrix 7.5: the e1b independent terminal-inventory rebuild ---------------
@@ -3086,15 +3208,21 @@ def test_a_complete_publicly_derived_batch_is_verified(tmp_path):
         reader = _reader(scene.store)
         value = _scene_value(scene.store)
         assert len(value.child_bindings) == 4
+        assert len(value.child_scenes) == 4
         observation = _audit(reader)
-        assert observation.classification is CHILD_VERIFIED
+        # The e1d refinement: the verified complete batch whose every
+        # child carries the structurally valid zero-event initial
+        # state is emitted through the child current-chain member only
+        # — never the bare e1c verified-batch member, never GREEN.
+        assert observation.classification is CHILD_CHAINS
         assert observation.checkpoint_head_sequence == 4
         assert observation.expected_task_count == 4
         assert observation.observed_spawn_unit_count == 4
         assert observation.parent_status is JobStatus.RUNNING
         _clean_observation(observation)
         # The verified observation proves registration/binding
-        # structure only: it names no child current, started, claimed,
+        # structure and one-snapshot child-chain structure only: it
+        # names no child current, started, claimed,
         # executed, or successful state, and the observation object
         # exposes no registration timestamp or child identity.
         assert not hasattr(observation, "registered_at")
@@ -3103,6 +3231,20 @@ def test_a_complete_publicly_derived_batch_is_verified(tmp_path):
             for item in value.manifest.manifest.work_items
             for task in item.tasks
         )
+        assert observation.child_chains is not None
+        assert [
+            item.unit_ordinal for item in observation.child_chains
+        ] == [1, 2, 3, 4]
+        for row, child, observed in zip(
+            value.child_bindings, value.child_scenes, observation.child_chains
+        ):
+            assert type(observed) is SidecarChildChainObservation
+            assert child.child_job_id == row["child_job_id"]
+            assert observed.current_status is JobStatus.SCHEDULED
+            assert observed.attempt_count == 0
+            assert observed.lease_owner is None
+            assert observed.lease_until is None
+            assert observed.transition_event_count == 0
 
 
 def test_the_registration_timestamp_is_metadata_not_a_trust_anchor(
@@ -3116,7 +3258,7 @@ def test_the_registration_timestamp_is_metadata_not_a_trust_anchor(
         tmp_path, "e1c-stamp.db", registered_at=_E1C_ALT_REGISTERED_AT
     ) as (completion, parent, scene):
         observation = _audit(_reader(scene.store))
-        assert observation.classification is CHILD_VERIFIED
+        assert observation.classification is CHILD_CHAINS
         _clean_observation(observation)
 
 
@@ -3477,10 +3619,39 @@ def test_a_doctored_scene_binding_value_is_corruption(tmp_path):
         _clean_observation(observation)
 
 
-def test_the_binding_batch_never_queries_child_jobs_or_event_chains(
+def test_the_absent_batch_reads_no_child_jobs_or_event_chains(
     tmp_path,
 ):
-    with _registered_scene(tmp_path, "e1c-noquery.db") as (_c, _p, scene):
+    with registration._genuine(
+        tmp_path,
+        "e1d-noquery.db",
+        recorded_at=_E1C_RECORDED_AT,
+        parent_deadline=_E1C_PARENT_DEADLINE,
+    ) as (_completion, _parent, scene):
+        reader = _reader(scene.store)
+        real = reader._conn
+        recording = _RecordingConn(real)
+        reader._conn = recording
+        try:
+            value = _scene_value(scene.store)
+        finally:
+            reader._conn = real
+        assert value.child_bindings == ()
+        assert value.child_scenes == ()
+        statements = recording.statements
+        # The absent batch reads no child jobs row and no child event
+        # ledger: exactly the one parent projection read and the one
+        # parent event ledger read remain.
+        assert len([s for s in statements if "FROM jobs" in s]) == 1
+        assert len(
+            [s for s in statements if "job_transition_events" in s]
+        ) == 1
+
+
+def test_the_child_chain_reads_run_inside_the_one_transaction_in_order(
+    tmp_path,
+):
+    with _registered_scene(tmp_path, "e1d-ordered.db") as (_c, _p, scene):
         reader = _reader(scene.store)
         real = reader._conn
         recording = _RecordingConn(real)
@@ -3491,13 +3662,21 @@ def test_the_binding_batch_never_queries_child_jobs_or_event_chains(
             reader._conn = real
         assert len(value.child_bindings) == 4
         statements = recording.statements
-        # Exactly one parent projection read and one parent event
-        # ledger read — the child registration batch adds no jobs or
-        # event-chain query of any kind.
-        assert len([s for s in statements if "FROM jobs" in s]) == 1
+        # Exactly one BEGIN and one COMMIT: the parent, checkpoint,
+        # manifest, spawn-unit, provider, binding, and every child
+        # projection/event read share the one transaction.
+        assert statements.count("BEGIN") == 1
+        assert statements.count("COMMIT") == 1
+        assert statements[0] == "BEGIN"
+        assert statements[-1] == "COMMIT"
+        # One parent projection read plus exactly one per binding
+        # child, and one parent event ledger read plus exactly one per
+        # binding child — no unbounded join, no per-child refetch of
+        # the batch, no second transaction.
+        assert len([s for s in statements if "FROM jobs" in s]) == 5
         assert len(
             [s for s in statements if "job_transition_events" in s]
-        ) == 1
+        ) == 5
         binding_reads = [
             s for s in statements if CHILD_BINDING_TABLE in s
         ]
@@ -3505,6 +3684,37 @@ def test_the_binding_batch_never_queries_child_jobs_or_event_chains(
         for statement in binding_reads:
             assert "FROM jobs" not in statement
             assert "job_transition_events" not in statement
+        # The child reads run strictly after the complete binding
+        # batch fetch and in deterministic binding-unit-ordinal order:
+        # the batch's full-row SELECT precedes every child jobs read,
+        # and the child job ids are read in exactly the batch's
+        # unit-ordinal order.
+        full_batch_index = next(
+            index
+            for index, sql in enumerate(statements)
+            if CHILD_BINDING_TABLE in sql and sql.startswith("SELECT *")
+        )
+        child_job_reads = [
+            index
+            for index, sql in enumerate(statements)
+            if "FROM jobs" in sql and index > full_batch_index
+        ]
+        assert len(child_job_reads) == 4
+        read_child_ids = [
+            (args[0] if args else ())[0]
+            for index, (sql, args) in enumerate(recording.calls)
+            if "FROM jobs" in sql and index > full_batch_index
+        ]
+        assert read_child_ids == [
+            row["child_job_id"] for row in value.child_bindings
+        ]
+        # No child input publication byte or content read of any kind:
+        # every statement is a SELECT over the known audit relations.
+        for statement in statements:
+            assert statement.startswith(("BEGIN", "COMMIT", "SELECT"))
+            assert "publication" not in statement
+            assert "content" not in statement
+            assert "runs/" not in statement
 
 
 def test_the_binding_batch_shares_the_one_read_view_snapshot(tmp_path):
@@ -3550,7 +3760,7 @@ def test_the_binding_batch_shares_the_one_read_view_snapshot(tmp_path):
         observation = audit_sidecar_prepare_spawn_evidence(
             _ServingPort(value), "occ-dr-1"
         )
-        assert observation.classification is CHILD_VERIFIED
+        assert observation.classification is CHILD_CHAINS
         _clean_observation(observation)
         # The next read — a new transaction and snapshot — sees the
         # rival's committed partial batch and classifies corruption.
@@ -3583,7 +3793,7 @@ def test_the_real_writer_batch_is_verified(tmp_path):
             is registration.SidecarChildRegistrationDisposition.REGISTERED
         )
         observation = _audit(_reader(scene.store))
-        assert observation.classification is CHILD_VERIFIED
+        assert observation.classification is CHILD_CHAINS
         _clean_observation(observation)
         # The exact-replay disposition returns the same stored rows
         # with zero writes, and the audit's verdict is unchanged.
@@ -3592,7 +3802,7 @@ def test_the_real_writer_batch_is_verified(tmp_path):
             replay.disposition
             is registration.SidecarChildRegistrationDisposition.EXACT_REPLAY
         )
-        assert _audit(_reader(scene.store)).classification is CHILD_VERIFIED
+        assert _audit(_reader(scene.store)).classification is CHILD_CHAINS
 
 
 def test_scene_child_binding_fences_reject_hostile_values(tmp_path):
@@ -3656,6 +3866,38 @@ def test_scene_child_binding_fences_reject_hostile_values(tmp_path):
                 checkpoints=value.checkpoints[:3],
                 child_bindings=value.child_bindings,
             )
+        # The e1d child-scene pairing fence: one strictly decoded child
+        # scene per binding row, in exact unit-ordinal order — a short,
+        # extra, scrambled, cross-wired, duplicated, or mistyped tuple
+        # never reaches the application comparisons, and the absent
+        # batch pairs with the empty tuple.
+        with pytest.raises(ValueError):
+            dataclasses.replace(value, child_scenes=())
+        with pytest.raises(ValueError):
+            dataclasses.replace(value, child_scenes=value.child_scenes[:3])
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_scenes=value.child_scenes + (value.child_scenes[0],),
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_scenes=tuple(reversed(value.child_scenes)),
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_scenes=(value.child_scenes[0],) * 4,
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_scenes=list(value.child_scenes),
+            )
+        dataclasses.replace(
+            value, child_bindings=(), child_scenes=()
+        )
 
 
 def test_binding_batch_reads_iterate_the_cursor_bounded(tmp_path):
@@ -3686,7 +3928,874 @@ def test_binding_batch_reads_iterate_the_cursor_bounded(tmp_path):
             reader._conn = real
 
 
-def test_the_repository_public_surface_is_exactly_one_read_method(tmp_path):
+# -- matrix 9: the e1d child current-chain audit ---------------------------------
+
+
+class _StrSub(str):
+    """One equal-content ``str`` subclass scalar impostor."""
+
+    __slots__ = ()
+
+
+def _decoded_initial(row: dict) -> DomainJob:
+    """Decode one binding row's exact initial snapshot value."""
+
+    decoded = _decode_canonical_object(row["child_job_snapshot"])
+    assert decoded is not None
+    job = _decode_snapshot_object(decoded)
+    assert job is not None
+    return job
+
+
+def _update_child_projection(store: CandidateStore, job: DomainJob) -> None:
+    """Swap one child's projection row to the supplied snapshot."""
+
+    error = job.error_classification
+    store.conn.execute(
+        """
+        UPDATE jobs SET status = ?, scheduled_at = ?, deadline_at = ?,
+          attempt_count = ?, max_attempts = ?, lease_owner = ?,
+          claim_token = ?, lease_until = ?, input_ref = ?, input_hash = ?,
+          output_ref = ?, output_hash = ?, error_class = ?, error_scope = ?,
+          runtime_ref = ?, started_at = ?, completed_at = ?, created_at = ?
+        WHERE job_id = ?
+        """,
+        (
+            job.status.value,
+            format_utc(job.scheduled_at),
+            format_utc(job.deadline_at),
+            job.attempt_count,
+            job.max_attempts,
+            job.lease_owner,
+            job.claim_token,
+            None if job.lease_until is None else format_utc(job.lease_until),
+            job.input_ref,
+            job.input_hash,
+            job.output_ref,
+            job.output_hash,
+            None if error is None else error.error_class.value,
+            None if error is None else error.error_scope.value,
+            job.runtime_ref,
+            None if job.started_at is None else format_utc(job.started_at),
+            None if job.completed_at is None else format_utc(job.completed_at),
+            format_utc(job.created_at),
+            job.identity.job_id,
+        ),
+    )
+
+
+def _child_event_values(
+    job: DomainJob, command: JobTransition, sequence: int
+) -> tuple:
+    """One complete hypothetical event row over the pure V3-02 codec."""
+
+    result = apply_job_transition(job, command)
+    prior_json, command_json, result_json = encode_event_payloads(
+        job, command, result
+    )
+    return (
+        1,
+        job.identity.job_id,
+        sequence,
+        command.idempotency_key,
+        job_transition_semantic_fingerprint(command),
+        prior_json,
+        command_json,
+        result_json,
+        result.prior_status.value,
+        result.result_status.value,
+        result.prior_attempt_count,
+        result.result_attempt_count,
+        format_utc(command.occurred_at),
+    )
+
+
+_CHILD_EVENT_INSERT_SQL = """
+    INSERT INTO job_transition_events (
+      schema_version, job_id, sequence, idempotency_key, fingerprint,
+      prior_job_json, command_json, result_json, prior_status,
+      result_status, prior_attempt_count, result_attempt_count, recorded_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """
+
+
+def _record_child_event(
+    store: CandidateStore, job: DomainJob, command: JobTransition, sequence: int
+) -> DomainJob:
+    """Insert one genuine-shaped event and advance the projection row."""
+
+    store.conn.execute(
+        _CHILD_EVENT_INSERT_SQL,
+        _child_event_values(job, command, sequence),
+    )
+    head = apply_job_transition(job, command).job
+    _update_child_projection(store, head)
+    return head
+
+
+def _claim_command(job: DomainJob, key: str, occurred_at) -> JobTransition:
+    return JobTransition(
+        kind=JobTransitionKind.CLAIM,
+        idempotency_key=key,
+        expected_attempt_count=job.attempt_count,
+        occurred_at=occurred_at,
+        lease_owner=OWNER_A[0],
+        claim_token=f"token-{key}",
+        lease_until=occurred_at + timedelta(minutes=30),
+    )
+
+
+def _start_command(job: DomainJob, key: str, occurred_at) -> JobTransition:
+    return JobTransition(
+        kind=JobTransitionKind.START,
+        idempotency_key=key,
+        expected_attempt_count=job.attempt_count,
+        occurred_at=occurred_at,
+        claim_token=job.claim_token,
+        runtime_ref=f"runtime-{key}",
+    )
+
+
+def _renew_command(job: DomainJob, key: str, occurred_at) -> JobTransition:
+    """One kernel-valid RUNNING lease renewal (test fixture only).
+
+    Keeps the child exactly RUNNING and changes only the lease, so the
+    head observation can change without any terminal transition — no
+    newly added test completes or fails a child.
+    """
+
+    return JobTransition(
+        kind=JobTransitionKind.RENEW,
+        idempotency_key=key,
+        expected_attempt_count=job.attempt_count,
+        occurred_at=occurred_at,
+        lease_owner=job.lease_owner,
+        claim_token=job.claim_token,
+        lease_until=job.lease_until + (job.deadline_at - job.lease_until) / 2,
+    )
+
+
+def _advance_child(
+    store: CandidateStore, row: dict, through: str
+) -> DomainJob:
+    """Advance one child's chain through a named state.
+
+    ``zero`` leaves the exact initial SCHEDULED snapshot; ``claimed``
+    and ``running`` append the matching genuine-shaped events over the
+    pure kernel and advance the projection row.
+    """
+
+    job = _decoded_initial(row)
+    occurred = job.scheduled_at + timedelta(minutes=20)
+    if through in ("claimed", "running"):
+        job = _record_child_event(
+            store, job, _claim_command(job, "fx-claim", occurred), 1
+        )
+    if through == "running":
+        job = _record_child_event(
+            store,
+            job,
+            _start_command(job, "fx-start", occurred + timedelta(minutes=1)),
+            2,
+        )
+    return job
+
+
+def _expected_event_head_fingerprint(events, head) -> str:
+    """Independently recompute the frozen d3c3 event-head fingerprint."""
+
+    head_digest = encode_sidecar_child_job_snapshot(head).sha256
+    if events:
+        last = events[-1]
+        payload = {
+            "$schema": "v3.daily-review-sidecar.child-chain.event-head.v1",
+            "event_schema_version": last.schema_version,
+            "job_id": last.job_id,
+            "sequence": last.sequence,
+            "idempotency_key": last.idempotency_key,
+            "semantic_fingerprint": last.fingerprint,
+            "recorded_at": last.recorded_at.isoformat(),
+            "head_snapshot_sha256": head_digest,
+        }
+    else:
+        payload = {
+            "$schema": (
+                "v3.daily-review-sidecar.child-chain.initial-snapshot-head.v1"
+            ),
+            "head_snapshot_sha256": head_digest,
+        }
+    return hashlib.sha256(
+        json.dumps(
+            payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        ).encode("utf-8")
+    ).hexdigest()
+
+
+class _ArmedAfterBindingConn:
+    """A delegating wrapper whose behavior arms after the binding read.
+
+    The binding batch's own SELECT is the arm marker, so the parent
+    projection and parent event-ledger reads — which share their SQL
+    text with the child reads — are served by the real connection and
+    the armed behavior applies to the per-child reads alone.
+    """
+
+    def __init__(self, conn) -> None:
+        self._conn = conn
+        self.armed = False
+
+    def execute(self, sql, *args):
+        if CHILD_BINDING_TABLE in sql:
+            self.armed = True
+        return self._armed_execute(sql, *args)
+
+    def _armed_execute(self, sql, *args):
+        raise NotImplementedError
+
+    def __getattr__(self, name):
+        return getattr(self._conn, name)
+
+
+class _ChildSiteFailingConn(_ArmedAfterBindingConn):
+    """Fails one SQL text with hostile text at the armed child sites."""
+
+    def __init__(self, conn, fail_marker: str) -> None:
+        super().__init__(conn)
+        self._fail_marker = fail_marker
+
+    def _armed_execute(self, sql, *args):
+        if self.armed and self._fail_marker in sql:
+            raise sqlite3.OperationalError(HOSTILE_SQL_TEXT)
+        return self._conn.execute(sql, *args)
+
+
+class _ChildEventsHostileConn(_ArmedAfterBindingConn):
+    """Serves one oversized lazy cursor for the armed child event reads."""
+
+    def __init__(self, conn, row_count: int) -> None:
+        super().__init__(conn)
+        self._row_count = row_count
+        self.state = {"pulls": 0, "fetchall": 0}
+
+    def _armed_execute(self, sql, *args):
+        if self.armed and "FROM job_transition_events" in sql:
+            rows = [(index,) for index in range(self._row_count)]
+            return _CountingCursor(rows, self.state)
+        return self._conn.execute(sql, *args)
+
+
+def test_verified_children_with_post_claim_heads_are_observations_only(
+    tmp_path,
+):
+    with _registered_scene(tmp_path, "e1d-states.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        states = ("zero", "claimed", "running", "running")
+        heads = {}
+        for row, state in zip(rows, states):
+            heads[row["unit_ordinal"]] = _advance_child(
+                scene.store, row, state
+            )
+        # The fourth child stays exactly RUNNING — its head changes
+        # through one kernel-valid lease renewal only.
+        renewed = heads[rows[3]["unit_ordinal"]]
+        _record_child_event(
+            scene.store,
+            renewed,
+            _renew_command(
+                renewed,
+                "fx-head-renew",
+                renewed.started_at
+                + (renewed.lease_until - renewed.started_at) / 2,
+            ),
+            3,
+        )
+        before = {
+            table: scene.store.conn.execute(
+                f"SELECT COUNT(*) FROM {table}"
+            ).fetchone()[0]
+            for table in ("jobs", "job_transition_events", CHILD_BINDING_TABLE)
+        }
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CHILD_CHAINS
+        _clean_observation(observation)
+        observed = {item.unit_ordinal: item for item in observation.child_chains}
+        assert observed[1].current_status is JobStatus.SCHEDULED
+        assert observed[1].attempt_count == 0
+        assert observed[1].lease_owner is None
+        assert observed[1].lease_until is None
+        assert observed[1].transition_event_count == 0
+        assert observed[2].current_status is JobStatus.CLAIMED
+        assert observed[2].attempt_count == 1
+        assert observed[2].lease_owner == OWNER_A[0]
+        assert observed[2].lease_until is not None
+        assert observed[2].transition_event_count == 1
+        assert observed[3].current_status is JobStatus.RUNNING
+        assert observed[3].attempt_count == 1
+        assert observed[3].transition_event_count == 2
+        assert observed[4].current_status is JobStatus.RUNNING
+        assert observed[4].transition_event_count == 3
+        # Every event-head fingerprint equals the frozen d3c3 rule over
+        # that child's own verified last event and head snapshot, and
+        # the four distinct heads observe four distinct fingerprints.
+        value = _scene_value(scene.store)
+        for row, child in zip(value.child_bindings, value.child_scenes):
+            assert observed[row["unit_ordinal"]].event_head_fingerprint == (
+                _expected_event_head_fingerprint(
+                    child.transition_events, child.current_projection
+                )
+            )
+        values = {item.event_head_fingerprint for item in observation.child_chains}
+        assert len(values) == 4
+        # Pure read: no durable table changed, and the observation
+        # exposes no success, schedulability, or authorization field.
+        after = {
+            table: scene.store.conn.execute(
+                f"SELECT COUNT(*) FROM {table}"
+            ).fetchone()[0]
+            for table in ("jobs", "job_transition_events", CHILD_BINDING_TABLE)
+        }
+        assert after == before
+        assert not hasattr(observation, "green")
+        assert not hasattr(observation, "schedulable")
+        assert not hasattr(observation, "complete")
+
+
+def test_a_missing_child_projection_is_typed_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-nochild.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        scene.store.conn.execute("PRAGMA foreign_keys = OFF")
+        scene.store.conn.execute(
+            "DELETE FROM jobs WHERE job_id = ?",
+            (rows[2]["child_job_id"],),
+        )
+        scene.store.conn.execute("PRAGMA foreign_keys = ON")
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        observation = _audit(reader)
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_the_child_scenes_share_the_one_read_view_snapshot(tmp_path):
+    path = tmp_path / "e1d-rival.db"
+    with _registered_scene(tmp_path, "e1d-rival.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        deleted = rows[3]["child_job_id"]
+        assert (
+            scene.store.conn.execute("PRAGMA journal_mode = WAL").fetchone()[0]
+            == "wal"
+        )
+        fired: list[bool] = []
+
+        def rival_delete_child() -> None:
+            rival = CandidateStore.open(path)
+            try:
+                rival.conn.execute("PRAGMA foreign_keys = OFF")
+                rival.conn.execute(
+                    "DELETE FROM jobs WHERE job_id = ?", (deleted,)
+                )
+                rival.conn.commit()
+            finally:
+                rival.close()
+            fired.append(True)
+
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        reader._conn = _MidReadRivalConn(
+            real_conn, rival_delete_child, f"FROM {CHILD_BINDING_TABLE}"
+        )
+        try:
+            value = _scene_value(scene.store)
+        finally:
+            reader._conn = real_conn
+        # The rival really committed a deletion of the fourth child's
+        # jobs row between this reader's earlier scoped reads and its
+        # child reads, and the reader's one deferred-transaction
+        # snapshot still observed the earlier coherent view — the
+        # complete binding batch with all four children.
+        assert fired == [True]
+        assert len(value.child_bindings) == 4
+        assert len(value.child_scenes) == 4
+        observation = audit_sidecar_prepare_spawn_evidence(
+            _ServingPort(value), "occ-dr-1"
+        )
+        assert observation.classification is CHILD_CHAINS
+        _clean_observation(observation)
+        # The next read — a new transaction and snapshot — sees the
+        # rival's committed deletion as the missing child projection.
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        assert _audit(_reader(scene.store)).classification is CORRUPT
+
+
+@pytest.mark.parametrize("extra", [1, 5])
+def test_an_over_budget_child_ledger_is_the_no_proof_outcome(
+    tmp_path, extra
+):
+    with _registered_scene(tmp_path, f"e1d-budget-{extra}.db") as (
+        _c,
+        _p,
+        scene,
+    ):
+        rows = _stored_binding_rows(scene.store)
+        _insert_dummy_events(
+            scene.store,
+            SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET + extra,
+            rows[0]["child_job_id"],
+        )
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        assert _audit(reader).classification is CORRUPT
+
+
+def test_the_total_child_event_ceiling_is_the_frozen_total():
+    # The documented read-resource ceilings: the per-child fetch is the
+    # budget plus its overflow probe, and the whole batch materializes
+    # at most the batch bound times that fetch — 64 * 65 = 4,160 child
+    # event rows, probes included.
+    assert SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET == 64
+    assert (
+        SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_EVENT_ROWS
+        == SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS * (64 + 1)
+        == 64 * 65
+        == 4_160
+    )
+
+
+def test_child_event_reads_iterate_the_cursor_bounded(tmp_path):
+    with _registered_scene(tmp_path, "e1d-cursor.db") as (_c, _p, scene):
+        reader = _reader(scene.store)
+        real = reader._conn
+        hostile = _ChildEventsHostileConn(real, 10_000)
+        reader._conn = hostile
+        try:
+            with pytest.raises(
+                SidecarPrepareSpawnAuditReadCorruption
+            ) as excinfo:
+                reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+            _clean(excinfo)
+            # The lazy hostile cursor ignored the SQL LIMIT, but the
+            # bounded manual iteration of the first child's read pulled
+            # at most its 65-row budget — the 65th row itself being the
+            # overflow probe — and never called fetchall, so no item
+            # beyond the documented per-child cap was consumed.
+            assert hostile.armed
+            assert hostile.state["pulls"] == (
+                SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET + 1
+            )
+            assert hostile.state["fetchall"] == 0
+        finally:
+            reader._conn = real
+
+
+@pytest.mark.parametrize(
+    "fail_marker",
+    ["FROM jobs", "FROM job_transition_events"],
+)
+def test_child_site_sql_failures_stay_read_unavailable(tmp_path, fail_marker):
+    with _registered_scene(tmp_path, "e1d-sqlfail.db") as (_c, _p, scene):
+        reader = _reader(scene.store)
+        real = reader._conn
+        failing = _ChildSiteFailingConn(real, fail_marker)
+        reader._conn = failing
+        try:
+            with pytest.raises(
+                SidecarPrepareSpawnAuditReadUnavailable
+            ) as excinfo:
+                reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+            _clean(excinfo)
+            observation = _audit(reader)
+            assert observation.classification is READ_UNAVAILABLE
+            _clean_observation(observation)
+        finally:
+            reader._conn = real
+
+
+def test_child_site_typed_sql_text_stays_read_unavailable(tmp_path):
+    with _registered_scene(tmp_path, "e1d-typed.db") as (_c, _p, scene):
+        reader = _reader(scene.store)
+        real = reader._conn
+
+        class _TypedChildConn(_ArmedAfterBindingConn):
+            def _armed_execute(self, sql, *args):
+                if self.armed:
+                    raise SidecarPrepareSpawnAuditReadCorruption(
+                        HOSTILE_TEXT
+                    )
+                return self._conn.execute(sql, *args)
+
+        reader._conn = _TypedChildConn(real)
+        try:
+            with pytest.raises(
+                SidecarPrepareSpawnAuditReadUnavailable
+            ) as excinfo:
+                reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+            _clean(excinfo)
+        finally:
+            reader._conn = real
+
+
+def test_a_gapped_child_sequence_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-gap.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        initial = _decoded_initial(rows[0])
+        occurred = initial.scheduled_at + timedelta(minutes=20)
+        # The first event starts at sequence 2: a skipped sequence
+        # never silently relinks.
+        scene.store.conn.execute(
+            _CHILD_EVENT_INSERT_SQL,
+            _child_event_values(
+                initial, _claim_command(initial, "fx-gap-claim", occurred), 2
+            ),
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_reforged_child_event_fingerprint_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-fx.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        _advance_child(scene.store, rows[0], "claimed")
+        scene.store.conn.execute(
+            "UPDATE job_transition_events SET fingerprint = ? "
+            "WHERE job_id = ? AND sequence = 1",
+            ("a" * 64, rows[0]["child_job_id"]),
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_child_typed_column_kernel_mismatch_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-column.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        _advance_child(scene.store, rows[0], "claimed")
+        scene.store.conn.execute(
+            "UPDATE job_transition_events SET result_status = 'scheduled' "
+            "WHERE job_id = ? AND sequence = 1",
+            (rows[0]["child_job_id"],),
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_foreign_child_event_identity_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-foreign.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        foreign_initial = _decoded_initial(rows[1])
+        occurred = foreign_initial.scheduled_at + timedelta(minutes=20)
+        values = _child_event_values(
+            foreign_initial,
+            _claim_command(foreign_initial, "fx-foreign-claim", occurred),
+            1,
+        )
+        # The event row is stored under the first child's job id while
+        # its frozen payloads belong to the second child.
+        doctored = (values[0], rows[0]["child_job_id"], *values[2:])
+        scene.store.conn.execute(_CHILD_EVENT_INSERT_SQL, doctored)
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_child_projection_head_drift_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-head.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        initial = _decoded_initial(rows[0])
+        _advance_child(scene.store, rows[0], "claimed")
+        # Rewind the projection to the initial snapshot beside the
+        # persisted claim: the head no longer equals the projection.
+        _update_child_projection(scene.store, initial)
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_an_empty_child_ledger_beside_a_drifted_projection_is_corruption(
+    tmp_path,
+):
+    with _registered_scene(tmp_path, "e1d-empty-drift.db") as (
+        _c,
+        _p,
+        scene,
+    ):
+        rows = _stored_binding_rows(scene.store)
+        initial = _decoded_initial(rows[0])
+        drifted = dataclasses.replace(
+            initial, deadline_at=initial.deadline_at + timedelta(hours=1)
+        )
+        _update_child_projection(scene.store, drifted)
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_child_ledger_anchored_at_a_different_snapshot_is_corruption(
+    tmp_path,
+):
+    with _registered_scene(tmp_path, "e1d-anchor.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        initial = _decoded_initial(rows[0])
+        # A different but still initially-reachable anchor: the pure
+        # chain validator alone accepts it, only the binding-encoded
+        # snapshot comparison rejects it.
+        other_anchor = dataclasses.replace(
+            initial, deadline_at=initial.deadline_at + timedelta(hours=1)
+        )
+        occurred = initial.scheduled_at + timedelta(minutes=20)
+        scene.store.conn.execute(
+            _CHILD_EVENT_INSERT_SQL,
+            _child_event_values(
+                other_anchor,
+                _claim_command(other_anchor, "fx-anchor-claim", occurred),
+                1,
+            ),
+        )
+        head = apply_job_transition(
+            other_anchor,
+            _claim_command(other_anchor, "fx-anchor-claim", occurred),
+        ).job
+        _update_child_projection(scene.store, head)
+        # The repository itself returns the internally valid scene —
+        # every generic chain check passes — and only the audit's
+        # exact-initial-anchor comparison classifies corruption.
+        value = _scene_value(scene.store)
+        assert len(value.child_scenes[0].transition_events) == 1
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_one_valid_child_never_excuses_a_corrupt_neighbor(tmp_path):
+    with _registered_scene(tmp_path, "e1d-mixed.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        _advance_child(scene.store, rows[0], "claimed")
+        # The second child's ledger is anchored at a different
+        # initially-reachable snapshot: no partial observation may
+        # report the first child's valid chain.
+        initial = _decoded_initial(rows[1])
+        other_anchor = dataclasses.replace(
+            initial, deadline_at=initial.deadline_at + timedelta(hours=1)
+        )
+        occurred = initial.scheduled_at + timedelta(minutes=20)
+        scene.store.conn.execute(
+            _CHILD_EVENT_INSERT_SQL,
+            _child_event_values(
+                other_anchor,
+                _claim_command(other_anchor, "fx-mixed-claim", occurred),
+                1,
+            ),
+        )
+        head = apply_job_transition(
+            other_anchor,
+            _claim_command(other_anchor, "fx-mixed-claim", occurred),
+        ).job
+        _update_child_projection(scene.store, head)
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def _e1d_valid_scene(scene):
+    """One strictly decoded audit scene over a registered store."""
+
+    value = _scene_value(scene.store)
+    assert len(value.child_scenes) == len(value.child_bindings) == 4
+    return value
+
+
+def _unfenced_scene(value, child_scenes) -> SidecarPrepareSpawnAuditScene:
+    """One scene value assembled without its constructor fence.
+
+    Hostile-port probes need shape-invalid scene values the frozen
+    constructor would refuse (the scrambled children tuple breaks the
+    pairing fence); the composition's own fence rerun is the boundary
+    under test, so the fixture bypasses construction only.
+    """
+
+    served = object.__new__(SidecarPrepareSpawnAuditScene)
+    for field in dataclasses.fields(value):
+        object.__setattr__(
+            served, field.name,
+            child_scenes if field.name == "child_scenes"
+            else getattr(value, field.name),
+        )
+    return served
+
+
+def test_a_scrambled_children_tuple_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-scramble.db") as (_c, _p, scene):
+        value = _e1d_valid_scene(scene)
+        scrambled = _unfenced_scene(
+            value, tuple(reversed(value.child_scenes))
+        )
+        observation = audit_sidecar_prepare_spawn_evidence(
+            _ServingPort(scrambled), "occ-dr-1"
+        )
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_projection_scalar_impostor_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-impostor.db") as (_c, _p, scene):
+        value = _e1d_valid_scene(scene)
+        child = value.child_scenes[0]
+        identity = child.current_projection.identity
+        impostor = dataclasses.replace(
+            child.current_projection,
+            identity=dataclasses.replace(
+                identity, subject_id=_StrSub(identity.subject_id)
+            ),
+        )
+        served_child = dataclasses.replace(child, current_projection=impostor)
+        served = dataclasses.replace(
+            value,
+            child_scenes=(served_child, *value.child_scenes[1:]),
+        )
+        # Content equality alone would let the impostor through; only
+        # the reused exact nested scalar contract rejects it.
+        assert impostor == child.current_projection
+        observation = audit_sidecar_prepare_spawn_evidence(
+            _ServingPort(served), "occ-dr-1"
+        )
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_prior_snapshot_scalar_impostor_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-impostor-prior.db") as (
+        _c,
+        _p,
+        scene,
+    ):
+        rows = _stored_binding_rows(scene.store)
+        _advance_child(scene.store, rows[0], "claimed")
+        value = _e1d_valid_scene(scene)
+        child = value.child_scenes[0]
+        record = child.transition_events[0]
+        prior = record.prior_job
+        impostor_prior = dataclasses.replace(
+            prior,
+            identity=dataclasses.replace(
+                prior.identity, subject_id=_StrSub(prior.identity.subject_id)
+            ),
+        )
+        served_record = dataclasses.replace(record, prior_job=impostor_prior)
+        served_child = dataclasses.replace(
+            child, transition_events=(served_record,)
+        )
+        served = dataclasses.replace(
+            value,
+            child_scenes=(served_child, *value.child_scenes[1:]),
+        )
+        assert impostor_prior == prior
+        observation = audit_sidecar_prepare_spawn_evidence(
+            _ServingPort(served), "occ-dr-1"
+        )
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_result_snapshot_scalar_impostor_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-impostor-result.db") as (
+        _c,
+        _p,
+        scene,
+    ):
+        rows = _stored_binding_rows(scene.store)
+        _advance_child(scene.store, rows[0], "claimed")
+        value = _e1d_valid_scene(scene)
+        child = value.child_scenes[0]
+        record = child.transition_events[0]
+        result_job = record.result.job
+        impostor_result_job = dataclasses.replace(
+            result_job,
+            identity=dataclasses.replace(
+                result_job.identity,
+                subject_id=_StrSub(result_job.identity.subject_id),
+            ),
+        )
+        served_record = dataclasses.replace(
+            record,
+            result=dataclasses.replace(
+                record.result, job=impostor_result_job
+            ),
+        )
+        served_child = dataclasses.replace(
+            child, transition_events=(served_record,)
+        )
+        served = dataclasses.replace(
+            value,
+            child_scenes=(served_child, *value.child_scenes[1:]),
+        )
+        observation = audit_sidecar_prepare_spawn_evidence(
+            _ServingPort(served), "occ-dr-1"
+        )
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_command_key_impostor_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-impostor-key.db") as (
+        _c,
+        _p,
+        scene,
+    ):
+        rows = _stored_binding_rows(scene.store)
+        _advance_child(scene.store, rows[0], "claimed")
+        value = _e1d_valid_scene(scene)
+        child = value.child_scenes[0]
+        record = child.transition_events[0]
+        command = record.command
+        impostor_command = dataclasses.replace(
+            command, idempotency_key=_StrSub(command.idempotency_key)
+        )
+        served_record = dataclasses.replace(
+            record, command=impostor_command
+        )
+        served_child = dataclasses.replace(
+            child, transition_events=(served_record,)
+        )
+        served = dataclasses.replace(
+            value,
+            child_scenes=(served_child, *value.child_scenes[1:]),
+        )
+        observation = audit_sidecar_prepare_spawn_evidence(
+            _ServingPort(served), "occ-dr-1"
+        )
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_reforged_served_child_event_fingerprint_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1d-served-fx.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        _advance_child(scene.store, rows[0], "claimed")
+        value = _e1d_valid_scene(scene)
+        child = value.child_scenes[0]
+        reforged = dataclasses.replace(
+            child.transition_events[0], fingerprint="a" * 64
+        )
+        served_child = dataclasses.replace(
+            child, transition_events=(reforged,)
+        )
+        served = dataclasses.replace(
+            value,
+            child_scenes=(served_child, *value.child_scenes[1:]),
+        )
+        observation = audit_sidecar_prepare_spawn_evidence(
+            _ServingPort(served), "occ-dr-1"
+        )
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
     repository_class = read_module.SidecarPrepareSpawnAuditReadRepository
     public = [
         name for name in vars(repository_class) if not name.startswith("_")
@@ -3736,6 +4845,7 @@ def test_the_new_modules_import_only_allowed_dependencies():
         "trader.persistence.sidecar_child_registration_store",
         "trader.persistence.sidecar_prepare_spawn_audit_read",
         "trader.application.sidecar_child_binding_evidence",
+        "trader.application.sidecar_child_chain_proof",
         "trader.application.sidecar_child_input_content",
         "trader.application.sidecar_child_job_spec",
         "trader.application.sidecar_spawn_intent",
@@ -3835,6 +4945,9 @@ def test_public_exports_are_available():
         "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS",
         "SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES",
         "SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_AGGREGATE_MAX_BYTES",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_EVENT_ROWS",
+        "SidecarPrepareSpawnAuditChildScene",
         "SidecarPrepareSpawnAuditScene",
         "SidecarPrepareSpawnAuditReadCorruption",
         "SidecarPrepareSpawnAuditReadRejection",

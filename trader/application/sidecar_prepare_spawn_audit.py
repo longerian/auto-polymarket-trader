@@ -17,7 +17,10 @@ redundant columns, the complete spawn-attempt request batch, and — the
 e1b extension — the complete occurrence-scoped c4b2 provider
 authorization, c4b2 original-outcome, and c4b3a reconciliation
 observation batches, and — the V3-04V3e1c extension — the complete
-occurrence-scoped frozen-v14 child registration/binding batch — and
+occurrence-scoped frozen-v14 child registration/binding batch, and —
+the V3-04V3e1d extension — every referenced child's current ``jobs``
+projection and complete bounded ``job_transition_events`` ledger read
+in that same one transaction — and
 then classifies that one completed read view
 through the plan's closed vocabulary. It never composes separately
 committed public readers into an alleged single snapshot.
@@ -72,6 +75,23 @@ the complete unique batch that exactly equals that derivation is the
 verified-batch observation, and it proves registration/binding
 structure only. The unchanged d3b structural row validator that
 demands a genuine completion as its trust anchor is never used; the
+V3-04V3e1d extension then proves each verified binding's child
+current chain inside the same completed read view — never through the
+old d3c3/d3c4a public entry points and never over a caller-supplied
+completion: after the whole batch has been independently re-derived
+and compared, each carried child scene is correlated to exactly its
+verified binding row and proved through the unchanged d3c3 module-
+private pure contracts — the strict initial-snapshot decoder, the
+exact nested scalar/class fence with the canonical event fingerprint
+and transition-kernel replay, and the anchored chain/head checks —
+so only the complete batch whose every child has a structurally valid
+current projection and a chain anchored at the binding's exact
+initial ``SCHEDULED`` snapshot yields the one
+``CHILD_CURRENT_CHAINS_STRUCTURALLY_VALID_DOWNSTREAM_UNPROVEN``
+observation, and it proves exactly that one-snapshot structural fact:
+no child currentness after the commit, schedulability, claim/lease
+authority, Agent invocation, provider activity, output validity or
+acceptance, delivery, child success, or parent completion. The
 one writer-time ``registered_at`` field with no deterministic source
 is validated only as one identical canonical actual-UTC batch
 metadata spelling and never derives a child identity, source truth,
@@ -116,7 +136,11 @@ extra, duplicate, misordered, repeated-identity, wrong-source,
 cross-occurrence, cross-unit, stale-source, re-fingerprinted,
 forged-binding-id, initial-snapshot-mismatch, unknown-version,
 over-limit, inconsistent-timestamp, malformed, or otherwise divergent
-persisted child binding row beside a verified sequence-4 pair — is
+persisted child binding row beside a verified sequence-4 pair — and,
+the e1d extension, any missing child projection, cross-wired or
+scrambled child scene, unanchored, gapped, re-fingerprinted,
+kernel-false, noncanonical, head-drifted, or over-limit child
+current chain beside a present binding row — is
 the one
 ``CORRUPT_OR_UNSUPPORTED`` fail-visible
 observation. Neither is ever downgraded to absence, and a value is
@@ -177,10 +201,18 @@ public pure d3b canonical payload encoders with their module-private
 payload builders, the c4d1 specification identity derivations with
 the strict spec constructor, the d4b1 canonical child-input reference
 prefix, the strict actual-UTC codec helpers of the persistence
-serialization contract, and the deterministic binding-id derivation of
+serialization contract, the deterministic binding-id derivation of
 the private registration writer seam (their module-private
 single-sourced payload/id builders imported exactly as the d3 family
-imports its module-private pure checks). The frozen d4c1 policy
+imports its module-private pure checks), and — the e1d extension —
+the existing d3c3 pure child-chain contracts: the module-private
+strict initial-snapshot decoder, the exact nested scalar/class fence
+with its canonical event fingerprint and transition-kernel replay,
+the frozen event-head fingerprint derivation, and the plain
+per-child observation value, imported unchanged exactly as the d3
+family imports its module-private pure checks so no second decoder,
+transition kernel, canonicalization profile, or snapshot codec ever
+exists here. The frozen d4c1 policy
 matrix and its twelve-hour UTC boundary rule are restated here — never
 imported — because the d4c1 ADR forbids importing the
 ``trader.application`` package from ever loading the policy module.
@@ -212,6 +244,12 @@ from trader.application.sidecar_child_binding_evidence import (
     encode_sidecar_child_binding_envelope,
     encode_sidecar_child_input_payload,
     encode_sidecar_child_job_snapshot,
+)
+from trader.application.sidecar_child_chain_proof import (
+    SidecarChildChainObservation,
+    _bound_initial_snapshot,
+    _child_scene_self_consistent,
+    _derive_sidecar_child_event_head_fingerprint,
 )
 from trader.application.sidecar_child_input_content import (
     SIDECAR_CHILD_INPUT_REF_PREFIX,
@@ -343,12 +381,18 @@ _SCENE_INTEGRITY_TEXT = (
     "occurrence fails its frozen scene contract, parent projection, "
     "transition-chain, checkpoint-chain, immutable parent fingerprint, "
     "manifest binding, spawn-evidence manifest linkage, "
-    "spawn-unit manifest membership revalidation, or child registration "
+    "spawn-unit manifest membership revalidation, child registration "
     "binding batch derivation — the independently re-derived child-job "
     "specifications, policy envelope and initial scheduled snapshots, "
     "whole-batch source payload, deterministic binding identities, or "
     "one identical canonical registration timestamp disagreeing with "
-    "the persisted complete binding batch; internally "
+    "the persisted complete binding batch — or child current-chain "
+    "correlation — a child scene not paired to exactly its verified "
+    "binding row, a binding snapshot that does not strictly decode as "
+    "the exact initial scheduled DomainJob, an unanchored, gapped, "
+    "re-fingerprinted, kernel-false, noncanonical, impostor-bearing, "
+    "or head-drifted child event chain, or an empty child ledger "
+    "beside a drifted current projection; internally "
     "inconsistent scene data never becomes an audit observation"
 )
 
@@ -388,6 +432,22 @@ class SidecarPrepareSpawnAuditClassification(StrEnum):
     registration/binding structure only). Either way all downstream
     work — child currency, claim, start, execution, accepted outputs,
     delivery, run completeness, parent completion — stays unproven.
+    From V3-04V3e1d the verified-batch view is emitted only through
+    its own child current-chain refinement
+    ``CHILD_CURRENT_CHAINS_STRUCTURALLY_VALID_DOWNSTREAM_UNPROVEN``:
+    beyond the exactly re-derived and compared complete batch, every
+    referenced child's current projection and complete bounded event
+    ledger — read in the same one SQLite snapshot — proved
+    structurally valid and anchored at its binding's exact initial
+    ``SCHEDULED`` snapshot through the unchanged d3c3 pure contracts.
+    That observation carries only bounded per-child observations of
+    that one read view (current status, attempt count, lease pair,
+    transition-event count, and the frozen d3c3 event-head
+    fingerprint) and states exactly one structural fact: no child
+    currentness after the commit, schedulability, claim/lease
+    authority, Agent invocation, provider activity, output validity
+    or acceptance, delivery, child success, or parent completion is
+    proven, and no field of it is ever success, complete, or GREEN.
     """
 
     MISSING_PLAN = auto()
@@ -399,6 +459,9 @@ class SidecarPrepareSpawnAuditClassification(StrEnum):
         auto()
     )
     SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_VERIFIED_DOWNSTREAM_UNPROVEN = (  # noqa: E501
+        auto()
+    )
+    CHILD_CURRENT_CHAINS_STRUCTURALLY_VALID_DOWNSTREAM_UNPROVEN = (
         auto()
     )
     ZERO_EXPECTED_TASKS = auto()
@@ -423,6 +486,19 @@ _CHILD_BATCH_VERIFIED_CLASSIFICATION = (
     .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_VERIFIED_DOWNSTREAM_UNPROVEN
 )
 
+#: The e1d child current-chain refinement of the verified-batch view:
+#: the complete batch has been exactly re-derived and compared, and
+#: every referenced child's current projection and complete bounded
+#: event ledger of the same one read view proved structurally valid
+#: and anchored at its binding's exact initial ``SCHEDULED``
+#: snapshot. The one positive classification the e1d audit emits; it
+#: carries only bounded per-child observations of that one completed
+#: snapshot and no success, complete, or GREEN field.
+_CHILD_CHAINS_VALID_CLASSIFICATION = (
+    SidecarPrepareSpawnAuditClassification
+    .CHILD_CURRENT_CHAINS_STRUCTURALLY_VALID_DOWNSTREAM_UNPROVEN
+)
+
 
 @dataclass(frozen=True, slots=True, repr=False)
 class SidecarPrepareSpawnAuditObservation:
@@ -430,9 +506,14 @@ class SidecarPrepareSpawnAuditObservation:
 
     Carries the audited occurrence id, the one closed classification,
     the manifest-derived expected task count and ordered task ids —
-    only when the manifest is strictly present and valid — and the
+    only when the manifest is strictly present and valid — the
     bounded checkpoint-head, spawn-unit, and parent observations of
-    the same read view. The container is immutable with a fixed
+    the same read view, and — only for the e1d child current-chain
+    classification — one bounded per-child observation per verified
+    binding ordinal, reusing the existing d3c3 plain observation
+    value unchanged (current status, attempt count, lease pair,
+    transition-event count, and the frozen event-head fingerprint of
+    that one read view). The container is immutable with a fixed
     redacted repr. It is **UNTRUSTED read-view evidence only**: never
     a completion gate, a GREEN or success claim, an authorization to
     continue work, a writer or capability, and never a durable
@@ -451,6 +532,7 @@ class SidecarPrepareSpawnAuditObservation:
     parent_attempt_count: int | None
     parent_lease_owner: str | None
     parent_lease_until: datetime | None
+    child_chains: tuple[SidecarChildChainObservation, ...] | None = None
 
     _REPR_TEXT = "<sidecar prepare/spawn evidence audit observation>"
 
@@ -479,6 +561,7 @@ class SidecarPrepareSpawnAuditObservation:
                 self.parent_attempt_count,
                 self.parent_lease_owner,
                 self.parent_lease_until,
+                self.child_chains,
             ):
                 if value is not None:
                     raise ValueError("malformed audit observation")
@@ -545,6 +628,26 @@ class SidecarPrepareSpawnAuditObservation:
             or type(self.parent_lease_until.tzinfo) is not timezone
             or self.parent_lease_until.utcoffset() != timedelta(0)
         ):
+            raise ValueError("malformed audit observation")
+        if self.classification is _CHILD_CHAINS_VALID_CLASSIFICATION:
+            # The one e1d positive classification carries exactly one
+            # bounded per-child observation per verified binding
+            # ordinal — the plain d3c3 observation value, in canonical
+            # ordinal order, one per expected task — and nothing else
+            # may carry child observations.
+            if (
+                type(self.child_chains) is not tuple
+                or not self.child_chains
+                or self.expected_task_count != len(self.child_chains)
+            ):
+                raise ValueError("malformed audit observation")
+            for index, observation in enumerate(self.child_chains, start=1):
+                if (
+                    type(observation) is not SidecarChildChainObservation
+                    or observation.unit_ordinal != index
+                ):
+                    raise ValueError("malformed audit observation")
+        elif self.child_chains is not None:
             raise ValueError("malformed audit observation")
 
     def __repr__(self) -> str:
@@ -1267,7 +1370,11 @@ def _audit_child_binding_batch(
     corruption — never absence, never a prefix, never a positive
     classification. The one identical registration timestamp is
     validated as bounded canonical batch metadata only and derives no
-    child identity, source truth, or positive evidence.
+    child identity, source truth, or positive evidence. Only after the
+    whole batch has verified does the e1d extension prove each child's
+    current chain over the same read view's carried child scenes; the
+    one positive classification it can emit is the e1d child
+    current-chain observation, never the bare verified-batch member.
     """
 
     if not scene.child_bindings:
@@ -1297,11 +1404,114 @@ def _audit_child_binding_batch(
         for column, value in expected_row.items():
             if row[column] != value:
                 _corrupt()
+    # The whole verified batch is validated before any child-chain
+    # positive classification: only the batch that exactly equals the
+    # independent derivation reaches the e1d per-child current-chain
+    # proof, and the one positive classification it can yield states
+    # exactly the one-snapshot structural fact.
     return _observe(
         scene,
-        _CHILD_BATCH_VERIFIED_CLASSIFICATION,
+        _CHILD_CHAINS_VALID_CLASSIFICATION,
         expected_task_ids=expected_task_ids,
+        child_chains=_audit_child_current_chains(scene),
     )
+
+
+# -- the e1d child current-chain proof ---------------------------------------
+
+
+def _audit_child_current_chains(
+    scene: SidecarPrepareSpawnAuditScene,
+) -> tuple[SidecarChildChainObservation, ...]:
+    """Prove every verified binding's child current chain, then observe.
+
+    Runs only after the complete binding batch has been independently
+    re-derived and compared column by column, over the same one
+    completed read view's carried child scenes — never a completion
+    object as trust and never the old d3c3/d3c4a public entry points.
+    Each child scene is first correlated to exactly its verified
+    binding row; the unchanged d3c3 module-private pure contracts then
+    re-prove, over the scene's own values, the exact nested
+    scalar/class shape of every record, command, result, and embedded
+    snapshot, each event's canonical semantic fingerprint and
+    transition-kernel replay, the anchor at the binding's exact
+    initial ``SCHEDULED`` ``DomainJob`` snapshot decoded through the
+    d3b module-private strict snapshot decoder, the exact 1..n
+    sequences with gapless snapshot continuity and head-equals-
+    projection agreement, and — a valid empty ledger only beside a
+    projection equal to that exact initial snapshot. Any correlation
+    or comparison failure is present corruption, never a partial
+    observation. The returned per-child observations are bounded
+    structural observations of that one read view only, with the
+    event-head fingerprint taken from the already frozen d3c3
+    calculation unchanged.
+    """
+
+    rows = scene.child_bindings
+    children = scene.child_scenes
+    if len(children) != len(rows):
+        _corrupt()
+    observations: list[SidecarChildChainObservation] = []
+    for binding_row, child in zip(rows, children):
+        # The per-child binding correlation: the child scene this
+        # audit proves must be exactly the child its verified binding
+        # row references, never a scrambled or cross-wired neighbor —
+        # the frozen scene contract already paired them positionally,
+        # and the comparison is restated here over the verified row.
+        if child.child_job_id != binding_row["child_job_id"]:
+            _corrupt()
+        _child_scene_self_consistent(child)
+        initial = _bound_initial_snapshot(binding_row)
+        if initial is None:
+            _corrupt()
+        if initial.identity.job_id != child.child_job_id:
+            _corrupt()
+        events = child.transition_events
+        projection = child.current_projection
+        if not events:
+            # A valid empty event ledger requires the current
+            # projection to be exactly the bound initial SCHEDULED
+            # snapshot; any drift is corruption, never a partial
+            # observation.
+            if projection != initial:
+                _corrupt()
+        else:
+            # The ledger must be anchored at the exact initial
+            # SCHEDULED DomainJob snapshot encoded in the verified
+            # binding — strictly stronger than the generic
+            # initially-reachable anchor — and the unchanged pure
+            # chain validator re-proves the exact 1..n sequences, the
+            # gapless snapshot continuity, and the head-equals-
+            # projection agreement.
+            if events[0].prior_job != initial:
+                _corrupt()
+            try:
+                validate_transition_chain(
+                    child.child_job_id, events, projection
+                )
+            except Exception:
+                _corrupt()
+        observations.append(
+            SidecarChildChainObservation(
+                unit_ordinal=binding_row["unit_ordinal"],
+                current_status=projection.status,
+                attempt_count=projection.attempt_count,
+                lease_owner=projection.lease_owner,
+                lease_until=projection.lease_until,
+                transition_event_count=len(events),
+                # The frozen d3c3 event-head calculation, unchanged and
+                # derived only here, strictly after the strict chain
+                # validation above has re-proven the complete anchored
+                # ledger and the head-equals-projection agreement over
+                # this child's own verified values.
+                event_head_fingerprint=(
+                    _derive_sidecar_child_event_head_fingerprint(
+                        events, projection
+                    )
+                ),
+            )
+        )
+    return tuple(observations)
 
 
 def _expected_child_binding_batch(
@@ -1643,6 +1853,7 @@ def _observe(
     classification: SidecarPrepareSpawnAuditClassification,
     *,
     expected_task_ids: tuple[str, ...] | None,
+    child_chains: tuple[SidecarChildChainObservation, ...] | None = None,
 ) -> SidecarPrepareSpawnAuditObservation:
     """Assemble the one immutable redacted observation."""
 
@@ -1659,6 +1870,7 @@ def _observe(
         parent_attempt_count=scene.parent_job.attempt_count,
         parent_lease_owner=scene.parent_job.lease_owner,
         parent_lease_until=scene.parent_job.lease_until,
+        child_chains=child_chains,
     )
 
 
@@ -1679,6 +1891,7 @@ def _fail_visible(
         parent_attempt_count=None,
         parent_lease_owner=None,
         parent_lease_until=None,
+        child_chains=None,
     )
 
 
