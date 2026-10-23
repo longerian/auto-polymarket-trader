@@ -139,7 +139,13 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES``,
   ``SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS``, and
   ``SIDECAR_PREPARE_SPAWN_AUDIT_SPAWN_UNIT_AGGREGATE_MAX_BYTES`` read
-  ceilings, and its own typed rejection/corruption/read-unavailable
+  ceilings — extended by the V3-04V3e1b terminal-inventory audit of
+  the same seam with the complete occurrence-scoped c4b2 provider
+  authorization/outcome and c4b3a observation batches and their frozen
+  ``SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS`` /
+  ``_MAX_PROVIDER_OUTCOMES`` / ``_MAX_PROVIDER_RECONCILIATIONS`` and
+  matching aggregate read ceilings — and its own typed
+  rejection/corruption/read-unavailable
   error trio — from the read-only prepare/spawn audit scene repository
   module, as is the
   V3-04V3d4b1 read-only child-input content filesystem seam — the
@@ -286,7 +292,13 @@ from trader.persistence.sidecar_parent_sequence4_read import (
 from trader.persistence.sidecar_prepare_spawn_audit_read import (
     SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET,
     SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES,
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS,
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_OUTCOMES,
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS,
+    SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_ATTEMPT_AGGREGATE_MAX_BYTES,
+    SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_OUTCOME_AGGREGATE_MAX_BYTES,
+    SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_RECONCILIATION_AGGREGATE_MAX_BYTES,
     SIDECAR_PREPARE_SPAWN_AUDIT_SPAWN_UNIT_AGGREGATE_MAX_BYTES,
     SidecarPrepareSpawnAuditScene,
 )
@@ -437,7 +449,13 @@ __all__ = [
     "SidecarParentSequence4ReadUnavailable",
     "SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET",
     "SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_OUTCOMES",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS",
     "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_ATTEMPT_AGGREGATE_MAX_BYTES",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_OUTCOME_AGGREGATE_MAX_BYTES",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_RECONCILIATION_AGGREGATE_MAX_BYTES",
     "SIDECAR_PREPARE_SPAWN_AUDIT_SPAWN_UNIT_AGGREGATE_MAX_BYTES",
     "SidecarPrepareSpawnAuditReadCorruption",
     "SidecarPrepareSpawnAuditReadRejection",

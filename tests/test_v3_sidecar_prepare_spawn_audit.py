@@ -1,8 +1,10 @@
-"""V3-04V3e1a occurrence-scoped PREPARE/SPAWN evidence audit tests.
+"""V3-04V3e1b occurrence-scoped PREPARE/SPAWN evidence audit tests.
 
-Exercises the frozen contract of
+Exercises the frozen contracts of
 ``docs/architecture/2026-10-23-v3-04v3e1a-occurrence-scoped-prepare-
-spawn-audit-plan.md`` over both new surfaces — the read-only durable
+spawn-audit-plan.md`` and its V3-04V3e1b extension
+``docs/architecture/2026-10-23-v3-04v3e1b-terminal-inventory-
+fingerprint-audit-plan.md`` over both surfaces — the read-only durable
 prepare/spawn audit scene repository seam
 (:mod:`trader.persistence.sidecar_prepare_spawn_audit_read`) and the
 read-only application audit composition
@@ -25,22 +27,32 @@ zero observed spawn units — is ``EXPECTED_SPAWN_MISSING``; an exact
 valid SPAWN COMPLETED boundary — the frozen c3c/c4a/c4c2 mint tuples
 with the c4a spawn descriptor independently re-derived from the read
 view's own manifest through the existing pure c4a derivation
-contracts — is
-``SPAWN_COMPLETION_BOUND_TO_MANIFEST_BUT_INVENTORY_AND_DOWNSTREAM_UNPROVEN``
-(the Codex exact-diff review revision: deliberately weaker than a
-presence claim, because the c4c1 terminal-inventory pair stays
-carried opaque) and never GREEN, complete, successful, or permission
-to continue; a strictly valid empty work-items plan is
+contracts, **and** — the e1b extension — with its c4c1
+terminal-inventory pair independently rebuilt from the same read
+view's own persisted c4b1/c4b2/c4b3a provider rows through the
+unchanged c4b3b terminal derivation and the c4c1 canonical
+payload/id builders — is
+``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN`` and
+never GREEN, complete, successful, or permission to continue; a
+strictly valid empty work-items plan is
 ``ZERO_EXPECTED_TASKS``, an observation and never a success;
 SQL/transaction uncertainty is ``READ_UNAVAILABLE``;
 and every present corruption — a corrupt or duplicated manifest row, a
 checkpoint prefix shorter than the sequence-1 boundary, a chain that
 advanced past the manifest-acceptance boundary without its manifest
 row, SPAWN checkpoint evidence linked to another manifest, a
-re-fingerprinted forged sequence-3/sequence-4 evidence tuple, a spawn
+re-fingerprinted forged sequence-3/sequence-4 evidence tuple or
+inventory pair, a spawn
 descriptor over a missing task, an extra
-or duplicate spawn unit, malformed or cross-wired rows, and over-budget
-histories — is ``CORRUPT_OR_UNSUPPORTED``, never downgraded to
+or duplicate spawn unit, malformed or cross-wired rows, over-budget
+histories, and — the e1b extension — any missing, extra, duplicate,
+orphan, wrong-linked, reordered, repeated, unresolved-UNKNOWN,
+re-fingerprinted, aliased, or over-limit provider fact — a payload
+inside the per-row character count but beyond its UTF-8 byte budget
+included, rejected by the byte-measuring scalar preflight before any
+payload byte is materialized — whose rebuilt
+inventory pair cannot equal the sequence-4-carried pair — is
+``CORRUPT_OR_UNSUPPORTED``, never downgraded to
 absence. Expected work comes only from the strictly persisted c3c1
 manifest; no caller expected count, LLM, provider, or c4c2 completion
 is ever an anchor, and the missing-SPAWN case is observed without
@@ -48,8 +60,8 @@ requiring a genuine completion to detect its absence. No id, handle,
 ref, digest, payload, SQL, or hostile exception text ever escapes
 into an error, repr, or chained context; multi-row reads iterate the
 cursor bounded and never call ``fetchall``. Closed guards prove the two
-new modules import only their allowed dependencies, no production
-module imports either new module, the repository's public surface is
+modules import only their allowed dependencies, no production
+module imports either module, the repository's public surface is
 exactly one read method, the store factory and private capability
 fail closed, and no writer, registration, replay, alert, or authority
 surface is added. No provider, network, process, credential, V2, or
@@ -76,6 +88,9 @@ from trader.application import (
     SidecarPrepareSpawnAuditObservation,
     audit_sidecar_prepare_spawn_evidence,
 )
+from trader.application.sidecar_spawn_terminal_inventory import (
+    SidecarSpawnTerminalInventoryClassification,
+)
 from trader.jobs import (
     SIDECAR_CHECKPOINT_SEQUENCE,
     DailyReviewSidecarPrepareManifest,
@@ -89,6 +104,7 @@ from trader.jobs import (
 from trader.persistence import (
     SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET,
     SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES,
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS,
     CandidateStore,
     SidecarPrepareSpawnAuditReadCorruption,
@@ -104,6 +120,20 @@ from trader.persistence.sidecar_checkpoint import (
 from trader.persistence.sidecar_prepare_manifest import (
     sidecar_prepare_manifest_row,
 )
+from trader.persistence.sidecar_spawn_provider_outcome import (
+    SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES,
+    SIDECAR_SPAWN_PROVIDER_REJECTED_STATE,
+    SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE,
+    SidecarSpawnUnknownReason,
+    build_sidecar_spawn_provider_outcome,
+    sidecar_spawn_provider_outcome_row,
+)
+from trader.persistence.sidecar_spawn_provider_reconciliation import (
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_PAYLOAD_MAX_BYTES,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REJECTED_STATE,
+    build_sidecar_spawn_provider_reconciliation_observation,
+    sidecar_spawn_provider_reconciliation_row,
+)
 
 # The focused c4c2 suite is the single source of the genuine committed
 # SPAWN scene harness (which itself loads the c4c1/c4b3b/c4b2/c4b1
@@ -116,11 +146,17 @@ _SPEC = importlib.util.spec_from_file_location(
 c4c2 = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(c4c2)
 c4b1 = c4c2.c4b1
+c4b2 = c4c2.c4b2
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CHECKPOINT_TABLE = "daily_review_sidecar_checkpoints"
 MANIFEST_TABLE = "daily_review_sidecar_prepare_manifests"
 SPAWN_ATTEMPT_TABLE = "daily_review_sidecar_spawn_attempt_requests"
+PROVIDER_ATTEMPT_TABLE = "daily_review_sidecar_spawn_provider_attempts"
+PROVIDER_OUTCOME_TABLE = "daily_review_sidecar_spawn_provider_outcomes"
+PROVIDER_RECONCILIATION_TABLE = (
+    "daily_review_sidecar_spawn_provider_reconciliations"
+)
 HOSTILE_TEXT = "HOSTILE-sentinel-VALUE-qqq"
 HOSTILE_SQL_TEXT = "HOSTILE-sqlite-SENTINEL-text"
 SCENE_REPR = "<durable prepare/spawn audit read scene>"
@@ -134,7 +170,7 @@ MISSING_PLAN = SidecarPrepareSpawnAuditClassification.MISSING_PLAN
 SPAWN_MISSING = SidecarPrepareSpawnAuditClassification.EXPECTED_SPAWN_MISSING
 SPAWN_PRESENT = (
     SidecarPrepareSpawnAuditClassification
-    .SPAWN_COMPLETION_BOUND_TO_MANIFEST_BUT_INVENTORY_AND_DOWNSTREAM_UNPROVEN
+    .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN
 )
 ZERO_TASKS = SidecarPrepareSpawnAuditClassification.ZERO_EXPECTED_TASKS
 READ_UNAVAILABLE = (
@@ -707,6 +743,28 @@ class _HostileCursorConn:
         return getattr(self._conn, name)
 
 
+class _RecordingConn:
+    """Delegating connection wrapper recording every executed SQL text.
+
+    Every statement still runs against the real isolated V3 store; the
+    recording makes the query ORDER of one read observable from the
+    outside, so a test can prove a rejection happened inside a bounded
+    scalar preflight and a later full-row payload SELECT was never
+    issued.
+    """
+
+    def __init__(self, conn) -> None:
+        self._conn = conn
+        self.statements: list[str] = []
+
+    def execute(self, sql, *args):
+        self.statements.append(sql)
+        return self._conn.execute(sql, *args)
+
+    def __getattr__(self, name):
+        return getattr(self._conn, name)
+
+
 def _forge_checkpoint(
     store: CandidateStore, sequence: int, *, evidence=None, predecessor=None
 ) -> tuple[str, str]:
@@ -803,9 +861,10 @@ def _forged_sub_manifest_descriptor_pair(value, manifest):
         manifest_fingerprint=manifest.manifest_fingerprint,
         work_plan=manifest.work_plan,
     )
-    return composition_module._rederived_descriptor_pair(
+    descriptor = composition_module._rederived_descriptor(
         value, proxy, value.checkpoints[1], _proof_pair(value)
     )
+    return (descriptor.descriptor_id, descriptor.descriptor_fingerprint)
 
 
 def _proof_pair(value) -> tuple[str, str]:
@@ -1032,7 +1091,7 @@ def test_partial_observed_spawn_units_stay_missing_evidence(tmp_path):
 # -- matrix 4: the exact valid SPAWN COMPLETED boundary -----------------------
 
 
-def test_an_exact_valid_spawn_completed_boundary_is_bound_but_unproven(
+def test_an_exact_valid_spawn_completed_boundary_verifies_the_inventory_pair(
     tmp_path,
 ):
     with c4b1._attempt_scene(tmp_path, "present.db", chain=3) as scene:
@@ -1198,19 +1257,19 @@ def test_a_missing_task_spawn_descriptor_is_corruption(tmp_path):
         _clean_observation(observation)
 
 
-def test_the_carried_inventory_pair_stays_the_documented_gap(tmp_path):
+def test_a_forged_sequence4_inventory_pair_is_corruption(tmp_path):
     with c4b1._attempt_scene(tmp_path, "forge-inventory.db", chain=3) as scene:
         _committed(scene)
         reader = _reader(scene.store)
         value = reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
         record = value.checkpoints[3]
-        # The bounded gap pinned honestly: the c4c1 terminal-inventory
-        # pair of the sequence-4 evidence is carried opaque — its
-        # provider-outcome tables are outside this slice's frozen read
-        # view — so even a re-fingerprinted forged inventory pair
-        # cannot be distinguished here. The classification says exactly
-        # that: bound to the manifest, inventory and downstream
-        # unproven, never a presence claim.
+        # The e1b tightening: the c4c1 terminal-inventory pair of the
+        # sequence-4 evidence is no longer carried opaque — it is
+        # independently rebuilt from this same read view's persisted
+        # provider rows, so a re-fingerprinted forged pair (the row
+        # stays decodable and chain-valid) now fails the rebuilt-pair
+        # comparison and is present corruption, never the positive
+        # observation e1a had to settle for.
         forged = (
             SidecarEvidenceRef(
                 ref="drssti_" + "9" * 64, sha256="8" * 64
@@ -1220,7 +1279,7 @@ def test_the_carried_inventory_pair_stays_the_documented_gap(tmp_path):
         )
         _forge_checkpoint(scene.store, 4, evidence=forged)
         observation = _audit(reader)
-        assert observation.classification is SPAWN_PRESENT
+        assert observation.classification is CORRUPT
         _clean_observation(observation)
 
 
@@ -1433,12 +1492,15 @@ def test_one_read_view_survives_a_mid_read_rival_commit(tmp_path):
                 head = records[-1]
                 intent = records[2]
                 # The rival's completion row carries the exact frozen
-                # c4c2 three-entry mint-tuple shape — an opaque carried
-                # inventory pair, the SPAWN intent's own descriptor
+                # c4c2 three-entry mint-tuple shape — a carried
+                # inventory pair over no persisted provider rows, the
+                # SPAWN intent's own descriptor
                 # pair, and the intent record pair — so the later read
                 # classifies the advanced state through the audit's
-                # exact phase-evidence validation, with the inventory
-                # pair exercising the documented carried-opaque gap.
+                # exact phase-evidence validation plus the e1b
+                # rebuilt-pair comparison, which the rival's
+                # provider-less forged inventory pair can never
+                # satisfy.
                 descriptor_pair = intent.evidence[4]
                 rival.sidecar_repository().append_checkpoint(
                     SidecarCheckpointCommand(
@@ -1487,10 +1549,12 @@ def test_one_read_view_survives_a_mid_read_rival_commit(tmp_path):
         assert observation.checkpoint_head_sequence == 3
         assert observation.expected_task_count == 4
         # The next read — a new transaction and snapshot — sees the
-        # rival's committed truth as the advanced observation.
+        # rival's committed truth as an advanced-but-forged boundary:
+        # no provider rows exist to rebuild any inventory pair from,
+        # so the e1b rebuilt-pair comparison classifies corruption.
         after = _audit(_reader(scene.store))
-        assert after.classification is SPAWN_PRESENT
-        assert after.checkpoint_head_sequence == 4
+        assert after.classification is CORRUPT
+        _clean_observation(after)
 
 
 @pytest.mark.parametrize(
@@ -1848,7 +1912,882 @@ def test_observation_shape_fences_reject_hostile_values():
     )
 
 
-# -- matrix 8: closed source, import, and scope surface -----------------------
+# -- matrix 7.5: the e1b independent terminal-inventory rebuild ---------------
+
+
+def _scene_value(store):
+    """One strictly decoded audit scene over a store."""
+
+    return _reader(store).read_durable_prepare_spawn_audit_scene("occ-dr-1")
+
+
+def _rebuild(value):
+    """The e1b rebuild over one decoded scene, descriptor included.
+
+    Reuses the composition's own module-private derivation over the
+    scene's own values only — the descriptor re-derived from the
+    scene's manifest, sequence-2 record, and carried c3b proof pair,
+    then the complete inventory rebuild over the scene's provider
+    batches. No genuine c4a/c4b3b/c4c1 object and no carried pair ever
+    participates.
+    """
+
+    completion = value.checkpoints[1]
+    descriptor = composition_module._rederived_descriptor(
+        value,
+        value.manifest.manifest,
+        completion,
+        (completion.evidence[0].ref, completion.evidence[0].sha256),
+    )
+    return composition_module._rebuild_terminal_inventory(
+        value, completion, value.checkpoints[2], descriptor
+    )
+
+
+def test_independent_rebuild_matches_the_genuine_original_truth_pair(tmp_path):
+    # The feasibility characterization over the real genuine chain: the
+    # persisted columns read are the occurrence-scoped
+    # daily_review_sidecar_spawn_provider_attempts/outcomes rows decoded
+    # through the unchanged c4b2 codecs (decode_sidecar_spawn_provider_
+    # attempt_row / decode_sidecar_spawn_provider_outcome_row via the
+    # seam, with every redundant column recomputed and compared), and
+    # the rebuild maps all four descriptor units to their c4b1 request,
+    # c4b2 authorization/outcome pair, and terminal-original accepted
+    # truth, then recomputes classification, canonical fingerprint
+    # bytes, fingerprint, and id through the unchanged c4b3b/c4c1
+    # builders. The expected value is the genuine c4c1 inventory minted
+    # by the real verifier — never a copied pair the implementation
+    # could have echoed.
+    with c4b1._attempt_scene(tmp_path, "feasible.db", chain=3) as scene:
+        inventory = c4c2._accepted_inventory(scene)
+        result = c4c2._complete_spawn(
+            c4c2._Port(scene.repository), c4c2._request(inventory)
+        )
+        assert result.disposition is c4c2.COMMITTED
+        value = _scene_value(scene.store)
+        assert len(value.provider_attempts) == 4
+        assert len(value.provider_outcomes) == 4
+        assert value.provider_reconciliations == ()
+        classification, inventory_id, fingerprint, payload_bytes = _rebuild(
+            value
+        )
+        assert classification is (
+            SidecarSpawnTerminalInventoryClassification.ALL_ACCEPTED
+        )
+        assert (inventory_id, fingerprint) == (
+            inventory.inventory_id,
+            inventory.inventory_fingerprint,
+        )
+        assert hashlib.sha256(payload_bytes).hexdigest() == fingerprint
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is SPAWN_PRESENT
+        _clean_observation(observation)
+
+
+def test_independent_rebuild_matches_the_genuine_reconciled_pair(tmp_path):
+    # The same characterization over terminal-reconciled truth: every
+    # unit's original UNKNOWN outcome is closed by one accepted c4b3a
+    # observation, so the rebuild exercises the observation rows
+    # (decoded through decode_sidecar_spawn_provider_reconciliation_row
+    # with the public pair-binding predicates), the c4b3b canonical
+    # history validation, and the terminal-reconciled proof identity —
+    # and still equals the genuine verifier-minted pair.
+    with c4b1._attempt_scene(tmp_path, "feasible-rec.db", chain=3) as scene:
+        inventory = c4c2._reconciled_accepted_inventory(scene)
+        result = c4c2._complete_spawn(
+            c4c2._Port(scene.repository), c4c2._request(inventory)
+        )
+        assert result.disposition is c4c2.COMMITTED
+        value = _scene_value(scene.store)
+        assert len(value.provider_attempts) == 4
+        assert len(value.provider_outcomes) == 4
+        assert len(value.provider_reconciliations) == 4
+        classification, inventory_id, fingerprint, payload_bytes = _rebuild(
+            value
+        )
+        assert classification is (
+            SidecarSpawnTerminalInventoryClassification.ALL_ACCEPTED
+        )
+        assert (inventory_id, fingerprint) == (
+            inventory.inventory_id,
+            inventory.inventory_fingerprint,
+        )
+        assert hashlib.sha256(payload_bytes).hexdigest() == fingerprint
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is SPAWN_PRESENT
+        _clean_observation(observation)
+
+
+def _rewrite_outcome(store, outcome) -> None:
+    """Replace one unit's durable outcome row over a fresh value.
+
+    The replacement is built through the unchanged c4b2 builder over
+    the strictly decoded authorization, so the new row is a plausible
+    re-fingerprinted fact that decodes and binds exactly like a genuine
+    one — only the rebuild's independent derivation distinguishes it.
+    """
+
+    row = sidecar_spawn_provider_outcome_row(
+        outcome, recorded_at=outcome.observed_at + timedelta(minutes=1)
+    )
+    store.conn.execute(
+        f"DELETE FROM {PROVIDER_OUTCOME_TABLE} "
+        "WHERE authorization_id = ?",
+        (outcome.authorization_id,),
+    )
+    _insert_row(store, PROVIDER_OUTCOME_TABLE, row)
+
+
+def _insert_row(store, table: str, row: dict) -> None:
+    columns = ",".join(row)
+    placeholders = ",".join("?" for _ in row)
+    store.conn.execute(
+        f"INSERT INTO {table} ({columns}) VALUES ({placeholders})",
+        tuple(row.values()),
+    )
+
+
+def test_an_unresolved_unknown_outcome_never_upgrades_to_a_pair(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "unknown.db", chain=3) as scene:
+        _committed(scene)
+        value = _scene_value(scene.store)
+        attempt = value.provider_attempts[0]
+        unresolved = build_sidecar_spawn_provider_outcome(
+            authorization=attempt.authorization,
+            state=SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE,
+            observed_at=(
+                attempt.authorization.provider_request.dispatch_at
+                + timedelta(minutes=5)
+            ),
+            unknown_reason=SidecarSpawnUnknownReason.PROVIDER_UNKNOWN,
+        )
+        _rewrite_outcome(scene.store, unresolved)
+        # The re-fingerprinted plausible row still decodes and binds;
+        # the c4b3b terminal derivation refuses the unresolved UNKNOWN
+        # and the audit never returns the positive classification.
+        value = _scene_value(scene.store)
+        with pytest.raises(ValueError):
+            _rebuild(value)
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_rejected_unit_rebuild_is_never_a_positive_classification(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "rejected.db", chain=3) as scene:
+        _committed(scene)
+        value = _scene_value(scene.store)
+        attempt = value.provider_attempts[1]
+        rejected = build_sidecar_spawn_provider_outcome(
+            authorization=attempt.authorization,
+            state=SIDECAR_SPAWN_PROVIDER_REJECTED_STATE,
+            observed_at=(
+                attempt.authorization.provider_request.dispatch_at
+                + timedelta(minutes=5)
+            ),
+        )
+        _rewrite_outcome(scene.store, rejected)
+        value = _scene_value(scene.store)
+        classification, _id, _fingerprint, _bytes = _rebuild(value)
+        # The rebuild still succeeds — terminal rejected truth is
+        # derivable — but a committed sequence-4 boundary can carry
+        # only a nonempty all-accepted inventory (the frozen c4c2
+        # policy), so the weaker rebuilt classification is corruption.
+        assert classification is (
+            SidecarSpawnTerminalInventoryClassification.REJECTED_UNITS
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_repeated_accepted_handles_reject_the_rebuilt_inventory(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "alias.db", chain=3) as scene:
+        _committed(scene)
+        value = _scene_value(scene.store)
+        first_handle = value.provider_outcomes[0].outcome.external_handle
+        attempt = value.provider_attempts[1]
+        aliased = build_sidecar_spawn_provider_outcome(
+            authorization=attempt.authorization,
+            state="accepted",
+            observed_at=(
+                attempt.authorization.provider_request.dispatch_at
+                + timedelta(minutes=5)
+            ),
+            external_handle=first_handle,
+        )
+        # The genuine cross-table unique handle index is dropped so the
+        # aliased row can exist durably; the c4c1 aliasing fence inside
+        # the rebuild is the remaining witness.
+        scene.store.conn.execute(
+            "DROP INDEX idx_spawn_provider_outcomes_external_handle"
+        )
+        _rewrite_outcome(scene.store, aliased)
+        with pytest.raises(ValueError):
+            _rebuild(_scene_value(scene.store))
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_second_terminal_observation_is_present_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "repeat-terminal.db", chain=3) as scene:
+        inventory = c4c2._reconciled_accepted_inventory(scene)
+        result = c4c2._complete_spawn(
+            c4c2._Port(scene.repository), c4c2._request(inventory)
+        )
+        assert result.disposition is c4c2.COMMITTED
+        value = _scene_value(scene.store)
+        existing = value.provider_reconciliations[0].observation
+        second = build_sidecar_spawn_provider_reconciliation_observation(
+            request=existing.request,
+            state=SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REJECTED_STATE,
+            provider_observed_at=(
+                existing.provider_observed_at + timedelta(minutes=1)
+            ),
+        )
+        _insert_row(
+            scene.store,
+            PROVIDER_RECONCILIATION_TABLE,
+            sidecar_spawn_provider_reconciliation_row(
+                second,
+                recorded_at=second.provider_observed_at + timedelta(
+                    minutes=1
+                ),
+            ),
+        )
+        # Both observation rows decode and bind their exact pair; the
+        # repeated terminal decision violates the c4b3a one-terminal
+        # contract and the c4b3b derivation inside the rebuild rejects.
+        with pytest.raises(ValueError):
+            _rebuild(_scene_value(scene.store))
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_missing_provider_batch_at_head_four_is_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "no-provider.db", chain=3) as scene:
+        _committed(scene)
+        scene.store.conn.execute(f"DELETE FROM {PROVIDER_OUTCOME_TABLE}")
+        scene.store.conn.execute(f"DELETE FROM {PROVIDER_ATTEMPT_TABLE}")
+        value = _scene_value(scene.store)
+        assert value.provider_attempts == ()
+        assert value.provider_outcomes == ()
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+#: Relaxed rebuilds of the three audited provider relations for
+#: out-of-contract row shapes: identical columns, but none of the
+#: CHECK/unique/foreign-key fences the genuine generation enforces.
+_RELAXED_PROVIDER_ATTEMPT_DDL = f"""
+CREATE TABLE {PROVIDER_ATTEMPT_TABLE} (
+  authorization_id TEXT NOT NULL,
+  provider_idempotency_key TEXT NOT NULL,
+  spawn_attempt_id TEXT NOT NULL,
+  attempt_schema_version INTEGER NOT NULL,
+  provider_binding_fingerprint TEXT NOT NULL,
+  provider_id TEXT NOT NULL,
+  adapter_id TEXT NOT NULL,
+  occurrence_id TEXT NOT NULL,
+  intent_checkpoint_id TEXT NOT NULL,
+  parent_job_id TEXT NOT NULL,
+  parent_job_fingerprint TEXT NOT NULL,
+  intent_fingerprint TEXT NOT NULL,
+  descriptor_id TEXT NOT NULL,
+  descriptor_fingerprint TEXT NOT NULL,
+  unit_id TEXT NOT NULL,
+  unit_fingerprint TEXT NOT NULL,
+  unit_ordinal INTEGER NOT NULL,
+  work_item_ordinal INTEGER NOT NULL,
+  task_ordinal INTEGER NOT NULL,
+  work_item_id TEXT NOT NULL,
+  task_id TEXT NOT NULL,
+  route_id TEXT NOT NULL,
+  blind_packet_id TEXT NOT NULL,
+  provider_request_id TEXT NOT NULL,
+  dispatch_at TEXT NOT NULL,
+  requested_at TEXT NOT NULL,
+  recorded_at TEXT NOT NULL,
+  payload_json TEXT NOT NULL
+)
+"""
+
+_RELAXED_PROVIDER_OUTCOME_DDL = f"""
+CREATE TABLE {PROVIDER_OUTCOME_TABLE} (
+  outcome_id TEXT NOT NULL,
+  authorization_id TEXT NOT NULL,
+  outcome_schema_version INTEGER NOT NULL,
+  state TEXT NOT NULL,
+  unknown_reason TEXT,
+  external_handle TEXT,
+  spawn_attempt_id TEXT NOT NULL,
+  spawn_attempt_fingerprint TEXT NOT NULL,
+  spawn_attempt_idempotency_key TEXT NOT NULL,
+  provider_idempotency_key TEXT NOT NULL,
+  provider_binding_fingerprint TEXT NOT NULL,
+  occurrence_id TEXT NOT NULL,
+  parent_job_id TEXT NOT NULL,
+  parent_job_fingerprint TEXT NOT NULL,
+  intent_checkpoint_id TEXT NOT NULL,
+  intent_fingerprint TEXT NOT NULL,
+  descriptor_id TEXT NOT NULL,
+  descriptor_fingerprint TEXT NOT NULL,
+  unit_id TEXT NOT NULL,
+  unit_fingerprint TEXT NOT NULL,
+  provider_request_id TEXT NOT NULL,
+  provider_request_fingerprint TEXT NOT NULL,
+  observed_at TEXT NOT NULL,
+  recorded_at TEXT NOT NULL,
+  payload_json TEXT NOT NULL
+)
+"""
+
+_RELAXED_PROVIDER_RECONCILIATION_DDL = f"""
+CREATE TABLE {PROVIDER_RECONCILIATION_TABLE} (
+  observation_id TEXT NOT NULL,
+  authorization_id TEXT NOT NULL,
+  original_outcome_id TEXT NOT NULL,
+  observation_schema_version INTEGER NOT NULL,
+  state TEXT NOT NULL,
+  unknown_reason TEXT,
+  external_handle TEXT,
+  provider_idempotency_key TEXT NOT NULL,
+  spawn_attempt_id TEXT NOT NULL,
+  reconciliation_binding_fingerprint TEXT NOT NULL,
+  lookup_contract TEXT NOT NULL,
+  occurrence_id TEXT NOT NULL,
+  intent_checkpoint_id TEXT NOT NULL,
+  parent_job_id TEXT NOT NULL,
+  parent_job_fingerprint TEXT NOT NULL,
+  intent_fingerprint TEXT NOT NULL,
+  descriptor_id TEXT NOT NULL,
+  descriptor_fingerprint TEXT NOT NULL,
+  unit_id TEXT NOT NULL,
+  unit_fingerprint TEXT NOT NULL,
+  provider_request_id TEXT NOT NULL,
+  provider_observed_at TEXT NOT NULL,
+  recorded_at TEXT NOT NULL,
+  payload_json TEXT NOT NULL
+)
+"""
+
+
+@pytest.mark.parametrize("table", ["attempt", "outcome"])
+def test_duplicate_provider_rows_are_typed_corruption(tmp_path, table):
+    with c4b1._attempt_scene(tmp_path, f"dup-{table}.db", chain=3) as scene:
+        _committed(scene)
+        ddl = {
+            "attempt": _RELAXED_PROVIDER_ATTEMPT_DDL,
+            "outcome": _RELAXED_PROVIDER_OUTCOME_DDL,
+        }[table]
+        name = {
+            "attempt": PROVIDER_ATTEMPT_TABLE,
+            "outcome": PROVIDER_OUTCOME_TABLE,
+        }[table]
+        _relax_table(scene.store, name, ddl)
+        row = dict(
+            scene.store.conn.execute(
+                f"SELECT * FROM {name} WHERE occurrence_id = ?",
+                ("occ-dr-1",),
+            ).fetchone()
+        )
+        _insert_row(scene.store, name, row)
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        assert _audit(reader).classification is CORRUPT
+
+
+def test_a_duplicate_observation_row_is_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "dup-obs.db", chain=3) as scene:
+        inventory = c4c2._reconciled_accepted_inventory(scene)
+        result = c4c2._complete_spawn(
+            c4c2._Port(scene.repository), c4c2._request(inventory)
+        )
+        assert result.disposition is c4c2.COMMITTED
+        _relax_table(
+            scene.store,
+            PROVIDER_RECONCILIATION_TABLE,
+            _RELAXED_PROVIDER_RECONCILIATION_DDL,
+        )
+        row = dict(
+            scene.store.conn.execute(
+                f"SELECT * FROM {PROVIDER_RECONCILIATION_TABLE} "
+                "WHERE occurrence_id = ?",
+                ("occ-dr-1",),
+            ).fetchone()
+        )
+        _insert_row(scene.store, PROVIDER_RECONCILIATION_TABLE, row)
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        assert _audit(reader).classification is CORRUPT
+
+
+def test_an_orphan_provider_row_is_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "orphan.db", chain=3) as scene:
+        _committed(scene)
+        # Drop one c4b1 request row under the relaxed rebuild so the
+        # provider authorization that consumes it is an orphan; the
+        # outcome referencing that authorization stays present, so the
+        # outcome orphan follows.
+        _relax_table(
+            scene.store, SPAWN_ATTEMPT_TABLE, _RELAXED_SPAWN_ATTEMPT_DDL
+        )
+        scene.store.conn.execute("PRAGMA foreign_keys = OFF")
+        scene.store.conn.execute(
+            f"DELETE FROM {SPAWN_ATTEMPT_TABLE} WHERE unit_ordinal = 1"
+        )
+        scene.store.conn.execute("PRAGMA foreign_keys = ON")
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        assert _audit(reader).classification is CORRUPT
+
+
+def test_an_over_limit_provider_batch_is_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "over-limit.db", chain=3) as scene:
+        _committed(scene)
+        _relax_table(
+            scene.store,
+            PROVIDER_ATTEMPT_TABLE,
+            _RELAXED_PROVIDER_ATTEMPT_DDL,
+        )
+        row = dict(
+            scene.store.conn.execute(
+                f"SELECT * FROM {PROVIDER_ATTEMPT_TABLE} "
+                "WHERE occurrence_id = ?",
+                ("occ-dr-1",),
+            ).fetchone()
+        )
+        # The batch bound is 64; the 65th row is the overflow probe and
+        # the scalar length preflight rejects before any payload byte
+        # is materialized.
+        for _ in range(
+            SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS
+            - 4
+            + 1
+        ):
+            _insert_row(scene.store, PROVIDER_ATTEMPT_TABLE, row)
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        assert _audit(reader).classification is CORRUPT
+
+
+def test_an_oversized_provider_payload_is_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "big-payload.db", chain=3) as scene:
+        _committed(scene)
+        _relax_table(
+            scene.store,
+            PROVIDER_OUTCOME_TABLE,
+            _RELAXED_PROVIDER_OUTCOME_DDL,
+        )
+        scene.store.conn.execute(
+            f"UPDATE {PROVIDER_OUTCOME_TABLE} SET payload_json = ? "
+            "WHERE occurrence_id = ?",
+            ("x" * (SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES + 1), "occ-dr-1"),
+        )
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        assert _audit(reader).classification is CORRUPT
+
+
+def test_a_tampered_provider_redundant_column_is_typed_corruption(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "tampered.db", chain=3) as scene:
+        _committed(scene)
+        # The redundant cross-unit column of one authorization row is
+        # swapped toward another unit: the payload and the redundant
+        # column disagree, and the strict row decoder rejects the
+        # cross-wired fact.
+        scene.store.conn.execute(
+            f"UPDATE {PROVIDER_ATTEMPT_TABLE} SET unit_ordinal = 2 "
+            "WHERE occurrence_id = ? AND unit_ordinal = 1",
+            ("occ-dr-1",),
+        )
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        assert _audit(reader).classification is CORRUPT
+
+
+def _commit_original_and_reconciled_inventory(scene):
+    """One genuine committed sequence-4 over a mixed terminal inventory.
+
+    Unit 1 closes as terminal-original accepted truth — the accepted
+    original outcome with an empty reconciliation history — and units
+    2–4 close as terminal-reconciled accepted truth — unknown originals
+    each closed by one genuine c4b3a observation — so the committed
+    boundary carries an all-accepted c4c1 pair the audit reaches with
+    the positive classification, and the store holds all three provider
+    row kinds at once. This is the closest strict-decodable substrate
+    for a cross-wired reconciliation row: the unchanged c4b3a builders
+    refuse to reconcile an accepted original, so a payload-intact
+    observation row can only be built over a genuinely unknown original.
+    """
+
+    proofs = (
+        c4c2.c4c1._terminal_original(
+            scene, 1, c4c2.c4c1._accepted("cross-run-1")
+        )[0],
+        *(
+            c4c2.c4c1._terminal_reconciled(
+                scene,
+                ordinal,
+                state=(
+                    c4c2.c4b3b
+                    .SIDECAR_SPAWN_PROVIDER_RECONCILIATION_ACCEPTED_STATE
+                ),
+                handle=f"cross-reconciled-{ordinal}",
+            )[0]
+            for ordinal in (2, 3, 4)
+        ),
+    )
+    inventory = c4c2.c4c1._verify(
+        scene.repository, scene.spawn_result, proofs
+    )
+    result = c4c2._complete_spawn(
+        c4c2._Port(scene.repository), c4c2._request(inventory)
+    )
+    assert result.disposition is c4c2.COMMITTED
+
+
+def _register_second_occurrence(store) -> str:
+    """Register one further strictly valid occurrence; return its id.
+
+    A cross-wired redundant occurrence column can only name an
+    occurrence the store's own foreign keys recognize, so the rival
+    occurrence is registered through the unchanged genuine path —
+    scheduled parent job plus sidecar registration — and nothing else
+    of it exists.
+    """
+
+    other = c4b1._scheduled_job(
+        job_id="job-dr-2", occurrence_id="occ-dr-2"
+    )
+    store.job_repository().create(other)
+    store.sidecar_repository().register(other)
+    return "occ-dr-2"
+
+
+def test_a_cross_wired_reconciliation_row_never_hides_a_terminal_decision(
+    tmp_path,
+):
+    with c4b1._attempt_scene(tmp_path, "cross-obs.db", chain=3) as scene:
+        _commit_original_and_reconciled_inventory(scene)
+        other = _register_second_occurrence(scene.store)
+        reader = _reader(scene.store)
+        # The fixture genuinely reaches the positive classification
+        # before any corruption: the committed all-accepted pair rebuilds
+        # exactly over the persisted terminal truths.
+        assert _audit(reader).classification is SPAWN_PRESENT
+        value = _scene_value(scene.store)
+        assert len(value.provider_reconciliations) == 3
+        existing = value.provider_reconciliations[0].observation
+        # One plausible re-fingerprinted second terminal decision over
+        # the same genuine pair — built through the unchanged builder,
+        # so it decodes and binds exactly like a genuine row — inserted
+        # with only its redundant occurrence column pointed at the other
+        # registered occurrence while its durable authorization
+        # association stays intact. An occurrence-only batch query
+        # silently omits the row, the rebuild never sees the repeated
+        # terminal decision, and the audit would still return the
+        # positive classification over an incomplete history.
+        second = build_sidecar_spawn_provider_reconciliation_observation(
+            request=existing.request,
+            state=SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REJECTED_STATE,
+            provider_observed_at=(
+                existing.provider_observed_at + timedelta(minutes=1)
+            ),
+        )
+        row = dict(
+            sidecar_spawn_provider_reconciliation_row(
+                second,
+                recorded_at=(
+                    second.provider_observed_at + timedelta(minutes=1)
+                ),
+            )
+        )
+        row["occurrence_id"] = other
+        _insert_row(scene.store, PROVIDER_RECONCILIATION_TABLE, row)
+        with pytest.raises(
+            SidecarPrepareSpawnAuditReadCorruption
+        ) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo, other)
+        observation = _audit(reader)
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+@pytest.mark.parametrize(
+    "table",
+    ["attempt", "outcome", "reconciliation"],
+)
+def test_a_cross_wired_provider_occurrence_column_is_typed_corruption(
+    tmp_path, table
+):
+    with c4b1._attempt_scene(tmp_path, f"cross-{table}.db", chain=3) as scene:
+        _commit_original_and_reconciled_inventory(scene)
+        other = _register_second_occurrence(scene.store)
+        value = _scene_value(scene.store)
+        authorization_id = (
+            value.provider_attempts[1].authorization.authorization_id
+        )
+        # The redundant occurrence column of one reconciled unit's
+        # related rows is corrupted toward the other registered
+        # occurrence while every durable association key stays intact:
+        # the attempt case cross-wires the complete related group —
+        # authorization, outcome, and observation rows together — and
+        # the outcome case its outcome and observation rows, so the
+        # remaining occurrence-scoped view stays self-consistent and
+        # nothing but the association keys of the batch reads can
+        # expose the hidden rows; the reconciliation case corrupts its
+        # observation row alone. Each shape must reject as typed
+        # corruption, never a silently partial batch.
+        if table == "attempt":
+            scene.store.conn.execute(
+                f"UPDATE {PROVIDER_ATTEMPT_TABLE} SET occurrence_id = ? "
+                "WHERE authorization_id = ?",
+                (other, authorization_id),
+            )
+        if table in ("attempt", "outcome"):
+            scene.store.conn.execute(
+                f"UPDATE {PROVIDER_OUTCOME_TABLE} SET occurrence_id = ? "
+                "WHERE authorization_id = ?",
+                (other, authorization_id),
+            )
+        scene.store.conn.execute(
+            f"UPDATE {PROVIDER_RECONCILIATION_TABLE} "
+            "SET occurrence_id = ? WHERE authorization_id = ?",
+            (other, authorization_id),
+        )
+        reader = _reader(scene.store)
+        with pytest.raises(
+            SidecarPrepareSpawnAuditReadCorruption
+        ) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo, other)
+        observation = _audit(reader)
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+#: One two-byte UTF-8 character: a payload built only from these keeps
+#: its Unicode character count far inside the frozen per-row bound
+#: while its encoded byte length crosses it, so a preflight that counts
+#: characters — exactly what SQLite ``length`` over TEXT returns —
+#: would admit what the c4b2/c4b3a byte-budget codecs reject.
+_TWO_BYTE_CHAR = "é"
+
+
+def _within_chars_beyond_bytes(byte_bound: int) -> str:
+    """One payload inside the per-row character count, beyond its bytes."""
+
+    count = byte_bound // 2 + 1
+    payload = _TWO_BYTE_CHAR * count
+    assert len(payload) <= byte_bound
+    assert len(payload.encode("utf-8")) > byte_bound
+    return payload
+
+
+@pytest.mark.parametrize("table", ["attempt", "outcome", "reconciliation"])
+def test_a_multibyte_provider_payload_is_rejected_by_the_byte_preflight(
+    tmp_path, table
+):
+    with c4b1._attempt_scene(tmp_path, f"byte-{table}.db", chain=3) as scene:
+        if table == "reconciliation":
+            # The reconciliation rows exist only over a genuinely
+            # reconciled inventory, so that committed scene is the
+            # closest strict substrate for the third table.
+            _commit_original_and_reconciled_inventory(scene)
+        else:
+            _committed(scene)
+        name = {
+            "attempt": PROVIDER_ATTEMPT_TABLE,
+            "outcome": PROVIDER_OUTCOME_TABLE,
+            "reconciliation": PROVIDER_RECONCILIATION_TABLE,
+        }[table]
+        ddl = {
+            "attempt": _RELAXED_PROVIDER_ATTEMPT_DDL,
+            "outcome": _RELAXED_PROVIDER_OUTCOME_DDL,
+            "reconciliation": _RELAXED_PROVIDER_RECONCILIATION_DDL,
+        }[table]
+        byte_bound = {
+            "attempt": SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES,
+            "outcome": SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES,
+            "reconciliation": (
+                SIDECAR_SPAWN_PROVIDER_RECONCILIATION_PAYLOAD_MAX_BYTES
+            ),
+        }[table]
+        _relax_table(scene.store, name, ddl)
+        # Every row of the multi-row batch carries the same payload, so
+        # a character-counting preflight would admit the complete batch
+        # and materialize every payload before the first strict decoder
+        # rejected any of it. A per-collection aggregate-byte overflow
+        # is not constructible alongside this shape: each frozen
+        # aggregate bound is exactly the batch bound times the per-row
+        # byte bound, so any batch whose rows all pass the per-row byte
+        # fence and whose cardinality passes the batch fence already
+        # sums to at most the aggregate ceiling — the aggregate Python
+        # fence stays the frozen structural backstop it was frozen as.
+        payload = _within_chars_beyond_bytes(byte_bound)
+        updated = scene.store.conn.execute(
+            f"UPDATE {name} SET payload_json = ? WHERE occurrence_id = ?",
+            (payload, "occ-dr-1"),
+        ).rowcount
+        assert updated > 1
+        reader = _reader(scene.store)
+        real = reader._conn
+        recording = _RecordingConn(real)
+        reader._conn = recording
+        try:
+            with pytest.raises(
+                SidecarPrepareSpawnAuditReadCorruption
+            ) as excinfo:
+                reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+            _clean(excinfo)
+        finally:
+            reader._conn = real
+        # The typed rejection happened inside the bounded scalar
+        # preflight: the only statements that touched the table are its
+        # byte-measuring length reads, and the batch's full-row payload
+        # SELECT was never issued.
+        touched = [
+            sql for sql in recording.statements if f"FROM {name}" in sql
+        ]
+        assert touched
+        assert all(
+            "length(CAST(payload_json AS BLOB))" in sql for sql in touched
+        )
+        assert _audit(reader).classification is CORRUPT
+
+
+def test_provider_batch_reads_iterate_the_cursor_bounded(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "cursor.db", chain=3) as scene:
+        _committed(scene)
+        reader = _reader(scene.store)
+        real = reader._conn
+        hostile = _HostileCursorConn(
+            real,
+            "FROM daily_review_sidecar_spawn_provider_attempts",
+            10_000,
+        )
+        reader._conn = hostile
+        try:
+            with pytest.raises(
+                SidecarPrepareSpawnAuditReadCorruption
+            ) as excinfo:
+                reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+            _clean(excinfo)
+            # The lazy hostile cursor ignored the SQL LIMIT, but the
+            # bounded manual iteration pulled at most the 65-row budget
+            # — whose final row is the overflow probe — and never
+            # called fetchall.
+            assert hostile.state["pulls"] <= (
+                SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS + 1
+            )
+            assert hostile.state["fetchall"] == 0
+        finally:
+            reader._conn = real
+
+
+def test_the_provider_batches_share_the_one_read_view_snapshot(tmp_path):
+    path = tmp_path / "rival-provider.db"
+    with c4b1._attempt_scene(tmp_path, "rival-provider.db", chain=3) as scene:
+        # Two units genuinely dispatched and terminal before the read.
+        from types import SimpleNamespace
+
+        for ordinal in (1, 2):
+            record = c4b2._record_attempt(scene, unit_ordinal=ordinal)
+            c4b2._execute(
+                scene.repository, c4b2._FakeProvider(c4c2.c4c1._accepted(
+                    f"pre-run-{ordinal}"
+                )), record
+            )
+        reader = _reader(scene.store)
+        assert (
+            scene.store.conn.execute("PRAGMA journal_mode = WAL").fetchone()[0]
+            == "wal"
+        )
+        fired: list[bool] = []
+
+        def rival_dispatch() -> None:
+            rival = CandidateStore.open(path)
+            try:
+                repository = rival.sidecar_repository()
+                rival_scene = SimpleNamespace(
+                    repository=repository, spawn_result=scene.spawn_result
+                )
+                record = c4b2._record_attempt(rival_scene, unit_ordinal=3)
+                c4b2._execute(
+                    repository,
+                    c4b2._FakeProvider(c4c2.c4c1._accepted("rival-run-3")),
+                    record,
+                )
+            finally:
+                rival.close()
+            fired.append(True)
+
+        real_conn = reader._conn
+        reader._conn = _MidReadRivalConn(
+            real_conn,
+            rival_dispatch,
+            "FROM daily_review_sidecar_spawn_provider_attempts",
+        )
+        try:
+            value = _scene_value(scene.store)
+        finally:
+            reader._conn = real_conn
+        # The rival really committed a third unit's c4b1 request and
+        # c4b2 authorization/outcome pair between this reader's earlier
+        # scoped reads and its provider batch reads, and the reader's
+        # one deferred-transaction snapshot still observed the earlier
+        # coherent two-unit view — checkpoints, c4b1 batch, and every
+        # provider batch together.
+        assert fired == [True]
+        assert len(value.spawn_attempts) == 2
+        assert len(value.provider_attempts) == 2
+        assert len(value.provider_outcomes) == 2
+        assert value.provider_reconciliations == ()
+        assert _audit(_reader(scene.store)).classification is SPAWN_MISSING
+        # The next read — a new transaction and snapshot — sees the
+        # rival's committed third unit.
+        after = _scene_value(scene.store)
+        assert len(after.provider_attempts) == 3
+        assert len(after.provider_outcomes) == 3
+
+
+def test_scene_provider_fences_reject_hostile_values(tmp_path):
+    with c4b1._attempt_scene(tmp_path, "fences.db", chain=3) as scene:
+        _committed(scene)
+        value = _scene_value(scene.store)
+        # The frozen scene fence rejects hostile provider shapes at
+        # construction — a duplicated authorization, a repeated
+        # authorization over one outcome, and a provider batch over the
+        # empty checkpoint prefix.
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value, provider_attempts=(value.provider_attempts[0],) * 2
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value, provider_outcomes=(value.provider_outcomes[0],) * 2
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(value, checkpoints=())
+        with pytest.raises(ValueError):
+            dataclasses.replace(value, occurrence_id="occ-other")
 
 
 def test_the_repository_public_surface_is_exactly_one_read_method(tmp_path):
@@ -1891,6 +2830,7 @@ def test_the_new_modules_import_only_allowed_dependencies():
         "dataclasses",
         "datetime",
         "enum",
+        "types",
         "typing",
         "trader.jobs",
         "trader.persistence.errors",
@@ -1898,6 +2838,8 @@ def test_the_new_modules_import_only_allowed_dependencies():
         "trader.persistence.sidecar_checkpoint",
         "trader.persistence.sidecar_prepare_spawn_audit_read",
         "trader.application.sidecar_spawn_intent",
+        "trader.application.sidecar_spawn_effect_proof",
+        "trader.application.sidecar_spawn_terminal_inventory",
     }
     composition_source = application_path.read_text(encoding="utf-8")
     for banned in (
@@ -1934,6 +2876,8 @@ def test_the_new_modules_import_only_allowed_dependencies():
         "trader.persistence.sidecar_prepare_manifest",
         "trader.persistence.sidecar_repository",
         "trader.persistence.sidecar_spawn_attempt_request",
+        "trader.persistence.sidecar_spawn_provider_outcome",
+        "trader.persistence.sidecar_spawn_provider_reconciliation",
     }
 
 
@@ -1976,6 +2920,12 @@ def test_public_exports_are_available():
         "SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES",
         "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS",
         "SIDECAR_PREPARE_SPAWN_AUDIT_SPAWN_UNIT_AGGREGATE_MAX_BYTES",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_ATTEMPT_AGGREGATE_MAX_BYTES",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_OUTCOMES",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_OUTCOME_AGGREGATE_MAX_BYTES",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_RECONCILIATION_AGGREGATE_MAX_BYTES",
         "SidecarPrepareSpawnAuditScene",
         "SidecarPrepareSpawnAuditReadCorruption",
         "SidecarPrepareSpawnAuditReadRejection",
