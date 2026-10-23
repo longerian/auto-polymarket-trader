@@ -1169,46 +1169,14 @@ class DailyReviewSidecarRepository:
     ) -> None:
         """Revalidate one decoded manifest record against durable truth.
 
-        The record's occurrence, parent, and intent binding must equal
-        the strictly revalidated registration, parent projection, and
-        sequence-1 prepare intent, and the acceptance metadata must
-        stay inside the stable bounds the acceptance contract froze:
-        the authorized attempt count between the bound intent's and
-        the parent's current attempt count (attempts never decrease),
-        the acceptance time at or after the intent's own occurrence
-        time, and the store-observed commit time at or after the
-        acceptance time. Every rejection is typed fixed-text
-        corruption; nothing is repaired.
+        Delegates to the module-level no-transaction binding validator
+        (the V3-04V3e1a extraction) so the read-only prepare/spawn
+        audit seam reuses — never duplicates — this exact frozen
+        revalidation inside its own single read transaction. Behavior,
+        typed categories, and fixed texts are unchanged.
         """
 
-        if not _prepare_manifest_binding_matches(record.manifest, occurrence):
-            raise SidecarPrepareManifestCorruption(
-                "the persisted prepare-manifest row does not bind the "
-                "exact registration, parent job, or sequence-1 prepare "
-                "intent of its occurrence; corrupt rows are never "
-                "normalized or repaired"
-            )
-        intent = occurrence.checkpoints[0]
-        if record.authorized_attempt_count < intent.authorized_attempt_count:
-            raise SidecarPrepareManifestCorruption(
-                "the persisted prepare-manifest row authorizes an attempt "
-                "below its bound intent's authorized attempt count"
-            )
-        if record.authorized_attempt_count > occurrence.parent_job.attempt_count:
-            raise SidecarPrepareManifestCorruption(
-                "the persisted prepare-manifest row authorizes an attempt "
-                "beyond the parent job's current attempt count"
-            )
-        if record.accepted_at < intent.occurred_at:
-            raise SidecarPrepareManifestCorruption(
-                "the persisted prepare-manifest row records an acceptance "
-                "time that predates the prepare intent it binds"
-            )
-        if record.recorded_at < record.accepted_at:
-            raise SidecarPrepareManifestCorruption(
-                "the persisted prepare-manifest row records a store commit "
-                "time that predates its acceptance time"
-            )
+        _revalidate_prepare_manifest_record_binding(record, occurrence)
 
     def _manifest_row(self, column: str, value: str) -> sqlite3.Row | None:
         return self._conn.execute(
@@ -1896,80 +1864,14 @@ class DailyReviewSidecarRepository:
     ) -> None:
         """Revalidate one decoded request record against durable truth.
 
-        The record's occurrence, parent, and sequence-3 intent binding
-        must equal the strictly revalidated registration, parent
-        projection, and the chain's sequence-3 SPAWN INTENT row —
-        located by its fixed position even when later checkpoints
-        exist — the descriptor identity must be the one that intent's
-        evidence binds, and the authorization metadata must stay
-        inside the stable bounds the record contract froze: the
-        authorized attempt count between the bound intent's and the
-        parent's current attempt count (attempts never decrease), the
-        request time at or after the intent's own occurrence time, and
-        the store-observed commit time at or after the request time.
-        Every rejection is typed fixed-text corruption; nothing is
-        repaired.
+        Delegates to the module-level no-transaction binding validator
+        (the V3-04V3e1a extraction) so the read-only prepare/spawn
+        audit seam reuses — never duplicates — this exact frozen
+        revalidation inside its own single read transaction. Behavior,
+        typed categories, and fixed texts are unchanged.
         """
 
-        request = record.request
-        records = occurrence.checkpoints
-        if len(records) < _SPAWN_INTENT_SEQUENCE:
-            raise SidecarSpawnAttemptCorruption(
-                "the persisted spawn-attempt request row binds an "
-                "occurrence whose checkpoint chain never reached the "
-                "sequence-3 SPAWN INTENT; corrupt rows are never "
-                "normalized or repaired"
-            )
-        intent = records[_SPAWN_INTENT_SEQUENCE - 1]
-        if (
-            intent.phase is not SidecarPhase.SPAWN
-            or intent.kind is not SidecarCheckpointKind.INTENT
-            or intent.predecessor_checkpoint_id is None
-            or request.occurrence_id != occurrence.occurrence_id
-            or request.parent_job_identity != occurrence.parent_job.identity
-            or request.parent_job_fingerprint
-            != occurrence.parent_job_fingerprint
-            or request.spawn_intent_checkpoint_id != intent.checkpoint_id
-            or request.spawn_intent_fingerprint != intent.semantic_fingerprint
-            or request.spawn_intent_operation_key != intent.operation_key
-            or request.spawn_intent_idempotency_key != intent.idempotency_key
-            or not _spawn_attempt_descriptor_bound(request, intent)
-            or request.unit_id
-            != derive_sidecar_spawn_attempt_scene_unit_id(
-                occurrence_id=request.occurrence_id,
-                parent_job_fingerprint=request.parent_job_fingerprint,
-                prepare_completion_checkpoint_id=(
-                    intent.predecessor_checkpoint_id
-                ),
-                unit_fingerprint=request.unit_fingerprint,
-            )
-        ):
-            raise SidecarSpawnAttemptCorruption(
-                "the persisted spawn-attempt request row does not bind the "
-                "exact registration, parent job, sequence-3 SPAWN INTENT, "
-                "descriptor, or scene-bound c4a unit identity of its "
-                "occurrence; corrupt rows are never normalized or repaired"
-            )
-        if request.authorized_attempt_count < intent.authorized_attempt_count:
-            raise SidecarSpawnAttemptCorruption(
-                "the persisted spawn-attempt request row authorizes an "
-                "attempt below its bound intent's authorized attempt count"
-            )
-        if request.authorized_attempt_count > occurrence.parent_job.attempt_count:
-            raise SidecarSpawnAttemptCorruption(
-                "the persisted spawn-attempt request row authorizes an "
-                "attempt beyond the parent job's current attempt count"
-            )
-        if request.requested_at < intent.occurred_at:
-            raise SidecarSpawnAttemptCorruption(
-                "the persisted spawn-attempt request row records a request "
-                "time that predates the sequence-3 intent it binds"
-            )
-        if record.recorded_at < request.requested_at:
-            raise SidecarSpawnAttemptCorruption(
-                "the persisted spawn-attempt request row records a store "
-                "commit time that predates its request time"
-            )
+        _revalidate_spawn_attempt_record_binding(record, occurrence)
 
     def _spawn_attempt_row(self, column: str, value: str) -> sqlite3.Row | None:
         return self._conn.execute(
@@ -3264,3 +3166,131 @@ def _prepare_manifest_binding_matches(
         and manifest.intent_idempotency_key == intent.idempotency_key
         and manifest.intent_evidence == intent.evidence
     )
+
+
+def _revalidate_prepare_manifest_record_binding(
+    record,
+    occurrence: DailyReviewSidecarOccurrence,
+) -> None:
+    """Revalidate one decoded manifest record against durable truth.
+
+    The V3-04V3e1a module-level no-transaction extraction of the
+    frozen repository revalidation, byte-identical in behavior, typed
+    categories, and fixed texts: the record's occurrence, parent, and
+    intent binding must equal the strictly revalidated registration,
+    parent projection, and sequence-1 prepare intent, and the
+    acceptance metadata must stay inside the stable bounds the
+    acceptance contract froze. Pure comparison only — no SQL, no
+    transaction, no repair — so the read-only prepare/spawn audit seam
+    reuses this exact validator inside its own single read view.
+    """
+
+    if not _prepare_manifest_binding_matches(record.manifest, occurrence):
+        raise SidecarPrepareManifestCorruption(
+            "the persisted prepare-manifest row does not bind the "
+            "exact registration, parent job, or sequence-1 prepare "
+            "intent of its occurrence; corrupt rows are never "
+            "normalized or repaired"
+        )
+    intent = occurrence.checkpoints[0]
+    if record.authorized_attempt_count < intent.authorized_attempt_count:
+        raise SidecarPrepareManifestCorruption(
+            "the persisted prepare-manifest row authorizes an attempt "
+            "below its bound intent's authorized attempt count"
+        )
+    if record.authorized_attempt_count > occurrence.parent_job.attempt_count:
+        raise SidecarPrepareManifestCorruption(
+            "the persisted prepare-manifest row authorizes an attempt "
+            "beyond the parent job's current attempt count"
+        )
+    if record.accepted_at < intent.occurred_at:
+        raise SidecarPrepareManifestCorruption(
+            "the persisted prepare-manifest row records an acceptance "
+            "time that predates the prepare intent it binds"
+        )
+    if record.recorded_at < record.accepted_at:
+        raise SidecarPrepareManifestCorruption(
+            "the persisted prepare-manifest row records a store commit "
+            "time that predates its acceptance time"
+        )
+
+
+def _revalidate_spawn_attempt_record_binding(
+    record,
+    occurrence: DailyReviewSidecarOccurrence,
+) -> None:
+    """Revalidate one decoded request record against durable truth.
+
+    The V3-04V3e1a module-level no-transaction extraction of the
+    frozen repository revalidation, byte-identical in behavior, typed
+    categories, and fixed texts: the record's occurrence, parent, and
+    sequence-3 intent binding must equal the strictly revalidated
+    registration, parent projection, and the chain's sequence-3 SPAWN
+    INTENT row — located by its fixed position even when later
+    checkpoints exist — the descriptor identity must be the one that
+    intent's evidence binds, and the authorization metadata must stay
+    inside the stable bounds the record contract froze. Pure
+    comparison only — no SQL, no transaction, no repair — so the
+    read-only prepare/spawn audit seam reuses this exact validator
+    inside its own single read view.
+    """
+
+    request = record.request
+    records = occurrence.checkpoints
+    if len(records) < _SPAWN_INTENT_SEQUENCE:
+        raise SidecarSpawnAttemptCorruption(
+            "the persisted spawn-attempt request row binds an "
+            "occurrence whose checkpoint chain never reached the "
+            "sequence-3 SPAWN INTENT; corrupt rows are never "
+            "normalized or repaired"
+        )
+    intent = records[_SPAWN_INTENT_SEQUENCE - 1]
+    if (
+        intent.phase is not SidecarPhase.SPAWN
+        or intent.kind is not SidecarCheckpointKind.INTENT
+        or intent.predecessor_checkpoint_id is None
+        or request.occurrence_id != occurrence.occurrence_id
+        or request.parent_job_identity != occurrence.parent_job.identity
+        or request.parent_job_fingerprint
+        != occurrence.parent_job_fingerprint
+        or request.spawn_intent_checkpoint_id != intent.checkpoint_id
+        or request.spawn_intent_fingerprint != intent.semantic_fingerprint
+        or request.spawn_intent_operation_key != intent.operation_key
+        or request.spawn_intent_idempotency_key != intent.idempotency_key
+        or not _spawn_attempt_descriptor_bound(request, intent)
+        or request.unit_id
+        != derive_sidecar_spawn_attempt_scene_unit_id(
+            occurrence_id=request.occurrence_id,
+            parent_job_fingerprint=request.parent_job_fingerprint,
+            prepare_completion_checkpoint_id=(
+                intent.predecessor_checkpoint_id
+            ),
+            unit_fingerprint=request.unit_fingerprint,
+        )
+    ):
+        raise SidecarSpawnAttemptCorruption(
+            "the persisted spawn-attempt request row does not bind the "
+            "exact registration, parent job, sequence-3 SPAWN INTENT, "
+            "descriptor, or scene-bound c4a unit identity of its "
+            "occurrence; corrupt rows are never normalized or repaired"
+        )
+    if request.authorized_attempt_count < intent.authorized_attempt_count:
+        raise SidecarSpawnAttemptCorruption(
+            "the persisted spawn-attempt request row authorizes an "
+            "attempt below its bound intent's authorized attempt count"
+        )
+    if request.authorized_attempt_count > occurrence.parent_job.attempt_count:
+        raise SidecarSpawnAttemptCorruption(
+            "the persisted spawn-attempt request row authorizes an "
+            "attempt beyond the parent job's current attempt count"
+        )
+    if request.requested_at < intent.occurred_at:
+        raise SidecarSpawnAttemptCorruption(
+            "the persisted spawn-attempt request row records a request "
+            "time that predates the sequence-3 intent it binds"
+        )
+    if record.recorded_at < request.requested_at:
+        raise SidecarSpawnAttemptCorruption(
+            "the persisted spawn-attempt request row records a store "
+            "commit time that predates its request time"
+        )

@@ -132,6 +132,16 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``SIDECAR_UNIFIED_TOTAL_CHILD_EVENT_BUDGET`` read ceilings, and their
   own typed rejection/corruption/read-unavailable error trio — from
   the read-only unified scene repository module, as is the
+  V3-04V3e1a read-only durable prepare/spawn audit scene handoff —
+  the plain immutable ``SidecarPrepareSpawnAuditScene`` with its fixed
+  redacted repr, the frozen
+  ``SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET``,
+  ``SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES``,
+  ``SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS``, and
+  ``SIDECAR_PREPARE_SPAWN_AUDIT_SPAWN_UNIT_AGGREGATE_MAX_BYTES`` read
+  ceilings, and its own typed rejection/corruption/read-unavailable
+  error trio — from the read-only prepare/spawn audit scene repository
+  module, as is the
   V3-04V3d4b1 read-only child-input content filesystem seam — the
   typed fixed-secret-safe ``SidecarChildInputContentReadRejection``
   of the module-private bounded no-follow verification of one fixed
@@ -211,6 +221,9 @@ from trader.persistence.errors import (
     SidecarParentSequence4ReadCorruption,
     SidecarParentSequence4ReadRejection,
     SidecarParentSequence4ReadUnavailable,
+    SidecarPrepareSpawnAuditReadCorruption,
+    SidecarPrepareSpawnAuditReadRejection,
+    SidecarPrepareSpawnAuditReadUnavailable,
     SidecarRegistrationRejection,
     SidecarSpawnAttemptConflict,
     SidecarSpawnAttemptCorruption,
@@ -269,6 +282,13 @@ from trader.persistence.sidecar_child_input_content_root_store import (
 from trader.persistence.sidecar_parent_sequence4_read import (
     SIDECAR_PARENT_EVENT_PROOF_BUDGET,
     SidecarParentSequence4DurableScene,
+)
+from trader.persistence.sidecar_prepare_spawn_audit_read import (
+    SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET,
+    SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES,
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS,
+    SIDECAR_PREPARE_SPAWN_AUDIT_SPAWN_UNIT_AGGREGATE_MAX_BYTES,
+    SidecarPrepareSpawnAuditScene,
 )
 from trader.persistence.sidecar_spawn_attempt_request import (
     SidecarSpawnAttemptRequest,
@@ -415,6 +435,14 @@ __all__ = [
     "SidecarParentSequence4ReadCorruption",
     "SidecarParentSequence4ReadRejection",
     "SidecarParentSequence4ReadUnavailable",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_SPAWN_UNIT_AGGREGATE_MAX_BYTES",
+    "SidecarPrepareSpawnAuditReadCorruption",
+    "SidecarPrepareSpawnAuditReadRejection",
+    "SidecarPrepareSpawnAuditReadUnavailable",
+    "SidecarPrepareSpawnAuditScene",
     "SidecarUnifiedDurableChildScene",
     "SidecarUnifiedDurableScene",
     "SidecarUnifiedReadCorruption",

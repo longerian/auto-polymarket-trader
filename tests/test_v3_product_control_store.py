@@ -2193,6 +2193,9 @@ def test_package_imports_exactly_the_declared_application_modules():
     # chain proof composition module over the same existing
     # contracts, and V3-04V3d3c4a the additive unified structural
     # read proof composition module over the same existing contracts,
+    # and V3-04V3e1a the additive occurrence-scoped PREPARE/SPAWN
+    # evidence audit composition module over the same existing
+    # contracts,
     # and V3-04V3d4b1 the additive canonical child-input content
     # namespace and read-only resolver composition module, and
     # V3-04V3d4b2b1 the additive private child-input content root
@@ -2210,6 +2213,7 @@ def test_package_imports_exactly_the_declared_application_modules():
         "trader.application.sidecar_prepare_effect_proof",
         "trader.application.sidecar_prepare_fact_producer",
         "trader.application.sidecar_prepare_persistence",
+        "trader.application.sidecar_prepare_spawn_audit",
         "trader.application.sidecar_spawn_attempt_request",
         "trader.application.sidecar_spawn_completion",
         "trader.application.sidecar_spawn_effect_proof",
