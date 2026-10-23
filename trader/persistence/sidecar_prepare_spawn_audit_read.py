@@ -16,7 +16,11 @@ original-outcome, and c4b3a reconciliation-observation batches, each
 selected by the occurrence scope together with the same read view's
 own bounded durable association keys and with every selected row's
 redundant occurrence binding validated against the requested
-occurrence, and returns the strictly decoded values as one plain frozen
+occurrence, and — the V3-04V3e1c extension — the complete
+occurrence-scoped frozen-v14 child-job binding batch, selected the
+same two-arm way over this read view's own bounded checkpoint keys
+with every selected row's redundant occurrence binding validated the
+same way, and returns the strictly decoded values as one plain frozen
 scene container with a fixed redacted repr — nothing more. The deferred read transaction
 starts its snapshot with the first scoped read, so a concurrent writer
 may commit before or after it; the result describes exactly that one
@@ -64,7 +68,17 @@ and no SQL, their bodies moved verbatim into module-level functions
 of their original module so behavior, typed categories, and fixed
 texts are unchanged, and this seam re-raises every one of their
 failures as its own fresh fixed-text corruption after the handler has
-finished.
+finished. The e1c extension's v14 binding rows are the one carried
+set this seam does not decode through a persistence codec: the pure
+d3b row codec lives in the application layer this module must not
+import, and its complete validator demands a genuine c4c2 completion
+this read view must never require, so every selected binding row is
+copied instead as one exact untrusted 42-column structural mapping —
+BLOB bytes preserved without coercion — after the same bounded scalar
+cardinality/length/aggregate preflight, and the frozen scene contract
+itself fences every copied row's exact column set, exact scalar
+classes, unit-ordinal order, and occurrence binding before the
+application audit ever compares a column.
 
 The audit's structural fences are seam-level, and the Codex scope
 correction froze the empty-prefix semantics among them: the valid
@@ -102,7 +116,13 @@ implied 64-outcome bound, and the frozen c4b3a bound of at most 8
 observations per authorization (at most 512 observation rows in the
 complete batch, one overflow probe row per collection), each payload
 at most the frozen predecessor byte bound and all lengths of one
-collection together at most its frozen aggregate bound. Each provider
+collection together at most its frozen aggregate bound; and — the
+e1c extension — the complete v14 binding batch preflighted the same
+way at the frozen 64-row batch bound with each row's unit ordinal and
+all four of its payload BLOB byte lengths — measured through
+``length(CAST(... AS BLOB))`` — before one payload byte is
+materialized, all lengths together at most the frozen binding
+aggregate bound. Each provider
 batch is scoped by the requested occurrence **or** the same read
 view's own bounded durable association keys — the batch's own c4b1
 attempt ids for the authorizations, its decoded authorization ids for
@@ -127,11 +147,21 @@ names another occurrence is present orphan/duplicate/cross-wired
 corruption — never silently deduplicated, never
 returned as a partial batch, and never an absence. Missing, foreign,
 duplicate, skipped, reordered, cross-wired, or malformed present rows
-are strictly rejected. The manifest-to-child binding proof is
-deliberately not attempted here: the unchanged d3b structural
-validator requires a genuine c4c2 completion this seam must not
-demand, so child registration and binding rows stay unread and
-downstream work stays unproven.
+are strictly rejected. The e1c binding batch carries the same fences:
+a row beyond the frozen batch bound, a malformed or oversized payload
+length, an aggregate beyond the frozen binding ceiling, a repeated
+unit ordinal or repeated binding/child/spec/unit identity, a row
+whose redundant occurrence binding names another occurrence, or a
+binding row over a checkpoint prefix shorter than the sequence-4
+completion its every row binds is present corruption — never a
+silently deduplicated, truncated, or absent batch. The binding rows
+are copied as untrusted structural comparison targets only: this
+seam proves no manifest-to-child binding semantics, runs no d3b
+validator that would demand a genuine c4c2 completion, never queries
+the child ``jobs`` projection or any child event chain, never reads
+one child input publication byte, and leaves every downstream
+question — child currency, claim, execution, output, delivery, or
+parent completion — unproven.
 
 Failures classify by **origin**, never by exception text, in three
 fixed value-free categories with neither a ``__cause__`` nor a
@@ -377,6 +407,35 @@ SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_RECONCILIATION_AGGREGATE_MAX_BYTES = (
     * SIDECAR_SPAWN_PROVIDER_RECONCILIATION_PAYLOAD_MAX_BYTES
 )
 
+#: The frozen maximum cardinality of one occurrence's complete v14
+#: child-job binding batch, mirroring the frozen d3a batch bound. The
+#: bound is a read resource ceiling only; a batch beyond it is typed
+#: fixed-text corruption, never a truncated view.
+SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS = 64
+
+#: One row beyond the frozen binding batch bound detects overflow, so
+#: each ordered binding read fetches at most 65 rows and never
+#: materializes an unbounded result.
+_CHILD_BINDING_READ_LIMIT = SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS + 1
+
+#: The frozen maximum size of any one persisted binding payload BLOB,
+#: mirroring the pure d3b codec's payload bound (restated here because
+#: a persistence module must not import the application codec); the
+#: one bound covers each row's four payload columns.
+SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES = 1_048_576
+
+#: The frozen maximum aggregate of the binding payload lengths across
+#: one occurrence-scoped batch — the frozen batch bound times the four
+#: payload columns of one row times the per-payload byte bound — a
+#: proof resource ceiling checked in the same bounded scalar preflight
+#: before any payload byte is materialized, and never an admission,
+#: retry, deadline, or scheduler rule.
+SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_AGGREGATE_MAX_BYTES = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS
+    * SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES
+    * 4
+)
+
 #: The valid V3-04V1 occurrence value permits an empty checkpoint
 #: tuple, so the audit's read view permits the one empty-prefix shape
 #: exactly as the Codex scope correction froze it: a strictly valid
@@ -399,6 +458,13 @@ _MANIFEST_ACCEPTANCE_BOUNDARY = 2
 #: sequence-3 SPAWN INTENT), so a spawn-attempt batch over a shorter
 #: prefix is present inconsistent history, never an observation.
 _SPAWN_INTENT_SEQUENCE = 3
+
+#: The fixed checkpoint sequence every v14 binding row's source
+#: checkpoint binds through (the d3a write contract requires the exact
+#: sequence-4 SPAWN COMPLETED record), so a binding batch over a
+#: shorter prefix is present inconsistent history, never an
+#: observation and never registration evidence.
+_CHILD_BINDING_SEQUENCE = 4
 
 _MALFORMED_OCCURRENCE_TEXT = (
     "the durable prepare/spawn audit scene read requires one exact "
@@ -615,6 +681,38 @@ _PROVIDER_RECONCILIATION_DUPLICATE_TEXT = (
     "corrupt rows are never deduplicated or repaired"
 )
 
+_CHILD_BINDING_BATCH_OVERSIZED_TEXT = (
+    "the persisted child-job binding rows of one occurrence are "
+    "beyond the frozen audit batch bound; corrupt rows are never "
+    "truncated or repaired"
+)
+
+_CHILD_BINDING_PAYLOAD_OVERSIZED_TEXT = (
+    "a persisted child-job binding payload length of one occurrence "
+    "is malformed or beyond the frozen binding payload bound; corrupt "
+    "rows are never truncated or repaired"
+)
+
+_CHILD_BINDING_AGGREGATE_OVERSIZED_TEXT = (
+    "the persisted child-job binding payload lengths of one "
+    "occurrence are together beyond the frozen audit aggregate bound; "
+    "the bound is a proof resource ceiling and corrupt rows are never "
+    "truncated or repaired"
+)
+
+_CHILD_BINDING_CORRUPT_TEXT = (
+    "a persisted child-job binding row of one occurrence does not "
+    "carry the exact parent identity of its occurrence registration "
+    "or the frozen v14 binding row shape of its unit; corrupt rows "
+    "are never normalized or repaired"
+)
+
+_CHILD_BINDING_DUPLICATE_TEXT = (
+    "the persisted child-job binding rows of one occurrence repeat "
+    "one unit ordinal, binding identity, child job, spec, or unit; "
+    "corrupt rows are never deduplicated or repaired"
+)
+
 _SCENE_SHAPE_TEXT = (
     "the durable prepare/spawn audit scene requires one bounded exact "
     "occurrence id, one parent DomainJob with the sidecar parent "
@@ -626,13 +724,139 @@ _SCENE_SHAPE_TEXT = (
     "batch requiring its sequence-3 chain — one optional exact "
     "manifest record bound to the occurrence, one bounded exact "
     "tuple of occurrence-bound spawn-attempt records with unique unit "
-    "ordinals, and the bounded occurrence-bound c4b2 authorization, "
+    "ordinals, the bounded occurrence-bound c4b2 authorization, "
     "c4b2 original-outcome, and c4b3a observation batches whose every "
     "row binds this occurrence, whose authorizations bind the batch's "
     "own c4b1 requests, whose outcomes bind their authorization, and "
     "whose observations bind their exact original outcome with unique "
-    "identities and at most the frozen c4b3a rows per authorization"
+    "identities and at most the frozen c4b3a rows per authorization, "
+    "and the bounded occurrence-bound v14 child-job binding batch "
+    "whose every row carries exactly the frozen binding column set "
+    "with exact scalar classes, a strictly ascending unique unit "
+    "ordinal, and this occurrence, and whose presence requires the "
+    "sequence-4 chain its every row binds"
 )
+
+#: The exact 42 frozen-v14 columns of one child-job binding row,
+#: restated from the d3a relation (the d3c1 structural read restates
+#: the same set) because a persistence module must not import the
+#: application codec that owns the semantic validator.
+_CHILD_BINDING_COLUMNS: tuple[str, ...] = (
+    "binding_id",
+    "binding_schema_version",
+    "occurrence_id",
+    "source_checkpoint_id",
+    "source_checkpoint_sequence",
+    "source_checkpoint_phase",
+    "source_checkpoint_kind",
+    "source_checkpoint_fingerprint",
+    "child_job_id",
+    "parent_job_id",
+    "parent_job_fingerprint",
+    "descriptor_contract_version",
+    "descriptor_id",
+    "descriptor_fingerprint",
+    "inventory_contract_version",
+    "inventory_id",
+    "inventory_fingerprint",
+    "spec_contract_version",
+    "spec_id",
+    "spec_fingerprint",
+    "unit_id",
+    "unit_ordinal",
+    "unit_fingerprint",
+    "proof_id",
+    "proof_fingerprint",
+    "accepted_external_handle",
+    "batch_unit_count",
+    "source_payload",
+    "source_payload_sha256",
+    "envelope_payload",
+    "envelope_fingerprint",
+    "child_job_snapshot",
+    "child_job_fingerprint",
+    "child_created_at",
+    "child_scheduled_at",
+    "child_deadline_at",
+    "child_max_attempts",
+    "child_input_ref",
+    "child_input_hash",
+    "child_input_payload",
+    "child_input_payload_sha256",
+    "registered_at",
+)
+
+#: The binding columns that must be exact bounded non-empty text.
+_CHILD_BINDING_TEXT_COLUMNS: frozenset[str] = frozenset(
+    {
+        "binding_id",
+        "occurrence_id",
+        "source_checkpoint_id",
+        "source_checkpoint_phase",
+        "source_checkpoint_kind",
+        "child_job_id",
+        "parent_job_id",
+        "descriptor_id",
+        "inventory_id",
+        "spec_id",
+        "unit_id",
+        "proof_id",
+        "accepted_external_handle",
+        "child_created_at",
+        "child_scheduled_at",
+        "child_deadline_at",
+        "child_input_ref",
+        "registered_at",
+    }
+)
+
+#: The binding columns that must be exact lowercase SHA-256 digests.
+_CHILD_BINDING_DIGEST_COLUMNS: frozenset[str] = frozenset(
+    {
+        "source_checkpoint_fingerprint",
+        "parent_job_fingerprint",
+        "descriptor_fingerprint",
+        "inventory_fingerprint",
+        "spec_fingerprint",
+        "unit_fingerprint",
+        "proof_fingerprint",
+        "source_payload_sha256",
+        "envelope_fingerprint",
+        "child_job_fingerprint",
+        "child_input_hash",
+        "child_input_payload_sha256",
+    }
+)
+
+#: The binding columns that must be exact integers.
+_CHILD_BINDING_INT_COLUMNS: frozenset[str] = frozenset(
+    {
+        "binding_schema_version",
+        "source_checkpoint_sequence",
+        "descriptor_contract_version",
+        "inventory_contract_version",
+        "spec_contract_version",
+        "unit_ordinal",
+        "batch_unit_count",
+        "child_max_attempts",
+    }
+)
+
+#: The binding columns that must be exact non-empty bounded bytes.
+_CHILD_BINDING_BLOB_COLUMNS: frozenset[str] = frozenset(
+    {
+        "source_payload",
+        "envelope_payload",
+        "child_job_snapshot",
+        "child_input_payload",
+    }
+)
+
+#: The frozen identifier-length ceiling of every binding text column,
+#: restated from the pure d3b codec's bound (every column the writer
+#: persists — ids, handles, timestamps, and the canonical registration
+#: spelling — is at most this long).
+_CHILD_BINDING_TEXT_MAX_LENGTH = 256
 
 _SCENE_CONTRACT_TEXT = (
     "the strictly decoded durable truths of the occurrence do not "
@@ -695,7 +919,18 @@ class SidecarPrepareSpawnAuditScene:
     predecessor codec and binding-validated against the batch's own
     c4b1 requests and its own authorization/outcome pair chain, with
     unique identities and at most the frozen c4b3a observation rows
-    per authorization. The container is
+    per authorization, and — the e1c extension — the complete
+    occurrence-scoped frozen-v14 child-job binding batch of the same
+    read view as one bounded tuple of plain untrusted 42-column
+    row mappings in unit-ordinal order, every row fenced by the scene
+    contract to the exact frozen column set with exact scalar
+    classes, a strictly ascending unique unit ordinal, and this
+    occurrence, and the whole batch requiring the sequence-4 chain
+    its every row binds. The binding rows are carried as untrusted
+    structural comparison targets only: this container proves no
+    manifest-to-child binding semantics, no child currency, claim,
+    execution, output, delivery, or parent completion, and embeds no
+    child ``jobs`` projection or event-chain observation. The container is
     immutable with a fixed redacted repr. The scene is **UNTRUSTED /
     STRUCTURAL evidence of one consistent read view only** — it is
     never a completion gate, a GREEN or success claim, an
@@ -720,6 +955,7 @@ class SidecarPrepareSpawnAuditScene:
     provider_reconciliations: tuple[
         SidecarSpawnProviderReconciliationObservationRecord, ...
     ]
+    child_bindings: tuple[dict, ...]
 
     _REPR_TEXT = "<durable prepare/spawn audit read scene>"
 
@@ -910,6 +1146,90 @@ class SidecarPrepareSpawnAuditScene:
                 > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY
             ):
                 raise ValueError(_SCENE_SHAPE_TEXT)
+        # The e1c binding batch: the complete occurrence-scoped v14
+        # child-job binding rows of the same read view as one bounded
+        # tuple of plain untrusted 42-column mappings in unit-ordinal
+        # order. A binding row presupposes the sequence-4 SPAWN
+        # COMPLETED checkpoint its source columns bind, every row
+        # carries exactly the frozen column set with exact scalar
+        # classes and this occurrence, and no unit ordinal, binding,
+        # child, spec, or unit identity repeats across the batch. The
+        # rows stay untrusted structural comparison targets: no
+        # semantic binding proof runs here.
+        if (
+            type(self.child_bindings) is not tuple
+            or len(self.child_bindings)
+            > SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS
+        ):
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        if self.child_bindings and len(self.checkpoints) < (
+            _CHILD_BINDING_SEQUENCE
+        ):
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        expected_binding_columns = frozenset(_CHILD_BINDING_COLUMNS)
+        binding_ordinals: set[int] = set()
+        binding_ids: set[str] = set()
+        binding_child_ids: set[str] = set()
+        binding_spec_ids: set[str] = set()
+        binding_unit_ids: set[str] = set()
+        previous_binding_ordinal = 0
+        for row in self.child_bindings:
+            if (
+                type(row) is not dict
+                or len(row) != len(_CHILD_BINDING_COLUMNS)
+            ):
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            for key in row:
+                if type(key) is not str:
+                    raise ValueError(_SCENE_SHAPE_TEXT)
+            if set(row) != expected_binding_columns:
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            for column in _CHILD_BINDING_TEXT_COLUMNS:
+                value = row[column]
+                if (
+                    type(value) is not str
+                    or not value.strip()
+                    or len(value) > _CHILD_BINDING_TEXT_MAX_LENGTH
+                ):
+                    raise ValueError(_SCENE_SHAPE_TEXT)
+            for column in _CHILD_BINDING_DIGEST_COLUMNS:
+                value = row[column]
+                if (
+                    type(value) is not str
+                    or len(value) != 64
+                    or any(char not in _HEX_DIGITS for char in value)
+                ):
+                    raise ValueError(_SCENE_SHAPE_TEXT)
+            for column in _CHILD_BINDING_INT_COLUMNS:
+                if type(row[column]) is not int:
+                    raise ValueError(_SCENE_SHAPE_TEXT)
+            for column in _CHILD_BINDING_BLOB_COLUMNS:
+                value = row[column]
+                if (
+                    type(value) is not bytes
+                    or not value
+                    or len(value)
+                    > SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES
+                ):
+                    raise ValueError(_SCENE_SHAPE_TEXT)
+            if (
+                row["occurrence_id"] != self.occurrence_id
+                or not 1 <= row["unit_ordinal"]
+                <= SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS
+                or row["unit_ordinal"] <= previous_binding_ordinal
+                or row["unit_ordinal"] in binding_ordinals
+                or row["binding_id"] in binding_ids
+                or row["child_job_id"] in binding_child_ids
+                or row["spec_id"] in binding_spec_ids
+                or row["unit_id"] in binding_unit_ids
+            ):
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            previous_binding_ordinal = row["unit_ordinal"]
+            binding_ordinals.add(row["unit_ordinal"])
+            binding_ids.add(row["binding_id"])
+            binding_child_ids.add(row["child_job_id"])
+            binding_spec_ids.add(row["spec_id"])
+            binding_unit_ids.add(row["unit_id"])
 
     def __repr__(self) -> str:
         return self._REPR_TEXT
@@ -1037,7 +1357,14 @@ class SidecarPrepareSpawnAuditReadRepository:
         with every selected row's redundant occurrence binding
         validated against the requested occurrence, so a cross-wired
         related row is typed corruption, never a silently omitted
-        row; the deferred
+        row, and — the e1c extension — the complete occurrence-scoped
+        v14 child-job binding batch after the same bounded scalar
+        cardinality/length/aggregate preflight over each row's unit
+        ordinal and four payload BLOB byte lengths, scoped the same
+        two-arm way over this read view's own checkpoint keys, copied
+        as exact untrusted 42-column structural mappings without one
+        child ``jobs`` projection, event-chain, or child input
+        publication read; the deferred
         snapshot starts with the first scoped read and the returned
         scene describes exactly that completed read view with no
         ongoing fence. Every projection, event, checkpoint, manifest,
@@ -1401,6 +1728,7 @@ class SidecarPrepareSpawnAuditReadRepository:
         provider_observations = self._provider_reconciliation_batch(
             occurrence_id, provider_attempts, provider_outcomes
         )
+        child_bindings = self._child_binding_batch(occurrence_id, checkpoints)
         # The final assembly reruns the frozen scene contract — the
         # sidecar parent contract, the bounded non-empty checkpoint
         # tuple in fixed sequence order, the manifest presence fence,
@@ -1421,6 +1749,7 @@ class SidecarPrepareSpawnAuditReadRepository:
                 provider_attempts=provider_attempts,
                 provider_outcomes=provider_outcomes,
                 provider_reconciliations=provider_observations,
+                child_bindings=child_bindings,
             ),
             _SCENE_CONTRACT_TEXT,
         )
@@ -1795,6 +2124,118 @@ class SidecarPrepareSpawnAuditReadRepository:
         )
         return tuple(records)
 
+    # -- the e1c child binding batch read ---------------------------------------
+
+    def _child_binding_batch(
+        self,
+        occurrence_id: str,
+        checkpoints: tuple[SidecarCheckpointRecord, ...],
+    ) -> tuple[dict, ...]:
+        """The one ordered v14 child-job binding batch of this read view.
+
+        The bounded scalar preflight proves the batch cardinality,
+        every row's unit ordinal, and all four of every row's payload
+        BLOB UTF-8 byte lengths — measured through ``length(CAST(... AS
+        BLOB))`` — at most 65 scalar rows ordered by unit ordinal, each
+        length within the frozen binding byte bound and all lengths
+        together within the frozen binding aggregate bound — before one
+        payload byte is materialized. The batch scope is the requested
+        occurrence together with the same read view's own bounded
+        checkpoint keys, so a row whose redundant occurrence column was
+        corrupted toward another registered occurrence while its
+        ``source_checkpoint_id`` still binds this view's checkpoint
+        chain is selected and rejected, never silently omitted. Every
+        selected row's redundant occurrence binding is validated
+        against the requested occurrence before it is copied, the
+        exact 42-column values are materialized cell by cell under the
+        SQL origin fence, and the copied batch is fenced for exact
+        scalar classes, ordinal order, and identity uniqueness by the
+        frozen scene contract — untrusted structural comparison
+        targets only. No child ``jobs`` projection or event-chain row
+        and no child input publication byte is ever read here, and no
+        semantic binding proof runs.
+        """
+
+        where, parameters = _occurrence_or_keys_scope(
+            occurrence_id,
+            tuple(record.checkpoint_id for record in checkpoints),
+            "source_checkpoint_id",
+        )
+        lengths = self._rows(
+            "SELECT unit_ordinal, length(CAST(source_payload AS BLOB)), "
+            "length(CAST(envelope_payload AS BLOB)), "
+            "length(CAST(child_job_snapshot AS BLOB)), "
+            "length(CAST(child_input_payload AS BLOB)) "
+            "FROM daily_review_sidecar_child_job_bindings "
+            f"{where} ORDER BY unit_ordinal LIMIT ?",
+            parameters + (_CHILD_BINDING_READ_LIMIT,),
+            limit=_CHILD_BINDING_READ_LIMIT,
+        )
+        if len(lengths) >= _CHILD_BINDING_READ_LIMIT:
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _CHILD_BINDING_BATCH_OVERSIZED_TEXT
+            )
+        aggregate = 0
+        for length_row in lengths:
+            ordinal = _cell(length_row, 0)
+            if (
+                type(ordinal) is not int
+                or not 1
+                <= ordinal
+                <= SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS
+            ):
+                raise SidecarPrepareSpawnAuditReadCorruption(
+                    _CHILD_BINDING_CORRUPT_TEXT
+                )
+            for index in range(1, 5):
+                length = _cell(length_row, index)
+                if (
+                    type(length) is not int
+                    or length <= 0
+                    or length
+                    > SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES
+                ):
+                    raise SidecarPrepareSpawnAuditReadCorruption(
+                        _CHILD_BINDING_PAYLOAD_OVERSIZED_TEXT
+                    )
+                aggregate += length
+        if aggregate > (
+            SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_AGGREGATE_MAX_BYTES
+        ):
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _CHILD_BINDING_AGGREGATE_OVERSIZED_TEXT
+            )
+        if not lengths:
+            return ()
+        rows = self._rows(
+            "SELECT * FROM daily_review_sidecar_child_job_bindings "
+            f"{where} ORDER BY unit_ordinal LIMIT ?",
+            parameters + (_CHILD_BINDING_READ_LIMIT,),
+            limit=_CHILD_BINDING_READ_LIMIT,
+        )
+        if len(rows) >= _CHILD_BINDING_READ_LIMIT:
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _CHILD_BINDING_BATCH_OVERSIZED_TEXT
+            )
+        copied: list = []
+        for row in rows:
+            _require_selected_row_occurrence(
+                row, occurrence_id, _CHILD_BINDING_CORRUPT_TEXT
+            )
+            copied.append(
+                _compare(
+                    lambda value=row: {
+                        column: _cell(value, column)
+                        for column in _CHILD_BINDING_COLUMNS
+                    }
+                )
+            )
+        _strictly(
+            lambda: _require_unique_child_bindings(copied),
+            _CHILD_BINDING_DUPLICATE_TEXT,
+        )
+        return tuple(copied)
+
     def _rollback(self) -> bool:
         """Best-effort rollback; reports whether cleanup succeeded.
 
@@ -1915,6 +2356,36 @@ def _require_unique_provider_reconciliations(observations: list) -> None:
             > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY
         ):
             raise ValueError("provider history beyond the frozen bound")
+
+
+def _require_unique_child_bindings(rows: list) -> None:
+    """Fence the binding batch's structure; raise on any repeat.
+
+    Pure comparison over already-copied row mappings only: every unit
+    ordinal stays strictly ascending, and every binding id, child job,
+    spec, and unit identity is unique across the whole bounded batch.
+    """
+
+    previous_ordinal = 0
+    binding_ids: set[str] = set()
+    child_job_ids: set[str] = set()
+    spec_ids: set[str] = set()
+    unit_ids: set[str] = set()
+    for row in rows:
+        ordinal = row["unit_ordinal"]
+        if (
+            ordinal <= previous_ordinal
+            or row["binding_id"] in binding_ids
+            or row["child_job_id"] in child_job_ids
+            or row["spec_id"] in spec_ids
+            or row["unit_id"] in unit_ids
+        ):
+            raise ValueError("repeated child binding identity")
+        previous_ordinal = ordinal
+        binding_ids.add(row["binding_id"])
+        child_job_ids.add(row["child_job_id"])
+        spec_ids.add(row["spec_id"])
+        unit_ids.add(row["unit_id"])
 
 
 def _occurrence_or_keys_scope(

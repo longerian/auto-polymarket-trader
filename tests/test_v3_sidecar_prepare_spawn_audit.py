@@ -1,10 +1,12 @@
-"""V3-04V3e1b occurrence-scoped PREPARE/SPAWN evidence audit tests.
+"""V3-04V3e1b/e1c occurrence-scoped PREPARE/SPAWN evidence audit tests.
 
 Exercises the frozen contracts of
 ``docs/architecture/2026-10-23-v3-04v3e1a-occurrence-scoped-prepare-
-spawn-audit-plan.md`` and its V3-04V3e1b extension
+spawn-audit-plan.md``, its V3-04V3e1b extension
 ``docs/architecture/2026-10-23-v3-04v3e1b-terminal-inventory-
-fingerprint-audit-plan.md`` over both surfaces — the read-only durable
+fingerprint-audit-plan.md``, and its V3-04V3e1c extension
+``docs/architecture/2026-10-23-v3-04v3e1c-child-registration-binding-
+batch-audit-adr.md`` over both surfaces — the read-only durable
 prepare/spawn audit scene repository seam
 (:mod:`trader.persistence.sidecar_prepare_spawn_audit_read`) and the
 read-only application audit composition
@@ -31,9 +33,21 @@ contracts, **and** — the e1b extension — with its c4c1
 terminal-inventory pair independently rebuilt from the same read
 view's own persisted c4b1/c4b2/c4b3a provider rows through the
 unchanged c4b3b terminal derivation and the c4c1 canonical
-payload/id builders — is
-``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN`` and
-never GREEN, complete, successful, or permission to continue; a
+payload/id builders — is classified — the e1c extension — by its
+complete occurrence-scoped v14 child binding batch alone: no binding
+rows over the verified pair is
+``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_ABSENT_
+DOWNSTREAM_UNPROVEN`` (the precise missing-registration-evidence
+observation, never a claim that the provider call or registration did
+not occur), and only the complete unique batch that exactly equals
+the batch freshly re-derived through the public c4d1 projector, d4c1
+policy, and d3b encoders over the same read view's validated facts —
+every payload byte, every copied fingerprint, the initial scheduled
+snapshot, the deterministic binding id, and the one identical
+canonical registration timestamp — is
+``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_VERIFIED_
+DOWNSTREAM_UNPROVEN``, never GREEN, complete, successful, or
+permission to continue; a
 strictly valid empty work-items plan is
 ``ZERO_EXPECTED_TASKS``, an observation and never a success;
 SQL/transaction uncertainty is ``READ_UNAVAILABLE``;
@@ -51,12 +65,21 @@ re-fingerprinted, aliased, or over-limit provider fact — a payload
 inside the per-row character count but beyond its UTF-8 byte budget
 included, rejected by the byte-measuring scalar preflight before any
 payload byte is materialized — whose rebuilt
-inventory pair cannot equal the sequence-4-carried pair — is
+inventory pair cannot equal the sequence-4-carried pair, and — the
+e1c extension — any partial, extra, duplicate, misordered,
+repeated-identity, wrong-source, cross-occurrence, cross-unit,
+stale-source, re-fingerprinted, forged-binding-id,
+initial-snapshot-mismatch, unknown-version, over-limit,
+oversized-payload, inconsistent-timestamp, noncanonical-timestamp,
+or expired-policy-source binding row — is
 ``CORRUPT_OR_UNSUPPORTED``, never downgraded to
 absence. Expected work comes only from the strictly persisted c3c1
 manifest; no caller expected count, LLM, provider, or c4c2 completion
-is ever an anchor, and the missing-SPAWN case is observed without
-requiring a genuine completion to detect its absence. No id, handle,
+is ever an anchor, the missing-SPAWN case is observed without
+requiring a genuine completion to detect its absence, and the binding
+batch is read in the same one snapshot without one child ``jobs``
+projection, event-chain, or child input publication byte ever being
+read. No id, handle,
 ref, digest, payload, SQL, or hostile exception text ever escapes
 into an error, repr, or chained context; multi-row reads iterate the
 cursor bounded and never call ``fetchall``. Closed guards prove the two
@@ -70,13 +93,15 @@ surface is added. No provider, network, process, credential, V2, or
 """
 
 import ast
+import contextlib
 import dataclasses
 import hashlib
 import importlib.util
 import inspect
+import json
 import sqlite3
 import traceback
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -88,12 +113,27 @@ from trader.application import (
     SidecarPrepareSpawnAuditObservation,
     audit_sidecar_prepare_spawn_evidence,
 )
+from trader.application.sidecar_child_binding_evidence import (
+    SIDECAR_CHILD_BINDING_SCHEMA_VERSION,
+    encode_sidecar_child_binding_envelope,
+    encode_sidecar_child_binding_source_payload,
+    encode_sidecar_child_input_payload,
+    encode_sidecar_child_job_snapshot,
+)
+from trader.application.sidecar_child_envelope_policy import (
+    derive_sidecar_child_envelope_policy,
+)
+from trader.application.sidecar_child_job_spec import (
+    project_sidecar_child_job_specs,
+)
 from trader.application.sidecar_spawn_terminal_inventory import (
     SidecarSpawnTerminalInventoryClassification,
 )
 from trader.jobs import (
     SIDECAR_CHECKPOINT_SEQUENCE,
     DailyReviewSidecarPrepareManifest,
+    DomainJob,
+    JobStatus,
     SidecarCheckpointCommand,
     SidecarCheckpointKind,
     SidecarEvidenceRef,
@@ -102,8 +142,10 @@ from trader.jobs import (
     sidecar_prepare_manifest_payload,
 )
 from trader.persistence import (
+    SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES,
     SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET,
     SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES,
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS,
     CandidateStore,
@@ -111,11 +153,14 @@ from trader.persistence import (
     SidecarPrepareSpawnAuditReadRejection,
     SidecarPrepareSpawnAuditReadUnavailable,
 )
-from trader.persistence.serialization import canonical_json, sha256_hex
+from trader.persistence.serialization import canonical_json, format_utc, sha256_hex
 from trader.persistence.sidecar_checkpoint import (
     derive_sidecar_checkpoint_id,
     encode_sidecar_evidence,
     sidecar_checkpoint_semantic_fingerprint,
+)
+from trader.persistence.sidecar_child_registration_store import (
+    _derive_binding_id,
 )
 from trader.persistence.sidecar_prepare_manifest import (
     sidecar_prepare_manifest_row,
@@ -148,6 +193,17 @@ _SPEC.loader.exec_module(c4c2)
 c4b1 = c4c2.c4b1
 c4b2 = c4c2.c4b2
 
+# The focused d4c2 registration suite is the single source of the
+# frozen-clock genuine completion harness (and, under POSIX, the real
+# registration writer) the e1c child-batch tests reuse; loading it
+# file-direct keeps this suite synchronized with the genuine chain.
+_REGISTRATION_SPEC = importlib.util.spec_from_file_location(
+    "focused_registration_prepare_spawn_audit_scene",
+    Path(__file__).resolve().parent / "test_v3_sidecar_child_registration.py",
+)
+registration = importlib.util.module_from_spec(_REGISTRATION_SPEC)
+_REGISTRATION_SPEC.loader.exec_module(registration)
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CHECKPOINT_TABLE = "daily_review_sidecar_checkpoints"
 MANIFEST_TABLE = "daily_review_sidecar_prepare_manifests"
@@ -157,6 +213,7 @@ PROVIDER_OUTCOME_TABLE = "daily_review_sidecar_spawn_provider_outcomes"
 PROVIDER_RECONCILIATION_TABLE = (
     "daily_review_sidecar_spawn_provider_reconciliations"
 )
+CHILD_BINDING_TABLE = "daily_review_sidecar_child_job_bindings"
 HOSTILE_TEXT = "HOSTILE-sentinel-VALUE-qqq"
 HOSTILE_SQL_TEXT = "HOSTILE-sqlite-SENTINEL-text"
 SCENE_REPR = "<durable prepare/spawn audit read scene>"
@@ -172,6 +229,14 @@ SPAWN_PRESENT = (
     SidecarPrepareSpawnAuditClassification
     .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN
 )
+CHILD_ABSENT = (
+    SidecarPrepareSpawnAuditClassification
+    .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_ABSENT_DOWNSTREAM_UNPROVEN
+)
+CHILD_VERIFIED = (
+    SidecarPrepareSpawnAuditClassification
+    .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_VERIFIED_DOWNSTREAM_UNPROVEN
+)
 ZERO_TASKS = SidecarPrepareSpawnAuditClassification.ZERO_EXPECTED_TASKS
 READ_UNAVAILABLE = (
     SidecarPrepareSpawnAuditClassification.READ_UNAVAILABLE
@@ -183,6 +248,8 @@ _THE_CLASSIFICATION_VOCABULARY = frozenset(
         MISSING_PLAN,
         SPAWN_MISSING,
         SPAWN_PRESENT,
+        CHILD_ABSENT,
+        CHILD_VERIFIED,
         ZERO_TASKS,
         READ_UNAVAILABLE,
         CORRUPT,
@@ -513,6 +580,57 @@ CREATE TABLE {SPAWN_ATTEMPT_TABLE} (
   requested_at TEXT NOT NULL,
   recorded_at TEXT NOT NULL,
   payload_json TEXT NOT NULL
+)
+"""
+
+#: One relaxed rebuild of the audited v14 binding relation for
+#: out-of-contract row shapes and counts: identical columns and the
+#: binding-id primary key, but none of the CHECK/foreign-key fences the
+#: genuine generation enforces.
+_RELAXED_CHILD_BINDING_DDL = f"""
+CREATE TABLE {CHILD_BINDING_TABLE} (
+  binding_id TEXT NOT NULL PRIMARY KEY,
+  binding_schema_version INTEGER NOT NULL,
+  occurrence_id TEXT NOT NULL,
+  source_checkpoint_id TEXT NOT NULL,
+  source_checkpoint_sequence INTEGER NOT NULL,
+  source_checkpoint_phase TEXT NOT NULL,
+  source_checkpoint_kind TEXT NOT NULL,
+  source_checkpoint_fingerprint TEXT NOT NULL,
+  child_job_id TEXT NOT NULL,
+  parent_job_id TEXT NOT NULL,
+  parent_job_fingerprint TEXT NOT NULL,
+  descriptor_contract_version INTEGER NOT NULL,
+  descriptor_id TEXT NOT NULL,
+  descriptor_fingerprint TEXT NOT NULL,
+  inventory_contract_version INTEGER NOT NULL,
+  inventory_id TEXT NOT NULL,
+  inventory_fingerprint TEXT NOT NULL,
+  spec_contract_version INTEGER NOT NULL,
+  spec_id TEXT NOT NULL,
+  spec_fingerprint TEXT NOT NULL,
+  unit_id TEXT NOT NULL,
+  unit_ordinal INTEGER NOT NULL,
+  unit_fingerprint TEXT NOT NULL,
+  proof_id TEXT NOT NULL,
+  proof_fingerprint TEXT NOT NULL,
+  accepted_external_handle TEXT NOT NULL,
+  batch_unit_count INTEGER NOT NULL,
+  source_payload BLOB NOT NULL,
+  source_payload_sha256 TEXT NOT NULL,
+  envelope_payload BLOB NOT NULL,
+  envelope_fingerprint TEXT NOT NULL,
+  child_job_snapshot BLOB NOT NULL,
+  child_job_fingerprint TEXT NOT NULL,
+  child_created_at TEXT NOT NULL,
+  child_scheduled_at TEXT NOT NULL,
+  child_deadline_at TEXT NOT NULL,
+  child_max_attempts INTEGER NOT NULL,
+  child_input_ref TEXT NOT NULL,
+  child_input_hash TEXT NOT NULL,
+  child_input_payload BLOB NOT NULL,
+  child_input_payload_sha256 TEXT NOT NULL,
+  registered_at TEXT NOT NULL
 )
 """
 
@@ -1100,8 +1218,12 @@ def test_an_exact_valid_spawn_completed_boundary_verifies_the_inventory_pair(
         value = reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
         assert len(value.checkpoints) == 4
         assert len(value.spawn_attempts) == 4
+        assert value.child_bindings == ()
         observation = _audit(reader)
-        assert observation.classification is SPAWN_PRESENT
+        # The e1c refinement: the verified sequence-4 view with no
+        # binding rows reports exactly the missing-registration-evidence
+        # observation — never the e1b combined member, never GREEN.
+        assert observation.classification is CHILD_ABSENT
         assert observation.checkpoint_head_sequence == 4
         assert observation.expected_task_count == 4
         assert observation.observed_spawn_unit_count == 4
@@ -1126,7 +1248,7 @@ def test_an_advanced_valid_head_keeps_the_historical_spawn_slot(tmp_path, head):
         _committed(scene)
         _extend_chain(scene.repository, head)
         observation = _audit(_reader(scene.store))
-        assert observation.classification is SPAWN_PRESENT
+        assert observation.classification is CHILD_ABSENT
         assert observation.checkpoint_head_sequence == head
         _clean_observation(observation)
 
@@ -1136,7 +1258,7 @@ def test_a_terminal_parent_is_an_observation_never_success(tmp_path):
         _committed(scene)
         c4b1._complete_parent(scene.store)
         observation = _audit(_reader(scene.store))
-        assert observation.classification is SPAWN_PRESENT
+        assert observation.classification is CHILD_ABSENT
         assert observation.parent_status is c4b1.JobStatus.COMPLETED
         _clean_observation(observation)
 
@@ -1939,9 +2061,12 @@ def _rebuild(value):
         completion,
         (completion.evidence[0].ref, completion.evidence[0].sha256),
     )
-    return composition_module._rebuild_terminal_inventory(
-        value, completion, value.checkpoints[2], descriptor
+    classification, inventory_id, fingerprint, payload_bytes, proofs = (
+        composition_module._rebuild_terminal_inventory(
+            value, completion, value.checkpoints[2], descriptor
+        )
     )
+    return classification, inventory_id, fingerprint, payload_bytes, proofs
 
 
 def test_independent_rebuild_matches_the_genuine_original_truth_pair(tmp_path):
@@ -1968,8 +2093,8 @@ def test_independent_rebuild_matches_the_genuine_original_truth_pair(tmp_path):
         assert len(value.provider_attempts) == 4
         assert len(value.provider_outcomes) == 4
         assert value.provider_reconciliations == ()
-        classification, inventory_id, fingerprint, payload_bytes = _rebuild(
-            value
+        classification, inventory_id, fingerprint, payload_bytes, _proofs = (
+            _rebuild(value)
         )
         assert classification is (
             SidecarSpawnTerminalInventoryClassification.ALL_ACCEPTED
@@ -1980,7 +2105,7 @@ def test_independent_rebuild_matches_the_genuine_original_truth_pair(tmp_path):
         )
         assert hashlib.sha256(payload_bytes).hexdigest() == fingerprint
         observation = _audit(_reader(scene.store))
-        assert observation.classification is SPAWN_PRESENT
+        assert observation.classification is CHILD_ABSENT
         _clean_observation(observation)
 
 
@@ -2002,8 +2127,8 @@ def test_independent_rebuild_matches_the_genuine_reconciled_pair(tmp_path):
         assert len(value.provider_attempts) == 4
         assert len(value.provider_outcomes) == 4
         assert len(value.provider_reconciliations) == 4
-        classification, inventory_id, fingerprint, payload_bytes = _rebuild(
-            value
+        classification, inventory_id, fingerprint, payload_bytes, _proofs = (
+            _rebuild(value)
         )
         assert classification is (
             SidecarSpawnTerminalInventoryClassification.ALL_ACCEPTED
@@ -2014,7 +2139,7 @@ def test_independent_rebuild_matches_the_genuine_reconciled_pair(tmp_path):
         )
         assert hashlib.sha256(payload_bytes).hexdigest() == fingerprint
         observation = _audit(_reader(scene.store))
-        assert observation.classification is SPAWN_PRESENT
+        assert observation.classification is CHILD_ABSENT
         _clean_observation(observation)
 
 
@@ -2088,7 +2213,7 @@ def test_a_rejected_unit_rebuild_is_never_a_positive_classification(tmp_path):
         )
         _rewrite_outcome(scene.store, rejected)
         value = _scene_value(scene.store)
-        classification, _id, _fingerprint, _bytes = _rebuild(value)
+        classification, _id, _fingerprint, _bytes, _proofs = _rebuild(value)
         # The rebuild still succeeds — terminal rejected truth is
         # derivable — but a committed sequence-4 boundary can carry
         # only a nonempty all-accepted inventory (the frozen c4c2
@@ -2487,10 +2612,10 @@ def test_a_cross_wired_reconciliation_row_never_hides_a_terminal_decision(
         _commit_original_and_reconciled_inventory(scene)
         other = _register_second_occurrence(scene.store)
         reader = _reader(scene.store)
-        # The fixture genuinely reaches the positive classification
-        # before any corruption: the committed all-accepted pair rebuilds
+        # The fixture genuinely reaches the positive vocabulary before
+        # any corruption: the committed all-accepted pair rebuilds
         # exactly over the persisted terminal truths.
-        assert _audit(reader).classification is SPAWN_PRESENT
+        assert _audit(reader).classification is CHILD_ABSENT
         value = _scene_value(scene.store)
         assert len(value.provider_reconciliations) == 3
         existing = value.provider_reconciliations[0].observation
@@ -2790,6 +2915,777 @@ def test_scene_provider_fences_reject_hostile_values(tmp_path):
             dataclasses.replace(value, occurrence_id="occ-other")
 
 
+# -- matrix 8: the e1c child registration and binding batch audit ------------
+
+
+#: One frozen in-lifetime registration scene: the store clock freezes
+#: at the recorded instant, the parent deadline extends far enough that
+#: the d4c1 policy's lifetime and cap checks hold, and the registration
+#: timestamp is one arbitrary canonical writer spelling.
+_E1C_RECORDED_AT = datetime(2026, 10, 21, 3, 0, tzinfo=UTC)
+_E1C_PARENT_DEADLINE = datetime(2027, 1, 5, 0, 0, tzinfo=UTC)
+_E1C_REGISTERED_AT = format_utc(datetime(2026, 10, 21, 3, 5, tzinfo=UTC))
+_E1C_ALT_REGISTERED_AT = format_utc(
+    datetime(2026, 11, 2, 7, 9, 8, 123456, tzinfo=UTC)
+)
+
+
+def _derived_batch(
+    completion,
+    parent,
+    *,
+    registered_at: str = _E1C_REGISTERED_AT,
+) -> list[tuple[DomainJob, dict]]:
+    """Derive the complete expected batch through the public chain only.
+
+    The genuine completion and durable parent are reprojected through
+    the unchanged public c4d1 projector, d4c1 policy, and d3b encoders —
+    never through the audit composition under test — so every derived
+    row is exactly the evidence the genuine writer would have
+    persisted, down to the deterministic binding id.
+    """
+
+    policy = derive_sidecar_child_envelope_policy(completion, parent)
+    specs = project_sidecar_child_job_specs(completion)
+    source = encode_sidecar_child_binding_source_payload(completion)
+    checkpoint = completion.checkpoint
+    pairs: list[tuple[DomainJob, dict]] = []
+    for spec, candidate in zip(specs, policy.candidates):
+        child = DomainJob(
+            identity=spec.job_identity,
+            status=JobStatus.SCHEDULED,
+            scheduled_at=candidate.scheduled_at,
+            deadline_at=candidate.deadline_at,
+            attempt_count=candidate.attempt_count,
+            max_attempts=candidate.max_attempts,
+            input_ref=candidate.input_ref,
+            input_hash=candidate.input_hash,
+            created_at=candidate.created_at,
+        )
+        snapshot = encode_sidecar_child_job_snapshot(child)
+        input_payload = encode_sidecar_child_input_payload(spec)
+        envelope = encode_sidecar_child_binding_envelope(
+            spec,
+            child,
+            policy.policy_key,
+            policy.policy_version,
+            input_payload.sha256,
+        )
+        # The public derivation is internally consistent: the freshly
+        # encoded bytes equal the policy result's carried payloads.
+        assert snapshot.payload == candidate.snapshot_payload.payload
+        assert envelope.payload == candidate.envelope_payload.payload
+        assert input_payload.payload == candidate.input_payload.payload
+        row = {
+            "binding_id": _derive_binding_id(
+                "occ-dr-1",
+                checkpoint.checkpoint_id,
+                spec.unit.ordinal,
+                spec.job_identity.job_id,
+            ),
+            "binding_schema_version": SIDECAR_CHILD_BINDING_SCHEMA_VERSION,
+            "occurrence_id": "occ-dr-1",
+            "source_checkpoint_id": checkpoint.checkpoint_id,
+            "source_checkpoint_sequence": checkpoint.sequence,
+            "source_checkpoint_phase": checkpoint.phase.value,
+            "source_checkpoint_kind": checkpoint.kind.value,
+            "source_checkpoint_fingerprint": checkpoint.semantic_fingerprint,
+            "child_job_id": spec.job_identity.job_id,
+            "parent_job_id": spec.parent_job_identity.job_id,
+            "parent_job_fingerprint": spec.parent_job_fingerprint,
+            "descriptor_contract_version": spec.descriptor_contract_version,
+            "descriptor_id": spec.descriptor_id,
+            "descriptor_fingerprint": spec.descriptor_fingerprint,
+            "inventory_contract_version": spec.inventory_contract_version,
+            "inventory_id": spec.inventory_id,
+            "inventory_fingerprint": spec.inventory_fingerprint,
+            "spec_contract_version": spec.spec_contract_version,
+            "spec_id": spec.spec_id,
+            "spec_fingerprint": spec.spec_fingerprint,
+            "unit_id": spec.unit.unit_id,
+            "unit_ordinal": spec.unit.ordinal,
+            "unit_fingerprint": spec.unit.unit_fingerprint,
+            "proof_id": spec.proof_id,
+            "proof_fingerprint": spec.proof_fingerprint,
+            "accepted_external_handle": spec.accepted_external_handle,
+            "batch_unit_count": len(specs),
+            "source_payload": source.payload,
+            "source_payload_sha256": source.sha256,
+            "envelope_payload": envelope.payload,
+            "envelope_fingerprint": envelope.sha256,
+            "child_job_snapshot": snapshot.payload,
+            "child_job_fingerprint": snapshot.sha256,
+            "child_created_at": child.created_at.isoformat(),
+            "child_scheduled_at": child.scheduled_at.isoformat(),
+            "child_deadline_at": child.deadline_at.isoformat(),
+            "child_max_attempts": child.max_attempts,
+            "child_input_ref": candidate.input_ref,
+            "child_input_hash": candidate.input_hash,
+            "child_input_payload": input_payload.payload,
+            "child_input_payload_sha256": input_payload.sha256,
+            "registered_at": registered_at,
+        }
+        pairs.append((child, row))
+    return pairs
+
+
+def _insert_binding_row(store: CandidateStore, row: dict) -> None:
+    columns = tuple(row)
+    store.conn.execute(
+        f"INSERT INTO {CHILD_BINDING_TABLE} ({','.join(columns)}) "
+        f"VALUES ({','.join('?' for _ in columns)})",
+        tuple(row[column] for column in columns),
+    )
+
+
+def _persist_batch(scene, pairs) -> None:
+    """Persist one complete derived batch through the genuine surfaces."""
+
+    job_repository = scene.store.job_repository()
+    for child, row in pairs:
+        job_repository.create(child)
+        _insert_binding_row(scene.store, row)
+
+
+@contextlib.contextmanager
+def _registered_scene(
+    tmp_path,
+    name: str,
+    *,
+    registered_at: str = _E1C_REGISTERED_AT,
+):
+    """One genuine completion plus its complete derived binding batch."""
+
+    with registration._genuine(
+        tmp_path,
+        name,
+        recorded_at=_E1C_RECORDED_AT,
+        parent_deadline=_E1C_PARENT_DEADLINE,
+    ) as (completion, parent, scene):
+        _persist_batch(
+            scene, _derived_batch(completion, parent, registered_at=registered_at)
+        )
+        yield completion, parent, scene
+
+
+def _stored_binding_rows(store: CandidateStore) -> list[dict]:
+    return [
+        dict(row)
+        for row in store.conn.execute(
+            f"SELECT * FROM {CHILD_BINDING_TABLE} ORDER BY unit_ordinal"
+        )
+    ]
+
+
+def test_a_complete_publicly_derived_batch_is_verified(tmp_path):
+    with _registered_scene(tmp_path, "e1c-verified.db") as (
+        completion,
+        parent,
+        scene,
+    ):
+        reader = _reader(scene.store)
+        value = _scene_value(scene.store)
+        assert len(value.child_bindings) == 4
+        observation = _audit(reader)
+        assert observation.classification is CHILD_VERIFIED
+        assert observation.checkpoint_head_sequence == 4
+        assert observation.expected_task_count == 4
+        assert observation.observed_spawn_unit_count == 4
+        assert observation.parent_status is JobStatus.RUNNING
+        _clean_observation(observation)
+        # The verified observation proves registration/binding
+        # structure only: it names no child current, started, claimed,
+        # executed, or successful state, and the observation object
+        # exposes no registration timestamp or child identity.
+        assert not hasattr(observation, "registered_at")
+        assert observation.expected_task_ids == tuple(
+            task.task_id
+            for item in value.manifest.manifest.work_items
+            for task in item.tasks
+        )
+
+
+def test_the_registration_timestamp_is_metadata_not_a_trust_anchor(
+    tmp_path,
+):
+    # Any canonical actual-UTC spelling verifies identically: the one
+    # writer-time field with no deterministic source is validated only
+    # as one identical canonical batch metadata spelling and never
+    # compared against any derived instant.
+    with _registered_scene(
+        tmp_path, "e1c-stamp.db", registered_at=_E1C_ALT_REGISTERED_AT
+    ) as (completion, parent, scene):
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CHILD_VERIFIED
+        _clean_observation(observation)
+
+
+def test_a_verified_pair_with_no_binding_rows_reports_missing_evidence(
+    tmp_path,
+):
+    with registration._genuine(
+        tmp_path,
+        "e1c-absent.db",
+        recorded_at=_E1C_RECORDED_AT,
+        parent_deadline=_E1C_PARENT_DEADLINE,
+    ) as (completion, parent, scene):
+        value = _scene_value(scene.store)
+        assert value.child_bindings == ()
+        observation = _audit(_reader(scene.store))
+        # The precise missing-registration-evidence observation: it
+        # states only that no binding rows exist in this read view —
+        # never that the provider call or the registration did not
+        # occur — and no expected task count was taken as trust.
+        assert observation.classification is CHILD_ABSENT
+        assert observation.expected_task_count == 4
+        _clean_observation(observation)
+
+
+def test_binding_rows_over_an_expired_policy_source_are_corruption(tmp_path):
+    # The one genuine shape whose d4c1 derivation rejects while every
+    # durable chain stays valid: the fixture command times sit inside
+    # the parent lifetime so the completion append passes its fence,
+    # while the store's real clock records the boundary after the
+    # parent deadline. No genuine batch could ever have been derived
+    # from this source, so present binding rows are corruption — and
+    # genuine absence over the same source stays the absent
+    # observation (pinned by the e1b matrix above, whose unfrozen
+    # scenes share exactly this shape).
+    with c4b1._attempt_scene(tmp_path, "expired.db", chain=3) as scene:
+        _committed(scene)
+        value = _scene_value(scene.store)
+        record = value.checkpoints[3]
+        assert record.recorded_at > value.parent_job.deadline_at
+        assert _audit(_reader(scene.store)).classification is CHILD_ABSENT
+        # Fabricated fence-passing rows re-pointed at this scene's own
+        # sequence-4 record, from a derivable policy scene.
+        with registration._genuine(
+            tmp_path,
+            "expired-source.db",
+            recorded_at=_E1C_RECORDED_AT,
+            parent_deadline=_E1C_PARENT_DEADLINE,
+        ) as (other_completion, other_parent, other_scene):
+            pairs = _derived_batch(other_completion, other_parent)
+        job_repository = scene.store.job_repository()
+        for child, row in pairs:
+            job_repository.create(child)
+            row = dict(row)
+            row["source_checkpoint_id"] = record.checkpoint_id
+            row["source_checkpoint_sequence"] = record.sequence
+            row["source_checkpoint_phase"] = record.phase.value
+            row["source_checkpoint_kind"] = record.kind.value
+            row["source_checkpoint_fingerprint"] = (
+                record.semantic_fingerprint
+            )
+            _insert_binding_row(scene.store, row)
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_partial_batch_is_corruption_never_absence(tmp_path):
+    with _registered_scene(tmp_path, "e1c-partial.db") as (_c, _p, scene):
+        scene.store.conn.execute(
+            f"DELETE FROM {CHILD_BINDING_TABLE} WHERE unit_ordinal = 4"
+        )
+        assert len(_stored_binding_rows(scene.store)) == 3
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_an_extra_unit_row_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-extra.db") as (_c, _p, scene):
+        _relax_table(
+            scene.store, CHILD_BINDING_TABLE, _RELAXED_CHILD_BINDING_DDL
+        )
+        rows = _stored_binding_rows(scene.store)
+        extra = dict(rows[0])
+        extra["unit_ordinal"] = len(rows) + 1
+        extra["binding_id"] = _derive_binding_id(
+            "occ-dr-1",
+            extra["source_checkpoint_id"],
+            extra["unit_ordinal"],
+            extra["child_job_id"],
+        )
+        _insert_binding_row(scene.store, extra)
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_repeated_unit_ordinal_is_typed_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-dup.db") as (_c, _p, scene):
+        _relax_table(
+            scene.store, CHILD_BINDING_TABLE, _RELAXED_CHILD_BINDING_DDL
+        )
+        rows = _stored_binding_rows(scene.store)
+        duplicate = dict(rows[0])
+        duplicate["binding_id"] = "v3cjb_" + "0" * 64
+        _insert_binding_row(scene.store, duplicate)
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        observation = _audit(reader)
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_repeated_child_identity_is_typed_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-repeat-id.db") as (_c, _p, scene):
+        _relax_table(
+            scene.store, CHILD_BINDING_TABLE, _RELAXED_CHILD_BINDING_DDL
+        )
+        rows = _stored_binding_rows(scene.store)
+        forged = dict(rows[0])
+        forged["unit_ordinal"] = len(rows) + 1
+        forged["binding_id"] = "v3cjb_" + "1" * 64
+        _insert_binding_row(scene.store, forged)
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_an_ordinal_gap_is_corruption_never_a_prefix(tmp_path):
+    with _registered_scene(tmp_path, "e1c-gap.db") as (_c, _p, scene):
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET unit_ordinal = 5 "
+            "WHERE unit_ordinal = 2"
+        )
+        value = _scene_value(scene.store)
+        assert [row["unit_ordinal"] for row in value.child_bindings] == (
+            [1, 3, 4, 5]
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_wrong_source_checkpoint_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-source.db") as (_c, _p, scene):
+        _relax_table(
+            scene.store, CHILD_BINDING_TABLE, _RELAXED_CHILD_BINDING_DDL
+        )
+        value = _scene_value(scene.store)
+        intent = value.checkpoints[2]
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET source_checkpoint_id = ?, "
+            "source_checkpoint_sequence = 3, "
+            "source_checkpoint_fingerprint = ? WHERE unit_ordinal = 1",
+            (intent.checkpoint_id, intent.semantic_fingerprint),
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_cross_occurrence_binding_row_is_typed_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-cross.db") as (_c, _p, scene):
+        second = _register_second_occurrence(scene.store)
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET occurrence_id = ? "
+            "WHERE unit_ordinal = 1",
+            (second,),
+        )
+        # The occurrence-only scope would silently omit the row; the
+        # checkpoint-key arm selects it and the redundant occurrence
+        # binding check rejects it before decode.
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        observation = _audit(reader)
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_cross_unit_input_payload_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-unit.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        second = rows[1]
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET child_input_payload = ?, "
+            "child_input_payload_sha256 = ?, child_input_hash = ?, "
+            "child_input_ref = ? WHERE unit_ordinal = 1",
+            (
+                second["child_input_payload"],
+                second["child_input_payload_sha256"],
+                second["child_input_hash"],
+                second["child_input_ref"],
+            ),
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_refingerprinted_initial_snapshot_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-snap.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        first, second = rows[0], rows[1]
+        # A self-consistent re-fingerprinting: unit 1 carries unit 2's
+        # complete snapshot bytes with the matching recomputed
+        # fingerprint — every digest agrees with its bytes, and only
+        # the audit's freshly derived policy snapshot detects it.
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET child_job_snapshot = ?, "
+            "child_job_fingerprint = ?, child_scheduled_at = ?, "
+            "child_deadline_at = ?, child_created_at = ? "
+            "WHERE unit_ordinal = 1",
+            (
+                second["child_job_snapshot"],
+                second["child_job_fingerprint"],
+                second["child_scheduled_at"],
+                second["child_deadline_at"],
+                second["child_created_at"],
+            ),
+        )
+        del first
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_refingerprinted_source_payload_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-refpd.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        decoded = json.loads(rows[0]["source_payload"].decode("utf-8"))
+        decoded["units"][0]["accepted_external_handle"] += "-forged"
+        forged = json.dumps(
+            decoded,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
+        digest = hashlib.sha256(forged).hexdigest()
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET source_payload = ?, "
+            "source_payload_sha256 = ?",
+            (forged, digest),
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_forged_binding_id_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-forged.db") as (_c, _p, scene):
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET binding_id = ? "
+            "WHERE unit_ordinal = 2",
+            ("v3cjb_" + "e" * 64,),
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_an_inconsistent_registration_timestamp_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-stamps.db") as (_c, _p, scene):
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET registered_at = ? "
+            "WHERE unit_ordinal = 3",
+            (_E1C_ALT_REGISTERED_AT,),
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_noncanonical_registration_timestamp_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-stamp-fmt.db") as (
+        _c,
+        _p,
+        scene,
+    ):
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET registered_at = ?",
+            (_E1C_REGISTERED_AT.replace("Z", "+00:00"),),
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_an_unknown_binding_schema_version_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-version.db") as (_c, _p, scene):
+        _relax_table(
+            scene.store, CHILD_BINDING_TABLE, _RELAXED_CHILD_BINDING_DDL
+        )
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET binding_schema_version = 2"
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_an_over_limit_binding_batch_is_typed_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-over.db") as (_c, _p, scene):
+        _relax_table(
+            scene.store, CHILD_BINDING_TABLE, _RELAXED_CHILD_BINDING_DDL
+        )
+        rows = _stored_binding_rows(scene.store)
+        template = rows[0]
+        for ordinal in range(
+            len(rows) + 1, SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS + 2
+        ):
+            row = dict(template)
+            row["unit_ordinal"] = ordinal
+            row["binding_id"] = f"v3cjb_{ordinal:064d}"
+            row["child_job_id"] = f"drscjj_{ordinal:064d}"
+            row["spec_id"] = f"drscjs_{ordinal:064d}"
+            row["unit_id"] = f"drssu_{ordinal:064d}"
+            _insert_binding_row(scene.store, row)
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        observation = _audit(reader)
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_an_oversized_binding_payload_is_typed_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-bytes.db") as (_c, _p, scene):
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET source_payload = ? "
+            "WHERE unit_ordinal = 1",
+            (b"x" * (SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES + 1),),
+        )
+        reader = _reader(scene.store)
+        with pytest.raises(SidecarPrepareSpawnAuditReadCorruption) as excinfo:
+            reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+        _clean(excinfo)
+        observation = _audit(reader)
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_a_doctored_scene_binding_value_is_corruption(tmp_path):
+    with _registered_scene(tmp_path, "e1c-doctor.db") as (_c, _p, scene):
+        value = _scene_value(scene.store)
+        row = dict(value.child_bindings[0])
+        row["child_input_hash"] = "0" * 64
+        doctored = dataclasses.replace(
+            value, child_bindings=(row, *value.child_bindings[1:])
+        )
+        port = _ServingPort(doctored)
+        observation = audit_sidecar_prepare_spawn_evidence(port, "occ-dr-1")
+        assert observation.classification is CORRUPT
+        _clean_observation(observation)
+
+
+def test_the_binding_batch_never_queries_child_jobs_or_event_chains(
+    tmp_path,
+):
+    with _registered_scene(tmp_path, "e1c-noquery.db") as (_c, _p, scene):
+        reader = _reader(scene.store)
+        real = reader._conn
+        recording = _RecordingConn(real)
+        reader._conn = recording
+        try:
+            value = _scene_value(scene.store)
+        finally:
+            reader._conn = real
+        assert len(value.child_bindings) == 4
+        statements = recording.statements
+        # Exactly one parent projection read and one parent event
+        # ledger read — the child registration batch adds no jobs or
+        # event-chain query of any kind.
+        assert len([s for s in statements if "FROM jobs" in s]) == 1
+        assert len(
+            [s for s in statements if "job_transition_events" in s]
+        ) == 1
+        binding_reads = [
+            s for s in statements if CHILD_BINDING_TABLE in s
+        ]
+        assert binding_reads
+        for statement in binding_reads:
+            assert "FROM jobs" not in statement
+            assert "job_transition_events" not in statement
+
+
+def test_the_binding_batch_shares_the_one_read_view_snapshot(tmp_path):
+    path = tmp_path / "e1c-rival.db"
+    with _registered_scene(tmp_path, "e1c-rival.db") as (_c, _p, scene):
+        assert (
+            scene.store.conn.execute("PRAGMA journal_mode = WAL").fetchone()[0]
+            == "wal"
+        )
+        fired: list[bool] = []
+
+        def rival_delete() -> None:
+            rival = CandidateStore.open(path)
+            try:
+                rival.conn.execute(
+                    f"DELETE FROM {CHILD_BINDING_TABLE} "
+                    "WHERE unit_ordinal = 4"
+                )
+                rival.conn.commit()
+            finally:
+                rival.close()
+            fired.append(True)
+
+        reader = _reader(scene.store)
+        real_conn = reader._conn
+        reader._conn = _MidReadRivalConn(
+            real_conn, rival_delete, f"FROM {CHILD_BINDING_TABLE}"
+        )
+        try:
+            value = _scene_value(scene.store)
+        finally:
+            reader._conn = real_conn
+        # The rival really committed a deletion of the fourth binding
+        # row between this reader's earlier scoped reads and its
+        # binding batch read, and the reader's one deferred-transaction
+        # snapshot still observed the earlier coherent complete batch —
+        # parent, checkpoints, provider rows, and binding rows together.
+        assert fired == [True]
+        assert len(value.child_bindings) == 4
+        # The audit over that one captured snapshot still verifies the
+        # complete batch — parent, checkpoints, provider rows, and
+        # binding rows all came from the one read view.
+        observation = audit_sidecar_prepare_spawn_evidence(
+            _ServingPort(value), "occ-dr-1"
+        )
+        assert observation.classification is CHILD_VERIFIED
+        _clean_observation(observation)
+        # The next read — a new transaction and snapshot — sees the
+        # rival's committed partial batch and classifies corruption.
+        after = _scene_value(scene.store)
+        assert len(after.child_bindings) == 3
+        assert _audit(_reader(scene.store)).classification is CORRUPT
+
+
+@registration.posix_only
+def test_the_real_writer_batch_is_verified(tmp_path):
+    # The strongest end-to-end anchor: the genuine d4c2 writer itself
+    # registers the batch over a real published child-input root, and
+    # the audit's independently re-derived expected batch equals the
+    # writer's persisted rows exactly. (POSIX protocol only — the
+    # publication root's private-directory contract is refused on
+    # Windows; the public-derivation matrix above covers the row
+    # semantics everywhere.)
+    with registration._prepared(
+        tmp_path, "e1c-writer.db"
+    ) as (completion, parent, scene, root):
+        receipt = registration._register(
+            scene,
+            root,
+            completion,
+            parent,
+            authorization=registration._authorization(),
+        )
+        assert (
+            receipt.disposition
+            is registration.SidecarChildRegistrationDisposition.REGISTERED
+        )
+        observation = _audit(_reader(scene.store))
+        assert observation.classification is CHILD_VERIFIED
+        _clean_observation(observation)
+        # The exact-replay disposition returns the same stored rows
+        # with zero writes, and the audit's verdict is unchanged.
+        replay = registration._register(scene, root, completion, parent)
+        assert (
+            replay.disposition
+            is registration.SidecarChildRegistrationDisposition.EXACT_REPLAY
+        )
+        assert _audit(_reader(scene.store)).classification is CHILD_VERIFIED
+
+
+def test_scene_child_binding_fences_reject_hostile_values(tmp_path):
+    with _registered_scene(tmp_path, "e1c-fences.db") as (_c, _p, scene):
+        value = _scene_value(scene.store)
+        row = value.child_bindings[0]
+        with pytest.raises(ValueError):
+            dataclasses.replace(value, child_bindings=list(value.child_bindings))
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_bindings=value.child_bindings
+                + (value.child_bindings[0],),
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_bindings=value.child_bindings + ({**row} | {"extra": 1},),
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_bindings=({k: v for k, v in row.items() if k != "spec_id"},),
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_bindings=(
+                    {**row, "parent_job_fingerprint": "not-a-digest"},
+                ),
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_bindings=({**row, "child_job_snapshot": "text"},),
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_bindings=({**row, "unit_ordinal": 0},),
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_bindings=(
+                    {**value.child_bindings[1], "unit_ordinal": 1},
+                    value.child_bindings[1],
+                ),
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                child_bindings=({**row, "occurrence_id": "occ-other"},),
+            )
+        # A binding batch presupposes the sequence-4 chain its every
+        # row binds: the same batch over a valid prefix-3 scene is
+        # inconsistent history, never an observation.
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                value,
+                checkpoints=value.checkpoints[:3],
+                child_bindings=value.child_bindings,
+            )
+
+
+def test_binding_batch_reads_iterate_the_cursor_bounded(tmp_path):
+    with _registered_scene(tmp_path, "e1c-cursor.db") as (_c, _p, scene):
+        reader = _reader(scene.store)
+        real = reader._conn
+        hostile = _HostileCursorConn(
+            real,
+            f"FROM {CHILD_BINDING_TABLE}",
+            10_000,
+        )
+        reader._conn = hostile
+        try:
+            with pytest.raises(
+                SidecarPrepareSpawnAuditReadCorruption
+            ) as excinfo:
+                reader.read_durable_prepare_spawn_audit_scene("occ-dr-1")
+            _clean(excinfo)
+            # The lazy hostile cursor ignored the SQL LIMIT, but the
+            # bounded manual iteration pulled at most the 65-row budget
+            # — whose final row is the overflow probe — and never
+            # called fetchall.
+            assert hostile.state["pulls"] <= (
+                SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS + 1
+            )
+            assert hostile.state["fetchall"] == 0
+        finally:
+            reader._conn = real
+
+
 def test_the_repository_public_surface_is_exactly_one_read_method(tmp_path):
     repository_class = read_module.SidecarPrepareSpawnAuditReadRepository
     public = [
@@ -2835,13 +3731,23 @@ def test_the_new_modules_import_only_allowed_dependencies():
         "trader.jobs",
         "trader.persistence.errors",
         "trader.persistence.job_events",
+        "trader.persistence.serialization",
         "trader.persistence.sidecar_checkpoint",
+        "trader.persistence.sidecar_child_registration_store",
         "trader.persistence.sidecar_prepare_spawn_audit_read",
+        "trader.application.sidecar_child_binding_evidence",
+        "trader.application.sidecar_child_input_content",
+        "trader.application.sidecar_child_job_spec",
         "trader.application.sidecar_spawn_intent",
         "trader.application.sidecar_spawn_effect_proof",
         "trader.application.sidecar_spawn_terminal_inventory",
     }
+    # The d4c1 policy module keeps its frozen no-package-load clause:
+    # its matrix and twelve-hour boundary rule are restated in the
+    # composition, never imported, and importing the application
+    # package still never loads the policy module.
     composition_source = application_path.read_text(encoding="utf-8")
+    assert "sidecar_child_envelope_policy" not in composition_source
     for banned in (
         "sqlite3",
         "subprocess",
@@ -2926,6 +3832,9 @@ def test_public_exports_are_available():
         "SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_OUTCOME_AGGREGATE_MAX_BYTES",
         "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS",
         "SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_RECONCILIATION_AGGREGATE_MAX_BYTES",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES",
+        "SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_AGGREGATE_MAX_BYTES",
         "SidecarPrepareSpawnAuditScene",
         "SidecarPrepareSpawnAuditReadCorruption",
         "SidecarPrepareSpawnAuditReadRejection",
