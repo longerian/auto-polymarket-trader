@@ -55,6 +55,10 @@ from trader.persistence.sidecar_child_claim_store import (
     _CHILD_CLAIM_REPOSITORY_CAPABILITY,
     SidecarChildClaimRepository,
 )
+from trader.persistence.sidecar_child_reclaim_store import (
+    _CHILD_RECLAIM_REPOSITORY_CAPABILITY,
+    SidecarChildReclaimRepository,
+)
 from trader.persistence.sidecar_child_registration_store import (
     _CHILD_REGISTRATION_REPOSITORY_CAPABILITY,
     SidecarChildRegistrationRepository,
@@ -112,6 +116,7 @@ class CandidateStore:
         _child_claim_repository: SidecarChildClaimRepository,
         _child_start_repository: SidecarChildStartRepository,
         _child_renew_repository: SidecarChildRenewRepository,
+        _child_reclaim_repository: SidecarChildReclaimRepository,
     ) -> None:
         self.conn = conn
         self.path = path
@@ -127,6 +132,7 @@ class CandidateStore:
         self._child_claim_repository = _child_claim_repository
         self._child_start_repository = _child_start_repository
         self._child_renew_repository = _child_renew_repository
+        self._child_reclaim_repository = _child_reclaim_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
@@ -186,6 +192,9 @@ class CandidateStore:
             child_renew_repository = SidecarChildRenewRepository(
                 conn, _CHILD_RENEW_REPOSITORY_CAPABILITY
             )
+            child_reclaim_repository = SidecarChildReclaimRepository(
+                conn, _CHILD_RECLAIM_REPOSITORY_CAPABILITY
+            )
         except BaseException:
             conn.close()
             raise
@@ -204,6 +213,7 @@ class CandidateStore:
             child_claim_repository,
             child_start_repository,
             child_renew_repository,
+            child_reclaim_repository,
         )
 
     def repository(self) -> CandidateRepository:
@@ -335,6 +345,21 @@ class CandidateStore:
     # capability refresh, connects to no scheduler, runtime, Agent,
     # Product Control, CLI, or V2 surface, and is never a second
     # SQLite truth.
+
+    # The V3-04V3d4c7b exact registered-child pre-START RECLAIM
+    # writer is likewise deliberately NOT exposed through any public
+    # accessor: the same frozen surface guards hold
+    # ``CandidateStore``'s public names free of every child-reclaim
+    # seam token. The repository is constructed once per store in
+    # ``open`` and reachable only through the private
+    # ``_child_reclaim_repository`` field consumed by the one
+    # application reclaim seam of that slice; it recovers exactly one
+    # named currently claimed child proven never started — never a
+    # running child, never a child whose history holds a START — and
+    # performs no claim, renew, retry, backoff, scan, selection,
+    # scheduling, dispatch, or capability refresh, connects to no
+    # scheduler, runtime, Agent, Product Control, CLI, or V2 surface,
+    # and is never a second SQLite truth.
 
     def publication_repository(self, root: str | Path) -> AgentPublicationRepository:
         """The narrow V3-03C2b immutable publication repository.

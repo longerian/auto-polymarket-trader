@@ -2249,6 +2249,12 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # to the one new private renew writer seam behind the store
         # factory (one explicitly named currently claimed-or-running
         # child's owned lease only, never exported from the package
+        # public API), and V3-04V3d4c7b added the exact
+        # registered-child pre-START RECLAIM module over the same
+        # public values whose one write transaction delegates to the
+        # one new private reclaim writer seam behind the store
+        # factory (one explicitly named currently claimed child
+        # proven never started only, never exported from the package
         # public API);
         # every other application module —
         # the Product Control read/store boundary this fence was
@@ -2285,6 +2291,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_child_claim.py",
             "sidecar_child_start.py",
             "sidecar_child_renew.py",
+            "sidecar_child_reclaim.py",
             "sidecar_child_routed_task_projection.py",
             "sidecar_child_dispatch_intent_boundary.py",
             "sidecar_started_child_binding_capability.py",
