@@ -185,8 +185,15 @@ _PREDECESSOR_SOURCE_DIGESTS = {
     # V3-04V3d4c5b re-froze this digest: the repository gained the two
     # additive task-binding evidence methods (new acceptance and read
     # edges only; the manifest-only semantics above are unchanged).
+    # V3-04V3e1a re-froze this digest again: the two frozen manifest
+    # and spawn-attempt record revalidations moved verbatim into
+    # module-level no-transaction binding validators of this same
+    # module, with the two repository methods delegating to them, so
+    # the read-only prepare/spawn audit seam reuses the exact frozen
+    # revalidations inside its own single read view (behavior, typed
+    # categories, fixed texts, and public APIs unchanged).
     "trader/persistence/sidecar_repository.py": (
-        "b9f9bf50b78faba3061b0f9b6cd4c229ac794e510a2d67a714abe627244f007c"
+        "eb381695105f59f50b96be18026fb9a7e26985dc877b7eb460acc1a4fd68050c"
     ),
 }
 

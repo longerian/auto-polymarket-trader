@@ -2262,7 +2262,12 @@ def test_product_control_does_not_read_the_sidecar_tables():
         # factory (one explicitly named currently scheduled-or-
         # claimed child proven never started at or after its hard
         # deadline only, never exported from the package public
-        # API);
+        # API), and V3-04V3e1a added the read-only occurrence-scoped
+        # PREPARE/SPAWN evidence audit composition whose one-method
+        # port delegates to the one new read-only durable prepare/
+        # spawn audit scene repository seam over the same public
+        # values (likewise a read-only table-scoped seam, never a
+        # Product Control surface and never a write);
         # every other application module —
         # the Product Control read/store boundary this fence was
         # written for — still must not touch sidecar tables.
@@ -2278,6 +2283,7 @@ def test_product_control_does_not_read_the_sidecar_tables():
             "sidecar_prepare_persistence.py",
             "sidecar_prepare_evidence_publication.py",
             "sidecar_prepare_evidence_lineage.py",
+            "sidecar_prepare_spawn_audit.py",
             "sidecar_spawn_intent.py",
             "sidecar_spawn_attempt_request.py",
             "sidecar_spawn_completion.py",

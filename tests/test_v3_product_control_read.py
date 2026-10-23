@@ -1949,7 +1949,9 @@ def test_module_imports_only_allowed_dependencies():
     # sequence-4 read-only chain proof composition module over the
     # same existing contracts, and V3-04V3d3c4a added the additive
     # unified structural read proof composition module over the same
-    # existing contracts, and V3-04V3d4b1 added the additive canonical
+    # existing contracts, and V3-04V3e1a added the additive
+    # occurrence-scoped PREPARE/SPAWN evidence audit composition module
+    # over the same existing contracts, and V3-04V3d4b1 added the additive
     # child-input content namespace and read-only resolver composition
     # module over the same existing contracts, and V3-04V3d4b2b1 added
     # the additive private child-input content root initializer/verifier
@@ -1968,6 +1970,7 @@ def test_module_imports_only_allowed_dependencies():
         "trader.application.sidecar_prepare_effect_proof",
         "trader.application.sidecar_prepare_fact_producer",
         "trader.application.sidecar_prepare_persistence",
+        "trader.application.sidecar_prepare_spawn_audit",
         "trader.application.sidecar_spawn_attempt_request",
         "trader.application.sidecar_spawn_completion",
         "trader.application.sidecar_spawn_effect_proof",

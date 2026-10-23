@@ -519,6 +519,49 @@ sequence, joins no separately committed results into an alleged
 single snapshot, creates no binding or job row, exposes no write API,
 and performs no provider, Agent, clock, or network call.
 
+It also exposes the additive V3-04V3e1a occurrence-scoped PREPARE/
+SPAWN evidence audit composition in
+``trader.application.sidecar_prepare_spawn_audit``: the narrow
+one-method ``SidecarPrepareSpawnAuditPort`` Protocol over the one
+read-only durable prepare/spawn audit scene repository seam, the plain
+immutable redacted ``SidecarPrepareSpawnAuditObservation`` value with
+its closed ``SidecarPrepareSpawnAuditClassification`` vocabulary, and
+the one ``audit_sidecar_prepare_spawn_evidence(port, occurrence_id)``
+function that performs exactly one repository read strictly by the
+caller's occurrence id — one ``BEGIN``/``COMMIT`` read transaction
+already covering the registration, parent projection and transition
+ledger, complete checkpoint prefix, PREPARE manifest row, and complete
+spawn-attempt batch — and derives expected work exclusively from the
+strictly persisted validated manifest's ordered work items and tasks,
+never from caller counts, a c4c2 completion object, parent status,
+process exit, or an empty collection. The observation reports
+``MISSING_PLAN`` for the two genuine manifest-absence shapes — the
+valid sequence-1 prefix and, per the Codex scope correction, the
+valid empty checkpoint prefix of a registered occurrence whose PREPARE
+has not yet emitted its sequence-1 intent, with expected tasks unknown
+either way —
+``EXPECTED_SPAWN_MISSING`` while the durable SPAWN checkpoint evidence
+has not reached its validated sequence-4 boundary,
+``SPAWN_COMPLETION_BOUND_TO_MANIFEST_BUT_INVENTORY_AND_DOWNSTREAM_UNPROVEN``
+for a sequence-4 row whose exact phase evidence — the frozen c3c/c4a/
+c4c2 mint tuples with the c4a spawn descriptor independently
+re-derived from the read view's own manifest — re-proves against the
+same read view, while the c4c1 terminal-inventory pair stays carried
+opaque (its provider-outcome tables are outside this slice's frozen
+read view) and nothing is claimed about child registration, execution,
+accepted outputs, delivery, or run completeness, and
+``ZERO_EXPECTED_TASKS`` for the strictly valid empty manifest plan —
+an observation, never a success; SQL/transaction uncertainty and every
+present corruption — SPAWN evidence linked to another manifest and
+extra or duplicate spawn units included — are the fail-visible
+``READ_UNAVAILABLE`` and ``CORRUPT_OR_UNSUPPORTED`` observations,
+never downgraded to absence. A malformed argument, a port without the
+one read method, and an unregistered occurrence are the one typed
+fixed-text request rejection. It is never a completion gate, GREEN, or
+permission to continue work, never composes separately committed
+public readers, creates no row, exposes no write API, and performs no
+provider, Agent, clock, or network call.
+
 It also exposes the additive V3-04V3d4b1 canonical child-input
 content namespace and strict read-only resolver composition in
 ``trader.application.sidecar_child_input_content``: the frozen
@@ -865,6 +908,12 @@ from trader.application.sidecar_prepare_persistence import (
     SidecarPreparePersistencePort,
     SidecarPreparePersistenceService,
 )
+from trader.application.sidecar_prepare_spawn_audit import (
+    SidecarPrepareSpawnAuditClassification,
+    SidecarPrepareSpawnAuditObservation,
+    SidecarPrepareSpawnAuditPort,
+    audit_sidecar_prepare_spawn_evidence,
+)
 from trader.application.sidecar_spawn_attempt_request import (
     RequestSidecarSpawnAttempt,
     SidecarSpawnAttemptCommitUnknown,
@@ -1190,6 +1239,9 @@ __all__ = [
     "SidecarPreparePersistencePort",
     "SidecarPreparePersistenceService",
     "SidecarPrepareSourceEffectFact",
+    "SidecarPrepareSpawnAuditClassification",
+    "SidecarPrepareSpawnAuditObservation",
+    "SidecarPrepareSpawnAuditPort",
     "SidecarSpawnAttemptCommitUnknown",
     "SidecarSpawnAttemptPersistencePort",
     "SidecarSpawnAttemptRequest",
@@ -1289,4 +1341,5 @@ __all__ = [
     "prove_sidecar_parent_sequence4_source",
     "prove_sidecar_child_job_chains",
     "prove_sidecar_unified_structural_view",
+    "audit_sidecar_prepare_spawn_evidence",
 ]

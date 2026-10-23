@@ -703,6 +703,47 @@ class SidecarUnifiedReadUnavailable(PersistenceError):
     """
 
 
+class SidecarPrepareSpawnAuditReadRejection(PersistenceError):
+    """read_durable_prepare_spawn_audit_scene() cannot scope the read.
+
+    The requested occurrence is not registered in this store, or the
+    request argument is not usable text: no row is read and nothing is
+    created, changed, or repaired. This is a request/scope failure,
+    never a statement about present rows and never an audit
+    classification.
+    """
+
+
+class SidecarPrepareSpawnAuditReadCorruption(PersistenceError):
+    """The durable prepare/spawn audit scene does not reconstruct.
+
+    A present occurrence registration, parent projection, parent
+    transition-event ledger, checkpoint chain, prepare-manifest row,
+    or spawn-attempt request batch that is missing, duplicated,
+    reordered, foreign, drifted, malformed, oversized, beyond the
+    frozen read bounds, or otherwise invalid — including a checkpoint
+    prefix shorter than the sequence-1 prepare-intent boundary this
+    audit structurally requires and a checkpoint chain that advanced
+    past the manifest-acceptance boundary without its manifest row —
+    fails closed as typed fixed-text corruption or the typed no-proof
+    unsupported-history outcome; it never becomes absence, ``None``, a
+    shorter prefix, a truncated view, a normalization, or a repair,
+    and no value is echoed.
+    """
+
+
+class SidecarPrepareSpawnAuditReadUnavailable(PersistenceError):
+    """The durable prepare/spawn audit scene read outcome is uncertain.
+
+    A SQLite read, transaction begin/commit, or rollback failure —
+    including a rollback failure after an already-classified
+    corruption, which must never leak its prior category — is one
+    typed fixed-text read-unavailable/uncertain failure: never
+    absence, never present corruption, and no raw SQLite text or
+    exception chaining is exposed.
+    """
+
+
 class SidecarStoreError(PersistenceError):
     """A sidecar transaction's outcome is unknown; no value is returned.
 

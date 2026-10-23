@@ -79,6 +79,10 @@ from trader.persistence.sidecar_parent_sequence4_read import (
     _PARENT_SEQUENCE4_READ_REPOSITORY_CAPABILITY,
     SidecarParentSequence4ReadRepository,
 )
+from trader.persistence.sidecar_prepare_spawn_audit_read import (
+    _PREPARE_SPAWN_AUDIT_READ_REPOSITORY_CAPABILITY,
+    SidecarPrepareSpawnAuditReadRepository,
+)
 from trader.persistence.sidecar_repository import (
     _SIDECAR_REPOSITORY_CAPABILITY,
     DailyReviewSidecarRepository,
@@ -99,7 +103,8 @@ class CandidateStore:
     V3-04V3d3c2 read-only durable parent sequence-4 scene repository,
     the V3-04V3d3c3 read-only durable child-chain scene repository, the
     V3-04V3d3c4a read-only durable unified structural scene repository,
-    and the V3-03C2b publication repository (constructed
+    the V3-04V3e1a read-only durable prepare/spawn audit scene
+    repository, and the V3-03C2b publication repository (constructed
     per explicit root through ``publication_repository(root)``) share
     the same validated connection; there is no second SQLite truth.
     """
@@ -116,6 +121,7 @@ class CandidateStore:
         parent_sequence4_read_repository: SidecarParentSequence4ReadRepository,
         child_chain_read_repository: SidecarChildChainReadRepository,
         unified_scene_read_repository: SidecarUnifiedSceneReadRepository,
+        prepare_spawn_audit_read_repository: SidecarPrepareSpawnAuditReadRepository,
         _child_registration_repository: SidecarChildRegistrationRepository,
         _child_claim_repository: SidecarChildClaimRepository,
         _child_start_repository: SidecarChildStartRepository,
@@ -133,6 +139,9 @@ class CandidateStore:
         self._parent_sequence4_read_repository = parent_sequence4_read_repository
         self._child_chain_read_repository = child_chain_read_repository
         self._unified_scene_read_repository = unified_scene_read_repository
+        self._prepare_spawn_audit_read_repository = (
+            prepare_spawn_audit_read_repository
+        )
         self._child_registration_repository = _child_registration_repository
         self._child_claim_repository = _child_claim_repository
         self._child_start_repository = _child_start_repository
@@ -186,6 +195,11 @@ class CandidateStore:
             unified_scene_read_repository = SidecarUnifiedSceneReadRepository(
                 conn, _UNIFIED_SCENE_READ_REPOSITORY_CAPABILITY
             )
+            prepare_spawn_audit_read_repository = (
+                SidecarPrepareSpawnAuditReadRepository(
+                    conn, _PREPARE_SPAWN_AUDIT_READ_REPOSITORY_CAPABILITY
+                )
+            )
             child_registration_repository = SidecarChildRegistrationRepository(
                 conn, _CHILD_REGISTRATION_REPOSITORY_CAPABILITY
             )
@@ -218,6 +232,7 @@ class CandidateStore:
             parent_sequence4_read_repository,
             child_chain_read_repository,
             unified_scene_read_repository,
+            prepare_spawn_audit_read_repository,
             child_registration_repository,
             child_claim_repository,
             child_start_repository,
@@ -310,6 +325,24 @@ class CandidateStore:
         truth.
         """
         return self._unified_scene_read_repository
+
+    def prepare_spawn_audit_read_repository(
+        self,
+    ) -> SidecarPrepareSpawnAuditReadRepository:
+        """The narrow V3-04V3e1a read-only durable prepare/spawn audit
+        scene repository.
+
+        Constructed from this store's same validated isolated V3
+        connection; it owns only the bounded strictly decoded read-only
+        scene over one occurrence's registration, parent projection,
+        parent transition-event ledger, checkpoint prefix, prepare
+        manifest row, and complete spawn-attempt request batch, all
+        inside one SQLite read transaction. It is read-only evidence,
+        never a writer, a capability, a completion gate, a registration
+        or replay verdict, or a claim/lease fence, and never a second
+        SQLite truth.
+        """
+        return self._prepare_spawn_audit_read_repository
 
     # The V3-04V3d4c2 atomic all-unit child-registration writer is
     # deliberately NOT exposed through any public accessor: the frozen

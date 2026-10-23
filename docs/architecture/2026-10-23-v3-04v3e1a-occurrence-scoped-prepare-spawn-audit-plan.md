@@ -42,8 +42,12 @@ Return one immutable redacted observation with a closed classification and
 manifest-derived expected task count/identities only when the manifest is
 strictly present and valid:
 
-- `MISSING_PLAN`: a registered occurrence and valid PREPARE INTENT lineage are
-  present, and the manifest row is genuinely absent in the same read view.
+- `MISSING_PLAN`: a registered occurrence with a strictly valid parent and
+  checkpoint-chain view has no manifest row in the same read view. This
+  includes the valid empty checkpoint prefix before PREPARE INTENT as well as
+  a valid sequence-1 PREPARE INTENT with no manifest. It carries no expected
+  task count or identity. A chain at or past sequence 2 without the manifest
+  remains corruption, never absence.
 - `EXPECTED_SPAWN_MISSING`: the validated manifest defines one or more tasks,
   but the durable SPAWN evidence required by the checkpoint contract is absent
   or has not reached its validated SPAWN COMPLETED boundary. This describes
@@ -79,7 +83,8 @@ multiple occurrences, alert routing, or any action following an anomaly.
 
 - One repository-owned plain SQLite `BEGIN`/`COMMIT` read transaction covers
   occurrence registration, parent projection and complete bounded event chain,
-  checkpoint prefix, PREPARE manifest row and its redundant columns, and any
+  checkpoint prefix (including the valid empty prefix), PREPARE manifest row
+  and its redundant columns, and any
   child registration/binding rows that this slice can safely validate through
   existing strict contracts. The first occurrence-scoped query starts the
   snapshot. No sequence of independently committed public readers is accepted.
@@ -92,9 +97,10 @@ multiple occurrences, alert routing, or any action following an anomaly.
   history, never truncation. Keep manifest/task/payload sizes bounded before
   materializing nested data.
 - Distinguish genuine row absence from present malformed or cross-wired rows.
-  A valid PREPARE intent with no manifest is `MISSING_PLAN`; absent occurrence,
-  absent required parent projection, invalid checkpoint prefix, or SQL
-  uncertainty are separate fail-visible outcomes.
+  A valid occurrence with no manifest is `MISSING_PLAN` even before PREPARE
+  INTENT exists; expected work remains unknown. A manifest absent after the
+  sequence-2 boundary, an absent required parent projection, an invalid
+  checkpoint prefix, or SQL uncertainty are separate fail-visible outcomes.
 - Normalize all external exceptions and malformed port values to fixed
   value-free errors with no secret-bearing message, repr, cause, or context.
   Rollback uncertainty remains read-unavailable. Never echo ids, handles,
@@ -108,8 +114,10 @@ multiple occurrences, alert routing, or any action following an anomaly.
 
 ## Acceptance matrix
 
-1. Valid occurrence + PREPARE INTENT + absent manifest => `MISSING_PLAN`; a
-   present corrupt manifest row with the same scope => corruption.
+1. Valid occurrence with an empty checkpoint prefix + absent manifest, and
+   valid occurrence + PREPARE INTENT + absent manifest, both yield
+   `MISSING_PLAN` with no expected count; a present corrupt manifest row or a
+   manifest missing after the sequence-2 boundary is corruption.
 2. Valid manifest deriving N tasks, with no SPAWN INTENT/COMPLETED evidence
    (including zero observed SPAWN units) => `EXPECTED_SPAWN_MISSING`; no
    caller-supplied count is accepted or consulted.
@@ -150,3 +158,79 @@ Child registration or binding is included only if the exact manifest-to-child
 link can be re-proven safely inside the same read view; otherwise downstream
 remains unproven. This audit is not a completion gate and does not authorize
 work or delivery.
+
+## Revision 2026-10-23 (Codex exact-diff review — pending re-review)
+
+The exact-diff review of the first implementation required three
+corrections; the frozen text above is left untouched and this section
+records the implemented revision for Codex re-review:
+
+1. **Bounded cursor iteration.** The seam's multi-row read iterates
+   the cursor itself — never `fetchall()` — so at most the documented
+   row budget plus its overflow probe rows are ever pulled from the
+   iterator, hostile cursors included, and a hostile-cursor test pins
+   both the exact pull count and the absence of any `fetchall` call.
+2. **Typed request rejection.** A port without the one read method is
+   the typed fixed-text `SidecarPrepareSpawnAuditReadRejection` —
+   never a raw `TypeError` — raised before any port I/O.
+3. **Exact phase evidence and the revised SPAWN-positive vocabulary.**
+   Generic checkpoint-chain validity no longer suffices for the
+   SPAWN-positive classification. The audit now proves, from the same
+   read view and through the existing pure contracts (the c4a
+   module-private single-sourced derivation builders imported under
+   the established d3-family handoff, never a weaker duplicate): the
+   sequence-2 row carries exactly the frozen c3c three-entry mint
+   tuple with its manifest and work-plan pairs resolving the validated
+   manifest; the sequence-3 row carries exactly the frozen c4a
+   five-entry mint tuple whose descriptor pair equals the descriptor
+   independently re-derived over the read view's own manifest, parent,
+   sequence-2 record, and carried proof pair — the content-addressed
+   comparison of SPAWN INTENT evidence against the manifest-derived
+   expected task inventory; and the sequence-4 row carries exactly the
+   frozen c4c2 three-entry mint tuple binding that same re-derived
+   descriptor and the read view's own sequence-3 record.
+   Re-fingerprinted forged sequence-3/sequence-4 evidence and a
+   consistent sub-manifest (missing-task) descriptor are typed
+   corruption regressions.
+
+   **Bounded gap and the revised member.** The exact c4c2 completion
+   semantics cannot be fully independently validated from this read
+   view: the sequence-4 evidence's c4c1 terminal-inventory pair is
+   content-derived from the c4b2/c4b3a provider-outcome tables, which
+   are outside this slice's frozen read view, and re-proving them
+   would be an unapproved broader dependency. Per the review
+   directive, the SPAWN-positive member therefore no longer claims
+   presence: `SPAWN_EVIDENCE_PRESENT_BUT_DOWNSTREAM_UNPROVEN` is
+   replaced by the explicitly weaker
+   `SPAWN_COMPLETION_BOUND_TO_MANIFEST_BUT_INVENTORY_AND_DOWNSTREAM_UNPROVEN`,
+   stating exactly that the persisted completion record is provably
+   bound to the validated manifest through the re-derived descriptor,
+   while the terminal-inventory binding stays carried-opaque and
+   downstream stays unproven. A pinned regression documents honestly
+   that a re-fingerprinted forged inventory pair is indistinguishable
+   within this gap. Reading the provider-outcome tables and re-proving
+   the c4c1 inventory would close the gap and is left for Codex to
+   approve as a separate extension of the frozen read view.
+
+## Revision 2026-10-23 (Codex scope correction — implemented, pending re-review)
+
+The valid V3-04V1 occurrence value permits an empty checkpoint tuple. The
+requested `MISSING_PLAN` observation therefore also covers a strictly valid
+registered occurrence whose PREPARE has not yet emitted sequence-1 INTENT and
+whose manifest row is absent. This reports only that no plan was found for the
+scoped occurrence; expected tasks remain unknown. Empty checkpoint history is
+not corruption by itself. A non-empty chain still must be a strict prefix of
+the fixed chain, and a chain at or past sequence 2 without its required plan
+remains corruption. Extend the scene contract and acceptance tests to cover
+this empty-prefix case.
+
+The scope correction is implemented as specified: the persistence scene
+contract permits exactly the one empty-prefix shape (empty checkpoint
+tuple, absent manifest, empty spawn-attempt batch) and couples it
+fail-closed — a manifest row requires its sequence-1 intent, a
+spawn-attempt batch requires its sequence-3 chain, and a manifest
+absent at or past sequence 2 remains corruption; the observation
+permits checkpoint head 0 only for `MISSING_PLAN`; and isolated tests
+cover the empty-prefix `MISSING_PLAN` result plus the adversarial
+empty-prefix-with-present-manifest and
+spawn-rows-without-sequence-3 shapes.
