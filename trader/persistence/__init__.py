@@ -150,7 +150,12 @@ routing. It owns a completely isolated V3-only SQLite store:
   binding batch and its frozen
   ``SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS`` /
   ``_CHILD_BINDING_PAYLOAD_MAX_BYTES`` /
-  ``_CHILD_BINDING_AGGREGATE_MAX_BYTES`` read ceilings — and its own
+  ``_CHILD_BINDING_AGGREGATE_MAX_BYTES`` read ceilings — extended once
+  more by the V3-04V3e1d child current-chain audit of the same seam
+  with every referenced child's decoded projection-and-ledger scene
+  (the plain immutable ``SidecarPrepareSpawnAuditChildScene``) and its
+  frozen ``SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET`` /
+  ``_MAX_CHILD_EVENT_ROWS`` read ceilings — and its own
   typed
   rejection/corruption/read-unavailable
   error trio — from the read-only prepare/spawn audit scene repository
@@ -299,9 +304,11 @@ from trader.persistence.sidecar_parent_sequence4_read import (
 from trader.persistence.sidecar_prepare_spawn_audit_read import (
     SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_AGGREGATE_MAX_BYTES,
     SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES,
+    SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET,
     SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET,
     SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS,
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_EVENT_ROWS,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_OUTCOMES,
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS,
@@ -310,6 +317,7 @@ from trader.persistence.sidecar_prepare_spawn_audit_read import (
     SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_OUTCOME_AGGREGATE_MAX_BYTES,
     SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_RECONCILIATION_AGGREGATE_MAX_BYTES,
     SIDECAR_PREPARE_SPAWN_AUDIT_SPAWN_UNIT_AGGREGATE_MAX_BYTES,
+    SidecarPrepareSpawnAuditChildScene,
     SidecarPrepareSpawnAuditScene,
 )
 from trader.persistence.sidecar_spawn_attempt_request import (
@@ -461,7 +469,9 @@ __all__ = [
     "SIDECAR_PREPARE_SPAWN_AUDIT_MANIFEST_PAYLOAD_MAX_BYTES",
     "SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_AGGREGATE_MAX_BYTES",
     "SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_EVENT_PROOF_BUDGET",
     "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS",
+    "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_EVENT_ROWS",
     "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS",
     "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_OUTCOMES",
     "SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS",
@@ -473,6 +483,7 @@ __all__ = [
     "SidecarPrepareSpawnAuditReadCorruption",
     "SidecarPrepareSpawnAuditReadRejection",
     "SidecarPrepareSpawnAuditReadUnavailable",
+    "SidecarPrepareSpawnAuditChildScene",
     "SidecarPrepareSpawnAuditScene",
     "SidecarUnifiedDurableChildScene",
     "SidecarUnifiedDurableScene",
