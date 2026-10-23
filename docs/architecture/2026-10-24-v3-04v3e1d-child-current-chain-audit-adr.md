@@ -1,10 +1,10 @@
 # V3-04V3e1d same-view child current-chain audit
 
-Status: **FROZEN CODEX PLAN — implementation pending**  
-Date: 2026-10-24  
-Parent / semantic ledger: #143 / #181  
-Base and sole merge target: `v3` at `33dd8ebdaebf9c931df39262a719a1cdeae4f179` (PR #466)  
-Plan, boundaries, acceptance criteria, and independent exact-head review: Codex  
+Status: **FROZEN CODEX PLAN — implementation pending**
+Date: 2026-10-24
+Parent / semantic ledger: #143 / #181
+Base and sole merge target: `v3` at `33dd8ebdaebf9c931df39262a719a1cdeae4f179` (PR #466)
+Plan, boundaries, acceptance criteria, and independent exact-head review: Codex
 Concrete file/code/test implementation and revisions: Claude Code, operator-configured model
 
 ## Decision
@@ -107,9 +107,17 @@ The existing fixed-text error categories remain authoritative:
   or transaction uncertainty: fixed-text read unavailable.
 
 Every error/result/repr is value-free apart from the existing requested
-occurrence scope and bounded structural observations. Never echo ids, paths,
-payloads, hashes, SQL text, host exceptions, tokens, or input bytes. Preserve
-the origin-based SQL/cursor error fence; a failed rollback supersedes any
+occurrence scope and bounded structural observations. The pre-existing frozen
+fields of the e1a–e1c result — the requested occurrence id and the
+manifest-derived expected task count/ids, beside the bounded parent,
+checkpoint-head, and spawn-unit observations — remain exposed exactly as
+those frozen contracts define them; the e1d child observations expose no
+child-job identifier and no other new identifier-bearing field, carrying only
+bounded structural facts and the already frozen d3c3 event-head fingerprints,
+and no secret, path, hostile text, or other value ever reaches an error,
+result, or repr. Never echo ids beyond those frozen fields, paths, payloads,
+hashes, SQL text, host exceptions, tokens, or input bytes. Preserve the
+origin-based SQL/cursor error fence; a failed rollback supersedes any
 previous category with read-unavailable. Hostile port and SQL wrapper
 failures must not turn into positive proof or value-bearing cause/context.
 
