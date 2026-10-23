@@ -1,0 +1,109 @@
+{
+  "market_id": "5263867",
+  "attribution_completed_at": "2026-10-19T13:05:00Z",
+  "settled_outcome": {
+    "winning_outcome": "draw",
+    "score": "0-0",
+    "resolved_at": "2026-10-17T16:39:17Z",
+    "source": "gamma"
+  },
+  "decision_context": {
+    "pick": "away",
+    "pick_probability": 0.64,
+    "research_probabilities": {
+      "home": 0.22,
+      "draw": 0.26,
+      "away": 0.52
+    },
+    "decision_cutoff_at": "2026-10-17T11:33:01Z",
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261016T001319Z/research/m008.json"
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Union Berlin 0-0 Borussia Dortmund: Dortmund dominated with 63% possession and xG 1.36 vs Union 0.82 (big chances created 5 vs 1) but failed to convert; only 1 shot on target from the away side.",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401884769/borussia-dortmund-1-fc-union-berlin",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-17T17:30:00Z",
+      "reliability_note": "Official match stats page; xG/possession figures authoritative for this fixture",
+      "observed_match_fact": "Final score 0-0; Dortmund 500 accurate passes (88%) vs Union 246 (72%); Union 2 shots on goal vs Dortmund 1"
+    },
+    {
+      "post_match_claim": "Dortmund held 0-0 at half-time and full-time at Union Berlin amid growing pressure on coach Niko Kovac, with BVB fans calling for his exit during the match.",
+      "post_match_source_url": "https://m.dongqiudi.com/en/news/40268",
+      "post_match_source_name": "All Football (aggregating BVB Buzz)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-17T15:48:00Z",
+      "reliability_note": "Aggregated from BVB Buzz; sentiment color, moderate reliability; score facts corroborated by ESPN",
+      "observed_match_fact": "0-0 at half-time and full-time"
+    },
+    {
+      "post_match_claim": "Kovac made four changes from the midweek UCL defeat to Bodo/Glimt; Union fielded the identical XI that beat Elversberg 1-0 the previous week.",
+      "post_match_source_url": "https://www.youtube.com/watch?v=lJ2pG0xv0Mw",
+      "post_match_source_name": "Bundesliga official highlights (USA Sports broadcast)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-17T20:00:00Z",
+      "reliability_note": "Official league broadcast commentary; lineup facts corroborated by Transfermarkt lineups page",
+      "observed_match_fact": "Dortmund: 4 changes vs midweek; Union: unchanged XI from Elversberg win; Guirassy started, Skarke led Union's attack"
+    },
+    {
+      "post_match_claim": "Borussia Dortmund's four-game winning run against Union Berlin ended with the 0-0 draw; BVB had previously beaten Union 6-0 and 3-0.",
+      "post_match_source_url": "https://bvbbuzz.com/union-berlin-0-0-borussia-dortmund-10-key-stats-from-the-draw-01m56qqa70pw",
+      "post_match_source_name": "BVB Buzz",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-18T09:00:00Z",
+      "reliability_note": "Fan site but H2H stat easily verifiable; consistent with research artifact limitation that H2H was not retrieved pre-match",
+      "observed_match_fact": "0-0 draw ended Dortmund's 4-match H2H win streak over Union"
+    }
+  ],
+  "pre_match_backsearch": [
+    {
+      "post_match_cause": "Dortmund fatigue/rotation after midweek 1-0 UCL defeat at Bodo/Glimt (4 changes, early Saturday kickoff)",
+      "pre_match_claim": "Dortmund lost 1-0 to Bodo/Glimt in the Champions League on 2026-10-14; travel and fixture congestion plus confidence dip before Saturday early kickoff.",
+      "pre_match_source_url": "https://sports.yahoo.com/articles/preview-1-fc-union-berlin-133500664.html",
+      "pre_match_source_name": "Yahoo Sports (Playmakerstats preview)",
+      "pre_match_published_at": "2026-10-16T00:00:00Z",
+      "cutoff_check": "PASS (2026-10-16 <= 2026-10-17T11:33:01Z)",
+      "verdict": "known_pre_decision"
+    },
+    {
+      "post_match_cause": "Union Berlin's defensive compactness and depleted attack (both senior strikers out) suppressing total goals toward a low-scoring draw",
+      "pre_match_claim": "Union are without both strikers Latte Lath and Ilic (appendix surgery), with midfielder Tim Skarke deputizing up front; Union set up compact and battle for everything at the Alte Foersterei.",
+      "pre_match_source_url": "https://www.sportsmole.co.uk/football/union-berlin/bundesliga-title-race/preview/union-berlin-vs-dortmund-prediction-team-news-lineups_606997.html",
+      "pre_match_source_name": "Sports Mole",
+      "pre_match_published_at": "2026-10-16T00:00:00Z",
+      "cutoff_check": "PASS (2026-10-16 <= 2026-10-17T11:33:01Z)",
+      "verdict": "known_pre_decision"
+    },
+    {
+      "post_match_cause": "Dortmund conversion failure despite 1.36 xG and 5 big chances created",
+      "pre_match_claim": null,
+      "pre_match_source_url": null,
+      "pre_match_source_name": null,
+      "pre_match_published_at": null,
+      "cutoff_check": "NO_PRE_MATCH_SOURCE",
+      "verdict": "stochastic_finishing_outcome_no_pre_match_predictor"
+    }
+  ],
+  "attribution_class": "execution_of_known_risk",
+  "attribution_rationale": "Both materialized drivers of the 0-0 were explicitly present in the decision-time research artifact: (1) Dortmund's midweek UCL defeat with fatigue/rotation risk was listed as contrary evidence (Yahoo preview) and Kovac indeed made four changes; (2) Union's home-fortress grind-out scenario with both senior strikers out was named in the contrary_case ('could grind out a draw or an upset'). The artifact already assigned 0.26 to draw. The miss was a probability-weighting/execution issue — the decision layer pushed away to 0.64 above research's 0.52 despite the flagged draw tail — not missing information. Dortmund still generated 1.36 xG and 5 big chances, so the away-edge direction was defensible; the zero conversion is the residual variance component. No pre-decision information unavailable at research time materially changes the posterior.",
+  "evidence_diff": [
+    {
+      "original_evidence_ref": "evidence[3] (Yahoo preview: Bodo/Glimt loss, fatigue/congestion, supports home)",
+      "evidence_diff_class": "observation",
+      "note": "Risk identified pre-match and even weighted against away; realized exactly as flagged (rotation + flat attacking output). Not drowned or missing."
+    },
+    {
+      "original_evidence_ref": "evidence[2] (Sports Mole: Union missing Latte Lath & Ilic, Skarke up front)",
+      "evidence_diff_class": "observation",
+      "note": "Correct and materialized (Skarke led the line, Union 0 goals). However the draw implication — a depleted Union attack also lowers Union win prob and shifts mass toward draw — was not translated into a higher draw weight."
+    },
+    {
+      "original_evidence_ref": "limitations[0]: H2H not retrieved",
+      "evidence_diff_class": "source_quality",
+      "note": "Unretrieved H2H actually favored Dortmund (4 straight wins incl. 6-0, 3-0), so this gap did not cause the miss."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "lesson_note": "When research explicitly flags a low-scoring grind-out draw scenario (depleted attack + away-side fixture congestion), the decision layer should not escalate away probability above research's number (0.52 -> 0.64). Consider capping escalation when contrary_case names draw as the live alternative."
+}
