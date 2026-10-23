@@ -1,13 +1,13 @@
 # V3-04V3e1e1 single child-input publication audit
 
-Status: **FROZEN CODEX PLAN — implementation pending**  
-Date: 2026-10-24  
-Parent / semantic ledger: #143 / #181  
+Status: **FROZEN CODEX PLAN — implementation pending**
+Date: 2026-10-24
+Parent / semantic ledger: #143 / #181
 Predecessor: V3-04V3e1d / PR #467 merged to isolated `v3` at
-`61409691381a81228a018be78a201d99e73e0614`  
-Base and sole merge target: `v3` at that exact commit  
+`61409691381a81228a018be78a201d99e73e0614`
+Base and sole merge target: `v3` at that exact commit
 Plan, module/safety boundaries, acceptance criteria, and independent exact-head
-review: Codex  
+review: Codex
 Concrete implementation and review fixes: Claude Code, operator-configured
 model
 
