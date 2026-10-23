@@ -1,0 +1,78 @@
+{
+  "market_id": "5438222",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Research (runs/20261021T000543Z/research/m007.json) already assigned draw 0.27 — nearly as high as the home pick at 0.24 — and the contrary_case explicitly flagged 'home win or draw is a plausible outcome' if Sunderland's attack misfired. Post-match evidence confirms exactly that scenario: Sunderland dominated but were wasteful in front of goal (BBC/Sky framing), led early via Tutierov's 2nd-minute goal, and were pegged back by Martin Bengtsson. No pre-cutoff information (lineups, injuries, form) cited post-match materially contradicts what research had or could have known; the decisive factor was chance conversion variance on the night, not a missing pre-match signal. The realized outcome fell inside the forecast distribution at substantial probability, so this is match_variance rather than research_gap.",
+  "forecast_probabilities_at_decision": {
+    "home": 0.24,
+    "draw": 0.27,
+    "away": 0.49
+  },
+  "decision_pick": "home",
+  "decision_cutoff_at": "2026-10-21T12:03:18.251308Z",
+  "settlement_fact": {
+    "market_id": "5438222",
+    "winning_outcome": "draw",
+    "resolved_at": "2026-10-22T20:36:52.010542Z",
+    "source": "gamma",
+    "score": "1-1"
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Sunderland miss the chance to make it three wins from three in the Europa League as they are held to a draw by Lech Poznan; the Black Cats were wasteful in front of goal.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/cqz0vym1pk55t",
+      "post_match_source_name": "BBC Sport match report",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-22T22:00:00Z",
+      "reliability_note": "Search-snippet only (full-page fetch blocked by network policy); headline 'Wasteful Black Cats held to draw'. Publication time approximated from '18 hours ago' relative to 2026-10-23 ~03:00Z retrieval; day-level precision.",
+      "observed_match_fact": "Sunderland created enough chances to win but failed to convert; match ended 1-1."
+    },
+    {
+      "post_match_claim": "Sunderland failed to make dominance count as Timur Tutierov's second-minute goal was cancelled out by Martin Bengtsson in the 1-1 draw at Lech Poznan.",
+      "post_match_source_url": "https://www.skysports.com/football/lech-poznan-vs-sunderland/report/577787",
+      "post_match_source_name": "Sky Sports match report",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-22T22:00:00Z",
+      "reliability_note": "Search-snippet only; publication time approximated from '18 hours ago' relative metadata; day-level precision. Sky Sports headline framing: Sunderland dominance not converted into a win.",
+      "observed_match_fact": "Sunderland led 1-0 after ~2 minutes (Tutierov); Lech Poznan equalized via Bengtsson; final 1-1."
+    },
+    {
+      "post_match_claim": "Sunderland remain unbeaten in the Europa League following the 1-1 draw with Lech Poznan.",
+      "post_match_source_url": "https://www.flashscore.com/news/sunderland-remain-unbeaten-in-europa-league-but-held-to-draw-at-lech-poznan/MNv55ncB/",
+      "post_match_source_name": "Flashscore news",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-23T00:00:00Z",
+      "reliability_note": "Search-snippet only from structured-data provider; publication time approximated from '18 hours ago' relative metadata; day-level precision.",
+      "observed_match_fact": "Sunderland's unbeaten European run continued with the 1-1 result."
+    },
+    {
+      "post_match_claim": "Lech Poznan vs Sunderland is the UEFA Europa League 2026/27 league-phase match ending 1-1; official UEFA match page carries the final match information and statistics.",
+      "post_match_source_url": "https://www.uefa.com/uefaeuropaleague/match/2050101/",
+      "post_match_source_name": "UEFA.com official match centre",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-22T21:00:00Z",
+      "reliability_note": "URL surfaced via search snippet; full-page fetch blocked by network policy. Publication time approximated to shortly after full time; day-level precision.",
+      "observed_match_fact": "Official competition record of the fixture: Lech Poznan 1-1 Sunderland, league phase matchday 3."
+    },
+    {
+      "post_match_claim": "In his post-match press conference Sunderland head coach Regis Le Bris reflected on the 1-1 draw away to Lech Poznan and highlighted young winger Jules Ahoka's potential.",
+      "post_match_source_url": "https://www.youtube.com/watch?v=iBqAZC6fl2g",
+      "post_match_source_name": "Sunderland AFC official press conference (YouTube)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-10-23T03:00:00Z",
+      "reliability_note": "Search-snippet only; published ~16 hours before retrieval (~2026-10-23 03:00Z), i.e. within hours after the final whistle; day-level precision.",
+      "observed_match_fact": "No post-match framing by the coach of any pre-match factor (injury, lineup shock) that pre-cutoff research could have captured; tone is developmental/tactical."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "variance_vs_gap_analysis": {
+    "outcome_within_forecast_support": true,
+    "realized_outcome_probability_at_decision": 0.27,
+    "key_variance_factors": [
+      "Sunderland dominated territory/chances but were wasteful — chance-conversion variance, not a knowable pre-match deficiency",
+      "Early Sunderland lead (2nd minute) compressed the game state and gave Lech a single-goal equalizer path via Bengtsson",
+      "Lech Poznan needed only one clean attacking moment at home, consistent with the contrary_case's 'if Sunderland's attack misfired, a home win or draw is plausible' warning"
+    ],
+    "key_gap_factors": [],
+    "post_decision_information_detected": "None material: no evidence of injuries, lineup shocks, or other developments occurring between decision_cutoff_at (2026-10-21T12:03:18Z) and kickoff that emerged post-match as decisive."
+  }
+}

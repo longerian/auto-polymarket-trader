@@ -1,0 +1,65 @@
+{
+  "market_id": "5437975",
+  "attribution_class": "match_variance",
+  "decision_snapshot": {
+    "pick": "home",
+    "forecast_probabilities": {"home": 0.48, "draw": 0.28, "away": 0.24},
+    "researched_at": "2026-10-21T12:03:27.044059Z",
+    "decision_cutoff_at": "2026-10-21T12:03:27.044059Z",
+    "research_artifact": "runs/20261021T000543Z/research/m005.json"
+  },
+  "settlement_facts": {
+    "winning_outcome": "away",
+    "score": "2-4",
+    "resolved_at": "2026-10-22T20:46:47Z",
+    "source": "gamma"
+  },
+  "reasoning": "Per settlement facts (market 5437975): winning outcome away, score 2-4 (NEC away win), resolved 2026-10-22T20:46:47Z. The research pick was home at 0.48 with away assigned 0.24 at explicitly low confidence; the contrary_case in the artifact already flagged Dinamo's defensive fragility in recent European campaigns and stated an away win 'cannot be excluded'. Post-match coverage uniformly frames the result as an upset/historic outlier: NEC's first European main-draw win since 2008, achieved via a defensive collapse by Dinamo ('obrambena katastrofa') and veteran match-winners (Linssen 36, Chery 38) rather than any pre-cutoff-verifiable structural signal. Pre-cutoff Dutch coverage (e.g. Gelderlander liveblog 2026-10-21) actually framed NEC as a crisis club travelling with a depleted squad, which cuts against a knowable away-edge signal. No verified pre-cutoff evidence that would have materially raised the away probability above the modeled 0.24 was identified; web_fetch remained blocked (consistent with the research artifact's noted limitation), so full-article verification was not possible. Verdict: outcome fell within the tail of the researcher's own stated distribution and acknowledged risk set — match_variance, not research_gap or post_decision_information.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "NEC won 4-2 away at Dinamo Zagreb at Stadion Maksimir in UEFA Europa League matchday 3; Dinamo's goals came from Dion Beljo.",
+      "post_match_source_url": "https://www.myfootballfacts.com/match/uefa-europa-league-2026-27-dinamo-zagreb-vs-nec-2026-10-22/",
+      "post_match_source_name": "MyFootballFacts match page",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-23T00:00:00Z",
+      "reliability_note": "structured match-data page; snippet-derived, published_at approximated from '1 day ago' relative to 2026-10-23 search",
+      "observed_match_fact": "NEC away win 4-2; Beljo scored both Dinamo goals at Maksimir."
+    },
+    {
+      "post_match_claim": "Croatian match report headlined a 'defensive catastrophe' by Dinamo at Maksimir (attendance 12,260), final score Dinamo - NEC 2:4.",
+      "post_match_source_url": "https://www.jutarnji.hr/sportske/nogomet/uzivo-dinamo-nec-modri-love-pobjedu-koja-bi-im-sirom-otvorila-vrata-europskog-proljeca-15758316",
+      "post_match_source_name": "Jutarnji list (live match report)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-22T20:39:00Z",
+      "reliability_note": "mainstream Croatian daily, local-language primary coverage; timestamp 20:39 on match day per snippet; snippet-derived",
+      "observed_match_fact": "Dinamo lost 2:4 at home; report frames the defeat as a defensive collapse."
+    },
+    {
+      "post_match_claim": "NEC Nijmegen ran out 4-2 winners over Dinamo Zagreb at Stadion Maksimir, their first European main-draw win since 2008.",
+      "post_match_source_url": "https://www.flashscore.com/news/nec-nijmegen-down-dinamo-zagreb-to-grab-first-european-win-since-2008/tUtx2DjJ/",
+      "post_match_source_name": "Flashscore news",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-23T06:00:00Z",
+      "reliability_note": "aggregator news; published_at approximated from '15 hours ago' relative to search; establishes the historic-outlier framing",
+      "observed_match_fact": "NEC's first European main-draw win since 2008, achieved away at Dinamo."
+    },
+    {
+      "post_match_claim": "Veterans Bryan Linssen (36) and Tjaronn Chery (38) were the driving forces behind NEC's historic 4-2 win at Dinamo Zagreb.",
+      "post_match_source_url": "https://www.bd.nl/voetbal/de-oudjes-blinken-uit-in-zagreb-linssen-en-chery-bezorgen-nec-historische-zege-op-dinamo~a4e3639b/",
+      "post_match_source_name": "BD (regional Dutch sports desk, Nijmegen area)",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-10-22T23:38:00Z",
+      "reliability_note": "regional outlet covering NEC's home market; timestamp shown 22 October 2026, 11:38 PM per snippet; snippet-derived",
+      "observed_match_fact": "Linssen brace; Chery decisive as veteran match-winners in the away win."
+    },
+    {
+      "post_match_claim": "Dinamo Zagreb suffered their first league-phase defeat of the 2026/27 UEFA Europa League as NEC Nijmegen beat them 2:4; Beljo's two goals were not enough.",
+      "post_match_source_url": "https://karlobag.eu/sport/dinamo-zagreb-nec-nijmegen-2-4-beljina-dva-pogotka-nisu-bila-dovoljna-nizozemska-1iz72/",
+      "post_match_source_name": "KarloBag.eu (Croatian sports portal)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-23T09:00:00Z",
+      "reliability_note": "local-language Croatian portal, secondary tier; published_at approximated from '12 hours ago' relative to search; snippet-derived",
+      "observed_match_fact": "Dinamo had been unbeaten in the league phase before this 2:4 home defeat."
+    }
+  ]
+}

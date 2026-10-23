@@ -1,0 +1,81 @@
+{
+  "market_id": "5438075",
+  "attribution_class": "execution_of_known_risk",
+  "settlement_facts": {
+    "market_id": "5438075",
+    "winning_outcome": "draw",
+    "resolved_at": "2026-10-22T21:01:47Z",
+    "source": "gamma",
+    "score": "2-2"
+  },
+  "decision_context": {
+    "pick": "home",
+    "researched_at": "2026-10-21T00:17:51.627553Z",
+    "decision_cutoff_at": "2026-10-21T00:17:51.627553Z",
+    "forecast_probabilities": {"home": 0.40, "draw": 0.28, "away": 0.32},
+    "confidence": "low",
+    "evidence_quality": "zero — all external evidence channels failed (search quota exhausted, web_fetch blocked by network policy, feature_snapshot build_failed:fixture_unresolved); probabilities were background-knowledge prior only"
+  },
+  "attribution_rationale": "The T-24 research artifact explicitly documented the exact risk that materialized: its contrary_case stated Juventus 'have shown defensive fragility and inconsistency against well-organized mid-block opponents, often dropping points in non-UCL fixtures amid squad rotation' and that Rennes were 'fully capable of an away result'. The realized outcome — Juventus trailing at home to an organized Rennes side, conceding twice (including a penalty at both ends), needing a comeback and a stoppage-time Woltemade penalty to salvage 2-2 — is a direct execution of this pre-decision known risk. The pick home (0.40, low confidence, zero evidence) knowingly accepted a 0.60 combined draw+away mass. Secondary variance note: the draw was marginal — Jhon Lucumi's late potential winner was disallowed (VAR/rule interpretation), meaning the home pick was one officiating decision from cashing; this supports labeling the loss as the known-risk scenario playing out through a thin-margin draw rather than an unforeseeable shock, and does not constitute a research gap (the research phase failed on infrastructure, not on a retrievable signal that was missed — the artifact itself flagged the evidence outage and recommended treating evidence quality as zero).",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Juventus dropped their first points of the Europa League campaign after coming from behind to draw 2-2 with Rennes at home in Turin",
+      "post_match_source_url": "https://www.reuters.com/sports/soccer/juventus-fight-back-draw-with-rennes-leverkusen-go-top-2026-10-22/",
+      "post_match_source_name": "Reuters",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-22T22:30:00Z",
+      "reliability_note": "Major international wire service match report; timestamp approximate (derived from search-result age at retrieval time)",
+      "observed_match_fact": "Juventus trailed at home and needed a comeback to reach 2-2 — home-side deficit against an organized mid-block visitor, matching the documented contrary-case risk"
+    },
+    {
+      "post_match_claim": "Jhon Lucumi's late Europa League winner was denied by VAR, with Zeki Celik and Nick Woltemade scoring for Juventus in the 2-2 draw",
+      "post_match_source_url": "https://www.beinsports.com/en-us/soccer/uefa-europa-league/articles/juventus-2-2-rennes-lucumi-denied-late-europa-league-winner-by-var-2026-10-22",
+      "post_match_source_name": "beIN Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-22T22:00:00Z",
+      "reliability_note": "Established sports broadcaster match report; timestamp approximate",
+      "observed_match_fact": "Outcome margin was one VAR decision: a disallowed late Juventus goal separated draw from home win"
+    },
+    {
+      "post_match_claim": "The 2-2 draw featured penalties at both ends, with Rennes attacker Al-Tamari topping the Sofascore player ratings",
+      "post_match_source_url": "https://www.sofascore.com/news/juventus-2-2-stade-rennais-penalties-at-both-end-and-al-tamaris-spark",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-22T23:00:00Z",
+      "reliability_note": "Structured-data provider editorial; URL as returned by search index; timestamp approximate",
+      "observed_match_fact": "Set-piece/penalty volatility at both ends; Rennes attacker was the match's top-rated player, indicating genuine away-side quality rather than a fluke"
+    },
+    {
+      "post_match_claim": "Woltemade converted a penalty and assisted Celik's goal, becoming the first Juventus player this century to score in his first three European main-draw matches, but Juventus still needed to come back from a self-inflicted deficit",
+      "post_match_source_url": "https://www.livescore.com/en/news/football/serie-a/remarkable-woltemade-takes-the-ball-from-team-mate-kolo-muani-and-earns-juventus-a-point-goal/",
+      "post_match_source_name": "Livescore / Goal",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-22T23:00:00Z",
+      "reliability_note": "Aggregator news piece ('18 hours ago' relative to retrieval); timestamp approximate",
+      "observed_match_fact": "Juventus's deficit was described as self-inflicted, consistent with the pre-decision fragility narrative"
+    },
+    {
+      "post_match_claim": "Coach Luciano Spalletti said Juventus 'tried everything to win' and publicly questioned the rule interpretation that disallowed Lucumi's late goal against Rennes",
+      "post_match_source_url": "https://football-italia.net/vicario-juventus-tried-everything-to-win/",
+      "post_match_source_name": "Football Italia (citing Spalletti press conference)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-10-23T09:00:00Z",
+      "reliability_note": "Italy-focused professional outlet quoting post-match presser; timestamp approximate (published hours after match per search age)",
+      "observed_match_fact": "Manager himself framed the draw as decided by a marginal officiating decision after Juventus pushed for the win"
+    },
+    {
+      "post_match_claim": "Stade Rennais secured a prestigious away draw at Juventus with a 'good-looking' attacking performance, keeping their European campaign strong",
+      "post_match_source_url": "https://www.getfootballnewsfrance.com/2026/player-ratings-juventus-2-2-rennes-good-looking-rennes-side-record-prestigious-draw-against-i-bianconeri/",
+      "post_match_source_name": "Get French Football News",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-22T22:30:00Z",
+      "reliability_note": "France-focused specialist outlet player ratings; timestamp approximate",
+      "observed_match_fact": "Rennes's away performance was substantively strong (not luck-driven), validating the pre-match away-quality tail that the research's contrary_case had flagged"
+    }
+  ],
+  "variance_vs_gap_assessment": {
+    "variance_component": "High marginal variance: a stoppage-time disallowed Juventus goal (VAR) and penalties at both ends directly mediated the draw outcome; the home pick was one officiating decision from winning.",
+    "gap_component": "None identified as a retrievable pre-cutoff signal that research failed to ingest — the research artifact itself documented that ALL evidence channels were down (search quota 432 limit, web_fetch network block, feature build failure) and that its home tilt was a pure prior. The materializing risk (Juventus fragility vs organized opponents; Rennes away capability) was explicitly articulated in the artifact's contrary_case before the decision cutoff. Hence execution_of_known_risk rather than research_gap: the risk was known, priced at 0.60 combined draw/away, and accepted.",
+    "process_note": "Root-cause process defect (separate from attribution class): the decision pipeline allowed a zero-evidence, low-confidence prior to become a pick despite the artifact recommending acceptance be questioned. This is a gatekeeping/infrastructure-resilience issue, not a missing-signal issue."
+  }
+}
