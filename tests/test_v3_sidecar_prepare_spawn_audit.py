@@ -1,4 +1,4 @@
-"""V3-04V3e1b/e1c/e1d occurrence-scoped PREPARE/SPAWN evidence audit tests.
+"""V3-04V3e1b/e1c/e1d/e1e1 occurrence-scoped PREPARE/SPAWN audit tests.
 
 Exercises the frozen contracts of
 ``docs/architecture/2026-10-23-v3-04v3e1a-occurrence-scoped-prepare-
@@ -6,9 +6,11 @@ spawn-audit-plan.md``, its V3-04V3e1b extension
 ``docs/architecture/2026-10-23-v3-04v3e1b-terminal-inventory-
 fingerprint-audit-plan.md``, its V3-04V3e1c extension
 ``docs/architecture/2026-10-23-v3-04v3e1c-child-registration-binding-
-batch-audit-adr.md``, and its V3-04V3e1d extension
+batch-audit-adr.md``, its V3-04V3e1d extension
 ``docs/architecture/2026-10-24-v3-04v3e1d-child-current-chain-audit-
-adr.md`` over both surfaces — the read-only durable
+adr.md``, and its V3-04V3e1e1 extension
+``docs/architecture/2026-10-24-v3-04v3e1e1-child-input-publication-
+audit-adr.md`` over both surfaces — the read-only durable
 prepare/spawn audit scene repository seam
 (:mod:`trader.persistence.sidecar_prepare_spawn_audit_read`) and the
 read-only application audit composition
@@ -55,7 +57,30 @@ at its binding's exact initial ``SCHEDULED`` snapshot is
 carrying only bounded per-child observations (current status, attempt
 count, lease pair, transition-event count, and the frozen d3c3
 event-head fingerprint), never GREEN, complete, successful, or
-permission to continue; a
+permission to continue; and — the e1e1 extension — only that same
+all-chains-positive view, only when the opt-in pair of one explicit
+isolated child-input content-root path and one exact built-in
+positive unit ordinal is supplied together, may be refined once more
+into ``SELECTED_UNIT_DURABLE_PUBLICATION_CHAIN_VERIFIED_READ_ONLY_
+CROSS_STORAGE_NON_ATOMIC``: the selected ordinal resolves against
+the same freshly re-derived expected batch — never a persisted
+copied binding byte, hash, or ref, never a stored ``COMMITTED``
+disposition, never a c4c2 completion object, which the audit never
+accepts as arguments at all — every d4b2b2b verifier argument is
+derived anew from the same one read scene and independently rebuilt
+here through the public d4b1/d3b derivations and the frozen identity
+helper, the verifier is invoked exactly once for exactly the
+selected unit of a multi-unit batch, a missing/partial/extra/cross-
+wired binding row or a failing child chain stops before the
+filesystem, a non-positive e1d view keeps its classification without
+probing the root, a missing or out-of-range ordinal is the typed
+request rejection, platforms without the required descriptor
+durability reject with the frozen root-store category before any
+filesystem access, a failed verification mutates nothing and leaks
+no value, and the one positive classification states exactly one
+completed SQLite snapshot fact plus one later independent
+filesystem fact — read-only, cross-storage, non-atomic, never one
+simultaneous DB/FS state, currentness, schedulability, or GREEN; a
 strictly valid empty work-items plan is
 ``ZERO_EXPECTED_TASKS``, an observation and never a success;
 SQL/transaction uncertainty is ``READ_UNAVAILABLE``;
@@ -110,6 +135,7 @@ import hashlib
 import importlib.util
 import inspect
 import json
+import os
 import sqlite3
 import traceback
 from datetime import UTC, datetime, timedelta
@@ -118,6 +144,7 @@ from pathlib import Path
 import pytest
 
 import trader.application.sidecar_prepare_spawn_audit as composition_module
+import trader.persistence.sidecar_child_input_publication_read as publication_seam
 import trader.persistence.sidecar_prepare_spawn_audit_read as read_module
 from trader.application import (
     SidecarPrepareSpawnAuditClassification,
@@ -138,6 +165,9 @@ from trader.application.sidecar_child_chain_proof import (
 )
 from trader.application.sidecar_child_envelope_policy import (
     derive_sidecar_child_envelope_policy,
+)
+from trader.application.sidecar_child_input_content import (
+    derive_sidecar_child_input_content,
 )
 from trader.application.sidecar_child_job_spec import (
     project_sidecar_child_job_specs,
@@ -175,6 +205,7 @@ from trader.persistence import (
     SidecarPrepareSpawnAuditReadUnavailable,
     SidecarPrepareSpawnAuditScene,
 )
+from trader.persistence.errors import SidecarChildInputPublicationReadRejection
 from trader.persistence.job_events import (
     encode_event_payloads,
     job_transition_semantic_fingerprint,
@@ -184,6 +215,18 @@ from trader.persistence.sidecar_checkpoint import (
     derive_sidecar_checkpoint_id,
     encode_sidecar_evidence,
     sidecar_checkpoint_semantic_fingerprint,
+)
+from trader.persistence.sidecar_child_input_content_root_store import (
+    _DURABILITY_UNSUPPORTED_TEXT,
+    _ROOT_INITIALIZATION_INCOMPLETE_TEXT,
+    _ROOT_NOT_INITIALIZED_TEXT,
+    SidecarChildInputContentRootStoreRejection,
+)
+from trader.persistence.sidecar_child_input_publication_read import (
+    _VERIFICATION_CONFLICT_TEXT,
+)
+from trader.persistence.sidecar_child_input_staging_store import (
+    _derive_publication_id,
 )
 from trader.persistence.sidecar_child_registration_store import (
     _derive_binding_id,
@@ -267,6 +310,9 @@ CHILD_CHAINS = (
     SidecarPrepareSpawnAuditClassification
     .CHILD_CURRENT_CHAINS_STRUCTURALLY_VALID_DOWNSTREAM_UNPROVEN
 )
+SELECTED_UNIT_PUBLICATION = (
+    SidecarPrepareSpawnAuditClassification.SELECTED_UNIT_DURABLE_PUBLICATION_CHAIN_VERIFIED_READ_ONLY_CROSS_STORAGE_NON_ATOMIC  # noqa: E501
+)
 ZERO_TASKS = SidecarPrepareSpawnAuditClassification.ZERO_EXPECTED_TASKS
 READ_UNAVAILABLE = (
     SidecarPrepareSpawnAuditClassification.READ_UNAVAILABLE
@@ -281,6 +327,7 @@ _THE_CLASSIFICATION_VOCABULARY = frozenset(
         CHILD_ABSENT,
         CHILD_VERIFIED,
         CHILD_CHAINS,
+        SELECTED_UNIT_PUBLICATION,
         ZERO_TASKS,
         READ_UNAVAILABLE,
         CORRUPT,
@@ -803,6 +850,7 @@ class _DoctoredLengthConn:
 
     def execute(self, sql, *args):
         if "length(payload_json)" in sql and MANIFEST_TABLE in sql:
+
             class _Cursor:
                 def __init__(self, rows) -> None:
                     self._rows = rows
@@ -1924,6 +1972,7 @@ def test_doctored_scene_values_normalize_to_the_corrupt_observation(tmp_path):
             dataclasses.replace(value, checkpoints=())
         with pytest.raises(ValueError):
             dataclasses.replace(value, parent_job_fingerprint="not-hex" * 8)
+
         # A served scene whose attribute access raises hostile text
         # never leaks it and normalizes to the corrupt observation.
         class _HostileScene:
@@ -4808,11 +4857,498 @@ def test_a_reforged_served_child_event_fingerprint_is_corruption(tmp_path):
         assert _reader(scene.store) is reader
 
 
+# -- the e1e1 selected-unit child-input publication proof --------------------
+
+
+class _CountingVerifier:
+    """One recording stand-in for the frozen publication verifier.
+
+    Captures every positional argument of each call and always
+    reports success, so composition-boundary tests can prove call
+    counts, handed-over arguments, and stop-before-filesystem
+    behavior without any real filesystem; the genuine verifier's own
+    protocol interior stays covered by its focused predecessor
+    suites, exactly as the e1e1 ADR prefers.
+    """
+
+    def __init__(self) -> None:
+        self.calls: list[tuple] = []
+
+    def __call__(self, *args) -> None:
+        self.calls.append(args)
+
+
+def _armed_verifier(monkeypatch) -> _CountingVerifier:
+    """Swap the frozen verifier handoff for the counting stand-in.
+
+    The composition resolves the frozen handoff through the seam
+    module object at call time — its seam import is deferred to the
+    first selected-unit proof by the frozen no-package-load clauses —
+    so the stand-in replaces the seam module's own attribute and the
+    composition dispatches to it exactly as it would to the frozen
+    verifier.
+    """
+
+    verifier = _CountingVerifier()
+    monkeypatch.setattr(
+        publication_seam,
+        "_verify_private_sidecar_child_input_publication",
+        verifier,
+    )
+    return verifier
+
+
+def _root_tree_state(root: Path) -> dict:
+    """One complete before/after mutation snapshot of one root tree."""
+
+    state: dict = {}
+    for base, directories, files in os.walk(root):
+        for name in sorted(directories):
+            path = Path(base) / name
+            info = path.stat()
+            state[str(path.relative_to(root))] = (
+                "d",
+                info.st_mode & 0o777,
+                info.st_nlink,
+            )
+        for name in sorted(files):
+            path = Path(base) / name
+            info = path.stat()
+            state[str(path.relative_to(root))] = (
+                "f",
+                info.st_mode & 0o777,
+                info.st_nlink,
+                hashlib.sha256(path.read_bytes()).hexdigest(),
+            )
+    return state
+
+
+@pytest.mark.parametrize(
+    "root,ordinal",
+    (
+        ("an/explicit/selected/root", None),
+        (None, 2),
+        (5, 2),
+        ("   ", 2),
+        ("a/root", "2"),
+        ("a/root", True),
+        ("a/root", 0),
+        ("a/root", -1),
+    ),
+)
+def test_the_selector_pair_is_fenced_together_before_any_port_read(root, ordinal):
+    # The fence fires before the port is even resolved: a port object
+    # without the one read method would otherwise reject with the
+    # port-argument text, and the sentinel-free selector text is the
+    # only outcome.
+    with pytest.raises(SidecarPrepareSpawnAuditReadRejection) as excinfo:
+        audit_sidecar_prepare_spawn_evidence(
+            object(),
+            "occ-dr-1",
+            publication_root=root,
+            selected_unit_ordinal=ordinal,
+        )
+    assert str(excinfo.value) == composition_module._SELECTOR_PAIR_TEXT
+    _clean(excinfo)
+
+
+def test_a_str_subclass_root_spelling_is_refused():
+    with pytest.raises(SidecarPrepareSpawnAuditReadRejection) as excinfo:
+        audit_sidecar_prepare_spawn_evidence(
+            object(),
+            "occ-dr-1",
+            publication_root=_StrSub("an/explicit/selected/root"),
+            selected_unit_ordinal=2,
+        )
+    assert str(excinfo.value) == composition_module._SELECTOR_PAIR_TEXT
+    _clean(excinfo)
+
+
+def test_the_selected_unit_arguments_come_from_the_same_derived_batch(
+    tmp_path, monkeypatch
+):
+    with _registered_scene(tmp_path, "e1e1-derived.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        verifier = _armed_verifier(monkeypatch)
+        port = _ServingPort(_scene_value(scene.store))
+        observed = audit_sidecar_prepare_spawn_evidence(
+            port,
+            "occ-dr-1",
+            publication_root="an/explicit/selected/root",
+            selected_unit_ordinal=2,
+        )
+        assert observed.classification is SELECTED_UNIT_PUBLICATION
+        _clean_observation(observed)
+        # The multi-unit batch invokes the filesystem verifier exactly
+        # once for exactly the selected unit, over exactly the one
+        # served read scene.
+        assert len(verifier.calls) == 1
+        assert port.calls == 1
+        root, payload, digest, publication_id, source, ordinal, ref = verifier.calls[0]
+        # The independent public-chain rebuild the arguments must
+        # equal: the canonical d3b child-input bytes, digest, and
+        # canonical reference through the unchanged d4b1 deriver, the
+        # whole-batch source digest through the unchanged d3b encoder,
+        # and the deterministic publication identity through the
+        # frozen identity helper — never a persisted copied binding
+        # byte, hash, or ref as authority.
+        content = derive_sidecar_child_input_content(completion, 2)
+        rebuilt_source = encode_sidecar_child_binding_source_payload(completion)
+        assert root == "an/explicit/selected/root"
+        assert payload == content.payload
+        assert digest == content.sha256
+        assert ref == content.ref
+        assert source == rebuilt_source.sha256
+        assert publication_id == _derive_publication_id(
+            rebuilt_source.sha256, 2, content.sha256
+        )
+        assert ordinal == 2
+
+
+@pytest.mark.parametrize(
+    "column,value",
+    (
+        ("child_input_payload", b'{"forged":true}'),
+        ("child_input_hash", "0" * 64),
+        ("child_input_ref", "v3://child-inputs/sha256:" + "0" * 64),
+        ("source_payload_sha256", "0" * 64),
+    ),
+)
+def test_mutated_persisted_binding_copies_stop_before_the_filesystem(
+    tmp_path, monkeypatch, column, value
+):
+    with _registered_scene(tmp_path, f"e1e1-copy-{column}.db") as (
+        _completion,
+        _parent,
+        scene,
+    ):
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET {column} = ? WHERE unit_ordinal = 2",
+            (value,),
+        )
+        verifier = _armed_verifier(monkeypatch)
+        observed = audit_sidecar_prepare_spawn_evidence(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root="an/explicit/selected/root",
+            selected_unit_ordinal=2,
+        )
+        assert observed.classification is CORRUPT
+        assert verifier.calls == []
+        _clean_observation(observed)
+
+
+def test_an_out_of_range_selected_ordinal_is_the_typed_rejection(tmp_path, monkeypatch):
+    with _registered_scene(tmp_path, "e1e1-range.db") as (_c, _p, scene):
+        verifier = _armed_verifier(monkeypatch)
+        with pytest.raises(SidecarPrepareSpawnAuditReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence(
+                _reader(scene.store),
+                "occ-dr-1",
+                publication_root="an/explicit/selected/root",
+                selected_unit_ordinal=5,
+            )
+        assert str(excinfo.value) == (composition_module._SELECTED_UNIT_RESOLUTION_TEXT)
+        _clean(excinfo)
+        assert verifier.calls == []
+
+
+def test_non_positive_views_keep_their_e1d_classification_without_probing(
+    tmp_path, monkeypatch
+):
+    verifier = _armed_verifier(monkeypatch)
+    # A genuine sequence-4 view with no binding rows keeps the e1d
+    # absence observation — the root is never probed and the absent
+    # batch is never called a file conflict.
+    with registration._genuine(
+        tmp_path,
+        "e1e1-absent.db",
+        recorded_at=_E1C_RECORDED_AT,
+        parent_deadline=_E1C_PARENT_DEADLINE,
+    ) as (_completion, _parent, scene):
+        observed = audit_sidecar_prepare_spawn_evidence(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root="an/explicit/selected/root",
+            selected_unit_ordinal=1,
+        )
+        assert observed.classification is CHILD_ABSENT
+        _clean_observation(observed)
+    # A genuine pre-SPAWN manifest prefix keeps EXPECTED_SPAWN_MISSING.
+    with _IntentOnlyScene(tmp_path, "e1e1-prefix.db", manifest=True) as scene:
+        observed = audit_sidecar_prepare_spawn_evidence(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root="an/explicit/selected/root",
+            selected_unit_ordinal=1,
+        )
+        assert observed.classification is SPAWN_MISSING
+        _clean_observation(observed)
+    assert verifier.calls == []
+
+
+def test_a_failing_child_chain_stops_the_publication_proof(tmp_path, monkeypatch):
+    with _registered_scene(tmp_path, "e1e1-chain.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        initial = _decoded_initial(rows[0])
+        drifted = dataclasses.replace(
+            initial, deadline_at=initial.deadline_at + timedelta(hours=1)
+        )
+        _update_child_projection(scene.store, drifted)
+        verifier = _armed_verifier(monkeypatch)
+        observed = audit_sidecar_prepare_spawn_evidence(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root="an/explicit/selected/root",
+            selected_unit_ordinal=2,
+        )
+        assert observed.classification is CORRUPT
+        assert verifier.calls == []
+        _clean_observation(observed)
+
+
+def test_an_unreadable_view_with_selectors_stays_read_unavailable(
+    tmp_path, monkeypatch
+):
+    with _registered_scene(tmp_path, "e1e1-unreadable.db") as (_c, _p, _s):
+        verifier = _armed_verifier(monkeypatch)
+
+        class _RaisingPort:
+            def read_durable_prepare_spawn_audit_scene(self, occurrence_id: str):
+                raise sqlite3.OperationalError(HOSTILE_SQL_TEXT)
+
+        observed = audit_sidecar_prepare_spawn_evidence(
+            _RaisingPort(),
+            "occ-dr-1",
+            publication_root="an/explicit/selected/root",
+            selected_unit_ordinal=1,
+        )
+        assert observed.classification is READ_UNAVAILABLE
+        assert verifier.calls == []
+        _clean_observation(observed)
+
+
+def test_the_selected_unit_classification_shape_fence(tmp_path):
+    with _registered_scene(tmp_path, "e1e1-shape.db") as (_c, _p, scene):
+        base = _audit(_reader(scene.store))
+        assert base.classification is CHILD_CHAINS
+        # The refinement requires its one additive scalar exactly: a
+        # missing, zero, negative, beyond-batch, boolean, or text
+        # ordinal never constructs one, and no other classification
+        # may carry it.
+        with pytest.raises(ValueError):
+            dataclasses.replace(base, classification=SELECTED_UNIT_PUBLICATION)
+        positive = dataclasses.replace(
+            base, classification=SELECTED_UNIT_PUBLICATION, selected_unit_ordinal=2
+        )
+        assert positive.selected_unit_ordinal == 2
+        _clean_observation(positive)
+        for bad in (0, 5, True, "2", None):
+            with pytest.raises(ValueError):
+                dataclasses.replace(
+                    base,
+                    classification=SELECTED_UNIT_PUBLICATION,
+                    selected_unit_ordinal=bad,
+                )
+        with pytest.raises(ValueError):
+            dataclasses.replace(base, selected_unit_ordinal=2)
+
+
+@registration.posix_only
+def test_a_verified_selected_unit_publication_proves_the_durable_chain(tmp_path):
+    with _registered_scene(tmp_path, "e1e1-positive.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        root = registration._init_root(tmp_path, "e1e1-root")
+        registration._publish_all(root, completion, count=4)
+        reader = _reader(scene.store)
+        plain = _audit(reader)
+        assert plain.classification is CHILD_CHAINS
+        assert plain.selected_unit_ordinal is None
+        observed = audit_sidecar_prepare_spawn_evidence(
+            reader,
+            "occ-dr-1",
+            publication_root=str(root),
+            selected_unit_ordinal=3,
+        )
+        assert observed.classification is SELECTED_UNIT_PUBLICATION
+        # The refinement adds exactly one scalar — the selected unit
+        # ordinal — and nothing else: no root path, publication id,
+        # digest, ref, payload, or record ever enters the observation.
+        assert observed.selected_unit_ordinal == 3
+        assert observed.child_chains == plain.child_chains
+        assert observed.expected_task_ids == plain.expected_task_ids
+        _clean_observation(observed)
+        # The classification name and scope are pinned: selected-unit,
+        # durable-publication-chain, read-only, cross-storage and
+        # non-atomic — and never a GREEN or success claim.
+        rendered = str(observed.classification)
+        for scope in (
+            "SELECTED_UNIT",
+            "DURABLE_PUBLICATION_CHAIN",
+            "VERIFIED",
+            "READ_ONLY",
+            "CROSS_STORAGE_NON_ATOMIC",
+        ):
+            assert scope in rendered
+        assert "GREEN" not in rendered
+
+
+@registration.posix_only
+def test_root_and_publication_adversaries_fail_closed_without_mutation(tmp_path):
+    with _registered_scene(tmp_path, "e1e1-adversary.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        reader = _reader(scene.store)
+        # A spelling whose root does not exist at all is the frozen
+        # not-initialized root rejection, before any publication
+        # filesystem read, and nothing is created beneath it.
+        never_created = tmp_path / "e1e1-never-created-root"
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence(
+                reader,
+                "occ-dr-1",
+                publication_root=str(never_created),
+                selected_unit_ordinal=2,
+            )
+        assert str(excinfo.value) == _ROOT_NOT_INITIALIZED_TEXT
+        _clean(excinfo)
+        assert not never_created.exists()
+        # An existing plain directory that never initialized is the
+        # frozen incomplete-initialization root rejection, and the
+        # directory's contents are preserved untouched.
+        uninitialized = tmp_path / "e1e1-uninitialized-root"
+        uninitialized.mkdir(mode=0o700)
+        before = _root_tree_state(uninitialized)
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence(
+                reader,
+                "occ-dr-1",
+                publication_root=str(uninitialized),
+                selected_unit_ordinal=2,
+            )
+        assert str(excinfo.value) == _ROOT_INITIALIZATION_INCOMPLETE_TEXT
+        _clean(excinfo)
+        assert _root_tree_state(uninitialized) == before
+        # An initialized root with no publication beneath it — the
+        # missing-publication and root-swap shapes coincide at this
+        # boundary — is the verifier's fixed conflict, and nothing is
+        # created, written, repaired, or cleaned beneath the root.
+        empty_root = registration._init_root(tmp_path, "e1e1-empty-root")
+        before = _root_tree_state(empty_root)
+        with pytest.raises(SidecarChildInputPublicationReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence(
+                reader,
+                "occ-dr-1",
+                publication_root=str(empty_root),
+                selected_unit_ordinal=2,
+            )
+        assert str(excinfo.value) == _VERIFICATION_CONFLICT_TEXT
+        _clean(excinfo)
+        assert _root_tree_state(empty_root) == before
+        # A partially published batch proves exactly its selected
+        # unit: the published ordinal 2 verifies, the absent ordinal 3
+        # is the same fixed conflict with every file preserved.
+        partial_root = registration._init_root(tmp_path, "e1e1-partial-root")
+        registration._publish_all(partial_root, completion, count=2)
+        before = _root_tree_state(partial_root)
+        observed = audit_sidecar_prepare_spawn_evidence(
+            reader,
+            "occ-dr-1",
+            publication_root=str(partial_root),
+            selected_unit_ordinal=2,
+        )
+        assert observed.classification is SELECTED_UNIT_PUBLICATION
+        _clean_observation(observed)
+        assert _root_tree_state(partial_root) == before
+        with pytest.raises(SidecarChildInputPublicationReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence(
+                reader,
+                "occ-dr-1",
+                publication_root=str(partial_root),
+                selected_unit_ordinal=3,
+            )
+        assert str(excinfo.value) == _VERIFICATION_CONFLICT_TEXT
+        _clean(excinfo)
+        assert _root_tree_state(partial_root) == before
+
+
+@registration.posix_only
+def test_unrelated_shard_names_neither_break_nor_become_proof(tmp_path):
+    with _registered_scene(tmp_path, "e1e1-unrelated.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        root = registration._init_root(tmp_path, "e1e1-unrelated-root")
+        registration._publish_all(root, completion, count=4)
+        content = derive_sidecar_child_input_content(completion, 2)
+        shard = root / "child-inputs" / "sha256" / content.sha256[:2]
+        unrelated = shard / "zzz-unrelated-note.txt"
+        unrelated.write_text("unrelated", encoding="utf-8")
+        # An unrelated name inside the selected unit's own shard
+        # directory is neither listed as authority nor proof: the
+        # exact deterministic protocol names alone decide, so the
+        # verified unit still verifies and the unrelated name is left
+        # untouched.
+        observed = audit_sidecar_prepare_spawn_evidence(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root=str(root),
+            selected_unit_ordinal=2,
+        )
+        assert observed.classification is SELECTED_UNIT_PUBLICATION
+        _clean_observation(observed)
+        assert unrelated.read_text(encoding="utf-8") == "unrelated"
+
+
+@registration.windows_only
+def test_windows_rejects_before_any_publication_filesystem_access(tmp_path):
+    with _registered_scene(tmp_path, "e1e1-windows.db") as (_c, _p, scene):
+        root = tmp_path / "e1e1-never-created-root"
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence(
+                _reader(scene.store),
+                "occ-dr-1",
+                publication_root=str(root),
+                selected_unit_ordinal=1,
+            )
+        assert str(excinfo.value) == _DURABILITY_UNSUPPORTED_TEXT
+        _clean(excinfo)
+        # The platform gate fired before the first filesystem access:
+        # nothing exists beneath the refused spelling and no Windows
+        # verifier or fallback ever ran.
+        assert not root.exists()
+        assert list(root.parent.glob("e1e1-never-created-root*")) == []
+
+
 def test_the_audit_function_takes_no_expected_count_anchor():
     signature = inspect.signature(
         composition_module.audit_sidecar_prepare_spawn_evidence
     )
-    assert list(signature.parameters) == ["port", "occurrence_id"]
+    # The e1e1 extension adds exactly the two opt-in selector
+    # parameters — one explicit root path and one exact built-in
+    # positive integer unit ordinal, both defaulting to the no-selector
+    # behavior — and nothing else: no expected count is ever an
+    # anchor, and no caller byte, digest, ref, publication id, binding
+    # row, c4c2 completion, prior ``COMMITTED`` disposition, or
+    # verifier override is ever an audit argument, so none of them can
+    # become verification authority or yield a positive result.
+    assert list(signature.parameters) == [
+        "port",
+        "occurrence_id",
+        "publication_root",
+        "selected_unit_ordinal",
+    ]
+    assert signature.parameters["publication_root"].default is None
+    assert signature.parameters["selected_unit_ordinal"].default is None
 
 
 def _imported_modules(path: Path) -> set:
@@ -4842,6 +5378,9 @@ def test_the_new_modules_import_only_allowed_dependencies():
         "trader.persistence.job_events",
         "trader.persistence.serialization",
         "trader.persistence.sidecar_checkpoint",
+        "trader.persistence.sidecar_child_input_content_root_store",
+        "trader.persistence.sidecar_child_input_publication_read",
+        "trader.persistence.sidecar_child_input_staging_store",
         "trader.persistence.sidecar_child_registration_store",
         "trader.persistence.sidecar_prepare_spawn_audit_read",
         "trader.application.sidecar_child_binding_evidence",
