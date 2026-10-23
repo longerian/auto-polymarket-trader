@@ -533,7 +533,11 @@ already covering the registration, parent projection and transition
 ledger, complete checkpoint prefix, PREPARE manifest row, complete
 spawn-attempt batch, and — per the V3-04V3e1b extension — the complete
 occurrence-scoped c4b2 provider authorization/outcome and c4b3a
-observation batches — and derives expected work exclusively from the
+observation batches, and — per the V3-04V3e1c extension — the complete
+occurrence-scoped frozen-v14 child registration/binding batch read in
+the same one snapshot without one child ``jobs`` projection,
+event-chain, or child input publication byte — and derives expected
+work exclusively from the
 strictly persisted validated manifest's ordered work items and tasks,
 never from caller counts, a c4c2 completion object, parent status,
 process exit, or an empty collection. The observation reports
@@ -556,13 +560,31 @@ canonical builders (trusting no caller-supplied genuine value, no
 previously minted capability, and never the carried pair itself) and
 equals the sequence-4-carried pair only after the completed rebuild,
 while nothing is claimed about child registration, execution,
-accepted outputs, delivery, or run completeness, and
+accepted outputs, delivery, or run completeness — with the e1c
+refinement of that verified state into
+``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_ABSENT_
+DOWNSTREAM_UNPROVEN`` for the verified pair with no binding rows (the
+precise missing-registration-evidence observation, never a claim that
+the provider call or registration did not occur) and
+``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_VERIFIED_
+DOWNSTREAM_UNPROVEN`` for the complete unique binding batch that
+exactly equals the batch freshly re-derived from the same read view's
+validated manifest, checkpoint chain, provider facts, verified
+inventory pair, and immutable parent snapshot through the unchanged
+c4d1 specification, d4c1 policy-envelope, and d3b payload builders —
+binding structure only, with the one writer-time ``registered_at``
+validated as identical canonical batch metadata and never as a trust
+anchor — and
 ``ZERO_EXPECTED_TASKS`` for the strictly valid empty manifest plan —
 an observation, never a success; SQL/transaction uncertainty and every
 present corruption — SPAWN evidence linked to another manifest, extra
-or duplicate spawn units, and any missing, extra, duplicate, orphan,
+or duplicate spawn units, any missing, extra, duplicate, orphan,
 wrong-linked, reordered, repeated, unresolved-UNKNOWN, over-limit, or
-forged provider or rebuilt-inventory fact included — are the
+forged provider or rebuilt-inventory fact, and any partial, extra,
+duplicate, misordered, repeated-identity, wrong-source,
+cross-occurrence, cross-unit, re-fingerprinted, forged-binding-id,
+initial-snapshot-mismatch, unknown-version, over-limit, or
+inconsistent-timestamp binding row included — are the
 fail-visible ``READ_UNAVAILABLE`` and ``CORRUPT_OR_UNSUPPORTED``
 observations,
 never downgraded to absence. A malformed argument, a port without the

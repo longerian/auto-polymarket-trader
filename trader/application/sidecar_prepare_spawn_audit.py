@@ -16,7 +16,9 @@ the complete checkpoint prefix, the PREPARE manifest row with its
 redundant columns, the complete spawn-attempt request batch, and — the
 e1b extension — the complete occurrence-scoped c4b2 provider
 authorization, c4b2 original-outcome, and c4b3a reconciliation
-observation batches — and then classifies that one completed read view
+observation batches, and — the V3-04V3e1c extension — the complete
+occurrence-scoped frozen-v14 child registration/binding batch — and
+then classifies that one completed read view
 through the plan's closed vocabulary. It never composes separately
 committed public readers into an alleged single snapshot.
 
@@ -52,10 +54,28 @@ is fail-visible corruption, never absence and never a positive
 classification; downstream work — child registration, child execution,
 accepted outputs, delivery, or run completeness — remains unproven. No
 member ever returns GREEN, complete, successful, or permission to
-continue work. Child registration and binding are deliberately not
-audited: the unchanged d3b structural validator requires a genuine
-c4c2 completion source this composition must not demand, so downstream
-stays unproven. A strictly valid persisted manifest with an empty
+continue work. The e1c extension audits the child registration and
+binding batch of exactly that verified view without ever demanding a
+genuine c4c2 completion: after the independently verified sequence-4
+inventory pair, an occurrence with no binding rows is the precise
+missing-registration-evidence observation, and a present batch is
+compared column by column — every payload byte, every copied
+fingerprint, the initial scheduled snapshot, every UTC schedule and
+attempt field, the input ref/hash/payload, the whole-batch source
+payload, and the deterministic binding id — against the complete
+expected batch freshly re-derived from this same read view's validated
+manifest, checkpoint chain, provider facts, verified inventory pair,
+and immutable parent snapshot through the unchanged c4d1
+specification and d3b payload builders with the frozen d4c1 policy
+matrix restated under its no-package-load clause; only
+the complete unique batch that exactly equals that derivation is the
+verified-batch observation, and it proves registration/binding
+structure only. The unchanged d3b structural row validator that
+demands a genuine completion as its trust anchor is never used; the
+one writer-time ``registered_at`` field with no deterministic source
+is validated only as one identical canonical actual-UTC batch
+metadata spelling and never derives a child identity, source truth,
+or positive evidence. A strictly valid persisted manifest with an empty
 work-items tuple is the one ``ZERO_EXPECTED_TASKS`` observation — a
 bounded-plan fact, never a success; a present manifest row the frozen
 contract could not have produced is corruption, not a zero count.
@@ -89,9 +109,15 @@ prefix shorter than the sequence-1 prepare-intent boundary, a chain
 that advanced past the manifest-acceptance boundary without its
 manifest row, SPAWN checkpoint evidence linked to another manifest, an
 extra or duplicate spawn unit relative to the exact manifest-derived
-task set, or any missing, extra, duplicate, orphan, wrong-linked,
+task set, any missing, extra, duplicate, orphan, wrong-linked,
 reordered, repeated, unresolved-UNKNOWN, over-limit, or forged c4b2/
-c4b3a provider row or rebuilt-inventory mismatch — is the one
+c4b3a provider row or rebuilt-inventory mismatch, or any partial,
+extra, duplicate, misordered, repeated-identity, wrong-source,
+cross-occurrence, cross-unit, stale-source, re-fingerprinted,
+forged-binding-id, initial-snapshot-mismatch, unknown-version,
+over-limit, inconsistent-timestamp, malformed, or otherwise divergent
+persisted child binding row beside a verified sequence-4 pair — is
+the one
 ``CORRUPT_OR_UNSUPPORTED`` fail-visible
 observation. Neither is ever downgraded to absence, and a value is
 never echoed: no id, handle, ref, token, digest, payload, SQL, or
@@ -135,7 +161,8 @@ over transient stand-in values reconstructed solely from the read
 scene — genuine capability-bearing c4a/c4b3b/c4c1 objects are never
 constructible here and never demanded. A structurally valid but
 internally false scene — a re-fingerprinted forged sequence-3/
-sequence-4 evidence tuple or a forged inventory pair included — or any
+sequence-4 evidence tuple, a forged inventory pair, or a self-
+consistently re-fingerprinted divergent binding row included — or any
 comparison failure over injected scene values is the
 ``CORRUPT_OR_UNSUPPORTED`` observation, never a proof and never a
 leaked value.
@@ -143,11 +170,21 @@ leaked value.
 The module imports only the standard library, the public pure
 ``trader.jobs`` values, the persistence error taxonomy, the public
 pure transition and checkpoint chain validators, the read
-repository's plain scene value contract, and the existing pure c4a
+repository's plain scene value contract, the existing pure c4a
 descriptor derivation, c4b3b terminal-derivation/proof-fingerprint,
-and c4c1 inventory payload/classification/id builder contracts (their
-module-private single-sourced payload/id builders imported exactly as
-the d3 family imports its module-private pure checks). It must not be
+and c4c1 inventory payload/classification/id builder contracts, the
+public pure d3b canonical payload encoders with their module-private
+payload builders, the c4d1 specification identity derivations with
+the strict spec constructor, the d4b1 canonical child-input reference
+prefix, the strict actual-UTC codec helpers of the persistence
+serialization contract, and the deterministic binding-id derivation of
+the private registration writer seam (their module-private
+single-sourced payload/id builders imported exactly as the d3 family
+imports its module-private pure checks). The frozen d4c1 policy
+matrix and its twelve-hour UTC boundary rule are restated here — never
+imported — because the d4c1 ADR forbids importing the
+``trader.application`` package from ever loading the policy module.
+It must not be
 imported by any scheduler, Agent, Product Control, CLI, V2, or trading
 module.
 """
@@ -155,11 +192,39 @@ module.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from enum import StrEnum, auto
 from types import SimpleNamespace
 from typing import NoReturn, Protocol
 
+from trader.application.sidecar_child_binding_evidence import (
+    SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION,
+    SIDECAR_CHILD_BINDING_SCHEMA_VERSION,
+    SIDECAR_CHILD_BINDING_SOURCE_PAYLOAD_SCHEMA,
+    _checkpoint_payload,
+    _descriptor_summary,
+    _identity_payload,
+    _inventory_summary,
+    _mint_payload,
+    _proof_summary,
+    _spec_summary,
+    _unit_payload,
+    encode_sidecar_child_binding_envelope,
+    encode_sidecar_child_input_payload,
+    encode_sidecar_child_job_snapshot,
+)
+from trader.application.sidecar_child_input_content import (
+    SIDECAR_CHILD_INPUT_REF_PREFIX,
+)
+from trader.application.sidecar_child_job_spec import (
+    SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
+    SIDECAR_CHILD_JOB_TYPE,
+    SidecarChildJobSpec,
+    _derive_idempotency_key,
+    _derive_job_id,
+    _derive_spec_fingerprint,
+    _derive_spec_id,
+)
 from trader.application.sidecar_spawn_effect_proof import (
     SIDECAR_SPAWN_EFFECT_PROOF_CONTRACT_VERSION,
     SIDECAR_SPAWN_EFFECT_VERIFIER_VERSION,
@@ -198,16 +263,22 @@ from trader.application.sidecar_spawn_terminal_inventory import (
 from trader.jobs import (
     SIDECAR_CHECKPOINT_SEQUENCE,
     DomainJob,
+    JobIdentity,
     JobStatus,
+    JobSubjectType,
 )
 from trader.persistence.errors import (
     SidecarPrepareSpawnAuditReadCorruption,
     SidecarPrepareSpawnAuditReadRejection,
 )
 from trader.persistence.job_events import validate_transition_chain
+from trader.persistence.serialization import format_utc, parse_exact_utc
 from trader.persistence.sidecar_checkpoint import (
     daily_review_sidecar_parent_fingerprint,
     validate_sidecar_checkpoint_chain,
+)
+from trader.persistence.sidecar_child_registration_store import (
+    _derive_binding_id,
 )
 from trader.persistence.sidecar_prepare_spawn_audit_read import (
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS,
@@ -223,6 +294,21 @@ from trader.persistence.sidecar_prepare_spawn_audit_read import (
 #: read view's own persisted provider facts, and downstream work stays
 #: unproven.
 _SPAWN_COMPLETION_SEQUENCE = 4
+
+#: The frozen d4c1 child-envelope policy matrix, restated here because
+#: the d4c1 ADR forbids importing the ``trader.application`` package
+#: from ever loading the policy module — its fresh-interpreter import
+#: guard proves that package boundary — so this composition restates
+#: the frozen v1 values instead of importing them: the fixed policy key
+#: and version, the fixed initial attempt matrix, and the fixed
+#: twelve-hour UTC deadline grid. The focused e1c tests pin this
+#: restatement against the policy module's own public derivation over
+#: genuine sources.
+_CHILD_POLICY_KEY = "daily-review-sidecar-child-envelope.v1"
+_CHILD_POLICY_VERSION = 1
+_CHILD_ATTEMPT_COUNT = 0
+_CHILD_MAX_ATTEMPTS = 3
+_CHILD_DEADLINE_GRID_HOURS = 12
 
 _CHAIN_LAST_SEQUENCE = len(SIDECAR_CHECKPOINT_SEQUENCE)
 
@@ -256,8 +342,13 @@ _SCENE_INTEGRITY_TEXT = (
     "the durable prepare/spawn audit scene returned for the requested "
     "occurrence fails its frozen scene contract, parent projection, "
     "transition-chain, checkpoint-chain, immutable parent fingerprint, "
-    "manifest binding, spawn-evidence manifest linkage, or "
-    "spawn-unit manifest membership revalidation; internally "
+    "manifest binding, spawn-evidence manifest linkage, "
+    "spawn-unit manifest membership revalidation, or child registration "
+    "binding batch derivation — the independently re-derived child-job "
+    "specifications, policy envelope and initial scheduled snapshots, "
+    "whole-batch source payload, deterministic binding identities, or "
+    "one identical canonical registration timestamp disagreeing with "
+    "the persisted complete binding batch; internally "
     "inconsistent scene data never becomes an audit observation"
 )
 
@@ -275,16 +366,28 @@ class SidecarPrepareSpawnAuditClassification(StrEnum):
     checkpoint prefix of a registered occurrence whose PREPARE has not
     yet emitted its sequence-1 intent — and reports only that no plan
     was found, with expected tasks unknown either way. The SPAWN-positive
-    member states exactly that the persisted sequence-4 boundary record
-    is provably bound to the validated manifest through the re-derived
-    c4a spawn descriptor **and** that its c4c1 terminal-inventory pair —
-    classification, canonical fingerprint bytes, fingerprint, and
-    derived id — was independently rebuilt from the same read view's own
-    persisted c4b1/c4b2/c4b3a provider rows through the unchanged
-    c4b3b/c4c1 derivation contracts and equals the sequence-4-carried
-    pair: the inventory pair is independently verified, and downstream
-    work — child registration, execution, accepted outputs, delivery,
-    run completeness — stays unproven.
+    vocabulary states exactly that the persisted sequence-4 boundary
+    record is provably bound to the validated manifest through the
+    re-derived c4a spawn descriptor **and** that its c4c1
+    terminal-inventory pair — classification, canonical fingerprint
+    bytes, fingerprint, and derived id — was independently rebuilt from
+    the same read view's own persisted c4b1/c4b2/c4b3a provider rows
+    through the unchanged c4b3b/c4c1 derivation contracts and equals
+    the sequence-4-carried pair. The e1b member preserved that one
+    combined statement; from V3-04V3e1c the verified sequence-4 view is
+    emitted only through its two refinements — the inventory pair is
+    verified **and** the occurrence has no child binding rows
+    (``..._CHILD_BATCH_ABSENT_DOWNSTREAM_UNPROVEN``, the precise
+    missing-registration-evidence observation that never claims a
+    registration call was or was not attempted), or the inventory pair
+    is verified **and** the complete unique binding batch exactly
+    equals the batch independently re-derived from the same read
+    view's validated manifest, checkpoint chain, provider facts,
+    verified inventory pair, and immutable parent snapshot
+    (``..._CHILD_BATCH_VERIFIED_DOWNSTREAM_UNPROVEN``, which proves
+    registration/binding structure only). Either way all downstream
+    work — child currency, claim, start, execution, accepted outputs,
+    delivery, run completeness, parent completion — stays unproven.
     """
 
     MISSING_PLAN = auto()
@@ -292,9 +395,33 @@ class SidecarPrepareSpawnAuditClassification(StrEnum):
     SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN = (
         auto()
     )
+    SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_ABSENT_DOWNSTREAM_UNPROVEN = (
+        auto()
+    )
+    SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_VERIFIED_DOWNSTREAM_UNPROVEN = (  # noqa: E501
+        auto()
+    )
     ZERO_EXPECTED_TASKS = auto()
     READ_UNAVAILABLE = auto()
     CORRUPT_OR_UNSUPPORTED = auto()
+
+
+#: The e1c absent-batch refinement of the SPAWN-positive vocabulary:
+#: the sequence-4 terminal inventory pair is independently verified
+#: and the occurrence carries no child binding rows.
+_CHILD_BATCH_ABSENT_CLASSIFICATION = (
+    SidecarPrepareSpawnAuditClassification
+    .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_ABSENT_DOWNSTREAM_UNPROVEN
+)
+
+#: The e1c verified-batch refinement of the SPAWN-positive vocabulary:
+#: the sequence-4 terminal inventory pair is independently verified
+#: and the complete unique binding batch exactly equals the
+#: independently re-derived expected batch.
+_CHILD_BATCH_VERIFIED_CLASSIFICATION = (
+    SidecarPrepareSpawnAuditClassification
+    .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_CHILD_BATCH_VERIFIED_DOWNSTREAM_UNPROVEN
+)
 
 
 @dataclass(frozen=True, slots=True, repr=False)
@@ -625,6 +752,9 @@ def _audit(
     work_plan_pair = None
     proof_pair = None
     descriptor = None
+    inventory_id = None
+    inventory_fingerprint = None
+    rebuilt_proofs = None
     if head >= 2:
         if manifest_record is None:
             _corrupt()
@@ -692,12 +822,16 @@ def _audit(
         # committed sequence-4 boundary can carry only a nonempty
         # all-accepted inventory (the frozen c4c2 policy), so any
         # weaker rebuilt classification or any pair mismatch is present
-        # corruption, never a positive observation.
+        # corruption, never a positive observation. The rebuild also
+        # returns its canonically ordered per-unit proof stand-ins —
+        # the e1c child-binding derivation below consumes them as the
+        # only proof identity source, never a stored binding row.
         (
             classification,
             inventory_id,
             inventory_fingerprint,
             _inventory_bytes,
+            rebuilt_proofs,
         ) = _rebuild_terminal_inventory(
             scene, checkpoints[1], checkpoints[2], descriptor
         )
@@ -780,13 +914,21 @@ def _audit(
             SidecarPrepareSpawnAuditClassification.EXPECTED_SPAWN_MISSING,
             expected_task_ids=expected_task_ids,
         )
-    return _observe(
+    # The e1c downstream refinement: the inventory pair is already
+    # independently verified above, so the verified sequence-4 view is
+    # classified by its complete occurrence-scoped child binding batch
+    # alone — no rows is the precise missing-registration-evidence
+    # observation, only the complete unique batch exactly equal to the
+    # independently re-derived expected batch is the verified
+    # observation, and every present divergent row is corruption.
+    return _audit_child_binding_batch(
         scene,
-        (
-            SidecarPrepareSpawnAuditClassification
-            .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN
-        ),
-        expected_task_ids=expected_task_ids,
+        checkpoints,
+        descriptor,
+        inventory_id,
+        inventory_fingerprint,
+        rebuilt_proofs,
+        expected_task_ids,
     )
 
 
@@ -915,6 +1057,7 @@ def _rebuild_terminal_inventory(
     str,
     str,
     bytes,
+    tuple,
 ]:
     """Independently rebuild the complete c4c1 terminal inventory.
 
@@ -936,10 +1079,16 @@ def _rebuild_terminal_inventory(
     transient :class:`types.SimpleNamespace` stand-in values carrying
     only scene-reconstructed fields — inputs that have no authority
     outside this one observation, because the genuine capability-
-    bearing c4a/c4b3b/c4c1 objects are never constructible here. Any
-    missing, extra, duplicate, orphan, or wrong-linked provider row, or
-    any derivation failure, raises so the caller classifies present
-    corruption; pure derivation only — no SQL and no IO.
+    bearing c4a/c4b3b/c4c1 objects are never constructible here. The
+    e1c extension additionally returns the canonically ordered per-unit
+    proof stand-ins — each carrying only this rebuild's own recomputed
+    proof id, proof fingerprint, and justified accepted handle — as
+    the sole proof identity source of the child-job specification
+    derivation, so the expected binding batch inherits nothing from any
+    stored binding row. Any missing, extra, duplicate, orphan, or
+    wrong-linked provider row, or any derivation failure, raises so
+    the caller classifies present corruption; pure derivation only —
+    no SQL and no IO.
     """
 
     units = descriptor.spawn_units
@@ -1086,7 +1235,407 @@ def _rebuild_terminal_inventory(
         inventory_id,
         inventory_fingerprint,
         payload_text.encode("utf-8"),
+        canonical,
     )
+
+
+# -- the e1c child registration and binding batch derivation -----------------
+
+
+def _audit_child_binding_batch(
+    scene: SidecarPrepareSpawnAuditScene,
+    checkpoints,
+    descriptor: SidecarSpawnIntentDescriptor,
+    inventory_id: str,
+    inventory_fingerprint: str,
+    rebuilt_proofs: tuple,
+    expected_task_ids: tuple[str, ...],
+) -> SidecarPrepareSpawnAuditObservation:
+    """Classify the complete child binding batch of one verified view.
+
+    Runs only after the sequence-4 terminal inventory pair has been
+    independently verified. An empty persisted batch is the precise
+    missing-registration-evidence observation — a statement that no
+    binding rows exist in this read view, never a claim that a
+    registration call was or was not attempted. A present batch is
+    compared column by column against the expected complete batch
+    freshly derived from this same read view's validated facts: any
+    derivation failure, and any partial, extra, duplicate, misordered,
+    wrong-source, cross-occurrence, cross-unit, re-fingerprinted,
+    forged-identity, initial-snapshot-mismatch, unknown-version,
+    inconsistent-timestamp, or otherwise divergent row is present
+    corruption — never absence, never a prefix, never a positive
+    classification. The one identical registration timestamp is
+    validated as bounded canonical batch metadata only and derives no
+    child identity, source truth, or positive evidence.
+    """
+
+    if not scene.child_bindings:
+        return _observe(
+            scene,
+            _CHILD_BATCH_ABSENT_CLASSIFICATION,
+            expected_task_ids=expected_task_ids,
+        )
+    expected = _expected_child_binding_batch(
+        scene,
+        checkpoints,
+        descriptor,
+        inventory_id,
+        inventory_fingerprint,
+        rebuilt_proofs,
+    )
+    rows = scene.child_bindings
+    if len(rows) != len(expected):
+        _corrupt()
+    registered_at = rows[0]["registered_at"]
+    if _canonical_registered_at(registered_at) is None:
+        _corrupt()
+    for row in rows:
+        if row["registered_at"] != registered_at:
+            _corrupt()
+    for expected_row, row in zip(expected, rows):
+        for column, value in expected_row.items():
+            if row[column] != value:
+                _corrupt()
+    return _observe(
+        scene,
+        _CHILD_BATCH_VERIFIED_CLASSIFICATION,
+        expected_task_ids=expected_task_ids,
+    )
+
+
+def _expected_child_binding_batch(
+    scene: SidecarPrepareSpawnAuditScene,
+    checkpoints,
+    descriptor: SidecarSpawnIntentDescriptor,
+    inventory_id: str,
+    inventory_fingerprint: str,
+    rebuilt_proofs: tuple,
+) -> tuple[dict, ...]:
+    """Independently derive the expected complete binding batch.
+
+    Everything a genuine registration could have persisted is rebuilt
+    from this same read view's validated facts alone — never from the
+    persisted binding rows, their stored payload bytes, their copied
+    fingerprints, the row count, or a caller-supplied genuine c4c2
+    completion: the deterministic c4d1 child-job specifications are
+    reconstructed per descriptor unit over the re-derived descriptor,
+    the rebuilt inventory identity, the scene's own sequence-4 record,
+    and the rebuild's per-unit proof stand-ins; the frozen d4c1 policy
+    envelope — creation/schedule at the checkpoint's store-observed
+    recorded time, the deadline at the next twelve-hour UTC boundary
+    capped at the parent deadline, and the fixed attempt matrix — is
+    re-derived over the immutable parent snapshot; and the d3b
+    whole-batch source payload, per-unit input payload, initial
+    scheduled snapshot, and policy envelope bytes are re-encoded
+    through the unchanged public encoders over those freshly derived
+    values, with every deterministic binding row field and the
+    deterministic binding id recomputed exactly as the writer would.
+    A scene whose facts no genuine batch could have been derived from
+    — a recorded time at or after the parent deadline, an expired
+    deadline cap, or any encoder failure — raises so present rows are
+    classified corruption. Pure derivation only — no SQL, no IO, and
+    no child input publication byte is ever read.
+    """
+
+    checkpoint = checkpoints[_SPAWN_COMPLETION_SEQUENCE - 1]
+    specs = _derived_child_specs(
+        scene,
+        checkpoint,
+        descriptor,
+        inventory_id,
+        inventory_fingerprint,
+        rebuilt_proofs,
+    )
+    source = _expected_source_payload(specs)
+    recorded_at = checkpoint.recorded_at
+    if recorded_at.tzinfo is not UTC:
+        recorded_at = recorded_at.astimezone(UTC)
+    parent_deadline = scene.parent_job.deadline_at
+    if recorded_at >= parent_deadline:
+        # A genuine registration derives its candidates from this same
+        # recorded time inside the parent's remaining lifetime; a scene
+        # whose verified completion was recorded at or after the
+        # parent deadline could never have produced a genuine batch,
+        # so present binding rows are corruption.
+        _corrupt()
+    deadline_at = min(
+        _next_child_deadline_boundary(recorded_at), parent_deadline
+    )
+    if deadline_at <= recorded_at:
+        _corrupt()
+    rows: list[dict] = []
+    for spec in specs:
+        input_payload = encode_sidecar_child_input_payload(spec)
+        input_ref = SIDECAR_CHILD_INPUT_REF_PREFIX + input_payload.sha256
+        child = DomainJob(
+            identity=spec.job_identity,
+            status=JobStatus.SCHEDULED,
+            scheduled_at=recorded_at,
+            deadline_at=deadline_at,
+            attempt_count=_CHILD_ATTEMPT_COUNT,
+            max_attempts=_CHILD_MAX_ATTEMPTS,
+            input_ref=input_ref,
+            input_hash=input_payload.sha256,
+            created_at=recorded_at,
+        )
+        snapshot = encode_sidecar_child_job_snapshot(child)
+        envelope = encode_sidecar_child_binding_envelope(
+            spec,
+            child,
+            _CHILD_POLICY_KEY,
+            _CHILD_POLICY_VERSION,
+            input_payload.sha256,
+        )
+        rows.append(
+            {
+                "binding_schema_version": SIDECAR_CHILD_BINDING_SCHEMA_VERSION,
+                "occurrence_id": spec.occurrence_id,
+                "source_checkpoint_id": checkpoint.checkpoint_id,
+                "source_checkpoint_sequence": checkpoint.sequence,
+                "source_checkpoint_phase": checkpoint.phase.value,
+                "source_checkpoint_kind": checkpoint.kind.value,
+                "source_checkpoint_fingerprint": (
+                    checkpoint.semantic_fingerprint
+                ),
+                "child_job_id": spec.job_identity.job_id,
+                "parent_job_id": spec.parent_job_identity.job_id,
+                "parent_job_fingerprint": spec.parent_job_fingerprint,
+                "descriptor_contract_version": (
+                    spec.descriptor_contract_version
+                ),
+                "descriptor_id": spec.descriptor_id,
+                "descriptor_fingerprint": spec.descriptor_fingerprint,
+                "inventory_contract_version": (
+                    spec.inventory_contract_version
+                ),
+                "inventory_id": spec.inventory_id,
+                "inventory_fingerprint": spec.inventory_fingerprint,
+                "spec_contract_version": spec.spec_contract_version,
+                "spec_id": spec.spec_id,
+                "spec_fingerprint": spec.spec_fingerprint,
+                "unit_id": spec.unit.unit_id,
+                "unit_ordinal": spec.unit.ordinal,
+                "unit_fingerprint": spec.unit.unit_fingerprint,
+                "proof_id": spec.proof_id,
+                "proof_fingerprint": spec.proof_fingerprint,
+                "accepted_external_handle": spec.accepted_external_handle,
+                "batch_unit_count": len(specs),
+                "source_payload": source.payload,
+                "source_payload_sha256": source.sha256,
+                "envelope_payload": envelope.payload,
+                "envelope_fingerprint": envelope.sha256,
+                "child_job_snapshot": snapshot.payload,
+                "child_job_fingerprint": snapshot.sha256,
+                "child_created_at": child.created_at.isoformat(),
+                "child_scheduled_at": child.scheduled_at.isoformat(),
+                "child_deadline_at": child.deadline_at.isoformat(),
+                "child_max_attempts": child.max_attempts,
+                "child_input_ref": input_ref,
+                "child_input_hash": input_payload.sha256,
+                "child_input_payload": input_payload.payload,
+                "child_input_payload_sha256": input_payload.sha256,
+                "binding_id": _derive_binding_id(
+                    scene.occurrence_id,
+                    checkpoint.checkpoint_id,
+                    spec.unit.ordinal,
+                    spec.job_identity.job_id,
+                ),
+            }
+        )
+    return tuple(rows)
+
+
+def _next_child_deadline_boundary(recorded_at: datetime) -> datetime:
+    """The frozen d4c1 next twelve-hour UTC boundary rule, restated.
+
+    The d4c1 ADR forbids importing the ``trader.application`` package
+    from ever loading the policy module — its fresh-interpreter import
+    guard proves that boundary — so the composition restates the frozen
+    v1 rule
+    instead of importing it: the next 00:00/12:00 UTC boundary strictly
+    after the instant, with a timestamp exactly on a boundary receiving
+    the following boundary twelve hours later, pure UTC date rollover,
+    and any datetime overflow rejecting — never wrap, clamp, or consult
+    current time. The focused e1c tests pin this restatement against
+    the policy module's own public derivation over genuine sources.
+    """
+
+    try:
+        midnight = datetime(
+            recorded_at.year,
+            recorded_at.month,
+            recorded_at.day,
+            tzinfo=UTC,
+        )
+        noon = midnight + timedelta(hours=_CHILD_DEADLINE_GRID_HOURS)
+        if recorded_at < noon:
+            return noon
+        return midnight + timedelta(days=1)
+    except (OverflowError, ValueError):
+        _corrupt()
+
+
+def _derived_child_specs(
+    scene: SidecarPrepareSpawnAuditScene,
+    checkpoint,
+    descriptor: SidecarSpawnIntentDescriptor,
+    inventory_id: str,
+    inventory_fingerprint: str,
+    rebuilt_proofs: tuple,
+) -> tuple[SidecarChildJobSpec, ...]:
+    """Reconstruct the deterministic c4d1 specification set per unit.
+
+    The unchanged c4d1 canonical identity derivations — imported
+    module-private exactly as the d3 family imports its module-private
+    pure checks — run over this read view's own validated facts: the
+    scene's occurrence, immutable parent identity and fingerprint, the
+    re-derived c4a descriptor identity, the rebuilt c4c1 inventory
+    identity, the scene's own strictly validated sequence-4 record,
+    the descriptor unit, and the inventory rebuild's per-unit proof
+    stand-in identity with its justified accepted handle. The strict
+    spec constructor then re-proves every carried identity, so a
+    hostile scene value fails construction and never reaches a
+    comparison, and a value that survives is exactly the specification
+    the genuine projector would have minted from this source. Pure
+    derivation only — no SQL, no IO, and no genuine completion object
+    is ever demanded or constructed.
+    """
+
+    specs: list[SidecarChildJobSpec] = []
+    for unit, proof in zip(descriptor.spawn_units, rebuilt_proofs):
+        fingerprint = _derive_spec_fingerprint(
+            spec_contract_version=SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION,
+            occurrence_id=scene.occurrence_id,
+            parent_job_identity=scene.parent_job.identity,
+            parent_job_fingerprint=scene.parent_job_fingerprint,
+            descriptor_contract_version=(
+                descriptor.descriptor_contract_version
+            ),
+            descriptor_id=descriptor.descriptor_id,
+            descriptor_fingerprint=descriptor.descriptor_fingerprint,
+            inventory_contract_version=(
+                SIDECAR_SPAWN_TERMINAL_INVENTORY_CONTRACT_VERSION
+            ),
+            inventory_id=inventory_id,
+            inventory_fingerprint=inventory_fingerprint,
+            checkpoint=checkpoint,
+            unit=unit,
+            proof_id=proof.proof_id,
+            proof_fingerprint=proof.proof_fingerprint,
+            accepted_external_handle=proof.justified_external_handle,
+        )
+        job_id = _derive_job_id(fingerprint, scene.occurrence_id, unit.unit_id)
+        idempotency_key = _derive_idempotency_key(
+            fingerprint, scene.occurrence_id, unit.unit_id
+        )
+        spec_id = _derive_spec_id(
+            fingerprint,
+            job_id,
+            idempotency_key,
+            scene.occurrence_id,
+            unit.unit_id,
+        )
+        specs.append(
+            SidecarChildJobSpec(
+                spec_contract_version=(
+                    SIDECAR_CHILD_JOB_SPEC_CONTRACT_VERSION
+                ),
+                spec_fingerprint=fingerprint,
+                spec_id=spec_id,
+                job_identity=JobIdentity(
+                    job_id=job_id,
+                    job_type=SIDECAR_CHILD_JOB_TYPE,
+                    subject_type=JobSubjectType.OCCURRENCE,
+                    subject_id=scene.occurrence_id,
+                    idempotency_key=idempotency_key,
+                ),
+                occurrence_id=scene.occurrence_id,
+                parent_job_identity=scene.parent_job.identity,
+                parent_job_fingerprint=scene.parent_job_fingerprint,
+                descriptor_contract_version=(
+                    descriptor.descriptor_contract_version
+                ),
+                descriptor_id=descriptor.descriptor_id,
+                descriptor_fingerprint=descriptor.descriptor_fingerprint,
+                inventory_contract_version=(
+                    SIDECAR_SPAWN_TERMINAL_INVENTORY_CONTRACT_VERSION
+                ),
+                inventory_id=inventory_id,
+                inventory_fingerprint=inventory_fingerprint,
+                checkpoint=checkpoint,
+                unit=unit,
+                proof_id=proof.proof_id,
+                proof_fingerprint=proof.proof_fingerprint,
+                accepted_external_handle=proof.justified_external_handle,
+            )
+        )
+    if not specs or len(specs) != len(descriptor.spawn_units):
+        _corrupt()
+    return tuple(specs)
+
+
+def _expected_source_payload(
+    specs: tuple[SidecarChildJobSpec, ...],
+):
+    """Re-encode the canonical d3b whole-batch source payload.
+
+    The one d3b payload whose public encoder demands a genuine c4c2
+    completion this composition must never require: the exact frozen
+    payload shape is reassembled over the freshly derived
+    specification set through the unchanged d3b module-private
+    canonical payload builders — imported exactly as the e1b
+    derivation imports its predecessors' module-private builders — so
+    every nested object and byte is single-sourced with the genuine
+    encoder while the trust anchor stays this read view's own derived
+    facts. Pure derivation only.
+    """
+
+    head = specs[0]
+    payload = {
+        "$schema": SIDECAR_CHILD_BINDING_SOURCE_PAYLOAD_SCHEMA,
+        "codec_contract_version": (
+            SIDECAR_CHILD_BINDING_EVIDENCE_CODEC_CONTRACT_VERSION
+        ),
+        "occurrence_id": head.occurrence_id,
+        "parent_job_identity": _identity_payload(head.parent_job_identity),
+        "parent_job_fingerprint": head.parent_job_fingerprint,
+        "spawn_descriptor": _descriptor_summary(head),
+        "spawn_inventory": _inventory_summary(head),
+        "spawn_completion_checkpoint": _checkpoint_payload(head.checkpoint),
+        "units": [
+            {
+                "unit": _unit_payload(spec.unit),
+                "proof": _proof_summary(spec),
+                "accepted_external_handle": spec.accepted_external_handle,
+                "spec": _spec_summary(spec),
+            }
+            for spec in specs
+        ],
+        "batch_unit_count": len(specs),
+    }
+    return _mint_payload(payload)
+
+
+def _canonical_registered_at(value) -> str | None:
+    """Decode one persisted batch registration timestamp, or ``None``.
+
+    The writer stored one exact canonical actual-UTC spelling; the
+    audit accepts only that exact spelling — strict actual-UTC decode
+    whose canonical re-encoding is the identical text — and derives
+    nothing from the value: it is bounded identical batch metadata,
+    never a trust anchor for any child identity, source truth, or
+    positive classification, and never a wall-clock or lateness
+    claim.
+    """
+
+    try:
+        parsed = parse_exact_utc("registered_at", value)
+        if format_utc(parsed) != value:
+            return None
+    except Exception:
+        return None
+    return value
 
 
 def _observe(
