@@ -1,20 +1,24 @@
-"""V3-04V3e1a occurrence-scoped PREPARE/SPAWN evidence audit
+"""V3-04V3e1b occurrence-scoped PREPARE/SPAWN evidence audit
 composition.
 
 One isolated small read-only application composition over the frozen
 contract ``docs/architecture/2026-10-23-v3-04v3e1a-occurrence-scoped-
-prepare-spawn-audit-plan.md``: a caller holding one explicit
+prepare-spawn-audit-plan.md`` and its V3-04V3e1b extension
+``docs/architecture/2026-10-23-v3-04v3e1b-terminal-inventory-
+fingerprint-audit-plan.md``: a caller holding one explicit
 occurrence id may request one bounded read-only audit of that
 occurrence's durable daily-review PREPARE and SPAWN evidence. The
-composition wires exactly one port call — the new narrow read-only
+composition wires exactly one port call — the narrow read-only
 durable prepare/spawn audit scene repository seam, whose single
 ``BEGIN``/``COMMIT`` read transaction already covers the occurrence
 registration, the parent projection and complete transition ledger,
 the complete checkpoint prefix, the PREPARE manifest row with its
-redundant columns, and the complete spawn-attempt request batch — and
-then classifies that one completed read view through the plan's closed
-vocabulary. It never composes separately committed public readers into
-an alleged single snapshot.
+redundant columns, the complete spawn-attempt request batch, and — the
+e1b extension — the complete occurrence-scoped c4b2 provider
+authorization, c4b2 original-outcome, and c4b3a reconciliation
+observation batches — and then classifies that one completed read view
+through the plan's closed vocabulary. It never composes separately
+committed public readers into an alleged single snapshot.
 
 The occurrence identifier selects the audit scope only. It supplies no
 expected task count, work plan, task identity, SPAWN evidence, or
@@ -27,23 +31,34 @@ is a first-class observable state classified ``EXPECTED_SPAWN_MISSING``
 — an observation about missing durable checkpoint evidence only, never
 an assertion that no provider call happened. A sequence-4 boundary that
 passes the exact phase-evidence validation below yields
-``SPAWN_COMPLETION_BOUND_TO_MANIFEST_BUT_INVENTORY_AND_DOWNSTREAM_UNPROVEN``
-— deliberately weaker than a presence claim, per the Codex exact-diff
-review revision: it states exactly that the persisted completion record
-is provably bound to the validated manifest through the re-derived c4a
-spawn descriptor, while the c4c1 terminal-inventory pair that record
-carries stays carried-opaque (re-proving it requires the
-provider-outcome tables outside this slice's frozen read view) and
-nothing is claimed about child registration, child execution, accepted
-outputs, delivery, or run completeness. No member ever returns GREEN,
-complete, successful, or permission to continue work. Child
-registration and binding are deliberately not audited: the unchanged
-d3b structural validator requires a genuine c4c2 completion source this
-composition must not demand, so downstream stays unproven. A strictly
-valid persisted manifest with an empty work-items tuple is the one
-``ZERO_EXPECTED_TASKS`` observation — a bounded-plan fact, never a
-success; a present manifest row the frozen contract could not have
-produced is corruption, not a zero count.
+``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN``: the
+persisted completion record is provably bound to the validated
+manifest through the re-derived c4a spawn descriptor, **and** its
+carried c4c1 terminal-inventory pair — classification, canonical
+fingerprint bytes, fingerprint, and derived id — is independently
+rebuilt from the same read view's own strictly decoded c4b1/c4b2/c4b3a
+provider rows through the unchanged c4b3b terminal derivation and the
+c4c1 canonical payload/id builders, and equals the sequence-4-carried
+pair only after that completed rebuild. The rebuild trusts no
+caller-supplied genuine c4c1/c4b3b/c4c2 value, no previously minted
+service-memory capability or result, no parent status, and never the
+carried pair itself: every transient validator input is reconstructed
+solely from this exact read scene and has no authority outside this one
+observation, and the carried pair is only ever compared against the
+completed rebuild — never re-hashed as its own trust anchor. Any
+missing, extra, duplicate, orphan, wrong-linked, reordered, repeated,
+unresolved-UNKNOWN, over-limit, or forged provider or sequence-4 fact
+is fail-visible corruption, never absence and never a positive
+classification; downstream work — child registration, child execution,
+accepted outputs, delivery, or run completeness — remains unproven. No
+member ever returns GREEN, complete, successful, or permission to
+continue work. Child registration and binding are deliberately not
+audited: the unchanged d3b structural validator requires a genuine
+c4c2 completion source this composition must not demand, so downstream
+stays unproven. A strictly valid persisted manifest with an empty
+work-items tuple is the one ``ZERO_EXPECTED_TASKS`` observation — a
+bounded-plan fact, never a success; a present manifest row the frozen
+contract could not have produced is corruption, not a zero count.
 
 The one immutable redacted observation carries the closed
 classification plus manifest-derived expected task count/identities
@@ -72,9 +87,12 @@ corruption — malformed, inconsistent, oversized, unknown-version, or
 cross-wired durable evidence, a duplicated manifest row, a checkpoint
 prefix shorter than the sequence-1 prepare-intent boundary, a chain
 that advanced past the manifest-acceptance boundary without its
-manifest row, SPAWN checkpoint evidence linked to another manifest, or
-an extra or duplicate spawn unit relative to the exact manifest-derived
-task set — is the one ``CORRUPT_OR_UNSUPPORTED`` fail-visible
+manifest row, SPAWN checkpoint evidence linked to another manifest, an
+extra or duplicate spawn unit relative to the exact manifest-derived
+task set, or any missing, extra, duplicate, orphan, wrong-linked,
+reordered, repeated, unresolved-UNKNOWN, over-limit, or forged c4b2/
+c4b3a provider row or rebuilt-inventory mismatch — is the one
+``CORRUPT_OR_UNSUPPORTED`` fail-visible
 observation. Neither is ever downgraded to absence, and a value is
 never echoed: no id, handle, ref, token, digest, payload, SQL, or
 hostile exception text ever reaches an observation, error, repr, or
@@ -100,24 +118,38 @@ comparison of the SPAWN intent evidence against the manifest-derived
 expected task inventory; and the sequence-4 SPAWN COMPLETED row must
 carry exactly the frozen c4c2 three-entry mint tuple whose descriptor
 pair equals that same re-derived descriptor and whose sequence-3 pair
-resolves the read view's own record, with the c4c1 inventory pair
-carried opaque as the documented bounded gap. Every observed spawn
+resolves the read view's own record, with its c4c1 inventory pair
+compared only against the independently rebuilt complete terminal
+inventory over the read view's own provider rows. Every observed spawn
 unit must additionally map to exactly one distinct manifest task with
 identical task, work-item, route, blind-packet, and output semantics
-and identical flattening ordinals. A structurally valid but internally
-false scene — a re-fingerprinted forged sequence-3/sequence-4 evidence
-tuple included — or any comparison failure over injected scene values
-is the ``CORRUPT_OR_UNSUPPORTED`` observation, never a proof and never
-a leaked value.
+and identical flattening ordinals. The e1b rebuild maps every
+descriptor unit of the re-derived descriptor to exactly one persisted
+c4b1 request, c4b2 authorization/outcome pair, and c4b3a terminal
+proof source, re-derives the per-unit terminal truth through the
+unchanged c4b3b single source of truth, recomputes the per-unit proof
+fingerprint and id through the unchanged c4b3b canonical builders, and
+reassembles the complete c4c1 classification, canonical fingerprint
+bytes, fingerprint, and derived id through the unchanged c4c1 builders
+over transient stand-in values reconstructed solely from the read
+scene — genuine capability-bearing c4a/c4b3b/c4c1 objects are never
+constructible here and never demanded. A structurally valid but
+internally false scene — a re-fingerprinted forged sequence-3/
+sequence-4 evidence tuple or a forged inventory pair included — or any
+comparison failure over injected scene values is the
+``CORRUPT_OR_UNSUPPORTED`` observation, never a proof and never a
+leaked value.
 
 The module imports only the standard library, the public pure
 ``trader.jobs`` values, the persistence error taxonomy, the public
 pure transition and checkpoint chain validators, the read
 repository's plain scene value contract, and the existing pure c4a
-descriptor derivation contracts (their module-private single-sourced
-payload/id builders imported exactly as the d3 family imports its
-module-private pure checks). It must not be imported by any
-scheduler, Agent, Product Control, CLI, V2, or trading module.
+descriptor derivation, c4b3b terminal-derivation/proof-fingerprint,
+and c4c1 inventory payload/classification/id builder contracts (their
+module-private single-sourced payload/id builders imported exactly as
+the d3 family imports its module-private pure checks). It must not be
+imported by any scheduler, Agent, Product Control, CLI, V2, or trading
+module.
 """
 
 from __future__ import annotations
@@ -125,8 +157,18 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from enum import StrEnum, auto
+from types import SimpleNamespace
 from typing import NoReturn, Protocol
 
+from trader.application.sidecar_spawn_effect_proof import (
+    SIDECAR_SPAWN_EFFECT_PROOF_CONTRACT_VERSION,
+    SIDECAR_SPAWN_EFFECT_VERIFIER_VERSION,
+    SidecarSpawnEffectProofSource,
+    SidecarSpawnEffectVerifierIdentity,
+    _derive_proof_id,
+    _derive_terminal_truth,
+    _proof_fingerprint_payload,
+)
 from trader.application.sidecar_spawn_intent import (
     SIDECAR_SPAWN_INTENT_DESCRIPTOR_CONTRACT_VERSION,
     SidecarSpawnIntentDescriptor,
@@ -137,6 +179,21 @@ from trader.application.sidecar_spawn_intent import (
     _descriptor_fingerprint_payload_values,
     _sha256_hex,
     _unit_fingerprint_payload,
+)
+from trader.application.sidecar_spawn_terminal_inventory import (
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_CONTRACT_VERSION,
+    SIDECAR_SPAWN_TERMINAL_INVENTORY_VERIFIER_VERSION,
+    SidecarSpawnTerminalInventoryClassification,
+    _derive_classification,
+    _derive_inventory_id,
+    _inventory_fingerprint_payload,
+    _prove_inventory_relation,
+)
+from trader.application.sidecar_spawn_terminal_inventory import (
+    _canonical_dumps as _inventory_canonical_dumps,
+)
+from trader.application.sidecar_spawn_terminal_inventory import (
+    _sha256_hex as _inventory_sha256_hex,
 )
 from trader.jobs import (
     SIDECAR_CHECKPOINT_SEQUENCE,
@@ -158,11 +215,13 @@ from trader.persistence.sidecar_prepare_spawn_audit_read import (
 )
 
 #: The fixed checkpoint sequence of the one SPAWN COMPLETED boundary:
-#: the exact phase-evidence validation of this cell — never anything
-#: downstream of it — is the one fact
-#: ``SPAWN_COMPLETION_BOUND_TO_MANIFEST_BUT_INVENTORY_AND_DOWNSTREAM_UNPROVEN``
-#: reports, with the c4c1 inventory pair carried opaque as the
-#: documented bounded gap.
+#: the exact phase-evidence validation of this cell — including the
+#: independently rebuilt c4c1 terminal-inventory pair comparison, but
+#: never anything downstream of it — is the one fact
+#: ``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN``
+#: reports: the inventory pair is independently verified against the
+#: read view's own persisted provider facts, and downstream work stays
+#: unproven.
 _SPAWN_COMPLETION_SEQUENCE = 4
 
 _CHAIN_LAST_SEQUENCE = len(SIDECAR_CHECKPOINT_SEQUENCE)
@@ -216,18 +275,21 @@ class SidecarPrepareSpawnAuditClassification(StrEnum):
     checkpoint prefix of a registered occurrence whose PREPARE has not
     yet emitted its sequence-1 intent — and reports only that no plan
     was found, with expected tasks unknown either way. The SPAWN-positive
-    member is deliberately weaker than a presence claim: it states
-    exactly that the persisted sequence-4 boundary record is provably
-    bound to the validated manifest through the re-derived c4a spawn
-    descriptor, while the c4c1 terminal-inventory binding that
-    completion evidence carries stays carried-opaque (the
-    provider-outcome tables are outside this slice's frozen read view)
-    and downstream work stays unproven.
+    member states exactly that the persisted sequence-4 boundary record
+    is provably bound to the validated manifest through the re-derived
+    c4a spawn descriptor **and** that its c4c1 terminal-inventory pair —
+    classification, canonical fingerprint bytes, fingerprint, and
+    derived id — was independently rebuilt from the same read view's own
+    persisted c4b1/c4b2/c4b3a provider rows through the unchanged
+    c4b3b/c4c1 derivation contracts and equals the sequence-4-carried
+    pair: the inventory pair is independently verified, and downstream
+    work — child registration, execution, accepted outputs, delivery,
+    run completeness — stays unproven.
     """
 
     MISSING_PLAN = auto()
     EXPECTED_SPAWN_MISSING = auto()
-    SPAWN_COMPLETION_BOUND_TO_MANIFEST_BUT_INVENTORY_AND_DOWNSTREAM_UNPROVEN = (
+    SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN = (
         auto()
     )
     ZERO_EXPECTED_TASKS = auto()
@@ -552,15 +614,17 @@ def _audit(
     # three-entry mint tuple (inventory pair, descriptor pair,
     # sequence-3 record pair) with the descriptor pair equal to the
     # same re-derived descriptor and the sequence-3 pair resolving the
-    # read view's own record. The inventory pair stays carried-opaque:
-    # re-proving the c4c1 terminal inventory requires the
-    # provider-outcome tables outside this slice's frozen read view,
-    # so the SPAWN-positive classification never claims inventory or
-    # downstream proof.
+    # read view's own record. The e1b extension independently rebuilds
+    # the complete c4c1 terminal inventory over this read view's own
+    # provider rows and compares its derived pair to the carried one
+    # only after the rebuild; anything the genuine chain could not
+    # have produced — including any weaker rebuilt classification — is
+    # present corruption, so the SPAWN-positive classification claims
+    # exactly one inventory fact and never anything downstream.
     manifest_pair = None
     work_plan_pair = None
     proof_pair = None
-    descriptor_pair = None
+    descriptor = None
     if head >= 2:
         if manifest_record is None:
             _corrupt()
@@ -591,8 +655,12 @@ def _audit(
         proof_pair = _pair(evidence[0])
     if head >= 3:
         evidence = checkpoints[2].evidence
-        descriptor_pair = _rederived_descriptor_pair(
+        descriptor = _rederived_descriptor(
             scene, manifest, checkpoints[1], proof_pair
+        )
+        descriptor_pair = (
+            descriptor.descriptor_id,
+            descriptor.descriptor_fingerprint,
         )
         if (
             len(evidence) != 5
@@ -614,6 +682,30 @@ def _audit(
             or _pair(evidence[1]) != descriptor_pair
             or _pair(evidence[2]) != intent_pair
         ):
+            _corrupt()
+        # The e1b independent terminal-inventory rebuild: the complete
+        # c4c1 classification, canonical fingerprint bytes,
+        # fingerprint, and derived id are recomputed over this read
+        # view's own persisted provider rows and compared against the
+        # sequence-4-carried pair only now, after the rebuild has
+        # finished — the carried pair is never an input to it. The
+        # committed sequence-4 boundary can carry only a nonempty
+        # all-accepted inventory (the frozen c4c2 policy), so any
+        # weaker rebuilt classification or any pair mismatch is present
+        # corruption, never a positive observation.
+        (
+            classification,
+            inventory_id,
+            inventory_fingerprint,
+            _inventory_bytes,
+        ) = _rebuild_terminal_inventory(
+            scene, checkpoints[1], checkpoints[2], descriptor
+        )
+        if classification is not (
+            SidecarSpawnTerminalInventoryClassification.ALL_ACCEPTED
+        ):
+            _corrupt()
+        if (inventory_id, inventory_fingerprint) != _pair(evidence[0]):
             _corrupt()
     if manifest_record is None:
         # The two genuine-absence shapes of the Codex scope correction:
@@ -692,7 +784,7 @@ def _audit(
         scene,
         (
             SidecarPrepareSpawnAuditClassification
-            .SPAWN_COMPLETION_BOUND_TO_MANIFEST_BUT_INVENTORY_AND_DOWNSTREAM_UNPROVEN
+            .SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN
         ),
         expected_task_ids=expected_task_ids,
     )
@@ -704,13 +796,13 @@ def _pair(item) -> tuple[str, str]:
     return (item.ref, item.sha256)
 
 
-def _rederived_descriptor_pair(
+def _rederived_descriptor(
     scene: SidecarPrepareSpawnAuditScene,
     manifest,
     completion,
     proof_pair: tuple[str, str],
-) -> tuple[str, str]:
-    """Re-derive the c4a spawn descriptor identity from the read view.
+) -> SidecarSpawnIntentDescriptor:
+    """Re-derive the complete c4a spawn descriptor from the read view.
 
     The exact existing pure c4a derivation contracts — the
     single-sourced canonical unit-fingerprint payload, the
@@ -810,7 +902,191 @@ def _rederived_descriptor_pair(
             descriptor_fingerprint=fingerprint,
         ),
     )
-    return (descriptor.descriptor_id, descriptor.descriptor_fingerprint)
+    return descriptor
+
+
+def _rebuild_terminal_inventory(
+    scene: SidecarPrepareSpawnAuditScene,
+    completion,
+    intent_record,
+    descriptor: SidecarSpawnIntentDescriptor,
+) -> tuple[
+    SidecarSpawnTerminalInventoryClassification,
+    str,
+    str,
+    bytes,
+]:
+    """Independently rebuild the complete c4c1 terminal inventory.
+
+    The one e1b derivation over this exact read scene's own strictly
+    decoded persisted provider rows — never a caller-supplied genuine
+    c4c1/c4b3b/c4c2 value, a previously minted service-memory
+    capability or result, a parent status, or the sequence-4-carried
+    pair: every descriptor unit of the re-derived c4a descriptor is
+    mapped to exactly one persisted c4b1 request, one c4b2
+    authorization/outcome pair, and one c4b3a terminal proof source;
+    the per-unit terminal truth is re-derived through the unchanged
+    c4b3b single source of truth (an unresolved ``UNKNOWN``, a repeated
+    terminal decision, a foreign or reordered history row, or a
+    wrong-linked pair all raise); the per-unit proof fingerprint and
+    id are recomputed through the unchanged c4b3b canonical builders;
+    and the complete c4c1 lineage/order/aliasing matrix,
+    classification, canonical fingerprint bytes, fingerprint, and
+    derived id are reassembled through the unchanged c4c1 builders over
+    transient :class:`types.SimpleNamespace` stand-in values carrying
+    only scene-reconstructed fields — inputs that have no authority
+    outside this one observation, because the genuine capability-
+    bearing c4a/c4b3b/c4c1 objects are never constructible here. Any
+    missing, extra, duplicate, orphan, or wrong-linked provider row, or
+    any derivation failure, raises so the caller classifies present
+    corruption; pure derivation only — no SQL and no IO.
+    """
+
+    units = descriptor.spawn_units
+    c4b1_by_ordinal = {
+        record.request.unit_ordinal: record
+        for record in scene.spawn_attempts
+    }
+    attempts_by_id = {
+        record.authorization.authorization_id: record
+        for record in scene.provider_attempts
+    }
+    attempts_by_c4b1 = {
+        record.authorization.provider_request.spawn_attempt_id: record
+        for record in scene.provider_attempts
+    }
+    outcomes_by_authorization = {
+        record.outcome.authorization_id: record
+        for record in scene.provider_outcomes
+    }
+    history_by_authorization: dict[str, list] = {}
+    for record in scene.provider_reconciliations:
+        authorization_id = record.observation.request.authorization_id
+        history_by_authorization.setdefault(authorization_id, []).append(
+            record
+        )
+    proof_standins = []
+    consumed_authorizations: set[str] = set()
+    for unit in units:
+        c4b1_record = c4b1_by_ordinal.get(unit.ordinal)
+        if c4b1_record is None:
+            _corrupt()
+        attempt = attempts_by_c4b1.get(c4b1_record.request.attempt_id)
+        if attempt is None:
+            _corrupt()
+        authorization_id = attempt.authorization.authorization_id
+        outcome = outcomes_by_authorization.get(authorization_id)
+        if outcome is None:
+            _corrupt()
+        history = tuple(history_by_authorization.get(authorization_id, ()))
+        consumed_authorizations.add(authorization_id)
+        # The unchanged c4b3b single source of truth over this read
+        # scene's own decoded rows: re-proves the complete pair
+        # binding and the complete bounded history — canonical strict
+        # order, unique ids, one terminal fence, the exact canonical
+        # reconciliation request — and derives the closed terminal
+        # source/effect/observation/handle matrix. Any unresolved
+        # UNKNOWN or contradictory history raises.
+        truth = _derive_terminal_truth(attempt, outcome, history)
+        proof_fingerprint = _inventory_sha256_hex(
+            _inventory_canonical_dumps(
+                _proof_fingerprint_payload(
+                    proof_contract_version=(
+                        SIDECAR_SPAWN_EFFECT_PROOF_CONTRACT_VERSION
+                    ),
+                    verifier_identity=(
+                        SidecarSpawnEffectVerifierIdentity
+                        .SPAWN_C4B2_C4B3A_TERMINAL
+                    ),
+                    verifier_version=SIDECAR_SPAWN_EFFECT_VERIFIER_VERSION,
+                    attempt_record=attempt,
+                    outcome_record=outcome,
+                    reconciliation_history=history,
+                    proof_source=truth.proof_source,
+                    effect_disposition=truth.effect_disposition,
+                    terminal_observation_id=truth.terminal_observation_id,
+                    terminal_observation_fingerprint=(
+                        truth.terminal_observation_fingerprint
+                    ),
+                    justified_external_handle=(
+                        truth.justified_external_handle
+                    ),
+                )
+            )
+        )
+        proof_id = _derive_proof_id(
+            authorization_id=authorization_id,
+            original_outcome_id=outcome.outcome.outcome_id,
+            proof_source=truth.proof_source,
+            terminal_evidence_id=(
+                outcome.outcome.outcome_id
+                if truth.proof_source
+                is SidecarSpawnEffectProofSource.TERMINAL_ORIGINAL
+                else truth.terminal_observation_id
+            ),
+            effect_disposition=truth.effect_disposition,
+            proof_fingerprint=proof_fingerprint,
+        )
+        proof_standins.append(
+            SimpleNamespace(
+                attempt_record=attempt,
+                effect_disposition=truth.effect_disposition,
+                justified_external_handle=truth.justified_external_handle,
+                proof_id=proof_id,
+                proof_fingerprint=proof_fingerprint,
+                proof_source=truth.proof_source,
+            )
+        )
+    # Any provider row of this occurrence no descriptor unit consumed
+    # is an extra fact the inventory never covers — corruption, never
+    # a silently ignored row.
+    if (
+        consumed_authorizations != set(attempts_by_id)
+        or consumed_authorizations != set(outcomes_by_authorization)
+        or not set(history_by_authorization) <= consumed_authorizations
+    ):
+        _corrupt()
+    # The transient c4a-result stand-in: exactly the three fields the
+    # c4c1 canonical payload reads — the re-derived descriptor, the
+    # read view's own sequence-2 record, and its own sequence-3
+    # record. It carries no capability and grants nothing outside this
+    # observation.
+    result_standin = SimpleNamespace(
+        descriptor=descriptor,
+        prepare_completion=SimpleNamespace(checkpoint=completion),
+        checkpoint=intent_record,
+    )
+    proofs = tuple(proof_standins)
+    # The unchanged c4c1 complete lineage matrix, canonical ordering,
+    # and accepted-handle aliasing fence over the same scene-derived
+    # values; it returns the canonically ordered proof tuple.
+    canonical = _prove_inventory_relation(result_standin, proofs)
+    classification = _derive_classification(units, canonical)
+    payload_text = _inventory_canonical_dumps(
+        _inventory_fingerprint_payload(
+            inventory_contract_version=(
+                SIDECAR_SPAWN_TERMINAL_INVENTORY_CONTRACT_VERSION
+            ),
+            verifier_version=(
+                SIDECAR_SPAWN_TERMINAL_INVENTORY_VERIFIER_VERSION
+            ),
+            spawn_intent_result=result_standin,
+            proofs=canonical,
+            classification=classification,
+        )
+    )
+    inventory_fingerprint = _inventory_sha256_hex(payload_text)
+    inventory_id = _derive_inventory_id(
+        occurrence_id=scene.occurrence_id,
+        descriptor_id=descriptor.descriptor_id,
+        inventory_fingerprint=inventory_fingerprint,
+    )
+    return (
+        classification,
+        inventory_id,
+        inventory_fingerprint,
+        payload_text.encode("utf-8"),
+    )
 
 
 def _observe(

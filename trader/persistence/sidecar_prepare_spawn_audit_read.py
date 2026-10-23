@@ -9,10 +9,15 @@ the occurrence registration, the current parent ``jobs`` projection,
 the complete parent ``job_transition_events`` ledger, the complete
 sidecar checkpoint ledger as a valid prefix of the fixed chain, the
 occurrence's ``daily_review_sidecar_prepare_manifests`` row with its
-redundant columns, and the complete occurrence-scoped
-``daily_review_sidecar_spawn_attempt_requests`` batch, and returns the
-strictly decoded values as one plain frozen scene container with a
-fixed redacted repr — nothing more. The deferred read transaction
+redundant columns, the complete occurrence-scoped
+``daily_review_sidecar_spawn_attempt_requests`` batch, and — the
+V3-04V3e1b extension — the complete c4b2 provider authorization,
+original-outcome, and c4b3a reconciliation-observation batches, each
+selected by the occurrence scope together with the same read view's
+own bounded durable association keys and with every selected row's
+redundant occurrence binding validated against the requested
+occurrence, and returns the strictly decoded values as one plain frozen
+scene container with a fixed redacted repr — nothing more. The deferred read transaction
 starts its snapshot with the first scoped read, so a concurrent writer
 may commit before or after it; the result describes exactly that one
 completed read view and carries no ongoing fence. The V3-04V1, c2b,
@@ -41,15 +46,23 @@ proving the fixed order, the lineage binding, the operation-key rule,
 and the authorized-attempt bounds across the complete prefix, the
 manifest row through the V3-04V3c1 codec's strict row decoder plus
 the repository's own frozen no-transaction manifest binding
-revalidation extracted verbatim for this seam, and every spawn-attempt
+revalidation extracted verbatim for this seam, every spawn-attempt
 row through the V3-04V3c4b1 codec's strict row decoder plus the
 repository's own frozen no-transaction request binding revalidation
-extracted verbatim for this seam. The two extracted validators are
-imported from ``trader.persistence.sidecar_repository`` — the one
-sanctioned reuse edge of this slice, decided by origin: they own no
-transaction and no SQL, their bodies moved verbatim into module-level
-functions of their original module so behavior, typed categories, and
-fixed texts are unchanged, and this seam re-raises every one of their
+extracted verbatim for this seam, and — the e1b extension — every
+occurrence-scoped c4b2 authorization row through the c4b2 codec's
+strict row decoder plus the repository's own frozen no-transaction
+provider-request/c4b1 binding predicate, every c4b2 original-outcome
+row through the c4b2 outcome decoder plus the public c4b3a
+outcome-binds-attempt predicate, and every c4b3a observation row
+through the c4b3a codec's strict row decoder plus the public
+request-binds-pair predicate over the same read view's own decoded
+pair. The extracted validators and the binding predicate are imported
+from ``trader.persistence.sidecar_repository`` — the one sanctioned
+reuse edge of this slice, decided by origin: they own no transaction
+and no SQL, their bodies moved verbatim into module-level functions
+of their original module so behavior, typed categories, and fixed
+texts are unchanged, and this seam re-raises every one of their
 failures as its own fresh fixed-text corruption after the handler has
 finished.
 
@@ -77,21 +90,47 @@ The queries are bounded and never an unbounded join or cross-product:
 at most :data:`SIDECAR_PREPARE_SPAWN_AUDIT_EVENT_PROOF_BUDGET` plus
 one parent event rows; at most nine checkpoint rows for the fixed
 eight-cell chain; at most two manifest rows so a second row for one
-occurrence is typed fixed-text duplicate corruption; and the complete
+occurrence is typed fixed-text duplicate corruption; the complete
 spawn-attempt batch cardinality preflighted at the frozen 64-unit
 batch bound with each payload length before one payload byte is
 materialized — at most 65 scalar/length rows ordered by unit ordinal,
 each payload at most the frozen c4b1 byte bound, all lengths together
-at most the frozen aggregate bound — so an oversized or duplicated
-history is the typed fixed-text no-proof/unsupported-history outcome,
-never a truncated view. Every bound is a read resource ceiling only,
-never a job retry, admission, claim, deadline, or scheduling rule.
-Missing, foreign, duplicate, skipped, reordered, cross-wired, or
-malformed present rows are strictly rejected — never silently
-deduplicated, never returned as a partial batch. The manifest-to-child
-binding proof is deliberately not attempted here: the unchanged d3b
-structural validator requires a genuine c4c2 completion this seam must
-not demand, so child registration and binding rows stay unread and
+at most the frozen aggregate bound; and — the e1b extension — the
+complete provider batches preflighted the same way
+at the frozen 64-authorization bound for the c4b2 attempts, the
+implied 64-outcome bound, and the frozen c4b3a bound of at most 8
+observations per authorization (at most 512 observation rows in the
+complete batch, one overflow probe row per collection), each payload
+at most the frozen predecessor byte bound and all lengths of one
+collection together at most its frozen aggregate bound. Each provider
+batch is scoped by the requested occurrence **or** the same read
+view's own bounded durable association keys — the batch's own c4b1
+attempt ids for the authorizations, its decoded authorization ids for
+the outcomes and observations — because a row whose redundant
+occurrence column was corrupted toward another registered occurrence
+while its association key still binds this read view's chain would be
+silently omitted by an occurrence-only scope, and every selected
+row's redundant occurrence binding is validated against the requested
+occurrence before decode — so an oversized, duplicated, or
+cross-wired history is the typed
+fixed-text no-proof/unsupported-history or corruption outcome, never
+a truncated view and never a silently partial batch. Every bound is a
+read resource ceiling only, never a job
+retry, admission, claim, deadline, or scheduling rule. An
+occurrence-scoped provider authorization without its c4b1 request
+row in the same view, an outcome without its authorization, an
+observation without its exact original outcome, a duplicated
+authorization, outcome, or observation identity, a per-authorization
+history beyond the frozen c4b3a row bound, or a provider row selected
+through its durable association key whose redundant occurrence binding
+names another occurrence is present orphan/duplicate/cross-wired
+corruption — never silently deduplicated, never
+returned as a partial batch, and never an absence. Missing, foreign,
+duplicate, skipped, reordered, cross-wired, or malformed present rows
+are strictly rejected. The manifest-to-child binding proof is
+deliberately not attempted here: the unchanged d3b structural
+validator requires a genuine c4c2 completion this seam must not
+demand, so child registration and binding rows stay unread and
 downstream work stays unproven.
 
 Failures classify by **origin**, never by exception text, in three
@@ -100,7 +139,8 @@ fixed value-free categories with neither a ``__cause__`` nor a
 anything but an exact non-empty ``str`` — or an unregistered occurrence
 is a typed rejection raised before or inside the transaction with no
 repair; a present registration, projection, event ledger, checkpoint
-chain, manifest row, or spawn-attempt batch that is missing,
+chain, manifest row, spawn-attempt batch, or provider
+authorization/outcome/observation batch that is missing,
 duplicate, skipped, reordered, foreign, forged, drifted, beyond the
 frozen read bounds, or otherwise invalid is typed fixed-text
 corruption — the typed no-proof/unsupported-history outcome for an
@@ -139,10 +179,12 @@ provider call, clock, or network access follows any failure.
 
 This module imports only the standard library, the public pure
 ``trader.jobs`` values, the public persistence error/schema contracts,
-the existing predecessor decoders and pure chain validators, and the
-two frozen no-transaction binding validators of the sidecar
-repository module; it imports no application module, no scheduler, no
-Agent, no Product Control, no CLI, no V2, and no trading surface.
+the existing predecessor decoders and pure chain validators, the
+frozen no-transaction binding validators and provider-request binding
+predicate of the sidecar repository module, and the public c4b2/c4b3a
+codec value/decoder/predicate contracts; it imports no application
+module, no scheduler, no Agent, no Product Control, no CLI, no V2,
+and no trading surface.
 """
 
 from __future__ import annotations
@@ -185,11 +227,27 @@ from trader.persistence.sidecar_prepare_manifest import (
 from trader.persistence.sidecar_repository import (
     _revalidate_prepare_manifest_record_binding,
     _revalidate_spawn_attempt_record_binding,
+    _spawn_provider_request_bound,
 )
 from trader.persistence.sidecar_spawn_attempt_request import (
     SIDECAR_SPAWN_ATTEMPT_PAYLOAD_MAX_BYTES,
     SidecarSpawnAttemptRequestRecord,
     decode_sidecar_spawn_attempt_request_row,
+)
+from trader.persistence.sidecar_spawn_provider_outcome import (
+    SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES,
+    SidecarSpawnProviderAttemptRecord,
+    SidecarSpawnProviderOutcomeRecord,
+    decode_sidecar_spawn_provider_attempt_row,
+    decode_sidecar_spawn_provider_outcome_row,
+)
+from trader.persistence.sidecar_spawn_provider_reconciliation import (
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY,
+    SIDECAR_SPAWN_PROVIDER_RECONCILIATION_PAYLOAD_MAX_BYTES,
+    SidecarSpawnProviderReconciliationObservationRecord,
+    decode_sidecar_spawn_provider_reconciliation_row,
+    sidecar_spawn_provider_outcome_record_binds_attempt,
+    sidecar_spawn_provider_reconciliation_request_binds_pair,
 )
 
 #: The documented finite parent event proof budget of one read view.
@@ -242,6 +300,81 @@ _MANIFEST_READ_LIMIT = 2
 SIDECAR_PREPARE_SPAWN_AUDIT_SPAWN_UNIT_AGGREGATE_MAX_BYTES = (
     SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS
     * SIDECAR_SPAWN_ATTEMPT_PAYLOAD_MAX_BYTES
+)
+
+#: The frozen maximum cardinality of one occurrence's complete
+#: c4b2 provider-authorization batch, mirroring the frozen descriptor
+#: unit bound (one authorization per c4b1 request per unit). The bound
+#: is a read resource ceiling only; a batch beyond it is typed
+#: fixed-text corruption, never a truncated view.
+SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS = 64
+
+#: One row beyond the frozen authorization batch bound detects
+#: overflow, so each ordered provider-attempt read fetches at most 65
+#: rows and never materializes an unbounded result.
+_PROVIDER_ATTEMPT_READ_LIMIT = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS + 1
+)
+
+#: The frozen maximum aggregate of the c4b2 authorization payload
+#: lengths across one occurrence-scoped batch — the frozen batch bound
+#: times the frozen c4b2 per-payload byte bound — a proof resource
+#: ceiling checked in the same bounded scalar preflight before any
+#: payload byte is materialized.
+SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_ATTEMPT_AGGREGATE_MAX_BYTES = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS
+    * SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES
+)
+
+#: The frozen maximum cardinality of one occurrence's complete c4b2
+#: original-outcome batch — one immutable outcome per authorization,
+#: so the frozen authorization bound implies it. The bound is a read
+#: resource ceiling only; a batch beyond it is typed fixed-text
+#: corruption, never a truncated view.
+SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_OUTCOMES = 64
+
+#: One row beyond the frozen outcome batch bound detects overflow, so
+#: each ordered outcome read fetches at most 65 rows and never
+#: materializes an unbounded result.
+_PROVIDER_OUTCOME_READ_LIMIT = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_OUTCOMES + 1
+)
+
+#: The frozen maximum aggregate of the c4b2 outcome payload lengths
+#: across one occurrence-scoped batch — the frozen batch bound times
+#: the frozen c4b2 per-payload byte bound — a proof resource ceiling
+#: checked in the bounded scalar preflight before any payload byte is
+#: materialized.
+SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_OUTCOME_AGGREGATE_MAX_BYTES = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_OUTCOMES
+    * SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES
+)
+
+#: The frozen maximum cardinality of one occurrence's complete c4b3a
+#: reconciliation-observation batch — the frozen authorization batch
+#: bound times the frozen c4b3a per-authorization history bound of 8.
+#: The bound is a read resource ceiling only; a batch beyond it is
+#: typed fixed-text corruption, never a truncated view.
+SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS
+    * SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY
+)
+
+#: One row beyond the frozen observation batch bound detects overflow,
+#: so each ordered observation read fetches at most 513 rows and never
+#: materializes an unbounded result.
+_PROVIDER_RECONCILIATION_READ_LIMIT = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS + 1
+)
+
+#: The frozen maximum aggregate of the c4b3a observation payload
+#: lengths across one occurrence-scoped batch — the frozen batch bound
+#: times the frozen c4b3a per-payload byte bound — a proof resource
+#: ceiling checked in the bounded scalar preflight before any payload
+#: byte is materialized.
+SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_RECONCILIATION_AGGREGATE_MAX_BYTES = (
+    SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS
+    * SIDECAR_SPAWN_PROVIDER_RECONCILIATION_PAYLOAD_MAX_BYTES
 )
 
 #: The valid V3-04V1 occurrence value permits an empty checkpoint
@@ -384,6 +517,104 @@ _SPAWN_UNIT_DUPLICATE_TEXT = (
     "repaired"
 )
 
+_PROVIDER_ATTEMPT_BATCH_OVERSIZED_TEXT = (
+    "the persisted spawn-provider authorization rows of one occurrence "
+    "are beyond the frozen audit provider batch bound; corrupt rows are "
+    "never truncated or repaired"
+)
+
+_PROVIDER_ATTEMPT_PAYLOAD_OVERSIZED_TEXT = (
+    "a persisted spawn-provider authorization payload length of one "
+    "occurrence is malformed or beyond the frozen c4b2 payload bound; "
+    "corrupt rows are never truncated or repaired"
+)
+
+_PROVIDER_ATTEMPT_AGGREGATE_OVERSIZED_TEXT = (
+    "the persisted spawn-provider authorization payload lengths of one "
+    "occurrence are together beyond the frozen audit aggregate bound; "
+    "the bound is a proof resource ceiling and corrupt rows are never "
+    "truncated or repaired"
+)
+
+_PROVIDER_ATTEMPT_CORRUPT_TEXT = (
+    "a persisted spawn-provider authorization row of one occurrence "
+    "does not reconstruct as its canonical frozen semantics or does "
+    "not bind the exact durable c4b1 request record, sequence-3 SPAWN "
+    "INTENT, or scene-bound unit identity of its occurrence; corrupt "
+    "rows are never normalized or repaired"
+)
+
+_PROVIDER_ATTEMPT_DUPLICATE_TEXT = (
+    "the persisted spawn-provider authorization rows of one occurrence "
+    "repeat one authorization, provider idempotency key, or c4b1 "
+    "request; corrupt rows are never deduplicated or repaired"
+)
+
+_PROVIDER_OUTCOME_BATCH_OVERSIZED_TEXT = (
+    "the persisted spawn-provider outcome rows of one occurrence are "
+    "beyond the frozen audit provider batch bound; corrupt rows are "
+    "never truncated or repaired"
+)
+
+_PROVIDER_OUTCOME_PAYLOAD_OVERSIZED_TEXT = (
+    "a persisted spawn-provider outcome payload length of one "
+    "occurrence is malformed or beyond the frozen c4b2 payload bound; "
+    "corrupt rows are never truncated or repaired"
+)
+
+_PROVIDER_OUTCOME_AGGREGATE_OVERSIZED_TEXT = (
+    "the persisted spawn-provider outcome payload lengths of one "
+    "occurrence are together beyond the frozen audit aggregate bound; "
+    "the bound is a proof resource ceiling and corrupt rows are never "
+    "truncated or repaired"
+)
+
+_PROVIDER_OUTCOME_CORRUPT_TEXT = (
+    "a persisted spawn-provider outcome row of one occurrence does not "
+    "reconstruct as its canonical frozen semantics or does not bind "
+    "the exact durable c4b2 authorization of its occurrence; corrupt "
+    "rows are never normalized or repaired"
+)
+
+_PROVIDER_OUTCOME_DUPLICATE_TEXT = (
+    "the persisted spawn-provider outcome rows of one occurrence "
+    "repeat one outcome or authorization; corrupt rows are never "
+    "deduplicated or repaired"
+)
+
+_PROVIDER_RECONCILIATION_BATCH_OVERSIZED_TEXT = (
+    "the persisted spawn-provider reconciliation observation rows of "
+    "one occurrence are beyond the frozen audit provider batch bound; "
+    "corrupt rows are never truncated or repaired"
+)
+
+_PROVIDER_RECONCILIATION_PAYLOAD_OVERSIZED_TEXT = (
+    "a persisted spawn-provider reconciliation observation payload "
+    "length of one occurrence is malformed or beyond the frozen c4b3a "
+    "payload bound; corrupt rows are never truncated or repaired"
+)
+
+_PROVIDER_RECONCILIATION_AGGREGATE_OVERSIZED_TEXT = (
+    "the persisted spawn-provider reconciliation observation payload "
+    "lengths of one occurrence are together beyond the frozen audit "
+    "aggregate bound; the bound is a proof resource ceiling and corrupt "
+    "rows are never truncated or repaired"
+)
+
+_PROVIDER_RECONCILIATION_CORRUPT_TEXT = (
+    "a persisted spawn-provider reconciliation observation row of one "
+    "occurrence does not reconstruct as its canonical frozen semantics "
+    "or does not bind the exact durable c4b2 authorization/outcome pair "
+    "of its occurrence; corrupt rows are never normalized or repaired"
+)
+
+_PROVIDER_RECONCILIATION_DUPLICATE_TEXT = (
+    "the persisted spawn-provider reconciliation observation rows of "
+    "one occurrence repeat one observation identity or carry a "
+    "per-authorization history beyond the frozen c4b3a row bound; "
+    "corrupt rows are never deduplicated or repaired"
+)
+
 _SCENE_SHAPE_TEXT = (
     "the durable prepare/spawn audit scene requires one bounded exact "
     "occurrence id, one parent DomainJob with the sidecar parent "
@@ -393,9 +624,14 @@ _SCENE_SHAPE_TEXT = (
     "coupled to an absent manifest and an empty spawn-attempt batch, "
     "with a manifest requiring its sequence-1 intent and a spawn-attempt "
     "batch requiring its sequence-3 chain — one optional exact "
-    "manifest record bound to the occurrence, and one bounded exact "
+    "manifest record bound to the occurrence, one bounded exact "
     "tuple of occurrence-bound spawn-attempt records with unique unit "
-    "ordinals"
+    "ordinals, and the bounded occurrence-bound c4b2 authorization, "
+    "c4b2 original-outcome, and c4b3a observation batches whose every "
+    "row binds this occurrence, whose authorizations bind the batch's "
+    "own c4b1 requests, whose outcomes bind their authorization, and "
+    "whose observations bind their exact original outcome with unique "
+    "identities and at most the frozen c4b3a rows per authorization"
 )
 
 _SCENE_CONTRACT_TEXT = (
@@ -449,10 +685,17 @@ class SidecarPrepareSpawnAuditScene:
     absent manifest row and an empty spawn-attempt batch — the strictly
     decoded and binding-validated PREPARE manifest record — or ``None``
     only for the two genuine-absence shapes of the valid empty prefix
-    and the valid sequence-1 prefix — and the complete occurrence-
+    and the valid sequence-1 prefix — the complete occurrence-
     scoped spawn-attempt request batch, each row strictly decoded and
     binding-validated against the same occurrence, with unique unit
-    ordinals and its sequence-3 chain. The container is
+    ordinals and its sequence-3 chain, and — the e1b extension — the
+    complete occurrence-scoped c4b2 provider-authorization, c4b2
+    original-outcome, and c4b3a reconciliation-observation batches of
+    the same read view, each row strictly decoded through its
+    predecessor codec and binding-validated against the batch's own
+    c4b1 requests and its own authorization/outcome pair chain, with
+    unique identities and at most the frozen c4b3a observation rows
+    per authorization. The container is
     immutable with a fixed redacted repr. The scene is **UNTRUSTED /
     STRUCTURAL evidence of one consistent read view only** — it is
     never a completion gate, a GREEN or success claim, an
@@ -472,6 +715,11 @@ class SidecarPrepareSpawnAuditScene:
     checkpoints: tuple[SidecarCheckpointRecord, ...]
     manifest: SidecarPrepareManifestRecord | None
     spawn_attempts: tuple[SidecarSpawnAttemptRequestRecord, ...]
+    provider_attempts: tuple[SidecarSpawnProviderAttemptRecord, ...]
+    provider_outcomes: tuple[SidecarSpawnProviderOutcomeRecord, ...]
+    provider_reconciliations: tuple[
+        SidecarSpawnProviderReconciliationObservationRecord, ...
+    ]
 
     _REPR_TEXT = "<durable prepare/spawn audit read scene>"
 
@@ -567,6 +815,101 @@ class SidecarPrepareSpawnAuditScene:
             if record.request.unit_ordinal in ordinals:
                 raise ValueError(_SCENE_SHAPE_TEXT)
             ordinals.add(record.request.unit_ordinal)
+        # The e1b provider batches: every occurrence-scoped c4b2
+        # authorization, c4b2 original outcome, and c4b3a observation
+        # row of the same read view, each strictly decoded through its
+        # predecessor codec and binding-validated against the batch's
+        # own c4b1 requests and its own pair chain. A provider
+        # authorization presupposes the batch's own c4b1 request row —
+        # and through it the sequence-3 SPAWN INTENT chain — an
+        # outcome presupposes its authorization, and an observation
+        # presupposes its exact original outcome; every identity is
+        # unique and every per-authorization history stays within the
+        # frozen c4b3a row bound.
+        if (
+            type(self.provider_attempts) is not tuple
+            or len(self.provider_attempts)
+            > SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_ATTEMPTS
+        ):
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        if self.provider_attempts and len(self.checkpoints) < (
+            _SPAWN_INTENT_SEQUENCE
+        ):
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        attempt_ids: set[str] = set()
+        authorization_ids: set[str] = set()
+        provider_keys: set[str] = set()
+        for record in self.provider_attempts:
+            if type(record) is not SidecarSpawnProviderAttemptRecord:
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            request = record.authorization.provider_request
+            if request.occurrence_id != self.occurrence_id:
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            if (
+                request.spawn_attempt_id in attempt_ids
+                or record.authorization.authorization_id
+                in authorization_ids
+                or request.provider_idempotency_key in provider_keys
+            ):
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            attempt_ids.add(request.spawn_attempt_id)
+            authorization_ids.add(record.authorization.authorization_id)
+            provider_keys.add(request.provider_idempotency_key)
+        if not attempt_ids <= {
+            record.request.attempt_id for record in self.spawn_attempts
+        }:
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        if (
+            type(self.provider_outcomes) is not tuple
+            or len(self.provider_outcomes)
+            > SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_OUTCOMES
+        ):
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        outcome_ids: set[str] = set()
+        outcome_authorizations: set[str] = set()
+        for record in self.provider_outcomes:
+            if type(record) is not SidecarSpawnProviderOutcomeRecord:
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            outcome = record.outcome
+            if (
+                outcome.occurrence_id != self.occurrence_id
+                or outcome.authorization_id not in authorization_ids
+                or outcome.outcome_id in outcome_ids
+                or outcome.authorization_id in outcome_authorizations
+            ):
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            outcome_ids.add(outcome.outcome_id)
+            outcome_authorizations.add(outcome.authorization_id)
+        if (
+            type(self.provider_reconciliations) is not tuple
+            or len(self.provider_reconciliations)
+            > SIDECAR_PREPARE_SPAWN_AUDIT_MAX_PROVIDER_RECONCILIATIONS
+        ):
+            raise ValueError(_SCENE_SHAPE_TEXT)
+        observation_ids: set[str] = set()
+        history_counts: dict[str, int] = {}
+        for record in self.provider_reconciliations:
+            if type(record) is not (
+                SidecarSpawnProviderReconciliationObservationRecord
+            ):
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            observation = record.observation
+            authorization_id = observation.request.authorization_id
+            if (
+                observation.request.occurrence_id != self.occurrence_id
+                or authorization_id not in outcome_authorizations
+                or observation.observation_id in observation_ids
+            ):
+                raise ValueError(_SCENE_SHAPE_TEXT)
+            observation_ids.add(observation.observation_id)
+            history_counts[authorization_id] = (
+                history_counts.get(authorization_id, 0) + 1
+            )
+            if (
+                history_counts[authorization_id]
+                > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY
+            ):
+                raise ValueError(_SCENE_SHAPE_TEXT)
 
     def __repr__(self) -> str:
         return self._REPR_TEXT
@@ -683,9 +1026,18 @@ class SidecarPrepareSpawnAuditReadRepository:
         ``job_transition_events`` ledger, the complete bounded sidecar
         checkpoint ledger as a valid prefix of the fixed chain — the
         valid empty prefix included — the occurrence's manifest
-        row after the bounded scalar duplicate/length preflight, and
-        the complete occurrence-scoped spawn-attempt batch after its
-        own bounded scalar cardinality/length preflight; the deferred
+        row after the bounded scalar duplicate/length preflight, the
+        complete occurrence-scoped spawn-attempt batch after its
+        own bounded scalar cardinality/length preflight, and — the
+        e1b extension — the complete c4b2 provider
+        authorization, c4b2 original-outcome, and c4b3a observation
+        batches after their own bounded scalar cardinality/length/
+        aggregate preflights, each batch scoped by the occurrence or
+        the same read view's own bounded durable association keys
+        with every selected row's redundant occurrence binding
+        validated against the requested occurrence, so a cross-wired
+        related row is typed corruption, never a silently omitted
+        row; the deferred
         snapshot starts with the first scoped read and the returned
         scene describes exactly that completed read view with no
         ongoing fence. Every projection, event, checkpoint, manifest,
@@ -1030,6 +1382,25 @@ class SidecarPrepareSpawnAuditReadRepository:
             lambda: _require_unique_spawn_units(attempts),
             _SPAWN_UNIT_DUPLICATE_TEXT,
         )
+        # The e1b provider batches: the complete occurrence-scoped c4b2
+        # authorization, c4b2 original-outcome, and c4b3a observation
+        # rows of this same read view, each strictly decoded through
+        # its predecessor codec and binding-validated against the
+        # batch's own c4b1 requests and its own authorization/outcome
+        # pair chain, after the same bounded scalar cardinality/length/
+        # aggregate preflight before any payload byte is materialized.
+        c4b1_by_attempt_id = {
+            record.request.attempt_id: record for record in attempts
+        }
+        provider_attempts = self._provider_attempt_batch(
+            occurrence_id, c4b1_by_attempt_id
+        )
+        provider_outcomes = self._provider_outcome_batch(
+            occurrence_id, provider_attempts
+        )
+        provider_observations = self._provider_reconciliation_batch(
+            occurrence_id, provider_attempts, provider_outcomes
+        )
         # The final assembly reruns the frozen scene contract — the
         # sidecar parent contract, the bounded non-empty checkpoint
         # tuple in fixed sequence order, the manifest presence fence,
@@ -1047,9 +1418,382 @@ class SidecarPrepareSpawnAuditReadRepository:
                 checkpoints=checkpoints,
                 manifest=manifest_record,
                 spawn_attempts=tuple(attempts),
+                provider_attempts=provider_attempts,
+                provider_outcomes=provider_outcomes,
+                provider_reconciliations=provider_observations,
             ),
             _SCENE_CONTRACT_TEXT,
         )
+
+    # -- the e1b provider batch reads -------------------------------------------
+
+    def _provider_attempt_batch(
+        self,
+        occurrence_id: str,
+        c4b1_by_attempt_id: dict,
+    ) -> tuple[SidecarSpawnProviderAttemptRecord, ...]:
+        """The one ordered c4b2 authorization batch of this read view.
+
+        The bounded scalar preflight proves the batch cardinality and
+        every payload's UTF-8 byte length — at most 65 byte-length rows
+        ordered by unit ordinal, each at most the frozen c4b2 payload
+        byte bound, all together at most the frozen aggregate byte
+        bound, with ``length(CAST(payload_json AS BLOB))`` measuring
+        the encoded bytes SQLite ``length`` would otherwise count as
+        Unicode characters — before one payload byte is materialized.
+        The batch scope is the requested
+        occurrence together with the same read view's own bounded
+        durable c4b1 attempt keys, so a row whose redundant occurrence
+        column was corrupted toward another registered occurrence while
+        its ``spawn_attempt_id`` still binds this view's c4b1 batch is
+        selected and rejected, never silently omitted. Every selected
+        row's redundant occurrence binding is validated against the
+        requested occurrence before decode — a cross-wired row is typed
+        fixed-text corruption — and every fetched row is strictly
+        decoded through the c4b2 codec's row decoder and then re-proven
+        against the same read view's own durable c4b1 request record
+        through the repository's frozen verbatim binding predicate, so
+        an orphan authorization or an authorization whose embedded c4b1
+        semantics drift from its durable request row is present
+        corruption, never an observation.
+        """
+
+        where, parameters = _occurrence_or_keys_scope(
+            occurrence_id, tuple(c4b1_by_attempt_id), "spawn_attempt_id"
+        )
+        lengths = self._rows(
+            "SELECT length(CAST(payload_json AS BLOB)) "
+            "FROM daily_review_sidecar_spawn_provider_attempts "
+            f"{where} ORDER BY unit_ordinal LIMIT ?",
+            parameters + (_PROVIDER_ATTEMPT_READ_LIMIT,),
+            limit=_PROVIDER_ATTEMPT_READ_LIMIT,
+        )
+        if len(lengths) >= _PROVIDER_ATTEMPT_READ_LIMIT:
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _PROVIDER_ATTEMPT_BATCH_OVERSIZED_TEXT
+            )
+        aggregate = 0
+        for length_row in lengths:
+            length = _cell(length_row, 0)
+            if (
+                type(length) is not int
+                or length <= 0
+                or length > SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES
+            ):
+                raise SidecarPrepareSpawnAuditReadCorruption(
+                    _PROVIDER_ATTEMPT_PAYLOAD_OVERSIZED_TEXT
+                )
+            aggregate += length
+        if aggregate > (
+            SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_ATTEMPT_AGGREGATE_MAX_BYTES
+        ):
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _PROVIDER_ATTEMPT_AGGREGATE_OVERSIZED_TEXT
+            )
+        if not lengths:
+            return ()
+        rows = self._rows(
+            "SELECT * FROM daily_review_sidecar_spawn_provider_attempts "
+            f"{where} ORDER BY unit_ordinal LIMIT ?",
+            parameters + (_PROVIDER_ATTEMPT_READ_LIMIT,),
+            limit=_PROVIDER_ATTEMPT_READ_LIMIT,
+        )
+        if len(rows) >= _PROVIDER_ATTEMPT_READ_LIMIT:
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _PROVIDER_ATTEMPT_BATCH_OVERSIZED_TEXT
+            )
+        records: list = []
+        for row in rows:
+            _require_selected_row_occurrence(
+                row, occurrence_id, _PROVIDER_ATTEMPT_CORRUPT_TEXT
+            )
+            record = _strictly(
+                lambda value=row: (
+                    decode_sidecar_spawn_provider_attempt_row(value)
+                ),
+                _PROVIDER_ATTEMPT_CORRUPT_TEXT,
+            )
+
+            def _bind(
+                value: SidecarSpawnProviderAttemptRecord = record,
+                attempt: SidecarSpawnAttemptRequestRecord | None = (
+                    c4b1_by_attempt_id.get(
+                        record.authorization.provider_request.spawn_attempt_id
+                    )
+                ),
+            ) -> None:
+                # The frozen repository binding revalidation, verbatim:
+                # the authorization must consume the exact durable c4b1
+                # request row of this same read view.
+                if attempt is None:
+                    raise ValueError("orphan provider authorization")
+                if not _spawn_provider_request_bound(
+                    value.authorization.provider_request, attempt
+                ):
+                    raise ValueError("unbound provider authorization")
+
+            _strictly(_bind, _PROVIDER_ATTEMPT_CORRUPT_TEXT)
+            records.append(record)
+        _strictly(
+            lambda: _require_unique_provider_attempts(records),
+            _PROVIDER_ATTEMPT_DUPLICATE_TEXT,
+        )
+        return tuple(records)
+
+    def _provider_outcome_batch(
+        self,
+        occurrence_id: str,
+        attempt_records: tuple[SidecarSpawnProviderAttemptRecord, ...],
+    ) -> tuple[SidecarSpawnProviderOutcomeRecord, ...]:
+        """The one ordered c4b2 original-outcome batch of this view.
+
+        The same bounded scalar preflight over the batch's rows — at
+        most 65 byte-length rows ordered by observation time then
+        outcome id, each measuring the payload's UTF-8 bytes through
+        ``length(CAST(payload_json AS BLOB))`` — where the batch scope
+        is the requested occurrence together
+        with the same read view's own bounded durable c4b2 authorization
+        keys, so a row whose redundant occurrence column was corrupted
+        toward another registered occurrence while its
+        ``authorization_id`` still binds this view's authorizations is
+        selected and rejected, never silently omitted. Every selected
+        row's redundant occurrence binding is validated against the
+        requested occurrence before decode, then every fetched row is
+        strictly decoded through the c4b2 outcome decoder and re-proven
+        against the same read view's own decoded authorization record
+        through the public c4b3a outcome-binds-attempt predicate, so an
+        outcome without its authorization or with drifted copied
+        bindings is present corruption, never an observation.
+        """
+
+        attempts_by_authorization = {
+            record.authorization.authorization_id: record
+            for record in attempt_records
+        }
+        where, parameters = _occurrence_or_keys_scope(
+            occurrence_id,
+            tuple(attempts_by_authorization),
+            "authorization_id",
+        )
+        lengths = self._rows(
+            "SELECT length(CAST(payload_json AS BLOB)) "
+            "FROM daily_review_sidecar_spawn_provider_outcomes "
+            f"{where} ORDER BY observed_at, outcome_id "
+            "LIMIT ?",
+            parameters + (_PROVIDER_OUTCOME_READ_LIMIT,),
+            limit=_PROVIDER_OUTCOME_READ_LIMIT,
+        )
+        if len(lengths) >= _PROVIDER_OUTCOME_READ_LIMIT:
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _PROVIDER_OUTCOME_BATCH_OVERSIZED_TEXT
+            )
+        aggregate = 0
+        for length_row in lengths:
+            length = _cell(length_row, 0)
+            if (
+                type(length) is not int
+                or length <= 0
+                or length > SIDECAR_SPAWN_PROVIDER_PAYLOAD_MAX_BYTES
+            ):
+                raise SidecarPrepareSpawnAuditReadCorruption(
+                    _PROVIDER_OUTCOME_PAYLOAD_OVERSIZED_TEXT
+                )
+            aggregate += length
+        if aggregate > (
+            SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_OUTCOME_AGGREGATE_MAX_BYTES
+        ):
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _PROVIDER_OUTCOME_AGGREGATE_OVERSIZED_TEXT
+            )
+        if not lengths:
+            return ()
+        rows = self._rows(
+            "SELECT * FROM daily_review_sidecar_spawn_provider_outcomes "
+            f"{where} ORDER BY observed_at, outcome_id "
+            "LIMIT ?",
+            parameters + (_PROVIDER_OUTCOME_READ_LIMIT,),
+            limit=_PROVIDER_OUTCOME_READ_LIMIT,
+        )
+        if len(rows) >= _PROVIDER_OUTCOME_READ_LIMIT:
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _PROVIDER_OUTCOME_BATCH_OVERSIZED_TEXT
+            )
+        records: list = []
+        for row in rows:
+            _require_selected_row_occurrence(
+                row, occurrence_id, _PROVIDER_OUTCOME_CORRUPT_TEXT
+            )
+            record = _strictly(
+                lambda value=row: (
+                    decode_sidecar_spawn_provider_outcome_row(value)
+                ),
+                _PROVIDER_OUTCOME_CORRUPT_TEXT,
+            )
+
+            def _bind(
+                value: SidecarSpawnProviderOutcomeRecord = record,
+                attempt: SidecarSpawnProviderAttemptRecord | None = (
+                    attempts_by_authorization.get(
+                        record.outcome.authorization_id
+                    )
+                ),
+            ) -> None:
+                # The public c4b3a pair-binding predicate over this same
+                # read view's own decoded authorization: an orphan
+                # outcome or a drifted copied binding rejects.
+                if attempt is None:
+                    raise ValueError("orphan provider outcome")
+                if not sidecar_spawn_provider_outcome_record_binds_attempt(
+                    value, attempt
+                ):
+                    raise ValueError("unbound provider outcome")
+
+            _strictly(_bind, _PROVIDER_OUTCOME_CORRUPT_TEXT)
+            records.append(record)
+        _strictly(
+            lambda: _require_unique_provider_outcomes(records),
+            _PROVIDER_OUTCOME_DUPLICATE_TEXT,
+        )
+        return tuple(records)
+
+    def _provider_reconciliation_batch(
+        self,
+        occurrence_id: str,
+        attempt_records: tuple[SidecarSpawnProviderAttemptRecord, ...],
+        outcome_records: tuple[SidecarSpawnProviderOutcomeRecord, ...],
+    ) -> tuple[SidecarSpawnProviderReconciliationObservationRecord, ...]:
+        """The one ordered c4b3a observation batch of this read view.
+
+        The same bounded scalar preflight over the batch's rows — at
+        most 513 byte-length rows in canonical ``(authorization_id,
+        provider_observed_at, observation_id)`` order so every
+        per-authorization subsequence is already in the frozen c4b3a
+        canonical order, each row measuring the payload's UTF-8 bytes
+        through ``length(CAST(payload_json AS BLOB))`` — where the
+        batch scope is the requested
+        occurrence together with the same read view's own bounded
+        durable c4b2 authorization keys, so a row whose redundant
+        occurrence column was corrupted toward another registered
+        occurrence while its ``authorization_id`` still binds this
+        view's authorizations is selected and rejected, never silently
+        omitted. Every selected row's redundant occurrence binding is
+        validated against the requested occurrence before decode, then
+        every fetched row is strictly decoded through the c4b3a codec's
+        row decoder and re-proven against the same read view's own
+        decoded c4b2 pair through the public request-binds-pair
+        predicate, so an observation without its exact
+        authorization/outcome pair, a cross-wired original outcome, a
+        cross-wired redundant occurrence binding, a repeated observation
+        identity, or a per-authorization history beyond the frozen c4b3a
+        row bound is present corruption, never an observation and never
+        a truncated history.
+        """
+
+        attempts_by_authorization = {
+            record.authorization.authorization_id: record
+            for record in attempt_records
+        }
+        outcomes_by_authorization = {
+            record.outcome.authorization_id: record
+            for record in outcome_records
+        }
+        where, parameters = _occurrence_or_keys_scope(
+            occurrence_id,
+            tuple(attempts_by_authorization),
+            "authorization_id",
+        )
+        lengths = self._rows(
+            "SELECT length(CAST(payload_json AS BLOB)) "
+            "FROM daily_review_sidecar_spawn_provider_reconciliations "
+            f"{where} "
+            "ORDER BY authorization_id, provider_observed_at, "
+            "observation_id LIMIT ?",
+            parameters + (_PROVIDER_RECONCILIATION_READ_LIMIT,),
+            limit=_PROVIDER_RECONCILIATION_READ_LIMIT,
+        )
+        if len(lengths) >= _PROVIDER_RECONCILIATION_READ_LIMIT:
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _PROVIDER_RECONCILIATION_BATCH_OVERSIZED_TEXT
+            )
+        aggregate = 0
+        for length_row in lengths:
+            length = _cell(length_row, 0)
+            if (
+                type(length) is not int
+                or length <= 0
+                or length
+                > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_PAYLOAD_MAX_BYTES
+            ):
+                raise SidecarPrepareSpawnAuditReadCorruption(
+                    _PROVIDER_RECONCILIATION_PAYLOAD_OVERSIZED_TEXT
+                )
+            aggregate += length
+        if aggregate > (
+            SIDECAR_PREPARE_SPAWN_AUDIT_PROVIDER_RECONCILIATION_AGGREGATE_MAX_BYTES
+        ):
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _PROVIDER_RECONCILIATION_AGGREGATE_OVERSIZED_TEXT
+            )
+        if not lengths:
+            return ()
+        rows = self._rows(
+            "SELECT * FROM "
+            "daily_review_sidecar_spawn_provider_reconciliations "
+            f"{where} "
+            "ORDER BY authorization_id, provider_observed_at, "
+            "observation_id LIMIT ?",
+            parameters + (_PROVIDER_RECONCILIATION_READ_LIMIT,),
+            limit=_PROVIDER_RECONCILIATION_READ_LIMIT,
+        )
+        if len(rows) >= _PROVIDER_RECONCILIATION_READ_LIMIT:
+            raise SidecarPrepareSpawnAuditReadCorruption(
+                _PROVIDER_RECONCILIATION_BATCH_OVERSIZED_TEXT
+            )
+        records: list = []
+        for row in rows:
+            _require_selected_row_occurrence(
+                row, occurrence_id, _PROVIDER_RECONCILIATION_CORRUPT_TEXT
+            )
+            record = _strictly(
+                lambda value=row: (
+                    decode_sidecar_spawn_provider_reconciliation_row(value)
+                ),
+                _PROVIDER_RECONCILIATION_CORRUPT_TEXT,
+            )
+
+            def _bind(
+                value: SidecarSpawnProviderReconciliationObservationRecord = record,
+                attempt: SidecarSpawnProviderAttemptRecord | None = (
+                    attempts_by_authorization.get(
+                        record.observation.request.authorization_id
+                    )
+                ),
+                outcome: SidecarSpawnProviderOutcomeRecord | None = (
+                    outcomes_by_authorization.get(
+                        record.observation.request.authorization_id
+                    )
+                ),
+            ) -> None:
+                # The public c4b3a pair-binding predicate over this same
+                # read view's own decoded c4b2 pair: an orphan
+                # observation, a foreign original outcome, or a drifted
+                # copied binding rejects.
+                if attempt is None or outcome is None:
+                    raise ValueError("orphan provider observation")
+                if not (
+                    sidecar_spawn_provider_reconciliation_request_binds_pair(
+                        value.observation.request, attempt, outcome
+                    )
+                ):
+                    raise ValueError("unbound provider observation")
+
+            _strictly(_bind, _PROVIDER_RECONCILIATION_CORRUPT_TEXT)
+            records.append(record)
+        _strictly(
+            lambda: _require_unique_provider_reconciliations(records),
+            _PROVIDER_RECONCILIATION_DUPLICATE_TEXT,
+        )
+        return tuple(records)
 
     def _rollback(self) -> bool:
         """Best-effort rollback; reports whether cleanup succeeded.
@@ -1099,6 +1843,127 @@ def _require_unique_spawn_units(attempts: list) -> None:
         attempt_ids.add(request.attempt_id)
         idempotency_keys.add(request.idempotency_key)
         task_ids.add(request.task_id)
+
+
+def _require_unique_provider_attempts(attempts: list) -> None:
+    """Fence the authorization batch's uniqueness; raise on any repeat.
+
+    Pure comparison over already-decoded records only: every
+    authorization id, provider idempotency key, and c4b1 attempt id
+    must be unique across the whole bounded batch.
+    """
+
+    authorization_ids: set[str] = set()
+    provider_keys: set[str] = set()
+    attempt_ids: set[str] = set()
+    for record in attempts:
+        request = record.authorization.provider_request
+        if (
+            record.authorization.authorization_id in authorization_ids
+            or request.provider_idempotency_key in provider_keys
+            or request.spawn_attempt_id in attempt_ids
+        ):
+            raise ValueError("repeated provider authorization identity")
+        authorization_ids.add(record.authorization.authorization_id)
+        provider_keys.add(request.provider_idempotency_key)
+        attempt_ids.add(request.spawn_attempt_id)
+
+
+def _require_unique_provider_outcomes(outcomes: list) -> None:
+    """Fence the outcome batch's uniqueness; raise on any repeat.
+
+    Pure comparison over already-decoded records only: every outcome id
+    is unique and every authorization carries at most its one immutable
+    original outcome.
+    """
+
+    outcome_ids: set[str] = set()
+    authorization_ids: set[str] = set()
+    for record in outcomes:
+        outcome = record.outcome
+        if (
+            outcome.outcome_id in outcome_ids
+            or outcome.authorization_id in authorization_ids
+        ):
+            raise ValueError("repeated provider outcome identity")
+        outcome_ids.add(outcome.outcome_id)
+        authorization_ids.add(outcome.authorization_id)
+
+
+def _require_unique_provider_reconciliations(observations: list) -> None:
+    """Fence the observation batch's structure; raise on any repeat.
+
+    Pure comparison over already-decoded records only: every
+    observation id is unique across the whole bounded batch and every
+    authorization's observation count stays within the frozen c4b3a
+    per-authorization history bound.
+    """
+
+    observation_ids: set[str] = set()
+    history_counts: dict[str, int] = {}
+    for record in observations:
+        observation = record.observation
+        authorization_id = observation.request.authorization_id
+        if observation.observation_id in observation_ids:
+            raise ValueError("repeated provider observation identity")
+        observation_ids.add(observation.observation_id)
+        history_counts[authorization_id] = (
+            history_counts.get(authorization_id, 0) + 1
+        )
+        if (
+            history_counts[authorization_id]
+            > SIDECAR_SPAWN_PROVIDER_RECONCILIATION_MAX_HISTORY
+        ):
+            raise ValueError("provider history beyond the frozen bound")
+
+
+def _occurrence_or_keys_scope(
+    occurrence_id: str, keys: tuple[str, ...], column: str
+) -> tuple[str, tuple]:
+    """Build one provider batch scope: the occurrence or its keys.
+
+    The frozen two-arm scope of each provider batch read: the requested
+    occurrence **or** any of the same read view's own bounded durable
+    association keys — the c4b1 attempt ids for the authorization
+    batch, the authorization ids for the outcome and observation
+    batches — because a row whose redundant occurrence column was
+    corrupted toward another registered occurrence while its
+    association key still binds this read view's chain would be
+    silently omitted by an occurrence-only scope, and the loaded
+    history would silently exclude a related durable fact. The keys are
+    already strictly decoded values of this same read view, bounded by
+    the frozen batch bounds; the clause interpolates only the fixed
+    column name and one ``?`` placeholder per key, never a value, and
+    the empty-key shape degenerates to the occurrence-only scope.
+    """
+
+    if not keys:
+        return "WHERE occurrence_id = ?", (occurrence_id,)
+    placeholders = ",".join("?" for _ in keys)
+    return (
+        f"WHERE occurrence_id = ? OR {column} IN ({placeholders})",
+        (occurrence_id, *keys),
+    )
+
+
+def _require_selected_row_occurrence(
+    row, occurrence_id: str, text: str
+) -> None:
+    """Validate one selected provider row's redundant occurrence binding.
+
+    Every row selected by the two-arm batch scope — a row selected
+    through the association-key arm included — must carry the requested
+    occurrence in its redundant occurrence column, so a cross-wired row
+    whose durable association key still binds this read view's chain is
+    typed fixed-text corruption before it is decoded, never a silently
+    omitted row and never a partial batch. The read-channel column
+    access and comparison run under the SQL origin fence, so a hostile
+    row object whose access or comparison raises becomes the one typed
+    read-unavailable failure instead of a leaked class or text.
+    """
+
+    if _compare(lambda: _cell(row, "occurrence_id")) != occurrence_id:
+        raise SidecarPrepareSpawnAuditReadCorruption(text)
 
 
 def _cell(row, key):

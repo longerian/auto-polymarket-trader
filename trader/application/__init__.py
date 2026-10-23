@@ -530,8 +530,10 @@ the one ``audit_sidecar_prepare_spawn_evidence(port, occurrence_id)``
 function that performs exactly one repository read strictly by the
 caller's occurrence id — one ``BEGIN``/``COMMIT`` read transaction
 already covering the registration, parent projection and transition
-ledger, complete checkpoint prefix, PREPARE manifest row, and complete
-spawn-attempt batch — and derives expected work exclusively from the
+ledger, complete checkpoint prefix, PREPARE manifest row, complete
+spawn-attempt batch, and — per the V3-04V3e1b extension — the complete
+occurrence-scoped c4b2 provider authorization/outcome and c4b3a
+observation batches — and derives expected work exclusively from the
 strictly persisted validated manifest's ordered work items and tasks,
 never from caller counts, a c4c2 completion object, parent status,
 process exit, or an empty collection. The observation reports
@@ -542,19 +544,27 @@ has not yet emitted its sequence-1 intent, with expected tasks unknown
 either way —
 ``EXPECTED_SPAWN_MISSING`` while the durable SPAWN checkpoint evidence
 has not reached its validated sequence-4 boundary,
-``SPAWN_COMPLETION_BOUND_TO_MANIFEST_BUT_INVENTORY_AND_DOWNSTREAM_UNPROVEN``
+``SPAWN_COMPLETION_INVENTORY_PAIR_VERIFIED_DOWNSTREAM_UNPROVEN``
 for a sequence-4 row whose exact phase evidence — the frozen c3c/c4a/
 c4c2 mint tuples with the c4a spawn descriptor independently
 re-derived from the read view's own manifest — re-proves against the
-same read view, while the c4c1 terminal-inventory pair stays carried
-opaque (its provider-outcome tables are outside this slice's frozen
-read view) and nothing is claimed about child registration, execution,
+same read view **and** whose c4c1 terminal-inventory pair —
+classification, canonical fingerprint bytes, fingerprint, and derived
+id — is independently rebuilt from that same read view's own persisted
+provider rows through the unchanged c4b3b terminal derivation and c4c1
+canonical builders (trusting no caller-supplied genuine value, no
+previously minted capability, and never the carried pair itself) and
+equals the sequence-4-carried pair only after the completed rebuild,
+while nothing is claimed about child registration, execution,
 accepted outputs, delivery, or run completeness, and
 ``ZERO_EXPECTED_TASKS`` for the strictly valid empty manifest plan —
 an observation, never a success; SQL/transaction uncertainty and every
-present corruption — SPAWN evidence linked to another manifest and
-extra or duplicate spawn units included — are the fail-visible
-``READ_UNAVAILABLE`` and ``CORRUPT_OR_UNSUPPORTED`` observations,
+present corruption — SPAWN evidence linked to another manifest, extra
+or duplicate spawn units, and any missing, extra, duplicate, orphan,
+wrong-linked, reordered, repeated, unresolved-UNKNOWN, over-limit, or
+forged provider or rebuilt-inventory fact included — are the
+fail-visible ``READ_UNAVAILABLE`` and ``CORRUPT_OR_UNSUPPORTED``
+observations,
 never downgraded to absence. A malformed argument, a port without the
 one read method, and an unregistered occurrence are the one typed
 fixed-text request rejection. It is never a completion gate, GREEN, or
