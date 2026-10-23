@@ -162,3 +162,27 @@ persisted per-unit source facts. It does not prove child registration/binding,
 child execution, result acceptance/publication, final delivery, parent
 finalization, cross-occurrence completeness, alerting, or any response to an
 anomaly. It does not authorize a writer or complete the broader #260 audit.
+
+## Codex independent review record
+
+**Implementation exact-head review: PASS** on `957bc6e` (the implementation
+commit, based on the frozen `a00dc1d` predecessor). Two review findings were
+returned to Claude Code and fixed before PASS:
+
+1. Occurrence-only provider row queries could hide a row whose redundant
+   occurrence column was cross-wired while its association key still belonged
+   to the audited chain. The bounded reads now include the requested
+   occurrence or the same snapshot's known attempt/authorization keys, then
+   fail visibly on a wrong redundant occurrence value. Adversarial tests cover
+   attempt, outcome, and reconciliation rows and the terminal-original case.
+2. SQLite `length(TEXT)` measures characters, not the UTF-8 byte ceilings used
+   by the provider codecs. The three new provider preflights now measure
+   `length(CAST(payload_json AS BLOB))`; multibyte tests prove the full payload
+   query is not issued after a byte-bound rejection.
+
+Final local validation on the implementation tree: focused e1b audit suite
+**89 passed**; all V3 suites **5,817 passed / 482 skipped**; changed-file Ruff
+**passed**; `git diff --check` **passed**. The exact-head Linux `focused-tests`,
+`v3-characterization`, and `full-suite` checks remain mandatory, with the
+existing 35-minute full-suite budget unchanged. Merge remains blocked until
+those checks are green.
