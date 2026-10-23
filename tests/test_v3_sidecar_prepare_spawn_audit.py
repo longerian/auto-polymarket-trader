@@ -5184,10 +5184,14 @@ def test_a_verified_selected_unit_publication_proves_the_durable_chain(tmp_path)
         assert observed.child_chains == plain.child_chains
         assert observed.expected_task_ids == plain.expected_task_ids
         _clean_observation(observed)
-        # The classification name and scope are pinned: selected-unit,
-        # durable-publication-chain, read-only, cross-storage and
-        # non-atomic — and never a GREEN or success claim.
-        rendered = str(observed.classification)
+        # The classification member name and scope are pinned:
+        # selected-unit, durable-publication-chain, read-only,
+        # cross-storage and non-atomic — and never a GREEN or success
+        # claim. The scope fragments live in the enum member NAME: the
+        # StrEnum's plain ``str`` rendering is its lowercase snake_case
+        # value, which is required to stay exactly the name's own
+        # lowercase spelling.
+        rendered = observed.classification.name
         for scope in (
             "SELECTED_UNIT",
             "DURABLE_PUBLICATION_CHAIN",
@@ -5196,6 +5200,7 @@ def test_a_verified_selected_unit_publication_proves_the_durable_chain(tmp_path)
             "CROSS_STORAGE_NON_ATOMIC",
         ):
             assert scope in rendered
+        assert rendered == str(observed.classification).upper()
         assert "GREEN" not in rendered
 
 
