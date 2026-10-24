@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m019",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:23631e92a45486d517f2ef5d5cd7ba0f04656ce878c1288141b33d1f85fba7f6",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is coherent and honest about its limits: both sides are winless and level on points (evidence-0), a genuinely low-separation matchup where the packet correctly flags weak discriminative signal. However, several issues prevent a CLEAR rating. (1) Internal inconsistency: evidence-1 (FootyStats H2H) claims the last meeting was a Toulouse 4-3 win, while evidence-4 (Goal.com preview) states the most recent league meeting was Le Havre 2-1 in Feb 2026 — the two sources directly contradict each other on the recency direction of H2H, and the research does not reconcile this. (2) Evidence balance actually skews against the stated ranking: 2 items support 'draw', 2 support 'home', 1 supports 'away'; the contrary_case explicitly notes Le Havre's tighter defense (2 conceded vs 7) and the Feb 2026 away win, yet the forecast still puts home at 0.40 with medium confidence — the home edge rests partly on an uncalibrated third-party model (evidence-3, StatsUltra, self-flagged as uncalibrated) and a small-sample H2H. (3) Critical gap: no injury/suspension/team-news confirmation and the feature snapshot pipeline failed, so the assessment is web-research-only with partially stale team-news fragments. (4) Evidence-2 (recent form) adds little discriminative power since both sides are identical DLDL. Nothing rises to VETO: sources are mainstream outlets with plausible claims, dates precede cutoff, market consistency is stated as aligned, and limitations are transparently disclosed. But the unresolved H2H contradiction, reliance on uncalibrated ratings, and missing team-news depth mean the conclusion is only weakly supported — WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:762b8f42-2fbe-4c25-83ab-d3c4b13ad004",
+    "run_id": "762b8f42-2fbe-4c25-83ab-d3c4b13ad004",
+    "model": "glm-5.2"
+  }
+}

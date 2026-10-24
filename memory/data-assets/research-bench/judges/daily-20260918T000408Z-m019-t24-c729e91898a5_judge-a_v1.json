@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m019-t24-c729e91898a5",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:82729b8c5171c1d2633c3caa6f6b6f35834dca06839e98a3b420b4036f9ed971",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "The research is well-structured, transparent about limitations, and the ranking (home > draw > away) with medium confidence and a tight forecast (0.40/0.31/0.29) is internally coherent given the evidence. However, three concerns prevent CLEAR: (1) direct factual inconsistency between evidence-1 ('last meeting ended Toulouse 4-3') and evidence-4 ('most recent league meeting Feb 2026, Le Havre 2-1') — the packet never reconciles which is actually the most recent H2H, undermining the H2H edge assigned to home; (2) the matchup is explicitly low-separation (identical 0W-2D-2L records) and the assessment itself acknowledges sharply reduced discriminative signal, yet still ranks home first — the home edge rests partly on an uncalibrated third-party model (evidence-3) with acknowledged low reliability; (3) the contrary case is well-taken (Le Havre's tighter defense, 1.87 vs ~1.0 conceded/game) and the draw-heavy profile of both sides means draw and home are nearly interchangeable under this evidence. The limitations section honestly discloses missing injury/team-news depth and a failed feature snapshot, which is good practice, and no vetoes were raised appropriately (no integrity red flags). Net: reasoning is adequate but the evidence base is too thin and partially contradictory to fully endorse the ordering — WATCH rather than CLEAR, and far from VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e30166e7-0013-43a8-bfd7-0df93700f8b7",
+    "run_id": "e30166e7-0013-43a8-bfd7-0df93700f8b7",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m009-t24-c729e91898a5",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The assessment is well-sourced and internally coherent. Key form/injury claims are supported by credible sources: Hull's unbeaten four-matchweek record comes from the Premier League official site (evidence-2, highest reliability), the Chelsea away draw with match detail from ESPN (evidence-3), and Newcastle's injury list from Sports Mole's dedicated preview (evidence-1), with Newcastle's poor recent form documented by Sports Gambler (evidence-0, aggregated stats page with acknowledged approximate dating). Reasoning is balanced: the ranking (home > draw > away) with a forecast of 0.48/0.28/0.24 appropriately tempers home-favorite status with Newcastle's injuries and Hull's defensive resilience, and an explicit contrary_case and limitations section demonstrates honest calibration. Limitations are candidly disclosed (small sample for promoted Hull, failed feature snapshot forcing qualitative methods, market-blind per contract) — none of which invalidates the conclusion. Secondary items (evidence-4 The Athletic season preview, evidence-5 decade-old H2H, evidence-6 qualitative squad judgment) are properly weighted with limited predictive claims. No fabricated evidence, no hindsight leakage detected, evidence IDs match the table, and the conclusion follows from the stated evidence. Minor deductions: reliance on two secondary aggregator previews (Sports Gambler) and absence of quantitative model features reduce, but do not undermine, the assessment's adequacy.",
+  "packet_digest": "sha256:c3a44653ceeb3a8a9d0a9c6aa7a32e58698d5cdadaf048ac724a4a98e5967268",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2bef3b3d-9db3-468c-a865-236c23c0fd81",
+    "run_id": "2bef3b3d-9db3-468c-a865-236c23c0fd81",
+    "model": "glm-5.2"
+  }
+}

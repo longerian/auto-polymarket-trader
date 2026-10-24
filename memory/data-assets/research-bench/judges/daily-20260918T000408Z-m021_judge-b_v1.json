@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m021",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:2d77a045d0567bf61b990cd2a6532bc4fac63d3a28fe0dfd7e97aa15b60f1dfa",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Material support for the away-leaning forecast rests on: (evidence-0) ESPN league table confirming a large objective quality gap (perfect 6W Barcelona vs 4W-1D-1L Sevilla, +22 vs +3 GD); (evidence-1) a large computed Elo gap (~373 points) from a point-in-time feature snapshot, the strongest quantitative signal; (evidence-3) Sevilla's home failure against top opposition (1-3 vs Atletico), which directly rebuts the home-upset path; (evidence-4) injury picture from reputable previews (Goal.com/The Athletic/Sports Mole), showing Barcelona's absences are mostly covered by an experienced deputy while Sevilla also lose key players. Reasoning adequacy is strong: the packet includes a genuine contrary_case (Sevilla's clean-sheet form, hostile venue, GK downgrade, rotation risk), correctly assigns a non-trivial 0.36 combined home+draw share rather than an extreme forecast, declares no vetoes appropriately (injuries unavailable in snapshot is normal at T-24 and was supplemented from public previews), and discloses limitations honestly (Elo observed pre-midweek, GK uncertainty, lineup fluidity). Sources are a mix of first-tier (ESPN), mid-tier previews (Goal.com), and internal computed features — all plausible and cross-consistent. Weaknesses are minor and immaterial: evidence-5's Raphinha stat and H2H scoring are soft corroboration; evidence-2 overlaps evidence-0; the Elo timestamp (2026-09-13) slightly predates the midweek round, but a single round would not close a ~373-point gap. Nothing indicates hindsight leakage, fabrication, or market-blind violations; the forecast of 0.64 away is defensible relative to the stated evidence and is not overconfident given the acknowledged variance sources.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:31d1f501-38e3-4bf6-a039-b99ac1b52a07",
+    "run_id": "31d1f501-38e3-4bf6-a039-b99ac1b52a07",
+    "model": "glm-5.2"
+  }
+}

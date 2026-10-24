@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260917T000347Z-m002-t2-e9c87e4893c4",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:b78e1276c206e7d2b4109e3c65ef4c6f1fcff746c2bf61a2005531d0d6c2335b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "研究质量高，判定 CLEAR。核心优势在于多源独立佐证：Yahoo/playmakerstats（排名、近况）与 ESPN（防守统计 xGA 1,23 vs 1,87）相互独立地支持主队优势；Sportytrader 量化模型（43,1% 主胜）与市场定价（home ~0,49）一致，market_consistency 声明可信。证据链覆盖排名/状态、防守数据、H2H、伤病与独立模型，维度完整。推理克制：medium 置信度有充分理由（摩纳哥进攻端伤病 Fati/Balogun?/Minamino?、Lens 4 场中 3 场破门、Sportytrader 仅 43,1%），contrary_case 与 limitations 真实且具体，未夸大优势。反方证据（evidence-2/3 伤病与 fitness 疑虑）被诚实纳入并反映在置信度上限中，而非忽略。轻微瑕疵：evidence-3 未指名球员、evidence-5 为数据库类来源可靠性一般，但均非裁决核心依据。无 veto 理由，无 hindsight 污染迹象。material_evidence_ids 为支撑 home>draw>away 与 medium 置信度结论的实质证据（排名状态、防守统计、量化模型、H2H）。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:46b503a3-9ffc-4148-b4e9-82e69dadd0d7",
+    "run_id": "46b503a3-9ffc-4148-b4e9-82e69dadd0d7",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260918T000408Z-m021",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:2d77a045d0567bf61b990cd2a6532bc4fac63d3a28fe0dfd7e97aa15b60f1dfa",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-6",
+    "evidence-7"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Multiple independent signal classes converge on the away side: league-table dominance (evidence-0, ESPN), a large computed Elo gap of ~373 points (evidence-1), Barcelona's elite recent form (evidence-2), and Sevilla's modest attack with a home loss to top opposition (evidence-3). Contrarian factors are explicitly identified and weighed rather than ignored: Sevilla's consecutive clean-sheet 1-0 wins and home venue (evidence-6), Barcelona's goalkeeper downgrade and fixture congestion (evidence-7, evidence-4). The probability forecast (0.15/0.21/0.64) is consistent with the stated evidence weight, and confidence 'high' is defensible given converging objective signals. Limitations are honestly disclosed — injuries/lineups missing from the snapshot and patched from public previews, Elo observed before the midweek round — and none undermine the ranking. Minor caveats: evidence-5 (Raphinha stats) is thin and mildly redundant; evidence-1's Elo timestamp (2026-09-13) slightly predates matchweek 6 results, but both teams' midweek results are separately captured in recent-form evidence, so the staleness is immaterial to the direction or rough magnitude of the edge. No schema violations, no market_id mismatch, no hindsight leakage detected. Label CLEAR with high confidence in the assessment's quality, slightly below maximum due to the unverified injury picture assembled from secondary sources.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:511dc90d-5199-4be7-b805-c2b5199d5c07",
+    "run_id": "511dc90d-5199-4be7-b805-c2b5199d5c07",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260918T000408Z-m019-t24-c729e91898a5",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The assessment is internally coherent and well-sourced for a low-separation fixture. Evidence-0 (official league standings from AS) and evidence-2 (365Scores match page) are reliable primary/statistical sources establishing the core premise: both sides winless with identical 0W-2D-2L records, strongly supporting the draw-leaning home ranking rather than a strong home conviction. Evidence-3 (StatsUltra) is acknowledged as an uncalibrated third-party model but is correctly weighted as a secondary supporting factor. Contradictory evidence (evidence-4, Le Havre's recent H2H win and defensive compactness) is not only cited but actively engaged in a substantive contrary_case, demonstrating hindsight-free two-sided reasoning. Limitations are honestly disclosed, including the failed feature snapshot and missing injury depth, which matches the 'medium' confidence and no-veto posture. The forecast distribution (0.40/0.31/0.29) is appropriately tight and consistent with the evidence mix. Minor deductions: H2H evidence (evidence-1, FootyStats) has a small sample, and evidence-4's reliability is not annotated; reliance on web-only research after the feature pipeline failure slightly raises epistemic uncertainty. None of these rise to WATCH-level concern: no source fabrication indicators, no temporal inconsistency, no conclusion-evidence mismatch.",
+  "packet_digest": "sha256:82729b8c5171c1d2633c3caa6f6b6f35834dca06839e98a3b420b4036f9ed971",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:64027717-ef6a-4318-ac6d-33839306ea38",
+    "run_id": "64027717-ef6a-4318-ac6d-33839306ea38",
+    "model": "glm-5.2"
+  }
+}

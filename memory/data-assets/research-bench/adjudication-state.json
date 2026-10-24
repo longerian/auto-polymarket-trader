@@ -6218,5 +6218,65 @@
     "human_adjudication": "WATCH",
     "human_adjudicated_at": "2026-10-22T14:22:21.078660+00:00",
     "adjudication_note": "Celta vs Racing：judge-b 揪出实质张力——Racing 防守数据被巴萨一战失真、Aspas 伤情削弱主队，防守对比这一核心论据可靠性存疑，属结构性弱点，留 WATCH 标本（沿用 m016/m020 先例）。"
+  },
+  "daily-20260918T000408Z-m019_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:041e7c8d243b2239",
+    "template_version": "1",
+    "completed_at": "2026-10-23T14:16:24.666786+00:00"
+  },
+  "daily-20260918T000408Z-m021_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:ad4ec3d1d36ef7c8",
+    "template_version": "1",
+    "completed_at": "2026-10-23T14:16:24.676164+00:00"
+  },
+  "daily-20260917T000347Z-m002-t2-e9c87e4893c4_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:b976cbe2788f8a7a",
+    "template_version": "1",
+    "completed_at": "2026-10-23T14:16:24.685144+00:00"
+  },
+  "daily-20260918T000408Z-m007-t24-c729e91898a5_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:7119796668556a7b",
+    "template_version": "1",
+    "completed_at": "2026-10-23T14:16:24.694072+00:00"
+  },
+  "daily-20260918T000408Z-m009-t24-c729e91898a5_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:45a201d46fa0074e",
+    "template_version": "1",
+    "completed_at": "2026-10-23T14:16:24.703025+00:00"
+  },
+  "daily-20260918T000408Z-m019-t24-c729e91898a5_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:8e87da7d282b31b0",
+    "template_version": "1",
+    "completed_at": "2026-10-23T14:16:24.711619+00:00"
   }
 }

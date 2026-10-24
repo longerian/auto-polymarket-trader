@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260917T000347Z-m002-t2-e9c87e4893c4",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:b78e1276c206e7d2b4109e3c65ef4c6f1fcff746c2bf61a2005531d0d6c2335b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-4"
+  ],
+  "rationale": "研究质量整体过硬：排序 home > draw > away 与市场一致，信度 medium 与证据强度相称，未过度外推。核心依据由多个独立来源交叉支撑：(1) Yahoo/playmakerstats 的联赛排名与近期战绩（evidence-0）刻画了 Monaco 不败且形式占优、Lens 状态平庸的基本面；(2) ESPN 官方统计（evidence-1）给出量化防守对比（xGA 1,23 vs 1,87、clean sheets 2 vs 0），是主要体裁中最可验证、可靠度最高的一条；(3) 独立量化模型 Sportytrader（evidence-4）给出 43,1% 主胜，且与 bookmaker cotes ~2,0 及 Polymarket home 0,49 相互印证，构成 triangulation。反方论证被认真对待：伤病名单（evidence-2, 3）与 BTTS 倾向（evidence-4）被纳入 limitations 和 contrary_case，正确抑制了信度至 medium 而非 high。弱点（非致命）：evidence-3 为 Facebook 帖子、球员未具名，权重应低，研究者也如实标注；evidence-2 的 compos probables 为预测性质；无欧战赛程确认被诚实披露为 limitation。未发现 market-blind 违规、循环论证或选择性引用不利证据的行为。结论：证据链完整、来源可靠、推理适度，CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e8fcb66a-341c-4237-8774-3af76bb40331",
+    "run_id": "e8fcb66a-341c-4237-8774-3af76bb40331",
+    "model": "glm-5.2"
+  }
+}

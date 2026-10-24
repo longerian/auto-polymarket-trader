@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m007-t24-c729e91898a5",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:0220a99253dfa51a763ce15441fb7677b7e674ed0851692289dfe0aa367ecee4",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "The research is coherent and internally consistent. The directional pick (away/Arsenal favorite) rests on three converging, independent lines: form (evidence-0, 12/12 points, 9W-1L last 10), a decision-time computed Elo gap of ~220 points (evidence-1, a primary snapshot with hash attestation, the strongest item), and H2H dominance (evidence-2). Contrary evidence (evidence-3, evidence-4) is explicitly acknowledged in a genuine contrary_case, and the probability assignment (0.52/0.26/0.22) reasonably tempers the favorite rather than over-extrapolating — consistent with the medium confidence declared. Limitations are candid: no market prices by contract design, injury news unconfirmed at decision time, and Elo observed 2026-09-13 (pre-dating Brighton's 5-0 and midweek cup matches, which the packet itself flags). Source quality is mixed (aggregators/preview sites rather than primary feeds) and evidence-0/evidence-2 come from a single outlet, which is the main weakness preventing a higher score; however, reliability notes cross-check key figures against the feature snapshot, and no claim appears fabricated or unsupported. Reasoning adequately links evidence to conclusion; no vetoes and none warranted. Label CLEAR, confidence 0.78.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:82c9ea59-b54d-48ad-8492-30baf5c7c969",
+    "run_id": "82c9ea59-b54d-48ad-8492-30baf5c7c969",
+    "model": "glm-5.2"
+  }
+}

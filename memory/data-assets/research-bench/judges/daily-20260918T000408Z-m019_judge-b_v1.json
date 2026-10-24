@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m019",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:23631e92a45486d517f2ef5d5cd7ba0f04656ce878c1288141b33d1f85fba7f6",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is generally sound: multiple independent sources (official standings via AS, FootyStats H2H, 365Scores form, StatsUltra model), an explicit contrary_case, honest limitations, and a modest home/draw/away ranking that plausibly follows from the cited facts. However, three issues keep this below CLEAR. (1) Unreconciled factual conflict: evidence-1 states the 'last meeting ended Toulouse 4-3 Le Havre' while evidence-4 states the most recent league meeting (Feb 2026) was a 2-1 Le Havre win; the assessment never resolves or even flags this direct contradiction between two of its own sources, which undermines confidence in the H2H leg of the home-side case. (2) Weak discriminative signal is acknowledged by the researcher himself — identical winless records and 2 points each — yet the ranking still places home first with 0.40 probability; the main supports for 'home' are an uncalibrated third-party model (evidence-3, self-flagged) and a small-sample historical H2H that conflicts with the more recent result. (3) No team-news/injury verification at cutoff (partially stale fragments), and the feature snapshot failure means the forecast rests solely on web research. None of these rise to VETO: no sign of hindsight leakage, fabrication, or market-blind violation; the draw-leaning evidence (evidence-0, evidence-2) is internally consistent and the defensive-compactness argument for Le Havre is fairly represented in the contrary case. Verdict: WATCH — acceptable research with a material unresolved source contradiction and thin separation that the medium-confidence label only partially discounts.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:75900e9c-488d-4ff4-8aba-be23fe071649",
+    "run_id": "75900e9c-488d-4ff4-8aba-be23fe071649",
+    "model": "glm-5.2"
+  }
+}
