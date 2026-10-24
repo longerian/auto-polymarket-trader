@@ -672,20 +672,24 @@ class AgentPublicationRepository:
         binding, commit-to-intent cross-checks, and one-snapshot
         behavior this observation reuses whole rather than duplicating
         or weakening — and after that snapshot closed the repository's
-        explicit root identity was revalidated, and the subsequently
+        explicit root identity was revalidated, the subsequently
         opened current target passed the existing shared no-follow,
         parent-pinned, stable identity/size/link-count/hash/
         path-recheck verifier with exactly the decoded commit's
-        ``target_bytes`` as its cumulative read bound.
+        ``target_bytes`` as its cumulative read bound, and that same
+        root identity was revalidated once more after the proof
+        closed, bracketing it.
 
         The two phases are not one atomic fact. The SQLite snapshot and
         the later bounded filesystem read are separate observations:
         ``True`` says only that the strict committed record existed in
         that database snapshot and the subsequent bounded read matched
-        the commit at that observation. The target, the root, or the
-        database may change after either phase or the instant the
-        method returns; nothing is locked, re-checked, or repaired
-        after the fact.
+        the commit at that observation, with the root identity holding
+        at both ends of that read. The closing revalidation narrows
+        the replacement window but locks nothing: the target, the
+        root, or the database may still change after the closing
+        revalidation or the instant the method returns; nothing is
+        locked, re-checked, or repaired after the fact.
 
         ``False`` covers every non-positive state or failed proof and
         carries no detail: an absent pair, a ``PREPARED`` record, a
@@ -737,6 +741,13 @@ class AgentPublicationRepository:
             # read bound and its pinned filesystem identity is the
             # expected one.
             self._verify_committed_target(intent, commit)
+            # The bracket's closing half: the verifier above pins the
+            # target's parent, not the root, so a root replaced at the
+            # same path during the proof — even one whose canonical
+            # target path carries a hard link to the exact committed
+            # inode, passing every per-leaf check — is refused here
+            # before ``True`` is ever returned.
+            self._revalidate_root(stage=AgentPublicationStage.REPLAY)
         except Exception:
             return False
         return True

@@ -454,6 +454,75 @@ def test_replaced_root_directory_at_the_same_path_is_false(tmp_path):
         store.close()
 
 
+def test_root_replaced_during_the_target_proof_is_false(tmp_path):
+    # The R1 fence: the root path is replaced after the post-snapshot
+    # root revalidation has already passed but before the verifier
+    # binds or names the leaf — the deterministic interleaving point
+    # inside the observation itself. The replacement is a fully valid
+    # tree whose canonical target path carries a hard link to the
+    # exact committed inode, so every per-leaf check the parent-pinned
+    # verifier makes would pass; the closing root revalidation is the
+    # only fence that can refuse the verdict.
+    root, path, receipt, record = _published(
+        tmp_path, name="mid-proof-root-swap.db"
+    )
+    committed = _target(root)
+    replacement = tmp_path / "mid-proof-replacement-root"
+    for sub in ("staging", "published", ".publication-tmp"):
+        (replacement / sub).mkdir(parents=True)
+    (replacement / "staging" / "run-42").mkdir()
+    (replacement / "published" / "run-42").mkdir()
+    (replacement / "staging" / "run-42" / "out-1.json").write_bytes(OUT_1_BYTES)
+    (replacement / "staging" / "run-42" / "out-2.json").write_bytes(OUT_2_BYTES)
+    os.link(str(committed), str(_target(replacement)))
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        before_rows = _dump_tables(path, _DURABLE_TABLES)
+        original_verify = repo._verify_committed_target
+        proof: list[str] = []
+
+        def swapping_verify(intent, commit):
+            proof.append("swapped")
+            os.rename(root, tmp_path / "mid-proof-swapped-away-root")
+            os.rename(replacement, root)
+            original_verify(intent, commit)
+            proof.append("verified")
+
+        repo._verify_committed_target = swapping_verify
+        assert repo.inspect_current_target_by_receipt_output(
+            receipt.receipt_id, OUT_2_REF
+        ) is False
+        # The unmodified parent-pinned verifier really did pass on the
+        # replacement tree: the False verdict came from the closing
+        # root revalidation, not from a failed leaf proof.
+        assert proof == ["swapped", "verified"]
+        # Nothing was repaired, deleted, or mutated: the planted leaf
+        # is still the exact committed inode with its exact bytes ...
+        planted = _target(root)
+        planted_info = planted.stat()
+        assert record.commit is not None
+        assert (planted_info.st_dev, planted_info.st_ino) == (
+            record.commit.target_device,
+            record.commit.target_inode,
+        )
+        assert planted.read_bytes() == OUT_2_BYTES
+        # ... the swapped-away original tree still stands beside it as
+        # the committed inode's second link ...
+        swapped_away = (
+            tmp_path
+            / "mid-proof-swapped-away-root"
+            / "published"
+            / "run-42"
+            / "out-2.json"
+        )
+        assert swapped_away.read_bytes() == OUT_2_BYTES
+        assert swapped_away.stat().st_nlink == 2
+        # ... no temporary was touched, and the durable rows stand.
+        assert _tmp_names(root) == []
+        assert _dump_tables(path, _DURABLE_TABLES) == before_rows
+        assert repo.get_by_receipt_output(receipt.receipt_id, OUT_2_REF) == record
+
+
 def test_foreign_root_of_another_repository_is_false(tmp_path):
     root, path, receipt, record = _published(tmp_path, name="foreign-root.db")
     other = _root(tmp_path, name="other-root")
