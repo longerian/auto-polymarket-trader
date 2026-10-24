@@ -58,11 +58,34 @@ jobs:
           # cache: pip removed (2026-10-13): GH cache restore pulled ~357MB/job
           # from productionresultssa blob storage on every run; self-hosted
           # persistent venv makes the remote cache redundant (quota burn fix).
-      - name: Install dependencies
-        run: pip install -e ".[dev]"
+      - name: Install dependencies (unique per-run POC venv)
+        # v3-prefect-poc: optional extra for the V3-05A local Prefect
+        # operational POC (ADR
+        # docs/architecture/2026-10-25-v3-05a-prefect-local-operational-poc-adr.md).
+        # The extra's fastapi>=0.139,<0.155 bound must actually govern
+        # this run: this self-hosted runner keeps shared persistent
+        # global site-packages across jobs, and an earlier attempt left
+        # FastAPI 0.162 next to Prefect 3.8.8 there — installing into
+        # that shared environment does not downgrade the ambient
+        # package. A unique per-run venv under RUNNER_TEMP isolates
+        # this job's install AND its pytest execution (below) from
+        # ambient site-packages; mktemp -d atomically claims a
+        # collision-proof directory (the run-id prefix is kept for
+        # traceability) because RUNNER_TEMP is not reliably cleaned
+        # between runs. The path is written to GITHUB_OUTPUT before
+        # venv/pip setup so the always() cleanup below still runs if
+        # either setup step fails. Full-suite and v3-characterization
+        # installs stay unchanged.
+        id: poc-venv
+        run: |
+          venv_dir="$(mktemp -d "${RUNNER_TEMP:-/tmp}/v3-prefect-poc-venv-${GITHUB_RUN_ID:-local}.XXXXXXXX")"
+          echo "venv_dir=$venv_dir" >> "$GITHUB_OUTPUT"
+          python -m venv "$venv_dir"
+          "$venv_dir/bin/python" -m pip install -e ".[dev,v3-prefect-poc]"
       - name: Focused deterministic contract tests
         run: >
-          pytest tests/test_delegation.py
+          "${{ steps.poc-venv.outputs.venv_dir }}/bin/pytest"
+          tests/test_delegation.py
           tests/test_cross_judge.py
           tests/test_hindsight_gap_contracts.py
           tests/test_automation.py
@@ -75,7 +98,14 @@ jobs:
           tests/test_strategy_management.py
           tests/test_strategy_versions.py
           tests/test_packaging.py
+          tests/test_v3_sidecar_prefect_poc.py
           -q
+      - name: Remove the per-run POC venv
+        # Scoped to exactly the mktemp-generated directory published in
+        # GITHUB_OUTPUT: RUNNER_TEMP is shared by concurrent jobs on
+        # this runner, so no prefix sweep.
+        if: always() && steps.poc-venv.outputs.venv_dir != ''
+        run: rm -rf "${{ steps.poc-venv.outputs.venv_dir }}"
 
   full-suite:
     name: full-suite
