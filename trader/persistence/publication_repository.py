@@ -138,9 +138,11 @@ mutation, and a process death rolls the transaction back while the
 durable intent and owned filesystem facts remain recoverable. Exact
 replay after COMMITTED verifies the current target against its
 committed identity and hash and returns the original record without
-rewrite; a missing, changed, replaced, or non-regular target after
-COMMITTED is durable corruption that is never self-healed from
-source or temporary bytes. Post-COMMITTED cleanup removes only the
+rewrite — hashing no more bytes than the commit row's own byte
+count, exactly which must arrive; a missing, changed, replaced, or
+non-regular target after COMMITTED is durable corruption that is
+never self-healed from source or temporary bytes. Post-COMMITTED
+cleanup removes only the
 matching owned snapshot and zero-byte owner marker, best-effort,
 after durable success, and only while the commit evidence still
 proves each entry — the snapshot ordinary, exact-hash, and the same
@@ -1628,6 +1630,7 @@ class AgentPublicationRepository:
         path: str,
         *,
         expected_identity: tuple[int, int] | None = None,
+        expected_size: int | None = None,
         dir_fd: int | None = None,
     ) -> tuple[str | None, os.stat_result | None]:
         """Strictly open, prove, and hash one regular file by handle.
@@ -1638,10 +1641,25 @@ class AgentPublicationRepository:
         path never matches the handle), the expected identity — when
         one is demanded — must be the opened file's, the bytes are
         streamed once through SHA-256, the handle's identity, size,
-        mtime, and ctime must be stable across the read, and the path
+        link count, mtime, and ctime must be stable across the read —
+        the link count compared directly, never inferred from ctime,
+        whose platform meaning need not reflect a link-count change,
+        while a stable pre-existing count stays valid — and the path
         must still name the same file afterwards. Anything less proves
         nothing: both return values are ``None``, never a partial
         verdict.
+
+        ``expected_size`` is the optional trusted byte bound — supplied
+        only from the strictly decoded commit's ``target_bytes`` by the
+        committed replay verification. When present, a handle whose
+        initial size is not exactly that count is rejected before a
+        single byte is hashed, every read request is clamped to the
+        unread remainder of the count so the cumulative stream never
+        exceeds it, and exactly that many bytes must arrive — an early
+        end-of-file or an overlong return proves nothing. ``None`` —
+        every other caller — keeps the existing read-to-end-of-file
+        semantics unchanged. The value is trusted caller input, never
+        a policy ceiling invented here.
 
         With ``dir_fd`` the ``path`` is a basename and the open and
         both lstat cross-checks resolve it relative to that pinned
@@ -1678,18 +1696,41 @@ class AgentPublicationRepository:
                 != expected_identity
             ):
                 return None, None
+            if expected_size is not None and opened.st_size != expected_size:
+                # The trusted byte bound is initial-handle metadata: a
+                # file already larger or smaller than it is rejected
+                # before any byte is hashed.
+                return None, None
             digest = hashlib.sha256()
-            while True:
-                chunk = os.read(handle, _READ_CHUNK)
+            remaining: int | None = expected_size
+            while remaining is None or remaining > 0:
+                chunk = os.read(
+                    handle,
+                    _READ_CHUNK if remaining is None else min(_READ_CHUNK, remaining),
+                )
                 if not chunk:
                     break
                 digest.update(chunk)
+                if remaining is not None:
+                    remaining -= len(chunk)
+            if remaining is not None and remaining != 0:
+                # Exactly the trusted byte count is the only passing
+                # length: an early end-of-file — a shrink or a short
+                # read — proves nothing.
+                return None, None
             after = os.fstat(handle)
             if (
                 (after.st_dev, after.st_ino) != (opened.st_dev, opened.st_ino)
                 or after.st_size != opened.st_size
                 or after.st_mtime_ns != opened.st_mtime_ns
                 or after.st_ctime_ns != opened.st_ctime_ns
+                # The link count is compared directly, never inferred
+                # from ctime — whose platform meaning need not reflect a
+                # link-count change — so a count mutated by a mid-read
+                # hard link fails closed everywhere, while a stable
+                # pre-existing count (the published target beside its
+                # owned snapshot link) remains valid.
+                or after.st_nlink != opened.st_nlink
             ):
                 return None, None
             rechecked = os.lstat(path, dir_fd=dir_fd)
@@ -2185,7 +2226,14 @@ class AgentPublicationRepository:
         compared to the commit row's exact filesystem identity; a
         missing, changed, swapped, symlinked, or non-regular target
         after COMMITTED is durable corruption — never permission to
-        restore it from source or temporary bytes.
+        restore it from source or temporary bytes. This is the sole
+        bounded shared-reader caller: the trusted byte count is the
+        decoded commit's own ``target_bytes``, so replay rejects a
+        size-mismatched target before hashing, its stream never asks
+        the reader for more bytes than were committed, and a growth,
+        shrink, hard-link-count change, or metadata change during the
+        stream still fails the reader's exact-length and stability
+        proofs.
         """
 
         target = self._absolute(intent.target_path)
@@ -2198,12 +2246,14 @@ class AgentPublicationRepository:
                 digest, opened = self._open_hash_regular_file(
                     os.path.basename(target),
                     expected_identity=(commit.target_device, commit.target_inode),
+                    expected_size=commit.target_bytes,
                     dir_fd=parent_fd,
                 )
             else:
                 digest, opened = self._open_hash_regular_file(
                     target,
                     expected_identity=(commit.target_device, commit.target_inode),
+                    expected_size=commit.target_bytes,
                 )
                 self._require_parent_identity(
                     parent, parent_identity, self._replay_parent_failure

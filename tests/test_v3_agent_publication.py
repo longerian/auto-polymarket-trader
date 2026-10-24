@@ -3680,6 +3680,517 @@ def test_handle_based_hashing_rejects_swap_identity_and_instability(tmp_path):
 
 
 # ---------------------------------------------------------------------- --
+# V3-04V3f1b1: the committed replay cumulative read bound. The shared
+# reader's optional trusted expected-size argument is rejection-only:
+# it is supplied solely from the decoded commit's ``target_bytes`` on
+# the committed replay path, and every other shared-reader caller —
+# source, temporary, pre-commit, and cleanup hashing — keeps its
+# existing read-to-end-of-file semantics and strict failure mapping.
+# ---------------------------------------------------------------------- --
+
+
+def test_committed_replay_rejects_a_size_mismatch_before_any_read(
+    tmp_path, monkeypatch
+):
+    # A committed target already larger or smaller than the committed
+    # byte count is rejected on the initial handle metadata — the read
+    # function is never called for either case.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="size-precheck.db")
+    with CandidateStore.open(path) as store:
+        record = store.publication_repository(root).publish(
+            _request(receipt.receipt_id)
+        )
+    target = root / "published" / "run-42" / "out-2.json"
+    original_read = publication_module.os.read
+    reads: list[int] = []
+
+    def recording_read(fd, size):
+        reads.append(size)
+        return original_read(fd, size)
+
+    monkeypatch.setattr(publication_module.os, "read", recording_read)
+    # Larger than committed.
+    target.write_bytes(OUT_2_BYTES + b"-appended")
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        for label, contents in (
+            ("oversize", OUT_2_BYTES + b"-appended"),
+            ("undersize", OUT_2_BYTES[:-2]),
+        ):
+            target.write_bytes(contents)
+            with pytest.raises(AgentPublicationCorruption) as excinfo:
+                repo.recover(record.publication_id)
+            assert excinfo.value.reason is AgentPublicationReason.TARGET, label
+            assert excinfo.value.stage is AgentPublicationStage.REPLAY, label
+            assert reads == [], label
+        # The durable record is untouched by either rejection.
+        assert repo.get(record.publication_id) == record
+    assert target.read_bytes() == OUT_2_BYTES[:-2]
+
+
+def test_committed_replay_never_reads_beyond_the_committed_bytes(tmp_path, monkeypatch):
+    # Deterministic concurrent growth: every read call appends one more
+    # byte to the committed target, so the file keeps growing for as
+    # long as replay keeps reading. The bounded stream must still
+    # request and consume exactly the committed byte count — never one
+    # byte more — and the growth itself must fail the existing
+    # post-read stability proof as durable corruption.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="bound-growth.db")
+    with CandidateStore.open(path) as store:
+        record = store.publication_repository(root).publish(
+            _request(receipt.receipt_id)
+        )
+    target = root / "published" / "run-42" / "out-2.json"
+    committed_bytes = record.commit.target_bytes
+    chunk = 5
+    monkeypatch.setattr(publication_module, "_READ_CHUNK", chunk)
+    original_read = publication_module.os.read
+    requested: list[int] = []
+    returned: list[int] = []
+
+    def growing_read(fd, size):
+        requested.append(size)
+        data = original_read(fd, size)
+        returned.append(len(data))
+        os.write(growth, b"g")
+        return data
+
+    growth = os.open(
+        str(target), os.O_WRONLY | os.O_APPEND | getattr(os, "O_BINARY", 0)
+    )
+    try:
+        monkeypatch.setattr(publication_module.os, "read", growing_read)
+        with CandidateStore.open(path) as store:
+            repo = store.publication_repository(root)
+            with pytest.raises(AgentPublicationCorruption) as excinfo:
+                repo.recover(record.publication_id)
+            assert excinfo.value.reason is AgentPublicationReason.TARGET
+            assert excinfo.value.stage is AgentPublicationStage.REPLAY
+    finally:
+        os.close(growth)
+    # The request schedule is exactly the clamped remainder: full chunks
+    # to the boundary, then the final partial chunk, and nothing beyond
+    # the committed count.
+    schedule = []
+    remaining = committed_bytes
+    while remaining:
+        take = min(chunk, remaining)
+        schedule.append(take)
+        remaining -= take
+    assert requested == schedule
+    assert sum(requested) == committed_bytes
+    assert sum(returned) == committed_bytes
+    # The attack was real — the target grew once per read — and its
+    # committed prefix is still exactly where it was.
+    assert target.stat().st_size == committed_bytes + len(requested)
+    assert target.read_bytes()[:committed_bytes] == OUT_2_BYTES
+
+
+def test_committed_replay_shrink_during_the_read_fails_closed(tmp_path, monkeypatch):
+    # A shrink mid-read ends the stream short of the committed count:
+    # exactly that count is the only passing length, and the failure is
+    # the same fixed durable-corruption surface.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="bound-shrink.db")
+    with CandidateStore.open(path) as store:
+        record = store.publication_repository(root).publish(
+            _request(receipt.receipt_id)
+        )
+    target = root / "published" / "run-42" / "out-2.json"
+    committed_bytes = record.commit.target_bytes
+    monkeypatch.setattr(publication_module, "_READ_CHUNK", 5)
+    original_read = publication_module.os.read
+    returned: list[int] = []
+    fired: list[str] = []
+
+    def shrinking_read(fd, size):
+        data = original_read(fd, size)
+        returned.append(len(data))
+        if data and not fired:
+            fired.append("shrank")
+            target.write_bytes(OUT_2_BYTES[:2])
+        return data
+
+    monkeypatch.setattr(publication_module.os, "read", shrinking_read)
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        with pytest.raises(AgentPublicationCorruption) as excinfo:
+            repo.recover(record.publication_id)
+        assert excinfo.value.reason is AgentPublicationReason.TARGET
+        assert excinfo.value.stage is AgentPublicationStage.REPLAY
+    assert fired == ["shrank"]
+    assert sum(returned) < committed_bytes
+    assert target.read_bytes() == OUT_2_BYTES[:2]
+
+
+def test_committed_replay_link_count_change_during_the_read_fails_closed(
+    tmp_path, monkeypatch
+):
+    # A hard link created to the target during the bounded stream is a
+    # real link-count mutation of the opened inode, and ctime alone
+    # cannot prove it: its meaning is platform-dependent — Windows has
+    # reported the creation time, which a link-count change never
+    # moves — so the stability proof compares the link count itself.
+    # The mutation is driven for real — a second link is created to the
+    # opened target mid-read — and the post-read fstat reports the
+    # opened file's own metadata carrying the really observed
+    # post-mutation link count: exactly what a platform whose ctime
+    # stays untouched presents, indistinguishable from the opened stat
+    # in every other compared field. Only the explicit link-count
+    # comparison can reject it.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="bound-nlink.db")
+    with CandidateStore.open(path) as store:
+        record = store.publication_repository(root).publish(
+            _request(receipt.receipt_id)
+        )
+    target = root / "published" / "run-42" / "out-2.json"
+    extra = root / "published" / "run-42" / "out-2-extra.json"
+    monkeypatch.setattr(publication_module, "_READ_CHUNK", 5)
+    original_read = publication_module.os.read
+    original_fstat = publication_module.os.fstat
+    fired: list[str] = []
+    streamed: set[int] = set()
+    opened: dict[int, os.stat_result] = {}
+
+    def linking_read(fd, size):
+        data = original_read(fd, size)
+        if data:
+            streamed.add(fd)
+            if not fired:
+                fired.append("linked")
+                os.link(str(target), str(extra))
+        return data
+
+    def substituting_fstat(fd, *args, **kwargs):
+        info = original_fstat(fd, *args, **kwargs)
+        if fd not in streamed:
+            # The helper's opened stat, captured per handle before any
+            # byte of the stream.
+            opened[fd] = info
+            return info
+        # The post-read stability recheck of the streamed target: the
+        # opened stat's own metadata with the really observed
+        # post-mutation link count — identical in every compared field
+        # except st_nlink.
+        base = opened[fd]
+        observed = os.stat(str(extra)).st_nlink
+        return os.stat_result(
+            (
+                base.st_mode,
+                base.st_ino,
+                base.st_dev,
+                observed,
+                base.st_uid,
+                base.st_gid,
+                base.st_size,
+                base.st_atime,
+                base.st_mtime,
+                base.st_ctime,
+            ),
+            {
+                "st_atime_ns": base.st_atime_ns,
+                "st_mtime_ns": base.st_mtime_ns,
+                "st_ctime_ns": base.st_ctime_ns,
+            },
+        )
+
+    monkeypatch.setattr(publication_module.os, "read", linking_read)
+    monkeypatch.setattr(publication_module.os, "fstat", substituting_fstat)
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        with pytest.raises(AgentPublicationCorruption) as excinfo:
+            repo.recover(record.publication_id)
+        assert excinfo.value.reason is AgentPublicationReason.TARGET
+        assert excinfo.value.stage is AgentPublicationStage.REPLAY
+        assert repo.get(record.publication_id) == record
+    assert fired == ["linked"]
+    # The mutation was real and nothing was repaired or deleted: the
+    # target still carries its injected second link and its exact
+    # committed bytes.
+    assert target.stat().st_nlink == 2
+    assert target.read_bytes() == OUT_2_BYTES
+    assert extra.read_bytes() == OUT_2_BYTES
+
+
+def test_committed_replay_metadata_drift_during_the_read_fails_closed(
+    tmp_path, monkeypatch
+):
+    # The bound adds nothing to and removes nothing from the stability
+    # proof: an mtime touch mid-read still proves nothing even though
+    # the byte count itself is exactly right.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="bound-mtime.db")
+    with CandidateStore.open(path) as store:
+        record = store.publication_repository(root).publish(
+            _request(receipt.receipt_id)
+        )
+    target = root / "published" / "run-42" / "out-2.json"
+    original_read = publication_module.os.read
+    fired: list[str] = []
+
+    def touching_read(fd, size):
+        data = original_read(fd, size)
+        if data and not fired:
+            fired.append("touched")
+            os.utime(str(target), None)
+        return data
+
+    monkeypatch.setattr(publication_module.os, "read", touching_read)
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        with pytest.raises(AgentPublicationCorruption) as excinfo:
+            repo.recover(record.publication_id)
+        assert excinfo.value.reason is AgentPublicationReason.TARGET
+        assert excinfo.value.stage is AgentPublicationStage.REPLAY
+    assert fired == ["touched"]
+    assert target.read_bytes() == OUT_2_BYTES
+
+
+def test_committed_replay_injected_read_error_fails_closed_without_leaks(
+    tmp_path, monkeypatch
+):
+    # An I/O error inside the bounded stream is the same rejection the
+    # unbounded callers map today: the closed corruption surface, with
+    # no exception cause, payload, or private value traveling out.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="bound-readerr.db")
+    with CandidateStore.open(path) as store:
+        record = store.publication_repository(root).publish(
+            _request(receipt.receipt_id)
+        )
+
+    def failing_read(fd, size):
+        raise OSError(f"injected {SECRET}")
+
+    monkeypatch.setattr(publication_module.os, "read", failing_read)
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        with pytest.raises(AgentPublicationCorruption) as excinfo:
+            repo.recover(record.publication_id)
+        assert excinfo.value.reason is AgentPublicationReason.TARGET
+        assert excinfo.value.stage is AgentPublicationStage.REPLAY
+        assert SECRET not in str(excinfo.value)
+        assert SECRET not in repr(excinfo.value)
+        assert excinfo.value.__cause__ is None
+
+
+def test_committed_replay_path_recheck_refuses_a_replaced_entry(tmp_path, monkeypatch):
+    # The post-read path recheck is retained under the bound: the path
+    # must still name the opened file after the stream. Windows cannot
+    # replace or unlink a target a read handle holds open, so the
+    # replacement is driven the way this suite drives unreachable
+    # Windows races — the recheck's lstat is substituted with a real
+    # different-inode file's stat, exactly what a completed
+    # rename-over replacement leaves behind. The target reaches that
+    # lstat by its absolute path where directory descriptors are
+    # unsupported and by its basename relative to the pinned parent
+    # descriptor where they are, so the substitution recognizes both
+    # name forms.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="bound-recheck.db")
+    with CandidateStore.open(path) as store:
+        record = store.publication_repository(root).publish(
+            _request(receipt.receipt_id)
+        )
+    target = root / "published" / "run-42" / "out-2.json"
+    twin = root / "published" / "run-42" / "out-2-twin.json"
+    twin.write_bytes(OUT_2_BYTES)
+    original_lstat = os.lstat
+    target_lstats = 0
+
+    def substituting_lstat(target_path, *args, **kwargs):
+        nonlocal target_lstats
+        info = original_lstat(target_path, *args, **kwargs)
+        # The absolute-path form or the pinned-parent basename form.
+        named_target = str(target_path) == str(target) or (
+            kwargs.get("dir_fd") is not None
+            and str(target_path) == os.path.basename(str(target))
+        )
+        if named_target:
+            target_lstats += 1
+            if target_lstats == 2:
+                # The post-read recheck: a real regular file that is
+                # provably not the opened one.
+                return original_lstat(twin)
+        return info
+
+    monkeypatch.setattr(publication_module.os, "lstat", substituting_lstat)
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        with pytest.raises(AgentPublicationCorruption) as excinfo:
+            repo.recover(record.publication_id)
+        assert excinfo.value.reason is AgentPublicationReason.TARGET
+        assert excinfo.value.stage is AgentPublicationStage.REPLAY
+    assert target_lstats == 2
+    # Nothing was repaired or deleted: the target and the decoy twin are
+    # exactly as they were.
+    assert target.read_bytes() == OUT_2_BYTES
+    assert twin.read_bytes() == OUT_2_BYTES
+
+
+def test_open_hash_regular_file_honors_the_trusted_expected_size(tmp_path, monkeypatch):
+    # Helper-level semantics of the optional bound: without it the read
+    # is unchanged (stream to end-of-file, including the end-of-file
+    # probe); with it the schedule is clamped to the remainder and stops
+    # exactly at the trusted count — never requesting the probe.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="helper-bound.db")
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        leaf = root / "staging" / "run-42" / "probe.json"
+        payload = b"0123456789ab"
+        leaf.write_bytes(payload)
+        chunk = 5
+        monkeypatch.setattr(publication_module, "_READ_CHUNK", chunk)
+        original_read = publication_module.os.read
+        requested: list[int] = []
+
+        def recording_read(fd, size):
+            requested.append(size)
+            return original_read(fd, size)
+
+        monkeypatch.setattr(publication_module.os, "read", recording_read)
+
+        # Unbounded (every non-replay caller): the existing semantics,
+        # reading to and through end-of-file — every request is the full
+        # chunk, the short final data read included.
+        digest, opened = repo._open_hash_regular_file(str(leaf))
+        assert digest == _digest(payload)
+        assert opened.st_size == len(payload)
+        assert requested == [chunk, chunk, chunk, chunk]
+
+        # The exact trusted size: the same digest from exactly that many
+        # bytes, with the clamped schedule and no end-of-file probe.
+        requested.clear()
+        digest, opened = repo._open_hash_regular_file(
+            str(leaf), expected_size=len(payload)
+        )
+        assert digest == _digest(payload)
+        assert opened.st_size == len(payload)
+        assert requested == [chunk, chunk, 2]
+
+        # A trusted size larger than the file: an initially smaller file
+        # is the same pre-read size-mismatch rejection — no byte of it
+        # is ever read.
+        requested.clear()
+        assert repo._open_hash_regular_file(
+            str(leaf), expected_size=len(payload) + 1
+        ) == (None, None)
+        assert requested == []
+
+        # A trusted size smaller than the file: rejected on the initial
+        # handle metadata, before a single byte is read.
+        requested.clear()
+        assert repo._open_hash_regular_file(
+            str(leaf), expected_size=len(payload) - 1
+        ) == (None, None)
+        assert requested == []
+
+        # The zero-byte edge: exactly zero requests, the empty digest —
+        # and a non-empty file under a zero bound is a pre-read
+        # rejection.
+        empty = root / "staging" / "run-42" / "empty.json"
+        empty.write_bytes(b"")
+        requested.clear()
+        digest, opened = repo._open_hash_regular_file(str(empty), expected_size=0)
+        assert digest == _digest(b"")
+        assert opened.st_size == 0
+        assert requested == []
+        assert repo._open_hash_regular_file(str(leaf), expected_size=0) == (
+            None,
+            None,
+        )
+
+
+def test_expected_size_bound_is_supplied_only_by_committed_replay(tmp_path):
+    # The full-caller inventory proof: across a crashed-attempt
+    # recovery (snapshot reuse hash, ownership stat, pre-commit target
+    # verification) and then exact committed replay plus cleanup, the
+    # shared reader receives the trusted expected size exactly once —
+    # from the committed replay verification, with the decoded commit's
+    # exact byte count and filesystem identity — and every other call
+    # stays unbounded.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="bound-inventory.db")
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        original = repo._open_hash_regular_file
+        calls: list[tuple[int | None, tuple[int, int] | None]] = []
+
+        def recording(target_path, **kwargs):
+            calls.append((kwargs.get("expected_size"), kwargs.get("expected_identity")))
+            return original(target_path, **kwargs)
+
+        repo._open_hash_regular_file = recording
+        # Window: the attempt died after the no-replace link, so the
+        # marker, the exact snapshot, and the visible target all exist.
+        repo._insert_commit = lambda commit: (_ for _ in ()).throw(_Injected())
+        with pytest.raises(_Injected):
+            repo.publish(_request(receipt.receipt_id))
+        del repo._insert_commit
+        intent = decode_publication_intent(
+            store.conn.execute("SELECT * FROM agent_publication_intents").fetchone()
+        )
+        record = repo.recover(intent.publication_id)
+        assert record.state is AgentPublicationState.COMMITTED
+        assert repo.recover(record.publication_id) == record
+        assert calls
+        bounded = [call for call in calls if call[0] is not None]
+        assert bounded == [
+            (
+                record.commit.target_bytes,
+                (record.commit.target_device, record.commit.target_inode),
+            )
+        ]
+        # Every other shared-reader call of the whole scenario — the
+        # snapshot reuse hash, the pre-commit verification, and both
+        # cleanup hashes — ran unbounded.
+        assert len(calls) >= 4
+        assert sum(1 for call in calls if call[0] is not None) == 1
+
+
+def test_committed_replay_passes_with_a_leftover_owned_snapshot_link(tmp_path):
+    # Publication publishes by hard link, and a failure-contained
+    # cleanup may legitimately leave the owned snapshot beside the
+    # committed target — the target then carries exactly two links.
+    # Replay must still pass: no blanket link-count rule exists, and
+    # the bound rejects nothing about this valid state.
+    root = _root(tmp_path)
+    path, receipt, scene = _committed_store(tmp_path, name="leftover-link.db")
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        repo._cleanup_owned_temporary = lambda intent, commit: None
+        record = repo.publish(_request(receipt.receipt_id))
+    target = root / "published" / "run-42" / "out-2.json"
+    snapshot_name = Path(record.intent.snapshot_path).name
+    marker_name = Path(record.intent.marker_path).name
+    snapshot = root / ".publication-tmp" / snapshot_name
+    marker = root / ".publication-tmp" / marker_name
+    assert snapshot.read_bytes() == OUT_2_BYTES
+    assert marker.exists()
+    assert target.stat().st_nlink == 2
+    with CandidateStore.open(path) as store:
+        repo = store.publication_repository(root)
+        repo._cleanup_owned_temporary = lambda intent, commit: None
+        # Exact replay over the two-linked target proves and returns
+        # the original record without touching anything.
+        assert repo.recover(record.publication_id) == record
+        assert target.stat().st_nlink == 2
+        # With cleanup enabled again, the next replay removes only the
+        # provably owned pair.
+        del repo._cleanup_owned_temporary
+        assert repo.recover(record.publication_id) == record
+    assert target.read_bytes() == OUT_2_BYTES
+    assert target.stat().st_nlink == 1
+    assert not snapshot.exists()
+    assert not marker.exists()
+    assert _tmp_names(root) == []
+
+
+# ---------------------------------------------------------------------- --
 # Matrix 8: failure injection — every crash window.
 # ---------------------------------------------------------------------- --
 
