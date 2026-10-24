@@ -5,9 +5,11 @@ One isolated small read-only application composition over the frozen
 contract ``docs/architecture/2026-10-23-v3-04v3e1a-occurrence-scoped-
 prepare-spawn-audit-plan.md``, its V3-04V3e1b extension
 ``docs/architecture/2026-10-23-v3-04v3e1b-terminal-inventory-
-fingerprint-audit-plan.md``, and its V3-04V3e1e1 extension
+fingerprint-audit-plan.md``, its V3-04V3e1e1 extension
 ``docs/architecture/2026-10-24-v3-04v3e1e1-child-input-publication-
-audit-adr.md``: a caller holding one explicit
+audit-adr.md``, and its V3-04V3e1e2 extension
+``docs/architecture/2026-10-24-v3-04v3e1e2-full-batch-child-input-
+publication-audit-adr.md``: a caller holding one explicit
 occurrence id may request one bounded read-only audit of that
 occurrence's durable daily-review PREPARE and SPAWN evidence. The
 composition wires exactly one port call — the narrow read-only
@@ -146,14 +148,79 @@ work-items tuple is the one ``ZERO_EXPECTED_TASKS`` observation — a
 bounded-plan fact, never a success; a present manifest row the frozen
 contract could not have produced is corruption, not a zero count.
 
+The V3-04V3e1e2 extension adds one separate, clearly named full-batch
+opt-in entry point over exactly that same proven selected-unit
+capability — ``audit_sidecar_prepare_spawn_evidence_full_batch(port,
+occurrence_id, publication_root)`` — that neither reinterprets nor
+extends the e1e1 root-only selected-unit request contract and adds no
+selector mode to it: the new entry point takes the existing
+occurrence selector plus exactly one explicit isolated child-input
+content-root path and nothing else — never unit bytes, refs, digests,
+source payloads, publication ids, binding records, verifier
+callbacks, c4c2 completion objects, or stored enum authority — and a
+root of any other shape than the frozen explicit spelling is the one
+typed fixed-text request rejection raised before any port read. The
+complete e1d audit of exactly one SQLite read scene runs first and
+unchanged; only the one view whose whole binding batch and every
+child current chain have passed — the one classification
+``CHILD_CURRENT_CHAINS_STRUCTURALLY_VALID_DOWNSTREAM_UNPROVEN``
+would have been returned — reaches the full-batch publication proof,
+and the complete ordered unit set is derived exclusively from that
+same one independently verified read scene through the very
+derivation the e1e1 selected-unit proof already consumes — never
+from a persisted copied binding value, a caller-supplied publication
+value, a c4c2 completion, or a ``COMMITTED`` enum. For N > 0 the
+existing strict
+``trader.persistence.sidecar_child_input_publication_read``
+read-only private verifier is then called exactly once per derived
+unit in deterministic ascending ordinal order beneath the explicit
+root, with the caller's root revalidated through its own frozen
+d4b2b1 private-root verification first — a platform lacking the
+required no-follow descriptor/durability operations, Windows above
+all, fails closed with the frozen root-store rejection before any
+filesystem access — and the one additive full-batch classification
+is returned only after every one of those N calls has passed. Any
+unit failure is one fixed value-free rejection with no result, no
+successful prefix, no partial count, and no per-unit detail; a
+verified absent/empty binding batch keeps the precise
+missing-registration-evidence observation, never probes the root,
+and is never a vacuous full-batch pass; and a present divergent
+binding fails before any filesystem access. The ordered observation
+must not silently switch private-root identities between units: one
+validated d4b2b1 root-record identity is pinned through the
+unchanged root verification seam before the first unit and
+re-observed around every per-unit verifier call — before and after
+each one — and an explicit path swapped to another otherwise-valid
+private root mid-batch is one fixed value-free root rejection with
+no result and no prefix; the continuity requirement does not make
+the sequence atomic, and filesystem state can still change between
+observations and after the final read. The observation scope is
+deliberately cross-storage, sequential, and non-atomic: the one
+SQLite scene acquisition and the N later filesystem verifications
+are separate observations across distinct storage systems — never
+one atomic batch and never one simultaneous DB/filesystem state —
+so the one positive classification states only that all DB facts
+were derived from the same completed, validated e1d scene and that
+each derived publication independently passed the unchanged
+verifier during its own later read beneath the one anchored root
+identity; it never proves post-read
+currentness, durable cross-storage truth, scheduling, claim/lease
+authority, Agent/Gateway/provider invocation, execution, success,
+GREEN, or approval, and it carries only the already bounded e1d
+observations plus the already bounded unit count — never a root
+path, publication id, digest, ref, payload, or record, and no
+selected-unit ordinal.
+
 The one immutable redacted observation carries the closed
 classification plus manifest-derived expected task count/identities
 only when the manifest is strictly present and valid, and otherwise
 only bounded observations of the same read view: the checkpoint head
 sequence, the observed spawn-unit count, the parent status, attempt,
-and lease observations, and — only for the e1e1 selected-unit
-classification — the already bounded e1d per-child observations plus
-the selected unit ordinal alone: never the root path, a publication
+and lease observations, and — for the e1d child current-chain
+classification and its e1e1 selected-unit and e1e2 full-batch
+refinements — the already bounded e1d per-child observations, with
+the e1e1 refinement carrying exactly the one additive selected unit
+ordinal alone: never the root path, a publication
 id, digest, ref, payload, or record. A historical or terminal parent is
 reported through those observations and is never rewritten or
 interpreted as successful SPAWN. The result is read-only evidence of
@@ -205,7 +272,22 @@ e1d proof has passed, and the frozen publication verifier's own typed
 root/platform/publication rejection categories survive the audit
 boundary as fresh fixed value-free errors of the same classes whose
 distinct messages exist only as the verifier's own closed fixed
-texts — never a cause, a context, or an echoed value.
+texts — never a cause, a context, or an echoed value. The e1e2
+full-batch root follows that discipline unchanged: any root shape
+other than the one frozen explicit spelling is the one typed
+fixed-text request rejection before any port read, any per-unit
+verifier failure — including one after earlier units already passed
+— is that same fixed value-free rejection of the verifier's own
+closed category with no result, prefix, partial count, or per-unit
+detail, a validated root identity that changes between the ordered
+per-unit checks is one fixed value-free root rejection, and the
+full-batch entry alone converts neither a hostile port exception
+nor an unexpected OS failure into an observation: each raises one
+fixed typed value-free error of its stage's own category — the
+audit read's unavailability class for a hostile port failure, the
+publication-read rejection with its frozen conflict text for an
+unexpected verification failure — with no cause, context, or
+echoed value.
 
 The read repository is strict, but the port itself is not the
 repository, so before any classification leaves this composition the
@@ -275,8 +357,8 @@ exists here, and — the e1e1 extension — the frozen d4b2b2b private
 read-only publication verifier handoff and the staging seam's
 deterministic publication-identity derivation, imported unchanged —
 the same frozen handoffs the claim family imports — but **lazily, on
-the first actual selected-unit proof and never at module import
-time**, because this composition is loaded by the application package
+the first actual selected-unit or e1e2 full-batch proof and never at
+module import time**, because this composition is loaded by the application package
 aggregator and the frozen d4b2b2a/d4b2b2b no-package-load clauses
 forbid importing ``trader.application`` — Product Control included —
 from ever loading either filesystem seam, plus the d4b2b1 root-store
@@ -380,6 +462,7 @@ from trader.persistence.errors import (
     SidecarChildInputPublicationReadRejection,
     SidecarPrepareSpawnAuditReadCorruption,
     SidecarPrepareSpawnAuditReadRejection,
+    SidecarPrepareSpawnAuditReadUnavailable,
 )
 from trader.persistence.job_events import validate_transition_chain
 from trader.persistence.serialization import format_utc, parse_exact_utc
@@ -550,7 +633,29 @@ class SidecarPrepareSpawnAuditClassification(StrEnum):
     is ever claimed. It carries only the already bounded e1d
     per-child observations plus the selected unit ordinal — never a
     root path, publication id, digest, ref, payload, or record — and
-    no field of it is ever success, complete, or GREEN.
+    no field of it is ever success, complete, or GREEN. From
+    V3-04V3e1e2 the same all-chains-positive view is refined once
+    more, only through the separate explicit full-batch entry point
+    carrying one explicit isolated child-input content-root path and
+    no unit ordinal:
+    ``FULL_BATCH_DURABLE_PUBLICATION_CHAINS_VERIFIED_READ_ONLY_
+    CROSS_STORAGE_NON_ATOMIC`` states exactly that the complete e1d
+    facts and chains passed inside one completed SQLite read view and
+    that **every** unit of the full ordered set freshly derived from
+    that same scene — in deterministic ascending ordinal order, for
+    N > 0 — independently passed the unchanged frozen d4b2b2b read
+    verifier beneath the explicit root during the later filesystem
+    reads. The scope is deliberately **cross-storage, sequential,
+    and non-atomic**: the one SQLite scene acquisition and the N
+    later filesystem verifications are separate observations across
+    distinct storage systems, never one atomic batch and never one
+    simultaneous DB/FS state, so no post-read currentness,
+    schedulability, claim, lease, execution, child success, or GREEN
+    is ever claimed. It carries only the already bounded e1d
+    per-child observations — whose count is the already bounded unit
+    count — and no selected-unit ordinal, root path, publication id,
+    digest, ref, payload, or record, and no field of it is ever
+    success, complete, or GREEN.
     """
 
     MISSING_PLAN = auto()
@@ -568,6 +673,9 @@ class SidecarPrepareSpawnAuditClassification(StrEnum):
         auto()
     )
     SELECTED_UNIT_DURABLE_PUBLICATION_CHAIN_VERIFIED_READ_ONLY_CROSS_STORAGE_NON_ATOMIC = (  # noqa: E501
+        auto()
+    )
+    FULL_BATCH_DURABLE_PUBLICATION_CHAINS_VERIFIED_READ_ONLY_CROSS_STORAGE_NON_ATOMIC = (  # noqa: E501
         auto()
     )
     ZERO_EXPECTED_TASKS = auto()
@@ -617,6 +725,20 @@ _SELECTED_UNIT_PUBLICATION_CLASSIFICATION = (
     SidecarPrepareSpawnAuditClassification.SELECTED_UNIT_DURABLE_PUBLICATION_CHAIN_VERIFIED_READ_ONLY_CROSS_STORAGE_NON_ATOMIC  # noqa: E501
 )
 
+#: The e1e2 full-batch durable-publication-chains refinement of the
+#: all-chains-positive view: read-only, cross-storage, sequential, and
+#: non-atomic. Emitted only by the separate explicit full-batch entry
+#: point when the complete e1d proofs all passed inside the one SQLite
+#: read scene, the full ordered unit set was derived exclusively from
+#: that same one verified scene, and the unchanged frozen d4b2b2b
+#: verifier independently proved every unit's complete committed record
+#: chain beneath the explicit root in deterministic ascending ordinal
+#: order — the one fixed full-batch classification, returned only
+#: after all N > 0 calls have passed.
+_FULL_BATCH_PUBLICATION_CLASSIFICATION = (
+    SidecarPrepareSpawnAuditClassification.FULL_BATCH_DURABLE_PUBLICATION_CHAINS_VERIFIED_READ_ONLY_CROSS_STORAGE_NON_ATOMIC  # noqa: E501
+)
+
 #: The closed whitelist of the frozen d4b2b1 root-store's own fixed
 #: value-free rejection texts, for the re-raise discipline over the
 #: root/platform rejection category the publication verifier
@@ -650,6 +772,40 @@ _SELECTED_UNIT_RESOLUTION_TEXT = (
     "returned and the filesystem root is never probed"
 )
 
+_FULL_BATCH_ROOT_TEXT = (
+    "the opt-in full-batch child-input publication proof of the "
+    "occurrence-scoped prepare/spawn evidence audit requires exactly "
+    "one explicit child-input content-root path; any other selector "
+    "shape is refused"
+)
+
+#: The e1e2 root-identity continuity rejection: the explicit root's
+#: validated d4b2b1 record identity changed between the ordered
+#: per-unit verifications — a path swapped to another otherwise-valid
+#: private root mid-batch — so the one ordered observation refuses to
+#: continue across two private-root identities and returns no batch
+#: result. Fixed, value-free, and never carrying a path or identity.
+_FULL_BATCH_ROOT_SWAP_TEXT = (
+    "the explicit child-input content root of the full-batch "
+    "child-input publication proof changed its validated identity "
+    "between the ordered per-unit verifications; the one ordered "
+    "observation refuses to continue and no batch result is returned"
+)
+
+#: The e1e2 hostile-read rejection: an uncategorized exception the
+#: port raised where only the repository's ordinary typed categories
+#: — rejection, corruption, or unavailability — may appear. The e1d
+#: and e1e1 entries keep characterizing it as the READ_UNAVAILABLE
+#: observation; only the full-batch entry refuses to mint any
+#: observation from a hostile failure and raises this fixed typed
+#: value-free error instead.
+_FULL_BATCH_HOSTILE_READ_TEXT = (
+    "the full-batch child-input publication proof accepts only the "
+    "ordinary typed failure categories of the one prepare/spawn "
+    "audit scene read; an uncategorized hostile port failure raises "
+    "this fixed error and no observation is returned"
+)
+
 
 @dataclass(frozen=True, slots=True, repr=False)
 class SidecarPrepareSpawnAuditObservation:
@@ -660,17 +816,21 @@ class SidecarPrepareSpawnAuditObservation:
     only when the manifest is strictly present and valid — the
     bounded checkpoint-head, spawn-unit, and parent observations of
     the same read view, and — only for the e1d child current-chain
-    classification and its e1e1 selected-unit refinement — one
+    classification and its e1e1 selected-unit and e1e2 full-batch
+    refinements — one
     bounded per-child observation per verified binding ordinal,
     reusing the existing d3c3 plain observation value unchanged
     (current status, attempt count, lease pair, transition-event
     count, and the frozen event-head fingerprint of that one read
     view). The e1e1 selected-unit classification carries exactly one
     additive scalar — the selected unit ordinal alone — and nothing
-    else beyond those already bounded e1d observations: never the
+    else beyond those already bounded e1d observations, while the
+    e1e2 full-batch classification adds no scalar at all: it carries
+    exactly those already bounded e1d observations, whose count is
+    the already bounded unit count — never the
     root path, a publication id, digest, ref, payload, or record, and
     never a claim that the SQLite snapshot and the later filesystem
-    check shared one instant or that publication stayed current. The
+    checks shared one instant or that publication stayed current. The
     container is immutable with a fixed redacted repr. It is
     **UNTRUSTED read-view evidence only**: never a completion gate, a
     GREEN or success claim, an authorization to continue work, a
@@ -791,9 +951,11 @@ class SidecarPrepareSpawnAuditObservation:
         if self.classification in (
             _CHILD_CHAINS_VALID_CLASSIFICATION,
             _SELECTED_UNIT_PUBLICATION_CLASSIFICATION,
+            _FULL_BATCH_PUBLICATION_CLASSIFICATION,
         ):
             # The one e1d positive classification and its e1e1
-            # selected-unit refinement carry exactly one bounded
+            # selected-unit and e1e2 full-batch refinements carry
+            # exactly one bounded
             # per-child observation per verified binding ordinal —
             # the plain d3c3 observation value, in canonical ordinal
             # order, one per expected task — and nothing else may
@@ -931,71 +1093,9 @@ def audit_sidecar_prepare_spawn_evidence(
         ):
             raise SidecarPrepareSpawnAuditReadRejection(_SELECTOR_PAIR_TEXT) from None
         publication_request = (publication_root, selected_unit_ordinal)
-    reader = None
-    try:
-        candidate = getattr(port, "read_durable_prepare_spawn_audit_scene", None)
-        if callable(candidate):
-            reader = candidate
-    except Exception:
-        reader = None
-    if reader is None:
-        # Raised after the handler: no hostile property error survives
-        # as a hidden cause or context, and the typed fixed-text
-        # request rejection carries no value and performs no port I/O.
-        raise SidecarPrepareSpawnAuditReadRejection(
-            _PORT_ARGUMENT_TEXT
-        ) from None
-    # Exactly one repository read. The read's typed rejection,
-    # corruption, and unavailable **categories** survive, but the
-    # injected port — unlike the repository — can construct those
-    # classes over arbitrary value-bearing text, so no port-supplied
-    # exception object ever propagates and neither a cause nor a
-    # context can carry the port-supplied exception or its text.
-    outcome: object = None
-    try:
-        scene = reader(occurrence_id)
-    except SidecarPrepareSpawnAuditReadRejection:
-        outcome = _PORT_REJECTED
-    except SidecarPrepareSpawnAuditReadCorruption:
-        outcome = _PORT_CORRUPT
-    except Exception:
-        outcome = _PORT_UNAVAILABLE
-    if outcome is _PORT_REJECTED:
-        raise SidecarPrepareSpawnAuditReadRejection(
-            _PORT_REJECTED_TEXT
-        ) from None
-    if outcome is _PORT_CORRUPT:
-        return _fail_visible(
-            occurrence_id,
-            SidecarPrepareSpawnAuditClassification.CORRUPT_OR_UNSUPPORTED,
-        )
-    if outcome is _PORT_UNAVAILABLE:
-        return _fail_visible(
-            occurrence_id,
-            SidecarPrepareSpawnAuditClassification.READ_UNAVAILABLE,
-        )
-    if type(scene) is not SidecarPrepareSpawnAuditScene:
-        return _fail_visible(
-            occurrence_id,
-            SidecarPrepareSpawnAuditClassification.CORRUPT_OR_UNSUPPORTED,
-        )
-    # Every comparison over the returned scene then runs under one
-    # fence so no hostile property or comparison error can ever leak
-    # as a cause, context, or value-bearing failure. The fenced audit
-    # also hands back the freshly re-derived expected batch — but
-    # only for the one view whose complete binding batch and every
-    # child current chain have already passed, so the e1e1
-    # selected-unit publication step below can derive every verifier
-    # argument anew from that same one independently verified read
-    # scene and never from a persisted copied binding value.
-    try:
-        audit_result = _audit(scene)
-    except Exception:
-        return _fail_visible(
-            occurrence_id,
-            SidecarPrepareSpawnAuditClassification.CORRUPT_OR_UNSUPPORTED,
-        )
-    observation, verified_batch = audit_result
+    scene, observation, verified_batch = _read_one_audit_view(
+        port, occurrence_id
+    )
     if publication_request is None:
         return observation
     if verified_batch is None:
@@ -1017,6 +1117,246 @@ def audit_sidecar_prepare_spawn_evidence(
         verified_batch,
         publication_request,
     )
+
+
+def audit_sidecar_prepare_spawn_evidence_full_batch(
+    port: SidecarPrepareSpawnAuditPort,
+    occurrence_id: str,
+    publication_root: object,
+) -> SidecarPrepareSpawnAuditObservation:
+    """Audit every unit's durable child-input publication, read-only.
+
+    The V3-04V3e1e2 separate explicit full-batch opt-in entry point —
+    a distinct name, never a selector mode of the e1e1 root-only
+    selected-unit API above: it takes the existing occurrence
+    selector plus exactly one explicit child-input content-root path
+    — an exact non-empty ``str`` or one concrete ``pathlib`` flavor,
+    exactly the spellings the frozen d4b2b1 root seam itself accepts
+    — and nothing else, so a malformed argument or a root of any
+    other shape is the typed fixed-text request rejection raised
+    before any port interaction. The complete e1d audit of exactly
+    one repository read runs first and unchanged; only the one view
+    whose every e1d proof passed — the one classification
+    ``CHILD_CURRENT_CHAINS_STRUCTURALLY_VALID_DOWNSTREAM_UNPROVEN``
+    would have been returned — reaches the full-batch publication
+    proof, whose complete ordered unit set is derived exclusively
+    from that same one read scene. For N > 0 the unchanged frozen
+    d4b2b2b verifier is then called exactly once per derived unit in
+    deterministic ascending ordinal order beneath the caller's root,
+    and the one additive full-batch classification — read-only,
+    cross-storage, sequential, and non-atomic — is returned only
+    after every one of those N calls has passed: it states one
+    completed SQLite snapshot fact plus N later independent
+    filesystem facts, never one simultaneous DB/FS state, never one
+    atomic batch, never currentness, and never any schedulable,
+    claimable, executable, successful, or GREEN claim.
+
+    Every other e1d classification — the verified empty/absent
+    binding batch included — is returned unchanged and never probes
+    the root: an absent batch keeps the precise
+    missing-registration-evidence observation and is never a
+    vacuous full-batch pass. One validated d4b2b1 root identity is
+    pinned before the first unit and re-observed around every
+    per-unit verifier call, so a path swapped to another
+    otherwise-valid private root between units is one fixed
+    value-free root rejection with no result and no prefix — a
+    continuity requirement that does not make the sequence atomic.
+    Any per-unit verifier failure — including one after earlier
+    units already passed — is one fixed value-free rejection of the
+    verifier's own typed category with no result, no successful
+    prefix, no partial count, and no per-unit detail. This entry
+    point alone also refuses to mint an observation from a hostile
+    failure: an uncategorized port exception raises one fixed typed
+    value-free unavailability error, and an unexpected OS-level
+    failure during the ordered proof raises one fixed typed
+    value-free error of the publication-read category — never a
+    cause, a context, or an echoed value.
+    """
+    if type(occurrence_id) is not str or not occurrence_id.strip():
+        raise SidecarPrepareSpawnAuditReadRejection(
+            _MALFORMED_OCCURRENCE_TEXT
+        ) from None
+    # The full-batch root fence runs before any port interaction: the
+    # explicit opt-in is the root alone — never a unit ordinal, byte,
+    # digest, ref, publication id, binding record, completion object,
+    # or verifier override — and it carries exactly the frozen
+    # explicit spelling. The root spelling is validated for type only
+    # here; every path semantic — absolute, plain final component, the
+    # conservative production-data refusal, and the platform
+    # descriptor-durability gate that fails Windows closed — stays
+    # inside the frozen d4b2b1 root seam the verifier itself
+    # revalidates.
+    root_is_spelling = (
+        type(publication_root) is str and bool(publication_root.strip())
+    ) or type(publication_root) in _CONCRETE_PATH_TYPES
+    if not root_is_spelling:
+        raise SidecarPrepareSpawnAuditReadRejection(
+            _FULL_BATCH_ROOT_TEXT
+        ) from None
+    scene, observation, verified_batch = _read_one_audit_view(
+        port, occurrence_id, hostile_read_is_error=True
+    )
+    if verified_batch is None:
+        # Every classification but the e1d all-chains positive keeps
+        # its original e1d result unchanged: the full-batch
+        # publication proof runs only over the one view whose whole
+        # batch and every child chain have already passed, so a
+        # missing plan, a missing SPAWN boundary, a zero-task plan, a
+        # verified empty/absent binding batch, an unreadable view, or
+        # any corruption returns as-is and never probes the
+        # filesystem root — an absent or empty batch is never a
+        # vacuous full-batch pass and never a file conflict.
+        return observation
+    return _verify_full_batch_publications(
+        scene,
+        occurrence_id,
+        observation,
+        verified_batch,
+        publication_root,
+    )
+
+
+# -- the one shared read-and-audit prologue -----------------------------------
+
+
+def _read_one_audit_view(
+    port: SidecarPrepareSpawnAuditPort,
+    occurrence_id: str,
+    *,
+    hostile_read_is_error: bool = False,
+) -> tuple[
+    SidecarPrepareSpawnAuditScene | None,
+    SidecarPrepareSpawnAuditObservation,
+    tuple | None,
+]:
+    """Resolve the port, perform the one read, audit the one view.
+
+    The single shared prologue of both audit entry points — the e1a
+    port resolution, the exactly-one repository read with its typed
+    category mapping, the scene type fence, and the fenced audit —
+    extracted verbatim so the e1e2 full-batch entry point performs
+    the identical one-read e1d audit the e1e1 selected-unit entry
+    point performs, with no second reader, mapping, or audit.
+    Returns the audited scene (``None`` on every fail-visible path
+    where no scene was audited), the one observation, and the freshly
+    re-derived expected batch — present only beside the e1d
+    all-chains positive observation, the single derived-fact source
+    both publication proofs may ever consume.
+
+    The repository's ordinary typed categories — rejection, corruption,
+    and unavailability — keep their established mappings for both
+    entry points. Anything else escaping the port is hostile: the
+    e1d/e1e1 entries keep characterizing it as the ``READ_UNAVAILABLE``
+    fail-visible observation exactly as before, while the full-batch
+    entry — and only it, through ``hostile_read_is_error`` — refuses
+    to mint any observation from a hostile failure and raises one
+    fixed typed value-free error after the handler has finished.
+    """
+
+    reader = None
+    try:
+        candidate = getattr(port, "read_durable_prepare_spawn_audit_scene", None)
+        if callable(candidate):
+            reader = candidate
+    except Exception:
+        reader = None
+    if reader is None:
+        # Raised after the handler: no hostile property error survives
+        # as a hidden cause or context, and the typed fixed-text
+        # request rejection carries no value and performs no port I/O.
+        raise SidecarPrepareSpawnAuditReadRejection(
+            _PORT_ARGUMENT_TEXT
+        ) from None
+    # Exactly one repository read. The read's typed rejection,
+    # corruption, and unavailable **categories** survive, but the
+    # injected port — unlike the repository — can construct those
+    # classes over arbitrary value-bearing text, so no port-supplied
+    # exception object ever propagates and neither a cause nor a
+    # context can carry the port-supplied exception or its text.
+    outcome: object = None
+    hostile = False
+    try:
+        scene = reader(occurrence_id)
+    except SidecarPrepareSpawnAuditReadRejection:
+        outcome = _PORT_REJECTED
+    except SidecarPrepareSpawnAuditReadCorruption:
+        outcome = _PORT_CORRUPT
+    except SidecarPrepareSpawnAuditReadUnavailable:
+        # The repository's ordinary decoded unavailability category —
+        # every SQL/transaction uncertainty its transaction shell
+        # already classified — keeps the READ_UNAVAILABLE observation
+        # for both entry points.
+        outcome = _PORT_UNAVAILABLE
+    except Exception:
+        # Anything else escaping a port is hostile by construction:
+        # the real repository converts every non-typed failure to its
+        # typed unavailability before the boundary. Only the full-batch
+        # entry refuses to characterize a hostile failure as an
+        # observation; the flag keeps the e1d/e1e1 mapping unchanged.
+        if hostile_read_is_error:
+            hostile = True
+        else:
+            outcome = _PORT_UNAVAILABLE
+    if hostile:
+        # Raised after the handler: no hostile exception object or
+        # text survives as a cause, context, or value.
+        raise SidecarPrepareSpawnAuditReadUnavailable(
+            _FULL_BATCH_HOSTILE_READ_TEXT
+        ) from None
+    if outcome is _PORT_REJECTED:
+        raise SidecarPrepareSpawnAuditReadRejection(
+            _PORT_REJECTED_TEXT
+        ) from None
+    if outcome is _PORT_CORRUPT:
+        return (
+            None,
+            _fail_visible(
+                occurrence_id,
+                SidecarPrepareSpawnAuditClassification.CORRUPT_OR_UNSUPPORTED,
+            ),
+            None,
+        )
+    if outcome is _PORT_UNAVAILABLE:
+        return (
+            None,
+            _fail_visible(
+                occurrence_id,
+                SidecarPrepareSpawnAuditClassification.READ_UNAVAILABLE,
+            ),
+            None,
+        )
+    if type(scene) is not SidecarPrepareSpawnAuditScene:
+        return (
+            None,
+            _fail_visible(
+                occurrence_id,
+                SidecarPrepareSpawnAuditClassification.CORRUPT_OR_UNSUPPORTED,
+            ),
+            None,
+        )
+    # Every comparison over the returned scene then runs under one
+    # fence so no hostile property or comparison error can ever leak
+    # as a cause, context, or value-bearing failure. The fenced audit
+    # also hands back the freshly re-derived expected batch — but
+    # only for the one view whose complete binding batch and every
+    # child current chain have already passed, so the e1e1
+    # selected-unit and e1e2 full-batch publication steps can derive
+    # every verifier argument anew from that same one independently
+    # verified read scene and never from a persisted copied binding
+    # value.
+    try:
+        audit_result = _audit(scene)
+    except Exception:
+        return (
+            None,
+            _fail_visible(
+                occurrence_id,
+                SidecarPrepareSpawnAuditClassification.CORRUPT_OR_UNSUPPORTED,
+            ),
+            None,
+        )
+    observation, verified_batch = audit_result
+    return scene, observation, verified_batch
 
 
 # -- the e1e1 selected-unit publication proof ---------------------------------
@@ -1125,6 +1465,162 @@ def _verify_selected_unit_publication(
         expected_task_ids=observation.expected_task_ids,
         child_chains=observation.child_chains,
         selected_unit_ordinal=unit_ordinal,
+    )
+
+
+# -- the e1e2 full-batch publication proof ------------------------------------
+
+
+def _verify_full_batch_publications(
+    scene: SidecarPrepareSpawnAuditScene,
+    occurrence_id: str,
+    observation: SidecarPrepareSpawnAuditObservation,
+    verified_batch: tuple,
+    root: object,
+) -> SidecarPrepareSpawnAuditObservation:
+    """Prove every derived unit's durable publication chain, read-only.
+
+    Runs only after the complete e1d audit of the one read scene has
+    passed — the caller hands over the freshly re-derived expected
+    batch of that same scene, never a persisted binding row, a caller
+    byte, a stored ``COMMITTED`` disposition, or a c4c2 completion
+    object. The full ordered unit set is taken from that batch in
+    deterministic ascending ordinal order; for N > 0 every
+    d4b2b2b verifier argument is derived anew per unit — the
+    canonical d3b child-input bytes, their digest and canonical
+    reference, the whole-batch source-payload digest, the unit
+    ordinal, and the deterministic d4b2b1 publication identity
+    recomputed through the unchanged identity helper — and the
+    existing strict read verifier is called exactly once per unit,
+    unchanged, with the caller's root: its own frozen d4b2b1
+    private-root revalidation runs first and fails every platform
+    lacking the required no-follow descriptor/durability operations —
+    Windows above all — closed before any filesystem access.
+
+    One validated root identity is pinned through the unchanged
+    d4b2b1 root verification seam before the first unit and re-observed
+    around every per-unit verifier call — before and after each one —
+    so the ordered observation must not silently switch private-root
+    identities between units: a path swapped to another
+    otherwise-valid private root mid-batch is the one fixed
+    value-free root-identity rejection with no result and no prefix.
+    The continuity requirement does not make the sequence atomic:
+    filesystem state can still change between observations and after
+    the final read, and the one additive full-batch classification —
+    returned only after all N calls have passed — stays read-only,
+    cross-storage, sequential, and non-atomic, never a claim of one
+    simultaneous DB/FS state, one atomic batch, currentness,
+    schedulability, claimability, execution, child success, or GREEN.
+    Any unit failure — including one after earlier units already
+    passed — is one fixed value-free rejection of the verifier's
+    typed category with no result, no successful prefix, no partial
+    count, and no per-unit detail, and any unexpected failure — a
+    hostile OS-level exception the frozen seams let escape — raises
+    one fixed typed value-free error of the publication-read category
+    instead of minting any observation. The returned observation
+    carries exactly the already bounded e1d observations — whose
+    count is the already bounded unit count — and no selected-unit
+    ordinal, root path, publication id, digest, ref, payload, or
+    record.
+    """
+
+    ordered = sorted(
+        verified_batch, key=lambda row: row["unit_ordinal"]
+    )
+    # The two frozen filesystem seams are imported here, on the first
+    # actual full-batch proof, never at module import time — exactly
+    # as the e1e1 selected-unit proof imports them: the frozen
+    # d4b2b2a/d4b2b2b no-package-load clauses forbid importing the
+    # application package (Product Control included) from ever
+    # loading the staging or publication modules, and this
+    # composition is a package-loaded module. The d4b2b1 root-store
+    # seam is imported lazily the same way so the identity checks
+    # resolve through the module object at call time, exactly as the
+    # verifier handoff does. The names are exactly the unchanged
+    # frozen handoffs; no copied protocol exists here.
+    import trader.persistence.sidecar_child_input_content_root_store as root_seam
+    import trader.persistence.sidecar_child_input_publication_read as read_seam
+    import trader.persistence.sidecar_child_input_staging_store as staging_seam
+
+    conflict_text = read_seam._VERIFICATION_CONFLICT_TEXT
+    publication_failure: BaseException | None = None
+    identity_changed = False
+    unexpected = False
+    try:
+        # The one anchored d4b2b1 root-record identity of this ordered
+        # observation: (store id, owner uid, device, inode).
+        anchored_identity = (
+            root_seam._verify_private_sidecar_child_input_content_root(root)
+        )
+        for row in ordered:
+            publication_id = staging_seam._derive_publication_id(
+                row["source_payload_sha256"],
+                row["unit_ordinal"],
+                row["child_input_payload_sha256"],
+            )
+            if (
+                root_seam._verify_private_sidecar_child_input_content_root(
+                    root
+                )
+                != anchored_identity
+            ):
+                identity_changed = True
+                break
+            read_seam._verify_private_sidecar_child_input_publication(
+                root,
+                row["child_input_payload"],
+                row["child_input_payload_sha256"],
+                publication_id,
+                row["source_payload_sha256"],
+                row["unit_ordinal"],
+                row["child_input_ref"],
+            )
+            if (
+                root_seam._verify_private_sidecar_child_input_content_root(
+                    root
+                )
+                != anchored_identity
+            ):
+                identity_changed = True
+                break
+    except SidecarChildInputPublicationReadRejection as typed:
+        publication_failure = _fresh_publication_read_failure(typed)
+    except SidecarChildInputContentRootStoreRejection as typed:
+        publication_failure = _fresh_root_store_failure(typed)
+    except Exception:
+        # No derivation over scene-derived values may fail for a view
+        # the e1d audit already proved, and no hostile OS-level
+        # failure the frozen seams let escape may become an
+        # observation or leak: the full-batch entry raises one fixed
+        # typed value-free error of the publication-read category —
+        # never a positive, a prefix, or a value.
+        unexpected = True
+    if unexpected:
+        raise SidecarChildInputPublicationReadRejection(
+            conflict_text
+        ) from None
+    if identity_changed:
+        # Raised only after the handler has finished: the explicit
+        # root's validated identity changed between the ordered
+        # per-unit verifications, so the one ordered observation
+        # refuses to continue across two private-root identities —
+        # a fixed value-free root rejection with no result and no
+        # prefix, and never a path or identity value.
+        raise SidecarChildInputContentRootStoreRejection(
+            _FULL_BATCH_ROOT_SWAP_TEXT
+        ) from None
+    if publication_failure is not None:
+        # Raised only after the handler has finished: the frozen
+        # verifier's typed category survives with one of its own
+        # closed fixed value-free texts and neither a cause nor a
+        # context can carry the caught exception, any earlier unit's
+        # success, or any value.
+        raise publication_failure from None
+    return _observe(
+        scene,
+        _FULL_BATCH_PUBLICATION_CLASSIFICATION,
+        expected_task_ids=observation.expected_task_ids,
+        child_chains=observation.child_chains,
     )
 
 

@@ -1,4 +1,4 @@
-"""V3-04V3e1b/e1c/e1d/e1e1 occurrence-scoped PREPARE/SPAWN audit tests.
+"""V3-04V3e1b/e1c/e1d/e1e1/e1e2 occurrence-scoped PREPARE/SPAWN audit tests.
 
 Exercises the frozen contracts of
 ``docs/architecture/2026-10-23-v3-04v3e1a-occurrence-scoped-prepare-
@@ -8,9 +8,11 @@ fingerprint-audit-plan.md``, its V3-04V3e1c extension
 ``docs/architecture/2026-10-23-v3-04v3e1c-child-registration-binding-
 batch-audit-adr.md``, its V3-04V3e1d extension
 ``docs/architecture/2026-10-24-v3-04v3e1d-child-current-chain-audit-
-adr.md``, and its V3-04V3e1e1 extension
+adr.md``, its V3-04V3e1e1 extension
 ``docs/architecture/2026-10-24-v3-04v3e1e1-child-input-publication-
-audit-adr.md`` over both surfaces — the read-only durable
+audit-adr.md``, and its V3-04V3e1e2 extension
+``docs/architecture/2026-10-24-v3-04v3e1e2-full-batch-child-input-
+publication-audit-adr.md`` over both surfaces — the read-only durable
 prepare/spawn audit scene repository seam
 (:mod:`trader.persistence.sidecar_prepare_spawn_audit_read`) and the
 read-only application audit composition
@@ -80,7 +82,40 @@ filesystem access, a failed verification mutates nothing and leaks
 no value, and the one positive classification states exactly one
 completed SQLite snapshot fact plus one later independent
 filesystem fact — read-only, cross-storage, non-atomic, never one
-simultaneous DB/FS state, currentness, schedulability, or GREEN; a
+simultaneous DB/FS state, currentness, schedulability, or GREEN; and
+— the e1e2 extension — the same all-chains-positive view may be
+refined once more only through the separate explicit full-batch
+entry point carrying one explicit root and no ordinal into
+``FULL_BATCH_DURABLE_PUBLICATION_CHAINS_VERIFIED_READ_ONLY_
+CROSS_STORAGE_NON_ATOMIC``: the full ordered unit set is derived
+exclusively from the same one verified read scene, every d4b2b2b
+verifier argument is independently rebuilt here through the public
+d4b1/d3b derivations and the frozen identity helper per unit, the
+verifier is invoked exactly once per unit in deterministic ascending
+ordinal order and the one fixed full-batch classification is
+returned only after all N > 0 calls pass, any unit failure —
+including one after earlier successes — yields one fixed value-free
+rejection with no result, prefix, partial count, or per-unit detail,
+a verified absent/empty batch keeps the missing/zero semantics
+without probing the root and is never a vacuous pass, a
+missing/partial/extra/cross-wired binding row or a failing child
+chain stops before the filesystem, platforms without the required
+descriptor durability reject with the frozen root-store category
+before any filesystem access, DB and filesystem changes after the
+one completed scene are separate sequential observations never
+claimed atomic, and the one positive classification carries only the
+already bounded e1d observations and unit count — never a root path,
+publication id, digest, ref, payload, or record; and — the e1e2
+review invariants — one validated d4b2b1 root identity is anchored
+through the unchanged root verification seam before the first unit
+and re-observed around every per-unit verifier call, so a real
+mid-batch swap of the explicit spelling to another otherwise-valid
+private root is one fixed value-free root rejection with no result
+or prefix, and the full-batch entry alone converts neither a
+hostile port exception nor an unexpected OS-level failure into an
+observation — each raises one fixed typed value-free error of its
+stage's own category with cause and context suppressed while the
+e1d/e1e1 entries keep their unchanged mappings; a
 strictly valid empty work-items plan is
 ``ZERO_EXPECTED_TASKS``, an observation and never a success;
 SQL/transaction uncertainty is ``READ_UNAVAILABLE``;
@@ -144,12 +179,14 @@ from pathlib import Path
 import pytest
 
 import trader.application.sidecar_prepare_spawn_audit as composition_module
+import trader.persistence.sidecar_child_input_content_root_store as root_store_module
 import trader.persistence.sidecar_child_input_publication_read as publication_seam
 import trader.persistence.sidecar_prepare_spawn_audit_read as read_module
 from trader.application import (
     SidecarPrepareSpawnAuditClassification,
     SidecarPrepareSpawnAuditObservation,
     audit_sidecar_prepare_spawn_evidence,
+    audit_sidecar_prepare_spawn_evidence_full_batch,
 )
 from trader.application.sidecar_child_binding_evidence import (
     SIDECAR_CHILD_BINDING_SCHEMA_VERSION,
@@ -313,6 +350,9 @@ CHILD_CHAINS = (
 SELECTED_UNIT_PUBLICATION = (
     SidecarPrepareSpawnAuditClassification.SELECTED_UNIT_DURABLE_PUBLICATION_CHAIN_VERIFIED_READ_ONLY_CROSS_STORAGE_NON_ATOMIC  # noqa: E501
 )
+FULL_BATCH_PUBLICATION = (
+    SidecarPrepareSpawnAuditClassification.FULL_BATCH_DURABLE_PUBLICATION_CHAINS_VERIFIED_READ_ONLY_CROSS_STORAGE_NON_ATOMIC  # noqa: E501
+)
 ZERO_TASKS = SidecarPrepareSpawnAuditClassification.ZERO_EXPECTED_TASKS
 READ_UNAVAILABLE = (
     SidecarPrepareSpawnAuditClassification.READ_UNAVAILABLE
@@ -328,6 +368,7 @@ _THE_CLASSIFICATION_VOCABULARY = frozenset(
         CHILD_VERIFIED,
         CHILD_CHAINS,
         SELECTED_UNIT_PUBLICATION,
+        FULL_BATCH_PUBLICATION,
         ZERO_TASKS,
         READ_UNAVAILABLE,
         CORRUPT,
@@ -5334,6 +5375,1003 @@ def test_windows_rejects_before_any_publication_filesystem_access(tmp_path):
         assert list(root.parent.glob("e1e1-never-created-root*")) == []
 
 
+# -- the e1e2 full-batch child-input publication proof -----------------------
+
+
+def _armed_root_identity(monkeypatch, log: list | None = None) -> list:
+    """Swap the frozen d4b2b1 root verification handoff for a stand-in.
+
+    The composition resolves the frozen root-identity handoff through
+    the root-store module object at call time — its seam import is
+    deferred to the first full-batch proof — so the stand-in replaces
+    the module's own attribute and the composition dispatches to it
+    exactly as it would to the frozen d4b2b1 verification. It returns
+    one constant validated-identity tuple, records every root argument
+    it was handed, and optionally appends ``("root", call_index)`` to
+    a shared log so composition-boundary tests can prove the anchored
+    identity is re-observed around every per-unit verifier call
+    without any real filesystem.
+    """
+
+    calls: list = []
+
+    def stand_in(root):
+        calls.append(root)
+        if log is not None:
+            log.append(("root", len(calls)))
+        return ("0" * 32, "1", "2", "3")
+
+    monkeypatch.setattr(
+        root_store_module,
+        "_verify_private_sidecar_child_input_content_root",
+        stand_in,
+    )
+    return calls
+
+
+class _LoggedVerifier:
+    """One always-succeeding stand-in logging into a shared order log."""
+
+    def __init__(self, log: list) -> None:
+        self._log = log
+        self.ordinals: list[int] = []
+
+    def __call__(self, *args) -> None:
+        ordinal = args[5]
+        self.ordinals.append(ordinal)
+        self._log.append(("verify", ordinal))
+
+
+class _OrdinalFailingVerifier:
+    """One recording stand-in failing every unit from one armed ordinal.
+
+    Reports success for every unit below the armed ordinal and raises
+    the supplied error for the armed ordinal and above, recording the
+    ordinal of every call, so composition-boundary tests can prove the
+    deterministic ascending call order, the exact call count at the
+    failure point, and the no-prefix public outcome of a later-unit
+    failure — the genuine verifier's own protocol interior stays
+    covered by its focused predecessor suites, exactly as the e1e1
+    composition-boundary stand-ins do.
+    """
+
+    def __init__(self, fail_from: int, error: BaseException) -> None:
+        self._fail_from = fail_from
+        self._error = error
+        self.ordinals: list[int] = []
+
+    def __call__(self, *args) -> None:
+        ordinal = args[5]
+        self.ordinals.append(ordinal)
+        if ordinal >= self._fail_from:
+            raise self._error
+
+
+def _armed_failing_verifier(
+    monkeypatch, fail_from: int, error: BaseException
+) -> _OrdinalFailingVerifier:
+    """Swap the frozen verifier handoff for the ordinal-failing stand-in."""
+
+    verifier = _OrdinalFailingVerifier(fail_from, error)
+    monkeypatch.setattr(
+        publication_seam,
+        "_verify_private_sidecar_child_input_publication",
+        verifier,
+    )
+    return verifier
+
+
+@contextlib.contextmanager
+def _two_unit_registered_scene(tmp_path, name: str):
+    """One genuine one-work-item completion plus its two-unit batch.
+
+    The same frozen-clock genuine harness as ``registration._genuine``
+    — the store clock freezes at the e1c recorded instant, the
+    fixture-chain clocks one second earlier, and the parent deadline
+    extends — but over the c4b1 one-work-item scene, so the genuine
+    chain mints exactly two units: the smallest complete batch the
+    frozen predecessor chain can produce, because the c2a fact
+    producer derives exactly two blind packets — hence two tasks —
+    per work item and no genuine one-task manifest exists to mint.
+    """
+
+    store_clock = registration._FrozenClock(_E1C_RECORDED_AT)
+    fixture_clock = registration._FrozenClock(
+        _E1C_RECORDED_AT - timedelta(seconds=1)
+    )
+    fixture_modules = registration._loaded_suite_modules(c4c2)
+    originals = [
+        (module, module.datetime)
+        for module in fixture_modules
+        if hasattr(module, "datetime")
+    ]
+    original_repo_datetime = registration.sidecar_repository_module.datetime
+    original_deadline = c4b1.DEADLINE
+    c4b1.DEADLINE = _E1C_PARENT_DEADLINE
+    registration.sidecar_repository_module.datetime = store_clock
+    for module, _ in originals:
+        module.datetime = fixture_clock
+    try:
+        with c4b1._attempt_scene(
+            tmp_path, name, two_work_items=False
+        ) as scene:
+            # The two-unit inventory is minted with the count-aware
+            # c4c1 proof builder — the same genuine path the sibling
+            # suites use over the one-work-item scene — because the
+            # plain c4c2 inventory helper assumes the default
+            # four-unit batch.
+            inventory = c4c2.c4c1._verify(
+                scene.repository,
+                scene.spawn_result,
+                c4c2.c4c1._accepted_inventory_proofs(scene, count=2),
+            )
+            result = c4c2._complete_spawn(
+                c4c2._Port(scene.repository), c4c2._request(inventory)
+            )
+            assert result.disposition is c4c2.COMMITTED
+            parent = scene.repository.get("occ-dr-1").parent_job
+            _persist_batch(scene, _derived_batch(result, parent))
+            assert len(_stored_binding_rows(scene.store)) == 2
+            yield result, parent, scene
+    finally:
+        c4b1.DEADLINE = original_deadline
+        registration.sidecar_repository_module.datetime = original_repo_datetime
+        for module, original in originals:
+            module.datetime = original
+
+
+@pytest.mark.parametrize(
+    "root",
+    (None, "", "   ", 5, True, _StrSub("an/explicit/full-batch/root")),
+)
+def test_the_full_batch_root_is_fenced_before_any_port_read(root):
+    # The fence fires before the port is even resolved: a port object
+    # without the one read method would otherwise reject with the
+    # port-argument text, and the sentinel-free full-batch root text
+    # is the only outcome.
+    with pytest.raises(SidecarPrepareSpawnAuditReadRejection) as excinfo:
+        audit_sidecar_prepare_spawn_evidence_full_batch(
+            object(),
+            "occ-dr-1",
+            publication_root=root,
+        )
+    assert str(excinfo.value) == composition_module._FULL_BATCH_ROOT_TEXT
+    _clean(excinfo)
+
+
+def test_the_full_batch_arguments_come_from_the_same_derived_batch(
+    tmp_path, monkeypatch
+):
+    with _registered_scene(tmp_path, "e1e2-derived.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        verifier = _armed_verifier(monkeypatch)
+        identity_calls = _armed_root_identity(monkeypatch)
+        port = _ServingPort(_scene_value(scene.store))
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            port,
+            "occ-dr-1",
+            publication_root="an/explicit/full-batch/root",
+        )
+        assert observed.classification is FULL_BATCH_PUBLICATION
+        _clean_observation(observed)
+        # Exactly one SQLite scene acquisition precedes the ordered
+        # filesystem calls, and the multi-unit batch invokes the
+        # filesystem verifier exactly once per derived unit, strictly
+        # ascending 1..4, over exactly the one served read scene.
+        assert port.calls == 1
+        assert [call[5] for call in verifier.calls] == [1, 2, 3, 4]
+        # The independent public-chain rebuild every per-unit argument
+        # set must equal: the canonical d3b child-input bytes, digest,
+        # and canonical reference through the unchanged d4b1 deriver,
+        # the whole-batch source digest through the unchanged d3b
+        # encoder, and the deterministic publication identity through
+        # the frozen identity helper — never a persisted copied
+        # binding byte, hash, or ref as authority.
+        rebuilt_source = encode_sidecar_child_binding_source_payload(completion)
+        for call, ordinal in zip(verifier.calls, (1, 2, 3, 4)):
+            (
+                root_value,
+                payload,
+                digest,
+                publication_id,
+                source,
+                ordinal_value,
+                ref,
+            ) = call
+            content = derive_sidecar_child_input_content(completion, ordinal)
+            assert root_value == "an/explicit/full-batch/root"
+            assert payload == content.payload
+            assert digest == content.sha256
+            assert ref == content.ref
+            assert source == rebuilt_source.sha256
+            assert publication_id == _derive_publication_id(
+                rebuilt_source.sha256, ordinal, content.sha256
+            )
+            assert ordinal_value == ordinal
+        # The anchored root identity is verified once before the loop
+        # and re-observed around every per-unit call: 1 + 2N checks,
+        # each handed exactly the caller's explicit root spelling.
+        assert len(identity_calls) == 9
+        assert identity_calls == ["an/explicit/full-batch/root"] * 9
+
+
+def test_the_smallest_genuine_full_batch_verifies_the_same_way(
+    tmp_path, monkeypatch
+):
+    # The one-work-item genuine scene carries exactly two units — the
+    # smallest complete batch the frozen chain can mint — and the
+    # full-batch proof treats it exactly like the four-unit batch:
+    # one scene read, one verifier call per unit in ascending order,
+    # and the one positive classification only after both pass.
+    with _two_unit_registered_scene(tmp_path, "e1e2-two-unit.db") as (
+        _completion,
+        _parent,
+        scene,
+    ):
+        verifier = _armed_verifier(monkeypatch)
+        identity_calls = _armed_root_identity(monkeypatch)
+        port = _ServingPort(_scene_value(scene.store))
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            port,
+            "occ-dr-1",
+            publication_root="an/explicit/full-batch/root",
+        )
+        assert observed.classification is FULL_BATCH_PUBLICATION
+        assert observed.expected_task_count == 2
+        assert [chain.unit_ordinal for chain in observed.child_chains] == [1, 2]
+        _clean_observation(observed)
+        assert port.calls == 1
+        assert [call[5] for call in verifier.calls] == [1, 2]
+        assert len(identity_calls) == 5
+
+
+def test_the_single_unit_batch_loop_mechanics(tmp_path, monkeypatch):
+    # The frozen c2a fact producer derives exactly two blind packets
+    # — hence two tasks — per work item, so no genuine one-task
+    # manifest and no genuine N=1 scene exists to mint through the
+    # predecessor chain; this composition-boundary case therefore
+    # exercises the exact production loop over one genuinely derived
+    # single-unit slice of a verified batch (the same module-private
+    # step the entry point dispatches to), pinning that N=1 performs
+    # exactly one ascending verifier call and returns the one
+    # positive only after it passes.
+    with _registered_scene(tmp_path, "e1e2-single-unit.db") as (
+        _completion,
+        _parent,
+        scene,
+    ):
+        verifier = _armed_verifier(monkeypatch)
+        identity_calls = _armed_root_identity(monkeypatch)
+        base = _audit(_reader(scene.store))
+        assert base.classification is CHILD_CHAINS
+        unit_observation = dataclasses.replace(
+            base,
+            classification=FULL_BATCH_PUBLICATION,
+            expected_task_count=1,
+            expected_task_ids=base.expected_task_ids[:1],
+            child_chains=base.child_chains[:1],
+        )
+        value = _scene_value(scene.store)
+        completion_record = value.checkpoints[1]
+        descriptor = composition_module._rederived_descriptor(
+            value,
+            value.manifest.manifest,
+            completion_record,
+            (
+                completion_record.evidence[0].ref,
+                completion_record.evidence[0].sha256,
+            ),
+        )
+        (
+            _classification,
+            inventory_id,
+            inventory_fingerprint,
+            _payload_bytes,
+            proofs,
+        ) = _rebuild(value)
+        batch = composition_module._expected_child_binding_batch(
+            value,
+            value.checkpoints,
+            descriptor,
+            inventory_id,
+            inventory_fingerprint,
+            proofs,
+        )
+        assert [row["unit_ordinal"] for row in batch] == [1, 2, 3, 4]
+        observed = composition_module._verify_full_batch_publications(
+            value,
+            "occ-dr-1",
+            unit_observation,
+            batch[:1],
+            "an/explicit/full-batch/root",
+        )
+        assert observed.classification is FULL_BATCH_PUBLICATION
+        assert observed.expected_task_count == 1
+        assert observed.selected_unit_ordinal is None
+        _clean_observation(observed)
+        assert [call[5] for call in verifier.calls] == [1]
+        assert len(identity_calls) == 3
+
+
+def test_no_partial_positive_after_a_later_unit_failure(tmp_path, monkeypatch):
+    with _registered_scene(tmp_path, "e1e2-partial.db") as (
+        _completion,
+        _parent,
+        scene,
+    ):
+        reader = _reader(scene.store)
+        identity_calls = _armed_root_identity(monkeypatch)
+        # A typed verifier conflict at the third unit of four: the two
+        # earlier calls passed, yet the public outcome is one fixed
+        # value-free rejection — no positive classification, no
+        # prefix, no partial count, no per-unit detail — and nothing
+        # observable beyond the verifier's own closed text.
+        verifier = _armed_failing_verifier(
+            monkeypatch,
+            3,
+            SidecarChildInputPublicationReadRejection(
+                _VERIFICATION_CONFLICT_TEXT
+            ),
+        )
+        with pytest.raises(SidecarChildInputPublicationReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                reader,
+                "occ-dr-1",
+                publication_root="an/explicit/full-batch/root",
+            )
+        assert str(excinfo.value) == _VERIFICATION_CONFLICT_TEXT
+        _clean(excinfo)
+        assert verifier.ordinals == [1, 2, 3]
+        # anchor + pre/post around units one and two + the pre-check
+        # of the failing third unit, whose post-check never runs.
+        assert len(identity_calls) == 6
+        # A hostile unexpected OS-level failure at the last unit —
+        # after three units already passed — is one fixed typed
+        # value-free error of the publication-read category: never an
+        # observation, never a prefix, and the hostile text never
+        # escapes into any error, repr, or chained context.
+        hostile = _armed_failing_verifier(
+            monkeypatch, 4, OSError(HOSTILE_TEXT)
+        )
+        with pytest.raises(SidecarChildInputPublicationReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                reader,
+                "occ-dr-1",
+                publication_root="an/explicit/full-batch/root",
+            )
+        assert str(excinfo.value) == _VERIFICATION_CONFLICT_TEXT
+        _clean(excinfo)
+        assert hostile.ordinals == [1, 2, 3, 4]
+
+
+@pytest.mark.parametrize(
+    "raised",
+    (RuntimeError(HOSTILE_TEXT), sqlite3.OperationalError(HOSTILE_SQL_TEXT)),
+)
+def test_a_hostile_port_failure_raises_one_fixed_typed_error(raised):
+    # The real repository converts every non-typed failure into its
+    # typed unavailability before the port boundary, so anything else
+    # escaping a port is hostile by construction — and the full-batch
+    # entry alone refuses to mint an observation from it: one fixed
+    # typed value-free unavailability error with the hostile text,
+    # cause, and context all suppressed.
+    class _HostilePort:
+        def read_durable_prepare_spawn_audit_scene(self, occurrence_id: str):
+            raise raised
+
+    with pytest.raises(SidecarPrepareSpawnAuditReadUnavailable) as excinfo:
+        audit_sidecar_prepare_spawn_evidence_full_batch(
+            _HostilePort(),
+            "occ-dr-1",
+            publication_root="an/explicit/full-batch/root",
+        )
+    assert str(excinfo.value) == composition_module._FULL_BATCH_HOSTILE_READ_TEXT
+    _clean(excinfo)
+    # The e1e1 entry point keeps its unchanged mapping over the very
+    # same hostile port: the READ_UNAVAILABLE fail-visible
+    # observation, never an error.
+    observed = audit_sidecar_prepare_spawn_evidence(
+        _HostilePort(),
+        "occ-dr-1",
+    )
+    assert observed.classification is READ_UNAVAILABLE
+    _clean_observation(observed)
+
+
+def test_the_anchored_root_identity_is_reobserved_around_each_unit(
+    tmp_path, monkeypatch
+):
+    with _registered_scene(tmp_path, "e1e2-identity-order.db") as (
+        _completion,
+        _parent,
+        scene,
+    ):
+        log: list = []
+        identity_calls = _armed_root_identity(monkeypatch, log)
+        verifier = _LoggedVerifier(log)
+        monkeypatch.setattr(
+            publication_seam,
+            "_verify_private_sidecar_child_input_publication",
+            verifier,
+        )
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            _ServingPort(_scene_value(scene.store)),
+            "occ-dr-1",
+            publication_root="an/explicit/full-batch/root",
+        )
+        assert observed.classification is FULL_BATCH_PUBLICATION
+        _clean_observation(observed)
+        # The d4b2b1 root identity is anchored once before the loop
+        # and re-observed immediately before and after every per-unit
+        # verifier call, in the deterministic ascending unit order.
+        assert log == [
+            ("root", 1),
+            ("root", 2),
+            ("verify", 1),
+            ("root", 3),
+            ("root", 4),
+            ("verify", 2),
+            ("root", 5),
+            ("root", 6),
+            ("verify", 3),
+            ("root", 7),
+            ("root", 8),
+            ("verify", 4),
+            ("root", 9),
+        ]
+        assert verifier.ordinals == [1, 2, 3, 4]
+        assert len(identity_calls) == 9
+
+
+@registration.posix_only
+def test_a_real_root_swap_between_units_is_a_fixed_root_rejection(
+    tmp_path, monkeypatch
+):
+    with _registered_scene(tmp_path, "e1e2-swap.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        # Two otherwise-valid initialized private roots, each carrying
+        # the complete four-unit publication set: swapping the explicit
+        # spelling from one to the other between units must never
+        # stitch one batch positive across two private-root identities.
+        root_a = registration._init_root(tmp_path, "e1e2-swap-a")
+        registration._publish_all(root_a, completion, count=4)
+        root_b = registration._init_root(tmp_path, "e1e2-swap-b")
+        registration._publish_all(root_b, completion, count=4)
+        aside = tmp_path / "e1e2-swap-aside"
+        original = publication_seam._verify_private_sidecar_child_input_publication
+        ordinals: list[int] = []
+
+        def interleaved(root_value, payload, digest, pid, source, ordinal, ref):
+            ordinals.append(ordinal)
+            original(root_value, payload, digest, pid, source, ordinal, ref)
+            if ordinal == 2:
+                # The real swap: after the second unit passed beneath
+                # the first root, the explicit spelling is re-pointed
+                # at the second root by exchanging the directories.
+                os.rename(root_a, aside)
+                os.rename(root_b, root_a)
+
+        monkeypatch.setattr(
+            publication_seam,
+            "_verify_private_sidecar_child_input_publication",
+            interleaved,
+        )
+        snapshot_a = _root_tree_state(root_a)
+        snapshot_b = _root_tree_state(root_b)
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                _reader(scene.store),
+                "occ-dr-1",
+                publication_root=str(root_a),
+            )
+        assert str(excinfo.value) == composition_module._FULL_BATCH_ROOT_SWAP_TEXT
+        _clean(excinfo)
+        # Units one and two genuinely passed beneath the first root
+        # before the swap — the continuity check fires on the spot and
+        # no positive, prefix, or partial count is ever returned.
+        assert ordinals == [1, 2]
+        # The audit itself mutated nothing: both trees are exactly as
+        # the test's own swap left them.
+        assert _root_tree_state(aside) == snapshot_a
+        assert _root_tree_state(root_a) == snapshot_b
+
+
+def test_non_positive_views_keep_their_classification_without_probing(
+    tmp_path, monkeypatch
+):
+    verifier = _armed_verifier(monkeypatch)
+    # A genuine sequence-4 view with no binding rows keeps the e1d
+    # absence observation — the root is never probed and the absent
+    # batch is never a vacuous full-batch pass or a file conflict.
+    with registration._genuine(
+        tmp_path,
+        "e1e2-absent.db",
+        recorded_at=_E1C_RECORDED_AT,
+        parent_deadline=_E1C_PARENT_DEADLINE,
+    ) as (_completion, _parent, scene):
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root="an/explicit/full-batch/root",
+        )
+        assert observed.classification is CHILD_ABSENT
+        _clean_observation(observed)
+    # A genuine pre-SPAWN manifest prefix keeps EXPECTED_SPAWN_MISSING.
+    with _IntentOnlyScene(tmp_path, "e1e2-prefix.db", manifest=True) as scene:
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root="an/explicit/full-batch/root",
+        )
+        assert observed.classification is SPAWN_MISSING
+        _clean_observation(observed)
+    # A strictly valid zero-task manifest keeps the bounded-plan
+    # observation — N=0 is never a vacuous full-batch pass.
+    with _IntentOnlyScene(tmp_path, "e1e2-zero.db", manifest=True) as scene:
+        genuine = scene.manifest_record.manifest
+        scene.store.conn.execute(
+            f"DELETE FROM {MANIFEST_TABLE} WHERE occurrence_id = ?",
+            ("occ-dr-1",),
+        )
+        variant = _variant_manifest(genuine, zero_tasks=True)
+        _insert_manifest_row(scene.store, variant, accepted_at=ACCEPTED_AT)
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root="an/explicit/full-batch/root",
+        )
+        assert observed.classification is ZERO_TASKS
+        assert observed.expected_task_count == 0
+        _clean_observation(observed)
+    # An ordinarily unavailable view — the repository's own typed
+    # unavailability category — stays the READ_UNAVAILABLE observation
+    # for the full-batch entry too.
+    class _UnavailablePort:
+        def read_durable_prepare_spawn_audit_scene(self, occurrence_id: str):
+            raise SidecarPrepareSpawnAuditReadUnavailable(
+                "transaction outcome uncertain"
+            )
+
+    observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+        _UnavailablePort(),
+        "occ-dr-1",
+        publication_root="an/explicit/full-batch/root",
+    )
+    assert observed.classification is READ_UNAVAILABLE
+    _clean_observation(observed)
+    assert verifier.calls == []
+
+
+@pytest.mark.parametrize(
+    "column,value",
+    (
+        ("child_input_payload", b'{"forged":true}'),
+        ("child_input_hash", "0" * 64),
+        ("child_input_ref", "v3://child-inputs/sha256:" + "0" * 64),
+        ("source_payload_sha256", "0" * 64),
+    ),
+)
+def test_mutated_persisted_binding_copies_stop_the_full_batch_before_files(
+    tmp_path, monkeypatch, column, value
+):
+    with _registered_scene(tmp_path, f"e1e2-copy-{column}.db") as (
+        _completion,
+        _parent,
+        scene,
+    ):
+        scene.store.conn.execute(
+            f"UPDATE {CHILD_BINDING_TABLE} SET {column} = ? "
+            "WHERE unit_ordinal = 2",
+            (value,),
+        )
+        verifier = _armed_verifier(monkeypatch)
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root="an/explicit/full-batch/root",
+        )
+        assert observed.classification is CORRUPT
+        assert verifier.calls == []
+        _clean_observation(observed)
+
+
+def test_a_failing_child_chain_stops_the_full_batch_proof(tmp_path, monkeypatch):
+    with _registered_scene(tmp_path, "e1e2-chain.db") as (_c, _p, scene):
+        rows = _stored_binding_rows(scene.store)
+        initial = _decoded_initial(rows[0])
+        drifted = dataclasses.replace(
+            initial, deadline_at=initial.deadline_at + timedelta(hours=1)
+        )
+        _update_child_projection(scene.store, drifted)
+        verifier = _armed_verifier(monkeypatch)
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root="an/explicit/full-batch/root",
+        )
+        assert observed.classification is CORRUPT
+        assert verifier.calls == []
+        _clean_observation(observed)
+
+
+def test_the_full_batch_classification_shape_fence(tmp_path):
+    with _registered_scene(tmp_path, "e1e2-shape.db") as (_c, _p, scene):
+        base = _audit(_reader(scene.store))
+        assert base.classification is CHILD_CHAINS
+        # The full-batch refinement adds no scalar at all: it carries
+        # exactly the already bounded e1d observations, so a plain
+        # reclassification of the e1d positive constructs one, while
+        # any selected-unit ordinal — or an empty chains tuple —
+        # never constructs one.
+        positive = dataclasses.replace(
+            base, classification=FULL_BATCH_PUBLICATION
+        )
+        assert positive.selected_unit_ordinal is None
+        assert positive.expected_task_count == len(positive.child_chains)
+        _clean_observation(positive)
+        with pytest.raises(ValueError):
+            dataclasses.replace(
+                base,
+                classification=FULL_BATCH_PUBLICATION,
+                selected_unit_ordinal=2,
+            )
+        with pytest.raises(ValueError):
+            dataclasses.replace(base, classification=CHILD_CHAINS, child_chains=())
+
+
+@registration.windows_only
+def test_windows_rejects_the_full_batch_before_any_filesystem_access(tmp_path):
+    with _registered_scene(tmp_path, "e1e2-windows.db") as (_c, _p, scene):
+        root = tmp_path / "e1e2-never-created-root"
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                _reader(scene.store),
+                "occ-dr-1",
+                publication_root=str(root),
+            )
+        assert str(excinfo.value) == _DURABILITY_UNSUPPORTED_TEXT
+        _clean(excinfo)
+        # The platform gate fired before the first filesystem access:
+        # nothing exists beneath the refused spelling and no Windows
+        # verifier or fallback ever ran.
+        assert not root.exists()
+        assert list(root.parent.glob("e1e2-never-created-root*")) == []
+
+
+@registration.posix_only
+def test_a_verified_full_batch_publication_proves_every_durable_chain(tmp_path):
+    with _registered_scene(tmp_path, "e1e2-positive.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        root = registration._init_root(tmp_path, "e1e2-root")
+        registration._publish_all(root, completion, count=4)
+        reader = _reader(scene.store)
+        plain = _audit(reader)
+        assert plain.classification is CHILD_CHAINS
+        before = _root_tree_state(root)
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            reader,
+            "occ-dr-1",
+            publication_root=str(root),
+        )
+        assert observed.classification is FULL_BATCH_PUBLICATION
+        # The refinement carries exactly the already bounded e1d
+        # observations — no selected-unit ordinal, no root path,
+        # publication id, digest, ref, payload, or record — and the
+        # unit count stays the already bounded expected-task count.
+        assert observed.selected_unit_ordinal is None
+        assert observed.child_chains == plain.child_chains
+        assert observed.expected_task_ids == plain.expected_task_ids
+        assert observed.expected_task_count == 4
+        _clean_observation(observed)
+        assert _root_tree_state(root) == before
+        # The classification member name and scope are pinned:
+        # full-batch, durable-publication-chains, read-only,
+        # cross-storage and non-atomic — and never a GREEN or success
+        # claim. The scope fragments live in the enum member NAME: the
+        # StrEnum's plain ``str`` rendering is its lowercase snake_case
+        # value, which is required to stay exactly the name's own
+        # lowercase spelling.
+        rendered = observed.classification.name
+        for scope in (
+            "FULL_BATCH",
+            "DURABLE_PUBLICATION_CHAINS",
+            "VERIFIED",
+            "READ_ONLY",
+            "CROSS_STORAGE_NON_ATOMIC",
+        ):
+            assert scope in rendered
+        assert rendered == str(observed.classification).upper()
+        assert "GREEN" not in rendered
+
+
+@registration.posix_only
+def test_full_batch_root_and_publication_adversaries_fail_closed(tmp_path):
+    with _registered_scene(tmp_path, "e1e2-adversary.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        reader = _reader(scene.store)
+        # A spelling whose root does not exist at all is the frozen
+        # not-initialized root rejection, before any publication
+        # filesystem read, and nothing is created beneath it.
+        never_created = tmp_path / "e1e2-never-created-root"
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                reader,
+                "occ-dr-1",
+                publication_root=str(never_created),
+            )
+        assert str(excinfo.value) == _ROOT_NOT_INITIALIZED_TEXT
+        _clean(excinfo)
+        assert not never_created.exists()
+        # An existing plain directory that never initialized is the
+        # frozen incomplete-initialization root rejection, and the
+        # directory's contents are preserved untouched.
+        uninitialized = tmp_path / "e1e2-uninitialized-root"
+        uninitialized.mkdir(mode=0o700)
+        before = _root_tree_state(uninitialized)
+        with pytest.raises(SidecarChildInputContentRootStoreRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                reader,
+                "occ-dr-1",
+                publication_root=str(uninitialized),
+            )
+        assert str(excinfo.value) == _ROOT_INITIALIZATION_INCOMPLETE_TEXT
+        _clean(excinfo)
+        assert _root_tree_state(uninitialized) == before
+        # An initialized root with no publications beneath it is the
+        # verifier's fixed conflict, and nothing is created, written,
+        # repaired, or cleaned beneath the root.
+        empty_root = registration._init_root(tmp_path, "e1e2-empty-root")
+        before = _root_tree_state(empty_root)
+        with pytest.raises(SidecarChildInputPublicationReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                reader,
+                "occ-dr-1",
+                publication_root=str(empty_root),
+            )
+        assert str(excinfo.value) == _VERIFICATION_CONFLICT_TEXT
+        _clean(excinfo)
+        assert _root_tree_state(empty_root) == before
+        # A partially published batch is never a partial positive: the
+        # missing third unit is the same fixed conflict with every
+        # file preserved.
+        partial_root = registration._init_root(tmp_path, "e1e2-partial-root")
+        registration._publish_all(partial_root, completion, count=2)
+        before = _root_tree_state(partial_root)
+        with pytest.raises(SidecarChildInputPublicationReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                reader,
+                "occ-dr-1",
+                publication_root=str(partial_root),
+            )
+        assert str(excinfo.value) == _VERIFICATION_CONFLICT_TEXT
+        _clean(excinfo)
+        assert _root_tree_state(partial_root) == before
+        # A tampered later-unit content leaf — the third unit's exact
+        # canonical bytes replaced by garbage — is the same fixed
+        # conflict and never a positive over the remaining units.
+        tampered_root = registration._init_root(tmp_path, "e1e2-tampered-root")
+        registration._publish_all(tampered_root, completion, count=4)
+        tampered_digest = derive_sidecar_child_input_content(completion, 3).sha256
+        target = (
+            tampered_root
+            / "child-inputs"
+            / "sha256"
+            / tampered_digest[:2]
+            / f"{tampered_digest}.json"
+        )
+        target.write_bytes(b'{"tampered":true}')
+        before = _root_tree_state(tampered_root)
+        with pytest.raises(SidecarChildInputPublicationReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                reader,
+                "occ-dr-1",
+                publication_root=str(tampered_root),
+            )
+        assert str(excinfo.value) == _VERIFICATION_CONFLICT_TEXT
+        _clean(excinfo)
+        assert _root_tree_state(tampered_root) == before
+        # A same-byte unfamiliar inode — the first unit's content
+        # leaf replaced by a hard-linked foreign file carrying the
+        # exact bytes at owner-only permissions, exactly the frozen
+        # publication suite's own foreign-inode construction — is a
+        # foreign inode and never adopted as committed, with every
+        # other file preserved.
+        foreign_root = registration._init_root(tmp_path, "e1e2-foreign-root")
+        registration._publish_all(foreign_root, completion, count=4)
+        foreign_digest = derive_sidecar_child_input_content(completion, 1).sha256
+        shard = foreign_root / "child-inputs" / "sha256" / foreign_digest[:2]
+        leaf = shard / f"{foreign_digest}.json"
+        foreign = shard / f"{foreign_digest[:2]}foreign.tmp"
+        foreign.write_bytes(leaf.read_bytes())
+        os.chmod(foreign, 0o600)
+        leaf.unlink()
+        os.link(foreign, leaf)
+        foreign.unlink()
+        before = _root_tree_state(foreign_root)
+        with pytest.raises(SidecarChildInputPublicationReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                reader,
+                "occ-dr-1",
+                publication_root=str(foreign_root),
+            )
+        assert str(excinfo.value) == _VERIFICATION_CONFLICT_TEXT
+        _clean(excinfo)
+        assert _root_tree_state(foreign_root) == before
+
+
+@registration.posix_only
+def test_full_batch_unrelated_shard_names_neither_break_nor_become_proof(
+    tmp_path,
+):
+    with _registered_scene(tmp_path, "e1e2-unrelated.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        root = registration._init_root(tmp_path, "e1e2-unrelated-root")
+        registration._publish_all(root, completion, count=4)
+        content = derive_sidecar_child_input_content(completion, 2)
+        shard = root / "child-inputs" / "sha256" / content.sha256[:2]
+        unrelated = shard / "zzz-unrelated-note.txt"
+        unrelated.write_text("unrelated", encoding="utf-8")
+        # An unrelated name inside a unit's own shard directory is
+        # neither listed as authority nor proof: the exact
+        # deterministic protocol names alone decide, so the verified
+        # batch still verifies and the unrelated name is left
+        # untouched.
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root=str(root),
+        )
+        assert observed.classification is FULL_BATCH_PUBLICATION
+        _clean_observation(observed)
+        assert unrelated.read_text(encoding="utf-8") == "unrelated"
+
+
+@registration.posix_only
+def test_a_db_commit_during_the_batch_is_a_separate_observation(
+    tmp_path, monkeypatch
+):
+    with _registered_scene(tmp_path, "e1e2-db-drift.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        root = registration._init_root(tmp_path, "e1e2-db-drift-root")
+        registration._publish_all(root, completion, count=4)
+        original = publication_seam._verify_private_sidecar_child_input_publication
+        order: list[int] = []
+
+        def interleaved(root_value, payload, digest, pid, source, ordinal, ref):
+            order.append(ordinal)
+            if ordinal == 2:
+                # A rival writer mutates the binding rows after the
+                # scene was read: every DB fact of this proof was
+                # already derived from the one completed scene, so the
+                # later DB change is a separate observation that
+                # neither feeds nor falsifies the batch — the very
+                # non-atomicity the classification's scope names.
+                scene.store.conn.execute(
+                    f"UPDATE {CHILD_BINDING_TABLE} SET child_input_hash = ? "
+                    "WHERE unit_ordinal = 3",
+                    ("0" * 64,),
+                )
+            original(root_value, payload, digest, pid, source, ordinal, ref)
+
+        monkeypatch.setattr(
+            publication_seam,
+            "_verify_private_sidecar_child_input_publication",
+            interleaved,
+        )
+        before = _root_tree_state(root)
+        observed = audit_sidecar_prepare_spawn_evidence_full_batch(
+            _reader(scene.store),
+            "occ-dr-1",
+            publication_root=str(root),
+        )
+        assert observed.classification is FULL_BATCH_PUBLICATION
+        _clean_observation(observed)
+        assert order == [1, 2, 3, 4]
+        assert _root_tree_state(root) == before
+
+
+@registration.posix_only
+def test_a_filesystem_change_between_units_breaks_the_batch(tmp_path, monkeypatch):
+    with _registered_scene(tmp_path, "e1e2-fs-drift.db") as (
+        completion,
+        _parent,
+        scene,
+    ):
+        root = registration._init_root(tmp_path, "e1e2-fs-drift-root")
+        registration._publish_all(root, completion, count=4)
+        original = publication_seam._verify_private_sidecar_child_input_publication
+        order: list[int] = []
+        drift_digest = derive_sidecar_child_input_content(completion, 4).sha256
+        drifted = (
+            root
+            / "child-inputs"
+            / "sha256"
+            / drift_digest[:2]
+            / f"{drift_digest}.json"
+        )
+
+        def interleaved(root_value, payload, digest, pid, source, ordinal, ref):
+            order.append(ordinal)
+            if ordinal == 1:
+                # A filesystem change between units is observed by the
+                # affected unit's own later read: deleting the fourth
+                # unit's content leaf after the first unit passed
+                # makes the fourth verification the one fixed
+                # conflict — never a positive over the surviving
+                # prefix.
+                drifted.unlink()
+            original(root_value, payload, digest, pid, source, ordinal, ref)
+
+        monkeypatch.setattr(
+            publication_seam,
+            "_verify_private_sidecar_child_input_publication",
+            interleaved,
+        )
+        with pytest.raises(SidecarChildInputPublicationReadRejection) as excinfo:
+            audit_sidecar_prepare_spawn_evidence_full_batch(
+                _reader(scene.store),
+                "occ-dr-1",
+                publication_root=str(root),
+            )
+        assert str(excinfo.value) == _VERIFICATION_CONFLICT_TEXT
+        _clean(excinfo)
+        assert order == [1, 2, 3, 4]
+
+
+def test_the_full_batch_bounds_stay_frozen():
+    # The N <= 64 ceiling is the frozen one, single-sourced by the
+    # scene reader's child-binding bound and the verifier's own
+    # argument fence, and this slice widens no bound.
+    assert SIDECAR_PREPARE_SPAWN_AUDIT_MAX_CHILD_BINDINGS == 64
+    assert SIDECAR_PREPARE_SPAWN_AUDIT_MAX_SPAWN_UNITS == 64
+    assert publication_seam._MAX_BATCH_UNITS == 64
+    assert SIDECAR_PREPARE_SPAWN_AUDIT_CHILD_BINDING_PAYLOAD_MAX_BYTES == (
+        1_048_576
+    )
+
+
+def test_the_full_batch_entry_point_signature_is_frozen():
+    signature = inspect.signature(
+        composition_module.audit_sidecar_prepare_spawn_evidence_full_batch
+    )
+    # The e1e2 extension is one separate clearly named entry point
+    # taking exactly the existing occurrence selector plus one
+    # required explicit root path — no default, so the opt-in is
+    # always explicit — and nothing else: no unit ordinal, no
+    # expected count, and no caller byte, digest, ref, publication
+    # id, binding row, c4c2 completion, prior ``COMMITTED``
+    # disposition, or verifier override is ever an audit argument, so
+    # none of them can become verification authority or yield a
+    # positive result.
+    assert list(signature.parameters) == [
+        "port",
+        "occurrence_id",
+        "publication_root",
+    ]
+    assert (
+        signature.parameters["publication_root"].default
+        is inspect.Parameter.empty
+    )
+
+
 def test_the_audit_function_takes_no_expected_count_anchor():
     signature = inspect.signature(
         composition_module.audit_sidecar_prepare_spawn_evidence
@@ -5472,6 +6510,7 @@ def test_public_exports_are_available():
         "SidecarPrepareSpawnAuditObservation",
         "SidecarPrepareSpawnAuditClassification",
         "audit_sidecar_prepare_spawn_evidence",
+        "audit_sidecar_prepare_spawn_evidence_full_batch",
     ):
         assert name in application.__all__, name
         assert getattr(application, name) is not None, name
@@ -5501,6 +6540,9 @@ def test_public_exports_are_available():
         assert getattr(persistence, name) is not None, name
     assert application.audit_sidecar_prepare_spawn_evidence is (
         composition_module.audit_sidecar_prepare_spawn_evidence
+    )
+    assert application.audit_sidecar_prepare_spawn_evidence_full_batch is (
+        composition_module.audit_sidecar_prepare_spawn_evidence_full_batch
     )
     assert persistence.SidecarPrepareSpawnAuditScene is (
         read_module.SidecarPrepareSpawnAuditScene
