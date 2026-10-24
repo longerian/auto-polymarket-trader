@@ -307,6 +307,10 @@ def test_package_exports_exactly_the_contract_surface():
         "daily_review_sidecar_continuation",
         "daily_review_sidecar_prepare",
         "daily_review_sidecar_prepare_evidence",
+        # Narrowly extended (V3-04V3g1): the pure semantic outcome
+        # contract module binds its own submodule name once imported;
+        # its public names stay outside the package exports.
+        "sidecar_semantic_outcome",
     } == {
         "AcceptSidecarPrepareManifestCommand",
         "DAILY_REVIEW_PREPARE_MANIFEST_SCHEMA_VERSION",
