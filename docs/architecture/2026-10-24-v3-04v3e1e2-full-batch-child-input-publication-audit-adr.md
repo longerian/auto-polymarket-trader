@@ -22,6 +22,8 @@ SQLite scene acquisition and each POSIX filesystem verification are sequential o
 
 The root is an explicit selector only. Apply existing d4b2b1 private-root validation and d4b2b2b no-follow, identity, intent, commit, and temporary-absence checks separately for each unit. Never read a real OpenClaw/production root. Windows and platforms without required descriptor/durability guarantees fail closed through existing behavior. Do not enumerate directories. If the existing seams cannot provide the required same-scene derivation or a full-batch result without weakening/copying a protocol, stop without manufacturing a positive result.
 
+The full-batch observation must not silently switch private-root identities between units. Use the existing d4b2b1 root verification seam to pin the validated root identity for this ordered observation and require the root identity observed across the per-unit verifier calls to remain equal. If the explicit path is swapped to another otherwise-valid private root between units, fail with a fixed value-free root rejection and return no batch result. This identity continuity requirement does not make the sequence atomic: filesystem state can still change between observations and after the final read.
+
 ## API and result contract
 
 - Add a distinct, clearly named full-batch audit entry point. Do not add a selector mode to the existing e1e1 root-only API.
@@ -30,7 +32,7 @@ The root is an explicit selector only. Apply existing d4b2b1 private-root valida
 - Require a complete validated e1d scene before any filesystem call. Derive the full ordered unit set exclusively from that scene.
 - Return one fixed full-batch observed classification only for N > 0 and all N verifier calls succeeding. It may expose only already-bounded e1d observations and a bounded unit count; never expose root path, publication IDs, hashes, refs, payloads, records, or exception details.
 - Empty/absent batch keeps its established missing/zero result and performs no root access. Any incomplete derivation or per-unit failure has no positive result and no prefix.
-- Root/platform/publication and persistence errors remain fixed, value-free, and without cause/context at the public boundary. Hostile OS/port exceptions map to a stable unavailable/rejected category, never to a result.
+- Root/platform/publication and persistence errors remain fixed, value-free, and without cause/context at the public boundary. Hostile port exceptions or unexpected OS failures in the new full-batch entry point raise a fixed typed error with no cause/context, never an e1d fail-visible observation or batch result. Existing e1d classifications for ordinary decoded absence/corruption/unavailability and all existing e1e1 behavior remain unchanged.
 
 ## Frozen module and safety boundaries
 
@@ -46,7 +48,7 @@ All tests use only isolated V3 stores and isolated POSIX roots under `tmp_path`.
 2. **No vacuous success:** N=0 or verified absent bindings retain the existing missing/zero semantics; root is not probed and no full-batch positive is returned.
 3. **No partial positive:** for any later-unit failure after one or more earlier successes, public outcome contains no positive classification, prefix, partial count, or per-unit success detail.
 4. **Fail-closed member matrix:** each position can independently be missing, partial, foreign-source, cross-wired, same-byte unfamiliar inode, malformed intent, malformed commit, stale/changed root, temporary residue, or unreadable; none yields full-batch positive. Reuse verifier adversarial coverage where possible and add composition-level cases.
-5. **Platform / hostile failures:** Windows/unsupported descriptor platforms and hostile OS/port failures return fixed value-free errors without cause/context and no positive value.
+5. **Platform / hostile failures:** Windows/unsupported descriptor platforms and hostile OS/port failures return fixed value-free errors without cause/context and no positive value. A verified root identity change between per-unit checks is a fixed root rejection, with no positive value.
 6. **Snapshot and observation order:** prove one SQLite scene precedes the ordered filesystem calls. Characterize possible DB changes after the DB snapshot and filesystem changes between units as separate observations; never claim atomicity or a simultaneous batch.
 7. **Bounds and privacy:** enforce N <= 64 and existing per-unit/aggregate byte ceilings. Errors/results/reprs expose no root path, IDs, digests, refs, bytes, exception text, cause, or context.
 8. **Regression and scope:** e1e1 behavior is byte-for-byte/API-equivalent in no-selector and selected-unit cases; no V2/live DB, writes, production caller/authority widening, listing, network, or config access. Focused tests, V3 regressions, Ruff/format, compile, diff, package/import, and scope guards pass.
