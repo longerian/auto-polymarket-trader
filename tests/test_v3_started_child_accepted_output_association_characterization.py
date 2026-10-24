@@ -579,7 +579,7 @@ def test_c2b_values_bind_receipt_and_output_only():
     assert typing.get_type_hints(derive)["return"] is str
 
 
-def test_c2b_public_read_api_is_publication_id_keyed_only():
+def test_c2b_public_read_api_is_single_record_and_child_association_free():
     """(e) Publication-id reads plus the one exact receipt/output pair.
 
     The f1a slice (``docs/architecture/2026-10-24-v3-04v3f1a-c2b-
