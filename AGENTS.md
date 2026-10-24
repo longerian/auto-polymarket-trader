@@ -7,6 +7,21 @@ approval, and strict preflight. Live execution is never automatic unless the
 config is explicitly changed to auto mode and the operator has already
 validated the exact wallet, geography, and risk state.
 
+## Standalone manual football research memory
+
+For the user's standalone ChatGPT football previews and post-match reviews,
+read [the manual research index](docs/manual-football-research/README.md)
+and its linked principles before analysis, then relevant cases. This is a
+documentation reference for the independent research/manual-order workflow.
+Reading it does not require running the CLI, touching the runtime DB, or
+starting OpenClaw. Keep lineup-dependent conclusions conditional when material
+assumptions are unconfirmed, separate a match lean from price attractiveness,
+and preserve pre-match judgments without hindsight edits.
+
+This section does not promote observations into registered production strategy
+rules or authorize trading, code/config changes, or new schedules. The existing
+program strategy, evidence and execution rules retain their scope.
+
 ## Local dashboard remains read-only
 
 For `打开运营面板` and equivalent requests, health-check the loopback dashboard,
