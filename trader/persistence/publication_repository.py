@@ -185,12 +185,15 @@ from trader.persistence.agent_publication import (
     encode_publication_commit_payload,
     encode_publication_intent_payload,
     require_agent_publication_id,
+    require_agent_publication_output_ref,
 )
 from trader.persistence.agent_receipt import (
     AgentAcceptanceReceipt,
     decode_agent_acceptance_receipt,
+    require_agent_acceptance_receipt_id,
 )
 from trader.persistence.errors import (
+    AgentAcceptanceCorruption,
     AgentPublicationConflict,
     AgentPublicationCorruption,
     AgentPublicationFilesystemError,
@@ -310,8 +313,9 @@ class AgentPublicationRepository:
     validated as an explicit absolute strictly resolved existing
     ordinary directory carrying the three pre-existing controlled
     subtrees. The public surface is exactly ``publish``, ``recover``,
-    and the read-only lookup ``get``; there is no update, replace,
-    adopt, repair, quarantine, or delete API.
+    and the read-only lookups ``get`` and ``get_by_receipt_output``;
+    there is no update, replace, adopt, repair, quarantine, or delete
+    API.
     """
 
     def __init__(
@@ -476,6 +480,180 @@ class AgentPublicationRepository:
             intent=intent,
             commit=commit,
         )
+
+    def get_by_receipt_output(
+        self, receipt_id: str, selected_output_ref: str
+    ) -> AgentPublicationRecord | None:
+        """Return the record for one exact receipt/output pair, or ``None``.
+
+        The receipt/output-keyed read over the immutable
+        ``UNIQUE (receipt_id, selected_output_ref)`` intent edge: one
+        explicit ``BEGIN``/``COMMIT`` read transaction on the
+        repository's validated connection holds the exact-pair select,
+        the C2a receipt select and strict decode, the intent
+        reconstruction and root binding check, the receipt/intent
+        cross-record check — the decoded receipt's complete ordered
+        ``(ref, sha256)`` outputs must equal the decoded intent's
+        bound sources, so a canonical intent can never bind a foreign
+        ref/hash to a real receipt — and the optional commit select,
+        strict decode, and intent cross-validation inside one SQLite
+        snapshot. ``get`` is never called as a second
+        non-atomic read, and no write-capable or filesystem-verifying
+        path — ``publish``, ``recover``,
+        ``_publication_transaction`` — is ever entered. A present
+        pair is returned exactly as ``get`` would return it:
+        ``PREPARED`` only when no commit row exists, ``COMMITTED``
+        only when its strictly decoded commit row matches its decoded
+        intent on every joined field. No matching pair is ``None`` —
+        a valid but unrelated receipt or ref is never guessed,
+        normalized, or widened.
+
+        The lookup writes nothing, opens no filesystem path, and
+        reads no output bytes: a positive result is a durable record
+        lookup, not a proof. It establishes no child association,
+        Gateway acceptance provenance beyond the decoded C2a receipt
+        row, live publication bytes, currentness, delivery, child
+        success, GREEN, or execution permission, and ``COMMITTED``
+        asserts nothing about the target's present contents.
+
+        Malformed identifiers reject with the fixed request rejection
+        before any SQL runs. A multiply matched pair, a foreign root,
+        a missing, mismatched, or output-disagreeing receipt — a
+        corrupt C2a receipt row included, re-classified onto the C2b
+        corruption class — a tampered intent/commit row, or an
+        unknown record schema fails closed through the existing fixed
+        corruption/conflict classes; a transaction the connection
+        cannot safely start or finish — including one already open by
+        another caller — is the fixed store error, and only a
+        transaction this method started is ever rolled back.
+        """
+
+        try:
+            require_agent_acceptance_receipt_id("receipt_id", receipt_id)
+            require_agent_publication_output_ref(
+                "selected_output_ref", selected_output_ref
+            )
+        except ValueError:
+            raise AgentPublicationRejection(
+                reason=AgentPublicationReason.REQUEST,
+                stage=AgentPublicationStage.REQUEST,
+            ) from None
+        conn = self._conn
+        if conn.in_transaction:
+            # Another caller's transaction already owns the connection:
+            # this lookup cannot safely start its scoped snapshot, and
+            # it must never roll back someone else's work.
+            raise AgentPublicationStoreError(
+                stage=AgentPublicationStage.LOOKUP
+            ) from None
+        try:
+            conn.execute("BEGIN")
+        except Exception:
+            raise AgentPublicationStoreError(
+                stage=AgentPublicationStage.LOOKUP
+            ) from None
+        try:
+            rows = conn.execute(
+                "SELECT * FROM agent_publication_intents "
+                "WHERE receipt_id = ? AND selected_output_ref = ?",
+                (receipt_id, selected_output_ref),
+            ).fetchall()
+            if not rows:
+                conn.execute("COMMIT")
+                return None
+            # The unique edge makes two matched rows impossible in a
+            # genuine store; a multiply matched fixture is corruption,
+            # never an arbitrary pick.
+            if len(rows) != 1:
+                raise AgentPublicationCorruption()
+            intent = decode_publication_intent(rows[0])
+            self._require_intent_root_binding(
+                intent, stage=AgentPublicationStage.LOOKUP
+            )
+            receipt_row = conn.execute(
+                "SELECT * FROM agent_acceptance_receipts WHERE receipt_id = ?",
+                (intent.receipt_id,),
+            ).fetchone()
+            if receipt_row is None:
+                raise AgentPublicationCorruption(
+                    reason=AgentPublicationReason.RECEIPT,
+                    stage=AgentPublicationStage.RECEIPT,
+                )
+            try:
+                receipt = decode_agent_acceptance_receipt(receipt_row)
+            except AgentAcceptanceCorruption:
+                # The C2a decoder's own fixed corruption is
+                # re-classified to the C2b receipt corruption: the
+                # public surface of this repository stays the closed
+                # C2b error taxonomy, and no value-bearing cause or
+                # context travels with the re-classification.
+                raise AgentPublicationCorruption(
+                    reason=AgentPublicationReason.RECEIPT,
+                    stage=AgentPublicationStage.RECEIPT,
+                ) from None
+            if (
+                receipt.receipt_id != intent.receipt_id
+                or receipt.semantic_fingerprint != intent.receipt_fingerprint
+            ):
+                raise AgentPublicationCorruption(
+                    reason=AgentPublicationReason.RECEIPT,
+                    stage=AgentPublicationStage.RECEIPT,
+                )
+            # Cross-record consistency the intent's own decoder cannot
+            # prove: the decoded intent may be internally canonical
+            # yet bind a foreign ref/hash set to this real receipt.
+            # Every receipt output must equal the bound source of the
+            # same position — complete, ordered, ref and digest — so
+            # the selected ref/digest (already proven the agreeing
+            # member of the bound set by the intent decoder) is also
+            # exactly one genuine output of the decoded receipt.
+            receipt_outputs = tuple(
+                (output.ref, output.sha256) for output in receipt.outputs
+            )
+            bound_sources = tuple(
+                (source.output_ref, source.sha256) for source in intent.sources
+            )
+            if receipt_outputs != bound_sources:
+                raise AgentPublicationCorruption(
+                    reason=AgentPublicationReason.RECEIPT,
+                    stage=AgentPublicationStage.RECEIPT,
+                )
+            commit_row = conn.execute(
+                "SELECT * FROM agent_publication_commits WHERE publication_id = ?",
+                (intent.publication_id,),
+            ).fetchone()
+            commit = (
+                None if commit_row is None else decode_publication_commit(commit_row)
+            )
+            if commit is not None and not _commit_matches_intent(commit, intent):
+                raise AgentPublicationCorruption()
+            record = AgentPublicationRecord(
+                publication_id=intent.publication_id,
+                state=(
+                    AgentPublicationState.PREPARED
+                    if commit is None
+                    else AgentPublicationState.COMMITTED
+                ),
+                intent=intent,
+                commit=commit,
+            )
+            conn.execute("COMMIT")
+            return record
+        except (
+            AgentPublicationConflict,
+            AgentPublicationCorruption,
+            AgentPublicationRejection,
+        ):
+            self._rollback()
+            raise
+        except Exception:
+            self._rollback()
+            raise AgentPublicationStoreError(
+                stage=AgentPublicationStage.LOOKUP
+            ) from None
+        except BaseException:
+            self._rollback()
+            raise
 
     # -- root validation -----------------------------------------------------
 
@@ -2319,6 +2497,32 @@ def _canonical_root_identity(resolved: Path) -> str:
     """
 
     return _root_binding_text(resolved).casefold()
+
+
+def _commit_matches_intent(
+    commit: AgentPublicationCommit, intent: AgentPublicationIntent
+) -> bool:
+    """Whether one strictly decoded commit row joins its intent exactly.
+
+    Every joined field the record contract pins: the publication id,
+    the intent fingerprint, the receipt id and fingerprint, the
+    selected output ref and digest, the root identity, and the
+    canonical target identity re-derived from the intent. A decodable
+    commit that disagrees on any of these is corruption, never a
+    record.
+    """
+
+    return (
+        commit.publication_id == intent.publication_id
+        and commit.intent_fingerprint == intent.semantic_fingerprint
+        and commit.receipt_id == intent.receipt_id
+        and commit.receipt_fingerprint == intent.receipt_fingerprint
+        and commit.selected_output_ref == intent.selected_output_ref
+        and commit.selected_output_sha256 == intent.selected_output_sha256
+        and commit.root_identity == intent.root_identity
+        and commit.target_identity
+        == derive_publication_target_identity(intent.root_identity, intent.target_path)
+    )
 
 
 def _same_intent_semantics(

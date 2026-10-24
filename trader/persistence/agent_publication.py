@@ -642,6 +642,19 @@ def require_agent_publication_id(name: str, value: str) -> None:
         _reject(f"{name} must be a derived agent publication id")
 
 
+def require_agent_publication_output_ref(name: str, value: str) -> None:
+    """Require one bounded canonical receipt output ref.
+
+    The public lookup-identifier check consumed by the repository's
+    receipt/output-keyed read handoff: the exact bounded canonical
+    text rule every intent and commit ref field already enforces, so
+    a malformed ref is refused before any SQL runs, and the fixed
+    rejection never echoes the value.
+    """
+
+    _require_ref(name, value)
+
+
 def derive_publication_temp_paths(publication_id: str, nonce: str) -> tuple[str, str]:
     """The protocol-owned temporary marker/snapshot relative paths.
 
