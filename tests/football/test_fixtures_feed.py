@@ -373,3 +373,64 @@ def test_dry_run_reports_pending_names_would_skip(tmp_path):
         "SELECT COUNT(*) FROM provider_team_pending"
     ).fetchone()[0] == 0  # parking lot untouched in dry-run
     warehouse.close()
+
+
+def test_cli_fixtures_feed_default_on_and_opt_out():
+    """#473: --fixtures-feed defaults ON (the i126 daily cron must
+    cover the future-horizon fixtures.csv feed without an argv
+    change), with an explicit --no-fixtures-feed opt-out."""
+    import pytest
+
+    argv = [
+        "--db", "/tmp/i473-unused.db",
+        "--skip-football-data", "--skip-clubelo",
+    ]
+    # default: fixtures_feed resolves True
+    parser_ns = football_ingest._build_parser().parse_args(argv)
+    assert parser_ns.fixtures_feed is True
+    # explicit opt-out
+    parser_ns = football_ingest._build_parser().parse_args(
+        argv + ["--no-fixtures-feed"]
+    )
+    assert parser_ns.fixtures_feed is False
+
+
+def test_cli_feed_failure_fail_soft_continues(tmp_path, monkeypatch):
+    """#474 review P1: a fixtures.csv outage must not take down the
+    rest of the daily ingest (fail-soft, continue to the next pass)."""
+    import pytest
+    from dataclasses import dataclass, field
+    from scripts import football_ingest as fi
+
+    @dataclass
+    class _FakeReport:
+        outcomes: list = field(default_factory=list)
+
+        def summary(self) -> str:
+            return "fake ingest summary"
+
+    def _boom():
+        raise RuntimeError("outage")
+
+    monkeypatch.setattr(fi, "fetch_fixtures_csv", _boom)
+    monkeypatch.setattr(
+        fi, "ingest_free_providers", lambda *a, **k: _FakeReport()
+    )
+    rc = fi.main([
+        "--db", str(tmp_path / "football.db"),
+        "--skip-football-data", "--skip-clubelo",
+        "--season", "2026-27",
+    ])
+    assert rc == 0
+
+
+def test_cli_only_fixtures_feed_conflicts_with_no_flag(tmp_path):
+    """#474 review P3: --only-fixtures-feed + --no-fixtures-feed is
+    rejected loudly instead of silently re-enabling the feed."""
+    import pytest
+
+    with pytest.raises(SystemExit):
+        football_ingest.main([
+            "--db", str(tmp_path / "football.db"),
+            "--no-fixtures-feed", "--only-fixtures-feed",
+        ])

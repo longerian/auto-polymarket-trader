@@ -21,6 +21,9 @@ football.db under pytest):
         --weather-fixture fx-eng-1-2025-26-arsenal-vs-chelsea-league \
         --kickoff "2026-04-11T15:00:00+01:00" --venue london
 
+    (#473) the fixtures.csv upcoming-fixtures feed is ON by default;
+    opt out with --no-fixtures-feed (manual smokes that don't need it).
+
     # secret-safe API-Football injuries+lineups for mapped fixtures
     # (default OFF; requires API_FOOTBALL_KEY via .env.local or env;
     #  quota-metered: 100 requests/day free tier, fail-closed skip)
@@ -194,7 +197,8 @@ def current_season_label(now: datetime | None = None) -> str:
     return f"{start_year}-{(start_year + 1) % 100:02d}"
 
 
-def main(argv: list[str] | None = None) -> int:
+def _build_parser() -> argparse.ArgumentParser:
+    """#473: extracted so tests can assert CLI defaults."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--db",
@@ -224,11 +228,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--fixtures-feed",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
+        default=True,
         help="ingest the Football-Data upcoming-fixtures feed "
         "(fixtures.csv — future schedule identity for Phase D "
-        "snapshots; honors --season/--divisions; manual trigger "
-        "only, no cron)",
+        "snapshots; honors --season/--divisions). Default ON "
+        "(#473: without the feed, future-horizon fixtures are "
+        "missing from the warehouse and feature_snapshot fails "
+        "with fixture_unresolved). Use --no-fixtures-feed to skip.",
     )
     parser.add_argument(
         "--only-fixtures-feed",
@@ -411,6 +418,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="backup directory (default: <db parent>/backups)",
     )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _build_parser()
     args = parser.parse_args(argv)
     # ref #223: derive the in-progress season from the calendar date
     # unless explicitly pinned (tests/smokes may pin a season).
@@ -494,6 +506,11 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     if args.only_fixtures_feed:
+        if args.fixtures_feed is False:
+            parser.error(
+                "--only-fixtures-feed conflicts with "
+                "--no-fixtures-feed"
+            )
         args.fixtures_feed = True
 
     if args.list_pending_teams:
@@ -575,40 +592,53 @@ def main(argv: list[str] | None = None) -> int:
                 parser.error(
                     "--dry-run mutates nothing; " + "; ".join(problems)
                 )
-        feed_payload = fetch_fixtures_csv()
-        feed_report = ingest_football_data_fixtures(
-            warehouse,
-            feed_payload,
-            season_label=season_label,
-            fetched_at=fetched_at,
-            now=fetched_at,
-            divisions=tuple(
-                d.strip() for d in args.divisions.split(",") if d.strip()
-            ),
-            raw_root=raw_root,
-            dry_run=args.dry_run,
-        )
-        line = (
-            f"fixtures feed ({feed_report.provider}/{feed_report.source}): "
-            f"{feed_report.status} fixtures={feed_report.fixtures_written} "
-            f"teams={feed_report.teams_written} "
-            f"observations={feed_report.observations_recorded}"
-        )
-        if feed_report.raw_artifact:
-            line += f" raw={feed_report.raw_artifact}"
-        print(line)
-        pending_rows = warehouse.conn.execute(
-            "SELECT COUNT(*) FROM provider_team_pending"
-        ).fetchone()[0]
-        print(
-            f"  pending teams (parking lot): {pending_rows} "
-            f"(inspect via --list-pending-teams)"
-        )
-        for note in feed_report.notes:
-            print(f"  ! {note}")
-        if feed_report.error:
-            print(f"  ! error={feed_report.error!r}")
-        outcome_reports.append(SimpleNamespace(outcomes=[feed_report]))
+        try:
+            feed_payload = fetch_fixtures_csv()
+            feed_report = ingest_football_data_fixtures(
+                warehouse,
+                feed_payload,
+                season_label=season_label,
+                fetched_at=fetched_at,
+                now=fetched_at,
+                divisions=tuple(
+                    d.strip()
+                    for d in args.divisions.split(",")
+                    if d.strip()
+                ),
+                raw_root=raw_root,
+                dry_run=args.dry_run,
+            )
+        except Exception as exc:  # #474 review P1: fail-soft — a
+            # fixtures.csv outage must never take down the season/
+            # elo/understat pass that the daily cron still delivers.
+            print(f"fixtures feed FAILED (continuing): {exc!r}")
+            feed_report = None
+            if args.only_fixtures_feed:
+                # feed-only run: nothing else executes, surface it
+                warehouse.close()
+                return 1
+        if feed_report is not None:
+            line = (
+                f"fixtures feed ({feed_report.provider}/{feed_report.source}): "
+                f"{feed_report.status} fixtures={feed_report.fixtures_written} "
+                f"teams={feed_report.teams_written} "
+                f"observations={feed_report.observations_recorded}"
+            )
+            if feed_report.raw_artifact:
+                line += f" raw={feed_report.raw_artifact}"
+            print(line)
+            pending_rows = warehouse.conn.execute(
+                "SELECT COUNT(*) FROM provider_team_pending"
+            ).fetchone()[0]
+            print(
+                f"  pending teams (parking lot): {pending_rows} "
+                f"(inspect via --list-pending-teams)"
+            )
+            for note in feed_report.notes:
+                print(f"  ! {note}")
+            if feed_report.error:
+                print(f"  ! error={feed_report.error!r}")
+            outcome_reports.append(SimpleNamespace(outcomes=[feed_report]))
 
     if args.only_fixtures_feed:
         # Review P2-2/P2-3: feed-only run short-circuits here — it
