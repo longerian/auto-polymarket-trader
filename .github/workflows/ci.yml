@@ -59,7 +59,11 @@ jobs:
           # from productionresultssa blob storage on every run; self-hosted
           # persistent venv makes the remote cache redundant (quota burn fix).
       - name: Install dependencies
-        run: pip install -e ".[dev]"
+        # v3-prefect-poc: optional extra for the V3-05A local Prefect
+        # operational POC (ADR
+        # docs/architecture/2026-10-25-v3-05a-prefect-local-operational-poc-adr.md).
+        # Full-suite and v3-characterization installs stay unchanged.
+        run: pip install -e ".[dev,v3-prefect-poc]"
       - name: Focused deterministic contract tests
         run: >
           pytest tests/test_delegation.py
@@ -75,6 +79,7 @@ jobs:
           tests/test_strategy_management.py
           tests/test_strategy_versions.py
           tests/test_packaging.py
+          tests/test_v3_sidecar_prefect_poc.py
           -q
 
   full-suite:

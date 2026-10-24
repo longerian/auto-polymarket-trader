@@ -1,0 +1,2365 @@
+"""Hermetic fixture-only characterization of the V3-05A Prefect POC.
+
+Implements the acceptance matrix of the frozen boundary ADR
+``docs/architecture/2026-10-25-v3-05a-prefect-local-operational-poc-adr.md``
+against ``trader/runtime/sidecar_prefect_poc.py``:
+
+- a fixture port returning one existing immutable V3 continuation
+  projection value: flow/task completes, the observation is
+  inspectable, and the fixture DomainJob snapshot plus checkpoint
+  prefix stay byte/value-equal before and after;
+- a fixture port raising a fixed exception: failure is observable as
+  failed, the exception surface carries no fixture secret, and no
+  retry occurs;
+- a deterministic fixture-bounded deadline: the timeout/failure is
+  observable in the run result/state — the portable timeout
+  contract, because the fixture owns the deadline and needs no
+  platform-specific interruption — plus a characterization of the
+  native task bound that claims no uniform outcome: the pinned
+  version's sync cancellation is an unconditional no-op on Windows
+  (its cancellation module yields a null scope for every sync scope
+  there), while the official docs and its POSIX alarm scope allow
+  interrupting blocking work from the main thread, so the exact-head
+  CI run demonstrates each platform's actual behavior;
+- ambient runtime isolation: one fresh temporary Prefect state root
+  (a managed TemporaryDirectory removed — and asserted removed —
+  after the ephemeral loopback Prefect process stops), every ambient
+  ``PREFECT_*`` override scrubbed before the first Prefect import
+  and exactly five pinned values set instead (temp
+  ``PREFECT_HOME``, a temp ``PREFECT_PROFILES_PATH`` holding an
+  explicit local ephemeral-only test profile — a pin over PROFILE
+  DISCOVERY only: the pinned Prefect 3.8.8 also builds dotenv
+  (``.env``), ``prefect.toml``, and ``Path("pyproject.toml")``
+  pydantic settings sources against the process cwd at every
+  settings construction, independently of the profiles path, so
+  scrubbing the environment cannot stop a caller's ``.env`` or
+  project config from being consumed as settings — which is why
+  every Prefect settings construction (the first Prefect imports
+  and every flow/task invocation, where the ephemeral subprocess
+  inherits the cwd and builds its own settings) runs from an
+  isolated empty cwd inside the temporary root, with the caller's
+  cwd restored as each boundary ends so no unrelated test ever runs
+  from there — analytics
+  off, UI off, server API host ``127.0.0.1`` with a dynamic port;
+  the caller's environment is restored only after the ephemeral
+  process has stopped and the temporary root is removed, so it is
+  never left pointing at a deleted path — and a teardown step that
+  fails surfaces its primary error with the run pins scrubbed
+  rather than left naming a partially removed root — and an import
+  that fails after the scrub, before any session fixture exists,
+  aborts through the same order in compressed form: the caller's
+  cwd comes back first (Windows cannot remove the current
+  directory), the fresh root
+  is removed, the caller's exact environment is restored, and the
+  identical import error re-raises), the background
+  API log and
+  event workers drained while the ephemeral process still serves
+  them (their interpreter-exit drain would otherwise retry the last
+  batch against the stopped server and stall process exit after the
+  summary prints), a non-loopback socket guard, a repo ``data/``
+  open audit guard, and a repository-tree sentinel that prunes
+  ``data/`` (and bookkeeping directories) before traversal — never
+  listing, statting, or opening anything inside them — proving no
+  repo-local state or artifacts;
+- dependency/import boundary: the production package requires no
+  Prefect, pure domain imports load no Prefect, no production module
+  imports the adapter, and the adapter surface stays frozen at one
+  port, one task, one flow.
+
+Prefect COMPLETED, process exit, and any task/flow result are
+operational observations only: nothing here advances a DomainJob or
+checkpoint, and no semantic outcome is created, validated, upgraded,
+or verified — any green value stays an unverified claim (g1, L-015).
+
+The Prefect-dependent tests skip when the optional ``v3-prefect-poc``
+extra is absent (e.g. the full suite without the extra): the extra is
+installed by the focused POC CI job, which is where these tests run.
+The static boundary tests run everywhere.
+"""
+
+import ast
+import builtins
+import hashlib
+import importlib.util
+import inspect
+import json
+import os
+import pickle
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import tomllib
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from types import SimpleNamespace
+from urllib.parse import urlsplit
+
+import pytest
+
+from trader.jobs import (
+    DAILY_REVIEW_SIDECAR_JOB_TYPE,
+    SIDECAR_CHECKPOINT_SCHEMA_VERSION,
+    SIDECAR_OCCURRENCE_SCHEMA_VERSION,
+    DailyReviewSidecarContinuationProjection,
+    DailyReviewSidecarOccurrence,
+    DomainJob,
+    JobIdentity,
+    JobStatus,
+    JobSubjectType,
+    SidecarCheckpointRecord,
+    SidecarEvidenceRef,
+    project_daily_review_sidecar_continuation,
+    sidecar_boundary_for_sequence,
+)
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+REPO_DATA_ROOT = PROJECT_ROOT / "data"
+
+#: The caller's cwd at module import, before any Prefect boundary
+#: runs: every ``_isolated_prefect_cwd`` exit restores it, so tests
+#: can prove no boundary left the process running from the temporary
+#: state root.
+_MODULE_IMPORT_CWD = Path.cwd()
+
+#: Sentinel held only inside fixture objects; no failure surface may
+#: ever render it.
+FIXTURE_SECRET = "v3-05a-fixture-secret-5f2c9b-not-for-any-surface"
+
+FIXED_READ_FAILURE_TEXT = "fixed fixture continuation read failure"
+BOUNDED_DEADLINE_TEXT = "fixed fixture bounded continuation read deadline elapsed"
+
+#: The only ``PREFECT_*`` variables the run may carry: every other
+#: ambient Prefect override — API/database/cloud connection URLs,
+#: server hosts or ports, profile selections, keys, telemetry — is
+#: scrubbed before the first Prefect import so no user configuration
+#: can route run state outside the temporary root or bind beyond
+#: loopback. Environment scrubbing alone is NOT sufficient: the
+#: cwd-relative ``.env``/``prefect.toml``/``pyproject.toml``
+#: settings sources Prefect builds at every settings construction
+#: never consult ``PREFECT_*`` names at all — that isolation is
+#: ``_isolated_prefect_cwd``'s job.
+_PREFECT_TEST_ENV_ALLOWLIST = frozenset(
+    {
+        "PREFECT_HOME",
+        "PREFECT_PROFILES_PATH",
+        "PREFECT_SERVER_ANALYTICS_ENABLED",
+        "PREFECT_UI_ENABLED",
+        "PREFECT_SERVER_API_HOST",
+    }
+)
+
+#: The explicit test profile written inside the managed temporary
+#: state root: exactly one local profile that enables only the
+#: documented ephemeral loopback API — no API/database/cloud URL, no
+#: host or port, no key — and is selected as active, so the run never
+#: depends on the packaged default profiles' active choice.
+_TEST_PROFILE_NAME = "v3-05a-local-poc"
+
+_TEST_PROFILE_FILE_BODY = (
+    f'active = "{_TEST_PROFILE_NAME}"\n'
+    "\n"
+    f"[profiles.{_TEST_PROFILE_NAME}]\n"
+    'PREFECT_SERVER_EPHEMERAL_ENABLED = "true"\n'
+)
+
+#: The profile file name inside the temporary state root.
+_TEST_PROFILE_FILE_NAME = "profiles.toml"
+
+#: Name of the isolated empty working directory inside the temporary
+#: state root from which every Prefect settings construction runs
+#: (see ``_isolated_prefect_cwd``). It is created empty and nothing
+#: config-named is ever written under the root, so the cwd-relative
+#: ``.env``/``prefect.toml``/``pyproject.toml`` settings sources
+#: Prefect 3.8.8 builds at every settings construction resolve
+#: against a directory that cannot hold a caller configuration
+#: file.
+_ISOLATED_RUN_CWD_DIR_NAME = "run-cwd"
+
+#: Directory names pruned from the sentinel traversal BEFORE descent:
+#: test-process bookkeeping, plus ``data`` — the repository
+#: business-state subtree a run must never traverse, list, stat, or
+#: open anything inside of.
+_TREE_SENTINEL_PRUNED_DIRS = {
+    ".git",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    ".venv-prefect-poc",
+    "auto_polymarket_trader.egg-info",
+    "data",
+}
+
+#: How long the session finalizer keeps retrying the temporary
+#: state-root removal while Windows releases the sqlite WAL sidecar
+#: locks held by the freshly stopped ephemeral server. A module-level
+#: constant so the focused finalizer-policy test can collapse the
+#: window without touching the real one.
+_STATE_ROOT_CLEANUP_RETRY_SECONDS = 10.0
+
+
+def _scrub_and_pin_prefect_environment(state_root: str) -> dict[str, str]:
+    """Scrub every ambient ``PREFECT_*`` override, then pin the run.
+
+    Snapshots each scrubbed name and value into the returned dict —
+    held only in memory by ``POC`` so the session teardown can restore
+    the caller's environment verbatim — and pins exactly: the temp
+    ``PREFECT_HOME`` at the caller-managed fresh temporary root
+    (removed after the ephemeral Prefect process stops), a temp
+    ``PREFECT_PROFILES_PATH`` at the explicit test profile written
+    inside that root (pinning PROFILE DISCOVERY — which file supplies
+    the active profile — so a dotenv ``.env``, ``prefect.toml``, or
+    ``pyproject.toml`` in the working directory cannot redirect
+    profile selection, and the run never depends on the packaged
+    default profiles' active choice), analytics and
+    UI disabled, and the server API host pinned to loopback — the
+    port stays dynamic. The profiles-path pin does NOT stop those
+    same files being consumed as SETTINGS: Prefect 3.8.8 builds its
+    dotenv/toml settings sources from the process cwd at every
+    settings construction independently of the profiles path — that
+    isolation is ``_isolated_prefect_cwd``'s job. With every override
+    scrubbed, the home pinned, the only active profile carrying no
+    setting but the ephemeral flag, and every settings construction
+    running from the isolated empty cwd, the effective sqlite API
+    database can resolve nowhere but ``<state_root>/prefect.db``.
+    The only path touched is
+    the profile file inside ``state_root``; must run before the first
+    ``import prefect``, which would otherwise also create
+    ``<user home>/.prefect`` immediately.
+    """
+
+    saved: dict[str, str] = {}
+    for name in list(os.environ):
+        if name.startswith("PREFECT_"):
+            saved[name] = os.environ.pop(name)
+    profiles_path = Path(state_root) / _TEST_PROFILE_FILE_NAME
+    profiles_path.write_text(_TEST_PROFILE_FILE_BODY, encoding="utf-8")
+    os.environ["PREFECT_HOME"] = state_root
+    os.environ["PREFECT_PROFILES_PATH"] = str(profiles_path)
+    os.environ["PREFECT_SERVER_ANALYTICS_ENABLED"] = "false"
+    os.environ["PREFECT_UI_ENABLED"] = "false"
+    os.environ["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
+    return saved
+
+
+def _restore_ambient_prefect_environment(saved: dict[str, str]) -> None:
+    """Restore the caller's ``PREFECT_*`` environment after the run."""
+
+    for name in list(os.environ):
+        if name.startswith("PREFECT_"):
+            del os.environ[name]
+    os.environ.update(saved)
+
+
+@contextmanager
+def _isolated_prefect_cwd(isolated_cwd: Path) -> Iterator[Path]:
+    """Run one Prefect boundary from the isolated empty run cwd.
+
+    Prefect 3.8.8 configures ``PrefectBaseSettings`` with
+    ``env_file=".env"`` and ``toml_file="prefect.toml"`` and adds a
+    ``PyprojectTomlConfigSettingsSource`` over ``Path("pyproject.toml")``
+    — all resolved against the CURRENT WORKING DIRECTORY at every
+    settings construction, independently of
+    ``PREFECT_PROFILES_PATH`` (which pins only profile discovery).
+    Scrubbing every ambient ``PREFECT_*`` override therefore cannot
+    stop a caller's ``.env`` or project config from being consumed:
+    a caller-configured ``PREFECT_API_URL`` or
+    ``PREFECT_API_DATABASE_CONNECTION_URL`` in those files would
+    route run state outside the temporary root. Every boundary that
+    can construct Prefect settings — the first Prefect imports
+    (where ``prefect.context`` builds the process-global settings
+    context at import time) and every actual flow/task invocation
+    (where the ephemeral server subprocess inherits the parent's
+    cwd via ``subprocess.Popen`` and builds its own settings, and
+    the engine may re-read settings) — runs from ``isolated_cwd``,
+    an empty directory inside the caller-managed temporary state
+    root that no caller config file can exist in. The caller's cwd
+    is restored in ``finally`` as each boundary ends, so no pytest
+    test — in this file or any other — runs from the temporary
+    root, and the root is never the parent process's cwd when it is
+    deleted (Windows cannot remove the current directory); the
+    ephemeral subprocess's inherited cwd is released before then by
+    the frozen teardown order, which stops and reaps the server
+    before removing the root.
+    """
+
+    caller_cwd = Path.cwd()
+    os.chdir(isolated_cwd)
+    try:
+        yield isolated_cwd
+    finally:
+        os.chdir(caller_cwd)
+
+
+def _import_poc_surface() -> SimpleNamespace:
+    """Import the Prefect surface and the adapter behind the pinned run.
+
+    Every import that can fail after the state root exists and the
+    caller's ``PREFECT_*`` environment is scrubbed lives in this one
+    step behind the loader's guard, so a failure aborts through the
+    loader's cleanup-restore-reraise policy instead of leaking the
+    root and the run pins with no session fixture to clean either.
+    """
+
+    import prefect.server.api.server as prefect_server_module
+    import prefect.settings as prefect_settings_module
+    import prefect.settings.profiles as prefect_profiles_module
+    from prefect.events.worker import EventsWorker
+    from prefect.logging.handlers import APILogWorker
+    from prefect.server.api.server import SubprocessASGIServer
+
+    from trader.runtime import sidecar_prefect_poc
+
+    return SimpleNamespace(
+        prefect_server_module=prefect_server_module,
+        prefect_settings_module=prefect_settings_module,
+        prefect_profiles_module=prefect_profiles_module,
+        subprocess_asgi_server=SubprocessASGIServer,
+        api_log_worker=APILogWorker,
+        events_worker=EventsWorker,
+        adapter=sidecar_prefect_poc,
+    )
+
+
+def _load_poc_modules() -> SimpleNamespace | None:
+    """Import Prefect and the adapter lazily behind the environment.
+
+    Returns ``None`` when the optional extra is not installed so the
+    module collects (and the static boundary tests still run) in any
+    environment; Prefect-dependent tests then skip explicitly.
+
+    The imports run from the isolated empty run cwd inside the state
+    root (``_isolated_prefect_cwd``): ``import prefect.context``
+    constructs the process-global settings — and with it the
+    cwd-relative ``.env``/``prefect.toml``/``pyproject.toml``
+    settings sources — at import time, so the first import is itself
+    a settings construction that must not observe the caller's
+    working directory.
+
+    A Prefect/adapter import that fails — including an interrupt
+    mid-import — after the state root exists and the caller's
+    ``PREFECT_*`` environment is scrubbed never reaches a session
+    fixture: no server was started, so there is nothing to stop, and
+    the loader aborts through the frozen teardown policy in compressed
+    form right here. The caller's cwd is restored first (the guard's
+    ``finally`` — Windows cannot remove the current directory), the
+    temporary root is removed next, then the
+    caller's exact saved environment is restored (never left naming a
+    removed root), then the identical import error re-raises; a
+    removal that itself fails cannot mask that error (first error
+    wins, as in ``_finalize_prefect_state_root``).
+    """
+
+    if importlib.util.find_spec("prefect") is None:
+        return None
+    state_root_manager = tempfile.TemporaryDirectory(
+        prefix="v3-05a-prefect-state-"
+    )
+    saved_ambient_prefect_env = _scrub_and_pin_prefect_environment(
+        state_root_manager.name
+    )
+    isolated_cwd = Path(state_root_manager.name) / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    try:
+        with _isolated_prefect_cwd(isolated_cwd):
+            poc_surface = _import_poc_surface()
+    except BaseException:
+        # No server exists on this abort path, so removing the root is
+        # unconditionally safe — nothing holds handles inside it, and
+        # one attempt needs no retry. The guard's finally has already
+        # restored the caller's cwd, so Windows can remove the root. A
+        # removal failure here is
+        # secondary to the import error: it must neither mask it nor
+        # skip the restore, whose delete-everything-then-reinstate
+        # step clears every run pin before the saved names return.
+        try:
+            state_root_manager.cleanup()
+        except Exception:
+            pass
+        _restore_ambient_prefect_environment(saved_ambient_prefect_env)
+        raise
+    return SimpleNamespace(
+        **vars(poc_surface),
+        state_root=Path(state_root_manager.name),
+        state_root_manager=state_root_manager,
+        saved_ambient_prefect_env=saved_ambient_prefect_env,
+        isolated_cwd=isolated_cwd,
+    )
+
+
+POC = _load_poc_modules()
+
+requires_prefect_poc = pytest.mark.skipif(
+    POC is None,
+    reason=(
+        "optional extra v3-prefect-poc (prefect==3.8.8) is not "
+        "installed in this environment; the focused POC CI job "
+        "installs it"
+    ),
+)
+
+
+# -- fixture business values (pure, in-memory, immutable) ---------------------
+
+NOW = datetime(2026, 10, 25, 12, 0, tzinfo=UTC)
+LATER = NOW + timedelta(minutes=5)
+FURTHER = NOW + timedelta(minutes=10)
+LEASE_UNTIL = NOW + timedelta(hours=1)
+SHA_A = "a" * 64
+SHA_B = "b" * 64
+SHA_C = "c" * 64
+
+#: The fixture checkpoint prefix: three records (prepare intent,
+#: prepare completed, spawn intent) of the fixed V3-04V1 chain.
+FIXTURE_CHECKPOINT_COUNT = 3
+
+
+def _parent_job() -> DomainJob:
+    """One valid RUNNING parent snapshot; fixed lifecycle facts."""
+
+    return DomainJob(
+        identity=JobIdentity(
+            job_id="job-v3-05a-1",
+            job_type=DAILY_REVIEW_SIDECAR_JOB_TYPE,
+            subject_type=JobSubjectType.OCCURRENCE,
+            subject_id="occ-v3-05a-1",
+            idempotency_key="idem-v3-05a-1",
+        ),
+        status=JobStatus.RUNNING,
+        scheduled_at=NOW,
+        deadline_at=NOW + timedelta(hours=4),
+        attempt_count=1,
+        max_attempts=3,
+        input_ref="runs/run-v3-05a-1/inputs.json",
+        input_hash=SHA_A,
+        created_at=NOW - timedelta(minutes=5),
+        lease_owner="worker-v3-05a",
+        claim_token="token-v3-05a",
+        lease_until=LEASE_UNTIL,
+        started_at=NOW,
+    )
+
+
+def _checkpoint_chain(count: int = FIXTURE_CHECKPOINT_COUNT) -> tuple:
+    """One valid domain-shaped durable prefix of exactly ``count``."""
+
+    records: list[SidecarCheckpointRecord] = []
+    for sequence in range(1, count + 1):
+        phase, kind = sidecar_boundary_for_sequence(sequence)
+        predecessor = records[-1] if records else None
+        records.append(
+            SidecarCheckpointRecord(
+                checkpoint_id=f"checkpoint-{sequence}",
+                schema_version=SIDECAR_CHECKPOINT_SCHEMA_VERSION,
+                occurrence_id="occ-v3-05a-1",
+                parent_job_id="job-v3-05a-1",
+                sequence=sequence,
+                phase=phase,
+                kind=kind,
+                idempotency_key=f"k-{sequence}",
+                operation_key=f"op-{phase.value}",
+                semantic_fingerprint=SHA_C,
+                authorized_attempt_count=1,
+                occurred_at=LATER + timedelta(minutes=sequence),
+                recorded_at=FURTHER,
+                predecessor_checkpoint_id=(
+                    None if predecessor is None else predecessor.checkpoint_id
+                ),
+                predecessor_fingerprint=(
+                    None if predecessor is None else predecessor.semantic_fingerprint
+                ),
+                evidence=(
+                    SidecarEvidenceRef(ref=f"evidence://{sequence}", sha256=SHA_B),
+                ),
+            )
+        )
+    return tuple(records)
+
+
+def _occurrence() -> DailyReviewSidecarOccurrence:
+    return DailyReviewSidecarOccurrence(
+        occurrence_id="occ-v3-05a-1",
+        occurrence_schema_version=SIDECAR_OCCURRENCE_SCHEMA_VERSION,
+        parent_job=_parent_job(),
+        parent_job_fingerprint=SHA_C,
+        registered_at=NOW,
+        checkpoints=_checkpoint_chain(),
+    )
+
+
+def _digest(value: object) -> str:
+    return hashlib.sha256(pickle.dumps(value, protocol=5)).hexdigest()
+
+
+def _business_snapshot(parent: DomainJob, checkpoints: tuple) -> tuple[str, str]:
+    """Byte-level snapshot of the fixture DomainJob and prefix."""
+
+    return (_digest(parent), _digest(checkpoints))
+
+
+def _repo_tree_snapshot(root: Path | None = None) -> dict[str, tuple[int, int]]:
+    """Size/mtime snapshot of repo files outside pruned subtrees.
+
+    ``os.walk`` with in-place ``dirnames`` pruning so no pruned
+    directory — crucially the repo ``data`` business-state subtree —
+    is ever descended into: nothing inside a pruned subtree is
+    listed, statted, or opened by the sentinel.
+    """
+
+    base = PROJECT_ROOT if root is None else root
+    snapshot: dict[str, tuple[int, int]] = {}
+    for directory, subdirectories, filenames in os.walk(base):
+        subdirectories[:] = [
+            name for name in subdirectories if name not in _TREE_SENTINEL_PRUNED_DIRS
+        ]
+        for filename in filenames:
+            if filename.endswith(".pyc"):
+                continue
+            path = Path(directory) / filename
+            stat = path.stat()
+            snapshot[str(path.relative_to(base))] = (
+                stat.st_size,
+                stat.st_mtime_ns,
+            )
+    return snapshot
+
+
+# -- fixture port fakes --------------------------------------------------------
+
+
+class _FixturePort:
+    """Base fake: counts calls, holds the secret, renders nothing."""
+
+    def __init__(self, *, secret: str = FIXTURE_SECRET) -> None:
+        self._secret = secret
+        self.calls = 0
+
+    def __repr__(self) -> str:  # Prefect renders parameters/logs
+        return "<v3-05a fixture continuation read port>"
+
+
+class _ReturningFixturePort(_FixturePort):
+    """Returns one existing immutable projection value."""
+
+    def __init__(self, value: object, **kwargs: object) -> None:
+        super().__init__(**kwargs)
+        self._value = value
+
+    def read_continuation(self) -> object:
+        self.calls += 1
+        return self._value
+
+
+class _RaisingFixturePort(_FixturePort):
+    """Raises one fixed, secret-free exception."""
+
+    def read_continuation(self) -> object:
+        self.calls += 1
+        raise RuntimeError(FIXED_READ_FAILURE_TEXT)
+
+
+class _BoundedDeadlineFixturePort(_FixturePort):
+    """Self-bounded deterministic deadline; no thread interruption.
+
+    Sleeps in small slices until its fixed deadline, then raises one
+    fixed ``TimeoutError``: the timeout observation relies only on the
+    fixture's own deadline, never on Prefect interrupting a blocking
+    worker thread (the docs caveat the ADR quotes).
+    """
+
+    def __init__(self, deadline_seconds: float, **kwargs: object) -> None:
+        super().__init__(**kwargs)
+        self._deadline_seconds = deadline_seconds
+
+    def read_continuation(self) -> object:
+        self.calls += 1
+        deadline = time.monotonic() + self._deadline_seconds
+        while time.monotonic() < deadline:
+            time.sleep(0.02)
+        raise TimeoutError(BOUNDED_DEADLINE_TEXT)
+
+
+class _OverrunningFixturePort(_ReturningFixturePort):
+    """Blocks past the task bound, then returns the value normally."""
+
+    def __init__(
+        self, value: object, overrun_seconds: float, **kwargs: object
+    ) -> None:
+        super().__init__(value, **kwargs)
+        self._overrun_seconds = overrun_seconds
+
+    def read_continuation(self) -> object:
+        self.calls += 1
+        time.sleep(self._overrun_seconds)
+        return self._value
+
+
+# -- hermetic environment fixtures ---------------------------------------------
+
+
+def _finalize_prefect_state_root(poc: SimpleNamespace) -> None:
+    """Tear one run down in the frozen order, exception-safely.
+
+    Drains the background API log/event workers while the ephemeral
+    server still serves them, stops and reaps the server, removes the
+    temporary state root only once the server is confirmed stopped,
+    and restores the caller's exact saved ``PREFECT_*`` environment
+    only once the root is confirmed removed. No step's failure may
+    abort the ordering or the environment policy, and no teardown
+    failure is ever swallowed as success: the first drain or stop
+    error is recorded while the leak-preventing order still runs —
+    every later step still executes — and, once the policy completes
+    cleanly (server confirmed stopped, root confirmed removed,
+    environment restored verbatim), that first error re-raises as the
+    identical object. Failures that make clean completion impossible
+    supersede it as the primary error instead: a server that never
+    confirmed stopped leaves the root untouched (the pinned overrides
+    still name an existing path, and the stop/reap failure is the
+    primary error), while a removal that was attempted but never
+    confirmed — any cleanup exception, not only ``PermissionError``
+    (which alone is retried, while Windows releases the sqlite WAL
+    sidecar locks), or a cleanup that returns with the root still
+    present — leaves the root's on-disk state indeterminate
+    (``TemporaryDirectory`` cleanup removes files one by one and may
+    raise partway), so the run-pinned ``PREFECT_*`` overrides are
+    scrubbed — never left naming a deleted or partially removed path
+    — the caller's saved environment stays unrestored (restore
+    requires confirmed removal), and the primary cleanup error
+    re-raises there too, as the identical object.
+    """
+
+    # Ship and stop the background API log/event workers while the
+    # ephemeral server is still serving them. Prefect
+    # registers their drain via threading._register_atexit, so an
+    # undrained worker would, at interpreter shutdown — after the
+    # pytest summary has already printed — retry its last batch
+    # against the stopped server (connection failures and 502s
+    # are retried with backoff), stalling process exit for
+    # minutes or, against a black-holed port, indefinitely.
+    teardown_error: Exception | None = None
+    for worker in (poc.api_log_worker, poc.events_worker):
+        try:
+            worker.drain_all(timeout=10)
+        except Exception as error:
+            # Record the first teardown failure — it re-raises after
+            # the policy below — but keep the order running: the
+            # remaining drain and the stop are still needed to
+            # prevent the leaks this teardown exists to prevent.
+            if teardown_error is None:
+                teardown_error = error
+    # Stop the ephemeral loopback server while the streams are
+    # still open (Prefect's own atexit handler would otherwise
+    # log after pytest closed capture) and bound its lifecycle to
+    # this test session rather than to interpreter exit, then
+    # prove the subprocess was terminated and reaped.
+    server = poc.subprocess_asgi_server()
+    try:
+        server.stop()
+    except Exception as error:
+        # Same recording policy: the stop still had its chance to
+        # reap the subprocess, and its failure re-raises after the
+        # policy unless a surviving server or a failed removal —
+        # strictly worse outcomes — supersede it as the primary
+        # error. First error wins.
+        if teardown_error is None:
+            teardown_error = error
+    server_stopped = server.server_process is None and server.running is False
+    # Remove the fresh temporary state root only after the
+    # ephemeral process has confirmed stopped (it holds the sqlite
+    # handles inside the root), retrying briefly while Windows
+    # releases the WAL sidecar locks, and prove the cleanup happened.
+    root_removed = False
+    cleanup_error: Exception | None = None
+    if server_stopped:
+        deadline = time.monotonic() + _STATE_ROOT_CLEANUP_RETRY_SECONDS
+        while True:
+            try:
+                poc.state_root_manager.cleanup()
+                root_removed = not poc.state_root.exists()
+                break
+            except Exception as error:
+                # Every failure leaves removal unconfirmed — the root
+                # may be partially removed — so none may escape around
+                # the scrub-then-raise policy below, where the run
+                # pins stop naming an indeterminate path. Only the
+                # Windows WAL PermissionError is worth retrying; any
+                # other failure breaks out immediately as the primary
+                # cleanup error.
+                cleanup_error = error
+                if not isinstance(error, PermissionError):
+                    break
+                if time.monotonic() >= deadline:
+                    break
+                time.sleep(0.1)
+    if root_removed:
+        # Hand the caller's PREFECT_* environment back verbatim, from
+        # the in-memory snapshot taken before the first import — only
+        # now that the server has stopped and the root is gone, so
+        # the restored environment never points at a deleted path —
+        # and only then surface a recorded teardown error, so a
+        # drain or stop failure is never swallowed as success.
+        _restore_ambient_prefect_environment(poc.saved_ambient_prefect_env)
+        if teardown_error is not None:
+            raise teardown_error
+    elif server_stopped:
+        # Removal was attempted but never confirmed: the root's
+        # on-disk state is indeterminate, so scrub the run-pinned
+        # PREFECT_* overrides rather than leave them naming a deleted
+        # or partially removed path, keep the caller's saved
+        # environment unrestored, and raise the primary error.
+        for name in list(os.environ):
+            if name.startswith("PREFECT_"):
+                del os.environ[name]
+        if cleanup_error is not None:
+            raise cleanup_error
+        assert not poc.state_root.exists(), (
+            "temporary Prefect state root still present after cleanup"
+        )
+    else:
+        # The server never confirmed stopped: the root was never
+        # touched, so the pinned overrides still name an existing
+        # path and the stop/reap failure is the primary error.
+        assert server.server_process is None, (
+            "ephemeral server subprocess was not stopped and reaped"
+        )
+        assert server.running is False, "ephemeral server still running"
+
+
+@pytest.fixture(scope="session")
+def prefect_state_root():
+    """The run's single fresh temporary Prefect state root.
+
+    Prefect 3.8.8's ephemeral-boot health poll builds a bare
+    ``httpx.Client()`` (5s default per-request timeout) and does not
+    catch ``ReadTimeout``; on slow-starting self-hosted runners the
+    first ``/api/health`` can exceed it, so the session raises the
+    default timeout for that poll only. All traffic stays loopback.
+    Finalization runs ``_finalize_prefect_state_root`` — the frozen
+    order and failure policy are documented and unit-proven there —
+    and only then asserts no non-daemon thread outlives the session.
+    """
+
+    if POC is None:  # pragma: no cover - guarded by skipif marker
+        pytest.skip("prefect POC extra not installed")
+    server_module = POC.prefect_server_module
+    real_client = server_module.httpx.Client
+
+    class _PatientPollClient(real_client):
+        def __init__(self, *args, **kwargs) -> None:
+            kwargs.setdefault("timeout", 90.0)
+            super().__init__(*args, **kwargs)
+
+    server_module.httpx.Client = _PatientPollClient
+    try:
+        yield POC.state_root
+    finally:
+        server_module.httpx.Client = real_client
+        _finalize_prefect_state_root(POC)
+        # No Prefect-owned non-daemon thread may outlive the session:
+        # the interpreter joins non-daemon threads only after the
+        # registered exit drains have already run, so any survivor
+        # here is exactly what turns "summary printed" into "process
+        # did not exit".
+        stragglers = [
+            thread
+            for thread in threading.enumerate()
+            if thread is not threading.main_thread() and not thread.daemon
+        ]
+        assert stragglers == [], (
+            f"non-daemon threads outlived the session: {stragglers}"
+        )
+
+
+_DATA_AUDIT: dict = {"armed": False, "violations": [], "prefixes": ()}
+
+
+def _data_open_audit_hook(event, args):
+    if event == "open" and _DATA_AUDIT["armed"]:
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            prefixes = _DATA_AUDIT["prefixes"]
+            if normalized.startswith(prefixes):
+                _DATA_AUDIT["violations"].append(os.fsdecode(target))
+
+
+@pytest.fixture(scope="session")
+def data_open_auditor():
+    """Install (once) the repo ``data/`` open audit hook."""
+
+    data_root = os.path.normcase(str(REPO_DATA_ROOT))
+    _DATA_AUDIT["prefixes"] = (data_root + os.sep, data_root)
+    sys.addaudithook(_data_open_audit_hook)
+    yield
+
+
+@pytest.fixture()
+def data_open_guard(data_open_auditor):
+    """Fail if anything opens a repo ``data/`` path during a scenario."""
+
+    _DATA_AUDIT["armed"] = True
+    before = list(_DATA_AUDIT["violations"])
+    try:
+        yield
+    finally:
+        _DATA_AUDIT["armed"] = False
+        new = _DATA_AUDIT["violations"][len(before):]
+    assert new == [], f"repo data/ paths opened during the scenario: {new}"
+
+
+@pytest.fixture()
+def loopback_socket_guard():
+    """Forbid every non-loopback socket connection attempt."""
+
+    allowed = {"127.0.0.1", "localhost", "::1", "::ffff:127.0.0.1", ""}
+    attempts: list[object] = []
+    real_connect = socket.socket.connect
+    real_connect_ex = socket.socket.connect_ex
+
+    def _host(address):
+        return address[0] if isinstance(address, tuple) else address
+
+    def guarded_connect(self, address):
+        host = _host(address)
+        if host not in allowed and not str(host).startswith("127."):
+            attempts.append(address)
+            raise AssertionError(f"non-loopback connect attempted: {address!r}")
+        return real_connect(self, address)
+
+    def guarded_connect_ex(self, address):
+        host = _host(address)
+        if host not in allowed and not str(host).startswith("127."):
+            attempts.append(address)
+            raise AssertionError(f"non-loopback connect attempted: {address!r}")
+        return real_connect_ex(self, address)
+
+    socket.socket.connect = guarded_connect
+    socket.socket.connect_ex = guarded_connect_ex
+    try:
+        yield attempts
+    finally:
+        socket.socket.connect = real_connect
+        socket.socket.connect_ex = real_connect_ex
+
+
+@pytest.fixture()
+def repo_tree_sentinel():
+    """Fail if a scenario leaves or changes any repo-local file.
+
+    The snapshot prunes ``data/`` before traversal: the sentinel
+    itself never lists, stats, or opens anything inside the repo
+    business-state subtree.
+    """
+
+    before = _repo_tree_snapshot()
+    yield
+    after = _repo_tree_snapshot()
+    assert after == before, (
+        "repository tree changed during the scenario: "
+        f"created={sorted(set(after) - set(before))} "
+        f"deleted={sorted(set(before) - set(after))} "
+        "changed="
+        f"{sorted(k for k in set(before) & set(after) if before[k] != after[k])}"
+    )
+
+
+@pytest.fixture()
+def hermetic_scenario(
+    prefect_state_root,
+    data_open_guard,
+    loopback_socket_guard,
+    repo_tree_sentinel,
+):
+    """Every ambient-isolation guard, armed around one scenario.
+
+    ``observe`` is the one way a scenario invokes the POC flow: every
+    actual flow/task invocation runs from the isolated empty run cwd
+    (``_isolated_prefect_cwd``), because the invocation is a Prefect
+    settings construction boundary — the engine re-reads settings and
+    the ephemeral server subprocess inherits the parent's cwd when it
+    is spawned and builds its own settings — and the caller's cwd is
+    restored the moment the invocation returns.
+    """
+
+    def observe(port: object):
+        with _isolated_prefect_cwd(POC.isolated_cwd):
+            return POC.adapter.observe_continuation_read(
+                port=port, return_state=True
+            )
+
+    return SimpleNamespace(
+        state_root=prefect_state_root,
+        socket_attempts=loopback_socket_guard,
+        observe=observe,
+    )
+
+
+# -- static boundary tests (run without the extra) -----------------------------
+
+_ADAPTER_MODULE = "trader/runtime/sidecar_prefect_poc.py"
+
+
+def test_production_install_does_not_require_prefect() -> None:
+    with (PROJECT_ROOT / "pyproject.toml").open("rb") as pyproject_file:
+        pyproject = tomllib.load(pyproject_file)
+
+    dependencies = pyproject["project"]["dependencies"]
+    assert all("prefect" not in dependency for dependency in dependencies)
+    extras = pyproject["project"]["optional-dependencies"]
+    assert extras["v3-prefect-poc"] == ["prefect==3.8.8"]
+
+
+def test_pure_domain_imports_do_not_load_prefect() -> None:
+    script = (
+        "import sys\n"
+        "import trader.jobs\n"
+        "import trader.jobs.job\n"
+        "import trader.jobs.daily_review_sidecar_continuation\n"
+        "assert 'prefect' not in sys.modules, sorted(sys.modules)\n"
+        "print('PURE-DOMAIN-IMPORTS-OK')\n"
+    )
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith("PREFECT")
+    }
+    result = subprocess.run(
+        [sys.executable, "-c", script],
+        cwd=PROJECT_ROOT,
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "PURE-DOMAIN-IMPORTS-OK" in result.stdout
+
+
+def test_no_production_module_imports_the_poc_adapter() -> None:
+    trader_root = PROJECT_ROOT / "trader"
+    scanned: set[str] = set()
+    violations: list[str] = []
+    for path in sorted(trader_root.rglob("*.py")):
+        relative = path.relative_to(trader_root)
+        if relative.parts[0] == "runtime":
+            continue
+        scanned.add(str(relative))
+        source = path.read_text(encoding="utf-8")
+        if "sidecar_prefect_poc" in source:
+            violations.append(f"{path}: mentions the POC adapter")
+        tree = ast.parse(source, filename=str(path))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                names = [node.module] if node.module else []
+            else:
+                continue
+            for name in names:
+                if (
+                    name == "prefect"
+                    or (name or "").startswith("prefect.")
+                    or name == "trader.runtime"
+                    or (name or "").startswith("trader.runtime.")
+                ):
+                    violations.append(f"{path}: imports {name}")
+    root_entry = PROJECT_ROOT / "trader.py"
+    root_source = root_entry.read_text(encoding="utf-8")
+    assert "sidecar_prefect_poc" not in root_source
+    scanned.add("trader.py")
+    assert len(scanned) > 10  # the walk really covered the package
+    assert violations == []
+
+
+def test_repo_tree_sentinel_prunes_the_data_subtree_before_traversal(
+    tmp_path, monkeypatch
+) -> None:
+    # Proves the R1 pruning fix against an injected synthetic root
+    # with its own ``data/`` subtree: the real repository ``data/``
+    # path is never probed, and nothing strictly inside the synthetic
+    # ``data/`` subtree is ever statted — pruning happens before
+    # ``os.walk`` descends, so the subtree is never enumerated.
+    injected_root = tmp_path / "injected-repo"
+    (injected_root / "pkg").mkdir(parents=True)
+    (injected_root / "pkg" / "module.py").write_text(
+        "value = 1\n", encoding="utf-8"
+    )
+    pycache = injected_root / "pkg" / "__pycache__"
+    pycache.mkdir()
+    (pycache / "module.cpython-312.pyc").write_bytes(b"\x00")
+    data_dir = injected_root / "data"
+    data_dir.mkdir()
+    (data_dir / "trader.db").write_bytes(b"must-not-be-statted")
+
+    inside_data = os.path.normcase(str(data_dir)) + os.sep
+    stated_inside: list[str] = []
+    real_stat = os.stat
+    real_lstat = os.lstat
+
+    def _record_if_inside(path) -> None:
+        try:
+            normalized = os.path.normcase(os.fspath(path))
+        except TypeError:
+            return  # a raw file descriptor, never a data/ path
+        if normalized.startswith(inside_data):
+            stated_inside.append(os.fspath(path))
+
+    def _spying_stat(path, *args, **kwargs):
+        _record_if_inside(path)
+        return real_stat(path, *args, **kwargs)
+
+    def _spying_lstat(path, *args, **kwargs):
+        _record_if_inside(path)
+        return real_lstat(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, "stat", _spying_stat)
+    monkeypatch.setattr(os, "lstat", _spying_lstat)
+
+    snapshot = _repo_tree_snapshot(injected_root)
+
+    assert set(snapshot) == {os.path.join("pkg", "module.py")}
+    assert stated_inside == []
+
+
+def test_prefect_environment_scrubber_pins_exactly_five_controlled_values(
+    tmp_path, monkeypatch
+) -> None:
+    # Proves the R3 environment scrub against injected conflicting
+    # ambient overrides — a foreign PREFECT_HOME, API, database, and
+    # cloud connection URLs, non-loopback bind host, fixed port,
+    # UI/analytics on, a key, a profiles path, and one unknown
+    # PREFECT_* variable: after the scrubber runs with the managed
+    # temp root, exactly the five allowlisted controlled values
+    # remain (temp PREFECT_HOME, temp PREFECT_PROFILES_PATH holding
+    # the explicit ephemeral-only test profile, analytics off, UI
+    # off, loopback API host; the port stays dynamic), the returned
+    # snapshot — the dict POC holds for the session finalizer —
+    # preserves every scrubbed value verbatim for the after-run
+    # restore, and no supplied path is touched: the only path the
+    # scrubber opens at all is the profile file it writes inside the
+    # passed tmp_path root.
+    supplied_paths = [
+        str(tmp_path / "ambient-home"),
+        str(tmp_path / "ambient-profiles.toml"),
+    ]
+    conflicting = {
+        "PREFECT_HOME": supplied_paths[0],
+        "PREFECT_API_URL": "http://203.0.113.9:9123/api",
+        "PREFECT_API_DATABASE_CONNECTION_URL": (
+            "sqlite+aiosqlite:///ambient/prefect.db"
+        ),
+        "PREFECT_CLOUD_API_URL": "https://prefect-ambient.example.invalid/api",
+        "PREFECT_SERVER_API_HOST": "0.0.0.0",
+        "PREFECT_SERVER_API_PORT": "9123",
+        "PREFECT_UI_ENABLED": "true",
+        "PREFECT_SERVER_ANALYTICS_ENABLED": "true",
+        "PREFECT_API_KEY": "ambient-fake-key",
+        "PREFECT_PROFILES_PATH": supplied_paths[1],
+        "PREFECT_UNKNOWN_V3_05A_FLAG": "ambient-unknown-value",
+    }
+    ambient_before = {
+        name: os.environ[name] for name in os.environ if name.startswith("PREFECT_")
+    }
+    touched: list[str] = []
+    real_stat = os.stat
+    real_lstat = os.lstat
+    real_os_open = os.open
+    real_builtin_open = builtins.open
+
+    def _record(path) -> None:
+        try:
+            normalized = os.fsdecode(path)
+        except TypeError:
+            return  # a raw file descriptor, never a path
+        touched.append(normalized)
+
+    def _spying_stat(path, *args, **kwargs):
+        _record(path)
+        return real_stat(path, *args, **kwargs)
+
+    def _spying_lstat(path, *args, **kwargs):
+        _record(path)
+        return real_lstat(path, *args, **kwargs)
+
+    def _spying_os_open(path, *args, **kwargs):
+        _record(path)
+        return real_os_open(path, *args, **kwargs)
+
+    def _spying_builtin_open(file, *args, **kwargs):
+        _record(file)
+        return real_builtin_open(file, *args, **kwargs)
+
+    monkeypatch.setattr(os, "stat", _spying_stat)
+    monkeypatch.setattr(os, "lstat", _spying_lstat)
+    monkeypatch.setattr(os, "open", _spying_os_open)
+    monkeypatch.setattr(builtins, "open", _spying_builtin_open)
+    for name, value in conflicting.items():
+        monkeypatch.setenv(name, value)
+
+    try:
+        saved = _scrub_and_pin_prefect_environment(str(tmp_path))
+        present = {
+            name: os.environ[name]
+            for name in os.environ
+            if name.startswith("PREFECT_")
+        }
+        assert present == {
+            "PREFECT_HOME": str(tmp_path),
+            "PREFECT_PROFILES_PATH": str(tmp_path / _TEST_PROFILE_FILE_NAME),
+            "PREFECT_SERVER_ANALYTICS_ENABLED": "false",
+            "PREFECT_UI_ENABLED": "false",
+            "PREFECT_SERVER_API_HOST": "127.0.0.1",
+        }
+        # The explicit test profile was materialized inside the
+        # managed root, exactly as pinned.
+        pinned_profile = tmp_path / _TEST_PROFILE_FILE_NAME
+        assert pinned_profile.read_text(encoding="utf-8") == (
+            _TEST_PROFILE_FILE_BODY
+        )
+        # Every conflicting override — including the five names the
+        # scrubber re-pins and the unknown variable — was preserved
+        # verbatim for the restore.
+        for name, value in conflicting.items():
+            assert saved[name] == value, name
+        # Restoration round-trips exactly the scrubbed environment.
+        _restore_ambient_prefect_environment(saved)
+        restored = {
+            name: os.environ[name]
+            for name in os.environ
+            if name.startswith("PREFECT_")
+        }
+        assert restored == {**ambient_before, **conflicting}
+    finally:
+        # Put the live session's pinned run environment back exactly
+        # as found — the snapshot this test scrubbed is its own local
+        # dict, never the POC-held original, so this unit test cannot
+        # disturb the real session's restore contract.
+        for name in list(os.environ):
+            if name.startswith("PREFECT_"):
+                del os.environ[name]
+        os.environ.update(ambient_before)
+        outside = [
+            path
+            for path in touched
+            if not Path(path).is_relative_to(tmp_path)
+        ]
+        assert outside == [], f"paths touched outside tmp_path: {outside}"
+        supplied = [
+            path for path in touched if path in supplied_paths
+        ]
+        assert supplied == [], f"supplied ambient paths touched: {supplied}"
+
+
+# -- hostile caller configuration (synthetic files; fake values only) -----------
+#
+# The Codex R3 correction, as a safety blocker: pinning
+# ``PREFECT_PROFILES_PATH`` pins only PROFILE DISCOVERY. Prefect
+# 3.8.8's ``PrefectBaseSettings`` additionally configures
+# ``env_file=".env"`` and ``toml_file="prefect.toml"`` and appends a
+# ``PyprojectTomlConfigSettingsSource`` over ``Path("pyproject.toml")``
+# — all resolved against the process cwd at EVERY settings
+# construction, independently of the profiles path — so even with
+# every ambient ``PREFECT_*`` override scrubbed, a caller's ``.env``
+# or project config in the working directory can still hand the run
+# a configured API/database URL. The isolation that stops this is
+# ``_isolated_prefect_cwd``; this test proves it against synthetic
+# hostile files under ``tmp_path`` — fake TEST-NET values only, the
+# real ``.env``/``prefect.toml``/``pyproject.toml`` of any checkout is
+# never read, written, or inspected.
+
+#: Synthetic hostile values (all fake: reserved-documentation
+#: addresses and a fake path component). The prefect.toml key is the
+#: API port, deliberately: the run pins ``PREFECT_SERVER_API_HOST``
+#: (the pinned env var outranks every file source, which the guarded
+#: run asserts as defense in depth), while the port stays dynamic —
+#: so a fixed port in a caller config is exactly the value a hostile
+#: ``prefect.toml`` can smuggle in.
+_HOSTILE_DOTENV_API_URL = "http://203.0.113.7:9151/api"
+_HOSTILE_DOTENV_DATABASE_URL = "sqlite+aiosqlite:///hostile-from-dotenv/prefect.db"
+_HOSTILE_PREFECT_TOML_API_PORT = 4242
+_HOSTILE_PYPROJECT_API_URL = "http://203.0.113.11:9162/api"
+_HOSTILE_PYPROJECT_DATABASE_URL = (
+    "sqlite+aiosqlite:///hostile-from-pyproject/prefect.db"
+)
+
+#: The fresh-child probe: replicate one harness Prefect boundary —
+#: optionally enter the harness's isolated run cwd BEFORE the first
+#: Prefect import (exactly what ``_load_poc_modules`` and
+#: ``hermetic_scenario.observe`` do) — while an audit hook records
+#: every file open whose basename is one of the three cwd-relative
+#: config names. Effective settings are read from the same
+#: process-global settings context the live harness gets at import.
+_HOSTILE_CONFIG_CHILD_SOURCE = '''
+import json
+import os
+import sys
+
+mode, isolated_cwd = sys.argv[1], sys.argv[2]
+opened_config_files = []
+_config_names = {".env", "prefect.toml", "pyproject.toml"}
+
+
+def _audit(event, args):
+    if event != "open":
+        return
+    target = args[0] if args else None
+    if not isinstance(target, (str, bytes, os.PathLike)):
+        return
+    text = os.fsdecode(target)
+    if os.path.basename(text) in _config_names:
+        absolute = os.path.abspath(text)
+        if absolute not in opened_config_files:
+            opened_config_files.append(absolute)
+
+
+sys.addaudithook(_audit)
+if mode == "guard":
+    os.chdir(isolated_cwd)
+import prefect.context
+from prefect.settings import get_current_settings
+
+settings = get_current_settings()
+database_url = settings.server.database.connection_url
+print(
+    "HOSTILE-RESULT "
+    + json.dumps(
+        {
+            "api_url": settings.api.url,
+            "database_url": (
+                database_url.get_secret_value()
+                if hasattr(database_url, "get_secret_value")
+                else str(database_url)
+            ),
+            "api_host": settings.server.api.host,
+            "api_port": settings.server.api.port,
+            "opened_config_files": opened_config_files,
+        }
+    )
+)
+'''
+
+
+def _run_hostile_config_child(mode: str, isolated_cwd: Path, cwd: Path) -> dict:
+    """Run one hostile-config probe child and parse its JSON result."""
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            _HOSTILE_CONFIG_CHILD_SOURCE,
+            mode,
+            str(isolated_cwd),
+        ],
+        cwd=cwd,
+        env=dict(os.environ),
+        capture_output=True,
+        text=True,
+        timeout=240,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    line = next(
+        line
+        for line in result.stdout.splitlines()
+        if line.startswith("HOSTILE-RESULT")
+    )
+    return json.loads(line[len("HOSTILE-RESULT ") :])
+
+
+@requires_prefect_poc
+def test_hostile_caller_config_files_are_neither_read_nor_effective(
+    tmp_path,
+) -> None:
+    # Three fresh children over synthetic hostile directories. The
+    # guarded run starts the child IN the hostile directory — as a
+    # pytest run from a configured project root would — and then
+    # applies the harness guard (chdir into the isolated empty run
+    # cwd before the first Prefect import): no hostile file is ever
+    # opened, and the effective API/database settings resolve to the
+    # pinned fake temporary root. The two unguarded controls run the
+    # identical child WITHOUT the guard and prove each hostile file
+    # is potent — the ``.env`` API/database URLs take effect, the
+    # ``prefect.toml`` fixed bind port and ``pyproject.toml`` tables take
+    # effect, and the audit hook records the very opens the guarded
+    # run proves absent — so the guarded assertions bind on real
+    # behavior, not on impotent fixtures.
+    fake_root = tmp_path / "fake-state-root"
+    fake_root.mkdir()
+    isolated_cwd = fake_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+
+    hostile_root = tmp_path / "hostile-caller-cwd"
+    hostile_root.mkdir()
+    (hostile_root / ".env").write_text(
+        "PREFECT_API_URL="
+        + _HOSTILE_DOTENV_API_URL
+        + "\nPREFECT_API_DATABASE_CONNECTION_URL="
+        + _HOSTILE_DOTENV_DATABASE_URL
+        + "\n",
+        encoding="utf-8",
+    )
+    (hostile_root / "prefect.toml").write_text(
+        "[server.api]\n"
+        'port = "' + str(_HOSTILE_PREFECT_TOML_API_PORT) + '"\n',
+        encoding="utf-8",
+    )
+    (hostile_root / "pyproject.toml").write_text(
+        "[tool.prefect.api]\n"
+        'url = "' + _HOSTILE_PYPROJECT_API_URL + '"\n'
+        "\n"
+        "[tool.prefect.server.database]\n"
+        'connection_url = "' + _HOSTILE_PYPROJECT_DATABASE_URL + '"\n',
+        encoding="utf-8",
+    )
+
+    # Control 1: only the dotenv, the strongest single file (it
+    # outranks both toml sources in Prefect's source order).
+    hostile_env_only = tmp_path / "hostile-env-only"
+    hostile_env_only.mkdir()
+    (hostile_env_only / ".env").write_text(
+        "PREFECT_API_URL="
+        + _HOSTILE_DOTENV_API_URL
+        + "\nPREFECT_API_DATABASE_CONNECTION_URL="
+        + _HOSTILE_DOTENV_DATABASE_URL
+        + "\n",
+        encoding="utf-8",
+    )
+
+    # Control 2: only the two toml sources, with disjoint keys so
+    # each file's potency is observable separately (the dotenv source
+    # absent, the prefect.toml port carrying no pinned env override).
+    hostile_tomls_only = tmp_path / "hostile-tomls-only"
+    hostile_tomls_only.mkdir()
+    (hostile_tomls_only / "prefect.toml").write_text(
+        "[server.api]\n"
+        'port = "' + str(_HOSTILE_PREFECT_TOML_API_PORT) + '"\n',
+        encoding="utf-8",
+    )
+    (hostile_tomls_only / "pyproject.toml").write_text(
+        "[tool.prefect.api]\n"
+        'url = "' + _HOSTILE_PYPROJECT_API_URL + '"\n'
+        "\n"
+        "[tool.prefect.server.database]\n"
+        'connection_url = "' + _HOSTILE_PYPROJECT_DATABASE_URL + '"\n',
+        encoding="utf-8",
+    )
+
+    ambient_before = _ambient_prefect_env_snapshot()
+    saved = _scrub_and_pin_prefect_environment(str(fake_root))
+    try:
+        # The harness boundary: guard applied from inside the hostile
+        # cwd. The five run pins are the only PREFECT_* variables the
+        # child sees — ambient hostility is the scrubber test's
+        # subject; this test isolates the cwd file sources.
+        guarded = _run_hostile_config_child("guard", isolated_cwd, hostile_root)
+        assert guarded["api_url"] is None, guarded
+        database_url = guarded["database_url"]
+        assert database_url.startswith("sqlite+aiosqlite:///"), database_url
+        database_path = Path(database_url.partition(":///")[2])
+        assert database_path.is_absolute(), database_url
+        assert database_path.is_relative_to(fake_root), database_url
+        assert guarded["api_host"] == "127.0.0.1", guarded
+        assert guarded["api_port"] == 4200, guarded  # Prefect's default
+        assert guarded["opened_config_files"] == [], guarded
+
+        # Control 1 — the .env alone routes both the API URL and the
+        # sqlite database connection outside the pinned root, and its
+        # open is recorded. Paths compare resolved: the child reports
+        # opens as absolute strings whose short-name/casing form may
+        # differ from this process's ``tmp_path`` spelling.
+        dotenv = _run_hostile_config_child(
+            "unguarded", isolated_cwd, hostile_env_only
+        )
+        assert dotenv["api_url"] == _HOSTILE_DOTENV_API_URL, dotenv
+        assert dotenv["database_url"] == _HOSTILE_DOTENV_DATABASE_URL, dotenv
+        assert (hostile_env_only / ".env").resolve() in [
+            Path(path).resolve() for path in dotenv["opened_config_files"]
+        ], dotenv
+
+        # Control 2 — prefect.toml supplies a fixed bind port while
+        # pyproject.toml supplies the API URL and database connection
+        # URL, and both opens are recorded.
+        tomls = _run_hostile_config_child(
+            "unguarded", isolated_cwd, hostile_tomls_only
+        )
+        assert tomls["api_port"] == _HOSTILE_PREFECT_TOML_API_PORT, tomls
+        assert tomls["api_url"] == _HOSTILE_PYPROJECT_API_URL, tomls
+        assert tomls["database_url"] == _HOSTILE_PYPROJECT_DATABASE_URL, tomls
+        opened = [Path(path).resolve() for path in tomls["opened_config_files"]]
+        assert (hostile_tomls_only / "prefect.toml").resolve() in opened, tomls
+        assert (hostile_tomls_only / "pyproject.toml").resolve() in opened, tomls
+    finally:
+        # This test's snapshot is its own local dict, never the
+        # POC-held original (the scrubber test's pattern), so the
+        # live session's pins come back exactly as found.
+        _restore_ambient_prefect_environment(saved)
+        assert {
+            name: os.environ[name]
+            for name in os.environ
+            if name.startswith("PREFECT_")
+        } == ambient_before
+
+
+def test_runtime_package_initializer_exports_nothing() -> None:
+    runtime_init = (PROJECT_ROOT / "trader" / "runtime" / "__init__.py").read_text(
+        "utf-8"
+    )
+    tree = ast.parse(runtime_init, filename="trader/runtime/__init__.py")
+    statements = [
+        type(statement).__name__
+        for statement in tree.body
+        if not (
+            isinstance(statement, ast.Expr)
+            and isinstance(statement.value, ast.Constant)
+        )
+    ]
+    assert statements == []  # docstring only: no import, no export
+
+
+def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    tree = ast.parse(source, filename=_ADAPTER_MODULE)
+    top_level_names = set()
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            top_level_names.add(node.name)
+        elif isinstance(node, ast.Assign):
+            top_level_names.update(
+                target.id
+                for target in node.targets
+                if isinstance(target, ast.Name)
+            )
+    assert top_level_names == {
+        "ContinuationReadPort",
+        "POC_FLOW_NAME",
+        "POC_TASK_NAME",
+        "POC_TASK_TIMEOUT_SECONDS",
+        "read_continuation_observation",
+        "observe_continuation_read",
+    }
+
+
+def test_adapter_source_carries_no_store_or_configuration_surface() -> None:
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    for banned in (
+        "sqlite3",
+        "CandidateStore",
+        "AUTO_POLYMARKET_DB_PATH",
+        "data/trader.db",
+        "data/",
+        "import os",
+        "open(",
+        "subprocess",
+        "socket",
+        "os.environ",
+        "getenv",
+        "PREFECT_API_URL",
+        "http://",
+        "https://",
+        "credential",
+        "db_path",
+        "Path(",
+    ):
+        assert banned not in source, banned
+
+
+@requires_prefect_poc
+def test_adapter_task_and_flow_signatures_accept_only_the_port() -> None:
+    adapter = POC.adapter
+    for callable_object in (
+        adapter.read_continuation_observation,
+        adapter.observe_continuation_read,
+    ):
+        parameters = list(inspect.signature(callable_object.fn).parameters)
+        assert parameters == ["port"], parameters
+
+
+@requires_prefect_poc
+def test_adapter_task_carries_no_retry_policy() -> None:
+    task_object = POC.adapter.read_continuation_observation
+    assert task_object.retries == 0
+    assert task_object.timeout_seconds == POC.adapter.POC_TASK_TIMEOUT_SECONDS
+
+
+# -- session finalizer policy (pure fakes; runs without the extra) -------------
+#
+# The Codex teardown-safety review point: the finalizer of
+# ``prefect_state_root`` must never let a drain, stop, or cleanup
+# failure skip the environment policy — nor swallow any of them as
+# success. Proven against recording fakes — no live server, worker,
+# or real state root is involved, so the fixture itself is not
+# weakened — for every path: the frozen order, the exact-restore
+# gate, the first-teardown-error re-raise after a clean policy
+# completion, the primary-error preservation, and the
+# no-dangling-pin scrub.
+
+
+class _RecordingFinalizerWorker:
+    """Fake background worker: records its bounded drain call."""
+
+    def __init__(
+        self, name: str, events: list, *, drain_error: Exception | None = None
+    ) -> None:
+        self._name = name
+        self._events = events
+        self._drain_error = drain_error
+
+    def drain_all(self, timeout: float) -> None:
+        self._events.append(("drain", self._name, timeout))
+        if self._drain_error is not None:
+            raise self._drain_error
+
+
+class _RecordingFinalizerServer:
+    """Fake ephemeral server: records stop; survives it when told to."""
+
+    def __init__(
+        self,
+        events: list,
+        *,
+        stop_reaps_process: bool,
+        stop_clears_running: bool,
+        stop_error: Exception | None = None,
+    ) -> None:
+        self._events = events
+        self._stop_reaps_process = stop_reaps_process
+        self._stop_clears_running = stop_clears_running
+        self._stop_error = stop_error
+        self.server_process = object()
+        self.running = True
+
+    def stop(self) -> None:
+        self._events.append("stop")
+        if self._stop_reaps_process:
+            self.server_process = None
+        if self._stop_clears_running:
+            self.running = False
+        if self._stop_error is not None:
+            raise self._stop_error
+
+
+class _RecordingFinalizerManager:
+    """Fake temporary-root manager: records cleanup; fails on demand."""
+
+    def __init__(
+        self, events: list, *, cleanup_error: Exception | None = None
+    ) -> None:
+        self._events = events
+        self._cleanup_error = cleanup_error
+
+    def cleanup(self) -> None:
+        self._events.append("cleanup")
+        if self._cleanup_error is not None:
+            raise self._cleanup_error
+
+
+def _finalizer_poc(
+    *, workers: tuple, server, manager, state_root: Path, saved: dict[str, str]
+) -> SimpleNamespace:
+    """One POC-shaped namespace over the recording fakes."""
+
+    return SimpleNamespace(
+        api_log_worker=workers[0],
+        events_worker=workers[1],
+        subprocess_asgi_server=lambda: server,
+        state_root=state_root,
+        state_root_manager=manager,
+        saved_ambient_prefect_env=saved,
+    )
+
+
+def _plain_finalizer_workers(events: list) -> tuple:
+    return (
+        _RecordingFinalizerWorker("api-log", events),
+        _RecordingFinalizerWorker("events", events),
+    )
+
+
+def _caller_saved_prefect_env(tmp_path) -> dict[str, str]:
+    """A fake caller snapshot: one re-pinned name, one scrubbed-only name."""
+
+    return {
+        "PREFECT_HOME": str(tmp_path / "caller-prefect-home"),
+        "PREFECT_API_URL": "http://caller.example.invalid/api",
+    }
+
+
+def _ambient_prefect_env_snapshot() -> dict[str, str]:
+    return {
+        name: os.environ[name]
+        for name in os.environ
+        if name.startswith("PREFECT_")
+    }
+
+
+def _run_pins_for(state_root: Path) -> dict[str, str]:
+    """The five run overrides a scrubbed run pins for ``state_root``."""
+
+    return {
+        "PREFECT_HOME": str(state_root),
+        "PREFECT_PROFILES_PATH": str(state_root / _TEST_PROFILE_FILE_NAME),
+        "PREFECT_SERVER_ANALYTICS_ENABLED": "false",
+        "PREFECT_UI_ENABLED": "false",
+        "PREFECT_SERVER_API_HOST": "127.0.0.1",
+    }
+
+
+def _pin_fake_run_environment(state_root: Path) -> dict[str, str]:
+    """Pin the five fake run overrides exactly as the session does."""
+
+    pinned = _run_pins_for(state_root)
+    os.environ.update(pinned)
+    return pinned
+
+
+# ``_load_poc_modules`` must not leak when a Prefect/adapter import
+# fails after the state root exists and the caller's ``PREFECT_*``
+# environment is scrubbed: no session fixture has ever run for that
+# load, so nothing else will clean the root or restore the
+# environment. Proven against recording fakes over ``tmp_path`` — the
+# scrubber and the restore stay real, no live Prefect and no network
+# is involved — for the abort order (root removed while the run pins
+# are still the only ``PREFECT_*`` values present, then the caller's
+# exact environment back verbatim), the identical-object re-raise, and
+# a removal failure that cannot mask the import error.
+
+
+class _RecordingLoadAbortManager:
+    """Fake pre-session state-root manager: records the live
+    ``PREFECT_*`` environment inside cleanup — the pins a correct
+    abort still carries at removal time — and fails on demand."""
+
+    def __init__(
+        self, name: str, events: list, *, cleanup_error: Exception | None = None
+    ) -> None:
+        self.name = name
+        self._events = events
+        self._cleanup_error = cleanup_error
+
+    def cleanup(self) -> None:
+        self._events.append(("cleanup", _ambient_prefect_env_snapshot()))
+        if self._cleanup_error is not None:
+            raise self._cleanup_error
+
+
+def _arrange_failed_poc_module_load(
+    monkeypatch, tmp_path, events: list, manager, import_error: Exception
+) -> None:
+    """Arrange one ``_load_poc_modules`` run that fails at the imports.
+
+    ``importlib.util.find_spec`` reports the optional extra present
+    (delegating every other lookup untouched),
+    ``tempfile.TemporaryDirectory`` yields the recording manager over
+    a real directory inside ``tmp_path``, and the import step raises
+    the fixed error, while the scrubber, the restore, and the caller's
+    two fake saved ``PREFECT_*`` names stay real — so the abort path
+    is driven exactly as a genuine Prefect import failure hits it.
+    """
+
+    real_find_spec = importlib.util.find_spec
+
+    def _extra_present_find_spec(name, package=None):
+        if name == "prefect":
+            return object()  # truthy: the optional extra is "installed"
+        return real_find_spec(name, package)
+
+    monkeypatch.setattr(importlib.util, "find_spec", _extra_present_find_spec)
+
+    def _recording_temporary_directory(*, prefix):
+        assert prefix == "v3-05a-prefect-state-"
+        return manager
+
+    monkeypatch.setattr(
+        tempfile, "TemporaryDirectory", _recording_temporary_directory
+    )
+
+    def _failing_import_surface():
+        raise import_error
+
+    # raising=False only matters before the guarded loader exists:
+    # the RED run then fails on the missing abort policy (no raise at
+    # all), not on this patch target being absent.
+    monkeypatch.setattr(
+        sys.modules[__name__],
+        "_import_poc_surface",
+        _failing_import_surface,
+        raising=False,
+    )
+    for name, value in _caller_saved_prefect_env(tmp_path).items():
+        monkeypatch.setenv(name, value)
+
+
+def test_finalizer_happy_path_orders_drain_stop_removal_and_exact_restore(
+    tmp_path,
+) -> None:
+    # The frozen teardown order against recording fakes: both workers
+    # drain — bounded, while the server still serves them — before
+    # anything stops it; the root is removed only after the server
+    # confirmed stopped; and only after the root confirmed removed
+    # does the caller's exact saved environment come back verbatim,
+    # the five run pins (HOME and PROFILES_PATH naming the temporary
+    # root included) replaced key for key by the pre-import snapshot.
+    events: list = []
+    state_root = tmp_path / "state-root"
+    server = _RecordingFinalizerServer(
+        events, stop_reaps_process=True, stop_clears_running=True
+    )
+    manager = _RecordingFinalizerManager(events)
+    poc = _finalizer_poc(
+        workers=_plain_finalizer_workers(events),
+        server=server,
+        manager=manager,
+        state_root=state_root,
+        saved=_caller_saved_prefect_env(tmp_path),
+    )
+    ambient_before = _ambient_prefect_env_snapshot()
+    try:
+        _pin_fake_run_environment(state_root)
+
+        _finalize_prefect_state_root(poc)
+
+        assert events == [
+            ("drain", "api-log", 10),
+            ("drain", "events", 10),
+            "stop",
+            "cleanup",
+        ]
+        restored = {
+            name: os.environ[name]
+            for name in os.environ
+            if name.startswith("PREFECT_")
+        }
+        assert restored == _caller_saved_prefect_env(tmp_path)
+    finally:
+        # This test's snapshot is its own local dict, never the
+        # POC-held original, so it cannot disturb the live session's
+        # restore contract (the scrubber test's pattern).
+        _restore_ambient_prefect_environment(ambient_before)
+
+
+@pytest.mark.parametrize(
+    ("stop_reaps_process", "stop_clears_running", "expected_message"),
+    [
+        (False, False, "ephemeral server subprocess was not stopped and reaped"),
+        (True, False, "ephemeral server still running"),
+    ],
+)
+def test_finalizer_fails_on_surviving_server_without_touching_root_or_env(
+    tmp_path, stop_reaps_process, stop_clears_running, expected_message
+) -> None:
+    # A server that never confirmed stopped is the primary error, and
+    # the ordering holds even on that failure path: the root is never
+    # removed — the run pins still name an existing, intact (if
+    # leaked) path and stay exactly as pinned — and the caller's
+    # saved environment is not restored, because nothing was removed.
+    events: list = []
+    state_root = tmp_path / "state-root"
+    server = _RecordingFinalizerServer(
+        events,
+        stop_reaps_process=stop_reaps_process,
+        stop_clears_running=stop_clears_running,
+    )
+    manager = _RecordingFinalizerManager(events)
+    poc = _finalizer_poc(
+        workers=_plain_finalizer_workers(events),
+        server=server,
+        manager=manager,
+        state_root=state_root,
+        saved=_caller_saved_prefect_env(tmp_path),
+    )
+    ambient_before = _ambient_prefect_env_snapshot()
+    try:
+        pinned = _pin_fake_run_environment(state_root)
+
+        with pytest.raises(AssertionError, match=expected_message):
+            _finalize_prefect_state_root(poc)
+
+        assert events == [
+            ("drain", "api-log", 10),
+            ("drain", "events", 10),
+            "stop",
+        ]
+        present = {
+            name: os.environ[name]
+            for name in os.environ
+            if name.startswith("PREFECT_")
+        }
+        assert present == pinned
+    finally:
+        _restore_ambient_prefect_environment(ambient_before)
+
+
+def test_finalizer_preserves_primary_cleanup_error_and_scrubs_dangling_pins(
+    tmp_path, monkeypatch
+) -> None:
+    # The Windows WAL-lock retry window collapses to zero so the
+    # failure path is deterministic and immediate. The surviving
+    # PermissionError is the primary error — the identical exception
+    # object, not a replacement and not a swallow — every run pin is
+    # scrubbed so nothing names the partially removed root at process
+    # exit, and the caller's saved environment stays unrestored:
+    # restore requires confirmed removal.
+    monkeypatch.setattr(
+        sys.modules[__name__], "_STATE_ROOT_CLEANUP_RETRY_SECONDS", 0.0
+    )
+    events: list = []
+    state_root = tmp_path / "state-root"
+    lock_error = PermissionError("fixture sqlite WAL lock never released")
+    server = _RecordingFinalizerServer(
+        events, stop_reaps_process=True, stop_clears_running=True
+    )
+    manager = _RecordingFinalizerManager(events, cleanup_error=lock_error)
+    poc = _finalizer_poc(
+        workers=_plain_finalizer_workers(events),
+        server=server,
+        manager=manager,
+        state_root=state_root,
+        saved=_caller_saved_prefect_env(tmp_path),
+    )
+    ambient_before = _ambient_prefect_env_snapshot()
+    try:
+        _pin_fake_run_environment(state_root)
+
+        with pytest.raises(PermissionError, match="WAL lock") as raised:
+            _finalize_prefect_state_root(poc)
+
+        assert raised.value is lock_error
+        assert events == [
+            ("drain", "api-log", 10),
+            ("drain", "events", 10),
+            "stop",
+            "cleanup",
+        ]
+        leftover = {
+            name for name in os.environ if name.startswith("PREFECT_")
+        }
+        assert leftover == set()
+    finally:
+        _restore_ambient_prefect_environment(ambient_before)
+
+
+def test_finalizer_scrubs_pins_when_cleanup_raises_an_unexpected_error(
+    tmp_path,
+) -> None:
+    # Only the Windows WAL PermissionError is retried; any other
+    # cleanup failure still leaves removal unconfirmed —
+    # ``TemporaryDirectory`` cleanup may have removed part of the root
+    # before raising — so the scrub-then-raise policy must run for it
+    # too: the unexpected error may not escape around the policy
+    # (which would leave the run pins naming a partially removed
+    # root), it re-raises as the identical object with every pin
+    # scrubbed and the saved environment unrestored (restore requires
+    # confirmed removal), and cleanup is attempted exactly once — no
+    # retry for anything but PermissionError.
+    events: list = []
+    state_root = tmp_path / "state-root"
+    cleanup_error = OSError("fixture partial removal failure")
+    server = _RecordingFinalizerServer(
+        events, stop_reaps_process=True, stop_clears_running=True
+    )
+    manager = _RecordingFinalizerManager(events, cleanup_error=cleanup_error)
+    poc = _finalizer_poc(
+        workers=_plain_finalizer_workers(events),
+        server=server,
+        manager=manager,
+        state_root=state_root,
+        saved=_caller_saved_prefect_env(tmp_path),
+    )
+    ambient_before = _ambient_prefect_env_snapshot()
+    try:
+        _pin_fake_run_environment(state_root)
+
+        with pytest.raises(OSError, match="partial removal") as raised:
+            _finalize_prefect_state_root(poc)
+
+        assert raised.value is cleanup_error
+        assert events.count("cleanup") == 1  # not a PermissionError: no retry
+        assert events[:3] == [
+            ("drain", "api-log", 10),
+            ("drain", "events", 10),
+            "stop",
+        ]
+        leftover = {
+            name for name in os.environ if name.startswith("PREFECT_")
+        }
+        assert leftover == set()
+    finally:
+        _restore_ambient_prefect_environment(ambient_before)
+
+
+def test_finalizer_fails_and_scrubs_when_cleanup_leaves_the_root_present(
+    tmp_path,
+) -> None:
+    # cleanup() returning without an exception while the root still
+    # exists is removal attempted but never confirmed: the session
+    # fails on that proof, the run pins are scrubbed — the root's
+    # post-cleanup contents are indeterminate — and the saved
+    # environment stays unrestored.
+    events: list = []
+    state_root = tmp_path / "state-root"
+    state_root.mkdir()
+    server = _RecordingFinalizerServer(
+        events, stop_reaps_process=True, stop_clears_running=True
+    )
+    manager = _RecordingFinalizerManager(events)
+    poc = _finalizer_poc(
+        workers=_plain_finalizer_workers(events),
+        server=server,
+        manager=manager,
+        state_root=state_root,
+        saved=_caller_saved_prefect_env(tmp_path),
+    )
+    ambient_before = _ambient_prefect_env_snapshot()
+    try:
+        _pin_fake_run_environment(state_root)
+
+        with pytest.raises(
+            AssertionError, match="state root still present after cleanup"
+        ):
+            _finalize_prefect_state_root(poc)
+
+        assert events[-1] == "cleanup"
+        leftover = {
+            name for name in os.environ if name.startswith("PREFECT_")
+        }
+        assert leftover == set()
+    finally:
+        _restore_ambient_prefect_environment(ambient_before)
+
+
+def test_finalizer_reraises_first_teardown_error_after_full_cleanup_and_restore(
+    tmp_path,
+) -> None:
+    # A drain or stop() that raises is never swallowed as success: the
+    # FIRST teardown error is recorded while the ordered cleanup still
+    # runs to completion — the second worker still drains, the server
+    # still stops, the root is still removed — so no leak-preventing
+    # step is skipped, and only after the caller's environment is
+    # restored verbatim does the recorded original error re-raise, as
+    # the identical exception object. The environment assertions run
+    # on the caught error's way out of the finalizer, proving the
+    # restore preceded the raise; the later stop error stays superseded
+    # by the first (drain) error.
+    events: list = []
+    state_root = tmp_path / "state-root"
+    drain_error = RuntimeError("fixture drain")
+    server = _RecordingFinalizerServer(
+        events,
+        stop_reaps_process=True,
+        stop_clears_running=True,
+        stop_error=RuntimeError("fixture stop raised after reaping"),
+    )
+    manager = _RecordingFinalizerManager(events)
+    poc = _finalizer_poc(
+        workers=(
+            _RecordingFinalizerWorker("api-log", events, drain_error=drain_error),
+            _RecordingFinalizerWorker("events", events),
+        ),
+        server=server,
+        manager=manager,
+        state_root=state_root,
+        saved=_caller_saved_prefect_env(tmp_path),
+    )
+    ambient_before = _ambient_prefect_env_snapshot()
+    try:
+        _pin_fake_run_environment(state_root)
+
+        with pytest.raises(RuntimeError, match="fixture drain") as raised:
+            _finalize_prefect_state_root(poc)
+
+        assert raised.value is drain_error
+        assert events == [
+            ("drain", "api-log", 10),
+            ("drain", "events", 10),
+            "stop",
+            "cleanup",
+        ]
+        restored = {
+            name: os.environ[name]
+            for name in os.environ
+            if name.startswith("PREFECT_")
+        }
+        assert restored == _caller_saved_prefect_env(tmp_path)
+    finally:
+        _restore_ambient_prefect_environment(ambient_before)
+
+
+def test_finalizer_reraises_stop_error_after_cleaning_up_and_restoring(
+    tmp_path,
+) -> None:
+    # The stop() failure alone is equally observable: a stop that
+    # raises only after the subprocess genuinely died and the running
+    # flag cleared still completes the ordered cleanup — both drains
+    # already ran, the root is removed — restores the caller's
+    # environment verbatim first, and then re-raises that exact stop
+    # error object; nothing about the error is discarded.
+    events: list = []
+    state_root = tmp_path / "state-root"
+    stop_error = RuntimeError("fixture stop raised after reaping")
+    server = _RecordingFinalizerServer(
+        events,
+        stop_reaps_process=True,
+        stop_clears_running=True,
+        stop_error=stop_error,
+    )
+    manager = _RecordingFinalizerManager(events)
+    poc = _finalizer_poc(
+        workers=_plain_finalizer_workers(events),
+        server=server,
+        manager=manager,
+        state_root=state_root,
+        saved=_caller_saved_prefect_env(tmp_path),
+    )
+    ambient_before = _ambient_prefect_env_snapshot()
+    try:
+        _pin_fake_run_environment(state_root)
+
+        with pytest.raises(RuntimeError, match="fixture stop raised") as raised:
+            _finalize_prefect_state_root(poc)
+
+        assert raised.value is stop_error
+        assert events == [
+            ("drain", "api-log", 10),
+            ("drain", "events", 10),
+            "stop",
+            "cleanup",
+        ]
+        restored = {
+            name: os.environ[name]
+            for name in os.environ
+            if name.startswith("PREFECT_")
+        }
+        assert restored == _caller_saved_prefect_env(tmp_path)
+    finally:
+        _restore_ambient_prefect_environment(ambient_before)
+
+
+def test_module_load_failure_removes_root_before_exact_restore_and_reraises(
+    tmp_path, monkeypatch
+) -> None:
+    # A Prefect/adapter import that fails after the state root exists
+    # and the caller's PREFECT_* environment is scrubbed never reaches
+    # a session fixture — no server was started, so there is nothing
+    # to stop — and the loader must abort through the frozen teardown
+    # policy in compressed form itself: the caller's cwd comes back
+    # first (the guard's finally — Windows cannot remove the current
+    # directory, so the cwd restore strictly precedes the removal),
+    # the temporary root is removed
+    # exactly once while the five run pins are still the only
+    # PREFECT_* values present (proving removal strictly precedes the
+    # restore), the caller's exact saved environment then comes back
+    # verbatim, and the identical import error object re-raises — not
+    # a copy, not a wrapper.
+    events: list = []
+    state_root = tmp_path / "load-abort-root"
+    state_root.mkdir()
+    manager = _RecordingLoadAbortManager(str(state_root), events)
+    import_error = ImportError("fixed synthetic Prefect surface import failure")
+    ambient_before = _ambient_prefect_env_snapshot()
+    try:
+        _arrange_failed_poc_module_load(
+            monkeypatch, tmp_path, events, manager, import_error
+        )
+
+        with pytest.raises(ImportError, match="fixed synthetic Prefect") as raised:
+            _load_poc_modules()
+
+        assert raised.value is import_error
+        assert Path.cwd() == _MODULE_IMPORT_CWD
+        assert events == [("cleanup", _run_pins_for(state_root))]
+        restored = {
+            name: os.environ[name]
+            for name in os.environ
+            if name.startswith("PREFECT_")
+        }
+        assert restored == {
+            **ambient_before,
+            **_caller_saved_prefect_env(tmp_path),
+        }
+    finally:
+        _restore_ambient_prefect_environment(ambient_before)
+
+
+def test_module_load_failure_keeps_import_error_primary_over_removal_failure(
+    tmp_path, monkeypatch
+) -> None:
+    # A root removal that itself fails on the abort path cannot mask
+    # the import error: first error wins, as in the finalizer — the
+    # loader still re-raises the identical import error object, still
+    # removes nothing further (exactly one cleanup attempt, no retry
+    # loop: no server ever ran, so nothing holds locks inside the
+    # root), and still restores the caller's exact saved environment,
+    # whose delete-everything-then-reinstate step clears every run pin
+    # so nothing stays naming the root the failed removal left behind.
+    events: list = []
+    state_root = tmp_path / "load-abort-root"
+    state_root.mkdir()
+    manager = _RecordingLoadAbortManager(
+        str(state_root),
+        events,
+        cleanup_error=OSError("synthetic abort root removal failure"),
+    )
+    import_error = ImportError("fixed synthetic Prefect surface import failure")
+    ambient_before = _ambient_prefect_env_snapshot()
+    try:
+        _arrange_failed_poc_module_load(
+            monkeypatch, tmp_path, events, manager, import_error
+        )
+
+        with pytest.raises(ImportError, match="fixed synthetic Prefect") as raised:
+            _load_poc_modules()
+
+        assert raised.value is import_error
+        # The cwd restore still precedes even a failing removal — the
+        # guard's finally ran first, so the loader's cleanup attempt
+        # never operated with the process inside the root.
+        assert Path.cwd() == _MODULE_IMPORT_CWD
+        assert events == [("cleanup", _run_pins_for(state_root))]
+        restored = {
+            name: os.environ[name]
+            for name in os.environ
+            if name.startswith("PREFECT_")
+        }
+        assert restored == {
+            **ambient_before,
+            **_caller_saved_prefect_env(tmp_path),
+        }
+    finally:
+        _restore_ambient_prefect_environment(ambient_before)
+
+
+# -- operational scenarios (Prefect; focused POC environment only) -------------
+
+
+@requires_prefect_poc
+def test_completed_read_observation_is_inspectable_and_changes_nothing(
+    hermetic_scenario,
+) -> None:
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    assert isinstance(projection, DailyReviewSidecarContinuationProjection)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+
+    port = _ReturningFixturePort(projection)
+    state = hermetic_scenario.observe(port)
+
+    assert state.is_completed(), state.message
+    observation = state.result()
+    # The observation is exactly the existing immutable projection
+    # value — an operational read-back, never a semantic outcome.
+    assert type(observation) is DailyReviewSidecarContinuationProjection
+    assert observation == projection
+    assert port.calls == 1
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert occurrence.parent_job == _parent_job()
+    assert occurrence.checkpoints == _checkpoint_chain()
+    assert hermetic_scenario.socket_attempts == []
+
+
+@requires_prefect_poc
+def test_fixed_failure_is_observable_failed_and_secret_free(
+    hermetic_scenario,
+) -> None:
+    occurrence = _occurrence()
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+
+    port = _RaisingFixturePort()
+    state = hermetic_scenario.observe(port)
+
+    assert state.is_failed(), state.message
+    with pytest.raises(RuntimeError, match=FIXED_READ_FAILURE_TEXT) as raised:
+        state.result()
+    surfaces = (
+        f"{type(raised.value).__name__}: {raised.value}",
+        repr(raised.value),
+        str(state.message or ""),
+        repr(port),
+    )
+    for surface in surfaces:
+        assert FIXTURE_SECRET not in surface, surface
+    assert port.calls == 1  # no retry, no recovery
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert hermetic_scenario.socket_attempts == []
+
+
+@requires_prefect_poc
+def test_fixture_bounded_deadline_failure_is_observable(
+    hermetic_scenario,
+) -> None:
+    occurrence = _occurrence()
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+
+    port = _BoundedDeadlineFixturePort(deadline_seconds=0.15)
+    started = time.monotonic()
+    state = hermetic_scenario.observe(port)
+    elapsed = time.monotonic() - started
+
+    assert state.is_failed(), state.message
+    with pytest.raises(TimeoutError, match=BOUNDED_DEADLINE_TEXT):
+        state.result()
+    # Bounded on both sides: the fixture deadline elapsed, and the
+    # whole observation stayed far inside the documentation-only task
+    # bound's magnitude — no unbounded wait anywhere.
+    assert elapsed >= 0.15
+    assert elapsed < 30.0
+    assert port.calls == 1
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert hermetic_scenario.socket_attempts == []
+
+
+@requires_prefect_poc
+def test_native_task_timeout_enforcement_is_platform_dependent(
+    hermetic_scenario,
+) -> None:
+    # Characterization, not a desired behavior, and deliberately not
+    # a uniform claim. The official Prefect v3 docs (task timeout
+    # behavior) say sync tasks called directly typically run on the
+    # main thread where timeouts CAN use OS signals to interrupt even
+    # blocking work — but the pinned 3.8.8 cancellation module yields
+    # an unconditional no-op cancel scope for every sync scope on
+    # Windows, so the bound is never enforced there, while its POSIX
+    # alarm scope can interrupt a blocking sleep from the main
+    # thread. This test therefore asserts only what holds on every
+    # platform (one call, bounded time, unchanged business snapshot,
+    # no loopback leak), pins the deterministic Windows outcome the
+    # pinned source guarantees, and leaves the POSIX outcome to the
+    # exact-head CI run instead of claiming one behavior everywhere.
+    # The ADR's portable timeout observation stays the fixture-owned
+    # deadline in the previous test. Codex may want to record this
+    # platform split in the ADR's timeout clause.
+    adapter = POC.adapter
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+
+    overrun = adapter.POC_TASK_TIMEOUT_SECONDS * 2
+    port = _OverrunningFixturePort(projection, overrun_seconds=overrun)
+    started = time.monotonic()
+    state = hermetic_scenario.observe(port)
+    elapsed = time.monotonic() - started
+
+    if sys.platform.startswith("win"):
+        # NullCancelScope is unconditional on Windows in the pinned
+        # version: the documentation-only bound is not enforced, and
+        # the overrun run completes with the value only after the
+        # full sleep past the bound.
+        assert state.is_completed(), state.message
+        assert state.result() == projection
+        assert elapsed >= overrun
+    else:
+        # POSIX direct sync call: the alarm scope may interrupt the
+        # blocking sleep at the bound (a timeout subclass failure) or
+        # the bound may go unenforced — both are accepted without
+        # claiming which; the exact-head Linux CI run demonstrates
+        # the pinned version's actual behavior there.
+        assert state.is_completed() or state.is_failed(), state.message
+        if state.is_failed():
+            with pytest.raises(TimeoutError):
+                state.result()
+        else:
+            assert state.result() == projection
+    # Bounded on both sides on every platform, and the business
+    # snapshot is untouched regardless of the native bound's outcome.
+    assert elapsed < 30.0
+    assert port.calls == 1
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert hermetic_scenario.socket_attempts == []
+
+
+@requires_prefect_poc
+def test_run_uses_only_fresh_temporary_loopback_state_root(
+    hermetic_scenario,
+) -> None:
+    projection = project_daily_review_sidecar_continuation(_occurrence())
+    state = hermetic_scenario.observe(_ReturningFixturePort(projection))
+    assert state.is_completed(), state.message
+
+    # Ambient Prefect configuration stayed scrubbed for the whole run:
+    # exactly the five pinned allowlist variables are present, with
+    # the pinned values — no ambient override (API, database, or
+    # cloud connection URL, host/port, profile, key, unknown flag)
+    # survived to route run state outside the temporary root or
+    # beyond loopback.
+    present = {name for name in os.environ if name.startswith("PREFECT_")}
+    assert present == set(_PREFECT_TEST_ENV_ALLOWLIST), sorted(present)
+    assert os.environ["PREFECT_HOME"] == str(hermetic_scenario.state_root)
+    assert os.environ["PREFECT_PROFILES_PATH"] == str(
+        hermetic_scenario.state_root / _TEST_PROFILE_FILE_NAME
+    )
+    assert os.environ["PREFECT_SERVER_ANALYTICS_ENABLED"] == "false"
+    assert os.environ["PREFECT_UI_ENABLED"] == "false"
+    assert os.environ["PREFECT_SERVER_API_HOST"] == "127.0.0.1"
+    # The settings-effective profile path is the pinned one — no
+    # dotenv, prefect.toml, pyproject.toml, or packaged-default
+    # profile discovery redirected it — and the only profile it
+    # carries is the explicit local ephemeral-only test profile.
+    # Together with the isolated empty run cwd below (the profiles
+    # path pins only profile discovery; the settings sources are
+    # cwd-relative), nothing but the pinned home can resolve the
+    # sqlite API database location.
+    assert (
+        POC.prefect_settings_module.PREFECT_PROFILES_PATH.value()
+        == hermetic_scenario.state_root / _TEST_PROFILE_FILE_NAME
+    )
+    loaded_profiles = POC.prefect_profiles_module.load_profiles(
+        include_defaults=False
+    )
+    assert loaded_profiles.active_profile is not None
+    assert loaded_profiles.active_profile.name == _TEST_PROFILE_NAME
+    assert loaded_profiles.active_profile.settings == {
+        "PREFECT_SERVER_EPHEMERAL_ENABLED": "true"
+    }
+
+    # Every Prefect settings construction ran from the isolated empty
+    # run cwd inside the temporary root: it exists, it is exactly the
+    # directory the harness created, no config-named file ever
+    # materialized anywhere under the root (so the cwd-relative
+    # settings sources could never have found one), and the caller's
+    # cwd is intact right now — the guard restores it as each
+    # boundary ends, so this test and every unrelated test run from
+    # the caller's cwd, never from the temporary root.
+    root = hermetic_scenario.state_root
+    assert POC.isolated_cwd == root / _ISOLATED_RUN_CWD_DIR_NAME
+    assert POC.isolated_cwd.is_dir()
+    for config_name in (".env", "prefect.toml", "pyproject.toml"):
+        assert list(root.rglob(config_name)) == [], config_name
+    assert Path.cwd() == _MODULE_IMPORT_CWD
+
+    # The documented ephemeral API: one loopback subprocess bound to
+    # the temporary state root, ending with this process. The parsed
+    # ephemeral address is loopback on a dynamically assigned port —
+    # no pinned PREFECT_SERVER_API_PORT survived the scrub.
+    server = POC.subprocess_asgi_server()
+    assert server.running is True
+    assert server.server_process is not None
+    assert server.server_process.poll() is None
+    address = urlsplit(server.address)
+    assert address.hostname == "127.0.0.1", server.address
+    assert address.port is not None and address.port > 0
+
+    # All Prefect state lives under the fresh temporary root: the
+    # effective settings-resolved sqlite database path — the file the
+    # run would actually open, not merely any file present — is
+    # inside that root, and the database has materialized there.
+    assert root.is_relative_to(Path(tempfile.gettempdir()))
+    assert not root.is_relative_to(PROJECT_ROOT)
+    database_url = (
+        POC.prefect_settings_module.PREFECT_API_DATABASE_CONNECTION_URL.value()
+    )
+    assert database_url.startswith("sqlite+aiosqlite:///"), database_url
+    database_path = Path(database_url.partition(":///")[2])
+    assert database_path.is_absolute(), database_path
+    assert database_path.is_relative_to(root), database_path
+    database_files = [path for path in root.rglob("*.db")]
+    assert database_files, "no Prefect database inside the temporary state root"
+    assert hermetic_scenario.socket_attempts == []
