@@ -945,6 +945,7 @@ from trader.application.sidecar_prepare_spawn_audit import (
     SidecarPrepareSpawnAuditObservation,
     SidecarPrepareSpawnAuditPort,
     audit_sidecar_prepare_spawn_evidence,
+    audit_sidecar_prepare_spawn_evidence_full_batch,
 )
 from trader.application.sidecar_spawn_attempt_request import (
     RequestSidecarSpawnAttempt,
@@ -1374,4 +1375,5 @@ __all__ = [
     "prove_sidecar_child_job_chains",
     "prove_sidecar_unified_structural_view",
     "audit_sidecar_prepare_spawn_evidence",
+    "audit_sidecar_prepare_spawn_evidence_full_batch",
 ]
