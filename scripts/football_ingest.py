@@ -194,7 +194,8 @@ def current_season_label(now: datetime | None = None) -> str:
     return f"{start_year}-{(start_year + 1) % 100:02d}"
 
 
-def main(argv: list[str] | None = None) -> int:
+def _build_parser() -> argparse.ArgumentParser:
+    """#473: extracted so tests can assert CLI defaults."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--db",
@@ -224,11 +225,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--fixtures-feed",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
+        default=True,
         help="ingest the Football-Data upcoming-fixtures feed "
         "(fixtures.csv — future schedule identity for Phase D "
-        "snapshots; honors --season/--divisions; manual trigger "
-        "only, no cron)",
+        "snapshots; honors --season/--divisions). Default ON "
+        "(#473: without the feed, future-horizon fixtures are "
+        "missing from the warehouse and feature_snapshot fails "
+        "with fixture_unresolved). Use --no-fixtures-feed to skip.",
     )
     parser.add_argument(
         "--only-fixtures-feed",
@@ -411,6 +415,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="backup directory (default: <db parent>/backups)",
     )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _build_parser()
     args = parser.parse_args(argv)
     # ref #223: derive the in-progress season from the calendar date
     # unless explicitly pinned (tests/smokes may pin a season).

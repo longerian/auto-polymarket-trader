@@ -373,3 +373,23 @@ def test_dry_run_reports_pending_names_would_skip(tmp_path):
         "SELECT COUNT(*) FROM provider_team_pending"
     ).fetchone()[0] == 0  # parking lot untouched in dry-run
     warehouse.close()
+
+
+def test_cli_fixtures_feed_default_on_and_opt_out():
+    """#473: --fixtures-feed defaults ON (the i126 daily cron must
+    cover the future-horizon fixtures.csv feed without an argv
+    change), with an explicit --no-fixtures-feed opt-out."""
+    import pytest
+
+    argv = [
+        "--db", "/tmp/i473-unused.db",
+        "--skip-football-data", "--skip-clubelo",
+    ]
+    # default: fixtures_feed resolves True
+    parser_ns = football_ingest._build_parser().parse_args(argv)
+    assert parser_ns.fixtures_feed is True
+    # explicit opt-out
+    parser_ns = football_ingest._build_parser().parse_args(
+        argv + ["--no-fixtures-feed"]
+    )
+    assert parser_ns.fixtures_feed is False
