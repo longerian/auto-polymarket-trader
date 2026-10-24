@@ -58,6 +58,11 @@ verifier contract exists, consumers must treat the claim as unverified/unknown.
   round-trip/strict decoding is included only if it can be implemented without
   adding new serialization conventions or evidence semantics. No mutable
   containers or raw evidence bodies.
+- The new module is imported through its explicit module path and does not
+  widen `trader.jobs.__all__`. The existing exact package/import-boundary
+  characterization in `tests/test_v3_jobs_error_taxonomy.py` may be amended
+  only to account for Python's new `sidecar_semantic_outcome` module binding;
+  its semantic exports and allowed import boundary otherwise remain unchanged.
 - Existing `JobStatus`, `DailyReviewSidecarOccurrence`, checkpoint records,
   checkpoint append/continuation rules, and error mappings are read-only
   references in the contract; do not edit or widen them.

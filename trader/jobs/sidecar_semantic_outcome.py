@@ -68,7 +68,6 @@ V2 production dependency exists here.
 from dataclasses import dataclass
 from enum import StrEnum
 from json import dumps as _json_dumps
-from typing import Any
 
 from trader.jobs.daily_review_sidecar import SIDECAR_IDENTIFIER_MAX_LENGTH
 
@@ -237,7 +236,7 @@ def sidecar_semantic_outcome_payload_json(
 
 
 def decode_sidecar_semantic_outcome(
-    payload: Any,
+    payload: object,
 ) -> DailyReviewSidecarSemanticOutcome:
     """Strictly decode one claim payload; fail closed on hostile shapes.
 

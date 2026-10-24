@@ -1083,7 +1083,6 @@ def test_semantic_outcome_module_import_and_source_boundaries() -> None:
         "dataclasses",
         "enum",
         "json",
-        "typing",
         "trader.jobs.daily_review_sidecar",
     }
     for forbidden in (
