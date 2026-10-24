@@ -147,3 +147,143 @@ execution, domain writes/checkpoint progression, semantic outcome validation
 or GREEN, Agent/Gateway/runtime trust, cutover, and all V2/production/trading
 behavior. If the characterization gate fails, nothing beyond this ADR is
 consumed.
+
+## Evidence and disposition appendix (characterization record)
+
+**Verdict: PASS.** The falsifiable two-process question this ADR froze was
+measured before any implementation was added, with a standalone probe outside
+the repository (both children owned the identical 05A isolation protocol:
+every inherited `PREFECT_*` override scrubbed, exactly five pins, isolated
+empty working directory entered before the first Prefect import, audit hooks
+on sockets and repository opens, ephemeral service drained and reaped before
+natural exit). Process A created one COMPLETED and one FAILED fixture
+flow/task run and exited with code 0; a fresh process B read both runs back.
+The shipped test then reproduced the same boundary with the implemented
+reader surface.
+
+Measured facts, pinned Prefect 3.8.8 (local probe environment: Windows 10,
+CPython 3.14.2, prefect 3.8.8, fastapi 0.154.0 in a throwaway pin-only
+dependency directory; the exact-head Linux focused CI run on Python 3.12 is
+the required corroborating evidence and asserts the same boundary):
+
+1. **Store path and persistence.** The runtime store is
+   `sqlite+aiosqlite:///<PREFECT_HOME>/prefect.db`. After process A exited,
+   the file held `flow=1, flow_run=2, task_run=2` rows (verified by an
+   offline read-only sqlite count before B started) and B's reads did not
+   change those counts. Both processes resolved the identical connection
+   URL with `PREFECT_API_URL` unset (no configured service).
+2. **Read path requires the bounded ephemeral service.** In 3.8.8,
+   `get_client()` with no API URL and ephemeral mode enabled auto-starts
+   Prefect's bounded ephemeral loopback service (`sys.executable -m uvicorn
+   --factory prefect.server.api.server:create_app --host 127.0.0.1`, dynamic
+   port) — there is no serverless in-process ASGI read path for the
+   orchestration client in this version. Each process observed its service
+   loopback-only and reaped it before exit; both exited naturally with code
+   0 and no surviving non-daemon threads.
+3. **Supported read-only query boundary.** The run-filter endpoints require
+   an integer `limit` (an explicit null is a 422). `/flows/filter` types its
+   filter parameters non-Optional, so the client's always-present nulls are
+   rejected unless every filter object is supplied — and with them supplied
+   it still returned an empty result for every shape tried (name `any_`,
+   name `like_`, empty object) against a store that provably held the flow.
+   `FlowFilterName(any_)` matched nothing on the run endpoints either, while
+   an exact `like_` flow-name filter works on `/flow_runs/filter` and
+   `/task_runs/filter`; persisted task-run names carry a generated suffix
+   (`observe-continuation-read-<3 chars>`), so task records must be matched
+   by the frozen task-name prefix. The implemented reader uses exactly this
+   path: two name-scoped reads with explicit sort and limit, plus nothing
+   else; a second read is byte-identical (reads mutate nothing).
+4. **Identity and failure details survive the process boundary.** B read
+   A's exact stable flow-run ids, the retained generated run names, both
+   terminal states, and the safe failure surfaces: the persisted FAILED
+   flow-run state message is `Flow run encountered an exception:
+   RuntimeError: <fixed fixture text>` and the task-run state message
+   carries the same class and text. A cold empty store reads back empty —
+   history is never fabricated.
+5. **Parameter redaction boundary (measured limitation).** The local store
+   persists flow-run `parameters` including the serialized injected port
+   object, private attributes included: through the supported client API,
+   process B could read the synthetic secret marker back from the raising
+   port's run (and only that run). No Prefect surface redacts it. The 05B
+   reader surface therefore exposes run identity and state text only — no
+   parameters, no result payload — and the tests assert the marker absent
+   from every reader-visible surface and both children's captured output.
+   This boundary is the reason the record type is frozen to
+   identity-plus-state fields by a static test.
+6. **Isolation and separation.** Hostile `PREFECT_API_URL` /
+   `PREFECT_API_DATABASE_CONNECTION_URL` / foreign home / non-loopback host /
+   fixed port injected into process B's own environment, plus a hostile
+   `.env` in its starting working directory, did not survive B's own
+   scrub/pin/isolated-cwd protocol: B resolved `PREFECT_API_URL=None` and
+   the explicit-root database, and every socket destination stayed
+   loopback. The Prefect-level read path needs no repository code at all
+   (the standalone probe's reader imported none); the shipped reader lives
+   in the frozen POC adapter, and children opened no repository file beyond
+   the adapter source (see post-review revision 1 below for the tightened
+   exact-source-file load), never wrote repository state, and never touched
+   `data/`.
+
+**Post-review revisions (Codex exact-head adversarial review).** Five
+required findings were implemented before any review PASS; each tightened a
+boundary the probe had left wider than this ADR freezes:
+
+1. **Credential-read boundary in the child probe.** The child processes no
+   longer import the `trader` package at all: `trader/__init__.py` searches
+   for and parses the repo-root `.env.local` — all of its key/value
+   contents, not only proxy values — at import time, so
+   `from trader.runtime import sidecar_prefect_poc` added exactly that
+   read. The children now load the adapter module from its exact source
+   file via `importlib.util.spec_from_file_location`, which executes no
+   package initializer; a static test pins the child source to zero
+   `trader` imports, the repository-open audit rejects `.env.local`
+   explicitly, and the permitted repository reads stay exactly the three
+   adapter source files (plus stale bytecode beside them). No actual
+   `.env.local` was inspected, read, or created while implementing or
+   verifying this.
+2. **Frozen flow scope.** `read_local_terminal_history()` takes no
+   argument: the query is bound to `POC_FLOW_NAME` (the `like_` filter
+   references the frozen constant directly), so no caller can point the
+   reader at any other named flow's retained history in the local store.
+   A static test proves the reader signature is empty and the filter is
+   the constant.
+3. **Terminal-only contract.** Records are filtered through the
+   explicitly frozen `POC_TERMINAL_STATE_TYPES = frozenset({"COMPLETED",
+   "FAILED"})` — exactly the two terminal state types this
+   characterization observed; every other Prefect state type (including
+   CANCELLED/CRASHED, uncharacterized here) is excluded. The writer child
+   now also persists one deliberately nonterminal SCHEDULED flow run of
+   the POC flow (created, never executed — the shape a crashed process
+   leaves behind), and both children's reads exclude it: the test asserts
+   its id and `SCHEDULED` state were persisted yet appear in no terminal
+   history, in either process.
+4. **Repeatable nonmutation proof.** The two-process test captures
+   read-only sqlite counts (`flow`, `flow_run`, `task_run`) under the
+   temporary Prefect DB path through a `file:///...?mode=ro` URI after
+   the writer exits and before the reader starts, captures them again
+   after the reader exits, and asserts them equal — measured:
+   `flow=1, flow_run=3, task_run=2` (two terminal runs plus the
+   deliberately nonterminal run; it created no task run), unchanged by
+   the reader's two reads. The read-only count is derived from the
+   temporary state root alone and never touches the repository or
+   production `data/`.
+5. **Pre-launch physical store separation.** The two-process test now
+   asserts, before either child launches, that the resolved explicit
+   runtime state root lies inside `Path(tempfile.gettempdir()).resolve()`
+   and outside `PROJECT_ROOT.resolve()` (both sides resolved, so a
+   Windows 8.3 short-name spelling of the temp directory cannot make
+   the comparison lie). The check is path-only: it also proves the
+   root disjoint from the repo `data/` tree and the domain DB without
+   enumerating, statting, or opening anything inside them — no `data/`
+   path is ever named by the check, keeping the ADR's no-`data/`-access
+   exclusion intact while the separation is asserted directly instead
+   of only inferred from absent repo-tree differences after cleanup.
+
+**Disposition.** Consumed exactly as the decision section allows:
+fixture/local Prefect flow/task terminal history is readable after process
+exit from one isolated, explicitly located Prefect-owned runtime state
+root, with success/failure and safe failure details operationally
+observable while fixture domain state stays unchanged. No CI change was
+needed: the focused POC job already selects
+`tests/test_v3_sidecar_prefect_poc.py` in its per-run pinned venv, and the
+full suite (without the extra) skips the Prefect-dependent tests
+unchanged. Everything in "Still unconsumed" above stays unconsumed.

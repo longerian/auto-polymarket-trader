@@ -81,6 +81,45 @@ falls outside the extra's pinned window (exactly Prefect 3.8.8 with
 persistent environment cannot crash this module's collection and take
 the static boundary tests down with it. The static boundary tests run
 everywhere.
+
+V3-05B (ADR
+``docs/architecture/2026-10-25-v3-05b-prefect-runtime-store-history-adr.md``)
+extends this module with the two-process terminal-history
+characterization: a writer child creates one completed and one failed
+fixture run against a fresh explicit Prefect runtime state root and
+exits naturally; a fresh reader child — scrubbed of every inherited
+``PREFECT_*`` override, started inside a hostile configured working
+directory with hostile overrides injected into its own environment,
+and pinned to the same root — reads both runs' stable identity,
+terminal states, and safe failure text back through the adapter's
+additive read-only ``read_local_terminal_history`` surface, with the
+ephemeral loopback service each child starts observed, loopback-only,
+and reaped before exit. The reader surface deliberately exposes no
+run parameters: the pinned Prefect persists flow-run parameters
+including the serialized injected port object in the local store, so
+the synthetic secret marker must stay absent from every reader-visible
+surface (asserted on all record text and both children's output).
+
+Five Codex exact-head review revisions are folded into the same
+scenario: the children load the adapter from its exact source file —
+never by importing the ``trader`` package, whose initializer parses
+the repo-root ``.env.local`` at import time — and the repository-open
+audit explicitly rejects ``.env.local``; the reader surface takes no
+argument at all (no caller-controlled flow selector — the query is
+bound to the POC flow name); the writer also persists one
+deliberately nonterminal SCHEDULED flow run (created, never executed)
+and both children's reads must exclude it, every returned state type
+belonging to the adapter's frozen terminal set; read-only sqlite
+counts of the ``flow``/``flow_run``/``task_run`` tables under the
+temporary Prefect DB path, captured after the writer exits and again
+after the reader exits, must be equal (the reader mutates nothing in
+the store); and the physical store separation is explicit pre-launch:
+the resolved runtime state root is asserted, before either child
+starts and purely on resolved paths, to lie inside
+``Path(tempfile.gettempdir()).resolve()`` and outside
+``PROJECT_ROOT.resolve()`` — which also makes it disjoint from the
+repo ``data/`` tree and the domain DB without enumerating, statting,
+or opening anything inside them.
 """
 
 import ast
@@ -93,6 +132,7 @@ import json
 import os
 import pickle
 import socket
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -1668,6 +1708,10 @@ def test_runtime_package_initializer_exports_nothing() -> None:
 
 
 def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
+    # V3-05B widened the frozen surface by exactly the additive
+    # read-only history observation: two immutable record types, two
+    # constants (the read limit and the frozen terminal state-type
+    # set), and one reader function. Nothing else may grow.
     source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
     tree = ast.parse(source, filename=_ADAPTER_MODULE)
     top_level_names = set()
@@ -1685,8 +1729,13 @@ def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
         "POC_FLOW_NAME",
         "POC_TASK_NAME",
         "POC_TASK_TIMEOUT_SECONDS",
+        "POC_HISTORY_READ_LIMIT",
+        "POC_TERMINAL_STATE_TYPES",
+        "TerminalRunRecord",
+        "LocalTerminalHistory",
         "read_continuation_observation",
         "observe_continuation_read",
+        "read_local_terminal_history",
     }
 
 
@@ -2625,3 +2674,812 @@ def test_run_uses_only_fresh_temporary_loopback_state_root(
     database_files = [path for path in root.rglob("*.db")]
     assert database_files, "no Prefect database inside the temporary state root"
     assert hermetic_scenario.socket_attempts == []
+
+
+# -- V3-05B two-process terminal history (Prefect; focused POC env only) --------
+#
+# The frozen 05B ADR question, as one falsifiable scenario: process A
+# creates one completed and one failed fixture flow/task run against a
+# fresh explicit Prefect runtime state root and exits naturally; a
+# fresh process B — hostile PREFECT_* overrides injected into its own
+# environment AND started inside a hostile configured working
+# directory — reads both runs' stable identity, terminal states, and
+# safe failure text back from the same Prefect-owned local store
+# through the adapter's additive read-only surface, without the first
+# process's memory. Both children own the identical self-contained
+# isolation protocol as the 05A harness (scrub every inherited
+# PREFECT_* override, pin exactly the five isolated-run values, enter
+# the isolated empty working directory before the first Prefect
+# import), observe their own sockets and repository file opens via
+# audit hooks, and drain/reap their own ephemeral loopback service
+# before exiting. The reader surface exposes no run parameters: the
+# pinned Prefect persists flow-run parameters including the serialized
+# injected port object in the local store, so the synthetic secret
+# marker must stay absent from every reader-visible surface.
+
+_CHILD_RESULT_MARK = "V3-05B-CHILD "
+
+#: The one child program for both roles. Plain string, no
+#: interpolation: every value crosses as argv or comes from the
+#: adapter, so nothing can drift out of lockstep with this module.
+_TWO_PROCESS_CHILD_SOURCE = """
+import asyncio
+import importlib.util
+import json
+import os
+import sys
+import traceback
+
+role, state_root, isolated_cwd, repo_root, secret, failure_text = (
+    sys.argv[1:7]
+)
+
+socket_destinations = []
+repo_opens = []
+
+
+def _audit(event, args):
+    if event == "socket.connect":
+        address = args[1] if len(args) > 1 else None
+        host = address[0] if isinstance(address, tuple) else address
+        socket_destinations.append(str(host))
+    elif event == "open":
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            repo_prefix = os.path.normcase(repo_root)
+            if normalized.startswith(repo_prefix + os.sep):
+                repo_opens.append(normalized)
+
+
+sys.addaudithook(_audit)
+
+# The 05A isolation protocol, owned by the child itself: scrub every
+# inherited PREFECT_* override — including the hostile ones the parent
+# injects into this process's environment on purpose — pin exactly the
+# five isolated-run values for the explicit state root, and enter the
+# isolated empty working directory BEFORE the first Prefect import, so
+# no inherited override, dotenv, or project config can redirect the
+# store or the API target.
+for name in list(os.environ):
+    if name.startswith("PREFECT_"):
+        del os.environ[name]
+os.environ["PREFECT_HOME"] = state_root
+os.environ["PREFECT_PROFILES_PATH"] = os.path.join(
+    state_root, "profiles.toml"
+)
+os.environ["PREFECT_SERVER_ANALYTICS_ENABLED"] = "false"
+os.environ["PREFECT_UI_ENABLED"] = "false"
+os.environ["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
+os.chdir(isolated_cwd)
+
+payload = {"role": role}
+workers = None
+server_cls = None
+try:
+    import prefect.server.api.server as prefect_server_module
+
+    real_client = prefect_server_module.httpx.Client
+
+    class _PatientPollClient(real_client):
+        def __init__(self, *args, **kwargs):
+            kwargs.setdefault("timeout", 90.0)
+            super().__init__(*args, **kwargs)
+
+    prefect_server_module.httpx.Client = _PatientPollClient
+    from prefect.events.worker import EventsWorker
+    from prefect.logging.handlers import APILogWorker
+    from prefect.server.api.server import SubprocessASGIServer
+    from prefect.settings import (
+        PREFECT_API_DATABASE_CONNECTION_URL,
+        PREFECT_API_URL,
+    )
+
+    # Credential-read boundary: importing the trader package would
+    # execute trader/__init__.py, whose import-time code searches for
+    # and parses the repo-root .env.local — every key/value it holds,
+    # not only proxy values. This probe must not add or rely on that
+    # package import or on any credential read: the adapter module is
+    # loaded from its exact source file, which executes no package
+    # initializer and opens no .env.local. The audit hook above plus
+    # the parent's repository-open allowlist (which rejects
+    # .env.local) prove the same boundary at runtime.
+    adapter_source_path = os.path.join(
+        repo_root, "trader", "runtime", "sidecar_prefect_poc.py"
+    )
+    adapter_spec = importlib.util.spec_from_file_location(
+        "v3_05b_child_sidecar_prefect_poc", adapter_source_path
+    )
+    adapter = importlib.util.module_from_spec(adapter_spec)
+    adapter_spec.loader.exec_module(adapter)
+
+    workers = (APILogWorker, EventsWorker)
+    server_cls = SubprocessASGIServer
+    payload["database_url"] = str(
+        PREFECT_API_DATABASE_CONNECTION_URL.value()
+    )
+    payload["api_url"] = str(PREFECT_API_URL.value())
+
+    class _ReturningPort:
+        def __init__(self, value):
+            self._value = value
+
+        def __repr__(self):
+            return "<v3-05b child fixture returning port>"
+
+        def read_continuation(self):
+            return self._value
+
+    class _RaisingPort:
+        def __init__(self):
+            self._secret = secret
+
+        def __repr__(self):
+            return "<v3-05b child fixture raising port>"
+
+        def read_continuation(self):
+            raise RuntimeError(failure_text)
+
+    def _records(history):
+        def one(record):
+            return {
+                "run_id": record.run_id,
+                "name": record.name,
+                "state_type": record.state_type,
+                "state_name": record.state_name,
+                "state_message": record.state_message,
+                "flow_run_id": record.flow_run_id,
+            }
+
+        return {
+            "flow_run_records": [
+                one(record) for record in history.flow_run_records
+            ],
+            "task_run_records": [
+                one(record) for record in history.task_run_records
+            ],
+        }
+
+    if role == "writer":
+        payload["cold_history"] = _records(
+            adapter.read_local_terminal_history()
+        )
+        success = adapter.observe_continuation_read(
+            port=_ReturningPort("v3-05b-fixed-observation-value"),
+            return_state=True,
+        )
+        payload["success"] = {
+            "flow_run_id": str(success.state_details.flow_run_id),
+            "state_type": success.type.value,
+        }
+        failure = adapter.observe_continuation_read(
+            port=_RaisingPort(), return_state=True
+        )
+        payload["failure"] = {
+            "flow_run_id": str(failure.state_details.flow_run_id),
+            "state_type": failure.type.value,
+        }
+
+        # One deliberately nonterminal run, for the terminal-only
+        # contract: a flow run of this POC's own flow created in a
+        # terminal-free SCHEDULED state and never executed — the shape
+        # a crashed process leaves behind. It must persist (its id and
+        # state are recorded below) yet stay excluded from every
+        # terminal-history read, here and in the reader child.
+        async def _create_nonterminal_run():
+            from prefect.client.orchestration import get_client
+            from prefect.states import Scheduled
+
+            async with get_client() as client:
+                return await client.create_flow_run(
+                    flow=adapter.observe_continuation_read,
+                    state=Scheduled(),
+                )
+
+        nonterminal_run = asyncio.run(_create_nonterminal_run())
+        nonterminal_state = getattr(nonterminal_run.state, "type", None)
+        payload["nonterminal"] = {
+            "flow_run_id": str(nonterminal_run.id),
+            "state_type": str(getattr(nonterminal_state, "value", "") or ""),
+        }
+        payload["writer_history"] = _records(
+            adapter.read_local_terminal_history()
+        )
+    else:
+        first = _records(adapter.read_local_terminal_history())
+        second = _records(adapter.read_local_terminal_history())
+        payload["reader_history"] = first
+        payload["second_read_identical"] = first == second
+    payload["exit_code"] = 0
+except BaseException:
+    payload["exit_code"] = 1
+    payload["error"] = traceback.format_exc()
+
+# The frozen 05A teardown order, owned by the child: drain the
+# background workers while the ephemeral service still serves them,
+# then stop and reap that service before this process exits.
+if workers is not None and server_cls is not None:
+    try:
+        for worker in workers:
+            worker.drain_all(timeout=10)
+        server = server_cls()
+        payload["server_address"] = server.address
+        server.stop()
+        payload["server_reaped"] = (
+            server.server_process is None and server.running is False
+        )
+    except BaseException:
+        payload["server_reaped"] = False
+        payload.setdefault("error", traceback.format_exc())
+        payload["exit_code"] = 1
+
+payload["cwd_isolated"] = (
+    os.path.normcase(os.getcwd()) == os.path.normcase(isolated_cwd)
+)
+payload["socket_destinations"] = sorted(set(socket_destinations))
+payload["repo_opens"] = sorted(set(repo_opens))
+text = json.dumps(payload, default=str)
+if secret in text:
+    print("V3-05B-CHILD-SECRET-LEAK", flush=True)
+    raise SystemExit(3)
+print("V3-05B-CHILD " + text, flush=True)
+raise SystemExit(payload.get("exit_code", 1))
+"""
+
+_LOOPBACK_CHILD_HOSTS = {"127.0.0.1", "localhost", "::1", "::ffff:127.0.0.1", ""}
+
+
+def _allowed_child_repo_open(path: str) -> bool:
+    """Only the adapter source trio (and stale bytecode beside it).
+
+    The children load the adapter from its exact source file, so the
+    two package initializers stay permitted-but-never-executed reads;
+    nothing else under the repository — least of all a repo-root
+    ``.env.local`` — may ever be opened by a child.
+    """
+
+    trader_root = os.path.normcase(str(PROJECT_ROOT / "trader"))
+    if not path.startswith(trader_root + os.sep):
+        return False
+    relative = path[len(trader_root) + 1 :]
+    if relative in (
+        "__init__.py",
+        os.path.join("runtime", "__init__.py"),
+        os.path.join("runtime", "sidecar_prefect_poc.py"),
+    ):
+        return True
+    parent = os.path.dirname(relative)
+    if parent in ("__pycache__", os.path.join("runtime", "__pycache__")):
+        return relative.endswith(".pyc")
+    return False
+
+
+def _read_only_store_counts(state_root: Path) -> dict[str, int]:
+    """Read-only sqlite row counts under one explicit temporary root.
+
+    Opens ``<state_root>/prefect.db`` — the exact store the pinned run
+    resolves for that root — through a read-only SQLite URI only
+    (``file:///...?mode=ro``: no journal write, no lock escalation, no
+    way to mutate the store), and returns the row counts of the three
+    Prefect tables the 05B boundary observes. The database path
+    derives from the passed temporary state root alone; the repository
+    tree and the production ``data/`` tree are never considered,
+    listed, or opened.
+    """
+
+    database_path = state_root / "prefect.db"
+    assert database_path.is_relative_to(state_root), database_path
+    connection = sqlite3.connect(database_path.as_uri() + "?mode=ro", uri=True)
+    try:
+        counts: dict[str, int] = {}
+        for table in ("flow", "flow_run", "task_run"):
+            counts[table] = connection.execute(
+                f"SELECT COUNT(*) FROM {table}"
+            ).fetchone()[0]
+        return counts
+    finally:
+        connection.close()
+
+
+def _remove_two_process_state_root(state_root: Path) -> None:
+    """Remove the two-process root with the Windows WAL-lock retry."""
+
+    deadline = time.monotonic() + _STATE_ROOT_CLEANUP_RETRY_SECONDS
+    while True:
+        try:
+            for entry in sorted(state_root.rglob("*"), reverse=True):
+                if entry.is_dir() and not entry.is_symlink():
+                    entry.rmdir()
+                else:
+                    entry.unlink()
+            state_root.rmdir()
+            assert not state_root.exists()
+            return
+        except PermissionError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.1)
+
+
+def _spawn_two_process_child(
+    *,
+    role: str,
+    state_root: Path,
+    isolated_cwd: Path,
+    spawn_cwd: Path,
+    hostile: bool,
+    hostile_home: Path | None,
+) -> tuple:
+    """Run one 05B child under the isolation protocol and parse its result.
+
+    The child environment is the caller's environment minus every
+    ``PREFECT_*`` override (plus ``PYTHONDONTWRITEBYTECODE`` so no child
+    writes bytecode into the repository). The hostile reader variant
+    deliberately re-injects conflicting overrides — an external API URL,
+    an external database connection URL, a foreign home, a non-loopback
+    bind host, and a fixed port — and starts inside a configured working
+    directory, proving the child's own scrub/pin/isolated-cwd protocol
+    neutralizes both channels before the first Prefect import.
+    """
+
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith("PREFECT_")
+    }
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    if hostile:
+        assert hostile_home is not None
+        environment["PREFECT_API_URL"] = _HOSTILE_DOTENV_API_URL
+        environment["PREFECT_API_DATABASE_CONNECTION_URL"] = (
+            _HOSTILE_DOTENV_DATABASE_URL
+        )
+        environment["PREFECT_HOME"] = str(hostile_home)
+        environment["PREFECT_SERVER_API_HOST"] = "0.0.0.0"
+        environment["PREFECT_SERVER_API_PORT"] = "9123"
+        environment["PREFECT_PROFILES_PATH"] = str(hostile_home / "profiles.toml")
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            _TWO_PROCESS_CHILD_SOURCE,
+            role,
+            str(state_root),
+            str(isolated_cwd),
+            str(PROJECT_ROOT),
+            FIXTURE_SECRET,
+            FIXED_READ_FAILURE_TEXT,
+        ],
+        cwd=spawn_cwd,
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    payload = None
+    for line in result.stdout.splitlines():
+        if line.startswith(_CHILD_RESULT_MARK):
+            payload = json.loads(line[len(_CHILD_RESULT_MARK) :])
+    return result, payload
+
+
+@requires_prefect_poc
+def test_terminal_history_survives_process_exit_and_reads_back(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The frozen 05B matrix, one scenario: process A (writer child)
+    # reads a cold empty store, creates one COMPLETED and one FAILED
+    # fixture run, sees its own retained history, exits naturally with
+    # its ephemeral service reaped; process B (reader child, fresh
+    # interpreter, hostile overrides in its environment and a hostile
+    # configured working directory) reads the same two runs back from
+    # the same explicit root — stable ids, flow/task identity, terminal
+    # states, safe failure class and text — without running anything,
+    # and its second read is identical to its first.
+    occurrence = _occurrence()
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+
+    state_root = tmp_path / "two-process-state-root"
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch and purely on
+    # resolved paths (both sides resolve()d, so a Windows 8.3
+    # short-name spelling of the temp directory cannot make the
+    # comparison lie): the explicit runtime state root lies inside the
+    # OS temp directory and outside the checkout — which also makes it
+    # disjoint from the repo data/ tree and the domain DB without
+    # enumerating, statting, or opening anything inside them; the
+    # check names no data/ path at all.
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+
+    writer_start = tmp_path / "writer-start"
+    writer_start.mkdir()
+    hostile_dir = tmp_path / "hostile-reader-cwd"
+    hostile_dir.mkdir()
+    (hostile_dir / ".env").write_text(
+        "PREFECT_API_URL="
+        + _HOSTILE_DOTENV_API_URL
+        + "\nPREFECT_API_DATABASE_CONNECTION_URL="
+        + _HOSTILE_DOTENV_DATABASE_URL
+        + "\n",
+        encoding="utf-8",
+    )
+    hostile_home = hostile_dir / "hostile-home"
+
+    try:
+        writer, writer_payload = _spawn_two_process_child(
+            role="writer",
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            spawn_cwd=writer_start,
+            hostile=False,
+            hostile_home=None,
+        )
+        # Store-level nonmutation proof, capture point one: after the
+        # writer has exited and before the reader starts, the store
+        # holds exactly what the writer left. A second capture after
+        # the reader exits (below) must be equal — the reader changed
+        # no Prefect table.
+        counts_after_writer = _read_only_store_counts(state_root)
+        reader, reader_payload = _spawn_two_process_child(
+            role="reader",
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            spawn_cwd=hostile_dir,
+            hostile=True,
+            hostile_home=hostile_home,
+        )
+        counts_after_reader = _read_only_store_counts(state_root)
+    finally:
+        _remove_two_process_state_root(state_root)
+
+    assert writer.returncode == 0, writer.stdout + writer.stderr
+    assert reader.returncode == 0, reader.stdout + reader.stderr
+    assert writer_payload is not None and reader_payload is not None
+
+    # Store-level nonmutation proof: the reader's two reads left every
+    # Prefect table byte-count-identical, and the counts are exactly
+    # what the writer created — one flow (the POC flow's single
+    # registration), three flow runs (completed, failed, and the
+    # deliberately nonterminal scheduled run), two task runs (the
+    # nonterminal run never executed, so it created none).
+    assert counts_after_reader == counts_after_writer
+    assert counts_after_writer == {"flow": 1, "flow_run": 3, "task_run": 2}
+
+    # Store separation, hermeticity, and reaping for BOTH children: no
+    # API target is configured (the hostile overrides the reader child
+    # was handed did not survive its own scrub), the settings-resolved
+    # sqlite store sits inside the explicit root, every socket
+    # destination stayed loopback, each child's ephemeral service was
+    # reaped before exit, each child stayed in the isolated cwd, and no
+    # repository file outside the adapter trio (plus stale bytecode
+    # beside it) was opened — the business data/ tree is never touched.
+    for payload, process in (
+        (writer_payload, writer),
+        (reader_payload, reader),
+    ):
+        assert payload["api_url"] == "None", payload
+        database_url = payload["database_url"]
+        assert database_url.startswith("sqlite+aiosqlite:///"), database_url
+        assert str(state_root) in database_url, database_url
+        address = urlsplit(payload["server_address"])
+        assert address.hostname == "127.0.0.1", payload["server_address"]
+        assert address.port is not None and address.port > 0
+        for host in payload["socket_destinations"]:
+            assert (
+                host in _LOOPBACK_CHILD_HOSTS or str(host).startswith("127.")
+            ), host
+        assert payload["server_reaped"] is True, payload
+        assert payload["cwd_isolated"] is True, payload
+        extra = {
+            path
+            for path in payload["repo_opens"]
+            if not _allowed_child_repo_open(path)
+        }
+        assert extra == set(), extra
+        # The repository-open audit rejects the repo-root .env.local
+        # explicitly, not merely via the allowlist: each child loads
+        # the adapter from its exact source file and never imports the
+        # trader package whose import-time code parses that file.
+        env_local_opens = [
+            path
+            for path in payload["repo_opens"]
+            if os.path.basename(path) == ".env.local"
+        ]
+        assert env_local_opens == [], env_local_opens
+        surfaces = process.stdout + process.stderr + json.dumps(payload)
+        assert FIXTURE_SECRET not in surfaces
+
+    # Process A: the cold store read back empty (no fabricated
+    # history), both runs reached their terminal states with stable
+    # ids, and the retained history the writer itself observed holds
+    # exactly those two runs.
+    assert writer_payload["cold_history"] == {
+        "flow_run_records": [],
+        "task_run_records": [],
+    }
+    assert writer_payload["success"]["state_type"] == "COMPLETED"
+    assert writer_payload["failure"]["state_type"] == "FAILED"
+    writer_ids = {
+        writer_payload["success"]["flow_run_id"],
+        writer_payload["failure"]["flow_run_id"],
+    }
+    assert len(writer_ids) == 2
+    assert len(writer_payload["writer_history"]["flow_run_records"]) == 2
+
+    # The terminal-only contract: the writer's deliberately nonterminal
+    # run persisted as SCHEDULED (never executed — the exact shape a
+    # crashed process leaves behind) yet is excluded from its own and
+    # (below) the reader's terminal history; only records whose state
+    # type is in the adapter's frozen terminal set ever come back.
+    assert writer_payload["nonterminal"]["state_type"] == "SCHEDULED"
+    nonterminal_run_id = writer_payload["nonterminal"]["flow_run_id"]
+    assert nonterminal_run_id not in writer_ids
+    assert nonterminal_run_id not in {
+        record["run_id"]
+        for record in writer_payload["writer_history"]["flow_run_records"]
+    }
+
+    # Process B: same two stable ids, one COMPLETED and one FAILED
+    # flow run with retained generated names, the safe failure class
+    # and fixed failure text readable from the persisted state, both
+    # task runs present with the frozen task-name prefix and linked to
+    # the written flow runs, and a second identical read (identity and
+    # terminal state unaltered by the queries; nothing executed).
+    history = reader_payload["reader_history"]
+    flow_records = history["flow_run_records"]
+    assert {record["run_id"] for record in flow_records} == writer_ids
+    # Terminal-only, read across the process boundary too: the
+    # nonterminal SCHEDULED run is absent from the reader's records,
+    # and every record state type belongs to the frozen terminal set.
+    assert nonterminal_run_id not in {record["run_id"] for record in flow_records}
+    assert {record["state_type"] for record in flow_records} <= set(
+        POC.adapter.POC_TERMINAL_STATE_TYPES
+    )
+    completed = [r for r in flow_records if r["state_type"] == "COMPLETED"]
+    failed = [r for r in flow_records if r["state_type"] == "FAILED"]
+    assert len(completed) == 1 and len(failed) == 1
+    assert all(record["name"] for record in flow_records)
+    failure_message = failed[0]["state_message"]
+    assert "RuntimeError" in failure_message, failure_message
+    assert FIXED_READ_FAILURE_TEXT in failure_message, failure_message
+
+    task_records = history["task_run_records"]
+    assert len(task_records) == 2
+    assert {record["state_type"] for record in task_records} == {
+        "COMPLETED",
+        "FAILED",
+    }
+    assert all(
+        record["name"].startswith(POC.adapter.POC_TASK_NAME)
+        for record in task_records
+    )
+    assert {record["flow_run_id"] for record in task_records} == writer_ids
+    failed_task = next(
+        record for record in task_records if record["state_type"] == "FAILED"
+    )
+    assert FIXED_READ_FAILURE_TEXT in failed_task["state_message"]
+    assert failed_task["flow_run_id"] == failed[0]["run_id"]
+    assert reader_payload["second_read_identical"] is True
+
+    # Cross-layer invariance: the fixture DomainJob and checkpoint
+    # prefix are byte/value-equal before and after both processes, and
+    # no semantic outcome or green value is anywhere in the operational
+    # record text.
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert "GREEN" not in json.dumps(reader_payload)
+
+
+@requires_prefect_poc
+def test_local_history_reader_observes_session_runs_read_only(
+    hermetic_scenario,
+) -> None:
+    # The reader against the session's own isolated root, in-process:
+    # after one more completed observation, the retained terminal
+    # history includes that run and its task run with identity and
+    # state text only, a second read is identical (read-only), the
+    # record surface carries no parameters, the secret never renders,
+    # and the business snapshot is untouched.
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    state = hermetic_scenario.observe(_ReturningFixturePort(projection))
+    assert state.is_completed(), state.message
+    run_id = str(state.state_details.flow_run_id)
+
+    with _isolated_prefect_cwd(POC.isolated_cwd):
+        history = POC.adapter.read_local_terminal_history()
+        second = POC.adapter.read_local_terminal_history()
+
+    assert history == second
+    # Terminal-only contract: every returned record's state type is in
+    # the adapter's explicitly frozen terminal set — no RUNNING or
+    # SCHEDULED run can ever come back through this surface.
+    assert {
+        record.state_type
+        for record in (*history.flow_run_records, *history.task_run_records)
+    } <= POC.adapter.POC_TERMINAL_STATE_TYPES
+    record = next(
+        record for record in history.flow_run_records if record.run_id == run_id
+    )
+    assert record.state_type == "COMPLETED"
+    assert record.state_name  # terminal state name retained
+    assert record.flow_run_id is None
+    assert record.name
+    task_records = [
+        record
+        for record in history.task_run_records
+        if record.flow_run_id == run_id
+    ]
+    assert len(task_records) == 1
+    assert task_records[0].state_type == "COMPLETED"
+    assert task_records[0].name.startswith(POC.adapter.POC_TASK_NAME)
+    assert FIXTURE_SECRET not in repr(history)
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert hermetic_scenario.socket_attempts == []
+
+
+def test_history_reader_surface_is_read_only_and_parameter_free() -> None:
+    # Static, runs everywhere: the reader function's only client calls
+    # are the two frozen read queries (no create/set/delete/write
+    # surface can appear without failing this), and the immutable
+    # record type stays exactly identity-plus-state-text — the field
+    # set cannot grow a parameters or result surface silently.
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    tree = ast.parse(source, filename=_ADAPTER_MODULE)
+    reader = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "read_local_terminal_history"
+    )
+    client_names = set()
+    for node in ast.walk(reader):
+        if isinstance(node, ast.AsyncWith):
+            for item in node.items:
+                if (
+                    isinstance(item.context_expr, ast.Call)
+                    and isinstance(item.context_expr.func, ast.Name)
+                    and item.context_expr.func.id == "get_client"
+                    and isinstance(item.optional_vars, ast.Name)
+                ):
+                    client_names.add(item.optional_vars.id)
+    assert client_names, "reader does not manage a Prefect client"
+    client_calls = {
+        node.func.attr
+        for node in ast.walk(reader)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id in client_names
+    }
+    assert client_calls == {"read_flow_runs", "read_task_runs"}, sorted(
+        client_calls
+    )
+    record_class = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "TerminalRunRecord"
+    )
+    fields = {
+        statement.target.id
+        for statement in record_class.body
+        if isinstance(statement, ast.AnnAssign)
+        and isinstance(statement.target, ast.Name)
+    }
+    assert fields == {
+        "run_id",
+        "name",
+        "state_type",
+        "state_name",
+        "state_message",
+        "flow_run_id",
+    }
+
+
+def test_history_reader_exposes_no_caller_controlled_flow_selector() -> None:
+    # Static, runs everywhere: the reader takes no argument of any
+    # kind — no flow-name selector a caller could point at another
+    # named flow's retained history in the local store — and its name
+    # filter is bound to the frozen POC flow-name constant exactly.
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    tree = ast.parse(source, filename=_ADAPTER_MODULE)
+    reader = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "read_local_terminal_history"
+    )
+    arguments = reader.args
+    assert arguments.posonlyargs == []
+    assert arguments.args == []
+    assert arguments.vararg is None
+    assert arguments.kwonlyargs == []
+    assert arguments.kw_defaults == []
+    assert arguments.kwarg is None
+    like_values = [
+        keyword.value.id
+        for node in ast.walk(reader)
+        if isinstance(node, ast.Call)
+        for keyword in node.keywords
+        if keyword.arg == "like_" and isinstance(keyword.value, ast.Name)
+    ]
+    assert like_values == ["POC_FLOW_NAME"]
+
+
+def test_terminal_history_filter_is_frozen_to_the_characterized_set() -> None:
+    # Static, runs everywhere: the terminal set is an explicitly frozen
+    # module constant holding exactly the two terminal state types the
+    # 05B characterization observed being written (COMPLETED and
+    # FAILED) — every other Prefect state type, terminal or not, stays
+    # excluded until a revision of the frozen ADR characterizes it —
+    # and the reader references the constant, so no record can be
+    # built outside the filter.
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    tree = ast.parse(source, filename=_ADAPTER_MODULE)
+    assignment = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id == "POC_TERMINAL_STATE_TYPES"
+            for target in node.targets
+        )
+    )
+    outer_call = assignment.value
+    assert isinstance(outer_call, ast.Call)  # frozenset({...})
+    (set_literal,) = outer_call.args
+    assert isinstance(set_literal, ast.Set)
+    assert {element.value for element in set_literal.elts} == {
+        "COMPLETED",
+        "FAILED",
+    }
+    reader = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "read_local_terminal_history"
+    )
+    referenced = {node.id for node in ast.walk(reader) if isinstance(node, ast.Name)}
+    assert "POC_TERMINAL_STATE_TYPES" in referenced
+
+
+def test_two_process_child_loads_the_adapter_without_the_trader_package() -> None:
+    # Static, runs everywhere: the child probe must never import the
+    # trader package — trader/__init__.py parses the repo-root
+    # .env.local (every key/value it holds, not only proxy values) at
+    # import time, and the probe may not add or rely on that read. The
+    # child loads the adapter module from its exact source file, which
+    # executes no package initializer; the child's own audit hook and
+    # the repository-open allowlist (which rejects .env.local) prove
+    # the same boundary at runtime in the two-process scenario.
+    tree = ast.parse(_TWO_PROCESS_CHILD_SOURCE, filename="<05b-child>")
+    imported: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            imported.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            imported.append(node.module or "")
+    for name in imported:
+        assert not (name == "trader" or name.startswith("trader.")), name
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "spec_from_file_location"
+        for node in ast.walk(tree)
+    ), "the child must load the adapter by exact source file"
