@@ -18,7 +18,7 @@ The bound is opt-in. Source, temporary, pre-commit, and any other shared-reader 
 
 ### Hardlink semantics
 
-Do not add a blanket `st_nlink == 1` rule. Publication intentionally uses a hard link for the target, and a committed replay may validly encounter the target while an owned snapshot link remains after failure-contained post-commit cleanup. Preserve the existing exact device/inode and metadata checks. A hardlink/path substitution to a different inode must fail the existing identity proof; link-count/ctime mutation during the read must fail the existing stability proof. If the required fail-closed hardlink cases cannot be met while preserving these valid writer/recover semantics, STOP and report the exact conflict; do not weaken identity checks or claim link-count proof.
+Do not add a blanket `st_nlink == 1` rule. Publication intentionally uses a hard link for the target, and a committed replay may validly encounter the target while an owned snapshot link remains after failure-contained post-commit cleanup. Preserve the existing exact device/inode and metadata checks. A hardlink/path substitution to a different inode must fail the existing identity proof. Explicitly compare opened and post-read `st_nlink` as part of the shared helper's stability proof so link-count changes during a read fail closed on Windows as well as POSIX; do not claim that ctime alone proves this on Windows. A stable pre-existing legitimate hardlink count remains valid. If this stability check changes a valid writer/recover path, STOP and report the exact conflict; do not weaken identity checks.
 
 ## Module and safety boundaries
 
@@ -29,7 +29,7 @@ Every test uses `tmp_path` and an explicit fake/isolated store/root. Never open,
 ## Acceptance matrix
 
 1. Before hashing, an existing committed target larger or smaller than committed `target_bytes` is rejected; the oversized case proves the read function is never called.
-2. The bounded path's cumulative read requests/bytes never exceed the expected size, including under deterministic concurrent growth. A short read, growth/shrink during the read, path replacement, symlink/reparse, wrong device/inode, metadata drift, and injected I/O error all fail closed.
+2. The bounded path's cumulative read requests/bytes never exceed the expected size, including under deterministic concurrent growth. A short read, growth/shrink during the read, hard-link-count change during the read, path replacement, symlink/reparse, wrong device/inode, metadata drift, and injected I/O error all fail closed.
 3. Existing replay mapping remains the fixed `AgentPublicationCorruption(reason=TARGET, stage=REPLAY)` surface; messages/repr/context expose no path, ID, payload, exception cause, or private value.
 4. The shared helper's unbounded callers are fully inventoried and retain existing behavior and strict failure mapping. No arbitrary cap is introduced for unknown-size sources/temporary files.
 5. Existing valid publish, PREPARED recover, COMMITTED replay, and failure-contained cleanup behavior remain unchanged on supported Windows/POSIX paths. Any incompatibility is a STOP, not a behavior adjustment.
