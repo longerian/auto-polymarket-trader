@@ -37,8 +37,12 @@ returned.
     child/route fact, and the publication id is caller-keyed again;
 (e) the C2b public read API is exactly ``get(publication_id)`` and
     ``recover(publication_id)`` beside the sole mutation ``publish``
-    — no enumeration by receipt or output, so even a candidate
-    receipt cannot prove its unique COMMITTED publication;
+    — plus, since the f1a slice, the one exact-pair record lookup
+    ``get_by_receipt_output(receipt_id, selected_output_ref)`` over
+    the immutable unique intent edge; still no enumeration by receipt
+    or output and no task/child lookup, so even a candidate receipt
+    cannot enumerate its publications — the one exact pair it already
+    knows returns only the durable record, never a child association;
 (f) the child-side contracts — the c5b per-task binding evidence
     values (with their route id/fingerprint and task-spec digest),
     the d3a child-binding row structure, the c5c STARTED-child
@@ -576,10 +580,19 @@ def test_c2b_values_bind_receipt_and_output_only():
 
 
 def test_c2b_public_read_api_is_publication_id_keyed_only():
-    """(e) Publication-id reads only; no receipt/output enumeration."""
+    """(e) Publication-id reads plus the one exact receipt/output pair.
+
+    The f1a slice (``docs/architecture/2026-10-24-v3-04v3f1a-c2b-
+    receipt-keyed-publication-read-adr.md``) added exactly one
+    receipt/output-keyed record lookup beside the publication-id
+    reads: a single-record handoff over the immutable
+    ``UNIQUE (receipt_id, selected_output_ref)`` intent edge — never
+    an enumeration, never a task/child lookup, and never a child
+    association claim.
+    """
 
     assert _public_methods(AgentPublicationRepository) == frozenset(
-        {"publish", "recover", "get"}
+        {"publish", "recover", "get", "get_by_receipt_output"}
     )
     for name in ("get", "recover"):
         assert _method_parameter_names(AgentPublicationRepository, name) == (
@@ -588,9 +601,17 @@ def test_c2b_public_read_api_is_publication_id_keyed_only():
         assert _method_return_hint(AgentPublicationRepository, name) == (
             AgentPublicationRecord | None
         )
+    assert _method_parameter_names(
+        AgentPublicationRepository, "get_by_receipt_output"
+    ) == ("receipt_id", "selected_output_ref")
+    assert _method_return_hint(
+        AgentPublicationRepository, "get_by_receipt_output"
+    ) == (AgentPublicationRecord | None)
+    # Single-record reads only: no listing, searching, or task/child
+    # lookup exists anywhere on the repository surface.
     _assert_no_fragments(
         tuple(_public_methods(AgentPublicationRepository)),
-        ("receipt", "output", "task", "child", "list", "find", "search"),
+        ("task", "child", "list", "find", "search"),
         "AgentPublicationRepository methods",
     )
 
