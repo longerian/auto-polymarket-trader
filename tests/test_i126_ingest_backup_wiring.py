@@ -40,6 +40,9 @@ def _run_main(tmp_path: Path, *extra: str) -> int:
                 str(db),
                 "--skip-football-data",
                 "--skip-clubelo",
+                # #474: feed defaults ON — keep this backup-wiring test
+                # hermetic (no real fixtures.csv fetch)
+                "--no-fixtures-feed",
                 *extra,
             ]
         )
