@@ -74,12 +74,19 @@ or verified — any green value stays an unverified claim (g1, L-015).
 The Prefect-dependent tests skip when the optional ``v3-prefect-poc``
 extra is absent (e.g. the full suite without the extra): the extra is
 installed by the focused POC CI job, which is where these tests run.
-The static boundary tests run everywhere.
+They skip identically — before any Prefect import, from installed
+distribution metadata alone — when the ambient Prefect/FastAPI pair
+falls outside the extra's pinned window (exactly Prefect 3.8.8 with
+``fastapi>=0.139,<0.155``), so a stale FastAPI left in a shared
+persistent environment cannot crash this module's collection and take
+the static boundary tests down with it. The static boundary tests run
+everywhere.
 """
 
 import ast
 import builtins
 import hashlib
+import importlib.metadata
 import importlib.util
 import inspect
 import json
@@ -296,6 +303,80 @@ def _isolated_prefect_cwd(isolated_cwd: Path) -> Iterator[Path]:
         os.chdir(caller_cwd)
 
 
+#: The only dependency window the POC may import against — a verbatim
+#: mirror of the pinned ``v3-prefect-poc`` extra in ``pyproject.toml``
+#: (kept in lockstep by a unit test below). FastAPI 0.155 removed the
+#: deprecated unknown ``Body()`` kwargs that Prefect 3.8.8's server
+#: still passes, so the first ``prefect.server.api`` import under a
+#: newer FastAPI raises ``TypeError`` (source and rationale in the
+#: V3-05A ADR); the floor is Prefect 3.8.8's own declared
+#: ``fastapi>=0.139.0`` requirement.
+POC_REQUIRED_PREFECT_VERSION = "3.8.8"
+POC_FASTAPI_MIN_VERSION = "0.139"
+POC_FASTAPI_MAX_EXCLUSIVE_VERSION = "0.155"
+
+_POC_REQUIRED_PREFECT_KEY = (3, 8, 8)
+_POC_FASTAPI_MIN_KEY = (0, 139)
+_POC_FASTAPI_MAX_EXCLUSIVE_KEY = (0, 155)
+
+
+def _numeric_version_key(version: str) -> tuple[int, ...] | None:
+    """Pure dotted-numeric key for one installed distribution version.
+
+    ``"3.8.8"`` maps to ``(3, 8, 8)`` so plain tuple comparison gives
+    the specifier semantics the pinned extra declares: a longer
+    equal-prefix tuple is greater, so ``"0.139.0"`` satisfies
+    ``>=0.139`` while ``"0.155"`` fails ``<0.155``. Any part that is
+    not plain digits — a pre-release, dev, local, or epoch marker —
+    is outside this key's alphabet and yields ``None``; the window
+    decision treats that as NOT compatible, because a version that
+    cannot be proven inside the pinned window never unlocks the POC.
+    """
+
+    parts = version.split(".")
+    if not all(part.isdigit() for part in parts):
+        return None
+    return tuple(int(part) for part in parts)
+
+
+def _installed_distribution_version(distribution: str) -> str | None:
+    """Read one installed distribution's version without importing it.
+
+    ``importlib.metadata`` scans installed dist-info directories on
+    ``sys.path`` only — no package module is imported — so a Prefect
+    install whose server import would crash under a stale ambient
+    FastAPI is detected, and declined, before any Prefect import
+    runs.
+    """
+
+    try:
+        return importlib.metadata.version(distribution)
+    except importlib.metadata.PackageNotFoundError:
+        return None
+
+
+def _prefect_poc_dependencies_in_window(
+    prefect_version: str | None, fastapi_version: str | None
+) -> bool:
+    """Pure decision: may the POC import the installed Prefect?
+
+    True only for exactly the pinned Prefect together with a FastAPI
+    inside the extra's transitive ``>=0.139,<0.155`` bound; a missing
+    distribution (``None``) or a version the numeric key cannot prove
+    is never inside the window.
+    """
+
+    if prefect_version is None or fastapi_version is None:
+        return False
+    prefect_key = _numeric_version_key(prefect_version)
+    if prefect_key != _POC_REQUIRED_PREFECT_KEY:
+        return False
+    fastapi_key = _numeric_version_key(fastapi_version)
+    if fastapi_key is None:
+        return False
+    return _POC_FASTAPI_MIN_KEY <= fastapi_key < _POC_FASTAPI_MAX_EXCLUSIVE_KEY
+
+
 def _import_poc_surface() -> SimpleNamespace:
     """Import the Prefect surface and the adapter behind the pinned run.
 
@@ -331,7 +412,17 @@ def _load_poc_modules() -> SimpleNamespace | None:
 
     Returns ``None`` when the optional extra is not installed so the
     module collects (and the static boundary tests still run) in any
-    environment; Prefect-dependent tests then skip explicitly.
+    environment; Prefect-dependent tests then skip explicitly. The
+    same ``None`` results when the installed Prefect/FastAPI pair
+    falls outside the pinned window: the check reads installed
+    distribution metadata only and precedes every Prefect import, so
+    a stale FastAPI (0.155+ leaves ``Body(min_items=...)`` removed
+    while Prefect 3.8.8's server still passes it) degrades to the
+    ordinary skip instead of a collection-time ``TypeError`` — the
+    exact failure this repository's shared-persistent-environment CI
+    runner hit when an earlier attempt left FastAPI 0.162 next to
+    Prefect 3.8.8 in the global site-packages that non-focused jobs
+    never reinstall.
 
     The imports run from the isolated empty run cwd inside the state
     root (``_isolated_prefect_cwd``): ``import prefect.context``
@@ -356,6 +447,15 @@ def _load_poc_modules() -> SimpleNamespace | None:
     """
 
     if importlib.util.find_spec("prefect") is None:
+        return None
+    # Pinned-version gate, BEFORE any Prefect import, any state root,
+    # and any environment scrub: distribution metadata imports
+    # nothing, so an out-of-window environment resolves to the same
+    # POC=None skip as an absent extra instead of crashing here.
+    if not _prefect_poc_dependencies_in_window(
+        prefect_version=_installed_distribution_version("prefect"),
+        fastapi_version=_installed_distribution_version("fastapi"),
+    ):
         return None
     state_root_manager = tempfile.TemporaryDirectory(
         prefix="v3-05a-prefect-state-"
@@ -397,9 +497,10 @@ POC = _load_poc_modules()
 requires_prefect_poc = pytest.mark.skipif(
     POC is None,
     reason=(
-        "optional extra v3-prefect-poc (prefect==3.8.8) is not "
-        "installed in this environment; the focused POC CI job "
-        "installs it"
+        "optional extra v3-prefect-poc (prefect==3.8.8 with "
+        "fastapi>=0.139,<0.155) is not available in this "
+        "environment; the focused POC CI job installs it in a "
+        "per-run venv"
     ),
 )
 
@@ -1161,6 +1262,145 @@ def test_prefect_environment_scrubber_pins_exactly_five_controlled_values(
         assert supplied == [], f"supplied ambient paths touched: {supplied}"
 
 
+# -- pinned dependency window (pure; runs without the extra) ------------------
+#
+# The loader's second availability gate, proven pure: only exactly
+# the pinned Prefect together with a FastAPI inside the extra's
+# ``>=0.139,<0.155`` transitive bound may import the POC. The stale
+# pair this repository's CI actually hit — Prefect 3.8.8 ambient next
+# to the FastAPI 0.162 an earlier attempt left in the runner's shared
+# persistent site-packages — must decline from distribution metadata
+# alone, before any Prefect import that would raise the
+# ``Body(min_items=...)`` ``TypeError`` at collection time.
+
+
+def test_numeric_version_key_is_dotted_numeric_and_fails_closed() -> None:
+    # Plain dotted numerics key by position; every marker outside
+    # that alphabet — pre-release, dev, local, epoch, empty — keys to
+    # None, which the window decision treats as incompatible.
+    assert _numeric_version_key("3.8.8") == (3, 8, 8)
+    assert _numeric_version_key("0.139.0") == (0, 139, 0)
+    assert _numeric_version_key("0.139") == (0, 139)
+    assert _numeric_version_key("0.162.0") == (0, 162, 0)
+    for unprovable in (
+        "0.155.0rc1",
+        "3.8.8-dev",
+        "0.154.2+local",
+        "1!2.0.0",
+        "",
+        "three.eight.eight",
+    ):
+        assert _numeric_version_key(unprovable) is None, unprovable
+
+
+def test_dependency_window_accepts_only_the_pinned_pair() -> None:
+    # In-window: the locally validated pair, the inclusive floor,
+    # and everything under the exclusive cap.
+    for prefect_version, fastapi_version in (
+        ("3.8.8", "0.139.0"),
+        ("3.8.8", "0.139"),
+        ("3.8.8", "0.150.1"),
+        ("3.8.8", "0.154.2"),
+        ("3.8.8", "0.154.99"),
+    ):
+        assert _prefect_poc_dependencies_in_window(
+            prefect_version, fastapi_version
+        ) is True, (prefect_version, fastapi_version)
+    # Out of window: the exclusive cap and above (0.155 removed the
+    # Body() kwargs; 0.162 is the stale ambient version from the
+    # runner's shared site-packages), below the floor, any marker the
+    # key cannot prove, any other Prefect, and either distribution
+    # missing.
+    for prefect_version, fastapi_version in (
+        ("3.8.8", "0.138.9"),
+        ("3.8.8", "0.155"),
+        ("3.8.8", "0.155.0"),
+        ("3.8.8", "0.155.0rc1"),
+        ("3.8.8", "0.162.0"),
+        ("3.8.7", "0.139.0"),
+        ("3.8.9", "0.139.0"),
+        ("3.9.0", "0.139.0"),
+        ("3.8.8rc1", "0.139.0"),
+        ("3.8.8", None),
+        (None, "0.139.0"),
+        (None, None),
+    ):
+        assert _prefect_poc_dependencies_in_window(
+            prefect_version, fastapi_version
+        ) is False, (prefect_version, fastapi_version)
+
+
+def test_dependency_window_mirrors_the_pinned_extra_and_its_keys() -> None:
+    # Drift guard in both directions: the window constants spell the
+    # exact ``pyproject.toml`` specifiers of the pinned extra, and the
+    # precomputed comparison keys are the numeric keys of those same
+    # strings — so neither the extra nor the gate can move alone.
+    with (PROJECT_ROOT / "pyproject.toml").open("rb") as pyproject_file:
+        pyproject = tomllib.load(pyproject_file)
+    extra = pyproject["project"]["optional-dependencies"]["v3-prefect-poc"]
+    assert extra == [
+        f"prefect=={POC_REQUIRED_PREFECT_VERSION}",
+        (
+            f"fastapi>={POC_FASTAPI_MIN_VERSION},"
+            f"<{POC_FASTAPI_MAX_EXCLUSIVE_VERSION}"
+        ),
+    ]
+    assert _numeric_version_key(POC_REQUIRED_PREFECT_VERSION) == (
+        _POC_REQUIRED_PREFECT_KEY
+    )
+    assert _numeric_version_key(POC_FASTAPI_MIN_VERSION) == _POC_FASTAPI_MIN_KEY
+    assert _numeric_version_key(
+        POC_FASTAPI_MAX_EXCLUSIVE_VERSION
+    ) == _POC_FASTAPI_MAX_EXCLUSIVE_KEY
+
+
+def test_loader_declines_stale_ambient_versions_before_any_import(
+    monkeypatch,
+) -> None:
+    # The synthetic collection-time failure: find_spec sees the stale
+    # ambient Prefect and its metadata reports 3.8.8 with FastAPI
+    # 0.162. The loader must decline from that metadata alone — no
+    # state root, no environment scrub, and above all no Prefect
+    # import (which would raise the collection-killing TypeError
+    # inside prefect.server.api) — and resolve to the same POC=None
+    # skip as an absent extra.
+    real_find_spec = importlib.util.find_spec
+
+    def _stale_ambient_find_spec(name, package=None):
+        if name == "prefect":
+            return object()  # truthy: stale ambient Prefect is present
+        return real_find_spec(name, package)
+
+    monkeypatch.setattr(importlib.util, "find_spec", _stale_ambient_find_spec)
+
+    def _stale_ambient_version(distribution):
+        assert distribution in ("prefect", "fastapi"), distribution
+        return {"prefect": "3.8.8", "fastapi": "0.162.0"}[distribution]
+
+    monkeypatch.setattr(
+        sys.modules[__name__],
+        "_installed_distribution_version",
+        _stale_ambient_version,
+    )
+
+    def _must_not_run(*args, **kwargs):
+        raise AssertionError(
+            "out-of-window load proceeded past the version gate"
+        )
+
+    monkeypatch.setattr(
+        sys.modules[__name__], "_import_poc_surface", _must_not_run
+    )
+    monkeypatch.setattr(tempfile, "TemporaryDirectory", _must_not_run)
+    monkeypatch.setattr(
+        sys.modules[__name__],
+        "_scrub_and_pin_prefect_environment",
+        _must_not_run,
+    )
+
+    assert _load_poc_modules() is None
+
+
 # -- hostile caller configuration (synthetic files; fake values only) -----------
 #
 # The Codex R3 correction, as a safety blocker: pinning
@@ -1659,7 +1899,9 @@ def _arrange_failed_poc_module_load(
     """Arrange one ``_load_poc_modules`` run that fails at the imports.
 
     ``importlib.util.find_spec`` reports the optional extra present
-    (delegating every other lookup untouched),
+    (delegating every other lookup untouched) and the version-window
+    reader reports the pinned pair installed, so the loader passes
+    its real availability gate,
     ``tempfile.TemporaryDirectory`` yields the recording manager over
     a real directory inside ``tmp_path``, and the import step raises
     the fixed error, while the scrubber, the restore, and the caller's
@@ -1675,6 +1917,21 @@ def _arrange_failed_poc_module_load(
         return real_find_spec(name, package)
 
     monkeypatch.setattr(importlib.util, "find_spec", _extra_present_find_spec)
+
+    def _pinned_window_version(distribution):
+        # Metadata only, exactly as the real reader: the real gate
+        # decides on these values and lets the load reach the imports.
+        assert distribution in ("prefect", "fastapi"), distribution
+        return {
+            "prefect": POC_REQUIRED_PREFECT_VERSION,
+            "fastapi": "0.139.0",
+        }[distribution]
+
+    monkeypatch.setattr(
+        sys.modules[__name__],
+        "_installed_distribution_version",
+        _pinned_window_version,
+    )
 
     def _recording_temporary_directory(*, prefix):
         assert prefix == "v3-05a-prefect-state-"

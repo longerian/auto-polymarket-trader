@@ -52,6 +52,22 @@ The floor is Prefect 3.8.8's own declared `fastapi>=0.139.0` requirement and
 the locally validated 0.139.0. Source:
 https://github.com/PrefectHQ/prefect/pull/23476
 
+Two operational consequences of that bound are pinned with it (2026-10-25):
+
+- The hermetic test module checks the installed Prefect/FastAPI versions —
+  distribution metadata only, nothing imported — before any Prefect server
+  import at collection time. Outside the window the module still collects
+  with `POC = None`: the static boundary tests run and the Prefect scenarios
+  skip, so a stale ambient FastAPI can no longer fail collection of unrelated
+  jobs sharing a persistent environment.
+- The focused CI job installs `-e ".[dev,v3-prefect-poc]"` and runs its
+  pytest list inside a unique per-run venv under `RUNNER_TEMP`, removed when
+  the job ends. The self-hosted runner keeps shared global site-packages
+  across jobs, and an earlier attempt left FastAPI 0.162 there, so a plain
+  install into the shared environment cannot apply the extra's bound to
+  ambient packages. Full-suite and v3-characterization installs, test
+  selections, and time budgets stay unchanged.
+
 Tests/fixture entrypoints must point `PREFECT_HOME` at a fresh `tmp_path` (or
 equivalent isolated temporary state root), and must clear/override any ambient
 Prefect API URL or profile selection that could contact a configured server.
