@@ -588,11 +588,21 @@ def test_c2b_public_read_api_is_publication_id_keyed_only():
     reads: a single-record handoff over the immutable
     ``UNIQUE (receipt_id, selected_output_ref)`` intent edge — never
     an enumeration, never a task/child lookup, and never a child
-    association claim.
+    association claim. The f1b2 slice (``docs/architecture/
+    2026-10-24-v3-04v3f1b2-c2b-current-target-inspection-adr.md``)
+    added exactly one bool-only current-target observation keyed by
+    the same pair: it returns one fixed value-free fact and no record,
+    list, or child surface.
     """
 
     assert _public_methods(AgentPublicationRepository) == frozenset(
-        {"publish", "recover", "get", "get_by_receipt_output"}
+        {
+            "publish",
+            "recover",
+            "get",
+            "get_by_receipt_output",
+            "inspect_current_target_by_receipt_output",
+        }
     )
     for name in ("get", "recover"):
         assert _method_parameter_names(AgentPublicationRepository, name) == (
@@ -607,6 +617,12 @@ def test_c2b_public_read_api_is_publication_id_keyed_only():
     assert _method_return_hint(
         AgentPublicationRepository, "get_by_receipt_output"
     ) == (AgentPublicationRecord | None)
+    assert _method_parameter_names(
+        AgentPublicationRepository, "inspect_current_target_by_receipt_output"
+    ) == ("receipt_id", "selected_output_ref")
+    assert _method_return_hint(
+        AgentPublicationRepository, "inspect_current_target_by_receipt_output"
+    ) is bool
     # Single-record reads only: no listing, searching, or task/child
     # lookup exists anywhere on the repository surface.
     _assert_no_fragments(

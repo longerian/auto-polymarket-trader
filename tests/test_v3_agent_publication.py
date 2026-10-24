@@ -5719,13 +5719,21 @@ def test_store_exposes_the_publication_repository_factory(tmp_path):
 
 
 def test_repository_public_api_is_exactly_publish_recover_get_pair_lookup():
-    # The f1a slice added exactly one read: the receipt/output-keyed
-    # exact-pair record lookup. No update, replace, adopt, repair,
-    # quarantine, delete, or enumeration surface joins it.
+    # The f1a slice added exactly one read — the receipt/output-keyed
+    # exact-pair record lookup — and the f1b2 slice added exactly one
+    # bool-only current-target observation beside it. No update,
+    # replace, adopt, repair, quarantine, delete, or enumeration
+    # surface joins them.
     public = {
         name for name in vars(AgentPublicationRepository) if not name.startswith("_")
     }
-    assert public == {"publish", "recover", "get", "get_by_receipt_output"}
+    assert public == {
+        "publish",
+        "recover",
+        "get",
+        "get_by_receipt_output",
+        "inspect_current_target_by_receipt_output",
+    }
 
 
 PUBLICATION_FORBIDDEN_FRAGMENTS = (

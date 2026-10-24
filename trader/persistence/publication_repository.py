@@ -315,9 +315,10 @@ class AgentPublicationRepository:
     validated as an explicit absolute strictly resolved existing
     ordinary directory carrying the three pre-existing controlled
     subtrees. The public surface is exactly ``publish``, ``recover``,
-    and the read-only lookups ``get`` and ``get_by_receipt_output``;
-    there is no update, replace, adopt, repair, quarantine, or delete
-    API.
+    the read-only lookups ``get`` and ``get_by_receipt_output``, and
+    the one bool-only current-target observation
+    ``inspect_current_target_by_receipt_output``; there is no update,
+    replace, adopt, repair, quarantine, or delete API.
     """
 
     def __init__(
@@ -656,6 +657,89 @@ class AgentPublicationRepository:
         except BaseException:
             self._rollback()
             raise
+
+    def inspect_current_target_by_receipt_output(
+        self, receipt_id: str, selected_output_ref: str
+    ) -> bool:
+        """One fixed, value-free observation: is the current target the
+        committed one?
+
+        ``True`` means exactly this and nothing more: inside one safe
+        SQLite read snapshot the exact C2a receipt, C2b intent, root
+        binding, and C2b commit were strictly reconstructed as
+        ``COMMITTED`` — through :meth:`get_by_receipt_output`, whose
+        strict row decoding, ordered receipt/output validation, root
+        binding, commit-to-intent cross-checks, and one-snapshot
+        behavior this observation reuses whole rather than duplicating
+        or weakening — and after that snapshot closed the repository's
+        explicit root identity was revalidated, and the subsequently
+        opened current target passed the existing shared no-follow,
+        parent-pinned, stable identity/size/link-count/hash/
+        path-recheck verifier with exactly the decoded commit's
+        ``target_bytes`` as its cumulative read bound.
+
+        The two phases are not one atomic fact. The SQLite snapshot and
+        the later bounded filesystem read are separate observations:
+        ``True`` says only that the strict committed record existed in
+        that database snapshot and the subsequent bounded read matched
+        the commit at that observation. The target, the root, or the
+        database may change after either phase or the instant the
+        method returns; nothing is locked, re-checked, or repaired
+        after the fact.
+
+        ``False`` covers every non-positive state or failed proof and
+        carries no detail: an absent pair, a ``PREPARED`` record, a
+        malformed identifier, a foreign receipt, ref, or root, a
+        tampered or undecodable row, a store or transaction failure, a
+        replaced root or target, a symlink, a missing, wrong-sized, or
+        corrupted target, an unstable or failing read, and any other
+        unexpected or ambiguous repository or filesystem condition all
+        fail closed to the same fixed boolean. No record, path, root,
+        ref, digest, content, byte count, exception detail, cause, or
+        context is returned, rendered, raised, or logged, and the
+        observation writes nothing, materializes no output, and never
+        enters ``publish``, ``recover``, ``_publication_transaction``,
+        or any cleanup path.
+
+        The observation proves nothing else: no child association, no
+        C2a acceptance provenance beyond the decoded receipt row the
+        pair read already proved, no Agent output quality or
+        acceptance, no delivery, GREEN, scheduling, execution, or
+        trading authority — ``True`` is one instantaneous read-only
+        fact about a committed publication's current target bytes.
+        """
+
+        try:
+            record = self.get_by_receipt_output(receipt_id, selected_output_ref)
+        except Exception:
+            # Every non-positive lookup state — malformed identifiers,
+            # a foreign root, tampered or undecodable rows, a store or
+            # transaction failure — collapses into the one fixed
+            # negative verdict; no typed text, cause, or context
+            # survives the boolean surface.
+            return False
+        if record is None or record.commit is None:
+            # Only a strictly COMMITTED record with a decoded commit
+            # proceeds to any filesystem fact: PREPARED and absent
+            # pairs stop here, snapshot already closed.
+            return False
+        intent = record.intent
+        commit = record.commit
+        try:
+            # Filesystem work starts only now, after the read snapshot
+            # closed: the root's full chain and captured filesystem
+            # identity are re-proven immediately around the target
+            # proof, so a same-path replacement root fails closed
+            # before the target is ever named.
+            self._revalidate_root(stage=AgentPublicationStage.REPLAY)
+            # The sole bounded shared-reader proof, unchanged: the
+            # decoded commit's own ``target_bytes`` is the cumulative
+            # read bound and its pinned filesystem identity is the
+            # expected one.
+            self._verify_committed_target(intent, commit)
+        except Exception:
+            return False
+        return True
 
     # -- root validation -----------------------------------------------------
 
