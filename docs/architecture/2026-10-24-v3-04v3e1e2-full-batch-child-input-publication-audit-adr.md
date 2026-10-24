@@ -1,11 +1,11 @@
 # V3-04V3e1e2 full-batch child-input publication audit
 
-Status: **FROZEN CODEX PLAN — implementation pending**  
-Date: 2026-10-24  
-Parent / semantic ledger: #143 / #181  
-Base and sole merge target: `v3` at `17600ecb6ecc3b6a40ba66a3ad2fda13bc41ff93`  
-Predecessor: V3-04V3e1e1 / PR #468, exact-head review PASS and required CI green  
-Plan, module/safety boundaries, acceptance criteria, and independent exact-head review: Codex  
+Status: **FROZEN CODEX PLAN — implementation pending**
+Date: 2026-10-24
+Parent / semantic ledger: #143 / #181
+Base and sole merge target: `v3` at `17600ecb6ecc3b6a40ba66a3ad2fda13bc41ff93`
+Predecessor: V3-04V3e1e1 / PR #468, exact-head review PASS and required CI green
+Plan, module/safety boundaries, acceptance criteria, and independent exact-head review: Codex
 Concrete implementation and review fixes: Claude Code, operator-configured model
 
 ## Decision
