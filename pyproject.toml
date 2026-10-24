@@ -25,6 +25,10 @@ dev = [
 # never a runtime dependency; installed only by the focused POC CI job.
 v3-prefect-poc = [
     "prefect==3.8.8",
+    # Transitive bound, rationale + source in the V3-05A ADR: FastAPI 0.155
+    # removed deprecated unknown Body() kwargs, breaking the 3.8.8 server
+    # import (PrefectHQ/prefect#23476 fixed it only after 3.8.8).
+    "fastapi>=0.139,<0.155",
 ]
 
 [tool.hatch.build.targets.wheel]

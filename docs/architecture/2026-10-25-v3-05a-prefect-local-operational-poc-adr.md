@@ -43,6 +43,15 @@ metadata. References:
 - https://docs.prefect.io/v3/api-ref/python/prefect-flows
 - https://pypi.org/project/prefect/3.8.8/
 
+The extra also bounds the transitive FastAPI to `fastapi>=0.139,<0.155`
+(checked 2026-10-25). FastAPI 0.155 removed the deprecated unknown `Body()`
+kwargs; Prefect 3.8.8's server still passes `min_items=`/`max_items=` (six
+call sites), so importing `prefect.server.api` raises `TypeError` and the
+ephemeral server cannot start. The upstream fix is merged only after 3.8.8.
+The floor is Prefect 3.8.8's own declared `fastapi>=0.139.0` requirement and
+the locally validated 0.139.0. Source:
+https://github.com/PrefectHQ/prefect/pull/23476
+
 Tests/fixture entrypoints must point `PREFECT_HOME` at a fresh `tmp_path` (or
 equivalent isolated temporary state root), and must clear/override any ambient
 Prefect API URL or profile selection that could contact a configured server.

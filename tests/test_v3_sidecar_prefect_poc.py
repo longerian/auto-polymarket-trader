@@ -911,7 +911,12 @@ def test_production_install_does_not_require_prefect() -> None:
     dependencies = pyproject["project"]["dependencies"]
     assert all("prefect" not in dependency for dependency in dependencies)
     extras = pyproject["project"]["optional-dependencies"]
-    assert extras["v3-prefect-poc"] == ["prefect==3.8.8"]
+    # fastapi bound: 0.155 removed deprecated unknown Body() kwargs, breaking
+    # the prefect 3.8.8 server import (see the V3-05A ADR for the source).
+    assert extras["v3-prefect-poc"] == [
+        "prefect==3.8.8",
+        "fastapi>=0.139,<0.155",
+    ]
 
 
 def test_pure_domain_imports_do_not_load_prefect() -> None:
