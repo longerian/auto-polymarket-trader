@@ -345,19 +345,53 @@ def plan_respawns(
     return tasks, exhausted, missing, sorted(validation_rejected)
 
 
+def _transcript_present(judges_dir: Path | None, case_id: str, judge_id: str) -> bool:
+    """Issue #478 P2: does a judge transcript artifact exist on disk?
+
+    Accepts the canonical ``{case_id}_{judge_id}_v<tv>.json`` name plus the
+    legacy agent-id variant (same contract as audit_spawn_vs_transcripts).
+    """
+    if judges_dir is None or not judges_dir.is_dir():
+        return False
+    for pattern in (
+        f"{case_id}_{judge_id}_v*.json",
+        f"{case_id}_polymarket-{judge_id}_v*.json",
+    ):
+        if any(judges_dir.glob(pattern)):
+            return True
+    return False
+
+
+def _parse_event_ts(value: Any) -> datetime | None:
+    try:
+        ts = datetime.fromisoformat(str(value))
+        return ts if ts.tzinfo else ts.replace(tzinfo=UTC)
+    except (TypeError, ValueError):
+        return None
+
+
 def confirm_emitted(
     journal_path: Path,
     tasks_path: Path,
     plan_path: Path,
+    judges_dir: Path | None = None,
+    grace_minutes: int = 60,
     now: datetime | None = None,
 ) -> int:
-    """P2-2: idempotently confirm that planned respawns were actually spawned.
+    """Idempotently confirm planned respawns, WITH artifact verification.
 
-    Called by the orchestrator (CLI ``--confirm-emitted``) AFTER every
-    sessions_spawn relay of respawn-tasks.json entries. For each task whose
-    (key, "respawn-emitted", attempt) is not already journaled, append one
-    ``respawn-emitted`` event. Re-running is a no-op (dedup per
-    (key, event, attempt)).
+    Called by the orchestrator (CLI ``--confirm-emitted``) after every
+    sessions_spawn relay of respawn-tasks.json entries.
+
+    Issue #478 P2: the old behavior trusted the agent's declaration and
+    unconditionally recorded ``respawn-emitted`` — on 2026-10-24 22:32 an
+    emission was confirmed with ZERO transcripts on disk and the gap went
+    invisible. Now each emission records ``artifact_verified`` from the
+    judges/ transcript dir, and a STILL-missing transcript past the grace
+    window (since the recorded emission ts) escalates to one idempotent
+    ``respawn-failed`` event + an ALERT line — re-run this command after
+    the grace window to escalate; missing artifacts are never silently
+    accepted as emitted-and-done.
     """
     now = now or datetime.now(UTC)
     if not tasks_path.is_file():
@@ -366,14 +400,70 @@ def confirm_emitted(
     if not plan_path.is_file():
         print(f"PLAN-MISSING: {plan_path}", file=sys.stderr)
         return 2
+    if judges_dir is not None and not judges_dir.is_dir():
+        print(
+            f"WARN: judges dir missing: {judges_dir}; artifact verification "
+            "skipped (Issue #478)"
+        )
+        judges_dir = None
     plan_sha = hashlib.sha256(plan_path.read_bytes()).hexdigest()
     tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
     events = load_journal(journal_path)
     confirmed = 0
+    verified = 0
+    failed_alerts = 0
     for t in tasks:
         key = _journal_key(plan_sha, t["case_id"], t["judge_id"])
         attempt = t.get("attempt")
-        if _has_event(events, key, "respawn-emitted", attempt):
+        artifact = _transcript_present(judges_dir, t["case_id"], t["judge_id"])
+        emitted_events = [
+            e for e in events
+            if e.get("key") == key
+            and e.get("event") == "respawn-emitted"
+            and (attempt is None or e.get("attempt") == attempt)
+        ]
+        if emitted_events:
+            # Already confirmed once. Escalate when the artifact is STILL
+            # absent past the grace window since the recorded emission.
+            if (
+                judges_dir is not None
+                and not artifact
+                and not _has_event(events, key, "respawn-failed", attempt)
+            ):
+                emitted_at = min(
+                    (ts for ts in (_parse_event_ts(e.get("ts"))
+                                   for e in emitted_events) if ts),
+                    default=None,
+                )
+                if (
+                    emitted_at is not None
+                    and (now - emitted_at).total_seconds()
+                    > grace_minutes * 60
+                ):
+                    append_event(
+                        journal_path,
+                        {
+                            "key": key,
+                            "event": "respawn-failed",
+                            "plan_sha256": plan_sha,
+                            "case_id": t["case_id"],
+                            "judge_id": t["judge_id"],
+                            "attempt": attempt,
+                            "reason": "no-transcript-artifact-after-grace",
+                            "emitted_ts": emitted_at.isoformat(),
+                            "ts": now.isoformat(),
+                        },
+                    )
+                    events.append(
+                        {"key": key, "event": "respawn-failed", "attempt": attempt}
+                    )
+                    failed_alerts += 1
+                    print(
+                        f"ALERT: respawn-failed {t['case_id']}/{t['judge_id']} "
+                        f"(attempt {attempt}): no transcript artifact in "
+                        f"{judges_dir} {grace_minutes}m after emission "
+                        "(Issue #478 P2)"
+                    )
             continue
         append_event(
             journal_path,
@@ -384,6 +474,7 @@ def confirm_emitted(
                 "case_id": t["case_id"],
                 "judge_id": t["judge_id"],
                 "attempt": attempt,
+                "artifact_verified": artifact,
                 "ts": now.isoformat(),
             },
         )
@@ -391,7 +482,19 @@ def confirm_emitted(
             {"key": key, "event": "respawn-emitted", "attempt": attempt}
         )
         confirmed += 1
-    print(f"CONFIRM: emitted-confirmed={confirmed} total={len(tasks)}")
+        if artifact:
+            verified += 1
+        else:
+            print(
+                f"WARN: emitted {t['case_id']}/{t['judge_id']} without "
+                f"transcript artifact yet (grace {grace_minutes}m; re-run "
+                "--confirm-emitted after the window to verify, Issue #478)"
+            )
+    print(
+        f"CONFIRM: emitted-confirmed={confirmed} "
+        f"artifact-verified-now={verified} total={len(tasks)} "
+        f"failed-alerts={failed_alerts}"
+    )
     return 0
 
 
@@ -442,10 +545,29 @@ def main(argv=None):
             "(run by the orchestrator after sessions_spawn relays)"
         ),
     )
+    ap.add_argument(
+        "--judges-dir", type=Path,
+        default=Path("data/research-bench/judges"),
+        help=(
+            "judges/ transcript dir used by --confirm-emitted artifact "
+            "verification (Issue #478 P2): a still-missing transcript past "
+            "--grace-minutes escalates to respawn-failed"
+        ),
+    )
+    ap.add_argument(
+        "--grace-minutes", type=int, default=60,
+        help=(
+            "artifact-verification grace window in minutes for "
+            "--confirm-emitted (Issue #478 P2)"
+        ),
+    )
     args = ap.parse_args(argv)
 
     if args.confirm_emitted:
-        return confirm_emitted(args.journal, args.tasks_out, args.plan)
+        return confirm_emitted(
+            args.journal, args.tasks_out, args.plan,
+            judges_dir=args.judges_dir, grace_minutes=args.grace_minutes,
+        )
 
     plan_path: Path = args.plan
     if not plan_path.is_file():
