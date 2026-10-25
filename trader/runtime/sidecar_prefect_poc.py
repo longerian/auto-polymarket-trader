@@ -6,12 +6,12 @@ frozen boundary ADR
 It proves only that a local, direct, synchronous Prefect invocation
 can observe operational invocation, completion, failure, and a
 fixture-bounded timeout around exactly one injected read-only
-application port. It is not a scheduler, deployment, worker, retry
-policy, recovery mechanism, or entrypoint, and it must never be
-imported by any domain, application, persistence, candidate-store,
-V2, CLI, trading, or OpenClaw/Gateway module. Prefect stays an
-optional extra (``v3-prefect-poc``), absent from every normal
-production install.
+application port. It is not a scheduler, deployment, worker,
+caller-configurable retry policy, recovery mechanism, or entrypoint,
+and it must never be imported by any domain, application,
+persistence, candidate-store, V2, CLI, trading, or OpenClaw/Gateway
+module. Prefect stays an optional extra (``v3-prefect-poc``), absent
+from every normal production install.
 
 Dependency direction (ADR "Dependency direction and allowed files"):
 
@@ -76,6 +76,38 @@ surfaced them would surface fixture-held values that must stay
 unrendered. Prefect COMPLETED, FAILED, and readable failure text
 remain operational observations only — never business success,
 semantic health, or a DomainJob/checkpoint transition.
+
+V3-05C adds exactly one bounded operational setting on top of the
+runs above: the POC task carries a fixed, strictly finite retry bound
+(``POC_TASK_RETRIES`` — at most one retry after the initial attempt,
+at most two total port calls) with a deterministic zero delay
+(``POC_TASK_RETRY_DELAY_SECONDS``). It is documented by the frozen
+boundary ADR
+``docs/architecture/2026-10-25-v3-05c-prefect-fixture-retry-isolation-adr.md``
+and characterized by the same hermetic tests: a transient attempt-one
+failure followed by an attempt-two success, a fixed always-failing
+port stopping at the bound with a terminal failure, and an
+independent sibling run completing in the same isolated store after
+an exhausted failure. Prefect task retries are operational attempts
+only — completely independent of ``DomainJob`` attempts, checkpoint
+state, retry-later meaning, sidecar semantic outcome, or GREEN — and
+the measured pinned-version facts the tests rely on are: every failed
+attempt consumes the bound (the engine applies no exception
+classifier), a zero delay transitions the task run straight to an
+immediate RUNNING-type ``Retrying`` state (no scheduled wait or
+backoff), the retry re-runs the same task run (no second task-run
+row, so the 05B store-shape observations hold), and the terminal
+state the run settles into is exactly what the 05B reader returns.
+The reader's only 05C revision is the one additive field the revised
+ADR permits: the safe integer ``run_count`` copied from the
+same rows its two existing queries already return, so the
+Prefect-recorded attempt count (2 on a task run whose one retry ran,
+1 on a single-attempt task run) is read back directly instead of
+being inferred from a fixture counter. Everything else about the
+reader is untouched — no arguments, no caller selector, no new or
+broader queries, no state history, no parameters, no result payload
+— so no intermediate-attempt state is claimed anywhere, only the
+terminal state plus its recorded attempt count.
 """
 
 from dataclasses import dataclass
@@ -91,6 +123,24 @@ POC_TASK_NAME = "observe-continuation-read"
 #: synchronous call path is platform-dependent; see the module
 #: docstring and ADR.
 POC_TASK_TIMEOUT_SECONDS = 0.3
+
+#: The frozen, strictly finite operational retry bound on the POC task
+#: (V3-05C): at most ONE retry after the initial attempt — at most two
+#: total port calls. Fixed here, never caller-supplied: no retry-count
+#: argument, exception classifier, configurable delay, or policy object
+#: exists anywhere on this surface. These are Prefect operational
+#: attempts only, completely independent of ``DomainJob`` attempts,
+#: checkpoint state, retry-later meaning, sidecar semantic outcome, or
+#: GREEN.
+POC_TASK_RETRIES = 1
+
+#: The deterministic delay between those operational attempts: zero.
+#: In the pinned Prefect version a zero delay is falsy in the task
+#: engine, which therefore transitions the retried task run straight
+#: to its immediate ``Retrying`` state (a RUNNING-type state) — no
+#: scheduled wait, no backoff, no jitter — so the bounded retry is
+#: deterministic in time as well as in count.
+POC_TASK_RETRY_DELAY_SECONDS = 0
 
 #: Explicit result bound for the read-only history queries. The pinned
 #: Prefect version requires an integer limit on its run-filter
@@ -124,13 +174,28 @@ class ContinuationReadPort(Protocol):
     def read_continuation(self) -> object: ...
 
 
-@task(name=POC_TASK_NAME, timeout_seconds=POC_TASK_TIMEOUT_SECONDS, retries=0)
+@task(
+    name=POC_TASK_NAME,
+    timeout_seconds=POC_TASK_TIMEOUT_SECONDS,
+    retries=POC_TASK_RETRIES,
+    retry_delay_seconds=POC_TASK_RETRY_DELAY_SECONDS,
+)
 def read_continuation_observation(port: ContinuationReadPort) -> object:
     """One operational observation: call the port's single read.
 
     Synchronous direct-call usage only. The returned value is the
     port's existing immutable read value, passed through untouched;
     it is an operational observation, never a business transition.
+
+    The task carries the frozen bounded operational retry setting
+    (V3-05C): Prefect may re-invoke this one read once after a failed
+    attempt — at most two total port calls, with a deterministic zero
+    delay — and then stops. Those retries are engine-owned operational
+    attempts only: the pinned version applies no exception classifier
+    (every failure of an attempt consumes the bound), a retry re-runs
+    the same task run, and no attempt here is a ``DomainJob`` attempt,
+    a checkpoint transition, a recovery, or a semantic event of any
+    kind.
     """
 
     return port.read_continuation()
@@ -153,16 +218,21 @@ class TerminalRunRecord:
     """One read-only observation of a persisted run's terminal facts.
 
     Identity (stable id, generated run name, parent flow run for task
-    runs) plus state text only. Deliberately carries no parameters, no
-    result payload, and no timing or configuration detail: the local
-    store persists flow-run parameters including the serialized
-    injected port object, so a read surface that carried them would
-    carry values that must stay unrendered. Only runs whose state type
-    is in the frozen ``POC_TERMINAL_STATE_TYPES`` set ever take this
-    shape: a run in any other state — including the RUNNING/SCHEDULED
-    run a crashed process can leave behind, or a run whose state the
-    read did not return — is excluded, never handed back as a record
-    misnamed "terminal".
+    runs) plus state text and one safe integer: ``run_count``, the
+    engine-reported operational attempt count copied from the very
+    same flow/task run rows the reader's two existing queries already
+    return (V3-05C's one permitted additive field — the direct
+    Prefect-side evidence that a bounded retry was recorded as
+    attempts, never a state-history query). Deliberately carries no
+    parameters, no result payload, and no timing or configuration
+    detail: the local store persists flow-run parameters including the
+    serialized injected port object, so a read surface that carried
+    them would carry values that must stay unrendered. Only runs whose
+    state type is in the frozen ``POC_TERMINAL_STATE_TYPES`` set ever
+    take this shape: a run in any other state — including the
+    RUNNING/SCHEDULED run a crashed process can leave behind, or a run
+    whose state the read did not return — is excluded, never handed
+    back as a record misnamed "terminal".
     """
 
     run_id: str
@@ -170,6 +240,7 @@ class TerminalRunRecord:
     state_type: str
     state_name: str
     state_message: str
+    run_count: int
     flow_run_id: str | None = None
 
 
@@ -229,6 +300,7 @@ def read_local_terminal_history() -> LocalTerminalHistory:
             state_type=state_type_name,
             state_name=str(getattr(state, "name", "") or ""),
             state_message=str(getattr(state, "message", "") or ""),
+            run_count=int(getattr(run, "run_count", 0) or 0),
             flow_run_id=parent,
         )
 

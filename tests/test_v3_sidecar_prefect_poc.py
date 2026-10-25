@@ -9,8 +9,9 @@ against ``trader/runtime/sidecar_prefect_poc.py``:
   inspectable, and the fixture DomainJob snapshot plus checkpoint
   prefix stay byte/value-equal before and after;
 - a fixture port raising a fixed exception: failure is observable as
-  failed, the exception surface carries no fixture secret, and no
-  retry occurs;
+  failed, the exception surface carries no fixture secret, and after
+  the V3-05C frozen bound exactly one retry runs — the initial attempt
+  plus that single retry, never a third call or recovery;
 - a deterministic fixture-bounded deadline: the timeout/failure is
   observable in the run result/state — the portable timeout
   contract, because the fixture owns the deadline and needs no
@@ -120,6 +121,37 @@ starts and purely on resolved paths, to lie inside
 ``PROJECT_ROOT.resolve()`` — which also makes it disjoint from the
 repo ``data/`` tree and the domain DB without enumerating, statting,
 or opening anything inside them.
+
+V3-05C (ADR
+``docs/architecture/2026-10-25-v3-05c-prefect-fixture-retry-isolation-adr.md``)
+adds the bounded operational retry characterization on top of the same
+hermetic boundary: the adapter task now carries the frozen strictly
+finite setting of at most one retry after the initial attempt (at most
+two total port calls) with a deterministic zero delay, and the tests
+prove the three frozen scenarios — a transient attempt-one failure
+recovered by exactly that one retry, a fixed always-failing port
+stopping at the bound with its terminal FAILED flow/task state and
+safe fixed failure text readable through the 05B reader (its existing
+surface extended only by the permitted ``run_count`` scalar; every
+other reader boundary unchanged), and
+an independent sibling invocation completing and remaining readable in
+the same isolated store despite the exhausted failure — while the
+immutable fixture DomainJob snapshot and checkpoint prefix stay
+byte/value-equal around every scenario. The evidence that Prefect
+itself recorded the bounded attempts is the row's own integer
+``run_count`` — the one additive field the revised 05C ADR permits on
+the reader's existing immutable record, copied from the same rows its
+two unchanged queries already return (task runs record 2 after the
+one retry, 1 on a first-attempt success; flow runs record 1 — the
+bound retries the task attempt, never the flow) — so no
+intermediate-attempt status is claimed and no assertion rests on the
+fake counter alone; the
+pinned-engine facts the scenarios rely on (every failed attempt
+consumes the bound with no exception classifier; a zero delay
+transitions the task run straight to an immediate RUNNING-type
+``Retrying`` state; the retry re-runs the same task run, adding no
+second task-run row) were measured before implementation with a
+standalone probe outside the repository.
 """
 
 import ast
@@ -702,6 +734,26 @@ class _RaisingFixturePort(_FixturePort):
     def read_continuation(self) -> object:
         self.calls += 1
         raise RuntimeError(FIXED_READ_FAILURE_TEXT)
+
+
+class _TransientFailureThenValueFixturePort(_FixturePort):
+    """Fails once with the fixed exception, then returns the value.
+
+    The synthetic transient shape for the frozen bounded retry
+    characterization (V3-05C): attempt one fails with the same fixed
+    secret-free exception the always-raising fake uses, and every
+    later attempt returns the existing immutable value.
+    """
+
+    def __init__(self, value: object, **kwargs: object) -> None:
+        super().__init__(**kwargs)
+        self._value = value
+
+    def read_continuation(self) -> object:
+        self.calls += 1
+        if self.calls == 1:
+            raise RuntimeError(FIXED_READ_FAILURE_TEXT)
+        return self._value
 
 
 class _BoundedDeadlineFixturePort(_FixturePort):
@@ -1711,7 +1763,8 @@ def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
     # V3-05B widened the frozen surface by exactly the additive
     # read-only history observation: two immutable record types, two
     # constants (the read limit and the frozen terminal state-type
-    # set), and one reader function. Nothing else may grow.
+    # set), and one reader function. V3-05C widened it by exactly the
+    # two frozen retry constants. Nothing else may grow.
     source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
     tree = ast.parse(source, filename=_ADAPTER_MODULE)
     top_level_names = set()
@@ -1729,6 +1782,8 @@ def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
         "POC_FLOW_NAME",
         "POC_TASK_NAME",
         "POC_TASK_TIMEOUT_SECONDS",
+        "POC_TASK_RETRIES",
+        "POC_TASK_RETRY_DELAY_SECONDS",
         "POC_HISTORY_READ_LIMIT",
         "POC_TERMINAL_STATE_TYPES",
         "TerminalRunRecord",
@@ -1737,6 +1792,53 @@ def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
         "observe_continuation_read",
         "read_local_terminal_history",
     }
+
+
+def test_task_retry_setting_is_frozen_and_explicitly_bounded() -> None:
+    # Static, runs everywhere: the 05C retry policy is exactly two
+    # frozen constants wired into the task decorator by name — at most
+    # one retry after the initial attempt (POC_TASK_RETRIES = 1, at
+    # most two total port calls) with a deterministic zero delay
+    # (POC_TASK_RETRY_DELAY_SECONDS = 0, the pinned engine's immediate
+    # Retrying transition) — and the decorator's keyword surface stays
+    # exactly name/timeout_seconds/retries/retry_delay_seconds, so no
+    # caller-supplied retry count, exception classifier, configurable
+    # delay, or policy object can appear on the task silently.
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    tree = ast.parse(source, filename=_ADAPTER_MODULE)
+    constants = {
+        target.id: ast.literal_eval(node.value)
+        for node in tree.body
+        if isinstance(node, ast.Assign)
+        for target in node.targets
+        if isinstance(target, ast.Name)
+        and target.id in ("POC_TASK_RETRIES", "POC_TASK_RETRY_DELAY_SECONDS")
+    }
+    assert constants == {
+        "POC_TASK_RETRIES": 1,
+        "POC_TASK_RETRY_DELAY_SECONDS": 0,
+    }
+    task_definition = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "read_continuation_observation"
+    )
+    (decorator,) = task_definition.decorator_list
+    assert isinstance(decorator, ast.Call)
+    keywords = {keyword.arg: keyword.value for keyword in decorator.keywords}
+    assert set(keywords) == {
+        "name",
+        "timeout_seconds",
+        "retries",
+        "retry_delay_seconds",
+    }
+    assert isinstance(keywords["retries"], ast.Name)
+    assert keywords["retries"].id == "POC_TASK_RETRIES"
+    assert isinstance(keywords["retry_delay_seconds"], ast.Name)
+    assert (
+        keywords["retry_delay_seconds"].id == "POC_TASK_RETRY_DELAY_SECONDS"
+    )
 
 
 def test_adapter_source_carries_no_store_or_configuration_surface() -> None:
@@ -1775,9 +1877,19 @@ def test_adapter_task_and_flow_signatures_accept_only_the_port() -> None:
 
 
 @requires_prefect_poc
-def test_adapter_task_carries_no_retry_policy() -> None:
+def test_adapter_task_carries_the_frozen_bounded_retry_setting() -> None:
+    # V3-05C widened the frozen task configuration by exactly the
+    # fixed bounded operational retry: at most one retry after the
+    # initial attempt (at most two total port calls) with a
+    # deterministic zero delay — and no exception classifier, so every
+    # failed attempt of the bound is consumed the same way.
     task_object = POC.adapter.read_continuation_observation
-    assert task_object.retries == 0
+    assert task_object.retries == POC.adapter.POC_TASK_RETRIES == 1
+    assert task_object.retry_delay_seconds == (
+        POC.adapter.POC_TASK_RETRY_DELAY_SECONDS
+    )
+    assert POC.adapter.POC_TASK_RETRY_DELAY_SECONDS == 0
+    assert task_object.retry_condition_fn is None
     assert task_object.timeout_seconds == POC.adapter.POC_TASK_TIMEOUT_SECONDS
 
 
@@ -2495,7 +2607,10 @@ def test_fixed_failure_is_observable_failed_and_secret_free(
     )
     for surface in surfaces:
         assert FIXTURE_SECRET not in surface, surface
-    assert port.calls == 1  # no retry, no recovery
+    # The frozen one-retry bound (V3-05C): the initial attempt plus
+    # exactly one Prefect retry, then the failure is terminal — no
+    # third call, no recovery, no unbounded repetition.
+    assert port.calls == 2
     after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
     assert after == before
     assert hermetic_scenario.socket_attempts == []
@@ -2516,12 +2631,15 @@ def test_fixture_bounded_deadline_failure_is_observable(
     assert state.is_failed(), state.message
     with pytest.raises(TimeoutError, match=BOUNDED_DEADLINE_TEXT):
         state.result()
-    # Bounded on both sides: the fixture deadline elapsed, and the
-    # whole observation stayed far inside the documentation-only task
-    # bound's magnitude — no unbounded wait anywhere.
-    assert elapsed >= 0.15
+    # Bounded on both sides: the fixture-owned deadline elapsed on BOTH
+    # attempts (the frozen one-retry bound re-invoked the read once,
+    # and each 0.15s deadline stays under the per-attempt
+    # documentation-only task bound), and the whole observation stayed
+    # far inside that bound's magnitude — no unbounded wait anywhere.
+    assert elapsed >= 0.3
     assert elapsed < 30.0
-    assert port.calls == 1
+    # The deadline hit on each attempt; the bound stopped it there.
+    assert port.calls == 2
     after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
     assert after == before
     assert hermetic_scenario.socket_attempts == []
@@ -2540,10 +2658,15 @@ def test_native_task_timeout_enforcement_is_platform_dependent(
     # Windows, so the bound is never enforced there, while its POSIX
     # alarm scope can interrupt a blocking sleep from the main
     # thread. This test therefore asserts only what holds on every
-    # platform (one call, bounded time, unchanged business snapshot,
-    # no loopback leak), pins the deterministic Windows outcome the
-    # pinned source guarantees, and leaves the POSIX outcome to the
+    # platform (bounded time, unchanged business snapshot, no loopback
+    # leak), pins the deterministic Windows outcome the pinned source
+    # guarantees, and leaves the POSIX outcome to the
     # exact-head CI run instead of claiming one behavior everywhere.
+    # Under the V3-05C frozen one-retry bound an interrupted attempt
+    # consumes exactly that one retry (the engine routes a timeout
+    # through the same retry handling as any failure), so the POSIX
+    # failure path makes exactly two port calls before stopping; the
+    # Windows path never fails, so it stays at one.
     # The ADR's portable timeout observation stays the fixture-owned
     # deadline in the previous test. Codex may want to record this
     # platform split in the ADR's timeout clause.
@@ -2566,6 +2689,7 @@ def test_native_task_timeout_enforcement_is_platform_dependent(
         assert state.is_completed(), state.message
         assert state.result() == projection
         assert elapsed >= overrun
+        assert port.calls == 1
     else:
         # POSIX direct sync call: the alarm scope may interrupt the
         # blocking sleep at the bound (a timeout subclass failure) or
@@ -2576,12 +2700,16 @@ def test_native_task_timeout_enforcement_is_platform_dependent(
         if state.is_failed():
             with pytest.raises(TimeoutError):
                 state.result()
+            # The interrupted attempt consumed the frozen single retry
+            # (each retry re-enters the timeout scope fresh): exactly
+            # one re-execution, then the bound stopped the task.
+            assert port.calls == 2
         else:
             assert state.result() == projection
+            assert port.calls == 1
     # Bounded on both sides on every platform, and the business
     # snapshot is untouched regardless of the native bound's outcome.
     assert elapsed < 30.0
-    assert port.calls == 1
     after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
     assert after == before
     assert hermetic_scenario.socket_attempts == []
@@ -2673,6 +2801,209 @@ def test_run_uses_only_fresh_temporary_loopback_state_root(
     assert database_path.is_relative_to(root), database_path
     database_files = [path for path in root.rglob("*.db")]
     assert database_files, "no Prefect database inside the temporary state root"
+    assert hermetic_scenario.socket_attempts == []
+
+
+# -- V3-05C bounded operational retry (Prefect; focused POC env only) -----------
+#
+# The frozen 05C questions, as three falsifiable scenarios around the
+# adapter's fixed one-retry/zero-delay setting: a transient attempt-one
+# failure recovered by exactly one retry, a fixed always-failing port
+# stopping at the bound with a terminal failure readable through the
+# 05B reader, and an independent sibling run completing in the same
+# isolated store after the exhausted failure. Prefect retries are
+# operational attempts only: nothing here is a DomainJob attempt, a
+# checkpoint transition, a recovery, or a semantic event. The evidence
+# that Prefect itself recorded the bounded attempts is the row's own
+# integer run_count — the one additive field the revised ADR permits
+# on the reader's existing record, copied from the same rows its two
+# unchanged queries already return — paired with the terminal state,
+# so no assertion rests on the fake counter alone and no
+# intermediate-attempt status is claimed (run_count and the terminal
+# state are the whole observation; state history stays unqueried).
+
+
+@requires_prefect_poc
+def test_transient_failure_recovers_within_the_frozen_retry_bound(
+    hermetic_scenario,
+) -> None:
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+
+    port = _TransientFailureThenValueFixturePort(projection)
+    state = hermetic_scenario.observe(port)
+
+    # The projection was reached after exactly two total port calls:
+    # the failed initial attempt plus the frozen single retry — never a
+    # third (the bound is strictly finite).
+    assert state.is_completed(), state.message
+    observation = state.result()
+    assert type(observation) is DailyReviewSidecarContinuationProjection
+    assert observation == projection
+    assert port.calls == 2
+
+    # The terminal observation comes from Prefect's own retained
+    # history through the 05B reader, not from the counter: the
+    # retried run settled COMPLETED, and Prefect itself recorded the
+    # two attempts on the task-run row — run_count == 2 — while the
+    # retry re-ran the same task run (exactly one task record for this
+    # flow run, carrying the frozen task-name prefix) and the flow run
+    # itself executed once (run_count == 1: the bound retries the task
+    # attempt, never the flow).
+    with _isolated_prefect_cwd(POC.isolated_cwd):
+        history = POC.adapter.read_local_terminal_history()
+    run_id = str(state.state_details.flow_run_id)
+    flow_record = next(
+        record for record in history.flow_run_records if record.run_id == run_id
+    )
+    assert flow_record.state_type == "COMPLETED"
+    assert flow_record.run_count == 1
+    task_records = [
+        record
+        for record in history.task_run_records
+        if record.flow_run_id == run_id
+    ]
+    assert len(task_records) == 1
+    assert task_records[0].state_type == "COMPLETED"
+    assert task_records[0].run_count == 2
+    assert task_records[0].name.startswith(POC.adapter.POC_TASK_NAME)
+    # No intermediate attempt state is observable or claimed through
+    # the reader: every returned record stays inside the frozen
+    # terminal set, and the observation is exactly the terminal state
+    # plus its recorded attempt count.
+    assert {
+        record.state_type
+        for record in (*history.flow_run_records, *history.task_run_records)
+    } <= POC.adapter.POC_TERMINAL_STATE_TYPES
+    assert FIXTURE_SECRET not in repr(history)
+
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert hermetic_scenario.socket_attempts == []
+
+
+@requires_prefect_poc
+def test_exhausted_failure_stops_at_the_frozen_maximum_and_is_readable(
+    hermetic_scenario,
+) -> None:
+    occurrence = _occurrence()
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+
+    port = _RaisingFixturePort()
+    state = hermetic_scenario.observe(port)
+
+    assert state.is_failed(), state.message
+    with pytest.raises(RuntimeError, match=FIXED_READ_FAILURE_TEXT):
+        state.result()
+    # Stopped at the fixed maximum: the initial attempt plus exactly one
+    # retry, and no third call or recovery of any kind.
+    assert port.calls == 2
+
+    # The terminal failure is exposed by the 05B reader with safe
+    # fixed failure information only: FAILED flow run and its one
+    # FAILED task run, both carrying the fixed failure class and text,
+    # and Prefect itself recorded the exhausted bound on the task-run
+    # row — run_count == 2 — proving the second call was the recorded
+    # retry, not an unrecorded repetition, while the flow run executed
+    # once.
+    with _isolated_prefect_cwd(POC.isolated_cwd):
+        history = POC.adapter.read_local_terminal_history()
+    run_id = str(state.state_details.flow_run_id)
+    flow_record = next(
+        record for record in history.flow_run_records if record.run_id == run_id
+    )
+    assert flow_record.state_type == "FAILED"
+    assert flow_record.run_count == 1
+    assert "RuntimeError" in flow_record.state_message
+    assert FIXED_READ_FAILURE_TEXT in flow_record.state_message
+    task_records = [
+        record
+        for record in history.task_run_records
+        if record.flow_run_id == run_id
+    ]
+    assert len(task_records) == 1
+    assert task_records[0].state_type == "FAILED"
+    assert task_records[0].run_count == 2
+    assert FIXED_READ_FAILURE_TEXT in task_records[0].state_message
+    for surface in (
+        flow_record.state_message,
+        task_records[0].state_message,
+        str(state.message or ""),
+        repr(port),
+    ):
+        assert FIXTURE_SECRET not in surface, surface
+
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert hermetic_scenario.socket_attempts == []
+
+
+@requires_prefect_poc
+def test_exhausted_failure_does_not_prevent_sibling_completion(
+    hermetic_scenario,
+) -> None:
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+
+    exhausted = _RaisingFixturePort()
+    exhausted_state = hermetic_scenario.observe(exhausted)
+    assert exhausted_state.is_failed(), exhausted_state.message
+    assert exhausted.calls == 2
+
+    # The independent sibling invocation completes in the same isolated
+    # runtime store despite the exhausted failure.
+    sibling_port = _ReturningFixturePort(projection)
+    sibling_state = hermetic_scenario.observe(sibling_port)
+    assert sibling_state.is_completed(), sibling_state.message
+    assert sibling_state.result() == projection
+    assert sibling_port.calls == 1
+    # The exhausted run stayed exhausted: no post-failure recovery call
+    # was made against its port.
+    assert exhausted.calls == 2
+
+    # Both runs stay readable side by side through the 05B reader: one
+    # terminal FAILED and one terminal COMPLETED flow run, each with
+    # exactly its own task run in the matching terminal state — and
+    # Prefect's own row counts prove the isolation left the attempts
+    # independent: the exhausted run's task run records run_count == 2
+    # while the sibling's records run_count == 1 (first-attempt
+    # success, untouched by the neighbor's failure).
+    with _isolated_prefect_cwd(POC.isolated_cwd):
+        history = POC.adapter.read_local_terminal_history()
+    exhausted_id = str(exhausted_state.state_details.flow_run_id)
+    sibling_id = str(sibling_state.state_details.flow_run_id)
+    assert exhausted_id != sibling_id
+    flow_records = {
+        record.run_id: record
+        for record in history.flow_run_records
+        if record.run_id in (exhausted_id, sibling_id)
+    }
+    assert set(flow_records) == {exhausted_id, sibling_id}
+    assert flow_records[exhausted_id].state_type == "FAILED"
+    assert flow_records[sibling_id].state_type == "COMPLETED"
+    sibling_task_records = [
+        record
+        for record in history.task_run_records
+        if record.flow_run_id in (exhausted_id, sibling_id)
+    ]
+    # Exactly one task record per run (the exhausted run's retry re-ran
+    # its own task run; it created no second one), in the matching
+    # terminal states with the recorded attempt counts 2 and 1.
+    assert len(sibling_task_records) == 2
+    task_records = {
+        record.flow_run_id: record for record in sibling_task_records
+    }
+    assert set(task_records) == {exhausted_id, sibling_id}
+    assert task_records[exhausted_id].state_type == "FAILED"
+    assert task_records[exhausted_id].run_count == 2
+    assert task_records[sibling_id].state_type == "COMPLETED"
+    assert task_records[sibling_id].run_count == 1
+    assert FIXTURE_SECRET not in repr(history)
+
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
     assert hermetic_scenario.socket_attempts == []
 
 
@@ -3327,6 +3658,7 @@ def test_local_history_reader_observes_session_runs_read_only(
     ]
     assert len(task_records) == 1
     assert task_records[0].state_type == "COMPLETED"
+    assert task_records[0].run_count == 1  # first-attempt success: no retry
     assert task_records[0].name.startswith(POC.adapter.POC_TASK_NAME)
     assert FIXTURE_SECRET not in repr(history)
     after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
@@ -3338,8 +3670,10 @@ def test_history_reader_surface_is_read_only_and_parameter_free() -> None:
     # Static, runs everywhere: the reader function's only client calls
     # are the two frozen read queries (no create/set/delete/write
     # surface can appear without failing this), and the immutable
-    # record type stays exactly identity-plus-state-text — the field
-    # set cannot grow a parameters or result surface silently.
+    # record type stays exactly identity-plus-state-text plus the one
+    # V3-05C-permitted additive integer (run_count, sourced from the
+    # same rows those queries already return) — the field set cannot
+    # grow a parameters or result surface silently.
     source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
     tree = ast.parse(source, filename=_ADAPTER_MODULE)
     reader = next(
@@ -3388,6 +3722,7 @@ def test_history_reader_surface_is_read_only_and_parameter_free() -> None:
         "state_type",
         "state_name",
         "state_message",
+        "run_count",
         "flow_run_id",
     }
 
