@@ -23,7 +23,10 @@ Before adding or changing adapter code, Claude Code must first run a bounded
 probe in the existing optional `v3-prefect-poc` environment, using only an
 independent temporary Prefect state root and empty cwd. It must establish that
 Prefect 3.8.8 can persist and read back a synthetic schedule descriptor without
-launching a worker, serving process, agent, or flow/task. If persistence
+launching any workflow/deployment serving runtime (serve, worker, agent) or
+executing any flow/task — the explicitly test-owned Prefect loopback API
+process behind the direct local client is the permitted exception: it starts
+and is stopped/reaped. If persistence
 requires an API, use only Prefect's direct local API against the ephemeral
 loopback service already permitted by 05A–05D, create a uniquely named
 test-only flow/deployment inside that temporary store, and retain exact
@@ -93,7 +96,7 @@ the scheduler, report that exact gap and stop at characterization.
 | Schedule metadata | Exact Prefect 3.8.8 schedule schema/type and normalized behavior fields survive a writer exit and are readable by a fresh interpreter from the same temp Prefect root | In-memory-only object represented as persisted metadata; defaults from wall clock/host timezone; data from any non-test deployment |
 | Deterministic next fire | Same explicit timezone-aware anchor and persisted schedule produce the exact same first UTC fire instant in repeated and cross-process reads, including a frozen DST boundary | No stable pinned-version path; implicit `now()`; timezone-naive result; unexplained DST mismatch; waiting for a real fire |
 | Invalid configuration | Bad cron, invalid timezone, missing/ambiguous input, or unsupported schedule fails closed before returning a fire time | Silent fallback, coerced timezone, or fabricated next-fire time |
-| Execution boundary | No worker/serve/agent starts; no flow/task is invoked; no business port or production entrypoint is imported | Any execution, worker, serving runtime, agent, or due flow run |
+| Execution boundary | No workflow/deployment serving runtime (serve/worker/agent) starts; no flow/task is invoked; no business port or production entrypoint is imported | Any execution, worker, workflow/deployment serving runtime, agent, or due flow run |
 | API and process isolation | If local API is required, it is loopback-only, rooted in the explicit temp state, and every test-owned process is verified stopped using retained identities/handles | External URL, credentials, repository or live data access, process-name/port sweep, or unverified cleanup |
 | Domain isolation | Immutable DomainJob/checkpoint/semantic snapshots are equal before and after all reads; no GREEN or approval is emitted | Business state change or any operational state interpreted as business authority |
 | Repeatability | Repeated same-process and fresh-process observations are byte/value identical for normalized metadata and first UTC fire time | Unstable ordering/defaults, hidden clock dependence, or reader mutation |
@@ -145,3 +148,73 @@ worker/serve/agent operation, flow/task execution, real sidecar scheduling,
 business-job creation/claim/approval/trading authority, retry/recovery,
 semantic GREEN, production history/observability, V2/production behavior, and
 all strategy/research/risk/execution semantics.
+
+## Appendix: probe evidence disposition (2026-10-25)
+
+The bounded probe ran before any adapter change, in a fresh disposable
+interpreter environment holding only the pinned `v3-prefect-poc` pair
+(Prefect 3.8.8, FastAPI 0.154.0), against a fresh independent OS
+temporary state root with an empty isolated cwd under it, every
+inherited `PREFECT_*` variable removed before the exact five 05A pins
+were applied. One writer process persisted the fixture; one fresh
+reader process — launched with hostile `PREFECT_*` overrides in its
+environment and a hostile configured working directory holding a
+`.env` — reopened the same root under the same scrub/pin/cwd rules.
+No workflow/deployment serving runtime (serve, worker, agent), deployment
+CLI, `flow.deploy`, or flow/task invocation ran. The explicitly test-owned
+Prefect loopback API process behind the direct local client did start against
+the temporary store — the one 05A–05D permit — and both processes drained the
+background workers, stopped and reaped that exact service, and the root was
+removed and confirmed gone. Measured results:
+
+- **Persistence works through the direct local API.** The pinned
+  local store keeps schedule metadata only on a deployment, so a
+  deployment was necessary: `create_flow_from_name` plus
+  `create_deployment` (paused, one schedule, no entrypoint,
+  no parameters) against the ephemeral loopback service left exactly
+  `flow=1`, `deployment=1`, `deployment_schedule=1` and
+  `flow_run=0`, `task_run=0` rows — metadata only, no execution. The
+  fresh reader read the identical record back (same deployment id and
+  name, `paused=true`, one active schedule, identical cron/timezone/
+  `day_or`), and its two reads left every table count unchanged.
+- **The pinned read-back schedule object carries no date path.**
+  `read_deployment_by_name` returns the client transport
+  `CronSchedule` (`prefect.client.schemas.schedules`), which is a
+  pydantic model with validators but no `get_dates`; the pinned
+  date-interpretation path is the server
+  `CronSchedule`(`prefect.server.schemas.schedules`, async
+  `get_dates(n, start, end)`), reconstructed from the persisted
+  normalized fields — the same reconstruction the pinned server
+  performs on persisted deployment schedules. Both schemas share the
+  exact `cron`/`timezone`/`day_or` field surface.
+- **First-fire interpretation is deterministic and DST-explicit.**
+  The frozen fixture (cron `30 1 1 * *`, `America/New_York`,
+  `day_or=true`, first fire at least days away) interpreted at two
+  explicit fixed timezone-aware anchors — 2026-10-25T00:00Z and
+  2026-11-02T12:00Z, spanning the 2026-11-01 fall-back boundary —
+  produced exactly `2026-11-01T05:30:00+00:00` and
+  `2026-12-01T06:30:00+00:00` in the writer, on repeat in the same
+  process, and in the fresh reader process. Both instants match an
+  independent stdlib `zoneinfo` derivation (the ambiguous 01:30 local
+  time on 2026-11-01 resolves to its first occurrence, the EDT side),
+  so the DST interpretation is explained, not accommodated.
+- **Two pinned-version fail-closed gaps measured.** The pinned schema
+  itself raises `ValidationError` for a malformed cron and for an
+  invalid timezone name, but it *accepts* a missing timezone
+  (`timezone=None` round-trips as null) and its `get_dates` *accepts*
+  a timezone-naive `start` (and defaults an omitted one to the wall
+  clock). The implemented surface therefore validates and rejects
+  both itself: a naive observation instant, a timezone-naive record,
+  an unsupported schedule type, and a malformed cron/timezone never
+  reach a fire time.
+- **Isolation held.** No API URL was configured in either process,
+  the resolved sqlite store stayed inside the explicit temporary root
+  despite the reader's hostile overrides and configured cwd, every
+  socket destination stayed on loopback, and both ephemeral services
+  were confirmed stopped and reaped before root removal.
+
+Disposition: the probe question is answered YES within this ADR's
+bounds, so implementation proceeded in exactly the three allowed
+files; nothing above weakens any veto, and the two measured schema
+gaps are carried as explicit fail-closed obligations in the adapter
+surface and its tests.
