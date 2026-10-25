@@ -1,74 +1,5 @@
 {
-  "daily-20260918T000408Z-m019": {
-    "market_id": "4273087",
-    "researched_at": "2026-09-18T12:06:57.452690Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "After 4 Ligue 1 rounds both Toulouse (17th) and Le Havre (16th) are winless with identical 0W-2D-2L records and 2 points; Toulouse goal difference -3 (4:7), Le Havre -2 (2:4).",
-        "source_url": "https://en.as.com/resultados/futbol/francia/2026_2027/directo/regular_a_5_6a2d4baf8030189",
-        "source_name": "AS (as.com) Ligue 1 2026/27 match page",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": "League standings are official; both sides draw-prone (2 draws in 4 each)."
-      },
-      {
-        "claim": "Head-to-head over last 10 meetings: Toulouse 5 wins, Le Havre 3 wins, 2 draws; last meeting ended Toulouse 4-3 Le Havre.",
-        "source_url": "https://footystats.org/france/toulouse-fc-vs-le-havre-ac-h2h-stats",
-        "source_name": "FootyStats H2H",
-        "published_at": "2026-09-16T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Aggregated historical H2H; sample is small."
-      },
-      {
-        "claim": "Recent form: both sides DLDL; Toulouse drew Lorient 2-2 and Brest 2-2 while losing to Lille 0-1; Le Havre drew Angers 0-0 and Lyon 1-1.",
-        "source_url": "https://www.365scores.com/en-us/football/match/ligue-1-35/le-havre-toulouse-482-485-35",
-        "source_name": "365Scores match page",
-        "published_at": "2026-09-17T00:00:00Z",
-        "supports": "draw",
-        "reliability_note": null
-      },
-      {
-        "claim": "Season ratings favor Toulouse (67.1) over Le Havre (57.4); Toulouse projected most-likely 10th vs Le Havre 18th.",
-        "source_url": "https://statsultra.com/forecasts/ligue-1",
-        "source_name": "StatsUltra Ligue 1 forecasts",
-        "published_at": "2026-09-15T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "Model-based rating; uncalibrated third-party projection."
-      },
-      {
-        "claim": "In the most recent league meeting (Feb 2026) Le Havre beat Toulouse 2-1 at home; historically the H2H is evenly balanced with close results.",
-        "source_url": "https://www.goal.com/en-sa/news/toulouse-le-havre-tickets/bltf32b736618dc1e30",
-        "source_name": "Goal.com fixture preview",
-        "published_at": "2026-09-14T00:00:00Z",
-        "supports": "away",
-        "reliability_note": null
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Both teams share identical winless records (0W-2D-2L, 2 pts each) after 4 rounds, sharply reducing discriminative signal between sides.",
-      "No reliable injury/suspension depth chart confirmed for matchday; team-news fragments were partially stale.",
-      "Feature snapshot upstream failed (team_unresolved), so this assessment relies solely on web research."
-    ],
-    "contrary_case": "The case for a Le Havre result: both teams are level on identical winless records, and Le Havre's defensive record (2 goals conceded in 4, ~1.0/game vs Toulouse's 1.87) is materially tighter while Toulouse's defense has been leakier (7 conceded). Le Havre also won the most recent H2H meeting (2-1 in Feb 2026) and held Lyon 1-1 away, showing road resilience. With both sides draw-prone and Toulouse's home edge unproven this season (winless), an away win or more likely a draw is entirely plausible.",
-    "summary": "Toulouse host Le Havre in Ligue 1 round 5 with both sides winless and level on 2 points (0W-2D-2L each), making this a low-separation matchup. Toulouse carry a modest edge from historical H2H (5W vs 3W in last 10, including a 4-3 win), home advantage, and higher season ratings, but concede heavily (1.87/game). Le Havre are more defensively compact (2 conceded in 4) and drew at Lyon, but score little (0.52/game) and are historically weak away. Forecast: home 0.40 / draw 0.31 / away 0.29, medium confidence, no vetoes.",
-    "id": "daily-20260918T000408Z-m019",
-    "case_id": "daily-20260918T000408Z-m019",
-    "cutoff_at": "2026-09-18T12:06:57.452690+00:00",
-    "phase": "T24",
-    "created_at": "2026-09-18T12:08:28.609295Z",
-    "case_hash": "sha256:041e7c8d243b2239",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260918T000408Z-m021": {
+  "daily-20260918T000408Z-m021-t24-c729e91898a5": {
     "market_id": "4277528",
     "researched_at": "2026-09-18T12:02:02.972875Z",
     "ranking": [
@@ -152,93 +83,16 @@
     ],
     "contrary_case": "Sevilla are one of La Liga's in-form sides (4 wins and 1 draw in 6, back-to-back 1-0 wins built on defensive organization under Luis Garcia) and play at home in the Sanchez Pizjuan, a traditionally hostile venue. Barcelona must swap their first-choice goalkeeper (Joan Garcia knee injury, Szczesny in goal) days after a midweek fixture, and Flick is expected to rotate several starters. Sevilla already showed they can beat strong visitors (3-1 vs Athletic Bilbao away) and their only home loss came against Atletico by a 1-3 scoreline that flattered the opponent's counterattacks; a disciplined low block plus a set-piece goal could steal a draw or a narrow home win.",
     "summary": "La Liga matchweek 7 at Ramon Sanchez Pizjuan: Sevilla (4th, 13 pts, 4W-1D-1L, +3 GD) host league leaders Barcelona (6W-0D-0L, +22 GD, 4.20 goals/game). The objective signals overwhelmingly favor the away side: ~373-point Elo gap (1844.9 vs 1471.45), Barcelona's perfect start with 34 goals in their last 10 league matches (8W-2L), Sevilla's modest attack (1.40 goals/game) and a home record that already includes a loss to top-four opposition. Sevilla's counterpoints — consecutive clean-sheet 1-0 wins, home advantage, Barcelona's goalkeeper downgrade (Joan Garcia out, Szczesny in) and post-midweek rotation — justify a non-trivial draw/home share but do not overturn the baseline. Forecast: home 0.15 / draw 0.21 / away 0.64, high confidence, no vetoes (injuries/lineups unavailable in the snapshot, which is normal at T-24; assembled from public previews instead).",
-    "id": "daily-20260918T000408Z-m021",
-    "case_id": "daily-20260918T000408Z-m021",
+    "id": "daily-20260918T000408Z-m021-t24-c729e91898a5",
+    "case_id": "daily-20260918T000408Z-m021-t24-c729e91898a5",
     "cutoff_at": "2026-09-18T12:02:02.972875+00:00",
     "phase": "T24",
-    "created_at": "2026-09-18T12:08:28.609295Z",
-    "case_hash": "sha256:ad4ec3d1d36ef7c8",
+    "created_at": "2026-09-19T11:00:51.743364Z",
+    "case_hash": "sha256:36237b77a9026caf",
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260917T000347Z-m002-t2-e9c87e4893c4": {
-    "market_id": "4237381",
-    "researched_at": "2026-09-18T17:06:00Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "medium",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "AS Monaco 2e de Ligue 1 (10 pts, 3V-1N-0D, +4) et invaincu, victoire 2-1 au PSG le 4/9 puis nul 1-1 contre Strasbourg le 12/9; Lens 10e (4 pts, 1V-1N-2D), nul 2-2 contre Le Mans le 13/9",
-        "source_url": "https://sports.yahoo.com/articles/preview-monaco-vs-lens-team-185000163.html",
-        "source_name": "Yahoo Sports (données playmakerstats)",
-        "published_at": "2026-09-17T18:50:00Z",
-        "supports": "home",
-        "reliability_note": "agrégateur reposant sur des données de match vérifiées (compos et résultats du 12-13/09 concordent avec ESPN)"
-      },
-      {
-        "claim": "Monaco défense solide: 0,5 but encaissé/match, 2 clean sheets, xGA 1,23; Lens fragile: 1,75 but encaissé/match, 0 clean sheet, xGA 1,87, xGD -0,2",
-        "source_url": "https://www.espn.com/soccer/match/_/gameId/401876453/lens-as-monaco",
-        "source_name": "ESPN",
-        "published_at": "2026-09-17T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "statistiques officielles agrégées saison 2026-27, source majeure fiable"
-      },
-      {
-        "claim": "Compos probables 17/09: Monaco (Hradecky - Vanderson, Sané, Dier, Nazinho - Camara, Zakaria - Abline, Golovin, Idumbo/Detourbet - Brunner), absents blessés Teze, Coulibaly, Soubeir, Idumbo, Fati, incertains Balogun et Minamino; Lens absents Nawrocki, Baidoo, Chavez, Titraoui, incertains Ganiou et Abdulhamid (béquille)",
-        "source_url": "https://www.ruedesjoueurs.com/pronostic/monaco-lens-5802941.html",
-        "source_name": "RueDesJoueurs",
-        "published_at": "2026-09-17T12:00:00Z",
-        "supports": "away",
-        "reliability_note": "média français de paris listant les compositions probables et l'infirmerie à J-1; concorde avec FotMob/WhoScored sur les blessés"
-      },
-      {
-        "claim": "Un ailier de l'AS Monaco victime d'une gêne au psoas est incertain pour la réception de Lens ce vendredi soir",
-        "source_url": "https://www.facebook.com/monacomatin/posts/1645146290955470",
-        "source_name": "Monaco-Matin (presse locale)",
-        "published_at": "2026-09-17T15:00:00Z",
-        "supports": "away",
-        "reliability_note": "quotidien local monégasque de référence; information tardive de fitness à J-1, joueur non nommé dans le snippet"
-      },
-      {
-        "claim": "Modèle Sportytrader: 43,1% victoire Monaco (cote ~2,0), 24,0% nul, 32,9% victoire Lens; les deux équipes marquent passé lors des 2 derniers matchs de Monaco et 3 des 4 de Lens",
-        "source_url": "https://www.sportytrader.com/pronostics/monaco-lens-373294",
-        "source_name": "Sportytrader",
-        "published_at": "2026-09-17T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "modèle quantitatif indépendant; aligné avec les cotes bookmakers (Monaco ~2,0-2,14) et le marché Polymarket (home 0,49)"
-      },
-      {
-        "claim": "Dernière confrontation remportée par Monaco 3-2; Lens n'a plus battu Monaco sur les dernières rencontres listées (séries H2H)",
-        "source_url": "https://scores24.live/fr/soccer/m-19-09-2026-monaco-lens-prediction",
-        "source_name": "Scores24",
-        "published_at": "2026-09-17T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "base de données H2H; corrobore le 'Monaco 3-2' cité par le preview Yahoo"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "Aucun match européen de Monaco cette semaine recensé (dernier match 12/09 vs Strasbourg selon ESPN; qualification UECL en août) — impossible de confirmer à 100% l'absence de match mi-semaine, mais aucun calendrier consulté n'en fait mention",
-      "Identité exacte de l'ailier incertain (psoas, Monaco-Matin) non confirmée; composition officielle attendue ~1h avant le coup d'envoi",
-      "Confiance plafonnée à medium: avance Monaco réelle mais modeste (market home ~49% contre draw/away ~25% chacun), attaque monégasque diminuée (Fati, Balogun?, Minamino?), et Lens marque dans 3 de ses 4 matchs de championnat"
-    ],
-    "contrary_case": "Monaco sans Teze, Coulibaly, Soubeir, Idumbo et Fati, avec Balogun et Minamino incertains et un ailier incertain à J-1; nul contre Strasbourg lors de la dernière journée; le modèle Sportytrader ne donne que 43,1% à Monaco et 32,9% à Lens — un nul ou une victoire lensoise dans un match ouvert (BTTS ~60%) est un scénario crédible.",
-    "summary": "Monaco, 2e et invaincu, reçoit une équipe de Lens 10e, sans clean sheet et à la défense poreuse (xGA 1,87). Le classement, la forme, les stats défensives, le H2H récent et les cotes (~2,0) convergent vers un léger avantage Monaco, cohérent avec le marché (home 0,49). L'absentéisme offensif monégasque (Fati, doutes Balogun/Minamino/ailier psoas) et l'aptitude de Lens à marquer (Thauvin, Édouard) empêchent une confiance haute: home > draw > away, confiance medium.",
-    "id": "daily-20260917T000347Z-m002-t2-e9c87e4893c4",
-    "case_id": "daily-20260917T000347Z-m002-t2-e9c87e4893c4",
-    "cutoff_at": "2026-09-18T17:06:00+00:00",
-    "phase": "T2",
-    "created_at": "2026-09-18T17:01:58.868248Z",
-    "case_hash": "sha256:b976cbe2788f8a7a",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  "daily-20260918T000408Z-m007-t24-c729e91898a5": {
+  "daily-20260918T000408Z-m007-t24-399737eecd68": {
     "market_id": "4273050",
     "researched_at": "2026-09-18T12:06:15.781020Z",
     "ranking": [
@@ -306,16 +160,16 @@
     ],
     "contrary_case": "Brighton are a strong home side under Hürzeler, unbeaten at the Amex this season (4-0 vs Aston Villa) and scoring freely (22 goals in last 10 per the snapshot, 2.17 points per game over their last six). Arsenal are missing Saliba at the heart of defence and Timber is doubtful, and rotated heavily midweek; a high-tempo home performance with Brighton's attacking depth (Kostoulas, Yalcouyé, Gross set-piece quality) could realistically force at least a draw — Arsenal's narrow 1-0 wins (Sunderland, Villa) show they can be contained to slim margins.",
     "summary": "Arsenal enter as clear favorites: top of the table with a perfect 12/12, 9 wins in their last 10, a ~220-point Elo edge (1802 vs 1582), and historical dominance in this fixture (11W-6D-5L in 22 H2H meetings, last meeting won 1-0). Brighton, however, are no pushover at the Amex — 5th in the table, 4-0 home winners over Villa, 5-0 at Coventry last weekend, and a midweek cup win at Old Trafford — while Arsenal miss Saliba (back) with Timber doubtful. Balancing the class gap against Brighton's home firepower and Arsenal's defensive absences: away 0.52 / draw 0.26 / home 0.22, medium confidence, no vetoes.",
-    "id": "daily-20260918T000408Z-m007-t24-c729e91898a5",
-    "case_id": "daily-20260918T000408Z-m007-t24-c729e91898a5",
+    "id": "daily-20260918T000408Z-m007-t24-399737eecd68",
+    "case_id": "daily-20260918T000408Z-m007-t24-399737eecd68",
     "cutoff_at": "2026-09-18T12:06:15.781020+00:00",
     "phase": "T24",
-    "created_at": "2026-09-19T11:00:51.743364Z",
-    "case_hash": "sha256:7119796668556a7b",
+    "created_at": "2026-09-19T11:31:04.168155Z",
+    "case_hash": "sha256:e8be4bb0e56a14e9",
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260918T000408Z-m009-t24-c729e91898a5": {
+  "daily-20260918T000408Z-m009-t24-399737eecd68": {
     "market_id": "4273069",
     "researched_at": "2026-09-18T12:03:19.902967Z",
     "ranking": [
@@ -391,16 +245,16 @@
     ],
     "contrary_case": "The case for Hull avoiding defeat is real: they are one of only four unbeaten teams after four matchweeks, have already taken points off Chelsea and Manchester United, and are built on an elite defensive structure carried over from their promotion playoffs. Newcastle arrive off a 4-1 defeat at Leeds with a 3W-3D-4L last-10 record, conceding 1.6 goals per game, and are missing Elanga, Ramsey, Joelinton and Burn with Gonzalez doubtful. Newcastle are also historically winless in their last three home league meetings with Hull. If Hull's low-block resilience holds and Newcastle's reshuffled attack misfires, a draw or even an away win is entirely plausible.",
     "summary": "Newcastle are favored at home on squad quality and venue, but their shaky recent form (4-1 loss at Leeds, 3W-3D-4L last 10, 1.6 goals conceded/game) plus a significant injury list sharply narrows the gap against a Hull side that is unbeaten after four matchweeks with a strong defensive identity under Sergej Jakirović (points taken off Man Utd, Chelsea, Villa). Forecast: home 0.48 / draw 0.28 / away 0.24, medium confidence, no vetoes. Key swing factors: late fitness tests for Newcastle's doubtful players and whether Hull's defensive block survives early St James' Park pressure.",
-    "id": "daily-20260918T000408Z-m009-t24-c729e91898a5",
-    "case_id": "daily-20260918T000408Z-m009-t24-c729e91898a5",
+    "id": "daily-20260918T000408Z-m009-t24-399737eecd68",
+    "case_id": "daily-20260918T000408Z-m009-t24-399737eecd68",
     "cutoff_at": "2026-09-18T12:03:19.902967+00:00",
     "phase": "T24",
-    "created_at": "2026-09-19T11:00:51.743364Z",
-    "case_hash": "sha256:45a201d46fa0074e",
+    "created_at": "2026-09-19T11:31:04.168155Z",
+    "case_hash": "sha256:024e4923035ec7da",
     "template_version": "1",
     "status": "PENDING"
   },
-  "daily-20260918T000408Z-m019-t24-c729e91898a5": {
+  "daily-20260918T000408Z-m019-t24-399737eecd68": {
     "market_id": "4273087",
     "researched_at": "2026-09-18T12:06:57.452690Z",
     "ranking": [
@@ -460,12 +314,174 @@
     ],
     "contrary_case": "The case for a Le Havre result: both teams are level on identical winless records, and Le Havre's defensive record (2 goals conceded in 4, ~1.0/game vs Toulouse's 1.87) is materially tighter while Toulouse's defense has been leakier (7 conceded). Le Havre also won the most recent H2H meeting (2-1 in Feb 2026) and held Lyon 1-1 away, showing road resilience. With both sides draw-prone and Toulouse's home edge unproven this season (winless), an away win or more likely a draw is entirely plausible.",
     "summary": "Toulouse host Le Havre in Ligue 1 round 5 with both sides winless and level on 2 points (0W-2D-2L each), making this a low-separation matchup. Toulouse carry a modest edge from historical H2H (5W vs 3W in last 10, including a 4-3 win), home advantage, and higher season ratings, but concede heavily (1.87/game). Le Havre are more defensively compact (2 conceded in 4) and drew at Lyon, but score little (0.52/game) and are historically weak away. Forecast: home 0.40 / draw 0.31 / away 0.29, medium confidence, no vetoes.",
-    "id": "daily-20260918T000408Z-m019-t24-c729e91898a5",
-    "case_id": "daily-20260918T000408Z-m019-t24-c729e91898a5",
+    "id": "daily-20260918T000408Z-m019-t24-399737eecd68",
+    "case_id": "daily-20260918T000408Z-m019-t24-399737eecd68",
     "cutoff_at": "2026-09-18T12:06:57.452690+00:00",
     "phase": "T24",
-    "created_at": "2026-09-19T11:00:51.743364Z",
-    "case_hash": "sha256:8e87da7d282b31b0",
+    "created_at": "2026-09-19T11:31:04.168155Z",
+    "case_hash": "sha256:854c24c4e3e15c09",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260918T000408Z-m021-t24-399737eecd68": {
+    "market_id": "4277528",
+    "researched_at": "2026-09-18T12:02:02.972875Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "high",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Barcelona lead La Liga with a perfect record (6W-0D-0L, +22 goal difference, 4.20 goals scored per game) while Sevilla sit 4th/5th on 13 points (4W-1D-1L)",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401882859/barcelona-sevilla",
+        "source_name": "ESPN",
+        "published_at": "2026-09-18T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "League table as of 2026-09-18 before matchweek 7"
+      },
+      {
+        "claim": "Computed Elo gap is large: Barcelona 1844.9 vs Sevilla 1471.45 (~373 points), implying strong away favoritism",
+        "source_url": "file://feature-snapshot/fx-esp-1-2026-27-sevilla-vs-barcelona-league",
+        "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+        "published_at": "2026-09-13T03:24:18Z",
+        "supports": "away",
+        "reliability_note": "Point-in-time computed-elo from feature snapshot (decision-time input)"
+      },
+      {
+        "claim": "Barcelona recent form is dominant: 8W-0D-2L over last 10 league matches with 34 goals for, including 7-2 vs Racing Santander on 2026-09-16",
+        "source_url": "file://feature-snapshot/fx-esp-1-2026-27-sevilla-vs-barcelona-league",
+        "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+        "published_at": "2026-09-16T20:30:00Z",
+        "supports": "away",
+        "reliability_note": "From feature snapshot recent_form window=10"
+      },
+      {
+        "claim": "Sevilla are in-form but low-scoring: 6W-1D-3L last 10 with back-to-back 1-0 wins (vs Valencia, at Deportivo), and have lost their only home fixture vs a top side (1-3 vs Atletico Madrid on 2026-08-29)",
+        "source_url": "file://feature-snapshot/fx-esp-1-2026-27-sevilla-vs-barcelona-league",
+        "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+        "published_at": "2026-09-16T18:00:00Z",
+        "supports": "away",
+        "reliability_note": "From feature snapshot recent_form window=10"
+      },
+      {
+        "claim": "Sevilla will be without Ruben Vargas (knee) and defender Sangante (ankle); Barcelona are without Frenkie de Jong (MCL), Roony Bardghji (ACL) and goalkeeper Joan Garcia (knee), with Szczesny expected to start",
+        "source_url": "https://www.goal.com/en/news/sevilla-barcelona-laliga-preview/blt7fc8c42c053e4ffb",
+        "source_name": "Goal.com / The Athletic / Sports Mole previews",
+        "published_at": "2026-09-17T16:00:00Z",
+        "supports": "away",
+        "reliability_note": "Injury status may be updated closer to kickoff"
+      },
+      {
+        "claim": "Raphinha has 6 goals and 3 assists in La Liga this season and recent H2Hs are high-scoring, supporting a decisive away result",
+        "source_url": "https://www.goal.com/en/news/sevilla-barcelona-laliga-preview/blt7fc8c42c053e4ffb",
+        "source_name": "Goal.com LaLiga preview",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Preview statistics"
+      },
+      {
+        "claim": "Sevilla have tightened defensively under Luis Garcia with consecutive clean-sheet 1-0 wins, and host at Ramon Sanchez Pizjuan where the crowd is a factor, giving them a path to a draw or narrow upset",
+        "source_url": "file://feature-snapshot/fx-esp-1-2026-27-sevilla-vs-barcelona-league",
+        "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+        "published_at": "2026-09-16T18:00:00Z",
+        "supports": "home",
+        "reliability_note": "Interpretation of snapshot results sequence"
+      },
+      {
+        "claim": "Barcelona face a goalkeeper change (Joan Garcia ruled out with knee injury, Szczesny set to deputize) and fixture congestion after a midweek match, which historically marginally raises upset/draw risk",
+        "source_url": "https://www.newsnow.com/ng/Sport/Football/La+Liga/Barcelona/Injuries+and+Suspensions",
+        "source_name": "Barca News Network via NewsNow",
+        "published_at": "2026-09-17T15:22:00Z",
+        "supports": "draw",
+        "reliability_note": "GK downgrade is real but Szczesny is an experienced replacement"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Injuries/lineups were null in the feature snapshot; injury picture assembled from web sources at research time and may change before kickoff",
+      "Barcelona starting goalkeeper uncertain (Joan Garcia knee injury, Szczesny likely deputy), which adds unmodeled variance",
+      "Elo ratings observed 2026-09-13, before midweek round of 2026-09-16"
+    ],
+    "contrary_case": "Sevilla are one of La Liga's in-form sides (4 wins and 1 draw in 6, back-to-back 1-0 wins built on defensive organization under Luis Garcia) and play at home in the Sanchez Pizjuan, a traditionally hostile venue. Barcelona must swap their first-choice goalkeeper (Joan Garcia knee injury, Szczesny in goal) days after a midweek fixture, and Flick is expected to rotate several starters. Sevilla already showed they can beat strong visitors (3-1 vs Athletic Bilbao away) and their only home loss came against Atletico by a 1-3 scoreline that flattered the opponent's counterattacks; a disciplined low block plus a set-piece goal could steal a draw or a narrow home win.",
+    "summary": "La Liga matchweek 7 at Ramon Sanchez Pizjuan: Sevilla (4th, 13 pts, 4W-1D-1L, +3 GD) host league leaders Barcelona (6W-0D-0L, +22 GD, 4.20 goals/game). The objective signals overwhelmingly favor the away side: ~373-point Elo gap (1844.9 vs 1471.45), Barcelona's perfect start with 34 goals in their last 10 league matches (8W-2L), Sevilla's modest attack (1.40 goals/game) and a home record that already includes a loss to top-four opposition. Sevilla's counterpoints — consecutive clean-sheet 1-0 wins, home advantage, Barcelona's goalkeeper downgrade (Joan Garcia out, Szczesny in) and post-midweek rotation — justify a non-trivial draw/home share but do not overturn the baseline. Forecast: home 0.15 / draw 0.21 / away 0.64, high confidence, no vetoes (injuries/lineups unavailable in the snapshot, which is normal at T-24; assembled from public previews instead).",
+    "id": "daily-20260918T000408Z-m021-t24-399737eecd68",
+    "case_id": "daily-20260918T000408Z-m021-t24-399737eecd68",
+    "cutoff_at": "2026-09-18T12:02:02.972875+00:00",
+    "phase": "T24",
+    "created_at": "2026-09-19T11:31:04.168155Z",
+    "case_hash": "sha256:baade3b98ae9ea72",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  "daily-20260918T000408Z-m003-t2-5a39c1d1b504": {
+    "market_id": "4273066",
+    "researched_at": "2026-09-19T12:20:30Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Mainz 官方确认主力门将 Robin Zentner 因手部伤势缺席本场比赛，替补门将 Schwolow 将首发",
+        "source_url": "https://www.mainz05.de/news/moenchengladbach-daten-fakten-auswaertsserie-soll-halten-2627-hinrunde",
+        "source_name": "1. FSV Mainz 05 官方俱乐部网站",
+        "published_at": "2026-09-18T13:30:00Z",
+        "supports": "away",
+        "reliability_note": "俱乐部官方一手来源，赛前数据与事实专稿，明确确认 Zentner 缺阵但整体阵容其余位置齐整"
+      },
+      {
+        "claim": "Gladbach 赛季 3 轮全败 0 分排名垫底区（第17），上轮主场 0-5 惨败弗赖堡，处于危机状态；临时教练组合 Lichte/Polanski 带队",
+        "source_url": "https://sports.yahoo.com/articles/preview-borussia-m-gladbach-vs-134000009.html",
+        "source_name": "Yahoo Sports / Playmakerstats 预览",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "聚合了官方积分榜与上轮首发/比分的可靠预览，多源可交叉验证（Sports Mole、Sofascore 同口径）"
+      },
+      {
+        "claim": "Gladbach 主力中锋 Kleindienst 本场停赛（赛前官方新闻发布会确认），另有 Kühn（肌肉纤维撕裂）、Castrop（肩部手术）、Leopold（十字韧带）、Konoplya（内侧韧带）、Uno 伤缺，Bolin 出场成疑",
+        "source_url": "https://www.youtube.com/watch?v=L2QZ7Iwk5E0",
+        "source_name": "Borussia Mönchengladbach 官方频道赛前新闻发布会（Lichte & Schröder）",
+        "published_at": "2026-09-17T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "俱乐部官方一手来源，主教练亲口确认 Kleindienst 停赛（'Tim Kleindienst wird fehlen, er ist gesperrt'）；伤停名单与 Flashscore/WhoScored 一致"
+      },
+      {
+        "claim": "Mainz 近10次交锋 3胜6平1负占优，本赛季含 5-0 大胜汉堡，进攻端 Tietz（3球）状态火热，Becker 是联赛最快冲刺球员；尽管上轮 1-3 负法兰克福，整体成色与状态显著优于 Gladbach",
+        "source_url": "https://www.sofascore.com/football/match/1-fsv-mainz-05-borussia-mgladbach/Cabsgbb",
+        "source_name": "Sofascore 赛事数据与 H2H",
+        "published_at": "2026-09-19T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "独立统计站点，H2H 与评分数据可复核；Mainz 球队评分(7.82)远高于 Gladbach(6.27)"
+      },
+      {
+        "claim": "Mainz 伤停为长期名单（Silas 胫腓骨骨折、Kohr 韧带、Widmer 髌腱、Martel 内侧韧带、Nebel 内收肌），均为赛前多日已知，无新增临场减员；Gladbach 无停赛之外的新增伤情",
+        "source_url": "https://www.flashscore.de/news/fu-ball-bundesliga-bundesliga-3-spieltag-aufstellungen-verletzungen-und-sperren-in-der-ubersicht/ngjPe6Gj",
+        "source_name": "Flashscore 德甲伤停汇总",
+        "published_at": "2026-09-16T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "可靠的德语区伤停聚合源，与 WhoScored/FotMob 缺阵名单交叉一致；T-2 刷新未发现新信号"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "未找到专门针对本场开赛时的场馆天气报道；9月下旬 Mönchengladbach 无极端天气预报迹象，按非重大处理",
+      "两队在换帅/临时教练（Gladbach：Lichte/Polanski）背景下的战术反弹幅度存在不确定性，压低置信度至 medium",
+      "H2H 平局占比高（近10场6平），平局风险不可忽视"
+    ],
+    "contrary_case": "Gladbach 主场作战且历史交锋平局率极高（近10场6平），国际比赛日前最后一战常有非常规结果；若临时教练红利带来短期提振，主场抢分并非不可能——上季 4 月 Mainz 客场对 Gladbach 也仅 1-1 战平",
+    "summary": "T-2 刷新确认：Gladbach 三连败垫底、上轮 0-5 惨败、主力中锋 Kleindienst 停赛+6人伤缺（官方发布会确认），危机深重；Mainz 仅缺长期伤号（Zentner 手伤为已知），本赛季曾 5-0 胜汉堡、交锋近10场3胜6平1负占优。排序 away > draw > home，与市场方向一致，置信度 medium（高平局率与换帅反弹风险限制上限）。",
+    "id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
+    "case_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
+    "cutoff_at": "2026-09-19T12:20:30+00:00",
+    "phase": "T2",
+    "created_at": "2026-09-19T12:17:47.737624Z",
+    "case_hash": "sha256:91140a06aa2d9d0b",
     "template_version": "1",
     "status": "PENDING"
   }
