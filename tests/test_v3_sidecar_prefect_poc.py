@@ -131,7 +131,9 @@ two total port calls) with a deterministic zero delay, and the tests
 prove the three frozen scenarios — a transient attempt-one failure
 recovered by exactly that one retry, a fixed always-failing port
 stopping at the bound with its terminal FAILED flow/task state and
-safe fixed failure text readable through the unchanged 05B reader, and
+safe fixed failure text readable through the 05B reader (its existing
+surface extended only by the permitted ``run_count`` scalar; every
+other reader boundary unchanged), and
 an independent sibling invocation completing and remaining readable in
 the same isolated store despite the exhausted failure — while the
 immutable fixture DomainJob snapshot and checkpoint prefix stay

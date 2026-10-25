@@ -179,7 +179,11 @@ and repository open, and the ephemeral loopback service drained and
 reaped before natural exit). It drove one probe-local task/flow pair
 carrying the frozen POC flow/task names plus the candidate 05C setting
 (`retries=1`, `retry_delay_seconds=0`) and read every result back
-through the unchanged `read_local_terminal_history` source file. The
+through the `read_local_terminal_history` source file — a reader whose
+existing surface this slice extends only with the permitted
+`run_count` scalar while every other boundary (no arguments, fixed
+selector, the two read-only queries, terminal filter, and
+parameter/result/redaction limits) stays unchanged. The
 shipped tests then reproduced the same boundary with the implemented
 adapter setting.
 

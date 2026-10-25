@@ -97,9 +97,9 @@ classifier), a zero delay transitions the task run straight to an
 immediate RUNNING-type ``Retrying`` state (no scheduled wait or
 backoff), the retry re-runs the same task run (no second task-run
 row, so the 05B store-shape observations hold), and the terminal
-state the run settles into is exactly what the unchanged 05B reader
-returns. The reader's only 05C revision is the one additive field the
-revised ADR permits: the safe integer ``run_count`` copied from the
+state the run settles into is exactly what the 05B reader returns.
+The reader's only 05C revision is the one additive field the revised
+ADR permits: the safe integer ``run_count`` copied from the
 same rows its two existing queries already return, so the
 Prefect-recorded attempt count (2 on a task run whose one retry ran,
 1 on a single-attempt task run) is read back directly instead of
