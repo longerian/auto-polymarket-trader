@@ -48,10 +48,16 @@ Exit codes: 0 normal (0 READY cases is a deterministic NOOP, not an error);
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import json
+import os
 import re
 import sqlite3
 import sys
+import tempfile
+import threading
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -132,6 +138,37 @@ Respond with the output JSON only. Your response must end with the `packet_diges
 # already-judged case are suppressed instead of re-spawned.
 REGISTRY_NAME = "case-identity-registry.json"
 
+# Issue #480 P3-1: registry schema version.  A registry written before
+# this field existed is treated as legacy v1 and transparently migrated on
+# the next write (WARN, never silent); a registry carrying a KNOWN-BUT-
+# UNSUPPORTED (or unrecognized) version fails CLOSED — downgrading tools
+# must never silently misread a future schema (that is the #478 lesson
+# applied to the registry itself).
+REGISTRY_SCHEMA_VERSION = 1
+
+
+def _normalize_cutoff_key(cutoff_at: str) -> str:
+    """Normalize a cutoff timestamp for use in a semantic registry key.
+
+    Issue #480 P3-2: ``parse_cutoff`` emits full ISO precision including
+    microseconds (``...12:06:15.781020+00:00``).  Two writes of the same
+    semantic case with a cutoff parsed at different sub-second precision
+    must NOT mint two identities, so the semantic KEY always drops the
+    microsecond component.  Packet materialization / serialization is
+    deliberately UNTOUCHED — changing the packet's cutoff string would
+    re-hash every packet digest (#478 digest-drift lesson).  Unparsable
+    values pass through unchanged (still deterministic).
+    """
+    raw = str(cutoff_at).strip()
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return raw
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).replace(microsecond=0).isoformat()
+
+
 # Judge transcript filename contract: ``{case_id}_{judge_id}_v{tv}.json``
 # plus the legacy agent-id variant (see audit_spawn_vs_transcripts.py).
 _TRANSCRIPT_NAME_RE = re.compile(
@@ -157,16 +194,63 @@ def semantic_case_key(case_id: str, market_id: str, cutoff_at: str) -> str:
 
     Identity = batch+subject (the variant base of the case id) + market +
     cutoff (Issue #478 reconciliation contract: same batch + subject +
-    market + cutoff ⟹ same case).
+    market + cutoff ⟹ same case).  The cutoff component is microsecond-
+    normalized (Issue #480 P3-2) so sub-second precision jitter cannot
+    split one semantic case into two registry identities.
     """
-    return f"{_variant_base(case_id)}|{market_id}|{cutoff_at}"
+    return (
+        f"{_variant_base(case_id)}|{market_id}"
+        f"|{_normalize_cutoff_key(cutoff_at)}"
+    )
 
 
-def load_identity_registry(path: Path) -> dict[str, dict[str, Any]]:
+def _migrate_legacy_keys(registry: dict[str, Any]) -> dict[str, Any]:
+    """Re-key legacy microsecond-precision semantic keys (Issue #480 P3-2).
+
+    Registries written before cutoff normalization carry keys like
+    ``base|m|2026-09-18T12:06:15.781020+00:00``; the same case now derives
+    ``base|m|2026-09-18T12:06:15+00:00``.  Re-key in place (keeping the
+    pinned payload byte-identical) so EXISTING pinned identities survive
+    the upgrade — registry keys change, pinned case_ids and packet digests
+    DO NOT (no digest drift).  Idempotent.
+    """
+    for key in sorted(registry):
+        if key == "schema_version" or "|" not in key:
+            continue
+        base, _, cutoff = key.rpartition("|")
+        normalized = f"{base}|{_normalize_cutoff_key(cutoff)}"
+        if normalized == key:
+            continue
+        if normalized in registry:
+            print(
+                f"WARN registry-migrate: both {key!r} and {normalized!r} "
+                "present; keeping the already-normalized entry and DROPPING "
+                f"legacy entry with case_id "
+                f"{registry[key].get('case_id')!r} (merge manually if the "
+                "dropped one was judged; Issue #480)"
+            )
+            continue
+        registry[normalized] = registry.pop(key)
+        print(
+            f"WARN registry-migrate: re-keyed {key!r} -> {normalized!r} "
+            "(cutoff microsecond normalization, Issue #480 P3-2)"
+        )
+    return registry
+
+
+def load_identity_registry(path: Path) -> dict[str, Any]:
     """Load the case-identity registry, failing CLOSED on corruption.
 
     An unparsable registry never silently restarts identity minting (that
     is exactly the #478 drift loop); it raises and prepare exits nonzero.
+
+    Issue #480 P3-1 schema handling:
+    - ``schema_version`` absent → legacy pre-v1 registry: treated as v1,
+      WARNed, and transparently migrated (schema field + key normalization
+      are added by the next write) — fail-closing here would break the
+      nightly cron against every already-deployed registry.
+    - ``schema_version`` present but != 1 → fail CLOSED (raise): this tool
+      must never silently misread a schema a newer writer produced.
     """
     if not path.is_file():
         return {}
@@ -181,18 +265,116 @@ def load_identity_registry(path: Path) -> dict[str, dict[str, Any]]:
         raise ValueError(
             f"case-identity registry root is not a JSON object: {path}"
         )
-    return raw
+    schema = raw.get("schema_version")
+    if schema is None:
+        print(
+            f"WARN: case-identity registry {path} lacks schema_version; "
+            "treating as legacy v1 and migrating on next write "
+            "(Issue #480 P3-1)"
+        )
+    elif schema != REGISTRY_SCHEMA_VERSION:
+        raise ValueError(
+            f"case-identity registry {path} has unsupported schema_version "
+            f"{schema!r} (this tool supports "
+            f"{REGISTRY_SCHEMA_VERSION!r}); refusing to run against an "
+            "incompatible registry (fail-closed, Issue #480 P3-1)"
+        )
+    return _migrate_legacy_keys(raw)
 
 
-def write_identity_registry(path: Path, registry: dict[str, dict[str, Any]]) -> None:
-    """Atomically persist the registry (sorted keys → byte-deterministic)."""
+_LOCK_STATE = threading.local()
+
+
+def _lock_depth(lock_path: Path) -> int:
+    return getattr(_LOCK_STATE, "depths", {}).get(lock_path, 0)
+
+
+def _set_lock_depth(lock_path: Path, depth: int) -> None:
+    depths = getattr(_LOCK_STATE, "depths", None)
+    if depths is None:
+        depths = {}
+        _LOCK_STATE.depths = depths
+    depths[lock_path] = depth
+
+
+@contextlib.contextmanager
+def registry_lock(registry_path: Path):
+    """Exclusive advisory lock for registry read-modify-write cycles.
+
+    Issue #480 P2-2: two concurrent prepares (cron + manual run) reading
+    the registry, minting identities independently, and last-write-winning
+    would silently drop the other's pin.  fcntl.flock on a sibling
+    ``<name>.lock`` file serializes the whole read→build→write cycle.
+    Re-entrant within one thread (thread-local depth counter): build_judge_task_plan
+    holds it across its whole cycle and the inner write path re-enters
+    instead of deadlocking against itself. Thread-locality (Issue #480
+    review P3) means sibling threads take the real flock instead of
+    silently bypassing it.
+    """
+    registry_path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = registry_path.with_name(registry_path.name + ".lock")
+    depth = _lock_depth(lock_path)
+    if depth:
+        _set_lock_depth(lock_path, depth + 1)
+        try:
+            yield
+        finally:
+            _set_lock_depth(lock_path, _lock_depth(lock_path) - 1)
+        return
+    fh = open(lock_path, "a+", encoding="utf-8")
+    try:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        _set_lock_depth(lock_path, 1)
+        try:
+            yield
+        finally:
+            _set_lock_depth(lock_path, 0)
+    finally:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        fh.close()
+
+
+def _serialize_registry(registry: dict[str, Any]) -> str:
+    out = dict(registry)
+    out.setdefault("schema_version", REGISTRY_SCHEMA_VERSION)
+    return json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+def _write_identity_registry_unlocked(
+    path: Path, registry: dict[str, Any]
+) -> bool:
+    """Atomic registry persist; True iff bytes changed and were written.
+
+    Issue #480 P2-2 hardening:
+    - tempfile.mkstemp UNIQUE temp name in the SAME directory (a fixed
+      ``.tmp`` suffix let two concurrent writers clobber each other's
+      partial file) + os.replace atomic swap;
+    - byte-compare against the current file: an unchanged registry is
+      never rewritten (stable mtime, no gratuitous churn).
+    Caller must hold registry_lock.
+    """
+    payload = _serialize_registry(registry)
+    if path.is_file() and path.read_text(encoding="utf-8") == payload:
+        return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(
-        json.dumps(registry, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
+    fd, tmp_name = tempfile.mkstemp(
+        dir=str(path.parent), prefix=path.name + ".", suffix=".tmp"
     )
-    tmp.replace(path)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(payload)
+        os.replace(tmp_name, path)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp_name)
+        raise
+    return True
+
+
+def write_identity_registry(path: Path, registry: dict[str, Any]) -> None:
+    """Atomically persist the registry (sorted keys → byte-deterministic)."""
+    with registry_lock(path):
+        _write_identity_registry_unlocked(path, registry)
 
 
 def judged_transcript_families(judges_dir: Path) -> dict[str, set[str]]:
@@ -302,6 +484,45 @@ def _judged_sibling_for(
     return None
 
 
+_HASH_EXCLUDE = frozenset(
+    {
+        # discovery/materialization-added identity + bookkeeping keys — NOT
+        # research content. ``case_hash`` itself must be excluded (it embeds
+        # the drifting case_id); ``created_at`` differs per sibling row;
+        # ``id`` is setdefault-ed to the case_id by materialize_case.
+        "case_id", "id", "market_id", "phase", "created_at",
+        "cutoff_at", "case_hash", "template_version", "status",
+        "research",
+    }
+)
+
+
+def _variant_insensitive_case_hash(payload: dict[str, Any]) -> str:
+    """Content hash with the drifting ``-t24-<hex>`` id component stripped.
+
+    Issue #480 P3-4: ``case_hash`` includes the case_id verbatim, so a
+    re-researched sibling row with byte-identical content still hashes
+    differently (only the fingerprint suffix differs) and fired the
+    FROZEN-DIVERGENCE WARN every single night — pure noise.  Recomputing
+    the hash over the variant-stripped id (via the same ``_variant_base``
+    logic the semantic key uses) and the pure research CONTENT (all
+    identity/bookkeeping keys excluded) leaves only REAL content
+    divergence (research JSON) able to trip the WARN.
+    """
+    research = payload.get("research")
+    if not isinstance(research, dict):
+        research = payload
+    content = {k: v for k, v in research.items() if k not in _HASH_EXCLUDE}
+    canonical = json.dumps(content, ensure_ascii=False, sort_keys=True)
+    return _compute_case_hash(
+        _variant_base(str(payload.get("case_id", ""))),
+        str(payload.get("market_id", "")),
+        str(payload.get("phase", "")),
+        _normalize_cutoff_key(str(payload.get("cutoff_at", ""))),
+        canonical,
+    )
+
+
 def _append_reconcile_events(
     journal_path: Path | None,
     records: list[dict[str, Any]],
@@ -362,14 +583,72 @@ def build_judge_task_plan(
     registry_path: Path | None = None,
     reconcile: bool = False,
     dry_run: bool = False,
-) -> dict[str, Any]:
+):
     """Build the deterministic judge task plan (pure discovery+materialization).
 
     Reuses ``discover_pending_judge_cases`` (the canonical authority for
     discovery + idempotency + cutoff classification) and
     ``trader.dual_judge.prepare_blind_packet`` /
     ``format_blind_packet_for_prompt`` verbatim — no parallel logic.
+
+    Issue #480 P2-2: the whole registry read-modify-write cycle holds the
+    exclusive registry lock, so concurrent prepare invocations cannot
+    mint independent identities and last-write-win (dry-run skips the
+    lock entirely — it writes nothing, not even the .lock file).
     """
+    if dry_run:
+        return _build_plan_inner(
+            db_path,
+            bench_root,
+            template_version=template_version,
+            completion_state_path=completion_state_path,
+            bootstrap_state=bootstrap_state,
+            judge_ids=judge_ids,
+            agent_ids=agent_ids,
+            max_batch=max_batch,
+            registry_path=registry_path,
+            reconcile=reconcile,
+            dry_run=True,
+        )
+    registry_file = registry_path or (bench_root / REGISTRY_NAME)
+    # Read-only/nonexistent bench (tests, dry inspection): the write step
+    # below is skipped when the parent dir does not exist, so taking the
+    # lock (which would CREATE the dir + .lock file) is unnecessary.
+    lock_cm = (
+        registry_lock(registry_file)
+        if registry_file.parent.is_dir()
+        else contextlib.nullcontext()
+    )
+    with lock_cm:
+        return _build_plan_inner(
+            db_path,
+            bench_root,
+            template_version=template_version,
+            completion_state_path=completion_state_path,
+            bootstrap_state=bootstrap_state,
+            judge_ids=judge_ids,
+            agent_ids=agent_ids,
+            max_batch=max_batch,
+            registry_path=registry_path,
+            reconcile=reconcile,
+            dry_run=False,
+        )
+
+
+def _build_plan_inner(
+    db_path: Path,
+    bench_root: Path,
+    *,
+    template_version: str | None = None,
+    completion_state_path: Path | None = None,
+    bootstrap_state: bool = False,
+    judge_ids: tuple[str, ...] = DEFAULT_JUDGE_IDS,
+    agent_ids: dict[str, str] | None = None,
+    max_batch: int | None = None,
+    registry_path: Path | None = None,
+    reconcile: bool = False,
+    dry_run: bool = False,
+):
     if agent_ids is None:
         agent_ids = dict(DEFAULT_AGENT_IDS)
     judges_dir = bench_root / "judges"
@@ -498,7 +777,8 @@ def build_judge_task_plan(
             )
         if (
             str(reg.get("market_id")) != str(entry.get("market_id", ""))
-            or str(reg.get("cutoff_at")) != str(entry.get("cutoff_at", ""))
+            or _normalize_cutoff_key(str(reg.get("cutoff_at")))
+            != _normalize_cutoff_key(str(entry.get("cutoff_at", "")))
         ):
             # Semantic components disagree with the registry — this must be
             # impossible (they are part of the key); fail loud, never pin.
@@ -512,12 +792,19 @@ def build_judge_task_plan(
             # Frozen content diverges from tonight's silver re-research:
             # keep the frozen identity (stability wins, #478) but surface
             # the divergence explicitly — never silently overwrite.
-            print(
-                f"WARN FROZEN-DIVERGENCE: {semantic_key} silver row "
-                f"{entry['case_id']} hash {entry.get('case_hash')} != frozen "
-                f"{pinned_id} hash {reg.get('case_hash')}; keeping frozen "
-                "packet (Issue #478)"
-            )
+            # Issue #480 P3-4: compare with the drifting ``-t24-<hex>`` id
+            # component stripped first; a sibling whose ONLY difference is
+            # the fingerprint suffix (byte-identical research) is NOT a
+            # divergence and must not re-WARN every night.
+            if _variant_insensitive_case_hash(entry) != _variant_insensitive_case_hash(
+                frozen_case
+            ):
+                print(
+                    f"WARN FROZEN-DIVERGENCE: {semantic_key} silver row "
+                    f"{entry['case_id']} hash {entry.get('case_hash')} != frozen "
+                    f"{pinned_id} hash {reg.get('case_hash')}; keeping frozen "
+                    "packet (Issue #478)"
+                )
         if str(entry["case_id"]) != pinned_id:
             identity_pinned.append({
                 "semantic_key": semantic_key,
@@ -663,6 +950,109 @@ def build_judge_task_plan(
     return plan, private_cases
 
 
+def reset_identity(
+    registry_path: Path,
+    journal_path: Path,
+    target: str,
+    *,
+    confirmed: bool = False,
+) -> int:
+    """Escape hatch: drop pinned/judged identity records (Issue #480 P2-1).
+
+    Removes the registry entry for one semantic key (or, with ``all``,
+    every semantic entry — the ``schema_version`` field is preserved) so a
+    ``template_version`` upgrade or an intentional re-judge can mint a
+    fresh identity instead of being pinned to the frozen one forever.
+
+    Semantics / exit codes (explicit and stable):
+    - 0  — success (including "nothing to remove": fully idempotent — a
+      re-run never duplicates journal events or rewrites an unchanged
+      registry; an absent single key is reported as NOTE, not an error);
+    - 1  — refused: ``all`` without ``confirmed`` (misfire guard);
+    - 2  — fail-closed: corrupt/incompatible registry (see
+      load_identity_registry).
+
+    Every actual deletion journals an ``identity-reset`` event to the
+    respawn journal (operator audit trail, same append_event idempotence
+    contract as the reconcile events).
+    """
+    # Corrupt/unsupported-schema registry raises ValueError → caller (CLI
+    # main) maps it to exit 2 (fail-closed).
+    with registry_lock(registry_path):
+        registry = load_identity_registry(registry_path)
+        semantic_keys = [k for k in registry if k != "schema_version"]
+        if target == "all":
+            if not confirmed:
+                print(
+                    "ERROR: --reset-identity all requires --yes "
+                    "(destructive: drops EVERY pinned identity; Issue "
+                    "#480 P2-1)",
+                    file=sys.stderr,
+                )
+                return 1
+            victims = semantic_keys
+        else:
+            key = target
+            if key not in registry:
+                # Accept legacy microsecond-precision key spellings too.
+                base, _, cutoff = key.rpartition("|")
+                legacy = f"{base}|{cutoff}"
+                normalized = f"{base}|{_normalize_cutoff_key(cutoff)}"
+                key = next(
+                    (k for k in (legacy, normalized) if k in registry),
+                    target,
+                )
+            if key not in registry:
+                print(
+                    f"NOTE: semantic key not present (already reset or "
+                    f"never pinned): {target}"
+                )
+                return 0
+            victims = [key]
+        removed: list[dict[str, Any]] = []
+        for key in victims:
+            entry = registry.pop(key)
+            if entry.get("judged"):
+                # Issue #480 review P2: resetting a judged identity does
+                # NOT mint a fresh one while the transcripts stay on disk —
+                # the next prepare re-pins the judged family via
+                # _judged_sibling_for.  Say so loudly instead of silently
+                # no-op'ing the operator's escape hatch.
+                print(
+                    f"WARN: resetting JUDGED identity {key!r} "
+                    f"(case_id {entry.get('case_id')!r}); the on-disk "
+                    "transcripts will re-pin this family on the next "
+                    "prepare — archive/remove the matching judges/ "
+                    "transcript files first if you truly want a fresh "
+                    "identity (Issue #480)"
+                )
+            removed.append({
+                "key": "identity-reset",
+                "event": "identity-reset",
+                "semantic_key": key,
+                "case_id": entry.get("case_id"),
+                "ts": datetime.now(timezone.utc).isoformat(),
+            })
+        if removed:
+            _write_identity_registry_unlocked(registry_path, registry)
+        if removed:
+            from scripts.respawn_missing_judges import append_event  # noqa: E402
+
+            journal_path.parent.mkdir(parents=True, exist_ok=True)
+            for rec in removed:
+                append_event(journal_path, rec)
+        for rec in removed:
+            print(
+                f"RESET: {rec['semantic_key']} "
+                f"(was pinned case_id {rec['case_id']})"
+            )
+        print(
+            f"RESET-IDENTITY: removed={len(removed)} "
+            f"remaining={len(semantic_keys) - len(removed)}"
+        )
+        return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -709,6 +1099,25 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--reset-identity",
+        type=str,
+        default=None,
+        metavar="KEY|all",
+        help=(
+            "Issue #480 P2-1 escape hatch: remove pinned/judged records for "
+            "one semantic key (as printed by FROZEN-DIVERGENCE/SUPPRESSED "
+            "lines) or 'all' (requires --yes); journals an identity-reset "
+            "event per removal. Exits 0 on success (an unknown key is "
+            "reported as NOTE, still exit 0), 1 on refusal ('all' without "
+            "--yes), 2 on corrupt/incompatible registry. No plan is built "
+            "in this mode. Ignored under --dry-run."
+        ),
+    )
+    parser.add_argument(
+        "--yes", action="store_true",
+        help="explicit confirmation for --reset-identity all",
+    )
+    parser.add_argument(
         "--dry-run", action="store_true",
         help=(
             "build the plan + registry in memory and report, writing NOTHING "
@@ -716,6 +1125,30 @@ def main() -> int:
         ),
     )
     args = parser.parse_args()
+
+    bench_root = args.bench_root
+
+    if args.reset_identity is not None:
+        # Issue #480 review P3: --dry-run must never mutate the registry or
+        # journal through the reset escape hatch.
+        if args.dry_run:
+            print(
+                "NOTE: --reset-identity ignored under --dry-run "
+                "(registry and journal untouched)"
+            )
+            return 0
+        # Issue #480 P2-1: registry escape hatch runs BEFORE any DB/plan
+        # work — it needs neither the DB nor the adjudication state.
+        try:
+            return reset_identity(
+                args.registry or (bench_root / REGISTRY_NAME),
+                bench_root / "respawn-journal.jsonl",
+                args.reset_identity,
+                confirmed=args.yes,
+            )
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
 
     from trader.dbpaths import resolve_db_path
 
