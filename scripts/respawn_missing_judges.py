@@ -58,6 +58,18 @@ from scripts.collect_judge_transcripts import collect  # noqa: E402
 DEFAULT_MAX_ATTEMPTS = 2
 
 
+# Issue #480 P3-3 sentinel: pass ``attempt=ANY_ATTEMPT`` to match events at
+# ANY attempt value.  ``attempt=None`` now means literally "the event's
+# attempt field is None/absent" — the old None-means-any behavior silently
+# matched across attempts and could mask budget consumption.
+class _AnyAttempt:
+    def __repr__(self) -> str:  # pragma: no cover - debug aid
+        return "ANY_ATTEMPT"
+
+
+ANY_ATTEMPT = _AnyAttempt()
+
+
 def _journal_key(plan_sha256: str, case_id: str, judge_id: str) -> str:
     return f"{plan_sha256[:12]}/{case_id}/{judge_id}"
 
@@ -100,11 +112,18 @@ def load_journal(journal_path: Path) -> list[dict]:
 
 
 def _has_event(
-    events: list[dict], key: str, event: str, attempt: int | None = None
+    events: list[dict], key: str, event: str, attempt: int | _AnyAttempt | None = None
 ) -> bool:
+    """Exact-match journal lookup (Issue #480 P3-3 explicit attempt scope).
+
+    - ``attempt`` given as int → match ONLY that attempt number;
+    - ``attempt=None`` (default) → match ONLY events whose attempt field is
+      absent/None ("unspecified" == unspecified, never a wildcard);
+    - ``attempt=ANY_ATTEMPT`` → the explicit "any attempt" wildcard.
+    """
     for e in events:
         if e.get("key") == key and e.get("event") == event:
-            if attempt is None or e.get("attempt") == attempt:
+            if attempt is ANY_ATTEMPT or e.get("attempt") == attempt:
                 return True
     return False
 
