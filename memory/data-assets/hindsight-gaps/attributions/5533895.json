@@ -1,0 +1,74 @@
+{
+  "market_id": "5533895",
+  "match": "1. FC Köln vs. FC Schalke 04 (Bundesliga MD7, 2026-10-24, RheinEnergieStadion)",
+  "winning_outcome": "draw",
+  "final_score": "0-0",
+  "resolved_at": "2026-10-24T16:08:48Z",
+  "resolution_source": "gamma",
+  "decision_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261023T000524Z/research/m003.json",
+  "decision_cutoff_at": "2026-10-23T12:02:47Z",
+  "research_run_id": "20261023T000524Z",
+  "research_candidate_key": "m003",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "forecast_first_ranked": "home",
+  "confidence": "medium",
+  "attribution_class": "execution_of_known_risk",
+  "attribution_rationale": "The exact mechanism that produced the 0-0 (a blunt, striker-less Köln attack meeting a deep-defending, low-scoring Schalke side) was documented in the decision-time artifact BEFORE the cutoff: the Sports Mole preview (2026-10-22T23:00Z, supports=away) stated Dallinga was out with a cruciate injury and Ache unlikely to feature, the ESPN result (2026-10-17) showed Schalke's attacking impotence in a 0-1 home loss to Mainz, and the artifact's own contrary_case explicitly concluded 'a draw or narrow Schalke win is entirely plausible'. The 0.42/0.28/0.30 home-lean forecast accepted that draw risk; the result landed in the pre-identified contrary case. Post-match material (kicker 'Mühsame Nullnummer', sportschau 'leistungsgerechtes 0:0', OneFootball tactical analysis of a headless Köln attack vs Schalke's deep block) confirms the pre-match evidence chain was directionally correct — no new pre-cutoff signal was missed. The most dramatic post-match factor (Gosens/El-Faouzi severe in-match head collision, both hospitalized) occurred during the match, i.e. post_decision_information, and is recorded as observation only. Hence execution_of_known_risk, no register-eligible missing signal.",
+  "missing_signal_candidates": [],
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Official league match report: Köln and Schalke drew 0-0 on Bundesliga matchday 7 — a fair result for a low-quality game, confirming the goalless-draw outcome.",
+      "post_match_source_url": "https://www.bundesliga.com/de/bundesliga/news/1-fc-koeln-fc-schalke-04-spieltag-7-spielbericht-highlights-39703",
+      "post_match_source_name": "bundesliga.com (official league match report)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-24T18:00:00Z",
+      "reliability_note": "Published_at approximated from search snippet '~21 hours ago' relative to 2026-10-25T15:00Z retrieval; web_fetch to the article was blocked by network policy (resolves-to-private-IP guard), so the claim is search-snippet level and not multi-source full-text cross-verified. Official league domain gives high source credibility; the 0-0 score itself is independently confirmed by the injected resolution fact (gamma, score 0-0).",
+      "observed_match_fact": "Final score 0-0, Bundesliga 2026/27 matchday 7, RheinEnergieStadion, ~50,000 spectators (kicker Spielinfo)."
+    },
+    {
+      "post_match_claim": "kicker: 'Mühsame Nullnummer' (laborious goalless draw) — Köln finally kept a clean sheet but Schalke remained goalless in Köln too; the game was a poor attacking contest, matching the pre-match picture of two bottom-table promoted sides with blunt attacks.",
+      "post_match_source_url": "https://www.kicker.de/koeln-gegen-schalke-2026-bundesliga-5226870/spielbericht",
+      "post_match_source_name": "kicker (match report)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-24T18:30:00Z",
+      "reliability_note": "Published_at approximated ('~22 hours ago' vs 2026-10-25T16:30Z retrieval window; kicker teaser shows '24.10.26 - 17:xx'). Fetch blocked by network policy; snippet-level only. kicker is a high-reliability German football outlet and the snippet claim is corroborated by bundesliga.com and sportschau snippets for the 0-0 score.",
+      "observed_match_fact": "0-0; Schalke goalless again after the 0-1 home loss to Mainz; Schalke on 5 points after seven matchdays."
+    },
+    {
+      "post_match_claim": "sportschau liveticker Fazit: the 0-0 was 'leistungsgerecht' (a fair result on the balance of play) — neither side deserved to win, supporting classification as a genuinely drawn contest rather than a Köln win lost to variance.",
+      "post_match_source_url": "https://www.sportschau.de/live-und-ergebnisse/fussball/deutschland-bundesliga/ma12194389/1-fc-koeln_fc-schalke-04/liveticker",
+      "post_match_source_name": "Sportschau (ARD) live ticker conclusion",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-24T17:15:00Z",
+      "reliability_note": "Published_at approximated to full-time (kickoff 24.10.2026 15:30 CEST); fetch blocked by network policy, snippet-level only. Public-broadcaster source; corroborates kicker's goalless-draw framing."
+    },
+    {
+      "post_match_claim": "Tactical analysis: 'Kopflose Geißböcke gegen tief verteidigende Schalker' — a headless Köln attack repeatedly failed to break down Schalke's deep low block; Köln coach René Wagner had already named multiple improvement areas pre-match, and post-match fan pressure focused on Wagner after the 0-0.",
+      "post_match_source_url": "https://onefootball.com/de/news/kopflose-geissboecke-gegen-tief-verteidigende-schalker-wie-entwickelt-der-fc-torgefahr-43660680",
+      "post_match_source_name": "OneFootball DE (tactical analysis)",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-10-23T12:00:00Z",
+      "reliability_note": "Search snippet dated '~2 days ago' relative to 2026-10-25T15:00Z retrieval, i.e. published around/before 2026-10-23; exact timestamp unverified (fetch blocked by network policy). This is an analytical aggregation piece, not a first-party source — used for mechanism explanation only. The blunt-attack mechanism it describes was ALREADY represented in the decision artifact (Sports Mole: Dallinga ACL out, Ache doubtful, supports=away), so it surfaces no new pre-cutoff signal; recorded here as post-match corroboration of the known risk.",
+      "observed_match_fact": "Köln failed to score at home against a deep-defending side despite dominating territory; post-match reports note whistles against coach René Wagner and players publicly backing him (derwesten/ms-aktuell snippets)."
+    },
+    {
+      "post_match_claim": "Post-match observation (post_decision_information, register-ineligible): Schalke's Robin Gosens and Soufiane El-Faouzi suffered a severe in-match head collision, both substituted early and taken to hospital — an in-match event that further degraded an already weak Schalke attack but was unknowable at decision time.",
+      "post_match_source_url": "https://www.fussballdaten.de/news/schwerer-zusammenbruch-grosse-sorgen-schalke-duo/",
+      "post_match_source_name": "fussballdaten.de (news)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-24T20:00:00Z",
+      "reliability_note": "Published_at approximated ('~19 hours ago' vs 2026-10-25T15:00Z retrieval); fetch blocked by network policy, snippet-level only. Corroborated by kicker headline 'Gosens und El-Faouzi früh raus' and ms-aktuell ('beide mussten frühzeitig raus', hospitalized). Recorded as observation only — occurred after the decision cutoff, cannot enter missing_signal_candidates."
+    }
+  ],
+  "evidence_diff_summary": {
+    "new_pre_cutoff_signals_found": 0,
+    "notes": "Backsearch over pre-match material surfaced no verifiable signal that was both (a) publicly available before 2026-10-23T12:02:47Z and (b) absent from the decision artifact's evidence[]. The pre-match causes of the goalless draw — Köln's striker crisis (Dallinga ACL, Ache doubtful; Sports Mole, already cited with supports=away), Schalke's attacking weakness (0-1 home loss to Mainz, already cited via ESPN), and both sides' bottom-table status — were all present in the artifact and explicitly synthesized into the contrary_case ('a draw ... entirely plausible'). The draw probability (0.28) was simply judged too low relative to the identified risk; that is an evidence-weighing/execution question, not a missed-signal research gap. The in-match Gosens/El-Faouzi collision is post-decision and ineligible. External full-text retrieval was blocked by network policy throughout (web_fetch resolves-to-private-IP guard); all post-match claims are search-snippet level with the 0-0 score independently pinned by the injected resolution fact — multi-source full-text cross-verification is therefore missing and flagged accordingly."
+  },
+  "hindsight_gap_register_impact": "None: execution_of_known_risk produces no register row; no must-check signal promotion.",
+  "generated_at": "2026-10-25T13:05:00Z",
+  "generated_by": "polymarket-specialist subagent (hindsight attribution, market 5533895)"
+}

@@ -1,0 +1,59 @@
+{
+  "market_id": "5534599",
+  "match": "Chelsea FC vs. Tottenham Hotspur FC (Premier League, Stamford Bridge, 2026-10-24 17:30 kick-off)",
+  "resolved_outcome": {
+    "winning_outcome": "away",
+    "score": "0-2",
+    "resolved_at": "2026-10-24T19:04:45Z",
+    "source": "gamma (#333 deterministic injection)"
+  },
+  "attribution_class": "match_variance",
+  "attribution_rationale": "The decision-time research (runs/20261023T000524Z/research/m013.json, decision_cutoff_at 2026-10-23T00:09:30Z) forecast home 0.50 / draw 0.26 / away 0.24 with medium confidence, and its contrary_case explicitly flagged 'A Tottenham away win or a high-tempo draw remains a live outcome'. Post-match reporting attributes the result to in-match events rather than any pre-decision knowable team-strength fact: the opener came from a Mike Penders error/own goal, Mathys Tel added the second, and Cole Palmer was sent off (10-man Chelsea) — Tottenham's only second league win at Stamford Bridge in 36 years. No verifiable pre-match signal published at or before the decision cutoff was found that would have changed the ranking; external search returned snippet-level results only and full-text fetching plus multi-source cross-verification were unavailable, so any stronger 'research_gap' claim cannot be proven under the anti-hindsight rule and the artifact fails closed to match_variance / observation.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Chelsea lost 0-2 at home to Tottenham with Cole Palmer sent off (10-man Chelsea); it was only Spurs' second league win at Stamford Bridge in 36 years — an upset-shaped result driven by in-match events rather than a pre-decision strength shift.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/cwj0l7zr4pd9t",
+      "post_match_source_name": "BBC Sport (live report: 'Chelsea 0-2 Tottenham: Cole Palmer is sent off as Spurs stun ...')",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-24T19:30:00Z",
+      "reliability_note": "Search-result snippet only; full-text fetch unavailable (external web partially blocked), publication time approximated from search indexing ('17 hours ago' relative to ~2026-10-25T12:30Z); headline and score cross-confirmed by multiple independent index results but no full-text multi-source verification.",
+      "observed_match_fact": "FT 0-2; Chelsea finished with 10 men (Palmer red card)."
+    },
+    {
+      "post_match_claim": "The opener for Tottenham came from a Mike Penders error (own goal) and Mathys Tel scored the second — the decisive moments were a costly individual error plus a Tel strike, not a sustained Tottenham superiority the research should have detected pre-match.",
+      "post_match_source_url": "https://www.thestar.com.my/sport/football/2026/10/25/soccer-spurs-celebrate-ending-chelsea-hoodoo-with-2-0-win",
+      "post_match_source_name": "Reuters via The Star ('Soccer-Spurs celebrate ending Chelsea hoodoo with 2-0 win', datelined LONDON Oct 24), with corroborating snippets referencing Sky Sports commentary on the Penders error and the Penders own goal + Tel strike scoring sequence",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-24T22:00:00Z",
+      "reliability_note": "Snippet-level aggregation across Reuters wire copy and Sky Sports-derived social snippets; original first-party presser/club sources unreachable; scorer attribution (Penders OG, Tel) confirmed by two independent index results; timestamp approximate (Reuters dateline Oct 24, syndicated page Oct 25).",
+      "observed_match_fact": "Goals: Penders own goal; Mathys Tel. Score 0-2."
+    },
+    {
+      "post_match_claim": "Tactical/beat coverage framed the match as Chelsea's plan (including set-piece corner routines) undone by a goalkeeping error — consistent with finishing/executable-variance attribution rather than a research-model logic failure.",
+      "post_match_source_url": "https://everythingchelseafc.com/",
+      "post_match_source_name": "Everything Chelsea FC (beat/tactical coverage of the Stamford Bridge defeat)",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-10-25T00:00:00Z",
+      "reliability_note": "Aggregator snippet only, site homepage not article-level; low-tier source used solely as corroboration for the 'goalkeeping error undid Chelsea's plan' framing; no full-text verification; publication time approximate.",
+      "observed_match_fact": "Chelsea set-piece corner routines created chances; a goalkeeping error opened the scoring against the run of plan."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "decision_artifact_ref": {
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261023T000524Z/research/m013.json",
+    "decision_cutoff_at": "2026-10-23T00:09:30Z",
+    "forecast_probabilities": { "home": 0.5, "draw": 0.26, "away": 0.24 },
+    "confidence": "medium"
+  },
+  "evidence_diff_notes": [
+    {
+      "observation": "The decision artifact's own contrary_case already identified the losing outcome path ('A Tottenham away win ... remains a live outcome'), citing Spurs' 3-1 recovery win, unverifiable strong-table-position signals, Chelsea's 17-conceded-in-10 defensive frailty, and stale Elo — the realized outcome landed inside this explicitly known risk envelope (execution_of_known_risk-adjacent), but since no position-sizing/veto question is at stake and no new pre-cutoff signal was verifiable, the deterministic taxonomy resolves to match_variance: the swing events (own-goal error, red card) were not estimable from available evidence.",
+      "evidence_diff_class": "观察"
+    },
+    {
+      "observation": "Artifact limitations included null injury/lineup data and one-month-stale Elo; the lineup confirmation (who started, including Penders) would have been published closer to kickoff (after the T-2 decision cutoff), so lineup-driven conclusions are post_decision_information under the anti-hindsight rule, recorded as observation only.",
+      "evidence_diff_class": "观察"
+    }
+  ],
+  "tooling_note": "External retrieval degraded: searxng returned noisy snippet-level results, zero results on the primary match-report query, and full-text fetch was unavailable; per task instructions the attribution was completed on settlement facts + decision-artifact evidence-diff, and reliability_note fields above declare the missing multi-source cross-verification."
+}

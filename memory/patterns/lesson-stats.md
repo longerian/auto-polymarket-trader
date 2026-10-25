@@ -6,31 +6,31 @@
 > 每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-10-24 21:0x 北京时间（21:00 run：周五晚联赛批 3 unique 市场 1 中 2 错 33.3%（sea ✅ / bun ❌ / epl ❌）；canonical 411 市场/247 命中 60.1% 连续第五日下行、距 60% 加仓线仅 0.10pp、仓位维持 0.012；Hindsight #436 新登记 2 + 迁移 8，drain 1 成功（execution_of_known_risk）+ 1 promote exit4 留 pending，pending 1；paper_cash 本批 -6.89 至 78.27 四日连亏；#2/#8 目标带 +1（Ipswich 0.42 draw miss））
+> 最近更新：2026-10-25 21:1x 北京时间（21:00 run：周六联赛批 7 unique 市场 5 中 2 错 71.4%（决策维度）；canonical 424 市场/254 命中 **59.91% 首次跌破 60% 加仓线**（连续第六日下行）、仓位维持 0.012 待人工裁定回退；bun 熔断 10-25 到期转待观察；Hindsight 当日登记 2 当日 drain 2（1 execution_of_known_risk + 1 match_variance，specialist 委派均 promote OK），pending 0；paper_cash 本批 -21.94 至 56.33 五日连亏；#2/#8 目标带 +1（Köln 0.47 draw miss））
 
 ## 📈 胜率追踪（canonical projection）
 
 | 指标 | 重置前快照（apol-data-bak 库） | live DB（canonical projection） |
 |---|---|---|
-| 累计策略结果 | 266 条 | 411 distinct markets（T2 323 / T24 88） |
-| 累计命中 | 138 条 | 247 |
-| 策略级胜率 | 51.9% | 60.1% |
-| 比赛级胜率 | 52.5% | 60.1% |
-| paper_settled | 23 条（-$10.32） | 350 笔（+78.27 USD，executed_cost 2084.52；另排除 9 笔重复结算 -8.74） |
+| 累计策略结果 | 266 条 | 424 distinct markets（T2 336 / T24 88） |
+| 累计命中 | 138 条 | 254 |
+| 策略级胜率 | 51.9% | 59.9% |
+| 比赛级胜率 | 52.5% | 59.9% |
+| paper_settled | 23 条（-$10.32） | 360 笔（+56.33 USD，executed_cost 2147.69；另排除 9 笔重复结算 -8.74） |
 
-**live canonical 分联赛要点（performance-summary 2026-10-24 canonical live 1.1.1 口径 T2+T24 合并）：**
+**live canonical 分联赛要点（performance-summary 2026-10-25 canonical live 1.1.1 口径 T2+T24 合并）：**
 - 强势：ucl 68 样本 47 中（69.1%，无新 ucl 结算）；kor 4/3（小样本）
-- 中游偏强：lal 95 样本 65 中（68.4%，无新 lal 结算）；sea 73 样本 50 中（**68.5%，本批 +1 +1，Torino-Monza ✅**）；uel 80 样本 53 中（66.3%，无新 uel 结算）；fl1 66 样本 40 中（60.6%，无新 fl1 结算）
-- 中游：bun 57 样本 32 中（**56.1%，本批 +1 +0（Stuttgart ❌），熔断中至 10-25**）；epl 72 样本 37 中（**51.4%，本批 +1 +0（Ipswich ❌）**）
+- 中游偏强：lal 98 样本 67 中（**68.4%，本批 +2 +2（Valencia ✅ Atlético ✅）**）；sea 75 样本 52 中（**69.3%，本批 +1 +1（Lazio ✅）**）；uel 80 样本 53 中（66.3%，无新 uel 结算）；fl1 66 样本 40 中（60.6%，无新 fl1 结算）
+- 中游：bun 62 样本 34 中（**54.8%，本批 +2 +1（Köln ❌ Dortmund ✅），熔断 10-25 到期待观察**）；epl 75 样本 38 中（**50.7%，本批 +2 +1（Arsenal ✅ Chelsea ❌）**）
 - 偏弱：mls 34 样本 16 中（47.1%）；mex 19 样本 9 中（47.4%）；bra 28 样本 10 中（35.7%）
 
 **近 3 日时间分布**（resolved_at，UTC）：
-- 2026-10-22：欧战 MD3 周三批 9 unique 市场 5 中 4 错（55.6%）：命中 Brugge-Lens ✅、Real Madrid-Leipzig ✅、Betis-Feyenoord ✅、Aston Villa-Viking ✅、Inter-Shakhtar ✅；miss Lille-Galatasaray ❌（0.44 客胜爆冷）、Levante-Athletic ❌（0.45 主胜爆冷）、Bayern-Arsenal ❌（0.44 draw）、Sporting-LASK ❌（0.75 客胜爆冷）——paper 净 -9.96
 - 2026-10-23：欧战 MD3 周四批 10 unique 市场 5 中 5 错（50%，全 uel）：命中 Ferencváros-Torreense ✅、Ararat-AZ ✅、Saint-Gilloise-Be'er Sheva ✅、Olympiakos-Sparta Praha ✅、Bournemouth-Milan ✅；miss Lech Poznań-Sunderland ❌（pick away 0.53，draw）、Dinamo Zagreb-NEC ❌（pick home 0.65，客胜爆冷）、Juventus-Rennes ❌（pick home 0.69，draw）、Plzeň-Levski ❌（pick home 0.56，客胜爆冷）、Celje-Salzburg ❌（pick away 0.65，draw）——paper 净 -17.48
 - 2026-10-24：周五晚联赛批 3 unique 市场 1 中 2 错（33.3%）：命中 Torino-Monza ✅（home 0.46）；miss Stuttgart-Gladbach ❌（pick home 0.73，客胜 2-3 爆冷）、Ipswich-Forest ❌（pick away 0.42，draw 1-1）——paper 净 -6.89
-- 待 resolve：7 笔 paper 未结算（5533909/5538676/5526124/5534357/5534566/5533895/5534750，周六大批）
+- 2026-10-25：周六联赛批 7 unique 市场 5 中 2 错（71.4%）：命中 Dortmund-Frankfurt ✅（home 0.66）、Valencia-Villarreal ✅（away 0.47）、Arsenal-Everton ✅、Lazio-Parma ✅、Atlético-Depor ✅；miss Köln-Schalke ❌（pick home 0.47，draw 0-0，execution_of_known_risk）、Chelsea-Tottenham ❌（pick home 0.51，客胜 0-2，match_variance：Penders 乌龙+Palmer 红牌）——paper 本批 10 笔 4✅6❌ 净 -21.94（含 10/22 批 2 笔延迟结算 -14.87）
+- 待 resolve：2 笔 paper 未结算（5590007 / 5597927）
 
-**目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 60.1%，差距 -9.9pp；**vs 市场热门基准 59.9%，超额 +0.2pp（连续第九日正超额，幅度持平 0.2pp）**
+**目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 59.9%，差距 -10.1pp；**vs 市场热门基准 59.7%，超额 +0.2pp（连续第十日正超额，幅度持平 0.2pp）**
 
 ## 🧾 钉住小节每日证据 feed（#2/#8/#12）
 
@@ -50,15 +50,18 @@
 - **2026-10-22 证据（三连）**：Lille-Galatasaray pick home 0.44 ❌（2-4 客胜）、Levante-Athletic pick away 0.45 ❌（1-3 主胜，T24 延期场）、Bayern-Arsenal pick home 0.44 ❌（2-2 draw）——本批 4 错中 3 个落 0.44-0.45 目标带（两方向爆冷 + 1 draw miss）；另 Sporting-LASK 0.75 为高概率带 miss（超目标带，记 lessons #4 语境）；Lille 归因=match_variance（away 路径 contrary_case 已列）
 - 2026-10-23：目标带零新增——本批 5 错最低 0.53（Lech-Sunderland），miss 重心整体上移至 0.5-0.7 中高带
 - **2026-10-24 证据**：Ipswich-Forest pick away 0.42 ❌（1-1 draw）——目标带 +1（<0.50 且 draw miss）；另 Stuttgart-Gladbach 0.73 为高概率带 miss（超目标带，记 lessons #4 语境；归因=execution_of_known_risk，contrary_case 已列伤停+欧战拥塞）
+- **2026-10-25 证据**：Köln-Schalke pick home 0.47 ❌（0-0 draw）——目标带 +1（<0.50 且 draw miss，归因=execution_of_known_risk：Dallinga 伤缺+Schalke 攻击乏力赛前已知，draw 0.28 定价不足）；另 Chelsea-Tottenham 0.51 为中带 miss（贴边，match_variance）
 
 ### #8 五五开比赛应跳过 — 每日证据
 - 10/15 ManCity-PSG 0.49 ❌ 再 +1；10/18 Lille-Brest 0.48 ❌ 贴边；10/21 Stuttgart-Atlético 0.48 ❌ + Fenerbahçe-Slavia 0.46 ❌ 贴边
 - 2026-10-22 证据：Bayern-Arsenal 0.44 ❌（<0.50 且 draw miss）贴边再 +1；Lille-Galatasaray 0.44 ❌、Levante-Athletic 0.45 ❌ 同批贴边（<0.50 非 draw miss）
 - 2026-10-23：无新增（本批无 <0.50 miss）
 - **2026-10-24 证据**：Ipswich-Forest 0.42 ❌（<0.50 且 draw miss）+1
+- **2026-10-25 证据**：Köln-Schalke 0.47 ❌（<0.50 且 draw miss）+1；Chelsea-Tottenham 0.51 ❌ 贴边（≥0.50，非目标带）
 
 ### #12 周末大批量结算的平局集中风险 — 每日证据
 - 10/18 周六批 6 错中 4 draw miss（#12 第六次强复现）；10/21 欧冠周二批 3 错中 2 draw miss
 - 2026-10-22 注记：欧战 MD3 周三批 4 错中仅 1 draw miss，其余 3 个为方向性爆冷——周中欧战批 miss 结构从 draw 主导转向爆冷主导；#12 定性维持周末联赛批为主
 - 2026-10-23 注记：周四欧战批 5 错中 3 draw miss（0.53/0.65/0.69）+ 2 客胜爆冷（0.56/0.65）——draw+爆冷混合结构连续第二日；draw miss 全部落在中高概率带（pick ≥0.53）
-- **2026-10-24 注记**：周五联赛批 2 错 = 1 draw miss（Ipswich 0.42，目标带）+ 1 客胜爆冷（Stuttgart 0.73，高带）——混合结构延续；明日周六大批（7 笔 paper 待结算）为 #12 第 n 次观察窗口，bun 熔断到期（10-25）叠加注意
+- 2026-10-24 注记：周五联赛批 2 错 = 1 draw miss（Ipswich 0.42，目标带）+ 1 客胜爆冷（Stuttgart 0.73，高带）——混合结构延续
+- **2026-10-25 注记**：周六联赛批 7 市场 2 错 = 1 draw miss（Köln 0.47，目标带）+ 1 客胜爆冷（Chelsea 0.51，中带）——爆冷与 draw 各一，#12 集中现象未复现（决策维度 71.4% 强反弹）；bun 熔断到期（10-25）后首场 bun 结算（Köln ❌）为熔断期间既有决策，不计入到期后观察
