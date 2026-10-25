@@ -152,6 +152,50 @@ transitions the task run straight to an immediate RUNNING-type
 ``Retrying`` state; the retry re-runs the same task run, adding no
 second task-run row) were measured before implementation with a
 standalone probe outside the repository.
+
+V3-05D (ADR
+``docs/architecture/2026-10-25-v3-05d-prefect-interruption-characterization-adr.md``)
+adds the process-interruption characterization on top of the same
+hermetic boundary: one test-owned writer child — spawned as its own
+process-group/session leader, with the exact group membership (the
+writer and the Prefect ephemeral API service alone) verified through
+``/proc`` before anything is interrupted — runs the POC flow against an
+injected read-only fake port that records exactly one entry into a
+fixed marker file and then blocks forever. The parent issues one
+abrupt interruption to exactly that test-owned process group (one
+signal reaps writer and service together), with every wait bounded and
+every owned process and group verified gone before the store is opened
+or the temporary root removed; the reader interpreter runs in its own
+equally owned group so a bounded timeout can never orphan its service.
+Cleanup and the finalizer re-signal only a retained owned group and
+verify it empty — never a bare reported service PID — an owned group
+that cannot be reaped fails closed with the temporary root preserved
+for diagnosis, and every known retained PID is additionally verified
+not alive after group cleanup, so an escaped or reused PID fails
+closed the same way. A fresh reader on the same isolated root then
+invokes only the existing parameter-free terminal-only reader
+``read_local_terminal_history``: the interrupted run — present in the
+raw store in a nonterminal state, measured without naming a state
+type, with at most one strictly nonterminal task-run row (the pinned
+engine persists sync task-run state lazily; the count at the block
+point measured both zero and one across platforms) — is absent from
+every returned terminal record (an empty terminal result is an
+observation, never success; the reader child is the UNMODIFIED 05B
+two-process reader program, launched in its own equally owned
+session), the
+marker still records exactly one entry (no automatic replay; the reader
+adds no calls), the store is logically unchanged across the reader, and
+the whole fixture occurrence, its continuation projection, and the
+DomainJob/checkpoint snapshot stay digest-equal with no semantic marker
+on any scenario surface. The scenario runs only where the disposable
+probe proved ownership — POSIX sessions/groups with ``/proc``; on
+Windows a venv ``python.exe`` trampoline splits the interpreter PID
+from the Popen PID (measured by that probe), so the test skips before
+any side effect rather than stop a process by an identity it cannot
+re-verify. This is a process-interruption characterization only: no
+Prefect ``CRASHED`` claim, no business crash recovery, no
+resume/retry/idempotency guarantee, and no DomainJob/checkpoint
+progress is claimed or implied.
 """
 
 import ast
@@ -163,6 +207,7 @@ import inspect
 import json
 import os
 import pickle
+import signal
 import socket
 import sqlite3
 import subprocess
@@ -3818,3 +3863,790 @@ def test_two_process_child_loads_the_adapter_without_the_trader_package() -> Non
         and node.func.attr == "spec_from_file_location"
         for node in ast.walk(tree)
     ), "the child must load the adapter by exact source file"
+
+
+# -- V3-05D abrupt writer interruption (Prefect; focused POC env only) ----------
+#
+# The frozen 05D ADR question, as one falsifiable scenario: a test-owned
+# writer child is abruptly interrupted while its injected read-only fake
+# port is blocked after exactly one recorded entry; every process this
+# fixture started (the writer and the Prefect ephemeral API service it
+# spawned) is stopped by exact test-owned identity and verified gone
+# under bounded waits; a fresh interpreter on the same isolated root —
+# the UNMODIFIED 05B two-process reader program (role ``reader`` with
+# its established arguments), launched by this test in its own equally
+# owned session — then observes the store ONLY through the existing 05B
+# terminal-only reader. The characterization claims nothing about
+# Prefect ``CRASHED``
+# semantics or business crash recovery: the interrupted run's raw
+# persisted states are measured (and asserted nonterminal without
+# naming a state type), the terminal-only read returns no record for it
+# (an empty terminal result is an observation, not success), the port
+# marker stays at exactly one entry across the interruption and the
+# reader (no automatic replay), and the fixture DomainJob/checkpoint
+# snapshot plus every loopback, repository-open, and redaction boundary
+# hold. The scenario is POSIX-only (skipped before any side effect on
+# Windows, where the measured venv ``python.exe`` trampoline splits the
+# interpreter identity from the Popen PID and no re-verifiable owned
+# service identity exists), and the reader runs in its own equally
+# owned group so a bounded timeout can never orphan its service.
+# Cleanup and the finalizer re-signal only a retained owned group and
+# verify it empty — never a bare reported service PID, which carries no
+# retained OS handle and could have exited, been reused, or escaped —
+# and an owned group that cannot be reaped fails closed with the
+# temporary root preserved for diagnosis. Every known retained PID
+# additionally gets a liveness-only verification after the group
+# cleanup; any survivor — escaped, exited-and-reused, or otherwise
+# uncertain — fails closed the same way, and no PID is ever signaled.
+
+#: Fixed synchronization file name inside the scenario's sync
+#: directory; plain literals in the writer child stay in lockstep with
+#: this constant (any drift fails the bounded wait, never silently).
+_INTERRUPTION_MARKER_FILE_NAME = "port-entry.json"
+
+#: Every wait in the scenario is explicitly finite: a timeout is a
+#: failed characterization and is never converted into a pass.
+_INTERRUPTION_WRITER_READY_TIMEOUT = 240.0
+_INTERRUPTION_STOP_TIMEOUT = 15.0
+_INTERRUPTION_READER_TIMEOUT = 300.0
+
+#: The minimal blocking-writer child (plain string, no interpolation,
+#: the 05B pattern): every value crosses as argv. ONLY the writer needs
+#: its own program — the 05B writer must exit naturally through its
+#: drain-and-reap teardown and print a result line, while this writer
+#: must block forever inside its port with no teardown path at all —
+#: and the fresh reader of the 05D scenario is the UNMODIFIED 05B
+#: two-process reader program (``_TWO_PROCESS_CHILD_SOURCE``, role
+#: ``reader``), launched by the test in its own equally owned session
+#: with its established arguments, payload, audit, worker-drain, and
+#: service-reap protocol. The duplication is confined to the shared
+#: scrub/pin/cwd/audit scaffold; every parent-side helper (profile
+#: body, isolated-cwd name, repository-open allowlist, loopback hosts,
+#: result marker, root removal) is reused from the existing module.
+#: The writer's read-only fake port records exactly one entry into the
+#: fixed marker and blocks forever; no drain, stop, result payload, or
+#: print exists on any path of this program.
+_INTERRUPTION_WRITER_SOURCE = """
+import importlib.util
+import json
+import os
+import sys
+import time
+import traceback
+
+state_root, isolated_cwd, repo_root, sync_dir, secret = sys.argv[1:6]
+
+socket_destinations = []
+repo_opens = []
+
+
+def _audit(event, args):
+    if event == "socket.connect":
+        address = args[1] if len(args) > 1 else None
+        host = address[0] if isinstance(address, tuple) else address
+        socket_destinations.append(str(host))
+    elif event == "open":
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            prefix = os.path.normcase(repo_root)
+            if normalized.startswith(prefix + os.sep):
+                repo_opens.append(normalized)
+
+
+sys.addaudithook(_audit)
+
+for name in list(os.environ):
+    if name.startswith("PREFECT_"):
+        del os.environ[name]
+os.environ["PREFECT_HOME"] = state_root
+os.environ["PREFECT_PROFILES_PATH"] = os.path.join(
+    state_root, "profiles.toml"
+)
+os.environ["PREFECT_SERVER_ANALYTICS_ENABLED"] = "false"
+os.environ["PREFECT_UI_ENABLED"] = "false"
+os.environ["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
+os.chdir(isolated_cwd)
+
+entries = 0
+try:
+    import prefect.server.api.server as prefect_server_module
+
+    real_client = prefect_server_module.httpx.Client
+
+    class _PatientPollClient(real_client):
+        def __init__(self, *args, **kwargs):
+            kwargs.setdefault("timeout", 90.0)
+            super().__init__(*args, **kwargs)
+
+    prefect_server_module.httpx.Client = _PatientPollClient
+    from prefect.server.api.server import SubprocessASGIServer
+
+    adapter_source_path = os.path.join(
+        repo_root, "trader", "runtime", "sidecar_prefect_poc.py"
+    )
+    adapter_spec = importlib.util.spec_from_file_location(
+        "v3_05d_child_sidecar_prefect_poc", adapter_source_path
+    )
+    adapter = importlib.util.module_from_spec(adapter_spec)
+    adapter_spec.loader.exec_module(adapter)
+
+    class _BlockingPort:
+        def __init__(self):
+            self._secret = secret
+
+        def __repr__(self):
+            return "<v3-05d child fixture blocking read port>"
+
+        def read_continuation(self):
+            global entries
+            entries += 1
+            server = SubprocessASGIServer()
+            process = getattr(server, "server_process", None)
+            entry = {
+                "entries": entries,
+                "writer_pid": os.getpid(),
+                "server_pid": getattr(process, "pid", None),
+                "server_address": getattr(server, "address", None),
+                "server_running": bool(
+                    getattr(server, "running", False)
+                ),
+                "socket_destinations": sorted(
+                    set(socket_destinations)
+                ),
+                "repo_opens": sorted(set(repo_opens)),
+            }
+            with open(
+                os.path.join(sync_dir, "port-entry.json"), "w"
+            ) as handle:
+                handle.write(json.dumps(entry))
+                handle.flush()
+                os.fsync(handle.fileno())
+            while True:
+                time.sleep(0.2)
+
+    adapter.observe_continuation_read(
+        port=_BlockingPort(), return_state=True
+    )
+except BaseException:
+    # Reaching here means the writer FAILED to block in its port: the
+    # abrupt-interruption path never runs this branch. Record the
+    # failure for the parent and exit nonzero; no drain, stop, result
+    # payload, or print exists on any path of this program, because
+    # the parent owns every bounded cleanup identity.
+    with open(
+        os.path.join(sync_dir, "writer-error.txt"), "w"
+    ) as handle:
+        handle.write(traceback.format_exc())
+    raise SystemExit(1)
+"""
+
+
+def _interruption_process_alive(pid: int) -> bool:
+    """Exact-PID liveness on POSIX; no enumeration of other processes.
+
+    A ``/proc`` zombie read comes first so a terminated service that
+    still awaits reaping never reads as alive.
+    """
+
+    proc_stat = Path(f"/proc/{int(pid)}/stat")
+    if proc_stat.exists():
+        fields = (
+            proc_stat.read_text(encoding="utf-8").rpartition(")")[2].split()
+        )
+        if fields and fields[0] == "Z":
+            return False
+    try:
+        os.kill(int(pid), 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def _wait_interruption_process_gone(pid: int, timeout: float) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if not _interruption_process_alive(pid):
+            return True
+        time.sleep(0.2)
+    return not _interruption_process_alive(pid)
+
+
+def _interruption_group_members(process_group_id: int) -> dict[int, str]:
+    """Members (PID to /proc state) of one exact test-owned group.
+
+    Verification only — never a kill-target discovery mechanism: the
+    scan matches ``pgrp`` against the one group this scenario created
+    by exact ID, the same membership evidence the disposable probe
+    captured before implementation (the writer's group holds exactly
+    the writer and the Prefect service, nothing else).
+    """
+
+    members: dict[int, str] = {}
+    for stat_path in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            fields = (
+                stat_path.read_text(encoding="utf-8")
+                .rpartition(")")[2]
+                .split()
+            )
+        except OSError:
+            continue  # a process exiting mid-scan
+        if len(fields) > 2 and int(fields[2]) == process_group_id:
+            members[int(stat_path.parent.name)] = fields[0]
+    return members
+
+
+def _wait_interruption_group_reaped(
+    process_group_id: int, timeout: float
+) -> bool:
+    """Bounded wait until the owned group holds no live member."""
+
+    def _reaped() -> bool:
+        members = _interruption_group_members(process_group_id)
+        return not members or set(members.values()) == {"Z"}
+
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if _reaped():
+            return True
+        time.sleep(0.2)
+    return _reaped()
+
+
+def _wait_for_interruption_json(
+    path: Path, timeout: float, process: subprocess.Popen | None = None
+) -> dict | None:
+    """Bounded wait for one fixed synchronization file to parse as JSON.
+
+    Returns ``None`` on timeout or when the passed child process exited
+    first (the caller distinguishes the two by the process state).
+    """
+
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if path.exists():
+            try:
+                return json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                pass
+        if process is not None and process.poll() is not None:
+            return None
+        time.sleep(0.25)
+    return None
+
+
+def _interruption_log_tail(path: Path, limit: int = 2000) -> str:
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")[-limit:]
+    except OSError:
+        return "<unreadable>"
+
+
+def _read_only_interruption_store_state(state_root: Path) -> dict:
+    """Logical read of the interruption store, read-only in intent.
+
+    The abrupt interruption can leave the sqlite WAL unrecovered, which
+    a ``mode=ro`` connection cannot repair, so the read falls back to a
+    read-write connection under ``PRAGMA query_only=ON`` (the physical
+    WAL recovery that may cause is never a logical store change, and
+    the scenario's equality assertion compares logical fields only,
+    never the recorded mode).
+    """
+
+    database_path = state_root / "prefect.db"
+    if not database_path.exists():
+        return {"present": False}
+    state: dict = {"present": True}
+
+    def _query_only() -> sqlite3.Connection:
+        connection = sqlite3.connect(str(database_path))
+        connection.execute("PRAGMA query_only=ON")
+        return connection
+
+    def _read_only() -> sqlite3.Connection:
+        return sqlite3.connect(database_path.as_uri() + "?mode=ro", uri=True)
+
+    for label, connect in (("ro", _read_only), ("query_only", _query_only)):
+        connection = None
+        try:
+            connection = connect()
+            state["mode"] = label
+            state["counts"] = {
+                table: connection.execute(
+                    f"SELECT COUNT(*) FROM {table}"
+                ).fetchone()[0]
+                for table in ("flow", "flow_run", "task_run")
+            }
+            state["flow_run_states"] = [
+                list(row)
+                for row in connection.execute(
+                    "SELECT state_type, state_name, run_count FROM flow_run"
+                )
+            ]
+            state["task_run_states"] = [
+                list(row)
+                for row in connection.execute(
+                    "SELECT state_type, state_name, run_count FROM task_run"
+                )
+            ]
+            break
+        except sqlite3.Error as error:
+            state[f"{label}_error"] = f"{type(error).__name__}: {error}"
+        finally:
+            if connection is not None:
+                connection.close()
+    return state
+
+
+def _logical_interruption_store_state(state: dict) -> dict:
+    return {
+        key: state[key]
+        for key in ("present", "counts", "flow_run_states", "task_run_states")
+        if key in state
+    }
+
+
+@requires_prefect_poc
+def test_abruptly_interrupted_writer_is_reaped_and_unreported_by_terminal_reader(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    if sys.platform.startswith("win") or not Path("/proc").is_dir():
+        # The frozen ADR's ownership gate, as the probe measured it: the
+        # scenario runs only where exact reaping was proven — POSIX
+        # sessions/groups with ``/proc``. On Windows the venv
+        # ``python.exe`` trampoline splits the interpreter PID from the
+        # Popen PID, so a service PID reported by the child cannot be
+        # re-verified as this test's own before it is stopped; skip
+        # BEFORE any side effect rather than kill by an unverified
+        # identity.
+        pytest.skip("interruption ownership is proven only on POSIX")
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    semantic_before = (_digest(occurrence), _digest(projection))
+
+    state_root = tmp_path / "interruption-state-root"
+    state_root.mkdir()
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    sync_dir = state_root / "sync"
+    sync_dir.mkdir()
+    marker_path = sync_dir / _INTERRUPTION_MARKER_FILE_NAME
+
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith("PREFECT_")
+    }
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    writer_start = tmp_path / "writer-start"
+    writer_start.mkdir()
+    writer_stdout_path = state_root / "writer-stdout.log"
+    writer_stderr_path = state_root / "writer-stderr.log"
+    writer_stdout = open(
+        writer_stdout_path, "w", encoding="utf-8", errors="replace"
+    )
+    writer_stderr = open(
+        writer_stderr_path, "w", encoding="utf-8", errors="replace"
+    )
+    reader_stdout_path = state_root / "reader-stdout.log"
+    reader_stderr_path = state_root / "reader-stderr.log"
+    writer: subprocess.Popen | None = None
+    reader: subprocess.Popen | None = None
+    reader_stdout = None
+    reader_stderr = None
+    real_writer_pid: int | None = None
+    server_pid: int | None = None
+    try:
+        writer = subprocess.Popen(
+            [
+                sys.executable,
+                "-c",
+                _INTERRUPTION_WRITER_SOURCE,
+                str(state_root),
+                str(isolated_cwd),
+                str(PROJECT_ROOT),
+                str(sync_dir),
+                FIXTURE_SECRET,
+            ],
+            cwd=str(writer_start),
+            env=environment,
+            stdout=writer_stdout,
+            stderr=writer_stderr,
+            start_new_session=True,
+        )
+        entry = _wait_for_interruption_json(
+            marker_path, _INTERRUPTION_WRITER_READY_TIMEOUT, writer
+        )
+        if entry is None:
+            raise AssertionError(
+                "writer never recorded its one port entry; exited="
+                f"{writer.poll()}; error-file="
+                f"{(sync_dir / 'writer-error.txt').exists()}; stderr="
+                f"{_interruption_log_tail(writer_stderr_path)}"
+            )
+
+        # Exactly one recorded entry, from the exact interpreter
+        # identity the test parent holds, against the retained
+        # ephemeral service of this one run.
+        assert entry["entries"] == 1, entry
+        real_writer_pid = int(entry["writer_pid"])
+        assert real_writer_pid == writer.pid, (real_writer_pid, writer.pid)
+        server_pid = entry["server_pid"]
+        assert isinstance(server_pid, int), entry
+        assert entry["server_running"] is True, entry
+        address = urlsplit(str(entry["server_address"]))
+        assert address.hostname == "127.0.0.1", entry["server_address"]
+        assert address.port is not None and address.port > 0
+        for host in entry["socket_destinations"]:
+            assert (
+                host in _LOOPBACK_CHILD_HOSTS or str(host).startswith("127.")
+            ), host
+        extra_writer_opens = {
+            path
+            for path in entry["repo_opens"]
+            if not _allowed_child_repo_open(path)
+        }
+        assert extra_writer_opens == set(), extra_writer_opens
+
+        # Ownership, verified before any interruption: the writer is a
+        # session/group leader by construction (``start_new_session``),
+        # the retained service identity came from Prefect's own Popen
+        # inside the test-owned writer, and ``/proc`` proves the
+        # service is the writer's child, that both share exactly the
+        # writer's group, and that the group holds NO other member.
+        server_stat_fields = (
+            Path(f"/proc/{server_pid}/stat")
+            .read_text(encoding="utf-8")
+            .rpartition(")")[2]
+            .split()
+        )
+        assert int(server_stat_fields[1]) == real_writer_pid, (
+            server_stat_fields[:4]
+        )
+        assert int(server_stat_fields[2]) == writer.pid, (
+            server_stat_fields[:4]
+        )
+        group_members = _interruption_group_members(writer.pid)
+        assert set(group_members) == {writer.pid, server_pid}, group_members
+        assert _interruption_process_alive(real_writer_pid)
+        assert _interruption_process_alive(server_pid)
+
+        # One abrupt interruption of exactly the test-owned process
+        # group — the service is a member, so one signal reaps both —
+        # then bounded verification of both verified members and the
+        # whole group. No bare service PID is ever signaled: if the
+        # group signal failed to reap a member, the group verification
+        # fails closed and the finalizer below re-signals only this
+        # same retained owned group (or preserves the root).
+        os.killpg(writer.pid, signal.SIGKILL)
+        writer.wait(timeout=_INTERRUPTION_STOP_TIMEOUT)
+        if writer.poll() is None:  # pragma: no cover - defensive
+            writer.kill()
+            writer.wait(timeout=_INTERRUPTION_STOP_TIMEOUT)
+        assert _wait_interruption_process_gone(
+            real_writer_pid, _INTERRUPTION_STOP_TIMEOUT
+        ), real_writer_pid
+        assert _wait_interruption_process_gone(
+            server_pid, _INTERRUPTION_STOP_TIMEOUT
+        ), server_pid
+        assert _wait_interruption_group_reaped(
+            writer.pid, _INTERRUPTION_STOP_TIMEOUT
+        ), writer.pid
+        assert not (sync_dir / "writer-error.txt").exists()
+        marker_text_after_interrupt = marker_path.read_text(encoding="utf-8")
+        assert json.loads(marker_text_after_interrupt)["entries"] == 1
+
+        # The raw store, read strictly after every owned process and
+        # group is verified gone, holds exactly what Prefect 3.8.8 had
+        # persisted at the moment of the abrupt interruption: the one
+        # flow run in a state OUTSIDE the frozen terminal set, and at
+        # most ONE task-run row, likewise strictly nonterminal — the
+        # pinned engine creates the sync task run locally
+        # (``_create_task_run_locally`` in ``prefect.task_engine``) and
+        # persists its state lazily, so the exact task-run row count at
+        # the block point is a measured platform timing fact (zero on
+        # the Windows probe run, one on the Linux exact-pin run), never
+        # a terminal one: nothing terminal can exist for a task whose
+        # port call never returned.
+        store_after_interruption = _read_only_interruption_store_state(
+            state_root
+        )
+        assert store_after_interruption["present"] is True
+        counts = store_after_interruption["counts"]
+        assert counts["flow"] == 1, counts
+        assert counts["flow_run"] == 1, counts
+        assert counts["task_run"] in (0, 1), counts
+        raw_flow_states = {
+            row[0] for row in store_after_interruption["flow_run_states"]
+        }
+        raw_task_states = {
+            row[0] for row in store_after_interruption["task_run_states"]
+        }
+        assert raw_flow_states, store_after_interruption
+        assert raw_flow_states.isdisjoint(
+            POC.adapter.POC_TERMINAL_STATE_TYPES
+        ), raw_flow_states
+        assert len(store_after_interruption["task_run_states"]) == (
+            counts["task_run"]
+        ), store_after_interruption
+        assert raw_task_states.isdisjoint(
+            POC.adapter.POC_TERMINAL_STATE_TYPES
+        ), raw_task_states
+
+        # Fresh reader interpreter on the same isolated root: the
+        # UNMODIFIED 05B two-process reader program (role ``reader``
+        # with its established arguments), launched by this test in its
+        # OWN session/process group so its ephemeral service is a
+        # member and a bounded group stop can never orphan it. It
+        # invokes only the parameter-free terminal-only reader (twice,
+        # proving an identical read), drains and reaps its own service,
+        # and exits naturally with its reviewed payload.
+        reader_start = tmp_path / "reader-start"
+        reader_start.mkdir()
+        reader_stdout = open(
+            reader_stdout_path, "w", encoding="utf-8", errors="replace"
+        )
+        reader_stderr = open(
+            reader_stderr_path, "w", encoding="utf-8", errors="replace"
+        )
+        reader = subprocess.Popen(
+            [
+                sys.executable,
+                "-c",
+                _TWO_PROCESS_CHILD_SOURCE,
+                "reader",
+                str(state_root),
+                str(isolated_cwd),
+                str(PROJECT_ROOT),
+                FIXTURE_SECRET,
+                FIXED_READ_FAILURE_TEXT,
+            ],
+            cwd=str(reader_start),
+            env=environment,
+            stdout=reader_stdout,
+            stderr=reader_stderr,
+            start_new_session=True,
+        )
+        try:
+            reader.wait(timeout=_INTERRUPTION_READER_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            # A timeout is a failed characterization, never a pass:
+            # stop the reader's whole owned group (the service is a
+            # member of exactly that group) and fail only after it is
+            # verified gone.
+            os.killpg(reader.pid, signal.SIGKILL)
+            reader.wait(timeout=_INTERRUPTION_STOP_TIMEOUT)
+            assert _wait_interruption_group_reaped(
+                reader.pid, _INTERRUPTION_STOP_TIMEOUT
+            ), reader.pid
+            raise AssertionError(
+                "reader exceeded its bounded timeout; its owned group "
+                "was stopped and verified gone"
+            ) from None
+        assert reader.returncode == 0, (
+            _interruption_log_tail(reader_stdout_path)
+            + _interruption_log_tail(reader_stderr_path)
+        )
+        reader_stdout_text = reader_stdout_path.read_text(
+            encoding="utf-8", errors="replace"
+        )
+        reader_stderr_text = reader_stderr_path.read_text(
+            encoding="utf-8", errors="replace"
+        )
+        payload = None
+        for line in reader_stdout_text.splitlines():
+            if line.startswith(_CHILD_RESULT_MARK):
+                payload = json.loads(line[len(_CHILD_RESULT_MARK) :])
+        assert payload is not None, reader_stdout_text
+        assert payload["server_reaped"] is True, payload
+        assert payload["second_read_identical"] is True, payload
+        assert _wait_interruption_group_reaped(
+            reader.pid, _INTERRUPTION_STOP_TIMEOUT
+        ), reader.pid
+
+        # The characterization: the terminal-only reader returns NO
+        # record for the interrupted run — an empty terminal result is
+        # an observation, never success — so no nonterminal run is
+        # misreported as terminal or as success by this reader.
+        assert payload["reader_history"] == {
+            "flow_run_records": [],
+            "task_run_records": [],
+        }, payload["reader_history"]
+
+        # No replay across the interruption or the reader: the marker
+        # still records exactly one entry, byte-identical throughout.
+        assert (
+            marker_path.read_text(encoding="utf-8")
+            == marker_text_after_interrupt
+        )
+        assert json.loads(marker_text_after_interrupt)["entries"] == 1
+
+        # Reader isolation boundaries: no configured API target, the
+        # settings-resolved store inside the explicit root, loopback-only
+        # sockets, repository opens limited to the adapter trio, the
+        # isolated cwd held, and the secret on no child-visible surface.
+        assert payload["api_url"] == "None", payload
+        database_url = payload["database_url"]
+        assert database_url.startswith("sqlite+aiosqlite:///"), database_url
+        assert str(state_root) in database_url, database_url
+        for host in payload["socket_destinations"]:
+            assert (
+                host in _LOOPBACK_CHILD_HOSTS or str(host).startswith("127.")
+            ), host
+        extra_reader_opens = {
+            path
+            for path in payload["repo_opens"]
+            if not _allowed_child_repo_open(path)
+        }
+        assert extra_reader_opens == set(), extra_reader_opens
+        assert payload["cwd_isolated"] is True, payload
+        reader_address = urlsplit(str(payload["server_address"]))
+        assert reader_address.hostname == "127.0.0.1", payload
+        assert reader_address.port is not None and reader_address.port > 0
+
+        # The reader mutated nothing in the store Prefect kept.
+        store_after_reader = _read_only_interruption_store_state(state_root)
+        assert _logical_interruption_store_state(store_after_reader) == (
+            _logical_interruption_store_state(store_after_interruption)
+        )
+
+        # No semantic outcome was emitted or changed: the ENTIRE fixture
+        # occurrence — evidence refs, semantic fingerprints, registration
+        # facts, the checkpoint prefix — and the pure continuation
+        # projection are digest-equal around the whole two-process
+        # scenario, the DomainJob/checkpoint snapshot is byte/value-equal,
+        # and no semantic marker (a green claim, the fixture secret, or
+        # any fixture fingerprint constant) appears on any scenario
+        # surface the children, the marker, or the store produced.
+        assert semantic_before == (
+            _digest(occurrence),
+            _digest(project_daily_review_sidecar_continuation(occurrence)),
+        )
+        scenario_surfaces = (
+            reader_stdout_text
+            + reader_stderr_text
+            + json.dumps(payload)
+            + marker_text_after_interrupt
+            + json.dumps(store_after_reader, default=str)
+            + _interruption_log_tail(writer_stdout_path)
+            + _interruption_log_tail(writer_stderr_path)
+        )
+        for banned in ("GREEN", FIXTURE_SECRET, SHA_A, SHA_B, SHA_C):
+            assert banned not in scenario_surfaces, banned
+        after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+        assert after == before
+    finally:
+        # Frozen bounded cleanup. The accepted ownership boundary is
+        # the retained test-owned process GROUP (the writer's and the
+        # reader's — each created by this test and verified
+        # pre-interruption to hold only this fixture's members). A
+        # group whose owner process is still alive is signaled once
+        # through its group ID; a group that then fails the reaped
+        # verification is re-signaled exactly once more and waited on.
+        # NO bare ephemeral service PID is ever signaled: a PID merely
+        # reported by a child carries no retained OS handle here, so it
+        # could have exited, been reused, or escaped, and killing it
+        # could hit an unrelated process. After the group cleanup every
+        # KNOWN retained PID gets a liveness-only verification — a
+        # survivor (a service that escaped its group, or an
+        # exited-and-reused PID, indistinguishable and equally
+        # uncertain) is never signaled and never treated as clean. Any
+        # unreaped group or surviving PID fails closed: the log handles
+        # are closed but the temporary root is PRESERVED for diagnosis
+        # — never removed — and the failure is never converted into a
+        # pass.
+        for owned_process in (writer, reader):
+            if owned_process is not None and owned_process.poll() is None:
+                try:
+                    os.killpg(owned_process.pid, signal.SIGKILL)
+                except OSError:
+                    pass
+                try:
+                    owned_process.wait(timeout=_INTERRUPTION_STOP_TIMEOUT)
+                except subprocess.TimeoutExpired:  # pragma: no cover
+                    pass
+        unreaped_groups: list[int] = []
+        for owned_process in (writer, reader):
+            if owned_process is None:
+                continue
+            if _wait_interruption_group_reaped(
+                owned_process.pid, _INTERRUPTION_STOP_TIMEOUT
+            ):
+                continue
+            try:
+                os.killpg(owned_process.pid, signal.SIGKILL)
+            except OSError:
+                pass
+            if not _wait_interruption_group_reaped(
+                owned_process.pid, _INTERRUPTION_STOP_TIMEOUT
+            ):
+                unreaped_groups.append(owned_process.pid)
+        # Liveness-only verification of every known retained PID — in
+        # particular a service that escaped its verified group before
+        # the interruption (the pre-interruption pgrp assertion in the
+        # body fails exactly then, landing here with the PID known and
+        # possibly alive): never a signal, and any survivor blocks the
+        # root removal below alongside an unreaped group.
+        surviving_retained_pids = [
+            retained_pid
+            for retained_pid in (real_writer_pid, server_pid)
+            if retained_pid is not None
+            and _interruption_process_alive(retained_pid)
+        ]
+        for handle in (
+            writer_stdout,
+            writer_stderr,
+            reader_stdout,
+            reader_stderr,
+        ):
+            if handle is not None:
+                handle.close()
+        if unreaped_groups or surviving_retained_pids:
+            raise AssertionError(
+                "test-owned process cleanup could not be verified; "
+                "preserving the temporary root for diagnosis: "
+                f"{state_root} (unreaped groups: {unreaped_groups}; "
+                f"surviving retained PIDs: {surviving_retained_pids})"
+            )
+        _remove_two_process_state_root(state_root)
+
+
+def test_interruption_writer_child_loads_adapter_without_trader_package() -> None:
+    # Static, runs everywhere: the 05D writer child never imports the
+    # trader package (whose initializer parses the repo-root .env.local
+    # at import time) and loads the adapter from its exact source
+    # file, the same credential-read boundary as the 05B children —
+    # the scenario's fresh reader IS the 05B child program, already
+    # pinned by its own static test; the runtime repository-open
+    # allowlist proves the same boundary on both live children.
+    tree = ast.parse(_INTERRUPTION_WRITER_SOURCE, filename="<05d-writer>")
+    imported: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            imported.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            imported.append(node.module or "")
+    for name in imported:
+        assert not (name == "trader" or name.startswith("trader.")), name
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "spec_from_file_location"
+        for node in ast.walk(tree)
+    ), "the children must load the adapter by exact source file"
