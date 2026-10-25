@@ -186,15 +186,21 @@ class TestDailyStatsAdvanceDoesNotDriftPins:
         # auto-backup commits the whole memory tree — the repo-side stats
         # file changes but lessons-learned.md must be byte-identical in its
         # pinned sections. Simulate also a NON-pinned daily edit inside
-        # lessons-learned.md (#15 shadow 状态核对 is updated daily, unpinned):
-        lessons_sim = lessons_text.replace(
-            "### 15. 🧬 shadow 实验状态核对",
-            "### 15. 🧬 shadow 实验状态核对",
-            1,
-        ).replace(
-            "10/15 批 3 错全部落在 hypothesis 目标带（0.44-0.49），方向一致继续积累",
-            "10/16 批模拟推进：paired 56 对，方向一致继续积累",
-            1,
+        # lessons-learned.md (#15 shadow 状态核对 is updated daily, unpinned).
+        # NOTE: do NOT hardcode a #15 body sentence — the daily run rewrites
+        # that section, so a literal anchor drifts stale (as seen 2026-10-24).
+        # Instead, dynamically rewrite the first bullet line under the #15
+        # heading so the edit always applies regardless of current wording.
+        first_bullet = re.search(
+            r"(### 15\.[^\n]*shadow[^\n]*\n)((?:[^\n]*\n)*?[ \t]*- )",
+            lessons_text,
+        )
+        assert first_bullet, "#15 section must exist with at least one bullet"
+        sim_bullet = "- 10/16 批模拟推进：paired 56 对，方向一致继续积累"
+        start = first_bullet.end(2)
+        line_end = lessons_text.index("\n", start)
+        lessons_sim = (
+            lessons_text[:start] + sim_bullet + lessons_text[line_end:]
         )
         assert lessons_sim != lessons_text, "unpinned #15 edit must apply"
         (tmp_path / "lessons-learned.md").write_text(
