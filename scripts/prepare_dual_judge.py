@@ -49,6 +49,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
@@ -60,6 +62,8 @@ if str(PROJECT_ROOT) not in sys.path:
 from scripts.discover_judge_cases import (  # noqa: E402
     STATUS_PENDING,
     STATUS_UNJUDGEABLE,
+    _compute_case_hash,
+    _variant_base,
     discover_pending_judge_cases,
 )
 from trader.dual_judge import (  # noqa: E402
@@ -67,6 +71,7 @@ from trader.dual_judge import (  # noqa: E402
     prepare_blind_packet,
     validate_blind_packet_md,
 )
+from trader.judge_materialization import STATUS_READY, classify_case  # noqa: E402
 
 # Dedicated isolated judge agent ids (sidecar prompt Step 5b contract).
 # NOTE (P3-2, #265 review): the ``polymarket-{judge_id}`` naming here is the
@@ -113,6 +118,211 @@ Respond with the output JSON only. Your response must end with the `packet_diges
 """
 
 
+# Issue #478 (case-identity stability): durable semantic-identity registry.
+# A case's identity is its SEMANTIC key (variant base | market | cutoff),
+# NOT its research_runs row id: the row id carries a ``-t24-<fingerprint>``
+# suffix derived from the run's INPUT fingerprint (trader.daily
+# ``_t24_input_fingerprint``), which drifts whenever the run's research
+# artifacts are re-edited.  A drifting suffix minted a NEW case_id each
+# night for the SAME (batch, subject, market, cutoff) case, orphaning the
+# previous night's legally-collected judge transcripts and driving the
+# #260 audit into an infinite MISMATCH + respawn loop.  The registry pins
+# the FIRST-SEEN case_id + frozen materialized case per semantic key so
+# repeated prepare passes are byte-stable; re-research siblings of an
+# already-judged case are suppressed instead of re-spawned.
+REGISTRY_NAME = "case-identity-registry.json"
+
+# Judge transcript filename contract: ``{case_id}_{judge_id}_v{tv}.json``
+# plus the legacy agent-id variant (see audit_spawn_vs_transcripts.py).
+_TRANSCRIPT_NAME_RE = re.compile(
+    r"^(?P<case>.+)_(?P<judge>judge-a|judge-b|polymarket-judge-a|"
+    r"polymarket-judge-b)_v\d+\.json$"
+)
+
+
+def _canonical_frozen(entry: dict[str, Any]) -> dict[str, Any]:
+    """Deep key-sorted copy of a materialized case (registry canonical form).
+
+    The blind-packet digest is computed over ``json.dumps(blind)`` WITHOUT
+    sort_keys, so dict ORDER changes the digest. Freezing through a
+    canonical key-sorted round-trip makes the registry's stored payload and
+    its in-memory first-pass form serialize identically — the pinned digest
+    is byte-stable across the registry write/read round-trip (Issue #478).
+    """
+    return json.loads(json.dumps(entry, ensure_ascii=False, sort_keys=True))
+
+
+def semantic_case_key(case_id: str, market_id: str, cutoff_at: str) -> str:
+    """Stable identity for a judge case, immune to ``-t24-<hex>`` drift.
+
+    Identity = batch+subject (the variant base of the case id) + market +
+    cutoff (Issue #478 reconciliation contract: same batch + subject +
+    market + cutoff ⟹ same case).
+    """
+    return f"{_variant_base(case_id)}|{market_id}|{cutoff_at}"
+
+
+def load_identity_registry(path: Path) -> dict[str, dict[str, Any]]:
+    """Load the case-identity registry, failing CLOSED on corruption.
+
+    An unparsable registry never silently restarts identity minting (that
+    is exactly the #478 drift loop); it raises and prepare exits nonzero.
+    """
+    if not path.is_file():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(
+            f"case-identity registry corrupt: {path}: {exc} "
+            "(fail-closed, Issue #478)"
+        ) from exc
+    if not isinstance(raw, dict):
+        raise ValueError(
+            f"case-identity registry root is not a JSON object: {path}"
+        )
+    return raw
+
+
+def write_identity_registry(path: Path, registry: dict[str, dict[str, Any]]) -> None:
+    """Atomically persist the registry (sorted keys → byte-deterministic)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(
+        json.dumps(registry, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    tmp.replace(path)
+
+
+def judged_transcript_families(judges_dir: Path) -> dict[str, set[str]]:
+    """Map case_id → set of judge ids with a transcript on disk."""
+    families: dict[str, set[str]] = {}
+    if not judges_dir.is_dir():
+        return families
+    for p in sorted(judges_dir.iterdir()):
+        if not p.is_file():
+            continue
+        m = _TRANSCRIPT_NAME_RE.match(p.name)
+        if m:
+            families.setdefault(m.group("case"), set()).add(m.group("judge"))
+    return families
+
+
+def _is_fully_judged(judges: set[str]) -> bool:
+    """Both seats (judge-a AND judge-b, any naming variant) covered."""
+    return bool({"judge-a", "polymarket-judge-a"} & judges) and bool(
+        {"judge-b", "polymarket-judge-b"} & judges
+    )
+
+
+def _materialize_research_row(
+    db_path: Path, case_id: str, template_version: str
+) -> dict[str, Any] | None:
+    """Re-materialize ONE research_runs row into the canonical case shape.
+
+    Mirrors discover_pending_judge_cases' row → canonical-entry logic
+    verbatim (classify_case + top-level merge) so a pinned sibling's frozen
+    case is byte-identical to what discovery would have produced.
+    Returns None when the row is missing or not READY (fail-closed: an
+    unknown sibling never pins).
+    """
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    try:
+        row = conn.execute(
+            "SELECT id, market_id, phase, created_at, assessment_json "
+            "FROM research_runs WHERE id = ?",
+            (case_id,),
+        ).fetchone()
+    finally:
+        conn.close()
+    if row is None:
+        return None
+    try:
+        assessment = json.loads(str(row["assessment_json"]))
+    except json.JSONDecodeError:
+        return None
+    classification = classify_case({
+        "case_id": case_id,
+        "market_id": str(row["market_id"]),
+        "phase": str(row["phase"]),
+        "cutoff_at": assessment.get("cutoff_at") or assessment.get("researched_at"),
+        "research": assessment,
+    })
+    if classification["status"] != STATUS_READY:
+        return None
+    cutoff_at = classification["cutoff_at"]
+    entry = dict(classification["case"])
+    entry.update({
+        "case_id": case_id,
+        "market_id": str(row["market_id"]),
+        "phase": str(row["phase"]),
+        "created_at": str(row["created_at"]),
+        "cutoff_at": cutoff_at,
+        "case_hash": _compute_case_hash(
+            case_id, str(row["market_id"]), str(row["phase"]), cutoff_at,
+            str(row["assessment_json"]),
+        ),
+        "template_version": template_version,
+        "status": STATUS_PENDING,
+    })
+    return entry
+
+
+def _judged_sibling_for(
+    db_path: Path,
+    entry: dict[str, Any],
+    families: dict[str, set[str]],
+    template_version: str,
+) -> dict[str, Any] | None:
+    """#478 reconciliation match: a fully-judged sibling of the same case.
+
+    A sibling counts ONLY when it shares the variant base (batch+subject)
+    AND its re-materialized row matches market_id + cutoff_at exactly
+    (semantic-equality contract). Anything less is NOT the same case —
+    fail-closed, no fuzzy match.
+    """
+    base = _variant_base(str(entry["case_id"]))
+    for sibling_id, judges in sorted(families.items()):
+        if sibling_id == entry["case_id"] or _variant_base(sibling_id) != base:
+            continue
+        if not _is_fully_judged(judges):
+            continue
+        materialized = _materialize_research_row(
+            db_path, sibling_id, template_version
+        )
+        if materialized is None:
+            continue
+        if (
+            materialized["market_id"] == entry["market_id"]
+            and materialized["cutoff_at"] == entry["cutoff_at"]
+        ):
+            return materialized
+    return None
+
+
+def _append_reconcile_events(
+    journal_path: Path | None,
+    records: list[dict[str, Any]],
+) -> None:
+    """Idempotently journal reconciliation decisions (#478 operator trail)."""
+    if journal_path is None or not records:
+        return
+    from scripts.respawn_missing_judges import (  # noqa: E402 (lazy: no cycle)
+        _has_event,
+        append_event,
+        load_journal,
+    )
+
+    events = load_journal(journal_path)
+    for rec in records:
+        if _has_event(events, rec["key"], rec["event"]):
+            continue
+        append_event(journal_path, rec)
+        events.append(rec)
+
+
 def build_spawn_task_text(
     *,
     judge_id: str,
@@ -149,6 +359,9 @@ def build_judge_task_plan(
     judge_ids: tuple[str, ...] = DEFAULT_JUDGE_IDS,
     agent_ids: dict[str, str] | None = None,
     max_batch: int | None = None,
+    registry_path: Path | None = None,
+    reconcile: bool = False,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     """Build the deterministic judge task plan (pure discovery+materialization).
 
@@ -160,6 +373,12 @@ def build_judge_task_plan(
     if agent_ids is None:
         agent_ids = dict(DEFAULT_AGENT_IDS)
     judges_dir = bench_root / "judges"
+
+    # Issue #478: semantic-identity pinning. Load (fail-closed) the durable
+    # registry and pre-scan transcript families once for reconciliation.
+    registry_file = registry_path or (bench_root / REGISTRY_NAME)
+    registry = load_identity_registry(registry_file)
+    transcript_families = judged_transcript_families(judges_dir)
 
     discovered = discover_pending_judge_cases(
         db_path,
@@ -177,6 +396,12 @@ def build_judge_task_plan(
     # finalize — never via the orchestrator-facing plan.
     private_cases: dict[str, dict[str, Any]] = {}
     unjudgeable: list[dict[str, Any]] = []
+    # Issue #478 bookkeeping: identity decisions surfaced in the plan and
+    # the reconcile report / journal trail.
+    identity_pinned: list[dict[str, str]] = []
+    identity_suppressed: list[dict[str, str]] = []
+    reconcile_records: list[dict[str, Any]] = []
+    seen_case_ids: set[str] = set()
     for entry in discovered:
         if entry.get("status") == STATUS_UNJUDGEABLE:
             unjudgeable.append({
@@ -187,7 +412,130 @@ def build_judge_task_plan(
         if entry.get("status") != STATUS_PENDING:
             continue
 
-        case_id = entry["case_id"]
+        # ------------------------------------------------------------
+        # Issue #478: pin case identity to the semantic registry BEFORE any
+        # packet materialization, so case_id + packet digest are stable
+        # across nights even when research_runs mints a fresh
+        # ``-t24-<fingerprint>`` sibling row for the same case.
+        # ------------------------------------------------------------
+        semantic_key = semantic_case_key(
+            str(entry["case_id"]),
+            str(entry.get("market_id", "")),
+            str(entry.get("cutoff_at", "")),
+        )
+        reg = registry.get(semantic_key)
+        if reg is None:
+            # First sight of this semantic key. Before minting a new
+            # identity, check for an already-judged sibling (reconciliation:
+            # same variant base + market + cutoff with both transcripts on
+            # disk). A judged sibling closes the case family — register it
+            # as the pinned (judged) identity and suppress re-spawning.
+            own_judges = transcript_families.get(str(entry["case_id"]), set())
+            judged_mat = (
+                dict(entry)
+                if _is_fully_judged(own_judges)
+                else _judged_sibling_for(
+                    db_path, entry, transcript_families,
+                    entry.get("template_version") or "1",
+                )
+            )
+            if judged_mat is not None:
+                registry[semantic_key] = {
+                    "case_id": str(judged_mat["case_id"]),
+                    "case_hash": judged_mat.get("case_hash"),
+                    "market_id": str(judged_mat["market_id"]),
+                    "cutoff_at": str(judged_mat["cutoff_at"]),
+                    "judged": True,
+                    "case": _canonical_frozen(judged_mat),
+                }
+                reg = registry[semantic_key]
+            else:
+                # Genuinely new case: mint + freeze the identity.
+                registry[semantic_key] = {
+                    "case_id": str(entry["case_id"]),
+                    "case_hash": entry.get("case_hash"),
+                    "market_id": str(entry.get("market_id", "")),
+                    "cutoff_at": str(entry.get("cutoff_at", "")),
+                    "judged": False,
+                    "case": _canonical_frozen(entry),
+                }
+                reg = registry[semantic_key]
+
+        if reg.get("judged"):
+            # Already judged under the pinned identity — a drifting sibling
+            # row must NEVER re-enter the spawn plan (#478 loop breaker).
+            identity_suppressed.append({
+                "semantic_key": semantic_key,
+                "case_id": str(reg.get("case_id")),
+                "superseded_case_id": str(entry["case_id"]),
+            })
+            reconcile_records.append({
+                "key": semantic_key,
+                "event": "reconciled-suppressed",
+                "semantic_key": semantic_key,
+                "case_id": str(reg.get("case_id")),
+                "superseded_case_id": str(entry["case_id"]),
+            })
+            continue
+
+        pinned_id = str(reg.get("case_id"))
+        if pinned_id in seen_case_ids:
+            # Duplicate sibling of an already-pinned pending case in this
+            # same pass — one spawn entry per semantic case, not per row.
+            identity_suppressed.append({
+                "semantic_key": semantic_key,
+                "case_id": pinned_id,
+                "superseded_case_id": str(entry["case_id"]),
+            })
+            continue
+        seen_case_ids.add(pinned_id)
+
+        frozen_case = reg.get("case")
+        if not isinstance(frozen_case, dict):
+            raise ValueError(
+                f"case-identity registry entry for {semantic_key!r} lacks a "
+                "frozen case payload (fail-closed, Issue #478)"
+            )
+        if (
+            str(reg.get("market_id")) != str(entry.get("market_id", ""))
+            or str(reg.get("cutoff_at")) != str(entry.get("cutoff_at", ""))
+        ):
+            # Semantic components disagree with the registry — this must be
+            # impossible (they are part of the key); fail loud, never pin.
+            raise ValueError(
+                f"case-identity registry key mismatch for {semantic_key!r}: "
+                f"registry ({reg.get('market_id')!r}, {reg.get('cutoff_at')!r}) "
+                f"vs silver row ({entry['market_id']!r}, {entry['cutoff_at']!r}) "
+                "(fail-closed, Issue #478)"
+            )
+        if str(entry.get("case_hash")) != str(reg.get("case_hash")):
+            # Frozen content diverges from tonight's silver re-research:
+            # keep the frozen identity (stability wins, #478) but surface
+            # the divergence explicitly — never silently overwrite.
+            print(
+                f"WARN FROZEN-DIVERGENCE: {semantic_key} silver row "
+                f"{entry['case_id']} hash {entry.get('case_hash')} != frozen "
+                f"{pinned_id} hash {reg.get('case_hash')}; keeping frozen "
+                "packet (Issue #478)"
+            )
+        if str(entry["case_id"]) != pinned_id:
+            identity_pinned.append({
+                "semantic_key": semantic_key,
+                "case_id": pinned_id,
+                "superseded_case_id": str(entry["case_id"]),
+            })
+            reconcile_records.append({
+                "key": semantic_key,
+                "event": "reconciled-pinned",
+                "semantic_key": semantic_key,
+                "case_id": pinned_id,
+                "superseded_case_id": str(entry["case_id"]),
+            })
+        # Swap in the frozen materialized case: packets (and therefore
+        # packet digests) are generated from the pinned content only.
+        entry = dict(frozen_case)
+
+        case_id = pinned_id
         cutoff_at = entry["cutoff_at"]
         case_version = entry["template_version"]
 
@@ -292,7 +640,26 @@ def build_judge_task_plan(
         "cases": ready_cases,
         "unjudgeable": unjudgeable,
         "counts": {"ready": len(ready_cases), "unjudgeable": len(unjudgeable)},
+        # Issue #478: identity decisions (additive; consumers ignore
+        # unknown fields — audit/collect read only cases/spawn/counts).
+        "identity_pinned": identity_pinned,
+        "identity_suppressed": identity_suppressed,
     }
+
+    if not dry_run and registry_file.parent.is_dir():
+        # (bench root missing → let the caller's plan write surface the
+        # error; build itself stays filesystem-clean for read-only benches)
+        write_identity_registry(registry_file, registry)
+    if reconcile:
+        journal_file = bench_root / "respawn-journal.jsonl"
+        if not dry_run:
+            _append_reconcile_events(journal_file, reconcile_records)
+        for rec in reconcile_records:
+            print(
+                f"RECONCILE: {rec['event']} semantic_key={rec['semantic_key']} "
+                f"case_id={rec['case_id']} "
+                f"superseded={rec['superseded_case_id']}"
+            )
     return plan, private_cases
 
 
@@ -324,6 +691,30 @@ def main() -> int:
         help="Allow missing adjudication state (fresh install); corrupt always fails closed",
     )
     parser.add_argument("--max-batch", type=int, default=None)
+    parser.add_argument(
+        "--registry", type=Path, default=None,
+        help=(
+            "case-identity registry (default: <bench-root>/"
+            f"{REGISTRY_NAME}); pins case_id + packet digest per semantic "
+            "case identity (Issue #478)"
+        ),
+    )
+    parser.add_argument(
+        "--reconcile", action="store_true",
+        help=(
+            "Issue #478 reconciliation pass: match drifting "
+            "-t24-<fingerprint> sibling rows to already-judged transcript "
+            "families (same batch+subject+market+cutoff), print a per-case "
+            "report and journal reconciled-* events to respawn-journal.jsonl"
+        ),
+    )
+    parser.add_argument(
+        "--dry-run", action="store_true",
+        help=(
+            "build the plan + registry in memory and report, writing NOTHING "
+            "(plan, private cases, registry, journal all stay untouched)"
+        ),
+    )
     args = parser.parse_args()
 
     from trader.dbpaths import resolve_db_path
@@ -349,25 +740,38 @@ def main() -> int:
             completion_state_path=completion_state,
             bootstrap_state=args.bootstrap_state,
             max_batch=args.max_batch,
+            registry_path=args.registry,
+            reconcile=args.reconcile,
+            dry_run=args.dry_run,
         )
     except AdjudicationStateError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
+    except ValueError as exc:
+        # Issue #478 fail-closed: corrupt registry / semantic-key mismatch.
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
-    plan_path.parent.mkdir(parents=True, exist_ok=True)
-    plan_path.write_text(
-        json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    # Private cases file (review P1): full materialized cases including
-    # hindsight/post-cutoff context — consumed ONLY by finalize_dual_judge,
-    # never referenced by the orchestrator prompt. Restricted permissions.
-    cases_path = plan_path.with_name("judge-cases-private.json")
-    cases_path.write_text(
-        json.dumps(private_cases, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    cases_path.chmod(0o600)
-    print(f"CASES: {cases_path} (private; finalize-only)")
+    if args.dry_run:
+        print(
+            "DRY-RUN: no files written (plan, private cases, registry, "
+            "journal untouched)"
+        )
+    else:
+        plan_path.parent.mkdir(parents=True, exist_ok=True)
+        plan_path.write_text(
+            json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        # Private cases file (review P1): full materialized cases including
+        # hindsight/post-cutoff context — consumed ONLY by finalize_dual_judge,
+        # never referenced by the orchestrator prompt. Restricted permissions.
+        cases_path = plan_path.with_name("judge-cases-private.json")
+        cases_path.write_text(
+            json.dumps(private_cases, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        cases_path.chmod(0o600)
+        print(f"CASES: {cases_path} (private; finalize-only)")
     # Human-readable status for the orchestrator's run summary (stdout only;
     # the plan itself contains no timestamps so it stays byte-deterministic).
     print(
@@ -378,9 +782,22 @@ def main() -> int:
         print("NOOP: no READY judge cases (deterministic; not an error)")
     for u in plan["unjudgeable"]:
         print(f"UNJUDGEABLE: {u['case_id']}: {u['reason']}")
+    for rec in plan.get("identity_suppressed", []):
+        print(
+            f"SUPPRESSED: {rec['case_id']} (semantic duplicate of "
+            f"{rec['superseded_case_id']}, Issue #478)"
+        )
+    # NOTE: the ``SUMMARY: ready= unjudgeable=`` line below is a parsed
+    # contract (orchestrator spawn-count self-check, PR #257) — never
+    # append fields to it; extra identity counters get their own line.
     print(
         f"SUMMARY: ready={plan['counts']['ready']} "
         f"unjudgeable={plan['counts']['unjudgeable']}"
+    )
+    print(
+        f"IDENTITY: pinned={len(plan.get('identity_pinned', []))} "
+        f"suppressed={len(plan.get('identity_suppressed', []))} "
+        "(Issue #478)"
     )
     return 0
 
