@@ -50,8 +50,35 @@ portable bounded-timeout observation therefore uses a fixture that
 enforces its own deterministic deadline; the hermetic tests
 characterize the native bound per platform instead of claiming a
 uniform outcome or that cancellation was observed.
+
+V3-05B adds exactly one additive capability on top of the runs above:
+a narrow, read-only observation of the terminal flow/task history the
+Prefect-owned local runtime store already retains
+(``read_local_terminal_history``). It is documented by the frozen
+boundary ADR
+``docs/architecture/2026-10-25-v3-05b-prefect-runtime-store-history-adr.md``
+and characterized in two OS processes by the same hermetic tests: one
+process creates a completed and a failed run and exits; a fresh second
+process reads both runs' identity, terminal state, and failure text
+from the same isolated store. The reader performs no write of any
+kind, starts no flow or task, and returns only run identity and state
+text. Its scope admits no caller input of any kind: the flow-name
+match is bound to ``POC_FLOW_NAME`` exactly (no selectable target),
+and only runs whose state type is in the explicitly frozen terminal
+set ``POC_TERMINAL_STATE_TYPES`` are returned — a store holding a
+nonterminal run (the RUNNING/SCHEDULED run a crashed process can
+leave behind) yields nothing for it, never a record misnamed
+"terminal". Per the measured pinned-version behavior it deliberately
+exposes
+no run parameters: the local store persists flow-run parameters
+including the serialized injected port object, so a reader that
+surfaced them would surface fixture-held values that must stay
+unrendered. Prefect COMPLETED, FAILED, and readable failure text
+remain operational observations only — never business success,
+semantic health, or a DomainJob/checkpoint transition.
 """
 
+from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
 
 from prefect import flow, task
@@ -64,6 +91,21 @@ POC_TASK_NAME = "observe-continuation-read"
 #: synchronous call path is platform-dependent; see the module
 #: docstring and ADR.
 POC_TASK_TIMEOUT_SECONDS = 0.3
+
+#: Explicit result bound for the read-only history queries. The pinned
+#: Prefect version requires an integer limit on its run-filter
+#: endpoints (an unset one is rejected), so the bound is part of the
+#: measured read boundary, not an arbitrary choice.
+POC_HISTORY_READ_LIMIT = 50
+
+#: The explicitly frozen terminal flow/task state types the reader may
+#: return: exactly the two terminal Prefect state types this POC's
+#: characterization observed being written. A record named "terminal"
+#: must actually be terminal — a crashed process can leave a
+#: RUNNING/SCHEDULED run in the store, and any such run is excluded
+#: here rather than returned. Other Prefect state types stay excluded
+#: until a revision of the frozen ADR characterizes them.
+POC_TERMINAL_STATE_TYPES = frozenset({"COMPLETED", "FAILED"})
 
 
 @runtime_checkable
@@ -104,3 +146,120 @@ def observe_continuation_read(port: ContinuationReadPort) -> object:
     """
 
     return read_continuation_observation(port)
+
+
+@dataclass(frozen=True)
+class TerminalRunRecord:
+    """One read-only observation of a persisted run's terminal facts.
+
+    Identity (stable id, generated run name, parent flow run for task
+    runs) plus state text only. Deliberately carries no parameters, no
+    result payload, and no timing or configuration detail: the local
+    store persists flow-run parameters including the serialized
+    injected port object, so a read surface that carried them would
+    carry values that must stay unrendered. Only runs whose state type
+    is in the frozen ``POC_TERMINAL_STATE_TYPES`` set ever take this
+    shape: a run in any other state — including the RUNNING/SCHEDULED
+    run a crashed process can leave behind, or a run whose state the
+    read did not return — is excluded, never handed back as a record
+    misnamed "terminal".
+    """
+
+    run_id: str
+    name: str
+    state_type: str
+    state_name: str
+    state_message: str
+    flow_run_id: str | None = None
+
+
+@dataclass(frozen=True)
+class LocalTerminalHistory:
+    """The read terminal history of this POC's persisted runs."""
+
+    flow_run_records: tuple[TerminalRunRecord, ...]
+    task_run_records: tuple[TerminalRunRecord, ...]
+
+
+def read_local_terminal_history() -> LocalTerminalHistory:
+    """Read this POC's retained terminal run history (V3-05B), read-only.
+
+    Queries the Prefect-owned local runtime store the isolated run
+    pins, through Prefect's own client API: in the pinned version a
+    client with no configured API target transparently uses Prefect's
+    bounded ephemeral loopback service against that same store, so the
+    caller's hermetic environment (scrubbed overrides, isolated empty
+    working directory) governs where the history resolves — this
+    adapter never configures a target itself. Only the two documented
+    read queries run; nothing is created, written, retried, or
+    executed, and the returned records are immutable observations.
+
+    The query is bound to this POC's frozen flow name — the function
+    takes no argument, so no caller can point it at any other flow's
+    retained history — and only runs whose state type is in the frozen
+    ``POC_TERMINAL_STATE_TYPES`` set are returned, so a nonterminal run
+    left in the store by a crashed process is excluded rather than
+    reported.
+
+    The measured pinned-version read boundary this relies on, and must
+    keep relying on: the run-filter endpoints take an exact ``like_``
+    flow-name match (the ``any_`` name filter and the flow-listing
+    endpoint return nothing for this store), an integer limit is
+    required, and persisted task-run names carry a generated suffix,
+    so task records are matched by the frozen task-name prefix. A
+    store with no retained runs reads back empty — history is never
+    fabricated or inferred.
+    """
+
+    import asyncio
+
+    from prefect.client.orchestration import get_client
+    from prefect.client.schemas.filters import FlowFilter, FlowFilterName
+    from prefect.client.schemas.sorting import FlowRunSort, TaskRunSort
+
+    def _terminal_record(run: object, parent: str | None) -> TerminalRunRecord | None:
+        state = getattr(run, "state", None)
+        state_type = getattr(state, "type", None)
+        state_type_name = str(getattr(state_type, "value", "") or "")
+        if state_type_name not in POC_TERMINAL_STATE_TYPES:
+            return None
+        return TerminalRunRecord(
+            run_id=str(run.id),
+            name=run.name,
+            state_type=state_type_name,
+            state_name=str(getattr(state, "name", "") or ""),
+            state_message=str(getattr(state, "message", "") or ""),
+            flow_run_id=parent,
+        )
+
+    async def _read() -> LocalTerminalHistory:
+        name_filter = FlowFilter(name=FlowFilterName(like_=POC_FLOW_NAME))
+        async with get_client() as client:
+            flow_runs = await client.read_flow_runs(
+                flow_filter=name_filter,
+                sort=FlowRunSort.ID_DESC,
+                limit=POC_HISTORY_READ_LIMIT,
+            )
+            task_runs = await client.read_task_runs(
+                flow_filter=name_filter,
+                sort=TaskRunSort.ID_DESC,
+                limit=POC_HISTORY_READ_LIMIT,
+            )
+        return LocalTerminalHistory(
+            flow_run_records=tuple(
+                record
+                for record in (_terminal_record(run, None) for run in flow_runs)
+                if record is not None
+            ),
+            task_run_records=tuple(
+                record
+                for record in (
+                    _terminal_record(run, str(run.flow_run_id))
+                    for run in task_runs
+                    if run.name.startswith(POC_TASK_NAME)
+                )
+                if record is not None
+            ),
+        )
+
+    return asyncio.run(_read())

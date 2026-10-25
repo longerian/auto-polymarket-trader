@@ -2321,14 +2321,63 @@ def test_independent_rebuild_matches_the_genuine_original_truth_pair(tmp_path):
         _clean_observation(observation)
 
 
-def test_independent_rebuild_matches_the_genuine_reconciled_pair(tmp_path):
+def _pin_reconciled_pair_event_times(monkeypatch) -> None:
+    """Freeze this pair's provider event times around one fixed base.
+
+    The shared c4b1/c4c2/c4b3b harness mints the original UNKNOWN
+    outcome's ``observed_at`` and the closing reconciliation's
+    ``provider_observed_at`` at the real wall clock, and the c4b3b
+    monotonic helper nudges its sample one microsecond past a
+    non-advancing tick — so a coarse or backward-stepping CI clock can
+    put an event time after the guarded CandidateStore commit sample
+    inside the unchanged repository append, whose frozen future-time
+    fence then rejects the genuine row. The original outcomes stay at
+    the pinned base after the frozen dispatch time (the constructor
+    floor), while the patched c4b3b sample is a closure counter
+    returning that base plus one, two, three, then four microseconds
+    across its four reconciliation observations — so every provider
+    event time is strictly increasing, each reconciliation strictly
+    after the original outcome it closes, and all of them long before
+    every real store commit sample (the fence ceiling), so the genuine
+    builders, appends, and verifications all run unchanged while the
+    event-vs-commit ordering can no longer depend on clock luck.
+    """
+
+    pinned = c4b2.DISPATCH_AT + timedelta(hours=1)
+    genuine_unknown = c4b2._provider_unknown
+
+    def pinned_unknown(request):
+        return dataclasses.replace(
+            genuine_unknown(request), observed_at=pinned
+        )
+
+    observation_count = 0
+
+    def counted_observed_at():
+        nonlocal observation_count
+        observation_count += 1
+        return pinned + timedelta(microseconds=observation_count)
+
+    monkeypatch.setattr(c4b2, "_provider_unknown", pinned_unknown)
+    monkeypatch.setattr(c4c2.c4b3b, "_fresh_observed_at", counted_observed_at)
+
+
+def test_independent_rebuild_matches_the_genuine_reconciled_pair(
+    tmp_path, monkeypatch
+):
     # The same characterization over terminal-reconciled truth: every
     # unit's original UNKNOWN outcome is closed by one accepted c4b3a
     # observation, so the rebuild exercises the observation rows
     # (decoded through decode_sidecar_spawn_provider_reconciliation_row
     # with the public pair-binding predicates), the c4b3b canonical
     # history validation, and the terminal-reconciled proof identity —
-    # and still equals the genuine verifier-minted pair.
+    # and still equals the genuine verifier-minted pair. The original
+    # outcome times are pinned to the fixed base while the
+    # reconciliation observations follow the strictly increasing
+    # base-plus-microsecond sequence (see
+    # _pin_reconciled_pair_event_times); every other time in the chain
+    # is already frozen scene truth or the store's own commit clock.
+    _pin_reconciled_pair_event_times(monkeypatch)
     with c4b1._attempt_scene(tmp_path, "feasible-rec.db", chain=3) as scene:
         inventory = c4c2._reconciled_accepted_inventory(scene)
         result = c4c2._complete_spawn(
