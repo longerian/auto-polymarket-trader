@@ -56,6 +56,7 @@ import re
 import sqlite3
 import sys
 import tempfile
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -223,7 +224,10 @@ def _migrate_legacy_keys(registry: dict[str, Any]) -> dict[str, Any]:
         if normalized in registry:
             print(
                 f"WARN registry-migrate: both {key!r} and {normalized!r} "
-                "present; keeping the already-normalized entry (Issue #480)"
+                "present; keeping the already-normalized entry and DROPPING "
+                f"legacy entry with case_id "
+                f"{registry[key].get('case_id')!r} (merge manually if the "
+                "dropped one was judged; Issue #480)"
             )
             continue
         registry[normalized] = registry.pop(key)
@@ -278,7 +282,19 @@ def load_identity_registry(path: Path) -> dict[str, Any]:
     return _migrate_legacy_keys(raw)
 
 
-_LOCK_DEPTH: dict[Path, int] = {}
+_LOCK_STATE = threading.local()
+
+
+def _lock_depth(lock_path: Path) -> int:
+    return getattr(_LOCK_STATE, "depths", {}).get(lock_path, 0)
+
+
+def _set_lock_depth(lock_path: Path, depth: int) -> None:
+    depths = getattr(_LOCK_STATE, "depths", None)
+    if depths is None:
+        depths = {}
+        _LOCK_STATE.depths = depths
+    depths[lock_path] = depth
 
 
 @contextlib.contextmanager
@@ -289,28 +305,30 @@ def registry_lock(registry_path: Path):
     the registry, minting identities independently, and last-write-winning
     would silently drop the other's pin.  fcntl.flock on a sibling
     ``<name>.lock`` file serializes the whole read→build→write cycle.
-    Re-entrant within one process (depth counter): build_judge_task_plan
+    Re-entrant within one thread (thread-local depth counter): build_judge_task_plan
     holds it across its whole cycle and the inner write path re-enters
-    instead of deadlocking against itself.
+    instead of deadlocking against itself. Thread-locality (Issue #480
+    review P3) means sibling threads take the real flock instead of
+    silently bypassing it.
     """
     registry_path.parent.mkdir(parents=True, exist_ok=True)
     lock_path = registry_path.with_name(registry_path.name + ".lock")
-    depth = _LOCK_DEPTH.get(lock_path, 0)
+    depth = _lock_depth(lock_path)
     if depth:
-        _LOCK_DEPTH[lock_path] = depth + 1
+        _set_lock_depth(lock_path, depth + 1)
         try:
             yield
         finally:
-            _LOCK_DEPTH[lock_path] -= 1
+            _set_lock_depth(lock_path, _lock_depth(lock_path) - 1)
         return
     fh = open(lock_path, "a+", encoding="utf-8")
     try:
         fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
-        _LOCK_DEPTH[lock_path] = 1
+        _set_lock_depth(lock_path, 1)
         try:
             yield
         finally:
-            _LOCK_DEPTH[lock_path] = 0
+            _set_lock_depth(lock_path, 0)
     finally:
         fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
         fh.close()
@@ -500,7 +518,7 @@ def _variant_insensitive_case_hash(payload: dict[str, Any]) -> str:
         _variant_base(str(payload.get("case_id", ""))),
         str(payload.get("market_id", "")),
         str(payload.get("phase", "")),
-        str(payload.get("cutoff_at", "")),
+        _normalize_cutoff_key(str(payload.get("cutoff_at", ""))),
         canonical,
     )
 
@@ -759,7 +777,8 @@ def _build_plan_inner(
             )
         if (
             str(reg.get("market_id")) != str(entry.get("market_id", ""))
-            or str(reg.get("cutoff_at")) != str(entry.get("cutoff_at", ""))
+            or _normalize_cutoff_key(str(reg.get("cutoff_at")))
+            != _normalize_cutoff_key(str(entry.get("cutoff_at", "")))
         ):
             # Semantic components disagree with the registry — this must be
             # impossible (they are part of the key); fail loud, never pin.
@@ -993,6 +1012,20 @@ def reset_identity(
         removed: list[dict[str, Any]] = []
         for key in victims:
             entry = registry.pop(key)
+            if entry.get("judged"):
+                # Issue #480 review P2: resetting a judged identity does
+                # NOT mint a fresh one while the transcripts stay on disk —
+                # the next prepare re-pins the judged family via
+                # _judged_sibling_for.  Say so loudly instead of silently
+                # no-op'ing the operator's escape hatch.
+                print(
+                    f"WARN: resetting JUDGED identity {key!r} "
+                    f"(case_id {entry.get('case_id')!r}); the on-disk "
+                    "transcripts will re-pin this family on the next "
+                    "prepare — archive/remove the matching judges/ "
+                    "transcript files first if you truly want a fresh "
+                    "identity (Issue #480)"
+                )
             removed.append({
                 "key": "identity-reset",
                 "event": "identity-reset",
@@ -1074,8 +1107,10 @@ def main() -> int:
             "Issue #480 P2-1 escape hatch: remove pinned/judged records for "
             "one semantic key (as printed by FROZEN-DIVERGENCE/SUPPRESSED "
             "lines) or 'all' (requires --yes); journals an identity-reset "
-            "event per removal. Exits 0 on success, 1 on refusal/unknown "
-            "key, 2 on corrupt registry. No plan is built in this mode."
+            "event per removal. Exits 0 on success (an unknown key is "
+            "reported as NOTE, still exit 0), 1 on refusal ('all' without "
+            "--yes), 2 on corrupt/incompatible registry. No plan is built "
+            "in this mode. Ignored under --dry-run."
         ),
     )
     parser.add_argument(
@@ -1094,6 +1129,14 @@ def main() -> int:
     bench_root = args.bench_root
 
     if args.reset_identity is not None:
+        # Issue #480 review P3: --dry-run must never mutate the registry or
+        # journal through the reset escape hatch.
+        if args.dry_run:
+            print(
+                "NOTE: --reset-identity ignored under --dry-run "
+                "(registry and journal untouched)"
+            )
+            return 0
         # Issue #480 P2-1: registry escape hatch runs BEFORE any DB/plan
         # work — it needs neither the DB nor the adjudication state.
         try:

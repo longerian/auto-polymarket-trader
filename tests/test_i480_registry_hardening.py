@@ -138,6 +138,46 @@ class TestResetIdentity:
         with pytest.raises(ValueError):
             reset_identity(reg, _journal(bench), "any-key")
 
+    def test_reset_judged_key_warns_about_repin(self, tmp_path, capsys):
+        # Issue #480 review P2: resetting a JUDGED identity must say loudly
+        # that on-disk transcripts will re-pin the family — otherwise the
+        # escape hatch silently no-ops for exactly the re-judge use case.
+        bench, _db, key = self._pin_one(tmp_path)
+        reg = _pinned_registry(bench)
+        data = json.loads(reg.read_text())
+        data[key]["judged"] = True
+        reg.write_text(json.dumps(data), encoding="utf-8")
+        rc = reset_identity(reg, _journal(bench), key)
+        assert rc == 0
+        out = capsys.readouterr().out
+        assert "JUDGED identity" in out
+        assert "re-pin" in out
+
+    def test_reset_ignored_under_dry_run(self, tmp_path, capsys):
+        # Issue #480 review P3: --reset-identity + --dry-run must not touch
+        # the registry or journal.
+        import subprocess
+
+        bench, _db, key = self._pin_one(tmp_path)
+        reg = _pinned_registry(bench)
+        before = reg.read_bytes()
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(PROJECT_ROOT / "scripts" / "prepare_dual_judge.py"),
+                "--bench-root", str(bench),
+                "--db", str(tmp_path / "trader.db"),
+                "--bootstrap-state",
+                "--reset-identity", key,
+                "--dry-run",
+            ],
+            capture_output=True, text=True, cwd=str(PROJECT_ROOT),
+        )
+        assert proc.returncode == 0
+        assert "ignored under --dry-run" in proc.stdout
+        assert reg.read_bytes() == before
+        assert not _journal(bench).exists()
+
 
 # ---------------------------------------------------------------------------
 # P2-2: write race — atomic swap, lock, byte-compare skip
