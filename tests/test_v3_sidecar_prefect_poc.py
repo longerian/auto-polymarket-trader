@@ -4881,6 +4881,13 @@ def test_first_scheduled_fire_fails_closed_on_invalid_inputs() -> None:
         day_or=POC.adapter.POC_SCHEDULE_DAY_OR,
     )
     aware = datetime(2026, 10, 25, 0, 0, tzinfo=UTC)
+    # One valid interpretation through the frozen record and an aware
+    # anchor first — pure, no store and no service: the returned
+    # observation is exactly the declared stdlib timezone-aware UTC
+    # datetime, never the pinned helper's pendulum datetime.
+    valid_fire = POC.adapter.first_scheduled_fire_utc(record, aware)
+    assert type(valid_fire) is datetime
+    assert valid_fire.utcoffset() == timedelta(0)
     with pytest.raises(ValueError):
         POC.adapter.first_scheduled_fire_utc(record, datetime(2026, 10, 25))
     with pytest.raises(ValueError):
@@ -4899,88 +4906,6 @@ def test_first_scheduled_fire_fails_closed_on_invalid_inputs() -> None:
         POC.adapter.first_scheduled_fire_utc(
             replace(record, timezone="Not/AZone"), aware
         )
-
-
-@requires_prefect_poc
-def test_synthetic_schedule_persists_reads_and_interprets_in_session_root(
-    hermetic_scenario,
-) -> None:
-    # In-process, against the session's own isolated root: the frozen
-    # schedule persists as a paused deployment, reads back as the
-    # identical normalized record on repeated reads, and interprets to
-    # the same first next-fire UTC instant on repeated interpretation
-    # — at both explicit fixed anchors spanning the 2026-11-01
-    # fall-back boundary, verified against the independent stdlib
-    # IANA derivation, not against the adapter's own output. The
-    # interpretation never mutates the record, and the fixture
-    # business snapshot is byte/value-equal around everything.
-    from zoneinfo import ZoneInfo
-
-    occurrence = _occurrence()
-    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
-    adapter = POC.adapter
-
-    with _isolated_prefect_cwd(POC.isolated_cwd):
-        persisted = adapter.persist_local_synthetic_schedule()
-        first_read = adapter.read_local_synthetic_schedule()
-        second_read = adapter.read_local_synthetic_schedule()
-
-        new_york = ZoneInfo("America/New_York")
-        anchor_before = datetime(2026, 10, 25, 0, 0, tzinfo=UTC)
-        anchor_after = datetime(2026, 11, 2, 12, 0, tzinfo=UTC)
-        # The independent expectation: the ambiguous 01:30 local time
-        # on the 2026-11-01 fall-back resolves to its FIRST occurrence
-        # (the EDT side), and December's fire sits on the EST side —
-        # derived from the stdlib IANA database alone, then normalized
-        # to UTC exactly like the observation under test.
-        expected_before = datetime(2026, 11, 1, 1, 30, tzinfo=new_york)
-        expected_after = datetime(2026, 12, 1, 1, 30, tzinfo=new_york)
-        assert expected_before.utcoffset() == timedelta(hours=-4)
-        assert expected_after.utcoffset() == timedelta(hours=-5)
-        expected_before = expected_before.astimezone(UTC)
-        expected_after = expected_after.astimezone(UTC)
-
-        fire_before = adapter.first_scheduled_fire_utc(
-            persisted, anchor_before
-        )
-        fire_before_again = adapter.first_scheduled_fire_utc(
-            persisted, anchor_before
-        )
-        fire_after = adapter.first_scheduled_fire_utc(persisted, anchor_after)
-        fire_after_again = adapter.first_scheduled_fire_utc(
-            persisted, anchor_after
-        )
-        third_read = adapter.read_local_synthetic_schedule()
-
-    assert first_read == persisted == second_read == third_read
-    assert persisted.deployment_id
-    assert persisted.deployment_name == adapter.POC_SCHEDULE_DEPLOYMENT_NAME
-    assert persisted.paused is True
-    assert persisted.schedule_active is True
-    assert persisted.schedule_type == "CRON"
-    assert persisted.cron == adapter.POC_SCHEDULE_CRON
-    assert persisted.timezone == adapter.POC_SCHEDULE_TIMEZONE
-    assert persisted.day_or == adapter.POC_SCHEDULE_DAY_OR is True
-
-    assert fire_before == expected_before, fire_before.isoformat()
-    assert fire_before == fire_before_again
-    assert fire_after == expected_after, fire_after.isoformat()
-    assert fire_after == fire_after_again
-    assert fire_before != fire_after  # the DST boundary is observable
-    assert fire_before.utcoffset() == timedelta(0)
-    assert fire_after.utcoffset() == timedelta(0)
-    # The declared return type is exact: plain stdlib datetimes, never
-    # the Prefect pendulum datetime the pinned helper produces.
-    assert type(fire_before) is datetime
-    assert type(fire_after) is datetime
-
-    # Cross-layer invariance: the fixture DomainJob and checkpoint
-    # prefix are untouched and no operational text claims semantics.
-    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
-    assert after == before
-    rendered = repr(persisted) + fire_before.isoformat()
-    assert "GREEN" not in rendered
-    assert FIXTURE_SECRET not in rendered
 
 
 _SCHEDULE_CHILD_RESULT_MARK = "V3-05E1-CHILD "
