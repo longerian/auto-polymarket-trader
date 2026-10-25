@@ -1,0 +1,104 @@
+{
+ "market_id": "5534381",
+ "match": "Coventry City vs Fulham FC",
+ "kickoff": "2026-10-24T14:00:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "Fulham FC",
+   "player": "Sessegnon",
+   "type": "suspension",
+   "detail": "停赛三场开始执行",
+   "quote": "- 要点：Coventry 主场两连胜（Forest 1-0、Newcastle 4-1，升班马主场堡垒）；Fulham 客场英超 8 连不胜、上轮才获赛季首胜；H2H 近 5 次不败（双重来源核实）；Sessegnon 停赛三场开始执行；开球时强风 44km/h + 51% 降雨概率",
+   "message_id": "1563532587199234129",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Coventry City",
+   "player": "Wright",
+   "type": "injury",
+   "detail": "四头肌缺阵",
+   "quote": "- 伤停刷新（Sports Mole 10/23 team news，10/24 00:38 更新）：考文垂 4 人缺阵（Wright 四头肌 / Woolfenden 膝 / Eccles 踝 / Amenda 小腿），Awoniyi、Mason-Clark 有望回归首发；富勒姆仅 Sessegnon 停赛 3 场，Arbeloa 自称全员健康（Larsson 腹股沟伤愈）",
+   "message_id": "1563534881802166475",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Coventry City",
+   "player": "Woolfenden",
+   "type": "injury",
+   "detail": "膝伤缺阵",
+   "quote": "- 伤停刷新（Sports Mole 10/23 team news，10/24 00:38 更新）：考文垂 4 人缺阵（Wright 四头肌 / Woolfenden 膝 / Eccles 踝 / Amenda 小腿），Awoniyi、Mason-Clark 有望回归首发；富勒姆仅 Sessegnon 停赛 3 场，Arbeloa 自称全员健康（Larsson 腹股沟伤愈）",
+   "message_id": "1563534881802166475",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Coventry City",
+   "player": "Eccles",
+   "type": "injury",
+   "detail": "踝伤缺阵",
+   "quote": "- 伤停刷新（Sports Mole 10/23 team news，10/24 00:38 更新）：考文垂 4 人缺阵（Wright 四头肌 / Woolfenden 膝 / Eccles 踝 / Amenda 小腿），Awoniyi、Mason-Clark 有望回归首发；富勒姆仅 Sessegnon 停赛 3 场，Arbeloa 自称全员健康（Larsson 腹股沟伤愈）",
+   "message_id": "1563534881802166475",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Coventry City",
+   "player": "Amenda",
+   "type": "injury",
+   "detail": "小腿缺阵",
+   "quote": "- 伤停刷新（Sports Mole 10/23 team news，10/24 00:38 更新）：考文垂 4 人缺阵（Wright 四头肌 / Woolfenden 膝 / Eccles 踝 / Amenda 小腿），Awoniyi、Mason-Clark 有望回归首发；富勒姆仅 Sessegnon 停赛 3 场，Arbeloa 自称全员健康（Larsson 腹股沟伤愈）",
+   "message_id": "1563534881802166475",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Coventry City",
+   "player": "Awoniyi",
+   "type": "return",
+   "detail": "有望回归首发",
+   "quote": "- 伤停刷新（Sports Mole 10/23 team news，10/24 00:38 更新）：考文垂 4 人缺阵（Wright 四头肌 / Woolfenden 膝 / Eccles 踝 / Amenda 小腿），Awoniyi、Mason-Clark 有望回归首发；富勒姆仅 Sessegnon 停赛 3 场，Arbeloa 自称全员健康（Larsson 腹股沟伤愈）",
+   "message_id": "1563534881802166475",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Coventry City",
+   "player": "Mason-Clark",
+   "type": "return",
+   "detail": "有望回归首发",
+   "quote": "- 伤停刷新（Sports Mole 10/23 team news，10/24 00:38 更新）：考文垂 4 人缺阵（Wright 四头肌 / Woolfenden 膝 / Eccles 踝 / Amenda 小腿），Awoniyi、Mason-Clark 有望回归首发；富勒姆仅 Sessegnon 停赛 3 场，Arbeloa 自称全员健康（Larsson 腹股沟伤愈）",
+   "message_id": "1563534881802166475",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Fulham FC",
+   "player": "Sessegnon",
+   "type": "suspension",
+   "detail": "停赛3场",
+   "quote": "- 伤停刷新（Sports Mole 10/23 team news，10/24 00:38 更新）：考文垂 4 人缺阵（Wright 四头肌 / Woolfenden 膝 / Eccles 踝 / Amenda 小腿），Awoniyi、Mason-Clark 有望回归首发；富勒姆仅 Sessegnon 停赛 3 场，Arbeloa 自称全员健康（Larsson 腹股沟伤愈）",
+   "message_id": "1563534881802166475",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Fulham FC",
+   "player": "Larsson",
+   "type": "return",
+   "detail": "腹股沟伤愈",
+   "quote": "- 伤停刷新（Sports Mole 10/23 team news，10/24 00:38 更新）：考文垂 4 人缺阵（Wright 四头肌 / Woolfenden 膝 / Eccles 踝 / Amenda 小腿），Awoniyi、Mason-Clark 有望回归首发；富勒姆仅 Sessegnon 停赛 3 场，Arbeloa 自称全员健康（Larsson 腹股沟伤愈）",
+   "message_id": "1563534881802166475",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

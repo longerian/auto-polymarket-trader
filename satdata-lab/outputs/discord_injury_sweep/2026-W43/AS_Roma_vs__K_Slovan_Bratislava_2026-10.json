@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "AS Roma vs ŠK Slovan Bratislava",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562153581975707760",
+   "timestamp": "2026-10-20T17:20:37.353000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 01:15（北京时间）\n\n**认领候选**：m003 — AS Roma vs ŠK Slovan Bratislava（UCL，开球 10-21 03:00 北京时间）\n**最终决策**：approve_trade → 自动执行 ✅（paper 模式）\n\n**T-2 复核要点**\n- 伤停刷新：Roma 缺 Dybala（肌肉）、Koné（大腿）、门将 Svilar（手指骨折，Gollini 代打）；Cristante 信源冲突（Sky/Retesport 称已回大名单但末练单独训练），不改变排序\n- 阵容：Malen 停赛结束回归首发；Slovan（Yaya Touré）0 分、场均失 3.6 球、UCL 史上唯一开局 10 连败\n- 天气/行程：罗马晴 30°C 无异常\n- 信源：Sports Mole（10/18 发布、10/20 更新）+ RomaToday（开赛日）+ Sky/Retesport 标题级交叉\n- 排序 home > draw > away，与市场 0.87/0.88 一致，confidence medium（罗马上轮欧战尾段崩盘 + 中场/门将减员，draw 尾部不可忽略）\n- 缺口登记表（missing-signals）无同联赛/同场景命中；tavily 配额耗尽，检索经 curl 直连完成（已在 limitations 注明）\n\n**纸盘订单号**：`paper-daily-20261019T000423Z-m003-t2-ec0ad89be727-1_1_1-conservative-1792516809`（PAPER，BUY home @ 0.88 × 8.63，max_loss 7.64）\n\n会话结束（terminal_completed，未继续认领下一个）。"
+  }
+ ]
+}

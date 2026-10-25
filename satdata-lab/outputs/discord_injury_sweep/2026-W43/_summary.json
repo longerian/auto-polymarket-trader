@@ -1,0 +1,28 @@
+{
+ "week": "2026-W43",
+ "window_start": "2026-10-20T15:37:00Z",
+ "window_end": "2026-10-25T13:24:00Z",
+ "total_messages": 86,
+ "t24_messages": 3,
+ "t2_messages": 83,
+ "matches_covered": 67,
+ "matches_with_market_id": 28,
+ "matches_without_market_id": 39,
+ "discarded_post_kickoff": 3,
+ "discarded_detail": [
+  [
+   "1562907254272037018",
+   "Jagiellonia vs Anderlecht missed-run report, posted 19:15Z after 19:00Z kickoff"
+  ],
+  [
+   "1563541013950103574",
+   "Stuttgart 爆冷复盘（赛后归因消息）"
+  ],
+  [
+   "1563903752879087689",
+   "Köln-Schalke Dallinga 伤缺复盘（赛后容量监控消息）"
+  ]
+ ],
+ "no_claim_ticks_excluded": 4,
+ "cron_failure_msgs_excluded": 12
+}

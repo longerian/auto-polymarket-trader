@@ -1,0 +1,104 @@
+{
+ "market_id": null,
+ "match": "Liverpool FC vs Brighton & Hove Albion FC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Liverpool FC",
+   "player": "Szoboszlai",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Liverpool：Iraola 治下 11 场仅 1 负、周中欧冠 4-3 Villarreal；但联赛主场 5 场不胜（5th/12分）；Szoboszlai 缺阵、Muñoz 存疑、Barcola 复出（The Athletic + 官网队报刷新）",
+   "message_id": "1563894655471456359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Liverpool FC",
+   "player": "Muñoz",
+   "type": "doubt",
+   "detail": "护膝缺席训练、出场存疑",
+   "quote": "- Liverpool：Iraola 治下 11 场仅 1 负、周中欧冠 4-3 Villarreal；但联赛主场 5 场不胜（5th/12分）；Szoboszlai 缺阵、Muñoz 存疑、Barcola 复出（The Athletic + 官网队报刷新）",
+   "message_id": "1563894655471456359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Liverpool FC",
+   "player": "Barcola",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- Liverpool：Iraola 治下 11 场仅 1 负、周中欧冠 4-3 Villarreal；但联赛主场 5 场不胜（5th/12分）；Szoboszlai 缺阵、Muñoz 存疑、Barcola 复出（The Athletic + 官网队报刷新）",
+   "message_id": "1563894655471456359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Mitoma",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Brighton：第 3 名 16/21 分、客场 10 球状态火热；Mitoma 存疑、Minteh/Wieffer 体检、Ferguson/Tzímas/Yohanna 缺阵",
+   "message_id": "1563894655471456359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Minteh",
+   "type": "doubt",
+   "detail": "体检待定",
+   "quote": "- Brighton：第 3 名 16/21 分、客场 10 球状态火热；Mitoma 存疑、Minteh/Wieffer 体检、Ferguson/Tzímas/Yohanna 缺阵",
+   "message_id": "1563894655471456359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Wieffer",
+   "type": "doubt",
+   "detail": "体检待定",
+   "quote": "- Brighton：第 3 名 16/21 分、客场 10 球状态火热；Mitoma 存疑、Minteh/Wieffer 体检、Ferguson/Tzímas/Yohanna 缺阵",
+   "message_id": "1563894655471456359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Ferguson",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Brighton：第 3 名 16/21 分、客场 10 球状态火热；Mitoma 存疑、Minteh/Wieffer 体检、Ferguson/Tzímas/Yohanna 缺阵",
+   "message_id": "1563894655471456359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Tzímas",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Brighton：第 3 名 16/21 分、客场 10 球状态火热；Mitoma 存疑、Minteh/Wieffer 体检、Ferguson/Tzímas/Yohanna 缺阵",
+   "message_id": "1563894655471456359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Yohanna",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Brighton：第 3 名 16/21 分、客场 10 球状态火热；Mitoma 存疑、Minteh/Wieffer 体检、Ferguson/Tzímas/Yohanna 缺阵",
+   "message_id": "1563894655471456359",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 3,
+  "home_doubt": 1,
+  "away_doubt": 3
+ },
+ "status": "ok"
+}

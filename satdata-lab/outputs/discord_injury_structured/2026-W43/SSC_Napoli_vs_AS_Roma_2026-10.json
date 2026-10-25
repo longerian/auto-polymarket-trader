@@ -1,0 +1,124 @@
+{
+ "market_id": null,
+ "match": "SSC Napoli vs AS Roma",
+ "kickoff": "2026-10-24T16:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Neres",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Favasuli",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Buongiorno",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Alisson",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Rrahmani",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AS Roma",
+   "player": "Dybala",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AS Roma",
+   "player": "Koné",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AS Roma",
+   "player": "Pellegrini",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AS Roma",
+   "player": "Svilar",
+   "type": "injury",
+   "detail": "手指骨折缺阵",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AS Roma",
+   "player": "Cristante",
+   "type": "return",
+   "detail": "伤愈",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AS Roma",
+   "player": "Malen",
+   "type": "return",
+   "detail": "解禁复出",
+   "quote": "- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）",
+   "message_id": "1563553980502642831",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 4,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

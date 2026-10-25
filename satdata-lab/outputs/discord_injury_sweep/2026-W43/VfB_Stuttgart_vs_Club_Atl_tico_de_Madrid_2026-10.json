@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "VfB Stuttgart vs Club Atlético de Madrid",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562149047803060366",
+   "timestamp": "2026-10-20T17:02:36.322000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 01:01（北京时间）\n\n**认领候选**：m009 — VfB Stuttgart vs Club Atlético de Madrid（UCL，开球 10-21 03:00 北京时间，MHPArena）\n\n**最终决策**：approve_trade → 纸盘下单 ✅\n- 策略：football_1x2_bounded_loss（conservative v1.1.1）\n- 方向：BUY away（马竞客胜）@ 0.48 × 7.76 股，最大损失 3.82（风险预算 20%）\n- 订单号：`paper-daily-20261019T000423Z-m009-t2-1c242e4df898-1_1_1-conservative-1792515717`（PAPER，状态 eligible）\n\n**T-2 复核要点**（研究排序 away > home > draw，medium confidence，与市场一致）：\n- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损\n- 状态对比：马竞六连胜（含 2-1 皇马、2-0 曼联）；斯图加特欧冠 2 战全胜但联赛近两主负汉堡/多特，且欧冠对西甲球队近 7 场不胜\n- 欧战夹击/旅行：双方均为双赛后对等负荷，无单边劣势；天气多云 10-13°C、低降水概率，无实质影响\n- missing-signals 闭环：轮换/首发/伤停已按 T-2 契约重新刷新（未复用 T-24 陈旧结论），无同场景未覆盖信号，未给 high confidence\n\nsession 终态 terminal_completed，本次 tick 结束（batch 剩余 6 个候选留给后续 tick）。"
+  }
+ ]
+}

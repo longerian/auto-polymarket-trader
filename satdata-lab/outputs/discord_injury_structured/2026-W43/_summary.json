@@ -1,0 +1,11 @@
+{
+ "week": "2026-W43",
+ "matches_total": 67,
+ "extracted": 53,
+ "empty": 14,
+ "player_records_total": 323,
+ "by_pit_class": {
+  "t2": 317,
+  "t24": 6
+ }
+}

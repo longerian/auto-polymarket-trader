@@ -1,0 +1,54 @@
+{
+ "market_id": "5470356",
+ "match": "TSG 1899 Hoffenheim vs Olympique Lyonnais",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "TSG 1899 Hoffenheim",
+   "player": "Wimmer",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- kicker 阵容页确认霍芬海姆缺阵延续：足底筋膜伤员 + Petersson 未征召 + Wimmer（与 T-24 的 De Cat/Hajdari/Wimmer 一致）",
+   "message_id": "1562885004458074195",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "TSG 1899 Hoffenheim",
+   "player": "Petersson",
+   "type": "injury",
+   "detail": "未征召",
+   "quote": "- kicker 阵容页确认霍芬海姆缺阵延续：足底筋膜伤员 + Petersson 未征召 + Wimmer（与 T-24 的 De Cat/Hajdari/Wimmer 一致）",
+   "message_id": "1562885004458074195",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "TSG 1899 Hoffenheim",
+   "player": "De Cat",
+   "type": "injury",
+   "detail": "缺阵（T-24口径延续）",
+   "quote": "- kicker 阵容页确认霍芬海姆缺阵延续：足底筋膜伤员 + Petersson 未征召 + Wimmer（与 T-24 的 De Cat/Hajdari/Wimmer 一致）",
+   "message_id": "1562885004458074195",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "TSG 1899 Hoffenheim",
+   "player": "Hajdari",
+   "type": "injury",
+   "detail": "缺阵（T-24口径延续）",
+   "quote": "- kicker 阵容页确认霍芬海姆缺阵延续：足底筋膜伤员 + Petersson 未征召 + Wimmer（与 T-24 的 De Cat/Hajdari/Wimmer 一致）",
+   "message_id": "1562885004458074195",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

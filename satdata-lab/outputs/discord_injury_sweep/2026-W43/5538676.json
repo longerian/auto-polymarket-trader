@@ -1,0 +1,19 @@
+{
+ "market_id": "5538676",
+ "match": "Rayo Vallecano vs Elche CF",
+ "kickoff": "2026-10-24T12:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562800256725426247",
+   "timestamp": "2026-10-22T12:10:16.628000+00:00",
+   "pit_class": "t24",
+   "content": "- **m002 巴列卡诺 vs 埃尔切**（Rayo Vallecano vs Elche，西甲 J10，10/24 周六 20:00 北京时间，巴列卡斯）— NO_TRADE：low confidence（home 0.42/draw 0.28/away 0.30，仅 snippet 级证据；统计模型示 1-1 模态比分，平局权重高）\n\n⚠️ 本批研究证据管线严重降级：web_search 无当季内容、web_fetch 被 private-IP 过滤拦截、feature_snapshot build_failed:fixture_unresolved——两场概率均不可外部验证，保守 NO_TRADE 合理。T-2 阶梯会重新刷新（首发/伤停临近开赛才公开）。\n\n### 📦 scan_batch 进度\ncompleted=2 remaining=0 batch_done=2/2（workflow 进入 awaiting_t2_window，等待 T-2 dispatcher 接手）\n下一批预告：10/23 08:00 occurrence 扫描新候选\n\n### 🎚️ 当前策略参数\nmin_prob 0.42 / min_gap 0.10；英超 0.45、西甲 0.45（观察期）、欧冠 0.43、欧联 0.40、意甲/法甲 0.40；德甲熔断中；per_match 0.012 / max 3 单日\n\nscan: completed=2 remaining=0 batch_done=2/2 blocker=none"
+  },
+  {
+   "id": "1563493280799531128",
+   "timestamp": "2026-10-24T10:04:06.443000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 18:00（北京时间）\n\n**认领候选**：m002 — Rayo Vallecano vs Elche CF（La Liga J10，开球 20:00 北京时间，market 5538676）\n\n**最终决策**：approve_trade → 纸盘已提交 ✅\n- 订单号：`paper-daily-20261022T120058Z-m002-t2-228974e2690b-1_1_1-conservative-1792836206`（remote_status: PAPER）\n- 策略：football_1x2_bounded_loss v1.1.1 conservative，BUY home @ 0.56，size 13.26，max_loss $7.59（0.20 fraction）\n\n**T-2 复核要点**（排序 home > draw > away，medium 置信，与市场 0.55/0.24/0.20 对齐）：\n- **Rayo**：13 位 9 分少赛一场（Athletic 一役中止，更充沛）；Batalla/Luiz Felipe 伤缺、Ratiu/Nteka 存疑；Pathé Ciss 上诉解禁回归；Camello 本季 5 球\n- **Elche**：18 位 7 分（1胜4平4负），周五训练仅 Marc Aguado 一人缺阵；近两轮连续零封（0-0 Celta、客场 0-0 Villarreal）防守回勇——这是压低置信度到 medium 的主因\n- **必查项刷新**（missing-signals）：La Liga illness 风险已查无命中；H2H 已核实（全史 Elche 14胜 vs Rayo 5胜，陈旧反向先验记入 contrary_case）；当季积分/近况 profile 已入证据\n- 局限：Tavily 配额耗尽改走 SearxNG，部分证据时间戳为日期级推算；马德里天气无极端信号\n\nsession_action=stop（候选终态完成），本 session 结束，兄弟候选归下一个 15 分钟 tick。"
+  }
+ ]
+}

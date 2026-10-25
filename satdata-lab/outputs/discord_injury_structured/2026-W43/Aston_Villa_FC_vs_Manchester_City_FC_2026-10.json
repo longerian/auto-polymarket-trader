@@ -1,0 +1,64 @@
+{
+ "market_id": null,
+ "match": "Aston Villa FC vs Manchester City FC",
+ "kickoff": "2026-10-24T11:30:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Onana",
+   "type": "injury",
+   "detail": "ACL缺阵",
+   "quote": "- 伤停：维拉缺 Onana(ACL)/Ruggeri/Wan-Bissaka，Manzambi 疑问；曼城仅 Semenyo 长期缺阵，Haaland 确认 100% 可出场",
+   "message_id": "1563485632016425001",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Ruggeri",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：维拉缺 Onana(ACL)/Ruggeri/Wan-Bissaka，Manzambi 疑问；曼城仅 Semenyo 长期缺阵，Haaland 确认 100% 可出场",
+   "message_id": "1563485632016425001",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Wan-Bissaka",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：维拉缺 Onana(ACL)/Ruggeri/Wan-Bissaka，Manzambi 疑问；曼城仅 Semenyo 长期缺阵，Haaland 确认 100% 可出场",
+   "message_id": "1563485632016425001",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Manzambi",
+   "type": "doubt",
+   "detail": "疑问",
+   "quote": "- 伤停：维拉缺 Onana(ACL)/Ruggeri/Wan-Bissaka，Manzambi 疑问；曼城仅 Semenyo 长期缺阵，Haaland 确认 100% 可出场",
+   "message_id": "1563485632016425001",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Manchester City FC",
+   "player": "Semenyo",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- 伤停：维拉缺 Onana(ACL)/Ruggeri/Wan-Bissaka，Manzambi 疑问；曼城仅 Semenyo 长期缺阵，Haaland 确认 100% 可出场",
+   "message_id": "1563485632016425001",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 1,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

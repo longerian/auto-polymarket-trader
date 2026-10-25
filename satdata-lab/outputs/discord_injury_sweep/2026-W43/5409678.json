@@ -1,0 +1,19 @@
+{
+ "market_id": "5409678",
+ "match": "Paris Saint-Germain FC vs FC Barcelona",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562160132454883570",
+   "timestamp": "2026-10-20T17:46:39.109000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 01:53（北京时间）\n\n**认领候选**：m007 — Paris Saint-Germain FC vs FC Barcelona（UCL，开赛 10-21 03:00 北京时间，market 5409678）\n\n**最终决策**：未到达决策终态 —— 候选已 durable requeue（`session_action=stop, session_reason=budget_deferred`），租约已释放、checkpoint 完好，归下一个 15 分钟 tick 认领续跑。\n\n**经过与 T-2 复核要点**：\n- claimed 后进入 T-2 阶梯（required_action=research_t2），已读 missing-signals 权威副本（无 UCL/本场同场景未查项命中；欧战夹击/轮换类教训已列入刷新范围）\n- T-2 source ladder 检索遭遇基础设施故障：Tavily 搜索 API 配额耗尽（432），web_fetch 对搜索引擎解析被拦（私有 IP 拦截），DuckDuckGo/Startpage/UEFA 均被 bot 挑战或不可达 —— 未能取得任何可用外部证据\n- 按契约未伪造 research JSON（不完整检索应保持 unfinished），随后 daily-run 输出 budget_deferred，本次 session 就此停止，不再调用 t2-dispatch\n\n**纸盘订单**：无\n\n⚠️ 人工关注：搜索配额（Tavily 432）若未恢复，后续 tick 的 T-2 研究将连续 deferred 直至踢前 fail-closed，建议尽快检查配额/升级。"
+  },
+  {
+   "id": "1562160581375434805",
+   "timestamp": "2026-10-20T17:48:26.140000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 01:46（北京时间）\n\n**认领**：m007 — Paris Saint-Germain vs FC Barcelona（UCL，kickoff 10-21 03:00 北京时间，run_id `t2-dce30f8d143aefa518d4f714`）\n\n**最终决策**：⛔ blocker — 未提交订单（无纸盘单号），候选保持 pending\n\n**诊断**：\n- daily-run 阶梯进入 `research_t2`，但 T-2 必查项刷新完全无法执行：\n  - web_search / tavily_search 均返回 **Tavily 432 配额耗尽**\n  - DuckDuckGo 命中人机验证、Bing 空返回、UEFA.com 不可达；仅俱乐部站点可连但无可用正文内容\n- 按 brief 契约（\"time-limited or incomplete search should remain unfinished\"），**未写入任何 research/m007.json**，不伪造浅层低置信研究文件；missing-signals 必查项（轮换/首发/伤停临近开赛刷新）全部未被证据覆盖\n- 距 kickoff 约 75 分钟，建议人工尽快检查 Tavily 配额；若无法恢复，本候选将由下一个 tick（或下个 base 槽位）重试，T-2 窗口剩余时间有限\n\n**T-2 复核要点**：无（研究未完成，无 evidence 可复核）\n**missed**：无"
+  }
+ ]
+}

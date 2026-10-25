@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "SS Lazio vs Parma Calcio 1913",
+ "kickoff": "2026-10-24T18:45:00+00:00",
+ "messages": [
+  {
+   "id": "1563595139857776824",
+   "timestamp": "2026-10-24T16:48:51.535000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 01:10（北京时间）\n\n**认领候选**：m016 — SS Lazio vs Parma Calcio 1913（Serie A，开赛 10-25 02:45）\n**最终决策**：❌ blocker（terminal_failed），无订单\n\n**T-2 复核要点**（研究已完成并写入 research/m016.json，home > draw > away，high/aligned）：\n- 拉齐奥不败领跑（7轮19分，上轮客场3-0尤文）；帕尔马第19位（4分），吉尔迪诺上任两轮0分0进球\n- 官方名单刷新：拉齐奥缺 Marusic/Rovella/Gudmundsson（Taylor 痊愈首发、Cancellieri 回归）；帕尔马缺 Elphege/Almqvist/Nicolussi Caviglia\n- H2H（近18次拉齐奥13胜）与帕尔马客场5连败均已独立核实（missing-signals 必查项已刷新）\n- 天气中性；反面情形：加图索自警轻敌风险+三主力缺阵\n\n**Blocker 诊断**：研究写回后 rerun 进入 preflight_ready 阶段时报 `HTTPStatusError: operation failed`（required_action=investigate, session_action=stop）。按契约本 session 立即终止，不再认领。⚠️ 请人工检查 preflight 的 HTTP 失败原因（疑似网络/出口受限，本次 web_search 与 tavily 亦配额/超时）并决定是否补跑。"
+  }
+ ]
+}

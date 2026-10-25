@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Juventus FC vs Stade Rennais FC 1901",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "messages": [
+  {
+   "id": "1562863210858545224",
+   "timestamp": "2026-10-22T16:20:26.063000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 00:30（北京时间）\n\n**认领候选**：m006 — Juventus vs Stade Rennais（UEL，北京时间 00:45 开球）\n\n**最终决策**：approve_trade → 自动下单 ✅（paper 盘）\n\n**纸盘订单**：`paper-daily-20261021T000543Z-m006-t2-5c4a5e8fe22e-1_1_1-conservative-1792685948`\n- BUY home（尤文胜）@ 限价 0.69，目标 10.91 股，最大损失 $7.64（风险预算 20%）\n- 策略：football_1x2_bounded_loss conservative v1.1.1，全部 policy gates 通过（eligible）\n\n**T-2 复核要点**（missing-signals 必查项已刷新）：\n- Rennes 主力中锋 Lepaul 踝伤确认缺阵（GFFN，开球前 ~9h），Haise 预计变阵三中卫\n- 尤文 Kolo Muani + Woltemade 首次联袂首发（Gazzetta 系），欧联两连胜主场出击\n- UEFA 官方页 Haise 发布会无反弹性表态；Rennes 欧联前两轮不败但上轮 3-4 负 Paris FC\n- 排名 home > draw > away，与市场（home 0.68）一致；置信度 medium\n- ⚠️ 限制：Tavily 配额耗尽 + web_fetch 被拦，证据为多源搜索摘要交叉验证（已在 research limitations 注明）"
+  }
+ ]
+}

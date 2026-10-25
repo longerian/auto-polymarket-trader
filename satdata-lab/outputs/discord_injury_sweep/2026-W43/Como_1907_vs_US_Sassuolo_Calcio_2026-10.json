@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Como 1907 vs US Sassuolo Calcio",
+ "kickoff": "2026-10-24T13:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563508401911242874",
+   "timestamp": "2026-10-24T11:04:11.597000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 19:15（北京时间）\n\n**认领候选**：m002 — Como 1907 vs US Sassuolo Calcio（Serie A，开球 21:00）\n**最终决策**：approve_trade ✅ → daily-auto-execute **eligible**，纸盘提交成功\n**纸盘订单号**：`paper-daily-20261023T000524Z-m002-t2-9d5e30b0cbdd-1_1_1-conservative-1792839815`（PAPER，BUY home @0.67 限价，size 11.14，max loss $7.59 ≤ 20% risk budget）\n\n**T-2 复核要点**（4 源交叉，含当地一手源 QuiComo）：\n- 积分/状态：Como 第5（14分）主场不败近4主场仅失1球 vs Sassuolo 第13（8分）**客场10场不胜**（3平7负）\n- 伤停：Sassuolo 缺5人（含 Paz/Leysen 双 ACL、Koné 骨折）；Como 缺4人但仅深度损失；双方无停赛\n- missing-signals 必查项全部刷新：Serie A H2H 先验（3次交锋主队全胜，Como 主场 2-0/3-0）✅ 当季 form/profile ✅ 主场堡垒（反向适用）✅ 欧战夹击负荷（Como 10-21 欧冠 4-1 曼联仅3天间歇，已作 contrary 折扣，但不足以压过 Sassuolo 客场疲软+防线伤停）✅ → 允许 high confidence\n- 反面案例：轮换风险 + Sassuolo 全联赛唯一场场进球（100% BTTS），市场 draw 0.18 / away 0.14 定价尾部风险\n\nrun: t2-5779a34ab31851f3dc25fe82 · session_action=stop（terminal_completed），本 tick 结束"
+  }
+ ]
+}

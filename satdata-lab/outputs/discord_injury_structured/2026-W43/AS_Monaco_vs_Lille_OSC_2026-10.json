@@ -1,0 +1,64 @@
+{
+ "market_id": null,
+ "match": "AS Monaco vs Lille OSC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "Lille OSC",
+   "player": "Santos",
+   "type": "injury",
+   "detail": "ACL赛季报销",
+   "quote": "- Lille 攻击线严重减员：Santos（ACL 赛季报销）、Ueda、Igamane 缺阵，Sahraoui/Mbappé 存疑",
+   "message_id": "1563893598217445583",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Lille OSC",
+   "player": "Ueda",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lille 攻击线严重减员：Santos（ACL 赛季报销）、Ueda、Igamane 缺阵，Sahraoui/Mbappé 存疑",
+   "message_id": "1563893598217445583",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Lille OSC",
+   "player": "Igamane",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lille 攻击线严重减员：Santos（ACL 赛季报销）、Ueda、Igamane 缺阵，Sahraoui/Mbappé 存疑",
+   "message_id": "1563893598217445583",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Lille OSC",
+   "player": "Sahraoui",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Lille 攻击线严重减员：Santos（ACL 赛季报销）、Ueda、Igamane 缺阵，Sahraoui/Mbappé 存疑",
+   "message_id": "1563893598217445583",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Lille OSC",
+   "player": "Mbappé",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Lille 攻击线严重减员：Santos（ACL 赛季报销）、Ueda、Igamane 缺阵，Sahraoui/Mbappé 存疑",
+   "message_id": "1563893598217445583",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 2
+ },
+ "status": "ok"
+}

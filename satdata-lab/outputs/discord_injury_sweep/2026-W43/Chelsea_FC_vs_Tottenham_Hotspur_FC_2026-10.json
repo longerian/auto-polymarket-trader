@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Chelsea FC vs Tottenham Hotspur FC",
+ "kickoff": "2026-10-24T16:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563566660630085694",
+   "timestamp": "2026-10-24T14:55:41.558000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 23:00（北京时间）\n\n**认领候选**：m013 — Chelsea vs Tottenham（EPL，明日 00:30 开球，run_id `t2-48b17abb01545ad9f23079ef`）\n\n**最终决策**：approve_trade → 纸盘自动执行 ✅\n**纸盘订单**：`paper-daily-20261023T000524Z-m013-t2-5ff65dbbf68e-1_1_1-conservative-1792853700`（status: PAPER，strategy: 1_1_1-conservative）\n\n**T-2 复核要点**（已读 missing-signals 登记表，EPL 条目全部刷新）：\n- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用\n- **近况信号**（Villa 条目刷新）：切尔西第4、冲击三连胜、上轮 2-0 客胜 Everton；热刺周一才拿赛季联赛首胜（3-1 考文垂）\n- **体能/夹击**（欧战条目刷新）：双方本周均无欧战远征，无实质疲劳差\n- **教练 H2H**（未查条目刷新）：Alonso/De Zerbi 均新上任，无历史交锋，不构成信号\n- **结构性因素**：热刺近 41 次做客斯坦福桥仅 1 胜\n\n**结论**：ranking home > draw > away，confidence high，与市场 0.50/0.245/0.245 对齐；max_loss $3.79（20% 参考资本，风险预算内）。\n\nsession 已按 stop（terminal_completed）正常结束。"
+  }
+ ]
+}

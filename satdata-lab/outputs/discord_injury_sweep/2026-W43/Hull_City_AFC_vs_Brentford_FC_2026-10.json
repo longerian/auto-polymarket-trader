@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Hull City AFC vs Brentford FC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563885662711718031",
+   "timestamp": "2026-10-25T12:03:17.581000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 20:26（北京时间）\n\n**认领候选**：m004 — Hull City AFC vs Brentford FC（EPL，MKM Stadium，北京 22:00 开球，run t2-180fded27334d44bfe48bd2f）\n\n**最终决策**：⚠️ approve_trade 阶梯已完成，但自动执行被 **halted**（`automatic trading is halted by an open diagnostic`），订单未提交。session_action=stop，本次 tick 到此结束。\n\n**T-2 复核要点**（missing-signals 必查项已刷新）：\n- Hull 近 5 轮不胜（3负2平），且 7 人缺阵（Butland 肘伤、Targett 踝伤、Hughes/Gyabi/Mendy 等）\n- Brentford 客场不败、连续 10 场先破门；但 Yarmoliuk + Janelt 双停赛，Sangare+Jensen 新中场组合\n- Hull 主场不败是主要反面证据 → 排序 away > draw > home，confidence medium\n- EPL「低迷主队近况被淹没」条目已覆盖（Hull 不胜纪录进入 evidence）\n\n**纸盘/预检**：BUY away @ 0.59，size 12.59，max_loss ~7.58（conservative 1.1.1），preflight ready=true；**无订单号（执行被诊断开关阻断）**\n\n👉 建议人工核查 open diagnostic 状态；snapshot expires 2026-10-25T13:59Z（北京 21:59）。"
+  }
+ ]
+}

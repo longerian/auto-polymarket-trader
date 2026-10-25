@@ -1,0 +1,13 @@
+{
+ "market_id": "5436649",
+ "match": "Real Madrid CF vs RB Leipzig",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562519583246647306",
+   "timestamp": "2026-10-21T17:34:58.856000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 01:40（北京时间）\n\n**认领候选**：m007 — Real Madrid CF vs RB Leipzig（UCL，开球 10-22 03:00 北京时间，market 5436649）\n\n**T-2 复核要点**\n- 官方大名单（开球前约 6h 发布）：Mendy 未注册，Rodrygo、Asencio 伤缺为仅有关键缺席；Vinícius 解禁回归，Rüdiger 复出\n- 预测首发（Managing Madrid/AS 交叉）：Courtois; Valverde, Konaté, Rüdiger, Carreras; Tchouaméni, Güler, Diomande, Bellingham, Vinícius; Mbappé\n- 莱比锡：Ouédraogo、Guiu 伤缺；Baumgartner 出战存疑（当地媒体称可能替补奇兵）；上轮 0-6 惨败拜仁后远征，士气受挫；队长 Raum 回归\n- 天气（伯纳乌，21:00 CEST）：无降水、微风 ~15-17°C，无实质影响\n- missing-signals 登记表无 UCL/皇马同场景条目；轮换动机（联赛阶段第3轮双方均需分）、伤病、H2H/近况等通用必查项已刷新，无反向信号\n\n**最终决策**：研究结论 home > draw > away（高置信，与市场 0.80/0.12/0.08 一致）→ preflight 全部 gates 通过，产出 approve_trade snapshot（BUY home YES @0.81，size 9.35，max loss 7.65 USDC，conservative 1.1.1）\n\n**执行结果**：❌ `daily-auto-execute` 返回 **ExecutionRejected: request rejected**（exit 2），未产生订单。输出无结构化 reason 字段，仅一行拒绝信息——疑似 CLOB 网关/API 层拒绝，非策略 gate。\n\n**建议**：人工复查 `runs/20261020T000401Z/t2/m007/.../attempts/12158b87c312.../` 下的 strategy-plan 与 auto-execute 拒绝日志；该候选租约到期后由下次 tick 重试。"
+  }
+ ]
+}

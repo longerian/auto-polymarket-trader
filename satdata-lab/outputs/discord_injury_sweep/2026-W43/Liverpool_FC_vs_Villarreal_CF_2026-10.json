@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Liverpool FC vs Villarreal CF",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562158042777128972",
+   "timestamp": "2026-10-20T17:38:20.891000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 01:41（北京时间）\n\n**认领候选**：m005 — Liverpool FC vs Villarreal CF（UCL，安菲尔德，北京时间 03:00 开球）\n\n**T-2 复核要点**（missing-signals 登记表已读，无同联赛命中条目；T-24 伤情已全量刷新）：\n- 利物浦官方：Frimpong（新肌肉伤，或缺阵至11月间歇期后）+ Szoboszlai（旧伤复发）确认缺席\n- Sports Mole 阵容清单：利物浦另缺 Ekitike/Bradley/Leoni；黄潜缺 Nicolas Pepe、Buchanan\n- 临场变数：£34m 新援 Munoz 周一缺席训练（护膝），出场存疑 → 主队伤病堆积是主要逆风\n- 利物浦 UCL 两战全胜（6分），主力框架（Alisson/范迪克/Wirtz/Isak）保持可用；黄潜 3 分、客场缺两人\n\n**最终决策**：approve_trade → 自动执行完成\n**纸盘订单**：`paper-daily-20261019T000423Z-m005-t2-d8b6216a740a-1_1_1-conservative-1792517868`（PAPER，BUY home YES @ 0.64，size 11.73，max loss $7.64，策略 conservative 1.1.1，gates 全部 eligible）\n\n无 missed。该候选已终态完成，本次 session 按 session_action==stop 结束。"
+  }
+ ]
+}

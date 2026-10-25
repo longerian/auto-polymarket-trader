@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Sporting CP vs LASK Linz",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562512129746010303",
+   "timestamp": "2026-10-21T17:05:21.803000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 01:05（北京时间）\n\n**认领候选**：m008 — Sporting CP vs LASK Linz（UCL，开球 10-22 03:00 北京时间）\n\n**最终决策**：approve_trade → daily-auto-execute ✅ eligible（conservative / bounded-loss）\n- 方向：BUY home（Sporting 胜）@ 0.75，size 10.07，max loss ≈ 7.65（risk budget 内）\n**纸盘订单号**：`paper-daily-20261020T000401Z-m008-t2-4eea38f5b71a-1_1_1-conservative-1792602294`（remote_status: PAPER）\n\n**T-2 复核要点**：\n- 伤停刷新：Sporting 缺 Nuno Santos（膝伤）、Zalazar（伤缺），主力框架完整；UEFA 官方 MD3 预测首发已刷新，无新增伤停/停赛信号\n- 近况：Sporting 上轮欧冠客胜 Lens 2-0、以逸待劳；LASK 状态低迷（多源一致：Sports Mole / UEFA / Yahoo / Flashscore / SI）\n- missing-signals 必查项（轮换动机、临近开赛阵容变化、illness）已刷新，无命中缺口\n- 局限：web_fetch 被阻断 + Tavily 配额耗尽，仅凭搜索快照交叉验证，研究置信定为 medium；与市场 home 0.74/0.75 定价一致（aligned）\n\n终态：terminal_completed，session 结束。"
+  }
+ ]
+}

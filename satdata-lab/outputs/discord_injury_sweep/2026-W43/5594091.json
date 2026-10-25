@@ -1,0 +1,25 @@
+{
+ "market_id": "5594091",
+ "match": "Manchester United vs AFC Bournemouth",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563886477547409429",
+   "timestamp": "2026-10-25T12:06:31.853000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 20:03（北京时间）\n\n**认领候选**：m006 / market 5594091（workflow wf-20261024T121158Z）\n\n**过程**：\n- T-24 研究缺失 → 走 sanctioned producer（k3-dispatch 单候选追补），status=completed_valid（native fallback，zai/glm-5.2），promote 成功\n- 重跑原始 daily-run 后输出 `session_action=stop / session_reason=budget_deferred`（tick 剩余预算 751s < 重研究阈值 840s）\n\n**最终决策**：无决策产出——候选已 durable requeue，租约释放、checkpoint 完好，归下一个 15 分钟 tick 认领续跑 T-2 阶梯。本次 session 按契约立即结束，不再调用 t2-dispatch。\n\n**纸盘订单**：无（未到 approve_trade）"
+  },
+  {
+   "id": "1563898013254942793",
+   "timestamp": "2026-10-25T12:52:22.180000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 20:58（北京时间）\n\n**认领候选**：m006 — 曼联 vs 伯恩茅斯（EPL，开球 22:00 北京时间，market 5594091）\n\n**最终状态**：⛔ blocker → session 终止\n- T-2 研究已完成并写入 durable checkpoint（research/m006.json）：排序 home > away > draw，与市场一致（0.40/0.32/0.27），但置信度仅 low——曼联 7 场不胜+8 人伤缺+H2H 对樱桃 6 场不败构成强反面证据\n- rerun 时发生 **budget_deferred**：occurrence 已被持久重排队，本 worker 租约已释放，claim_token 过期；按契约不再重跑任何命令\n\n**T-2 复核要点**：\n- ✅ 已读 missing-signals.md 并刷新必查项（伤病/首发/H2H/近况均重查）\n- ⚠️ web_fetch 与 tavily_extract 均不可用（网络封锁/配额超限），证据仅达搜索摘要级，故不给 high confidence\n- 下一个 15 分钟 tick 会自动重新认领并从研究断点继续\n\n**纸盘订单**：无（未到 approve_trade）"
+  },
+  {
+   "id": "1563905790144684153",
+   "timestamp": "2026-10-25T13:23:16.335000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 21:40（北京时间）\n\n**认领候选**：m006 — Manchester United vs AFC Bournemouth（EPL，开球 22:00）\n**最终决策**：terminal no_trade（T-2 复核未过交易门槛，候选终态）\n\n**T-2 复核要点**（ranking: away > draw > home，confidence: medium）\n- 🔴 曼联危机：7 场不胜（D3 L4），周中欧冠 1-4 惨败 Como，13 名/7 分（1986-87 以来最差开局），Carrick 下课边缘\n- ⚠️ 临场关键信号：队长 Bruno Fernandes 因公开批评主帅被**拿下首发**（Cunha 同遭弃用，Mount/Amad 首发）——典型接近开赛才公开的轮换/纪律信号\n- 🤕 曼联伤情：Shaw/Dorgu（左后卫全伤，至 11 月）、Ugarte（膝）、Mainoo（肌肉）缺阵，Sesko（胫骨）存疑\n- 🟢 伯恩茅斯：三连胜（含欧联 3-0 胜 AC 米兰），xG 联赛第三，Kroupi 伤愈复出；H2H 近 6 次联赛对曼联不败（W2 D4）\n- 🌧️ 老特拉福德：11°C、小雨、阵风 35kph，可正常进行，无明显偏置\n\n**纸盘订单**：无（no_trade 终态，未触发 auto-execute）"
+  }
+ ]
+}

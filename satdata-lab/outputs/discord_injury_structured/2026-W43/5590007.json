@@ -1,0 +1,94 @@
+{
+ "market_id": "5590007",
+ "match": "FC Internazionale Milano vs ACF Fiorentina",
+ "kickoff": "2026-10-25T11:30:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "FC Internazionale Milano",
+   "player": "Lautaro",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **T-2 伤停/轮换刷新**：Inter 缺 Lautaro（伤）、Luis Henrique（新伤）、Stones/Pavard/Jones；Chivu 为米兰德比预轮换（Esposito/Zielinski 或首发）；Fiorentina 缺 Parisi，Atta/Ranieri 预计缺席；Çalhanoglu 对紫百合生涯 7 球",
+   "message_id": "1563848211289083985",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Internazionale Milano",
+   "player": "Luis Henrique",
+   "type": "injury",
+   "detail": "新伤缺阵",
+   "quote": "- **T-2 伤停/轮换刷新**：Inter 缺 Lautaro（伤）、Luis Henrique（新伤）、Stones/Pavard/Jones；Chivu 为米兰德比预轮换（Esposito/Zielinski 或首发）；Fiorentina 缺 Parisi，Atta/Ranieri 预计缺席；Çalhanoglu 对紫百合生涯 7 球",
+   "message_id": "1563848211289083985",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Internazionale Milano",
+   "player": "Stones",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **T-2 伤停/轮换刷新**：Inter 缺 Lautaro（伤）、Luis Henrique（新伤）、Stones/Pavard/Jones；Chivu 为米兰德比预轮换（Esposito/Zielinski 或首发）；Fiorentina 缺 Parisi，Atta/Ranieri 预计缺席；Çalhanoglu 对紫百合生涯 7 球",
+   "message_id": "1563848211289083985",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Internazionale Milano",
+   "player": "Pavard",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **T-2 伤停/轮换刷新**：Inter 缺 Lautaro（伤）、Luis Henrique（新伤）、Stones/Pavard/Jones；Chivu 为米兰德比预轮换（Esposito/Zielinski 或首发）；Fiorentina 缺 Parisi，Atta/Ranieri 预计缺席；Çalhanoglu 对紫百合生涯 7 球",
+   "message_id": "1563848211289083985",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Internazionale Milano",
+   "player": "Jones",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **T-2 伤停/轮换刷新**：Inter 缺 Lautaro（伤）、Luis Henrique（新伤）、Stones/Pavard/Jones；Chivu 为米兰德比预轮换（Esposito/Zielinski 或首发）；Fiorentina 缺 Parisi，Atta/Ranieri 预计缺席；Çalhanoglu 对紫百合生涯 7 球",
+   "message_id": "1563848211289083985",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "ACF Fiorentina",
+   "player": "Parisi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **T-2 伤停/轮换刷新**：Inter 缺 Lautaro（伤）、Luis Henrique（新伤）、Stones/Pavard/Jones；Chivu 为米兰德比预轮换（Esposito/Zielinski 或首发）；Fiorentina 缺 Parisi，Atta/Ranieri 预计缺席；Çalhanoglu 对紫百合生涯 7 球",
+   "message_id": "1563848211289083985",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "ACF Fiorentina",
+   "player": "Atta",
+   "type": "injury",
+   "detail": "预计缺席",
+   "quote": "- **T-2 伤停/轮换刷新**：Inter 缺 Lautaro（伤）、Luis Henrique（新伤）、Stones/Pavard/Jones；Chivu 为米兰德比预轮换（Esposito/Zielinski 或首发）；Fiorentina 缺 Parisi，Atta/Ranieri 预计缺席；Çalhanoglu 对紫百合生涯 7 球",
+   "message_id": "1563848211289083985",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "ACF Fiorentina",
+   "player": "Ranieri",
+   "type": "injury",
+   "detail": "预计缺席",
+   "quote": "- **T-2 伤停/轮换刷新**：Inter 缺 Lautaro（伤）、Luis Henrique（新伤）、Stones/Pavard/Jones；Chivu 为米兰德比预轮换（Esposito/Zielinski 或首发）；Fiorentina 缺 Parisi，Atta/Ranieri 预计缺席；Çalhanoglu 对紫百合生涯 7 球",
+   "message_id": "1563848211289083985",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

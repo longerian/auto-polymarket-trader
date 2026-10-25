@@ -1,0 +1,64 @@
+{
+ "market_id": null,
+ "match": "AS Roma vs ŠK Slovan Bratislava",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "AS Roma",
+   "player": "Dybala",
+   "type": "injury",
+   "detail": "肌肉伤缺阵",
+   "quote": "- 伤停刷新：Roma 缺 Dybala（肌肉）、Koné（大腿）、门将 Svilar（手指骨折，Gollini 代打）；Cristante 信源冲突（Sky/Retesport 称已回大名单但末练单独训练），不改变排序",
+   "message_id": "1562153581975707760",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "AS Roma",
+   "player": "Koné",
+   "type": "injury",
+   "detail": "大腿伤缺阵",
+   "quote": "- 伤停刷新：Roma 缺 Dybala（肌肉）、Koné（大腿）、门将 Svilar（手指骨折，Gollini 代打）；Cristante 信源冲突（Sky/Retesport 称已回大名单但末练单独训练），不改变排序",
+   "message_id": "1562153581975707760",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "AS Roma",
+   "player": "Svilar",
+   "type": "injury",
+   "detail": "手指骨折缺阵",
+   "quote": "- 伤停刷新：Roma 缺 Dybala（肌肉）、Koné（大腿）、门将 Svilar（手指骨折，Gollini 代打）；Cristante 信源冲突（Sky/Retesport 称已回大名单但末练单独训练），不改变排序",
+   "message_id": "1562153581975707760",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "AS Roma",
+   "player": "Cristante",
+   "type": "doubt",
+   "detail": "信源冲突",
+   "quote": "- 伤停刷新：Roma 缺 Dybala（肌肉）、Koné（大腿）、门将 Svilar（手指骨折，Gollini 代打）；Cristante 信源冲突（Sky/Retesport 称已回大名单但末练单独训练），不改变排序",
+   "message_id": "1562153581975707760",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "AS Roma",
+   "player": "Malen",
+   "type": "return",
+   "detail": "停赛结束回归首发",
+   "quote": "- 阵容：Malen 停赛结束回归首发；Slovan（Yaya Touré）0 分、场均失 3.6 球、UCL 史上唯一开局 10 连败",
+   "message_id": "1562153581975707760",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 0,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

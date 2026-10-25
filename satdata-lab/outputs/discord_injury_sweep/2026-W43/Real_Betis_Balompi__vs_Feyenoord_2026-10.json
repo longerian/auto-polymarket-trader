@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Real Betis Balompié vs Feyenoord",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562511434737393726",
+   "timestamp": "2026-10-21T17:02:36.100000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 01:01（北京时间）\n\n**认领候选**：m006 — Real Betis vs Feyenoord（UCL，开球 10-22 03:00，La Cartuja）\n- run_id: t2-11c9f50df969888471c0d3ed，market 5436600\n\n**最终决策**：✅ approve_trade → 自动执行（PAPER）\n- 策略：football_1x2_bounded_loss（conservative），BUY home @ 0.60，规模 12.50，最大损失 $7.65（风险预算内）\n- **纸盘订单号**：`paper-daily-20261020T000401Z-m006-t2-9652a69d6d06-1_1_1-conservative-1792602126`（remote_status: PAPER）\n\n**T-2 复核要点**（missing-signals 已读取，无同联赛命中；未覆盖项未给 high confidence，定 medium）：\n- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）\n- 首发刷新（开赛日荷语本地源 FCUpdate/VoetbalNieuws）：Feyenoord 主力尽数回归（Valente 戴袖标），Betis 中后场轮换（Bartra/Natan/Roca），无 illness/停赛新增\n- 论据：Betis 欧冠两连胜 + H2H 上季 2-1 胜 + Feyenoord 客战西班牙 12 场仅 3 胜 8 负；反面：Betis 刚 2-5 负巴萨、防线轮换默契存疑，Feyenoord 五连胜状态火热\n- 天气：塞维利亚 ~25°C、降雨 4%，无实质影响；草皮质量差被荷媒点名（轻微中性因素）\n\nsession_action=stop（terminal_completed），本次 tick 结束。"
+  }
+ ]
+}

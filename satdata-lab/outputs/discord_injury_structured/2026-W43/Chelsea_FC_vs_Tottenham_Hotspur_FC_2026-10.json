@@ -1,0 +1,104 @@
+{
+ "market_id": null,
+ "match": "Chelsea FC vs Tottenham Hotspur FC",
+ "kickoff": "2026-10-24T16:30:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Maddison",
+   "type": "doubt",
+   "detail": "缺训3天存疑",
+   "quote": "- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用",
+   "message_id": "1563566660630085694",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Bentancur",
+   "type": "suspension",
+   "detail": "停赛（3场第2场）",
+   "quote": "- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用",
+   "message_id": "1563566660630085694",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Udogie",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用",
+   "message_id": "1563566660630085694",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Bergvall",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用",
+   "message_id": "1563566660630085694",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Savio",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用",
+   "message_id": "1563566660630085694",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Porro",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用",
+   "message_id": "1563566660630085694",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Tottenham Hotspur FC",
+   "player": "Robertson",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用",
+   "message_id": "1563566660630085694",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Chelsea FC",
+   "player": "Martinez",
+   "type": "injury",
+   "detail": "下巴手术缺数周",
+   "quote": "- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用",
+   "message_id": "1563566660630085694",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Chelsea FC",
+   "player": "Reece James",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- **阵容/伤停**：热刺 Maddison 存疑（缺训3天）、Bentancur 停赛（3场第2场）、Udogie/Bergvall/Savio 缺阵，Porro/Robertson 复出；切尔西仅 Martinez（下巴手术缺数周，Penders 顶替）、Reece James 长期缺阵，Gusto 可用",
+   "message_id": "1563566660630085694",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "ok"
+}

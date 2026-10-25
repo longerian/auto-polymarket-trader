@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Borussia Dortmund vs Eintracht Frankfurt",
+ "kickoff": "2026-10-24T16:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563569480028921902",
+   "timestamp": "2026-10-24T15:06:53.755000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 23:24（北京时间）\n\n**认领候选**：m012 — 多特蒙德 vs 法兰克福（德甲第7轮，北京时间 10/25 00:30 开球）\n**最终决策**：✅ approve_trade（auto 变体，gates 全过）\n\n**T-2 复核要点**\n- 多特仅两人缺席（Karetsas 脚踝韧带伤、Prates 肌肉问题，均边缘轮换），Schlotterbeck 带伤预计首发；两家本地独立信源（RUHR24 / Ruhr Nachrichten，均 10/24 当日）交叉确认无主力伤停恶化\n- 积分态势：多特 6 轮不败列第 2（11:4），法兰克福第 12（10:16、净胜 -6）\n- 折扣项：多特周中欧冠远征巴库 + Schlotterbeck 脚踝未愈；法兰克福对强队有爆发先例 → 置信度 medium（非 high），与市场 home 0.65 方向一致\n- missing-signals 登记表无德甲命中条目\n\n**纸盘订单**：`paper-daily-20261023T000524Z-m012-t2-9300562343ae-1_1_1-conservative-1792854372`（PAPER，BUY home @0.66，11.30 股，max loss $7.58）\n\nsession_action=stop，本 tick 结束；兄弟候选归下一个 15 分钟 tick。"
+  }
+ ]
+}

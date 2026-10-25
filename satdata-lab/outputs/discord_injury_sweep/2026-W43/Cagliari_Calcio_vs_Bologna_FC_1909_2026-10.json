@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Cagliari Calcio vs Bologna FC 1909",
+ "kickoff": "2026-10-24T13:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563509378928345169",
+   "timestamp": "2026-10-24T11:08:04.536000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 19:30（北京时间）\n\n**认领候选**：m001 — Cagliari vs Bologna（Serie A，开球 21:00）\n**最终决策**：终态 no_trade（T-2 复核判定，候选在本 workflow 内终结，无订单提交）\n\n**T-2 复核要点**\n- 伤停刷新（Sky Sport 10/24 晨 + DAZN 10/23 双源一致）：Bologna 缺 Orsolini、Piccoli、Holm 三名攻击/边路主力，Odgaard 伪九号为妥协方案；Cagliari 仅缺 Felici/Idrissi（长期），无停赛\n- Form/积分：Cagliari 第 7（主场 3 战 1 负），但上轮 0-4 惨败 Monza；Bologna 第 15、开局 4 轮 3 轮不进球\n- 反向信号（missing-signals 必查项已刷新）：Bologna 近两次做客撒丁岛全胜零封；市场三向几乎持平（home 0.33 / draw 0.32 / away 0.36），away 微弱热门\n- 天气无实质影响；教练 H2H 无数据，列入 limitations\n- 结论：证据轻微偏 home 但置信 low，无可辩护定价优势 → no_trade\n\n**纸盘订单**：无"
+  }
+ ]
+}

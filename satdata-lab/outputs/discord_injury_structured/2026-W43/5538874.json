@@ -1,0 +1,24 @@
+{
+ "market_id": "5538874",
+ "match": "Real Racing Club vs RCD Espanyol",
+ "kickoff": "2026-10-24T14:15:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Real Racing Club",
+   "player": "Eriksson",
+   "type": "injury",
+   "detail": "康复中缺阵",
+   "quote": "- 伤停刷新：Racing 除 Eriksson（康复中）外全员可用，Pablo García 预计回到首发；Espanyol 官方 24 人名单全员到齐（Puado、Edu Expósito、Dmitrović 在列），无新增停赛/伤缺",
+   "message_id": "1563542240293294082",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

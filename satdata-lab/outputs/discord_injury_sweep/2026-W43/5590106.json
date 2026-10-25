@@ -1,0 +1,13 @@
+{
+ "market_id": "5590106",
+ "match": "Genoa CFC vs Venezia FC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563890714566328461",
+   "timestamp": "2026-10-25T12:23:22.037000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 20:34（北京时间）\n\n**认领候选**：m009 — Genoa CFC vs Venezia FC（Serie A，开球 22:00，market 5590106，run_id t2-44cff443030cf865108f2cc0）\n\n**最终决策**：approve_trade 快照已生成（BUY home 0.45 × 8.19 shares，max_loss $3.79，conservative 模式，preflight ready、无 blockers），但执行被拦截 —— `daily-auto-execute` 返回 **halted：\"automatic trading is halted by an open diagnostic\"**，session_action=stop。**未提交任何真实订单**。\n\n**T-2 复核要点**：\n- Genoa 第17位（7轮4分，1胜1平5负），本赛季 5 个联赛进球中 4 个来自主场 Ferraris；Colombo 伤愈召回，但 Frendrup/Traoré/Ehizibue 缺阵，Puczka 客串左路（DAZN/fantacalcio/gazzetta 交叉）\n- Venezia：Nicola 赛前发布会确认 Busio、Bella-Kotchap 复出，Mazzocchi 存疑；Bašić/Sohm/Kike Pérez 缺阵；国际比赛日后两队均有亮眼胜场（Sports Mole）\n- missing-signals Serie A 必查项已刷新：当季 form/classifica 已入 evidence；H2H 细节（第10次 Serie A 交手）未能逐条提取 → 置信度封顶 medium 并记入 limitations\n- 排序 home > draw > away，与市场（0.44/0.29/0.27）aligned\n\n**纸盘订单**：无（无 remote_order_id）⚠️ 诊断开启导致 halt，建议人工检查诊断状态后决定是否补执行；本 session 按 stop 契约终止，不再认领下一个。"
+  }
+ ]
+}

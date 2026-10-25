@@ -1,0 +1,114 @@
+{
+ "market_id": null,
+ "match": "Royale Union Saint-Gilloise vs Hapoel Be'er Sheva FC",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Royale Union Saint-Gilloise",
+   "player": "Hurtevent",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Royale Union Saint-Gilloise",
+   "player": "Zorgane",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Royale Union Saint-Gilloise",
+   "player": "Rodriguez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Royale Union Saint-Gilloise",
+   "player": "Mac Allister",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Royale Union Saint-Gilloise",
+   "player": "Sykes",
+   "type": "doubt",
+   "detail": "肩伤待评估",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Royale Union Saint-Gilloise",
+   "player": "Florucz",
+   "type": "return",
+   "detail": "停赛复出",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Hapoel Be'er Sheva FC",
+   "player": "Biton",
+   "type": "injury",
+   "detail": "缺阵（心脏）",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Hapoel Be'er Sheva FC",
+   "player": "Nachmias",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Hapoel Be'er Sheva FC",
+   "player": "Ventura",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Hapoel Be'er Sheva FC",
+   "player": "Joao Victor",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：USG 缺 Hurtevent/Zorgane/Rodriguez/Mac Allister，Sykes 肩伤待评估，Florucz 停赛复出；Hapoel 缺 Biton（心脏）、Nachmias、Ventura、Joao Victor —— 比赛日聚合源确认无新增利空",
+   "message_id": "1562851087071842345",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 4,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

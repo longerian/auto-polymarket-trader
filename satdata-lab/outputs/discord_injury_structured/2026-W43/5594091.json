@@ -1,0 +1,74 @@
+{
+ "market_id": "5594091",
+ "match": "Manchester United vs AFC Bournemouth",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Manchester United",
+   "player": "Shaw",
+   "type": "injury",
+   "detail": "缺阵（左后卫，至11月）",
+   "quote": "- 🤕 曼联伤情：Shaw/Dorgu（左后卫全伤，至 11 月）、Ugarte（膝）、Mainoo（肌肉）缺阵，Sesko（胫骨）存疑",
+   "message_id": "1563905790144684153",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Manchester United",
+   "player": "Dorgu",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 🤕 曼联伤情：Shaw/Dorgu（左后卫全伤，至 11 月）、Ugarte（膝）、Mainoo（肌肉）缺阵，Sesko（胫骨）存疑",
+   "message_id": "1563905790144684153",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Manchester United",
+   "player": "Ugarte",
+   "type": "injury",
+   "detail": "膝伤缺阵",
+   "quote": "- 🤕 曼联伤情：Shaw/Dorgu（左后卫全伤，至 11 月）、Ugarte（膝）、Mainoo（肌肉）缺阵，Sesko（胫骨）存疑",
+   "message_id": "1563905790144684153",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Manchester United",
+   "player": "Mainoo",
+   "type": "injury",
+   "detail": "肌肉伤缺阵",
+   "quote": "- 🤕 曼联伤情：Shaw/Dorgu（左后卫全伤，至 11 月）、Ugarte（膝）、Mainoo（肌肉）缺阵，Sesko（胫骨）存疑",
+   "message_id": "1563905790144684153",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Manchester United",
+   "player": "Sesko",
+   "type": "doubt",
+   "detail": "胫骨伤存疑",
+   "quote": "- 🤕 曼联伤情：Shaw/Dorgu（左后卫全伤，至 11 月）、Ugarte（膝）、Mainoo（肌肉）缺阵，Sesko（胫骨）存疑",
+   "message_id": "1563905790144684153",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AFC Bournemouth",
+   "player": "Kroupi",
+   "type": "return",
+   "detail": "伤愈复出",
+   "quote": "- 🟢 伯恩茅斯：三连胜（含欧联 3-0 胜 AC 米兰），xG 联赛第三，Kroupi 伤愈复出；H2H 近 6 次联赛对曼联不败（W2 D4）",
+   "message_id": "1563905790144684153",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 0,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

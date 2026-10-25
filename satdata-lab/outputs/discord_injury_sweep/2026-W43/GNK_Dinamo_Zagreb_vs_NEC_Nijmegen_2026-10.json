@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "GNK Dinamo Zagreb vs NEC Nijmegen",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "messages": [
+  {
+   "id": "1562859529476120652",
+   "timestamp": "2026-10-22T16:05:48.353000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 00:12（北京时间）\n\n**认领候选**：m005 — GNK Dinamo Zagreb vs NEC（UEL 联赛阶段第3轮，开赛 00:45）\n\n**最终决策**：approve_trade → 纸盘提交成功\n- 订单号：`paper-daily-20261021T000543Z-m005-t2-35528520ccd8-1_1_1-conservative-1792685075`（PAPER）\n- 策略：conservative / BUY home YES 11.56 份 @ 0.65，max loss $7.65（风险预算 0.20 内），到期 16:44Z\n\n**T-2 复核要点**：\n- NEC 伤停严重：Tadić（小腿，10/15 欧战伤退）、Nuytinck（踝）、Emre Mor（腹股沟）、Thomas 停赛（Soccernews.nl + FotMob 交叉）\n- 形态悬殊：Dinamo 主场 4 连胜/9 场不败、上轮 5-1 胜 Slaven；NEC 近 8 场不胜、连续 14 场丢球、客场 6 连丢（OneFootball/Playmakerstats + Gelderlander 本地报）\n- missing-signals 登记表无命中本场的有效必查项（UEL 次回合轮换场景不适用于联赛阶段）\n- contrary case：Dinamo 欧联前两轮仅 1 分、存在欧战轮换先例，draw 为第二排序；与市场（home 0.64/0.20/0.15）方向一致，high confidence\n\n候选终态已到，session 结束；兄弟候选归下一个 15 分钟 tick。"
+  }
+ ]
+}

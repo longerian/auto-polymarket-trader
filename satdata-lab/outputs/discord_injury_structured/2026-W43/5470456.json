@@ -1,0 +1,84 @@
+{
+ "market_id": "5470456",
+ "match": "Celtic FC vs RC Celta de Vigo",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Celtic FC",
+   "player": "CCV",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 反面：凯尔特人本赛季欧战状态低迷（近 5 场 W-L-W-L-L），且 CCV/Johnston 伤缺、预计替补后防线，市场三方价差极窄（home 0.39 / draw 0.27 / away 0.34），无明确 edge",
+   "message_id": "1562896363686207551",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Celtic FC",
+   "player": "Johnston",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 反面：凯尔特人本赛季欧战状态低迷（近 5 场 W-L-W-L-L），且 CCV/Johnston 伤缺、预计替补后防线，市场三方价差极窄（home 0.39 / draw 0.27 / away 0.34），无明确 edge",
+   "message_id": "1562896363686207551",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RC Celta de Vigo",
+   "player": "Borja Iglesias",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 凯尔特人周日联赛 7-1 血洗 Hearts、主场气势强；塞尔塔欧战客场至今不胜且锋线减员严重（Borja Iglesias、Miguel Román、Starfelt、Núñez/Anxo Rodríguez 均缺阵）→ 主队小幅占优",
+   "message_id": "1562896363686207551",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RC Celta de Vigo",
+   "player": "Miguel Román",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 凯尔特人周日联赛 7-1 血洗 Hearts、主场气势强；塞尔塔欧战客场至今不胜且锋线减员严重（Borja Iglesias、Miguel Román、Starfelt、Núñez/Anxo Rodríguez 均缺阵）→ 主队小幅占优",
+   "message_id": "1562896363686207551",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RC Celta de Vigo",
+   "player": "Starfelt",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 凯尔特人周日联赛 7-1 血洗 Hearts、主场气势强；塞尔塔欧战客场至今不胜且锋线减员严重（Borja Iglesias、Miguel Román、Starfelt、Núñez/Anxo Rodríguez 均缺阵）→ 主队小幅占优",
+   "message_id": "1562896363686207551",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RC Celta de Vigo",
+   "player": "Núñez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 凯尔特人周日联赛 7-1 血洗 Hearts、主场气势强；塞尔塔欧战客场至今不胜且锋线减员严重（Borja Iglesias、Miguel Román、Starfelt、Núñez/Anxo Rodríguez 均缺阵）→ 主队小幅占优",
+   "message_id": "1562896363686207551",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RC Celta de Vigo",
+   "player": "Anxo Rodríguez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 凯尔特人周日联赛 7-1 血洗 Hearts、主场气势强；塞尔塔欧战客场至今不胜且锋线减员严重（Borja Iglesias、Miguel Román、Starfelt、Núñez/Anxo Rodríguez 均缺阵）→ 主队小幅占优",
+   "message_id": "1562896363686207551",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 5,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

@@ -1,0 +1,13 @@
+{
+ "market_id": "5590057",
+ "match": "Atalanta BC vs Frosinone Calcio",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563889609069568154",
+   "timestamp": "2026-10-25T12:18:58.466000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 20:31（北京时间）\n\n**认领候选**：m008 — Atalanta BC vs Frosinone Calcio（意甲第8轮，开球 22:00，market 5590057）\n\n**最终决策**：approve_trade（已出精确批准快照）→ 自动执行被拦截，**未下单**\n- 策略：BUY home (Atalanta) 7.11 份 @ 0.52，最大损失 $3.79，到期 21:59\n- daily-auto-execute 返回 `halted`：**\"automatic trading is halted by an open diagnostic\"**（存在未关闭的诊断挂起了自动交易）\n\n**T-2 复核要点**：\n- 伤停刷新：Atalanta 缺 Hien/Scalvini/Kossounou/Pompei/Kolašinac（Goal.com IT + infobetting 双源）\n- 欧战负荷：周四远征阿姆斯特丹 0-2 负 Ajax（Corriere dello Sport），三天即战联赛——欧战夹击场景已按 missing-signals 必查项覆盖\n- 对手状态：Frosinone 13 分列第 4，上轮 4-2 Sassuolo（Raimondo 帽子戏法）\n- 排序 home > away > draw，与市场一致（home 0.52 / draw 0.22 / away 0.25）；因 H2H 与官方积分榜未能直接核实（web_fetch 被 DNS 拦截 + Tavily 配额耗尽，Serie A missing-signal 命中），置信度封顶 **medium**\n\n**纸盘订单号**：无（执行 halted，remote_order_id = null）\n\n⚠️ `session_action=stop`，本 tick 到此结束。建议人工检查挂起的 diagnostic 状态后再恢复自动交易。"
+  }
+ ]
+}

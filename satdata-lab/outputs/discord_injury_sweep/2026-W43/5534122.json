@@ -1,0 +1,13 @@
+{
+ "market_id": "5534122",
+ "match": "Arsenal FC vs Everton FC",
+ "kickoff": "2026-10-24T14:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563531641765503017",
+   "timestamp": "2026-10-24T12:36:32.410000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 20:50（北京时间）\n\n**认领候选**：m008 — Arsenal FC vs Everton FC（EPL，今晚 22:00 开球，market 5534122）\n\n**最终决策**：❌ 阶梯走到 `approve_trade` 后终态失败（`investigate` / `terminal_failed`），**未提交任何订单**\n\n**过程与 T-2 复核要点**：\n- 必查项已全部刷新（EPL 命中 missing-signals 三条）：\n  - 近况信号：Arsenal 联赛 W W W L W W、主场 6 连胜仅失 2 球；Everton 上轮 0-2 首败、近 6 轮仅 1 胜\n  - 欧战夹击：Arsenal 周中客战拜仁 2-2（Arteta 自认「6 天 3 赛」），Saka 四头肌伤缺 6-8 周、Saliba/Tzolis 缺阵，但 matchday 报道确认不大轮换\n  - 教练 H2H：双方发布会互认难打，但 Everton 对 Arsenal 已 7 场不胜、客场对 Arsenal 近 30 场仅 1 胜\n- 研究结论 home > draw > away（high，与市场 0.67/0.68 对齐），research JSON 已写入\n- 第一次 rerun 已产出 approve_trade preflight：BUY home @0.68，size 10.98，max loss $7.59（conservative，ready=true）\n- 第二次 rerun（为获取 auto_execute_command）遇 `ConnectTimeout: operation failed`，输出 `session_action=stop / terminal_failed`，按契约立即终止，未执行 daily-auto-execute，无纸盘订单号\n\n**建议**：人工检查网络/API 连通性后复核 m008 的状态与快照（strategy `daily-20261023T000524Z-m008-t2-dd77b4fbe4b2-1_1_1-conservative`），确认是否需要下一个 tick 重试或人工处理。"
+  }
+ ]
+}

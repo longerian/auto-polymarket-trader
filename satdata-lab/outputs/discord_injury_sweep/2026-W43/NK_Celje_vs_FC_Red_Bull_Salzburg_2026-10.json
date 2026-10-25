@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "NK Celje vs FC Red Bull Salzburg",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562878376224497717",
+   "timestamp": "2026-10-22T17:20:41.768000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 01:21（北京时间）\n\n**认领候选**：m017 — NK Celje vs FC Red Bull Salzburg（UEL，开球 10-23 03:00）\n**最终决策**：approve_trade → 自动执行（纸盘）\n**订单号**：`paper-daily-20261021T000543Z-m017-t2-6fef1a0d289d-1_1_1-conservative-1792689615`（PAPER，BUY away @0.65，size 11.56，max loss $7.65，policy eligible）\n\n**T-2 复核要点**：\n- 排序：away > draw > home，置信 medium，与市场一致\n- Celje：联赛阶段 0 分（0-2 勒沃库森、0-3 奥莫尼亚），Željković 上任 5 场仅 1 球，国内第 6 落后 9 分——进攻危机\n- Salzburg：本赛季客场不败（9 场 5 胜 4 平），近 6 个客场 5 次零封，米兰 0-4 后周末 3-0 反弹\n- 伤停刷新：Salzburg 缺 Veratschnig/Omoregie/Aguilar，Konate 病情存疑（不动核心）；Celje Sirvys 复出、Kramer 可能回归\n- missing-signals 闭环：UEL 轮换/欧战夹击信号已在 T-2 刷新，无同场景未覆盖项；未给 high（斯洛文尼亚语一手源未能检索到 + 平局反面案例非平凡）"
+  }
+ ]
+}

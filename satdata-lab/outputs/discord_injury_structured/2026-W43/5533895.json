@@ -1,0 +1,114 @@
+{
+ "market_id": "5533895",
+ "match": "1. FC Köln vs FC Schalke 04",
+ "kickoff": "2026-10-24T13:30:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "1. FC Köln",
+   "player": "Dallinga",
+   "type": "injury",
+   "detail": "十字韧带缺阵",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "1. FC Köln",
+   "player": "Ache",
+   "type": "doubt",
+   "detail": "大腿伤存疑",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "1. FC Köln",
+   "player": "Hubers",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "1. FC Köln",
+   "player": "van den Berg",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "1. FC Köln",
+   "player": "Skhiri",
+   "type": "doubt",
+   "detail": "带伤",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FC Schalke 04",
+   "player": "Sylla",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FC Schalke 04",
+   "player": "Karaman",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FC Schalke 04",
+   "player": "Ljubicic",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FC Schalke 04",
+   "player": "Wöber",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FC Schalke 04",
+   "player": "Dzeko",
+   "type": "doubt",
+   "detail": "出战存疑",
+   "quote": "- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）",
+   "message_id": "1563520926530932767",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 4,
+  "home_doubt": 2,
+  "away_doubt": 1
+ },
+ "status": "ok"
+}

@@ -1,0 +1,64 @@
+{
+ "market_id": "4182985",
+ "match": "Levante UD vs Athletic Club",
+ "kickoff": "2026-10-21T18:00:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "Athletic Club",
+   "player": "Nico Williams",
+   "type": "return",
+   "detail": "伤愈回归",
+   "quote": "- **伤停刷新**：Athletic 官方 23 人名单——Nico Williams 伤愈回归（利好 away）；Djaló、Sancet、Guruzeta、Egiluz 四名攻击手缺阵（火力受损，限制置信至 medium）",
+   "message_id": "1562496556127494237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Athletic Club",
+   "player": "Djaló",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**：Athletic 官方 23 人名单——Nico Williams 伤愈回归（利好 away）；Djaló、Sancet、Guruzeta、Egiluz 四名攻击手缺阵（火力受损，限制置信至 medium）",
+   "message_id": "1562496556127494237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Athletic Club",
+   "player": "Sancet",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**：Athletic 官方 23 人名单——Nico Williams 伤愈回归（利好 away）；Djaló、Sancet、Guruzeta、Egiluz 四名攻击手缺阵（火力受损，限制置信至 medium）",
+   "message_id": "1562496556127494237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Athletic Club",
+   "player": "Guruzeta",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**：Athletic 官方 23 人名单——Nico Williams 伤愈回归（利好 away）；Djaló、Sancet、Guruzeta、Egiluz 四名攻击手缺阵（火力受损，限制置信至 medium）",
+   "message_id": "1562496556127494237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Athletic Club",
+   "player": "Egiluz",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**：Athletic 官方 23 人名单——Nico Williams 伤愈回归（利好 away）；Djaló、Sancet、Guruzeta、Egiluz 四名攻击手缺阵（火力受损，限制置信至 medium）",
+   "message_id": "1562496556127494237",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 4,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

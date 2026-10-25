@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Atlético Madrid vs Deportivo A Coruña",
+ "kickoff": "2026-10-24T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563598971702739106",
+   "timestamp": "2026-10-24T17:04:05.118000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 01:00（北京时间）\n\n**认领候选**：m017 — Atlético Madrid vs Deportivo A Coruña（La Liga J10，开赛 10-25 03:00 北京时间）\n\n**最终决策**：⛔ **blocked / investigate（session_action=stop）**，无订单提交\n\n**过程**：\n- T-2 研究完成并写入 research/m017.json：排名 home > draw > away，confidence medium，与市场一致（home 0.76/0.77）\n- T-2 复核要点：\n  - Atlético 3 bajas（Koke/Romero/Cardoso，AS.com 赛前训练确认）——唯一反向信号，计入 contrary_case\n  - Depor 十月状态滑坡（El Ideal Gallego 本地源 10/20 覆盖）；missing-signals 中 Depor 病毒条目已专门刷新检索，未发现新疫情证据\n  - 局限：tavily 配额耗尽 + DNS 屏蔽多个站点，证据依赖搜索快照（AS/BeSoccer/The Mirror ES/本地媒体），故未给 high confidence\n- 研究已被采纳，preflight 走到 ready（auto 模式草稿：BUY home @0.77，size 9.68，max loss $7.54，conservative 策略）——但快照构建时 **Polymarket data-api positions 拉取持续返回 HTTPStatusError**（三次重试均失败，gamma-api 正常、data-api 异常），候选以 `terminal_failed` 终止\n\n**纸盘订单**：无（未到 approve_trade 快照，未执行任何远程写）\n\n**建议人工补查**：`data-api.polymarket.com` positions 端点故障是否为暂时性限流/故障；run_id `t2-e40b3b65b152da3e8b691383`（lease 已于 18:00Z 到期，候选可由下个 occurrence 重试）。"
+  }
+ ]
+}

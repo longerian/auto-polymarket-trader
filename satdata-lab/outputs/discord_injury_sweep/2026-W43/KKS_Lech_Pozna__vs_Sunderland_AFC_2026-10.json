@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "KKS Lech Poznań vs Sunderland AFC",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "messages": [
+  {
+   "id": "1562860974518837359",
+   "timestamp": "2026-10-22T16:11:32.878000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 00:10（北京时间）\n\n**认领候选**：m007 — KKS Lech Poznań vs Sunderland AFC（UEL，开赛 2026-10-23 00:45 北京时间）\n**run_id**: t2-b08dba78df17c0244790b7dd\n\n**最终决策**：approve_trade → 纸盘自动执行成功 ✅\n- 方向：BUY away（Sunderland），限价 0.53，规模 7.04，模式 conservative\n- 纸盘订单号：`paper-daily-20261021T000543Z-m007-t2-421b0e995d1d-1_1_1-conservative-1792685404`（状态 PAPER，风险预算 max_loss 3.82）\n\n**T-2 复核要点**（研究 medium confidence，与市场对齐）：\n- Lech 欧战崩盘：UEL 前两轮 0 进 8 失（0-4 Palace、0-4 Leverkusen），UEL 正赛 5 连败、近 4 场零进球，近 6 个 UEL 主场 1 胜 5 负（Flashscore/LWOS/SportGrill 三源交叉）\n- Lech 伤停：Sayyadmanesh、Douglas、Gholizadeh 缺阵，Monka 存疑；Murawski 解禁复出\n- Sunderland 欧战 2/2 全胜（仅 3 次射正被射，全 UEL 最少）；Brobbey 不出场，Isidor/Meunier 或替补；Danso 停赛仅限国内联赛，本场可出场\n- 反面证据：Lech 国内 Ekstraklasa 排第 2 且上轮 6-1 大胜（Rodríguez 2球3助）；Sunderland 英超垫底 4 连败、客场仅 1 胜——故仅 medium confidence\n- missing-signals 登记表已读：无同联赛命中条目；轮换/伤停/首发类信号已按 T-2 契约重新刷新（发布者双源 + 聚合器核对），未沿用 T-24 旧结论\n- 限制：波兰语本地源直接抓取被网络阻断，本地球队新闻经由两家独立英文预览（引用双方发布会）交叉验证"
+  }
+ ]
+}

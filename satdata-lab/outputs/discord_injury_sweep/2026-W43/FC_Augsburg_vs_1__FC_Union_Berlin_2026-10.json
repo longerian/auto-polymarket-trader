@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "FC Augsburg vs 1. FC Union Berlin",
+ "kickoff": "2026-10-24T13:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563519739509088338",
+   "timestamp": "2026-10-24T11:49:14.691000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 19:57（北京时间）\n\n**认领候选**：m005 — FC Augsburg vs 1. FC Union Berlin（德甲第7轮，今 21:30 开球，run_id `t2-560ee8d1bdfebbe75fe42fb0`）\n\n**最终决策**：approve_trade ✅ → 纸盘执行成功（remote_status: PAPER, eligible）\n\n**T-2 复核要点**：\n- 市场/研究一致排序 home > draw > away：奥格斯堡主胜赔 ~1.80-1.85，上轮主场逼平拜仁展示韧性；柏林联合进攻疲软\n- 伤停/首发：Baum 赛前发布会未披露新伤停，但中锋人选（Gregoritsch 之争）赛前仍开放，且全队德甲经验稀缺是其主要风险 → 仅 low confidence（提权失败：web_fetch DNS 拦截 + Tavily 配额耗尽，官方确认首发未逐条刷新，已写入 limitations）\n- missing-signals 登记 表已查：无同联赛同场景命中（无欧战远征行程信号）；轮换类信号已尝试刷新但深度提取通道故障，未给 high confidence\n\n**纸盘订单**：`paper-daily-20261023T000524Z-m005-t2-ecfbc439221d-1_1_1-conservative-1792842520`（BUY home 13.25 股 @ 0.56，max loss $7.58，风险预算内 1.0%）\n\n候选终态完成，session 结束（terminal_completed）。"
+  }
+ ]
+}

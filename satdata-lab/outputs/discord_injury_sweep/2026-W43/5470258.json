@@ -1,0 +1,13 @@
+{
+ "market_id": "5470258",
+ "match": "Olympiakós SFP vs AC Sparta Praha",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562881647890931746",
+   "timestamp": "2026-10-22T17:33:41.794000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 01:47（北京时间）\n\n**认领候选**：m018 — Olympiakós SFP vs AC Sparta Praha（UEL 第3轮，开球 10/23 03:00 北京时间，市场 5470258）\n\n**最终决策**：approve_trade → 自动执行（PAPER 纸盘）\n- 策略：football_1x2_bounded_loss（conservative，auto 模式）\n- 方向：BUY home @ 0.66，11.39 份，最大损失 $7.65（risk budget 内）\n- 纸盘订单号：`paper-daily-20261021T000543Z-m018-t2-1787f9796226-1_1_1-conservative-1792690382`\n- policy gates：eligible，无 blockers；preflight 全绿（cash/equity/allowance/geo 均通过）\n\n**T-2 复核要点**：\n- ranking home > draw > away，与市场一致（home 0.65/0.66），confidence: medium\n- 伤停刷新（T-2 必查）：两队均无新增伤病/停赛报告；预计首发与击败 Marseille 一役一致\n- 奥林匹亚科斯全赛事五连胜、近5场4零封，EL 两战全胜（含客胜马赛 1-0）\n- 反面证据：布拉格斯巴达 EL 不败（W D），近7场5零封、近两场连平（1-1 Lillestrøm、0-0 Baník）+ 奥林主场进球偏少（6场7球）→ 平局风险真实存在，故仅 medium\n- missing-signals 契约：UEL 轮换/欧战负荷场景已核对，本场即为双方欧战本身，无未覆盖信号命中；未给 high confidence\n- 限制：WhoScored 被 Cloudflare 拦截（仅用 snippet+交叉数据）、希腊/捷克本地媒体未触达、天气无专项预报源"
+  }
+ ]
+}

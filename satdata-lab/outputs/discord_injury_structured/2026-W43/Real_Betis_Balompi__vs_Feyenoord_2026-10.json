@@ -1,0 +1,114 @@
+{
+ "market_id": null,
+ "match": "Real Betis Balompié vs Feyenoord",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Real Betis Balompié",
+   "player": "Firpo",
+   "type": "injury",
+   "detail": "内收肌伤缺",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Real Betis Balompié",
+   "player": "Cucho Hernandez",
+   "type": "injury",
+   "detail": "小腿伤缺",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Real Betis Balompié",
+   "player": "Ruibal",
+   "type": "doubt",
+   "detail": "膝伤存疑",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Feyenoord",
+   "player": "Borges",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Feyenoord",
+   "player": "Bos",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Feyenoord",
+   "player": "Moder",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Feyenoord",
+   "player": "Nelson",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Feyenoord",
+   "player": "Nieuwkoop",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Feyenoord",
+   "player": "Smal",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Feyenoord",
+   "player": "Van Persie",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Betis 缺 Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑 → Parrott 预计首发；Feyenoord 七人缺阵（Borges/Bos/Moder/Nelson/Nieuwkoop/Smal/Van Persie）",
+   "message_id": "1562511434737393726",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 7,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

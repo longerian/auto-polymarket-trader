@@ -1,0 +1,19 @@
+{
+ "market_id": "5538874",
+ "match": "Real Racing Club vs RCD Espanyol",
+ "kickoff": "2026-10-24T14:15:00+00:00",
+ "messages": [
+  {
+   "id": "1563536784070279299",
+   "timestamp": "2026-10-24T12:56:58.431000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 20:59（北京时间）\n\n**认领候选**：m010 — Real Racing Club vs RCD Espanyol（La Liga J10，开赛 22:15 北京时间，market 5538874）\n\n**最终决策**：未达终态 —— 本次 occurrence 因 tick 预算耗尽被**durably requeue**（session_reason: budget_deferred），claim 租约已释放；下一个 15 分钟 tick 会重新认领并从 durable checkpoint 继续。无纸盘订单。\n\n**T-2 复核要点**（research/m010.json 已作为 durable 检查点落盘，下次 tick 直接复用）：\n- 双方同积 8 分、同处四轮不胜，保级直接对话；Racing 主场 4 战全部拿分（支持 home），但防守已丢 25 球（支持 draw）\n- Espanyol 官方首发已确认（12:54Z，俱乐部官方推特佐证）：回归四后卫、更进攻化（Cala/Bryan Zaragoza/Roberto Fernández 首发），Fortuño 继续压过 Dmitrović——无新增伤停/ illness\n- 必查项刷新：Manolo González 赛前发布会无 illness/病毒信号（Depor 案例场景，清洁）；无纪律风险信号\n- Santander 天气 16.5°C、无雨、微风——无实质影响\n- 初步倾向：home/draw/away 与市场一致（0.41/0.26/0.31），无显著 edge，倾向 no_trade，待下个 tick 走完终局判定\n\n**注**：研究阶段搜索聚合器部分不可用（searxng 空结果、Tavily 配额耗尽），已改用 Google News RSS + 直接媒体源（La Grada 等）完成，limitation 已记入 research JSON。\n\n⚠️ 按 budget_deferred 契约，本次 session 就此结束，不再调用 t2-dispatch。"
+  },
+  {
+   "id": "1563542240293294082",
+   "timestamp": "2026-10-24T13:18:39.296000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 21:40（北京时间）\n\n**认领候选**：m010 — Real Racing Club vs RCD Espanyol（LaLiga 第10轮，El Sardinero，24日 22:15 开球）\n**最终决策**：`no_trade`（终态，T-2 复核后 finalize；无纸盘订单）\n\n**T-2 复核要点**\n- 排序 home > draw > away（与市场一致：主 0.41 / 平 0.27 / 客 0.32），置信度 medium\n- 主场堡垒：Racing 本赛季主场不败，全部 8 个联赛积分均来自 El Sardinero；客场全败\n- 双方同陷低迷：近 12 分各取 1 分（Racing 客负 Osasuna 0-2，Espanyol 主负马竞 0-1），Manolo González 帅位承压\n- 伤停刷新：Racing 除 Eriksson（康复中）外全员可用，Pablo García 预计回到首发；Espanyol 官方 24 人名单全员到齐（Puado、Edu Expósito、Dmitrović 在列），无新增停赛/伤缺\n- 反面案例成立（双方同等急迫、Espanyol 阵容完整且上轮表现不差）→ 不满足 high confidence / 交易门槛，终态 no_trade\n\n**备注**：本次 tick 常规 web 搜索工具全部故障（searxng 空结果 / Tavily 超配额 / web_fetch 被 DNS 拦截），改用 curl 直达 MARCA 预览 + 俱乐部官网完成 source ladder；missing-signals 必查项已过（无同联赛命中）。session_action=stop，本次 tick 结束。"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Torino FC vs AC Monza",
+ "kickoff": "2026-10-23T18:45:00+00:00",
+ "messages": [
+  {
+   "id": "1563232738289524737",
+   "timestamp": "2026-10-23T16:48:48.268000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 00:55（北京时间）\n\n**认领候选**：m003 — Torino FC vs AC Monza（Serie A 第8轮，开球 10-24 02:45 北京时间，run_id t2-5a0ae1057ffe2b571d728f6c）\n\n**最终决策**：approve_trade → 已执行 daily-auto-execute（auto 模式，全部 gates 通过）\n\n**T-2 复核要点**（medium confidence，排序 home > draw > away，与市场 0.45/0.28/0.27 对齐）：\n- ✅ 必查项刷新（missing-signals Serie A 条目）：H2H 经 Lega Serie A 官方核实（都灵 3 胜 0 负、上次交锋 2025-03 蒙扎 0-2 都灵）；当季 form/积分已刷新（都灵 7 轮 10 分两连胜，蒙扎 7 分）\n- 伤停：都灵 Rodriguez 新伤缺阵（Ilkhan/Fortini/Ricardo 也缺），Sky/SOS Fanta 确认首发基本沿用客场 3-0 胜帕尔马的原班人马\n- 反面证据：蒙扎 Juric 治下攻击力为队史 Serie A 最佳（上轮 4-0 卡利亚里、Varela 状态火热）——故仅给 medium\n- 休息对称：两队均周一晚打完第7轮，无欧战；天气多云无降雨，不构成实质影响\n\n**纸盘订单**：`paper-daily-20261022T000438Z-m003-t2-b818650c1389-1_1_1-conservative-1792774089`（BUY Torino YES @ 0.46，size 8.09，max loss $3.82，状态 PAPER/eligible）\n\nsession_action=stop（terminal_completed），本次 tick 结束。"
+  }
+ ]
+}

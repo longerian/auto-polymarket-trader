@@ -1,0 +1,19 @@
+{
+ "market_id": "5534381",
+ "match": "Coventry City vs Fulham FC",
+ "kickoff": "2026-10-24T14:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563532587199234129",
+   "timestamp": "2026-10-24T12:40:17.819000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 20:36（北京时间）\n\n**认领候选**：m009 — Coventry City vs Fulham（EPL，今晚 22:00 开球），run_id `t2-64cf012dca59793e6aec3f0f`\n\n**最终状态**：`budget_deferred`（session_action=stop）——本候选被 durable 重排队，claim 租约已释放；下一次 15 分钟 dispatcher tick 会重新认领并从 research checkpoint 续跑。无 missed。\n\n**本轮完成的工作**：\n- T-2 研究已写入 `research-t2/m009.json`（durable checkpoint，6 条证据、3 家独立来源 + 天气核验）\n- 排序：home > draw > away，confidence **medium**，market_consistency **contrarian**（市场 away 0.42 > home 0.30）\n- 要点：Coventry 主场两连胜（Forest 1-0、Newcastle 4-1，升班马主场堡垒）；Fulham 客场英超 8 连不胜、上轮才获赛季首胜；H2H 近 5 次不败（双重来源核实）；Sessegnon 停赛三场开始执行；开球时强风 44km/h + 51% 降雨概率\n- missing-signals 登记表已按 T-2 契约读取，EPL 相关必查项（主场堡垒/教练动机/H2H/欧战负荷）均已重新检索覆盖；双方本周无欧战\n\n**最终决策**：无（阶梯在 finalize 前被 budget_deferred 打断，未到达 approve_trade / no_trade 终态，无纸盘订单）\n\n按契约 stop 信号立即结束本 session，不再调用 t2-dispatch。"
+  },
+  {
+   "id": "1563534881802166475",
+   "timestamp": "2026-10-24T12:49:24.895000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 21:15（北京时间）\n\n**认领候选**：m009 — Coventry City vs Fulham（EPL GW8，开球 22:00，市场 5534381）\n**最终决策**：`no_trade`（终态，未下单）\n\n**T-2 复核要点**：\n- 伤停刷新（Sports Mole 10/23 team news，10/24 00:38 更新）：考文垂 4 人缺阵（Wright 四头肌 / Woolfenden 膝 / Eccles 踝 / Amenda 小腿），Awoniyi、Mason-Clark 有望回归首发；富勒姆仅 Sessegnon 停赛 3 场，Arbeloa 自称全员健康（Larsson 腹股沟伤愈）\n- 形态对比：考文垂主场连克 Forest(1-0)、Newcastle(4-1)；富勒姆联赛客场 8 轮不胜（4平4负），上轮 78% 控球 1-0 胜 Hull\n- 天气/行程：开球时考文垂 10°C 小雨 + 31 kph 风；两队均无周中欧战，无疲劳折扣\n- **与市场显著分歧**：研究排序 home > away > draw（Sports Mole 模型 40.3/34.1/25.5）vs 市场定价 away ~0.43 / home ~0.30，分歧未解决；且本次 searxng 搜索后端零结果、Tavily 配额耗尽，实质证据单一出版方（Sports Mole 直抓），按契约记 `low confidence + divergent` → 终态 no_trade\n\n**纸盘订单号**：无（no_trade，无任何远程写）"
+  }
+ ]
+}

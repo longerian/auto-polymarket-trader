@@ -1,0 +1,64 @@
+{
+ "market_id": null,
+ "match": "Cagliari Calcio vs Bologna FC 1909",
+ "kickoff": "2026-10-24T13:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Cagliari Calcio",
+   "player": "Felici",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- 伤停刷新（Sky Sport 10/24 晨 + DAZN 10/23 双源一致）：Bologna 缺 Orsolini、Piccoli、Holm 三名攻击/边路主力，Odgaard 伪九号为妥协方案；Cagliari 仅缺 Felici/Idrissi（长期），无停赛",
+   "message_id": "1563509378928345169",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Cagliari Calcio",
+   "player": "Idrissi",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- 伤停刷新（Sky Sport 10/24 晨 + DAZN 10/23 双源一致）：Bologna 缺 Orsolini、Piccoli、Holm 三名攻击/边路主力，Odgaard 伪九号为妥协方案；Cagliari 仅缺 Felici/Idrissi（长期），无停赛",
+   "message_id": "1563509378928345169",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Bologna FC 1909",
+   "player": "Orsolini",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（Sky Sport 10/24 晨 + DAZN 10/23 双源一致）：Bologna 缺 Orsolini、Piccoli、Holm 三名攻击/边路主力，Odgaard 伪九号为妥协方案；Cagliari 仅缺 Felici/Idrissi（长期），无停赛",
+   "message_id": "1563509378928345169",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Bologna FC 1909",
+   "player": "Piccoli",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（Sky Sport 10/24 晨 + DAZN 10/23 双源一致）：Bologna 缺 Orsolini、Piccoli、Holm 三名攻击/边路主力，Odgaard 伪九号为妥协方案；Cagliari 仅缺 Felici/Idrissi（长期），无停赛",
+   "message_id": "1563509378928345169",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Bologna FC 1909",
+   "player": "Holm",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（Sky Sport 10/24 晨 + DAZN 10/23 双源一致）：Bologna 缺 Orsolini、Piccoli、Holm 三名攻击/边路主力，Odgaard 伪九号为妥协方案；Cagliari 仅缺 Felici/Idrissi（长期），无停赛",
+   "message_id": "1563509378928345169",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

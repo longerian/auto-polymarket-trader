@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Ipswich Town vs Nottingham Forest FC",
+ "kickoff": "2026-10-23T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563237485650124951",
+   "timestamp": "2026-10-23T17:07:40.127000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 01:02（北京时间）\n\n**认领候选**：m004 — Ipswich Town vs Nottingham Forest（EPL，Portman Road，开球 10-24 03:00 北京时间）\n\n**最终决策**：approve_trade → daily-auto-execute 已通过全部 gates，纸盘下单成功\n- 订单号：`paper-daily-20261022T000438Z-m004-t2-ac7a9a6efdd2-1_1_1-conservative-1792775217`（PAPER）\n- 策略：BUY away（Nottingham Forest）@ 0.42，size 8.84，max loss 3.82（conservative 1_1_1）\n\n**T-2 复核要点**：\n- 排序 away > home > draw（与市场一致），confidence=medium\n- Forest：H2H 近 5 次 3 胜（含 2025 年 3 月客场 4-2 波特曼路）；联赛射门数第 3 多（120），underlying 明显好于第 19 名的战绩；但转化率全联盟最低（4.17%）、xG 差最差\n- Ipswich：第 10 名但 3 胜全部靠 90 分钟后绝杀，失球 15 个，高方差 profile\n- missing-signals 必查项已注入：EPL 近况淹没/欧战负荷/教练 H2H 条目核对；Glasner H2H 条目（对 Emery）本场景不适用\n- **限制**：searxng/Tavily 均不可用，临场伤停/停赛/官方首发未能刷新，已写入 limitations 并将 confidence 压至 medium（非 high）\n\n**状态**：terminal_completed（session_action=stop，本 session 结束）"
+  }
+ ]
+}

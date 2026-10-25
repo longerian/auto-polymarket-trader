@@ -1,0 +1,24 @@
+{
+ "market_id": "5437877",
+ "match": "Ferencvárosi TC vs SC União Torreense",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Ferencvárosi TC",
+   "player": "Varga",
+   "type": "doubt",
+   "detail": "伤情无更新",
+   "quote": "- ⚠️ 反面信号（missing-signals 必查项已刷新）：Fradi 国内联赛降温——10-18 客场 1-1 平 Kisvárda，控制但屡屡不赢；官方首发开赛前未公布、Varga 伤情无更新 → 置信度封顶 **medium**，无 veto",
+   "message_id": "1562852492100894721",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 0,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

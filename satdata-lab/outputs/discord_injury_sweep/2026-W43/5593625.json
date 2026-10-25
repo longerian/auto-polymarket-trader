@@ -1,0 +1,19 @@
+{
+ "market_id": "5593625",
+ "match": "Crystal Palace FC vs Newcastle United FC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563897151417884714",
+   "timestamp": "2026-10-25T12:48:56.702000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 20:49（北京时间）\n\n**认领候选**：m003 / market 5593625（workflow wf-20261024T121158Z-610ff5340b22）\n\n**过程**：\n- T-24 研究缺失（required_action=research_t24）→ 走 sanctioned producer `k3-dispatch` 单候选追补：completed_valid（native fallback zai/glm-5.2，validation valid，已原子 promote）\n- 重跑 daily-run 后进入 T-2 阶梯，但剩余预算不足 840s → 代码判定 **budget_deferred**，候选已 durable requeue（租约释放、claim_count 保留、research checkpoint 完好）\n\n**最终状态**：session_action=stop（budget_deferred），无下单、无决策终态。下一个 15 分钟 tick 将从 checkpoint 续跑 T-2 研究。\n\n无 missed。"
+  },
+  {
+   "id": "1563904884141592710",
+   "timestamp": "2026-10-25T13:19:40.327000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 21:20（北京时间）\n\n**认领候选**：m003 — Crystal Palace vs Newcastle（EPL，开球 22:00 北京时间，market 5593625，run_id t2-bbbbc1158f610220ebaebc7c）\n\n**最终决策**：终态 `no_trade`（T-2 复核判 draw > home > away，中置信，未达交易门槛，无纸盘订单）\n\n**T-2 复核要点**\n- 两队均低迷：Palace 第14（Sage 治下 7 轮 4 负、连续 4 场先丢球、上轮 0-5 惨败 Brighton、周四欧联远征贝西克塔斯）；Newcastle 第11（近 4 轮 3 负、进球枯竭）\n- 官方确认 Newcastle 首发 5 处轮换（Schar/Burn/Dedic/Murphy/Osula 首发，Elanga/Ramsey 仅替补，Miley/Fernandez-Pardo 落选名单）\n- 伤停刷新（T-24→T-2）：Palace 缺 Timber/Strand Larsen/Tomiyasu/Riad，Henderson 出战存疑，Disasi 解禁复出；Newcastle 缺 Livramento/Jaouen——双方缺席大致对称\n- missing-signals 必查项已刷新：EPL「低迷近况被淹没」「周中欧战夹击」模式均已覆盖（Palace 周四欧联疲劳已入证据）；无未覆盖 register 命中\n- 天气无实质影响（伦敦晴 ~10°C）；限制：Palace 官方首发未直接获取、盘口价格不可达（网络代理受限）\n\n**session_action=stop（terminal_no_trade）**，本次 session 结束，不再认领下一个候选。"
+  }
+ ]
+}

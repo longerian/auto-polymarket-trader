@@ -1,0 +1,19 @@
+{
+ "market_id": null,
+ "match": "FC Bayern München vs Arsenal FC",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562522470014255237",
+   "timestamp": "2026-10-21T17:46:27.115000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 01:53（北京时间）\n\n**认领候选**：m001 — FC Bayern München vs Arsenal FC（UCL 联赛阶段 MD3，Allianz Arena，开球 10-22 03:00）\n\n**过程与结果**：\n- 阶梯进入 research_t2，已完成 T-2 研究 source ladder（德语本地源 + 英国 beat + 盘口/模型源），research JSON 已写入 durable checkpoint（`research/m001.json`）\n- rerun 时返回 **blocker：budget_deferred** —— 该 occurrence 被 durable 重排队，本 worker 的 claim 租约已释放（session_action=stop），按契约不再重跑任何命令，本次 session 结束\n- 下一个 15 分钟 dispatcher tick 会重新认领并从研究 checkpoint 恢复（不会重做 m001 研究）\n\n**T-2 复核要点**（已写入研究文件）：\n- 拜仁：Kimmich 因家庭丧事缺阵（多家德媒确认）；Olise 红牌停赛；门将人选（Neuer/Urbig）预览不一致\n- 阿森纳：Saliba、Hincapié 缺阵，Zubimendi 回归，Madueke 预计首发；冲击联赛阶段 15 连胜\n- 排序 home > away > draw，medium confidence，与市场一致（拜仁 ~45% 小幅热门）；无同场景 missing-signal 命中（Tavily 配额耗尽 + 页面直抓受阻，已记入 limitations）\n\n**纸盘订单**：无（未到 approve_trade，occurrence 已 deferred，无远程写入）"
+  },
+  {
+   "id": "1562523283084148837",
+   "timestamp": "2026-10-21T17:49:40.966000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 01:53（北京时间）\n\n**认领候选**：m001 — FC Bayern München vs Arsenal FC（UCL，开赛 2026-10-22 03:00 北京时间）\n\n**最终决策**：approve_trade → 纸盘提交成功 ✅\n\n**T-2 复核要点**（medium confidence，与市场对齐 home > away > draw，0.43/0.32/0.24）：\n- 🔴 拜仁双核心创造者缺阵：Olise 红牌停赛（vs Viking）+ Musiala 大腿伤缺（预计 10/31 回归）\n- 🧤 门将不确定：Neuer 足伤存疑，Urbig 可能首发\n- ✅ 阿森纳状态强势：近 10 场 9 胜，Zubimendi 伤愈复出（官方发布会确认）；但 Saliba 缺阵削弱防线\n- 🏠 拜仁坐镇安联 + Kane 领衔，主场优势保住市场首位，但缺阵幅度压制置信度至 medium\n- 必查项刷新：轮换/伤停/首发信号已按 T-2 契约重新检索，无同联赛 missing-signal 命中\n\n**纸盘订单号**：`paper-daily-20261021T000543Z-m001-t2-9ab8a97f7071-1_1_1-conservative-1792604958`\n- BUY home YES 8.45 份 @ 0.44，max loss $3.82（首次提交瞬时被拒，原命令重试后 PAPER 成功；session_action=stop，终态完成）"
+  }
+ ]
+}

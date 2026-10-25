@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "1. FSV Mainz 05 vs SV Werder Bremen",
+ "kickoff": "2026-10-24T13:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563515798280994926",
+   "timestamp": "2026-10-24T11:33:35.029000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 19:33（北京时间）\n\n**认领候选**：m004 — 1. FSV Mainz 05 vs SV Werder Bremen（德甲第7轮，北京时间 21:30 开球）\n- Workflow：`wf-20261023T000524Z-c3e8d4de07a9` | run: `t2-016c8965e5dab9b9c98a8c97`\n\n**T-2 复核要点**（德语源阶梯，含 missing-signals 必查项刷新）：\n- 积分形势：美因茨第5（10分）vs 不莱梅第8（9分），仅差1分（Eurosport/bundesliga.com）\n- 不莱梅伤情严重：约8名职业球员缺席（Stark、Milosevic 确定缺阵，Lynen 复出进名单，DeichStube 引述周五发布会）；客场积分榜仅第14（kicker）\n- 周五合练负荷管理：Füllkrug、Deman、Grüll、Arthur 减量（LigaInsider）\n- ⚠️ 反面证据：美因茨本赛季主场不胜（主场联赛胜利荒约半年，SWR/Werder官方预览佐证）；未发现双方周中欧战行程（欧战夹击必查项：无）、无 illness 报道\n- 检索受限说明：全文抓取被阻断（DNS 封锁 + Tavily 配额耗尽），证据基于多出版商交叉的检索快照 → 置信度 medium（非 high）\n\n**最终决策**：approve_trade（home，BUY Yes @ 0.57，13.03 shares，conservative 1_1_1，最大损失 $7.59，风险预算 20%）\n- 全部自动 gates 通过（policy eligible），执行模式 auto\n\n**纸盘订单号**：`paper-daily-20261023T000524Z-m004-t2-db5041b99454-1_1_1-conservative-1792841572`（状态 PAPER，无真实资金下单）"
+  }
+ ]
+}

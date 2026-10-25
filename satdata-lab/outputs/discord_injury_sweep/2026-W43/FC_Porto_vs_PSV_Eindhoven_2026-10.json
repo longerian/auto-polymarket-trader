@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "FC Porto vs PSV Eindhoven",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562149807697563729",
+   "timestamp": "2026-10-20T17:05:37.495000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 01:05（北京时间）\n\n**认领候选**：m004 — FC Porto vs PSV（欧冠，Estádio do Dragão，北京时间 03:00 开球）\n\n**最终决策**：✅ approve_trade → 自动执行成功（PAPER 纸盘）\n- 策略：football_1x2_bounded_loss（conservative）\n- 方向：BUY home（Porto）@ 0.65，size 11.56，max loss $7.65（≤20% 风险预算）\n- 纸盘订单号：`paper-daily-20261019T000423Z-m004-t2-8d1b50e2c352-1_1_1-conservative-1792515891`\n\n**T-2 复核要点**（ranking: home > draw > away，medium confidence，与市场 0.64/0.20/0.16 对齐）：\n- Porto 葡超全胜领跑（4W 12分）+ 上周末轮空以逸待劳；仅 William Gomes / Vasco Sousa 边缘伤员，Bednarek 停赛解禁复出（SPORT TV 10/18 训练报道 + WhoScored）\n- PSV 伤停严重：Pepi / Lammers / Pléa / Schouten / Wanner / Nagalo / Ouaissa 缺阵，Van Bommel 未随队；周六联赛 1-2 客负 ADO Den Haag（De Telegraaf / VoetbalPrimeur / Goal 三方交叉）\n- 必查项刷新：missing-signals 登记表无同场景有效未查项；伤停/首发/天气（阴天 15-16°C 无雨，无实质影响）均已用 10/17-10/20 最新来源复核\n- 反面案例（confidence 限 medium 的原因）：Porto 自身欧冠两连败（0 分、丢 5 球），statz 模型 55% 低于市场隐含 64%，主胜定价偏满\n\n本候选终态完成（terminal_completed，stop），兄弟候选归下一个 15 分钟 tick。"
+  }
+ ]
+}

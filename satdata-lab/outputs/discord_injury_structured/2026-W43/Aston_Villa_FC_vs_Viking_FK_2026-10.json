@@ -1,0 +1,124 @@
+{
+ "market_id": null,
+ "match": "Aston Villa FC vs Viking FK",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Wan-Bissaka",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Maatsen",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Onana",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Ruggeri",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Cisse",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Manzambi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Aston Villa FC",
+   "player": "Mings",
+   "type": "doubt",
+   "detail": "疑客串左后卫",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Viking FK",
+   "player": "Roseth",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Viking FK",
+   "player": "D'Agostino",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Viking FK",
+   "player": "Berisha",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Viking FK",
+   "player": "Baertelsen",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen",
+   "message_id": "1562515304507113544",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 6,
+  "away_inj": 4,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

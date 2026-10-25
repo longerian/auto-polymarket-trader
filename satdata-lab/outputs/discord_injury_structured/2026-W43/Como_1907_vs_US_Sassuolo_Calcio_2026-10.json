@@ -1,0 +1,44 @@
+{
+ "market_id": null,
+ "match": "Como 1907 vs US Sassuolo Calcio",
+ "kickoff": "2026-10-24T13:00:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Paz",
+   "type": "injury",
+   "detail": "ACL缺阵",
+   "quote": "- 伤停：Sassuolo 缺5人（含 Paz/Leysen 双 ACL、Koné 骨折）；Como 缺4人但仅深度损失；双方无停赛",
+   "message_id": "1563508401911242874",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Leysen",
+   "type": "injury",
+   "detail": "ACL缺阵",
+   "quote": "- 伤停：Sassuolo 缺5人（含 Paz/Leysen 双 ACL、Koné 骨折）；Como 缺4人但仅深度损失；双方无停赛",
+   "message_id": "1563508401911242874",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Koné",
+   "type": "injury",
+   "detail": "骨折缺阵",
+   "quote": "- 伤停：Sassuolo 缺5人（含 Paz/Leysen 双 ACL、Koné 骨折）；Como 缺4人但仅深度损失；双方无停赛",
+   "message_id": "1563508401911242874",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

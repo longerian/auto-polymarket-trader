@@ -1,0 +1,19 @@
+{
+ "market_id": null,
+ "match": "SSC Napoli vs FK Bodø/Glimt",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562156978502107137",
+   "timestamp": "2026-10-20T17:34:07.148000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 01:40（北京时间）\n\n**认领候选**：m008 — SSC Napoli vs FK Bodø/Glimt（UCL，开球 10-21 03:00 北京 / 19:00Z，run_id `t2-a0f1ff9b0ef140c316ec9549`）\n\n**最终决策**：⛔ blocker — T-2 研究未完成，候选留待重试，未写任何 research JSON（遵守契约：不伪造浅层低置信文件）\n\n**诊断**：\n- Tavily 检索配额耗尽（432 usage limit），web_search / tavily_search 全部不可用\n- 备用通道仅 Google News RSS 通：可确认当日意媒覆盖存在（Gazzetta 07:57Z《probabili formazioni di Allegri e Knutsen》、Sky Sport 10:16Z 预测首发、Goal.com 17:18Z 最新阵容报道），但所有正文源（Gazzetta/Sky/Goal/Football Italia/Bing/Messaggero）均被 JS 渲染、consent 墙或屏蔽拦住，无法提取正文证据\n- 仅标题不满足「≥3 条实质性证据、≥2 家独立发布方」的证据契约，missing-signals 必查项（临近开赛的轮换/伤停/首发刷新）也无法完成\n\n**T-2 复核要点**：尚未进入；提示后人——Allegri（那不勒斯）vs Knutsen（博德闪耀）对阵已由意媒预览确认，青年联赛那不勒斯已胜一场；正式首发/伤停刷新仍需人工或下次重试补齐\n\n**纸盘订单**：无（全程 read-only，未提交任何订单）\n\n建议：人工检查 Tavily 配额（本 tick 已因配额中断一次研究）；若在 19:00Z 开球前恢复，可手动重跑该候选。"
+  },
+  {
+   "id": "1562171890196414518",
+   "timestamp": "2026-10-20T18:33:22.373000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 02:38（北京时间）\n\n**认领候选**：m008 — SSC Napoli vs FK Bodø/Glimt（UCL，开赛 10-21 03:00 北京时间，run_id: t2-a0f1ff9b0ef140c316ec9549）\n\n**最终决策**：`no_trade`（终态，候选结课；session_action=stop，本 tick 到此结束）\n\n**T-2 复核要点**：\n- ✅ 官方首发已刷新（Football Italia 18:50Z）：Napoli 4-3-3 全主力框架，Anguissa 伤愈回归首发，De Bruyne/McTominay/Hojlund 领衔；Bodø/Glimt 方面 Evjen、Mikkelsen、Riisnaes 缺阵，Blomberg 带伤首发\n- ✅ 伤停确认：Napoli 缺 Buongiorno、Favasuli、Vergara、Neres、Alisson Santos（新增腿筋伤）\n- ⚠️ 关键反面信号（已入 contrary_case）：Napoli 深陷危机——欧冠 0 分、联赛负垫底 Venezia、Allegri 9 场输 5 场遭主席约谈；Bodø/Glimt 上赛季淘汰国米且刚胜多特。排序虽与市场一致（home > draw > away），但 medium 置信不足以支撑下单门槛，复核判定 no_trade\n- 📋 流程注记：Tavily 配额耗尽，ladder 改经 Google News RSS（意/挪/英三语）+ 源站直抓完成，已在 limitations 记录\n\n**纸盘订单号**：无（no_trade 终态，未触发 auto-execute）"
+  }
+ ]
+}

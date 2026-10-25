@@ -1,0 +1,13 @@
+{
+ "market_id": "5482101",
+ "match": "Deportivo Alavés vs Málaga CF",
+ "kickoff": "2026-10-23T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563241435891769507",
+   "timestamp": "2026-10-23T17:23:21.938000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 01:44（北京时间）\n\n**认领候选**：m005 — Deportivo Alavés vs Málaga CF（La Liga，开球 03:00 北京时间，market 5482101）\n**最终决策**：❌ **no_trade**（终态，未下单，无纸盘订单）\n\n## T-2 复核要点\n- **客队大面积减员**：Málaga 六人缺阵（Juan Cruz、Joaquín、Pablo Martínez 赛前最后时刻伤退、Murillo、Ochoa、Lobete），左路几乎无人可用（La Opinión de Málaga 13:43 更新；101TV/Málaga Hoy 经 News RSS 交叉确认）\n- **主队全主力**：Alavés 迎回解禁的 Ángel Pérez，alineación de gala；但自身近 5 轮仅 1 分，状态滑坡\n- **方向**：home（~0.60）> draw > away，与市场一致，但置信度 **low**\n- **missing-signals 刷新**：La Liga illness/病毒必查项已刷新，无相关报道；轮换/首发信号已用开赛前 7 小时内更新源核对\n\n## ⚠️ 检索环境异常（本次置信度压低主因）\nsearxng 全部返回 0 结果、Tavily 配额耗尽、web_fetch DNS 封锁、Marca/AS/Eldesmarque/101tv 均 403/404。仅获 1 家可引用全文出版商（La Opinión de Málaga），未达 2 家独立出版商目标，已按契约记入 limitations 并压至 low confidence → no_trade。建议检查搜索基础设施。\n\nsession_action=stop（terminal_no_trade），本次 session 结束。"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "market_id": null,
+ "match": "SSC Napoli vs FK Bodø/Glimt",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Anguissa",
+   "type": "return",
+   "detail": "伤愈回归首发",
+   "quote": "- ✅ 官方首发已刷新（Football Italia 18:50Z）：Napoli 4-3-3 全主力框架，Anguissa 伤愈回归首发，De Bruyne/McTominay/Hojlund 领衔；Bodø/Glimt 方面 Evjen、Mikkelsen、Riisnaes 缺阵，Blomberg 带伤首发",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Buongiorno",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- ✅ 伤停确认：Napoli 缺 Buongiorno、Favasuli、Vergara、Neres、Alisson Santos（新增腿筋伤）",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Favasuli",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- ✅ 伤停确认：Napoli 缺 Buongiorno、Favasuli、Vergara、Neres、Alisson Santos（新增腿筋伤）",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Vergara",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- ✅ 伤停确认：Napoli 缺 Buongiorno、Favasuli、Vergara、Neres、Alisson Santos（新增腿筋伤）",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Neres",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- ✅ 伤停确认：Napoli 缺 Buongiorno、Favasuli、Vergara、Neres、Alisson Santos（新增腿筋伤）",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SSC Napoli",
+   "player": "Alisson Santos",
+   "type": "injury",
+   "detail": "新增腿筋伤缺阵",
+   "quote": "- ✅ 伤停确认：Napoli 缺 Buongiorno、Favasuli、Vergara、Neres、Alisson Santos（新增腿筋伤）",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FK Bodø/Glimt",
+   "player": "Evjen",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- ✅ 官方首发已刷新（Football Italia 18:50Z）：Napoli 4-3-3 全主力框架，Anguissa 伤愈回归首发，De Bruyne/McTominay/Hojlund 领衔；Bodø/Glimt 方面 Evjen、Mikkelsen、Riisnaes 缺阵，Blomberg 带伤首发",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FK Bodø/Glimt",
+   "player": "Mikkelsen",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- ✅ 官方首发已刷新（Football Italia 18:50Z）：Napoli 4-3-3 全主力框架，Anguissa 伤愈回归首发，De Bruyne/McTominay/Hojlund 领衔；Bodø/Glimt 方面 Evjen、Mikkelsen、Riisnaes 缺阵，Blomberg 带伤首发",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FK Bodø/Glimt",
+   "player": "Riisnaes",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- ✅ 官方首发已刷新（Football Italia 18:50Z）：Napoli 4-3-3 全主力框架，Anguissa 伤愈回归首发，De Bruyne/McTominay/Hojlund 领衔；Bodø/Glimt 方面 Evjen、Mikkelsen、Riisnaes 缺阵，Blomberg 带伤首发",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FK Bodø/Glimt",
+   "player": "Blomberg",
+   "type": "doubt",
+   "detail": "带伤首发",
+   "quote": "- ✅ 官方首发已刷新（Football Italia 18:50Z）：Napoli 4-3-3 全主力框架，Anguissa 伤愈回归首发，De Bruyne/McTominay/Hojlund 领衔；Bodø/Glimt 方面 Evjen、Mikkelsen、Riisnaes 缺阵，Blomberg 带伤首发",
+   "message_id": "1562171890196414518",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "ok"
+}

@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "VfB Stuttgart vs Borussia Mönchengladbach",
+ "kickoff": "2026-10-23T18:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563229214415654955",
+   "timestamp": "2026-10-23T16:34:48.111000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 00:30（北京时间）\n\n**认领候选**：m001 — VfB Stuttgart vs Borussia Mönchengladbach（德甲第7轮，开球 10-24 02:30 北京时间）\n\n**最终决策**：approve_trade（home）→ 自动执行通过，纸盘成交 ✅\n\n**T-2 复核要点**\n- 官方 bundesliga.com MD7 预测首发：斯图加特近乎全主力（仅边缘伤员缺阵：Diehl、Vagnoman、Zagadou 等）；门兴 9 人伤停（Kleindienst、Itakura、Honorat、Kühn 等），Machino 顶替锋线\n- 门兴 6 轮 0 分（8:20）、六连败、客场 1:10，历史级垫底；斯图加特第 13 名但周中欧冠 1-1 马竞状态不差\n- 反面案例已记：斯图自身主场仅 3 分 + 周中欧战疲劳 → 置信度降为 medium（home > draw > away），与市场（~72% 隐含）一致\n- 天气（斯图加特 9-12°C、低降雨概率）与行程无实质影响；missing-signals 必查项（轮换/伤停/首发临近刷新）已全部重查\n\n**纸盘订单**：`paper-daily-20261022T000438Z-m001-t2-5719ca5cf222-1_1_1-conservative-1792773237`（BUY home @ 0.73，10.33 股，max loss $7.64，PAPER 模式）\n\nsession_action=stop（terminal_completed），本次 tick 结束，无 missed。"
+  }
+ ]
+}

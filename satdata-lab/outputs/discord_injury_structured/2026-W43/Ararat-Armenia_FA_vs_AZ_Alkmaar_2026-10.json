@@ -1,0 +1,34 @@
+{
+ "market_id": null,
+ "match": "Ararat-Armenia FA vs AZ Alkmaar",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "AZ Alkmaar",
+   "player": "Goes",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- ✅ 伤停刷新：Goes 伤缺、Clasie 谨慎留守；Stengs/Meerdink/Kasius 等在列（AZ 官方 matchday）",
+   "message_id": "1562856219721474200",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AZ Alkmaar",
+   "player": "Clasie",
+   "type": "doubt",
+   "detail": "谨慎留守",
+   "quote": "- ✅ 伤停刷新：Goes 伤缺、Clasie 谨慎留守；Stengs/Meerdink/Kasius 等在列（AZ 官方 matchday）",
+   "message_id": "1562856219721474200",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "ok"
+}

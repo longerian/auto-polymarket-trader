@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Aston Villa FC vs Manchester City FC",
+ "kickoff": "2026-10-24T11:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563485632016425001",
+   "timestamp": "2026-10-24T09:33:42.831000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 17:33（北京时间）\n\n**认领候选**：m001 — Aston Villa vs Manchester City（EPL，今晚 19:30 开球，Villa Park）\n\n**最终决策**：✅ approve_trade → 自动执行（paper 盘）\n- 策略：football_1x2_bounded_loss v1.1.1（conservative）\n- 方向：BUY Away（曼城胜）@ 0.61，12.20 份，max loss $7.59（≤20% 风险预算）\n- 纸盘订单号：`paper-daily-20261022T120058Z-m001-t2-cef278811edd-1_1_1-conservative-1792834380`（PAPER，无真实资金）\n\n**T-2 复核要点**（missing-signals 登记表已刷新，EPL/维拉相关条目全覆盖）：\n- 伤停：维拉缺 Onana(ACL)/Ruggeri/Wan-Bissaka，Manzambi 疑问；曼城仅 Semenyo 长期缺阵，Haaland 确认 100% 可出场\n- 状态：曼城 7/7 全胜领跑（21分）；维拉近 7 场不败但英超主场仍未开胡（1平2负）\n- 欧战负荷：双方周中均有欧冠，曼城 5-1 雅典大幅轮换+客场旅途，已计入 contrary case\n- H2H 反面证据：维拉对曼城近 6 次 4 胜、主场 3 连胜 —— 置信度因此压至 medium\n- 天气：伯明翰 8-15°C 零星小雨，无实质影响\n\n排序 away > draw > home，与市场（0.61/0.22/0.19）及 Opta（43% vs 32%）一致。任务终态完成，session 结束。"
+  }
+ ]
+}

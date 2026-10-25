@@ -1,0 +1,44 @@
+{
+ "market_id": null,
+ "match": "1. FSV Mainz 05 vs SV Werder Bremen",
+ "kickoff": "2026-10-24T13:30:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "SV Werder Bremen",
+   "player": "Stark",
+   "type": "injury",
+   "detail": "确定缺阵",
+   "quote": "- 不莱梅伤情严重：约8名职业球员缺席（Stark、Milosevic 确定缺阵，Lynen 复出进名单，DeichStube 引述周五发布会）；客场积分榜仅第14（kicker）",
+   "message_id": "1563515798280994926",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "SV Werder Bremen",
+   "player": "Milosevic",
+   "type": "injury",
+   "detail": "确定缺阵",
+   "quote": "- 不莱梅伤情严重：约8名职业球员缺席（Stark、Milosevic 确定缺阵，Lynen 复出进名单，DeichStube 引述周五发布会）；客场积分榜仅第14（kicker）",
+   "message_id": "1563515798280994926",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "SV Werder Bremen",
+   "player": "Lynen",
+   "type": "return",
+   "detail": "复出进名单",
+   "quote": "- 不莱梅伤情严重：约8名职业球员缺席（Stark、Milosevic 确定缺阵，Lynen 复出进名单，DeichStube 引述周五发布会）；客场积分榜仅第14（kicker）",
+   "message_id": "1563515798280994926",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

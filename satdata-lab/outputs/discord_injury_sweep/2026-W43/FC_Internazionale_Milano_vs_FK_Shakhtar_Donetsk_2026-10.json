@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "FC Internazionale Milano vs FK Shakhtar Donetsk",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562515975495094344",
+   "timestamp": "2026-10-21T17:20:38.701000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 01:25（北京时间）\n\n**认领候选**：m002 — FC Internazionale Milano vs FK Shakhtar Donetsk（欧冠 MD3，圣西罗，开球 10-22 03:00 北京时间）\n**最终决策**：✅ approve_trade → 纸盘下单成功（remote_status: PAPER）\n**纸盘订单号**：`paper-daily-20261021T000543Z-m002-t2-fe5a42ddd6d8-1_1_1-conservative-1792603210`\n策略：football_1x2_bounded_loss v1.1.1 conservative | BUY home @ 0.79 | size 9.58 | max_loss 7.65（≤20% 风险预算，gates 全过）\n\n**T-2 复核要点**（3 源交叉：Football Italia / Football.ua / Yahoo-官方发布会）：\n- 🔄 必查项刷新：伤停确认 Inter 缺 Lautaro Martínez、Pavard、Stones、Jones（国米仅此四人）；Shakhtar 仅 Marlon Santos 缺阵——T-24 后无新增恶化\n- 📊 排序 home > draw > away，**medium** 置信（非 high）：Inter 欧冠近 8 场 7 负 + 四主力伤缺的负面信号未被完全抵消，但联赛攻击力（卫冕冠军、3-1 博洛尼亚）与主场动机支撑主胜\n- ⚠️ H2H 结构核验（吸取 Sassuolo-Milan 教训）：7 战 Inter 不败但 **4 平**、Shakhtar 仅 1 球进账 → draw 排第二；Shakhtar 欧冠 4 分（1-1 PSV、3-1 AEK）状态非弱旅，已在 contrary_case 记录\n- 🌤️ 天气：米兰 10 月晚场无异常预报，判定非实质因素（limitations 已注明未逐小时核验）\n\nmissed：无 | session_action=stop（terminal_completed）"
+  }
+ ]
+}

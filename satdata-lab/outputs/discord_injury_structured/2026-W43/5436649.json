@@ -1,0 +1,104 @@
+{
+ "market_id": "5436649",
+ "match": "Real Madrid CF vs RB Leipzig",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Real Madrid CF",
+   "player": "Mendy",
+   "type": "out",
+   "detail": "未注册",
+   "quote": "- 官方大名单（开球前约 6h 发布）：Mendy 未注册，Rodrygo、Asencio 伤缺为仅有关键缺席；Vinícius 解禁回归，Rüdiger 复出",
+   "message_id": "1562519583246647306",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Real Madrid CF",
+   "player": "Rodrygo",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 官方大名单（开球前约 6h 发布）：Mendy 未注册，Rodrygo、Asencio 伤缺为仅有关键缺席；Vinícius 解禁回归，Rüdiger 复出",
+   "message_id": "1562519583246647306",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Real Madrid CF",
+   "player": "Asencio",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 官方大名单（开球前约 6h 发布）：Mendy 未注册，Rodrygo、Asencio 伤缺为仅有关键缺席；Vinícius 解禁回归，Rüdiger 复出",
+   "message_id": "1562519583246647306",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Real Madrid CF",
+   "player": "Vinícius",
+   "type": "return",
+   "detail": "解禁回归",
+   "quote": "- 官方大名单（开球前约 6h 发布）：Mendy 未注册，Rodrygo、Asencio 伤缺为仅有关键缺席；Vinícius 解禁回归，Rüdiger 复出",
+   "message_id": "1562519583246647306",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Real Madrid CF",
+   "player": "Rüdiger",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- 官方大名单（开球前约 6h 发布）：Mendy 未注册，Rodrygo、Asencio 伤缺为仅有关键缺席；Vinícius 解禁回归，Rüdiger 复出",
+   "message_id": "1562519583246647306",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RB Leipzig",
+   "player": "Ouédraogo",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 莱比锡：Ouédraogo、Guiu 伤缺；Baumgartner 出战存疑（当地媒体称可能替补奇兵）；上轮 0-6 惨败拜仁后远征，士气受挫；队长 Raum 回归",
+   "message_id": "1562519583246647306",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RB Leipzig",
+   "player": "Guiu",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 莱比锡：Ouédraogo、Guiu 伤缺；Baumgartner 出战存疑（当地媒体称可能替补奇兵）；上轮 0-6 惨败拜仁后远征，士气受挫；队长 Raum 回归",
+   "message_id": "1562519583246647306",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RB Leipzig",
+   "player": "Baumgartner",
+   "type": "doubt",
+   "detail": "出战存疑",
+   "quote": "- 莱比锡：Ouédraogo、Guiu 伤缺；Baumgartner 出战存疑（当地媒体称可能替补奇兵）；上轮 0-6 惨败拜仁后远征，士气受挫；队长 Raum 回归",
+   "message_id": "1562519583246647306",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RB Leipzig",
+   "player": "Raum",
+   "type": "return",
+   "detail": "回归",
+   "quote": "- 莱比锡：Ouédraogo、Guiu 伤缺；Baumgartner 出战存疑（当地媒体称可能替补奇兵）；上轮 0-6 惨败拜仁后远征，士气受挫；队长 Raum 回归",
+   "message_id": "1562519583246647306",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "ok"
+}

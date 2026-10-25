@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "SSC Napoli vs AS Roma",
+ "kickoff": "2026-10-24T16:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563553980502642831",
+   "timestamp": "2026-10-24T14:05:18.380000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 22:15（北京时间）\n\n**认领候选**：m011 — SSC Napoli vs AS Roma（Serie A，开球 10-25 00:00 北京时间 / 今晚 18:00 罗马）\n**最终决策**：`no_trade`（终态，无订单提交）\n\n## T-2 复核要点\n- **伤停/名单（临近开赛刷新）**：那不勒斯缺 Neres、Favasuli、Buongiorno、Alisson（Rrahmani 复出，Milinkovic-Savic 力压 Meret 首发）；罗马缺 Dybala、Koné、Pellegrini、Svilar（Cristante 伤愈、Malen 解禁复出）\n- **形态对照**：罗马第 3（17 分，上轮 2-0 胜 Genoa，客场连续 3 场零封）vs 那不勒斯第 9（10 分，上轮客场 0-1 负 Venezia，主场连续 2 场零封）——双方防守端都在走低失球轨迹\n- **必查项闭环（missing-signals Serie A 条目）**：H2H 先验已核实（意甲 156 次交锋：罗马 53 胜 vs 那不勒斯 48 胜 55 平；Allegri 对罗马 30 场 13 胜 10 平 7 负）；当季积分/形态已核实；主场堡垒信号已核实\n- **市场**：主胜 .36 / 平 .30 / 客胜 .36 —— 接近完全均衡，无价格错位\n- **天气**：那不勒斯 ~19°C、无雨、风 17-19 km/h，非实质性影响\n\n## 结论\n纸面阵容（De Bruyne/McTominay/Hojlund 核心）+ 马拉多纳主场微弱偏主队，被罗马明显更好的赛季形态与客场零封纪录抵消；低分紧绷德比，中置信下无 directional edge，确定性 gate 判 `no_trade`。\n\n⚠️ 说明：本次 tick 通用搜索引擎（searxng/tavily）配额耗尽，证据改经 Google News RSS + 意语俱乐部网络媒体（CalcioNapoli1926/Gazzanet、Forzaroma.info）直接抓取，独立出版方数量略低于 3 家理想值，已在 research JSON limitations 中登记。"
+  }
+ ]
+}

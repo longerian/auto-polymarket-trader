@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "OFI Crete FC vs Bayer 04 Leverkusen",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "messages": [
+  {
+   "id": "1562863741131952230",
+   "timestamp": "2026-10-22T16:22:32.490000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 00:28（北京时间）\n\n**认领候选**：m008 — OFI vs Bayer 04 Leverkusen（UEL，开赛 00:45 北京时间）\n\n**最终决策**：⛔ Blocker — T-2 研究无法完成，候选保持 pending（未写任何浅薄 research 文件）\n\n**诊断**：\n- 认领成功（run_id `t2-f4acd473055b82c443114fa2`），required_action == research_t2，进入 T-2 source ladder\n- 研究工具链全线失效：\n  - `web_search`（searxng）：两次查询均返回 0 结果\n  - `tavily_search`：API 返回 432 计划配额耗尽\n  - `web_fetch`：被网络层拦截（resolves to private IP）\n- 已按契约读取 missing-signals.md（命中同场景条目：10-12 Hoffenheim 远征克里特欧战夹击、8-13 UEL 轮换动机），本应在 T-2 刷新首发/伤停/轮换，但无任何可用检索通道\n- 按 brief 契约「检索失败时保持 unfinished 而非伪造 low-confidence 文件」执行，未写 `research/m008.json`\n\n**风险提示**：开赛仅剩约 17 分钟，本 tick 的 tick_budget 也即将耗尽；若 15 分钟后的下一个 tick 前检索通道未恢复，该 occurrence 大概率转为 missed，需要人工补查 web 检索配额（尤其 Tavily 计划额度）。本次 session 到此结束，不再调用 t2-dispatch。"
+  }
+ ]
+}

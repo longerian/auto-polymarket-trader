@@ -1,0 +1,19 @@
+{
+ "market_id": "5479419",
+ "match": "Stade Brestois 29 vs OGC Nice",
+ "kickoff": "2026-10-23T18:45:00+00:00",
+ "messages": [
+  {
+   "id": "1563233752015183983",
+   "timestamp": "2026-10-23T16:52:49.959000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 00:58（北京时间）\n\n**认领候选**：m002 — Stade Brestois 29 vs OGC Nice（Ligue 1，开球 10-24 02:45 北京时间）\n\n**最终状态**：`session_action=stop`（budget_deferred，发生已持久化重排队，本次租约释放；下一 15 分钟 tick 会从 research checkpoint 恢复，无需人工干预）\n\n**已完成的 T-2 研究要点**（已写入 research/m002.json）：\n- 排名 home > draw > away，置信 medium，与市场一致（home 0.40/0.42）\n- Brest 10e/9pts（7 轮仅 2 负），XI 稳定（Le Télégramme：Versini 缺席、Edjouma 回归、Baldé 留任）\n- Nice 13e/8pts，Pantaloni 3-4-2-1（Wahi 突前）；sport.fr 报 Le Guen 缺阵\n- ⚠️ 重大天气因素：风暴 AUSTEN 席卷布列塔尼，Brest 橙色大风预警、阵风可达 10 级，显著抬高平局方差\n- 必查项刷新：missing-signals 中 Nice 换帅动机信号（2026-09-20 案例）T-2 发布会内容未检索到（Tavily 配额耗尽 + fetch 被阻），已记 limitations，置信度压至 medium\n\n**纸盘订单**：无（未到达 approve_trade snapshot，发生被 budget 延后）"
+  },
+  {
+   "id": "1563236250700357813",
+   "timestamp": "2026-10-23T17:02:45.692000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 01:15（北京时间）\n\n**认领候选**：m002 · Stade Brestois 29 vs OGC Nice（Ligue 1，开球 02:45 北京时间）· market 5479419\n\n**最终决策**：终态 no_trade（T-2 复核后判定不下单，未提交任何订单）\n\n**T-2 复核要点**\n- 伤停：Brest 缺 Chardonnet/Le Guen/Diop；Nice 缺 Abdi/Bombito/Mendy/Abergel（Maxifoot + Foot National 双独立当日源交叉确认首发）\n- 近况：Brest 第10、场均1.86球；Nice 第13、场均仅0.86球且缺阵更多 → 排序 home > away > draw，medium confidence\n- 必查项刷新受限：searxng 多轮检索失败、Tavily 配额耗尽，Nice 主帅 Pantaloni 赛前发布会（missing-signals 登记表 Ligue 1 条目）未能刷新，按契约不给 high confidence\n- contrary：Sports Mole 预测 Nice 客胜 1-2、Forebet 模型给 50% 平局、Brest 近两主不胜 → home 0.40 定价无安全边际，落到 no_trade\n\n**纸盘订单**：无（remote_writes_allowed=false，全流程只读）"
+  }
+ ]
+}
