@@ -192,7 +192,7 @@ class TestDailyStatsAdvanceDoesNotDriftPins:
         # Instead, dynamically rewrite the first bullet line under the #15
         # heading so the edit always applies regardless of current wording.
         first_bullet = re.search(
-            r"(### 15\.[^\n]*shadow[^\n]*\n)((?:[^\n]*\n)*?[ \t]*- )",
+            r"(### 15\.[^\n]*shadow[^\n]*\n)((?:(?!\s*#)[^\n]*\n)*?[ \t]*- )",
             lessons_text,
         )
         assert first_bullet, "#15 section must exist with at least one bullet"
