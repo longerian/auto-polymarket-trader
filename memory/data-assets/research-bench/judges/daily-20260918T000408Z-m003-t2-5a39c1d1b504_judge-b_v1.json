@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:5b1405486fcc17fddf1fa2dba0896ea82b72e73476e5642938ad0409420ad3c1",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "证据质量高且来源可靠：Gladbach 危机状态（3轮0分、0-5惨败）来自可交叉验证的聚合预览（evidence-1）；Kleindienst 停赛+多人伤缺由俱乐部官方新闻发布会一手确认（evidence-2）；H2H 与状态对比来自 Sofascore 独立统计，数据可复核（evidence-3）；伤停名单经 Flashscore 与 WhoScored/FotMob 交叉一致且 T-2 刷新无新增减员（evidence-4）。evidence-0（Mainz 主力门将 Zentner 缺阵）对 away 方向构成轻微反向信号，但研究方如实披露并将其纳入评估，体现诚实性。排序 away > draw > home 与市场一致；主要风险（高平局率、换帅反弹）已在 limitations 中明确识别并将置信度合理压至 medium。推理链完整、无过度声称、无事后信息污染迹象，contrary_case 论述平衡。综合判断为 CLEAR，置信度中上。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:3466401b-7078-4b9b-a002-837368ecfbdd",
+    "run_id": "3466401b-7078-4b9b-a002-837368ecfbdd",
+    "model": "glm-5.2"
+  }
+}

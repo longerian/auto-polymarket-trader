@@ -5,21 +5,23 @@
   "output": {
    "case_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
    "judge_id": "judge-a",
-   "packet_digest": "sha256:3d15066aac887db51a0e4d6781e9104494508d365690469c4813f47f61c9b80c",
+   "packet_digest": "sha256:5b1405486fcc17fddf1fa2dba0896ea82b72e73476e5642938ad0409420ad3c1",
    "label": "CLEAR",
    "confidence": 0.82,
    "material_evidence_ids": [
+    "evidence-0",
     "evidence-1",
     "evidence-2",
-    "evidence-3"
+    "evidence-3",
+    "evidence-4"
    ],
-   "rationale": "研究质量整体扎实：核心论据（Gladbach 三连败且上轮 0-5 惨败、主力中锋 Kleindienst 停赛+多名伤缺、Mainz 交锋与状态占优）均有可靠来源支撑，其中伤停信息来自俱乐部官方新闻发布会（evidence-2，一手来源），战绩与危机状态可多源交叉验证（evidence-1），H2H 与状态数据来自独立统计站点（evidence-3）。evidence-0/4 属补充性语境（双方伤停全景），非结论的必要支柱。推理过程表现出良好的自我校准：明确指出 6/10 高平局率、换帅反弹风险与门将 Zentner 缺阵对 away 的削弱，并将置信度压至 medium，与证据强度相称；contrary_case 与 limitations 均有实质内容而非走过场。未发现夸大、选择性引用或来源可疑的问题，排序 away > draw > home 与市场方向一致且论证充分。无 veto 理由，判 CLEAR。"
+   "rationale": "研究质量高，无否决理由。证据链完整且来源可靠：(1) 两家俱乐部官方一手来源（Mainz 官网确认 Zentner 缺阵、Gladbach 官方发布会确认 Kleindienst 停赛+多人伤缺），直接支撑 away 方向的核心论据；(2) 聚合来源（Yahoo/Sofascore/Flashscore）均可交叉验证，多源口径一致，无孤证依赖；(3) 论证结构对称——既列出 Gladbach 危机面（3轮0分、0-5惨败、主力停赛），也如实披露 Mainz 自身减员（Zentner、5名长期伤号），未选择性呈现；(4) contrary_case 与 limitations 明确指出高平局率（近10场6平）与换帅反弹风险，并据此将置信度压至 medium，体现了适当的认知克制；(5) 排序 away > draw > home 与市场方向一致（market_consistency: aligned），无对抗市场的隐藏风险；(6) 无临场信息滞后迹象，最新证据发布于 2026-09-19，与 cutoff 时间衔接紧密。扣分点：天气因素未获直接报道仅按非重大处理、H2H 平局率确实构成实质尾部风险、且 Mainz 客场让步幅度在证据中未量化（缺少盘口/赔率细节），故不给满分置信度。综合判定 CLEAR。"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:3c251269-8cfd-48de-a25d-3f2cbfd4e0c7",
-   "run_id": "3c251269-8cfd-48de-a25d-3f2cbfd4e0c7",
+   "session_key": "agent:polymarket-judge-a:subagent:6f92693b-aa9d-4126-9c06-ee0b6800b910",
+   "run_id": "6f92693b-aa9d-4126-9c06-ee0b6800b910",
    "model": "glm-5.2",
-   "source": "transcript-collect:64bc4d64-3a36-4beb-bd85-5722ff92021a.jsonl"
+   "source": "transcript-collect:d079fa00-04ad-495a-8af2-2296d5b4cede.jsonl"
   }
  },
  {
@@ -28,118 +30,22 @@
   "output": {
    "case_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
    "judge_id": "judge-b",
+   "packet_digest": "sha256:5b1405486fcc17fddf1fa2dba0896ea82b72e73476e5642938ad0409420ad3c1",
    "label": "CLEAR",
-   "confidence": 0.78,
+   "confidence": 0.72,
    "material_evidence_ids": [
-    "evidence-0",
     "evidence-1",
     "evidence-2",
     "evidence-3",
     "evidence-4"
    ],
-   "rationale": "评审通过。证据链完整且来源可靠性高：两条俱乐部官方一手来源（Mainz 官网确认 Zentner 缺阵、Gladbach 官方发布会确认 Kleindienst 停赛+多人伤缺）为核心事实支撑，另有 Sofascore/Flashscore 等独立统计源交叉验证伤停名单与 H2H 数据，多源口径一致。推理与结论匹配：away > draw > home 的排序有明确依据（Gladbach 三连败+0-5 惨败+停赛减员 vs Mainz 交锋占优且仅缺长期伤号），且研究诚实披露了反向情形（近10场6平的高平局率、换帅短期反弹风险）并将置信度合理压至 medium，limitations 部分无回避。未发现遗漏重大已知风险或选择性引用迹象。市场方向一致（aligned）不构成扣分。扣分项仅为小问题：H2H 平局率极高与 away 排首位之间的张力本可通过更明确的概率化表述缓解；evidence-3 中 Mainz 上轮 1-3 失利显示其并非巅峰状态，away 优势被适当限定。综合判定 CLEAR。",
-   "packet_digest": "sha256:3d15066aac887db51a0e4d6781e9104494508d365690469c4813f47f61c9b80c"
+   "rationale": "证据质量高且来源可靠：Gladbach 危机状态（3轮0分、0-5惨败）来自可交叉验证的聚合预览（evidence-1）；Kleindienst 停赛+多人伤缺由俱乐部官方新闻发布会一手确认（evidence-2）；H2H 与状态对比来自 Sofascore 独立统计，数据可复核（evidence-3）；伤停名单经 Flashscore 与 WhoScored/FotMob 交叉一致且 T-2 刷新无新增减员（evidence-4）。evidence-0（Mainz 主力门将 Zentner 缺阵）对 away 方向构成轻微反向信号，但研究方如实披露并将其纳入评估，体现诚实性。排序 away > draw > home 与市场一致；主要风险（高平局率、换帅反弹）已在 limitations 中明确识别并将置信度合理压至 medium。推理链完整、无过度声称、无事后信息污染迹象，contrary_case 论述平衡。综合判断为 CLEAR，置信度中上。"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:392d2c64-0ee1-4c9c-89c0-e5e9c42885ea",
-   "run_id": "392d2c64-0ee1-4c9c-89c0-e5e9c42885ea",
+   "session_key": "agent:polymarket-judge-b:subagent:3466401b-7078-4b9b-a002-837368ecfbdd",
+   "run_id": "3466401b-7078-4b9b-a002-837368ecfbdd",
    "model": "glm-5.2",
-   "source": "transcript-collect:991718e8-c7b4-42e4-9e5e-960a4a8c9d67.jsonl"
-  }
- },
- {
-  "case_id": "daily-20260918T000408Z-m019-t24-399737eecd68",
-  "judge_id": "judge-a",
-  "output": {
-   "case_id": "daily-20260918T000408Z-m019-t24-399737eecd68",
-   "judge_id": "judge-a",
-   "packet_digest": "sha256:dd1a5775caeb21ddc2d4987dcb545491ed49a49a23ea09ec7030a75ea2af6259",
-   "label": "WATCH",
-   "confidence": 0.62,
-   "material_evidence_ids": [
-    "evidence-0",
-    "evidence-1",
-    "evidence-2",
-    "evidence-4"
-   ],
-   "rationale": "Research is honest about its own weaknesses (identical winless records = low discriminative signal; no injury/team news; feature pipeline failed) and includes a genuine contrary_case, which supports adequate reasoning. However, three issues keep this below CLEAR: (1) Direct factual tension between evidence-1 ('last meeting ended Toulouse 4-3') and evidence-4 ('most recent league meeting Feb 2026, Le Havre won 2-1') is not reconciled anywhere in the assessment — at most one can be the most recent meeting, and this unresolved conflict sits at the heart of the H2H argument for the home ranking. (2) The 'home' edge rests on small-sample H2H (10 meetings) and an explicitly uncalibrated third-party rating model (evidence-3), while the strongest quantitative signals (evidence-0, evidence-2: identical records, both draw-prone) actually support 'draw', the ranked-second outcome; the forecast (0.40/0.31/0.29) acknowledges near-parity. (3) Le Havre's defensive record and the recent-away-win H2H point (evidence-4) make 'away' only marginally less likely than the gap implies. No veto grounds: sources are mainstream (AS, 365Scores, Goal, FootyStats), claims are internally traceable, market_consistency is aligned, and no fabrication or hindsight contamination is apparent. WATCH rather than CLEAR because the primary ranking choice is under-supported relative to the evidence's own parity signals and contains an unreconciled contradiction; the researcher's medium confidence is itself an admission that this is a coin-flip-adjacent fixture."
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:eafed25a-49ab-4b12-bf64-2a437e597ac5",
-   "run_id": "eafed25a-49ab-4b12-bf64-2a437e597ac5",
-   "model": "glm-5.2",
-   "source": "transcript-collect:10c77497-1709-4965-983c-b7f4eaea8592.jsonl"
-  }
- },
- {
-  "case_id": "daily-20260918T000408Z-m019-t24-399737eecd68",
-  "judge_id": "judge-b",
-  "output": {
-   "case_id": "daily-20260918T000408Z-m019-t24-399737eecd68",
-   "judge_id": "judge-b",
-   "packet_digest": "sha256:dd1a5775caeb21ddc2d4987dcb545491ed49a49a23ea09ec7030a75ea2af6259",
-   "label": "WATCH",
-   "confidence": 0.62,
-   "material_evidence_ids": [
-    "evidence-0",
-    "evidence-1",
-    "evidence-3",
-    "evidence-4"
-   ],
-   "rationale": "The research is broadly adequate: multiple independent sources (official standings via AS, FootyStats H2H, 365Scores form, StatsUltra ratings), an explicit contrary_case, and honest limitations (feature snapshot failure, stale team news). However, three issues prevent CLEAR: (1) Unreconciled internal contradiction — evidence-1 (FootyStats) states the last meeting ended Toulouse 4-3, while evidence-4 (Goal.com) states the most recent league meeting (Feb 2026) was a 2-1 Le Havre win; the assessment cites both without resolving which is correct, and the home ranking partially leans on the H2H record. (2) Low discriminative signal acknowledged — both teams share identical 0W-2D-2L records, yet the forecast assigns home 0.40 vs draw 0.31, a separation not well supported by the winless, draw-prone evidence presented. (3) evidence-3 is an uncalibrated third-party model projection and team news was admitted stale, so matchday-specific factors (lineups/injuries) are essentially unassessed. None of these rise to fabrication or market-blindness — sources are real, relevant, and market-consistent (aligned, no vetoes) — so VETO is unwarranted, but the contradiction and thin separation justify WATCH."
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:a2b091d7-8399-46a9-be55-4d1d7dae0e0f",
-   "run_id": "a2b091d7-8399-46a9-be55-4d1d7dae0e0f",
-   "model": "glm-5.2",
-   "source": "transcript-collect:2e207ffe-19e7-47e3-a8f7-83fb2fdb29ad.jsonl"
-  }
- },
- {
-  "case_id": "daily-20260918T000408Z-m021-t24-399737eecd68",
-  "judge_id": "judge-a",
-  "output": {
-   "case_id": "daily-20260918T000408Z-m021-t24-399737eecd68",
-   "judge_id": "judge-a",
-   "label": "CLEAR",
-   "confidence": 0.85,
-   "material_evidence_ids": [
-    "evidence-0",
-    "evidence-1",
-    "evidence-2",
-    "evidence-4"
-   ],
-   "rationale": "The away-favoring conclusion is well supported by independent, decision-time-verifiable signals: the ESPN league table (evidence-0) establishes a large objective gap (perfect 6W-0D-0L, +22 GD vs 4W-1D-1L), corroborated by the computed ~373-point Elo gap (evidence-1) from the feature snapshot, Barcelona's dominant recent form with 34 goals in 10 (evidence-2), and Sevilla's modest attack with a home loss to top-four opposition (evidence-4). Sources are reputable or point-in-time snapshots; claims are internally consistent (ranking, forecast, and evidence all align toward away ~0.64). Reasoning adequacy is strong: the assessment explicitly surfaces contrary evidence (Sevilla clean-sheet streak, home advantage, Barcelona GK downgrade and rotation in evidence-6/evidence-7), acknowledges limitations (injuries null in snapshot, Elo observed pre-midweek), and prices a non-trivial draw/home share rather than overextrapolating. Minor caveats: the 0.64 away probability edges above what a raw Elo gap alone would typically imply at away venue, and GK-change variance is acknowledged but unmodeled — these warrant monitoring rather than blocking. No schema inconsistencies, no unsupported material claims, no hindsight leakage detected. Label: CLEAR.",
-   "packet_digest": "sha256:efd75ca4b44508907fdeb70f6e225e4ea4427e6fbb540e910c20216b68ac34f0"
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:8b5d1c39-3673-4801-b5c6-717062928002",
-   "run_id": "8b5d1c39-3673-4801-b5c6-717062928002",
-   "model": "glm-5.2",
-   "source": "transcript-collect:c9356719-ae61-4650-9b7a-4dd816edb329.jsonl"
-  }
- },
- {
-  "case_id": "daily-20260918T000408Z-m021-t24-399737eecd68",
-  "judge_id": "judge-b",
-  "output": {
-   "case_id": "daily-20260918T000408Z-m021-t24-399737eecd68",
-   "judge_id": "judge-b",
-   "label": "CLEAR",
-   "confidence": 0.86,
-   "material_evidence_ids": [
-    "evidence-0",
-    "evidence-1",
-    "evidence-3"
-   ],
-   "rationale": "The research demonstrates strong evidence quality and reasoning adequacy. Material support for the 'away' ranking: (evidence-0) ESPN league table confirming Barcelona's perfect 6W-0D-0L start with +22 GD vs Sevilla's 4W-1D-1L — a primary, reliable source; (evidence-1) a large computed Elo gap (~373 points) from a point-in-time feature snapshot, the strongest quantitative signal and a decision-time input; (evidence-3) Sevilla's low-scoring form (1-1 draw/1-0 wins pattern) and their home loss to top-four opposition (1-3 vs Atletico), directly addressing the home-side counter-case. Reasoning adequacy is high: the packet includes a genuine contrary_case (Sevilla's clean-sheet run, home advantage, Barcelona GK downgrade and rotation risk), limitations are honestly disclosed (null injuries in snapshot, Elo staleness vs the 2026-09-16 midweek round), and the forecast (away 0.64 / draw 0.21 / home 0.15) is proportionate — the contrary factors justify a non-trivial draw share rather than overturning the large objective gap. No circular reasoning, no hindsight leakage, sources (ESPN, Goal.com previews, feature snapshot) are appropriately weighted with reliability notes. All eight evidence items are internally consistent with the ranking and none contradict it. No veto grounds; residual uncertainty (GK change, rotation) is acknowledged and priced into the draw share. Verdict: CLEAR with high confidence.",
-   "packet_digest": "sha256:efd75ca4b44508907fdeb70f6e225e4ea4427e6fbb540e910c20216b68ac34f0"
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:211e4cdc-3414-4ef1-9b03-c6ffcc6333b4",
-   "run_id": "211e4cdc-3414-4ef1-9b03-c6ffcc6333b4",
-   "model": "glm-5.2",
-   "source": "transcript-collect:15560771-9eeb-4e59-9ab0-b5f83edc6260.jsonl"
+   "source": "transcript-collect:42834de0-e500-4226-af93-3c9d888f9bbc.jsonl"
   }
  }
 ]

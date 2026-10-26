@@ -6,17 +6,7 @@
     {
       "kind": "polymarket_aggregate",
       "index": 0,
-      "sha256": "5c052eb1192b3e93a24ab88667bdc96316a119bdb89bf05374c1c00947c2534e"
-    },
-    {
-      "kind": "evolve_silver_lines",
-      "index": 0,
-      "sha256": "a3a35898166a955e8486a86a3a85ff35b3cf1ae1002b755db7fa7a9a7ad2100c"
-    },
-    {
-      "kind": "evolve_silver_lines",
-      "index": 1,
-      "sha256": "56ba9694a825ae85462e6e38b9edd418f040c1c6d34e8d78db91136f22ac013e"
+      "sha256": "59958d0a81cd409c596c1ffbed883ee4dc6a17a61d1a5875721c11ad0eb2aae4"
     },
     {
       "kind": "evolve_review_lines",
@@ -26,22 +16,7 @@
     {
       "kind": "evolve_review_lines",
       "index": 1,
-      "sha256": "d803555d6edb2045c23ab550e6af79e06089f097b036214ebe3e3a46a65c547d"
-    },
-    {
-      "kind": "evolve_review_lines",
-      "index": 2,
-      "sha256": "05efd33fd91440eed3939a947d375769d7865126af7bc39182248774f2ca067d"
-    },
-    {
-      "kind": "evolve_review_lines",
-      "index": 3,
-      "sha256": "dfec429e2a46c5317a684a237415276dd035464e469b8911707fb3bdd98b2938"
-    },
-    {
-      "kind": "evolve_review_lines",
-      "index": 4,
-      "sha256": "2109e499cf1567df56b90901a03d3eb0b029ec14bdd811bb0ed2eddd06a93df4"
+      "sha256": "e646b7fb5cd3bf1ccc2127845195b39941c0477d9530afaa4593a06a8fbc39b7"
     }
   ]
 }
