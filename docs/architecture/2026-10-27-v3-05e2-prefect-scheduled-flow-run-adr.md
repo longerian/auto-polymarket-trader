@@ -145,3 +145,59 @@ worker/agent execution, flow/task execution, deployed runtime, production
 scheduling/history, business-job creation/claim/approval/trading authority,
 retry/recovery, semantic GREEN, migration/cutover, and all V2/production or
 strategy/research/risk/execution semantics.
+
+## Implementation and evidence disposition (2026-10-28)
+
+Implementation exists in the task worktree, strictly inside the allowed
+surface. **Local validation and the three exact-head Linux CI checks have not
+run; no review PASS is claimed.** Codex owns review of the exact PR head.
+
+Probe-record reconciliation, stated plainly: the recorded probe used one
+**unpaused** deployment holding one active cron schedule, a single direct
+`POST /deployments/{id}/schedule` call with the fixed window, exactly one
+persisted `SCHEDULED` run at `2030-01-01T00:00:00Z`, and zero task runs.
+No paused-deployment schedule behavior was measured or is claimed anywhere
+in this slice.
+
+- **Adapter materializer** — `trader/runtime/sidecar_prefect_poc.py` adds
+  `materialize_local_scheduled_run()`: creates the flow row by frozen name
+  only, one unpaused deployment (`paused=False`) holding exactly one active
+  literal UTC cron schedule, and performs exactly one direct schedule-endpoint
+  call with the frozen window (`2030-01-01T00:00:00Z` to
+  `2031-01-01T00:00:00Z`), `min_time=0`, `min_runs=max_runs=1`. No manual or
+  ad-hoc run-creation path, no scheduler polling, no flow/task invocation, no
+  background service beyond the 05A-permitted ephemeral loopback API.
+- **Read-only reader** — `read_local_scheduled_run()` takes no argument and is
+  bound to the frozen names; it reads only the one flow run attributed to the
+  frozen deployment and exposes only the four safe fields (flow-run id,
+  deployment id, state type, normalized scheduled UTC time). It fails closed
+  on a missing deployment, any count other than exactly one, a non-`SCHEDULED`
+  state, wrong deployment attribution, a run not recorded as
+  schedule-materialized, or a scheduled time that is missing, naive, or not
+  exactly the frozen fire instant. The time is read from the persisted
+  expected-start-time column because the pinned state model would default a
+  missing state scheduled-time detail to the wall clock.
+- **Two-process characterization** —
+  `tests/test_v3_sidecar_prefect_poc.py::test_scheduled_run_materialization_survives_process_exit_and_reads_back`:
+  a writer child on a fresh temporary root (scrubbed `PREFECT_*` environment,
+  isolated cwd, adapter loaded by exact source file) proves a cold store fails
+  closed, materializes once, and counts the real endpoint HTTP calls through
+  the client's own request method — exactly one call with the frozen body; a
+  fresh reader child under hostile `PREFECT_*` overrides and a hostile
+  configured cwd re-reads the identical four fields with zero endpoint calls.
+  Read-only sqlite counts prove `{flow 1, deployment 1, deployment_schedule 1,
+  flow_run 1, task_run 0}` after the writer and unchanged tables after the
+  reader; every 05A–05E1 loopback, reaping, repository-open, redaction, and
+  fixture business-snapshot invariant is asserted.
+- **Static boundaries** — the existing frozen surface/import-set tests are
+  extended additively for the new constants, record type, functions, and two
+  filter imports; new static tests pin the constants as literals (including
+  the frozen UTC instants), the single schedule-endpoint call site with the
+  frozen body keys, the unpaused single-active-schedule fixture shape, the
+  parameter-free signatures, the reader's read-only client calls, the
+  four-safe-field record, and the child's no-trader-import boundary.
+- **SQLAlchemy pin** — `pyproject.toml` adds `sqlalchemy==2.0.44` to the
+  optional `v3-prefect-poc` extra only (comment cites this ADR's measured
+  2.1.6 failure), mirrored in the two tests that freeze the extra's exact
+  contents; production dependencies, other extras, CI, and timeouts are
+  unchanged.

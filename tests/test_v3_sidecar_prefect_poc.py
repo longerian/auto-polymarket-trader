@@ -1147,13 +1147,20 @@ def test_production_install_does_not_require_prefect() -> None:
         pyproject = tomllib.load(pyproject_file)
 
     dependencies = pyproject["project"]["dependencies"]
-    assert all("prefect" not in dependency for dependency in dependencies)
+    assert all(
+        "prefect" not in dependency and "sqlalchemy" not in dependency
+        for dependency in dependencies
+    )
     extras = pyproject["project"]["optional-dependencies"]
     # fastapi bound: 0.155 removed deprecated unknown Body() kwargs, breaking
     # the prefect 3.8.8 server import (see the V3-05A ADR for the source).
+    # sqlalchemy pin: an unbounded install resolves 2.1.6, whose API breaks
+    # the prefect 3.8.8 server during synthetic flow metadata insertion (see
+    # the V3-05E2 ADR for the measured evidence).
     assert extras["v3-prefect-poc"] == [
         "prefect==3.8.8",
         "fastapi>=0.139,<0.155",
+        "sqlalchemy==2.0.44",
     ]
 
 
@@ -1481,6 +1488,7 @@ def test_dependency_window_mirrors_the_pinned_extra_and_its_keys() -> None:
             f"fastapi>={POC_FASTAPI_MIN_VERSION},"
             f"<{POC_FASTAPI_MAX_EXCLUSIVE_VERSION}"
         ),
+        "sqlalchemy==2.0.44",
     ]
     assert _numeric_version_key(POC_REQUIRED_PREFECT_VERSION) == (
         _POC_REQUIRED_PREFECT_KEY
@@ -1813,7 +1821,10 @@ def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
     # fixture-only schedule metadata characterization: five frozen
     # schedule constants, one immutable record type, and three
     # functions (persist, read, and fire-time interpretation).
-    # Nothing else may grow.
+    # V3-05E2 widened it by exactly the fixture-only scheduled-run
+    # observation: eleven frozen scheduled-run constants, one
+    # immutable record type, and two functions (materialize and
+    # read). Nothing else may grow.
     source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
     tree = ast.parse(source, filename=_ADAPTER_MODULE)
     top_level_names = set()
@@ -1840,15 +1851,29 @@ def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
         "POC_SCHEDULE_CRON",
         "POC_SCHEDULE_TIMEZONE",
         "POC_SCHEDULE_DAY_OR",
+        "POC_SCHEDULED_RUN_FLOW_NAME",
+        "POC_SCHEDULED_RUN_DEPLOYMENT_NAME",
+        "POC_SCHEDULED_RUN_CRON",
+        "POC_SCHEDULED_RUN_TIMEZONE",
+        "POC_SCHEDULED_RUN_DAY_OR",
+        "POC_SCHEDULED_RUN_WINDOW_START_UTC",
+        "POC_SCHEDULED_RUN_WINDOW_END_UTC",
+        "POC_SCHEDULED_RUN_FIRE_UTC",
+        "POC_SCHEDULED_RUN_MIN_TIME_SECONDS",
+        "POC_SCHEDULED_RUN_MIN_RUNS",
+        "POC_SCHEDULED_RUN_MAX_RUNS",
         "TerminalRunRecord",
         "LocalTerminalHistory",
         "SyntheticScheduleRecord",
+        "ScheduledRunRecord",
         "read_continuation_observation",
         "observe_continuation_read",
         "read_local_terminal_history",
         "persist_local_synthetic_schedule",
         "read_local_synthetic_schedule",
         "first_scheduled_fire_utc",
+        "materialize_local_scheduled_run",
+        "read_local_scheduled_run",
     }
 
 
@@ -4782,6 +4807,8 @@ def test_adapter_import_surface_is_frozen() -> None:
         ("typing", "runtime_checkable"),
         ("prefect.client.orchestration", "get_client"),
         ("prefect.client.schemas.actions", "DeploymentScheduleCreate"),
+        ("prefect.client.schemas.filters", "DeploymentFilter"),
+        ("prefect.client.schemas.filters", "DeploymentFilterId"),
         ("prefect.client.schemas.filters", "FlowFilter"),
         ("prefect.client.schemas.filters", "FlowFilterName"),
         ("prefect.client.schemas.schedules", "CronSchedule"),
@@ -5404,6 +5431,726 @@ def test_synthetic_schedule_metadata_survives_process_exit_and_reads_back(
     # no operational text claims semantics.
     after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
     assert after == before
+    assert "GREEN" not in json.dumps(writer_payload) + json.dumps(
+        reader_payload
+    )
+
+
+# -- V3-05E2 fixture-only scheduled flow-run characterization ------------------
+#
+# The frozen 05E2 ADR question, as one falsifiable two-process
+# scenario plus static boundary checks: a writer child on a fresh
+# explicit temporary root creates ONLY the frozen synthetic fixture
+# (one flow row from the name, one unpaused deployment holding one
+# active literal cron schedule), invokes the exact deployment
+# schedule endpoint exactly once with the frozen future UTC window
+# and both run bounds pinned to one, and reads back exactly one
+# SCHEDULED run at the frozen fire instant through only the four
+# safe fields; a fresh reader child — hostile PREFECT_* overrides in
+# its environment and a hostile configured working directory —
+# re-reads the identical four fields with zero endpoint calls and
+# zero store mutations. The store-level proof pins the exact fixture
+# shape: one flow row, one deployment, one schedule, exactly one
+# flow-run row, zero task-run rows, and unchanged counts across the
+# reader. The scheduled row is operational Prefect state only —
+# nothing here is or creates a DomainJob, candidate, checkpoint,
+# approval, trade, execution result, or semantic outcome, and no
+# background scheduler, worker, or serving runtime is ever started
+# or consulted.
+
+
+def test_scheduled_run_constants_are_frozen_literals() -> None:
+    # Static, runs everywhere: the one scheduled-run fixture is
+    # exactly eleven module literals — the two frozen names, the
+    # three cron fields, the three frozen UTC instants (window
+    # start, window end, and the exact fire the ADR's probe observed
+    # its single run at), and the three explicit endpoint bounds.
+    # Nothing is derived from a call, name lookup, attribute, or the
+    # wall clock, so no scheduled-run field can silently become
+    # time/environment/host-machine dependent.
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    tree = ast.parse(source, filename=_ADAPTER_MODULE)
+    plain_literals = {
+        "POC_SCHEDULED_RUN_FLOW_NAME": "synthetic-scheduled-run-poc-05e2",
+        "POC_SCHEDULED_RUN_DEPLOYMENT_NAME": (
+            "future-only-fixture-scheduled-run-05e2"
+        ),
+        "POC_SCHEDULED_RUN_CRON": "0 0 1 * *",
+        "POC_SCHEDULED_RUN_TIMEZONE": "UTC",
+        "POC_SCHEDULED_RUN_DAY_OR": True,
+        "POC_SCHEDULED_RUN_MIN_TIME_SECONDS": 0,
+        "POC_SCHEDULED_RUN_MIN_RUNS": 1,
+        "POC_SCHEDULED_RUN_MAX_RUNS": 1,
+    }
+    datetime_literals = {
+        "POC_SCHEDULED_RUN_WINDOW_START_UTC": (2030, 1, 1, 0, 0),
+        "POC_SCHEDULED_RUN_WINDOW_END_UTC": (2031, 1, 1, 0, 0),
+        "POC_SCHEDULED_RUN_FIRE_UTC": (2030, 1, 1, 0, 0),
+    }
+    assigned: dict[str, ast.expr] = {}
+    for node in tree.body:
+        if not isinstance(node, ast.Assign):
+            continue
+        for target in node.targets:
+            if not isinstance(target, ast.Name):
+                continue
+            if target.id in plain_literals or target.id in datetime_literals:
+                assigned[target.id] = node.value
+    assert set(assigned) == set(plain_literals) | set(datetime_literals)
+    for name, expected in plain_literals.items():
+        assert isinstance(assigned[name], ast.Constant), name
+        assert assigned[name].value == expected, name
+    for name, expected_args in datetime_literals.items():
+        call = assigned[name]
+        assert isinstance(call, ast.Call), name
+        assert isinstance(call.func, ast.Name), name
+        assert call.func.id == "datetime", name
+        assert all(isinstance(arg, ast.Constant) for arg in call.args), name
+        assert [arg.value for arg in call.args] == list(expected_args), name
+        assert [keyword.arg for keyword in call.keywords] == ["tzinfo"], name
+        (timezone_keyword,) = call.keywords
+        assert isinstance(timezone_keyword.value, ast.Name), name
+        assert timezone_keyword.value.id == "UTC", name
+    # The frozen fire instant is the window start itself: with the
+    # frozen bounds the single materialized run lands exactly there.
+    assert (
+        datetime_literals["POC_SCHEDULED_RUN_FIRE_UTC"]
+        == datetime_literals["POC_SCHEDULED_RUN_WINDOW_START_UTC"]
+    )
+
+
+def test_scheduled_run_surface_is_frozen_read_only_and_exact() -> None:
+    # Static, runs everywhere: both scheduled-run functions take no
+    # argument at all (no caller-selected deployment, schedule,
+    # window, or time), the materializer performs exactly one call of
+    # the exact schedule endpoint with the frozen body and the exact
+    # unpaused single-active-schedule fixture shape the ADR's probe
+    # created, and the reader's only client calls are the two frozen
+    # read queries bound to the frozen flow name, with the frozen
+    # fire instant enforced. The schedule-endpoint path appears
+    # exactly once in the whole module, and the record carries
+    # exactly the four safe fields.
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    tree = ast.parse(source, filename=_ADAPTER_MODULE)
+    functions = {
+        node.name: node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef)
+    }
+    for name in (
+        "materialize_local_scheduled_run",
+        "read_local_scheduled_run",
+    ):
+        parameters = functions[name].args
+        assert [argument.arg for argument in parameters.args] == [], name
+        assert parameters.vararg is None and parameters.kwarg is None, name
+        assert parameters.kwonlyargs == [], name
+        assert parameters.defaults == [] and parameters.kw_defaults == [], name
+
+    def _client_calls(function_node):
+        return [
+            node
+            for node in ast.walk(function_node)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "client"
+        ]
+
+    # Exactly one schedule-endpoint call site in the entire module.
+    assert source.count('"/deployments/{id}/schedule"') == 1
+    materialize = functions["materialize_local_scheduled_run"]
+    materialize_calls = _client_calls(materialize)
+    assert sorted(call.func.attr for call in materialize_calls) == [
+        "create_deployment",
+        "create_flow_from_name",
+        "request",
+    ]
+    (schedule_call,) = [
+        call for call in materialize_calls if call.func.attr == "request"
+    ]
+    assert [argument.value for argument in schedule_call.args] == [
+        "POST",
+        "/deployments/{id}/schedule",
+    ]
+    assert {keyword.arg for keyword in schedule_call.keywords} == {
+        "path_params",
+        "json",
+    }
+    body = next(
+        keyword.value
+        for keyword in schedule_call.keywords
+        if keyword.arg == "json"
+    )
+    assert isinstance(body, ast.Dict)
+    body_values = dict(zip([key.value for key in body.keys], body.values))
+    assert sorted(body_values) == [
+        "end_time",
+        "max_runs",
+        "min_runs",
+        "min_time",
+        "start_time",
+    ]
+    for key, expected_name in (
+        ("start_time", "POC_SCHEDULED_RUN_WINDOW_START_UTC"),
+        ("end_time", "POC_SCHEDULED_RUN_WINDOW_END_UTC"),
+        ("min_time", "POC_SCHEDULED_RUN_MIN_TIME_SECONDS"),
+        ("min_runs", "POC_SCHEDULED_RUN_MIN_RUNS"),
+        ("max_runs", "POC_SCHEDULED_RUN_MAX_RUNS"),
+    ):
+        value = body_values[key]
+        if key in ("start_time", "end_time"):
+            assert isinstance(value, ast.Call), key
+            assert isinstance(value.func, ast.Attribute), key
+            assert value.func.attr == "isoformat", key
+            assert isinstance(value.func.value, ast.Name), key
+            assert value.func.value.id == expected_name, key
+        else:
+            assert isinstance(value, ast.Name), key
+            assert value.id == expected_name, key
+
+    # The exact unpaused fixture shape of the ADR's recorded probe:
+    # one deployment created with paused explicitly false holding
+    # exactly one active schedule.
+    (deployment_call,) = [
+        call
+        for call in materialize_calls
+        if call.func.attr == "create_deployment"
+    ]
+    deployment_keywords = {
+        keyword.arg: keyword.value for keyword in deployment_call.keywords
+    }
+    assert isinstance(deployment_keywords["paused"], ast.Constant)
+    assert deployment_keywords["paused"].value is False
+    (schedule_create,) = [
+        node
+        for node in ast.walk(deployment_call)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "DeploymentScheduleCreate"
+    ]
+    schedule_create_keywords = {
+        keyword.arg: keyword.value
+        for keyword in schedule_create.keywords
+    }
+    assert isinstance(schedule_create_keywords["active"], ast.Constant)
+    assert schedule_create_keywords["active"].value is True
+
+    # The reader is read-only: its only client calls are the frozen
+    # name-bound deployment read and run read, its flow-name selector
+    # is the frozen constant exactly, and it enforces the frozen
+    # fire instant.
+    reader = functions["read_local_scheduled_run"]
+    assert {call.func.attr for call in _client_calls(reader)} == {
+        "read_deployment_by_name",
+        "read_flow_runs",
+    }
+    like_values = [
+        keyword.value.id
+        for node in ast.walk(reader)
+        if isinstance(node, ast.Call)
+        for keyword in node.keywords
+        if keyword.arg == "like_" and isinstance(keyword.value, ast.Name)
+    ]
+    assert like_values == ["POC_SCHEDULED_RUN_FLOW_NAME"]
+    reader_names = {
+        node.id for node in ast.walk(reader) if isinstance(node, ast.Name)
+    }
+    assert "POC_SCHEDULED_RUN_FIRE_UTC" in reader_names
+    record_class = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.ClassDef)
+        and node.name == "ScheduledRunRecord"
+    )
+    record_fields = {
+        statement.target.id
+        for statement in record_class.body
+        if isinstance(statement, ast.AnnAssign)
+        and isinstance(statement.target, ast.Name)
+    }
+    assert record_fields == {
+        "flow_run_id",
+        "deployment_id",
+        "state_type",
+        "scheduled_time_utc",
+    }
+
+
+def test_scheduled_run_child_loads_adapter_without_trader_package() -> None:
+    # Static, runs everywhere: the 05E2 children never import the
+    # trader package (whose initializer parses the repo-root
+    # .env.local at import time) and load the adapter from its exact
+    # source file — the same credential-read boundary as the
+    # 05B/05D/05E1 children, proven at runtime by the repository-open
+    # allowlist below.
+    tree = ast.parse(_SCHEDULED_RUN_CHILD_SOURCE, filename="<05e2-child>")
+    imported: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            imported.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            imported.append(node.module or "")
+    for name in imported:
+        assert not (name == "trader" or name.startswith("trader.")), name
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "spec_from_file_location"
+        for node in ast.walk(tree)
+    ), "the child must load the adapter by exact source file"
+
+
+_SCHEDULED_RUN_CHILD_RESULT_MARK = "V3-05E2-CHILD "
+
+#: The one 05E2 child program for both roles (plain string, no
+#: interpolation — the 05B pattern): every value crosses as argv.
+#: The writer proves a cold store fails closed, then materializes
+#: through the adapter (one flow row, one unpaused deployment with
+#: one active cron schedule, exactly one schedule-endpoint call) and
+#: reads back; the fresh reader — launched with hostile PREFECT_*
+#: overrides in its environment and a hostile configured working
+#: directory — only reads. Both children count the exact
+#: schedule-endpoint calls their process made by wrapping the client
+#: request method the pinned client actually resolves, repeat the
+#: read to prove identity, and never import the trader package. No
+#: flow or task exists anywhere in this program.
+_SCHEDULED_RUN_CHILD_SOURCE = """
+import importlib.util
+import json
+import os
+import sys
+import traceback
+
+role, state_root, isolated_cwd, repo_root, secret = sys.argv[1:6]
+
+socket_destinations = []
+repo_opens = []
+
+
+def _audit(event, args):
+    if event == "socket.connect":
+        address = args[1] if len(args) > 1 else None
+        host = address[0] if isinstance(address, tuple) else address
+        socket_destinations.append(str(host))
+    elif event == "open":
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            repo_prefix = os.path.normcase(repo_root)
+            if normalized.startswith(repo_prefix + os.sep):
+                repo_opens.append(normalized)
+
+
+sys.addaudithook(_audit)
+
+# The 05A isolation protocol, owned by the child itself (the 05B
+# pattern): scrub every inherited PREFECT_* override — including the
+# hostile ones the parent injects into the reader's environment on
+# purpose — pin exactly the five isolated-run values for the explicit
+# state root, and enter the isolated empty working directory BEFORE
+# the first Prefect import.
+for name in list(os.environ):
+    if name.startswith("PREFECT_"):
+        del os.environ[name]
+os.environ["PREFECT_HOME"] = state_root
+os.environ["PREFECT_PROFILES_PATH"] = os.path.join(
+    state_root, "profiles.toml"
+)
+os.environ["PREFECT_SERVER_ANALYTICS_ENABLED"] = "false"
+os.environ["PREFECT_UI_ENABLED"] = "false"
+os.environ["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
+os.chdir(isolated_cwd)
+
+payload = {"role": role}
+workers = None
+server_cls = None
+schedule_endpoint_calls = []
+try:
+    import prefect.server.api.server as prefect_server_module
+
+    real_client = prefect_server_module.httpx.Client
+
+    class _PatientPollClient(real_client):
+        def __init__(self, *args, **kwargs):
+            kwargs.setdefault("timeout", 90.0)
+            super().__init__(*args, **kwargs)
+
+    prefect_server_module.httpx.Client = _PatientPollClient
+    from prefect.events.worker import EventsWorker
+    from prefect.logging.handlers import APILogWorker
+    from prefect.server.api.server import SubprocessASGIServer
+    from prefect.settings import (
+        PREFECT_API_DATABASE_CONNECTION_URL,
+        PREFECT_API_URL,
+    )
+
+    # Credential-read boundary (the 05B rule): the adapter is loaded
+    # from its exact source file — never by importing the trader
+    # package, whose initializer parses the repo-root .env.local at
+    # import time. No flow is imported or defined here at all: this
+    # program materializes and reads one synthetic scheduled run.
+    adapter_source_path = os.path.join(
+        repo_root, "trader", "runtime", "sidecar_prefect_poc.py"
+    )
+    adapter_spec = importlib.util.spec_from_file_location(
+        "v3_05e2_child_sidecar_prefect_poc", adapter_source_path
+    )
+    adapter = importlib.util.module_from_spec(adapter_spec)
+    adapter_spec.loader.exec_module(adapter)
+
+    # Endpoint-call accounting: wrap the client request method the
+    # pinned client actually resolves (the most-derived class of the
+    # composed client's MRO that defines it), so the recorded count
+    # is the real HTTP-surface count — the writer must call the
+    # schedule endpoint exactly once, the reader never.
+    from prefect.client.orchestration import PrefectClient
+
+    request_owner = next(
+        cls for cls in PrefectClient.__mro__ if "request" in vars(cls)
+    )
+    real_request = request_owner.request
+
+    async def _counting_request(self, method, path, *args, **kwargs):
+        if method == "POST" and path == "/deployments/{id}/schedule":
+            schedule_endpoint_calls.append(kwargs.get("json"))
+        return await real_request(self, method, path, *args, **kwargs)
+
+    request_owner.request = _counting_request
+
+    workers = (APILogWorker, EventsWorker)
+    server_cls = SubprocessASGIServer
+    payload["database_url"] = str(
+        PREFECT_API_DATABASE_CONNECTION_URL.value()
+    )
+    payload["api_url"] = str(PREFECT_API_URL.value())
+
+    def _record_dict(record):
+        return {
+            "flow_run_id": record.flow_run_id,
+            "deployment_id": record.deployment_id,
+            "state_type": record.state_type,
+            "scheduled_time_utc": record.scheduled_time_utc.isoformat(),
+        }
+
+    def _error_class(thunk):
+        try:
+            thunk()
+        except BaseException as error:
+            return type(error).__name__
+        return "ACCEPTED"
+
+    if role == "writer":
+        payload["cold_read"] = _error_class(
+            adapter.read_local_scheduled_run
+        )
+        record = adapter.materialize_local_scheduled_run()
+        payload["record"] = _record_dict(record)
+    else:
+        record = adapter.read_local_scheduled_run()
+        payload["record"] = _record_dict(record)
+    payload["second_read_identical"] = (
+        _record_dict(adapter.read_local_scheduled_run())
+        == payload["record"]
+    )
+    payload["schedule_endpoint_calls"] = schedule_endpoint_calls
+    payload["exit_code"] = 0
+except BaseException:
+    payload["exit_code"] = 1
+    payload["error"] = traceback.format_exc()
+
+# The frozen 05A teardown order, owned by the child (the 05B pattern):
+# drain the background workers while the ephemeral service still
+# serves them, then stop and reap that service before this process
+# exits.
+if workers is not None and server_cls is not None:
+    try:
+        for worker in workers:
+            worker.drain_all(timeout=10)
+        server = server_cls()
+        payload["server_address"] = server.address
+        server.stop()
+        payload["server_reaped"] = (
+            server.server_process is None and server.running is False
+        )
+    except BaseException:
+        payload["server_reaped"] = False
+        payload.setdefault("error", traceback.format_exc())
+        payload["exit_code"] = 1
+
+payload["cwd_isolated"] = (
+    os.path.normcase(os.getcwd()) == os.path.normcase(isolated_cwd)
+)
+payload["socket_destinations"] = sorted(set(socket_destinations))
+payload["repo_opens"] = sorted(set(repo_opens))
+text = json.dumps(payload, default=str)
+if secret in text:
+    print("V3-05E2-CHILD-SECRET-LEAK", flush=True)
+    raise SystemExit(3)
+print("V3-05E2-CHILD " + role + " " + text, flush=True)
+raise SystemExit(payload.get("exit_code", 1))
+"""
+
+
+def _spawn_scheduled_run_child(
+    *,
+    role: str,
+    state_root: Path,
+    isolated_cwd: Path,
+    spawn_cwd: Path,
+    hostile: bool,
+    hostile_home: Path | None,
+) -> tuple:
+    """Run one 05E2 child under the isolation protocol and parse it."""
+
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith("PREFECT_")
+    }
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    if hostile:
+        assert hostile_home is not None
+        environment["PREFECT_API_URL"] = _HOSTILE_DOTENV_API_URL
+        environment["PREFECT_API_DATABASE_CONNECTION_URL"] = (
+            _HOSTILE_DOTENV_DATABASE_URL
+        )
+        environment["PREFECT_HOME"] = str(hostile_home)
+        environment["PREFECT_SERVER_API_HOST"] = "0.0.0.0"
+        environment["PREFECT_SERVER_API_PORT"] = "9123"
+        environment["PREFECT_PROFILES_PATH"] = str(
+            hostile_home / "profiles.toml"
+        )
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            _SCHEDULED_RUN_CHILD_SOURCE,
+            role,
+            str(state_root),
+            str(isolated_cwd),
+            str(PROJECT_ROOT),
+            FIXTURE_SECRET,
+        ],
+        cwd=spawn_cwd,
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    marker = _SCHEDULED_RUN_CHILD_RESULT_MARK + role + " "
+    payload = None
+    for line in result.stdout.splitlines():
+        if line.startswith(marker):
+            payload = json.loads(line[len(marker):])
+    return result, payload
+
+
+@requires_prefect_poc
+def test_scheduled_run_materialization_survives_process_exit_and_reads_back(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The frozen 05E2 matrix, one two-process scenario: the writer
+    # child creates ONLY the frozen synthetic fixture (one flow row
+    # from the name, one unpaused deployment, one active cron
+    # schedule), calls the exact schedule endpoint exactly once with
+    # the frozen window and bounds, and reads back exactly one
+    # SCHEDULED run at the frozen fire instant through only the four
+    # safe fields; the fresh hostile reader child re-reads the
+    # identical record with zero endpoint calls, and the store
+    # counts prove one flow row, one deployment, one schedule,
+    # exactly one flow-run row, zero task-run rows, and no reader
+    # mutation of any table.
+    from dataclasses import fields as dataclass_fields
+
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    semantic_before = (_digest(occurrence), _digest(projection))
+
+    state_root = tmp_path / "scheduled-run-state-root"
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch on resolved paths
+    # only (the 05B rule): inside the OS temp directory, outside the
+    # checkout — disjoint from the repo data/ tree and the domain DB
+    # without enumerating, statting, or opening anything inside them.
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+
+    writer_start = tmp_path / "writer-start"
+    writer_start.mkdir()
+    hostile_dir = tmp_path / "hostile-reader-cwd"
+    hostile_dir.mkdir()
+    (hostile_dir / ".env").write_text(
+        "PREFECT_API_URL="
+        + _HOSTILE_DOTENV_API_URL
+        + "\nPREFECT_API_DATABASE_CONNECTION_URL="
+        + _HOSTILE_DOTENV_DATABASE_URL
+        + "\n",
+        encoding="utf-8",
+    )
+    hostile_home = hostile_dir / "hostile-home"
+
+    frozen_body = {
+        "start_time": (
+            POC.adapter.POC_SCHEDULED_RUN_WINDOW_START_UTC.isoformat()
+        ),
+        "end_time": POC.adapter.POC_SCHEDULED_RUN_WINDOW_END_UTC.isoformat(),
+        "min_time": POC.adapter.POC_SCHEDULED_RUN_MIN_TIME_SECONDS,
+        "min_runs": POC.adapter.POC_SCHEDULED_RUN_MIN_RUNS,
+        "max_runs": POC.adapter.POC_SCHEDULED_RUN_MAX_RUNS,
+    }
+    safe_fields = {
+        "flow_run_id",
+        "deployment_id",
+        "state_type",
+        "scheduled_time_utc",
+    }
+
+    try:
+        writer, writer_payload = _spawn_scheduled_run_child(
+            role="writer",
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            spawn_cwd=writer_start,
+            hostile=False,
+            hostile_home=None,
+        )
+        counts_after_writer = _read_only_schedule_store_counts(state_root)
+        reader, reader_payload = _spawn_scheduled_run_child(
+            role="reader",
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            spawn_cwd=hostile_dir,
+            hostile=True,
+            hostile_home=hostile_home,
+        )
+        counts_after_reader = _read_only_schedule_store_counts(state_root)
+    finally:
+        _remove_two_process_state_root(state_root)
+
+    assert writer.returncode == 0, writer.stdout + writer.stderr
+    assert reader.returncode == 0, reader.stdout + reader.stderr
+    assert writer_payload is not None and reader_payload is not None
+
+    # Store-level fixture-shape and nonmutation proof: the writer
+    # created exactly the synthetic fixture — one flow row, one
+    # deployment, one schedule, exactly one flow-run row (the single
+    # scheduled run), zero task-run rows (nothing executed) — and the
+    # reader changed no table at all.
+    assert counts_after_reader == counts_after_writer
+    assert counts_after_writer == {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 0,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+
+    # Store separation, hermeticity, and reaping for BOTH children
+    # (the 05B assertions): no API target configured, the
+    # settings-resolved sqlite store inside the explicit root, every
+    # socket destination loopback, the ephemeral service reaped, the
+    # isolated cwd held, no repository file outside the adapter trio
+    # (plus stale bytecode beside it) opened, and no secret rendered.
+    for payload, process in (
+        (writer_payload, writer),
+        (reader_payload, reader),
+    ):
+        assert payload["api_url"] == "None", payload
+        database_url = payload["database_url"]
+        assert database_url.startswith("sqlite+aiosqlite:///"), database_url
+        assert str(state_root) in database_url, database_url
+        address = urlsplit(payload["server_address"])
+        assert address.hostname == "127.0.0.1", payload["server_address"]
+        assert address.port is not None and address.port > 0
+        for host in payload["socket_destinations"]:
+            assert (
+                host in _LOOPBACK_CHILD_HOSTS or str(host).startswith("127.")
+            ), host
+        assert payload["server_reaped"] is True, payload
+        assert payload["cwd_isolated"] is True, payload
+        extra = {
+            path
+            for path in payload["repo_opens"]
+            if not _allowed_child_repo_open(path)
+        }
+        assert extra == set(), extra
+        env_local_opens = [
+            path
+            for path in payload["repo_opens"]
+            if os.path.basename(path) == ".env.local"
+        ]
+        assert env_local_opens == [], env_local_opens
+        surfaces = process.stdout + process.stderr + json.dumps(payload)
+        assert FIXTURE_SECRET not in surfaces
+
+    # The writer: a cold store fails closed before any fixture exists
+    # (the named deployment is simply absent — no fabricated record),
+    # the exact schedule endpoint was called exactly once with the
+    # frozen body, and the read-back observation is exactly the four
+    # safe fields with the frozen state type at the frozen fire
+    # instant — the ADR's exact measured timestamp, never a
+    # wall-clock default.
+    assert writer_payload["cold_read"] == "ObjectNotFound", writer_payload
+    assert writer_payload["schedule_endpoint_calls"] == [frozen_body]
+    writer_record = writer_payload["record"]
+    assert set(writer_record) == safe_fields
+    assert writer_record["flow_run_id"]
+    assert writer_record["deployment_id"]
+    assert writer_record["state_type"] == "SCHEDULED"
+    assert writer_record["scheduled_time_utc"] == (
+        POC.adapter.POC_SCHEDULED_RUN_FIRE_UTC.isoformat()
+    )
+    assert writer_payload["second_read_identical"] is True
+
+    # The fresh hostile reader: the identical four-field record —
+    # same run id, same deployment id, same state type, same frozen
+    # instant — an identical second read, and zero schedule-endpoint
+    # calls of its own.
+    reader_record = reader_payload["record"]
+    assert set(reader_record) == safe_fields
+    assert reader_record == writer_record
+    assert reader_payload["second_read_identical"] is True
+    assert reader_payload["schedule_endpoint_calls"] == []
+
+    # The record type itself carries exactly the four safe fields —
+    # no parameters, results, logs, idempotency key, or tags can
+    # appear on the observation surface silently.
+    field_names = [
+        field.name
+        for field in dataclass_fields(POC.adapter.ScheduledRunRecord)
+    ]
+    assert field_names == [
+        "flow_run_id",
+        "deployment_id",
+        "state_type",
+        "scheduled_time_utc",
+    ]
+
+    # Cross-layer invariance: the fixture DomainJob and checkpoint
+    # prefix are byte/value-equal, the whole fixture occurrence and
+    # its continuation projection are digest-equal, and no
+    # operational text claims semantics.
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert semantic_before == (
+        _digest(occurrence),
+        _digest(project_daily_review_sidecar_continuation(occurrence)),
+    )
     assert "GREEN" not in json.dumps(writer_payload) + json.dumps(
         reader_payload
     )

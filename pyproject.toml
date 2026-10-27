@@ -29,6 +29,11 @@ v3-prefect-poc = [
     # removed deprecated unknown Body() kwargs, breaking the 3.8.8 server
     # import (PrefectHQ/prefect#23476 fixed it only after 3.8.8).
     "fastapi>=0.139,<0.155",
+    # Transitive pin, rationale + source in the V3-05E2 ADR: an unbounded
+    # install resolves SQLAlchemy 2.1.6, whose API breaks the Prefect 3.8.8
+    # server during synthetic flow metadata insertion; 2.0.44 is the version
+    # the previously validated POC setup used.
+    "sqlalchemy==2.0.44",
 ]
 
 [tool.hatch.build.targets.wheel]
