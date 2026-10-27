@@ -1809,7 +1809,11 @@ def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
     # read-only history observation: two immutable record types, two
     # constants (the read limit and the frozen terminal state-type
     # set), and one reader function. V3-05C widened it by exactly the
-    # two frozen retry constants. Nothing else may grow.
+    # two frozen retry constants. V3-05E1 widened it by exactly the
+    # fixture-only schedule metadata characterization: five frozen
+    # schedule constants, one immutable record type, and three
+    # functions (persist, read, and fire-time interpretation).
+    # Nothing else may grow.
     source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
     tree = ast.parse(source, filename=_ADAPTER_MODULE)
     top_level_names = set()
@@ -1831,11 +1835,20 @@ def test_adapter_surface_is_frozen_to_one_port_one_task_one_flow() -> None:
         "POC_TASK_RETRY_DELAY_SECONDS",
         "POC_HISTORY_READ_LIMIT",
         "POC_TERMINAL_STATE_TYPES",
+        "POC_SCHEDULE_FLOW_NAME",
+        "POC_SCHEDULE_DEPLOYMENT_NAME",
+        "POC_SCHEDULE_CRON",
+        "POC_SCHEDULE_TIMEZONE",
+        "POC_SCHEDULE_DAY_OR",
         "TerminalRunRecord",
         "LocalTerminalHistory",
+        "SyntheticScheduleRecord",
         "read_continuation_observation",
         "observe_continuation_read",
         "read_local_terminal_history",
+        "persist_local_synthetic_schedule",
+        "read_local_synthetic_schedule",
+        "first_scheduled_fire_utc",
     }
 
 
@@ -4650,3 +4663,747 @@ def test_interruption_writer_child_loads_adapter_without_trader_package() -> Non
         and node.func.attr == "spec_from_file_location"
         for node in ast.walk(tree)
     ), "the children must load the adapter by exact source file"
+
+
+# -- V3-05E1 fixture-only schedule metadata characterization --------------------
+#
+# The frozen 05E1 ADR question, as falsifiable evidence: one explicitly
+# synthetic, future-only cron schedule — every field a frozen module
+# literal — is persisted as PAUSED-DEPLOYMENT METADATA in the isolated
+# local Prefect store through the same direct local API loopback path
+# 05B already uses (a serialized schedule object alone is in-memory
+# only in the pinned version), a writer process exits, and a fresh
+# reader process re-reads the identical normalized operational fields
+# (same deployment id, paused flag, cron, named IANA timezone, frozen
+# day-or semantic) and interprets the same first next-fire UTC instant
+# from the same explicit fixed timezone-aware observation instant. The
+# interpretation path is the pinned server cron model reconstructed
+# from the persisted fields — the read-back client model carries the
+# fields but no date method — and the pinned schema's two measured
+# fail-closed gaps (it accepts a missing timezone, and its date helper
+# accepts a timezone-naive anchor and defaults an omitted one to the
+# wall clock) are rejected by the adapter surface itself, before any
+# Prefect call. The DST interpretation around the 2026-11-01
+# America/New_York fall-back boundary is verified against an
+# independent stdlib IANA-database derivation (the ambiguous 01:30
+# local time resolves to its first occurrence), never against the
+# adapter's own output. No workflow/deployment serving runtime
+# (serve, worker, agent), scheduler, or flow/task execution is started
+# or invoked anywhere: the flow row is created from a name only, the
+# deployment is paused, and the store gains zero flow/task runs. The
+# one service that starts is the explicitly test-owned Prefect loopback
+# API process behind the direct local client — the 05A–05D-permitted
+# exception — stopped and reaped by each child's teardown. A persisted
+# schedule and its next fire
+# are operational metadata and observations only — nothing here is or
+# creates a DomainJob, candidate, checkpoint, approval, trade, retry,
+# semantic outcome, or execution authority.
+
+
+def test_synthetic_schedule_constants_are_frozen_literals() -> None:
+    # Static, runs everywhere: the one schedule description is exactly
+    # five module literals — the two frozen names, the cron expression,
+    # the named IANA timezone, and the day-or semantic — each pinned as
+    # a plain constant. Nothing is derived from a call, name lookup, or
+    # attribute, so no schedule field can silently become
+    # time/environment/host-machine dependent.
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    tree = ast.parse(source, filename=_ADAPTER_MODULE)
+    literals = {
+        "POC_SCHEDULE_FLOW_NAME": "synthetic-schedule-metadata-poc-05e1",
+        "POC_SCHEDULE_DEPLOYMENT_NAME": "future-only-fixture-schedule-05e1",
+        "POC_SCHEDULE_CRON": "30 1 1 * *",
+        "POC_SCHEDULE_TIMEZONE": "America/New_York",
+    }
+    assigned: dict[str, object] = {}
+    for node in tree.body:
+        if not isinstance(node, ast.Assign):
+            continue
+        for target in node.targets:
+            if not isinstance(target, ast.Name):
+                continue
+            if target.id in literals or target.id == "POC_SCHEDULE_DAY_OR":
+                assert isinstance(node.value, ast.Constant), target.id
+                assigned[target.id] = node.value.value
+    assert assigned == {**literals, "POC_SCHEDULE_DAY_OR": True}
+
+    # The persist and read functions take no argument at all — no
+    # caller selector of any kind — and the interpretation function
+    # takes exactly the record plus the explicit observation instant,
+    # with no default: the fixture always supplies the anchor, so no
+    # call can silently fall back to the wall clock.
+    functions = {
+        node.name: node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef)
+    }
+    for name in (
+        "persist_local_synthetic_schedule",
+        "read_local_synthetic_schedule",
+    ):
+        parameters = functions[name].args
+        assert [argument.arg for argument in parameters.args] == [], name
+        assert parameters.vararg is None and parameters.kwarg is None, name
+        assert parameters.kwonlyargs == [], name
+        assert parameters.defaults == [] and parameters.kw_defaults == [], name
+    interpretation = functions["first_scheduled_fire_utc"].args
+    assert [argument.arg for argument in interpretation.args] == [
+        "record",
+        "observation_instant",
+    ]
+    assert interpretation.defaults == [], "the observation instant has no default"
+
+
+def test_adapter_import_surface_is_frozen() -> None:
+    # Static, runs everywhere: every module the adapter may ever
+    # import — top-level or lazily inside a function — is pinned to
+    # exactly this set. Prefect appears only through its pinned client
+    # API, its two schedule schema modules, and the flow/task
+    # decorators; no stdlib or third-party configuration, process,
+    # network, or database module can be added silently, and nothing
+    # from this repository is ever imported by the adapter.
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    tree = ast.parse(source, filename=_ADAPTER_MODULE)
+    imported: set[tuple[str, str]] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            imported.update(("", alias.name) for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            assert node.level == 0, "no relative imports in the adapter"
+            imported.update((node.module, alias.name) for alias in node.names)
+    assert imported == {
+        ("", "asyncio"),
+        ("dataclasses", "dataclass"),
+        ("datetime", "UTC"),
+        ("datetime", "datetime"),
+        ("prefect", "flow"),
+        ("prefect", "task"),
+        ("typing", "Protocol"),
+        ("typing", "runtime_checkable"),
+        ("prefect.client.orchestration", "get_client"),
+        ("prefect.client.schemas.actions", "DeploymentScheduleCreate"),
+        ("prefect.client.schemas.filters", "FlowFilter"),
+        ("prefect.client.schemas.filters", "FlowFilterName"),
+        ("prefect.client.schemas.schedules", "CronSchedule"),
+        ("prefect.client.schemas.sorting", "FlowRunSort"),
+        ("prefect.client.schemas.sorting", "TaskRunSort"),
+        ("prefect.server.schemas.schedules", "CronSchedule"),
+    }
+
+
+def test_synthetic_schedule_surface_has_no_execution_channel() -> None:
+    # Static, runs everywhere: the adapter text carries no run
+    # creation, deployment execution, serving, worker, or scheduling
+    # channel at all — the 05E1 surface may only create the metadata
+    # rows and read/interpret them. Any execution-shaped call text
+    # fails here before any Prefect import runs.
+    source = (PROJECT_ROOT / _ADAPTER_MODULE).read_text("utf-8")
+    for banned in (
+        "create_flow_run",
+        "run_deployment",
+        "serve(",
+        ".work(",
+        "flow.deploy",
+        "agent",
+    ):
+        assert banned not in source, banned
+
+
+def test_schedule_child_loads_adapter_without_trader_package() -> None:
+    # Static, runs everywhere: the 05E1 children never import the
+    # trader package (whose initializer parses the repo-root .env.local
+    # at import time) and load the adapter from its exact source file —
+    # the same credential-read boundary as the 05B/05D children, proven
+    # at runtime by the repository-open allowlist below.
+    tree = ast.parse(_SCHEDULE_CHILD_SOURCE, filename="<05e1-child>")
+    imported: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            imported.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            imported.append(node.module or "")
+    for name in imported:
+        assert not (name == "trader" or name.startswith("trader.")), name
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "spec_from_file_location"
+        for node in ast.walk(tree)
+    ), "the child must load the adapter by exact source file"
+
+
+@requires_prefect_poc
+def test_first_scheduled_fire_fails_closed_on_invalid_inputs() -> None:
+    # The two fail-closed gates exist because the probe measured the
+    # pinned version silently accepting both hazards: the pinned cron
+    # schema round-trips a MISSING timezone as null, and the pinned
+    # server date helper accepts a timezone-NAIVE anchor (defaulting
+    # an omitted one to the wall clock). Both facts are asserted
+    # first, so the gates below can never quietly become unnecessary.
+    import asyncio
+
+    from prefect.client.schemas.schedules import CronSchedule
+    from prefect.server.schemas.schedules import (
+        CronSchedule as ServerCronSchedule,
+    )
+
+    accepted = CronSchedule(
+        cron=POC.adapter.POC_SCHEDULE_CRON, timezone=None
+    )
+    assert accepted.timezone is None
+    server_schedule = ServerCronSchedule(
+        cron=POC.adapter.POC_SCHEDULE_CRON,
+        timezone=POC.adapter.POC_SCHEDULE_TIMEZONE,
+        day_or=True,
+    )
+    naive_dates = asyncio.run(
+        server_schedule.get_dates(1, start=datetime(2026, 10, 25, 0, 0))
+    )
+    assert naive_dates, "the pinned helper must still accept naive anchors"
+
+    # Every invalid input raises before any fire time is produced: a
+    # naive observation instant, a timezone-naive record, an
+    # unsupported schedule type, a malformed cron, and an invalid
+    # timezone name — no silent fallback, no host-timezone coercion,
+    # no fabricated fire time.
+    from dataclasses import replace
+
+    from pydantic import ValidationError
+
+    record = POC.adapter.SyntheticScheduleRecord(
+        deployment_id="deployment-synthetic-fixture",
+        deployment_name=POC.adapter.POC_SCHEDULE_DEPLOYMENT_NAME,
+        paused=True,
+        schedule_active=True,
+        schedule_type="CRON",
+        cron=POC.adapter.POC_SCHEDULE_CRON,
+        timezone=POC.adapter.POC_SCHEDULE_TIMEZONE,
+        day_or=POC.adapter.POC_SCHEDULE_DAY_OR,
+    )
+    aware = datetime(2026, 10, 25, 0, 0, tzinfo=UTC)
+    # One valid interpretation through the frozen record and an aware
+    # anchor first — pure, no store and no service: the returned
+    # observation is exactly the declared stdlib timezone-aware UTC
+    # datetime, never the pinned helper's pendulum datetime.
+    valid_fire = POC.adapter.first_scheduled_fire_utc(record, aware)
+    assert type(valid_fire) is datetime
+    assert valid_fire.utcoffset() == timedelta(0)
+    with pytest.raises(ValueError):
+        POC.adapter.first_scheduled_fire_utc(record, datetime(2026, 10, 25))
+    with pytest.raises(ValueError):
+        POC.adapter.first_scheduled_fire_utc(
+            replace(record, timezone=""), aware
+        )
+    with pytest.raises(ValueError):
+        POC.adapter.first_scheduled_fire_utc(
+            replace(record, schedule_type="INTERVAL"), aware
+        )
+    with pytest.raises(ValidationError):
+        POC.adapter.first_scheduled_fire_utc(
+            replace(record, cron="99 * * * *"), aware
+        )
+    with pytest.raises(ValidationError):
+        POC.adapter.first_scheduled_fire_utc(
+            replace(record, timezone="Not/AZone"), aware
+        )
+
+
+_SCHEDULE_CHILD_RESULT_MARK = "V3-05E1-CHILD "
+
+#: The one 05E1 child program for both roles (plain string, no
+#: interpolation — the 05B pattern): every value crosses as argv. The
+#: writer persists the frozen schedule through the adapter and reads
+#: it back; the fresh reader — launched with hostile PREFECT_* overrides
+#: in its environment and a hostile configured working directory —
+#: only reads. Both interpret the first next fire at two explicit
+#: fixed timezone-aware anchors (ISO strings in argv, never the wall
+#: clock), repeat every observation, and prove the fail-closed matrix
+#: inside their own process. No flow or task exists anywhere in this
+#: program: it touches schedule METADATA only.
+_SCHEDULE_CHILD_SOURCE = """
+import importlib.util
+import json
+import os
+import sys
+import traceback
+
+role, state_root, isolated_cwd, repo_root, secret, anchor_before, (
+    anchor_after
+) = sys.argv[1:8]
+
+socket_destinations = []
+repo_opens = []
+
+
+def _audit(event, args):
+    if event == "socket.connect":
+        address = args[1] if len(args) > 1 else None
+        host = address[0] if isinstance(address, tuple) else address
+        socket_destinations.append(str(host))
+    elif event == "open":
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            repo_prefix = os.path.normcase(repo_root)
+            if normalized.startswith(repo_prefix + os.sep):
+                repo_opens.append(normalized)
+
+
+sys.addaudithook(_audit)
+
+# The 05A isolation protocol, owned by the child itself (the 05B
+# pattern): scrub every inherited PREFECT_* override — including the
+# hostile ones the parent injects into the reader's environment on
+# purpose — pin exactly the five isolated-run values for the explicit
+# state root, and enter the isolated empty working directory BEFORE
+# the first Prefect import.
+for name in list(os.environ):
+    if name.startswith("PREFECT_"):
+        del os.environ[name]
+os.environ["PREFECT_HOME"] = state_root
+os.environ["PREFECT_PROFILES_PATH"] = os.path.join(
+    state_root, "profiles.toml"
+)
+os.environ["PREFECT_SERVER_ANALYTICS_ENABLED"] = "false"
+os.environ["PREFECT_UI_ENABLED"] = "false"
+os.environ["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
+os.chdir(isolated_cwd)
+
+payload = {"role": role}
+workers = None
+server_cls = None
+try:
+    import prefect.server.api.server as prefect_server_module
+
+    real_client = prefect_server_module.httpx.Client
+
+    class _PatientPollClient(real_client):
+        def __init__(self, *args, **kwargs):
+            kwargs.setdefault("timeout", 90.0)
+            super().__init__(*args, **kwargs)
+
+    prefect_server_module.httpx.Client = _PatientPollClient
+    from datetime import datetime
+
+    from prefect.events.worker import EventsWorker
+    from prefect.logging.handlers import APILogWorker
+    from prefect.server.api.server import SubprocessASGIServer
+    from prefect.settings import (
+        PREFECT_API_DATABASE_CONNECTION_URL,
+        PREFECT_API_URL,
+    )
+
+    # Credential-read boundary (the 05B rule): the adapter is loaded
+    # from its exact source file — never by importing the trader
+    # package, whose initializer parses the repo-root .env.local at
+    # import time. No flow is imported or defined here at all: this
+    # program persists and reads schedule METADATA only.
+    adapter_source_path = os.path.join(
+        repo_root, "trader", "runtime", "sidecar_prefect_poc.py"
+    )
+    adapter_spec = importlib.util.spec_from_file_location(
+        "v3_05e1_child_sidecar_prefect_poc", adapter_source_path
+    )
+    adapter = importlib.util.module_from_spec(adapter_spec)
+    adapter_spec.loader.exec_module(adapter)
+
+    workers = (APILogWorker, EventsWorker)
+    server_cls = SubprocessASGIServer
+    payload["database_url"] = str(
+        PREFECT_API_DATABASE_CONNECTION_URL.value()
+    )
+    payload["api_url"] = str(PREFECT_API_URL.value())
+
+    def _record_dict(record):
+        return {
+            "deployment_id": record.deployment_id,
+            "deployment_name": record.deployment_name,
+            "paused": record.paused,
+            "schedule_active": record.schedule_active,
+            "schedule_type": record.schedule_type,
+            "cron": record.cron,
+            "timezone": record.timezone,
+            "day_or": record.day_or,
+        }
+
+    if role == "writer":
+        record = adapter.persist_local_synthetic_schedule()
+    else:
+        record = adapter.read_local_synthetic_schedule()
+    payload["record"] = _record_dict(record)
+    payload["second_read_identical"] = (
+        _record_dict(adapter.read_local_synthetic_schedule())
+        == payload["record"]
+    )
+
+    # Two explicit fixed timezone-aware observation anchors spanning
+    # the 2026-11-01 America/New_York fall-back boundary, parsed from
+    # ISO strings passed as argv — never the wall clock.
+    observation_instants = {
+        "before": datetime.fromisoformat(anchor_before),
+        "after": datetime.fromisoformat(anchor_after),
+    }
+    for label, instant in observation_instants.items():
+        payload["next_fire_" + label] = (
+            adapter.first_scheduled_fire_utc(record, instant).isoformat()
+        )
+        payload["next_fire_repeat_" + label] = (
+            adapter.first_scheduled_fire_utc(record, instant).isoformat()
+        )
+
+    # Fail-closed proof in both processes: each invalid input raises
+    # before any fire time is produced.
+    def _error_class(thunk):
+        try:
+            thunk()
+        except BaseException as error:
+            return type(error).__name__
+        return "ACCEPTED"
+
+    def _tampered(**changes):
+        fields = _record_dict(record)
+        fields.update(changes)
+        return adapter.SyntheticScheduleRecord(**fields)
+
+    payload["malformed"] = {
+        "naive_anchor": _error_class(
+            lambda: adapter.first_scheduled_fire_utc(
+                record, datetime(2026, 10, 25)
+            )
+        ),
+        "timezoneless_record": _error_class(
+            lambda: adapter.first_scheduled_fire_utc(
+                _tampered(timezone=""),
+                datetime.fromisoformat(anchor_before),
+            )
+        ),
+        "bad_cron": _error_class(
+            lambda: adapter.first_scheduled_fire_utc(
+                _tampered(cron="99 * * * *"),
+                datetime.fromisoformat(anchor_before),
+            )
+        ),
+    }
+    payload["exit_code"] = 0
+except BaseException:
+    payload["exit_code"] = 1
+    payload["error"] = traceback.format_exc()
+
+# The frozen 05A teardown order, owned by the child (the 05B pattern):
+# drain the background workers while the ephemeral service still
+# serves them, then stop and reap that service before this process
+# exits.
+if workers is not None and server_cls is not None:
+    try:
+        for worker in workers:
+            worker.drain_all(timeout=10)
+        server = server_cls()
+        payload["server_address"] = server.address
+        server.stop()
+        payload["server_reaped"] = (
+            server.server_process is None and server.running is False
+        )
+    except BaseException:
+        payload["server_reaped"] = False
+        payload.setdefault("error", traceback.format_exc())
+        payload["exit_code"] = 1
+
+payload["cwd_isolated"] = (
+    os.path.normcase(os.getcwd()) == os.path.normcase(isolated_cwd)
+)
+payload["socket_destinations"] = sorted(set(socket_destinations))
+payload["repo_opens"] = sorted(set(repo_opens))
+text = json.dumps(payload, default=str)
+if secret in text:
+    print("V3-05E1-CHILD-SECRET-LEAK", flush=True)
+    raise SystemExit(3)
+print("V3-05E1-CHILD " + role + " " + text, flush=True)
+raise SystemExit(payload.get("exit_code", 1))
+"""
+
+
+def _read_only_schedule_store_counts(state_root: Path) -> dict[str, int]:
+    """Read-only sqlite row counts of the 05E1 schedule tables.
+
+    The 05B read-only helper's exact protocol, over the five tables
+    the 05E1 boundary observes: the metadata the writer may create
+    (flow, deployment, deployment_schedule) and the execution tables
+    that must stay at zero (flow_run, task_run). Read-only SQLite URI
+    only; the repository tree and the production ``data/`` tree are
+    never considered, listed, or opened.
+    """
+
+    database_path = state_root / "prefect.db"
+    assert database_path.is_relative_to(state_root), database_path
+    connection = sqlite3.connect(database_path.as_uri() + "?mode=ro", uri=True)
+    try:
+        counts: dict[str, int] = {}
+        for table in (
+            "flow",
+            "flow_run",
+            "task_run",
+            "deployment",
+            "deployment_schedule",
+        ):
+            counts[table] = connection.execute(
+                f"SELECT COUNT(*) FROM {table}"
+            ).fetchone()[0]
+        return counts
+    finally:
+        connection.close()
+
+
+def _spawn_schedule_child(
+    *,
+    role: str,
+    state_root: Path,
+    isolated_cwd: Path,
+    spawn_cwd: Path,
+    hostile: bool,
+    hostile_home: Path | None,
+    anchor_before: str,
+    anchor_after: str,
+) -> tuple:
+    """Run one 05E1 child under the isolation protocol and parse it."""
+
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith("PREFECT_")
+    }
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    if hostile:
+        assert hostile_home is not None
+        environment["PREFECT_API_URL"] = _HOSTILE_DOTENV_API_URL
+        environment["PREFECT_API_DATABASE_CONNECTION_URL"] = (
+            _HOSTILE_DOTENV_DATABASE_URL
+        )
+        environment["PREFECT_HOME"] = str(hostile_home)
+        environment["PREFECT_SERVER_API_HOST"] = "0.0.0.0"
+        environment["PREFECT_SERVER_API_PORT"] = "9123"
+        environment["PREFECT_PROFILES_PATH"] = str(
+            hostile_home / "profiles.toml"
+        )
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            _SCHEDULE_CHILD_SOURCE,
+            role,
+            str(state_root),
+            str(isolated_cwd),
+            str(PROJECT_ROOT),
+            FIXTURE_SECRET,
+            anchor_before,
+            anchor_after,
+        ],
+        cwd=spawn_cwd,
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    marker = _SCHEDULE_CHILD_RESULT_MARK + role + " "
+    payload = None
+    for line in result.stdout.splitlines():
+        if line.startswith(marker):
+            payload = json.loads(line[len(marker) :])
+    return result, payload
+
+
+@requires_prefect_poc
+def test_synthetic_schedule_metadata_survives_process_exit_and_reads_back(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The frozen 05E1 matrix, one two-process scenario: process A
+    # (writer child) persists the frozen schedule as paused-deployment
+    # metadata and exits naturally with its ephemeral service reaped;
+    # process B (reader child, fresh interpreter, hostile overrides in
+    # its environment and a hostile configured working directory)
+    # reads the identical normalized record from the same explicit
+    # root and interprets the identical first next-fire UTC instant at
+    # both explicit anchors — with zero flow/task runs anywhere and
+    # every table count unchanged across the reader.
+    from zoneinfo import ZoneInfo
+
+    occurrence = _occurrence()
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+
+    state_root = tmp_path / "schedule-state-root"
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch on resolved paths
+    # only (the 05B rule): inside the OS temp directory, outside the
+    # checkout — disjoint from the repo data/ tree and the domain DB
+    # without enumerating, statting, or opening anything inside them.
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+
+    writer_start = tmp_path / "writer-start"
+    writer_start.mkdir()
+    hostile_dir = tmp_path / "hostile-reader-cwd"
+    hostile_dir.mkdir()
+    (hostile_dir / ".env").write_text(
+        "PREFECT_API_URL="
+        + _HOSTILE_DOTENV_API_URL
+        + "\nPREFECT_API_DATABASE_CONNECTION_URL="
+        + _HOSTILE_DOTENV_DATABASE_URL
+        + "\n",
+        encoding="utf-8",
+    )
+    hostile_home = hostile_dir / "hostile-home"
+
+    new_york = ZoneInfo("America/New_York")
+    anchor_before = datetime(2026, 10, 25, 0, 0, tzinfo=UTC).isoformat()
+    anchor_after = datetime(2026, 11, 2, 12, 0, tzinfo=UTC).isoformat()
+    # The independent stdlib IANA derivation both children must match:
+    # the ambiguous 01:30 local time on the 2026-11-01 fall-back
+    # resolves to its first occurrence (EDT, -04:00); December's fire
+    # sits on the EST side (-05:00).
+    expected_before = datetime(2026, 11, 1, 1, 30, tzinfo=new_york).astimezone(
+        UTC
+    )
+    expected_after = datetime(2026, 12, 1, 1, 30, tzinfo=new_york).astimezone(
+        UTC
+    )
+    expected = {
+        "before": expected_before.isoformat(),
+        "after": expected_after.isoformat(),
+    }
+
+    try:
+        writer, writer_payload = _spawn_schedule_child(
+            role="writer",
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            spawn_cwd=writer_start,
+            hostile=False,
+            hostile_home=None,
+            anchor_before=anchor_before,
+            anchor_after=anchor_after,
+        )
+        counts_after_writer = _read_only_schedule_store_counts(state_root)
+        reader, reader_payload = _spawn_schedule_child(
+            role="reader",
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            spawn_cwd=hostile_dir,
+            hostile=True,
+            hostile_home=hostile_home,
+            anchor_before=anchor_before,
+            anchor_after=anchor_after,
+        )
+        counts_after_reader = _read_only_schedule_store_counts(state_root)
+    finally:
+        _remove_two_process_state_root(state_root)
+
+    assert writer.returncode == 0, writer.stdout + writer.stderr
+    assert reader.returncode == 0, reader.stdout + reader.stderr
+    assert writer_payload is not None and reader_payload is not None
+
+    # Store-level execution and nonmutation proof: the writer created
+    # exactly the synthetic metadata — one flow row (from the frozen
+    # name only), one paused deployment, one schedule — and ZERO
+    # flow/task runs (nothing executed, nothing due); the reader
+    # changed no table at all.
+    assert counts_after_reader == counts_after_writer
+    assert counts_after_writer == {
+        "flow": 1,
+        "flow_run": 0,
+        "task_run": 0,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+
+    # Store separation, hermeticity, and reaping for BOTH children
+    # (the 05B assertions): no API target configured, the
+    # settings-resolved sqlite store inside the explicit root, every
+    # socket destination loopback, the ephemeral service reaped, the
+    # isolated cwd held, no repository file outside the adapter trio
+    # (plus stale bytecode beside it) opened, and no secret rendered.
+    for payload, process in (
+        (writer_payload, writer),
+        (reader_payload, reader),
+    ):
+        assert payload["api_url"] == "None", payload
+        database_url = payload["database_url"]
+        assert database_url.startswith("sqlite+aiosqlite:///"), database_url
+        assert str(state_root) in database_url, database_url
+        address = urlsplit(payload["server_address"])
+        assert address.hostname == "127.0.0.1", payload["server_address"]
+        assert address.port is not None and address.port > 0
+        for host in payload["socket_destinations"]:
+            assert (
+                host in _LOOPBACK_CHILD_HOSTS or str(host).startswith("127.")
+            ), host
+        assert payload["server_reaped"] is True, payload
+        assert payload["cwd_isolated"] is True, payload
+        extra = {
+            path
+            for path in payload["repo_opens"]
+            if not _allowed_child_repo_open(path)
+        }
+        assert extra == set(), extra
+        env_local_opens = [
+            path
+            for path in payload["repo_opens"]
+            if os.path.basename(path) == ".env.local"
+        ]
+        assert env_local_opens == [], env_local_opens
+        surfaces = process.stdout + process.stderr + json.dumps(payload)
+        assert FIXTURE_SECRET not in surfaces
+
+    # Cross-process schedule metadata identity: the fresh reader saw
+    # the exact record the writer persisted — same deployment id, same
+    # frozen normalized fields — and both processes' repeated reads
+    # were identical.
+    assert reader_payload["record"] == writer_payload["record"]
+    record = writer_payload["record"]
+    assert record["deployment_id"]
+    assert record["deployment_name"] == POC.adapter.POC_SCHEDULE_DEPLOYMENT_NAME
+    assert record["paused"] is True
+    assert record["schedule_active"] is True
+    assert record["schedule_type"] == "CRON"
+    assert record["cron"] == POC.adapter.POC_SCHEDULE_CRON
+    assert record["timezone"] == POC.adapter.POC_SCHEDULE_TIMEZONE
+    assert record["day_or"] is True
+    assert writer_payload["second_read_identical"] is True
+    assert reader_payload["second_read_identical"] is True
+
+    # Deterministic first next fire, cross-process: both processes, on
+    # repeated interpretation, at both explicit anchors, produce the
+    # exact independent stdlib IANA expectation — including across the
+    # 2026-11-01 fall-back boundary — and every invalid input fails
+    # closed in both processes before any fire time.
+    for payload in (writer_payload, reader_payload):
+        for label in ("before", "after"):
+            assert payload["next_fire_" + label] == expected[label], payload
+            assert (
+                payload["next_fire_repeat_" + label] == expected[label]
+            ), payload
+        assert payload["malformed"] == {
+            "naive_anchor": "ValueError",
+            "timezoneless_record": "ValueError",
+            "bad_cron": "ValidationError",
+        }, payload
+
+    # Cross-layer invariance: the fixture DomainJob and checkpoint
+    # prefix are byte/value-equal before and after both processes, and
+    # no operational text claims semantics.
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert "GREEN" not in json.dumps(writer_payload) + json.dumps(
+        reader_payload
+    )

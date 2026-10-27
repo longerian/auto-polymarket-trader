@@ -108,9 +108,58 @@ reader is untouched — no arguments, no caller selector, no new or
 broader queries, no state history, no parameters, no result payload
 — so no intermediate-attempt state is claimed anywhere, only the
 terminal state plus its recorded attempt count.
+
+V3-05E1 adds exactly one fixture-only schedule-description
+characterization on top of the same isolated store: one explicitly
+synthetic, future-only cron schedule persisted as paused-deployment
+METADATA through the same direct local API loopback path the 05B
+reader already uses, read back as normalized operational fields, and
+interpreted to a first next-fire instant from an explicit fixed
+timezone-aware observation instant supplied by the fixture. It is
+documented by the frozen boundary ADR
+``docs/architecture/2026-10-25-v3-05e1-prefect-schedule-metadata-adr.md``
+and keeps every 05A–05D rule: no Prefect workflow/deployment serving
+runtime (serve, worker, or comparable orchestration process),
+deployment CLI, or flow/task execution of any kind is started or
+invoked (the flow row is created from a name only, the deployment is
+created paused with no entrypoint and no parameters, and no run of
+any kind is created); the one service that starts is the explicitly
+test-owned ephemeral loopback API process behind the pinned direct
+local client — the exact 05A–05D-permitted exception — and the
+test-owned teardown stops and reaps it. The store stays the isolated
+temporary root, and every
+field of the schedule is a frozen module literal — never derived
+from the current time, the environment, config files, the host
+machine timezone, or any production schedule. The measured
+pinned-version facts this surface relies on, and must keep relying
+on (established by the ADR's bounded probe before this code
+existed): the local store persists schedule metadata only on a
+deployment (a serialized schedule object alone is in-memory only);
+a deployment read back returns the client transport cron model,
+which carries the normalized fields but no date method, while the
+pinned server cron model — the model the pinned server itself
+reconstructs for persisted deployment schedules — provides the
+deterministic date interpretation, returning wall-clock datetimes in
+the schedule's own timezone which this surface normalizes to UTC;
+and the pinned schema validates a malformed cron and an invalid
+timezone name but silently ACCEPTS a missing timezone and a
+timezone-naive observation instant (defaulting an omitted one to the
+wall clock), so this surface rejects both itself, before any Prefect
+call — a naive instant, a timezone-naive record, an unsupported
+schedule type, or a malformed field raises instead of ever
+producing a fire time. The frozen fixture's DST interpretation is
+explained and pinned by an independent stdlib IANA-database
+derivation in the tests: the ambiguous 01:30 local time on the
+2026-11-01 fall-back boundary resolves to its first occurrence. A
+persisted schedule, its next fire, and every read here remain
+operational metadata and observations only: nothing here is or
+creates a DomainJob, candidate, checkpoint, approval, trade, retry,
+semantic outcome, or execution authority, and no real phase, cron,
+or production schedule is in scope.
 """
 
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Protocol, runtime_checkable
 
 from prefect import flow, task
@@ -156,6 +205,27 @@ POC_HISTORY_READ_LIMIT = 50
 #: here rather than returned. Other Prefect state types stay excluded
 #: until a revision of the frozen ADR characterizes them.
 POC_TERMINAL_STATE_TYPES = frozenset({"COMPLETED", "FAILED"})
+
+#: Frozen names of the one synthetic schedule-metadata fixture
+#: (V3-05E1): a uniquely named test-only flow and deployment inside
+#: the isolated local store. No business flow body exists behind the
+#: name anywhere — the flow row is metadata only, and nothing
+#: carrying these names is ever executed.
+POC_SCHEDULE_FLOW_NAME = "synthetic-schedule-metadata-poc-05e1"
+POC_SCHEDULE_DEPLOYMENT_NAME = "future-only-fixture-schedule-05e1"
+
+#: The one frozen synthetic schedule description: a literal cron
+#: expression (01:30 on the first of every month), a named IANA
+#: timezone, and the frozen day-or semantic. Every field is a module
+#: literal — nothing is derived from the current time, the
+#: environment, config files, the host machine timezone, or a
+#: production schedule — and the first fire (2026-11-01 01:30 local,
+#: far outside any bounded fixture run) can never become due inside
+#: one, on a deployment that is persisted paused with no worker or
+#: scheduler anywhere near it.
+POC_SCHEDULE_CRON = "30 1 1 * *"
+POC_SCHEDULE_TIMEZONE = "America/New_York"
+POC_SCHEDULE_DAY_OR = True
 
 
 @runtime_checkable
@@ -335,3 +405,217 @@ def read_local_terminal_history() -> LocalTerminalHistory:
         )
 
     return asyncio.run(_read())
+
+
+@dataclass(frozen=True)
+class SyntheticScheduleRecord:
+    """One read-only observation of the persisted synthetic schedule.
+
+    The normalized operational fields of the one frozen deployment
+    schedule (V3-05E1): deployment identity, the paused flag, the
+    schedule's active flag and type name, and the three
+    behavior-bearing cron fields. Deliberately carries no parameters,
+    no entrypoint, no storage/build/infrastructure detail, no result
+    payload, and no timing beyond the description itself. Every
+    record this module returns holds a non-empty ``timezone``; a
+    record without one can still be constructed by a caller, but the
+    fire-time interpretation rejects it fail-closed — the pinned
+    schema itself would accept it.
+    """
+
+    deployment_id: str
+    deployment_name: str
+    paused: bool
+    schedule_active: bool
+    schedule_type: str
+    cron: str
+    timezone: str
+    day_or: bool
+
+
+def persist_local_synthetic_schedule() -> SyntheticScheduleRecord:
+    """Persist the one frozen synthetic schedule as metadata (V3-05E1).
+
+    Takes no argument: the schedule description is the frozen module
+    constants, so no caller input of any kind reaches this surface.
+    Through Prefect's direct local client API — the same pinned
+    ephemeral loopback path the 05B reader already uses — one flow
+    row is created from the frozen name only (no flow body exists or
+    is imported) and one paused deployment holding exactly one active
+    schedule is created, then read back through the reader below. The
+    pinned cron schema validates the frozen description at
+    construction, so a malformed constant fails closed before
+    anything is persisted. Nothing is executed and no run of any
+    kind is created: the returned record is operational metadata
+    only — never a scheduling authority — and the paused deployment
+    has no worker, scheduler, or execution path attached to it
+    anywhere in this POC.
+    """
+
+    import asyncio
+
+    from prefect.client.orchestration import get_client
+    from prefect.client.schemas.actions import DeploymentScheduleCreate
+    from prefect.client.schemas.schedules import CronSchedule
+
+    async def _persist() -> None:
+        async with get_client() as client:
+            flow_id = await client.create_flow_from_name(
+                POC_SCHEDULE_FLOW_NAME
+            )
+            await client.create_deployment(
+                flow_id=flow_id,
+                name=POC_SCHEDULE_DEPLOYMENT_NAME,
+                schedules=[
+                    DeploymentScheduleCreate(
+                        schedule=CronSchedule(
+                            cron=POC_SCHEDULE_CRON,
+                            timezone=POC_SCHEDULE_TIMEZONE,
+                            day_or=POC_SCHEDULE_DAY_OR,
+                        ),
+                        active=True,
+                    )
+                ],
+                paused=True,
+            )
+
+    asyncio.run(_persist())
+    return read_local_synthetic_schedule()
+
+
+def read_local_synthetic_schedule() -> SyntheticScheduleRecord:
+    """Read the persisted synthetic schedule back, read-only (V3-05E1).
+
+    Queries the isolated local store through the pinned direct local
+    client API for exactly the frozen deployment name — the function
+    takes no argument, so no caller can point it at any other
+    deployment — and normalizes the single schedule it must hold
+    into the immutable record. Anything else fails closed: a
+    deployment with no schedule or more than one, a schedule that is
+    not the pinned cron model, or a persisted description with no
+    timezone (the pinned schema accepts one) raises instead of
+    returning a defaulted or coerced record. The read mutates
+    nothing and interprets nothing; the fire-time interpretation is
+    ``first_scheduled_fire_utc`` below.
+    """
+
+    import asyncio
+
+    from prefect.client.orchestration import get_client
+    from prefect.client.schemas.schedules import CronSchedule
+
+    def _record(deployment: object) -> SyntheticScheduleRecord:
+        schedules = list(getattr(deployment, "schedules", None) or ())
+        if len(schedules) != 1:
+            raise ValueError(
+                "the synthetic schedule deployment must hold exactly "
+                f"one schedule; found {len(schedules)}"
+            )
+        entry = schedules[0]
+        schedule = getattr(entry, "schedule", None)
+        if not isinstance(schedule, CronSchedule):
+            raise ValueError(
+                "unsupported schedule type on the synthetic deployment: "
+                + type(schedule).__name__
+            )
+        timezone = getattr(schedule, "timezone", None)
+        if not timezone:
+            raise ValueError(
+                "the persisted synthetic schedule has no timezone; "
+                "refusing to default one"
+            )
+        return SyntheticScheduleRecord(
+            deployment_id=str(deployment.id),
+            deployment_name=str(deployment.name),
+            paused=bool(getattr(deployment, "paused", False)),
+            schedule_active=bool(getattr(entry, "active", False)),
+            schedule_type="CRON",
+            cron=str(schedule.cron),
+            timezone=str(timezone),
+            day_or=bool(schedule.day_or),
+        )
+
+    async def _read() -> SyntheticScheduleRecord:
+        async with get_client() as client:
+            deployment = await client.read_deployment_by_name(
+                POC_SCHEDULE_FLOW_NAME + "/" + POC_SCHEDULE_DEPLOYMENT_NAME
+            )
+        return _record(deployment)
+
+    return asyncio.run(_read())
+
+
+def first_scheduled_fire_utc(
+    record: SyntheticScheduleRecord, observation_instant: datetime
+) -> datetime:
+    """Interpret a record's first next fire (V3-05E1), deterministically.
+
+    A pure observation over already-read metadata plus one explicit
+    fixed timezone-aware observation instant supplied by the fixture —
+    never the wall clock: the instant is a required argument, and a
+    timezone-naive one is rejected before any Prefect call because
+    the pinned schedule helper silently accepts it. The record's
+    behavior-bearing fields are reconstructed into the pinned server
+    cron model — the same reconstruction the pinned server performs
+    for persisted deployment schedules, and the only pinned-version
+    path that interprets dates (the read-back client model carries
+    the fields but no date method) — which revalidates the cron and
+    timezone fail-closed. Exactly the first next fire after the
+    observation instant is returned, normalized to a plain stdlib
+    timezone-aware UTC datetime — the pinned helper's Prefect
+    pendulum datetime never crosses this surface; nothing is
+    scheduled, waited for, or executed, and the returned instant is
+    an operational observation only.
+    """
+
+    if observation_instant.tzinfo is None or (
+        observation_instant.utcoffset() is None
+    ):
+        raise ValueError(
+            "the observation instant must be an explicit fixed "
+            "timezone-aware datetime; refusing a naive or defaulted anchor"
+        )
+    if record.schedule_type != "CRON":
+        raise ValueError(
+            "unsupported schedule type for fire interpretation: "
+            + repr(record.schedule_type)
+        )
+    if not record.timezone:
+        raise ValueError(
+            "the schedule record has no timezone; refusing to default one"
+        )
+
+    import asyncio
+
+    from prefect.server.schemas.schedules import (
+        CronSchedule as ServerCronSchedule,
+    )
+
+    async def _first_fire() -> datetime:
+        schedule = ServerCronSchedule(
+            cron=record.cron,
+            timezone=record.timezone,
+            day_or=record.day_or,
+        )
+        dates = await schedule.get_dates(1, start=observation_instant)
+        if not dates:
+            raise ValueError(
+                "no upcoming fire exists for the observation instant"
+            )
+        # The pinned helper returns Prefect's pendulum DateTime; this
+        # surface hands back a plain stdlib timezone-aware UTC datetime,
+        # so no Prefect or pendulum type ever crosses the observation
+        # boundary the declared return type promises.
+        fire = dates[0].in_timezone("UTC")
+        return datetime(
+            fire.year,
+            fire.month,
+            fire.day,
+            fire.hour,
+            fire.minute,
+            fire.second,
+            fire.microsecond,
+            tzinfo=UTC,
+        )
+
+    return asyncio.run(_first_fire())
