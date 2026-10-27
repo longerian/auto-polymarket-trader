@@ -100,12 +100,12 @@ the scheduler, report that exact gap and stop at characterization.
 | API and process isolation | If local API is required, it is loopback-only, rooted in the explicit temp state, and every test-owned process is verified stopped using retained identities/handles | External URL, credentials, repository or live data access, process-name/port sweep, or unverified cleanup |
 | Domain isolation | Immutable DomainJob/checkpoint/semantic snapshots are equal before and after all reads; no GREEN or approval is emitted | Business state change or any operational state interpreted as business authority |
 | Repeatability | Repeated same-process and fresh-process observations are byte/value identical for normalized metadata and first UTC fire time | Unstable ordering/defaults, hidden clock dependence, or reader mutation |
-| Quality and scope | Only this ADR, the existing POC adapter if required, and its existing focused test module; focused tests, V3 characterization, Ruff, compile, `git diff --check`, scope audit | CI test selection/budget change, dependency change, weakened assertion, V2/master or out-of-scope file change |
+| Quality and scope | Only this ADR, the existing POC adapter if required, and its existing focused test module; focused tests, V3 characterization, Ruff, compile, `git diff --check`, scope audit | CI test selection change, dependency change, weakened assertion, V2/master or out-of-scope file change |
 
 Exact-head Linux `focused-tests`, `v3-characterization`, and `full-suite` are
-required. The full-suite selection and 35-minute budget stay unchanged. A
-35-minute timeout, test skip/removal, weakened assertion, or out-of-scope
-implementation is a veto.
+required. The full-suite selection stays unchanged. A timeout change beyond
+the explicitly approved amendment below, test skip/removal, weakened
+assertion, or out-of-scope implementation is a veto.
 
 ## Allowed implementation surface
 
@@ -116,10 +116,14 @@ implementation is a veto.
 - `tests/test_v3_sidecar_prefect_poc.py` — synthetic fixture-only persistence,
   timezone/DST, repeated/cross-process read, state invariance, no-execution,
   process/network/path isolation, static boundary and redaction checks.
+- `.github/workflows/ci.yml` — only the `full-suite` job timeout specified by
+  the user-authorized amendment below; test commands, selections, and every
+  other job setting remain frozen.
 
-No dependency, CI selection, timeout, normal runtime, database/schema,
-production caller, production schedule, V2/master, strategy, risk, research,
-Agent/Gateway, approval, execution, or business write changes are in scope.
+No dependency, CI selection, timeout beyond the amendment below, normal
+runtime, database/schema, production caller, production schedule, V2/master,
+strategy, risk, research, Agent/Gateway, approval, execution, or business
+write changes are in scope.
 Preserve all 05A–05D environment scrubbing, cwd-derived config isolation,
 loopback, credential and secret redaction, fixed read-only history surface,
 test-owned process identity and exact cleanup boundaries.
@@ -218,3 +222,24 @@ bounds, so implementation proceeded in exactly the three allowed
 files; nothing above weakens any veto, and the two measured schema
 gaps are carried as explicit fail-closed obligations in the adapter
 surface and its tests.
+
+## Appendix: user-authorized full-suite timeout amendment (2026-10-27)
+
+The operator explicitly approved raising only the Linux `full-suite` job's
+GitHub Actions `timeout-minutes` from 35 to 40. The original timeout veto is
+superseded only for this exact job and value; the test command and selection
+remain unchanged, and no other job timeout or CI behavior may change.
+
+Evidence: repeated full-suite attempts completed `pytest -q` successfully in
+approximately 34:25–34:43, with no test failures, but the enclosing job was
+cancelled at its 35-minute limit during post-test completion. The preceding
+#484 baseline completed in about 34:36.
+The five-minute increase provides bounded job-level completion margin for the
+already-passing suite and cleanup; it does not relax acceptance or remove
+coverage. Exact-head `focused-tests`, `v3-characterization`, and `full-suite`
+must all conclude green before merge.
+
+The implementation change is limited to this ADR and the `full-suite`
+`timeout-minutes: 35` to `timeout-minutes: 40` line in
+`.github/workflows/ci.yml`. Test files, test selection, dependencies, other
+timeouts, runtime code, production behavior, and V2 remain out of scope.
