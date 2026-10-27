@@ -6,31 +6,31 @@
 > 每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-10-25 21:1x 北京时间（21:00 run：周六联赛批 7 unique 市场 5 中 2 错 71.4%（决策维度）；canonical 424 市场/254 命中 **59.91% 首次跌破 60% 加仓线**（连续第六日下行）、仓位维持 0.012 待人工裁定回退；bun 熔断 10-25 到期转待观察；Hindsight 当日登记 2 当日 drain 2（1 execution_of_known_risk + 1 match_variance，specialist 委派均 promote OK），pending 0；paper_cash 本批 -21.94 至 56.33 五日连亏；#2/#8 目标带 +1（Köln 0.47 draw miss））
+> 最近更新：2026-10-27 21:1x 北京时间（21:00 run：周中空窗单市场批 1 unique 市场 1 中（Sevilla-Osasuna home ✅，决策维度 100%）；canonical 438 市场/263 命中 **60.05% 重返 60% 加仓线上方**（+0.10pp），仓位维持 0.012、回退裁定仍待人工；Hindsight #436 自动迁移 8 场，pending 0，当日无错误样本无新增；paper_cash 本批 +2.52 至 65.99；#2/#8/#12 无新增；T-2 容量 suggest_scale_up（drain 135.1min>90））
 
 ## 📈 胜率追踪（canonical projection）
 
 | 指标 | 重置前快照（apol-data-bak 库） | live DB（canonical projection） |
 |---|---|---|
-| 累计策略结果 | 266 条 | 424 distinct markets（T2 336 / T24 88） |
-| 累计命中 | 138 条 | 254 |
-| 策略级胜率 | 51.9% | 59.9% |
-| 比赛级胜率 | 52.5% | 59.9% |
-| paper_settled | 23 条（-$10.32） | 360 笔（+56.33 USD，executed_cost 2147.69；另排除 9 笔重复结算 -8.74） |
+| 累计策略结果 | 266 条 | 438 distinct markets（T2 350 / T24 88） |
+| 累计命中 | 138 条 | 263 |
+| 策略级胜率 | 51.9% | 60.0% |
+| 比赛级胜率 | 52.5% | 60.0% |
+| paper_settled | 23 条（-$10.32） | 363 笔（+65.99 USD，executed_cost 2165.57；另排除 9 笔重复结算 -8.74） |
 
-**live canonical 分联赛要点（performance-summary 2026-10-25 canonical live 1.1.1 口径 T2+T24 合并）：**
-- 强势：ucl 68 样本 47 中（69.1%，无新 ucl 结算）；kor 4/3（小样本）
-- 中游偏强：lal 98 样本 67 中（**68.4%，本批 +2 +2（Valencia ✅ Atlético ✅）**）；sea 75 样本 52 中（**69.3%，本批 +1 +1（Lazio ✅）**）；uel 80 样本 53 中（66.3%，无新 uel 结算）；fl1 66 样本 40 中（60.6%，无新 fl1 结算）
-- 中游：bun 62 样本 34 中（**54.8%，本批 +2 +1（Köln ❌ Dortmund ✅），熔断 10-25 到期待观察**）；epl 75 样本 38 中（**50.7%，本批 +2 +1（Arsenal ✅ Chelsea ❌）**）
+**live canonical 分联赛要点（performance-summary 2026-10-27 canonical live 1.1.1 口径 T2+T24 合并）：**
+- 强势：kor 4/3（小样本）；ucl 68 样本 47 中（69.1%，无新 ucl 结算）
+- 中游偏强：**lal 101 样本 69 中（68.3%，10/27 本批 +1 +1（Sevilla-Osasuna ✅）；10/26 本批 Barcelona-Real Madrid ❌ +1 +0，批内 Atlético ✅ 打断，观察期第 1 错被 10/27 Sevilla ✅ 打断归 0）**；sea 79 样本 55 中（69.6%，无新 sea 结算）；uel 80 样本 53 中（66.3%，无新 uel 结算）；fl1 69 样本 42 中（60.9%，无新 fl1 结算）
+- 中游：bun 64 样本 35 中（54.7%，无新 bun 结算）；epl 77 样本 39 中（50.6%，无新 epl 结算）
 - 偏弱：mls 34 样本 16 中（47.1%）；mex 19 样本 9 中（47.4%）；bra 28 样本 10 中（35.7%）
 
 **近 3 日时间分布**（resolved_at，UTC）：
-- 2026-10-23：欧战 MD3 周四批 10 unique 市场 5 中 5 错（50%，全 uel）：命中 Ferencváros-Torreense ✅、Ararat-AZ ✅、Saint-Gilloise-Be'er Sheva ✅、Olympiakos-Sparta Praha ✅、Bournemouth-Milan ✅；miss Lech Poznań-Sunderland ❌（pick away 0.53，draw）、Dinamo Zagreb-NEC ❌（pick home 0.65，客胜爆冷）、Juventus-Rennes ❌（pick home 0.69，draw）、Plzeň-Levski ❌（pick home 0.56，客胜爆冷）、Celje-Salzburg ❌（pick away 0.65，draw）——paper 净 -17.48
-- 2026-10-24：周五晚联赛批 3 unique 市场 1 中 2 错（33.3%）：命中 Torino-Monza ✅（home 0.46）；miss Stuttgart-Gladbach ❌（pick home 0.73，客胜 2-3 爆冷）、Ipswich-Forest ❌（pick away 0.42，draw 1-1）——paper 净 -6.89
 - 2026-10-25：周六联赛批 7 unique 市场 5 中 2 错（71.4%）：命中 Dortmund-Frankfurt ✅（home 0.66）、Valencia-Villarreal ✅（away 0.47）、Arsenal-Everton ✅、Lazio-Parma ✅、Atlético-Depor ✅；miss Köln-Schalke ❌（pick home 0.47，draw 0-0，execution_of_known_risk）、Chelsea-Tottenham ❌（pick home 0.51，客胜 0-2，match_variance：Penders 乌龙+Palmer 红牌）——paper 本批 10 笔 4✅6❌ 净 -21.94（含 10/22 批 2 笔延迟结算 -14.87）
-- 待 resolve：2 笔 paper 未结算（5590007 / 5597927）
+- 2026-10-26：周日联赛批 11 unique 市场 6 中 5 错（54.5%，3 draw miss + 2 爆冷方向 miss）：命中 Freiburg-Bayern ✅、Liverpool ✅、Genoa-Venezia ✅、Rennes ✅、Marseille ✅、Udinese-Milan ✅；miss Hull-Brentford ❌、Atalanta-Frosinone ❌、Monaco-Lille ❌、Hoffenheim-Leverkusen ❌、Barcelona-Real Madrid ❌（El Clásico）——paper 本批 +7.14 至 63.47 止住五日连亏；⚠️ Hindsight specialist 三次委派全超时（staging 180s 全灭，首见），pending 5
+- 2026-10-27：周中空窗单市场批 1 unique 市场 1 中（100%）：Sevilla-Osasuna ✅（home，paper +2.5162）；Hindsight #436 自动迁移 8 场 pending 清零（含 10/26 超时 5 场补迁移）；paper_cash 65.99
+- 待 resolve：1 笔 paper 未结算（5597927）
 
-**目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 59.9%，差距 -10.1pp；**vs 市场热门基准 59.7%，超额 +0.2pp（连续第十日正超额，幅度持平 0.2pp）**
+**目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 60.0%，差距 -10.0pp；**vs 市场热门基准 59.8%，超额 +0.2pp（连续第十一日正超额，幅度持平 0.2pp）**
 
 ## 🧾 钉住小节每日证据 feed（#2/#8/#12）
 
@@ -51,6 +51,8 @@
 - 2026-10-23：目标带零新增——本批 5 错最低 0.53（Lech-Sunderland），miss 重心整体上移至 0.5-0.7 中高带
 - **2026-10-24 证据**：Ipswich-Forest pick away 0.42 ❌（1-1 draw）——目标带 +1（<0.50 且 draw miss）；另 Stuttgart-Gladbach 0.73 为高概率带 miss（超目标带，记 lessons #4 语境；归因=execution_of_known_risk，contrary_case 已列伤停+欧战拥塞）
 - **2026-10-25 证据**：Köln-Schalke pick home 0.47 ❌（0-0 draw）——目标带 +1（<0.50 且 draw miss，归因=execution_of_known_risk：Dallinga 伤缺+Schalke 攻击乏力赛前已知，draw 0.28 定价不足）；另 Chelsea-Tottenham 0.51 为中带 miss（贴边，match_variance）
+- **2026-10-26 证据（周日批回补）**：Hull-Brentford miss（决策维度）、Atalanta-Frosinone 0.65+ 中带 miss、Monaco-Lille miss、Hoffenheim-Leverkusen miss、Barcelona-Real Madrid 高带 miss（El Clásico ❌）——本批 5 错无 <0.50 目标带 miss（概率带明细以 10/26 日报为准）
+- 2026-10-27：无新增（单市场批 Sevilla-Osasuna ✅ 命中）
 
 ### #8 五五开比赛应跳过 — 每日证据
 - 10/15 ManCity-PSG 0.49 ❌ 再 +1；10/18 Lille-Brest 0.48 ❌ 贴边；10/21 Stuttgart-Atlético 0.48 ❌ + Fenerbahçe-Slavia 0.46 ❌ 贴边
@@ -58,6 +60,8 @@
 - 2026-10-23：无新增（本批无 <0.50 miss）
 - **2026-10-24 证据**：Ipswich-Forest 0.42 ❌（<0.50 且 draw miss）+1
 - **2026-10-25 证据**：Köln-Schalke 0.47 ❌（<0.50 且 draw miss）+1；Chelsea-Tottenham 0.51 ❌ 贴边（≥0.50，非目标带）
+- 2026-10-26：无新增（本批无 <0.50 miss）
+- 2026-10-27：无新增（单市场批全中）
 
 ### #12 周末大批量结算的平局集中风险 — 每日证据
 - 10/18 周六批 6 错中 4 draw miss（#12 第六次强复现）；10/21 欧冠周二批 3 错中 2 draw miss
@@ -65,3 +69,5 @@
 - 2026-10-23 注记：周四欧战批 5 错中 3 draw miss（0.53/0.65/0.69）+ 2 客胜爆冷（0.56/0.65）——draw+爆冷混合结构连续第二日；draw miss 全部落在中高概率带（pick ≥0.53）
 - 2026-10-24 注记：周五联赛批 2 错 = 1 draw miss（Ipswich 0.42，目标带）+ 1 客胜爆冷（Stuttgart 0.73，高带）——混合结构延续
 - **2026-10-25 注记**：周六联赛批 7 市场 2 错 = 1 draw miss（Köln 0.47，目标带）+ 1 客胜爆冷（Chelsea 0.51，中带）——爆冷与 draw 各一，#12 集中现象未复现（决策维度 71.4% 强反弹）；bun 熔断到期（10-25）后首场 bun 结算（Köln ❌）为熔断期间既有决策，不计入到期后观察
+- **2026-10-26 注记（回补）**：周日联赛批 11 市场 5 错 = 3 draw miss + 2 爆冷方向 miss（含 El Clásico Barcelona-Real Madrid ❌）——#12 第七次复现（周末批 3+ draw miss）
+- 2026-10-27：无新增（单市场批全中，周中空窗）
