@@ -201,3 +201,27 @@ in this slice.
   2.1.6 failure), mirrored in the two tests that freeze the extra's exact
   contents; production dependencies, other extras, CI, and timeouts are
   unchanged.
+
+Full-suite finding and gate revision (2026-10-28): at head `e082657a` only
+`test_scheduled_run_materialization_survives_process_exit_and_reads_back`
+failed, in the full-suite job — the writer child received a Prefect 503
+from the schedule endpoint and the server traceback was SQLAlchemy's bulk
+DML `InvalidRequestError`. The focused-tests job passed on the same head
+because it installs the optional extra with `sqlalchemy==2.0.44`. The
+full-suite job's `pip install -e .[dev]` log records only
+auto-polymarket-trader being installed: the persistent self-hosted
+environment's ambient Prefect/SQLAlchemy pair is neither constrained nor
+version-reported by that install. The traceback proves the ambient
+SQLAlchemy was incompatible with the pinned server's bulk DML; the ADR's
+earlier disposable probe separately measured 2.1.6 failing exactly there
+while 2.0.44 succeeded. No claim is made that the full-suite runner
+specifically had 2.1.6. The loader's pre-import compatibility gate
+covered only Prefect/FastAPI. The gate therefore now requires the full pinned trio
+(exactly `prefect==3.8.8`, the FastAPI bound, and exactly
+`sqlalchemy==2.0.44`) from distribution metadata before any Prefect
+import; its pure gate, stale-ambient loader, and extra-mirror tests cover
+missing, mismatched, and exact SQLAlchemy versions. Generic full-suite
+environments without the pinned trio now skip the Prefect-dependent tests
+before any Prefect import, while the focused job still executes the
+scheduled-run integration test. **Full-suite must be rerun at the revised
+head; no CI PASS is claimed.**

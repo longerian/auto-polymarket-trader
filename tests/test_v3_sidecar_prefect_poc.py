@@ -76,12 +76,14 @@ The Prefect-dependent tests skip when the optional ``v3-prefect-poc``
 extra is absent (e.g. the full suite without the extra): the extra is
 installed by the focused POC CI job, which is where these tests run.
 They skip identically — before any Prefect import, from installed
-distribution metadata alone — when the ambient Prefect/FastAPI pair
-falls outside the extra's pinned window (exactly Prefect 3.8.8 with
-``fastapi>=0.139,<0.155``), so a stale FastAPI left in a shared
-persistent environment cannot crash this module's collection and take
-the static boundary tests down with it. The static boundary tests run
-everywhere.
+distribution metadata alone — when the ambient
+Prefect/FastAPI/SQLAlchemy trio falls outside the extra's pinned
+window (exactly Prefect 3.8.8 with ``fastapi>=0.139,<0.155`` and
+exactly ``sqlalchemy==2.0.44``), so a stale FastAPI — or the ambient
+SQLAlchemy a full-suite ``.[dev]``-only install leaves in the shared
+persistent environment, which breaks the pinned server's schedule
+bulk DML at runtime — cannot crash this module's collection or fail
+mid-characterization. The static boundary tests run everywhere.
 
 V3-05B (ADR
 ``docs/architecture/2026-10-25-v3-05b-prefect-runtime-store-history-adr.md``)
@@ -431,10 +433,21 @@ def _isolated_prefect_cwd(isolated_cwd: Path) -> Iterator[Path]:
 POC_REQUIRED_PREFECT_VERSION = "3.8.8"
 POC_FASTAPI_MIN_VERSION = "0.139"
 POC_FASTAPI_MAX_EXCLUSIVE_VERSION = "0.155"
+#: SQLAlchemy is part of the same pinned window, at an exact pin:
+#: the ADR's disposable probe measured the unbounded resolution 2.1.6
+#: breaking the pinned server's bulk DML inside the schedule
+#: endpoint at runtime where 2.0.44 succeeded, the full-suite job
+#: installs only ``.[dev]`` (its install log does not report the
+#: ambient SQLAlchemy version at all), so the persistent
+#: environment's ambient SQLAlchemy is never constrained by the
+#: optional extra. The pre-import gate must therefore prove the
+#: exact pin from distribution metadata before any Prefect import.
+POC_REQUIRED_SQLALCHEMY_VERSION = "2.0.44"
 
 _POC_REQUIRED_PREFECT_KEY = (3, 8, 8)
 _POC_FASTAPI_MIN_KEY = (0, 139)
 _POC_FASTAPI_MAX_EXCLUSIVE_KEY = (0, 155)
+_POC_REQUIRED_SQLALCHEMY_KEY = (2, 0, 44)
 
 
 def _numeric_version_key(version: str) -> tuple[int, ...] | None:
@@ -473,17 +486,31 @@ def _installed_distribution_version(distribution: str) -> str | None:
 
 
 def _prefect_poc_dependencies_in_window(
-    prefect_version: str | None, fastapi_version: str | None
+    prefect_version: str | None,
+    fastapi_version: str | None,
+    sqlalchemy_version: str | None,
 ) -> bool:
     """Pure decision: may the POC import the installed Prefect?
 
     True only for exactly the pinned Prefect together with a FastAPI
-    inside the extra's transitive ``>=0.139,<0.155`` bound; a missing
-    distribution (``None``) or a version the numeric key cannot prove
-    is never inside the window.
+    inside the extra's transitive ``>=0.139,<0.155`` bound and exactly
+    the pinned SQLAlchemy; a missing distribution (``None``) or a
+    version the numeric key cannot prove is never inside the window.
+    SQLAlchemy is gated exactly like Prefect because the full-suite
+    job installs only ``.[dev]``: that install neither constrains nor
+    reports the persistent environment's ambient SQLAlchemy version,
+    and the ADR's disposable probe measured 2.1.6 breaking the pinned
+    server's bulk DML inside the schedule endpoint at runtime where
+    2.0.44 succeeded — so an unpinned ambient SQLAlchemy must make
+    the Prefect-dependent tests skip before any Prefect import
+    instead of surfacing the bulk-DML 503 mid-characterization.
     """
 
-    if prefect_version is None or fastapi_version is None:
+    if (
+        prefect_version is None
+        or fastapi_version is None
+        or sqlalchemy_version is None
+    ):
         return False
     prefect_key = _numeric_version_key(prefect_version)
     if prefect_key != _POC_REQUIRED_PREFECT_KEY:
@@ -491,7 +518,14 @@ def _prefect_poc_dependencies_in_window(
     fastapi_key = _numeric_version_key(fastapi_version)
     if fastapi_key is None:
         return False
-    return _POC_FASTAPI_MIN_KEY <= fastapi_key < _POC_FASTAPI_MAX_EXCLUSIVE_KEY
+    if not (
+        _POC_FASTAPI_MIN_KEY <= fastapi_key < _POC_FASTAPI_MAX_EXCLUSIVE_KEY
+    ):
+        return False
+    sqlalchemy_key = _numeric_version_key(sqlalchemy_version)
+    return sqlalchemy_key is not None and (
+        sqlalchemy_key == _POC_REQUIRED_SQLALCHEMY_KEY
+    )
 
 
 def _import_poc_surface() -> SimpleNamespace:
@@ -530,16 +564,23 @@ def _load_poc_modules() -> SimpleNamespace | None:
     Returns ``None`` when the optional extra is not installed so the
     module collects (and the static boundary tests still run) in any
     environment; Prefect-dependent tests then skip explicitly. The
-    same ``None`` results when the installed Prefect/FastAPI pair
-    falls outside the pinned window: the check reads installed
-    distribution metadata only and precedes every Prefect import, so
-    a stale FastAPI (0.155+ leaves ``Body(min_items=...)`` removed
-    while Prefect 3.8.8's server still passes it) degrades to the
-    ordinary skip instead of a collection-time ``TypeError`` — the
-    exact failure this repository's shared-persistent-environment CI
-    runner hit when an earlier attempt left FastAPI 0.162 next to
-    Prefect 3.8.8 in the global site-packages that non-focused jobs
-    never reinstall.
+    same ``None`` results when the installed
+    Prefect/FastAPI/SQLAlchemy trio falls outside the pinned window:
+    the check reads installed distribution metadata only and precedes
+    every Prefect import, so a stale FastAPI (0.155+ leaves
+    ``Body(min_items=...)`` removed while Prefect 3.8.8's server
+    still passes it) degrades to the ordinary skip instead of a
+    collection-time ``TypeError`` — the exact failure this
+    repository's shared-persistent-environment CI runner hit when an
+    earlier attempt left FastAPI 0.162 next to Prefect 3.8.8 in the
+    global site-packages that non-focused jobs never reinstall — and
+    an ambient SQLAlchemy other than the extra's exact 2.0.44 pin
+    (the full-suite job installs only ``.[dev]`` and its install log
+    does not report the ambient version at all; the ADR's disposable
+    probe separately measured 2.1.6 failing the pinned server's
+    schedule bulk DML where 2.0.44 succeeded) skips the same way
+    instead of failing the schedule materialization at runtime with
+    the pinned server's bulk DML 503.
 
     The imports run from the isolated empty run cwd inside the state
     root (``_isolated_prefect_cwd``): ``import prefect.context``
@@ -572,6 +613,7 @@ def _load_poc_modules() -> SimpleNamespace | None:
     if not _prefect_poc_dependencies_in_window(
         prefect_version=_installed_distribution_version("prefect"),
         fastapi_version=_installed_distribution_version("fastapi"),
+        sqlalchemy_version=_installed_distribution_version("sqlalchemy"),
     ):
         return None
     state_root_manager = tempfile.TemporaryDirectory(
@@ -615,9 +657,9 @@ requires_prefect_poc = pytest.mark.skipif(
     POC is None,
     reason=(
         "optional extra v3-prefect-poc (prefect==3.8.8 with "
-        "fastapi>=0.139,<0.155) is not available in this "
-        "environment; the focused POC CI job installs it in a "
-        "per-run venv"
+        "fastapi>=0.139,<0.155 and sqlalchemy==2.0.44) is not "
+        "available in this environment; the focused POC CI job "
+        "installs it in a per-run venv"
     ),
 )
 
@@ -1426,6 +1468,8 @@ def test_numeric_version_key_is_dotted_numeric_and_fails_closed() -> None:
     assert _numeric_version_key("0.139.0") == (0, 139, 0)
     assert _numeric_version_key("0.139") == (0, 139)
     assert _numeric_version_key("0.162.0") == (0, 162, 0)
+    assert _numeric_version_key("2.0.44") == (2, 0, 44)
+    assert _numeric_version_key("2.1.6") == (2, 1, 6)
     for unprovable in (
         "0.155.0rc1",
         "3.8.8-dev",
@@ -1433,45 +1477,58 @@ def test_numeric_version_key_is_dotted_numeric_and_fails_closed() -> None:
         "1!2.0.0",
         "",
         "three.eight.eight",
+        "2.0.44rc1",
+        "2.0.44+local",
     ):
         assert _numeric_version_key(unprovable) is None, unprovable
 
 
-def test_dependency_window_accepts_only_the_pinned_pair() -> None:
-    # In-window: the locally validated pair, the inclusive floor,
-    # and everything under the exclusive cap.
-    for prefect_version, fastapi_version in (
-        ("3.8.8", "0.139.0"),
-        ("3.8.8", "0.139"),
-        ("3.8.8", "0.150.1"),
-        ("3.8.8", "0.154.2"),
-        ("3.8.8", "0.154.99"),
+def test_dependency_window_accepts_only_the_pinned_trio() -> None:
+    # In-window: the locally validated trio, the inclusive FastAPI
+    # floor, and everything under the exclusive cap — always with
+    # exactly the pinned SQLAlchemy.
+    for prefect_version, fastapi_version, sqlalchemy_version in (
+        ("3.8.8", "0.139.0", "2.0.44"),
+        ("3.8.8", "0.139", "2.0.44"),
+        ("3.8.8", "0.150.1", "2.0.44"),
+        ("3.8.8", "0.154.2", "2.0.44"),
+        ("3.8.8", "0.154.99", "2.0.44"),
     ):
         assert _prefect_poc_dependencies_in_window(
-            prefect_version, fastapi_version
-        ) is True, (prefect_version, fastapi_version)
-    # Out of window: the exclusive cap and above (0.155 removed the
-    # Body() kwargs; 0.162 is the stale ambient version from the
-    # runner's shared site-packages), below the floor, any marker the
-    # key cannot prove, any other Prefect, and either distribution
-    # missing.
-    for prefect_version, fastapi_version in (
-        ("3.8.8", "0.138.9"),
-        ("3.8.8", "0.155"),
-        ("3.8.8", "0.155.0"),
-        ("3.8.8", "0.155.0rc1"),
-        ("3.8.8", "0.162.0"),
-        ("3.8.7", "0.139.0"),
-        ("3.8.9", "0.139.0"),
-        ("3.9.0", "0.139.0"),
-        ("3.8.8rc1", "0.139.0"),
-        ("3.8.8", None),
-        (None, "0.139.0"),
-        (None, None),
+            prefect_version, fastapi_version, sqlalchemy_version
+        ) is True, (prefect_version, fastapi_version, sqlalchemy_version)
+    # Out of window: the modeled incompatible SQLAlchemy 2.1.6 (the
+    # version the ADR's disposable probe measured failing the pinned
+    # server's schedule bulk DML where 2.0.44 succeeded — the
+    # full-suite runner's own ambient version is unreported), its
+    # immediate neighbors, any marker the key cannot prove, and a
+    # missing SQLAlchemy distribution — plus the prior pair's stale
+    # FastAPI cases (0.155 removed the Body() kwargs; 0.162 is the
+    # stale ambient version from the runner's shared site-packages),
+    # the floor, any other Prefect, and any missing distribution.
+    for prefect_version, fastapi_version, sqlalchemy_version in (
+        ("3.8.8", "0.139.0", "2.1.6"),
+        ("3.8.8", "0.139.0", "2.0.43"),
+        ("3.8.8", "0.139.0", "2.0.45"),
+        ("3.8.8", "0.139.0", "2.0.44rc1"),
+        ("3.8.8", "0.139.0", "2.0.44+local"),
+        ("3.8.8", "0.139.0", None),
+        ("3.8.8", "0.138.9", "2.0.44"),
+        ("3.8.8", "0.155", "2.0.44"),
+        ("3.8.8", "0.155.0", "2.0.44"),
+        ("3.8.8", "0.155.0rc1", "2.0.44"),
+        ("3.8.8", "0.162.0", "2.0.44"),
+        ("3.8.7", "0.139.0", "2.0.44"),
+        ("3.8.9", "0.139.0", "2.0.44"),
+        ("3.9.0", "0.139.0", "2.0.44"),
+        ("3.8.8rc1", "0.139.0", "2.0.44"),
+        ("3.8.8", None, "2.0.44"),
+        (None, "0.139.0", "2.0.44"),
+        (None, None, None),
     ):
         assert _prefect_poc_dependencies_in_window(
-            prefect_version, fastapi_version
-        ) is False, (prefect_version, fastapi_version)
+            prefect_version, fastapi_version, sqlalchemy_version
+        ) is False, (prefect_version, fastapi_version, sqlalchemy_version)
 
 
 def test_dependency_window_mirrors_the_pinned_extra_and_its_keys() -> None:
@@ -1488,7 +1545,7 @@ def test_dependency_window_mirrors_the_pinned_extra_and_its_keys() -> None:
             f"fastapi>={POC_FASTAPI_MIN_VERSION},"
             f"<{POC_FASTAPI_MAX_EXCLUSIVE_VERSION}"
         ),
-        "sqlalchemy==2.0.44",
+        f"sqlalchemy=={POC_REQUIRED_SQLALCHEMY_VERSION}",
     ]
     assert _numeric_version_key(POC_REQUIRED_PREFECT_VERSION) == (
         _POC_REQUIRED_PREFECT_KEY
@@ -1497,18 +1554,28 @@ def test_dependency_window_mirrors_the_pinned_extra_and_its_keys() -> None:
     assert _numeric_version_key(
         POC_FASTAPI_MAX_EXCLUSIVE_VERSION
     ) == _POC_FASTAPI_MAX_EXCLUSIVE_KEY
+    assert _numeric_version_key(
+        POC_REQUIRED_SQLALCHEMY_VERSION
+    ) == _POC_REQUIRED_SQLALCHEMY_KEY
 
 
 def test_loader_declines_stale_ambient_versions_before_any_import(
     monkeypatch,
 ) -> None:
-    # The synthetic collection-time failure: find_spec sees the stale
-    # ambient Prefect and its metadata reports 3.8.8 with FastAPI
-    # 0.162. The loader must decline from that metadata alone — no
-    # state root, no environment scrub, and above all no Prefect
-    # import (which would raise the collection-killing TypeError
-    # inside prefect.server.api) — and resolve to the same POC=None
-    # skip as an absent extra.
+    # The synthetic collection-time failures: find_spec sees the
+    # stale ambient Prefect, and its metadata reports exactly 3.8.8
+    # while the surrounding pair is out of window. The loader must
+    # decline from metadata alone — no state root, no environment
+    # scrub, and above all no Prefect import — and resolve to the
+    # same POC=None skip as an absent extra, for each of the three
+    # stale shapes: the original stale FastAPI (0.162, with exactly
+    # the pinned SQLAlchemy so the decline is attributable to
+    # FastAPI), the modeled full-suite shape (in-window FastAPI next
+    # to an unpinned, incompatible ambient SQLAlchemy — modeled as
+    # 2.1.6 from the disposable probe's measured failure, since the
+    # ``.[dev]``-only install log does not report the runner's
+    # ambient version), and a missing SQLAlchemy distribution
+    # entirely.
     real_find_spec = importlib.util.find_spec
 
     def _stale_ambient_find_spec(name, package=None):
@@ -1518,9 +1585,15 @@ def test_loader_declines_stale_ambient_versions_before_any_import(
 
     monkeypatch.setattr(importlib.util, "find_spec", _stale_ambient_find_spec)
 
+    ambient_versions = {
+        "prefect": "3.8.8",
+        "fastapi": "0.162.0",
+        "sqlalchemy": "2.0.44",
+    }
+
     def _stale_ambient_version(distribution):
-        assert distribution in ("prefect", "fastapi"), distribution
-        return {"prefect": "3.8.8", "fastapi": "0.162.0"}[distribution]
+        assert distribution in ambient_versions, distribution
+        return ambient_versions[distribution]
 
     monkeypatch.setattr(
         sys.modules[__name__],
@@ -1543,7 +1616,17 @@ def test_loader_declines_stale_ambient_versions_before_any_import(
         _must_not_run,
     )
 
-    assert _load_poc_modules() is None
+    for fastapi_version, sqlalchemy_version in (
+        ("0.162.0", "2.0.44"),
+        ("0.150.1", "2.1.6"),
+        ("0.150.1", None),
+    ):
+        ambient_versions["fastapi"] = fastapi_version
+        ambient_versions["sqlalchemy"] = sqlalchemy_version
+        assert _load_poc_modules() is None, (
+            fastapi_version,
+            sqlalchemy_version,
+        )
 
 
 # -- hostile caller configuration (synthetic files; fake values only) -----------
@@ -2165,10 +2248,13 @@ def _arrange_failed_poc_module_load(
     def _pinned_window_version(distribution):
         # Metadata only, exactly as the real reader: the real gate
         # decides on these values and lets the load reach the imports.
-        assert distribution in ("prefect", "fastapi"), distribution
+        assert distribution in ("prefect", "fastapi", "sqlalchemy"), (
+            distribution
+        )
         return {
             "prefect": POC_REQUIRED_PREFECT_VERSION,
             "fastapi": "0.139.0",
+            "sqlalchemy": POC_REQUIRED_SQLALCHEMY_VERSION,
         }[distribution]
 
     monkeypatch.setattr(
