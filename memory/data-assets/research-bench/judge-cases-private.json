@@ -1,70 +1,70 @@
 {
-  "daily-20260918T000408Z-m003-t2-5a39c1d1b504": {
-    "case_hash": "sha256:91140a06aa2d9d0b",
-    "case_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
-    "confidence": "medium",
-    "contrary_case": "Gladbach 主场作战且历史交锋平局率极高（近10场6平），国际比赛日前最后一战常有非常规结果；若临时教练红利带来短期提振，主场抢分并非不可能——上季 4 月 Mainz 客场对 Gladbach 也仅 1-1 战平",
-    "created_at": "2026-09-19T12:17:47.737624Z",
-    "cutoff_at": "2026-09-19T12:20:30+00:00",
+  "daily-20260918T000408Z-m007-t2-437d3fd8a221": {
+    "case_hash": "sha256:9e4370a35ef7592a",
+    "case_id": "daily-20260918T000408Z-m007-t2-437d3fd8a221",
+    "confidence": "high",
+    "contrary_case": "Brighton are 5th with an unbeaten-looking home platform, beat Manchester United away in midweek (albeit a rotated United), and Arsenal miss long-term absentee Saliba (back) with Timber/White/Mosquera doubts; a windy Amex with patchy rain can level the field, and Arsenal's 0.57 away price already embeds a meaningful draw/home tail — Brighton's depleted attack is the counterweight that keeps this from being higher than ~0.60-0.65.",
+    "created_at": "2026-09-19T12:31:16.608726Z",
+    "cutoff_at": "2026-09-19T12:33:00+00:00",
     "evidence": [
       {
-        "claim": "Mainz 官方确认主力门将 Robin Zentner 因手部伤势缺席本场比赛，替补门将 Schwolow 将首发",
-        "published_at": "2026-09-18T13:30:00Z",
-        "reliability_note": "俱乐部官方一手来源，赛前数据与事实专稿，明确确认 Zentner 缺阵但整体阵容其余位置齐整",
-        "source_name": "1. FSV Mainz 05 官方俱乐部网站",
-        "source_url": "https://www.mainz05.de/news/moenchengladbach-daten-fakten-auswaertsserie-soll-halten-2627-hinrunde",
+        "claim": "Arsenal lead the Premier League with a perfect record (12 pts from 4 games, won all four league matches) and rotated key players (Raya, Rice, Calafiori) in the midweek Carabao Cup win at Ipswich, so first-choice XI returns at Brighton; Brighton sit 5th with 7 points and also made heavy midweek rotations in their 2-3 Carabao Cup win at Old Trafford.",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Major sports portal aggregating official league table and both clubs' last starting XIs; table/points cross-checked with SI and Last Word on Football previews",
+        "source_name": "Yahoo Sports (playmaker data preview)",
+        "source_url": "https://sports.yahoo.com/articles/preview-brighton-hove-albion-vs-140500732.html",
         "supports": "away"
       },
       {
-        "claim": "Gladbach 赛季 3 轮全败 0 分排名垫底区（第17），上轮主场 0-5 惨败弗赖堡，处于危机状态；临时教练组合 Lichte/Polanski 带队",
-        "published_at": "2026-09-17T00:00:00Z",
-        "reliability_note": "聚合了官方积分榜与上轮首发/比分的可靠预览，多源可交叉验证（Sports Mole、Sofascore 同口径）",
-        "source_name": "Yahoo Sports / Playmakerstats 预览",
-        "source_url": "https://sports.yahoo.com/articles/preview-borussia-m-gladbach-vs-134000009.html",
-        "supports": "away"
-      },
-      {
-        "claim": "Gladbach 主力中锋 Kleindienst 本场停赛（赛前官方新闻发布会确认），另有 Kühn（肌肉纤维撕裂）、Castrop（肩部手术）、Leopold（十字韧带）、Konoplya（内侧韧带）、Uno 伤缺，Bolin 出场成疑",
-        "published_at": "2026-09-17T00:00:00Z",
-        "reliability_note": "俱乐部官方一手来源，主教练亲口确认 Kleindienst 停赛（'Tim Kleindienst wird fehlen, er ist gesperrt'）；伤停名单与 Flashscore/WhoScored 一致",
-        "source_name": "Borussia Mönchengladbach 官方频道赛前新闻发布会（Lichte & Schröder）",
-        "source_url": "https://www.youtube.com/watch?v=L2QZ7Iwk5E0",
-        "supports": "away"
-      },
-      {
-        "claim": "Mainz 近10次交锋 3胜6平1负占优，本赛季含 5-0 大胜汉堡，进攻端 Tietz（3球）状态火热，Becker 是联赛最快冲刺球员；尽管上轮 1-3 负法兰克福，整体成色与状态显著优于 Gladbach",
+        "claim": "Arsenal confirmed/predicted team news at T-2: William Saliba is a long-term absentee (back injury); doubts over Timber, White and Mosquera; in-form Odegaard starts at No.10, Havertz leads the line, Saka/Tzolis first-choice wingers, Guimaraes in line for his first Premier League start; Raya, Rice and Calafiori return after being rested in the Carabao Cup.",
         "published_at": "2026-09-19T00:00:00Z",
-        "reliability_note": "独立统计站点，H2H 与评分数据可复核；Mainz 球队评分(7.82)远高于 Gladbach(6.27)",
-        "source_name": "Sofascore 赛事数据与 H2H",
-        "source_url": "https://www.sofascore.com/football/match/1-fsv-mainz-05-borussia-mgladbach/Cabsgbb",
+        "reliability_note": "London-based daily with close Arsenal coverage; matchday XI article, consistent with SI and Sports Mole previews on injuries and returns",
+        "source_name": "Evening Standard (London local/beat, Arsenal XI piece)",
+        "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-brighton-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1297218.html",
         "supports": "away"
       },
       {
-        "claim": "Mainz 伤停为长期名单（Silas 胫腓骨骨折、Kohr 韧带、Widmer 髌腱、Martel 内侧韧带、Nebel 内收肌），均为赛前多日已知，无新增临场减员；Gladbach 无停赛之外的新增伤情",
-        "published_at": "2026-09-16T00:00:00Z",
-        "reliability_note": "可靠的德语区伤停聚合源，与 WhoScored/FotMob 缺阵名单交叉一致；T-2 刷新未发现新信号",
-        "source_name": "Flashscore 德甲伤停汇总",
-        "source_url": "https://www.flashscore.de/news/fu-ball-bundesliga-bundesliga-3-spieltag-aufstellungen-verletzungen-und-sperren-in-der-ubersicht/ngjPe6Gj",
+        "claim": "Brighton's attack is significantly depleted at T-2: wingers Yankuba Minteh (foot) and Kaoru Mitoma (no place) miss out, with strikers Stefanos Tzimas and Evan Ferguson long-term absent, and Hinshelwood, Wieffer and Yohana not back until after the international break; Hurzeler confirms Vuskovic definitely available and Hadjam able to play despite a knock.",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Established national outlet; injury list corroborated by Sports Mole preview and Last Word on Football (Hurzeler press conference quotes)",
+        "source_name": "Sports Illustrated (SI Soccer preview)",
+        "source_url": "https://www.si.com/soccer/brighton-vs-arsenal-preview-predictions-lineups-9-19-26",
         "supports": "away"
+      },
+      {
+        "claim": "Betting market for this fixture prices Arsenal around 4/6 (~0.62), draw 14/5, Brighton 15/4, and the last meeting ended Brighton 0-1 Arsenal (March 2026); this aligns with Polymarket away ~0.565 / draw ~0.245 / home ~0.185.",
+        "published_at": "2026-09-19T00:00:00Z",
+        "reliability_note": "Independent preview with press-conference quotes (Hurzeler on Azeez/Vuskovic/Hadjam); odds used only as market-consistency cross-check, not sole evidence",
+        "source_name": "Last Word on Football (matchday team news)",
+        "source_url": "https://lastwordonsports.com/football/2026/09/19/brighton-vs-arsenal-teams",
+        "supports": "away"
+      },
+      {
+        "claim": "Venue weather refresh: windy conditions at the Amex on Saturday 19 Sept (gusts up to ~40-42 km/h, patchy rain possible, ~19-20C); a neutral-to-slightly-chaotic factor with no material directional edge, both midweek Cup ties mean comparable rest/travel context.",
+        "published_at": "2026-09-19T00:00:00Z",
+        "reliability_note": "Dedicated stadium forecast; minor non-directional factor, reported for completeness per T-2 refresh contract",
+        "source_name": "WorldWeatherOnline (Amex Stadium forecast)",
+        "source_url": "https://www.worldweatheronline.com/football/amex-stadium-weather/gb.aspx",
+        "supports": "draw"
       }
     ],
-    "id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
+    "id": "daily-20260918T000408Z-m007-t2-437d3fd8a221",
     "limitations": [
-      "未找到专门针对本场开赛时的场馆天气报道；9月下旬 Mönchengladbach 无极端天气预报迹象，按非重大处理",
-      "两队在换帅/临时教练（Gladbach：Lichte/Polanski）背景下的战术反弹幅度存在不确定性，压低置信度至 medium",
-      "H2H 平局占比高（近10场6平），平局风险不可忽视"
+      "Confirmed XIs are typically published ~1h before the 15:00 BST kickoff, i.e. after this T-2 research freeze; predicted XIs are used and are consistent across Standard/SI/Sports Mole",
+      "An SEO aggregator (saarlinux.org) claiming '6 Arsenal players out, Odegaard fitness uncertain, Havertz just returning' conflicts with the Standard matchday XI piece; downweighted as a junk/paraphrase source per missing-signals source-quality rule",
+      "Brighton listed with 7 points from 4 games (5th) and described as one of the league's most productive attacks; their strong home form limits certainty despite Arsenal's perfect record"
     ],
     "market_consistency": "aligned",
-    "market_id": "4273066",
+    "market_id": "4273050",
     "phase": "T2",
     "ranking": [
       "away",
       "draw",
       "home"
     ],
-    "researched_at": "2026-09-19T12:20:30Z",
+    "researched_at": "2026-09-19T12:33:00Z",
     "status": "PENDING",
-    "summary": "T-2 刷新确认：Gladbach 三连败垫底、上轮 0-5 惨败、主力中锋 Kleindienst 停赛+6人伤缺（官方发布会确认），危机深重；Mainz 仅缺长期伤号（Zentner 手伤为已知），本赛季曾 5-0 胜汉堡、交锋近10场3胜6平1负占优。排序 away > draw > home，与市场方向一致，置信度 medium（高平局率与换帅反弹风险限制上限）。",
+    "summary": "Arsenal (away) are the clear T-2 pick: league leaders with a perfect 4/4 record, key players rested midweek returning to a near-full-strength XI, versus a Brighton side missing most of its first-choice attacking weapons (Mitoma, Minteh, Ferguson, Tzimas) and several squad players. Ranking away > draw > home matches the Polymarket book (away 0.56/0.57, draw 0.24/0.25, home 0.18/0.19) and independent odds (~4/6). Missing-signals register EPL entries (domestic-form drowning, midweek fatigue, coach H2H) were refreshed at T-2: both sides played midweek Cup ties so fatigue is symmetric, and no uncovered register signal hits this matchup.",
     "template_version": "1",
     "veto_reasons": []
   }

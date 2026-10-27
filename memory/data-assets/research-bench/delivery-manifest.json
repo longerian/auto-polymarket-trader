@@ -6,17 +6,12 @@
     {
       "kind": "polymarket_aggregate",
       "index": 0,
-      "sha256": "59958d0a81cd409c596c1ffbed883ee4dc6a17a61d1a5875721c11ad0eb2aae4"
+      "sha256": "47ed4e1b0188ef12b00fd1eff63f9e0577e44fe422360a97fc915d496fe77d75"
     },
     {
-      "kind": "evolve_review_lines",
+      "kind": "evolve_silver_lines",
       "index": 0,
-      "sha256": "f7db43a833e88b1f7882c682f0950a7d51318c23b71dd2ddc84d77d96691fdb2"
-    },
-    {
-      "kind": "evolve_review_lines",
-      "index": 1,
-      "sha256": "e646b7fb5cd3bf1ccc2127845195b39941c0477d9530afaa4593a06a8fbc39b7"
+      "sha256": "77ebfd5d864d249ab3346bde51e400211446067825ba5ddef9ea499f72ffc670"
     }
   ]
 }

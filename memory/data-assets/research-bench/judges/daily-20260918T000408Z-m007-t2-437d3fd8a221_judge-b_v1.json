@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m007-t2-437d3fd8a221",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:554ef128f35268e36263320a4d1323dd8cb6027bd10503057405adc126345c0e",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "Research quality is high. The away-side case rests on three independently corroborated factual pillars: (1) Arsenal's perfect 4/4 league record with key players (Raya, Rice, Calafiori) rested midweek (evidence-0, Yahoo cross-checked vs SI/Last Word); (2) Arsenal near-full-strength return XI with only Saliba long-term out (evidence-1, Evening Standard beat coverage consistent with SI/Sports Mole); (3) Brighton's attack heavily depleted — Mitoma, Minteh, Ferguson, Tzimas all absent (evidence-2, SI corroborated by press-conference quotes). Sources are mainstream outlets with explicit cross-checks; the one conflicting junk source (saarlinux.org) was correctly identified and downweighted per the missing-signals source-quality rule. Market-consistency is clean: independent bookmaker odds ~4/6 (~0.62) align with Polymarket away ~0.565, and ranking away > draw > home matches the book — no drift or mispricing signal. Reasoning adequacy is good: a contrary_case is stated (Brighton 5th, strong home platform, wind/rain, Saliba absence) and priced into a calibrated ~0.60-0.65 band rather than an overconfident number; symmetric midweek fatigue is noted. Limitations are honestly disclosed (predicted vs confirmed XIs at T-2, inevitable before ~1h-to-kickoff team sheets; Brighton's home form caps certainty). evidence-4 (weather) is properly flagged as non-directional and is not material. No veto_reasons, no uncovered register signals. Deductions from CLEAR-with-higher-confidence only for: reliance on predicted rather than confirmed XIs, and injury/status details from preview pieces rather than official club confirmations. Material evidence: evidence-0 (form/rest asymmetry), evidence-1 (Arsenal XI returns), evidence-2 (Brighton attacking absences), evidence-3 (market alignment cross-check). packet_digest: sha256:554ef128f35268e36263320a4d1323dd8cb6027bd10503057405adc126345c0e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:e1bb0ce7-270a-4225-856f-1047a473a490",
+    "run_id": "e1bb0ce7-270a-4225-856f-1047a473a490",
+    "model": "glm-5.2"
+  }
+}

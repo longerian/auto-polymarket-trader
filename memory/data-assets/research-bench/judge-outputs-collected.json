@@ -1,51 +1,50 @@
 [
  {
-  "case_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
+  "case_id": "daily-20260918T000408Z-m007-t2-437d3fd8a221",
   "judge_id": "judge-a",
   "output": {
-   "case_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
+   "case_id": "daily-20260918T000408Z-m007-t2-437d3fd8a221",
    "judge_id": "judge-a",
-   "packet_digest": "sha256:5b1405486fcc17fddf1fa2dba0896ea82b72e73476e5642938ad0409420ad3c1",
+   "packet_digest": "sha256:554ef128f35268e36263320a4d1323dd8cb6027bd10503057405adc126345c0e",
+   "label": "CLEAR",
+   "confidence": 0.85,
+   "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+   ],
+   "rationale": "The research is well-sourced and internally consistent. Evidence-0 (Yahoo Sports) establishes the form/rotation baseline from league-table data; Evidence-1 (Evening Standard, London beat coverage) and Evidence-2 (Sports Illustrated) independently corroborate the key asymmetry — Arsenal near full strength with rested starters returning, Brighton missing most first-choice attackers (Mitoma, Minteh, Ferguson, Tzimas). Injury claims are cross-checked across at least three outlets, and the conflicting low-quality aggregator (saarlinux.org) was correctly identified and downweighted per source-quality rules. Evidence-3 uses bookmaker odds only as a market-consistency cross-check, not as substantive evidence, and the ranking (away > draw > home) aligns with both Polymarket and independent odds — no hindsight-leaning divergence from market prices. Limitations are honestly stated (predicted rather than confirmed XIs pre-freeze; Brighton's home form capped confidence). The contrary case is acknowledged rather than suppressed, and confidence 'high' is tempered by the stated ~0.60-0.65 fair-value band versus the ~0.565 market price, which is a defensible modest edge rather than overreach. Evidence-4 (weather) is explicitly non-directional and not material. No schema, market_id-binding, or market-blind violations detected. Insufficient-evidence concerns do not apply: the material claims rest on multiple reputable, mutually consistent sources."
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-a:subagent:665e3750-a20d-4430-8392-409d91581674",
+   "run_id": "665e3750-a20d-4430-8392-409d91581674",
+   "model": "glm-5.2",
+   "source": "transcript-collect:ceefd985-9b96-40d5-b04d-0feef765056e.jsonl"
+  }
+ },
+ {
+  "case_id": "daily-20260918T000408Z-m007-t2-437d3fd8a221",
+  "judge_id": "judge-b",
+  "output": {
+   "case_id": "daily-20260918T000408Z-m007-t2-437d3fd8a221",
+   "judge_id": "judge-b",
+   "packet_digest": "sha256:554ef128f35268e36263320a4d1323dd8cb6027bd10503057405adc126345c0e",
    "label": "CLEAR",
    "confidence": 0.82,
    "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
-    "evidence-3",
-    "evidence-4"
+    "evidence-3"
    ],
-   "rationale": "研究质量高，无否决理由。证据链完整且来源可靠：(1) 两家俱乐部官方一手来源（Mainz 官网确认 Zentner 缺阵、Gladbach 官方发布会确认 Kleindienst 停赛+多人伤缺），直接支撑 away 方向的核心论据；(2) 聚合来源（Yahoo/Sofascore/Flashscore）均可交叉验证，多源口径一致，无孤证依赖；(3) 论证结构对称——既列出 Gladbach 危机面（3轮0分、0-5惨败、主力停赛），也如实披露 Mainz 自身减员（Zentner、5名长期伤号），未选择性呈现；(4) contrary_case 与 limitations 明确指出高平局率（近10场6平）与换帅反弹风险，并据此将置信度压至 medium，体现了适当的认知克制；(5) 排序 away > draw > home 与市场方向一致（market_consistency: aligned），无对抗市场的隐藏风险；(6) 无临场信息滞后迹象，最新证据发布于 2026-09-19，与 cutoff 时间衔接紧密。扣分点：天气因素未获直接报道仅按非重大处理、H2H 平局率确实构成实质尾部风险、且 Mainz 客场让步幅度在证据中未量化（缺少盘口/赔率细节），故不给满分置信度。综合判定 CLEAR。"
+   "rationale": "Research quality is high. The away-side case rests on three independently corroborated factual pillars: (1) Arsenal's perfect 4/4 league record with key players (Raya, Rice, Calafiori) rested midweek (evidence-0, Yahoo cross-checked vs SI/Last Word); (2) Arsenal near-full-strength return XI with only Saliba long-term out (evidence-1, Evening Standard beat coverage consistent with SI/Sports Mole); (3) Brighton's attack heavily depleted — Mitoma, Minteh, Ferguson, Tzimas all absent (evidence-2, SI corroborated by press-conference quotes). Sources are mainstream outlets with explicit cross-checks; the one conflicting junk source (saarlinux.org) was correctly identified and downweighted per the missing-signals source-quality rule. Market-consistency is clean: independent bookmaker odds ~4/6 (~0.62) align with Polymarket away ~0.565, and ranking away > draw > home matches the book — no drift or mispricing signal. Reasoning adequacy is good: a contrary_case is stated (Brighton 5th, strong home platform, wind/rain, Saliba absence) and priced into a calibrated ~0.60-0.65 band rather than an overconfident number; symmetric midweek fatigue is noted. Limitations are honestly disclosed (predicted vs confirmed XIs at T-2, inevitable before ~1h-to-kickoff team sheets; Brighton's home form caps certainty). evidence-4 (weather) is properly flagged as non-directional and is not material. No veto_reasons, no uncovered register signals. Deductions from CLEAR-with-higher-confidence only for: reliance on predicted rather than confirmed XIs, and injury/status details from preview pieces rather than official club confirmations. Material evidence: evidence-0 (form/rest asymmetry), evidence-1 (Arsenal XI returns), evidence-2 (Brighton attacking absences), evidence-3 (market alignment cross-check). packet_digest: sha256:554ef128f35268e36263320a4d1323dd8cb6027bd10503057405adc126345c0e"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:6f92693b-aa9d-4126-9c06-ee0b6800b910",
-   "run_id": "6f92693b-aa9d-4126-9c06-ee0b6800b910",
+   "session_key": "agent:polymarket-judge-b:subagent:e1bb0ce7-270a-4225-856f-1047a473a490",
+   "run_id": "e1bb0ce7-270a-4225-856f-1047a473a490",
    "model": "glm-5.2",
-   "source": "transcript-collect:d079fa00-04ad-495a-8af2-2296d5b4cede.jsonl"
-  }
- },
- {
-  "case_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
-  "judge_id": "judge-b",
-  "output": {
-   "case_id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504",
-   "judge_id": "judge-b",
-   "packet_digest": "sha256:5b1405486fcc17fddf1fa2dba0896ea82b72e73476e5642938ad0409420ad3c1",
-   "label": "CLEAR",
-   "confidence": 0.72,
-   "material_evidence_ids": [
-    "evidence-1",
-    "evidence-2",
-    "evidence-3",
-    "evidence-4"
-   ],
-   "rationale": "证据质量高且来源可靠：Gladbach 危机状态（3轮0分、0-5惨败）来自可交叉验证的聚合预览（evidence-1）；Kleindienst 停赛+多人伤缺由俱乐部官方新闻发布会一手确认（evidence-2）；H2H 与状态对比来自 Sofascore 独立统计，数据可复核（evidence-3）；伤停名单经 Flashscore 与 WhoScored/FotMob 交叉一致且 T-2 刷新无新增减员（evidence-4）。evidence-0（Mainz 主力门将 Zentner 缺阵）对 away 方向构成轻微反向信号，但研究方如实披露并将其纳入评估，体现诚实性。排序 away > draw > home 与市场一致；主要风险（高平局率、换帅反弹）已在 limitations 中明确识别并将置信度合理压至 medium。推理链完整、无过度声称、无事后信息污染迹象，contrary_case 论述平衡。综合判断为 CLEAR，置信度中上。"
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:3466401b-7078-4b9b-a002-837368ecfbdd",
-   "run_id": "3466401b-7078-4b9b-a002-837368ecfbdd",
-   "model": "glm-5.2",
-   "source": "transcript-collect:42834de0-e500-4226-af93-3c9d888f9bbc.jsonl"
+   "source": "transcript-collect:8c5f78fc-07dc-4002-b58c-3b69018fffef.jsonl"
   }
  }
 ]

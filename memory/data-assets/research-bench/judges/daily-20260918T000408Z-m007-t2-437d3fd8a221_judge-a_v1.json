@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260918T000408Z-m007-t2-437d3fd8a221",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:554ef128f35268e36263320a4d1323dd8cb6027bd10503057405adc126345c0e",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research is well-sourced and internally consistent. Evidence-0 (Yahoo Sports) establishes the form/rotation baseline from league-table data; Evidence-1 (Evening Standard, London beat coverage) and Evidence-2 (Sports Illustrated) independently corroborate the key asymmetry — Arsenal near full strength with rested starters returning, Brighton missing most first-choice attackers (Mitoma, Minteh, Ferguson, Tzimas). Injury claims are cross-checked across at least three outlets, and the conflicting low-quality aggregator (saarlinux.org) was correctly identified and downweighted per source-quality rules. Evidence-3 uses bookmaker odds only as a market-consistency cross-check, not as substantive evidence, and the ranking (away > draw > home) aligns with both Polymarket and independent odds — no hindsight-leaning divergence from market prices. Limitations are honestly stated (predicted rather than confirmed XIs pre-freeze; Brighton's home form capped confidence). The contrary case is acknowledged rather than suppressed, and confidence 'high' is tempered by the stated ~0.60-0.65 fair-value band versus the ~0.565 market price, which is a defensible modest edge rather than overreach. Evidence-4 (weather) is explicitly non-directional and not material. No schema, market_id-binding, or market-blind violations detected. Insufficient-evidence concerns do not apply: the material claims rest on multiple reputable, mutually consistent sources.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:665e3750-a20d-4430-8392-409d91581674",
+    "run_id": "665e3750-a20d-4430-8392-409d91581674",
+    "model": "glm-5.2"
+  }
+}
