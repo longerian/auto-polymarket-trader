@@ -6,31 +6,31 @@
 > 每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-10-28 21:1x 北京时间（21:00 run：意甲中周补赛批 3 unique 市场 3 中（Sassuolo-Lazio away ✅ / Roma-Cagliari home ✅ / Torino-Como away ✅，决策维度 100%）；canonical 441 市场/266 命中 **60.32% 连续第二日回升站上 60% 线（+0.27pp）**，仓位维持 0.012、回退裁定仍待人工；Hindsight #436 补落账 8 场（state 曾滞后 ledger），pending 0，当日无错误样本无新增；paper_cash 本批 +9.85 至 75.84；#2/#8/#12 无新增；T-2 容量 lanes_sufficient）
+> 最近更新：2026-10-29 21:1x 北京时间（21:00 run：意甲批 3 unique 市场 1 中（Venezia-Inter away ✅ / Milan-Bologna ❌ 爆冷 2-4 / Genoa-Juventus ❌ 爆冷 2-0））；canonical 444 市场/267 命中 60.14% 再度跌破 60% 线（-0.18pp，破线第三日），仓位维持 0.012 待人工裁定；sea 观察期 2 连错距熔断仅 1 场；Hindsight specialist 2/2 委派超时（180s staging 未现）pending 2 待 drain；paper_cash 75.84→75.20（本批 -0.64）；#2/#8/#12 feed 更新；T-2 容量 suggest_scale_up）
 
 ## 📈 胜率追踪（canonical projection）
 
 | 指标 | 重置前快照（apol-data-bak 库） | live DB（canonical projection） |
 |---|---|---|
-| 累计策略结果 | 266 条 | 441 distinct markets（T2 353 / T24 88） |
-| 累计命中 | 138 条 | 266 |
-| 策略级胜率 | 51.9% | 60.3% |
-| 比赛级胜率 | 52.5% | 60.3% |
-| paper_settled | 23 条（-$10.32） | 366 笔（+75.84 USD，executed_cost 2180.40；另排除 9 笔重复结算 -8.74） |
+| 累计策略结果 | 266 条 | 444 distinct markets（T2 356 / T24 88） |
+| 累计命中 | 138 条 | 267 |
+| 策略级胜率 | 51.9% | 60.1% |
+| 比赛级胜率 | 52.5% | 60.1% |
+| paper_settled | 23 条（-$10.32） | 366 笔（+75.84 USD，executed_cost 2180.40；另排除 9 笔重复结算 -8.74；本 run 步骤 2 追加结算 2 笔 -0.64 后约 +75.20） |
 
-**live canonical 分联赛要点（performance-summary 2026-10-28 canonical live 1.1.1 口径 T2+T24 合并）：**
-- 强势：kor 4/3（小样本）；**sea 82 样本 58 中（70.7%，10/28 本批 +3 +3（Sassuolo ✅ Roma ✅ Torino ✅）重返 >70% 区间，一调一停维持 0.40）**
-- 中游偏强：ucl 68 样本 47 中（69.1%，无新 ucl 结算）；sea 口径外另见 lal 101 样本 69 中（68.3%，无新 lal 结算）；uel 80 样本 53 中（66.3%，无新 uel 结算）
+**live canonical 分联赛要点（performance-summary 2026-10-29 canonical live 1.1.1 口径 T2+T24 合并）：**
+- 强势：kor 4/3（小样本）；sea 85 样本 59 中（69.4%，10/29 本批 +3 +1（Inter ✅ Milan ❌ Genoa ❌）自 70.7% 回落跌出 >70%，⚠️ sea 观察期 2 连错距熔断仅 1 场）
+- 中游偏强：ucl 68 样本 47 中（69.1%，无新 ucl 结算）；lal 101 样本 69 中（68.3%，无新 lal 结算）；uel 80 样本 53 中（66.3%，无新 uel 结算）
 - 中游：fl1 69 样本 42 中（60.9%，无新 fl1 结算）；bun 64 样本 35 中（54.7%，无新 bun 结算）；epl 77 样本 39 中（50.6%，无新 epl 结算）
 - 偏弱：mls 34 样本 16 中（47.1%）；mex 19 样本 9 中（47.4%）；bra 28 样本 10 中（35.7%）
 
 **近 3 日时间分布**（resolved_at，UTC）：
-- 2026-10-26：周日联赛批 11 unique 市场 6 中 5 错（54.5%，3 draw miss + 2 爆冷方向 miss）：命中 Freiburg-Bayern ✅、Liverpool ✅、Genoa-Venezia ✅、Rennes ✅、Marseille ✅、Udinese-Milan ✅；miss Hull-Brentford ❌、Atalanta-Frosinone ❌、Monaco-Lille ❌、Hoffenheim-Leverkusen ❌、Barcelona-Real Madrid ❌（El Clásico）——paper 本批 +7.14 至 63.47 止住五日连亏；⚠️ Hindsight specialist 三次委派全超时（staging 180s 全灭，首见），pending 5
 - 2026-10-27：周中空窗单市场批 1 unique 市场 1 中（100%）：Sevilla-Osasuna ✅（home，paper +2.5162）；Hindsight #436 自动迁移 8 场 pending 清零（含 10/26 超时 5 场补迁移）；paper_cash 65.99
 - 2026-10-28：意甲中周补赛批 3 unique 市场 3 中（100%）：Sassuolo-Lazio ✅（away 0.47，+3.3178）、Roma-Cagliari ✅（home 0.76，+1.8864）、Torino-Como ✅（away 0.56，+4.6464）——paper 本批 +9.8506 至 75.84 连续第二日盈利；Hindsight #436 补落账 8 场（state 滞后 ledger 修复），pending 0，无错误样本
-- 待 resolve：0 笔 paper 未结算（前日遗留 5597927 已结算）
+- 2026-10-29：意甲批 3 unique 市场 1 中 2 错（33.3%，2 爆冷方向 miss）：Venezia-Inter ✅（away，paper +2.3128）、Milan-Bologna ❌（实际 away 2-4，主场惨败爆冷）、Genoa-Juventus ❌（pick away 0.54，实际 home 2-0 爆冷，paper -2.9538）——paper 本批 -0.6410 至约 75.20；Hindsight specialist 2/2 委派超时（staging 180s 未现），pending 2 待下次 drain；sea 观察期 2 连错（<3 不触发）
+- 待 resolve：0 笔 paper 未结算
 
-**目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 60.3%，差距 -9.7pp；**vs 市场热门基准 60.1%，超额 +0.2pp（连续第十二日正超额，幅度持平 0.2pp）**
+**目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 60.1%，差距 -9.9pp；**vs 市场热门基准 59.9%，超额 +0.2pp（连续第十三日正超额，幅度持平 0.2pp）**
 
 ## 🧾 钉住小节每日证据 feed（#2/#8/#12）
 
@@ -54,6 +54,7 @@
 - **2026-10-26 证据（周日批回补）**：Hull-Brentford miss（决策维度）、Atalanta-Frosinone 0.65+ 中带 miss、Monaco-Lille miss、Hoffenheim-Leverkusen miss、Barcelona-Real Madrid 高带 miss（El Clásico ❌）——本批 5 错无 <0.50 目标带 miss（概率带明细以 10/26 日报为准）
 - 2026-10-27：无新增（单市场批 Sevilla-Osasuna ✅ 命中）
 - **2026-10-28 反向注记**：Sassuolo-Lazio pick away 0.47 ✅ 命中——目标带概率同样可以兑现，低带风险属组合条件问题（与 10/21 Bournemouth 0.43 ✅ 同类反例）
+- **2026-10-29 证据**：Genoa-Juventus pick away 0.54 ❌（2-0 home 爆冷）——0.54 属中带贴边（≥0.50）非严格目标带，但与 #2"中低带+组合条件"画像连续（归因待 Hindsight drain 后补充）；Milan-Bologna ❌ pick 概率以 Hindsight artifact 为准（待 drain）
 
 ### #8 五五开比赛应跳过 — 每日证据
 - 10/15 ManCity-PSG 0.49 ❌ 再 +1；10/18 Lille-Brest 0.48 ❌ 贴边；10/21 Stuttgart-Atlético 0.48 ❌ + Fenerbahçe-Slavia 0.46 ❌ 贴边
@@ -64,6 +65,7 @@
 - 2026-10-26：无新增（本批无 <0.50 miss）
 - 2026-10-27：无新增（单市场批全中）
 - 2026-10-28：无新增（意甲批全中；Sassuolo-Lazio 0.47 ✅ 为目标带反向注记，非 miss）
+- **2026-10-29 证据**：Genoa-Juventus 0.54 ❌（≥0.50 贴边，非 draw miss，home 爆冷）——贴边注记（非严格 <0.50 目标带）；Milan-Bologna pick 概率待 Hindsight drain 后核对
 
 ### #12 周末大批量结算的平局集中风险 — 每日证据
 - 10/18 周六批 6 错中 4 draw miss（#12 第六次强复现）；10/21 欧冠周二批 3 错中 2 draw miss
@@ -74,3 +76,4 @@
 - **2026-10-26 注记（回补）**：周日联赛批 11 市场 5 错 = 3 draw miss + 2 爆冷方向 miss（含 El Clásico Barcelona-Real Madrid ❌）——#12 第七次复现（周末批 3+ draw miss）
 - 2026-10-27：无新增（单市场批全中，周中空窗）
 - 2026-10-28：无新增（意甲中周补赛批 3/3 全中，周中非大批量结算窗口）
+- 2026-10-29 注记：意甲周中批 2 错均为方向爆冷（Milan 主场 2-4 / Genoa 2-0 胜尤文），无 draw miss——周中批爆冷主导结构延续，#12 定性维持周末联赛批为主
