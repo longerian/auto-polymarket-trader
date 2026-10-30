@@ -304,6 +304,15 @@ def _build_parser() -> argparse.ArgumentParser:
         help="historical ClubElo as-of date YYYY-MM-DD (omit for current)",
     )
     parser.add_argument("--skip-clubelo", action="store_true")
+    # #457: explicit full elo-stage skip (the historical semantics
+    # --skip-clubelo used to imply). Computed-elo is local + free, so
+    # there is little reason to use this, but the escape hatch stays.
+    parser.add_argument(
+        "--skip-elo",
+        dest="elo_source",
+        action="store_const",
+        const=None,
+    )
     parser.add_argument(
         "--elo-source",
         choices=("computed", "clubelo"),
@@ -663,8 +672,21 @@ def main(argv: list[str] | None = None) -> int:
                 if args.skip_football_data
                 else [d.strip() for d in args.divisions.split(",") if d.strip()]
             ),
+            # #457 freshness fix: --skip-clubelo historically skipped
+            # the WHOLE elo stage — including the computed-elo channel,
+            # which is a pure local DB replay with zero network. The
+            # daily 09:35 cron runs with --skip-clubelo (ClubElo API
+            # outage-era flag), so no elo observation has been recorded
+            # since 2026-09-13 and every snapshot rode a month-stale
+            # rating. Now --skip-clubelo only skips the OFFICIAL
+            # ClubElo fetch; the computed channel (default) still runs.
+            # Use --elo-source clubelo or --skip-elo to change that.
             clubelo_date=None if args.skip_clubelo else args.clubelo_date,
-            elo_source=None if args.skip_clubelo else args.elo_source,
+            elo_source=(
+                None
+                if (args.skip_clubelo and args.elo_source == "clubelo")
+                else args.elo_source
+            ),
             weather_targets=weather_targets,
             understat_leagues=(
                 ()

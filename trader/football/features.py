@@ -177,7 +177,7 @@ def _elo_feature(
 
 
 def _recent_form_feature(
-    warehouse, team_id: str, cutoff_at: str
+    warehouse, team_id: str, cutoff_at: str, season: str | None = None
 ) -> dict[str, Any]:
     """Aggregate the team's last ``RECENT_FORM_WINDOW`` visible results.
 
@@ -187,6 +187,14 @@ def _recent_form_feature(
     kickoff already passed but whose score was acquired after the
     cutoff is INVISIBLE — the score was not knowable at decision
     time and must not leak hindsight into the aggregation.
+
+    Season boundary (#457 freshness fix): when ``season`` is
+    given, only fixtures from the SAME season as the target fixture
+    count. A window=10 over a new season's opening weeks otherwise
+    mixes last season's May fixtures into "recent form" — a
+    five-month-old match is not recent form. A short current season
+    simply yields fewer than ``window`` matches (honest shortage,
+    never cross-season padding).
     """
     cutoff = canonical_utc(cutoff_at)
     rows = warehouse.conn.execute(
@@ -208,10 +216,11 @@ def _recent_form_feature(
           AND o.observed_at <= ?
           AND o.fetched_at <= ?
           AND (f.home_team_id = ? OR f.away_team_id = ?)
+          AND (? IS NULL OR f.season = ?)
         ORDER BY f.kickoff_at DESC, f.canonical_fixture_id DESC,
                  o.observed_at DESC, o.fetched_at DESC, o.id DESC
         """,
-        (cutoff, cutoff, team_id, team_id),
+        (cutoff, cutoff, team_id, team_id, season, season),
     ).fetchall()
     if not rows:
         return {
@@ -452,11 +461,15 @@ def build_feature_snapshot_v1(
     away_id = fixture["away_team_id"]
     names = _team_names(warehouse, home_id, away_id)
 
+    fixture_season = fixture.get("season")
+
     def _team_block(team_id: str) -> dict[str, Any]:
         return {
             "team_id": team_id,
             "elo": _elo_feature(warehouse, team_id, cutoff),
-            "recent_form": _recent_form_feature(warehouse, team_id, cutoff),
+            "recent_form": _recent_form_feature(
+                warehouse, team_id, cutoff, season=fixture_season
+            ),
         }
 
     injuries = _injuries_feature(
