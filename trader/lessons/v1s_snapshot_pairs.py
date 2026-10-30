@@ -227,6 +227,12 @@ def load_v1s_feature_cases(
             ref = refs[0] if refs else {}
             if not isinstance(payload, dict) or not payload.get("fixture"):
                 continue
+            # review P2-a (#491): a missing payload_hash must skip the
+            # sample (treat as snapshot-less) — never fall back to the
+            # feature_snapshot_status string ("ok") as a pseudo-hash.
+            payload_hash = ref.get("payload_hash")
+            if not payload_hash:
+                continue
             seen_markets.add(market_id)
             cases.append(
                 V1sFeatureCase(
@@ -234,10 +240,7 @@ def load_v1s_feature_cases(
                     run_id=run_id,
                     fixture_id=str(payload.get("fixture")),
                     as_of=str(payload.get("as_of") or ref.get("as_of") or ""),
-                    snapshot_payload_hash=str(
-                        ref.get("payload_hash")
-                        or envelope.get("feature_snapshot_status")
-                    ),
+                    snapshot_payload_hash=str(payload_hash),
                     features=_feature_block(payload),
                     outcome=outcome,
                 )
