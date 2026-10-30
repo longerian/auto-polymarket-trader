@@ -400,6 +400,13 @@ def _v1s_now_iso() -> str:
     return datetime.now(tz=UTC).isoformat()
 
 
+def _bridge_root_from_env_or_none():
+    """Issue #487: best-effort bridge root from the environment."""
+    from trader.spawn_proxy import bridge_root_from_env
+
+    return bridge_root_from_env()
+
+
 class _V1sDryRunSpawn:
     """#427 V1S dry-run spawn: deterministic, consumes NO model quota.
 
@@ -1613,6 +1620,34 @@ class CodexTraderApp:
             "marker_repaired": marker_repaired,
         }
 
+    # ------------------------------------------------------------------
+    # Issue #487: spawn-bridge arming (agent-exec environments only)
+    # ------------------------------------------------------------------
+
+    def _spawn_bridge_root(self, run_id: str):
+        """Issue #487: queue root for this run's spawn bridge."""
+        return Path(str(self.runs_dir)) / run_id / "spawn-bridge"
+
+    def _arm_spawn_bridge(self, run_id: str):
+        """Arm K3_SPAWN_BRIDGE_ROOT when running under the gateway agent
+        exec marker. Returns the arming descriptor (for the dispatch
+        summary) or None when the CLI transport stays active.
+
+        Fail-closed direction: an exec environment NEVER silently
+        falls back to the CLI transport (the gateway would reject the
+        nested spawn anyway and the delegation would burn a
+        failed_provider row)."""
+        import os as _os
+
+        exec_env = _os.environ.get("OPENCLAW_SHELL", "") == "exec"
+        if not exec_env:
+            return None
+        root = Path(str(self.runs_dir)) / run_id / "spawn-bridge"
+        root.mkdir(parents=True, exist_ok=True)
+        _os.environ["K3_SPAWN_BRIDGE_ROOT"] = str(root)
+        return {"root": str(root), "transport": "bridge", "reason": "agent-exec"}
+
+
     def k3_dispatch(
         self,
         *,
@@ -1711,6 +1746,14 @@ class CodexTraderApp:
 
         run_id = view.manifest_run_id
         research_dir = view.research_dir
+
+        # Issue #487: arm the attributed spawn-bridge transport when
+        # this dispatch runs inside a gateway agent-exec environment
+        # (nested gateway-agent CLI spawns are rejected there since
+        # gateway 2026.10.7). The orchestrating cron session drains
+        # the queue with its native sessions_spawn tool while this
+        # command runs; interactive shells keep the CLI transport.
+        bridge_armed = self._arm_spawn_bridge(run_id)
 
         def _marker(candidate_key: str, stage: str) -> None:
             # R1 P1-6: #54 hard-kill observability preserved inside the
@@ -2447,6 +2490,7 @@ class CodexTraderApp:
             "reconciled": reconciled,
             "marker_repaired": marker_repaired,
             "results": results,
+            "spawn_bridge": bridge_armed,
             "v1l_shadow": {
                 "enabled": bool(
                     getattr(
@@ -2468,6 +2512,29 @@ class CodexTraderApp:
                 "delegations": v1s_shadow_results,
             },
             "remote_writes_allowed": False,
+        }
+
+    def k3_bridge(self, *, run_id: str | None) -> dict[str, Any]:
+        """Issue #487: list pending spawn-bridge requests.
+
+        The orchestrating cron session (the attributed run that owns
+        the gateway sessions_spawn tool) runs this in a loop while its
+        k3-dispatch exec child is blocked on the queue: every pending
+        request is drained through the native sessions_spawn tool and
+        answered by writing response.json next to the request."""
+        from trader.spawn_proxy import list_pending_bridge_requests
+
+        root = (
+            self._spawn_bridge_root(run_id)
+            if run_id
+            else _bridge_root_from_env_or_none()
+        )
+        pending = list_pending_bridge_requests(root) if root else []
+        return {
+            "command": "k3-bridge",
+            "run_id": run_id,
+            "root": str(root) if root else None,
+            "pending": pending,
         }
 
     def scan_note(
@@ -4574,6 +4641,20 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     k3_dispatch_parser.add_argument("--json", action="store_true")
 
+    k3_bridge_parser = subcommands.add_parser(
+        "k3-bridge",
+        help=(
+            "issue #487: list pending attributed spawn-bridge requests "
+            "for the orchestrating session's drain loop"
+        ),
+    )
+    k3_bridge_parser.add_argument(
+        "--run",
+        default=None,
+        help="manifest run id whose spawn-bridge queue to list",
+    )
+    k3_bridge_parser.add_argument("--json", action="store_true")
+
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
     )
@@ -4834,6 +4915,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         )
     if args.command == "scan-progress":
         return app.scan_progress(workflow_id=args.workflow)
+    if args.command == "k3-bridge":
+        return app.k3_bridge(run_id=args.run)
     if args.command == "k3-dispatch":
         return app.k3_dispatch(
             workflow_id=args.workflow,
