@@ -140,6 +140,10 @@ lesson_whitelist = ["L003", "L006"]
 
 [v1s_shadow]
 enabled = true
-# #434 P2: kimi 配额长期 403 — V1S 生产 producer 直接指定 GLM，
-# 省掉每日一次的 403 探测浪费；三态门仍作兜底（GLM 真死仍 NO_RUN 关门）
-model_ref = "zai/glm-5.2"
+# #434 P2: V1S 生产 producer model 选型（2026-10-30 四臂矩阵终裁切
+# deepseek-v4-pro：golden-92 同卡 Brier 0.4960，显著优于 A 基线
+# p=0.008 且优于 GLM 0.5041 (p=0.021)；API 约 $1.5/92场、不占订阅
+# 额度。证据：wt-satdata-lab runs/satdata-lab/ds-matrix-20261030/
+# scores_matrix.json (commit f9c2412)。三态门仍作兜底（provider 真死
+# 仍 NO_RUN 关门）
+model_ref = "deepseek/deepseek-v4-pro"
