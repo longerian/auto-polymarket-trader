@@ -998,6 +998,25 @@ def _trustworthy_identity(outcome: SpawnOutcome) -> bool:
     return outcome.effective_model in sanctioned
 
 
+def _bridge_queue_root():
+    """Issue #487: the armed spawn-bridge queue root (call-time env).
+
+    bridge_transport_active() already verified the root is set, so a
+    missing root here is an internal invariant violation - raise
+    rather than silently fall back to a transport the gateway will
+    reject.
+    """
+    from trader.spawn_proxy import bridge_root_from_env
+
+    root = bridge_root_from_env()
+    if root is None:
+        raise RuntimeError(
+            "spawn bridge transport active but queue root missing "
+            "(K3_SPAWN_BRIDGE_ROOT) - internal invariant violation"
+        )
+    return root
+
+
 def spawn_specialist(
     *,
     task_id: str,
@@ -1032,11 +1051,42 @@ def spawn_specialist(
     (terminal TIMED_OUT accounting happens in the caller), never an
     unhandled escape (R1 P1-6).
     """
-    argv = cli_argv or ["openclaw"]
+    # Issue #487: agent-exec environments must not nest gateway-agent
+    # CLI spawns (2026.10.7 inter-session attribution guard). When the
+    # dispatch entry armed the spawn-bridge queue root, route this one
+    # spawn through the attributed file-queue transport instead of the
+    # CLI subprocess: identical call/return contract, identical
+    # fail-closed timeout mapping. Test injections (cli_argv/runner)
+    # and explicit cli transport keep the subprocess path untouched.
+    from trader.spawn_proxy import (
+        bridge_transport_active,
+        wait_for_bridge_response,
+        write_bridge_request,
+    )
+
     if dispatch_id:
         session_key = t24_session_key(task_id, dispatch_id, attempt)
     else:
         session_key = f"agent:{SPECIALIST_AGENT_ID}:{task_id}"
+    if bridge_transport_active(cli_argv=cli_argv, runner=runner):
+        message = Path(message_path).read_text(encoding="utf-8")
+        write_bridge_request(
+            _bridge_queue_root(),
+            dispatch_id=dispatch_id or task_id,
+            attempt=attempt,
+            task_id=task_id,
+            session_key=session_key,
+            message=message,
+            timeout_seconds=timeout_seconds,
+            model_override=model_override,
+        )
+        return wait_for_bridge_response(
+            _bridge_queue_root(),
+            dispatch_id=dispatch_id or task_id,
+            attempt=attempt,
+            timeout_seconds=timeout_seconds,
+        )
+    argv = cli_argv or ["openclaw"]
     cmd = [
         *argv,
         "agent",

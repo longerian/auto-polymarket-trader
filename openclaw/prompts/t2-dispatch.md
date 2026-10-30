@@ -36,6 +36,19 @@
      #112/#114 routing validator quarantine 到 .routing-violations/）。
      唯一合法通道是单候选 sanctioned producer：
      `python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch $(date +%s) --json`
+     (Issue #487 spawn bridge: inside agent exec, k3-dispatch auto-switches
+     to the file-queue spawn bridge; while its exec runs, THIS session
+     must loop: python trader.py k3-bridge --run <RUN_ID> --json (RUN_ID =
+     its manifest_run_id output) for pending requests; for each, spawn the
+     specialist via the native sessions_spawn tool (agentId=
+     "polymarket-specialist", task=the request message verbatim,
+     model=model_override (omit if null), runTimeoutSeconds=
+     timeout_seconds+60, collect=true, label=task_id), collect the child
+     result via collector wait, then write the response JSON to
+     response_path (success: {"returncode":0,"resolvedProvider":...,
+     "resolvedModel":...,"fallbackUsed":...,"result":...}; failure:
+     {"returncode":1,"error":...}) until the k3-dispatch command exits.
+     Contract: docs/spawn-bridge.md)
      （#292：追补委派的预算窗口锚定在本次 k3-dispatch 发起时刻，每追补一次
      独立 1800s；传当前时间即可，绝传 workflow 创建时刻的陈旧 epoch）
      （envelope → specialist staging → schema/provenance 校验 →
