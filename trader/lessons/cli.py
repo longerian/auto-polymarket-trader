@@ -69,6 +69,18 @@ def run_lessons_command(
             football_db=football_db,
             as_of=now,
             audit=audit,
+            # #457: default the V1S supplementary feed to the
+            # canonical runs/ root (path-adjacent to ledgers).
+            # Explicit None when absent — the feed degrades to zero
+            # cases, the attribution stream is untouched.
+            v1s_runs_dir=(
+                (
+                    _P(ledgers_db)
+                    if ledgers_db
+                    else default_ledgers_db()
+                ).parent.parent
+                / "runs"
+            ),
         )
     if action == "register":
         # P1-A (convergence review): the ONLY machine registration

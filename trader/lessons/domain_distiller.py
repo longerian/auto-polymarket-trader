@@ -725,6 +725,155 @@ def load_distill_cases(
     return cases, report
 
 
+# -- #457: V1S structured snapshot-differential feed --------------------------
+
+
+#: #457: origin marker for lessons whose candidate came from the
+#: V1S structured snapshot × settled-outcome feed (kept distinct
+#: from the attribution origin so lineage auditing can tell the two
+#: candidate streams apart; the lesson spec's origin field carries
+#: it through).
+V1S_SNAPSHOT_ORIGIN = "v1s-snapshot-differential"
+
+
+def _v1s_case_prompt(case: "DistillCase") -> str:
+    """Market-blind prompt for one structured V1S feature pair.
+
+    The prompt carries ONLY the deterministic feature differential
+    block (numbers computed by
+    :mod:`trader.lessons.v1s_snapshot_pairs`) plus the settled
+    outcome — no prices, no quotes, no research free text. The LLM
+    generalizes a structured pattern→outcome regularity; everything
+    else (wordlists, evidence integrity, market-blind statement)
+    follows the same frozen contract as the attribution path.
+    """
+    feats = case.attribution["features"]  # structured block rides here
+    outcome = case.attribution["outcome"]
+    lines = [
+        "You are distilling ONE settled football match into a "
+        "domain-insight lesson hypothesis, from STRUCTURED "
+        "point-in-time snapshot features only (no narrative).",
+        "",
+        "Pre-match structured features (point-in-time, kickoff-24h "
+        "snapshot; positive elo_gap/form_gap favours the HOME side):",
+        f"{json.dumps(feats, sort_keys=True, ensure_ascii=False)}",
+        "",
+        "Settled outcome (ground truth): " + outcome,
+        "",
+        "Task: identify a GENERALIZABLE structured regularity — for "
+        "example: a large elo_gap combined with a much worse defence "
+        "may mean the favourite is systematically overrated. If the "
+        "numbers carry no generalizable pattern, reject.",
+        "",
+        "Frozen evidence-chain item for this market (copy VERBATIM, "
+        "do not invent or modify):",
+        f"market_id: {case.market_id}",
+        f"pre_match_claim_ref: {case.pre_match_claim_ref}",
+        f"post_match_claim_ref: {case.post_match_claim_ref}",
+        f"source_reliability: {case.source_reliability}",
+        "",
+        "Output STRICTLY one JSON object (no prose, no markdown "
+        "fences) shaped as:",
+        "{",
+        '  "scenario": {',
+        f'    "league": "{case.league}",',
+        '    "scene": "<one of: rotation_heavy_week, unchanged_xi_streak, '
+        'derby, european_fixture_congestion, relegation_pressure, '
+        'manager_change, squad_injury_crisis>",',
+        '    "team_profile": "<optional short profile slug or null>",',
+        '    "participants": ["<home>", "<away>"]',
+        "  },",
+        '  "judgement": {',
+        '    "direction": "<one of the 18 frozen directions, e.g. '
+        'draw_risk_underestimated, home_advantage_overrated, '
+        'away_strength_underestimated>",',
+        '    "statement": "<one-sentence market-blind statement: NO '
+        'prices, odds, quotes, spreads, bookmakers, implied '
+        'probabilities — describe the football/domain regularity '
+        'only>",',
+        '    "confidence_basis": "<e.g. structured_feature_gap>"',
+        "  },",
+        '  "evidence_chain": [',
+        "    {"
+        f'"market_id": "{case.market_id}", '
+        f'"pre_match_claim_ref": "{case.pre_match_claim_ref}", '
+        f'"post_match_claim_ref": "{case.post_match_claim_ref}", '
+        f'"source_reliability": "{case.source_reliability}"'
+        "}",
+        "  ],",
+        '  "validation": {"method": "scenario_cohort", '
+        f'"n_min": {DOMAIN_INSIGHT_N_MIN}, '
+        '"revalidate_every_days": 180}',
+        "}",
+        "",
+        "Rules:",
+        '- If the structured features carry no generalizable domain '
+        'pattern, output {"reject": "no_generalizable_pattern"}.',
+        "- The statement must describe the football regularity, "
+        "never market prices.",
+        "- scene/direction MUST come from the wordlists above; "
+        "anything else is dropped.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _v1s_feature_cases_to_distill(
+    cases: list[Any],
+    *,
+    league_of: Callable[[str], str | None],
+    budget: int,
+    skip_market_ids: frozenset[str],
+) -> list[DistillCase]:
+    """V1sFeatureCase → DistillCase (deterministic hashes, fail-open)."""
+    out: list[DistillCase] = []
+    for fc in cases:
+        if budget <= 0:
+            break
+        market_id = fc.market_id
+        if market_id in skip_market_ids:
+            continue
+        league = league_of(market_id)
+        if league is None:
+            continue
+        pre = {
+            "market_id": market_id,
+            "source": "v1s_snapshot",
+            "fixture_id": fc.fixture_id,
+            "as_of": fc.as_of,
+            "snapshot_payload_hash": fc.snapshot_payload_hash,
+        }
+        post = {
+            "market_id": market_id,
+            "source": "market_resolution",
+            "outcome": fc.outcome,
+        }
+        out.append(
+            DistillCase(
+                market_id=market_id,
+                league=league,
+                attribution={
+                    "attribution_class": "v1s_structured_contrast",
+                    "features": fc.features,
+                    "outcome": fc.outcome,
+                    "origin": V1S_SNAPSHOT_ORIGIN,
+                },
+                settled_row={},
+                corroboration=(),
+                pre_match_claim_ref=(
+                    "sha256:"
+                    + sha256(_canonical(pre).encode()).hexdigest()
+                ),
+                post_match_claim_ref=(
+                    "sha256:"
+                    + sha256(_canonical(post).encode()).hexdigest()
+                ),
+                source_reliability="match_data",
+            )
+        )
+        budget -= 1
+    return out
+
+
 # -- LLM layer ----------------------------------------------------------------
 
 
@@ -1092,6 +1241,7 @@ def emit_v2_domain_insight_lessons(
     as_of: str | None = None,
     audit: bool = False,
     max_cases: int = DISTILL_MAX_CASES_PER_RUN,
+    v1s_runs_dir: str | Path | None = None,
 ) -> dict[str, Any]:
     """Emit domain_insight lessons (idempotent, fail-open, #302 PR-D2).
 
@@ -1112,6 +1262,7 @@ def emit_v2_domain_insight_lessons(
             report=report,
             max_cases=max_cases,
             audit=audit,
+            v1s_runs_dir=v1s_runs_dir,
         )
     except Exception as exc:  # noqa: BLE001 — run-level fail-open
         journal_domain_insight_drop(
@@ -1134,6 +1285,7 @@ def _emit_inner(
     report: DistillReport,
     max_cases: int,
     audit: bool,
+    v1s_runs_dir: str | Path | None,
 ) -> dict[str, Any]:
     from trader.lessons.registry import LessonRegistry
 
@@ -1191,6 +1343,39 @@ def _emit_inner(
     report.drop_reasons.update(load_report.drop_reasons)
     report.drops.extend(load_report.drops)
 
+    # #457: V1S structured snapshot-differential supplementary feed.
+    # Fills the remaining per-run budget ONLY from markets with a
+    # successfully-built saturated PIT snapshot that have since
+    # settled — the replacement for the retired research-free-text
+    # supply. Any structural failure degrades to zero cases
+    # (fail-open; the attribution stream above is untouched). The
+    # feed naturally starts producing once V1S snapshots + outcomes
+    # exist — no manual trigger.
+    v1s_cases: list[DistillCase] = []
+    if v1s_runs_dir is not None and trader_db is not None:
+        try:
+            from trader.lessons.v1s_snapshot_pairs import (
+                load_v1s_feature_cases,
+            )
+
+            feature_pairs = load_v1s_feature_cases(
+                v1s_runs_dir, trader_db
+            )
+            v1s_cases = _v1s_feature_cases_to_distill(
+                feature_pairs,
+                league_of=lambda mid: _market_league(trader_db, mid),
+                budget=max(0, max_cases - len(cases)),
+                skip_market_ids=frozenset(consumed_state),
+            )
+        except TraderDbReadError:
+            # transient sqlite outage — retry next run, never absorb
+            v1s_cases = []
+        except Exception:  # noqa: BLE001 — supplementary feed fail-open
+            v1s_cases = []
+    if v1s_cases:
+        report.candidates += len(v1s_cases)
+        cases = cases + v1s_cases
+
     # #373: permanent drops are terminal — absorb them into the
     # consumption watermark so legacy permanently-undistillable
     # files (domain-out leagues, structurally invalid attributions,
@@ -1236,8 +1421,16 @@ def _emit_inner(
     #: #373: this includes permanent drops absorbed above.
 
     for case in cases:
+        is_v1s = (
+            case.attribution.get("origin") == V1S_SNAPSHOT_ORIGIN
+        )
         try:
-            raw = call(build_distill_prompt(case))
+            prompt = (
+                _v1s_case_prompt(case)
+                if is_v1s
+                else build_distill_prompt(case)
+            )
+            raw = call(prompt)
         except Exception as exc:  # noqa: BLE001 — LLM layer fail-open
             report.drop(case.market_id, f"llm_call_failed:{type(exc).__name__}")
             continue
