@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260918T000408Z-m009-t2-470f610c6c8b",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:9f7b988cc9ec585991a80e2fa486e7d5fe02e95e1099b394065659c24bd96f5a",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "Evidence quality is high and internally consistent: BBC press-conference reporting (evidence-0) is a first-hand coach source confirming 8 Newcastle absences; Sports Mole (evidence-2) independently corroborates the injury list and adds Hull's own 7 absences; The Athletic (evidence-1) provides official league statistics on Hull's unbeaten start and league-best defense; form stats (evidence-3) are cross-checked against multiple results sources. All items are published before cutoff. Reasoning is adequate: the analysis correctly balances Newcastle's injury crisis and poor home form against Hull's defensive record, explicitly engages the contrary case (squad depth, Hull injuries, market pricing at ~1.50 for -0.5), and downgrades confidence to medium while retaining the market-aligned home>draw>away ranking — a restrained, well-hedged conclusion with no overclaim. Evidence-4 (rest/weather) supports home but is routine context, not material to the verdict. Limitations are candidly stated (no coach H2H, Elanga MRI pending, teenage center-back uncertainty). No hindsight leakage, no veto triggers, market_consistency=aligned. Only minor deduction: evidence-1's URL is a game-preview page whose squad-detail claims rest on projection rather than confirmed lineups, but this does not undermine the core assessment.",
+  "packet_digest_echo": "sha256:9f7b988cc9ec585991a80e2fa486e7d5fe02e95e1099b394065659c24bd96f5a",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:30dcdec0-d9dd-4fb0-9c6d-02a513528287",
+    "run_id": "46ff41d9-26fd-41d9-8a6c-b4fcb15d2dbe",
+    "model": "zai/glm-5.2"
+  }
+}

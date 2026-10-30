@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260918T000408Z-m009-t2-470f610c6c8b",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3"
+  ],
+  "rationale": "证据链完整且来源可靠：evidence-0（BBC 官方发布会一手信源，确认纽卡 8 人伤缺且上轮 1-4 惨败）与 evidence-1（The Athletic 数据面板，赫尔城不败且联赛最佳防守）共同支撑 draw 权重上调的核心论点；evidence-3 提供主场胜率仅 17% 的量化折扣依据，并与 Fox/Athletic 赛果交叉验证。evidence-2（Sports Mole）补充双方伤停细节、支撑 home 保留首位；evidence-4 排除体能/天气等混杂因素。推理结构平衡：排序维持 home>draw>away 且与市场 aligned，置信度从高降为 medium、明确不做高置信交易，limits 部分诚实列出 Elanga MRI 不确定性、教练 H2H 无数据、Herrington 经验不足三项已知盲区，contrary_case 充分呈现反方论据（阵容深度、赫尔城客场未验证、亚盘 -0.5 已定价伤停）。未发现过度自信、单向叙事或市场盲从问题。扣分点：evidence-3 的'主场胜率 17%'样本量小，对 draw 权重的支撑强度有限；evidence-1 赫尔城'4 轮'样本亦短。总体达到合格研究标准，CLEAR。",
+  "packet_digest": "sha256:9f7b988cc9ec585991a80e2fa486e7d5fe02e95e1099b394065659c24bd96f5a",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:09e35947-2e9c-4835-b917-01709a3ba2a3",
+    "run_id": "6c3334ea-8b5d-42b0-8f8a-98a2e4e6ba6b",
+    "model": "zai/glm-5.2"
+  }
+}
