@@ -1,0 +1,27 @@
+{
+ "market_id": "3791970",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.57,
+  "draw": 0.24,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Leverkusen hold a clear Elo edge (\u2248+108 before any home adjustment) and home advantage, but their early-season defence is shaky and Union Berlin arrive with more positive form. The head-to-head is mixed and generally low-scoring. I give Leverkusen the edge, with a meaningful draw chance and Union capable of an upset.\n\n{\"home\": 0.57, \"draw\": 0.24, \"away\": 0.19}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1628,
+  "completion_tokens": 1134,
+  "total_tokens": 2762,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1038
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1628
+ },
+ "elapsed_s": 7.9
+}

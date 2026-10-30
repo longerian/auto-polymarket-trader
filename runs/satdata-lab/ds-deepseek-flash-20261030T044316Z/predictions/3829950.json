@@ -1,0 +1,27 @@
+{
+ "market_id": "3829950",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.47,
+  "draw": 0.28,
+  "away": 0.25
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap is modest but the home advantage is meaningful, giving Marseille a clear edge. Marseille have strong home scoring form (4-0 vs Strasbourg) but recent inconsistency; Paris FC are unbeaten with a solid defense, and the recent head-to-head includes a draw, which raises draw probability. Overall this favors a Marseille win without being dominant.\n\n{\"home\": 0.47, \"draw\": 0.28, \"away\": 0.25}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1528,
+  "completion_tokens": 671,
+  "total_tokens": 2199,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 575
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1528
+ },
+ "elapsed_s": 5.1
+}

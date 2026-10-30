@@ -1,0 +1,27 @@
+{
+ "market_id": "4019510",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.54,
+  "draw": 0.25,
+  "away": 0.21
+ },
+ "confidence": "medium",
+ "evidence": "Sevilla have a modest Elo edge plus home advantage, and a much stronger current table record (7 pts vs 1). Valencia are bottom with only 1 goal scored and 9 conceded in four league games, and their recent form is poor. However, Valencia\u2019s recent head-to-head record against Sevilla is unbeaten in five, which slightly offsets Sevilla\u2019s advantage and raises the draw/away possibilities. Overall, this still points to a Sevilla home win as the most likely outcome, with the draw next most probable.\n\n{\"home\": 0.54, \"draw\": 0.25, \"away\": 0.21}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1599,
+  "completion_tokens": 2428,
+  "total_tokens": 4027,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2295
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1599
+ },
+ "elapsed_s": 15.8
+}

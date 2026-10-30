@@ -1,0 +1,27 @@
+{
+ "market_id": "3772660",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.17,
+  "draw": 0.23,
+  "away": 0.6
+ },
+ "confidence": "medium",
+ "evidence": "Ipswich are clearly weaker on Elo (about 182 points behind Liverpool, with home advantage partly offsetting that) and were heavily out-shot by Man United in their latest match. Liverpool have drawn twice but created strong shot volume, especially away at Newcastle, and won both recent head-to-heads comfortably. The table is too early to overturn the underlying rating gap, so I favour a Liverpool away win, with a moderate draw chance and a smaller home-win probability.\n\n{\"home\": 0.17, \"draw\": 0.23, \"away\": 0.60}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1528,
+  "completion_tokens": 1377,
+  "total_tokens": 2905,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1256
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1528
+ },
+ "elapsed_s": 9.5
+}

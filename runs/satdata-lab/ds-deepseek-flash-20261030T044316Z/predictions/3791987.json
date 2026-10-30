@@ -1,0 +1,27 @@
+{
+ "market_id": "3791987",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.43,
+  "draw": 0.27,
+  "away": 0.3
+ },
+ "confidence": "medium",
+ "evidence": "Elo team ratings are close, with Elversberg slightly stronger on raw rating, but home advantage shifts the effective edge to M'gladbach. M'gladbach\u2019s recent form is poor and they conceded heavily to Leipzig, while Elversberg\u2019s win over Leverkusen was impressive but statistically somewhat fortunate. With no H2H and limited current-season data, this is a close, moderately high-draw match; I give the home side a marginal edge.\n\n{\"home\": 0.43, \"draw\": 0.27, \"away\": 0.30}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1177,
+  "completion_tokens": 1503,
+  "total_tokens": 2680,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1381
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1177
+ },
+ "elapsed_s": 9.8
+}

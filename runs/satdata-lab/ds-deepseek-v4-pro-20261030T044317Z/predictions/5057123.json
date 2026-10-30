@@ -1,0 +1,27 @@
+{
+ "market_id": "5057123",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.27,
+  "draw": 0.29,
+  "away": 0.44
+ },
+ "confidence": "medium",
+ "evidence": "Milan\u2019s Elo edge (~116 points) and unbeaten start make them the likeliest winner, but Sassuolo\u2019s strong home form and recent home H2H results against Milan add meaningful draw/home risk. I therefore expect an away-leaning but not overwhelming distribution.\n\n{\"home\": 0.27, \"draw\": 0.29, \"away\": 0.44}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1665,
+  "completion_tokens": 4677,
+  "total_tokens": 6342,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4593
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1665
+ },
+ "elapsed_s": 79.9
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3691284",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.72,
+  "draw": 0.17,
+  "away": 0.11
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap (+202.8) strongly favors Barcelona, with home advantage already included. Barcelona are 2W-0D-0L with 7 goals scored and 0 conceded, while Vallecano have 1 point and a negative goal difference. Recent form and shot data also favor Barcelona, though H2H results have often been relatively low-scoring. This points to a clear home-win probability, with a moderate draw chance and a small away-win chance.\n\n{\"home\": 0.72, \"draw\": 0.17, \"away\": 0.11}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1601,
+  "completion_tokens": 577,
+  "total_tokens": 2178,
+  "prompt_tokens_details": {
+   "cached_tokens": 1408
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 458
+  },
+  "prompt_cache_hit_tokens": 1408,
+  "prompt_cache_miss_tokens": 193
+ },
+ "elapsed_s": 4.3
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "4208332",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.61,
+  "draw": 0.23,
+  "away": 0.16
+ },
+ "confidence": "medium",
+ "evidence": "Betis have a clear advantage: Elo gap of +117 (with home advantage already included), strong league position (3rd vs 15th), and very solid recent home form, while Getafe have struggled away and scored few goals. Getafe\u2019s low-scoring style keeps a draw live, but Betis\u2019s home strength and H2H record in this fixture point to a home win.\n\n{\"home\": 0.61, \"draw\": 0.23, \"away\": 0.16}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1663,
+  "completion_tokens": 5569,
+  "total_tokens": 7232,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5461
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1663
+ },
+ "elapsed_s": 73.9
+}

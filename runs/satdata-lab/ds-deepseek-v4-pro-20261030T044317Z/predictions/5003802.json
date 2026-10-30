@@ -1,0 +1,27 @@
+{
+ "market_id": "5003802",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.48,
+  "draw": 0.27,
+  "away": 0.25
+ },
+ "confidence": "medium",
+ "evidence": "Elo ratings give Napoli a clear quality edge, but Frosinone\u2019s current-season form is better (10 pts vs Napoli\u2019s 7) and their away results have been strong. Napoli are still at home and have the higher Elo, so they remain slight favourites, though Frosinone\u2019s form and Napoli\u2019s recent home loss to Como justify trimming the home probability.\n\n{\"home\": 0.48, \"draw\": 0.27, \"away\": 0.25}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1599,
+  "completion_tokens": 2754,
+  "total_tokens": 4353,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2649
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1599
+ },
+ "elapsed_s": 46.9
+}

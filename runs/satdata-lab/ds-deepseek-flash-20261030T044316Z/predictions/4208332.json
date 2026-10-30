@@ -1,0 +1,27 @@
+{
+ "market_id": "4208332",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.25,
+  "away": 0.17
+ },
+ "confidence": "medium",
+ "evidence": "Betis hold a clear Elo advantage (+117 including home advantage) and sit much higher in the table, with stronger recent results. Getafe are low-scoring and have struggled away, which lowers their win probability, but Betis\u2019 recent wins have been narrow and the H2H is mixed, keeping the draw probability meaningful.\n\n{\"home\": 0.58, \"draw\": 0.25, \"away\": 0.17}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1610,
+  "completion_tokens": 868,
+  "total_tokens": 2478,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 776
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1610
+ },
+ "elapsed_s": 5.8
+}

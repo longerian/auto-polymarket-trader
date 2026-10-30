@@ -1,0 +1,27 @@
+{
+ "market_id": "4016609",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.63,
+  "draw": 0.22,
+  "away": 0.15
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap (+125 including home advantage) makes Leipzig clear favorites. Leipzig have a home 3-0 win and useful H2H edge, while Hamburg are bottom with 0 goals and 7 conceded in two league games. Leipzig\u2019s inconsistency keeps the win probability below elite-favorite level, with some draw risk given narrow H2H results.\n\n{\"home\": 0.63, \"draw\": 0.22, \"away\": 0.15}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1553,
+  "completion_tokens": 1973,
+  "total_tokens": 3526,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1877
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1553
+ },
+ "elapsed_s": 12.5
+}

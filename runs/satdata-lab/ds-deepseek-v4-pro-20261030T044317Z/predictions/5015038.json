@@ -1,0 +1,27 @@
+{
+ "market_id": "5015038",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.8,
+  "draw": 0.14,
+  "away": 0.06
+ },
+ "confidence": "medium",
+ "evidence": "Barcelona are heavily favoured: large Elo gap (~289 including home advantage), a perfect 7-win league start with dominant shot and goal data, while Getafe have been low-scoring and mixed. Head-to-head also strongly favours Barcelona. I expect a high home-win probability with only a small chance of a draw or Getafe upset.\n\n{\"home\": 0.80, \"draw\": 0.14, \"away\": 0.06}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1598,
+  "completion_tokens": 1310,
+  "total_tokens": 2908,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1215
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1598
+ },
+ "elapsed_s": 23.7
+}

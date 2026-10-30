@@ -1,0 +1,27 @@
+{
+ "market_id": "3796631",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.52,
+  "draw": 0.25,
+  "away": 0.23
+ },
+ "confidence": "medium",
+ "evidence": "Villarreal have the Elo edge and home advantage, effectively about +120 points, which makes them moderate favourites. Their early-season winless run came entirely away, while La Coruna are unbeaten but less dominant in underlying shot data. I\u2019ll still leave room for a draw/away result given La Coruna\u2019s solid start.\n\n{\"home\": 0.52, \"draw\": 0.25, \"away\": 0.23}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1289,
+  "completion_tokens": 7830,
+  "total_tokens": 9119,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7735
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1289
+ },
+ "elapsed_s": 88.3
+}

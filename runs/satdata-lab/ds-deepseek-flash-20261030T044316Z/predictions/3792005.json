@@ -1,0 +1,27 @@
+{
+ "market_id": "3792005",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.07,
+  "draw": 0.12,
+  "away": 0.81
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap is extreme (Schalke ~1428 vs Bayern ~1757), and Bayern\u2019s recent scoring form plus dominant head-to-head record strongly favor an away win. Schalke\u2019s heavy opening defeat and poor shot numbers add to the risk, though home advantage and normal draw likelihood keep a small home/draw share.\n\n{\"home\": 0.07, \"draw\": 0.12, \"away\": 0.81}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1545,
+  "completion_tokens": 644,
+  "total_tokens": 2189,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 549
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1545
+ },
+ "elapsed_s": 4.7
+}

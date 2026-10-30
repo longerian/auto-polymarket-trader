@@ -1,0 +1,27 @@
+{
+ "market_id": "3791955",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.4,
+  "draw": 0.28,
+  "away": 0.32
+ },
+ "confidence": "medium",
+ "evidence": "Elo gives Paderborn a modest home edge once the ~+65 home advantage is applied, offsetting Freiburg\u2019s slightly higher raw rating. Freiburg\u2019s better current table position and 4-1 win add some away threat, while Paderborn\u2019s 0-0 with zero shots on target lowers confidence in a home win. I therefore keep the match fairly balanced, with a slight home lean and standard Bundesliga draw weight.\n\n{\"home\": 0.40, \"draw\": 0.28, \"away\": 0.32}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1162,
+  "completion_tokens": 1792,
+  "total_tokens": 2954,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1674
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1162
+ },
+ "elapsed_s": 11.1
+}

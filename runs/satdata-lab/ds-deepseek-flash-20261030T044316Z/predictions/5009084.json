@@ -1,0 +1,27 @@
+{
+ "market_id": "5009084",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.61,
+  "draw": 0.23,
+  "away": 0.16
+ },
+ "confidence": "medium",
+ "evidence": "Paris SG hold a clear Elo edge (+159.5 including home advantage) and dominate shot volume, but their current form is patchy and Le Mans have been draw-prone. That points to a strong home-win probability with a meaningful draw and modest away chance.\n\n{\"home\": 0.61, \"draw\": 0.23, \"away\": 0.16}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1301,
+  "completion_tokens": 5714,
+  "total_tokens": 7015,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5636
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1301
+ },
+ "elapsed_s": 33.8
+}

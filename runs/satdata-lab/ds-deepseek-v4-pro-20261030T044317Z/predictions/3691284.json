@@ -1,0 +1,27 @@
+{
+ "market_id": "3691284",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.78,
+  "draw": 0.15,
+  "away": 0.07
+ },
+ "confidence": "medium",
+ "evidence": "Barcelona\u2019s large Elo advantage, strong early-season form, shot dominance, and recent head-to-head record all point to a comfortable home win; Vallecano\u2019s away struggles reduce their chance of an upset.\n{\"home\": 0.78, \"draw\": 0.15, \"away\": 0.07}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1654,
+  "completion_tokens": 2326,
+  "total_tokens": 3980,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2257
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1654
+ },
+ "elapsed_s": 27.2
+}

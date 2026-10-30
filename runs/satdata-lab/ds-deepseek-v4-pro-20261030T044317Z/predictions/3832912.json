@@ -1,0 +1,27 @@
+{
+ "market_id": "3832912",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.13,
+  "draw": 0.2,
+  "away": 0.67
+ },
+ "confidence": "medium",
+ "evidence": "Barcelona hold a clear Elo edge (~231 points), are top of the table with a perfect start and 12 goals scored, while Valencia are winless near the bottom with only 1 goal. Recent form and H2H are mostly Barcelona-dominated, though Valencia\u2019s 3-1 home win in May keeps some home/draw chance alive.\n\n{\"home\": 0.13, \"draw\": 0.20, \"away\": 0.67}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1649,
+  "completion_tokens": 5795,
+  "total_tokens": 7444,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5698
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1649
+ },
+ "elapsed_s": 66.0
+}

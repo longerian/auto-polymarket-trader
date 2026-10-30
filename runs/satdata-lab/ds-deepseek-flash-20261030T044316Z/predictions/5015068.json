@@ -1,0 +1,27 @@
+{
+ "market_id": "5015068",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.62,
+  "draw": 0.21,
+  "away": 0.17
+ },
+ "confidence": "medium",
+ "evidence": "Real Madrid hold a clear Elo edge (~105 points with home advantage included), sit above Villarreal in the table, and have dominated recent head-to-head meetings. Their home form and scoring output are strong, though recent away defeats show some defensive volatility. Villarreal have been inconsistent and are less convincing away, but they carry enough attacking threat to avoid being written off. This points to a home-win-heavy distribution with draw next and a moderate away chance.\n\n{\"home\": 0.62, \"draw\": 0.21, \"away\": 0.17}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1617,
+  "completion_tokens": 1415,
+  "total_tokens": 3032,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1297
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1617
+ },
+ "elapsed_s": 9.5
+}

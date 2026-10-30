@@ -1,0 +1,27 @@
+{
+ "market_id": "4182981",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.8,
+  "draw": 0.13,
+  "away": 0.07
+ },
+ "confidence": "medium",
+ "evidence": "Barcelona\u2019s large Elo edge, perfect start, and strong shot dominance make a home win very likely, while Santander\u2019s away form is weak. No head-to-head data, so I rely on Elo, table, and recent form.\n\n{\"home\": 0.80, \"draw\": 0.13, \"away\": 0.07}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1300,
+  "completion_tokens": 2998,
+  "total_tokens": 4298,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2921
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1300
+ },
+ "elapsed_s": 43.5
+}

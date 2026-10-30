@@ -1,0 +1,27 @@
+{
+ "market_id": "4016609",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.63,
+  "draw": 0.22,
+  "away": 0.15
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap (+125 including home advantage), Leipzig\u2019s strong home form, Hamburg\u2019s poor start (0 goals, 7 conceded), and Leipzig winning both recent H2H meetings all point to a clear home win. Hamburg\u2019s shot data and table position suggest a low away probability, but a draw remains possible.\n\n{\"home\": 0.63, \"draw\": 0.22, \"away\": 0.15}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1606,
+  "completion_tokens": 8053,
+  "total_tokens": 9659,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7961
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1606
+ },
+ "elapsed_s": 109.2
+}

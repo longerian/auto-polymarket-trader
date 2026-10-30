@@ -1,0 +1,27 @@
+{
+ "market_id": "3989249",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.64,
+  "draw": 0.21,
+  "away": 0.15
+ },
+ "confidence": "medium",
+ "evidence": "Dortmund\u2019s clear Elo edge, home advantage, strong recent form, and Paderborn\u2019s lack of goals point to a comfortable home-favourite profile, though a draw remains plausible.\n{\"home\": 0.64, \"draw\": 0.21, \"away\": 0.15}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1249,
+  "completion_tokens": 2675,
+  "total_tokens": 3924,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2609
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1249
+ },
+ "elapsed_s": 34.7
+}

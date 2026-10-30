@@ -1,0 +1,27 @@
+{
+ "market_id": "3832912",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.14,
+  "draw": 0.2,
+  "away": 0.66
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap heavily favors Barcelona (\u2212230.8), and Barcelona\u2019s 3W/12 GF start plus dominant recent shot numbers reinforce that. Valencia\u2019s 1 point and 1 goal in 3 games point to a low-scoring struggle, though their recent 3-1 home win over Barcelona and home advantage keep the home-win probability from being minimal. Draw is plausible but Barcelona\u2019s form makes an away win most likely.\n\n{\"home\": 0.14, \"draw\": 0.20, \"away\": 0.66}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1596,
+  "completion_tokens": 837,
+  "total_tokens": 2433,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 723
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1596
+ },
+ "elapsed_s": 6.2
+}

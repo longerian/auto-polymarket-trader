@@ -1,0 +1,27 @@
+{
+ "market_id": "3989338",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.19,
+  "draw": 0.22,
+  "away": 0.59
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap is -196 raw, but home advantage (~+65) narrows the effective gap to about -131. Arsenal\u2019s table position, current form, and recent H2H edge make them clear favourites, while Sunderland\u2019s home competitiveness supports a meaningful draw/share of home points.\n\n{\"home\": 0.19, \"draw\": 0.22, \"away\": 0.59}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1584,
+  "completion_tokens": 9742,
+  "total_tokens": 11326,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 9657
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1584
+ },
+ "elapsed_s": 113.7
+}

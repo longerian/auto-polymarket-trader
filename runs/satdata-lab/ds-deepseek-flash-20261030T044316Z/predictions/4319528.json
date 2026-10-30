@@ -1,0 +1,27 @@
+{
+ "market_id": "4319528",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.22,
+  "draw": 0.25,
+  "away": 0.53
+ },
+ "confidence": "medium",
+ "evidence": "Elo strongly favors Man United (effective gap ~116 points even with Fulham\u2019s home advantage). Fulham are 19th with no wins and just 4 goals in 4 league games, while Man United have more attacking upside and a strong recent H2H record. Fulham\u2019s home shot volume offers some draw/home resistance, but the away side is clearly more likely.\n\n{\"home\": 0.22, \"draw\": 0.25, \"away\": 0.53}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1573,
+  "completion_tokens": 1167,
+  "total_tokens": 2740,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1064
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1573
+ },
+ "elapsed_s": 8.4
+}

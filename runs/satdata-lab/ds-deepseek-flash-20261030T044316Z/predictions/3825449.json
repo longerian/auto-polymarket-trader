@@ -1,0 +1,27 @@
+{
+ "market_id": "3825449",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.47,
+  "draw": 0.28,
+  "away": 0.25
+ },
+ "confidence": "medium",
+ "evidence": "Bologna hold a small Elo edge, and the home advantage makes them the more likely winner despite a poor start (two losses, no goals). Sassuolo have picked up a win but are generally weak away from home, while the head-to-head record strongly favors Bologna (unbeaten in the last five). Bologna\u2019s lack of goals keeps the draw and away probabilities meaningful, but home win remains most likely.\n\n{\"home\": 0.47, \"draw\": 0.28, \"away\": 0.25}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1610,
+  "completion_tokens": 1930,
+  "total_tokens": 3540,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1819
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1610
+ },
+ "elapsed_s": 12.7
+}

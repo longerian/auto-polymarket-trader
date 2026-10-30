@@ -1,0 +1,27 @@
+{
+ "market_id": "4273069",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.41,
+  "draw": 0.27,
+  "away": 0.32
+ },
+ "confidence": "medium",
+ "evidence": "Elo has Hull slightly higher (1538 vs Newcastle 1506), but home advantage (~+65) makes the effective edge only about +33 to Newcastle. That points to a close, marginally home-favoured match. Current form favours Hull (unbeaten, 8 pts, solid GA), while Newcastle\u2019s recent shot numbers are poor, which trims the home edge. A tight home win is still slightly more likely than an away win, with draw probability elevated.\n\n{\"home\": 0.41, \"draw\": 0.27, \"away\": 0.32}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1257,
+  "completion_tokens": 8568,
+  "total_tokens": 9825,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8445
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1257
+ },
+ "elapsed_s": 51.3
+}

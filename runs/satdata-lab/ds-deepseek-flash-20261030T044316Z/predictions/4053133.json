@@ -1,0 +1,27 @@
+{
+ "market_id": "4053133",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.38,
+  "draw": 0.28,
+  "away": 0.34
+ },
+ "confidence": "medium",
+ "evidence": "Elo slightly favors Betis neutrally, but home advantage gives Villarreal a small edge; Betis\u2019s stronger table position and form offset that. Villarreal\u2019s home scoring keeps them narrowly ahead, with draws plausible given both teams\u2019 recent variance and mixed H2H.\n\n{\"home\": 0.38, \"draw\": 0.28, \"away\": 0.34}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1616,
+  "completion_tokens": 3674,
+  "total_tokens": 5290,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3591
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1616
+ },
+ "elapsed_s": 23.0
+}

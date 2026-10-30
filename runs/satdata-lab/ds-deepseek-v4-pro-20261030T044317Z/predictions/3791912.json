@@ -1,0 +1,27 @@
+{
+ "market_id": "3791912",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.65,
+  "draw": 0.23,
+  "away": 0.12
+ },
+ "confidence": "medium",
+ "evidence": "Lens have a clear Elo edge (~122 including home advantage), stronger recent home form, and a better table position. Lorient have been low-scoring but did draw away at Nice, so some draw risk remains. Overall, a home win is most likely.\n\n{\"home\": 0.65, \"draw\": 0.23, \"away\": 0.12}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1644,
+  "completion_tokens": 2498,
+  "total_tokens": 4142,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2419
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1644
+ },
+ "elapsed_s": 30.0
+}

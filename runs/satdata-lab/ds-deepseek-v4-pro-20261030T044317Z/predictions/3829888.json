@@ -1,0 +1,27 @@
+{
+ "market_id": "3829888",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.3,
+  "draw": 0.28,
+  "away": 0.42
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap favors Man United, and their recent form plus H2H edge support an away-leaning outcome. Everton\u2019s home advantage and unbeaten start keep it competitive, but Man United are the most likely winners.\n\n{\"home\": 0.30, \"draw\": 0.28, \"away\": 0.42}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1646,
+  "completion_tokens": 5421,
+  "total_tokens": 7067,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5352
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1646
+ },
+ "elapsed_s": 63.9
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3791978",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.55,
+  "draw": 0.24,
+  "away": 0.21
+ },
+ "confidence": "medium",
+ "evidence": "Brentford have a clear Elo edge and home advantage, plus a stronger current-season start (unbeaten, 4:1 goals). Sunderland\u2019s recent form is competitive, but their away loss to Ipswich and the recent 3-0 home H2H defeat to Brentford temper their chances. I give Brentford the larger share, with draw risk elevated by their recent tendency to draw, and Sunderland retaining a meaningful counterattacking chance.\n\n{\"home\": 0.55, \"draw\": 0.24, \"away\": 0.21}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1530,
+  "completion_tokens": 1550,
+  "total_tokens": 3080,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1430
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1530
+ },
+ "elapsed_s": 9.7
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3757656",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.46,
+  "draw": 0.28,
+  "away": 0.26
+ },
+ "confidence": "medium",
+ "evidence": "Sociedad has a small Elo edge plus home advantage, and Celta\u2019s current form is weak (0W, 1 goal in 3 league games). However, Sociedad\u2019s own form is inconsistent and both defenses have conceded, so draw probability remains meaningful. H2H is mixed but Sociedad won the most recent meeting 3-1.\n\n{\"home\": 0.46, \"draw\": 0.28, \"away\": 0.26}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1612,
+  "completion_tokens": 5724,
+  "total_tokens": 7336,
+  "prompt_tokens_details": {
+   "cached_tokens": 1408
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5624
+  },
+  "prompt_cache_hit_tokens": 1408,
+  "prompt_cache_miss_tokens": 204
+ },
+ "elapsed_s": 32.4
+}

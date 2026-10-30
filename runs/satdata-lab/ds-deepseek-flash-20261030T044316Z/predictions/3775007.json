@@ -1,0 +1,27 @@
+{
+ "market_id": "3775007",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.19,
+  "draw": 0.24,
+  "away": 0.57
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap (~127 points) and Real Madrid\u2019s perfect 3-win start with 10 goals scored strongly favor the away side. Betis are competent at home and have recent H2H resistance, but their 2-5 loss to Levante and negative goal difference temper home-win upside. This points to an away win around 56\u201358%, with draw next and home win lower.\n\n{\"home\": 0.19, \"draw\": 0.24, \"away\": 0.57}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1608,
+  "completion_tokens": 516,
+  "total_tokens": 2124,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 411
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1608
+ },
+ "elapsed_s": 3.8
+}

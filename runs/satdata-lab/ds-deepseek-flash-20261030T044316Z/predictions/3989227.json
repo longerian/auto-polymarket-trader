@@ -1,0 +1,27 @@
+{
+ "market_id": "3989227",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.52,
+  "draw": 0.25,
+  "away": 0.23
+ },
+ "confidence": "medium",
+ "evidence": "Elo is nearly level (Hull marginally higher before home advantage), but Chelsea\u2019s home edge is meaningful. Chelsea have scored freely but concede chances, while Hull are unbeaten and defensively strong yet have been heavily outshot. That points to a competitive match with Chelsea slightly favored, and a draw/away upset both plausible.\n\n{\"home\": 0.52, \"draw\": 0.25, \"away\": 0.23}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1211,
+  "completion_tokens": 4342,
+  "total_tokens": 5553,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4251
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1211
+ },
+ "elapsed_s": 28.3
+}

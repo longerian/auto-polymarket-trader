@@ -1,0 +1,27 @@
+{
+ "market_id": "4046412",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.65,
+  "draw": 0.23,
+  "away": 0.12
+ },
+ "confidence": "medium",
+ "evidence": "Como hold a large Elo advantage (+207.8 including home edge), are unbeaten and scoring well in the early table, while Parma are winless with a very weak attack. Recent H2H also favors Como, though the low-scoring nature of those meetings keeps some draw risk.\n\n{\"home\": 0.65, \"draw\": 0.23, \"away\": 0.12}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1575,
+  "completion_tokens": 4201,
+  "total_tokens": 5776,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4116
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1575
+ },
+ "elapsed_s": 25.2
+}

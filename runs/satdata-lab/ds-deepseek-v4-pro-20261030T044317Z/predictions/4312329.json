@@ -1,0 +1,27 @@
+{
+ "market_id": "4312329",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.24,
+  "draw": 0.26,
+  "away": 0.5
+ },
+ "confidence": "medium",
+ "evidence": "Como are the stronger side by Elo (about 188 raw; roughly 123 after home advantage), are unbeaten in the early table, and have strong away form. Frosinone\u2019s results have been mixed and their underlying shot data is less convincing, so an away-leaning distribution is reasonable.\n\n{\"home\": 0.24, \"draw\": 0.26, \"away\": 0.50}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1569,
+  "completion_tokens": 3367,
+  "total_tokens": 4936,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3279
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1569
+ },
+ "elapsed_s": 51.0
+}

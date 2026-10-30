@@ -1,0 +1,27 @@
+{
+ "market_id": "3684977",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.45,
+  "draw": 0.28,
+  "away": 0.27
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap is effectively home advantage: Atalanta\u2019s edge over Bologna is modest once the ~65-point home boost is removed. Recent form is similar, and Bologna won the most recent head-to-head in Bergamo, so this should be a close game with only a slight home lean. Using Elo expected score (~0.60 for Atalanta) and a draw around 0.28 gives a balanced 1X2 split.\n{\"home\": 0.45, \"draw\": 0.28, \"away\": 0.27}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1665,
+  "completion_tokens": 5961,
+  "total_tokens": 7626,
+  "prompt_tokens_details": {
+   "cached_tokens": 1664
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5844
+  },
+  "prompt_cache_hit_tokens": 1664,
+  "prompt_cache_miss_tokens": 1
+ },
+ "elapsed_s": 62.1
+}

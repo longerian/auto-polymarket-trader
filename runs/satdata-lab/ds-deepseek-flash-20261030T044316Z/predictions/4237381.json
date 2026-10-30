@@ -1,0 +1,27 @@
+{
+ "market_id": "4237381",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.48,
+  "draw": 0.27,
+  "away": 0.25
+ },
+ "confidence": "medium",
+ "evidence": "Monaco have the stronger Elo rating, superior current-season form (3W-1D), and a solid defensive record. Lens have shown attacking intent but are inconsistent and leaky, while recent head-to-head results are volatile. The home edge is meaningful but not overwhelming, so I give Monaco a moderate advantage with a fairly high draw probability.\n\n{\"home\": 0.48, \"draw\": 0.27, \"away\": 0.25}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1555,
+  "completion_tokens": 491,
+  "total_tokens": 2046,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 396
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1555
+ },
+ "elapsed_s": 4.3
+}

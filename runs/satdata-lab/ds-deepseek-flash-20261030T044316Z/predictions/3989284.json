@@ -1,0 +1,27 @@
+{
+ "market_id": "3989284",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.63,
+  "draw": 0.21,
+  "away": 0.16
+ },
+ "confidence": "medium",
+ "evidence": "Freiburg has a clear Elo edge (plus home advantage), perfect early form (2W, 5:1 goals), and strong recent H2H dominance (4W, 1D in last five). M'gladbach sit bottom with two losses and a leaky defense (3:7 goals), though their shot volume suggests some attacking threat. The model favors a home win, with a moderate draw chance and a smaller away-win probability.\n\n{\"home\": 0.63, \"draw\": 0.21, \"away\": 0.16}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1625,
+  "completion_tokens": 2396,
+  "total_tokens": 4021,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2277
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1625
+ },
+ "elapsed_s": 14.5
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3986276",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.47,
+  "draw": 0.27,
+  "away": 0.26
+ },
+ "confidence": "medium",
+ "evidence": "Atalanta have the Elo edge, with the +91.1 home-away difference pointing to roughly a 50% home-win baseline. However, Atalanta\u2019s recent shot/control numbers are unconvincing, while Cagliari\u2019s form is solid and the head-to-head is balanced, so I\u2019ve trimmed the home probability slightly.\n\n{\"home\": 0.47, \"draw\": 0.27, \"away\": 0.26}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1680,
+  "completion_tokens": 3636,
+  "total_tokens": 5316,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3536
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1680
+ },
+ "elapsed_s": 44.8
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3829950",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.42,
+  "draw": 0.28,
+  "away": 0.3
+ },
+ "confidence": "medium",
+ "evidence": "Marseille\u2019s Elo edge is small once home advantage is accounted for, but home form and the recent home H2H win favour them. Paris FC\u2019s unbeaten start and defensive record keep draw/away chances meaningful.\n\n{\"home\": 0.42, \"draw\": 0.28, \"away\": 0.30}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1581,
+  "completion_tokens": 7395,
+  "total_tokens": 8976,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7322
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1581
+ },
+ "elapsed_s": 83.4
+}

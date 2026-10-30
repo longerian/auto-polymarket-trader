@@ -1,0 +1,27 @@
+{
+ "market_id": "4016640",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.31,
+  "draw": 0.28,
+  "away": 0.41
+ },
+ "confidence": "medium",
+ "evidence": "Le Mans are at home but clearly lower by Elo; after accounting for the ~65-point home advantage, Lens still hold a modest edge. Le Mans\u2019 form is draw-heavy, while Lens have created chances but lost two of three, keeping the away win below dominant levels. With no head-to-head and no team-news data, a close Lens-favoured match is likely.\n\n{\"home\": 0.31, \"draw\": 0.28, \"away\": 0.41}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1217,
+  "completion_tokens": 3027,
+  "total_tokens": 4244,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2924
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1217
+ },
+ "elapsed_s": 18.4
+}

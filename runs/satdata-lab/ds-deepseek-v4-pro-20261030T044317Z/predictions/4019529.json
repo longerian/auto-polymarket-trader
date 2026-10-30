@@ -1,0 +1,27 @@
+{
+ "market_id": "4019529",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.35,
+  "draw": 0.34,
+  "away": 0.31
+ },
+ "confidence": "medium",
+ "evidence": "Elo ratings are nearly level once home advantage is included, and both teams are winless and low-scoring; Celta\u2019s draw-heavy form and Malaga\u2019s poor away output make a stalemate likely, with only a slight home edge.\n\n{\"home\": 0.35, \"draw\": 0.34, \"away\": 0.31}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1323,
+  "completion_tokens": 6019,
+  "total_tokens": 7342,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5943
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1323
+ },
+ "elapsed_s": 80.6
+}

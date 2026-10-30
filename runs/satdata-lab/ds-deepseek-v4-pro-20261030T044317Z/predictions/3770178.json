@@ -1,0 +1,27 @@
+{
+ "market_id": "3770178",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.13,
+  "draw": 0.24,
+  "away": 0.63
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap, table position, recent form, and H2H all favour Como: Genoa have lost both league games without scoring, while Como are unbeaten and won at Napoli. The draw remains a moderate possibility, but a Genoa win looks unlikely.\n\n{\"home\": 0.13, \"draw\": 0.24, \"away\": 0.63}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1628,
+  "completion_tokens": 4733,
+  "total_tokens": 6361,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4656
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1628
+ },
+ "elapsed_s": 56.9
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3772660",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.13,
+  "draw": 0.26,
+  "away": 0.61
+ },
+ "confidence": "medium",
+ "evidence": "Liverpool have a large Elo edge (~182 points), a dominant recent head-to-head record, and superior shot profiles, while Ipswich are in poor form and have been conceding heavily. The main caution is Liverpool\u2019s recent tendency to draw, which keeps the draw probability moderate but still leaves an away win most likely.\n\n{\"home\": 0.13, \"draw\": 0.26, \"away\": 0.61}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1581,
+  "completion_tokens": 3277,
+  "total_tokens": 4858,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3186
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1581
+ },
+ "elapsed_s": 41.6
+}

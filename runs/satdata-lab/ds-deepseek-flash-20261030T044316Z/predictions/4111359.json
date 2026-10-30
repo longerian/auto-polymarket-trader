@@ -1,0 +1,27 @@
+{
+ "market_id": "4111359",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.38,
+  "draw": 0.29,
+  "away": 0.33
+ },
+ "confidence": "medium",
+ "evidence": "Elo margins are nearly even (Vallecano only +18.7 including home edge), while Espanol have the stronger current-table position and better recent form. Vallecano\u2019s defensive numbers are poor, but home advantage and the most recent H2H win keep the home side marginally ahead. I\u2019ll set a close, low-draw distribution.\n\n{\"home\": 0.38, \"draw\": 0.29, \"away\": 0.33}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1612,
+  "completion_tokens": 1881,
+  "total_tokens": 3493,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1785
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1612
+ },
+ "elapsed_s": 13.1
+}

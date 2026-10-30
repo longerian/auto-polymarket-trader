@@ -1,0 +1,27 @@
+{
+ "market_id": "4273050",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.22,
+  "draw": 0.23,
+  "away": 0.55
+ },
+ "confidence": "medium",
+ "evidence": "Brighton\u2019s home advantage narrows Arsenal\u2019s Elo edge, but Arsenal\u2019s perfect start, defensive record, and recent head-to-head dominance still make them clear favourites. Brighton\u2019s strong home scoring keeps a home win/draw live, but the away side is more likely.\n\n{\"home\": 0.22, \"draw\": 0.23, \"away\": 0.55}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1631,
+  "completion_tokens": 6103,
+  "total_tokens": 7734,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6019
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1631
+ },
+ "elapsed_s": 84.6
+}

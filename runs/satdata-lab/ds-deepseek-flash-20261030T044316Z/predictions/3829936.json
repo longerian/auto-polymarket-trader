@@ -1,0 +1,27 @@
+{
+ "market_id": "3829936",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.44,
+  "draw": 0.29,
+  "away": 0.27
+ },
+ "confidence": "medium",
+ "evidence": "Elo is essentially level (Frankfurt -1.4), but the home side gets the standard home-advantage edge. Frankfurt\u2019s recent form is draw-heavy, while Augsburg are inconsistent away despite a strong opening 3-0 home win. The H2H also leans toward draws/low-margin results, with Frankfurt unbeaten in the last five meetings. This points to a slight home edge, but with a relatively high draw probability.\n\n{\"home\": 0.44, \"draw\": 0.29, \"away\": 0.27}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1618,
+  "completion_tokens": 669,
+  "total_tokens": 2287,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 554
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1618
+ },
+ "elapsed_s": 4.7
+}

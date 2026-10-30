@@ -1,0 +1,27 @@
+{
+ "market_id": "3791987",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.41,
+  "draw": 0.26,
+  "away": 0.33
+ },
+ "confidence": "medium",
+ "evidence": "Elo gives M'gladbach a small effective edge after home advantage (~+28 Elo), but Elversberg has the higher raw rating and a better current table/opening result. No head-to-head data and team news are unavailable, so the match looks close with a slight home lean.\n\n{\"home\": 0.41, \"draw\": 0.26, \"away\": 0.33}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1230,
+  "completion_tokens": 7516,
+  "total_tokens": 8746,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7430
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1230
+ },
+ "elapsed_s": 75.4
+}

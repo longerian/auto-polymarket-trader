@@ -1,0 +1,27 @@
+{
+ "market_id": "3792005",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.06,
+  "draw": 0.14,
+  "away": 0.8
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap is massive (-329), and Schalke\u2019s current form/table position are poor after a 0-3 loss, while Bayern opened with a 5-1 win. Recent head-to-head also strongly favors Bayern. The main uncertainty is draw/upset, but a home win is very unlikely.\n\n{\"home\": 0.06, \"draw\": 0.14, \"away\": 0.80}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1598,
+  "completion_tokens": 2956,
+  "total_tokens": 4554,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2864
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1598
+ },
+ "elapsed_s": 34.1
+}

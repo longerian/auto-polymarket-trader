@@ -1,0 +1,27 @@
+{
+ "market_id": "3755906",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.27,
+  "draw": 0.27,
+  "away": 0.46
+ },
+ "confidence": "medium",
+ "evidence": "Lille are clearly stronger on Elo even after Toulouse\u2019s home advantage, sit higher in the table, and have dominated recent head-to-head meetings (including a 4-0 win). Toulouse\u2019s early-season form and shot quality are poor, while Lille are unbeaten. This tilts the distribution toward an away win, with draw as the next most likely.\n\n{\"home\": 0.27, \"draw\": 0.27, \"away\": 0.46}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1585,
+  "completion_tokens": 1658,
+  "total_tokens": 3243,
+  "prompt_tokens_details": {
+   "cached_tokens": 1408
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1558
+  },
+  "prompt_cache_hit_tokens": 1408,
+  "prompt_cache_miss_tokens": 177
+ },
+ "elapsed_s": 10.6
+}

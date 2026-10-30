@@ -1,0 +1,27 @@
+{
+ "market_id": "3755906",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.23,
+  "draw": 0.26,
+  "away": 0.51
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap (~108), table positions, recent form, and H2H all favour Lille, though away games still carry draw risk. Toulouse have struggled and were beaten 4-0 by Lille in their last meeting.\n{\"home\": 0.23, \"draw\": 0.26, \"away\": 0.51}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1638,
+  "completion_tokens": 2295,
+  "total_tokens": 3933,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2226
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1638
+ },
+ "elapsed_s": 28.6
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "4019532",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.07,
+  "draw": 0.14,
+  "away": 0.79
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap strongly favors Barcelona (\u2212240.9 from Levante\u2019s perspective, with home advantage already included). Barcelona are top with 4 wins from 4, 17 goals scored and only 2 conceded, while Levante have been middling and low-scoring apart from one outlier. Recent head-to-head and form also point to a clear Barcelona win, though Levante\u2019s home venue and some draw tendency keep a small home/draw chance.\n\n{\"home\": 0.07, \"draw\": 0.14, \"away\": 0.79}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1583,
+  "completion_tokens": 494,
+  "total_tokens": 2077,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 377
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1583
+ },
+ "elapsed_s": 3.6
+}

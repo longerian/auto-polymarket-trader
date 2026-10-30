@@ -1,0 +1,27 @@
+{
+ "market_id": "4019525",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.72,
+  "draw": 0.18,
+  "away": 0.1
+ },
+ "confidence": "medium",
+ "evidence": "Real Madrid have a clear Elo edge (+154), stronger season start (3rd vs 14th), and strong recent home form. Vallecano have been leaky away and only beat/held lower sides; H2H at the Bernab\u00e9u also favors Real. A home win is most likely, with Vallecano\u2019s draw threat modest and away win unlikely.\n\n{\"home\": 0.72, \"draw\": 0.18, \"away\": 0.10}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1661,
+  "completion_tokens": 1333,
+  "total_tokens": 2994,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1232
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1661
+ },
+ "elapsed_s": 20.8
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3829927",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.63,
+  "draw": 0.22,
+  "away": 0.15
+ },
+ "confidence": "medium",
+ "evidence": "Arsenal hold a clear Elo edge and, with home advantage, project as strong favourites. Their early-season defensive record (0 goals conceded) and dominant recent H2H record (3 wins, 2 draws in last 5) further support the home side. Chelsea have won both league games but concede heavily and look volatile, so I give them a modest away probability.\n\n{\"home\": 0.63, \"draw\": 0.22, \"away\": 0.15}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1557,
+  "completion_tokens": 3064,
+  "total_tokens": 4621,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2963
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1557
+ },
+ "elapsed_s": 18.8
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3829933",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.24,
+  "draw": 0.26,
+  "away": 0.5
+ },
+ "confidence": "medium",
+ "evidence": "Angers are at home, but Rennes hold a clear Elo edge, much stronger recent form, and a dominant head-to-head record. I expect Rennes to be favourites, with Angers\u2019 home advantage and Rennes\u2019 occasional away inconsistency keeping some draw/home chance.\n\n{\"home\": 0.24, \"draw\": 0.26, \"away\": 0.50}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1654,
+  "completion_tokens": 9791,
+  "total_tokens": 11445,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 9710
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1654
+ },
+ "elapsed_s": 112.9
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "4323335",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.43,
+  "draw": 0.31,
+  "away": 0.26
+ },
+ "confidence": "medium",
+ "evidence": "Getafe have a modest Elo edge and home advantage, while Malaga sit bottom with the league\u2019s worst defensive record. Both teams are low-scoring and draw-prone, so home win is favoured but not strongly; draw probability is elevated.\n\n{\"home\": 0.43, \"draw\": 0.31, \"away\": 0.26}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1353,
+  "completion_tokens": 1007,
+  "total_tokens": 2360,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 932
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1353
+ },
+ "elapsed_s": 7.2
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "4273088",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.53,
+  "draw": 0.29,
+  "away": 0.18
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap clearly favours Everton, but their current season pattern is draw-heavy (3 draws in 4) and the most recent home H2H was 2-2. Ipswich are inconsistent and vulnerable away, so the away win probability is lower.\n\n{\"home\":0.53,\"draw\":0.29,\"away\":0.18}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1582,
+  "completion_tokens": 4062,
+  "total_tokens": 5644,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3990
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1582
+ },
+ "elapsed_s": 57.9
+}

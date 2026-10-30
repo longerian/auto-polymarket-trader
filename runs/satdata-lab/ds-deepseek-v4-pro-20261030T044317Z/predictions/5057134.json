@@ -1,0 +1,27 @@
+{
+ "market_id": "5057134",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.35,
+  "draw": 0.29,
+  "away": 0.36
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap favours Juventus, but home advantage narrows it to roughly a single-goal edge. Cagliari\u2019s early-season form and table position are strong, and they won the most recent home H2H, yet their shot data suggests some overperformance. Overall, this looks close with Juventus a marginal favourite.\n\n{\"home\": 0.35, \"draw\": 0.29, \"away\": 0.36}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1674,
+  "completion_tokens": 5961,
+  "total_tokens": 7635,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5867
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1674
+ },
+ "elapsed_s": 94.0
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "5057123",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.3,
+  "draw": 0.26,
+  "away": 0.44
+ },
+ "confidence": "medium",
+ "evidence": "Elo still favors Milan even after accounting for Sassuolo\u2019s home edge. Milan are unbeaten and stronger defensively, while Sassuolo\u2019s recent matches have been open and high-scoring, and they did beat Milan 2-0 in the last meeting. That keeps the home side live but makes Milan clear favorites.\n\n{\"home\": 0.30, \"draw\": 0.26, \"away\": 0.44}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1612,
+  "completion_tokens": 2583,
+  "total_tokens": 4195,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2491
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1612
+ },
+ "elapsed_s": 16.9
+}

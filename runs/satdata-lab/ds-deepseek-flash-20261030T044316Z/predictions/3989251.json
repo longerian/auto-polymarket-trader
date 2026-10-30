@@ -1,0 +1,27 @@
+{
+ "market_id": "3989251",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.67,
+  "draw": 0.2,
+  "away": 0.13
+ },
+ "confidence": "medium",
+ "evidence": "Liverpool hold a strong Elo edge, especially with home advantage, and are unbeaten this season, while Fulham sit 19th with 0 points from three matches. Liverpool\u2019s recent form includes several draws, and Fulham have shown enough attacking volume to suggest they could score, so the draw/away chances are not negligible\u2014but the home side is clearly favored.\n\n{\"home\": 0.67, \"draw\": 0.20, \"away\": 0.13}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1593,
+  "completion_tokens": 1232,
+  "total_tokens": 2825,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1130
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1593
+ },
+ "elapsed_s": 8.2
+}
