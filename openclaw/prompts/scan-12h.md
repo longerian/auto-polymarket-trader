@@ -94,8 +94,13 @@
        agent exec are rejected by the attribution guard. k3-dispatch
        auto-detects the exec environment and switches to the file-queue
        spawn bridge (its JSON output has a spawn_bridge block with the
-       queue root and transport=="bridge"). WHILE the k3-dispatch exec
-       runs, THIS session MUST drain the queue in a loop (this is the
+       queue root and transport=="bridge"). CRITICAL: launch the
+       k3-dispatch exec in BACKGROUND (do NOT await its return — the
+       dispatcher blocks polling response.json files that only THIS
+       session can write; awaiting = deadlock). Immediately after
+       backgrounding the exec, THIS session MUST drain the queue in a
+       loop (the drain loop ends only when the background exec has
+       exited AND k3-bridge reports no pending requests) (this is the
        only gateway-sanctioned attributed dispatch channel; specialist
        spawns happen via this session's native sessions_spawn tool):
        1. python trader.py k3-bridge --run <RUN_ID> --json  (RUN_ID =

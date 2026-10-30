@@ -37,8 +37,11 @@
      唯一合法通道是单候选 sanctioned producer：
      `python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch $(date +%s) --json`
      (Issue #487 spawn bridge: inside agent exec, k3-dispatch auto-switches
-     to the file-queue spawn bridge; while its exec runs, THIS session
-     must loop: python trader.py k3-bridge --run <RUN_ID> --json (RUN_ID =
+     to the file-queue spawn bridge. CRITICAL: launch the k3-dispatch
+     exec in BACKGROUND (do NOT await its return - the dispatcher blocks
+     polling response.json files that only THIS session can write;
+     awaiting = deadlock). Immediately after backgrounding it, THIS
+     session must loop: python trader.py k3-bridge --run <RUN_ID> --json (RUN_ID =
      its manifest_run_id output) for pending requests; for each, spawn the
      specialist via the native sessions_spawn tool (agentId=
      "polymarket-specialist", task=the request message verbatim,

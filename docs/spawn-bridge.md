@@ -23,7 +23,10 @@ validate -> atomic promote -> terminal row) is unchanged.
    for the sibling response.json (timeout+60s grace -> rc=124
    TIMED_OUT, fail-closed identical to the CLI path).
 3. The orchestrating cron session - the same run that started the
-   k3-dispatch exec - drains the queue:
+   k3-dispatch exec IN THE BACKGROUND (never awaited: the dispatcher
+   polls response.json files only this session can write, so awaiting
+   the exec would deadlock; the drain loop ends when the background
+   exec has exited AND no requests remain pending) - drains the queue:
 
    loop until the dispatch exec finishes:
      out = python trader.py k3-bridge --run <RUN_ID> --json
