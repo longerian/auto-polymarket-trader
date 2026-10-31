@@ -78,6 +78,7 @@ from trader.football.providers.base import (
     persist_raw_artifact,
     raw_payload_hash,
 )
+from trader.football.warehouse import KickoffRevisionDriftError
 from trader.football.timeutil import canonical_utc
 
 PROVIDER = "understat"
@@ -351,6 +352,19 @@ def _parse_eval_output(output: str) -> str:
 
 
 
+#: Explicit ``open`` timeout (ms) for agent-browser (issue #493).
+#: The CLI default wait policy intermittently times out under
+#: daemon contention/slow loads (exit 1: "Operation timed out");
+#: 20000ms is the manually-verified stable setting.
+OPEN_TIMEOUT_MS = 20000
+
+#: Bounded retries for a failed ``open`` invocation (issue #493):
+#: 2 retries (3 attempts total), fixed interval. Retry exhaustion
+#: still fails closed with :class:`ProviderFetchError` — never a
+#: fabricated/degraded payload.
+OPEN_RETRY_MAX = 2
+OPEN_RETRY_INTERVAL_S = 2.0
+
 #: Bounded wait for the page JS to define ``datesData`` (issue #213).
 #: ``open`` returns at load, but Understat renders the page variable
 #: via inline script afterwards — an immediate ``eval`` races it and
@@ -381,7 +395,21 @@ def fetch_understat_dates_data(
     do_run = runner or default_browser_runner
     url = understat_league_url(league, season_year)
     try:
-        do_run(["open", url])
+        # Issue #493: explicit --timeout (the CLI default wait
+        # intermittently times out under daemon contention) plus a
+        # bounded retry — exhaustion still fails closed below.
+        open_error: Exception | None = None
+        for _attempt in range(OPEN_RETRY_MAX + 1):
+            try:
+                do_run(["open", url, "--timeout", str(OPEN_TIMEOUT_MS)])
+                open_error = None
+                break
+            except ProviderFetchError as exc:
+                open_error = exc
+                if _attempt < OPEN_RETRY_MAX:
+                    time.sleep(OPEN_RETRY_INTERVAL_S)
+        if open_error is not None:
+            raise open_error
         deadline = time.monotonic() + DATES_DATA_WAIT_TIMEOUT_S
         while True:
             output = do_run(["eval", "JSON.stringify(window.datesData)"])
@@ -674,20 +702,34 @@ def ingest_understat_league(
             )
             continue
         fixture_id = entry["fixture_id"]
-        warehouse.upsert_fixture(
-            fixture_id,
-            competition_id,
-            entry["kickoff"],
-            entry["home_id"],
-            entry["away_id"],
-            provider=PROVIDER,
-            provider_fixture_id=entry["provider_fixture_id"],
-            provider_observed_at=fetch_utc,
-            now=now,
-            season=season_label,
-            occurrence_key="league",
-            kickoff_precision="exact",
-        )
+        try:
+            warehouse.upsert_fixture(
+                fixture_id,
+                competition_id,
+                entry["kickoff"],
+                entry["home_id"],
+                entry["away_id"],
+                provider=PROVIDER,
+                provider_fixture_id=entry["provider_fixture_id"],
+                provider_observed_at=fetch_utc,
+                now=now,
+                season=season_label,
+                occurrence_key="league",
+                kickoff_precision="exact",
+            )
+        except KickoffRevisionDriftError as exc:
+            # Issue #493: Understat itself is the contradicting source
+            # (e.g. match 32010 Toulouse vs Troyes — understat date is
+            # one day early vs the football-data settled row). Fail
+            # closed for THIS fixture only: record the honest skip,
+            # keep the rest of the payload ingesting, never rewrite
+            # the recorded kickoff, never fabricate a revision.
+            outcome.notes.append(
+                f"{entry['provider_fixture_id']} ({home_name} vs "
+                f"{away_name}): kickoff drift vs already-recorded "
+                f"acquisition — fixture skipped (fail-closed): {exc}"
+            )
+            continue
         warehouse.alias_team(PROVIDER, home_name, entry["home_id"])
         warehouse.alias_team(PROVIDER, away_name, entry["away_id"])
         warehouse.alias_fixture(
