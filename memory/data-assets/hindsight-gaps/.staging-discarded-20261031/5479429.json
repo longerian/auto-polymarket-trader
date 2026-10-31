@@ -1,0 +1,43 @@
+{
+  "market_id": "5479429",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Research (runs/20261022T000438Z/research/m004.json) forecast away 0.39 / home 0.34 / draw 0.27 with explicitly low confidence, and the contrary_case already stated 'If Forest are missing key attackers or rotating after European commitments, a home win or draw is fully plausible'. The realized outcome (draw, 1-1) fell inside the forecast distribution at substantial probability (0.27), with only a 0.05 edge separating the away pick from the next outcome — a pick made on background-knowledge strength priors (established PL side vs promoted underdog) rather than any match-week signal. The narrowness of the edge and the explicit contrary-case warning mean the realized draw is consistent with ordinary match variance around a near-even three-way distribution, not with a mis-specified forecast driven by a knowable pre-match fact. IMPORTANT EVIDENCE CAVEAT: this hindsight session ran under the same degraded network conditions documented in the research artifact — web_search returned zero results for all post-match queries (multiple phrasings, both English and Chinese, across club-official, local-media, and national-media targets) and direct web_fetch was blocked by network policy (private-IP filter) for every attempted source (BBC, Sky Sports, footypulse.co.uk). Consequently post_match_evidence[] is empty not because no post-match coverage exists, but because no coverage could be retrieved or verified this session. The attribution therefore rests on (a) the deterministically injected settlement fact (1-1 draw) and (b) the decision-time research artifact alone. No pre-cutoff missing signal could be verified with a published source URL, so research_gap is not substantiable under the schema's evidence requirements; the outcome lying within the forecast's own contrary-case support supports match_variance.",
+  "forecast_probabilities_at_decision": {
+    "home": 0.34,
+    "draw": 0.27,
+    "away": 0.39
+  },
+  "decision_pick": "away",
+  "decision_cutoff_at": "2026-10-22T00:07:17.704397Z",
+  "settlement_fact": {
+    "market_id": "5479429",
+    "winning_outcome": "draw",
+    "resolved_at": "2026-10-23T21:17:00Z",
+    "source": "gamma",
+    "score": "1-1",
+    "input_refs": {
+      "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261022T000438Z/research/m004.json",
+      "researched_at": "2026-10-22T00:07:17.704397Z",
+      "researched_at_parse": true,
+      "run_id": "20261022T000438Z",
+      "candidate_key": "m004",
+      "selection_rule": "db research_id lineage (exact)",
+      "resolution": "exact"
+    }
+  },
+  "post_match_evidence": [],
+  "missing_signal_candidates": [],
+  "variance_vs_gap_analysis": {
+    "outcome_within_forecast_support": true,
+    "realized_outcome_probability_at_decision": 0.27,
+    "key_variance_factors": [
+      "Forecast edge was razor-thin (away 0.39 vs home 0.34 vs draw 0.27) with self-declared low confidence — the pick was a slight strength prior, not a strong signal, so a draw realization is well within ordinary outcome variance",
+      "contrary_case explicitly pre-identified 'a home win or draw is fully plausible' if Forest underperformed away from home; the realized draw matches this pre-registered failure mode",
+      "Ipswich as a promoted side hosting at Portman Road was flagged as prone to overperforming home expectations — a structural scenario the forecast already priced at combined 0.61 for non-away outcomes"
+    ],
+    "key_gap_factors": [],
+    "post_decision_information_detected": "Undeterminable this session: post-match retrieval fully degraded (web_search zero results, fetch blocked by network policy). No evidence of injuries, lineup shocks, or other post-cutoff developments could be retrieved or excluded; if a future session with working retrieval surfaces a decisive post-cutoff development, this attribution should be revisited."
+  },
+  "attribution_confidence": "low",
+  "attribution_confidence_reason": "Post-match evidence ladder could not be executed (web_search returned zero results for all queries; web_fetch blocked by private-IP network filter for BBC, Sky Sports, footypulse, and club-site targets). Attribution rests solely on the injected settlement fact and the decision-time research artifact. Downstream consumers should treat this attribution as provisional and re-run post-match evidence collection when network access is restored."
+}
