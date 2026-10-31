@@ -10,8 +10,10 @@ understat naive datetime semantics (stadium-local STANDARD time,
 fixed per-country offset) are CORRECT — the 25h gap is understat's
 own data error (match 32010 dated 2026-10-24, one day before the
 football-data settled row 25/10/2026 16:15 local = 15:15Z). The
-ingest now fails closed PER FIXETURE: the drifting fixture is
-skipped with an honest note; the rest of the payload still ingests.
+ingest now fails closed PER FIXTURE: the drifting fixture is
+skipped with an honest note; the rest of the payload still ingests
+(P1 guard rails from the PR #494 review keep a SYSTEMIC drift from
+ever reporting 'fresh': see TestDriftSkipGuardRails).
 """
 
 from __future__ import annotations
@@ -29,6 +31,8 @@ from trader.football.providers.understat import (
     _kickoff_utc,
     fetch_understat_dates_data,
     ingest_understat_league,
+    DRIFT_SKIP_MAX_COUNT,
+    DRIFT_SKIP_MAX_RATIO,
 )
 from trader.football.warehouse import FootballWarehouse
 
@@ -258,6 +262,187 @@ class TestDriftSkip:
             "fra.1", "toulouse", "troyes",
             season="2026-27", occurrence_key="league",
         )
+        assert wh_fra_universe.get_fixture(fx)["kickoff_at"] == (
+            "2026-10-25T15:15:00+00:00"
+        )
+
+
+# -- PR #494 review P1: drift-skip quantity guard rails ---------------------
+
+
+class TestDriftSkipGuardRails:
+    """A SYSTEMIC drift (many per-fixture skips) must never surface as
+    status='fresh' with fixtures_written=0 — the review's scaled-up
+    #493 scenario (whole-league date drift, all 380 fixtures skipped,
+    source still reported fresh downstream)."""
+
+    def test_bulk_drift_degrades_to_fetch_failed(self, wh_fra_universe):
+        # > DRIFT_SKIP_MAX_COUNT absolute skips degrade the outcome.
+        args = dict(
+            league="Ligue_1", season_year=2026,
+            fetched_at=NOW, now=NOW, raw_root=None,
+        )
+        good = json.dumps([
+            _match("32010", "Toulouse", "Troyes", is_result=True,
+                   kickoff_naive="2026-10-25 16:15:00",
+                   xg=("0.84", "0.39"), goals=(0, 0)),
+            _match("32006", "Lens", "Paris FC", is_result=True,
+                   kickoff_naive="2026-10-24 18:45:00",
+                   xg=("1.2", "0.8"), goals=(1, 1)),
+        ])
+        first = ingest_understat_league(wh_fra_universe, good, **args)
+        assert first.status == "fresh"
+        # second ingest: BOTH fixtures now drift (count 2 <= 10 but the
+        # league writes ZERO fixtures) — the zero-write rail fires.
+        bad = json.dumps([
+            _match("32010", "Toulouse", "Troyes", is_result=True,
+                   kickoff_naive="2026-10-24 15:15:00",
+                   xg=("0.84", "0.39"), goals=(0, 0)),
+            _match("32006", "Lens", "Paris FC", is_result=True,
+                   kickoff_naive="2026-10-23 18:45:00",
+                   xg=("1.2", "0.8"), goals=(1, 1)),
+        ])
+        second = ingest_understat_league(wh_fra_universe, bad, **args)
+        assert second.fixtures_written == 0
+        assert second.status == "fetch_failed"
+        assert "kickoff drift" in (second.error or "")
+        assert "systemic" in (second.error or "")
+
+    def test_ratio_rail_degrades_independent_of_count(
+        self, wh_fra_universe, monkeypatch
+    ):
+        # drift share > DRIFT_SKIP_MAX_RATIO degrades even when the
+        # absolute count stays under DRIFT_SKIP_MAX_COUNT: 2 drift
+        # skips out of 4 payload entries = 50% >> 5%.
+        monkeypatch.setattr(
+            understat_module, "DRIFT_SKIP_MAX_COUNT", 1_000
+        )
+        args = dict(
+            league="Ligue_1", season_year=2026,
+            fetched_at=NOW, now=NOW, raw_root=None,
+        )
+        good = json.dumps([
+            _match("32010", "Toulouse", "Troyes", is_result=True,
+                   kickoff_naive="2026-10-25 16:15:00",
+                   xg=("0.84", "0.39"), goals=(0, 0)),
+            _match("32006", "Lens", "Paris FC", is_result=True,
+                   kickoff_naive="2026-10-24 18:45:00",
+                   xg=("1.2", "0.8"), goals=(1, 1)),
+        ] * 2)
+        ingest_understat_league(wh_fra_universe, good, **args)
+        bad = json.dumps([
+            _match("32010", "Toulouse", "Troyes", is_result=True,
+                   kickoff_naive="2026-10-24 15:15:00",
+                   xg=("0.84", "0.39"), goals=(0, 0)),
+            _match("32006", "Lens", "Paris FC", is_result=True,
+                   kickoff_naive="2026-10-24 18:45:00",
+                   xg=("1.2", "0.8"), goals=(1, 1)),
+        ] * 2)
+        outcome = ingest_understat_league(wh_fra_universe, bad, **args)
+        # 2/4 = 50% > 5% ratio rail, count 2 well under the (patched)
+        # 1000 absolute rail: degradation came from the RATIO alone.
+        assert outcome.status == "fetch_failed"
+        assert "kickoff drift skipped 2/4" in (outcome.error or "")
+
+    def test_isolated_drift_stays_fresh(
+        self, wh_fra_universe, monkeypatch
+    ):
+        # below every rail (count, ratio AND with at least one fixture
+        # written) the honest per-fixture skip keeps status='fresh' —
+        # the single-fixture #493 data error is not a source failure.
+        monkeypatch.setattr(
+            understat_module, "DRIFT_SKIP_MAX_RATIO", 1.0
+        )
+        args = dict(
+            league="Ligue_1", season_year=2026,
+            fetched_at=NOW, now=NOW, raw_root=None,
+        )
+        good = json.dumps([
+            _match("32010", "Toulouse", "Troyes", is_result=True,
+                   kickoff_naive="2026-10-25 16:15:00",
+                   xg=("0.84", "0.39"), goals=(0, 0)),
+            _match("32006", "Lens", "Paris FC", is_result=True,
+                   kickoff_naive="2026-10-24 18:45:00",
+                   xg=("1.2", "0.8"), goals=(1, 1)),
+        ])
+        ingest_understat_league(wh_fra_universe, good, **args)
+        bad = json.dumps([
+            _match("32010", "Toulouse", "Troyes", is_result=True,
+                   kickoff_naive="2026-10-24 15:15:00",
+                   xg=("0.84", "0.39"), goals=(0, 0)),
+            _match("32006", "Lens", "Paris FC", is_result=True,
+                   kickoff_naive="2026-10-24 18:45:00",
+                   xg=("1.2", "0.8"), goals=(1, 1)),
+        ])
+        outcome = ingest_understat_league(wh_fra_universe, bad, **args)
+        assert outcome.fixtures_written == 1
+        assert outcome.status == "fresh"
+        assert outcome.error is None
+        assert any("kickoff drift" in n and "32010" in n for n in outcome.notes)
+
+    def test_constants_documented_basis(self):
+        # pin the rails so a silent retune needs a visible diff
+        assert DRIFT_SKIP_MAX_COUNT == 10
+        assert DRIFT_SKIP_MAX_RATIO == 0.05
+
+
+# -- PR #494 review P2: production cross-provider drift sequence -------------
+
+
+class TestProductionDriftSequence:
+    """The real #493 path: football-data (fixtures feed) writes the
+    kickoff at acquisition instant T, then understat ingests the SAME
+    fixture at the SAME instant T carrying a contradicting kickoff.
+    TestDriftSkip simulates this with two understat ingests; this test
+    drives the two actual adapters in the production order."""
+
+    def test_fd_first_understat_second_same_instant(
+        self, wh_fra_universe, tmp_path
+    ):
+        from trader.football.providers.football_data_fixtures import (
+            ingest_football_data_fixtures,
+        )
+
+        run_at = "2026-10-25T16:00:00+00:00"
+        # football-data fixtures.csv row: 25/10/2026 16:15 Paris wall
+        # (CET, DST already ended) = 15:15Z — the settled truth.
+        csv_text = (
+            "Div,Date,Time,HomeTeam,AwayTeam\n"
+            "F1,25/10/2026,16:15,Toulouse,Troyes\n"
+        )
+        fd = ingest_football_data_fixtures(
+            wh_fra_universe, csv_text,
+            season_label="2026-27", fetched_at=run_at, now=NOW,
+            raw_root=None,
+        )
+        assert fd.status == "fresh"
+        assert fd.fixtures_written == 1
+        fx = canonical_fixture_id(
+            "fra.1", "toulouse", "troyes",
+            season="2026-27", occurrence_key="league",
+        )
+        assert wh_fra_universe.get_fixture(fx)["kickoff_at"] == (
+            "2026-10-25T15:15:00+00:00"
+        )
+
+        # understat, same orchestrator run (same acquisition instant),
+        # carrying its erroneous one-day-early date for match 32010:
+        # naive 2026-10-24 15:15 standard time = 14:15Z != 15:15Z.
+        payload = json.dumps([
+            _match("32010", "Toulouse", "Troyes", is_result=True,
+                   kickoff_naive="2026-10-24 15:15:00",
+                   xg=("0.84", "0.39"), goals=(0, 0)),
+        ])
+        outcome = ingest_understat_league(
+            wh_fra_universe, payload,
+            league="Ligue_1", season_year=2026,
+            fetched_at=run_at, now=NOW, raw_root=None,
+        )
+        # per-fixture fail-closed skip + zero-write guard degradation
+        assert outcome.fixtures_written == 0
+        assert outcome.status == "fetch_failed"
+        assert "kickoff drift" in (outcome.error or "")
+        # the football-data kickoff was never rewritten
         assert wh_fra_universe.get_fixture(fx)["kickoff_at"] == (
             "2026-10-25T15:15:00+00:00"
         )

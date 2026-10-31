@@ -104,6 +104,22 @@ _SEASON_PROVIDER = "football-data"
 #: basis — same anchor as the Football-Data adapter).
 _FULL_TIME_OFFSET_HOURS = 2
 
+#: PR #494 review P1 guard rails: when per-fixture KickoffRevisionDrift
+#: skips (issue #493 fail-closed path) become SYSTEMIC — a drifting
+#: share of the payload above DRIFT_SKIP_MAX_RATIO (>5%) or an
+#: absolute count above DRIFT_SKIP_MAX_COUNT (>10) — the outcome is
+#: degraded to 'fetch_failed' with an explanatory error, so a
+#: zero-write league can never report 'fresh' downstream. Basis: a
+#: single-source data error like match 32010 hits a handful of
+#: fixtures per league (~380-round season); systemic date drift
+#: (the #493 scenario scaled league-wide) moves nearly ALL of them.
+#: The two rails bracket that gap: >10 absolute or >5% is already
+#: anomalous, and any drift-skip league with zero fixture writes is
+#: degraded regardless of size (a payload that wrote nothing while
+#: claiming 'fresh' is never acceptable).
+DRIFT_SKIP_MAX_COUNT = 10
+DRIFT_SKIP_MAX_RATIO = 0.05
+
 #: Subprocess timeout per agent-browser invocation (seconds).
 AGENT_BROWSER_TIMEOUT = 90.0
 
@@ -724,6 +740,11 @@ def ingest_understat_league(
             # closed for THIS fixture only: record the honest skip,
             # keep the rest of the payload ingesting, never rewrite
             # the recorded kickoff, never fabricate a revision.
+            # PR #494 review P3-1 (accepted cost): the `continue` sits
+            # before the alias/xG/forecast writes, so a skipped
+            # fixture also forgoes its alias_team/alias_fixture rows
+            # and observations this payload — fail-closed by design,
+            # the next agreeing payload re-establishes them.
             outcome.notes.append(
                 f"{entry['provider_fixture_id']} ({home_name} vs "
                 f"{away_name}): kickoff drift vs already-recorded "
@@ -778,6 +799,30 @@ def ingest_understat_league(
                 value_json=canonical_json(entry["forecast_value"]),
             )
             outcome.observations_recorded += 1
+    # PR #494 review P1 drift-skip guard rails (see the constants'
+    # rationale): > DRIFT_SKIP_MAX_COUNT skips, > DRIFT_SKIP_MAX_RATIO
+    # of the validated payload, or ANY drift skip in a league with
+    # zero fixture writes degrades this source to 'fetch_failed' —
+    # a "nothing ingested but status=fresh" outcome is never allowed
+    # to pass the downstream freshness checks silently.
+    validated = len(normalized)
+    drift_skips = sum(
+        1 for n in outcome.notes if "kickoff drift" in n
+    )
+    if drift_skips and (
+        drift_skips > DRIFT_SKIP_MAX_COUNT
+        or (validated and drift_skips / validated > DRIFT_SKIP_MAX_RATIO)
+        or outcome.fixtures_written == 0
+    ):
+        outcome.status = "fetch_failed"
+        outcome.error = (
+            f"KickoffRevisionDriftError: kickoff drift skipped "
+            f"{drift_skips}/{validated} fixtures "
+            f"(> {DRIFT_SKIP_MAX_COUNT} absolute, > {DRIFT_SKIP_MAX_RATIO:.0%} "
+            f"ratio, or league zero-write) — systemic source drift "
+            "suspected, outcome degraded from 'fresh' (PR #494 review P1)"
+        )
+        outcome.notes.append(outcome.error)
     for name, suggested in sorted(pending_names.items()):
         warehouse.record_pending_team(
             PROVIDER,
