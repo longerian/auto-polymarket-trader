@@ -78,6 +78,7 @@ from trader.football.providers.base import (
     persist_raw_artifact,
     raw_payload_hash,
 )
+from trader.football.warehouse import KickoffRevisionDriftError
 from trader.football.timeutil import canonical_utc
 
 PROVIDER = "understat"
@@ -102,6 +103,22 @@ _SEASON_PROVIDER = "football-data"
 #: Estimated full-time offset after kickoff (xG/goals observed_at
 #: basis — same anchor as the Football-Data adapter).
 _FULL_TIME_OFFSET_HOURS = 2
+
+#: PR #494 review P1 guard rails: when per-fixture KickoffRevisionDrift
+#: skips (issue #493 fail-closed path) become SYSTEMIC — a drifting
+#: share of the payload above DRIFT_SKIP_MAX_RATIO (>5%) or an
+#: absolute count above DRIFT_SKIP_MAX_COUNT (>10) — the outcome is
+#: degraded to 'fetch_failed' with an explanatory error, so a
+#: zero-write league can never report 'fresh' downstream. Basis: a
+#: single-source data error like match 32010 hits a handful of
+#: fixtures per league (~380-round season); systemic date drift
+#: (the #493 scenario scaled league-wide) moves nearly ALL of them.
+#: The two rails bracket that gap: >10 absolute or >5% is already
+#: anomalous, and any drift-skip league with zero fixture writes is
+#: degraded regardless of size (a payload that wrote nothing while
+#: claiming 'fresh' is never acceptable).
+DRIFT_SKIP_MAX_COUNT = 10
+DRIFT_SKIP_MAX_RATIO = 0.05
 
 #: Subprocess timeout per agent-browser invocation (seconds).
 AGENT_BROWSER_TIMEOUT = 90.0
@@ -351,6 +368,19 @@ def _parse_eval_output(output: str) -> str:
 
 
 
+#: Explicit ``open`` timeout (ms) for agent-browser (issue #493).
+#: The CLI default wait policy intermittently times out under
+#: daemon contention/slow loads (exit 1: "Operation timed out");
+#: 20000ms is the manually-verified stable setting.
+OPEN_TIMEOUT_MS = 20000
+
+#: Bounded retries for a failed ``open`` invocation (issue #493):
+#: 2 retries (3 attempts total), fixed interval. Retry exhaustion
+#: still fails closed with :class:`ProviderFetchError` — never a
+#: fabricated/degraded payload.
+OPEN_RETRY_MAX = 2
+OPEN_RETRY_INTERVAL_S = 2.0
+
 #: Bounded wait for the page JS to define ``datesData`` (issue #213).
 #: ``open`` returns at load, but Understat renders the page variable
 #: via inline script afterwards — an immediate ``eval`` races it and
@@ -381,7 +411,21 @@ def fetch_understat_dates_data(
     do_run = runner or default_browser_runner
     url = understat_league_url(league, season_year)
     try:
-        do_run(["open", url])
+        # Issue #493: explicit --timeout (the CLI default wait
+        # intermittently times out under daemon contention) plus a
+        # bounded retry — exhaustion still fails closed below.
+        open_error: Exception | None = None
+        for _attempt in range(OPEN_RETRY_MAX + 1):
+            try:
+                do_run(["open", url, "--timeout", str(OPEN_TIMEOUT_MS)])
+                open_error = None
+                break
+            except ProviderFetchError as exc:
+                open_error = exc
+                if _attempt < OPEN_RETRY_MAX:
+                    time.sleep(OPEN_RETRY_INTERVAL_S)
+        if open_error is not None:
+            raise open_error
         deadline = time.monotonic() + DATES_DATA_WAIT_TIMEOUT_S
         while True:
             output = do_run(["eval", "JSON.stringify(window.datesData)"])
@@ -674,20 +718,39 @@ def ingest_understat_league(
             )
             continue
         fixture_id = entry["fixture_id"]
-        warehouse.upsert_fixture(
-            fixture_id,
-            competition_id,
-            entry["kickoff"],
-            entry["home_id"],
-            entry["away_id"],
-            provider=PROVIDER,
-            provider_fixture_id=entry["provider_fixture_id"],
-            provider_observed_at=fetch_utc,
-            now=now,
-            season=season_label,
-            occurrence_key="league",
-            kickoff_precision="exact",
-        )
+        try:
+            warehouse.upsert_fixture(
+                fixture_id,
+                competition_id,
+                entry["kickoff"],
+                entry["home_id"],
+                entry["away_id"],
+                provider=PROVIDER,
+                provider_fixture_id=entry["provider_fixture_id"],
+                provider_observed_at=fetch_utc,
+                now=now,
+                season=season_label,
+                occurrence_key="league",
+                kickoff_precision="exact",
+            )
+        except KickoffRevisionDriftError as exc:
+            # Issue #493: Understat itself is the contradicting source
+            # (e.g. match 32010 Toulouse vs Troyes — understat date is
+            # one day early vs the football-data settled row). Fail
+            # closed for THIS fixture only: record the honest skip,
+            # keep the rest of the payload ingesting, never rewrite
+            # the recorded kickoff, never fabricate a revision.
+            # PR #494 review P3-1 (accepted cost): the `continue` sits
+            # before the alias/xG/forecast writes, so a skipped
+            # fixture also forgoes its alias_team/alias_fixture rows
+            # and observations this payload — fail-closed by design,
+            # the next agreeing payload re-establishes them.
+            outcome.notes.append(
+                f"{entry['provider_fixture_id']} ({home_name} vs "
+                f"{away_name}): kickoff drift vs already-recorded "
+                f"acquisition — fixture skipped (fail-closed): {exc}"
+            )
+            continue
         warehouse.alias_team(PROVIDER, home_name, entry["home_id"])
         warehouse.alias_team(PROVIDER, away_name, entry["away_id"])
         warehouse.alias_fixture(
@@ -736,6 +799,30 @@ def ingest_understat_league(
                 value_json=canonical_json(entry["forecast_value"]),
             )
             outcome.observations_recorded += 1
+    # PR #494 review P1 drift-skip guard rails (see the constants'
+    # rationale): > DRIFT_SKIP_MAX_COUNT skips, > DRIFT_SKIP_MAX_RATIO
+    # of the validated payload, or ANY drift skip in a league with
+    # zero fixture writes degrades this source to 'fetch_failed' —
+    # a "nothing ingested but status=fresh" outcome is never allowed
+    # to pass the downstream freshness checks silently.
+    validated = len(normalized)
+    drift_skips = sum(
+        1 for n in outcome.notes if "kickoff drift" in n
+    )
+    if drift_skips and (
+        drift_skips > DRIFT_SKIP_MAX_COUNT
+        or (validated and drift_skips / validated > DRIFT_SKIP_MAX_RATIO)
+        or outcome.fixtures_written == 0
+    ):
+        outcome.status = "fetch_failed"
+        outcome.error = (
+            f"KickoffRevisionDriftError: kickoff drift skipped "
+            f"{drift_skips}/{validated} fixtures "
+            f"(> {DRIFT_SKIP_MAX_COUNT} absolute, > {DRIFT_SKIP_MAX_RATIO:.0%} "
+            f"ratio, or league zero-write) — systemic source drift "
+            "suspected, outcome degraded from 'fresh' (PR #494 review P1)"
+        )
+        outcome.notes.append(outcome.error)
     for name, suggested in sorted(pending_names.items()):
         warehouse.record_pending_team(
             PROVIDER,

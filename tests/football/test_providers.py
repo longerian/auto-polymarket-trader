@@ -2219,8 +2219,6 @@ class TestKickoffDriftIsolation:
         assert rows == [("2026-08-21T19:00:00+00:00", "football-data")]
 
     def test_direct_ingest_drift_still_fails_closed(self, wh_fd_universe, tmp_path):
-        from trader.football.warehouse import KickoffRevisionDriftError
-
         args = dict(league="EPL", season_year=SEASON_YEAR, fetched_at=UNDERSTAT_NOW,
                     now=UNDERSTAT_NOW, raw_root=tmp_path / "raw")
         ingest_understat_league(wh_fd_universe, DATES_DATA_JSON, **args)
@@ -2229,8 +2227,13 @@ class TestKickoffDriftIsolation:
                     kickoff_utc="2025-08-15 20:00:00",
                     xg=("2.14", "0.87"), goals=(2, 1))]
         )
-        # the append-only defense itself is NOT relaxed: a
-        # contradictory kickoff at the same acquisition instant
-        # still raises from the direct ingest path.
-        with pytest.raises(KickoffRevisionDriftError):
-            ingest_understat_league(wh_fd_universe, shifted, **args)
+        # PR #494 (issue #493): the append-only defense is NOT relaxed,
+        # but a contradictory kickoff at the same acquisition instant
+        # is now caught per fixture inside the ingest — the drifting
+        # fixture is skipped fail-closed and, because the league wrote
+        # zero fixtures, the PR #494 review P1 guard rails degrade the
+        # outcome (it must never surface as a silent 'fresh').
+        outcome = ingest_understat_league(wh_fd_universe, shifted, **args)
+        assert outcome.fixtures_written == 0
+        assert outcome.status == "fetch_failed"
+        assert "KickoffRevisionDriftError" in (outcome.error or "")
