@@ -1,0 +1,16 @@
+{
+  "market_id": "5797216",
+  "attribution_class": "execution_of_known_risk",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Espanyol won 1-0 away at Villarreal, exactly the narrow counter-attacking upset path the research artifact's contrary_case identified (1-0 Espanyol win exploiting Villarreal's missing midfield anchor Pape Gueye and weak home form).",
+      "post_match_source_url": "gamma://settlement/5797216",
+      "post_match_source_name": "Gamma settlement feed (task-provided settlement facts)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-30T22:08:30Z",
+      "reliability_note": "Settlement payload is the designated only source of truth. External post-match source ladder (Spanish local media, club sources, The Athletic/BBC/ESPN) was attempted but ALL web searches returned zero results and all direct web_fetch calls were blocked by the sandbox network policy (private-IP resolution block); no external post-match report could be verified, so no external claims are asserted.",
+      "observed_match_fact": "Final score 0-1, winning_outcome=away, resolved 2026-10-30T22:08:30Z per gamma."
+    }
+  ],
+  "missing_signal_candidates": []
+}
