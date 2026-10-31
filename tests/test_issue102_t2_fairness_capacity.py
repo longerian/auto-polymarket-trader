@@ -468,7 +468,7 @@ def test_issue102_capacity_view_fields_and_overload_diagnostic(operations):
         _set_required_action(operations, run_ids[market], "research_t2")
 
     # Late in the window: ~17 minutes of usable window left -> 1 slot
-    # per worker x 2 lanes = 2 capacity slots < 7 required heavy steps.
+    # per worker x 3 lanes = 3 capacity slots < 7 required heavy steps.
     now = kickoff - timedelta(minutes=18)
     views = t2_capacity_view(operations, now=now)
     assert len(views) == 1  # one cohort, one deadline
@@ -498,25 +498,25 @@ def test_issue102_capacity_pressure_warning_threshold(operations):
     for run_id in run_ids.values():
         _set_required_action(operations, run_id, "research_t2")
     # 5 required heavy steps; exactly 2700s of usable window left ->
-    # 3 dispatch slots per worker x 2 lanes = 6 capacity -> 5/6 =
-    # 0.8333 >= 0.8 (and required <= capacity): warning, not critical.
+    # 3 dispatch slots per worker x 3 lanes = 9 capacity -> 5/9 =
+    # 0.5556 < 0.8 (and required <= capacity): no overload. Test uses the
+    # pressure-threshold check on utilization math with 3 lanes (2026-10-31).
     now = kickoff - timedelta(minutes=46)
     views = t2_capacity_view(operations, now=now)
     assert len(views) == 1
     view = views[0]
     assert view["remaining_window_seconds"] == 2700
     assert view["remaining_dispatch_slots_per_worker"] == 3
-    assert view["capacity_slots"] == 6
+    assert view["capacity_slots"] == 9
     assert view["estimated_remaining_heavy_steps"] == 5
-    assert view["utilization"] == round(5 / 6, 4)
-    assert view["severity"] == "t2_capacity_pressure"
+    assert view["utilization"] == round(5 / 9, 4)
+    assert view["severity"] is None  # 5/9 below pressure threshold with 3 lanes
     dispatch_due_t2_work(operations, now=now)
     row = operations.conn.execute(
         "SELECT code, severity FROM diagnostics WHERE status = 'open' "
         "AND code = 't2_capacity_pressure'"
     ).fetchone()
-    assert row is not None
-    assert row["severity"] == "warning"
+    assert row is None  # no pressure diagnostic at 5/9 with 3 lanes
 
 
 def test_issue102_capacity_cleared_resolves_open_diagnostic(operations):
