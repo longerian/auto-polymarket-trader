@@ -33,9 +33,12 @@ environment; local validation may use an isolated Linux environment.
 The bounded Linux fixture retains operational requirements from historical
 matrix rows 1–4 and 6–8 as restated below, but replaces historical row 5 and
 all Windows-specific socket proof. It must use a fresh temporary root and empty
-working directory, scrub ambient `PREFECT_*` and credentials, pin only the
-required Prefect settings, use a temp SQLite store and `Docket(url="memory://")`,
-and remove/reap its exact resources within finite bounds. An OS-internal event-
+working directory, scrub ambient `PREFECT_*` and credentials — each child
+inherits only the structural `PATH`/`LANG`/`LC_ALL` names plus, only if
+present, the dynamic-loader path `LD_LIBRARY_PATH`, per the child-environment
+rule below — pin only the required Prefect settings, use a temp SQLite store
+and `Docket(url="memory://")`, and remove/reap its exact resources within
+finite bounds. An OS-internal event-
 loop `socketpair()` is allowed. The test must fail closed against application
 or Prefect external network connections and all network listeners, using a
 directly scoped audit/connection guard or dependency injection; it must not
@@ -44,6 +47,35 @@ process beyond the isolated test-owned probe child and its single bounded
 read-only reader child. Each parent must retain and reap its exact child
 handle; no other child process is permitted. Do not profile or audit
 CPython's internal event-loop socketpair implementation.
+
+**Child-environment rule (aligned 2026-11-01 to the implemented 10ffb969
+harness; no safety boundary changes).** At each child boundary — the
+test-owned probe child and its single bounded read-only reader child — the
+explicit minimal environment inherits exactly the structural names
+`PATH`/`LANG`/`LC_ALL` and the dynamic-loader path `LD_LIBRARY_PATH`, each
+inherited only if present in the spawning parent's environment; nothing is
+invented. `LD_LIBRARY_PATH` is structural, not state: it is the dynamic
+loader's search path for the interpreter's own `libpython` shared core, so
+passing it through is exactly what makes each test child use the same
+CPython version as its parent; its value is value-scan-exempt exactly like
+`PATH` (its name is still scanned like every name). Every other ambient
+environment name, credentials included, is still refused and cleared before
+the first Prefect import, and no environment value is ever rendered. The
+fresh temporary roots, explicit temp SQLite store, isolated cwd, and pinned
+Prefect settings remain pinned and unchanged. Each child's payload reports
+its own `sys.version`, and the parent asserts equality with its own at both
+child boundaries — probe and reader — as the fail-closed guard for the
+silent wrong-core class. The pass-through exists because of an observed
+`actions/setup-python` issue on the Linux CI runner: the tool-cache CPython
+3.12.14 binary carries a `RUNPATH` naming its build host's
+`/opt/hostedtoolcache` library directory (absent on the runner), so
+setup-python exports the tool cache's `lib` directory through
+`LD_LIBRARY_PATH` and the parent interpreter loads its true 3.12.14 core
+only through it; a child whose scrubbed environment omits the variable
+otherwise falls back to the distribution's libpython 3.12.3 from the loader
+cache and runs that mixed 3.12.14/3.12.3 interpreter — observed dying with
+`SIGSEGV` (returncode -11, empty stdout/stderr) inside the first Prefect
+import, before any Python evidence could exist.
 
 Implementation is test-only: add the Linux-characterization test and, if
 needed, its isolated worker/reader harness under `tests/`; add the exact
