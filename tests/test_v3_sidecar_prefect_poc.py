@@ -202,6 +202,7 @@ progress is claimed or implied.
 
 import ast
 import builtins
+import errno
 import hashlib
 import importlib.metadata
 import importlib.util
@@ -6254,3 +6255,3785 @@ def test_scheduled_run_materialization_survives_process_exit_and_reads_back(
     assert "GREEN" not in json.dumps(writer_payload) + json.dumps(
         reader_payload
     )
+
+
+# ---------------------------------------------------------------------------
+# V3-05F stage 2 — bounded Prefect scheduled sidecar execution, the
+# complete success scenario. ADR: docs/architecture/
+# 2026-11-01-v3-05f-prefect-scheduled-sidecar-execution-poc-adr.md
+# (fixture-only operational characterization: no production behavior
+# change, no production caller, no change to
+# trader/runtime/sidecar_prefect_poc.py).
+#
+# Frozen scenario literals only — nothing below is derived from a call,
+# name lookup, attribute, or the wall clock.
+_V3_05F_FLOW_NAME = "daily-review-sidecar"
+_V3_05F_TASK_NAME = "daily-review-sidecar"
+_V3_05F_DEPLOYMENT_NAME = "bounded-scheduled-execution-poc-05f"
+_V3_05F_PORT_SUCCESS_RESULT = "v3-05f-fixed-synthetic-port-result"
+_V3_05F_TERMINAL_STATE_TYPE = "COMPLETED"
+_V3_05F_MAX_SCHEDULER_EXECUTIONS = 1
+_V3_05F_MAX_RUNNER_POLL_CYCLES = 1
+_V3_05F_MAX_FLOW_RUN_PROCESSES = 1
+_V3_05F_MAX_PORT_CALLS = 1
+
+#: The one test-only importable entrypoint the 05F flow-run process
+#: loads (it imports only Prefect, never the trader package).
+_V3_05F_FIXTURE_RELATIVE_PATH = (
+    "tests/fixtures/v3_05f_daily_review_sidecar_fixture.py"
+)
+_V3_05F_FLOW_ENTRYPOINT_ATTR = "daily_review_sidecar_flow_success"
+_V3_05F_FLOW_FAILURE_ENTRYPOINT_ATTR = (
+    "daily_review_sidecar_flow_failure"
+)
+_V3_05F_DEPLOYMENT_SCHEDULE_SLUG = "v3-05f-sidecar-poc"
+_V3_05F_CRON = "* * * * *"
+_V3_05F_TIMEZONE = "UTC"
+_V3_05F_DAY_OR = True
+#: The pinned 3.8.8 ``Runner`` constructor expresses concurrency one
+#: as the ``limit`` kwarg — its exact signature at that tag is
+#: ``(name=None, query_seconds=None, prefetch_seconds=10,
+#: heartbeat_seconds=None, limit=..., pause_on_shutdown=True,
+#: webserver=False)`` — and the executor child inlines these literals
+#: verbatim.
+_V3_05F_RUNNER_NAME = "v3-05f-bounded-runner"
+_V3_05F_WORK_QUEUE_NAME = "v3-05f-bounded-runner-queue"
+_V3_05F_RUNNER_CONCURRENCY_LIMIT = 1
+_V3_05F_RUNNER_PREFETCH_SECONDS = 300
+_V3_05F_RUNNER_START_TIMEOUT_SECONDS = 240
+#: The finite monotonic bound for starting the single test-owned
+#: ephemeral API server (ADR review appendix item 12): the executor
+#: binds a probe socket to ``127.0.0.1:0``, reads the OS-assigned
+#: port, closes the probe, and starts one ``SubprocessASGIServer`` on
+#: exactly that port before the runner boundary — the same patient
+#: 90 s budget the module's health-poll patch already gives the
+#: pinned ephemeral boot, so a slow self-hosted runner cannot flake
+#: the start. The executor child inlines this literal verbatim.
+_V3_05F_API_SERVER_START_TIMEOUT_SECONDS = 90.0
+_V3_05F_OBSERVATION_DEADLINE_SECONDS = 60
+_V3_05F_RUN_AT_MOST_CANCEL_SECONDS = 10
+_V3_05F_SUCCESSOR_WINDOW_SECONDS = 2
+_V3_05F_SCHEDULED_TIME_WINDOW_SECONDS = 120
+_V3_05F_EXECUTOR_DEADLINE_SECONDS = 480
+_V3_05F_READER_DEADLINE_SECONDS = 30
+_V3_05F_OWNED_GROUP_DRAIN_SECONDS = 10.0
+#: The finite monotonic bound for reaping the DIRECT child through its
+#: retained handle on the timeout path — a plain bounded ``wait``,
+#: never a ``communicate`` wait, so a surviving pipe holder can never
+#: make an unreaped child read as reaped.
+_V3_05F_TIMEOUT_REAP_SECONDS = 10
+#: The finite monotonic bound for the bounded output drain after the
+#: timeout kill. The drain exists ONLY for the fixed secret-marker
+#: check below; the output itself is never surfaced, and a drain that
+#: times out or fails proves the stdout/stderr pipe EOF unproven —
+#: a surviving holder may be an unrecorded non-Python descendant —
+#: so it fails the cleanup proof closed (root preserved, one fixed
+#: diagnostic, no discovery or signal of the unknown holder).
+_V3_05F_TIMEOUT_DRAIN_SECONDS = 10
+_V3_05F_DB_FILE_NAME = "prefect.db"
+_V3_05F_TERMINAL_FAILURE_STATE_TYPE = "FAILED"
+
+#: The R2 inherited-enforcement surface: one test-owned guard
+#: directory inside each scenario's temporary state root. The guard
+#: module below is written there as ``sitecustomize.py`` and the
+#: executor child is launched with PYTHONPATH pinned to exactly that
+#: directory, so every Python process of the owned tree — the
+#: executor, the ephemeral uvicorn API server, and the single
+#: flow-run engine process — imports it at interpreter startup. An
+#: executor-interpreter monkeypatch or audit hook cannot reach those
+#: separate interpreters; this inherited guard can and does.
+_V3_05F_GUARD_DIR_NAME = "descendant-guard"
+_V3_05F_GUARD_MODULE_FILE_NAME = "sitecustomize.py"
+_V3_05F_GUARD_EVIDENCE_FILE_NAME = "guard-events.jsonl"
+
+#: The fixed exit code every guarded process uses to fail closed when
+#: a guard event cannot be recorded (see the guard module source
+#: above): the scenario rejects it explicitly below so an
+#: unrecordable ``start`` or denial event can never be mistaken for a
+#: normal executor exit — and in a flow-run engine process the exit
+#: produces a CRASHED run, never the controlled-failure row's
+#: expected terminal FAILED.
+_V3_05F_GUARD_EVIDENCE_EXIT_CODE = 86
+
+#: The inherited guard module, written verbatim under the scenario's
+#: temporary guard directory (test-owned temp state only). It reads
+#: no environment variable, no repository file, and no credential:
+#: its only inputs are its own ``__file__`` (locating the sibling
+#: evidence file), ``/proc/self`` (pid, ppid, an argv prefix truncated
+#: to 160 bytes so a caller argument — including this scenario's
+#: secret marker, which travels in the executor's argv — can never
+#: reach the evidence, and the process's Linux ``/proc`` start-time
+#: ticks, recorded in every ``start`` record as the reuse-proof
+#: identity the parent's cleanup paths verify against ``/proc`` and
+#: through a pidfd before any signal), and the four socket methods it
+#: wraps. Non-loopback connect/connect_ex/bind/listen are denied
+#: BEFORE the OS call; listeners are denied at call time too — only
+#: the API-server role (the one ``python -m uvicorn ...`` subprocess)
+#: may listen, non-API-role callers may bind only an OS-assigned
+#: port-0 probe, and the single tree-wide listen grant (one
+#: ``listen`` record, flock-serialized check-and-append written
+#: BEFORE the OS listen call) refuses a second listener in any
+#: process of the tree. The ONE documented non-API listener shape
+#: (ADR review appendix item 11) is the pinned Prefect Runner
+#: control channel: ``Runner.__aenter__`` unconditionally enters its
+#: ``ControlChannel``, whose own ``__aenter__`` calls
+#: ``asyncio.start_server(host="127.0.0.1", port=0)`` inside the
+#: executor — a second loopback TCP listener outside the frozen
+#: one-API-listener boundary. The guard refuses that attempt BEFORE
+#: the OS call too, never consults the grant, and creates no
+#: listener; but it records one fixed ``expected_listener_refusal``
+#: event (pid and loopback host ONLY — no port, argv, or message) and
+#: raises ``OSError``, not the guard's generic ``RuntimeError``,
+#: because the pinned ``ControlChannel.__aenter__`` catches
+#: ``OSError``, leaves its server/port unset, and returns in its
+#: documented kill-only-cancellation fallback while the Runner's
+#: flow-run submit path catches the resulting ``register()``
+#: ``RuntimeError`` and skips control registration — a fallback this
+#: no-cancellation/no-recovery/no-retry POC takes deliberately
+#: instead of permitting a second listener. The refusal is pinned to
+#: the exact shape: a non-API ``listen`` is treated as that one
+#: expected refusal only when the socket is still the very socket its
+#: own non-API port-0 ``bind`` created (tracked by retaining the
+#: socket object itself plus the exact bound name and requiring
+#: object identity plus the tuple match at listen time — a recycled
+#: id cannot borrow the refusal even onto a socket the OS later
+#: reassigns the same ephemeral port, because the retained object is
+#: a different socket; those retained references live only until
+#: this short-lived guard's process exits), and every other non-API
+#: listener shape stays a plain
+#: ``network_violation``. Evidence recording is itself fail closed: a
+#: record that cannot be written — including a lost ``start`` or a
+#: lost ``network_violation`` — fails the whole guarded process
+#: immediately with the fixed exit code 86 and prints nothing, so an
+#: unrecordable denial can never masquerade as the controlled-failure
+#: row's expected terminal FAILED. If the wrappers cannot be
+#: installed, the four methods are replaced by always-denying stubs
+#: (fail closed) and a ``guard_error`` record is written.
+_V3_05F_DESCENDANT_GUARD_SOURCE = '''
+# V3-05F inherited descendant network guard (test-owned).
+import json
+import os
+import socket
+import sys
+
+if sys.platform == "linux":
+
+    _GUARD_EVIDENCE_PATH = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "guard-events.jsonl",
+    )
+
+    # Fail-closed evidence: a guarded process that cannot record a
+    # guard event exits immediately with this fixed code and prints
+    # nothing (no host, message, traceback, or log). The parent
+    # rejects the code explicitly, and the abnormal exit of ANY
+    # guarded descendant cascades into a failed scenario — a
+    # flow-run engine process dying here is CRASHED, never the
+    # controlled-failure row's expected terminal FAILED.
+    _GUARD_EVIDENCE_FAILURE_EXIT_CODE = 86
+
+    _guard_evidence_failed = False
+
+    def _guard_write_line(line):
+        # One complete JSONL line appended under an exclusive flock;
+        # json.dumps is ensure_ascii so the encode cannot fail, and a
+        # short write is completed (a failed or partial append is an
+        # evidence failure and fails closed through the callers).
+        descriptor = os.open(
+            _GUARD_EVIDENCE_PATH,
+            os.O_WRONLY | os.O_CREAT | os.O_APPEND,
+            0o600,
+        )
+        try:
+            import fcntl
+
+            fcntl.flock(descriptor, fcntl.LOCK_EX)
+            data = memoryview(line.encode("ascii"))
+            while data:
+                written = os.write(descriptor, data)
+                if not written:
+                    raise OSError("incomplete evidence write")
+                data = data[written:]
+        finally:
+            os.close(descriptor)
+
+    def _guard_fail_closed():
+        # Evidence that cannot be recorded must never let the guarded
+        # process continue: set the flag (every later record attempt
+        # in this process exits too), make one best-effort
+        # ``guard_error`` record, and exit NOW with the fixed code.
+        # os._exit never unwinds and never prints — the guaranteed
+        # process-level failure in the executor, the API server, and
+        # the flow-run engine alike, since the guard is inherited by
+        # every Python process of the tree.
+        global _guard_evidence_failed
+        _guard_evidence_failed = True
+        try:
+            _guard_write_line(
+                json.dumps(
+                    {
+                        "event": "guard_error",
+                        "error": "evidence_write_failed",
+                        "pid": os.getpid(),
+                        "ppid": os.getppid(),
+                    }
+                )
+                + "\\n"
+            )
+        except BaseException:
+            pass  # best effort only; the exit below is the guarantee
+        os._exit(_GUARD_EVIDENCE_FAILURE_EXIT_CODE)
+
+    def _guard_record(event, **fields):
+        # Fail closed: after any evidence failure this process may
+        # neither record nor continue. A lost ``start`` record or a
+        # lost ``network_violation`` record could otherwise turn a
+        # real denial into an unobserved pass — or, in the
+        # controlled-failure row, into its expected terminal FAILED —
+        # which must never be possible.
+        if _guard_evidence_failed:
+            os._exit(_GUARD_EVIDENCE_FAILURE_EXIT_CODE)
+        record = {
+            "event": event,
+            "pid": os.getpid(),
+            "ppid": os.getppid(),
+        }
+        record.update(fields)
+        try:
+            _guard_write_line(json.dumps(record, default=str) + "\\n")
+        except BaseException:
+            _guard_fail_closed()
+
+    def _guard_is_loopback(host):
+        return host is not None and (
+            host == "127.0.0.1"
+            or host == "::1"
+            or host == "localhost"
+            or host == "::ffff:127.0.0.1"
+            or host.startswith("127.")
+        )
+
+    def _guard_host_of(address):
+        if isinstance(address, tuple):
+            return str(address[0]) if address else None
+        return str(address)
+
+    def _guard_argv():
+        try:
+            with open("/proc/self/cmdline", "rb") as handle:
+                parts = handle.read().split(b"\\0")
+        except OSError:
+            return "<unreadable>"
+        return " ".join(
+            part.decode("utf-8", "replace")
+            for part in parts
+            if part
+        )[:160]
+
+    def _guard_start_time_ticks():
+        # The Linux /proc start-time ticks of THIS exact process
+        # (field 22 of /proc/self/stat, read once at interpreter
+        # startup, while this pid provably belongs to this process).
+        # With the pid these ticks are the reuse-proof identity the
+        # parent's cleanup paths compare against /proc/<pid>/stat and
+        # through a pidfd before any signal: an unrelated process
+        # that reuses this pid cannot reproduce them, while it could
+        # trivially reproduce an argv prefix. An integer, or None
+        # when /proc is unreadable (the parent then treats the
+        # identity as unverifiable and never signals it — fail
+        # closed).
+        try:
+            with open("/proc/self/stat", "rb") as handle:
+                fields = (
+                    handle.read()
+                    .decode("utf-8", "replace")
+                    .rpartition(")")[2]
+                    .split()
+                )
+            return int(fields[19])
+        except (OSError, ValueError, IndexError):
+            return None
+
+    def _guard_bound_name(sock):
+        try:
+            name = sock.getsockname()
+        except OSError:
+            return None, None
+        if isinstance(name, tuple) and len(name) == 2:
+            return str(name[0]), name[1]
+        return str(name), None
+
+    def _guard_is_api_server_role():
+        # The one intended listener of this scenario is the test-owned
+        # ephemeral Prefect API: the ``python -m uvicorn ...``
+        # subprocess the executor's SubprocessASGIServer starts. Role
+        # evidence is the same 160-byte argv prefix every start record
+        # carries; the executor's ``-c`` program and the
+        # ``prefect.engine`` flow-run process never match it. Exact
+        # intended identity — the reported API pid and port — remains
+        # the post-run evidence assertions; the call-time policy is
+        # role plus the single grant below.
+        return "uvicorn" in (_guard_argv() or "")
+
+    def _guard_deny(kind, host, reason):
+        # The violation record is written FIRST — failing closed if
+        # it cannot be, so a denial can never be silently lost — and
+        # only then is the fixed, non-sensitive denial raised, always
+        # before the OS socket call.
+        _guard_record(
+            "network_violation",
+            kind=kind,
+            host=str(host),
+            reason=reason,
+        )
+        raise RuntimeError(
+            "V3-05F descendant guard denied a disallowed " + kind
+        )
+
+    def _guard_grant_single_listener(host, port):
+        # The durable single-listener grant, checked and appended as
+        # one transaction under the evidence file's exclusive flock:
+        # if any ``listen`` record already exists anywhere in the
+        # tree this returns False (a second listener, refused before
+        # the OS call in the caller), otherwise the granted listen
+        # record is appended BEFORE the OS listen call, so the grant
+        # survives even a process dying mid-listen. That one granted
+        # record is exactly the listen evidence the parent's exact
+        # pid/port assertions read after the run.
+        import fcntl
+
+        descriptor = os.open(
+            _GUARD_EVIDENCE_PATH,
+            os.O_RDWR | os.O_CREAT | os.O_APPEND,
+            0o600,
+        )
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_EX)
+            limit = 1 << 20
+            existing = os.pread(descriptor, limit + 1, 0)
+            if len(existing) > limit:
+                return False  # history too large to verify: fail shut
+            for raw in existing.decode("utf-8", "replace").splitlines():
+                line = raw.strip()
+                if not line:
+                    continue
+                try:
+                    record = json.loads(line)
+                except ValueError:
+                    continue
+                if record.get("event") == "listen":
+                    return False
+            record = {
+                "event": "listen",
+                "pid": os.getpid(),
+                "ppid": os.getppid(),
+                "host": str(host),
+                "port": port,
+            }
+            data = memoryview(
+                (json.dumps(record, default=str) + "\\n").encode(
+                    "ascii"
+                )
+            )
+            while data:
+                written = os.write(descriptor, data)
+                if not written:
+                    raise OSError("incomplete evidence write")
+                data = data[written:]
+            return True
+        finally:
+            os.close(descriptor)
+
+    # The pinned Prefect 3.8.8 Runner control channel (ADR review
+    # appendix item 11): Runner.__aenter__ unconditionally enters its
+    # ControlChannel, whose __aenter__ calls asyncio.start_server(
+    # host="127.0.0.1", port=0) INSIDE the executor process. The one
+    # expected non-API listener shape is therefore a listen on the
+    # exact socket that socket's own non-API port-0 bind created, so
+    # each probe socket is remembered here as the socket OBJECT
+    # itself plus the EXACT bound name read after the bind, and the
+    # listen-time policy below requires object identity against that
+    # retained reference plus the tuple match — an id recycled onto
+    # another socket object can never borrow the expected refusal,
+    # even when the OS later reassigns that socket the same ephemeral
+    # port, because the retained object is a different socket.
+    # Retaining the objects keeps each probe socket alive until this
+    # guarded process exits, acceptable for this short-lived guard.
+    # Only that one shape ever receives the fixed
+    # expected_listener_refusal + OSError path below; every other
+    # non-API listener stays a plain network_violation.
+    _guard_port0_probe_sockets = {}
+
+    try:
+        _real_connect = socket.socket.connect
+        _real_connect_ex = socket.socket.connect_ex
+        _real_bind = socket.socket.bind
+        _real_listen = socket.socket.listen
+
+        def _guard_connect(sock, address):
+            host = _guard_host_of(address)
+            if not _guard_is_loopback(host):
+                _guard_deny("connect", host, "non_loopback")
+            return _real_connect(sock, address)
+
+        def _guard_connect_ex(sock, address):
+            host = _guard_host_of(address)
+            if not _guard_is_loopback(host):
+                _guard_deny("connect_ex", host, "non_loopback")
+            return _real_connect_ex(sock, address)
+
+        def _guard_bind(sock, address):
+            host = _guard_host_of(address)
+            if not _guard_is_loopback(host):
+                _guard_deny("bind", host, "non_loopback")
+            requested_port = (
+                address[1]
+                if isinstance(address, tuple) and len(address) >= 2
+                else None
+            )
+            if (
+                requested_port not in (None, 0)
+                and not _guard_is_api_server_role()
+            ):
+                # Only the one test-owned API server may bind a fixed
+                # port in this tree; every other caller may take only
+                # an OS-assigned port-0 probe. This denial is
+                # deliberately kept for the executor's own pinned
+                # ``find_available_port`` probes (random fixed loopback
+                # ports in 8000–8999 bound inside the caller): that
+                # method is what an unset-``PREFECT_API_URL``
+                # ``get_client()`` reaches for, and permitting it would
+                # let a second API process be constructed from the
+                # executor instead of connecting to the one test-owned
+                # server (ADR review appendix item 12) — so the
+                # executor's only port-0 binds are the test-owned
+                # OS-assigned-port probe and the pinned Runner control
+                # channel's attempt, and no probe may ever become a
+                # listener except through the one refused
+                # control-channel shape below.
+                _guard_deny(
+                    "bind", host, "fixed_port_non_api_role"
+                )
+            result = _real_bind(sock, address)
+            bound_host, bound_port = _guard_bound_name(sock)
+            if (
+                requested_port in (None, 0)
+                and not _guard_is_api_server_role()
+            ):
+                # A non-API port-0 probe: the test-owned
+                # OS-assigned-port probe the executor performs before
+                # starting the one API server (ADR review appendix
+                # item 12), and the pinned Runner control channel's
+                # documented bind-port-0 loopback listener attempt
+                # (ADR review appendix item 11). Remember the socket
+                # object itself plus the exact bound name for the
+                # listen-time identity policy — the probe may bind,
+                # but no probe may ever become an actual listener;
+                # only the one control-channel shape (the very same
+                # retained socket object with the same bound name) is
+                # answered with the fixed expected refusal below.
+                _guard_port0_probe_sockets[id(sock)] = (
+                    sock,
+                    bound_host,
+                    bound_port,
+                )
+            _guard_record(
+                "bind",
+                requested=str(host),
+                host=bound_host,
+                port=bound_port,
+            )
+            return result
+
+        def _guard_listen(sock, *args, **kwargs):
+            # Call-time listener policy: only the API-server role,
+            # only loopback, and only the single tree-wide grant may
+            # listen. A second listener or any non-API listener is
+            # refused BEFORE the OS call; the granted listen record
+            # (written before the OS call) is the grant.
+            bound_host, bound_port = _guard_bound_name(sock)
+            if not _guard_is_loopback(bound_host):
+                _guard_deny("listen", bound_host, "non_loopback")
+            if not _guard_is_api_server_role():
+                probe = _guard_port0_probe_sockets.get(id(sock))
+                if (
+                    probe is not None
+                    and probe[0] is sock
+                    and probe[1:] == (bound_host, bound_port)
+                ):
+                    # The pinned Prefect Runner control channel's
+                    # documented bind-port-0 loopback listener attempt
+                    # — pinned by object identity against the retained
+                    # probe socket plus the exact bound name (ADR
+                    # review appendix item 11): still refused
+                    # BEFORE the OS call, with no listener ever
+                    # created — but recorded as one fixed
+                    # expected_listener_refusal event (pid and
+                    # loopback host ONLY: no port, argv, or message)
+                    # and answered with OSError, never the guard's
+                    # generic RuntimeError. The pinned
+                    # ControlChannel.__aenter__ catches exactly
+                    # OSError from this listener setup, leaves its
+                    # server/port unset, and returns in its documented
+                    # kill-only-cancellation fallback; the Runner's
+                    # flow-run submit path then catches the resulting
+                    # register() RuntimeError and skips control
+                    # registration. This POC never cancels, recovers,
+                    # or retries, so that fallback disables only the
+                    # unused control listener while the normal
+                    # start(run_once=True) scheduled-run consumer is
+                    # retained. The single-listener grant is never
+                    # consulted or consumed here, and any second
+                    # refusal of any shape fails the scenario
+                    # parent-side.
+                    _guard_record(
+                        "expected_listener_refusal",
+                        host=str(bound_host),
+                    )
+                    raise OSError(
+                        "V3-05F descendant guard refused the non-API "
+                        "control-channel port-0 listener"
+                    )
+                _guard_deny("listen", bound_host, "non_api_role")
+            try:
+                granted = _guard_grant_single_listener(
+                    bound_host, bound_port
+                )
+            except BaseException:
+                # The single-listener invariant could not be verified
+                # or recorded: fail the process closed instead of
+                # letting it listen.
+                _guard_fail_closed()
+                raise RuntimeError(
+                    "V3-05F descendant guard could not verify the "
+                    "single-listener grant"
+                )
+            if not granted:
+                _guard_deny(
+                    "listen", bound_host, "second_listener"
+                )
+            return _real_listen(sock, *args, **kwargs)
+
+        socket.socket.connect = _guard_connect
+        socket.socket.connect_ex = _guard_connect_ex
+        socket.socket.bind = _guard_bind
+        socket.socket.listen = _guard_listen
+        _guard_record(
+            "start",
+            argv=_guard_argv(),
+            start_time_ticks=_guard_start_time_ticks(),
+        )
+    except BaseException as error:
+        _guard_record("guard_error", error=type(error).__name__)
+
+        def _guard_denied(*args, **kwargs):
+            raise RuntimeError(
+                "V3-05F descendant guard is unavailable; failing closed"
+            )
+
+        socket.socket.connect = _guard_denied
+        socket.socket.connect_ex = _guard_denied
+        socket.socket.bind = _guard_denied
+        socket.socket.listen = _guard_denied
+'''
+
+_V3_05F_CHILD_RESULT_MARK = "V3-05F-CHILD "
+
+#: The fixed allowlisted payload ``stage`` labels the executor child
+#: may carry (mirrored verbatim inside the child program): one label
+#: per major boundary, advanced only by the child's own fixed code and
+#: retained verbatim on every caught-exception path, so a failed
+#: child's payload identifies the boundary that raised with a fixed
+#: allowlisted token — never a message, traceback, log, argv, raw
+#: output, or data-derived text. The API-server boundary carries its
+#: own fixed label — ``api-server-start`` (ADR review appendix item
+#: 12): the test-owned ``127.0.0.1:0`` port probe, the one
+#: ``SubprocessASGIServer(port=<probe port>)`` start, and the scoped
+#: API URL observations all localize there — and the runner boundary
+#: carries seven coarse individual labels — construction,
+#: existing-deployment registration, start, the start cycle's three
+#: actual boundaries (context entry, the scheduled poller's run_once,
+#: context exit), and the run-once completion marker — with context
+#: entry itself split one
+#: level finer: it opens on the fixed ``runner-context-entry`` label,
+#: each successful pinned ``Runner.__aenter__`` setup assignment
+#: before the first actual context entry — the event loop, the client
+#: (any ``get_client()`` construction included), the cancelling
+#: observer, then the process manager — carries its own further fixed
+#: milestone label, and each actual
+#: ``self._exit_stack.enter_async_context(...)`` call carries one of
+#: seven further fixed labels mapped by known call-order position only,
+#: so any next failure at that boundary localizes to exactly one of
+#: its calls — after the last completed setup milestone or named
+#: context entry.
+_V3_05F_PAYLOAD_STAGE_LABELS = (
+    "imports-settings",
+    "db-fixture-setup",
+    "docket-scheduler",
+    "scheduled-row-observation",
+    "api-server-start",
+    "runner-construction",
+    "runner-deployment-registration",
+    "runner-start",
+    "runner-context-entry",
+    "runner-context-entry-setup-loop",
+    "runner-context-entry-setup-client",
+    "runner-context-entry-setup-cancelling-observer",
+    "runner-context-entry-setup-process-manager",
+    "runner-context-entry-1",
+    "runner-context-entry-2",
+    "runner-context-entry-3",
+    "runner-context-entry-4",
+    "runner-context-entry-5",
+    "runner-context-entry-6",
+    "runner-context-entry-7",
+    "runner-poller-run-once",
+    "runner-context-exit",
+    "runner-run-once-complete",
+    "terminal-observation",
+    "server-teardown",
+)
+
+#: The one stage a fully successful executor run must end on (the last
+#: boundary it enters), for the success-path honesty assertion.
+_V3_05F_FINAL_PAYLOAD_STAGE = "server-teardown"
+
+#: The one 05F executor child program (plain string, no interpolation
+#: — the 05B pattern), shared by both scenario rows through its mode
+#: argument: it owns the scrubbed/pinned environment (ambient
+#: credential-bearing names removed by NAME, never recorded by value)
+#: and the isolated empty cwd before the first Prefect import, creates
+#: ONLY the synthetic fixture rows through direct ORM (the permitted E3
+#: path), runs the exact one-shot E3 Docket/Worker ``run_at_most``
+#: scheduler contract once, starts the single test-owned ephemeral API
+#: from one OS-assigned loopback port and scopes ``PREFECT_API_URL``
+#: to that exact server for the runner cycle alone (ADR review
+#: appendix item 12: with the API URL unset the pinned
+#: ``Runner.__aenter__``'s ``get_client()`` would construct a
+#: ``SubprocessASGIServer(port=find_available_port())`` whose
+#: fixed-port 8000–8999 executor probes the guard correctly denies),
+#: consumes the single scheduled run through
+#: one bounded ``Runner.start(run_once=True)`` cycle, censuses the
+#: exact owned process group while that cycle runs, and tears down
+#: exactly its owned handles in the frozen order (engine, background
+#: workers, owned ephemeral loopback API). Cross-process network
+#: enforcement is NOT a monkeypatch of this one interpreter: the
+#: parent launches this child with PYTHONPATH pinned to the
+#: scenario's temporary guard directory, so this process AND every
+#: Python process Prefect starts from it (the ephemeral uvicorn API
+#: server and the single flow-run ``python -m prefect.engine``
+#: process, the only thing that imports the tests/fixtures
+#: entrypoint and calls the fixture port) import the inherited
+#: sitecustomize guard at interpreter startup and deny every
+#: non-loopback connect/connect_ex/bind/listen BEFORE the OS call —
+#: and refuse, at call time, every listener but the single
+#: test-owned API (uvicorn role plus one tree-wide grant), failing
+#: the whole process closed (fixed exit code, no output) whenever a
+#: guard event cannot be recorded — recording listener/violation
+#: evidence next to the guard for the parent's exact assertions
+#: (OS-internal socketpair use never reaches those methods). The one
+#: documented non-API listener shape (ADR review appendix item 11)
+#: is this executor's own pinned Runner control channel —
+#: ``ControlChannel.__aenter__``'s
+#: ``asyncio.start_server(host="127.0.0.1", port=0)`` — which the
+#: guard refuses before the OS call as one fixed
+#: ``expected_listener_refusal`` (pid and loopback host only) with an
+#: ``OSError`` the pinned control channel explicitly catches into
+#: its kill-only-cancellation fallback, so ``start(run_once=True)``
+#: proceeds with NO second listener; a runner failure that survives
+#: that fallback still surfaces as the fixed stage label plus class
+#: name only, and the scenario stops for review rather than
+#: broadening listeners. This
+#: interpreter's own audit hook below observes only this interpreter.
+#: The scheduled row and its execution are operational Prefect state
+#: only — no DomainJob, candidate, checkpoint, approval, trade,
+#: execution result, or semantic outcome is ever created or inferred
+#: here, and failures surface only as fixed safe exception class
+#: names, never tracebacks, messages, or logs: this program replaces
+#: the interpreter excepthook with a class-only abnormal-exit line,
+#: prints its one payload line only after its own secret-marker
+#: check, and the parent surfaces no raw output on any failure. Every
+#: caught exception additionally retains one fixed allowlisted
+#: ``stage`` label marking the boundary that raised (the parent-side
+#: literal ``_V3_05F_PAYLOAD_STAGE_LABELS`` mirrors it), so the safe
+#: class-only payload status identifies the responsible boundary
+#: without any new data-derived surface; the runner boundary carries
+#: seven individual labels — Runner construction,
+#: existing-deployment registration, start, the start cycle's
+#: context entry, the scheduled poller's run_once, context exit, and
+#: the run-once completion marker — with context entry itself split
+#: into its fixed opening
+#: label (the pinned ``Runner.__aenter__`` work before its first
+#: successful setup milestone) plus one further fixed milestone label
+#: per successful pinned setup assignment before the first actual
+#: context entry — the event loop, the client (any ``get_client()``
+#: construction included), the cancelling observer, then the process
+#: manager — plus one further fixed label per actual
+#: ``self._exit_stack.enter_async_context(...)`` call, mapped by
+#: known call-order position only, so the next run locates a failure
+#: after the last completed setup milestone or named context entry;
+#: and the
+#: existing synthetic deployment id/name is registered
+#: through the pinned source's direct registry
+#: sink (``_deployment_registry.register_deployment``), never through
+#: ``add_deployment``, which would reapply a new deployment through
+#: the API; the Runner is imported from
+#: its canonical pinned module ``prefect.runner`` (the ADR's pinned
+#: source path), never through an unverified top-level re-export.
+_V3_05F_EXECUTOR_CHILD_SOURCE = """
+import asyncio
+import contextlib
+import functools
+import importlib
+import inspect
+import json
+import os
+import socket
+import sqlite3
+import sys
+import time
+import uuid
+from datetime import UTC, datetime, timedelta
+from urllib.parse import urlsplit
+
+
+def _abnormal_exit(exc_type, exc_value, exc_tb):
+    # No-log/no-traceback boundary on EVERY abnormal exit path: an
+    # unhandled exception prints only the fixed role line and the
+    # exception class name — no message, traceback, argument, host,
+    # log, or the secret marker can ever reach this child's output.
+    sys.stderr.write(
+        "V3-05F-CHILD abnormal-exit role=executor class="
+        + exc_type.__name__
+        + "\\n"
+    )
+
+
+sys.excepthook = _abnormal_exit
+
+state_root, isolated_cwd, repo_root, db_path, secret, mode = (
+    sys.argv[1:7]
+)
+
+payload = {"role": "executor", "exit_code": 1, "mode": mode}
+
+# The fixed allowlisted stage locator (mirrored verbatim in the
+# parent-side literal _V3_05F_PAYLOAD_STAGE_LABELS): one label per
+# major boundary, advanced only by this program's own fixed code and
+# published as one payload field at the end. On any caught exception
+# the retained label plus the exception class name are the ONLY new
+# error-identifying payload content — no message, traceback, log,
+# argv, raw output, or data-derived text is ever recorded.
+_STAGE_ALLOWLIST = (
+    "imports-settings",
+    "db-fixture-setup",
+    "docket-scheduler",
+    "scheduled-row-observation",
+    "api-server-start",
+    "runner-construction",
+    "runner-deployment-registration",
+    "runner-start",
+    "runner-context-entry",
+    "runner-context-entry-setup-loop",
+    "runner-context-entry-setup-client",
+    "runner-context-entry-setup-cancelling-observer",
+    "runner-context-entry-setup-process-manager",
+    "runner-context-entry-1",
+    "runner-context-entry-2",
+    "runner-context-entry-3",
+    "runner-context-entry-4",
+    "runner-context-entry-5",
+    "runner-context-entry-6",
+    "runner-context-entry-7",
+    "runner-poller-run-once",
+    "runner-context-exit",
+    "runner-run-once-complete",
+    "terminal-observation",
+    "server-teardown",
+)
+_stage = "imports-settings"
+
+
+def _enter_stage(stage):
+    # A stage label outside the fixed allowlist is a program defect:
+    # refuse it (fail closed, class-only surface) rather than let an
+    # arbitrary string reach the payload.
+    global _stage
+    if stage not in _STAGE_ALLOWLIST:
+        raise RuntimeError(
+            "unallowlisted V3-05F executor stage marker"
+        )
+    _stage = stage
+
+
+socket_destinations = []
+repo_opens = []
+repo_prefix = os.path.normcase(os.fsdecode(repo_root)) + os.sep
+
+
+def _audit(event, args):
+    if event == "socket.connect":
+        address = args[1] if len(args) > 1 else None
+        host = address[0] if isinstance(address, tuple) else address
+        socket_destinations.append(str(host))
+    elif event == "open":
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            if normalized.startswith(repo_prefix):
+                repo_opens.append(normalized)
+
+
+sys.addaudithook(_audit)
+
+# Cross-process enforcement is inherited, not installed here: the
+# parent pinned PYTHONPATH to the scenario's temporary guard
+# directory, so the sitecustomize guard is already active in this
+# interpreter AND in every Python process Prefect starts from it (the
+# ephemeral uvicorn API server and the flow-run engine process),
+# denying non-loopback connect/connect_ex/bind/listen before the OS
+# call, refusing every listener but the one test-owned API at call
+# time, failing the whole process closed when an event cannot be
+# recorded, and appending listener/violation evidence beside the
+# guard. The audit hook above observes only this one executor
+# interpreter.
+
+# Ambient credential-bearing names are removed before the first
+# Prefect import; only the NAMES are ever reported (presence
+# metadata), never a value. The parent pre-filters the same tokens,
+# so this second layer must find nothing — its empty report is the
+# assertion surface.
+credential_name_tokens = (
+    "SECRET",
+    "TOKEN",
+    "PASSWORD",
+    "PASSPHRASE",
+    "PRIVATE",
+    "CREDENTIAL",
+    "API_KEY",
+    "APIKEY",
+    "WALLET",
+    "MNEMONIC",
+    "SEED",
+)
+credential_names = sorted(
+    name
+    for name in os.environ
+    if any(token in name.upper() for token in credential_name_tokens)
+)
+for name in credential_names:
+    del os.environ[name]
+payload["credential_names_scrubbed"] = credential_names
+
+# The 05A isolation protocol, owned by the child (the 05B/05E
+# pattern): scrub every inherited PREFECT_* override, pin exactly the
+# twelve E3 contract values (the temporary home and profiles path, the
+# explicit temporary SQLite store, analytics/UI off, and the seven
+# scheduler controls with the exact verified ISO-8601 timedelta
+# strings) plus the 05F additions (loopback API host with an
+# OS-assigned port, and Prefect client metrics off so Runner.start
+# cannot open its optional Prometheus listener), and enter the
+# isolated empty working directory BEFORE the first Prefect import.
+for name in list(os.environ):
+    if name.startswith("PREFECT_"):
+        del os.environ[name]
+os.environ["PREFECT_HOME"] = state_root
+os.environ["PREFECT_PROFILES_PATH"] = os.path.join(
+    state_root, "profiles.toml"
+)
+os.environ["PREFECT_API_DATABASE_CONNECTION_URL"] = (
+    "sqlite+aiosqlite:///" + db_path
+)
+os.environ["PREFECT_SERVER_ANALYTICS_ENABLED"] = "false"
+os.environ["PREFECT_UI_ENABLED"] = "false"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_LOOP_SECONDS"] = "3600"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_MIN_RUNS"] = "1"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_MAX_RUNS"] = "1"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_MIN_SCHEDULED_TIME"] = "PT0S"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_MAX_SCHEDULED_TIME"] = "PT5M"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_DEPLOYMENT_BATCH_SIZE"] = "1"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_INSERT_BATCH_SIZE"] = "1"
+os.environ["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
+os.environ["PREFECT_CLIENT_METRICS_ENABLED"] = "false"
+os.chdir(isolated_cwd)
+
+
+def _connect_read_only():
+    return sqlite3.connect(
+        "file:" + str(db_path) + "?mode=ro", uri=True
+    )
+
+
+def _counts():
+    connection = _connect_read_only()
+    try:
+        return {
+            table: connection.execute(
+                "select count(*) from " + table
+            ).fetchone()[0]
+            for table in (
+                "flow",
+                "flow_run",
+                "task_run",
+                "deployment",
+                "deployment_schedule",
+            )
+        }
+    finally:
+        connection.close()
+
+
+def _flow_run_rows():
+    connection = _connect_read_only()
+    try:
+        return connection.execute(
+            "select id, state_type, expected_start_time from flow_run"
+        ).fetchall()
+    finally:
+        connection.close()
+
+
+def _single_state(table):
+    connection = _connect_read_only()
+    try:
+        rows = connection.execute(
+            "select state_type from " + table
+        ).fetchall()
+    finally:
+        connection.close()
+    if len(rows) != 1:
+        raise RuntimeError(
+            "expected exactly one " + table + " row"
+        )
+    return str(rows[0][0])
+
+
+async def _maybe_await(value):
+    if inspect.isawaitable(value):
+        return await value
+    return value
+
+
+async def _run_worker_once(worker, key):
+    # The exact E3 one-shot contract: run_at_most strikes the single
+    # queued key once; the context exits only when that key has
+    # executed and been struck, which is the recurrence bound.
+    context = worker.run_at_most({key: 1})
+    if hasattr(context, "__aenter__"):
+        payload["run_at_most_form"] = "async-context-manager"
+        async with context:
+            pass
+        payload["run_at_most_exited"] = True
+        return
+    payload["run_at_most_form"] = "coroutine"
+    await context
+    payload["run_at_most_exited"] = True
+
+
+owned_group_census = {}
+
+
+def _scan_owned_group():
+    # Read-only /proc census of exactly this process's own process
+    # group (the parent started this child with start_new_session, so
+    # the group holds this child plus every process it starts): role
+    # and ownership evidence only, never a kill-target discovery
+    # mechanism. Cmdlines are truncated to a 160-byte prefix so no
+    # caller argument can ever reach the payload, and this process's
+    # own entry (whose ``-c`` argv embeds every argument) is skipped
+    # entirely.
+    members = {}
+    group_id = os.getpgrp()
+    try:
+        names = os.listdir("/proc")
+    except OSError:
+        return members
+    for name in names:
+        if not name.isdigit():
+            continue
+        try:
+            with open("/proc/" + name + "/stat", "rb") as handle:
+                fields = (
+                    handle.read()
+                    .decode("utf-8", "replace")
+                    .rpartition(")")[2]
+                    .split()
+                )
+        except OSError:
+            continue  # a process exiting mid-scan
+        if len(fields) < 3 or int(fields[2]) != group_id:
+            continue
+        pid = int(name)
+        if pid == os.getpid():
+            continue
+        argv = ""
+        try:
+            with open(
+                "/proc/" + name + "/cmdline", "rb"
+            ) as handle:
+                argv = " ".join(
+                    part
+                    for part in handle.read()
+                    .decode("utf-8", "replace")
+                    .split("\\0")
+                    if part
+                )[:160]
+        except OSError:
+            argv = ""
+        members[pid] = {
+            "state": fields[0] if fields else "?",
+            "cmdline": argv,
+        }
+    return members
+
+
+async def _census_owned_group():
+    # Poll the exact owned group for the whole bounded runner cycle:
+    # the parent later proves every censused descendant activated the
+    # inherited guard and that the guard-start set accounts for
+    # nothing beyond the executor, the API server, the censused
+    # members, and the single flow-run engine process.
+    deadline = time.monotonic() + 235
+    while time.monotonic() < deadline:
+        for pid, member in _scan_owned_group().items():
+            owned_group_census.setdefault(pid, member)
+        await asyncio.sleep(0.25)
+
+
+async def _main():
+    import prefect.server.api.server as prefect_server_module
+
+    real_client = prefect_server_module.httpx.Client
+
+    class _PatientPollClient(real_client):
+        def __init__(self, *args, **kwargs):
+            kwargs.setdefault("timeout", 90.0)
+            super().__init__(*args, **kwargs)
+
+    prefect_server_module.httpx.Client = _PatientPollClient
+    from docket import Docket, Worker
+    from prefect.events.worker import EventsWorker
+    from prefect.logging.handlers import APILogWorker
+
+    # The canonical pinned-source import: the frozen ADR pins
+    # ``prefect/runner/runner.py`` (``Runner.start``) and
+    # ``prefect/workers/process.py``, so the Runner class is imported
+    # from its defining module ``prefect.runner`` — never through a
+    # top-level ``prefect.Runner`` attribute lookup, the one new
+    # unverified re-export at the boundary whose first isolated Linux
+    # runs failed with the safe payload error class AttributeError.
+    from prefect.runner import Runner
+    from prefect.server.api.server import SubprocessASGIServer
+    from prefect.server.database import orm_models as prefect_orm_models
+    from prefect.server.database import provide_database_interface
+    from prefect.server.schemas.schedules import CronSchedule
+    from prefect.server.services import scheduler as scheduler_module
+    from prefect.settings import (
+        PREFECT_API_DATABASE_CONNECTION_URL,
+        PREFECT_API_URL,
+        temporary_settings,
+    )
+
+    workers = (APILogWorker, EventsWorker)
+    server_cls = SubprocessASGIServer
+    held_server = None
+    try:
+        payload["api_url"] = str(PREFECT_API_URL.value())
+        payload["database_url"] = str(
+            PREFECT_API_DATABASE_CONNECTION_URL.value()
+        )
+        assert payload["api_url"] == "None", payload["api_url"]
+        assert payload["database_url"] == (
+            "sqlite+aiosqlite:///" + str(db_path)
+        ), payload["database_url"]
+
+        _enter_stage("db-fixture-setup")
+        db = provide_database_interface()
+        await db.create_db()
+        engine = await db.engine()
+        try:
+            flow_id = uuid.uuid4()
+            deployment_id = uuid.uuid4()
+            schedule_id = uuid.uuid4()
+            entrypoint_attr = (
+                "daily_review_sidecar_flow_success"
+                if mode == "success"
+                else "daily_review_sidecar_flow_failure"
+            )
+            entrypoint = (
+                os.path.join(
+                    repo_root,
+                    "tests",
+                    "fixtures",
+                    "v3_05f_daily_review_sidecar_fixture.py",
+                )
+                + ":"
+                + entrypoint_attr
+            )
+            async with db.session_context(
+                begin_transaction=True
+            ) as session:
+                # Direct SQLAlchemy ORM rows only (the permitted E3
+                # creation path): one synthetic flow, one unpaused
+                # deployment whose entrypoint is the test-only fixture
+                # module and whose ``path`` is the repository root that
+                # entrypoint lives under (ADR review appendix item 14:
+                # the pinned engine's flow-run loading resolves the
+                # deployment entrypoint from the deployment row's
+                # ``path`` root — the baseline ORM row without it died
+                # in the single flow-run child before its first
+                # task-run row, while the disposable Linux diagnostic
+                # with exactly this added root progressed through the
+                # real engine path to the terminal-state/count
+                # assertions), and one active once-per-minute UTC
+                # schedule.
+                session.add(
+                    prefect_orm_models.Flow(
+                        id=flow_id, name="daily-review-sidecar"
+                    )
+                )
+                session.add(
+                    prefect_orm_models.Deployment(
+                        id=deployment_id,
+                        flow_id=flow_id,
+                        name="bounded-scheduled-execution-poc-05f",
+                        paused=False,
+                        path=repo_root,
+                        entrypoint=entrypoint,
+                        work_queue_name="v3-05f-bounded-runner-queue",
+                    )
+                )
+                session.add(
+                    prefect_orm_models.DeploymentSchedule(
+                        id=schedule_id,
+                        deployment_id=deployment_id,
+                        slug="v3-05f-sidecar-poc",
+                        active=True,
+                        schedule=CronSchedule(
+                            cron="* * * * *",
+                            timezone="UTC",
+                            day_or=True,
+                        ),
+                    )
+                )
+                await session.commit()
+            payload["fixture_ids"] = {
+                "flow_id": str(flow_id),
+                "deployment_id": str(deployment_id),
+                "schedule_id": str(schedule_id),
+            }
+            payload["counts_after_fixture"] = _counts()
+            assert payload["counts_after_fixture"] == {
+                "flow": 1,
+                "flow_run": 0,
+                "task_run": 0,
+                "deployment": 1,
+                "deployment_schedule": 1,
+            }, payload["counts_after_fixture"]
+
+            # The one-shot E3 Docket scheduler contract, unchanged:
+            # the raw pinned function is the only registered task, one
+            # explicit enqueue, one Worker that runs it at most once
+            # and strikes the key, then a bounded successor window.
+            _enter_stage("docket-scheduler")
+            schedule_deployments = scheduler_module.schedule_deployments
+            snapshot = datetime.now(UTC)
+            payload["snapshot_utc"] = snapshot.isoformat()
+            async with Docket(url="memory://") as docket:
+                await _maybe_await(
+                    docket.register(schedule_deployments)
+                )
+                enqueue = docket.add(schedule_deployments)
+                queued = await enqueue()
+                key = getattr(queued, "key", None)
+                if key is None:
+                    raise RuntimeError(
+                        "the queued execution carried no key for "
+                        "the run_at_most bound"
+                    )
+                payload["queued_key"] = str(key)
+                worker = Worker(
+                    docket,
+                    concurrency=1,
+                    schedule_automatic_tasks=False,
+                )
+                async with worker:
+                    payload["worker_concurrency"] = getattr(
+                        worker, "concurrency", None
+                    )
+                    worker_task = asyncio.create_task(
+                        _run_worker_once(worker, key)
+                    )
+                    done, pending = await asyncio.wait(
+                        [worker_task], timeout=60
+                    )
+                    if pending:
+                        worker_task.cancel()
+                        with contextlib.suppress(BaseException):
+                            await asyncio.wait(
+                                [worker_task], timeout=10
+                            )
+                        raise TimeoutError(
+                            "the single run_at_most worker task did "
+                            "not finish inside the bounded 60 s "
+                            "deadline"
+                        )
+                    assert worker_task.done()
+                    worker_task.result()
+                payload["worker_closed"] = True
+                await asyncio.sleep(2)
+                payload["counts_after_successor_window"] = _counts()
+            payload["docket_closed"] = True
+
+            _enter_stage("scheduled-row-observation")
+            payload["counts_after_scheduler"] = _counts()
+            assert payload["counts_after_scheduler"] == {
+                "flow": 1,
+                "flow_run": 1,
+                "task_run": 0,
+                "deployment": 1,
+                "deployment_schedule": 1,
+            }, payload["counts_after_scheduler"]
+            assert payload["counts_after_successor_window"] == (
+                payload["counts_after_scheduler"]
+            ), payload["counts_after_successor_window"]
+            (scheduled_row,) = _flow_run_rows()
+            run_id, state_type, scheduled_time = scheduled_row
+            payload["scheduled_run"] = {
+                "flow_run_id": str(run_id),
+                "state_type": str(state_type),
+                "scheduled_time_utc": str(scheduled_time),
+            }
+            assert payload["scheduled_run"]["state_type"] == (
+                "SCHEDULED"
+            ), payload["scheduled_run"]
+            scheduled = datetime.fromisoformat(str(scheduled_time))
+            if scheduled.tzinfo is None:
+                scheduled = scheduled.replace(tzinfo=UTC)
+            payload["scheduled_time_bounds_ok"] = (
+                snapshot < scheduled
+                and scheduled <= snapshot + timedelta(seconds=120)
+            )
+            assert payload["scheduled_time_bounds_ok"] is True, (
+                snapshot.isoformat(),
+                scheduled.isoformat(),
+            )
+
+            # The single test-owned API server, started BEFORE the
+            # runner boundary from an OS-assigned loopback port (ADR
+            # review appendix item 12). Exact pinned-source root cause:
+            # with ``PREFECT_API_URL`` unset, the pinned 3.8.8
+            # ``Runner.__aenter__`` assigns its client from
+            # ``get_client()`` (``prefect/client/utilities.py``), which
+            # — with no configured API URL and the ephemeral profile —
+            # constructs ``SubprocessASGIServer(port=
+            # find_available_port())``; that ``prefect/server/api/
+            # server.py`` helper binds RANDOM FIXED loopback ports in
+            # 8000–8999 inside the caller (this executor), which the
+            # inherited guard correctly denies as fixed-port non-API
+            # binds — so the client assignment fails before it
+            # happens. The approved fix keeps every fixed-port non-API
+            # bind denied: the executor itself only ever performs this
+            # one OS-assigned-port probe (a test-owned ``bind`` of
+            # ``127.0.0.1:0`` whose port is read and whose probe socket
+            # is closed immediately — it never listens), and the one
+            # ``SubprocessASGIServer(port=<probe port>)`` is started
+            # here and retained so its uvicorn child is the single
+            # tree-wide listener at that exact port. The pinned
+            # ``start(timeout=...)`` returns no value, so it is called
+            # as a statement and the server's exact URL is read from
+            # its pinned ``api_url`` property — ``f"{address}/api"`` in
+            # the 3.8.8 source. ``PREFECT_API_URL`` is then scoped to
+            # that exact URL with Prefect's own ``temporary_settings``
+            # for the runner cycle alone (below), so the pinned
+            # ``get_client()`` connects to this already-started server
+            # and constructs no second API process; a pinned ``start``
+            # that does not accept the timeout kwarg, or an ``api_url``
+            # other than that address plus ``/api`` at the exact probe
+            # port, fails this exact fixed stage with its class name
+            # and stops the POC for review.
+            _enter_stage("api-server-start")
+            port_probe = socket.socket(
+                socket.AF_INET, socket.SOCK_STREAM
+            )
+            try:
+                port_probe.bind(("127.0.0.1", 0))
+                probe_port = int(port_probe.getsockname()[1])
+            finally:
+                port_probe.close()
+            held_server = server_cls(port=probe_port)
+            held_server.start(timeout=90.0)
+            runner_api_url = held_server.api_url
+            payload["server_probe_port"] = probe_port
+            payload["server_address"] = held_server.api_url
+            payload["server_running_before_stop"] = bool(
+                held_server.running
+            )
+            payload["server_process_pid"] = (
+                held_server.server_process.pid
+                if held_server.server_process is not None
+                else None
+            )
+            assert runner_api_url == payload["server_address"], (
+                runner_api_url
+            )
+            probe_address = urlsplit(str(runner_api_url))
+            assert probe_address.hostname == "127.0.0.1", runner_api_url
+            assert probe_address.port == probe_port, runner_api_url
+            assert payload["server_running_before_stop"] is True
+            assert payload["server_process_pid"] is not None
+
+            # The bounded 05F consumer, split across four fixed stage
+            # labels — construction, existing-deployment registration,
+            # start, and the run-once completion marker — so any next
+            # failure at this boundary localizes to exactly one
+            # call: one test-owned Runner,
+            # concurrency one and finite prefetch (the pinned 3.8.8
+            # constructor expresses concurrency one as the ``limit``
+            # kwarg; its signature at that tag is ``(name=None,
+            # query_seconds=None, prefetch_seconds=10,
+            # heartbeat_seconds=None, limit=..., pause_on_shutdown=True,
+            # webserver=False)``), exactly one start(run_once=True)
+            # poll-submit cycle that claims the single scheduled run
+            # and waits for its one flow-run process (which calls the
+            # fixture port once) to finish. Inside this cycle the
+            # pinned Runner.__aenter__ enters its ControlChannel,
+            # whose asyncio.start_server(host="127.0.0.1", port=0)
+            # listener attempt the inherited guard refuses BEFORE the
+            # OS call as one fixed expected_listener_refusal with an
+            # OSError — exactly what the pinned
+            # ControlChannel.__aenter__ catches into its documented
+            # kill-only-cancellation fallback (ADR review appendix
+            # item 11), so the submit path merely skips control
+            # registration and this no-cancellation POC proceeds with
+            # no second listener; a failure surviving that fallback
+            # still surfaces here as the fixed runner-start stage
+            # label — or, once the cycle is inside one of its actual
+            # boundaries, that finer fixed label — plus class name
+            # only. Those boundaries carry their own fixed labels
+            # through bounded stage instrumentation that changes no
+            # behavior: a test-owned subclass of the pinned Runner
+            # overrides ONLY __aenter__/__aexit__ (plus run_once when
+            # the pinned class itself defines one, and one
+            # __setattr__ whose only interceptions are the exit-stack
+            # wrap described below and the setup-milestone advance
+            # gated to its own ``__aenter__``) to advance the fixed
+            # marker and then delegate unchanged to the pinned
+            # implementations through super(), and the pinned
+            # modules' own existing
+            # run_once names — the module global of the module that
+            # defines the pinned Runner (the exact globals its start
+            # resolves) and every run_once name in the pinned
+            # scheduled-run-poller module the ADR cites — are
+            # rebound to plain delegating markers that return the
+            # pinned callable's own result unchanged (awaitable or
+            # not), so the normal start(run_once=True) call and every
+            # pinned call observe identical behavior: no try/except,
+            # no retry, no added call, only the label advance.
+            # Context entry itself is split two levels finer,
+            # because the latest isolated runs localized both
+            # scenarios to it with the fixed class RuntimeError —
+            # including the runs after all seven positional entry
+            # labels were added, which still reported the plain
+            # ``runner-context-entry`` label, before entry position
+            # one. In pinned 3.8.8 the ``__aenter__`` performs its
+            # temp-directory setup, then assigns the event loop, the
+            # client (from its ``get_client()`` call, which Python
+            # evaluates before the awaited entry call's body begins),
+            # the cancelling observer, and the process manager — in
+            # that order — before the first
+            # ``enter_async_context``: the fixed
+            # ``runner-context-entry`` label opens that setup, each
+            # successful one of those four assignments then advances
+            # its own fixed milestone label, and each actual
+            # ``self._exit_stack.enter_async_context(...)`` call
+            # advances its own fixed label from a fixed call-order
+            # positional map, so the next run locates a failure after
+            # the last completed milestone: one pinned setup
+            # assignment or one named context entry. The
+            # pinned ``__aenter__`` constructs and assigns its own
+            # exit stack, so the wrap is installed on exactly this
+            # one instance: the subclass's ``__setattr__`` replaces
+            # every non-None ``_exit_stack`` assignment with a
+            # delegation-only proxy — never the stack class, never a
+            # pinned module — whose single intercepted method
+            # advances one fixed label and returns the pinned stack's
+            # own result unchanged while every other attribute, the
+            # exit path the pinned ``__aexit__`` unwinds through
+            # included, is the pinned stack itself. Labels are fixed
+            # literals — entry labels mapped by call-order position
+            # only, milestone labels keyed by pinned attribute name
+            # only, the assigned value itself never inspected or
+            # recorded — never a runtime type name or any data — and
+            # an entry position beyond the fixed map is a boundary
+            # stop (fixed-class RuntimeError, class-only surface),
+            # never a silently reused label that would mislocalize
+            # the next failure. Setup the pinned ``__aenter__``
+            # performs after a successful entry keeps that entry's
+            # label, and setup after the last milestone but before
+            # the first entry (the exit-stack construction included)
+            # keeps the last milestone's label: the stated limits of
+            # this refinement.
+            # The exit marker advances only on a clean exit
+            # — the same conservative no-steal rule as the sequential
+            # run-once completion advance below, reached only by the
+            # fixed post-cycle code — so a failure propagating out of
+            # entry or the poller keeps its own label through
+            # __aexit__, a
+            # clean-cycle failure inside __aexit__ keeps the exit
+            # label, and one raised while handling a poller failure
+            # keeps the poller label. A pinned installation exposing
+            # no instrumentable run_once anywhere is a boundary stop
+            # (fixed-class RuntimeError, class-only surface), never a
+            # silent coarse label that would mislocalize the next
+            # failure.
+            _enter_stage("runner-construction")
+            pinned_runner_module = sys.modules[Runner.__module__]
+
+            def _mark_poller_run_once(original):
+                # Advance the fixed poller label, then return the
+                # pinned callable's own result unchanged — awaitable
+                # or not — so every pinned caller observes the exact
+                # object the pinned implementation returns; wraps
+                # copies the original function's own fixed metadata
+                # so attribute access through a rebound name still
+                # reaches the pinned original.
+
+                @functools.wraps(original)
+                def marked(*args, **kwargs):
+                    _enter_stage("runner-poller-run-once")
+                    return original(*args, **kwargs)
+
+                return marked
+
+            poller_boundary_instrumented = hasattr(Runner, "run_once")
+
+            # The fixed call-order positional map for the pinned
+            # Runner's actual ``enter_async_context`` calls inside
+            # ``__aenter__``: explicit fixed label literals only,
+            # indexed by call order — never derived from a runtime
+            # type name or any data. The pinned 3.8.8 ``__aenter__``
+            # makes seven entries — in call order the client, the
+            # process manager, the limit manager, the event emitter,
+            # the control channel, the runs task group, and the
+            # cancelling observer — so the map carries seven
+            # positions: position one is the first actual context
+            # entry, position seven the last; a position beyond this
+            # map is refused fail closed below rather than
+            # mislabeled.
+            runner_context_entry_labels = (
+                "runner-context-entry-1",
+                "runner-context-entry-2",
+                "runner-context-entry-3",
+                "runner-context-entry-4",
+                "runner-context-entry-5",
+                "runner-context-entry-6",
+                "runner-context-entry-7",
+            )
+
+            # The fixed milestone map for the pinned Runner's own
+            # setup assignments inside ``__aenter__`` before the
+            # first actual context entry: explicit fixed label
+            # literals only, keyed by pinned attribute name — never
+            # by a runtime type name or any data, and the assigned
+            # value is never inspected or recorded. The pinned 3.8.8
+            # ``__aenter__`` performs its temp-directory setup, then
+            # assigns the event loop, the client from its
+            # ``get_client()`` call, the cancelling observer, and
+            # the process manager — in that order — before the first
+            # ``enter_async_context``, so each successful assignment
+            # advances its own milestone and a failure surfaces after
+            # the last completed one; work before the loop
+            # assignment, the temp-directory setup included, keeps
+            # the opening ``runner-context-entry`` label.
+            runner_setup_milestone_labels = {
+                "_loop": "runner-context-entry-setup-loop",
+                "_client": "runner-context-entry-setup-client",
+                "_cancelling_observer": (
+                    "runner-context-entry-setup-cancelling-observer"
+                ),
+                "_process_manager": (
+                    "runner-context-entry-setup-process-manager"
+                ),
+            }
+
+            class _StageMarkedExitStack:
+                # A delegation-only proxy around exactly one pinned
+                # exit stack assigned to the one instrumented Runner
+                # instance: ``enter_async_context`` advances its fixed
+                # label and returns the pinned stack's own result
+                # unchanged (exceptions propagate unchanged too — no
+                # try/except, no retry, no added call); every other
+                # attribute, the unwinding path the pinned
+                # ``__aexit__`` uses included, is the pinned stack's
+                # own.
+
+                def __init__(self, stack):
+                    object.__setattr__(
+                        self, "_stage_marked_stack", stack
+                    )
+                    object.__setattr__(self, "_stage_marked_entries", 0)
+
+                async def enter_async_context(self, context_manager):
+                    entries = self._stage_marked_entries
+                    if entries >= len(runner_context_entry_labels):
+                        # More actual entries than the fixed map
+                        # covers: stop at this boundary with the
+                        # fixed class and class-only surface rather
+                        # than reuse a label and mislocalize the
+                        # next failure.
+                        raise RuntimeError(
+                            "unmapped V3-05F runner context-entry "
+                            "position"
+                        )
+                    _enter_stage(runner_context_entry_labels[entries])
+                    object.__setattr__(
+                        self, "_stage_marked_entries", entries + 1
+                    )
+                    return await (
+                        self._stage_marked_stack.enter_async_context(
+                            context_manager
+                        )
+                    )
+
+                def __getattr__(self, name):
+                    return getattr(self._stage_marked_stack, name)
+
+            class _StageMarkedRunner(Runner):
+                # Delegation-only overrides: each advances one fixed
+                # allowlisted label and calls the pinned
+                # implementation through super() with the pinned
+                # arguments; nothing else is intercepted — the one
+                # further override, __setattr__, wraps only this
+                # instance's non-None ``_exit_stack`` assignment in
+                # the delegating proxy above (the pinned
+                # ``__aenter__`` constructs and assigns its own exit
+                # stack, so the assignment itself is the one place
+                # the wrap can be installed without touching any
+                # pinned class or module) and, while this one
+                # instance's explicit private setup-active gate flag
+                # is set by its own ``__aenter__`` below, advances
+                # one fixed milestone label after a successful
+                # pinned setup-attribute assignment — keyed by
+                # attribute name only, the assigned value never
+                # inspected or recorded.
+
+                def __setattr__(self, name, value):
+                    if name == "_exit_stack" and value is not None:
+                        value = _StageMarkedExitStack(value)
+                    super().__setattr__(name, value)
+                    if name in runner_setup_milestone_labels and getattr(
+                        self, "_setup_milestones_active", False
+                    ):
+                        _enter_stage(
+                            runner_setup_milestone_labels[name]
+                        )
+
+                async def __aenter__(self):
+                    # This label opens the pinned setup; the
+                    # milestones above then localize it further. The
+                    # gate flag is written through
+                    # ``object.__setattr__`` — never through the
+                    # interception above — set before the pinned
+                    # ``__aenter__`` call and cleared on every path
+                    # (finally, no catch) after it, so only this one
+                    # instance's own pinned setup assignments can
+                    # advance a milestone label.
+                    _enter_stage("runner-context-entry")
+                    object.__setattr__(
+                        self, "_setup_milestones_active", True
+                    )
+                    try:
+                        return await super().__aenter__()
+                    finally:
+                        object.__setattr__(
+                            self, "_setup_milestones_active", False
+                        )
+
+                async def __aexit__(self, exc_type, exc_value, exc_tb):
+                    # Advance only on a clean exit so a propagating
+                    # entry/poller failure keeps its own label.
+                    if exc_type is None:
+                        _enter_stage("runner-context-exit")
+                    return await super().__aexit__(
+                        exc_type, exc_value, exc_tb
+                    )
+
+                if hasattr(Runner, "run_once"):
+
+                    def run_once(self, *args, **kwargs):
+                        _enter_stage("runner-poller-run-once")
+                        return super().run_once(*args, **kwargs)
+
+            pinned_poller_modules = [pinned_runner_module]
+            try:
+                pinned_poller_modules.append(
+                    importlib.import_module(
+                        "prefect.runner._scheduled_run_poller"
+                    )
+                )
+            except ImportError:
+                pass
+            for pinned_module in pinned_poller_modules:
+                module_run_once = pinned_module.__dict__.get("run_once")
+                if inspect.isfunction(module_run_once):
+                    pinned_module.run_once = _mark_poller_run_once(
+                        module_run_once
+                    )
+                    poller_boundary_instrumented = True
+                for attribute in list(pinned_module.__dict__.values()):
+                    if not inspect.isclass(attribute):
+                        continue
+                    class_run_once = vars(attribute).get("run_once")
+                    if inspect.isfunction(class_run_once):
+                        attribute.run_once = _mark_poller_run_once(
+                            class_run_once
+                        )
+                        poller_boundary_instrumented = True
+            if not poller_boundary_instrumented:
+                raise RuntimeError(
+                    "the pinned Prefect runner exposes no "
+                    "instrumentable scheduled-poller run_once"
+                )
+            runner = _StageMarkedRunner(
+                name="v3-05f-bounded-runner",
+                limit=1,
+                prefetch_seconds=300,
+            )
+            _enter_stage("runner-deployment-registration")
+            # Register ONLY the already-created synthetic
+            # deployment row with the Runner — no second
+            # deployment, no reapply, no API upsert. The pinned
+            # 3.8.8 public ``Runner.add_deployment(deployment:
+            # RunnerDeployment) -> UUID`` is deliberately NOT
+            # used: its ``aadd_deployment`` dispatch first calls
+            # ``deployment.aapply()`` — applying a NEW
+            # RunnerDeployment through the API, an extra
+            # API/database mutation that would break the frozen
+            # one-deployment/one-schedule assertion — and only
+            # then registers the applied id. The pinned source's
+            # own registration sink in
+            # ``prefect/runner/runner.py`` —
+            # ``runner._deployment_registry.register_deployment(
+            # deployment_id, name)``, the exact call
+            # ``aadd_deployment`` itself ends with and the one the
+            # normal start(run_once=True) poller's registry filter
+            # reads — is the narrowest correct way to make the
+            # existing row's id/name known to that poller, and no
+            # public API registers an existing row without
+            # reapplying it. A pinned installation without this
+            # direct sink is a boundary stop, never a silent
+            # fallback (fail closed, class-only surface).
+            registry = getattr(
+                runner, "_deployment_registry", None
+            )
+            register_existing = (
+                getattr(registry, "register_deployment", None)
+                if registry is not None
+                else None
+            )
+            if not callable(register_existing):
+                raise RuntimeError(
+                    "the pinned Prefect Runner exposes no direct "
+                    "existing-deployment registry registration"
+                )
+            register_existing(
+                deployment_id,
+                "bounded-scheduled-execution-poc-05f",
+            )
+            _enter_stage("runner-start")
+            # ``PREFECT_API_URL`` scoped to the already-started
+            # test-owned server for the Runner task alone (ADR
+            # review appendix item 12). The pinned
+            # ``prefect.settings.temporary_settings`` takes its
+            # single argument as a mapping of setting to value —
+            # the pinned ``Settings.copy_with_update`` it forwards
+            # to reads ``updates.items()`` — so the scope is
+            # entered with exactly one entry: ``PREFECT_API_URL``
+            # mapped to the API URL of the server started at
+            # ``api-server-start``, and nothing else. Inside the
+            # scope the pinned
+            # ``Runner.__aenter__``'s ``get_client()`` resolves a
+            # CONFIGURED API URL and therefore constructs no
+            # ``SubprocessASGIServer``/``find_available_port()``
+            # second API process; ``asyncio.create_task`` copies
+            # the current settings context into the runner task,
+            # and the pinned process worker's flow-run subprocess
+            # environment is built from the CURRENT settings
+            # (``get_current_settings().to_environment_vars()``
+            # beside the inherited ``PREFECT_*`` names), so the
+            # single ``python -m prefect.engine`` process inherits
+            # this exact loopback URL too. Outside the scope the
+            # ambient API URL is still unset — asserted here after
+            # the scope and by the parent against the run's
+            # opening observation — and the isolated DB/settings
+            # contract is untouched: the scope changes no other
+            # setting and no environment variable.
+            with temporary_settings(
+                {PREFECT_API_URL: runner_api_url}
+            ):
+                payload["runner_scoped_api_url"] = str(
+                    PREFECT_API_URL.value()
+                )
+                assert payload["runner_scoped_api_url"] == (
+                    runner_api_url
+                ), payload["runner_scoped_api_url"]
+                runner_task = asyncio.create_task(
+                    runner.start(run_once=True)
+                )
+                census_task = asyncio.create_task(
+                    _census_owned_group()
+                )
+                try:
+                    done, pending = await asyncio.wait(
+                        [runner_task], timeout=240
+                    )
+                finally:
+                    census_task.cancel()
+                    with contextlib.suppress(BaseException):
+                        await asyncio.wait(
+                            [census_task], timeout=5
+                        )
+                if pending:
+                    runner_task.cancel()
+                    with contextlib.suppress(BaseException):
+                        await asyncio.wait(
+                            [runner_task], timeout=10
+                        )
+                    raise TimeoutError(
+                        "Runner.start(run_once=True) did not "
+                        "finish inside the bounded 240 s deadline"
+                    )
+                assert runner_task.done()
+                runner_task.result()
+            payload["descendant_census"] = {
+                str(pid): member
+                for pid, member in sorted(
+                    owned_group_census.items()
+                )
+            }
+            payload["api_url_after_scope"] = str(
+                PREFECT_API_URL.value()
+            )
+            assert payload["api_url_after_scope"] == "None", (
+                payload["api_url_after_scope"]
+            )
+            # No post-completion stop (ADR review appendix item 13):
+            # the pinned 3.8.8 ``Runner.start(run_once=True)`` runs
+            # ``async with self``, so its normal return has already
+            # executed ``Runner.__aexit__`` — which unwinds the
+            # runner's exit stack and sets ``self.started = False`` —
+            # and the pinned ``Runner.astop()`` (what ``stop()``
+            # dispatches to) raises
+            # ``RuntimeError("Runner has not yet started")``
+            # whenever ``started`` is false. An explicit ``stop()``
+            # after the cycle has returned is therefore invalid and
+            # redundant: the clean context exit inside the awaited
+            # ``runner.start(run_once=True)`` call above IS the
+            # lifecycle/cleanup boundary for this bounded consumer —
+            # proved by the retained clean-exit stage label, the
+            # process census, and the completion/state/store checks
+            # below — and the API server keeps its own frozen
+            # teardown at the end of the program.
+            # The fixed completion marker after the awaited run-once
+            # cycle (mirrored in the parent-side label literal),
+            # advanced only by this sequential post-cycle code, so a
+            # failure anywhere in the runner boundary — construction,
+            # registration, start, context entry, the poller's
+            # run_once, or context exit — keeps its own label and the
+            # next run localizes to exactly one call; no ``stop()``
+            # exists on any path.
+            _enter_stage("runner-run-once-complete")
+            payload["runner_completed"] = True
+            payload["counts_after_runner"] = _counts()
+            assert payload["counts_after_runner"] == {
+                "flow": 1,
+                "flow_run": 1,
+                "task_run": 1,
+                "deployment": 1,
+                "deployment_schedule": 1,
+            }, payload["counts_after_runner"]
+
+            # Terminal operational observation, safe fields only: the
+            # single flow run and its single task run reached exactly
+            # the expected terminal state for this mode — COMPLETED
+            # with the fixed synthetic port value in the success row,
+            # FAILED with the one fixed controlled exception in the
+            # failure row. No message, parameter, result, or log is
+            # ever read.
+            _enter_stage("terminal-observation")
+            expected_terminal = (
+                "COMPLETED" if mode == "success" else "FAILED"
+            )
+            payload["expected_terminal_state_type"] = expected_terminal
+            payload["terminal_states"] = {
+                "flow_run": _single_state("flow_run"),
+                "task_run": _single_state("task_run"),
+            }
+            assert payload["terminal_states"]["flow_run"] == (
+                expected_terminal
+            ), payload["terminal_states"]
+            assert payload["terminal_states"]["task_run"] == (
+                expected_terminal
+            ), payload["terminal_states"]
+
+            # Exact API ownership made observable: the one retained
+            # ephemeral-server handle — started at ``api-server-start``
+            # from the test-owned OS-assigned probe port, the single
+            # listener the inherited guard's evidence must show for
+            # the whole owned tree, and the exact handle the teardown
+            # below stops and reaps — is STILL the one running server
+            # after the whole runner cycle, with no second server
+            # having been constructed anywhere: the URL, pid, and
+            # alive-before-stop observations were recorded when it
+            # started, and this boundary only proves it survived the
+            # runner cycle unchanged before the frozen teardown order
+            # drains the workers against it and stops it by that exact
+            # retained handle.
+            _enter_stage("server-teardown")
+            assert held_server is not None
+            payload["server_running_through_runner"] = bool(
+                held_server.running
+            )
+            assert payload["server_running_through_runner"] is True
+            payload["exit_code"] = 0
+        finally:
+            await engine.dispose()
+            payload["engine_disposed"] = True
+    finally:
+        # The frozen 05E teardown order, owned by the child: drain the
+        # background workers while the ephemeral service still serves
+        # them, then stop and reap that one retained service handle —
+        # proving no second server survived — before this process
+        # exits. Only fixed safe exception class names are recorded.
+        if workers is not None and server_cls is not None:
+            try:
+                for worker in workers:
+                    worker.drain_all(timeout=10)
+                server = (
+                    held_server
+                    if held_server is not None
+                    else server_cls()
+                )
+                if payload.get("server_address") is None:
+                    payload["server_address"] = server.api_url
+                server.stop()
+                payload["server_reaped"] = (
+                    server.server_process is None
+                    and server.running is False
+                )
+                payload["post_stop_server_running"] = bool(
+                    server_cls().running
+                )
+            except BaseException as error:
+                payload["server_reaped"] = False
+                payload.setdefault("error", type(error).__name__)
+                payload["exit_code"] = 1
+
+
+try:
+    asyncio.run(_main())
+except BaseException as error:
+    payload["error"] = type(error).__name__
+    payload["exit_code"] = 1
+
+payload["cwd_isolated"] = (
+    os.path.normcase(os.getcwd()) == os.path.normcase(isolated_cwd)
+)
+# The retained fixed allowlisted stage marker: on success the last
+# boundary entered; on any caught exception the boundary that raised
+# (the exception handlers above never touch it).
+payload["stage"] = _stage
+payload["socket_destinations"] = sorted(set(socket_destinations))
+payload["repo_opens"] = sorted(set(repo_opens))
+text = json.dumps(payload, default=str)
+if secret in text:
+    print("V3-05F-EXECUTOR-SECRET-LEAK", flush=True)
+    raise SystemExit(3)
+print("V3-05F-CHILD executor " + text, flush=True)
+raise SystemExit(payload.get("exit_code", 1))
+"""
+
+#: The one 05F reader child program (plain string, no interpolation):
+#: a fresh process started only after the executor child — and with it
+#: the ephemeral API, in-memory Docket worker, runner, and flow-run
+#: process — has fully exited. It imports no Prefect code at all and
+#: opens only the temporary Prefect SQLite file in read-only mode,
+#: returning exactly the safe flow/task identifiers, names, state
+#: types, and the schedule timestamp, with counts and selected rows
+#: proven identical across a repeated read. It is an observation
+#: surface only — never a Prefect API client, never a recovery
+#: mechanism — and reads no parameters, results, state payloads,
+#: logs, or task inputs. Its audit hook observes that one store read
+#: through CPython's ``sqlite3.connect`` audit event (the pinned
+#: Python 3.12 read-only connection emits no Python ``open`` event):
+#: only the database argument of a strictly read-only ``file:`` URI
+#: is recognized, percent-decoded, and normalized — malformed or
+#: writable SQLite URIs fail closed and are never counted as state
+#: reads — so the unchanged state-open assertion covers the
+#: connection itself while no URI, query text, connection object, or
+#: SQLite content is ever retained. Like the executor program it
+#: replaces the interpreter excepthook with a class-only
+#: abnormal-exit line and
+#: prints its one payload line only after its own secret-marker
+#: check, so no traceback, message, or the secret marker itself can
+#: ever reach its output, even on an abnormal exit.
+_V3_05F_READER_CHILD_SOURCE = """
+import json
+import os
+import sqlite3
+import sys
+from urllib.parse import parse_qsl, unquote, urlsplit
+
+
+def _abnormal_exit(exc_type, exc_value, exc_tb):
+    # No-log/no-traceback boundary on EVERY abnormal exit path: an
+    # unhandled exception prints only the fixed role line and the
+    # exception class name — no message, traceback, argument, host,
+    # log, or the secret marker can ever reach this child's output.
+    sys.stderr.write(
+        "V3-05F-CHILD abnormal-exit role=reader class="
+        + exc_type.__name__
+        + "\\n"
+    )
+
+
+sys.excepthook = _abnormal_exit
+
+db_path, state_root, isolated_cwd, repo_root, secret = sys.argv[1:6]
+
+state_prefix = os.path.normcase(os.fsdecode(state_root)) + os.sep
+repo_prefix = os.path.normcase(os.fsdecode(repo_root)) + os.sep
+
+state_opens = []
+repo_opens = []
+socket_events = []
+
+
+def _readonly_sqlite_path(target):
+    # Fail-closed gate for the sqlite3.connect audit event: pinned
+    # Python 3.12's read-only SQLite connection is NOT a Python
+    # ``open`` — an isolated ``sqlite3.connect(uri=True)`` with the
+    # read-only URI emits the ``sqlite3.connect`` audit event with
+    # exactly that URI as args[0] and then ``sqlite3.connect/handle``,
+    # and no ``open`` event at all — so an ``open``-only hook cannot
+    # see this reader's own store read. Given only the database
+    # argument, return the normalized filesystem path of a strictly
+    # read-only ``file:`` URI or None: anything malformed, non-file,
+    # non-local-host, or writable (a missing mode, a second mode, or
+    # any mode other than SQLite's sole read-only ``ro``) is ignored,
+    # never counted as a state read. Parsing and percent-decoding use
+    # the standard-library URI parser/decoder only, and only the
+    # decoded, normalized path is ever returned — never the URI, its
+    # query text, a connection object, or any SQLite content.
+    if not isinstance(target, str):
+        return None
+    try:
+        split = urlsplit(target)
+        params = parse_qsl(split.query, keep_blank_values=True)
+        modes = [value for key, value in params if key == "mode"]
+        if (
+            split.scheme != "file"
+            or split.netloc not in ("", "localhost")
+            or modes != ["ro"]
+            or not split.path
+        ):
+            return None
+        return os.path.normcase(os.fsdecode(unquote(split.path)))
+    except (TypeError, ValueError):
+        return None
+
+
+def _audit(event, args):
+    if event == "open":
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            if normalized.startswith(state_prefix):
+                state_opens.append(normalized)
+            elif normalized.startswith(repo_prefix):
+                repo_opens.append(normalized)
+    elif event == "sqlite3.connect":
+        # Observe only the database argument of the connection event —
+        # never the sqlite3.connect/handle connection object — and only
+        # through the read-only URI gate above; every other target is
+        # simply not a state read (fail closed).
+        target = args[0] if args else None
+        normalized = _readonly_sqlite_path(target)
+        if normalized is not None:
+            if normalized.startswith(state_prefix):
+                state_opens.append(normalized)
+            elif normalized.startswith(repo_prefix):
+                repo_opens.append(normalized)
+    elif event in (
+        "socket.connect",
+        "socket.bind",
+        "socket.listen",
+    ):
+        socket_events.append(event)
+
+
+sys.addaudithook(_audit)
+
+# No network and no credential-bearing name ever reaches the fresh
+# reader: PREFECT_* overrides and credential-like names are removed
+# before any use, with only NAMES (presence metadata) reported, never
+# values — the parent pre-filters the same tokens, so this second
+# layer must find nothing and its empty report is the assertion
+# surface.
+payload = {"role": "reader", "exit_code": 1}
+for name in list(os.environ):
+    if name.startswith("PREFECT_"):
+        del os.environ[name]
+credential_name_tokens = (
+    "SECRET",
+    "TOKEN",
+    "PASSWORD",
+    "PASSPHRASE",
+    "PRIVATE",
+    "CREDENTIAL",
+    "API_KEY",
+    "APIKEY",
+    "WALLET",
+    "MNEMONIC",
+    "SEED",
+)
+credential_names = sorted(
+    name
+    for name in os.environ
+    if any(token in name.upper() for token in credential_name_tokens)
+)
+for name in credential_names:
+    del os.environ[name]
+payload["credential_names_scrubbed"] = credential_names
+os.chdir(isolated_cwd)
+
+
+def _snapshot():
+    connection = sqlite3.connect(
+        "file:" + str(db_path) + "?mode=ro", uri=True
+    )
+    try:
+        counts = {
+            table: connection.execute(
+                "select count(*) from " + table
+            ).fetchone()[0]
+            for table in (
+                "flow",
+                "flow_run",
+                "task_run",
+                "deployment",
+                "deployment_schedule",
+            )
+        }
+        flow_names = [
+            str(row[0])
+            for row in connection.execute(
+                "select name from flow"
+            ).fetchall()
+        ]
+        flow_runs = [
+            {
+                "flow_run_id": str(row[0]),
+                "name": str(row[1]),
+                "state_type": str(row[2]),
+                "expected_start_time_utc": str(row[3]),
+            }
+            for row in connection.execute(
+                "select id, name, state_type, expected_start_time"
+                " from flow_run"
+            ).fetchall()
+        ]
+        task_runs = [
+            {
+                "task_run_id": str(row[0]),
+                "name": str(row[1]),
+                "state_type": str(row[2]),
+                "flow_run_id": str(row[3]),
+            }
+            for row in connection.execute(
+                "select id, name, state_type, flow_run_id"
+                " from task_run"
+            ).fetchall()
+        ]
+    finally:
+        connection.close()
+    return {
+        "counts": counts,
+        "flow_names": flow_names,
+        "flow_runs": flow_runs,
+        "task_runs": task_runs,
+    }
+
+
+try:
+    first = _snapshot()
+    second = _snapshot()
+    payload["counts_before"] = first["counts"]
+    payload["counts_after"] = second["counts"]
+    payload["records"] = {
+        "flow_names": first["flow_names"],
+        "flow_runs": first["flow_runs"],
+        "task_runs": first["task_runs"],
+    }
+    payload["second_read_identical"] = first == second
+    payload["exit_code"] = 0
+except BaseException as error:
+    payload["error"] = type(error).__name__
+    payload["exit_code"] = 1
+
+payload["cwd"] = os.getcwd()
+payload["state_opens"] = sorted(set(state_opens))
+payload["repo_opens"] = sorted(set(repo_opens))
+payload["socket_events"] = sorted(set(socket_events))
+text = json.dumps(payload, default=str)
+if secret in text:
+    print("V3-05F-READER-SECRET-LEAK", flush=True)
+    raise SystemExit(3)
+print("V3-05F-CHILD reader " + text, flush=True)
+raise SystemExit(payload.get("exit_code", 1))
+"""
+
+
+#: Ambient credential-bearing environment names never reach a 05F
+#: child; presence metadata (names only) may be asserted, never
+#: values. PREFECT_* overrides are removed by the same parent-side
+#: filter (each child re-scrubs defensively before its first import
+#: and reports the names it found — which must be none).
+_V3_05F_CREDENTIAL_NAME_TOKENS = (
+    "SECRET",
+    "TOKEN",
+    "PASSWORD",
+    "PASSPHRASE",
+    "PRIVATE",
+    "CREDENTIAL",
+    "API_KEY",
+    "APIKEY",
+    "WALLET",
+    "MNEMONIC",
+    "SEED",
+)
+
+
+def _v3_05f_unsafe_env_name(name: str) -> bool:
+    if name.startswith("PREFECT_"):
+        return True
+    upper = name.upper()
+    return any(token in upper for token in _V3_05F_CREDENTIAL_NAME_TOKENS)
+
+
+def _v3_05f_child_status(
+    role: str,
+    returncode: int,
+    payload: object,
+) -> str:
+    """One bounded, secret-free status line for a failed 05F child.
+
+    Takes the child's return code as a cached plain integer — never
+    the ``Popen``/``CompletedProcess`` object — and never raw child
+    output: the no-log/no-traceback boundary holds on failure
+    surfaces too. A surfaced failure carries only the fixed role
+    label, the integer return code, whether the fixed child result
+    marker parsed, and — when the child reported them — its fixed
+    allowlisted payload stage (exactly one parent-side literal
+    label, else the fixed ``unknown`` token) and its fixed safe
+    payload error class, length-bounded and secret-redacted. No log,
+    traceback, message, argv, or host from a child can reach a test
+    failure through this path, and the callers assert only those
+    cached integers so pytest's assertion rewriting can never render
+    a process-object chain (whose ``args`` embed the fixture secret).
+    """
+
+    parts = [
+        "role=" + role,
+        "returncode=" + repr(int(returncode)),
+        "payload=" + ("present" if payload is not None else "absent"),
+    ]
+    if isinstance(payload, dict):
+        stage = payload.get("stage")
+        parts.append(
+            "payload_stage="
+            + (
+                stage
+                if stage in _V3_05F_PAYLOAD_STAGE_LABELS
+                else "unknown"
+            )
+        )
+        if payload.get("error") is not None:
+            error_class = str(payload["error"])[:120].replace(
+                FIXTURE_SECRET, "<redacted>"
+            )
+            parts.append("payload_error_class=" + error_class)
+    return "V3-05F child status: " + "; ".join(parts)
+
+
+def _v3_05f_is_loopback_host(host: object) -> bool:
+    """One recorded guard host is a loopback host (IPv4/IPv6)."""
+
+    text = str(host)
+    return (
+        text in _LOOPBACK_CHILD_HOSTS
+        or text == "::ffff:127.0.0.1"
+        or text.startswith("127.")
+    )
+
+
+def _read_v3_05f_guard_records(guard_root: Path) -> tuple[list, str]:
+    """Parse the inherited guard's JSONL evidence under one temp root.
+
+    Returns the parsed records plus the raw evidence text (the caller
+    scans that text for the secret marker once, instead of
+    re-reading). Reads only the sibling evidence file beside the
+    test-owned guard module inside the scenario's temporary state
+    root — never the repository tree.
+    """
+
+    evidence_path = guard_root / _V3_05F_GUARD_EVIDENCE_FILE_NAME
+    assert evidence_path.is_relative_to(guard_root), evidence_path
+    assert evidence_path.is_file(), sorted(
+        entry.name for entry in guard_root.iterdir()
+    )
+    text = evidence_path.read_text(encoding="utf-8", errors="replace")
+    records = []
+    for line in text.splitlines():
+        line = line.strip()
+        if line:
+            records.append(json.loads(line))
+    return records, text
+
+
+def _v3_05f_guard_start_records(guard_root: Path) -> list | None:
+    """The guard's per-process ``start`` records, for cleanup ownership.
+
+    A lenient sibling of ``_read_v3_05f_guard_records`` used only on
+    cleanup paths, where an unreadable or unparsable evidence file must
+    fail the cleanup proof CLOSED instead of raising: it returns the
+    parsed ``start`` records, or ``None`` when the fixed evidence file
+    beside the test-owned guard module cannot be read or any of its
+    lines cannot be parsed. Reads only inside the scenario's temporary
+    state root, never the repository tree.
+    """
+
+    evidence_path = guard_root / _V3_05F_GUARD_EVIDENCE_FILE_NAME
+    try:
+        text = evidence_path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    records = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            record = json.loads(line)
+        except ValueError:
+            return None
+        if not isinstance(record, dict):
+            return None
+        if record.get("event") == "start":
+            records.append(record)
+    return records
+
+
+def _v3_05f_proc_pid_facts(pid: int) -> dict:
+    """Exact-PID ``/proc`` facts: state, group, start-time ticks.
+
+    One process only — never an enumeration of other processes.
+    ``start_time_ticks`` is field 22 of ``/proc/<pid>/stat`` — the
+    kernel start-time ticks the guard records at interpreter startup
+    and the reuse-proof identity datum every ownership decision
+    compares. Command text is deliberately NOT collected here: it is
+    not a termination identity (an unrelated reused pid can reproduce
+    it) and the guard's own recorded 160-byte argv prefix is the only
+    command-text datum the scenario ever reads, for the role
+    assertions alone.
+
+    Fail-closed observation states: ``state`` is ``"gone"`` ONLY on
+    confirmed absence — the open raised ``FileNotFoundError``
+    (``ENOENT``), so no ``/proc`` entry exists for the pid — and a
+    confirmed zombie is reported by its own state letter ``Z`` for
+    the caller to decide. Every other failure to observe the exact
+    pid — a permission denial, a transient I/O error, or any other
+    ``OSError`` on the open or the read, or a malformed or truncated
+    ``stat`` payload whose state letter, process group, or start-time
+    ticks cannot be parsed — keeps the fixed sentinel state
+    ``"unverifiable"``: the process was not observed reaped, so no
+    caller may classify it gone, signal it, or count it toward a
+    cleanup proof.
+    """
+
+    facts = {
+        "pid": int(pid),
+        "state": "unverifiable",
+        "pgrp": None,
+        "start_time_ticks": None,
+    }
+    try:
+        with open(f"/proc/{int(pid)}/stat", "rb") as handle:
+            payload = handle.read()
+    except OSError as error:
+        # Confirmed absence only: ENOENT from the open proves no
+        # /proc entry exists for this pid. A permission denial, a
+        # transient I/O error, or any other OSError proves nothing
+        # about liveness — the exact pid stays "unverifiable",
+        # never "gone".
+        if (
+            isinstance(error, FileNotFoundError)
+            or error.errno == errno.ENOENT
+        ):
+            facts["state"] = "gone"
+        return facts
+    fields = payload.decode("utf-8", "replace").rpartition(")")[2].split()
+    if not fields:
+        # A malformed or empty stat payload for an extant pid: no
+        # state letter was observed, so nothing about it is provable.
+        return facts
+    facts["state"] = fields[0]
+    if len(fields) > 2:
+        try:
+            facts["pgrp"] = int(fields[2])
+        except ValueError:
+            facts["pgrp"] = None
+    if len(fields) > 19:
+        try:
+            facts["start_time_ticks"] = int(fields[19])
+        except ValueError:
+            facts["start_time_ticks"] = None
+    return facts
+
+
+def _v3_05f_owned_pid_classification(
+    record: dict, direct_pid: int
+) -> tuple:
+    """Classify one guard-recorded pid against the exact owned tree.
+
+    The termination-safety identity is pid + Linux ``/proc``
+    start-time ticks (field 22), recorded by the guard at interpreter
+    startup from ``/proc/self`` — never command text: an unrelated
+    process that reuses a pid cannot reproduce the original start
+    time, while it could trivially reproduce an argv prefix. The
+    recorded 160-byte argv prefix stays in the guard evidence for the
+    role assertions only (uvicorn / ``prefect.engine``); it is not a
+    signal-safety proof and this classification never reads it.
+
+    Returns ``(status, facts)`` where status is one fixed value:
+
+    - ``"gone"`` — confirmed absence only: the ``/proc`` stat open
+      raised ``ENOENT``, or the stat's own state letter is ``Z`` (a
+      zombie holds no file handle and cannot keep a state root in
+      use);
+    - ``"in-group"`` — alive inside the direct child's own process
+      group, the one group this parent created through
+      ``start_new_session``, so the single group SIGKILL owns it;
+    - ``"reused-unrelated"`` — alive outside the group and the live
+      ``/proc`` start-time ticks differ from the recorded ones, so
+      the pid provably belongs to some other process now (PID reuse)
+      and must never be signalled or counted as an owned leak;
+    - ``"detached-verified"`` — alive outside the group and the live
+      start-time ticks equal the recorded ones (one pid cannot carry
+      the same start time twice within a boot), so the recorded
+      process itself is still live at that pid: the ONLY shape that
+      may ever be considered for exact-handle termination;
+    - ``"unverifiable"`` — the exact pid could not be proven gone,
+      group-owned, reused, or verified: a guard record carrying no
+      integer start-time ticks, or a live ``/proc`` stat that could
+      not be read or fully parsed (permission denial, transient I/O
+      error, malformed or truncated fields, a missing or unparseable
+      start-time for an extant pid). Never signalled and never
+      counted toward a cleanup proof; the proof fails closed
+      instead.
+    """
+
+    facts = _v3_05f_proc_pid_facts(record["pid"])
+    if facts["state"] in ("gone", "Z"):
+        return "gone", facts
+    if (
+        facts["state"] == "unverifiable"
+        or facts["pgrp"] is None
+        or facts["start_time_ticks"] is None
+    ):
+        # The stat was unreadable (any OSError other than confirmed
+        # ENOENT absence) or partially unparseable: no group-membership
+        # or start-time identity proof is possible, so this pid can
+        # never be classified gone, in-group, reused, or verified —
+        # fail closed.
+        return "unverifiable", facts
+    if facts["pgrp"] == direct_pid:
+        return "in-group", facts
+    recorded_start = record.get("start_time_ticks")
+    if isinstance(recorded_start, bool) or not isinstance(
+        recorded_start, int
+    ):
+        return "unverifiable", facts
+    if facts["start_time_ticks"] is None:
+        return "unverifiable", facts
+    if facts["start_time_ticks"] != recorded_start:
+        return "reused-unrelated", facts
+    return "detached-verified", facts
+
+
+def _v3_05f_verified_pidfd(record: dict) -> int | None:
+    """Open a pidfd pinned to the exact recorded process identity.
+
+    The exact-handle sequence that makes exact-pid termination safe
+    against the PID-reuse race a bare ``os.kill(pid, SIGKILL)`` after
+    a ``/proc`` comparison cannot close: open the pidfd FIRST — from
+    that moment the handle refers to one exact kernel process object
+    and no later pid reuse can retarget it — then, while holding the
+    handle, verify that the live ``/proc`` start-time ticks of the pid
+    still equal the ticks the guard recorded at interpreter startup.
+    Only a handle opened and verified this way is ever signalled, and
+    only through ``signal.pidfd_send_signal`` on the handle itself.
+    Returns the open pidfd for the caller to close, or ``None`` —
+    fail closed, never signal — when pidfd support is unavailable on
+    this runtime/kernel, the open fails for any reason (including the
+    candidate exiting first), or the start-time identity cannot be
+    verified against the record: an unreadable, malformed, or
+    truncated live ``/proc`` stat yields no live ticks, so it can
+    never verify.
+    """
+
+    pid = record.get("pid")
+    recorded_start = record.get("start_time_ticks")
+    if (
+        not isinstance(pid, int)
+        or isinstance(recorded_start, bool)
+        or not isinstance(recorded_start, int)
+    ):
+        return None
+    try:
+        pidfd = os.pidfd_open(pid)
+    except (AttributeError, OSError):
+        return None
+    try:
+        if (
+            _v3_05f_proc_pid_facts(pid)["start_time_ticks"]
+            != recorded_start
+        ):
+            os.close(pidfd)
+            return None
+        return pidfd
+    except BaseException:
+        os.close(pidfd)
+        raise
+
+
+def _v3_05f_cleanup_fact(pid: int, status: str, facts: dict) -> str:
+    """One fixed PID/state/verification fact for a cleanup failure.
+
+    Only the integer pid, the fixed classification, the ``/proc``
+    state letter, and the process group id — never a cmdline, argv
+    prefix, start-time value, host, output, or any secret-bearing
+    surface.
+    """
+
+    return (
+        "pid="
+        + str(pid)
+        + " identity="
+        + status
+        + " state="
+        + str(facts["state"])
+        + " pgrp="
+        + ("unknown" if facts["pgrp"] is None else str(facts["pgrp"]))
+    )
+
+
+def _v3_05f_wait_owned_identity_settled(
+    record: dict, direct_pid: int, timeout: float
+) -> tuple:
+    """Bounded identity-aware wait for one recorded owned process.
+
+    Polls the start-time classification of one guard ``start`` record
+    until it settles: ``"gone"`` (confirmed absence only — the stat
+    open raised ``ENOENT``, or a zombie's own state letter, since a
+    zombie holds no handle), ``"reused-unrelated"`` (the pid provably
+    belongs to another process now — not ours, not an owned leak —
+    with the reuse proven by ``/proc`` start-time ticks, never
+    inferred from command text), or ``"in-group"`` (the exact-group
+    drain gate owns it). An ``"unverifiable"`` classification (an
+    unreadable, malformed, or partially unparseable ``/proc`` stat)
+    never settles: the wait runs to its bounded deadline and returns
+    it as unsettled, so the caller's cleanup proof fails closed
+    instead of mistaking an unobservable process for a reaped one.
+    Returns ``(settled, status, facts)`` with the last classification
+    on timeout. Verification only: never signals anything.
+    """
+
+    deadline = time.monotonic() + timeout
+    while True:
+        status, facts = _v3_05f_owned_pid_classification(
+            record, direct_pid
+        )
+        if status in ("gone", "reused-unrelated", "in-group"):
+            return True, status, facts
+        if time.monotonic() >= deadline:
+            return False, status, facts
+        time.sleep(0.2)
+
+
+def _v3_05f_guarded_descendants_gone_after_natural_exit(
+    guard_root: Path, direct_pid: int
+) -> tuple:
+    """Bounded verification that every guarded descendant is gone.
+
+    For each guard ``start`` record other than the direct child, a
+    finite monotonic bounded wait until the recorded identity settles
+    — ``"gone"``, or ``"reused-unrelated"`` with the reuse proven by
+    comparing the guard's recorded Linux ``/proc`` start-time ticks
+    against the live value (never inferred from command text) —
+    skipping ``"in-group"`` members, which the caller's exact-group
+    drain gate owns. Returns ``(ok, facts)``; ``facts`` carries only
+    fixed PID/state lines for identities that stayed live or
+    unverifiable. This is verification only: it never signals
+    anything.
+    """
+
+    records = _v3_05f_guard_start_records(guard_root)
+    if records is None:
+        return False, [
+            "guard start evidence unreadable after the natural exit; "
+            "detached descendant ownership unprovable"
+        ]
+    problems: list = []
+    for record in records:
+        pid = record.get("pid")
+        if not isinstance(pid, int) or pid == direct_pid:
+            continue
+        settled, status, facts = _v3_05f_wait_owned_identity_settled(
+            record, direct_pid, _V3_05F_OWNED_GROUP_DRAIN_SECONDS
+        )
+        if not settled:
+            problems.append(_v3_05f_cleanup_fact(pid, status, facts))
+    return (not problems), problems
+
+
+class _V3_05FCleanupProof:
+    """Per-scenario proof that every exact owned process was reaped.
+
+    The spawn helpers keep this ``True`` and flip it to ``False``
+    exactly when a timeout or natural-exit cleanup path cannot prove
+    every exact owned process reaped. The owning test then deliberately
+    leaves the temporary state root in place — evidence for the
+    retained process — instead of removing a root that may still be in
+    use, while the already-failed scenario explains why with fixed
+    PID/state facts only.
+    """
+
+    def __init__(self) -> None:
+        self.root_released = True
+
+
+def _spawn_v3_05f_child(
+    *,
+    source: str,
+    role: str,
+    arguments: list,
+    spawn_cwd: Path,
+    deadline_seconds: int,
+    cleanup_proof: _V3_05FCleanupProof,
+    guard_root: Path | None = None,
+) -> tuple:
+    """Run one 05F child under the isolation protocol and parse it.
+
+    The child starts in its own session, so the exact owned process
+    group — the child plus every descendant it keeps in that group
+    (the ephemeral API server, per the 05D-probed membership) — can be
+    terminated with ONE group SIGKILL on timeout. Because this test
+    tolerates only one detached descendant shape (Prefect may start
+    the flow-run engine in its own session), the timeout branch also
+    terminates every guard-recorded descendant sitting OUTSIDE that
+    group strictly through an exact pidfd handle: the guard recorded
+    each guarded process's Linux ``/proc`` start-time ticks at
+    interpreter startup, the parent opens ``os.pidfd_open`` for the
+    candidate (a handle pinned to one exact kernel process object
+    that no later PID reuse can retarget), re-verifies the live
+    start-time identity while holding that handle, and delivers the
+    SIGKILL only through ``signal.pidfd_send_signal`` on the handle
+    itself — never a bare ``os.kill`` by pid, never an unverified
+    identity, an unrelated group, or anything else. When pidfd support
+    or the identity evidence is unavailable, the candidate is NOT
+    signalled: the cleanup proof fails closed and the temporary root
+    is preserved. The direct child is then reaped through its
+    retained handle with a bounded monotonic ``wait`` independent of
+    pipe EOF, and every signalled identity is bounded-waited settled
+    gone-or-provably-reused by the same start-time identity. No
+    unrelated process or port is ever swept.
+
+    After a NATURAL exit the same exact group is verified empty plus
+    every guard-recorded detached identity verified gone or provably
+    reused — the reuse proven by comparing the recorded start-time
+    ticks against the live ``/proc`` value, never by command text
+    (bounded monotonic waits, fixed PID/state facts, never a signal)
+    — before the caller reads the store or removes the temporary
+    root. Any cleanup proof failure — timeout or natural exit — flips
+    ``cleanup_proof.root_released`` so the owning test preserves the
+    temporary state root instead of removing one possibly still in
+    use.
+
+    ``guard_root`` pins the child's PYTHONPATH to exactly one
+    test-owned temporary guard directory (replacing, never extending,
+    any ambient PYTHONPATH), so the child and every Python process it
+    starts import the inherited sitecustomize guard at interpreter
+    startup; ``None`` leaves the environment unmodified (the reader
+    child never starts Prefect or any process of its own and needs no
+    guard — for it the single group kill plus direct-child reap is the
+    complete ownership proof).
+
+    Failure surfaces carry no raw child output: the timeout branch
+    reports only fixed facts — the role, the bounded deadline, the
+    signal kinds and counts, the direct child's integer return code,
+    and, when the proof fails, fixed PID/state/verification facts. If
+    the output a bounded post-kill drain recovers contains the fixture
+    secret marker, the test fails explicitly with a fixed message
+    instead of surfacing or silently discarding it; and a drain that
+    times out or fails is itself an unproven owned-tree cleanup — a
+    surviving stdout/stderr pipe holder may be a non-Python descendant
+    no guard record covers, so the proof fails closed with a fixed
+    diagnostic (no raw output), the secret-marker check applies only
+    to output actually recovered, the temporary state root is
+    preserved, and the unknown holder is never discovered or
+    signalled.
+    """
+
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not _v3_05f_unsafe_env_name(name)
+    }
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    if guard_root is not None:
+        environment["PYTHONPATH"] = str(guard_root)
+    process = subprocess.Popen(
+        [sys.executable, "-c", source, *arguments],
+        cwd=spawn_cwd,
+        env=environment,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        start_new_session=True,
+    )
+    try:
+        stdout, stderr = process.communicate(timeout=deadline_seconds)
+    except subprocess.TimeoutExpired:
+        # Exact timeout ownership (ADR appendix): one SIGKILL to the
+        # direct child's own group (the group id IS this child's pid,
+        # created by this parent's start_new_session and still
+        # reserved by the un-reaped child), then one SIGKILL per
+        # VERIFIED detached guard-recorded identity delivered through
+        # an exact pidfd handle pinned to that identity, then an
+        # explicit bounded reaping of the direct child through its
+        # retained handle — never a communicate-only wait, so a
+        # surviving pipe holder cannot fake a reaped child.
+        # Unverified or unpinnable identities are never signalled; the
+        # cleanup proof fails closed instead.
+        import signal as signal_module
+
+        proof = True
+        facts_lines: list = []
+        group_signal = "group-sigkill"
+        try:
+            os.killpg(process.pid, signal_module.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            # The owned group is unreachable: signal the retained
+            # direct-child handle alone, never any other group, and
+            # let the bounded drain waits below prove what survived.
+            try:
+                process.kill()
+                group_signal = "direct-child-sigkill-fallback"
+            except (ProcessLookupError, PermissionError):
+                group_signal = "already-exited"
+        # Guard start records (not bare pids) whose recorded identity
+        # was SIGKILLed through a verified pidfd handle.
+        signalled_detached: list = []
+        if guard_root is not None:
+            records = _v3_05f_guard_start_records(guard_root)
+            if records is None:
+                proof = False
+                facts_lines.append(
+                    "guard start evidence unreadable at timeout; "
+                    "detached descendant ownership unprovable"
+                )
+            else:
+                for record in records:
+                    pid = record.get("pid")
+                    if not isinstance(pid, int) or pid == process.pid:
+                        continue
+                    status, facts = _v3_05f_owned_pid_classification(
+                        record, process.pid
+                    )
+                    if status in ("gone", "reused-unrelated"):
+                        # Already exited, or provably no longer the
+                        # recorded identity (start-time mismatch —
+                        # PID reuse): never signalled, never an owned
+                        # leak.
+                        continue
+                    if status == "in-group":
+                        # Owned by the single group SIGKILL above.
+                        continue
+                    if status == "unverifiable":
+                        proof = False
+                        facts_lines.append(
+                            _v3_05f_cleanup_fact(pid, status, facts)
+                        )
+                        continue
+                    # status == "detached-verified": the one allowed
+                    # detached shape — terminate through an exact
+                    # pinned handle, never a bare os.kill(pid, ...):
+                    # between the classification above and a bare
+                    # signal the pid could be reused by an unrelated
+                    # process, while a pidfd stays pinned to the one
+                    # exact kernel process object it was opened for
+                    # and is re-verified against the recorded
+                    # start-time ticks before any signal.
+                    pidfd = _v3_05f_verified_pidfd(record)
+                    if pidfd is None:
+                        # No pidfd support, an unopenable handle, or
+                        # an unverifiable start-time identity: fail
+                        # closed — do not signal — unless the
+                        # candidate has since exited, been provably
+                        # reused, or proven to sit in the already
+                        # killed group (no signal is needed then).
+                        recheck_status, recheck_facts = (
+                            _v3_05f_owned_pid_classification(
+                                record, process.pid
+                            )
+                        )
+                        if recheck_status in (
+                            "gone",
+                            "reused-unrelated",
+                            "in-group",
+                        ):
+                            continue
+                        proof = False
+                        facts_lines.append(
+                            _v3_05f_cleanup_fact(
+                                pid,
+                                "detached-handle-unavailable",
+                                recheck_facts,
+                            )
+                        )
+                        continue
+                    delivered = False
+                    try:
+                        signal_module.pidfd_send_signal(
+                            pidfd, signal_module.SIGKILL
+                        )
+                        delivered = True
+                    except ProcessLookupError:
+                        # The pinned process exited between the
+                        # verification and the signal; the handle
+                        # guaranteed the target was never an
+                        # unrelated reused pid.
+                        pass
+                    except (AttributeError, OSError):
+                        # pidfd signal delivery unavailable at call
+                        # time: fail closed — the candidate was never
+                        # signalled, and a bare-pid signal is never
+                        # the fallback.
+                        proof = False
+                        facts_lines.append(
+                            _v3_05f_cleanup_fact(
+                                pid,
+                                "detached-signal-unavailable",
+                                _v3_05f_proc_pid_facts(pid),
+                            )
+                        )
+                    finally:
+                        os.close(pidfd)
+                    if delivered:
+                        signalled_detached.append(record)
+        direct_child_reaped = True
+        try:
+            process.wait(timeout=_V3_05F_TIMEOUT_REAP_SECONDS)
+        except subprocess.TimeoutExpired:
+            direct_child_reaped = False
+            proof = False
+        # Bounded output drain for the fixed secret-marker check only;
+        # the output itself is never surfaced. A timed-out or failed
+        # drain means some process STILL holds the stdout/stderr pipes
+        # open after the kills above — and a non-Python detached
+        # holder would never be guard-recorded, so neither the group
+        # settle wait nor the tracked detached waits could prove it
+        # gone, and removing the root under it would be unsafe. Treat
+        # an unproven pipe EOF as an unproven owned-tree cleanup: fail
+        # the proof closed with one fixed diagnostic (never raw
+        # output), run the secret-marker check only on output
+        # actually recovered, and never discover or signal the
+        # unknown holder.
+        stdout, stderr = "", ""
+        try:
+            stdout, stderr = process.communicate(
+                timeout=_V3_05F_TIMEOUT_DRAIN_SECONDS
+            )
+        except (subprocess.TimeoutExpired, ValueError, OSError):
+            stdout, stderr = "", ""
+            proof = False
+            facts_lines.append(
+                "bounded output drain did not prove stdout/stderr pipe "
+                "EOF within "
+                + str(_V3_05F_TIMEOUT_DRAIN_SECONDS)
+                + " s; a surviving pipe holder may be unrecorded"
+            )
+        output_secret_present = FIXTURE_SECRET in (
+            (stdout or "") + (stderr or "")
+        )
+        group_drained = _wait_interruption_group_reaped(
+            process.pid, _V3_05F_OWNED_GROUP_DRAIN_SECONDS
+        )
+        if not group_drained:
+            proof = False
+            facts_lines.append(
+                "owned group still held live members: "
+                + json.dumps(
+                    _interruption_group_members(process.pid)
+                )
+            )
+        for record in signalled_detached:
+            # Identity-aware settle wait: the recorded process is
+            # proven gone, or its pid is provably reused by another
+            # process (start-time mismatch). A plain pid-liveness
+            # wait could misread a reused unrelated pid as a
+            # surviving owned process; reuse here is not an owned
+            # leak, and the start-time comparison is what
+            # distinguishes the two.
+            settled, status, facts = _v3_05f_wait_owned_identity_settled(
+                record, process.pid, _V3_05F_OWNED_GROUP_DRAIN_SECONDS
+            )
+            if not settled:
+                proof = False
+                facts_lines.append(
+                    _v3_05f_cleanup_fact(
+                        record["pid"],
+                        "detached-verified-signalled",
+                        facts,
+                    )
+                )
+        # Set the root-preservation flag BEFORE either failure fires, so
+        # the explicit secret-marker failure below can never bypass it
+        # and let the caller remove a root an owned process still holds.
+        if not proof:
+            cleanup_proof.root_released = False
+        if output_secret_present:
+            pytest.fail(
+                "the V3-05F "
+                + role
+                + " child's captured output contained the fixture "
+                "secret marker at timeout; nothing is surfaced"
+            )
+        if not proof:
+            pytest.fail(
+                "the V3-05F "
+                + role
+                + " child exceeded the bounded "
+                + str(deadline_seconds)
+                + " s monotonic deadline and its exact owned tree "
+                "could not be proven reaped (direct child reaped: "
+                + str(direct_child_reaped)
+                + "; group signal: "
+                + group_signal
+                + "; fixed PID/state facts: "
+                + "; ".join(facts_lines)
+                + "); the temporary state root is preserved; no "
+                "child output is surfaced"
+            )
+        pytest.fail(
+            "the V3-05F "
+            + role
+            + " child exceeded the bounded "
+            + str(deadline_seconds)
+            + " s monotonic deadline; its exact owned process group "
+            "was terminated with one SIGKILL, "
+            + str(len(signalled_detached))
+            + " verified detached descendant(s) were terminated "
+            "through an exact pidfd handle, and its direct child was "
+            "reaped through its retained handle (direct-child "
+            "returncode after kill: "
+            + repr(process.returncode)
+            + "); no child output is surfaced"
+        )
+    # Natural-exit owned-process gates: the child was made its own
+    # group leader by start_new_session, so after it returns naturally
+    # the parent bounded-waits — a finite monotonic deadline through
+    # this module's existing exact-group /proc helpers — until that
+    # one group holds no live member, and, when the child ran under
+    # the inherited guard, bounded-waits every guard-recorded detached
+    # identity (the census tolerates only Prefect starting the
+    # flow-run engine in its own session) until each is gone or
+    # provably no longer the recorded identity (a start-time mismatch
+    # — PID reuse, never inferred from command text). A
+    # remaining live owned process is a test failure carrying fixed
+    # PID/state facts only, and it preserves the temporary state root;
+    # this path never signals anything (the group SIGKILL and the
+    # pidfd-delivered kills stay confined to the timeout branch
+    # above), so an unverified process can never be swept.
+    group_drained = _wait_interruption_group_reaped(
+        process.pid, _V3_05F_OWNED_GROUP_DRAIN_SECONDS
+    )
+    detached_gone, detached_facts = True, []
+    if guard_root is not None:
+        detached_gone, detached_facts = (
+            _v3_05f_guarded_descendants_gone_after_natural_exit(
+                guard_root, process.pid
+            )
+        )
+    if not group_drained or not detached_gone:
+        cleanup_proof.root_released = False
+        pytest.fail(
+            "the V3-05F "
+            + role
+            + " child exited naturally but its exact owned processes "
+            "could not all be proven gone after "
+            + str(_V3_05F_OWNED_GROUP_DRAIN_SECONDS)
+            + " s (no signal was sent); fixed PID/state facts: "
+            + "; ".join(
+                [
+                    "owned group members: "
+                    + json.dumps(
+                        _interruption_group_members(process.pid)
+                    )
+                ]
+                + detached_facts
+            )
+            + "; the temporary state root is preserved"
+        )
+    result = subprocess.CompletedProcess(
+        process.args, process.returncode, stdout, stderr
+    )
+    marker = _V3_05F_CHILD_RESULT_MARK + role + " "
+    payload = None
+    for line in result.stdout.splitlines():
+        if line.startswith(marker):
+            payload = json.loads(line[len(marker):])
+    return result, payload, process.pid
+
+
+def _run_v3_05f_bounded_execution_scenario(
+    *,
+    state_root: Path,
+    isolated_cwd: Path,
+    reader_cwd: Path,
+    executor_start: Path,
+    db_path: Path,
+    cleanup_proof: _V3_05FCleanupProof,
+    mode: str,
+    expected_terminal_state_type: str,
+) -> None:
+    """The complete shared 05F scenario body; the caller owns cleanup.
+
+    Pinned order: the executor child first — fresh-root setup, the
+    exact seven scheduler-control env pins before the scheduler
+    import, the direct-ORM synthetic fixture, the one-shot E3
+    Docket/Worker ``run_at_most`` scheduler step, the single
+    test-owned ephemeral API started from one test-owned
+    OS-assigned-port ``127.0.0.1:0`` probe with ``PREFECT_API_URL``
+    scoped to that exact server for the runner cycle alone (ADR
+    review appendix item 12 — the pinned ``get_client()`` would
+    otherwise construct a second API process from fixed-port
+    8000–8999 executor probes the guard rightly denies), then the
+    bounded
+    ``Runner.start(run_once=True)`` consumer whose single flow-run
+    process calls the fixture port exactly once (the fixed synthetic
+    value in the success row, the one fixed controlled exception in
+    the failure row) — and only after that whole owned process tree
+    has exited and the parent verified its exact owned processes gone
+    (the owned process group plus every guard-recorded detached
+    identity, through ``cleanup_proof``-aware spawn gates), the fresh
+    reader child plus the two independent parent-side read-only store
+    observations. The executor is launched with PYTHONPATH pinned to
+    the scenario's temporary guard directory, so the inherited
+    sitecustomize guard enforces the network boundary in every Python
+    process of the tree (executor, ephemeral uvicorn API server,
+    flow-run engine) and its JSONL evidence is asserted exactly below:
+    exactly one actual listener (the reported API pid/port), zero
+    violations and guard errors, and exactly one fixed
+    ``expected_listener_refusal`` — the pinned Prefect Runner control
+    channel's bind-port-0 loopback listener attempt (ADR review
+    appendix item 11), refused before the OS call with an ``OSError``
+    the pinned ``ControlChannel.__aenter__`` catches into its
+    documented kill-only-cancellation fallback, so the bounded
+    ``start(run_once=True)`` cycle proceeds with no second listener.
+    That refusal is the control channel's own listener attempt and
+    nothing else: the pinned ``get_client()`` executor probes that
+    precede it stay ordinary fixed-port denials (never permitted,
+    never relabeled), because the one test-owned server plus the
+    scoped API URL removes the need for any of them.
+    """
+
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    semantic_before = (_digest(occurrence), _digest(projection))
+
+    guard_root = state_root / _V3_05F_GUARD_DIR_NAME
+    guard_root.mkdir()
+    (guard_root / _V3_05F_GUARD_MODULE_FILE_NAME).write_text(
+        _V3_05F_DESCENDANT_GUARD_SOURCE, encoding="utf-8"
+    )
+    # The guard records into a file name fixed inside its own source
+    # and fails closed through a fixed exit code; keep both literals
+    # honest against the parent-side assertions that rely on them.
+    assert _V3_05F_GUARD_EVIDENCE_FILE_NAME in (
+        _V3_05F_DESCENDANT_GUARD_SOURCE
+    )
+    assert (
+        "_GUARD_EVIDENCE_FAILURE_EXIT_CODE = "
+        + str(_V3_05F_GUARD_EVIDENCE_EXIT_CODE)
+        in _V3_05F_DESCENDANT_GUARD_SOURCE
+    )
+    # The pinned Runner control channel's expected-refusal event name
+    # (ADR review appendix item 11) stays honest the same way: the
+    # parent assertions below rely on this exact fixed literal being
+    # the one the guard records for that listener attempt.
+    assert (
+        '"expected_listener_refusal"'
+        in _V3_05F_DESCENDANT_GUARD_SOURCE
+    )
+    # And the refusal path must raise OSError — never the guard's
+    # generic RuntimeError — or the pinned ControlChannel fallback
+    # cannot take it and the runner boundary fails as an unexpected
+    # RuntimeError. Structural check only (no indentation coupling):
+    # the span from the fixed refusal record to the next denial call
+    # must contain the OSError raise. Boolean-only assertion operand,
+    # per the no-evidence-text-in-assertions rule.
+    refusal_record_index = _V3_05F_DESCENDANT_GUARD_SOURCE.index(
+        '"expected_listener_refusal"'
+    )
+    refusal_branch_raises_oserror = "raise OSError(" in (
+        _V3_05F_DESCENDANT_GUARD_SOURCE[refusal_record_index:].split(
+            "_guard_deny"
+        )[0]
+    )
+    assert refusal_branch_raises_oserror, (
+        "the V3-05F guard's expected_listener_refusal path must raise "
+        "OSError so the pinned Prefect ControlChannel takes its "
+        "documented fallback"
+    )
+    # The stage locator stays honest against the parent-side
+    # allowlist: every fixed label must appear in the executor
+    # program, and the program must publish the retained marker in
+    # its payload. Boolean/string-literal operands only — no child
+    # data is ever rendered by these assertions.
+    for stage_label in _V3_05F_PAYLOAD_STAGE_LABELS:
+        assert stage_label in _V3_05F_EXECUTOR_CHILD_SOURCE
+    assert (
+        'payload["stage"] = _stage' in _V3_05F_EXECUTOR_CHILD_SOURCE
+    )
+    executor, executor_payload, executor_pid = _spawn_v3_05f_child(
+        source=_V3_05F_EXECUTOR_CHILD_SOURCE,
+        role="executor",
+        arguments=[
+            str(state_root),
+            str(isolated_cwd),
+            str(PROJECT_ROOT),
+            str(db_path),
+            FIXTURE_SECRET,
+            mode,
+        ],
+        spawn_cwd=executor_start,
+        deadline_seconds=_V3_05F_EXECUTOR_DEADLINE_SECONDS,
+        cleanup_proof=cleanup_proof,
+        guard_root=guard_root,
+    )
+    counts_after_executor = _read_only_schedule_store_counts(state_root)
+    reader, reader_payload, _reader_pid = _spawn_v3_05f_child(
+        source=_V3_05F_READER_CHILD_SOURCE,
+        role="reader",
+        arguments=[
+            str(db_path),
+            str(state_root),
+            str(reader_cwd),
+            str(PROJECT_ROOT),
+            FIXTURE_SECRET,
+        ],
+        spawn_cwd=reader_cwd,
+        deadline_seconds=_V3_05F_READER_DEADLINE_SECONDS,
+        cleanup_proof=cleanup_proof,
+    )
+    counts_after_reader = _read_only_schedule_store_counts(state_root)
+
+    # No raw child output and no process object on any failure
+    # surface (the no-log/no-traceback boundary): both children's
+    # return codes are cached as plain integers FIRST, and every
+    # child-status assertion below asserts only those integers with
+    # fixed bounded metadata messages — role, integer return code,
+    # payload-marker presence, and at most the child's fixed
+    # allowlisted payload stage and fixed safe payload error class,
+    # secret-redacted. Asserting ``executor.returncode`` (or the
+    # reader's) directly would let pytest's assertion rewriting
+    # render the whole ``CompletedProcess`` chain — ``args`` embeds
+    # the fixture secret — so that operand shape is banned here. The
+    # first assertion rejects the guard's fail-closed exit code
+    # explicitly, so an unrecordable guard ``start`` or denial event
+    # in the executor or ANY of its guarded descendants (the API
+    # server dying before health, the flow-run engine becoming
+    # CRASHED) fails here unambiguously instead of passing as a
+    # normal child exit.
+    executor_returncode = executor.returncode
+    reader_returncode = reader.returncode
+    assert executor_returncode != _V3_05F_GUARD_EVIDENCE_EXIT_CODE, (
+        _v3_05f_child_status(
+            "executor", executor_returncode, executor_payload
+        )
+        + "; the inherited descendant guard failed closed because a "
+        "guard event could not be recorded"
+    )
+    assert executor_returncode == 0, _v3_05f_child_status(
+        "executor", executor_returncode, executor_payload
+    )
+    assert reader_returncode == 0, _v3_05f_child_status(
+        "reader", reader_returncode, reader_payload
+    )
+    assert executor_payload is not None, _v3_05f_child_status(
+        "executor", executor_returncode, executor_payload
+    )
+    assert reader_payload is not None, _v3_05f_child_status(
+        "reader", reader_returncode, reader_payload
+    )
+    assert "error" not in executor_payload, executor_payload.get("error")
+    assert "error" not in reader_payload, reader_payload.get("error")
+    # A successful executor must have traversed every boundary and
+    # ended on the final one. Boolean-only operand (the guard-text
+    # pattern): the child-controlled stage value itself is never an
+    # assertion operand — the fixed status message carries it, as one
+    # allowlisted label or the fixed ``unknown`` token.
+    executor_final_stage_ok = (
+        executor_payload.get("stage") == _V3_05F_FINAL_PAYLOAD_STAGE
+    )
+    assert executor_final_stage_ok, _v3_05f_child_status(
+        "executor", executor_returncode, executor_payload
+    )
+
+    # Store-level one-shot shape, proven independently by the parent
+    # across the fresh reader: one flow row, one deployment, one
+    # schedule, exactly one executed flow-run row with exactly one
+    # task-run row (no retry rows), and no reader mutation of any
+    # table.
+    expected_counts = {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 1,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+    assert counts_after_executor == expected_counts, counts_after_executor
+    assert counts_after_reader == counts_after_executor
+
+    # Executor isolation, boundedness, and teardown: no API target
+    # configured outside the runner scope, the settings-resolved
+    # sqlite store at the exact explicit path, no credential-bearing
+    # name reaching the child, one Docket run_at_most strike, the one
+    # test-owned ephemeral API started from the test-owned
+    # OS-assigned-port loopback probe with the runner cycle's
+    # ``PREFECT_API_URL`` scoped to exactly that server and unset
+    # again after it, one bounded Runner cycle, every socket
+    # destination this executor interpreter touched being loopback,
+    # the one owned ephemeral API alive across the whole runner cycle
+    # then reaped by its exact retained handle with no second server,
+    # the engine disposed, the isolated cwd held, no repository file
+    # opened by the executor itself, the owned process group verified
+    # empty by the spawn helper after the natural exit, and the single
+    # scheduled run materialized inside the bounded window with no
+    # successor.
+    assert executor_payload["mode"] == mode
+    assert executor_payload["api_url"] == "None"
+    assert executor_payload["database_url"] == (
+        "sqlite+aiosqlite:///" + str(db_path)
+    )
+    address = urlsplit(executor_payload["server_address"])
+    assert address.hostname == "127.0.0.1", address
+    assert address.port is not None and address.port > 0
+    server_port = address.port
+    # The single API listener is bound to exactly the port the
+    # test-owned ``127.0.0.1:0`` probe obtained (ADR review appendix
+    # item 12), and the runner cycle's scoped API URL is exactly that
+    # one server's URL — so the pinned ``get_client()`` connected to
+    # the already-started test-owned server rather than constructing
+    # a second API process from executor-side fixed-port probes.
+    assert executor_payload["server_probe_port"] == server_port, (
+        executor_payload["server_probe_port"],
+        server_port,
+    )
+    scoped_url = executor_payload["runner_scoped_api_url"]
+    assert scoped_url == executor_payload["server_address"], (
+        executor_payload["server_address"]
+    )
+    scoped_address = urlsplit(scoped_url)
+    assert scoped_address.hostname == "127.0.0.1", scoped_url
+    assert scoped_address.port == server_port, (
+        scoped_url,
+        server_port,
+    )
+    assert executor_payload["credential_names_scrubbed"] == []
+    for host in executor_payload["socket_destinations"]:
+        # Executor-interpreter observation only (the audit hook lives
+        # in that one interpreter); the cross-process boundary is the
+        # inherited-guard evidence asserted below.
+        assert (
+            host in _LOOPBACK_CHILD_HOSTS or str(host).startswith("127.")
+        ), host
+    assert executor_payload["server_running_before_stop"] is True
+    assert isinstance(executor_payload["server_process_pid"], int)
+    assert executor_payload["server_process_pid"] > 0
+    server_pid = executor_payload["server_process_pid"]
+    assert executor_payload["post_stop_server_running"] is False
+    assert executor_payload["server_reaped"] is True
+    assert executor_payload["cwd_isolated"] is True
+    assert executor_payload["repo_opens"] == []
+    assert executor_payload["worker_concurrency"] == 1
+    assert executor_payload["run_at_most_form"] in {
+        "async-context-manager",
+        "coroutine",
+    }
+    assert executor_payload["run_at_most_exited"] is True
+    assert executor_payload["worker_closed"] is True
+    assert executor_payload["docket_closed"] is True
+    assert executor_payload["engine_disposed"] is True
+    assert executor_payload["queued_key"]
+    assert executor_payload["scheduled_time_bounds_ok"] is True
+    assert executor_payload["scheduled_run"]["state_type"] == "SCHEDULED"
+    assert executor_payload["counts_after_fixture"] == {
+        "flow": 1,
+        "flow_run": 0,
+        "task_run": 0,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+    assert executor_payload["counts_after_scheduler"] == {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 0,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+    assert executor_payload["counts_after_successor_window"] == (
+        executor_payload["counts_after_scheduler"]
+    )
+    assert executor_payload["runner_completed"] is True
+    assert executor_payload["counts_after_runner"] == expected_counts
+    # The runner scope restored the ambient API URL when it exited,
+    # and the one retained server handle was still the single running
+    # server after the whole runner cycle.
+    assert executor_payload["api_url_after_scope"] == "None", (
+        executor_payload["api_url_after_scope"]
+    )
+    assert executor_payload["server_running_through_runner"] is True
+
+    # Terminal operational observation for this row, safe fields
+    # only: in the success row the flow and its sole task are terminal
+    # COMPLETED; in the failure row they are terminal FAILED from the
+    # one fixed controlled exception, observable without any secret,
+    # message, parameter, or result read. The at-most-one port-call
+    # bound is enforced fail-closed INSIDE the flow-run process by the
+    # fixture module's own invocation guard (a second call raises), it
+    # is not an independently counted observation here: the one
+    # task-run row with the frozen task name plus the terminal states
+    # above are its observable consequences, and a violation would
+    # flip the flow/task away from the expected terminal type.
+    assert executor_payload["expected_terminal_state_type"] == (
+        expected_terminal_state_type
+    )
+    assert executor_payload["terminal_states"] == {
+        "flow_run": expected_terminal_state_type,
+        "task_run": expected_terminal_state_type,
+    }
+
+    # Exact descendant ownership, two independent surfaces. The
+    # guard's per-process start records (written at interpreter
+    # startup by the inherited sitecustomize, each carrying the
+    # process's Linux /proc start-time ticks — the reuse-proof
+    # identity the cleanup paths verify against /proc and through a
+    # pidfd before any signal) are session-independent identity: they
+    # must include the executor pid, one uvicorn-role
+    # process at the exact pid the executor reported, and EXACTLY ONE
+    # ``python -m prefect.engine`` flow-run process — so a second
+    # flow-run process anywhere in the tree fails here. The executor's
+    # /proc census of its exact owned group supplements this with
+    # group-membership evidence for the API server (the 05D-probed
+    # membership: the ephemeral service lives in the writer's group),
+    # tolerating only that Prefect may start the engine in its own
+    # session; every censused pid must have activated the guard and
+    # no other guard-active Python process may exist.
+    census = executor_payload["descendant_census"]
+    assert census, census
+    server_member = census.get(str(server_pid))
+    assert server_member is not None, census
+    assert "uvicorn" in server_member["cmdline"], server_member
+    guard_records, guard_text = _read_v3_05f_guard_records(guard_root)
+    # Secret-safe assertion shape: the full evidence text is never an
+    # assertion operand or message — pytest's assertion rewriting
+    # would print it (secret marker, hosts, argv prefixes and all) on
+    # failure. The boolean is computed first and only the boolean is
+    # asserted, with a fixed non-sensitive message.
+    guard_text_secret_leak = FIXTURE_SECRET in guard_text
+    assert not guard_text_secret_leak, (
+        "the V3-05F guard evidence text contained a forbidden secret "
+        "marker; the evidence surface is suppressed"
+    )
+    guard_starts = {
+        record["pid"]: record.get("argv")
+        for record in guard_records
+        if record.get("event") == "start"
+    }
+    # The reuse-proof identity datum: every guard start record must
+    # carry integer Linux /proc start-time ticks recorded at guarded
+    # interpreter startup, or the cleanup paths above could never
+    # verify a detached candidate and would fail every cleanup proof
+    # closed. This assertion is boolean-only by construction (no
+    # evidence text is ever an assertion operand or message).
+    guard_start_times = {
+        record["pid"]: record.get("start_time_ticks")
+        for record in guard_records
+        if record.get("event") == "start"
+    }
+    assert set(guard_start_times) == set(guard_starts)
+    assert all(
+        isinstance(ticks, int) and not isinstance(ticks, bool)
+        for ticks in guard_start_times.values()
+    )
+    engine_guard_pids = [
+        pid
+        for pid, argv in guard_starts.items()
+        if argv and "prefect.engine" in argv
+    ]
+    assert len(engine_guard_pids) == 1, sorted(guard_starts.items())
+    assert executor_pid in guard_starts, sorted(guard_starts.items())
+    server_argv = guard_starts.get(server_pid)
+    assert server_argv is not None and "uvicorn" in server_argv, (
+        sorted(guard_starts.items())
+    )
+
+    # Inherited-guard evidence, the R2 cross-process mechanism: the
+    # temp-root sitecustomize guard was imported at interpreter
+    # startup by every Python process of the owned tree, so its
+    # records prove — across processes, not just the executor
+    # interpreter — that no non-loopback connect/connect_ex/bind/
+    # listen was attempted (each denied before the OS call), that no
+    # non-API-role listener or second listener could even reach the
+    # OS call (refused at call time through the uvicorn-role check
+    # and the single tree-wide listen grant, whose one granted record
+    # is exactly the listen row asserted below), that the guard never
+    # failed to install or to record (its fail-closed exit code was
+    # already rejected above), that every bind was loopback (and came
+    # only from the executor itself or the API server, non-API-role
+    # callers being limited to OS-assigned port-0 probes at call
+    # time — never a fixed-port probe, which stays an ordinary
+    # denial per ADR review appendix item 12), and that exactly one
+    # listener exists in the whole tree:
+    # the single test-owned ephemeral API at the exact reported pid
+    # and port. The one documented non-API listener attempt (ADR
+    # review appendix item 11) — the pinned Prefect Runner control
+    # channel's ControlChannel.__aenter__
+    # asyncio.start_server(host="127.0.0.1", port=0) inside the
+    # executor — never reaches the OS either: it is refused at call
+    # time as exactly one fixed expected_listener_refusal answered
+    # with OSError into the pinned control channel's documented
+    # kill-only-cancellation fallback, so no listener is created and
+    # the single listen grant stays untouched for the API server.
+    guard_violations = [
+        record
+        for record in guard_records
+        if record.get("event") == "network_violation"
+    ]
+    guard_errors = [
+        record
+        for record in guard_records
+        if record.get("event") == "guard_error"
+    ]
+    guard_expected_refusals = [
+        record
+        for record in guard_records
+        if record.get("event") == "expected_listener_refusal"
+    ]
+    guard_binds = [
+        record
+        for record in guard_records
+        if record.get("event") == "bind"
+    ]
+    guard_listens = [
+        record
+        for record in guard_records
+        if record.get("event") == "listen"
+    ]
+    assert guard_violations == [], guard_violations
+    assert guard_errors == [], guard_errors
+    # The pinned control-channel refusal, exactly and only once: one
+    # fixed-shape record (event/pid/ppid/host — the loopback host and
+    # never a port, argv, or message), from the executor pid itself
+    # (the process whose Runner.__aenter__ enters the control
+    # channel), on a loopback host. A second refusal of any shape, a
+    # refusal by any other process (the API server or the flow-run
+    # engine), a refusal with any other field shape, or any refusal
+    # off loopback fails here — the guard never permits the listener,
+    # it only classifies this one attempt as expected.
+    assert len(guard_expected_refusals) == 1, guard_expected_refusals
+    (expected_listener_refusal,) = guard_expected_refusals
+    assert set(expected_listener_refusal) == {
+        "event",
+        "pid",
+        "ppid",
+        "host",
+    }, expected_listener_refusal
+    assert expected_listener_refusal["pid"] == executor_pid, (
+        expected_listener_refusal
+    )
+    assert _v3_05f_is_loopback_host(
+        expected_listener_refusal["host"]
+    ), expected_listener_refusal
+    assert len(guard_listens) == 1, guard_listens
+    (api_listener,) = guard_listens
+    assert api_listener["pid"] == server_pid, api_listener
+    assert api_listener["host"] == "127.0.0.1", api_listener
+    assert api_listener["port"] == server_port, (
+        api_listener,
+        server_port,
+    )
+    for record in guard_binds:
+        assert record["pid"] in guard_starts, record
+        assert _v3_05f_is_loopback_host(record["host"]), record
+        assert record["pid"] in {executor_pid, server_pid}, record
+    assert any(
+        record["pid"] == server_pid and record["port"] == server_port
+        for record in guard_binds
+    ), guard_binds
+    # The executor's loopback OS-assigned-port bind records above are
+    # exactly two shapes by design (ADR review appendix item 12): the
+    # test-owned probe whose OS-assigned port the single API server
+    # then binds, and the pinned Runner control channel's own
+    # bind-port-0 attempt — and the assertions already prove neither
+    # became a listener: no other listener exists in the tree than
+    # the single API listen row above, and the pinned
+    # ``find_available_port`` fixed-port 8000–8999 executor probes
+    # never even reach the OS (they stay ordinary fixed-port denials;
+    # the scoped runner API URL leaves ``get_client()`` no reason to
+    # construct a second API process at all).
+    expected_guard_processes = (
+        {executor_pid, server_pid}
+        | {int(pid) for pid in census}
+        | set(engine_guard_pids)
+    )
+    assert set(guard_starts) == expected_guard_processes, (
+        sorted(guard_starts.items()),
+        sorted(expected_guard_processes),
+    )
+
+    # The fresh post-exit reader: exactly the safe fields, both reads
+    # identical, the store unchanged across them, no network event at
+    # all, no credential-bearing name reaching it, the only state file
+    # opened being the exact temporary Prefect SQLite store, no
+    # repository file opened, terminal states for the flow and its
+    # sole frozen-named task matching this row, and the run being the
+    # very one the scheduler materialized (same id and schedule
+    # timestamp as the executor's observation).
+    records = reader_payload["records"]
+    assert reader_payload["counts_before"] == expected_counts
+    assert reader_payload["counts_after"] == expected_counts
+    assert reader_payload["second_read_identical"] is True
+    assert reader_payload["socket_events"] == []
+    assert reader_payload["credential_names_scrubbed"] == []
+    assert records["flow_names"] == [_V3_05F_FLOW_NAME]
+    (reader_flow_run,) = records["flow_runs"]
+    (reader_task_run,) = records["task_runs"]
+    assert set(reader_flow_run) == {
+        "flow_run_id",
+        "name",
+        "state_type",
+        "expected_start_time_utc",
+    }
+    assert set(reader_task_run) == {
+        "task_run_id",
+        "name",
+        "state_type",
+        "flow_run_id",
+    }
+    assert reader_flow_run["flow_run_id"]
+    assert reader_flow_run["name"]
+    assert reader_task_run["task_run_id"]
+    assert reader_flow_run["state_type"] == expected_terminal_state_type
+    assert reader_task_run["name"] == _V3_05F_TASK_NAME
+    assert reader_task_run["state_type"] == expected_terminal_state_type
+    assert reader_task_run["flow_run_id"] == reader_flow_run["flow_run_id"]
+    scheduled_run = executor_payload["scheduled_run"]
+    assert reader_flow_run["flow_run_id"] == scheduled_run["flow_run_id"]
+    assert reader_flow_run["expected_start_time_utc"] == (
+        scheduled_run["scheduled_time_utc"]
+    )
+    assert Path(reader_payload["cwd"]).resolve() == reader_cwd.resolve()
+    assert reader_payload["repo_opens"] == []
+    assert reader_payload["state_opens"], reader_payload
+    unexpected_opens = [
+        path
+        for path in reader_payload["state_opens"]
+        if not path.startswith(os.path.normcase(str(db_path)))
+    ]
+    assert unexpected_opens == [], unexpected_opens
+
+    # Cross-layer invariance: the fixture DomainJob and checkpoint
+    # prefix are value-equal, the whole fixture occurrence and its
+    # continuation projection are digest-equal, and no surface
+    # carries a secret or a semantic claim.
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert semantic_before == (
+        _digest(occurrence),
+        _digest(project_daily_review_sidecar_continuation(occurrence)),
+    )
+    scenario_surfaces = (
+        executor.stdout
+        + executor.stderr
+        + reader.stdout
+        + reader.stderr
+        + json.dumps(executor_payload)
+        + json.dumps(reader_payload)
+    )
+    # Secret-safe assertion shape, exactly as for the guard evidence
+    # above: the concatenated raw child output and payload surface is
+    # never an assertion operand or message — a failing rewrite would
+    # print the whole surface, secret marker and raw child logs
+    # included. Both forbidden-marker checks compute a boolean first
+    # and assert only the boolean, with fixed non-sensitive messages.
+    green_claim_present = "GREEN" in scenario_surfaces
+    assert not green_claim_present, (
+        "a V3-05F scenario surface carried the forbidden GREEN "
+        "semantic token; the full surface is suppressed"
+    )
+    scenario_secret_leak = FIXTURE_SECRET in scenario_surfaces
+    assert not scenario_secret_leak, (
+        "a V3-05F scenario surface carried the forbidden secret "
+        "marker; the full surface is suppressed"
+    )
+
+
+@requires_prefect_poc
+def test_scheduled_execution_controlled_failure_consumes_one_scheduled_run(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The 05F controlled-failure row, complete: the identical bounded
+    # scheduled-execution path in its own fresh temporary Prefect
+    # root, with the deployment entrypoint pointing at the same
+    # test-only fixture module's failure flow. The single flow-run
+    # process invokes the read-only fixture port exactly once and the
+    # port raises the one fixed, non-sensitive controlled exception,
+    # so the flow and its sole task become terminal FAILED with no
+    # retry (exactly one task-run row), no second schedule occurrence,
+    # and no recovery. The failure is observable only as terminal
+    # state types through safe-field surfaces — no exception message,
+    # parameters, results, state payloads, logs, or task inputs are
+    # ever read — and the fresh post-exit reader, unchanged business
+    # and semantic snapshots, the one test-owned ephemeral API started
+    # from the test-owned OS-assigned-port loopback probe with the
+    # runner cycle's PREFECT_API_URL scoped to exactly that server
+    # and unset again after it (ADR review appendix item 12: the
+    # pinned get_client() never constructs a second API process, and
+    # every fixed-port executor probe stays an ordinary denial), the
+    # inherited descendant guard with its
+    # call-time single-listener enforcement and fail-closed evidence
+    # (its fixed exit code is rejected first, so an unrecordable
+    # denial in the flow-run process is CRASHED here — never the
+    # expected FAILED row) plus its one fixed expected_listener_refusal
+    # for the pinned Runner control channel's bind-port-0 attempt
+    # (ADR review appendix item 11: refused before the OS call with an
+    # OSError into the pinned ControlChannel's documented fallback, no
+    # second listener), the natural-exit owned-process gates (the
+    # exact owned process group plus every guard-recorded detached
+    # identity proven gone, with the temporary root preserved whenever
+    # that proof fails), and the no-GREEN/no-secret rules with no raw
+    # child output on any failure surface are identical to the success
+    # row.
+    # Nothing here creates, validates, promotes, or infers a
+    # DailyReviewSidecarSemanticOutcome.
+    if sys.platform != "linux":
+        # 05F isolation boundary (ADR): Linux-only, skipped as a
+        # genuine skip before any Prefect import, environment
+        # mutation, file/process creation, or socket activity.
+        pytest.skip(
+            "V3-05F bounded Prefect scheduled execution is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    state_root = tmp_path / "scheduled-execution-failure-state-root"
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch on resolved paths
+    # only (the 05B rule): inside the OS temp directory, outside the
+    # checkout — disjoint from the repo data/ tree and the domain DB
+    # without enumerating, statting, or opening anything inside them.
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    db_path = state_root / _V3_05F_DB_FILE_NAME
+    reader_cwd = state_root / "reader-cwd"
+    reader_cwd.mkdir()
+    executor_start = tmp_path / "failure-executor-start"
+    executor_start.mkdir()
+    fixture_path = PROJECT_ROOT / _V3_05F_FIXTURE_RELATIVE_PATH
+    assert fixture_path.is_file(), fixture_path
+
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        _run_v3_05f_bounded_execution_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            cleanup_proof=cleanup_proof,
+            mode="failure",
+            expected_terminal_state_type=(
+                _V3_05F_TERMINAL_FAILURE_STATE_TYPE
+            ),
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+
+
+@requires_prefect_poc
+def test_scheduled_execution_success_consumes_one_scheduled_run(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The 05F success row, complete. The scenario: one fresh temporary
+    # Prefect home/SQLite/profile and empty cwd; one synthetic
+    # `daily-review-sidecar` flow and deployment with exactly one
+    # active schedule; at most one `schedule_deployments` execution
+    # creating exactly one scheduled run inside the runner's bounded
+    # prefetch horizon; exactly one test-owned
+    # `prefect.runner.Runner.start(run_once=True)` poll-submit cycle
+    # (concurrency one, finite prefetch) whose single flow-run process
+    # calls an injected read-only fixture port exactly once and gets
+    # its fixed synthetic value back; flow and sole task end terminal
+    # COMPLETED; then — only after the executor, ephemeral API,
+    # in-memory Docket worker, runner, and flow-run process have all
+    # exited — a fresh reader process opens only the temporary Prefect
+    # SQLite file read-only and returns only safe flow/task
+    # identifiers, names, state types, and the schedule timestamp,
+    # with row counts and selected rows proven unchanged across the
+    # read. Never a direct flow call, a manually-created RUNNING
+    # state, the indefinite start() loop, a generic background worker,
+    # or a second schedule occurrence. The executor starts the one
+    # test-owned ephemeral API from a test-owned OS-assigned-port
+    # `127.0.0.1:0` probe (closed immediately, never a listener) and
+    # scopes `PREFECT_API_URL` to that exact server for the runner
+    # cycle alone with Prefect's `temporary_settings`, so the pinned
+    # `get_client()` connects to the already-started server and never
+    # constructs a second API process — its fixed-port 8000–8999
+    # `find_available_port` executor probes stay ordinary guard
+    # denials (ADR review appendix item 12) — while the flow-run
+    # subprocess inherits the scoped URL through the current settings
+    # and the ambient API URL is unset before and after the scope.
+    # The executor runs under a
+    # temporary-root sitecustomize guard inherited by every Python
+    # process of its owned tree (uvicorn API server and flow-run
+    # engine included): every non-loopback connect/connect_ex/bind/
+    # listen is refused before the OS call, every listener but the
+    # one test-owned API is refused at call time (uvicorn role plus
+    # the single tree-wide grant), the one documented non-API listener
+    # attempt — the pinned Runner control channel's
+    # bind-port-0 loopback listener (ADR review appendix item 11) —
+    # is refused before the OS call as exactly one fixed
+    # expected_listener_refusal from the executor pid with an OSError
+    # into the pinned ControlChannel's kill-only-cancellation
+    # fallback, so no second listener ever exists, an unrecordable
+    # guard event fails
+    # the whole guarded process closed with a fixed exit code the
+    # scenario rejects, the guard's evidence must show exactly one
+    # listener — the one test-owned loopback API at the exact
+    # reported pid/port, the exact port the test's own probe obtained
+    # — and the exact owned processes are proven
+    # gone after the natural exit before any store read or
+    # temporary-root removal (the owned process group plus every
+    # guard-recorded detached identity, with the temporary root
+    # preserved whenever that cleanup proof fails); on timeout the
+    # same exact ownership is enforced terminally — one group SIGKILL,
+    # pidfd-delivered SIGKILLs only for detached identities whose
+    # recorded start-time ticks are re-verified live through the
+    # pinned handle, and a bounded reaping of the direct child
+    # independent of pipe EOF; no
+    # failure surface carries raw child
+    # output. The port fake has no network
+    # client, credential, repository/store handle, filesystem path, or
+    # business writer, and the DomainJob, checkpoint prefix, and
+    # semantic sentinel must compare equal before and after — nothing
+    # here creates, validates, promotes, or infers a
+    # DailyReviewSidecarSemanticOutcome or GREEN claim.
+    if sys.platform != "linux":
+        # 05F isolation boundary (ADR): Linux-only, skipped as a
+        # genuine skip before any Prefect import, environment
+        # mutation, file/process creation, or socket activity — never
+        # an inert return that would pass silently on other platforms.
+        pytest.skip(
+            "V3-05F bounded Prefect scheduled execution is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    state_root = tmp_path / "scheduled-execution-state-root"
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch on resolved paths
+    # only (the 05B rule): inside the OS temp directory, outside the
+    # checkout — disjoint from the repo data/ tree and the domain DB
+    # without enumerating, statting, or opening anything inside them.
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    db_path = state_root / _V3_05F_DB_FILE_NAME
+    reader_cwd = state_root / "reader-cwd"
+    reader_cwd.mkdir()
+    executor_start = tmp_path / "executor-start"
+    executor_start.mkdir()
+    fixture_path = PROJECT_ROOT / _V3_05F_FIXTURE_RELATIVE_PATH
+    assert fixture_path.is_file(), fixture_path
+
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        # The complete shared scenario body (see the helper docstring
+        # for the pinned execution order and every assertion); this
+        # test owns only the fresh-root setup above and the exact
+        # cleanup in the retained finally below.
+        _run_v3_05f_bounded_execution_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            cleanup_proof=cleanup_proof,
+            mode="success",
+            expected_terminal_state_type=_V3_05F_TERMINAL_STATE_TYPE,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
