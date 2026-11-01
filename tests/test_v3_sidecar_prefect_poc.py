@@ -7900,6 +7900,29 @@ async def _main():
                 limit=1,
                 prefetch_seconds=300,
             )
+            # The runner-temp isolation is proven, not assumed (ADR
+            # review appendix item 17): the parent pinned this child's
+            # TMPDIR to the scenario state root, and the pinned 3.8.8
+            # Runner constructor has already resolved its storage
+            # directory through tempfile.gettempdir() — the directory
+            # whose mkdir is the FIRST operation inside the pinned
+            # Runner.__aenter__ — so it must lie beneath the resolved
+            # state root HERE, before that mkdir can ever run against
+            # an unwritable shared temp location. Boolean-only
+            # operand with fixed no-path failure text: neither the
+            # runner's temp directory nor the state root is ever an
+            # assertion operand or message, and a pinned installation
+            # that stopped exposing the attribute fails here
+            # class-only under the retained construction label.
+            runner_tmp_under_state_root = os.path.realpath(
+                os.fspath(runner._tmp_dir)
+            ).startswith(
+                os.path.realpath(os.fspath(state_root)) + os.sep
+            )
+            assert runner_tmp_under_state_root, (
+                "the pinned Prefect Runner resolved its temporary "
+                "storage directory outside the scenario state root"
+            )
             _enter_stage("runner-deployment-registration")
             # Register ONLY the already-created synthetic
             # deployment row with the Runner — no second
@@ -8830,6 +8853,7 @@ def _spawn_v3_05f_child(
     role: str,
     arguments: list,
     spawn_cwd: Path,
+    temp_root: Path,
     deadline_seconds: int,
     cleanup_proof: _V3_05FCleanupProof,
     guard_root: Path | None = None,
@@ -8880,6 +8904,26 @@ def _spawn_v3_05f_child(
     guard — for it the single group kill plus direct-child reap is the
     complete ownership proof).
 
+    ``temp_root`` pins the copied environment's ``TMPDIR`` to exactly
+    one test-owned temporary root (replacing, never extending, any
+    ambient ``TMPDIR`` value): the pinned Prefect 3.8.8
+    ``Runner.__init__`` resolves its storage directory through
+    ``Path(tempfile.gettempdir()) / "runner_storage" / str(uuid4())``
+    at construction, and that directory's ``mkdir`` is the FIRST
+    operation inside the pinned ``Runner.__aenter__`` — before the
+    loop, client, or any other setup milestone — so without the pin
+    the executor (and, through inheritance, the ephemeral API and
+    flow-run engine descendants) would create runner temp storage
+    under the runner environment's shared temp location, which need
+    not be writable (ADR review appendix item 17). With the pin every
+    ``tempfile``-resolved temporary path of the owned tree stays
+    inside the scenario's isolated state root, the executor proves
+    the pinned Runner's resolved temp directory beneath that root
+    immediately after construction, and the scenario's existing
+    state-root removal covers the created directory too. Only this
+    scenario's children are created by this function, so the pin
+    affects no other process.
+
     Failure surfaces carry no raw child output: the timeout branch
     reports only fixed facts — the role, the bounded deadline, the
     signal kinds and counts, the direct child's integer return code,
@@ -8902,6 +8946,17 @@ def _spawn_v3_05f_child(
         if not _v3_05f_unsafe_env_name(name)
     }
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    # The runner-temp isolation pin (ADR review appendix item 17): the
+    # copied environment's TMPDIR is REPLACED — never extended — with
+    # the scenario's explicit temporary root, because the pinned
+    # Prefect 3.8.8 Runner constructor resolves its storage directory
+    # through tempfile.gettempdir() and that directory's mkdir is the
+    # first operation inside Runner.__aenter__, so every executor,
+    # API-server, and flow-run-engine temporary path resolved through
+    # the tempfile machinery stays inside the isolated state root
+    # instead of a runner-environment shared temp location that need
+    # not be writable.
+    environment["TMPDIR"] = str(temp_root)
     if guard_root is not None:
         environment["PYTHONPATH"] = str(guard_root)
     process = subprocess.Popen(
@@ -9331,6 +9386,7 @@ def _run_v3_05f_bounded_execution_scenario(
             mode,
         ],
         spawn_cwd=executor_start,
+        temp_root=state_root,
         deadline_seconds=_V3_05F_EXECUTOR_DEADLINE_SECONDS,
         cleanup_proof=cleanup_proof,
         guard_root=guard_root,
@@ -9347,6 +9403,7 @@ def _run_v3_05f_bounded_execution_scenario(
             FIXTURE_SECRET,
         ],
         spawn_cwd=reader_cwd,
+        temp_root=state_root,
         deadline_seconds=_V3_05F_READER_DEADLINE_SECONDS,
         cleanup_proof=cleanup_proof,
     )

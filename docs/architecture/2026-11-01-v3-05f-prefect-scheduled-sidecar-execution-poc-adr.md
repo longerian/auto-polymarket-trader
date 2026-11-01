@@ -893,3 +893,65 @@ rounds; no frozen plan above changes.
     and the delivery gate's pre-merge conditions remain unmet and
     unchanged. No frozen assertion was weakened and no failure path
     was converted to a pass by this validation.
+17. **Runner temp-storage isolation corrected after the first
+    exact-head GitHub CI run: the focused failure's safe stage and
+    error class only, the pinned Runner constructor and
+    first-`__aenter__`-mkdir source lines, why the isolated WSL
+    validation could not expose the dependency, the disposable
+    `TMPDIR=state_root` success diagnostic, and the applied
+    environment pin plus post-construction proof — implemented, not
+    yet CI-validated (fourteenth review round; append-only).** The
+    exact-head `focused-tests` run for PR #505 at head
+    `838bb99a203788df5fb3ded9b0bb0712f6945acc` failed the two
+    scheduled 05F cases (530 other cases passed) on identical safe
+    surfaces — executor return code 1, payload present, retained
+    stage `runner-context-entry`, payload error class
+    `PermissionError` — and nothing else was surfaced or read: those
+    surfaces carry no message, log, traceback, or process output, and
+    none was fetched for this record. The `v3-characterization` check
+    passed at the same head; `full-suite` was still running when this
+    item was recorded and its outcome is deliberately not claimed
+    here. Codex's pinned-source diagnosis (Prefect 3.8.8):
+    `Runner.__init__` sets
+    `_tmp_dir = Path(tempfile.gettempdir()) / "runner_storage" /
+    str(uuid4())`, and the FIRST operation of `Runner.__aenter__` is
+    `self._tmp_dir.mkdir(parents=True, exist_ok=True)` — before the
+    `_loop` assignment and every later client/context setup milestone
+    — so the retained opening stage label correctly localized the CI
+    runner environment's shared temp location being unwritable, that
+    one `mkdir` being exactly the work item 9's stage map places
+    under `runner-context-entry`. The thirteenth-round isolated WSL
+    validation (item 16) could not expose this because that distro's
+    shared temp location is writable: the executed code path was
+    identical and only the environment differed, so both scheduled
+    cases passed there while leaving the scenario silently dependent
+    on an ambient environment property it never asserted. Codex
+    confirmed the diagnosis with one disposable Linux copy that
+    changed only the executor child's `TMPDIR` to the scenario's
+    existing `state_root`: the success scheduled case passed there
+    (`1 passed`), and no state-root or external runner-temp data was
+    touched by that diagnostic. The applied correction makes the
+    dependency an owned scenario property instead of an ambient one:
+    `_spawn_v3_05f_child` gained an explicit `temp_root` keyword
+    whose value — the scenario `state_root`, passed at both the
+    executor and the reader call site — REPLACES any ambient `TMPDIR`
+    in the child's copied environment (this function creates only
+    this scenario's children), so the pinned Runner constructor
+    resolves its storage directory beneath the isolated state root
+    and the ephemeral API server and flow-run engine descendants
+    inherit the same pin through their copied environments; and the
+    executor now proves the isolation rather than assuming it, with
+    one boolean-only assertion immediately after the pinned Runner's
+    construction that the resolved `_tmp_dir` lies beneath the
+    resolved `state_root`, carrying fixed no-path failure text.
+    Nothing was suppressed or weakened: `PermissionError` remains a
+    hard failure, every existing parent state-root/temp/repository
+    separation check, guard gate, cleanup proof, and assertion is
+    unchanged, and no failure path was converted to a pass. Status,
+    stated without overclaiming: the change is implemented in the
+    worktree only; it still awaits Codex's exact-head Linux
+    validation and the outcomes of all three PR checks
+    (`focused-tests`, `v3-characterization`, `full-suite`) at the new
+    head — this item claims no CI result as fixed or passed, no
+    commit or push has been made for it, and the delivery gate's
+    pre-merge conditions remain unmet and unchanged.
