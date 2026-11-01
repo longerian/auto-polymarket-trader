@@ -495,12 +495,14 @@ def test_issue102_capacity_view_fields_and_overload_diagnostic(operations):
 def test_issue102_capacity_pressure_warning_threshold(operations):
     kickoff = NOW + timedelta(hours=6)
     run_ids = _five_same_slot(operations, kickoff)
-    for run_id in run_ids.values():
-        _set_required_action(operations, run_id, "research_t2")
-    # 5 required heavy steps; exactly 2700s of usable window left ->
-    # 3 dispatch slots per worker x 3 lanes = 9 capacity -> 5/9 =
-    # 0.5556 < 0.8 (and required <= capacity): no overload. Test uses the
-    # pressure-threshold check on utilization math with 3 lanes (2026-10-31).
+    # 8 required heavy steps (3x research_t24 @ 2 steps + 2x research_t2
+    # @ 1 step); exactly 2700s of usable window left -> 3 dispatch slots
+    # per worker x 3 lanes = 9 capacity -> 8/9 ~= 0.8889 >= 0.8 (and
+    # required <= capacity): the pressure WARNING path, not critical.
+    for market in ("market-a", "market-b", "market-c"):
+        _set_required_action(operations, run_ids[market], "research_t24")
+    for market in ("market-d", "market-e"):
+        _set_required_action(operations, run_ids[market], "research_t2")
     now = kickoff - timedelta(minutes=46)
     views = t2_capacity_view(operations, now=now)
     assert len(views) == 1
@@ -508,15 +510,16 @@ def test_issue102_capacity_pressure_warning_threshold(operations):
     assert view["remaining_window_seconds"] == 2700
     assert view["remaining_dispatch_slots_per_worker"] == 3
     assert view["capacity_slots"] == 9
-    assert view["estimated_remaining_heavy_steps"] == 5
-    assert view["utilization"] == round(5 / 9, 4)
-    assert view["severity"] is None  # 5/9 below pressure threshold with 3 lanes
+    assert view["estimated_remaining_heavy_steps"] == 8
+    assert view["utilization"] == round(8 / 9, 4)
+    assert view["severity"] == "t2_capacity_pressure"
     dispatch_due_t2_work(operations, now=now)
     row = operations.conn.execute(
         "SELECT code, severity FROM diagnostics WHERE status = 'open' "
         "AND code = 't2_capacity_pressure'"
     ).fetchone()
-    assert row is None  # no pressure diagnostic at 5/9 with 3 lanes
+    assert row is not None
+    assert row["severity"] == "warning"
 
 
 def test_issue102_capacity_cleared_resolves_open_diagnostic(operations):
