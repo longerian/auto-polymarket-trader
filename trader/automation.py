@@ -118,7 +118,7 @@ T2_DISPATCH_MAX_FAILURES = 3
 # same SQLite authority (safe concurrent CAS lookahead, batch stays 1
 # per lane). Lane registration is an operator-side fixed cron step —
 # see openclaw/cron/cron-manifest.yaml and docs/automation.md.
-T2_WORKER_CONCURRENCY = 3  # 2026-10-31: Lane C registered (operator), aligns capacity accounting
+T2_WORKER_CONCURRENCY = 4  # 2026-11-01: Lane D registered (operator), aligns capacity accounting
 # Issue #102 P0-C: bounded claim lookahead. Two concurrent lanes may
 # both SELECT the same head row; the loser's CAS returns rowcount=0 and
 # must fall through to the NEXT eligible row instead of idling the

@@ -468,7 +468,7 @@ def test_issue102_capacity_view_fields_and_overload_diagnostic(operations):
         _set_required_action(operations, run_ids[market], "research_t2")
 
     # Late in the window: ~17 minutes of usable window left -> 1 slot
-    # per worker x 3 lanes = 3 capacity slots < 7 required heavy steps.
+    # per worker x 4 lanes = 4 capacity slots < 7 required heavy steps.
     now = kickoff - timedelta(minutes=18)
     views = t2_capacity_view(operations, now=now)
     assert len(views) == 1  # one cohort, one deadline
@@ -495,23 +495,22 @@ def test_issue102_capacity_view_fields_and_overload_diagnostic(operations):
 def test_issue102_capacity_pressure_warning_threshold(operations):
     kickoff = NOW + timedelta(hours=6)
     run_ids = _five_same_slot(operations, kickoff)
-    # 8 required heavy steps (3x research_t24 @ 2 steps + 2x research_t2
-    # @ 1 step); exactly 2700s of usable window left -> 3 dispatch slots
-    # per worker x 3 lanes = 9 capacity -> 8/9 ~= 0.8889 >= 0.8 (and
-    # required <= capacity): the pressure WARNING path, not critical.
-    for market in ("market-a", "market-b", "market-c"):
+    # 10 required heavy steps (5x research_t24 @ 2 steps); exactly
+    # 2700s of usable window left -> 3 dispatch slots per worker x 4
+    # lanes = 12 capacity -> 10/12 ~= 0.8333 >= 0.8 (and required <=
+    # capacity): the pressure WARNING path, not critical (2026-11-01
+    # lane D: raised demand so the warning path stays exercised).
+    for market in ("market-a", "market-b", "market-c", "market-d", "market-e"):
         _set_required_action(operations, run_ids[market], "research_t24")
-    for market in ("market-d", "market-e"):
-        _set_required_action(operations, run_ids[market], "research_t2")
     now = kickoff - timedelta(minutes=46)
     views = t2_capacity_view(operations, now=now)
     assert len(views) == 1
     view = views[0]
     assert view["remaining_window_seconds"] == 2700
     assert view["remaining_dispatch_slots_per_worker"] == 3
-    assert view["capacity_slots"] == 9
-    assert view["estimated_remaining_heavy_steps"] == 8
-    assert view["utilization"] == round(8 / 9, 4)
+    assert view["capacity_slots"] == 12
+    assert view["estimated_remaining_heavy_steps"] == 10
+    assert view["utilization"] == round(10 / 12, 4)
     assert view["severity"] == "t2_capacity_pressure"
     dispatch_due_t2_work(operations, now=now)
     row = operations.conn.execute(
