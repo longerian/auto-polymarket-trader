@@ -99,6 +99,7 @@ jobs:
           tests/test_strategy_versions.py
           tests/test_packaging.py
           tests/test_v3_sidecar_prefect_poc.py
+          tests/test_v3_05e3_prefect_scheduler.py
           -q
       - name: Remove the per-run POC venv
         # Scoped to exactly the mktemp-generated directory published in
