@@ -34,6 +34,12 @@ v3-prefect-poc = [
     # server during synthetic flow metadata insertion; 2.0.44 is the version
     # the previously validated POC setup used.
     "sqlalchemy==2.0.44",
+    # Direct pin, rationale + evidence in the V3-05E3 ADR: Prefect 3.8.8
+    # declares pydocket>=0.23.1 with no upper bound and Docket is the
+    # autonomous execution substrate of the fixture-only scheduler probe;
+    # the ADR's pre-probe resolution evidence recorded exactly 0.27.1
+    # (whose memory:// URL resolves to the in-process BurnerRedis).
+    "pydocket==0.27.1",
 ]
 
 [tool.hatch.build.targets.wheel]

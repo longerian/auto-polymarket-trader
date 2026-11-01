@@ -443,11 +443,18 @@ POC_FASTAPI_MAX_EXCLUSIVE_VERSION = "0.155"
 #: optional extra. The pre-import gate must therefore prove the
 #: exact pin from distribution metadata before any Prefect import.
 POC_REQUIRED_SQLALCHEMY_VERSION = "2.0.44"
+#: pydocket is pinned by the extra at the exact resolved version the
+#: V3-05E3 ADR recorded for the Docket-worker scheduler probe; it is
+#: part of this module's extra mirror (lockstep with
+#: ``pyproject.toml``) while the loader window above stays governed by
+#: the Prefect/FastAPI/SQLAlchemy trio this POC imports.
+POC_REQUIRED_PYDOCKET_VERSION = "0.27.1"
 
 _POC_REQUIRED_PREFECT_KEY = (3, 8, 8)
 _POC_FASTAPI_MIN_KEY = (0, 139)
 _POC_FASTAPI_MAX_EXCLUSIVE_KEY = (0, 155)
 _POC_REQUIRED_SQLALCHEMY_KEY = (2, 0, 44)
+_POC_REQUIRED_PYDOCKET_KEY = (0, 27, 1)
 
 
 def _numeric_version_key(version: str) -> tuple[int, ...] | None:
@@ -1199,10 +1206,13 @@ def test_production_install_does_not_require_prefect() -> None:
     # sqlalchemy pin: an unbounded install resolves 2.1.6, whose API breaks
     # the prefect 3.8.8 server during synthetic flow metadata insertion (see
     # the V3-05E2 ADR for the measured evidence).
+    # pydocket pin: exact resolved Docket version of the V3-05E3
+    # background-scheduler probe (see the V3-05E3 ADR).
     assert extras["v3-prefect-poc"] == [
         "prefect==3.8.8",
         "fastapi>=0.139,<0.155",
         "sqlalchemy==2.0.44",
+        "pydocket==0.27.1",
     ]
 
 
@@ -1546,6 +1556,7 @@ def test_dependency_window_mirrors_the_pinned_extra_and_its_keys() -> None:
             f"<{POC_FASTAPI_MAX_EXCLUSIVE_VERSION}"
         ),
         f"sqlalchemy=={POC_REQUIRED_SQLALCHEMY_VERSION}",
+        f"pydocket=={POC_REQUIRED_PYDOCKET_VERSION}",
     ]
     assert _numeric_version_key(POC_REQUIRED_PREFECT_VERSION) == (
         _POC_REQUIRED_PREFECT_KEY
@@ -1557,6 +1568,9 @@ def test_dependency_window_mirrors_the_pinned_extra_and_its_keys() -> None:
     assert _numeric_version_key(
         POC_REQUIRED_SQLALCHEMY_VERSION
     ) == _POC_REQUIRED_SQLALCHEMY_KEY
+    assert _numeric_version_key(POC_REQUIRED_PYDOCKET_VERSION) == (
+        _POC_REQUIRED_PYDOCKET_KEY
+    )
 
 
 def test_loader_declines_stale_ambient_versions_before_any_import(
