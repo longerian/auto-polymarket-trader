@@ -16,11 +16,17 @@ OS-internal event-loop ``socketpair()`` needs no allowlisting because
 the native Linux ``socket.socketpair()`` never passes through those
 surfaces, and CPython's internal socketpair implementation is never
 profiled, patched, or identity-matched), keeps only an explicit minimal
-allowlisted environment (``PATH``/``LANG``/``LC_ALL`` when present,
+allowlisted environment (``PATH``/``LANG``/``LC_ALL`` plus the
+interpreter's own dynamic-loader path ``LD_LIBRARY_PATH`` when present,
 bytecode writing off, ``HOME``/``TMPDIR`` redirected to its temporary
 root or cwd — every other inherited name, credentials included, is
 refused and cleared before the first Prefect import, and no
-environment value is ever rendered), pins only the required settings
+environment value is ever rendered; the loader path is structural, not
+state: dropping it makes this child load a different CPython shared
+core than the parent that spawned it, which dies with a native
+``SIGSEGV`` before any Python evidence can exist — the recorded
+``sys.version`` equality between each child and its parent is the
+guard), pins only the required settings
 (temporary home and profiles path, explicit temporary SQLite store,
 analytics and UI off, and the seven scheduler controls including
 ``PT0S``/``PT5M`` and the 3600 s loop interval), enters an empty
@@ -222,15 +228,44 @@ _REFUSED_SOCKET_METHODS: tuple[str, ...] = (
 #: telemetry) is cleared before it can reach Prefect, and the
 #: credential-like-entry assertion below proves it without ever
 #: recording any environment VALUE.
+#:
+#: ``LD_LIBRARY_PATH`` is structural in exactly the ``PATH`` sense: it
+#: is the dynamic loader's search path for the interpreter's own
+#: ``libpython`` shared core, so it selects *which CPython core* the
+#: child executes rather than carrying any Prefect state or
+#: credential. It is passed through only when present, so a
+#: self-contained interpreter (one whose core resolves without a
+#: loader path) keeps the child environment unchanged. Dropping it is
+#: not neutral on this repository's Linux CI runner: that runner's
+#: tool-cache CPython 3.12.14 binary carries a ``RUNPATH`` naming its
+#: build host's ``/opt/hostedtoolcache`` library directory (absent on
+#: the runner), so ``actions/setup-python`` exports the tool cache's
+#: real ``lib`` directory through this exact variable and the parent
+#: process loads its true 3.12.14 core only through it. A child whose
+#: scrubbed environment drops the variable falls back to the
+#: distribution's 3.12.3 core in the loader cache and executes it
+#: beside the tool cache's 3.12.14 stdlib and extension modules — a
+#: natively inconsistent interpreter that died with ``SIGSEGV``
+#: (returncode -11, empty stdout and stderr, sub-second) inside the
+#: first deferred Prefect import — before any Python exception,
+#: traceback, or result line could exist. The recorded
+#: ``sys.version`` equality between each child and its parent is the
+#: fail-closed guard for exactly that mismatch.
 CHILD_ENV_ALLOWLIST_NAMES: tuple[str, ...] = (
     "PATH",
     "LANG",
     "LC_ALL",
+    "LD_LIBRARY_PATH",
     "PYTHONDONTWRITEBYTECODE",
     "HOME",
     "TMPDIR",
 )
-_PASSTHROUGH_ENV_NAMES: tuple[str, ...] = ("PATH", "LANG", "LC_ALL")
+_PASSTHROUGH_ENV_NAMES: tuple[str, ...] = (
+    "PATH",
+    "LANG",
+    "LC_ALL",
+    "LD_LIBRARY_PATH",
+)
 
 #: Credential-like name/value tokens. Matching entries are reported by
 #: NAME only — no environment value is ever rendered, recorded, or
@@ -248,8 +283,11 @@ _CREDENTIAL_LIKE_TOKENS: tuple[str, ...] = (
 )
 #: ``PATH`` is allowlisted as structural; its value is an arbitrary
 #: host path, so it is exempt from VALUE scanning (its NAME is still
-#: scanned, like every name).
-_VALUE_SCAN_EXEMPT_NAMES = frozenset({"PATH"})
+#: scanned, like every name). ``LD_LIBRARY_PATH`` is exempt for the
+#: same reason: it is a colon-separated list of arbitrary host library
+#: directories, structurally incapable of carrying a credential and
+#: identical to the path the spawning parent itself already runs under.
+_VALUE_SCAN_EXEMPT_NAMES = frozenset({"PATH", "LD_LIBRARY_PATH"})
 
 #: The bounded window for cancelling and reaping anything still left
 #: on the retained event loop before it is closed.
@@ -265,11 +303,16 @@ def minimal_child_environment(
     """Pure: the explicit minimal child environment of one boundary.
 
     Carries only the allowlisted structural names — ``PATH``/``LANG``/
-    ``LC_ALL`` when present in ``source`` (the caller's environment),
-    bytecode writing off, and ``HOME``/``TMPDIR`` redirected to the
-    child's own temporary root or cwd — and asserts first that the
-    result carries no credential-like name or value (names only in any
-    failure text; values are never rendered).
+    ``LC_ALL`` and the interpreter's own dynamic-loader path
+    ``LD_LIBRARY_PATH`` when present in ``source`` (the caller's
+    environment), bytecode writing off, and ``HOME``/``TMPDIR``
+    redirected to the child's own temporary root or cwd — and asserts
+    first that the result carries no credential-like name or value
+    (names only in any failure text; values are never rendered). The
+    loader path is kept so the child resolves the same CPython shared
+    core as the parent that spawns it; a child without it can load a
+    different core than its stdlib and extensions and crash natively
+    before emitting any evidence.
     """
 
     ambient = os.environ if source is None else source
@@ -1253,6 +1296,10 @@ def run_probe(state_root_argument: str, secret: str) -> int:
     payload = {
         "role": "probe",
         "platform": sys.platform,
+        # Interpreter identity: the parent asserts this equals its own
+        # ``sys.version``, so a loader-path mismatch that made this
+        # child run a different CPython core than the parent (and then
+        # die natively at the first Prefect import) cannot pass.
         "python": sys.version,
     }
     exit_code = 0
@@ -1327,6 +1374,10 @@ def run_reader(db_path_argument: str, secret: str) -> int:
         "role": "reader",
         "cwd": os.getcwd(),
         "inherited_env_names": inherited_names,
+        # Interpreter identity: the reader must run the same CPython
+        # core as the probe that spawned it (a loader-path mismatch
+        # would show up here as a different ``sys.version``).
+        "python": sys.version,
     }
     record: dict | None = None
     exit_code = 0

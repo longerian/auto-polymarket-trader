@@ -18,10 +18,15 @@ The scenario runs the probe in its own isolated child process (the
 test-only harness ``tests/v3_05e3_prefect_scheduler_probe.py``) with a
 fresh OS temporary root outside the checkout, an empty isolated cwd
 inside it, an explicit minimal allowlisted environment at every process
-boundary (``PATH``/``LANG``/``LC_ALL`` when present, bytecode writing
+boundary (``PATH``/``LANG``/``LC_ALL`` plus the interpreter's own
+dynamic-loader path ``LD_LIBRARY_PATH`` when present, bytecode writing
 off, ``HOME``/``TMPDIR`` redirected to each temp root/cwd — every other
 inherited name, credentials included, refused and cleared before the
-first Prefect import, with no environment value ever rendered), only
+first Prefect import, with no environment value ever rendered, and the
+loader path passed through so each child loads the same CPython shared
+core as its parent, asserted as ``sys.version`` equality at both child
+boundaries because a child that silently loaded a different core dies
+with ``SIGSEGV`` before any Python evidence can exist), only
 the required settings pinned (temp home/profiles, explicit temp SQLite
 store, analytics/UI off, the seven scheduler controls including
 ``PT0S``/``PT5M`` and the 3600 s loop interval), a read-only fresh
@@ -716,11 +721,66 @@ def _remove_state_root_bounded(state_root: Path) -> None:
             time.sleep(0.1)
 
 
-def _parse_probe_payload(stdout: str) -> dict:
+#: Bounded per-stream diagnostic tail (characters) reported on a probe
+#: child failure: finite evidence without unbounded output dumps.
+_PROBE_DIAGNOSTIC_TAIL_CHARACTERS = 4000
+
+
+def _bounded_child_stream(name: str, stream: str) -> str:
+    """Bounded, safe description of one probe child stream.
+
+    The child's own environment is the explicit allowlist only (no
+    inherited credentials can reach its output), so the raw tail is
+    safe to report; the character bound keeps every failure message
+    finite even if a child emitted an unbounded stream before dying.
+    """
+
+    if not stream:
+        return f"{name}: <empty>"
+    tail = stream[-_PROBE_DIAGNOSTIC_TAIL_CHARACTERS:]
+    return f"{name}: <{len(stream)} chars total, tail>\n{tail}"
+
+
+def _probe_child_failure_report(
+    returncode: int, stdout: str, stderr: str
+) -> str:
+    """Exact child return code plus bounded, safe stream tails.
+
+    A negative returncode is reported as its exact termination signal
+    (kill or native crash: no Python traceback can exist for it), so a
+    missing marker is never the only evidence a failure leaves behind.
+    """
+
+    if returncode < 0:
+        code_note = (
+            f"returncode={returncode} "
+            f"(terminated by signal {-returncode}: killed or native "
+            "crash, so no Python traceback can exist for it)"
+        )
+    else:
+        code_note = (
+            f"returncode={returncode} (clean exit with no result line)"
+        )
+    return (
+        "V3-05E3 probe child failure: "
+        + code_note
+        + "\n"
+        + _bounded_child_stream("stdout", stdout)
+        + "\n"
+        + _bounded_child_stream("stderr", stderr)
+    )
+
+
+def _parse_probe_payload(
+    stdout: str, failure_context: str
+) -> dict:
     for line in stdout.splitlines():
         if line.startswith(PROBE_RESULT_MARK):
             return json.loads(line[len(PROBE_RESULT_MARK):])
-    raise AssertionError("missing V3-05E3-PROBE result line in child output")
+    raise AssertionError(
+        "missing V3-05E3-PROBE result line in child output; "
+        + failure_context
+    )
 
 
 def _load_probe_helper():
@@ -873,13 +933,18 @@ def test_minimal_child_environment_is_an_allowlist_without_credentials(
     # HOME/TMPDIR redirected into the child's own temp root/cwd — no
     # other inherited name survives — and the builder refuses any
     # credential-like NAME or VALUE, reporting names only (never a
-    # value) in its failure.
+    # value) in its failure. The dynamic-loader path is one of the
+    # structural names: it selects which CPython shared core the child
+    # loads, so it passes through verbatim (its value is a host library
+    # path list, value-scan-exempt exactly like ``PATH``), and it is
+    # carried only when the caller's environment has it.
     helper = _load_probe_helper()
     home = tmp_path / "child-home"
     tmpdir = tmp_path / "child-tmp"
     hostile_source = {
         "PATH": "/usr/bin:/bin",
         "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/opt/toolchain/Python/3.12.14/x64/lib",
         "PREFECT_API_URL": "https://hostile.example/api",
         "PREFECT_API_KEY": "hostile-key-value",
         "AWS_SECRET_ACCESS_KEY": "hostile-secret-value",
@@ -893,10 +958,21 @@ def test_minimal_child_environment_is_an_allowlist_without_credentials(
     assert environment == {
         "PATH": "/usr/bin:/bin",
         "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/opt/toolchain/Python/3.12.14/x64/lib",
         "PYTHONDONTWRITEBYTECODE": "1",
         "HOME": str(home),
         "TMPDIR": str(tmpdir),
     }
+    # A caller without a loader path (a self-contained interpreter that
+    # resolves its own core) passes none: nothing is invented here.
+    without_loader_path = {
+        name: value
+        for name, value in hostile_source.items()
+        if name != "LD_LIBRARY_PATH"
+    }
+    assert "LD_LIBRARY_PATH" not in helper.minimal_child_environment(
+        home=home, tmpdir=tmpdir, source=without_loader_path
+    )
     # Credential-like names refuse regardless of value; credential-like
     # values refuse regardless of name (the detector matches whole
     # tokens like ``token``, so the test value is a credential-like
@@ -1102,8 +1178,19 @@ def test_one_docket_worker_scheduler_materializes_one_scheduled_run(
                 f"(reaped={process.poll() is not None})"
             )
         assert process.poll() is not None, "probe child not reaped"
-        payload = _parse_probe_payload(stdout)
-        assert process.returncode == 0, stdout + stderr
+        # Return code first, with the exact signal plus bounded stream
+        # tails: a hard-killed or natively crashed child emits no result
+        # line and no traceback, so the failure report must carry the
+        # return code and both streams itself (never only the marker's
+        # absence). The child's environment is the explicit allowlist
+        # only, so its output cannot contain inherited credentials.
+        assert process.returncode == 0, _probe_child_failure_report(
+            process.returncode, stdout, stderr
+        )
+        payload = _parse_probe_payload(
+            stdout,
+            _probe_child_failure_report(process.returncode, stdout, stderr),
+        )
         assert "error" not in payload, payload["error"]
 
         # Independent parent-side store verification, before any
@@ -1128,6 +1215,17 @@ def test_one_docket_worker_scheduler_materializes_one_scheduled_run(
     # -- child-environment and protocol evidence
     assert payload["platform"] == "linux", payload["platform"]
     assert payload["cwd_isolated"] is True, payload
+    # Interpreter identity at the probe boundary: the child runs the
+    # parent's own ``sys.executable``, so its CPython core — reported
+    # by ``sys.version`` — must be the parent's. A dropped
+    # dynamic-loader path (``LD_LIBRARY_PATH``) makes a toolchain-venv
+    # child load a different core than its stdlib and extensions, and
+    # that child dies with ``SIGSEGV`` before emitting any evidence;
+    # this equality is the fail-closed guard for that whole class.
+    assert payload["python"] == sys.version, (
+        payload["python"],
+        sys.version,
+    )
     allowlist = set(helper.CHILD_ENV_ALLOWLIST_NAMES)
     assert set(payload["inherited_env_names"]) <= allowlist, payload
     assert payload["cleared_env_names"] == [], payload
@@ -1268,6 +1366,12 @@ def test_one_docket_worker_scheduler_materializes_one_scheduled_run(
     assert reader_meta["network_violations"] == [], reader_meta
     assert set(reader_meta["inherited_env_names"]) <= allowlist, reader_meta
     assert Path(reader_meta["cwd"]).resolve() == reader_cwd.resolve()
+    # The same interpreter-identity guard at the second child boundary:
+    # the read-only reader runs the same CPython core as this parent.
+    assert reader_meta["python"] == sys.version, (
+        reader_meta["python"],
+        sys.version,
+    )
 
     # -- resource closure before the (already performed) root removal:
     # the retained runner's loop is PROVEN closed (``loop.is_closed``),
