@@ -1,0 +1,16 @@
+{
+ "market_id": "5851310",
+ "match": null,
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "T-24 研究",
+   "player": "失）",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "# ⏱️ T-2 Dispatcher | 2026-10-31 20:30（北京时间）\n\n- **认领候选**：m005 / market 5851310 — Borussia Mönchengladbach vs. SC Paderborn 07（德甲，10-31 22:30 北京时间开球）\n- **过程**：daily-run 判定 `research_t24`（T-24 研究缺失），按 #121 sanctioned producer 走 k3-dispatch spawn bridge：本会话后台启动 producer 并 drain 队列——派发 4 个 pending T-24 ",
+   "message_id": "52de42ae-ec89-4b49-838c-382f1d2c0a79",
+   "pit_class": "t2"
+  }
+ ]
+}

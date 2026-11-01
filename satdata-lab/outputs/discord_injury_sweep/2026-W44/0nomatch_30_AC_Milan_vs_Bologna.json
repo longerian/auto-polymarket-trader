@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_30_AC_Milan_vs_Bologna",
+ "match": "30 米兰 AC Milan vs 博洛尼亚 Bologna",
+ "messages": [
+  {
+   "id": "aa7068c0-c8ca-4fdb-83f8-a9cd1ed240fe",
+   "timestamp": "2026-10-27T00:26:15.920Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-10-27 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health：✅（warn：1 个历史 failed workflow run，无 open diagnostics / 无 stuck orders / 无近期失败审计）\n- 备份：✅ `backups/trader-20261027T000502Z.db`（300MB，pruned=1，保留 14 份）\n- 规则/教训/必查项/熔断：✅ 已读取 workspace 权威副本；当前无激活熔断（epl/bun/fl1/sea/ucl/uel 均为观察期，ucl 连错 2 留观）\n- 扫描 daily-run：✅ run `20261027T000509Z`，5 候选（全部意甲 sea）\n- T-24 研究（K3 delegation）：⚠️ 4/5 valid —— m003/m001/m002 首轮 completed_valid；m005/m004 首轮 provider auth 失败，m005 重试 completed_valid；**m004 因 whole-run 预算剩余 192s < 240s 被 fail-closed 停在调度前（非研究失败），留给 20:00 槽位重试**\n- 结算 sync/settle/reconcile：✅ trades=48 positions=3 cash=$749.04 equity=$755.44；本批 checked=1 resolved=0，无新结算\n- T-2 调度核验（只读）：✅ due_now=0；8 个 scheduled（今夜 3 场属上一 workflow，明日 5 场属本 workflow）\n- 决策日志 + 记忆备份：✅ backup_memory.sh 通过（VERIFY-PINS: PASS ×3，git commit 33f0fa3）\n- 收尾统计：⚠️ scan_run_summary 首次运行被 SIGKILL（内存/host 清理，已消化）；重跑成功：research_files=4/5\n\nK3 delegation: research 4/5 valid, m004 pending(whole-run budget guard fail-closed)\n\n### 📋 READY 比赛（北京时间，中英对照）\n- 10-29（周四）01:30 米兰 AC Milan vs 博洛尼亚 Bologna（m001，研究✅）\n- 10-29 01:30 帕尔马 Parma vs 乌迪内斯 Udinese（m002，研究✅）\n- 10-29 01:30 威尼斯 Venezia vs 国际米兰 Inter（m003，研究✅）\n- 10-29 03:45 热那亚 Genoa vs 尤文图斯 Juventus（m005，研究✅）\n（终盘排序/交易资格在 T-2 dispatcher 阶段产出，本批 read-only 未下单）\n\n### 🚫 NO TRADE 比赛\n- 10-29 03:45 蒙扎 Monza vs 那不勒斯 Napoli（m004，研究未完成=不具备入场条件，20:00 槽位补研）\n\n### 📦 scan_batch 进度\n- completed=4 remaining=1（m004）/ 总 5；batch_done 本槽 4/5\n- 下一批预告：20:00 occurrence 处理 m004（k3-dispatch 重试），随后 awaiting_t2_window\n- T-2 已排：本 workflow 5 市场明日（10-28）23:30 / 01:45 北京时间前由 SQLite durable scheduler 触发\n\n### 🎚️ 当前策略参数\n- min_top_prob=0.42 min_gap=0.10 strong=0.55/0.15 per_match_fraction=0.012 max_orders/day=3\n- 意甲(sea)=0.40/0.10；epl=0.45、西甲=0.45、欧冠=0.43、欧联=0.40、巴甲/MLS/墨联/K联=0.45\n\nscan: completed=4 remaining=1 batch_done=4/5 blocker=m004+t24_research(budget_guard fail-closed)"
+  }
+ ]
+}

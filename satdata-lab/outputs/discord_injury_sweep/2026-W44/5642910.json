@@ -1,0 +1,18 @@
+{
+ "market_id": "5642910",
+ "match": "Sevilla FC vs CA Osasuna",
+ "messages": [
+  {
+   "id": "e7a0176d-7aee-4583-9417-09763e747ba2",
+   "timestamp": "2026-10-26T18:00:58.071Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-27 02:00（北京时间）\n\n**认领候选**：m002 — Sevilla FC vs CA Osasuna（LaLiga，开球 10-27 04:00 北京时间，market 5642910）\n\n**最终决策**：⛔ Blocker — T-2 研究未完成，候选保持 pending（未写 research JSON，下次 occurrence 重试）\n\n**诊断**：搜索基础设施全面故障，source ladder 无法执行：\n- Tavily：432 配额耗尽\n- web_search（searxng）：所有查询（西语/英语）均返回 0 结果\n- web_fetch：DNS 解析到私有地址被拒，无法直连 Marca/Sports Mole 等已知源\n\n**处置**：按契约不伪造研究成功、不写浅层低置信文件；候选留在阶梯中等待重试。租约到期后无副作用。\n\n**T-2 复核要点**：未能执行（轮换/伤停/首发/发布会刷新均未完成；missing-signals 表中 LaLiga 病毒风险、H2H 先验核实等必查项未被覆盖，故任何情况下都不得给 high confidence）\n\n**纸盘订单**：无（read-only，未到达 approve_trade）\n\n⚠️ 建议：网络/DNS 与 Tavily 配额需人工检查，下一个 T-2/扫描槽位前修复，否则重试同样会失败。"
+  },
+  {
+   "id": "7e286eb6-223d-45e6-9050-5ba8d7ea962b",
+   "timestamp": "2026-10-26T19:04:34.892Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-27 03:00（北京时间）\n\n**认领候选**：m002 — Sevilla FC vs CA Osasuna（La Liga，10/27 04:00 开球，market 5642910）\n\n**最终决策**：approve_trade → daily-auto-execute 全 gates 通过（status: eligible）\n**纸盘订单号**：`paper-daily-20261025T120715Z-m002-t2-c8a4fbc6e0fb-1_1_1-conservative-1793041446`（PAPER，BUY home YES，size 5.47 @ 限价 0.54，max_loss 3.02，conservative 模式）\n\n**T-2 复核要点**：\n- 伤停刷新：Sevilla 缺 Marcao/Sierra/Guridi，Kochorashvili 复出，Isaac Romero 解禁；Osasuna 缺 Herrando/Del Castillo（内收肌）/Oroz（腿筋）\n- 排序 home > draw > away，与市场一致；数据模型主胜 47.3% vs 市场 0.53 略高估，但 Osasuna 客场 3 连败每场丢 4+ 是主要反向对冲（Arrasate 新帅反弹 + 对 Sevilla 个人 10 场不败）\n- ⚠️ confidence 仅 low：Tavily 配额耗尽 + searxng/Bing 抓取失败，T-2 刷新只能依赖 Sports Mole 单一出版商，不满足 ≥2 独立源的 medium/high 门槛；missing-signals 中 La Liga 发布会/纪律类必查项未能用西语独立源二次刷新，已在 limitations 中如实记录\n- 过程插曲：daily-run 首次 rerun 因 Polymarket data-api HTTP 错误中断一次，重试后正常走完阶梯"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "market_id": "5851578",
+ "match": null,
+ "messages": [
+  {
+   "id": "89f34382-dd61-4f4b-9333-a06985487ef1",
+   "timestamp": "2026-10-31T13:36:16.136Z",
+   "pit_class": "t24",
+   "content": "T-24 研究完成。合约 JSON 已写入暂存路径 `runs/20261030T120038Z/research/.staging/m006.json`（仅限暂存路径，不包含市场价格，`market_id` 为 5851578，概率总和为 1.0）。\n\n**预测 (FC Augsburg 对 SC Freiburg，市场 5851578)：**\n- 主胜 0.35 / 平局 0.27 / 客胜 0.38 — 微弱倾向于弗赖堡，**置信度：低**\n- 依据：弗赖堡近期状态更好（4胜1平2负，+7 净胜球）；Elo 领先 +33.6（自 2026-09-13 起未更新）基本被主场优势抵消；奥格斯堡主场保持不败（战平拜仁和勒沃库森）\n- 反方观点：奥格斯堡主场顽强且进球频繁；弗赖堡的大胜主要来自下游球队，并在两个最艰难的客场测试中均告负\n\n**关键限制（如实报告）：** 外部网络搜索和获取均被封锁/返回空结果，因此无法收集任何 H2H、伤病或阵容佐证 — 评估完全基于委托的特征快照，快照中的伤病/阵容为空值。已在输出的 `limitations` 中注明。"
+  },
+  {
+   "id": "0988048a-dbb0-4384-a472-b6f75784012f",
+   "timestamp": "2026-10-31T14:32:36.957Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 22:32（北京时间）\n\n## 本次 tick 结果：无认领，1 个 missed ⚠️\n\n**Missed 任务**：`t2-24238ff323e9ab3e02aff41e`\n- **Workflow**: wf-20261030T120038Z-14c15a0e2118，market 5851578\n- **原因**： `t2_window_passed`（T-2 窗口已过，fail-closed）\n- **原定触发**: 2026-10-31 12:30 UTC（20:30 北京），kickoff 14:30 UTC\n- **claim_count**: 2 / 3，failure_count 2，`started_at=null` —— 两次均未被 worker 实际领取执行\n- **卡点阶段**: `research_t24`（T-24 研究缺失，本应走 k3-dispatch sanctioned producer 追补）\n\n## 容量告警 🚨\n同时返回 `t2_capacity_overload`：13:00Z cohort 有 4 个 running / 4 个 due，仅 2 个 worker 槽位、剩余窗口 1611s。前序 cohort 拥塞可能是本任务两次错过认领的根因。\n\n## 建议\n- 该任务已终态 missed，需**人工补查** market 5851578 是否仍有交易价值（T-2 窗口已过，按 fail-closed 语义不再自动补救）\n- 关注 worker 容量拥塞是否持续恶化，必要时人工核对 Lane C/A 的 cohort 排布\n\n按契约（missed 属 stop 信号），本次 session 到此结束，不再调用 t2-dispatch。"
+  }
+ ]
+}

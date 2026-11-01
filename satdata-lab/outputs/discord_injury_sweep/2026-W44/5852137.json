@@ -1,0 +1,12 @@
+{
+ "market_id": "5852137",
+ "match": "ES Troyes AC vs Le Mans FC",
+ "messages": [
+  {
+   "id": "e6127955-8792-43df-bd28-b09fc627cc90",
+   "timestamp": "2026-10-31T17:49:24.532Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 01:45（北京时间）\n\n**认领候选**：m019 — ES Troyes AC vs Le Mans FC（Ligue 1，market 5852137，开球 19:45Z / 北京 02:45+）\n\n**本次进展**：\n- t2-dispatch 认领成功（run_id `t2-2210fa416941663cfc15df47`，claim_token 已用）\n- daily-run 返回 `research_t24`：T-24 研究缺失（Issue #54 R3 追补分支）\n- 执行 k3-dispatch 单候选生产者（经历一次 `failed_provider` 模型路由失败，重跑成功）\n- spawn-bridge 正常 drain：派发 polymarket-specialist 完成市场盲研究并写入 staging，校验 `completed_valid`，T-24 研究已原子 promote，finalize_t24 覆盖 digest\n\n**最终状态**：`budget_deferred`（session_action=stop）\n- 该 occurrence 已被持久化重新入队，本 worker 的 claim 租约已释放\n- 契约要求：不再 rerun 任何命令，下一个 15 分钟 dispatcher tick 会重新认领并从研究检查点（T-2 阶梯）继续\n- **最终决策**：未产生（T-2 复核未开始，无 approve_trade / no_trade，无订单）\n\n**T-2 复核要点**（供下个 tick 参考）：T-24 概率 home 0.27 / draw 0.33 / away 0.40，confidence low；Elo 数据约 7 周陈旧，伤病/首发在 decision_at 时无观测（诚实 null）。按 missing-signals 契约，下个 tick 进入 T-2 阶梯时必须重新检索法甲轮换/伤停/首发并刷新。\n\n**无 missed，无 missed run_id 需补查。** 本次 session 到此结束。"
+  }
+ ]
+}

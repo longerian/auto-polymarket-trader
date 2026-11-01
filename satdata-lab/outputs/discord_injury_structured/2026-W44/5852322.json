@@ -1,0 +1,25 @@
+{
+ "market_id": "5852322",
+ "match": "Bayer 04 Leverkusen vs VfB Stuttgart",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "Vagnoman 共 6 人",
+   "player": "阵（SPORT1",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "市场 5852322，run_id `t2-f9bbf5a4daea9c9a5add9c93`）\n\n**最终决策**：approve_trade → auto-execute 全 gates 通过 ✅\n- 纸盘订单：`paper-daily-20261030T120038Z-m004-t2-5eed7cca2baf-1_1_1-conservative-1793453359`\n- BUY home（勒沃库森胜）@ 0.59 × 10.03 股，max_loss $6.04（风险预算 0.8%），策略 conservative，remote_status PAPER\n- session_acti",
+   "message_id": "066c4675-ac03-4e84-ad36-67ac7fdc9d4b",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Vagnoman 共 6 人",
+   "player": "SID",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "市场 5852322，run_id `t2-f9bbf5a4daea9c9a5add9c93`）\n\n**最终决策**：approve_trade → auto-execute 全 gates 通过 ✅\n- 纸盘订单：`paper-daily-20261030T120038Z-m004-t2-5eed7cca2baf-1_1_1-conservative-1793453359`\n- BUY home（勒沃库森胜）@ 0.59 × 10.03 股，max_loss $6.04（风险预算 0.8%），策略 conservative，remote_status PAPER\n- session_acti",
+   "message_id": "066c4675-ac03-4e84-ad36-67ac7fdc9d4b",
+   "pit_class": "t2"
+  }
+ ]
+}

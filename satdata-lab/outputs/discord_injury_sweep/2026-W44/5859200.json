@@ -1,0 +1,18 @@
+{
+ "market_id": "5859200",
+ "match": null,
+ "messages": [
+  {
+   "id": "171d7c72-0d00-4e2b-9ab7-3ab732748ec1",
+   "timestamp": "2026-10-31T15:33:32.881Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 23:30（北京时间）\n\n**认领候选**：m018 / market 5859200 — Real Betis vs Málaga（La Liga，10-31 17:30 UTC 开赛），run_id `t2-44df9f619e698d8dac141ae5`\n\n**处理过程**\n1. daily-run 首步返回 `required_action: research_t24`（T-24 研究缺失）→ 按契约走 sanctioned producer：后台启动 `k3-dispatch`（spawn bridge 模式）\n2. spawn-bridge drain 正常：本会话作为唯一派单通道，轮询 `k3-bridge`，捕获 1 个 pending 任务（`20261030T120038Z-t24-m018`），spawn `polymarket-specialist`（zai/glm-5.2）完成 T-24 研究，专员已写入 staging `research/.staging/m018.json`（贝蒂斯主胜 0.60 / 平 0.27 / 客胜 0.13，中等置信、无否决项），response.json 已回写，k3-dispatch 干净退出（promote 完成）\n3. **Rerun daily-run 失败**：返回 `session_action: stop`，blocker = `claim_ownership_lost` —— 本 worker 的 claim token 已与 durable 行的 live claim 不匹配（被更新的一次 dispatcher tick 取代 / requeue 释放租约 / 预算 defer）。按 R4 契约立即停止本 session，未再调用 t2-dispatch，未做任何远程写\n\n**最终决策**：无（阶梯未到决策点）。m018 的 T-24 研究已 promote，SQLite 权威状态由下一个固定 15 分钟 tick 认领续跑。\n\n**建议人工关注**：`claim_ownership_lost` 出现在本 session 持有租约期间——可能是 worker_concurrency=2 下另一 worker 取代，或 k3-dispatch producer 路径触发了 requeue。值得核对 automation_runs 中该行的 claim 历史（run_id `t2-44df9f619e698d8dac141ae5`，claim_count 与 superseded 原因），确认不是 #487 之外的租约竞争回归。\n\n无 missed。纸盘/真实订单：无。"
+  },
+  {
+   "id": "7533a82a-dc4f-4ad5-8102-03e4e7fc59cf",
+   "timestamp": "2026-10-31T16:49:35.705Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 00:55（北京时间）\n\n**认领候选**：m018 — Real Betis vs Málaga CF（La Liga，market 5859200，kickoff 北京时间 11-01 01:30，run_id t2-44df9f619e698d8dac141ae5，claim_count 3）\n\n**本次进展**\n- daily-run 返回 `research_t24`：T-24 研究缺失，按 #121 契约走 sanctioned producer（k3-dispatch + spawn-bridge）\n- spawn-bridge drain 完成：派发 polymarket-specialist，专员交付研究 JSON 至 staging（home 0.58 / draw 0.25 / away 0.17，confidence medium，无 veto，market-blind regime B）\n- validator 校验通过，**原子 promote 成功**（`completed_valid`，route_proven k3_primary，effective_model kimi/kimi-for-coding）\n\n**排障记录（已自愈）**：前两次 producer 尝试失败——第 1 次 spawn 路由到 zai/glm-5.2（`spawn_model_route_mismatch`）；第 2 次 response.json 中 resolvedModel 误带 provider 前缀导致 `spawn_identity_untrusted`。第 3 次以裸模型名写入后通过。研究产物与 ledger 一致，无需人工介入。\n\n**最终决策**：重跑 daily-run 后 finalize_t24 完成，进入 T-2 阶梯前触发预算自检 → `session_action=stop` / `session_reason=budget_deferred`，候选已 **durable requeue**（租约释放、checkpoint 完好），归下一个 15 分钟 tick 认领续跑 T-2 研究。本 session 按契约不再重跑任何命令。\n\n- T-2 复核要点：尚未开始（被预算推迟）；下个 tick 需重新检索伤停/首发/轮换必查项\n- 纸盘订单：无（未到 approve_trade）"
+  }
+ ]
+}

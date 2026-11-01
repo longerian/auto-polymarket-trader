@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_US_Sassuolo_Calcio_vs_SS_Lazio",
+ "match": "US Sassuolo Calcio vs SS Lazio",
+ "messages": [
+  {
+   "id": "ca046422-1c95-4282-9033-ceb34d73b637",
+   "timestamp": "2026-10-27T15:34:51.159Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-27 23:30（北京时间）\n\n**认领候选**：m001 — US Sassuolo Calcio vs SS Lazio（Serie A，开球 10-28 01:30 北京时间）\n**最终决策**：approve_trade → 已通过 daily-auto-execute 全部 gates 下单（PAPER 纸盘）\n**纸盘订单号**：`paper-daily-20261026T000510Z-m001-t2-58920ccf6853-1_1_1-conservative-1793115166`（BUY away @ 0.47，size 6.26，max loss $3.02，policy eligible）\n\n**T-2 复核要点**：\n- **伤停/名单刷新**：拉齐奥官方召集 26 人，Pinamonti 回归；缺 Marušić/Rovella/Gudmundsson/Furlanetto——与 T-24 一致无恶化。萨索洛缺 Boloca/Idzes/Paz，Murić 存疑\n- **首发**：拉齐奥 4-3-3 主力框架完整（Mandas; Floriani Mussolini, Sutalo, Provstgaard, N. Tavares; Frattesi, Belahyane, Taylor; Isaksen, Noslin, Zaccagni）\n- **missing-signals 必查项刷新**（Serie A 场景命中）：升班马主场堡垒信号核实为真实反证（萨索洛主场胜都灵 2-1、尤文 3-2、平米兰）→ confidence 限 medium；H2H 先验核实为拉齐奥正向（24 场 14 胜，与米兰案例相反方向）；当季积分/近况已核实（萨索洛 8 分，上轮客场 0-2 负 Como）\n- **天气**：Mapei Stadium 晴到少云、7-14°C，无实质影响\n- **排序**：away > draw > home，与市场报价（away≈0.46）对齐；limitations 中注明 web_fetch 受网络策略限制，证据依赖多源搜索摘要交叉\n\n候选终态 `terminal_completed`（session_action=stop），本 session 结束，不再认领下一个。"
+  }
+ ]
+}

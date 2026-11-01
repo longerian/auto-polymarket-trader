@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch__AC_Milan_vs_Bologna",
+ "match": "- AC Milan vs Bologna",
+ "messages": [
+  {
+   "id": "08505ec0-91e9-4bf4-8aef-7d04dbd24096",
+   "timestamp": "2026-10-27T12:10:56.520Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-10-27 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health：✅（warn：1 个历史 failed workflow run，无 recent failures）\n- DB 备份：✅ backups/trader-20261027T120108Z.db（287MB，pruned=1）\n- 规则/教训/missing-signals 读取：✅（无 Serie A 命中项，熔断未触发）\n- 扫描 daily-run：✅（manifest 20261027T000509Z，5 候选，48h 只读）\n- T-24 研究：⚠️ degraded — 4/5 完成（m001/m002/m003/m005 落盘，但 finalize 判 research invalid: ResearchError → 全部 no_trade）；m004 未完成\n- K3 delegation: research 0/1 valid, m004 pending(provider error)\n- sync/settle/reconcile：✅（48 trades，无待结算差异）\n- 决策日志 + 记忆备份：✅（已 push GitHub，14b0456）\n- 收尾统计：✅ scan_run_summary 正常\n\n### 🚫 NO TRADE 比赛（北京时间）\n- AC Milan vs Bologna（AC米兰 vs 博洛尼亚）10-29 01:30 — 研究零证据（搜索0结果+fetch被拦），low conf，invalid\n- Parma vs Udinese（帕尔马 vs 乌迪内斯）10-29 01:30 — 零证据 near-uniform 先验，low conf，invalid\n- Venezia vs Inter（威尼斯 vs 国际米兰）10-29 01:30 — Inter 强势（Elo差~479，7W3D不败）但 ResearchError，medium conf，invalid\n- Genoa vs Juventus（热那亚 vs 尤文图斯）10-29 03:45 — 尤文占优（Elo差~225，状态4W3D3L vs 1W2D7L）但 ResearchError，medium conf，invalid\n- Monza vs Napoli（蒙扎 vs 那不勒斯）10-29 03:45 — 研究缺失，待下一槽位\n\n（本批无 READY 比赛。）\n\n### 📦 scan_batch 进度\n- completed=4（m001/m002/m003/m005）/ remaining=1（m004）/ batch_done，下一槽位（明早 08:00）重试 m004：k3-dispatch 两次均 `failed_provider`（requested_model=kimi/kimi-for-coding，provider error，exitCode=0 但状态 failed_provider，无 fallback layer）。按 fail-closed 契约不伪造研究，留 pending\n- workflow_stage: awaiting_t2_window\n\n### 🎚️ 当前策略参数\n- preferred_mode: conservative（phase T24），无策略通过校验，本批零下单\n\n### ⚠️ 异常与影响面\n- m004 研究 blocker：kimi provider 不可用（两次尝试，预算剩余充足非预算问题）；T-2 指令已在 manifest durable scheduler 持久化，不受影响\n- m001/m002/m003/m005 研究文件落盘但被 finalize 判 invalid（ResearchError），数据已存 runs/20261027T000509Z/，需后续关注是否为 schema/研究质量问题\n- 账户：cash 749.04 + 持仓 6.76 = equity 755.80\n\nscan: completed=4 remaining=1 batch_done=4/5 blocker=m004+research_t24(provider error)"
+  }
+ ]
+}

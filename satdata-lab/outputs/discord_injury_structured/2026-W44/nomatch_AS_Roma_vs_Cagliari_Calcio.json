@@ -1,0 +1,16 @@
+{
+ "market_id": "nomatch_AS_Roma_vs_Cagliari_Calcio",
+ "match": "AS Roma vs Cagliari Calcio",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "Winks 腰伤",
+   "player": "席**",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "卡利亚里中场核心 **Winks 腰伤缺席**，可能变阵 4-2-3-1\n- 📊 **近况**：罗马联赛 15 场不败（W W D D W D）",
+   "message_id": "cd23f90f-0d15-4fb3-8005-c854eb9bbe19",
+   "pit_class": "t2"
+  }
+ ]
+}

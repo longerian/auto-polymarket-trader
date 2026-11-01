@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_FC_Schalke_04_vs_RB_Leipzig",
+ "match": "FC Schalke 04 vs RB Leipzig",
+ "messages": [
+  {
+   "id": "57813ec6-1724-44d0-95d0-264fee60b2dd",
+   "timestamp": "2026-10-31T13:36:05.664Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 21:30（北京时间）\n\n**认领候选**：m007 — FC Schalke 04 vs RB Leipzig（德甲第8轮，今晚 22:30 开球）· claim_count 2\n\n**T-2 复核要点**（source ladder 德语优先，开赛当日刷新）：\n- **伤停危机（主队）**：10/30 Muslic 发布会确认新增 Bachmann（髋）、Vozar（病）缺阵；Wöber/Gantenbein/Højlund 长期缺阵，Gosens/El-Faouzi（头部相撞）/Sylla/Schallenberg 成疑，中场轮换枯竭，仅 Karaman/Ljubičić 复出且首发未定（Inside Schalke Personalcheck + kicker）\n- **状态对比**：沙尔克 5 场不胜仅 1 球、联赛 16 名（7轮4球）、主场联赛 0 进球、周中德国杯 0-2 出局；莱比锡 12 分列第 5、20 球联赛第二攻击力，仅 3 人缺阵，周中杯赛客胜止颓\n- **H2H**：12 交锋沙尔克 2-2-8，近 5 连败多为大比分，主场约 10 年不胜莱比锡（SPIEGEL Sportdaten）\n- **反向案例**：莱比锡本赛季客场 0 胜 + 沙尔克曾 0-0 逼平拜仁的平局倾向 → 置信度取 **medium**（away > draw > home，与市场 0.52/0.53 一致）\n- 天气（11°C 多云微风）与行程（双方均有周中杯赛）无实质影响；missing-signals 登记表无 bun/德甲场景命中项，轮换/伤停/首发必查项已全部刷新\n\n**最终决策**：approve_trade（conservative 策略，全 gates 通过）\n\n**纸盘订单**：`paper-daily-20261030T120038Z-m007-t2-91224cf0a376-1_1_1-conservative-1793453733` — BUY away（RB Leipzig 胜）@ 0.53 × 5.57 股，max loss $3.02，状态 PAPER ✅\n\nsession_action=stop（候选终态干净提交），本 tick 结束。"
+  }
+ ]
+}

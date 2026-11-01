@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_ES_Troyes_AC_vs_Le_Mans_FC",
+ "match": "ES Troyes AC vs Le Mans FC",
+ "messages": [
+  {
+   "id": "7c079929-4137-4efd-b642-36d1745fb820",
+   "timestamp": "2026-10-31T18:03:40.438Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 02:26（北京时间）\n\n**认领候选**：m019 — ES Troyes AC vs Le Mans FC（Ligue 1 第9轮，开球 11-01 03:45 北京时间）\n\n**最终决策**：approve_trade → 纸盘下单成功（remote_status: PAPER）\n\n**T-2 复核要点**：\n- 必查项刷新（missing-signals，Ligue 1 命中「赛前发布会动机」条目）：已检索双方 10/30 赛前发布会——Troyes 主帅 Dumont 承认进攻不足；Le Mans 主帅 Videira 承诺反弹；无换帅/新帅首胜场景，无 hidden 信号，未升级置信度\n- 伤停（T-2 刷新）：Le Mans 失去 Sidibé（跖骨骨折，官方发布会确认）+ Bourabaa（踝伤长缺），被迫改三中卫；Troyes 仅缺 Ouzenadji/Koné 边缘伤员\n- 近况/H2H（反面证据）：Troyes 近 5 轮不胜（0胜2平3负，联赛第17），H2H 11 场仅 2 胜（Le Mans 6 胜）→ confidence 定为 low，排序跟市场 home>draw>away\n- 天气：特鲁瓦晴、10°C、微风，无实质影响\n- 证据：5 项，≥3 家独立信源（Foot Mercato/Kick Football/MatchEnDirect+Mon-Match/官方发布会）\n\n**纸盘订单**：`paper-daily-20261030T120038Z-m019-t2-209c289ed480-1_1_1-conservative-1793469798`（BUY home YES @0.44，size 6.68，max loss 3.02，策略 conservative）\n\n终态 terminal_completed，session 结束。"
+  }
+ ]
+}

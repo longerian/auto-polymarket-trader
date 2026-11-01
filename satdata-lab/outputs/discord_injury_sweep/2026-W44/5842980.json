@@ -1,0 +1,18 @@
+{
+ "market_id": "5842980",
+ "match": "Udinese vs AS Roma",
+ "messages": [
+  {
+   "id": "e5eb213b-3c09-4a74-9c2f-bd21a30d810f",
+   "timestamp": "2026-10-31T15:10:41.017Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 23:00（北京时间）\n\n**认领候选**：m015 — Udinese vs AS Roma（Serie A，market 5842980，开赛 11-01 01:00 北京时间，run_id t2-1b34f9c7449b0bfcfdc78827）\n\n**执行过程**\n- daily-run 首步返回 `required_action == research_t24`（T-24 研究缺失，Issue #54 R3 追补分支）\n- 按契约启动唯一合法 producer：`k3-dispatch --candidate-key m015`（background），并全程执行 spawn-bridge drain（#487/#488）：本会话通过 sessions_spawn 派出 polymarket-specialist 处理队列中 3 个 pending（m015/m014/m012），结果均已写回各自 response.json\n- m015 专员返回成功文本（罗马客场倾向 0.19/0.25/0.56，medium confidence）\n\n**最终决策：BLOCKER（候选保持 pending，未进入 T-2 阶梯，无交易、无远程写入）**\n- 专员声称已把 research JSON 写入 staging 路径，但实际磁盘上 `runs/20261030T120038Z/research/.staging/m015.json` **不存在**（m014/m012 同样缺失）——专员回报与实际不符\n- k3-dispatch 在 promote 校验时以 `ValidationError: request rejected`（exit 2）失败\n- 按硬性契约：producer 失败 → 不伪造研究、不手写 research/<candidate>.json（会被隔离进 .routing-violations），候选留待下一个 occurrence 重试\n\n**T-2 复核要点**：未到达 T-2 研究阶梯（卡在 T-24 追补），missing-signals 必查项尚未触发。\n\n**纸盘订单**：无。\n\n**建议人工补查**：① polymarket-specialist 子会话为何声称写文件但产物缺失（路径为信封内绝对路径，同机同用户，理论上可写）；② delegation ledger 中 m015 attempt-1 已记 returncode=0 但 promote 失败，下一轮重试前需确认不会因 ledger 状态误判；③ m014/m012 的 bridge response 已写入但对应 dispatcher 侧消费状态需核实。\n\nAUTOMATION_FAILED\nk3-dispatch producer 对 m015 的 T-24 追补失败：专员未实际产出 staging 研究文件，promote 校验拒绝（ValidationError, exit 2）。已尝试：完整 drain（3 个专员任务全部派发并回写 response.json）、复核 staging/权威路径均无 m015.json。按契约停止，不再调用 t2-dispatch，候选保持 pending 等待下个 occurrence 重试。"
+  },
+  {
+   "id": "3cc62fa2-05aa-47c2-8dfd-0d762684646e",
+   "timestamp": "2026-10-31T16:04:43.713Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 00:15（北京时间）\n\n**认领候选**：m015 — Udinese vs AS Roma（market 5842980），claim t2-1b34f9c7449b0bfcfdc78827（第 2 次认领）\n\n**处理过程**\n- daily-run 返回 `required_action == research_t24`（T-24 研究缺失）→ 按契约走 sanctioned producer，后台启动 `k3-dispatch`（manifest run 20261030T120038Z）并进入 spawn-bridge drain\n- Drain 发现 2 个 pending：本候选 m015 + 上一批遗留的 m018（Betis vs Málaga，dispatch 8b98e2aa…，其原 dispatcher 已退出、无人消费）\n- 两个均用 sessions_spawn 派 polymarket-specialist 完成：\n  - **m015**：主 0.17 / 平 0.25 / 客 0.58，medium，已写入 `research/.staging/m015.json`\n  - **m018**：主 0.55 / 平 0.28 / 客 0.17，medium，已写入 `research/.staging/m018.json`\n\n**最终状态：BLOCKER（producer 超时，候选保持 pending）**\n- k3-dispatch 对 m015 记为 `failed_provider`（requested kimi/kimi-for-coding，effective zai/glm-5.2，route_proven unproven）：专员实际在 660s 超时窗口边缘才完成，response.json 写入时 dispatcher 已退出，validate→promote 未执行，finalize_t24 未覆盖 digest\n- 按契约不伪造 promote、不自行写权威 research 路径、本 session 不再重试/不再调 t2-dispatch\n\n**留给下一 tick**：m015 durable 行仍 pending（租约已释放），下一个 15 分钟 tick 重新认领；staging 文件已就位，重派后 validator 可直接消费。m018 的 staging 同样就绪，待其 workflow 的下一个 T-2 occurrence。\n\n**纸盘订单**：无（未到 approve_trade）。"
+  }
+ ]
+}

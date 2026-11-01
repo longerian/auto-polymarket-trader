@@ -1,0 +1,16 @@
+{
+ "market_id": "5858951",
+ "match": null,
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "- T-2 阶梯进入时发现该候选 T-24 研究",
+   "player": "失",
+   "type": "injury",
+   "detail": "Issue #54 R3 追补分支",
+   "quote": "# ⏱️ T-2 Dispatcher | 2026-10-31 19:00（北京时间）\n\n**认领候选**：m002 — Levante UD vs. Club Atlético de Madrid（La Liga，market 5858951，开赛 21:00 BJT）\n\n**最终决策**：未达交易决策 —— session_action=stop（budget_deferred），本次 tick 结束\n\n**过程要点**：\n- T-2 阶梯进入时发现该候选 T-24 研究缺失（Issue #54 R3 追补分支），启动 k3-dispatch 补研究\n- spawn-bridge dra",
+   "message_id": "7a268a46-079b-40ae-ad64-b3455cec20fb",
+   "pit_class": "t2"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_m004_Lazio_vs_Cagliari",
+ "match": "m004 Lazio vs Cagliari",
+ "messages": [
+  {
+   "id": "215b9566-e5b7-4d95-a545-d76d73728e11",
+   "timestamp": "2026-11-01T12:09:59.873Z",
+   "pit_class": "t24",
+   "content": "两个正式 T-24 研究委派（m004 Lazio vs Cagliari、m009 Frankfurt vs Hamburg）仍在运行中，等待其完成回执后写入 response.json 并继续 drain 循环。"
+  }
+ ]
+}

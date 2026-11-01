@@ -1,0 +1,12 @@
+{
+ "market_id": "5915476",
+ "match": "Getafe CF vs Sevilla FC",
+ "messages": [
+  {
+   "id": "4a72d6ed-24dd-4601-8be7-41d4483343f2",
+   "timestamp": "2026-11-01T11:08:25.691Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 19:00（北京时间）\n\n**认领候选**：m001 — Getafe CF vs Sevilla FC（La Liga，market 5915476，开球 21:00 北京时间）\n\n**最终结果**：❌ blocker（spawn-bridge 身份校验不兼容），候选保持 pending，无订单\n\n**过程**\n- t2-dispatch 认领成功 → daily-run 判定 `research_t24`（T-24 研究缺失）→ 两次走 sanctioned producer `k3-dispatch` + spawn-bridge drain\n- 两次委派专科研究本身都成功完成（kimi/kimi-for-coding，概率研究已按 market-blind v2 契约写入 staging：`runs/20261031T125636Z/research/.staging/m001.json`）\n- 但两次 dispatcher 终态均为 `failed_provider / spawn_identity_untrusted`\n\n**根因（#489 校验与网关 key 格式不兼容）**\n- 契约要求 response.json 携带 sessions_spawn 原始 `childSessionKey`，且 #489 的 `bridge_session_key_matches` 要求该 key 与请求 key 关联：要么以请求 key 为前缀，要么内嵌 `task_id:dispatch_id:a1` 后缀（依赖 native 子会话 key 嵌入 label）\n- 本网关实际返回的 childSessionKey 形如 `agent:polymarket-specialist:subagent:<uuid>`，**不嵌入 label**——即使 label 逐字传后缀也无法匹配，fail-closed 必然触发\n- 佐证：10/29 run 的成功响应（completed_valid）均无 sessionKey 字段，说明该校验合入后从未在本环境成功过\n\n**下一步建议**（需人工/代码侧介入，本 job 不改代码）\n1. 修 `bridge_session_key_matches`（如维护 task_id→childSessionKey 映射文件，或放宽为 label 单独回执校验）\n2. 或网关侧让 subagent childSessionKey 嵌入 label\n- 修复前，该 workflow 全部 T-24 追补委派都会撞同一 blocker；研究 staging 文件完好，修复后 promote 无需重做研究\n\n**人工补查提醒**：无 missed；m001 距开球约 2 小时，若 19:15/19:30 tick 前未修复，该候选将随窗口关闭错失——需要老板定夺是否人工干预"
+  }
+ ]
+}

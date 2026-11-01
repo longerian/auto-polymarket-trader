@@ -1,0 +1,25 @@
+{
+ "market_id": "nomatch_Parma_Calcio_1913_vs_Udinese_Calcio",
+ "match": "Parma Calcio 1913 vs Udinese Calcio",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "帕尔马",
+   "player": "Elphege",
+   "type": "injury",
+   "detail": "阑尾术后",
+   "quote": "终态 no_trade，session 结束。按要求发布报告：\n\n# ⏱️ T-2 Dispatcher | 2026-10-28 23:30（北京时间）\n\n**认领候选**：m002 — Parma Calcio 1913 vs Udinese Calcio（意甲第9轮，Tardini 球场，北京时间 10/29 01:30 开球）\n**最终决策**：`no_trade`（终态，未下纸盘订单）\n\n**T-2 复核要点**：\n- **伤停刷新（T-2 新证据）**：帕尔马缺 Elphege（阑尾术后）、Almqvist（小腿）、Nicolussi Caviglia，Valenti 赛前评估",
+   "message_id": "aa0d2056-ffa1-4d2c-9065-20383da8fb49",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "乌迪内斯",
+   "player": "Alaba",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "乌迪内斯缺 Alaba、Bayo、Guey，Zanoli/Solet 存疑——两队防线均残破，与 T-24 信息有实质更新\n- **状态对比**：乌迪内意甲 6 连败（近 4 场 3 场零进球）、主帅 Runjaic 席位危急",
+   "message_id": "aa0d2056-ffa1-4d2c-9065-20383da8fb49",
+   "pit_class": "t2"
+  }
+ ]
+}

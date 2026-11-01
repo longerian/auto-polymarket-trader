@@ -1,0 +1,24 @@
+{
+ "market_id": "5763511",
+ "match": null,
+ "messages": [
+  {
+   "id": "92d168d9-6395-46a1-b613-a2bf21fe78b6",
+   "timestamp": "2026-10-29T12:02:53.046Z",
+   "pit_class": "t2",
+   "content": "# 🔍 每日扫描报告 | 2026-10-29 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health：⚠️ warn（1 个 failed workflow run + 24h 内 1 条 failure audit；迁移/挂单/诊断均 ok，非阻断）\n- db-backup：✅ backups/trader-20261029T120023Z.db（307MB，pruned=1）\n- 规则/教训/必查项/熔断检查：✅ 已读 workspace 权威副本，当前无激活熔断（德甲熔断已到期，各联赛均为观察中或正常）\n- 扫描 daily-run（48h read-only）：✅ completed，workflow wf-20261029T120030Z-4ab917749b41\n- 研究：✅ 空窗（48h 窗口 0 候选，无需 K3 委派；门控检查为 k3-on）\n- 结算 sync/settle/reconcile：✅ 正常（equity=755.32 USDC，cash=749.04，持仓 3，挂单 0，无 cash mismatch）\n- 决策日志 + 记忆备份：✅ 已写入并推送 GitHub\n\n### 📋 READY 比赛\n- 无（本槽位无候选）\n\n### 🚫 NO TRADE 比赛\n- 无\n\n### 📦 scan_batch 进度\n- completed=0 / remaining=0 / total_candidates=0，batch_keys 为空 —— 纯空窗槽位\n- T-2 durable scheduler：2 条指令待执行（market 5763511 @ 10-30 07:30、market 5763601 @ 10-30 01:45 北京时间，workflow wf-20261029T000025Z），due_now=0，由 15 分钟 dispatcher 认领\n- 下一槽位预告：10-30 08:00（周五，欧洲联赛周末赛前夜，预计将出现首批候选）\n\n### 🎚️ 当前策略参数\n- 最低领先概率 0.42 / 最低差距 0.10；强置信 0.55 / 0.15；单场仓位 0.012；每日最多 3 单\n- 联赛覆盖：意甲/法甲/欧联杯 0.40、欧冠 0.43、英超/西甲/巴甲/MLS/墨西哥/K联赛 0.45\n- 无激活熔断；ucl 连错 2（观察中）、uel 连错 1、其余归 0\n\nscan: completed=0 remaining=0 batch_done=0/0 blocker=none"
+  },
+  {
+   "id": "4e8be6d9-9576-411c-88f4-64245e4ea972",
+   "timestamp": "2026-10-29T16:45:26.140Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-30 00:45（北京时间）\n\n**认领候选**：market 5763511（workflow `wf-20261029T000025Z-8e0c80b622bf`，candidate m001，claim_count 2，run_id `t2-91af93dfa13b5b7a6ec1a0f8`）\n\n**最终结果**：❌ blocker —— T-24 追补 producer 失败\n\n**过程**：\n1. t2-dispatch 认领该候选，daily-run 显示 `required_action == research_t24`（T-24 研究缺失，走 #121 sanctioned producer 追补分支）\n2. 按契约调用 `k3-dispatch --candidate-key m001`，结果 `status: failed_provider`（kimi/kimi-for-coding provider 层失败，无 fallback 生效）\n3. 未伪造研究、未直接写 research JSON、未越权提交任何订单\n\n**处置**：候选保持 pending，留待下一个 15 分钟 tick 重试；租约未再续，本 session 按契约到此为止（不再调用 t2-dispatch）。\n\n**建议**：kimi provider 连续两轮 claim（claim_count 已到 2，上限 3）都卡在 t24 producer，若下一 tick 仍 failed_provider，将 fail-closed 为 missed + blocker，需人工检查 kimi provider 可用性或 quota。"
+  },
+  {
+   "id": "647ec43c-f48c-4fb1-b131-e71c33d9451f",
+   "timestamp": "2026-10-29T18:00:45.535Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-30 02:00（北京时间）\n\n**本次 tick 无新认领（claimed = []），但有 missed 需要人工关注：**\n\n## ⚠️ Missed 诊断（t2_recheck_missing）\n\n- **run_id**: `t2-91af93dfa13b5b7a6ec1a0f8`\n- **workflow**: `wf-20261029T000025Z-8e0c80b622bf` ｜ **market**: `5763511`\n- **kickoff**: 2026-10-30 01:30（北京时间，UTC 10-29 17:30）\n- **durable 状态**: `missed`，claim_count 2/3，failure_count 2/3，租约已释放\n\n**根因**：该候选进入 T-2 窗口时 **T-24 研究缺失**（workflow_stage = `awaiting_t24_research`，required_action = `research_t24`）——即 Issue #54 R3 的典型场景：T-24 研究被有界 base batch 延迟，T-2 窗口先于下一个 base 槽位开启。前两次认领均未能完成追补（k3 producer 通道或研究步骤未在窗口内达成终态），本次 reconcile 时已过 kickoff−60s 截止，fail-closed 为 missed。开赛前该市场未产生任何交易决策，无订单提交、无资金风险。\n\n**建议人工补查**：\n1. `python trader.py scan-progress --json` 看 market 5763511 的 research checkpoint 是否有部分成果\n2. 若比赛尚未开始/仍在窗口语义内，评估是否人工触发 k3-dispatch 追补后重跑 candidate-scoped daily-run\n3. 若已开赛，确认为纯 missed（无资金影响）即可归档\n\n本次 session 到此结束（missed 属 stop 信号，不再调用 t2-dispatch）。"
+  }
+ ]
+}

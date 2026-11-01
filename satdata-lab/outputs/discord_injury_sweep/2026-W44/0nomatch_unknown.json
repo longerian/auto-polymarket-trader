@@ -1,0 +1,150 @@
+{
+ "market_id": "nomatch_unknown",
+ "match": null,
+ "messages": [
+  {
+   "id": "f19d677a-8996-440b-abac-d756d6c0e1f8",
+   "timestamp": "2026-10-31T20:00:27.969Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 04:00（北京时间）\n\n## ⚠️ Missed 检测 — 需人工补查\n\n- **Missed run**: `t2-fad9ade88a648250a042304c`（已 reconcile）\n- **本次 tick 无新认领**（claimed 为空，batch_size 1，capacity 空），`session_action=stop`，按契约本 session 终止，不再继续派发。\n\n## 诊断\n\n- 关联 workflow：`wf-20261030T120038Z-14c15a0e2118`（active，stage=`awaiting_t2_window`，manifest run `20261030T120038Z`）\n- 唯一剩余候选 **m023**：处于 `research_t24` phase（`started`，marked_at 2026-10-31 01:22 UTC），即 **T-24 研究未完成**，pending_action 仍为 `research_t24`\n- batch m023 共 23 个候选：8 完成、14 个窗口已关闭、1 个 in-flight（m023）\n- T-2 run 被标记 missed 的根因指向：m023 的 T-24 研究长期停留在 started 未推进，T-2 窗口开启时前置研究未就绪 → dispatcher 将该 T-2 run 判定 missed 并 reconcile\n\n## 建议\n\n- 人工检查 `runs/20261030T120038Z/research/` 下 m023 的 research JSON 是否存在/完整\n- 确认 m023 对应赛事是否已开赛：若未开赛，可手动补齐 T-24 研究后由下个 T-2 tick 重新认领；若已开赛，按窗口关闭流程收口\n- `last_error` 为空，非程序异常，更像研究环节停滞而非故障\n\n🦞 以上，请老板安排补查。"
+  },
+  {
+   "id": "1c8beeb3-cfb2-4366-946d-935c2a8f515f",
+   "timestamp": "2026-10-31T20:15:30.883Z",
+   "pit_class": "t2",
+   "content": "报告（自动投递到频道）：\n\n# ⏱️ T-2 Dispatcher | 2026-11-01 04:15（北京时间）\n\n**本次 tick 未认领新候选，检测到 1 个 missed，session 按契约终止（session_action==stop）。**\n\n- **missed run_id**: `t2-037702ff67c267f00dd5c809`（已 reconcile）\n- **诊断**：workflow `wf-20261030T120038Z-14c15a0e2118` 处于 `awaiting_t2_window`；候选 **m023** 卡在 `research_t24` 阶段（in-flight 自 2026-10-31 01:22 UTC 起，其余 22 个候选中 14 个窗口已关闭、8 个已完成）。疑似 Issue #54 R3 的 T-24 追补场景（有界 base batch 延迟）或处理中断。\n- **后续**：请人工补查 m023（research 目录 `runs/20261030T120038Z/research`），必要时补写 T-24 研究后再进 T-2 阶梯。本 session 未做任何远程写，也未创建/修改任何 cron。"
+  },
+  {
+   "id": "c21a4dc3-575b-44b3-ba0e-84c58fd12d56",
+   "timestamp": "2026-10-31T20:17:17.222Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 04:17（北京时间）\n\n**本次 tick：无新认领，但发现 missed，session 结束（session_action=stop）**\n\n## 🚨 Missed 报告（需人工补查）\n\n- **missed run_id**: `t2-d201e0796962d15aca8898fd`\n- **诊断**：该 run 同时出现在 `reconciled` 列表中——dispatcher tick 时其租约已过期/窗口已错过，被对账为 missed。当前 batch（manifest `20261030T120038Z`，workflow `wf-20261030T120038Z-14c15a0e2118`）唯一剩余候选 m023 仍停留在 `research_t24` 阶段（标记于 2026-10-31T01:22:49Z，已远超正常时长），大概率就是这条 missed run 对应的候选，其 T-2 窗口在本 tick 前已关闭。\n\n## 状态快照（scan-progress）\n\n- 总候选 23：completed 8 / window_closed 14 / in_flight 1（m023, research_t24）\n- workflow 状态：active，awaiting_t2_window；本 tick 后或需人工裁定 m023 收口\n- 本 tick：claimed=[]，未执行任何研究/远程写，paper 订单无\n\n**提醒**：请人工补查 m023 的 T-24/T-2 阶梯为何停滞（是否被前序 lane 占用或异常退出），并决定是否作 missed 终态收口。按契约 session_action=stop，本次 session 不再调用 t2-dispatch。"
+  },
+  {
+   "id": "2f3916bd-df52-4a02-8066-31464f21a250",
+   "timestamp": "2026-11-01T13:00:37.065Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 21:00（北京时间）\n\n**本次 tick 未认领任何候选**（`claimed: []`，容量充足：12:00Z cohort 剩余窗口 58 分钟、3 工人正常）。\n\n## ⚠️ Missed 需人工补查\n\n- **missed run_id**: `t2-48f722095c97501cfc8c484a`（已同时被 reconciled 标记）\n- **诊断**: 该 T-2 任务错过执行窗口被判定 missed。结合 scan-progress 快照：当前 base workflow `wf-20261031T125636Z-6d7c60735fbc` 仍处 `awaiting_t24_research`，15 个候选中 14 个 in_flight、候选 `m005` 卡在 `research_t24` started（12:42:46Z 标记，已 ~18 分钟无终态推进）。推测该 missed 的 T-2 任务属于此 workflow 的候选，其 T-24 研究被有界 base batch 延迟，T-2 窗口先于研究就绪开启导致超窗。\n- **建议**: 人工复核 `runs/20261031T125636Z/` 下 m005 的 T-24 研究是否僵死，必要时补跑 T-24 或确认该候选按 no_trade/moot 收口。\n\n按契约 `session_action==stop`，本次 session 立即结束，不再调用 t2-dispatch。请人工补查上述 missed 任务。"
+  },
+  {
+   "id": "ec5d8be6-8627-40cf-8873-aa96a3264fb5",
+   "timestamp": "2026-10-31T15:05:28.071Z",
+   "pit_class": "t2",
+   "content": "修好了：根因是昨天扩容只做了一半——Lane C 注册了 gateway cron，但代码侧容量账本常量 `T2_WORKER_CONCURRENCY` 还是 2，第三条 lane 的吞吐不被计入，cohort 一挤满就误判 overload 导致漏认领。已在独立 worktree 修复（常量 2→3 + #102 容量测试断言适配，20 passed / 相关 343 passed），Draft PR #495 已开（走独立 review→终审，不自行 merge），处置详情已同步到 Understat 修复子区隔壁的 T-2 频道；两个已 missed 的候选比赛已开球，等老板按 10/30 先例裁定收口方式。"
+  },
+  {
+   "id": "2d83b385-0d4f-4455-9e4f-65ab924398ea",
+   "timestamp": "2026-10-31T15:13:12.799Z",
+   "pit_class": "t2",
+   "content": "💾 Learned: updated `polymarket-trader-ops-triage` (T-2 扩容半套（gateway 注册 lane 但代码 T2_WORKER_CONCURRENCY 未同步）是本次实证的新排查模式：账本按代码常量算容量，假 overload 产生真 missed。补第 8 条排查步骤与修复路径。). Say \"undo\" to revert this skill change."
+  },
+  {
+   "id": "46cab8de-ca73-43fa-b7fd-9aafbdabaff2",
+   "timestamp": "2026-10-31T15:17:20.212Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 23:17（北京时间）\n\n**本次 tick：无认领（claimed 为空），但有 missed，需要人工关注。**\n\n## ❌ Missed 诊断\n\n- **missed run_id**: `t2-e84abad49799eaed18c0b39d`\n- 该 run 已被 reconcile 标记为错过（T-2 窗口到期仍未完成处理），本 tick 未认领任何新候选（`batch_size 1`，当前 in-flight 队列饱和：`remaining_dispatch_slots_per_worker 6`，utilization 0.167）。\n- `scan-progress` 复核（workflow `wf-20261030T120038Z-14c15a0e2118`，status active / awaiting_t2_window）：\n  - 23 个候选中 4 完成、9 in-flight（m015 当前卡在 `research_t24`，marked 15:00:22Z）、10 个窗口已关闭\n  - `pending_action: research_t24`，`last_error: null`\n\n## 建议人工补查\n\n1. 确认 `t2-e84abad49799eaed18c0b39d` 对应的候选及其市场是否仍可补救（窗口关闭的 10 个 key 已无法处理）\n2. m015 的 T-24 研究长时间停留在 started 状态，建议检查其 daily-run 循环是否存活\n\n按契约 `session_action == stop`，本次 session 到此结束，不再调用 t2-dispatch。"
+  },
+  {
+   "id": "e4349e17-8cfd-41ab-a211-82e0cf8a6a43",
+   "timestamp": "2026-10-31T15:49:11.003Z",
+   "pit_class": "t2",
+   "content": "终态 no_trade，session 结束。按契约发送报告。\n\n# ⏱️ T-2 Dispatcher | 2026-10-31 23:55（北京时间）\n\n**认领候选**：m016 — FC Bayern München vs. BV Borussia 09 Dortmund（德甲第 8 轮，Allianz Arena，北京时间 11-01 01:30 开球）\n\n**最终决策**：❌ no_trade（终态，candidate m016 T-2 复核裁定，无下单；纸盘订单号：无）\n\n**T-2 复核要点**（T-24 基线 home 0.58 / draw 0.24 / away 0.18 → T-2 下修 home 0.55 / draw 0.25 / away 0.20，confidence 维持 medium，无 veto）：\n- **伤停刷新（官方 bundesliga.com 比赛日页面）**：拜仁确认缺阵 Neuer（脚伤，首发门将）、Díaz（肌肉撕裂）、Ndiaye（阑尾术后）；Kimmich 周五刚恢复训练、未进预计首发，助攻教 Danks「不会有大的变动」。多特仅缺长期伤号 Can / Konstantelias / Lerma（均为已知 ACL/肌肉伤），核心 XI 完整\n- **预计首发**：拜仁 4-2-3-1（Urbig 守门；Kane 回归首发并赛前受颁金球奖，Olise/Davies 全主力进攻线）；多特 3-4-2-1（Kobel + 三中卫完整，与观测窗口最佳防守 4 失球 4 零封一致）\n- **负荷复核（missing-signals 旅行疲劳模式刷新）**：双方周中德国杯均为主场，无欧战客场奔波，Hoffenheim 式疲劳向量不适用\n- **不确定项**：正式名单开球前 ~60 分钟才公布，Kimmich 归属未决、首发门将缺阵 + Klassiker 平局波动性 → 不给 high confidence\n\n本 session 已终态 stop，兄弟候选留给下一个 15 分钟 tick。"
+  },
+  {
+   "id": "71434146-5400-4c7b-8ccf-16ea8d541af4",
+   "timestamp": "2026-10-31T16:00:23.256Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 00:00（北京时间）\n\n**本次 tick 无新认领（claimed 为空），但发现 1 个 missed run，需人工补查：**\n\n- **Missed run_id**: `t2-786751de3f0cea73091c0590`\n- **状态**: reconciled（已被系统对账标记为错过）\n- **session_action**: `stop`（本次 session 已按契约结束，不再派单）\n\n**诊断**（scan-progress 复核）：\n- 所属 workflow: `wf-20261031T125636Z-6d7c60735fbc`（状态 active，阶段 `awaiting_t24_research`）\n- 该 workflow 的 base batch 仍停在 T-24 研究阶段：15 个候选全部 `remaining`，`pending_action == research_t24`，completed = 0\n- 判断：这是 Issue #54 描述的典型场景——T-24 研究被有界 base batch 延迟，T-2 窗口先于下一个 base 槽位开启，导致该候选的 T-2 run 直接 missed\n- 容量层面并无异常（worker 并发 2，utilization 0.33/0.40，slots 充足），瓶颈是上游 T-24 研究未完成\n\n**建议人工动作**：优先推进该 workflow 的 T-24 研究（或按 #54 R3 追补分支为该候选补写 research JSON），之后窗口内的候选才能正常进入 T-2 阶梯。"
+  },
+  {
+   "id": "7e53c45d-2920-43c7-81ca-30c62ec3db01",
+   "timestamp": "2026-10-31T17:02:49.219Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 01:02（北京时间）\n\n本次 tick 未认领新候选（claimed 为空），但检测到 **missed** 项：\n\n- **missed run_id**: `t2-1b34f9c7449b0bfcfdc78827`\n- **状态**: 已被 reconciled（对账标记），session_action = stop，按契约本次 session 立即结束，不再继续派发\n- **容量上下文**: 当前 cohort（2026-10-31T15:30Z）2 个候选在跑，2 个 worker 槽满，利用率 0.5，本 tick 剩余窗口已不足以承接新工作，故无可认领槽位\n- **remote_writes_allowed**: false（本次无任何远程写）\n\n⚠️ 该 missed 项需要**人工补查**：确认该 T-2 窗口是否真的被跳过（可能有界 base batch 延迟或 worker 占用导致），必要时手动检查对应 workflow 的 T-2 研究与决策状态。"
+  },
+  {
+   "id": "8e3121aa-bed6-4b6f-916f-353503425f0a",
+   "timestamp": "2026-10-31T17:03:18.480Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 01:02（北京时间）\n\n**认领候选**：m018 — Real Betis Balompié vs Málaga CF（La Liga，开球 11-01 01:30 北京时间，La Cartuja）\n\n**最终决策**：approve_trade → daily-auto-execute 全部 gates 通过（eligible），**纸盘订单已提交**\n- 订单号：`paper-daily-20261030T120038Z-m018-t2-36888d5d89f1-1_1_1-conservative-1793466174`（PAPER，remote_writes_allowed=true，无真实订单）\n- 方向：BUY home（Betis）@ 限价 0.74，target 8.06，max_loss 6.04（conservative / football_1x2_bounded_loss v1.1.1）\n\n**T-2 复核要点**：\n- 官方 convocatoria（10/30）：Betis 缺 Cucho（伤）、Firpo（伤未愈）、Bernal（停赛）、Losada（技术性落选）；Antony 病愈回归，Isco/Ceballos/Lo Celso 等中场齐整\n- 临场首发刷新：Riquelme 首发右路、Antony 替补——轻度轮换，无大面积轮换信号\n- Málaga 近 3 轮不胜（2平1负），升班马客场对阵第 4 名，市场 home 73-74% 与研究一致（aligned）\n- 天气：塞维利亚傍晚降水 0%、风 4-6 km/h，无影响\n- missing-signals 登记表 La Liga 相关条目（病毒/轮换动机/发布会）已逐条刷新覆盖\n- 置信度 medium（近轮 Betis 有 0-0 平 Celta 先例 + 锋线缺员，未给 high）\n\n**missed**：无。本次 session 终态 `terminal_completed`（session_action=stop），会话结束。"
+  },
+  {
+   "id": "6adbb055-a7b5-4d4d-9702-890585f10cb7",
+   "timestamp": "2026-10-31T11:33:04.776Z",
+   "pit_class": "t2",
+   "content": "k3-dispatch 仍在运行，暂无 pending 任务。后台进程完成时会自动唤醒本会话，届时继续 T-2 阶梯。"
+  },
+  {
+   "id": "dcb68ba4-2430-4bc1-ad01-1dd4b5bcaccd",
+   "timestamp": "2026-10-31T14:05:41.527Z",
+   "pit_class": "t24",
+   "content": "专员（polymarket-specialist / kimi）正在处理 m013 T-24 研究任务；k3-dispatch（pid 328931）存活并在等待 response.json。专员完成后会唤醒本会话，届时写回 response 并继续 daily-run 阶梯。当前无可推进动作，等待子代理完成事件。"
+  },
+  {
+   "id": "8bca8a55-8ee9-410c-a717-3266a2a88107",
+   "timestamp": "2026-10-31T15:02:41.840Z",
+   "pit_class": "t2",
+   "content": "T-2 Dispatcher tick（Lane C，2026-10-31 23:02 北京时间）出现 missed：\n\n**Missed runs（2 个，已被 reconcile）：**\n- `t2-6ab11f0451f90c3790ae39c1`\n- `t2-c5a2ae4f94ad22adac505e9e`\n\n**诊断：** 本 tick `claimed` 为空，但 `missed` 非空。capacity 显示当前 cohort（2026-10-31T13:15:00Z 到期）处于 `t2_capacity_overload` 状态：`capacity_slots=0`、`remaining_dispatch_slots_per_worker=0`，running cohort 已占满 worker 并发（2），剩余 dispatch 槽位耗尽，导致这两个候选在其 T-2 窗口内未被认领而 missed。下一 cohort（15:00Z）容量正常（14 槽位）。\n\n按契约 `session_action==stop`，本 session 立即结束，不再调用 t2-dispatch。**请人工补查这两个 missed 候选**（可用 `python trader.py scan-progress --json` 复核状态）。"
+  },
+  {
+   "id": "d3863225-49a3-4d4b-9202-d225083525fc",
+   "timestamp": "2026-10-30T18:17:24.612Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 02:17（北京时间）\n\n本次 tick 无新认领（claimed 为空），但检测到 1 个 missed 任务，按契约报告后结束 session：\n\n- **missed run_id**: `t2-a4d2a9209a223c5042b96bd5`（已被 reconcile 标记，session_action=stop）\n- **诊断**：scan-progress 显示 workflow `wf-20261029T000025Z-8e0c80b622bf` 处于 awaiting_t2_window，剩余候选 m005 / m007，其中 m007 卡在 `research_t24` 阶段（18:15:25Z 标记 started 后未推进）。missed 很可能是被有界 base batch 的 T-24 研究延迟挤掉的 T-2 窗口（与 Issue #54 场景一致）。\n- **提醒**：请人工补查该 run 的 T-2 状态，并确认 m007 的 T-24 研究是否需要补跑。\n\n（另注：会话路由临时不可用，直接投递 Discord 失败，本报告经自动回退通道送达。）"
+  },
+  {
+   "id": "28b3560a-05d8-4bb1-962b-fde976b85f98",
+   "timestamp": "2026-10-30T20:17:17.009Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 04:17（北京时间）\n\n本次 tick 无新认领（claimed 为空），但发现 **missed**，按契约报告并结束 session（session_action=stop，不再调用 t2-dispatch）：\n\n- **Missed run_id**: `t2-827a318f1d9472c8504e5a96`\n- 状态：已被 reconcile 标记为 missed（T-2 窗口错过，未执行研究阶梯）\n- 建议：请人工补查该 run 的市场与原因（可用 `python trader.py scan-progress --json` 或诊断 batch 复核），确认是否需要手动研究或放弃。"
+  },
+  {
+   "id": "cf68f351-6c91-4009-b105-7f17f9b020d5",
+   "timestamp": "2026-10-30T09:14:56.923Z",
+   "pit_class": "t2",
+   "content": "查清楚了，15:45 那两次失败是**网络问题，不是系统缺陷**：\n\n**根因**：dispatcher tick 在跑 `daily-auto-execute` 时，调 data-api 查持仓遇到 `SSL: UNEXPECTED_EOF`（httpx ConnectError，连接被中途掐断），触发 fail-closed 保护——`post_prepared_gtd was not attempted`，即**下单动作在提交前就被安全拦下，没有产生任何订单**\n\n**这个错误眼熟**：就是家里 Clash 出网抖动的老模式（10/23 Discord 掉线同款、10/25 的 429 也是这条链路），间歇性、非代码问题\n\n**当前状态（都核实过）**：\n- 今晚 5 场 T-2 任务全部还是 `scheduled`、claims 0、fails 0——15:45 的失败**没有消耗任何重试次数**，任务完好无损\n- 无新订单产生、无 stuck orders、open diagnostics = 0，health 全绿 ok\n- dispatcher 每 15 分钟自动重试，今晚窗口（北京时间 24:00 起陆续开）正常触发没问题\n\n**结论**：不用处理，等它自然恢复即可。如果今晚 T-2 执行时 SSL 抖动再次导致 pre-submission 失败，任务也只是回到重试队列不会丢；真正要留意的只有明早 08:00 报告里有没有 missed——那就说明网络抖动持续整晚了，到时候再看要不要从代理侧根治。"
+  },
+  {
+   "id": "a499c5eb-3e0e-411a-8be2-241c8648ed0d",
+   "timestamp": "2026-10-30T13:16:51.170Z",
+   "pit_class": "t2",
+   "content": "两个任务都开工。先注册 T-2 Lane C 扩容，再修心跳。"
+  },
+  {
+   "id": "8eef3271-5aca-487c-92e7-a50950b4bcca",
+   "timestamp": "2026-10-28T15:46:41.750Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-28 23:45（北京时间）\n\n**认领候选**：workflow `wf-20261027T000509Z-c99bea991d99` / market `5713138`（candidate m003，第 2 次认领，run `t2-08fd75265b1afe1d807d09b2`）\n\n**最终决策**：`approve_trade` → auto-execute 干净提交 ✅\n\n**T-2 复核要点**：\n- required_action 直接进入 `approve_trade`（T-24 研究齐全，t24/t2 finalize fingerprint 均已覆盖，无需追补）\n- Preflight 全绿：无 blockers，ready=true，资金充足（cash 749.04 / 风险预算内）\n- 策略：football_1x2_bounded_loss v1.1.1（conservative），BUY away @ 0.72，size 8.26，max_loss 6.03（20% 参考资本）\n- 政策闸门：eligible（daily_used 0，均在限额内）；sync 干净：open_orders=0、无 attribution error\n\n**纸盘订单号**：`paper-daily-20261027T000509Z-m003-t2-a54a7cd4735e-1_1_1-conservative-1793202361`（状态 PAPER）\n\n终态 `terminal_completed`（session_action=stop），本次 session 结束，不做链式认领。"
+  },
+  {
+   "id": "13e62ec3-f9ad-44e9-829f-e3ef5fe86d45",
+   "timestamp": "2026-10-29T15:30:26.786Z",
+   "pit_class": "t2",
+   "content": "T-24 生产者失败（failed_provider），按契约该候选保留 pending，由下一次 tick 重试，本次 session 结束并报告 blocker。\n\n# ⏱️ T-2 Dispatcher | 2026-10-29 23:30（北京时间）\n\n**认领候选**\n- run_id: `t2-91af93dfa13b5b7a6ec1a0f8`\n- workflow: `wf-20261029T000025Z-8e0c80b622bf` | market: `5763511` | candidate: `m001` | kickoff: 17:30 UTC（北京 10-30 01:30）\n\n**最终决策**\n- ❌ Blocker：T-24 研究缺失（Issue #54 R3 追补场景，被有界 base batch 延迟）\n- 已按 prompt 契约调用 k3-dispatch 生产者补齐，但返回 `failed_provider`（requested/effective model: `kimi/kimi-for-coding`，无 fallback 层，route unproven）\n- 按契约：不伪造研究成功，候选保留 pending，未做任何远程写、无订单\n\n**T-2 复核要点**\n- 未到达 T-2 阶梯（卡在 awaiting_t24_research），无 approve_trade / no_trade 决策，无纸盘订单号\n\n**诊断建议（供人工补查）**\n- Kimi provider 路由失败（unproven route，fallback_layer=none）——建议检查该 provider 的 key/配额/网络连通性，或为 t24_research 阶段配置可用 fallback\n- 该候选 kickoff 在 10-30 01:30 北京时间，距现在约 2 小时，下一次 tick（15 分钟后）会自动重试追补，provider 恢复后仍来得及完成 T-2 阶梯"
+  },
+  {
+   "id": "39d30976-3858-4952-87ad-171662ecfa8a",
+   "timestamp": "2026-10-29T19:01:12.405Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-30 03:00（北京时间）\n\n**认领候选**\n- workflow：`wf-20261029T000025Z-8e0c80b622bf`，market `5763601`（candidate `m002`），run_id `t2-800ad97d1a8ac7452a07a0df`，kickoff 2026-10-30 03:45（北京时间）\n\n**处理过程与最终状态：blocker（T-24 研究追补失败）**\n1. candidate-scoped daily-run 返回 `required_action == research_t24` → 按契约走唯一合法通道 k3-dispatch 单候选追补（未直接写 research JSON）\n2. k3-dispatch 两次尝试均 `status=failed_provider`（requested/effective=`kimi/kimi-for-coding`，fallback_layer=none，`route_proven=unproven`）——kimi provider 持续不可用（代码注释亦标注 kimi 配额已死，V1S 影子臂已因此钉住 GLM）\n3. 按契约：候选保持 pending（不伪造研究成功、不改走直写文件），本 session 不再调用 t2-dispatch\n\n**T-2 复核要点**：未进入 T-2 research 阶梯（卡在 T-24 追补），无决策、无纸盘订单。\n\n**建议人工关注**\n- m002 的 T-24 研究依赖 kimi/kimi-for-coding producer，若 provider 长期不可用，同批 m003–m007 也会持续 blocker；考虑确认 `[k3_specialists]` primary 是否需要切换或启用 native fallback 路由\n- 候选 kickoff 03:45，cutoff 03:44，下一个 15 分钟 tick 会重试认领，但若 provider 未恢复将持续 fail 直到 missed"
+  },
+  {
+   "id": "c5379f14-5599-47cb-be6c-b9249e396545",
+   "timestamp": "2026-10-26T12:04:50.530Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-10-26 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health：⚠️ warn（1 个 failed workflow：wf-20261024T121158Z，10/24 preflight_ready 阶段 HTTPStatusError，10/25 已标 investigate——旧故障，非本次引入，本次已消化核查）\n- 备份：✅ backups/trader-20261026T120217Z.db（298MB，pruned=1）\n- 规则/教训/必查项/熔断：✅ 已读 workspace 权威副本；无激活熔断（bun 10-25 到期转待观察；epl/ucl/uel/fl1/sea 观察中）\n- 扫描：✅ daily-run --hours 48 --read-only → status=completed，run 20261026T120245Z / wf-20261026T120245Z-eef4f387ae51\n- 研究：✅（无需）K3 门控=k3-on，但本槽位 scan_batch total_candidates=0、research_complete=true，无 k3-dispatch 启动（K3 delegation: 0/0, not triggered）\n- 结算：✅ sync（48 trades / 3 positions，equity 756.52 USDC）+ settle（checked=1 resolved=0）+ reconcile 全部正常\n- T-2 调度：✅ SQLite 内化，due_now=0；队列 scheduled=5：5594302（今日 19:30Z 开球）、5642910（今日 20:00Z）、5674319/5674369/5674418（明日）\n- 决策日志：✅ memory/polymarket/decisions/2026-10-26T20.md\n- 记忆备份：✅ backup_memory.sh → git 推送 edf9a6a\n\n### 📋 READY 比赛\n本槽位 48h 窗口内无新增 T-24 候选（total_candidates=0），无 READY/NO TRADE 新决策。\n\n### 🚫 NO TRADE 比赛\n无（同上，无新候选）。\n\n### 📦 scan_batch 进度\n- completed=0 / remaining=0 / batch_done=0/0（空批次，research_complete=true）\n- 下一批预告：明日 08:00 槽位视窗口内新开市场而定（明晚 UCL/UEL MD4 前研究大概率在下次扫描出现）\n\n### 🎚️ 当前策略参数\n- minimum_top_probability=0.42 / gap=0.10 / strong=0.55/0.15\n- per_match_fraction=**0.012**（⚠️ canonical 总胜率 59.91% 已跌破 60% 加仓线，规则4 无回退路径，维持 0.012 待人工裁定是否回退 0.008——连续第 2 日提醒）\n- 联赛覆盖：epl/bra/mls/mex/bun=0.45；ucl=0.43；uel/sea/意甲/法甲=0.40；西甲=0.45\n\nscan: completed=0 remaining=0 batch_done=0/0 blocker=none"
+  },
+  {
+   "id": "e2947447-a298-4654-a8b3-895517488826",
+   "timestamp": "2026-10-26T19:45:24.694Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-27 03:45（北京时间）\n\n**本次 tick 无认领（missed 待人工补查）**\n\n- **Missed run**: `t2-5635fa1a2fd125b5889105b0`\n- **诊断**:\n  - 工作流 `wf-20261025T120715Z-9398d098223a`，市场 `5594302`（workflow_stage: awaiting_t2_window，pending_action: approve_trade，research 已完成）\n  - 计划执行 2026-10-26 17:30 UTC（北京时间 27 日 01:30），租约已于 19:30 UTC 过期\n  - capture 目录有 attempt-1 / attempt-2 两次尝试记录，均未推进到终态，本次 tick 判定 missed 并已 reconcile\n  - `session_action == stop`，本次 session 结束，不再继续 dispatch\n\n**建议人工补查**：检查两次 attempt 的 prompt/capture 内容，确认 T-2 阶梯为何未完成（可能是执行中断或窗口判定问题），必要时手动跑该候选的 candidate-scoped daily-run 或重新排期。"
+  },
+  {
+   "id": "688f7f91",
+   "timestamp": "2026-10-26T01:27:15.517Z",
+   "pit_class": "t2",
+   "content": "查完了，情况如下：\n\n**昨晚 T2 受影响的直接原因**：确实有一个挂起的 critical 诊断把自动交易熔断了\n- **#35 `auto_execution_halted`**（critical，需人工处理）：paper 订单 `daily-20261024T121158Z-m002-t2-...` 提交后 post-submit 同步失败。这个诊断最早 8/29 就出现过，10/25 11:04 又复发（累计第 6 次）——这就是 T2 扫描里报「automatic trading is halted by an open diagnostic」的那个，m005/m010/m014/m015/m021 等一串 T-2 窗口全被它拦住\n- 连带产生了约 8 条 `t2_recheck_missing` blocker（id 236-249），不过这批已于今天 09:27（GMT+8）随窗口过期自动 resolved，无需处理\n\n**另一个未处理的 open 项**：\n- **#230 `workflow_stage_repeated_failure`**（blocker）：wf-20261023 的 m017 卡在 `preflight_ready`，连续 3 次 `HTTPStatusError` 失败（10/24 17:03 起挂到现在）\n\n**根因**：日志里 10/25 有两条 429 Too Many Requests，都是 `data-api.polymarket.com` 的 value/positions 端点限流（12:37 和 18:05）。#35 的同步失败和 #230 的 HTTPStatusError 是同一个 429 限流链路，和 10/16 issue #416 那次是同类故障——fail-closed 拦截，无资金风险\n\n**当前健康度**：degraded（2 个 open 诊断）、无 stuck orders、1 个 failed workflow\n\n建议两步收口：\n1. 手动核查那笔 paper 订单在远端的实际状态，确认无残留后关闭 #35 解除熔断（我可以代办）\n2. #230 的 m017 场次如果已开球，直接按 window_passed 关闭即可\n\n要我处理吗？"
+  }
+ ]
+}

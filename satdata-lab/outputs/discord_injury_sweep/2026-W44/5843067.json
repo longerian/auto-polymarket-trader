@@ -1,0 +1,12 @@
+{
+ "market_id": "5843067",
+ "match": "AC Milan vs FC Internazionale",
+ "messages": [
+  {
+   "id": "0bfd0fae-767c-40f6-a183-f7151a388153",
+   "timestamp": "2026-10-31T17:47:56.346Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 01:45（北京时间）\n\n**认领候选**：m020 / market 5843067 — AC Milan vs FC Internazionale（Serie A，开赛 2026-11-01 03:45 北京时间）\n**run_id**: t2-fad9ade88a648250a042304c\n\n**过程**\n- t2-dispatch 认领成功（batch-size 1，租约至 18:45Z）\n- daily-run 输出 `required_action == research_t24`：T-24 研究缺失，按 #121 契约走 sanctioned producer\n- 后台启动 `k3-dispatch --workflow wf-20261030T120038Z-14c15a0e2118 --candidate-key m020`（spawn-bridge 文件队列模式）\n- **spawn-bridge drain 已执行**：k3-bridge 排出 2 个 pending（m019 Troyes-Le Mans、m020 Milan-Inter），均用 sessions_spawn 派发 polymarket-specialist（kimi/kimi-for-coding，collect 模式），两个子代理均成功完成并把研究 JSON 写入 staging，response.json 已按契约写回（returncode 0）\n\n**最终决策：blocker（无交易、无订单）**\n- k3-dispatch producer 终态 `failed_provider`：m020 `effective_model \"kimi/kimi/kimi-for-coding\"`、`route_proven: unproven`；同批 m019 亦 reconcile 为 failed_provider\n- 疑点：bridge response 的 resolvedModel 前缀被 producer 拼接成双重前缀 `kimi/kimi/...`，且 route 校验未能证明，schema/promote 未完成（staging m019.json 已产出，但权威 research/ 未 promote）\n\n**处置（按 #63 契约）**\n- 候选 m020 保持 pending，租约交还 SQLite，下一个 15 分钟 tick（02:00）自动重试，不伪造研究成功、不直接写权威路径、本 session 不再调用 t2-dispatch\n- ⚠️ 需人工关注：`docs/spawn-bridge.md` 契约中 response.json 的 `resolvedProvider`/`resolvedModel` 字段格式与 producer 的 effective_model 拼接逻辑可能不一致（\"kimi\" + \"/\" + \"kimi/kimi-for-coding\"），建议核对 spawn-bridge 文档的期望值格式； kickoff 03:45 前（约 02:45 cutoff）仍有多个 tick 可重试，暂不紧急"
+  }
+ ]
+}

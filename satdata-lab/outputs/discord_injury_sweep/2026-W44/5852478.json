@@ -1,0 +1,12 @@
+{
+ "market_id": "5852478",
+ "match": "拜仁慕尼黑 vs 多特蒙德",
+ "messages": [
+  {
+   "id": "6fabe1f3-3b17-4ab0-8c3e-0511842aa00a",
+   "timestamp": "2026-10-31T15:36:33.683Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 23:30（北京时间）\n\n**认领候选**：m016 — 拜仁慕尼黑 vs 多特蒙德（德甲，market 5852478，开赛 11-01 01:30 北京时间）\n\n**过程与最终决策**：\n- T-24 研究缺失 → 走 k3-dispatch 追补分支。第一次委派产物完成但执行身份不被信任门接受（`reconciled_identity_untrusted`，识别到的模型不在认可集合内），产物被隔离、候选回 pending——fail-closed 正常行为\n- 立即重试一次委派（带完整证据阶梯），产物校验通过：**home 0.58 / draw 0.24 / away 0.18，confidence medium**（Bayern Elo +136 且主场，双方近 7 场不败；反方：多特防守形态与 Klassiker 爆冷史），已晋升 `research/m016.json`\n- 回到 daily-run 阶梯后进入 T-2 窗口，但本次 tick 研究预算已耗尽 → **budget_deferred（非终态决策）**：occurrence 已 durable 重排队，claim 租约已释放，下个 15 分钟 dispatcher tick 会自动重新认领并从 T-2 检查点继续——无需人工干预\n- **最终决策**：未到达 approve_trade / no_trade 终态；无纸盘订单\n\n**T-2 复核要点**（下个 tick 接手时必查）：伤停/首发 snapshot 在 decision_at 时为 null，开赛临近必有更新，T-2 阶梯需重新检索刷新；专员环境外网检索受限，证据主要来自 feature snapshot，confidence 不应升为 high\n\n**⚠️ missed 提醒**：`t2-1fd7d25afc4e85a6f28b03fa` 本 tick 被标记 missed 并已 reconcile，请人工补查该 run 的诊断。"
+  }
+ ]
+}

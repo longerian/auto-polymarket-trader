@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch__vs_",
+ "match": "勒阿弗尔 vs 巴黎",
+ "messages": [
+  {
+   "id": "32d53cb5-2bdf-4b2a-a819-4562f5742792",
+   "timestamp": "2026-10-30T03:44:08.950Z",
+   "pit_class": "t2",
+   "content": "收口完成，全部落地：\n\n**1. 三场 T-2 missed（5713285 / 5763511 / 5763601）**\n- 核实 automation_runs 里已是 `missed` 终态（claim 2/失败 2 达上限），比赛均已结束，按 window_passed 口径留档不重跑\n- 全程 fail-closed 无下单，资金零影响\n\n**2. 陈旧 failed workflow（wf-20261024T121158Z）**\n- 按 #57 R3 正规口径收口：guard 条件下 UPDATE 至 completed，并原子写入 `workflow_lifecycle_closed` 审计事件（payload 含 3 场 missed 清单和根因说明），有完整留痕可追溯\n\n**3. 验证与归档**\n- health 从 warn 恢复 **全绿 ok**（五项检查全过）、open diagnostics = 0\n- 决策日志已落档 `decisions/2026-10-30.md`，记忆备份已推送 GitHub（36d3cf6→d80debf）\n\n今晚 5 场 T-2（勒阿弗尔 vs 巴黎、尼斯 vs 雷恩、埃尔沃斯堡 vs 美因茨、比利亚雷亚尔 vs 西班牙人、里尔 vs 朗斯）16:00Z 起陆续触发，调度器就绪，明早 08:00 报告应回正常。"
+  }
+ ]
+}

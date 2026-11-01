@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch__Como_1907_vs_Venezia_FC",
+ "match": "- 科莫 Como 1907 vs 威尼斯 Venezia FC",
+ "messages": [
+  {
+   "id": "673c36b3-6dec-433e-9f91-db23ac119435",
+   "timestamp": "2026-11-01T00:12:29.462Z",
+   "pit_class": "t2",
+   "content": "# 🔍 每日扫描报告 | 2026-11-01 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（migrations v7，无 open diagnostics / stuck orders / failed workflows）\n- 备份 ✅ `trader-20261101T000010Z.db`（318MB，pruned=1，保留14份）\n- 规则/教训/missing-signals/熔断 ✅ 已读，无熔断\n- 扫描 ✅ daily-run read-only 两轮（含 batch 后 finalize）\n- 研究 ✅ K3 delegation: research 9/9 valid（本轮 batch：m021 一次通过；m023 三次返工后 completed_valid）\n- 结算 ✅ sync（48 trades / equity 755.98）+ settle（5 resolved / 10 strategy_results）+ reconcile ✅（0 mismatch）\n- T-2 调度 ✅ SQLite durable scheduler 只读核验：due_now=0（旧 8 月 missed/failed 记录为历史遗留，非本轮产生）\n- 决策日志 ✅ + 记忆备份 ✅（backup_memory.sh 已推 GitHub）\n\n### 🛑 spawn-bridge drain（#487/#488）\n完成，无遗留 pending。⚠️ 发现并记录新教训：bridge response.json 的 `resolvedModel` 必须写**裸模型名**——dispatcher 会拼 `provider+\"/\"+model`，写全称导致 `effective_model=\"kimi/kimi/kimi-for-coding\"` → failed_provider。前两次因此返工，第三次修正后 `route_proven=k3_primary, validation=valid`。已写入决策日志（memory/polymarket/decisions/2026-11-01-0800-scan.md）。另：v1s-shadow 实验臂同候选 shadow 研究已完成。\n\n### 📋 READY 比赛（北京时间）\n- 科莫 Como 1907 vs 威尼斯 Venezia FC（意甲，今晚 19:30）— 主胜 0.58-0.65 / 平 0.23-0.25 / 客 0.14-0.17，confidence medium（Elo 差 +345、科莫 6W2D1L vs 威尼斯 1W8L；限制：Elo 7 周旧、无伤停/阵容数据）\n\n### 🚫 NO TRADE 比赛\n- 本轮 batch 无 veto；其余已完成候选（m002/m004/m007/m011/m016/m017/m018/m019）此前已由 T-2 窗口处理或窗口关闭（14 个 window_closed）\n\n### 📦 scan_batch 进度\n- run 20261030T120038Z：**research_complete=true（9/9）**，剩余 0，窗口关闭 14\n- 新 manifest **20261031T125636Z**（15 候选）已生成，下一批 batch_keys：m006/m007/m004/m009/m002/m013/m003/m015 → 留给 20:00 槽位\n\n### 🎚️ 当前策略参数\n- 账户：cash 749.04 + 持仓 6.94 = equity 755.98；open_orders=0；远端写入保持关闭（remote_writes_allowed=false）\n\n```\nscan: completed=9 remaining=0 batch_done=9/9 blocker=none\nK3 delegation: research 9/9 valid, 0 pending (bridge drained)\n```"
+  }
+ ]
+}

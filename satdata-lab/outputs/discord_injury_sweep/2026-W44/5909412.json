@@ -1,0 +1,12 @@
+{
+ "market_id": "5909412",
+ "match": "Como 1907 vs Venezia FC",
+ "messages": [
+  {
+   "id": "3f527dd9-397c-49b0-87b9-2ab0cfe4353d",
+   "timestamp": "2026-11-01T09:32:09.646Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 17:31（北京时间）\n\n**认领候选**：m023 — Como 1907 vs Venezia FC（Serie A 第10轮，北京时间 19:30 开球，市场 5909412）\n\n**最终决策**：approve_trade ✅（auto 模式，纸盘成交）\n\n**T-2 复核要点**：\n- 伤停刷新（DAZN IT）：Como 缺 Kean/Diao/Jesús Rodríguez/Chalobah，Addai 待评估；Venezia 缺 Franjic/Adorante，Correia/Šverko 存疑；两队无停赛\n- 状态差：Como 联赛第 4、连胜 Fiorentina/Sassuolo/Torino；Venezia 垫底、9 轮 8 负、场均失 2+，上轮 0-2 负国米\n- H2H 已核实（覆盖 missing-signal 登记表 Serie A H2H 未核实场景）：Serie A 交锋 Como 4 战不败，主场 16 次仅 2 负\n- 反面证据已入 contrary_case：近 4 次 Serie A 交锋 3 平（draw 低估风险）+ 主队多处轮换\n- 排序 home > draw > away，confidence: high，市场 0.74/0.75 对齐\n\n**纸盘订单**：`paper-daily-20261030T120038Z-m023-t2-7e8ab02c979f-1_1_1-conservative-1793525506`（BUY home @0.75，size 7.95，max loss $6.04，模式 conservative，状态 PAPER）\n\n无 missed、无 blocker，候选已终态，本次 tick 结束。"
+  }
+ ]
+}

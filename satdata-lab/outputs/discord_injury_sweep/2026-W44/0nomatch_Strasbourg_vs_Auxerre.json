@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_Strasbourg_vs_Auxerre",
+ "match": "Strasbourg vs Auxerre",
+ "messages": [
+  {
+   "id": "c02014b7-10af-43fa-8ce4-b6525b5fee76",
+   "timestamp": "2026-11-01T13:02:22.870Z",
+   "pit_class": "t24",
+   "content": "请求队列中有一个任务（T-24 研究，m002，Strasbourg vs Auxerre）。用 sessions_spawn 派专员。"
+  }
+ ]
+}

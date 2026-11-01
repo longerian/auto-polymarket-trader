@@ -1,0 +1,18 @@
+{
+ "market_id": "5909510",
+ "match": "SS Lazio vs Cagliari Calcio",
+ "messages": [
+  {
+   "id": "679b156d-4c96-4ff4-ac2b-bcca7ea5ea02",
+   "timestamp": "2026-11-01T12:11:21.032Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 20:00（北京时间）\n\nAUTOMATION_FAILED\n\n**认领候选**：m004 — SS Lazio vs Cagliari Calcio（Serie A，market 5909510，wf-20261031T125636Z）\n\n**最终决策**：未达交易终态。候选进入 T-24 追补分支（research_t24 缺失），走 k3-dispatch 合法生产者补产：\n\n- 专员会话实际完成了市场盲研究并写入 `.staging/m004.json`（home 0.62 / draw 0.22 / away 0.16，confidence medium），**但网关把 spawn 静默路由到了 zai/glm-5.3**（显式传 kimi/kimi-for-coding 报错 `model not allowed: kimi/kimi-for-coding`），不在 dispatcher 受信 identity 集合内 → identity gate fail-closed，拒绝晋升，durable 状态保持 pending\n- daily-run 输出 `session_action=stop`（budget_deferred，claim 租约已释放），候选已 durably requeue，**下个 15 分钟 tick 会自动重新认领续跑**，无需人工补数据\n\n**T-2 复核要点**：未到达 T-2 阶梯（T-24 消化失败在前），无纸盘订单。\n\n**Spawn-bridge drain 情况（BRIDGE-DRAIN-FAILED，需人工关注）**：\n- 队列 root 实际在 manifest run 目录 `runs/20261031T125636Z/spawn-bridge`（k3-bridge --run 需传 manifest run id，不是 t2 run id——首次轮询因此扑空）\n- 共 drain 7 个请求：m004/m002 专员完成但因模型路由 glm-5.3 被 identity gate 拒绝；m001/m006/m007/m009 及 m004 重试共 5 个因 `kimi/kimi-for-coding not allowed` 无法 spawn，已写诚实失败回执（provider_error）fail-close，pending 归零，base batch exec 可正常终止\n- **根因**：网关模型策略禁用了 kimi/kimi-for-coding，环境中无任何可 spawn 的受信 K3 系模型。在该策略解除或受信模型恢复前，所有 T-24 委派在本机都会 fail-closed，后续 tick 会持续重试并持续失败——需要操作者恢复 kimi provider 或调整 specialist 受信模型集合"
+  },
+  {
+   "id": "e60e4d5f-3cd3-437e-ba20-839d4a1621d9",
+   "timestamp": "2026-11-01T12:17:46.910Z",
+   "pit_class": "t2",
+   "content": "无法恢复：桥上 pending 持续存在，且本会话无任何可用的 K3 系模型可 spawn，drain 结构性失败。按契约立即报告并结束 session（不再调 t2-dispatch）。\n\n🛑 BRIDGE-DRAIN-FAILED\n- pending task_id（本次处理过并已写失败 response）：\n  - 20261031T125636Z-t24-m015、-m003、-m003(重试)、-m004（t2 run `t2-af7dba18d23e3af1b4821106` 桥）\n  - 20261031T125636Z-t24-m006、-m007、-m014、-m012（base run 桥）\n- 失败原因：`sessions_spawn model \"kimi/kimi-for-coding\" is not usable: model not allowed`——本网关未批准任何 K3 系模型（kimi/k3、kimi/kimi-for-coding、GLM fallback 均不可 spawn；specialist 默认 zai/glm-5.3 被 identity-trust gate fail-closed 拒绝）。每个 pending 已写入 `{\"returncode\":1,\"error\":...,\"fallbackUsed\":true}` 的 response.json，绝不伪造研究结果。\n- 我已实际尝试一次 spawn（m004，Lazio vs Cagliari）验证，被网关拒绝，与既有失败样例一致。\n\n# ⏱️ T-2 Dispatcher | 2026-11-01 20:15（北京时间）\n- 认领候选：wf-20261031T125636Z-6d7c60735fbc / market 5909510（Lazio vs Cagliari，m004）\n- 最终决策：**blocker（T-24 研究生产失败）**——required_action=research_t24 → 按契约启动 k3-dispatch 生产者 → 委派因无可 spawn 的 K3 系模型全部失败（failed_provider）\n- 无订单提交（remote_writes_allowed=false，未触碰任何真实订单）\n- 诊断与建议：\n  1. 网关需批准至少一个 K3 系模型（kimi/k3 或 kimi/kimi-for-coding）供 polymarket-specialist spawn，否则所有 T-24/T-2 委派将持续 100% 超时/失败（20261030T120038Z 同型事故）\n  2. 本 session 已按 session_action=stop 语义终止，未再调 t2-dispatch；租约（至 21:15）内工作已收口，候选留待下一次 tick 重试\n  3. 另有 3 个非本 session 的 k3-dispatch 进程仍在运行，其 pending 同样无人能 drain，将在各自 600s 预算内以 failed_provider 收口"
+  }
+ ]
+}

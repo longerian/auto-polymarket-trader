@@ -1,0 +1,16 @@
+{
+ "market_id": "5852629",
+ "match": "Tottenham Hotspur FC vs Crystal Palace FC",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "确认",
+   "player": "阵至国际比赛日后",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "两连胜势头含客胜切尔西\n- Palace：Sarr（腹股沟）确认缺阵至国际比赛日后",
+   "message_id": "253b9b58-946d-48e7-8d7d-9b2a72c4ea1c",
+   "pit_class": "t2"
+  }
+ ]
+}

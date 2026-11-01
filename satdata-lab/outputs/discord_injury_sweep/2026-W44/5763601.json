@@ -1,0 +1,18 @@
+{
+ "market_id": "5763601",
+ "match": null,
+ "messages": [
+  {
+   "id": "06364082-e9d8-4c61-9592-98352be19a01",
+   "timestamp": "2026-10-29T17:45:24.918Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-30 01:45（北京时间）\n\n**认领候选**\n- workflow: `wf-20261029T000025Z-8e0c80b622bf` | market: 5763601 | candidate: m002 | run_id: `t2-800ad97d1a8ac7452a07a0df`\n- kickoff: 2026-10-30 03:45 北京时间（T-2 窗口）\n\n**最终决策：Blocker（候选保持 pending，未产生交易决策，未发生任何远程写）**\n\n**过程与诊断**\n1. t2-dispatch 认领成功（batch-size 1，无 missed）\n2. 首次 candidate-scoped daily-run 返回 `required_action = research_t24` → 触发 T-24 追补分支（Issue #54 R3）\n3. 按指令运行官方唯一生产者 `k3-dispatch --candidate-key m002`：结果 `status = failed_provider`（requested/effective model `kimi/kimi-for-coding`，fallback_layer=none，route_proven=unproven）——T-24 研究 provider 调用失败\n4. 遵守契约：不手写 research JSON、不伪造研究成功；候选留在 pending，由下一次调度重试\n\n**T-2 复核要点**：未进入 T-2 阶梯（卡在 T-24 追补），无订单、无 missing-signals 刷新需求\n\n**需人工补查**\n- kimi/kimi-for-coding provider 可用性（k3 层 fallback 未生效）\n- 下一个 T-2/base 槽位将自动重试该候选\n\n本次 session 按 stop 规则结束，不再调用 t2-dispatch。"
+  },
+  {
+   "id": "e489ab9e-9fef-4d9b-bc36-af7f086f86a2",
+   "timestamp": "2026-10-29T20:15:37.532Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-30 04:15（北京时间）\n\n**结果：missed（需人工补查）**\n\n- 认领：无（claimed 为空，session_action=stop）\n- **Missed run**: `t2-800ad97d1a8ac452a07a0df`（本次 tick 已 reconcile）\n- **诊断**：\n  - 该 run 对应 workflow `wf-20261029T000025Z-8e0c80b622bf`、market `5763601`\n  - 计划触发时间 2026-10-30 01:45（北京时间），attempt-1 于 01:45 认领（租约 1 小时），未完成；attempt-2 于 03:00 重试认领（租约至 04:00），仍未见后续产物（research JSON / 终态输出均缺失，capture 目录下只有两份 identity.json）\n  - 两次租约均已过期，dispatcher 判定 missed，未再重派\n  - 该 workflow 整体仍卡在 `awaiting_t24_research` 阶段（m003–m007 共 5 个候选 in_flight，T-24 研究均未完成），怀疑 T-2 窗口先于 base 研究推进到达——与 Issue #54 的 T-24 追补分支场景一致\n- **建议人工**：\n  1. 检查为何两次 daily-run 认领后无任何下游产物（agent 会话是否中途死掉）\n  2. 复核 market 5763601 是否仍需 T-24 追补 + T-2 阶梯（`python trader.py scan-progress --json`，research_dir: `runs/20261029T000025Z/research`）\n  3. 窗口若未关，可人工重跑其 daily-run 命令（见 capture attempt-2 identity.json）\n\n本次 session 按 session_action=stop 结束，不再调用 t2-dispatch。"
+  }
+ ]
+}

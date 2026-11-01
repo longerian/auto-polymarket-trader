@@ -1,0 +1,12 @@
+{
+ "market_id": "5851310",
+ "match": null,
+ "messages": [
+  {
+   "id": "52de42ae-ec89-4b49-838c-382f1d2c0a79",
+   "timestamp": "2026-10-31T12:34:51.702Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 20:30（北京时间）\n\n- **认领候选**：m005 / market 5851310 — Borussia Mönchengladbach vs. SC Paderborn 07（德甲，10-31 22:30 北京时间开球）\n- **过程**：daily-run 判定 `research_t24`（T-24 研究缺失），按 #121 sanctioned producer 走 k3-dispatch spawn bridge：本会话后台启动 producer 并 drain 队列——派发 4 个 pending T-24 委派中的 m005、m006 两个给 polymarket-specialist（kimi），均成功返回并写回 response.json；专员已把 m005 研究写入 staging（market-blind v2：主 0.35 / 平 0.28 / 客 0.37，medium confidence）。另两个 pending（m019、m014）属 base batch，后续被其他 worker 产出覆盖。\n- **最终决策**：**budget_deferred**——本 tick 剩余预算（≈633s）不足以完成 finalize + T-2 阶梯重研究（需 ≥840s），代码判定 durable requeue：租约已释放、claim_count 保留、T-24 checkpoint 完好，归下一个 15 分钟 tick（20:45）从 checkpoint 续跑 T-2 阶梯。session_action=stop，本 session 不再认领。\n- **T-2 复核要点**（留给下一 tick）：无伤停/首发数据、Elo 快照陈旧（2026-09-13）、无交锋历史——T-2 阶梯须按 missing-signals 契约重刷轮换/伤停/首发必查项后才能给 confidence。\n- **纸盘订单**：无（未到 approve_trade）。"
+  }
+ ]
+}

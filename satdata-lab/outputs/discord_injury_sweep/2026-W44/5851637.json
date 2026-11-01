@@ -1,0 +1,12 @@
+{
+ "market_id": "5851637",
+ "match": "Coventry City vs Sunderland AFC",
+ "messages": [
+  {
+   "id": "5bbfa23a-ead8-46f8-8149-2acc6ad11150",
+   "timestamp": "2026-10-31T13:52:25.330Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 21:47（北京时间）\n\n**认领候选**：market 5851637 — Coventry City vs Sunderland AFC（EPL，kickoff 23:00 北京时间），workflow `wf-20261030T120038Z-14c15a0e2118`，run_id `t2-8e31823ca7202b04f49de5e6`（claim_count 1）\n\n**处理过程**：\n1. daily-run 判定 `required_action == research_t24`（T-24 研究缺失）→ 走 sanctioned producer\n2. 后台启动 `k3-dispatch`（candidate-key m011）→ spawn bridge 出现 1 个 pending，已派 `polymarket-specialist`（isolated，kimi→glm-5.2 fallback）完成 T-24 研究并写入 staging → 写回 response.json → **promote 成功**（`research/m011.json`，权威路径）\n   - T-24 概率：主 0.27 / 平 0.30 / 客 0.43，confidence low；依据：桑德兰 Elo +47（陈旧）、考文垂近 8 轮 2W-6L、桑德兰近 4 轮仅 1 球、考文垂曾 4-1 胜纽卡\n   - spawn-bridge drain 完成，无残留 pending；k3-dispatch 进程已正常退出\n3. 重跑 daily-run 让 finalize_t24 覆盖 digest → 进入 T-2 阶梯前被 **#63 预算自检拦截**：`session_action=stop, session_reason=budget_deferred`（剩余 628s < 840s 阈值）\n\n**最终状态**：非终态。该候选已 durable requeue（租约释放、checkpoint 完好，T-24 digest 已 finalize），**下一个 15 分钟 tick 会重新认领并从 checkpoint 续跑 T-2 阶梯**，无需人工干预。\n\n**无纸盘订单**（未到达 approve_trade）。无 missed。本次 session 按 stop 契约结束。"
+  }
+ ]
+}

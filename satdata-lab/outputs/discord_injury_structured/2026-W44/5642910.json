@@ -1,0 +1,43 @@
+{
+ "market_id": "5642910",
+ "match": "Sevilla FC vs CA Osasuna",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "Sevilla",
+   "player": "Marcao",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "# ⏱️ T-2 Dispatcher | 2026-10-27 03:00（北京时间）\n\n**认领候选**：m002 — Sevilla FC vs CA Osasuna（La Liga，10/27 04:00 开球，market 5642910）\n\n**最终决策**：approve_trade → daily-auto-execute 全 gates 通过（status: eligible）\n**纸盘订单号**：`paper-daily-20261025T120715Z-m002-t2-c8a4fbc6e0fb-1_1_1-conservative-1793041446`（PAPER，BU",
+   "message_id": "7e286eb6-223d-45e6-9050-5ba8d7ea962b",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Sevilla",
+   "player": "Sierra",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "# ⏱️ T-2 Dispatcher | 2026-10-27 03:00（北京时间）\n\n**认领候选**：m002 — Sevilla FC vs CA Osasuna（La Liga，10/27 04:00 开球，market 5642910）\n\n**最终决策**：approve_trade → daily-auto-execute 全 gates 通过（status: eligible）\n**纸盘订单号**：`paper-daily-20261025T120715Z-m002-t2-c8a4fbc6e0fb-1_1_1-conservative-1793041446`（PAPER，BU",
+   "message_id": "7e286eb6-223d-45e6-9050-5ba8d7ea962b",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Sevilla",
+   "player": "Guridi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "# ⏱️ T-2 Dispatcher | 2026-10-27 03:00（北京时间）\n\n**认领候选**：m002 — Sevilla FC vs CA Osasuna（La Liga，10/27 04:00 开球，market 5642910）\n\n**最终决策**：approve_trade → daily-auto-execute 全 gates 通过（status: eligible）\n**纸盘订单号**：`paper-daily-20261025T120715Z-m002-t2-c8a4fbc6e0fb-1_1_1-conservative-1793041446`（PAPER，BU",
+   "message_id": "7e286eb6-223d-45e6-9050-5ba8d7ea962b",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Osasuna",
+   "player": "Herra",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Osasuna 缺 Herrando/Del Castillo（内收肌）/Oroz（腿筋）\n- 排序 home > draw > away，与市场一致",
+   "message_id": "7e286eb6-223d-45e6-9050-5ba8d7ea962b",
+   "pit_class": "t2"
+  }
+ ]
+}
