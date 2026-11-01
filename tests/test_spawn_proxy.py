@@ -131,8 +131,7 @@ class TestResponseMapping:
         outcome = spawn_outcome_from_bridge_response(
             {"returncode": 1, "error": "403 quota exceeded on kimi"}
         )
-        assert outcome.returncode != 0
-        assert outcome.effective_model == ""
+        assert outcome.returncode == 1
         assert outcome.fallback_reason is FallbackReason.QUOTA
 
     def test_read_bridge_response_unanswered(self, bridge_root):
@@ -331,7 +330,11 @@ class TestIssue489SessionKeyReceipt:
             },
             request_session_key=REQ_KEY,
         )
-        assert outcome.returncode != 0
+        # #500 review P2-2: rc=0 + empty effective_model replicates the CLI
+        # rc=0-without-trace semantics so the dispatcher reaches the
+        # spawn_identity_untrusted branch (not spawn_nonzero).
+        assert outcome.returncode == 0
+        assert outcome.effective_model == ""
         assert outcome.effective_model == ""
         assert "sessionKey mismatch" in outcome.raw_trace[
             "spawnIdentityUntrusted"
@@ -343,7 +346,11 @@ class TestIssue489SessionKeyReceipt:
              "resolvedModel": "kimi-for-coding"},
             request_session_key=REQ_KEY,
         )
-        assert outcome.returncode != 0
+        # #500 review P2-2: rc=0 + empty effective_model replicates the CLI
+        # rc=0-without-trace semantics so the dispatcher reaches the
+        # spawn_identity_untrusted branch (not spawn_nonzero).
+        assert outcome.returncode == 0
+        assert outcome.effective_model == ""
         assert outcome.effective_model == ""
         assert "missing required sessionKey" in outcome.raw_trace[
             "spawnIdentityUntrusted"
@@ -416,10 +423,20 @@ class TestIssue489FallbackReason:
 
     def test_declared_provider_error(self):
         outcome = spawn_outcome_from_bridge_response(
-            {"returncode": 1, "error": "weird text with quota word",
+            {"returncode": 1, "error": "weird text no signal",
              "fallbackReason": "provider_error"}
         )
         assert outcome.fallback_reason is FallbackReason.PROVIDER
+
+    def test_declared_provider_error_does_not_mask_quota_text(self):
+        # #500 review P2-3: an explicit quota signal in the error text
+        # must NOT be overridden by a generic provider_error enum (the
+        # #434 V1S quota gate keys on the text classification).
+        outcome = spawn_outcome_from_bridge_response(
+            {"returncode": 1, "error": "weird text with quota word",
+             "fallbackReason": "provider_error"}
+        )
+        assert outcome.fallback_reason is FallbackReason.QUOTA
 
     def test_unknown_declared_value_falls_back_to_text(self):
         outcome = spawn_outcome_from_bridge_response(
@@ -452,7 +469,11 @@ class TestIssue489WaitLinkage:
             bridge_root, dispatch_id="d1", attempt=1,
             timeout_seconds=5, sleeper=lambda _: None,
         )
-        assert outcome.returncode != 0
+        # #500 review P2-2: rc=0 + empty effective_model replicates the CLI
+        # rc=0-without-trace semantics so the dispatcher reaches the
+        # spawn_identity_untrusted branch (not spawn_nonzero).
+        assert outcome.returncode == 0
+        assert outcome.effective_model == ""
         assert outcome.effective_model == ""
 
     def test_wait_accepts_matching_receipt(self, bridge_root):

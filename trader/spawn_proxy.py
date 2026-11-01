@@ -132,10 +132,19 @@ def normalize_bridge_identity(provider: str, model: str) -> tuple[str, str]:
     unchanged _trustworthy_identity sanctioned set (fail-closed,
     glm-5.3 still rejected).
     """
+    # #500 review P1-2: NEVER rewrite an explicitly-declared foreign
+    # provider (provider="fake", model="glm-5.2" must stay untrusted).
+    # The table only repairs FORMAT when provider is empty or already
+    # matches the canonical provider for that model variant.
     if model in BRIDGE_MODEL_NORMALIZATION:
-        return BRIDGE_MODEL_NORMALIZATION[model]
+        canonical_provider, canonical_model = BRIDGE_MODEL_NORMALIZATION[model]
+        if provider in ("", canonical_provider):
+            return canonical_provider, canonical_model
+        return provider, model
     if not model and provider in BRIDGE_MODEL_NORMALIZATION:
-        return BRIDGE_MODEL_NORMALIZATION[provider]
+        canonical_provider, canonical_model = BRIDGE_MODEL_NORMALIZATION[provider]
+        if True:
+            return canonical_provider, canonical_model
     return provider, model
 
 
@@ -161,7 +170,12 @@ def bridge_session_key_matches(
     if not isinstance(response_session_key, str) or not response_session_key:
         return False
     if response_session_key.startswith(request_session_key):
-        return True
+        rest = response_session_key[len(request_session_key):]
+        # #500 review P2-1: guard prefix collisions (...:a1 must not
+        # match ...:a10) - the remainder must be empty or start with
+        # a delimiter.
+        if rest == "" or rest[0] in (":", "-", "/"):
+            return True
     # request session key shape:
     # agent:agent:task_id:dispatch_id:aN  (attempt-scoped)
     # agent:agent:task_id                  (legacy direct)
@@ -293,12 +307,16 @@ def _bridge_identity_untrusted_outcome(reason: str) -> SpawnOutcome:
     dispatcher applies to an unrecognized identity (nonzero rc, empty
     effective model) - never a success path.
     """
+    # #500 review P2-2: rc=0 + empty effective model replicates the
+    # CLI "rc=0 without trustworthy executionTrace" semantics so the
+    # dispatcher consumer loop classifies it spawn_identity_untrusted
+    # (NOT spawn_nonzero, which would never reach the identity gate).
     return SpawnOutcome(
-        returncode=1,
+        returncode=0,
         effective_model="",
         fallback_used=False,
         fallback_layer=FallbackLayer.NONE,
-        fallback_reason=FallbackReason.PROVIDER,
+        fallback_reason=None,
         raw_trace={"spawnIdentityUntrusted": reason},
         raw_response=None,
     )
@@ -332,8 +350,18 @@ def spawn_outcome_from_bridge_response(
         raw = payload.get(RESPONSE_RESULT) or ""
         declared = str(payload.get(RESPONSE_FALLBACK_REASON) or "").strip().lower()
         reason = BRIDGE_FALLBACK_REASON_MAP.get(declared)
-        if reason is None:
-            reason = classify_provider_failure(error_text)
+        # #500 review P2-3: an explicit quota/rate-limit/billing signal
+        # in the error text must NOT be overridden by a generic
+        # provider_error enum - the #434 V1S quota gate keys on the
+        # text classification, so the enum only wins when the text is
+        # not already a more specific signal.
+        text_reason = classify_provider_failure(error_text)
+        if reason is None or (
+            reason is FallbackReason.PROVIDER
+            and text_reason is not None
+            and text_reason is not FallbackReason.PROVIDER
+        ):
+            reason = text_reason
         return SpawnOutcome(
             returncode=returncode,
             effective_model="",
@@ -409,15 +437,26 @@ def wait_for_bridge_response(
         if payload is not None:
             # Issue #489 P2-1: link the response to THIS request via
             # the request's session_key before trusting its identity.
+            # #500 review P1-1: an unreadable/corrupt request.json must
+            # NOT silently disable the linkage check (fail-open). Only a
+            # well-formed legacy request genuinely lacking session_key
+            # passes None (spawn_outcome_from_bridge_response then
+            # fail-closes on the missing response sessionKey anyway).
             request_path = bridge_request_path(root, dispatch_id, attempt)
             request_key = None
             try:
                 request_payload = json.loads(
                     request_path.read_text(encoding="utf-8")
                 )
+                if not isinstance(request_payload, dict):
+                    return _bridge_identity_untrusted_outcome(
+                        "bridge request unreadable: not a JSON object"
+                    )
                 request_key = request_payload.get("session_key")
-            except (OSError, json.JSONDecodeError):
-                request_key = None
+            except (OSError, json.JSONDecodeError) as exc:
+                return _bridge_identity_untrusted_outcome(
+                    f"bridge request unreadable: {exc!r}"
+                )
             return spawn_outcome_from_bridge_response(
                 payload,
                 request_session_key=(
