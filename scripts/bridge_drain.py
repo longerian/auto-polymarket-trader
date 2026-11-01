@@ -46,6 +46,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import re
 import os
 import sys
 from pathlib import Path
@@ -117,8 +118,16 @@ function fallbackReasonFor(status) {{
 }}
 
 async function writeResponse(req, payload) {{
+  // P2-1 (#504 review): dispatch_id/attempt/sessionKeyEcho all travel inside
+  // the b64 JSON - no shell-interpolated request fields on the command line.
   const b64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64");
-  await exec({{command: "cd " + REPO + " && python3 scripts/bridge_drain.py write-response --root '" + ROOT + "' --dispatch-id '" + req.dispatch_id + "' --attempt " + req.attempt + " --b64 " + b64, title: "bridge drain write response"}});
+  const res = await exec({{command: "cd " + REPO + " && python3 scripts/bridge_drain.py write-response --root '" + ROOT + "' --dispatch-id '" + req.dispatch_id + "' --attempt " + req.attempt + " --b64 " + b64, title: "bridge drain write response"}});
+  // P1-1 (#504 review): a non-zero exit or BRIDGE-DRAIN-FAILED in output must
+  // surface, never be swallowed as success.
+  const out = String((res && (res.stdout || res.output)) || "");
+  if (String(res && res.code || 0) !== "0" || out.includes("BRIDGE-DRAIN-FAILED")) {{
+    throw new Error("write-response failed: " + (out.slice(0, 200) || "exit " + (res && res.code)));
+  }}
 }}
 
 async function drainOne(req) {{
@@ -157,6 +166,7 @@ async function drainOne(req) {{
       fallbackUsed: Boolean(spawnResult.fallbackUsed
         || (spawnResult.value && spawnResult.value.fallbackUsed)),
       result: entry.result || "",
+      sessionKeyEcho: req.session_key,        // mechanical receipt (#504 review P0)
     }};
   }} else {{
     const status = entry ? entry.status : "timeout"; // still pending => timeout bucket
@@ -167,7 +177,11 @@ async function drainOne(req) {{
       fallbackReason: fallbackReasonFor(status),
     }};
   }}
-  await writeResponse(req, payload);
+  // P1-2 (#504 review): identity fields missing => FAILURE, never empty rc=0
+  if (payload.returncode === 0 && (!payload.resolvedProvider || !payload.resolvedModel)) {{
+    payload = {{returncode: 1, error: "spawn result missing resolvedProvider/resolvedModel identity", fallbackReason: "provider_error"}};
+  }}
+  await writeResponse(req, payload);   // P1-1: writeResponse throws on write failure -> caught below
   const ok = payload.returncode === 0;
   if (!ok) console.error("BRIDGE-DRAIN-FAILED " + req.dispatch_id + "/a" + req.attempt + ": " + payload.error);
   return {{dispatch_id: req.dispatch_id, attempt: req.attempt, ok, sessionKey: childKey, model: payload.resolvedModel || ""}};
@@ -175,14 +189,21 @@ async function drainOne(req) {{
 
 const outcomes = [];
 for (const req of REQUESTS) {{
-  outcomes.push(await drainOne(req));
+  try {{
+    outcomes.push(await drainOne(req));
+  }} catch (err) {{
+    // P1-2 (#504 review): ANY unexpected throw (agents_wait shape, write
+    // failure, tool error) -> fail-loud summary line, batch continues.
+    console.error("BRIDGE-DRAIN-FAILED " + req.dispatch_id + "/a" + req.attempt + " uncaught: " + String(err && err.message || err));
+    outcomes.push({{dispatch_id: req.dispatch_id, attempt: req.attempt, ok: false, reason: "uncaught"}});
+  }}
 }}
 console.log("BRIDGE-DRAIN-BATCH " + JSON.stringify(outcomes));
 return outcomes;
 """
 
 #: Instructions printed above the snippet for the cron session.
-HEADER_TEMPLATE = """# bridge-drain: {count} pending request(s) under {root}
+HEADER_TEMPLATE = """// bridge-drain: {count} pending request(s) under {root}
 # Loop contract (issue #503): execute the snippet below VERBATIM in your
 # code-mode exec cell, then re-run emit-spawns; stop only when the
 # background k3-dispatch exec has exited AND emit-spawns reports 0 pending.
@@ -218,7 +239,7 @@ def cmd_emit_spawns(args):
         return 2
     pending = list_pending_bridge_requests(root)
     if not pending:
-        print("# bridge-drain: 0 pending under {} (nothing to drain)".format(root))
+        print("// bridge-drain: 0 pending under {} (nothing to drain)".format(root))
         return 0
     header = HEADER_TEMPLATE.format(count=len(pending), root=root)
     snippet = generate_drain_snippet(
@@ -266,6 +287,20 @@ def write_response_file(root, *, dispatch_id, attempt, payload):
                 "success response sessionKey must be a non-empty string "
                 "(raw childSessionKey, issue #489/#500)"
             )
+        # P2-2 (#504 review): a spawn result missing identity fields must
+        # be a FAILURE, never an empty-identity rc=0 (silent untrusted).
+        if not payload["resolvedProvider"] or not payload["resolvedModel"]:
+            raise ValueError(
+                "success response has empty resolvedProvider/resolvedModel - "
+                "write a failure response instead (fail-loud)"
+            )
+    # P2-1 (#504 review): dispatch_id arrives on the command line - it
+    # must be a plain directory-name token, never shell metacharacters.
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", str(dispatch_id)):
+        raise ValueError(
+            "dispatch_id contains non-token characters (fail-closed): "
+            "{!r}".format(dispatch_id)
+        )
     attempt_dir = Path(root) / dispatch_id / "a{}".format(int(attempt))
     request_path = attempt_dir / REQUEST_FILENAME
     if not request_path.exists():
@@ -273,6 +308,28 @@ def write_response_file(root, *, dispatch_id, attempt, payload):
             "no bridge request at {} - refusing to write an "
             "orphan response (fail-closed)".format(request_path)
         )
+    # P0 (#504 review): mechanical receipt. The deterministic snippet runs
+    # serially per request; it must echo the request's own session_key.
+    # We verify the echo against request.json and record it, so the
+    # dispatcher can trust native subagent keys (agent:<id>:subagent:<uuid>)
+    # written by THIS path while still failing closed on LLM freehand keys.
+    try:
+        request_payload = json.loads(request_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(
+            "bridge request unreadable, refusing response (fail-closed): "
+            "{!r}".format(exc)
+        )
+    request_key = request_payload.get("session_key")
+    echo = payload.pop("sessionKeyEcho", None)
+    # The receipt is only REQUIRED for success responses (identity
+    # linkage); failure payloads carry no identity to launder.
+    if payload["returncode"] == 0 and request_key and echo != request_key:
+        raise ValueError(
+            "sessionKeyEcho mismatch: the response was not generated for "
+            "THIS request (fail-closed)"
+        )
+    payload["requestSessionKey"] = request_key
     response_path = attempt_dir / RESPONSE_FILENAME
     if response_path.exists():
         raise FileExistsError(

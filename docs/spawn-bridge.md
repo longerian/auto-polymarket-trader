@@ -1,4 +1,16 @@
 # Attributed Spawn Bridge (Issue #487)
+<!-- #503: the drain loop is now DETERMINISTIC. The orchestrating session
+runs `python3 scripts/bridge_drain.py emit-spans --run <RUN_ID>` and executes
+the emitted code-mode snippet VERBATIM. The snippet spawns each pending
+specialist via sessions_spawn with parameters filled mechanically from
+request.json (task=message verbatim, model=model_override or
+kimi/kimi-for-coding), waits via agents_wait, and writes each response via
+`bridge_drain.py write-response` with a mechanical sessionKeyEcho receipt
+(verified against request.json; the dispatcher-side #500 gate additionally
+accepts receipt-backed native subagent keys agent:<agentId>:subagent:<uuid>).
+Freehand LLM drain loops are RETIRED - the prose loop below is historical
+context only. Failures surface as BRIDGE-DRAIN-FAILED lines. -->
+
 
 Gateway 2026.10.7+ rejects nested gateway-agent CLI spawns from agent
 exec environments (inter-session attribution guard). The production

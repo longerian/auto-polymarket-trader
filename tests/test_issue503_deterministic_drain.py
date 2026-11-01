@@ -136,16 +136,20 @@ class TestWriteResponseFile:
         _make_request(tmp_path)
         payload = {
             "returncode": 0,
-            "sessionKey": "agent:agent:cand-A:d-1:a1:child",
+            "sessionKey": "agent:main:subagent:33f7d68c-c38b-4caf-9297-b7b7bd6de529",
             "resolvedProvider": "kimi",
             "resolvedModel": "kimi-for-coding",
             "fallbackUsed": False,
             "result": "research text",
+            "sessionKeyEcho": "agent:agent:cand-A:d-1:a1",
         }
         path = write_response_file(
             tmp_path, dispatch_id="d-1", attempt=1, payload=payload
         )
-        assert json.loads(path.read_text(encoding="utf-8")) == payload
+        stored = json.loads(path.read_text(encoding="utf-8"))
+        assert stored["sessionKey"] == payload["sessionKey"]
+        assert stored["requestSessionKey"] == "agent:agent:cand-A:d-1:a1"
+        assert "sessionKeyEcho" not in stored
 
     def test_success_without_session_key_rejected(self, tmp_path):
         _make_request(tmp_path)
@@ -179,11 +183,12 @@ class TestWriteResponseFile:
         _make_request(tmp_path, dispatch_id="d-2")
         payload = {
             "returncode": 0,
-            "sessionKey": "agent:agent:cand-A:d-2:a1:child",
+            "sessionKey": "agent:main:subagent:0a1b2c3d-0000-4000-8000-abcdefabcdef",
             "resolvedProvider": "kimi",
             "resolvedModel": "kimi-for-coding",
             "fallbackUsed": False,
             "result": "text with 中文 and quotes",
+            "sessionKeyEcho": "agent:agent:cand-A:d-2:a1",
         }
         b64 = base64.b64encode(
             json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -198,7 +203,9 @@ class TestWriteResponseFile:
         written = json.loads(
             (tmp_path / "d-2/a1/response.json").read_text(encoding="utf-8")
         )
-        assert written == payload  # unicode survives the b64 argv channel
+        assert written["sessionKey"] == payload["sessionKey"]
+        assert written["result"] == payload["result"]  # unicode survives b64
+        assert written["requestSessionKey"] == "agent:agent:cand-A:d-2:a1"
 
 
 class TestDispatcherStillAcceptsWrittenResponses:
@@ -208,13 +215,16 @@ class TestDispatcherStillAcceptsWrittenResponses:
     def test_written_success_response_is_trusted(self, tmp_path):
         _make_request(tmp_path)
         session_key = "agent:agent:cand-A:d-1:a1"
+        # REAL native subagent key shape (2026-11-01 m006 production pair):
+        # agent:<agentId>:subagent:<uuid> - no task/dispatch/attempt label.
         payload = {
             "returncode": 0,
-            "sessionKey": session_key + ":child123",
+            "sessionKey": "agent:polymarket-specialist:subagent:33f7d68c-c38b-4caf-9297-b7b7bd6de529",
             "resolvedProvider": "kimi",
             "resolvedModel": "kimi-for-coding",
             "fallbackUsed": False,
             "result": "research",
+            "sessionKeyEcho": session_key,
         }
         write_response_file(tmp_path, dispatch_id="d-1", attempt=1,
                              payload=payload)
