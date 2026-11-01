@@ -89,48 +89,36 @@
        只需：执行命令 → 向用户汇报 `results` 汇总 → batch 后照旧
        重跑 daily-run。其余 fallback 细节遵循
        `openclaw/prompts/specialist-delegation.md`（单一事实来源）。
-       **Issue #487 (attributed spawn bridge, MUST follow)**:
+       **Issue #487/#503 (attributed spawn bridge — deterministic drain, MUST follow)**:
        Since gateway 2026.10.7, nested openclaw agent spawns inside
-       agent exec are rejected by the attribution guard. k3-dispatch
-       auto-detects the exec environment and switches to the file-queue
-       spawn bridge (its JSON output has a spawn_bridge block with the
-       queue root and transport=="bridge"). CRITICAL: launch the
-       k3-dispatch exec in BACKGROUND (do NOT await its return — the
-       dispatcher blocks polling response.json files that only THIS
-       session can write; awaiting = deadlock). Immediately after
-       backgrounding the exec, THIS session MUST drain the queue in a
-       loop (the drain loop ends only when the background exec has
-       exited AND k3-bridge reports no pending requests) (this is the
-       only gateway-sanctioned attributed dispatch channel; specialist
-       spawns happen via this session's native sessions_spawn tool):
-       1. python trader.py k3-bridge --run <RUN_ID> --json  (RUN_ID =
-          manifest_run_id from the k3-dispatch JSON) lists pending
-          requests; each has the full envelope text (message),
-          timeout_seconds, optional model_override, response_path.
-       2. For each pending request: call the native sessions_spawn
-          tool with agentId="polymarket-specialist", task=<the request's
-          message verbatim>, model=<model_override, omit if null>,
-          runTimeoutSeconds=<timeout_seconds+60>, collect=true,
-          label=<task_id>; collect the child result via the collector
-          wait, then write the response JSON to response_path:
-          success: {"returncode":0,"sessionKey":<the spawn's raw
-          childSessionKey verbatim - REQUIRED, never rewrite it,
-          "resolvedProvider":<spawn's resolvedProvider>,
-          "resolvedModel":<resolvedModel>,
-          "fallbackUsed":<bool>,"result":<child final reply text>}
-          failure: {"returncode":1,"error":<status/error text>,
-          "fallbackReason":"timeout"|"killed"|"provider_error" per the
-          child status (optional but decisive for failure bucketing)}
-          (#489) The dispatcher REJECTS any success response whose
-          sessionKey is not the childSessionKey linked to that request
-          - never copy a sessionKey from a different spawn.
-          (the specialist itself writes its research artifact to the
-          staging path named in the envelope; validation/promote stays
-          deterministic inside k3-dispatch)
-       3. Repeat 1-2 until the k3-dispatch exec command exits.
-          Dispatcher-side timeouts/failures are always fail-closed
-          pending; NEVER fabricate a response.
-       Full contract: docs/spawn-bridge.md
+       agent exec are rejected. k3-dispatch auto-detects the exec
+       environment and switches to the file-queue spawn bridge (its
+       JSON output has a spawn_bridge block with queue root and
+       transport=="bridge"). CRITICAL: launch the k3-dispatch exec in
+       BACKGROUND (do NOT await its return — the dispatcher blocks
+       polling response.json files only THIS session can write;
+       awaiting = deadlock). Immediately after backgrounding, drain
+       the queue DETERMINISTICALLY (issue #503 — never drain by
+       free-form sessions_spawn calls; the LLM drain loop was
+       withdrawn after repeated contract violations):
+       1. Run `python scripts/bridge_drain.py emit-spawns --run <RUN_ID>`
+          (RUN_ID = manifest_run_id from the k3-dispatch JSON; add
+          `--root <queue root>` if preferred). It prints a FIXED
+          code-mode JS snippet with every pending request's spawn
+          parameters already inlined (task/message verbatim, model,
+          runTimeoutSeconds=timeout+60, collect, label).
+       2. Execute that snippet VERBATIM in one code-mode exec cell —
+          no edits, no summarizing, no reordering, no manual
+          sessions_spawn. The snippet spawns via sessions_spawn, waits
+          via agents_wait, and mechanically writes response.json
+          (raw childSessionKey verbatim + resolved identity from the
+          spawn result) through `bridge_drain.py write-response`.
+       3. Repeat 1-2 until the background k3-dispatch exec has exited
+          AND emit-spawns reports 0 pending.
+       If the snippet or script prints BRIDGE-DRAIN-FAILED, report the
+       failing dispatch ids verbatim — NEVER fabricate a response;
+       dispatcher-side timeouts stay fail-closed pending.
+       Full contract: docs/spawn-bridge.md (deterministic drain: scripts/bridge_drain.py)
        completed_keys 绝不重做；checkpoint/resume/deadline 顺序、batch 后
        重跑 daily-run、进度行契约全部不变；汇总报告附 K3 delegation
        执行状态简行（如 `K3 delegation: research N/M valid, K pending(reason)`）。

@@ -380,7 +380,22 @@ def spawn_outcome_from_bridge_response(
                 "(childSessionKey from sessions_spawn) - legacy response "
                 "format rejected (issue #489)"
             )
-        if not bridge_session_key_matches(response_key, request_session_key):
+        # #504 review P0: a response written through the deterministic
+        # bridge_drain.py write-response path carries a mechanical
+        # receipt (requestSessionKey, verified against request.json at
+        # write time by write_response_file). For those, the native
+        # subagent childSessionKey shape (agent:<agentId>:subagent:<uuid>,
+        # which embeds NO task/dispatch/attempt label) is accepted - the
+        # receipt, not the key shape, proves the linkage. Freehand LLM
+        # keys without a receipt still fail closed below.
+        receipt = payload.get("requestSessionKey")
+        receipt_ok = (
+            isinstance(receipt, str)
+            and receipt == request_session_key
+        )
+        if not receipt_ok and not bridge_session_key_matches(
+            response_key, request_session_key
+        ):
             return _bridge_identity_untrusted_outcome(
                 "bridge response sessionKey mismatch: response "
                 + repr(response_key)
