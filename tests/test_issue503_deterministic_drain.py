@@ -1,0 +1,226 @@
+"""Issue #503: deterministic code-mode bridge drain tests.
+
+Contract under test (scripts/bridge_drain.py):
+- build_spawn_params mechanically maps request.json -> sessions_spawn
+  parameters (verbatim task text, timeout+60, model only when present)
+- generate_drain_snippet embeds pending requests as JSON literals so
+  envelope bytes round-trip verbatim (no LLM paraphrase surface)
+- write_response_file: atomic write, write-once, success responses
+  REQUIRE a non-empty sessionKey (#489/#500), orphan responses refused
+- the emitted snippet's responses still pass the untouched #500
+  dispatcher-side identity gate
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+from bridge_drain import (  # noqa: E402
+    build_spawn_params,
+    generate_drain_snippet,
+    write_response_file,
+)
+from trader.spawn_proxy import (  # noqa: E402
+    list_pending_bridge_requests,
+    read_bridge_response,
+    spawn_outcome_from_bridge_response,
+    write_bridge_request,)
+
+
+def _make_request(root, dispatch_id="d-1", attempt=1, **overrides):
+    kwargs = dict(
+        dispatch_id=dispatch_id,
+        attempt=attempt,
+        task_id="cand-A",
+        session_key=f"agent:agent:cand-A:{dispatch_id}:a{attempt}",
+        message="plain envelope",
+        timeout_seconds=600,
+    )
+    kwargs.update(overrides)
+    return write_bridge_request(root, **kwargs)
+
+
+class TestBuildSpawnParams:
+    def test_mechanical_mapping_without_model(self):
+        req = {
+            "task_id": "cand-A",
+            "message": "envelope text",
+            "timeout_seconds": 900,
+        }
+        params = build_spawn_params(req)
+        assert params["agentId"] == "polymarket-specialist"
+        assert params["task"] == "envelope text"
+        assert params["runTimeoutSeconds"] == 960  # +60 grace
+        assert params["collect"] is True
+        assert params["label"] == "cand-A"
+        assert "model" not in params  # null override -> omit
+
+    def test_mechanical_mapping_with_model(self):
+        req = {
+            "task_id": "cand-B",
+            "message": "envelope",
+            "timeout_seconds": 60,
+            "model_override": "kimi/kimi-for-coding",
+        }
+        params = build_spawn_params(req)
+        assert params["model"] == "kimi/kimi-for-coding"
+
+
+class TestGenerateDrainSnippet:
+    def test_envelope_bytes_embedded_verbatim(self, tmp_path):
+        envelope = "line1\nline2 with 'quotes' and \"double\" plus 中文"
+        _make_request(tmp_path, message=envelope)
+        pending = list_pending_bridge_requests(tmp_path)
+        snippet = generate_drain_snippet(
+            pending, root=str(tmp_path), repo_root="/repo"
+        )
+        # the exact JSON literal of the envelope appears in the snippet,
+        # so executing it passes the verbatim bytes to sessions_spawn
+        assert json.dumps(envelope, ensure_ascii=False) in snippet
+
+    def test_snippet_uses_session_tools_and_write_response(self, tmp_path):
+        _make_request(tmp_path)
+        pending = list_pending_bridge_requests(tmp_path)
+        snippet = generate_drain_snippet(
+            pending, root=str(tmp_path), repo_root="/repo"
+        )
+        assert "sessions_spawn" in snippet
+        assert "agents_wait" in snippet
+        assert "write-response" in snippet
+        assert "childSessionKey" in snippet  # raw key copied verbatim
+        assert "fallbackReason" in snippet
+        assert "BRIDGE-DRAIN-FAILED" in snippet  # fail-loud path present
+
+    def test_emit_spawns_cli_skips_answered_and_reports_empty(self, tmp_path):
+        _make_request(tmp_path, dispatch_id="d-answered")
+        (tmp_path / "d-answered/a1/response.json").write_text(
+            json.dumps({"returncode": 0, "sessionKey": "k",
+                        "resolvedProvider": "kimi",
+                        "resolvedModel": "kimi-for-coding"}),
+            encoding="utf-8",
+        )
+        _make_request(tmp_path, dispatch_id="d-live")
+        result = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "bridge_drain.py"),
+             "emit-spawns", "--root", str(tmp_path)],
+            capture_output=True, text=True,
+        )
+        assert result.returncode == 0, result.stderr
+        assert "d-live" in result.stdout
+        assert "d-answered" not in result.stdout
+        # second run after answering: zero pending notice
+        (tmp_path / "d-live/a1/response.json").write_text(
+            json.dumps({"returncode": 1, "error": "x"}), encoding="utf-8"
+        )
+        result2 = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "bridge_drain.py"),
+             "emit-spawns", "--root", str(tmp_path)],
+            capture_output=True, text=True,
+        )
+        assert result2.returncode == 0
+        assert "0 pending" in result2.stdout
+        assert "sessions_spawn" not in result2.stdout
+
+
+class TestWriteResponseFile:
+    def test_success_response_round_trip(self, tmp_path):
+        _make_request(tmp_path)
+        payload = {
+            "returncode": 0,
+            "sessionKey": "agent:agent:cand-A:d-1:a1:child",
+            "resolvedProvider": "kimi",
+            "resolvedModel": "kimi-for-coding",
+            "fallbackUsed": False,
+            "result": "research text",
+        }
+        path = write_response_file(
+            tmp_path, dispatch_id="d-1", attempt=1, payload=payload
+        )
+        assert json.loads(path.read_text(encoding="utf-8")) == payload
+
+    def test_success_without_session_key_rejected(self, tmp_path):
+        _make_request(tmp_path)
+        payload = {
+            "returncode": 0,
+            "resolvedProvider": "kimi",
+            "resolvedModel": "kimi-for-coding",
+        }
+        with pytest.raises(ValueError, match="sessionKey"):
+            write_response_file(
+                tmp_path, dispatch_id="d-1", attempt=1, payload=payload
+            )
+
+    def test_write_once_never_rewritten(self, tmp_path):
+        _make_request(tmp_path)
+        payload = {"returncode": 1, "error": "boom"}
+        write_response_file(tmp_path, dispatch_id="d-1", attempt=1,
+                            payload=payload)
+        with pytest.raises(FileExistsError):
+            write_response_file(tmp_path, dispatch_id="d-1", attempt=1,
+                                payload=payload)
+
+    def test_orphan_response_refused(self, tmp_path):
+        with pytest.raises(FileNotFoundError):
+            write_response_file(
+                tmp_path, dispatch_id="ghost", attempt=1,
+                payload={"returncode": 1, "error": "x"},
+            )
+
+    def test_write_response_cli_b64_round_trip(self, tmp_path):
+        _make_request(tmp_path, dispatch_id="d-2")
+        payload = {
+            "returncode": 0,
+            "sessionKey": "agent:agent:cand-A:d-2:a1:child",
+            "resolvedProvider": "kimi",
+            "resolvedModel": "kimi-for-coding",
+            "fallbackUsed": False,
+            "result": "text with 中文 and quotes",
+        }
+        b64 = base64.b64encode(
+            json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        ).decode("ascii")
+        result = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "bridge_drain.py"),
+             "write-response", "--root", str(tmp_path),
+             "--dispatch-id", "d-2", "--attempt", "1", "--b64", b64],
+            capture_output=True, text=True,
+        )
+        assert result.returncode == 0, result.stderr
+        written = json.loads(
+            (tmp_path / "d-2/a1/response.json").read_text(encoding="utf-8")
+        )
+        assert written == payload  # unicode survives the b64 argv channel
+
+
+class TestDispatcherStillAcceptsWrittenResponses:
+    """#500 validation untouched: responses written by the drain flow
+    pass the dispatcher-side identity gate."""
+
+    def test_written_success_response_is_trusted(self, tmp_path):
+        _make_request(tmp_path)
+        session_key = "agent:agent:cand-A:d-1:a1"
+        payload = {
+            "returncode": 0,
+            "sessionKey": session_key + ":child123",
+            "resolvedProvider": "kimi",
+            "resolvedModel": "kimi-for-coding",
+            "fallbackUsed": False,
+            "result": "research",
+        }
+        write_response_file(tmp_path, dispatch_id="d-1", attempt=1,
+                             payload=payload)
+        stored = read_bridge_response(tmp_path, "d-1", 1)
+        outcome = spawn_outcome_from_bridge_response(
+            stored, request_session_key=session_key
+        )
+        assert outcome.returncode == 0
+        assert outcome.effective_model == "kimi/kimi-for-coding"

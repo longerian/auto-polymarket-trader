@@ -36,26 +36,24 @@
      #112/#114 routing validator quarantine 到 .routing-violations/）。
      唯一合法通道是单候选 sanctioned producer：
      `python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch $(date +%s) --json`
-     (Issue #487 spawn bridge: inside agent exec, k3-dispatch auto-switches
-     to the file-queue spawn bridge. CRITICAL: launch the k3-dispatch
-     exec in BACKGROUND (do NOT await its return - the dispatcher blocks
-     polling response.json files that only THIS session can write;
-     awaiting = deadlock). Immediately after backgrounding it, THIS
-     session must loop: python trader.py k3-bridge --run <RUN_ID> --json (RUN_ID =
-     its manifest_run_id output) for pending requests; for each, spawn the
-     specialist via the native sessions_spawn tool (agentId=
-     "polymarket-specialist", task=the request message verbatim,
-     model=model_override (omit if null), runTimeoutSeconds=
-     timeout_seconds+60, collect=true, label=task_id), collect the child
-     result via collector wait, then write the response JSON to
-     response_path (success: {"returncode":0,"sessionKey":<the
-     spawn's raw childSessionKey verbatim - REQUIRED, never rewritten>,
-     "resolvedProvider":...,"resolvedModel":...,"fallbackUsed":...,
-     "result":...}; failure: {"returncode":1,"error":...,
-     "fallbackReason":"timeout"|"killed"|"provider_error" per child
-     status}) until the k3-dispatch command exits. (#489) The
-     dispatcher rejects success responses whose sessionKey is not the
-     childSessionKey linked to that request.
+     (Issue #487/#503 spawn bridge — deterministic drain: inside agent
+     exec k3-dispatch auto-switches to the file-queue spawn bridge.
+     CRITICAL: launch the k3-dispatch exec in BACKGROUND (do NOT await
+     it — the dispatcher polls response.json files only THIS session
+     can write; awaiting = deadlock). Immediately after backgrounding,
+     drain DETERMINISTICALLY (issue #503 — never drain by free-form
+     sessions_spawn calls): (1) run `python scripts/bridge_drain.py
+     emit-spawns --run <RUN_ID>` (RUN_ID = its manifest_run_id output;
+     or `--root <queue root>`); it prints a FIXED code-mode JS snippet
+     with every pending request's spawn parameters already inlined;
+     (2) execute that snippet VERBATIM in one code-mode exec cell — no
+     edits, no manual sessions_spawn; the snippet spawns, waits via
+     agents_wait, and mechanically writes response.json (raw
+     childSessionKey verbatim + resolved identity) via
+     `bridge_drain.py write-response`; (3) repeat 1-2 until the
+     background k3-dispatch command has exited AND emit-spawns reports
+     0 pending. On BRIDGE-DRAIN-FAILED report the failing dispatch ids
+     verbatim; never fabricate a response (fail-closed pending).
      Contract: docs/spawn-bridge.md)
      （#292：追补委派的预算窗口锚定在本次 k3-dispatch 发起时刻，每追补一次
      独立 1800s；传当前时间即可，绝传 workflow 创建时刻的陈旧 epoch）
