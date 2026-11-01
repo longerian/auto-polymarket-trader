@@ -955,3 +955,43 @@ rounds; no frozen plan above changes.
     head — this item claims no CI result as fixed or passed, no
     commit or push has been made for it, and the delivery gate's
     pre-merge conditions remain unmet and unchanged.
+18. **Temp-root correction validated at the exact head: the two
+    scheduled cases pass local isolated Linux validation, all three
+    exact-head GitHub checks pass, and Codex records REVIEW PASS for
+    the code correction — this appended record itself still awaits a
+    final exact-head Codex check (fifteenth review round; append-only
+    — item 17's own "not yet CI-validated" status above remains the
+    historically accurate record of that round and is superseded, not
+    rewritten, here).** Item 17's applied correction was committed as
+    `b123fda3481f9cada857f891b2968dec6b998705` (the exact current
+    head of this work). Codex's local isolated Linux validation of
+    the same focused scheduled selection as item 16 —
+    `pytest -q tests/test_v3_sidecar_prefect_poc.py -k
+    scheduled_execution` — passed at that exact head with result
+    `2 passed, 52 deselected in 127.71s`: both scheduled cases passed
+    with every unchanged assertion intact, including item 17's new
+    checks — the `temp_root` environment pin replacing ambient
+    `TMPDIR` at both the executor and reader call sites, and the
+    boolean-only post-construction proof that the pinned Runner's
+    resolved `_tmp_dir` lies beneath the resolved `state_root`.
+    GitHub workflow run `41357543264` ran on exactly that head and
+    passed all three PR checks: `focused-tests`,
+    `v3-characterization`, and `full-suite` — so the correction's new
+    checks are green at the exact head. The earlier head's focused
+    failure is carried here only through the previously approved safe
+    surfaces item 17 already recorded — executor return code 1,
+    payload present, retained stage `runner-context-entry`, payload
+    error class `PermissionError` — and nothing beyond those surfaces
+    was fetched, read, or repeated for this record. Codex reviewed the
+    code correction itself (the `temp_root` keyword, the environment
+    replacement, the boolean post-construction proof, and the
+    unchanged assertions) and determined REVIEW PASS; no frozen
+    assertion was weakened and no failure path was converted to a
+    pass. Precise scope and limits, stated without overclaiming: this
+    item records validation and check outcomes at the exact head
+    `b123fda3481f9cada857f891b2968dec6b998705` only — it is not a
+    merge record, no merge has occurred, and the final appended
+    record itself (this item) still receives a final exact-head Codex
+    check before any delivery-gate disposition; nothing in this round
+    read or surfaced a message, log, traceback, parameter, result,
+    state payload, task input, or process output.
