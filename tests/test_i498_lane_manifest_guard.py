@@ -26,12 +26,13 @@ MANIFEST_PATH = (
     / "cron"
     / "cron-manifest.yaml"
 )
-LANE_ID_RE = re.compile(r'id:\s*"t2-dispatcher-fixed-lane-[a-z]+"')
+LANE_ID_RE = re.compile(r'id:\s*"t2-dispatcher-fixed-lane-[-a-z0-9]+"')
 
 
 def test_manifest_lane_count_matches_t2_worker_concurrency():
     text = MANIFEST_PATH.read_text(encoding="utf-8")
-    manifest_lanes = len(LANE_ID_RE.findall(text))
+    active_lines = [ln for ln in text.splitlines() if not ln.lstrip().startswith("#")]
+    manifest_lanes = len(LANE_ID_RE.findall("\n".join(active_lines)))
     assert manifest_lanes == T2_WORKER_CONCURRENCY, (
         f"cron-manifest.yaml declares {manifest_lanes} T-2 dispatcher "
         f"lane(s) but T2_WORKER_CONCURRENCY={T2_WORKER_CONCURRENCY}. "
