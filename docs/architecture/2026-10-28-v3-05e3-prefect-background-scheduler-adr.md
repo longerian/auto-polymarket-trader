@@ -97,13 +97,14 @@ related validation passes, and the Linux `focused-tests`,
 
 **Codex safety review (2026-11-01): PASS for this amended design.** The new
 platform gate is before Prefect loading, the runtime fixture remains temp-
-root/SQLite/memory-Docket scoped, the only child is a read-only reader, and
-the explicit no-external-network/no-listener boundary is testable without
-depending on Windows CPython internals. This review approves Claude Code to
-implement the test-only characterization, its narrow harness/adapter, the
-optional dependency pin, and focused CI inclusion. It does not approve a
-runtime result, implementation, PR contents, or merge; those remain separate
-Codex review gates.
+root/SQLite/memory-Docket scoped, the pytest scenario starts exactly one
+test-owned probe child and that probe starts exactly one bounded read-only
+reader child, and the explicit no-external-network/no-listener boundary is
+testable without depending on Windows CPython internals. This review approves
+Claude Code to implement the test-only characterization, its narrow
+harness/adapter, the optional dependency pin, and focused CI inclusion. It
+does not approve a runtime result, implementation, PR contents, or merge;
+those remain separate Codex review gates.
 
 ## Decision
 
