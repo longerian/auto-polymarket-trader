@@ -86,6 +86,105 @@ RESPONSE_RESOLVED_MODEL = "resolvedModel"
 RESPONSE_FALLBACK_USED = "fallbackUsed"
 RESPONSE_ERROR = "error"
 RESPONSE_RESULT = "result"
+#: Issue #489 P2-1: REQUIRED on success responses - the raw
+#: childSessionKey returned by sessions_spawn for THIS request's
+#: child. Consumed by the dispatcher-side identity-trust gate.
+RESPONSE_SESSION_KEY = "sessionKey"
+#: Issue #489 P2-2: OPTIONAL enum on failure responses
+#: ("timeout" | "killed" | "provider_error") - when present it wins
+#: over stderr-text classification so bridge failures land in the
+#: same bucket the CLI path would have chosen (#434 V1S quota gate).
+RESPONSE_FALLBACK_REASON = "fallbackReason"
+
+#: Issue #489 P2-2: accepted fallbackReason enum values and their
+#: deterministic FallbackReason mapping. Unknown values are IGNORED
+#: (the error text is classified instead) - never a new bucket, never
+#: a loosened one.
+BRIDGE_FALLBACK_REASON_MAP = {
+    "timeout": FallbackReason.TIMEOUT,
+    "killed": FallbackReason.TIMEOUT,
+    "provider_error": FallbackReason.PROVIDER,
+}
+
+#: Issue #489 P2-1: format-only normalization of resolvedModel
+#: variants observed in the 2026-10-31 production incident
+#: (kimi-for-coding without a provider prefix, bare slash-joined
+#: refs, missing provider). This repairs FORMAT ONLY - it never adds
+#: an identity to the sanctioned set (glm-5.3 still fails the
+#: _trustworthy_identity gate downstream).
+BRIDGE_MODEL_NORMALIZATION = {
+    "kimi-for-coding": ("kimi", "kimi-for-coding"),
+    "kimi/kimi-for-coding": ("kimi", "kimi-for-coding"),
+    "k3": ("kimi", "k3"),
+    "kimi/k3": ("kimi", "k3"),
+    "glm-5.2": ("zai", "glm-5.2"),
+    "zai/glm-5.2": ("zai", "glm-5.2"),
+}
+
+
+def normalize_bridge_identity(provider: str, model: str) -> tuple[str, str]:
+    """Normalize a bridge-resolved identity to provider/model format.
+
+    Issue #489 P2-1: the drain loop is an LLM session - it copies
+    resolvedModel with format drift (missing provider prefix, bare
+    slash-joined ref). Repair the known FORMAT variants only;
+    anything else passes through unchanged and is judged by the
+    unchanged _trustworthy_identity sanctioned set (fail-closed,
+    glm-5.3 still rejected).
+    """
+    # #500 review P1-2: NEVER rewrite an explicitly-declared foreign
+    # provider (provider="fake", model="glm-5.2" must stay untrusted).
+    # The table only repairs FORMAT when provider is empty or already
+    # matches the canonical provider for that model variant.
+    if model in BRIDGE_MODEL_NORMALIZATION:
+        canonical_provider, canonical_model = BRIDGE_MODEL_NORMALIZATION[model]
+        if provider in ("", canonical_provider):
+            return canonical_provider, canonical_model
+        return provider, model
+    if not model and provider in BRIDGE_MODEL_NORMALIZATION:
+        canonical_provider, canonical_model = BRIDGE_MODEL_NORMALIZATION[provider]
+        if True:
+            return canonical_provider, canonical_model
+    return provider, model
+
+
+def bridge_session_key_matches(
+    response_session_key, request_session_key: str
+) -> bool:
+    """Issue #489 P2-1: does the response belong to THIS request?
+
+    The response must carry the raw childSessionKey returned by
+    sessions_spawn. Accepted linkage forms (both scope the answer to
+    the same task + attempt as the request):
+
+    - response session key starts with the full request session key
+      (child session created under the requested identity), or
+      the request's attempt-scope suffix
+      (task_id:dispatch_id:aN, colon-joined) appears inside the
+      response session key (native subagent keys embed the label).
+
+    Anything else - including a session key from a DIFFERENT task /
+    dispatch / attempt (the LLM copy-paste failure mode from
+    2026-10-31) - fails closed.
+    """
+    if not isinstance(response_session_key, str) or not response_session_key:
+        return False
+    if response_session_key.startswith(request_session_key):
+        rest = response_session_key[len(request_session_key):]
+        # #500 review P2-1: guard prefix collisions (...:a1 must not
+        # match ...:a10) - the remainder must be empty or start with
+        # a delimiter.
+        if rest == "" or rest[0] in (":", "-", "/"):
+            return True
+    # request session key shape:
+    # agent:agent:task_id:dispatch_id:aN  (attempt-scoped)
+    # agent:agent:task_id                  (legacy direct)
+    parts = request_session_key.split(":")
+    if len(parts) >= 4:
+        suffix = ":".join(parts[-3:])
+        if suffix and suffix in response_session_key:
+            return True
+    return False
 
 
 def bridge_attempt_dir(root, dispatch_id: str, attempt: int) -> Path:
@@ -201,12 +300,47 @@ def read_bridge_response(root, dispatch_id: str, attempt: int):
     return payload if isinstance(payload, dict) else None
 
 
-def spawn_outcome_from_bridge_response(payload: dict) -> SpawnOutcome:
+def _bridge_identity_untrusted_outcome(reason: str) -> SpawnOutcome:
+    """Issue #489 P2-1: fail-closed outcome for an untrusted response.
+
+    Mapped to the SAME spawn_identity_untrusted lifecycle the
+    dispatcher applies to an unrecognized identity (nonzero rc, empty
+    effective model) - never a success path.
+    """
+    # #500 review P2-2: rc=0 + empty effective model replicates the
+    # CLI "rc=0 without trustworthy executionTrace" semantics so the
+    # dispatcher consumer loop classifies it spawn_identity_untrusted
+    # (NOT spawn_nonzero, which would never reach the identity gate).
+    return SpawnOutcome(
+        returncode=0,
+        effective_model="",
+        fallback_used=False,
+        fallback_layer=FallbackLayer.NONE,
+        fallback_reason=None,
+        raw_trace={"spawnIdentityUntrusted": reason},
+        raw_response=None,
+    )
+
+
+def spawn_outcome_from_bridge_response(
+    payload: dict, *, request_session_key: str | None = None
+) -> SpawnOutcome:
     """Map a bridge response to the same SpawnOutcome the CLI path
     produced - identical identity extraction semantics (provider/model
     join, fallback layer, provider-failure classification) so every
     downstream gate (_trustworthy_identity, route guards, sidecar
-    capture) behaves unchanged."""
+    capture) behaves unchanged.
+
+    Issue #489 P2-1: when request_session_key is supplied the success
+    path additionally requires the response to carry the raw
+    sessions_spawn childSessionKey linked to THIS request (same
+    task/dispatch/attempt). A missing key (legacy response format)
+    or a foreign key is fail-closed rejected - the LLM drain loop can
+    no longer misattribute another child's research.
+    Issue #489 P2-2: an optional fallbackReason enum
+    (timeout/killed/provider_error) on failure responses wins over
+    stderr-text classification (bridge/CLI parity for #434).
+    """
     try:
         returncode = int(payload.get(RESPONSE_RETURN_CODE, 1))
     except (TypeError, ValueError):
@@ -214,18 +348,50 @@ def spawn_outcome_from_bridge_response(payload: dict) -> SpawnOutcome:
     if returncode != 0:
         error_text = str(payload.get(RESPONSE_ERROR) or "") or "provider failure"
         raw = payload.get(RESPONSE_RESULT) or ""
+        declared = str(payload.get(RESPONSE_FALLBACK_REASON) or "").strip().lower()
+        reason = BRIDGE_FALLBACK_REASON_MAP.get(declared)
+        # #500 review P2-3: an explicit quota/rate-limit/billing signal
+        # in the error text must NOT be overridden by a generic
+        # provider_error enum - the #434 V1S quota gate keys on the
+        # text classification, so the enum only wins when the text is
+        # not already a more specific signal.
+        text_reason = classify_provider_failure(error_text)
+        if reason is None or (
+            reason is FallbackReason.PROVIDER
+            and text_reason is not None
+            and text_reason is not FallbackReason.PROVIDER
+        ):
+            reason = text_reason
         return SpawnOutcome(
             returncode=returncode,
             effective_model="",
             fallback_used=False,
             fallback_layer=FallbackLayer.NONE,
-            fallback_reason=classify_provider_failure(error_text),
+            fallback_reason=reason,
             raw_trace=None,
             raw_response=(raw.encode("utf-8", "replace") if raw else None),
         )
+    if request_session_key is not None:
+        response_key = payload.get(RESPONSE_SESSION_KEY)
+        if not isinstance(response_key, str) or not response_key:
+            # legacy/no sessionKey receipt: fail closed, explicit error
+            return _bridge_identity_untrusted_outcome(
+                "bridge response missing required sessionKey receipt "
+                "(childSessionKey from sessions_spawn) - legacy response "
+                "format rejected (issue #489)"
+            )
+        if not bridge_session_key_matches(response_key, request_session_key):
+            return _bridge_identity_untrusted_outcome(
+                "bridge response sessionKey mismatch: response "
+                + repr(response_key)
+                + " not linked to request "
+                + repr(request_session_key)
+                + " (issue #489)"
+            )
     provider = str(payload.get(RESPONSE_RESOLVED_PROVIDER) or "")
     model = str(payload.get(RESPONSE_RESOLVED_MODEL) or "")
     fallback_used = bool(payload.get(RESPONSE_FALLBACK_USED, False))
+    provider, model = normalize_bridge_identity(provider, model)
     effective = f"{provider}/{model}" if provider and model else ""
     trace = {
         "winnerProvider": provider,
@@ -248,7 +414,6 @@ def spawn_outcome_from_bridge_response(payload: dict) -> SpawnOutcome:
         ),
     )
 
-
 def wait_for_bridge_response(
     root,
     *,
@@ -270,7 +435,34 @@ def wait_for_bridge_response(
     while True:
         payload = read_bridge_response(root, dispatch_id, attempt)
         if payload is not None:
-            return spawn_outcome_from_bridge_response(payload)
+            # Issue #489 P2-1: link the response to THIS request via
+            # the request's session_key before trusting its identity.
+            # #500 review P1-1: an unreadable/corrupt request.json must
+            # NOT silently disable the linkage check (fail-open). Only a
+            # well-formed legacy request genuinely lacking session_key
+            # passes None (spawn_outcome_from_bridge_response then
+            # fail-closes on the missing response sessionKey anyway).
+            request_path = bridge_request_path(root, dispatch_id, attempt)
+            request_key = None
+            try:
+                request_payload = json.loads(
+                    request_path.read_text(encoding="utf-8")
+                )
+                if not isinstance(request_payload, dict):
+                    return _bridge_identity_untrusted_outcome(
+                        "bridge request unreadable: not a JSON object"
+                    )
+                request_key = request_payload.get("session_key")
+            except (OSError, json.JSONDecodeError) as exc:
+                return _bridge_identity_untrusted_outcome(
+                    f"bridge request unreadable: {exc!r}"
+                )
+            return spawn_outcome_from_bridge_response(
+                payload,
+                request_session_key=(
+                    str(request_key) if request_key else None
+                ),
+            )
         if time.monotonic() >= deadline:
             return SpawnOutcome(
                 returncode=124,

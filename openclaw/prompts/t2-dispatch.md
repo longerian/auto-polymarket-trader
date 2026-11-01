@@ -48,9 +48,14 @@
      model=model_override (omit if null), runTimeoutSeconds=
      timeout_seconds+60, collect=true, label=task_id), collect the child
      result via collector wait, then write the response JSON to
-     response_path (success: {"returncode":0,"resolvedProvider":...,
-     "resolvedModel":...,"fallbackUsed":...,"result":...}; failure:
-     {"returncode":1,"error":...}) until the k3-dispatch command exits.
+     response_path (success: {"returncode":0,"sessionKey":<the
+     spawn's raw childSessionKey verbatim - REQUIRED, never rewritten>,
+     "resolvedProvider":...,"resolvedModel":...,"fallbackUsed":...,
+     "result":...}; failure: {"returncode":1,"error":...,
+     "fallbackReason":"timeout"|"killed"|"provider_error" per child
+     status}) until the k3-dispatch command exits. (#489) The
+     dispatcher rejects success responses whose sessionKey is not the
+     childSessionKey linked to that request.
      Contract: docs/spawn-bridge.md)
      （#292：追补委派的预算窗口锚定在本次 k3-dispatch 发起时刻，每追补一次
      独立 1800s；传当前时间即可，绝传 workflow 创建时刻的陈旧 epoch）

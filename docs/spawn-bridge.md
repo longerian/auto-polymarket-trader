@@ -39,11 +39,23 @@ validate -> atomic promote -> terminal row) is unchanged.
        result = agents_wait([child.runId])  # collector drain
        write P.response_path as JSON:
          success: {"returncode": 0,
+                   "sessionKey": child.childSessionKey,
                    "resolvedProvider": child.resolvedProvider,
                    "resolvedModel": child.resolvedModel,
                    "fallbackUsed": <bool>,
                    "result": <final reply text>}
-         failure: {"returncode": 1, "error": <status/error text>}
+         failure: {"returncode": 1,
+                   "error": <status/error text>,
+                   "fallbackReason": <"timeout"|"killed"|"provider_error">}
+       (#489) sessionKey is REQUIRED on success: copy the RAW
+       childSessionKey returned by sessions_spawn - verbatim, never
+       rewritten. The dispatcher rejects any success response whose
+       sessionKey is not linked to the request's session_key (same
+       task/dispatch/attempt) with spawn_identity_untrusted; a
+       response with no sessionKey at all is likewise rejected.
+       fallbackReason is OPTIONAL on failure: when the child status
+       was timeout/killed say so - the dispatcher trusts it over the
+       error text when classifying the failure bucket (#434 parity).
 
    The specialist writes its research artifact directly to the
    staging path named in the envelope (it runs as the same OS user on
@@ -53,7 +65,18 @@ validate -> atomic promote -> terminal row) is unchanged.
 4. Response identity semantics are identical to the CLI
    executionTrace extraction (provider/model join, native-fallback
    layer), so _trustworthy_identity, the route-mismatch guard, and
-   the #112 R3 normalization behave unchanged.
+   the #112 R3 normalization behave unchanged. On top of that
+   (#489): (a) the success response must carry the raw
+   childSessionKey and the dispatcher verifies it is linked to the
+   request's session_key (same task/dispatch/attempt) BEFORE
+   trusting the resolved identity - a missing or foreign sessionKey
+   is rejected as spawn_identity_untrusted, fail-closed; (b) known
+   FORMAT variants of resolvedModel (bare "kimi-for-coding",
+   slash-joined refs) are normalized to canonical provider/model -
+   a format repair only, the sanctioned identity set itself is
+   unchanged (glm-5.3 still rejected); (c) an optional fallbackReason
+   enum on failure responses classifies the failure bucket
+   deterministically instead of error-text scraping.
 
 ## Guarantees preserved
 

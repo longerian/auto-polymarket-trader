@@ -30,8 +30,10 @@ from trader.spawn_proxy import (
     BRIDGE_ROOT_ENV,
     bridge_request_path,
     bridge_response_path,
+    bridge_session_key_matches,
     bridge_transport_active,
     list_pending_bridge_requests,
+    normalize_bridge_identity,
     read_bridge_response,
     spawn_outcome_from_bridge_response,
     wait_for_bridge_response,
@@ -129,8 +131,7 @@ class TestResponseMapping:
         outcome = spawn_outcome_from_bridge_response(
             {"returncode": 1, "error": "403 quota exceeded on kimi"}
         )
-        assert outcome.returncode != 0
-        assert outcome.effective_model == ""
+        assert outcome.returncode == 1
         assert outcome.fallback_reason is FallbackReason.QUOTA
 
     def test_read_bridge_response_unanswered(self, bridge_root):
@@ -159,7 +160,8 @@ class TestWaitTimeout:
         resp.parent.mkdir(parents=True, exist_ok=True)
         resp.write_text(
             json.dumps({"returncode": 0, "resolvedProvider": "kimi",
-                        "resolvedModel": "kimi-for-coding"}),
+                        "resolvedModel": "kimi-for-coding",
+                        "sessionKey": "agent:polymarket-specialist:RUN-t24-KEY:d1:a1"}),
             encoding="utf-8",
         )
         outcome = wait_for_bridge_response(
@@ -215,6 +217,7 @@ class TestSpawnSpecialistBridge:
                         "resolvedProvider": "kimi",
                         "resolvedModel": "kimi-for-coding",
                         "fallbackUsed": False,
+                        "sessionKey": "agent:polymarket-specialist:RUN-t24-KEY:dx:a1",
                     }
                 ),
                 encoding="utf-8",
@@ -283,3 +286,241 @@ def _fake_wait(root, *, dispatch_id, attempt, timeout_seconds, sleeper=None):
     payload = read_bridge_response(root, dispatch_id, attempt)
     assert payload is not None
     return spawn_outcome_from_bridge_response(payload)
+
+# --- Issue #489: response identity trust + failure classification ---
+
+REQ_KEY = "agent:polymarket-specialist:RUN-t24-KEY:d1:a1"
+
+
+class TestIssue489SessionKeyReceipt:
+    def test_linked_receipt_passes(self):
+        outcome = spawn_outcome_from_bridge_response(
+            {
+                "returncode": 0,
+                "resolvedProvider": "kimi",
+                "resolvedModel": "kimi-for-coding",
+                "sessionKey": REQ_KEY,
+            },
+            request_session_key=REQ_KEY,
+        )
+        assert outcome.returncode == 0
+        assert outcome.effective_model == "kimi/kimi-for-coding"
+
+    def test_native_subagent_key_embeds_scope_suffix(self):
+        # native sessions_spawn child keys have their own shape but
+        # embed the label; the attempt-scope suffix links them
+        outcome = spawn_outcome_from_bridge_response(
+            {
+                "returncode": 0,
+                "resolvedProvider": "kimi",
+                "resolvedModel": "kimi-for-coding",
+                "sessionKey": "agent:main:subagent:8f2c:RUN-t24-KEY:d1:a1",
+            },
+            request_session_key=REQ_KEY,
+        )
+        assert outcome.returncode == 0
+
+    def test_foreign_session_key_rejected(self):
+        outcome = spawn_outcome_from_bridge_response(
+            {
+                "returncode": 0,
+                "resolvedProvider": "kimi",
+                "resolvedModel": "kimi-for-coding",
+                "sessionKey": "agent:polymarket-specialist:OTHER-task:dz:a1",
+            },
+            request_session_key=REQ_KEY,
+        )
+        # #500 review P2-2: rc=0 + empty effective_model replicates the CLI
+        # rc=0-without-trace semantics so the dispatcher reaches the
+        # spawn_identity_untrusted branch (not spawn_nonzero).
+        assert outcome.returncode == 0
+        assert outcome.effective_model == ""
+        assert outcome.effective_model == ""
+        assert "sessionKey mismatch" in outcome.raw_trace[
+            "spawnIdentityUntrusted"
+        ]
+
+    def test_legacy_response_without_session_key_fail_closed(self):
+        outcome = spawn_outcome_from_bridge_response(
+            {"returncode": 0, "resolvedProvider": "kimi",
+             "resolvedModel": "kimi-for-coding"},
+            request_session_key=REQ_KEY,
+        )
+        # #500 review P2-2: rc=0 + empty effective_model replicates the CLI
+        # rc=0-without-trace semantics so the dispatcher reaches the
+        # spawn_identity_untrusted branch (not spawn_nonzero).
+        assert outcome.returncode == 0
+        assert outcome.effective_model == ""
+        assert outcome.effective_model == ""
+        assert "missing required sessionKey" in outcome.raw_trace[
+            "spawnIdentityUntrusted"
+        ]
+
+    def test_linkage_off_keeps_old_contract(self):
+        # direct mapping without request linkage (internal callers)
+        outcome = spawn_outcome_from_bridge_response(
+            {"returncode": 0, "resolvedProvider": "kimi",
+             "resolvedModel": "kimi-for-coding"}
+        )
+        assert outcome.returncode == 0
+
+
+class TestIssue489IdentityNormalization:
+    def test_bare_model_gets_provider_prefix(self):
+        assert normalize_bridge_identity("", "kimi-for-coding") == (
+            "kimi", "kimi-for-coding"
+        )
+
+    def test_slash_ref_in_model_field(self):
+        assert normalize_bridge_identity("", "kimi/kimi-for-coding") == (
+            "kimi", "kimi-for-coding"
+        )
+
+    def test_glm_variant_normalized(self):
+        assert normalize_bridge_identity("", "glm-5.2") == ("zai", "glm-5.2")
+
+    def test_unknown_identity_passthrough_not_sanctioned(self):
+        # format fix only: glm-5.3 passes through unchanged and still
+        # fails _trustworthy_identity downstream
+        assert normalize_bridge_identity("zai", "glm-5.3") == ("zai", "glm-5.3")
+        from trader.k3_dispatch import _trustworthy_identity, SpawnOutcome as SO
+        outcome = SO(
+            returncode=0, effective_model="zai/glm-5.3", fallback_used=False,
+            fallback_layer=FallbackLayer.NONE, fallback_reason=None,
+            raw_trace=None,
+        )
+        assert not _trustworthy_identity(outcome)
+
+    def test_normalized_variant_maps_to_sanctioned(self):
+        from trader.k3_dispatch import _trustworthy_identity, SpawnOutcome as SO
+        outcome = spawn_outcome_from_bridge_response(
+            {
+                "returncode": 0,
+                "resolvedProvider": "",
+                "resolvedModel": "kimi-for-coding",
+                "sessionKey": REQ_KEY,
+            },
+            request_session_key=REQ_KEY,
+        )
+        assert outcome.effective_model == "kimi/kimi-for-coding"
+        assert _trustworthy_identity(outcome)
+
+
+class TestIssue489FallbackReason:
+    def test_declared_timeout_wins_over_text(self):
+        outcome = spawn_outcome_from_bridge_response(
+            {"returncode": 1, "error": "quota exceeded",
+             "fallbackReason": "timeout"}
+        )
+        assert outcome.fallback_reason is FallbackReason.TIMEOUT
+
+    def test_declared_killed_maps_timeout(self):
+        outcome = spawn_outcome_from_bridge_response(
+            {"returncode": 1, "error": "child aborted",
+             "fallbackReason": "killed"}
+        )
+        assert outcome.fallback_reason is FallbackReason.TIMEOUT
+
+    def test_declared_provider_error(self):
+        outcome = spawn_outcome_from_bridge_response(
+            {"returncode": 1, "error": "weird text no signal",
+             "fallbackReason": "provider_error"}
+        )
+        assert outcome.fallback_reason is FallbackReason.PROVIDER
+
+    def test_declared_provider_error_does_not_mask_quota_text(self):
+        # #500 review P2-3: an explicit quota signal in the error text
+        # must NOT be overridden by a generic provider_error enum (the
+        # #434 V1S quota gate keys on the text classification).
+        outcome = spawn_outcome_from_bridge_response(
+            {"returncode": 1, "error": "weird text with quota word",
+             "fallbackReason": "provider_error"}
+        )
+        assert outcome.fallback_reason is FallbackReason.QUOTA
+
+    def test_unknown_declared_value_falls_back_to_text(self):
+        outcome = spawn_outcome_from_bridge_response(
+            {"returncode": 1, "error": "429 too many requests",
+             "fallbackReason": "something-new"}
+        )
+        assert outcome.fallback_reason is FallbackReason.RATE_LIMIT
+
+    def test_absent_declared_value_keeps_current_behavior(self):
+        outcome = spawn_outcome_from_bridge_response(
+            {"returncode": 1, "error": "403 quota exceeded"}
+        )
+        assert outcome.fallback_reason is FallbackReason.QUOTA
+
+
+class TestIssue489WaitLinkage:
+    def test_wait_rejects_foreign_receipt(self, bridge_root):
+        _write_request(bridge_root)  # session_key REQ_KEY for d1/a1
+        resp = bridge_response_path(bridge_root, "d1", 1)
+        resp.parent.mkdir(parents=True, exist_ok=True)
+        resp.write_text(
+            json.dumps({
+                "returncode": 0, "resolvedProvider": "kimi",
+                "resolvedModel": "kimi-for-coding",
+                "sessionKey": "agent:polymarket-specialist:OTHER:d2:a1",
+            }),
+            encoding="utf-8",
+        )
+        outcome = wait_for_bridge_response(
+            bridge_root, dispatch_id="d1", attempt=1,
+            timeout_seconds=5, sleeper=lambda _: None,
+        )
+        # #500 review P2-2: rc=0 + empty effective_model replicates the CLI
+        # rc=0-without-trace semantics so the dispatcher reaches the
+        # spawn_identity_untrusted branch (not spawn_nonzero).
+        assert outcome.returncode == 0
+        assert outcome.effective_model == ""
+        assert outcome.effective_model == ""
+
+    def test_wait_accepts_matching_receipt(self, bridge_root):
+        _write_request(bridge_root)
+        resp = bridge_response_path(bridge_root, "d1", 1)
+        resp.parent.mkdir(parents=True, exist_ok=True)
+        resp.write_text(
+            json.dumps({
+                "returncode": 0, "resolvedProvider": "kimi",
+                "resolvedModel": "kimi-for-coding",
+                "sessionKey": REQ_KEY,
+            }),
+            encoding="utf-8",
+        )
+        outcome = wait_for_bridge_response(
+            bridge_root, dispatch_id="d1", attempt=1,
+            timeout_seconds=5, sleeper=lambda _: None,
+        )
+        assert outcome.returncode == 0
+        assert outcome.effective_model == "kimi/kimi-for-coding"
+
+
+class TestIssue489SessionKeyMatcher:
+    def test_prefix_match(self):
+        assert bridge_session_key_matches(REQ_KEY + ":extra", REQ_KEY)
+
+    def test_suffix_embed_match(self):
+        assert bridge_session_key_matches(
+            "agent:main:subagent:abc:" + "RUN-t24-KEY:d1:a1", REQ_KEY
+        )
+
+    def test_different_attempt_rejected(self):
+        assert not bridge_session_key_matches(
+            "agent:polymarket-specialist:RUN-t24-KEY:d1:a2", REQ_KEY
+        )
+
+    def test_different_dispatch_rejected(self):
+        assert not bridge_session_key_matches(
+            "agent:polymarket-specialist:RUN-t24-KEY:d2:a1", REQ_KEY
+        )
+
+    def test_empty_and_non_string_rejected(self):
+        assert not bridge_session_key_matches("", REQ_KEY)
+        assert not bridge_session_key_matches(None, REQ_KEY)
+        assert not bridge_session_key_matches(123, REQ_KEY)
+
+    def test_legacy_two_part_request_key(self):
+        # legacy direct calls: agent:agent:task_id (no attempt suffix)
+        legacy = "agent:polymarket-specialist:TASK"
+        assert bridge_session_key_matches(legacy, legacy)

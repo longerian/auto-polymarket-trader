@@ -113,10 +113,17 @@
           runTimeoutSeconds=<timeout_seconds+60>, collect=true,
           label=<task_id>; collect the child result via the collector
           wait, then write the response JSON to response_path:
-          success: {"returncode":0,"resolvedProvider":<spawn's
-          resolvedProvider>,"resolvedModel":<resolvedModel>,
+          success: {"returncode":0,"sessionKey":<the spawn's raw
+          childSessionKey verbatim - REQUIRED, never rewrite it,
+          "resolvedProvider":<spawn's resolvedProvider>,
+          "resolvedModel":<resolvedModel>,
           "fallbackUsed":<bool>,"result":<child final reply text>}
-          failure: {"returncode":1,"error":<status/error text>}
+          failure: {"returncode":1,"error":<status/error text>,
+          "fallbackReason":"timeout"|"killed"|"provider_error" per the
+          child status (optional but decisive for failure bucketing)}
+          (#489) The dispatcher REJECTS any success response whose
+          sessionKey is not the childSessionKey linked to that request
+          - never copy a sessionKey from a different spawn.
           (the specialist itself writes its research artifact to the
           staging path named in the envelope; validation/promote stays
           deterministic inside k3-dispatch)
