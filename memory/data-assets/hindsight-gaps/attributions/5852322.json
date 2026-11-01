@@ -1,0 +1,65 @@
+{
+  "market_id": "5852322",
+  "match": "Bayer 04 Leverkusen vs. VfB Stuttgart",
+  "attribution_class": "research_gap",
+  "decision_cutoff_at": "2026-10-31T12:53:59Z",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Stuttgart won 4-2 at Leverkusen via clinical attacking: Demirović 14' and 65', Leweling 22', El Khannouss 51'; two goals came from rebounds after Flekken saves, exploiting Leverkusen defensive fragility",
+      "post_match_source_url": "https://www.bundesliga.com/en/bundesliga/news/bayer-leverkusen-vfb-stuttgart-match-report-highlights-matchday-8-39800",
+      "post_match_source_name": "bundesliga.com (official Bundesliga match report)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-31T16:59:23Z",
+      "reliability_note": "First-tier official source; goal sequence corroborated by BBC Sport and kicker live coverage",
+      "observed_match_fact": "Leverkusen 2-4 Stuttgart; Stuttgart scored from rebound situations (Demirović 14', Leweling 22') and counter/second-ball moments; Leverkusen lost at home for the first time this season"
+    },
+    {
+      "post_match_claim": "Leverkusen conceded 4 goals from 15 shots worth 2.81 xG; after the 0-3 Hoffenheim loss this was a second consecutive defensive collapse under Martinez",
+      "post_match_source_url": "https://www.beinsports.com/en-us/soccer/bundesliga/articles/bayer-leverkusen-2-4-stuttgart-demirovics-double-derails-martinezs-side-2026-10-31",
+      "post_match_source_name": "beIN SPORTS",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-31T19:00:34Z",
+      "reliability_note": "Professional media with structured xG data; xG figure consistent with Sofascore (Stuttgart higher xG, 5 big chances)",
+      "observed_match_fact": "Stuttgart generated 15 shots / 2.81 xG and out-created Leverkusen despite heavy home pressure; defensive errors (Flekken rebounds) directly produced 2 goals"
+    },
+    {
+      "post_match_claim": "Leverkusen entered the match without seven injured players (Justin Diehl, Kennet Eichhorn, Guéla Doué, Eliesse Ben Seghir, Christian Kofane, Martin Terrier, Moussa Diaby), thinning the squad Martinez could field",
+      "post_match_source_url": "https://www.tipico.de/wett-tipps/sportwetten-news/bayer-leverkusen-vs-vfB-stuttgart-voraussichtliche-aufstellungen",
+      "post_match_source_name": "Tipico Sportwetten News",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-30T11:28:25Z",
+      "reliability_note": "Pre-match injury list, independently corroborated by Antenne NRW (2026-10-30T13:01:19Z) citing same seven absentees",
+      "observed_match_fact": "Leverkusen lineup featured Quansah/Medina/Miguel/Moreira etc.; absence of Terrier/Diaby reduced attacking depth and defensive rotation options"
+    },
+    {
+      "post_match_claim": "Stuttgart had won both Bundesliga fixtures against Leverkusen the previous season (H2H dominance), breaking a prior 15-match winless run in this fixture",
+      "post_match_source_url": "https://www.flashscore.com/match/football/bayer-leverkusen-4jcj2zMd/vfb-stuttgart-nJQmYp1B/",
+      "post_match_source_name": "Flashscore (H2H data)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-10-25T20:28:03Z",
+      "reliability_note": "Pre-match published structured H2H; pattern confirmed by this match making it three straight Bundesliga wins for Stuttgart over Leverkusen",
+      "observed_match_fact": "Stuttgart again beat Leverkusen, extending their H2H win streak to three consecutive league victories in the fixture"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Leverkusen entered the match without seven injured players (Justin Diehl, Kennet Eichhorn, Guéla Doué, Eliesse Ben Seghir, Christian Kofane, Martin Terrier, Moussa Diaby), thinning the squad Martinez could field",
+      "pre_match_source_url": "https://www.tipico.de/wett-tipps/sportwetten-news/bayer-leverkusen-vs-vfB-stuttgart-voraussichtliche-aufstellungen",
+      "pre_match_published_at": "2026-10-30T11:28:25Z",
+      "decision_cutoff_at": "2026-10-31T12:53:59Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "artifact limitations: 'No injury or suspension data visible at decision_at'"
+    },
+    {
+      "post_match_claim": "Stuttgart had won both Bundesliga fixtures against Leverkusen the previous season (H2H dominance), breaking a prior 15-match winless run in this fixture",
+      "pre_match_source_url": "https://www.flashscore.com/match/football/bayer-leverkusen-4jcj2zMd/vfb-stuttgart-nJQmYp1B/",
+      "pre_match_published_at": "2026-10-25T20:28:03Z",
+      "decision_cutoff_at": "2026-10-31T12:53:59Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "evidence[] contains no H2H entry at all; only Elo/form/aggregate snapshots were used"
+    }
+  ],
+  "why_match_differed": "Our forecast (home 0.52 / away 0.23) leaned on a stale ~17-point Elo edge and aggregate form. In reality Stuttgart had matchup-specific dominance (both league wins last season) and faced a Leverkusen side missing seven squad players (incl. Terrier, Diaby) whose defensive fragility — flagged but underweighted after the 0-3 at Hoffenheim — materialized again: two goals from Flekken rebound errors (14', 22'), clinical counters by El Khannouss (51') and Demirović (65'), 15 shots/2.81 xG against. Stuttgart's poor recent results masked a fixture-specific edge our evidence base never surfaced.",
+  "knowable_at_decision": "Before 2026-10-31T12:53:59Z it was publicly knowable that (a) Stuttgart had won both Bundesliga meetings with Leverkusen the previous season (Flashscore H2H, published 2026-10-25), and (b) Leverkusen had seven confirmed absentees incl. Terrier and Diaby (Tipico/Antenne NRW, 2026-10-30). The research artifact explicitly recorded 'No injury or suspension data' and 'No published lineups' as limitations, so these signals were available but not retrieved.",
+  "why_research_missed": "The T-2 research pipeline consumed only a feature snapshot (stale Elo from 2026-09-13, truncated 7-match form windows) with no H2H module, no injury/suspension feed, and no qualitative tactical input. It even self-flagged these gaps in limitations[] yet proceeded to a home-lean forecast, so the miss is a research_gap: two pre-cutoff, easily retrievable signals (H2H sweep by Stuttgart; Leverkusen injury list) were never queried, and the known defensive-fragility signal was noted in contrary_case but not weighted enough to offset them."
+}
