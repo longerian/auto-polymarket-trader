@@ -8,7 +8,7 @@
 
 # ⚠️ Issue #55：固定 T-2 dispatcher（合并后由 operator 在 gateway 注册）
 # 扫描 cron 不再创建任何 one-shot（见 docs/automation.md）。
-# ⚠️ Issue #102 P0-D：生产为两条固定 lane（A/B），同一 prompt、同一 15 分钟
+# ⚠️ Issue #102 P0-D：生产为三条固定 lane（A/B/C），同一 prompt、同一 15 分钟
 # cron 表达式，operator 各注册一个 gateway job。SQLite 是唯一调度 authority；
 # 每条 lane 每 tick 只认领 1 个候选（safe CAS lookahead，无 double claim）。
 # lane 死亡只影响它自己已认领的候选；绝不创建动态 cron/one-shot。
@@ -72,6 +72,31 @@
     固定 job（同 prompt、同 */15 cron）；SQLite BEGIN IMMEDIATE + CAS
     lookahead 保证两 lane 永不 double claim 同一候选，公平排序保证同 slot
     未尝试 sibling 优先。lane 死亡只影响自己已认领的候选。
+    绝不创建/修改/删除 cron 或 one-shot 任务。
+
+- name: "Polymarket T-2 dispatcher (lane C)"
+  id: "t2-dispatcher-fixed-lane-c"  # operator-assigned UUID on registration (2026-10-30)
+  schedule:
+    kind: cron
+    expr: "*/15 * * * *"  # every 15 minutes
+    tz: Asia/Shanghai
+  sessionTarget: isolated  # 正确且必须：tick 无状态，权威在 SQLite
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+  deleteAfterRun: false
+  timeoutSeconds: 900
+  prompt_file: prompts/t2-dispatch.md
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+    cooldownMs: 3600000
+  description: >
+    Issue #102 P0-D：第三条固定 T-2 dispatcher lane（2026-10-30 operator 注册）。
+    与 lane A/B 完全相同的固定 job；SQLite CAS lookahead 保证三 lane 永不
+    double claim。代码侧 T2_WORKER_CONCURRENCY=3 与之对齐（PR #495）。
     绝不创建/修改/删除 cron 或 one-shot 任务。
 
 - name: "Polymarket Base recovery dispatcher"
