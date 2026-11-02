@@ -88,7 +88,7 @@ class TestWholeRunBudgetGuardUnit:
             is None
         )
 
-    def test_default_budget_1800_matches_manifest(self):
+    def test_default_budget_matches_manifest(self):
         from trader.k3_dispatch import (
             DEFAULT_WHOLE_RUN_BUDGET_SECONDS,
             whole_run_budget_remaining,
@@ -100,7 +100,7 @@ class TestWholeRunBudgetGuardUnit:
             run_started_at_epoch=now.timestamp(),
             now_epoch=now.timestamp(),
         )
-        assert remaining == 1800.0
+        assert remaining == 3600.0  # #506
 
     @pytest.mark.parametrize(
         "remaining,expected",
