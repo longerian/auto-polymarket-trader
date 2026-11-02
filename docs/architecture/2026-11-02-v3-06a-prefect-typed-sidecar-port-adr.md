@@ -1,0 +1,1010 @@
+# V3-06A — Prefect typed sidecar application-port vertical slice
+
+- Date: 2026-11-02
+- Base: `v3` at `ba435b63ee131753a8239cc23efdb39cb83dbea1` (PR #508 merge)
+- Umbrella: #143; semantic-port ledger: #181 L-001
+- Scope: isolated test-only vertical slice; no production behavior change
+- Status: **Codex GO for development-only V3 fixture integration; not production-ready**
+
+## Codex V3-5 POC adjudication
+
+**GO, with a strict development-fixture interpretation.** The evidence in
+V3-05F and V3-05G is sufficient to let one bounded, isolated V3 development
+fixture connect the Prefect operational runtime to an existing typed Python
+application boundary:
+
+- 05F proves isolated scheduled success and controlled failure, fresh-process
+  operational history reads, and unchanged DomainJob/checkpoint/semantic
+  sentinels.
+- 05G adds one bounded Prefect retry, native task-timeout terminal evidence on
+  the exact Linux path, and consumption after restart of a scheduled run that
+  had not yet been claimed.
+
+This GO authorizes only the V3-06A test fixture specified below. It does not
+claim or authorize production scheduling, a production runtime adapter,
+recurring cadence, a real sidecar run, recovery of claimed/RUNNING work,
+Agent/Gateway execution, business-success inference from Prefect, or production
+readiness. Claimed/RUNNING crash recovery, production cadence/deployment, real
+sidecar behavior, and end-to-end business/semantic correctness remain
+unproven. A Prefect `COMPLETED`/`FAILED` state remains operational evidence
+only.
+
+## Acceptance gap and selected boundary
+
+05F/05G exercise a test-owned fake read-only port and intentionally leave the
+V3 kernel untouched. #143's visible vertical milestone therefore still has a
+concrete gap: no scheduled Prefect task has called a typed V3 application
+boundary while proving that authoritative sidecar truth continues to come from
+the isolated V3 SQLite store and deterministic Kernel projections.
+
+Select the smallest implemented boundary: **issue the exact next `prepare`
+`INTENT` once**, through the existing
+`SidecarNextIntentIssuanceService.issue_next_intent` application service and
+its strict `DailyReviewSidecarRepository` port. This is an intent-issuance
+boundary only. It does not execute PREPARE, inspect or publish a manifest,
+spawn an Agent, append a `completed` checkpoint, or continue to another phase.
+Keep the `DomainJob` RUNNING under its pre-established isolated test owner.
+
+The Prefect task receives one explicitly injected, typed, test-owned Python
+application port. The adapter reconstructs/uses only the exact isolated V3
+`CandidateStore` named in the test-owned request and invokes the existing
+application service once. It must not accept a V2 store, discover a default
+path, access the repository-root `.env.local`, use credentials, construct an
+Agent/runtime backend, or reach trading/approval/risk/research/execution code.
+The only database is freshly initialized in the test temporary root and must
+pass `CandidateStore`'s V3 identity/path guards.
+
+## Required observations
+
+Each case uses its own temporary Prefect root and isolated V3 SQLite store,
+bounded scheduled `Runner.start(run_once=True)` execution, exact owned-process
+cleanup, and fresh read-only readers. Reuse the 05F/05G platform and network
+guards without weakening them. Prefect remains optional; absence of the pinned
+POC dependency must fail closed before any production or default path can be
+opened.
+
+| Case | Operational result | Authoritative V3 result |
+|---|---|---|
+| Success | Exactly one scheduled flow/task completes, calling the typed application port once. | Strictly reopened occurrence has the same parent `DomainJob` identity, status `RUNNING`, and attempt/lease; checkpoint prefix advances exactly from 0 to the one sequence-1 `(prepare, intent)` row. Kernel continuation projection is `reconcile_or_prove_current_phase_effect` for `prepare`; semantic outcome remains absent/`UNKNOWN`, never `GREEN`. |
+| Controlled application failure | A fixed, non-sensitive, test-owned controlled failure yields terminal Prefect `FAILED`, with no operational retry. | The V3 store reopens with the exact pre-call DomainJob, transition chain, checkpoint prefix, continuation projection, and semantic projection unchanged. No business failure/semantic outcome is inferred. |
+| Replay/idempotence | A replay invokes the same typed request again under a second bounded scheduled run; Prefect reports its own second operational completion. | The service/repository idempotency contract returns the exact existing intent; one checkpoint row remains, with the same ID/fingerprint and unchanged DomainJob/checkpoint/semantic truth. No second intent or business attempt appears. |
+| Prefect unavailable | A test-controlled missing/unavailable Prefect runtime is reported as a fixed fail-closed operational blocker before application-port invocation. | V3 SQLite and all projections are unchanged; there is no fallback direct invocation and no Prefect state used to synthesize business truth. |
+
+Readers may expose only fixed safe stage labels, operational state types,
+synthetic identifiers, V3 typed status/projection values, and content digests
+needed for equality. Never expose task parameters, injected object reprs,
+claim-token values, arbitrary exception messages, logs, results, credentials,
+or V2 paths. Test request values, including any ownership token, remain
+synthetic and are excluded from repr and diagnostics.
+
+## Explicitly excluded
+
+- Any V2 `data/` or `data/trader.db` access, migration, copy, or comparison.
+- Any V2/production cron, OpenClaw/Gateway/Agent call, real sidecar input,
+  production dependency, deployment, cadence, or runtime entrypoint.
+- PREPARE effect execution, artifact discovery/publication, later phases,
+  child dispatch, checkpoint completion, semantic verification, GREEN,
+  report delivery, or Product Control mutation.
+- Trade, approval, strategy, risk, research-regime, account, or order paths.
+- Schema/dependency changes, full four-phase rewrite, or master↔v3 merge.
+- Any V3 production authority switch; V3-10 remains the sole cutover gate.
+
+## Allowed implementation surface
+
+- This ADR, appended only with implementation evidence and Codex review.
+- One narrowly scoped test-only typed application-port adapter / Prefect
+  fixture as required to run the selected boundary.
+- Additive Linux test cases in the current focused Prefect test module, or a
+  minimal additive focused-test selection if isolation requires a separate
+  module. Preserve every existing test, timeout, process guard, and acceptance
+  check.
+- CI workflow selection only if needed to include the added test; no timeout
+  reduction or selection weakening.
+
+No production source or normal dependency change is authorized by this ADR.
+If the existing CandidateStore/application contract cannot be safely opened
+inside the owned Prefect flow-run process without broadening the 05F/05G file,
+path, process, or secret boundary, stop with exact evidence rather than
+weakening isolation.
+
+## Review and delivery gate
+
+Claude Code, using the operator-configured model without a model override,
+implements only the allowed surface. Codex owns this plan and performs an
+independent adversarial exact-head review; concrete corrections go back to
+Claude Code. Record **review PASS** only after the final reviewed head and all
+evidence pass. The implementer must not self-approve.
+
+Require relevant local Linux tests and exact-head Linux `focused-tests`,
+`v3-characterization`, and `full-suite` checks green. Preserve all selections
+and the existing 40-minute full-suite budget. Run targeted Agent eval and
+fixture smoke only if implementation changes Agent/orchestration behavior;
+this fixture must not call an Agent and is not production trajectory evidence.
+Merge only into `v3` after Codex review PASS and green CI.
+
+After merge, record consumed/unconsumed evidence on #143 and the `CONTRACT` +
+narrow `REIMPLEMENT` disposition for #181 L-001. Confirm the integrated `v3`
+checkout is clean at its merge commit, then archive the managed worktree and
+remove the feature branch. Never merge `master` and `v3`.
+
+## Consumed / unconsumed
+
+If merged with all gates passing, consumed evidence is limited to one isolated
+Prefect scheduled task calling one existing typed deterministic application
+operation (`prepare` intent issuance), with exact V3 DomainJob/checkpoint and
+continuation projections, replay equivalence, controlled failure isolation,
+and Prefect-unavailable fail-closed behavior. It is not evidence of PREPARE
+effect execution, a complete daily-review sidecar, a production runtime,
+cadence, claimed/RUNNING crash recovery, Agent/Gateway behavior, semantic
+GREEN, cutover, trading, or strategy/risk behavior.
+
+## Implementation record (2026-11-02, implementer — factual only; no PASS
+claim, no validation result claimed, awaiting Codex review)
+
+Files changed (additive only; no production source, dependency, schema, CI
+selection, or timeout change):
+
+- `tests/fixtures/v3_06a_typed_sidecar_port_fixture.py` (new): the one
+  importable test-only deployment entrypoint — one
+  `daily-review-sidecar` flow whose sole task receives one explicitly
+  injected typed test-owned port object and calls
+  `issue_next_prepare_intent` exactly once per flow-run process
+  (fail-closed second-invocation guard). The port loads the one
+  test-owned typed request file (fixed key set, strict fixed-text
+  validation, values never rendered), proves Prefect availability
+  BEFORE any store work (the test-controlled missing/unavailable marker
+  and a real `prefect.context.get_run_context()`/`TaskRunContext` probe
+  both raise the one fixed no-message blocker class with no fallback),
+  supports the one fixed no-message controlled-failure mode, and on the
+  issue mode reconstructs only the exact isolated V3 `CandidateStore`
+  named in the request and invokes the existing
+  `SidecarNextIntentIssuanceService.issue_next_intent` exactly once
+  through the strict `DailyReviewSidecarRepository` port, returning only
+  the V3 typed disposition value. The `trader` package is imported only
+  through a `sys.modules` namespace stub pinned to the repository
+  `trader/` tree, confined to `trader.jobs`/`trader.persistence`/
+  `trader.application`, so the credential-parsing package initializer
+  never executes in a flow-run process; a frozen-repr stateless port
+  object keeps the persisted task-parameter surface value-free.
+- `tests/test_v3_sidecar_prefect_poc.py` (additive section "V3-06A"):
+  frozen literals; two AST static boundary tests (fixture-module import
+  surface, stub-before-import ordering, guard-before-service ordering,
+  exactly one service construction/`issue_next_intent` call, child-stage
+  allowlist two-way mirror, child trader-import allowlist, no Prefect
+  import in the V3 reader); one executor child program (the frozen 05F
+  harness — scrub/pin/cwd protocol, inherited guard, direct-ORM Prefect
+  fixture, one-shot E3 Docket scheduler, single test-owned OS-port API
+  server, bounded `Runner.start(run_once=True)` — plus the additive
+  `v3-store-setup` stage: the isolated V3 store initialized through the
+  real V3 job/sidecar repositories at synthetic fixed UTC times, the
+  typed request written inside the temporary root, and strict V3
+  observations before/between/after the bounded cycles); one fresh V3
+  reader child (no Prefect import; three namespace stubs; strict
+  occurrence `get` twice plus the pure continuation projection;
+  read-only V3 table counts; safe fields only); one shared scenario
+  body reusing
+  `_spawn_v3_05f_child` (gained only an additive default-preserving
+  `result_mark` keyword), `_v3_05f_prepare_scenario_guard`,
+  `_V3_05FCleanupProof`, `_remove_two_process_state_root`, the frozen
+  05F Prefect reader, and every 05F guard/ownership/secret assertion,
+  with the executor-interpreter `repo_opens == []` rule replaced — never
+  weakened — by the exact V3 application-source allowlist; and the four
+  Linux-only `@requires_prefect_poc` acceptance rows (success, controlled
+  failure, replay with two bounded cycles in one owned tree,
+  Prefect-unavailable fail-closed), each with its own temporary Prefect
+  root and isolated V3 SQLite store, fresh read-only readers, and the
+  guarded fresh V3 reader subprocess strictly reopening and verifying
+  the isolated V3 state — identity/status/attempt/lease, the exact
+  checkpoint prefix, the drsiik_/drsiop key shapes, and the Kernel
+  continuation projection — while the parent compares the reader's
+  safe serialized fields against fixed synthetic expectations.
+
+Rows implemented exactly as the Required observations table: success
+appends exactly the one sequence-1 `(prepare, intent)` row with the
+projection `reconcile_or_prove_current_phase_effect` for `prepare` and
+no semantic outcome (GREEN/secret/synthetic-claim-token forbidden on
+every scenario surface, boolean-first assertions); controlled failure
+and Prefect-unavailable leave the whole strictly decoded occurrence
+digest-identical to the pre-call truth; replay consumes a second
+materialized scheduled run to its own terminal COMPLETED while the V3
+truth keeps exactly one checkpoint row with the same
+checkpoint id/fingerprint observed between and after the two cycles.
+
+Not done, by design: no CI change (the additive rows live in the module
+already inside the frozen focused selection), no `pyproject.toml`
+change, no production source change, and no validation run by the
+implementer. Intended local Linux validation commands (for Codex):
+`pytest -q -rs tests/test_v3_sidecar_prefect_poc.py -k "v3_06a"` for the
+new static rows plus the four scenarios, then the unchanged
+`focused-tests`, `v3-characterization`, and `full-suite` selections at
+the exact head. Known implementer-flagged risks for that run: the
+pinned `prefect.context.get_run_context()`/`TaskRunContext` probe names,
+the pickle-digest equality between the child and parent strict reads of
+the same frozen dataclasses, the replay row's second scheduler
+materialization under the pinned MIN_RUNS/MAX_RUNS controls, and the
+added wall-clock budget of two extra full scenario executions inside the
+unchanged 15-minute focused job — each surfaces, if at all, as a fixed
+stage label plus safe error class under the unchanged assertions, and
+none may be resolved by weakening an assertion, a guard, or a timeout.
+
+## Codex source-loading review (2026-11-02)
+
+Codex reviewed the source-loading path before allowing a revision to
+implementation. `trader/__init__.py` calls `_find_env_local()` and
+`_parse_env_local()` during import and may open the repository `.env.local`;
+that initializer is forbidden in every fixture child. The safe loading design
+must register namespace-package stubs for all three package initializers
+`trader`, `trader.application`, and `trader.persistence`, each with `__path__`
+pinned to the exact repository source directory, before importing any of their
+submodules. `trader.jobs` may use its existing package initializer: its source
+contains only the pure job/sidecar contract re-exports.
+
+The application must be imported by its exact module path
+`trader.application.sidecar_intent_issuance`; the V3 store must be imported as
+`CandidateStore` from the exact module `trader.persistence.store`, never from
+the broad `trader.application` or `trader.persistence` facades. This still
+executes the real existing application service and V3 store/repository code;
+it does not substitute a fake service or repository. Codex source review
+confirmed `CandidateStore.open` requires an explicit path, writes only the
+caller-supplied V3 file, and checks that supplied path against the canonical
+live-V2 path before opening. `live_db_path()` constructs the known path
+lexically; that guard does not open or stat `data/trader.db`. The task's
+temporary V3 path must be proven outside the checkout before this call.
+
+The current first-pass fixture stubs only `trader`. Python would still execute
+`trader.application.__init__` and `trader.persistence.__init__` when importing
+their submodules; those facades import substantially broader Product Control,
+Agent, and persistence surfaces than this selected boundary. This violates
+the frozen narrow import scope even though it does not itself prove a V2 data
+read. Codex therefore records a **required implementation correction**:
+install all three namespace stubs; import `CandidateStore` from
+`trader.persistence.store`; narrow the guarded source-open assertions to allow
+only the direct application module, pure `trader.jobs` package, and the
+transitive modules required by the explicit V3 store; explicitly reject all
+three bypassed package initializer paths, `.env.local`, `data/`, and V2
+`Storage`; and add static characterization proving these imports resolve to
+the real source modules while no facade or dotenv initializer is imported.
+No test or operational command has been run during this Codex source audit.
+
+This path is accepted for a test-only slice because it imports the actual
+application service and isolated V3 SQLite implementation while avoiding the
+three side-effect/broad-facade initializers. If exact tests cannot prove that
+the flow-run process used these stubs before the first such import and opened
+only the temporary V3 database, stop; do not revert to a fake port or loosen
+the file/process guard.
+
+## Implementation revision record (2026-11-02, implementer — factual only;
+no PASS claim, no validation result claimed, awaiting Codex review)
+
+The required correction above is applied in place; no earlier file or edit
+was reset. Factual record of the revised loading and its characterization:
+
+- `tests/fixtures/v3_06a_typed_sidecar_port_fixture.py`:
+  `_install_v3_06a_namespace_stubs()` now registers the three exact
+  namespace-package stubs — `trader`, `trader.application`,
+  `trader.persistence`, each `__path__` pinned only to its repository source
+  directory, each marked with the `__v3_06a_namespace_stub__` sentinel, and
+  each failing closed through the new fixed no-message
+  `V3_06AForbiddenParentPackagePresent` blocker when a non-stub module is
+  already registered under the name — before the first import of any of
+  their submodules. `_invoke_application_service_once` imports the real
+  service only from `trader.application.sidecar_intent_issuance`, the real
+  `SidecarEvidenceRef` from the real pure `trader.jobs` package (its own
+  initializer runs for real), and the real `CandidateStore` only from
+  `trader.persistence.store`, after the new
+  `_require_store_path_outside_checkout` proof resolves the requested
+  temporary V3 path and rejects any path inside the repository checkout
+  before the one store open.
+- `tests/test_v3_06a_*` executor and V3 reader child programs: the same
+  three-stub installer (identical class/spec/sentinel, self-contained per
+  plain-string program), installed before each program's first
+  `trader`-rooted import (including the executor's
+  `_v3_setup_fixture`/`_v3_observe` `trader.jobs` imports), the same
+  resolved-outside-checkout proof before every `CandidateStore.open`, and
+  the store import switched to the exact `trader.persistence.store` module.
+  Every 05F/05G guard, spawn/ownership path, stage allowlist, and V3-06A
+  acceptance row is unchanged.
+- Static characterization, revised and extended: the fixture test now
+  proves the exact trader import set is exactly
+  {`trader.jobs`, `trader.application.sidecar_intent_issuance`,
+  `trader.persistence.store`} (no bare `trader` import, no facade import,
+  textual bans on `from trader import` / `from trader.application import` /
+  `from trader.persistence import`), the stub spec tuple names exactly the
+  three forbidden initializers with the sentinel and the fail-closed raise,
+  the stubs and the checkout proof precede the first trader import inside
+  the one service-invocation function, and the single
+  `CandidateStore.open` is fed only `request["v3_store_path"]`. The
+  child-programs test proves both programs carry the same three-stub
+  loader, the same exact import set
+  {`trader.jobs`, `trader.persistence.store`}, and the same facade bans.
+  A new pure test (`test_v3_06a_repo_open_allowlist_is_exact`)
+  characterizes the runtime allowlist exactly.
+- Runtime file-open allowlist (`_v3_06a_allowed_repo_open`), narrowed and
+  aligned to the real transitive closure of `trader.persistence.store`:
+  allowed are the real pure `trader.jobs` package; the `trader.persistence`
+  subtree minus its initializer (the store module and its transitive
+  repositories/codecs — including `agent_acceptance` → `agent_receipt` /
+  `agent_publication` and `repository`/`legacy_import`); the `trader.agents`
+  subtree (transitively required by
+  `trader.persistence.agent_acceptance` → `trader.agents.gateway`, whose
+  real package initializer is a pure contract/gateway facade); the
+  `trader.domain` subtree (transitively required by
+  `trader.persistence.repository`/`legacy_import` → the pure
+  candidate-domain contracts); `trader/application/sidecar_intent_issuance.py`
+  exactly; `trader/dbpaths.py`; and the one 06A fixture entrypoint.
+  Refused outright: all three stub-bypassed package initializers
+  (`trader/__init__.py`, `trader/application/__init__.py`,
+  `trader/persistence/__init__.py`), `.env.local` anywhere in the
+  repository, the repository `data/` tree, every file directly under
+  `trader/` other than `dbpaths.py` (every V2 module, including V2
+  `Storage`), every other application facade module and its bytecode, and
+  every other repository file.
+- Implementer-flagged residual (not a known defect, unresolved without an
+  exact-head run): the transitive closure was enumerated by reading the
+  import headers of `store.py`, `sidecar_repository.py`,
+  `agent_acceptance.py`, `publication_repository.py`, `repository.py`,
+  `legacy_import.py`, `job_repository.py`, the `trader.agents` package
+  initializer and `backends` initializer, and `trader.dbpaths`; any
+  not-yet-read closure module importing an unlisted repository subtree or
+  a facade re-export would surface as the scenario's refused-path list or
+  a class-only ImportError at the fixed `v3-store-setup` stage — a stop
+  for exact correction, never a ground for widening the allowlist or
+  weakening a guard.
+
+Intended local Linux validation (unchanged, for Codex):
+`pytest -q -rs tests/test_v3_sidecar_prefect_poc.py -k "v3_06a"`, then the
+unchanged `focused-tests`, `v3-characterization`, and `full-suite`
+selections at the exact head.
+
+## Parent-facade-read correction record (2026-11-02, implementer —
+implementation only; no PASS, review, or validation claim)
+
+The remaining blocker is removed: the redundant parent-process
+`from trader.persistence import CandidateStore` reopen
+(`_v3_06a_parent_strict_occurrence`) is deleted from
+`tests/test_v3_sidecar_prefect_poc.py`, together with the parent-side
+decoder-assertion helper that consumed its result — that import would have
+executed the broad `trader.persistence.__init__.py` facade in the test
+process. The authoritative reopened-state evidence now comes solely from
+the guarded fresh V3 reader subprocess (own process, three exact namespace
+stubs, exact `trader.persistence.store` import, resolved-outside-checkout
+proof, two identical strict `get` reads over unchanged read-only table
+counts). Its safe payload was extended with the equality-relevant fields
+the former parent read checked — the synthetic parent
+identity/status/attempt/lease/input facts and, per checkpoint row, the
+record semantics (occurrence/parent binding, authorized attempt,
+occurrence time, predecessor pair, evidence refs) plus in-child
+service-minted key-shape booleans computed against the real
+`trader.application.sidecar_intent_issuance` prefix constants (the key
+values themselves stay unexposed) — and the executor's own strict
+observation reports the identical extended shape so the existing
+executor/reader field-equality assertions are unchanged. The parent
+compares the reader's serialized fields with the fixed expected synthetic
+values (`_V3_06A_EXPECTED_V3_PARENT` and the frozen checkpoint/projection
+literals); no V3-06A assertion, guard, process/ownership check, or
+acceptance row was weakened, and no parent-process `trader.persistence`
+import of any kind remains in the module's V3-06A section.
+
+## Runtime-probe fail-closed correction record (2026-11-02, implementer —
+implementation only; no PASS, review, or test-run claim)
+
+Codex review finding applied in `tests/fixtures/
+v3_06a_typed_sidecar_port_fixture.py`: `_require_prefect_runtime_available`
+now wraps its one real runtime probe in a fail-closed branch —
+`get_run_context()` is called inside `try`/`except Exception`, and any
+probe error (the pinned runtime raises its own missing-context error,
+whatever its exact exception name, when no run context is installed) is
+converted to the one fixed no-message `V3_06APrefectRuntimeUnavailable`
+blocker raised `from None`, so no Prefect exception or message can
+propagate to any later rendering. The genuine `TaskRunContext` type check
+on the probe's result is retained unchanged, as is the test-controlled
+missing/unavailable marker branch and the `ImportError` branch. A static
+characterization was added to
+`test_v3_06a_fixture_module_boundary_is_frozen` proving the branch: the
+one `get_run_context` call must sit inside a `try` whose handler raises
+exactly the fixed blocker with suppressed chaining, and the
+`TaskRunContext` `isinstance` check must remain. No existing guard,
+assertion, or acceptance row was weakened; no test or operational command
+was run.
+
+## Runner-construction substage diagnostics and snapshot validation
+evidence (2026-11-02, implementer — implementation-only diagnostics
+change; no PASS, review, or validation claim)
+
+Codex local Linux snapshot validation evidence (observed by Codex; not run
+by the implementer): the three static V3-06A rows passed, and all four
+Linux integration rows failed before any application-port invocation —
+the executor child's retained payload stage was `runner-construction`
+with exactly the fixed payload error class `RuntimeError` and nothing
+else surfaced (no exception message, traceback, log, raw output, secret,
+or synthetic claim token was exposed by any child surface, per the frozen
+guards). No cause was inferred from that safe evidence.
+
+Applied change (diagnostics only, no behavior change): the executor
+child's existing `runner-construction` span — entered identically once
+per bounded consumer cycle, before any Prefect runner-cycle work — now
+carries three fixed, non-sensitive, mirrored substage labels advanced by
+its own fixed code in pinned order:
+`runner-construction-poller-instrumentation` (the pinned-module poller
+lookup, marker wrapping, and the instrumentable-`run_once` fail-closed
+check), `runner-construction-runner-class` (the delegating exit-stack
+proxy and `_StageMarkedRunner` class definitions plus the pinned Runner
+constructor call), and `runner-construction-temp-dir-containment` (the
+boolean-only runner temp-dir-under-state-root assertion). Both stage
+allowlists remain exact two-way mirrors — the three labels were added to
+the child's `_STAGE_ALLOWLIST` and the parent's
+`_V3_06A_PAYLOAD_STAGE_LABELS` in the same positions, so the existing
+membership, exact-tuple-equality, retained-marker, and payload-guard
+assertions are unchanged and still prove the mirror. The next exact-head
+Linux run therefore localizes the failing sub-boundary by retained label
+plus safe error class only; no assertion was weakened, no message
+surface was added, and no runtime behavior of the executor changed. No
+test or operational command was run by the implementer for this change.
+
+## Runner-instance substage split and one-row rerun evidence (2026-11-02,
+implementer — diagnostics-only change; no PASS, review, or validation
+claim)
+
+Codex one-row Linux rerun evidence after the three-substage split
+(observed by Codex; not run by the implementer): the payload now safely
+reports the retained stage `runner-construction-runner-class` with
+exactly the fixed payload error class `RuntimeError`, and the prior
+`runner-construction-poller-instrumentation` substage was passed through
+before the failure. No exception message, traceback, log, raw output,
+secret, or synthetic claim token was surfaced by any child surface (the
+frozen `payload_stage`/`payload_error_class` sanitation and payload
+guards held). No cause was inferred from that safe evidence beyond the
+observed span: that stage then covered the nested delegating class
+definitions, the pinned-module poller wrapping and its fail-closed
+instrumentable-`run_once` check, and the `_StageMarkedRunner(...)`
+constructor call.
+
+Applied change (diagnostics only, no behavior change): one further
+fixed, non-sensitive, mirrored substage label
+`runner-construction-runner-instance` was added — entered by the
+executor child's own fixed code immediately after the
+`_StageMarkedRunner` class definition (and after the poller wrapping and
+instrumentable-`run_once` check) and immediately before the
+`runner = _StageMarkedRunner(...)` constructor call — while the existing
+`runner-construction-runner-class` label still opens the class-definition
+span and the `runner-construction-temp-dir-containment` label still
+follows the constructor. Both exact stage tuples (the child's
+`_STAGE_ALLOWLIST` and the parent's `_V3_06A_PAYLOAD_STAGE_LABELS`)
+gained the label in the same position, so the unchanged membership,
+exact-tuple-equality (two-way mirror), retained-marker, and payload-guard
+assertions keep proving the mirror, and the V3-06A executor status
+assertions (already passing their own `_V3_06A_PAYLOAD_STAGE_LABELS`
+allowlist to the shared formatter) render the new label by name. The next
+exact-head Linux run therefore distinguishes a failure in the
+class-definition/instrumentation-check span from one in the pinned Runner
+constructor call by retained label plus safe error class only; no
+assertion was weakened, no message surface was added, and no runtime
+behavior changed. No test or operational command was run by the
+implementer for this change.
+
+## Substage-order correction (2026-11-02, implementer — diagnostics-only
+correction of the two records above; no PASS, review, or validation
+claim)
+
+Codex source review, before any further run, found the substage labels of
+the two preceding records misordered in the executor child:
+`runner-construction-poller-instrumentation` was entered BEFORE the
+delegating class definitions, while the actual `pinned_poller_modules`
+import/scan and the `if not poller_boundary_instrumented` fail-closed
+RuntimeError check executed AFTER those definitions — inside the span the
+retained label `runner-construction-runner-class` covered. Consequence,
+stated explicitly: the one-row rerun evidence above (retained stage
+`runner-construction-runner-class`, fixed error class `RuntimeError`) did
+NOT prove a class-definition failure, and the earlier reading of that
+evidence is withdrawn; no failure cause is known until the next safe
+rerun. The poller-instrumentation substage likewise did not yet label the
+actual scan/check, so "passed through" meant only that the early
+lookup/definition statements under it executed.
+
+Applied correction (diagnostics only, no behavior change): in the
+executor child's `_consume_once`,
+`_enter_stage("runner-construction-runner-class")` remains immediately
+before the `_StageMarkedExitStack`/`_StageMarkedRunner` class
+definitions; `_enter_stage("runner-construction-poller-instrumentation")`
+now sits immediately before `pinned_poller_modules = [...]` so it labels
+the actual pinned-module scan and the fail-closed instrumentable-
+`run_once` check; `_enter_stage("runner-construction-runner-instance")`
+remains immediately before `runner = _StageMarkedRunner(...)`; and the
+`runner-construction-temp-dir-containment` label remains immediately
+after the constructor. Both exact stage tuples (the child's
+`_STAGE_ALLOWLIST` and the parent's `_V3_06A_PAYLOAD_STAGE_LABELS`) were
+reordered to this same actual entry order — `runner-construction`,
+`runner-construction-runner-class`,
+`runner-construction-poller-instrumentation`,
+`runner-construction-runner-instance`,
+`runner-construction-temp-dir-containment` — and the unchanged
+membership, exact-tuple-equality, retained-marker, and payload-guard
+assertions keep proving the mirror. No message surface, guard, assertion,
+or runtime behavior was weakened or changed; no test or operational
+command was run by the implementer for this correction.
+
+## Concise summary of the substage-order correction (2026-11-02,
+documentation only)
+
+The one-row rerun output `runner-construction-runner-class` did not prove
+that class code failed: the poller import/scan/check
+(`pinned_poller_modules` plus the `if not poller_boundary_instrumented`
+RuntimeError check) was still inside that labelled span. The
+`runner-construction-poller-instrumentation` marker had been placed
+before the class definitions and was later overwritten by the
+`runner-construction-runner-class` marker, so the retained label named
+the last-entered substage, not the failing statement's true substage. The
+marker is now moved immediately before the actual `pinned_poller_modules`
+scan, and the child and parent stage tuples are reordered as execution
+actually occurs: `runner-construction-runner-class`,
+`runner-construction-poller-instrumentation`,
+`runner-construction-runner-instance`,
+`runner-construction-temp-dir-containment`. No underlying failure cause
+is known until the next safe rerun; no PASS or validation claim is made
+here.
+
+## Poller-check marker split and corrected-marker rerun evidence
+(2026-11-02, implementer — diagnostics-only change; no PASS, review, or
+validation claim)
+
+After correcting the poller marker order, a one-row Linux rerun (observed
+by Codex; not run by the implementer) safely reported the retained stage
+`runner-construction-poller-instrumentation` with exactly the fixed
+payload error class `RuntimeError`; no exception message, traceback, log,
+raw output, secret, or synthetic claim token was surfaced by any child
+surface. That span still contained BOTH the poller import/scan
+(`pinned_poller_modules` and the wrapping loop) AND the explicit
+`if not poller_boundary_instrumented` fail-closed RuntimeError check, so
+the failing statement — and therefore the underlying cause — remains
+unknown.
+
+Applied change (diagnostics only, no behavior change): one further fixed,
+non-sensitive, mirrored stage label `runner-construction-poller-check`
+was added, entered by the executor child's own fixed code immediately
+before the `if not poller_boundary_instrumented:` check (after the
+scan/wrapping loop), so the next safe rerun distinguishes an import/wrap
+error inside `runner-construction-poller-instrumentation` from the
+no-instrumentable-`run_once` check. The child `_STAGE_ALLOWLIST` and the
+parent `_V3_06A_PAYLOAD_STAGE_LABELS` were updated in the exact execution
+order of the `runner-construction` span — `runner-construction`,
+`runner-construction-runner-class`,
+`runner-construction-poller-instrumentation`,
+`runner-construction-poller-check`,
+`runner-construction-runner-instance`,
+`runner-construction-temp-dir-containment` — and the unchanged
+membership, exact-tuple-equality (two-way mirror), retained-marker, and
+payload-guard assertions keep proving the mirror. No message surface was
+added, no guard or assertion was weakened, and no runtime behavior
+changed. No test or operational command was run by the implementer for
+this change; no PASS or resolution claim is made.
+
+## Shared child-status stage-allowlist correction record (2026-11-02,
+implementer — implementation only; no PASS, review, or validation
+claim)
+
+Codex local Linux one-row rerun evidence (observed by Codex; not run by
+the implementer): after the substage-diagnostics change above, a one-row
+V3-06A integration rerun failed with its safe parent-side child status
+rendering exactly `payload_stage=unknown` and
+`payload_error_class=RuntimeError` — no additive runner-construction
+substage label rendered by name, so the safe evidence still did not
+localize the failing sub-boundary. Codex identified the cause on the
+parent side: the shared `_v3_05f_child_status` failure-status formatter
+sanitized the payload stage against only the frozen
+`_V3_05F_PAYLOAD_STAGE_LABELS` tuple, so every additive V3-06A stage
+label — `v3-store-setup` and the three runner-construction substage
+labels included — rendered as the fixed `unknown` token even though the
+executor child's own stage allowlist mirrors the exact 06A tuple.
+
+Applied change: the shared formatter now accepts an optional explicit
+`allowed_stages` sanitation allowlist whose default remains exactly the
+frozen 05F tuple — every 05F/05G caller keeps byte-identical status
+lines and the frozen 05F tuple is not extended — while the V3-06A
+scenario body's executor-child status calls pass the exact mirrored
+`_V3_06A_PAYLOAD_STAGE_LABELS` tuple, so the 06A executor's own fixed
+labels (including `runner-construction-poller-instrumentation`) render
+by name; any stage outside whichever tuple a call supplies still
+renders as the fixed `unknown` token. One pure test
+(`test_v3_06a_shared_child_status_stage_allowlist_is_selectable`)
+characterizes the three behaviors: a known 05F stage renders by name
+under the default, the fixed substage renders by name under
+`allowed_stages=_V3_06A_PAYLOAD_STAGE_LABELS`, and an arbitrary stage
+string renders as `unknown`.
+
+No PASS, review, or validation result is claimed, the underlying
+integration failure is not claimed resolved or further diagnosed beyond
+the safe evidence above, and no test or operational command was run by
+the implementer for this change.
+
+## Scheduled-row-observation substage split and poller-flag comment
+fix (2026-11-02, implementer — diagnostics-only change; no PASS,
+review, or validation claim)
+
+Codex isolated run evidence (observed by Codex; not run by the
+implementer): 7 passed, 1 failed — the replay row failed with its
+retained payload stage `scheduled-row-observation` and the fixed
+error class `AssertionError` only. That one coarse label still
+covered four distinct assertion-bearing sub-boundaries (the
+scheduled-counts collection, its exact expected-mapping check, the
+successor-window count equality, and the latest flow_run row read
+with its cycle-zero verification), so the safe evidence localized
+the replay failure only to `scheduled-row-observation`, not to an
+assertion. No cause was inferred from that safe evidence, and no
+runtime fix was attempted or guessed.
+
+Poller flag fix (comment-only): the two-line inline comment at the
+class-attribute `poller_boundary_instrumented = True` assignment in
+the V3-06A executor child was replaced with one short comment; the
+flag logic, the fail-closed instrumentable-`run_once` check, and
+every guard are unchanged.
+
+Applied change (diagnostics only, no behavior change): the executor
+child's `scheduled-row-observation` span — entered once per bounded
+cycle immediately after `_materialize_once` — now carries four
+fixed, non-sensitive, mirrored substage labels advanced by its own
+fixed code in actual entry order:
+`scheduled-row-observation-counts` (the `scheduled_counts`
+collection), `scheduled-row-observation-expected-mapping` (the
+exact expected-mapping assertion and its `counts_after_scheduler`
+payload field), `scheduled-row-observation-successor-window` (the
+`counts_after_successor_window` equality assertion), and
+`scheduled-row-observation-latest-flow-run` (the read-only latest
+flow_run row read and its cycle-zero verification). The coarse
+`scheduled-row-observation` label remains the span opener, exactly
+as `runner-construction` opens its five-substage span. Both exact
+stage tuples (the child's `_STAGE_ALLOWLIST` and the parent's
+`_V3_06A_PAYLOAD_STAGE_LABELS`) gained the four labels in the same
+positions immediately after the coarse label, so the unchanged
+membership, exact-tuple-equality (two-way mirror), retained-marker,
+and payload-guard assertions keep proving the mirror. One static
+characterization (`test_v3_06a_child_program_literals_stay_honest`)
+was updated to prove the substage mirror explicitly: the four
+substage labels must occupy the four tuple slots immediately after
+the coarse label in both mirrored tuples, and the child's one
+`_enter_stage` call per substage must appear in that same order.
+The next exact-head Linux run therefore localizes the replay row's
+AssertionError to one fixed sub-boundary by retained label plus safe
+error class only; no assertion was weakened, no message surface was
+added, and no runtime behavior changed. No full validation was run,
+no test or operational command was run by the implementer, and no
+Codex review PASS is claimed.
+
+## Expected-mapping count-key split (2026-11-02, implementer —
+diagnostics-only change; no PASS, review, or validation claim)
+
+Codex validation after the scheduled-row substage split (observed by
+Codex; not run by the implementer) localized the replay row's sole
+failure — 7 passed, 1 failed, fixed error class `AssertionError` —
+further, to the `scheduled-row-observation-expected-mapping` substage.
+That safe evidence names the failing assertion's span but not a count
+key: the substage held one aggregate `scheduled_counts == {...}`
+mapping equality, so no cause beyond that assertion is known or
+inferred.
+
+Applied change (diagnostics only, no behavior change): inside the
+existing `scheduled-row-observation-expected-mapping` substage, the
+aggregate mapping assertion is replaced by five explicit per-key
+equality checks in the fixed order flow, flow_run, task_run,
+deployment, deployment_schedule — the expected mapping itself (same
+keys and expected values) is preserved, and no actual or expected
+value is serialized or printed by any check (the former aggregate
+form's assert message naming the observed mapping is dropped).
+Immediately before each check the child enters one new fixed,
+non-sensitive, mirrored stage label naming only that key:
+`scheduled-row-count-check-flow`,
+`scheduled-row-count-check-flow-run`,
+`scheduled-row-count-check-task-run`,
+`scheduled-row-count-check-deployment`, and
+`scheduled-row-count-check-deployment-schedule`. Both exact stage
+tuples (the child's `_STAGE_ALLOWLIST` and the parent's
+`_V3_06A_PAYLOAD_STAGE_LABELS`) gained the five labels in the same
+positions immediately after
+`scheduled-row-observation-expected-mapping`, and the existing static
+mirror characterization (`test_v3_06a_child_program_literals_stay_honest`)
+was updated to assert the now-nine scheduled-row span labels' order —
+tuple slots after the coarse label and the child's `_enter_stage`
+call order. This refinement only identifies the failing count key; it
+diagnoses and fixes nothing. No test or operational command was run
+by the implementer for this change, and no Codex review PASS is
+claimed.
+
+## Replay-row schedule-cadence fix (2026-11-02, implementer —
+implementation only; no PASS, review, or test-run claim)
+
+Codex validation after the count-key split (observed by Codex; not run
+by the implementer) repeatedly localized the replay row's sole failing
+expected count key to `flow_run`, at the
+`scheduled-row-count-check-flow-run` substage: the replay row expects
+the second one-shot scheduler materialization to append the
+deployment's second flow_run row, and the fixture's one-minute
+`CronSchedule` did not do so within the observed bounded run. No other
+count key, assertion, or scenario surface failed.
+
+Applied change (test-fixture cadence only; no production change): the
+V3-06A executor child's one `DeploymentSchedule` — and only that test
+schedule; the 05F fixture's own cron schedule is untouched — now
+carries `IntervalSchedule(interval=timedelta(seconds=10),
+anchor_date=datetime.now(UTC) + timedelta(seconds=15))`, imported from
+the same `prefect.server.schemas.schedules` module using the child's
+already-imported `datetime`/`timedelta`/`UTC` names. The anchor is
+computed once at the `db-fixture-setup` stage, so the first scheduled
+occurrence falls due 15 s after fixture setup and every subsequent
+occurrence 10 s later: the second occurrence is already due inside the
+replay row's second bounded materialization cycle, while the first
+scheduled time still lands strictly between the cycle-zero snapshot
+and its unchanged 120 s bound (occurrences are anchor + k·10 s, each
+within 10 s of the scheduler pass).
+
+Unchanged, exactly as specified: the expected first scheduled-time
+check `snapshot < scheduled <= snapshot + 120 s`; the pinned scheduler
+MIN_RUNS/MAX_RUNS of 1 and the PT5M scheduled-time horizon; every
+expected row count (per-cycle and after-runner flow/flow_run/task_run/
+deployment/deployment_schedule); the two distinct bounded runner
+cycles with their distinct queued keys; exactly one typed
+application-port call per scheduled run; and every safety guard (stage
+allowlists, secret/synthetic-claim-token sanitation, ownership,
+network, and process cleanup).
+
+The static literals characterization
+(`test_v3_06a_child_program_literals_stay_honest`) was updated to stay
+honest with the new cadence: the pinned `_V3_06A_CRON` literal is
+replaced by the two parent-side cadence constants pinned as their exact
+child-source expressions
+(`_V3_06A_SCHEDULE_INTERVAL_SECONDS = 10` → `timedelta(seconds=10)`,
+`_V3_06A_SCHEDULE_ANCHOR_OFFSET_SECONDS = 15` →
+`timedelta(seconds=15)`); `_V3_06A_TIMEZONE` remains pinned through the
+child's UTC-aware anchor arithmetic (`datetime.now(UTC)`). The only
+file changed is `tests/test_v3_sidecar_prefect_poc.py`. No test or
+operational command was run by the implementer for this change, and no
+Codex review PASS is claimed.
+
+## Per-cycle count-label diagnostics (2026-11-02, implementer —
+diagnostics-only change; no PASS, review, or test-run claim)
+
+A Codex rerun after the 10-second IntervalSchedule change still failed
+at the flow_run count-key stage (`scheduled-row-count-check-flow-run`).
+The two additive labels `scheduled-row-count-cycle-zero` and
+`scheduled-row-count-cycle-one` — entered once per bounded cycle through
+one fixed tuple indexed by `cycle`, immediately before the five per-key
+count checks, mirrored in both exact stage tuples — were diagnostic
+only and changed no schedule, count, guard, or assertion, but they were
+overwritten: the per-key count-check labels entered after them replaced
+the retained stage, so the failing flow_run assertion's retained label
+carried no cycle identity.
+
+Applied correction (diagnostics only, no behavior change): the
+overwritten standalone cycle markers and the standalone
+`scheduled-row-count-check-flow-run` per-key label are removed and
+replaced by two flow_run-specific labels
+`scheduled-row-count-check-flow-run-cycle-zero` and
+`scheduled-row-count-check-flow-run-cycle-one`, selected through the
+same fixed cycle-indexed tuple immediately before the flow_run count
+equality assert, so this fix attaches the cycle identity to the failing
+field and the retained label names both the flow_run count key and the
+bounded cycle. Both exact stage tuples (the child's `_STAGE_ALLOWLIST`
+and the parent's `_V3_06A_PAYLOAD_STAGE_LABELS`) drop
+`scheduled-row-count-check-flow-run` and gain the two replacement
+labels in that matching position, and the static mirror/
+source-fragment characterization
+(`test_v3_06a_child_program_literals_stay_honest`) is updated to pin
+the reordered ten-label span, the two flow_run cycle labels' tuple
+position between the flow and task-run per-key labels, and the exact
+new child source fragment. No schedule, count, assertion, guard, or
+runtime behavior changed. No implementer test was run and
+no Codex review PASS is claimed.
+
+## Cycle-one below/above relation diagnostics (2026-11-02,
+implementer — diagnostics-only change; no PASS, review, or test-run
+claim)
+
+Codex rerun evidence after the per-cycle label fix (observed by
+Codex; not run by the implementer): the replay row's sole failure
+retained exactly the fixed stage
+`scheduled-row-count-check-flow-run-cycle-one` with the fixed error
+class `AssertionError` and nothing else surfaced, so the failing
+assertion is specifically the cycle-one flow_run count equality —
+cycle one is now the confirmed failing boundary — and no other count
+key, substage, scenario row, or safe surface failed. No cause beyond
+that equality is known or inferred from that safe evidence, and no
+runtime fix was attempted or guessed.
+
+Applied change (diagnostics only, no behavior change): immediately
+before that unchanged equality assert, the executor child's fixed
+code compares the synthetic flow_run count to its unchanged expected
+value only to choose the retained label — a count below the expected
+value enters the new fixed label
+`scheduled-row-count-cycle-one-below-expected`, a count above it
+enters `scheduled-row-count-cycle-one-above-expected`, and an equal
+count enters neither label, keeping the existing
+`scheduled-row-count-check-flow-run-cycle-one` label as the retained
+stage. No number is included or serialized anywhere: the two new
+labels carry only the relation, the selection adds no payload field
+and no assert message, and the schedule, every expected row count,
+every guard, and every assertion are unchanged. Both exact stage
+tuples (the child's `_STAGE_ALLOWLIST` and the parent's
+`_V3_06A_PAYLOAD_STAGE_LABELS`) gained the two labels in the same
+position — between the cycle-one flow_run count-check label and the
+task-run per-key label, their actual entry order — and the static
+mirror/source-fragment characterization
+(`test_v3_06a_child_program_literals_stay_honest`) is updated to pin
+the now-twelve-label span order, the two relation labels' tuple
+position, and the exact new child source fragment ending in the
+unchanged equality assert. The next exact-head Linux run therefore
+exposes only the below/above relation of the cycle-one synthetic
+flow_run count to its expected value, by retained label plus safe
+error class only; no assertion was weakened, no message surface was
+added, and no runtime behavior changed. No implementer test or
+operational command was run for this change, and no Codex review
+PASS is claimed.
+
+## Replay-row cycle-key guard, corrected record (2026-11-03, implementer —
+implementation only; no PASS, review, or test-run claim)
+
+This section's earlier text claimed the default Docket key was the root
+cause of the replay row's confirmed cycle-one boundary and that explicit
+distinct keys resolve it; that claim is corrected here as false, and the
+proposed mechanism itself is now disproven: pinned Docket source shows
+``Docket.add`` with ``key=None`` mints a fresh uuid7 key for each added
+execution, so the V3-06A executor child's two default-key enqueues of
+the raw ``schedule_deployments`` function were two genuinely distinct
+keys and the already-known-key no-op could never apply to them (the
+Codex isolated evidence in the root-cause record below observed both
+keys distinct and both dispositions scheduled). The earlier reading
+that the below/above relation diagnostics were "thereby explained" by
+that known mechanism is withdrawn, and the explicit keys this section
+added are removed by the verified root-cause record below. The prior
+raw test evidence stands unchanged as observation only: the Codex
+isolated runs observed the cycle-one
+flow_run count below its expected value (retained stage
+``scheduled-row-count-check-flow-run-cycle-one``; no number was ever
+surfaced).
+
+Codex reran the exact replay row after the explicit distinct keys and
+the 10-second ``IntervalSchedule`` (15 s anchor offset) were both in
+place (observed by Codex; not run by the implementer): it still failed,
+retaining exactly the fixed payload stage
+``scheduled-row-count-cycle-one-below-expected`` with the fixed error
+class ``AssertionError`` and nothing else surfaced. The explicit
+distinct keys therefore did not resolve the missing cycle-one flow_run;
+the root cause remains undiagnosed, and no runtime or schedule fix is
+confirmed — neither the default-key no-op nor the cadence is
+established as the blocker.
+
+Applied change at the time — now superseded and removed by the
+verified root-cause record below (``tests/test_v3_sidecar_prefect_poc.py``
+only): in
+``_materialize_once(cycle)``, the exact raw ``schedule_deployments``
+function remains the only registered task, one enqueue and one
+``run_at_most`` Worker still run per cycle, and every count, time
+bound, stage guard, and safety assertion is unchanged, but the one
+enqueue now calls ``docket.add(schedule_deployments,
+key=schedule_cycle_keys[cycle])`` with the fixed two-string tuple
+``("v3-06a-schedule-cycle-0", "v3-06a-schedule-cycle-1")`` defined
+immediately before the call, so each bounded cycle's invocation is
+guaranteed a real distinct enqueue. The 10-second ``IntervalSchedule``
+(15 s anchor offset) is preserved unchanged and is likewise unconfirmed
+as a fix. The parent scenario adds one fixed assertion for ``cycles >
+1`` that the two queued keys differ — no arbitrary key/value output
+(the assert carries no values; the two payload key fields now hold only
+the two fixed test-owned strings). The static characterization
+(``test_v3_06a_child_program_literals_stay_honest``) pins the fixed
+cycle-key tuple and the exact ``Docket.add`` call verbatim, plus the
+two key literals through the new parent-side
+``_V3_06A_SCHEDULE_CYCLE_KEYS`` constant.
+
+No implementer test or operational command was run for this change,
+this section's own earlier root-cause and resolution claim is corrected
+in place while no earlier record is rewritten, and no Codex review PASS
+is claimed.
+
+## Replay-row verified root cause — pinned Runner shutdown pause — and
+diagnostics consolidation (2026-11-03, implementer — implementation
+only; no PASS, no test-run claim)
+
+Codex isolated-run evidence (observed by Codex in an isolated
+temporary SQLite run; not run by the implementer): immediately before
+the replay row's cycle-one materialization, the Prefect store held
+exactly flow_run=1 and task_run=1, that flow_run's state_type was
+COMPLETED, the synthetic deployment's ``paused`` flag was 1 (paused),
+and its one schedule was still active; both bounded cycles' Docket
+enqueues carried distinct keys with disposition scheduled, and both
+one-shot Workers completed. Nothing about the enqueues was wrong.
+
+Verified pinned Prefect 3.8.8 source contract (read by Codex):
+``Runner.__init__`` defaults ``pause_on_shutdown=True``;
+``Runner.__aexit__`` calls ``_pause_schedules`` when that flag is
+true; ``_pause_schedules`` pauses every registered deployment ID; and
+the scheduler's ``_get_select_deployments_to_schedule_query`` filters
+``deployment.paused.is_not(True)``. Root cause, therefore: the
+cycle-zero ``Runner`` shutdown paused the one synthetic deployment
+this test intentionally shares across its bounded scheduler cycles,
+and the cycle-one scheduler correctly created no flow_run row. Both
+earlier hypotheses are thereby false and stand withdrawn: the default
+Docket key no-op (pinned Docket mints a fresh uuid7 key per ``add``
+when none is supplied, so both default-key enqueues were already
+distinct) and the one-minute cron cadence (every next occurrence of
+the one-minute cron lies inside the pinned PT5M scheduler horizon,
+so the cycle-one pass over an unpaused deployment would have
+materialized the next row).
+
+Applied fix and cleanup (``tests/test_v3_sidecar_prefect_poc.py``
+only):
+
+- The V3-06A ``_StageMarkedRunner`` construction now passes
+  ``pause_on_shutdown=False``, with the intentional single-deployment
+  reuse across bounded scheduler cycles documented at the
+  construction; the cycle loop adds one minimal read-only child
+  assertion immediately before the cycle-one materialization proving
+  the synthetic deployment remains unpaused (``select paused from
+  deployment``; bare falsy check, no value surfaced).
+- The unsuccessful 10 s ``IntervalSchedule`` (15 s anchor offset) is
+  reverted to the original deterministic-in-scope
+  ``CronSchedule(cron="* * * * *", timezone="UTC", day_or=True)``;
+  the interval/anchor constants, the anchor computation, and their
+  static pins are removed. The first scheduled time remains bounded
+  by the unchanged 120 s materialization check; the max scheduler
+  horizon stays PT5M.
+- The false default-key no-op claim is removed from the code comments
+  and this ADR; the explicit ``schedule_cycle_keys`` overrides and
+  the parent key-inequality assertion/constants are removed. The
+  plain ``docket.add(schedule_deployments)`` raw-function path and
+  the queued-key presence checks are preserved.
+- The temporary diagnostics are consolidated: every added
+  scheduled-row substage, per-key, cycle, and below/above label and
+  its parent/child allowlist/static-pinning machinery is removed; the
+  span is again one coarse ``scheduled-row-observation`` stage with a
+  single exact expected-count assertion (bare, no observed values).
+  The runner-construction substages, the context-entry
+  instrumentation, and the ``StageMarkedRunner`` exit-stack/milestone
+  machinery are collapsed to the minimal subclass (only the
+  conditional ``run_once`` override) needed for bounded execution,
+  retaining only the coarse ``runner-construction`` label and the
+  ``runner-poller-run-once`` marker proving the pinned poller
+  boundary. The now-obsolete parent/child static characterization
+  fragments/constants are removed accordingly. The real application
+  port, the isolated DB, and every network/process/credential/
+  source-loading guard are unchanged.
+
+No implementation test or operational command was run by the
+implementer for this change, and no Codex review PASS is claimed. The
+four scenario rows — the replay row included — remain unvalidated
+until the exact-head Linux run and Codex review.
+
+## Codex review and isolated Linux validation record (2026-11-03)
+
+Codex independently reviewed the exact implementation diff and the
+replay-row fix. The failure was caused by Prefect 3.8.8's pinned
+``Runner`` default ``pause_on_shutdown=True``: cycle-zero runner
+shutdown paused the shared synthetic deployment, and the scheduler
+correctly excluded that deployment during cycle one. The isolated
+cycle evidence and pinned-source contract are recorded above. The
+fixture now opts out of shutdown pausing for its intentionally reused
+single deployment, asserts the deployment remains unpaused immediately
+before cycle one, and retains the original one-minute UTC cron. The
+failed interval/key experiments and temporary fine-grained diagnostics
+were removed from the executable test path. Codex found no further
+implementation change required in the reviewed local diff.
+
+Codex ran the Linux validation in a disposable ``/tmp`` repository
+snapshot, with the fixture-only Prefect packages in an external
+temporary environment. The snapshot omitted ``data/`` and
+``.env.local``; all pytest database overrides remained test-scoped.
+Results:
+
+- Replay row: ``1 passed`` (the cycle-one replay completes).
+- All V3-06A rows: ``8 passed``.
+- Frozen V3-05G restart regression: ``1 passed``.
+- CI ``v3-characterization`` selection: ``55 passed``.
+- CI ``focused-tests`` selection: ``543 passed``.
+- CI ``full-suite`` selection: ``9210 passed, 50 skipped`` in
+  ``34:04``, within its existing 40-minute limit.
+
+The full suite ran from the isolated snapshot root with a temporary
+local Git repository (required by existing provenance/ignore tests)
+and a temporary Linux Node runtime (required by existing dashboard
+asset tests). Neither the managed worktree's Git metadata nor its
+runtime data was used or modified. No Agent/orchestration behavior
+changed, so no Agent smoke was applicable. This record describes local
+Linux execution of the exact three CI selections; the GitHub checks
+for a pushed PR head remain required before the final Codex review PASS
+and any merge.

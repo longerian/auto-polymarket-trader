@@ -1,0 +1,469 @@
+"""V3-06A test-only fixture: the typed sidecar application-port Prefect
+flow/task pair, the one explicitly injected typed test-owned application
+port, and its fail-closed guards.
+
+This module is the single importable deployment entrypoint the bounded
+V3-06A Runner/ProcessWorker path may load inside a spawned flow-run
+process. It is test-only per the frozen boundary ADR
+``docs/architecture/2026-11-02-v3-06a-prefect-typed-sidecar-port-adr.md``:
+
+- exactly one typed application-port invocation per flow-run process:
+  the flow injects one typed port object into its sole task, the task
+  calls ``issue_next_prepare_intent`` exactly once, and any second
+  invocation inside one flow-run process fails closed;
+- the port adapter reconstructs only the exact isolated V3
+  ``CandidateStore`` named in the test-owned request and invokes the
+  existing application service
+  (``SidecarNextIntentIssuanceService.issue_next_intent``) exactly once
+  through the strict ``DailyReviewSidecarRepository`` port. It accepts
+  no V2 store, discovers no default path, holds no credential, spawns
+  no Agent or runtime backend, and reaches no
+  trading/approval/risk/research/execution code;
+- the exact Codex-approved source loading (ADR section "Codex
+  source-loading review"): namespace-package stubs are registered for
+  all three forbidden package initializers — ``trader`` (whose
+  initializer parses the repository-root dotenv credential file at
+  import time), ``trader.application``, and ``trader.persistence``
+  (both broad facades) — each stub's ``__path__`` pinned only to its
+  repository source directory, before the first import of any of their
+  submodules; a non-stub module already registered under any of the
+  three names fails closed instead of silently proceeding. The real
+  pure ``trader.jobs`` contract package keeps its own initializer; the
+  application service is imported by its exact module path
+  ``trader.application.sidecar_intent_issuance`` and the real
+  ``CandidateStore`` from the exact module
+  ``trader.persistence.store`` — never from either facade. No V2
+  ``Storage``, no live ``data/`` path, and no credential file is ever
+  imported or opened here: the one path this fixture opens is the
+  temporary V3 database the test-owned request names, proven outside
+  the repository checkout before the call;
+- Prefect availability is proven before any application-port work: a
+  test-controlled missing/unavailable runtime, or a caller outside a
+  genuine Prefect task run context, raises the one fixed fail-closed
+  blocker class with no message and performs no store reconstruction,
+  no service call, and no fallback direct invocation;
+- one fixed, non-sensitive controlled failure mode raises one fixed
+  exception class with no message before any store or service touch;
+- the frozen synthetic flow/task name ``daily-review-sidecar`` (the
+  V3-05F/05G literals) is reused with the pinned task decorator's
+  ``task_run_name`` parameter, so the persisted task-run name carries
+  no generated suffix and reader assertions stay exact;
+- the task's only result is the V3 typed disposition value (e.g.
+  ``appended`` / ``reconciliation_required``) — a V3 typed status
+  value. No claim token, ownership value, path, parameter repr,
+  exception message, log, or semantic outcome is ever returned,
+  rendered, or persisted by this fixture, and nothing here executes
+  PREPARE, inspects or publishes a manifest, appends a ``completed``
+  checkpoint, spawns an Agent, or infers any semantic outcome: Prefect
+  COMPLETED/FAILED states stay operational observations only.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import types
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import prefect
+
+#: The frozen synthetic flow and sole-task name (the V3-05F/05G
+#: ``daily-review-sidecar`` literal this boundary extends).
+FIXTURE_FLOW_AND_TASK_NAME = "daily-review-sidecar"
+
+#: The one importable flow entrypoint of this fixture module.
+FIXTURE_ENTRYPOINT_ATTR = "v3_06a_typed_sidecar_flow"
+
+#: The one environment name carrying the absolute path of the
+#: test-owned typed request file (written by the test-owned executor
+#: inside the scenario's temporary state root; its values — the
+#: synthetic ownership token included — never reach any repr,
+#: payload, or diagnostic surface).
+REQUEST_ENVIRONMENT_NAME = "V3_06A_TYPED_PORT_REQUEST"
+
+#: The exact frozen key set of the test-owned typed request file.
+REQUEST_KEY_SET = frozenset(
+    {
+        "port_mode",
+        "prefect_runtime",
+        "v3_store_path",
+        "occurrence_id",
+        "expected_attempt_count",
+        "occurred_at",
+        "claim_token",
+        "evidence_ref",
+        "evidence_sha256",
+    }
+)
+
+PORT_MODE_ISSUE = "issue"
+PORT_MODE_CONTROLLED_FAILURE = "controlled_failure"
+PREFECT_RUNTIME_AVAILABLE = "available"
+PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
+
+#: The exact ``trader`` module paths this fixture may ever import: the
+#: real pure ``trader.jobs`` contract package (its own package
+#: initializer runs for real — it contains only pure job/sidecar
+#: contract re-exports), the exact real application service module, and
+#: the exact real V3 store module. The three package initializers
+#: ``trader``/``trader.application``/``trader.persistence`` are replaced
+#: by namespace stubs (see ``_install_v3_06a_namespace_stubs``), every
+#: facade re-export import stays unreachable, and every V2 module and
+#: trading/approval/risk/research/execution path stays unreachable.
+ALLOWED_TRADER_IMPORT_MODULES = (
+    "trader.jobs",
+    "trader.application.sidecar_intent_issuance",
+    "trader.persistence.store",
+)
+
+#: The three package initializers whose execution this boundary forbids
+#: in a flow-run process, each replaced by a namespace-package stub
+#: whose ``__path__`` is pinned only to that package's repository
+#: source directory (the Codex source-loading review of the frozen ADR:
+#: the root initializer parses the repository dotenv credential file,
+#: and the application/persistence facades import substantially broader
+#: surfaces than this selected boundary).
+NAMESPACE_STUB_PACKAGES = (
+    ("trader", ("trader",)),
+    ("trader.application", ("trader", "application")),
+    ("trader.persistence", ("trader", "persistence")),
+)
+
+#: The marker attribute carried only by this fixture's namespace stubs:
+#: a module already registered under a stubbed name without the marker
+#: is a real imported package, and proceeding would silently execute or
+#: reuse exactly the forbidden initializer surface — so it fails closed.
+NAMESPACE_STUB_SENTINEL = "__v3_06a_namespace_stub__"
+
+_LOWERCASE_HEX = frozenset("0123456789abcdef")
+
+
+class V3_06AFixedApplicationPortFailure(Exception):
+    """The one fixed, non-sensitive controlled application-port failure.
+
+    Deliberately carries no message and no data: the observable surface
+    of the controlled failure is only the terminal FAILED state types —
+    never an exception message, parameters, results, state payloads,
+    logs, or task inputs.
+    """
+
+
+class V3_06APrefectRuntimeUnavailable(Exception):
+    """The one fixed fail-closed Prefect-runtime-unavailable blocker.
+
+    Deliberately carries no message and no data. Raised before any
+    store reconstruction or application-service call when the runtime
+    is test-controlled missing/unavailable or the caller is not inside
+    a genuine Prefect task run context; there is no fallback direct
+    invocation anywhere in this fixture.
+    """
+
+
+class V3_06AForbiddenParentPackagePresent(Exception):
+    """The one fixed fail-closed forbidden-parent-package blocker.
+
+    Deliberately carries no message and no data. Raised when a
+    non-stub version of any of the three stubbed package initializers
+    (``trader``, ``trader.application``, ``trader.persistence``) is
+    already registered in ``sys.modules``: proceeding would silently
+    reuse the forbidden initializer surface, so the application port
+    stops instead.
+    """
+
+
+def _install_v3_06a_namespace_stubs() -> None:
+    """Install the three exact namespace-package stubs, fail-closed.
+
+    For each of ``trader``, ``trader.application``, and
+    ``trader.persistence``: register a namespace module under
+    ``sys.modules`` whose ``__path__`` is pinned only to that package's
+    repository source directory, so importing the exact real submodules
+    (``trader.jobs``, ``trader.application.sidecar_intent_issuance``,
+    ``trader.persistence.store`` and the store's transitive modules)
+    loads exactly those real sources while the three package
+    initializers never execute. An already-registered module under a
+    stubbed name is accepted only when it carries this fixture's stub
+    sentinel; any non-stub (real imported) package fails closed through
+    :class:`V3_06AForbiddenParentPackagePresent` rather than silently
+    proceeding. Must run before the first import of any submodule of
+    the three stubbed packages.
+    """
+
+    repository_root = Path(__file__).resolve().parents[2]
+    for module_name, relative in NAMESPACE_STUB_PACKAGES:
+        existing = sys.modules.get(module_name)
+        if existing is not None:
+            if not getattr(existing, NAMESPACE_STUB_SENTINEL, False):
+                raise V3_06AForbiddenParentPackagePresent
+            continue
+        stub = types.ModuleType(module_name)
+        stub.__path__ = [str(repository_root.joinpath(*relative))]
+        setattr(stub, NAMESPACE_STUB_SENTINEL, True)
+        sys.modules[module_name] = stub
+
+
+def _require_store_path_outside_checkout(request: dict) -> None:
+    """Prove the requested isolated V3 store path is outside the
+    repository checkout before any store reconstruction.
+
+    The Codex source-loading review of the frozen ADR:
+    ``CandidateStore.open`` requires an explicit caller-supplied path,
+    writes only that file, and its live-V2 guard compares the supplied
+    resolved path against a lexically constructed canonical path
+    without opening or statting it — so the one path this fixture may
+    ever open is the temporary V3 file the test-owned request names,
+    and that path is proven (resolved, symlink-following) to lie
+    outside the repository checkout before the call. Fixed rejection
+    text only; the path itself is never rendered.
+    """
+
+    resolved = os.path.realpath(os.fsdecode(request["v3_store_path"]))
+    checkout = os.path.realpath(
+        os.fspath(Path(__file__).resolve().parents[2])
+    )
+    if resolved == checkout or resolved.startswith(checkout + os.sep):
+        raise ValueError(
+            "the V3-06A typed-port request names a store path inside "
+            "the repository checkout; the application port fails closed"
+        ) from None
+
+
+def _require_text(name: str, value: object) -> str:
+    if type(value) is not str or not value.strip():
+        raise ValueError(
+            "the V3-06A typed-port request field "
+            + name
+            + " must be non-empty text; the application port fails closed"
+        ) from None
+    return value
+
+
+def _parse_request_utc(value: object) -> datetime:
+    if type(value) is not str:
+        raise ValueError(
+            "the V3-06A typed-port request occurred_at must be ISO-8601 "
+            "text; the application port fails closed"
+        ) from None
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        raise ValueError(
+            "the V3-06A typed-port request occurred_at must be ISO-8601 "
+            "text; the application port fails closed"
+        ) from None
+    if type(parsed.tzinfo) is not timezone:
+        raise ValueError(
+            "the V3-06A typed-port request occurred_at must be UTC-aware; "
+            "the application port fails closed"
+        ) from None
+    if parsed.utcoffset() != timedelta(0):
+        raise ValueError(
+            "the V3-06A typed-port request occurred_at must be UTC-aware; "
+            "the application port fails closed"
+        ) from None
+    return parsed
+
+
+def _load_request() -> dict:
+    """Load and strictly validate the test-owned typed request.
+
+    Every rejection is fixed text that never echoes a request value —
+    the synthetic ownership token included — and no request content is
+    ever rendered, logged, or returned beyond this process boundary.
+    """
+
+    path_text = os.environ.get(REQUEST_ENVIRONMENT_NAME)
+    if type(path_text) is not str or not path_text.strip():
+        raise ValueError(
+            "the V3-06A typed-port request path is missing; the "
+            "application port fails closed"
+        ) from None
+    try:
+        raw = json.loads(Path(path_text).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raise ValueError(
+            "the V3-06A typed-port request file is unreadable; the "
+            "application port fails closed"
+        ) from None
+    if not isinstance(raw, dict) or set(raw) != REQUEST_KEY_SET:
+        raise ValueError(
+            "the V3-06A typed-port request carries an unexpected field "
+            "set; the application port fails closed"
+        ) from None
+    if raw["port_mode"] not in (PORT_MODE_ISSUE, PORT_MODE_CONTROLLED_FAILURE):
+        raise ValueError(
+            "the V3-06A typed-port request port_mode is outside the "
+            "closed mode set; the application port fails closed"
+        ) from None
+    if raw["prefect_runtime"] not in (
+        PREFECT_RUNTIME_AVAILABLE,
+        PREFECT_RUNTIME_UNAVAILABLE,
+    ):
+        raise ValueError(
+            "the V3-06A typed-port request prefect_runtime is outside the "
+            "closed runtime set; the application port fails closed"
+        ) from None
+    if type(raw["expected_attempt_count"]) is not int or (
+        raw["expected_attempt_count"] < 1
+    ):
+        raise ValueError(
+            "the V3-06A typed-port request expected_attempt_count must be "
+            "a positive integer; the application port fails closed"
+        ) from None
+    _require_text("v3_store_path", raw["v3_store_path"])
+    _require_text("occurrence_id", raw["occurrence_id"])
+    _require_text("claim_token", raw["claim_token"])
+    _require_text("evidence_ref", raw["evidence_ref"])
+    evidence_sha256 = _require_text("evidence_sha256", raw["evidence_sha256"])
+    if len(evidence_sha256) != 64 or not set(evidence_sha256) <= _LOWERCASE_HEX:
+        raise ValueError(
+            "the V3-06A typed-port request evidence_sha256 must be a "
+            "lowercase SHA-256 digest; the application port fails closed"
+        ) from None
+    _parse_request_utc(raw["occurred_at"])
+    return raw
+
+
+def _require_prefect_runtime_available(request: dict) -> None:
+    """Prove a genuine Prefect runtime before any application-port work.
+
+    Fail-closed shapes that raise the one fixed blocker class and stop
+    before any store reconstruction or service call: the
+    test-controlled missing/unavailable runtime marker, a caller
+    outside a genuine Prefect task run context (this fixture's one
+    real runtime probe), and a context probe that itself raises — the
+    pinned runtime raises its own missing-context error when no run
+    context is installed, and that Prefect exception/message is
+    converted to the fixed blocker instead of propagating. There is no
+    fallback direct invocation.
+    """
+
+    if request["prefect_runtime"] == PREFECT_RUNTIME_UNAVAILABLE:
+        raise V3_06APrefectRuntimeUnavailable
+    try:
+        from prefect.context import TaskRunContext, get_run_context
+    except ImportError:
+        raise V3_06APrefectRuntimeUnavailable from None
+    try:
+        run_context = get_run_context()
+    except Exception:
+        # No Prefect run context is installed: the probe's own error
+        # (the pinned runtime's missing-context exception, whatever its
+        # exact name) is never propagated — the one fixed blocker
+        # replaces it, with exception chaining suppressed so no Prefect
+        # message can reach any later rendering.
+        raise V3_06APrefectRuntimeUnavailable from None
+    if not isinstance(run_context, TaskRunContext):
+        raise V3_06APrefectRuntimeUnavailable
+
+
+def _invoke_application_service_once(request: dict) -> str:
+    """The one typed application boundary of this fixture.
+
+    Installs the three exact namespace-package stubs, proves the
+    requested isolated V3 store path lies outside the repository
+    checkout, reconstructs only the exact ``CandidateStore`` named in
+    the test-owned request through the exact real
+    ``trader.persistence.store`` module (never a V2 store, never a
+    default path, never a facade import), and invokes the existing
+    application service — imported by its exact module path
+    ``trader.application.sidecar_intent_issuance`` — exactly once
+    through the strict ``DailyReviewSidecarRepository`` port. The store
+    handle is closed on every path; the only returned value is the V3
+    typed disposition value.
+    """
+
+    _install_v3_06a_namespace_stubs()
+    _require_store_path_outside_checkout(request)
+    from trader.application.sidecar_intent_issuance import (
+        IssueSidecarNextIntentRequest,
+        SidecarNextIntentIssuanceService,
+    )
+    from trader.jobs import SidecarEvidenceRef
+    from trader.persistence.store import CandidateStore
+
+    store = CandidateStore.open(request["v3_store_path"])
+    try:
+        service = SidecarNextIntentIssuanceService(
+            store.sidecar_repository()
+        )
+        result = service.issue_next_intent(
+            IssueSidecarNextIntentRequest(
+                occurrence_id=request["occurrence_id"],
+                expected_attempt_count=request["expected_attempt_count"],
+                occurred_at=_parse_request_utc(request["occurred_at"]),
+                claim_token=request["claim_token"],
+                evidence=(
+                    SidecarEvidenceRef(
+                        ref=request["evidence_ref"],
+                        sha256=request["evidence_sha256"],
+                    ),
+                ),
+            )
+        )
+    finally:
+        store.close()
+    return result.disposition.value
+
+
+#: One flow-run process is allowed exactly one typed application-port
+#: invocation; the guard fails closed on any second invocation instead
+#: of letting an unbounded call pattern pass silently.
+_PORT_INVOCATIONS = 0
+
+
+class V3_06ATypedSidecarIntentPort:
+    """The one explicitly injected typed test-owned application port.
+
+    Deliberately stateless (its pickled task-parameter form carries no
+    value): the test-owned request file supplies every typed request
+    value, and the fixed repr keeps the persisted parameter surface
+    value-free.
+    """
+
+    __slots__ = ()
+
+    def __repr__(self) -> str:  # Prefect renders parameters/logs
+        return "<v3-06a typed daily-review sidecar intent application port>"
+
+    def issue_next_prepare_intent(self) -> str:
+        global _PORT_INVOCATIONS
+        _PORT_INVOCATIONS += 1
+        if _PORT_INVOCATIONS > 1:
+            raise AssertionError(
+                "the V3-06A typed application port was invoked more than "
+                "once in one flow-run process"
+            )
+        request = _load_request()
+        _require_prefect_runtime_available(request)
+        if request["port_mode"] == PORT_MODE_CONTROLLED_FAILURE:
+            raise V3_06AFixedApplicationPortFailure
+        return _invoke_application_service_once(request)
+
+
+@prefect.task(
+    # ``task_run_name`` (the pinned decorator's supported task-run-name
+    # parameter, a plain-string template over no parameters) pins the
+    # persisted task-run name to the exact frozen literal: the pinned
+    # default appends a generated suffix the frozen reader assertion
+    # must not be loosened to accept.
+    name=FIXTURE_FLOW_AND_TASK_NAME,
+    task_run_name=FIXTURE_FLOW_AND_TASK_NAME,
+)
+def typed_sidecar_intent_task(
+    port: V3_06ATypedSidecarIntentPort,
+) -> str:
+    # The sole task: one typed application-port invocation whose only
+    # observation is the V3 typed disposition value — terminal
+    # COMPLETED/FAILED states are operational evidence only and no
+    # semantic outcome is created, validated, promoted, or inferred.
+    return port.issue_next_prepare_intent()
+
+
+@prefect.flow(name=FIXTURE_FLOW_AND_TASK_NAME)
+def v3_06a_typed_sidecar_flow() -> None:
+    # The flow takes no parameters (the scheduled run carries none) and
+    # injects the one typed test-owned port object into its sole task.
+    typed_sidecar_intent_task(V3_06ATypedSidecarIntentPort())
