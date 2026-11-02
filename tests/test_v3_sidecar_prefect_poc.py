@@ -6865,12 +6865,18 @@ _V3_05F_CHILD_RESULT_MARK = "V3-05F-CHILD "
 #: seven further fixed labels mapped by known call-order position only,
 #: so any next failure at that boundary localizes to exactly one of
 #: its calls — after the last completed setup milestone or named
-#: context entry.
+#: context entry. The one additive V3-05G restart label
+#: ``materialization-complete`` is the last boundary a fully
+#: successful restart phase-A (``materialize``) executor enters: it
+#: ends right after the scheduled-row observation, before the
+#: API-server boundary a one-shot or restart phase-B run continues
+#: into.
 _V3_05F_PAYLOAD_STAGE_LABELS = (
     "imports-settings",
     "db-fixture-setup",
     "docket-scheduler",
     "scheduled-row-observation",
+    "materialization-complete",
     "api-server-start",
     "runner-construction",
     "runner-deployment-registration",
@@ -6899,8 +6905,11 @@ _V3_05F_PAYLOAD_STAGE_LABELS = (
 _V3_05F_FINAL_PAYLOAD_STAGE = "server-teardown"
 
 #: The one 05F executor child program (plain string, no interpolation
-#: — the 05B pattern), shared by both scenario rows through its mode
-#: argument: it owns the scrubbed/pinned environment (ambient
+#: — the 05B pattern), shared by the scenario rows through its mode
+#: argument (the 05F success/failure rows plus the two additive 05G
+#: ``retry``/``timeout`` rows, which only re-route the deployment
+#: entrypoint): it
+#: owns the scrubbed/pinned environment (ambient
 #: credential-bearing names removed by NAME, never recorded by value)
 #: and the isolated empty cwd before the first Prefect import, creates
 #: ONLY the synthetic fixture rows through direct ORM (the permitted E3
@@ -7014,8 +7023,31 @@ sys.excepthook = _abnormal_exit
 state_root, isolated_cwd, repo_root, db_path, secret, mode = (
     sys.argv[1:7]
 )
+# The one additive V3-05G restart-before-claim phase argument. Absent
+# — every existing 05F success/failure and 05G retry/timeout
+# invocation passes exactly six arguments — it means the frozen
+# one-shot behavior (create the fixture rows, materialize the single
+# scheduled run, and consume it in this one process, unchanged).
+# ``materialize`` (restart phase A) creates the fixture rows and
+# materializes the single future SCHEDULED run through the unchanged
+# one-shot scheduler, then exits BEFORE any API server or Runner is
+# ever constructed; ``consume`` (restart phase B) reopens the same
+# store, recreates no row, invokes no scheduler, and runs the frozen
+# single API + Runner cycle against the already-materialized run. Any
+# other value fails closed before the first Prefect import.
+phase = sys.argv[7] if len(sys.argv) > 7 else "one-shot"
+if phase not in ("one-shot", "materialize", "consume"):
+    sys.stderr.write(
+        "V3-05F-CHILD abnormal-exit role=executor class=ValueError\\n"
+    )
+    raise SystemExit(2)
 
-payload = {"role": "executor", "exit_code": 1, "mode": mode}
+payload = {
+    "role": "executor",
+    "exit_code": 1,
+    "mode": mode,
+    "phase": phase,
+}
 
 # The fixed allowlisted stage locator (mirrored verbatim in the
 # parent-side literal _V3_05F_PAYLOAD_STAGE_LABELS): one label per
@@ -7029,6 +7061,10 @@ _STAGE_ALLOWLIST = (
     "db-fixture-setup",
     "docket-scheduler",
     "scheduled-row-observation",
+    # The one additive V3-05G restart phase-A completion marker: the
+    # last boundary a successful ``materialize`` run enters, right
+    # before it exits ahead of the API-server boundary below.
+    "materialization-complete",
     "api-server-start",
     "runner-construction",
     "runner-deployment-registration",
@@ -7349,154 +7385,234 @@ async def _main():
 
         _enter_stage("db-fixture-setup")
         db = provide_database_interface()
-        await db.create_db()
+        if phase != "consume":
+            # The one-shot and restart-phase-A paths own the cold-store
+            # bootstrap; restart phase B opens the store phase A
+            # already created and must not run create_db at all.
+            await db.create_db()
         engine = await db.engine()
         try:
-            flow_id = uuid.uuid4()
-            deployment_id = uuid.uuid4()
-            schedule_id = uuid.uuid4()
-            entrypoint_attr = (
-                "daily_review_sidecar_flow_success"
-                if mode == "success"
-                else "daily_review_sidecar_flow_failure"
-            )
-            entrypoint = (
-                os.path.join(
-                    repo_root,
-                    "tests",
-                    "fixtures",
-                    "v3_05f_daily_review_sidecar_fixture.py",
-                )
-                + ":"
-                + entrypoint_attr
-            )
-            async with db.session_context(
-                begin_transaction=True
-            ) as session:
-                # Direct SQLAlchemy ORM rows only (the permitted E3
-                # creation path): one synthetic flow, one unpaused
-                # deployment whose entrypoint is the test-only fixture
-                # module and whose ``path`` is the repository root that
-                # entrypoint lives under (ADR review appendix item 14:
-                # the pinned engine's flow-run loading resolves the
-                # deployment entrypoint from the deployment row's
-                # ``path`` root — the baseline ORM row without it died
-                # in the single flow-run child before its first
-                # task-run row, while the disposable Linux diagnostic
-                # with exactly this added root progressed through the
-                # real engine path to the terminal-state/count
-                # assertions), and one active once-per-minute UTC
-                # schedule.
-                session.add(
-                    prefect_orm_models.Flow(
-                        id=flow_id, name="daily-review-sidecar"
+            if phase == "consume":
+                # Phase B of the V3-05G restart-before-claim scenario:
+                # the fixture rows already exist — phase A created them
+                # and materialized the single scheduled run — so this
+                # process performs NO ORM write and no create_db. It
+                # reads the one existing deployment row back through
+                # the same read-only sqlite connection the observation
+                # helpers use, for the exact id the pinned Runner
+                # registry registration below needs, and proves the
+                # store still holds exactly the phase-A shape: one
+                # flow, one deployment, one schedule, one SCHEDULED
+                # flow run, zero task runs.
+                reuse_connection = _connect_read_only()
+                try:
+                    (deployment_row,) = reuse_connection.execute(
+                        "select id, name from deployment"
+                    ).fetchall()
+                finally:
+                    reuse_connection.close()
+                deployment_id = uuid.UUID(str(deployment_row[0]))
+                deployment_name = str(deployment_row[1])
+                assert deployment_name == (
+                    "bounded-scheduled-execution-poc-05f"
+                ), deployment_name
+                payload["reused_fixture"] = {
+                    "deployment_id": str(deployment_id),
+                    "deployment_name": deployment_name,
+                }
+                payload["counts_before_consume"] = _counts()
+                assert payload["counts_before_consume"] == {
+                    "flow": 1,
+                    "flow_run": 1,
+                    "task_run": 0,
+                    "deployment": 1,
+                    "deployment_schedule": 1,
+                }, payload["counts_before_consume"]
+            else:
+                flow_id = uuid.uuid4()
+                deployment_id = uuid.uuid4()
+                schedule_id = uuid.uuid4()
+                # The two additive V3-05G runner modes (``retry`` and
+                # ``timeout``) only re-route the deployment entrypoint:
+                # the 05G test-only fixture module's retry and
+                # native-timeout flows carry the same frozen
+                # ``daily-review-sidecar`` flow/task/task-run name, so
+                # the synthetic scheduled sidecar itself is extended,
+                # never duplicated. The two 05F rows keep their exact
+                # existing routing.
+                if mode == "retry":
+                    fixture_module = os.path.join(
+                        "tests",
+                        "fixtures",
+                        "v3_05g_prefect_operational_fixture.py",
                     )
-                )
-                session.add(
-                    prefect_orm_models.Deployment(
-                        id=deployment_id,
-                        flow_id=flow_id,
-                        name="bounded-scheduled-execution-poc-05f",
-                        paused=False,
-                        path=repo_root,
-                        entrypoint=entrypoint,
-                        work_queue_name="v3-05f-bounded-runner-queue",
+                    entrypoint_attr = (
+                        "v3_05g_operational_recovery_flow_retry"
                     )
-                )
-                session.add(
-                    prefect_orm_models.DeploymentSchedule(
-                        id=schedule_id,
-                        deployment_id=deployment_id,
-                        slug="v3-05f-sidecar-poc",
-                        active=True,
-                        schedule=CronSchedule(
-                            cron="* * * * *",
-                            timezone="UTC",
-                            day_or=True,
-                        ),
+                elif mode == "timeout":
+                    fixture_module = os.path.join(
+                        "tests",
+                        "fixtures",
+                        "v3_05g_prefect_operational_fixture.py",
                     )
+                    entrypoint_attr = (
+                        "v3_05g_operational_recovery_flow_timeout"
+                    )
+                else:
+                    fixture_module = os.path.join(
+                        "tests",
+                        "fixtures",
+                        "v3_05f_daily_review_sidecar_fixture.py",
+                    )
+                    entrypoint_attr = (
+                        "daily_review_sidecar_flow_success"
+                        if mode == "success"
+                        else "daily_review_sidecar_flow_failure"
+                    )
+                entrypoint = (
+                    os.path.join(repo_root, fixture_module)
+                    + ":"
+                    + entrypoint_attr
                 )
-                await session.commit()
-            payload["fixture_ids"] = {
-                "flow_id": str(flow_id),
-                "deployment_id": str(deployment_id),
-                "schedule_id": str(schedule_id),
-            }
-            payload["counts_after_fixture"] = _counts()
-            assert payload["counts_after_fixture"] == {
-                "flow": 1,
-                "flow_run": 0,
-                "task_run": 0,
-                "deployment": 1,
-                "deployment_schedule": 1,
-            }, payload["counts_after_fixture"]
+                async with db.session_context(
+                    begin_transaction=True
+                ) as session:
+                    # Direct SQLAlchemy ORM rows only (the permitted E3
+                    # creation path): one synthetic flow, one unpaused
+                    # deployment whose entrypoint is the test-only
+                    # fixture module and whose ``path`` is the
+                    # repository root that entrypoint lives under (ADR
+                    # review appendix item 14: the pinned engine's
+                    # flow-run loading resolves the deployment
+                    # entrypoint from the deployment row's ``path``
+                    # root — the baseline ORM row without it died in
+                    # the single flow-run child before its first
+                    # task-run row, while the disposable Linux
+                    # diagnostic with exactly this added root
+                    # progressed through the real engine path to the
+                    # terminal-state/count assertions), and one active
+                    # once-per-minute UTC schedule.
+                    session.add(
+                        prefect_orm_models.Flow(
+                            id=flow_id, name="daily-review-sidecar"
+                        )
+                    )
+                    session.add(
+                        prefect_orm_models.Deployment(
+                            id=deployment_id,
+                            flow_id=flow_id,
+                            name="bounded-scheduled-execution-poc-05f",
+                            paused=False,
+                            path=repo_root,
+                            entrypoint=entrypoint,
+                            work_queue_name=(
+                                "v3-05f-bounded-runner-queue"
+                            ),
+                        )
+                    )
+                    session.add(
+                        prefect_orm_models.DeploymentSchedule(
+                            id=schedule_id,
+                            deployment_id=deployment_id,
+                            slug="v3-05f-sidecar-poc",
+                            active=True,
+                            schedule=CronSchedule(
+                                cron="* * * * *",
+                                timezone="UTC",
+                                day_or=True,
+                            ),
+                        )
+                    )
+                    await session.commit()
+                payload["fixture_ids"] = {
+                    "flow_id": str(flow_id),
+                    "deployment_id": str(deployment_id),
+                    "schedule_id": str(schedule_id),
+                }
+                payload["counts_after_fixture"] = _counts()
+                assert payload["counts_after_fixture"] == {
+                    "flow": 1,
+                    "flow_run": 0,
+                    "task_run": 0,
+                    "deployment": 1,
+                    "deployment_schedule": 1,
+                }, payload["counts_after_fixture"]
 
             # The one-shot E3 Docket scheduler contract, unchanged:
             # the raw pinned function is the only registered task, one
             # explicit enqueue, one Worker that runs it at most once
             # and strikes the key, then a bounded successor window.
-            _enter_stage("docket-scheduler")
-            schedule_deployments = scheduler_module.schedule_deployments
-            snapshot = datetime.now(UTC)
-            payload["snapshot_utc"] = snapshot.isoformat()
-            async with Docket(url="memory://") as docket:
-                await _maybe_await(
-                    docket.register(schedule_deployments)
+            # Restart phase B (``consume``) never enters this block at
+            # all: the single scheduled run already exists, and
+            # re-invoking the scheduler — or constructing any Docket/
+            # Worker — is exactly what the restart boundary forbids.
+            if phase != "consume":
+                _enter_stage("docket-scheduler")
+                schedule_deployments = (
+                    scheduler_module.schedule_deployments
                 )
-                enqueue = docket.add(schedule_deployments)
-                queued = await enqueue()
-                key = getattr(queued, "key", None)
-                if key is None:
-                    raise RuntimeError(
-                        "the queued execution carried no key for "
-                        "the run_at_most bound"
+                snapshot = datetime.now(UTC)
+                payload["snapshot_utc"] = snapshot.isoformat()
+                async with Docket(url="memory://") as docket:
+                    await _maybe_await(
+                        docket.register(schedule_deployments)
                     )
-                payload["queued_key"] = str(key)
-                worker = Worker(
-                    docket,
-                    concurrency=1,
-                    schedule_automatic_tasks=False,
-                )
-                async with worker:
-                    payload["worker_concurrency"] = getattr(
-                        worker, "concurrency", None
-                    )
-                    worker_task = asyncio.create_task(
-                        _run_worker_once(worker, key)
-                    )
-                    done, pending = await asyncio.wait(
-                        [worker_task], timeout=60
-                    )
-                    if pending:
-                        worker_task.cancel()
-                        with contextlib.suppress(BaseException):
-                            await asyncio.wait(
-                                [worker_task], timeout=10
-                            )
-                        raise TimeoutError(
-                            "the single run_at_most worker task did "
-                            "not finish inside the bounded 60 s "
-                            "deadline"
+                    enqueue = docket.add(schedule_deployments)
+                    queued = await enqueue()
+                    key = getattr(queued, "key", None)
+                    if key is None:
+                        raise RuntimeError(
+                            "the queued execution carried no key for "
+                            "the run_at_most bound"
                         )
-                    assert worker_task.done()
-                    worker_task.result()
-                payload["worker_closed"] = True
-                await asyncio.sleep(2)
-                payload["counts_after_successor_window"] = _counts()
-            payload["docket_closed"] = True
+                    payload["queued_key"] = str(key)
+                    worker = Worker(
+                        docket,
+                        concurrency=1,
+                        schedule_automatic_tasks=False,
+                    )
+                    async with worker:
+                        payload["worker_concurrency"] = getattr(
+                            worker, "concurrency", None
+                        )
+                        worker_task = asyncio.create_task(
+                            _run_worker_once(worker, key)
+                        )
+                        done, pending = await asyncio.wait(
+                            [worker_task], timeout=60
+                        )
+                        if pending:
+                            worker_task.cancel()
+                            with contextlib.suppress(BaseException):
+                                await asyncio.wait(
+                                    [worker_task], timeout=10
+                                )
+                            raise TimeoutError(
+                                "the single run_at_most worker task "
+                                "did not finish inside the bounded "
+                                "60 s deadline"
+                            )
+                        assert worker_task.done()
+                        worker_task.result()
+                    payload["worker_closed"] = True
+                    await asyncio.sleep(2)
+                    payload["counts_after_successor_window"] = _counts()
+                payload["docket_closed"] = True
 
             _enter_stage("scheduled-row-observation")
-            payload["counts_after_scheduler"] = _counts()
-            assert payload["counts_after_scheduler"] == {
+            scheduled_counts = _counts()
+            assert scheduled_counts == {
                 "flow": 1,
                 "flow_run": 1,
                 "task_run": 0,
                 "deployment": 1,
                 "deployment_schedule": 1,
-            }, payload["counts_after_scheduler"]
-            assert payload["counts_after_successor_window"] == (
-                payload["counts_after_scheduler"]
-            ), payload["counts_after_successor_window"]
+            }, scheduled_counts
+            if phase != "consume":
+                payload["counts_after_scheduler"] = scheduled_counts
+                assert payload["counts_after_successor_window"] == (
+                    payload["counts_after_scheduler"]
+                ), payload["counts_after_successor_window"]
             (scheduled_row,) = _flow_run_rows()
             run_id, state_type, scheduled_time = scheduled_row
             payload["scheduled_run"] = {
@@ -7507,17 +7623,40 @@ async def _main():
             assert payload["scheduled_run"]["state_type"] == (
                 "SCHEDULED"
             ), payload["scheduled_run"]
-            scheduled = datetime.fromisoformat(str(scheduled_time))
-            if scheduled.tzinfo is None:
-                scheduled = scheduled.replace(tzinfo=UTC)
-            payload["scheduled_time_bounds_ok"] = (
-                snapshot < scheduled
-                and scheduled <= snapshot + timedelta(seconds=120)
-            )
-            assert payload["scheduled_time_bounds_ok"] is True, (
-                snapshot.isoformat(),
-                scheduled.isoformat(),
-            )
+            if phase != "consume":
+                # Only a process that just ran the scheduler itself
+                # asserts the still-future materialization window.
+                # Restart phase B observes the SAME row only for its
+                # identity and SCHEDULED state — the row may
+                # legitimately be past-due by the time this fresh
+                # process opens the store, and phase A's bounds
+                # assertion already froze the materialization window.
+                scheduled = datetime.fromisoformat(str(scheduled_time))
+                if scheduled.tzinfo is None:
+                    scheduled = scheduled.replace(tzinfo=UTC)
+                payload["scheduled_time_bounds_ok"] = (
+                    snapshot < scheduled
+                    and scheduled <= snapshot + timedelta(seconds=120)
+                )
+                assert payload["scheduled_time_bounds_ok"] is True, (
+                    snapshot.isoformat(),
+                    scheduled.isoformat(),
+                )
+            if phase == "materialize":
+                # Phase A of the V3-05G restart-before-claim scenario
+                # ends HERE by design: the frozen fixture rows and the
+                # single future SCHEDULED run are materialized and
+                # observed, and this process exits BEFORE any API
+                # server or Runner is ever constructed — no listener,
+                # no claim, no engine child. The fixed completion
+                # marker (mirrored in the parent-side label literal)
+                # is the last stage a fully successful phase-A run
+                # reports; the return unwinds through the same frozen
+                # finally blocks (engine dispose, worker drain, and
+                # the phase-aware no-server teardown below).
+                _enter_stage("materialization-complete")
+                payload["exit_code"] = 0
+                return
 
             # The single test-owned API server, started BEFORE the
             # runner boundary from an OS-assigned loopback port (ADR
@@ -8085,8 +8224,19 @@ async def _main():
             # failure row. No message, parameter, result, or log is
             # ever read.
             _enter_stage("terminal-observation")
+            # The bounded-retry row (V3-05G) ends terminal COMPLETED as
+            # well: its one allowed retry returns the fixed synthetic
+            # value, so both the flow and its sole retried task settle
+            # COMPLETED. The native-task-timeout row (V3-05G) ends
+            # terminal FAILED alongside the 05F failure row — from
+            # Prefect's own enforcement of the timeout flow's declared
+            # short task timeout interrupting the finite blocking port
+            # call, never from an exception the port itself raises (the
+            # timeout port only blocks finitely and then returns).
             expected_terminal = (
-                "COMPLETED" if mode == "success" else "FAILED"
+                "COMPLETED"
+                if mode in ("success", "retry")
+                else "FAILED"
             )
             payload["expected_terminal_state_type"] = expected_terminal
             payload["terminal_states"] = {
@@ -8133,21 +8283,32 @@ async def _main():
             try:
                 for worker in workers:
                     worker.drain_all(timeout=10)
-                server = (
-                    held_server
-                    if held_server is not None
-                    else server_cls()
-                )
-                if payload.get("server_address") is None:
-                    payload["server_address"] = server.api_url
-                server.stop()
-                payload["server_reaped"] = (
-                    server.server_process is None
-                    and server.running is False
-                )
-                payload["post_stop_server_running"] = bool(
-                    server_cls().running
-                )
+                if phase == "materialize":
+                    # Phase A of the V3-05G restart scenario never
+                    # constructed or started an API server (that is
+                    # the phase boundary itself), so no server object
+                    # is created here, no address is read, and the
+                    # fixed boolean is the whole record: the inherited
+                    # guard's zero-listener evidence and the parent's
+                    # owned-group verification prove the no-listener
+                    # claim independently.
+                    payload["server_never_started"] = True
+                else:
+                    server = (
+                        held_server
+                        if held_server is not None
+                        else server_cls()
+                    )
+                    if payload.get("server_address") is None:
+                        payload["server_address"] = server.api_url
+                    server.stop()
+                    payload["server_reaped"] = (
+                        server.server_process is None
+                        and server.running is False
+                    )
+                    payload["post_stop_server_running"] = bool(
+                        server_cls().running
+                    )
             except BaseException as error:
                 payload["server_reaped"] = False
                 payload.setdefault("error", type(error).__name__)
@@ -8183,8 +8344,16 @@ raise SystemExit(payload.get("exit_code", 1))
 #: process — has fully exited. It imports no Prefect code at all and
 #: opens only the temporary Prefect SQLite file in read-only mode,
 #: returning exactly the safe flow/task identifiers, names, state
-#: types, and the schedule timestamp, with counts and selected rows
-#: proven identical across a repeated read. It is an observation
+#: types, the schedule timestamp, the one additive safe integer
+#: ``run_count`` per row (V3-05G), and the one additive safe
+#: provenance field of the V3-05G review — the persisted terminal
+#: state name, allowlisted fail-closed against the fixed
+#: ``Completed``/``Failed``/``TimedOut`` set (extended only by the
+#: one additive fixed ``Scheduled`` name for the V3-05G
+#: restart-before-claim phase-A observation of the not-yet-claimed
+#: scheduler-materialized row) — with counts and
+#: selected rows proven identical across a repeated read. It is an
+#: observation
 #: surface only — never a Prefect API client, never a recovery
 #: mechanism — and reads no parameters, results, state payloads,
 #: logs, or task inputs. Its audit hook observes that one store read
@@ -8332,6 +8501,34 @@ payload["credential_names_scrubbed"] = credential_names
 os.chdir(isolated_cwd)
 
 
+# The fixed allowlist of persisted state names this safe reader may
+# ever return (V3-05G review): the pinned engine writes exactly these
+# names on the terminal rows this reader exists to observe —
+# "Completed" on a completed run, "Failed" on a failed one, and the
+# fixed "TimedOut" name the pinned task engine settles a
+# declared-timeout-interrupted task run into — so a row carrying any
+# other persisted state name fails the whole read closed instead of
+# being surfaced. The one additive V3-05G restart-before-claim name
+# is the fixed "Scheduled" the pinned scheduler writes on the
+# not-yet-claimed SCHEDULED row restart phase A observes through this
+# same reader; that row's nonterminality is proven separately by the
+# asserted SCHEDULED state type and zero task-run rows, never by this
+# name, and no other nonterminal name is admitted.
+_STATE_NAME_ALLOWLIST = frozenset(
+    ("Completed", "Failed", "Scheduled", "TimedOut")
+)
+
+
+def _safe_state_name(value):
+    name = str(value or "")
+    if name not in _STATE_NAME_ALLOWLIST:
+        raise ValueError(
+            "a persisted run row carries a state name outside the "
+            "fixed reader allowlist; the read fails closed"
+        )
+    return name
+
+
 def _snapshot():
     connection = sqlite3.connect(
         "file:" + str(db_path) + "?mode=ro", uri=True
@@ -8360,11 +8557,21 @@ def _snapshot():
                 "flow_run_id": str(row[0]),
                 "name": str(row[1]),
                 "state_type": str(row[2]),
-                "expected_start_time_utc": str(row[3]),
+                # The one additive safe provenance field (V3-05G
+                # review): the persisted terminal state NAME of this
+                # run, copied from the same row and allowlisted
+                # fail-closed above — never a message, state payload,
+                # result, or log.
+                "state_name": _safe_state_name(row[3]),
+                "expected_start_time_utc": str(row[4]),
+                # The one additive safe integer (V3-05G): the
+                # engine-recorded attempt count of this run, copied
+                # from the same row this query already returns.
+                "run_count": int(row[5]),
             }
             for row in connection.execute(
-                "select id, name, state_type, expected_start_time"
-                " from flow_run"
+                "select id, name, state_type, state_name,"
+                " expected_start_time, run_count from flow_run"
             ).fetchall()
         ]
         task_runs = [
@@ -8372,11 +8579,23 @@ def _snapshot():
                 "task_run_id": str(row[0]),
                 "name": str(row[1]),
                 "state_type": str(row[2]),
-                "flow_run_id": str(row[3]),
+                # The same one additive safe provenance field (V3-05G
+                # review): the persisted terminal task state NAME —
+                # the one datum that distinguishes the pinned engine's
+                # fixed "TimedOut" name of a declared-timeout
+                # interruption from an ordinary "Failed" — copied from
+                # the same row and allowlisted fail-closed above,
+                # never a message, state payload, result, or log.
+                "state_name": _safe_state_name(row[3]),
+                "flow_run_id": str(row[4]),
+                # The same one additive safe integer (V3-05G): exactly
+                # the recorded task attempt count — never a state
+                # history, parameter, result, message, or log.
+                "run_count": int(row[5]),
             }
             for row in connection.execute(
-                "select id, name, state_type, flow_run_id"
-                " from task_run"
+                "select id, name, state_type, state_name, flow_run_id,"
+                " run_count from task_run"
             ).fetchall()
         ]
     finally:
@@ -9263,62 +9482,21 @@ def _spawn_v3_05f_child(
     return result, payload, process.pid
 
 
-def _run_v3_05f_bounded_execution_scenario(
-    *,
-    state_root: Path,
-    isolated_cwd: Path,
-    reader_cwd: Path,
-    executor_start: Path,
-    db_path: Path,
-    cleanup_proof: _V3_05FCleanupProof,
-    mode: str,
-    expected_terminal_state_type: str,
-) -> None:
-    """The complete shared 05F scenario body; the caller owns cleanup.
+def _v3_05f_prepare_scenario_guard(state_root: Path) -> Path:
+    """Write the inherited descendant guard and prove its literals.
 
-    Pinned order: the executor child first — fresh-root setup, the
-    exact seven scheduler-control env pins before the scheduler
-    import, the direct-ORM synthetic fixture, the one-shot E3
-    Docket/Worker ``run_at_most`` scheduler step, the single
-    test-owned ephemeral API started from one test-owned
-    OS-assigned-port ``127.0.0.1:0`` probe with ``PREFECT_API_URL``
-    scoped to that exact server for the runner cycle alone (ADR
-    review appendix item 12 — the pinned ``get_client()`` would
-    otherwise construct a second API process from fixed-port
-    8000–8999 executor probes the guard rightly denies), then the
-    bounded
-    ``Runner.start(run_once=True)`` consumer whose single flow-run
-    process calls the fixture port exactly once (the fixed synthetic
-    value in the success row, the one fixed controlled exception in
-    the failure row) — and only after that whole owned process tree
-    has exited and the parent verified its exact owned processes gone
-    (the owned process group plus every guard-recorded detached
-    identity, through ``cleanup_proof``-aware spawn gates), the fresh
-    reader child plus the two independent parent-side read-only store
-    observations. The executor is launched with PYTHONPATH pinned to
-    the scenario's temporary guard directory, so the inherited
-    sitecustomize guard enforces the network boundary in every Python
-    process of the tree (executor, ephemeral uvicorn API server,
-    flow-run engine) and its JSONL evidence is asserted exactly below:
-    exactly one actual listener (the reported API pid/port), zero
-    violations and guard errors, and exactly one fixed
-    ``expected_listener_refusal`` — the pinned Prefect Runner control
-    channel's bind-port-0 loopback listener attempt (ADR review
-    appendix item 11), refused before the OS call with an ``OSError``
-    the pinned ``ControlChannel.__aenter__`` catches into its
-    documented kill-only-cancellation fallback, so the bounded
-    ``start(run_once=True)`` cycle proceeds with no second listener.
-    That refusal is the control channel's own listener attempt and
-    nothing else: the pinned ``get_client()`` executor probes that
-    precede it stay ordinary fixed-port denials (never permitted,
-    never relabeled), because the one test-owned server plus the
-    scoped API URL removes the need for any of them.
+    The exact preparation the 05F bounded scheduled-execution body
+    froze, verbatim in one helper so the V3-05G restart scenario — two
+    executor phases sharing one temporary root — prepares the SAME
+    guard under the SAME literal-honesty assertions instead of a
+    drifting copy: create the scenario's temporary guard directory,
+    write the guard module, and prove the parent-side literals its
+    assertions rely on — the evidence file name, the fixed
+    fail-closed exit code, the fixed expected-refusal event name whose
+    recorded span must raise OSError, and every fixed executor stage
+    label — stay present in the frozen sources. Returns the guard
+    directory.
     """
-
-    occurrence = _occurrence()
-    projection = project_daily_review_sidecar_continuation(occurrence)
-    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
-    semantic_before = (_digest(occurrence), _digest(projection))
 
     guard_root = state_root / _V3_05F_GUARD_DIR_NAME
     guard_root.mkdir()
@@ -9374,6 +9552,75 @@ def _run_v3_05f_bounded_execution_scenario(
     assert (
         'payload["stage"] = _stage' in _V3_05F_EXECUTOR_CHILD_SOURCE
     )
+    return guard_root
+
+
+def _run_v3_05f_bounded_execution_scenario(
+    *,
+    state_root: Path,
+    isolated_cwd: Path,
+    reader_cwd: Path,
+    executor_start: Path,
+    db_path: Path,
+    cleanup_proof: _V3_05FCleanupProof,
+    mode: str,
+    expected_terminal_state_type: str,
+) -> dict:
+    """The complete shared 05F scenario body; the caller owns cleanup.
+
+    Pinned order: the executor child first — fresh-root setup, the
+    exact seven scheduler-control env pins before the scheduler
+    import, the direct-ORM synthetic fixture, the one-shot E3
+    Docket/Worker ``run_at_most`` scheduler step, the single
+    test-owned ephemeral API started from one test-owned
+    OS-assigned-port ``127.0.0.1:0`` probe with ``PREFECT_API_URL``
+    scoped to that exact server for the runner cycle alone (ADR
+    review appendix item 12 — the pinned ``get_client()`` would
+    otherwise construct a second API process from fixed-port
+    8000–8999 executor probes the guard rightly denies), then the
+    bounded
+    ``Runner.start(run_once=True)`` consumer whose single flow-run
+    process calls the fixture port exactly once (the fixed synthetic
+    value in the success row, the one fixed controlled exception in
+    the failure row) — and only after that whole owned process tree
+    has exited and the parent verified its exact owned processes gone
+    (the owned process group plus every guard-recorded detached
+    identity, through ``cleanup_proof``-aware spawn gates), the fresh
+    reader child plus the two independent parent-side read-only store
+    observations. The executor is launched with PYTHONPATH pinned to
+    the scenario's temporary guard directory, so the inherited
+    sitecustomize guard enforces the network boundary in every Python
+    process of the tree (executor, ephemeral uvicorn API server,
+    flow-run engine) and its JSONL evidence is asserted exactly below:
+    exactly one actual listener (the reported API pid/port), zero
+    violations and guard errors, and exactly one fixed
+    ``expected_listener_refusal`` — the pinned Prefect Runner control
+    channel's bind-port-0 loopback listener attempt (ADR review
+    appendix item 11), refused before the OS call with an ``OSError``
+    the pinned ``ControlChannel.__aenter__`` catches into its
+    documented kill-only-cancellation fallback, so the bounded
+    ``start(run_once=True)`` cycle proceeds with no second listener.
+    That refusal is the control channel's own listener attempt and
+    nothing else: the pinned ``get_client()`` executor probes that
+    precede it stay ordinary fixed-port denials (never permitted,
+    never relabeled), because the one test-owned server plus the
+    scoped API URL removes the need for any of them.
+
+    The body is shared unchanged by the 05F success/failure rows and
+    the additive 05G retry/timeout rows (the two additive runner
+    modes, which only re-route the deployment entrypoint). It returns
+    its already-parsed reader payload — whose rows now carry the one
+    additive safe integer ``run_count`` (V3-05G) — so a caller may
+    assert recorded attempt counts through this same existing safe
+    reader; the 05F callers ignore the return value.
+    """
+
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    semantic_before = (_digest(occurrence), _digest(projection))
+
+    guard_root = _v3_05f_prepare_scenario_guard(state_root)
     executor, executor_payload, executor_pid = _spawn_v3_05f_child(
         source=_V3_05F_EXECUTOR_CHILD_SOURCE,
         role="executor",
@@ -9795,13 +10042,23 @@ def _run_v3_05f_bounded_execution_scenario(
         "flow_run_id",
         "name",
         "state_type",
+        # The one additive safe provenance field (V3-05G review): the
+        # persisted terminal state name, allowlisted fail-closed in
+        # the reader child.
+        "state_name",
         "expected_start_time_utc",
+        # The one additive safe integer field (V3-05G).
+        "run_count",
     }
     assert set(reader_task_run) == {
         "task_run_id",
         "name",
         "state_type",
         "flow_run_id",
+        # The same one additive safe provenance field (V3-05G review).
+        "state_name",
+        # The same one additive safe integer field (V3-05G).
+        "run_count",
     }
     assert reader_flow_run["flow_run_id"]
     assert reader_flow_run["name"]
@@ -9859,6 +10116,12 @@ def _run_v3_05f_bounded_execution_scenario(
         "a V3-05F scenario surface carried the forbidden secret "
         "marker; the full surface is suppressed"
     )
+
+    # The one additive 05G surface: the caller receives the parsed
+    # reader payload — whose rows now carry the one additive safe
+    # integer ``run_count`` — so a bounded-retry caller asserts the
+    # recorded attempt counts through this same existing safe reader.
+    return reader_payload
 
 
 @requires_prefect_poc
@@ -10085,6 +10348,1214 @@ def test_scheduled_execution_success_consumes_one_scheduled_run(
             cleanup_proof=cleanup_proof,
             mode="success",
             expected_terminal_state_type=_V3_05F_TERMINAL_STATE_TYPE,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+
+
+# ---------------------------------------------------------------------------
+# V3-05G stage 2 — the bounded scheduled Prefect retry scenario, the
+# one additive retry row on the 05F bounded scheduled Runner harness.
+# ADR: docs/architecture/
+# 2026-11-02-v3-05g-prefect-operational-recovery-poc-adr.md
+# (fixture-only operational characterization: no production behavior
+# change, no production caller, no change to
+# trader/runtime/sidecar_prefect_poc.py). The 05G slice extends the
+# existing synthetic ``daily-review-sidecar`` scheduled sidecar — the
+# one additive ``retry`` runner mode only re-routes the deployment
+# entrypoint at the 05G test-only fixture module's retry flow, which
+# reuses the exact frozen flow/task/task-run name.
+_V3_05G_FIXTURE_RELATIVE_PATH = (
+    "tests/fixtures/v3_05g_prefect_operational_fixture.py"
+)
+_V3_05G_FLOW_RETRY_ENTRYPOINT_ATTR = (
+    "v3_05g_operational_recovery_flow_retry"
+)
+#: The frozen recorded attempt counts, read through the existing safe
+#: reader's one additive integer field only: the retried task run
+#: records exactly two attempts — the initial controlled failure plus
+#: its one allowed retry, never a third — and the flow run records
+#: exactly one attempt (the bound retries the task, never the flow).
+_V3_05G_TASK_RUN_COUNT_AFTER_RETRY = 2
+_V3_05G_FLOW_RUN_COUNT = 1
+
+
+@requires_prefect_poc
+def test_scheduled_execution_bounded_retry_consumes_one_scheduled_run(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-05G bounded-retry row, complete: the identical bounded
+    # scheduled-execution path in its own fresh temporary Prefect
+    # root/SQLite/empty cwd, with the one additive ``retry`` runner
+    # mode routing the deployment entrypoint at the 05G test-only
+    # fixture module's retry flow. The single flow-run process invokes
+    # the read-only fixture port exactly twice: the first call raises
+    # the one fixed, non-sensitive controlled exception, the task's
+    # one declared Prefect retry calls it again and receives the fixed
+    # synthetic value, and a third call would fail closed inside the
+    # flow-run process — so the flow and its sole task end terminal
+    # COMPLETED, the store holds exactly one flow-run row and exactly
+    # one task-run row (a retry re-runs the same task run, never a
+    # second row), the persisted task run_count is exactly 2 and the
+    # flow run_count exactly 1, and no third attempt exists. The run
+    # counts are read through the existing safe reader's one additive
+    # integer field only — no parameters, results, state payloads,
+    # messages, logs, or task inputs are ever read — and the shared
+    # body's unchanged DomainJob/checkpoint/semantic-snapshot
+    # assertions cover the domain invariance. Every 05F guard,
+    # assertion, isolation boundary, and cleanup path runs unchanged
+    # through the same harness; the native-task-timeout and restart
+    # scenarios of the 05G ADR are deliberately NOT implemented in
+    # this stage, and no PASS claim is appended here. Nothing in this
+    # row creates, validates, promotes, or infers a
+    # DailyReviewSidecarSemanticOutcome or GREEN claim.
+    if sys.platform != "linux":
+        # 05G isolation boundary (ADR): Linux-only, skipped as a
+        # genuine skip before any Prefect import, environment
+        # mutation, file/process creation, or socket activity — never
+        # an inert return that would pass silently on other platforms.
+        pytest.skip(
+            "V3-05G bounded Prefect scheduled retry execution is "
+            "Linux-only (requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    state_root = tmp_path / "scheduled-execution-retry-state-root"
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch on resolved paths
+    # only (the 05B rule): inside the OS temp directory, outside the
+    # checkout — disjoint from the repo data/ tree and the domain DB
+    # without enumerating, statting, or opening anything inside them.
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    db_path = state_root / _V3_05F_DB_FILE_NAME
+    reader_cwd = state_root / "reader-cwd"
+    reader_cwd.mkdir()
+    executor_start = tmp_path / "retry-executor-start"
+    executor_start.mkdir()
+    fixture_path = PROJECT_ROOT / _V3_05G_FIXTURE_RELATIVE_PATH
+    assert fixture_path.is_file(), fixture_path
+    # Literal honesty for the inlined child routing (the executor
+    # program is a plain string, so the parent proves its one additive
+    # retry routing constant-by-constant, boolean-only operands with a
+    # fixed message): the 05G fixture module name and retry-flow
+    # entrypoint attribute must both appear in the shared program.
+    retry_routing_literals_present = (
+        _V3_05G_FIXTURE_RELATIVE_PATH.rsplit("/", 1)[-1]
+        in _V3_05F_EXECUTOR_CHILD_SOURCE
+        and _V3_05G_FLOW_RETRY_ENTRYPOINT_ATTR
+        in _V3_05F_EXECUTOR_CHILD_SOURCE
+    )
+    assert retry_routing_literals_present, (
+        "the shared V3-05F executor child program lost the V3-05G "
+        "retry entrypoint routing literals"
+    )
+
+    cleanup_proof = _V3_05FCleanupProof()
+    reader_payload = None
+    try:
+        reader_payload = _run_v3_05f_bounded_execution_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            cleanup_proof=cleanup_proof,
+            mode="retry",
+            expected_terminal_state_type=_V3_05F_TERMINAL_STATE_TYPE,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+
+    assert reader_payload is not None
+    (retry_flow_run,) = reader_payload["records"]["flow_runs"]
+    (retry_task_run,) = reader_payload["records"]["task_runs"]
+    # The bounded-retry evidence itself, through the existing safe
+    # reader's one additive integer field only: Prefect recorded
+    # exactly two attempts on the one task-run row — the initial
+    # controlled failure plus the one allowed retry, so no third
+    # attempt exists — and exactly one attempt on the flow run,
+    # because the bound retries the task attempt, never the flow.
+    assert retry_task_run["run_count"] == (
+        _V3_05G_TASK_RUN_COUNT_AFTER_RETRY
+    )
+    assert retry_flow_run["run_count"] == _V3_05G_FLOW_RUN_COUNT
+
+
+# ---------------------------------------------------------------------------
+# V3-05G stage 3 — the native Prefect task-timeout scenario, the one
+# additive timeout row on the 05F bounded scheduled Runner harness.
+# ADR: docs/architecture/
+# 2026-11-02-v3-05g-prefect-operational-recovery-poc-adr.md
+# (fixture-only operational characterization: no production behavior
+# change, no production caller, no change to
+# trader/runtime/sidecar_prefect_poc.py). The row extends the existing
+# synthetic ``daily-review-sidecar`` scheduled sidecar — the one
+# additive ``timeout`` runner mode only re-routes the deployment
+# entrypoint at the 05G test-only fixture module's native-timeout flow,
+# which reuses the exact frozen flow/task/task-run name and pins the
+# short, finite, explicit Prefect task timeout
+# (``timeout_seconds=1.0``) with retries disabled (``retries=0``)
+# while its sole fake read-only port blocks for the fixed finite 10 s
+# duration strictly longer than that timeout and then returns, never
+# raising a timeout of its own.
+_V3_05G_FLOW_TIMEOUT_ENTRYPOINT_ATTR = (
+    "v3_05g_operational_recovery_flow_timeout"
+)
+#: The frozen recorded attempt counts for the timeout row, read
+#: through the existing safe reader's one additive integer field only:
+#: the interrupted task run records exactly one attempt (retries are
+#: disabled, so no second attempt can exist) and the flow run records
+#: exactly one attempt.
+_V3_05G_TASK_RUN_COUNT_AFTER_TIMEOUT = 1
+
+#: The frozen persisted terminal state names for the timeout row, read
+#: through the existing safe reader's one additive state-name field: a
+#: bare FAILED state type is not unique to a declared timeout (Prefect
+#: produces it for unrelated task errors too), but the pinned engine's
+#: task-timeout handler settles the interrupted task run into its
+#: fixed FAILED state name ``TimedOut`` while the flow run likewise
+#: settles into the ``TimedOut`` name — so exactly these two names,
+#: alongside the retained FAILED state types and the one-attempt run
+#: counts, are what attribute the terminal failure to Prefect's
+#: declared task timeout alone.
+_V3_05G_TASK_STATE_NAME_AFTER_TIMEOUT = "TimedOut"
+_V3_05G_FLOW_STATE_NAME_AFTER_TIMEOUT = "TimedOut"
+
+
+@requires_prefect_poc
+def test_scheduled_execution_native_task_timeout_consumes_one_scheduled_run(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-05G native-task-timeout row, complete: the identical
+    # bounded scheduled-execution path in its own fresh temporary
+    # Prefect root/SQLite/empty cwd, with the one additive ``timeout``
+    # runner mode routing the deployment entrypoint at the 05G
+    # test-only fixture module's native-timeout flow. The single
+    # flow-run process invokes the read-only fixture port exactly once:
+    # the port only blocks for its fixed finite 10 s duration and then
+    # returns the fixed synthetic value — it never raises a timeout of
+    # its own — so the sole task's declared short Prefect task timeout
+    # (1 s, retries disabled) is the only possible source of terminal
+    # failure. On the verified Linux path Prefect's own timeout
+    # enforcement interrupts the blocking call, the one task run and
+    # its flow both settle terminal FAILED with exactly one task-run
+    # row, the persisted task run_count exactly 1 (no retry), and the
+    # flow run_count exactly 1 — terminal FAILED evidence attributable
+    # to Prefect's declared task timeout alone, never to a
+    # fixture-raised ``TimeoutError``. If the pinned path fails to
+    # enforce the timeout, the finite blocking call simply returns, the
+    # task and flow complete COMPLETED, the executor child's own
+    # terminal-state assertion fails inside the child, and the test
+    # fails: an unsupported or unenforced timeout is never converted
+    # into a PASS. The run counts and the persisted terminal state
+    # names are read through the existing safe reader's additive
+    # integer and state-name fields only — no parameters, results,
+    # state payloads, messages, logs, or task inputs are ever read —
+    # and the shared body's unchanged
+    # DomainJob/checkpoint/semantic-snapshot assertions cover the
+    # domain invariance. Every 05F guard, assertion, isolation
+    # boundary, and cleanup path runs unchanged through the same
+    # harness; the restart scenario of the 05G ADR is deliberately NOT
+    # implemented in this stage, and no PASS claim is appended here.
+    # Nothing in this row creates, validates, promotes, or infers a
+    # DailyReviewSidecarSemanticOutcome or GREEN claim.
+    if sys.platform != "linux":
+        # 05G isolation boundary (ADR): Linux-only, skipped as a
+        # genuine skip before any Prefect import, environment
+        # mutation, file/process creation, or socket activity — never
+        # an inert return that would pass silently on other platforms.
+        pytest.skip(
+            "V3-05G bounded Prefect scheduled native task timeout "
+            "execution is Linux-only (requires sys.platform == "
+            "'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    state_root = tmp_path / "scheduled-execution-timeout-state-root"
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch on resolved paths
+    # only (the 05B rule): inside the OS temp directory, outside the
+    # checkout — disjoint from the repo data/ tree and the domain DB
+    # without enumerating, statting, or opening anything inside them.
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    db_path = state_root / _V3_05F_DB_FILE_NAME
+    reader_cwd = state_root / "reader-cwd"
+    reader_cwd.mkdir()
+    executor_start = tmp_path / "timeout-executor-start"
+    executor_start.mkdir()
+    fixture_path = PROJECT_ROOT / _V3_05G_FIXTURE_RELATIVE_PATH
+    assert fixture_path.is_file(), fixture_path
+    # Literal honesty for the inlined child routing (the executor
+    # program is a plain string, so the parent proves its one additive
+    # timeout routing constant-by-constant, boolean-only operands with
+    # a fixed message): the 05G fixture module name and timeout-flow
+    # entrypoint attribute must both appear in the shared program.
+    timeout_routing_literals_present = (
+        _V3_05G_FIXTURE_RELATIVE_PATH.rsplit("/", 1)[-1]
+        in _V3_05F_EXECUTOR_CHILD_SOURCE
+        and _V3_05G_FLOW_TIMEOUT_ENTRYPOINT_ATTR
+        in _V3_05F_EXECUTOR_CHILD_SOURCE
+    )
+    assert timeout_routing_literals_present, (
+        "the shared V3-05F executor child program lost the V3-05G "
+        "timeout entrypoint routing literals"
+    )
+
+    cleanup_proof = _V3_05FCleanupProof()
+    reader_payload = None
+    try:
+        reader_payload = _run_v3_05f_bounded_execution_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            cleanup_proof=cleanup_proof,
+            mode="timeout",
+            expected_terminal_state_type=(
+                _V3_05F_TERMINAL_FAILURE_STATE_TYPE
+            ),
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+
+    assert reader_payload is not None
+    (timeout_flow_run,) = reader_payload["records"]["flow_runs"]
+    (timeout_task_run,) = reader_payload["records"]["task_runs"]
+    # The one-attempt evidence itself, through the existing safe
+    # reader's one additive integer field: the one interrupted task
+    # run recorded exactly one attempt — the declared timeout disabled
+    # retries, so no second attempt can exist — and the flow run
+    # recorded exactly one attempt.
+    assert timeout_task_run["run_count"] == (
+        _V3_05G_TASK_RUN_COUNT_AFTER_TIMEOUT
+    )
+    assert timeout_flow_run["run_count"] == _V3_05G_FLOW_RUN_COUNT
+    # The declared-timeout provenance itself, through the existing
+    # safe reader's one additive state-name field: a bare FAILED state
+    # type (asserted in the shared body above) is not unique to a
+    # timeout — Prefect produces it for unrelated task errors too —
+    # but the pinned engine's task-timeout handler settles the
+    # interrupted task run into its fixed ``TimedOut`` name while the
+    # flow run likewise settles into the ``TimedOut`` name, so exactly
+    # these two persisted names attribute the terminal failure to
+    # Prefect's declared task timeout — never to a fixture-raised
+    # exception or an unrelated task error.
+    assert timeout_task_run["state_name"] == (
+        _V3_05G_TASK_STATE_NAME_AFTER_TIMEOUT
+    )
+    assert timeout_flow_run["state_name"] == (
+        _V3_05G_FLOW_STATE_NAME_AFTER_TIMEOUT
+    )
+
+
+# ---------------------------------------------------------------------------
+# V3-05G stage 4 — the restart-before-claim scenario: one persisted
+# future SCHEDULED run survives a full executor-process restart and is
+# consumed exactly once by a fresh runtime process against the SAME
+# isolated Prefect SQLite store. ADR: docs/architecture/
+# 2026-11-02-v3-05g-prefect-operational-recovery-poc-adr.md
+# (fixture-only operational characterization: no production behavior
+# change, no production caller, no change to
+# trader/runtime/sidecar_prefect_poc.py). The scenario reuses the
+# existing synthetic ``daily-review-sidecar`` fixture (the frozen 05F
+# success entrypoint) and the frozen 05F bounded Runner harness
+# unchanged: phase A (executor phase ``materialize``) and phase B
+# (executor phase ``consume``) are two FRESH executor processes, each
+# in its own session/owned group, against the SAME one temporary
+# Prefect root/SQLite/empty cwd — separated by phase A's own fresh
+# reader and by both spawn gates' full natural-exit owned-process
+# proofs, so phase B provably starts only after phase A and its
+# reader have fully exited.
+_V3_05G_RESTART_PHASE_A = "materialize"
+_V3_05G_RESTART_PHASE_B = "consume"
+#: The last fixed stage a fully successful phase-A executor enters
+#: (mirrored in ``_V3_05F_PAYLOAD_STAGE_LABELS`` and the executor
+#: child's own allowlist): right after the scheduled-row observation,
+#: before the API-server boundary a one-shot or phase-B run continues
+#: into.
+_V3_05G_MATERIALIZE_FINAL_STAGE = "materialization-complete"
+#: The fixed persisted state NAME of the scheduler-materialized,
+#: not-yet-claimed SCHEDULED row (the one additive reader-allowlisted
+#: name), observed by the phase-A reader only.
+_V3_05G_SCHEDULED_STATE_NAME = "Scheduled"
+#: The frozen persisted terminal state names after phase B consumed
+#: the one run through the 05F success entrypoint (no retry).
+_V3_05G_COMPLETED_STATE_NAME = "Completed"
+#: The frozen recorded attempt counts on the final reader rows: the
+#: run was claimed and executed exactly once across both phases — one
+#: flow attempt, one task attempt — so any replayed claim, duplicate
+#: run, or second task row fails here.
+_V3_05G_RESTART_FLOW_RUN_COUNT = 1
+_V3_05G_RESTART_TASK_RUN_COUNT = 1
+
+
+def _run_v3_05g_restart_before_claim_scenario(
+    *,
+    state_root: Path,
+    isolated_cwd: Path,
+    reader_cwd: Path,
+    phase_a_start: Path,
+    phase_b_start: Path,
+    db_path: Path,
+    cleanup_proof: _V3_05FCleanupProof,
+) -> None:
+    """The complete V3-05G restart-before-claim body; caller owns cleanup.
+
+    Phase A (executor phase ``materialize``) is a fresh executor
+    process in its own session against the scenario's one temporary
+    Prefect root/SQLite/empty cwd: it creates the same frozen
+    synthetic fixture rows (one flow, one deployment, one active
+    schedule — the existing ``success`` entrypoint routing) and
+    materializes exactly one future SCHEDULED run through the
+    unchanged one-shot E3 Docket/Worker ``run_at_most`` scheduler,
+    then exits BEFORE starting any API server or Runner — no
+    listener, no engine child, no claim (the phase-A guard snapshot
+    below proves exactly that). After phase A AND its fresh read-only
+    reader have fully exited — each spawn gate bounded-waits its exact
+    owned group and every guard-recorded detached identity gone first
+    — phase B (executor phase ``consume``) is a second fresh executor
+    process against the SAME root/SQLite/empty cwd: it performs no
+    ``create_db``, no ORM write, and no scheduler invocation (no
+    Docket/Worker construction at all), reads the one existing
+    deployment row back through the read-only sqlite connection for
+    the pinned Runner registry registration through the established
+    direct sink, observes the SAME single SCHEDULED row, then starts
+    the one test-owned loopback API and runs exactly one
+    ``Runner.start(run_once=True)`` cycle that consumes that existing
+    run once. The final fresh reader shows the SAME flow_run_id
+    transitioned from SCHEDULED (phase A) to terminal COMPLETED with
+    exactly one task row, run_count 1 on both rows, and no duplicate
+    or successor run. No flow direct-call, no manually-set RUNNING
+    state, and no post-claim crash/replay claim exists anywhere in
+    the scenario. The domain/checkpoint/semantic snapshots are taken
+    once before phase A and compared once after the final reader, so
+    they are proven unchanged across BOTH process phases.
+    """
+
+    occurrence = _occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    semantic_before = (_digest(occurrence), _digest(projection))
+
+    # The SAME inherited guard (one guard directory, one evidence
+    # file, one single tree-wide listen grant) covers BOTH executor
+    # phases and every descendant phase B starts; the two readers are
+    # unguarded exactly as in the frozen 05F body.
+    guard_root = _v3_05f_prepare_scenario_guard(state_root)
+
+    # ------------------------- phase A ---------------------------------
+    phase_a, phase_a_payload, phase_a_pid = _spawn_v3_05f_child(
+        source=_V3_05F_EXECUTOR_CHILD_SOURCE,
+        role="executor",
+        arguments=[
+            str(state_root),
+            str(isolated_cwd),
+            str(PROJECT_ROOT),
+            str(db_path),
+            FIXTURE_SECRET,
+            "success",
+            _V3_05G_RESTART_PHASE_A,
+        ],
+        spawn_cwd=phase_a_start,
+        temp_root=state_root,
+        deadline_seconds=_V3_05F_EXECUTOR_DEADLINE_SECONDS,
+        cleanup_proof=cleanup_proof,
+        guard_root=guard_root,
+    )
+    counts_after_phase_a = _read_only_schedule_store_counts(state_root)
+    phase_a_reader, phase_a_reader_payload, _phase_a_reader_pid = (
+        _spawn_v3_05f_child(
+            source=_V3_05F_READER_CHILD_SOURCE,
+            role="reader",
+            arguments=[
+                str(db_path),
+                str(state_root),
+                str(reader_cwd),
+                str(PROJECT_ROOT),
+                FIXTURE_SECRET,
+            ],
+            spawn_cwd=reader_cwd,
+            temp_root=state_root,
+            deadline_seconds=_V3_05F_READER_DEADLINE_SECONDS,
+            cleanup_proof=cleanup_proof,
+        )
+    )
+    counts_after_phase_a_reader = _read_only_schedule_store_counts(
+        state_root
+    )
+
+    scheduled_counts = {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 0,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+    final_counts = {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 1,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+
+    # No raw child output or process object on any failure surface (the
+    # frozen 05F rule): both phases' and both readers' return codes are
+    # cached as plain integers first, and every child-status assertion
+    # carries only fixed bounded metadata.
+    phase_a_returncode = phase_a.returncode
+    phase_a_reader_returncode = phase_a_reader.returncode
+    assert phase_a_returncode != _V3_05F_GUARD_EVIDENCE_EXIT_CODE, (
+        _v3_05f_child_status(
+            "executor", phase_a_returncode, phase_a_payload
+        )
+        + "; the inherited descendant guard failed closed because a "
+        "guard event could not be recorded"
+    )
+    assert phase_a_returncode == 0, _v3_05f_child_status(
+        "executor", phase_a_returncode, phase_a_payload
+    )
+    assert phase_a_reader_returncode == 0, _v3_05f_child_status(
+        "reader", phase_a_reader_returncode, phase_a_reader_payload
+    )
+    assert phase_a_payload is not None, _v3_05f_child_status(
+        "executor", phase_a_returncode, phase_a_payload
+    )
+    assert phase_a_reader_payload is not None, _v3_05f_child_status(
+        "reader", phase_a_reader_returncode, phase_a_reader_payload
+    )
+    assert "error" not in phase_a_payload, phase_a_payload.get("error")
+    assert "error" not in phase_a_reader_payload, (
+        phase_a_reader_payload.get("error")
+    )
+    # A successful phase A ended on its OWN fixed final boundary —
+    # before the API-server stage any one-shot or phase-B run enters.
+    phase_a_final_stage_ok = (
+        phase_a_payload.get("stage") == _V3_05G_MATERIALIZE_FINAL_STAGE
+    )
+    assert phase_a_final_stage_ok, _v3_05f_child_status(
+        "executor", phase_a_returncode, phase_a_payload
+    )
+
+    # The phase-A store shape, proven independently by the parent and
+    # unchanged across the phase-A reader: one flow, one deployment,
+    # one schedule, exactly one SCHEDULED flow-run row, zero task
+    # rows, and no reader mutation of any table.
+    assert counts_after_phase_a == scheduled_counts, counts_after_phase_a
+    assert counts_after_phase_a_reader == counts_after_phase_a
+
+    assert phase_a_payload["phase"] == _V3_05G_RESTART_PHASE_A
+    assert phase_a_payload["mode"] == "success"
+    assert phase_a_payload["api_url"] == "None"
+    assert phase_a_payload["database_url"] == (
+        "sqlite+aiosqlite:///" + str(db_path)
+    )
+    assert phase_a_payload["credential_names_scrubbed"] == []
+    for host in phase_a_payload["socket_destinations"]:
+        assert (
+            host in _LOOPBACK_CHILD_HOSTS or str(host).startswith("127.")
+        ), host
+    assert phase_a_payload["cwd_isolated"] is True
+    assert phase_a_payload["repo_opens"] == []
+    # The frozen one-shot fixture/scheduler path ran to completion in
+    # phase A: the direct-ORM fixture shape, the single Docket
+    # run_at_most strike, and the bounded future materialization.
+    phase_a_deployment_id = phase_a_payload["fixture_ids"]["deployment_id"]
+    assert phase_a_deployment_id
+    assert phase_a_payload["counts_after_fixture"] == {
+        "flow": 1,
+        "flow_run": 0,
+        "task_run": 0,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+    assert phase_a_payload["worker_concurrency"] == 1
+    assert phase_a_payload["run_at_most_form"] in {
+        "async-context-manager",
+        "coroutine",
+    }
+    assert phase_a_payload["run_at_most_exited"] is True
+    assert phase_a_payload["worker_closed"] is True
+    assert phase_a_payload["docket_closed"] is True
+    assert phase_a_payload["queued_key"]
+    assert phase_a_payload["counts_after_scheduler"] == scheduled_counts
+    assert phase_a_payload["counts_after_successor_window"] == (
+        scheduled_counts
+    )
+    assert phase_a_payload["scheduled_time_bounds_ok"] is True
+    scheduled_run = phase_a_payload["scheduled_run"]
+    assert scheduled_run["state_type"] == "SCHEDULED", scheduled_run
+    scheduled_run_id = scheduled_run["flow_run_id"]
+    assert phase_a_payload["engine_disposed"] is True
+    # Phase A exited BEFORE the API/Runner boundary: no server, no
+    # runner, no terminal observation, and no descendant census exist
+    # on its payload at all — the fixed boolean is the whole record.
+    assert phase_a_payload["server_never_started"] is True
+    phase_a_absent_keys = {
+        "server_address",
+        "server_probe_port",
+        "server_process_pid",
+        "server_running_before_stop",
+        "server_running_through_runner",
+        "runner_scoped_api_url",
+        "runner_completed",
+        "counts_after_runner",
+        "terminal_states",
+        "expected_terminal_state_type",
+        "descendant_census",
+        "api_url_after_scope",
+    }
+    phase_a_boundary_keys_absent = not (
+        phase_a_absent_keys & set(phase_a_payload)
+    )
+    assert phase_a_boundary_keys_absent, sorted(
+        phase_a_absent_keys & set(phase_a_payload)
+    )
+
+    # The phase-A fresh reader: exactly the safe fields, both reads
+    # identical, the store unchanged across them, no network event, no
+    # credential-bearing name, only the exact temporary store opened,
+    # no repository file opened, and the persisted scheduler row —
+    # the not-yet-claimed SCHEDULED run with the fixed "Scheduled"
+    # state name and ZERO task rows.
+    phase_a_records = phase_a_reader_payload["records"]
+    assert phase_a_reader_payload["counts_before"] == scheduled_counts
+    assert phase_a_reader_payload["counts_after"] == scheduled_counts
+    assert phase_a_reader_payload["second_read_identical"] is True
+    assert phase_a_reader_payload["socket_events"] == []
+    assert phase_a_reader_payload["credential_names_scrubbed"] == []
+    assert phase_a_records["flow_names"] == [_V3_05F_FLOW_NAME]
+    assert phase_a_records["task_runs"] == []
+    (phase_a_flow_run,) = phase_a_records["flow_runs"]
+    assert set(phase_a_flow_run) == {
+        "flow_run_id",
+        "name",
+        "state_type",
+        "state_name",
+        "expected_start_time_utc",
+        "run_count",
+    }
+    assert phase_a_flow_run["flow_run_id"] == scheduled_run_id
+    assert phase_a_flow_run["state_type"] == "SCHEDULED", phase_a_flow_run
+    assert phase_a_flow_run["state_name"] == (
+        _V3_05G_SCHEDULED_STATE_NAME
+    ), phase_a_flow_run
+    assert phase_a_flow_run["expected_start_time_utc"] == (
+        scheduled_run["scheduled_time_utc"]
+    )
+    assert Path(phase_a_reader_payload["cwd"]).resolve() == (
+        reader_cwd.resolve()
+    )
+    assert phase_a_reader_payload["repo_opens"] == []
+    assert phase_a_reader_payload["state_opens"], phase_a_reader_payload
+    phase_a_unexpected_opens = [
+        path
+        for path in phase_a_reader_payload["state_opens"]
+        if not path.startswith(os.path.normcase(str(db_path)))
+    ]
+    assert phase_a_unexpected_opens == [], phase_a_unexpected_opens
+
+    # The phase-A guard snapshot, read only now — after phase A AND
+    # its unguarded reader have fully exited through their spawn
+    # gates' natural-exit owned-process proofs: at this point the
+    # shared evidence file may hold records from the phase-A executor
+    # alone, and must show exactly that ONE guarded process with zero
+    # listeners, zero refusals, zero violations, and zero guard
+    # errors — phase A exited before any API/Runner/engine boundary,
+    # and any bind it made stayed loopback from its own pid.
+    phase_a_guard_records, phase_a_guard_text = (
+        _read_v3_05f_guard_records(guard_root)
+    )
+    phase_a_guard_secret_leak = FIXTURE_SECRET in phase_a_guard_text
+    assert not phase_a_guard_secret_leak, (
+        "the V3-05F guard evidence text contained a forbidden secret "
+        "marker; the evidence surface is suppressed"
+    )
+    phase_a_guard_starts = {
+        record["pid"]: record.get("argv")
+        for record in phase_a_guard_records
+        if record.get("event") == "start"
+    }
+    assert set(phase_a_guard_starts) == {phase_a_pid}, sorted(
+        phase_a_guard_starts
+    )
+    for record in phase_a_guard_records:
+        event = record.get("event")
+        assert event not in (
+            "listen",
+            "network_violation",
+            "guard_error",
+            "expected_listener_refusal",
+        ), record
+        if event == "bind":
+            assert record["pid"] == phase_a_pid, record
+            assert _v3_05f_is_loopback_host(record["host"]), record
+
+    # ------------------------- phase B ---------------------------------
+    # Only now — with phase A's whole owned tree proven gone — does
+    # the second FRESH executor process open the SAME store.
+    phase_b, phase_b_payload, phase_b_pid = _spawn_v3_05f_child(
+        source=_V3_05F_EXECUTOR_CHILD_SOURCE,
+        role="executor",
+        arguments=[
+            str(state_root),
+            str(isolated_cwd),
+            str(PROJECT_ROOT),
+            str(db_path),
+            FIXTURE_SECRET,
+            "success",
+            _V3_05G_RESTART_PHASE_B,
+        ],
+        spawn_cwd=phase_b_start,
+        temp_root=state_root,
+        deadline_seconds=_V3_05F_EXECUTOR_DEADLINE_SECONDS,
+        cleanup_proof=cleanup_proof,
+        guard_root=guard_root,
+    )
+    counts_after_phase_b = _read_only_schedule_store_counts(state_root)
+    final_reader, final_reader_payload, _final_reader_pid = (
+        _spawn_v3_05f_child(
+            source=_V3_05F_READER_CHILD_SOURCE,
+            role="reader",
+            arguments=[
+                str(db_path),
+                str(state_root),
+                str(reader_cwd),
+                str(PROJECT_ROOT),
+                FIXTURE_SECRET,
+            ],
+            spawn_cwd=reader_cwd,
+            temp_root=state_root,
+            deadline_seconds=_V3_05F_READER_DEADLINE_SECONDS,
+            cleanup_proof=cleanup_proof,
+        )
+    )
+    counts_after_final_reader = _read_only_schedule_store_counts(
+        state_root
+    )
+
+    phase_b_returncode = phase_b.returncode
+    final_reader_returncode = final_reader.returncode
+    assert phase_b_returncode != _V3_05F_GUARD_EVIDENCE_EXIT_CODE, (
+        _v3_05f_child_status(
+            "executor", phase_b_returncode, phase_b_payload
+        )
+        + "; the inherited descendant guard failed closed because a "
+        "guard event could not be recorded"
+    )
+    assert phase_b_returncode == 0, _v3_05f_child_status(
+        "executor", phase_b_returncode, phase_b_payload
+    )
+    assert final_reader_returncode == 0, _v3_05f_child_status(
+        "reader", final_reader_returncode, final_reader_payload
+    )
+    assert phase_b_payload is not None, _v3_05f_child_status(
+        "executor", phase_b_returncode, phase_b_payload
+    )
+    assert final_reader_payload is not None, _v3_05f_child_status(
+        "reader", final_reader_returncode, final_reader_payload
+    )
+    assert "error" not in phase_b_payload, phase_b_payload.get("error")
+    assert "error" not in final_reader_payload, (
+        final_reader_payload.get("error")
+    )
+    # A successful phase B traversed every remaining boundary of the
+    # frozen one-shot path and ended on its final stage.
+    phase_b_final_stage_ok = (
+        phase_b_payload.get("stage") == _V3_05F_FINAL_PAYLOAD_STAGE
+    )
+    assert phase_b_final_stage_ok, _v3_05f_child_status(
+        "executor", phase_b_returncode, phase_b_payload
+    )
+
+    # The restart finality: the SAME single run, now consumed once —
+    # one flow-run row, exactly one task-run row, no duplicate or
+    # successor run, and no final-reader mutation of any table.
+    assert counts_after_phase_b == final_counts, counts_after_phase_b
+    assert counts_after_final_reader == counts_after_phase_b
+
+    assert phase_b_payload["phase"] == _V3_05G_RESTART_PHASE_B
+    assert phase_b_payload["mode"] == "success"
+    assert phase_b_payload["api_url"] == "None"
+    assert phase_b_payload["database_url"] == (
+        "sqlite+aiosqlite:///" + str(db_path)
+    )
+    assert phase_b_payload["credential_names_scrubbed"] == []
+    for host in phase_b_payload["socket_destinations"]:
+        assert (
+            host in _LOOPBACK_CHILD_HOSTS or str(host).startswith("127.")
+        ), host
+    assert phase_b_payload["cwd_isolated"] is True
+    assert phase_b_payload["repo_opens"] == []
+    # The reuse proofs: phase B registered the SAME existing
+    # deployment row (no second deployment, no reapply, no new ids),
+    # opened the store still holding exactly the phase-A shape, and
+    # created no fixture/scheduler surface at all — every creation and
+    # scheduler payload key of the one-shot path is simply absent.
+    assert phase_b_payload["reused_fixture"]["deployment_id"] == (
+        phase_a_deployment_id
+    )
+    assert phase_b_payload["reused_fixture"]["deployment_name"] == (
+        _V3_05F_DEPLOYMENT_NAME
+    )
+    assert phase_b_payload["counts_before_consume"] == scheduled_counts
+    phase_b_absent_keys = {
+        "fixture_ids",
+        "counts_after_fixture",
+        "snapshot_utc",
+        "queued_key",
+        "worker_concurrency",
+        "run_at_most_form",
+        "run_at_most_exited",
+        "worker_closed",
+        "counts_after_successor_window",
+        "docket_closed",
+        "counts_after_scheduler",
+        "scheduled_time_bounds_ok",
+        "server_never_started",
+    }
+    phase_b_creation_keys_absent = not (
+        phase_b_absent_keys & set(phase_b_payload)
+    )
+    assert phase_b_creation_keys_absent, sorted(
+        phase_b_absent_keys & set(phase_b_payload)
+    )
+    # The SAME persisted run, observed SCHEDULED by the fresh phase-B
+    # process before the runner cycle claimed it.
+    assert phase_b_payload["scheduled_run"]["flow_run_id"] == (
+        scheduled_run_id
+    )
+    assert phase_b_payload["scheduled_run"]["state_type"] == "SCHEDULED"
+    assert phase_b_payload["scheduled_run"]["scheduled_time_utc"] == (
+        scheduled_run["scheduled_time_utc"]
+    )
+    # The frozen single-server/single-cycle consumer path, unchanged
+    # from the one-shot rows: the one test-owned API started from the
+    # OS-assigned-port loopback probe, the scoped API URL, one bounded
+    # Runner cycle, the exact terminal states, and the retained
+    # server handle reaped by the frozen teardown.
+    address = urlsplit(phase_b_payload["server_address"])
+    assert address.hostname == "127.0.0.1", address
+    assert address.port is not None and address.port > 0
+    server_port = address.port
+    assert phase_b_payload["server_probe_port"] == server_port, (
+        phase_b_payload["server_probe_port"],
+        server_port,
+    )
+    scoped_url = phase_b_payload["runner_scoped_api_url"]
+    assert scoped_url == phase_b_payload["server_address"], (
+        phase_b_payload["server_address"]
+    )
+    scoped_address = urlsplit(scoped_url)
+    assert scoped_address.hostname == "127.0.0.1", scoped_url
+    assert scoped_address.port == server_port, (scoped_url, server_port)
+    assert phase_b_payload["server_running_before_stop"] is True
+    assert isinstance(phase_b_payload["server_process_pid"], int)
+    assert phase_b_payload["server_process_pid"] > 0
+    server_pid = phase_b_payload["server_process_pid"]
+    assert phase_b_payload["post_stop_server_running"] is False
+    assert phase_b_payload["server_reaped"] is True
+    assert phase_b_payload["engine_disposed"] is True
+    assert phase_b_payload["runner_completed"] is True
+    assert phase_b_payload["counts_after_runner"] == final_counts
+    assert phase_b_payload["api_url_after_scope"] == "None", (
+        phase_b_payload["api_url_after_scope"]
+    )
+    assert phase_b_payload["server_running_through_runner"] is True
+    assert phase_b_payload["expected_terminal_state_type"] == (
+        _V3_05F_TERMINAL_STATE_TYPE
+    )
+    assert phase_b_payload["terminal_states"] == {
+        "flow_run": _V3_05F_TERMINAL_STATE_TYPE,
+        "task_run": _V3_05F_TERMINAL_STATE_TYPE,
+    }
+
+    # Exact descendant ownership across BOTH phases, on the ONE
+    # shared evidence file: phase B's census shows the uvicorn API
+    # member; the combined guard starts are exactly the two executor
+    # pids, the one API server, the censused members, and EXACTLY ONE
+    # flow-run engine process (phase A contributed none).
+    census = phase_b_payload["descendant_census"]
+    assert census, census
+    server_member = census.get(str(server_pid))
+    assert server_member is not None, census
+    assert "uvicorn" in server_member["cmdline"], server_member
+    guard_records, guard_text = _read_v3_05f_guard_records(guard_root)
+    # Secret-safe assertion shape: the evidence text is never an
+    # assertion operand or message — the boolean is computed first and
+    # only the boolean is asserted, with a fixed non-sensitive message.
+    guard_text_secret_leak = FIXTURE_SECRET in guard_text
+    assert not guard_text_secret_leak, (
+        "the V3-05F guard evidence text contained a forbidden secret "
+        "marker; the evidence surface is suppressed"
+    )
+    guard_starts = {
+        record["pid"]: record.get("argv")
+        for record in guard_records
+        if record.get("event") == "start"
+    }
+    guard_start_times = {
+        record["pid"]: record.get("start_time_ticks")
+        for record in guard_records
+        if record.get("event") == "start"
+    }
+    assert set(guard_start_times) == set(guard_starts)
+    assert all(
+        isinstance(ticks, int) and not isinstance(ticks, bool)
+        for ticks in guard_start_times.values()
+    )
+    engine_guard_pids = [
+        pid
+        for pid, argv in guard_starts.items()
+        if argv and "prefect.engine" in argv
+    ]
+    assert len(engine_guard_pids) == 1, sorted(guard_starts.items())
+    assert phase_a_pid in guard_starts, sorted(guard_starts.items())
+    assert phase_b_pid in guard_starts, sorted(guard_starts.items())
+    server_argv = guard_starts.get(server_pid)
+    assert server_argv is not None and "uvicorn" in server_argv, (
+        sorted(guard_starts.items())
+    )
+    guard_violations = [
+        record
+        for record in guard_records
+        if record.get("event") == "network_violation"
+    ]
+    guard_errors = [
+        record
+        for record in guard_records
+        if record.get("event") == "guard_error"
+    ]
+    guard_expected_refusals = [
+        record
+        for record in guard_records
+        if record.get("event") == "expected_listener_refusal"
+    ]
+    guard_binds = [
+        record
+        for record in guard_records
+        if record.get("event") == "bind"
+    ]
+    guard_listens = [
+        record
+        for record in guard_records
+        if record.get("event") == "listen"
+    ]
+    assert guard_violations == [], guard_violations
+    assert guard_errors == [], guard_errors
+    # Exactly ONE expected refusal across both phases, from the
+    # phase-B executor alone: only phase B enters a Runner context,
+    # so only its pinned control-channel listener attempt exists.
+    assert len(guard_expected_refusals) == 1, guard_expected_refusals
+    (expected_listener_refusal,) = guard_expected_refusals
+    assert set(expected_listener_refusal) == {
+        "event",
+        "pid",
+        "ppid",
+        "host",
+    }, expected_listener_refusal
+    assert expected_listener_refusal["pid"] == phase_b_pid, (
+        expected_listener_refusal
+    )
+    assert _v3_05f_is_loopback_host(
+        expected_listener_refusal["host"]
+    ), expected_listener_refusal
+    # Exactly ONE listener across both phases: phase B's single
+    # test-owned API server at the exact reported pid/port, granted by
+    # the one tree-wide grant phase A never consumed.
+    assert len(guard_listens) == 1, guard_listens
+    (api_listener,) = guard_listens
+    assert api_listener["pid"] == server_pid, api_listener
+    assert api_listener["host"] == "127.0.0.1", api_listener
+    assert api_listener["port"] == server_port, (
+        api_listener,
+        server_port,
+    )
+    for record in guard_binds:
+        assert record["pid"] in guard_starts, record
+        assert _v3_05f_is_loopback_host(record["host"]), record
+        assert record["pid"] in {
+            phase_a_pid,
+            phase_b_pid,
+            server_pid,
+        }, record
+    assert any(
+        record["pid"] == server_pid and record["port"] == server_port
+        for record in guard_binds
+    ), guard_binds
+    expected_guard_processes = (
+        {phase_a_pid, phase_b_pid, server_pid}
+        | {int(pid) for pid in census}
+        | set(engine_guard_pids)
+    )
+    assert set(guard_starts) == expected_guard_processes, (
+        sorted(guard_starts.items()),
+        sorted(expected_guard_processes),
+    )
+
+    # The final fresh reader: the SAME flow_run_id, terminal
+    # COMPLETED with its ONE task row, run_count 1 on both rows — the
+    # restart continuity itself — plus the frozen reader-boundary
+    # assertions (identical repeated read, no network, no credential,
+    # only the exact store opened, no repository file).
+    final_records = final_reader_payload["records"]
+    assert final_reader_payload["counts_before"] == final_counts
+    assert final_reader_payload["counts_after"] == final_counts
+    assert final_reader_payload["second_read_identical"] is True
+    assert final_reader_payload["socket_events"] == []
+    assert final_reader_payload["credential_names_scrubbed"] == []
+    assert final_records["flow_names"] == [_V3_05F_FLOW_NAME]
+    (final_flow_run,) = final_records["flow_runs"]
+    (final_task_run,) = final_records["task_runs"]
+    assert set(final_flow_run) == {
+        "flow_run_id",
+        "name",
+        "state_type",
+        "state_name",
+        "expected_start_time_utc",
+        "run_count",
+    }
+    assert set(final_task_run) == {
+        "task_run_id",
+        "name",
+        "state_type",
+        "flow_run_id",
+        "state_name",
+        "run_count",
+    }
+    assert final_flow_run["flow_run_id"] == scheduled_run_id
+    assert final_flow_run["state_type"] == (
+        _V3_05F_TERMINAL_STATE_TYPE
+    ), final_flow_run
+    assert final_flow_run["state_name"] == (
+        _V3_05G_COMPLETED_STATE_NAME
+    ), final_flow_run
+    assert final_flow_run["run_count"] == (
+        _V3_05G_RESTART_FLOW_RUN_COUNT
+    ), final_flow_run
+    assert final_flow_run["expected_start_time_utc"] == (
+        scheduled_run["scheduled_time_utc"]
+    )
+    assert final_task_run["task_run_id"]
+    assert final_task_run["name"] == _V3_05F_TASK_NAME
+    assert final_task_run["state_type"] == (
+        _V3_05F_TERMINAL_STATE_TYPE
+    ), final_task_run
+    assert final_task_run["state_name"] == (
+        _V3_05G_COMPLETED_STATE_NAME
+    ), final_task_run
+    assert final_task_run["run_count"] == (
+        _V3_05G_RESTART_TASK_RUN_COUNT
+    ), final_task_run
+    assert final_task_run["flow_run_id"] == scheduled_run_id
+    assert Path(final_reader_payload["cwd"]).resolve() == (
+        reader_cwd.resolve()
+    )
+    assert final_reader_payload["repo_opens"] == []
+    assert final_reader_payload["state_opens"], final_reader_payload
+    final_unexpected_opens = [
+        path
+        for path in final_reader_payload["state_opens"]
+        if not path.startswith(os.path.normcase(str(db_path)))
+    ]
+    assert final_unexpected_opens == [], final_unexpected_opens
+
+    # Cross-layer invariance across BOTH process phases: the fixture
+    # DomainJob and checkpoint prefix are value-equal, the whole
+    # fixture occurrence and its continuation projection are
+    # digest-equal, and no surface carries a secret or a semantic
+    # claim.
+    after = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
+    assert after == before
+    assert semantic_before == (
+        _digest(occurrence),
+        _digest(project_daily_review_sidecar_continuation(occurrence)),
+    )
+    scenario_surfaces = (
+        phase_a.stdout
+        + phase_a.stderr
+        + phase_a_reader.stdout
+        + phase_a_reader.stderr
+        + phase_b.stdout
+        + phase_b.stderr
+        + final_reader.stdout
+        + final_reader.stderr
+        + json.dumps(phase_a_payload)
+        + json.dumps(phase_a_reader_payload)
+        + json.dumps(phase_b_payload)
+        + json.dumps(final_reader_payload)
+    )
+    # Secret-safe assertion shape (the frozen 05F rule): both
+    # forbidden-marker checks compute a boolean first and assert only
+    # the boolean, with fixed non-sensitive messages.
+    green_claim_present = "GREEN" in scenario_surfaces
+    assert not green_claim_present, (
+        "a V3-05G restart scenario surface carried the forbidden "
+        "GREEN semantic token; the full surface is suppressed"
+    )
+    scenario_secret_leak = FIXTURE_SECRET in scenario_surfaces
+    assert not scenario_secret_leak, (
+        "a V3-05G restart scenario surface carried the forbidden "
+        "secret marker; the full surface is suppressed"
+    )
+
+
+@requires_prefect_poc
+def test_scheduled_execution_restart_before_claim_consumes_one_persisted_run(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-05G restart-before-claim row, complete: TWO fresh
+    # executor processes against the SAME one temporary Prefect
+    # root/SQLite/empty cwd. Phase A creates the frozen synthetic
+    # ``daily-review-sidecar`` flow/deployment/schedule, materializes
+    # exactly one future SCHEDULED run through the unchanged one-shot
+    # scheduler, and exits before any API server or Runner exists
+    # (zero listeners, zero engine children — proven by the phase-A
+    # guard snapshot). After phase A and its own fresh reader have
+    # fully exited through the spawn gates' natural-exit
+    # owned-process proofs, phase B reopens the same store, recreates
+    # no row, invokes no scheduler, registers the SAME existing
+    # deployment row with the pinned Runner registry through the
+    # established direct sink, and runs the one test-owned loopback
+    # API plus exactly one ``Runner.start(run_once=True)`` cycle that
+    # consumes the already-materialized run once. The final fresh
+    # reader shows the SAME flow_run_id transitioned from SCHEDULED
+    # (phase A) to terminal COMPLETED with exactly one task row,
+    # run_count 1, final counts one flow/flow-run/deployment/schedule/
+    # task-run, and no duplicate or successor run. No direct flow
+    # call, no manually-set RUNNING state, and no post-claim crash or
+    # replay claim exists anywhere in the scenario — this is
+    # restart-before-claim operational evidence only, never claimed/
+    # RUNNING crash recovery. Every 05F ownership, guard, isolation,
+    # and cleanup guarantee runs unchanged (both executors run under
+    # the SAME inherited guard with the same frozen teardown, single
+    # tree-wide listen grant, one engine child in phase B alone, and
+    # the cleanup-proof-preserved root on any proof failure); the
+    # safe reader gained exactly the one additive fixed ``Scheduled``
+    # state name for the phase-A observation, and no message,
+    # payload, log, parameter, or result surface was added anywhere.
+    # Nothing here creates, validates, promotes, or infers a
+    # DailyReviewSidecarSemanticOutcome or GREEN claim.
+    if sys.platform != "linux":
+        # 05G isolation boundary (ADR): Linux-only, skipped as a
+        # genuine skip before any Prefect import, environment
+        # mutation, file/process creation, or socket activity — never
+        # an inert return that would pass silently on other platforms.
+        pytest.skip(
+            "V3-05G bounded Prefect scheduled restart execution is "
+            "Linux-only (requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    state_root = tmp_path / "scheduled-execution-restart-state-root"
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch on resolved paths
+    # only (the 05B rule): inside the OS temp directory, outside the
+    # checkout — disjoint from the repo data/ tree and the domain DB
+    # without enumerating, statting, or opening anything inside them.
+    # ONE root serves BOTH process phases.
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    db_path = state_root / _V3_05F_DB_FILE_NAME
+    reader_cwd = state_root / "reader-cwd"
+    reader_cwd.mkdir()
+    phase_a_start = tmp_path / "restart-phase-a-executor-start"
+    phase_a_start.mkdir()
+    phase_b_start = tmp_path / "restart-phase-b-executor-start"
+    phase_b_start.mkdir()
+    # The deployment entrypoint phase A routes is the frozen 05F
+    # success fixture (the phase-B flow-run process loads this exact
+    # file); the 05G fixture module is not used by the restart row.
+    fixture_path = PROJECT_ROOT / _V3_05F_FIXTURE_RELATIVE_PATH
+    assert fixture_path.is_file(), fixture_path
+    # Literal honesty for the shared child programs (plain strings, so
+    # the parent proves its one additive restart routing
+    # constant-by-constant, boolean-only operands with a fixed
+    # message): the two phase labels, the new fixed phase-A completion
+    # stage, and the one additive reader-allowlisted state name must
+    # all appear in the shared sources.
+    restart_literals_present = (
+        _V3_05G_RESTART_PHASE_A in _V3_05F_EXECUTOR_CHILD_SOURCE
+        and _V3_05G_RESTART_PHASE_B in _V3_05F_EXECUTOR_CHILD_SOURCE
+        and _V3_05G_MATERIALIZE_FINAL_STAGE
+        in _V3_05F_EXECUTOR_CHILD_SOURCE
+        and _V3_05G_SCHEDULED_STATE_NAME in _V3_05F_READER_CHILD_SOURCE
+    )
+    assert restart_literals_present, (
+        "the shared V3-05F executor/reader child programs lost the "
+        "V3-05G restart phase literals"
+    )
+
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        _run_v3_05g_restart_before_claim_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            phase_a_start=phase_a_start,
+            phase_b_start=phase_b_start,
+            db_path=db_path,
+            cleanup_proof=cleanup_proof,
         )
     finally:
         if cleanup_proof.root_released:
