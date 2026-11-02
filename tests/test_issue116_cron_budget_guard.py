@@ -57,8 +57,8 @@ class TestCronTimeoutGuard:
 
         daily_scan_text = "\n".join(daily_scan_lines)
         assert (
-            "timeoutSeconds: 1800" in daily_scan_text
-        ), f"Expected timeoutSeconds: 1800, got:\n{daily_scan_text}"
+            "timeoutSeconds: 3600" in daily_scan_text
+        ), f"Expected timeoutSeconds: 3600, got:\n{daily_scan_text}"
         assert "timeoutSeconds: 900" not in daily_scan_text
 
 
@@ -94,7 +94,7 @@ class TestWholeRunBudgetGuardUnit:
             whole_run_budget_remaining,
         )
 
-        assert DEFAULT_WHOLE_RUN_BUDGET_SECONDS == 1800
+        assert DEFAULT_WHOLE_RUN_BUDGET_SECONDS == 3600  # #506: deterministic drain serial window
         now = datetime(2026, 8, 29, 8, 0, tzinfo=UTC)
         remaining = whole_run_budget_remaining(
             run_started_at_epoch=now.timestamp(),
