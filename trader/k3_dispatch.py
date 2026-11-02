@@ -113,7 +113,11 @@ T24_DELEGATION_PHASE = "t24_research"
 #: whole-run execution budget cannot safely fit one more delegation,
 #: so the run ends via the normal checkpoint/finalize path instead of
 #: being killed mid-delegation by the cron timeout.
-DEFAULT_WHOLE_RUN_BUDGET_SECONDS = 1800
+# 2026-11-02 (#506): 1800 -> 3600. The deterministic bridge drain
+# (#504) spawns serially (each candidate ~60-120s incl. agents_wait);
+# a 23-candidate batch + the v1s shadow phase needs ~3600s, matching
+# the raised cron timeoutSeconds=3600 and the 4-lane topology.
+DEFAULT_WHOLE_RUN_BUDGET_SECONDS = 3600
 #: Issue #116 R1: floor for a budget-clamped per-attempt spawn
 #: timeout. Below this the attempt cannot run meaningfully and the
 #: caller must REFUSE to spawn (fail-closed; candidate stays pending
