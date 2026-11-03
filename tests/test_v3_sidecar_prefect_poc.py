@@ -11654,11 +11654,90 @@ _V3_06A_PAYLOAD_STAGE_LABELS = (
     "runner-start",
     "runner-poller-run-once",
     "runner-run-once-complete",
+    "post-run-count-check",
     "terminal-observation",
     "server-teardown",
 )
 
 _V3_06A_FINAL_PAYLOAD_STAGE = "server-teardown"
+
+#: The closed sets behind the 06A-only safe post-run diagnostic
+#: appendix: exactly five count keys (each value a true ``int`` within
+#: ``0..3``) and two state-sequence fields (exact ``list`` of at most
+#: three literals drawn from the frozen state tuple). The executor
+#: status below renders the diagnostic only after every field passes
+#: this contract; any invalid or missing field leaves the unchanged
+#: sanitized shared 05F base status.
+_V3_06A_DIAGNOSTIC_COUNT_KEYS = (
+    "flow",
+    "flow_run",
+    "task_run",
+    "deployment",
+    "deployment_schedule",
+)
+_V3_06A_DIAGNOSTIC_STATE_LABELS = (
+    "COMPLETED",
+    "CRASHED",
+    "FAILED",
+    "SCHEDULED",
+    "RUNNING",
+    "PENDING",
+    "UNKNOWN",
+)
+
+
+def _v3_06a_post_run_diagnostic_status(payload):
+    # Strict validation of the collapsed post-run diagnostic against the
+    # closed sets above; returns ``None`` on any invalid or missing
+    # field so the caller keeps the sanitized base status.
+    if not isinstance(payload, dict):
+        return None
+    diagnostic = payload.get("post_run_diagnostic")
+    if not isinstance(diagnostic, dict):
+        return None
+    if set(diagnostic) != {"counts", "flow_run_states", "task_run_states"}:
+        return None
+    counts = diagnostic["counts"]
+    if not isinstance(counts, dict):
+        return None
+    if set(counts) != set(_V3_06A_DIAGNOSTIC_COUNT_KEYS):
+        return None
+    for key in _V3_06A_DIAGNOSTIC_COUNT_KEYS:
+        count = counts[key]
+        if type(count) is not int or not 0 <= count <= 3:
+            return None
+    state_parts = []
+    for field in ("flow_run_states", "task_run_states"):
+        states = diagnostic[field]
+        if type(states) is not list or len(states) > 3:
+            return None
+        for state in states:
+            if type(state) is not str or state not in _V3_06A_DIAGNOSTIC_STATE_LABELS:
+                return None
+        state_parts.append(f"{field}=[{','.join(states)}]")
+    count_parts = " ".join(
+        f"{key}={counts[key]}" for key in _V3_06A_DIAGNOSTIC_COUNT_KEYS
+    )
+    return f"post_run_diagnostic counts {count_parts} " + " ".join(state_parts)
+
+
+def _v3_06a_child_status(role, returncode, payload):
+    # The 06A executor-return-code status: the shared 05F sanitized base
+    # rendered against the mirrored 06A stage allowlist, plus the
+    # collapsed post-run diagnostic appended only after the strict
+    # validation above — fixed labels, bounded decimal integers, and
+    # closed-set state literals only, never child-controlled text.
+    status = _v3_05f_child_status(
+        role,
+        returncode,
+        payload,
+        allowed_stages=_V3_06A_PAYLOAD_STAGE_LABELS,
+    )
+    diagnostic_status = _v3_06a_post_run_diagnostic_status(payload)
+    if diagnostic_status is None:
+        return status
+    return f"{status} {diagnostic_status}"
+
 
 #: The frozen synthetic V3 fixture values (plain literals, shared by the
 #: parent-side expectations and inlined verbatim in both child
@@ -12335,6 +12414,59 @@ def test_v3_06a_shared_child_status_stage_allowlist_is_selectable() -> None:
     )
 
 
+def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
+    # Pure, runs everywhere: the 06A executor status appends the
+    # collapsed post-run diagnostic only after strict closed-set
+    # validation — a valid diagnostic renders fixed labels, bounded
+    # decimal counts, and state literals in fixed key order, while an
+    # extra key, a bool/negative/over-bound count, an unsafe state
+    # literal, or an over-length state list each collapse back to the
+    # unchanged sanitized base status, never echoing the rejected
+    # child-controlled values.
+    base_status = _v3_06a_child_status(
+        "executor", 1, {"stage": "v3-store-setup"}
+    )
+    counts = {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 2,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+    diagnostic = {
+        "counts": counts,
+        "flow_run_states": ["COMPLETED"],
+        "task_run_states": ["COMPLETED", "FAILED"],
+    }
+    valid_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {"stage": "v3-store-setup", "post_run_diagnostic": diagnostic},
+    )
+    assert valid_status == (
+        "V3-05F child status: role=executor; returncode=1; "
+        "payload=present; payload_stage=v3-store-setup "
+        "post_run_diagnostic counts flow=1 flow_run=1 task_run=2 "
+        "deployment=1 deployment_schedule=1 "
+        "flow_run_states=[COMPLETED] task_run_states=[COMPLETED,FAILED]"
+    )
+    invalid_diagnostics = [
+        {**diagnostic, "extra": ["COMPLETED"]},
+        {**diagnostic, "counts": {**counts, "flow": True}},
+        {**diagnostic, "counts": {**counts, "flow_run": -1}},
+        {**diagnostic, "counts": {**counts, "task_run": 4}},
+        {**diagnostic, "flow_run_states": ["COMPLETED", "not-a-state"]},
+        {**diagnostic, "task_run_states": ["PENDING"] * 4},
+    ]
+    for invalid_diagnostic in invalid_diagnostics:
+        invalid_status = _v3_06a_child_status(
+            "executor",
+            1,
+            {"stage": "v3-store-setup", "post_run_diagnostic": invalid_diagnostic},
+        )
+        assert invalid_status == base_status
+
+
 #: The one V3-06A executor child program (plain string, no
 #: interpolation — the 05B/05F pattern), shared by the four scenario
 #: rows through its mode argument. It owns the scrubbed/pinned
@@ -12432,6 +12564,7 @@ _STAGE_ALLOWLIST = (
     "runner-start",
     "runner-poller-run-once",
     "runner-run-once-complete",
+    "post-run-count-check",
     "terminal-observation",
     "server-teardown",
 )
@@ -13372,7 +13505,56 @@ async def _main():
                 str(pid): member
                 for pid, member in sorted(owned_group_census.items())
             }
+            _enter_stage("post-run-count-check")
             payload["counts_after_runner"] = _counts()
+            if payload["counts_after_runner"] != {
+                "flow": 1,
+                "flow_run": cycles,
+                "task_run": cycles,
+                "deployment": 1,
+                "deployment_schedule": 1,
+            }:
+                try:
+                    _observed = payload["counts_after_runner"]
+                    _allowed_states = {
+                        "COMPLETED",
+                        "CRASHED",
+                        "FAILED",
+                        "SCHEDULED",
+                        "RUNNING",
+                        "PENDING",
+                    }
+                    _flow_run_states = [
+                        _state if _state in _allowed_states else "UNKNOWN"
+                        for _state in _all_states("flow_run")
+                    ]
+                    _task_run_states = [
+                        _state if _state in _allowed_states else "UNKNOWN"
+                        for _state in _all_states("task_run")
+                    ]
+                    if (
+                        all(
+                            type(_count) is int and 0 <= _count <= 3
+                            for _count in _observed.values()
+                        )
+                        and len(_flow_run_states) <= 3
+                        and len(_task_run_states) <= 3
+                    ):
+                        payload["post_run_diagnostic"] = {
+                            "counts": {
+                                "flow": _observed["flow"],
+                                "flow_run": _observed["flow_run"],
+                                "task_run": _observed["task_run"],
+                                "deployment": _observed["deployment"],
+                                "deployment_schedule": _observed[
+                                    "deployment_schedule"
+                                ],
+                            },
+                            "flow_run_states": _flow_run_states,
+                            "task_run_states": _task_run_states,
+                        }
+                except Exception:
+                    pass
             assert payload["counts_after_runner"] == {
                 "flow": 1,
                 "flow_run": cycles,
@@ -13951,11 +14133,10 @@ def _run_v3_06a_typed_port_scenario(
         + "; the inherited descendant guard failed closed because a "
         "guard event could not be recorded"
     )
-    assert executor_returncode == 0, _v3_05f_child_status(
+    assert executor_returncode == 0, _v3_06a_child_status(
         "executor",
         executor_returncode,
         executor_payload,
-        allowed_stages=_V3_06A_PAYLOAD_STAGE_LABELS,
     )
     assert prefect_reader_returncode == 0, _v3_05f_child_status(
         "reader", prefect_reader_returncode, prefect_reader_payload
