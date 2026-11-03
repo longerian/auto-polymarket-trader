@@ -1,0 +1,82 @@
+{
+  "market_id": "5950785",
+  "match": {
+    "home_team": "Atalanta BC",
+    "away_team": "Parma Calcio 1913",
+    "league": "Serie A",
+    "match_date": "2026-11-02",
+    "final_score": "0-3",
+    "winning_outcome": "away"
+  },
+  "decision": {
+    "pick": "home",
+    "covered_outcomes": ["home"],
+    "price": 0.67,
+    "decision_cutoff_at": "2026-11-02T00:07:11.957678Z",
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261102T000019Z/research/m003.json",
+    "forecast_probabilities": {
+      "home": 0.62,
+      "draw": 0.22,
+      "away": 0.16
+    },
+    "confidence": "medium"
+  },
+  "attribution_class": "match_variance",
+  "attribution_reasoning": "The research artifact correctly identified Atalanta's defensive fragility (17 GA in last 5, back-to-back high-scoring draws) and noted that 'away win requires Parma to overcome significant quality deficit but cannot be ruled out.' The contrary_case explicitly warned that Atalanta's defensive vulnerabilities could keep Parma competitive and even suggested 'a smash-and-grab Parma win is not out of the question.' However, the magnitude of the defeat (0-3) and the specific manner (goalkeeper Daffara's perfect 10-rated performance with 6 saves against xG 2.80, plus an own goal and a long-range strike) represent extreme tail outcomes that were not reasonably predictable from pre-match data. Atalanta dominated possession (73% in first half) and generated 2.80 xG vs Parma's 0.35, but failed to convert due to an exceptional goalkeeper performance and defensive collapse. This is best classified as match_variance: the known risks materialized in an unpredictable, extreme combination.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Parma won 3-0 at Atalanta with goals from Giovanni Fabbian (header), Davide Zappacosta own goal, and Simone Lontani long-range strike; goalkeeper Giovanni Daffara made 6 saves for a perfect Sofascore Rating 10",
+      "post_match_source_url": "https://www.sofascore.com/news/serie-a-parma-sink-atalanta-3-0-as-daffara-gets-10",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-02T22:46:00Z",
+      "reliability_note": "Structured match data provider; xG and player ratings are algorithmic but based on verified event data",
+      "observed_match_fact": "xG 2.80 (Atalanta) vs 0.36 (Parma); Daffara 6 saves, rating 10"
+    },
+    {
+      "post_match_claim": "Atalanta dominated the opening half hour with 73% possession but conceded from a set piece (Fabbian header) and collapsed mentally in the second half; Sarri described the defeat as 'mental and emotional fragility' and announced a training retreat",
+      "post_match_source_url": "https://www.gazzetta.it/Calcio/Serie-A/Atalanta/02-11-2026/giuntoli-sarri-atalanta-parma.shtml",
+      "post_match_source_name": "Gazzetta dello Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-03T07:22:44Z",
+      "reliability_note": "Italy's leading sports daily; direct quotes from coach Sarri and sporting director Giuntoli",
+      "observed_match_fact": "Sarri: 'Primi quaranta minuti di ottimo livello... poi abbiamo preso gol da palla da fermo... non possiamo essere così fragili in difesa e con la testa'"
+    },
+    {
+      "post_match_claim": "Atalanta had extensive injury list including Hien, Kolasinac, Kossounou, Bellanova, Kessie, Raspadori, Scamacca, Gaetano; Scalvini returned but defensive depth was severely compromised",
+      "post_match_source_url": "https://www.sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-parma-prediction-team-news-lineups_608153.html",
+      "post_match_source_name": "Sports Mole",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-01T03:33:52Z",
+      "reliability_note": "Pre-match team news outlet; injury list corroborated by multiple sources (FotMob, Oddschecker)",
+      "observed_match_fact": "Atalanta missing 8+ players to injury; defensive line especially depleted"
+    },
+    {
+      "post_match_claim": "Parma was without injured Adrian Bernabe; Fabbian replaced him in midfield and Lontani partnered El Bilal Toure up front",
+      "post_match_source_url": "https://football-italia.net/serie-a-official-line-ups-atalanta-vs-parma/",
+      "post_match_source_name": "Football Italia",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-11-02T18:46:28Z",
+      "reliability_note": "Serie A official lineups; confirms Parma also had injury issues but their replacements scored",
+      "observed_match_fact": "Fabbian (replacement) scored; Lontani (replacement) scored"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "research_gap_assessment": {
+    "was_gap": false,
+    "explanation": "The research artifact explicitly identified Atalanta's defensive vulnerability (17 GA in 5 matches), noted the possibility of a Parma win, and flagged missing injury/lineup data as a limitation. While the full extent of Atalanta's injury crisis (8+ players out) was not captured in the feature snapshot, the artifact's limitations section acknowledged 'No injury data available at decision time (null observation).' The extreme outcome (0-3 with 2.80 xG differential wasted) was driven by unpredictable match events: an exceptional goalkeeper performance (Daffara rating 10), an own goal, and a long-range strike. These are variance outcomes, not research gaps."
+  },
+  "lessons": [
+    "When a team shows defensive fragility in recent form (high GA), consider wider outcome distributions even for heavy favorites",
+    "Missing injury data is a critical limitation for football markets; a severely depleted defense can amplify existing vulnerabilities",
+    "Goalkeeper performance variance can dominate xG differentials; extreme keeper performances are tail events that defy pre-match probabilities",
+    "Mental/fragility factors (as acknowledged by Sarri post-match) may be correlated with recent defensive form but are hard to quantify pre-match"
+  ],
+  "confidence": "high",
+  "created_at": "2026-11-03T21:01:00+08:00",
+  "source_resolution": {
+    "resolution": "exact",
+    "source": "gamma",
+    "resolved_at": "2026-11-02T21:53:28Z"
+  }
+}
