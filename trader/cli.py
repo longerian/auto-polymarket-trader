@@ -563,15 +563,28 @@ def _v1s_shadow_phase(
         }
         return
 
+    # 2026-11-03 (#510): production model_ref moved to
+    # deepseek/deepseek-v4-pro (#490 four-arm matrix). The kimi-403
+    # degradation pin applies to KIMI-family refs (kimi/k3,
+    # kimi/kimi-for-coding — the kimi channel is the thing that 403s)
+    # and the direct GLM ref; a ds-v4-pro ref passes through verbatim
+    # (a QUOTA_GLM state says the KIMI channel is dead, nothing about
+    # deepseek). Forcing GLM onto a ds-v4-pro request produced
+    # spawn_model_route_mismatch rejections (2026-11-02 m013).
+    _glm_ref = model_ref in (
+        GLM_FALLBACK_MODEL_REF,
+        "kimi/k3",
+        "kimi/kimi-for-coding",
+    )
+
     def _glm_is_producer() -> bool:
-        """#434 P2: GLM is the day's producer when the gate already
-        degraded to GLM OR the V1S arm's model_ref requests GLM
-        directly (production pins GLM — the kimi channel is
-        quota-dead, so the daily 403 probe is pure waste)."""
+        """#434 P2: GLM is the day's producer when the arm's ref is
+        kimi-family (the 403-degradation chain pins GLM for the rest
+        of the day) or the direct GLM ref. Non-kimi/non-GLM refs
+        (e.g. ds-v4-pro) are never overridden (#510)."""
         return (
-            quota_state["state"] == QUOTA_GLM
-            or model_ref == GLM_FALLBACK_MODEL_REF
-        )
+            quota_state["state"] == QUOTA_GLM and _glm_ref
+        ) or model_ref == GLM_FALLBACK_MODEL_REF
 
     def _spawn(*, task_id, message_path, timeout_seconds, **kwargs):
         if dry_run:
