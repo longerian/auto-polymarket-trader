@@ -11684,6 +11684,21 @@ _V3_06A_DIAGNOSTIC_STATE_LABELS = (
     "PENDING",
     "UNKNOWN",
 )
+#: Closed-set safe flow-crash categories for the 06A post-run
+#: diagnostic: ``none`` (no CRASHED flow_run_state rows), ``process_exit``
+#: (every selected crash message matched the pinned Prefect 3.8.8
+#: non-zero-exit template), ``other_crash`` (crash rows, none matched),
+#: ``mixed`` (some matched), ``unavailable`` (query or parse failure).
+#: The child matches each message whole and immediately discards it, so
+#: only these labels and bounded validated base-10 exit codes ever
+#: reach the diagnostic surface.
+_V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
+    "none",
+    "process_exit",
+    "other_crash",
+    "mixed",
+    "unavailable",
+)
 
 
 def _v3_06a_post_run_diagnostic_status(payload):
@@ -11695,7 +11710,13 @@ def _v3_06a_post_run_diagnostic_status(payload):
     diagnostic = payload.get("post_run_diagnostic")
     if not isinstance(diagnostic, dict):
         return None
-    if set(diagnostic) != {"counts", "flow_run_states", "task_run_states"}:
+    if set(diagnostic) != {
+        "counts",
+        "flow_run_states",
+        "task_run_states",
+        "flow_crash_category",
+        "flow_crash_exit_codes",
+    }:
         return None
     counts = diagnostic["counts"]
     if not isinstance(counts, dict):
@@ -11715,10 +11736,31 @@ def _v3_06a_post_run_diagnostic_status(payload):
             if type(state) is not str or state not in _V3_06A_DIAGNOSTIC_STATE_LABELS:
                 return None
         state_parts.append(f"{field}=[{','.join(states)}]")
+    crash_category = diagnostic["flow_crash_category"]
+    if (
+        type(crash_category) is not str
+        or crash_category not in _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES
+    ):
+        return None
+    crash_exit_codes = diagnostic["flow_crash_exit_codes"]
+    if type(crash_exit_codes) is not list or len(crash_exit_codes) > 3:
+        return None
+    for code in crash_exit_codes:
+        if type(code) is not int or not -128 <= code <= 255:
+            return None
+    crash_parts = (
+        f"flow_crash_category={crash_category} "
+        f"flow_crash_exit_codes=[{','.join(str(code) for code in crash_exit_codes)}]"
+    )
     count_parts = " ".join(
         f"{key}={counts[key]}" for key in _V3_06A_DIAGNOSTIC_COUNT_KEYS
     )
-    return f"post_run_diagnostic counts {count_parts} " + " ".join(state_parts)
+    return (
+        f"post_run_diagnostic counts {count_parts} "
+        + " ".join(state_parts)
+        + " "
+        + crash_parts
+    )
 
 
 def _v3_06a_child_status(role, returncode, payload):
@@ -12418,11 +12460,14 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
     # Pure, runs everywhere: the 06A executor status appends the
     # collapsed post-run diagnostic only after strict closed-set
     # validation — a valid diagnostic renders fixed labels, bounded
-    # decimal counts, and state literals in fixed key order, while an
-    # extra key, a bool/negative/over-bound count, an unsafe state
-    # literal, or an over-length state list each collapse back to the
-    # unchanged sanitized base status, never echoing the rejected
-    # child-controlled values.
+    # decimal counts, state literals in fixed key order, and the safe
+    # crash classification (closed-set category plus at most three
+    # validated base-10 exit codes), while an extra key, a
+    # bool/negative/over-bound count, an unsafe state literal, an
+    # over-length state list, an invalid crash category, or a bool,
+    # out-of-range, or over-length crash exit code each collapse back
+    # to the unchanged sanitized base status, never echoing the
+    # rejected child-controlled values.
     base_status = _v3_06a_child_status(
         "executor", 1, {"stage": "v3-store-setup"}
     )
@@ -12437,6 +12482,8 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
         "counts": counts,
         "flow_run_states": ["COMPLETED"],
         "task_run_states": ["COMPLETED", "FAILED"],
+        "flow_crash_category": "process_exit",
+        "flow_crash_exit_codes": [-11],
     }
     valid_status = _v3_06a_child_status(
         "executor",
@@ -12448,7 +12495,8 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
         "payload=present; payload_stage=v3-store-setup "
         "post_run_diagnostic counts flow=1 flow_run=1 task_run=2 "
         "deployment=1 deployment_schedule=1 "
-        "flow_run_states=[COMPLETED] task_run_states=[COMPLETED,FAILED]"
+        "flow_run_states=[COMPLETED] task_run_states=[COMPLETED,FAILED] "
+        "flow_crash_category=process_exit flow_crash_exit_codes=[-11]"
     )
     invalid_diagnostics = [
         {**diagnostic, "extra": ["COMPLETED"]},
@@ -12457,6 +12505,11 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
         {**diagnostic, "counts": {**counts, "task_run": 4}},
         {**diagnostic, "flow_run_states": ["COMPLETED", "not-a-state"]},
         {**diagnostic, "task_run_states": ["PENDING"] * 4},
+        {**diagnostic, "flow_crash_category": "segfault"},
+        {**diagnostic, "flow_crash_exit_codes": [True]},
+        {**diagnostic, "flow_crash_exit_codes": [256]},
+        {**diagnostic, "flow_crash_exit_codes": [-129]},
+        {**diagnostic, "flow_crash_exit_codes": [0] * 4},
     ]
     for invalid_diagnostic in invalid_diagnostics:
         invalid_status = _v3_06a_child_status(
@@ -12465,6 +12518,67 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
             {"stage": "v3-store-setup", "post_run_diagnostic": invalid_diagnostic},
         )
         assert invalid_status == base_status
+
+
+def test_v3_06a_flow_crash_exit_code_is_canonical() -> None:
+    # Pure, runs everywhere: the 06A executor child's crash-code
+    # parser accepts only the exact canonical Prefect crash
+    # message — `Flow run process exited with non-zero status
+    # code {exit_code}.` with its trailing period — reading a
+    # canonical explicitly signed base-10 exit code, while zero
+    # in every rendering, padded/signed/non-ASCII digit drift
+    # (-0, 00, 01, -01, +1, the Arabic-Indic digit one), any
+    # prefix/suffix/whitespace drift around the message, and
+    # out-of-range codes (-129, 256) each parse to None. Only
+    # the single extracted _flow_crash_exit_code function is
+    # compiled and executed, never the whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_exit_code"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    flow_crash_exit_code = namespace["_flow_crash_exit_code"]
+
+    accepted = [
+        ("Flow run process exited with non-zero status code -128.", -128),
+        ("Flow run process exited with non-zero status code -11.", -11),
+        ("Flow run process exited with non-zero status code -1.", -1),
+        ("Flow run process exited with non-zero status code 1.", 1),
+        ("Flow run process exited with non-zero status code 255.", 255),
+    ]
+    for message, exit_code in accepted:
+        assert flow_crash_exit_code(message) == exit_code
+
+    rejected = [
+        "Flow run process exited with non-zero status code 0.",
+        "Flow run process exited with non-zero status code -0.",
+        "Flow run process exited with non-zero status code 00.",
+        "Flow run process exited with non-zero status code 01.",
+        "Flow run process exited with non-zero status code -01.",
+        "Flow run process exited with non-zero status code +1.",
+        "Flow run process exited with non-zero status code ١.",
+        "Before: Flow run process exited with non-zero status code 1.",
+        "Flow run process exited with non-zero status code 1. After",
+        "Flow run process  exited with non-zero status code 1.",
+        "Flow run process exited with non-zero status code -129.",
+        "Flow run process exited with non-zero status code 256.",
+    ]
+    for message in rejected:
+        assert flow_crash_exit_code(message) is None
 
 
 #: The one V3-06A executor child program (plain string, no
@@ -12688,6 +12802,73 @@ def _all_states(table):
     finally:
         connection.close()
     return sorted(str(row[0]) for row in rows)
+
+
+def _flow_crash_exit_code(message):
+    # Whole-string match of the pinned Prefect 3.8.8 runner message for
+    # a non-zero process exit, parsed as one exact base-10 integer in
+    # [-128, 255] and immediately discarded; anything else — a bare
+    # prefix fragment, a different suffix, or a non-decimal /
+    # out-of-range integer — is not a process exit.
+    prefix = "Flow run process exited with non-zero status code "
+    if not message.startswith(prefix) or not message.endswith("."):
+        return None
+    digits = message[len(prefix) : -1]
+    negative = digits.startswith("-")
+    if negative:
+        digits = digits[1:]
+    if not digits.isascii() or not digits.isdigit():
+        return None
+    if digits[0] == "0":
+        # The runner renders the status via a plain base-10
+        # conversion, so a canonical integer never carries a
+        # leading zero; 0 / -0 / 00 / 01 / -01 are therefore not
+        # process exits and must not survive the sanitizer.
+        return None
+    code = int(digits, 10)
+    if negative:
+        code = -code
+    if not -128 <= code <= 255:
+        return None
+    return code
+
+
+def _flow_crash_classification():
+    # Safe crash classification on the already-isolated read-only
+    # connection: only the ``message`` column of the newest three
+    # CRASHED ``flow_run_state`` rows is selected, each message is
+    # matched whole against the pinned runner template above and
+    # immediately discarded, and only the closed-set category plus at
+    # most three validated exit codes are returned — never a message,
+    # traceback, exception repr, state data, output, path, argv,
+    # process detail, or secret.
+    try:
+        connection = _connect_read_only()
+        try:
+            rows = connection.execute(
+                "select message from flow_run_state "
+                "where type = 'CRASHED' "
+                "order by timestamp desc limit 3"
+            ).fetchall()
+        finally:
+            connection.close()
+    except Exception:
+        return "unavailable", []
+    exit_codes = []
+    for row in rows:
+        message = row[0]
+        if not isinstance(message, str):
+            return "unavailable", []
+        code = _flow_crash_exit_code(message)
+        if code is not None:
+            exit_codes.append(code)
+    if not rows:
+        return "none", []
+    if not exit_codes:
+        return "other_crash", []
+    if len(exit_codes) == len(rows):
+        return "process_exit", exit_codes
+    return "mixed", exit_codes
 
 
 async def _maybe_await(value):
@@ -13540,6 +13721,9 @@ async def _main():
                         and len(_flow_run_states) <= 3
                         and len(_task_run_states) <= 3
                     ):
+                        _crash_category, _crash_exit_codes = (
+                            _flow_crash_classification()
+                        )
                         payload["post_run_diagnostic"] = {
                             "counts": {
                                 "flow": _observed["flow"],
@@ -13552,6 +13736,8 @@ async def _main():
                             },
                             "flow_run_states": _flow_run_states,
                             "task_run_states": _task_run_states,
+                            "flow_crash_category": _crash_category,
+                            "flow_crash_exit_codes": _crash_exit_codes,
                         }
                 except Exception:
                     pass

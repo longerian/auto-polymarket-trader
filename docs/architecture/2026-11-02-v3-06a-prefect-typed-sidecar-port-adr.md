@@ -1008,3 +1008,43 @@ changed, so no Agent smoke was applicable. This record describes local
 Linux execution of the exact three CI selections; the GitHub checks
 for a pushed PR head remain required before the final Codex review PASS
 and any merge.
+
+## Replay crash exit-code diagnostics (2026-11-03)
+
+The previous pushed head ``1b6c4f2`` (workflow run ``41587028316``)
+failed the ``focused-tests`` selection on the replay row
+``test_v3_06a_typed_sidecar_port_replay_returns_the_exact_existing_intent``.
+The child-safe diagnostic counts were flow=1, flow_run=2, task_run=1,
+deployment=1, deployment_schedule=1; flow-run states were COMPLETED and
+CRASHED, task-run states COMPLETED. The second flow run therefore
+crashed before its task run was created. The non-zero process exit code
+was not yet captured, so the crash root cause remains unknown.
+
+The current uncommitted diagnostics-only test change reads only bounded
+``flow_run_state.message`` values on the isolated read-only DB
+connection, exact-matches the pinned Prefect 3.8.8 non-zero process
+exit message format, and emits only a closed-set crash category plus at
+most three bounded integer exit codes. No raw state message, logs,
+traceback, exception repr, path, argv, or credentials are surfaced. No
+production or V3-05F behavior changed.
+
+Codex local validation: the two pure diagnostic/parser tests passed
+(``2 passed, 65 deselected``, Windows Python 3.14), and the replay row
+passed once (``1 passed, 66 deselected``, 104.80s) under Linux numeric
+UID/GID 999/989 with an isolated temporary environment and database.
+That run did not reproduce the crash, so no exit code was observed
+locally; the single local pass is not evidence that the CI failure is
+fixed.
+
+This is diagnostic instrumentation only: the root cause and fix remain
+pending, the exact-head GitHub checks remain required, and no review
+PASS or merge is claimed.
+
+Follow-up Codex local validation: all V3-06A rows were subsequently run
+under Linux numeric UID/GID 999/989 with a temporary ``HOME``,
+``TMPDIR``, and ``AUTO_POLYMARKET_DB_PATH``. The selection reported
+``10 passed, 57 deselected`` in ``309.96s``, and the replay row passed
+within that selection. The run did not reproduce the CI crash; no
+non-zero process exit code was observed. This is local validation only:
+it does not replace the exact-head GitHub checks and does not resolve
+the crash root cause.
