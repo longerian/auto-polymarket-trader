@@ -106,7 +106,7 @@ parameters = { max_loss_fraction = "0.20", minimum_top_probability = "0.45", min
 [[strategies]]
 key = "football_1x2_bounded_loss"
 version = "1.3.0"
-lifecycle = "shadow"
+lifecycle = "retired"
 payload_schema_version = 2
 implementation_generation = "bounded_loss_market_consensus_v1_1"
 parameters = { max_loss_fraction = "0.20", minimum_top_probability = "0.42", minimum_top_gap = "0.12", strong_top_probability = "0.55", strong_top_gap = "0.15", standard_risk_multiplier = "0.50", strong_risk_multiplier = "1.00", minimum_evidence_sources = "2" }
