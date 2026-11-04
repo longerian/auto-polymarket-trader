@@ -1,0 +1,59 @@
+{
+  "market_id": "6018718",
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Bodø/Glimt's squad was hit by a multi-virus illness outbreak in late October that disrupted training and preparation for the Lille match, compounding an existing injury crisis and leaving the team severely depleted for their home Champions League fixture.",
+      "post_match_source_url": "https://www.vg.no/sport/i/mKkbKE/bodoe-glimt-…mpen",
+      "post_match_source_name": "VG",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-02T21:52:39Z",
+      "reliability_note": "Norwegian major newspaper, original reporting on Bodø/Glimt illness crisis; quotes goalkeeping coach on five different viruses circulating through the squad."
+    },
+    {
+      "post_match_claim": "The match was a lacklustre 0-0 stalemate with very few chances: Bodø/Glimt had 4 shots (all 4 on target, xG ~0.50) and 2 big chances missed, while Lille had 9 shots (2 on target, xG ~0.60) and 0 big chances; the first half produced only 3 shots total.",
+      "post_match_source_url": "https://www.sofascore.com/news/bodo-glimt-…tats",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-03T22:57:51Z",
+      "reliability_note": "Structured match data provider; xG and shot counts corroborated by BBC, VAVEL, and hoofoot.",
+      "observed_match_fact": "Possession 51-49 for Bodø/Glimt; xG 0.50-0.60 for Lille; shots 4-9; shots on target 4-2; big chances 2-0 for Bodø/Glimt; corners 3-4."
+    },
+    {
+      "post_match_claim": "Bodø/Glimt manager Kjetil Knutsen confirmed pre-match that the squad had been battling illness but said it would not be used as an excuse, acknowledging the disruption to preparations.",
+      "post_match_source_url": "https://sports.yahoo.com/articles/fk-bod-glimt-squad-battling-114400802.html",
+      "post_match_source_name": "Yahoo Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-03T12:33:55Z",
+      "reliability_note": "Yahoo Sports syndication of original reporting; quotes Knutsen directly on illness situation."
+    },
+    {
+      "post_match_claim": "Bodø/Glimt's injury crisis deepened on matchday eve: in addition to the 4 already-injured players, Jens Petter Hauge was a doubt after limping off against Viking, and Magnus Riisnæs was also ruled out, further reducing attacking options.",
+      "post_match_source_url": "https://www.whoscored.com/matches/2029180/preview/europe-champions-league-2026-2027-bodoe-glimt-lille",
+      "post_match_source_name": "WhoScored",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-03T22:33:55Z",
+      "reliability_note": "WhoScored match preview; confirms extended absentee list beyond what was known at research time."
+    },
+    {
+      "post_match_claim": "Lille's defensive organisation and goalkeeper Berke Özer kept Bodø/Glimt scoreless, while Lille's own attack remained blunt with no big chances created, resulting in a goalless draw that left Lille without a win but with their first point of the league phase.",
+      "post_match_source_url": "https://sportnewsafrica.com/actualites/bodglimtlille-00-ozer-garde-le-point-les-dogues-restent-sans-declic-offensif/",
+      "post_match_source_name": "Sport News Africa",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-04T00:48:19Z",
+      "reliability_note": "African sports media covering Lille; notes Özer's role in securing the point and Lille's continued offensive struggles."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Bodø/Glimt's squad was hit by a multi-virus illness outbreak in late October that disrupted training and preparation for the Lille match, compounding an existing injury crisis and leaving the team severely depleted for their home Champions League fixture.",
+      "pre_match_source_url": "https://www.vg.no/sport/i/0B134A/sykdomskaos-i-glimt-…-mye",
+      "pre_match_published_at": "2026-10-29T14:05:42Z",
+      "decision_cutoff_at": "2026-11-02T00:12:14Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "Bodø/Glimt are without August Mikkelsen, Julian Faye Lund, Isak Aron Sjong and Hakon Evjen through injury; Lille are missing Ayase Ueda, Tiago Santos and Hamza Igamane plus suspended Ethan Mbappe."
+    }
+  ],
+  "decision_cutoff_at": "2026-11-02T00:12:14Z",
+  "summary": "Research gap: VG reported on 2026-10-29 (pre-cutoff) that Bodø/Glimt was suffering a multi-virus illness outbreak ('Sykdomskaos i Glimt') that closed training sessions and affected multiple players including manager Knutsen. The research artifact captured the 4 injuries but missed this illness signal, which compounded the squad depletion and materially reduced Bodø/Glimt's home attacking capability. The match finished 0-0 with Bodø/Glimt managing only 4 shots (xG 0.50) and 2 missed big chances. Had the illness been factored in, the 55% home win forecast would likely have been lower and the draw probability higher."
+}
