@@ -126,19 +126,27 @@ def fetch_espn_scoreboard(
 
 
 def default_espn_dates(
-    now: datetime | None = None, *, lookback_days: int = 3
+    now: datetime | None = None,
+    *,
+    lookback_days: int = 3,
+    lookahead_days: int = 4,
 ) -> list[str]:
-    """Default date window: today plus the previous days (UTC).
+    """Default date window: lookback + lookahead around today (UTC).
 
-    Euro cup rounds spread over Tue/Wed evenings; a short lookback
+    Euro cup rounds spread over Tue/Wed/Thu evenings; a short lookback
     means the morning-after daily ingest still sees yesterday's
     finished results even when the default (dateless) scoreboard has
-    rolled over. Returns ``YYYYMMDD`` strings, oldest first.
+    rolled over. #512: the window ALSO looks FORWARD — midweek UCL/UEL
+    fixtures (Tue-Thu) fall outside a lookback-only window on
+    Monday/Tuesday mornings, leaving the warehouse without the week's
+    euro fixtures exactly when the market list is full of them (the
+    2026-11-03 v1s collapse: UEL Nov fixtures = 0). Returns
+    ``YYYYMMDD`` strings, oldest first.
     """
     moment = now or datetime.now(timezone.utc)
     return [
-        (moment - timedelta(days=back)).strftime("%Y%m%d")
-        for back in reversed(range(lookback_days))
+        (moment + timedelta(days=fwd)).strftime("%Y%m%d")
+        for fwd in range(-lookback_days, lookahead_days + 1)
     ]
 
 

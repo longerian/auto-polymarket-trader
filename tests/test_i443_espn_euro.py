@@ -193,10 +193,17 @@ class TestEspnScope:
 
     def test_default_dates_window(self):
         moment = datetime(2026, 10, 21, 1, 30, tzinfo=timezone.utc)
+        # #512: lookback 3 + lookahead 4 (midweek UCL/UEL fixtures must
+        # be inside the window on Monday/Tuesday mornings)
         assert espn.default_espn_dates(moment) == [
+            "20261018",
             "20261019",
             "20261020",
             "20261021",
+            "20261022",
+            "20261023",
+            "20261024",
+            "20261025",
         ]
 
 
@@ -548,8 +555,8 @@ class TestEspnOrchestration:
             espn_competitions=("ucl",),
             fetch=fetch,
         )
-        # 3-day default lookback: three single-date requests
-        assert len(seen) == 3
+        # #512: 3-day lookback + 4-day lookahead: eight single-date requests
+        assert len(seen) == 8
         assert all("dates=2026" in url for url in seen)
 
 
