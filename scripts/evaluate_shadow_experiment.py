@@ -45,6 +45,19 @@ def main() -> int:
     parser.add_argument("--candidate-version", required=True)
     parser.add_argument("--baseline-eval", type=Path)
     parser.add_argument("--candidate-eval", type=Path)
+    parser.add_argument(
+        "--produce-evidence",
+        action="store_true",
+        help="Issue #513: auto-produce missing candidate/baseline conformance "
+        "evals + researchbench metrics before gating (fail-soft).",
+    )
+    parser.add_argument(
+        "--eval-reports-dir", default="data/eval-reports", type=Path
+    )
+    parser.add_argument(
+        "--researchbench-metrics", type=Path,
+        help="Optional researchbench metrics JSON to bind into the bundle.",
+    )
     parser.add_argument("--min-paired-samples", type=int, default=30)
     parser.add_argument(
         "--hit-rate-regression-tolerance", type=float, default=0.0
@@ -62,6 +75,49 @@ def main() -> int:
     baseline_eval = (
         load_eval_evidence(args.baseline_eval) if args.baseline_eval else None
     )
+
+    # Issue #513: auto-produce missing conformance evals (fail-soft).
+    # Explicit --candidate-eval/--baseline-eval paths always win; the
+    # producer only fills in what was not provided. Production failure
+    # degrades to a warning + evidence-less gate (cron must not crash).
+    researchbench_metrics = None
+    if args.produce_evidence:
+        from produce_promotion_evidence import (  # noqa: E402
+            aggregate_researchbench_metrics,
+            produce_promotion_evidence,
+        )
+
+        bench_root = ROOT / "data" / "research-bench"
+        if not args.baseline_eval or not args.candidate_eval:
+            try:
+                evidence = produce_promotion_evidence(
+                    args.db,
+                    args.strategy_key,
+                    args.baseline_version,
+                    args.candidate_version,
+                    eval_reports_dir=args.eval_reports_dir,
+                    bench_root=bench_root,
+                )
+                if not args.baseline_eval:
+                    args.baseline_eval = Path(evidence["baseline_eval_path"])
+                    baseline_eval = load_eval_evidence(args.baseline_eval)
+                if not args.candidate_eval:
+                    args.candidate_eval = Path(evidence["candidate_eval_path"])
+                researchbench_metrics = evidence["researchbench_metrics"]
+            except Exception as exc:  # noqa: BLE001 — fail-soft by contract
+                print(
+                    f"WARN: promotion-evidence production failed "
+                    f"(continuing without): {exc}",
+                    file=sys.stderr,
+                )
+        else:
+            researchbench_metrics = aggregate_researchbench_metrics(
+                bench_root, args.strategy_key, args.candidate_version
+            )
+    if args.researchbench_metrics:
+        researchbench_metrics = json.loads(
+            args.researchbench_metrics.read_text(encoding="utf-8")
+        )
 
     # P0-1: Candidate eval MUST pass provenance verification against DB.
     # A self-authored JSON with correct metrics but wrong lineage cannot proceed.
@@ -118,6 +174,7 @@ def main() -> int:
         evaluation,
         baseline_eval=baseline_eval,
         candidate_eval=candidate_eval,
+        researchbench_metrics=researchbench_metrics,
     )
 
     # Run paired promotion gate with baseline_eval
