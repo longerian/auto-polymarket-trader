@@ -1,0 +1,47 @@
+{
+  "market_id": "6018914",
+  "attribution_class": "execution_of_known_risk",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Liverpool surrendered the lead twice and suffered a late defensive collapse, conceding goals in the 72nd and 79th minutes as Fenerbahçe won 3-2; poor defending cost the Reds and ended their perfect Champions League start.",
+      "post_match_source_url": "https://www.skysports.com/football/fenerbahce-vs-liverpool/report/577663",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-04T22:00:59Z",
+      "reliability_note": "Major UK broadcaster match report; scorers and timeline cross-confirmed by ESPN, BBC, Guardian and AS USA."
+    },
+    {
+      "post_match_claim": "Fenerbahçe capitalised on Liverpool's late defensive collapse to launch Dirk Kuyt's interim spell with a tumultuous victory, ending Liverpool's 100% run in the Champions League.",
+      "post_match_source_url": "https://www.theguardian.com/football/live/2026/nov/04/fenerbahce-v-liverpool-champions-league-live",
+      "post_match_source_name": "The Guardian",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-04T20:38:55Z",
+      "reliability_note": "Major broadsheet as-it-happened report; narrative consistent with Sky Sports and Daily Mail match reports."
+    },
+    {
+      "post_match_claim": "Vedat Muriqi's 79th-minute header came from Archie Brown's floated ball causing chaos in the Liverpool box; Fenerbahçe played above their 1.7 xG in the win.",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401915382/liverpool-fenerbahce",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-05T02:43:25Z",
+      "reliability_note": "ESPN match data with xG figures; goal details corroborated by AS USA live coverage."
+    },
+    {
+      "post_match_claim": "Liverpool's defeat was confirmed in the club's official match report: beaten 3-2 by Fenerbahçe in the Champions League on Wednesday evening, a third consecutive Champions League tie conceding three goals.",
+      "post_match_source_url": "https://www.liverpoolfc.com/news/liverpool-fenerbahce-champions-league-match-report",
+      "post_match_source_name": "Liverpool FC official site",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-11-05T00:57:38Z",
+      "reliability_note": "Official club match report; authoritative for result and framing, corroborated by This Is Anfield's defensive-frailty analysis."
+    },
+    {
+      "post_match_claim": "Two goals in quick succession from Archie Brown and Vedat Muriqi gave Fenerbahçe a stunning victory inside a raucous Şükrü Saracoğlu stadium, with the home atmosphere a decisive factor.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/cmpdgp57zz94t",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-05T11:49:25Z",
+      "reliability_note": "National broadcaster live report; atmosphere and goal sequence consistent with all other reports."
+    }
+  ],
+  "missing_signal_candidates": []
+}
