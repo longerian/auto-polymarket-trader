@@ -611,13 +611,13 @@ def test_gateway_rejects_proxy_type_when_profile_wallet_is_unresolved():
         def get(self, url, *, params):
             if url == "https://gamma-api.polymarket.com/public-profile":
                 return FakeResponse({})
-            if url == "https://data-api.polymarket.com/positions":
+            if url == "https://data-api.polymarket.com/positions/v2":
                 assert params == {"user": SIGNER, "sizeThreshold": 0}
-                return FakeResponse([])
-            if url == "https://data-api.polymarket.com/value":
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/value/v2":
                 assert params == {"user": SIGNER}
-                return FakeResponse([])
-            if url == "https://data-api.polymarket.com/activity":
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/activity/v2":
                 assert params == {"user": SIGNER, "limit": 500, "offset": 0}
                 return FakeResponse([])
             raise AssertionError(f"unexpected url: {url}")
@@ -845,15 +845,15 @@ class FakePolymarketHttp:
         if url == "https://gamma-api.polymarket.com/public-profile":
             assert params == {"address": SIGNER}
             return FakeResponse({"proxyWallet": PROXY})
-        if url == "https://data-api.polymarket.com/positions":
+        if url == "https://data-api.polymarket.com/positions/v2":
             assert params == {"user": PROXY, "sizeThreshold": 0}
             return FakeResponse(
-                [{"asset": "token-1", "size": "2", "currentValue": "12.50"}]
+                {"data": [{"asset": "token-1", "size": "2", "currentValue": "12.50"}]}
             )
-        if url == "https://data-api.polymarket.com/value":
+        if url == "https://data-api.polymarket.com/value/v2":
             assert params == {"user": PROXY}
-            return FakeResponse([{"user": PROXY, "value": "12.50"}])
-        if url == "https://data-api.polymarket.com/activity":
+            return FakeResponse({"data": [{"user": PROXY, "value": "12.50"}]})
+        if url == "https://data-api.polymarket.com/activity/v2":
             assert params == {"user": PROXY, "limit": 500, "offset": 0}
             return FakeResponse([])
         raise AssertionError(f"unexpected url: {url}")
@@ -908,3 +908,51 @@ def _install_fake_py_clob_client_v2(monkeypatch):
     )
     monkeypatch.setitem(sys.modules, "py_clob_client_v2", fake_module)
     return fake_module
+
+
+def test_data_api_v2_envelope_unwrapped_for_positions_value_activity():
+    """Data API v2 wraps payloads in a `data` envelope; gateway must unwrap it."""
+    sdk_types = _fake_sdk_types()
+
+    class V2Http:
+        def get(self, url, *, params):
+            if url == "https://gamma-api.polymarket.com/public-profile":
+                return FakeResponse({"proxyWallet": PROXY})
+            if url == "https://data-api.polymarket.com/positions/v2":
+                assert params == {"user": PROXY, "sizeThreshold": 0}
+                return FakeResponse(
+                    {"data": [{"asset": "tok", "size": "1", "currentValue": "3.00"}]}
+                )
+            if url == "https://data-api.polymarket.com/value/v2":
+                assert params == {"user": PROXY}
+                return FakeResponse({"data": [{"user": PROXY, "value": "3.00"}]})
+            if url == "https://data-api.polymarket.com/activity/v2":
+                assert params == {"user": PROXY, "limit": 500, "offset": 0}
+                return FakeResponse(
+                    {"data": [{"type": "TRADE", "size": "1.0", "usdcSize": "0.5"}]}
+                )
+            raise AssertionError(f"unexpected url: {url}")
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "1000000", "allowance": "1000000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=V2Http(),
+        configured_funder=PROXY,
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    assert account["profile_wallet"] == PROXY
+    assert account["positions"] == [
+        {"asset": "tok", "size": "1", "currentValue": "3.00"}
+    ]
+    assert account["position_value"] == Decimal("3.00")
+    assert account["activities"] == [
+        {"type": "TRADE", "size": "1.0", "usdcSize": "0.5"}
+    ]
