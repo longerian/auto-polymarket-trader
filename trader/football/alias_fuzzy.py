@@ -114,6 +114,7 @@ FUZZY_AMBIGUITY_MARGIN = 0.05
 #: an entry that a production snapshot has resolved through.
 MANUAL_OVERRIDES: dict[str, str] = {
     "BV Borussia 09 Dortmund": "Dortmund",
+    "Sport Lisboa e Benfica": "Benfica",
     "Stade Rennais FC 1901": "Rennes",
     "Real Racing Club": "Santander",
     "RC Strasbourg Alsace": "Strasbourg",
