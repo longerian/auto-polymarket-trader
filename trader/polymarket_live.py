@@ -268,12 +268,20 @@ class PyClobV2Gateway:
                 return str(proxy_wallet)
         return None
 
+    @staticmethod
+    def _unwrap_data(response: Any) -> Any:
+        """Unwrap Data API v2 envelope (responses wrap payloads in a `data` list)."""
+        if isinstance(response, dict) and "data" in response:
+            return response["data"]
+        return response
+
     def _data_api_positions(self, profile_wallet: str) -> list[dict[str, Any]]:
         positions = _json_get(
             self.http_client,
-            "https://data-api.polymarket.com/positions",
+            "https://data-api.polymarket.com/positions/v2",
             {"user": profile_wallet, "sizeThreshold": 0},
         )
+        positions = self._unwrap_data(positions)
         return list(positions or [])
 
     def _data_api_position_value(
@@ -281,9 +289,10 @@ class PyClobV2Gateway:
     ) -> Decimal:
         response = _json_get(
             self.http_client,
-            "https://data-api.polymarket.com/value",
+            "https://data-api.polymarket.com/value/v2",
             {"user": profile_wallet},
         )
+        response = self._unwrap_data(response)
         if isinstance(response, list) and response:
             value = response[0].get("value")
             if value is not None:
@@ -301,10 +310,10 @@ class PyClobV2Gateway:
         for offset in range(0, 10_000, limit):
             response = _json_get(
                 self.http_client,
-                "https://data-api.polymarket.com/activity",
+                "https://data-api.polymarket.com/activity/v2",
                 {"user": profile_wallet, "limit": limit, "offset": offset},
             )
-            page = list(response or [])
+            page = list(self._unwrap_data(response) or [])
             rows.extend(item for item in page if isinstance(item, dict))
             if len(page) < limit:
                 break
