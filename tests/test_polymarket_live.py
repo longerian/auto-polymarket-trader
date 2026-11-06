@@ -618,8 +618,8 @@ def test_gateway_rejects_proxy_type_when_profile_wallet_is_unresolved():
                 assert params == {"user": SIGNER}
                 return FakeResponse({"data": []})
             if url == "https://data-api.polymarket.com/v2/activity":
-                assert params == {"user": SIGNER, "limit": 500, "offset": 0}
-                return FakeResponse([])
+                assert params == {"user": SIGNER, "limit": 500}
+                return FakeResponse({"data": [], "pagination": {"has_more": False, "next_cursor": None}})
             raise AssertionError(f"unexpected url: {url}")
 
     class BalanceSdk:
@@ -854,8 +854,8 @@ class FakePolymarketHttp:
             assert params == {"user": PROXY}
             return FakeResponse({"data": [{"user": PROXY, "value": "12.50"}]})
         if url == "https://data-api.polymarket.com/v2/activity":
-            assert params == {"user": PROXY, "limit": 500, "offset": 0}
-            return FakeResponse([])
+            assert params == {"user": PROXY, "limit": 500}
+            return FakeResponse({"data": [], "pagination": {"has_more": False, "next_cursor": None}})
         raise AssertionError(f"unexpected url: {url}")
 
 
@@ -927,9 +927,10 @@ def test_data_api_v2_envelope_unwrapped_for_positions_value_activity():
                 assert params == {"user": PROXY}
                 return FakeResponse({"data": [{"user": PROXY, "value": "3.00"}]})
             if url == "https://data-api.polymarket.com/v2/activity":
-                assert params == {"user": PROXY, "limit": 500, "offset": 0}
+                assert params == {"user": PROXY, "limit": 500}
                 return FakeResponse(
-                    {"data": [{"type": "TRADE", "size": "1.0", "usdcSize": "0.5"}]}
+                    {"data": [{"type": "TRADE", "size": "1.0", "usdcSize": "0.5"}],
+                     "pagination": {"has_more": False, "next_cursor": None}}
                 )
             raise AssertionError(f"unexpected url: {url}")
 

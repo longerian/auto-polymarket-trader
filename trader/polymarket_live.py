@@ -305,18 +305,37 @@ class PyClobV2Gateway:
         )
 
     def _data_api_activity(self, profile_wallet: str) -> list[dict[str, Any]]:
+        """Fetch activity via Data API v2 cursor pagination.
+
+        v2 removed the ``offset`` query param (400: "pages are
+        cursor-only"); pagination follows ``pagination.next_cursor``
+        from each response until exhausted or the hard row cap.
+        """
         rows: list[dict[str, Any]] = []
         limit = 500
-        for offset in range(0, 10_000, limit):
+        hard_cap = 10_000
+        cursor: str | None = None
+        while True:
+            params: dict[str, Any] = {"user": profile_wallet, "limit": limit}
+            if cursor is not None:
+                params["cursor"] = cursor
             response = _json_get(
                 self.http_client,
                 "https://data-api.polymarket.com/v2/activity",
-                {"user": profile_wallet, "limit": limit, "offset": offset},
+                params,
             )
+            envelope = response if isinstance(response, dict) else {}
             page = list(self._unwrap_data(response) or [])
             rows.extend(item for item in page if isinstance(item, dict))
-            if len(page) < limit:
+            if len(rows) >= hard_cap:
                 break
+            pagination = envelope.get("pagination") or {}
+            cursor = pagination.get("next_cursor")
+            if not cursor or not pagination.get("has_more"):
+                if len(page) == 0:
+                    break
+                if not cursor:
+                    break
         return rows
 
     def _collateral_balance(
