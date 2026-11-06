@@ -278,7 +278,7 @@ class PyClobV2Gateway:
     def _data_api_positions(self, profile_wallet: str) -> list[dict[str, Any]]:
         positions = _json_get(
             self.http_client,
-            "https://data-api.polymarket.com/positions/v2",
+            "https://data-api.polymarket.com/v2/positions",
             {"user": profile_wallet, "sizeThreshold": 0},
         )
         positions = self._unwrap_data(positions)
@@ -289,7 +289,7 @@ class PyClobV2Gateway:
     ) -> Decimal:
         response = _json_get(
             self.http_client,
-            "https://data-api.polymarket.com/value/v2",
+            "https://data-api.polymarket.com/v2/value",
             {"user": profile_wallet},
         )
         response = self._unwrap_data(response)
@@ -310,7 +310,7 @@ class PyClobV2Gateway:
         for offset in range(0, 10_000, limit):
             response = _json_get(
                 self.http_client,
-                "https://data-api.polymarket.com/activity/v2",
+                "https://data-api.polymarket.com/v2/activity",
                 {"user": profile_wallet, "limit": limit, "offset": offset},
             )
             page = list(self._unwrap_data(response) or [])
