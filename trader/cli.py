@@ -595,9 +595,21 @@ def _v1s_shadow_phase(
                 **kwargs,
             )
         model_override = kwargs.get("model_override")
-        if _glm_is_producer() and model_override is None:
+        if model_override is None:
             kwargs = dict(kwargs)
-            kwargs["model_override"] = GLM_FALLBACK_MODEL_REF
+            if _glm_is_producer():
+                # kimi-family ref + 403-degraded day (or direct GLM ref):
+                # pin the GLM fallback for every spawn (#434 P2).
+                kwargs["model_override"] = GLM_FALLBACK_MODEL_REF
+            elif model_ref != GLM_FALLBACK_MODEL_REF and not _glm_ref:
+                # #510/#516 follow-up: a NON-kimi, NON-GLM production ref
+                # (e.g. deepseek/deepseek-v4-pro) must pass through as an
+                # explicit override — otherwise spawn_specialist routes to
+                # the agent-profile default (kimi), the dispatcher sees a
+                # requested!=effective model split, and every sample lands
+                # in the wrong cohort (2026-11-06: 7 valid all executed on
+                # kimi despite model_ref=ds-v4-pro).
+                kwargs["model_override"] = model_ref
         return spawn_specialist(
             task_id=task_id,
             message_path=message_path,
