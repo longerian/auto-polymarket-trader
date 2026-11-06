@@ -171,8 +171,9 @@
      → 本次 tick 的最终回复必须精确为：
      NO_REPLY
      （就是字面 NO_REPLY 本身：不加 Markdown/反引号/标点/标题/解释/前后缀，
-     也绝不输出“本次 tick 静默结束”之类的说明文字——announce 会把任何
-     其他文字都投递成频道消息，这正是 8/15 噪音回归的根因。NO_REPLY 是
+     也绝不输出“本次 tick 静默结束”“t2-dispatch 空转通知，无需动作。”之类
+     的说明文字——announce 会把任何其他文字都投递成频道消息，这正是 8/15
+     噪音回归的根因，2026-11-07 又复现（空 tick 发“空转通知”文本）。NO_REPLY 是
      Agent 最终响应协议（gateway 结构性抑制，delivered=false），
      不是 t2-dispatch CLI 的 stdout，不改变 CLI JSON 契约）
      ⚠️ 谓词必须显式排除 missed：dispatch_due_t2_work() 的 session_action
