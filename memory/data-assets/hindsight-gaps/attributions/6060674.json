@@ -1,0 +1,82 @@
+{
+  "market_id": "6060674",
+  "match": "Real Sociedad de Fútbol vs. Olympique Lyonnais",
+  "winning_outcome": "draw",
+  "decision_cutoff_at": "2026-11-05T00:12:58.354077Z",
+  "attribution_class": "research_gap",
+  "attribution_summary": "预测给出客胜 0.43 / 平 0.27 / 主胜 0.30，实际结果为 1-1 平局（Oskarsson 上半场首开纪录，Tolisso 下半场扳平，双方均有制胜机会，皇家社会门将终场前扑出 Tolisso 近距离头球）。比赛呈现均势，与赛后各方'势均力敌的对抗'描述一致。归因核心：决策截点（2026-11-05T00:12:58Z）之前至少三天，里昂主帅 Paulo Fonseca 离队加盟葡萄牙体育的消息已由队内宣布（11-02）和里昂官方公告（11-04）充分公开，本场里昂由临时教练 Jorge Maciel 带队，战术上更为务实稳固（西语媒体称'非常稳固的里昂'），客场拿一分即为可接受结果。该信号在 m008.json 中完全缺失，且研究自述'无欧战数据、Elo 快照已过期约两个月、无伤停/阵容信息'，对里昂 0.43 的客胜概率主要建立在过期 Elo 与被弱旅膨胀的联赛近期战绩上，系统性高估了里昂在无正式主帅、客场欧战环境下的取胜能力，同时低估平局。结论：research_gap——教练更迭这一截点前公开可知且方向性明确（削弱客胜、抬升平局）的信号未被研究检索利用。此外比赛本身的均势细节（门线扑救、双方错失良机）带有正常比赛方差成分，但不足以单独解释 0.43 vs 0.27 的概率排序偏差。",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Real Sociedad 1-1 Olympique Lyon：皇家社会上半场由 Óskarsson 先拔头筹，Oyarzabal 差点扩大比分，下半场 Tolisso 扳平，双方均无法再改写比分",
+      "post_match_source_url": "https://www.marca.com/futbol/europa-league/cronica/2026/11/05/tropezon-europeo-real-anoeta.html",
+      "post_match_source_name": "MARCA (crónica)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-05T19:48:07+01:00",
+      "reliability_note": "西班牙主流体育媒体赛后战报，时间线与进球者信息与多家来源交叉一致",
+      "observed_match_fact": "1-1，Óskarsson 进球，Tolisso 扳平"
+    },
+    {
+      "post_match_claim": "皇家社会战平一个'非常稳固的里昂'，平局使其 Top-8 前景复杂化",
+      "post_match_source_url": "https://as.com/futbol/uefa/real-sociedad-olympique-lyon-en-directo-uefa-europa-league-hoy-en-vivo-f202611-d/",
+      "post_match_source_name": "AS.com (resumen y goles)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-05T19:54:25+01:00",
+      "reliability_note": "西班牙主流体育媒体，评价性表述（里昂稳固）与其他来源的战术描述一致",
+      "observed_match_fact": "里昂防守稳固，客场全身而退"
+    },
+    {
+      "post_match_claim": "里昂在圣塞巴斯蒂安顽强逼平皇家社会（1-1），Tolisso 回应 Óskarsson 的进球，里昂逼近欧联 Top-8",
+      "post_match_source_url": "https://rmcsport.bfmtv.com/football/europa-league/direct-real-sociedad-ol-suivez-le-match-de-la-quatrieme-journee-de-la-ligue-europa-en-live_LS-202611050613.html",
+      "post_match_source_name": "RMC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-05T19:43:35+01:00",
+      "reliability_note": "法国主流体育媒体，将结果定性为里昂客场'拿到好的一分'，指向客队务实的比赛管理",
+      "observed_match_fact": "1-1，里昂客场满意于平局"
+    },
+    {
+      "post_match_claim": "在没有 Paulo Fonseca（已正式加盟葡萄牙体育）的情况下，里昂客场 1-1 逼平皇家社会，延续其良好的欧战campaign",
+      "post_match_source_url": "https://www.ouest-france.fr/sport/football/olympique-lyonnais/direct-real-sociedad-ol-suivez-le-match-des-lyonnais-en-ligue-europa-le-premier-sans-paulo-fonseca-en-live-90be60b3-2912-4876-8bf9-5731f53f3ae8",
+      "post_match_source_name": "Ouest-France",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-05T20:39:35+01:00",
+      "reliability_note": "法国地区大报，明确将'Fonseca 离队后首战'作为比赛框架，确认本场为临时教练带队",
+      "observed_match_fact": "里昂无正式主帅（Fonseca 已离队），临时教练 Maciel 带队取得客场平局"
+    },
+    {
+      "post_match_claim": "在 Hoffenheim 惨败之后，里昂本场仅收获 1-1 平局，'Fonseca 之后的时代'对 Jorge Maciel 和他的球员们起步平淡",
+      "post_match_source_url": "https://www.lyonfoot.com/article/14696/real-sociedad-ol-lyon-cale-encore-en-ligue-europa-1-1",
+      "post_match_source_name": "Lyonfoot",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-11-06T09:58:31+01:00",
+      "reliability_note": "里昂跟队向独立媒体，提供欧战背景（此前客场惨败 Hoffenheim）与教练过渡期语境；单源细节（Hoffenheim 一役）未见大报直接复述，置信中等",
+      "observed_match_fact": "里昂近期欧战客场表现疲软，过渡期进攻端表现平淡"
+    },
+    {
+      "post_match_claim": "皇家社会首发包含轮换（门将 Unai Marrero、Sarr、Gorrotxategi、Yangel 等非绝对主力），并在 46'/66'/79' 先后换下 Sarr、Guedes、Barrenetxea 与 Óskarsson",
+      "post_match_source_url": "https://www.vavel.com/es/futbol/2026/11/05/real-sociedad/1278229-cronica-real-sociedad-lyon.html",
+      "post_match_source_name": "VAVEL España (crónica con alineaciones)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-05T20:23:32+01:00",
+      "reliability_note": "含完整阵容与换人时间的结构化战报；首发名单在截点前不可知（开球前约1小时公布），故仅作赛后事实而非缺失信号",
+      "observed_match_fact": "皇家社会欧战轮换，双方均未以全主力对抗"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "在没有 Paulo Fonseca（已正式加盟葡萄牙体育）的情况下，里昂客场 1-1 逼平皇家社会，延续其良好的欧战campaign",
+      "pre_match_source_url": "https://www.lefigaro.fr/sports/football/ligue-1/ligue-1-paulo-fonseca-quitte-l-ol-pour-le-sporting-portugal-20261102",
+      "pre_match_published_at": "2026-11-02T20:53:55+01:00",
+      "decision_cutoff_at": "2026-11-05T00:12:58.354077Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "runs/20261105T000015Z/research/m008.json evidence[] — 无对应条目（教练更迭信号赛前完全未检得）"
+    },
+    {
+      "post_match_claim": "在 Hoffenheim 惨败之后，里昂本场仅收获 1-1 平局，'Fonseca 之后的时代'对 Jorge Maciel 和他的球员们起步平淡",
+      "pre_match_source_url": "https://www.lequipe.fr/Football/Actualites/L-ol-officialise-le-depart-de-paulo-fonseca-qui-rejoint-le-sporting-portugal/1741010",
+      "pre_match_published_at": "2026-11-04T11:57:38+01:00",
+      "decision_cutoff_at": "2026-11-05T00:12:58.354077Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "runs/20261105T000015Z/research/m008.json evidence[] — 无对应条目（里昂欧战近期战绩背景未检得）"
+    }
+  ]
+}

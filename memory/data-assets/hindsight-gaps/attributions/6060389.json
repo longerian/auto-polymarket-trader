@@ -1,0 +1,90 @@
+{
+  "market_id": "6060389",
+  "match": "AC Milan vs. Ferencvárosi TC",
+  "winning_outcome": "away",
+  "decision_cutoff_at": "2026-11-05T00:06:04.358723Z",
+  "attribution_class": "research_gap",
+  "attribution_summary": "预测错误的核心原因是 research_gap：决策时输入的 feature snapshot 中客队（Ferencvárosi TC）所有特征字段为 honest-null（无战绩、无 Elo、无 H2H、无伤停），导致 away 概率（0.15）完全建立在'意甲强队 vs 匈牙利联赛球队'的结构性先验上。但赛前公开可查的证据显示：Ferencváros 在本赛季 UEL 联赛阶段前三轮全胜（2-1 Plzeň、4-1 Torreense，赛至 2026-10-22 已 9/9 分），且自 2026 年 2 月以来 13 场欧联 10 胜 2 平仅 1 负——这些信息均早于 decision_cutoff（2026-11-05T00:06Z）公开发布，却未被研究管线捕获，属于'未查'而非'不可知'。比赛本身：Amorim 在德比胜利后进行大幅轮换（首发平均年龄 23.6 岁 vs 德比 28.1 岁，且受 6 名伤员限制），轮换阵容（'米兰二队'）攻守俱废；Ferencváros 高效反击，Lenny Joseph 第 52'、66' 梅开二度，客场 0-2 完胜并保持联赛阶段全胜。Gazzetta 赛后评价'2-0 对 Ferencváros 而言甚至偏小'。此外门将 Torriani 出现重大失误（黄油手），Dele 被红牌罚下。轮换与伤停风险在研究 contrary_case 中被定性提及且 lineup 字段为 null，但 ferencváros 实力被系统性低估是本次错误的主因，该信息赛前可知、可查而未查，故归因为 research_gap（附带结构性的输入覆盖缺口：away 侧数据源缺失）。注：ESPN/AC Milan 官网/Gazzetta 原文页面因网络抓取限制（解析到受限 IP）无法全文抓取，证据基于搜索结果摘要（含 URL、发布者、发布时间），可靠性说明已在各条目注明。",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "AC Milan lost 2-0 to Ferencváros at San Siro on UEL Matchday 4, with Lenny Joseph scoring both goals (52', 66'); the away side stayed on a perfect points record in the league phase",
+      "post_match_source_url": "https://www.acmilan.com/en/news/articles/europa-league/2026-11-05/rossoneri-lose-on-uel-matchday-four",
+      "post_match_source_name": "AC Milan official website (acmilan.com)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-11-05T20:00:00Z",
+      "reliability_note": "俱乐部官方赛后报告，权威性最高；本条内容取自搜索结果摘要（页面全文抓取受网络限制），比分、进球者与时间均与多源交叉一致",
+      "observed_match_fact": "AC Milan 0-2 Ferencváros; Lenny Joseph 52' 66'"
+    },
+    {
+      "post_match_claim": "Gazzetta match report: after derby celebrations Amorim's heavily rotated and injury-depleted Milan (多名轮换+伤缺) produced their third poor European showing in four outings; the 2-0 scoreline flattered Milan — it 'sits tight' on Ferencváros, who had a dream night and remain on maximum points",
+      "post_match_source_url": "https://www.gazzetta.it/Calcio/Serie-A/Milan/05-11-2026/milan-ferencvaros-live-risultato-e-gol-in-diretta-europa-league.shtml",
+      "post_match_source_name": "La Gazzetta dello Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-05T20:40:05Z",
+      "reliability_note": "意大利主流体育媒体一手报道；内容取自搜索结果摘要，未受 market-blind 约束影响的纯赛果/战术叙述",
+      "observed_match_fact": "Milan 的第三次欧战失利（4 场中），Ferencváros 全胜领跑"
+    },
+    {
+      "post_match_claim": "Amorim fielded a deeply rotated, young Milan XI (average age 23.6 vs 28.1 in the derby) to manage energy after the Inter derby win, limited by six injury absentees; the rotated 'Milan 2' badly underperformed, confirming dependence on first-choice players",
+      "post_match_source_url": "https://www.milannews24.com/bocciate-rotazioni-milan-contro-ferencvaros/",
+      "post_match_source_name": "MilanNews24 (citing Gazzetta dello Sport analysis)",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-11-06T08:11:26Z",
+      "reliability_note": "米兰跟队媒体，转述 Gazzetta 分析；轮换幅度与平均年龄数据另与 Gazzetta 英文版赛前报道交叉一致",
+      "observed_match_fact": "米兰首发平均年龄 23.6 岁；6 名伤员缺阵；轮换阵容 0-2 落败并跌至第 28 位（附加赛区外）"
+    },
+    {
+      "post_match_claim": "Goal.com Italia match chronicle: Amorim made three immediate halftime substitutions without changing the substance; Ferencváros doubled the lead through Joseph on a counter-attack; Milan's Dele was sent off (elbow on Gila); goalkeeper Torriani had a costly blunder ('papera') on the opening goal",
+      "post_match_source_url": "https://www.goal.com/it/liste/milan-ferencvaros-risultato-voti-pagelle-marcatori-tabellino-cronaca/blte472d41259803ea1",
+      "post_match_source_name": "Goal.com Italia",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-05T20:50:02Z",
+      "reliability_note": "专业媒体赛况与评分报道；Torriani 失误另由 Gazzetta video 标题（'la papera di Torriani'）独立佐证",
+      "observed_match_fact": "换人 3 次（半场后立即）；Joseph 66' 反击进球；Dele 红牌；Torriani 黄油手"
+    },
+    {
+      "post_match_claim": "ESPN game analysis: AC Milan's stuttering Europa League campaign continued with a 2-0 home defeat to Ferencváros — Milan's third defeat in four UEL matches, sitting on just three points",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401915534",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-05T19:48:02Z",
+      "reliability_note": "ESPN 赛后分析；页面全文抓取受限，内容取自搜索结果摘要，与官网/Gazzetta 一致"
+    },
+    {
+      "post_match_claim": "Match data: Milan dominated volume (675 passes at 88.1%, 6 goalkeeper saves vs Ferencváros' 2) but Ferencváros were more efficient; Joseph's opener assisted by Zachariassen; one of Milan's best chances (Hutchinson 55') carried xG of just 0.21 — Milan created low-quality chances against a compact counter-attacking side",
+      "post_match_source_url": "https://livescore44.com/match/m-601174",
+      "post_match_source_name": "livescore44.com (match data), cross-referenced with hoofoot.net stats",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-05T19:55:00Z",
+      "reliability_note": "结构化比赛数据聚合；发布时间为比赛结束后约 10 分钟的近似值（事件流页面无独立发布时间戳）；传球/扑救数据与 hoofoot 高亮页一致",
+      "observed_match_fact": "扑救 6-2（Milan 门将 6 次）；米兰传球 675 次、成功率 88.1%；Hutchinson 55' 射门 xG 0.21"
+    },
+    {
+      "post_match_claim": "Ferencváros carried a perfect 9/9-point Europa League league-phase record into Matchday 4 (2-1 vs Viktoria Plzeň on 2026-10-15, 4-1 vs Torreense on 2026-10-22), confirmed by UEFA.com's official fixtures/results listing and BBC match pages",
+      "post_match_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures/",
+      "post_match_source_name": "UEFA.com (official results listing)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-10-22T20:30:00Z",
+      "reliability_note": "UEFA 官方结果列表，权威；注意此信息本身在 decision_cutoff 前已公开（见 missing_signal_candidates），此处作为'赛前即存在的客队实力证据'归档",
+      "observed_match_fact": "Ferencváros 联赛阶段前三轮全胜（进 8 失 2）"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Ferencváros carried a perfect 9/9-point Europa League league-phase record into Matchday 4 (2-1 vs Viktoria Plzeň on 2026-10-15, 4-1 vs Torreense on 2026-10-22), confirmed by UEFA.com's official fixtures/results listing and BBC match pages",
+      "pre_match_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures/",
+      "pre_match_published_at": "2026-10-22T20:30:00Z",
+      "decision_cutoff_at": "2026-11-05T00:06:04.358723Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "evidence[2] (football_feature_snapshot_v1 away team block — away form/Elo/injuries all null at decision_at)"
+    },
+    {
+      "post_match_claim": "Gazzetta match report: after derby celebrations Amorim's heavily rotated and injury-depleted Milan (多名轮换+伤缺) produced their third poor European showing in four outings; the 2-0 scoreline flattered Milan — it 'sits tight' on Ferencváros, who had a dream night and remain on maximum points",
+      "pre_match_source_url": "https://www.sportskeeda.com/football/ferencvaros-vs-torreense-prediction-betting-tips-october-22nd-2026",
+      "pre_match_published_at": "2026-10-21T17:04:21Z",
+      "decision_cutoff_at": "2026-11-05T00:06:04.358723Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "runs/20261105T000015Z/research/m001.json evidence[] — 无对应条目（Ferencváros 近期欧战全胜战绩未检得，contrary_case 仅泛性提及轮换风险）"
+    }
+  ]
+}

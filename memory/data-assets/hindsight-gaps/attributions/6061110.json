@@ -1,0 +1,56 @@
+{
+  "market_id": "6061110",
+  "match": "Crystal Palace FC vs. TSG 1899 Hoffenheim",
+  "winning_outcome": "draw",
+  "decision_cutoff_at": "2026-11-05T15:48:04.550216Z",
+  "attribution_class": "match_variance",
+  "attribution_summary": "赛前研究给出 Hoffenheim 客胜 44%、Palace 主胜 30%、平局 26%，倾向客胜但置信度低。实际比分 1-1：Hoffenheim 第 7 分钟由 Prass 早早取得领先，场面上长时间占优（Kabak 上半场补时前错失 6 码空位头球），但未能扩大比分；Palace 在 Wharton 第 77 分钟染红的劣势下，由 Kamada 在 90+1 分钟补时绝平。复盘三问：(1) 比赛为何与预测不同——一场 90+1 分钟的最后一击把本应 0-1 的客胜改写为平局，且 Hoffenheim 错失多次杀死比赛的机会，属于典型的低比分单球差比赛的高方差结局；(2) 该原因在决策时点是否可知——红牌、补时绝平、单球差波动均为不可预知的赛中事件，研究未预见且原则上不可预见；(3) 研究为何没利用——无需利用，因为不存在决策前可获得的对应信号。研究自身的 contrary_case 与 limitations 已正确指出两队均属高方差、弱防守的球队、Hoffenheim 近 4 个客场输 3 场、平局保留在 0.26，且 confidence 标注 low；预测方向（客胜轻微占优）与比赛实际走势（Hoffenheim 长时间领先、最终仅差 94 分钟一球）并不矛盾，错的是结果尾部而非推理质量。归因定为 match_variance：单球差比赛被补时第 91 分钟进球翻转为平局，属于不可约化的比赛内随机性，而非研究缺口或决策后新信息。",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Daichi Kamada 在 90+1 分钟打入绝平进球，10 人应战的 Crystal Palace 在欧联杯 1-1 战平 Hoffenheim。",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/ck87z2p1g5gzt",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-05T22:28:02Z",
+      "reliability_note": "BBC Sport 官方直播报道，主流专业媒体一级源；进球时间与红牌事实与多家源交叉一致。",
+      "observed_match_fact": "Kamada 90+1' 绝平，最终 1-1。"
+    },
+    {
+      "post_match_claim": "比分轨迹为 Hoffenheim 第 7 分钟由 Arthur Prass 早早破门 0-1，此后大部分时间客队领先，直到 Kamada 补时第 91 分钟才被扳平；Wharton 第 77 分钟被红牌罚下。",
+      "post_match_source_url": "https://www.bundesliga.com/en/bundesliga/news/crystal-palace-hoffenheim-live-europa-league-blog-preview-report-kamada-mateta-prass-39794",
+      "post_match_source_name": "Bundesliga.com（德国联赛官方）",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-11-06T02:45:00Z",
+      "reliability_note": "德甲官方媒体对德甲球队赛后报道，事件时间线（Prass 7'、Wharton 红牌 77'、Kamada 90+1'）权威且与 BBC/Sky 一致。",
+      "observed_match_fact": "进球：0-1 Prass 7'，1-1 Kamada 90'+1；红牌：Wharton 77'。"
+    },
+    {
+      "post_match_claim": "Hoffenheim 长时间掌控比赛并差点成为第二支在欧洲赛事客场击败 Palace 的客队，但错失扩大比分的机会——Kabak 半场前在 6 码处无人防守的头球顶偏；最终被补时绝平，到手 3 分变 1 分。",
+      "post_match_source_url": "https://www.theguardian.com/football/2026/nov/05/kamadas-late-leveller-rescues-point-for-10-man-crystal-palace-and-denies-hoffenheim",
+      "post_match_source_name": "The Guardian",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-06T06:09:00Z",
+      "reliability_note": "主流大报赛后深度报道，含具体比赛细节（Kabak 错失头球、主裁 Fesnic 出示红牌），叙述性证据质量高。",
+      "observed_match_fact": "Hoffenheim 1-0 领先至 90 分钟，未能杀死比赛，被 10 人 Palace 补时扳平。"
+    },
+    {
+      "post_match_claim": "Wharton 红牌一度让三连败压力下的主帅 Pierre Sage 面临又一场失利，但 Kamada 的补时进球为 10 人 Palace 拿下宝贵一分。",
+      "post_match_source_url": "https://www.skysports.com/football/news/13607111/crystal-palace-1-1-hoffenheim-daichi-kamada-snatches-late-equaliser-as-10-man-eagles-ease-pressure-on-pierre-sage",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-06T09:48:04Z",
+      "reliability_note": "Sky Sports 赛后报告，主流专业媒体；与 BBC/官方报告事实完全一致。",
+      "observed_match_fact": "Palace 10 人作战补时扳平 1-1。"
+    },
+    {
+      "post_match_claim": "水晶宫官方赛后报告确认 Kamada 伤停补时进球为球队赚得欧联杯宝贵一分，Hoffenheim 早段破门后长时间保持领先。",
+      "post_match_source_url": "https://www.cpfc.co.uk/news/match-reports/report-highlights-crystal-palace-hoffenheim-europa-league-november-2026/",
+      "post_match_source_name": "Crystal Palace FC 官网（cpfc.co.uk）",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-11-05T19:48:49Z",
+      "reliability_note": "主队俱乐部官方 match report，对自家赛事事实（进球者、时间、结果）最高可靠度。",
+      "observed_match_fact": "Palace 1-1 Hoffenheim，Kamada 伤停补时进球。"
+    }
+  ],
+  "missing_signal_candidates": []
+}
