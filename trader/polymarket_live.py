@@ -332,10 +332,7 @@ class PyClobV2Gateway:
             pagination = envelope.get("pagination") or {}
             cursor = pagination.get("next_cursor")
             if not cursor or not pagination.get("has_more"):
-                if len(page) == 0:
-                    break
-                if not cursor:
-                    break
+                break
         return rows
 
     def _collateral_balance(
