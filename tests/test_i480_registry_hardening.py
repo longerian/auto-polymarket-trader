@@ -44,15 +44,17 @@ from scripts.prepare_dual_judge import (  # noqa: E402
     write_identity_registry,
 )
 from scripts.respawn_missing_judges import ANY_ATTEMPT, _has_event  # noqa: E402
-from tests.test_i478_case_stability import (  # noqa: E402
-    CUTOFF,
-    DRIFTED_ID,
-    OLD_ID,
-    _assessment,
-    _bench,
-    _make_db,
-    _plan_digests,
-)
+try:  # pytest rootdir import (tests/ lacks __init__.py; absolute package
+    # path is unreliable across collection modes — issue #526)
+    from tests.test_i478_case_stability import (  # noqa: E402
+        CUTOFF, DRIFTED_ID, OLD_ID,
+        _assessment, _bench, _make_db, _plan_digests,
+    )
+except ImportError:  # pragma: no cover - direct script execution
+    from test_i478_case_stability import (  # noqa: E402
+        CUTOFF, DRIFTED_ID, OLD_ID,
+        _assessment, _bench, _make_db, _plan_digests,
+    )
 
 
 def _pinned_registry(bench: Path) -> Path:
