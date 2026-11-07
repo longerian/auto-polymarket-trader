@@ -388,6 +388,16 @@ OPEN_RETRY_INTERVAL_S = 2.0
 DATES_DATA_WAIT_TIMEOUT_S = 15.0
 DATES_DATA_POLL_INTERVAL_S = 1.5
 
+#: Issue #523 (2026-11-07): Understat answers EVERY league URL with a
+#: 26KB "We will come back soon" SVG placeholder page (HTTP 200, title
+#: "Understat.com", no datesData, no data-bearing scripts). This is a
+#: site-wide maintenance/shutdown — NOT a parser break and NOT the
+#: issue #213 render race. Detect it right after ``open`` and fail
+#: immediately with an explicit source_down diagnosis instead of
+#: burning the 15s poll loop and reporting a misleading
+#: "datesData is missing/undefined" (which reads like OUR bug).
+MAINTENANCE_MARKER = "We will come back soon"
+
 
 def _eval_output_missing(output: "str | None") -> bool:
     """True when an eval result indicates the variable is not (yet)
@@ -426,6 +436,23 @@ def fetch_understat_dates_data(
                     time.sleep(OPEN_RETRY_INTERVAL_S)
         if open_error is not None:
             raise open_error
+        # Issue #523: site-wide maintenance placeholder page — fail
+        # fast with the true diagnosis; retrying/polling is pointless.
+        body_text = do_run(
+            [
+                "eval",
+                "(document.body && document.body.innerText || "
+                "\"\").slice(0, 2000)",
+            ]
+        )
+        if MAINTENANCE_MARKER in (body_text or ""):
+            raise ProviderFetchError(
+                f"understat source is DOWN (maintenance placeholder "
+                f"\"{MAINTENANCE_MARKER}\" served for every league URL; "
+                f"confirmed site-wide since 2026-11-02) — not a parser "
+                f"issue, not a render race; refusing to poll/retry "
+                f"({league}/{season_year})"
+            )
         deadline = time.monotonic() + DATES_DATA_WAIT_TIMEOUT_S
         while True:
             output = do_run(["eval", "JSON.stringify(window.datesData)"])
