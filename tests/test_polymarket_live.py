@@ -608,10 +608,12 @@ def test_gateway_rejects_unsupported_signature_type():
 def test_gateway_falls_back_to_configured_funder_when_profile_unresolved():
     sdk_types = _fake_sdk_types()
 
-    class NoProxyHttp:
+    class GammaDownHttp:
         def get(self, url, *, params, follow_redirects=False):
             if url == "https://gamma-api.polymarket.com/public-profile":
-                return FakeResponse({})
+                # Issue #522 infra failure (421/timeout class): funder
+                # fallback is authorized for THIS state only.
+                raise RuntimeError("gamma 421 misdirected")
             if url == "https://data-api.polymarket.com/v2/positions":
                 assert params == {"user": PROXY, "sizeThreshold": 0}
                 return FakeResponse({"data": []})
@@ -631,16 +633,57 @@ def test_gateway_falls_back_to_configured_funder_when_profile_unresolved():
         CurrentReadOnlySdk(),
         sdk_types,
         sdk_factory=lambda signature_type, funder: BalanceSdk(),
-        http_client=NoProxyHttp(),
+        http_client=GammaDownHttp(),
         configured_funder=PROXY,
         configured_signature_type=1,
     )
 
     account = gateway.account_state()
 
-    # Issue #522: gamma unreachable/empty must not break account sync when
+    # Issue #522: gamma infra failure must not break account sync when
     # the configured funder (production proxy wallet) is available.
     assert account["profile_wallet"] == PROXY
+
+
+def test_gateway_does_not_fund_fallback_when_gamma_says_no_profile():
+    """Review #525 P2-1: gamma 200 + no proxyWallet is an authoritative
+    'unknown signer' verdict — configured_funder must NOT backfill it
+    (that would silently mask a misconfigured signer key)."""
+    sdk_types = _fake_sdk_types()
+
+    class NoProfileHttp:
+        def get(self, url, *, params, follow_redirects=False):
+            if url == "https://gamma-api.polymarket.com/public-profile":
+                return FakeResponse({})
+            if url == "https://data-api.polymarket.com/v2/positions":
+                assert params == {"user": SIGNER, "sizeThreshold": 0}
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/v2/value":
+                assert params == {"user": SIGNER}
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/v2/activity":
+                assert params == {"user": SIGNER, "limit": 500}
+                return FakeResponse({"data": [], "pagination": {"has_more": False, "next_cursor": None}})
+            raise AssertionError(f"unexpected url: {url}")
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=NoProfileHttp(),
+        configured_funder=PROXY,
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    # Fail-closed: no funder backfill on an authoritative no-profile.
+    assert account["profile_wallet"] is None
+    assert account["account_identity_reason"] == "proxy_unresolved"
 
 
 def test_gateway_rejects_proxy_type_when_profile_wallet_is_unresolved():

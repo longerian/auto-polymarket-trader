@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
 import logging
@@ -28,6 +29,29 @@ CLOB = "https://clob.polymarket.com"
 # health-check warning whenever gamma answers unhealthy (redirects, 421, 410).
 
 logger = logging.getLogger(__name__)
+
+# Review #525 P2-2: follow_redirects must not widen trust to arbitrary hosts.
+# A compromised/misrouted edge (the 2026-11-07 CloudFront 421 incident is the
+# live precedent) redirecting a Polymarket endpoint elsewhere must be refused
+# before its JSON feeds order/fee/identity paths. Shared with polymarket_live.
+_POLYMARKET_ALLOWED_HOSTS = frozenset(
+    {
+        "gamma-api.polymarket.com",
+        "data-api.polymarket.com",
+        "clob.polymarket.com",
+        "polymarket.com",
+        "www.polymarket.com",
+    }
+)
+
+
+def _assert_polymarket_host(response: Any, url: str) -> None:
+    final_url = str(getattr(response, "url", url) or url)
+    host = urlparse(final_url).hostname or urlparse(url).hostname or ""
+    if host.lower() not in _POLYMARKET_ALLOWED_HOSTS:
+        raise RuntimeError(
+            f"redirect left the Polymarket host allowlist: {url} -> {final_url}"
+        )
 
 SUPPORTED_LEAGUES = {
     "epl",
@@ -185,8 +209,13 @@ class PublicPolymarket:
                 response = self.http.get(
                     url, params=params, follow_redirects=True
                 )
-                _gamma_health_check(url, response)
+                _assert_polymarket_host(response, url)
+                # Review #525 P3-1: retryable statuses (429/5xx) alert once
+                # after the retry budget is exhausted, not on every attempt;
+                # non-retryable anomalies still alert immediately.
                 if is_retryable_http_status(response.status_code):
+                    if attempt == 2:
+                        _gamma_health_check(url, response)
                     header = getattr(response, "headers", None)
                     if header is not None:
                         raw_after = header.get("Retry-After")
@@ -199,6 +228,9 @@ class PublicPolymarket:
                                 pass
                     raise _RetryableStatus(response.status_code)
                 if response.status_code >= 400:
+                    # Review #525 P3-1: non-retryable anomalies (421/410/4xx)
+                    # alert immediately — they never enter the retry loop.
+                    _gamma_health_check(url, response)
                     # Issue #35 R3 (review P0/P1-4): non-retryable 4xx
                     # (401, 403, 404, 422, etc.) fail immediately via a
                     # distinct error that is NOT classified as retry-later.
@@ -225,6 +257,18 @@ class PublicPolymarket:
                     f"HTTP {exc.response.status_code}{': ' + reason if reason else ''}"
                 ) from exc
             except httpx.HTTPError as exc:
+                # Review #525 P3-2: transport failures (DNS/reset/timeout)
+                # never produce a response, so the response-based health
+                # check is skipped; alert here too so monitoring keyed on
+                # the health-check message cannot read 0 during a full
+                # gamma outage.
+                if url.startswith(GAMMA):
+                    logger.warning(
+                        "gamma health check failed: url=%s transport_error=%s "
+                        "(issue #522: gamma transport-layer outage)",
+                        url,
+                        type(exc).__name__,
+                    )
                 if not is_retryable_exception(exc):
                     raise public_data_unavailable_error() from exc
                 last_error = exc

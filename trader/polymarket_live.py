@@ -5,12 +5,14 @@ from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Protocol
+from urllib.parse import urlparse
 
 from trader.fees import (
     PlatformFeeDescriptor,
     parse_platform_fee_descriptor,
 )
 from trader.models import OrderDraft
+from trader.polymarket_public import _assert_polymarket_host
 
 POLYGON_CHAIN_ID = 137
 
@@ -274,9 +276,21 @@ class PyClobV2Gateway:
              which in production IS the proxy wallet. This keeps account
              sync working whenever gamma is unreachable.
         """
-        profile = self._gamma_public_profile(signer_address)
-        if profile is not None:
+        # P2-1 (review #525): only an infrastructure ERROR justifies the
+        # configured_funder fallback. A healthy gamma that answers 200 with
+        # no proxyWallet for this signer is an authoritative "unknown
+        # signer" verdict — falling back there would silently mask a
+        # misconfigured signer key (fail-open). Keep that path fail-closed.
+        state, profile = self._gamma_public_profile(signer_address)
+        if state == "ok":
             return profile
+        if state == "no_profile":
+            logger.warning(
+                "gamma public-profile answered 200 but has no proxyWallet "
+                "for signer; treating signer as unknown and NOT falling "
+                "back to configured funder (issue #522 review P2-1)"
+            )
+            return None
         candidate = _normalize_eth_address(self.configured_funder)
         if candidate is not None:
             logger.warning(
@@ -290,7 +304,10 @@ class PyClobV2Gateway:
         )
         return None
 
-    def _gamma_public_profile(self, signer_address: str) -> str | None:
+    def _gamma_public_profile(
+        self, signer_address: str
+    ) -> tuple[str, str | None]:
+        """Returns (state, wallet): state in {ok, no_profile, error}."""
         try:
             profile = _json_get(
                 self.http_client,
@@ -303,12 +320,12 @@ class PyClobV2Gateway:
                 "configured_funder fallback (issue #522)",
                 exc,
             )
-            return None
+            return "error", None
         if isinstance(profile, dict):
             proxy_wallet = _first(profile, "proxyWallet", "proxy_wallet")
             if proxy_wallet:
-                return str(proxy_wallet)
-        return None
+                return "ok", str(proxy_wallet)
+        return "no_profile", None
 
     @staticmethod
     def _unwrap_data(response: Any) -> Any:
@@ -524,6 +541,7 @@ def _with_derived_api_creds_retry_on(target: Any, operation):
 
 def _json_get(http_client: Any, url: str, params: dict[str, Any]) -> Any:
     response = http_client.get(url, params=params, follow_redirects=True)
+    _assert_polymarket_host(response, url)
     response.raise_for_status()
     return response.json()
 
