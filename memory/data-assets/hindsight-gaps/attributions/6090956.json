@@ -1,0 +1,42 @@
+{
+  "market_id": "6090956",
+  "attribution_type": "hindsight_source_ladder",
+  "generated_at": "2026-11-07T13:03:58.753Z",
+  "decision_cutoff_at": "2026-11-05T00:11:38.912381Z",
+  "settlement": {
+    "winning_outcome": "away",
+    "resolved_at": "2026-11-05T23:56:31Z",
+    "source": "gamma",
+    "score": "2-3"
+  },
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.26,
+    "away": 0.19
+  },
+  "prediction_error": {
+    "predicted_most_likely": "home",
+    "actual_outcome": "away",
+    "probability_assigned_to_actual_outcome": 0.19,
+    "error_direction": "home overvalued relative to away; away tail realized",
+    "severity": "moderate",
+    "notes": "The 0.19 away branch was explicitly acknowledged as live in the research contrary_case ('an away smash-and-grab is a live outcome'), and the final score 2-3 matches that low-scoring-tight-match scenario."
+  },
+  "attribution": {
+    "classification": "match_variance",
+    "rationale": "The research correctly identified the dominant risk factors: Sturm's defensive wobble (cup loss 2-3 at Lustenau, 1-1 at Wolfsberger), Celje's strong away-side form (2-2 vs Salzburg, 4-0 vs Nafta, 9 pts last 5), and the possibility of an away smash-and-grab. The away win materialized within a tail branch the model had priced at 0.19 and had explicitly not dismissed. No single ignored pre-match source or signal deterministically pointed to the away outcome; the evidence set was internally consistent and the contrary case covered the realized scenario. While feature nulls (Elo/injury/lineup) existed, none of the available evidence contradicts the qualitative picture that was already incorporated, so this is variance within a reasonable distribution rather than a research gap or misexecution of a known risk.",
+    "contrary_evidence_considered": "A research_gap classification was considered because the decision-time feature snapshot had null Elo/form/injury observations; however, the qualitative form evidence already reflected the signals that mattered (Sturm wobble, Celje momentum), so no specific pre-match information that would have materially raised P(away) was identifiable in or absent from the source ladder."
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "NK Celje beat Sturm Graz 3-2 away in UEL league-phase MD4 on 2026-11-05.",
+      "post_match_source_url": "gamma://resolution/6090956",
+      "post_match_source_name": "Polymarket resolution source (gamma)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-11-05T23:56:31+00:00",
+      "reliability_note": "Deterministic settlement fact supplied by hindsight envelope; score 2-3."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "attribution_class": "match_variance"
+}

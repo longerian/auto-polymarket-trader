@@ -1,0 +1,15 @@
+{
+  "market_id": "6091005",
+  "attribution_class": "execution_of_known_risk",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Celtic won 3-2 at home over Beşiktaş in UEL MD4 on 2026-11-05; pre-decision lean (home 0.42) matched the realized outcome.",
+      "post_match_source_url": "gamma://resolution/6091005",
+      "post_match_source_name": "Polymarket resolution source (gamma)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-11-05T23:59:46+00:00",
+      "reliability_note": "Deterministic settlement fact supplied by hindsight envelope; score 3-2; specialist attribution execution_of_known_risk with no missing signal candidates."
+    }
+  ],
+  "rationale": "Pre-decision research (researched_at 2026-11-05T18:10:12.340578Z) already assigned the highest probability to the winning outcome (home 0.42 > draw 0.28 > away 0.30), and the match result (Celtic 3-2 Beşiktaş, home win) is consistent with the home-lean thesis supported by cited evidence: Celtic domestic form (2-1 win at Hibernian), Beşiktaş's mixed away form (loss at Trabzonspor, draw at Kasımpaşa), and home advantage at Celtic Park. The known risks (Beşiktaş's unbeaten UEL campaign, superior squad depth, predicted XI with Nübel/Ndidi/Trossard/Vlahović) were explicitly documented in contrary_case and were outweighed by the home-lean factors. The low confidence (0.42) reflected execution of known risk: a narrow-margin 3-2 outcome within the anticipated variance band of a competitive, high-variance fixture. No missing pre-decision signal is implicated; external post-match evidence retrieval was unavailable (search provider HTTP 402, all outbound fetches blocked), but is not required because no prediction error exists."
+}

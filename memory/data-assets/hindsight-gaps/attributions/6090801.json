@@ -1,0 +1,64 @@
+{
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "GNK Dinamo Zagreb defeated Sunderland AFC 0-2 away at the Stadium of Light (UEFA Europa League league phase, 2026-11-05 20:00 UTC kickoff), confirming the away win by a two-goal margin.",
+      "post_match_source_url": "https://gamma-api.polymarket.com/markets/6090801",
+      "post_match_source_name": "Polymarket Gamma API market resolution (market 6090801, resolved 2026-11-05T23:59:43Z)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-05T23:59:43Z",
+      "reliability_note": "Deterministic settlement fact supplied by the orchestrator's hindsight_envelope_facts.py (source: gamma); treated as authoritative for outcome and score. External post-match media (club reports, pressers, match reports) were unreachable in this session: web search provider returned HTTP 402 and all web_fetch calls were blocked by the sandbox network policy, so no independent editorial corroboration could be collected; this is disclosed rather than substituted with unverified URLs."
+    },
+    {
+      "post_match_claim": "Dinamo Zagreb won 0-2 away, indicating they entered the fixture in materially stronger competitive condition than the generic 'Croatian champion prior' used at decision time; the research artifact explicitly recorded zero observable Dinamo data (null Elo, no recent form, no completed matches in the snapshot), and its own contrary_case warned that visible Dinamo form 'could justify away probabilities well above 0.35, potentially making away the modal outcome' — which is what the result suggests occurred.",
+      "post_match_source_url": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase",
+      "post_match_source_name": "UEL league-phase fixture feature snapshot",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-05T23:59:43+00:00",
+      "reliability_note": "pre-match fixture snapshot observation; post-match confirmation via settlement score 0-2"
+    },
+    {
+      "post_match_claim": "Sunderland's losing run extended into Europe (0-2 home defeat), showing their observed Premier League slide (1W/2D/6L, 7:17 goals) was a competition-agnostic weakness rather than a PL-only artifact; the artifact treated cross-competition translation as high uncertainty and had no UEFA Europa League 2026-27 results for either side, so it could not distinguish these hypotheses.",
+      "post_match_source_url": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase",
+      "post_match_source_name": "UEL league-phase fixture feature snapshot",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-05T23:59:43+00:00",
+      "reliability_note": "pre-match fixture snapshot observation; post-match confirmation via settlement score 0-2"
+    },
+    {
+      "post_match_claim": "No injury or lineup observations existed in the pre-match snapshot (artifact limitation: no_injuries_observation_visible / no_lineups_observation_visible); the away win by two goals is consistent with a non-weakened Dinamo XI and/or a weakened Sunderland XI, a discriminator that was entirely unavailable at decision time.",
+      "post_match_source_url": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#elo",
+      "post_match_source_name": "UEL league-phase fixture feature snapshot",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-05T23:59:43+00:00",
+      "reliability_note": "pre-match fixture snapshot observation; post-match confirmation via settlement score 0-2"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Dinamo Zagreb won 0-2 away, indicating they entered the fixture in materially stronger competitive condition than the generic 'Croatian champion prior' used at decision time; the research artifact explicitly recorded zero observable Dinamo data (null Elo, no recent form, no completed matches in the snapshot), and its own contrary_case warned that visible Dinamo form 'could justify away probabilities well above 0.35, potentially making away the modal outcome' — which is what the result suggests occurred.",
+      "pre_match_source_url": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase",
+      "pre_match_published_at": "2026-10-31T17:00:00+00:00",
+      "decision_cutoff_at": "2026-11-05T00:08:50.660018Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase"
+    },
+    {
+      "post_match_claim": "Sunderland's losing run extended into Europe (0-2 home defeat), showing their observed Premier League slide (1W/2D/6L, 7:17 goals) was a competition-agnostic weakness rather than a PL-only artifact; the artifact treated cross-competition translation as high uncertainty and had no UEFA Europa League 2026-27 results for either side, so it could not distinguish these hypotheses.",
+      "pre_match_source_url": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase",
+      "pre_match_published_at": "2026-10-31T17:00:00+00:00",
+      "decision_cutoff_at": "2026-11-05T00:08:50.660018Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase"
+    },
+    {
+      "post_match_claim": "No injury or lineup observations existed in the pre-match snapshot (artifact limitation: no_injuries_observation_visible / no_lineups_observation_visible); the away win by two goals is consistent with a non-weakened Dinamo XI and/or a weakened Sunderland XI, a discriminator that was entirely unavailable at decision time.",
+      "pre_match_source_url": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#elo",
+      "pre_match_published_at": "2026-09-13T03:24:18+00:00",
+      "decision_cutoff_at": "2026-11-05T00:08:50.660018Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#elo"
+    }
+  ],
+  "market_id": "6090801"
+}
