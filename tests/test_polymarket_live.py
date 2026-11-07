@@ -1,3 +1,4 @@
+import httpx
 import sys
 import types
 from datetime import UTC, datetime
@@ -372,7 +373,7 @@ def test_gateway_reads_authoritative_v2_platform_fee_descriptor():
         def __init__(self):
             self.calls = []
 
-        def get(self, url, *, params):
+        def get(self, url, *, params, follow_redirects=False):
             self.calls.append((url, params))
             if url.endswith("/markets-by-token/token-1"):
                 return FakeResponse({"condition_id": "condition-1"})
@@ -412,7 +413,7 @@ def test_gateway_fails_closed_when_platform_fee_is_unavailable(
     token_payload, market_payload
 ):
     class FeeHttp:
-        def get(self, url, *, params):
+        def get(self, url, *, params, follow_redirects=False):
             if "/markets-by-token/" in url:
                 return FakeResponse(token_payload)
             return FakeResponse(market_payload)
@@ -604,11 +605,49 @@ def test_gateway_rejects_unsupported_signature_type():
     assert account["account_identity_reason"] == "unsupported_signature_type"
 
 
+def test_gateway_falls_back_to_configured_funder_when_profile_unresolved():
+    sdk_types = _fake_sdk_types()
+
+    class NoProxyHttp:
+        def get(self, url, *, params, follow_redirects=False):
+            if url == "https://gamma-api.polymarket.com/public-profile":
+                return FakeResponse({})
+            if url == "https://data-api.polymarket.com/v2/positions":
+                assert params == {"user": PROXY, "sizeThreshold": 0}
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/v2/value":
+                assert params == {"user": PROXY}
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/v2/activity":
+                assert params == {"user": PROXY, "limit": 500}
+                return FakeResponse({"data": [], "pagination": {"has_more": False, "next_cursor": None}})
+            raise AssertionError(f"unexpected url: {url}")
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=NoProxyHttp(),
+        configured_funder=PROXY,
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    # Issue #522: gamma unreachable/empty must not break account sync when
+    # the configured funder (production proxy wallet) is available.
+    assert account["profile_wallet"] == PROXY
+
+
 def test_gateway_rejects_proxy_type_when_profile_wallet_is_unresolved():
     sdk_types = _fake_sdk_types()
 
     class NoProxyHttp:
-        def get(self, url, *, params):
+        def get(self, url, *, params, follow_redirects=False):
             if url == "https://gamma-api.polymarket.com/public-profile":
                 return FakeResponse({})
             if url == "https://data-api.polymarket.com/v2/positions":
@@ -631,7 +670,10 @@ def test_gateway_rejects_proxy_type_when_profile_wallet_is_unresolved():
         sdk_types,
         sdk_factory=lambda signature_type, funder: BalanceSdk(),
         http_client=NoProxyHttp(),
-        configured_funder=PROXY,
+        # issue #522: with a valid funder, gamma unreachability now
+        # backfills profile_wallet from configured_funder, so true
+        # proxy-unresolution requires a malformed funder too.
+        configured_funder="not-an-address",
         configured_signature_type=1,
     )
 
@@ -639,7 +681,7 @@ def test_gateway_rejects_proxy_type_when_profile_wallet_is_unresolved():
 
     assert account["profile_wallet"] is None
     assert account["balance_matches_configured_order"] is False
-    assert account["account_identity_reason"] == "proxy_unresolved"
+    assert account["account_identity_reason"] == "invalid_account_address"
 
 
 def test_gateway_rejects_malformed_configured_funder():
@@ -841,7 +883,7 @@ class FakeResponse:
 
 
 class FakePolymarketHttp:
-    def get(self, url, *, params):
+    def get(self, url, *, params, follow_redirects=False):
         if url == "https://gamma-api.polymarket.com/public-profile":
             assert params == {"address": SIGNER}
             return FakeResponse({"proxyWallet": PROXY})
@@ -915,7 +957,7 @@ def test_data_api_v2_envelope_unwrapped_for_positions_value_activity():
     sdk_types = _fake_sdk_types()
 
     class V2Http:
-        def get(self, url, *, params):
+        def get(self, url, *, params, follow_redirects=False):
             if url == "https://gamma-api.polymarket.com/public-profile":
                 return FakeResponse({"proxyWallet": PROXY})
             if url == "https://data-api.polymarket.com/v2/positions":
@@ -957,3 +999,150 @@ def test_data_api_v2_envelope_unwrapped_for_positions_value_activity():
     assert account["activities"] == [
         {"type": "TRADE", "size": "1.0", "usdcSize": "0.5"}
     ]
+
+
+def test_profile_wallet_falls_back_to_configured_funder_when_gamma_421():
+    """Issue #522: gamma 421 Misdirected must not break account sync.
+
+    Fallback chain: gamma public-profile → (no data-api/CLOB equivalent
+    exists, audited 2026-11-07) → configured_funder, which in production is
+    the proxy wallet itself.
+    """
+    sdk_types = _fake_sdk_types()
+
+    class Gamma421Http:
+        def __init__(self):
+            self.gamma_calls = 0
+
+        def get(self, url, *, params, follow_redirects=False):
+            if url == "https://gamma-api.polymarket.com/public-profile":
+                self.gamma_calls += 1
+                return Fake421Response()
+            if url == "https://data-api.polymarket.com/v2/positions":
+                assert params["user"] == PROXY
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/v2/value":
+                assert params["user"] == PROXY
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/v2/activity":
+                assert params["user"] == PROXY
+                return FakeResponse(
+                    {"data": [], "pagination": {"has_more": False, "next_cursor": None}}
+                )
+            raise AssertionError(f"unexpected url: {url}")
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    http = Gamma421Http()
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=http,
+        configured_funder=PROXY,
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    assert http.gamma_calls == 1
+    assert account["profile_wallet"] == PROXY
+    assert account["balance_matches_configured_order"] is True
+    assert account["account_identity_reason"] == "matched_proxy"
+
+
+def test_profile_wallet_falls_back_to_configured_funder_when_gamma_errors():
+    """Issue #522: transport errors (not just 421) also take the fallback."""
+    sdk_types = _fake_sdk_types()
+
+    class GammaDeadHttp:
+        def get(self, url, *, params, follow_redirects=False):
+            if url == "https://gamma-api.polymarket.com/public-profile":
+                raise RuntimeError("connection reset")
+            if url.startswith("https://data-api.polymarket.com/"):
+                return FakeResponse(
+                    {"data": [], "pagination": {"has_more": False, "next_cursor": None}}
+                )
+            raise AssertionError(f"unexpected url: {url}")
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "1000000", "allowance": "1000000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=GammaDeadHttp(),
+        configured_funder=PROXY,
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    assert account["profile_wallet"] == PROXY
+    assert account["cash"] == Decimal("1")
+    assert account["balance_matches_configured_order"] is True
+
+
+def test_profile_wallet_prefers_gamma_when_healthy():
+    """Issue #522: gamma stays the source of truth when reachable."""
+    sdk_types = _fake_sdk_types()
+
+    class HealthyGammaHttp:
+        def get(self, url, *, params, follow_redirects=False):
+            if url == "https://gamma-api.polymarket.com/public-profile":
+                return FakeResponse({"proxyWallet": PROXY})
+            if url == "https://data-api.polymarket.com/v2/positions":
+                assert params["user"] == PROXY
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/v2/value":
+                assert params["user"] == PROXY
+                return FakeResponse({"data": []})
+            if url == "https://data-api.polymarket.com/v2/activity":
+                assert params["user"] == PROXY
+                return FakeResponse(
+                    {"data": [], "pagination": {"has_more": False, "next_cursor": None}}
+                )
+            raise AssertionError(f"unexpected url: {url}")
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "1000000", "allowance": "1000000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=HealthyGammaHttp(),
+        configured_funder=OTHER,
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    assert account["profile_wallet"] == PROXY
+    assert account["balance_matches_configured_order"] is False
+    assert account["account_identity_reason"] == "funder_proxy_mismatch"
+
+
+class Fake421Response:
+    """httpx-like 421 Misdirected response."""
+
+    def __init__(self):
+        self.status_code = 421
+        self.reason_phrase = "Misdirected"
+        request = types.SimpleNamespace()
+        self.request = request
+
+    def raise_for_status(self):
+        raise httpx.HTTPStatusError(
+            "HTTP 421",
+            request=self.request,
+            response=httpx.Response(421, request=self.request),
+        )
+
+    def json(self):
+        return {}

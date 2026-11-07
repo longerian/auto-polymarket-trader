@@ -47,7 +47,7 @@ class FakeHttp:
         self.failures = list(failures or [])
         self.calls = []
 
-    def get(self, url, *, params=None):
+    def get(self, url, *, params=None, follow_redirects=False):
         self.calls.append(("GET", url, params))
         if self.failures:
             failure = self.failures.pop(0)
@@ -588,3 +588,35 @@ def test_parse_does_not_mutate_fixture(public_client_factory):
     public_client_factory().scan(("epl",), START, END)
 
     assert gamma == original
+
+
+def test_gamma_unhealthy_response_logs_health_warning(caplog):
+    """Issue #522: gamma /sports and /events have no CLOB/data-api
+    equivalent, so gamma stays the source of truth — but unhealthy gamma
+    responses (421, redirects, 410) must surface as health-check warnings
+    instead of failing silently."""
+    import logging as _logging
+
+    gamma, clob = load_payloads()
+    http = FakeHttp(gamma, clob)
+    client = PublicPolymarket(http, sleep=lambda _: None)
+    # Simulate the 421 response on the sports call by monkeypatching the
+    # transport return through the shared FakeHttp.
+    http.get = lambda url, params=None, follow_redirects=False: FakeResponse(
+        {"error": "misdirected"}, status_code=421
+    )
+    with caplog.at_level(_logging.WARNING, logger="trader.polymarket_public"):
+        with pytest.raises(Exception):
+            client.request_json(f"{GAMMA}/sports")
+    assert any("gamma health check failed" in record.message for record in caplog.records)
+
+
+def test_gamma_healthy_response_emits_no_warning(caplog):
+    import logging as _logging
+
+    gamma, clob = load_payloads()
+    http = FakeHttp(gamma, clob)
+    client = PublicPolymarket(http, sleep=lambda _: None)
+    with caplog.at_level(_logging.WARNING, logger="trader.polymarket_public"):
+        client.request_json(f"{GAMMA}/sports")
+    assert not caplog.records
