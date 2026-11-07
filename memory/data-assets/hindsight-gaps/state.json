@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-10-20T13:55:00Z",
-  "note": "2026-10-08 user decision: 3 stale stagings (4319490/4319528/4319505) discarded (moved to .staging-discarded-20261008/) for re-dispatch with 10/06 schema envelope; 4323343 missing-signals register row accepted as miss by user (high inherent variance noted, kept as lesson specimen). 2026-10-12 run: 4319505 re-dispatch a1 promoted+consumed (research_gap, 1 register entry); 4970385 reconciled from pre-existing promoted artifact 2026-10-11 09:05 +0800 (execution_of_known_risk, a3 spawn redundant); 4319528 a2 timed out again (staging absent at 120s, #341 bail-out). 2026-10-13 run: 4319528 a3 timed out at 120s (third consecutive, staging arrived LATE then failed validation post_match_evidence empty, exit 4, stays pending); 5009049 a1 timed out at 120s but staging arrived late, lifecycle promote succeeded (exit 0) and consumed: match_variance (8.4s record goal Neuer error, VAR offside disallow, Kane crossbar; no missing signal); 5009006 a1 timed out at 120s, staging absent at diagnose time (stays pending); 5114397 Coventry-Newcastle new error market registered from today's settlements. 2026-10-20 user decision: 4319528 abandoned (no attribution; 3x specialist timeouts #341, invalid staging already in .staging-discarded-20261016/); removed from pending.",
+  "updated_at": "2026-11-07T13:13:30.076Z",
+  "note": "2026-10-08 user decision: 3 stale stagings (4319490/4319528/4319505) discarded (moved to .staging-discarded-20261008/) for re-dispatch with 10/06 schema envelope; 4323343 missing-signals register row accepted as miss by user (high inherent variance noted, kept as lesson specimen). 2026-10-12 run: 4319505 re-dispatch a1 promoted+consumed (research_gap, 1 register entry); 4970385 reconciled from pre-existing promoted artifact 2026-10-11 09:05 +0800 (execution_of_known_risk, a3 spawn redundant); 4319528 a2 timed out again (staging absent at 120s, #341 bail-out). 2026-10-13 run: 4319528 a3 timed out at 120s (third consecutive, staging arrived LATE then failed validation post_match_evidence empty, exit 4, stays pending); 5009049 a1 timed out at 120s but staging arrived late, lifecycle promote succeeded (exit 0) and consumed: match_variance (8.4s record goal Neuer error, VAR offside disallow, Kane crossbar; no missing signal); 5009006 a1 timed out at 120s, staging absent at diagnose time (stays pending); 5114397 Coventry-Newcastle new error market registered from today's settlements. 2026-10-20 user decision: 4319528 abandoned (no attribution; 3x specialist timeouts #341, invalid staging already in .staging-discarded-20261016/); removed from pending. 2026-11-07 run: repaired runtime checkpoint — 11-06 UEL MD4 batch (7 markets) had been lost from state (registration written only to memory backup copy which was clobbered); reconstructed from daily reviews + delegations ledgers + promoted artifacts (verified on disk). 6090956/6090801/6091005 analyzed today via K3 specialist drain; 6091103 remains pending.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -328,56 +328,62 @@
       "date": "2026-10-11",
       "class": "match_variance",
       "note": "2026-10-13 run a1: 120s bounded-wait timeout, staging arrived late, lifecycle promote exit 0, consumed same run. 2-2 draw: Bundesliga-record 8.4s Fellhauer goal from Neuer kick-off error, 50' VAR offside disallowed Díaz equaliser, Kane crossbar — no pre-cutoff public signal; two mild pre-cutoff gaps (H2H Augsburg beat Bayern last season; absences presser 10/08) draw-neutral at best, class stays match_variance not research_gap; no missing_signal_candidates. Sources: fcaugsburg.de official club articles."
+    },
+    {
+      "market_id": "5009006"
+    },
+    {
+      "market_id": "5009117"
+    },
+    {
+      "market_id": "5009062"
+    },
+    {
+      "market_id": "5009024"
+    },
+    {
+      "market_id": "5057123"
+    },
+    {
+      "market_id": "5057134"
+    },
+    {
+      "market_id": "5065336"
+    },
+    {
+      "market_id": "5114397"
+    },
+    {
+      "market_id": "6061110",
+      "note": "11-06 UEL MD4, match_variance"
+    },
+    {
+      "market_id": "6060389",
+      "note": "11-06 UEL MD4, research_gap"
+    },
+    {
+      "market_id": "6060674",
+      "note": "11-06 UEL MD4, research_gap"
+    },
+    {
+      "market_id": "6090956",
+      "note": "11-07 drain, match_variance"
+    },
+    {
+      "market_id": "6090801",
+      "note": "11-07 drain, research_gap (2 register rows)"
+    },
+    {
+      "market_id": "6091005",
+      "note": "11-07 drain, no prediction error (execution_of_known_risk)"
     }
   ],
   "pending": [
     {
-      "market_id": "5009006",
-      "match": "TSG 1899 Hoffenheim vs. Hamburger SV",
-      "date": "2026-10-11",
-      "note": "2026-10-13 a1 120s timeout, staging absent at diagnose; awaiting drain"
-    },
-    {
-      "market_id": "5009117",
-      "match": "Manchester United FC vs. Tottenham Hotspur FC",
-      "date": "2026-10-11",
-      "note": "new error market resolved 2026-10-10T19:10:16Z (draw, pick home 0.57); awaiting drain"
-    },
-    {
-      "market_id": "5009062",
-      "match": "FC Lorient vs. Paris FC",
-      "date": "2026-10-11",
-      "note": "new error market resolved 2026-10-10T21:01:01Z (home won, pick away 0.46); awaiting drain"
-    },
-    {
-      "market_id": "5009024",
-      "match": "AS Monaco FC vs. Toulouse FC",
-      "date": "2026-10-11",
-      "note": "new error market resolved 2026-10-10T21:15:45Z (draw, pick home 0.60); awaiting drain"
-    },
-    {
-      "market_id": "5057123",
-      "match": "US Sassuolo Calcio vs. AC Milan",
-      "date": "2026-10-12",
-      "note": "new error market resolved 2026-10-11T18:23:31Z (draw, pick away); registered 2026-10-12 run; awaiting drain"
-    },
-    {
-      "market_id": "5057134",
-      "match": "Cagliari Calcio vs. Juventus FC",
-      "date": "2026-10-12",
-      "note": "new error market resolved 2026-10-11T21:01:17Z (draw, pick home; edge-sized-v2 lineage also missed); registered 2026-10-12 run; awaiting drain"
-    },
-    {
-      "market_id": "5065336",
-      "match": "Real Racing Club vs. Valencia CF",
-      "date": "2026-10-12",
-      "note": "new error market resolved 2026-10-11T21:15:46Z (draw, pick home); registered 2026-10-12 run; awaiting drain"
-    },
-    {
-      "market_id": "5114397",
-      "match": "Coventry City FC vs. Newcastle United FC",
-      "date": "2026-10-13",
-      "note": "new error market resolved 2026-10-12T21:12:17Z (home won, pick away 0.46; paper T2 settled -3.71); registered 2026-10-13 run; awaiting drain"
+      "market_id": "6091103",
+      "match": "MH Hapoel Be'er Sheva vs. OFI",
+      "date": "2026-11-06",
+      "note": "UEL MD4 error market, batch<=3 full on 11-07 run; next run drain"
     }
   ]
 }
