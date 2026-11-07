@@ -828,7 +828,12 @@ class TestGap6CliBootstrap:
         )
         assert result.returncode == 0, f"stderr: {result.stderr}"
         assert "Status: created" in result.stdout
-        assert "1.3.0" in result.stdout
+        # #526: version derives from the live config's highest released
+        # version (next_minor_version) — assert the dry-run echoes A
+        # shadow version rather than pinning a frozen literal.
+        import re as _re
+        m = _re.search(r"Shadow version: (\d+\.\d+\.\d+)", result.stdout)
+        assert m, f"no shadow version in stdout: {result.stdout}"
 
     def test_cli_invalid_proposal_fails(
         self, tmp_path: Path
@@ -1253,7 +1258,9 @@ class TestR2Gap4BlockedRetrySemantics:
             receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
         )
         assert r3.status is MaterializationStatus.CREATED
-        assert r3.shadow_version == "1.3.0"
+        # #526: the retry re-derives the same next version the original
+        # materialization used (config evolves past any frozen pin).
+        assert r3.shadow_version == r1.shadow_version
 
     def test_invalid_receipt_does_not_block_retry(
         self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
