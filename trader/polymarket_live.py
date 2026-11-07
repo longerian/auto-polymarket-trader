@@ -1,17 +1,22 @@
+import logging
 import os
 import re
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Protocol
+from urllib.parse import urlparse
 
 from trader.fees import (
     PlatformFeeDescriptor,
     parse_platform_fee_descriptor,
 )
 from trader.models import OrderDraft
+from trader.polymarket_public import _assert_polymarket_host
 
 POLYGON_CHAIN_ID = 137
+
+logger = logging.getLogger(__name__)
 
 
 class MissingCredentials(RuntimeError):
@@ -257,16 +262,70 @@ class PyClobV2Gateway:
         }
 
     def _resolve_profile_wallet(self, signer_address: str) -> str | None:
-        profile = _json_get(
-            self.http_client,
-            "https://gamma-api.polymarket.com/public-profile",
-            {"address": signer_address},
+        """Resolve the Polymarket proxy (profile) wallet for the signer.
+
+        Issue #522 fallback chain (gamma-api returned domain-wide 421
+        Misdirected on 2026-11-07):
+          1. gamma public-profile (source of truth when reachable) — now
+             with redirects followed (10/21 301 incident root cure);
+          2. data-api v2 profile — audited 2026-11-07: /v2/public-profile
+             is 404, /public-profile is 410, and no profile/proxy-wallet
+             endpoint exists on data-api v2 or CLOB, so this chain has no
+             intermediate rung left;
+          3. configured_funder — the POLYMARKET_FUNDER_ADDRESS from .env,
+             which in production IS the proxy wallet. This keeps account
+             sync working whenever gamma is unreachable.
+        """
+        # P2-1 (review #525): only an infrastructure ERROR justifies the
+        # configured_funder fallback. A healthy gamma that answers 200 with
+        # no proxyWallet for this signer is an authoritative "unknown
+        # signer" verdict — falling back there would silently mask a
+        # misconfigured signer key (fail-open). Keep that path fail-closed.
+        state, profile = self._gamma_public_profile(signer_address)
+        if state == "ok":
+            return profile
+        if state == "no_profile":
+            logger.warning(
+                "gamma public-profile answered 200 but has no proxyWallet "
+                "for signer; treating signer as unknown and NOT falling "
+                "back to configured funder (issue #522 review P2-1)"
+            )
+            return None
+        candidate = _normalize_eth_address(self.configured_funder)
+        if candidate is not None:
+            logger.warning(
+                "gamma public-profile unavailable; falling back to "
+                "configured funder as proxy wallet (issue #522)"
+            )
+            return candidate
+        logger.warning(
+            "gamma public-profile unavailable and no configured funder; "
+            "proxy wallet unresolved (issue #522)"
         )
+        return None
+
+    def _gamma_public_profile(
+        self, signer_address: str
+    ) -> tuple[str, str | None]:
+        """Returns (state, wallet): state in {ok, no_profile, error}."""
+        try:
+            profile = _json_get(
+                self.http_client,
+                "https://gamma-api.polymarket.com/public-profile",
+                {"address": signer_address},
+            )
+        except Exception as exc:
+            logger.warning(
+                "gamma public-profile request failed (%s); trying "
+                "configured_funder fallback (issue #522)",
+                exc,
+            )
+            return "error", None
         if isinstance(profile, dict):
             proxy_wallet = _first(profile, "proxyWallet", "proxy_wallet")
             if proxy_wallet:
-                return str(proxy_wallet)
-        return None
+                return "ok", str(proxy_wallet)
+        return "no_profile", None
 
     @staticmethod
     def _unwrap_data(response: Any) -> Any:
@@ -481,7 +540,8 @@ def _with_derived_api_creds_retry_on(target: Any, operation):
 
 
 def _json_get(http_client: Any, url: str, params: dict[str, Any]) -> Any:
-    response = http_client.get(url, params=params)
+    response = http_client.get(url, params=params, follow_redirects=True)
+    _assert_polymarket_host(response, url)
     response.raise_for_status()
     return response.json()
 

@@ -5,13 +5,53 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
+import logging
 
 from trader.models import FootballMarket, MarketResolution, Outcome, OutcomeQuote
 
 GAMMA = "https://gamma-api.polymarket.com"
 CLOB = "https://clob.polymarket.com"
+
+# Issue #522 (2026-11-07): gamma-api.polymarket.com returns 421 Misdirected on
+# every path (CloudFront INFDEFI-3045 routing change). Endpoint replacement
+# audit against surviving hosts:
+#   - clob.polymarket.com/markets + /sampling-markets: 200 but server-side
+#     filtering params (tag_id, active, closed, start_time_min, etc.) are
+#     silently ignored — the same ascending-id page returns regardless — and
+#     rows lack sportsMarketType / teams / event grouping / league tag ids,
+#     so football-event discovery and events/{id} aggregation have NO CLOB
+#     equivalent. clob /events is 404.
+#   - data-api.polymarket.com/v2: /events and /sports are 404; v1 /events 410.
+# Consequence: GAMMA calls below are retained and request_json emits a
+# health-check warning whenever gamma answers unhealthy (redirects, 421, 410).
+
+logger = logging.getLogger(__name__)
+
+# Review #525 P2-2: follow_redirects must not widen trust to arbitrary hosts.
+# A compromised/misrouted edge (the 2026-11-07 CloudFront 421 incident is the
+# live precedent) redirecting a Polymarket endpoint elsewhere must be refused
+# before its JSON feeds order/fee/identity paths. Shared with polymarket_live.
+_POLYMARKET_ALLOWED_HOSTS = frozenset(
+    {
+        "gamma-api.polymarket.com",
+        "data-api.polymarket.com",
+        "clob.polymarket.com",
+        "polymarket.com",
+        "www.polymarket.com",
+    }
+)
+
+
+def _assert_polymarket_host(response: Any, url: str) -> None:
+    final_url = str(getattr(response, "url", url) or url)
+    host = urlparse(final_url).hostname or urlparse(url).hostname or ""
+    if host.lower() not in _POLYMARKET_ALLOWED_HOSTS:
+        raise RuntimeError(
+            f"redirect left the Polymarket host allowlist: {url} -> {final_url}"
+        )
 
 SUPPORTED_LEAGUES = {
     "epl",
@@ -166,8 +206,16 @@ class PublicPolymarket:
         retry_after_seconds: float | None = None
         for attempt in range(3):
             try:
-                response = self.http.get(url, params=params)
+                response = self.http.get(
+                    url, params=params, follow_redirects=True
+                )
+                _assert_polymarket_host(response, url)
+                # Review #525 P3-1: retryable statuses (429/5xx) alert once
+                # after the retry budget is exhausted, not on every attempt;
+                # non-retryable anomalies still alert immediately.
                 if is_retryable_http_status(response.status_code):
+                    if attempt == 2:
+                        _gamma_health_check(url, response)
                     header = getattr(response, "headers", None)
                     if header is not None:
                         raw_after = header.get("Retry-After")
@@ -180,6 +228,9 @@ class PublicPolymarket:
                                 pass
                     raise _RetryableStatus(response.status_code)
                 if response.status_code >= 400:
+                    # Review #525 P3-1: non-retryable anomalies (421/410/4xx)
+                    # alert immediately — they never enter the retry loop.
+                    _gamma_health_check(url, response)
                     # Issue #35 R3 (review P0/P1-4): non-retryable 4xx
                     # (401, 403, 404, 422, etc.) fail immediately via a
                     # distinct error that is NOT classified as retry-later.
@@ -206,6 +257,18 @@ class PublicPolymarket:
                     f"HTTP {exc.response.status_code}{': ' + reason if reason else ''}"
                 ) from exc
             except httpx.HTTPError as exc:
+                # Review #525 P3-2: transport failures (DNS/reset/timeout)
+                # never produce a response, so the response-based health
+                # check is skipped; alert here too so monitoring keyed on
+                # the health-check message cannot read 0 during a full
+                # gamma outage.
+                if url.startswith(GAMMA):
+                    logger.warning(
+                        "gamma health check failed: url=%s transport_error=%s "
+                        "(issue #522: gamma transport-layer outage)",
+                        url,
+                        type(exc).__name__,
+                    )
                 if not is_retryable_exception(exc):
                     raise public_data_unavailable_error() from exc
                 last_error = exc
@@ -573,6 +636,35 @@ class _RetryableStatus(Exception):
     def __init__(self, status_code: int):
         super().__init__(f"HTTP {status_code}")
         self.status_code = status_code
+
+
+# Issue #522: gamma has no surviving equivalent host for /sports and
+# /events (CLOB and data-api lack league filtering, teams, event grouping,
+# and sportsMarketType), so gamma remains the source of truth. But gamma is
+# currently unstable (domain-wide 421 / redirects), so every response from
+# gamma is health-checked and anomalies are logged as actionable warnings —
+# silent degraded scans must not go unnoticed until a cron fails.
+_GAMMA_HEALTHY_STATUSES = frozenset({200})
+
+
+def _gamma_health_check(url: str, response: Any) -> None:
+    if not url.startswith(GAMMA):
+        return
+    status_code = getattr(response, "status_code", None)
+    if status_code in _GAMMA_HEALTHY_STATUSES:
+        return
+    history = getattr(response, "history", None) or ()
+    redirect_chain = " -> ".join(
+        str(getattr(redirect, "status_code", "?")) for redirect in history
+    )
+    logger.warning(
+        "gamma health check failed: url=%s status=%s redirects=%s "
+        "(issue #522: gamma-api domain-wide degradation; /sports and /events "
+        "have no CLOB/data-api equivalent — see polymarket_public.py header)",
+        url,
+        status_code,
+        redirect_chain or "none",
+    )
 
 
 def _first_text(data: dict[str, Any], keys: tuple[str, ...]) -> str:
