@@ -1,0 +1,52 @@
+{
+ "market_id": "nomatch_m003_Cagliari_vs_Frosinone",
+ "match": "Cagliari vs Frosinone",
+ "kickoff": "2026-11-07T14:00:00.000Z",
+ "records": [
+  {
+   "team_name": "Cagliari",
+   "player": "Obert",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "Cagliari 5 人缺阵——Obert 停赛 + Fadera/Aurelio/Nzola 伤 + Mina 存疑",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794052800820:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Cagliari",
+   "player": "Fadera",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Fadera/Aurelio/Nzola 伤",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794052800820:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Cagliari",
+   "player": "Aurelio",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Fadera/Aurelio/Nzola 伤",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794052800820:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Cagliari",
+   "player": "Nzola",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Fadera/Aurelio/Nzola 伤",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794052800820:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Cagliari",
+   "player": "Mina",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "Mina 存疑",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794052800820:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

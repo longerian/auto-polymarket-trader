@@ -1,0 +1,17 @@
+{
+ "week": "2026-W45",
+ "window_start": "2026-11-01T13:02:22.870Z",
+ "window_end": "2026-11-08T13:00:00Z",
+ "source": "OpenClaw session history (agent:main:discord:channel:1535132427918385212) via sessions_history — message read tool unavailable in isolated cron context; archived from delivery transcripts with idempotency/delivery ids",
+ "total_messages": 32,
+ "t2_messages": 23,
+ "t24_messages": 0,
+ "research_messages": 9,
+ "matches_covered": 19,
+ "matches_with_market_id": 14,
+ "matches_without_market_id": 5,
+ "discarded_post_kickoff": 0,
+ "structured_matches": 19,
+ "structured_player_records": 133,
+ "notes": "本窗口消息集中在 2026-11-07/08（周六/周日赛前批次）；全部 T-2 dispatcher 消息发布于开球前 1.3-2.0 小时，无一开球后消息。9 条非场次消息（每日扫描报告×3、复盘、ingest、备份日志、工具故障通告等）归档于 0nomatch_ops_daily_reports.json 作研究上下文。伤停结构化提取覆盖全部 19 场，133 条球员记录（injury/suspension/doubt/return/rest）。"
+}

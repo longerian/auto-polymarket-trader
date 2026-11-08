@@ -1,0 +1,13 @@
+{
+ "market_id": "6171740",
+ "match": "RB Leipzig vs FC Augsburg",
+ "kickoff_bj": "2026-11-07T14:30:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794054600823:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T12:35:02.603Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 20:30（北京时间）\n\n**认领候选**：m007 — RB Leipzig vs FC Augsburg（德甲，今晚 22:30 开球，market 6171740）\n\n**最终决策**：approve_trade ✅ → daily-auto-execute 全部 gates 通过（eligible），**纸盘订单** `paper-daily-20261106T000024Z-m007-t2-a290af6fb5e6-1_1_1-conservative-1794054864`（PAPER 状态，BUY home @0.69 限价，target 8.67 份，max loss $6.08）\n\n**T-2 复核要点**（必查项已全部刷新）：\n- **伤停/停赛**：Augsburg 三名中卫全缺（Banks 膝伤、Brackelmann 脑震荡、Juma Bah 停赛），被迫 Gouweleeuw/Keitel/Matsima 临时三中卫；Leipzig 缺 Guiu（腿筋）、Ouedraogo（肩），Nusa/Finkgrafe 存疑但有替补\n- **近况/当季 form**（对应 Sassuolo 案例必查项）：Leipzig 主场联赛全胜零失球、积分第 4；Augsburg 联赛 6 轮不胜、第 10\n- **轮换/欧战负荷**（Villa/Paderborn 案例必查项）：Leipzig 周中欧冠 2-3 负曼城（体能+主帅压力计入 contrary case，未 veto）\n- **首发**：预测首发已双源交叉（Sports Mole + fussballnationalmannschaft 当日更新）；官方名单开赛前 1 小时才出\n- **天气**：莱比锡 8°C 晴、微风、无降水，无实质影响\n- **H2H**：sofascore/fotmob API 均被封锁，未能独立复核，已写入 limitations；因此置信度压制为 **medium**（非 high）\n\n**置信度**：medium，ranking home > draw > away，与市场（~0.68）aligned。终态 terminal_completed，session 结束。"
+  }
+ ]
+}

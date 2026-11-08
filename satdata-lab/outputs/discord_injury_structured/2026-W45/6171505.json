@@ -1,0 +1,61 @@
+{
+ "market_id": "6171505",
+ "match": "Arsenal FC vs Hull City AFC",
+ "kickoff": "2026-11-07T15:00:00.000Z",
+ "records": [
+  {
+   "team_name": "Arsenal",
+   "player": "Saka",
+   "type": "injury",
+   "detail": "腿筋",
+   "quote": "Arsenal 仅缺 Saka（腿筋）+ Dowman（停赛）",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794056401263:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Arsenal",
+   "player": "Dowman",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "Dowman（停赛）",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794056401263:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Arsenal",
+   "player": "Saliba",
+   "type": "return",
+   "detail": "接近复出",
+   "quote": "Saliba 接近复出",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794056401263:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Hull",
+   "player": "Matazo",
+   "type": "injury",
+   "detail": "ACL",
+   "quote": "Hull 缺 7 人（Matazo ACL、Targett、Crooks 停赛等）",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794056401263:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Hull",
+   "player": "Targett",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Targett",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794056401263:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Hull",
+   "player": "Crooks",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "Crooks 停赛",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794056401263:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

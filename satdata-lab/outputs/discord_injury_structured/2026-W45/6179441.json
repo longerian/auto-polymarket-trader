@@ -1,0 +1,61 @@
+{
+ "market_id": "6179441",
+ "match": "CA Osasuna vs Athletic Club",
+ "kickoff": "2026-11-07T17:30:00.000Z",
+ "records": [
+  {
+   "team_name": "Athletic",
+   "player": "Guruzeta",
+   "type": "injury",
+   "detail": "ACL 缺阵",
+   "quote": "Guruzeta（ACL）、Sannadi、Paredes 三人缺阵",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794065401000:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Athletic",
+   "player": "Sannadi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Sannadi",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794065401000:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Athletic",
+   "player": "Paredes",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Paredes",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794065401000:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Athletic",
+   "player": "Galarreta",
+   "type": "return",
+   "detail": "复出",
+   "quote": "Galarreta 复出",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794065401000:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Osasuna",
+   "player": "Herrando",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Osasuna 缺 Herrando/Aimar Oroz",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794065401000:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Osasuna",
+   "player": "Aimar Oroz",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Herrando/Aimar Oroz",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794065401000:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

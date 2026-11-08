@@ -1,0 +1,19 @@
+{
+ "market_id": "6171505",
+ "match": "Arsenal FC vs Hull City AFC",
+ "kickoff_bj": "2026-11-07T15:00:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794056401263:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T13:06:37.134Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 21:04（北京时间）\n\n**认领候选**：m009 — Arsenal FC vs Hull City AFC（EPL 第10轮，酋长球场，北京时间 23:00 开球；run_id `t2-e0a0dc8a66c35bdc86517f50`）\n\n**T-2 研究完成**（medium confidence，ranking home > draw > away，与市场 86c/10c/4c 对齐）：\n- 主队近况（missing-signals 必查项）：Arsenal 榜首 24 分（8胜1负）、四连胜、主场 17 连胜、对升班马近 30 场 28 胜——无一被市场低估\n- 伤停刷新：Arsenal 仅缺 Saka（腿筋）+ Dowman（停赛），Saliba 接近复出，预计全主力；Hull 缺 7 人（Matazo ACL、Targett、Crooks 停赛等），近 5 轮不胜、连续 7 场失球\n- 欧战夹击（必查项）：Arsenal 周中欧冠已在布拉格大幅轮换，主力得到休息，无体能折扣\n- 教练 H2H（必查项）：Arteta 与 Jakirović 无历史交锋，不适用\n- 天气：伦敦多云 10°C、低降雨概率，无实质影响\n\n**最终决策与结果**：\n- 阶梯到达 approve_trade：football_1x2_bounded_loss v1.1.1 conservative，BUY home @ 0.86 限价，目标 $7.01，最大损失 $6.07\n- ❌ **订单未提交**。第一次 `daily-auto-execute` 在 preflight 阶段被 Polymarket data-api **429 Too Many Requests** 拒绝（PreSubmissionFailure，远程零副作用）；退避 45 秒重试时返回 `claim_ownership_lost / claim_token_superseded`——租约已被更新的 dispatcher tick 接管\n- 按 session_action==stop 契约，本 session 立即终止，不再调用 t2-dispatch；下一个固定 tick 拥有恢复权（研究 JSON 已落盘为持久检查点，候选 m009 不会重做研究）\n\n**无 missed、无纸盘订单号**。建议人工关注 data-api 限流频率与该候选的下一 tick 恢复。"
+  },
+  {
+   "id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794057300879:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T13:16:09.933Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 21:15（北京时间）\n\n**认领候选**：m009 / market 6171505（workflow wf-20261106T000024Z-8368802ed64c，claim run t2-e0a0dc8a66c35bdc86517f50，claim_count 2）\n\n**最终决策**：approve_trade → daily-auto-execute 已执行（执行模式 auto，preflight 全部 gates 通过，ready=true）\n\n**T-2 复核要点**：\n- 阶梯首步直接产出精确 approve_trade snapshot，无需重做 research ladder；T-24/T-2 finalize digest 均已覆盖\n- 策略：football_1x2_bounded_loss v1.1.1 conservative，BUY home @ limit 0.86（ask 0.85），size 7.01，max_loss 6.07（20% 风险预算），最坏手续费 0.042\n- 账户：cash 749.04，equity 759.51，持仓 3，无挂单；策略策略 id daily-20261106T000024Z-m009-t2-34d5e0de01de-1_1_1-conservative\n\n**纸盘订单号**：`paper-daily-20261106T000024Z-m009-t2-34d5e0de01de-1_1_1-conservative-1794057342`（remote_status=PAPER，policy status=eligible）\n\n⚠️ **异常提示**：auto-execute 返回 `submitted_unverified`，blocker 为 \"automatic post-submit synchronization failed\"（required_action=diagnose_auto_halt，session_reason=auto_execute_not_clean）。订单已提交但提交后同步未干净完成，session 已按契约 stop，本次不再继续 dispatch。建议人工跑一次同步/诊断确认订单状态。"
+  }
+ ]
+}

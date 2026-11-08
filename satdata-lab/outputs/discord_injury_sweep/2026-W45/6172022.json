@@ -1,0 +1,13 @@
+{
+ "market_id": "6172022",
+ "match": "Nottingham Forest vs Manchester City",
+ "kickoff_bj": "2026-11-07T17:30:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794065400830:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T15:32:54.799Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 23:30（北京时间）\n\n**认领候选**：m014 — Nottingham Forest vs Manchester City（EPL，City Ground，北京时间 11-08 01:30 开球，market 6172022）\n\n**T-2 复核要点**（3 家独立信源：Sports Mole / The Standard / SI）：\n- Forest 深陷降级区（9 轮 6 分、Glasner 任内仅 1 胜），主场 4 战全败且 0 进球、跨赛季主场 6 场不胜\n- 伤停：Forest 缺 Savona（膝）、Dominguez（肌肉复发，约 8 周），Igor Jesus 存疑；曼城仅 Semenyo（膝，至 12 月）+ O'Reilly 存疑，预测回调欧冠首发（Dias/Guehi/Gvardiol/Doku）\n- H2H：Forest 升超后 9 次交锋曼城 6 胜；曼城联赛两连败但欧冠 3-2 胜莱比锡反弹，防守 7 场无零封为风险项\n- missing-signals 必查项已刷新：当季状态、伤停名单、H2H、欧战周负荷（曼城周三客战莱比锡，72h 恢复）均覆盖；无 illness/换帅信号命中\n- 研究结论：away > draw > home，medium confidence，与市场一致（away 0.57-0.58）\n\n**最终决策**：T-2 阶梯走通至 approve_trade 精确快照（BUY away YES @0.58，size 10.26，max loss 6.08 USDC，conservative 模式，preflight 全绿）。\n\n**执行结果**：❌ daily-auto-execute 被 halt —— **\"automatic trading is halted by an open diagnostic\"**（存在未关闭的 diagnostic，自动交易全局暂停）。未提交任何订单，session_action=stop，按契约本 session 终止、不再认领后续候选。\n\n**需要人工**：关闭 open diagnostic 后由下一个 tick 重试（候选研究已落盘，durable checkpoint 完好）。纸盘/真实订单号：无（被拦截）。"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_m019_PSG_vs_Troyes",
+ "match": "Paris Saint-Germain FC vs ES Troyes AC",
+ "kickoff_bj": "2026-11-07T20:05:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794075300892:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T18:18:08.236Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-08 02:15（北京时间）\n\n**认领候选**：m019 — Paris Saint-Germain FC vs ES Troyes AC（Ligue 1，开球北京 11-08 04:05，run_id `t2-b3d001b0d15e584004bf31ab`）\n\n**T-2 研究与复核要点**（已完成 source ladder：法语优先 + 官方源，missing-signals 登记表 Ligue 1 条目已刷新检索）：\n- **PSG 6 名核心缺阵**：俱乐部周五官方医疗公报确认 Hakimi 轮休、Akliouche 小腿伤缺阵（周中对 Villarreal 受伤），Dembélé/Marquinhos/Nuno Mendes 伤缺、Kvaratskhelia 术后长期缺席；预计首发大幅轮换（Zaïre-Emery 客串右后卫）\n- **Troyes 锋线也缺人**（Nkada 上轮受伤、Koné 长期伤缺），但近两轮不败（0-0 Toulouse、2-0 Le Mans），有望追 2013 年以来首个连续三场零封\n- **市场对比**：PSG 主场对 Troyes 历史 9胜2平0负、主场 53 连场进球、各项赛事十连胜（周中 0-6 Villarreal）；Troyes 升班马 16 名仅 8 分\n- 天气（多云 12°C 无雨）与旅行因素无实质影响；无换帅/病毒类信号命中\n- 结论 ranking home > draw > away，与市场一致，置信度 medium（六核心缺阵+国际比赛日前松懈风险压低了置信度）\n\n**最终决策**：研究通过 → preflight 全部 gate 通过（conservative 模式，BUY home @0.85，size 7.09，max_loss $6.07）→ 到达 approve_trade snapshot → 执行 daily-auto-execute。\n\n**执行结果**：⛔ **halted — “automatic trading is halted by an open diagnostic”**。存在未关闭的诊断熔断，策略层直接拒绝，**未提交任何真实订单**（remote_order_id=null，纸盘无订单号）。session_action=stop，本次 tick 结束，不再认领后续候选（队列中 6163547 / 6179536 留待下个 tick）。\n\n⚠️ 请人工检查开放中的 diagnostic 熔断（建议用 polymarket-trader-ops-triage 流程定位），关闭后自动交易即可恢复。"
+  }
+ ]
+}

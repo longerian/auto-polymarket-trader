@@ -1,0 +1,13 @@
+{
+ "market_id": "6171455",
+ "match": "1. FSV Mainz 05 vs FC Bayern München",
+ "kickoff_bj": "2026-11-07T14:30:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T12:35:03.564Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 20:30（北京时间）\n\n**认领候选**：m005 — 1. FSV Mainz 05 vs FC Bayern München（德甲第9轮，北京时间 22:30 开球，market 6171455）\n\n**最终决策**：approve_trade → 已自动执行（paper 模式）\n- 📄 纸盘订单号：`paper-daily-20261106T000024Z-m005-t2-edf34fd79ab2-1_1_1-conservative-1794054831`\n- 策略：football_1x2_bounded_loss（conservative v1.1.1）｜BUY Away Yes 7.70 份 @ 限价 0.78｜最大损失 6.07 USDC（0.8% equity）｜全部 policy gates eligible\n\n**T-2 复核要点**（相对 T-24 的刷新）：\n- **Musiala 疑问已定案**：从“存疑”转为确认缺阵（11-07 比赛日名单与 Díaz/Gnabry/Saibari/Ndiaye 同列缺席），但 Kane/Neuer/Olise 核心首发\n- **Mainz 伤停不变**：Kohr/Ruoppi/Silas 伤、Posch/Mwene 停赛，主场赛季不胜（4 战 1 分）依旧\n- **新增非实质变化**：主帅 Kompany 缺席由助教 Danks 代掌；Davies 可能轮休/位置前移\n- **天气**：MEWA Arena 4-9°C、微风（5-11 km/h）、低降雨概率——无实质影响\n- missing-signals 登记表无同场景命中（非欧战轮换场景）；首发为三源一致的预测阵（官方名单开球前1小时发布），故置信度保持 medium，与市场 ~0.77 away 对齐\n\nsession 已达终态（terminal_completed），本次 tick 结束。"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "market_id": "nomatch_m018_Valencia_vs_Real_Madrid",
+ "match": "Valencia CF vs Real Madrid CF",
+ "kickoff": "2026-11-07T20:00:00.000Z",
+ "records": [
+  {
+   "team_name": "Valencia",
+   "player": "Van Oevelen",
+   "type": "injury",
+   "detail": "伤停（四名之一）",
+   "quote": "四名伤停（Van Oevelen/Otorbi/Diego López/Canós）",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794074401246:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Valencia",
+   "player": "Otorbi",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "Otorbi",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794074401246:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Valencia",
+   "player": "Diego López",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "Diego López",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794074401246:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Valencia",
+   "player": "Canós",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "Canós",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794074401246:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Real Madrid",
+   "player": "Carvajal",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "皇马缺阵 Carvajal/Alaba/Rüdiger + Lunin 停赛",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794074401246:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Real Madrid",
+   "player": "Alaba",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Alaba",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794074401246:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Real Madrid",
+   "player": "Rüdiger",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Rüdiger",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794074401246:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Real Madrid",
+   "player": "Lunin",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "Lunin 停赛",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794074401246:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

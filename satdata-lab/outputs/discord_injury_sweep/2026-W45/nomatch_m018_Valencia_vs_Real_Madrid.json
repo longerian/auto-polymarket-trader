@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_m018_Valencia_vs_Real_Madrid",
+ "match": "Valencia CF vs Real Madrid CF",
+ "kickoff_bj": "2026-11-07T20:00:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794074401246:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T18:03:51.926Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-08 02:10（北京时间）\n\n**认领候选**：m018 — Valencia CF vs Real Madrid CF（西甲 J12，开球 11-08 04:00 北京时间）\n\n**最终决策**：approve_trade（away 第一，confidence medium，与市场 0.78/0.14/0.07 一致）→ 但 auto-execute 被系统挂起，**未下单**\n\n**T-2 复核要点**（missing-signals 必查项已全部刷新）：\n- 皇马七连胜（联赛4连胜）、取胜可暂登顶；瓦伦第19位、主场赛季6战不胜、四名伤停（Van Oevelen/Otorbi/Diego López/Canós）\n- H2H 已核实：近10次交锋皇马7胜，上季双杀 6-0\n- 皇马缺阵 Carvajal/Alaba/Rüdiger + Lunin 停赛；穆帅公开确认轮换（Konaté/Huijsen 首发、Trent/Carreras 边卫轮换），7天3赛全客场，但攻击三叉戟 Bellingham/Mbappé/Diomande 保持\n- 无 illness 披露；天气晴 18°C 无影响\n- confidence 只给 medium：皇马后防轮换 + 瓦伦五后卫低位存在平局尾部风险\n\n**纸盘订单**：无 —— daily-auto-execute 返回 halted：`automatic trading is halted by an open diagnostic`（策略 daily-20261106T000024Z-m018-t2-b404af985c02-1_1_1-conservative，拟 BUY away @0.79 × 7.61 股、最大损失 6.08 USDC，preflight 全部 gates 通过，快照 19:59Z 过期）。无远程写入发生。需人工检查 open diagnostic 状态后决定是否补单。"
+  }
+ ]
+}

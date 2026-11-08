@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_m006_Dortmund_vs_Elversberg",
+ "match": "多特蒙德 vs 埃尔沃斯堡",
+ "kickoff_bj": "2026-11-07T14:30:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794054601316:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T12:34:22.166Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 20:31（北京时间）\n\n**认领候选**：m006 — 多特蒙德 vs 埃尔沃斯堡（德甲第 9 轮，北京时间今晚 22:30 开球）\n\n**最终决策**：approve_trade → 已自动提交纸盘订单 ✅\n\n**T-2 复核要点**：\n- 必查项刷新（missing-signals 德甲条目）：伤停名单与 H2H 已覆盖——Guirassy 大腿拉伤缺阵（Kovac 周五发布会确认，Ruhr24/sport.de 多源交叉），Silva 顶替；Elversberg 主力边卫 Gyamerah（肌纤维撕裂）+ Seifert + Darvich 多人伤缺\n- 主队：联赛最佳防守（9 轮丢 6 球）、近 7 主场 6 胜不败、周中欧冠 2-1 胜 Betis；客队客场 4 战 1 胜且两连败\n- 两队德甲首次对话（BVB 官网确认），无顶级联赛 H2H 先验；多特当日 9°C 无降水，无材质性天气影响\n- 研究 ranking home > draw > away，high confidence，与市场 0.74/0.75 对齐\n\n**纸盘订单**：`paper-daily-20261106T000024Z-m006-t2-671ffd0f7191-1_1_1-conservative-1794054836`（BUY home 0.75 × 8 股，max loss $6.08，PAPER 状态，policy eligible）\n\nsession_action=stop，本次 tick 结束。"
+  }
+ ]
+}

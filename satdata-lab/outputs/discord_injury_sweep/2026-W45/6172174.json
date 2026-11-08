@@ -1,0 +1,13 @@
+{
+ "market_id": "6172174",
+ "match": "VfB Stuttgart vs SV Werder Bremen",
+ "kickoff_bj": "2026-11-07T17:30:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794065401053:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T15:33:26.432Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 23:30（北京时间）\n\n**认领候选**：m013 — VfB Stuttgart vs SV Werder Bremen（德甲第9轮，开赛 11-08 01:30 北京时间，market 6172174）\n\n**最终决策**：research_t2 → 完成 → `approve_trade`（conservative，BUY home @0.52，size 5.70，max_loss $3.04，preflight ready）→ 执行 `daily-auto-execute` 被拦截 ❌\n\n**拦截原因**：`automatic trading is halted by an open diagnostic`（存在未关闭的诊断开关，自动交易全线 halt）。无订单提交，session_action=stop，本 session 按契约终止。\n\n**T-2 复核要点**：\n- 不来梅缺阵 9 人：新伤 Weiser（数周）、Erevbenagie、Kolke；Stark 回归、Deman 可用（DeichStube，11-07 晨间，引述 Thioune 发布会）\n- 斯图加特缺 Stiller/Vagnoman/Sauer，Karazor 存疑、Spalt 或首发（LigaInsider/Stimme，引述 Hoeneß 发布会）\n- missing-signals 命中「德甲/欧战夹击」必查项：斯图加特周四远征伊斯坦布尔 0-2 负 Galatasaray，且本赛季欧冠后联赛全败、近4主场仅1胜；不来梅 7 轮不败、Füllkrug 连续 7 场破门 → 该反证已入 evidence，confidence 定为 low\n- 天气：斯图加特 8°C 无降水，无实质影响\n- 排序 home > draw > away，与市场 0.51/0.52 aligned\n\n**纸盘订单号**：无（auto-execute 被 diagnostic halt 拦截，未下单）\n\n⚠️ 需人工处理：关闭 open diagnostic 后自动交易才恢复；该候选订单已就绪但未提交。"
+  }
+ ]
+}

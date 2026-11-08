@@ -1,0 +1,79 @@
+{
+ "market_id": "nomatch_m019_PSG_vs_Troyes",
+ "match": "Paris Saint-Germain FC vs ES Troyes AC",
+ "kickoff": "2026-11-07T20:05:00.000Z",
+ "records": [
+  {
+   "team_name": "PSG",
+   "player": "Hakimi",
+   "type": "rest",
+   "detail": "轮休",
+   "quote": "Hakimi 轮休",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794075300892:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "PSG",
+   "player": "Akliouche",
+   "type": "injury",
+   "detail": "小腿伤缺阵",
+   "quote": "Akliouche 小腿伤缺阵（周中对 Villarreal 受伤）",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794075300892:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "PSG",
+   "player": "Dembélé",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Dembélé/Marquinhos/Nuno Mendes 伤缺",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794075300892:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "PSG",
+   "player": "Marquinhos",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Marquinhos",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794075300892:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "PSG",
+   "player": "Nuno Mendes",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Nuno Mendes",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794075300892:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "PSG",
+   "player": "Kvaratskhelia",
+   "type": "injury",
+   "detail": "术后长期缺席",
+   "quote": "Kvaratskhelia 术后长期缺席",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794075300892:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Troyes",
+   "player": "Nkada",
+   "type": "injury",
+   "detail": "上轮受伤",
+   "quote": "Nkada 上轮受伤、Koné 长期伤缺",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794075300892:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Troyes",
+   "player": "Koné",
+   "type": "injury",
+   "detail": "长期伤缺",
+   "quote": "Koné 长期伤缺",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794075300892:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

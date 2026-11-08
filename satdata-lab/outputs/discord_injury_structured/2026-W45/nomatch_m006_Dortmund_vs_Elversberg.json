@@ -1,0 +1,43 @@
+{
+ "market_id": "nomatch_m006_Dortmund_vs_Elversberg",
+ "match": "多特蒙德 vs 埃尔沃斯堡",
+ "kickoff": "2026-11-07T14:30:00.000Z",
+ "records": [
+  {
+   "team_name": "Dortmund",
+   "player": "Guirassy",
+   "type": "injury",
+   "detail": "大腿拉伤缺阵",
+   "quote": "Guirassy 大腿拉伤缺阵（Kovac 周五发布会确认）",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794054601316:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Elversberg",
+   "player": "Gyamerah",
+   "type": "injury",
+   "detail": "肌纤维撕裂",
+   "quote": "主力边卫 Gyamerah（肌纤维撕裂）+ Seifert + Darvich 多人伤缺",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794054601316:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Elversberg",
+   "player": "Seifert",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Seifert + Darvich 多人伤缺",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794054601316:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Elversberg",
+   "player": "Darvich",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Seifert + Darvich 多人伤缺",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794054601316:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}
