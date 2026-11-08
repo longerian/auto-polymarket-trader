@@ -132,6 +132,16 @@ def normalize_bridge_identity(provider: str, model: str) -> tuple[str, str]:
     unchanged _trustworthy_identity sanctioned set (fail-closed,
     glm-5.3 still rejected).
     """
+    # 2026-11-08 (#522): the drain snippet may echo a resolvedModel
+    # that ALREADY carries the provider prefix (e.g. provider="deepseek",
+    # model="deepseek/deepseek-v4-pro"). When the declared provider
+    # matches the model's own prefix, strip it — otherwise the consumer
+    # joins provider/model again and produces a triple-prefixed
+    # non-existent model id (deepseek/deepseek/deepseek-v4-pro) that the
+    # v1s quota gate reads as a provider death and closes the day
+    # NO_RUN (2026-11-07 production outage).
+    if provider and model.startswith(f"{provider}/"):
+        model = model[len(provider) + 1:]
     # #500 review P1-2: NEVER rewrite an explicitly-declared foreign
     # provider (provider="fake", model="glm-5.2" must stay untrusted).
     # The table only repairs FORMAT when provider is empty or already
