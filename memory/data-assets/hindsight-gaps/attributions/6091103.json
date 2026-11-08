@@ -1,0 +1,16 @@
+{
+  "market_id": "6091103",
+  "attribution_class": "match_variance",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "OFI Crete won away 0-2 against Hapoel Be'er Sheva (UEL league phase, neutral venue Bucharest, 2026-11-05); market resolved to 'away' at 2026-11-06T00:01:57Z per gamma settlement.",
+      "post_match_source_url": "https://gamma-api.polymarket.com/markets/6091103",
+      "post_match_source_name": "Polymarket gamma settlement API (settlement fact supplied by delegation envelope)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-06T00:01:57Z",
+      "reliability_note": "Deterministic settlement fact from envelope (source: gamma), the sole authorized truth for outcome. External post-match report retrieval was impossible this run: web_search provider failed (provider_error) on all retries and all web_fetch attempts (UEFA.com match page, Sports Mole result page, sportskeeda, Bing/DDG) were blocked by the private-IP network filter — a known recurring infrastructure failure. No unsupported narrative claims were fabricated."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "summary": "Research artifact itself gave away the modal probability (home 0.26 / draw 0.31 / away 0.43, low confidence), consistent with its own evidence (Hapoel 1 pt from 3 UEL matches, OFI competitive vs stronger opposition, neutral venue) — and away 0-2 is exactly what happened. The loss therefore stems from low-confidence near-coin-flip inversion at the pick level (envelope-stated pick 'home' contradicts the artifact's own probability ranking) rather than any missing pre-match signal: match_variance. Research-gap caveat noted as observation: feature snapshot was all-null and evidence was snippet-only, but no identifiable pre-cutoff signal pointing to the actual outcome was absent from the record beyond what the research already leaned toward. Post-match external verification unavailable due to total search/fetch outage; settlement JSON used as the only evidence, honestly labeled."
+}

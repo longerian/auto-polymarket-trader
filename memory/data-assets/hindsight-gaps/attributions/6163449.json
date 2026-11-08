@@ -1,0 +1,16 @@
+{
+  "market_id": "6163449",
+  "attribution_class": "execution_of_known_risk",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Torino FC and US Lecce drew 1-1 (Serie A, 2026-11-07); market resolved to 'draw' at 2026-11-07T16:36:24Z per gamma settlement.",
+      "post_match_source_url": "https://gamma-api.polymarket.com/markets/6163449",
+      "post_match_source_name": "Polymarket gamma settlement API (settlement fact supplied by delegation envelope)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-07T16:36:24Z",
+      "reliability_note": "Deterministic settlement fact from envelope (source: gamma), sole authorized truth for outcome. External post-match report retrieval unavailable this run: web_search provider failed (provider_error), the same recurring infrastructure outage affecting all hindsight tasks today. Per envelope fallback clause, attribution based on settlement fact + research artifact internal evidence only; no narrative sources fabricated."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "summary": "Research gave home (Torino) 0.48 at medium confidence, but the artifact's own contrary_case pre-registered exactly the branch that materialized: Torino themselves on a two-match losing skid (1-3 vs Como at home, 0-2 at Frosinone) with 16 goals conceded in 10, mid-October wins only vs beatable opponents, and a 'scrappy draw between two out-of-form sides (~27%)' explicitly flagged as entirely plausible — plus evidence[] item 5 (supports: draw) carried the same defensive-fragility signal. The 1-1 draw landed inside this articulated known risk; the miss is weighting, not information: the 60-point stale (8-week-old) Elo gap and Lecce's poor form were allowed to override Torino's active home defensive collapse (1-3 home loss to Como most recent home outing). Classification: execution_of_known_risk. No identifiable pre-cutoff signal pointing to the draw was absent from the record (regime B restricted evidence to the delegated snapshot; injury/lineup data honestly recorded as unobserved), hence no research_gap. Post-match external verification unavailable due to search-provider outage; settlement JSON is the only evidence, honestly labeled."
+}
