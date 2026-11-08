@@ -243,6 +243,60 @@ def submit_proposal(
             "shadow_version": None,
             "experiment_id": None,
         }
+    # -- Issue #530: deterministic validation_hash backfill --
+    _refs = (
+        proposal_data.get("evidence", {}).get("lesson_refs")
+        if isinstance(proposal_data.get("evidence"), dict)
+        else None
+    )
+    if isinstance(_refs, list) and _refs:
+        for _ref in _refs:
+            if not isinstance(_ref, dict):
+                continue
+            _lid = str(_ref.get("lesson_id", ""))
+            _vid = str(_ref.get("validation_id", ""))
+            _vpath = (
+                Path(LESSONS_REGISTRY_ROOT) / "validations" / _lid / (_vid + ".json")
+            )
+            if not _lid or not _vid or not _vpath.exists():
+                return {
+                    "status": "invalid",
+                    "proposal_id": proposal_data.get("proposal_id", ""),
+                    "fingerprint": "",
+                    "message": (
+                        "lesson_ref backfill failed (#530): no immutable "
+                        "validation artifact for " + _lid + "/" + _vid
+                    ),
+                    "budget": None,
+                    "shadow_version": None,
+                    "experiment_id": None,
+                }
+            try:
+                _artifact = json.loads(_vpath.read_text(encoding="utf-8"))
+                _auth_hash = _artifact["validation_hash"]
+            except (json.JSONDecodeError, OSError, KeyError, TypeError) as _exc:
+                return {
+                    "status": "invalid",
+                    "proposal_id": proposal_data.get("proposal_id", ""),
+                    "fingerprint": "",
+                    "message": (
+                        "lesson_ref backfill failed (#530): unreadable "
+                        "artifact " + _lid + "/" + _vid + ": " + type(_exc).__name__
+                    ),
+                    "budget": None,
+                    "shadow_version": None,
+                    "experiment_id": None,
+                }
+            _model_hash = str(_ref.get("validation_hash", ""))
+            if _model_hash != _auth_hash:
+                print(
+                    "WARN(#530): lesson_ref " + _lid + "/" + _vid + " model hash "
+                    + repr(_model_hash) + " != registry " + repr(_auth_hash)
+                    + "; backfilled from registry",
+                    file=sys.stderr,
+                )
+            _ref["validation_hash"] = _auth_hash
+
     try:
         proposal = StrategyProposal.model_validate(proposal_data)
     except Exception as exc:
