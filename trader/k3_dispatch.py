@@ -506,6 +506,14 @@ def t24_delegation_latency_samples(
                 spawned_at[(record.task_id, record.dispatch_id, record.attempt)] = ts
             continue
         if record.finished_at:
+            # Issue #532: reconciliation settlements (error_class=reconciled_*)
+            # close delegations that were stranded across scan cycles by drain
+            # outages; their finished_at - started_at is backlog waiting time,
+            # not real research latency. Including them poisons the p95 and
+            # starves the whole-run budget guard (observed 24061s p95 → 0/23
+            # batch serviced). Exclude them from the latency history.
+            if (record.error_class or "").startswith("reconciled_"):
+                continue
             try:
                 finished = datetime.fromisoformat(record.finished_at).timestamp()
             except ValueError:
