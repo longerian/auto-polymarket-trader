@@ -120,8 +120,27 @@ function fallbackReasonFor(status) {{
 async function writeResponse(req, payload) {{
   // P2-1 (#504 review): dispatch_id/attempt/sessionKeyEcho all travel inside
   // the b64 JSON - no shell-interpolated request fields on the command line.
-  const b64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64");
-  const res = await exec({{command: "cd " + REPO + " && python3 scripts/bridge_drain.py write-response --root '" + ROOT + "' --dispatch-id '" + req.dispatch_id + "' --attempt " + req.attempt + " --b64 " + b64, title: "bridge drain write response"}});
+  // #530: code-mode env has no Buffer/btoa — pure-JS base64 encoder
+  const _b64tab = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  function _jsB64(str) {{
+    const bytes = [];
+    for (let i = 0; i < str.length; i++) {{
+      let c = str.codePointAt(i);
+      if (c > 0xFFFF) i++;
+      bytes.push(c);
+    }}
+    let out = "";
+    for (let i = 0; i < bytes.length; i += 3) {{
+      const b0 = bytes[i], b1 = bytes[i+1], b2 = bytes[i+2];
+      out += _b64tab[b0 >> 2];
+      out += _b64tab[((b0 & 3) << 4) | ((b1 === undefined ? 0 : b1) >> 4)];
+      out += (b1 === undefined ? "=" : _b64tab[((b1 & 15) << 2) | ((b2 === undefined ? 0 : b2) >> 6)]);
+      out += (b2 === undefined ? "=" : _b64tab[b2 & 63]);
+    }}
+    return out;
+  }}
+  const b64 = _jsB64(JSON.stringify(payload));
+  const res = await exec({{command: "cd " + REPO + " && .venv/bin/python3 scripts/bridge_drain.py write-response --root '" + ROOT + "' --dispatch-id '" + req.dispatch_id + "' --attempt " + req.attempt + " --b64 " + b64, title: "bridge drain write response"}});
   // P1-1 (#504 review): a non-zero exit or BRIDGE-DRAIN-FAILED in output must
   // surface, never be swallowed as success.
   const out = String((res && (res.stdout || res.output)) || "");
