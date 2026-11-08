@@ -1367,3 +1367,48 @@ if __name__ == "__main__":
 
     pytest.main([__file__, "-v"])
 
+
+
+def test_issue532_reconciled_rows_excluded_from_latency_samples(tmp_path):
+    """Issue #532: reconciliation settlements must not poison the p95."""
+    from trader.k3_dispatch import t24_delegation_latency_samples, percentile_of
+
+    def row(task, status, started=None, finished=None, error_class=None, attempt=1):
+        rec = {
+            "task_id": task,
+            "phase": "t24_research",
+            "dispatch_id": "d1",
+            "attempt": attempt,
+            "status": status,
+            "subject_id": f"sub-{task}",
+            "requested_model": "kimi/kimi-for-coding",
+            "effective_model": "kimi/kimi-for-coding",
+        }
+        if started:
+            rec["started_at"] = started
+        if finished:
+            rec["finished_at"] = finished
+        if error_class:
+            rec["error_class"] = error_class
+        return rec
+
+    import json
+
+    ledger = tmp_path / "runs" / "run1"
+    ledger.mkdir(parents=True)
+    rows = [
+        # normal 600s delegation
+        row("t-normal", "spawned", started="2026-11-08T04:00:00+00:00"),
+        row("t-normal", "timed_out", finished="2026-11-08T04:10:00+00:00"),
+        # reconciled 401min settlement (drain backlog) — must be excluded
+        row("t-stale", "spawned", started="2026-11-08T04:27:06+00:00"),
+        row("t-stale", "failed_provider",
+            finished="2026-11-08T11:08:07+00:00",
+            error_class="reconciled_identity_untrusted"),
+    ]
+    (ledger / "delegations.jsonl").write_text(
+        "\n".join(json.dumps(r) for r in rows) + "\n"
+    )
+    samples = t24_delegation_latency_samples(tmp_path / "runs", "run1")
+    assert samples == [600.0], samples
+    assert percentile_of(samples, 0.95) == 600.0
