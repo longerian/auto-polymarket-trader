@@ -32,6 +32,7 @@
       "final_label": "CLEAR",
       "method": "actual-result",
       "authorized": "2026-09-16 方案A 口径（Discord #evolve 用户授权：双判一致 CLEAR 的 human-review 案例可自查赛果代裁）",
+      "result_evidence": "Bayer Leverkusen 4-0 Union Berlin, 2026-09-05 Bundesliga MD2 (ESPN/Bundesliga官方)；研究首选 home（ranking home>draw>away, medium）大胜命中",
       "note": "judge-b confidence 0.72<0.75 为低置信瑕疵，研究质量双判 CLEAR 且方向命中；证据（勒沃库森开局失利后需回应+柏林联合防线伤病/阵型磨合）与 4-0 赛果一致"
     }
   }
