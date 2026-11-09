@@ -4630,8 +4630,13 @@ def _build_parser() -> argparse.ArgumentParser:
     k3_dispatch_parser.add_argument(
         "--budget-seconds",
         type=int,
-        default=600,
-        help="per-candidate specialist time budget in seconds (default 600)",
+        default=1200,
+        help=(
+            "per-candidate specialist time budget in seconds (default 1200; "
+            "Issue #534: deterministic-drain receipts land at scan-cycle "
+            "granularity, end-to-end p95 is ~661s plus drain lag, so the "
+            "old 600s floor misjudged successful spawns as timed_out)"
+        ),
     )
     k3_dispatch_parser.add_argument(
         "--run-started-at-epoch",
