@@ -4,7 +4,7 @@
 > **本文件永不参与 lineage pin**：`scripts/backfill_lineage_citations.py` 只钉 `lessons-learned.md` 的 #2/#8/#12 小节（已裁定、低频的经验结论），每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-11-08 21:1x 北京时间（21:00 run：周六跨日批 15 unique 市场 10 中 5 错 66.7%——sea 2 错（Cagliari ❌ 爆冷/Torino ❌ draw）、Fulham ❌ draw、Forest-City ❌、Osasuna ❌ draw；paper 本日 -1.51 至 81.53；canonical 499 市场/304 命中 60.9%；Hindsight drain 3 场（6091103 无预测错误 match_variance、6163400/6163449 execution_of_known_risk），pending 3；uel 熔断维持至 11-13；T-2 suggest_scale_up）
+> 最近更新：2026-11-11 21:1x 北京时间（21:00 run：空窗日 0 新 resolved；canonical 499 市场/304 命中 60.9% 维持；paper 388 笔 +81.53 USD 不变；Hindsight #436 迁移 1 场（6091103）pending 归零；uel 熔断维持至 11-13；T-2 lanes_sufficient；evolution active_shadow_exists_no_new_proposal）
 
 ## 📈 胜率追踪（canonical projection）
 
