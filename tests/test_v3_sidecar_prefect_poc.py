@@ -11687,14 +11687,16 @@ _V3_06A_DIAGNOSTIC_STATE_LABELS = (
 #: Closed-set safe flow-crash categories for the 06A post-run
 #: diagnostic: ``none`` (no CRASHED flow_run_state rows), ``process_exit``
 #: (every selected crash message matched the pinned Prefect 3.8.8
-#: non-zero-exit template), ``other_crash`` (crash rows, none matched),
-#: ``mixed`` (some matched), ``unavailable`` (query or parse failure).
-#: The child matches each message whole and immediately discards it, so
+#: non-zero-exit template), ``runner_start_failure`` (every message matched
+#: the fixed process-start prefix), ``other_crash`` (none matched), ``mixed``
+#: (only some matched), and ``unavailable`` (query or parse failure).
+#: The child checks fixed runner templates then discards each message, so
 #: only these labels and bounded validated base-10 exit codes ever
 #: reach the diagnostic surface.
 _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
     "none",
     "process_exit",
+    "runner_start_failure",
     "other_crash",
     "mixed",
     "unavailable",
@@ -12498,6 +12500,17 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
         "flow_run_states=[COMPLETED] task_run_states=[COMPLETED,FAILED] "
         "flow_crash_category=process_exit flow_crash_exit_codes=[-11]"
     )
+    startup_diagnostic = {
+        **diagnostic,
+        "flow_crash_category": "runner_start_failure",
+        "flow_crash_exit_codes": [],
+    }
+    startup_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {"stage": "v3-store-setup", "post_run_diagnostic": startup_diagnostic},
+    )
+    assert "flow_crash_category=runner_start_failure" in startup_status
     invalid_diagnostics = [
         {**diagnostic, "extra": ["COMPLETED"]},
         {**diagnostic, "counts": {**counts, "flow": True}},
@@ -12579,6 +12592,44 @@ def test_v3_06a_flow_crash_exit_code_is_canonical() -> None:
     ]
     for message in rejected:
         assert flow_crash_exit_code(message) is None
+
+
+def test_v3_06a_flow_crash_start_failure_template_is_canonical() -> None:
+    # Pure, runs everywhere: recognize only the pinned Prefect runner's
+    # fixed process-start prefix and discard all dynamic exception text.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_start_failure"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    is_start_failure = namespace["_flow_crash_start_failure"]
+    assert is_start_failure("Flow run process could not be started:\nOSError()")
+    assert is_start_failure(
+        "Flow run process could not be started:\nRuntimeError('x')"
+    )
+    for message in (
+        "Flow run process could not be started:",
+        "Flow run process could not be started: OSError()",
+        "Before: Flow run process could not be started:\nOSError()",
+        "Flow run process could not be started: \nOSError()",
+        "flow run process could not be started:\nOSError()",
+        None,
+    ):
+        assert not is_start_failure(message)
 
 
 #: The one V3-06A executor child program (plain string, no
@@ -12833,12 +12884,23 @@ def _flow_crash_exit_code(message):
     return code
 
 
+def _flow_crash_start_failure(message):
+    # Prefect 3.8.8 appends dynamic exception repr after this fixed prefix;
+    # recognize the template and never parse or return that suffix.
+    prefix = "Flow run process could not be started:\\n"
+    return (
+        isinstance(message, str)
+        and message.startswith(prefix)
+        and len(message) > len(prefix)
+    )
+
+
 def _flow_crash_classification():
     # Safe crash classification on the already-isolated read-only
     # connection: only the ``message`` column of the newest three
     # CRASHED ``flow_run_state`` rows is selected, each message is
-    # matched whole against the pinned runner template above and
-    # immediately discarded, and only the closed-set category plus at
+    # checked against fixed pinned runner templates and immediately
+    # discarded, and only the closed-set category plus at
     # most three validated exit codes are returned — never a message,
     # traceback, exception repr, state data, output, path, argv,
     # process detail, or secret.
@@ -12855,6 +12917,7 @@ def _flow_crash_classification():
     except Exception:
         return "unavailable", []
     exit_codes = []
+    start_failure_count = 0
     for row in rows:
         message = row[0]
         if not isinstance(message, str):
@@ -12862,9 +12925,15 @@ def _flow_crash_classification():
         code = _flow_crash_exit_code(message)
         if code is not None:
             exit_codes.append(code)
+        elif _flow_crash_start_failure(message):
+            start_failure_count += 1
     if not rows:
         return "none", []
+    if start_failure_count == len(rows):
+        return "runner_start_failure", []
     if not exit_codes:
+        if start_failure_count:
+            return "mixed", []
         return "other_crash", []
     if len(exit_codes) == len(rows):
         return "process_exit", exit_codes
