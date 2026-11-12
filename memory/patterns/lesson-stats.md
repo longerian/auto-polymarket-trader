@@ -4,7 +4,7 @@
 > **本文件永不参与 lineage pin**：`scripts/backfill_lineage_citations.py` 只钉 `lessons-learned.md` 的 #2/#8/#12 小节（已裁定、低频的经验结论），每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-11-11 21:1x 北京时间（21:00 run：空窗日 0 新 resolved；canonical 499 市场/304 命中 60.9% 维持；paper 388 笔 +81.53 USD 不变；Hindsight #436 迁移 1 场（6091103）pending 归零；uel 熔断维持至 11-13；T-2 lanes_sufficient；evolution active_shadow_exists_no_new_proposal）
+> 最近更新：2026-11-12 21:0x 北京时间（21:00 run：空窗日 0 新 resolved；canonical 499 市场/304 命中 60.9% 维持；paper 388 笔 +81.53 USD 不变；Hindsight #436 迁移 1 场（6091103）pending 维持 0；uel 熔断维持至 11-13（明日到期）；T-2 lanes_sufficient；evolution active_shadow_exists_no_new_proposal；超额 +0.2pp 连续第二十日）
 
 ## 📈 胜率追踪（canonical projection）
 
@@ -24,9 +24,9 @@
 - 偏弱：mls 34 样本 16 中（47.1%）；mex 19 样本 9 中（47.4%）；bra 28 样本 10 中（35.7%）
 
 **近 3 日时间分布**（resolved_at，UTC）：
+- 2026-11-12：空窗日（0 新 resolved；周五晚批在途结算预计在 11-13 窗口）
 - 2026-11-08：周六跨日批 15 unique 市场 10 中 5 错（66.7%）：Cagliari-Frosinone ❌（pick away 0.47，home 1-0 爆冷，execution_of_known_risk）、Torino-Lecce ❌（pick home 0.48，draw 1-1，execution_of_known_risk）、Fulham-Newcastle ❌（draw miss，pending 归因）、Forest-City ❌（home 胜，pending）、Osasuna-Athletic ❌（draw miss，pending），其余 10 场 ✅（含 bun 3 场/fl1 2 场全中）；paper 本日 -1.51 至 81.53；Hindsight drain 3 场全链成功，pending 3
 - 2026-11-07：空窗日（0 新 resolved；周五晚批 5 场在途全部在本窗口结算）；当日工作为 11-06 state.json 事故修复 + drain 昨留 3 场 UEL pending
-- 2026-11-06：UEL MD4 周四批 13 unique 市场 6 中 7 错（46.2%）；uel 批尾 3+1 连错触发 7 天熔断至 11-13；Hindsight drain 3/3，登记表 +3
 - 待 resolve：0 笔 paper 未结算
 
 **目标**: 三门科学目标（跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 60.9%，差距 -9.1pp；**vs 市场热门基准 60.7%，超额 +0.2pp（连续第十八日正超额，幅度持平 0.2pp）**
