@@ -11695,7 +11695,16 @@ _V3_06A_DIAGNOSTIC_STATE_LABELS = (
 #: ``exception_*`` labels (every message matched the pinned Prefect
 #: 3.8.8 generic crashed-state template — fixed prefix, one
 #: allowlisted exception class, and the ``": "`` separator — and all
-#: mapped to that one class's label), ``exception_unlisted`` (every
+#: mapped to that one class's label), one of the five fixed-message
+#: labels (every message matched one of the four exact source-verified
+#: Prefect 3.8.8 crashed-state branches — runtime cancellation,
+#: interrupt signal, termination signal, or Python system exit — or
+#: one of the two pinned httpx transport templates collapsed to the
+#: one static ``exception_server_contact`` label: the fixed
+#: server-contact prefix with a nonempty dynamic suffix, or the exact
+#: Request-to-url shape with its required separator, nonempty suffix,
+#: and trailing period; the url and the entire dynamic suffix are
+#: always discarded), ``exception_unlisted`` (every
 #: message matched that same pinned template with a syntactically
 #: valid ASCII Python exception-class identifier OUTSIDE the
 #: eight-name allowlist — one static category whose rows each
@@ -11705,12 +11714,13 @@ _V3_06A_DIAGNOSTIC_STATE_LABELS = (
 #: ``other_crash`` (none matched), ``mixed`` (only some matched;
 #: unlisted-class fingerprints collected along the way may still be
 #: reported), and ``unavailable`` (query or parse failure). The child
-#: checks fixed runner templates then discards each message, so only
-#: these labels, bounded validated base-10 exit codes, and bounded
-#: strict-lowercase 64-hex class fingerprints ever reach the
-#: diagnostic surface. The category/hash pairing is enforced too:
-#: ``exception_unlisted`` carries one to three fingerprints,
-#: ``mixed`` at most three, and every other category none.
+#: checks fixed runner, crashed-state, and server-contact templates
+#: then discards each message, so only these labels, bounded
+#: validated base-10 exit codes, and bounded strict-lowercase 64-hex
+#: class fingerprints ever reach the diagnostic surface. The
+#: category/hash pairing is enforced too: ``exception_unlisted``
+#: carries one to three fingerprints, ``mixed`` at most three, and
+#: every other category none.
 _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
     "none",
     "process_exit",
@@ -11723,6 +11733,11 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
     "exception_keyboard_interrupt",
     "exception_memory_error",
     "exception_recursion_error",
+    "exception_runtime_cancelled",
+    "exception_interrupt_signal",
+    "exception_termination_signal",
+    "exception_system_exit",
+    "exception_server_contact",
     "exception_unlisted",
     "other_crash",
     "mixed",
@@ -12707,6 +12722,117 @@ def test_v3_06a_flow_crash_start_failure_template_is_canonical() -> None:
         assert not is_start_failure(message)
 
 
+def test_v3_06a_flow_crash_fixed_message_template_is_canonical() -> None:
+    # Pure, runs everywhere: the 06A executor child's fixed-message
+    # parser recognizes exactly six source-verified Prefect 3.8.8
+    # crashed-state message shapes and nothing else — the four exact
+    # no-suffix branches of exception_to_crashed_state (runtime
+    # cancellation, interrupt signal, termination signal, and the
+    # Python system exit call) mapped one-to-one to their fixed static
+    # labels, and the two pinned httpx transport templates (the fixed
+    # server-contact prefix followed by one nonempty dynamic suffix,
+    # and the exact Request-to-url shape with its required
+    # ``" failed: "`` separator, nonempty url, nonempty dynamic
+    # suffix, and trailing period) both collapsed to the one static
+    # exception_server_contact label. Only fixed labels are ever
+    # returned — the url and the entire dynamic suffix are discarded,
+    # never parsed, hashed, or echoed — while any drift (leading or
+    # trailing text around a fixed message, a dropped period, prefix
+    # or case drift, an empty suffix, a missing separator, an empty
+    # url, a dropped trailing period, or a non-string) yields None.
+    # Only the single extracted _flow_crash_fixed_message_label
+    # function is compiled and executed, never the whole child
+    # program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_fixed_message_label"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    fixed_message_label = namespace["_flow_crash_fixed_message_label"]
+
+    accepted = [
+        (
+            "Execution was cancelled by the runtime environment.",
+            "exception_runtime_cancelled",
+        ),
+        (
+            "Execution was aborted by an interrupt signal.",
+            "exception_interrupt_signal",
+        ),
+        (
+            "Execution was aborted by a termination signal.",
+            "exception_termination_signal",
+        ),
+        (
+            "Execution was aborted by Python system exit call.",
+            "exception_system_exit",
+        ),
+        (
+            "Request failed while attempting to contact the server: "
+            "[Errno 111] Connection refused",
+            "exception_server_contact",
+        ),
+        (
+            "Request failed while attempting to contact the server: "
+            "Traceback (most recent call last):\n  omitted\nConnectError",
+            "exception_server_contact",
+        ),
+        (
+            "Request to http://127.0.0.1:4200/api/health failed: "
+            "ReadTimeout: timed out.",
+            "exception_server_contact",
+        ),
+        (
+            "Request to http://127.0.0.1:4200/api/flows/run/uuid "
+            "failed: ConnectError: all connection attempts failed.",
+            "exception_server_contact",
+        ),
+    ]
+    for message, outcome in accepted:
+        assert fixed_message_label(message) == outcome
+
+    rejected = [
+        None,
+        # Fixed-message drift: leading text, trailing text, a dropped
+        # period, doubled-space drift, and case drift.
+        "Before: Execution was cancelled by the runtime environment.",
+        "Execution was cancelled by the runtime environment. After",
+        "Execution was cancelled by the runtime environment",
+        "Execution was cancelled by  the runtime environment.",
+        "execution was aborted by an interrupt signal.",
+        "Execution was aborted by an interrupt signal",
+        # Server-contact prefix drift and an empty suffix.
+        "Request failed while attempting to contact  the server: x",
+        "Request failed while attempting to contact the server:",
+        "Request failed while attempting to contact the server: ",
+        "Before: Request failed while attempting to contact the server: x",
+        # Request-to shape drift: an empty url, an empty suffix, a
+        # missing separator, no period at all, and leading text.
+        "Request to  failed: x.",
+        "Request to u failed: .",
+        "Request to ufailed: x.",
+        "Request to http://127.0.0.1:4200/api/health",
+        "Request to u failed: x",
+        "Before: Request to u failed: x.",
+    ]
+    for message in rejected:
+        assert fixed_message_label(message) is None
+
+
 def test_v3_06a_flow_crash_exception_template_is_canonical() -> None:
     # Pure, runs everywhere: the 06A executor child's generic-crash
     # parser accepts only the exact pinned Prefect 3.8.8 template —
@@ -12814,6 +12940,7 @@ def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
     names = (
         "_flow_crash_exit_code",
         "_flow_crash_start_failure",
+        "_flow_crash_fixed_message_label",
         "_flow_crash_exception_label",
         "_flow_crash_classification",
     )
@@ -12888,6 +13015,124 @@ def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
         ([(os_message,), (unknown_message,)], ("mixed", [], [])),
         ([(timeout_message,), (exit_message,)], ("mixed", [-11], [])),
         ([(None,)], ("unavailable", [], [])),
+    ]
+    for rows, expected in cases:
+        namespace["_connect_read_only"] = lambda: _FakeConnection(rows)
+        assert classification() == expected
+
+
+def test_v3_06a_flow_crash_classification_preserves_fixed_message_labels() -> None:
+    # Pure, runs everywhere: with the fixed-message branch wired
+    # between the runner templates and the generic parser, every prior
+    # closed-set label keeps its exact meaning — process_exit,
+    # runner_start_failure, an allowlisted exception class, and a
+    # fully unmatched selection still classify exactly as before —
+    # while a selection uniform in one fixed crashed-state message
+    # returns that message's fixed label with no exit codes and no
+    # fingerprints, the two httpx server-contact templates share the
+    # one static exception_server_contact label so a pair of different
+    # templates stays uniform, and fixed-template rows mixed with
+    # generic-exception, unlisted-class, runner-template, or unmatched
+    # rows return mixed — a fixed label never contributes a
+    # fingerprint and an unlisted row mixed in still does. The
+    # read-only connection is an in-memory fake; only the five
+    # extracted crash functions are compiled and executed, never the
+    # whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    names = (
+        "_flow_crash_exit_code",
+        "_flow_crash_start_failure",
+        "_flow_crash_fixed_message_label",
+        "_flow_crash_exception_label",
+        "_flow_crash_classification",
+    )
+    nodes = [
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef) and node.name in names
+    ]
+    for node in nodes:
+        ast.fix_missing_locations(node)
+    namespace = {"hashlib": hashlib}
+    exec(
+        compile(
+            ast.Module(body=nodes, type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    classification = namespace["_flow_crash_classification"]
+
+    class _FakeConnection:
+        def __init__(self, rows):
+            self._rows = rows
+
+        def execute(self, sql):
+            return self
+
+        def fetchall(self):
+            return self._rows
+
+        def close(self):
+            pass
+
+    def digest(name):
+        return hashlib.sha256(name.encode("ascii")).hexdigest()
+
+    exit_message = "Flow run process exited with non-zero status code -11."
+    start_message = "Flow run process could not be started:\nOSError()"
+    cancel_message = "Execution was cancelled by the runtime environment."
+    system_exit_message = "Execution was aborted by Python system exit call."
+    contact_prefix_message = (
+        "Request failed while attempting to contact the server: "
+        "[Errno 111] Connection refused"
+    )
+    request_to_message = (
+        "Request to http://127.0.0.1:4200/api/health failed: "
+        "ReadTimeout: timed out."
+    )
+    os_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "OSError: [Errno 2] missing"
+    )
+    unlisted_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "ValueError: unique-suffix"
+    )
+    unknown_message = "Execution was interrupted by something else entirely."
+    cases = [
+        # Prior labels keep their exact meaning with the new branch
+        # wired in ahead of the generic parser.
+        ([(exit_message,)], ("process_exit", [-11], [])),
+        ([(start_message,)], ("runner_start_failure", [], [])),
+        ([(os_message,)], ("exception_os_error", [], [])),
+        ([(unknown_message,), ("also not a template",)], ("other_crash", [], [])),
+        # A uniform fixed crashed-state message is its fixed label.
+        ([(cancel_message,)], ("exception_runtime_cancelled", [], [])),
+        (
+            [(system_exit_message,), (system_exit_message,)],
+            ("exception_system_exit", [], []),
+        ),
+        # Both httpx templates share the one server-contact label, so
+        # a pair of different templates stays uniform.
+        (
+            [(contact_prefix_message,), (request_to_message,)],
+            ("exception_server_contact", [], []),
+        ),
+        # Fixed rows mixed with any other kind return mixed; a fixed
+        # label never contributes a fingerprint and an unlisted row
+        # mixed in still does.
+        ([(cancel_message,), (os_message,)], ("mixed", [], [])),
+        ([(request_to_message,), (exit_message,)], ("mixed", [-11], [])),
+        (
+            [(cancel_message,), (unlisted_message,)],
+            ("mixed", [], [digest("ValueError")]),
+        ),
+        ([(cancel_message,), (unknown_message,)], ("mixed", [], [])),
+        ([(cancel_message,), (system_exit_message,)], ("mixed", [], [])),
     ]
     for rows, expected in cases:
         namespace["_connect_read_only"] = lambda: _FakeConnection(rows)
@@ -13036,6 +13281,7 @@ def test_v3_06a_flow_crash_classification_collects_unlisted_hashes() -> None:
     names = (
         "_flow_crash_exit_code",
         "_flow_crash_start_failure",
+        "_flow_crash_fixed_message_label",
         "_flow_crash_exception_label",
         "_flow_crash_classification",
     )
@@ -13246,6 +13492,112 @@ def test_v3_06a_child_status_sanitizes_crash_class_hashes() -> None:
         },
     ]
     for invalid_diagnostic in invalid_hash_payloads:
+        invalid_status = _v3_06a_child_status(
+            "executor",
+            1,
+            {"stage": "v3-store-setup", "post_run_diagnostic": invalid_diagnostic},
+        )
+        assert invalid_status == base_status
+
+
+def test_v3_06a_child_status_renders_fixed_message_labels() -> None:
+    # Pure, runs everywhere: the collapsed post-run diagnostic renders
+    # the five fixed-message categories — the four exact Prefect 3.8.8
+    # crashed-state labels and the one static httpx server-contact
+    # label — through the same closed-set validation as every prior
+    # label, always with empty exit-code and fingerprint lists. The
+    # rendered status carries only the fixed label: neither the url
+    # nor any dynamic suffix text of a summarized server-contact
+    # crash message, nor any wording of a summarized fixed
+    # crashed-state message, ever reaches it. Drifted lookalike
+    # categories stay outside the closed set, and the fail-closed
+    # category/hash pairing rejects a fixed-message label carrying a
+    # fingerprint — each collapses back to the unchanged sanitized
+    # base status.
+    base_status = _v3_06a_child_status(
+        "executor", 1, {"stage": "v3-store-setup"}
+    )
+    counts = {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 2,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+
+    def diagnostic_with_category(category):
+        return {
+            "counts": counts,
+            "flow_run_states": ["COMPLETED"],
+            "task_run_states": ["COMPLETED", "FAILED"],
+            "flow_crash_category": category,
+            "flow_crash_exit_codes": [],
+            "flow_crash_exception_class_hashes": [],
+        }
+
+    contact_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {
+            "stage": "v3-store-setup",
+            "post_run_diagnostic": diagnostic_with_category(
+                "exception_server_contact"
+            ),
+        },
+    )
+    assert (
+        "flow_crash_category=exception_server_contact "
+        "flow_crash_exit_codes=[] "
+        "flow_crash_exception_class_hashes=[]" in contact_status
+    )
+    # The label summarizes crash messages shaped like the pinned httpx
+    # templates; neither their urls nor any dynamic suffix text ever
+    # reaches the rendered status.
+    assert "127.0.0.1" not in contact_status
+    assert "failed:" not in contact_status
+    assert "ReadTimeout" not in contact_status
+    assert "Connection refused" not in contact_status
+    for category in (
+        "exception_runtime_cancelled",
+        "exception_interrupt_signal",
+        "exception_termination_signal",
+        "exception_system_exit",
+    ):
+        fixed_status = _v3_06a_child_status(
+            "executor",
+            1,
+            {
+                "stage": "v3-store-setup",
+                "post_run_diagnostic": diagnostic_with_category(category),
+            },
+        )
+        assert f"flow_crash_category={category}" in fixed_status
+        assert "flow_crash_exit_codes=[]" in fixed_status
+        assert "flow_crash_exception_class_hashes=[]" in fixed_status
+        # The fixed label never carries the wording of the summarized
+        # crashed-state message.
+        assert "runtime environment" not in fixed_status
+        assert "interrupt signal" not in fixed_status
+        assert "termination signal" not in fixed_status
+        assert "system exit" not in fixed_status
+
+    value_error_digest = hashlib.sha256(b"ValueError").hexdigest()
+    invalid_payloads = [
+        # Case-drifted and unpinned lookalike categories stay outside
+        # the closed set.
+        diagnostic_with_category("Exception_Server_Contact"),
+        diagnostic_with_category("exception_httpx_error"),
+        # A fixed-message label may never carry a fingerprint.
+        {
+            **diagnostic_with_category("exception_server_contact"),
+            "flow_crash_exception_class_hashes": [value_error_digest],
+        },
+        {
+            **diagnostic_with_category("exception_runtime_cancelled"),
+            "flow_crash_exception_class_hashes": [value_error_digest],
+        },
+    ]
+    for invalid_diagnostic in invalid_payloads:
         invalid_status = _v3_06a_child_status(
             "executor",
             1,
@@ -13517,6 +13869,55 @@ def _flow_crash_start_failure(message):
     )
 
 
+def _flow_crash_fixed_message_label(message):
+    # Prefect 3.8.8 also renders four exact no-suffix crashed-state
+    # messages — runtime cancellation, interrupt signal, termination
+    # signal, and the Python system exit call — plus two httpx
+    # transport templates: the fixed server-contact prefix followed
+    # by one nonempty dynamic exception rendering, and the exact
+    # Request-to-url shape with its required " failed: " separator,
+    # nonempty url, nonempty dynamic suffix, and trailing period.
+    # Recognize only these fixed shapes and map them to fixed static
+    # labels; the url and the entire dynamic suffix are never parsed,
+    # hashed, or returned, and any drift yields None.
+    if not isinstance(message, str):
+        return None
+    for fixed_message, label in (
+        (
+            "Execution was cancelled by the runtime environment.",
+            "exception_runtime_cancelled",
+        ),
+        (
+            "Execution was aborted by an interrupt signal.",
+            "exception_interrupt_signal",
+        ),
+        (
+            "Execution was aborted by a termination signal.",
+            "exception_termination_signal",
+        ),
+        (
+            "Execution was aborted by Python system exit call.",
+            "exception_system_exit",
+        ),
+    ):
+        if message == fixed_message:
+            return label
+    contact_prefix = "Request failed while attempting to contact the server: "
+    if message.startswith(contact_prefix) and len(message) > len(contact_prefix):
+        return "exception_server_contact"
+    if message.endswith("."):
+        request_prefix = "Request to "
+        request_separator = " failed: "
+        separator_start = message.find(request_separator)
+        if (
+            message.startswith(request_prefix)
+            and separator_start > len(request_prefix)
+            and len(message) - 1 > separator_start + len(request_separator)
+        ):
+            return "exception_server_contact"
+    return None
+
+
 def _flow_crash_exception_label(message):
     # Prefect 3.8.8 renders every unexpected flow-run exception through
     # one fixed generic template: the fixed prefix below, the exception
@@ -13578,17 +13979,20 @@ def _flow_crash_classification():
     # Safe crash classification on the already-isolated read-only
     # connection: only the ``message`` column of the newest three
     # CRASHED ``flow_run_state`` rows is selected, each message is
-    # checked against the fixed pinned runner templates and the
+    # checked against the fixed pinned runner templates, the fixed
+    # crashed-state and httpx server-contact templates, and then the
     # generic-exception template (allowlisted class or unlisted
     # well-formed class), then immediately discarded, and only the
     # closed-set category, at most three validated exit codes, and at
     # most three SHA-256 fingerprints of unlisted class identifiers
     # are returned — never a message, traceback, exception repr,
-    # class name, suffix, state data, output, path, argv, process
-    # detail, or secret. Every prior label keeps its exact meaning: a
-    # uniform process-exit selection is process_exit, a uniform
-    # start-failure selection is runner_start_failure, an unmatched
-    # selection is other_crash, and any partial match is mixed (mixed
+    # class name, suffix, url, state data, output, path, argv,
+    # process detail, or secret. Every prior label keeps its exact
+    # meaning: a uniform process-exit selection is process_exit, a
+    # uniform start-failure selection is runner_start_failure, a
+    # uniform selection of one fixed crashed-state or server-contact
+    # template is that template's fixed label, an unmatched selection
+    # is other_crash, and any partial match is mixed (mixed
     # selections still report any unlisted-class fingerprints
     # collected along the way); a selection uniform in one
     # allowlisted exception class is that class's fixed exception_*
@@ -13622,10 +14026,14 @@ def _flow_crash_classification():
         elif _flow_crash_start_failure(message):
             labels.append("runner_start_failure")
         else:
-            label, class_hash = _flow_crash_exception_label(message)
-            labels.append(label)
-            if class_hash is not None:
-                class_hashes.append(class_hash)
+            fixed_label = _flow_crash_fixed_message_label(message)
+            if fixed_label is not None:
+                labels.append(fixed_label)
+            else:
+                label, class_hash = _flow_crash_exception_label(message)
+                labels.append(label)
+                if class_hash is not None:
+                    class_hashes.append(class_hash)
     if not rows:
         return "none", [], []
     if all(label == "process_exit" for label in labels):
