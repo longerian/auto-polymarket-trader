@@ -12625,32 +12625,35 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
 
 def test_v3_06a_flow_crash_exit_code_is_canonical() -> None:
     # Pure, runs everywhere: the 06A executor child's crash-code
-    # parser accepts only the two exact canonical Prefect 3.8.8
-    # worker templates for a non-zero exit — the runner's process
+    # parser accepts only the three exact canonical Prefect 3.8.8
+    # templates for a non-zero exit — the runner's process
     # message `Flow run process exited with non-zero status code
     # {exit_code}.` with its exact trailing period and nothing
-    # after, and the worker's infrastructure message `Flow run
+    # after, the worker's infrastructure message `Flow run
     # infrastructure exited with non-zero status code
-    # {result.status_code}. {info.explanation}` with its exact
-    # ". " separator — matched only at the four bounded positions
-    # a canonical at-most-four-character (minus sign included)
-    # code allows, with len() alone requiring the one nonempty
-    # dynamic explanation — both parsing one canonical explicitly
-    # signed base-10 exit code in [-128, 255] as the one
-    # process-exit integer outcome, while zero in every rendering,
-    # padded/signed/non-ASCII digit drift (-0, 00, 01, -01, +1,
-    # the Arabic-Indic digit one), any leading text or whitespace
-    # drift inside either template, any trailing text after the
-    # process message's period, a missing or deformed separator,
-    # a separator past the bounded window (a five-digit code), an
-    # empty explanation, and out-of-range codes (-129, 256) each
-    # parse to None. The whole explanation suffix — including
-    # dots, newlines, non-ASCII text, one long arbitrary
-    # multi-sentence rendering, and template lookalikes — is
-    # discarded unexamined, never scanned, parsed, hashed, or
-    # echoed, so only the integer ever reaches the caller. Only
-    # the single extracted _flow_crash_exit_code function is
-    # compiled and executed, never the whole child program.
+    # {result.status_code}. {info.explanation}`, and the modular
+    # runner's process message `Process exited with status code:
+    # {exit_code}. {info.explanation}` — each of the latter two
+    # with its exact ". " separator matched only at the four
+    # bounded positions a canonical at-most-four-character (minus
+    # sign included) code allows, with len() alone requiring the
+    # one nonempty dynamic explanation — all three parsing one
+    # canonical explicitly signed base-10 exit code in [-128,
+    # 255] as the one process-exit integer outcome, while zero in
+    # every rendering, padded/signed/non-ASCII digit drift (-0,
+    # 00, 01, -01, +1, the Arabic-Indic digit one), any leading
+    # text or whitespace drift inside any template, any trailing
+    # text after the process message's period, a missing or
+    # deformed separator, a separator past the bounded window (a
+    # five-digit code), an empty explanation, and out-of-range
+    # codes (-129, 256) each parse to None. The whole explanation
+    # suffix — including dots, newlines, non-ASCII text, one long
+    # arbitrary multi-sentence rendering, and template
+    # lookalikes — is discarded unexamined, never scanned,
+    # parsed, hashed, or echoed, so only the integer ever reaches
+    # the caller. Only the single extracted _flow_crash_exit_code
+    # function is compiled and executed, never the whole child
+    # program.
     import ast
 
     module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
@@ -12745,6 +12748,59 @@ def test_v3_06a_flow_crash_exit_code_is_canonical() -> None:
             "with non-zero status code 1. plus one more sentence",
             137,
         ),
+        # The modular runner's process template parses to the same
+        # canonical process-exit integer under the same bounded
+        # separator and nonempty-explanation discipline: the
+        # replay's known -11, an unknown 137, both range edges, and
+        # the same explanation-suffix shapes — each discarded whole,
+        # with the separator checked only inside the four-position
+        # bounded window.
+        (
+            "Process exited with status code: -128. stopped by a fatal signal",
+            -128,
+        ),
+        (
+            "Process exited with status code: -11. "
+            "Segmentation fault (core dumped)",
+            -11,
+        ),
+        (
+            "Process exited with status code: 1. Termination reason: Failed",
+            1,
+        ),
+        (
+            "Process exited with status code: 137. "
+            "An unknown execution error occurred",
+            137,
+        ),
+        ("Process exited with status code: 255. one", 255),
+        (
+            "Process exited with status code: 1. reason ١ with non-ASCII drift",
+            1,
+        ),
+        (
+            "Process exited with status code: 1. first sentence. second sentence",
+            1,
+        ),
+        ("Process exited with status code: 1. reason\nwith a newline", 1),
+        (
+            "Process exited with status code: 1. Flow run process exited "
+            "with non-zero status code 2.",
+            1,
+        ),
+        # A long arbitrary explanation: exactly as above, every later
+        # ". " occurrence sits far past the bounded window, so only
+        # the four bounded positions are ever checked, and the
+        # suffix is never scanned, hashed, or returned.
+        (
+            "Process exited with status code: 137. An unknown execution "
+            "error occurred. The modular runner rendered one long "
+            "arbitrary explanation after the code. It carries further "
+            "sentences. an Arabic-Indic digit ١. and a trailing template "
+            "lookalike. Process exited with status code: 1. plus one "
+            "more sentence",
+            137,
+        ),
     ]
     for message, exit_code in accepted:
         assert flow_crash_exit_code(message) == exit_code
@@ -12793,14 +12849,44 @@ def test_v3_06a_flow_crash_exit_code_is_canonical() -> None:
         # A five-digit code puts the separator past the four
         # bounded positions, so it is not matched at all.
         "Flow run infrastructure exited with non-zero status code 12345. x",
+        # The modular process template demands its exact prefix ...
+        "Process exited with status code: ",
+        "Before: Process exited with status code: 1. x",
+        "Process exited with status code:1. x",
+        "Process exited with status code 1. x",
+        "process exited with status code: 1. x",
+        # ... its exact ". " separator ...
+        "Process exited with status code: 1.",
+        "Process exited with status code: 1.x",
+        "Process exited with status code: 1, x",
+        "Process exited with status code: 1 . x",
+        # ... a nonempty explanation ...
+        "Process exited with status code: 1. ",
+        # ... and the same canonical integer discipline.
+        "Process exited with status code: 0. x",
+        "Process exited with status code: -0. x",
+        "Process exited with status code: 00. x",
+        "Process exited with status code: 01. x",
+        "Process exited with status code: -01. x",
+        "Process exited with status code: +1. x",
+        "Process exited with status code: ١. x",
+        "Process exited with status code: -129. x",
+        "Process exited with status code: 256. x",
+        # A five-digit code puts the separator past the four
+        # bounded positions here too, so it is not matched at all.
+        "Process exited with status code: 12345. x",
     ]
     for message in rejected:
         assert flow_crash_exit_code(message) is None
 
 
 def test_v3_06a_flow_crash_start_failure_template_is_canonical() -> None:
-    # Pure, runs everywhere: recognize only the pinned Prefect runner's
-    # fixed process-start prefix and discard all dynamic exception text.
+    # Pure, runs everywhere: recognize only the two pinned Prefect
+    # 3.8.8 fixed start-failure prefixes — the runner's
+    # process-start prefix with its exact newline, and the modular
+    # runner's could-not-start prefix — each demanding one nonempty
+    # dynamic suffix character, and discard all dynamic exception
+    # text without parsing or returning it.
     import ast
 
     module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
@@ -12825,12 +12911,31 @@ def test_v3_06a_flow_crash_start_failure_template_is_canonical() -> None:
     assert is_start_failure(
         "Flow run process could not be started:\nRuntimeError('x')"
     )
+    # The modular runner's could-not-start template joins the
+    # pinned process-start template: exact fixed prefix, nonempty
+    # dynamic exception suffix — newline-bearing, non-ASCII,
+    # dotted, and template-lookalike alike — discarded unexamined.
+    assert is_start_failure("Flow run could not start: OSError()")
+    assert is_start_failure("Flow run could not start: RuntimeError('x')")
+    assert is_start_failure("Flow run could not start: multi\nline ١ reason. more")
+    assert is_start_failure(
+        "Flow run could not start: Flow run process could not be "
+        "started:\nOSError()"
+    )
     for message in (
         "Flow run process could not be started:",
         "Flow run process could not be started: OSError()",
         "Before: Flow run process could not be started:\nOSError()",
         "Flow run process could not be started: \nOSError()",
         "flow run process could not be started:\nOSError()",
+        # The modular template demands its exact prefix and one
+        # nonempty suffix character.
+        "Flow run could not start:",
+        "Flow run could not start: ",
+        "Before: Flow run could not start: OSError()",
+        "Flow run could not start OSError()",
+        "Flow run could not  start: OSError()",
+        "flow run could not start: OSError()",
         None,
     ):
         assert not is_start_failure(message)
@@ -13048,6 +13153,12 @@ def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
     # mixing infrastructure rows with process rows, is the one uniform
     # process_exit outcome carrying only the integer codes — the
     # dynamic explanation suffix never reaches the classification.
+    # The modular runner's process-exit and could-not-start templates
+    # feed those same two branches the same way — uniform or mixed
+    # with the prior runner templates, still the one process_exit or
+    # runner_start_failure outcome — while a deformed modular message
+    # (an empty explanation or suffix) matches nothing and drops to
+    # other_crash.
     # Each result now also carries the (here always empty for these
     # prior cases) unlisted-class fingerprint list; its collection is
     # proven by the unlisted-hashes test below. The read-only
@@ -13105,10 +13216,20 @@ def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
         "Flow run infrastructure exited with non-zero status code 1. "
         "Flow run process exited with non-zero status code 2."
     )
+    modular_exit_message = (
+        "Process exited with status code: -11. "
+        "dynamic reason with ١ drift and dots. more"
+    )
+    other_modular_exit_message = (
+        "Process exited with status code: 1. "
+        "Flow run process exited with non-zero status code 2."
+    )
     start_message = "Flow run process could not be started:\nOSError()"
     other_start_message = (
         "Flow run process could not be started:\nRuntimeError('x')"
     )
+    modular_start_message = "Flow run could not start: OSError()"
+    other_modular_start_message = "Flow run could not start: RuntimeError('x')"
     os_message = (
         "Execution was interrupted by an unexpected exception: "
         "OSError: [Errno 2] missing"
@@ -13139,6 +13260,41 @@ def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
             [(exit_message,), (other_infrastructure_message,)],
             ("process_exit", [-11, 1], []),
         ),
+        # The modular runner's process template joins the prior
+        # process and infrastructure templates as the same canonical
+        # process_exit integer; the dynamic explanation — even
+        # template lookalikes — never reaches the classification or
+        # its exit codes.
+        (
+            [
+                (modular_exit_message,),
+                (other_modular_exit_message,),
+            ],
+            ("process_exit", [-11, 1], []),
+        ),
+        (
+            [(modular_exit_message,), (other_infrastructure_message,)],
+            ("process_exit", [-11, 1], []),
+        ),
+        # The modular could-not-start template joins the pinned
+        # process-start template as the same runner_start_failure.
+        (
+            [(modular_start_message,), (other_modular_start_message,)],
+            ("runner_start_failure", [], []),
+        ),
+        (
+            [(start_message,), (modular_start_message,)],
+            ("runner_start_failure", [], []),
+        ),
+        (
+            [(modular_exit_message,), (modular_start_message,)],
+            ("mixed", [-11], []),
+        ),
+        # A deformed modular message — an empty explanation or an
+        # empty dynamic suffix — matches no template at all and drops
+        # to other_crash.
+        ([("Process exited with status code: 1. ",)], ("other_crash", [], [])),
+        ([("Flow run could not start: ",)], ("other_crash", [], [])),
         (
             [(start_message,), (other_start_message,)],
             ("runner_start_failure", [], []),
@@ -13973,19 +14129,21 @@ def _all_states(table):
 
 
 def _flow_crash_exit_code(message):
-    # Whole-string match of the two pinned Prefect 3.8.8 worker
+    # Whole-string match of the three pinned Prefect 3.8.8
     # templates for a non-zero exit — the runner's exact process
-    # message ending in its exact trailing period, and the worker's
+    # message ending in its exact trailing period, the worker's
     # exact infrastructure message with its ". " separator and one
-    # nonempty dynamic explanation — each parsed as one exact
-    # canonical base-10 integer in [-128, 255] and immediately
-    # discarded; anything else — a bare prefix fragment, a deformed
-    # separator or explanation, or a non-decimal / out-of-range
-    # integer — is not a process exit. A canonical code is at most
-    # four characters including the minus sign, so the separator is
-    # matched only at those four bounded positions, and the
-    # explanation suffix is never scanned, parsed, hashed, or
-    # returned.
+    # nonempty dynamic explanation, and the modular flow-run
+    # executor's exact process message with the same separator and
+    # the same nonempty dynamic explanation — each parsed as one
+    # exact canonical base-10 integer in [-128, 255] and
+    # immediately discarded; anything else — a bare prefix
+    # fragment, a deformed separator or explanation, or a
+    # non-decimal / out-of-range integer — is not a process exit.
+    # A canonical code is at most four characters including the
+    # minus sign, so the separator is matched only at those four
+    # bounded positions, and the explanation suffix is never
+    # scanned, parsed, hashed, or returned.
 
     def _canonical_code(text):
         negative = text.startswith("-")
@@ -14030,17 +14188,40 @@ def _flow_crash_exit_code(message):
             ):
                 return _canonical_code(remainder[:code_end])
         return None
+    modular_prefix = "Process exited with status code: "
+    if message.startswith(modular_prefix):
+        remainder = message[len(modular_prefix) :]
+        # The modular flow-run executor's process template shares
+        # the infrastructure template's exact bounded separator
+        # rule: the same one exact ". " separator can sit only at
+        # those same four bounded positions after the prefix, is
+        # matched at exactly those positions and never searched
+        # for across the remainder, and len() alone requires the
+        # one nonempty dynamic explanation character after it.
+        for code_end in (1, 2, 3, 4):
+            if (
+                remainder[code_end : code_end + 2] == ". "
+                and len(remainder) > code_end + 2
+            ):
+                return _canonical_code(remainder[:code_end])
+        return None
     return None
 
 
 def _flow_crash_start_failure(message):
-    # Prefect 3.8.8 appends dynamic exception repr after this fixed prefix;
-    # recognize the template and never parse or return that suffix.
+    # Prefect 3.8.8 appends a dynamic exception repr after a fixed
+    # prefix in both templates — the runner's process-start prefix
+    # with its exact newline, and the modular runner's
+    # could-not-start prefix; recognize each template and never
+    # parse or return that suffix.
     prefix = "Flow run process could not be started:\\n"
-    return (
-        isinstance(message, str)
-        and message.startswith(prefix)
-        and len(message) > len(prefix)
+    modular_prefix = "Flow run could not start: "
+    if not isinstance(message, str):
+        return False
+    if message.startswith(prefix):
+        return len(message) > len(prefix)
+    return message.startswith(modular_prefix) and (
+        len(message) > len(modular_prefix)
     )
 
 
