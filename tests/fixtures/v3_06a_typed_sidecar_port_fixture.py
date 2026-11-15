@@ -103,6 +103,71 @@ PORT_MODE_CONTROLLED_FAILURE = "controlled_failure"
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
 
+#: The replay-only stage-trace switch: the replay harness sets it to
+#: exactly ``"1"`` to arm the fixed-event trace below; every other
+#: environment leaves the trace inert.
+_REPLAY_STAGE_TRACE_ENVIRONMENT_NAME = "V3_06A_REPLAY_STAGE_TRACE"
+
+#: The fixed trace filename (a bare literal, never composed from any
+#: runtime value) resolved beneath the run's ``PREFECT_HOME``.
+_REPLAY_STAGE_TRACE_FILENAME = "v3_06a_replay_stage_trace.log"
+
+_REPLAY_STAGE_MARKER_MODULE_IMPORT = "module_import"
+_REPLAY_STAGE_MARKER_FLOW_ENTRY = "flow_entry"
+_REPLAY_STAGE_MARKER_TASK_ENTRY = "task_entry"
+_REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY = "port_method_entry"
+_REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN = "port_success_return"
+
+#: The complete marker allowlist: the trace writer refuses every
+#: marker outside this frozen set, so only these five fixed names can
+#: ever reach the trace file.
+_REPLAY_STAGE_MARKER_ALLOWLIST = frozenset(
+    {
+        _REPLAY_STAGE_MARKER_MODULE_IMPORT,
+        _REPLAY_STAGE_MARKER_FLOW_ENTRY,
+        _REPLAY_STAGE_MARKER_TASK_ENTRY,
+        _REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY,
+        _REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN,
+    }
+)
+
+
+def _record_replay_stage_marker(marker: str) -> None:
+    """Append one fixed allowlisted stage marker (best-effort).
+
+    Armed only when the replay harness sets
+    ``V3_06A_REPLAY_STAGE_TRACE`` to exactly ``"1"`` and a
+    ``PREFECT_HOME`` is present, the payload is the fixed marker name
+    alone — never request values, environment values, exception text,
+    paths, Prefect dynamic explanation suffixes, or any other variable
+    data — appended as a single ``O_APPEND`` write to the fixed
+    filename beneath ``PREFECT_HOME``, created with owner-only
+    permissions.  Every failure mode (unset or empty ``PREFECT_HOME``,
+    an unwritable target, ...) is swallowed silently so flow, task,
+    and port behavior is identical whether or not the trace is
+    available.
+    """
+    try:
+        if os.environ.get(_REPLAY_STAGE_TRACE_ENVIRONMENT_NAME) != "1":
+            return
+        if marker not in _REPLAY_STAGE_MARKER_ALLOWLIST:
+            return
+        prefect_home = os.environ.get("PREFECT_HOME")
+        if not prefect_home:
+            # Never fall back to a default home outside the run-owned
+            # state root.
+            return
+        target = Path(prefect_home) / _REPLAY_STAGE_TRACE_FILENAME
+        flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | getattr(os, "O_BINARY", 0)
+        descriptor = os.open(target, flags, 0o600)
+        try:
+            os.write(descriptor, (marker + "\n").encode("ascii"))
+        finally:
+            os.close(descriptor)
+    except Exception:
+        # Best-effort diagnostic only: unavailability changes nothing.
+        return
+
 #: The exact ``trader`` module paths this fixture may ever import: the
 #: real pure ``trader.jobs`` contract package (its own package
 #: initializer runs for real — it contains only pure job/sidecar
@@ -430,6 +495,7 @@ class V3_06ATypedSidecarIntentPort:
 
     def issue_next_prepare_intent(self) -> str:
         global _PORT_INVOCATIONS
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY)
         _PORT_INVOCATIONS += 1
         if _PORT_INVOCATIONS > 1:
             raise AssertionError(
@@ -459,11 +525,22 @@ def typed_sidecar_intent_task(
     # observation is the V3 typed disposition value — terminal
     # COMPLETED/FAILED states are operational evidence only and no
     # semantic outcome is created, validated, promoted, or inferred.
-    return port.issue_next_prepare_intent()
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_ENTRY)
+    disposition = port.issue_next_prepare_intent()
+    # Fixed success event: the port method returned without raising.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN)
+    return disposition
 
 
 @prefect.flow(name=FIXTURE_FLOW_AND_TASK_NAME)
 def v3_06a_typed_sidecar_flow() -> None:
     # The flow takes no parameters (the scheduled run carries none) and
     # injects the one typed test-owned port object into its sole task.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_ENTRY)
     typed_sidecar_intent_task(V3_06ATypedSidecarIntentPort())
+
+
+# Replay-only stage trace, fixed event: the fixture module finished
+# importing (this top-level statement runs exactly once per process,
+# after every definition above is bound).
+_record_replay_stage_marker(_REPLAY_STAGE_MARKER_MODULE_IMPORT)

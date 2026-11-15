@@ -11745,6 +11745,485 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
 )
 
 
+#: The fixed replay stage-trace marker labels the 06A executor fixture
+#: writes beneath PREFECT_HOME (the scenario state root) when the child
+#: environment gates V3_06A_REPLAY_STAGE_TRACE on replay mode, in the
+#: order they are written.
+_V3_06A_REPLAY_STAGE_MARKER_LABELS = (
+    "module_import",
+    "flow_entry",
+    "task_entry",
+    "port_method_entry",
+    "port_success_return",
+)
+
+#: The replay stage-marker list bound: ten entries maximum.
+_V3_06A_REPLAY_STAGE_MARKER_BOUND = 10
+
+#: The replay stage-marker trace read limit: the list bound over
+#: newline-terminated ASCII lines of at most the longest fixed label,
+#: plus one sentinel byte — a read that returns the full limit proves
+#: the trace is oversized.
+_V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT = (
+    _V3_06A_REPLAY_STAGE_MARKER_BOUND
+    * (max(len(label) for label in _V3_06A_REPLAY_STAGE_MARKER_LABELS) + 1)
+    + 1
+)
+
+
+def _v3_06a_validate_replay_stage_markers(markers):
+    # Bounded two-block sequence validation shared by the trace read and
+    # the collapsed post-run diagnostic: the only accepted trace is up
+    # to two process blocks, each block a prefix of the fixed label
+    # order above — a fresh ``module_import`` opens the next block even
+    # when the previous block ended early, and two replay cycles are the
+    # maximum. Returns the marker list unchanged, or ``None`` so each
+    # caller can collapse to its sanitized fallback.
+    if (
+        type(markers) is not list
+        or len(markers) > _V3_06A_REPLAY_STAGE_MARKER_BOUND
+    ):
+        return None
+    labels = _V3_06A_REPLAY_STAGE_MARKER_LABELS
+    block_count = 0
+    order_pos = 0
+    for marker in markers:
+        if type(marker) is not str or marker not in labels:
+            return None
+        if marker == labels[0] and order_pos:
+            # A fresh leading marker opens the next block even when the
+            # previous block ended early; a third block never fits the
+            # two replay cycles.
+            block_count += 1
+            order_pos = 0
+        if block_count > 2 or order_pos >= len(labels):
+            return None
+        if marker != labels[order_pos]:
+            return None
+        order_pos += 1
+        if block_count == 0:
+            block_count = 1
+    return markers
+
+
+def _v3_06a_read_replay_stage_markers(state_root):
+    # Replay-only trace read from the fixed path beneath the state root:
+    # one bounded binary read, then the strict ASCII, termination, and
+    # block-order validation above; a missing, unreadable, oversized,
+    # unterminated, non-ASCII, or malformed trace collapses to an empty
+    # marker list — file contents and malformed values never surface.
+    try:
+        with open(
+            os.path.join(state_root, "v3_06a_replay_stage_trace.log"),
+            "rb",
+        ) as trace_handle:
+            trace_bytes = trace_handle.read(
+                _V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT
+            )
+    except OSError:
+        return []
+    if len(trace_bytes) == _V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT:
+        # Only an oversized trace can supply the sentinel byte.
+        return []
+    if not trace_bytes.endswith(b"\n"):
+        # The writer terminates every marker line; anything else is an
+        # empty or truncated trace.
+        return []
+    try:
+        trace_lines = trace_bytes[:-1].decode("ascii").split("\n")
+    except UnicodeDecodeError:
+        return []
+    markers = _v3_06a_validate_replay_stage_markers(trace_lines)
+    return [] if markers is None else markers
+
+
+def _v3_06a_attach_replay_stage_markers(payload, state_root):
+    # Attach the validated marker list only to an already-present
+    # collapsed post-run diagnostic; a child result without one is left
+    # untouched for the sanitized assertions that follow.
+    if not isinstance(payload, dict):
+        return
+    diagnostic = payload.get("post_run_diagnostic")
+    if not isinstance(diagnostic, dict):
+        return
+    diagnostic["replay_stage_markers"] = _v3_06a_read_replay_stage_markers(
+        state_root
+    )
+
+
+#: The fixed replay process-bootstrap marker labels the replay-only
+#: test-owned sitecustomize probe writes beneath PREFECT_HOME (the
+#: scenario state root): one ``python_start`` per probe-loading child
+#: interpreter, then the wrapped engine-main entry, exactly one
+#: engine-error category marker (one of the five closed
+#: exception-family categories or the fixed none category), and
+#: exactly one terminal outcome marker.
+_V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
+    "python_start",
+    "engine_main_enter",
+    "engine_error_import",
+    "engine_error_input",
+    "engine_error_file_missing",
+    "engine_error_permission",
+    "engine_error_connection",
+    "engine_error_timeout",
+    "engine_error_os",
+    "engine_error_runtime",
+    "engine_error_other",
+    "engine_error_none",
+    "engine_main_return",
+    "engine_main_exception",
+)
+
+#: The per-process block positions of the bootstrap marker list: each
+#: block is the interpreter-start marker, then the engine-entry marker,
+#: then exactly one engine-error category marker (one of the nine
+#: closed exception-family categories, or the fixed none category when
+#: the engine main ends without a classified exception record), then
+#: at most one of the two fixed terminal outcome markers.
+_V3_06A_REPLAY_PROCESS_BLOCK_POSITIONS = (
+    ("python_start",),
+    ("engine_main_enter",),
+    (
+        "engine_error_import",
+        "engine_error_input",
+        "engine_error_file_missing",
+        "engine_error_permission",
+        "engine_error_connection",
+        "engine_error_timeout",
+        "engine_error_os",
+        "engine_error_runtime",
+        "engine_error_other",
+        "engine_error_none",
+    ),
+    ("engine_main_return", "engine_main_exception"),
+)
+
+#: The replay process-bootstrap marker list bound: two child processes
+#: (one per replay cycle) of at most four markers each.
+_V3_06A_REPLAY_PROCESS_MARKER_BOUND = 8
+
+#: The replay process-bootstrap trace read limit: the list bound over
+#: newline-terminated ASCII lines of at most the longest fixed label,
+#: plus one sentinel byte — a read that returns the full limit proves
+#: the trace is oversized.
+_V3_06A_REPLAY_PROCESS_MARKER_READ_LIMIT = (
+    _V3_06A_REPLAY_PROCESS_MARKER_BOUND
+    * (max(len(label) for label in _V3_06A_REPLAY_PROCESS_MARKER_LABELS) + 1)
+    + 1
+)
+
+#: The replay process-bootstrap probe directory and trace file names
+#: beneath the scenario state root (both mirrored verbatim inside the
+#: executor child source and the probe source below).
+_V3_06A_REPLAY_PROCESS_PROBE_DIR_NAME = "v3_06a_replay_process_probe"
+_V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
+
+#: The fixed sitecustomize source of the replay-only process-bootstrap
+#: probe, written verbatim beneath the scenario's temporary state root
+#: (test-owned temp state only, never the repository or the user home)
+#: and loaded only by Python processes started inside a replay
+#: ``Runner.start(run_once=True)`` window — the executor prefixes its
+#: directory onto PYTHONPATH for exactly those windows, so the executor
+#: interpreter itself, the already-started API server, and every
+#: non-replay child never import it. Its entire behavior is fixed: one
+#: ``python_start`` marker at load, a ``logging.Logger.handle`` wrap
+#: that records one fixed engine-error category marker for the first
+#: record of the exact ``prefect.engine`` logger carrying a valid
+#: ``exc_info`` tuple — classifying only the exception type at
+#: ``exc_info[0]`` via ``issubclass`` against the fixed families
+#: (ImportError, ValueError, OSError, RuntimeError; every other type
+#: maps to the closed catch-all category), never reading
+#: ``record.msg``, ``record.args``, a traceback frame, or the exception
+#: value or arguments, never stringifying, hashing, or emitting
+#: dynamic content, and passing every record to the original handler
+#: unchanged — and a ``runpy._run_module_as_main`` wrap appending the
+#: engine's entry, then the recorded category marker or the fixed none
+#: category when the engine main ends with no classified record, then
+#: exactly one terminal outcome marker, only when the requested module
+#: name is exactly ``prefect.engine``; any other module name passes
+#: straight through with no marker (any BaseException is re-raised
+#: untouched — never stringified, inspected, hashed, or emitted, and no
+#: path, argument, or environment value ever reaches the trace), each
+#: marker one best-effort restrictive-mode O_APPEND write of one fixed
+#: line. Because a PYTHONPATH prefix shadows the guard directory's
+#: ``sitecustomize`` import for exactly the processes that load this
+#: probe, its first fixed action after the minimal imports and the
+#: state-root calculation executes the inherited descendant guard's own
+#: module from its fixed sibling location with its real ``__file__`` —
+#: keeping the guard's network enforcement and its start evidence
+#: (asserted parent-side) active in every probe-loading process.
+_V3_06A_REPLAY_PROCESS_PROBE_SOURCE = '''
+# V3-06A replay process-bootstrap probe (test-owned).
+import logging
+import os
+import runpy
+
+_PROBE_STATE_ROOT = os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))
+)
+
+# This probe loads as ``sitecustomize`` only because its directory is
+# prefixed onto PYTHONPATH around the replay Runner.start windows; that
+# prefix shadows the inherited descendant guard's sitecustomize import
+# for exactly these processes, so execute the guard module from its
+# fixed sibling location to keep its enforcement and evidence active
+# with its own real __file__. This chain-load is the first executable
+# stage after the minimal imports and state-root calculation, so it
+# runs before writing any marker, patching
+# ``runpy._run_module_as_main`` or ``logging.Logger.handle``, or doing
+# any probe file I/O.
+runpy.run_path(
+    os.path.join(
+        _PROBE_STATE_ROOT, "descendant-guard", "sitecustomize.py"
+    ),
+    run_name="sitecustomize",
+)
+
+_PROBE_TRACE_PATH = os.path.join(
+    _PROBE_STATE_ROOT, "v3_06a_replay_process_trace.log"
+)
+
+def _probe_append(marker):
+    # Fixed flag gate: the probe writes only while the dedicated
+    # replay window flag carries exactly "1", so a process that loads
+    # this module outside a flagged runner window records nothing; no
+    # other environment value is ever inspected or emitted.
+    if os.environ.get("V3_06A_REPLAY_PROCESS_TRACE") != "1":
+        return
+    # One best-effort O_APPEND write of one fixed marker line with a
+    # restrictive create mode; any failure is silently dropped so the
+    # probe can never fail the process it measures.
+    try:
+        descriptor = os.open(
+            _PROBE_TRACE_PATH,
+            os.O_WRONLY | os.O_CREAT | os.O_APPEND,
+            0o600,
+        )
+    except OSError:
+        return
+    try:
+        os.write(descriptor, (marker + "\\n").encode("ascii"))
+    except OSError:
+        pass
+    try:
+        os.close(descriptor)
+    except OSError:
+        pass
+
+_probe_append("python_start")
+
+# The engine-error category state for this process: the single slot
+# holds the fixed category label already appended, or None until the
+# first qualifying prefect.engine record, so at most one category
+# marker is ever recorded per process.
+_PROBE_ENGINE_ERROR_CATEGORY = [None]
+
+# The fixed exception-family table, consulted in order with
+# issubclass against a record's exception type alone; a type outside
+# every family maps to the closed catch-all category.
+_PROBE_ENGINE_ERROR_FAMILIES = (
+    (ImportError, "engine_error_import"),
+    ((ValueError, TypeError), "engine_error_input"),
+    (FileNotFoundError, "engine_error_file_missing"),
+    (PermissionError, "engine_error_permission"),
+    (ConnectionError, "engine_error_connection"),
+    (TimeoutError, "engine_error_timeout"),
+    (OSError, "engine_error_os"),
+    (RuntimeError, "engine_error_runtime"),
+)
+
+def _probe_note_engine_error(label):
+    _PROBE_ENGINE_ERROR_CATEGORY[0] = label
+    _probe_append(label)
+
+def _probe_append_engine_error_none():
+    # Fixed fallback: when the engine main reaches its outcome with no
+    # classified prefect.engine exception record, exactly one fixed
+    # none-category marker takes the category position.
+    if _PROBE_ENGINE_ERROR_CATEGORY[0] is None:
+        _probe_append("engine_error_none")
+
+_PROBE_LOGGER_HANDLE = logging.Logger.handle
+
+def _probe_logger_handle(self, record):
+    # Fixed gate: classify only the first record of the exact
+    # prefect.engine logger that carries a valid exc_info tuple, and
+    # inspect only its exception type. record.name is checked before
+    # record.exc_info is read, so records of every other logger keep
+    # their exc_info untouched. record.msg, record.args, any
+    # traceback frame, and the exception value or arguments are never
+    # read, stringified, hashed, or emitted; every record still
+    # reaches the original handler unchanged.
+    if _PROBE_ENGINE_ERROR_CATEGORY[0] is None and record.name == "prefect.engine":
+        exc_info = record.exc_info
+        if (
+            type(exc_info) is tuple
+            and len(exc_info) == 3
+            and isinstance(exc_info[0], type)
+        ):
+            for family, label in _PROBE_ENGINE_ERROR_FAMILIES:
+                if issubclass(exc_info[0], family):
+                    _probe_note_engine_error(label)
+                    break
+            else:
+                _probe_note_engine_error("engine_error_other")
+    return _PROBE_LOGGER_HANDLE(self, record)
+
+logging.Logger.handle = _probe_logger_handle
+
+_PROBE_RUN_MODULE_AS_MAIN = runpy._run_module_as_main
+
+def _probe_run_module_as_main(mod_name, *args, **kwargs):
+    # Fixed gate: only a request for exactly the engine entrypoint
+    # module name is traced; any other module name passes straight
+    # through with no marker.
+    if mod_name != "prefect.engine":
+        return _PROBE_RUN_MODULE_AS_MAIN(mod_name, *args, **kwargs)
+    _probe_append("engine_main_enter")
+    try:
+        result = _PROBE_RUN_MODULE_AS_MAIN(mod_name, *args, **kwargs)
+    except BaseException:
+        _probe_append_engine_error_none()
+        _probe_append("engine_main_exception")
+        raise
+    _probe_append_engine_error_none()
+    _probe_append("engine_main_return")
+    return result
+
+runpy._run_module_as_main = _probe_run_module_as_main
+'''
+
+
+def _v3_06a_validate_replay_process_markers(markers):
+    # Bounded two-block sequence validation shared by the trace read and
+    # the diagnostic field: the only accepted trace is up to two
+    # child-process blocks, each block the fixed interpreter-start and
+    # engine-entry prefix, exactly one engine-error category marker
+    # (one of the five closed exception-family categories or the fixed
+    # none category), and at most one fixed terminal outcome marker — a
+    # fresh ``python_start`` opens the next block even when
+    # the previous block ended early, and the two replay cycles bound
+    # the probe-loading process count at two. Returns the marker list
+    # unchanged, or ``None`` so each caller can collapse to its
+    # sanitized fallback.
+    if (
+        type(markers) is not list
+        or len(markers) > _V3_06A_REPLAY_PROCESS_MARKER_BOUND
+    ):
+        return None
+    positions = _V3_06A_REPLAY_PROCESS_BLOCK_POSITIONS
+    block_count = 0
+    order_pos = 0
+    for marker in markers:
+        if type(marker) is not str:
+            return None
+        if order_pos >= len(positions):
+            # The previous block already ended at its terminal outcome
+            # marker; only a fresh leading marker may follow.
+            if marker != positions[0][0]:
+                return None
+            block_count += 1
+            order_pos = 0
+        elif order_pos and marker == positions[0][0]:
+            # A fresh leading marker opens the next block even when the
+            # previous block ended early; a third block never fits the
+            # two replay cycles.
+            block_count += 1
+            order_pos = 0
+        if block_count > 2:
+            return None
+        if marker not in positions[order_pos]:
+            return None
+        order_pos += 1
+        if block_count == 0:
+            block_count = 1
+    return markers
+
+
+def _v3_06a_read_replay_process_markers(state_root):
+    # Replay-only bootstrap-trace read from the fixed path beneath the
+    # scenario state root (the child tree's PREFECT_HOME): one bounded
+    # binary read, then the strict ASCII, termination, and block-order
+    # validation above; a missing, unreadable, oversized, unterminated,
+    # non-ASCII, or malformed trace collapses to an empty marker list —
+    # file contents and malformed values never surface.
+    try:
+        with open(
+            os.path.join(
+                state_root,
+                _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME,
+            ),
+            "rb",
+        ) as trace_handle:
+            trace_bytes = trace_handle.read(
+                _V3_06A_REPLAY_PROCESS_MARKER_READ_LIMIT
+            )
+    except OSError:
+        return []
+    if len(trace_bytes) == _V3_06A_REPLAY_PROCESS_MARKER_READ_LIMIT:
+        # Only an oversized trace can supply the sentinel byte.
+        return []
+    if not trace_bytes.endswith(b"\n"):
+        # The probe terminates every marker line; anything else is an
+        # empty or truncated trace.
+        return []
+    try:
+        trace_lines = trace_bytes[:-1].decode("ascii").split("\n")
+    except UnicodeDecodeError:
+        return []
+    markers = _v3_06a_validate_replay_process_markers(trace_lines)
+    return [] if markers is None else markers
+
+
+def _v3_06a_write_replay_process_probe(state_root: Path) -> None:
+    """Write the replay-only process-bootstrap probe sitecustomize.
+
+    Creates the probe directory beneath the scenario's temporary state
+    root and writes the fixed probe source there, mirroring the frozen
+    guard preparation: test-owned temp state only, one fixed module,
+    and the parent-side literals its child-side mirrors rely on kept
+    honest — the probe chain-loads the guard by its frozen directory
+    and module names, the trace file name matches the reader above,
+    and the executor child prefixes this exact directory name onto
+    PYTHONPATH around each replay runner window.
+    """
+
+    probe_root = state_root / _V3_06A_REPLAY_PROCESS_PROBE_DIR_NAME
+    probe_root.mkdir()
+    (probe_root / "sitecustomize.py").write_text(
+        _V3_06A_REPLAY_PROCESS_PROBE_SOURCE,
+        encoding="utf-8",
+    )
+    # The chained guard location and the trace file name are inlined
+    # fixed literals inside the probe source; keep both honest against
+    # the frozen 05F guard names and the parent-side reader.
+    assert _V3_05F_GUARD_DIR_NAME in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
+    assert (
+        _V3_05F_GUARD_MODULE_FILE_NAME
+        in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
+    )
+    assert (
+        _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME
+        in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
+    )
+
+
+def _v3_06a_attach_replay_process_markers(payload, state_root):
+    # Attach the validated bootstrap marker list only to an
+    # already-present collapsed post-run diagnostic; a child result
+    # without one is left untouched for the sanitized assertions that
+    # follow.
+    if not isinstance(payload, dict):
+        return
+    diagnostic = payload.get("post_run_diagnostic")
+    if not isinstance(diagnostic, dict):
+        return
+    diagnostic["replay_process_markers"] = (
+        _v3_06a_read_replay_process_markers(state_root)
+    )
+
+
 def _v3_06a_post_run_diagnostic_status(payload):
     # Strict validation of the collapsed post-run diagnostic against the
     # closed sets above; returns ``None`` on any invalid or missing
@@ -11754,14 +12233,22 @@ def _v3_06a_post_run_diagnostic_status(payload):
     diagnostic = payload.get("post_run_diagnostic")
     if not isinstance(diagnostic, dict):
         return None
-    if set(diagnostic) != {
+    required_keys = {
         "counts",
         "flow_run_states",
         "task_run_states",
         "flow_crash_category",
         "flow_crash_exit_codes",
         "flow_crash_exception_class_hashes",
+    }
+    if not required_keys <= set(diagnostic):
+        return None
+    if set(diagnostic) - required_keys - {
+        "replay_stage_markers",
+        "replay_process_markers",
     }:
+        # The two replay marker lists are the only optional fields; any
+        # other extra key keeps the sanitized base status.
         return None
     counts = diagnostic["counts"]
     if not isinstance(counts, dict):
@@ -11813,6 +12300,27 @@ def _v3_06a_post_run_diagnostic_status(payload):
         # unlisted-class fingerprints; every other category's list
         # must be empty.
         return None
+    if "replay_stage_markers" in diagnostic:
+        if (
+            _v3_06a_validate_replay_stage_markers(
+                diagnostic["replay_stage_markers"]
+            )
+            is None
+        ):
+            # Externally supplied markers face the same bounded
+            # two-block sequence validation as the trace read above.
+            return None
+    if "replay_process_markers" in diagnostic:
+        if (
+            _v3_06a_validate_replay_process_markers(
+                diagnostic["replay_process_markers"]
+            )
+            is None
+        ):
+            # Externally supplied bootstrap markers face the same
+            # bounded two-block sequence validation as the trace read
+            # above.
+            return None
     crash_parts = (
         f"flow_crash_category={crash_category} "
         f"flow_crash_exit_codes=[{','.join(str(code) for code in crash_exit_codes)}] "
@@ -11822,11 +12330,25 @@ def _v3_06a_post_run_diagnostic_status(payload):
     count_parts = " ".join(
         f"{key}={counts[key]}" for key in _V3_06A_DIAGNOSTIC_COUNT_KEYS
     )
+    marker_parts = ""
+    if "replay_stage_markers" in diagnostic:
+        marker_parts = (
+            " replay_stage_markers="
+            f"[{','.join(diagnostic['replay_stage_markers'])}]"
+        )
+    process_marker_parts = ""
+    if "replay_process_markers" in diagnostic:
+        process_marker_parts = (
+            " replay_process_markers="
+            f"[{','.join(diagnostic['replay_process_markers'])}]"
+        )
     return (
         f"post_run_diagnostic counts {count_parts} "
         + " ".join(state_parts)
         + " "
         + crash_parts
+        + marker_parts
+        + process_marker_parts
     )
 
 
@@ -11836,7 +12358,9 @@ def _v3_06a_child_status(role, returncode, payload):
     # collapsed post-run diagnostic appended only after the strict
     # validation above — fixed labels, bounded decimal integers,
     # closed-set state literals, and bounded strict-lowercase 64-hex
-    # exception-class fingerprints only, never child-controlled text.
+    # exception-class fingerprints only, never child-controlled text;
+    # replay runs may additionally carry the bounded fixed-label replay
+    # stage-marker list attached by the scenario before this status.
     status = _v3_05f_child_status(
         role,
         returncode,
@@ -14089,6 +14613,11 @@ os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_DEPLOYMENT_BATCH_SIZE"] = "1"
 os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_INSERT_BATCH_SIZE"] = "1"
 os.environ["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
 os.environ["PREFECT_CLIENT_METRICS_ENABLED"] = "false"
+if mode == "replay":
+    # Replay-only stage-trace gate: the fixture beneath PREFECT_HOME
+    # writes fixed marker lines only, set after PREFECT_HOME is
+    # assigned and before Prefect is imported or started.
+    os.environ["V3_06A_REPLAY_STAGE_TRACE"] = "1"
 request_path = os.path.join(state_root, "v3-06a-request.json")
 os.environ["V3_06A_TYPED_PORT_REQUEST"] = request_path
 os.chdir(isolated_cwd)
@@ -15053,30 +15582,86 @@ async def _main():
                     payload["runner_scoped_api_url"] = str(
                         PREFECT_API_URL.value()
                     )
-                    runner_task = asyncio.create_task(
-                        runner.start(run_once=True)
-                    )
-                    census_task = asyncio.create_task(
-                        _census_owned_group()
-                    )
+                    # Replay-only process-bootstrap probe window: the
+                    # fixed sitecustomize directory is prefixed onto
+                    # PYTHONPATH and the dedicated trace flag set for
+                    # exactly this one Runner.start(run_once=True)
+                    # window, so every process the runner starts inside
+                    # it imports the probe, while the executor
+                    # interpreter, the already-started API server, and
+                    # every non-replay mode keep the previous
+                    # environment values untouched.
+                    replay_process_probe_window = mode == "replay"
+                    replay_process_previous_trace = None
+                    replay_process_previous_pythonpath = None
+                    if replay_process_probe_window:
+                        replay_process_previous_trace = os.environ.get(
+                            "V3_06A_REPLAY_PROCESS_TRACE"
+                        )
+                        replay_process_previous_pythonpath = (
+                            os.environ.get("PYTHONPATH")
+                        )
+                        os.environ["V3_06A_REPLAY_PROCESS_TRACE"] = "1"
+                        replay_process_probe_prefix = os.path.join(
+                            state_root, "v3_06a_replay_process_probe"
+                        )
+                        if replay_process_previous_pythonpath is None:
+                            os.environ["PYTHONPATH"] = (
+                                replay_process_probe_prefix
+                            )
+                        else:
+                            os.environ["PYTHONPATH"] = (
+                                replay_process_probe_prefix
+                                + os.pathsep
+                                + replay_process_previous_pythonpath
+                            )
                     try:
-                        done, pending = await asyncio.wait(
-                            [runner_task], timeout=240
+                        runner_task = asyncio.create_task(
+                            runner.start(run_once=True)
                         )
+                        census_task = asyncio.create_task(
+                            _census_owned_group()
+                        )
+                        try:
+                            done, pending = await asyncio.wait(
+                                [runner_task], timeout=240
+                            )
+                        finally:
+                            census_task.cancel()
+                            with contextlib.suppress(BaseException):
+                                await asyncio.wait(
+                                    [census_task], timeout=5
+                                )
+                        if pending:
+                            runner_task.cancel()
+                            with contextlib.suppress(BaseException):
+                                await asyncio.wait(
+                                    [runner_task], timeout=10
+                                )
+                            raise TimeoutError(
+                                "Runner.start(run_once=True) did not "
+                                "finish inside the bounded 240 s deadline"
+                            )
+                        assert runner_task.done()
+                        runner_task.result()
                     finally:
-                        census_task.cancel()
-                        with contextlib.suppress(BaseException):
-                            await asyncio.wait([census_task], timeout=5)
-                    if pending:
-                        runner_task.cancel()
-                        with contextlib.suppress(BaseException):
-                            await asyncio.wait([runner_task], timeout=10)
-                        raise TimeoutError(
-                            "Runner.start(run_once=True) did not "
-                            "finish inside the bounded 240 s deadline"
-                        )
-                    assert runner_task.done()
-                    runner_task.result()
+                        if replay_process_probe_window:
+                            if replay_process_previous_trace is None:
+                                os.environ.pop(
+                                    "V3_06A_REPLAY_PROCESS_TRACE", None
+                                )
+                            else:
+                                os.environ[
+                                    "V3_06A_REPLAY_PROCESS_TRACE"
+                                ] = replay_process_previous_trace
+                            if (
+                                replay_process_previous_pythonpath is None
+                            ):
+                                os.environ.pop("PYTHONPATH", None)
+                            else:
+                                os.environ["PYTHONPATH"] = (
+                                    replay_process_previous_pythonpath
+                                )
                 payload["api_url_after_scope"] = str(
                     PREFECT_API_URL.value()
                 )
@@ -15780,6 +16365,12 @@ def _run_v3_06a_typed_port_scenario(
     """
 
     guard_root = _v3_05f_prepare_scenario_guard(state_root)
+    if mode == "replay":
+        # Replay-only process-bootstrap probe: write the fixed
+        # sitecustomize beneath the test-owned state root before the
+        # executor is spawned; the executor prefixes its directory
+        # onto PYTHONPATH only around its replay runner windows.
+        _v3_06a_write_replay_process_probe(state_root)
     executor, executor_payload, executor_pid = _spawn_v3_05f_child(
         source=_V3_06A_EXECUTOR_CHILD_SOURCE,
         role="executor",
@@ -15846,6 +16437,17 @@ def _run_v3_06a_typed_port_scenario(
     executor_returncode = executor.returncode
     prefect_reader_returncode = prefect_reader.returncode
     v3_reader_returncode = v3_reader.returncode
+    if mode == "replay":
+        # Replay-only stage-trace wiring: attach the bounded fixed-label
+        # marker list read from the fixed trace path beneath the state
+        # root to the executor child's collapsed post-run diagnostic
+        # before its sanitized failure assertion renders it.
+        _v3_06a_attach_replay_stage_markers(executor_payload, state_root)
+        # The process-bootstrap sibling of the stage attachment above:
+        # the bounded fixed-marker list read from the probe's own
+        # trace file joins the collapsed post-run diagnostic before
+        # the sanitized failure assertions below render it.
+        _v3_06a_attach_replay_process_markers(executor_payload, state_root)
     assert executor_returncode != _V3_05F_GUARD_EVIDENCE_EXIT_CODE, (
         _v3_05f_child_status(
             "executor",
