@@ -11663,8 +11663,11 @@ _V3_06A_FINAL_PAYLOAD_STAGE = "server-teardown"
 
 #: The closed sets behind the 06A-only safe post-run diagnostic
 #: appendix: exactly five count keys (each value a true ``int`` within
-#: ``0..3``) and two state-sequence fields (exact ``list`` of at most
-#: three literals drawn from the frozen state tuple). The executor
+#: ``0..3``), two state-sequence fields (exact ``list`` of at most
+#: three literals drawn from the frozen state tuple), and the crash
+#: classification triple (one closed-set category, at most three
+#: validated base-10 exit codes, and at most three strict-lowercase
+#: 64-hex exception-class fingerprints). The executor
 #: status below renders the diagnostic only after every field passes
 #: this contract; any invalid or missing field leaves the unchanged
 #: sanitized shared 05F base status.
@@ -11692,11 +11695,22 @@ _V3_06A_DIAGNOSTIC_STATE_LABELS = (
 #: ``exception_*`` labels (every message matched the pinned Prefect
 #: 3.8.8 generic crashed-state template — fixed prefix, one
 #: allowlisted exception class, and the ``": "`` separator — and all
-#: mapped to that one class's label), ``other_crash`` (none matched),
-#: ``mixed`` (only some matched), and ``unavailable`` (query or parse
-#: failure). The child checks fixed runner templates then discards
-#: each message, so only these labels and bounded validated base-10
-#: exit codes ever reach the diagnostic surface.
+#: mapped to that one class's label), ``exception_unlisted`` (every
+#: message matched that same pinned template with a syntactically
+#: valid ASCII Python exception-class identifier OUTSIDE the
+#: eight-name allowlist — one static category whose rows each
+#: contribute the SHA-256 fingerprint of their class identifier only
+#: to the bounded ``flow_crash_exception_class_hashes`` list, never
+#: the identifier itself and never the dynamic suffix),
+#: ``other_crash`` (none matched), ``mixed`` (only some matched;
+#: unlisted-class fingerprints collected along the way may still be
+#: reported), and ``unavailable`` (query or parse failure). The child
+#: checks fixed runner templates then discards each message, so only
+#: these labels, bounded validated base-10 exit codes, and bounded
+#: strict-lowercase 64-hex class fingerprints ever reach the
+#: diagnostic surface. The category/hash pairing is enforced too:
+#: ``exception_unlisted`` carries one to three fingerprints,
+#: ``mixed`` at most three, and every other category none.
 _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
     "none",
     "process_exit",
@@ -11709,6 +11723,7 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
     "exception_keyboard_interrupt",
     "exception_memory_error",
     "exception_recursion_error",
+    "exception_unlisted",
     "other_crash",
     "mixed",
     "unavailable",
@@ -11730,6 +11745,7 @@ def _v3_06a_post_run_diagnostic_status(payload):
         "task_run_states",
         "flow_crash_category",
         "flow_crash_exit_codes",
+        "flow_crash_exception_class_hashes",
     }:
         return None
     counts = diagnostic["counts"]
@@ -11762,9 +11778,31 @@ def _v3_06a_post_run_diagnostic_status(payload):
     for code in crash_exit_codes:
         if type(code) is not int or not -128 <= code <= 255:
             return None
+    crash_class_hashes = diagnostic["flow_crash_exception_class_hashes"]
+    if type(crash_class_hashes) is not list or len(crash_class_hashes) > 3:
+        return None
+    for class_hash in crash_class_hashes:
+        if type(class_hash) is not str or len(class_hash) != 64:
+            return None
+        if any(character not in "0123456789abcdef" for character in class_hash):
+            return None
+    if crash_category == "exception_unlisted" and not crash_class_hashes:
+        # Semantic pairing: a uniform unlisted selection always
+        # carries at least one class fingerprint.
+        return None
+    if (
+        crash_category not in ("exception_unlisted", "mixed")
+        and crash_class_hashes
+    ):
+        # Only the unlisted category and mixed selections may carry
+        # unlisted-class fingerprints; every other category's list
+        # must be empty.
+        return None
     crash_parts = (
         f"flow_crash_category={crash_category} "
-        f"flow_crash_exit_codes=[{','.join(str(code) for code in crash_exit_codes)}]"
+        f"flow_crash_exit_codes=[{','.join(str(code) for code in crash_exit_codes)}] "
+        "flow_crash_exception_class_hashes="
+        f"[{','.join(crash_class_hashes)}]"
     )
     count_parts = " ".join(
         f"{key}={counts[key]}" for key in _V3_06A_DIAGNOSTIC_COUNT_KEYS
@@ -11781,8 +11819,9 @@ def _v3_06a_child_status(role, returncode, payload):
     # The 06A executor-return-code status: the shared 05F sanitized base
     # rendered against the mirrored 06A stage allowlist, plus the
     # collapsed post-run diagnostic appended only after the strict
-    # validation above — fixed labels, bounded decimal integers, and
-    # closed-set state literals only, never child-controlled text.
+    # validation above — fixed labels, bounded decimal integers,
+    # closed-set state literals, and bounded strict-lowercase 64-hex
+    # exception-class fingerprints only, never child-controlled text.
     status = _v3_05f_child_status(
         role,
         returncode,
@@ -12476,14 +12515,17 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
     # validation — a valid diagnostic renders fixed labels, bounded
     # decimal counts, state literals in fixed key order, and the safe
     # crash classification (closed-set category — template,
-    # start-failure, or allowlisted exception_* label — plus at most
-    # three validated base-10 exit codes), while an extra key, a
+    # start-failure, allowlisted exception_* label, or the static
+    # exception_unlisted category — plus at most three validated
+    # base-10 exit codes and at most three strict-lowercase 64-hex
+    # exception-class fingerprints), while an extra key, a
     # bool/negative/over-bound count, an unsafe state literal, an
     # over-length state list, an invalid crash category (including
     # unknown or misspelled exception labels), or a bool, out-of-range,
     # or over-length crash exit code each collapse back to the
     # unchanged sanitized base status, never echoing the rejected
-    # child-controlled values.
+    # child-controlled values. The fingerprint list's own fail-closed
+    # validation is proven by the crash-class-hashes test below.
     base_status = _v3_06a_child_status(
         "executor", 1, {"stage": "v3-store-setup"}
     )
@@ -12500,6 +12542,7 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
         "task_run_states": ["COMPLETED", "FAILED"],
         "flow_crash_category": "process_exit",
         "flow_crash_exit_codes": [-11],
+        "flow_crash_exception_class_hashes": [],
     }
     valid_status = _v3_06a_child_status(
         "executor",
@@ -12512,7 +12555,8 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
         "post_run_diagnostic counts flow=1 flow_run=1 task_run=2 "
         "deployment=1 deployment_schedule=1 "
         "flow_run_states=[COMPLETED] task_run_states=[COMPLETED,FAILED] "
-        "flow_crash_category=process_exit flow_crash_exit_codes=[-11]"
+        "flow_crash_category=process_exit flow_crash_exit_codes=[-11] "
+        "flow_crash_exception_class_hashes=[]"
     )
     startup_diagnostic = {
         **diagnostic,
@@ -12668,13 +12712,17 @@ def test_v3_06a_flow_crash_exception_template_is_canonical() -> None:
     # parser accepts only the exact pinned Prefect 3.8.8 template —
     # fixed prefix, one of the eight allowlisted exception classes,
     # and the ": " separator — mapping the class to its fixed static
-    # label while discarding the entire dynamic suffix (which may be
-    # empty, since several of these classes stringify to the empty
-    # string, and may itself contain more class-shaped text). Prefix
-    # drift, an unknown or case-drifted class, and a missing or
-    # deformed separator each parse to None. Only the single
-    # extracted _flow_crash_exception_label function is compiled and
-    # executed, never the whole child program.
+    # label (never a fingerprint) while discarding the entire dynamic
+    # suffix (which may be empty, since several of these classes
+    # stringify to the empty string, and may itself contain more
+    # class-shaped text). Prefix drift, a missing or deformed
+    # separator, and a non-string each parse to (None, None); an
+    # unlisted but well-formed class — including the unknown-class and
+    # case-drift cases this test formerly rejected — now parses to the
+    # static exception_unlisted category plus its identifier
+    # fingerprint, covered by the unlisted-class test below. Only the
+    # single extracted _flow_crash_exception_label function is
+    # compiled and executed, never the whole child program.
     import ast
 
     module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
@@ -12685,7 +12733,7 @@ def test_v3_06a_flow_crash_exception_template_is_canonical() -> None:
         and node.name == "_flow_crash_exception_label"
     )
     ast.fix_missing_locations(function)
-    namespace = {}
+    namespace = {"hashlib": hashlib}
     exec(
         compile(
             ast.Module(body=[function], type_ignores=[]),
@@ -12698,33 +12746,42 @@ def test_v3_06a_flow_crash_exception_template_is_canonical() -> None:
 
     prefix = "Execution was interrupted by an unexpected exception: "
     accepted = [
-        (prefix + "OSError: [Errno 2] No such file", "exception_os_error"),
-        (prefix + "TimeoutError: ", "exception_timeout_error"),
-        (prefix + "RuntimeError: OSError: nested", "exception_runtime_error"),
+        (
+            prefix + "OSError: [Errno 2] No such file",
+            ("exception_os_error", None),
+        ),
+        (prefix + "TimeoutError: ", ("exception_timeout_error", None)),
+        (
+            prefix + "RuntimeError: OSError: nested",
+            ("exception_runtime_error", None),
+        ),
         (
             prefix + "ConnectionError: [Errno 111] refused\nretry",
-            "exception_connection_error",
+            ("exception_connection_error", None),
         ),
-        (prefix + "CancelledError: cancelled", "exception_cancelled_error"),
-        (prefix + "KeyboardInterrupt: ", "exception_keyboard_interrupt"),
-        (prefix + "MemoryError: ", "exception_memory_error"),
+        (
+            prefix + "CancelledError: cancelled",
+            ("exception_cancelled_error", None),
+        ),
+        (
+            prefix + "KeyboardInterrupt: ",
+            ("exception_keyboard_interrupt", None),
+        ),
+        (prefix + "MemoryError: ", ("exception_memory_error", None)),
         (
             prefix + "RecursionError: maximum recursion depth exceeded",
-            "exception_recursion_error",
+            ("exception_recursion_error", None),
         ),
-        (prefix + "OSError: tail After", "exception_os_error"),
+        (prefix + "OSError: tail After", ("exception_os_error", None)),
     ]
-    for message, label in accepted:
-        assert exception_label(message) == label
+    for message, outcome in accepted:
+        assert exception_label(message) == outcome
 
     rejected = [
         "",
         "Execution was interrupted by an unexpected exception:",
         "Execution was interrupted by an unexpected exception: OSError",
         "Execution was interrupted by an unexpected exception: OSError:",
-        "Execution was interrupted by an unexpected exception: OSError2: x",
-        "Execution was interrupted by an unexpected exception: ValueError: x",
-        "Execution was interrupted by an unexpected exception: oserror: x",
         "Execution was interrupted by an unexpected exception:  OSError: x",
         "Execution was interrupted by  an unexpected exception: OSError: x",
         "Before: "
@@ -12732,7 +12789,7 @@ def test_v3_06a_flow_crash_exception_template_is_canonical() -> None:
         None,
     ]
     for message in rejected:
-        assert exception_label(message) is None
+        assert exception_label(message) == (None, None)
 
 
 def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
@@ -12745,10 +12802,12 @@ def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
     # selection uniform in one allowlisted exception class now returns
     # that class's fixed exception_* label with no exit codes, mixed
     # exception classes and exception-plus-template selections return
-    # mixed, and a non-string message still returns unavailable. The
-    # read-only connection is an in-memory fake; only the four
-    # extracted crash functions are compiled and executed, never the
-    # whole child program.
+    # mixed, and a non-string message still returns unavailable. Each
+    # result now also carries the (here always empty for these prior
+    # cases) unlisted-class fingerprint list; its collection is proven
+    # by the unlisted-hashes test below. The read-only connection is
+    # an in-memory fake; only the four extracted crash functions are
+    # compiled and executed, never the whole child program.
     import ast
 
     module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
@@ -12765,7 +12824,7 @@ def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
     ]
     for node in nodes:
         ast.fix_missing_locations(node)
-    namespace = {}
+    namespace = {"hashlib": hashlib}
     exec(
         compile(
             ast.Module(body=nodes, type_ignores=[]),
@@ -12805,22 +12864,394 @@ def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
     )
     unknown_message = "Execution was interrupted by something else entirely."
     cases = [
-        ([], ("none", [])),
-        ([(exit_message,), (other_exit_message,)], ("process_exit", [-11, 1])),
-        ([(start_message,), (other_start_message,)], ("runner_start_failure", [])),
-        ([(unknown_message,), ("also not a template",)], ("other_crash", [])),
-        ([(exit_message,), (start_message,)], ("mixed", [-11])),
-        ([(exit_message,), (unknown_message,)], ("mixed", [-11])),
-        ([(start_message,), (unknown_message,)], ("mixed", [])),
-        ([(os_message,), (os_message,)], ("exception_os_error", [])),
-        ([(os_message,), (timeout_message,)], ("mixed", [])),
-        ([(os_message,), (unknown_message,)], ("mixed", [])),
-        ([(timeout_message,), (exit_message,)], ("mixed", [-11])),
-        ([(None,)], ("unavailable", [])),
+        ([], ("none", [], [])),
+        (
+            [(exit_message,), (other_exit_message,)],
+            ("process_exit", [-11, 1], []),
+        ),
+        (
+            [(start_message,), (other_start_message,)],
+            ("runner_start_failure", [], []),
+        ),
+        (
+            [(unknown_message,), ("also not a template",)],
+            ("other_crash", [], []),
+        ),
+        ([(exit_message,), (start_message,)], ("mixed", [-11], [])),
+        ([(exit_message,), (unknown_message,)], ("mixed", [-11], [])),
+        ([(start_message,), (unknown_message,)], ("mixed", [], [])),
+        (
+            [(os_message,), (os_message,)],
+            ("exception_os_error", [], []),
+        ),
+        ([(os_message,), (timeout_message,)], ("mixed", [], [])),
+        ([(os_message,), (unknown_message,)], ("mixed", [], [])),
+        ([(timeout_message,), (exit_message,)], ("mixed", [-11], [])),
+        ([(None,)], ("unavailable", [], [])),
     ]
     for rows, expected in cases:
         namespace["_connect_read_only"] = lambda: _FakeConnection(rows)
         assert classification() == expected
+
+
+def test_v3_06a_flow_crash_exception_unlisted_class_is_fingerprinted() -> None:
+    # Pure, runs everywhere: the extended generic-template parser keeps
+    # the eight static allowlisted labels — an allowlisted class still
+    # returns its fixed label and never a fingerprint — and adds
+    # exactly one more closed-set outcome: the fixed prefix followed by
+    # a syntactically valid ASCII Python exception-class identifier
+    # that is not one of the eight allowlisted names, then the exact
+    # ``": "`` separator, parses to the static ``exception_unlisted``
+    # category plus the SHA-256 fingerprint of ONLY that identifier —
+    # never the identifier itself, never the dynamic suffix after the
+    # separator (which may itself carry class-shaped lookalikes that
+    # must not be fingerprinted). Malformed headers — a missing or
+    # deformed separator, empty or non-identifier class text, a
+    # digit-leading fragment, non-ASCII drift, an oversized
+    # identifier-like token (longer than 128 ASCII identifier
+    # characters), leading-space or prefix drift, and a non-string —
+    # still parse to (None, None). Only the
+    # single extracted _flow_crash_exception_label function is compiled
+    # and executed, never the whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_exception_label"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {"hashlib": hashlib}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    exception_label = namespace["_flow_crash_exception_label"]
+
+    def digest(name):
+        return hashlib.sha256(name.encode("ascii")).hexdigest()
+
+    prefix = "Execution was interrupted by an unexpected exception: "
+    accepted = [
+        # The eight static labels keep their exact prior meaning; an
+        # allowlisted class never contributes a fingerprint.
+        (prefix + "OSError: [Errno 2] x", ("exception_os_error", None)),
+        (
+            prefix + "KeyboardInterrupt: ",
+            ("exception_keyboard_interrupt", None),
+        ),
+        # An unlisted but syntactically valid class identifier
+        # fingerprints: unknown class, allowlist lookalike, case drift,
+        # leading underscore, embedded digit, and an empty suffix.
+        (
+            prefix + "ValueError: unique-suffix",
+            ("exception_unlisted", digest("ValueError")),
+        ),
+        (
+            prefix + "ArbitraryChildError: boom",
+            ("exception_unlisted", digest("ArbitraryChildError")),
+        ),
+        (
+            prefix + "OSError2: x",
+            ("exception_unlisted", digest("OSError2")),
+        ),
+        (
+            prefix + "oserror: x",
+            ("exception_unlisted", digest("oserror")),
+        ),
+        (
+            prefix + "_PrivateError: ",
+            ("exception_unlisted", digest("_PrivateError")),
+        ),
+        (
+            prefix + "E2: boom",
+            ("exception_unlisted", digest("E2")),
+        ),
+        # The identifier token is accepted up to exactly 128 ASCII
+        # identifier characters ...
+        (
+            prefix + "V" * 128 + ": tail",
+            ("exception_unlisted", digest("V" * 128)),
+        ),
+        # A class-shaped lookalike in the dynamic suffix never
+        # fingerprints; only the identifier immediately before the
+        # first separator does.
+        (
+            prefix + "ValueError: KeyError: nested",
+            ("exception_unlisted", digest("ValueError")),
+        ),
+        (
+            prefix + "TimeoutError: ValueError: tail",
+            ("exception_timeout_error", None),
+        ),
+    ]
+    for message, outcome in accepted:
+        assert exception_label(message) == outcome
+    assert digest("ValueError") != digest("KeyError")
+
+    rejected = [
+        "",
+        "Execution was interrupted by an unexpected exception:",
+        "Execution was interrupted by an unexpected exception: ValueError",
+        "Execution was interrupted by an unexpected exception: ValueError:",
+        "Execution was interrupted by an unexpected exception: ValueError:x",
+        "Execution was interrupted by an unexpected exception: OSError",
+        "Execution was interrupted by an unexpected exception: OSError:",
+        "Execution was interrupted by an unexpected exception: not a class: x",
+        "Execution was interrupted by an unexpected exception: 2Bad: x",
+        "Execution was interrupted by an unexpected exception:  ValueError: x",
+        "Execution was interrupted by an unexpected exception: ValueErrör: x",
+        # ... but an identifier-like run of 129 or more characters is
+        # an oversized non-canonical token and is malformed.
+        prefix + "V" * 129 + ": tail",
+        prefix + "V" * 128 + "1: tail",
+        "Execution was interrupted by  an unexpected exception: ValueError: x",
+        "Before: " + prefix + "ValueError: unique-suffix",
+        None,
+    ]
+    for message in rejected:
+        assert exception_label(message) == (None, None)
+
+
+def test_v3_06a_flow_crash_classification_collects_unlisted_hashes() -> None:
+    # Pure, runs everywhere: the classification aggregation carries the
+    # new bounded fingerprint list — a selection uniform in one
+    # unlisted class returns exception_unlisted with that class's
+    # SHA-256 identifier fingerprint (repeated once per row, never
+    # deduplicated, at most three), mixed selections still return
+    # mixed while reporting any unlisted fingerprints collected along
+    # the way, and allowlisted classes and the pinned runner templates
+    # never contribute fingerprints. The read-only connection is an
+    # in-memory fake; only the four extracted crash functions are
+    # compiled and executed, never the whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    names = (
+        "_flow_crash_exit_code",
+        "_flow_crash_start_failure",
+        "_flow_crash_exception_label",
+        "_flow_crash_classification",
+    )
+    nodes = [
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef) and node.name in names
+    ]
+    for node in nodes:
+        ast.fix_missing_locations(node)
+    namespace = {"hashlib": hashlib}
+    exec(
+        compile(
+            ast.Module(body=nodes, type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    classification = namespace["_flow_crash_classification"]
+
+    class _FakeConnection:
+        def __init__(self, rows):
+            self._rows = rows
+
+        def execute(self, sql):
+            return self
+
+        def fetchall(self):
+            return self._rows
+
+        def close(self):
+            pass
+
+    def digest(name):
+        return hashlib.sha256(name.encode("ascii")).hexdigest()
+
+    exit_message = "Flow run process exited with non-zero status code -11."
+    os_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "OSError: [Errno 2] missing"
+    )
+    unlisted_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "ValueError: unique-suffix"
+    )
+    other_unlisted_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "KeyError: another-suffix"
+    )
+    unknown_message = "Execution was interrupted by something else entirely."
+    cases = [
+        (
+            [(unlisted_message,)],
+            ("exception_unlisted", [], [digest("ValueError")]),
+        ),
+        (
+            [(unlisted_message,), (unlisted_message,)],
+            ("exception_unlisted", [], [digest("ValueError")] * 2),
+        ),
+        # Two DIFFERENT unlisted classes share the one static
+        # exception_unlisted category, so the label-equality
+        # aggregation stays uniform and carries both fingerprints.
+        (
+            [(unlisted_message,), (other_unlisted_message,)],
+            ("exception_unlisted", [], [digest("ValueError"), digest("KeyError")]),
+        ),
+        (
+            [(unlisted_message,), (os_message,)],
+            ("mixed", [], [digest("ValueError")]),
+        ),
+        (
+            [(unlisted_message,), (exit_message,)],
+            ("mixed", [-11], [digest("ValueError")]),
+        ),
+        (
+            [(unlisted_message,), (unknown_message,)],
+            ("mixed", [], [digest("ValueError")]),
+        ),
+        ([(os_message,), (os_message,)], ("exception_os_error", [], [])),
+        ([(exit_message,)], ("process_exit", [-11], [])),
+    ]
+    for rows, expected in cases:
+        namespace["_connect_read_only"] = lambda: _FakeConnection(rows)
+        assert classification() == expected
+
+
+def test_v3_06a_child_status_sanitizes_crash_class_hashes() -> None:
+    # Pure, runs everywhere: the collapsed post-run diagnostic carries
+    # flow_crash_exception_class_hashes — at most three strings, each
+    # exactly 64 strict lowercase hex characters (SHA-256 fingerprints
+    # of unlisted exception-class identifiers only) — rendered
+    # comma-joined after the exit codes and never carrying the raw
+    # class identifier or dynamic suffix, while a missing list, a
+    # non-list, an over-length list, or a non-string, wrong-length,
+    # non-hex, or non-lowercase item each collapse back to the
+    # unchanged sanitized base status. The category/hash pairing is
+    # enforced fail-closed too: exception_unlisted without at least
+    # one fingerprint, and process_exit or other_crash carrying one,
+    # each collapse to the base status.
+    base_status = _v3_06a_child_status(
+        "executor", 1, {"stage": "v3-store-setup"}
+    )
+    counts = {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 2,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+
+    def diagnostic_with_hashes(hashes):
+        return {
+            "counts": counts,
+            "flow_run_states": ["COMPLETED"],
+            "task_run_states": ["COMPLETED", "FAILED"],
+            "flow_crash_category": "exception_unlisted",
+            "flow_crash_exit_codes": [],
+            "flow_crash_exception_class_hashes": hashes,
+        }
+
+    value_error_digest = hashlib.sha256(b"ValueError").hexdigest()
+    key_error_digest = hashlib.sha256(b"KeyError").hexdigest()
+    unlisted_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {
+            "stage": "v3-store-setup",
+            "post_run_diagnostic": diagnostic_with_hashes([value_error_digest]),
+        },
+    )
+    assert (
+        "flow_crash_category=exception_unlisted flow_crash_exit_codes=[] "
+        "flow_crash_exception_class_hashes=[" + value_error_digest + "]"
+        in unlisted_status
+    )
+    # Only the fingerprint renders: it summarizes a crash message
+    # shaped like the pinned generic template with an unlisted class,
+    # and neither that raw class identifier nor the dynamic suffix of
+    # that message ever reaches the rendered status.
+    assert "ValueError" not in unlisted_status
+    assert "unique-dynamic-suffix" not in unlisted_status
+    bounded_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {
+            "stage": "v3-store-setup",
+            "post_run_diagnostic": diagnostic_with_hashes(
+                [value_error_digest, key_error_digest, key_error_digest]
+            ),
+        },
+    )
+    assert (
+        "flow_crash_exception_class_hashes=["
+        + value_error_digest
+        + ","
+        + key_error_digest
+        + ","
+        + key_error_digest
+        + "]" in bounded_status
+    )
+    mixed_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {
+            "stage": "v3-store-setup",
+            "post_run_diagnostic": {
+                **diagnostic_with_hashes([value_error_digest]),
+                "flow_crash_category": "mixed",
+                "flow_crash_exit_codes": [-11],
+            },
+        },
+    )
+    assert (
+        "flow_crash_category=mixed flow_crash_exit_codes=[-11]" in mixed_status
+    )
+    missing_hash_list = {
+        key: value
+        for key, value in diagnostic_with_hashes([]).items()
+        if key != "flow_crash_exception_class_hashes"
+    }
+    invalid_hash_payloads = [
+        missing_hash_list,
+        diagnostic_with_hashes("not-a-list"),
+        diagnostic_with_hashes(None),
+        diagnostic_with_hashes({"0": 1}),
+        diagnostic_with_hashes([value_error_digest] * 4),
+        diagnostic_with_hashes([42]),
+        diagnostic_with_hashes([True]),
+        diagnostic_with_hashes([value_error_digest.encode("ascii")]),
+        diagnostic_with_hashes(["0" * 63]),
+        diagnostic_with_hashes(["0" * 65]),
+        diagnostic_with_hashes(["A" + value_error_digest[1:]]),
+        diagnostic_with_hashes(["0" * 63 + "g"]),
+        diagnostic_with_hashes([value_error_digest, ""]),
+        # Semantic pairing: the uniform unlisted category requires at
+        # least one fingerprint, and neither process_exit nor
+        # other_crash may ever carry one.
+        diagnostic_with_hashes([]),
+        {
+            **diagnostic_with_hashes([value_error_digest]),
+            "flow_crash_category": "process_exit",
+            "flow_crash_exit_codes": [-11],
+        },
+        {
+            **diagnostic_with_hashes([value_error_digest]),
+            "flow_crash_category": "other_crash",
+        },
+    ]
+    for invalid_diagnostic in invalid_hash_payloads:
+        invalid_status = _v3_06a_child_status(
+            "executor",
+            1,
+            {"stage": "v3-store-setup", "post_run_diagnostic": invalid_diagnostic},
+        )
+        assert invalid_status == base_status
 
 
 #: The one V3-06A executor child program (plain string, no
@@ -13089,16 +13520,26 @@ def _flow_crash_start_failure(message):
 def _flow_crash_exception_label(message):
     # Prefect 3.8.8 renders every unexpected flow-run exception through
     # one fixed generic template: the fixed prefix below, the exception
-    # class name, and the ": " separator. Recognize only that prefix,
-    # one of the eight allowlisted classes, and the exact separator,
-    # mapping the class to its fixed static label; the dynamic suffix
-    # after the separator — possibly empty, since several of these
-    # classes stringify to the empty string — is never parsed or
-    # returned. An unknown or case-drifted class, a missing separator,
-    # or any prefix drift is not this template and yields None.
+    # class name, and the ": " separator. Recognize only that prefix
+    # and the exact separator, then either one of the eight
+    # allowlisted classes — mapped to its fixed static label — or one
+    # other syntactically valid ASCII Python class identifier outside
+    # that allowlist, mapped to the one static exception_unlisted
+    # category plus the SHA-256 fingerprint of ONLY that identifier.
+    # The dynamic suffix after the separator — possibly empty, since
+    # several of these classes stringify to the empty string, and
+    # possibly carrying class-shaped lookalikes — is never parsed,
+    # hashed, or returned, and the identifier itself is never returned
+    # either: only its digest is. A missing or deformed separator,
+    # class text that is not one identifier, any prefix drift, or an
+    # oversized identifier-like run — more than 128 ASCII identifier
+    # characters — is not this template and yields (None, None). The
+    # identifier scan is bounded at those 128 characters and builds
+    # the token with one slice, never per-character concatenation, so
+    # no unbounded message text is ever walked or hashed.
     prefix = "Execution was interrupted by an unexpected exception: "
     if not isinstance(message, str) or not message.startswith(prefix):
-        return None
+        return None, None
     remainder = message[len(prefix) :]
     for class_name, label in (
         ("OSError", "exception_os_error"),
@@ -13111,8 +13552,26 @@ def _flow_crash_exception_label(message):
         ("RecursionError", "exception_recursion_error"),
     ):
         if remainder.startswith(class_name + ": "):
-            return label
-    return None
+            return label, None
+    identifier_end = 0
+    while identifier_end < 128 and identifier_end < len(remainder):
+        character = remainder[identifier_end]
+        if (
+            character == "_"
+            or "a" <= character <= "z"
+            or "A" <= character <= "Z"
+            or (identifier_end and "0" <= character <= "9")
+        ):
+            identifier_end += 1
+        else:
+            break
+    if identifier_end and remainder[identifier_end : identifier_end + 2] == ": ":
+        identifier = remainder[:identifier_end]
+        return (
+            "exception_unlisted",
+            hashlib.sha256(identifier.encode("ascii")).hexdigest(),
+        )
+    return None, None
 
 
 def _flow_crash_classification():
@@ -13120,16 +13579,23 @@ def _flow_crash_classification():
     # connection: only the ``message`` column of the newest three
     # CRASHED ``flow_run_state`` rows is selected, each message is
     # checked against the fixed pinned runner templates and the
-    # allowlisted generic-exception classes, then immediately
-    # discarded, and only the closed-set category plus at
-    # most three validated exit codes are returned — never a message,
-    # traceback, exception repr, state data, output, path, argv,
-    # process detail, or secret. Every prior label keeps its exact
-    # meaning: a uniform process-exit selection is process_exit, a
-    # uniform start-failure selection is runner_start_failure, an
-    # unmatched selection is other_crash, and any partial match is
-    # mixed; a selection uniform in one allowlisted exception class
-    # is that class's fixed exception_* label with no exit codes.
+    # generic-exception template (allowlisted class or unlisted
+    # well-formed class), then immediately discarded, and only the
+    # closed-set category, at most three validated exit codes, and at
+    # most three SHA-256 fingerprints of unlisted class identifiers
+    # are returned — never a message, traceback, exception repr,
+    # class name, suffix, state data, output, path, argv, process
+    # detail, or secret. Every prior label keeps its exact meaning: a
+    # uniform process-exit selection is process_exit, a uniform
+    # start-failure selection is runner_start_failure, an unmatched
+    # selection is other_crash, and any partial match is mixed (mixed
+    # selections still report any unlisted-class fingerprints
+    # collected along the way); a selection uniform in one
+    # allowlisted exception class is that class's fixed exception_*
+    # label, and one uniform in unlisted classes — one or several
+    # distinct unlisted classes, all sharing the one static label,
+    # with each distinct class's fingerprint retained — is the static
+    # exception_unlisted category, each with no exit codes.
     try:
         connection = _connect_read_only()
         try:
@@ -13141,13 +13607,14 @@ def _flow_crash_classification():
         finally:
             connection.close()
     except Exception:
-        return "unavailable", []
+        return "unavailable", [], []
     exit_codes = []
     labels = []
+    class_hashes = []
     for row in rows:
         message = row[0]
         if not isinstance(message, str):
-            return "unavailable", []
+            return "unavailable", [], []
         code = _flow_crash_exit_code(message)
         if code is not None:
             exit_codes.append(code)
@@ -13155,18 +13622,21 @@ def _flow_crash_classification():
         elif _flow_crash_start_failure(message):
             labels.append("runner_start_failure")
         else:
-            labels.append(_flow_crash_exception_label(message))
+            label, class_hash = _flow_crash_exception_label(message)
+            labels.append(label)
+            if class_hash is not None:
+                class_hashes.append(class_hash)
     if not rows:
-        return "none", []
+        return "none", [], []
     if all(label == "process_exit" for label in labels):
-        return "process_exit", exit_codes
+        return "process_exit", exit_codes, []
     if all(label == "runner_start_failure" for label in labels):
-        return "runner_start_failure", []
+        return "runner_start_failure", [], []
     if all(label is None for label in labels):
-        return "other_crash", []
+        return "other_crash", [], []
     if any(label is None for label in labels) or len(set(labels)) > 1:
-        return "mixed", exit_codes
-    return labels[0], []
+        return "mixed", exit_codes, class_hashes
+    return labels[0], [], class_hashes
 
 
 async def _maybe_await(value):
@@ -14019,9 +14489,11 @@ async def _main():
                         and len(_flow_run_states) <= 3
                         and len(_task_run_states) <= 3
                     ):
-                        _crash_category, _crash_exit_codes = (
-                            _flow_crash_classification()
-                        )
+                        (
+                            _crash_category,
+                            _crash_exit_codes,
+                            _crash_class_hashes,
+                        ) = _flow_crash_classification()
                         payload["post_run_diagnostic"] = {
                             "counts": {
                                 "flow": _observed["flow"],
@@ -14036,6 +14508,9 @@ async def _main():
                             "task_run_states": _task_run_states,
                             "flow_crash_category": _crash_category,
                             "flow_crash_exit_codes": _crash_exit_codes,
+                            "flow_crash_exception_class_hashes": (
+                                _crash_class_hashes
+                            ),
                         }
                 except Exception:
                     pass
