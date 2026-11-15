@@ -11688,15 +11688,27 @@ _V3_06A_DIAGNOSTIC_STATE_LABELS = (
 #: diagnostic: ``none`` (no CRASHED flow_run_state rows), ``process_exit``
 #: (every selected crash message matched the pinned Prefect 3.8.8
 #: non-zero-exit template), ``runner_start_failure`` (every message matched
-#: the fixed process-start prefix), ``other_crash`` (none matched), ``mixed``
-#: (only some matched), and ``unavailable`` (query or parse failure).
-#: The child checks fixed runner templates then discards each message, so
-#: only these labels and bounded validated base-10 exit codes ever
-#: reach the diagnostic surface.
+#: the fixed process-start prefix), one of the eight fixed
+#: ``exception_*`` labels (every message matched the pinned Prefect
+#: 3.8.8 generic crashed-state template — fixed prefix, one
+#: allowlisted exception class, and the ``": "`` separator — and all
+#: mapped to that one class's label), ``other_crash`` (none matched),
+#: ``mixed`` (only some matched), and ``unavailable`` (query or parse
+#: failure). The child checks fixed runner templates then discards
+#: each message, so only these labels and bounded validated base-10
+#: exit codes ever reach the diagnostic surface.
 _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
     "none",
     "process_exit",
     "runner_start_failure",
+    "exception_os_error",
+    "exception_timeout_error",
+    "exception_runtime_error",
+    "exception_connection_error",
+    "exception_cancelled_error",
+    "exception_keyboard_interrupt",
+    "exception_memory_error",
+    "exception_recursion_error",
     "other_crash",
     "mixed",
     "unavailable",
@@ -12463,13 +12475,15 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
     # collapsed post-run diagnostic only after strict closed-set
     # validation — a valid diagnostic renders fixed labels, bounded
     # decimal counts, state literals in fixed key order, and the safe
-    # crash classification (closed-set category plus at most three
-    # validated base-10 exit codes), while an extra key, a
+    # crash classification (closed-set category — template,
+    # start-failure, or allowlisted exception_* label — plus at most
+    # three validated base-10 exit codes), while an extra key, a
     # bool/negative/over-bound count, an unsafe state literal, an
-    # over-length state list, an invalid crash category, or a bool,
-    # out-of-range, or over-length crash exit code each collapse back
-    # to the unchanged sanitized base status, never echoing the
-    # rejected child-controlled values.
+    # over-length state list, an invalid crash category (including
+    # unknown or misspelled exception labels), or a bool, out-of-range,
+    # or over-length crash exit code each collapse back to the
+    # unchanged sanitized base status, never echoing the rejected
+    # child-controlled values.
     base_status = _v3_06a_child_status(
         "executor", 1, {"stage": "v3-store-setup"}
     )
@@ -12511,6 +12525,20 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
         {"stage": "v3-store-setup", "post_run_diagnostic": startup_diagnostic},
     )
     assert "flow_crash_category=runner_start_failure" in startup_status
+    exception_diagnostic = {
+        **diagnostic,
+        "flow_crash_category": "exception_timeout_error",
+        "flow_crash_exit_codes": [],
+    }
+    exception_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {"stage": "v3-store-setup", "post_run_diagnostic": exception_diagnostic},
+    )
+    assert (
+        "flow_crash_category=exception_timeout_error "
+        "flow_crash_exit_codes=[]" in exception_status
+    )
     invalid_diagnostics = [
         {**diagnostic, "extra": ["COMPLETED"]},
         {**diagnostic, "counts": {**counts, "flow": True}},
@@ -12519,6 +12547,9 @@ def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
         {**diagnostic, "flow_run_states": ["COMPLETED", "not-a-state"]},
         {**diagnostic, "task_run_states": ["PENDING"] * 4},
         {**diagnostic, "flow_crash_category": "segfault"},
+        {**diagnostic, "flow_crash_category": "exception_valueerror"},
+        {**diagnostic, "flow_crash_category": "exception_OSError"},
+        {**diagnostic, "flow_crash_category": "exception_oserror"},
         {**diagnostic, "flow_crash_exit_codes": [True]},
         {**diagnostic, "flow_crash_exit_codes": [256]},
         {**diagnostic, "flow_crash_exit_codes": [-129]},
@@ -12630,6 +12661,166 @@ def test_v3_06a_flow_crash_start_failure_template_is_canonical() -> None:
         None,
     ):
         assert not is_start_failure(message)
+
+
+def test_v3_06a_flow_crash_exception_template_is_canonical() -> None:
+    # Pure, runs everywhere: the 06A executor child's generic-crash
+    # parser accepts only the exact pinned Prefect 3.8.8 template —
+    # fixed prefix, one of the eight allowlisted exception classes,
+    # and the ": " separator — mapping the class to its fixed static
+    # label while discarding the entire dynamic suffix (which may be
+    # empty, since several of these classes stringify to the empty
+    # string, and may itself contain more class-shaped text). Prefix
+    # drift, an unknown or case-drifted class, and a missing or
+    # deformed separator each parse to None. Only the single
+    # extracted _flow_crash_exception_label function is compiled and
+    # executed, never the whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_exception_label"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    exception_label = namespace["_flow_crash_exception_label"]
+
+    prefix = "Execution was interrupted by an unexpected exception: "
+    accepted = [
+        (prefix + "OSError: [Errno 2] No such file", "exception_os_error"),
+        (prefix + "TimeoutError: ", "exception_timeout_error"),
+        (prefix + "RuntimeError: OSError: nested", "exception_runtime_error"),
+        (
+            prefix + "ConnectionError: [Errno 111] refused\nretry",
+            "exception_connection_error",
+        ),
+        (prefix + "CancelledError: cancelled", "exception_cancelled_error"),
+        (prefix + "KeyboardInterrupt: ", "exception_keyboard_interrupt"),
+        (prefix + "MemoryError: ", "exception_memory_error"),
+        (
+            prefix + "RecursionError: maximum recursion depth exceeded",
+            "exception_recursion_error",
+        ),
+        (prefix + "OSError: tail After", "exception_os_error"),
+    ]
+    for message, label in accepted:
+        assert exception_label(message) == label
+
+    rejected = [
+        "",
+        "Execution was interrupted by an unexpected exception:",
+        "Execution was interrupted by an unexpected exception: OSError",
+        "Execution was interrupted by an unexpected exception: OSError:",
+        "Execution was interrupted by an unexpected exception: OSError2: x",
+        "Execution was interrupted by an unexpected exception: ValueError: x",
+        "Execution was interrupted by an unexpected exception: oserror: x",
+        "Execution was interrupted by an unexpected exception:  OSError: x",
+        "Execution was interrupted by  an unexpected exception: OSError: x",
+        "Before: "
+        + "Execution was interrupted by an unexpected exception: OSError: x",
+        None,
+    ]
+    for message in rejected:
+        assert exception_label(message) is None
+
+
+def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
+    # Pure, runs everywhere: the classification aggregation keeps every
+    # prior closed-set label unchanged — a uniform process-exit
+    # selection still returns process_exit with its validated exit
+    # codes, a uniform start-failure selection still returns
+    # runner_start_failure, a fully unmatched selection still returns
+    # other_crash, and any partial match still returns mixed — while a
+    # selection uniform in one allowlisted exception class now returns
+    # that class's fixed exception_* label with no exit codes, mixed
+    # exception classes and exception-plus-template selections return
+    # mixed, and a non-string message still returns unavailable. The
+    # read-only connection is an in-memory fake; only the four
+    # extracted crash functions are compiled and executed, never the
+    # whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    names = (
+        "_flow_crash_exit_code",
+        "_flow_crash_start_failure",
+        "_flow_crash_exception_label",
+        "_flow_crash_classification",
+    )
+    nodes = [
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef) and node.name in names
+    ]
+    for node in nodes:
+        ast.fix_missing_locations(node)
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=nodes, type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    classification = namespace["_flow_crash_classification"]
+
+    class _FakeConnection:
+        def __init__(self, rows):
+            self._rows = rows
+
+        def execute(self, sql):
+            return self
+
+        def fetchall(self):
+            return self._rows
+
+        def close(self):
+            pass
+
+    exit_message = "Flow run process exited with non-zero status code -11."
+    other_exit_message = "Flow run process exited with non-zero status code 1."
+    start_message = "Flow run process could not be started:\nOSError()"
+    other_start_message = (
+        "Flow run process could not be started:\nRuntimeError('x')"
+    )
+    os_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "OSError: [Errno 2] missing"
+    )
+    timeout_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "TimeoutError: timed out"
+    )
+    unknown_message = "Execution was interrupted by something else entirely."
+    cases = [
+        ([], ("none", [])),
+        ([(exit_message,), (other_exit_message,)], ("process_exit", [-11, 1])),
+        ([(start_message,), (other_start_message,)], ("runner_start_failure", [])),
+        ([(unknown_message,), ("also not a template",)], ("other_crash", [])),
+        ([(exit_message,), (start_message,)], ("mixed", [-11])),
+        ([(exit_message,), (unknown_message,)], ("mixed", [-11])),
+        ([(start_message,), (unknown_message,)], ("mixed", [])),
+        ([(os_message,), (os_message,)], ("exception_os_error", [])),
+        ([(os_message,), (timeout_message,)], ("mixed", [])),
+        ([(os_message,), (unknown_message,)], ("mixed", [])),
+        ([(timeout_message,), (exit_message,)], ("mixed", [-11])),
+        ([(None,)], ("unavailable", [])),
+    ]
+    for rows, expected in cases:
+        namespace["_connect_read_only"] = lambda: _FakeConnection(rows)
+        assert classification() == expected
 
 
 #: The one V3-06A executor child program (plain string, no
@@ -12895,15 +13086,50 @@ def _flow_crash_start_failure(message):
     )
 
 
+def _flow_crash_exception_label(message):
+    # Prefect 3.8.8 renders every unexpected flow-run exception through
+    # one fixed generic template: the fixed prefix below, the exception
+    # class name, and the ": " separator. Recognize only that prefix,
+    # one of the eight allowlisted classes, and the exact separator,
+    # mapping the class to its fixed static label; the dynamic suffix
+    # after the separator — possibly empty, since several of these
+    # classes stringify to the empty string — is never parsed or
+    # returned. An unknown or case-drifted class, a missing separator,
+    # or any prefix drift is not this template and yields None.
+    prefix = "Execution was interrupted by an unexpected exception: "
+    if not isinstance(message, str) or not message.startswith(prefix):
+        return None
+    remainder = message[len(prefix) :]
+    for class_name, label in (
+        ("OSError", "exception_os_error"),
+        ("TimeoutError", "exception_timeout_error"),
+        ("RuntimeError", "exception_runtime_error"),
+        ("ConnectionError", "exception_connection_error"),
+        ("CancelledError", "exception_cancelled_error"),
+        ("KeyboardInterrupt", "exception_keyboard_interrupt"),
+        ("MemoryError", "exception_memory_error"),
+        ("RecursionError", "exception_recursion_error"),
+    ):
+        if remainder.startswith(class_name + ": "):
+            return label
+    return None
+
+
 def _flow_crash_classification():
     # Safe crash classification on the already-isolated read-only
     # connection: only the ``message`` column of the newest three
     # CRASHED ``flow_run_state`` rows is selected, each message is
-    # checked against fixed pinned runner templates and immediately
+    # checked against the fixed pinned runner templates and the
+    # allowlisted generic-exception classes, then immediately
     # discarded, and only the closed-set category plus at
     # most three validated exit codes are returned — never a message,
     # traceback, exception repr, state data, output, path, argv,
-    # process detail, or secret.
+    # process detail, or secret. Every prior label keeps its exact
+    # meaning: a uniform process-exit selection is process_exit, a
+    # uniform start-failure selection is runner_start_failure, an
+    # unmatched selection is other_crash, and any partial match is
+    # mixed; a selection uniform in one allowlisted exception class
+    # is that class's fixed exception_* label with no exit codes.
     try:
         connection = _connect_read_only()
         try:
@@ -12917,7 +13143,7 @@ def _flow_crash_classification():
     except Exception:
         return "unavailable", []
     exit_codes = []
-    start_failure_count = 0
+    labels = []
     for row in rows:
         message = row[0]
         if not isinstance(message, str):
@@ -12925,19 +13151,22 @@ def _flow_crash_classification():
         code = _flow_crash_exit_code(message)
         if code is not None:
             exit_codes.append(code)
+            labels.append("process_exit")
         elif _flow_crash_start_failure(message):
-            start_failure_count += 1
+            labels.append("runner_start_failure")
+        else:
+            labels.append(_flow_crash_exception_label(message))
     if not rows:
         return "none", []
-    if start_failure_count == len(rows):
-        return "runner_start_failure", []
-    if not exit_codes:
-        if start_failure_count:
-            return "mixed", []
-        return "other_crash", []
-    if len(exit_codes) == len(rows):
+    if all(label == "process_exit" for label in labels):
         return "process_exit", exit_codes
-    return "mixed", exit_codes
+    if all(label == "runner_start_failure" for label in labels):
+        return "runner_start_failure", []
+    if all(label is None for label in labels):
+        return "other_crash", []
+    if any(label is None for label in labels) or len(set(labels)) > 1:
+        return "mixed", exit_codes
+    return labels[0], []
 
 
 async def _maybe_await(value):
