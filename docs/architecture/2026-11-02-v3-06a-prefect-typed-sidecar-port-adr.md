@@ -1183,3 +1183,92 @@ values, class names, or raw child output. No reader API,
 production code, or behavior outside the replay-only
 process-bootstrap probe changed, and no implementer test or
 operational command was run; no review PASS or merge is claimed.
+
+## Replay generic-OS errno-only fall-through diagnostics (2026-11-16)
+
+The type-only privacy boundary recorded in the previous two
+sections — the probe reading no exception attribute at all, errno
+included — is superseded by a newly authorized, narrower-in-scope
+errno-only read. The closed isinstance allowlist itself and every
+earlier fixed exception-family mapping are preserved unchanged; the
+errno read extends only their fall-through. The replay crash root
+cause and fix remain unresolved and unconfirmed.
+
+Latest safe CI evidence (head ``79d725b``): the focused-only rerun
+job ``133307712803`` failed, and both of its sanitized
+process-marker lists showed the same two child blocks — the first
+child ending at ``engine_error_none``/``engine_main_return`` and
+the second child ending at ``engine_error_os_other``/
+``engine_main_exception``. The second replay engine child therefore
+still falls through the closed isinstance allowlist to the generic
+other label; the precise exception type, errno, and root cause are
+not known, and no root cause is claimed until a more specific safe
+marker or other evidence confirms it.
+
+Exact fixed behavior (test-only, replay-only, diagnostics-only):
+after the probe's fixed exception-family matcher selected the
+generic OSError handler and the preserved closed isinstance
+allowlist did not match, the classifier first requires
+``isinstance(exc_info[1], OSError)``. The record gate validates the
+``exc_info`` tuple shape alone — three slots with a class in the
+type slot — so the type-slot match that selected the OSError family
+never proves the value slot holds an OSError; this classifier-side
+gate supplies that proof, and a value that fails it returns the
+fixed ``engine_error_os_other`` label with no exception attribute
+read at all. Only a value that passes has exactly one exception
+attribute read — ``exc_info[1].errno``, solely through ``getattr``
+— solely when ``type(value) is int``, and compares that integer
+solely against a closed table of errno constants, each row a fixed
+literal label from the six already-closed generic-OS labels:
+``EACCES`` and ``EPERM`` map to ``engine_error_os_permission``;
+``ENOENT`` and ``ENOTDIR`` to ``engine_error_os_missing_path``;
+``ECONNRESET``, ``ECONNABORTED``, ``ECONNREFUSED``,
+``EHOSTUNREACH``, ``ENETUNREACH``, and ``ETIMEDOUT`` to
+``engine_error_os_network``; ``EAGAIN``, ``EWOULDBLOCK``,
+``EINTR``, ``EMFILE``, ``ENFILE``, ``ENOMEM``, and ``ENOSPC`` to
+``engine_error_os_resource``; and ``EIO``, ``EBUSY``, and
+``ENODEV`` to ``engine_error_os_unavailable``. A value that is
+not an OSError instance, a missing errno, a boolean, any custom
+non-int, an unreadable attribute, and every unmapped errno map to
+the existing fixed ``engine_error_os_other`` label — the
+non-instance case without any attribute read. Optional
+platform errno constants are guarded through
+``getattr`` so a constant missing on the running platform simply
+stays unmapped, and no label is ever constructed dynamically; the
+probe regains only the ``errno`` module import needed to build this
+table at load.
+
+Privacy boundary: because no new label was added, both mirrored
+validator tuples (fifteen closed exception-family categories plus
+the fixed none category), the marker-list bound (two child blocks
+of at most four markers), and the derived trace read limit are
+unchanged. The probe never emits, formats, hashes, or logs the raw
+errno integer or any exception class name, exception text,
+arguments, traceback, filename/path, request/env value, or raw
+child output; the errno integer is read only inside the generic
+OSError classifier, only on a value first proven an OSError
+instance, and only to select a closed label. The earlier
+fixed exception-family handling, replay-only scope, bounded trace,
+and mirror validators are preserved.
+
+Validation evidence (observed by Codex; not run by the implementer):
+Codex compiled the whole test module and its embedded probe under
+WSL Python 3.12, and independently ran a classifier-slice smoke
+against all 20 errno table constants — including unmapped, missing,
+boolean, and custom-int errno values, an ``errno`` property raising
+``BaseException``, a mismatched non-OSError value whose ``errno``
+property must not be read, and an allowlisted subclass that must
+short-circuit without reading ``errno`` — and all cases passed. The
+static marker invariants passed — 20 fixed labels, marker-list
+bound 8, derived trace read limit 233, and 20 errno table rows —
+and ``git diff --check`` was clean. The exact replay row was not
+run locally: isolated dependency installation in the temporary WSL
+environment failed before ``pytest`` could start; that setup
+failure is not evidence about the replay crash, no root cause is
+claimed from it, and its raw log is not reproduced here. No broad
+CI was run, and no Codex review PASS or merge is claimed.
+
+No reader API, production
+code, or behavior outside the replay-only process-bootstrap probe
+changed, and no pytest test or operational command was run by the
+implementer; no review PASS or merge is claimed.
