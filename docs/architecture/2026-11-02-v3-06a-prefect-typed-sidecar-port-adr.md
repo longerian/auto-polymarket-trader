@@ -2158,3 +2158,206 @@ the local replay row segfaults before collection), so no marker
 sequence or replay pass/fail is claimed; no pytest test, focused
 replay row, or broad CI run was made, and no root cause, review
 PASS, or merge is claimed.
+
+## Replay stage-trace invalid-reason diagnostic (2026-11-17)
+
+Motivation, from new safe CI evidence and nothing else: focused job
+``133557726728`` rendered the stage-trace status twice as
+``invalid_sequence``, each sanitized valid prefix being exactly one
+complete twelve-label block ending in ``engine_signals_exit_clean``,
+with the collapsed full marker list empty and the process-marker
+stream still exactly two repetitions of the fixed bootstrap
+sequence (no raw CI log or child output was inspected to learn
+that). The prefix says where each sequence diverged — immediately
+after one clean closed block — but not what class of line broke
+it: a torn blank line, foreign text, a known label written out of
+order, or a third interpreter block each look identical from the
+prefix alone. The user explicitly authorized this narrow
+diagnostics-only refinement: classify only the first rejected
+stage line into a closed fixed reason, preserving the current
+status and valid-prefix behavior. No production change or behavior
+fix is part of this slice.
+
+Exact fixed behavior (test-only, replay-only, diagnostics-only,
+and parent-side only — the strict full-sequence validator and its
+semantics, the bounded collapsed reader, the prefix helper, every
+writer allowlist, the process-bootstrap markers and probe source
+with its errno classifier, the crash classifier, and the fixture
+are untouched): beside the unchanged status and prefix, the
+``invalid_sequence`` branch alone additionally attaches
+``replay_stage_trace_invalid_reason``, one of five fixed literals —
+``empty_label`` (the first rejected line is exactly the empty
+string), ``unknown_label`` (it is not a member of the existing
+closed marker label set), ``third_block`` (it is ``module_import``
+and the validated prefix already carries the two ``module_import``
+block openers the two-cycle bound allows, so this line would open
+a third block), ``known_out_of_order`` (every other closed-set
+label at that rejected position), and ``unclassified`` (the fixed
+fallback when the line cannot be classified under those closed
+comparisons — reachable only through misuse, since a rejected full
+list always has a line past its longest valid prefix). The reason
+logic inspects exactly one line — the single decoded trace line at
+the end of the already validated prefix — and only with closed
+comparisons: exact empty-string equality, membership in the
+existing closed label set, and the third-block test as a
+``module_import`` equality plus a count of ``module_import``
+openers over the validated prefix (whose every entry is by
+construction an already-accepted fixed label). The classifier
+returns fixed literals only; it performs no other operation on the
+rejected line, so the line's text, length, or any other property
+can never enter any result, message, or error. The status reader
+grows a third element — ``None`` for every non-``invalid_sequence``
+branch, the classifier invocation only in the rejected branch,
+sharing that branch's single prefix computation — from the same
+unchanged one bounded binary read of the same fixed path; the
+accepted trace set and the status/prefix behavior are exactly what
+they were.
+
+Diagnostic validation, consistently extended: the strict post-run
+diagnostic validation accepts the reason as the one further
+optional key (five fixed optional fields in total), requires it to
+be exactly one of the five fixed literals, and enforces the same
+closed pairing discipline as the prefix: only ``invalid_sequence``
+carries the reason, and ``invalid_sequence`` always does; every
+other status exposes no reason at all; any violation keeps the
+unchanged sanitized base status. The pairing is additionally
+anchored on the status key itself and fails closed (a same-day
+review revision): the supplementary prefix and the fixed reason
+are each meaningful only beside a classified status — the renderer
+prints them only under one — so a diagnostic carrying either key
+without ``replay_stage_trace_status`` keeps the unchanged
+sanitized base status instead of silently dropping the unpaired
+field, while the exact prefix-plus-reason pairing above stays
+required of ``invalid_sequence`` alone. The rendered diagnostic
+gains the fixed reason literal after the valid-marker prefix.
+
+Interpretation of the next replay run's evidence: since each
+current prefix is exactly one closed block, a ``module_import``
+next line would have been accepted (opening the second block), so
+the live reason on the very next line cannot be ``third_block`` —
+``known_out_of_order`` there localizes a known stage label written
+after its block already closed (for example a duplicated
+engine-window tail marker), while ``empty_label`` and
+``unknown_label`` localize a torn or foreign write after the clean
+block; ``third_block`` would instead indicate a third interpreter
+block past the two-cycle contract, and ``unclassified`` is not
+expected through the reader and would flag reuse drift. The replay
+crash root cause remains unresolved and unconfirmed; this slice
+only removes the rejected-line class ambiguity.
+
+Privacy boundary: the refinement discloses one of five fixed
+literals selected by closed comparisons over one already-bounded
+line — no new disclosure class. No rejected-line text or length,
+no other trace text, no read error detail, no raw or numeric
+errno, no exception data, no raw child output, and no CI log
+content is ever read past the existing classification branches or
+emitted.
+
+Validation evidence (run by the implementer; narrow and static
+only): the changed test module compiled under ``py_compile`` and
+``ruff check`` was clean (local Windows Python 3.14; the file is
+not ruff-format formatted by project rule, unchanged from HEAD),
+and ``git diff --check`` was clean with the diff confined to the
+test module and this ADR (the fixture file is untouched). A
+standalone 12,289-check harness — parsing the module with ``ast``
+and never importing the test module, the fixture, pytest, or
+Prefect — proved structurally that the strict stage validator, the
+collapsed bounded reader, the prefix helper, every process-marker
+structure (labels, block positions, bound, read limit, probe
+dir/file names, the full probe source carrying the errno
+classifier, validate/read/write/attach), the diagnostic
+constants, the closed status tuple, and the frozen fixture values
+are byte-for-byte identical to HEAD (AST dump plus exact
+source-segment comparison), with exactly two top-level names
+added; that the classifier's only operations on the rejected line
+are the three closed comparisons (exact empty-string equality,
+NotIn the closed label set, exact ``module_import`` equality) with
+only the single exhausted-lines index guard and the
+prefix-opener count besides, no call, attribute, string template,
+or concatenation anywhere in it, every return one of the five
+fixed literals, and the ``rejected_line`` binding confined to the
+classifier with no string template anywhere in the module
+referencing it; that the status reader still performs exactly one
+open and one read bounded by the fixed limit and one prefix-helper
+invocation, returns three-element tuples pairing every
+non-rejected status with an empty list and ``None``, and calls the
+classifier exactly once module-wide inside its
+``invalid_sequence`` branch; that the attach step writes the
+reason key in exactly one place, inside its ``invalid_sequence``
+branch beside the prefix, copying the reader's third element only;
+and that the strict diagnostic validator's optional key set is
+exactly the five fixed fields, gated on the closed reason tuple
+with the pairing anchored on ``invalid_sequence``. The real
+extracted validator, prefix helper, classifier, status reader,
+collapsed reader, attach step, and diagnostic validator were then
+executed in isolation against synthetic traces in a temporary
+state root: the isolated reason cases — a blank first rejected
+line (mid-trace and tail), an unknown label (first position and
+tail), known labels at wrong positions (mid-block, after a closed
+block, and a repeated metrics variant after its close), a third
+block (after two full blocks, after an early-closed second block,
+and past the 24-marker list bound), valid traces (one block, two
+blocks, early stop, reopened early block) exposing no reason at
+all, the five non-sequence read branches (``unavailable``,
+``empty``, ``truncated``, ``malformed``, ``oversized``) each with
+no reason and no prefix, and both defensive classifier fallbacks
+by direct call (the exhausted-lines guard returning
+``unclassified``; a non-third ``module_import`` falling to
+``known_out_of_order``); each invalid case with its status/prefix
+pair byte-identical to the HEAD-extracted reader and its prefix
+equal to a linear-scan oracle. A runtime non-disclosure check
+confirmed traces differing only in the rejected line's text or
+length yield identical diagnostic triples. A 3,000-sequence
+adversarial battery (2,876 ``invalid_sequence``, 8 ``valid``, 116
+non-sequence) confirmed HEAD/new status+prefix agreement on every
+sequence, the prefix equal to the linear oracle (empty outside
+``invalid_sequence``), and the reason equal to its oracle and
+inside the closed set on every invalid outcome. The attach step
+was probed to attach the reason field exactly beside
+``invalid_sequence`` and never otherwise, leaving non-dict
+payloads untouched; and the diagnostic validator was executed
+against the well-paired fields (all five reason literals accepted
+and rendered after the prefix; a legacy diagnostic rendering
+byte-identically to HEAD) and rejected each malformed shape —
+``invalid_sequence`` without the reason, the reason under
+``valid``/``unavailable``/``empty``/``truncated``, a non-string or
+unknown reason literal — back to the unchanged sanitized base
+status, with the HEAD validator rejecting the new field outright
+(the extension proof).
+Review revision (same day, from the Codex review of this slice):
+the review observed that the prefix and reason fields were
+semantically paired only under a present status key — a diagnostic
+carrying ``replay_stage_trace_valid_prefix`` or
+``replay_stage_trace_invalid_reason`` without
+``replay_stage_trace_status`` passed validation, with the renderer
+silently dropping the unpaired fields — and required the schema to
+fail closed. The validator gained exactly one guard: if either the
+prefix or the reason key is present, the status key must be
+present too, or the diagnostic keeps the unchanged sanitized base
+status; the exact prefix-plus-reason pairing stays required of
+``invalid_sequence`` alone. The revision was validated by
+re-running the same standalone ast discipline (363 checks; the
+test module, the fixture, pytest, and Prefect still never
+imported): every module top-level outside the slice's five names
+remains byte-for-byte identical to HEAD; the guard is structurally
+exactly the (prefix-in OR reason-in) AND status-not-in test over
+the three fixed key literals, occurring once, between the reason
+closed-set gate and the status branch, with the bare
+sanitized-collapse return as its only action, and the
+``invalid_sequence`` arm with its two missing-key rejections and
+its two every-other-status forbidding arms unchanged; and the
+executed validator accepts the well-paired shapes exactly as
+before while now rejecting the prefix alone, the reason alone,
+and both together without any status key, alongside every
+previously rejected shape, with the guard-free variant of the
+reviewed slice accepting the two status-absent shapes (the gap
+the review identified, made evident) while still rejecting the
+prior malformed shapes, and the HEAD validator still rejecting
+the reason key outright. ``py_compile`` and ``ruff check`` were
+clean again and ``git diff --check`` was clean with the diff
+still confined to the test module and this ADR. The safe isolated replay still could not be
+run locally (the replay's Prefect dependencies are unavailable in
+this session and the local replay row segfaults before
+collection), so no marker sequence or replay pass/fail is claimed;
+no pytest test, focused replay row, or broad CI run was made, and
+no root cause, review PASS, or merge is claimed.

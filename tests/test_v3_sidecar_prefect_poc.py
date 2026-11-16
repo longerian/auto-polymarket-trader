@@ -11894,6 +11894,29 @@ _V3_06A_REPLAY_STAGE_TRACE_STATUSES = (
     "valid",
 )
 
+#: The closed first-rejected-line reason literals behind the fixed
+#: supplementary replay diagnostic below, emitted only beside the
+#: ``invalid_sequence`` status: exactly one literal per branch of the
+#: classification of the single decoded trace line at the end of the
+#: already validated prefix — ``empty_label`` (that line is exactly
+#: the empty string), ``unknown_label`` (it is not a member of the
+#: closed marker label set above), ``third_block`` (it is
+#: ``module_import`` and the validated prefix already carries the two
+#: ``module_import`` block openers the replay bound allows, so this
+#: line would open a third block), ``known_out_of_order`` (every
+#: other closed-set label at that rejected position), and
+#: ``unclassified`` (the fixed fallback for a first rejected line
+#: that cannot be classified under those closed comparisons). The
+#: reason is one fixed literal only; the rejected line itself never
+#: joins it or any other surface.
+_V3_06A_REPLAY_STAGE_TRACE_INVALID_REASONS = (
+    "empty_label",
+    "unknown_label",
+    "known_out_of_order",
+    "third_block",
+    "unclassified",
+)
+
 
 def _v3_06a_validate_replay_stage_markers(markers):
     # Bounded two-block sequence validation shared by the trace read and
@@ -11997,6 +12020,40 @@ def _v3_06a_replay_stage_trace_valid_prefix(trace_lines):
     return trace_lines[:low]
 
 
+def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
+    # The fixed closed reason for the first rejected line of a
+    # sequence-rejected trace: the single decoded line at the end of
+    # the already validated prefix above — and nothing else — is
+    # inspected, and only with the closed comparisons (exact
+    # empty-string equality, membership in the fixed marker label
+    # set, and, for ``module_import``, whether the validated prefix
+    # already carries the two ``module_import`` block openers the
+    # replay bound allows, so this line would open a third block).
+    # The rejected line never enters any result, message, or error:
+    # only the one fixed reason literal surfaces.
+    index = len(valid_prefix)
+    if index >= len(trace_lines):
+        # Unreachable through the status reader below (a rejected
+        # full list always has a line past its longest valid prefix);
+        # the fixed fallback keeps the reason closed under any
+        # reuse.
+        return "unclassified"
+    rejected_line = trace_lines[index]
+    if rejected_line == "":
+        return "empty_label"
+    if rejected_line not in _V3_06A_REPLAY_STAGE_MARKER_LABELS:
+        return "unknown_label"
+    if (
+        rejected_line == "module_import"
+        and valid_prefix.count("module_import") == 2
+    ):
+        # Both replay blocks are already open in the validated
+        # prefix; this line would open a third the bound never
+        # allows.
+        return "third_block"
+    return "known_out_of_order"
+
+
 def _v3_06a_read_replay_stage_trace_status(state_root):
     # Fixed supplementary stage-trace classification: the same one
     # bounded binary read of the same fixed trace path as the
@@ -12004,8 +12061,10 @@ def _v3_06a_read_replay_stage_trace_status(state_root):
     # marker list), classified instead into exactly one closed status
     # literal per read branch, plus — only when the strict validator
     # rejected the decoded sequence — the longest valid-marker prefix
-    # above. Every other branch exposes no prefix at all. Nothing
-    # beyond the status literal and that already-validated prefix
+    # above and the fixed closed reason for the single first
+    # rejected line past that prefix. Every other branch exposes no
+    # prefix and no reason at all. Nothing beyond the status literal,
+    # that already-validated prefix, and that one reason literal
     # ever surfaces: the first invalid marker, any other trace text,
     # and any read failure detail stay discarded.
     try:
@@ -12017,27 +12076,31 @@ def _v3_06a_read_replay_stage_trace_status(state_root):
                 _V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT
             )
     except OSError:
-        return "unavailable", []
+        return "unavailable", [], None
     if len(trace_bytes) == _V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT:
         # Only an oversized trace can supply the sentinel byte.
-        return "oversized", []
+        return "oversized", [], None
     if not trace_bytes:
-        return "empty", []
+        return "empty", [], None
     if not trace_bytes.endswith(b"\n"):
         # The writer terminates every marker line; unterminated
         # content is a torn final write, not a sequence failure.
-        return "truncated", []
+        return "truncated", [], None
     try:
         trace_lines = trace_bytes[:-1].decode("ascii").split("\n")
     except UnicodeDecodeError:
-        return "malformed", []
+        return "malformed", [], None
     markers = _v3_06a_validate_replay_stage_markers(trace_lines)
     if markers is None:
+        valid_prefix = _v3_06a_replay_stage_trace_valid_prefix(trace_lines)
         return (
             "invalid_sequence",
-            _v3_06a_replay_stage_trace_valid_prefix(trace_lines),
+            valid_prefix,
+            _v3_06a_replay_stage_trace_invalid_reason(
+                trace_lines, valid_prefix
+            ),
         )
-    return "valid", []
+    return "valid", [], None
 
 
 def _v3_06a_attach_replay_stage_markers(payload, state_root):
@@ -12045,9 +12108,10 @@ def _v3_06a_attach_replay_stage_markers(payload, state_root):
     # collapsed post-run diagnostic; a child result without one is left
     # untouched for the sanitized assertions that follow. The fixed
     # stage-trace status literal joins it, with the supplementary
-    # longest-valid-marker prefix attached only when the strict
-    # sequence validation rejected the trace — every other status
-    # exposes no prefix at all.
+    # longest-valid-marker prefix and the fixed closed first-
+    # rejected-line reason attached only when the strict sequence
+    # validation rejected the trace — every other status exposes no
+    # prefix and no reason at all.
     if not isinstance(payload, dict):
         return
     diagnostic = payload.get("post_run_diagnostic")
@@ -12056,12 +12120,15 @@ def _v3_06a_attach_replay_stage_markers(payload, state_root):
     diagnostic["replay_stage_markers"] = _v3_06a_read_replay_stage_markers(
         state_root
     )
-    stage_trace_status, valid_prefix = _v3_06a_read_replay_stage_trace_status(
-        state_root
-    )
+    (
+        stage_trace_status,
+        valid_prefix,
+        invalid_reason,
+    ) = _v3_06a_read_replay_stage_trace_status(state_root)
     diagnostic["replay_stage_trace_status"] = stage_trace_status
     if stage_trace_status == "invalid_sequence":
         diagnostic["replay_stage_trace_valid_prefix"] = valid_prefix
+        diagnostic["replay_stage_trace_invalid_reason"] = invalid_reason
 
 
 #: The fixed replay process-bootstrap marker labels the replay-only
@@ -13078,11 +13145,12 @@ def _v3_06a_post_run_diagnostic_status(payload):
         "replay_stage_markers",
         "replay_stage_trace_status",
         "replay_stage_trace_valid_prefix",
+        "replay_stage_trace_invalid_reason",
         "replay_process_markers",
     }:
         # The two replay marker lists and the fixed stage-trace
-        # status/prefix pair are the only optional fields; any other
-        # extra key keeps the sanitized base status.
+        # status/prefix/reason triple are the only optional fields;
+        # any other extra key keeps the sanitized base status.
         return None
     counts = diagnostic["counts"]
     if not isinstance(counts, dict):
@@ -13156,6 +13224,26 @@ def _v3_06a_post_run_diagnostic_status(payload):
             # only be an accepted-shaped leading run, never new
             # marker text.
             return None
+    if "replay_stage_trace_invalid_reason" in diagnostic:
+        invalid_reason = diagnostic["replay_stage_trace_invalid_reason"]
+        if (
+            type(invalid_reason) is not str
+            or invalid_reason
+            not in _V3_06A_REPLAY_STAGE_TRACE_INVALID_REASONS
+        ):
+            # Externally supplied reasons face the same closed
+            # literal set as the first-rejected-line classification
+            # above.
+            return None
+    if (
+        "replay_stage_trace_valid_prefix" in diagnostic
+        or "replay_stage_trace_invalid_reason" in diagnostic
+    ) and "replay_stage_trace_status" not in diagnostic:
+        # Fail-closed pairing: the renderer prints the supplementary
+        # prefix and fixed reason only under a classified status, so
+        # either one arriving without the status key collapses to
+        # the base status instead of being silently dropped.
+        return None
     if "replay_stage_trace_status" in diagnostic:
         stage_trace_status = diagnostic["replay_stage_trace_status"]
         if (
@@ -13170,8 +13258,15 @@ def _v3_06a_post_run_diagnostic_status(payload):
                 # Semantic pairing: only a rejected sequence carries
                 # the supplementary prefix, and it always does.
                 return None
+            if "replay_stage_trace_invalid_reason" not in diagnostic:
+                # Semantic pairing: only a rejected sequence carries
+                # the fixed reason, and it always does.
+                return None
         elif "replay_stage_trace_valid_prefix" in diagnostic:
             # Every other status exposes no prefix at all.
+            return None
+        elif "replay_stage_trace_invalid_reason" in diagnostic:
+            # Every other status exposes no reason at all.
             return None
     if "replay_process_markers" in diagnostic:
         if (
@@ -13209,6 +13304,11 @@ def _v3_06a_post_run_diagnostic_status(payload):
             stage_trace_parts += (
                 " replay_stage_trace_valid_prefix="
                 f"[{','.join(diagnostic['replay_stage_trace_valid_prefix'])}]"
+            )
+        if "replay_stage_trace_invalid_reason" in diagnostic:
+            stage_trace_parts += (
+                " replay_stage_trace_invalid_reason="
+                f"{diagnostic['replay_stage_trace_invalid_reason']}"
             )
     process_marker_parts = ""
     if "replay_process_markers" in diagnostic:
