@@ -11747,37 +11747,49 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
 
 #: The fixed replay stage-trace marker labels written beneath
 #: PREFECT_HOME (the scenario state root) when the child environment
-#: gates V3_06A_REPLAY_STAGE_TRACE on replay mode, in the order they
-#: are written: the nine fixture labels written by the 06A executor
-#: fixture, then the two engine import-boundary labels appended by the
-#: replay process-bootstrap probe. The four fixed successful-boundary
-#: fixture labels (``service_call_return``,
-#: ``store_close_complete``, ``task_function_return``,
-#: ``flow_function_return``) split the replay tail into deterministic
-#: success points: the marker sequence seen on the next replay run
-#: distinguishes an engine failure before the typed application method
-#: returns (sequence stops at ``port_method_entry`` or between it and
-#: ``port_success_return``), while the store closes (between
-#: ``service_call_return`` and ``store_close_complete``), while the
-#: task/flow function bodies finish (between ``port_success_return``
-#: and ``flow_function_return``), or after both function bodies
-#: returned (the block still ends at ``flow_function_return``). The
-#: two engine import-boundary labels then split the engine-main window
-#: after the fixture flow body returned: ``engine_run_flow_return`` is
+#: gates V3_06A_REPLAY_STAGE_TRACE on replay mode: the closed name
+#: set of the nine fixture labels written by the 06A executor fixture
+#: plus the engine import-boundary names appended by the replay
+#: process-bootstrap probe — ``engine_run_flow_return`` and the two
+#: fixed metrics-exit variants, of which exactly one closes each
+#: replay block (the per-block written order is the positions tuple
+#: below). The four fixed successful-boundary fixture labels
+#: (``service_call_return``, ``store_close_complete``,
+#: ``task_function_return``, ``flow_function_return``) split the
+#: replay tail into deterministic success points: the marker sequence
+#: seen on the next replay run distinguishes an engine failure before
+#: the typed application method returns (sequence stops at
+#: ``port_method_entry`` or between it and ``port_success_return``),
+#: while the store closes (between ``service_call_return`` and
+#: ``store_close_complete``), while the task/flow function bodies
+#: finish (between ``port_success_return`` and
+#: ``flow_function_return``), or after both function bodies returned
+#: (the block still ends at ``flow_function_return``). The engine
+#: import-boundary positions then split the engine-main window after
+#: the fixture flow body returned: ``engine_run_flow_return`` is
 #: appended only after the pinned 3.8.8 engine main's
-#: ``flow_engine.run_flow`` call returned normally, and
-#: ``engine_run_metrics_exit_complete`` only after the engine main's
-#: ``RunMetrics`` context exited normally — so a block ending at
-#: ``flow_function_return`` localizes the failure inside
+#: ``flow_engine.run_flow`` call returned normally, and one of the
+#: two metrics-exit variants only after the engine main's
+#: ``RunMetrics`` context exited normally —
+#: ``engine_run_metrics_exit_clean`` when the proxy ``__exit__``
+#: received no exception (its exception-type argument is None) and
+#: ``engine_run_metrics_exit_body_exception`` when it received one
+#: (that argument is not None — the variant discloses only that fact,
+#: never the exception's type or any other field) — so a block ending
+#: at ``flow_function_return`` localizes the failure inside
 #: ``flow_engine.run_flow`` after the fixture flow body returned, a
-#: block reaching ``engine_run_flow_return`` but ending before
-#: ``engine_run_metrics_exit_complete`` localizes it after
-#: ``run_flow`` returned but before or inside the result drive
-#: (``_drive_run_flow_result``) or the metrics context exit, and a
-#: block reaching ``engine_run_metrics_exit_complete`` (with the
-#: process sequence still ending in ``engine_main_exception``)
-#: localizes it after the metrics context exited and before the
-#: engine module returned.
+#: block reaching ``engine_run_flow_return`` but ending before either
+#: variant localizes it after ``run_flow`` returned but before or
+#: inside the result drive (``_drive_run_flow_result``) or the metrics
+#: context exit, a block closing in the body-exception variant (with
+#: the process sequence still ending in an engine error marker and
+#: ``engine_main_exception``) localizes a ``run_flow`` /
+#: ``_drive_run_flow_result`` body exception propagated through the
+#: ``RunMetrics`` context boundary, and a block closing in the clean
+#: variant (with the process sequence still ending in
+#: ``engine_main_exception``) localizes the failure after the metrics
+#: context exited without a body exception, into the context-exit
+#: aftermath and the outer engine handling.
 _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "module_import",
     "flow_entry",
@@ -11789,11 +11801,35 @@ _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "task_function_return",
     "flow_function_return",
     "engine_run_flow_return",
-    "engine_run_metrics_exit_complete",
+    "engine_run_metrics_exit_clean",
+    "engine_run_metrics_exit_body_exception",
+)
+
+#: The per-block stage-marker positions of the closed label set above:
+#: the nine fixture labels and ``engine_run_flow_return`` in their
+#: fixed singleton order, then exactly one of the two fixed
+#: metrics-exit variants closing the block.
+_V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
+    ("module_import",),
+    ("flow_entry",),
+    ("task_entry",),
+    ("port_method_entry",),
+    ("service_call_return",),
+    ("store_close_complete",),
+    ("port_success_return",),
+    ("task_function_return",),
+    ("flow_function_return",),
+    ("engine_run_flow_return",),
+    (
+        "engine_run_metrics_exit_clean",
+        "engine_run_metrics_exit_body_exception",
+    ),
 )
 
 #: The replay stage-marker list bound: twenty-two entries maximum (the
-#: two replay-cycle blocks of the eleven fixed labels above).
+#: two replay-cycle blocks of the eleven fixed stage positions above,
+#: each block closing with exactly one of the two metrics-exit
+#: variants).
 _V3_06A_REPLAY_STAGE_MARKER_BOUND = 22
 
 #: The replay stage-marker trace read limit: the list bound over
@@ -11810,9 +11846,11 @@ _V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT = (
 def _v3_06a_validate_replay_stage_markers(markers):
     # Bounded two-block sequence validation shared by the trace read and
     # the collapsed post-run diagnostic: the only accepted trace is up
-    # to two process blocks, each block a prefix of the fixed label
-    # order above — a fresh ``module_import`` opens the next block even
-    # when the previous block ended early, and two replay cycles are the
+    # to two process blocks, each block a prefix of the fixed stage
+    # positions above — the block closes with exactly one of the two
+    # fixed metrics-exit variants after ``engine_run_flow_return`` —
+    # a fresh ``module_import`` opens the next block even when the
+    # previous block ended early, and two replay cycles are the
     # maximum. Returns the marker list unchanged, or ``None`` so each
     # caller can collapse to its sanitized fallback.
     if (
@@ -11820,21 +11858,28 @@ def _v3_06a_validate_replay_stage_markers(markers):
         or len(markers) > _V3_06A_REPLAY_STAGE_MARKER_BOUND
     ):
         return None
-    labels = _V3_06A_REPLAY_STAGE_MARKER_LABELS
+    positions = _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS
     block_count = 0
     order_pos = 0
     for marker in markers:
-        if type(marker) is not str or marker not in labels:
+        if type(marker) is not str:
             return None
-        if marker == labels[0] and order_pos:
+        if order_pos >= len(positions):
+            # The previous block already closed at its metrics-exit
+            # variant; only a fresh leading marker may follow.
+            if marker != positions[0][0]:
+                return None
+            block_count += 1
+            order_pos = 0
+        elif order_pos and marker == positions[0][0]:
             # A fresh leading marker opens the next block even when the
             # previous block ended early; a third block never fits the
             # two replay cycles.
             block_count += 1
             order_pos = 0
-        if block_count > 2 or order_pos >= len(labels):
+        if block_count > 2:
             return None
-        if marker != labels[order_pos]:
+        if marker not in positions[order_pos]:
             return None
         order_pos += 1
         if block_count == 0:
@@ -12021,9 +12066,11 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: untouched — never stringified, inspected, hashed, or emitted, and no
 #: path, argument, or environment value ever reaches the trace); a
 #: stage-trace sibling writer gated on the dedicated replay stage-trace
-#: flag that appends only the two fixed engine import-boundary marker
-#: lines to the same fixed stage-trace file beneath the state root
-#: that the 06A executor fixture writes, through the same closed
+#: flag that appends only the fixed engine import-boundary marker
+#: lines — the fixed run_flow return name and, per engine main,
+#: exactly one of the two fixed metrics-exit variant names — to the
+#: same fixed stage-trace file beneath the state root that the 06A
+#: executor fixture writes, through the same closed
 #: best-effort writer discipline; and a narrowly gated
 #: ``builtins.__import__`` wrap that always calls the saved original
 #: importer unchanged and, only while the engine-main window flag is
@@ -12036,10 +12083,15 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: ``flow_engine.run_flow`` with a wrapper appending
 #: ``engine_run_flow_return`` only after the original returned
 #: normally, and ``metrics.RunMetrics`` with a factory returning a
-#: context-manager proxy appending
-#: ``engine_run_metrics_exit_complete`` only after the wrapped
-#: ``__exit__`` returned normally — every wrapped input and result
-#: passes through unchanged, no exception is ever caught, inspected,
+#: context-manager proxy appending one of the two fixed metrics-exit
+#: variant markers after the wrapped ``__exit__`` returned normally,
+#: selected solely by whether the ``__exit__`` exception-type argument
+#: is None — ``engine_run_metrics_exit_clean`` when it is,
+#: ``engine_run_metrics_exit_body_exception`` when it is not; that
+#: single None-ness test is the only exception inspection anywhere in
+#: the wraps, every wrapped input and result
+#: passes through unchanged, the exception arguments are forwarded
+#: without ever being read, and no exception is ever caught,
 #: suppressed, or rewritten by the wraps or the hook, wrap
 #: installation and marker writes are best-effort and swallowed, and
 #: the probe never imports Prefect itself; each marker one
@@ -12114,24 +12166,27 @@ def _probe_append(marker):
 
 _probe_append("python_start")
 
-# The stage-trace sibling of the process trace above: the two fixed
-# engine import-boundary markers written by this probe join the
-# fixture-written stage trace beneath the same state root (the
-# scenario PREFECT_HOME), gated on the same replay-only stage-trace
-# flag the harness sets before Prefect is imported, with the
-# identical best-effort one-line O_APPEND write discipline — never a
-# dynamic value.
+# The stage-trace sibling of the process trace above: the fixed
+# engine import-boundary markers written by this probe — the fixed
+# run_flow return name and, per engine main, exactly one of the two
+# fixed metrics-exit variant names — join the fixture-written stage
+# trace beneath the same state root (the scenario PREFECT_HOME),
+# gated on the same replay-only stage-trace flag the harness sets
+# before Prefect is imported, with the identical best-effort one-line
+# O_APPEND write discipline — never a dynamic value.
 _PROBE_STAGE_TRACE_PATH = os.path.join(
     _PROBE_STATE_ROOT, "v3_06a_replay_stage_trace.log"
 )
 
-# The closed two-label writer allowlist: this probe-side stage writer
-# refuses every marker outside this frozen pair, so the two fixed
-# engine import-boundary names below are the only markers this probe
-# can ever add to the stage trace file.
+# The closed three-label writer allowlist: this probe-side stage
+# writer refuses every marker outside this frozen set, so the fixed
+# engine import-boundary name and the two fixed metrics-exit variants
+# below are the only markers this probe can ever add to the stage
+# trace file.
 _PROBE_STAGE_MARKER_LABELS = (
     "engine_run_flow_return",
-    "engine_run_metrics_exit_complete",
+    "engine_run_metrics_exit_clean",
+    "engine_run_metrics_exit_body_exception",
 )
 
 def _probe_stage_append(marker):
@@ -12451,10 +12506,15 @@ def _probe_stage_wrap_flow_engine():
 class _ProbeRunMetricsProxy:
     # Transparent context-manager proxy: __enter__ and __exit__ pass
     # every input and result through to the wrapped RunMetrics
-    # instance unchanged, the fixed engine_run_metrics_exit_complete
-    # stage marker is appended only after the wrapped __exit__
-    # returned normally, and the exception arguments are never read —
-    # only forwarded.
+    # instance unchanged, and one of the two fixed metrics-exit stage
+    # markers is appended only after the wrapped __exit__ returned
+    # normally — selected solely by whether the __exit__ exception-type
+    # argument is None (engine_run_metrics_exit_clean when it is,
+    # engine_run_metrics_exit_body_exception when it is not). That
+    # single None-ness test is the only exception inspection: the
+    # exception arguments are never read, only forwarded, and neither
+    # marker — nor anything else — is appended when the wrapped
+    # __exit__ itself raises.
     __slots__ = ("_probe_instance",)
 
     def __init__(self, instance):
@@ -12467,7 +12527,10 @@ class _ProbeRunMetricsProxy:
         result = self._probe_instance.__exit__(
             exc_type, exc_value, exc_traceback
         )
-        _probe_stage_append("engine_run_metrics_exit_complete")
+        if exc_type is None:
+            _probe_stage_append("engine_run_metrics_exit_clean")
+        else:
+            _probe_stage_append("engine_run_metrics_exit_body_exception")
         return result
 
 def _probe_stage_wrap_metrics():

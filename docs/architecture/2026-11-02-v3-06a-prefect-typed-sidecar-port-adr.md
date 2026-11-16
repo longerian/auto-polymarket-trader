@@ -1649,3 +1649,115 @@ in this session and the local replay row segfaults before collection),
 so no marker sequence or replay pass/fail is claimed; no pytest test,
 focused replay row, or broad CI run was made, and no root cause,
 review PASS, or merge is claimed.
+
+## Replay metrics-exit variant marker diagnostics (2026-11-17)
+
+Motivation, from the safe CI evidence above and nothing else: the
+committed ``engine_run_metrics_exit_complete`` stage marker cannot
+distinguish whether the proxy ``RunMetrics.__exit__`` received no
+exception from whether it returned normally while propagating a body
+exception, so the two shapes below the marker were indistinguishable
+on the stage trace. The user explicitly authorized this
+diagnostics-only refinement: inside the existing test-only,
+replay-only RunMetrics context-manager proxy, inspect only the
+boolean result of ``exc_type is None`` and map it to two pre-fixed
+labels. No production change or behavior fix is part of this slice.
+
+Exact fixed behavior (test-only, replay-only, diagnostics-only): the
+proxy ``__exit__`` still calls the wrapped ``RunMetrics.__exit__``
+first with the three exception arguments forwarded unchanged; only
+after that original call returned normally does it branch solely on
+``exc_type is None`` — ``engine_run_metrics_exit_clean`` when true,
+``engine_run_metrics_exit_body_exception`` when false — appending
+exactly one fixed line through the unchanged closed best-effort
+``O_APPEND`` stage writer, then returns the wrapped result unchanged.
+If the original ``__exit__`` raises, neither variant (nor anything
+else) is appended and the exception propagates untouched. The
+None-ness test is the only exception inspection anywhere in the
+wraps: no exception class or name, exception object, arguments,
+traceback, path, raw child output, CI log, or raw errno is ever read,
+inspected, emitted, or logged — the exception-type argument is
+consulted only through ``is None`` and otherwise only forwarded.
+
+Validator and allowlist changes, consistently on both sides: the
+probe-side stage writer allowlist grows from two to three fixed names
+(the run_flow return name plus the two metrics-exit variants); the
+parent-side closed label set grows from eleven to twelve names and a
+new per-block positions tuple pins the written order — the nine
+fixture labels and ``engine_run_flow_return`` as singletons, then the
+final position as the alternative accepting exactly one of the two
+variants — with the stage validator rewritten onto that positions
+form (mirroring the process-marker validator's shape) so each replay
+block closes with exactly one variant after
+``engine_run_flow_return``. The per-block maximum stays eleven
+markers, the stage-marker list bound stays twenty-two (two
+replay-cycle blocks), and the derived stage-trace read limit rises
+from 727 to 859 (the longest fixed label is now 38 characters,
+``engine_run_metrics_exit_body_exception``). The fixture's nine-name
+writer allowlist is unchanged. Every process-bootstrap marker
+structure — labels, block positions, bound, process-trace read
+limit — and the entire errno classifier (family table, isinstance
+allowlist, errno-constant table, all gates and fall-throughs) are
+byte-for-byte unchanged.
+
+Interpretation of the next replay run's combined evidence: a block
+closing in ``engine_run_metrics_exit_body_exception`` proves only
+that ``RunMetrics.__exit__`` received a non-None ``exc_type`` — not
+its type or any other field. Combined with the subsequent engine
+OSError process marker, it localizes a ``run_flow`` /
+``_drive_run_flow_result`` body exception propagated through the
+``RunMetrics`` context boundary (the pinned 3.8.8 with body is
+exactly ``run_flow(flow, flow_run=flow_run, error_logger=run_logger)``
+then ``_drive_run_flow_result(flow, _run_result)``). A block closing
+in ``engine_run_metrics_exit_clean`` indicates no body exception at
+that context boundary, so a process sequence still ending in
+``engine_main_exception`` localizes the failure later, into the
+context-exit aftermath and the outer engine handling (the
+``handle_engine_signals`` exit, module teardown, and interpreter
+exit). One boundary-shape note: a body exception raised by
+``run_flow`` itself leaves ``engine_run_flow_return`` unwritten, so
+its variant line would directly follow ``flow_function_return`` and
+the order validator rejects that trace to the sanitized empty-list
+fallback — exactly as the pre-refinement trace carrying the single
+exit marker at that out-of-order position was already rejected, so no
+previously accepted sequence is newly accepted or newly rejected.
+
+Privacy boundary: the refinement discloses only which of two fixed
+marker names closed the metrics context — the same fixed-name-only
+disclosure class as every existing stage marker. The single new
+inspection is the boolean ``exc_type is None`` test inside the
+already-authorized proxy; no exception attribute beyond that
+None-ness is read anywhere, and no dynamic value ever reaches the
+trace or any diagnostic surface.
+
+Validation evidence (run by the implementer; narrow and static only):
+the changed test module compiled under ``py_compile`` and
+``ruff check`` was clean (local Windows Python 3.14); a standalone
+``ast``-based static check — never importing the test module or the
+fixture — confirmed the twelve-name closed label set, the
+eleven-position block tuple with the final alternative pair, the
+flattened positions matching the closed set, the bound 22, the
+derived read limit 859, the probe's three-name stage writer
+allowlist, and the proxy ``__exit__`` structure (original called
+first with the three exception arguments in order, the single
+``exc_type is None`` comparison as the only exception-argument use,
+the two fixed variant literals in the two branches, the wrapped
+result returned, and no ``try``/``except`` anywhere in the proxy so
+an original-``__exit__`` raise appends neither variant), plus an AST
+walk proving no attribute or subscript access on any exception
+argument anywhere in the probe source; the real
+validator was executed in isolation against synthetic sequences
+covering both variant branches (both-clean, both-body-exception, and
+mixed two-block traces), every early-window prefix, and the
+rejections (both variants in one block, a variant before
+``engine_run_flow_return``, the retired
+``engine_run_metrics_exit_complete`` name, unknown labels, a third
+block, and oversize lists); the errno-classifier region, every
+process-marker structure, and every other probe region outside the
+intended stage edits were byte-compared identical to HEAD; and
+``git diff --check`` was clean. The safe isolated replay still could
+not be run locally (the replay's Prefect dependencies are unavailable
+in this session and the local replay row segfaults before
+collection), so no marker sequence or replay pass/fail is claimed; no
+pytest test, focused replay row, or broad CI run was made, and no
+root cause, review PASS, or merge is claimed.
