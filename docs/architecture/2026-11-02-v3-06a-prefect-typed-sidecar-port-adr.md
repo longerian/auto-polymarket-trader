@@ -2003,3 +2003,158 @@ replay row segfaults before collection), so no marker sequence or
 replay pass/fail is claimed; no pytest test, focused replay row, or
 broad CI run was made, and no root cause, review PASS, or merge is
 claimed.
+
+## Replay stage-trace status diagnostic (2026-11-17)
+
+Motivation, from new safe CI evidence and nothing else: focused job
+``133538780943``'s process-marker stream again contained exactly two
+repetitions of the fixed bootstrap sequence — each ``python_start``
+and ``engine_main_enter``, the first child closing
+``engine_error_none``/``engine_main_return`` and the second closing
+``engine_error_os_errno_unavailable``/``engine_main_exception`` —
+while no stage marker label from the closed stage allowlist appeared
+anywhere in the job output (no raw CI log or child output was
+inspected to learn that). The parent diagnostic's collapsed
+``replay_stage_markers`` list cannot say why it was empty: the fixed
+trace path may have failed to open, the trace may be empty, torn at
+its final line, undecodable as ASCII, oversized, or its marker
+sequence may have failed the strict fixed label/order validation —
+every one of those collapses to the same empty list, so the evidence
+is silent between them. The user explicitly authorized this
+diagnostics-only refinement: a separate fixed status field with a
+closed literal set, plus a bounded valid-marker prefix exposed only
+for a sequence-rejected trace. No production change or behavior fix
+is part of this slice.
+
+Exact fixed behavior (test-only, replay-only, diagnostics-only, and
+parent-side only — the probe, the fixture, every writer allowlist,
+the process-bootstrap markers, and the crash classifier are
+untouched): beside the unchanged collapsed reader, the replay
+attachment step performs a second bounded binary read of the same
+fixed trace path under the same derived read limit and classifies it
+into exactly one of seven fixed status literals — ``unavailable``
+(the open or read raised ``OSError``: the trace path never became
+readable), ``empty`` (a zero-byte read), ``truncated`` (content
+missing the writer's final newline — a torn final write, not a
+sequence failure), ``malformed`` (bytes that cannot decode as the
+ASCII fixed-label lines the writer produces), ``oversized`` (the
+read returned the full limit, so the sentinel byte exists),
+``invalid_sequence`` (a decoded sequence the strict full-list fixed
+label/order validator rejects), and ``valid`` (one it accepts). The
+literal lands in a new diagnostic field ``replay_stage_trace_status``
+carrying that one fixed literal only. Solely the ``invalid_sequence``
+status additionally attaches ``replay_stage_trace_valid_prefix``: the
+longest leading run of decoded trace lines that passes that same
+unchanged strict validator — found by binary search over prefix
+lengths that re-invokes the validator itself (its per-marker state
+machine makes acceptance prefix-monotone, so the longest passing run
+ends exactly before the first invalid marker; no order logic is
+duplicated) — so every prefix entry is an already-accepted fixed
+label in accepted order and the first invalid marker plus everything
+after it never enter any surface. Every other status attaches no
+prefix at all. The strict full-sequence validator and its
+success/failure semantics, the bounded collapsed reader and its
+accepted marker list, the process markers, the crash classifier, and
+the fixture are unchanged, and the accepted trace set is exactly what
+it was — the reads stay bounded (the classification is a second
+single bounded read; the collapsed reader keeps its own).
+
+Diagnostic validation, consistently extended: the strict post-run
+diagnostic validation accepts the two new fields as the only further
+optional keys, requires the status to be exactly one of the seven
+fixed literals, requires the prefix — when present — to itself pass
+the unchanged strict validator, and enforces the same closed pairing
+discipline as the crash category/hash pair: only ``invalid_sequence``
+carries the prefix, and ``invalid_sequence`` always does; any
+violation keeps the unchanged sanitized base status. The rendered
+diagnostic gains the fixed status literal after the marker list and,
+only for a rejected sequence, the comma-joined prefix labels after
+it.
+
+Interpretation of the next replay run's evidence: ``valid`` says the
+rendered ``replay_stage_markers`` list already is the accepted
+sequence, so a vanished stage read was not the cause;
+``unavailable`` separates a trace that never became readable at the
+fixed path (flag off, wrong root, a writer that never opened it) from
+``empty`` (the file exists but no marker was ever written) and from
+``truncated``/``malformed`` (a torn or foreign write);
+``oversized`` separates a runaway trace; ``invalid_sequence`` says
+markers were written but violated the fixed order, and its prefix
+localizes the divergence exactly like a full block prefix would — a
+prefix ending at ``flow_function_return``, at
+``engine_run_flow_return``, or at a metrics variant — while the
+first offending marker itself is never disclosed. The replay crash
+root cause remains unresolved and unconfirmed; this slice only
+removes the read ambiguity.
+
+Privacy boundary: the refinement discloses one fixed status literal
+and, for a rejected sequence, leading markers the strict validator
+already accepted as fixed labels — no new disclosure class. No trace
+byte, no first-invalid-marker text, no unknown label, no read error
+detail, no raw or numeric errno, no exception data, no raw child
+output, and no CI log content is ever read past the existing
+classification branches or emitted; the prefix entries are by
+construction previously accepted fixed labels.
+
+Validation evidence (run by the implementer; narrow and static only):
+the changed test module compiled under ``py_compile`` and ``ruff
+check`` was clean (local Windows Python 3.14; the file is not
+ruff-format formatted by project rule, unchanged from HEAD), and
+``git diff --check`` was clean with the diff confined to the test
+module and this ADR (the fixture file is untouched). A standalone
+189-check harness — parsing the module with ``ast`` and never
+importing the test module, the fixture, pytest, or Prefect — proved
+structurally that the collapsed bounded reader, the strict stage
+validator, every process-marker structure (labels, block positions,
+bound, read limit, validate/read/attach functions), and the stage
+constants (labels, positions, bound 24, read limit 937) are
+byte-for-byte identical to HEAD (AST dump plus exact source-segment
+comparison); that the prefix helper's only non-builtin call is the
+unchanged strict validator, its single return is a plain slice of
+its decoded-lines parameter, and it embeds no string literals and
+reads no attributes (so no data source but a validator-accepted
+prefix length can bound the slice); that the status reader performs
+exactly one ``open``/one ``read`` bounded by the fixed limit,
+returns exactly the seven closed literals paired with an empty list
+everywhere except the ``invalid_sequence`` branch, whose second
+element is solely the prefix helper call, and whose ``OSError``
+handler returns only the ``unavailable`` literal; that the attach
+step writes the prefix key in exactly one place, inside the
+``invalid_sequence`` branch, deriving both new fields from the
+status reader; and that the strict diagnostic validator's optional
+key set is exactly the four fixed fields, gated on the closed status
+set. The real extracted validator, collapsed reader, prefix helper,
+status reader, attach step, and diagnostic validator were then
+executed in isolation against synthetic traces: a missing trace
+path, a zero-byte trace, a blank-line trace, a valid early-stop
+block, all tail-variant pairings, and two full blocks (each
+``valid`` with the full accepted list); the malformed orderings — a
+signals variant before the metrics variant (prefix ending exactly at
+``engine_run_flow_return``), both signals variants in one block, a
+metrics variant repeated after itself, a variant before
+``engine_run_flow_return``, fixture labels out of order, a mid-block
+restart gone out of order, an unknown label at the first and at a
+later position, an empty marker line, a third block and a third
+block with a full tail (each ``invalid_sequence`` with the
+oracle-verified longest passing prefix, every entry an accepted
+fixed label that itself passes the strict validator); an oversized
+trace, a torn final line, and non-ASCII bytes (``oversized``,
+``truncated``, ``malformed``, no prefix); with the collapsed
+reader's list coherent with the status on every case (non-empty iff
+``valid``). A 2000-sequence adversarial battery against a linear
+scan oracle confirmed the binary-search prefix always equals the
+longest validator-passing run and never leaks a non-label or a
+non-passing sequence. The diagnostic validator was executed against
+the well-paired fields (rendered exactly as specified, prefix only
+under ``invalid_sequence``) and rejected each malformed shape — an
+unknown or non-string status, a prefix under any other status, a
+rejected sequence without its prefix, a prefix with an unknown or
+out-of-order label, a non-list prefix, an over-bound prefix, and an
+unknown extra field — back to the unchanged sanitized base status,
+while a diagnostic without the new fields still validates unchanged.
+The safe isolated replay still could not be run locally (the
+replay's Prefect dependencies are unavailable in this session and
+the local replay row segfaults before collection), so no marker
+sequence or replay pass/fail is claimed; no pytest test, focused
+replay row, or broad CI run was made, and no root cause, review
+PASS, or merge is claimed.
