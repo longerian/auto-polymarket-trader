@@ -1447,3 +1447,78 @@ ignoring later records, other loggers, and records without a valid
 ``exc_info`` tuple. ``git diff --check`` was clean. No pytest test,
 focused replay row, or broad CI run was made, and no root cause,
 review PASS, or merge is claimed.
+
+## Replay stage-boundary marker diagnostics (2026-11-17)
+
+The fixed evidence recorded above cannot localize the second replay
+engine's failure window: every prior sanitized stage-marker block ends
+at ``port_success_return``, which proves only that the typed
+application port method returned inside the task — not whether the
+engine failure arises before the typed application method returns
+(inside the one service call or the store close), while the Prefect
+task/flow function bodies finish after that return, or after both
+function bodies returned. The replay crash root cause and fix remain
+unresolved and unconfirmed, and no new CI evidence exists yet; the
+previous section's evidence (run ``43892682572``, head ``d4c9a29``)
+remains the latest.
+
+Exact fixed behavior (test-only, replay-only, diagnostics-only): four
+new fixed markers join the fixture stage trace, each written only
+after one preceding deterministic successful-boundary statement
+returned without raising. ``service_call_return`` is written
+immediately after the one application service call returns inside
+``_invoke_application_service_once``, still inside the ``try`` block
+before the ``finally`` cleanup runs; ``store_close_complete`` is
+written immediately after ``store.close()`` returns inside that
+``finally`` (never when the close raises);
+``task_function_return`` is written after the task's port invocation
+and its existing ``port_success_return`` success marker, immediately
+before the task function returns; ``flow_function_return`` is written
+after the sole task call returns in the flow, immediately before the
+flow function returns. The trace stays replay-only (gated on
+``V3_06A_REPLAY_STAGE_TRACE``) and best-effort (every writer failure
+swallowed, flow/task/port behavior identical with or without the
+trace), and the next replay cycle's block therefore discriminates the
+four windows: stopping at ``port_method_entry`` or between it and
+``port_success_return`` means before the typed application method
+returned; stopping between ``service_call_return`` and
+``store_close_complete`` means while the service/store closed;
+stopping between ``store_close_complete`` and
+``flow_function_return`` means while the task/flow function bodies
+finished; ending at ``flow_function_return`` means after both
+function bodies returned.
+
+Marker accounting: the fixture's closed marker allowlist grows from
+five to nine fixed names, the validator label tuple grows from five
+to nine in the written order above, the stage-marker list bound rises
+from ten to eighteen (two replay-cycle blocks of the nine fixed
+labels), and the derived stage-trace read limit rises from 201 to 379
+(the longest fixed label is now 20 characters). The
+process-bootstrap probe, the errno classifier, every closed
+exception-family label, every errno gate and table row, the
+process-marker bound (two child blocks of at most four markers), and
+the process-trace read limit are unchanged.
+
+Privacy boundary: the four new markers disclose only that one
+preceding fixed successful boundary was reached — the same
+disclosure class as the existing five stage markers, whose payload is
+the fixed marker name alone. No exception attribute is read anywhere
+in this change: no errno, no exception class name, message,
+arguments, traceback, filename/path, request/env value, and no raw
+child output ever reaches the trace or any diagnostic surface. No
+reader API, production code, or behavior outside the replay-only
+fixture stage trace changed.
+
+Validation evidence (run by the implementer; narrow and static only):
+both changed Python files compiled under ``py_compile`` (local
+Windows Python 3.14), and a standalone ``ast``-based static check —
+never importing the test module or the fixture — confirmed the
+nine-label written order in both the fixture allowlist and the
+validator tuple, the bound 18, the derived read limit 379, and the
+exact required placement of each new marker write after its
+preceding boundary statement. ``git diff --check`` was clean. The
+safe isolated replay could not be run locally (the replay's Prefect
+dependencies are unavailable in this session and the local replay row
+segfaults before collection), so no marker sequence or replay
+pass/fail is claimed; no pytest test, focused replay row, or broad CI
+run was made, and no root cause, review PASS, or merge is claimed.

@@ -11748,17 +11748,33 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
 #: The fixed replay stage-trace marker labels the 06A executor fixture
 #: writes beneath PREFECT_HOME (the scenario state root) when the child
 #: environment gates V3_06A_REPLAY_STAGE_TRACE on replay mode, in the
-#: order they are written.
+#: order they are written. The four fixed successful-boundary labels
+#: (``service_call_return``, ``store_close_complete``,
+#: ``task_function_return``, ``flow_function_return``) split the
+#: replay tail into deterministic success points: the marker sequence
+#: seen on the next replay run distinguishes an engine failure before
+#: the typed application method returns (sequence stops at
+#: ``port_method_entry`` or between it and ``port_success_return``),
+#: while the store closes (between ``service_call_return`` and
+#: ``store_close_complete``), while the task/flow function bodies
+#: finish (between ``port_success_return`` and
+#: ``flow_function_return``), or after both function bodies returned
+#: (the block still ends at ``flow_function_return``).
 _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "module_import",
     "flow_entry",
     "task_entry",
     "port_method_entry",
+    "service_call_return",
+    "store_close_complete",
     "port_success_return",
+    "task_function_return",
+    "flow_function_return",
 )
 
-#: The replay stage-marker list bound: ten entries maximum.
-_V3_06A_REPLAY_STAGE_MARKER_BOUND = 10
+#: The replay stage-marker list bound: eighteen entries maximum (the
+#: two replay-cycle blocks of the nine fixed labels above).
+_V3_06A_REPLAY_STAGE_MARKER_BOUND = 18
 
 #: The replay stage-marker trace read limit: the list bound over
 #: newline-terminated ASCII lines of at most the longest fixed label,

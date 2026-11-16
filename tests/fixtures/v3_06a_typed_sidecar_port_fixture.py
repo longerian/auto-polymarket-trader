@@ -116,18 +116,31 @@ _REPLAY_STAGE_MARKER_MODULE_IMPORT = "module_import"
 _REPLAY_STAGE_MARKER_FLOW_ENTRY = "flow_entry"
 _REPLAY_STAGE_MARKER_TASK_ENTRY = "task_entry"
 _REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY = "port_method_entry"
+_REPLAY_STAGE_MARKER_SERVICE_CALL_RETURN = "service_call_return"
+_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE = "store_close_complete"
 _REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN = "port_success_return"
+_REPLAY_STAGE_MARKER_TASK_FUNCTION_RETURN = "task_function_return"
+_REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN = "flow_function_return"
 
 #: The complete marker allowlist: the trace writer refuses every
-#: marker outside this frozen set, so only these five fixed names can
-#: ever reach the trace file.
+#: marker outside this frozen set, so only these nine fixed names can
+#: ever reach the trace file. The four fixed successful-boundary
+#: markers (``service_call_return``, ``store_close_complete``,
+#: ``task_function_return``, ``flow_function_return``) are written
+#: only after the preceding fixed boundary statement returned without
+#: raising, so each one pins exactly one deterministic success point
+#: of the replay-only stage trace.
 _REPLAY_STAGE_MARKER_ALLOWLIST = frozenset(
     {
         _REPLAY_STAGE_MARKER_MODULE_IMPORT,
         _REPLAY_STAGE_MARKER_FLOW_ENTRY,
         _REPLAY_STAGE_MARKER_TASK_ENTRY,
         _REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY,
+        _REPLAY_STAGE_MARKER_SERVICE_CALL_RETURN,
+        _REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE,
         _REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN,
+        _REPLAY_STAGE_MARKER_TASK_FUNCTION_RETURN,
+        _REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN,
     }
 )
 
@@ -468,8 +481,17 @@ def _invoke_application_service_once(request: dict) -> str:
                 ),
             )
         )
+        # Fixed successful boundary: the one application service call
+        # returned without raising, before the finally cleanup below
+        # runs (the marker is written only here, never on its raise
+        # paths).
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_SERVICE_CALL_RETURN)
     finally:
         store.close()
+        # Fixed successful boundary: the store close returned inside
+        # this finally cleanup; the marker is written only after that
+        # close returned, never when it raises.
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
     return result.disposition.value
 
 
@@ -529,6 +551,10 @@ def typed_sidecar_intent_task(
     disposition = port.issue_next_prepare_intent()
     # Fixed success event: the port method returned without raising.
     _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN)
+    # Fixed successful boundary: the task function body completed
+    # after its port invocation and success marker; the marker is
+    # written immediately before the task function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_FUNCTION_RETURN)
     return disposition
 
 
@@ -538,6 +564,10 @@ def v3_06a_typed_sidecar_flow() -> None:
     # injects the one typed test-owned port object into its sole task.
     _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_ENTRY)
     typed_sidecar_intent_task(V3_06ATypedSidecarIntentPort())
+    # Fixed successful boundary: the sole task call returned in the
+    # flow; the marker is written immediately before the flow
+    # function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN)
 
 
 # Replay-only stage trace, fixed event: the fixture module finished
