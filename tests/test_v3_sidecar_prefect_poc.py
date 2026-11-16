@@ -11750,9 +11750,11 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
 #: gates V3_06A_REPLAY_STAGE_TRACE on replay mode: the closed name
 #: set of the nine fixture labels written by the 06A executor fixture
 #: plus the engine import-boundary names appended by the replay
-#: process-bootstrap probe — ``engine_run_flow_return`` and the two
-#: fixed metrics-exit variants, of which exactly one closes each
-#: replay block (the per-block written order is the positions tuple
+#: process-bootstrap probe — ``engine_run_flow_return``, the two
+#: fixed metrics-exit variants, and the two fixed signals-exit
+#: variants — of which exactly one metrics variant followed by
+#: exactly one signals variant closes each replay block (the
+#: per-block written order is the positions tuple
 #: below). The four fixed successful-boundary fixture labels
 #: (``service_call_return``, ``store_close_complete``,
 #: ``task_function_return``, ``flow_function_return``) split the
@@ -11789,7 +11791,26 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
 #: variant (with the process sequence still ending in
 #: ``engine_main_exception``) localizes the failure after the metrics
 #: context exited without a body exception, into the context-exit
-#: aftermath and the outer engine handling.
+#: aftermath and the outer engine handling. The two fixed
+#: signals-exit variants then close the block after the metrics
+#: variant: the pinned 3.8.8 engine main wraps its whole body in
+#: ``with handle_engine_signals(flow_run_id):``, and the probe-side
+#: signals proxy records one of the two variants at that context
+#: boundary's input — before delegating to the original ``__exit__``
+#: — selected solely by whether the boundary's exception-type
+#: argument is None, so a pinned handler that catches the body
+#: exception and raises its own SystemExit still leaves the fixed
+#: input marker; ``engine_signals_exit_clean`` means the outer
+#: boundary received no body exception (localizing any later failure
+#: after that boundary, into the original exit's own no-exception
+#: path and the module/interpreter teardown), and
+#: ``engine_signals_exit_body_exception`` means it received one
+#: (disclosing only that fact, never its type or any other field)
+#: despite the metrics context having exited cleanly — localizing
+#: the exception into the exit machinery between the two context
+#: boundaries — while a block ending at the metrics variant with no
+#: signals marker at all localizes a hard process death before the
+#: outer boundary was ever reached.
 _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "module_import",
     "flow_entry",
@@ -11803,12 +11824,15 @@ _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "engine_run_flow_return",
     "engine_run_metrics_exit_clean",
     "engine_run_metrics_exit_body_exception",
+    "engine_signals_exit_clean",
+    "engine_signals_exit_body_exception",
 )
 
 #: The per-block stage-marker positions of the closed label set above:
 #: the nine fixture labels and ``engine_run_flow_return`` in their
 #: fixed singleton order, then exactly one of the two fixed
-#: metrics-exit variants closing the block.
+#: metrics-exit variants, closed by exactly one of the two fixed
+#: signals-exit variants.
 _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
     ("module_import",),
     ("flow_entry",),
@@ -11824,13 +11848,17 @@ _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
         "engine_run_metrics_exit_clean",
         "engine_run_metrics_exit_body_exception",
     ),
+    (
+        "engine_signals_exit_clean",
+        "engine_signals_exit_body_exception",
+    ),
 )
 
-#: The replay stage-marker list bound: twenty-two entries maximum (the
-#: two replay-cycle blocks of the eleven fixed stage positions above,
-#: each block closing with exactly one of the two metrics-exit
-#: variants).
-_V3_06A_REPLAY_STAGE_MARKER_BOUND = 22
+#: The replay stage-marker list bound: twenty-four entries maximum
+#: (the two replay-cycle blocks of the twelve fixed stage positions
+#: above, each block closing with exactly one metrics-exit variant
+#: followed by exactly one signals-exit variant).
+_V3_06A_REPLAY_STAGE_MARKER_BOUND = 24
 
 #: The replay stage-marker trace read limit: the list bound over
 #: newline-terminated ASCII lines of at most the longest fixed label,
@@ -11848,7 +11876,8 @@ def _v3_06a_validate_replay_stage_markers(markers):
     # the collapsed post-run diagnostic: the only accepted trace is up
     # to two process blocks, each block a prefix of the fixed stage
     # positions above — the block closes with exactly one of the two
-    # fixed metrics-exit variants after ``engine_run_flow_return`` —
+    # fixed metrics-exit variants after ``engine_run_flow_return``,
+    # then exactly one of the two fixed signals-exit variants —
     # a fresh ``module_import`` opens the next block even when the
     # previous block ended early, and two replay cycles are the
     # maximum. Returns the marker list unchanged, or ``None`` so each
@@ -11865,7 +11894,7 @@ def _v3_06a_validate_replay_stage_markers(markers):
         if type(marker) is not str:
             return None
         if order_pos >= len(positions):
-            # The previous block already closed at its metrics-exit
+            # The previous block already closed at its signals-exit
             # variant; only a fresh leading marker may follow.
             if marker != positions[0][0]:
                 return None
@@ -12068,7 +12097,8 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: stage-trace sibling writer gated on the dedicated replay stage-trace
 #: flag that appends only the fixed engine import-boundary marker
 #: lines — the fixed run_flow return name and, per engine main,
-#: exactly one of the two fixed metrics-exit variant names — to the
+#: exactly one of the two fixed metrics-exit variant names and one of
+#: the two fixed signals-exit variant names — to the
 #: same fixed stage-trace file beneath the state root that the 06A
 #: executor fixture writes, through the same closed
 #: best-effort writer discipline; and a narrowly gated
@@ -12077,23 +12107,52 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: True — set immediately around the wrapped engine entrypoint
 #: execution and cleared in a ``finally`` on every path without
 #: inspecting any exception — compares the requested module name
-#: against exactly the two fixed literals ``prefect.flow_engine`` and
-#: ``prefect._internal.metrics``, a match installing one transparent
-#: attribute wrap on that already-imported module:
-#: ``flow_engine.run_flow`` with a wrapper appending
+#: against exactly the three fixed literals ``prefect.flow_engine``,
+#: ``prefect._internal.metrics``, and ``contextlib``, a match
+#: installing one transparent attribute wrap on that already-imported
+#: module: ``flow_engine.run_flow`` with a wrapper appending
 #: ``engine_run_flow_return`` only after the original returned
-#: normally, and ``metrics.RunMetrics`` with a factory returning a
+#: normally, ``metrics.RunMetrics`` with a factory returning a
 #: context-manager proxy appending one of the two fixed metrics-exit
 #: variant markers after the wrapped ``__exit__`` returned normally,
 #: selected solely by whether the ``__exit__`` exception-type argument
 #: is None — ``engine_run_metrics_exit_clean`` when it is,
-#: ``engine_run_metrics_exit_body_exception`` when it is not; that
-#: single None-ness test is the only exception inspection anywhere in
-#: the wraps, every wrapped input and result
+#: ``engine_run_metrics_exit_body_exception`` when it is not — and
+#: ``contextlib.contextmanager`` with a decorator passthrough that
+#: always calls the saved original decorator unchanged first and
+#: returns its result unchanged for every decorated function except
+#: the one selected by exactly the two fixed function-metadata
+#: literals — the decorated function's ``__name__`` and ``__module__``
+#: read only through getattr and only ever compared against the
+#: fixed strings ``handle_engine_signals`` and ``__main__``, never
+#: emitted — a match returning a factory that wraps the created
+#: context manager in the signals proxy, and restoring the
+#: contextlib module attribute to the saved original immediately
+#: at that selected application, with a best-effort fallback
+#: restoration on the engine-main wrapper's exit path for the case
+#: the selection never ran, so the passthrough occupies the module
+#: attribute only from its installation until the selection or the
+#: window's exit and every later decorated function resolves the
+#: pristine stdlib decorator; the runpy-executed engine
+#: main is the only code executed under the window whose decorated
+#: functions carry ``__module__ == "__main__"``, so the canonical
+#: ``prefect.engine`` module's identically named decorator application
+#: (imported transitively during the window) passes through
+#: unwrapped. That proxy appends one of the two fixed signals-exit
+#: variant markers at the outer ``handle_engine_signals`` context
+#: boundary's input — before delegating to the wrapped ``__exit__``,
+#: so a pinned handler that catches the body exception and raises its
+#: own SystemExit still leaves the fixed input marker — selected
+#: solely by whether that boundary's exception-type argument is None
+#: (``engine_signals_exit_clean`` when it is,
+#: ``engine_signals_exit_body_exception`` when it is not); those
+#: single None-ness tests are the only exception inspection anywhere
+#: in the wraps, every wrapped input and result
 #: passes through unchanged, the exception arguments are forwarded
 #: without ever being read, and no exception is ever caught,
 #: suppressed, or rewritten by the wraps or the hook, wrap
-#: installation and marker writes are best-effort and swallowed, and
+#: installation, the decorator's fixed-literal selection compare, and
+#: marker writes are best-effort and swallowed, and
 #: the probe never imports Prefect itself; each marker one
 #: best-effort restrictive-mode O_APPEND write of one fixed line.
 #: Because a PYTHONPATH prefix shadows the guard directory's
@@ -12168,25 +12227,28 @@ _probe_append("python_start")
 
 # The stage-trace sibling of the process trace above: the fixed
 # engine import-boundary markers written by this probe — the fixed
-# run_flow return name and, per engine main, exactly one of the two
-# fixed metrics-exit variant names — join the fixture-written stage
-# trace beneath the same state root (the scenario PREFECT_HOME),
-# gated on the same replay-only stage-trace flag the harness sets
-# before Prefect is imported, with the identical best-effort one-line
-# O_APPEND write discipline — never a dynamic value.
+# run_flow return name, one of the two fixed metrics-exit variant
+# names, and one of the two fixed signals-exit variant names — join
+# the fixture-written stage trace beneath the same state root (the
+# scenario PREFECT_HOME), gated on the same replay-only stage-trace
+# flag the harness sets before Prefect is imported, with the
+# identical best-effort one-line O_APPEND write discipline — never a
+# dynamic value.
 _PROBE_STAGE_TRACE_PATH = os.path.join(
     _PROBE_STATE_ROOT, "v3_06a_replay_stage_trace.log"
 )
 
-# The closed three-label writer allowlist: this probe-side stage
+# The closed five-label writer allowlist: this probe-side stage
 # writer refuses every marker outside this frozen set, so the fixed
-# engine import-boundary name and the two fixed metrics-exit variants
-# below are the only markers this probe can ever add to the stage
-# trace file.
+# engine import-boundary name, the two fixed metrics-exit variants,
+# and the two fixed signals-exit variants below are the only markers
+# this probe can ever add to the stage trace file.
 _PROBE_STAGE_MARKER_LABELS = (
     "engine_run_flow_return",
     "engine_run_metrics_exit_clean",
     "engine_run_metrics_exit_body_exception",
+    "engine_signals_exit_clean",
+    "engine_signals_exit_body_exception",
 )
 
 def _probe_stage_append(marker):
@@ -12458,19 +12520,37 @@ def _probe_run_module_as_main(mod_name, *args, **kwargs):
         # The window flag turns off on every path — normal return or
         # any BaseException — without inspecting the exception.
         _PROBE_ENGINE_MAIN_ACTIVE[0] = False
+        # Fallback restoration for the contextlib decorator
+        # passthrough below: when that wrap was installed inside this
+        # window but the engine-main selection never ran, this same
+        # exit path restores the module attribute — best-effort and
+        # swallowed, and a no-op once restoration already ran at the
+        # selected application or when no wrap was ever installed —
+        # so the passthrough cannot remain patched past the window.
+        try:
+            _probe_restore_contextlib()
+        except BaseException:
+            pass
 
 runpy._run_module_as_main = _probe_run_module_as_main
 
-# The two fixed engine import-boundary module-name literals: the
+# The three fixed engine import-boundary module-name literals: the
 # pinned 3.8.8 engine main (the ``prefect.engine`` module executed as
 # ``__main__``) imports RunMetrics from prefect._internal.metrics and
-# run_flow from prefect.flow_engine inside its entrypoint block, so
-# only these two requested names — compared only while the engine-main
-# window flag above is True — ever select a wrap.
+# run_flow from prefect.flow_engine inside its entrypoint block, and
+# binds its ``handle_engine_signals`` context manager through the
+# ``from contextlib import contextmanager`` line that precedes the
+# decorator inside that same executed module — the executed module's
+# own function object, never an attribute of the imported
+# ``prefect.engine`` module — so only these three requested names —
+# compared only while the engine-main window flag above is True —
+# ever select a wrap.
 _PROBE_FLOW_ENGINE_MODULE_NAME = "prefect.flow_engine"
 _PROBE_METRICS_MODULE_NAME = "prefect._internal.metrics"
+_PROBE_CONTEXTLIB_MODULE_NAME = "contextlib"
 _PROBE_WRAPPED_FLOW_ENGINE = [False]
 _PROBE_WRAPPED_METRICS = [False]
+_PROBE_WRAPPED_CONTEXTLIB = [False]
 
 def _probe_stage_wrap_flow_engine():
     # Transparent return-boundary wrap: replaces the flow_engine
@@ -12559,6 +12639,155 @@ def _probe_stage_wrap_metrics():
     except BaseException:
         return
 
+# The two fixed outer-boundary selection literals for the decorator
+# passthrough below: the pinned 3.8.8 ``prefect.engine`` module
+# defines exactly one context-manager function named
+# ``handle_engine_signals`` under the ``@contextmanager`` decorator,
+# and the engine main executes that module as ``__main__`` (runpy),
+# so the decorated function the passthrough must select carries
+# exactly this name and exactly the ``__main__`` module — while the
+# canonical ``prefect.engine`` module imported transitively during
+# the window defines the identically named function under its own
+# ``prefect.engine`` module and passes through unwrapped. Both
+# function-metadata reads happen only through getattr and only ever
+# feed these fixed-literal comparisons; neither value is ever
+# emitted.
+_PROBE_SIGNALS_FUNCTION_NAME = "handle_engine_signals"
+_PROBE_MAIN_MODULE_NAME = "__main__"
+
+class _ProbeSignalsProxy:
+    # Transparent context-manager proxy for the outer engine boundary:
+    # __enter__ and __exit__ pass every input and result through to
+    # the wrapped handle_engine_signals context manager unchanged,
+    # and one of the two fixed signals-exit stage markers is appended
+    # at the __exit__ boundary's input — BEFORE delegating to the
+    # wrapped __exit__, so a pinned handler that catches the body
+    # exception and raises its own SystemExit still leaves the fixed
+    # input marker — selected solely by whether the __exit__
+    # exception-type argument is None (engine_signals_exit_clean
+    # when it is, engine_signals_exit_body_exception when it is
+    # not). That single None-ness test is the only exception
+    # inspection: the exception arguments are never read, only
+    # forwarded, and the wrapped result — or the wrapped __exit__'s
+    # own raise — passes through exactly as the original produced it.
+    __slots__ = ("_probe_instance",)
+
+    def __init__(self, instance):
+        self._probe_instance = instance
+
+    def __enter__(self):
+        return self._probe_instance.__enter__()
+
+    def __exit__(self, exc_type, exc_value, exc_traceback):
+        if exc_type is None:
+            _probe_stage_append("engine_signals_exit_clean")
+        else:
+            _probe_stage_append("engine_signals_exit_body_exception")
+        return self._probe_instance.__exit__(
+            exc_type, exc_value, exc_traceback
+        )
+
+# The restoration gate for the decorator passthrough below: holds the
+# saved restoration callable from the moment the passthrough is
+# installed on the contextlib module attribute until restoration has
+# run, so the restore path is a no-op before installation and after
+# it has run — exactly once, either at the selected decorator
+# application itself or at the engine-main wrapper's exit fallback
+# above.
+_PROBE_CONTEXTLIB_RESTORE = [None]
+
+def _probe_restore_contextlib():
+    # Best-effort restoration dispatch: reads the gate once and clears
+    # it before calling, so a repeated or concurrent call can never
+    # run the restoration twice; never raises, and never touches
+    # anything but the gate and — inside the stored callable — the
+    # one wrapped module attribute.
+    restore = _PROBE_CONTEXTLIB_RESTORE[0]
+    if restore is None:
+        return
+    _PROBE_CONTEXTLIB_RESTORE[0] = None
+    restore()
+
+def _probe_stage_wrap_contextlib():
+    # Transparent decorator-boundary wrap: replaces the contextlib
+    # module's contextmanager attribute with a passthrough that
+    # always calls the saved original decorator unchanged first and
+    # returns its result unchanged for every decorated function
+    # except the single engine-main selection, for which it restores
+    # the module attribute to the saved original immediately — before
+    # returning a factory wrapping that one created context manager
+    # in the signals proxy above — so the passthrough occupies the
+    # module attribute only from its installation until the selected
+    # application (or, when the selection never runs, the engine-main
+    # wrapper's exit fallback above) removes it, and every later
+    # decorated function in the measured process resolves the
+    # pristine stdlib decorator rather than passing through this
+    # selection hook. The wrap is installed at most once and only
+    # while the engine-main window flag is True; the executed engine
+    # module binds this wrap through its own ``from contextlib import
+    # contextmanager`` line — which fires the import hook that
+    # installs the wrap before the from-import reads the attribute —
+    # so the executed module's decorator application cannot miss it;
+    # the selection compare itself is best-effort and swallowed so a
+    # decorated object whose metadata read raises still receives the
+    # original decorator's result unchanged; and every failure of the
+    # wrap installation itself is silently dropped so the probe can
+    # never fail the measured process.
+    if _PROBE_WRAPPED_CONTEXTLIB[0]:
+        return
+    _PROBE_WRAPPED_CONTEXTLIB[0] = True
+    module = sys.modules.get(_PROBE_CONTEXTLIB_MODULE_NAME)
+    if module is None:
+        return
+    original = getattr(module, "contextmanager", None)
+    if original is None:
+        return
+
+    def _probe_restore():
+        # Restore the saved original decorator — at most once,
+        # because the dispatch gate above is cleared before this
+        # stored callable ever runs — and only while the module
+        # attribute still carries exactly this wrap's passthrough, so
+        # a contextmanager replacement installed by any other code is
+        # never clobbered; any failure is silently dropped so the
+        # restoration can never fail the measured process.
+        try:
+            if (
+                getattr(module, "contextmanager", None)
+                is _probe_contextmanager
+            ):
+                setattr(module, "contextmanager", original)
+        except BaseException:
+            pass
+
+    def _probe_contextmanager(func):
+        decorator = original(func)
+        try:
+            if (
+                getattr(func, "__name__", None)
+                == _PROBE_SIGNALS_FUNCTION_NAME
+                and getattr(func, "__module__", None)
+                == _PROBE_MAIN_MODULE_NAME
+            ):
+                # The selected application is the passthrough's last:
+                # restore the module attribute now, then hand back
+                # the proxy factory for this one function.
+                _probe_restore_contextlib()
+
+                def _probe_signals_helper(*args, **kwargs):
+                    return _ProbeSignalsProxy(decorator(*args, **kwargs))
+
+                return _probe_signals_helper
+        except BaseException:
+            pass
+        return decorator
+
+    try:
+        setattr(module, "contextmanager", _probe_contextmanager)
+    except BaseException:
+        return
+    _PROBE_CONTEXTLIB_RESTORE[0] = _probe_restore
+
 _PROBE_BUILTINS_IMPORT = builtins.__import__
 
 def _probe_import(*args, **kwargs):
@@ -12566,7 +12795,7 @@ def _probe_import(*args, **kwargs):
     # is always called first, unchanged, and its result — or its
     # exception — is exactly what the caller receives. Only while the
     # engine-main window flag is True is the requested module name
-    # compared against the two fixed literals above, and a match only
+    # compared against the three fixed literals above, and a match only
     # installs the matching transparent attribute wrap on the already
     # imported module; any failure of that gated step is silently
     # dropped so the hook can never change import semantics. This
@@ -12579,6 +12808,8 @@ def _probe_import(*args, **kwargs):
                 _probe_stage_wrap_flow_engine()
             elif name == _PROBE_METRICS_MODULE_NAME:
                 _probe_stage_wrap_metrics()
+            elif name == _PROBE_CONTEXTLIB_MODULE_NAME:
+                _probe_stage_wrap_contextlib()
     except BaseException:
         pass
     return module

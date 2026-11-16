@@ -1761,3 +1761,245 @@ in this session and the local replay row segfaults before
 collection), so no marker sequence or replay pass/fail is claimed; no
 pytest test, focused replay row, or broad CI run was made, and no
 root cause, review PASS, or merge is claimed.
+
+## Replay signals-exit variant marker diagnostics (2026-11-17)
+
+Motivation, from the safe CI evidence above and nothing else: the
+focused-tests job's allowlisted marker fields showed two complete
+stage blocks each ending in
+``engine_run_metrics_exit_clean`` while the second process block
+ended in ``engine_error_os_errno_unavailable`` then
+``engine_main_exception``. That proves the proxy
+``RunMetrics.__exit__`` received ``exc_type is None`` before
+returning normally, with a later Prefect-engine OSError classified
+into the fixed unavailable-errno category and the engine main
+raising — but it does not identify whether the outer
+``handle_engine_signals`` context boundary (the pinned 3.8.8 engine
+main wraps its whole body, including the ``RunMetrics`` context, in
+``with handle_engine_signals(flow_run_id):``) received a body
+exception. The user explicitly authorized this diagnostics-only
+refinement: one further narrow stage probe recording a fixed pair of
+labels selected only by ``exc_type is None`` versus ``exc_type is
+not None`` at that boundary's input, before delegating to the
+original ``__exit__``. No production change or behavior fix is part
+of this slice.
+
+Why the interception sits on ``contextlib.contextmanager`` (the
+narrowest safe seam, per the pinned 3.8.8 source): the engine main is
+the ``prefect.engine`` module executed as ``__main__`` through
+``runpy``, so the ``handle_engine_signals`` it calls is the function
+object created in that fresh execution namespace — never an
+attribute of the imported ``prefect.engine`` module, so the probe's
+established module-attribute wrap cannot reach it, and the canonical
+module (imported transitively inside the window, including by
+``prefect.flow_engine``) is a different function object. The pinned
+module's ``from contextlib import contextmanager`` line precedes its
+``@contextmanager``-decorated ``handle_engine_signals`` definition in
+that same executed module, and that from-import fires the probe's
+``builtins.__import__`` hook — which installs the wrap — before the
+from-import reads the module attribute, so the executed module's
+decorator application cannot miss the wrap. The wrap is a decorator
+passthrough: it always calls the saved original decorator unchanged
+first and returns that result unchanged for every decorated function
+except the single engine-main selection — the decorated function
+whose ``__name__`` and ``__module__``, read only through getattr and
+only ever compared against the two fixed literals
+``handle_engine_signals`` and ``__main__`` (never emitted), both
+match. The runpy-executed engine main is the only code executed
+under the engine-main window whose decorated functions carry
+``__module__ == "__main__"``, so the canonical module's identically
+named decorator application passes through unwrapped.
+
+Restoration is part of the seam contract, not an afterthought
+(added in review): the selected application itself restores the
+``contextlib.contextmanager`` module attribute to the saved
+original immediately — before the passthrough returns the proxy
+factory for that one function — and the engine-main wrapper's exit
+path (the same ``finally`` that clears the window flag, running on
+normal return and on any raise, without inspecting the exception)
+runs the restoration best-effort for the case the selection never
+ran, so the passthrough cannot remain installed on the module
+attribute past the window. The restoration is gated by a one-shot
+slot armed only after the installation succeeded and cleared before
+the stored restore callable runs, and the restore itself writes the
+saved original back only when the attribute still carries exactly
+this wrap's passthrough (one getattr identity compare), so a
+``contextmanager`` replacement installed by any other code is never
+clobbered. After restoration, every later ``@contextmanager``
+application in the measured process — including all decorated flow
+code executed after the engine main — resolves the pristine stdlib
+decorator and never passes through the probe selection hook or its
+metadata reads; the only residual path through the passthrough
+object is a module that executed ``from contextlib import
+contextmanager`` while the wrap was installed and still holds that
+bound name, whose default path returns the original decorator's
+result object unchanged.
+
+Exact fixed behavior (test-only, replay-only, diagnostics-only): the
+selected factory wraps the created context manager in a transparent
+proxy whose ``__enter__`` delegates unchanged; the proxy ``__exit__``
+appends exactly one fixed stage-marker line at the boundary's input
+— BEFORE delegating to the wrapped ``__exit__``, so a pinned handler
+that catches the body exception and raises its own SystemExit (the
+3.8.8 ``Abort``/``Pause``/``TerminationSignal``/``Exception``/
+``BaseException`` handler shapes calling ``exit(0)``/``exit(1)``)
+still leaves the fixed input marker — selected solely by whether the
+boundary's exception-type argument is None
+(``engine_signals_exit_clean`` when it is,
+``engine_signals_exit_body_exception`` when it is not), then forwards
+all three exception arguments unchanged to the wrapped ``__exit__``
+and returns its result unchanged; if the wrapped ``__exit__`` raises,
+the marker is already recorded and the exception propagates
+untouched. That single None-ness test is the only exception
+inspection: no exception class or name, exception object, arguments,
+traceback, path, raw child output, CI log, or raw errno is ever
+read, inspected, emitted, or logged — the exception-type argument is
+consulted only through ``is None`` and otherwise only forwarded. The
+selection compare, the wrap installation, and both restoration
+paths are best-effort and swallowed; the selected application
+restores the module attribute to the saved original before
+returning the proxy factory, and the engine-main wrapper's exit
+path restores it when the selection never ran, so the passthrough's
+tenure on the module attribute is bounded to the window, and its
+default path still returns the original decorator's result object
+itself, so any ``@contextmanager`` application that does pass
+through it — the canonical module's identically named application
+during the window, or a module still holding the name from-imported
+while the wrap was installed — is byte-identical in behavior.
+
+Validator and allowlist changes, consistently on both sides: the
+probe-side stage writer allowlist grows from three to five fixed
+names (the run_flow return name, the two metrics-exit variants, and
+the two signals-exit variants); the parent-side closed label set
+grows from twelve to fourteen names and the per-block positions
+tuple grows from eleven to twelve — the final new position is the
+alternative pair accepting exactly one of the two signals-exit
+variants after the metrics-exit variant. The stage-marker list bound
+rises from twenty-two to twenty-four (two replay-cycle blocks of
+twelve positions), and the derived stage-trace read limit rises from
+859 to 937 (the longest fixed label is unchanged at 38 characters,
+``engine_run_metrics_exit_body_exception``). The fixture's nine-name
+writer allowlist and its nine stage labels are unchanged. Every
+process-bootstrap marker structure — labels, block positions,
+bound, process-trace read limit — and the entire errno classifier
+(family table, isinstance allowlist, errno-constant table, all gates
+and fall-throughs) are byte-for-byte unchanged, and the metrics-exit
+proxy and both prefect module wraps are unchanged. The runpy
+engine-main wrapper is unchanged through its window-flag clear line
+and gains only the swallowed best-effort restoration fallback after
+it, and the decorator passthrough gains only the restoration at the
+selected application, its one-shot restore gate, and the
+arm-on-install slot.
+
+Interpretation of the next replay run's combined evidence, layered
+on the metrics-exit reading: a block ending at
+``engine_run_metrics_exit_clean`` with no signals marker localizes a
+hard process death before the outer boundary was ever reached (the
+exit machinery between the two context boundaries died without
+entering the outer ``__exit__``). A block closing in
+``engine_signals_exit_clean`` proves the outer boundary received no
+body exception — so any failure localizes after that boundary, into
+the original exit's own no-exception path (a raise while resuming
+the generator) or the module/interpreter teardown; combined with a
+process sequence ending in ``engine_main_return`` it would instead
+certify the whole engine main completed normally. A block closing in
+``engine_signals_exit_body_exception`` proves the outer boundary
+received a body exception (only that fact — never its type or any
+other field) despite the metrics context having exited cleanly,
+localizing the exception into the exit machinery between the two
+context boundaries; with the observed process sequence
+(``engine_error_os_errno_unavailable`` then
+``engine_main_exception``) that is exactly the shape the pinned
+3.8.8 ``except Exception:`` handler produces — its
+``engine_logger.error(..., exc_info=True)`` record supplies the
+classified OSError category and its ``exit(1)`` SystemExit surfaces
+as the terminal exception marker. The variant discloses nothing
+about which handler branch ran, and the clean variant cannot
+distinguish the no-exception path from a handler-suppressed exit by
+itself — the terminal process marker separates those.
+
+Privacy boundary: the refinement discloses only which of two fixed
+marker names closed the signals context — the same fixed-name-only
+disclosure class as every existing stage marker. The single new
+exception inspection is the boolean ``exc_type is None`` test inside
+the new proxy; the only other new reads are the decorated function's
+``__name__`` and ``__module__`` through getattr, compared against
+two fixed literals and never emitted — the same
+fixed-literal-compare discipline as the existing logger-name and
+imported-module-name gates. No dynamic value ever reaches the trace
+or any diagnostic surface. The restoration adds no disclosure of
+its own: its only new read is one getattr of the ``contextlib``
+module's own ``contextmanager`` attribute, compared by identity
+against the installed passthrough so a third-party replacement is
+never clobbered — the same fixed-module-attribute read class as the
+installation itself — and it emits nothing.
+
+Validation evidence (run by the implementer; narrow and static only,
+plus one stdlib-only mechanism check): the changed test module
+compiled under ``py_compile`` and ``ruff check`` was clean, and
+``git diff --check`` was clean (local Windows Python 3.14; the file
+is not ruff-format formatted by project rule, unchanged from HEAD).
+A standalone ``ast``-based static check — never importing the test
+module or the fixture — confirmed the fourteen-name closed label
+set, the twelve-position block tuple with the final two alternative
+pairs, the flattened positions matching the closed set, the bound
+24, the derived read limit 937 with the longest label still 38
+characters, the probe's five-name stage writer allowlist, the
+signals proxy ``__exit__`` structure (the single ``exc_type is
+None`` comparison as the only exception-argument use, the two fixed
+variant literals in the two branches placed BEFORE the delegated
+original ``__exit__`` call, the three exception arguments forwarded
+in order, the wrapped result returned, and no ``try``/``except``
+anywhere in the proxy), the decorator passthrough structure (the
+original decorator called first and returned unchanged on the
+default path, the two getattr compares against exactly the fixed
+literals as the only function-metadata reads, the gated factory
+returning the proxy), the restoration structure (the single-None
+one-shot gate cell, the dispatcher's read-gate, clear-gate,
+call-stored-restore shape, the restore closure's identity-guarded
+setattr back of the saved original as one of exactly two
+contextmanager setattrs probe-wide, the selection branch calling
+the restoration before returning the proxy factory, the gate armed
+only after the installation try, the engine-main ``finally``
+clearing the window flag and then calling the swallowed restore
+dispatch, and exactly two restore call sites — the selection and
+the exit fallback), and an AST walk proving no attribute or
+subscript access on any exception argument anywhere in the probe
+source. The real stage validator was executed in isolation against
+synthetic sequences covering all four two-block variant
+combinations, every early-window prefix ending at each new position
+(including at the metrics variant with no signals marker), and the
+rejections (both signals variants in one block, a signals variant
+before the metrics variant, a metrics variant repeated after
+itself, unknown labels, a third block, and oversize lists); the
+process validator was re-executed against its previously pinned
+exact and malformed sequences unchanged. The errno-classifier
+region, every process-marker structure, the metrics-exit proxy,
+both prefect module wraps, and the runpy engine-main wrapper through
+its window-flag clear line were byte-compared identical to HEAD,
+no probe diff line touches any protected name, and the fixture file
+is untouched in the diff. A separate stdlib-only scratch simulation
+(no Prefect, no test-module import, no pytest) verified the
+mechanism semantics end to end: a clean body records the clean
+marker and the runpy execution returns normally; a body exception
+caught by a 3.8.8-shaped handler that calls ``exit(1)`` still
+records the body-exception input marker with the SystemExit
+propagating; a canonical-module (non-``__main__``) identically
+named decoration passes through unwrapped with no marker; the proxy
+forwards construction arguments and context values through
+unchanged; a read placed immediately after the selected decoration
+but still inside the engine-main window already observes the
+pristine original on the module attribute, which stays pristine
+after the engine main; a fresh ``from contextlib import
+contextmanager`` after restoration binds the pristine original; and
+a window whose decorated function never matches the selection
+literals still binds the passthrough during the window yet is
+restored by the exit fallback both on normal return and on a
+propagating raise, with the raised exception reaching the caller
+unchanged. The
+safe isolated replay still could not be run locally (the replay's
+Prefect dependencies are unavailable in this session and the local
+replay row segfaults before collection), so no marker sequence or
+replay pass/fail is claimed; no pytest test, focused replay row, or
+broad CI run was made, and no root cause, review PASS, or merge is
+claimed.
