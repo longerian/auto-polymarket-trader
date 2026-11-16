@@ -1083,3 +1083,55 @@ second child will emit on the next exact-head CI run is not yet
 known; this entry records the authorization and the prior CI marker
 evidence only. No production or V3-05F behavior changed, and no
 review PASS or merge is claimed.
+
+## Replay generic-OS type-only subclass diagnostics (2026-11-16)
+
+The errno-class split recorded in the previous section is superseded
+at the same marker position by a narrower type-only classification.
+The replay crash root cause and fix remain unresolved and
+unconfirmed.
+
+Authorization and exact fixed classification behavior (test-only,
+replay-only, diagnostics-only): after the probe's fixed
+exception-family table matched the built-in OSError family for the
+first qualifying ``prefect.engine`` record — and therefore after the
+four dedicated subclass rows (``FileNotFoundError``,
+``PermissionError``, ``ConnectionError``, ``TimeoutError``) did not
+match the record's exception type — the classifier compares the
+exception value solely through ``isinstance`` against one closed
+allowlist of built-in OSError subclasses:
+``BlockingIOError`` selects the fixed ``engine_error_os_resource``
+label and ``NotADirectoryError`` selects the fixed
+``engine_error_os_missing_path`` label. Every unlisted subclass,
+every bare OSError value, and every value that is not an allowlisted
+instance maps to the existing fixed ``engine_error_os_other``
+label. All labels remain fixed literals — never constructed
+dynamically — and because no new label was added, the closed label
+set, both mirrored validator tuples, the marker-list bound, and the
+trace read limit are unchanged. The ``engine_error_os_permission``,
+``engine_error_os_network``, and ``engine_error_os_unavailable``
+labels are retained in the closed vocabulary but are no longer
+selected by the type-only classifier: the matching exception
+families are classified earlier under their own fixed labels — the
+dedicated ``PermissionError`` and ``ConnectionError`` rows that run
+before the generic ``OSError`` row emit ``engine_error_permission``
+and ``engine_error_connection``, not these generic-OS labels — and
+no allowlisted subclass selects the unavailable label, so the
+type-only read never selects any of the three here.
+
+Privacy boundary, narrowed: the probe no longer reads the exception
+value at any attribute — the ``OSError`` ``errno`` inspection
+authorized in the previous section is removed together with the
+probe's ``errno`` import, so that authorization is not exercised by
+the current probe — and never reads or emits exception text,
+arguments, traceback, filename/path, request/env values, class
+names, or raw child output. No reader API, production code, or
+behavior outside the replay-only process-bootstrap probe changed,
+and the replay-only scope, best-effort marker writes, guard-first
+chain-load, and raw-output privacy behavior are unchanged.
+
+Which closed label the second engine child will emit on the next
+exact-head CI run is not yet known; this entry records the
+authorization and the exact fixed behavior only. No implementer test
+or operational command was run, and no review PASS or merge is
+claimed.
