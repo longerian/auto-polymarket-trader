@@ -2361,3 +2361,160 @@ this session and the local replay row segfaults before
 collection), so no marker sequence or replay pass/fail is claimed;
 no pytest test, focused replay row, or broad CI run was made, and
 no root cause, review PASS, or merge is claimed.
+
+## Replay stage-trace closed stage-family reason refinement (2026-11-17)
+
+Motivation, from new safe CI evidence and nothing else: focused job
+``133585554930`` rendered the stage-trace status again as
+``invalid_sequence``, now with its first-rejected-line reason
+``known_out_of_order``, the sanitized valid prefix still exactly one
+complete twelve-label block ending in ``engine_signals_exit_clean``,
+the collapsed full marker list still empty, and the process-marker
+stream still the fixed sequence with
+``engine_error_os_errno_unavailable`` followed by
+``engine_main_exception`` (no raw CI log, rejected marker text, child
+output, exception content, path, or errno was inspected to learn
+that). The broad reason localizes the divergence class — a known
+closed-set label written after its block already closed — but not
+which family of stage label sat out of order: a fixture stage
+marker, the engine run-flow boundary, or a repeated metrics- or
+signals-exit variant each carry a different localization of the
+pause's aftermath. The user explicitly authorized this one further
+minimal diagnostics-only refinement: split ``known_out_of_order``
+into closed fixed stage-family reasons by membership in the existing
+fixed label groups, never outputting the rejected line itself. No
+production change or behavior fix is part of this slice.
+
+Exact fixed behavior (test-only, replay-only, diagnostics-only, and
+parent-side only — the strict full-sequence validator and its
+semantics, the bounded collapsed reader, the prefix helper, the
+status reader's read/decode/branch structure, every writer
+allowlist, the process-bootstrap markers and probe source with its
+errno classifier, the crash classifier, and the fixture are
+untouched): the classifier's former ``known_out_of_order`` arm is
+replaced by closed membership of the first rejected line in exactly
+one of four new fixed label-group tuples — the nine fixture labels
+(``module_import`` through ``flow_function_return``),
+``engine_run_flow_return`` alone, the two metrics-exit variants,
+and the two signals-exit variants — surfacing
+``fixture_stage_marker``, ``run_flow_boundary``,
+``metrics_exit_variant``, or ``signals_exit_variant``
+respectively, with ``unclassified`` as the fixed fallback when a
+closed-set label lies in none of the groups (unreachable while the
+groups partition the label set, kept so the reason stays closed
+under any future label-set drift). The broad reasons are unchanged
+and keep precedence: ``empty_label``, ``unknown_label``, and
+``third_block`` (the latter still ahead of the family mapping
+because ``module_import`` belongs to the fixture group and only the
+third-block comparison distinguishes its rejected case). The status
+reader, the attach step, and the status/prefix semantics are
+exactly what they were; only the reason literal set grows from five
+to eight closed literals. The group name is the only value the
+classification ever surfaces: the rejected line is compared for
+closed membership only — never stringified, interpolated, logged,
+or emitted.
+
+Diagnostic validation, unchanged in code and closed in effect: the
+strict post-run diagnostic validator gates the reason on the
+rewritten closed tuple, so its allowlist now admits exactly the
+eight fixed literals and no longer admits the retired
+``known_out_of_order``; the same-day-review fail-closed pairing
+(the prefix or the reason without the status key keeps the base
+status; the exact prefix-plus-reason pairing stays required of
+``invalid_sequence`` alone) and the renderer's literal placement
+after the valid-marker prefix are byte-identical to the reviewed
+slice — the sanitizer source itself is untouched, its allowlist
+moving only through the reason tuple it already gates on.
+
+Interpretation of the next replay run's evidence: with the prefix
+still one closed block, a ``module_import`` next line would again
+have been accepted, so the live reason cannot be ``third_block``;
+``fixture_stage_marker`` localizes a fixture stage marker (the
+block opener or one of the eight stage boundaries) written after
+its block closed, ``run_flow_boundary`` a second
+``engine_run_flow_return`` without its metrics-exit close,
+``metrics_exit_variant`` a repeated or misplaced metrics-exit
+label, and ``signals_exit_variant`` a signals-exit label out of
+place — each a distinct aftermath shape of the pinned Runner
+shutdown pause. The replay crash root cause remains unresolved and
+unconfirmed; this slice only removes the family ambiguity inside
+the former broad reason.
+
+Privacy boundary: the refinement discloses one of four further
+fixed literals selected by closed membership over one
+already-bounded, already-closed-set line — no new disclosure class.
+No rejected-line text or length, no other trace text, no read
+error detail, no raw or numeric errno, no exception data, no raw
+child output, and no CI log content is ever read past the existing
+classification branches or emitted.
+
+Validation evidence (run by the implementer; narrow and static only):
+the changed test module compiled under ``py_compile`` and ``ruff
+check`` was clean (local Windows Python 3.14; the file is not
+ruff-format formatted by project rule, unchanged from HEAD), and
+``git diff --check`` was clean with the diff confined to the test
+module and this ADR (the fixture file is untouched). A standalone
+14,649-check harness — parsing the module with ``ast`` and never
+importing the test module, the fixture, pytest, or Prefect — proved
+structurally that the only new top-level names are the four group
+tuples, no top-level name was removed, and every other top-level
+(the strict stage validator, the prefix helper, the collapsed
+bounded reader, the status reader, the attach step, the strict
+post-run diagnostic sanitizer, the process-marker validator, and
+every marker/process constant) is byte-for-byte identical to HEAD
+(``f270f4c``; AST dump plus exact source-segment comparison); that
+the four groups carry exactly the nine fixture labels,
+``engine_run_flow_return``, the two metrics-exit variants, and the
+two signals-exit variants, their union equal to the unchanged
+closed fourteen-label set and pairwise disjoint; that the reason
+tuple is the eight fixed literals in order and differs from HEAD's
+by exactly the retired ``known_out_of_order``; and that the
+classifier's only operations on the rejected line are comparisons
+against the empty string, ``module_import``, the closed label set,
+and the four group tuples (no call, attribute, subscript,
+interpolation, or concatenation over it anywhere; call shapes
+identical to HEAD; the binding confined to the classifier; no
+module-wide interpolation referencing it), returning only the eight
+fixed literals, with ``third_block`` structurally ahead of the
+family mapping so a rejected third ``module_import`` can never
+surface the fixture family name. The real extracted validator,
+prefix helper, classifier, status reader, collapsed reader, attach
+step, and sanitizer were then executed in isolation against
+synthetic traces in a temporary state root: a direct battery over
+prefix-by-line pools (every closed label at rejected positions,
+CI-shape one-closed-block prefixes, empty, foreign, and
+200-character foreign lines) returned reasons equal to an
+independently hardcoded family oracle with prefixes equal to a
+linear-scan oracle and full HEAD agreement — each family literal
+exactly where HEAD returned ``known_out_of_order``, every other
+reason identical, and every rejected ``module_import``
+``third_block``; a reader battery through the real bounded file
+reads (all four families in the CI shape and mid-block, a repeated
+metrics variant after its close, three third-block shapes including
+past the 24-marker list bound, valid one-block/two-block/partial/
+early-reopened shapes, and the five non-sequence branches including
+``unavailable``) showed status and prefix byte-identical to HEAD,
+the reason present only beside ``invalid_sequence`` and oracle-equal
+there, the collapsed list empty on every rejection, and the attach
+step writing the status/prefix/reason triple exactly inside its
+``invalid_sequence`` branch; non-disclosure runs showed traces
+differing only in the rejected line's text or length within a class
+rendering byte-identical diagnostic triples; the sanitizer battery
+accepted and rendered all eight literals after the valid-marker
+prefix, rejected the retired ``known_out_of_order``, kept every
+pairing violation at the base status (prefix or reason alone or
+together without the status key, a missing prefix or reason under
+``invalid_sequence``, either field under ``valid``, a non-string or
+unknown reason), rendered a trace-field-free diagnostic
+byte-identically to HEAD, and showed the HEAD sanitizer accepting
+the retired literal while rejecting a family literal — the
+allowlist movement made evident; and a seeded 3,000-sequence
+adversarial battery over the closed alphabet confirmed HEAD/new
+status-and-prefix agreement, oracle-equal reasons inside the closed
+set, periodic file-level reader agreement, and family reasons
+occurring. The safe isolated replay still could not be run locally
+(the replay's Prefect dependencies are unavailable in this session
+and the local replay row segfaults before collection), so no marker
+sequence or replay pass/fail is claimed; no pytest test, focused
+replay row, or broad CI run was made, and no root cause, review
+PASS, or merge is claimed.
