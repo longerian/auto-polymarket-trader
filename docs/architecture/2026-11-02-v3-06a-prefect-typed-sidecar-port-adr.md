@@ -1135,3 +1135,51 @@ exact-head CI run is not yet known; this entry records the
 authorization and the exact fixed behavior only. No implementer test
 or operational command was run, and no review PASS or merge is
 claimed.
+
+## Replay generic-OS subclass diagnostics widening (2026-11-16)
+
+The type-only allowlist recorded in the previous section is widened
+by three built-in OSError subclasses at the same marker position.
+The replay crash root cause and fix remain unresolved and
+unconfirmed.
+
+Latest safe CI markers: on head ``7f9f99a``, newer than the
+``322ef8f`` evidence recorded above, CI run ``43826140433`` had the
+full-suite and v3-characterization selections succeed while the
+focused-tests selection failed, and the focused-only rerun also
+failed. Both failed focused attempts showed the stage markers
+``[module_import, flow_entry, task_entry, port_method_entry,
+port_success_return]`` twice and the validated replay process marker
+list ``[python_start, engine_main_enter, engine_error_none,
+engine_main_return, python_start, engine_main_enter,
+engine_error_os_other, engine_main_exception]`` — the first child
+block ends at ``engine_error_none``/``engine_main_return`` and the
+second at ``engine_error_os_other``/``engine_main_exception``. This
+shows the new classifier still falls through to the fixed
+``engine_error_os_other`` label, but the precise exception type and
+root cause are not known, and the current widening has not yet been
+run in CI.
+
+Exact fixed mappings (test-only, replay-only, diagnostics-only):
+the closed isinstance allowlist now maps ``BlockingIOError`` and
+``InterruptedError`` to the fixed ``engine_error_os_resource``
+label, ``NotADirectoryError`` to the fixed
+``engine_error_os_missing_path`` label, and ``ChildProcessError``
+and ``ProcessLookupError`` to the new fixed
+``engine_error_os_process`` label; every unlisted subclass, every
+bare OSError value, and every value that is not an allowlisted
+instance still maps to the fixed ``engine_error_os_other`` label.
+The new ``engine_error_os_process`` literal joins both mirrored
+validator tuples, raising the closed exception-family category
+count from fourteen to fifteen. The marker-list bound is unchanged
+(two child blocks of at most four markers), and the trace read
+limit remains derived from the longest fixed label, which is
+unchanged.
+
+The privacy boundary is unchanged: the probe reads no exception
+attribute at all — errno included — and never reads or emits
+exception text, arguments, traceback, filename/path, request/env
+values, class names, or raw child output. No reader API,
+production code, or behavior outside the replay-only
+process-bootstrap probe changed, and no implementer test or
+operational command was run; no review PASS or merge is claimed.

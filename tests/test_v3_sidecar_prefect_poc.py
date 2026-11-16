@@ -11855,7 +11855,7 @@ def _v3_06a_attach_replay_stage_markers(payload, state_root):
 #: test-owned sitecustomize probe writes beneath PREFECT_HOME (the
 #: scenario state root): one ``python_start`` per probe-loading child
 #: interpreter, then the wrapped engine-main entry, exactly one
-#: engine-error category marker (one of the fourteen closed
+#: engine-error category marker (one of the fifteen closed
 #: exception-family categories or the fixed none category), and
 #: exactly one terminal outcome marker.
 _V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
@@ -11873,6 +11873,7 @@ _V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
     "engine_error_os_resource",
     "engine_error_os_other",
     "engine_error_os_unavailable",
+    "engine_error_os_process",
     "engine_error_runtime",
     "engine_error_other",
     "engine_error_none",
@@ -11882,7 +11883,7 @@ _V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
 
 #: The per-process block positions of the bootstrap marker list: each
 #: block is the interpreter-start marker, then the engine-entry marker,
-#: then exactly one engine-error category marker (one of the fourteen
+#: then exactly one engine-error category marker (one of the fifteen
 #: closed exception-family categories, or the fixed none category when
 #: the engine main ends without a classified exception record), then
 #: at most one of the two fixed terminal outcome markers.
@@ -11902,6 +11903,7 @@ _V3_06A_REPLAY_PROCESS_BLOCK_POSITIONS = (
         "engine_error_os_resource",
         "engine_error_os_other",
         "engine_error_os_unavailable",
+        "engine_error_os_process",
         "engine_error_runtime",
         "engine_error_other",
         "engine_error_none",
@@ -11947,7 +11949,8 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: OSError family matches, comparing the exception value itself
 #: solely through ``isinstance`` against the closed allowlist of
 #: built-in OSError subclasses (BlockingIOError,
-#: NotADirectoryError), each selecting its fixed generic-OS label,
+#: InterruptedError, NotADirectoryError, ChildProcessError,
+#: ProcessLookupError), each selecting its fixed generic-OS label,
 #: with every unlisted subclass and every bare OSError mapping to
 #: the fixed other label — never reading
 #: ``record.msg``, ``record.args``, a traceback frame, or any
@@ -12045,23 +12048,27 @@ _PROBE_ENGINE_ERROR_CATEGORY = [None]
 # — did not match the record's exception type), the exception value
 # alone is compared through isinstance against exactly these
 # built-in OSError subclasses, each selecting one fixed generic-OS
-# label: BlockingIOError selects the resource label and
-# NotADirectoryError selects the missing-path label. Every unlisted
-# subclass, every bare OSError value, and every value that is not
-# an allowlisted instance maps to the fixed other label in the
-# classifier below. The permission, network, and unavailable
-# generic-OS labels stay in the closed label set but are no longer
-# selected by the type-only classifier: the matching PermissionError
-# and ConnectionError families are classified earlier under their
-# own fixed labels — engine_error_permission and
-# engine_error_connection — by the dedicated exception-family rows
-# that run before the generic OSError row, and no allowlisted
-# subclass selects the unavailable label. No exception attribute —
-# errno included — is ever read, and no label is ever constructed
-# dynamically.
+# label: BlockingIOError and InterruptedError select the
+# resource label, NotADirectoryError selects the missing-path
+# label, and ChildProcessError and ProcessLookupError select the
+# process label. Every unlisted subclass, every bare OSError
+# value, and every value that is not an allowlisted instance maps
+# to the fixed other label in the classifier below. The
+# permission, network, and unavailable generic-OS labels stay in
+# the closed label set but are no longer selected by the type-only
+# classifier: the matching PermissionError and ConnectionError
+# families are classified earlier under their own fixed labels —
+# engine_error_permission and engine_error_connection — by the
+# dedicated exception-family rows that run before the generic
+# OSError row, and no allowlisted subclass selects the
+# unavailable label. No exception attribute — errno included — is
+# ever read, and no label is ever constructed dynamically.
 _PROBE_ENGINE_ERROR_OS_TYPE_CLASSES = (
     (BlockingIOError, "engine_error_os_resource"),
+    (InterruptedError, "engine_error_os_resource"),
     (NotADirectoryError, "engine_error_os_missing_path"),
+    (ChildProcessError, "engine_error_os_process"),
+    (ProcessLookupError, "engine_error_os_process"),
 )
 
 def _probe_classify_os_error(exc_info):
@@ -12167,7 +12174,7 @@ def _v3_06a_validate_replay_process_markers(markers):
     # the diagnostic field: the only accepted trace is up to two
     # child-process blocks, each block the fixed interpreter-start and
     # engine-entry prefix, exactly one engine-error category marker
-    # (one of the fourteen closed exception-family categories or the
+    # (one of the fifteen closed exception-family categories or the
     # fixed none category), and at most one fixed terminal outcome
     # marker — a
     # fresh ``python_start`` opens the next block even when
