@@ -11901,7 +11901,9 @@ _V3_06A_REPLAY_STAGE_TRACE_STATUSES = (
 #: eight stage boundaries through ``flow_function_return``), the one
 #: engine run-flow boundary, the
 #: two fixed metrics-exit variants, and the two fixed signals-exit
-#: variants. Closed membership in these groups — and nothing else —
+#: labels, each of those two alone in its own group so the surfaced
+#: reason names the exact out-of-order signals-exit variant. Closed
+#: membership in these groups — and nothing else —
 #: refines a known out-of-order first rejected line into its family;
 #: the group name is the only value that ever surfaces, never the
 #: line itself.
@@ -11923,8 +11925,10 @@ _V3_06A_REPLAY_STAGE_TRACE_METRICS_EXIT_LABELS = (
     "engine_run_metrics_exit_clean",
     "engine_run_metrics_exit_body_exception",
 )
-_V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_LABELS = (
+_V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_CLEAN_LABELS = (
     "engine_signals_exit_clean",
+)
+_V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_BODY_EXCEPTION_LABELS = (
     "engine_signals_exit_body_exception",
 )
 
@@ -11939,9 +11943,13 @@ _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_LABELS = (
 #: ``module_import`` block openers the replay bound allows, so this
 #: line would open a third block), ``fixture_stage_marker`` /
 #: ``run_flow_boundary`` / ``metrics_exit_variant`` /
-#: ``signals_exit_variant`` (any other closed-set label at that
-#: rejected position, named by its closed membership in exactly one
-#: of the four fixed stage-family label groups above), and
+#: ``signals_exit_clean_marker`` /
+#: ``signals_exit_body_exception_marker`` (any other closed-set
+#: label at that rejected position, named by its closed membership
+#: in exactly one of the five fixed stage-family label groups
+#: above, the two signals-exit labels each alone in its own group
+#: so the reason names the exact out-of-order signals-exit
+#: variant), and
 #: ``unclassified`` (the fixed fallback for a first rejected line
 #: that cannot be classified under those closed comparisons — a
 #: closed-set label in none of the groups). The reason is one fixed
@@ -11955,7 +11963,8 @@ _V3_06A_REPLAY_STAGE_TRACE_INVALID_REASONS = (
     "fixture_stage_marker",
     "run_flow_boundary",
     "metrics_exit_variant",
-    "signals_exit_variant",
+    "signals_exit_clean_marker",
+    "signals_exit_body_exception_marker",
     "unclassified",
 )
 
@@ -12071,8 +12080,9 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
     # set, and, for ``module_import``, whether the validated prefix
     # already carries the two ``module_import`` block openers the
     # replay bound allows, so this line would open a third block),
-    # then closed membership in exactly one of the four fixed
-    # stage-family label groups above. The surfaced group name — a
+    # then closed membership in exactly one of the five fixed
+    # stage-family label groups above (the two signals-exit labels
+    # each alone in its own group). The surfaced group name — a
     # fixed reason literal — is the only value the classification
     # ever discloses about the rejected line: the line itself is
     # never stringified, interpolated, logged, or emitted, and never
@@ -12103,8 +12113,12 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
         return "run_flow_boundary"
     if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_EXIT_LABELS:
         return "metrics_exit_variant"
-    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_LABELS:
-        return "signals_exit_variant"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_CLEAN_LABELS:
+        return "signals_exit_clean_marker"
+    if rejected_line in (
+        _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_BODY_EXCEPTION_LABELS
+    ):
+        return "signals_exit_body_exception_marker"
     return "unclassified"
 
 
