@@ -11855,7 +11855,7 @@ def _v3_06a_attach_replay_stage_markers(payload, state_root):
 #: test-owned sitecustomize probe writes beneath PREFECT_HOME (the
 #: scenario state root): one ``python_start`` per probe-loading child
 #: interpreter, then the wrapped engine-main entry, exactly one
-#: engine-error category marker (one of the fifteen closed
+#: engine-error category marker (one of the sixteen closed
 #: exception-family categories or the fixed none category), and
 #: exactly one terminal outcome marker.
 _V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
@@ -11874,6 +11874,7 @@ _V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
     "engine_error_os_other",
     "engine_error_os_unavailable",
     "engine_error_os_process",
+    "engine_error_os_errno_unmapped",
     "engine_error_runtime",
     "engine_error_other",
     "engine_error_none",
@@ -11883,7 +11884,7 @@ _V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
 
 #: The per-process block positions of the bootstrap marker list: each
 #: block is the interpreter-start marker, then the engine-entry marker,
-#: then exactly one engine-error category marker (one of the fifteen
+#: then exactly one engine-error category marker (one of the sixteen
 #: closed exception-family categories, or the fixed none category when
 #: the engine main ends without a classified exception record), then
 #: at most one of the two fixed terminal outcome markers.
@@ -11904,6 +11905,7 @@ _V3_06A_REPLAY_PROCESS_BLOCK_POSITIONS = (
         "engine_error_os_other",
         "engine_error_os_unavailable",
         "engine_error_os_process",
+        "engine_error_os_errno_unmapped",
         "engine_error_runtime",
         "engine_error_other",
         "engine_error_none",
@@ -11960,9 +11962,11 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: maps straight to the fixed other label with no attribute read),
 #: accepted only when that value's type is exactly the built-in
 #: int — compared solely against the closed errno-constant table,
-#: each mapped errno selecting its fixed generic-OS label, and a
-#: non-OSError value, a missing, boolean, custom non-int,
-#: unreadable, or unmapped errno mapping to the fixed other label —
+#: each mapped errno selecting its fixed generic-OS label, an
+#: unmapped errno (an exact int present in no table row) selecting
+#: the fixed unmapped-errno label, and a non-OSError value, a
+#: missing, boolean, custom non-int, or unreadable errno mapping to
+#: the fixed other label —
 #: never reading ``record.msg``, ``record.args``, a traceback frame,
 #: or any exception value attribute beyond that single ``errno``
 #: read, never emitting an exception name, message, arguments, or
@@ -12089,13 +12093,17 @@ _PROBE_ENGINE_ERROR_OS_TYPE_CLASSES = (
 # through exactly one attribute read — its errno attribute via
 # getattr — and only when that value's type is exactly the built-in
 # int is it compared against this closed table of errno constants,
-# each row a fixed literal label from the six closed generic-OS
-# labels (the fixed other label taken only by the unmapped
-# fall-through). Each optional platform constant is guarded through
-# getattr, so a constant missing on the running platform simply
-# stays unmapped and selects the fixed other label; a missing
-# errno, a boolean, any custom non-int, and an unreadable attribute
-# select it too, and no label is ever constructed dynamically.
+# each row a fixed literal label from the closed generic-OS labels
+# (an exact int keyed by no row selects the fixed unmapped-errno
+# label, never a mapped label and never the fixed other label, so
+# the table rows and the unmapped-integer fall-through together
+# disclose only closed label membership and never the integer).
+# Each optional platform constant is guarded through getattr, so a
+# constant missing on the running platform simply contributes no
+# row and its integer stays unmapped, selecting the fixed
+# unmapped-errno label; a missing errno, a boolean, any custom
+# non-int, and an unreadable attribute all still select the fixed
+# other label, and no label is ever constructed dynamically.
 _PROBE_ENGINE_ERROR_OS_ERRNO_NAMES = (
     ("EACCES", "engine_error_os_permission"),
     ("EPERM", "engine_error_os_permission"),
@@ -12149,8 +12157,11 @@ def _probe_classify_os_error(exc_info):
     # every other exception attribute are never read at all; and
     # no label is constructed dynamically. A value that is not an
     # OSError instance, a missing errno, a boolean, any custom
-    # non-int, an unreadable attribute, and every unmapped errno
-    # all map to the fixed other label.
+    # non-int, and an unreadable attribute all map to the fixed
+    # other label; an errno that is an exact built-in int but
+    # matches no closed table row maps to the fixed
+    # unmapped-errno label, so only closed label membership —
+    # never the integer itself — is ever recorded.
     for allowed_class, label in _PROBE_ENGINE_ERROR_OS_TYPE_CLASSES:
         if isinstance(exc_info[1], allowed_class):
             return label
@@ -12173,14 +12184,15 @@ def _probe_classify_os_error(exc_info):
     if type(errno_value) is not int:
         return "engine_error_os_other"
     return _PROBE_ENGINE_ERROR_OS_ERRNO_LABELS.get(
-        errno_value, "engine_error_os_other"
+        errno_value, "engine_error_os_errno_unmapped"
     )
 
 # The fixed exception-family table, consulted in order with
 # issubclass against a record's exception type alone; the generic
 # OSError row resolves its label through the closed type-only
 # allowlist above and, when no allowlisted subclass matches, the
-# closed errno-class table, and a type outside every family maps to
+# closed errno-class table or its fixed unmapped-errno
+# fall-through, and a type outside every family maps to
 # the closed catch-all category.
 _PROBE_ENGINE_ERROR_FAMILIES = (
     (ImportError, "engine_error_import"),
@@ -12273,7 +12285,7 @@ def _v3_06a_validate_replay_process_markers(markers):
     # the diagnostic field: the only accepted trace is up to two
     # child-process blocks, each block the fixed interpreter-start and
     # engine-entry prefix, exactly one engine-error category marker
-    # (one of the fifteen closed exception-family categories or the
+    # (one of the sixteen closed exception-family categories or the
     # fixed none category), and at most one fixed terminal outcome
     # marker — a
     # fresh ``python_start`` opens the next block even when

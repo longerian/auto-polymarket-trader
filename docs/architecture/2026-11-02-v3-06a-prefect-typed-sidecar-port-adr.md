@@ -1272,3 +1272,83 @@ No reader API, production
 code, or behavior outside the replay-only process-bootstrap probe
 changed, and no pytest test or operational command was run by the
 implementer; no review PASS or merge is claimed.
+
+## Replay generic-OS unmapped-errno marker diagnostics (2026-11-16)
+
+The unmapped-errno fall-through recorded in the previous section —
+every unmapped errno mapping to the fixed ``engine_error_os_other``
+label — is refined by exactly one new fixed label. The authorized
+errno-only read itself, every gate, and the closed errno table are
+preserved unchanged. The replay crash root cause and fix remain
+unresolved and unconfirmed.
+
+Latest safe CI evidence (head ``5ed267eefc7714a24b061bfa3e8aae7cbbdd8e2b``,
+the errno-table head): CI run ``43886482103`` failed with focused
+job ``133366658704``, and both of its sanitized replay
+process-marker lists showed the same two child blocks — the first
+child ending at ``engine_error_none``/``engine_main_return`` and the
+second child ending at ``engine_error_os_other``/
+``engine_main_exception``. Because that head already carried the
+closed errno table, the second child's ``engine_error_os_other``
+means the classifier selected no mapped errno label; that label
+alone cannot distinguish an errno integer outside the closed table
+from a missing, boolean, custom non-int, or unreadable errno, or a
+value that is not an OSError instance at all. Root cause remains
+unconfirmed and unclaimed.
+
+Exact fixed behavior (test-only, replay-only, diagnostics-only):
+every gate and mapping of the previous section is preserved — the
+classifier-side ``isinstance(exc_info[1], OSError)`` gate before
+any attribute read, the single ``getattr`` errno read, the exact
+built-in ``int`` acceptance, the unchanged 20-row closed
+errno-constant table, and each mapped integer's existing fixed
+generic-OS label. The sole change is the terminal fall-through of
+that table lookup: an errno that is an exact built-in int but keyed
+by no closed table row now selects the new fixed
+``engine_error_os_errno_unmapped`` label, while a value that is not
+an OSError instance (still no attribute read at all), a missing
+errno, a boolean, any custom non-int, and an unreadable attribute
+still map to the existing fixed ``engine_error_os_other`` label. No
+exception type name is inspected and no attribute other than
+``errno`` is read.
+
+Marker accounting: the new ``engine_error_os_errno_unmapped``
+literal joins both mirrored validator tuples, raising the closed
+exception-family category count from fifteen to sixteen (21 fixed
+labels with the none category and the four structural markers).
+The marker-list bound is unchanged (two child blocks of at most
+four markers), and the trace read limit keeps its derived formula —
+the new label is the longest at 30 characters, so the derived limit
+rises from 233 to 249.
+
+Privacy boundary: the new marker discloses only closed label
+membership — whether the already-authorized errno integer is keyed
+by the closed table — the same disclosure class as the existing
+mapped labels, each of which already narrows the integer to its row
+group. The raw errno integer is still never emitted, formatted,
+hashed, or logged, and no exception name, message, arguments,
+traceback, filename/path, request/env value, or raw child output
+reaches the trace. No reader API, production code, or behavior
+outside the replay-only process-bootstrap probe changed.
+
+Validation evidence (run by the implementer; narrow and isolated
+only): the whole test module compiled under ``py_compile``, and a
+standalone smoke executed the exact probe source text — extracted
+statically, never importing the module — in an isolated process
+with a stub descendant guard and the trace flag off. Static
+invariants passed (21 fixed labels, 17 category-position members,
+longest label 30, marker bound 8, derived read limit 249, 20 errno
+table rows); on the local platform all 20 errno names resolved as
+mapped and each selected its fixed label; an unmapped exact int —
+both a synthetic value and the real ``EPIPE`` — selected the new
+unmapped label; missing, boolean, custom non-int, and
+``BaseException``-raising errno values selected the fixed other
+label; a non-OSError value and an allowlisted ``ProcessLookupError``
+subclass both classified without reading ``errno`` (recorded access
+stayed empty); and the patched ``logging.Logger.handle`` recorded
+the unmapped label for a ``prefect.engine`` record carrying an
+unmapped-errno ``OSError`` while ignoring later records, other
+loggers, and records without a valid ``exc_info`` tuple.
+``git diff --check`` was clean. No pytest test, focused replay row,
+or broad CI run was made, and no root cause, review PASS, or merge
+is claimed.
