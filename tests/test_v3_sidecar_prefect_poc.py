@@ -11745,21 +11745,39 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
 )
 
 
-#: The fixed replay stage-trace marker labels the 06A executor fixture
-#: writes beneath PREFECT_HOME (the scenario state root) when the child
-#: environment gates V3_06A_REPLAY_STAGE_TRACE on replay mode, in the
-#: order they are written. The four fixed successful-boundary labels
-#: (``service_call_return``, ``store_close_complete``,
-#: ``task_function_return``, ``flow_function_return``) split the
-#: replay tail into deterministic success points: the marker sequence
-#: seen on the next replay run distinguishes an engine failure before
-#: the typed application method returns (sequence stops at
-#: ``port_method_entry`` or between it and ``port_success_return``),
-#: while the store closes (between ``service_call_return`` and
-#: ``store_close_complete``), while the task/flow function bodies
-#: finish (between ``port_success_return`` and
-#: ``flow_function_return``), or after both function bodies returned
-#: (the block still ends at ``flow_function_return``).
+#: The fixed replay stage-trace marker labels written beneath
+#: PREFECT_HOME (the scenario state root) when the child environment
+#: gates V3_06A_REPLAY_STAGE_TRACE on replay mode, in the order they
+#: are written: the nine fixture labels written by the 06A executor
+#: fixture, then the two engine import-boundary labels appended by the
+#: replay process-bootstrap probe. The four fixed successful-boundary
+#: fixture labels (``service_call_return``,
+#: ``store_close_complete``, ``task_function_return``,
+#: ``flow_function_return``) split the replay tail into deterministic
+#: success points: the marker sequence seen on the next replay run
+#: distinguishes an engine failure before the typed application method
+#: returns (sequence stops at ``port_method_entry`` or between it and
+#: ``port_success_return``), while the store closes (between
+#: ``service_call_return`` and ``store_close_complete``), while the
+#: task/flow function bodies finish (between ``port_success_return``
+#: and ``flow_function_return``), or after both function bodies
+#: returned (the block still ends at ``flow_function_return``). The
+#: two engine import-boundary labels then split the engine-main window
+#: after the fixture flow body returned: ``engine_run_flow_return`` is
+#: appended only after the pinned 3.8.8 engine main's
+#: ``flow_engine.run_flow`` call returned normally, and
+#: ``engine_run_metrics_exit_complete`` only after the engine main's
+#: ``RunMetrics`` context exited normally — so a block ending at
+#: ``flow_function_return`` localizes the failure inside
+#: ``flow_engine.run_flow`` after the fixture flow body returned, a
+#: block reaching ``engine_run_flow_return`` but ending before
+#: ``engine_run_metrics_exit_complete`` localizes it after
+#: ``run_flow`` returned but before or inside the result drive
+#: (``_drive_run_flow_result``) or the metrics context exit, and a
+#: block reaching ``engine_run_metrics_exit_complete`` (with the
+#: process sequence still ending in ``engine_main_exception``)
+#: localizes it after the metrics context exited and before the
+#: engine module returned.
 _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "module_import",
     "flow_entry",
@@ -11770,11 +11788,13 @@ _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "port_success_return",
     "task_function_return",
     "flow_function_return",
+    "engine_run_flow_return",
+    "engine_run_metrics_exit_complete",
 )
 
-#: The replay stage-marker list bound: eighteen entries maximum (the
-#: two replay-cycle blocks of the nine fixed labels above).
-_V3_06A_REPLAY_STAGE_MARKER_BOUND = 18
+#: The replay stage-marker list bound: twenty-two entries maximum (the
+#: two replay-cycle blocks of the eleven fixed labels above).
+_V3_06A_REPLAY_STAGE_MARKER_BOUND = 22
 
 #: The replay stage-marker trace read limit: the list bound over
 #: newline-terminated ASCII lines of at most the longest fixed label,
@@ -11999,9 +12019,32 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: name is exactly ``prefect.engine``; any other module name passes
 #: straight through with no marker (any BaseException is re-raised
 #: untouched — never stringified, inspected, hashed, or emitted, and no
-#: path, argument, or environment value ever reaches the trace), each
-#: marker one best-effort restrictive-mode O_APPEND write of one fixed
-#: line. Because a PYTHONPATH prefix shadows the guard directory's
+#: path, argument, or environment value ever reaches the trace); a
+#: stage-trace sibling writer gated on the dedicated replay stage-trace
+#: flag that appends only the two fixed engine import-boundary marker
+#: lines to the same fixed stage-trace file beneath the state root
+#: that the 06A executor fixture writes, through the same closed
+#: best-effort writer discipline; and a narrowly gated
+#: ``builtins.__import__`` wrap that always calls the saved original
+#: importer unchanged and, only while the engine-main window flag is
+#: True — set immediately around the wrapped engine entrypoint
+#: execution and cleared in a ``finally`` on every path without
+#: inspecting any exception — compares the requested module name
+#: against exactly the two fixed literals ``prefect.flow_engine`` and
+#: ``prefect._internal.metrics``, a match installing one transparent
+#: attribute wrap on that already-imported module:
+#: ``flow_engine.run_flow`` with a wrapper appending
+#: ``engine_run_flow_return`` only after the original returned
+#: normally, and ``metrics.RunMetrics`` with a factory returning a
+#: context-manager proxy appending
+#: ``engine_run_metrics_exit_complete`` only after the wrapped
+#: ``__exit__`` returned normally — every wrapped input and result
+#: passes through unchanged, no exception is ever caught, inspected,
+#: suppressed, or rewritten by the wraps or the hook, wrap
+#: installation and marker writes are best-effort and swallowed, and
+#: the probe never imports Prefect itself; each marker one
+#: best-effort restrictive-mode O_APPEND write of one fixed line.
+#: Because a PYTHONPATH prefix shadows the guard directory's
 #: ``sitecustomize`` import for exactly the processes that load this
 #: probe, its first fixed action after the minimal imports and the
 #: state-root calculation executes the inherited descendant guard's own
@@ -12010,10 +12053,12 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: (asserted parent-side) active in every probe-loading process.
 _V3_06A_REPLAY_PROCESS_PROBE_SOURCE = '''
 # V3-06A replay process-bootstrap probe (test-owned).
+import builtins
 import errno
 import logging
 import os
 import runpy
+import sys
 
 _PROBE_STATE_ROOT = os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))
@@ -12068,6 +12113,56 @@ def _probe_append(marker):
         pass
 
 _probe_append("python_start")
+
+# The stage-trace sibling of the process trace above: the two fixed
+# engine import-boundary markers written by this probe join the
+# fixture-written stage trace beneath the same state root (the
+# scenario PREFECT_HOME), gated on the same replay-only stage-trace
+# flag the harness sets before Prefect is imported, with the
+# identical best-effort one-line O_APPEND write discipline — never a
+# dynamic value.
+_PROBE_STAGE_TRACE_PATH = os.path.join(
+    _PROBE_STATE_ROOT, "v3_06a_replay_stage_trace.log"
+)
+
+# The closed two-label writer allowlist: this probe-side stage writer
+# refuses every marker outside this frozen pair, so the two fixed
+# engine import-boundary names below are the only markers this probe
+# can ever add to the stage trace file.
+_PROBE_STAGE_MARKER_LABELS = (
+    "engine_run_flow_return",
+    "engine_run_metrics_exit_complete",
+)
+
+def _probe_stage_append(marker):
+    # Fixed flag gate mirroring the fixture writer: this probe writes
+    # stage markers only while the dedicated replay stage-trace flag
+    # carries exactly "1", so a process that loads this module outside
+    # a flagged replay run records nothing; no other environment
+    # value is ever inspected or emitted.
+    if os.environ.get("V3_06A_REPLAY_STAGE_TRACE") != "1":
+        return
+    if marker not in _PROBE_STAGE_MARKER_LABELS:
+        return
+    # One best-effort O_APPEND write of one fixed marker line with a
+    # restrictive create mode; any failure is silently dropped so the
+    # probe can never fail the process it measures.
+    try:
+        descriptor = os.open(
+            _PROBE_STAGE_TRACE_PATH,
+            os.O_WRONLY | os.O_CREAT | os.O_APPEND,
+            0o600,
+        )
+    except OSError:
+        return
+    try:
+        os.write(descriptor, (marker + "\\n").encode("ascii"))
+    except OSError:
+        pass
+    try:
+        os.close(descriptor)
+    except OSError:
+        pass
 
 # The engine-error category state for this process: the single slot
 # holds the fixed category label already appended, or None until the
@@ -12281,6 +12376,11 @@ logging.Logger.handle = _probe_logger_handle
 
 _PROBE_RUN_MODULE_AS_MAIN = runpy._run_module_as_main
 
+# The engine-main window flag: True only while the wrapped engine
+# entrypoint module executes below, so the import-boundary wraps
+# installed after it arm for exactly that window and nothing else.
+_PROBE_ENGINE_MAIN_ACTIVE = [False]
+
 def _probe_run_module_as_main(mod_name, *args, **kwargs):
     # Fixed gate: only a request for exactly the engine entrypoint
     # module name is traced; any other module name passes straight
@@ -12288,17 +12388,139 @@ def _probe_run_module_as_main(mod_name, *args, **kwargs):
     if mod_name != "prefect.engine":
         return _PROBE_RUN_MODULE_AS_MAIN(mod_name, *args, **kwargs)
     _probe_append("engine_main_enter")
+    _PROBE_ENGINE_MAIN_ACTIVE[0] = True
     try:
-        result = _PROBE_RUN_MODULE_AS_MAIN(mod_name, *args, **kwargs)
-    except BaseException:
+        try:
+            result = _PROBE_RUN_MODULE_AS_MAIN(mod_name, *args, **kwargs)
+        except BaseException:
+            _probe_append_engine_error_none()
+            _probe_append("engine_main_exception")
+            raise
         _probe_append_engine_error_none()
-        _probe_append("engine_main_exception")
-        raise
-    _probe_append_engine_error_none()
-    _probe_append("engine_main_return")
-    return result
+        _probe_append("engine_main_return")
+        return result
+    finally:
+        # The window flag turns off on every path — normal return or
+        # any BaseException — without inspecting the exception.
+        _PROBE_ENGINE_MAIN_ACTIVE[0] = False
 
 runpy._run_module_as_main = _probe_run_module_as_main
+
+# The two fixed engine import-boundary module-name literals: the
+# pinned 3.8.8 engine main (the ``prefect.engine`` module executed as
+# ``__main__``) imports RunMetrics from prefect._internal.metrics and
+# run_flow from prefect.flow_engine inside its entrypoint block, so
+# only these two requested names — compared only while the engine-main
+# window flag above is True — ever select a wrap.
+_PROBE_FLOW_ENGINE_MODULE_NAME = "prefect.flow_engine"
+_PROBE_METRICS_MODULE_NAME = "prefect._internal.metrics"
+_PROBE_WRAPPED_FLOW_ENGINE = [False]
+_PROBE_WRAPPED_METRICS = [False]
+
+def _probe_stage_wrap_flow_engine():
+    # Transparent return-boundary wrap: replaces the flow_engine
+    # module's run_flow attribute with a wrapper that appends the
+    # fixed engine_run_flow_return stage marker only after the
+    # original run_flow returned normally. Every argument and the
+    # return value pass through unchanged and no exception is ever
+    # caught, inspected, suppressed, or rewritten; the wrap marker is
+    # set before any resolution so a second selection can never stack
+    # a second wrapper, and every failure of the wrap installation
+    # itself is silently dropped so the probe can never fail the
+    # measured process.
+    if _PROBE_WRAPPED_FLOW_ENGINE[0]:
+        return
+    _PROBE_WRAPPED_FLOW_ENGINE[0] = True
+    module = sys.modules.get(_PROBE_FLOW_ENGINE_MODULE_NAME)
+    if module is None:
+        return
+    original = getattr(module, "run_flow", None)
+    if original is None:
+        return
+
+    def _probe_run_flow(*args, **kwargs):
+        result = original(*args, **kwargs)
+        _probe_stage_append("engine_run_flow_return")
+        return result
+
+    try:
+        setattr(module, "run_flow", _probe_run_flow)
+    except BaseException:
+        return
+
+class _ProbeRunMetricsProxy:
+    # Transparent context-manager proxy: __enter__ and __exit__ pass
+    # every input and result through to the wrapped RunMetrics
+    # instance unchanged, the fixed engine_run_metrics_exit_complete
+    # stage marker is appended only after the wrapped __exit__
+    # returned normally, and the exception arguments are never read —
+    # only forwarded.
+    __slots__ = ("_probe_instance",)
+
+    def __init__(self, instance):
+        self._probe_instance = instance
+
+    def __enter__(self):
+        return self._probe_instance.__enter__()
+
+    def __exit__(self, exc_type, exc_value, exc_traceback):
+        result = self._probe_instance.__exit__(
+            exc_type, exc_value, exc_traceback
+        )
+        _probe_stage_append("engine_run_metrics_exit_complete")
+        return result
+
+def _probe_stage_wrap_metrics():
+    # Transparent context-boundary wrap: replaces the metrics module's
+    # RunMetrics attribute with a factory returning the proxy above
+    # around the original context manager, so every construction
+    # argument and context-manager input passes through unchanged;
+    # the wrap marker is set before any resolution so a second
+    # selection can never stack a second proxy, and every failure of
+    # the wrap installation itself is silently dropped.
+    if _PROBE_WRAPPED_METRICS[0]:
+        return
+    _PROBE_WRAPPED_METRICS[0] = True
+    module = sys.modules.get(_PROBE_METRICS_MODULE_NAME)
+    if module is None:
+        return
+    original = getattr(module, "RunMetrics", None)
+    if original is None:
+        return
+
+    def _probe_run_metrics(*args, **kwargs):
+        return _ProbeRunMetricsProxy(original(*args, **kwargs))
+
+    try:
+        setattr(module, "RunMetrics", _probe_run_metrics)
+    except BaseException:
+        return
+
+_PROBE_BUILTINS_IMPORT = builtins.__import__
+
+def _probe_import(*args, **kwargs):
+    # Narrowly gated import-boundary hook: the saved original importer
+    # is always called first, unchanged, and its result — or its
+    # exception — is exactly what the caller receives. Only while the
+    # engine-main window flag is True is the requested module name
+    # compared against the two fixed literals above, and a match only
+    # installs the matching transparent attribute wrap on the already
+    # imported module; any failure of that gated step is silently
+    # dropped so the hook can never change import semantics. This
+    # probe never imports Prefect itself.
+    module = _PROBE_BUILTINS_IMPORT(*args, **kwargs)
+    try:
+        if _PROBE_ENGINE_MAIN_ACTIVE[0] and args:
+            name = args[0]
+            if name == _PROBE_FLOW_ENGINE_MODULE_NAME:
+                _probe_stage_wrap_flow_engine()
+            elif name == _PROBE_METRICS_MODULE_NAME:
+                _probe_stage_wrap_metrics()
+    except BaseException:
+        pass
+    return module
+
+builtins.__import__ = _probe_import
 '''
 
 
@@ -12403,9 +12625,9 @@ def _v3_06a_write_replay_process_probe(state_root: Path) -> None:
         _V3_06A_REPLAY_PROCESS_PROBE_SOURCE,
         encoding="utf-8",
     )
-    # The chained guard location and the trace file name are inlined
-    # fixed literals inside the probe source; keep both honest against
-    # the frozen 05F guard names and the parent-side reader.
+    # The chained guard location and both trace file names are inlined
+    # fixed literals inside the probe source; keep them honest against
+    # the frozen 05F guard names and the parent-side readers.
     assert _V3_05F_GUARD_DIR_NAME in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
     assert (
         _V3_05F_GUARD_MODULE_FILE_NAME
@@ -12413,6 +12635,10 @@ def _v3_06a_write_replay_process_probe(state_root: Path) -> None:
     )
     assert (
         _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME
+        in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
+    )
+    assert (
+        "v3_06a_replay_stage_trace.log"
         in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
     )
 

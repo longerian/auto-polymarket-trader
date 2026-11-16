@@ -1522,3 +1522,130 @@ dependencies are unavailable in this session and the local replay row
 segfaults before collection), so no marker sequence or replay
 pass/fail is claimed; no pytest test, focused replay row, or broad CI
 run was made, and no root cause, review PASS, or merge is claimed.
+
+## Replay engine import-boundary marker diagnostics (2026-11-17)
+
+New safe evidence from focused CI, and nothing else: the two validated
+fixed sequences — each replay child's stage sequence reaches all nine
+fixed labels ending in ``flow_function_return``, and the process
+sequence then shows the first child ending
+``engine_error_none``/``engine_main_return`` and the second ending
+``engine_error_os_errno_unavailable``/``engine_main_exception``. This
+establishes that the OSError occurs after both fixture flow bodies
+reached their final successful boundary; the window between that
+boundary and the process outcome (inside the engine main after the
+fixture flow function returned) remains unsplit. No raw log, raw
+child output, exception text, argument, traceback, dynamic path, or
+any dynamic value was read or recorded to obtain this.
+
+Pinned Prefect 3.8.8 static source facts the new labels are bound to
+(``prefect.engine`` is a single module, not a package, so the engine
+entrypoint is ``src/prefect/engine.py`` executed as ``__main__`` by
+the runpy path the process probe already wraps): its entrypoint block,
+inside ``with handle_engine_signals(flow_run_id):``, executes
+``from prefect._internal.metrics import RunMetrics`` and
+``from prefect.flow_engine import (flow_run_logger, load_flow,
+load_flow_run, run_flow)``, then
+``with RunMetrics(flow_run, flow): _run_result = run_flow(flow,
+flow_run=flow_run, error_logger=run_logger);
+_drive_run_flow_result(flow, _run_result)`` — and ``RunMetrics`` is a
+``@contextmanager`` function in ``prefect._internal.metrics``. The
+whole entrypoint block, including both import statements, executes
+inside the ``runpy._run_module_as_main("prefect.engine")`` window the
+replay process-bootstrap probe already wraps.
+
+Exact fixed behavior (test-only, replay-only, diagnostics-only; the
+user explicitly authorized a small number of fixed event markers at
+deterministic Prefect cleanup/exit boundaries): two new fixed labels
+join the existing replay stage trace and its fixed label validator —
+``engine_run_flow_return`` and
+``engine_run_metrics_exit_complete``. Both are written by the
+process-bootstrap probe (never the fixture; the fixture's nine-name
+writer allowlist is unchanged) into the same fixed stage-trace file
+beneath the scenario state root, gated on the same
+``V3_06A_REPLAY_STAGE_TRACE`` replay flag through the same closed
+best-effort one-line ``O_APPEND`` writer discipline. The wraps are
+installed by a narrowly gated ``builtins.__import__`` wrapper in the
+probe: the saved original importer is always called first, unchanged,
+and its result — or its exception — is exactly what the caller
+receives; only while an engine-main window flag is True (set
+immediately around the wrapped engine entrypoint execution and turned
+off in a ``finally`` on every path, including every BaseException,
+without inspecting the exception) is the requested module name
+compared against exactly the two fixed literals
+``prefect.flow_engine`` and ``prefect._internal.metrics``. A match
+installs one transparent attribute wrap on that already-imported
+module: ``flow_engine.run_flow`` is replaced by a wrapper that appends
+``engine_run_flow_return`` only after the original ``run_flow``
+returned normally, and ``metrics.RunMetrics`` is replaced by a
+factory returning a context-manager proxy that appends
+``engine_run_metrics_exit_complete`` only after the wrapped
+``__exit__`` returned normally. Every wrapped input and result passes
+through unchanged, no exception is ever caught, inspected,
+suppressed, or rewritten by the wraps or the hook (the proxy forwards
+the ``__exit__`` exception arguments without reading them), the
+wrap-installation marker slots are set before resolution so a second
+selection can never stack a second wrapper, wrap installation and
+marker writes are best-effort and swallowed, the probe never imports
+Prefect itself (no Prefect import in sitecustomize), and only the two
+exact module boundaries above are instrumented while the runpy
+wrapper is executing exactly module ``prefect.engine``.
+
+Interpretation of the next replay run's combined evidence: a stage
+block ending at ``flow_function_return`` (missing
+``engine_run_flow_return``) localizes the failure inside
+``flow_engine.run_flow`` after the fixture user code returned;
+``engine_run_flow_return`` present with
+``engine_run_metrics_exit_complete`` missing localizes the failure
+after ``run_flow`` returned normally but before or inside the result
+drive and the metrics exit — that window contains exactly
+``_drive_run_flow_result(flow, _run_result)`` and the
+``RunMetrics.__exit__`` call; both present with the process sequence
+still ending in ``engine_main_exception`` localizes the failure after
+the metrics context exited and before the engine module returned
+(outer engine handling — the ``handle_engine_signals`` exit, module
+teardown, and interpreter exit); both present with
+``engine_main_return`` is the clean-child shape.
+
+Marker accounting: the fixture's closed writer allowlist is unchanged
+at nine names, the validator label tuple grows from nine to eleven in
+the written order above, the stage-marker list bound rises from
+eighteen to twenty-two (two replay-cycle blocks of the eleven fixed
+labels), and the derived stage-trace read limit rises from 379 to 727
+(the longest fixed label is now 32 characters,
+``engine_run_metrics_exit_complete``). The process-bootstrap marker
+labels, block positions, process-marker bound, process-trace read
+limit, the errno classifier, every closed exception-family label,
+every errno gate and table row, and the runner-window PYTHONPATH/flag
+scoping are unchanged; no production code, Prefect dependency,
+business behavior, or errno classification changed.
+
+Privacy boundary: the two new markers disclose only that one fixed
+engine cleanup/exit boundary returned normally — the same disclosure
+class as the existing stage markers, whose payload is the fixed
+marker name alone. No exception attribute is read anywhere in this
+change: no errno, no exception class name, message, arguments,
+traceback, filename/path, request/env value, and no raw child output
+or raw CI log ever reaches the trace or any diagnostic surface, and
+no dynamic value is ever printed.
+
+Validation evidence (run by the implementer; narrow and static only):
+both changed Python files compiled under ``py_compile`` (local
+Windows Python 3.14), ``ruff check`` was clean on both, a standalone
+``ast``-based static check — never importing the test module or the
+fixture — confirmed the eleven-label written order in the validator
+tuple, the bound 22, the derived read limit 727, and the probe's
+structural invariants (original importer called first and its result
+returned unchanged, the window flag cleared in a ``finally`` wrapping
+every path, the two fixed module-name literals, the closed two-label
+stage writer allowlist, and the unchanged errno-classifier region),
+the real validator was executed in isolation against synthetic
+sequences covering the new windows and rejections, and
+``git diff --check`` was clean with the diff confined to the intended
+stage-probe regions (the errno classifier and every process-marker
+structure byte-for-byte unchanged). The safe isolated replay could
+not be run locally (the replay's Prefect dependencies are unavailable
+in this session and the local replay row segfaults before collection),
+so no marker sequence or replay pass/fail is claimed; no pytest test,
+focused replay row, or broad CI run was made, and no root cause,
+review PASS, or merge is claimed.

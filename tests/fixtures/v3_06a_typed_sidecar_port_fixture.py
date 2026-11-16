@@ -123,8 +123,11 @@ _REPLAY_STAGE_MARKER_TASK_FUNCTION_RETURN = "task_function_return"
 _REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN = "flow_function_return"
 
 #: The complete marker allowlist: the trace writer refuses every
-#: marker outside this frozen set, so only these nine fixed names can
-#: ever reach the trace file. The four fixed successful-boundary
+#: marker outside this frozen set, so only these nine fixed
+#: fixture-stage names can ever reach the trace file through this
+#: writer (the replay process-bootstrap probe independently appends
+#: its own two fixed engine import-boundary markers to the same trace
+#: file). The four fixed successful-boundary
 #: markers (``service_call_return``, ``store_close_complete``,
 #: ``task_function_return``, ``flow_function_return``) are written
 #: only after the preceding fixed boundary statement returned without
