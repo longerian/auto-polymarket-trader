@@ -1048,3 +1048,38 @@ within that selection. The run did not reproduce the CI crash; no
 non-zero process exit code was observed. This is local validation only:
 it does not replace the exact-head GitHub checks and does not resolve
 the crash root cause.
+
+## Replay generic-OS errno-class diagnostics (2026-11-16)
+
+Codex review of the fixed evidence pushed at head ``322ef8f`` confirmed
+both replay cycles reached every fixture stage marker through
+``port_success_return`` and that the second replay engine child's
+bootstrap block was ``[python_start, engine_main_enter, engine_error_os, engine_main_exception]``:
+the generic OS-error category fired at the engine-error position and
+the engine main ended in the exception outcome. The CI full-suite and
+v3-characterization selections passed; the focused-tests selection
+still fails. The replay crash root cause and fix therefore remain
+unconfirmed.
+
+The current uncommitted test-only change splits the generic
+``engine_error_os`` category into six closed generic-OS labels at the
+same marker position — ``engine_error_os_permission``,
+``engine_error_os_missing_path``, ``engine_error_os_network``,
+``engine_error_os_resource``, ``engine_error_os_other``, and
+``engine_error_os_unavailable`` — with the marker-list bound
+unchanged (two child blocks of at most four markers) and the trace
+read limit recomputed from the longest fixed label. The isolated
+sitecustomize probe is authorized, for this test-only reader alone,
+to inspect the ``OSError`` ``errno`` integer — and nothing else about
+the exception — solely after only the generic OSError family matched,
+solely when the value is a built-in int, and solely to compare it
+against the closed errno-class table selecting one of those six fixed
+labels. The raw numeric errno and all dynamic exception content —
+exception name, message, arguments, traceback, path, request/env
+values, and raw child output — remain forbidden, and the existing
+replay-only scope, best-effort marker writes, guard-first chain-load,
+and raw-output privacy behavior are unchanged. Which closed label the
+second child will emit on the next exact-head CI run is not yet
+known; this entry records the authorization and the prior CI marker
+evidence only. No production or V3-05F behavior changed, and no
+review PASS or merge is claimed.

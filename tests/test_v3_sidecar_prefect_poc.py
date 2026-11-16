@@ -11855,7 +11855,7 @@ def _v3_06a_attach_replay_stage_markers(payload, state_root):
 #: test-owned sitecustomize probe writes beneath PREFECT_HOME (the
 #: scenario state root): one ``python_start`` per probe-loading child
 #: interpreter, then the wrapped engine-main entry, exactly one
-#: engine-error category marker (one of the five closed
+#: engine-error category marker (one of the fourteen closed
 #: exception-family categories or the fixed none category), and
 #: exactly one terminal outcome marker.
 _V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
@@ -11867,7 +11867,12 @@ _V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
     "engine_error_permission",
     "engine_error_connection",
     "engine_error_timeout",
-    "engine_error_os",
+    "engine_error_os_permission",
+    "engine_error_os_missing_path",
+    "engine_error_os_network",
+    "engine_error_os_resource",
+    "engine_error_os_other",
+    "engine_error_os_unavailable",
     "engine_error_runtime",
     "engine_error_other",
     "engine_error_none",
@@ -11877,7 +11882,7 @@ _V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
 
 #: The per-process block positions of the bootstrap marker list: each
 #: block is the interpreter-start marker, then the engine-entry marker,
-#: then exactly one engine-error category marker (one of the nine
+#: then exactly one engine-error category marker (one of the fourteen
 #: closed exception-family categories, or the fixed none category when
 #: the engine main ends without a classified exception record), then
 #: at most one of the two fixed terminal outcome markers.
@@ -11891,7 +11896,12 @@ _V3_06A_REPLAY_PROCESS_BLOCK_POSITIONS = (
         "engine_error_permission",
         "engine_error_connection",
         "engine_error_timeout",
-        "engine_error_os",
+        "engine_error_os_permission",
+        "engine_error_os_missing_path",
+        "engine_error_os_network",
+        "engine_error_os_resource",
+        "engine_error_os_other",
+        "engine_error_os_unavailable",
         "engine_error_runtime",
         "engine_error_other",
         "engine_error_none",
@@ -11933,11 +11943,18 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: ``exc_info`` tuple — classifying only the exception type at
 #: ``exc_info[0]`` via ``issubclass`` against the fixed families
 #: (ImportError, ValueError, OSError, RuntimeError; every other type
-#: maps to the closed catch-all category), never reading
-#: ``record.msg``, ``record.args``, a traceback frame, or the exception
-#: value or arguments, never stringifying, hashing, or emitting
-#: dynamic content, and passing every record to the original handler
-#: unchanged — and a ``runpy._run_module_as_main`` wrap appending the
+#: maps to the closed catch-all category) and, when only the generic
+#: OSError family matches, reading the exception value solely at its
+#: ``errno`` attribute and solely when that value is a built-in int,
+#: comparing it only against the closed errno-class table to select
+#: one of the six fixed generic-OS labels (permission, missing path,
+#: network, resource/capacity, other, unavailable/non-int) — never
+#: reading ``record.msg``, ``record.args``, a traceback frame, or any
+#: other exception value attribute, never emitting the raw errno
+#: integer, exception name, message, or arguments, never
+#: stringifying, hashing, or emitting dynamic content, and passing
+#: every record to the original handler unchanged — and a
+#: ``runpy._run_module_as_main`` wrap appending the
 #: engine's entry, then the recorded category marker or the fixed none
 #: category when the engine main ends with no classified record, then
 #: exactly one terminal outcome marker, only when the requested module
@@ -11955,6 +11972,7 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: (asserted parent-side) active in every probe-loading process.
 _V3_06A_REPLAY_PROCESS_PROBE_SOURCE = '''
 # V3-06A replay process-bootstrap probe (test-owned).
+import errno
 import logging
 import os
 import runpy
@@ -12019,9 +12037,61 @@ _probe_append("python_start")
 # marker is ever recorded per process.
 _PROBE_ENGINE_ERROR_CATEGORY = [None]
 
+# The closed errno classes for the generic OSError fall-through: a
+# built-in int errno value equal to a member of a class tuple maps to
+# that tuple's fixed generic-OS label, and every other int value maps
+# to the fixed other label in the classifier below; the numeric value
+# itself never reaches a marker, the trace, or any stored state.
+_PROBE_ENGINE_ERROR_OS_CLASSES = (
+    ((errno.EACCES, errno.EPERM), "engine_error_os_permission"),
+    ((errno.ENOENT, errno.ENOTDIR), "engine_error_os_missing_path"),
+    (
+        (
+            errno.ECONNABORTED,
+            errno.ECONNREFUSED,
+            errno.ECONNRESET,
+            errno.EHOSTUNREACH,
+            errno.ENETUNREACH,
+            errno.ETIMEDOUT,
+        ),
+        "engine_error_os_network",
+    ),
+    (
+        (
+            errno.EAGAIN,
+            errno.EWOULDBLOCK,
+            errno.EBUSY,
+            errno.EMFILE,
+            errno.ENFILE,
+            errno.ENOBUFS,
+            errno.ENOMEM,
+            errno.ENOSPC,
+        ),
+        "engine_error_os_resource",
+    ),
+)
+
+def _probe_classify_os_error(exc_info):
+    # Fixed generic-OSError fall-through: the exception value is read
+    # only at its errno attribute, only when that value is a built-in
+    # int, and only to compare it against the closed classes above; a
+    # missing or non-built-in-int errno maps to the fixed unavailable
+    # label. The numeric value, the exception name, message, and
+    # arguments, and every other exception attribute are never read,
+    # stringified, hashed, or emitted.
+    errno_value = getattr(exc_info[1], "errno", None)
+    if type(errno_value) is not int:
+        return "engine_error_os_unavailable"
+    for errno_class, label in _PROBE_ENGINE_ERROR_OS_CLASSES:
+        if errno_value in errno_class:
+            return label
+    return "engine_error_os_other"
+
 # The fixed exception-family table, consulted in order with
-# issubclass against a record's exception type alone; a type outside
-# every family maps to the closed catch-all category.
+# issubclass against a record's exception type alone; the generic
+# OSError row resolves its label through the closed errno classes
+# above, and a type outside every family maps to the closed catch-all
+# category.
 _PROBE_ENGINE_ERROR_FAMILIES = (
     (ImportError, "engine_error_import"),
     ((ValueError, TypeError), "engine_error_input"),
@@ -12029,7 +12099,7 @@ _PROBE_ENGINE_ERROR_FAMILIES = (
     (PermissionError, "engine_error_permission"),
     (ConnectionError, "engine_error_connection"),
     (TimeoutError, "engine_error_timeout"),
-    (OSError, "engine_error_os"),
+    (OSError, _probe_classify_os_error),
     (RuntimeError, "engine_error_runtime"),
 )
 
@@ -12049,12 +12119,15 @@ _PROBE_LOGGER_HANDLE = logging.Logger.handle
 def _probe_logger_handle(self, record):
     # Fixed gate: classify only the first record of the exact
     # prefect.engine logger that carries a valid exc_info tuple, and
-    # inspect only its exception type. record.name is checked before
-    # record.exc_info is read, so records of every other logger keep
-    # their exc_info untouched. record.msg, record.args, any
-    # traceback frame, and the exception value or arguments are never
-    # read, stringified, hashed, or emitted; every record still
-    # reaches the original handler unchanged.
+    # inspect only its exception type — plus, only after that type
+    # matched the generic OSError family, the built-in int errno
+    # attribute via the closed errno classes. record.name is checked
+    # before record.exc_info is read, so records of every other
+    # logger keep their exc_info untouched. record.msg, record.args,
+    # any traceback frame, and every exception value attribute other
+    # than that errno read are never read, stringified, hashed, or
+    # emitted; every record still reaches the original handler
+    # unchanged.
     if _PROBE_ENGINE_ERROR_CATEGORY[0] is None and record.name == "prefect.engine":
         exc_info = record.exc_info
         if (
@@ -12064,6 +12137,8 @@ def _probe_logger_handle(self, record):
         ):
             for family, label in _PROBE_ENGINE_ERROR_FAMILIES:
                 if issubclass(exc_info[0], family):
+                    if callable(label):
+                        label = label(exc_info)
                     _probe_note_engine_error(label)
                     break
             else:
@@ -12100,8 +12175,9 @@ def _v3_06a_validate_replay_process_markers(markers):
     # the diagnostic field: the only accepted trace is up to two
     # child-process blocks, each block the fixed interpreter-start and
     # engine-entry prefix, exactly one engine-error category marker
-    # (one of the five closed exception-family categories or the fixed
-    # none category), and at most one fixed terminal outcome marker — a
+    # (one of the fourteen closed exception-family categories or the
+    # fixed none category), and at most one fixed terminal outcome
+    # marker — a
     # fresh ``python_start`` opens the next block even when
     # the previous block ended early, and the two replay cycles bound
     # the probe-loading process count at two. Returns the marker list
