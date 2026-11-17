@@ -11919,20 +11919,36 @@ _V3_06A_REPLAY_STAGE_TRACE_STATUSES = (
 )
 
 #: Closed stage-family groups for first-rejected-line classification:
-#: fixture stages, run-flow boundary, metrics exit variants, the
+#: each fixture stage, run-flow boundary, metrics exit variants, the
 #: metrics import-hook marker, each metrics wrap state, each metrics
 #: factory/enter event, signals context creation, each signals-exit
 #: variant, and repeated exit. Group membership selects a fixed
 #: reason; the rejected label itself is never surfaced.
-_V3_06A_REPLAY_STAGE_TRACE_FIXTURE_STAGE_LABELS = (
+_V3_06A_REPLAY_STAGE_TRACE_MODULE_IMPORT_LABELS = (
     "module_import",
+)
+_V3_06A_REPLAY_STAGE_TRACE_FLOW_ENTRY_LABELS = (
     "flow_entry",
+)
+_V3_06A_REPLAY_STAGE_TRACE_TASK_ENTRY_LABELS = (
     "task_entry",
+)
+_V3_06A_REPLAY_STAGE_TRACE_PORT_METHOD_ENTRY_LABELS = (
     "port_method_entry",
+)
+_V3_06A_REPLAY_STAGE_TRACE_SERVICE_CALL_RETURN_LABELS = (
     "service_call_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_STORE_CLOSE_COMPLETE_LABELS = (
     "store_close_complete",
+)
+_V3_06A_REPLAY_STAGE_TRACE_PORT_SUCCESS_RETURN_LABELS = (
     "port_success_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_TASK_FUNCTION_RETURN_LABELS = (
     "task_function_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_FLOW_FUNCTION_RETURN_LABELS = (
     "flow_function_return",
 )
 _V3_06A_REPLAY_STAGE_TRACE_RUN_FLOW_BOUNDARY_LABELS = (
@@ -11991,7 +12007,11 @@ _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_REPEAT_LABELS = (
 #: closed marker label set above), ``third_block`` (it is
 #: ``engine_signals_context_create`` and the validated prefix already
 #: carries the two context-create openers the replay bound allows, so this
-#: line would open a third block), ``fixture_stage_marker`` /
+#: line would open a third block), ``module_import_marker`` /
+#: ``flow_entry_marker`` / ``task_entry_marker`` /
+#: ``port_method_entry_marker`` / ``service_call_return_marker`` /
+#: ``store_close_complete_marker`` / ``port_success_return_marker`` /
+#: ``task_function_return_marker`` / ``flow_function_return_marker`` /
 #: ``run_flow_boundary`` / ``metrics_exit_variant`` /
 #: ``metrics_import_hook_seen_marker`` /
 #: ``metrics_wrap_module_missing_marker`` /
@@ -12005,8 +12025,9 @@ _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_REPEAT_LABELS = (
 #: ``signals_exit_body_exception_marker`` /
 #: ``signals_exit_repeat_marker`` (any other closed-set
 #: label at that rejected position, named by its closed membership
-#: in exactly one of the sixteen fixed stage-family label groups
-#: above; each metrics and signals lifecycle label has its own group), and
+#: in exactly one of the twenty-four fixed stage-family label
+#: groups above; each fixture stage and each metrics and signals
+#: lifecycle label has its own group), and
 #: ``unclassified`` (the fixed fallback for a first rejected line
 #: that cannot be classified under those closed comparisons — a
 #: closed-set label in none of the groups). The reason is one fixed
@@ -12017,7 +12038,15 @@ _V3_06A_REPLAY_STAGE_TRACE_INVALID_REASONS = (
     "empty_label",
     "unknown_label",
     "third_block",
-    "fixture_stage_marker",
+    "module_import_marker",
+    "flow_entry_marker",
+    "task_entry_marker",
+    "port_method_entry_marker",
+    "service_call_return_marker",
+    "store_close_complete_marker",
+    "port_success_return_marker",
+    "task_function_return_marker",
+    "flow_function_return_marker",
     "run_flow_boundary",
     "metrics_exit_variant",
     "metrics_import_hook_seen_marker",
@@ -12148,11 +12177,11 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
     # set, and, for ``engine_signals_context_create``, whether the
     # validated prefix already carries the two context-create openers the
     # replay bound allows, so this line would open a third block),
-    # then closed membership in exactly one of the sixteen fixed
+    # then closed membership in exactly one of the twenty-four fixed
     # stage-family label groups above, including singleton groups
-    # for the metrics import-hook marker, each metrics wrap state,
-    # the three metrics factory/enter lifecycle markers,
-    # signals-context creation, and each signals-exit marker. The
+    # for each fixture stage, the metrics import-hook marker, each
+    # metrics wrap state, the three metrics factory/enter lifecycle
+    # markers, signals-context creation, and each signals-exit marker. The
     # surfaced group
     # name — a
     # fixed reason literal — is the only value the classification
@@ -12179,8 +12208,24 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
         # prefix; this line would open a third the bound never
         # allows.
         return "third_block"
-    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_FIXTURE_STAGE_LABELS:
-        return "fixture_stage_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_MODULE_IMPORT_LABELS:
+        return "module_import_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_FLOW_ENTRY_LABELS:
+        return "flow_entry_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_TASK_ENTRY_LABELS:
+        return "task_entry_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_PORT_METHOD_ENTRY_LABELS:
+        return "port_method_entry_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_SERVICE_CALL_RETURN_LABELS:
+        return "service_call_return_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_STORE_CLOSE_COMPLETE_LABELS:
+        return "store_close_complete_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_PORT_SUCCESS_RETURN_LABELS:
+        return "port_success_return_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_TASK_FUNCTION_RETURN_LABELS:
+        return "task_function_return_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_FLOW_FUNCTION_RETURN_LABELS:
+        return "flow_function_return_marker"
     if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_RUN_FLOW_BOUNDARY_LABELS:
         return "run_flow_boundary"
     if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_EXIT_LABELS:
