@@ -11748,14 +11748,13 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
 #: The fixed replay stage-trace marker labels written beneath
 #: PREFECT_HOME (the scenario state root) when the child environment
 #: gates V3_06A_REPLAY_STAGE_TRACE on replay mode: the closed name
-#: set of the nine fixture labels written by the 06A executor fixture
-#: plus the engine import-boundary names appended by the replay
-#: process-bootstrap probe — ``engine_run_flow_return``, the two
-#: fixed metrics-exit variants, and the two fixed signals-exit
-#: variants — of which exactly one metrics variant followed by
-#: exactly one signals variant closes each replay block (the
-#: per-block written order is the positions tuple
-#: below). The four fixed successful-boundary fixture labels
+#: set of nine fixture labels plus fixed engine-side context and
+#: boundary labels: one context-create marker before fixture flow,
+#: engine_run_flow_return, one metrics-exit variant, and one
+#: signals-exit variant per valid block. Repeat-exit is recognized
+#: but invalid as a block position, for classifying repeated exits.
+#: The per-block written order is the positions tuple below.
+#: The four fixed successful-boundary fixture labels
 #: (``service_call_return``, ``store_close_complete``,
 #: ``task_function_return``, ``flow_function_return``) split the
 #: replay tail into deterministic success points: the marker sequence
@@ -11813,6 +11812,7 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
 #: outer boundary was ever reached.
 _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "module_import",
+    "engine_signals_context_create",
     "flow_entry",
     "task_entry",
     "port_method_entry",
@@ -11826,15 +11826,17 @@ _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "engine_run_metrics_exit_body_exception",
     "engine_signals_exit_clean",
     "engine_signals_exit_body_exception",
+    "engine_signals_exit_repeat",
 )
 
-#: The per-block stage-marker positions of the closed label set above:
-#: the nine fixture labels and ``engine_run_flow_return`` in their
-#: fixed singleton order, then exactly one of the two fixed
-#: metrics-exit variants, closed by exactly one of the two fixed
-#: signals-exit variants.
+#: Each block has the module import, one outer signals-context factory
+#: call before the fixture flow, the nine fixture stages, the engine
+#: run-flow boundary, one metrics-exit variant, and one signals-exit
+#: variant. A repeat-exit marker is recognized as closed but is never
+#: a valid position.
 _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
     ("module_import",),
+    ("engine_signals_context_create",),
     ("flow_entry",),
     ("task_entry",),
     ("port_method_entry",),
@@ -11854,11 +11856,8 @@ _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
     ),
 )
 
-#: The replay stage-marker list bound: twenty-four entries maximum
-#: (the two replay-cycle blocks of the twelve fixed stage positions
-#: above, each block closing with exactly one metrics-exit variant
-#: followed by exactly one signals-exit variant).
-_V3_06A_REPLAY_STAGE_MARKER_BOUND = 24
+#: Two blocks of thirteen accepted positions are the maximum trace.
+_V3_06A_REPLAY_STAGE_MARKER_BOUND = 26
 
 #: The replay stage-marker trace read limit: the list bound over
 #: newline-terminated ASCII lines of at most the longest fixed label,
@@ -11894,19 +11893,11 @@ _V3_06A_REPLAY_STAGE_TRACE_STATUSES = (
     "valid",
 )
 
-#: The closed stage-family label groups behind the fixed first-
-#: rejected-line reason below: the existing closed marker label set
-#: above partitioned by the role each label plays in the fixed block
-#: positions — the nine fixture labels (the block opener and the
-#: eight stage boundaries through ``flow_function_return``), the one
-#: engine run-flow boundary, the
-#: two fixed metrics-exit variants, and the two fixed signals-exit
-#: labels, each of those two alone in its own group so the surfaced
-#: reason names the exact out-of-order signals-exit variant. Closed
-#: membership in these groups — and nothing else —
-#: refines a known out-of-order first rejected line into its family;
-#: the group name is the only value that ever surfaces, never the
-#: line itself.
+#: Closed stage-family groups for first-rejected-line classification:
+#: fixture stages, run-flow boundary, metrics variants, signals
+#: context creation, each signals-exit variant, and repeated exit.
+#: Group membership alone selects a fixed reason; the rejected label
+#: itself is never surfaced.
 _V3_06A_REPLAY_STAGE_TRACE_FIXTURE_STAGE_LABELS = (
     "module_import",
     "flow_entry",
@@ -11925,11 +11916,17 @@ _V3_06A_REPLAY_STAGE_TRACE_METRICS_EXIT_LABELS = (
     "engine_run_metrics_exit_clean",
     "engine_run_metrics_exit_body_exception",
 )
+_V3_06A_REPLAY_STAGE_TRACE_SIGNALS_CONTEXT_CREATE_LABELS = (
+    "engine_signals_context_create",
+)
 _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_CLEAN_LABELS = (
     "engine_signals_exit_clean",
 )
 _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_BODY_EXCEPTION_LABELS = (
     "engine_signals_exit_body_exception",
+)
+_V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_REPEAT_LABELS = (
+    "engine_signals_exit_repeat",
 )
 
 #: The closed first-rejected-line reason literals behind the fixed
@@ -11943,13 +11940,12 @@ _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_BODY_EXCEPTION_LABELS = (
 #: ``module_import`` block openers the replay bound allows, so this
 #: line would open a third block), ``fixture_stage_marker`` /
 #: ``run_flow_boundary`` / ``metrics_exit_variant`` /
-#: ``signals_exit_clean_marker`` /
-#: ``signals_exit_body_exception_marker`` (any other closed-set
+#: ``signals_context_create_marker`` / ``signals_exit_clean_marker`` /
+#: ``signals_exit_body_exception_marker`` /
+#: ``signals_exit_repeat_marker`` (any other closed-set
 #: label at that rejected position, named by its closed membership
-#: in exactly one of the five fixed stage-family label groups
-#: above, the two signals-exit labels each alone in its own group
-#: so the reason names the exact out-of-order signals-exit
-#: variant), and
+#: in exactly one of the seven fixed stage-family label groups
+#: above; each signals-related label has its own group), and
 #: ``unclassified`` (the fixed fallback for a first rejected line
 #: that cannot be classified under those closed comparisons — a
 #: closed-set label in none of the groups). The reason is one fixed
@@ -11963,8 +11959,10 @@ _V3_06A_REPLAY_STAGE_TRACE_INVALID_REASONS = (
     "fixture_stage_marker",
     "run_flow_boundary",
     "metrics_exit_variant",
+    "signals_context_create_marker",
     "signals_exit_clean_marker",
     "signals_exit_body_exception_marker",
+    "signals_exit_repeat_marker",
     "unclassified",
 )
 
@@ -12080,9 +12078,10 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
     # set, and, for ``module_import``, whether the validated prefix
     # already carries the two ``module_import`` block openers the
     # replay bound allows, so this line would open a third block),
-    # then closed membership in exactly one of the five fixed
-    # stage-family label groups above (the two signals-exit labels
-    # each alone in its own group). The surfaced group name — a
+    # then closed membership in exactly one of the seven fixed
+    # stage-family label groups above, including singleton groups
+    # for signals-context and repeat-exit markers. The surfaced group
+    # name — a
     # fixed reason literal — is the only value the classification
     # ever discloses about the rejected line: the line itself is
     # never stringified, interpolated, logged, or emitted, and never
@@ -12113,12 +12112,18 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
         return "run_flow_boundary"
     if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_EXIT_LABELS:
         return "metrics_exit_variant"
+    if rejected_line in (
+        _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_CONTEXT_CREATE_LABELS
+    ):
+        return "signals_context_create_marker"
     if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_CLEAN_LABELS:
         return "signals_exit_clean_marker"
     if rejected_line in (
         _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_BODY_EXCEPTION_LABELS
     ):
         return "signals_exit_body_exception_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_REPEAT_LABELS:
+        return "signals_exit_repeat_marker"
     return "unclassified"
 
 
@@ -12333,10 +12338,10 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: untouched — never stringified, inspected, hashed, or emitted, and no
 #: path, argument, or environment value ever reaches the trace); a
 #: stage-trace sibling writer gated on the dedicated replay stage-trace
-#: flag that appends only the fixed engine import-boundary marker
-#: lines — the fixed run_flow return name and, per engine main,
-#: exactly one of the two fixed metrics-exit variant names and one of
-#: the two fixed signals-exit variant names — to the
+#: flag that appends fixed engine lifecycle markers — run_flow
+#: return, every selected signals-context creation, the metrics and
+#: signals-exit variants, and a repeat-exit marker only after a
+#: proxy receives another __exit__ call — to the
 #: same fixed stage-trace file beneath the state root that the 06A
 #: executor fixture writes, through the same closed
 #: best-effort writer discipline; and a narrowly gated
@@ -12376,8 +12381,10 @@ _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
 #: functions carry ``__module__ == "__main__"``, so the canonical
 #: ``prefect.engine`` module's identically named decorator application
 #: (imported transitively during the window) passes through
-#: unwrapped. That proxy appends one of the two fixed signals-exit
-#: variant markers at the outer ``handle_engine_signals`` context
+#: unwrapped. The helper appends a fixed context-create marker for
+#: each proxy. The proxy appends a repeat marker on a subsequent
+#: __exit__ call, then one of the two fixed signals-exit variants at
+#: the outer ``handle_engine_signals`` context
 #: boundary's input — before delegating to the wrapped ``__exit__``,
 #: so a pinned handler that catches the body exception and raises its
 #: own SystemExit still leaves the fixed input marker — selected
@@ -12463,10 +12470,10 @@ def _probe_append(marker):
 
 _probe_append("python_start")
 
-# The stage-trace sibling of the process trace above: the fixed
-# engine import-boundary markers written by this probe — the fixed
-# run_flow return name, one of the two fixed metrics-exit variant
-# names, and one of the two fixed signals-exit variant names — join
+# The stage-trace sibling of the process trace above: fixed engine
+# boundary and context-lifecycle markers written by this probe —
+# run-flow return, context creation, metrics and signals exit variants,
+# and repeat-exit if one proxy receives another __exit__ call — join
 # the fixture-written stage trace beneath the same state root (the
 # scenario PREFECT_HOME), gated on the same replay-only stage-trace
 # flag the harness sets before Prefect is imported, with the
@@ -12476,17 +12483,19 @@ _PROBE_STAGE_TRACE_PATH = os.path.join(
     _PROBE_STATE_ROOT, "v3_06a_replay_stage_trace.log"
 )
 
-# The closed five-label writer allowlist: this probe-side stage
-# writer refuses every marker outside this frozen set, so the fixed
-# engine import-boundary name, the two fixed metrics-exit variants,
-# and the two fixed signals-exit variants below are the only markers
-# this probe can ever add to the stage trace file.
+# The closed seven-label writer allowlist: this probe-side stage
+# writer refuses every marker outside this frozen set, so only the
+# fixed signals-context creation and repeat-exit markers plus the
+# engine run-flow, metrics-exit, and signals-exit variants below
+# can be appended to the stage trace file.
 _PROBE_STAGE_MARKER_LABELS = (
+    "engine_signals_context_create",
     "engine_run_flow_return",
     "engine_run_metrics_exit_clean",
     "engine_run_metrics_exit_body_exception",
     "engine_signals_exit_clean",
     "engine_signals_exit_body_exception",
+    "engine_signals_exit_repeat",
 )
 
 def _probe_stage_append(marker):
@@ -12897,26 +12906,31 @@ class _ProbeSignalsProxy:
     # Transparent context-manager proxy for the outer engine boundary:
     # __enter__ and __exit__ pass every input and result through to
     # the wrapped handle_engine_signals context manager unchanged,
-    # and one of the two fixed signals-exit stage markers is appended
-    # at the __exit__ boundary's input — BEFORE delegating to the
-    # wrapped __exit__, so a pinned handler that catches the body
-    # exception and raises its own SystemExit still leaves the fixed
-    # input marker — selected solely by whether the __exit__
+    # and each exit appends one of the two fixed signals-exit markers
+    # at the boundary input before delegating to the wrapped __exit__;
+    # a repeated call first appends the fixed repeat marker. A pinned
+    # handler that catches the body exception and raises its own
+    # SystemExit still leaves the fixed input marker — selected solely
+    # by whether the __exit__
     # exception-type argument is None (engine_signals_exit_clean
     # when it is, engine_signals_exit_body_exception when it is
     # not). That single None-ness test is the only exception
     # inspection: the exception arguments are never read, only
     # forwarded, and the wrapped result — or the wrapped __exit__'s
     # own raise — passes through exactly as the original produced it.
-    __slots__ = ("_probe_instance",)
+    __slots__ = ("_probe_instance", "_probe_exit_seen")
 
     def __init__(self, instance):
         self._probe_instance = instance
+        self._probe_exit_seen = False
 
     def __enter__(self):
         return self._probe_instance.__enter__()
 
     def __exit__(self, exc_type, exc_value, exc_traceback):
+        if self._probe_exit_seen:
+            _probe_stage_append("engine_signals_exit_repeat")
+        self._probe_exit_seen = True
         if exc_type is None:
             _probe_stage_append("engine_signals_exit_clean")
         else:
@@ -13013,6 +13027,7 @@ def _probe_stage_wrap_contextlib():
                 _probe_restore_contextlib()
 
                 def _probe_signals_helper(*args, **kwargs):
+                    _probe_stage_append("engine_signals_context_create")
                     return _ProbeSignalsProxy(decorator(*args, **kwargs))
 
                 return _probe_signals_helper
