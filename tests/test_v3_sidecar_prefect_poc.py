@@ -11829,14 +11829,14 @@ _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "engine_signals_exit_repeat",
 )
 
-#: Each block has the module import, one outer signals-context factory
-#: call before the fixture flow, the nine fixture stages, the engine
-#: run-flow boundary, one metrics-exit variant, and one signals-exit
-#: variant. A repeat-exit marker is recognized as closed but is never
-#: a valid position.
+#: Each block starts with the outer signals-context factory call;
+#: module import follows before the fixture flow, then the nine fixture
+#: stages, engine run-flow boundary, one metrics-exit variant, and one
+#: signals-exit variant. Repeat-exit is closed but never a valid
+#: position.
 _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
-    ("module_import",),
     ("engine_signals_context_create",),
+    ("module_import",),
     ("flow_entry",),
     ("task_entry",),
     ("port_method_entry",),
@@ -11936,8 +11936,8 @@ _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_REPEAT_LABELS = (
 #: already validated prefix — ``empty_label`` (that line is exactly
 #: the empty string), ``unknown_label`` (it is not a member of the
 #: closed marker label set above), ``third_block`` (it is
-#: ``module_import`` and the validated prefix already carries the two
-#: ``module_import`` block openers the replay bound allows, so this
+#: ``engine_signals_context_create`` and the validated prefix already
+#: carries the two context-create openers the replay bound allows, so this
 #: line would open a third block), ``fixture_stage_marker`` /
 #: ``run_flow_boundary`` / ``metrics_exit_variant`` /
 #: ``signals_context_create_marker`` / ``signals_exit_clean_marker`` /
@@ -11974,7 +11974,7 @@ def _v3_06a_validate_replay_stage_markers(markers):
     # positions above — the block closes with exactly one of the two
     # fixed metrics-exit variants after ``engine_run_flow_return``,
     # then exactly one of the two fixed signals-exit variants —
-    # a fresh ``module_import`` opens the next block even when the
+    # a fresh signals-context creation opens the next block even when the
     # previous block ended early, and two replay cycles are the
     # maximum. Returns the marker list unchanged, or ``None`` so each
     # caller can collapse to its sanitized fallback.
@@ -12075,8 +12075,8 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
     # the already validated prefix above — and nothing else — is
     # inspected, and only with the closed comparisons (exact
     # empty-string equality, membership in the fixed marker label
-    # set, and, for ``module_import``, whether the validated prefix
-    # already carries the two ``module_import`` block openers the
+    # set, and, for ``engine_signals_context_create``, whether the
+    # validated prefix already carries the two context-create openers the
     # replay bound allows, so this line would open a third block),
     # then closed membership in exactly one of the seven fixed
     # stage-family label groups above, including singleton groups
@@ -12099,8 +12099,8 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
     if rejected_line not in _V3_06A_REPLAY_STAGE_MARKER_LABELS:
         return "unknown_label"
     if (
-        rejected_line == "module_import"
-        and valid_prefix.count("module_import") == 2
+        rejected_line == "engine_signals_context_create"
+        and valid_prefix.count("engine_signals_context_create") == 2
     ):
         # Both replay blocks are already open in the validated
         # prefix; this line would open a third the bound never
