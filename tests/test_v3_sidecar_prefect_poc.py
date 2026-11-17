@@ -11839,11 +11839,13 @@ _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
 )
 
 #: Each block starts with signals-context creation, then the metrics
-#: import hook and one wrap outcome, then the three metrics factory
-#: entry/return and __enter__ events. Module import follows before
-#: the fixture flow and nine fixture stages, then the engine run-flow
-#: boundary and one metrics- and signals-exit variant. Repeat-exit
-#: is closed but never a valid position.
+#: import hook and one first wrap outcome, then a second metrics
+#: import hook sighting whose runtime wrapper outcome is the fixed
+#: already-armed marker, then the three metrics factory entry/return
+#: and __enter__ events. Module import follows before the fixture
+#: flow and nine fixture stages, then the engine run-flow boundary
+#: and one metrics- and signals-exit variant. Repeat-exit is closed
+#: but never a valid position.
 _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
     ("engine_signals_context_create",),
     ("engine_metrics_import_hook_seen",),
@@ -11854,6 +11856,8 @@ _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
         "engine_metrics_wrap_installed",
         "engine_metrics_wrap_already_armed",
     ),
+    ("engine_metrics_import_hook_seen",),
+    ("engine_metrics_wrap_already_armed",),
     ("engine_run_metrics_factory_enter",),
     ("engine_run_metrics_factory_return",),
     ("engine_run_metrics_enter_return",),
@@ -11877,8 +11881,8 @@ _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
     ),
 )
 
-#: Two blocks of eighteen accepted positions are the maximum trace.
-_V3_06A_REPLAY_STAGE_MARKER_BOUND = 36
+#: Two blocks of twenty accepted positions are the maximum trace.
+_V3_06A_REPLAY_STAGE_MARKER_BOUND = 40
 
 #: The replay stage-marker trace read limit: the list bound over
 #: newline-terminated ASCII lines of at most the longest fixed label,
