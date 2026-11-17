@@ -11812,6 +11812,12 @@ _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
 #: outer boundary was ever reached.
 _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "engine_signals_context_create",
+    "engine_metrics_import_hook_seen",
+    "engine_metrics_wrap_module_missing",
+    "engine_metrics_wrap_factory_missing",
+    "engine_metrics_wrap_install_failed",
+    "engine_metrics_wrap_installed",
+    "engine_metrics_wrap_already_armed",
     "engine_run_metrics_factory_enter",
     "engine_run_metrics_factory_return",
     "engine_run_metrics_enter_return",
@@ -11832,13 +11838,22 @@ _V3_06A_REPLAY_STAGE_MARKER_LABELS = (
     "engine_signals_exit_repeat",
 )
 
-#: Each block starts with signals-context creation, then metrics
-#: factory entry/return and metrics __enter__ return. Module import
-#: follows before the fixture flow and nine fixture stages, then the
-#: engine run-flow boundary and one metrics- and signals-exit variant.
-#: Repeat-exit is closed but never a valid position.
+#: Each block starts with signals-context creation, then the metrics
+#: import hook and one wrap outcome, then the three metrics factory
+#: entry/return and __enter__ events. Module import follows before
+#: the fixture flow and nine fixture stages, then the engine run-flow
+#: boundary and one metrics- and signals-exit variant. Repeat-exit
+#: is closed but never a valid position.
 _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
     ("engine_signals_context_create",),
+    ("engine_metrics_import_hook_seen",),
+    (
+        "engine_metrics_wrap_module_missing",
+        "engine_metrics_wrap_factory_missing",
+        "engine_metrics_wrap_install_failed",
+        "engine_metrics_wrap_installed",
+        "engine_metrics_wrap_already_armed",
+    ),
     ("engine_run_metrics_factory_enter",),
     ("engine_run_metrics_factory_return",),
     ("engine_run_metrics_enter_return",),
@@ -11862,8 +11877,8 @@ _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
     ),
 )
 
-#: Two blocks of sixteen accepted positions are the maximum trace.
-_V3_06A_REPLAY_STAGE_MARKER_BOUND = 32
+#: Two blocks of eighteen accepted positions are the maximum trace.
+_V3_06A_REPLAY_STAGE_MARKER_BOUND = 36
 
 #: The replay stage-marker trace read limit: the list bound over
 #: newline-terminated ASCII lines of at most the longest fixed label,
@@ -11900,10 +11915,11 @@ _V3_06A_REPLAY_STAGE_TRACE_STATUSES = (
 )
 
 #: Closed stage-family groups for first-rejected-line classification:
-#: fixture stages, run-flow boundary, metrics exit variants, each
-#: metrics factory/enter event, signals context creation, each
-#: signals-exit variant, and repeated exit. Group membership selects
-#: a fixed reason; the rejected label itself is never surfaced.
+#: fixture stages, run-flow boundary, metrics exit variants, the
+#: metrics import-hook marker, each metrics wrap state, each metrics
+#: factory/enter event, signals context creation, each signals-exit
+#: variant, and repeated exit. Group membership selects a fixed
+#: reason; the rejected label itself is never surfaced.
 _V3_06A_REPLAY_STAGE_TRACE_FIXTURE_STAGE_LABELS = (
     "module_import",
     "flow_entry",
@@ -11921,6 +11937,24 @@ _V3_06A_REPLAY_STAGE_TRACE_RUN_FLOW_BOUNDARY_LABELS = (
 _V3_06A_REPLAY_STAGE_TRACE_METRICS_EXIT_LABELS = (
     "engine_run_metrics_exit_clean",
     "engine_run_metrics_exit_body_exception",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_IMPORT_HOOK_SEEN_LABELS = (
+    "engine_metrics_import_hook_seen",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_MODULE_MISSING_LABELS = (
+    "engine_metrics_wrap_module_missing",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_FACTORY_MISSING_LABELS = (
+    "engine_metrics_wrap_factory_missing",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_INSTALL_FAILED_LABELS = (
+    "engine_metrics_wrap_install_failed",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_INSTALLED_LABELS = (
+    "engine_metrics_wrap_installed",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_ALREADY_ARMED_LABELS = (
+    "engine_metrics_wrap_already_armed",
 )
 _V3_06A_REPLAY_STAGE_TRACE_METRICS_FACTORY_ENTER_LABELS = (
     "engine_run_metrics_factory_enter",
@@ -11955,13 +11989,19 @@ _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_REPEAT_LABELS = (
 #: carries the two context-create openers the replay bound allows, so this
 #: line would open a third block), ``fixture_stage_marker`` /
 #: ``run_flow_boundary`` / ``metrics_exit_variant`` /
+#: ``metrics_import_hook_seen_marker`` /
+#: ``metrics_wrap_module_missing_marker`` /
+#: ``metrics_wrap_factory_missing_marker`` /
+#: ``metrics_wrap_install_failed_marker`` /
+#: ``metrics_wrap_installed_marker`` /
+#: ``metrics_wrap_already_armed_marker`` /
 #: ``metrics_factory_enter_marker`` / ``metrics_factory_return_marker`` /
 #: ``metrics_enter_return_marker`` /
 #: ``signals_context_create_marker`` / ``signals_exit_clean_marker`` /
 #: ``signals_exit_body_exception_marker`` /
 #: ``signals_exit_repeat_marker`` (any other closed-set
 #: label at that rejected position, named by its closed membership
-#: in exactly one of the ten fixed stage-family label groups
+#: in exactly one of the sixteen fixed stage-family label groups
 #: above; each metrics and signals lifecycle label has its own group), and
 #: ``unclassified`` (the fixed fallback for a first rejected line
 #: that cannot be classified under those closed comparisons — a
@@ -11976,6 +12016,12 @@ _V3_06A_REPLAY_STAGE_TRACE_INVALID_REASONS = (
     "fixture_stage_marker",
     "run_flow_boundary",
     "metrics_exit_variant",
+    "metrics_import_hook_seen_marker",
+    "metrics_wrap_module_missing_marker",
+    "metrics_wrap_factory_missing_marker",
+    "metrics_wrap_install_failed_marker",
+    "metrics_wrap_installed_marker",
+    "metrics_wrap_already_armed_marker",
     "metrics_factory_enter_marker",
     "metrics_factory_return_marker",
     "metrics_enter_return_marker",
@@ -12098,10 +12144,12 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
     # set, and, for ``engine_signals_context_create``, whether the
     # validated prefix already carries the two context-create openers the
     # replay bound allows, so this line would open a third block),
-    # then closed membership in exactly one of the ten fixed
+    # then closed membership in exactly one of the sixteen fixed
     # stage-family label groups above, including singleton groups
-    # for the three metrics lifecycle markers, signals-context
-    # creation, and each signals-exit marker. The surfaced group
+    # for the metrics import-hook marker, each metrics wrap state,
+    # the three metrics factory/enter lifecycle markers,
+    # signals-context creation, and each signals-exit marker. The
+    # surfaced group
     # name — a
     # fixed reason literal — is the only value the classification
     # ever discloses about the rejected line: the line itself is
@@ -12133,6 +12181,18 @@ def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
         return "run_flow_boundary"
     if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_EXIT_LABELS:
         return "metrics_exit_variant"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_IMPORT_HOOK_SEEN_LABELS:
+        return "metrics_import_hook_seen_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_MODULE_MISSING_LABELS:
+        return "metrics_wrap_module_missing_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_FACTORY_MISSING_LABELS:
+        return "metrics_wrap_factory_missing_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_INSTALL_FAILED_LABELS:
+        return "metrics_wrap_install_failed_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_INSTALLED_LABELS:
+        return "metrics_wrap_installed_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_ALREADY_ARMED_LABELS:
+        return "metrics_wrap_already_armed_marker"
     if rejected_line in (
         _V3_06A_REPLAY_STAGE_TRACE_METRICS_FACTORY_ENTER_LABELS
     ):
@@ -12505,7 +12565,8 @@ _probe_append("python_start")
 
 # The stage-trace sibling of the process trace above: fixed engine
 # boundary and context-lifecycle markers written by this probe —
-# context creation, metrics factory entry/return and successful __enter__,
+# context creation, the metrics import-hook sighting and its five
+# wrap outcomes, metrics factory entry/return and successful __enter__,
 # run-flow return, metrics and signals exit variants, and repeat-exit
 # if one proxy receives another __exit__ call — join
 # the fixture-written stage trace beneath the same state root (the
@@ -12517,10 +12578,16 @@ _PROBE_STAGE_TRACE_PATH = os.path.join(
     _PROBE_STATE_ROOT, "v3_06a_replay_stage_trace.log"
 )
 
-# The closed ten-label writer allowlist: only these fixed lifecycle
+# The closed sixteen-label writer allowlist: only these fixed lifecycle
 # markers can be appended by the probe-side stage writer.
 _PROBE_STAGE_MARKER_LABELS = (
     "engine_signals_context_create",
+    "engine_metrics_import_hook_seen",
+    "engine_metrics_wrap_module_missing",
+    "engine_metrics_wrap_factory_missing",
+    "engine_metrics_wrap_install_failed",
+    "engine_metrics_wrap_installed",
+    "engine_metrics_wrap_already_armed",
     "engine_run_metrics_factory_enter",
     "engine_run_metrics_factory_return",
     "engine_run_metrics_enter_return",
@@ -12909,13 +12976,16 @@ def _probe_stage_wrap_metrics():
     # selection can never stack a second proxy, and every failure of
     # the wrap installation itself is silently dropped.
     if _PROBE_WRAPPED_METRICS[0]:
+        _probe_stage_append("engine_metrics_wrap_already_armed")
         return
     _PROBE_WRAPPED_METRICS[0] = True
     module = sys.modules.get(_PROBE_METRICS_MODULE_NAME)
     if module is None:
+        _probe_stage_append("engine_metrics_wrap_module_missing")
         return
     original = getattr(module, "RunMetrics", None)
     if original is None:
+        _probe_stage_append("engine_metrics_wrap_factory_missing")
         return
 
     def _probe_run_metrics(*args, **kwargs):
@@ -12927,7 +12997,9 @@ def _probe_stage_wrap_metrics():
     try:
         setattr(module, "RunMetrics", _probe_run_metrics)
     except BaseException:
+        _probe_stage_append("engine_metrics_wrap_install_failed")
         return
+    _probe_stage_append("engine_metrics_wrap_installed")
 
 # The two fixed outer-boundary selection literals for the decorator
 # passthrough below: the pinned 3.8.8 ``prefect.engine`` module
@@ -13103,6 +13175,7 @@ def _probe_import(*args, **kwargs):
             if name == _PROBE_FLOW_ENGINE_MODULE_NAME:
                 _probe_stage_wrap_flow_engine()
             elif name == _PROBE_METRICS_MODULE_NAME:
+                _probe_stage_append("engine_metrics_import_hook_seen")
                 _probe_stage_wrap_metrics()
             elif name == _PROBE_CONTEXTLIB_MODULE_NAME:
                 _probe_stage_wrap_contextlib()
