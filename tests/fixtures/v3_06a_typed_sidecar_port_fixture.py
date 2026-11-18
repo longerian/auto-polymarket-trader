@@ -8,8 +8,9 @@ process. It is test-only per the frozen boundary ADR
 ``docs/architecture/2026-11-02-v3-06a-prefect-typed-sidecar-port-adr.md``:
 
 - exactly one typed application-port invocation per flow-run process:
-  the flow injects one typed port object into its sole task, the task
-  calls ``issue_next_prepare_intent`` exactly once, and any second
+  each flow injects one typed port object into its sole task, the task
+  calls exactly its one typed port method (``issue_next_prepare_intent``
+  or ``persist_prepare_manifest``) exactly once, and any second
   invocation inside one flow-run process fails closed;
 - the port adapter reconstructs only the exact isolated V3
   ``CandidateStore`` named in the test-owned request and invokes the
@@ -19,6 +20,34 @@ process. It is test-only per the frozen boundary ADR
   no V2 store, discovers no default path, holds no credential, spawns
   no Agent or runtime backend, and reaches no
   trading/approval/risk/research/execution code;
+- the additive V3-06B ``persist_prepare`` port mode adds exactly one
+  second typed application-port path behind the same guards: the
+  port's ``persist_prepare_manifest`` method reconstructs only the
+  exact ``CandidateStore`` named in the same test-owned request
+  format, reads the requested registered occurrence and its exact
+  already existing sequence-1 PREPARE INTENT prefix, mints one
+  synthetic ready-candidate capture bound to that exact durable
+  scene, produces one genuine fact set through the exact real
+  ``trader.application.sidecar_prepare_fact_producer`` operation and
+  one genuine ``SidecarPrepareAssemblyResult`` through the exact real
+  ``trader.application.sidecar_prepare_assembler`` operation inside
+  the flow-run process, and invokes the existing
+  ``SidecarPreparePersistenceService.persist_prepare`` exactly once
+  through the strict ``DailyReviewSidecarRepository`` port (the
+  exact ``trader.application.sidecar_prepare_persistence`` module).
+  The path is reached only through its own dedicated additive flow
+  and sole task (``v3_06b_persist_prepare_flow`` /
+  ``typed_sidecar_prepare_persistence_task`` under the frozen
+  distinct name ``daily-review-sidecar-prepare-persist``). The
+  returned C1 record is discarded; the only return value is one
+  fixed operational marker, and the path appends no checkpoint,
+  completes no phase, publishes no child input, and spawns no work.
+  The closed mode set carries exactly one further member — the
+  invalid-result mode — whose single fake input ``None`` (the only
+  non-genuine value anywhere in this fixture) reaches the same real
+  service's ``persist_prepare`` exactly once and yields the existing
+  fixed typed ``SidecarPrepareAssemblyRejection`` before any durable
+  port call;
 - the exact Codex-approved source loading (ADR section "Codex
   source-loading review"): namespace-package stubs are registered for
   all three forbidden package initializers — ``trader`` (whose
@@ -48,14 +77,18 @@ process. It is test-only per the frozen boundary ADR
   V3-05F/05G literals) is reused with the pinned task decorator's
   ``task_run_name`` parameter, so the persisted task-run name carries
   no generated suffix and reader assertions stay exact;
-- the task's only result is the V3 typed disposition value (e.g.
-  ``appended`` / ``reconciliation_required``) — a V3 typed status
-  value. No claim token, ownership value, path, parameter repr,
-  exception message, log, or semantic outcome is ever returned,
-  rendered, or persisted by this fixture, and nothing here executes
-  PREPARE, inspects or publishes a manifest, appends a ``completed``
-  checkpoint, spawns an Agent, or infers any semantic outcome: Prefect
-  COMPLETED/FAILED states stay operational observations only.
+- the issuance task's only result is the V3 typed disposition value
+  (e.g. ``appended`` / ``reconciliation_required``) — a V3 typed
+  status value — and the persist-prepare port path's only result is
+  one fixed operational marker. No claim token, ownership value,
+  path, parameter repr, exception message, log, captured or source
+  text, or semantic outcome is ever returned or rendered by this
+  fixture; the issuance task executes no PREPARE and touches no
+  manifest, the persist-prepare path persists exactly one assembled
+  manifest through the unchanged C1 transaction, and nothing here
+  appends a ``completed`` checkpoint, spawns an Agent, or infers any
+  semantic outcome: Prefect COMPLETED/FAILED states stay operational
+  observations only.
 """
 
 from __future__ import annotations
@@ -75,6 +108,16 @@ FIXTURE_FLOW_AND_TASK_NAME = "daily-review-sidecar"
 
 #: The one importable flow entrypoint of this fixture module.
 FIXTURE_ENTRYPOINT_ATTR = "v3_06a_typed_sidecar_flow"
+
+#: The one importable V3-06B deployment entrypoint of this fixture
+#: module: the dedicated persist-prepare flow below, loaded from the
+#: same single fixture file.
+FIXTURE_06B_ENTRYPOINT_ATTR = "v3_06b_persist_prepare_flow"
+
+#: The frozen synthetic flow and sole-task name of the additive V3-06B
+#: persist-prepare boundary — a distinct literal (never the V3-05F/05G
+#: name), so the 06A reader assertions stay exact.
+FIXTURE_06B_FLOW_AND_TASK_NAME = "daily-review-sidecar-prepare-persist"
 
 #: The one environment name carrying the absolute path of the
 #: test-owned typed request file (written by the test-owned executor
@@ -100,6 +143,10 @@ REQUEST_KEY_SET = frozenset(
 
 PORT_MODE_ISSUE = "issue"
 PORT_MODE_CONTROLLED_FAILURE = "controlled_failure"
+PORT_MODE_PERSIST_PREPARE = "persist_prepare"
+PORT_MODE_PERSIST_PREPARE_INVALID_RESULT = (
+    "persist_prepare_invalid_result"
+)
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
 
@@ -187,8 +234,11 @@ def _record_replay_stage_marker(marker: str) -> None:
 #: The exact ``trader`` module paths this fixture may ever import: the
 #: real pure ``trader.jobs`` contract package (its own package
 #: initializer runs for real — it contains only pure job/sidecar
-#: contract re-exports), the exact real application service module, and
-#: the exact real V3 store module. The three package initializers
+#: contract re-exports), the exact real application service module, the
+#: exact real V3 store module, and — for the additive V3-06B
+#: persist-prepare mode — the exact real PREPARE fact-producer,
+#: assembler, and persistence-service modules. The three package
+#: initializers
 #: ``trader``/``trader.application``/``trader.persistence`` are replaced
 #: by namespace stubs (see ``_install_v3_06a_namespace_stubs``), every
 #: facade re-export import stays unreachable, and every V2 module and
@@ -197,6 +247,9 @@ ALLOWED_TRADER_IMPORT_MODULES = (
     "trader.jobs",
     "trader.application.sidecar_intent_issuance",
     "trader.persistence.store",
+    "trader.application.sidecar_prepare_fact_producer",
+    "trader.application.sidecar_prepare_assembler",
+    "trader.application.sidecar_prepare_persistence",
 )
 
 #: The three package initializers whose execution this boundary forbids
@@ -373,7 +426,12 @@ def _load_request() -> dict:
             "the V3-06A typed-port request carries an unexpected field "
             "set; the application port fails closed"
         ) from None
-    if raw["port_mode"] not in (PORT_MODE_ISSUE, PORT_MODE_CONTROLLED_FAILURE):
+    if raw["port_mode"] not in (
+        PORT_MODE_ISSUE,
+        PORT_MODE_CONTROLLED_FAILURE,
+        PORT_MODE_PERSIST_PREPARE,
+        PORT_MODE_PERSIST_PREPARE_INVALID_RESULT,
+    ):
         raise ValueError(
             "the V3-06A typed-port request port_mode is outside the "
             "closed mode set; the application port fails closed"
@@ -498,6 +556,211 @@ def _invoke_application_service_once(request: dict) -> str:
     return result.disposition.value
 
 
+#: The fixed synthetic source identity of the one persist-prepare
+#: capture (a bare literal, never composed from request or store
+#: values).
+_PERSIST_PREPARE_SOURCE_ID = "source-0"
+
+#: The fixed synthetic candidate identity of the one persist-prepare
+#: capture (a bare literal, never composed from request or store
+#: values).
+_PERSIST_PREPARE_CANDIDATE_ID = "cand-0"
+
+#: The fixed synthetic code revision of the one persist-prepare
+#: assembly request (a bare literal, never a request or store value).
+_PERSIST_PREPARE_CODE_REVISION = "e" * 40
+
+#: The one fixed operational marker the persist-prepare port path
+#: returns: a bare literal carrying no record, token, path, captured
+#: or source text, disposition, or semantic claim.
+PERSIST_PREPARE_OPERATIONAL_MARKER = "persist_prepare_invoked_once"
+
+
+def _persist_prepare_once(request: dict) -> str:
+    """The one typed PREPARE-persistence application boundary (06B).
+
+    Installs the same three exact namespace-package stubs and proves
+    the requested isolated V3 store path lies outside the repository
+    checkout before reconstructing only the exact ``CandidateStore``
+    named in the test-owned request. Reads the requested registered
+    occurrence and its exact already existing sequence-1 PREPARE
+    INTENT prefix, mints one synthetic ready-candidate capture bound
+    to that exact durable scene (the fixed synthetic identities plus
+    cutoff/deadline/publish instants derived at fixed offsets from
+    the durable intent time), produces one genuine fact set through
+    the real ``trader.application.sidecar_prepare_fact_producer``
+    operation and one genuine ``SidecarPrepareAssemblyResult`` through
+    the real ``trader.application.sidecar_prepare_assembler``
+    operation in this flow-run process, and invokes the existing
+    ``SidecarPreparePersistenceService.persist_prepare`` exactly once
+    through the strict ``DailyReviewSidecarRepository`` port imported
+    from the exact ``trader.application.sidecar_prepare_persistence``
+    module. The returned C1 record is discarded — the only return
+    value is the one fixed operational marker — and the store handle
+    is closed on every path.
+    """
+
+    _install_v3_06a_namespace_stubs()
+    _require_store_path_outside_checkout(request)
+    from hashlib import sha256
+    from trader.application.sidecar_prepare_assembler import (
+        DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
+        AssembleSidecarPrepareManifestRequest,
+        assemble_sidecar_prepare_manifest,
+    )
+    from trader.application.sidecar_prepare_fact_producer import (
+        DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+        DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION,
+        PrepareCapturedSource,
+        PrepareSourceInventoryEntry,
+        ProduceDailyReviewPrepareFactsRequest,
+        produce_daily_review_prepare_facts,
+    )
+    from trader.application.sidecar_prepare_persistence import (
+        SidecarPreparePersistenceService,
+    )
+    from trader.persistence.store import CandidateStore
+
+    occurred_at = _parse_request_utc(request["occurred_at"])
+    store = CandidateStore.open(request["v3_store_path"])
+    try:
+        repository = store.sidecar_repository()
+        occurrence = repository.get(request["occurrence_id"])
+        if occurrence is None:
+            raise ValueError(
+                "the V3-06B typed-port request names an occurrence not "
+                "registered in the named store; the application port "
+                "fails closed"
+            ) from None
+        intent = occurrence.checkpoints[0]
+        intent_at = intent.occurred_at
+        capture = json.dumps(
+            {
+                "$schema": DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+                "source_id": _PERSIST_PREPARE_SOURCE_ID,
+                "occurrence_id": occurrence.occurrence_id,
+                "parent_job_fingerprint": (
+                    occurrence.parent_job_fingerprint
+                ),
+                "intent_checkpoint_id": intent.checkpoint_id,
+                "intent_fingerprint": intent.semantic_fingerprint,
+                "candidate": {
+                    "ordinal": 0,
+                    "candidate_id": _PERSIST_PREPARE_CANDIDATE_ID,
+                    "terminally_suppressed": False,
+                    "decision_cutoff": (
+                        intent_at + timedelta(hours=2)
+                    ).isoformat(),
+                    "deadline": (
+                        occurrence.parent_job.deadline_at
+                    ).isoformat(),
+                    "research": {
+                        "ranking": "home",
+                        "confidence": "medium",
+                        "evidence": [
+                            {
+                                "claim": "fixture claim",
+                                "source_url": "https://example.test/report",
+                                "source_name": "Fixture Wire",
+                                "published_at": (
+                                    intent_at + timedelta(hours=1)
+                                ).isoformat(),
+                                "supports": "home",
+                            }
+                        ],
+                    },
+                },
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
+        facts = produce_daily_review_prepare_facts(
+            ProduceDailyReviewPrepareFactsRequest(
+                producer_contract_version=(
+                    DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION
+                ),
+                occurrence=occurrence,
+                source_inventory=(
+                    PrepareSourceInventoryEntry(
+                        source_id=_PERSIST_PREPARE_SOURCE_ID,
+                        captured_sha256=sha256(capture).hexdigest(),
+                    ),
+                ),
+                captures=(
+                    PrepareCapturedSource(
+                        source_id=_PERSIST_PREPARE_SOURCE_ID,
+                        content_bytes=capture,
+                    ),
+                ),
+            )
+        ).fact_set
+        result = assemble_sidecar_prepare_manifest(
+            AssembleSidecarPrepareManifestRequest(
+                assembler_contract_version=(
+                    DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION
+                ),
+                occurrence=occurrence,
+                facts=facts,
+                expected_attempt_count=request["expected_attempt_count"],
+                occurred_at=occurred_at,
+                claim_token=request["claim_token"],
+                code_revision=_PERSIST_PREPARE_CODE_REVISION,
+            )
+        )
+        service = SidecarPreparePersistenceService(repository)
+        service.persist_prepare(result)
+        # Fixed successful boundary: the one application service call
+        # returned without raising, before the finally cleanup below
+        # runs (the marker is written only here, never on its raise
+        # paths).
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_SERVICE_CALL_RETURN)
+    finally:
+        store.close()
+        # Fixed successful boundary: the store close returned inside
+        # this finally cleanup; the marker is written only after that
+        # close returned, never when it raises.
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
+    return PERSIST_PREPARE_OPERATIONAL_MARKER
+
+
+def _persist_prepare_invalid_result_once(request: dict) -> None:
+    """The one confined fake-input rejection path of the 06B boundary.
+
+    The exact same fail-closed setup (namespace stubs, outside-checkout
+    proof, exact-module imports) reconstructs the named isolated store
+    and its strict repository, constructs the real
+    ``SidecarPreparePersistenceService``, and calls its existing
+    ``persist_prepare`` exactly once with the one deliberate fake
+    input ``None`` — the only non-genuine value anywhere in this
+    fixture. The service's own genuine-result validation raises the
+    existing fixed typed ``SidecarPrepareAssemblyRejection`` before
+    any durable port call, so nothing is read or written through the
+    repository; the store handle is closed on every path and no value
+    is returned (a return would itself be a contract breach the
+    caller fails closed on).
+    """
+
+    _install_v3_06a_namespace_stubs()
+    _require_store_path_outside_checkout(request)
+    from trader.application.sidecar_prepare_persistence import (
+        SidecarPreparePersistenceService,
+    )
+    from trader.persistence.store import CandidateStore
+
+    store = CandidateStore.open(request["v3_store_path"])
+    try:
+        SidecarPreparePersistenceService(
+            store.sidecar_repository()
+        ).persist_prepare(None)
+    finally:
+        store.close()
+        # Fixed successful boundary: the store close returned inside
+        # this finally cleanup; the marker is written only after that
+        # close returned, never when it raises.
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
+
+
 #: One flow-run process is allowed exactly one typed application-port
 #: invocation; the guard fails closed on any second invocation instead
 #: of letting an unbounded call pattern pass silently.
@@ -529,9 +792,34 @@ class V3_06ATypedSidecarIntentPort:
             )
         request = _load_request()
         _require_prefect_runtime_available(request)
-        if request["port_mode"] == PORT_MODE_CONTROLLED_FAILURE:
+        if request["port_mode"] != PORT_MODE_ISSUE:
             raise V3_06AFixedApplicationPortFailure
         return _invoke_application_service_once(request)
+
+    def persist_prepare_manifest(self) -> str:
+        # The additive V3-06B typed application-port path: the same
+        # one-call process guard, genuine-Prefect-context proof, and
+        # fixed non-sensitive controlled failure, routed to the one
+        # persist-prepare boundary whose only return value is the one
+        # fixed operational marker.
+        global _PORT_INVOCATIONS
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY)
+        _PORT_INVOCATIONS += 1
+        if _PORT_INVOCATIONS > 1:
+            raise AssertionError(
+                "the V3-06A typed application port was invoked more than "
+                "once in one flow-run process"
+            )
+        request = _load_request()
+        _require_prefect_runtime_available(request)
+        if request["port_mode"] == PORT_MODE_PERSIST_PREPARE_INVALID_RESULT:
+            _persist_prepare_invalid_result_once(request)
+            raise AssertionError(
+                "the V3-06B invalid-result helper unexpectedly returned"
+            )
+        if request["port_mode"] != PORT_MODE_PERSIST_PREPARE:
+            raise V3_06AFixedApplicationPortFailure
+        return _persist_prepare_once(request)
 
 
 @prefect.task(
@@ -567,6 +855,47 @@ def v3_06a_typed_sidecar_flow() -> None:
     # injects the one typed test-owned port object into its sole task.
     _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_ENTRY)
     typed_sidecar_intent_task(V3_06ATypedSidecarIntentPort())
+    # Fixed successful boundary: the sole task call returned in the
+    # flow; the marker is written immediately before the flow
+    # function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN)
+
+
+@prefect.task(
+    # The same pinned task-run-name discipline as the 06A sole task
+    # above: the exact frozen distinct 06B literal (never the
+    # V3-05F/05G name) pins the persisted task-run name with no
+    # generated suffix, so the 06B reader assertions stay exact.
+    name=FIXTURE_06B_FLOW_AND_TASK_NAME,
+    task_run_name=FIXTURE_06B_FLOW_AND_TASK_NAME,
+)
+def typed_sidecar_prepare_persistence_task(
+    port: V3_06ATypedSidecarIntentPort,
+) -> str:
+    # The sole 06B task: one typed persist-prepare application-port
+    # invocation whose only result is the one fixed operational
+    # marker — terminal COMPLETED/FAILED states are operational
+    # evidence only and no semantic outcome is created, validated,
+    # promoted, or inferred.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_ENTRY)
+    operational_marker = port.persist_prepare_manifest()
+    # Fixed success event: the port method returned without raising.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN)
+    # Fixed successful boundary: the task function body completed
+    # after its port invocation and success marker; the marker is
+    # written immediately before the task function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_FUNCTION_RETURN)
+    return operational_marker
+
+
+@prefect.flow(name=FIXTURE_06B_FLOW_AND_TASK_NAME)
+def v3_06b_persist_prepare_flow() -> None:
+    # The dedicated additive 06B flow: no parameters, the same one
+    # typed test-owned port object injected into its sole task, and
+    # the frozen distinct name so the 06A reader assertions stay
+    # exact.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_ENTRY)
+    typed_sidecar_prepare_persistence_task(V3_06ATypedSidecarIntentPort())
     # Fixed successful boundary: the sole task call returned in the
     # flow; the marker is written immediately before the flow
     # function returns.
