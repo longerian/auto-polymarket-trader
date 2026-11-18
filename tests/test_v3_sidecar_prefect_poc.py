@@ -14163,8 +14163,13 @@ def test_v3_06a_child_program_literals_stay_honest() -> None:
         f'cron="{_V3_06A_CRON}"',
         f'timezone="{_V3_06A_TIMEZONE}"',
         _V3_06A_FLOW_AND_TASK_NAME,
+        "path=flow_source_root",
+        "shutil.copyfile(",
     ):
         assert literal in _V3_06A_EXECUTOR_CHILD_SOURCE, literal
+    # The deployment path stays the staged flow-source root (the
+    # fixture copied there alone), never the repository checkout.
+    assert "path=repo_root" not in _V3_06A_EXECUTOR_CHILD_SOURCE
     for program in (
         _V3_06A_EXECUTOR_CHILD_SOURCE,
         _V3_06A_V3_READER_CHILD_SOURCE,
@@ -15701,6 +15706,7 @@ import inspect
 import json
 import os
 import pickle
+import shutil
 import socket
 import sqlite3
 import sys
@@ -16556,13 +16562,26 @@ async def _main():
             flow_id = uuid.uuid4()
             deployment_id = uuid.uuid4()
             schedule_id = uuid.uuid4()
+            # Stage only the fixture beneath the deployment's path —
+            # the runner's pull copies the staged file alone — while
+            # the entrypoint keeps the repo-original absolute file so
+            # the fixture's __file__-based repo resolution is
+            # unchanged.
+            fixture_relative_path = (
+                "tests/fixtures/v3_06a_typed_sidecar_port_fixture.py"
+            )
+            fixture_source_parts = fixture_relative_path.split("/")
+            flow_source_root = os.path.join(state_root, "flow-source")
+            os.makedirs(
+                os.path.join(flow_source_root, *fixture_source_parts[:-1]),
+                exist_ok=True,
+            )
+            shutil.copyfile(
+                os.path.join(repo_root, *fixture_source_parts),
+                os.path.join(flow_source_root, *fixture_source_parts),
+            )
             entrypoint = (
-                os.path.join(
-                    repo_root,
-                    "tests",
-                    "fixtures",
-                    "v3_06a_typed_sidecar_port_fixture.py",
-                )
+                os.path.join(repo_root, *fixture_source_parts)
                 + ":v3_06a_typed_sidecar_flow"
             )
             # The one test-owned deployment schedule keeps the
@@ -16585,7 +16604,7 @@ async def _main():
                         flow_id=flow_id,
                         name="typed-sidecar-application-port-poc-06a",
                         paused=False,
-                        path=repo_root,
+                        path=flow_source_root,
                         entrypoint=entrypoint,
                         work_queue_name="v3-06a-bounded-runner-queue",
                     )
