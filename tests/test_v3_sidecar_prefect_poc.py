@@ -8668,6 +8668,7 @@ def _v3_05f_child_status(
     role: str,
     returncode: int,
     payload: object,
+    allowed_stages: tuple = _V3_05F_PAYLOAD_STAGE_LABELS,
 ) -> str:
     """One bounded, secret-free status line for a failed 05F child.
 
@@ -8686,6 +8687,17 @@ def _v3_05f_child_status(
     a process-object chain (whose ``args`` embed the fixture secret).
     """
 
+    # ``allowed_stages`` (see the signature default) is an optional,
+    # default-preserving sanitation allowlist: every 05F/05G caller
+    # keeps the frozen default — the exact
+    # ``_V3_05F_PAYLOAD_STAGE_LABELS`` tuple — so its behavior is
+    # byte-for-byte identical to before the parameter existed, while a
+    # later section reusing this shared formatter (V3-06A) passes its
+    # OWN exact mirrored stage-allowlist tuple so its own fixed labels
+    # render by name instead of the ``unknown`` token. The frozen 05F
+    # tuple itself is never extended, and the fixed ``unknown`` token
+    # still replaces any stage outside whichever exact tuple the
+    # caller supplied.
     parts = [
         "role=" + role,
         "returncode=" + repr(int(returncode)),
@@ -8697,7 +8709,7 @@ def _v3_05f_child_status(
             "payload_stage="
             + (
                 stage
-                if stage in _V3_05F_PAYLOAD_STAGE_LABELS
+                if stage in allowed_stages
                 else "unknown"
             )
         )
@@ -9076,6 +9088,7 @@ def _spawn_v3_05f_child(
     deadline_seconds: int,
     cleanup_proof: _V3_05FCleanupProof,
     guard_root: Path | None = None,
+    result_mark: str = _V3_05F_CHILD_RESULT_MARK,
 ) -> tuple:
     """Run one 05F child under the isolation protocol and parse it.
 
@@ -9474,7 +9487,11 @@ def _spawn_v3_05f_child(
     result = subprocess.CompletedProcess(
         process.args, process.returncode, stdout, stderr
     )
-    marker = _V3_05F_CHILD_RESULT_MARK + role + " "
+    # ``result_mark`` lets a later section that reuses this exact spawn,
+    # guard, timeout-ownership, and natural-exit machinery (V3-06A)
+    # carry its own fixed child result-marker prefix; every 05F/05G
+    # caller keeps the frozen default.
+    marker = result_mark + role + " "
     payload = None
     for line in result.stdout.splitlines():
         if line.startswith(marker):
@@ -11565,3 +11582,6942 @@ def test_scheduled_execution_restart_before_claim_consumes_one_persisted_run(
         # fixed PID/state facts, and this temporary root is
         # deliberately preserved as evidence instead of being removed
         # while possibly still in use.
+
+
+# ---------------------------------------------------------------------------
+# V3-06A — the Prefect typed sidecar application-port vertical slice: one
+# bounded scheduled ``daily-review-sidecar`` run whose sole flow-run
+# process calls, through one explicitly injected typed test-owned
+# application port, the existing
+# ``SidecarNextIntentIssuanceService.issue_next_intent`` application
+# service over the strict ``DailyReviewSidecarRepository`` port of one
+# freshly initialized isolated V3 ``CandidateStore`` — exactly one
+# ``prepare`` ``INTENT`` issuance, its exact replay, one fixed
+# controlled application failure, and one test-controlled
+# missing/unavailable Prefect runtime reported as a fixed fail-closed
+# blocker before any application-port invocation. ADR:
+# docs/architecture/2026-11-02-v3-06a-prefect-typed-sidecar-port-adr.md
+# (isolated test-only vertical slice: no production behavior change, no
+# production caller, no change to trader/runtime/sidecar_prefect_poc.py,
+# no execution of PREPARE, no manifest publication, no Agent, no
+# ``completed`` checkpoint, and no semantic outcome is created,
+# validated, promoted, inferred, or claimed anywhere in this section).
+_V3_06A_FIXTURE_RELATIVE_PATH = (
+    "tests/fixtures/v3_06a_typed_sidecar_port_fixture.py"
+)
+_V3_06A_FLOW_ENTRYPOINT_ATTR = "v3_06a_typed_sidecar_flow"
+#: The frozen synthetic flow and sole-task name (the existing
+#: ``daily-review-sidecar`` literal this boundary extends, so the typed
+#: port slice shares one synthetic flow identity with the 05F/05G
+#: scheduled sidecar instead of introducing a new name).
+_V3_06A_FLOW_AND_TASK_NAME = "daily-review-sidecar"
+_V3_06A_DEPLOYMENT_NAME = "typed-sidecar-application-port-poc-06a"
+_V3_06A_DEPLOYMENT_SCHEDULE_SLUG = "v3-06a-sidecar-poc"
+_V3_06A_RUNNER_NAME = "v3-06a-bounded-runner"
+_V3_06A_WORK_QUEUE_NAME = "v3-06a-bounded-runner-queue"
+#: The frozen one-minute UTC cron of the one test-owned deployment
+#: schedule (deterministic in scope: every occurrence falls inside the
+#: pinned scheduler's PT5M scheduled-time horizon, and the first
+#: scheduled time stays bounded by the unchanged 120 s
+#: materialization-window check).
+_V3_06A_CRON = "* * * * *"
+_V3_06A_TIMEZONE = "UTC"
+_V3_06A_REQUEST_ENVIRONMENT_NAME = "V3_06A_TYPED_PORT_REQUEST"
+_V3_06A_REQUEST_FILE_NAME = "v3-06a-request.json"
+_V3_06A_V3_DB_FILE_NAME = "v3-store.db"
+_V3_06A_TERMINAL_STATE_TYPE = "COMPLETED"
+_V3_06A_TERMINAL_FAILURE_STATE_TYPE = "FAILED"
+_V3_06A_COMPLETED_STATE_NAME = "Completed"
+_V3_06A_FAILED_STATE_NAME = "Failed"
+_V3_06A_EXECUTOR_DEADLINE_SECONDS = 600
+
+#: The fixed allowlisted payload ``stage`` labels the V3-06A executor
+#: child may carry (mirrored verbatim inside the child program): the
+#: 05F locator plus the one additive ``v3-store-setup`` boundary; the
+#: scheduled-row observation stays ONE coarse label carrying its
+#: single bare exact expected-count assertion, and the runner span
+#: carries only its coarse construction label plus the one
+#: ``runner-poller-run-once`` instrumentation marker proving the
+#: pinned scheduled-poller ``run_once`` boundary ran — the temporary
+#: substage/context-entry diagnostics added across the earlier
+#: Codex rerun rounds were removed once the replay row's root cause
+#: was verified (the pinned ``Runner`` shutdown pause; ADR).
+_V3_06A_PAYLOAD_STAGE_LABELS = (
+    "imports-settings",
+    "v3-store-setup",
+    "db-fixture-setup",
+    "docket-scheduler",
+    "scheduled-row-observation",
+    "api-server-start",
+    "runner-construction",
+    "runner-deployment-registration",
+    "runner-start",
+    "runner-poller-run-once",
+    "runner-run-once-complete",
+    "post-run-count-check",
+    "terminal-observation",
+    "server-teardown",
+)
+
+_V3_06A_FINAL_PAYLOAD_STAGE = "server-teardown"
+
+#: The closed sets behind the 06A-only safe post-run diagnostic
+#: appendix: exactly five count keys (each value a true ``int`` within
+#: ``0..3``), two state-sequence fields (exact ``list`` of at most
+#: three literals drawn from the frozen state tuple), and the crash
+#: classification triple (one closed-set category, at most three
+#: validated base-10 exit codes, and at most three strict-lowercase
+#: 64-hex exception-class fingerprints). The executor
+#: status below renders the diagnostic only after every field passes
+#: this contract; any invalid or missing field leaves the unchanged
+#: sanitized shared 05F base status.
+_V3_06A_DIAGNOSTIC_COUNT_KEYS = (
+    "flow",
+    "flow_run",
+    "task_run",
+    "deployment",
+    "deployment_schedule",
+)
+_V3_06A_DIAGNOSTIC_STATE_LABELS = (
+    "COMPLETED",
+    "CRASHED",
+    "FAILED",
+    "SCHEDULED",
+    "RUNNING",
+    "PENDING",
+    "UNKNOWN",
+)
+#: Closed-set safe flow-crash categories for the 06A post-run
+#: diagnostic: ``none`` (no CRASHED flow_run_state rows), ``process_exit``
+#: (every selected crash message matched the pinned Prefect 3.8.8
+#: non-zero-exit template), ``runner_start_failure`` (every message matched
+#: the fixed process-start prefix), one of the eight fixed
+#: ``exception_*`` labels (every message matched the pinned Prefect
+#: 3.8.8 generic crashed-state template — fixed prefix, one
+#: allowlisted exception class, and the ``": "`` separator — and all
+#: mapped to that one class's label), one of the five fixed-message
+#: labels (every message matched one of the four exact source-verified
+#: Prefect 3.8.8 crashed-state branches — runtime cancellation,
+#: interrupt signal, termination signal, or Python system exit — or
+#: one of the two pinned httpx transport templates collapsed to the
+#: one static ``exception_server_contact`` label: the fixed
+#: server-contact prefix with a nonempty dynamic suffix, or the exact
+#: Request-to-url shape with its required separator, nonempty suffix,
+#: and trailing period; the url and the entire dynamic suffix are
+#: always discarded), ``exception_unlisted`` (every
+#: message matched that same pinned template with a syntactically
+#: valid ASCII Python exception-class identifier OUTSIDE the
+#: eight-name allowlist — one static category whose rows each
+#: contribute the SHA-256 fingerprint of their class identifier only
+#: to the bounded ``flow_crash_exception_class_hashes`` list, never
+#: the identifier itself and never the dynamic suffix),
+#: ``other_crash`` (none matched), ``mixed`` (only some matched;
+#: unlisted-class fingerprints collected along the way may still be
+#: reported), and ``unavailable`` (query or parse failure). The child
+#: checks fixed runner, crashed-state, and server-contact templates
+#: then discards each message, so only these labels, bounded
+#: validated base-10 exit codes, and bounded strict-lowercase 64-hex
+#: class fingerprints ever reach the diagnostic surface. The
+#: category/hash pairing is enforced too: ``exception_unlisted``
+#: carries one to three fingerprints, ``mixed`` at most three, and
+#: every other category none.
+_V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES = (
+    "none",
+    "process_exit",
+    "runner_start_failure",
+    "exception_os_error",
+    "exception_timeout_error",
+    "exception_runtime_error",
+    "exception_connection_error",
+    "exception_cancelled_error",
+    "exception_keyboard_interrupt",
+    "exception_memory_error",
+    "exception_recursion_error",
+    "exception_runtime_cancelled",
+    "exception_interrupt_signal",
+    "exception_termination_signal",
+    "exception_system_exit",
+    "exception_server_contact",
+    "exception_unlisted",
+    "other_crash",
+    "mixed",
+    "unavailable",
+)
+
+
+#: The fixed replay stage-trace marker labels written beneath
+#: PREFECT_HOME (the scenario state root) when the child environment
+#: gates V3_06A_REPLAY_STAGE_TRACE on replay mode: the closed name
+#: set of nine fixture labels plus fixed engine-side context and
+#: boundary labels: one context-create marker before fixture flow,
+#: engine_run_flow_return, one metrics-exit variant, and one
+#: signals-exit variant per valid block. Repeat-exit is recognized
+#: but invalid as a block position, for classifying repeated exits.
+#: The per-block written order is the positions tuple below.
+#: The four fixed successful-boundary fixture labels
+#: (``service_call_return``, ``store_close_complete``,
+#: ``task_function_return``, ``flow_function_return``) split the
+#: replay tail into deterministic success points: the marker sequence
+#: seen on the next replay run distinguishes an engine failure before
+#: the typed application method returns (sequence stops at
+#: ``port_method_entry`` or between it and ``port_success_return``),
+#: while the store closes (between ``service_call_return`` and
+#: ``store_close_complete``), while the task/flow function bodies
+#: finish (between ``port_success_return`` and
+#: ``flow_function_return``), or after both function bodies returned
+#: (the block still ends at ``flow_function_return``). The engine
+#: import-boundary positions then split the engine-main window after
+#: the fixture flow body returned: ``engine_run_flow_return`` is
+#: appended only after the pinned 3.8.8 engine main's
+#: ``flow_engine.run_flow`` call returned normally, and one of the
+#: two metrics-exit variants only after the engine main's
+#: ``RunMetrics`` context exited normally —
+#: ``engine_run_metrics_exit_clean`` when the proxy ``__exit__``
+#: received no exception (its exception-type argument is None) and
+#: ``engine_run_metrics_exit_body_exception`` when it received one
+#: (that argument is not None — the variant discloses only that fact,
+#: never the exception's type or any other field) — so a block ending
+#: at ``flow_function_return`` localizes the failure inside
+#: ``flow_engine.run_flow`` after the fixture flow body returned, a
+#: block reaching ``engine_run_flow_return`` but ending before either
+#: variant localizes it after ``run_flow`` returned but before or
+#: inside the result drive (``_drive_run_flow_result``) or the metrics
+#: context exit, a block closing in the body-exception variant (with
+#: the process sequence still ending in an engine error marker and
+#: ``engine_main_exception``) localizes a ``run_flow`` /
+#: ``_drive_run_flow_result`` body exception propagated through the
+#: ``RunMetrics`` context boundary, and a block closing in the clean
+#: variant (with the process sequence still ending in
+#: ``engine_main_exception``) localizes the failure after the metrics
+#: context exited without a body exception, into the context-exit
+#: aftermath and the outer engine handling. The two fixed
+#: signals-exit variants then close the block after the metrics
+#: variant: the pinned 3.8.8 engine main wraps its whole body in
+#: ``with handle_engine_signals(flow_run_id):``, and the probe-side
+#: signals proxy records one of the two variants at that context
+#: boundary's input — before delegating to the original ``__exit__``
+#: — selected solely by whether the boundary's exception-type
+#: argument is None, so a pinned handler that catches the body
+#: exception and raises its own SystemExit still leaves the fixed
+#: input marker; ``engine_signals_exit_clean`` means the outer
+#: boundary received no body exception (localizing any later failure
+#: after that boundary, into the original exit's own no-exception
+#: path and the module/interpreter teardown), and
+#: ``engine_signals_exit_body_exception`` means it received one
+#: (disclosing only that fact, never its type or any other field)
+#: despite the metrics context having exited cleanly — localizing
+#: the exception into the exit machinery between the two context
+#: boundaries — while a block ending at the metrics variant with no
+#: signals marker at all localizes a hard process death before the
+#: outer boundary was ever reached.
+_V3_06A_REPLAY_STAGE_MARKER_LABELS = (
+    "engine_signals_context_create",
+    "engine_metrics_import_hook_seen",
+    "engine_metrics_wrap_module_missing",
+    "engine_metrics_wrap_factory_missing",
+    "engine_metrics_wrap_install_failed",
+    "engine_metrics_wrap_installed",
+    "engine_metrics_wrap_already_armed",
+    "engine_run_metrics_factory_enter",
+    "engine_run_metrics_factory_return",
+    "engine_run_metrics_enter_return",
+    "module_import",
+    "flow_entry",
+    "task_entry",
+    "port_method_entry",
+    "service_call_return",
+    "store_close_complete",
+    "port_success_return",
+    "task_function_return",
+    "flow_function_return",
+    "engine_run_flow_return",
+    "engine_run_metrics_exit_clean",
+    "engine_run_metrics_exit_body_exception",
+    "engine_signals_exit_clean",
+    "engine_signals_exit_body_exception",
+    "engine_signals_exit_repeat",
+)
+
+#: Each block starts with signals-context creation, then the metrics
+#: import hook and one first wrap outcome, then a second metrics
+#: import hook sighting whose runtime wrapper outcome is the fixed
+#: already-armed marker. Module import follows before the three
+#: metrics factory entry/return and __enter__ events, then the
+#: fixture flow and nine fixture stages, then the engine run-flow
+#: boundary and one metrics- and signals-exit variant. Repeat-exit
+#: is closed but never a valid position.
+_V3_06A_REPLAY_STAGE_BLOCK_POSITIONS = (
+    ("engine_signals_context_create",),
+    ("engine_metrics_import_hook_seen",),
+    (
+        "engine_metrics_wrap_module_missing",
+        "engine_metrics_wrap_factory_missing",
+        "engine_metrics_wrap_install_failed",
+        "engine_metrics_wrap_installed",
+        "engine_metrics_wrap_already_armed",
+    ),
+    ("engine_metrics_import_hook_seen",),
+    ("engine_metrics_wrap_already_armed",),
+    ("module_import",),
+    ("engine_run_metrics_factory_enter",),
+    ("engine_run_metrics_factory_return",),
+    ("engine_run_metrics_enter_return",),
+    ("flow_entry",),
+    ("task_entry",),
+    ("port_method_entry",),
+    ("service_call_return",),
+    ("store_close_complete",),
+    ("port_success_return",),
+    ("task_function_return",),
+    ("flow_function_return",),
+    ("engine_run_flow_return",),
+    (
+        "engine_run_metrics_exit_clean",
+        "engine_run_metrics_exit_body_exception",
+    ),
+    (
+        "engine_signals_exit_clean",
+        "engine_signals_exit_body_exception",
+    ),
+)
+
+#: Two blocks of twenty accepted positions are the maximum trace.
+_V3_06A_REPLAY_STAGE_MARKER_BOUND = 40
+
+#: The replay stage-marker trace read limit: the list bound over
+#: newline-terminated ASCII lines of at most the longest fixed label,
+#: plus one sentinel byte — a read that returns the full limit proves
+#: the trace is oversized.
+_V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT = (
+    _V3_06A_REPLAY_STAGE_MARKER_BOUND
+    * (max(len(label) for label in _V3_06A_REPLAY_STAGE_MARKER_LABELS) + 1)
+    + 1
+)
+
+#: The closed stage-trace status literals behind the fixed
+#: supplementary replay diagnostic below: exactly one literal per
+#: branch of the bounded trace read and its strict validation, so a
+#: collapsed empty marker list is never ambiguous again —
+#: ``unavailable`` (the fixed trace path could not be opened or
+#: read), ``empty`` (a zero-byte trace), ``truncated`` (content
+#: missing the writer's final newline — a torn final write, not a
+#: sequence failure), ``malformed`` (bytes that cannot decode as the
+#: ASCII fixed-label lines the writer produces), ``oversized`` (a
+#: read that returned the full limit, so the sentinel byte exists),
+#: ``invalid_sequence`` (a decoded sequence the strict full-list
+#: fixed label/order validator rejects), and ``valid`` (one it
+#: accepts). The status is one fixed literal only; no trace text,
+#: byte, read error detail, or errno ever joins it.
+_V3_06A_REPLAY_STAGE_TRACE_STATUSES = (
+    "unavailable",
+    "empty",
+    "truncated",
+    "malformed",
+    "oversized",
+    "invalid_sequence",
+    "valid",
+)
+
+#: Closed stage-family groups for first-rejected-line classification:
+#: each fixture stage, run-flow boundary, metrics exit variants, the
+#: metrics import-hook marker, each metrics wrap state, each metrics
+#: factory/enter event, signals context creation, each signals-exit
+#: variant, and repeated exit. Group membership selects a fixed
+#: reason; the rejected label itself is never surfaced.
+_V3_06A_REPLAY_STAGE_TRACE_MODULE_IMPORT_LABELS = (
+    "module_import",
+)
+_V3_06A_REPLAY_STAGE_TRACE_FLOW_ENTRY_LABELS = (
+    "flow_entry",
+)
+_V3_06A_REPLAY_STAGE_TRACE_TASK_ENTRY_LABELS = (
+    "task_entry",
+)
+_V3_06A_REPLAY_STAGE_TRACE_PORT_METHOD_ENTRY_LABELS = (
+    "port_method_entry",
+)
+_V3_06A_REPLAY_STAGE_TRACE_SERVICE_CALL_RETURN_LABELS = (
+    "service_call_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_STORE_CLOSE_COMPLETE_LABELS = (
+    "store_close_complete",
+)
+_V3_06A_REPLAY_STAGE_TRACE_PORT_SUCCESS_RETURN_LABELS = (
+    "port_success_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_TASK_FUNCTION_RETURN_LABELS = (
+    "task_function_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_FLOW_FUNCTION_RETURN_LABELS = (
+    "flow_function_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_RUN_FLOW_BOUNDARY_LABELS = (
+    "engine_run_flow_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_EXIT_LABELS = (
+    "engine_run_metrics_exit_clean",
+    "engine_run_metrics_exit_body_exception",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_IMPORT_HOOK_SEEN_LABELS = (
+    "engine_metrics_import_hook_seen",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_MODULE_MISSING_LABELS = (
+    "engine_metrics_wrap_module_missing",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_FACTORY_MISSING_LABELS = (
+    "engine_metrics_wrap_factory_missing",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_INSTALL_FAILED_LABELS = (
+    "engine_metrics_wrap_install_failed",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_INSTALLED_LABELS = (
+    "engine_metrics_wrap_installed",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_ALREADY_ARMED_LABELS = (
+    "engine_metrics_wrap_already_armed",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_FACTORY_ENTER_LABELS = (
+    "engine_run_metrics_factory_enter",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_FACTORY_RETURN_LABELS = (
+    "engine_run_metrics_factory_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_METRICS_ENTER_RETURN_LABELS = (
+    "engine_run_metrics_enter_return",
+)
+_V3_06A_REPLAY_STAGE_TRACE_SIGNALS_CONTEXT_CREATE_LABELS = (
+    "engine_signals_context_create",
+)
+_V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_CLEAN_LABELS = (
+    "engine_signals_exit_clean",
+)
+_V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_BODY_EXCEPTION_LABELS = (
+    "engine_signals_exit_body_exception",
+)
+_V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_REPEAT_LABELS = (
+    "engine_signals_exit_repeat",
+)
+
+#: The closed first-rejected-line reason literals behind the fixed
+#: supplementary replay diagnostic below, emitted only beside the
+#: ``invalid_sequence`` status: exactly one literal per branch of the
+#: classification of the single decoded trace line at the end of the
+#: already validated prefix — ``empty_label`` (that line is exactly
+#: the empty string), ``unknown_label`` (it is not a member of the
+#: closed marker label set above), ``third_block`` (it is
+#: ``engine_signals_context_create`` and the validated prefix already
+#: carries the two context-create openers the replay bound allows, so this
+#: line would open a third block), ``module_import_marker`` /
+#: ``flow_entry_marker`` / ``task_entry_marker`` /
+#: ``port_method_entry_marker`` / ``service_call_return_marker`` /
+#: ``store_close_complete_marker`` / ``port_success_return_marker`` /
+#: ``task_function_return_marker`` / ``flow_function_return_marker`` /
+#: ``run_flow_boundary`` / ``metrics_exit_variant`` /
+#: ``metrics_import_hook_seen_marker`` /
+#: ``metrics_wrap_module_missing_marker`` /
+#: ``metrics_wrap_factory_missing_marker`` /
+#: ``metrics_wrap_install_failed_marker`` /
+#: ``metrics_wrap_installed_marker`` /
+#: ``metrics_wrap_already_armed_marker`` /
+#: ``metrics_factory_enter_marker`` / ``metrics_factory_return_marker`` /
+#: ``metrics_enter_return_marker`` /
+#: ``signals_context_create_marker`` / ``signals_exit_clean_marker`` /
+#: ``signals_exit_body_exception_marker`` /
+#: ``signals_exit_repeat_marker`` (any other closed-set
+#: label at that rejected position, named by its closed membership
+#: in exactly one of the twenty-four fixed stage-family label
+#: groups above; each fixture stage and each metrics and signals
+#: lifecycle label has its own group), and
+#: ``unclassified`` (the fixed fallback for a first rejected line
+#: that cannot be classified under those closed comparisons — a
+#: closed-set label in none of the groups). The reason is one fixed
+#: literal only; the group name is the sole surfaced value: the
+#: rejected line itself is never stringified, interpolated, logged,
+#: or emitted, and never joins the reason or any other surface.
+_V3_06A_REPLAY_STAGE_TRACE_INVALID_REASONS = (
+    "empty_label",
+    "unknown_label",
+    "third_block",
+    "module_import_marker",
+    "flow_entry_marker",
+    "task_entry_marker",
+    "port_method_entry_marker",
+    "service_call_return_marker",
+    "store_close_complete_marker",
+    "port_success_return_marker",
+    "task_function_return_marker",
+    "flow_function_return_marker",
+    "run_flow_boundary",
+    "metrics_exit_variant",
+    "metrics_import_hook_seen_marker",
+    "metrics_wrap_module_missing_marker",
+    "metrics_wrap_factory_missing_marker",
+    "metrics_wrap_install_failed_marker",
+    "metrics_wrap_installed_marker",
+    "metrics_wrap_already_armed_marker",
+    "metrics_factory_enter_marker",
+    "metrics_factory_return_marker",
+    "metrics_enter_return_marker",
+    "signals_context_create_marker",
+    "signals_exit_clean_marker",
+    "signals_exit_body_exception_marker",
+    "signals_exit_repeat_marker",
+    "unclassified",
+)
+
+
+def _v3_06a_validate_replay_stage_markers(markers):
+    # Bounded two-block sequence validation shared by the trace read and
+    # the collapsed post-run diagnostic: the only accepted trace is up
+    # to two process blocks, each block a prefix of the fixed stage
+    # positions above — the block closes with exactly one of the two
+    # fixed metrics-exit variants after ``engine_run_flow_return``,
+    # then exactly one of the two fixed signals-exit variants —
+    # a fresh signals-context creation opens the next block even when the
+    # previous block ended early, and two replay cycles are the
+    # maximum. Returns the marker list unchanged, or ``None`` so each
+    # caller can collapse to its sanitized fallback.
+    if (
+        type(markers) is not list
+        or len(markers) > _V3_06A_REPLAY_STAGE_MARKER_BOUND
+    ):
+        return None
+    positions = _V3_06A_REPLAY_STAGE_BLOCK_POSITIONS
+    block_count = 0
+    order_pos = 0
+    for marker in markers:
+        if type(marker) is not str:
+            return None
+        if order_pos >= len(positions):
+            # The previous block already closed at its signals-exit
+            # variant; only a fresh leading marker may follow.
+            if marker != positions[0][0]:
+                return None
+            block_count += 1
+            order_pos = 0
+        elif order_pos and marker == positions[0][0]:
+            # A fresh leading marker opens the next block even when the
+            # previous block ended early; a third block never fits the
+            # two replay cycles.
+            block_count += 1
+            order_pos = 0
+        if block_count > 2:
+            return None
+        if marker not in positions[order_pos]:
+            return None
+        order_pos += 1
+        if block_count == 0:
+            block_count = 1
+    return markers
+
+
+def _v3_06a_read_replay_stage_markers(state_root):
+    # Replay-only trace read from the fixed path beneath the state root:
+    # one bounded binary read, then the strict ASCII, termination, and
+    # block-order validation above; a missing, unreadable, oversized,
+    # unterminated, non-ASCII, or malformed trace collapses to an empty
+    # marker list — file contents and malformed values never surface.
+    try:
+        with open(
+            os.path.join(state_root, "v3_06a_replay_stage_trace.log"),
+            "rb",
+        ) as trace_handle:
+            trace_bytes = trace_handle.read(
+                _V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT
+            )
+    except OSError:
+        return []
+    if len(trace_bytes) == _V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT:
+        # Only an oversized trace can supply the sentinel byte.
+        return []
+    if not trace_bytes.endswith(b"\n"):
+        # The writer terminates every marker line; anything else is an
+        # empty or truncated trace.
+        return []
+    try:
+        trace_lines = trace_bytes[:-1].decode("ascii").split("\n")
+    except UnicodeDecodeError:
+        return []
+    markers = _v3_06a_validate_replay_stage_markers(trace_lines)
+    return [] if markers is None else markers
+
+
+def _v3_06a_replay_stage_trace_valid_prefix(trace_lines):
+    # The supplementary prefix for a sequence-rejected trace: the
+    # longest leading run of decoded trace lines that passes the
+    # strict fixed label/order validator above. That validator is a
+    # per-marker state machine, so acceptance is prefix-monotone — a
+    # rejected run can never pass again by growing — and the longest
+    # passing run ends exactly before the first invalid marker. It is
+    # found here by binary search over prefix lengths that re-invokes
+    # the unchanged validator itself (no duplicated order logic), so
+    # every exposed entry is an already-accepted fixed label in
+    # accepted order; the first invalid marker and everything after
+    # it never enter the result.
+    low = 0
+    high = min(len(trace_lines), _V3_06A_REPLAY_STAGE_MARKER_BOUND)
+    while low < high:
+        midpoint = (low + high + 1) // 2
+        if (
+            _v3_06a_validate_replay_stage_markers(trace_lines[:midpoint])
+            is None
+        ):
+            high = midpoint - 1
+        else:
+            low = midpoint
+    return trace_lines[:low]
+
+
+def _v3_06a_replay_stage_trace_invalid_reason(trace_lines, valid_prefix):
+    # The fixed closed reason for the first rejected line of a
+    # sequence-rejected trace: the single decoded line at the end of
+    # the already validated prefix above — and nothing else — is
+    # inspected, and only with the closed comparisons (exact
+    # empty-string equality, membership in the fixed marker label
+    # set, and, for ``engine_signals_context_create``, whether the
+    # validated prefix already carries the two context-create openers the
+    # replay bound allows, so this line would open a third block),
+    # then closed membership in exactly one of the twenty-four fixed
+    # stage-family label groups above, including singleton groups
+    # for each fixture stage, the metrics import-hook marker, each
+    # metrics wrap state, the three metrics factory/enter lifecycle
+    # markers, signals-context creation, and each signals-exit marker. The
+    # surfaced group
+    # name — a
+    # fixed reason literal — is the only value the classification
+    # ever discloses about the rejected line: the line itself is
+    # never stringified, interpolated, logged, or emitted, and never
+    # enters any result, message, or error.
+    index = len(valid_prefix)
+    if index >= len(trace_lines):
+        # Unreachable through the status reader below (a rejected
+        # full list always has a line past its longest valid prefix);
+        # the fixed fallback keeps the reason closed under any
+        # reuse.
+        return "unclassified"
+    rejected_line = trace_lines[index]
+    if rejected_line == "":
+        return "empty_label"
+    if rejected_line not in _V3_06A_REPLAY_STAGE_MARKER_LABELS:
+        return "unknown_label"
+    if (
+        rejected_line == "engine_signals_context_create"
+        and valid_prefix.count("engine_signals_context_create") == 2
+    ):
+        # Both replay blocks are already open in the validated
+        # prefix; this line would open a third the bound never
+        # allows.
+        return "third_block"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_MODULE_IMPORT_LABELS:
+        return "module_import_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_FLOW_ENTRY_LABELS:
+        return "flow_entry_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_TASK_ENTRY_LABELS:
+        return "task_entry_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_PORT_METHOD_ENTRY_LABELS:
+        return "port_method_entry_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_SERVICE_CALL_RETURN_LABELS:
+        return "service_call_return_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_STORE_CLOSE_COMPLETE_LABELS:
+        return "store_close_complete_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_PORT_SUCCESS_RETURN_LABELS:
+        return "port_success_return_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_TASK_FUNCTION_RETURN_LABELS:
+        return "task_function_return_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_FLOW_FUNCTION_RETURN_LABELS:
+        return "flow_function_return_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_RUN_FLOW_BOUNDARY_LABELS:
+        return "run_flow_boundary"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_EXIT_LABELS:
+        return "metrics_exit_variant"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_IMPORT_HOOK_SEEN_LABELS:
+        return "metrics_import_hook_seen_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_MODULE_MISSING_LABELS:
+        return "metrics_wrap_module_missing_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_FACTORY_MISSING_LABELS:
+        return "metrics_wrap_factory_missing_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_INSTALL_FAILED_LABELS:
+        return "metrics_wrap_install_failed_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_INSTALLED_LABELS:
+        return "metrics_wrap_installed_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_METRICS_WRAP_ALREADY_ARMED_LABELS:
+        return "metrics_wrap_already_armed_marker"
+    if rejected_line in (
+        _V3_06A_REPLAY_STAGE_TRACE_METRICS_FACTORY_ENTER_LABELS
+    ):
+        return "metrics_factory_enter_marker"
+    if rejected_line in (
+        _V3_06A_REPLAY_STAGE_TRACE_METRICS_FACTORY_RETURN_LABELS
+    ):
+        return "metrics_factory_return_marker"
+    if rejected_line in (
+        _V3_06A_REPLAY_STAGE_TRACE_METRICS_ENTER_RETURN_LABELS
+    ):
+        return "metrics_enter_return_marker"
+    if rejected_line in (
+        _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_CONTEXT_CREATE_LABELS
+    ):
+        return "signals_context_create_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_CLEAN_LABELS:
+        return "signals_exit_clean_marker"
+    if rejected_line in (
+        _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_BODY_EXCEPTION_LABELS
+    ):
+        return "signals_exit_body_exception_marker"
+    if rejected_line in _V3_06A_REPLAY_STAGE_TRACE_SIGNALS_EXIT_REPEAT_LABELS:
+        return "signals_exit_repeat_marker"
+    return "unclassified"
+
+
+def _v3_06a_read_replay_stage_trace_status(state_root):
+    # Fixed supplementary stage-trace classification: the same one
+    # bounded binary read of the same fixed trace path as the
+    # collapsed reader above (which stays unchanged for the accepted
+    # marker list), classified instead into exactly one closed status
+    # literal per read branch, plus — only when the strict validator
+    # rejected the decoded sequence — the longest valid-marker prefix
+    # above and the fixed closed reason for the single first
+    # rejected line past that prefix. Every other branch exposes no
+    # prefix and no reason at all. Nothing beyond the status literal,
+    # that already-validated prefix, and that one reason literal
+    # ever surfaces: the first invalid marker, any other trace text,
+    # and any read failure detail stay discarded.
+    try:
+        with open(
+            os.path.join(state_root, "v3_06a_replay_stage_trace.log"),
+            "rb",
+        ) as trace_handle:
+            trace_bytes = trace_handle.read(
+                _V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT
+            )
+    except OSError:
+        return "unavailable", [], None
+    if len(trace_bytes) == _V3_06A_REPLAY_STAGE_MARKER_READ_LIMIT:
+        # Only an oversized trace can supply the sentinel byte.
+        return "oversized", [], None
+    if not trace_bytes:
+        return "empty", [], None
+    if not trace_bytes.endswith(b"\n"):
+        # The writer terminates every marker line; unterminated
+        # content is a torn final write, not a sequence failure.
+        return "truncated", [], None
+    try:
+        trace_lines = trace_bytes[:-1].decode("ascii").split("\n")
+    except UnicodeDecodeError:
+        return "malformed", [], None
+    markers = _v3_06a_validate_replay_stage_markers(trace_lines)
+    if markers is None:
+        valid_prefix = _v3_06a_replay_stage_trace_valid_prefix(trace_lines)
+        return (
+            "invalid_sequence",
+            valid_prefix,
+            _v3_06a_replay_stage_trace_invalid_reason(
+                trace_lines, valid_prefix
+            ),
+        )
+    return "valid", [], None
+
+
+def _v3_06a_attach_replay_stage_markers(payload, state_root):
+    # Attach the validated marker list only to an already-present
+    # collapsed post-run diagnostic; a child result without one is left
+    # untouched for the sanitized assertions that follow. The fixed
+    # stage-trace status literal joins it, with the supplementary
+    # longest-valid-marker prefix and the fixed closed first-
+    # rejected-line reason attached only when the strict sequence
+    # validation rejected the trace — every other status exposes no
+    # prefix and no reason at all.
+    if not isinstance(payload, dict):
+        return
+    diagnostic = payload.get("post_run_diagnostic")
+    if not isinstance(diagnostic, dict):
+        return
+    diagnostic["replay_stage_markers"] = _v3_06a_read_replay_stage_markers(
+        state_root
+    )
+    (
+        stage_trace_status,
+        valid_prefix,
+        invalid_reason,
+    ) = _v3_06a_read_replay_stage_trace_status(state_root)
+    diagnostic["replay_stage_trace_status"] = stage_trace_status
+    if stage_trace_status == "invalid_sequence":
+        diagnostic["replay_stage_trace_valid_prefix"] = valid_prefix
+        diagnostic["replay_stage_trace_invalid_reason"] = invalid_reason
+
+
+#: The fixed replay process-bootstrap marker labels the replay-only
+#: test-owned sitecustomize probe writes beneath PREFECT_HOME (the
+#: scenario state root): one ``python_start`` per probe-loading child
+#: interpreter, then the wrapped engine-main entry, exactly one
+#: engine-error category marker (one of the seventeen closed
+#: exception-family categories or the fixed none category), and
+#: exactly one terminal outcome marker.
+_V3_06A_REPLAY_PROCESS_MARKER_LABELS = (
+    "python_start",
+    "engine_main_enter",
+    "engine_error_import",
+    "engine_error_input",
+    "engine_error_file_missing",
+    "engine_error_permission",
+    "engine_error_connection",
+    "engine_error_timeout",
+    "engine_error_os_permission",
+    "engine_error_os_missing_path",
+    "engine_error_os_network",
+    "engine_error_os_resource",
+    "engine_error_os_other",
+    "engine_error_os_unavailable",
+    "engine_error_os_process",
+    "engine_error_os_errno_unmapped",
+    "engine_error_os_errno_unavailable",
+    "engine_error_runtime",
+    "engine_error_other",
+    "engine_error_none",
+    "engine_main_return",
+    "engine_main_exception",
+)
+
+#: The per-process block positions of the bootstrap marker list: each
+#: block is the interpreter-start marker, then the engine-entry marker,
+#: then exactly one engine-error category marker (one of the seventeen
+#: closed exception-family categories, or the fixed none category when
+#: the engine main ends without a classified exception record), then
+#: at most one of the two fixed terminal outcome markers.
+_V3_06A_REPLAY_PROCESS_BLOCK_POSITIONS = (
+    ("python_start",),
+    ("engine_main_enter",),
+    (
+        "engine_error_import",
+        "engine_error_input",
+        "engine_error_file_missing",
+        "engine_error_permission",
+        "engine_error_connection",
+        "engine_error_timeout",
+        "engine_error_os_permission",
+        "engine_error_os_missing_path",
+        "engine_error_os_network",
+        "engine_error_os_resource",
+        "engine_error_os_other",
+        "engine_error_os_unavailable",
+        "engine_error_os_process",
+        "engine_error_os_errno_unmapped",
+        "engine_error_os_errno_unavailable",
+        "engine_error_runtime",
+        "engine_error_other",
+        "engine_error_none",
+    ),
+    ("engine_main_return", "engine_main_exception"),
+)
+
+#: The replay process-bootstrap marker list bound: two child processes
+#: (one per replay cycle) of at most four markers each.
+_V3_06A_REPLAY_PROCESS_MARKER_BOUND = 8
+
+#: The replay process-bootstrap trace read limit: the list bound over
+#: newline-terminated ASCII lines of at most the longest fixed label,
+#: plus one sentinel byte — a read that returns the full limit proves
+#: the trace is oversized.
+_V3_06A_REPLAY_PROCESS_MARKER_READ_LIMIT = (
+    _V3_06A_REPLAY_PROCESS_MARKER_BOUND
+    * (max(len(label) for label in _V3_06A_REPLAY_PROCESS_MARKER_LABELS) + 1)
+    + 1
+)
+
+#: The replay process-bootstrap probe directory and trace file names
+#: beneath the scenario state root (both mirrored verbatim inside the
+#: executor child source and the probe source below).
+_V3_06A_REPLAY_PROCESS_PROBE_DIR_NAME = "v3_06a_replay_process_probe"
+_V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME = "v3_06a_replay_process_trace.log"
+
+#: The fixed sitecustomize source of the replay-only process-bootstrap
+#: probe, written verbatim beneath the scenario's temporary state root
+#: (test-owned temp state only, never the repository or the user home)
+#: and loaded only by Python processes started inside a replay
+#: ``Runner.start(run_once=True)`` window — the executor prefixes its
+#: directory onto PYTHONPATH for exactly those windows, so the executor
+#: interpreter itself, the already-started API server, and every
+#: non-replay child never import it. Its entire behavior is fixed: one
+#: ``python_start`` marker at load, a ``logging.Logger.handle`` wrap
+#: that records one fixed engine-error category marker for the first
+#: record of the exact ``prefect.engine`` logger carrying a valid
+#: ``exc_info`` tuple — classifying only the exception type at
+#: ``exc_info[0]`` via ``issubclass`` against the fixed families
+#: (ImportError, ValueError, OSError, RuntimeError; every other type
+#: maps to the closed catch-all category) and, when only the generic
+#: OSError family matches, comparing the exception value itself
+#: solely through ``isinstance`` against the closed allowlist of
+#: built-in OSError subclasses (BlockingIOError,
+#: InterruptedError, NotADirectoryError, ChildProcessError,
+#: ProcessLookupError), each selecting its fixed generic-OS label,
+#: with every unlisted subclass and every bare OSError then
+#: classified through exactly one further read — its ``errno``
+#: attribute via ``getattr``, read only on a value the classifier
+#: itself first proves is an ``OSError`` instance (the record gate
+#: validates the ``exc_info`` tuple shape alone and never
+#: cross-validates the type and value slots, so every other value
+#: maps straight to the fixed other label with no attribute read),
+#: accepted only when that value's type is exactly the built-in
+#: int — compared solely against the closed errno-constant table,
+#: each mapped errno selecting its fixed generic-OS label, an
+#: unmapped errno (an exact int present in no table row) selecting
+#: the fixed unmapped-errno label, a non-OSError value mapping to
+#: the fixed other label, and a missing, boolean, custom non-int,
+#: or unreadable errno mapping to the fixed unavailable-errno
+#: label —
+#: never reading ``record.msg``, ``record.args``, a traceback frame,
+#: or any exception value attribute beyond that single ``errno``
+#: read, never emitting an exception name, message, arguments, or
+#: the raw errno value, never stringifying, hashing, or emitting
+#: dynamic content, and passing every record to the original handler
+#: unchanged — and a
+#: ``runpy._run_module_as_main`` wrap appending the
+#: engine's entry, then the recorded category marker or the fixed none
+#: category when the engine main ends with no classified record, then
+#: exactly one terminal outcome marker, only when the requested module
+#: name is exactly ``prefect.engine``; any other module name passes
+#: straight through with no marker (any BaseException is re-raised
+#: untouched — never stringified, inspected, hashed, or emitted, and no
+#: path, argument, or environment value ever reaches the trace); a
+#: stage-trace sibling writer gated on the dedicated replay stage-trace
+#: flag that appends fixed engine lifecycle markers — run_flow
+#: return, every selected signals-context creation, the metrics and
+#: signals-exit variants, and a repeat-exit marker only after a
+#: proxy receives another __exit__ call — to the
+#: same fixed stage-trace file beneath the state root that the 06A
+#: executor fixture writes, through the same closed
+#: best-effort writer discipline; and a narrowly gated
+#: ``builtins.__import__`` wrap that always calls the saved original
+#: importer unchanged and, only while the engine-main window flag is
+#: True — set immediately around the wrapped engine entrypoint
+#: execution and cleared in a ``finally`` on every path without
+#: inspecting any exception — compares the requested module name
+#: against exactly the three fixed literals ``prefect.flow_engine``,
+#: ``prefect._internal.metrics``, and ``contextlib``, a match
+#: installing one transparent attribute wrap on that already-imported
+#: module: ``flow_engine.run_flow`` with a wrapper appending
+#: ``engine_run_flow_return`` only after the original returned
+#: normally, ``metrics.RunMetrics`` with a factory returning a
+#: context-manager proxy appending one of the two fixed metrics-exit
+#: variant markers after the wrapped ``__exit__`` returned normally,
+#: selected solely by whether the ``__exit__`` exception-type argument
+#: is None — ``engine_run_metrics_exit_clean`` when it is,
+#: ``engine_run_metrics_exit_body_exception`` when it is not — and
+#: ``contextlib.contextmanager`` with a decorator passthrough that
+#: always calls the saved original decorator unchanged first and
+#: returns its result unchanged for every decorated function except
+#: the one selected by exactly the two fixed function-metadata
+#: literals — the decorated function's ``__name__`` and ``__module__``
+#: read only through getattr and only ever compared against the
+#: fixed strings ``handle_engine_signals`` and ``__main__``, never
+#: emitted — a match returning a factory that wraps the created
+#: context manager in the signals proxy, and restoring the
+#: contextlib module attribute to the saved original immediately
+#: at that selected application, with a best-effort fallback
+#: restoration on the engine-main wrapper's exit path for the case
+#: the selection never ran, so the passthrough occupies the module
+#: attribute only from its installation until the selection or the
+#: window's exit and every later decorated function resolves the
+#: pristine stdlib decorator; the runpy-executed engine
+#: main is the only code executed under the window whose decorated
+#: functions carry ``__module__ == "__main__"``, so the canonical
+#: ``prefect.engine`` module's identically named decorator application
+#: (imported transitively during the window) passes through
+#: unwrapped. The helper appends a fixed context-create marker for
+#: each proxy. The proxy appends a repeat marker on a subsequent
+#: __exit__ call, then one of the two fixed signals-exit variants at
+#: the outer ``handle_engine_signals`` context
+#: boundary's input — before delegating to the wrapped ``__exit__``,
+#: so a pinned handler that catches the body exception and raises its
+#: own SystemExit still leaves the fixed input marker — selected
+#: solely by whether that boundary's exception-type argument is None
+#: (``engine_signals_exit_clean`` when it is,
+#: ``engine_signals_exit_body_exception`` when it is not); those
+#: single None-ness tests are the only exception inspection anywhere
+#: in the wraps, every wrapped input and result
+#: passes through unchanged, the exception arguments are forwarded
+#: without ever being read, and no exception is ever caught,
+#: suppressed, or rewritten by the wraps or the hook, wrap
+#: installation, the decorator's fixed-literal selection compare, and
+#: marker writes are best-effort and swallowed, and
+#: the probe never imports Prefect itself; each marker one
+#: best-effort restrictive-mode O_APPEND write of one fixed line.
+#: Because a PYTHONPATH prefix shadows the guard directory's
+#: ``sitecustomize`` import for exactly the processes that load this
+#: probe, its first fixed action after the minimal imports and the
+#: state-root calculation executes the inherited descendant guard's own
+#: module from its fixed sibling location with its real ``__file__`` —
+#: keeping the guard's network enforcement and its start evidence
+#: (asserted parent-side) active in every probe-loading process.
+_V3_06A_REPLAY_PROCESS_PROBE_SOURCE = '''
+# V3-06A replay process-bootstrap probe (test-owned).
+import builtins
+import errno
+import logging
+import os
+import runpy
+import sys
+
+_PROBE_STATE_ROOT = os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))
+)
+
+# This probe loads as ``sitecustomize`` only because its directory is
+# prefixed onto PYTHONPATH around the replay Runner.start windows; that
+# prefix shadows the inherited descendant guard's sitecustomize import
+# for exactly these processes, so execute the guard module from its
+# fixed sibling location to keep its enforcement and evidence active
+# with its own real __file__. This chain-load is the first executable
+# stage after the minimal imports and state-root calculation, so it
+# runs before writing any marker, patching
+# ``runpy._run_module_as_main`` or ``logging.Logger.handle``, or doing
+# any probe file I/O.
+runpy.run_path(
+    os.path.join(
+        _PROBE_STATE_ROOT, "descendant-guard", "sitecustomize.py"
+    ),
+    run_name="sitecustomize",
+)
+
+_PROBE_TRACE_PATH = os.path.join(
+    _PROBE_STATE_ROOT, "v3_06a_replay_process_trace.log"
+)
+
+def _probe_append(marker):
+    # Fixed flag gate: the probe writes only while the dedicated
+    # replay window flag carries exactly "1", so a process that loads
+    # this module outside a flagged runner window records nothing; no
+    # other environment value is ever inspected or emitted.
+    if os.environ.get("V3_06A_REPLAY_PROCESS_TRACE") != "1":
+        return
+    # One best-effort O_APPEND write of one fixed marker line with a
+    # restrictive create mode; any failure is silently dropped so the
+    # probe can never fail the process it measures.
+    try:
+        descriptor = os.open(
+            _PROBE_TRACE_PATH,
+            os.O_WRONLY | os.O_CREAT | os.O_APPEND,
+            0o600,
+        )
+    except OSError:
+        return
+    try:
+        os.write(descriptor, (marker + "\\n").encode("ascii"))
+    except OSError:
+        pass
+    try:
+        os.close(descriptor)
+    except OSError:
+        pass
+
+_probe_append("python_start")
+
+# The stage-trace sibling of the process trace above: fixed engine
+# boundary and context-lifecycle markers written by this probe —
+# context creation, the metrics import-hook sighting and its five
+# wrap outcomes, metrics factory entry/return and successful __enter__,
+# run-flow return, metrics and signals exit variants, and repeat-exit
+# if one proxy receives another __exit__ call — join
+# the fixture-written stage trace beneath the same state root (the
+# scenario PREFECT_HOME), gated on the same replay-only stage-trace
+# flag the harness sets before Prefect is imported, with the
+# identical best-effort one-line O_APPEND write discipline — never a
+# dynamic value.
+_PROBE_STAGE_TRACE_PATH = os.path.join(
+    _PROBE_STATE_ROOT, "v3_06a_replay_stage_trace.log"
+)
+
+# The closed sixteen-label writer allowlist: only these fixed lifecycle
+# markers can be appended by the probe-side stage writer.
+_PROBE_STAGE_MARKER_LABELS = (
+    "engine_signals_context_create",
+    "engine_metrics_import_hook_seen",
+    "engine_metrics_wrap_module_missing",
+    "engine_metrics_wrap_factory_missing",
+    "engine_metrics_wrap_install_failed",
+    "engine_metrics_wrap_installed",
+    "engine_metrics_wrap_already_armed",
+    "engine_run_metrics_factory_enter",
+    "engine_run_metrics_factory_return",
+    "engine_run_metrics_enter_return",
+    "engine_run_flow_return",
+    "engine_run_metrics_exit_clean",
+    "engine_run_metrics_exit_body_exception",
+    "engine_signals_exit_clean",
+    "engine_signals_exit_body_exception",
+    "engine_signals_exit_repeat",
+)
+
+def _probe_stage_append(marker):
+    # Fixed flag gate mirroring the fixture writer: this probe writes
+    # stage markers only while the dedicated replay stage-trace flag
+    # carries exactly "1", so a process that loads this module outside
+    # a flagged replay run records nothing; no other environment
+    # value is ever inspected or emitted.
+    if os.environ.get("V3_06A_REPLAY_STAGE_TRACE") != "1":
+        return
+    if marker not in _PROBE_STAGE_MARKER_LABELS:
+        return
+    # One best-effort O_APPEND write of one fixed marker line with a
+    # restrictive create mode; any failure is silently dropped so the
+    # probe can never fail the process it measures.
+    try:
+        descriptor = os.open(
+            _PROBE_STAGE_TRACE_PATH,
+            os.O_WRONLY | os.O_CREAT | os.O_APPEND,
+            0o600,
+        )
+    except OSError:
+        return
+    try:
+        os.write(descriptor, (marker + "\\n").encode("ascii"))
+    except OSError:
+        pass
+    try:
+        os.close(descriptor)
+    except OSError:
+        pass
+
+# The engine-error category state for this process: the single slot
+# holds the fixed category label already appended, or None until the
+# first qualifying prefect.engine record, so at most one category
+# marker is ever recorded per process.
+_PROBE_ENGINE_ERROR_CATEGORY = [None]
+
+# The closed type-only allowlist for the generic OSError
+# fall-through: after the fixed exception-family table matched the
+# built-in OSError family (so the four dedicated subclass rows —
+# FileNotFoundError, PermissionError, ConnectionError, TimeoutError
+# — did not match the record's exception type), the exception value
+# alone is compared through isinstance against exactly these
+# built-in OSError subclasses, each selecting one fixed generic-OS
+# label: BlockingIOError and InterruptedError select the
+# resource label, NotADirectoryError selects the missing-path
+# label, and ChildProcessError and ProcessLookupError select the
+# process label. Every unlisted subclass, every bare OSError
+# value, and every value that is not an allowlisted instance
+# falls through to the closed errno-class table below rather than
+# mapping directly to the fixed other label. The permission,
+# network, and unavailable generic-OS labels stay in the closed
+# label set but are never selected by this type-only allowlist:
+# the matching PermissionError and ConnectionError families are
+# classified earlier under their own fixed labels —
+# engine_error_permission and engine_error_connection — by the
+# dedicated exception-family rows that run before the generic
+# OSError row, and no allowlisted subclass selects any of the
+# three. No exception attribute is read here, and no label is ever
+# constructed dynamically.
+_PROBE_ENGINE_ERROR_OS_TYPE_CLASSES = (
+    (BlockingIOError, "engine_error_os_resource"),
+    (InterruptedError, "engine_error_os_resource"),
+    (NotADirectoryError, "engine_error_os_missing_path"),
+    (ChildProcessError, "engine_error_os_process"),
+    (ProcessLookupError, "engine_error_os_process"),
+)
+
+# The closed errno-class table for the generic OSError fall-through:
+# a value that matched no allowlisted built-in subclass and then
+# passed the classifier's own OSError-instance gate is examined
+# through exactly one attribute read — its errno attribute via
+# getattr — and only when that value's type is exactly the built-in
+# int is it compared against this closed table of errno constants,
+# each row a fixed literal label from the closed generic-OS labels
+# (an exact int keyed by no row selects the fixed unmapped-errno
+# label, never a mapped label and never the fixed other label, so
+# the table rows and the unmapped-integer fall-through together
+# disclose only closed label membership and never the integer).
+# Each optional platform constant is guarded through getattr, so a
+# constant missing on the running platform simply contributes no
+# row and its integer stays unmapped, selecting the fixed
+# unmapped-errno label; a missing errno, a boolean, any custom
+# non-int, and an unreadable attribute all select the fixed
+# unavailable-errno label, and no label is ever constructed
+# dynamically.
+_PROBE_ENGINE_ERROR_OS_ERRNO_NAMES = (
+    ("EACCES", "engine_error_os_permission"),
+    ("EPERM", "engine_error_os_permission"),
+    ("ENOENT", "engine_error_os_missing_path"),
+    ("ENOTDIR", "engine_error_os_missing_path"),
+    ("ECONNRESET", "engine_error_os_network"),
+    ("ECONNABORTED", "engine_error_os_network"),
+    ("ECONNREFUSED", "engine_error_os_network"),
+    ("EHOSTUNREACH", "engine_error_os_network"),
+    ("ENETUNREACH", "engine_error_os_network"),
+    ("ETIMEDOUT", "engine_error_os_network"),
+    ("EAGAIN", "engine_error_os_resource"),
+    ("EWOULDBLOCK", "engine_error_os_resource"),
+    ("EINTR", "engine_error_os_resource"),
+    ("EMFILE", "engine_error_os_resource"),
+    ("ENFILE", "engine_error_os_resource"),
+    ("ENOMEM", "engine_error_os_resource"),
+    ("ENOSPC", "engine_error_os_resource"),
+    ("EIO", "engine_error_os_unavailable"),
+    ("EBUSY", "engine_error_os_unavailable"),
+    ("ENODEV", "engine_error_os_unavailable"),
+)
+
+# The fixed lookup form of the closed errno-class table, built once
+# at probe load: keyed by the platform errno constants named above
+# and compared by built-in int value alone. Nothing here is ever
+# emitted, stringified, or hashed — the table is only matched.
+_PROBE_ENGINE_ERROR_OS_ERRNO_LABELS = {}
+for _probe_errno_name, _probe_errno_label in (
+    _PROBE_ENGINE_ERROR_OS_ERRNO_NAMES
+):
+    _probe_errno_constant = getattr(errno, _probe_errno_name, None)
+    if type(_probe_errno_constant) is int:
+        _PROBE_ENGINE_ERROR_OS_ERRNO_LABELS[_probe_errno_constant] = (
+            _probe_errno_label
+        )
+
+def _probe_classify_os_error(exc_info):
+    # Fixed generic-OSError fall-through: the exception value is
+    # first compared solely through isinstance against the closed
+    # allowlist of built-in OSError subclasses above, and a value
+    # that matches no allowlisted subclass is then — only after
+    # the OSError-instance gate directly below, which proves the
+    # authorized errno read can target an OSError and nothing
+    # else — classified by exactly one attribute read, its errno
+    # attribute, through getattr, accepted solely when that
+    # value's type is exactly the built-in int and compared
+    # solely against the closed errno-class table above. The errno
+    # integer is matched but never emitted, stringified, hashed,
+    # or logged; the exception name, message, and arguments and
+    # every other exception attribute are never read at all; and
+    # no label is constructed dynamically. A value that is not an
+    # OSError instance maps to the fixed other label; a missing
+    # errno, a boolean, any custom non-int, and an unreadable
+    # attribute all map to the fixed unavailable-errno label; an
+    # errno that is an exact built-in int but matches no closed
+    # table row maps to the fixed unmapped-errno label, so only
+    # closed label membership — never the integer itself — is ever
+    # recorded.
+    for allowed_class, label in _PROBE_ENGINE_ERROR_OS_TYPE_CLASSES:
+        if isinstance(exc_info[1], allowed_class):
+            return label
+    if not isinstance(exc_info[1], OSError):
+        # The handler gate validates the exc_info tuple shape
+        # alone — three slots with a class in the type slot — so
+        # the type-slot match that selected the OSError family
+        # never proves the value slot holds an OSError too. The
+        # single errno read below is authorized for OSError
+        # instances only, so every other value returns the fixed
+        # other label with no attribute read.
+        return "engine_error_os_other"
+    try:
+        errno_value = getattr(exc_info[1], "errno", None)
+    except BaseException:
+        # A dynamic attribute must never fail the measured process
+        # or keep the record from the original handler; an errno
+        # that cannot be read classifies as the fixed
+        # unavailable-errno label.
+        return "engine_error_os_errno_unavailable"
+    if type(errno_value) is not int:
+        return "engine_error_os_errno_unavailable"
+    return _PROBE_ENGINE_ERROR_OS_ERRNO_LABELS.get(
+        errno_value, "engine_error_os_errno_unmapped"
+    )
+
+# The fixed exception-family table, consulted in order with
+# issubclass against a record's exception type alone; the generic
+# OSError row resolves its label through the closed type-only
+# allowlist above and, when no allowlisted subclass matches, the
+# closed errno-class table with its fixed unmapped-errno and
+# unavailable-errno fall-throughs, and a type outside every family
+# maps to the closed catch-all category.
+_PROBE_ENGINE_ERROR_FAMILIES = (
+    (ImportError, "engine_error_import"),
+    ((ValueError, TypeError), "engine_error_input"),
+    (FileNotFoundError, "engine_error_file_missing"),
+    (PermissionError, "engine_error_permission"),
+    (ConnectionError, "engine_error_connection"),
+    (TimeoutError, "engine_error_timeout"),
+    (OSError, _probe_classify_os_error),
+    (RuntimeError, "engine_error_runtime"),
+)
+
+def _probe_note_engine_error(label):
+    _PROBE_ENGINE_ERROR_CATEGORY[0] = label
+    _probe_append(label)
+
+def _probe_append_engine_error_none():
+    # Fixed fallback: when the engine main reaches its outcome with no
+    # classified prefect.engine exception record, exactly one fixed
+    # none-category marker takes the category position.
+    if _PROBE_ENGINE_ERROR_CATEGORY[0] is None:
+        _probe_append("engine_error_none")
+
+_PROBE_LOGGER_HANDLE = logging.Logger.handle
+
+def _probe_logger_handle(self, record):
+    # Fixed gate: classify only the first record of the exact
+    # prefect.engine logger that carries a valid exc_info tuple, and
+    # inspect only its exception type — plus, only after that type
+    # matched the generic OSError family, the exception value
+    # through the closed isinstance allowlist of built-in OSError
+    # subclasses and, when no allowlisted subclass matches, the
+    # exception value's errno attribute alone, read only after the
+    # classifier's own isinstance gate proves the value an OSError
+    # instance (this gate validates the exc_info tuple shape alone
+    # and never cross-validates the type slot against the value
+    # slot), under the exact built-in int gate against the closed
+    # errno-class table.
+    # record.name is checked before record.exc_info is read, so
+    # records of every other logger keep their exc_info untouched.
+    # record.msg, record.args, any traceback frame, and every other
+    # exception value attribute are never read, stringified,
+    # hashed, or emitted, and the errno integer itself is matched
+    # but never emitted; every record still reaches the original
+    # handler unchanged.
+    if _PROBE_ENGINE_ERROR_CATEGORY[0] is None and record.name == "prefect.engine":
+        exc_info = record.exc_info
+        if (
+            type(exc_info) is tuple
+            and len(exc_info) == 3
+            and isinstance(exc_info[0], type)
+        ):
+            for family, label in _PROBE_ENGINE_ERROR_FAMILIES:
+                if issubclass(exc_info[0], family):
+                    if callable(label):
+                        label = label(exc_info)
+                    _probe_note_engine_error(label)
+                    break
+            else:
+                _probe_note_engine_error("engine_error_other")
+    return _PROBE_LOGGER_HANDLE(self, record)
+
+logging.Logger.handle = _probe_logger_handle
+
+_PROBE_RUN_MODULE_AS_MAIN = runpy._run_module_as_main
+
+# The engine-main window flag: True only while the wrapped engine
+# entrypoint module executes below, so the import-boundary wraps
+# installed after it arm for exactly that window and nothing else.
+_PROBE_ENGINE_MAIN_ACTIVE = [False]
+
+def _probe_run_module_as_main(mod_name, *args, **kwargs):
+    # Fixed gate: only a request for exactly the engine entrypoint
+    # module name is traced; any other module name passes straight
+    # through with no marker.
+    if mod_name != "prefect.engine":
+        return _PROBE_RUN_MODULE_AS_MAIN(mod_name, *args, **kwargs)
+    _probe_append("engine_main_enter")
+    _PROBE_ENGINE_MAIN_ACTIVE[0] = True
+    try:
+        try:
+            result = _PROBE_RUN_MODULE_AS_MAIN(mod_name, *args, **kwargs)
+        except BaseException:
+            _probe_append_engine_error_none()
+            _probe_append("engine_main_exception")
+            raise
+        _probe_append_engine_error_none()
+        _probe_append("engine_main_return")
+        return result
+    finally:
+        # The window flag turns off on every path — normal return or
+        # any BaseException — without inspecting the exception.
+        _PROBE_ENGINE_MAIN_ACTIVE[0] = False
+        # Fallback restoration for the contextlib decorator
+        # passthrough below: when that wrap was installed inside this
+        # window but the engine-main selection never ran, this same
+        # exit path restores the module attribute — best-effort and
+        # swallowed, and a no-op once restoration already ran at the
+        # selected application or when no wrap was ever installed —
+        # so the passthrough cannot remain patched past the window.
+        try:
+            _probe_restore_contextlib()
+        except BaseException:
+            pass
+
+runpy._run_module_as_main = _probe_run_module_as_main
+
+# The three fixed engine import-boundary module-name literals: the
+# pinned 3.8.8 engine main (the ``prefect.engine`` module executed as
+# ``__main__``) imports RunMetrics from prefect._internal.metrics and
+# run_flow from prefect.flow_engine inside its entrypoint block, and
+# binds its ``handle_engine_signals`` context manager through the
+# ``from contextlib import contextmanager`` line that precedes the
+# decorator inside that same executed module — the executed module's
+# own function object, never an attribute of the imported
+# ``prefect.engine`` module — so only these three requested names —
+# compared only while the engine-main window flag above is True —
+# ever select a wrap.
+_PROBE_FLOW_ENGINE_MODULE_NAME = "prefect.flow_engine"
+_PROBE_METRICS_MODULE_NAME = "prefect._internal.metrics"
+_PROBE_CONTEXTLIB_MODULE_NAME = "contextlib"
+_PROBE_WRAPPED_FLOW_ENGINE = [False]
+_PROBE_WRAPPED_METRICS = [False]
+_PROBE_WRAPPED_CONTEXTLIB = [False]
+
+def _probe_stage_wrap_flow_engine():
+    # Transparent return-boundary wrap: replaces the flow_engine
+    # module's run_flow attribute with a wrapper that appends the
+    # fixed engine_run_flow_return stage marker only after the
+    # original run_flow returned normally. Every argument and the
+    # return value pass through unchanged and no exception is ever
+    # caught, inspected, suppressed, or rewritten; the wrap marker is
+    # set before any resolution so a second selection can never stack
+    # a second wrapper, and every failure of the wrap installation
+    # itself is silently dropped so the probe can never fail the
+    # measured process.
+    if _PROBE_WRAPPED_FLOW_ENGINE[0]:
+        return
+    _PROBE_WRAPPED_FLOW_ENGINE[0] = True
+    module = sys.modules.get(_PROBE_FLOW_ENGINE_MODULE_NAME)
+    if module is None:
+        return
+    original = getattr(module, "run_flow", None)
+    if original is None:
+        return
+
+    def _probe_run_flow(*args, **kwargs):
+        result = original(*args, **kwargs)
+        _probe_stage_append("engine_run_flow_return")
+        return result
+
+    try:
+        setattr(module, "run_flow", _probe_run_flow)
+    except BaseException:
+        return
+
+class _ProbeRunMetricsProxy:
+    # Transparent context-manager proxy: __enter__ and __exit__ pass
+    # every input and result through to the wrapped RunMetrics
+    # instance unchanged, and the fixed metrics-enter-return marker is
+    # appended only after the wrapped __enter__ returns normally; one of
+    # the two fixed metrics-exit stage markers is appended only after the
+    # wrapped __exit__ returned
+    # normally — selected solely by whether the __exit__ exception-type
+    # argument is None (engine_run_metrics_exit_clean when it is,
+    # engine_run_metrics_exit_body_exception when it is not). That
+    # single None-ness test is the only exception inspection: the
+    # exception arguments are never read, only forwarded, and neither
+    # marker — nor anything else — is appended when the wrapped
+    # __exit__ itself raises.
+    __slots__ = ("_probe_instance",)
+
+    def __init__(self, instance):
+        self._probe_instance = instance
+
+    def __enter__(self):
+        result = self._probe_instance.__enter__()
+        _probe_stage_append("engine_run_metrics_enter_return")
+        return result
+
+    def __exit__(self, exc_type, exc_value, exc_traceback):
+        result = self._probe_instance.__exit__(
+            exc_type, exc_value, exc_traceback
+        )
+        if exc_type is None:
+            _probe_stage_append("engine_run_metrics_exit_clean")
+        else:
+            _probe_stage_append("engine_run_metrics_exit_body_exception")
+        return result
+
+def _probe_stage_wrap_metrics():
+    # Transparent context-boundary wrap: replaces the metrics module's
+    # RunMetrics attribute with a factory returning the proxy above
+    # around the original context manager; fixed factory-entry and
+    # factory-return markers bracket successful construction, and the
+    # proxy records successful __enter__ return; every construction
+    # argument and context-manager input passes through unchanged;
+    # the wrap marker is set before any resolution so a second
+    # selection can never stack a second proxy, and every failure of
+    # the wrap installation itself is silently dropped.
+    if _PROBE_WRAPPED_METRICS[0]:
+        _probe_stage_append("engine_metrics_wrap_already_armed")
+        return
+    _PROBE_WRAPPED_METRICS[0] = True
+    module = sys.modules.get(_PROBE_METRICS_MODULE_NAME)
+    if module is None:
+        _probe_stage_append("engine_metrics_wrap_module_missing")
+        return
+    original = getattr(module, "RunMetrics", None)
+    if original is None:
+        _probe_stage_append("engine_metrics_wrap_factory_missing")
+        return
+
+    def _probe_run_metrics(*args, **kwargs):
+        _probe_stage_append("engine_run_metrics_factory_enter")
+        instance = original(*args, **kwargs)
+        _probe_stage_append("engine_run_metrics_factory_return")
+        return _ProbeRunMetricsProxy(instance)
+
+    try:
+        setattr(module, "RunMetrics", _probe_run_metrics)
+    except BaseException:
+        _probe_stage_append("engine_metrics_wrap_install_failed")
+        return
+    _probe_stage_append("engine_metrics_wrap_installed")
+
+# The two fixed outer-boundary selection literals for the decorator
+# passthrough below: the pinned 3.8.8 ``prefect.engine`` module
+# defines exactly one context-manager function named
+# ``handle_engine_signals`` under the ``@contextmanager`` decorator,
+# and the engine main executes that module as ``__main__`` (runpy),
+# so the decorated function the passthrough must select carries
+# exactly this name and exactly the ``__main__`` module — while the
+# canonical ``prefect.engine`` module imported transitively during
+# the window defines the identically named function under its own
+# ``prefect.engine`` module and passes through unwrapped. Both
+# function-metadata reads happen only through getattr and only ever
+# feed these fixed-literal comparisons; neither value is ever
+# emitted.
+_PROBE_SIGNALS_FUNCTION_NAME = "handle_engine_signals"
+_PROBE_MAIN_MODULE_NAME = "__main__"
+
+class _ProbeSignalsProxy:
+    # Transparent context-manager proxy for the outer engine boundary:
+    # __enter__ and __exit__ pass every input and result through to
+    # the wrapped handle_engine_signals context manager unchanged,
+    # and each exit appends one of the two fixed signals-exit markers
+    # at the boundary input before delegating to the wrapped __exit__;
+    # a repeated call first appends the fixed repeat marker. A pinned
+    # handler that catches the body exception and raises its own
+    # SystemExit still leaves the fixed input marker — selected solely
+    # by whether the __exit__
+    # exception-type argument is None (engine_signals_exit_clean
+    # when it is, engine_signals_exit_body_exception when it is
+    # not). That single None-ness test is the only exception
+    # inspection: the exception arguments are never read, only
+    # forwarded, and the wrapped result — or the wrapped __exit__'s
+    # own raise — passes through exactly as the original produced it.
+    __slots__ = ("_probe_instance", "_probe_exit_seen")
+
+    def __init__(self, instance):
+        self._probe_instance = instance
+        self._probe_exit_seen = False
+
+    def __enter__(self):
+        return self._probe_instance.__enter__()
+
+    def __exit__(self, exc_type, exc_value, exc_traceback):
+        if self._probe_exit_seen:
+            _probe_stage_append("engine_signals_exit_repeat")
+        self._probe_exit_seen = True
+        if exc_type is None:
+            _probe_stage_append("engine_signals_exit_clean")
+        else:
+            _probe_stage_append("engine_signals_exit_body_exception")
+        return self._probe_instance.__exit__(
+            exc_type, exc_value, exc_traceback
+        )
+
+# The restoration gate for the decorator passthrough below: holds the
+# saved restoration callable from the moment the passthrough is
+# installed on the contextlib module attribute until restoration has
+# run, so the restore path is a no-op before installation and after
+# it has run — exactly once, either at the selected decorator
+# application itself or at the engine-main wrapper's exit fallback
+# above.
+_PROBE_CONTEXTLIB_RESTORE = [None]
+
+def _probe_restore_contextlib():
+    # Best-effort restoration dispatch: reads the gate once and clears
+    # it before calling, so a repeated or concurrent call can never
+    # run the restoration twice; never raises, and never touches
+    # anything but the gate and — inside the stored callable — the
+    # one wrapped module attribute.
+    restore = _PROBE_CONTEXTLIB_RESTORE[0]
+    if restore is None:
+        return
+    _PROBE_CONTEXTLIB_RESTORE[0] = None
+    restore()
+
+def _probe_stage_wrap_contextlib():
+    # Transparent decorator-boundary wrap: replaces the contextlib
+    # module's contextmanager attribute with a passthrough that
+    # always calls the saved original decorator unchanged first and
+    # returns its result unchanged for every decorated function
+    # except the single engine-main selection, for which it restores
+    # the module attribute to the saved original immediately — before
+    # returning a factory wrapping that one created context manager
+    # in the signals proxy above — so the passthrough occupies the
+    # module attribute only from its installation until the selected
+    # application (or, when the selection never runs, the engine-main
+    # wrapper's exit fallback above) removes it, and every later
+    # decorated function in the measured process resolves the
+    # pristine stdlib decorator rather than passing through this
+    # selection hook. The wrap is installed at most once and only
+    # while the engine-main window flag is True; the executed engine
+    # module binds this wrap through its own ``from contextlib import
+    # contextmanager`` line — which fires the import hook that
+    # installs the wrap before the from-import reads the attribute —
+    # so the executed module's decorator application cannot miss it;
+    # the selection compare itself is best-effort and swallowed so a
+    # decorated object whose metadata read raises still receives the
+    # original decorator's result unchanged; and every failure of the
+    # wrap installation itself is silently dropped so the probe can
+    # never fail the measured process.
+    if _PROBE_WRAPPED_CONTEXTLIB[0]:
+        return
+    _PROBE_WRAPPED_CONTEXTLIB[0] = True
+    module = sys.modules.get(_PROBE_CONTEXTLIB_MODULE_NAME)
+    if module is None:
+        return
+    original = getattr(module, "contextmanager", None)
+    if original is None:
+        return
+
+    def _probe_restore():
+        # Restore the saved original decorator — at most once,
+        # because the dispatch gate above is cleared before this
+        # stored callable ever runs — and only while the module
+        # attribute still carries exactly this wrap's passthrough, so
+        # a contextmanager replacement installed by any other code is
+        # never clobbered; any failure is silently dropped so the
+        # restoration can never fail the measured process.
+        try:
+            if (
+                getattr(module, "contextmanager", None)
+                is _probe_contextmanager
+            ):
+                setattr(module, "contextmanager", original)
+        except BaseException:
+            pass
+
+    def _probe_contextmanager(func):
+        decorator = original(func)
+        try:
+            if (
+                getattr(func, "__name__", None)
+                == _PROBE_SIGNALS_FUNCTION_NAME
+                and getattr(func, "__module__", None)
+                == _PROBE_MAIN_MODULE_NAME
+            ):
+                # The selected application is the passthrough's last:
+                # restore the module attribute now, then hand back
+                # the proxy factory for this one function.
+                _probe_restore_contextlib()
+
+                def _probe_signals_helper(*args, **kwargs):
+                    _probe_stage_append("engine_signals_context_create")
+                    return _ProbeSignalsProxy(decorator(*args, **kwargs))
+
+                return _probe_signals_helper
+        except BaseException:
+            pass
+        return decorator
+
+    try:
+        setattr(module, "contextmanager", _probe_contextmanager)
+    except BaseException:
+        return
+    _PROBE_CONTEXTLIB_RESTORE[0] = _probe_restore
+
+_PROBE_BUILTINS_IMPORT = builtins.__import__
+
+def _probe_import(*args, **kwargs):
+    # Narrowly gated import-boundary hook: the saved original importer
+    # is always called first, unchanged, and its result — or its
+    # exception — is exactly what the caller receives. Only while the
+    # engine-main window flag is True is the requested module name
+    # compared against the three fixed literals above, and a match only
+    # installs the matching transparent attribute wrap on the already
+    # imported module; any failure of that gated step is silently
+    # dropped so the hook can never change import semantics. This
+    # probe never imports Prefect itself.
+    module = _PROBE_BUILTINS_IMPORT(*args, **kwargs)
+    try:
+        if _PROBE_ENGINE_MAIN_ACTIVE[0] and args:
+            name = args[0]
+            if name == _PROBE_FLOW_ENGINE_MODULE_NAME:
+                _probe_stage_wrap_flow_engine()
+            elif name == _PROBE_METRICS_MODULE_NAME:
+                _probe_stage_append("engine_metrics_import_hook_seen")
+                _probe_stage_wrap_metrics()
+            elif name == _PROBE_CONTEXTLIB_MODULE_NAME:
+                _probe_stage_wrap_contextlib()
+    except BaseException:
+        pass
+    return module
+
+builtins.__import__ = _probe_import
+'''
+
+
+def _v3_06a_validate_replay_process_markers(markers):
+    # Bounded two-block sequence validation shared by the trace read and
+    # the diagnostic field: the only accepted trace is up to two
+    # child-process blocks, each block the fixed interpreter-start and
+    # engine-entry prefix, exactly one engine-error category marker
+    # (one of the seventeen closed exception-family categories or the
+    # fixed none category), and at most one fixed terminal outcome
+    # marker — a
+    # fresh ``python_start`` opens the next block even when
+    # the previous block ended early, and the two replay cycles bound
+    # the probe-loading process count at two. Returns the marker list
+    # unchanged, or ``None`` so each caller can collapse to its
+    # sanitized fallback.
+    if (
+        type(markers) is not list
+        or len(markers) > _V3_06A_REPLAY_PROCESS_MARKER_BOUND
+    ):
+        return None
+    positions = _V3_06A_REPLAY_PROCESS_BLOCK_POSITIONS
+    block_count = 0
+    order_pos = 0
+    for marker in markers:
+        if type(marker) is not str:
+            return None
+        if order_pos >= len(positions):
+            # The previous block already ended at its terminal outcome
+            # marker; only a fresh leading marker may follow.
+            if marker != positions[0][0]:
+                return None
+            block_count += 1
+            order_pos = 0
+        elif order_pos and marker == positions[0][0]:
+            # A fresh leading marker opens the next block even when the
+            # previous block ended early; a third block never fits the
+            # two replay cycles.
+            block_count += 1
+            order_pos = 0
+        if block_count > 2:
+            return None
+        if marker not in positions[order_pos]:
+            return None
+        order_pos += 1
+        if block_count == 0:
+            block_count = 1
+    return markers
+
+
+def _v3_06a_read_replay_process_markers(state_root):
+    # Replay-only bootstrap-trace read from the fixed path beneath the
+    # scenario state root (the child tree's PREFECT_HOME): one bounded
+    # binary read, then the strict ASCII, termination, and block-order
+    # validation above; a missing, unreadable, oversized, unterminated,
+    # non-ASCII, or malformed trace collapses to an empty marker list —
+    # file contents and malformed values never surface.
+    try:
+        with open(
+            os.path.join(
+                state_root,
+                _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME,
+            ),
+            "rb",
+        ) as trace_handle:
+            trace_bytes = trace_handle.read(
+                _V3_06A_REPLAY_PROCESS_MARKER_READ_LIMIT
+            )
+    except OSError:
+        return []
+    if len(trace_bytes) == _V3_06A_REPLAY_PROCESS_MARKER_READ_LIMIT:
+        # Only an oversized trace can supply the sentinel byte.
+        return []
+    if not trace_bytes.endswith(b"\n"):
+        # The probe terminates every marker line; anything else is an
+        # empty or truncated trace.
+        return []
+    try:
+        trace_lines = trace_bytes[:-1].decode("ascii").split("\n")
+    except UnicodeDecodeError:
+        return []
+    markers = _v3_06a_validate_replay_process_markers(trace_lines)
+    return [] if markers is None else markers
+
+
+def _v3_06a_write_replay_process_probe(state_root: Path) -> None:
+    """Write the replay-only process-bootstrap probe sitecustomize.
+
+    Creates the probe directory beneath the scenario's temporary state
+    root and writes the fixed probe source there, mirroring the frozen
+    guard preparation: test-owned temp state only, one fixed module,
+    and the parent-side literals its child-side mirrors rely on kept
+    honest — the probe chain-loads the guard by its frozen directory
+    and module names, the trace file name matches the reader above,
+    and the executor child prefixes this exact directory name onto
+    PYTHONPATH around each replay runner window.
+    """
+
+    probe_root = state_root / _V3_06A_REPLAY_PROCESS_PROBE_DIR_NAME
+    probe_root.mkdir()
+    (probe_root / "sitecustomize.py").write_text(
+        _V3_06A_REPLAY_PROCESS_PROBE_SOURCE,
+        encoding="utf-8",
+    )
+    # The chained guard location and both trace file names are inlined
+    # fixed literals inside the probe source; keep them honest against
+    # the frozen 05F guard names and the parent-side readers.
+    assert _V3_05F_GUARD_DIR_NAME in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
+    assert (
+        _V3_05F_GUARD_MODULE_FILE_NAME
+        in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
+    )
+    assert (
+        _V3_06A_REPLAY_PROCESS_TRACE_FILE_NAME
+        in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
+    )
+    assert (
+        "v3_06a_replay_stage_trace.log"
+        in _V3_06A_REPLAY_PROCESS_PROBE_SOURCE
+    )
+
+
+def _v3_06a_attach_replay_process_markers(payload, state_root):
+    # Attach the validated bootstrap marker list only to an
+    # already-present collapsed post-run diagnostic; a child result
+    # without one is left untouched for the sanitized assertions that
+    # follow.
+    if not isinstance(payload, dict):
+        return
+    diagnostic = payload.get("post_run_diagnostic")
+    if not isinstance(diagnostic, dict):
+        return
+    diagnostic["replay_process_markers"] = (
+        _v3_06a_read_replay_process_markers(state_root)
+    )
+
+
+def _v3_06a_post_run_diagnostic_status(payload):
+    # Strict validation of the collapsed post-run diagnostic against the
+    # closed sets above; returns ``None`` on any invalid or missing
+    # field so the caller keeps the sanitized base status.
+    if not isinstance(payload, dict):
+        return None
+    diagnostic = payload.get("post_run_diagnostic")
+    if not isinstance(diagnostic, dict):
+        return None
+    required_keys = {
+        "counts",
+        "flow_run_states",
+        "task_run_states",
+        "flow_crash_category",
+        "flow_crash_exit_codes",
+        "flow_crash_exception_class_hashes",
+    }
+    if not required_keys <= set(diagnostic):
+        return None
+    if set(diagnostic) - required_keys - {
+        "replay_stage_markers",
+        "replay_stage_trace_status",
+        "replay_stage_trace_valid_prefix",
+        "replay_stage_trace_invalid_reason",
+        "replay_process_markers",
+    }:
+        # The two replay marker lists and the fixed stage-trace
+        # status/prefix/reason triple are the only optional fields;
+        # any other extra key keeps the sanitized base status.
+        return None
+    counts = diagnostic["counts"]
+    if not isinstance(counts, dict):
+        return None
+    if set(counts) != set(_V3_06A_DIAGNOSTIC_COUNT_KEYS):
+        return None
+    for key in _V3_06A_DIAGNOSTIC_COUNT_KEYS:
+        count = counts[key]
+        if type(count) is not int or not 0 <= count <= 3:
+            return None
+    state_parts = []
+    for field in ("flow_run_states", "task_run_states"):
+        states = diagnostic[field]
+        if type(states) is not list or len(states) > 3:
+            return None
+        for state in states:
+            if type(state) is not str or state not in _V3_06A_DIAGNOSTIC_STATE_LABELS:
+                return None
+        state_parts.append(f"{field}=[{','.join(states)}]")
+    crash_category = diagnostic["flow_crash_category"]
+    if (
+        type(crash_category) is not str
+        or crash_category not in _V3_06A_DIAGNOSTIC_FLOW_CRASH_CATEGORIES
+    ):
+        return None
+    crash_exit_codes = diagnostic["flow_crash_exit_codes"]
+    if type(crash_exit_codes) is not list or len(crash_exit_codes) > 3:
+        return None
+    for code in crash_exit_codes:
+        if type(code) is not int or not -128 <= code <= 255:
+            return None
+    crash_class_hashes = diagnostic["flow_crash_exception_class_hashes"]
+    if type(crash_class_hashes) is not list or len(crash_class_hashes) > 3:
+        return None
+    for class_hash in crash_class_hashes:
+        if type(class_hash) is not str or len(class_hash) != 64:
+            return None
+        if any(character not in "0123456789abcdef" for character in class_hash):
+            return None
+    if crash_category == "exception_unlisted" and not crash_class_hashes:
+        # Semantic pairing: a uniform unlisted selection always
+        # carries at least one class fingerprint.
+        return None
+    if (
+        crash_category not in ("exception_unlisted", "mixed")
+        and crash_class_hashes
+    ):
+        # Only the unlisted category and mixed selections may carry
+        # unlisted-class fingerprints; every other category's list
+        # must be empty.
+        return None
+    if "replay_stage_markers" in diagnostic:
+        if (
+            _v3_06a_validate_replay_stage_markers(
+                diagnostic["replay_stage_markers"]
+            )
+            is None
+        ):
+            # Externally supplied markers face the same bounded
+            # two-block sequence validation as the trace read above.
+            return None
+    if "replay_stage_trace_valid_prefix" in diagnostic:
+        if (
+            _v3_06a_validate_replay_stage_markers(
+                diagnostic["replay_stage_trace_valid_prefix"]
+            )
+            is None
+        ):
+            # The supplementary prefix faces the same bounded
+            # fixed label/order validation as the full list: it can
+            # only be an accepted-shaped leading run, never new
+            # marker text.
+            return None
+    if "replay_stage_trace_invalid_reason" in diagnostic:
+        invalid_reason = diagnostic["replay_stage_trace_invalid_reason"]
+        if (
+            type(invalid_reason) is not str
+            or invalid_reason
+            not in _V3_06A_REPLAY_STAGE_TRACE_INVALID_REASONS
+        ):
+            # Externally supplied reasons face the same closed
+            # literal set as the first-rejected-line classification
+            # above.
+            return None
+    if (
+        "replay_stage_trace_valid_prefix" in diagnostic
+        or "replay_stage_trace_invalid_reason" in diagnostic
+    ) and "replay_stage_trace_status" not in diagnostic:
+        # Fail-closed pairing: the renderer prints the supplementary
+        # prefix and fixed reason only under a classified status, so
+        # either one arriving without the status key collapses to
+        # the base status instead of being silently dropped.
+        return None
+    if "replay_stage_trace_status" in diagnostic:
+        stage_trace_status = diagnostic["replay_stage_trace_status"]
+        if (
+            type(stage_trace_status) is not str
+            or stage_trace_status not in _V3_06A_REPLAY_STAGE_TRACE_STATUSES
+        ):
+            # Externally supplied statuses face the same closed
+            # literal set as the trace classification above.
+            return None
+        if stage_trace_status == "invalid_sequence":
+            if "replay_stage_trace_valid_prefix" not in diagnostic:
+                # Semantic pairing: only a rejected sequence carries
+                # the supplementary prefix, and it always does.
+                return None
+            if "replay_stage_trace_invalid_reason" not in diagnostic:
+                # Semantic pairing: only a rejected sequence carries
+                # the fixed reason, and it always does.
+                return None
+        elif "replay_stage_trace_valid_prefix" in diagnostic:
+            # Every other status exposes no prefix at all.
+            return None
+        elif "replay_stage_trace_invalid_reason" in diagnostic:
+            # Every other status exposes no reason at all.
+            return None
+    if "replay_process_markers" in diagnostic:
+        if (
+            _v3_06a_validate_replay_process_markers(
+                diagnostic["replay_process_markers"]
+            )
+            is None
+        ):
+            # Externally supplied bootstrap markers face the same
+            # bounded two-block sequence validation as the trace read
+            # above.
+            return None
+    crash_parts = (
+        f"flow_crash_category={crash_category} "
+        f"flow_crash_exit_codes=[{','.join(str(code) for code in crash_exit_codes)}] "
+        "flow_crash_exception_class_hashes="
+        f"[{','.join(crash_class_hashes)}]"
+    )
+    count_parts = " ".join(
+        f"{key}={counts[key]}" for key in _V3_06A_DIAGNOSTIC_COUNT_KEYS
+    )
+    marker_parts = ""
+    if "replay_stage_markers" in diagnostic:
+        marker_parts = (
+            " replay_stage_markers="
+            f"[{','.join(diagnostic['replay_stage_markers'])}]"
+        )
+    stage_trace_parts = ""
+    if "replay_stage_trace_status" in diagnostic:
+        stage_trace_parts = (
+            " replay_stage_trace_status="
+            f"{diagnostic['replay_stage_trace_status']}"
+        )
+        if "replay_stage_trace_valid_prefix" in diagnostic:
+            stage_trace_parts += (
+                " replay_stage_trace_valid_prefix="
+                f"[{','.join(diagnostic['replay_stage_trace_valid_prefix'])}]"
+            )
+        if "replay_stage_trace_invalid_reason" in diagnostic:
+            stage_trace_parts += (
+                " replay_stage_trace_invalid_reason="
+                f"{diagnostic['replay_stage_trace_invalid_reason']}"
+            )
+    process_marker_parts = ""
+    if "replay_process_markers" in diagnostic:
+        process_marker_parts = (
+            " replay_process_markers="
+            f"[{','.join(diagnostic['replay_process_markers'])}]"
+        )
+    return (
+        f"post_run_diagnostic counts {count_parts} "
+        + " ".join(state_parts)
+        + " "
+        + crash_parts
+        + marker_parts
+        + stage_trace_parts
+        + process_marker_parts
+    )
+
+
+def _v3_06a_child_status(role, returncode, payload):
+    # The 06A executor-return-code status: the shared 05F sanitized base
+    # rendered against the mirrored 06A stage allowlist, plus the
+    # collapsed post-run diagnostic appended only after the strict
+    # validation above — fixed labels, bounded decimal integers,
+    # closed-set state literals, and bounded strict-lowercase 64-hex
+    # exception-class fingerprints only, never child-controlled text;
+    # replay runs may additionally carry the bounded fixed-label replay
+    # stage-marker list attached by the scenario before this status.
+    status = _v3_05f_child_status(
+        role,
+        returncode,
+        payload,
+        allowed_stages=_V3_06A_PAYLOAD_STAGE_LABELS,
+    )
+    diagnostic_status = _v3_06a_post_run_diagnostic_status(payload)
+    if diagnostic_status is None:
+        return status
+    return f"{status} {diagnostic_status}"
+
+
+#: The frozen synthetic V3 fixture values (plain literals, shared by the
+#: parent-side expectations and inlined verbatim in both child
+#: programs): one occurrence-scoped ``daily_review.sidecar`` parent job
+#: created SCHEDULED at attempt zero, registered, then CLAIM+START-ed
+#: to RUNNING attempt one under the synthetic lease owner/token, with
+#: the synthetic intent evidence and a fixed UTC occurrence time inside
+#: the scheduled/lease/deadline window. The synthetic claim token is
+#: request data only: it never reaches any repr, payload, or
+#: diagnostic surface (asserted on every scenario surface below).
+_V3_06A_JOB_ID = "job-v3-06a-1"
+_V3_06A_OCCURRENCE_ID = "occ-v3-06a-1"
+_V3_06A_IDEMPOTENCY_KEY = "idem-v3-06a-1"
+_V3_06A_INPUT_REF = "runs/run-v3-06a-1/inputs.json"
+_V3_06A_INPUT_HASH = "a" * 64
+_V3_06A_EVIDENCE_REF = "evidence://v3-06a/service-intent"
+_V3_06A_EVIDENCE_SHA256 = "d" * 64
+_V3_06A_LEASE_OWNER = "worker-v3-06a"
+_V3_06A_CLAIM_TOKEN = "token-v3-06a"
+_V3_06A_CREATED_AT = datetime(2026, 11, 2, 11, 55, tzinfo=UTC)
+_V3_06A_SCHEDULED_AT = datetime(2026, 11, 2, 12, 0, tzinfo=UTC)
+_V3_06A_CLAIMED_AT = datetime(2026, 11, 2, 12, 5, tzinfo=UTC)
+_V3_06A_OCCURRED_AT = datetime(2026, 11, 2, 12, 10, tzinfo=UTC)
+_V3_06A_LEASE_UNTIL = datetime(2026, 11, 2, 13, 0, tzinfo=UTC)
+_V3_06A_DEADLINE_AT = datetime(2026, 11, 2, 16, 0, tzinfo=UTC)
+
+#: The frozen continuation-projection values of the two durable shapes
+#: this boundary observes (V3 typed projection values only).
+_V3_06A_PROJECTION_AFTER_INTENT = {
+    "action": "reconcile_or_prove_current_phase_effect",
+    "phase": "prepare",
+    "progress": "prepare_intent_committed",
+    "prerequisite": "none",
+    "checkpoint_count": 1,
+}
+_V3_06A_PROJECTION_BEFORE_INTENT = {
+    "action": "append_exact_next_phase_intent",
+    "phase": "prepare",
+    "progress": "no_checkpoints",
+    "prerequisite": "none",
+    "checkpoint_count": 0,
+}
+
+
+def _v3_06a_allowed_repo_open(path: str) -> bool:
+    """The V3-06A repository-open allowlist for its owned children.
+
+    The 06A boundary intentionally OPENS isolated V3 source inside the
+    repository through the Codex-approved exact-module loading (ADR
+    section "Codex source-loading review"), so the 05F
+    ``repo_opens == []`` rule is replaced here — never weakened — by
+    this exact allowlist over the real transitive closure:
+
+    - the real pure ``trader.jobs`` package (its own initializer runs
+      for real — it contains only pure contract re-exports);
+    - the whole ``trader.persistence`` subtree EXCEPT its package
+      initializer: the real ``CandidateStore`` is imported from the
+      exact module ``trader.persistence.store``, and the store's
+      transitive modules (schema/errors/serialization/job_events/
+      repositories/sidecar codecs) all live in that subtree;
+    - the whole ``trader.agents`` subtree, transitively required
+      because ``trader.persistence.agent_acceptance`` imports
+      ``trader.agents.gateway`` (whose real package initializer is a
+      pure contract/gateway facade with no IO and no V2 import);
+    - the whole ``trader.domain`` subtree, transitively required
+      because ``trader.persistence.repository``/``legacy_import``
+      import the pure candidate-domain contracts
+      (``trader.domain.candidate``/``candidate_events``/
+      ``transitions``);
+    - ``trader/application/sidecar_intent_issuance.py`` EXACTLY (the
+      direct application service module), plus the import machinery's
+      own directory handles for that package and stale bytecode beside
+      that one module;
+    - ``trader/dbpaths.py`` (imported by ``trader.persistence.store``)
+      plus stale bytecode beside it;
+    - the one 06A test-only entrypoint fixture module.
+
+    Every package initializer that the namespace stubs bypass —
+    ``trader/__init__.py`` (which parses the repository dotenv
+    credential file), ``trader/application/__init__.py``, and
+    ``trader/persistence/__init__.py`` (both broad facades) — every
+    other application module, every file directly under ``trader/``
+    (every V2 module, including V2 ``Storage``), the repository
+    ``data/`` tree, ``.env.local``, and every other repository file
+    stay refused.
+    """
+
+    normalized = os.path.normcase(os.fsdecode(path))
+    repo = os.path.normcase(os.fspath(PROJECT_ROOT))
+    if not normalized.startswith(repo + os.sep):
+        return False
+    relative = normalized[len(repo) + 1 :]
+    if relative == "data" or relative.startswith("data" + os.sep):
+        return False
+    if os.path.basename(relative) == ".env.local":
+        return False
+    # The three package initializers the namespace stubs bypass: any
+    # open of one proves a stub failed, so each is refused outright.
+    for forbidden_initializer in (
+        os.path.join("trader", "__init__.py"),
+        os.path.join("trader", "application", "__init__.py"),
+        os.path.join("trader", "persistence", "__init__.py"),
+    ):
+        if relative == forbidden_initializer:
+            return False
+    # The repository package root itself: only the import machinery's
+    # own directory handles, the one V3 store path dependency
+    # ``trader/dbpaths.py``, and stale bytecode beside it.
+    if relative == "trader" or relative == os.path.join(
+        "trader", "__pycache__"
+    ):
+        return True
+    if relative == os.path.join("trader", "dbpaths.py"):
+        return True
+    if (
+        relative.startswith(os.path.join("trader", "__pycache__") + os.sep)
+        and relative.endswith(".pyc")
+        and relative.split(os.sep)[-1].startswith("dbpaths.")
+    ):
+        return True
+
+    def _subtree_allows(allowed_root: str) -> bool | None:
+        # A full real-source subtree (``.py`` including its package
+        # initializer when that initializer is genuinely part of the
+        # approved closure, stale ``__pycache__`` bytecode beside it,
+        # and the import machinery's own directory handles).
+        if relative != allowed_root and not relative.startswith(
+            allowed_root + os.sep
+        ):
+            return None
+        if relative.endswith(".py"):
+            return True
+        if relative.endswith(".pyc") and (
+            "__pycache__" + os.sep in relative
+        ):
+            return True
+        return relative == allowed_root or relative.endswith("__pycache__")
+
+    for allowed_root in (
+        os.path.join("trader", "jobs"),
+        os.path.join("trader", "persistence"),
+        os.path.join("trader", "agents"),
+        os.path.join("trader", "domain"),
+    ):
+        decision = _subtree_allows(allowed_root)
+        if decision is not None:
+            return decision
+    # The application package is narrowed to exactly the one direct
+    # service module (never its initializer, never any other facade
+    # module), plus the package's own directory handles and stale
+    # bytecode beside that one module.
+    application_root = os.path.join("trader", "application")
+    if relative == application_root or relative == os.path.join(
+        application_root, "__pycache__"
+    ):
+        return True
+    if relative == os.path.join(
+        application_root, "sidecar_intent_issuance.py"
+    ):
+        return True
+    if (
+        relative.startswith(
+            os.path.join(application_root, "__pycache__") + os.sep
+        )
+        and relative.endswith(".pyc")
+        and relative.split(os.sep)[-1].startswith("sidecar_intent_issuance.")
+    ):
+        return True
+    return relative == os.path.join(
+        "tests", "fixtures", "v3_06a_typed_sidecar_port_fixture.py"
+    )
+
+
+def _v3_06a_assert_allowed_repo_opens(repo_opens: list) -> None:
+    """Fail on the first repository open outside the 06A allowlist."""
+
+    extra = sorted(
+        path for path in repo_opens if not _v3_06a_allowed_repo_open(path)
+    )
+    assert extra == [], (
+        "V3-06A child repository opens outside the isolated V3 "
+        "application allowlist (never trader/__init__.py, never .env."
+        "local, never data/): " + json.dumps(extra)
+    )
+
+
+def test_v3_06a_repo_open_allowlist_is_exact() -> None:
+    # Pure characterization of the 06A repository-open allowlist (runs
+    # everywhere, no file is ever opened): exactly the Codex-approved
+    # real source set is allowed — the pure ``trader.jobs`` package,
+    # the ``trader.persistence`` subtree minus its initializer (the
+    # real ``CandidateStore`` comes from the exact
+    # ``trader.persistence.store`` module and its transitive modules
+    # all live in that subtree), the ``trader.agents`` subtree
+    # (transitively required by
+    # ``trader.persistence.agent_acceptance`` -> ``trader.agents.
+    # gateway``), the ``trader.domain`` subtree (transitively required
+    # by ``trader.persistence.repository``/``legacy_import`` -> the
+    # pure candidate-domain contracts), the ONE direct application
+    # module
+    # ``sidecar_intent_issuance.py``, ``trader/dbpaths.py``, and the
+    # one 06A fixture entrypoint — while all three stub-bypassed
+    # package initializers, the dotenv credential file, the live
+    # ``data/`` tree, every V2 module under ``trader/`` (including V2
+    # ``Storage``), every other application facade module, and every
+    # other repository file are refused.
+    def _repo(relative: str) -> str:
+        return os.fspath(PROJECT_ROOT / Path(relative))
+
+    allowed = (
+        os.path.join("trader", "jobs", "__init__.py"),
+        os.path.join("trader", "jobs", "job.py"),
+        os.path.join("trader", "jobs", "daily_review_sidecar.py"),
+        os.path.join("trader", "persistence", "store.py"),
+        os.path.join("trader", "persistence", "sidecar_repository.py"),
+        os.path.join("trader", "persistence", "agent_acceptance.py"),
+        os.path.join(
+            "trader", "persistence", "__pycache__", "store.cpython-312.pyc"
+        ),
+        os.path.join("trader", "agents", "__init__.py"),
+        os.path.join("trader", "agents", "gateway.py"),
+        os.path.join("trader", "domain", "__init__.py"),
+        os.path.join("trader", "domain", "candidate.py"),
+        os.path.join(
+            "trader", "application", "sidecar_intent_issuance.py"
+        ),
+        os.path.join("trader", "dbpaths.py"),
+        os.path.join(
+            "trader", "__pycache__", "dbpaths.cpython-312.pyc"
+        ),
+        os.path.join(
+            "tests", "fixtures", "v3_06a_typed_sidecar_port_fixture.py"
+        ),
+        # The import machinery's own directory handles.
+        "trader",
+        os.path.join("trader", "persistence"),
+        os.path.join("trader", "persistence", "__pycache__"),
+        os.path.join("trader", "application", "__pycache__"),
+    )
+    for relative in allowed:
+        assert _v3_06a_allowed_repo_open(_repo(relative)), relative
+
+    refused = (
+        ".env.local",
+        os.path.join("data", "trader.db"),
+        # The three package initializers the namespace stubs bypass.
+        os.path.join("trader", "__init__.py"),
+        os.path.join("trader", "application", "__init__.py"),
+        os.path.join("trader", "persistence", "__init__.py"),
+        # Every other application facade module stays refused.
+        os.path.join("trader", "application", "product_control_read.py"),
+        os.path.join("trader", "application", "sidecar_spawn_intent.py"),
+        os.path.join(
+            "trader",
+            "application",
+            "__pycache__",
+            "product_control_read.cpython-312.pyc",
+        ),
+        # V2 modules under trader/ (including V2 Storage) and the rest
+        # of the repository.
+        os.path.join("trader", "storage.py"),
+        os.path.join("trader", "operations.py"),
+        os.path.join("trader", "football", "warehouse.py"),
+        os.path.join("trader", "promotion_executor.py"),
+        os.path.join("trader", "__pycache__", "storage.cpython-312.pyc"),
+        "config.toml",
+        os.path.join(
+            "tests", "fixtures", "v3_05f_daily_review_sidecar_fixture.py"
+        ),
+    )
+    for relative in refused:
+        assert not _v3_06a_allowed_repo_open(_repo(relative)), relative
+    # Paths outside the repository are never this allowlist's concern.
+    assert not _v3_06a_allowed_repo_open(
+        os.fspath(Path(tempfile.gettempdir()) / "outside-the-checkout.db")
+    )
+
+
+def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
+    # Static, runs everywhere (never imports the fixture module): the
+    # one importable 06A deployment entrypoint may import only the
+    # standard library and Prefect at module level, and inside
+    # functions only the exact three real module paths of the approved
+    # loading design (ADR section "Codex source-loading review") — the
+    # pure ``trader.jobs`` package, the exact application service
+    # module, and the exact V3 store module — never any of the three
+    # forbidden package initializers or their facades (no
+    # ``from trader import``, ``from trader.application import``, or
+    # ``from trader.persistence import``), never the dotenv credential
+    # file, never V2 ``Storage``, and never a live ``data/`` path.
+    source = (
+        PROJECT_ROOT / _V3_06A_FIXTURE_RELATIVE_PATH
+    ).read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=_V3_06A_FIXTURE_RELATIVE_PATH)
+    allowed_module_level = {
+        "",
+        "__future__",
+        "json",
+        "os",
+        "sys",
+        "types",
+        "datetime",
+        "pathlib",
+        "prefect",
+    }
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            names = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            names = [node.module or ""]
+        else:
+            continue
+        for name in names:
+            assert name.split(".")[0] in allowed_module_level, name
+    exact_trader_imports: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                assert not (
+                    alias.name == "trader"
+                    or alias.name.startswith("trader.")
+                ), alias.name
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            if module == "trader" or module.startswith("trader."):
+                exact_trader_imports.add(module)
+    assert exact_trader_imports == {
+        "trader.jobs",
+        "trader.application.sidecar_intent_issuance",
+        "trader.persistence.store",
+    }, sorted(exact_trader_imports)
+    # The three exact namespace-package stubs: the frozen package spec
+    # tuple names exactly the three forbidden initializers, the stubs
+    # are registered under ``sys.modules`` with the pinned ``__path__``
+    # and the sentinel marker, and a non-stub module already registered
+    # under any of the three names raises the fixed fail-closed
+    # blocker class instead of silently proceeding.
+    stub_specs_assignment = None
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name)
+            and target.id == "NAMESPACE_STUB_PACKAGES"
+            for target in node.targets
+        ):
+            stub_specs_assignment = node.value
+    assert isinstance(stub_specs_assignment, ast.Tuple)
+    stubbed_names = []
+    for element in stub_specs_assignment.elts:
+        assert isinstance(element, ast.Tuple) and len(element.elts) == 2
+        (name_element, relative_element) = element.elts
+        assert isinstance(name_element, ast.Constant)
+        stubbed_names.append(name_element.value)
+        assert isinstance(relative_element, ast.Tuple)
+    assert stubbed_names == [
+        "trader",
+        "trader.application",
+        "trader.persistence",
+    ], stubbed_names
+    assert "sys.modules[module_name] = stub" in source
+    assert "__v3_06a_namespace_stub__" in source
+    stub_installer_raises = False
+    stub_installer = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_install_v3_06a_namespace_stubs"
+    )
+    for node in ast.walk(stub_installer):
+        if isinstance(node, ast.Raise) and isinstance(node.exc, ast.Name):
+            stub_installer_raises = (
+                node.exc.id == "V3_06AForbiddenParentPackagePresent"
+            )
+    assert stub_installer_raises
+    for banned in (
+        ".env.local",
+        "AUTO_POLYMARKET_DB_PATH",
+        "from trader import",
+        "from trader.application import",
+        "from trader.persistence import",
+        "trader.operations",
+        "trader.storage",
+        "trader.execution",
+    ):
+        assert banned not in source, banned
+    functions = {
+        node.name: node
+        for node in ast.walk(tree)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    invoke = functions["_invoke_application_service_once"]
+    stub_calls = [
+        node.lineno
+        for node in ast.walk(invoke)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_install_v3_06a_namespace_stubs"
+    ]
+    checkout_proof_calls = [
+        node.lineno
+        for node in ast.walk(invoke)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_require_store_path_outside_checkout"
+    ]
+    trader_import_lines = [
+        node.lineno
+        for node in ast.walk(invoke)
+        if isinstance(node, ast.ImportFrom)
+        and (node.module or "").startswith("trader")
+    ]
+    assert stub_calls and checkout_proof_calls and trader_import_lines
+    # Pinned order inside the one service-invocation function: the
+    # three stubs are installed and the requested store path is proven
+    # outside the repository checkout BEFORE the first trader import.
+    assert max(stub_calls) < min(trader_import_lines)
+    assert max(checkout_proof_calls) < min(trader_import_lines)
+    # The exact real store import form, and the one store open fed only
+    # by the request's proven path.
+    assert "from trader.persistence.store import CandidateStore" in source
+    assert 'CandidateStore.open(request["v3_store_path"])' in source
+    port_issue = functions["issue_next_prepare_intent"]
+    guard_lines = [
+        node.lineno
+        for node in ast.walk(port_issue)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_require_prefect_runtime_available"
+    ]
+    service_lines = [
+        node.lineno
+        for node in ast.walk(port_issue)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_invoke_application_service_once"
+    ]
+    assert guard_lines and service_lines
+    assert max(guard_lines) < min(service_lines)
+    # The runtime-probe fail-closed branch (Codex review finding): the
+    # one ``get_run_context()`` call must sit inside a ``try`` whose
+    # handler raises exactly ``V3_06APrefectRuntimeUnavailable`` with
+    # suppressed chaining (``from None``), so the pinned runtime's own
+    # missing-context exception/message is converted to the fixed
+    # blocker instead of propagating, while the genuine
+    # ``TaskRunContext`` type check is retained.
+    runtime_guard = functions["_require_prefect_runtime_available"]
+    probe_wrapped_fail_closed = False
+    for try_node in (
+        node for node in ast.walk(runtime_guard) if isinstance(node, ast.Try)
+    ):
+        probe_called_inside = any(
+            isinstance(call, ast.Call)
+            and isinstance(call.func, ast.Name)
+            and call.func.id == "get_run_context"
+            for call in ast.walk(try_node)
+        )
+        handler_raises_blocker_from_none = any(
+            isinstance(raise_node, ast.Raise)
+            and isinstance(raise_node.exc, ast.Name)
+            and raise_node.exc.id == "V3_06APrefectRuntimeUnavailable"
+            and isinstance(raise_node.cause, ast.Constant)
+            and raise_node.cause.value is None
+            for handler in try_node.handlers
+            for raise_node in ast.walk(handler)
+        )
+        if probe_called_inside and handler_raises_blocker_from_none:
+            probe_wrapped_fail_closed = True
+    assert probe_wrapped_fail_closed, (
+        "the V3-06A runtime probe must convert its own missing-context "
+        "error into the fixed fail-closed blocker with no propagated "
+        "Prefect exception or message"
+    )
+    task_context_check_present = any(
+        isinstance(call, ast.Call)
+        and isinstance(call.func, ast.Name)
+        and call.func.id == "isinstance"
+        and len(call.args) == 2
+        and isinstance(call.args[1], ast.Name)
+        and call.args[1].id == "TaskRunContext"
+        for call in ast.walk(runtime_guard)
+    )
+    assert task_context_check_present
+    service_constructions = [
+        node.lineno
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarNextIntentIssuanceService"
+    ]
+    issuance_calls = [
+        node.lineno
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "issue_next_intent"
+    ]
+    assert service_constructions and issuance_calls
+    for line in (*service_constructions, *issuance_calls):
+        assert invoke.lineno <= line < invoke.end_lineno, line
+    assert "V3_06A_TYPED_PORT_REQUEST" in source
+    for key in (
+        "port_mode",
+        "prefect_runtime",
+        "v3_store_path",
+        "occurrence_id",
+        "expected_attempt_count",
+        "occurred_at",
+        "claim_token",
+        "evidence_ref",
+        "evidence_sha256",
+    ):
+        assert key in source, key
+
+
+def test_v3_06a_child_program_literals_stay_honest() -> None:
+    # Static, runs everywhere: both plain-string child programs carry
+    # every fixed parent-side literal their assertions rely on (stage
+    # labels, the retained marker, the fixture entrypoint routing, the
+    # deployment/queue/runner names, the typed-request environment
+    # name), load the V3 source exactly as approved (three namespace
+    # stubs with the sentinel fail-closed marker, the real pure
+    # ``trader.jobs`` package, and the real ``CandidateStore`` only
+    # from the exact ``trader.persistence.store`` module — never any
+    # facade or package-initializer import), never import Prefect
+    # inside the V3 reader, and never reference ``.env.local`` or any
+    # credential-bearing environment name.
+    for stage_label in _V3_06A_PAYLOAD_STAGE_LABELS:
+        assert stage_label in _V3_06A_EXECUTOR_CHILD_SOURCE, stage_label
+    assert 'payload["stage"] = _stage' in _V3_06A_EXECUTOR_CHILD_SOURCE
+    # Exact two-way mirror: the child's own stage allowlist tuple must
+    # equal the parent-side literal tuple, so neither side can drift.
+    executor_tree = ast.parse(
+        _V3_06A_EXECUTOR_CHILD_SOURCE, filename="<v3-06a-executor>"
+    )
+    stage_allowlist_assignment = None
+    for node in executor_tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "_STAGE_ALLOWLIST"
+            for target in node.targets
+        ):
+            stage_allowlist_assignment = node.value
+    assert isinstance(stage_allowlist_assignment, ast.Tuple)
+    child_stage_labels = tuple(
+        element.value
+        for element in stage_allowlist_assignment.elts
+        if isinstance(element, ast.Constant)
+    )
+    assert child_stage_labels == _V3_06A_PAYLOAD_STAGE_LABELS
+    # The scheduled-row span stays one coarse label carrying a single
+    # bare exact expected-count assertion, and the runner span keeps
+    # only the coarse construction label plus the pinned poller
+    # ``run_once`` marker: the temporary substage, per-key, cycle,
+    # below/above, and context-entry diagnostics were removed once
+    # the replay row's root cause was verified (the pinned ``Runner``
+    # shutdown pause; ADR), so no substage ordering or fragment is
+    # pinned here — the exact two-way mirror above is the full label
+    # contract.
+    for literal in (
+        _V3_06A_FIXTURE_RELATIVE_PATH.rsplit("/", 1)[-1],
+        _V3_06A_FLOW_ENTRYPOINT_ATTR,
+        _V3_06A_DEPLOYMENT_NAME,
+        _V3_06A_DEPLOYMENT_SCHEDULE_SLUG,
+        _V3_06A_WORK_QUEUE_NAME,
+        _V3_06A_RUNNER_NAME,
+        _V3_06A_REQUEST_ENVIRONMENT_NAME,
+        _V3_06A_REQUEST_FILE_NAME,
+        f'cron="{_V3_06A_CRON}"',
+        f'timezone="{_V3_06A_TIMEZONE}"',
+        _V3_06A_FLOW_AND_TASK_NAME,
+        "path=flow_source_root",
+        "shutil.copyfile(",
+    ):
+        assert literal in _V3_06A_EXECUTOR_CHILD_SOURCE, literal
+    # The deployment path stays the staged flow-source root (the
+    # fixture copied there alone), never the repository checkout.
+    assert "path=repo_root" not in _V3_06A_EXECUTOR_CHILD_SOURCE
+    for program in (
+        _V3_06A_EXECUTOR_CHILD_SOURCE,
+        _V3_06A_V3_READER_CHILD_SOURCE,
+    ):
+        tree = ast.parse(program, filename="<v3-06a-child>")
+        # The exact Codex-approved loading in both children: the three
+        # namespace stubs (exact package names, pinned ``__path__``,
+        # sentinel marker, fail-closed on a non-stub parent already in
+        # ``sys.modules``) plus only the real pure ``trader.jobs``
+        # package, the exact real ``trader.persistence.store`` module,
+        # and the exact real application service module (whose minted
+        # key-prefix constants prove the checkpoint key shapes) —
+        # never any facade or package-initializer import.
+        stub_spec_names: list[str] = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign) and any(
+                isinstance(target, ast.Name)
+                and target.id == "_NAMESPACE_STUB_PACKAGES"
+                for target in node.targets
+            ):
+                for element in node.value.elts:
+                    stub_spec_names.append(element.elts[0].value)
+        assert stub_spec_names == [
+            "trader",
+            "trader.application",
+            "trader.persistence",
+        ], stub_spec_names
+        assert "sys.modules[module_name] = stub" in program
+        assert "__v3_06a_namespace_stub__" in program
+        assert "_V3_06A_ForbiddenParentPackagePresent" in program
+        program_trader_imports: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    assert not (
+                        alias.name == "trader"
+                        or alias.name.startswith("trader.")
+                    ), alias.name
+            elif isinstance(node, ast.ImportFrom):
+                module = node.module or ""
+                if module == "trader" or module.startswith("trader."):
+                    program_trader_imports.add(module)
+        assert program_trader_imports == {
+            "trader.jobs",
+            "trader.persistence.store",
+            "trader.application.sidecar_intent_issuance",
+        }, sorted(program_trader_imports)
+        for banned in (
+            ".env.local",
+            "AUTO_POLYMARKET_DB_PATH",
+            "from trader import",
+            "from trader.application import",
+            "from trader.persistence import",
+        ):
+            assert banned not in program, banned
+    reader_tree = ast.parse(
+        _V3_06A_V3_READER_CHILD_SOURCE, filename="<v3-06a-v3-reader>"
+    )
+    for node in ast.walk(reader_tree):
+        if isinstance(node, ast.Import):
+            names = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            names = [node.module or ""]
+        else:
+            continue
+        for name in names:
+            assert name.split(".")[0] != "prefect", name
+
+
+def test_v3_06a_shared_child_status_stage_allowlist_is_selectable() -> None:
+    # Pure, runs everywhere: the shared 05F child-status formatter's
+    # default sanitation allowlist stays exactly the frozen 05F stage
+    # tuple — a known 05F stage renders by name with no argument
+    # supplied — an explicitly supplied allowlist renders its own fixed
+    # labels by name (the 06A scenario's executor calls pass the exact
+    # mirrored 06A tuple, so the additive ``v3-store-setup`` boundary
+    # renders), and any stage string outside the supplied tuple is
+    # still replaced by the fixed ``unknown`` token, never rendered as
+    # child-controlled text.
+    default_status = _v3_05f_child_status(
+        "executor", 1, {"stage": "materialization-complete"}
+    )
+    assert default_status == (
+        "V3-05F child status: role=executor; returncode=1; "
+        "payload=present; payload_stage=materialization-complete"
+    )
+    unknown_status = _v3_05f_child_status(
+        "executor", 1, {"stage": "not-a-fixed-stage-label"}
+    )
+    assert unknown_status == (
+        "V3-05F child status: role=executor; returncode=1; "
+        "payload=present; payload_stage=unknown"
+    )
+    explicit_allowlist_status = _v3_05f_child_status(
+        "executor",
+        1,
+        {"stage": "v3-store-setup"},
+        allowed_stages=_V3_06A_PAYLOAD_STAGE_LABELS,
+    )
+    assert explicit_allowlist_status == (
+        "V3-05F child status: role=executor; returncode=1; "
+        "payload=present; "
+        "payload_stage=v3-store-setup"
+    )
+
+
+def test_v3_06a_child_status_sanitizes_post_run_diagnostic() -> None:
+    # Pure, runs everywhere: the 06A executor status appends the
+    # collapsed post-run diagnostic only after strict closed-set
+    # validation — a valid diagnostic renders fixed labels, bounded
+    # decimal counts, state literals in fixed key order, and the safe
+    # crash classification (closed-set category — template,
+    # start-failure, allowlisted exception_* label, or the static
+    # exception_unlisted category — plus at most three validated
+    # base-10 exit codes and at most three strict-lowercase 64-hex
+    # exception-class fingerprints), while an extra key, a
+    # bool/negative/over-bound count, an unsafe state literal, an
+    # over-length state list, an invalid crash category (including
+    # unknown or misspelled exception labels), or a bool, out-of-range,
+    # or over-length crash exit code each collapse back to the
+    # unchanged sanitized base status, never echoing the rejected
+    # child-controlled values. The fingerprint list's own fail-closed
+    # validation is proven by the crash-class-hashes test below.
+    base_status = _v3_06a_child_status(
+        "executor", 1, {"stage": "v3-store-setup"}
+    )
+    counts = {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 2,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+    diagnostic = {
+        "counts": counts,
+        "flow_run_states": ["COMPLETED"],
+        "task_run_states": ["COMPLETED", "FAILED"],
+        "flow_crash_category": "process_exit",
+        "flow_crash_exit_codes": [-11],
+        "flow_crash_exception_class_hashes": [],
+    }
+    valid_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {"stage": "v3-store-setup", "post_run_diagnostic": diagnostic},
+    )
+    assert valid_status == (
+        "V3-05F child status: role=executor; returncode=1; "
+        "payload=present; payload_stage=v3-store-setup "
+        "post_run_diagnostic counts flow=1 flow_run=1 task_run=2 "
+        "deployment=1 deployment_schedule=1 "
+        "flow_run_states=[COMPLETED] task_run_states=[COMPLETED,FAILED] "
+        "flow_crash_category=process_exit flow_crash_exit_codes=[-11] "
+        "flow_crash_exception_class_hashes=[]"
+    )
+    startup_diagnostic = {
+        **diagnostic,
+        "flow_crash_category": "runner_start_failure",
+        "flow_crash_exit_codes": [],
+    }
+    startup_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {"stage": "v3-store-setup", "post_run_diagnostic": startup_diagnostic},
+    )
+    assert "flow_crash_category=runner_start_failure" in startup_status
+    exception_diagnostic = {
+        **diagnostic,
+        "flow_crash_category": "exception_timeout_error",
+        "flow_crash_exit_codes": [],
+    }
+    exception_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {"stage": "v3-store-setup", "post_run_diagnostic": exception_diagnostic},
+    )
+    assert (
+        "flow_crash_category=exception_timeout_error "
+        "flow_crash_exit_codes=[]" in exception_status
+    )
+    invalid_diagnostics = [
+        {**diagnostic, "extra": ["COMPLETED"]},
+        {**diagnostic, "counts": {**counts, "flow": True}},
+        {**diagnostic, "counts": {**counts, "flow_run": -1}},
+        {**diagnostic, "counts": {**counts, "task_run": 4}},
+        {**diagnostic, "flow_run_states": ["COMPLETED", "not-a-state"]},
+        {**diagnostic, "task_run_states": ["PENDING"] * 4},
+        {**diagnostic, "flow_crash_category": "segfault"},
+        {**diagnostic, "flow_crash_category": "exception_valueerror"},
+        {**diagnostic, "flow_crash_category": "exception_OSError"},
+        {**diagnostic, "flow_crash_category": "exception_oserror"},
+        {**diagnostic, "flow_crash_exit_codes": [True]},
+        {**diagnostic, "flow_crash_exit_codes": [256]},
+        {**diagnostic, "flow_crash_exit_codes": [-129]},
+        {**diagnostic, "flow_crash_exit_codes": [0] * 4},
+    ]
+    for invalid_diagnostic in invalid_diagnostics:
+        invalid_status = _v3_06a_child_status(
+            "executor",
+            1,
+            {"stage": "v3-store-setup", "post_run_diagnostic": invalid_diagnostic},
+        )
+        assert invalid_status == base_status
+
+
+def test_v3_06a_flow_crash_exit_code_is_canonical() -> None:
+    # Pure, runs everywhere: the 06A executor child's crash-code
+    # parser accepts only the three exact canonical Prefect 3.8.8
+    # templates for a non-zero exit — the runner's process
+    # message `Flow run process exited with non-zero status code
+    # {exit_code}.` with its exact trailing period and nothing
+    # after, the worker's infrastructure message `Flow run
+    # infrastructure exited with non-zero status code
+    # {result.status_code}. {info.explanation}`, and the modular
+    # runner's process message `Process exited with status code:
+    # {exit_code}. {info.explanation}` — each of the latter two
+    # with its exact ". " separator matched only at the four
+    # bounded positions a canonical at-most-four-character (minus
+    # sign included) code allows, with len() alone requiring the
+    # one nonempty dynamic explanation — all three parsing one
+    # canonical explicitly signed base-10 exit code in [-128,
+    # 255] as the one process-exit integer outcome, while zero in
+    # every rendering, padded/signed/non-ASCII digit drift (-0,
+    # 00, 01, -01, +1, the Arabic-Indic digit one), any leading
+    # text or whitespace drift inside any template, any trailing
+    # text after the process message's period, a missing or
+    # deformed separator, a separator past the bounded window (a
+    # five-digit code), an empty explanation, and out-of-range
+    # codes (-129, 256) each parse to None. The whole explanation
+    # suffix — including dots, newlines, non-ASCII text, one long
+    # arbitrary multi-sentence rendering, and template
+    # lookalikes — is discarded unexamined, never scanned,
+    # parsed, hashed, or echoed, so only the integer ever reaches
+    # the caller. Only the single extracted _flow_crash_exit_code
+    # function is compiled and executed, never the whole child
+    # program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_exit_code"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    flow_crash_exit_code = namespace["_flow_crash_exit_code"]
+
+    accepted = [
+        ("Flow run process exited with non-zero status code -128.", -128),
+        ("Flow run process exited with non-zero status code -11.", -11),
+        ("Flow run process exited with non-zero status code -1.", -1),
+        ("Flow run process exited with non-zero status code 1.", 1),
+        ("Flow run process exited with non-zero status code 255.", 255),
+        # The worker's infrastructure template parses to the same
+        # canonical process-exit integer: the replay's known -11, an
+        # unknown 137, both range edges, and explanation suffixes of
+        # any shape — short, dotted, newline-bearing, non-ASCII, one
+        # long arbitrary multi-sentence rendering, and template
+        # lookalikes — discarded whole, with the separator checked
+        # only inside the four-position bounded window.
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "-128. stopped by a fatal signal",
+            -128,
+        ),
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "-11. Segmentation fault (core dumped)",
+            -11,
+        ),
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "1. Termination reason: Failed",
+            1,
+        ),
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "137. An unknown execution error occurred",
+            137,
+        ),
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "255. one",
+            255,
+        ),
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "1. reason ١ with non-ASCII drift",
+            1,
+        ),
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "1. first sentence. second sentence",
+            1,
+        ),
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "1. reason\nwith a newline",
+            1,
+        ),
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "1. Flow run process exited with non-zero status code 2.",
+            1,
+        ),
+        # A long arbitrary explanation: many later ". " occurrences
+        # sit far past the bounded window, so an unbounded scan of
+        # the remainder would traverse all of them — only the four
+        # bounded positions are ever checked, and the suffix is
+        # never scanned, hashed, or returned.
+        (
+            "Flow run infrastructure exited with non-zero status code "
+            "137. An unknown execution error occurred. The "
+            "infrastructure provider rendered one long arbitrary "
+            "explanation after the code. It carries further "
+            "sentences. an Arabic-Indic digit ١. and a trailing "
+            "template lookalike. Flow run infrastructure exited "
+            "with non-zero status code 1. plus one more sentence",
+            137,
+        ),
+        # The modular runner's process template parses to the same
+        # canonical process-exit integer under the same bounded
+        # separator and nonempty-explanation discipline: the
+        # replay's known -11, an unknown 137, both range edges, and
+        # the same explanation-suffix shapes — each discarded whole,
+        # with the separator checked only inside the four-position
+        # bounded window.
+        (
+            "Process exited with status code: -128. stopped by a fatal signal",
+            -128,
+        ),
+        (
+            "Process exited with status code: -11. "
+            "Segmentation fault (core dumped)",
+            -11,
+        ),
+        (
+            "Process exited with status code: 1. Termination reason: Failed",
+            1,
+        ),
+        (
+            "Process exited with status code: 137. "
+            "An unknown execution error occurred",
+            137,
+        ),
+        ("Process exited with status code: 255. one", 255),
+        (
+            "Process exited with status code: 1. reason ١ with non-ASCII drift",
+            1,
+        ),
+        (
+            "Process exited with status code: 1. first sentence. second sentence",
+            1,
+        ),
+        ("Process exited with status code: 1. reason\nwith a newline", 1),
+        (
+            "Process exited with status code: 1. Flow run process exited "
+            "with non-zero status code 2.",
+            1,
+        ),
+        # A long arbitrary explanation: exactly as above, every later
+        # ". " occurrence sits far past the bounded window, so only
+        # the four bounded positions are ever checked, and the
+        # suffix is never scanned, hashed, or returned.
+        (
+            "Process exited with status code: 137. An unknown execution "
+            "error occurred. The modular runner rendered one long "
+            "arbitrary explanation after the code. It carries further "
+            "sentences. an Arabic-Indic digit ١. and a trailing template "
+            "lookalike. Process exited with status code: 1. plus one "
+            "more sentence",
+            137,
+        ),
+    ]
+    for message, exit_code in accepted:
+        assert flow_crash_exit_code(message) == exit_code
+
+    rejected = [
+        "Flow run process exited with non-zero status code 0.",
+        "Flow run process exited with non-zero status code -0.",
+        "Flow run process exited with non-zero status code 00.",
+        "Flow run process exited with non-zero status code 01.",
+        "Flow run process exited with non-zero status code -01.",
+        "Flow run process exited with non-zero status code +1.",
+        "Flow run process exited with non-zero status code ١.",
+        "Before: Flow run process exited with non-zero status code 1.",
+        "Flow run process exited with non-zero status code 1. After",
+        "Flow run process  exited with non-zero status code 1.",
+        "Flow run process exited with non-zero status code -129.",
+        "Flow run process exited with non-zero status code 256.",
+        # The process template still demands its exact trailing
+        # period with nothing after; the infrastructure suffix shape
+        # never relaxes it.
+        "Flow run process exited with non-zero status code 1. x",
+        # The infrastructure template demands its exact prefix ...
+        "Flow run infrastructure exited with non-zero status code ",
+        "Before: Flow run infrastructure exited with non-zero status "
+        "code 1. x",
+        "Flow run infrastructure  exited with non-zero status code 1. x",
+        "Flow run infrastructure exited with non zero status code 1. x",
+        "flow run infrastructure exited with non-zero status code 1. x",
+        # ... its exact ". " separator ...
+        "Flow run infrastructure exited with non-zero status code 1.",
+        "Flow run infrastructure exited with non-zero status code 1.x",
+        "Flow run infrastructure exited with non-zero status code 1, x",
+        "Flow run infrastructure exited with non-zero status code 1 . x",
+        # ... a nonempty explanation ...
+        "Flow run infrastructure exited with non-zero status code 1. ",
+        # ... and the same canonical integer discipline.
+        "Flow run infrastructure exited with non-zero status code 0. x",
+        "Flow run infrastructure exited with non-zero status code -0. x",
+        "Flow run infrastructure exited with non-zero status code 00. x",
+        "Flow run infrastructure exited with non-zero status code 01. x",
+        "Flow run infrastructure exited with non-zero status code -01. x",
+        "Flow run infrastructure exited with non-zero status code +1. x",
+        "Flow run infrastructure exited with non-zero status code ١. x",
+        "Flow run infrastructure exited with non-zero status code -129. x",
+        "Flow run infrastructure exited with non-zero status code 256. x",
+        # A five-digit code puts the separator past the four
+        # bounded positions, so it is not matched at all.
+        "Flow run infrastructure exited with non-zero status code 12345. x",
+        # The modular process template demands its exact prefix ...
+        "Process exited with status code: ",
+        "Before: Process exited with status code: 1. x",
+        "Process exited with status code:1. x",
+        "Process exited with status code 1. x",
+        "process exited with status code: 1. x",
+        # ... its exact ". " separator ...
+        "Process exited with status code: 1.",
+        "Process exited with status code: 1.x",
+        "Process exited with status code: 1, x",
+        "Process exited with status code: 1 . x",
+        # ... a nonempty explanation ...
+        "Process exited with status code: 1. ",
+        # ... and the same canonical integer discipline.
+        "Process exited with status code: 0. x",
+        "Process exited with status code: -0. x",
+        "Process exited with status code: 00. x",
+        "Process exited with status code: 01. x",
+        "Process exited with status code: -01. x",
+        "Process exited with status code: +1. x",
+        "Process exited with status code: ١. x",
+        "Process exited with status code: -129. x",
+        "Process exited with status code: 256. x",
+        # A five-digit code puts the separator past the four
+        # bounded positions here too, so it is not matched at all.
+        "Process exited with status code: 12345. x",
+    ]
+    for message in rejected:
+        assert flow_crash_exit_code(message) is None
+
+
+def test_v3_06a_flow_crash_start_failure_template_is_canonical() -> None:
+    # Pure, runs everywhere: recognize only the two pinned Prefect
+    # 3.8.8 fixed start-failure prefixes — the runner's
+    # process-start prefix with its exact newline, and the modular
+    # runner's could-not-start prefix — each demanding one nonempty
+    # dynamic suffix character, and discard all dynamic exception
+    # text without parsing or returning it.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_start_failure"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    is_start_failure = namespace["_flow_crash_start_failure"]
+    assert is_start_failure("Flow run process could not be started:\nOSError()")
+    assert is_start_failure(
+        "Flow run process could not be started:\nRuntimeError('x')"
+    )
+    # The modular runner's could-not-start template joins the
+    # pinned process-start template: exact fixed prefix, nonempty
+    # dynamic exception suffix — newline-bearing, non-ASCII,
+    # dotted, and template-lookalike alike — discarded unexamined.
+    assert is_start_failure("Flow run could not start: OSError()")
+    assert is_start_failure("Flow run could not start: RuntimeError('x')")
+    assert is_start_failure("Flow run could not start: multi\nline ١ reason. more")
+    assert is_start_failure(
+        "Flow run could not start: Flow run process could not be "
+        "started:\nOSError()"
+    )
+    for message in (
+        "Flow run process could not be started:",
+        "Flow run process could not be started: OSError()",
+        "Before: Flow run process could not be started:\nOSError()",
+        "Flow run process could not be started: \nOSError()",
+        "flow run process could not be started:\nOSError()",
+        # The modular template demands its exact prefix and one
+        # nonempty suffix character.
+        "Flow run could not start:",
+        "Flow run could not start: ",
+        "Before: Flow run could not start: OSError()",
+        "Flow run could not start OSError()",
+        "Flow run could not  start: OSError()",
+        "flow run could not start: OSError()",
+        None,
+    ):
+        assert not is_start_failure(message)
+
+
+def test_v3_06a_flow_crash_fixed_message_template_is_canonical() -> None:
+    # Pure, runs everywhere: the 06A executor child's fixed-message
+    # parser recognizes exactly six source-verified Prefect 3.8.8
+    # crashed-state message shapes and nothing else — the four exact
+    # no-suffix branches of exception_to_crashed_state (runtime
+    # cancellation, interrupt signal, termination signal, and the
+    # Python system exit call) mapped one-to-one to their fixed static
+    # labels, and the two pinned httpx transport templates (the fixed
+    # server-contact prefix followed by one nonempty dynamic suffix,
+    # and the exact Request-to-url shape with its required
+    # ``" failed: "`` separator, nonempty url, nonempty dynamic
+    # suffix, and trailing period) both collapsed to the one static
+    # exception_server_contact label. Only fixed labels are ever
+    # returned — the url and the entire dynamic suffix are discarded,
+    # never parsed, hashed, or echoed — while any drift (leading or
+    # trailing text around a fixed message, a dropped period, prefix
+    # or case drift, an empty suffix, a missing separator, an empty
+    # url, a dropped trailing period, or a non-string) yields None.
+    # Only the single extracted _flow_crash_fixed_message_label
+    # function is compiled and executed, never the whole child
+    # program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_fixed_message_label"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    fixed_message_label = namespace["_flow_crash_fixed_message_label"]
+
+    accepted = [
+        (
+            "Execution was cancelled by the runtime environment.",
+            "exception_runtime_cancelled",
+        ),
+        (
+            "Execution was aborted by an interrupt signal.",
+            "exception_interrupt_signal",
+        ),
+        (
+            "Execution was aborted by a termination signal.",
+            "exception_termination_signal",
+        ),
+        (
+            "Execution was aborted by Python system exit call.",
+            "exception_system_exit",
+        ),
+        (
+            "Request failed while attempting to contact the server: "
+            "[Errno 111] Connection refused",
+            "exception_server_contact",
+        ),
+        (
+            "Request failed while attempting to contact the server: "
+            "Traceback (most recent call last):\n  omitted\nConnectError",
+            "exception_server_contact",
+        ),
+        (
+            "Request to http://127.0.0.1:4200/api/health failed: "
+            "ReadTimeout: timed out.",
+            "exception_server_contact",
+        ),
+        (
+            "Request to http://127.0.0.1:4200/api/flows/run/uuid "
+            "failed: ConnectError: all connection attempts failed.",
+            "exception_server_contact",
+        ),
+    ]
+    for message, outcome in accepted:
+        assert fixed_message_label(message) == outcome
+
+    rejected = [
+        None,
+        # Fixed-message drift: leading text, trailing text, a dropped
+        # period, doubled-space drift, and case drift.
+        "Before: Execution was cancelled by the runtime environment.",
+        "Execution was cancelled by the runtime environment. After",
+        "Execution was cancelled by the runtime environment",
+        "Execution was cancelled by  the runtime environment.",
+        "execution was aborted by an interrupt signal.",
+        "Execution was aborted by an interrupt signal",
+        # Server-contact prefix drift and an empty suffix.
+        "Request failed while attempting to contact  the server: x",
+        "Request failed while attempting to contact the server:",
+        "Request failed while attempting to contact the server: ",
+        "Before: Request failed while attempting to contact the server: x",
+        # Request-to shape drift: an empty url, an empty suffix, a
+        # missing separator, no period at all, and leading text.
+        "Request to  failed: x.",
+        "Request to u failed: .",
+        "Request to ufailed: x.",
+        "Request to http://127.0.0.1:4200/api/health",
+        "Request to u failed: x",
+        "Before: Request to u failed: x.",
+    ]
+    for message in rejected:
+        assert fixed_message_label(message) is None
+
+
+def test_v3_06a_flow_crash_exception_template_is_canonical() -> None:
+    # Pure, runs everywhere: the 06A executor child's generic-crash
+    # parser accepts only the exact pinned Prefect 3.8.8 template —
+    # fixed prefix, one of the eight allowlisted exception classes,
+    # and the ": " separator — mapping the class to its fixed static
+    # label (never a fingerprint) while discarding the entire dynamic
+    # suffix (which may be empty, since several of these classes
+    # stringify to the empty string, and may itself contain more
+    # class-shaped text). Prefix drift, a missing or deformed
+    # separator, and a non-string each parse to (None, None); an
+    # unlisted but well-formed class — including the unknown-class and
+    # case-drift cases this test formerly rejected — now parses to the
+    # static exception_unlisted category plus its identifier
+    # fingerprint, covered by the unlisted-class test below. Only the
+    # single extracted _flow_crash_exception_label function is
+    # compiled and executed, never the whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_exception_label"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {"hashlib": hashlib}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    exception_label = namespace["_flow_crash_exception_label"]
+
+    prefix = "Execution was interrupted by an unexpected exception: "
+    accepted = [
+        (
+            prefix + "OSError: [Errno 2] No such file",
+            ("exception_os_error", None),
+        ),
+        (prefix + "TimeoutError: ", ("exception_timeout_error", None)),
+        (
+            prefix + "RuntimeError: OSError: nested",
+            ("exception_runtime_error", None),
+        ),
+        (
+            prefix + "ConnectionError: [Errno 111] refused\nretry",
+            ("exception_connection_error", None),
+        ),
+        (
+            prefix + "CancelledError: cancelled",
+            ("exception_cancelled_error", None),
+        ),
+        (
+            prefix + "KeyboardInterrupt: ",
+            ("exception_keyboard_interrupt", None),
+        ),
+        (prefix + "MemoryError: ", ("exception_memory_error", None)),
+        (
+            prefix + "RecursionError: maximum recursion depth exceeded",
+            ("exception_recursion_error", None),
+        ),
+        (prefix + "OSError: tail After", ("exception_os_error", None)),
+    ]
+    for message, outcome in accepted:
+        assert exception_label(message) == outcome
+
+    rejected = [
+        "",
+        "Execution was interrupted by an unexpected exception:",
+        "Execution was interrupted by an unexpected exception: OSError",
+        "Execution was interrupted by an unexpected exception: OSError:",
+        "Execution was interrupted by an unexpected exception:  OSError: x",
+        "Execution was interrupted by  an unexpected exception: OSError: x",
+        "Before: "
+        + "Execution was interrupted by an unexpected exception: OSError: x",
+        None,
+    ]
+    for message in rejected:
+        assert exception_label(message) == (None, None)
+
+
+def test_v3_06a_flow_crash_classification_preserves_labels() -> None:
+    # Pure, runs everywhere: the classification aggregation keeps every
+    # prior closed-set label unchanged — a uniform process-exit
+    # selection still returns process_exit with its validated exit
+    # codes, a uniform start-failure selection still returns
+    # runner_start_failure, a fully unmatched selection still returns
+    # other_crash, and any partial match still returns mixed — while a
+    # selection uniform in one allowlisted exception class now returns
+    # that class's fixed exception_* label with no exit codes, mixed
+    # exception classes and exception-plus-template selections return
+    # mixed, and a non-string message still returns unavailable. The
+    # worker's infrastructure-exited template now feeds the same
+    # process-exit branch: a uniform infrastructure selection, or one
+    # mixing infrastructure rows with process rows, is the one uniform
+    # process_exit outcome carrying only the integer codes — the
+    # dynamic explanation suffix never reaches the classification.
+    # The modular runner's process-exit and could-not-start templates
+    # feed those same two branches the same way — uniform or mixed
+    # with the prior runner templates, still the one process_exit or
+    # runner_start_failure outcome — while a deformed modular message
+    # (an empty explanation or suffix) matches nothing and drops to
+    # other_crash.
+    # Each result now also carries the (here always empty for these
+    # prior cases) unlisted-class fingerprint list; its collection is
+    # proven by the unlisted-hashes test below. The read-only
+    # connection is an in-memory fake; only the five extracted crash
+    # functions are compiled and executed, never the whole child
+    # program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    names = (
+        "_flow_crash_exit_code",
+        "_flow_crash_start_failure",
+        "_flow_crash_fixed_message_label",
+        "_flow_crash_exception_label",
+        "_flow_crash_classification",
+    )
+    nodes = [
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef) and node.name in names
+    ]
+    for node in nodes:
+        ast.fix_missing_locations(node)
+    namespace = {"hashlib": hashlib}
+    exec(
+        compile(
+            ast.Module(body=nodes, type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    classification = namespace["_flow_crash_classification"]
+
+    class _FakeConnection:
+        def __init__(self, rows):
+            self._rows = rows
+
+        def execute(self, sql):
+            return self
+
+        def fetchall(self):
+            return self._rows
+
+        def close(self):
+            pass
+
+    exit_message = "Flow run process exited with non-zero status code -11."
+    other_exit_message = "Flow run process exited with non-zero status code 1."
+    infrastructure_message = (
+        "Flow run infrastructure exited with non-zero status code -11. "
+        "dynamic reason with ١ drift and dots. more"
+    )
+    other_infrastructure_message = (
+        "Flow run infrastructure exited with non-zero status code 1. "
+        "Flow run process exited with non-zero status code 2."
+    )
+    modular_exit_message = (
+        "Process exited with status code: -11. "
+        "dynamic reason with ١ drift and dots. more"
+    )
+    other_modular_exit_message = (
+        "Process exited with status code: 1. "
+        "Flow run process exited with non-zero status code 2."
+    )
+    start_message = "Flow run process could not be started:\nOSError()"
+    other_start_message = (
+        "Flow run process could not be started:\nRuntimeError('x')"
+    )
+    modular_start_message = "Flow run could not start: OSError()"
+    other_modular_start_message = "Flow run could not start: RuntimeError('x')"
+    os_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "OSError: [Errno 2] missing"
+    )
+    timeout_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "TimeoutError: timed out"
+    )
+    unknown_message = "Execution was interrupted by something else entirely."
+    cases = [
+        ([], ("none", [], [])),
+        (
+            [(exit_message,), (other_exit_message,)],
+            ("process_exit", [-11, 1], []),
+        ),
+        # The worker's infrastructure template joins the process
+        # template as the same canonical process_exit integer; the
+        # dynamic explanation — even template lookalikes — never
+        # reaches the classification or its exit codes.
+        (
+            [
+                (infrastructure_message,),
+                (other_infrastructure_message,),
+            ],
+            ("process_exit", [-11, 1], []),
+        ),
+        (
+            [(exit_message,), (other_infrastructure_message,)],
+            ("process_exit", [-11, 1], []),
+        ),
+        # The modular runner's process template joins the prior
+        # process and infrastructure templates as the same canonical
+        # process_exit integer; the dynamic explanation — even
+        # template lookalikes — never reaches the classification or
+        # its exit codes.
+        (
+            [
+                (modular_exit_message,),
+                (other_modular_exit_message,),
+            ],
+            ("process_exit", [-11, 1], []),
+        ),
+        (
+            [(modular_exit_message,), (other_infrastructure_message,)],
+            ("process_exit", [-11, 1], []),
+        ),
+        # The modular could-not-start template joins the pinned
+        # process-start template as the same runner_start_failure.
+        (
+            [(modular_start_message,), (other_modular_start_message,)],
+            ("runner_start_failure", [], []),
+        ),
+        (
+            [(start_message,), (modular_start_message,)],
+            ("runner_start_failure", [], []),
+        ),
+        (
+            [(modular_exit_message,), (modular_start_message,)],
+            ("mixed", [-11], []),
+        ),
+        # A deformed modular message — an empty explanation or an
+        # empty dynamic suffix — matches no template at all and drops
+        # to other_crash.
+        ([("Process exited with status code: 1. ",)], ("other_crash", [], [])),
+        ([("Flow run could not start: ",)], ("other_crash", [], [])),
+        (
+            [(start_message,), (other_start_message,)],
+            ("runner_start_failure", [], []),
+        ),
+        (
+            [(unknown_message,), ("also not a template",)],
+            ("other_crash", [], []),
+        ),
+        ([(exit_message,), (start_message,)], ("mixed", [-11], [])),
+        ([(exit_message,), (unknown_message,)], ("mixed", [-11], [])),
+        ([(start_message,), (unknown_message,)], ("mixed", [], [])),
+        (
+            [(os_message,), (os_message,)],
+            ("exception_os_error", [], []),
+        ),
+        ([(os_message,), (timeout_message,)], ("mixed", [], [])),
+        ([(os_message,), (unknown_message,)], ("mixed", [], [])),
+        ([(timeout_message,), (exit_message,)], ("mixed", [-11], [])),
+        ([(None,)], ("unavailable", [], [])),
+    ]
+    for rows, expected in cases:
+        namespace["_connect_read_only"] = lambda: _FakeConnection(rows)
+        assert classification() == expected
+
+
+def test_v3_06a_flow_crash_classification_preserves_fixed_message_labels() -> None:
+    # Pure, runs everywhere: with the fixed-message branch wired
+    # between the runner templates and the generic parser, every prior
+    # closed-set label keeps its exact meaning — process_exit,
+    # runner_start_failure, an allowlisted exception class, and a
+    # fully unmatched selection still classify exactly as before —
+    # while a selection uniform in one fixed crashed-state message
+    # returns that message's fixed label with no exit codes and no
+    # fingerprints, the two httpx server-contact templates share the
+    # one static exception_server_contact label so a pair of different
+    # templates stays uniform, and fixed-template rows mixed with
+    # generic-exception, unlisted-class, runner-template, or unmatched
+    # rows return mixed — a fixed label never contributes a
+    # fingerprint and an unlisted row mixed in still does. The
+    # read-only connection is an in-memory fake; only the five
+    # extracted crash functions are compiled and executed, never the
+    # whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    names = (
+        "_flow_crash_exit_code",
+        "_flow_crash_start_failure",
+        "_flow_crash_fixed_message_label",
+        "_flow_crash_exception_label",
+        "_flow_crash_classification",
+    )
+    nodes = [
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef) and node.name in names
+    ]
+    for node in nodes:
+        ast.fix_missing_locations(node)
+    namespace = {"hashlib": hashlib}
+    exec(
+        compile(
+            ast.Module(body=nodes, type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    classification = namespace["_flow_crash_classification"]
+
+    class _FakeConnection:
+        def __init__(self, rows):
+            self._rows = rows
+
+        def execute(self, sql):
+            return self
+
+        def fetchall(self):
+            return self._rows
+
+        def close(self):
+            pass
+
+    def digest(name):
+        return hashlib.sha256(name.encode("ascii")).hexdigest()
+
+    exit_message = "Flow run process exited with non-zero status code -11."
+    start_message = "Flow run process could not be started:\nOSError()"
+    cancel_message = "Execution was cancelled by the runtime environment."
+    system_exit_message = "Execution was aborted by Python system exit call."
+    contact_prefix_message = (
+        "Request failed while attempting to contact the server: "
+        "[Errno 111] Connection refused"
+    )
+    request_to_message = (
+        "Request to http://127.0.0.1:4200/api/health failed: "
+        "ReadTimeout: timed out."
+    )
+    os_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "OSError: [Errno 2] missing"
+    )
+    unlisted_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "ValueError: unique-suffix"
+    )
+    unknown_message = "Execution was interrupted by something else entirely."
+    cases = [
+        # Prior labels keep their exact meaning with the new branch
+        # wired in ahead of the generic parser.
+        ([(exit_message,)], ("process_exit", [-11], [])),
+        ([(start_message,)], ("runner_start_failure", [], [])),
+        ([(os_message,)], ("exception_os_error", [], [])),
+        ([(unknown_message,), ("also not a template",)], ("other_crash", [], [])),
+        # A uniform fixed crashed-state message is its fixed label.
+        ([(cancel_message,)], ("exception_runtime_cancelled", [], [])),
+        (
+            [(system_exit_message,), (system_exit_message,)],
+            ("exception_system_exit", [], []),
+        ),
+        # Both httpx templates share the one server-contact label, so
+        # a pair of different templates stays uniform.
+        (
+            [(contact_prefix_message,), (request_to_message,)],
+            ("exception_server_contact", [], []),
+        ),
+        # Fixed rows mixed with any other kind return mixed; a fixed
+        # label never contributes a fingerprint and an unlisted row
+        # mixed in still does.
+        ([(cancel_message,), (os_message,)], ("mixed", [], [])),
+        ([(request_to_message,), (exit_message,)], ("mixed", [-11], [])),
+        (
+            [(cancel_message,), (unlisted_message,)],
+            ("mixed", [], [digest("ValueError")]),
+        ),
+        ([(cancel_message,), (unknown_message,)], ("mixed", [], [])),
+        ([(cancel_message,), (system_exit_message,)], ("mixed", [], [])),
+    ]
+    for rows, expected in cases:
+        namespace["_connect_read_only"] = lambda: _FakeConnection(rows)
+        assert classification() == expected
+
+
+def test_v3_06a_flow_crash_exception_unlisted_class_is_fingerprinted() -> None:
+    # Pure, runs everywhere: the extended generic-template parser keeps
+    # the eight static allowlisted labels — an allowlisted class still
+    # returns its fixed label and never a fingerprint — and adds
+    # exactly one more closed-set outcome: the fixed prefix followed by
+    # a syntactically valid ASCII Python exception-class identifier
+    # that is not one of the eight allowlisted names, then the exact
+    # ``": "`` separator, parses to the static ``exception_unlisted``
+    # category plus the SHA-256 fingerprint of ONLY that identifier —
+    # never the identifier itself, never the dynamic suffix after the
+    # separator (which may itself carry class-shaped lookalikes that
+    # must not be fingerprinted). Malformed headers — a missing or
+    # deformed separator, empty or non-identifier class text, a
+    # digit-leading fragment, non-ASCII drift, an oversized
+    # identifier-like token (longer than 128 ASCII identifier
+    # characters), leading-space or prefix drift, and a non-string —
+    # still parse to (None, None). Only the
+    # single extracted _flow_crash_exception_label function is compiled
+    # and executed, never the whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    function = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "_flow_crash_exception_label"
+    )
+    ast.fix_missing_locations(function)
+    namespace = {"hashlib": hashlib}
+    exec(
+        compile(
+            ast.Module(body=[function], type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    exception_label = namespace["_flow_crash_exception_label"]
+
+    def digest(name):
+        return hashlib.sha256(name.encode("ascii")).hexdigest()
+
+    prefix = "Execution was interrupted by an unexpected exception: "
+    accepted = [
+        # The eight static labels keep their exact prior meaning; an
+        # allowlisted class never contributes a fingerprint.
+        (prefix + "OSError: [Errno 2] x", ("exception_os_error", None)),
+        (
+            prefix + "KeyboardInterrupt: ",
+            ("exception_keyboard_interrupt", None),
+        ),
+        # An unlisted but syntactically valid class identifier
+        # fingerprints: unknown class, allowlist lookalike, case drift,
+        # leading underscore, embedded digit, and an empty suffix.
+        (
+            prefix + "ValueError: unique-suffix",
+            ("exception_unlisted", digest("ValueError")),
+        ),
+        (
+            prefix + "ArbitraryChildError: boom",
+            ("exception_unlisted", digest("ArbitraryChildError")),
+        ),
+        (
+            prefix + "OSError2: x",
+            ("exception_unlisted", digest("OSError2")),
+        ),
+        (
+            prefix + "oserror: x",
+            ("exception_unlisted", digest("oserror")),
+        ),
+        (
+            prefix + "_PrivateError: ",
+            ("exception_unlisted", digest("_PrivateError")),
+        ),
+        (
+            prefix + "E2: boom",
+            ("exception_unlisted", digest("E2")),
+        ),
+        # The identifier token is accepted up to exactly 128 ASCII
+        # identifier characters ...
+        (
+            prefix + "V" * 128 + ": tail",
+            ("exception_unlisted", digest("V" * 128)),
+        ),
+        # A class-shaped lookalike in the dynamic suffix never
+        # fingerprints; only the identifier immediately before the
+        # first separator does.
+        (
+            prefix + "ValueError: KeyError: nested",
+            ("exception_unlisted", digest("ValueError")),
+        ),
+        (
+            prefix + "TimeoutError: ValueError: tail",
+            ("exception_timeout_error", None),
+        ),
+    ]
+    for message, outcome in accepted:
+        assert exception_label(message) == outcome
+    assert digest("ValueError") != digest("KeyError")
+
+    rejected = [
+        "",
+        "Execution was interrupted by an unexpected exception:",
+        "Execution was interrupted by an unexpected exception: ValueError",
+        "Execution was interrupted by an unexpected exception: ValueError:",
+        "Execution was interrupted by an unexpected exception: ValueError:x",
+        "Execution was interrupted by an unexpected exception: OSError",
+        "Execution was interrupted by an unexpected exception: OSError:",
+        "Execution was interrupted by an unexpected exception: not a class: x",
+        "Execution was interrupted by an unexpected exception: 2Bad: x",
+        "Execution was interrupted by an unexpected exception:  ValueError: x",
+        "Execution was interrupted by an unexpected exception: ValueErrör: x",
+        # ... but an identifier-like run of 129 or more characters is
+        # an oversized non-canonical token and is malformed.
+        prefix + "V" * 129 + ": tail",
+        prefix + "V" * 128 + "1: tail",
+        "Execution was interrupted by  an unexpected exception: ValueError: x",
+        "Before: " + prefix + "ValueError: unique-suffix",
+        None,
+    ]
+    for message in rejected:
+        assert exception_label(message) == (None, None)
+
+
+def test_v3_06a_flow_crash_classification_collects_unlisted_hashes() -> None:
+    # Pure, runs everywhere: the classification aggregation carries the
+    # new bounded fingerprint list — a selection uniform in one
+    # unlisted class returns exception_unlisted with that class's
+    # SHA-256 identifier fingerprint (repeated once per row, never
+    # deduplicated, at most three), mixed selections still return
+    # mixed while reporting any unlisted fingerprints collected along
+    # the way, and allowlisted classes and the pinned runner templates
+    # never contribute fingerprints. The read-only connection is an
+    # in-memory fake; only the four extracted crash functions are
+    # compiled and executed, never the whole child program.
+    import ast
+
+    module = ast.parse(_V3_06A_EXECUTOR_CHILD_SOURCE)
+    names = (
+        "_flow_crash_exit_code",
+        "_flow_crash_start_failure",
+        "_flow_crash_fixed_message_label",
+        "_flow_crash_exception_label",
+        "_flow_crash_classification",
+    )
+    nodes = [
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef) and node.name in names
+    ]
+    for node in nodes:
+        ast.fix_missing_locations(node)
+    namespace = {"hashlib": hashlib}
+    exec(
+        compile(
+            ast.Module(body=nodes, type_ignores=[]),
+            "<v3-06a-executor-child>",
+            "exec",
+        ),
+        namespace,
+    )
+    classification = namespace["_flow_crash_classification"]
+
+    class _FakeConnection:
+        def __init__(self, rows):
+            self._rows = rows
+
+        def execute(self, sql):
+            return self
+
+        def fetchall(self):
+            return self._rows
+
+        def close(self):
+            pass
+
+    def digest(name):
+        return hashlib.sha256(name.encode("ascii")).hexdigest()
+
+    exit_message = "Flow run process exited with non-zero status code -11."
+    os_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "OSError: [Errno 2] missing"
+    )
+    unlisted_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "ValueError: unique-suffix"
+    )
+    other_unlisted_message = (
+        "Execution was interrupted by an unexpected exception: "
+        "KeyError: another-suffix"
+    )
+    unknown_message = "Execution was interrupted by something else entirely."
+    cases = [
+        (
+            [(unlisted_message,)],
+            ("exception_unlisted", [], [digest("ValueError")]),
+        ),
+        (
+            [(unlisted_message,), (unlisted_message,)],
+            ("exception_unlisted", [], [digest("ValueError")] * 2),
+        ),
+        # Two DIFFERENT unlisted classes share the one static
+        # exception_unlisted category, so the label-equality
+        # aggregation stays uniform and carries both fingerprints.
+        (
+            [(unlisted_message,), (other_unlisted_message,)],
+            ("exception_unlisted", [], [digest("ValueError"), digest("KeyError")]),
+        ),
+        (
+            [(unlisted_message,), (os_message,)],
+            ("mixed", [], [digest("ValueError")]),
+        ),
+        (
+            [(unlisted_message,), (exit_message,)],
+            ("mixed", [-11], [digest("ValueError")]),
+        ),
+        (
+            [(unlisted_message,), (unknown_message,)],
+            ("mixed", [], [digest("ValueError")]),
+        ),
+        ([(os_message,), (os_message,)], ("exception_os_error", [], [])),
+        ([(exit_message,)], ("process_exit", [-11], [])),
+    ]
+    for rows, expected in cases:
+        namespace["_connect_read_only"] = lambda: _FakeConnection(rows)
+        assert classification() == expected
+
+
+def test_v3_06a_child_status_sanitizes_crash_class_hashes() -> None:
+    # Pure, runs everywhere: the collapsed post-run diagnostic carries
+    # flow_crash_exception_class_hashes — at most three strings, each
+    # exactly 64 strict lowercase hex characters (SHA-256 fingerprints
+    # of unlisted exception-class identifiers only) — rendered
+    # comma-joined after the exit codes and never carrying the raw
+    # class identifier or dynamic suffix, while a missing list, a
+    # non-list, an over-length list, or a non-string, wrong-length,
+    # non-hex, or non-lowercase item each collapse back to the
+    # unchanged sanitized base status. The category/hash pairing is
+    # enforced fail-closed too: exception_unlisted without at least
+    # one fingerprint, and process_exit or other_crash carrying one,
+    # each collapse to the base status.
+    base_status = _v3_06a_child_status(
+        "executor", 1, {"stage": "v3-store-setup"}
+    )
+    counts = {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 2,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+
+    def diagnostic_with_hashes(hashes):
+        return {
+            "counts": counts,
+            "flow_run_states": ["COMPLETED"],
+            "task_run_states": ["COMPLETED", "FAILED"],
+            "flow_crash_category": "exception_unlisted",
+            "flow_crash_exit_codes": [],
+            "flow_crash_exception_class_hashes": hashes,
+        }
+
+    value_error_digest = hashlib.sha256(b"ValueError").hexdigest()
+    key_error_digest = hashlib.sha256(b"KeyError").hexdigest()
+    unlisted_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {
+            "stage": "v3-store-setup",
+            "post_run_diagnostic": diagnostic_with_hashes([value_error_digest]),
+        },
+    )
+    assert (
+        "flow_crash_category=exception_unlisted flow_crash_exit_codes=[] "
+        "flow_crash_exception_class_hashes=[" + value_error_digest + "]"
+        in unlisted_status
+    )
+    # Only the fingerprint renders: it summarizes a crash message
+    # shaped like the pinned generic template with an unlisted class,
+    # and neither that raw class identifier nor the dynamic suffix of
+    # that message ever reaches the rendered status.
+    assert "ValueError" not in unlisted_status
+    assert "unique-dynamic-suffix" not in unlisted_status
+    bounded_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {
+            "stage": "v3-store-setup",
+            "post_run_diagnostic": diagnostic_with_hashes(
+                [value_error_digest, key_error_digest, key_error_digest]
+            ),
+        },
+    )
+    assert (
+        "flow_crash_exception_class_hashes=["
+        + value_error_digest
+        + ","
+        + key_error_digest
+        + ","
+        + key_error_digest
+        + "]" in bounded_status
+    )
+    mixed_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {
+            "stage": "v3-store-setup",
+            "post_run_diagnostic": {
+                **diagnostic_with_hashes([value_error_digest]),
+                "flow_crash_category": "mixed",
+                "flow_crash_exit_codes": [-11],
+            },
+        },
+    )
+    assert (
+        "flow_crash_category=mixed flow_crash_exit_codes=[-11]" in mixed_status
+    )
+    missing_hash_list = {
+        key: value
+        for key, value in diagnostic_with_hashes([]).items()
+        if key != "flow_crash_exception_class_hashes"
+    }
+    invalid_hash_payloads = [
+        missing_hash_list,
+        diagnostic_with_hashes("not-a-list"),
+        diagnostic_with_hashes(None),
+        diagnostic_with_hashes({"0": 1}),
+        diagnostic_with_hashes([value_error_digest] * 4),
+        diagnostic_with_hashes([42]),
+        diagnostic_with_hashes([True]),
+        diagnostic_with_hashes([value_error_digest.encode("ascii")]),
+        diagnostic_with_hashes(["0" * 63]),
+        diagnostic_with_hashes(["0" * 65]),
+        diagnostic_with_hashes(["A" + value_error_digest[1:]]),
+        diagnostic_with_hashes(["0" * 63 + "g"]),
+        diagnostic_with_hashes([value_error_digest, ""]),
+        # Semantic pairing: the uniform unlisted category requires at
+        # least one fingerprint, and neither process_exit nor
+        # other_crash may ever carry one.
+        diagnostic_with_hashes([]),
+        {
+            **diagnostic_with_hashes([value_error_digest]),
+            "flow_crash_category": "process_exit",
+            "flow_crash_exit_codes": [-11],
+        },
+        {
+            **diagnostic_with_hashes([value_error_digest]),
+            "flow_crash_category": "other_crash",
+        },
+    ]
+    for invalid_diagnostic in invalid_hash_payloads:
+        invalid_status = _v3_06a_child_status(
+            "executor",
+            1,
+            {"stage": "v3-store-setup", "post_run_diagnostic": invalid_diagnostic},
+        )
+        assert invalid_status == base_status
+
+
+def test_v3_06a_child_status_renders_fixed_message_labels() -> None:
+    # Pure, runs everywhere: the collapsed post-run diagnostic renders
+    # the five fixed-message categories — the four exact Prefect 3.8.8
+    # crashed-state labels and the one static httpx server-contact
+    # label — through the same closed-set validation as every prior
+    # label, always with empty exit-code and fingerprint lists. The
+    # rendered status carries only the fixed label: neither the url
+    # nor any dynamic suffix text of a summarized server-contact
+    # crash message, nor any wording of a summarized fixed
+    # crashed-state message, ever reaches it. Drifted lookalike
+    # categories stay outside the closed set, and the fail-closed
+    # category/hash pairing rejects a fixed-message label carrying a
+    # fingerprint — each collapses back to the unchanged sanitized
+    # base status.
+    base_status = _v3_06a_child_status(
+        "executor", 1, {"stage": "v3-store-setup"}
+    )
+    counts = {
+        "flow": 1,
+        "flow_run": 1,
+        "task_run": 2,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+
+    def diagnostic_with_category(category):
+        return {
+            "counts": counts,
+            "flow_run_states": ["COMPLETED"],
+            "task_run_states": ["COMPLETED", "FAILED"],
+            "flow_crash_category": category,
+            "flow_crash_exit_codes": [],
+            "flow_crash_exception_class_hashes": [],
+        }
+
+    contact_status = _v3_06a_child_status(
+        "executor",
+        1,
+        {
+            "stage": "v3-store-setup",
+            "post_run_diagnostic": diagnostic_with_category(
+                "exception_server_contact"
+            ),
+        },
+    )
+    assert (
+        "flow_crash_category=exception_server_contact "
+        "flow_crash_exit_codes=[] "
+        "flow_crash_exception_class_hashes=[]" in contact_status
+    )
+    # The label summarizes crash messages shaped like the pinned httpx
+    # templates; neither their urls nor any dynamic suffix text ever
+    # reaches the rendered status.
+    assert "127.0.0.1" not in contact_status
+    assert "failed:" not in contact_status
+    assert "ReadTimeout" not in contact_status
+    assert "Connection refused" not in contact_status
+    for category in (
+        "exception_runtime_cancelled",
+        "exception_interrupt_signal",
+        "exception_termination_signal",
+        "exception_system_exit",
+    ):
+        fixed_status = _v3_06a_child_status(
+            "executor",
+            1,
+            {
+                "stage": "v3-store-setup",
+                "post_run_diagnostic": diagnostic_with_category(category),
+            },
+        )
+        assert f"flow_crash_category={category}" in fixed_status
+        assert "flow_crash_exit_codes=[]" in fixed_status
+        assert "flow_crash_exception_class_hashes=[]" in fixed_status
+        # The fixed label never carries the wording of the summarized
+        # crashed-state message.
+        assert "runtime environment" not in fixed_status
+        assert "interrupt signal" not in fixed_status
+        assert "termination signal" not in fixed_status
+        assert "system exit" not in fixed_status
+
+    value_error_digest = hashlib.sha256(b"ValueError").hexdigest()
+    invalid_payloads = [
+        # Case-drifted and unpinned lookalike categories stay outside
+        # the closed set.
+        diagnostic_with_category("Exception_Server_Contact"),
+        diagnostic_with_category("exception_httpx_error"),
+        # A fixed-message label may never carry a fingerprint.
+        {
+            **diagnostic_with_category("exception_server_contact"),
+            "flow_crash_exception_class_hashes": [value_error_digest],
+        },
+        {
+            **diagnostic_with_category("exception_runtime_cancelled"),
+            "flow_crash_exception_class_hashes": [value_error_digest],
+        },
+    ]
+    for invalid_diagnostic in invalid_payloads:
+        invalid_status = _v3_06a_child_status(
+            "executor",
+            1,
+            {"stage": "v3-store-setup", "post_run_diagnostic": invalid_diagnostic},
+        )
+        assert invalid_status == base_status
+
+
+#: The one V3-06A executor child program (plain string, no
+#: interpolation — the 05B/05F pattern), shared by the four scenario
+#: rows through its mode argument. It owns the scrubbed/pinned
+#: environment and the isolated empty cwd before the first Prefect
+#: import (ambient credential-bearing names removed by NAME, never
+#: recorded by value), initializes the isolated V3 ``CandidateStore``
+#: named on its argv through the exact Codex-approved loading (ADR
+#: section "Codex source-loading review": namespace stubs for the
+#: three forbidden package initializers ``trader`` /
+#: ``trader.application`` / ``trader.persistence``, the real pure
+#: ``trader.jobs`` package, and the real ``CandidateStore`` imported
+#: only from the exact ``trader.persistence.store`` module — never the
+#: repository package initializer, never either facade, never the
+#: dotenv credential file), proves the temporary V3 database path lies
+#: outside the repository checkout before the one store open, creates
+#: ONLY the synthetic fixture rows through the real V3 job/sidecar
+#: repositories plus the direct-ORM Prefect fixture (the permitted E3
+#: path), writes the one test-owned typed request file inside the
+#: temporary state root, runs the exact one-shot E3 Docket/Worker
+#: ``run_at_most`` scheduler contract (twice, as two separate bounded
+#: materializations, for the replay row), starts the single test-owned
+#: ephemeral API from one OS-assigned loopback port, scopes
+#: ``PREFECT_API_URL`` to that exact server for each bounded runner
+#: cycle alone, consumes each scheduled run through one bounded
+#: ``Runner.start(run_once=True)`` cycle whose flow-run process calls
+#: the typed application port exactly once, censuses the exact owned
+#: process group while the cycles run, observes the isolated V3 truth
+#: strictly before, between (replay), and after the cycles, and tears
+#: down exactly its owned handles in the frozen order. Cross-process
+#: network enforcement stays the inherited sitecustomize guard
+#: (PYTHONPATH-pinned by the parent), exactly as in 05F. The scheduled
+#: rows, their execution, and every V3 observation are operational and
+#: durable V3 facts only — no semantic outcome is created, validated,
+#: or inferred here, failures surface only as fixed safe exception
+#: class names plus one fixed allowlisted stage label, the interpreter
+#: excepthook is replaced with a class-only abnormal-exit line, the
+#: one payload line prints only after the child's own secret-marker
+#: AND synthetic-claim-token check, and the parent surfaces no raw
+#: output on any failure.
+_V3_06A_EXECUTOR_CHILD_SOURCE = """
+import asyncio
+import contextlib
+import functools
+import hashlib
+import importlib
+import inspect
+import json
+import os
+import pickle
+import shutil
+import socket
+import sqlite3
+import sys
+import time
+import types
+import uuid
+from datetime import UTC, datetime, timedelta
+from urllib.parse import urlsplit
+
+
+def _abnormal_exit(exc_type, exc_value, exc_tb):
+    # No-log/no-traceback boundary on EVERY abnormal exit path: an
+    # unhandled exception prints only the fixed role line and the
+    # exception class name — no message, traceback, argument, host,
+    # log, the secret marker, or the synthetic claim token can ever
+    # reach this child's output.
+    sys.stderr.write(
+        "V3-06A-CHILD abnormal-exit role=executor class="
+        + exc_type.__name__
+        + "\\n"
+    )
+
+
+sys.excepthook = _abnormal_exit
+
+state_root, isolated_cwd, repo_root, db_path, secret, mode, v3_db_path = (
+    sys.argv[1:8]
+)
+if mode not in ("success", "failure", "unavailable", "replay"):
+    sys.stderr.write(
+        "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
+    )
+    raise SystemExit(2)
+
+payload = {"role": "executor", "exit_code": 1, "mode": mode}
+
+_STAGE_ALLOWLIST = (
+    "imports-settings",
+    "v3-store-setup",
+    "db-fixture-setup",
+    "docket-scheduler",
+    "scheduled-row-observation",
+    "api-server-start",
+    "runner-construction",
+    "runner-deployment-registration",
+    "runner-start",
+    "runner-poller-run-once",
+    "runner-run-once-complete",
+    "post-run-count-check",
+    "terminal-observation",
+    "server-teardown",
+)
+_stage = "imports-settings"
+
+
+def _enter_stage(stage):
+    global _stage
+    if stage not in _STAGE_ALLOWLIST:
+        raise RuntimeError("unallowlisted V3-06A executor stage marker")
+    _stage = stage
+
+
+socket_destinations = []
+repo_opens = []
+repo_prefix = os.path.normcase(os.fsdecode(repo_root)) + os.sep
+
+
+def _audit(event, args):
+    if event == "socket.connect":
+        address = args[1] if len(args) > 1 else None
+        host = address[0] if isinstance(address, tuple) else address
+        socket_destinations.append(str(host))
+    elif event == "open":
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            if normalized.startswith(repo_prefix):
+                repo_opens.append(normalized)
+
+
+sys.addaudithook(_audit)
+
+# Ambient credential-bearing names are removed before the first Prefect
+# import; only the NAMES are ever reported (presence metadata), never a
+# value. The parent pre-filters the same tokens, so this second layer
+# must find nothing — its empty report is the assertion surface.
+credential_name_tokens = (
+    "SECRET",
+    "TOKEN",
+    "PASSWORD",
+    "PASSPHRASE",
+    "PRIVATE",
+    "CREDENTIAL",
+    "API_KEY",
+    "APIKEY",
+    "WALLET",
+    "MNEMONIC",
+    "SEED",
+)
+credential_names = sorted(
+    name
+    for name in os.environ
+    if any(token in name.upper() for token in credential_name_tokens)
+)
+for name in credential_names:
+    del os.environ[name]
+payload["credential_names_scrubbed"] = credential_names
+
+# The 05A/05F isolation protocol, owned by the child: scrub every
+# inherited PREFECT_* override, pin exactly the twelve E3 contract
+# values plus the 05F additions (loopback API host, client metrics
+# off), publish the one test-owned typed-request path inside the
+# temporary state root, and enter the isolated empty working directory
+# BEFORE the first Prefect import.
+for name in list(os.environ):
+    if name.startswith("PREFECT_"):
+        del os.environ[name]
+os.environ["PREFECT_HOME"] = state_root
+os.environ["PREFECT_PROFILES_PATH"] = os.path.join(
+    state_root, "profiles.toml"
+)
+os.environ["PREFECT_API_DATABASE_CONNECTION_URL"] = (
+    "sqlite+aiosqlite:///" + db_path
+)
+os.environ["PREFECT_SERVER_ANALYTICS_ENABLED"] = "false"
+os.environ["PREFECT_UI_ENABLED"] = "false"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_LOOP_SECONDS"] = "3600"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_MIN_RUNS"] = "1"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_MAX_RUNS"] = "1"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_MIN_SCHEDULED_TIME"] = "PT0S"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_MAX_SCHEDULED_TIME"] = "PT5M"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_DEPLOYMENT_BATCH_SIZE"] = "1"
+os.environ["PREFECT_SERVER_SERVICES_SCHEDULER_INSERT_BATCH_SIZE"] = "1"
+os.environ["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
+os.environ["PREFECT_CLIENT_METRICS_ENABLED"] = "false"
+if mode == "replay":
+    # Replay-only stage-trace gate: the fixture beneath PREFECT_HOME
+    # writes fixed marker lines only, set after PREFECT_HOME is
+    # assigned and before Prefect is imported or started.
+    os.environ["V3_06A_REPLAY_STAGE_TRACE"] = "1"
+request_path = os.path.join(state_root, "v3-06a-request.json")
+os.environ["V3_06A_TYPED_PORT_REQUEST"] = request_path
+os.chdir(isolated_cwd)
+
+
+def _connect_read_only():
+    return sqlite3.connect("file:" + str(db_path) + "?mode=ro", uri=True)
+
+
+def _counts():
+    connection = _connect_read_only()
+    try:
+        return {
+            table: connection.execute(
+                "select count(*) from " + table
+            ).fetchone()[0]
+            for table in (
+                "flow",
+                "flow_run",
+                "task_run",
+                "deployment",
+                "deployment_schedule",
+            )
+        }
+    finally:
+        connection.close()
+
+
+def _all_states(table):
+    connection = _connect_read_only()
+    try:
+        rows = connection.execute(
+            "select state_type from " + table
+        ).fetchall()
+    finally:
+        connection.close()
+    return sorted(str(row[0]) for row in rows)
+
+
+def _flow_crash_exit_code(message):
+    # Whole-string match of the three pinned Prefect 3.8.8
+    # templates for a non-zero exit — the runner's exact process
+    # message ending in its exact trailing period, the worker's
+    # exact infrastructure message with its ". " separator and one
+    # nonempty dynamic explanation, and the modular flow-run
+    # executor's exact process message with the same separator and
+    # the same nonempty dynamic explanation — each parsed as one
+    # exact canonical base-10 integer in [-128, 255] and
+    # immediately discarded; anything else — a bare prefix
+    # fragment, a deformed separator or explanation, or a
+    # non-decimal / out-of-range integer — is not a process exit.
+    # A canonical code is at most four characters including the
+    # minus sign, so the separator is matched only at those four
+    # bounded positions, and the explanation suffix is never
+    # scanned, parsed, hashed, or returned.
+
+    def _canonical_code(text):
+        negative = text.startswith("-")
+        if negative:
+            text = text[1:]
+        if not text.isascii() or not text.isdigit():
+            return None
+        if text[0] == "0":
+            # Prefect renders the status via a plain base-10
+            # conversion, so a canonical integer never carries a
+            # leading zero; 0 / -0 / 00 / 01 / -01 are therefore not
+            # process exits and must not survive the sanitizer.
+            return None
+        code = int(text, 10)
+        if negative:
+            code = -code
+        if not -128 <= code <= 255:
+            return None
+        return code
+
+    prefix = "Flow run process exited with non-zero status code "
+    if message.startswith(prefix):
+        if not message.endswith("."):
+            return None
+        return _canonical_code(message[len(prefix) : -1])
+    infrastructure_prefix = (
+        "Flow run infrastructure exited with non-zero status code "
+    )
+    if message.startswith(infrastructure_prefix):
+        remainder = message[len(infrastructure_prefix) :]
+        # A canonical code in [-128, 255] is at most four
+        # characters including the minus sign, so the one exact
+        # ". " separator of the fixed template can sit only at
+        # those four bounded positions after the prefix: it is
+        # matched at exactly those positions and never searched
+        # for across the remainder, and len() alone requires the
+        # one nonempty dynamic explanation character after it.
+        for code_end in (1, 2, 3, 4):
+            if (
+                remainder[code_end : code_end + 2] == ". "
+                and len(remainder) > code_end + 2
+            ):
+                return _canonical_code(remainder[:code_end])
+        return None
+    modular_prefix = "Process exited with status code: "
+    if message.startswith(modular_prefix):
+        remainder = message[len(modular_prefix) :]
+        # The modular flow-run executor's process template shares
+        # the infrastructure template's exact bounded separator
+        # rule: the same one exact ". " separator can sit only at
+        # those same four bounded positions after the prefix, is
+        # matched at exactly those positions and never searched
+        # for across the remainder, and len() alone requires the
+        # one nonempty dynamic explanation character after it.
+        for code_end in (1, 2, 3, 4):
+            if (
+                remainder[code_end : code_end + 2] == ". "
+                and len(remainder) > code_end + 2
+            ):
+                return _canonical_code(remainder[:code_end])
+        return None
+    return None
+
+
+def _flow_crash_start_failure(message):
+    # Prefect 3.8.8 appends a dynamic exception repr after a fixed
+    # prefix in both templates — the runner's process-start prefix
+    # with its exact newline, and the modular runner's
+    # could-not-start prefix; recognize each template and never
+    # parse or return that suffix.
+    prefix = "Flow run process could not be started:\\n"
+    modular_prefix = "Flow run could not start: "
+    if not isinstance(message, str):
+        return False
+    if message.startswith(prefix):
+        return len(message) > len(prefix)
+    return message.startswith(modular_prefix) and (
+        len(message) > len(modular_prefix)
+    )
+
+
+def _flow_crash_fixed_message_label(message):
+    # Prefect 3.8.8 also renders four exact no-suffix crashed-state
+    # messages — runtime cancellation, interrupt signal, termination
+    # signal, and the Python system exit call — plus two httpx
+    # transport templates: the fixed server-contact prefix followed
+    # by one nonempty dynamic exception rendering, and the exact
+    # Request-to-url shape with its required " failed: " separator,
+    # nonempty url, nonempty dynamic suffix, and trailing period.
+    # Recognize only these fixed shapes and map them to fixed static
+    # labels; the url and the entire dynamic suffix are never parsed,
+    # hashed, or returned, and any drift yields None.
+    if not isinstance(message, str):
+        return None
+    for fixed_message, label in (
+        (
+            "Execution was cancelled by the runtime environment.",
+            "exception_runtime_cancelled",
+        ),
+        (
+            "Execution was aborted by an interrupt signal.",
+            "exception_interrupt_signal",
+        ),
+        (
+            "Execution was aborted by a termination signal.",
+            "exception_termination_signal",
+        ),
+        (
+            "Execution was aborted by Python system exit call.",
+            "exception_system_exit",
+        ),
+    ):
+        if message == fixed_message:
+            return label
+    contact_prefix = "Request failed while attempting to contact the server: "
+    if message.startswith(contact_prefix) and len(message) > len(contact_prefix):
+        return "exception_server_contact"
+    if message.endswith("."):
+        request_prefix = "Request to "
+        request_separator = " failed: "
+        separator_start = message.find(request_separator)
+        if (
+            message.startswith(request_prefix)
+            and separator_start > len(request_prefix)
+            and len(message) - 1 > separator_start + len(request_separator)
+        ):
+            return "exception_server_contact"
+    return None
+
+
+def _flow_crash_exception_label(message):
+    # Prefect 3.8.8 renders every unexpected flow-run exception through
+    # one fixed generic template: the fixed prefix below, the exception
+    # class name, and the ": " separator. Recognize only that prefix
+    # and the exact separator, then either one of the eight
+    # allowlisted classes — mapped to its fixed static label — or one
+    # other syntactically valid ASCII Python class identifier outside
+    # that allowlist, mapped to the one static exception_unlisted
+    # category plus the SHA-256 fingerprint of ONLY that identifier.
+    # The dynamic suffix after the separator — possibly empty, since
+    # several of these classes stringify to the empty string, and
+    # possibly carrying class-shaped lookalikes — is never parsed,
+    # hashed, or returned, and the identifier itself is never returned
+    # either: only its digest is. A missing or deformed separator,
+    # class text that is not one identifier, any prefix drift, or an
+    # oversized identifier-like run — more than 128 ASCII identifier
+    # characters — is not this template and yields (None, None). The
+    # identifier scan is bounded at those 128 characters and builds
+    # the token with one slice, never per-character concatenation, so
+    # no unbounded message text is ever walked or hashed.
+    prefix = "Execution was interrupted by an unexpected exception: "
+    if not isinstance(message, str) or not message.startswith(prefix):
+        return None, None
+    remainder = message[len(prefix) :]
+    for class_name, label in (
+        ("OSError", "exception_os_error"),
+        ("TimeoutError", "exception_timeout_error"),
+        ("RuntimeError", "exception_runtime_error"),
+        ("ConnectionError", "exception_connection_error"),
+        ("CancelledError", "exception_cancelled_error"),
+        ("KeyboardInterrupt", "exception_keyboard_interrupt"),
+        ("MemoryError", "exception_memory_error"),
+        ("RecursionError", "exception_recursion_error"),
+    ):
+        if remainder.startswith(class_name + ": "):
+            return label, None
+    identifier_end = 0
+    while identifier_end < 128 and identifier_end < len(remainder):
+        character = remainder[identifier_end]
+        if (
+            character == "_"
+            or "a" <= character <= "z"
+            or "A" <= character <= "Z"
+            or (identifier_end and "0" <= character <= "9")
+        ):
+            identifier_end += 1
+        else:
+            break
+    if identifier_end and remainder[identifier_end : identifier_end + 2] == ": ":
+        identifier = remainder[:identifier_end]
+        return (
+            "exception_unlisted",
+            hashlib.sha256(identifier.encode("ascii")).hexdigest(),
+        )
+    return None, None
+
+
+def _flow_crash_classification():
+    # Safe crash classification on the already-isolated read-only
+    # connection: only the ``message`` column of the newest three
+    # CRASHED ``flow_run_state`` rows is selected, each message is
+    # checked against the fixed pinned runner templates, the fixed
+    # crashed-state and httpx server-contact templates, and then the
+    # generic-exception template (allowlisted class or unlisted
+    # well-formed class), then immediately discarded, and only the
+    # closed-set category, at most three validated exit codes, and at
+    # most three SHA-256 fingerprints of unlisted class identifiers
+    # are returned — never a message, traceback, exception repr,
+    # class name, suffix, url, state data, output, path, argv,
+    # process detail, or secret. Every prior label keeps its exact
+    # meaning: a uniform process-exit selection is process_exit, a
+    # uniform start-failure selection is runner_start_failure, a
+    # uniform selection of one fixed crashed-state or server-contact
+    # template is that template's fixed label, an unmatched selection
+    # is other_crash, and any partial match is mixed (mixed
+    # selections still report any unlisted-class fingerprints
+    # collected along the way); a selection uniform in one
+    # allowlisted exception class is that class's fixed exception_*
+    # label, and one uniform in unlisted classes — one or several
+    # distinct unlisted classes, all sharing the one static label,
+    # with each distinct class's fingerprint retained — is the static
+    # exception_unlisted category, each with no exit codes.
+    try:
+        connection = _connect_read_only()
+        try:
+            rows = connection.execute(
+                "select message from flow_run_state "
+                "where type = 'CRASHED' "
+                "order by timestamp desc limit 3"
+            ).fetchall()
+        finally:
+            connection.close()
+    except Exception:
+        return "unavailable", [], []
+    exit_codes = []
+    labels = []
+    class_hashes = []
+    for row in rows:
+        message = row[0]
+        if not isinstance(message, str):
+            return "unavailable", [], []
+        code = _flow_crash_exit_code(message)
+        if code is not None:
+            exit_codes.append(code)
+            labels.append("process_exit")
+        elif _flow_crash_start_failure(message):
+            labels.append("runner_start_failure")
+        else:
+            fixed_label = _flow_crash_fixed_message_label(message)
+            if fixed_label is not None:
+                labels.append(fixed_label)
+            else:
+                label, class_hash = _flow_crash_exception_label(message)
+                labels.append(label)
+                if class_hash is not None:
+                    class_hashes.append(class_hash)
+    if not rows:
+        return "none", [], []
+    if all(label == "process_exit" for label in labels):
+        return "process_exit", exit_codes, []
+    if all(label == "runner_start_failure" for label in labels):
+        return "runner_start_failure", [], []
+    if all(label is None for label in labels):
+        return "other_crash", [], []
+    if any(label is None for label in labels) or len(set(labels)) > 1:
+        return "mixed", exit_codes, class_hashes
+    return labels[0], [], class_hashes
+
+
+async def _maybe_await(value):
+    if inspect.isawaitable(value):
+        return await value
+    return value
+
+
+async def _run_worker_once(worker, key):
+    # The exact E3 one-shot contract: run_at_most strikes the single
+    # queued key once; the context exits only when that key has
+    # executed and been struck, which is the recurrence bound.
+    context = worker.run_at_most({key: 1})
+    if hasattr(context, "__aenter__"):
+        payload["run_at_most_form"] = "async-context-manager"
+        async with context:
+            pass
+        payload["run_at_most_exited"] = True
+        return
+    payload["run_at_most_form"] = "coroutine"
+    await context
+    payload["run_at_most_exited"] = True
+
+
+owned_group_census = {}
+
+
+def _scan_owned_group():
+    # Read-only /proc census of exactly this process's own process
+    # group, exactly as in the frozen 05F executor: role and ownership
+    # evidence only, never a kill-target discovery mechanism. Cmdlines
+    # are truncated to a 160-byte prefix so no caller argument can ever
+    # reach the payload, and this process's own entry is skipped.
+    members = {}
+    group_id = os.getpgrp()
+    try:
+        names = os.listdir("/proc")
+    except OSError:
+        return members
+    for name in names:
+        if not name.isdigit():
+            continue
+        try:
+            with open("/proc/" + name + "/stat", "rb") as handle:
+                fields = (
+                    handle.read()
+                    .decode("utf-8", "replace")
+                    .rpartition(")")[2]
+                    .split()
+                )
+        except OSError:
+            continue
+        if len(fields) < 3 or int(fields[2]) != group_id:
+            continue
+        pid = int(name)
+        if pid == os.getpid():
+            continue
+        argv = ""
+        try:
+            with open("/proc/" + name + "/cmdline", "rb") as handle:
+                argv = " ".join(
+                    part
+                    for part in handle.read()
+                    .decode("utf-8", "replace")
+                    .split("\\0")
+                    if part
+                )[:160]
+        except OSError:
+            argv = ""
+        members[pid] = {"state": fields[0] if fields else "?", "cmdline": argv}
+    return members
+
+
+async def _census_owned_group():
+    deadline = time.monotonic() + 235
+    while time.monotonic() < deadline:
+        for pid, member in _scan_owned_group().items():
+            owned_group_census.setdefault(pid, member)
+        await asyncio.sleep(0.25)
+
+
+def _digest(value):
+    return hashlib.sha256(pickle.dumps(value, protocol=5)).hexdigest()
+
+
+_NAMESPACE_STUB_PACKAGES = (
+    ("trader", ("trader",)),
+    ("trader.application", ("trader", "application")),
+    ("trader.persistence", ("trader", "persistence")),
+)
+_NAMESPACE_STUB_SENTINEL = "__v3_06a_namespace_stub__"
+
+
+class _V3_06A_ForbiddenParentPackagePresent(Exception):
+    # The one fixed fail-closed forbidden-parent-package blocker: a
+    # non-stub version of any of the three stubbed package
+    # initializers is already registered, and proceeding would
+    # silently reuse the forbidden initializer surface.
+    pass
+
+
+def _install_v3_06a_namespace_stubs():
+    # The exact Codex-approved source loading (ADR section "Codex
+    # source-loading review"): register namespace-package stubs for the
+    # three forbidden package initializers — ``trader`` (whose
+    # initializer parses the repository dotenv credential file at
+    # import time), ``trader.application``, and ``trader.persistence``
+    # (both broad facades) — each stub's ``__path__`` pinned only to
+    # its repository source directory, before the first import of any
+    # of their submodules. The real pure ``trader.jobs`` package keeps
+    # its own initializer; the real ``CandidateStore`` is imported only
+    # from the exact module ``trader.persistence.store``. A non-stub
+    # module already registered under any of the three names fails
+    # closed instead of silently proceeding.
+    for module_name, relative in _NAMESPACE_STUB_PACKAGES:
+        existing = sys.modules.get(module_name)
+        if existing is not None:
+            if not getattr(existing, _NAMESPACE_STUB_SENTINEL, False):
+                raise _V3_06A_ForbiddenParentPackagePresent
+            continue
+        stub = types.ModuleType(module_name)
+        stub.__path__ = [
+            os.path.join(repo_root, *relative)
+        ]
+        setattr(stub, _NAMESPACE_STUB_SENTINEL, True)
+        sys.modules[module_name] = stub
+
+
+_V3_JOB_ID = "job-v3-06a-1"
+_V3_OCCURRENCE_ID = "occ-v3-06a-1"
+_V3_IDEMPOTENCY_KEY = "idem-v3-06a-1"
+_V3_INPUT_REF = "runs/run-v3-06a-1/inputs.json"
+_V3_INPUT_HASH = "a" * 64
+_V3_EVIDENCE_REF = "evidence://v3-06a/service-intent"
+_V3_EVIDENCE_SHA = "d" * 64
+_V3_LEASE_OWNER = "worker-v3-06a"
+_V3_CLAIM_TOKEN = "token-v3-06a"
+_V3_CREATED_AT = datetime(2026, 11, 2, 11, 55, tzinfo=UTC)
+_V3_SCHEDULED_AT = datetime(2026, 11, 2, 12, 0, tzinfo=UTC)
+_V3_CLAIMED_AT = datetime(2026, 11, 2, 12, 5, tzinfo=UTC)
+_V3_OCCURRED_AT = datetime(2026, 11, 2, 12, 10, tzinfo=UTC)
+_V3_LEASE_UNTIL = datetime(2026, 11, 2, 13, 0, tzinfo=UTC)
+_V3_DEADLINE_AT = datetime(2026, 11, 2, 16, 0, tzinfo=UTC)
+
+
+def _open_v3_store():
+    _install_v3_06a_namespace_stubs()
+    # The exact Codex-approved proof before the one store open: the
+    # temporary V3 database path is resolved and proven to lie OUTSIDE
+    # the repository checkout (the store requires an explicit path,
+    # writes only that file, and its live-V2 guard compares the
+    # supplied resolved path against a lexically constructed canonical
+    # path without opening or statting it).
+    resolved_store = os.path.realpath(os.fsdecode(v3_db_path))
+    checkout_root = os.path.realpath(os.fsdecode(repo_root))
+    if resolved_store == checkout_root or resolved_store.startswith(
+        checkout_root + os.sep
+    ):
+        raise RuntimeError(
+            "the V3-06A isolated store path is inside the repository "
+            "checkout"
+        )
+    from trader.persistence.store import CandidateStore
+
+    return CandidateStore.open(v3_db_path)
+
+
+def _v3_setup_fixture():
+    # The three exact namespace stubs FIRST (before this process's
+    # first ``trader`` import), so the repository package initializer
+    # never executes while the real pure ``trader.jobs`` contract
+    # package loads.
+    _install_v3_06a_namespace_stubs()
+    from trader.jobs import (
+        DAILY_REVIEW_SIDECAR_JOB_TYPE,
+        DomainJob,
+        JobIdentity,
+        JobStatus,
+        JobSubjectType,
+        JobTransition,
+        JobTransitionKind,
+    )
+
+    store = _open_v3_store()
+    try:
+        job = DomainJob(
+            identity=JobIdentity(
+                job_id=_V3_JOB_ID,
+                job_type=DAILY_REVIEW_SIDECAR_JOB_TYPE,
+                subject_type=JobSubjectType.OCCURRENCE,
+                subject_id=_V3_OCCURRENCE_ID,
+                idempotency_key=_V3_IDEMPOTENCY_KEY,
+            ),
+            status=JobStatus.SCHEDULED,
+            scheduled_at=_V3_SCHEDULED_AT,
+            deadline_at=_V3_DEADLINE_AT,
+            attempt_count=0,
+            max_attempts=3,
+            input_ref=_V3_INPUT_REF,
+            input_hash=_V3_INPUT_HASH,
+            created_at=_V3_CREATED_AT,
+        )
+        store.job_repository().create(job)
+        store.sidecar_repository().register(job)
+        store.job_repository().apply_transition(
+            _V3_JOB_ID,
+            JobTransition(
+                kind=JobTransitionKind.CLAIM,
+                idempotency_key="claim-v3-06a-1",
+                expected_attempt_count=0,
+                occurred_at=_V3_CLAIMED_AT,
+                lease_owner=_V3_LEASE_OWNER,
+                claim_token=_V3_CLAIM_TOKEN,
+                lease_until=_V3_LEASE_UNTIL,
+            ),
+        )
+        store.job_repository().apply_transition(
+            _V3_JOB_ID,
+            JobTransition(
+                kind=JobTransitionKind.START,
+                idempotency_key="start-v3-06a-1",
+                expected_attempt_count=1,
+                occurred_at=_V3_CLAIMED_AT,
+                claim_token=_V3_CLAIM_TOKEN,
+            ),
+        )
+    finally:
+        store.close()
+
+
+def _v3_observe():
+    _install_v3_06a_namespace_stubs()
+    from trader.application.sidecar_intent_issuance import (
+        SIDECAR_INTENT_IDEMPOTENCY_KEY_PREFIX,
+        SIDECAR_INTENT_OPERATION_KEY_PREFIX,
+    )
+    from trader.jobs import project_daily_review_sidecar_continuation
+
+    def _key_shape_ok(key, prefix):
+        return (
+            type(key) is str
+            and key.startswith(prefix)
+            and len(key) == len(prefix) + 64
+            and set(key[len(prefix):]) <= set("0123456789abcdef")
+        )
+
+    store = _open_v3_store()
+    try:
+        occurrence = store.sidecar_repository().get(_V3_OCCURRENCE_ID)
+    finally:
+        store.close()
+    if occurrence is None:
+        raise RuntimeError("the V3-06A isolated sidecar occurrence is absent")
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    parent = occurrence.parent_job
+    return {
+        "parent": {
+            "job_id": parent.identity.job_id,
+            "job_type": parent.identity.job_type,
+            "subject_id": parent.identity.subject_id,
+            "idempotency_key": parent.identity.idempotency_key,
+            "status": parent.status.value,
+            "attempt_count": parent.attempt_count,
+            "max_attempts": parent.max_attempts,
+            "lease_owner": parent.lease_owner,
+            "lease_until": parent.lease_until.isoformat(),
+            "deadline_at": parent.deadline_at.isoformat(),
+            "input_ref": parent.input_ref,
+            "input_hash": parent.input_hash,
+        },
+        "parent_digest": _digest(parent),
+        "occurrence_digest": _digest(occurrence),
+        "checkpoint_count": len(occurrence.checkpoints),
+        "checkpoints": [
+            {
+                "sequence": record.sequence,
+                "phase": record.phase.value,
+                "kind": record.kind.value,
+                "occurrence_id": record.occurrence_id,
+                "parent_job_id": record.parent_job_id,
+                "checkpoint_id": record.checkpoint_id,
+                "semantic_fingerprint": record.semantic_fingerprint,
+                "authorized_attempt_count": record.authorized_attempt_count,
+                "occurred_at": record.occurred_at.isoformat(),
+                "predecessor_checkpoint_id": record.predecessor_checkpoint_id,
+                "predecessor_fingerprint": record.predecessor_fingerprint,
+                "evidence": [
+                    {"ref": item.ref, "sha256": item.sha256}
+                    for item in record.evidence
+                ],
+                "idempotency_key_shape_ok": _key_shape_ok(
+                    record.idempotency_key,
+                    SIDECAR_INTENT_IDEMPOTENCY_KEY_PREFIX,
+                ),
+                "operation_key_shape_ok": _key_shape_ok(
+                    record.operation_key,
+                    SIDECAR_INTENT_OPERATION_KEY_PREFIX,
+                ),
+            }
+            for record in occurrence.checkpoints
+        ],
+        "continuation": {
+            "action": projection.action.value,
+            "phase": projection.phase.value,
+            "progress": projection.progress.value,
+            "prerequisite": projection.operational_prerequisite.value,
+            "checkpoint_count": projection.checkpoint_count,
+        },
+    }
+
+
+def _write_request_file():
+    # The one test-owned typed request file, written inside the
+    # temporary state root. Its values — the synthetic ownership token
+    # included — never reach any repr, payload, or output surface; only
+    # the two fixed mode tokens are reported back as fixed labels.
+    request = {
+        "port_mode": (
+            "controlled_failure" if mode == "failure" else "issue"
+        ),
+        "prefect_runtime": (
+            "unavailable" if mode == "unavailable" else "available"
+        ),
+        "v3_store_path": str(v3_db_path),
+        "occurrence_id": _V3_OCCURRENCE_ID,
+        "expected_attempt_count": 1,
+        "occurred_at": _V3_OCCURRED_AT.isoformat(),
+        "claim_token": _V3_CLAIM_TOKEN,
+        "evidence_ref": _V3_EVIDENCE_REF,
+        "evidence_sha256": _V3_EVIDENCE_SHA,
+    }
+    with open(request_path, "w", encoding="utf-8") as handle:
+        json.dump(request, handle, sort_keys=True)
+    payload["request_mode"] = {
+        "port_mode": request["port_mode"],
+        "prefect_runtime": request["prefect_runtime"],
+    }
+
+
+async def _main():
+    import prefect.server.api.server as prefect_server_module
+
+    real_client = prefect_server_module.httpx.Client
+
+    class _PatientPollClient(real_client):
+        def __init__(self, *args, **kwargs):
+            kwargs.setdefault("timeout", 90.0)
+            super().__init__(*args, **kwargs)
+
+    prefect_server_module.httpx.Client = _PatientPollClient
+    from docket import Docket, Worker
+    from prefect.events.worker import EventsWorker
+    from prefect.logging.handlers import APILogWorker
+    from prefect.runner import Runner
+    from prefect.server.api.server import SubprocessASGIServer
+    from prefect.server.database import orm_models as prefect_orm_models
+    from prefect.server.database import provide_database_interface
+    from prefect.server.schemas.schedules import CronSchedule
+    from prefect.server.services import scheduler as scheduler_module
+    from prefect.settings import (
+        PREFECT_API_DATABASE_CONNECTION_URL,
+        PREFECT_API_URL,
+        temporary_settings,
+    )
+
+    workers = (APILogWorker, EventsWorker)
+    server_cls = SubprocessASGIServer
+    held_server = None
+    cycles = 2 if mode == "replay" else 1
+    expected_terminal = (
+        "COMPLETED" if mode in ("success", "replay") else "FAILED"
+    )
+    try:
+        payload["api_url"] = str(PREFECT_API_URL.value())
+        payload["database_url"] = str(
+            PREFECT_API_DATABASE_CONNECTION_URL.value()
+        )
+        assert payload["api_url"] == "None", payload["api_url"]
+        assert payload["database_url"] == (
+            "sqlite+aiosqlite:///" + str(db_path)
+        ), payload["database_url"]
+
+        # The one additive V3-06A boundary before any Prefect store
+        # work: the isolated V3 CandidateStore is freshly initialized
+        # through the three exact namespace stubs and the real
+        # ``trader.persistence.store`` module, the synthetic parent job
+        # and its sidecar occurrence are created through the REAL V3
+        # repositories (create -> register -> claim -> start), the one
+        # test-owned typed request is written inside the temporary
+        # root, and the pre-call V3 truth is observed strictly.
+        _enter_stage("v3-store-setup")
+        _v3_setup_fixture()
+        _write_request_file()
+        payload["v3_before"] = _v3_observe()
+
+        _enter_stage("db-fixture-setup")
+        db = provide_database_interface()
+        await db.create_db()
+        engine = await db.engine()
+        try:
+            flow_id = uuid.uuid4()
+            deployment_id = uuid.uuid4()
+            schedule_id = uuid.uuid4()
+            # Stage only the fixture beneath the deployment's path —
+            # the runner's pull copies the staged file alone — while
+            # the entrypoint keeps the repo-original absolute file so
+            # the fixture's __file__-based repo resolution is
+            # unchanged.
+            fixture_relative_path = (
+                "tests/fixtures/v3_06a_typed_sidecar_port_fixture.py"
+            )
+            fixture_source_parts = fixture_relative_path.split("/")
+            flow_source_root = os.path.join(state_root, "flow-source")
+            os.makedirs(
+                os.path.join(flow_source_root, *fixture_source_parts[:-1]),
+                exist_ok=True,
+            )
+            shutil.copyfile(
+                os.path.join(repo_root, *fixture_source_parts),
+                os.path.join(flow_source_root, *fixture_source_parts),
+            )
+            entrypoint = (
+                os.path.join(repo_root, *fixture_source_parts)
+                + ":v3_06a_typed_sidecar_flow"
+            )
+            # The one test-owned deployment schedule keeps the
+            # deterministic-in-scope one-minute UTC cron: every
+            # occurrence falls inside the pinned scheduler's PT5M
+            # scheduled-time horizon, and the first scheduled time
+            # stays strictly between the cycle-zero snapshot and its
+            # unchanged 120 s materialization bound.
+            async with db.session_context(
+                begin_transaction=True
+            ) as session:
+                session.add(
+                    prefect_orm_models.Flow(
+                        id=flow_id, name="daily-review-sidecar"
+                    )
+                )
+                session.add(
+                    prefect_orm_models.Deployment(
+                        id=deployment_id,
+                        flow_id=flow_id,
+                        name="typed-sidecar-application-port-poc-06a",
+                        paused=False,
+                        path=flow_source_root,
+                        entrypoint=entrypoint,
+                        work_queue_name="v3-06a-bounded-runner-queue",
+                    )
+                )
+                session.add(
+                    prefect_orm_models.DeploymentSchedule(
+                        id=schedule_id,
+                        deployment_id=deployment_id,
+                        slug="v3-06a-sidecar-poc",
+                        active=True,
+                        schedule=CronSchedule(
+                            cron="* * * * *",
+                            timezone="UTC",
+                            day_or=True,
+                        ),
+                    )
+                )
+                await session.commit()
+            payload["fixture_ids"] = {
+                "flow_id": str(flow_id),
+                "deployment_id": str(deployment_id),
+                "schedule_id": str(schedule_id),
+            }
+            payload["counts_after_fixture"] = _counts()
+            assert payload["counts_after_fixture"] == {
+                "flow": 1,
+                "flow_run": 0,
+                "task_run": 0,
+                "deployment": 1,
+                "deployment_schedule": 1,
+            }, payload["counts_after_fixture"]
+
+            async def _materialize_once(cycle):
+                # The unchanged one-shot E3 Docket scheduler contract,
+                # invoked once per bounded cycle: the raw pinned function
+                # is the only registered task, one enqueue, one Worker
+                # that runs it at most once and strikes the key, then
+                # the bounded successor window. The enqueue passes no
+                # key: pinned Docket mints a fresh key per ``add`` when
+                # none is supplied, so each cycle's invocation is a
+                # genuinely distinct enqueue.
+                _enter_stage("docket-scheduler")
+                schedule_deployments = scheduler_module.schedule_deployments
+                if cycle == 0:
+                    snapshot = datetime.now(UTC)
+                    payload["snapshot_utc"] = snapshot.isoformat()
+                async with Docket(url="memory://") as docket:
+                    await _maybe_await(
+                        docket.register(schedule_deployments)
+                    )
+                    enqueue = docket.add(schedule_deployments)
+                    queued = await enqueue()
+                    key = getattr(queued, "key", None)
+                    if key is None:
+                        raise RuntimeError(
+                            "the queued execution carried no key for "
+                            "the run_at_most bound"
+                        )
+                    if cycle == 0:
+                        payload["queued_key"] = str(key)
+                    else:
+                        payload["second_queued_key"] = str(key)
+                    worker = Worker(
+                        docket,
+                        concurrency=1,
+                        schedule_automatic_tasks=False,
+                    )
+                    async with worker:
+                        if cycle == 0:
+                            payload["worker_concurrency"] = getattr(
+                                worker, "concurrency", None
+                            )
+                        worker_task = asyncio.create_task(
+                            _run_worker_once(worker, key)
+                        )
+                        done, pending = await asyncio.wait(
+                            [worker_task], timeout=60
+                        )
+                        if pending:
+                            worker_task.cancel()
+                            with contextlib.suppress(BaseException):
+                                await asyncio.wait(
+                                    [worker_task], timeout=10
+                                )
+                            raise TimeoutError(
+                                "the single run_at_most worker task "
+                                "did not finish inside the bounded "
+                                "60 s deadline"
+                            )
+                        assert worker_task.done()
+                        worker_task.result()
+                    payload["worker_closed"] = True
+                    await asyncio.sleep(2)
+                    payload["counts_after_successor_window"] = _counts()
+                payload["docket_closed"] = True
+
+            async def _consume_once():
+                # One bounded Runner.start(run_once=True) consumer
+                # cycle, the frozen 05F shape: a fresh test-owned
+                # Runner (concurrency one, finite prefetch), the
+                # existing deployment registered through the pinned
+                # registry sink, and the one poll-submit cycle under
+                # the scoped API URL. The pinned 3.8.8
+                # ``Runner.__init__`` defaults ``pause_on_shutdown``
+                # to True, and its ``__aexit__`` then pauses every
+                # registered deployment — this test intentionally
+                # reuses ONE synthetic deployment across its bounded
+                # scheduler cycles (the replay row schedules the same
+                # deployment twice), so a shutdown pause at cycle zero
+                # would leave the shared deployment paused and the
+                # pinned scheduler, which selects only deployments
+                # whose ``paused`` flag is not true, would correctly
+                # create no cycle-one row; the runner is therefore
+                # constructed with ``pause_on_shutdown=False``, and
+                # the cycle loop proves read-only, immediately before
+                # the cycle-one materialization, that the deployment
+                # remains unpaused. The only runner-boundary
+                # instrumentation is the coarse construction label
+                # plus the pinned scheduled-poller ``run_once``
+                # marker: the ``run_once`` names of the pinned module
+                # that defines ``Runner`` and of the pinned
+                # scheduled-run-poller module — plus this subclass's
+                # conditional ``run_once`` override — only advance
+                # that one fixed label and return the pinned
+                # callable's own result unchanged, and an installation
+                # exposing no instrumentable ``run_once`` anywhere is
+                # a boundary stop (fixed-class RuntimeError,
+                # class-only surface).
+                _enter_stage("runner-construction")
+                pinned_runner_module = sys.modules[Runner.__module__]
+
+                def _mark_poller_run_once(original):
+                    @functools.wraps(original)
+                    def marked(*args, **kwargs):
+                        _enter_stage("runner-poller-run-once")
+                        return original(*args, **kwargs)
+
+                    return marked
+
+                poller_boundary_instrumented = hasattr(Runner, "run_once")
+
+                class _StageMarkedRunner(Runner):
+                    if hasattr(Runner, "run_once"):
+
+                        def run_once(self, *args, **kwargs):
+                            _enter_stage("runner-poller-run-once")
+                            return super().run_once(*args, **kwargs)
+
+                pinned_poller_modules = [pinned_runner_module]
+                try:
+                    pinned_poller_modules.append(
+                        importlib.import_module(
+                            "prefect.runner._scheduled_run_poller"
+                        )
+                    )
+                except ImportError:
+                    pass
+                for pinned_module in pinned_poller_modules:
+                    module_run_once = pinned_module.__dict__.get("run_once")
+                    if inspect.isfunction(module_run_once):
+                        pinned_module.run_once = _mark_poller_run_once(
+                            module_run_once
+                        )
+                        poller_boundary_instrumented = True
+                    for attribute in list(pinned_module.__dict__.values()):
+                        if not inspect.isclass(attribute):
+                            continue
+                        class_run_once = vars(attribute).get("run_once")
+                        if inspect.isfunction(class_run_once):
+                            attribute.run_once = _mark_poller_run_once(
+                                class_run_once
+                            )
+                            # Instrumentable poller boundary.
+                            poller_boundary_instrumented = True
+                if not poller_boundary_instrumented:
+                    raise RuntimeError(
+                        "the pinned Prefect runner exposes no "
+                        "instrumentable scheduled-poller run_once"
+                    )
+                runner = _StageMarkedRunner(
+                    name="v3-06a-bounded-runner",
+                    limit=1,
+                    prefetch_seconds=300,
+                    pause_on_shutdown=False,
+                )
+                runner_tmp_under_state_root = os.path.realpath(
+                    os.fspath(runner._tmp_dir)
+                ).startswith(
+                    os.path.realpath(os.fspath(state_root)) + os.sep
+                )
+                assert runner_tmp_under_state_root, (
+                    "the pinned Prefect Runner resolved its temporary "
+                    "storage directory outside the scenario state root"
+                )
+                _enter_stage("runner-deployment-registration")
+                registry = getattr(
+                    runner, "_deployment_registry", None
+                )
+                register_existing = (
+                    getattr(registry, "register_deployment", None)
+                    if registry is not None
+                    else None
+                )
+                if not callable(register_existing):
+                    raise RuntimeError(
+                        "the pinned Prefect Runner exposes no direct "
+                        "existing-deployment registry registration"
+                    )
+                register_existing(
+                    deployment_id,
+                    "typed-sidecar-application-port-poc-06a",
+                )
+                _enter_stage("runner-start")
+                with temporary_settings(
+                    {PREFECT_API_URL: runner_api_url}
+                ):
+                    payload["runner_scoped_api_url"] = str(
+                        PREFECT_API_URL.value()
+                    )
+                    # Replay-only process-bootstrap probe window: the
+                    # fixed sitecustomize directory is prefixed onto
+                    # PYTHONPATH and the dedicated trace flag set for
+                    # exactly this one Runner.start(run_once=True)
+                    # window, so every process the runner starts inside
+                    # it imports the probe, while the executor
+                    # interpreter, the already-started API server, and
+                    # every non-replay mode keep the previous
+                    # environment values untouched.
+                    replay_process_probe_window = mode == "replay"
+                    replay_process_previous_trace = None
+                    replay_process_previous_pythonpath = None
+                    if replay_process_probe_window:
+                        replay_process_previous_trace = os.environ.get(
+                            "V3_06A_REPLAY_PROCESS_TRACE"
+                        )
+                        replay_process_previous_pythonpath = (
+                            os.environ.get("PYTHONPATH")
+                        )
+                        os.environ["V3_06A_REPLAY_PROCESS_TRACE"] = "1"
+                        replay_process_probe_prefix = os.path.join(
+                            state_root, "v3_06a_replay_process_probe"
+                        )
+                        if replay_process_previous_pythonpath is None:
+                            os.environ["PYTHONPATH"] = (
+                                replay_process_probe_prefix
+                            )
+                        else:
+                            os.environ["PYTHONPATH"] = (
+                                replay_process_probe_prefix
+                                + os.pathsep
+                                + replay_process_previous_pythonpath
+                            )
+                    try:
+                        runner_task = asyncio.create_task(
+                            runner.start(run_once=True)
+                        )
+                        census_task = asyncio.create_task(
+                            _census_owned_group()
+                        )
+                        try:
+                            done, pending = await asyncio.wait(
+                                [runner_task], timeout=240
+                            )
+                        finally:
+                            census_task.cancel()
+                            with contextlib.suppress(BaseException):
+                                await asyncio.wait(
+                                    [census_task], timeout=5
+                                )
+                        if pending:
+                            runner_task.cancel()
+                            with contextlib.suppress(BaseException):
+                                await asyncio.wait(
+                                    [runner_task], timeout=10
+                                )
+                            raise TimeoutError(
+                                "Runner.start(run_once=True) did not "
+                                "finish inside the bounded 240 s deadline"
+                            )
+                        assert runner_task.done()
+                        runner_task.result()
+                    finally:
+                        if replay_process_probe_window:
+                            if replay_process_previous_trace is None:
+                                os.environ.pop(
+                                    "V3_06A_REPLAY_PROCESS_TRACE", None
+                                )
+                            else:
+                                os.environ[
+                                    "V3_06A_REPLAY_PROCESS_TRACE"
+                                ] = replay_process_previous_trace
+                            if (
+                                replay_process_previous_pythonpath is None
+                            ):
+                                os.environ.pop("PYTHONPATH", None)
+                            else:
+                                os.environ["PYTHONPATH"] = (
+                                    replay_process_previous_pythonpath
+                                )
+                payload["api_url_after_scope"] = str(
+                    PREFECT_API_URL.value()
+                )
+                assert payload["api_url_after_scope"] == "None", (
+                    payload["api_url_after_scope"]
+                )
+
+            # The single test-owned API server, started BEFORE the
+            # runner boundary from an OS-assigned loopback port (the
+            # frozen 05F shape, ADR review appendix item 12): with
+            # ``PREFECT_API_URL`` unset, the pinned ``Runner.__aenter__``
+            # client construction would probe fixed loopback ports the
+            # inherited guard correctly denies, so the executor probes
+            # ``127.0.0.1:0`` itself, starts exactly one
+            # ``SubprocessASGIServer`` on that port, retains it across
+            # every bounded runner cycle, and scopes the API URL to it
+            # around each cycle alone.
+            _enter_stage("api-server-start")
+            port_probe = socket.socket(
+                socket.AF_INET, socket.SOCK_STREAM
+            )
+            try:
+                port_probe.bind(("127.0.0.1", 0))
+                probe_port = int(port_probe.getsockname()[1])
+            finally:
+                port_probe.close()
+            held_server = server_cls(port=probe_port)
+            held_server.start(timeout=90.0)
+            runner_api_url = held_server.api_url
+            payload["server_probe_port"] = probe_port
+            payload["server_address"] = held_server.api_url
+            payload["server_running_before_stop"] = bool(
+                held_server.running
+            )
+            payload["server_process_pid"] = (
+                held_server.server_process.pid
+                if held_server.server_process is not None
+                else None
+            )
+            assert runner_api_url == payload["server_address"], (
+                runner_api_url
+            )
+            probe_address = urlsplit(str(runner_api_url))
+            assert probe_address.hostname == "127.0.0.1", runner_api_url
+            assert probe_address.port == probe_port, runner_api_url
+            assert payload["server_running_before_stop"] is True
+            assert payload["server_process_pid"] is not None
+
+            # One bounded materialize-then-consume cycle per scheduled
+            # run (the replay row's second cycle re-materializes and
+            # re-consumes against the SAME isolated roots after the
+            # first run fully completed, exactly as a second bounded
+            # scheduled occurrence would).
+            for cycle in range(cycles):
+                if cycle == 1:
+                    # This test intentionally reuses ONE synthetic
+                    # deployment across its bounded scheduler cycles,
+                    # and its runner is constructed with
+                    # ``pause_on_shutdown=False`` (see the runner
+                    # construction above) precisely because the
+                    # pinned ``Runner.__aexit__`` would otherwise
+                    # pause every registered deployment at the
+                    # cycle-zero shutdown and the pinned scheduler
+                    # would correctly create no cycle-one row. Prove
+                    # read-only, immediately before the cycle-one
+                    # materialization, that the deployment remains
+                    # unpaused.
+                    paused_connection = _connect_read_only()
+                    try:
+                        deployment_paused = (
+                            paused_connection.execute(
+                                "select paused from deployment"
+                            ).fetchone()[0]
+                        )
+                    finally:
+                        paused_connection.close()
+                    assert not deployment_paused
+                await _materialize_once(cycle)
+                # One coarse scheduled-row observation per bounded
+                # cycle: the exact expected counts as one bare
+                # equality (no observed value on any failure
+                # surface), the unchanged successor-window equality,
+                # and the latest scheduled flow_run row with its
+                # cycle-zero SCHEDULED and materialization-window
+                # verification.
+                _enter_stage("scheduled-row-observation")
+                scheduled_counts = _counts()
+                assert scheduled_counts == {
+                    "flow": 1,
+                    "flow_run": cycle + 1,
+                    "task_run": cycle,
+                    "deployment": 1,
+                    "deployment_schedule": 1,
+                }
+                payload["counts_after_scheduler"] = scheduled_counts
+                assert payload["counts_after_successor_window"] == (
+                    scheduled_counts
+                )
+                connection = _connect_read_only()
+                try:
+                    rows = connection.execute(
+                        "select id, state_type, expected_start_time from"
+                        " flow_run order by expected_start_time"
+                    ).fetchall()
+                finally:
+                    connection.close()
+                (latest_run_id, latest_state, latest_time) = rows[-1]
+                if cycle == 0:
+                    payload["scheduled_run"] = {
+                        "flow_run_id": str(latest_run_id),
+                        "state_type": str(latest_state),
+                        "scheduled_time_utc": str(latest_time),
+                    }
+                    assert payload["scheduled_run"]["state_type"] == (
+                        "SCHEDULED"
+                    ), payload["scheduled_run"]
+                    snapshot = datetime.fromisoformat(
+                        payload["snapshot_utc"]
+                    )
+                    scheduled = datetime.fromisoformat(str(latest_time))
+                    if scheduled.tzinfo is None:
+                        scheduled = scheduled.replace(tzinfo=UTC)
+                    payload["scheduled_time_bounds_ok"] = (
+                        snapshot < scheduled
+                        and scheduled
+                        <= snapshot + timedelta(seconds=120)
+                    )
+                    assert payload["scheduled_time_bounds_ok"] is True
+                await _consume_once()
+                _enter_stage("runner-run-once-complete")
+                payload["runner_completed"] = True
+                if mode == "replay" and cycle == 0:
+                    # The replay row observes the durable V3 truth
+                    # between its two bounded cycles: the first
+                    # scheduled run appended the one prepare intent.
+                    payload["v3_after_first_cycle"] = _v3_observe()
+
+            payload["descendant_census"] = {
+                str(pid): member
+                for pid, member in sorted(owned_group_census.items())
+            }
+            _enter_stage("post-run-count-check")
+            payload["counts_after_runner"] = _counts()
+            if payload["counts_after_runner"] != {
+                "flow": 1,
+                "flow_run": cycles,
+                "task_run": cycles,
+                "deployment": 1,
+                "deployment_schedule": 1,
+            }:
+                try:
+                    _observed = payload["counts_after_runner"]
+                    _allowed_states = {
+                        "COMPLETED",
+                        "CRASHED",
+                        "FAILED",
+                        "SCHEDULED",
+                        "RUNNING",
+                        "PENDING",
+                    }
+                    _flow_run_states = [
+                        _state if _state in _allowed_states else "UNKNOWN"
+                        for _state in _all_states("flow_run")
+                    ]
+                    _task_run_states = [
+                        _state if _state in _allowed_states else "UNKNOWN"
+                        for _state in _all_states("task_run")
+                    ]
+                    if (
+                        all(
+                            type(_count) is int and 0 <= _count <= 3
+                            for _count in _observed.values()
+                        )
+                        and len(_flow_run_states) <= 3
+                        and len(_task_run_states) <= 3
+                    ):
+                        (
+                            _crash_category,
+                            _crash_exit_codes,
+                            _crash_class_hashes,
+                        ) = _flow_crash_classification()
+                        payload["post_run_diagnostic"] = {
+                            "counts": {
+                                "flow": _observed["flow"],
+                                "flow_run": _observed["flow_run"],
+                                "task_run": _observed["task_run"],
+                                "deployment": _observed["deployment"],
+                                "deployment_schedule": _observed[
+                                    "deployment_schedule"
+                                ],
+                            },
+                            "flow_run_states": _flow_run_states,
+                            "task_run_states": _task_run_states,
+                            "flow_crash_category": _crash_category,
+                            "flow_crash_exit_codes": _crash_exit_codes,
+                            "flow_crash_exception_class_hashes": (
+                                _crash_class_hashes
+                            ),
+                        }
+                except Exception:
+                    pass
+            assert payload["counts_after_runner"] == {
+                "flow": 1,
+                "flow_run": cycles,
+                "task_run": cycles,
+                "deployment": 1,
+                "deployment_schedule": 1,
+            }, payload["counts_after_runner"]
+
+            _enter_stage("terminal-observation")
+            payload["expected_terminal_state_type"] = expected_terminal
+            payload["terminal_states"] = {
+                "flow_run": _all_states("flow_run"),
+                "task_run": _all_states("task_run"),
+            }
+            assert payload["terminal_states"]["flow_run"] == (
+                [expected_terminal] * cycles
+            ), payload["terminal_states"]
+            assert payload["terminal_states"]["task_run"] == (
+                [expected_terminal] * cycles
+            ), payload["terminal_states"]
+            payload["v3_after"] = _v3_observe()
+
+            _enter_stage("server-teardown")
+            assert held_server is not None
+            payload["server_running_through_runner"] = bool(
+                held_server.running
+            )
+            assert payload["server_running_through_runner"] is True
+            payload["exit_code"] = 0
+        finally:
+            await engine.dispose()
+            payload["engine_disposed"] = True
+    finally:
+        # The frozen 05E/05F teardown order, owned by the child: drain
+        # the background workers while the ephemeral service still
+        # serves them, then stop and reap that one retained service
+        # handle. Only fixed safe exception class names are recorded.
+        if workers is not None and server_cls is not None:
+            try:
+                for worker in workers:
+                    worker.drain_all(timeout=10)
+                server = (
+                    held_server
+                    if held_server is not None
+                    else server_cls()
+                )
+                if payload.get("server_address") is None:
+                    payload["server_address"] = server.api_url
+                server.stop()
+                payload["server_reaped"] = (
+                    server.server_process is None
+                    and server.running is False
+                )
+                payload["post_stop_server_running"] = bool(
+                    server_cls().running
+                )
+            except BaseException as error:
+                payload["server_reaped"] = False
+                payload.setdefault("error", type(error).__name__)
+                payload["exit_code"] = 1
+
+
+try:
+    asyncio.run(_main())
+except BaseException as error:
+    payload["error"] = type(error).__name__
+    payload["exit_code"] = 1
+
+payload["cwd_isolated"] = (
+    os.path.normcase(os.getcwd()) == os.path.normcase(isolated_cwd)
+)
+payload["stage"] = _stage
+payload["socket_destinations"] = sorted(set(socket_destinations))
+payload["repo_opens"] = sorted(set(repo_opens))
+text = json.dumps(payload, default=str)
+if secret in text or "token-v3-06a" in text:
+    print("V3-06A-EXECUTOR-SECRET-LEAK", flush=True)
+    raise SystemExit(3)
+print("V3-06A-CHILD executor " + text, flush=True)
+raise SystemExit(payload.get("exit_code", 1))
+"""
+
+
+#: The one V3-06A V3 reader child program: a fresh process started only
+#: after the executor child — and with it the ephemeral API, in-memory
+#: Docket worker, runner, and flow-run process — has fully exited. It
+#: imports no Prefect code at all, installs the same three exact
+#: namespace-package stubs (never any of the three forbidden package
+#: initializers), imports the real pure ``trader.jobs`` package and the
+#: real ``CandidateStore`` only from the exact
+#: ``trader.persistence.store`` module, proves the temporary V3
+#: database path lies outside the repository checkout before the one
+#: store open, reopens the exact
+#: isolated V3 ``CandidateStore`` named on its argv, and performs
+#: exactly two strict ``get`` reads of the one occurrence plus the pure
+#: deterministic continuation projection — the only surfaces through
+#: which the strictly decoded authoritative V3 truth is observed —
+#: proving the two reads identical and the four observed V3 tables
+#: unchanged across them through read-only SQLite URI counts. Its
+#: payload exposes only fixed safe fields: the synthetic parent
+#: identity/status/attempt/lease/input facts, the V3 typed
+#: status/projection values, the checkpoint row's synthetic
+#: identifiers, semantics, evidence refs, and content digests plus the
+#: in-child service-minted key-shape booleans (the key values
+#: themselves stay unexposed), bounded table
+#: counts, and fixed boolean/cwd/env observations. No claim token, no
+#: lease token, no parameter repr, no exception message, no log, no
+#: Prefect state, and no V2 path is ever exposed; the interpreter
+#: excepthook is replaced with a class-only abnormal-exit line and the
+#: one payload line prints only after the child's own secret-marker AND
+#: synthetic-claim-token check.
+_V3_06A_V3_READER_CHILD_SOURCE = """
+import hashlib
+import json
+import os
+import pickle
+import sqlite3
+import sys
+import types
+from urllib.parse import parse_qsl, unquote, urlsplit
+
+
+def _abnormal_exit(exc_type, exc_value, exc_tb):
+    sys.stderr.write(
+        "V3-06A-CHILD abnormal-exit role=v3-reader class="
+        + exc_type.__name__
+        + "\\n"
+    )
+
+
+sys.excepthook = _abnormal_exit
+
+v3_db_path, state_root, isolated_cwd, repo_root, secret, occurrence_id = (
+    sys.argv[1:7]
+)
+
+state_prefix = os.path.normcase(os.fsdecode(state_root)) + os.sep
+repo_prefix = os.path.normcase(os.fsdecode(repo_root)) + os.sep
+
+state_opens = []
+repo_opens = []
+socket_events = []
+
+
+def _readonly_sqlite_path(target):
+    # The 05F reader's fail-closed gate for the sqlite3.connect audit
+    # event: only a strictly read-only ``file:`` URI counts as a state
+    # read; anything else is simply not one.
+    if not isinstance(target, str):
+        return None
+    try:
+        split = urlsplit(target)
+        params = parse_qsl(split.query, keep_blank_values=True)
+        modes = [value for key, value in params if key == "mode"]
+        if (
+            split.scheme != "file"
+            or split.netloc not in ("", "localhost")
+            or modes != ["ro"]
+            or not split.path
+        ):
+            return None
+        return os.path.normcase(os.fsdecode(unquote(split.path)))
+    except (TypeError, ValueError):
+        return None
+
+
+def _audit(event, args):
+    if event == "open":
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            if normalized.startswith(state_prefix):
+                state_opens.append(normalized)
+            elif normalized.startswith(repo_prefix):
+                repo_opens.append(normalized)
+    elif event == "sqlite3.connect":
+        target = args[0] if args else None
+        normalized = _readonly_sqlite_path(target)
+        if normalized is not None:
+            if normalized.startswith(state_prefix):
+                state_opens.append(normalized)
+            elif normalized.startswith(repo_prefix):
+                repo_opens.append(normalized)
+    elif event in ("socket.connect", "socket.bind", "socket.listen"):
+        socket_events.append(event)
+
+
+sys.addaudithook(_audit)
+
+payload = {"role": "v3-reader", "exit_code": 1}
+for name in list(os.environ):
+    if name.startswith("PREFECT_"):
+        del os.environ[name]
+credential_name_tokens = (
+    "SECRET",
+    "TOKEN",
+    "PASSWORD",
+    "PASSPHRASE",
+    "PRIVATE",
+    "CREDENTIAL",
+    "API_KEY",
+    "APIKEY",
+    "WALLET",
+    "MNEMONIC",
+    "SEED",
+)
+credential_names = sorted(
+    name
+    for name in os.environ
+    if any(token in name.upper() for token in credential_name_tokens)
+)
+for name in credential_names:
+    del os.environ[name]
+payload["credential_names_scrubbed"] = credential_names
+os.chdir(isolated_cwd)
+
+
+def _digest(value):
+    return hashlib.sha256(pickle.dumps(value, protocol=5)).hexdigest()
+
+
+_NAMESPACE_STUB_PACKAGES = (
+    ("trader", ("trader",)),
+    ("trader.application", ("trader", "application")),
+    ("trader.persistence", ("trader", "persistence")),
+)
+_NAMESPACE_STUB_SENTINEL = "__v3_06a_namespace_stub__"
+
+
+class _V3_06A_ForbiddenParentPackagePresent(Exception):
+    # The one fixed fail-closed forbidden-parent-package blocker (the
+    # executor program's identical class, duplicated because each
+    # child program is a self-contained plain string).
+    pass
+
+
+def _install_v3_06a_namespace_stubs():
+    # The exact Codex-approved source loading (ADR section "Codex
+    # source-loading review"): namespace stubs for the three forbidden
+    # package initializers, each ``__path__`` pinned only to its
+    # repository source directory, installed before the first import
+    # of any of their submodules; the real pure ``trader.jobs`` keeps
+    # its initializer and the real ``CandidateStore`` comes only from
+    # ``trader.persistence.store``. A non-stub module already
+    # registered under any of the three names fails closed.
+    for module_name, relative in _NAMESPACE_STUB_PACKAGES:
+        existing = sys.modules.get(module_name)
+        if existing is not None:
+            if not getattr(existing, _NAMESPACE_STUB_SENTINEL, False):
+                raise _V3_06A_ForbiddenParentPackagePresent
+            continue
+        stub = types.ModuleType(module_name)
+        stub.__path__ = [
+            os.path.join(repo_root, *relative)
+        ]
+        setattr(stub, _NAMESPACE_STUB_SENTINEL, True)
+        sys.modules[module_name] = stub
+
+
+def _table_counts():
+    connection = sqlite3.connect(
+        "file:" + str(v3_db_path) + "?mode=ro", uri=True
+    )
+    try:
+        return {
+            table: int(
+                connection.execute(
+                    "select count(*) from " + table
+                ).fetchone()[0]
+            )
+            for table in (
+                "jobs",
+                "job_transition_events",
+                "daily_review_sidecar_occurrences",
+                "daily_review_sidecar_checkpoints",
+            )
+        }
+    finally:
+        connection.close()
+
+
+def _strict_read():
+    _install_v3_06a_namespace_stubs()
+    # The exact Codex-approved proof before the one store open: the
+    # temporary V3 database path is resolved and proven to lie OUTSIDE
+    # the repository checkout.
+    resolved_store = os.path.realpath(os.fsdecode(v3_db_path))
+    checkout_root = os.path.realpath(os.fsdecode(repo_root))
+    if resolved_store == checkout_root or resolved_store.startswith(
+        checkout_root + os.sep
+    ):
+        raise RuntimeError(
+            "the V3-06A isolated store path is inside the repository "
+            "checkout"
+        )
+    from trader.application.sidecar_intent_issuance import (
+        SIDECAR_INTENT_IDEMPOTENCY_KEY_PREFIX,
+        SIDECAR_INTENT_OPERATION_KEY_PREFIX,
+    )
+    from trader.jobs import project_daily_review_sidecar_continuation
+    from trader.persistence.store import CandidateStore
+
+    def _key_shape_ok(key, prefix):
+        return (
+            type(key) is str
+            and key.startswith(prefix)
+            and len(key) == len(prefix) + 64
+            and set(key[len(prefix):]) <= set("0123456789abcdef")
+        )
+
+    store = CandidateStore.open(v3_db_path)
+    try:
+        occurrence = store.sidecar_repository().get(occurrence_id)
+    finally:
+        store.close()
+    if occurrence is None:
+        raise RuntimeError("the V3-06A isolated sidecar occurrence is absent")
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    parent = occurrence.parent_job
+    return {
+        "present": True,
+        "parent": {
+            "job_id": parent.identity.job_id,
+            "job_type": parent.identity.job_type,
+            "subject_id": parent.identity.subject_id,
+            "idempotency_key": parent.identity.idempotency_key,
+            "status": parent.status.value,
+            "attempt_count": parent.attempt_count,
+            "max_attempts": parent.max_attempts,
+            "lease_owner": parent.lease_owner,
+            "lease_until": parent.lease_until.isoformat(),
+            "deadline_at": parent.deadline_at.isoformat(),
+            "input_ref": parent.input_ref,
+            "input_hash": parent.input_hash,
+        },
+        "parent_digest": _digest(parent),
+        "occurrence_digest": _digest(occurrence),
+        "checkpoint_count": len(occurrence.checkpoints),
+        "checkpoints": [
+            {
+                "sequence": record.sequence,
+                "phase": record.phase.value,
+                "kind": record.kind.value,
+                "occurrence_id": record.occurrence_id,
+                "parent_job_id": record.parent_job_id,
+                "checkpoint_id": record.checkpoint_id,
+                "semantic_fingerprint": record.semantic_fingerprint,
+                "authorized_attempt_count": record.authorized_attempt_count,
+                "occurred_at": record.occurred_at.isoformat(),
+                "predecessor_checkpoint_id": record.predecessor_checkpoint_id,
+                "predecessor_fingerprint": record.predecessor_fingerprint,
+                "evidence": [
+                    {"ref": item.ref, "sha256": item.sha256}
+                    for item in record.evidence
+                ],
+                "idempotency_key_shape_ok": _key_shape_ok(
+                    record.idempotency_key,
+                    SIDECAR_INTENT_IDEMPOTENCY_KEY_PREFIX,
+                ),
+                "operation_key_shape_ok": _key_shape_ok(
+                    record.operation_key,
+                    SIDECAR_INTENT_OPERATION_KEY_PREFIX,
+                ),
+            }
+            for record in occurrence.checkpoints
+        ],
+        "continuation": {
+            "action": projection.action.value,
+            "phase": projection.phase.value,
+            "progress": projection.progress.value,
+            "prerequisite": projection.operational_prerequisite.value,
+            "checkpoint_count": projection.checkpoint_count,
+        },
+    }
+
+
+try:
+    counts_before = _table_counts()
+    first = _strict_read()
+    second = _strict_read()
+    counts_after = _table_counts()
+    payload.update(first)
+    payload["table_counts_before"] = counts_before
+    payload["table_counts_after"] = counts_after
+    payload["second_read_identical"] = first == second
+    payload["exit_code"] = 0
+except BaseException as error:
+    payload["error"] = type(error).__name__
+    payload["exit_code"] = 1
+
+payload["cwd"] = os.getcwd()
+payload["state_opens"] = sorted(set(state_opens))
+payload["repo_opens"] = sorted(set(repo_opens))
+payload["socket_events"] = sorted(set(socket_events))
+text = json.dumps(payload, default=str)
+if secret in text or "token-v3-06a" in text:
+    print("V3-06A-V3-READER-SECRET-LEAK", flush=True)
+    raise SystemExit(3)
+print("V3-06A-CHILD v3-reader " + text, flush=True)
+raise SystemExit(payload.get("exit_code", 1))
+"""
+
+
+_V3_06A_CHILD_RESULT_MARK = "V3-06A-CHILD "
+
+
+#: The exact expected safe observation of the V3 parent DomainJob,
+#: shared by the executor's own strict observations and the fresh V3
+#: reader subprocess: the synthetic identity, the RUNNING status, the
+#: attempt/lease facts, and the synthetic input binding, with the two
+#: lease timestamps as their fixed ISO strings. The claim token is
+#: deliberately absent (a digest of the whole parent — carried in the
+#: children's payloads — covers it for equality without ever exposing
+#: it), and NO parent-process ``trader.persistence`` import exists
+#: anywhere in this section: the independent reopened-state evidence
+#: is the fresh V3 reader subprocess alone (Codex blocker fix — the
+#: former in-process ``from trader.persistence import CandidateStore``
+#: read would have executed the broad facade initializer).
+_V3_06A_EXPECTED_V3_PARENT = {
+    "job_id": _V3_06A_JOB_ID,
+    "job_type": DAILY_REVIEW_SIDECAR_JOB_TYPE,
+    "subject_id": _V3_06A_OCCURRENCE_ID,
+    "idempotency_key": _V3_06A_IDEMPOTENCY_KEY,
+    "status": "running",
+    "attempt_count": 1,
+    "max_attempts": 3,
+    "lease_owner": _V3_06A_LEASE_OWNER,
+    "lease_until": _V3_06A_LEASE_UNTIL.isoformat(),
+    "deadline_at": _V3_06A_DEADLINE_AT.isoformat(),
+    "input_ref": _V3_06A_INPUT_REF,
+    "input_hash": _V3_06A_INPUT_HASH,
+}
+
+
+def _v3_06a_expected_prefect_counts(cycles: int) -> dict:
+    return {
+        "flow": 1,
+        "flow_run": cycles,
+        "task_run": cycles,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+
+
+def _run_v3_06a_typed_port_scenario(
+    *,
+    state_root: Path,
+    isolated_cwd: Path,
+    reader_cwd: Path,
+    executor_start: Path,
+    db_path: Path,
+    v3_db_path: Path,
+    cleanup_proof: _V3_05FCleanupProof,
+    mode: str,
+    expected_terminal_state_type: str,
+    cycles: int,
+    expected_engine_processes: int,
+    expected_listener_refusals: int,
+) -> dict:
+    """The complete shared V3-06A scenario body; the caller owns cleanup.
+
+    Pinned order (the frozen 05F harness, extended only by the isolated
+    V3 store and the fresh V3 reader): the test-owned executor child —
+    fresh-root setup, the isolated V3 ``CandidateStore`` initialized
+    through the exact Codex-approved loading (three namespace stubs,
+    real pure ``trader.jobs``, real store from
+    ``trader.persistence.store``) with the real V3 job/sidecar
+    repositories, the one test-owned typed request file, the direct-ORM
+    synthetic Prefect fixture, the one-shot E3 Docket/Worker
+    ``run_at_most`` scheduler step (twice for the replay row), the
+    single test-owned ephemeral API started from one test-owned
+    OS-assigned-port ``127.0.0.1:0`` probe with ``PREFECT_API_URL``
+    scoped to that exact server around each runner cycle alone, then
+    one bounded ``Runner.start(run_once=True)`` cycle per scheduled run
+    whose single flow-run process calls the typed application port
+    exactly once — and only after that whole owned process tree has
+    exited and the parent verified its exact owned processes gone, the
+    fresh 05F Prefect-store reader and the fresh V3 reader subprocess
+    run, the parent's two read-only Prefect-store count observations
+    bracket them, and the parent then verifies the fresh V3 reader's
+    safe serialized fields against the fixed expected synthetic values
+    (``_V3_06A_EXPECTED_V3_PARENT`` and the frozen checkpoint/projection
+    literals): the guarded fresh V3 reader subprocess — which strictly
+    reopens the isolated V3 store twice through the exact approved
+    source loading inside its own process — is the sole independent
+    reopened-state evidence for the authoritative V3 truth, and no
+    parent-process V3 store import exists anywhere in this section.
+    Every 05F guard, ownership
+    proof, secret boundary, and cleanup path runs unchanged; the only
+    05F rule replaced — never weakened — is the executor-interpreter
+    ``repo_opens == []`` observation, which becomes the exact
+    approved-source allowlist (``_v3_06a_allowed_repo_open``): the real
+    pure ``trader.jobs`` package, the ``trader.persistence`` subtree
+    minus its initializer, the ``trader.agents`` and ``trader.domain``
+    subtrees transitively required by the store's repositories, the
+    one direct application
+    module, and ``trader/dbpaths.py``, while all three stub-bypassed
+    package initializers, ``.env.local``, the repository ``data/``
+    tree, and every V2 module stay refused.
+    """
+
+    guard_root = _v3_05f_prepare_scenario_guard(state_root)
+    if mode == "replay":
+        # Replay-only process-bootstrap probe: write the fixed
+        # sitecustomize beneath the test-owned state root before the
+        # executor is spawned; the executor prefixes its directory
+        # onto PYTHONPATH only around its replay runner windows.
+        _v3_06a_write_replay_process_probe(state_root)
+    executor, executor_payload, executor_pid = _spawn_v3_05f_child(
+        source=_V3_06A_EXECUTOR_CHILD_SOURCE,
+        role="executor",
+        arguments=[
+            str(state_root),
+            str(isolated_cwd),
+            str(PROJECT_ROOT),
+            str(db_path),
+            FIXTURE_SECRET,
+            mode,
+            str(v3_db_path),
+        ],
+        spawn_cwd=executor_start,
+        temp_root=state_root,
+        deadline_seconds=_V3_06A_EXECUTOR_DEADLINE_SECONDS,
+        cleanup_proof=cleanup_proof,
+        guard_root=guard_root,
+        result_mark=_V3_06A_CHILD_RESULT_MARK,
+    )
+    counts_after_executor = _read_only_schedule_store_counts(state_root)
+    prefect_reader, prefect_reader_payload, _prefect_reader_pid = (
+        _spawn_v3_05f_child(
+            source=_V3_05F_READER_CHILD_SOURCE,
+            role="reader",
+            arguments=[
+                str(db_path),
+                str(state_root),
+                str(reader_cwd),
+                str(PROJECT_ROOT),
+                FIXTURE_SECRET,
+            ],
+            spawn_cwd=reader_cwd,
+            temp_root=state_root,
+            deadline_seconds=_V3_05F_READER_DEADLINE_SECONDS,
+            cleanup_proof=cleanup_proof,
+        )
+    )
+    counts_after_prefect_reader = _read_only_schedule_store_counts(
+        state_root
+    )
+    v3_reader, v3_reader_payload, _v3_reader_pid = _spawn_v3_05f_child(
+        source=_V3_06A_V3_READER_CHILD_SOURCE,
+        role="v3-reader",
+        arguments=[
+            str(v3_db_path),
+            str(state_root),
+            str(reader_cwd),
+            str(PROJECT_ROOT),
+            FIXTURE_SECRET,
+            _V3_06A_OCCURRENCE_ID,
+        ],
+        spawn_cwd=reader_cwd,
+        temp_root=state_root,
+        deadline_seconds=_V3_05F_READER_DEADLINE_SECONDS,
+        cleanup_proof=cleanup_proof,
+        result_mark=_V3_06A_CHILD_RESULT_MARK,
+    )
+
+    expected_counts = _v3_06a_expected_prefect_counts(cycles)
+    # No raw child output or process object on any failure surface (the
+    # frozen 05F rule): every child's return code is cached as a plain
+    # integer first, and each child-status assertion carries only fixed
+    # bounded metadata.
+    executor_returncode = executor.returncode
+    prefect_reader_returncode = prefect_reader.returncode
+    v3_reader_returncode = v3_reader.returncode
+    if mode == "replay":
+        # Replay-only stage-trace wiring: attach the bounded fixed-label
+        # marker list read from the fixed trace path beneath the state
+        # root to the executor child's collapsed post-run diagnostic
+        # before its sanitized failure assertion renders it.
+        _v3_06a_attach_replay_stage_markers(executor_payload, state_root)
+        # The process-bootstrap sibling of the stage attachment above:
+        # the bounded fixed-marker list read from the probe's own
+        # trace file joins the collapsed post-run diagnostic before
+        # the sanitized failure assertions below render it.
+        _v3_06a_attach_replay_process_markers(executor_payload, state_root)
+    assert executor_returncode != _V3_05F_GUARD_EVIDENCE_EXIT_CODE, (
+        _v3_05f_child_status(
+            "executor",
+            executor_returncode,
+            executor_payload,
+            allowed_stages=_V3_06A_PAYLOAD_STAGE_LABELS,
+        )
+        + "; the inherited descendant guard failed closed because a "
+        "guard event could not be recorded"
+    )
+    assert executor_returncode == 0, _v3_06a_child_status(
+        "executor",
+        executor_returncode,
+        executor_payload,
+    )
+    assert prefect_reader_returncode == 0, _v3_05f_child_status(
+        "reader", prefect_reader_returncode, prefect_reader_payload
+    )
+    assert v3_reader_returncode == 0, _v3_05f_child_status(
+        "v3-reader", v3_reader_returncode, v3_reader_payload
+    )
+    assert executor_payload is not None, _v3_05f_child_status(
+        "executor",
+        executor_returncode,
+        executor_payload,
+        allowed_stages=_V3_06A_PAYLOAD_STAGE_LABELS,
+    )
+    assert prefect_reader_payload is not None, _v3_05f_child_status(
+        "reader", prefect_reader_returncode, prefect_reader_payload
+    )
+    assert v3_reader_payload is not None, _v3_05f_child_status(
+        "v3-reader", v3_reader_returncode, v3_reader_payload
+    )
+    assert "error" not in executor_payload, executor_payload.get("error")
+    assert "error" not in prefect_reader_payload, (
+        prefect_reader_payload.get("error")
+    )
+    assert "error" not in v3_reader_payload, (
+        v3_reader_payload.get("error")
+    )
+    # A successful executor traversed every boundary and ended on the
+    # final one (boolean-only operand, the frozen 05F rule).
+    executor_final_stage_ok = (
+        executor_payload.get("stage") == _V3_06A_FINAL_PAYLOAD_STAGE
+    )
+    assert executor_final_stage_ok, _v3_05f_child_status(
+        "executor",
+        executor_returncode,
+        executor_payload,
+        allowed_stages=_V3_06A_PAYLOAD_STAGE_LABELS,
+    )
+
+    # Store-level shape, proven independently by the parent across the
+    # fresh Prefect reader: one flow, one deployment, one schedule,
+    # exactly ``cycles`` executed flow-run rows with exactly ``cycles``
+    # task-run rows (no retry rows), and no reader mutation of any
+    # table.
+    assert counts_after_executor == expected_counts, counts_after_executor
+    assert counts_after_prefect_reader == counts_after_executor
+
+    # Executor isolation, boundedness, and teardown: the frozen 05F
+    # observation set, with the executor's repository opens confined to
+    # the isolated V3 application allowlist.
+    assert executor_payload["mode"] == mode
+    assert executor_payload["api_url"] == "None"
+    assert executor_payload["database_url"] == (
+        "sqlite+aiosqlite:///" + str(db_path)
+    )
+    address = urlsplit(executor_payload["server_address"])
+    assert address.hostname == "127.0.0.1", address
+    assert address.port is not None and address.port > 0
+    server_port = address.port
+    assert executor_payload["server_probe_port"] == server_port, (
+        executor_payload["server_probe_port"],
+        server_port,
+    )
+    scoped_url = executor_payload["runner_scoped_api_url"]
+    assert scoped_url == executor_payload["server_address"], (
+        executor_payload["server_address"]
+    )
+    scoped_address = urlsplit(scoped_url)
+    assert scoped_address.hostname == "127.0.0.1", scoped_url
+    assert scoped_address.port == server_port, (scoped_url, server_port)
+    assert executor_payload["credential_names_scrubbed"] == []
+    for host in executor_payload["socket_destinations"]:
+        assert (
+            host in _LOOPBACK_CHILD_HOSTS or str(host).startswith("127.")
+        ), host
+    assert executor_payload["server_running_before_stop"] is True
+    assert isinstance(executor_payload["server_process_pid"], int)
+    assert executor_payload["server_process_pid"] > 0
+    server_pid = executor_payload["server_process_pid"]
+    assert executor_payload["post_stop_server_running"] is False
+    assert executor_payload["server_reaped"] is True
+    assert executor_payload["cwd_isolated"] is True
+    _v3_06a_assert_allowed_repo_opens(executor_payload["repo_opens"])
+    assert executor_payload["worker_concurrency"] == 1
+    assert executor_payload["run_at_most_form"] in {
+        "async-context-manager",
+        "coroutine",
+    }
+    assert executor_payload["run_at_most_exited"] is True
+    assert executor_payload["worker_closed"] is True
+    assert executor_payload["docket_closed"] is True
+    assert executor_payload["engine_disposed"] is True
+    # Presence-only enqueue checks: pinned Docket mints a fresh key
+    # per ``add`` when none is supplied, so each bounded cycle's
+    # queued key proves its scheduler enqueue really happened; the
+    # key values themselves stay unasserted and unexposed.
+    assert executor_payload["queued_key"]
+    if cycles > 1:
+        assert executor_payload["second_queued_key"]
+    assert executor_payload["scheduled_time_bounds_ok"] is True
+    assert executor_payload["scheduled_run"]["state_type"] == "SCHEDULED"
+    assert executor_payload["counts_after_fixture"] == {
+        "flow": 1,
+        "flow_run": 0,
+        "task_run": 0,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+    assert executor_payload["counts_after_scheduler"] == {
+        "flow": 1,
+        "flow_run": cycles,
+        "task_run": cycles - 1,
+        "deployment": 1,
+        "deployment_schedule": 1,
+    }
+    assert executor_payload["counts_after_successor_window"] == (
+        executor_payload["counts_after_scheduler"]
+    )
+    assert executor_payload["runner_completed"] is True
+    assert executor_payload["counts_after_runner"] == expected_counts
+    assert executor_payload["api_url_after_scope"] == "None", (
+        executor_payload["api_url_after_scope"]
+    )
+    assert executor_payload["server_running_through_runner"] is True
+    assert executor_payload["expected_terminal_state_type"] == (
+        expected_terminal_state_type
+    )
+    assert executor_payload["terminal_states"] == {
+        "flow_run": [expected_terminal_state_type] * cycles,
+        "task_run": [expected_terminal_state_type] * cycles,
+    }
+
+    # The authoritative V3 truth, observed strictly by the executor
+    # itself before and after the scheduled execution (and between the
+    # two bounded cycles of the replay row): the pre-call parent is the
+    # exact synthetic RUNNING attempt-one lease holder, the checkpoint
+    # prefix starts empty, and after the row the prefix is exactly the
+    # one sequence-1 (prepare, intent) row — or exactly unchanged on
+    # the controlled-failure and Prefect-unavailable rows — with the
+    # Kernel continuation projection exactly as frozen. The synthetic
+    # claim token never appears on any payload surface.
+    v3_before = executor_payload["v3_before"]
+    v3_after = executor_payload["v3_after"]
+    assert v3_before["checkpoint_count"] == 0
+    assert v3_before["checkpoints"] == []
+    assert v3_before["parent"] == _V3_06A_EXPECTED_V3_PARENT
+    assert v3_before["continuation"] == _V3_06A_PROJECTION_BEFORE_INTENT
+    expect_intent = expected_terminal_state_type == (
+        _V3_06A_TERMINAL_STATE_TYPE
+    )
+    if expect_intent:
+        assert v3_after["checkpoint_count"] == 1
+        (v3_row,) = v3_after["checkpoints"]
+        assert v3_row["sequence"] == 1
+        assert v3_row["phase"] == "prepare"
+        assert v3_row["kind"] == "intent"
+        assert v3_row["checkpoint_id"]
+        assert len(v3_row["semantic_fingerprint"]) == 64
+        assert set(v3_row["semantic_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        assert v3_after["continuation"] == _V3_06A_PROJECTION_AFTER_INTENT
+        if cycles > 1:
+            v3_first = executor_payload["v3_after_first_cycle"]
+            assert v3_first["checkpoint_count"] == 1
+            assert v3_first["checkpoints"] == v3_after["checkpoints"]
+            assert v3_first["occurrence_digest"] == (
+                v3_after["occurrence_digest"]
+            )
+            assert v3_first["continuation"] == v3_after["continuation"]
+    else:
+        assert v3_after["checkpoint_count"] == 0
+        assert v3_after["checkpoints"] == []
+        assert v3_after["continuation"] == _V3_06A_PROJECTION_BEFORE_INTENT
+        # The whole strictly decoded occurrence — registration, parent
+        # projection, complete transition chain, and empty checkpoint
+        # prefix — is digest-identical to the exact pre-call truth.
+        assert v3_after["occurrence_digest"] == (
+            v3_before["occurrence_digest"]
+        )
+    assert v3_after["parent"] == v3_before["parent"]
+    assert v3_after["parent_digest"] == v3_before["parent_digest"]
+    assert v3_after["parent"]["job_id"] == _V3_06A_JOB_ID
+    assert v3_after["parent"]["status"] == "running"
+    assert v3_after["parent"]["attempt_count"] == 1
+
+    # The fresh post-exit Prefect reader: the frozen 05F safe surface
+    # over this row's operational store — identity, names, terminal
+    # state types and names, run counts, identical repeated read, no
+    # network event, no credential-bearing name, only the exact
+    # temporary Prefect store opened, and no repository file opened.
+    prefect_records = prefect_reader_payload["records"]
+    assert prefect_reader_payload["counts_before"] == expected_counts
+    assert prefect_reader_payload["counts_after"] == expected_counts
+    assert prefect_reader_payload["second_read_identical"] is True
+    assert prefect_reader_payload["socket_events"] == []
+    assert prefect_reader_payload["credential_names_scrubbed"] == []
+    assert prefect_records["flow_names"] == [_V3_06A_FLOW_AND_TASK_NAME]
+    assert len(prefect_records["flow_runs"]) == cycles
+    assert len(prefect_records["task_runs"]) == cycles
+    expected_state_name = (
+        _V3_06A_COMPLETED_STATE_NAME
+        if expect_intent
+        else _V3_06A_FAILED_STATE_NAME
+    )
+    flow_run_ids = set()
+    for flow_run in prefect_records["flow_runs"]:
+        assert set(flow_run) == {
+            "flow_run_id",
+            "name",
+            "state_type",
+            "state_name",
+            "expected_start_time_utc",
+            "run_count",
+        }
+        assert flow_run["state_type"] == expected_terminal_state_type
+        assert flow_run["state_name"] == expected_state_name
+        assert flow_run["run_count"] == 1
+        flow_run_ids.add(flow_run["flow_run_id"])
+    for task_run in prefect_records["task_runs"]:
+        assert set(task_run) == {
+            "task_run_id",
+            "name",
+            "state_type",
+            "state_name",
+            "flow_run_id",
+            "run_count",
+        }
+        assert task_run["name"] == _V3_06A_FLOW_AND_TASK_NAME
+        assert task_run["state_type"] == expected_terminal_state_type
+        assert task_run["state_name"] == expected_state_name
+        assert task_run["run_count"] == 1
+        assert task_run["flow_run_id"] in flow_run_ids
+    scheduled_run = executor_payload["scheduled_run"]
+    assert scheduled_run["flow_run_id"] in flow_run_ids
+    assert any(
+        flow_run["flow_run_id"] == scheduled_run["flow_run_id"]
+        and flow_run["expected_start_time_utc"]
+        == scheduled_run["scheduled_time_utc"]
+        for flow_run in prefect_records["flow_runs"]
+    )
+    assert Path(prefect_reader_payload["cwd"]).resolve() == (
+        reader_cwd.resolve()
+    )
+    assert prefect_reader_payload["repo_opens"] == []
+    assert prefect_reader_payload["state_opens"], prefect_reader_payload
+    prefect_unexpected_opens = [
+        path
+        for path in prefect_reader_payload["state_opens"]
+        if not path.startswith(os.path.normcase(str(db_path)))
+    ]
+    assert prefect_unexpected_opens == [], prefect_unexpected_opens
+
+    # The fresh post-exit V3 reader: the strictly reopened occurrence
+    # agrees with the executor's own strict observation on every safe
+    # field (parent identity/status/attempt, both digests, the exact
+    # checkpoint row identities, and the continuation projection), the
+    # two strict reads are identical, the four observed V3 tables are
+    # unchanged across them, and the reader touched no socket, no
+    # credential name, and no repository file outside the isolated V3
+    # application allowlist.
+    assert v3_reader_payload["present"] is True
+    assert v3_reader_payload["parent"] == v3_after["parent"]
+    assert v3_reader_payload["parent_digest"] == v3_after["parent_digest"]
+    assert v3_reader_payload["occurrence_digest"] == (
+        v3_after["occurrence_digest"]
+    )
+    assert v3_reader_payload["checkpoint_count"] == (
+        v3_after["checkpoint_count"]
+    )
+    assert v3_reader_payload["checkpoints"] == v3_after["checkpoints"]
+    assert v3_reader_payload["continuation"] == v3_after["continuation"]
+    assert v3_reader_payload["second_read_identical"] is True
+    assert v3_reader_payload["table_counts_before"] == (
+        v3_reader_payload["table_counts_after"]
+    )
+    assert v3_reader_payload["table_counts_before"]["jobs"] == 1
+    assert v3_reader_payload["table_counts_before"][
+        "daily_review_sidecar_occurrences"
+    ] == 1
+    assert v3_reader_payload["table_counts_before"][
+        "daily_review_sidecar_checkpoints"
+    ] == v3_after["checkpoint_count"]
+    assert v3_reader_payload["socket_events"] == []
+    assert v3_reader_payload["credential_names_scrubbed"] == []
+    _v3_06a_assert_allowed_repo_opens(v3_reader_payload["repo_opens"])
+    v3_unexpected_opens = [
+        path
+        for path in v3_reader_payload["state_opens"]
+        if not path.startswith(os.path.normcase(str(v3_db_path)))
+    ]
+    assert v3_unexpected_opens == [], v3_unexpected_opens
+    assert Path(v3_reader_payload["cwd"]).resolve() == reader_cwd.resolve()
+
+    # Exact descendant ownership, on the inherited guard's evidence:
+    # the frozen 05F assertions with this row's expected counts —
+    # exactly ``expected_engine_processes`` flow-run engine processes
+    # (one per bounded cycle), exactly ``expected_listener_refusals``
+    # pinned control-channel refusals (one per Runner context entry)
+    # from the executor pid alone, and the single test-owned API
+    # listener at the exact reported pid/port.
+    census = executor_payload["descendant_census"]
+    assert census, census
+    server_member = census.get(str(server_pid))
+    assert server_member is not None, census
+    assert "uvicorn" in server_member["cmdline"], server_member
+    guard_records, guard_text = _read_v3_05f_guard_records(guard_root)
+    guard_text_secret_leak = FIXTURE_SECRET in guard_text
+    assert not guard_text_secret_leak, (
+        "the V3-06A guard evidence text contained a forbidden secret "
+        "marker; the evidence surface is suppressed"
+    )
+    guard_token_leak = _V3_06A_CLAIM_TOKEN in guard_text
+    assert not guard_token_leak, (
+        "the V3-06A guard evidence text contained the synthetic claim "
+        "token; the evidence surface is suppressed"
+    )
+    guard_starts = {
+        record["pid"]: record.get("argv")
+        for record in guard_records
+        if record.get("event") == "start"
+    }
+    guard_start_times = {
+        record["pid"]: record.get("start_time_ticks")
+        for record in guard_records
+        if record.get("event") == "start"
+    }
+    assert set(guard_start_times) == set(guard_starts)
+    assert all(
+        isinstance(ticks, int) and not isinstance(ticks, bool)
+        for ticks in guard_start_times.values()
+    )
+    engine_guard_pids = [
+        pid
+        for pid, argv in guard_starts.items()
+        if argv and "prefect.engine" in argv
+    ]
+    assert len(engine_guard_pids) == expected_engine_processes, sorted(
+        guard_starts.items()
+    )
+    assert executor_pid in guard_starts, sorted(guard_starts.items())
+    server_argv = guard_starts.get(server_pid)
+    assert server_argv is not None and "uvicorn" in server_argv, (
+        sorted(guard_starts.items())
+    )
+    guard_violations = [
+        record
+        for record in guard_records
+        if record.get("event") == "network_violation"
+    ]
+    guard_errors = [
+        record
+        for record in guard_records
+        if record.get("event") == "guard_error"
+    ]
+    guard_expected_refusals = [
+        record
+        for record in guard_records
+        if record.get("event") == "expected_listener_refusal"
+    ]
+    guard_binds = [
+        record
+        for record in guard_records
+        if record.get("event") == "bind"
+    ]
+    guard_listens = [
+        record
+        for record in guard_records
+        if record.get("event") == "listen"
+    ]
+    assert guard_violations == [], guard_violations
+    assert guard_errors == [], guard_errors
+    assert len(guard_expected_refusals) == expected_listener_refusals, (
+        guard_expected_refusals
+    )
+    for expected_listener_refusal in guard_expected_refusals:
+        assert set(expected_listener_refusal) == {
+            "event",
+            "pid",
+            "ppid",
+            "host",
+        }, expected_listener_refusal
+        assert expected_listener_refusal["pid"] == executor_pid, (
+            expected_listener_refusal
+        )
+        assert _v3_05f_is_loopback_host(
+            expected_listener_refusal["host"]
+        ), expected_listener_refusal
+    assert len(guard_listens) == 1, guard_listens
+    (api_listener,) = guard_listens
+    assert api_listener["pid"] == server_pid, api_listener
+    assert api_listener["host"] == "127.0.0.1", api_listener
+    assert api_listener["port"] == server_port, (api_listener, server_port)
+    for record in guard_binds:
+        assert record["pid"] in guard_starts, record
+        assert _v3_05f_is_loopback_host(record["host"]), record
+        assert record["pid"] in {executor_pid, server_pid}, record
+    assert any(
+        record["pid"] == server_pid and record["port"] == server_port
+        for record in guard_binds
+    ), guard_binds
+    expected_guard_processes = (
+        {executor_pid, server_pid}
+        | {int(pid) for pid in census}
+        | set(engine_guard_pids)
+    )
+    assert set(guard_starts) == expected_guard_processes, (
+        sorted(guard_starts.items()),
+        sorted(expected_guard_processes),
+    )
+
+    # The independent fresh-process strict verification of the exact
+    # authoritative V3 truth: the fresh V3 reader's strictly reopened
+    # occurrence — two identical strict reads over unchanged tables,
+    # already proven equal to the executor's own strict observation on
+    # every shared field — carries exactly the synthetic parent
+    # identity/status/attempt/lease/input facts
+    # (``_V3_06A_EXPECTED_V3_PARENT``) and, for the appended rows, the
+    # exact sequence-1 ``(prepare, intent)`` record semantics with the
+    # service-minted key shapes, so nothing the former in-process
+    # facade read checked is lost. This module's 06A section holds no
+    # parent-process ``trader.persistence`` import of any kind.
+    assert v3_reader_payload["parent"] == _V3_06A_EXPECTED_V3_PARENT
+    if expect_intent:
+        (reader_row,) = v3_reader_payload["checkpoints"]
+        assert reader_row["sequence"] == 1
+        assert reader_row["phase"] == "prepare"
+        assert reader_row["kind"] == "intent"
+        assert reader_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert reader_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert reader_row["authorized_attempt_count"] == 1
+        assert reader_row["occurred_at"] == _V3_06A_OCCURRED_AT.isoformat()
+        assert reader_row["predecessor_checkpoint_id"] is None
+        assert reader_row["predecessor_fingerprint"] is None
+        assert reader_row["evidence"] == [
+            {
+                "ref": _V3_06A_EVIDENCE_REF,
+                "sha256": _V3_06A_EVIDENCE_SHA256,
+            }
+        ]
+        assert reader_row["idempotency_key_shape_ok"] is True
+        assert reader_row["operation_key_shape_ok"] is True
+        assert reader_row["checkpoint_id"] == (
+            v3_after["checkpoints"][0]["checkpoint_id"]
+        )
+        assert reader_row["semantic_fingerprint"] == (
+            v3_after["checkpoints"][0]["semantic_fingerprint"]
+        )
+    else:
+        assert v3_reader_payload["checkpoints"] == []
+
+    # Cross-layer invariance and the no-secret/no-semantic-claim rules
+    # (boolean-first assertions only, the frozen 05F rule): no surface
+    # carries the forbidden GREEN semantic token, the fixture secret,
+    # or the synthetic claim token.
+    scenario_surfaces = (
+        executor.stdout
+        + executor.stderr
+        + prefect_reader.stdout
+        + prefect_reader.stderr
+        + v3_reader.stdout
+        + v3_reader.stderr
+        + json.dumps(executor_payload)
+        + json.dumps(prefect_reader_payload)
+        + json.dumps(v3_reader_payload)
+        + guard_text
+    )
+    for banned, label in (
+        ("GREEN", "GREEN semantic token"),
+        (FIXTURE_SECRET, "secret marker"),
+        (_V3_06A_CLAIM_TOKEN, "synthetic claim token"),
+    ):
+        marker_present = banned in scenario_surfaces
+        assert not marker_present, (
+            "a V3-06A scenario surface carried the forbidden " + label
+            + "; the full surface is suppressed"
+        )
+    assert Path.cwd() == _MODULE_IMPORT_CWD
+
+    return {
+        "executor": executor_payload,
+        "prefect_reader": prefect_reader_payload,
+        "v3_reader": v3_reader_payload,
+    }
+
+
+def _v3_06a_scenario_root_setup(
+    tmp_path, name: str
+) -> tuple:
+    """The frozen fresh-root setup of every V3-06A row; caller cleans up.
+
+    Returns ``(state_root, isolated_cwd, reader_cwd, executor_start,
+    db_path, v3_db_path)`` after proving the physical store separation
+    on resolved paths only (the 05B rule): inside the OS temp
+    directory, outside the checkout — disjoint from the repo ``data/``
+    tree and the domain DB without enumerating, statting, or opening
+    anything inside them.
+    """
+
+    state_root = tmp_path / name
+    state_root.mkdir()
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), resolved_state_root
+    assert not resolved_state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), resolved_state_root
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    reader_cwd = state_root / "reader-cwd"
+    reader_cwd.mkdir()
+    executor_start = tmp_path / (name + "-executor-start")
+    executor_start.mkdir()
+    fixture_path = PROJECT_ROOT / _V3_06A_FIXTURE_RELATIVE_PATH
+    assert fixture_path.is_file(), fixture_path
+    db_path = state_root / _V3_05F_DB_FILE_NAME
+    v3_db_path = state_root / _V3_06A_V3_DB_FILE_NAME
+    return (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    )
+
+
+@requires_prefect_poc
+def test_v3_06a_typed_sidecar_port_success_appends_one_prepare_intent(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06A success row, complete: one fresh temporary Prefect
+    # root/SQLite/profile/empty cwd plus one freshly initialized
+    # isolated V3 SQLite store; one synthetic ``daily-review-sidecar``
+    # flow/deployment/schedule; exactly one scheduled run materialized
+    # inside the bounded window and consumed by exactly one bounded
+    # ``Runner.start(run_once=True)`` cycle whose single flow-run
+    # process calls the injected typed application port exactly once —
+    # reconstructing only the exact isolated V3 ``CandidateStore`` the
+    # test-owned request names and invoking the existing
+    # ``SidecarNextIntentIssuanceService.issue_next_intent`` once
+    # through the strict ``DailyReviewSidecarRepository`` port. The
+    # authoritative V3 result: the strictly reopened occurrence keeps
+    # the same parent DomainJob identity, status RUNNING, and
+    # attempt/lease; the checkpoint prefix advances exactly from 0 to
+    # the one sequence-1 (prepare, intent) row; the Kernel continuation
+    # projection is reconcile_or_prove_current_phase_effect for
+    # prepare; and the semantic outcome remains absent/UNKNOWN — never
+    # GREEN — with nothing executing PREPARE, publishing a manifest,
+    # appending a completed checkpoint, or continuing to another phase.
+    # The DomainJob stays RUNNING under its pre-established isolated
+    # test owner the whole time. Nothing here claims or infers any
+    # semantic outcome from Prefect's terminal COMPLETED states.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06A typed Prefect sidecar application-port execution is "
+            "Linux-only (requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "typed-port-success-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="success",
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": "issue",
+        "prefect_runtime": "available",
+    }
+    assert executor_payload["v3_before"]["parent_digest"] == (
+        executor_payload["v3_after"]["parent_digest"]
+    )
+
+
+@requires_prefect_poc
+def test_v3_06a_typed_sidecar_port_controlled_failure_leaves_v3_unchanged(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06A controlled application-failure row: the identical
+    # bounded scheduled path in its own fresh temporary Prefect root
+    # and isolated V3 store, with the one fixed, non-sensitive,
+    # test-owned controlled failure raised by the typed port before any
+    # store reconstruction or service call. The flow and its sole task
+    # become terminal FAILED with no operational retry (exactly one
+    # task-run row, run_count 1), and the V3 store reopens with the
+    # exact pre-call DomainJob, transition chain, checkpoint prefix,
+    # continuation projection, and semantic projection unchanged — no
+    # business failure and no semantic outcome is inferred from the
+    # terminal FAILED states.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06A typed Prefect sidecar application-port controlled "
+            "failure is Linux-only (requires sys.platform == 'linux'; "
+            "got " + repr(sys.platform) + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "typed-port-failure-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="failure",
+            expected_terminal_state_type=(
+                _V3_06A_TERMINAL_FAILURE_STATE_TYPE
+            ),
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag preserves the temporary root as
+        # evidence for the retained owned process.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": "controlled_failure",
+        "prefect_runtime": "available",
+    }
+
+
+@requires_prefect_poc
+def test_v3_06a_typed_sidecar_port_replay_returns_the_exact_existing_intent(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06A replay/idempotence row: the same typed request is
+    # invoked again under a second bounded scheduled run — a second
+    # one-shot scheduler materialization and a second bounded
+    # ``Runner.start(run_once=True)`` cycle against the same isolated
+    # Prefect root and the same isolated V3 store — and Prefect reports
+    # its own second operational completion (two flow-run rows and two
+    # task-run rows, both terminal COMPLETED, one attempt each, two
+    # engine children, two control-channel refusals). The
+    # service/repository idempotency contract holds: the strictly
+    # reopened occurrence still carries exactly one checkpoint row,
+    # with the same checkpoint id and semantic fingerprint observed
+    # between the two cycles and after them, the same occurrence
+    # digest, and the unchanged DomainJob/checkpoint/continuation
+    # truth — no second intent and no business attempt appears. This is
+    # exact-replay operational evidence only, never a claimed/RUNNING
+    # crash-recovery or cadence claim.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06A typed Prefect sidecar application-port replay is "
+            "Linux-only (requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "typed-port-replay-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="replay",
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=2,
+            expected_engine_processes=2,
+            expected_listener_refusals=2,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag preserves the temporary root as
+        # evidence for the retained owned process.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": "issue",
+        "prefect_runtime": "available",
+    }
+    v3_after = executor_payload["v3_after"]
+    v3_first = executor_payload["v3_after_first_cycle"]
+    assert v3_after["occurrence_digest"] == v3_first["occurrence_digest"]
+    assert v3_after["checkpoints"][0]["checkpoint_id"] == (
+        v3_first["checkpoints"][0]["checkpoint_id"]
+    )
+    assert v3_after["checkpoints"][0]["semantic_fingerprint"] == (
+        v3_first["checkpoints"][0]["semantic_fingerprint"]
+    )
+
+
+@requires_prefect_poc
+def test_v3_06a_typed_sidecar_port_prefect_unavailable_fails_closed_before_invocation(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06A Prefect-unavailable row: a test-controlled
+    # missing/unavailable Prefect runtime (the request's controlled
+    # runtime marker) is reported as the one fixed fail-closed
+    # operational blocker — raised by the typed port's availability
+    # guard BEFORE any application-port invocation: no store
+    # reconstruction, no service call, and no fallback direct
+    # invocation exists anywhere in the adapter (proven statically in
+    # ``test_v3_06a_fixture_module_boundary_is_frozen``: the guard
+    # precedes the single service-invocation call site, and the module
+    # holds exactly one service construction and one ``issue_next_intent``
+    # call). The flow and its sole task become terminal FAILED, the V3
+    # SQLite store and all projections are unchanged, and no Prefect
+    # state is used to synthesize business truth.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06A typed Prefect sidecar application-port "
+            "Prefect-unavailable fail-closed row is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "typed-port-unavailable-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="unavailable",
+            expected_terminal_state_type=(
+                _V3_06A_TERMINAL_FAILURE_STATE_TYPE
+            ),
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag preserves the temporary root as
+        # evidence for the retained owned process.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": "issue",
+        "prefect_runtime": "unavailable",
+    }
