@@ -13925,6 +13925,9 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
+        "trader.application.sidecar_prepare_fact_producer",
+        "trader.application.sidecar_prepare_assembler",
+        "trader.application.sidecar_prepare_persistence",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14106,6 +14109,167 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "evidence_sha256",
     ):
         assert key in source, key
+
+
+def test_v3_06b_fixture_boundary_is_frozen() -> None:
+    # Static, runs everywhere (never imports the fixture module): the
+    # additive 06B persist-prepare boundary inside the one 06A fixture
+    # module stays frozen — the exact three new real module paths (the
+    # PREPARE fact producer, the assembler, and the persistence
+    # service) join the existing approved trader-import allowlist and
+    # nothing else, the dedicated 06B flow calls its sole task exactly
+    # once and that task makes exactly one typed
+    # ``port.persist_prepare_manifest`` call, the one persist-prepare
+    # helper makes exactly one assembler call and exactly one
+    # ``SidecarPreparePersistenceService.persist_prepare(result)`` call,
+    # the invalid-result helper makes exactly one ``persist_prepare``
+    # call whose single argument is the one fake ``None``, no
+    # ``trader`` import ever sits at module level, and the only Prefect
+    # surface ever called stays the task/flow decorator pair — no
+    # ``prefect.states``, no state-inspection predicate, no result
+    # retrieval — so no business outcome is ever inferred from a
+    # Prefect state.
+    source = (
+        PROJECT_ROOT / _V3_06A_FIXTURE_RELATIVE_PATH
+    ).read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=_V3_06A_FIXTURE_RELATIVE_PATH)
+    functions = {
+        node.name: node
+        for node in ast.walk(tree)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    # The closed trader-import set: the existing 06A allowlist plus
+    # exactly the three new 06B module paths.
+    trader_imports: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                assert not (
+                    alias.name == "trader"
+                    or alias.name.startswith("trader.")
+                ), alias.name
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            if module == "trader" or module.startswith("trader."):
+                trader_imports.add(module)
+    new_06b_modules = {
+        "trader.application.sidecar_prepare_fact_producer",
+        "trader.application.sidecar_prepare_assembler",
+        "trader.application.sidecar_prepare_persistence",
+    }
+    assert new_06b_modules <= trader_imports, sorted(trader_imports)
+    assert trader_imports == new_06b_modules | {
+        "trader.jobs",
+        "trader.application.sidecar_intent_issuance",
+        "trader.persistence.store",
+    }, sorted(trader_imports)
+    # No trader import ever sits at module level: every one of the six
+    # approved exact-module imports lives inside a function.
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            names = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            names = [node.module or ""]
+        else:
+            continue
+        for name in names:
+            assert not (
+                name == "trader" or name.startswith("trader.")
+            ), name
+    # The dedicated 06B flow calls its sole task exactly once, and
+    # that task's single port call is exactly one
+    # ``port.persist_prepare_manifest()`` on the injected port.
+    flow_06b = functions["v3_06b_persist_prepare_flow"]
+    sole_task_calls = [
+        node.lineno
+        for node in ast.walk(flow_06b)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "typed_sidecar_prepare_persistence_task"
+    ]
+    assert len(sole_task_calls) == 1, sole_task_calls
+    task_06b = functions["typed_sidecar_prepare_persistence_task"]
+    port_persist_calls = [
+        node.lineno
+        for node in ast.walk(task_06b)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "persist_prepare_manifest"
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "port"
+    ]
+    assert len(port_persist_calls) == 1, port_persist_calls
+    # The one persist-prepare helper: exactly one assembler call,
+    # exactly one persistence-service construction, and exactly one
+    # ``persist_prepare(result)`` carrying the assembled result alone.
+    persist_helper = functions["_persist_prepare_once"]
+    assembler_calls = [
+        node.lineno
+        for node in ast.walk(persist_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "assemble_sidecar_prepare_manifest"
+    ]
+    assert len(assembler_calls) == 1, assembler_calls
+    service_constructions = [
+        node.lineno
+        for node in ast.walk(persist_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarPreparePersistenceService"
+    ]
+    assert len(service_constructions) == 1, service_constructions
+    helper_persist_calls = [
+        node
+        for node in ast.walk(persist_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "persist_prepare"
+    ]
+    assert len(helper_persist_calls) == 1
+    helper_persist_call = helper_persist_calls[0]
+    assert len(helper_persist_call.args) == 1
+    assert isinstance(helper_persist_call.args[0], ast.Name)
+    assert helper_persist_call.args[0].id == "result"
+    # The invalid-result helper: exactly one ``persist_prepare`` call
+    # whose single argument is the one fake ``None``.
+    invalid_helper = functions["_persist_prepare_invalid_result_once"]
+    invalid_persist_calls = [
+        node
+        for node in ast.walk(invalid_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "persist_prepare"
+    ]
+    assert len(invalid_persist_calls) == 1
+    invalid_persist_call = invalid_persist_calls[0]
+    assert len(invalid_persist_call.args) == 1
+    assert isinstance(invalid_persist_call.args[0], ast.Constant)
+    assert invalid_persist_call.args[0].value is None
+    # No Prefect business-outcome inference: the only Prefect surface
+    # ever called is the task/flow decorator pair, and no
+    # state-inspection or result-retrieval name appears anywhere.
+    prefect_call_attrs = {
+        node.func.attr
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "prefect"
+    }
+    assert prefect_call_attrs == {"task", "flow"}, sorted(prefect_call_attrs)
+    for banned in (
+        "prefect.states",
+        "is_completed",
+        "is_failed",
+        "is_crashed",
+        "is_running",
+        "is_pending",
+        "is_scheduled",
+        "retrieve_result",
+        "StateType",
+    ):
+        assert banned not in source, banned
 
 
 def test_v3_06a_child_program_literals_stay_honest() -> None:
@@ -15735,7 +15899,15 @@ sys.excepthook = _abnormal_exit
 state_root, isolated_cwd, repo_root, db_path, secret, mode, v3_db_path = (
     sys.argv[1:8]
 )
-if mode not in ("success", "failure", "unavailable", "replay"):
+if mode not in (
+    "success",
+    "failure",
+    "unavailable",
+    "replay",
+    "persist-success",
+    "persist-replay",
+    "persist-invalid",
+):
     sys.stderr.write(
         "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
     )
@@ -16385,6 +16557,37 @@ def _v3_setup_fixture():
                 claim_token=_V3_CLAIM_TOKEN,
             ),
         )
+        if mode in ("persist-success", "persist-replay", "persist-invalid"):
+            # The additive V3-06B pre-schedule seed: once the RUNNING
+            # job and occurrence exist, the two persist-prepare mode
+            # rows append exactly one prepare INTENT through the
+            # existing application service and the same synthetic
+            # constants the typed request later carries, so the
+            # persist boundary reads its exact already existing
+            # sequence-1 INTENT prefix. Every old mode skips this
+            # block untouched.
+            from trader.application.sidecar_intent_issuance import (
+                IssueSidecarNextIntentRequest,
+                SidecarNextIntentIssuanceService,
+            )
+            from trader.jobs import SidecarEvidenceRef
+
+            SidecarNextIntentIssuanceService(
+                store.sidecar_repository()
+            ).issue_next_intent(
+                IssueSidecarNextIntentRequest(
+                    occurrence_id=_V3_OCCURRENCE_ID,
+                    expected_attempt_count=1,
+                    occurred_at=_V3_OCCURRED_AT,
+                    claim_token=_V3_CLAIM_TOKEN,
+                    evidence=(
+                        SidecarEvidenceRef(
+                            ref=_V3_EVIDENCE_REF,
+                            sha256=_V3_EVIDENCE_SHA,
+                        ),
+                    ),
+                )
+            )
     finally:
         store.close()
 
@@ -16408,6 +16611,9 @@ def _v3_observe():
     store = _open_v3_store()
     try:
         occurrence = store.sidecar_repository().get(_V3_OCCURRENCE_ID)
+        manifest_record = store.sidecar_repository().get_prepare_manifest(
+            _V3_OCCURRENCE_ID
+        )
     finally:
         store.close()
     if occurrence is None:
@@ -16467,6 +16673,19 @@ def _v3_observe():
             "prerequisite": projection.operational_prerequisite.value,
             "checkpoint_count": projection.checkpoint_count,
         },
+        "manifest": {
+            "present": manifest_record is not None,
+            "manifest_id": (
+                None
+                if manifest_record is None
+                else manifest_record.manifest.manifest_id
+            ),
+            "manifest_fingerprint": (
+                None
+                if manifest_record is None
+                else manifest_record.manifest.manifest_fingerprint
+            ),
+        },
     }
 
 
@@ -16476,8 +16695,19 @@ def _write_request_file():
     # included — never reach any repr, payload, or output surface; only
     # the two fixed mode tokens are reported back as fixed labels.
     request = {
+        # The two additive V3-06B persist-prepare mode rows carry
+        # their own fixed port-mode tokens; every old mode keeps its
+        # exact previous token pair below.
         "port_mode": (
-            "controlled_failure" if mode == "failure" else "issue"
+            "controlled_failure"
+            if mode == "failure"
+            else "persist_prepare"
+            if mode == "persist-success"
+            else "persist_prepare"
+            if mode == "persist-replay"
+            else "persist_prepare_invalid_result"
+            if mode == "persist-invalid"
+            else "issue"
         ),
         "prefect_runtime": (
             "unavailable" if mode == "unavailable" else "available"
@@ -16527,9 +16757,16 @@ async def _main():
     workers = (APILogWorker, EventsWorker)
     server_cls = SubprocessASGIServer
     held_server = None
-    cycles = 2 if mode == "replay" else 1
+    cycles = 2 if mode in ("replay", "persist-replay") else 1
     expected_terminal = (
-        "COMPLETED" if mode in ("success", "replay") else "FAILED"
+        "COMPLETED"
+        if mode in (
+            "success",
+            "replay",
+            "persist-replay",
+            "persist-success",
+        )
+        else "FAILED"
     )
     try:
         payload["api_url"] = str(PREFECT_API_URL.value())
@@ -16580,9 +16817,20 @@ async def _main():
                 os.path.join(repo_root, *fixture_source_parts),
                 os.path.join(flow_source_root, *fixture_source_parts),
             )
+            persist_mode = mode in (
+                "persist-replay",
+                "persist-invalid",
+                "persist-success",
+            )
+            entrypoint_attr = (
+                "v3_06b_persist_prepare_flow"
+                if persist_mode
+                else "v3_06a_typed_sidecar_flow"
+            )
             entrypoint = (
                 os.path.join(repo_root, *fixture_source_parts)
-                + ":v3_06a_typed_sidecar_flow"
+                + ":"
+                + entrypoint_attr
             )
             # The one test-owned deployment schedule keeps the
             # deterministic-in-scope one-minute UTC cron: every
@@ -16595,14 +16843,23 @@ async def _main():
             ) as session:
                 session.add(
                     prefect_orm_models.Flow(
-                        id=flow_id, name="daily-review-sidecar"
+                        id=flow_id,
+                        name=(
+                            "daily-review-sidecar-prepare-persist"
+                            if persist_mode
+                            else "daily-review-sidecar"
+                        ),
                     )
                 )
                 session.add(
                     prefect_orm_models.Deployment(
                         id=deployment_id,
                         flow_id=flow_id,
-                        name="typed-sidecar-application-port-poc-06a",
+                        name=(
+                            "daily-review-sidecar-prepare-persist"
+                            if persist_mode
+                            else "typed-sidecar-application-port-poc-06a"
+                        ),
                         paused=False,
                         path=flow_source_root,
                         entrypoint=entrypoint,
@@ -16815,7 +17072,11 @@ async def _main():
                     )
                 register_existing(
                     deployment_id,
-                    "typed-sidecar-application-port-poc-06a",
+                    (
+                        "daily-review-sidecar-prepare-persist"
+                        if persist_mode
+                        else "typed-sidecar-application-port-poc-06a"
+                    ),
                 )
                 _enter_stage("runner-start")
                 with temporary_settings(
@@ -17035,7 +17296,7 @@ async def _main():
                 await _consume_once()
                 _enter_stage("runner-run-once-complete")
                 payload["runner_completed"] = True
-                if mode == "replay" and cycle == 0:
+                if mode in ("replay", "persist-replay") and cycle == 0:
                     # The replay row observes the durable V3 truth
                     # between its two bounded cycles: the first
                     # scheduled run appended the one prepare intent.
@@ -17380,6 +17641,7 @@ def _table_counts():
                 "job_transition_events",
                 "daily_review_sidecar_occurrences",
                 "daily_review_sidecar_checkpoints",
+                "daily_review_sidecar_prepare_manifests",
             )
         }
     finally:
@@ -17418,6 +17680,9 @@ def _strict_read():
     store = CandidateStore.open(v3_db_path)
     try:
         occurrence = store.sidecar_repository().get(occurrence_id)
+        manifest = store.sidecar_repository().get_prepare_manifest(
+            occurrence_id
+        )
     finally:
         store.close()
     if occurrence is None:
@@ -17471,6 +17736,16 @@ def _strict_read():
             }
             for record in occurrence.checkpoints
         ],
+        "manifest": {
+            "present": manifest is not None,
+            "manifest_id": (
+                manifest.manifest.manifest_id if manifest is not None else None
+            ),
+            "manifest_fingerprint": (
+                manifest.manifest.manifest_fingerprint if manifest is not None
+                else None
+            ),
+        },
         "continuation": {
             "action": projection.action.value,
             "phase": projection.phase.value,
@@ -17839,17 +18114,31 @@ def _run_v3_06a_typed_port_scenario(
     # itself before and after the scheduled execution (and between the
     # two bounded cycles of the replay row): the pre-call parent is the
     # exact synthetic RUNNING attempt-one lease holder, the checkpoint
-    # prefix starts empty, and after the row the prefix is exactly the
-    # one sequence-1 (prepare, intent) row — or exactly unchanged on
-    # the controlled-failure and Prefect-unavailable rows — with the
-    # Kernel continuation projection exactly as frozen. The synthetic
-    # claim token never appears on any payload surface.
+    # prefix starts empty on the legacy 06A rows while the
+    # persist-success/persist-replay/persist-invalid rows start from
+    # the preseeded sequence-1 (prepare, intent) row, and after the
+    # row the prefix is exactly the one sequence-1 (prepare, intent)
+    # row — or exactly unchanged on the controlled-failure and
+    # Prefect-unavailable rows — with success intent issuance
+    # appending its one row, persistence/rejection preserving the
+    # existing row, and the Kernel continuation projection exactly as
+    # frozen. The synthetic claim token never appears on any payload
+    # surface.
     v3_before = executor_payload["v3_before"]
     v3_after = executor_payload["v3_after"]
-    assert v3_before["checkpoint_count"] == 0
-    assert v3_before["checkpoints"] == []
+    if mode not in ("persist-success", "persist-replay", "persist-invalid"):
+        assert v3_before["checkpoint_count"] == 0
+        assert v3_before["checkpoints"] == []
+        assert v3_before["continuation"] == _V3_06A_PROJECTION_BEFORE_INTENT
+    else:
+        assert v3_before["checkpoint_count"] == 1
+        (v3_row,) = v3_before["checkpoints"]
+        assert v3_row["sequence"] == 1
+        assert v3_row["phase"] == "prepare"
+        assert v3_row["kind"] == "intent"
+        assert v3_before["continuation"] == _V3_06A_PROJECTION_AFTER_INTENT
+        assert v3_before["manifest"]["present"] is False
     assert v3_before["parent"] == _V3_06A_EXPECTED_V3_PARENT
-    assert v3_before["continuation"] == _V3_06A_PROJECTION_BEFORE_INTENT
     expect_intent = expected_terminal_state_type == (
         _V3_06A_TERMINAL_STATE_TYPE
     )
@@ -17865,6 +18154,14 @@ def _run_v3_06a_typed_port_scenario(
             "0123456789abcdef"
         )
         assert v3_after["continuation"] == _V3_06A_PROJECTION_AFTER_INTENT
+        if mode in ("persist-success", "persist-replay"):
+            assert v3_after["manifest"]["present"] is True
+            assert isinstance(v3_after["manifest"]["manifest_id"], str)
+            assert v3_after["manifest"]["manifest_id"]
+            assert len(v3_after["manifest"]["manifest_fingerprint"]) == 64
+            assert set(v3_after["manifest"]["manifest_fingerprint"]) <= set(
+                "0123456789abcdef"
+            )
         if cycles > 1:
             v3_first = executor_payload["v3_after_first_cycle"]
             assert v3_first["checkpoint_count"] == 1
@@ -17873,6 +18170,19 @@ def _run_v3_06a_typed_port_scenario(
                 v3_after["occurrence_digest"]
             )
             assert v3_first["continuation"] == v3_after["continuation"]
+            if mode == "persist-replay":
+                assert v3_first["manifest"] == v3_after["manifest"]
+    elif mode == "persist-invalid":
+        # The typed controlled rejection: the preseeded sequence-1
+        # (prepare, intent) row is exactly unchanged, no manifest was
+        # persisted, and the whole strictly decoded occurrence is
+        # digest-identical to the exact pre-call truth — the rejection
+        # left no durable change after the preseeded intent.
+        assert v3_after["checkpoint_count"] == 1
+        assert v3_after["checkpoints"] == v3_before["checkpoints"]
+        assert v3_after["continuation"] == _V3_06A_PROJECTION_AFTER_INTENT
+        assert v3_after["manifest"]["present"] is False
+        assert v3_after["occurrence_digest"] == v3_before["occurrence_digest"]
     else:
         assert v3_after["checkpoint_count"] == 0
         assert v3_after["checkpoints"] == []
@@ -17900,7 +18210,12 @@ def _run_v3_06a_typed_port_scenario(
     assert prefect_reader_payload["second_read_identical"] is True
     assert prefect_reader_payload["socket_events"] == []
     assert prefect_reader_payload["credential_names_scrubbed"] == []
-    assert prefect_records["flow_names"] == [_V3_06A_FLOW_AND_TASK_NAME]
+    expected_flow_task_name = (
+        "daily-review-sidecar-prepare-persist"
+        if mode in ("persist-success", "persist-replay", "persist-invalid")
+        else _V3_06A_FLOW_AND_TASK_NAME
+    )
+    assert prefect_records["flow_names"] == [expected_flow_task_name]
     assert len(prefect_records["flow_runs"]) == cycles
     assert len(prefect_records["task_runs"]) == cycles
     expected_state_name = (
@@ -17931,7 +18246,7 @@ def _run_v3_06a_typed_port_scenario(
             "flow_run_id",
             "run_count",
         }
-        assert task_run["name"] == _V3_06A_FLOW_AND_TASK_NAME
+        assert task_run["name"] == expected_flow_task_name
         assert task_run["state_type"] == expected_terminal_state_type
         assert task_run["state_name"] == expected_state_name
         assert task_run["run_count"] == 1
@@ -17975,6 +18290,7 @@ def _run_v3_06a_typed_port_scenario(
     )
     assert v3_reader_payload["checkpoints"] == v3_after["checkpoints"]
     assert v3_reader_payload["continuation"] == v3_after["continuation"]
+    assert v3_reader_payload["manifest"] == v3_after["manifest"]
     assert v3_reader_payload["second_read_identical"] is True
     assert v3_reader_payload["table_counts_before"] == (
         v3_reader_payload["table_counts_after"]
@@ -17986,6 +18302,9 @@ def _run_v3_06a_typed_port_scenario(
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_checkpoints"
     ] == v3_after["checkpoint_count"]
+    assert v3_reader_payload["table_counts_before"][
+        "daily_review_sidecar_prepare_manifests"
+    ] == (1 if mode in ("persist-success", "persist-replay") else 0)
     assert v3_reader_payload["socket_events"] == []
     assert v3_reader_payload["credential_names_scrubbed"] == []
     _v3_06a_assert_allowed_repo_opens(v3_reader_payload["repo_opens"])
@@ -18126,7 +18445,7 @@ def _run_v3_06a_typed_port_scenario(
     # facade read checked is lost. This module's 06A section holds no
     # parent-process ``trader.persistence`` import of any kind.
     assert v3_reader_payload["parent"] == _V3_06A_EXPECTED_V3_PARENT
-    if expect_intent:
+    if expect_intent or mode == "persist-invalid":
         (reader_row,) = v3_reader_payload["checkpoints"]
         assert reader_row["sequence"] == 1
         assert reader_row["phase"] == "prepare"
@@ -18312,6 +18631,246 @@ def test_v3_06a_typed_sidecar_port_success_appends_one_prepare_intent(
     assert executor_payload["v3_before"]["parent_digest"] == (
         executor_payload["v3_after"]["parent_digest"]
     )
+
+
+@requires_prefect_poc
+def test_v3_06b_prefect_run_persists_one_prepare_manifest(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06B prepare-manifest persistence row: the identical bounded
+    # scheduled one-cycle path of the V3-06A success row — one fresh
+    # temporary Prefect root/SQLite/profile/empty cwd plus one freshly
+    # initialized isolated V3 SQLite store, one synthetic
+    # ``daily-review-sidecar-prepare-persist`` flow/deployment/schedule,
+    # and exactly one scheduled run materialized inside the bounded
+    # window and consumed by exactly one bounded
+    # ``Runner.start(run_once=True)`` cycle — but
+    # with the typed request asking the injected application port to
+    # persist the one prepare manifest behind the already-issued
+    # sequence-1 (prepare, intent) checkpoint. The authoritative V3
+    # result proven here: the strictly observed pre-run manifest is
+    # absent, the post-run manifest is present, and the parent DomainJob
+    # digest is exactly unchanged — persistence appends its manifest
+    # without rewriting any parent identity/status/attempt fact. The
+    # shared scenario helper already proves the strict reader equality,
+    # checkpoint/table-count, terminal-state, and no-leak invariants
+    # for this mode.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06B Prefect prepare-manifest persistence is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "prepare-manifest-persist-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="persist-success",
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": "persist_prepare",
+        "prefect_runtime": "available",
+    }
+    assert executor_payload["v3_before"]["manifest"]["present"] is False
+    assert executor_payload["v3_after"]["manifest"]["present"] is True
+    assert executor_payload["v3_before"]["parent_digest"] == (
+        executor_payload["v3_after"]["parent_digest"]
+    )
+
+
+@requires_prefect_poc
+def test_v3_06b_prefect_replay_keeps_one_prepare_manifest(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06B prepare-manifest replay/idempotence row: the identical
+    # bounded scheduled two-cycle path of the V3-06A replay row — a
+    # second one-shot scheduler materialization and a second bounded
+    # ``Runner.start(run_once=True)`` cycle against the same isolated
+    # Prefect root and the same isolated V3 store — with the typed
+    # request asking the injected application port to persist the one
+    # prepare manifest behind the already-issued sequence-1 (prepare,
+    # intent) checkpoint. The authoritative V3 result proven here: the
+    # manifest strictly observed between the two cycles equals the
+    # manifest observed after them — the same manifest identity and
+    # fingerprint, never a second manifest — and the parent DomainJob
+    # digest is exactly unchanged across the whole replay. The shared
+    # scenario helper already proves the one manifest table row, the
+    # fresh reader agreement, and every other replay invariant for
+    # this mode.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06B Prefect prepare-manifest replay is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "prepare-manifest-replay-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="persist-replay",
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=2,
+            expected_engine_processes=2,
+            expected_listener_refusals=2,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": "persist_prepare",
+        "prefect_runtime": "available",
+    }
+    v3_after = executor_payload["v3_after"]
+    v3_after_first_cycle = executor_payload["v3_after_first_cycle"]
+    assert v3_after_first_cycle["manifest"] == v3_after["manifest"]
+    assert executor_payload["v3_before"]["parent_digest"] == (
+        executor_payload["v3_after"]["parent_digest"]
+    )
+
+
+@requires_prefect_poc
+def test_v3_06b_invalid_assembly_result_rejects_without_persisting(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06B controlled-rejection row: the identical bounded
+    # scheduled one-cycle path of the V3-06B persistence row — one
+    # fresh temporary Prefect root/SQLite/profile/empty cwd plus one
+    # freshly initialized isolated V3 SQLite store, one synthetic
+    # ``daily-review-sidecar-prepare-persist`` flow/deployment/schedule,
+    # and exactly one scheduled run materialized inside the bounded
+    # window and consumed by exactly one bounded
+    # ``Runner.start(run_once=True)`` cycle — but with the typed request
+    # asking the injected
+    # application port to persist a prepare manifest assembled from a
+    # controlled invalid result. The port rejects the invalid
+    # assembly: the flow and its sole task become terminal FAILED,
+    # and the authoritative V3 result proven here is that nothing is
+    # persisted from the rejected result — the strictly observed
+    # checkpoint list and occurrence digest are exactly unchanged,
+    # the parent DomainJob digest is exactly unchanged, and the
+    # prepare manifest stays absent both before and after the
+    # rejected attempt. No business failure and no semantic outcome
+    # is inferred from the terminal FAILED states. The shared
+    # scenario helper already proves the FAILED state is operational
+    # only, the one sequence-1 (prepare, intent) row remains the only
+    # checkpoint, the fresh strict reader agrees, and the manifest
+    # table row count stays zero for this mode.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06B Prefect prepare-manifest invalid-assembly "
+            "rejection is Linux-only (requires sys.platform == "
+            "'linux'; got " + repr(sys.platform) + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "prepare-manifest-invalid-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="persist-invalid",
+            expected_terminal_state_type=(
+                _V3_06A_TERMINAL_FAILURE_STATE_TYPE
+            ),
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": "persist_prepare_invalid_result",
+        "prefect_runtime": "available",
+    }
+    v3_before = executor_payload["v3_before"]
+    v3_after = executor_payload["v3_after"]
+    assert v3_before["checkpoints"] == v3_after["checkpoints"]
+    assert v3_before["occurrence_digest"] == v3_after["occurrence_digest"]
+    assert v3_before["parent_digest"] == v3_after["parent_digest"]
+    assert v3_before["manifest"]["present"] is False
+    assert v3_after["manifest"]["present"] is False
 
 
 @requires_prefect_poc
