@@ -4,8 +4,8 @@
 - Base: `v3` at `c0fa7810ce9e120b73e7e27a2d6afbad74668c8c` (PR #537 merge)
 - Umbrella: #143; semantic-port ledger: #181 L-001
 - Scope: fixture-only vertical slice; no production behavior change
-- Status: approved scope recorded here; implementation and validation
-  evidence pending
+- Status: approved scope unchanged; implemented and validated at reviewed
+  head `6e1dccde82b2980d49a79ce6175fe94429f13c67` (evidence below)
 
 ## Decision and boundary
 
@@ -59,5 +59,26 @@ durable truth; the success row keeps the request's occurrence time.
 ## Validation and gate
 
 Codex review: PASS for the scoped diff against the approved boundary.
-Local Linux and exact-head CI validation evidence are pending. This ADR
-does not authorize production authority changes.
+
+Reviewed head `6e1dccde82b2980d49a79ce6175fe94429f13c67` validation:
+
+- Independent Linux clone, focused V3-06D selection: 3 passed (the two
+  runtime scenarios plus the static boundary).
+- V3 characterization: 55 passed.
+- Exact-head hosted CI run #1252 completed successfully: focused-tests,
+  full-suite, and v3-characterization all green.
+
+Earlier local broad-suite limitations, recorded for transparency: the
+full dev-only selection had 9,217 passed, 57 skipped, and 7 failures
+attributable to absent Node.js for five dashboard JS tests and two V2
+schema snapshot/hash mismatches; the full focused selection had 563
+passed and one pre-existing V3-05G process-census failure, which passed
+when rerun alone. These local issues did not reproduce in the exact-head
+hosted CI run.
+
+The focused-tests timeout was raised from 20 to 25 minutes after a prior
+run was cancelled at 19m27s; the reviewed head passed under the raised
+timeout.
+
+The approved scope is unchanged, and this ADR does not authorize
+production authority changes.
