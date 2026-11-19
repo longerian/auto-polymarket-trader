@@ -48,6 +48,40 @@ process. It is test-only per the frozen boundary ADR
   service's ``persist_prepare`` exactly once and yields the existing
   fixed typed ``SidecarPrepareAssemblyRejection`` before any durable
   port call;
+- the additive V3-06C ``verify_prepare_effect`` port mode adds exactly
+  one READ-ONLY typed application-port path behind the same guards:
+  the port's ``verify_prepare_effect`` method reconstructs only the
+  exact ``CandidateStore`` named in the same test-owned request
+  format, calls the real existing
+  ``SidecarPrepareEffectVerifier.verify_prepare_effect`` (the frozen
+  V3-04V3c3b read-only boundary, imported by its exact module path)
+  exactly once over one ``VerifySidecarPrepareEffectRequest`` built
+  from strict repository reads, through one narrow
+  ``SidecarPrepareEffectProofSource`` whose occurrence and committed
+  manifest reads come from the real isolated repository and whose only
+  synthetic input is one immutable
+  ``SidecarPrepareEffectEvidence`` bundle bound to the exact durable
+  INTENT — the same single-sourced deterministic synthetic capture the
+  06B persist path mints, so the verifier's genuine c3a/c2a replay
+  reconstructs the committed manifest by construction. The synthetic
+  evidence bytes are test fixture data only, never a production source
+  or a new persistence authority. The path is reached only through its
+  own dedicated additive flow and sole task
+  (``v3_06c_verify_prepare_effect_flow`` /
+  ``typed_sidecar_prepare_effect_proof_task`` under the frozen
+  distinct name ``daily-review-sidecar-prepare-effect-proof``). The
+  port appends nothing, executes no phase, and persists nothing: its
+  only return value is the fixed five-field safe identifier tuple —
+  the minted proof id and fingerprint plus the verified committed
+  manifest id/fingerprint and bound intent checkpoint id. The closed
+  mode set carries exactly one further member — the controlled
+  missing-evidence mode — whose only difference is the evidence read
+  returning the controlled missing bundle (``None``) for the exact
+  bound intent through a subclass of the same narrow source (every
+  occurrence/manifest read stays a real durable read), so the real
+  unchanged verifier's own existing
+  ``SidecarPrepareEffectProofRejection`` propagates unchanged and the
+  flow/task terminate FAILED with no retry;
 - the exact Codex-approved source loading (ADR section "Codex
   source-loading review"): namespace-package stubs are registered for
   all three forbidden package initializers — ``trader`` (whose
@@ -119,6 +153,16 @@ FIXTURE_06B_ENTRYPOINT_ATTR = "v3_06b_persist_prepare_flow"
 #: name), so the 06A reader assertions stay exact.
 FIXTURE_06B_FLOW_AND_TASK_NAME = "daily-review-sidecar-prepare-persist"
 
+#: The one importable V3-06C deployment entrypoint of this fixture
+#: module: the dedicated read-only prepare-effect-proof flow below,
+#: loaded from the same single fixture file.
+FIXTURE_06C_ENTRYPOINT_ATTR = "v3_06c_verify_prepare_effect_flow"
+
+#: The frozen synthetic flow and sole-task name of the additive V3-06C
+#: prepare-effect-proof boundary — a distinct literal (never the
+#: 05F/05G or 06B names), so the 06A/06B reader assertions stay exact.
+FIXTURE_06C_FLOW_AND_TASK_NAME = "daily-review-sidecar-prepare-effect-proof"
+
 #: The one environment name carrying the absolute path of the
 #: test-owned typed request file (written by the test-owned executor
 #: inside the scenario's temporary state root; its values — the
@@ -146,6 +190,10 @@ PORT_MODE_CONTROLLED_FAILURE = "controlled_failure"
 PORT_MODE_PERSIST_PREPARE = "persist_prepare"
 PORT_MODE_PERSIST_PREPARE_INVALID_RESULT = (
     "persist_prepare_invalid_result"
+)
+PORT_MODE_VERIFY_PREPARE_EFFECT = "verify_prepare_effect"
+PORT_MODE_VERIFY_PREPARE_EFFECT_MISSING_EVIDENCE = (
+    "verify_prepare_effect_missing_evidence"
 )
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
@@ -235,10 +283,12 @@ def _record_replay_stage_marker(marker: str) -> None:
 #: real pure ``trader.jobs`` contract package (its own package
 #: initializer runs for real — it contains only pure job/sidecar
 #: contract re-exports), the exact real application service module, the
-#: exact real V3 store module, and — for the additive V3-06B
+#: exact real V3 store module, — for the additive V3-06B
 #: persist-prepare mode — the exact real PREPARE fact-producer,
-#: assembler, and persistence-service modules. The three package
-#: initializers
+#: assembler, and persistence-service modules, and — for the additive
+#: V3-06C read-only verify mode — the exact real c3b prepare
+#: effect-proof module (whose own frozen import closure stays inside
+#: the producer/assembler/jobs set). The three package initializers
 #: ``trader``/``trader.application``/``trader.persistence`` are replaced
 #: by namespace stubs (see ``_install_v3_06a_namespace_stubs``), every
 #: facade re-export import stays unreachable, and every V2 module and
@@ -250,6 +300,7 @@ ALLOWED_TRADER_IMPORT_MODULES = (
     "trader.application.sidecar_prepare_fact_producer",
     "trader.application.sidecar_prepare_assembler",
     "trader.application.sidecar_prepare_persistence",
+    "trader.application.sidecar_prepare_effect_proof",
 )
 
 #: The three package initializers whose execution this boundary forbids
@@ -431,6 +482,8 @@ def _load_request() -> dict:
         PORT_MODE_CONTROLLED_FAILURE,
         PORT_MODE_PERSIST_PREPARE,
         PORT_MODE_PERSIST_PREPARE_INVALID_RESULT,
+        PORT_MODE_VERIFY_PREPARE_EFFECT,
+        PORT_MODE_VERIFY_PREPARE_EFFECT_MISSING_EVIDENCE,
     ):
         raise ValueError(
             "the V3-06A typed-port request port_mode is outside the "
@@ -576,6 +629,67 @@ _PERSIST_PREPARE_CODE_REVISION = "e" * 40
 PERSIST_PREPARE_OPERATIONAL_MARKER = "persist_prepare_invoked_once"
 
 
+def _mint_synthetic_prepare_capture(occurrence, intent, capture_schema) -> bytes:
+    """Mint the one deterministic synthetic PREPARE capture (06B/06C).
+
+    The single source of the synthetic capture bytes both durable
+    paths share: the fixed synthetic identities, the fixed research
+    payload, and the cutoff/publish instants derived at fixed offsets
+    from the durable intent time and the durable parent deadline —
+    canonically JSON-encoded over the loaded occurrence and its exact
+    sequence-1 PREPARE INTENT. The 06B persist path mints this capture
+    when it commits the one manifest, and the 06C evidence bundle
+    mints the identical bytes when the real verifier replays the
+    producer and assembler over it, so the replay reconstructs the
+    committed manifest by construction. The bytes are synthetic test
+    fixture data bound to the exact durable scene — never a production
+    source, never persisted outside the genuine application services.
+    """
+
+    intent_at = intent.occurred_at
+    return json.dumps(
+        {
+            "$schema": capture_schema,
+            "source_id": _PERSIST_PREPARE_SOURCE_ID,
+            "occurrence_id": occurrence.occurrence_id,
+            "parent_job_fingerprint": (
+                occurrence.parent_job_fingerprint
+            ),
+            "intent_checkpoint_id": intent.checkpoint_id,
+            "intent_fingerprint": intent.semantic_fingerprint,
+            "candidate": {
+                "ordinal": 0,
+                "candidate_id": _PERSIST_PREPARE_CANDIDATE_ID,
+                "terminally_suppressed": False,
+                "decision_cutoff": (
+                    intent_at + timedelta(hours=2)
+                ).isoformat(),
+                "deadline": (
+                    occurrence.parent_job.deadline_at
+                ).isoformat(),
+                "research": {
+                    "ranking": "home",
+                    "confidence": "medium",
+                    "evidence": [
+                        {
+                            "claim": "fixture claim",
+                            "source_url": "https://example.test/report",
+                            "source_name": "Fixture Wire",
+                            "published_at": (
+                                intent_at + timedelta(hours=1)
+                            ).isoformat(),
+                            "supports": "home",
+                        }
+                    ],
+                },
+            },
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    ).encode("utf-8")
+
+
 def _persist_prepare_once(request: dict) -> str:
     """The one typed PREPARE-persistence application boundary (06B).
 
@@ -633,48 +747,11 @@ def _persist_prepare_once(request: dict) -> str:
                 "fails closed"
             ) from None
         intent = occurrence.checkpoints[0]
-        intent_at = intent.occurred_at
-        capture = json.dumps(
-            {
-                "$schema": DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
-                "source_id": _PERSIST_PREPARE_SOURCE_ID,
-                "occurrence_id": occurrence.occurrence_id,
-                "parent_job_fingerprint": (
-                    occurrence.parent_job_fingerprint
-                ),
-                "intent_checkpoint_id": intent.checkpoint_id,
-                "intent_fingerprint": intent.semantic_fingerprint,
-                "candidate": {
-                    "ordinal": 0,
-                    "candidate_id": _PERSIST_PREPARE_CANDIDATE_ID,
-                    "terminally_suppressed": False,
-                    "decision_cutoff": (
-                        intent_at + timedelta(hours=2)
-                    ).isoformat(),
-                    "deadline": (
-                        occurrence.parent_job.deadline_at
-                    ).isoformat(),
-                    "research": {
-                        "ranking": "home",
-                        "confidence": "medium",
-                        "evidence": [
-                            {
-                                "claim": "fixture claim",
-                                "source_url": "https://example.test/report",
-                                "source_name": "Fixture Wire",
-                                "published_at": (
-                                    intent_at + timedelta(hours=1)
-                                ).isoformat(),
-                                "supports": "home",
-                            }
-                        ],
-                    },
-                },
-            },
-            sort_keys=True,
-            separators=(",", ":"),
-            ensure_ascii=False,
-        ).encode("utf-8")
+        capture = _mint_synthetic_prepare_capture(
+            occurrence,
+            intent,
+            DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+        )
         facts = produce_daily_review_prepare_facts(
             ProduceDailyReviewPrepareFactsRequest(
                 producer_contract_version=(
@@ -761,6 +838,232 @@ def _persist_prepare_invalid_result_once(request: dict) -> None:
         _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
 
 
+class _V3_06CIsolatedPrepareEffectProofSource:
+    """The one narrow read-only proof source of the 06C boundary.
+
+    Implements the frozen ``SidecarPrepareEffectProofSource`` protocol
+    over exactly the real strict ``DailyReviewSidecarRepository`` port
+    of the one isolated store the test-owned request names: the
+    occurrence read and the committed C1 manifest read are REAL
+    durable reads (the manifest read returns the exact tuple — never a
+    collapsed record or ``None`` — so multiplicity stays visible to
+    the verifier), and the only synthetic input is the one immutable
+    ``SidecarPrepareEffectEvidence`` bundle, minted from the same
+    single-sourced deterministic synthetic capture as the 06B persist
+    path and returned ONLY for the exact durable sequence-1 PREPARE
+    INTENT checkpoint id of the bound occurrence — any other id, an
+    absent occurrence, or an advanced prefix is absence. It writes
+    nothing and persists nothing: it is test fixture wiring around
+    real durable reads, never a production source and never a new
+    persistence authority.
+    """
+
+    __slots__ = ("_repository", "_occurrence_id")
+
+    def __init__(self, repository, occurrence_id: str) -> None:
+        self._repository = repository
+        self._occurrence_id = occurrence_id
+
+    def get_occurrence(self, occurrence_id: str):
+        return self._repository.get(occurrence_id)
+
+    def get_prepare_manifests(self, occurrence_id: str) -> tuple:
+        record = self._repository.get_prepare_manifest(occurrence_id)
+        return () if record is None else (record,)
+
+    def get_prepare_effect_evidence(self, intent_checkpoint_id: str):
+        from hashlib import sha256
+
+        from trader.application.sidecar_prepare_effect_proof import (
+            SidecarPrepareEffectEvidence,
+        )
+        from trader.application.sidecar_prepare_fact_producer import (
+            DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+            PrepareCapturedSource,
+            PrepareSourceInventoryEntry,
+        )
+
+        occurrence = self._repository.get(self._occurrence_id)
+        if occurrence is None:
+            return None
+        checkpoints = occurrence.checkpoints
+        if len(checkpoints) != 1:
+            return None
+        intent = checkpoints[0]
+        if intent.checkpoint_id != intent_checkpoint_id:
+            return None
+        capture = _mint_synthetic_prepare_capture(
+            occurrence,
+            intent,
+            DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+        )
+        return SidecarPrepareEffectEvidence(
+            source_inventory=(
+                PrepareSourceInventoryEntry(
+                    source_id=_PERSIST_PREPARE_SOURCE_ID,
+                    captured_sha256=sha256(capture).hexdigest(),
+                ),
+            ),
+            captures=(
+                PrepareCapturedSource(
+                    source_id=_PERSIST_PREPARE_SOURCE_ID,
+                    content_bytes=capture,
+                ),
+            ),
+            code_revision=_PERSIST_PREPARE_CODE_REVISION,
+        )
+
+
+class _V3_06CMissingEvidenceProofSource(
+    _V3_06CIsolatedPrepareEffectProofSource
+):
+    """The one controlled missing-evidence proof source (06C rejection).
+
+    The exact same narrow read-only source — the occurrence read and
+    the committed C1 manifest-tuple read stay REAL durable reads
+    through the real strict repository, inherited unchanged — with
+    exactly one controlled test seam: the evidence read performs the
+    same durable occurrence/prefix reads and returns the controlled
+    missing bundle (``None``) for the exact bound durable sequence-1
+    PREPARE INTENT checkpoint id, so the real unchanged verifier fails
+    closed on its existing ``SidecarPrepareEffectProofRejection``
+    absent-evidence path. Any other checkpoint id is ordinary absence
+    exactly as in the genuine source. It mints no capture, constructs
+    no evidence bundle, writes nothing, and persists nothing.
+    """
+
+    def get_prepare_effect_evidence(self, intent_checkpoint_id: str):
+        occurrence = self._repository.get(self._occurrence_id)
+        if occurrence is None:
+            return None
+        checkpoints = occurrence.checkpoints
+        if len(checkpoints) != 1:
+            return None
+        if checkpoints[0].checkpoint_id == intent_checkpoint_id:
+            # The exact bound intent: the one controlled missing
+            # bundle — the real verifier's existing fail-closed
+            # absent-evidence rejection fires here.
+            return None
+        # Any other checkpoint id is ordinary absence, exactly as in
+        # the genuine source.
+        return None
+
+
+def _verify_prepare_effect_once(request: dict) -> tuple:
+    """The one read-only PREPARE effect-proof boundary (06C).
+
+    Installs the same three exact namespace-package stubs and proves
+    the requested isolated V3 store path lies outside the repository
+    checkout before reconstructing only the exact ``CandidateStore``
+    named in the test-owned request. Reads the requested registered
+    occurrence, its exact already existing sequence-1 PREPARE INTENT
+    prefix, and the one already committed C1 manifest record through
+    the real strict repository, builds the one
+    ``VerifySidecarPrepareEffectRequest`` whose every field is an
+    expectation copied from those durable reads, and calls the real
+    existing ``SidecarPrepareEffectVerifier.verify_prepare_effect``
+    exactly once over the narrow read-only source — the genuine c3a
+    producer and c2a assembler replays, the record/scene binding and
+    ownership/time fences, and the reconstructed-to-committed manifest
+    identity requirement all run inside the verifier. This helper runs
+    neither the producer, the assembler, nor the persistence service,
+    appends no checkpoint, and persists nothing; the only return value
+    is the fixed five-field safe identifier tuple, and the store
+    handle is closed on every path.
+    """
+
+    _install_v3_06a_namespace_stubs()
+    _require_store_path_outside_checkout(request)
+    from trader.application.sidecar_prepare_effect_proof import (
+        SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION,
+        SIDECAR_PREPARE_REPLAY_VERIFIER_VERSION,
+        SidecarPrepareEffectVerifier,
+        SidecarPrepareEffectVerifierIdentity,
+        VerifySidecarPrepareEffectRequest,
+    )
+    from trader.persistence.store import CandidateStore
+
+    # The one controlled source routing: the missing-evidence mode
+    # swaps exactly the evidence read for its controlled-absence
+    # subclass (the occurrence and manifest reads stay the same real
+    # durable reads); every other verify mode keeps the genuine source.
+    source_class = (
+        _V3_06CMissingEvidenceProofSource
+        if request["port_mode"]
+        == PORT_MODE_VERIFY_PREPARE_EFFECT_MISSING_EVIDENCE
+        else _V3_06CIsolatedPrepareEffectProofSource
+    )
+    store = CandidateStore.open(request["v3_store_path"])
+    try:
+        repository = store.sidecar_repository()
+        occurrence = repository.get(request["occurrence_id"])
+        if occurrence is None:
+            raise ValueError(
+                "the V3-06C typed-port request names an occurrence not "
+                "registered in the named store; the application port "
+                "fails closed"
+            ) from None
+        checkpoints = occurrence.checkpoints
+        if len(checkpoints) != 1:
+            raise ValueError(
+                "the V3-06C typed-port request names an occurrence "
+                "without the exact sequence-1 prepare intent prefix; "
+                "the application port fails closed"
+            ) from None
+        intent = checkpoints[0]
+        record = repository.get_prepare_manifest(request["occurrence_id"])
+        if record is None:
+            raise ValueError(
+                "the V3-06C typed-port request names an occurrence with "
+                "no committed prepare manifest; the application port "
+                "fails closed"
+            ) from None
+        proof = SidecarPrepareEffectVerifier(
+            source_class(repository, request["occurrence_id"])
+        ).verify_prepare_effect(
+            VerifySidecarPrepareEffectRequest(
+                proof_contract_version=(
+                    SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION
+                ),
+                verifier_identity=(
+                    SidecarPrepareEffectVerifierIdentity.PREPARE_C3A_C2A_C1_REPLAY
+                ),
+                verifier_version=SIDECAR_PREPARE_REPLAY_VERIFIER_VERSION,
+                occurrence_id=occurrence.occurrence_id,
+                parent_job_identity=occurrence.parent_job.identity,
+                parent_job_fingerprint=occurrence.parent_job_fingerprint,
+                intent_checkpoint_id=intent.checkpoint_id,
+                intent_fingerprint=intent.semantic_fingerprint,
+                phase=intent.phase,
+                intent_idempotency_key=intent.idempotency_key,
+                operation_key=intent.operation_key,
+                evidence=intent.evidence,
+                expected_manifest_id=record.manifest.manifest_id,
+                expected_manifest_fingerprint=(
+                    record.manifest.manifest_fingerprint
+                ),
+            )
+        )
+        # Fixed successful boundary: the one application verifier call
+        # returned without raising, before the finally cleanup below
+        # runs (the marker is written only here, never on its raise
+        # paths).
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_SERVICE_CALL_RETURN)
+    finally:
+        store.close()
+        # Fixed successful boundary: the store close returned inside
+        # this finally cleanup; the marker is written only after that
+        # close returned, never when it raises.
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
+    return (
+        proof.proof_id,
+        proof.proof_fingerprint,
+        proof.manifest.manifest_id,
+        proof.manifest.manifest_fingerprint,
+        proof.intent_checkpoint_id,
+    )
+
+
 #: One flow-run process is allowed exactly one typed application-port
 #: invocation; the guard fails closed on any second invocation instead
 #: of letting an unbounded call pattern pass silently.
@@ -820,6 +1123,32 @@ class V3_06ATypedSidecarIntentPort:
         if request["port_mode"] != PORT_MODE_PERSIST_PREPARE:
             raise V3_06AFixedApplicationPortFailure
         return _persist_prepare_once(request)
+
+    def verify_prepare_effect(self) -> tuple:
+        # The additive V3-06C typed application-port path: the same
+        # one-call process guard, genuine-Prefect-context proof, and
+        # fixed non-sensitive controlled failure, routed to the one
+        # read-only prepare-effect verification boundary whose only
+        # return value is the fixed five-field safe identifier tuple.
+        # The one controlled missing-evidence mode routes to the same
+        # boundary with the controlled-absence source, letting the
+        # verifier's own existing typed rejection propagate unchanged.
+        global _PORT_INVOCATIONS
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY)
+        _PORT_INVOCATIONS += 1
+        if _PORT_INVOCATIONS > 1:
+            raise AssertionError(
+                "the V3-06A typed application port was invoked more than "
+                "once in one flow-run process"
+            )
+        request = _load_request()
+        _require_prefect_runtime_available(request)
+        if request["port_mode"] not in (
+            PORT_MODE_VERIFY_PREPARE_EFFECT,
+            PORT_MODE_VERIFY_PREPARE_EFFECT_MISSING_EVIDENCE,
+        ):
+            raise V3_06AFixedApplicationPortFailure
+        return _verify_prepare_effect_once(request)
 
 
 @prefect.task(
@@ -900,6 +1229,65 @@ def v3_06b_persist_prepare_flow() -> None:
     # flow; the marker is written immediately before the flow
     # function returns.
     _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN)
+
+
+@prefect.task(
+    # The same pinned task-run-name discipline as the two sole tasks
+    # above: the exact frozen distinct 06C literal pins the persisted
+    # task-run name with no generated suffix, so the 06C reader
+    # assertions stay exact.
+    name=FIXTURE_06C_FLOW_AND_TASK_NAME,
+    task_run_name=FIXTURE_06C_FLOW_AND_TASK_NAME,
+)
+def typed_sidecar_prepare_effect_proof_task(
+    port: V3_06ATypedSidecarIntentPort,
+) -> tuple:
+    # The sole 06C task: one typed read-only prepare-effect-proof
+    # application-port invocation whose only result is the fixed
+    # five-field safe identifier tuple — proof id, proof fingerprint,
+    # and the verified committed manifest id/fingerprint plus the
+    # bound intent checkpoint id. Terminal COMPLETED/FAILED states
+    # are operational evidence only and no semantic outcome is
+    # created, validated, promoted, or inferred.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_ENTRY)
+    proof_identifiers = port.verify_prepare_effect()
+    # Fixed success event: the port method returned without raising.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN)
+    # Fixed successful boundary: the task function body completed
+    # after its port invocation and success marker; the marker is
+    # written immediately before the task function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_FUNCTION_RETURN)
+    return proof_identifiers
+
+
+@prefect.flow(
+    name=FIXTURE_06C_FLOW_AND_TASK_NAME,
+    # The one deliberate result-persistence opt-in of this fixture: the
+    # pinned runtime keeps flow returns in memory by default, so only
+    # this 06C flow persists its result — the fixed safe identifier
+    # tuple — through the pinned result store beneath the run-owned
+    # PREFECT_HOME, which is the one bounded channel the executor's
+    # post-run client read observes. The 06A/06B flows keep the
+    # default and persist nothing.
+    persist_result=True,
+)
+def v3_06c_verify_prepare_effect_flow() -> tuple:
+    # The dedicated additive 06C flow: no parameters, the same one
+    # typed test-owned port object injected into its sole task, the
+    # frozen distinct name so the 06A/06B reader assertions stay
+    # exact, and the sole task's safe identifier tuple as the flow's
+    # own return value — the one bounded operational exposure of the
+    # minted proof's fixed safe identifiers (the pinned runtime
+    # resolves the task future into its value at the flow boundary).
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_ENTRY)
+    proof_identifiers = typed_sidecar_prepare_effect_proof_task(
+        V3_06ATypedSidecarIntentPort()
+    )
+    # Fixed successful boundary: the sole task call returned in the
+    # flow; the marker is written immediately before the flow
+    # function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN)
+    return proof_identifiers
 
 
 # Replay-only stage trace, fixed event: the fixture module finished
