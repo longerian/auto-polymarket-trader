@@ -11631,6 +11631,35 @@ _V3_06A_COMPLETED_STATE_NAME = "Completed"
 _V3_06A_FAILED_STATE_NAME = "Failed"
 _V3_06A_EXECUTOR_DEADLINE_SECONDS = 600
 
+#: The frozen synthetic flow and sole-task name of the additive V3-06C
+#: prepare-effect-proof boundary — a distinct literal (never the
+#: 05F/05G or 06B names), mirroring the fixture module's own constant,
+#: so the 06A/06B reader assertions stay exact.
+_V3_06C_FLOW_AND_TASK_NAME = "daily-review-sidecar-prepare-effect-proof"
+
+#: The one importable V3-06C deployment entrypoint of the same single
+#: fixture module (the dedicated read-only verify-prepare-effect flow).
+_V3_06C_FLOW_ENTRYPOINT_ATTR = "v3_06c_verify_prepare_effect_flow"
+
+#: The additive V3-06C typed-port mode token of the test-owned request.
+_V3_06C_PORT_MODE = "verify_prepare_effect"
+
+#: The fixed opaque prefix of every derived prepare effect-proof id
+#: (the frozen c3b module's own literal, mirrored here because this
+#: module's V3-06A section holds no parent-process application import).
+_V3_06C_PROOF_ID_PREFIX = "drspepp_"
+
+#: The additive V3-06C controlled missing-evidence typed-port mode
+#: token of the test-owned request (the rejection row).
+_V3_06C_MISSING_EVIDENCE_PORT_MODE = (
+    "verify_prepare_effect_missing_evidence"
+)
+
+#: The fixed exception class name of the one observed rejection
+#: classification (the frozen c3b module's own public exception class,
+#: mirrored as a literal because no parent process imports it).
+_V3_06C_REJECTION_EXCEPTION_CLASS = "SidecarPrepareEffectProofRejection"
+
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
 #: 05F locator plus the one additive ``v3-store-setup`` boundary; the
@@ -13665,9 +13694,18 @@ def _v3_06a_allowed_repo_open(path: str) -> bool:
       (``trader.domain.candidate``/``candidate_events``/
       ``transitions``);
     - ``trader/application/sidecar_intent_issuance.py`` EXACTLY (the
-      direct application service module), plus the import machinery's
+      direct application service module) plus — additively since
+      V3-06C — the exact three manifest-seed modules
+      ``sidecar_prepare_fact_producer.py`` /
+      ``sidecar_prepare_assembler.py`` /
+      ``sidecar_prepare_persistence.py`` (the executor's pre-schedule
+      seed runs that genuine chain in its own audited process) and the
+      c3b proof module ``sidecar_prepare_effect_proof.py`` (the
+      rejection row's executor-side classification observation
+      unpickles the fixed typed rejection, importing its class module;
+      the fresh V3 reader never opens it), plus the import machinery's
       own directory handles for that package and stale bytecode beside
-      that one module;
+      those modules;
     - ``trader/dbpaths.py`` (imported by ``trader.persistence.store``)
       plus stale bytecode beside it;
     - the one 06A test-only entrypoint fixture module.
@@ -13742,27 +13780,42 @@ def _v3_06a_allowed_repo_open(path: str) -> bool:
         decision = _subtree_allows(allowed_root)
         if decision is not None:
             return decision
-    # The application package is narrowed to exactly the one direct
-    # service module (never its initializer, never any other facade
-    # module), plus the package's own directory handles and stale
-    # bytecode beside that one module.
+    # The application package is narrowed to exactly the five direct
+    # service modules — intent issuance, the three additive 06C
+    # manifest-seed modules, and the c3b proof module (never its
+    # initializer, never any other facade module): the real verifier
+    # runs only inside the flow-run process, but the rejection row's
+    # executor-side classification observation unpickles the fixed
+    # typed rejection, which imports its class module into the audited
+    # executor process — plus the package's own directory handles and
+    # stale bytecode beside those modules. The fresh V3 reader still
+    # never opens the proof module.
     application_root = os.path.join("trader", "application")
     if relative == application_root or relative == os.path.join(
         application_root, "__pycache__"
     ):
         return True
-    if relative == os.path.join(
-        application_root, "sidecar_intent_issuance.py"
+    for allowed_application_module in (
+        "sidecar_intent_issuance",
+        "sidecar_prepare_fact_producer",
+        "sidecar_prepare_assembler",
+        "sidecar_prepare_persistence",
+        "sidecar_prepare_effect_proof",
     ):
-        return True
-    if (
-        relative.startswith(
-            os.path.join(application_root, "__pycache__") + os.sep
-        )
-        and relative.endswith(".pyc")
-        and relative.split(os.sep)[-1].startswith("sidecar_intent_issuance.")
-    ):
-        return True
+        if relative == os.path.join(
+            application_root, allowed_application_module + ".py"
+        ):
+            return True
+        if (
+            relative.startswith(
+                os.path.join(application_root, "__pycache__") + os.sep
+            )
+            and relative.endswith(".pyc")
+            and relative.split(os.sep)[-1].startswith(
+                allowed_application_module + "."
+            )
+        ):
+            return True
     return relative == os.path.join(
         "tests", "fixtures", "v3_06a_typed_sidecar_port_fixture.py"
     )
@@ -13793,14 +13846,20 @@ def test_v3_06a_repo_open_allowlist_is_exact() -> None:
     # ``trader.persistence.agent_acceptance`` -> ``trader.agents.
     # gateway``), the ``trader.domain`` subtree (transitively required
     # by ``trader.persistence.repository``/``legacy_import`` -> the
-    # pure candidate-domain contracts), the ONE direct application
-    # module
-    # ``sidecar_intent_issuance.py``, ``trader/dbpaths.py``, and the
+    # pure candidate-domain contracts), the exact direct application
+    # modules — ``sidecar_intent_issuance.py`` plus the three additive
+    # 06C seed modules (the executor's pre-schedule manifest seed runs
+    # the real producer/assembler/persistence-service chain) and the
+    # c3b proof module (the rejection row's executor-side
+    # classification observation unpickles the fixed typed rejection,
+    # importing its class module into the audited executor process;
+    # the fresh V3 reader never opens it) —
+    # ``trader/dbpaths.py``, and the
     # one 06A fixture entrypoint — while all three stub-bypassed
     # package initializers, the dotenv credential file, the live
     # ``data/`` tree, every V2 module under ``trader/`` (including V2
-    # ``Storage``), every other application facade module, and every
-    # other repository file are refused.
+    # ``Storage``), every other application facade module, and
+    # every other repository file are refused.
     def _repo(relative: str) -> str:
         return os.fspath(PROJECT_ROOT / Path(relative))
 
@@ -13820,6 +13879,38 @@ def test_v3_06a_repo_open_allowlist_is_exact() -> None:
         os.path.join("trader", "domain", "candidate.py"),
         os.path.join(
             "trader", "application", "sidecar_intent_issuance.py"
+        ),
+        # The three additive V3-06C seed modules: the executor's
+        # pre-schedule manifest seed runs the same real producer /
+        # assembler / persistence-service chain in its own process.
+        os.path.join(
+            "trader", "application", "sidecar_prepare_fact_producer.py"
+        ),
+        os.path.join(
+            "trader", "application", "sidecar_prepare_assembler.py"
+        ),
+        os.path.join(
+            "trader", "application", "sidecar_prepare_persistence.py"
+        ),
+        # The c3b proof module: the rejection row's executor-side
+        # classification observation unpickles the fixed typed
+        # rejection, importing its class module into the audited
+        # executor process (its own frozen import closure stays inside
+        # the jobs/producer/assembler set already allowed above).
+        os.path.join(
+            "trader", "application", "sidecar_prepare_effect_proof.py"
+        ),
+        os.path.join(
+            "trader",
+            "application",
+            "__pycache__",
+            "sidecar_prepare_persistence.cpython-312.pyc",
+        ),
+        os.path.join(
+            "trader",
+            "application",
+            "__pycache__",
+            "sidecar_prepare_effect_proof.cpython-312.pyc",
         ),
         os.path.join("trader", "dbpaths.py"),
         os.path.join(
@@ -13847,6 +13938,7 @@ def test_v3_06a_repo_open_allowlist_is_exact() -> None:
         # Every other application facade module stays refused.
         os.path.join("trader", "application", "product_control_read.py"),
         os.path.join("trader", "application", "sidecar_spawn_intent.py"),
+        os.path.join("trader", "application", "sidecar_spawn_completion.py"),
         os.path.join(
             "trader",
             "application",
@@ -13928,6 +14020,7 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "trader.application.sidecar_prepare_fact_producer",
         "trader.application.sidecar_prepare_assembler",
         "trader.application.sidecar_prepare_persistence",
+        "trader.application.sidecar_prepare_effect_proof",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14157,8 +14250,10 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         "trader.application.sidecar_prepare_assembler",
         "trader.application.sidecar_prepare_persistence",
     }
+    # The one additive V3-06C module joins the same closed set.
+    new_06c_modules = {"trader.application.sidecar_prepare_effect_proof"}
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
-    assert trader_imports == new_06b_modules | {
+    assert trader_imports == new_06b_modules | new_06c_modules | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
@@ -14272,6 +14367,407 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         assert banned not in source, banned
 
 
+def test_v3_06c_fixture_boundary_is_frozen() -> None:
+    # Static, runs everywhere (never imports the fixture module): the
+    # additive 06C read-only prepare-effect-proof boundary inside the
+    # one 06A fixture module stays frozen — the one new real module
+    # path (the c3b proof module) joins the approved trader-import
+    # allowlist and nothing else, the dedicated 06C flow calls its sole
+    # task exactly once and returns exactly that task call, the sole
+    # task makes exactly one typed ``port.verify_prepare_effect`` call,
+    # the typed port method keeps the frozen guard order before its one
+    # verify-helper call, the one verify helper reconstructs only the
+    # named isolated store, constructs exactly one real
+    # ``SidecarPrepareEffectVerifier``, and calls its
+    # ``verify_prepare_effect`` exactly once over one
+    # ``VerifySidecarPrepareEffectRequest`` — and never itself runs the
+    # producer, assembler, or persistence service (the c3a/c2a replay
+    # belongs to the real verifier; this port appends nothing) — the
+    # narrow source class exposes exactly the three protocol reads over
+    # the real strict repository (returning a manifest tuple, never a
+    # collapsed record), the one synthetic capture minting stays
+    # single-sourced (exactly one ``json.dumps`` in the whole module,
+    # shared by the 06B persist path and the 06C evidence bundle), and
+    # the helper's only return value is the fixed five-field safe
+    # identifier tuple: proof id, proof fingerprint, the committed
+    # manifest id/fingerprint, and the bound intent checkpoint id.
+    source = (
+        PROJECT_ROOT / _V3_06A_FIXTURE_RELATIVE_PATH
+    ).read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=_V3_06A_FIXTURE_RELATIVE_PATH)
+    functions = {
+        node.name: node
+        for node in ast.walk(tree)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    classes = {
+        node.name: node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.ClassDef)
+    }
+    # The frozen 06C surface literals.
+    assert (
+        'FIXTURE_06C_FLOW_AND_TASK_NAME = '
+        '"daily-review-sidecar-prepare-effect-proof"' in source
+    )
+    assert (
+        'FIXTURE_06C_ENTRYPOINT_ATTR = '
+        '"v3_06c_verify_prepare_effect_flow"' in source
+    )
+    assert (
+        'PORT_MODE_VERIFY_PREPARE_EFFECT = "verify_prepare_effect"' in source
+    )
+    assert "PORT_MODE_VERIFY_PREPARE_EFFECT" in ast.unparse(
+        functions["_load_request"]
+    )
+    # The dedicated 06C flow: exactly one sole-task call, whose value
+    # is the target of the flow's single assignment and the flow's
+    # single return — the one bounded exposure channel of the fixed
+    # safe identifiers — and the fixture's ONE deliberate
+    # result-persistence opt-in (the pinned runtime keeps flow returns
+    # in memory by default), so only this flow's terminal state ever
+    # carries the persisted result the executor's single client read
+    # observes.
+    flow_decorators = [
+        node
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and any(
+            (isinstance(item, ast.Call)
+             and isinstance(item.func, ast.Attribute)
+             and item.func.attr == "flow")
+            or isinstance(item, ast.Attribute)
+            and item.attr == "flow"
+            for item in node.decorator_list
+        )
+    ]
+    persisting_flows = []
+    for flow_node in flow_decorators:
+        for decorator in flow_node.decorator_list:
+            if not (
+                isinstance(decorator, ast.Call)
+                and isinstance(decorator.func, ast.Attribute)
+                and decorator.func.attr == "flow"
+            ):
+                continue
+            for keyword in decorator.keywords:
+                if (
+                    keyword.arg == "persist_result"
+                    and isinstance(keyword.value, ast.Constant)
+                    and keyword.value.value is True
+                ):
+                    persisting_flows.append(flow_node.name)
+    assert persisting_flows == ["v3_06c_verify_prepare_effect_flow"], (
+        persisting_flows
+    )
+    flow_06c = functions["v3_06c_verify_prepare_effect_flow"]
+    flow_task_calls = [
+        node
+        for node in ast.walk(flow_06c)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "typed_sidecar_prepare_effect_proof_task"
+    ]
+    assert len(flow_task_calls) == 1, flow_task_calls
+    flow_returns = [
+        node for node in flow_06c.body if isinstance(node, ast.Return)
+    ]
+    assert len(flow_returns) == 1, flow_returns
+    assert isinstance(flow_returns[0].value, ast.Name), flow_returns
+    flow_task_assignments = [
+        node
+        for node in flow_06c.body
+        if isinstance(node, ast.Assign)
+        and node.value is flow_task_calls[0]
+    ]
+    assert len(flow_task_assignments) == 1, flow_task_assignments
+    assert [target.id for target in flow_task_assignments[0].targets] == [
+        flow_returns[0].value.id
+    ]
+    # The sole 06C task: exactly one ``port.verify_prepare_effect()``
+    # call on the injected port.
+    task_06c = functions["typed_sidecar_prepare_effect_proof_task"]
+    port_verify_calls = [
+        node.lineno
+        for node in ast.walk(task_06c)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "verify_prepare_effect"
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "port"
+    ]
+    assert len(port_verify_calls) == 1, port_verify_calls
+    # The typed port method: the frozen 06A guard order (request load,
+    # genuine-Prefect-runtime proof) before the one verify-helper call,
+    # with the exact 06C mode token routing.
+    port_verify = functions["verify_prepare_effect"]
+    load_calls = [
+        node.lineno
+        for node in ast.walk(port_verify)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_load_request"
+    ]
+    guard_calls = [
+        node.lineno
+        for node in ast.walk(port_verify)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_require_prefect_runtime_available"
+    ]
+    helper_calls = [
+        node.lineno
+        for node in ast.walk(port_verify)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_verify_prepare_effect_once"
+    ]
+    assert load_calls and guard_calls and helper_calls
+    assert max(load_calls) < min(helper_calls)
+    assert max(guard_calls) < min(helper_calls)
+    assert "PORT_MODE_VERIFY_PREPARE_EFFECT" in ast.unparse(port_verify)
+    # The one verify helper: exactly one store open of the proven
+    # request path, exactly one real verifier construction, and exactly
+    # one ``verify_prepare_effect`` call whose single argument is one
+    # ``VerifySidecarPrepareEffectRequest`` construction — and none of
+    # the write/replay surfaces (the replay belongs to the verifier).
+    verify_helper = functions["_verify_prepare_effect_once"]
+    store_opens = [
+        node.lineno
+        for node in ast.walk(verify_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "open"
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "CandidateStore"
+    ]
+    assert len(store_opens) == 1, store_opens
+    verifier_constructions = [
+        node.lineno
+        for node in ast.walk(verify_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarPrepareEffectVerifier"
+    ]
+    assert len(verifier_constructions) == 1, verifier_constructions
+    verify_calls = [
+        node
+        for node in ast.walk(verify_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "verify_prepare_effect"
+    ]
+    assert len(verify_calls) == 1
+    verify_call = verify_calls[0]
+    assert isinstance(verify_call.func, ast.Attribute)
+    assert isinstance(verify_call.func.value, ast.Call)
+    assert isinstance(verify_call.func.value.func, ast.Name)
+    assert (
+        verify_call.func.value.func.id == "SidecarPrepareEffectVerifier"
+    )
+    assert len(verify_call.args) == 1
+    assert isinstance(verify_call.args[0], ast.Call)
+    assert isinstance(verify_call.args[0].func, ast.Name)
+    assert (
+        verify_call.args[0].func.id == "VerifySidecarPrepareEffectRequest"
+    )
+    for banned_call in (
+        "produce_daily_review_prepare_facts",
+        "assemble_sidecar_prepare_manifest",
+        "SidecarPreparePersistenceService",
+        "persist_prepare",
+        "SidecarNextIntentIssuanceService",
+        "issue_next_intent",
+    ):
+        assert banned_call not in ast.unparse(verify_helper), banned_call
+    # The helper's only return value: the fixed five-field safe
+    # identifier tuple (proof id, proof fingerprint, committed manifest
+    # id/fingerprint, bound intent checkpoint id) — nothing else about
+    # the minted proof crosses the port boundary.
+    helper_returns = [
+        node
+        for node in verify_helper.body
+        if isinstance(node, ast.Return)
+    ]
+    assert len(helper_returns) == 1, helper_returns
+
+    def _dotted_path(node):
+        parts = []
+        while isinstance(node, ast.Attribute):
+            parts.append(node.attr)
+            node = node.value
+        if isinstance(node, ast.Name):
+            parts.append(node.id)
+        return ".".join(reversed(parts))
+
+    return_value = helper_returns[0].value
+    assert isinstance(return_value, ast.Tuple), ast.unparse(return_value)
+    returned_paths = [_dotted_path(elt) for elt in return_value.elts]
+    assert returned_paths == [
+        "proof.proof_id",
+        "proof.proof_fingerprint",
+        "proof.manifest.manifest_id",
+        "proof.manifest.manifest_fingerprint",
+        "proof.intent_checkpoint_id",
+    ], returned_paths
+    # The narrow read-only proof source: exactly the three protocol
+    # reads over the real strict repository, the manifest read returned
+    # as an exact tuple, and the evidence minted only for the exact
+    # durable sequence-1 intent checkpoint id.
+    source_class = classes.get("_V3_06CIsolatedPrepareEffectProofSource")
+    assert source_class is not None, sorted(classes)
+    assert {
+        node.name
+        for node in source_class.body
+        if isinstance(node, ast.FunctionDef)
+    } == {
+        "__init__",
+        "get_occurrence",
+        "get_prepare_manifests",
+        "get_prepare_effect_evidence",
+    }
+    get_occurrence = next(
+        node
+        for node in source_class.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "get_occurrence"
+    )
+    occurrence_reads = [
+        node.lineno
+        for node in ast.walk(get_occurrence)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "get"
+        and isinstance(node.func.value, ast.Attribute)
+        and node.func.value.attr == "_repository"
+    ]
+    assert len(occurrence_reads) == 1, occurrence_reads
+    get_manifests = next(
+        node
+        for node in source_class.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "get_prepare_manifests"
+    )
+    manifest_reads = [
+        node.lineno
+        for node in ast.walk(get_manifests)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "get_prepare_manifest"
+    ]
+    assert len(manifest_reads) == 1, manifest_reads
+    get_evidence = next(
+        node
+        for node in source_class.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "get_prepare_effect_evidence"
+    )
+    evidence_occurrence_reads = [
+        node.lineno
+        for node in ast.walk(get_evidence)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "get"
+        and isinstance(node.func.value, ast.Attribute)
+        and node.func.value.attr == "_repository"
+    ]
+    assert len(evidence_occurrence_reads) == 1, evidence_occurrence_reads
+    evidence_mint_calls = [
+        node.lineno
+        for node in ast.walk(get_evidence)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_mint_synthetic_prepare_capture"
+    ]
+    assert len(evidence_mint_calls) == 1, evidence_mint_calls
+    evidence_constructions = [
+        node.lineno
+        for node in ast.walk(get_evidence)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarPrepareEffectEvidence"
+    ]
+    assert len(evidence_constructions) == 1, evidence_constructions
+    assert "checkpoint_id != intent_checkpoint_id" in ast.unparse(
+        get_evidence
+    )
+    # The one shared synthetic capture minting: exactly one
+    # ``json.dumps`` in the whole module (inside the mint helper), used
+    # exactly once by the 06B persist path and once by the 06C evidence
+    # read, so the seed and the proof replay can never drift.
+    dumps_calls = [
+        node.lineno
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "dumps"
+    ]
+    assert len(dumps_calls) == 1, dumps_calls
+    mint_helper = functions["_mint_synthetic_prepare_capture"]
+    assert min(dumps_calls) >= mint_helper.lineno
+    assert min(dumps_calls) <= mint_helper.end_lineno
+    persist_helper = functions["_persist_prepare_once"]
+    persist_mint_calls = [
+        node.lineno
+        for node in ast.walk(persist_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_mint_synthetic_prepare_capture"
+    ]
+    assert len(persist_mint_calls) == 1, persist_mint_calls
+    # The additive 06C missing-evidence rejection surface: the one new
+    # controlled port mode (accepted by the closed request set and the
+    # typed port method), the one subclass whose sole override is the
+    # evidence read — returning the controlled missing bundle only for
+    # the exact bound intent after the same real durable reads, never
+    # minting a capture or constructing an evidence bundle — and the
+    # verify helper's routing between the two source classes while its
+    # single real verifier construction and single verify call stay
+    # exactly as pinned above.
+    assert '"verify_prepare_effect_missing_evidence"' in source
+    assert "PORT_MODE_VERIFY_PREPARE_EFFECT_MISSING_EVIDENCE" in source
+    assert "PORT_MODE_VERIFY_PREPARE_EFFECT_MISSING_EVIDENCE" in ast.unparse(
+        functions["_load_request"]
+    )
+    assert "PORT_MODE_VERIFY_PREPARE_EFFECT_MISSING_EVIDENCE" in ast.unparse(
+        port_verify
+    )
+    missing_class = classes.get("_V3_06CMissingEvidenceProofSource")
+    assert missing_class is not None, sorted(classes)
+    assert [
+        base.id
+        for base in missing_class.bases
+        if isinstance(base, ast.Name)
+    ] == ["_V3_06CIsolatedPrepareEffectProofSource"]
+    missing_method = next(
+        node
+        for node in missing_class.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == "get_prepare_effect_evidence"
+    )
+    missing_unparse = ast.unparse(missing_method)
+    assert "_mint_synthetic_prepare_capture" not in missing_unparse
+    assert "SidecarPrepareEffectEvidence" not in missing_unparse
+    assert missing_unparse.count("return None") >= 1
+    missing_evidence_reads = [
+        node.lineno
+        for node in ast.walk(missing_method)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "get"
+        and isinstance(node.func.value, ast.Attribute)
+        and node.func.value.attr == "_repository"
+    ]
+    assert len(missing_evidence_reads) == 1, missing_evidence_reads
+    verify_helper_unparse = ast.unparse(verify_helper)
+    assert (
+        "_V3_06CMissingEvidenceProofSource" in verify_helper_unparse
+    ), "the verify helper must route to the missing-evidence source"
+    assert (
+        "_V3_06CIsolatedPrepareEffectProofSource" in verify_helper_unparse
+    ), "the verify helper must keep routing to the genuine source"
+
+
 def test_v3_06a_child_program_literals_stay_honest() -> None:
     # Static, runs everywhere: both plain-string child programs carry
     # every fixed parent-side literal their assertions rely on (stage
@@ -14376,11 +14872,30 @@ def test_v3_06a_child_program_literals_stay_honest() -> None:
                 module = node.module or ""
                 if module == "trader" or module.startswith("trader."):
                     program_trader_imports.add(module)
-        assert program_trader_imports == {
-            "trader.jobs",
-            "trader.persistence.store",
-            "trader.application.sidecar_intent_issuance",
-        }, sorted(program_trader_imports)
+        # The two children keep distinct exact import sets since the
+        # additive V3-06C pre-schedule manifest seed: the executor alone
+        # runs the real producer/assembler/persistence-service chain in
+        # its own process, while the fresh V3 reader keeps the original
+        # three-module read-only set.
+        expected_program_imports = (
+            {
+                "trader.jobs",
+                "trader.persistence.store",
+                "trader.application.sidecar_intent_issuance",
+                "trader.application.sidecar_prepare_fact_producer",
+                "trader.application.sidecar_prepare_assembler",
+                "trader.application.sidecar_prepare_persistence",
+            }
+            if program is _V3_06A_EXECUTOR_CHILD_SOURCE
+            else {
+                "trader.jobs",
+                "trader.persistence.store",
+                "trader.application.sidecar_intent_issuance",
+            }
+        )
+        assert program_trader_imports == expected_program_imports, sorted(
+            program_trader_imports
+        )
         for banned in (
             ".env.local",
             "AUTO_POLYMARKET_DB_PATH",
@@ -15907,6 +16422,8 @@ if mode not in (
     "persist-success",
     "persist-replay",
     "persist-invalid",
+    "proof-success",
+    "proof-rejection",
 ):
     sys.stderr.write(
         "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
@@ -16475,6 +16992,28 @@ _V3_OCCURRED_AT = datetime(2026, 11, 2, 12, 10, tzinfo=UTC)
 _V3_LEASE_UNTIL = datetime(2026, 11, 2, 13, 0, tzinfo=UTC)
 _V3_DEADLINE_AT = datetime(2026, 11, 2, 16, 0, tzinfo=UTC)
 
+# The additive V3-06C pre-schedule manifest-seed literals: the exact
+# mirrors of the fixture module's frozen synthetic mint identities
+# (``_PERSIST_PREPARE_SOURCE_ID`` / ``_PERSIST_PREPARE_CANDIDATE_ID`` /
+# ``_PERSIST_PREPARE_CODE_REVISION``), inlined verbatim per the child
+# programs' shared-literal discipline. The fixture's own frozen static
+# test pins its mint to the module's single ``json.dumps``; if these
+# two copies ever drift, the verifier's replay-identity requirement
+# rejects the proof and this row fails closed — the duplication can
+# never silently pass.
+_V3_06C_SEED_SOURCE_ID = "source-0"
+_V3_06C_SEED_CANDIDATE_ID = "cand-0"
+_V3_06C_SEED_CODE_REVISION = "e" * 40
+
+# The one fixed missing-bundle rejection text mirrored verbatim from
+# the frozen c3b module's absent-evidence fixed message (its only
+# other use is the boolean equality below; the text is compared, never
+# stored, logged, or rendered).
+_V3_06C_ABSENT_EVIDENCE_TEXT = (
+    "the bounded prepare effect evidence bundle is absent from this "
+    "proof source; no prepare effect proof can be minted"
+)
+
 
 def _open_v3_store():
     _install_v3_06a_namespace_stubs()
@@ -16557,15 +17096,21 @@ def _v3_setup_fixture():
                 claim_token=_V3_CLAIM_TOKEN,
             ),
         )
-        if mode in ("persist-success", "persist-replay", "persist-invalid"):
+        if mode in (
+            "persist-success",
+            "persist-replay",
+            "persist-invalid",
+            "proof-success",
+            "proof-rejection",
+        ):
             # The additive V3-06B pre-schedule seed: once the RUNNING
-            # job and occurrence exist, the two persist-prepare mode
+            # job and occurrence exist, the persist-prepare and proof
             # rows append exactly one prepare INTENT through the
             # existing application service and the same synthetic
             # constants the typed request later carries, so the
-            # persist boundary reads its exact already existing
-            # sequence-1 INTENT prefix. Every old mode skips this
-            # block untouched.
+            # persist and proof boundaries read their exact already
+            # existing sequence-1 INTENT prefix. Every old mode skips
+            # this block untouched.
             from trader.application.sidecar_intent_issuance import (
                 IssueSidecarNextIntentRequest,
                 SidecarNextIntentIssuanceService,
@@ -16588,6 +17133,132 @@ def _v3_setup_fixture():
                     ),
                 )
             )
+            if mode in ("proof-success", "proof-rejection"):
+                # The additive V3-06C pre-schedule manifest seed: the
+                # proof rows additionally commit exactly one real c2b
+                # manifest BEFORE any Prefect run exists, through the
+                # same genuine producer/assembler/persistence-service
+                # chain the 06B flow-run path uses and the same
+                # deterministic synthetic capture the fixture mints —
+                # so the later proof's replay over the identical
+                # bundle reconstructs exactly this committed manifest
+                # (whose absence the controlled rejection row proves
+                # fail-closed). The bytes minted here are synthetic
+                # test fixture data bound to the exact durable scene;
+                # nothing here runs inside a Prefect context.
+                from trader.application.sidecar_prepare_assembler import (
+                    DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
+                    AssembleSidecarPrepareManifestRequest,
+                    assemble_sidecar_prepare_manifest,
+                )
+                from trader.application.sidecar_prepare_fact_producer import (
+                    DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+                    DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION,
+                    PrepareCapturedSource,
+                    PrepareSourceInventoryEntry,
+                    ProduceDailyReviewPrepareFactsRequest,
+                    produce_daily_review_prepare_facts,
+                )
+                from trader.application.sidecar_prepare_persistence import (
+                    SidecarPreparePersistenceService,
+                )
+
+                repository = store.sidecar_repository()
+                seeded_occurrence = repository.get(_V3_OCCURRENCE_ID)
+                if seeded_occurrence is None:
+                    raise RuntimeError(
+                        "the V3-06C seed occurrence is absent"
+                    )
+                seeded_intent = seeded_occurrence.checkpoints[0]
+                seeded_intent_at = seeded_intent.occurred_at
+                seeded_capture = json.dumps(
+                    {
+                        "$schema": DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+                        "source_id": _V3_06C_SEED_SOURCE_ID,
+                        "occurrence_id": (
+                            seeded_occurrence.occurrence_id
+                        ),
+                        "parent_job_fingerprint": (
+                            seeded_occurrence.parent_job_fingerprint
+                        ),
+                        "intent_checkpoint_id": (
+                            seeded_intent.checkpoint_id
+                        ),
+                        "intent_fingerprint": (
+                            seeded_intent.semantic_fingerprint
+                        ),
+                        "candidate": {
+                            "ordinal": 0,
+                            "candidate_id": _V3_06C_SEED_CANDIDATE_ID,
+                            "terminally_suppressed": False,
+                            "decision_cutoff": (
+                                seeded_intent_at + timedelta(hours=2)
+                            ).isoformat(),
+                            "deadline": (
+                                seeded_occurrence.parent_job.deadline_at
+                            ).isoformat(),
+                            "research": {
+                                "ranking": "home",
+                                "confidence": "medium",
+                                "evidence": [
+                                    {
+                                        "claim": "fixture claim",
+                                        "source_url": (
+                                            "https://example.test/report"
+                                        ),
+                                        "source_name": "Fixture Wire",
+                                        "published_at": (
+                                            seeded_intent_at
+                                            + timedelta(hours=1)
+                                        ).isoformat(),
+                                        "supports": "home",
+                                    }
+                                ],
+                            },
+                        },
+                    },
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    ensure_ascii=False,
+                ).encode("utf-8")
+                seeded_facts = produce_daily_review_prepare_facts(
+                    ProduceDailyReviewPrepareFactsRequest(
+                        producer_contract_version=(
+                            DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION
+                        ),
+                        occurrence=seeded_occurrence,
+                        source_inventory=(
+                            PrepareSourceInventoryEntry(
+                                source_id=_V3_06C_SEED_SOURCE_ID,
+                                captured_sha256=hashlib.sha256(
+                                    seeded_capture
+                                ).hexdigest(),
+                            ),
+                        ),
+                        captures=(
+                            PrepareCapturedSource(
+                                source_id=_V3_06C_SEED_SOURCE_ID,
+                                content_bytes=seeded_capture,
+                            ),
+                        ),
+                    )
+                ).fact_set
+                seeded_result = assemble_sidecar_prepare_manifest(
+                    AssembleSidecarPrepareManifestRequest(
+                        assembler_contract_version=(
+                            DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION
+                        ),
+                        occurrence=seeded_occurrence,
+                        facts=seeded_facts,
+                        expected_attempt_count=1,
+                        occurred_at=_V3_OCCURRED_AT,
+                        claim_token=_V3_CLAIM_TOKEN,
+                        code_revision=_V3_06C_SEED_CODE_REVISION,
+                    )
+                )
+                SidecarPreparePersistenceService(repository).persist_prepare(
+                    seeded_result
+                )
     finally:
         store.close()
 
@@ -16707,6 +17378,10 @@ def _write_request_file():
             if mode == "persist-replay"
             else "persist_prepare_invalid_result"
             if mode == "persist-invalid"
+            else "verify_prepare_effect"
+            if mode == "proof-success"
+            else "verify_prepare_effect_missing_evidence"
+            if mode == "proof-rejection"
             else "issue"
         ),
         "prefect_runtime": (
@@ -16765,6 +17440,7 @@ async def _main():
             "replay",
             "persist-replay",
             "persist-success",
+            "proof-success",
         )
         else "FAILED"
     )
@@ -16822,10 +17498,20 @@ async def _main():
                 "persist-invalid",
                 "persist-success",
             )
+            proof_mode = mode in ("proof-success", "proof-rejection")
             entrypoint_attr = (
-                "v3_06b_persist_prepare_flow"
+                "v3_06c_verify_prepare_effect_flow"
+                if proof_mode
+                else "v3_06b_persist_prepare_flow"
                 if persist_mode
                 else "v3_06a_typed_sidecar_flow"
+            )
+            fixture_flow_and_task_name = (
+                "daily-review-sidecar-prepare-effect-proof"
+                if proof_mode
+                else "daily-review-sidecar-prepare-persist"
+                if persist_mode
+                else "daily-review-sidecar"
             )
             entrypoint = (
                 os.path.join(repo_root, *fixture_source_parts)
@@ -16844,11 +17530,7 @@ async def _main():
                 session.add(
                     prefect_orm_models.Flow(
                         id=flow_id,
-                        name=(
-                            "daily-review-sidecar-prepare-persist"
-                            if persist_mode
-                            else "daily-review-sidecar"
-                        ),
+                        name=fixture_flow_and_task_name,
                     )
                 )
                 session.add(
@@ -16856,7 +17538,9 @@ async def _main():
                         id=deployment_id,
                         flow_id=flow_id,
                         name=(
-                            "daily-review-sidecar-prepare-persist"
+                            "daily-review-sidecar-prepare-effect-proof"
+                            if proof_mode
+                            else "daily-review-sidecar-prepare-persist"
                             if persist_mode
                             else "typed-sidecar-application-port-poc-06a"
                         ),
@@ -17073,7 +17757,9 @@ async def _main():
                 register_existing(
                     deployment_id,
                     (
-                        "daily-review-sidecar-prepare-persist"
+                        "daily-review-sidecar-prepare-effect-proof"
+                        if proof_mode
+                        else "daily-review-sidecar-prepare-persist"
                         if persist_mode
                         else "typed-sidecar-application-port-poc-06a"
                     ),
@@ -17386,6 +18072,106 @@ async def _main():
             assert payload["terminal_states"]["task_run"] == (
                 [expected_terminal] * cycles
             ), payload["terminal_states"]
+            if mode in ("proof-success", "proof-rejection"):
+                # The one V3-06C operational observation window over
+                # the terminal flow-run state — fetched through the
+                # pinned client against this same held loopback server
+                # while it still serves. The success row resolves the
+                # persisted result and shape-checks the five fixed safe
+                # identifiers; the rejection row resolves the persisted
+                # failure data and verifies the ONE fixed missing-bundle
+                # rejection classification — the c3b verifier's own
+                # SidecarPrepareEffectProofRejection carrying the frozen
+                # absent-evidence fixed text — observed ONLY as the
+                # fixed exception class name plus one boolean equality
+                # against the mirrored fixed literal. The exception
+                # object, its message, and any other state data never
+                # reach the payload or any log; the authoritative V3
+                # truth below stays the strict store reads, and any
+                # shape drift is a fixed-class stop.
+                from prefect.client.orchestration import get_client
+
+                with temporary_settings(
+                    {PREFECT_API_URL: runner_api_url}
+                ):
+                    async with get_client() as client:
+                        proof_flow_run = await client.read_flow_run(
+                            uuid.UUID(
+                                payload["scheduled_run"]["flow_run_id"]
+                            )
+                        )
+                if mode == "proof-success":
+                    proof_result = await proof_flow_run.state.result()
+                    if (
+                        type(proof_result) is not tuple
+                        or len(proof_result) != 5
+                        or any(
+                            type(proof_item) is not str
+                            for proof_item in proof_result
+                        )
+                    ):
+                        raise RuntimeError(
+                            "the V3-06C proof result is not the fixed "
+                            "safe five-field identifier tuple"
+                        )
+                    (
+                        proof_id,
+                        proof_fingerprint,
+                        proof_manifest_id,
+                        proof_manifest_fingerprint,
+                        proof_intent_checkpoint_id,
+                    ) = proof_result
+                    proof_hex64 = set("0123456789abcdef")
+                    if (
+                        not proof_id.startswith("drspepp_")
+                        or len(proof_id) != len("drspepp_") + 64
+                        or not set(
+                            proof_id[len("drspepp_"):]
+                        ) <= proof_hex64
+                        or len(proof_fingerprint) != 64
+                        or not set(proof_fingerprint) <= proof_hex64
+                        or not proof_manifest_id
+                        or len(proof_manifest_fingerprint) != 64
+                        or not set(
+                            proof_manifest_fingerprint
+                        ) <= proof_hex64
+                        or not proof_intent_checkpoint_id
+                    ):
+                        raise RuntimeError(
+                            "a V3-06C proof identifier carries an "
+                            "unexpected shape"
+                        )
+                    payload["proof_observation"] = {
+                        "proof_id": proof_id,
+                        "proof_fingerprint": proof_fingerprint,
+                        "manifest_id": proof_manifest_id,
+                        "manifest_fingerprint": (
+                            proof_manifest_fingerprint
+                        ),
+                        "intent_checkpoint_id": proof_intent_checkpoint_id,
+                    }
+                else:
+                    rejection_result = (
+                        await proof_flow_run.state.result(
+                            raise_on_failure=False
+                        )
+                    )
+                    if (
+                        type(rejection_result).__name__
+                        != "SidecarPrepareEffectProofRejection"
+                        or str(rejection_result)
+                        != _V3_06C_ABSENT_EVIDENCE_TEXT
+                    ):
+                        raise RuntimeError(
+                            "the V3-06C rejection classification is not "
+                            "the fixed missing-evidence proof rejection"
+                        )
+                    payload["rejection_observation"] = {
+                        "exception_class": (
+                            type(rejection_result).__name__
+                        ),
+                        "message_matches_fixed_text": True,
+                    }
             payload["v3_after"] = _v3_observe()
 
             _enter_stage("server-teardown")
@@ -17875,8 +18661,11 @@ def _run_v3_06a_typed_port_scenario(
     pure ``trader.jobs`` package, the ``trader.persistence`` subtree
     minus its initializer, the ``trader.agents`` and ``trader.domain``
     subtrees transitively required by the store's repositories, the
-    one direct application
-    module, and ``trader/dbpaths.py``, while all three stub-bypassed
+    exact direct application modules (intent issuance, the three
+    additive 06C manifest-seed modules, and the c3b proof module the
+    rejection row's executor-side classification observation
+    unpickles the fixed typed rejection from), and
+    ``trader/dbpaths.py``, while all three stub-bypassed
     package initializers, ``.env.local``, the repository ``data/``
     tree, and every V2 module stay refused.
     """
@@ -18126,7 +18915,13 @@ def _run_v3_06a_typed_port_scenario(
     # surface.
     v3_before = executor_payload["v3_before"]
     v3_after = executor_payload["v3_after"]
-    if mode not in ("persist-success", "persist-replay", "persist-invalid"):
+    if mode not in (
+        "persist-success",
+        "persist-replay",
+        "persist-invalid",
+        "proof-success",
+        "proof-rejection",
+    ):
         assert v3_before["checkpoint_count"] == 0
         assert v3_before["checkpoints"] == []
         assert v3_before["continuation"] == _V3_06A_PROJECTION_BEFORE_INTENT
@@ -18137,7 +18932,20 @@ def _run_v3_06a_typed_port_scenario(
         assert v3_row["phase"] == "prepare"
         assert v3_row["kind"] == "intent"
         assert v3_before["continuation"] == _V3_06A_PROJECTION_AFTER_INTENT
-        assert v3_before["manifest"]["present"] is False
+        if mode in ("proof-success", "proof-rejection"):
+            # The additive V3-06C pre-schedule seed: the proof rows
+            # start from the already-issued sequence-1 (prepare,
+            # intent) row AND its one already-committed real c2b
+            # manifest.
+            assert v3_before["manifest"]["present"] is True
+            assert isinstance(v3_before["manifest"]["manifest_id"], str)
+            assert v3_before["manifest"]["manifest_id"]
+            assert len(v3_before["manifest"]["manifest_fingerprint"]) == 64
+            assert set(v3_before["manifest"]["manifest_fingerprint"]) <= set(
+                "0123456789abcdef"
+            )
+        else:
+            assert v3_before["manifest"]["present"] is False
     assert v3_before["parent"] == _V3_06A_EXPECTED_V3_PARENT
     expect_intent = expected_terminal_state_type == (
         _V3_06A_TERMINAL_STATE_TYPE
@@ -18162,6 +18970,52 @@ def _run_v3_06a_typed_port_scenario(
             assert set(v3_after["manifest"]["manifest_fingerprint"]) <= set(
                 "0123456789abcdef"
             )
+        if mode == "proof-success":
+            # The read-only V3-06C proof boundary: the strictly observed
+            # durable truth is COMPLETELY unchanged across the proof
+            # flow — the whole strictly decoded occurrence digest, the
+            # exact checkpoint list, the Kernel continuation projection,
+            # and the committed manifest identity are identical before
+            # and after — and the flow's only exposure, the five fixed
+            # safe identifiers, binds exactly that durable manifest and
+            # intent. No second manifest, checkpoint, or attempt
+            # appears, and the proof minted no durable change.
+            assert v3_after["manifest"] == v3_before["manifest"]
+            assert v3_after["occurrence_digest"] == (
+                v3_before["occurrence_digest"]
+            )
+            assert v3_after["checkpoints"] == v3_before["checkpoints"]
+            assert v3_after["continuation"] == v3_before["continuation"]
+            proof_observation = executor_payload["proof_observation"]
+            assert set(proof_observation) == {
+                "proof_id",
+                "proof_fingerprint",
+                "manifest_id",
+                "manifest_fingerprint",
+                "intent_checkpoint_id",
+            }
+            assert proof_observation["manifest_id"] == (
+                v3_after["manifest"]["manifest_id"]
+            )
+            assert proof_observation["manifest_fingerprint"] == (
+                v3_after["manifest"]["manifest_fingerprint"]
+            )
+            assert proof_observation["intent_checkpoint_id"] == (
+                v3_after["checkpoints"][0]["checkpoint_id"]
+            )
+            assert proof_observation["proof_id"].startswith(
+                _V3_06C_PROOF_ID_PREFIX
+            )
+            assert len(proof_observation["proof_id"]) == (
+                len(_V3_06C_PROOF_ID_PREFIX) + 64
+            )
+            assert set(proof_observation["proof_id"][
+                len(_V3_06C_PROOF_ID_PREFIX):
+            ]) <= set("0123456789abcdef")
+            assert len(proof_observation["proof_fingerprint"]) == 64
+            assert set(proof_observation["proof_fingerprint"]) <= set(
+                "0123456789abcdef"
+            )
         if cycles > 1:
             v3_first = executor_payload["v3_after_first_cycle"]
             assert v3_first["checkpoint_count"] == 1
@@ -18183,6 +19037,37 @@ def _run_v3_06a_typed_port_scenario(
         assert v3_after["continuation"] == _V3_06A_PROJECTION_AFTER_INTENT
         assert v3_after["manifest"]["present"] is False
         assert v3_after["occurrence_digest"] == v3_before["occurrence_digest"]
+    elif mode == "proof-rejection":
+        # The read-only V3-06C missing-evidence rejection row: the real
+        # verifier failed closed on its existing absent-evidence path
+        # and the rejection propagated to terminal FAILED — and the
+        # durable truth is COMPLETELY unchanged across the rejected
+        # proof flow: the whole strictly decoded occurrence digest, the
+        # exact checkpoint list, the Kernel continuation projection,
+        # and the one committed manifest identity are identical before
+        # and after. The flow's only failure-surface observation is the
+        # one fixed missing-bundle rejection classification — the fixed
+        # exception class name plus the boolean fixed-text equality,
+        # never the exception object or message. No second manifest,
+        # checkpoint, or attempt appears, and Prefect FAILED is
+        # operational evidence only.
+        assert v3_after["checkpoint_count"] == 1
+        assert v3_after["checkpoints"] == v3_before["checkpoints"]
+        assert v3_after["continuation"] == v3_before["continuation"]
+        assert v3_after["manifest"] == v3_before["manifest"]
+        assert v3_after["manifest"]["present"] is True
+        assert v3_after["occurrence_digest"] == (
+            v3_before["occurrence_digest"]
+        )
+        rejection_observation = executor_payload["rejection_observation"]
+        assert set(rejection_observation) == {
+            "exception_class",
+            "message_matches_fixed_text",
+        }
+        assert rejection_observation["exception_class"] == (
+            _V3_06C_REJECTION_EXCEPTION_CLASS
+        )
+        assert rejection_observation["message_matches_fixed_text"] is True
     else:
         assert v3_after["checkpoint_count"] == 0
         assert v3_after["checkpoints"] == []
@@ -18198,6 +19083,15 @@ def _run_v3_06a_typed_port_scenario(
     assert v3_after["parent"]["job_id"] == _V3_06A_JOB_ID
     assert v3_after["parent"]["status"] == "running"
     assert v3_after["parent"]["attempt_count"] == 1
+    if mode not in ("proof-success", "proof-rejection"):
+        # Only the proof rows ever carry a proof-surface observation;
+        # every other mode's executor payload never exposes any.
+        assert "proof_observation" not in executor_payload
+        assert "rejection_observation" not in executor_payload
+    elif mode == "proof-success":
+        assert "rejection_observation" not in executor_payload
+    else:
+        assert "proof_observation" not in executor_payload
 
     # The fresh post-exit Prefect reader: the frozen 05F safe surface
     # over this row's operational store — identity, names, terminal
@@ -18211,7 +19105,9 @@ def _run_v3_06a_typed_port_scenario(
     assert prefect_reader_payload["socket_events"] == []
     assert prefect_reader_payload["credential_names_scrubbed"] == []
     expected_flow_task_name = (
-        "daily-review-sidecar-prepare-persist"
+        _V3_06C_FLOW_AND_TASK_NAME
+        if mode in ("proof-success", "proof-rejection")
+        else "daily-review-sidecar-prepare-persist"
         if mode in ("persist-success", "persist-replay", "persist-invalid")
         else _V3_06A_FLOW_AND_TASK_NAME
     )
@@ -18304,7 +19200,16 @@ def _run_v3_06a_typed_port_scenario(
     ] == v3_after["checkpoint_count"]
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_prepare_manifests"
-    ] == (1 if mode in ("persist-success", "persist-replay") else 0)
+    ] == (
+        1
+        if mode in (
+            "persist-success",
+            "persist-replay",
+            "proof-success",
+            "proof-rejection",
+        )
+        else 0
+    )
     assert v3_reader_payload["socket_events"] == []
     assert v3_reader_payload["credential_names_scrubbed"] == []
     _v3_06a_assert_allowed_repo_opens(v3_reader_payload["repo_opens"])
@@ -18445,7 +19350,7 @@ def _run_v3_06a_typed_port_scenario(
     # facade read checked is lost. This module's 06A section holds no
     # parent-process ``trader.persistence`` import of any kind.
     assert v3_reader_payload["parent"] == _V3_06A_EXPECTED_V3_PARENT
-    if expect_intent or mode == "persist-invalid":
+    if expect_intent or mode in ("persist-invalid", "proof-rejection"):
         (reader_row,) = v3_reader_payload["checkpoints"]
         assert reader_row["sequence"] == 1
         assert reader_row["phase"] == "prepare"
@@ -18871,6 +19776,191 @@ def test_v3_06b_invalid_assembly_result_rejects_without_persisting(
     assert v3_before["parent_digest"] == v3_after["parent_digest"]
     assert v3_before["manifest"]["present"] is False
     assert v3_after["manifest"]["present"] is False
+
+
+@requires_prefect_poc
+def test_v3_06c_prefect_prepare_effect_proof_succeeds_without_mutation(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06C prepare-effect-proof success row: the identical bounded
+    # scheduled one-cycle path of the V3-06B persistence row — one fresh
+    # temporary Prefect root/SQLite/profile/empty cwd plus one freshly
+    # initialized isolated V3 SQLite store, one synthetic
+    # ``daily-review-sidecar-prepare-effect-proof`` flow/deployment/
+    # schedule, and exactly one scheduled run materialized inside the
+    # bounded window and consumed by exactly one bounded
+    # ``Runner.start(run_once=True)`` cycle — but the executor's
+    # pre-schedule seed issues the sequence-1 (prepare, intent) row AND
+    # commits exactly one real c2b manifest through the genuine
+    # producer/assembler/persistence-service chain before any Prefect
+    # run exists, and the typed request then asks the injected
+    # read-only application port to verify that committed prepare
+    # effect: the real c3b ``SidecarPrepareEffectVerifier`` runs inside
+    # the port over a narrow source whose occurrence and manifest reads
+    # come from the real isolated repository and whose only synthetic
+    # input is the one immutable evidence bundle bound to that exact
+    # durable INTENT. The authoritative V3 result proven here: the
+    # whole durable truth — parent DomainJob digest, complete
+    # occurrence digest, exact checkpoint list, Kernel continuation
+    # projection, and the committed manifest identity — is completely
+    # unchanged before/after the proof flow (the shared scenario
+    # helper proves every equality plus the fresh strict reader's
+    # agreement), and the flow's only exposure is the five fixed safe
+    # identifiers — proof id, proof fingerprint, and the verified
+    # manifest/intent binding — which the executor observes through the
+    # one terminal flow-run result and cross-checks against the durable
+    # store. The synthetic evidence bytes are test fixture data only;
+    # they are never a production source or a new persistence
+    # authority, and the proof appends no checkpoint, completes no
+    # phase, and infers no semantic outcome: Prefect COMPLETED is
+    # operational evidence only.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06C Prefect prepare-effect-proof success is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "prepare-effect-proof-success-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="proof-success",
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": _V3_06C_PORT_MODE,
+        "prefect_runtime": "available",
+    }
+    v3_before = executor_payload["v3_before"]
+    v3_after = executor_payload["v3_after"]
+    assert v3_before["manifest"]["present"] is True
+    assert v3_after["manifest"] == v3_before["manifest"]
+    assert v3_before["occurrence_digest"] == v3_after["occurrence_digest"]
+    assert v3_before["parent_digest"] == v3_after["parent_digest"]
+
+
+@requires_prefect_poc
+def test_v3_06c_missing_evidence_rejection_fails_closed_without_mutation(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06C missing-evidence rejection row: the identical bounded
+    # scheduled one-cycle path and pre-schedule seed of the 06C success
+    # row — one fresh temporary Prefect root/SQLite/profile/empty cwd
+    # plus one freshly initialized isolated V3 SQLite store carrying
+    # the valid sequence-1 (prepare, intent) row and exactly one real
+    # c2b-persisted manifest, one synthetic
+    # ``daily-review-sidecar-prepare-effect-proof`` flow/deployment/
+    # schedule, and exactly one scheduled run materialized inside the
+    # bounded window and consumed by exactly one bounded
+    # ``Runner.start(run_once=True)`` cycle — but the typed request
+    # carries the one controlled missing-evidence mode: the narrow
+    # source's evidence read returns the controlled missing bundle only
+    # for the exact bound intent (every occurrence/manifest read stays
+    # a real durable read), the real unchanged c3b verifier is called
+    # exactly once, and its existing
+    # ``SidecarPrepareEffectProofRejection`` propagates so the flow and
+    # its sole task terminate FAILED with no retry. The authoritative
+    # V3 result proven here: the one fixed missing-bundle rejection
+    # classification is verified shape-safely — only the fixed
+    # exception class name plus one boolean fixed-text equality, never
+    # the exception message or any arbitrary result — and the whole
+    # durable truth (parent DomainJob digest, complete occurrence
+    # digest, exact checkpoint list, Kernel continuation projection,
+    # and the one committed manifest identity) is completely unchanged
+    # before/after the rejected proof, with the fresh strict reader in
+    # agreement. No business failure and no semantic outcome is
+    # inferred from the terminal FAILED states; Prefect FAILED is
+    # operational evidence only.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06C Prefect prepare-effect-proof rejection is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "prepare-effect-proof-rejection-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="proof-rejection",
+            expected_terminal_state_type=(
+                _V3_06A_TERMINAL_FAILURE_STATE_TYPE
+            ),
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": _V3_06C_MISSING_EVIDENCE_PORT_MODE,
+        "prefect_runtime": "available",
+    }
+    v3_before = executor_payload["v3_before"]
+    v3_after = executor_payload["v3_after"]
+    assert v3_before["manifest"]["present"] is True
+    assert v3_after["manifest"] == v3_before["manifest"]
+    assert v3_before["checkpoints"] == v3_after["checkpoints"]
+    assert v3_before["occurrence_digest"] == v3_after["occurrence_digest"]
+    assert v3_before["parent_digest"] == v3_after["parent_digest"]
 
 
 @requires_prefect_poc
