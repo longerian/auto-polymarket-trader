@@ -4,7 +4,7 @@
 - Base: `v3` at `1b2a24f8e9334949f8994ccf69da274637314120` (PR #509 merge)
 - Umbrella: #143; semantic-port ledger: #181 L-001
 - Scope: fixture-only vertical slice; no production behavior change
-- Status: **implementation evidence recorded; Codex review PASS; exact-head hosted CI pending**
+- Status: **implementation complete; Codex review PASS; all three exact-head hosted checks passed**
 
 ## Decision and boundary
 
@@ -53,7 +53,7 @@ fresh read-only readers, preserving the 05F/06A platform and network guards.
 
 ## Validation and gate
 
-Factual local evidence only: the five targeted Linux tests passed — both the
+Factual local evidence: the five targeted Linux tests passed — both the
 06A and 06B fixture-boundary static checks, plus the 06B single success,
 two-cycle replay, and typed invalid rejection.
 
@@ -64,9 +64,14 @@ in 45.70s; `pytest -q` completed with 9236 passed, 23 skipped, and 16 failed
 in 2983.49s. The local full-suite run is not a valid CI result: the copied
 Linux checkout lacked Node for 5 dashboard asset tests, its copied Windows
 worktree `.git` pointer was invalid for 9 git-metadata tests, and 2 research
-schema snapshot/hash checks mismatched. Exact-head hosted CI remains pending
-and must establish whether the remaining failures reproduce in the supported
-runner; Codex review passed, and the three required exact-head hosted CI
-checks remain pending. This ADR records
-evidence only; it does not self-approve, and no production claim is made or
-implied.
+schema snapshot/hash checks mismatched.
+
+Codex review PASS. All three exact-head hosted checks passed on
+implementation head `334d9207cf811cc0d5b7bdec6cf341beb52dc5` on the
+dedicated runner: `focused-tests` 558 passed in 962.38s (the job timeout
+was raised from 15 to 20 minutes after the prior head was canceled at 90%
+by the old limit); `v3-characterization` 55 passed, 9220 deselected in
+33.77s; `full-suite` 9222 passed, 53 skipped in 2082.96s. The hosted
+full-suite passed in the supported runner, so the 16 local-copy failures
+did not reproduce there. This ADR records evidence only and does not
+authorize production authority changes.
