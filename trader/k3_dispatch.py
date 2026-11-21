@@ -990,11 +990,13 @@ def _trace_model(trace: dict | None) -> tuple[str, bool, FallbackLayer]:
     return effective, fallback_used, layer
 
 
-def _trustworthy_identity(outcome: SpawnOutcome) -> bool:
+def _trustworthy_identity(
+    outcome: SpawnOutcome, *, request_model_ref: str | None = None
+) -> bool:
     """R2 P0-2: rc=0 success requires a recognized execution identity.
 
     The trace-extracted effective model must be exactly one of the
-    two sanctioned identities (K3 request target, or the single GLM
+    sanctioned identities (K3 request target, or the single GLM
     fallback). An empty / unrecognized winner means the CLI exited 0
     without a trustworthy ``executionTrace`` — never a success path.
     """
@@ -1007,6 +1009,15 @@ def _trustworthy_identity(outcome: SpawnOutcome) -> bool:
         KIMI_FOR_CODING_MODEL_REF,
         GLM_FALLBACK_MODEL_REF,
     }
+    # Issue #540: the consumer loop knows the model THIS delegation
+    # actually requested. A pinned non-K3 producer (e.g. the V1S
+    # deepseek-v4-pro arm) is sanctioned exactly when the effective
+    # identity equals that request — the dispatcher transparently
+    # routes the request, so an exact match is the same trust root as
+    # the K3 family check. Anything else (including empty or foreign
+    # identities) still fails closed.
+    if request_model_ref:
+        sanctioned.add(request_model_ref)
     return outcome.effective_model in sanctioned
 
 
@@ -2046,7 +2057,7 @@ def delegate_t24_candidate(
             terminal_status = DelegationStatus.FAILED_PROVIDER
             error_class = "spawn_nonzero"
             break
-        if not _trustworthy_identity(outcome):
+        if not _trustworthy_identity(outcome, request_model_ref=k3_ref):
             # R2 P0-2: rc=0 with a missing/unparseable executionTrace
             # (or an unrecognized winner identity) is NOT a success
             # path — fail closed before validation/promote so an
