@@ -143,9 +143,13 @@ async function writeResponse(req, payload) {{
   const res = await exec({{command: "cd " + REPO + " && .venv/bin/python3 scripts/bridge_drain.py write-response --root '" + ROOT + "' --dispatch-id '" + req.dispatch_id + "' --attempt " + req.attempt + " --b64 " + b64, title: "bridge drain write response"}});
   // P1-1 (#504 review): a non-zero exit or BRIDGE-DRAIN-FAILED in output must
   // surface, never be swallowed as success.
-  const out = String((res && (res.stdout || res.output)) || "");
-  if (String(res && res.code || 0) !== "0" || out.includes("BRIDGE-DRAIN-FAILED")) {{
-    throw new Error("write-response failed: " + (out.slice(0, 200) || "exit " + (res && res.code)));
+  // #531: code-mode exec returns exitCode/aggregated fields — NOT
+  // code/stdout. Reading res.code made the exit check always pass and
+  // the output always empty, silently swallowing write-response
+  // failures (receipts never landed, downstream judged failed_provider).
+  const out = String((res && (res.aggregated ?? res.stdout ?? res.output)) ?? "");
+  if (String((res && res.exitCode) ?? 0) !== "0" || out.includes("BRIDGE-DRAIN-FAILED")) {{
+    throw new Error("write-response failed: " + (out.slice(0, 200) || "exit " + (res && res.exitCode)));
   }}
 }}
 

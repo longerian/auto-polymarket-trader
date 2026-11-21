@@ -234,3 +234,36 @@ class TestDispatcherStillAcceptsWrittenResponses:
         )
         assert outcome.returncode == 0
         assert outcome.effective_model == "kimi/kimi-for-coding"
+
+
+def test_emit_spans_snippet_is_valid_javascript(tmp_path):
+    """#542 review P2: rendered snippet must be syntactically valid JS."""
+    import shutil
+    import subprocess
+
+    _make_request(tmp_path, dispatch_id="d-syntax")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPTS_DIR / "bridge_drain.py"),
+         "emit-spawns", "--root", str(tmp_path)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node not available for JS syntax check")
+    # The output opens with shell-style "#" contract header lines (not
+    # JS); only the body after them is JavaScript. Strip "#" lines and
+    # syntax-check the remaining JS payload.
+    js_body = "\n".join(
+        ln for ln in result.stdout.splitlines() if not ln.startswith("#")
+    )
+    # The snippet targets a code-mode exec CELL (function-body context):
+    # top-level return/await are legal there but illegal in any standalone
+    # JS file. Wrap in an async IIFE to reproduce the target grammar.
+    snippet = tmp_path / "snippet.mjs"
+    snippet.write_text("(async () => {\n" + js_body + "\n})();", encoding="utf-8")
+    check = subprocess.run(
+        [node, "--check", str(snippet)],
+        capture_output=True, text=True,
+    )
+    assert check.returncode == 0, f"rendered JS is not valid: {check.stderr[:400]}"
