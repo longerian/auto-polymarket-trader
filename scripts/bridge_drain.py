@@ -148,7 +148,7 @@ async function writeResponse(req, payload) {{
   // the output always empty, silently swallowing write-response
   // failures (receipts never landed, downstream judged failed_provider).
   const out = String((res && (res.aggregated ?? res.stdout ?? res.output)) ?? "");
-  if (String(res && res.exitCode ?? 0) !== "0" || out.includes("BRIDGE-DRAIN-FAILED")) {{
+  if (String((res && res.exitCode) ?? 0) !== "0" || out.includes("BRIDGE-DRAIN-FAILED")) {{
     throw new Error("write-response failed: " + (out.slice(0, 200) || "exit " + (res && res.exitCode)));
   }}
 }}
