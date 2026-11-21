@@ -524,3 +524,42 @@ class TestIssue489SessionKeyMatcher:
         # legacy direct calls: agent:agent:task_id (no attempt suffix)
         legacy = "agent:polymarket-specialist:TASK"
         assert bridge_session_key_matches(legacy, legacy)
+
+
+def test_issue540_request_ref_sanctions_pinned_producer():
+    """Issue #540: a pinned non-K3 producer (V1S deepseek arm) whose
+    effective identity equals the request must pass the trustworthy
+    gate; anything else still fails closed."""
+    from trader.k3_dispatch import _trustworthy_identity
+    from trader.spawn_proxy import SpawnOutcome
+
+    ds_ref = "deepseek/deepseek-v4-pro"
+    ds_out = SpawnOutcome(
+        returncode=0,
+        effective_model=ds_ref,
+        fallback_used=False,
+        fallback_layer=None,
+        fallback_reason=None,
+        raw_trace={},
+        raw_response=None,
+    )
+    # exact request match -> trusted
+    assert _trustworthy_identity(ds_out, request_model_ref=ds_ref)
+    # without the ref (legacy callers) the pinned producer is NOT in
+    # the static sanctioned set - unchanged fail-closed behavior
+    assert not _trustworthy_identity(ds_out)
+    # a different effective model on a ds request still fails closed
+    assert not _trustworthy_identity(
+        ds_out, request_model_ref="kimi/kimi-for-coding"
+    )
+    # empty identity always fails closed, ref or not
+    empty = SpawnOutcome(
+        returncode=0,
+        effective_model="",
+        fallback_used=False,
+        fallback_layer=None,
+        fallback_reason=None,
+        raw_trace={},
+        raw_response=None,
+    )
+    assert not _trustworthy_identity(empty, request_model_ref=ds_ref)
