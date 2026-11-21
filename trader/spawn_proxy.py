@@ -142,6 +142,18 @@ def normalize_bridge_identity(provider: str, model: str) -> tuple[str, str]:
     # NO_RUN (2026-11-07 production outage).
     if provider and model.startswith(f"{provider}/"):
         model = model[len(provider) + 1:]
+    # Issue #542: kimi's upstream provider label rebranded to "moonshot"
+    # in resolvedProvider (2026-11-21 production: provider="moonshot",
+    # model="kimi/kimi-for-coding" -> joined moonshot/kimi/kimi-for-coding
+    # -> spawn_identity_untrusted x3 on BOTH arms). moonshot IS the kimi
+    # vendor; aliasing the provider label for kimi-family models is a
+    # FORMAT repair (model identity unchanged) - the table guard below
+    # still rejects genuinely foreign providers (fake+glm stays fake).
+    if provider == "moonshot" and model in (
+        "kimi-for-coding", "k3", "kimi/kimi-for-coding", "kimi/k3",
+    ):
+        provider = "kimi"
+
     # #500 review P1-2: NEVER rewrite an explicitly-declared foreign
     # provider (provider="fake", model="glm-5.2" must stay untrusted).
     # The table only repairs FORMAT when provider is empty or already
