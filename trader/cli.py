@@ -2199,6 +2199,32 @@ class CodexTraderApp:
 
         k3_metadata_model_ref = resolve_k3_model_ref(self.config)
 
+        # Issue #545 A: whole-run budget reserved for the v1s shadow
+        # phase, computed ONCE per dispatch (the ledger-p95 latency is
+        # stable within a run). Zero when the shadow arm is disabled.
+        _v1s_reserve_cache: list[float | None] = []
+
+        def _v1s_budget_reserve() -> float:
+            if _v1s_reserve_cache:
+                return _v1s_reserve_cache[0]
+            vcfg = getattr(self.config, "v1s_shadow", None)
+            if vcfg is None or not vcfg.enabled:
+                _v1s_reserve_cache.append(0.0)
+                return 0.0
+            from trader.k3_dispatch import (
+                t24_capacity_estimate,
+                V1S_SHADOW_BUDGET_RESERVE_DELEGATIONS,
+            )
+            per_delegation, _src = t24_capacity_estimate(
+                self.runs_dir, run_id
+            )
+            reserve = max(
+                1,
+                int(V1S_SHADOW_BUDGET_RESERVE_DELEGATIONS),
+            ) * float(per_delegation)
+            _v1s_reserve_cache.append(reserve)
+            return reserve
+
         def _delegate_worker(key: str, candidate):
             live_record = delegate_t24_candidate(
                 model_ref=k3_metadata_model_ref,
@@ -2302,8 +2328,21 @@ class CodexTraderApp:
                         reserved = inflight.reserved_remaining_seconds(
                             now_epoch=self._wall_clock().timestamp()
                         )
+                        # Issue #545 A: reserve a bounded budget for the
+                        # v1s shadow arm BEFORE the main batch admits new
+                        # delegations, so main-arm timeout overruns cannot
+                        # starve the shadow phase (2026-11-24: 4 timeouts
+                        # burned the whole-run budget, v1s got 0 spawns).
+                        # The reserve = N x ledger-p95 per-delegation
+                        # latency, computed once per dispatch; the v1s
+                        # phase consumes it AFTER the main loop, and any
+                        # unused remainder simply remains wall budget.
+                        # Fail-closed is NOT relaxed: the main gate treats
+                        # reserved seconds as spoken for while the shadow
+                        # arm is enabled.
+                        v1s_reserve = _v1s_budget_reserve()
                         remaining = concurrency_adjusted_remaining(
-                            wall, reserved
+                            wall, reserved + v1s_reserve
                         )
                         if not budget_allows_new_delegation(remaining):
                             budget_guard["stopped_reason"] = (

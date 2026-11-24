@@ -72,6 +72,18 @@ specialist **可用**：
 - web search / web fetch（按 source ladder 与 research-brief）
 - 读取仓库/运行目录文件（read-only）
 
+检索预算纪律（Issue #545 B，2026-11-24 生产教训：两场委派子会话
+无界膨胀至 178k-304k input tokens，产出晚于窗口被判超时）：
+
+- 外部检索总计 **不超过 8 轮**（search+fetch 合计）；每轮优先取摘要，
+  同一证据已有两条独立来源即停止检索，禁止「再查一下」式追加
+- **禁止全文抓取大页面**：web fetch 只用于确认关键事实（伤停/首发/
+  近况），页面超过约 2000 词时只记录要点，不重读
+- 信封内 `feature_snapshot` 已含 PIT 结构化数据（Elo/近况/xG 等），
+  **快照有的字段不再外部检索**，检索只补快照缺失且对判断关键的项
+- 超预算未完成时：按现有证据输出研究 JSON 并在 limitations 里如实
+  标注「检索预算耗尽」，这是合法终态；继续检索导致超窗才是违规
+
 specialist **只允许写入**一个产物：信封指定的 `output_path`（staging 路径）。
 
 `forbidden_actions`（显式随信封下发，违反即任务作废）：
