@@ -146,6 +146,20 @@ MIN_NEW_DELEGATION_REMAINING_SECONDS = (
     SPAWN_GRACE_SECONDS + FINALIZE_RESERVE_SECONDS + MIN_SPAWN_TIMEOUT_SECONDS
 )
 
+#: Issue #545 A: per-candidate budget reserved for the v1s shadow arm
+#: BEFORE the main batch admits new delegations. The shadow arm runs
+#: strictly post-live (sequential, budget-guarded); without a reserve
+#: the main arm's timeout-class overruns burn the whole-run budget and
+#: the shadow loop fail-closes on arrival (2026-11-24: 18 candidates,
+#: 8 completed + 4 timeouts x 17-21min -> v1s got 0 spawns all day,
+#: starving the Gate2 ds cohort). The reserve is consumed by the v1s
+#: phase itself and never relaxes the fail-closed contract: the main
+#: admission gate simply treats reserved seconds as already spoken
+#: for while the shadow arm is enabled. Sizing: three delegations at
+#: the ledger p95 latency — computed at dispatch time by the caller
+#: so it adapts to the measured latency, floored at one delegation.
+V1S_SHADOW_BUDGET_RESERVE_DELEGATIONS = 3
+
 
 #: Directory (inside the run dir) holding per-task spawn identity
 #: sidecars, persisted after the spawn returns but BEFORE promote so a
