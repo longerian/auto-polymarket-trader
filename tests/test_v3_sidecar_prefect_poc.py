@@ -11754,6 +11754,15 @@ _V3_06E_ABSENT_IDENTIFIER = ""
 #: stays unexposed).
 _V3_06E_SPAWN_KEY_PREFIX = "drssik_"
 
+#: The fixed opaque prefix of every service-minted spawn-intent
+#: operation key (the frozen c4a module's own operation-key literal:
+#: the c4a service mints a distinct operation key for the one
+#: sequence-3 SPAWN INTENT row, where the c3c completion service
+#: reused the persisted prepare operation key; mirrored for the
+#: children's in-child row-aware key-shape boolean; the key value
+#: itself stays unexposed).
+_V3_06E_SPAWN_OPERATION_KEY_PREFIX = "drssop_"
+
 #: The fixed opaque prefix of every derived spawn-descriptor id (the
 #: frozen c4a module's own literal, mirrored for the 06E success row's
 #: evidence-shape assertion; the descriptor value itself stays
@@ -11767,7 +11776,7 @@ _V3_06E_DESCRIPTOR_ID_PREFIX = "drssd_"
 #: later row ever exists in this slice.
 _V3_06E_PROJECTION_AFTER_SPAWN_INTENT = {
     "action": "reconcile_or_prove_current_phase_effect",
-    "phase": "collect",
+    "phase": "spawn",
     "progress": "spawn_intent_committed",
     "prerequisite": "none",
     "checkpoint_count": 3,
@@ -14546,13 +14555,14 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
     # The dedicated 06C flow: exactly one sole-task call, whose value
     # is the target of the flow's single assignment and the flow's
     # single return — the one bounded exposure channel of the fixed
-    # safe identifiers — and one of the fixture's exactly TWO
+    # safe identifiers — and one of the fixture's exactly THREE
     # deliberate result-persistence opt-ins (the pinned runtime keeps
     # flow returns in memory by default): the additive 06D completion
-    # flow persists its own fixed safe classification tuple through
-    # the same explicit rationale, so exactly these two flows' terminal
-    # states ever carry a persisted result the executor's single
-    # client read observes.
+    # flow and the additive V3-06E spawn-intent flow persist their own
+    # fixed safe classification tuples through the same explicit
+    # rationale, so exactly these three flows' terminal states ever
+    # carry a persisted result the executor's single client read
+    # observes.
     flow_decorators = [
         node
         for node in tree.body
@@ -14585,6 +14595,11 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
     assert persisting_flows == [
         "v3_06c_verify_prepare_effect_flow",
         "v3_06d_complete_prepare_flow",
+        # The one additive V3-06E spawn-intent flow joins the same
+        # closed persisting-flow set through the same explicit
+        # result-persistence rationale (its own dedicated boundary
+        # test pins its flow shape and safe tuple).
+        "v3_06e_issue_spawn_intent_flow",
     ], persisting_flows
     flow_06c = functions["v3_06c_verify_prepare_effect_flow"]
     flow_task_calls = [
@@ -15601,8 +15616,8 @@ def test_v3_06e_fixture_boundary_is_frozen() -> None:
     # rely on: the flow/task name and deployment entrypoint routing,
     # the two mode tokens, the two disposition literals of the frozen
     # c4a vocabulary the executor's bounded result read expects, and
-    # the spawn-key prefix behind both children's in-child key-shape
-    # boolean.
+    # the spawn-intent idempotency- and operation-key prefixes behind
+    # both children's in-child row-aware key-shape booleans.
     for literal in (
         _V3_06E_FLOW_AND_TASK_NAME,
         _V3_06E_FLOW_ENTRYPOINT_ATTR,
@@ -15617,6 +15632,7 @@ def test_v3_06e_fixture_boundary_is_frozen() -> None:
         _V3_06A_V3_READER_CHILD_SOURCE,
     ):
         assert _V3_06E_SPAWN_KEY_PREFIX in program
+        assert _V3_06E_SPAWN_OPERATION_KEY_PREFIX in program
 
 
 def test_v3_06a_child_program_literals_stay_honest() -> None:
@@ -17884,6 +17900,17 @@ _V3_06D_COMPLETION_KEY_PREFIX = "drspcik_"
 # the flow-run process).
 _V3_06E_SPAWN_KEY_PREFIX = "drssik_"
 
+# The fixed opaque prefix of every service-minted spawn-intent
+# operation key (the frozen c4a module's own operation-key literal,
+# mirrored verbatim per the child programs' shared-literal discipline)
+# for the in-child row-aware key-shape boolean below — the c4a service
+# mints a distinct operation key for the one sequence-3 SPAWN INTENT
+# row, where the c3c completion service reused the persisted prepare
+# operation key; the key value itself stays unexposed from this
+# process (the c4a module itself runs only inside the flow-run
+# process).
+_V3_06E_SPAWN_OPERATION_KEY_PREFIX = "drssop_"
+
 
 def _open_v3_store():
     _install_v3_06a_namespace_stubs()
@@ -18215,7 +18242,15 @@ def _v3_observe():
                 ),
                 "operation_key_shape_ok": _key_shape_ok(
                     record.operation_key,
-                    SIDECAR_INTENT_OPERATION_KEY_PREFIX,
+                    (
+                        _V3_06E_SPAWN_OPERATION_KEY_PREFIX
+                        if (
+                            record.sequence == 3
+                            and record.phase.value == "spawn"
+                            and record.kind.value == "intent"
+                        )
+                        else SIDECAR_INTENT_OPERATION_KEY_PREFIX
+                    ),
                 ),
                 "completion_key_shape_ok": _key_shape_ok(
                     record.idempotency_key,
@@ -19503,6 +19538,17 @@ _V3_06D_COMPLETION_KEY_PREFIX = "drspcik_"
 # imports the c4a module).
 _V3_06E_SPAWN_KEY_PREFIX = "drssik_"
 
+# The fixed opaque prefix of every service-minted spawn-intent
+# operation key (the frozen c4a module's own operation-key literal,
+# mirrored verbatim per the child programs' shared-literal discipline)
+# for the in-child row-aware key-shape boolean inside the strict read
+# below — the c4a service mints a distinct operation key for the one
+# sequence-3 SPAWN INTENT row, where the c3c completion service reused
+# the persisted prepare operation key; the key value itself stays
+# unexposed from this process (this reader never imports the c4a
+# module).
+_V3_06E_SPAWN_OPERATION_KEY_PREFIX = "drssop_"
+
 
 def _install_v3_06a_namespace_stubs():
     # The exact Codex-approved source loading (ADR section "Codex
@@ -19633,7 +19679,15 @@ def _strict_read():
                 ),
                 "operation_key_shape_ok": _key_shape_ok(
                     record.operation_key,
-                    SIDECAR_INTENT_OPERATION_KEY_PREFIX,
+                    (
+                        _V3_06E_SPAWN_OPERATION_KEY_PREFIX
+                        if (
+                            record.sequence == 3
+                            and record.phase.value == "spawn"
+                            and record.kind.value == "intent"
+                        )
+                        else SIDECAR_INTENT_OPERATION_KEY_PREFIX
+                    ),
                 ),
                 "completion_key_shape_ok": _key_shape_ok(
                     record.idempotency_key,
