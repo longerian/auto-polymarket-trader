@@ -4,7 +4,7 @@
 > **本文件永不参与 lineage pin**：`scripts/backfill_lineage_citations.py` 只钉 `lessons-learned.md` 的 #2/#8/#12 小节（已裁定、低频的经验结论），每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-11-23 21:0x 北京时间（21:00 run：连续第十日空窗，0 新 resolved；canonical 499 市场/304 命中 60.9% 维持；paper 388 笔 +81.53 USD 不变且 dry-run 第六日无未结算订单；**T-2 窗口内仅 2 slot/3 条 scheduled、0 执行，最早 slot（11-22T17:45Z）age ~19.3h，verdict suggest_scale_up 第三日——dispatcher/worker 执行侧停滞结论继续维持，人工核查优先级最高**；Hindsight pending 0 维持；evolution active_shadow_exists_no_new_proposal；超额 +0.2pp 连续第三十一日）
+> 最近更新：2026-11-24 21:0x 北京时间（21:00 run：连续第十一日空窗，0 新 resolved；canonical 499 市场/304 命中 60.9% 维持；paper 388 笔 +81.53 USD 不变且 dry-run 第七日无未结算订单；**T-2 窗口内 3 slot/5 条 scheduled、0 执行，11-23 两滞留 slot age ~19.3h，11-24T15:45Z 新 slot 亦 0 执行，verdict suggest_scale_up 第四日——dispatcher/worker 执行侧停滞结论继续维持，人工核查优先级最高**；Hindsight pending 0 维持；evolution active_shadow_exists_no_new_proposal；超额 +0.2pp 连续第三十二日）
 - 2026-11-13 注记：空窗日，无新证据；周五晚批集中落地 11-14/11-15 窗口，届时重点复核 draw miss
 - 2026-11-14 注记：连续第三日空窗，无新证据；周五晚批仍未落 resolved，与周六跨日批合并预计集中落地 11-15/11-16 窗口，届时重点复核 draw miss
 - 2026-11-15 注记：连续第四日空窗，无新证据；周五晚批+周六跨日批仍未落 resolved，超出预估窗口——下次批结算落地时重点复核 draw miss，若 11-16 仍空窗建议人工核查结算管道是否有积压
@@ -14,3 +14,4 @@
 - 2026-11-21 注记：连续第八日空窗；T-2 任务调度恢复但 0 执行（详见当日复盘 T-2 小节），维持人工核查建议并升级为优先核查 dispatcher/worker 存活性
 - 2026-11-22 注记：连续第九日空窗；T-2 scheduled 积压持续（19 条、0 执行），维持 dispatcher/worker 人工核查最高优先级建议
 - 2026-11-23 注记：连续第十日空窗；T-2 当日窗口内调度显著缩量（3 条 scheduled、0 执行，昨窗口 19 条积压已移出本日窗口且未见 completed 证据），dispatcher/worker 执行停滞进入第三日，人工核查建议维持最高优先级
+- 2026-11-24 注记：连续第十一日空窗；T-2 窗口 3 slot/5 条 scheduled、0 执行（11-23 两滞留 slot age ~19.3h + 11-24T15:45Z 新 slot 0 执行），dispatcher/worker 执行停滞进入第四日，人工核查建议维持最高优先级
