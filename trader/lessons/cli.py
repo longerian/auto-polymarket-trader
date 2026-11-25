@@ -3,6 +3,7 @@
 ``python trader.py lessons validate --all``
 ``python trader.py lessons status``
 ``python trader.py lessons render``
+``python trader.py lessons slice-analyze [--audit]``  # #551 PR-1
 """
 from __future__ import annotations
 
@@ -41,25 +42,68 @@ def run_lessons_command(
     audit: bool = False,
     attributions_dir: str | None = None,
     trader_db: str | None = None,
+    slice_config: dict[str, Any] | None = None,
+    reports_dir: str | None = None,
+    run_id: str | None = None,
 ) -> dict[str, Any]:
     ctx = ValidationContext(
         football_db=Path(football_db) if football_db else default_football_db(),
         ledgers_db=Path(ledgers_db) if ledgers_db else default_ledgers_db(),
         now=now or now_utc(),
     )
+    if action == "slice-analyze":
+        # #551 PR-1: deterministic multi-dimensional slice analysis
+        # engine (L1 decomposition + L2 bias tests + L3 changepoint/
+        # SPC/freeze). Read-only on all inputs; ``--audit`` mirrors
+        # the full analysis with ZERO report writes.
+        from trader.lessons.domain_distiller import default_trader_db
+        from trader.lessons.slice_analyzer import (
+            DEFAULT_SLICE_REPORTS_DIR,
+            SliceAnalyzerConfig,
+            TraderDbReadError,
+            run_slice_analyzer,
+        )
+
+        cfg = (
+            SliceAnalyzerConfig()
+            if not (slice_config or {}).get("overrides")
+            else SliceAnalyzerConfig(**(slice_config or {})["overrides"])
+        )
+        try:
+            return run_slice_analyzer(
+                trader_db=Path(
+                    trader_db or default_trader_db()
+                ),
+                football_db=(
+                    Path(football_db) if football_db else None
+                ),
+                as_of=now or now_utc(),
+                config=cfg,
+                reports_dir=(
+                    Path(reports_dir)
+                    if reports_dir
+                    else DEFAULT_SLICE_REPORTS_DIR
+                ),
+                run_id=run_id,
+                audit=audit,
+            )
+        except TraderDbReadError as exc:
+            # fail-closed on transient sqlite errors: the analysis is
+            # absent, NOT empty — surface a retryable rejection.
+            raise ValueError(
+                f"slice-analyze transient trader.db read failure: {exc}"
+            ) from exc
     if action == "emit-domain-insight":
         # #302 PR-D2: bounded distill entry point for the (future,
         # user-adjudicated) 21:40 cron. ``--audit`` mirrors the full
         # pipeline with ZERO REGISTRY WRITES; drops still journal to
         # logs/operation-failures.log (P3-2, review — observability
         # contract, not a fully read-only dry run).
-        from pathlib import Path as _P
-
         from trader.lessons.domain_distiller import default_trader_db
 
         return emit_v2_domain_insight_lessons(
             registry_root,
-            _P(ledgers_db) if ledgers_db else default_ledgers_db(),
+            (Path(ledgers_db) if ledgers_db else default_ledgers_db()),
             attributions_dir=attributions_dir or default_attributions_dir(),
             # P2-1 (review): default the trader db through the #119
             # resolver instead of silently dropping every case on a
@@ -75,7 +119,7 @@ def run_lessons_command(
             # cases, the attribution stream is untouched.
             v1s_runs_dir=(
                 (
-                    _P(ledgers_db)
+                    Path(ledgers_db)
                     if ledgers_db
                     else default_ledgers_db()
                 ).parent.parent
@@ -154,5 +198,8 @@ def run_lessons_command(
     raise ValueError(f"unknown lessons action {action!r}")
 
 
-__all__ = ["run_lessons_command", "DEFAULT_REGISTRY_ROOT"]
+__all__ = [
+    "run_lessons_command",
+    "DEFAULT_REGISTRY_ROOT",
+]
 

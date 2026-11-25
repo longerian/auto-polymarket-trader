@@ -4312,6 +4312,8 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
                 audit=getattr(args, "audit", False),
                 attributions_dir=getattr(args, "attributions_dir", None),
                 trader_db=getattr(args, "trader_db", None),
+                reports_dir=getattr(args, "reports_dir", None),
+                run_id=getattr(args, "run_id", None),
             )
         except (ValueError, OSError) as exc:
             print(f"{type(exc).__name__}: lessons command rejected", file=sys.stderr)
@@ -4906,7 +4908,7 @@ def _build_parser() -> argparse.ArgumentParser:
         nargs="?",
         choices=[
             "validate", "status", "render", "funnel", "scan-drift",
-            "register", "emit-domain-insight",
+            "register", "emit-domain-insight", "slice-analyze",
         ],
         default="status",
     )
@@ -4942,6 +4944,22 @@ def _build_parser() -> argparse.ArgumentParser:
         help="#302 PR-D2: trader.db path (market league metadata); "
              "default = AUTO_POLYMARKET_DB_PATH override or "
              "data/trader.db (P2-1, review)",
+    )
+    lessons.add_argument(
+        "--reports-dir",
+        default=None,
+        help=(
+            "#551 PR-1: slice-analyze report output directory; "
+            "default = data/lesson-registry/slice-reports"
+        ),
+    )
+    lessons.add_argument(
+        "--run-id",
+        default=None,
+        help=(
+            "#551 PR-1: slice-analyze report filename stem "
+            "(<run-id>.json); default = as_of timestamp"
+        ),
     )
     subcommands.add_parser(
         "notify",
