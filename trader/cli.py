@@ -479,6 +479,12 @@ class _V1sDryRunSpawn:
 #: completed). The delegate-side wall clamp still caps/refuses the
 #: actual spawn window, so this floor never violates the cron budget.
 V1S_GLM_SPAWN_BUDGET_SECONDS = 900
+#: Issue #545 hotfix: the v1s shadow budget reserve may claim at most
+#: this fraction of the live wall-remaining at dispatch start. Without
+#: the clamp, 3 x ledger-p95 (3780s on 2026-11-25) exceeded the whole
+#: 1800s cron budget and the main admission gate fail-closed at the
+#: first candidate (0 spawns all morning).
+V1S_RESERVE_MAX_FRACTION = 0.35
 
 #: #434 review P2-1: consecutive-timeout circuit breaker. A provider
 #: that is genuinely dead while every failure surfaces as timeout
@@ -2222,6 +2228,18 @@ class CodexTraderApp:
                 1,
                 int(V1S_SHADOW_BUDGET_RESERVE_DELEGATIONS),
             ) * float(per_delegation)
+            # 2026-11-25 hotfix: the naive 3 x p95 sizing OVERSHOOTS the
+            # whole-run budget itself (1800s cron window vs 3780s reserve
+            # -> the main gate went negative at the first candidate and
+            # the 08:00 round did 0 spawns). Clamp the reserve to a
+            # bounded fraction of the CURRENT wall remaining so the
+            # main arm always keeps the majority share: the shadow arm
+            # gets its guarantee only within what the run can actually
+            # spare.
+            wall = _wall_remaining()
+            if wall is not None:
+                cap = V1S_RESERVE_MAX_FRACTION * float(wall)
+                reserve = min(reserve, max(0.0, cap))
             _v1s_reserve_cache.append(reserve)
             return reserve
 
